@@ -1,0 +1,568 @@
+{
+  "schemaVersion": 1,
+  "reference": {
+    "library": "mpmath",
+    "version": "1.3.0",
+    "decimalDigits": 400,
+    "projectionCheckDigits": 550,
+    "inputs": "Exact binary64 values, including correctly rounded formula bounds. Equal and reversed original formula bounds are distinguished before projection.",
+    "functions": [
+      "erf",
+      "erfc",
+      "sqrt"
+    ],
+    "rounding": "Nearest binary64 with a single subnormal rounding."
+  },
+  "cases": [
+    {
+      "id": "right-lost-mass",
+      "request": {
+        "operation": "distribution",
+        "arguments": {
+          "name": "normal",
+          "op": "probability",
+          "lower": 38.46,
+          "upper": 38.48,
+          "mean": 0.0,
+          "sd": 1.0
+        }
+      },
+      "relativeTolerance": 0,
+      "decimal": "3.5278433452451878712763491644829907771415427884389950774768788724218343549600456335784633564889697923104095301e-324",
+      "binary64Hex": "0x0.0000000000001p-1022"
+    },
+    {
+      "id": "left-lost-mass",
+      "request": {
+        "operation": "distribution",
+        "arguments": {
+          "name": "normal",
+          "op": "probability",
+          "lower": -38.48,
+          "upper": -38.46,
+          "mean": 0.0,
+          "sd": 1.0
+        }
+      },
+      "relativeTolerance": 0,
+      "decimal": "3.5278433452451878712763491644829907771415427884389950774768788724218343549600456335784633564889697923104095301e-324",
+      "binary64Hex": "0x0.0000000000001p-1022"
+    },
+    {
+      "id": "right-spurious-mass",
+      "request": {
+        "operation": "distribution",
+        "arguments": {
+          "name": "normal",
+          "op": "probability",
+          "lower": 38.48,
+          "upper": 38.49,
+          "mean": 0.0,
+          "sd": 1.0
+        }
+      },
+      "relativeTolerance": 0,
+      "decimal": "9.7239649100919148972049835734168859473036298069708921778071859980662971046888770775642414825947122434201607033e-325",
+      "binary64Hex": "0x0.0p+0"
+    },
+    {
+      "id": "left-spurious-mass",
+      "request": {
+        "operation": "distribution",
+        "arguments": {
+          "name": "normal",
+          "op": "probability",
+          "lower": -38.49,
+          "upper": -38.48,
+          "mean": 0.0,
+          "sd": 1.0
+        }
+      },
+      "relativeTolerance": 0,
+      "decimal": "9.7239649100919148972049835734168859473036298069708921778071859980662971046888770775642414825947122434201607033e-325",
+      "binary64Hex": "0x0.0p+0"
+    },
+    {
+      "id": "right-just-over-half-unit",
+      "request": {
+        "operation": "distribution",
+        "arguments": {
+          "name": "normal",
+          "op": "probability",
+          "lower": 38.4,
+          "upper": 38.401,
+          "mean": 0.0,
+          "sd": 1.0
+        }
+      },
+      "relativeTolerance": 0,
+      "decimal": "2.4886430250447694902173522091954420083933334865837452815533001906756787421504176998124179244799119435045821434e-324",
+      "binary64Hex": "0x0.0000000000001p-1022"
+    },
+    {
+      "id": "two-subnormal-units",
+      "request": {
+        "operation": "distribution",
+        "arguments": {
+          "name": "normal",
+          "op": "probability",
+          "lower": 38.45,
+          "upper": 38.49,
+          "mean": 0.0,
+          "sd": 1.0
+        }
+      },
+      "relativeTolerance": 0,
+      "decimal": "7.5838429674435666297175004403984078873132226328093878389191154934280266420522785299394143300265536924343411373e-324",
+      "binary64Hex": "0x0.0000000000002p-1022"
+    },
+    {
+      "id": "subnormal-tail-difference",
+      "request": {
+        "operation": "distribution",
+        "arguments": {
+          "name": "normal",
+          "op": "probability",
+          "lower": 37.874,
+          "upper": 37.875,
+          "mean": 0.0,
+          "sd": 1.0
+        }
+      },
+      "relativeTolerance": 0,
+      "decimal": "1.2824792049383829261903089716936290080498328864151036048191483047270525174873043076984022506990166689895473035e-315",
+      "binary64Hex": "0x0.000000f78d369p-1022"
+    },
+    {
+      "id": "wide-underflow",
+      "request": {
+        "operation": "distribution",
+        "arguments": {
+          "name": "normal",
+          "op": "probability",
+          "lower": 39.0,
+          "upper": 40.0,
+          "mean": 0.0,
+          "sd": 1.0
+        }
+      },
+      "relativeTolerance": 0,
+      "decimal": "5.3531191121509453152565542607475565601223683756140006713108627656044033387708810987935547005242784378436779908e-333",
+      "binary64Hex": "0x0.0p+0"
+    },
+    {
+      "id": "shifted-tail",
+      "request": {
+        "operation": "distribution",
+        "arguments": {
+          "name": "normal",
+          "op": "probability",
+          "lower": 176.92,
+          "upper": 176.96,
+          "mean": 100.0,
+          "sd": 2.0
+        }
+      },
+      "relativeTolerance": 0,
+      "decimal": "3.5278433452478169229674020930975334091683947378755593054820053112584236816418524996178182555323812782973469095e-324",
+      "binary64Hex": "0x0.0000000000001p-1022"
+    },
+    {
+      "id": "short-subnormal-width",
+      "request": {
+        "operation": "distribution",
+        "arguments": {
+          "name": "normal",
+          "op": "probability",
+          "lower": 0.0,
+          "upper": 2e-323,
+          "mean": 0.0,
+          "sd": 3.0
+        }
+      },
+      "relativeTolerance": 0,
+      "decimal": "2.62804900559884679552135534942546873585074106745576383760603818858622783153903268015582204930593738497728498e-324",
+      "binary64Hex": "0x0.0000000000001p-1022"
+    },
+    {
+      "id": "minimum-width",
+      "request": {
+        "operation": "distribution",
+        "arguments": {
+          "name": "normal",
+          "op": "probability",
+          "lower": 0.0,
+          "upper": 5e-324,
+          "mean": 0.0,
+          "sd": 1.0
+        }
+      },
+      "relativeTolerance": 0,
+      "decimal": "1.971036754199135096641016512069101551888055800591822878204528641439670873654274510116866536979453038732963735e-324",
+      "binary64Hex": "0x0.0p+0"
+    },
+    {
+      "id": "cross-origin-subnormal",
+      "request": {
+        "operation": "distribution",
+        "arguments": {
+          "name": "normal",
+          "op": "probability",
+          "lower": -5e-324,
+          "upper": 5e-324,
+          "mean": 0.0,
+          "sd": 1.0
+        }
+      },
+      "relativeTolerance": 0,
+      "decimal": "3.9420735083982701932820330241382031037761116011836457564090572828793417473085490202337330739589060774659274701e-324",
+      "binary64Hex": "0x0.0000000000001p-1022"
+    },
+    {
+      "id": "small-normal-width",
+      "request": {
+        "operation": "distribution",
+        "arguments": {
+          "name": "normal",
+          "op": "probability",
+          "lower": 0.0,
+          "upper": 1e-300,
+          "mean": 0.0,
+          "sd": 1.0
+        }
+      },
+      "relativeTolerance": 0,
+      "decimal": "3.9894228040143268793707730146148707561045271636196737625928039325794128030063323966061202861870654887298762422e-301",
+      "binary64Hex": "0x1.1194b2f793d21p-998"
+    },
+    {
+      "id": "adjacent-small-tail",
+      "request": {
+        "operation": "distribution",
+        "arguments": {
+          "name": "normal",
+          "op": "probability",
+          "lower": 37.0,
+          "upper": 37.00000000000001,
+          "mean": 0.0,
+          "sd": 1.0
+        }
+      },
+      "relativeTolerance": 0,
+      "decimal": "1.5063552549494310647516782496294514231431344794882295461734236906816186654345326273561446425590752583094034429e-312",
+      "binary64Hex": "0x0.00046fcd7965bp-1022"
+    },
+    {
+      "id": "adjacent-eight",
+      "request": {
+        "operation": "distribution",
+        "arguments": {
+          "name": "normal",
+          "op": "probability",
+          "lower": 8.0,
+          "upper": 8.000000000000002,
+          "mean": 0.0,
+          "sd": 1.0
+        }
+      },
+      "relativeTolerance": 0,
+      "decimal": "0.000000000000000000000000000008974636293744809004744328781887812279809310852331459306024089093096133400355816046102604712951144277255941454",
+      "binary64Hex": "0x1.6c0df3a094807p-97"
+    },
+    {
+      "id": "adjacent-one",
+      "request": {
+        "operation": "distribution",
+        "arguments": {
+          "name": "normal",
+          "op": "probability",
+          "lower": 0.9999999999999999,
+          "upper": 1.0,
+          "mean": 0.0,
+          "sd": 1.0
+        }
+      },
+      "relativeTolerance": 0,
+      "decimal": "0.000000000000000026864146964638387163882135594800525517631111432792561754360077659254193398404651816526163348842997555024876935",
+      "binary64Hex": "0x1.ef8e58e331738p-56"
+    },
+    {
+      "id": "adjacent-nonzero-mean",
+      "request": {
+        "operation": "distribution",
+        "arguments": {
+          "name": "normal",
+          "op": "probability",
+          "lower": 0.9999999999999999,
+          "upper": 1.0,
+          "mean": 1.0,
+          "sd": 1e-16
+        }
+      },
+      "relativeTolerance": 0,
+      "decimal": "0.36654853328523960406645764403473794843734417632427132823347844797089343800968386924572369888556765438082074714",
+      "binary64Hex": "0x1.77587fab6d6fcp-2"
+    },
+    {
+      "id": "tiny-location-scale",
+      "request": {
+        "operation": "distribution",
+        "arguments": {
+          "name": "normal",
+          "op": "probability",
+          "lower": -5e-324,
+          "upper": 5e-324,
+          "mean": 0.0,
+          "sd": 5e-324
+        }
+      },
+      "relativeTolerance": 0,
+      "decimal": "0.68268949213708589717046509126407584495582593345320878197478890048598288397440965900176983681127865505654537517",
+      "binary64Hex": "0x1.5d897a241a6fap-1"
+    },
+    {
+      "id": "overflowing-difference",
+      "request": {
+        "operation": "distribution",
+        "arguments": {
+          "name": "normal",
+          "op": "probability",
+          "lower": -1e+308,
+          "upper": 1e+308,
+          "mean": 1e+308,
+          "sd": 1e+308
+        }
+      },
+      "relativeTolerance": 0,
+      "decimal": "0.47724986805182079279971736283346656252822377629832156601633399986952370964722425165173084792421038507748846282",
+      "binary64Hex": "0x1.e8b4307d3627ap-2"
+    },
+    {
+      "id": "adjacent-large-location",
+      "request": {
+        "operation": "distribution",
+        "arguments": {
+          "name": "normal",
+          "op": "probability",
+          "lower": 1e+308,
+          "upper": 1.0000000000000002e+308,
+          "mean": 1e+308,
+          "sd": 1e+300
+        }
+      },
+      "relativeTolerance": 0,
+      "decimal": "0.0000000079622508440288228635367158878142457941383595789506934086980306426203061308353599375419431886324717946522427152",
+      "binary64Hex": "0x1.1194b2f793d21p-27"
+    },
+    {
+      "id": "ordinary-central",
+      "request": {
+        "operation": "distribution",
+        "arguments": {
+          "name": "normal",
+          "op": "probability",
+          "lower": -1.0,
+          "upper": 1.0,
+          "mean": 0.0,
+          "sd": 1.0
+        }
+      },
+      "relativeTolerance": 0,
+      "decimal": "0.68268949213708589717046509126407584495582593345320878197478890048598288397440965900176983681127865505654537517",
+      "binary64Hex": "0x1.5d897a241a6fap-1"
+    },
+    {
+      "id": "ordinary-left",
+      "request": {
+        "operation": "distribution",
+        "arguments": {
+          "name": "normal",
+          "op": "probability",
+          "lower": -9.0,
+          "upper": -8.0,
+          "mean": 0.0,
+          "sd": 1.0
+        }
+      },
+      "relativeTolerance": 0,
+      "decimal": "0.0000000000000006219831985865830282868259670512219675230737236999457636574876177339881949827601188599934574745591936870779633",
+      "binary64Hex": "0x1.668c84e11a3e0p-51"
+    },
+    {
+      "id": "ordinary-right",
+      "request": {
+        "operation": "distribution",
+        "arguments": {
+          "name": "normal",
+          "op": "probability",
+          "lower": 8.0,
+          "upper": 9.0,
+          "mean": 0.0,
+          "sd": 1.0
+        }
+      },
+      "relativeTolerance": 0,
+      "decimal": "0.0000000000000006219831985865830282868259670512219675230737236999457636574876177339881949827601188599934574745591936870779633",
+      "binary64Hex": "0x1.668c84e11a3e0p-51"
+    },
+    {
+      "id": "ordinary-shifted",
+      "request": {
+        "operation": "distribution",
+        "arguments": {
+          "name": "normal",
+          "op": "probability",
+          "lower": 116.0,
+          "upper": 118.0,
+          "mean": 100.0,
+          "sd": 2.0
+        }
+      },
+      "relativeTolerance": 0,
+      "decimal": "0.0000000000000006219831985865830282868259670512219675230737236999457636574876177339881949827601188599934574745591936870779633",
+      "binary64Hex": "0x1.668c84e11a3e0p-51"
+    },
+    {
+      "id": "equal-bounds",
+      "request": {
+        "operation": "distribution",
+        "arguments": {
+          "name": "normal",
+          "op": "probability",
+          "lower": 2.0,
+          "upper": 2.0,
+          "mean": 0.0,
+          "sd": 1.0
+        }
+      },
+      "relativeTolerance": 0,
+      "decimal": "0.0",
+      "binary64Hex": "0x0.0p+0"
+    },
+    {
+      "id": "equal-signed-zero",
+      "request": {
+        "operation": "distribution",
+        "arguments": {
+          "name": "normal",
+          "op": "probability",
+          "lower": -0.0,
+          "upper": 0.0,
+          "mean": 0.0,
+          "sd": 1.0
+        }
+      },
+      "relativeTolerance": 0,
+      "decimal": "0.0",
+      "binary64Hex": "0x0.0p+0"
+    },
+    {
+      "id": "formula-right",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "normaldist().cdf(38.46,38.48)"
+        }
+      },
+      "relativeTolerance": 0,
+      "decimal": "3.5278433452451878712763491644829907771415427884389950774768788724218343549600456335784633564889697923104095301e-324",
+      "binary64Hex": "0x0.0000000000001p-1022"
+    },
+    {
+      "id": "formula-left",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "normaldist().cdf(-38.48,-38.46)"
+        }
+      },
+      "relativeTolerance": 0,
+      "decimal": "3.5278433452451878712763491644829907771415427884389950774768788724218343549600456335784633564889697923104095301e-324",
+      "binary64Hex": "0x0.0000000000001p-1022"
+    },
+    {
+      "id": "formula-underflow",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "normaldist().cdf(38.48,38.49)"
+        }
+      },
+      "relativeTolerance": 0,
+      "decimal": "9.7239649100919148972049835734168859473036298069708921778071859980662971046888770775642414825947122434201607033e-325",
+      "binary64Hex": "0x0.0p+0"
+    },
+    {
+      "id": "formula-adjacent",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "normaldist().cdf(0.9999999999999999,1)"
+        }
+      },
+      "relativeTolerance": 0,
+      "decimal": "0.000000000000000026864146964638387163882135594800525517631111432792561754360077659254193398404651816526163348842997555024876935",
+      "binary64Hex": "0x1.ef8e58e331738p-56"
+    },
+    {
+      "id": "formula-equal",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "normaldist().cdf(1/3,2/6)"
+        }
+      },
+      "relativeTolerance": 0,
+      "decimal": "0.0",
+      "binary64Hex": "0x0.0p+0"
+    },
+    {
+      "id": "reversed",
+      "request": {
+        "operation": "distribution",
+        "arguments": {
+          "name": "normal",
+          "op": "probability",
+          "lower": 2.0,
+          "upper": 1.0,
+          "sd": 1.0
+        }
+      },
+      "expectedError": "operation_error"
+    },
+    {
+      "id": "invalid-scale",
+      "request": {
+        "operation": "distribution",
+        "arguments": {
+          "name": "normal",
+          "op": "probability",
+          "lower": 1.0,
+          "upper": 1.0,
+          "sd": 0.0
+        }
+      },
+      "expectedError": "operation_error"
+    },
+    {
+      "id": "formula-reversed",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "normaldist().cdf(1+1e-30,1)"
+        }
+      },
+      "expectedError": "domain_error"
+    },
+    {
+      "id": "formula-collapsed",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "normaldist().cdf(1,1+1e-30)"
+        }
+      },
+      "expectedError": "unsupported_operation"
+    }
+  ]
+}

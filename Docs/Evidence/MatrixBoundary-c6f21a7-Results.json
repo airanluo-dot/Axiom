@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "sourceCommit": "c6f21a7c3e050a490edfea7fce1ba98c4feae577",
+  "sourceFingerprint": "9a9ede07bd13a6d7913195bdd1e03c134b2c686bf2bfe14f2c114a2f5651e14a",
+  "version": {
+    "major": 0,
+    "minor": 1,
+    "patch": 0,
+    "prerelease": [
+      "beta",
+      "1"
+    ],
+    "build": 64,
+    "product": "Axiom",
+    "marketing": "0.1.0",
+    "semver": "0.1.0-beta.1",
+    "tag": "v0.1.0-beta.1",
+    "title": "Axiom 0.1.0 Beta 1",
+    "channel": "beta"
+  },
+  "system": "Linux",
+  "architecture": "x86_64",
+  "actualXCTestCount": 6,
+  "actualXCTestNames": [
+    "testCancellationReachesOriginalInputReplay",
+    "testExactReplayKeepsRelativePivotAndConsistencyThresholds",
+    "testInconsistencyIsDecidedBeforeProjectingUnrepresentableCoordinates",
+    "testRestorationIsOnlyRequiredForRequestedCoordinates",
+    "testRestoredSmallestCoordinateSurvivesAndUnrepresentableCoordinatesFail",
+    "testRetainsOffDiagonalInformationBeforeRestoringUnits"
+  ],
+  "cliPassed": 124,
+  "mcpPassed": 124,
+  "referenceCaseCount": 124,
+  "verificationIssues": [],
+  "passed": true,
+  "nativeExecution": false,
+  "scope": "Real Linux matrix XCTest and CLI/MCP; synthetic XML controls and a byte-verified archived Build 58 receipt. No new native test or full product acceptance.",
+  "run": 52918451045,
+  "job": 163832557142,
+  "artifacts": [
+    {
+      "id": 18310154138,
+      "bytes": 78932,
+      "digest": "sha256:b74352aaffadbf4cb9f23c65fc2e4633a6a1768f7c2179df30f37ac48be41fdf"
+    }
+  ]
+}

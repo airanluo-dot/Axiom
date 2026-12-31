@@ -1,0 +1,404 @@
+{
+  "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52910621638",
+  "jobs": [
+    {
+      "id": 163806929825,
+      "url": "https://github.com/airanluo-dot/Axiom/actions/runs/52910621638/job/163806929825",
+      "conclusion": "failure",
+      "steps": [
+        {
+          "number": 1,
+          "name": "Set up job",
+          "conclusion": "success"
+        },
+        {
+          "number": 2,
+          "name": "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "conclusion": "success"
+        },
+        {
+          "number": 3,
+          "name": "Run actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830",
+          "conclusion": "success"
+        },
+        {
+          "number": 4,
+          "name": "Confirm native SDK and version metadata",
+          "conclusion": "success"
+        },
+        {
+          "number": 5,
+          "name": "Verify native arithmetic ABI independently",
+          "conclusion": "success"
+        },
+        {
+          "number": 6,
+          "name": "Verify scalar functions with the same native ABI",
+          "conclusion": "success"
+        },
+        {
+          "number": 7,
+          "name": "Verify installed polynomial factor ABI independently",
+          "conclusion": "success"
+        },
+        {
+          "number": 8,
+          "name": "Verify newly used FLINT functions",
+          "conclusion": "success"
+        },
+        {
+          "number": 9,
+          "name": "Verify exact real-root count ABI independently",
+          "conclusion": "success"
+        },
+        {
+          "number": 10,
+          "name": "Verify normal tail and quantile ABI independently",
+          "conclusion": "success"
+        },
+        {
+          "number": 11,
+          "name": "Verify exact-source rational projection ABI independently",
+          "conclusion": "success"
+        },
+        {
+          "number": 12,
+          "name": "Save verified native dependencies",
+          "conclusion": "skipped"
+        },
+        {
+          "number": 13,
+          "name": "Run actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830",
+          "conclusion": "success"
+        },
+        {
+          "number": 14,
+          "name": "Stage the original pen fixture independently",
+          "conclusion": "success"
+        },
+        {
+          "number": 15,
+          "name": "Prepare verified offline formula model",
+          "conclusion": "success"
+        },
+        {
+          "number": 16,
+          "name": "Save verified formula sources",
+          "conclusion": "skipped"
+        },
+        {
+          "number": 17,
+          "name": "Verify debug app build and launch on Apple Silicon",
+          "conclusion": "success"
+        },
+        {
+          "number": 18,
+          "name": "Build actual Apple Silicon distribution",
+          "conclusion": "success"
+        },
+        {
+          "number": 19,
+          "name": "Mathematical and document correctness",
+          "conclusion": "failure"
+        },
+        {
+          "number": 20,
+          "name": "Isolate native pen conversion and rasterization",
+          "conclusion": "failure"
+        },
+        {
+          "number": 21,
+          "name": "Preserve native process failure diagnostics",
+          "conclusion": "success"
+        },
+        {
+          "number": 22,
+          "name": "CLI and MCP interoperability",
+          "conclusion": "success"
+        },
+        {
+          "number": 23,
+          "name": "Verify relocated native helpers",
+          "conclusion": "success"
+        },
+        {
+          "number": 24,
+          "name": "Launch app process",
+          "conclusion": "success"
+        },
+        {
+          "number": 25,
+          "name": "Verify relocated offline formula recognition",
+          "conclusion": "success"
+        },
+        {
+          "number": 26,
+          "name": "Isolate packaged handwriting failures and retain stopped stacks",
+          "conclusion": "failure"
+        },
+        {
+          "number": 27,
+          "name": "Exercise the native student save and reopen workflow",
+          "conclusion": "failure"
+        },
+        {
+          "number": 28,
+          "name": "Preserve final native and helper process failure diagnostics",
+          "conclusion": "success"
+        },
+        {
+          "number": 29,
+          "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+          "conclusion": "success"
+        },
+        {
+          "number": 58,
+          "name": "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "conclusion": "success"
+        },
+        {
+          "number": 59,
+          "name": "Complete job",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": 163806930489,
+      "url": "https://github.com/airanluo-dot/Axiom/actions/runs/52910621638/job/163806930489",
+      "conclusion": "success",
+      "steps": [
+        {
+          "number": 1,
+          "name": "Set up job",
+          "conclusion": "success"
+        },
+        {
+          "number": 2,
+          "name": "Initialize containers",
+          "conclusion": "success"
+        },
+        {
+          "number": 3,
+          "name": "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "conclusion": "success"
+        },
+        {
+          "number": 4,
+          "name": "Install protocol test runtime",
+          "conclusion": "success"
+        },
+        {
+          "number": 5,
+          "name": "Run actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830",
+          "conclusion": "success"
+        },
+        {
+          "number": 6,
+          "name": "Build locked native arithmetic and run upstream checks",
+          "conclusion": "success"
+        },
+        {
+          "number": 7,
+          "name": "Verify native arithmetic ABI independently",
+          "conclusion": "success"
+        },
+        {
+          "number": 8,
+          "name": "Verify scalar functions with the same native ABI",
+          "conclusion": "success"
+        },
+        {
+          "number": 9,
+          "name": "Verify installed polynomial factor ABI independently",
+          "conclusion": "success"
+        },
+        {
+          "number": 10,
+          "name": "Verify newly used FLINT functions",
+          "conclusion": "success"
+        },
+        {
+          "number": 11,
+          "name": "Verify exact real-root count ABI independently",
+          "conclusion": "success"
+        },
+        {
+          "number": 12,
+          "name": "Verify normal tail and quantile ABI independently",
+          "conclusion": "success"
+        },
+        {
+          "number": 13,
+          "name": "Verify exact-source rational projection ABI independently",
+          "conclusion": "success"
+        },
+        {
+          "number": 14,
+          "name": "Compile and exercise shared offline modules",
+          "conclusion": "success"
+        },
+        {
+          "number": 15,
+          "name": "Exercise actual CLI and MCP binaries",
+          "conclusion": "success"
+        },
+        {
+          "number": 16,
+          "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+          "conclusion": "success"
+        },
+        {
+          "number": 30,
+          "name": "Post Run actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830",
+          "conclusion": "success"
+        },
+        {
+          "number": 31,
+          "name": "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "conclusion": "success"
+        },
+        {
+          "number": 32,
+          "name": "Stop containers",
+          "conclusion": "success"
+        },
+        {
+          "number": 33,
+          "name": "Complete job",
+          "conclusion": "success"
+        }
+      ]
+    }
+  ],
+  "artifacts": {
+    "18307872708": {
+      "name": "Axiom-native-evidence-bb99ec80031898c0b4f50804e1b7321ef30c6c02",
+      "url": "https://github.com/airanluo-dot/Axiom/actions/runs/52910621638/artifacts/18307872708",
+      "digest": "sha256:7302d9c72f952ccf334f88a56a21620c30e8fbe53421cc745c25841cc60f58ff",
+      "bytes": 62794724
+    },
+    "18307264086": {
+      "name": "Axiom-core-evidence-bb99ec80031898c0b4f50804e1b7321ef30c6c02",
+      "url": "https://github.com/airanluo-dot/Axiom/actions/runs/52910621638/artifacts/18307264086",
+      "digest": "sha256:19b013ccbbadbd95abaea499434273edddd95a61642a12e59d2e43501e567dbe",
+      "bytes": 949441,
+      "archivedAt": "Docs/Evidence/Cloud-PR2-bb99ec8-Portable.zip"
+    },
+    "18309270382": {
+      "name": "Axiom-18307872708-verified-diagnostics",
+      "url": "https://github.com/airanluo-dot/Axiom/actions/runs/52913712960/artifacts/18309270382",
+      "digest": "sha256:d13876c1b5f22ae55c62abff7e37ce7985d81b9a10ea546a1919064eaa3ed6cb",
+      "bytes": 1503329,
+      "archivedAt": "Docs/Evidence/Cloud-PR2-bb99ec8-NativeDiagnostics.zip"
+    },
+    "18307703354": {
+      "name": "Axiom-numerical-risk-reproduction-3e49833a46ab3e1df5e928fb4d47d83d018d45a4",
+      "url": "https://github.com/airanluo-dot/Axiom/actions/runs/52912879255/artifacts/18307703354",
+      "digest": "sha256:8b90f9baef40faf637ff8ae6a24edc5f1dcbddee1ab8f9206b5b218ba4efcf18",
+      "bytes": 26776,
+      "archivedAt": "Docs/Evidence/Cloud-PR2-bb99ec8-NumericalReproduction.zip"
+    }
+  },
+  "headCommit": "96335ec31ce591e10ecea9202fe3fff6de7fe828",
+  "checkedMerge": "bb99ec80031898c0b4f50804e1b7321ef30c6c02",
+  "sourceTree": "fead7d85eea83ad5be7dece94be6a3da319fc778",
+  "conclusion": "failure",
+  "packagedEnvironment": "Apple Silicon VM, macOS 27.0.1 (26A434), SDK 27.0, Xcode 27.1 (27A9275)",
+  "sourceFingerprint": "f2c93bf5cd1f056d87aa5703523b796b4a1f01407958b0699cb213f2307c9c4a",
+  "portable": {
+    "executableSuitesPassed": 32,
+    "XCTest": 1042,
+    "SwiftTesting": 69
+  },
+  "diagnosticExtraction": {
+    "workflowSHA": "8868f796dc5b8dbf5c04e02640478e6214d2840e",
+    "originalArtifact": 18307872708,
+    "retainedFilesWithVerifiedDigest": 132,
+    "originalFiles": 2196,
+    "scope": "The complete original ZIP was SHA256-verified in Actions. The archived subset omits Xcode result databases and binary attachments. It includes exported XCUITest summaries, accessibility hierarchies, the build and test logs, all five native dependency receipts and protocol outputs."
+  },
+  "native": {
+    "executableSuitesPassed": 32,
+    "mathAndDocumentSwiftTests": "Compile failure in NativeGraphAnalysisIntentTests.swift:26. The testing macro expanded allSatisfy with a potentially throwing predicate. No passing native test count is inferred.",
+    "raster": "No executable in AxiomAppTests.xctest. The isolated run could not load it.",
+    "relocated": "passed",
+    "distinctPrintedImages": 6,
+    "packagedChecksPassed": {
+      "recognitionChecks": 12,
+      "mathematicalChecks": 20,
+      "incompleteChecks": 2,
+      "drawingRecognitionChecks": 2,
+      "drawingMathematicalChecks": 4,
+      "sharedStrokeRecognitionChecks": 2,
+      "sharedStrokeMathematicalChecks": 4,
+      "sharedStrokeCorrectionChecks": 2
+    },
+    "sharedStrokeObservationCount": 1,
+    "strokeProvenance": [
+      {
+        "protocol": "CLI",
+        "candidateSource": "coreml-formula-drawing",
+        "pencilKitWholeTextReturned": false,
+        "candidateID": null
+      },
+      {
+        "protocol": "MCP",
+        "candidateSource": "coreml-formula-drawing",
+        "pencilKitWholeTextReturned": false,
+        "candidateID": null
+      }
+    ],
+    "isolatedHandwritingFailures": [
+      "The isolated native raster PNG is unavailable"
+    ],
+    "UI": {
+      "failureText": "-[XCUIElementMacOSEventTarget clickWithError:]_block_invoke cannot be called with Touch Bar elements, not valid for \"Cancel\" Button.",
+      "targetName": "AxiomStudentUITests",
+      "testIdentifier": 1,
+      "testIdentifierString": "StudentWorkflowUITests/testTypedCurvesIntersectionsSaveAndReopen()",
+      "testIdentifierURL": "test://com.apple.xcode/Axiom/AxiomStudentUITests/StudentWorkflowUITests/testTypedCurvesIntersectionsSaveAndReopen",
+      "testName": "testTypedCurvesIntersectionsSaveAndReopen()"
+    },
+    "UIReceiptIssues": [
+      "Actual XCUITest execution failed",
+      "No UI test receipt; an empty/aborted test run is not a pass",
+      "No UI-saved document; helpers were not allowed to create one"
+    ],
+    "physicalAcceptance": "pending",
+    "complexElementary": {
+      "nativePassed": 140,
+      "nativeCaseCount": 140,
+      "cliPassed": 140,
+      "mcpPassed": 140,
+      "machineCaseCount": 140
+    },
+    "complexHyperbolic": {
+      "nativePassed": 98,
+      "nativeCaseCount": 98,
+      "cliPassed": 94,
+      "mcpPassed": 94,
+      "machineCaseCount": 94
+    },
+    "complexArithmetic": {
+      "cliPassed": 36,
+      "mcpPassed": 36,
+      "machineCaseCount": 36
+    }
+  },
+  "numericalDiagnostic": {
+    "sourceCommit": "3e49833a46ab3e1df5e928fb4d47d83d018d45a4",
+    "productBaseCommit": "96335ec31ce591e10ecea9202fe3fff6de7fe828",
+    "passedPerProtocol": {
+      "CLI": 1,
+      "MCP": 1
+    },
+    "perProtocol": 4,
+    "unresolvedAtSource": [
+      "large-radian-real",
+      "inverse-extreme-units",
+      "solve-extreme-units"
+    ],
+    "matrixFix": "cd9e00a8bcbfb90c0081e6a713f5e81defefe560"
+  }
+}

@@ -1,0 +1,900 @@
+{
+  "schemaVersion": 1,
+  "build": 61,
+  "target": "v0.1.0-beta.1",
+  "recordedAt": "2026-12-31T05:13:52.816059+00:00",
+  "sourceFingerprint": "8e2f602b8349658ad68cd7ed6cf3159dc4273ce1ebb1bb17dcaf2359667fabb2",
+  "localSourceCommit": "4d43219f1fb40c28121b6be009de2cb322ba2bc9",
+  "remoteSourceCommit": "c42e6c5a22e276947599c12fa30ebf33bd7a2f78",
+  "sourceTree": "b2fa3432cdf7cd41d99da2efd281ced4be8c48b2",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "commands": {
+    "schemaVersion": 1,
+    "startedAt": "2026-12-31T05:11:51.494590+00:00",
+    "sourceCommit": "4d43219f1fb40c28121b6be009de2cb322ba2bc9",
+    "worktreeChanges": [],
+    "sourceFingerprintBefore": "8e2f602b8349658ad68cd7ed6cf3159dc4273ce1ebb1bb17dcaf2359667fabb2",
+    "version": {
+      "major": 0,
+      "minor": 1,
+      "patch": 0,
+      "prerelease": [
+        "beta",
+        "1"
+      ],
+      "build": 61,
+      "product": "Axiom",
+      "marketing": "0.1.0",
+      "semver": "0.1.0-beta.1",
+      "tag": "v0.1.0-beta.1",
+      "title": "Axiom 0.1.0 Beta 1",
+      "channel": "beta"
+    },
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "commands": [
+      {
+        "name": "native-dependency-check",
+        "argv": [
+          "python3",
+          "script/build_native_math.py",
+          "--check"
+        ],
+        "exitCode": 0,
+        "elapsedSeconds": 0.07917299299151637,
+        "log": "artifacts/build61-final/native-dependency-check.log",
+        "logSHA256": "9e6cd21ccd7f85da9060e16740c22db76f5170d26515b54a3deda9ab648e28ff"
+      },
+      {
+        "name": "swiftmath-check",
+        "argv": [
+          "python3",
+          "script/verify_swiftmath.py"
+        ],
+        "exitCode": 0,
+        "elapsedSeconds": 0.05837936399620958,
+        "log": "artifacts/build61-final/swiftmath-check.log",
+        "logSHA256": "5531e79bd1c1d0cc1324ce685d19a4ac4948208e7611c0ad3a77406a8c078b94"
+      },
+      {
+        "name": "swift-tests",
+        "argv": [
+          "swift",
+          "test",
+          "--parallel",
+          "--xunit-output",
+          "artifacts/build61-final/shared-tests.xml"
+        ],
+        "exitCode": 0,
+        "elapsedSeconds": 18.871712116000708,
+        "log": "artifacts/build61-final/swift-tests.log",
+        "logSHA256": "2f847aab48fb2fa4524c55b2b0b5a2e13653e8368dd248e911d546f45fcf4270"
+      },
+      {
+        "name": "native-math-references",
+        "argv": [
+          "python3",
+          "script/test_native_math.py"
+        ],
+        "exitCode": 0,
+        "elapsedSeconds": 4.108497961991816,
+        "log": "artifacts/build61-final/native-math-references.log",
+        "logSHA256": "966cfc08c7ec71e334fce5a46463ce3e3032e65b7c94095b323b7e9254fd53d3"
+      },
+      {
+        "name": "native-factor-references",
+        "argv": [
+          "python3",
+          "script/test_polynomial_factor_candidate.py",
+          "--installed"
+        ],
+        "exitCode": 0,
+        "elapsedSeconds": 0.6196309970109724,
+        "log": "artifacts/build61-final/native-factor-references.log",
+        "logSHA256": "f1d33137e9c509ac75eeed818da2835cb4cb85f98eee3083f3e1dbb0f1685a18"
+      },
+      {
+        "name": "native-sturm-references",
+        "argv": [
+          "python3",
+          "script/test_polynomial_real_root_count.py"
+        ],
+        "exitCode": 0,
+        "elapsedSeconds": 0.5607400750013767,
+        "log": "artifacts/build61-final/native-sturm-references.log",
+        "logSHA256": "87e2fa7ce561ced5c6afb59df36cbf2ade17ed5b0203eb6a06bfe976fa962104"
+      },
+      {
+        "name": "native-normal-references",
+        "argv": [
+          "python3",
+          "script/test_normal_tail_native.py"
+        ],
+        "exitCode": 0,
+        "elapsedSeconds": 0.4831073050008854,
+        "log": "artifacts/build61-final/native-normal-references.log",
+        "logSHA256": "5ee398e1e44b92255fb04c66ce42f2cf2a8b89edd537f89caa67d9779ba12ac0"
+      },
+      {
+        "name": "native-rational-references",
+        "argv": [
+          "python3",
+          "script/test_rational_projection_native.py"
+        ],
+        "exitCode": 0,
+        "elapsedSeconds": 0.7973910099972272,
+        "log": "artifacts/build61-final/native-rational-references.log",
+        "logSHA256": "52a530b0bc208456b9121f78b3bf98d35a3913ef8931a70c7389ad5b4c536382"
+      },
+      {
+        "name": "native-flint-function-checks",
+        "argv": [
+          "python3",
+          "script/test_native_flint_functions.py"
+        ],
+        "exitCode": 0,
+        "elapsedSeconds": 1.2070368489949033,
+        "log": "artifacts/build61-final/native-flint-function-checks.log",
+        "logSHA256": "77879b27f50e3f767bb3b303e79510c79dfaf9aff4dab92274c94b6040227b6d"
+      },
+      {
+        "name": "executable-references",
+        "argv": [
+          "python3",
+          "script/run_reference_checks.py"
+        ],
+        "exitCode": 0,
+        "elapsedSeconds": 23.2381450249959,
+        "log": "artifacts/build61-final/executable-references.log",
+        "logSHA256": "444baad1fcfcde0de543cf0cc875b6d39a18871abfda963ccbe4787c9d6e0628"
+      },
+      {
+        "name": "repository-check",
+        "argv": [
+          "python3",
+          "script/check_repository.py"
+        ],
+        "exitCode": 0,
+        "elapsedSeconds": 0.09425722000014503,
+        "log": "artifacts/build61-final/repository-check.log",
+        "logSHA256": "d53e93f397580e1d142566cd789879ed05c98616afbea51a6f44b6149c3f1c17"
+      },
+      {
+        "name": "coverage-check",
+        "argv": [
+          "python3",
+          "script/test_coverage_gate.py"
+        ],
+        "exitCode": 0,
+        "elapsedSeconds": 0.3569831500062719,
+        "log": "artifacts/build61-final/coverage-check.log",
+        "logSHA256": "e29abfd392713ebcc743ce84596a56e959f1d6b8445b0098fa9be53b99e183d6"
+      }
+    ],
+    "scope": "Actual local Linux/shared verification only; native and physical acceptance remain pending.",
+    "sourceFingerprintAfter": "8e2f602b8349658ad68cd7ed6cf3159dc4273ce1ebb1bb17dcaf2359667fabb2",
+    "finishedAt": "2026-12-31T05:12:42.067581+00:00",
+    "passed": true
+  },
+  "XCTest": {
+    "tests": 977,
+    "failures": 0,
+    "skipped": 0
+  },
+  "SwiftTesting": {
+    "tests": 65,
+    "failures": 0,
+    "skipped": 0
+  },
+  "references": {
+    "schemaVersion": 1,
+    "startedAt": "2026-12-31T05:12:18.381654+00:00",
+    "sourceCommit": "4d43219f1fb40c28121b6be009de2cb322ba2bc9",
+    "sourceFingerprint": "8e2f602b8349658ad68cd7ed6cf3159dc4273ce1ebb1bb17dcaf2359667fabb2",
+    "version": {
+      "major": 0,
+      "minor": 1,
+      "patch": 0,
+      "prerelease": [
+        "beta",
+        "1"
+      ],
+      "build": 61,
+      "product": "Axiom",
+      "marketing": "0.1.0",
+      "semver": "0.1.0-beta.1",
+      "tag": "v0.1.0-beta.1",
+      "title": "Axiom 0.1.0 Beta 1",
+      "channel": "beta"
+    },
+    "worktreeChanges": [],
+    "results": [
+      {
+        "script": "script/test_interfaces.py",
+        "command": [
+          "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+          "/workspace/scratch/043efd7648fb/Axiom/script/test_interfaces.py"
+        ],
+        "exitCode": 0,
+        "elapsedSeconds": 5.981885118002538,
+        "log": "artifacts/protocol/reference-logs/test_interfaces.log",
+        "logSHA256": "27c25d7a21fc0db4ca7c208b59c797068a7eee52f338a23c16c4b45c734b8a99"
+      },
+      {
+        "script": "script/test_precision_reference.py",
+        "command": [
+          "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+          "/workspace/scratch/043efd7648fb/Axiom/script/test_precision_reference.py"
+        ],
+        "exitCode": 0,
+        "elapsedSeconds": 1.4450705740018748,
+        "log": "artifacts/protocol/reference-logs/test_precision_reference.log",
+        "logSHA256": "c0821fb76a4d582f72e9eab4f964f2cce401e77c64450fa6840ae87232613ac0"
+      },
+      {
+        "script": "script/test_rational_projection_reference.py",
+        "command": [
+          "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+          "/workspace/scratch/043efd7648fb/Axiom/script/test_rational_projection_reference.py"
+        ],
+        "exitCode": 0,
+        "elapsedSeconds": 0.45465095501276664,
+        "log": "artifacts/protocol/reference-logs/test_rational_projection_reference.log",
+        "logSHA256": "3cfc818e20ae5b323253bb3f06d13d81214b97db55509b039366ec7fdf62aa90"
+      },
+      {
+        "script": "script/test_linear_algebra_reference.py",
+        "command": [
+          "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+          "/workspace/scratch/043efd7648fb/Axiom/script/test_linear_algebra_reference.py"
+        ],
+        "exitCode": 0,
+        "elapsedSeconds": 1.1964356340031372,
+        "log": "artifacts/protocol/reference-logs/test_linear_algebra_reference.log",
+        "logSHA256": "a8634cd64813b0f0946bb866be7b117367c80f6dda3bdb9bc35667a88abd2481"
+      },
+      {
+        "script": "script/test_distribution_moments_reference.py",
+        "command": [
+          "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+          "/workspace/scratch/043efd7648fb/Axiom/script/test_distribution_moments_reference.py"
+        ],
+        "exitCode": 0,
+        "elapsedSeconds": 1.1658960339991609,
+        "log": "artifacts/protocol/reference-logs/test_distribution_moments_reference.log",
+        "logSHA256": "c61fcf16b6756c33ab00b753fc814f85a662cd82cecf39f8a071c1cbaf9b7af4"
+      },
+      {
+        "script": "script/test_distribution_density_reference.py",
+        "command": [
+          "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+          "/workspace/scratch/043efd7648fb/Axiom/script/test_distribution_density_reference.py"
+        ],
+        "exitCode": 0,
+        "elapsedSeconds": 0.3966626530018402,
+        "log": "artifacts/protocol/reference-logs/test_distribution_density_reference.log",
+        "logSHA256": "27d97d783b96a4aca96da983c7380221acc3aa28aa68bed706cf442005c0b23d"
+      },
+      {
+        "script": "script/test_normal_tail_reference.py",
+        "command": [
+          "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+          "/workspace/scratch/043efd7648fb/Axiom/script/test_normal_tail_reference.py"
+        ],
+        "exitCode": 0,
+        "elapsedSeconds": 0.3253716879989952,
+        "log": "artifacts/protocol/reference-logs/test_normal_tail_reference.log",
+        "logSHA256": "e43dd865a0429eb3716d11ddb4c446f336349035f16ac88b860e287b66014e14"
+      },
+      {
+        "script": "script/test_formula_context_reference.py",
+        "command": [
+          "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+          "/workspace/scratch/043efd7648fb/Axiom/script/test_formula_context_reference.py"
+        ],
+        "exitCode": 0,
+        "elapsedSeconds": 1.661119074007729,
+        "log": "artifacts/protocol/reference-logs/test_formula_context_reference.log",
+        "logSHA256": "58260c6699677a2677a66a8a03b2719000e4aaab68d571c6a0edc48afc7e6098"
+      },
+      {
+        "script": "script/test_recognized_latex_reference.py",
+        "command": [
+          "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+          "/workspace/scratch/043efd7648fb/Axiom/script/test_recognized_latex_reference.py"
+        ],
+        "exitCode": 0,
+        "elapsedSeconds": 0.2558543369959807,
+        "log": "artifacts/protocol/reference-logs/test_recognized_latex_reference.log",
+        "logSHA256": "cf91067d0592583e1d81240d8765b212f630ef44799a8e34ed54824b27a1bb3b"
+      },
+      {
+        "script": "script/test_scope_boundary_reference.py",
+        "command": [
+          "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+          "/workspace/scratch/043efd7648fb/Axiom/script/test_scope_boundary_reference.py"
+        ],
+        "exitCode": 0,
+        "elapsedSeconds": 0.989642920991173,
+        "log": "artifacts/protocol/reference-logs/test_scope_boundary_reference.log",
+        "logSHA256": "c557351723cd0a6782f8b24ffcd7b442d502ef74471db8c24cdcbf3e7838b577"
+      },
+      {
+        "script": "script/test_exact_geometry_reference.py",
+        "command": [
+          "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+          "/workspace/scratch/043efd7648fb/Axiom/script/test_exact_geometry_reference.py"
+        ],
+        "exitCode": 0,
+        "elapsedSeconds": 0.3640584999957355,
+        "log": "artifacts/protocol/reference-logs/test_exact_geometry_reference.log",
+        "logSHA256": "f273fe66dd24c1f2474c24a9ae820709fe42002926f40e43ed4c35ca6ab4627f"
+      },
+      {
+        "script": "script/test_complex_hyperbolic_reference.py",
+        "command": [
+          "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+          "/workspace/scratch/043efd7648fb/Axiom/script/test_complex_hyperbolic_reference.py"
+        ],
+        "exitCode": 0,
+        "elapsedSeconds": 0.6841046170011396,
+        "log": "artifacts/protocol/reference-logs/test_complex_hyperbolic_reference.log",
+        "logSHA256": "4031aeff3475b57b25cefe02f77d2aeefd6a3d559046d1f1c58fbb7fa88fc773"
+      },
+      {
+        "script": "script/test_complex_elementary_reference.py",
+        "command": [
+          "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+          "/workspace/scratch/043efd7648fb/Axiom/script/test_complex_elementary_reference.py"
+        ],
+        "exitCode": 0,
+        "elapsedSeconds": 0.8456295390060404,
+        "log": "artifacts/protocol/reference-logs/test_complex_elementary_reference.log",
+        "logSHA256": "6388730d0f9f75b7addd5b1ec7403dcdf1d4f9410fcae26ecd9cd5e87c96f629"
+      },
+      {
+        "script": "script/test_complex_arithmetic_reference.py",
+        "command": [
+          "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+          "/workspace/scratch/043efd7648fb/Axiom/script/test_complex_arithmetic_reference.py"
+        ],
+        "exitCode": 0,
+        "elapsedSeconds": 0.3402291100064758,
+        "log": "artifacts/protocol/reference-logs/test_complex_arithmetic_reference.log",
+        "logSHA256": "58b58de40cb8378af3597ff06f1028a7ce12da93deae7c2fa8ad4dd29614b374"
+      },
+      {
+        "script": "script/test_polynomial_factor_reference.py",
+        "command": [
+          "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+          "/workspace/scratch/043efd7648fb/Axiom/script/test_polynomial_factor_reference.py"
+        ],
+        "exitCode": 0,
+        "elapsedSeconds": 0.6260594680061331,
+        "log": "artifacts/protocol/reference-logs/test_polynomial_factor_reference.log",
+        "logSHA256": "7edc5fad76ff7f485d5615d0f5ebc7e670096eb52d6738ab6322898c0807f26c"
+      },
+      {
+        "script": "script/test_native_polynomial_solve_reference.py",
+        "command": [
+          "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+          "/workspace/scratch/043efd7648fb/Axiom/script/test_native_polynomial_solve_reference.py"
+        ],
+        "exitCode": 0,
+        "elapsedSeconds": 0.4376476769975852,
+        "log": "artifacts/protocol/reference-logs/test_native_polynomial_solve_reference.log",
+        "logSHA256": "bba3f73794fe75823e9260600111006a4a569e510021f035a9c827149aaf3414"
+      },
+      {
+        "script": "script/test_list_control_reference.py",
+        "command": [
+          "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+          "/workspace/scratch/043efd7648fb/Axiom/script/test_list_control_reference.py"
+        ],
+        "exitCode": 0,
+        "elapsedSeconds": 0.4395162849978078,
+        "log": "artifacts/protocol/reference-logs/test_list_control_reference.log",
+        "logSHA256": "0c0c49982d9cc0dd181c469fc4869f18db8ada941630bc02a477768a79348ad3"
+      },
+      {
+        "script": "script/test_conditional_component_shapes.py",
+        "command": [
+          "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+          "/workspace/scratch/043efd7648fb/Axiom/script/test_conditional_component_shapes.py"
+        ],
+        "exitCode": 0,
+        "elapsedSeconds": 0.44983391600544564,
+        "log": "artifacts/protocol/reference-logs/test_conditional_component_shapes.log",
+        "logSHA256": "ea75a958a8808213be15e0255a05aff23d25b6963dbdb76f6d5100fa99b6a65e"
+      },
+      {
+        "script": "script/test_nested_control_shapes.py",
+        "command": [
+          "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+          "/workspace/scratch/043efd7648fb/Axiom/script/test_nested_control_shapes.py"
+        ],
+        "exitCode": 0,
+        "elapsedSeconds": 0.4295672860025661,
+        "log": "artifacts/protocol/reference-logs/test_nested_control_shapes.log",
+        "logSHA256": "56432caaa1a117264e0272ac7b8e66ddbfc16c8db8d4aa324805e72215c3fc11"
+      },
+      {
+        "script": "script/test_arc_intersections_reference.py",
+        "command": [
+          "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+          "/workspace/scratch/043efd7648fb/Axiom/script/test_arc_intersections_reference.py"
+        ],
+        "exitCode": 0,
+        "elapsedSeconds": 0.7499602559983032,
+        "log": "artifacts/protocol/reference-logs/test_arc_intersections_reference.log",
+        "logSHA256": "dbc5aea2bad071f7fb7e1f471ad6dc0b6b13e9c2e428af7303548d59762629c0"
+      },
+      {
+        "script": "script/test_conic_precision_reference.py",
+        "command": [
+          "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+          "/workspace/scratch/043efd7648fb/Axiom/script/test_conic_precision_reference.py"
+        ],
+        "exitCode": 0,
+        "elapsedSeconds": 0.43726073601283133,
+        "log": "artifacts/protocol/reference-logs/test_conic_precision_reference.log",
+        "logSHA256": "59d8058e79e157973c5fbb8704fed836b6ce2261389643ffe521da0abb9395d2"
+      },
+      {
+        "script": "script/test_factored_conic_reference.py",
+        "command": [
+          "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+          "/workspace/scratch/043efd7648fb/Axiom/script/test_factored_conic_reference.py"
+        ],
+        "exitCode": 0,
+        "elapsedSeconds": 0.5071245769941015,
+        "log": "artifacts/protocol/reference-logs/test_factored_conic_reference.log",
+        "logSHA256": "89d9c6818713c80af99d8ae6d586d81a45dbcea6f96fd6fe45a67368f9ad6eb8"
+      },
+      {
+        "script": "script/test_small_eigen_reference.py",
+        "command": [
+          "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+          "/workspace/scratch/043efd7648fb/Axiom/script/test_small_eigen_reference.py"
+        ],
+        "exitCode": 0,
+        "elapsedSeconds": 0.4728802660101792,
+        "log": "artifacts/protocol/reference-logs/test_small_eigen_reference.log",
+        "logSHA256": "56ca42b8d4c8b4d7f038062a3b065b2fcbe8a08e0d7f4e87a2fa8c300d3f5823"
+      },
+      {
+        "script": "script/test_student_workflow.py",
+        "command": [
+          "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+          "/workspace/scratch/043efd7648fb/Axiom/script/test_student_workflow.py",
+          "--output",
+          "/workspace/scratch/043efd7648fb/Axiom/artifacts/student-workflow/runs/59b07258a17c48a9a0f8af3f44b10a6e"
+        ],
+        "exitCode": 0,
+        "elapsedSeconds": 2.4913890329917194,
+        "log": "artifacts/protocol/reference-logs/test_student_workflow.log",
+        "logSHA256": "cb2111c73c5401f13c8e856e88296901d84a85c815c4e5d0e4c63f06e9abacc4"
+      }
+    ],
+    "scope": "Independent actual executable checks; not native UI or complete feature acceptance.",
+    "finishedAt": "2026-12-31T05:12:41.573663+00:00",
+    "passed": true
+  },
+  "rationalReferences": {
+    "caseCount": 45,
+    "cliPassed": 45,
+    "mcpPassed": 45,
+    "passed": true,
+    "verificationIssues": [],
+    "binarySHA256": {
+      "axiom": "99f6de35aca0de64c3e685dc133caf67b7cfe02edf26fd918034831bdbf261bf",
+      "axiom-mcp": "fe9a5c98c54fa7f670c2c6d66966992d3884762c417097e3f0c9201a1580bfd7"
+    }
+  },
+  "rationalNative": {
+    "passed": true,
+    "caseCount": 61,
+    "passedCount": 61
+  },
+  "moduleCheckpoints": [
+    "Docs/Evidence/Build61-TargetedResults.json",
+    "Docs/Evidence/Build58-NativeCIResults.json"
+  ],
+  "coverage": {
+    "originalRequirementCount": 358,
+    "pendingFinalAcceptance": 358,
+    "automatedStates": {
+      "partial_pass": 172,
+      "not_run": 185,
+      "failed": 1
+    }
+  },
+  "releaseGate": {
+    "status": "blocked",
+    "log": "artifacts/build61-final/release-gate.log"
+  },
+  "validationArchive": {
+    "path": "Docs/Evidence/Build61-Validation.zip",
+    "bytes": 648836,
+    "sha256": "5e50a7c24ace705effe1c39bee28b95c6df08aa7eb532e6a4f02f745d8a05e09",
+    "members": 94,
+    "entries": [
+      {
+        "path": "artifacts/arc-intersections/ReferenceResults.json",
+        "sha256": "a4a8c33623e5f115db7cdcd042a305fa15b58f0ef8e0faca3fdb86a660fec478"
+      },
+      {
+        "path": "artifacts/build61-final/Commands.json",
+        "sha256": "d06c2569cc6f00c024f4a222efe5eeb329b269b2ead06da89d25c68a34a5f7b3"
+      },
+      {
+        "path": "artifacts/build61-final/coverage-check.log",
+        "sha256": "e29abfd392713ebcc743ce84596a56e959f1d6b8445b0098fa9be53b99e183d6"
+      },
+      {
+        "path": "artifacts/build61-final/coverage-final.log",
+        "sha256": "e29abfd392713ebcc743ce84596a56e959f1d6b8445b0098fa9be53b99e183d6"
+      },
+      {
+        "path": "artifacts/build61-final/executable-references.log",
+        "sha256": "444baad1fcfcde0de543cf0cc875b6d39a18871abfda963ccbe4787c9d6e0628"
+      },
+      {
+        "path": "artifacts/build61-final/native-dependency-check.log",
+        "sha256": "9e6cd21ccd7f85da9060e16740c22db76f5170d26515b54a3deda9ab648e28ff"
+      },
+      {
+        "path": "artifacts/build61-final/native-factor-references.log",
+        "sha256": "f1d33137e9c509ac75eeed818da2835cb4cb85f98eee3083f3e1dbb0f1685a18"
+      },
+      {
+        "path": "artifacts/build61-final/native-flint-function-checks.log",
+        "sha256": "77879b27f50e3f767bb3b303e79510c79dfaf9aff4dab92274c94b6040227b6d"
+      },
+      {
+        "path": "artifacts/build61-final/native-math-references.log",
+        "sha256": "966cfc08c7ec71e334fce5a46463ce3e3032e65b7c94095b323b7e9254fd53d3"
+      },
+      {
+        "path": "artifacts/build61-final/native-normal-references.log",
+        "sha256": "5ee398e1e44b92255fb04c66ce42f2cf2a8b89edd537f89caa67d9779ba12ac0"
+      },
+      {
+        "path": "artifacts/build61-final/native-rational-references.log",
+        "sha256": "52a530b0bc208456b9121f78b3bf98d35a3913ef8931a70c7389ad5b4c536382"
+      },
+      {
+        "path": "artifacts/build61-final/native-sturm-references.log",
+        "sha256": "87e2fa7ce561ced5c6afb59df36cbf2ade17ed5b0203eb6a06bfe976fa962104"
+      },
+      {
+        "path": "artifacts/build61-final/release-gate.log",
+        "sha256": "7fb8c3b7147cf198e5ff86489c731e1e0fda24a419e324a0fac7f1311ee68b69"
+      },
+      {
+        "path": "artifacts/build61-final/repository-check.log",
+        "sha256": "d53e93f397580e1d142566cd789879ed05c98616afbea51a6f44b6149c3f1c17"
+      },
+      {
+        "path": "artifacts/build61-final/repository-final.log",
+        "sha256": "d53e93f397580e1d142566cd789879ed05c98616afbea51a6f44b6149c3f1c17"
+      },
+      {
+        "path": "artifacts/build61-final/shared-tests-swift-testing.xml",
+        "sha256": "1222951fe36326753618e449595d59b7b07425bf6fc917bd608e80483eae1fd9"
+      },
+      {
+        "path": "artifacts/build61-final/shared-tests.xml",
+        "sha256": "20cba9663caa13364deb9aee12113e1d2e44d5065036b198d4f5f735e763f50a"
+      },
+      {
+        "path": "artifacts/build61-final/swift-tests.log",
+        "sha256": "2f847aab48fb2fa4524c55b2b0b5a2e13653e8368dd248e911d546f45fcf4270"
+      },
+      {
+        "path": "artifacts/build61-final/swiftmath-check.log",
+        "sha256": "5531e79bd1c1d0cc1324ce685d19a4ac4948208e7611c0ad3a77406a8c078b94"
+      },
+      {
+        "path": "artifacts/complex/ComplexArithmeticResults.json",
+        "sha256": "e66f54c216487d072ede90cb8ae66574127fa6afd351b8a4664efdac4ff3ebc4"
+      },
+      {
+        "path": "artifacts/complex/ComplexElementaryResults.json",
+        "sha256": "b371410662939dba40d5635177a0489b6526e2706f169f2dc3d73087b9e4f837"
+      },
+      {
+        "path": "artifacts/complex/ComplexHyperbolicResults.json",
+        "sha256": "6f1d99bd21aba8c94a3a99d817188292107cf55b9a3fd7259ed13de04994c513"
+      },
+      {
+        "path": "artifacts/conic-precision/ReferenceResults.json",
+        "sha256": "7c25873b42e294db2140b959ec9baff22bbd4988b2be8e71cf332772db33f6e7"
+      },
+      {
+        "path": "artifacts/coverage/CoverageGateResults.json",
+        "sha256": "a9847fdce9ee002d32bc1d1d8c294cd10bd8bcc31cea87012778820378a8ccef"
+      },
+      {
+        "path": "artifacts/distribution-density/ReferenceResults.json",
+        "sha256": "78472d9b114defde6459996b6426a65b57278cdba0acd4da8af53e73c331076e"
+      },
+      {
+        "path": "artifacts/distribution-moments/MomentReferenceResults.json",
+        "sha256": "d52d6eed162969cb75a175088823b13c5f4576eff2fff1adb753e47c23a9205b"
+      },
+      {
+        "path": "artifacts/exact-geometry/ReferenceResults.json",
+        "sha256": "ace56ac5aa5a6ce1d1d84c9465f76b9ebb4fd108d72fbcc5f4bb8bb7986e01d9"
+      },
+      {
+        "path": "artifacts/factored-conic-intersections/ReferenceResults.json",
+        "sha256": "50e02343ad05bf12b6972f21080529be5ed227f986e1a7db068b6c47fb1e36d3"
+      },
+      {
+        "path": "artifacts/formula-context/FunctionContextReferenceResults.json",
+        "sha256": "db32c4a45d2de91a209213a9f1fdacde7d9cd5fa81a2597174d085211e6374db"
+      },
+      {
+        "path": "artifacts/linear-algebra/ScalingReferenceResults.json",
+        "sha256": "0e84aeca7354338132ab6a2561cfba00134cf6f84a5808cdc899781bf91b0da5"
+      },
+      {
+        "path": "artifacts/list-control-reference/ReferenceResults.json",
+        "sha256": "c33395994a4b476f73344124fba97c48c49f50089770539cc587bc23baf40f2c"
+      },
+      {
+        "path": "artifacts/list-control-shape/ReferenceResults.json",
+        "sha256": "caf7ed4e76b0ab1dcf1b2186b6a6bd5d67ded60cb4ed0fb00e272b51127cb3ff"
+      },
+      {
+        "path": "artifacts/native-flint-functions/Results.json",
+        "sha256": "601ae26ba0f25a6d3c38af788519bc6d39c12665ad1aefc4e8f7f9e1fff33814"
+      },
+      {
+        "path": "artifacts/native-flint-functions/arb_hypgeom.log",
+        "sha256": "46b78270f989490c320f4e6ee2afa51e8df1384164bd1da899e108929280ddc3"
+      },
+      {
+        "path": "artifacts/native-flint-functions/fmpz_poly.log",
+        "sha256": "c5949e055f74a30b8e1747cc00400224350cd2cd11c4725eab3160a0d21ed39e"
+      },
+      {
+        "path": "artifacts/native-math/IndependentReferenceResults.json",
+        "sha256": "966cfc08c7ec71e334fce5a46463ce3e3032e65b7c94095b323b7e9254fd53d3"
+      },
+      {
+        "path": "artifacts/native-polynomial-solve/ReferenceResults.json",
+        "sha256": "037dea9d7e22eff6b35c04b8bf8d64e70e5205fc0bad76d508e3127b352083a3"
+      },
+      {
+        "path": "artifacts/nested-control-shape/ReferenceResults.json",
+        "sha256": "be34ba28706ee2dc2bc14ad906d97d169e0cecfc89159daf4bada4fbd3dd7b03"
+      },
+      {
+        "path": "artifacts/normal-tail-native/NativeResults.json",
+        "sha256": "9c85587113180cd4832da60e0e6518b5bdca727593b734ec80e265c7a45263b8"
+      },
+      {
+        "path": "artifacts/normal-tail/ReferenceResults.json",
+        "sha256": "62c7db7eee447d7463d8dbdf6e27a4d2b02f6a5d7cb2fc94d532b81c5ca3b9ac"
+      },
+      {
+        "path": "artifacts/polynomial-factor-native/NativeResults.json",
+        "sha256": "72a9bd9fec2d1bb5a984d3c0c22c8a52595c40407ae09c641b07f755d2d546fd"
+      },
+      {
+        "path": "artifacts/polynomial-factor/ReferenceResults.json",
+        "sha256": "698f594f79d27f9a549750534f5f13e100af359b8c6b8cd8c5ae924d637b814b"
+      },
+      {
+        "path": "artifacts/polynomial-real-root-count/Results.json",
+        "sha256": "cf5e2715ef6144ba4e4d8095743be394b644b4bede008264bdab45c3d6a61beb"
+      },
+      {
+        "path": "artifacts/precision/BoundaryReferenceResults.json",
+        "sha256": "87b38bc9537b87a0c1a81e0979d2e6882cfe494b4f69641cc12dad1b3322efa8"
+      },
+      {
+        "path": "artifacts/protocol/InterfaceResults.json",
+        "sha256": "86deeca9a2efb88c2b89e3441a435de45e0221c9155e342ac4998b9affd36812"
+      },
+      {
+        "path": "artifacts/protocol/ReferenceSuiteResults-first-attempt.json",
+        "sha256": "cc6d9fa83c13e3fc88174c332e465ba3cc0b46cc891e46157973c625d8119986"
+      },
+      {
+        "path": "artifacts/protocol/ReferenceSuiteResults.json",
+        "sha256": "ded37408253984b864d0f8f4056eef921e4efa0ff69472370f1c9c4dbbfb495f"
+      },
+      {
+        "path": "artifacts/protocol/reference-logs/test_arc_intersections_reference.log",
+        "sha256": "dbc5aea2bad071f7fb7e1f471ad6dc0b6b13e9c2e428af7303548d59762629c0"
+      },
+      {
+        "path": "artifacts/protocol/reference-logs/test_complex_arithmetic_reference.log",
+        "sha256": "58b58de40cb8378af3597ff06f1028a7ce12da93deae7c2fa8ad4dd29614b374"
+      },
+      {
+        "path": "artifacts/protocol/reference-logs/test_complex_elementary_reference.log",
+        "sha256": "6388730d0f9f75b7addd5b1ec7403dcdf1d4f9410fcae26ecd9cd5e87c96f629"
+      },
+      {
+        "path": "artifacts/protocol/reference-logs/test_complex_hyperbolic_reference.log",
+        "sha256": "4031aeff3475b57b25cefe02f77d2aeefd6a3d559046d1f1c58fbb7fa88fc773"
+      },
+      {
+        "path": "artifacts/protocol/reference-logs/test_conditional_component_shapes.log",
+        "sha256": "ea75a958a8808213be15e0255a05aff23d25b6963dbdb76f6d5100fa99b6a65e"
+      },
+      {
+        "path": "artifacts/protocol/reference-logs/test_conic_precision_reference.log",
+        "sha256": "59d8058e79e157973c5fbb8704fed836b6ce2261389643ffe521da0abb9395d2"
+      },
+      {
+        "path": "artifacts/protocol/reference-logs/test_distribution_density_reference.log",
+        "sha256": "27d97d783b96a4aca96da983c7380221acc3aa28aa68bed706cf442005c0b23d"
+      },
+      {
+        "path": "artifacts/protocol/reference-logs/test_distribution_moments_reference.log",
+        "sha256": "c61fcf16b6756c33ab00b753fc814f85a662cd82cecf39f8a071c1cbaf9b7af4"
+      },
+      {
+        "path": "artifacts/protocol/reference-logs/test_exact_geometry_reference.log",
+        "sha256": "f273fe66dd24c1f2474c24a9ae820709fe42002926f40e43ed4c35ca6ab4627f"
+      },
+      {
+        "path": "artifacts/protocol/reference-logs/test_factored_conic_reference.log",
+        "sha256": "89d9c6818713c80af99d8ae6d586d81a45dbcea6f96fd6fe45a67368f9ad6eb8"
+      },
+      {
+        "path": "artifacts/protocol/reference-logs/test_formula_context_reference.log",
+        "sha256": "58260c6699677a2677a66a8a03b2719000e4aaab68d571c6a0edc48afc7e6098"
+      },
+      {
+        "path": "artifacts/protocol/reference-logs/test_interfaces.log",
+        "sha256": "27c25d7a21fc0db4ca7c208b59c797068a7eee52f338a23c16c4b45c734b8a99"
+      },
+      {
+        "path": "artifacts/protocol/reference-logs/test_linear_algebra_reference.log",
+        "sha256": "a8634cd64813b0f0946bb866be7b117367c80f6dda3bdb9bc35667a88abd2481"
+      },
+      {
+        "path": "artifacts/protocol/reference-logs/test_list_control_reference.log",
+        "sha256": "0c0c49982d9cc0dd181c469fc4869f18db8ada941630bc02a477768a79348ad3"
+      },
+      {
+        "path": "artifacts/protocol/reference-logs/test_native_polynomial_solve_reference.log",
+        "sha256": "bba3f73794fe75823e9260600111006a4a569e510021f035a9c827149aaf3414"
+      },
+      {
+        "path": "artifacts/protocol/reference-logs/test_nested_control_shapes.log",
+        "sha256": "56432caaa1a117264e0272ac7b8e66ddbfc16c8db8d4aa324805e72215c3fc11"
+      },
+      {
+        "path": "artifacts/protocol/reference-logs/test_normal_tail_reference.log",
+        "sha256": "e43dd865a0429eb3716d11ddb4c446f336349035f16ac88b860e287b66014e14"
+      },
+      {
+        "path": "artifacts/protocol/reference-logs/test_polynomial_factor_reference.log",
+        "sha256": "7edc5fad76ff7f485d5615d0f5ebc7e670096eb52d6738ab6322898c0807f26c"
+      },
+      {
+        "path": "artifacts/protocol/reference-logs/test_precision_reference.log",
+        "sha256": "c0821fb76a4d582f72e9eab4f964f2cce401e77c64450fa6840ae87232613ac0"
+      },
+      {
+        "path": "artifacts/protocol/reference-logs/test_rational_projection_reference.log",
+        "sha256": "3cfc818e20ae5b323253bb3f06d13d81214b97db55509b039366ec7fdf62aa90"
+      },
+      {
+        "path": "artifacts/protocol/reference-logs/test_recognized_latex_reference.log",
+        "sha256": "cf91067d0592583e1d81240d8765b212f630ef44799a8e34ed54824b27a1bb3b"
+      },
+      {
+        "path": "artifacts/protocol/reference-logs/test_scope_boundary_reference.log",
+        "sha256": "c557351723cd0a6782f8b24ffcd7b442d502ef74471db8c24cdcbf3e7838b577"
+      },
+      {
+        "path": "artifacts/protocol/reference-logs/test_small_eigen_reference.log",
+        "sha256": "56ca42b8d4c8b4d7f038062a3b065b2fcbe8a08e0d7f4e87a2fa8c300d3f5823"
+      },
+      {
+        "path": "artifacts/protocol/reference-logs/test_student_workflow.log",
+        "sha256": "cb2111c73c5401f13c8e856e88296901d84a85c815c4e5d0e4c63f06e9abacc4"
+      },
+      {
+        "path": "artifacts/rational-projection-native/Results.json",
+        "sha256": "aadf8c307c88843ea00382f62893aa90ffcfcdeb378147637a698cf48d488d3e"
+      },
+      {
+        "path": "artifacts/rational-projection/ReferenceResults.json",
+        "sha256": "4cdf228211638f18cd09cbbd29bf5b6b5994d82090ec144e803560a276874406"
+      },
+      {
+        "path": "artifacts/recognized-latex/ReferenceResults.json",
+        "sha256": "f1f73622cc18a3c335316d4364102e8f02c7a9c3ce19c1277d3d444cf3f653e8"
+      },
+      {
+        "path": "artifacts/scope-boundaries/ReferenceResults.json",
+        "sha256": "431c5e6b9c31a1fc3827f6fe6dea2b2c824efec19a9cb82669945e06d1289461"
+      },
+      {
+        "path": "artifacts/small-eigen/ReferenceResults.json",
+        "sha256": "66ea90d5902e18e1a34f5b59f5be2613afd49027bbfb682cda73e1294b1bb63b"
+      },
+      {
+        "path": "artifacts/student-workflow/runs/59b07258a17c48a9a0f8af3f44b10a6e/Results.json",
+        "sha256": "8ac7365547f6614d845fbd6bc3a6b42624842d9f0defabc76999de0779241f3e"
+      },
+      {
+        "path": "artifacts/student-workflow/runs/59b07258a17c48a9a0f8af3f44b10a6e/created-by-cli/before-reopen-graph-1.svg",
+        "sha256": "d34837f85cbf09b4ac4f4b61bc60f1a15ad4a5d3b1aaa25441a4faed0af711d8"
+      },
+      {
+        "path": "artifacts/student-workflow/runs/59b07258a17c48a9a0f8af3f44b10a6e/created-by-cli/before-reopen-graph-2.svg",
+        "sha256": "0c4f415060f0eb88a729a78eb2653158e2bd1b8b4b090052eddb33a33eb555d2"
+      },
+      {
+        "path": "artifacts/student-workflow/runs/59b07258a17c48a9a0f8af3f44b10a6e/created-by-cli/cross-protocol-reopen-graph-1.svg",
+        "sha256": "d34837f85cbf09b4ac4f4b61bc60f1a15ad4a5d3b1aaa25441a4faed0af711d8"
+      },
+      {
+        "path": "artifacts/student-workflow/runs/59b07258a17c48a9a0f8af3f44b10a6e/created-by-cli/cross-protocol-reopen-graph-2.svg",
+        "sha256": "0c4f415060f0eb88a729a78eb2653158e2bd1b8b4b090052eddb33a33eb555d2"
+      },
+      {
+        "path": "artifacts/student-workflow/runs/59b07258a17c48a9a0f8af3f44b10a6e/created-by-cli/fresh-writer-reopen-graph-1.svg",
+        "sha256": "d34837f85cbf09b4ac4f4b61bc60f1a15ad4a5d3b1aaa25441a4faed0af711d8"
+      },
+      {
+        "path": "artifacts/student-workflow/runs/59b07258a17c48a9a0f8af3f44b10a6e/created-by-cli/fresh-writer-reopen-graph-2.svg",
+        "sha256": "0c4f415060f0eb88a729a78eb2653158e2bd1b8b4b090052eddb33a33eb555d2"
+      },
+      {
+        "path": "artifacts/student-workflow/runs/59b07258a17c48a9a0f8af3f44b10a6e/created-by-cli/student-intersections.axiom",
+        "sha256": "930dd2efb247895b162b466266766fb29a67bd7bbcaadbba112f0442ff9f4c4d"
+      },
+      {
+        "path": "artifacts/student-workflow/runs/59b07258a17c48a9a0f8af3f44b10a6e/created-by-cli/student-intersections.axiom.lock",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "artifacts/student-workflow/runs/59b07258a17c48a9a0f8af3f44b10a6e/created-by-mcp/before-reopen-graph-1.svg",
+        "sha256": "d34837f85cbf09b4ac4f4b61bc60f1a15ad4a5d3b1aaa25441a4faed0af711d8"
+      },
+      {
+        "path": "artifacts/student-workflow/runs/59b07258a17c48a9a0f8af3f44b10a6e/created-by-mcp/before-reopen-graph-2.svg",
+        "sha256": "0c4f415060f0eb88a729a78eb2653158e2bd1b8b4b090052eddb33a33eb555d2"
+      },
+      {
+        "path": "artifacts/student-workflow/runs/59b07258a17c48a9a0f8af3f44b10a6e/created-by-mcp/cross-protocol-reopen-graph-1.svg",
+        "sha256": "d34837f85cbf09b4ac4f4b61bc60f1a15ad4a5d3b1aaa25441a4faed0af711d8"
+      },
+      {
+        "path": "artifacts/student-workflow/runs/59b07258a17c48a9a0f8af3f44b10a6e/created-by-mcp/cross-protocol-reopen-graph-2.svg",
+        "sha256": "0c4f415060f0eb88a729a78eb2653158e2bd1b8b4b090052eddb33a33eb555d2"
+      },
+      {
+        "path": "artifacts/student-workflow/runs/59b07258a17c48a9a0f8af3f44b10a6e/created-by-mcp/fresh-writer-reopen-graph-1.svg",
+        "sha256": "d34837f85cbf09b4ac4f4b61bc60f1a15ad4a5d3b1aaa25441a4faed0af711d8"
+      },
+      {
+        "path": "artifacts/student-workflow/runs/59b07258a17c48a9a0f8af3f44b10a6e/created-by-mcp/fresh-writer-reopen-graph-2.svg",
+        "sha256": "0c4f415060f0eb88a729a78eb2653158e2bd1b8b4b090052eddb33a33eb555d2"
+      },
+      {
+        "path": "artifacts/student-workflow/runs/59b07258a17c48a9a0f8af3f44b10a6e/created-by-mcp/student-intersections.axiom",
+        "sha256": "ae520441b2f47f72906df698df08c1ee387a70c1ab1657000eec041872ddfdd4"
+      },
+      {
+        "path": "artifacts/student-workflow/runs/59b07258a17c48a9a0f8af3f44b10a6e/created-by-mcp/student-intersections.axiom.lock",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "dependency/BuildReceipt.json",
+        "sha256": "48a5be345e5dbc92e0151a1491981372a016a1aec1cf8c13ba5ce6d886ff51e2"
+      }
+    ]
+  },
+  "scope": "Same-source Linux shared verification only. Earlier native Build58 evidence belongs to its separate source. No current-source Mac, UI, physical, whole-scope or release acceptance."
+}

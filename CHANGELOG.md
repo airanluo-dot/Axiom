@@ -1,5 +1,91 @@
 # Changelog
 
+## Axiom 0.1.0 Beta 1
+
+First public trial for Apple Silicon and macOS 27. The initial baseline includes
+offline exact and numerical mathematics, structured formula editing, 2D and
+3D graphing, geometric constructions, statistical plots, local document
+management, printed and handwritten formula suggestions with correction, and
+shared CLI and MCP interfaces. The app includes an editable graph example,
+offline guides and source schemas. Complex determinants, inverses and row reduction keep
+exact real fractions through elimination. Matrix inversion distinguishes
+singularity, rounding limits and resource bounds. Centered planar transformations
+retain coordinates even when the intermediate offset is outside binary64 range.
+Area evaluation also handles real ellipses in implicit quadratic form.
+
+See the [release notes](Docs/ReleaseNotes/v0.1.0-beta.1.md) for installation,
+signature status, supported workflows and trial limitations.
+
+## Internal development history
+
+The following entries describe individual engineering builds and the evidence
+available at the time. They were not separately published.
+
+## Axiom 0.1.0 Beta 1 development (unreleased)
+
+- Keep inserted radicals distinct from custom function names, including
+  subscripts and Unicode primes. Preserve exact coordinates across graph edits.
+- Support statistical graph expressions, saved display options, SVG export,
+  exact bin membership and box-plot fences. Retain conics under extreme scales.
+- Add searchable local guidance and editable examples. Keep directory results
+  inside the selected workspace and support revealing a saved file in Finder.
+- Inspect the actual mounted DMG and extracted ZIP before publication. A
+  development build or automated check does not constitute a release.
+
+## 0.1.0 Beta 1 development — Build 63 candidate (unreleased, verification pending)
+
+- Preserve both parallel histories, including the existing native setup,
+  scientific/matrix, collection-shape and centered-conic repairs.
+- Use the general exact-rational projection for normal bounds/probabilities,
+  retaining the original domain and collapsed-endpoint rules.
+- Verify source observation and raster provenance when selecting a local
+  handwriting formula candidate; retain explicit correction and original strokes.
+- Keep the canonical version generator in both CI jobs and expose the FLINT
+  installation identity receipt in the native log.
+- No new local Swift, native, UI or physical acceptance is claimed. The executor
+  disconnected during integration; source-specific CI must verify this candidate.
+  All 358 original final acceptance states remain pending.
+
+## 0.1.0 Beta 1 development — cloud integration (unreleased)
+
+- Preserve the domain of exact inputs near trigonometric poles, integer arguments
+  and logarithm bases. Evaluate roots and small hyperbolic tails with native libraries.
+- Plot typed or corrected equations together. Inspect their intersections using
+  the selected block in the native inspector, App Intent, CLI or MCP.
+- Use MPFR enclosures to subtract normal probabilities before rounding. Preserve
+  representable interval masses and reject collapsed exact endpoints.
+- Keep original PencilKit observations when recognition returns no text. Offer a
+  separately sourced local formula suggestion for stacked handwritten fractions
+  and let the user inspect, select and correct it.
+- Check the relocated CLI and MCP fraction candidates, source drawing, actual
+  native calls and evaluation before and after a simulated manual correction.
+
+## 0.1.0 Beta 1 development — Build 61 (unreleased)
+
+- Preserve complete exact rational inputs through existing GMP/MPFR projections and supported whole-function rounding, including representable small components and domain boundaries. Actual new CLI/MCP references pass45/45 each and C ABI checks61/61.
+- Retain original PencilKit evidence while adding separately sourced real local formula candidates from the same original strokes. Keep raw LaTeX, explicit correction, incomplete-output and source diagnostics. New native recognition results remain pending.
+- Add a real native student XCUITest target for typing, plotting, intersections, native saving/reopening and read-only helper verification. Wire independent mathematical, recognition and UI diagnostics without treating a failed step as acceptance.
+- Complete Linux verification passes977 XCTest+65 Swift Testing and24 executable reference suites. Both initial test compilation failures remain archived. Mac/UI/physical and all358 final requirement acceptances remain pending; no release has been published.
+
+## 0.1.0 Beta 1 development — Build 60 (unreleased)
+
+- Add bounded exact conic intersections using the existing native factors and FLINT Sturm-zero predicates; preserve arc membership, distinct points, exact incidence and unresolved-case diagnostics.
+- Preserve subnormal normal tail probabilities and two-sided z probabilities before final rounding; use locked Arb erfcinv for enclosed normal quantiles and affine transforms.
+- Repair the factor verification script's Git metadata access under the container's observed ownership mismatch, preserving the original failed CI record.
+- Actual shared verification passes965 XCTest+58 Swift Testing and23 independent executable suites. New conic and normal fixed cases pass25/25 and50/50 per CLI/MCP respectively. Native Mac, UI, physical and complete358-requirement acceptance remain pending.
+
+## 0.1.0 Beta 1 development — Build 59 (unreleased)
+
+- Reuse verified FLINT rational factors in equation solving while preserving
+  original-domain, exact interval, multiplicity and candidate validation rules.
+- Retain all sibling branches in learning derivations; expose the actual factor
+  identity without inventing backend-internal steps. Higher-degree unresolved
+  branches remain incomplete.
+- Preserve the original missing/incomplete Build58 outputs. Actual shared
+  validation passes 35 targeted tests, CLI/MCP each 17/17 new references, and the
+  complete 945 XCTest + 58 Swift Testing / 21-suite run. Native and physical
+  acceptance remain pending, and all original 358 requirements are retained.
+
 ## Internal Build 58 — same unreleased Beta 1 target
 
 - Integrated fixed FLINT 3.6.0 ordinary rational-polynomial factorization through

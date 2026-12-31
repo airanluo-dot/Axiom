@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 1,
+  "sourceCommit": "cea46e9ae39b9e5369bbc7612ece83d8583f817b",
+  "sourceFingerprint": "016322939bc48d004efa7dda278a90a6fe9966e1603d530e77b2dbf556b2643f",
+  "build": 64,
+  "environment": {
+    "system": "Darwin",
+    "machine": "arm64",
+    "platform": "macOS-27.0.1-arm64-arm-64bit-Mach-O",
+    "macos": "27.0.1",
+    "xcode": "Xcode 27.1\nBuild version 27A9275",
+    "sdk": "27.0",
+    "hw.model": "VirtualMac2,1",
+    "hw.memsize": "7516192768"
+  },
+  "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52928668157",
+  "job": "https://github.com/airanluo-dot/Axiom/actions/runs/52928668157/job/163865844225",
+  "execution": "Debug Apple Silicon development package. Actual XCUITest on VirtualMac2,1. Typed input only. Physical testing and OCR acceptance are separate and remain pending.",
+  "passed": true,
+  "receipt": {
+    "path": "UIResults.json",
+    "sha256": "d1bd107d07467ae8cd80caaa79224b4f3f20baa6b25e1f41334a33abe7d38deb",
+    "status": "passed"
+  },
+  "steps": [
+    "new",
+    "type-two-formulas",
+    "draw-two-curves",
+    "show-exact-intersections",
+    "system-save-panel",
+    "close",
+    "system-open-panel",
+    "read-both-editors",
+    "recheck-intersections-and-canvas",
+    "preserve-file-bytes"
+  ],
+  "typedExpressions": [
+    "y=(x²−4)/2",
+    "y=x+2"
+  ],
+  "intersections": [
+    "交点，横坐标 -2，纵坐标 0，已证明",
+    "交点，横坐标 4，纵坐标 6，已证明"
+  ],
+  "windowFrame": [
+    0,
+    31,
+    1024,
+    677
+  ],
+  "canvasFrame": [
+    212,
+    315,
+    532,
+    354
+  ],
+  "diagnosticsFrame": [
+    212,
+    670,
+    532,
+    38
+  ],
+  "documentSHA256": "ac069d62b6cc3df98c496636d72d28d788245d55cd48c9f3c84d735812f013e1",
+  "identicalCanvasPNG": true,
+  "canvasSHA256": "ec5c3278beca20f77daaa40ad5dbc3f2cfdc5cff24d361d2bf7ddef8f5ac9e31",
+  "probesPerCanvas": [
+    19,
+    19
+  ],
+  "cliAndMCPReadbackPassed": true,
+  "documentMutationOperations": [],
+  "resourceDigests": {
+    "Axiom": "225bdf8be82f5f84be23b28e445e9b3baf9a987f202289f4ca3726543e51db38",
+    "axiom": "b5a4016ba2cce99941fdd3614c520eec572dcce4dbac9ff4125d183397ecfebe",
+    "axiom-mcp": "257a4a9d35143bd8ff3b9cf9899a5bb4f895d27284b63da3708ce849fb7e9e25"
+  },
+  "artifacts": [
+    {
+      "path": "Docs/Evidence/Cloud-Student-cea46e9.zip",
+      "sha256": "f9c609881fafc2690f485e768e3f891d3e72012cadcf876c4acd1ecf394e4080",
+      "bytes": 1578564,
+      "url": "https://github.com/airanluo-dot/Axiom/actions/runs/52928668157/artifacts/18316020872"
+    },
+    {
+      "path": "Docs/Evidence/Cloud-Student-cea46e9.xcresults.zip",
+      "sha256": "30fc84a3f67f91ecff590643f540852e36c01eb1eb4acdca207e07b4a8f20c54",
+      "bytes": 6269293,
+      "url": "https://github.com/airanluo-dot/Axiom/actions/runs/52928668157/artifacts/18315976042"
+    }
+  ],
+  "humanMacAcceptance": "pending",
+  "fullBetaAcceptance": "pending"
+}

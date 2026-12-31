@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "recordedUTC": "2026-12-31T10:12:34.206807+00:00",
+  "version": {
+    "major": 0,
+    "minor": 1,
+    "patch": 0,
+    "prerelease": [
+      "beta",
+      "1"
+    ],
+    "build": 66,
+    "product": "Axiom",
+    "marketing": "0.1.0",
+    "semver": "0.1.0-beta.1",
+    "tag": "v0.1.0-beta.1",
+    "title": "Axiom 0.1.0 Beta 1",
+    "channel": "beta"
+  },
+  "branch": "codex/cloud-computation-20261231",
+  "parentCommit": "c49e3e10305a6f07063ef75579e7ea7fa8917815",
+  "sourceFingerprint": "0ba8651d588fb4035475ee651361f2ee7124d0e31c7b0f5776d4666ef000a768",
+  "platform": "Linux x86_64",
+  "swift": "Swift version 6.2 (swift-6.2-RELEASE)\nTarget: x86_64-unknown-linux-gnu",
+  "commands": [
+    "swiftc -frontend -parse -target arm64-apple-macosx27.0 Sources/AxiomApp/Views/{Plot2DView,NativePlotTraceAccessibility,WorkspaceInspector}.swift Tests/AxiomAppTests/NativePlotTraceTests.swift Tests/AxiomStudentUITests/StudentWorkflowUITests.swift",
+    "python3 script/test_native_student_ui.py --check-configuration",
+    "swift test --parallel --filter 'PlotInteractionTests|DragSourceTests|PointInspectionTests|NativeStudentPlotWorkflowTests|WorkspaceInteractionTests|GraphAnalysisTests' --xunit-output artifacts/drag66.xml",
+    "swift build --product axiom",
+    "swift build --product axiom-mcp",
+    "python3 script/test_drag_source_reference.py",
+    "python3 script/test_student_workflow.py --output artifacts/drag-source/student",
+    "python3 script/test_interfaces.py"
+  ],
+  "summary": "Both helpers went from 0/7 to 7/7 verified drag and readback pairs. Mouse coordinates keep the shortest round-tripping decimal, while an untouched 1/3 or a higher-precision decimal keeps its exact value. A keyboard step now acts directly on graph coordinates. The points inspector uses the same point and axis bindings as plot.interaction. Thirty-four selected XCTest methods, both student cross-reads and the real interface checks passed.",
+  "details": {
+    "originalNativeResult": "Docs/Evidence/Cloud-NativeRun-506b355.json",
+    "testCorrection": "The first test incorrectly treated the old pixel-reprojected x coordinate 3.1999995410890527 as direct +0.2. Retained its failed output and both cases separately. IEEE addition gives 3.199999541089052 (0x400999995c018a36). No tolerance was added.",
+    "appChanges": "Use a hit-transparent AppKit background behind SwiftUI instead of disabling hit testing across the accessibility view. Check isEnabled, point-specific inspector and no expanded fractions in the live test."
+  },
+  "nativeUIExecuted": false,
+  "releaseAcceptance": "pending",
+  "requirements": {
+    "PLOT2-012": "Mouse and keyboard destinations, nested list identity, untouched exact axes and no intermediate screen rounding.",
+    "PLOT2-013": "Reopened coordinates verified by binary64 bit patterns across extremes, including subnormals.",
+    "NATIVE-006": "Portable keyboard projection arithmetic. The updated focus and inspector assertions require a new native test."
+  },
+  "files": [
+    {
+      "path": "logs/drag66-before.json",
+      "bytes": 183871,
+      "sha256": "1889dd5a61052322f41a4ec7a9e08a3987990ae2643989f33c66ea2d663d7a61"
+    },
+    {
+      "path": "logs/dragInitial66.log",
+      "bytes": 56841,
+      "sha256": "00fd1cc57d2597257701a37f0ee6899c9fbb831461975ed87537153abcf99bab"
+    },
+    {
+      "path": "logs/dragInitial66.xml.orig",
+      "bytes": 2824,
+      "sha256": "453723d209da4f7daa7dbdb91a7047f395425c8f241d79e6b2fee372e3bbdc93"
+    },
+    {
+      "path": "logs/drag66-first.log",
+      "bytes": 7811,
+      "sha256": "2ef538669d0f684c0687f92445fe326f5e618d72684cfd05266e463aa4c45ffc"
+    },
+    {
+      "path": "artifacts/drag66.xml",
+      "bytes": 5761,
+      "sha256": "f82a5edd6986f55a924a27b1b408b333e2ed6a968ec3f9fc9cedc10edc08f8b0"
+    },
+    {
+      "path": "artifacts/drag-source/ReferenceResults.json",
+      "bytes": 172431,
+      "sha256": "d738bcb4157d6333f583f36e8eee094739bd0a6b5edb2625ba6b46e1c065ac0d"
+    },
+    {
+      "path": "artifacts/drag-source/student/Results.json",
+      "bytes": 585954,
+      "sha256": "35550c9a5fcb38016aa97572af7699e691d4c63e818785118f0ab2a76c8fbcbc"
+    },
+    {
+      "path": "artifacts/protocol/InterfaceResults.json",
+      "bytes": 240607,
+      "sha256": "7731f7df0ad94046bfea3bbbd8706c6c6c70eac1f6f41bebad9650b9bce9ccad"
+    }
+  ],
+  "archive": {
+    "path": "Docs/Evidence/Cloud-PointCoordinates66.zip",
+    "sha256": "d67ba56e3c9f77cbfadc5d414958ec4767f79435d92ef8bc804701502715219d",
+    "bytes": 74695
+  }
+}

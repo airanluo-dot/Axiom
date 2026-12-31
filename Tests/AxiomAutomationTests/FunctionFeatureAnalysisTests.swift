@@ -4,6 +4,30 @@ import AxiomDocument
 @testable import AxiomAutomation
 
 final class FunctionFeatureAnalysisTests: XCTestCase {
+    func testCollidingDisplayCoordinatesRetainAllZerosAndIntersections() throws {
+        let expression = "(x-1)*((x-1)^2-2e-40)"
+        let result = try FunctionFeatureAnalyzer.analyze(expression, engine: MathEngine(), interval: 0.5...1.5, comparisons: ["0"])
+        XCTAssertEqual(result.zeros?.roots, [1, 1, 1])
+        let compared = try XCTUnwrap(result.comparisons.first)
+        XCTAssertEqual(compared.solution?.roots, [1, 1, 1])
+        for points in [result.keyPoints.filter { $0.kind == .zero }, compared.points] {
+            XCTAssertEqual(points.count, 3)
+            XCTAssertEqual(points.map(\.x), [1, 1, 1])
+            XCTAssertEqual(points.compactMap(\.exactX), ["1"])
+            XCTAssertEqual(points.filter(\.isProven).count, 1,
+                           "The rational root's exact substitution cannot certify either rounded neighbor")
+        }
+    }
+
+    func testNearOneFeatureCoordinatesUseTheCertifiedRationalProjection() throws {
+        let result = try FunctionFeatureAnalyzer.analyze("x-0.9999999999999999", engine: MathEngine(),
+                                                         interval: -1...2, comparisons: ["0"])
+        let x = Double(1).nextDown
+        XCTAssertEqual(result.keyPoints.filter { $0.kind == .zero }.map(\.x), [x])
+        XCTAssertEqual(result.comparisons.first?.points.map(\.x), [x])
+        XCTAssertEqual(result.keyPoints.first { $0.kind == .verticalIntercept }?.y, -x)
+    }
+
     func testPolynomialExtremaAndStationaryInflectionHaveDistinctProofs() throws {
         let cases: [(String, FunctionFeaturePoint.Kind)] = [
             ("x^2", .localMinimum), ("-x^2", .localMaximum), ("x^4", .localMinimum), ("x^3", .stationaryInflection)

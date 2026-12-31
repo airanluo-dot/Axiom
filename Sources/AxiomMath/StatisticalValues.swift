@@ -10,6 +10,15 @@ public struct MathDistribution: Codable, Sendable, Equatable, CustomStringConver
     public let parameters: [Double]
     public let values: [Double]
     public let weights: [Double]
+    /// Original typed atoms and weights of an expression-defined discrete law.
+    /// Legacy numerical definitions continue to encode only values/weights.
+    public private(set) var discreteSource: DiscreteSource?
+    package let discreteMeasure: FiniteMeasure?
+
+    public static func == (lhs: Self, rhs: Self) -> Bool {
+        lhs.family == rhs.family && lhs.parameters == rhs.parameters &&
+        lhs.values == rhs.values && lhs.weights == rhs.weights && lhs.discreteSource == rhs.discreteSource
+    }
 
     public init(family: Family, parameters: [Double] = [], values: [Double] = [], weights: [Double] = []) throws {
         guard parameters.allSatisfy(\.isFinite), values.allSatisfy(\.isFinite), weights.allSatisfy(\.isFinite) else { throw MathError.domain("Distribution parameters must be finite") }
@@ -24,16 +33,66 @@ public struct MathDistribution: Codable, Sendable, Equatable, CustomStringConver
         case .geometric: valid = parameters.count == 1 && (0...1).contains(parameters[0])
         case .gamma, .beta, .f: valid = parameters.count == 2 && parameters[0] > 0 && parameters[1] > 0
         case .discrete:
-            let total = weights.reduce(0, +)
-            valid = parameters.isEmpty && !values.isEmpty && values.count <= 100_000 && values.count == weights.count && weights.allSatisfy({ $0 >= 0 }) && total > 0 && total.isFinite
+            valid = parameters.isEmpty && !values.isEmpty && values.count <= 100_000 && values.count == weights.count
+                && weights.allSatisfy({ $0 >= 0 }) && weights.contains(where: { $0 > 0 })
         }
         guard valid, family == .discrete || values.isEmpty && weights.isEmpty else { throw MathError.domain("Invalid \(family.rawValue) distribution parameters") }
         self.family = family; self.parameters = parameters; self.values = values; self.weights = weights
+        discreteSource = nil
+        discreteMeasure = family == .discrete ? try FiniteMeasure(values: values, weights: weights) : nil
     }
-    private enum CodingKeys: String, CodingKey { case family, parameters, values, weights }
+
+    package init(discreteValues: [MathValue], weights: [MathValue]? = nil) throws {
+        try self.init(source: DiscreteSource(values: discreteValues, weights: weights))
+    }
+
+    private init(source: DiscreteSource) throws {
+        guard source.values.count <= 100_000 else { throw MathError.resourceLimit("Discrete support exceeds 100000 values") }
+        family = .discrete
+        parameters = []
+        discreteMeasure = try FiniteMeasure(source: source)
+        discreteSource = source
+        let support = try source.projected(source.values, support: true)
+        let masses = try source.projected(source.weights, support: false)
+        // The legacy view is a pair. Never expose partial or mismatched
+        // arrays if representing either side would collapse distinct data.
+        values = masses.isEmpty ? [] : support
+        weights = support.isEmpty ? [] : masses
+    }
+
+    private enum CodingKeys: String, CodingKey { case family, parameters, values, weights, discreteSource }
     public init(from decoder: Decoder) throws {
         let c = try decoder.container(keyedBy: CodingKeys.self)
-        try self.init(family: c.decode(Family.self, forKey: .family), parameters: c.decodeIfPresent([Double].self, forKey: .parameters) ?? [], values: c.decodeIfPresent([Double].self, forKey: .values) ?? [], weights: c.decodeIfPresent([Double].self, forKey: .weights) ?? [])
+        let family = try c.decode(Family.self, forKey: .family)
+        let parameters = try c.decodeIfPresent([Double].self, forKey: .parameters) ?? []
+        let values = try c.decodeIfPresent([Double].self, forKey: .values) ?? []
+        let weights = try c.decodeIfPresent([Double].self, forKey: .weights) ?? []
+        if let source = try c.decodeIfPresent(DiscreteSource.self, forKey: .discreteSource) {
+            let validated = try MathDistribution(source: source)
+            guard family == .discrete, parameters.isEmpty,
+                  values.elementsEqual(validated.values, by: { $0.bitPattern == $1.bitPattern }),
+                  weights.elementsEqual(validated.weights, by: { $0.bitPattern == $1.bitPattern }) else {
+                throw MathError.domain("Discrete parameter projections do not match the supplied source")
+            }
+            self = validated
+        } else {
+            try self.init(family: family, parameters: parameters, values: values, weights: weights)
+        }
+    }
+
+    /// Adding optional provenance must not change an existing random stream
+    /// when the legacy binary64 arrays already encoded every value exactly.
+    func simulationIdentity() throws -> Self {
+        guard let source = discreteSource, values.count == source.values.count, weights.count == source.weights.count else { return self }
+        for (inputs, projected) in [(source.values, values), (source.weights, weights)] {
+            for (input, number) in zip(inputs, projected) {
+                try Task.checkCancellation()
+                if case .exact(let rational) = input, try Rational(exactBinary64: number) != rational { return self }
+            }
+        }
+        var result = self
+        result.discreteSource = nil
+        return result
     }
     public var description: String {
         let name: String
@@ -45,7 +104,7 @@ public struct MathDistribution: Codable, Sendable, Equatable, CustomStringConver
         case .binomial: name = "binomialdist"
         case .poisson: name = "poissondist"
         case .geometric: name = "geodist"
-        case .discrete: return "discretedist(\(values), \(weights))"
+        case .discrete: return discreteSource?.description ?? "discretedist(\(values), \(weights))"
         case .exponential: name = "exponentialdist"
         case .gamma: name = "gammadist"
         case .beta: name = "betadist"
@@ -161,7 +220,11 @@ extension MathEngine {
         if let expectedCount {
             let values = try result.requireList()
             guard values.count == expectedCount else { throw MathError.dimensionMismatch("The distribution backend returned the wrong number of samples") }
-            for value in values { _ = try value.requireReal() }
+            for value in values {
+                try Task.checkCancellation()
+                if distribution.family == .discrete, case .exact = value { continue }
+                _ = try value.requireReal()
+            }
         }
         return result
     }

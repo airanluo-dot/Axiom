@@ -1,0 +1,108 @@
+{
+  "schemaVersion": 1,
+  "recordedUTC": "2026-12-31T08:13:09.144160+00:00",
+  "version": {
+    "major": 0,
+    "minor": 1,
+    "patch": 0,
+    "prerelease": [
+      "beta",
+      "1"
+    ],
+    "build": 65,
+    "product": "Axiom",
+    "marketing": "0.1.0",
+    "semver": "0.1.0-beta.1",
+    "tag": "v0.1.0-beta.1",
+    "title": "Axiom 0.1.0 Beta 1",
+    "channel": "beta"
+  },
+  "branch": "codex/cloud-computation-20261231",
+  "parentCommit": "dda195efc438647d2e3d05ab2b5119ccffdd7281",
+  "sourceFingerprint": "b356659928261fa519fb9a5ad0809d0eaaa2d7acba3ae648eec3d7d6cd17aebd",
+  "platform": "Linux x86_64",
+  "swift": "Swift version 6.2 (swift-6.2-RELEASE)\nTarget: x86_64-unknown-linux-gnu",
+  "commands": [
+    "python3 script/version.py",
+    "python3 script/build_native_math.py --check",
+    "python3 script/verify_swiftmath.py",
+    "python3 script/test_native_student_evidence.py",
+    "python3 script/test_student_attachments.py",
+    "python3 script/test_native_student_artifact_replay.py --output artifacts/native-student-artifact-replay/combined-65",
+    "python3 script/test_native_student_ui.py --check-configuration",
+    "swift test --parallel --filter 'Student|Formula|WorkspaceRadian|Version|NativePlot|DocumentTests|SharedContext|Editor' --xunit-output artifacts/transport-integrated.xml",
+    "swift build --product axiom",
+    "swift build --product axiom-mcp",
+    "python3 script/test_interfaces.py",
+    "python3 script/test_workspace_radians.py",
+    "python3 script/test_student_workflow.py --output artifacts/student-workflow/combined-65",
+    "python3 script/verify_native_student_document.py /workspace/scratch/student_5cc/artifacts/native-student-ui/Documents/StudentWorkflow.axiom --binary-dir .build/debug --output artifacts/student-stored/Build65ReadbackResults.json"
+  ],
+  "summary": "Merged 459f31d including Build 65 metadata and retained the failed historical Mac run. The current XCUITest keeps diagnostics in memory and still requires NSSavePanel to create the actual file. Current and historical parsers share strict identity checks. Linux passed 16 current controls, 12 historical methods, the unchanged seven-file failed archive replay, 116 XCTest and 22 Swift Testing cases. Both Build 65 helpers also read the actual UI-saved file with unchanged bytes and passed the two cross-protocol student workflows.",
+  "details": {
+    "mergedHistory": "459f31d997af2330e3236a7d91e56d1a52760f41",
+    "historicalMacRun": "https://github.com/airanluo-dot/Axiom/actions/runs/52922162200",
+    "teacherControl": "Historical archive status was failed and remains failed. No UI executed here.",
+    "actualMacFile": "https://github.com/airanluo-dot/Axiom/actions/runs/52925381794/artifacts/18315130861",
+    "transferLimit": "The separate 146479248-byte xcresults bundle for 5cc1db4 exceeded the 32 MiB connector limit. Direct GitHub CLI artifact storage access was forbidden. The original small evidence archive was digest-verified and is the only 5cc1db4 download used here."
+  },
+  "nativeUIExecuted": false,
+  "releaseAcceptance": "pending",
+  "requirements": {
+    "INPUT-010": "Newer 5cc1db4 Mac input and reopen preserved literal Unicode. Retained 820f5017 failure and replayed its original seven files.",
+    "NATIVE-006": "The historical failures remain linked. Verified both keyboard-entered formulas on 5cc1db4, with separate canvas width failure.",
+    "AGENT-020": "Read-only Build 65 Linux helpers opened the Mac-authored file without modification."
+  },
+  "files": [
+    {
+      "path": "artifacts/transport-integrated.xml",
+      "bytes": 18772,
+      "sha256": "ecb106e7dd29967c36448a614b12e13cd1c763a25ef29fd18e6b873efe0d978b"
+    },
+    {
+      "path": "artifacts/transport-integrated-swift-testing.xml",
+      "bytes": 3240,
+      "sha256": "9200bf4067d44f41f1a027f6b97ca467789fad454e577a953dd8c1490648fa14"
+    },
+    {
+      "path": "artifacts/protocol/InterfaceResults.json",
+      "bytes": 130056,
+      "sha256": "ec53daf1eb76cfcaf871d2e3d5a5869599bde1e4697ec2f58bb4945e302fd6e2"
+    },
+    {
+      "path": "artifacts/workspace-radians/ReferenceResults.json",
+      "bytes": 225358,
+      "sha256": "8a1837071735e463255f25901ed9cb6c23c341c2264f72e21ae5ae1850f28456"
+    },
+    {
+      "path": "artifacts/student-workflow/combined-65/Results.json",
+      "bytes": 589498,
+      "sha256": "81a2488cb4ec5540947d437f58cb810b94318eab22ea46049c0da6480a529bfd"
+    },
+    {
+      "path": "artifacts/student-stored/Build65ReadbackResults.json",
+      "bytes": 141242,
+      "sha256": "bad192c242c2282240620f6765c2296d91d6b902df705c5708e61e595513cf70"
+    },
+    {
+      "path": "logs/combined-65-controls.log",
+      "bytes": 7423,
+      "sha256": "73060c9a8519c0777f2c2390051d8ea994ffbecd9d8fb44e705f03d46f92e9d3"
+    },
+    {
+      "path": "logs/transport-integrated-first.log",
+      "bytes": 17902,
+      "sha256": "deac9683d61dc0c2912ffd70ad60e473168d425148b613240fc14b676d5d2880"
+    },
+    {
+      "path": "logs/legacy-65-replay.json",
+      "bytes": 3081,
+      "sha256": "ccec71d94676ec41a0c09c71d465e4d30b896b88f1f132750d3e586c65afa7c6"
+    }
+  ],
+  "archive": {
+    "path": "Docs/Evidence/Cloud-StudentTransport65.zip",
+    "sha256": "31e7860232305b9b2d40ae15f79995820fbd5c078f2b87075ac5c485bfa134b3",
+    "bytes": 85293
+  }
+}

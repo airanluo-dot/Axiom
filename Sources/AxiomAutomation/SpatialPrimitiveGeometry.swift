@@ -204,13 +204,24 @@ public enum SpatialPrimitiveGeometry {
         vertices.reserveCapacity(2 + (resolution - 1) * longitudeCount)
         normals.reserveCapacity(2 + (resolution - 1) * longitudeCount)
         triangles.reserveCapacity(2 * longitudeCount * (resolution - 1))
+        // Integer lattice indices determine the quadrants exactly. A libm
+        // cos(π/2) residual multiplied by a large radius can otherwise move
+        // the equator many orders of magnitude away from its actual plane.
+        let directions: [(sine: Double, cosine: Double)] = (0..<longitudeCount).map { index in
+            let phase = (4 * index).quotientAndRemainder(dividingBy: longitudeCount)
+            if phase.remainder == 0 {
+                let cardinal: [(Double, Double)] = [(0,1), (1,0), (0,-1), (-1,0)]
+                return cardinal[phase.quotient]
+            }
+            let angle = 2 * Double.pi * Double(index) / Double(longitudeCount)
+            return (sin(angle), cos(angle))
+        }
         for latitude in 1..<resolution {
             try Task.checkCancellation()
-            let theta = Double.pi * Double(latitude) / Double(resolution)
-            let sine = sin(theta), cosine = cos(theta)
+            let vertical = directions[latitude]
             for longitude in 0..<longitudeCount {
-                let phi = 2 * Double.pi * Double(longitude) / Double(longitudeCount)
-                let normal = Point3D(x: sine * cos(phi), y: sine * sin(phi), z: cosine)
+                let horizontal = directions[longitude]
+                let normal = Point3D(x: vertical.sine * horizontal.cosine, y: vertical.sine * horizontal.sine, z: vertical.cosine)
                 let vertex = Point3D(x: center.x + radius * normal.x, y: center.y + radius * normal.y, z: center.z + radius * normal.z)
                 guard vertex.isFinite else { throw PlotError.invalidArgument("A sphere vertex exceeds the plotting number range") }
                 let radial = Point3D(x: (vertex.x-center.x)/radius, y: (vertex.y-center.y)/radius, z: (vertex.z-center.z)/radius)

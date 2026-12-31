@@ -1,0 +1,197 @@
+{
+  "schemaVersion": 1,
+  "originalNativeCI": {
+    "sourceCommit": "1d0745ae81c70933db1561661dfa92bdc8ed5745",
+    "sourceFingerprint": "9fd44a8aa7817d43f5826e749b760906cfeb98e23df8dd398f22439124452971",
+    "build": 58,
+    "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52898681523",
+    "job": "https://github.com/airanluo-dot/Axiom/actions/runs/52898681523/job/163767874247",
+    "artifact": "https://github.com/airanluo-dot/Axiom/actions/runs/52898681523/artifacts/18303219617",
+    "archive": "Docs/Evidence/Build58-Native-CI.zip",
+    "sha256": "aca6fe4ff60b9f52b194ed0d9e6d32a445a32edf864492dddf5240cd7b787f39",
+    "conclusion": "failure",
+    "system": "arm64 macOS 27.0.1, Xcode 27.1, SDK 27.0, Apple Swift 6.4",
+    "XCTest": {
+      "cases": 967,
+      "failures": [],
+      "errors": 0,
+      "skipped": 0
+    },
+    "SwiftTesting": {
+      "cases": 109,
+      "failures": [
+        "Expectation failed: result.layoutCandidates?.first { $0.kind == \"fraction\" } (error)"
+      ],
+      "errors": 0,
+      "skipped": 0
+    },
+    "nativeTestHosts": [
+      {
+        "identified": true,
+        "status": "failed",
+        "executions": 9
+      },
+      {
+        "identified": true,
+        "status": "passed",
+        "executions": 9
+      }
+    ],
+    "nativeCrashReports": 0,
+    "relocation": "passed",
+    "interfaces": {
+      "suites": 20,
+      "passed": true
+    },
+    "ComplexHyperbolic": {
+      "nativePassed": 98,
+      "nativeCaseCount": 98,
+      "cliPassed": 94,
+      "mcpPassed": 94,
+      "machineCaseCount": 94,
+      "passed": true
+    },
+    "ComplexElementary": {
+      "nativePassed": 140,
+      "nativeCaseCount": 140,
+      "cliPassed": 140,
+      "mcpPassed": 140,
+      "machineCaseCount": 140,
+      "passed": true
+    },
+    "ComplexArithmetic": {
+      "cliPassed": 36,
+      "mcpPassed": 36,
+      "machineCaseCount": 36,
+      "passed": true
+    },
+    "formulaBundle": {
+      "recognitionChecks": {
+        "checked": 12,
+        "passed": 12
+      },
+      "mathematicalChecks": {
+        "checked": 20,
+        "passed": 20
+      },
+      "incompleteChecks": {
+        "checked": 2,
+        "passed": 2
+      },
+      "drawingRecognitionChecks": {
+        "checked": 2,
+        "passed": 2
+      },
+      "drawingMathematicalChecks": {
+        "checked": 4,
+        "passed": 4
+      }
+    },
+    "handwriting": {
+      "wholeTextReturned": false,
+      "missingQueriedText": 3,
+      "tokens": 0,
+      "candidates": 0,
+      "registeredPoints": 27,
+      "pointCount": 27,
+      "sameDrawing": true,
+      "coremlRawLatex": "\\frac { 2 } { 3 }",
+      "inputSHA256": "cd9fd60b087c08c0a7268d535fd992236914e668d6838d38ca3de5af634c878f",
+      "packaged": [
+        {
+          "name": "stroke-text-cli",
+          "exit": 0,
+          "source": "pencilkit-strokes",
+          "textReturned": false,
+          "candidateCount": 0,
+          "fractionCandidateCount": 0,
+          "formulaComplete": null,
+          "formulaTermination": null
+        },
+        {
+          "name": "stroke-text-mcp",
+          "exit": 0,
+          "source": "pencilkit-strokes",
+          "textReturned": false,
+          "candidateCount": 0,
+          "fractionCandidateCount": 0,
+          "formulaComplete": null,
+          "formulaTermination": null
+        },
+        {
+          "name": "stroke-formula-cli",
+          "exit": 0,
+          "source": "coreml-formula-drawing",
+          "textReturned": true,
+          "candidateCount": 0,
+          "fractionCandidateCount": 0,
+          "formulaComplete": true,
+          "formulaTermination": "end-token"
+        },
+        {
+          "name": "stroke-formula-mcp",
+          "exit": 0,
+          "source": "coreml-formula-drawing",
+          "textReturned": true,
+          "candidateCount": 0,
+          "fractionCandidateCount": 0,
+          "formulaComplete": true,
+          "formulaTermination": "end-token"
+        },
+        {
+          "name": "derived-image-formula-cli",
+          "exit": 0,
+          "source": "coreml-formula-image",
+          "textReturned": true,
+          "candidateCount": 0,
+          "fractionCandidateCount": 0,
+          "formulaComplete": true,
+          "formulaTermination": "end-token"
+        },
+        {
+          "name": "derived-image-formula-mcp",
+          "exit": 0,
+          "source": "coreml-formula-image",
+          "textReturned": true,
+          "candidateCount": 0,
+          "fractionCandidateCount": 0,
+          "formulaComplete": true,
+          "formulaTermination": "end-token"
+        }
+      ]
+    },
+    "vision": {
+      "printed-text": {
+        "recognitionLevel": "fast",
+        "text": "Axiom 12345",
+        "layoutCandidates": []
+      },
+      "printed-two-dimensional": {
+        "recognitionLevel": "fast",
+        "text": "x+1\nx+1",
+        "layoutCandidates": []
+      }
+    },
+    "scope": "Original Build 58 archived data only. One archived handwriting drawing. The empty PencilKit responses and the independent Core ML proposal came from distinct calls. Physical use and general OCR are pending."
+  },
+  "portableReplay": {
+    "observedAtUTC": "2026-12-31T04:52:04.395653+00:00",
+    "branch": "codex/cloud-integration-20261231",
+    "implementationParent": "697d1ac62e52ea64a39d23ae8370aeb0f0ca9327",
+    "sourceFingerprint": "4d31694119203cd88b317bdf07d5ffa5441779433339f458e9d6874ad6b3fedf",
+    "toolchain": "Swift version 6.2 (swift-6.2-RELEASE)\nTarget: x86_64-unknown-linux-gnu",
+    "archive": "Docs/Evidence/Cloud-StrokeRecovery.zip",
+    "sha256": "74c714899de1f62000a35e0bb3efa411ba646add6b3053e1a97d8135b6974e36",
+    "priorSource": "437573a67b0f74ffc5447e9f47a624e85883eb3b",
+    "priorRecomputedCandidates": 0,
+    "targetedSwiftTests": 20,
+    "rejectedInvalidTranscripts": 16,
+    "actualHelperMathChecks": 8,
+    "newNativeRecognitionExecuted": false,
+    "simulatedManualEdit": true,
+    "commands": [
+      "swift test --filter 'archivedPencilKit|drawingProposal|onlyOneCompleteFraction|cancelledStrokeFormula|StrokeLayoutRecognitionTests|MathLayoutRecognitionTests|NativeRecognitionReviewTests|FormulaDrawingRecognitionContractTests' --xunit-output artifacts/handwriting-replay-tests.xml",
+      "python3 script/test_handwriting_diagnostics.py --binary-dir .build/debug"
+    ]
+  }
+}

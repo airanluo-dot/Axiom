@@ -1,0 +1,221 @@
+{
+  "schemaVersion": 1,
+  "sourceCommit": "08124f397c705a93a4d2507beec6f4d5f101cd93",
+  "sourceFingerprint": "c7bef9439c5f2f002c6849ef2cdbc3d8f651c9e14fdb7d7d17dc742329b9895f",
+  "branch": "codex/sturm-zero-root-solve-20261231",
+  "productBase": "db1851c0ef4a4b7776a695a1b85d880fada6e07c",
+  "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52964121499",
+  "job": "https://github.com/airanluo-dot/Axiom/actions/runs/52964121499/job/163983902034",
+  "phase": "after",
+  "result": "success",
+  "environment": {
+    "system": "Linux",
+    "architecture": "x86_64",
+    "container": "swift:6.2-noble"
+  },
+  "sourceIdentity": {
+    "sourceCommit": "08124f397c705a93a4d2507beec6f4d5f101cd93",
+    "baseSource": "db1851c0ef4a4b7776a695a1b85d880fada6e07c",
+    "sourceFingerprint": "c7bef9439c5f2f002c6849ef2cdbc3d8f651c9e14fdb7d7d17dc742329b9895f",
+    "phase": "after",
+    "productDifferencesFromBase": [
+      "Sources/AxiomMath/LearningAlgebra.swift",
+      "Sources/AxiomMath/NumericalCalculus.swift",
+      "Sources/AxiomMath/RationalPolynomialFactorization.swift"
+    ],
+    "worktreeChanges": [],
+    "system": "Linux",
+    "architecture": "x86_64",
+    "nativeExecuted": false
+  },
+  "before": {
+    "sourceCommit": "24ad5d493bf14480c0a7e850ffb7939fd6371743",
+    "sourceFingerprint": "ae1a457de31bd5a678a0b9fdfc456e9735521750dc3ba76572d23445c7406799",
+    "record": "Docs/Evidence/SturmZeroRootSolve-Before-Summary.json",
+    "xctest": {
+      "count": 51,
+      "passed": 47,
+      "failed": 4,
+      "skipped": 0
+    },
+    "cliPassed": 5,
+    "mcpPassed": 5,
+    "caseCount": 22
+  },
+  "after": {
+    "xctest": {
+      "count": 51,
+      "passed": 51,
+      "failed": 0,
+      "skipped": 0,
+      "groups": {
+        "AxiomMathTests.LearningPolynomialSolveTests": 6,
+        "AxiomMathTests.NativePolynomialSolveTests": 8,
+        "AxiomMathTests.RationalFactorSolverTests": 16,
+        "AxiomMathTests.SolverDomainPrecisionTests": 9,
+        "AxiomMathTests.SquareFreeSolverTests": 5,
+        "AxiomMathTests.SturmZeroRootSolveTests": 7
+      }
+    },
+    "swiftTestingCount": 0,
+    "cliPassed": 22,
+    "mcpPassed": 22,
+    "caseCount": 22,
+    "nativeRootCountABI": {
+      "passed": 28,
+      "count": 28,
+      "sourceCommit": "08124f397c705a93a4d2507beec6f4d5f101cd93",
+      "sha256": "f05452f89df0fa0dc6a574b97b6e3b6f5877c58ebd8b49a39674a879ae1076cb",
+      "loadedNativeSymbols": {
+        "fmpz_poly_num_real_roots_sturm": {
+          "path": "/__w/Axiom/Axiom/.native-math/lib/libflint.so.24.0.0",
+          "sha256": "31ab69647558d7471df09860ff952421391318054e00d3a4283ebbc33d6cec3b"
+        },
+        "__gmpz_add": {
+          "path": "/__w/Axiom/Axiom/.native-math/lib/libgmp.so.10.5.0",
+          "sha256": "cd8f1748994bb1e85b612c6ddc6f3235fe3f31fb6bc26e596956919f124d06b7"
+        },
+        "mpfr_get_version": {
+          "path": "/__w/Axiom/Axiom/.native-math/lib/libmpfr.so.6.2.2",
+          "sha256": "d5cf228be8142fd4039527b8b699127614aa15ae83d27bafa5a1ca2f131c00eb"
+        }
+      }
+    }
+  },
+  "referenceChecks": [
+    {
+      "sourceCommit": "08124f397c705a93a4d2507beec6f4d5f101cd93",
+      "sourceFingerprint": "c7bef9439c5f2f002c6849ef2cdbc3d8f651c9e14fdb7d7d17dc742329b9895f",
+      "caseCount": 22,
+      "cliPassed": 22,
+      "mcpPassed": 22,
+      "passed": true,
+      "verificationIssues": [],
+      "binarySHA256": {
+        "axiom": "2a1f906613a487e9aeb9c326c3e36c775390473dff162602017b5f36260cb53e",
+        "axiom-mcp": "1284d0433cfe443cbf4aadd86340f5a0b53bf7cb3009f817c0b1705bb78016ec"
+      },
+      "adjacentResourceSHA256": {
+        "Axiom_AxiomDocument.resources/function-plugin.schema.json": "a72a2b298e8de0329c8be5a479232ad7c3ddf2e5e159c4a00813c6562c0d9b32",
+        "Axiom_AxiomDocument.resources/geometry.schema.json": "c2cf45e02d93dfedb2e75f195f3920d266a1c790f08ca8fc411d00fa0d5f6637",
+        "Axiom_AxiomDocument.resources/plot-series.schema.json": "6d275f22b0542fd0d5043240153ce7fbdf817ffd0baf8d3c68a27d77337f7f87",
+        "Axiom_AxiomDocument.resources/strokes.schema.json": "cea241c32454bcd975734b93ce1d9ecf42466382c6016609e05a3e881e21183f",
+        "Axiom_AxiomDocument.resources/workspace.schema.json": "7b5c97489c199456e41fe463f97b9c8d01767fd71649977c22aa4c2eb75a896d",
+        "Axiom_AxiomVersion.resources/Version.json": "2b4ba013846d416e12af82c3cb72cfe87c07f546788bb20398e0af11c4a4b711"
+      },
+      "path": "artifacts/sturm-zero-root-solve/ReferenceResults.json",
+      "sha256": "9c5546535ef6d37f236a6b5ab93e2a12a05ba018c7ec306b523f152c63e58c9a"
+    },
+    {
+      "sourceCommit": "08124f397c705a93a4d2507beec6f4d5f101cd93",
+      "sourceFingerprint": "c7bef9439c5f2f002c6849ef2cdbc3d8f651c9e14fdb7d7d17dc742329b9895f",
+      "caseCount": 17,
+      "cliPassed": 17,
+      "mcpPassed": 17,
+      "passed": true,
+      "verificationIssues": [],
+      "binarySHA256": {
+        "axiom": "2a1f906613a487e9aeb9c326c3e36c775390473dff162602017b5f36260cb53e",
+        "axiom-mcp": "1284d0433cfe443cbf4aadd86340f5a0b53bf7cb3009f817c0b1705bb78016ec"
+      },
+      "adjacentResourceSHA256": {
+        "Axiom_AxiomDocument.resources/function-plugin.schema.json": "a72a2b298e8de0329c8be5a479232ad7c3ddf2e5e159c4a00813c6562c0d9b32",
+        "Axiom_AxiomDocument.resources/geometry.schema.json": "c2cf45e02d93dfedb2e75f195f3920d266a1c790f08ca8fc411d00fa0d5f6637",
+        "Axiom_AxiomDocument.resources/plot-series.schema.json": "6d275f22b0542fd0d5043240153ce7fbdf817ffd0baf8d3c68a27d77337f7f87",
+        "Axiom_AxiomDocument.resources/strokes.schema.json": "cea241c32454bcd975734b93ce1d9ecf42466382c6016609e05a3e881e21183f",
+        "Axiom_AxiomDocument.resources/workspace.schema.json": "7b5c97489c199456e41fe463f97b9c8d01767fd71649977c22aa4c2eb75a896d",
+        "Axiom_AxiomVersion.resources/Version.json": "2b4ba013846d416e12af82c3cb72cfe87c07f546788bb20398e0af11c4a4b711"
+      },
+      "path": "artifacts/native-polynomial-solve/ReferenceResults.json",
+      "sha256": "c1c0c4570b7e7d854c165d7975a13d5875e52d51b0752f8a85f5bd8978bd3cc9"
+    },
+    {
+      "sourceCommit": "08124f397c705a93a4d2507beec6f4d5f101cd93",
+      "sourceFingerprint": "c7bef9439c5f2f002c6849ef2cdbc3d8f651c9e14fdb7d7d17dc742329b9895f",
+      "caseCount": 39,
+      "cliPassed": 39,
+      "mcpPassed": 39,
+      "passed": true,
+      "verificationIssues": [],
+      "binarySHA256": {
+        "axiom": "2a1f906613a487e9aeb9c326c3e36c775390473dff162602017b5f36260cb53e",
+        "axiom-mcp": "1284d0433cfe443cbf4aadd86340f5a0b53bf7cb3009f817c0b1705bb78016ec"
+      },
+      "adjacentResourceSHA256": {
+        "Axiom_AxiomDocument.resources/function-plugin.schema.json": "a72a2b298e8de0329c8be5a479232ad7c3ddf2e5e159c4a00813c6562c0d9b32",
+        "Axiom_AxiomDocument.resources/geometry.schema.json": "c2cf45e02d93dfedb2e75f195f3920d266a1c790f08ca8fc411d00fa0d5f6637",
+        "Axiom_AxiomDocument.resources/plot-series.schema.json": "6d275f22b0542fd0d5043240153ce7fbdf817ffd0baf8d3c68a27d77337f7f87",
+        "Axiom_AxiomDocument.resources/strokes.schema.json": "cea241c32454bcd975734b93ce1d9ecf42466382c6016609e05a3e881e21183f",
+        "Axiom_AxiomDocument.resources/workspace.schema.json": "7b5c97489c199456e41fe463f97b9c8d01767fd71649977c22aa4c2eb75a896d",
+        "Axiom_AxiomVersion.resources/Version.json": "2b4ba013846d416e12af82c3cb72cfe87c07f546788bb20398e0af11c4a4b711"
+      },
+      "path": "artifacts/polynomial-exclusions/ReferenceResults.json",
+      "sha256": "63df77fc7b88b534ac9d438d2d51999e5a2603cec5397b5900a944bf6996c694"
+    },
+    {
+      "sourceCommit": "08124f397c705a93a4d2507beec6f4d5f101cd93",
+      "sourceFingerprint": "c7bef9439c5f2f002c6849ef2cdbc3d8f651c9e14fdb7d7d17dc742329b9895f",
+      "caseCount": 27,
+      "cliPassed": 27,
+      "mcpPassed": 27,
+      "passed": true,
+      "verificationIssues": [],
+      "binarySHA256": {
+        "axiom": "2a1f906613a487e9aeb9c326c3e36c775390473dff162602017b5f36260cb53e",
+        "axiom-mcp": "1284d0433cfe443cbf4aadd86340f5a0b53bf7cb3009f817c0b1705bb78016ec"
+      },
+      "adjacentResourceSHA256": {
+        "Axiom_AxiomDocument.resources/function-plugin.schema.json": "a72a2b298e8de0329c8be5a479232ad7c3ddf2e5e159c4a00813c6562c0d9b32",
+        "Axiom_AxiomDocument.resources/geometry.schema.json": "c2cf45e02d93dfedb2e75f195f3920d266a1c790f08ca8fc411d00fa0d5f6637",
+        "Axiom_AxiomDocument.resources/plot-series.schema.json": "6d275f22b0542fd0d5043240153ce7fbdf817ffd0baf8d3c68a27d77337f7f87",
+        "Axiom_AxiomDocument.resources/strokes.schema.json": "cea241c32454bcd975734b93ce1d9ecf42466382c6016609e05a3e881e21183f",
+        "Axiom_AxiomDocument.resources/workspace.schema.json": "7b5c97489c199456e41fe463f97b9c8d01767fd71649977c22aa4c2eb75a896d",
+        "Axiom_AxiomVersion.resources/Version.json": "2b4ba013846d416e12af82c3cb72cfe87c07f546788bb20398e0af11c4a4b711"
+      },
+      "path": "artifacts/quadratic-projection/ReferenceResults.json",
+      "sha256": "2ccc289ab4fc1e83dd83dc36511c03dba2d682157f6deec474c928f58a682aad"
+    }
+  ],
+  "fixedSHA256": {
+    "Docs/ValidationCases/SturmZeroRootSolve.json": "11f23b1b07ee94f03bb1c573595f4c0aae4d473dc6a0a0c27331240ec6ff6cd4",
+    "script/test_sturm_zero_root_solve_reference.py": "776b886055d014816ddf3945aff2594ebe1b4c91828d0ee7be7f5cf6565aeedc",
+    "Tests/AxiomMathTests/SturmZeroRootSolveTests.swift": "90c7cac7c428cb4cf0c9b13954df24586b3329d7c63d17dc9cf52d46c9c31dcb",
+    "Docs/ValidationCases/NativePolynomialSolve.json": "77a77756f05677930acdced24cae185209e5a0c057e890f61796fbe50cf00d07",
+    "Docs/ValidationCases/PolynomialExclusions.json": "1fb6e2960b8dde1f86e084c1d3d0c2ccebd94aab523825779e71422341d17e08",
+    "Docs/ValidationCases/QuadraticProjection.json": "2535471f5021ee6df08dd7ed238cbd43878686f9d6401129b7a49d7c834b385a"
+  },
+  "fixedFilesUnchanged": true,
+  "artifact": {
+    "id": 18328344758,
+    "name": "SturmZeroRootSolve-08124f397c705a93a4d2507beec6f4d5f101cd93",
+    "size_in_bytes": 152848,
+    "url": "https://api.github.com/repos/airanluo-dot/Axiom/actions/artifacts/18328344758",
+    "archive_download_url": "https://api.github.com/repos/airanluo-dot/Axiom/actions/artifacts/18328344758/zip",
+    "expired": false,
+    "created_at": "2026-12-31T12:28:04Z",
+    "expires_at": "2027-01-14T12:28:03Z",
+    "updated_at": "2026-12-31T12:28:04Z",
+    "digest": "sha256:5aff7112abf85011e1b2b3703a05815d8566f8585f588d97e7c0137a3cf3593d",
+    "workflow_run": {
+      "id": 52964121499,
+      "repository_id": 1518101032,
+      "head_repository_id": 1518101032,
+      "head_branch": "codex/sturm-zero-root-solve-20261231",
+      "head_sha": "08124f397c705a93a4d2507beec6f4d5f101cd93"
+    }
+  },
+  "completeJobLogCharacters": 934933,
+  "rawReferenceJSONCharacters": 329998,
+  "rawFiles": {
+    "jobLog": "Docs/Evidence/SturmZeroRootSolve-After.log",
+    "reference": "Docs/Evidence/SturmZeroRootSolve-After-Reference.json",
+    "validation": "Docs/Evidence/SturmZeroRootSolve-After-Validation.json",
+    "xctestXML": "Docs/Evidence/SturmZeroRootSolve-After-Tests.xml"
+  },
+  "verificationIssues": [],
+  "passed": true,
+  "nativeMacExecuted": false,
+  "fullFeatureAcceptance": false,
+  "scope": "Same-execution zero-real-root proofs only. Positive root counts, higher unsupported factors, original domain exclusions, exact intervals, budgets and cancellation remain distinct. No absence of complex roots or full algebraic/native acceptance is claimed.",
+  "integrationNote": "Parallel commit 66e45c99b8c2a46fb0c1a7f6e1917a03f243d1ef uses an explicit per-factor proof payload and adds the bilingual learning-rule catalog. This receipt belongs only to 08124f397c705a93a4d2507beec6f4d5f101cd93. Any combined source must be separately verified; no release-policy waiver is included."
+}

@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "recordedUTC": "2026-12-31T09:15:05.380470+00:00",
+  "version": {
+    "major": 0,
+    "minor": 1,
+    "patch": 0,
+    "prerelease": [
+      "beta",
+      "1"
+    ],
+    "build": 65,
+    "product": "Axiom",
+    "marketing": "0.1.0",
+    "semver": "0.1.0-beta.1",
+    "tag": "v0.1.0-beta.1",
+    "title": "Axiom 0.1.0 Beta 1",
+    "channel": "beta"
+  },
+  "branch": "codex/cloud-computation-20261231",
+  "parentCommit": "a55b817be366173d1cd0142e34194a39ce79c3e1",
+  "sourceFingerprint": "0daac2f99705edd7d5255a8fdb20cb490320570cb1a0be1cb9ce02320985043f",
+  "platform": "Linux x86_64",
+  "swift": "Swift version 6.2 (swift-6.2-RELEASE)\nTarget: x86_64-unknown-linux-gnu",
+  "commands": [
+    "swiftc -frontend -parse -target arm64-apple-macosx27.0 Sources/AxiomApp/Services/NativeTonePlayer.swift Tests/AxiomAppTests/NativeToneTests.swift Tests/AxiomAppTests/ToneSignalTests.swift",
+    "swift test --parallel --filter 'ToneSignal|ToneTests|WorkspaceTonePlaybackTests|WorkspaceToneTests' --xunit-output artifacts/tones-renderer.xml",
+    "swift build --product axiom",
+    "swift build --product axiom-mcp",
+    "python3 script/test_tone_reference.py",
+    "python3 script/test_tone_reference_checker.py"
+  ],
+  "summary": "The nonmusical sine renderer is now shared between the actual source node and direct numerical tests. Silent output is flagged explicitly. An unrepresentable nonzero Float32 amplitude is rejected before changing the active controls. Linux passed 23 XCTest, three real sample-generation tests, 39 references per interface and four checker controls. The tested buffers stayed continuous across size changes and returned to zero after a fade.",
+  "details": {
+    "merged": "6e64627f416b79cd453a842b44ed0c25e9566124",
+    "appAudioEngineRan": false
+  },
+  "nativeUIExecuted": false,
+  "releaseAcceptance": "pending",
+  "requirements": {
+    "AUDIO-001": "Shared sample stream, frequency, RMS, limiter, transition, frame boundary and output silence. No AVAudioEngine execution on Linux."
+  },
+  "files": [
+    {
+      "path": "artifacts/tones-renderer.xml",
+      "bytes": 3731,
+      "sha256": "c6f2fbaea95e0f6e27c77f3c937f3d3326cebc9aca183cc03c4aa0eccef62f2c"
+    },
+    {
+      "path": "artifacts/tones-renderer-swift-testing.xml",
+      "bytes": 588,
+      "sha256": "f1de59e5041f69006669e81d67cf07c7e8da759552a24607cd07567fe2caaa5c"
+    },
+    {
+      "path": "artifacts/tone/ReferenceResults.json",
+      "bytes": 117081,
+      "sha256": "f1004afc977a022911e1ce93077201603dd38d5a98ecb72025f8534453a1207c"
+    },
+    {
+      "path": "logs/tone-renderer.log",
+      "bytes": 6015,
+      "sha256": "d3d17a59a54ca004d4f8550c8fe232e931a66c6a060bb618546a5bbae5b1813a"
+    },
+    {
+      "path": "Docs/Evidence/Tone-Shared-661275d-Summary.json",
+      "bytes": 3153,
+      "sha256": "2b9c561d62e7b067485c2ffa039509a4db958a1bf5579a9e0fb1d0a6107e27cd"
+    }
+  ],
+  "archive": {
+    "path": "Docs/Evidence/Cloud-ToneSamples65.zip",
+    "sha256": "401f614e0dba89a73d019085da738bb870c092b3898de56e9cdfc993246f626c",
+    "bytes": 13751
+  }
+}

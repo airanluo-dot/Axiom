@@ -1,0 +1,136 @@
+name: Read immutable native component host artifact
+on:
+  push:
+    branches: [codex/native-component-artifact-reader-20261231]
+    paths: [.github/workflows/native-component-artifact-reader.yml]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  read-original:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - name: Read and verify the immutable original ZIP without running product code
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'PY'
+          import base64, hashlib, io, json, os, plistlib, subprocess
+          from pathlib import Path
+          from urllib.error import HTTPError
+          from urllib.request import Request, build_opener, HTTPRedirectHandler, urlopen
+          import zipfile
+
+          root = Path.cwd().resolve()
+          source = subprocess.check_output(
+              ['git', '-c', f'safe.directory={root}', '-C', str(root), 'rev-parse', 'HEAD'],
+              text=True).strip()
+          assert len(source) == 40 and source == os.environ['GITHUB_SHA']
+          output = root / 'artifacts/native-component-host-readback'
+          output.mkdir(parents=True, exist_ok=False)
+          artifact_id = 18328469865
+          expected_bytes = 189886
+          expected_sha = '63b928b236a3e22ce16b2eb33394371c20a1dbf648632c89fc5878c7bc2e3223'
+          original_source = '8bbbd78e5ab37efe64cc16b3f6ae1f2eb71777c8'
+          headers = {'Authorization': 'Bearer ' + os.environ['GH_TOKEN'],
+                     'Accept': 'application/vnd.github+json',
+                     'X-GitHub-Api-Version': '2022-11-28',
+                     'User-Agent': 'Axiom-immutable-artifact-reader'}
+          api = f'https://api.github.com/repos/airanluo-dot/Axiom/actions/artifacts/{artifact_id}'
+          with urlopen(Request(api, headers=headers), timeout=60) as response:
+              metadata_raw = response.read()
+          metadata = json.loads(metadata_raw)
+          assert metadata['id'] == artifact_id and metadata['size_in_bytes'] == expected_bytes
+          assert metadata['digest'] == 'sha256:' + expected_sha and not metadata['expired']
+          assert metadata['workflow_run']['id'] == 52964497114
+          assert metadata['workflow_run']['head_sha'] == original_source
+          class NoRedirect(HTTPRedirectHandler):
+              def redirect_request(self, request, fp, code, message, response_headers, newurl):
+                  return None
+          opener = build_opener(NoRedirect())
+          try:
+              response = opener.open(Request(api + '/zip', headers=headers), timeout=60)
+          except HTTPError as error:
+              if error.code != 302:
+                  raise
+              location = error.headers['Location']
+              assert location.startswith('https://')
+              # The signed storage URL is fetched without forwarding the API token.
+              response = urlopen(location, timeout=60)
+          with response:
+              raw = response.read(expected_bytes + 1)
+          actual_sha = hashlib.sha256(raw).hexdigest()
+          assert len(raw) == expected_bytes and actual_sha == expected_sha
+          (output / 'NativeComponentHost-Mac-8bbbd78.zip').write_bytes(raw)
+          (output / 'ArtifactMetadata.json').write_bytes(metadata_raw)
+          with zipfile.ZipFile(io.BytesIO(raw)) as archive:
+              entries = archive.infolist()
+              assert len({entry.filename for entry in entries}) == len(entries)
+              assert sum(entry.file_size for entry in entries) < 32 * 1024 * 1024
+              inventory = []
+              for entry in entries:
+                  content = archive.read(entry)
+                  inventory.append({'path': entry.filename, 'bytes': len(content),
+                                    'sha256': hashlib.sha256(content).hexdigest()})
+              def original(suffix):
+                  matches = [entry for entry in entries if entry.filename == suffix or entry.filename.endswith('/' + suffix)]
+                  assert len(matches) == 1, (suffix, [entry.filename for entry in matches])
+                  return archive.read(matches[0])
+              result_raw = original('Results.json')
+              result = json.loads(result_raw)
+              assert result['sourceCommit'] == original_source
+              assert result['sourceWorktreeChanges'] == []
+              assert result['nativeExecution'] == 'not-run' and result['passed'] is False
+              stderr = original('Logs/actual-build-settings.stderr.log')
+              command = next(item for item in result['commands'] if item['name'] == 'actual-build-settings')
+              assert command['exitCode'] == 0
+              assert hashlib.sha256(stderr).hexdigest() == command['stderrSHA256']
+              (output / 'Results.json').write_bytes(result_raw)
+              (output / 'actual-build-settings.stderr.log').write_bytes(stderr)
+              settings_raw = original('BuildSettings.json')
+              settings = json.loads(settings_raw)
+              settings_stdout = original('Logs/actual-build-settings.stdout.log')
+              assert hashlib.sha256(settings_stdout).hexdigest() == command['stdoutSHA256']
+              assert settings == json.loads(settings_stdout)
+              generated_raw = original('Generated.xctestrun')
+              assert hashlib.sha256(generated_raw).hexdigest() == result['generatedTestRunOriginalSHA256']
+              generated = plistlib.loads(generated_raw)
+              (output / 'BuildSettings.json').write_bytes(settings_raw)
+              (output / 'Generated.xctestrun').write_bytes(generated_raw)
+              print('AXIOM_COMPONENT_ORIGINAL_SETTINGS ' + json.dumps([
+                  {'target': item.get('target'), 'action': item.get('action'),
+                   'buildSettings': {key: item.get('buildSettings', {}).get(key) for key in (
+                       'TARGET_NAME', 'TARGET_BUILD_DIR', 'FULL_PRODUCT_NAME', 'EXECUTABLE_PATH',
+                       'TEST_HOST', 'BUNDLE_LOADER', 'PRODUCT_MODULE_NAME', 'PRODUCT_BUNDLE_IDENTIFIER',
+                       'ENABLE_TESTABILITY', 'BUILT_PRODUCTS_DIR')}}
+                  for item in settings]))
+              print('AXIOM_COMPONENT_ORIGINAL_XCTESTRUN ' + json.dumps(generated, default=str))
+          receipt = {'schemaVersion': 1, 'readerSourceCommit': source,
+                     'originalSourceCommit': original_source, 'originalRunID': 52964497114,
+                     'originalJobID': 163985254019, 'artifactID': artifact_id,
+                     'zipBytes': len(raw), 'zipSHA256': actual_sha,
+                     'files': inventory, 'productExecuted': False, 'nativeTestsExecuted': False}
+          (output / 'Readback.json').write_text(json.dumps(receipt, indent=2) + '\n')
+          print('AXIOM_COMPONENT_ARCHIVE_READBACK ' + json.dumps(receipt))
+          print('AXIOM_COMPONENT_ORIGINAL_STDERR_BEGIN')
+          print(stderr.decode('utf-8'))
+          print('AXIOM_COMPONENT_ORIGINAL_STDERR_END')
+          encoded = base64.b64encode(raw).decode('ascii')
+          print('AXIOM_COMPONENT_ARCHIVE_BEGIN ' + json.dumps({
+              'bytes': len(raw), 'sha256': actual_sha, 'chunks': (len(encoded) + 4095) // 4096}))
+          for index in range(0, len(encoded), 4096):
+              print('AXIOM_COMPONENT_ARCHIVE_DATA ' + json.dumps({
+                  'index': index // 4096, 'data': encoded[index:index + 4096]}))
+          print('AXIOM_COMPONENT_ARCHIVE_END')
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: ${{ always() }}
+        with:
+          name: Axiom-component-host-readback-8bbbd78
+          path: artifacts/native-component-host-readback/
+          if-no-files-found: error
+          retention-days: 14

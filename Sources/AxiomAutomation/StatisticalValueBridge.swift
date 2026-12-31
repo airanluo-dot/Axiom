@@ -35,6 +35,9 @@ public enum StatisticalValueBridge {
 
     static func perform(_ operation: DistributionOperation, distribution definition: MathDistribution, arguments: [MathValue]) throws -> MathValue {
         try Task.checkCancellation()
+        if let measure = definition.discreteMeasure {
+            return try discrete(operation, measure: measure, arguments: arguments)
+        }
         let d = try distribution(definition)
         func arity(_ count: Int) throws {
             guard arguments.count == count else { throw MathError.functionArity(operation.rawValue, expected: String(count), actual: arguments.count) }
@@ -49,10 +52,42 @@ public enum StatisticalValueBridge {
         case .cdf:
             if arguments.count == 1 { return .real(try d.cdf(arguments[0].requireReal())) }
             try arity(2)
+            if case .normal = d, arguments.contains(where: \.isExact) {
+                // Independent numerator and denominator approximations can
+                // collapse even the last representable interval before one.
+                let original = try arguments.map { argument -> Rational in
+                    if case .exact(let value) = argument { return value }
+                    return try Rational(exactBinary64: argument.requireReal())
+                }
+                guard original[0] <= original[1] else { throw MathError.domain("CDF interval bounds must be ordered from lower to upper") }
+                let bounds = try original.map { value -> Double in
+                    let bound = try value.binary64()
+                    guard bound.isFinite else { throw MathError.notReal("A finite normal interval bound is required") }
+                    guard bound != 0 || value.isZero else { throw MathError.resourceLimit("A nonzero normal interval bound is below binary64 range") }
+                    return bound
+                }
+                guard bounds[0] != bounds[1] || original[0] == original[1] else {
+                    throw MathError.unsupported("Distinct normal interval bounds coincide in binary64. Use a higher input precision or change units.")
+                }
+                return .real(try d.probability(from: bounds[0], through: bounds[1]))
+            }
             return .real(try d.probability(from: arguments[0].requireReal(), through: arguments[1].requireReal()))
         case .inverseCDF:
             try arity(1)
-            return .real(try d.quantile(arguments[0].requireReal()))
+            // Validate the exact probability before using the shared rational
+            // projection. A rounded interior value must not be mistaken for
+            // an exact endpoint, and long valid ratios keep the general budget.
+            let probability: Double
+            if case .exact(let value) = arguments[0] {
+                guard value >= 0, value <= 1 else {
+                    throw NumericsError.invalidArgument("Probability must be between zero and one.")
+                }
+                probability = try value.binary64()
+                if value > 0, value < 1, probability == 0 || probability == 1 {
+                    throw NumericsError.unsupported("This interior exact probability becomes an endpoint in binary64; inverse CDF requires greater input probability precision.")
+                }
+            } else { probability = try arguments[0].requireReal() }
+            return .real(try d.quantile(probability))
         case .random:
             try arity(2)
             let count = try integer(arguments[0], name: "sample count", maximum: 1_000_000)
@@ -74,35 +109,78 @@ public enum StatisticalValueBridge {
         }
     }
 
-    private struct Sample {
-        let count: Int
-        let mean: Double
-        let deviation: Double
+    private static func discrete(_ operation: DistributionOperation, measure: FiniteMeasure,
+                                 arguments: [MathValue]) throws -> MathValue {
+        func arity(_ range: ClosedRange<Int>) throws {
+            guard range.contains(arguments.count) else {
+                throw MathError.functionArity(operation.rawValue, expected: String(describing: range), actual: arguments.count)
+            }
+        }
+        func scalar(_ value: Rational, exact: Bool) throws -> MathValue {
+            if exact { return .exact(value) }
+            return .real(try MathValue.exact(value).requireReal())
+        }
+        switch operation {
+        case .pdf, .pmf, .cdf:
+            try arity(operation == .cdf ? 1...2 : 1...1)
+            let q = try ListStatistics.exactValues(arguments)
+            let mass: Rational
+            if operation == .cdf {
+                mass = try measure.probability(from: q.count == 2 ? q[0] : nil, through: q.last)
+            } else {
+                let x = try operation == .pdf ? q[0].rounded() : q[0]
+                mass = try measure.probability(from: x, through: x)
+            }
+            return try scalar(mass, exact: measure.isExact && arguments.allSatisfy(\.isExact))
+        case .inverseCDF, .median:
+            try arity(operation == .median ? 0...0 : 1...1)
+            let probability = try operation == .median ? Rational(1, 2) : ListStatistics.exactValues(arguments)[0]
+            return try measure.quantile(probability)
+        case .mean, .variance, .standardDeviation:
+            try arity(0...0)
+            let summary = try measure.moments()
+            if operation == .standardDeviation {
+                if measure.isExact, let value = try ListStatistics.exactSquareRoot(summary.variance) {
+                    return .exact(value)
+                }
+                let result = try summary.variance.binary64(squareRoot: true)
+                guard result.isFinite, result != 0 || summary.variance.isZero else {
+                    throw MathError.resourceLimit("Discrete standard deviation is outside binary64 range.")
+                }
+                return .real(result)
+            }
+            return try scalar(operation == .mean ? summary.mean : summary.variance, exact: measure.isExact)
+        case .random:
+            try arity(2...2)
+            let count = try integer(arguments[0], name: "sample count", maximum: 100_000)
+            let seed = try unsignedInteger(arguments[1], name: "resolved random seed")
+            return try .list(measure.sample(count: count, seed: seed) { $0 })
+        }
     }
 
     /// Each sample is either a list (plus known sigma for z tests), or the
     /// explicit summary triplet n, mean, SD. One or two samples may be supplied.
-    private static func samples(_ arguments: [MathValue], knownDeviation: Bool) throws -> [Sample] {
-        var index = 0, result: [Sample] = []
+    private static func samples(_ arguments: [MathValue], knownDeviation: Bool) throws -> [MeanTestSample] {
+        var index = 0, result: [MeanTestSample] = []
         while index < arguments.count {
             try Task.checkCancellation()
             guard result.count < 2 else { throw MathError.domain("An inference test accepts one or two samples") }
             if case .list = arguments[index] {
-                let data = try realList(arguments[index]), summary = try Statistics.inferenceMoments(data, standardDeviation: !knownDeviation)
+                let data = try realList(arguments[index])
                 index += 1
-                let deviation: Double
+                var sigma: Double?
                 if knownDeviation {
                     guard index < arguments.count else { throw MathError.domain("Each z-test sample list must be followed by its known population standard deviation") }
-                    deviation = try arguments[index].requireReal(); index += 1
-                } else {
-                    guard let value = summary.standardDeviation else { throw MathError.domain("A t-test sample needs at least two observations") }
-                    deviation = value
+                    sigma = try arguments[index].requireReal()
+                    index += 1
                 }
-                result.append(.init(count: summary.count, mean: summary.mean, deviation: deviation))
+                result.append(try MeanTestSample(observations: data, populationStandardDeviation: sigma))
             } else {
                 guard arguments.count - index >= 3 else { throw MathError.domain("Summary input is n, mean, standard deviation for each sample") }
-                result.append(.init(count: try integer(arguments[index], name: "sample size", maximum: 9_007_199_254_740_991),
-                                    mean: try arguments[index + 1].requireReal(), deviation: try arguments[index + 2].requireReal()))
+                result.append(try MeanTestSample(count: integer(arguments[index], name: "sample size", maximum: 9_007_199_254_740_991),
+                                                 mean: arguments[index + 1].requireReal(),
+                                                 standardDeviation: arguments[index + 2].requireReal(),
+                                                 knownPopulationDeviation: knownDeviation))
                 index += 3
             }
         }
@@ -121,22 +199,11 @@ public enum StatisticalValueBridge {
         }
         let result: HypothesisTestResult
         switch specification.kind {
-        case .zTest:
-            let values = try samples(arguments, knownDeviation: true), a = values[0]
-            if values.count == 1 {
-                result = try Statistics.zTest(count: a.count, mean: a.mean, populationMean: specification.nullValue ?? 0, populationStandardDeviation: a.deviation, alternative: alternative, confidence: specification.confidence)
-            } else {
-                let b = values[1]
-                result = try Statistics.twoSampleZTest(firstCount: a.count, firstMean: a.mean, firstPopulationSD: a.deviation, secondCount: b.count, secondMean: b.mean, secondPopulationSD: b.deviation, nullDifference: specification.nullValue ?? 0, alternative: alternative, confidence: specification.confidence)
-            }
-        case .tTest:
-            let values = try samples(arguments, knownDeviation: false), a = values[0]
-            if values.count == 1 {
-                result = try Statistics.tTest(count: a.count, mean: a.mean, sampleStandardDeviation: a.deviation, populationMean: specification.nullValue ?? 0, alternative: alternative, confidence: specification.confidence)
-            } else {
-                let b = values[1]
-                result = try Statistics.twoSampleTTest(firstCount: a.count, firstMean: a.mean, firstSampleSD: a.deviation, secondCount: b.count, secondMean: b.mean, secondSampleSD: b.deviation, nullDifference: specification.nullValue ?? 0, alternative: alternative, confidence: specification.confidence)
-            }
+        case .zTest, .tTest:
+            let values = try samples(arguments, knownDeviation: specification.kind == .zTest)
+            result = try Statistics.meanTest(values[0], values.count == 2 ? values[1] : nil,
+                                             nullValue: specification.nullValue ?? 0,
+                                             alternative: alternative, confidence: specification.confidence)
         case .pairedTTest:
             guard arguments.count == 2 else { throw MathError.functionArity("pairedttest", expected: "2 paired lists", actual: arguments.count) }
             result = try Statistics.pairedTTest(realList(arguments[0]), realList(arguments[1]), nullDifference: specification.nullValue ?? 0, alternative: alternative, confidence: specification.confidence)
@@ -180,18 +247,11 @@ public enum StatisticalValueBridge {
             guard specification.nullValue == nil, arguments.count == 1 || arguments.count == 2 else { throw MathError.domain("chisqgof requires observed and optional expected counts; it has no scalar null parameter") }
             let observed = try realList(arguments[0])
             guard !observed.isEmpty else { throw MathError.domain("Observed counts cannot be empty") }
-            let expected = arguments.count == 2 ? try realList(arguments[1]) : Array(repeating: observed.reduce(0, +) / Double(observed.count), count: observed.count)
+            let expected = arguments.count == 2 ? try realList(arguments[1]) : nil
             result = try Statistics.chiSquareGoodnessOfFit(observed: observed, expected: expected)
         }
-        let left: Double, right: Double
-        if specification.kind == .chiSquareIndependence || specification.kind == .chiSquareGoodnessOfFit {
-            guard let degrees = result.degreesOfFreedom else { throw MathError.domain("A chi-square test did not return its degrees of freedom") }
-            left = try Distribution.chiSquared(degreesOfFreedom: degrees).cdf(result.statistic)
-            right = result.pValue
-        } else {
-            let d: Distribution = result.degreesOfFreedom.map { .studentT(degreesOfFreedom: $0) } ?? .normal(mean: 0, standardDeviation: 1)
-            left = try d.cdf(result.statistic)
-            right = try d.cdf(-result.statistic)
+        guard let left = result.leftPValue, let right = result.rightPValue else {
+            throw MathError.nonConvergence("The numerical test did not supply both tail probabilities")
         }
         let interval = try result.confidenceInterval.map {
             try MathConfidenceInterval(lower: $0.lower, upper: $0.upper, confidence: $0.confidence, method: $0.method)

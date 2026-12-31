@@ -1,0 +1,625 @@
+{
+  "schemaVersion": 1,
+  "runURL": "https://github.com/airanluo-dot/Axiom/actions/runs/52986161482",
+  "runID": 52986161482,
+  "runCreatedAtUTC": "2026-12-31T14:58:12Z",
+  "requestedHead": "fe7709d2ad4109e2a352e4ed43984d54a2a7686e",
+  "expectedPRMergeCommit": "a9ec8d0e41e5ac36bc374acd9987d6a0e6af19bb",
+  "verifiedTree": "147bbd47ccae710444bd6538d516884aa2913f73",
+  "actualCheckoutConfirmed": false,
+  "actualSourceFingerprint": null,
+  "finalConclusion": null,
+  "jobs": [
+    {
+      "id": 164057117575,
+      "name": "Shared engine and protocol portability",
+      "status": "in_progress",
+      "conclusion": null,
+      "startedAt": "2026-12-31T14:58:15Z",
+      "observedSteps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-31T14:58:15Z",
+          "completed_at": "2026-12-31T14:58:16Z"
+        },
+        {
+          "name": "Initialize containers",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-31T14:58:16Z",
+          "completed_at": "2026-12-31T14:58:44Z"
+        },
+        {
+          "name": "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-31T14:58:44Z",
+          "completed_at": "2026-12-31T14:58:56Z"
+        },
+        {
+          "name": "Install protocol test runtime",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-31T14:58:56Z",
+          "completed_at": "2026-12-31T14:59:06Z"
+        },
+        {
+          "name": "Run actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-31T14:59:06Z",
+          "completed_at": "2026-12-31T14:59:10Z"
+        },
+        {
+          "name": "Build locked native arithmetic and run upstream checks",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-31T14:59:10Z",
+          "completed_at": "2026-12-31T14:59:10Z"
+        },
+        {
+          "name": "Verify native arithmetic ABI independently",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-31T14:59:10Z",
+          "completed_at": "2026-12-31T14:59:17Z"
+        },
+        {
+          "name": "Verify scalar functions with the same native ABI",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-12-31T14:59:17Z",
+          "completed_at": "2026-12-31T14:59:17Z"
+        },
+        {
+          "name": "Verify native inference tail bounds",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9,
+          "started_at": "2026-12-31T14:59:17Z",
+          "completed_at": "2026-12-31T14:59:17Z"
+        },
+        {
+          "name": "Verify native inference quantile bounds",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10,
+          "started_at": "2026-12-31T14:59:17Z",
+          "completed_at": "2026-12-31T14:59:18Z"
+        },
+        {
+          "name": "Verify installed polynomial factor ABI independently",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11,
+          "started_at": "2026-12-31T14:59:18Z",
+          "completed_at": "2026-12-31T14:59:18Z"
+        },
+        {
+          "name": "Verify exact complex inverse and projected residuals",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12,
+          "started_at": "2026-12-31T14:59:18Z",
+          "completed_at": "2026-12-31T14:59:20Z"
+        },
+        {
+          "name": "Verify newly used FLINT functions",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13,
+          "started_at": "2026-12-31T14:59:20Z",
+          "completed_at": "2026-12-31T14:59:23Z"
+        },
+        {
+          "name": "Verify exact real-root count ABI independently",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 14,
+          "started_at": "2026-12-31T14:59:23Z",
+          "completed_at": "2026-12-31T14:59:23Z"
+        },
+        {
+          "name": "Verify normal tail and quantile ABI independently",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15,
+          "started_at": "2026-12-31T14:59:23Z",
+          "completed_at": "2026-12-31T14:59:24Z"
+        },
+        {
+          "name": "Verify exact-source rational projection ABI independently",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 16,
+          "started_at": "2026-12-31T14:59:24Z",
+          "completed_at": "2026-12-31T14:59:25Z"
+        },
+        {
+          "name": "Compile and exercise shared offline modules",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 17,
+          "started_at": "2026-12-31T14:59:25Z",
+          "completed_at": "2026-12-31T15:02:33Z"
+        },
+        {
+          "name": "Exercise actual CLI and MCP binaries",
+          "status": "in_progress",
+          "conclusion": null,
+          "number": 18,
+          "started_at": "2026-12-31T15:02:33Z",
+          "completed_at": null
+        },
+        {
+          "name": "Compile the CLI with production optimizations",
+          "status": "pending",
+          "conclusion": null,
+          "number": 19,
+          "started_at": null,
+          "completed_at": null
+        },
+        {
+          "name": "Compile MCP with production optimizations",
+          "status": "pending",
+          "conclusion": null,
+          "number": 20,
+          "started_at": null,
+          "completed_at": null
+        },
+        {
+          "name": "Verify optimized precision through the actual helpers",
+          "status": "pending",
+          "conclusion": null,
+          "number": 21,
+          "started_at": null,
+          "completed_at": null
+        },
+        {
+          "name": "Verify optimized linear algebra through the actual helpers",
+          "status": "pending",
+          "conclusion": null,
+          "number": 22,
+          "started_at": null,
+          "completed_at": null
+        },
+        {
+          "name": "Verify optimized lazy list control through the actual helpers",
+          "status": "pending",
+          "conclusion": null,
+          "number": 23,
+          "started_at": null,
+          "completed_at": null
+        },
+        {
+          "name": "Verify optimized changing collection shapes through the actual helpers",
+          "status": "pending",
+          "conclusion": null,
+          "number": 24,
+          "started_at": null,
+          "completed_at": null
+        },
+        {
+          "name": "Preserve original portable test XML and reference-suite receipts",
+          "status": "pending",
+          "conclusion": null,
+          "number": 25,
+          "started_at": null,
+          "completed_at": null
+        },
+        {
+          "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+          "status": "pending",
+          "conclusion": null,
+          "number": 26,
+          "started_at": null,
+          "completed_at": null
+        },
+        {
+          "name": "Post Run actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830",
+          "status": "pending",
+          "conclusion": null,
+          "number": 50,
+          "started_at": null,
+          "completed_at": null
+        },
+        {
+          "name": "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "status": "pending",
+          "conclusion": null,
+          "number": 51,
+          "started_at": null,
+          "completed_at": null
+        },
+        {
+          "name": "Stop containers",
+          "status": "pending",
+          "conclusion": null,
+          "number": 52,
+          "started_at": null,
+          "completed_at": null
+        }
+      ]
+    },
+    {
+      "id": 164057117809,
+      "name": "native",
+      "status": "in_progress",
+      "conclusion": null,
+      "startedAt": "2026-12-31T15:03:15Z",
+      "observedSteps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-31T15:03:16Z",
+          "completed_at": "2026-12-31T15:03:17Z"
+        },
+        {
+          "name": "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-31T15:03:17Z",
+          "completed_at": "2026-12-31T15:03:31Z"
+        },
+        {
+          "name": "Run actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-31T15:03:31Z",
+          "completed_at": "2026-12-31T15:03:38Z"
+        },
+        {
+          "name": "Confirm native SDK and version metadata",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-31T15:03:38Z",
+          "completed_at": "2026-12-31T15:03:48Z"
+        },
+        {
+          "name": "Verify native arithmetic ABI independently",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-31T15:03:48Z",
+          "completed_at": "2026-12-31T15:03:59Z"
+        },
+        {
+          "name": "Verify scalar functions with the same native ABI",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-31T15:03:59Z",
+          "completed_at": "2026-12-31T15:04:02Z"
+        },
+        {
+          "name": "Verify native inference tail bounds",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-31T15:04:02Z",
+          "completed_at": "2026-12-31T15:04:02Z"
+        },
+        {
+          "name": "Verify native inference quantile bounds",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-12-31T15:04:02Z",
+          "completed_at": "2026-12-31T15:04:02Z"
+        },
+        {
+          "name": "Verify installed polynomial factor ABI independently",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9,
+          "started_at": "2026-12-31T15:04:02Z",
+          "completed_at": "2026-12-31T15:04:04Z"
+        },
+        {
+          "name": "Verify exact complex inverse and projected residuals",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10,
+          "started_at": "2026-12-31T15:04:04Z",
+          "completed_at": "2026-12-31T15:04:06Z"
+        },
+        {
+          "name": "Verify newly used FLINT functions",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11,
+          "started_at": "2026-12-31T15:04:06Z",
+          "completed_at": "2026-12-31T15:04:11Z"
+        },
+        {
+          "name": "Verify exact real-root count ABI independently",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12,
+          "started_at": "2026-12-31T15:04:11Z",
+          "completed_at": "2026-12-31T15:04:12Z"
+        },
+        {
+          "name": "Verify normal tail and quantile ABI independently",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13,
+          "started_at": "2026-12-31T15:04:12Z",
+          "completed_at": "2026-12-31T15:04:12Z"
+        },
+        {
+          "name": "Verify exact-source rational projection ABI independently",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 14,
+          "started_at": "2026-12-31T15:04:12Z",
+          "completed_at": "2026-12-31T15:04:13Z"
+        },
+        {
+          "name": "Save verified native dependencies",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 15,
+          "started_at": "2026-12-31T15:04:13Z",
+          "completed_at": "2026-12-31T15:04:13Z"
+        },
+        {
+          "name": "Run actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 16,
+          "started_at": "2026-12-31T15:04:13Z",
+          "completed_at": "2026-12-31T15:04:17Z"
+        },
+        {
+          "name": "Stage the original pen fixture independently",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 17,
+          "started_at": "2026-12-31T15:04:17Z",
+          "completed_at": "2026-12-31T15:04:17Z"
+        },
+        {
+          "name": "Prepare verified offline formula model",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 18,
+          "started_at": "2026-12-31T15:04:17Z",
+          "completed_at": "2026-12-31T15:04:20Z"
+        },
+        {
+          "name": "Save verified formula sources",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 19,
+          "started_at": "2026-12-31T15:04:20Z",
+          "completed_at": "2026-12-31T15:04:20Z"
+        },
+        {
+          "name": "Exercise the original coordinate methods inside the actual native App host",
+          "status": "in_progress",
+          "conclusion": null,
+          "number": 20,
+          "started_at": "2026-12-31T15:04:20Z",
+          "completed_at": null
+        },
+        {
+          "name": "Verify debug app build and launch on Apple Silicon",
+          "status": "pending",
+          "conclusion": null,
+          "number": 21,
+          "started_at": null,
+          "completed_at": null
+        },
+        {
+          "name": "Build actual Apple Silicon distribution",
+          "status": "pending",
+          "conclusion": null,
+          "number": 22,
+          "started_at": null,
+          "completed_at": null
+        },
+        {
+          "name": "Mount the DMG read-only and inspect the actual ZIP, app and helpers",
+          "status": "pending",
+          "conclusion": null,
+          "number": 23,
+          "started_at": null,
+          "completed_at": null
+        },
+        {
+          "name": "Mathematical and document correctness",
+          "status": "pending",
+          "conclusion": null,
+          "number": 24,
+          "started_at": null,
+          "completed_at": null
+        },
+        {
+          "name": "Emit original native test results into recoverable logs",
+          "status": "pending",
+          "conclusion": null,
+          "number": 25,
+          "started_at": null,
+          "completed_at": null
+        },
+        {
+          "name": "Retain mathematical diagnostics before independent native checks",
+          "status": "pending",
+          "conclusion": null,
+          "number": 26,
+          "started_at": null,
+          "completed_at": null
+        },
+        {
+          "name": "Isolate native pen conversion and rasterization",
+          "status": "pending",
+          "conclusion": null,
+          "number": 27,
+          "started_at": null,
+          "completed_at": null
+        },
+        {
+          "name": "Preserve native process failure diagnostics",
+          "status": "pending",
+          "conclusion": null,
+          "number": 28,
+          "started_at": null,
+          "completed_at": null
+        },
+        {
+          "name": "CLI and MCP interoperability",
+          "status": "pending",
+          "conclusion": null,
+          "number": 29,
+          "started_at": null,
+          "completed_at": null
+        },
+        {
+          "name": "Inspect the packaged PNG and PDF exports in both file exchange directions",
+          "status": "pending",
+          "conclusion": null,
+          "number": 30,
+          "started_at": null,
+          "completed_at": null
+        },
+        {
+          "name": "Verify relocated native helpers",
+          "status": "pending",
+          "conclusion": null,
+          "number": 31,
+          "started_at": null,
+          "completed_at": null
+        },
+        {
+          "name": "Verify relocation under independently calibrated network denial",
+          "status": "pending",
+          "conclusion": null,
+          "number": 32,
+          "started_at": null,
+          "completed_at": null
+        },
+        {
+          "name": "Launch app process",
+          "status": "pending",
+          "conclusion": null,
+          "number": 33,
+          "started_at": null,
+          "completed_at": null
+        },
+        {
+          "name": "Verify relocated offline formula recognition",
+          "status": "pending",
+          "conclusion": null,
+          "number": 34,
+          "started_at": null,
+          "completed_at": null
+        },
+        {
+          "name": "Verify recognition under independently calibrated network denial",
+          "status": "pending",
+          "conclusion": null,
+          "number": 35,
+          "started_at": null,
+          "completed_at": null
+        },
+        {
+          "name": "Isolate packaged handwriting failures and retain stopped stacks",
+          "status": "pending",
+          "conclusion": null,
+          "number": 36,
+          "started_at": null,
+          "completed_at": null
+        },
+        {
+          "name": "Preserve installer and offline results before the long UI workflows",
+          "status": "pending",
+          "conclusion": null,
+          "number": 37,
+          "started_at": null,
+          "completed_at": null
+        },
+        {
+          "name": "Exercise the native student save and reopen workflow",
+          "status": "pending",
+          "conclusion": null,
+          "number": 38,
+          "started_at": null,
+          "completed_at": null
+        },
+        {
+          "name": "Preserve original student UI results and command logs",
+          "status": "pending",
+          "conclusion": null,
+          "number": 39,
+          "started_at": null,
+          "completed_at": null
+        },
+        {
+          "name": "Verify Finder selection and real double-click of the UI-saved document",
+          "status": "pending",
+          "conclusion": null,
+          "number": 40,
+          "started_at": null,
+          "completed_at": null
+        },
+        {
+          "name": "Preserve final native and helper process failure diagnostics",
+          "status": "pending",
+          "conclusion": null,
+          "number": 41,
+          "started_at": null,
+          "completed_at": null
+        },
+        {
+          "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+          "status": "pending",
+          "conclusion": null,
+          "number": 42,
+          "started_at": null,
+          "completed_at": null
+        },
+        {
+          "name": "Retain inspected native image and document files separately",
+          "status": "pending",
+          "conclusion": null,
+          "number": 43,
+          "started_at": null,
+          "completed_at": null
+        },
+        {
+          "name": "Retain complete Xcode result bundles separately from the portable diagnostic logs",
+          "status": "pending",
+          "conclusion": null,
+          "number": 44,
+          "started_at": null,
+          "completed_at": null
+        },
+        {
+          "name": "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "status": "pending",
+          "conclusion": null,
+          "number": 88,
+          "started_at": null,
+          "completed_at": null
+        }
+      ]
+    }
+  ],
+  "scope": "Start-of-run API observation only. Not test success, native/physical acceptance or release-gate evidence."
+}

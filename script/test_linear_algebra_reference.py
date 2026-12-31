@@ -161,9 +161,10 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--skip-build", action="store_true", help="Use existing binaries; do not invoke Swift")
     parser.add_argument("--binary-dir", type=Path, help="Existing directory containing axiom and axiom-mcp")
+    parser.add_argument("--output", type=Path, default=ROOT / "artifacts/linear-algebra/ScalingReferenceResults.json")
     args = parser.parse_args()
     fingerprint, fixture_hash = source_fingerprint(), digest(FIXTURE)
-    if not args.skip_build:
+    if not args.skip_build and args.binary_dir is None:
         for product in ("axiom", "axiom-mcp"):
             subprocess.run(["swift", "build", "--jobs", "2", "--product", product], cwd=ROOT, check=True)
         default_binary = Path(subprocess.check_output(["swift", "build", "--show-bin-path"], cwd=ROOT, text=True).strip())
@@ -174,9 +175,11 @@ def main():
         raise RuntimeError("Build both products first, or specify --binary-dir for existing binaries")
     binary_hashes = {product: digest(binary / product) for product in ("axiom", "axiom-mcp")}
     fixture = json.loads(FIXTURE.read_text())
-    assert fixture["schemaVersion"] == 1
+    if fixture["schemaVersion"] != 1:
+        raise RuntimeError("Unexpected matrix reference schema")
     cases = fixture["cases"]
-    assert cases and len({case["id"] for case in cases}) == len(cases)
+    if not cases or len({case["id"] for case in cases}) != len(cases):
+        raise RuntimeError("Missing or duplicate matrix reference cases")
     cli = subprocess.run([str(binary / "axiom"), "serve"], cwd=ROOT,
                          input="".join(json.dumps(case["request"]) + "\n" for case in cases),
                          text=True, capture_output=True, timeout=60, check=True)
@@ -198,7 +201,8 @@ def main():
     by_id = {reply["id"]: reply for reply in replies}
     if len(replies) != len(cases) + 1 or len(by_id) != len(replies) or mcp.stderr.strip():
         raise RuntimeError("Incomplete or noisy MCP matrix transcript")
-    assert by_id["initialize"]["result"]["protocolVersion"] == "2025-11-25"
+    if by_id["initialize"]["result"]["protocolVersion"] != "2025-11-25":
+        raise RuntimeError("Unexpected MCP protocol version")
     results = []
     with localcontext() as context:
         context.prec = 100
@@ -229,11 +233,11 @@ def main():
                "worktreeChanges": git_metadata("status", "--porcelain").splitlines(),
                "version": json.loads(subprocess.check_output([str(binary / "axiom"), "--version"], text=True)),
                "system": platform.system(), "architecture": platform.machine(),
-               "binarySHA256": binary_hashes, "fixture": str(FIXTURE.relative_to(ROOT)),
+               "binaryDirectory": str(binary), "binarySHA256": binary_hashes, "fixture": str(FIXTURE.relative_to(ROOT)),
                "fixtureSHA256": fixture_hash, "reference": "Independent closed forms and Decimal100 residual/orthogonality identities",
                "caseCount": len(cases), "cliPassed": sum(result["cliPassed"] for result in results),
                "mcpPassed": sum(result["mcpPassed"] for result in results), "failedCases": failed, "results": results}
-    output = ROOT / "artifacts/linear-algebra/ScalingReferenceResults.json"
+    output = args.output
     output.parent.mkdir(parents=True, exist_ok=True)
     output.write_text(json.dumps(receipt, indent=2) + "\n")
     if failed:

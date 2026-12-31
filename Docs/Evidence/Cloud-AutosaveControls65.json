@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "recordedUTC": "2026-12-31T09:31:19.472069+00:00",
+  "version": {
+    "major": 0,
+    "minor": 1,
+    "patch": 0,
+    "prerelease": [
+      "beta",
+      "1"
+    ],
+    "build": 65,
+    "product": "Axiom",
+    "marketing": "0.1.0",
+    "semver": "0.1.0-beta.1",
+    "tag": "v0.1.0-beta.1",
+    "title": "Axiom 0.1.0 Beta 1",
+    "channel": "beta"
+  },
+  "branch": "codex/cloud-computation-20261231",
+  "parentCommit": "03fdcbb7e0c453e182ba29b0a0a492b395276bf8",
+  "sourceFingerprint": "e88314f9476284a922bb336065de620c90099fc731f28a57ecaab1f7ba986b80",
+  "platform": "Linux x86_64",
+  "swift": "Swift version 6.2 (swift-6.2-RELEASE)\nTarget: x86_64-unknown-linux-gnu",
+  "commands": [
+    "python3 script/verify_native_student_document.py --self-test-autosave",
+    "python3 script/test_student_canvas_archive.py",
+    "python3 script/test_native_student_ui.py --check-configuration",
+    "swiftc -frontend -parse -target arm64-apple-macosx27.0 Tests/AxiomStudentUITests/StudentWorkflowUITests.swift",
+    "python3 script/verify_native_student_document.py /workspace/scratch/student_7fc/artifacts/native-student-ui/Documents/StudentWorkflow.axiom --binary-dir .build/debug --output artifacts/student-stored/AutosaveHistoryReadbackResults.json",
+    "python3 script/verify_native_student_document.py /workspace/scratch/student_7fc/artifacts/native-student-ui/Documents/StudentWorkflow.axiom --binary-dir .build/debug --require-autosave --output artifacts/student-stored/AutosaveOldRefused.json"
+  ],
+  "summary": "Integrated the open-document autosave and undo flow from ae1f2d9. The new controls verified 21 acceptance and refusal paths without writing a workspace. Both previous Mac archives and the old two-window file remain readable. The added negative execution confirmed that ordinary readback cannot satisfy an autosave requirement.",
+  "details": {
+    "merged": "ae1f2d95051b0f639657b0f9b7ccbf1aef41d0df",
+    "expectedFailure": [
+      "The required native autosave evidence did not pass"
+    ],
+    "nativeAutosaveExecuted": false
+  },
+  "nativeUIExecuted": false,
+  "releaseAcceptance": "pending",
+  "requirements": {},
+  "files": [
+    {
+      "path": "artifacts/student-stored/AutosaveHistoryReadbackResults.json",
+      "bytes": 139832,
+      "sha256": "3f97b1c8ef273aacf9909f802097bf350ac188844aaf22f157a9a71ba740752d"
+    },
+    {
+      "path": "artifacts/student-stored/AutosaveOldRefused.json",
+      "bytes": 139897,
+      "sha256": "299ea6fa6a4085d300250dc478048ac5c626e6d16f77e521da5d61445491edf0"
+    },
+    {
+      "path": "logs/autosave65.json",
+      "bytes": 1116,
+      "sha256": "a2df679b9f3e4cc29e415e9039fa3948a3f064d596f6a7bf71775cd759119f77"
+    }
+  ],
+  "archive": {
+    "path": "Docs/Evidence/Cloud-AutosaveControls65.zip",
+    "sha256": "6a108dc75a8e00d359b19ae149bdaccf7f2f7d7628b65529e3728ddcaad423c9",
+    "bytes": 23670
+  }
+}

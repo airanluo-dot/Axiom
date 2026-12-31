@@ -1,8 +1,16 @@
-# Acceptance for the complete 0.1.0 Beta 1 target
+# Axiom verification and Beta 1 trial readiness
 
-`Coverage.json` is the machine-readable scope ledger. Implementation, tests and
-acceptance are different facts. Pending or partial rows block a release. The
-initial source checkpoint does not count as a completed Beta.
+The owner revised the publication criteria on 2026-12-31. For
+`v0.1.0-beta.1` only, assess whether the product is useful to try from
+actual results, risks and the known limitations. The 358 entries in
+`Coverage.json` remain a development reference. The release does not
+require every item to pass or a physical Mac sign-off. Keep open issues
+visible and never translate a prerelease into an acceptance result.
+
+The release workflow verifies the source, real native installers, offline
+packaged helpers, the typed student document round trip, immutable version
+history and the notes. It then checks anonymous downloads. See
+[ReleaseValidation.md](ReleaseValidation.md) for the exact publication checks.
 
 ## Automated evidence
 
@@ -24,7 +32,7 @@ residuals, regression, distributions, constraints and high-precision fixtures.
 Transport checks execute the actual CLI and MCP binaries and exercise file
 revisions; they do not merely call the same method twice in a unit test.
 
-## Actual Mac acceptance to record
+## Recommended physical Mac checks
 
 Use an Apple Silicon Mac running macOS 27. Record model, RAM, OS, Xcode, display
 scale/refresh, build number, source fingerprint, date, exact actions and evidence.
@@ -58,7 +66,35 @@ Use examples and synthetic data; no private classroom files are needed.
     Record actual workloads and results; do not claim a frame rate from CPU-only
     sampling or CI timing.
 
-The release gate additionally requires accurate release notes, immutable tags,
-complete per-feature evidence, native artifacts and matching hashes. Optional
-Developer ID credentials are not fabricated; ad-hoc artifacts must be labeled
-as such. No release is created while any full-scope requirement is missing.
+## Full acceptance records for releases using the full policy
+
+These records document complete feature and device acceptance. They are
+optional for the first public trial. Developer ID and notarization status
+always come from the inspected app. Identify ad-hoc builds explicitly.
+
+A partial test run remains useful historical evidence. For the final decision each
+accepted row also needs an object in its existing `evidence` array with
+`acceptance` set to `passed`, the integer `build`, current `sourceFingerprint`,
+a nonempty `scope` describing the observed work, and a local `record` path with
+its file's lowercase SHA-256 in `sha256`. Several requirements may reference
+the same report when its contents actually establish each claim. Keep the
+original rows and diagnostics.
+
+The final `Docs/AcceptanceEvidence.json` is created only from completed checks.
+Use the canonical tag in `target`, integer `build` and the same `sourceFingerprint`.
+Each of `nativeBuild`, `mathematicalTests`, `interfaces`, `physicalMac`,
+`accessibility`, `performance`, `shortcutsDiscovery` and `offline` needs
+`status` equal to `passed` and a nonempty `evidence` array of objects carrying
+`record` and `sha256`. Use repository-relative regular files, for example
+a nonprivate report in Docs/Evidence. The physicalMac section also includes an
+`environment` object giving the real `model`, `architecture` (arm64), `macOS`
+version and boolean `physicalHardware`. The report itself must include the
+observations, hardware and actions described above. VirtualMac runs and automated
+checks cannot establish human acceptance. File and metadata validation does
+not assess the truth or adequacy of a report. Review the underlying records.
+
+Use `python3 script/release_gate.py --fingerprint` after freezing release inputs.
+The computation includes the installed guides, example sources and schemas.
+Ordinary reports and acceptance records are outside the input digest so they
+can reference a tested tree. Installer checks are described in
+[ReleaseValidation.md](ReleaseValidation.md).

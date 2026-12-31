@@ -1,0 +1,228 @@
+{
+  "schemaVersion": 1,
+  "recordedUTC": "2026-12-31T10:52:31.490959+00:00",
+  "version": {
+    "major": 0,
+    "minor": 1,
+    "patch": 0,
+    "prerelease": [
+      "beta",
+      "1"
+    ],
+    "build": 66,
+    "product": "Axiom",
+    "marketing": "0.1.0",
+    "semver": "0.1.0-beta.1",
+    "tag": "v0.1.0-beta.1",
+    "title": "Axiom 0.1.0 Beta 1",
+    "channel": "beta"
+  },
+  "branch": "codex/cloud-computation-20261231",
+  "parentCommit": "eda792ee9e8874491864f4450351883c5a95fe71",
+  "sourceFingerprint": "a87441e63e0463177b13fccd97c4d33de4c08c724a3e51600b449064d2a654fa",
+  "platform": "Linux x86_64",
+  "swift": "Swift version 6.2 (swift-6.2-RELEASE)\nTarget: x86_64-unknown-linux-gnu",
+  "commands": [
+    "swift test --parallel --filter 'StatisticalPlotPersistenceTests|WorkspaceFieldValidationTests|StatisticalPlotWorkspaceTests|StatisticalChartRenderingTests|NativeStatisticalPlotTests|SchemaBundleTests|FormatPreservationTests|NativeStudentPlotWorkflowTests|PrimitivePlotTests|PlotInteractionTests' --xunit-output artifacts/statPersistCombined66.xml",
+    "swift build --product axiom",
+    "swift build --product axiom-mcp",
+    "python3 script/test_statistical_plot_persistence_reference.py",
+    "python3 script/test_statistical_plot_expressions_reference.py",
+    "python3 script/test_statistical_bin_edges_reference.py",
+    "python3 script/test_statistical_bin_projection_reference.py",
+    "python3 script/test_format_roundtrip_reference.py",
+    "python3 script/test_installed_examples_reference.py",
+    "python3 script/test_interfaces.py",
+    "python3 /workspace/scratch/check-block66.py after"
+  ],
+  "summary": "The original 17 statistical persistence operations all failed. The initial configuration integration restored 16/17 per helper. A structured source selection error and forwarding the original expression for block-selected primitives finished the paired checks. Each adapter passed all 17, with six real SVG files and four editable files per writer. A separate primitive check exercised polygon, line and function selections. All 62 selected XCTest methods, 60 format cases, 27 chart expressions, 36 bin edges, 48 projections, 11 guide operations and interface tests passed.",
+  "details": {
+    "incoming": "f988ea50afc25c7e3184594c78d463027db025e8",
+    "SVGFilesRetained": 12,
+    "editableFilesRetained": 8,
+    "limit": "Native settings, Core Graphics and Finder are not established by these Linux tests."
+  },
+  "nativeUIExecuted": false,
+  "releaseAcceptance": "pending",
+  "requirements": {
+    "FILES-025": "Default and custom histogram, dot and box SVG marks, actual bytes parsed through independent references in both helpers.",
+    "FILES-030": "JSON, Markdown, LaTeX and MathML preserved options and sources. SVG reported explicitly as rendered.",
+    "AGENT-009": "blockID based graph requests retain settings, including duplicate expressions. Polygon and line source selection corrected.",
+    "AGENT-016": "Mutually exclusive graph sources now return the invalid_argument code and both field names.",
+    "PLOT2-017": "Persisted settings, actual histogram SVG and typed graph geometry.",
+    "PLOT2-018": "Binned and exact dot positions survive editable interchange.",
+    "PLOT2-019": "Saved offset, height and outlier presentation in actual SVG."
+  },
+  "files": [
+    {
+      "path": "artifacts/statistical-persistence/ReferenceResults.json",
+      "bytes": 492057,
+      "sha256": "9f22f68822252a3489650157212c25c0bfa3ac8cdf407a4040b37693157dd081"
+    },
+    {
+      "path": "artifacts/format-roundtrip/ReferenceResults.json",
+      "bytes": 2427332,
+      "sha256": "0b6fffe38bf6126587b17ad8832efe21633874422d4a8dfb6097226ca9d81bce"
+    },
+    {
+      "path": "artifacts/offline-library/ReferenceResults.json",
+      "bytes": 951661,
+      "sha256": "fe5efde2b0451f1ba88a49445dc75cda0683f3eabe322b6f5820d543f753e4a3"
+    },
+    {
+      "path": "artifacts/protocol/InterfaceResults.json",
+      "bytes": 240607,
+      "sha256": "61096ececb2bd553cd7b9364816c3f72b45419becd07f32a862ec45dbe651c29"
+    },
+    {
+      "path": "artifacts/statistical-plot-expressions/ReferenceResults.json",
+      "bytes": 397821,
+      "sha256": "bf373c69c9e5be9a460e4bb19e9e3b3080bffc3d613315d817cf392c9f6847bf"
+    },
+    {
+      "path": "artifacts/statistical-plot-expressions/ProjectionResults.json",
+      "bytes": 979996,
+      "sha256": "871f9eec1572d5a10b86c5a68f84c2165d84ee60c74eb550e194b907f2ccff27"
+    },
+    {
+      "path": "artifacts/statistical-plot-expressions/BinEdgeResults.json",
+      "bytes": 353214,
+      "sha256": "caae78611511b9c99ffad98bcf5bed5974d106a7b419b1d55941f723102e1e80"
+    },
+    {
+      "path": "artifacts/statistical-persistence/runs/b54c507ded444e5b844cc7c27c3ba735/cli-default-histogram-svg/actual.svg",
+      "bytes": 6144,
+      "sha256": "fd479c99d318dab9d0e63c678553d3bc3644f3b65aff20f35d1d0c49dffc4609"
+    },
+    {
+      "path": "artifacts/statistical-persistence/runs/b54c507ded444e5b844cc7c27c3ba735/cli-default-dotplot-svg/actual.svg",
+      "bytes": 1006,
+      "sha256": "3fa6095b004ee7ef21acc5deedd63868576d0ce430ae9332c6d0c2bd001a078c"
+    },
+    {
+      "path": "artifacts/statistical-persistence/runs/b54c507ded444e5b844cc7c27c3ba735/cli-default-boxplot-svg/actual.svg",
+      "bytes": 3928,
+      "sha256": "c9f97b0d5556da95da57b31ee9dca0b8f34648d0f24b56e6a46e5d056fa012fb"
+    },
+    {
+      "path": "artifacts/statistical-persistence/runs/b54c507ded444e5b844cc7c27c3ba735/cli-configured-histogram-svg/actual.svg",
+      "bytes": 4394,
+      "sha256": "7021cb697fdc6d3e70a317b85822684daa23c5729fa75474b6a09a88ae82b202"
+    },
+    {
+      "path": "artifacts/statistical-persistence/runs/b54c507ded444e5b844cc7c27c3ba735/cli-configured-dotplot-svg/actual.svg",
+      "bytes": 1006,
+      "sha256": "d8e704e22db34003a41dd032c3ea3e1b8d42a32ac8765324fa2e9e0942fdd144"
+    },
+    {
+      "path": "artifacts/statistical-persistence/runs/b54c507ded444e5b844cc7c27c3ba735/cli-configured-boxplot-svg/actual.svg",
+      "bytes": 4228,
+      "sha256": "6d783bc70ca48472386334722a7424bead12612bff1f9a05521e58729e150e0a"
+    },
+    {
+      "path": "artifacts/statistical-persistence/runs/b54c507ded444e5b844cc7c27c3ba735/cli-saved-options-json/saved.json",
+      "bytes": 1958,
+      "sha256": "1316a769ac7c7a78be696a2653418adeda124b3d3631ae6459fe7c9efeaf5249"
+    },
+    {
+      "path": "artifacts/statistical-persistence/runs/b54c507ded444e5b844cc7c27c3ba735/cli-saved-options-md/saved.md",
+      "bytes": 2167,
+      "sha256": "65cbdc2719ea6b0c253af38c359bd99b5b269bfa2913fcd1e05684561632a1f0"
+    },
+    {
+      "path": "artifacts/statistical-persistence/runs/b54c507ded444e5b844cc7c27c3ba735/cli-saved-options-latex/saved.latex",
+      "bytes": 2517,
+      "sha256": "1245080d03a8d8cbfee0df737f2365298e141195023d52332db43464bfc97452"
+    },
+    {
+      "path": "artifacts/statistical-persistence/runs/b54c507ded444e5b844cc7c27c3ba735/cli-saved-options-mathml/saved.mathml",
+      "bytes": 3094,
+      "sha256": "468d8e3d3f4516003022298faaa5cb100d7ecbe525d1a552cf7c4329521d97a6"
+    },
+    {
+      "path": "artifacts/statistical-persistence/runs/b54c507ded444e5b844cc7c27c3ba735/mcp-default-histogram-svg/actual.svg",
+      "bytes": 6144,
+      "sha256": "fd479c99d318dab9d0e63c678553d3bc3644f3b65aff20f35d1d0c49dffc4609"
+    },
+    {
+      "path": "artifacts/statistical-persistence/runs/b54c507ded444e5b844cc7c27c3ba735/mcp-default-dotplot-svg/actual.svg",
+      "bytes": 1006,
+      "sha256": "3fa6095b004ee7ef21acc5deedd63868576d0ce430ae9332c6d0c2bd001a078c"
+    },
+    {
+      "path": "artifacts/statistical-persistence/runs/b54c507ded444e5b844cc7c27c3ba735/mcp-default-boxplot-svg/actual.svg",
+      "bytes": 3928,
+      "sha256": "c9f97b0d5556da95da57b31ee9dca0b8f34648d0f24b56e6a46e5d056fa012fb"
+    },
+    {
+      "path": "artifacts/statistical-persistence/runs/b54c507ded444e5b844cc7c27c3ba735/mcp-configured-histogram-svg/actual.svg",
+      "bytes": 4394,
+      "sha256": "7021cb697fdc6d3e70a317b85822684daa23c5729fa75474b6a09a88ae82b202"
+    },
+    {
+      "path": "artifacts/statistical-persistence/runs/b54c507ded444e5b844cc7c27c3ba735/mcp-configured-dotplot-svg/actual.svg",
+      "bytes": 1006,
+      "sha256": "d8e704e22db34003a41dd032c3ea3e1b8d42a32ac8765324fa2e9e0942fdd144"
+    },
+    {
+      "path": "artifacts/statistical-persistence/runs/b54c507ded444e5b844cc7c27c3ba735/mcp-configured-boxplot-svg/actual.svg",
+      "bytes": 4228,
+      "sha256": "6d783bc70ca48472386334722a7424bead12612bff1f9a05521e58729e150e0a"
+    },
+    {
+      "path": "artifacts/statistical-persistence/runs/b54c507ded444e5b844cc7c27c3ba735/mcp-saved-options-json/saved.json",
+      "bytes": 1958,
+      "sha256": "1316a769ac7c7a78be696a2653418adeda124b3d3631ae6459fe7c9efeaf5249"
+    },
+    {
+      "path": "artifacts/statistical-persistence/runs/b54c507ded444e5b844cc7c27c3ba735/mcp-saved-options-md/saved.md",
+      "bytes": 2167,
+      "sha256": "65cbdc2719ea6b0c253af38c359bd99b5b269bfa2913fcd1e05684561632a1f0"
+    },
+    {
+      "path": "artifacts/statistical-persistence/runs/b54c507ded444e5b844cc7c27c3ba735/mcp-saved-options-latex/saved.latex",
+      "bytes": 2517,
+      "sha256": "1245080d03a8d8cbfee0df737f2365298e141195023d52332db43464bfc97452"
+    },
+    {
+      "path": "artifacts/statistical-persistence/runs/b54c507ded444e5b844cc7c27c3ba735/mcp-saved-options-mathml/saved.mathml",
+      "bytes": 3094,
+      "sha256": "468d8e3d3f4516003022298faaa5cb100d7ecbe525d1a552cf7c4329521d97a6"
+    },
+    {
+      "path": "artifacts/statPersistCombined66.xml",
+      "bytes": 10548,
+      "sha256": "57a401269fb1386749a261ed2a8b6ef93576bce13552f480b45fa2cbd245efff"
+    },
+    {
+      "path": "logs/statPersist66-before.json",
+      "bytes": 249034,
+      "sha256": "3ce60cf81215d085a098a8e6a9daf71bb3eb4a0c587eb06679c7038b16211813"
+    },
+    {
+      "path": "logs/statPersist66-incoming.json",
+      "bytes": 490989,
+      "sha256": "92da666328ce5414e1eeed79e10c6d1895a01f302b55091b3cf5ca69c4372373"
+    },
+    {
+      "path": "logs/statPersist66-primitive-before.json",
+      "bytes": 25953,
+      "sha256": "d4c0941d8ec66290dc9d7d6cc57a37936153583bc01ab9b782fb6649b79407da"
+    },
+    {
+      "path": "logs/statPersist66-primitive-after.json",
+      "bytes": 32509,
+      "sha256": "ac2c5525d48eb3a3e8f2e98d856235f17e8227d284fe4ade2c116dbcca15fb61"
+    },
+    {
+      "path": "logs/statPersistCombined66-first.log",
+      "bytes": 8073,
+      "sha256": "77746c18204d501c5db2c6c03918aab6288c32ee2bd1c468413f1e90b5ecb4c5"
+    }
+  ],
+  "archive": {
+    "path": "Docs/Evidence/Cloud-StatisticalFiles66.zip",
+    "sha256": "a458a1646bdbc11f1cd47a6957b22e375b91c68bed5f63889b35960482a64e5d",
+    "bytes": 502290
+  }
+}

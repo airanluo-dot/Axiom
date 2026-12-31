@@ -1,0 +1,877 @@
+{
+  "schemaVersion": 1,
+  "reference": {
+    "description": "Original denominator and zero-power exclusion sets on the requested closed binary64 interval. A decimal expression denotes an exact rational.",
+    "exactCoordinates": "Round once to binary64 from Fraction or 140-digit Decimal radicals. Repeated display coordinates retain their cardinality.",
+    "numericalRootAbsoluteTolerance": "1e-8",
+    "numericalCubicExclusionAbsoluteTolerance": "1e-12"
+  },
+  "cases": [
+    {
+      "id": "original-nearby-rationals",
+      "request": {
+        "operation": "solve",
+        "arguments": {
+          "expression": "((x-1)*(x-1.000000001))^0=1",
+          "lower": 0,
+          "upper": 2
+        }
+      },
+      "expected": {
+        "status": "identity",
+        "isComplete": true,
+        "exclusionsAreComplete": true,
+        "roots": [],
+        "exactRoots": [],
+        "excludedPoints": [
+          "1",
+          "1000000001/1000000000"
+        ]
+      },
+      "reference": "P^0=1 exactly where both distinct explicit factors are nonzero."
+    },
+    {
+      "id": "original-outside-cubic",
+      "request": {
+        "operation": "solve",
+        "arguments": {
+          "expression": "((x-0.1)*(x^2+1))^0=1",
+          "lower": 0.1,
+          "upper": 1
+        }
+      },
+      "expected": {
+        "status": "identity",
+        "isComplete": true,
+        "exclusionsAreComplete": true,
+        "roots": [],
+        "exactRoots": [],
+        "excludedPoints": []
+      },
+      "reference": "The exact 1/10 is strictly less than binary64(0.1), and x²+1 is positive."
+    },
+    {
+      "id": "inside-cubic",
+      "request": {
+        "operation": "solve",
+        "arguments": {
+          "expression": "((x-0.1)*(x^2+1))^0=1",
+          "lower": 0.09999999999999999,
+          "upper": 0.1
+        }
+      },
+      "expected": {
+        "status": "identity",
+        "isComplete": true,
+        "exclusionsAreComplete": true,
+        "roots": [],
+        "exactRoots": [],
+        "excludedPoints": [
+          "1/10"
+        ]
+      },
+      "reference": "Adjacent binary64 endpoints straddle the sole root 1/10."
+    },
+    {
+      "id": "negative-outside-cubic",
+      "request": {
+        "operation": "solve",
+        "arguments": {
+          "expression": "((x+0.1)*(x^2+1))^0=1",
+          "lower": -1,
+          "upper": -0.1
+        }
+      },
+      "expected": {
+        "status": "identity",
+        "isComplete": true,
+        "exclusionsAreComplete": true,
+        "roots": [],
+        "exactRoots": [],
+        "excludedPoints": []
+      },
+      "reference": "The exact -1/10 is strictly greater than binary64(-0.1)."
+    },
+    {
+      "id": "outside-divisor",
+      "request": {
+        "operation": "solve",
+        "arguments": {
+          "expression": "1/((x-0.1)*(x^2+1))=0",
+          "lower": 0.1,
+          "upper": 1
+        }
+      },
+      "expected": {
+        "status": "none",
+        "isComplete": true,
+        "exclusionsAreComplete": true,
+        "roots": [],
+        "exactRoots": [],
+        "excludedPoints": []
+      },
+      "reference": "No numerator zero and the only real pole lies strictly below the interval."
+    },
+    {
+      "id": "outside-negative-power",
+      "request": {
+        "operation": "solve",
+        "arguments": {
+          "expression": "((x-0.1)*(x^2+1))^(-1)=0",
+          "lower": 0.1,
+          "upper": 1
+        }
+      },
+      "expected": {
+        "status": "none",
+        "isComplete": true,
+        "exclusionsAreComplete": true,
+        "roots": [],
+        "exactRoots": [],
+        "excludedPoints": []
+      },
+      "reference": "Reciprocal is nonzero on its domain and 1/10 is outside."
+    },
+    {
+      "id": "two-poles",
+      "request": {
+        "operation": "solve",
+        "arguments": {
+          "expression": "1/((x-1)*(x-1.000000001))=0",
+          "lower": 0,
+          "upper": 2
+        }
+      },
+      "expected": {
+        "status": "none",
+        "isComplete": true,
+        "exclusionsAreComplete": true,
+        "roots": [],
+        "exactRoots": [],
+        "excludedPoints": [
+          "1",
+          "1000000001/1000000000"
+        ]
+      },
+      "reference": "Constant numerator is never zero. Both denominator zeros are distinct."
+    },
+    {
+      "id": "outer-identity",
+      "request": {
+        "operation": "solve",
+        "arguments": {
+          "expression": "(x-1)/(x-1)=(x-1.000000001)/(x-1.000000001)",
+          "lower": 0,
+          "upper": 2
+        }
+      },
+      "expected": {
+        "status": "identity",
+        "isComplete": true,
+        "exclusionsAreComplete": true,
+        "roots": [],
+        "exactRoots": [],
+        "excludedPoints": [
+          "1",
+          "1000000001/1000000000"
+        ]
+      },
+      "reference": "A rational identity excludes the union of left and right poles."
+    },
+    {
+      "id": "repeated-proportional",
+      "request": {
+        "operation": "solve",
+        "arguments": {
+          "expression": "((x-1)^2*(x-1.000000001)^4)^0*(2*x-2)^0=1",
+          "lower": 0,
+          "upper": 2
+        }
+      },
+      "expected": {
+        "status": "identity",
+        "isComplete": true,
+        "exclusionsAreComplete": true,
+        "roots": [],
+        "exactRoots": [],
+        "excludedPoints": [
+          "1",
+          "1000000001/1000000000"
+        ]
+      },
+      "reference": "Powers and proportional factors leave the same two simple exclusions."
+    },
+    {
+      "id": "shared-rational",
+      "request": {
+        "operation": "solve",
+        "arguments": {
+          "expression": "((x-1)*(x-1.00000000000000000001))^0=1",
+          "lower": 0.5,
+          "upper": 1.5
+        }
+      },
+      "expected": {
+        "status": "identity",
+        "isComplete": true,
+        "exclusionsAreComplete": true,
+        "roots": [],
+        "exactRoots": [],
+        "excludedPoints": [
+          "1",
+          "1.00000000000000000001"
+        ]
+      },
+      "reference": "Distinct rational roots share a display coordinate."
+    },
+    {
+      "id": "shared-quadratic",
+      "request": {
+        "operation": "solve",
+        "arguments": {
+          "expression": "((x-1)^2-2e-40)^0=1",
+          "lower": 0.5,
+          "upper": 1.5
+        }
+      },
+      "expected": {
+        "status": "identity",
+        "isComplete": true,
+        "exclusionsAreComplete": true,
+        "roots": [],
+        "exactRoots": [],
+        "excludedPoints": [
+          "1-sqrt(2e-40)",
+          "1+sqrt(2e-40)"
+        ]
+      },
+      "reference": "A positive nonsquare discriminant yields two roots despite one binary64 display value."
+    },
+    {
+      "id": "shared-left",
+      "request": {
+        "operation": "solve",
+        "arguments": {
+          "expression": "((x-1)^2-2e-40)^0=1",
+          "lower": 0.5,
+          "upper": 1
+        }
+      },
+      "expected": {
+        "status": "identity",
+        "isComplete": true,
+        "exclusionsAreComplete": true,
+        "roots": [],
+        "exactRoots": [],
+        "excludedPoints": [
+          "1-sqrt(2e-40)"
+        ]
+      },
+      "reference": "Only the smaller irrational root satisfies x<=1."
+    },
+    {
+      "id": "shared-right",
+      "request": {
+        "operation": "solve",
+        "arguments": {
+          "expression": "((x-1)^2-2e-40)^0=1",
+          "lower": 1,
+          "upper": 1.5
+        }
+      },
+      "expected": {
+        "status": "identity",
+        "isComplete": true,
+        "exclusionsAreComplete": true,
+        "roots": [],
+        "exactRoots": [],
+        "excludedPoints": [
+          "1+sqrt(2e-40)"
+        ]
+      },
+      "reference": "Only the larger irrational root satisfies x>=1."
+    },
+    {
+      "id": "shared-mixed",
+      "request": {
+        "operation": "solve",
+        "arguments": {
+          "expression": "((x-1)*(x-1.00000000000000000001)*((x-1)^2-2e-40))^0=1",
+          "lower": 0.5,
+          "upper": 1.5
+        }
+      },
+      "expected": {
+        "status": "identity",
+        "isComplete": true,
+        "exclusionsAreComplete": true,
+        "roots": [],
+        "exactRoots": [],
+        "excludedPoints": [
+          "1-sqrt(2e-40)",
+          "1",
+          "1.00000000000000000001",
+          "1+sqrt(2e-40)"
+        ]
+      },
+      "reference": "Two rational and two irrational originals all round to 1. No pair is equal."
+    },
+    {
+      "id": "shared-two-polys",
+      "request": {
+        "operation": "solve",
+        "arguments": {
+          "expression": "(x^2-2)^0*(x^2-2-1e-50)^0=1",
+          "lower": -2,
+          "upper": 2
+        }
+      },
+      "expected": {
+        "status": "identity",
+        "isComplete": true,
+        "exclusionsAreComplete": true,
+        "roots": [],
+        "exactRoots": [],
+        "excludedPoints": [
+          "-sqrt(2.00000000000000000000000000000000000000000000000001)",
+          "-sqrt(2)",
+          "sqrt(2)",
+          "sqrt(2.00000000000000000000000000000000000000000000000001)"
+        ]
+      },
+      "reference": "Two distinct monic quadratics with no shared roots give four exclusions at two projected coordinates."
+    },
+    {
+      "id": "near-irrational",
+      "request": {
+        "operation": "solve",
+        "arguments": {
+          "expression": "((x^2-2)*(x^2-2.000000001))^0=1",
+          "lower": -2,
+          "upper": 2
+        }
+      },
+      "expected": {
+        "status": "identity",
+        "isComplete": true,
+        "exclusionsAreComplete": true,
+        "roots": [],
+        "exactRoots": [],
+        "excludedPoints": [
+          "-sqrt(2.000000001)",
+          "-sqrt(2)",
+          "sqrt(2)",
+          "sqrt(2.000000001)"
+        ]
+      },
+      "reference": "Four distinct roots of the stated quadratic factors. Radicands are exact decimal rationals."
+    },
+    {
+      "id": "same-quadratic-twice",
+      "request": {
+        "operation": "solve",
+        "arguments": {
+          "expression": "((x^2-2)^2*(x^2+1))^0*(4-2*x^2)^0=1",
+          "lower": -2,
+          "upper": 2
+        }
+      },
+      "expected": {
+        "status": "identity",
+        "isComplete": true,
+        "exclusionsAreComplete": true,
+        "roots": [],
+        "exactRoots": [],
+        "excludedPoints": [
+          "-sqrt(2)",
+          "sqrt(2)"
+        ]
+      },
+      "reference": "Taking multiplicities and scalar factors out leaves only x²−2 with real roots."
+    },
+    {
+      "id": "exact-projection",
+      "request": {
+        "operation": "solve",
+        "arguments": {
+          "expression": "(x-0.9999999999999999)^0=1",
+          "lower": 0,
+          "upper": 1
+        }
+      },
+      "expected": {
+        "status": "identity",
+        "isComplete": true,
+        "exclusionsAreComplete": true,
+        "roots": [],
+        "exactRoots": [],
+        "excludedPoints": [
+          "0.9999999999999999"
+        ]
+      },
+      "reference": "The nearest binary64 to 9999999999999999/10000000000000000 is nextDown(1)."
+    },
+    {
+      "id": "accepted-projection",
+      "request": {
+        "operation": "solve",
+        "arguments": {
+          "expression": "x=0.9999999999999999",
+          "lower": 0,
+          "upper": 1
+        }
+      },
+      "expected": {
+        "status": "finite",
+        "isComplete": true,
+        "exclusionsAreComplete": true,
+        "roots": [
+          "0.9999999999999999"
+        ],
+        "exactRoots": [
+          "0.9999999999999999"
+        ],
+        "excludedPoints": []
+      },
+      "reference": "The matching accepted root needs the same projection."
+    },
+    {
+      "id": "allowed-and-pole-same-display",
+      "request": {
+        "operation": "solve",
+        "arguments": {
+          "expression": "(x-1)/(x-1.00000000000000000001)=0",
+          "lower": 0,
+          "upper": 2
+        }
+      },
+      "expected": {
+        "status": "finite",
+        "isComplete": true,
+        "exclusionsAreComplete": true,
+        "roots": [
+          "1"
+        ],
+        "exactRoots": [
+          "1"
+        ],
+        "excludedPoints": [
+          "1.00000000000000000001"
+        ]
+      },
+      "reference": "The exact denominator at x=1 is nonzero."
+    },
+    {
+      "id": "factor-denominator",
+      "request": {
+        "operation": "solve",
+        "arguments": {
+          "expression": "1/(1000001*x^3+2*x^2+1000001*x+2)=0",
+          "lower": -2,
+          "upper": 2
+        }
+      },
+      "expected": {
+        "status": "none",
+        "isComplete": true,
+        "exclusionsAreComplete": true,
+        "roots": [],
+        "exactRoots": [],
+        "excludedPoints": [
+          "-2/1000001"
+        ]
+      },
+      "reference": "The denominator factors as (1000001x+2)(x²+1)."
+    },
+    {
+      "id": "closed-endpoints",
+      "request": {
+        "operation": "solve",
+        "arguments": {
+          "expression": "((x-2)*(x-3)*(x-4))^0=1",
+          "lower": 2,
+          "upper": 3
+        }
+      },
+      "expected": {
+        "status": "identity",
+        "isComplete": true,
+        "exclusionsAreComplete": true,
+        "roots": [],
+        "exactRoots": [],
+        "excludedPoints": [
+          "2",
+          "3"
+        ]
+      },
+      "reference": "The two included endpoints are exact integer roots."
+    },
+    {
+      "id": "outside-irrational",
+      "request": {
+        "operation": "solve",
+        "arguments": {
+          "expression": "((x^2-2)*(x^2+1))^0=1",
+          "lower": 0,
+          "upper": 1.414213562373095
+        }
+      },
+      "expected": {
+        "status": "identity",
+        "isComplete": true,
+        "exclusionsAreComplete": true,
+        "roots": [],
+        "exactRoots": [],
+        "excludedPoints": []
+      },
+      "reference": "The upper bound squared as an exact dyadic is below two."
+    },
+    {
+      "id": "inside-irrational",
+      "request": {
+        "operation": "solve",
+        "arguments": {
+          "expression": "((x^2-2)*(x^2+1))^0=1",
+          "lower": 1.414213562373095,
+          "upper": 1.4142135623730951
+        }
+      },
+      "expected": {
+        "status": "identity",
+        "isComplete": true,
+        "exclusionsAreComplete": true,
+        "roots": [],
+        "exactRoots": [],
+        "excludedPoints": [
+          "sqrt(2)"
+        ]
+      },
+      "reference": "The two adjacent binary64 numbers straddle the positive square root."
+    },
+    {
+      "id": "cubic-estimate",
+      "request": {
+        "operation": "solve",
+        "arguments": {
+          "expression": "(x^3-x-1)^0=1",
+          "lower": -2,
+          "upper": 2
+        }
+      },
+      "expected": {
+        "status": "identity",
+        "isComplete": false,
+        "exclusionsAreComplete": false,
+        "roots": [],
+        "exactRoots": [],
+        "excludedPoints": [
+          "plastic"
+        ]
+      },
+      "reference": "The cubic has no rational roots and one real root. The report can retain a bracketed estimate without an exact enumeration claim."
+    },
+    {
+      "id": "cubic-known-subset",
+      "request": {
+        "operation": "solve",
+        "arguments": {
+          "expression": "((x^3-x-1)*(x-1))^0=1",
+          "lower": -2,
+          "upper": 2
+        }
+      },
+      "expected": {
+        "status": "identity",
+        "isComplete": false,
+        "exclusionsAreComplete": false,
+        "roots": [],
+        "exactRoots": [],
+        "excludedPoints": [
+          "1",
+          "plastic"
+        ]
+      },
+      "reference": "The explicit factor x−1 gives a separate exact exclusion in addition to the irreducible cubic."
+    },
+    {
+      "id": "cubic-empty-subset",
+      "request": {
+        "operation": "solve",
+        "arguments": {
+          "expression": "(x^3-x-1)^0=1",
+          "lower": 2,
+          "upper": 3
+        }
+      },
+      "expected": {
+        "status": "identity",
+        "isComplete": false,
+        "exclusionsAreComplete": false,
+        "roots": [],
+        "exactRoots": [],
+        "excludedPoints": []
+      },
+      "reference": "An empty numerical estimate list alone gives no complete domain enumeration."
+    },
+    {
+      "id": "quartic-empty",
+      "request": {
+        "operation": "solve",
+        "arguments": {
+          "expression": "(x^4+x+1)^0=1",
+          "lower": -2,
+          "upper": 2
+        }
+      },
+      "expected": {
+        "status": "identity",
+        "isComplete": true,
+        "exclusionsAreComplete": true,
+        "roots": [],
+        "exactRoots": [],
+        "excludedPoints": []
+      },
+      "reference": "The quartic has positive minimum 1−3/4^(4/3). The integral quartic can be rejected by a Sturm count."
+    },
+    {
+      "id": "cubic-pole-no-solutions",
+      "request": {
+        "operation": "solve",
+        "arguments": {
+          "expression": "1/(x^3-x-1)=0",
+          "lower": -2,
+          "upper": 2
+        }
+      },
+      "expected": {
+        "status": "none",
+        "isComplete": true,
+        "exclusionsAreComplete": false,
+        "roots": [],
+        "exactRoots": [],
+        "excludedPoints": [
+          "plastic"
+        ]
+      },
+      "reference": "A nonzero constant numerator proves no solutions independently of exact enumeration of the original poles."
+    },
+    {
+      "id": "cubic-root-known-pole",
+      "request": {
+        "operation": "solve",
+        "arguments": {
+          "expression": "(x^3-x-1)/(x-1.000000001)=0",
+          "lower": -2,
+          "upper": 2
+        }
+      },
+      "expected": {
+        "status": "finite",
+        "isComplete": false,
+        "exclusionsAreComplete": true,
+        "roots": [
+          "plastic"
+        ],
+        "exactRoots": [],
+        "excludedPoints": [
+          "1.000000001"
+        ]
+      },
+      "reference": "A fully known denominator does not certify the numerical cubic solution set."
+    },
+    {
+      "id": "lazy-true",
+      "request": {
+        "operation": "solve",
+        "arguments": {
+          "expression": "if(true,x,1/(x-1))=1",
+          "lower": 0,
+          "upper": 2
+        }
+      },
+      "expected": {
+        "status": "finite",
+        "isComplete": false,
+        "exclusionsAreComplete": false,
+        "roots": [
+          "1"
+        ],
+        "exactRoots": [],
+        "excludedPoints": []
+      },
+      "reference": "The reciprocal is unselected or evaluated with a local binding. The outer x=1 is permitted."
+    },
+    {
+      "id": "lazy-false",
+      "request": {
+        "operation": "solve",
+        "arguments": {
+          "expression": "if(false,1/(x-1),x)=1",
+          "lower": 0,
+          "upper": 2
+        }
+      },
+      "expected": {
+        "status": "finite",
+        "isComplete": false,
+        "exclusionsAreComplete": false,
+        "roots": [
+          "1"
+        ],
+        "exactRoots": [],
+        "excludedPoints": []
+      },
+      "reference": "The reciprocal is unselected or evaluated with a local binding. The outer x=1 is permitted."
+    },
+    {
+      "id": "with-binding",
+      "request": {
+        "operation": "solve",
+        "arguments": {
+          "expression": "with(1/(x-1),x,2)+x=2",
+          "lower": 0,
+          "upper": 2
+        }
+      },
+      "expected": {
+        "status": "finite",
+        "isComplete": false,
+        "exclusionsAreComplete": false,
+        "roots": [
+          "1"
+        ],
+        "exactRoots": [],
+        "excludedPoints": []
+      },
+      "reference": "The reciprocal is unselected or evaluated with a local binding. The outer x=1 is permitted."
+    },
+    {
+      "id": "sum-binding",
+      "request": {
+        "operation": "solve",
+        "arguments": {
+          "expression": "sum(1/(x-1),x,2,3)+x=5/2",
+          "lower": 0,
+          "upper": 2
+        }
+      },
+      "expected": {
+        "status": "finite",
+        "isComplete": false,
+        "exclusionsAreComplete": false,
+        "roots": [
+          "1"
+        ],
+        "exactRoots": [],
+        "excludedPoints": []
+      },
+      "reference": "The reciprocal is unselected or evaluated with a local binding. The outer x=1 is permitted."
+    },
+    {
+      "id": "lazy-selected",
+      "request": {
+        "operation": "solve",
+        "arguments": {
+          "expression": "if(true,1/(x-1),0)=1",
+          "lower": 0,
+          "upper": 3
+        }
+      },
+      "expected": {
+        "status": "finite",
+        "isComplete": false,
+        "exclusionsAreComplete": false,
+        "roots": [
+          "2"
+        ],
+        "exactRoots": [],
+        "excludedPoints": [
+          "1"
+        ]
+      },
+      "reference": "The selected branch really excludes x=1. Its numerical root is x=2."
+    },
+    {
+      "id": "unicode-variable",
+      "request": {
+        "operation": "solve",
+        "arguments": {
+          "expression": "((θ-1)*(θ-1.000000001))^0=1",
+          "lower": 0,
+          "upper": 2,
+          "variable": "θ"
+        }
+      },
+      "expected": {
+        "status": "identity",
+        "isComplete": true,
+        "exclusionsAreComplete": true,
+        "roots": [],
+        "exactRoots": [],
+        "excludedPoints": [
+          "1",
+          "1000000001/1000000000"
+        ]
+      },
+      "reference": "The selected Unicode variable has the same two exact exclusions."
+    },
+    {
+      "id": "explain-with-exclusions",
+      "request": {
+        "operation": "explain.solve",
+        "arguments": {
+          "expression": "((x-1)*(x-1.000000001))^0=1",
+          "lower": 0,
+          "upper": 2
+        }
+      },
+      "expected": {
+        "status": "identity",
+        "isComplete": true,
+        "exclusionsAreComplete": true,
+        "roots": [],
+        "exactRoots": [],
+        "excludedPoints": [
+          "1",
+          "1000000001/1000000000"
+        ]
+      },
+      "reference": "The learning interface uses the same solver report."
+    },
+    {
+      "id": "underflow-unrepresentable",
+      "request": {
+        "operation": "solve",
+        "arguments": {
+          "expression": "(x-1e-400)^0=1",
+          "lower": 0,
+          "upper": 1
+        }
+      },
+      "expected": {
+        "error": "resource_limit"
+      },
+      "reference": "A nonzero exclusion in range cannot be replaced by zero."
+    },
+    {
+      "id": "underflow-outside",
+      "request": {
+        "operation": "solve",
+        "arguments": {
+          "expression": "(x-1e-400)^0=1",
+          "lower": 1,
+          "upper": 2
+        }
+      },
+      "expected": {
+        "status": "identity",
+        "isComplete": true,
+        "exclusionsAreComplete": true,
+        "roots": [],
+        "exactRoots": [],
+        "excludedPoints": []
+      },
+      "reference": "The true rational root is outside, so its display projection is unnecessary."
+    }
+  ]
+}

@@ -102,3 +102,19 @@ containing .axiom documents and exported tables. Axiom does not impose a vault
 or a proprietary database. The optional CLI/MCP `--root` limits file operations
 to a selected directory after resolving symlinks. Temporary `.lock` companions
 serialize cooperating CLI writers and contain no mathematical content.
+
+## Workspace compatibility
+
+The workspace version is independent of the application release. Version 1
+is the earliest Axiom workspace format. Opening a document does not save or
+reformat it. A later explicit save renews its revision. An absent optional
+property stays absent unless an edit supplies a value.
+
+The reader checks the schemaVersion header before interpreting blocks. A
+newer schema or an unsupported lower version returns
+`unsupported_document_version` with the original integer in `foundVersion`
+as decimal text and the current numeric `supportedVersion`. A missing or
+malformed header returns `invalid_document_version`. Unknown fields in the
+supported schema are rejected instead of being silently discarded. Keep an
+unrecognized file intact and open it with a compatible reader. There is no
+released version 0 layout to guess or migrate.

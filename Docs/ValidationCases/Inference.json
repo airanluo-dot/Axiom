@@ -1,0 +1,3824 @@
+{
+  "schemaVersion": 1,
+  "reference": "mpmath 1.3.0, rational binary64 inputs, independent regularized beta/gamma and erfc, quantile inversion, Wilson/Newcombe intervals and constrained binomial likelihood. Tail probabilities use the independently rounded public score and degrees of freedom.",
+  "cases": [
+    {
+      "id": "z-ordinary",
+      "requirements": [
+        "INFER-001",
+        "INFER-010",
+        "INFER-011",
+        "INFER-012",
+        "INFER-013",
+        "INFER-015",
+        "INFER-016",
+        "INFER-017",
+        "INFER-018",
+        "INFER-019"
+      ],
+      "request": {
+        "operation": "statistics",
+        "arguments": {
+          "op": "ztest",
+          "summary": {
+            "count": 100,
+            "mean": 0.4,
+            "sd": 2
+          }
+        }
+      },
+      "expected": {
+        "family": "standardNormal",
+        "alternative": "twoSided",
+        "numbers": {
+          "statistic": "0x1.0000000000000p+1",
+          "standardError": "0x1.999999999999ap-3",
+          "estimate": "0x1.999999999999ap-2",
+          "nullValue": "0x0.0p+0",
+          "leftPValue": "0x1.f45a183e9b13dp-1",
+          "rightPValue": "0x1.74bcf82c9d860p-6",
+          "pValue": "0x1.74bcf82c9d860p-5",
+          "confidenceInterval.lower": "0x1.066149b4cd956p-7",
+          "confidenceInterval.upper": "0x1.95801472c6635p-1",
+          "confidenceInterval.confidence": "0x1.e666666666666p-1"
+        }
+      }
+    },
+    {
+      "id": "z-cancel",
+      "requirements": [
+        "INFER-001",
+        "INFER-010",
+        "INFER-011",
+        "INFER-012",
+        "INFER-013",
+        "INFER-015",
+        "INFER-016",
+        "INFER-017",
+        "INFER-018",
+        "INFER-019"
+      ],
+      "request": {
+        "operation": "statistics",
+        "arguments": {
+          "op": "ztest",
+          "data": [
+            1e+200,
+            3,
+            -1e+200
+          ],
+          "sigma": 1
+        }
+      },
+      "expected": {
+        "family": "standardNormal",
+        "alternative": "twoSided",
+        "numbers": {
+          "statistic": "0x1.bb67ae8584caap+0",
+          "standardError": "0x1.279a74590331cp-1",
+          "estimate": "0x1.0000000000000p+0",
+          "nullValue": "0x0.0p+0",
+          "leftPValue": "0x1.eaaf2d3803472p-1",
+          "rightPValue": "0x1.550d2c7fcb8e2p-5",
+          "pValue": "0x1.550d2c7fcb8e2p-4",
+          "confidenceInterval.lower": "-0x1.0d7cd243d187dp-3",
+          "confidenceInterval.upper": "0x1.10d7cd243d188p+1",
+          "confidenceInterval.confidence": "0x1.e666666666666p-1"
+        }
+      }
+    },
+    {
+      "id": "z-cancel-reordered",
+      "requirements": [
+        "INFER-001",
+        "INFER-010",
+        "INFER-011",
+        "INFER-012",
+        "INFER-013",
+        "INFER-015",
+        "INFER-016",
+        "INFER-017",
+        "INFER-018",
+        "INFER-019"
+      ],
+      "request": {
+        "operation": "statistics",
+        "arguments": {
+          "op": "ztest",
+          "data": [
+            1e+200,
+            -1e+200,
+            3
+          ],
+          "sigma": 1
+        }
+      },
+      "expected": {
+        "family": "standardNormal",
+        "alternative": "twoSided",
+        "numbers": {
+          "statistic": "0x1.bb67ae8584caap+0",
+          "standardError": "0x1.279a74590331cp-1",
+          "estimate": "0x1.0000000000000p+0",
+          "nullValue": "0x0.0p+0",
+          "leftPValue": "0x1.eaaf2d3803472p-1",
+          "rightPValue": "0x1.550d2c7fcb8e2p-5",
+          "pValue": "0x1.550d2c7fcb8e2p-4",
+          "confidenceInterval.lower": "-0x1.0d7cd243d187dp-3",
+          "confidenceInterval.upper": "0x1.10d7cd243d188p+1",
+          "confidenceInterval.confidence": "0x1.e666666666666p-1"
+        }
+      }
+    },
+    {
+      "id": "z-near-rounded-null",
+      "requirements": [
+        "INFER-001",
+        "INFER-010",
+        "INFER-011",
+        "INFER-012",
+        "INFER-013",
+        "INFER-015",
+        "INFER-016",
+        "INFER-017",
+        "INFER-018",
+        "INFER-019"
+      ],
+      "request": {
+        "operation": "statistics",
+        "arguments": {
+          "op": "ztest",
+          "data": [
+            1e+16,
+            1e+16,
+            1.0000000000000002e+16
+          ],
+          "sigma": 10,
+          "null": 1e+16
+        }
+      },
+      "expected": {
+        "family": "standardNormal",
+        "alternative": "twoSided",
+        "numbers": {
+          "statistic": "0x1.d8f7208e6b82dp-4",
+          "standardError": "0x1.7181116f43fe3p+2",
+          "estimate": "0x1.1c37937e08000p+53",
+          "nullValue": "0x1.1c37937e08000p+53",
+          "leftPValue": "0x1.17888e98c7ca8p-1",
+          "rightPValue": "0x1.d0eee2ce706afp-2",
+          "pValue": "0x1.d0eee2ce706afp-1",
+          "confidenceInterval.lower": "0x1.1c37937e07ffbp+53",
+          "confidenceInterval.upper": "0x1.1c37937e08006p+53",
+          "confidenceInterval.confidence": "0x1.e666666666666p-1"
+        }
+      }
+    },
+    {
+      "id": "z-huge-difference",
+      "requirements": [
+        "INFER-001",
+        "INFER-010",
+        "INFER-011",
+        "INFER-012",
+        "INFER-013",
+        "INFER-015",
+        "INFER-016",
+        "INFER-017",
+        "INFER-018",
+        "INFER-019"
+      ],
+      "request": {
+        "operation": "statistics",
+        "arguments": {
+          "op": "ztest",
+          "summary": {
+            "count": 1,
+            "mean": 1e+308,
+            "sd": 1e+308
+          },
+          "null": -1e+308,
+          "confidence": 0.1
+        }
+      },
+      "expected": {
+        "family": "standardNormal",
+        "alternative": "twoSided",
+        "numbers": {
+          "statistic": "0x1.0000000000000p+1",
+          "standardError": "0x1.1ccf385ebc8a0p+1023",
+          "estimate": "0x1.1ccf385ebc8a0p+1023",
+          "nullValue": "-0x1.1ccf385ebc8a0p+1023",
+          "leftPValue": "0x1.f45a183e9b13dp-1",
+          "rightPValue": "0x1.74bcf82c9d860p-6",
+          "pValue": "0x1.74bcf82c9d860p-5",
+          "confidenceInterval.lower": "0x1.f20a323591722p+1022",
+          "confidenceInterval.upper": "0x1.409957a2b05afp+1023",
+          "confidenceInterval.confidence": "0x1.999999999999ap-4"
+        }
+      }
+    },
+    {
+      "id": "z-greater",
+      "requirements": [
+        "INFER-001",
+        "INFER-010",
+        "INFER-011",
+        "INFER-012",
+        "INFER-013",
+        "INFER-015",
+        "INFER-016",
+        "INFER-017",
+        "INFER-018",
+        "INFER-019"
+      ],
+      "request": {
+        "operation": "statistics",
+        "arguments": {
+          "op": "ztest",
+          "summary": {
+            "count": 1,
+            "mean": 10,
+            "sd": 1
+          },
+          "alternative": "greater"
+        }
+      },
+      "expected": {
+        "family": "standardNormal",
+        "alternative": "greater",
+        "numbers": {
+          "statistic": "0x1.4000000000000p+3",
+          "standardError": "0x1.0000000000000p+0",
+          "estimate": "0x1.4000000000000p+3",
+          "nullValue": "0x0.0p+0",
+          "leftPValue": "0x1.0000000000000p+0",
+          "rightPValue": "0x1.26c75e84fb10dp-77",
+          "pValue": "0x1.26c75e84fb10dp-77",
+          "confidenceInterval.lower": "0x1.0147f99c22010p+3",
+          "confidenceInterval.upper": "0x1.7eb80663ddff0p+3",
+          "confidenceInterval.confidence": "0x1.e666666666666p-1"
+        }
+      }
+    },
+    {
+      "id": "z-less",
+      "requirements": [
+        "INFER-001",
+        "INFER-010",
+        "INFER-011",
+        "INFER-012",
+        "INFER-013",
+        "INFER-015",
+        "INFER-016",
+        "INFER-017",
+        "INFER-018",
+        "INFER-019"
+      ],
+      "request": {
+        "operation": "statistics",
+        "arguments": {
+          "op": "ztest",
+          "summary": {
+            "count": 1,
+            "mean": -10,
+            "sd": 1
+          },
+          "alternative": "less"
+        }
+      },
+      "expected": {
+        "family": "standardNormal",
+        "alternative": "less",
+        "numbers": {
+          "statistic": "-0x1.4000000000000p+3",
+          "standardError": "0x1.0000000000000p+0",
+          "estimate": "-0x1.4000000000000p+3",
+          "nullValue": "0x0.0p+0",
+          "leftPValue": "0x1.26c75e84fb10dp-77",
+          "rightPValue": "0x1.0000000000000p+0",
+          "pValue": "0x1.26c75e84fb10dp-77",
+          "confidenceInterval.lower": "-0x1.7eb80663ddff0p+3",
+          "confidenceInterval.upper": "-0x1.0147f99c22010p+3",
+          "confidenceInterval.confidence": "0x1.e666666666666p-1"
+        }
+      }
+    },
+    {
+      "id": "z-joint-tail",
+      "requirements": [
+        "INFER-001",
+        "INFER-010",
+        "INFER-011",
+        "INFER-012",
+        "INFER-013",
+        "INFER-015",
+        "INFER-016",
+        "INFER-017",
+        "INFER-018",
+        "INFER-019"
+      ],
+      "request": {
+        "operation": "statistics",
+        "arguments": {
+          "op": "ztest",
+          "summary": {
+            "count": 1,
+            "mean": 38.49,
+            "sd": 1
+          }
+        }
+      },
+      "expected": {
+        "family": "standardNormal",
+        "alternative": "twoSided",
+        "numbers": {
+          "statistic": "0x1.33eb851eb851fp+5",
+          "standardError": "0x1.0000000000000p+0",
+          "estimate": "0x1.33eb851eb851fp+5",
+          "nullValue": "0x0.0p+0",
+          "leftPValue": "0x1.0000000000000p+0",
+          "rightPValue": "0x0.0p+0",
+          "pValue": "0x0.0000000000001p-1022",
+          "confidenceInterval.lower": "0x1.243d8385c0d23p+5",
+          "confidenceInterval.upper": "0x1.439986b7afd1bp+5",
+          "confidenceInterval.confidence": "0x1.e666666666666p-1"
+        }
+      }
+    },
+    {
+      "id": "z-near-one-confidence",
+      "requirements": [
+        "INFER-001",
+        "INFER-010",
+        "INFER-011",
+        "INFER-012",
+        "INFER-013",
+        "INFER-015",
+        "INFER-016",
+        "INFER-017",
+        "INFER-018",
+        "INFER-019"
+      ],
+      "request": {
+        "operation": "statistics",
+        "arguments": {
+          "op": "ztest",
+          "summary": {
+            "count": 1,
+            "mean": 0,
+            "sd": 1
+          },
+          "confidence": 0.9999999999999999
+        }
+      },
+      "expected": {
+        "family": "standardNormal",
+        "alternative": "twoSided",
+        "numbers": {
+          "statistic": "0x0.0p+0",
+          "standardError": "0x1.0000000000000p+0",
+          "estimate": "0x0.0p+0",
+          "nullValue": "0x0.0p+0",
+          "leftPValue": "0x1.0000000000000p-1",
+          "rightPValue": "0x1.0000000000000p-1",
+          "pValue": "0x1.0000000000000p+0",
+          "confidenceInterval.lower": "-0x1.095b059d67c4cp+3",
+          "confidenceInterval.upper": "0x1.095b059d67c4cp+3",
+          "confidenceInterval.confidence": "0x1.fffffffffffffp-1"
+        }
+      }
+    },
+    {
+      "id": "two-z-one-summary",
+      "requirements": [
+        "INFER-002",
+        "INFER-010",
+        "INFER-011",
+        "INFER-012",
+        "INFER-013",
+        "INFER-015",
+        "INFER-016",
+        "INFER-017",
+        "INFER-018",
+        "INFER-019"
+      ],
+      "request": {
+        "operation": "statistics",
+        "arguments": {
+          "op": "twoSampleZ",
+          "x": [
+            1,
+            2,
+            4,
+            7
+          ],
+          "sigmaX": 3,
+          "summaryY": {
+            "count": 7,
+            "mean": 2,
+            "sd": 4
+          },
+          "null": 0.5
+        }
+      },
+      "expected": {
+        "family": "standardNormal",
+        "alternative": "twoSided",
+        "numbers": {
+          "statistic": "0x1.e0d062d31ed7dp-2",
+          "standardError": "0x1.109ab807b2a14p+1",
+          "estimate": "0x1.8000000000000p+0",
+          "nullValue": "0x1.0000000000000p-1",
+          "leftPValue": "0x1.5c7f74b469733p-1",
+          "rightPValue": "0x1.470116972d19ap-2",
+          "pValue": "0x1.470116972d19ap-1",
+          "confidenceInterval.lower": "-0x1.564b74a0daaf5p+1",
+          "confidenceInterval.upper": "0x1.6b25ba506d57bp+2",
+          "confidenceInterval.confidence": "0x1.e666666666666p-1"
+        }
+      }
+    },
+    {
+      "id": "two-z-loss",
+      "requirements": [
+        "INFER-002",
+        "INFER-010",
+        "INFER-011",
+        "INFER-012",
+        "INFER-013",
+        "INFER-015",
+        "INFER-016",
+        "INFER-017",
+        "INFER-018",
+        "INFER-019"
+      ],
+      "request": {
+        "operation": "statistics",
+        "arguments": {
+          "op": "twoSampleZ",
+          "summaryX": {
+            "count": 1,
+            "mean": 1e+16,
+            "sd": 2
+          },
+          "summaryY": {
+            "count": 1,
+            "mean": 1,
+            "sd": 2
+          },
+          "null": 1e+16
+        }
+      },
+      "expected": {
+        "family": "standardNormal",
+        "alternative": "twoSided",
+        "numbers": {
+          "statistic": "-0x1.6a09e667f3bcdp-2",
+          "standardError": "0x1.6a09e667f3bcdp+1",
+          "estimate": "0x1.1c37937e08000p+53",
+          "nullValue": "0x1.1c37937e08000p+53",
+          "leftPValue": "0x1.728558ee694fcp-2",
+          "rightPValue": "0x1.46bd5388cb582p-1",
+          "pValue": "0x1.728558ee694fcp-1",
+          "confidenceInterval.lower": "0x1.1c37937e07ffdp+53",
+          "confidenceInterval.upper": "0x1.1c37937e08002p+53",
+          "confidenceInterval.confidence": "0x1.e666666666666p-1"
+        }
+      }
+    },
+    {
+      "id": "two-z-subnormal",
+      "requirements": [
+        "INFER-002",
+        "INFER-010",
+        "INFER-011",
+        "INFER-012",
+        "INFER-013",
+        "INFER-015",
+        "INFER-016",
+        "INFER-017",
+        "INFER-018",
+        "INFER-019"
+      ],
+      "request": {
+        "operation": "statistics",
+        "arguments": {
+          "op": "twoSampleZ",
+          "summaryX": {
+            "count": 2,
+            "mean": 5e-324,
+            "sd": 5e-324
+          },
+          "summaryY": {
+            "count": 2,
+            "mean": 0,
+            "sd": 5e-324
+          }
+        }
+      },
+      "expected": {
+        "family": "standardNormal",
+        "alternative": "twoSided",
+        "numbers": {
+          "statistic": "0x1.0000000000000p+0",
+          "standardError": "0x0.0000000000001p-1022",
+          "estimate": "0x0.0000000000001p-1022",
+          "nullValue": "0x0.0p+0",
+          "leftPValue": "0x1.aec4bd120d37dp-1",
+          "rightPValue": "0x1.44ed0bb7cb20bp-3",
+          "pValue": "0x1.44ed0bb7cb20bp-2",
+          "confidenceInterval.lower": "-0x0.0000000000001p-1022",
+          "confidenceInterval.upper": "0x0.0000000000003p-1022",
+          "confidenceInterval.confidence": "0x1.e666666666666p-1"
+        }
+      }
+    },
+    {
+      "id": "t-ordinary",
+      "requirements": [
+        "INFER-003",
+        "INFER-010",
+        "INFER-011",
+        "INFER-012",
+        "INFER-013",
+        "INFER-014",
+        "INFER-015",
+        "INFER-016",
+        "INFER-017",
+        "INFER-018",
+        "INFER-019"
+      ],
+      "request": {
+        "operation": "statistics",
+        "arguments": {
+          "op": "ttest",
+          "data": [
+            2,
+            4,
+            6,
+            8,
+            10
+          ],
+          "null": 5
+        }
+      },
+      "expected": {
+        "family": "studentT",
+        "alternative": "twoSided",
+        "numbers": {
+          "statistic": "0x1.6a09e667f3bcdp-1",
+          "standardError": "0x1.6a09e667f3bcdp+0",
+          "degreesOfFreedom": "0x1.0000000000000p+2",
+          "estimate": "0x1.8000000000000p+2",
+          "nullValue": "0x1.4000000000000p+2",
+          "leftPValue": "0x1.7b425ed097b42p-1",
+          "rightPValue": "0x1.097b425ed097bp-2",
+          "pValue": "0x1.097b425ed097bp-1",
+          "confidenceInterval.lower": "0x1.0968e56b5bb5fp+1",
+          "confidenceInterval.upper": "0x1.3da5c6a529128p+3",
+          "confidenceInterval.confidence": "0x1.e666666666666p-1"
+        }
+      }
+    },
+    {
+      "id": "t-cancel",
+      "requirements": [
+        "INFER-003",
+        "INFER-010",
+        "INFER-011",
+        "INFER-012",
+        "INFER-013",
+        "INFER-014",
+        "INFER-015",
+        "INFER-016",
+        "INFER-017",
+        "INFER-018",
+        "INFER-019"
+      ],
+      "request": {
+        "operation": "statistics",
+        "arguments": {
+          "op": "ttest",
+          "data": [
+            1e+100,
+            3,
+            -1e+100
+          ]
+        }
+      },
+      "expected": {
+        "family": "studentT",
+        "alternative": "twoSided",
+        "numbers": {
+          "statistic": "0x1.83ef673b5d848p-332",
+          "standardError": "0x1.51def28355567p+331",
+          "degreesOfFreedom": "0x1.0000000000000p+1",
+          "estimate": "0x1.0000000000000p+0",
+          "nullValue": "0x0.0p+0",
+          "leftPValue": "0x1.0000000000000p-1",
+          "rightPValue": "0x1.0000000000000p-1",
+          "pValue": "0x1.0000000000000p+0",
+          "confidenceInterval.lower": "-0x1.6b6f6e27d39bdp+333",
+          "confidenceInterval.upper": "0x1.6b6f6e27d39bdp+333",
+          "confidenceInterval.confidence": "0x1.e666666666666p-1"
+        }
+      }
+    },
+    {
+      "id": "t-mean-loss",
+      "requirements": [
+        "INFER-003",
+        "INFER-010",
+        "INFER-011",
+        "INFER-012",
+        "INFER-013",
+        "INFER-014",
+        "INFER-015",
+        "INFER-016",
+        "INFER-017",
+        "INFER-018",
+        "INFER-019"
+      ],
+      "request": {
+        "operation": "statistics",
+        "arguments": {
+          "op": "ttest",
+          "data": [
+            1e+16,
+            1e+16,
+            1.0000000000000002e+16
+          ],
+          "null": 1e+16
+        }
+      },
+      "expected": {
+        "family": "studentT",
+        "alternative": "twoSided",
+        "numbers": {
+          "statistic": "0x1.0000000000000p+0",
+          "standardError": "0x1.5555555555555p-1",
+          "degreesOfFreedom": "0x1.0000000000000p+1",
+          "estimate": "0x1.1c37937e08000p+53",
+          "nullValue": "0x1.1c37937e08000p+53",
+          "leftPValue": "0x1.93cd3a2c8198ep-1",
+          "rightPValue": "0x1.b0cb174df99c7p-3",
+          "pValue": "0x1.b0cb174df99c7p-2",
+          "confidenceInterval.lower": "0x1.1c37937e07fffp+53",
+          "confidenceInterval.upper": "0x1.1c37937e08002p+53",
+          "confidenceInterval.confidence": "0x1.e666666666666p-1"
+        }
+      }
+    },
+    {
+      "id": "t-tiny-joint-tail",
+      "requirements": [
+        "INFER-003",
+        "INFER-010",
+        "INFER-011",
+        "INFER-012",
+        "INFER-013",
+        "INFER-014",
+        "INFER-015",
+        "INFER-016",
+        "INFER-017",
+        "INFER-018",
+        "INFER-019"
+      ],
+      "request": {
+        "operation": "statistics",
+        "arguments": {
+          "op": "ttest",
+          "summary": {
+            "count": 3,
+            "mean": 0,
+            "sd": 1.7320508075688772
+          },
+          "null": -4.6e+161
+        }
+      },
+      "expected": {
+        "family": "studentT",
+        "alternative": "twoSided",
+        "numbers": {
+          "statistic": "0x1.05c087ae87dacp+537",
+          "standardError": "0x1.fffffffffffffp-1",
+          "degreesOfFreedom": "0x1.0000000000000p+1",
+          "estimate": "0x0.0p+0",
+          "nullValue": "-0x1.05c087ae87dacp+537",
+          "leftPValue": "0x1.0000000000000p+0",
+          "rightPValue": "0x0.0p+0",
+          "pValue": "0x0.0000000000001p-1022",
+          "confidenceInterval.lower": "-0x1.135ea98e146b9p+2",
+          "confidenceInterval.upper": "0x1.135ea98e146b9p+2",
+          "confidenceInterval.confidence": "0x1.e666666666666p-1"
+        }
+      }
+    },
+    {
+      "id": "t-tiny-single-tail",
+      "requirements": [
+        "INFER-003",
+        "INFER-010",
+        "INFER-011",
+        "INFER-012",
+        "INFER-013",
+        "INFER-014",
+        "INFER-015",
+        "INFER-016",
+        "INFER-017",
+        "INFER-018",
+        "INFER-019"
+      ],
+      "request": {
+        "operation": "statistics",
+        "arguments": {
+          "op": "ttest",
+          "summary": {
+            "count": 3,
+            "mean": 0,
+            "sd": 1.7320508075688772
+          },
+          "null": -4.6e+161,
+          "alternative": "greater"
+        }
+      },
+      "expected": {
+        "family": "studentT",
+        "alternative": "greater",
+        "numbers": {
+          "statistic": "0x1.05c087ae87dacp+537",
+          "standardError": "0x1.fffffffffffffp-1",
+          "degreesOfFreedom": "0x1.0000000000000p+1",
+          "estimate": "0x0.0p+0",
+          "nullValue": "-0x1.05c087ae87dacp+537",
+          "leftPValue": "0x1.0000000000000p+0",
+          "rightPValue": "0x0.0p+0",
+          "pValue": "0x0.0p+0",
+          "confidenceInterval.lower": "-0x1.135ea98e146b9p+2",
+          "confidenceInterval.upper": "0x1.135ea98e146b9p+2",
+          "confidenceInterval.confidence": "0x1.e666666666666p-1"
+        }
+      }
+    },
+    {
+      "id": "t-cauchy",
+      "requirements": [
+        "INFER-003",
+        "INFER-010",
+        "INFER-011",
+        "INFER-012",
+        "INFER-013",
+        "INFER-014",
+        "INFER-015",
+        "INFER-016",
+        "INFER-017",
+        "INFER-018",
+        "INFER-019"
+      ],
+      "request": {
+        "operation": "statistics",
+        "arguments": {
+          "op": "ttest",
+          "summary": {
+            "count": 2,
+            "mean": 0,
+            "sd": 1.4142135623730951
+          },
+          "null": -1e+100,
+          "alternative": "greater",
+          "confidence": 0.9999999999999999
+        }
+      },
+      "expected": {
+        "family": "studentT",
+        "alternative": "greater",
+        "numbers": {
+          "statistic": "0x1.249ad2594c37dp+332",
+          "standardError": "0x1.0000000000000p+0",
+          "degreesOfFreedom": "0x1.0000000000000p+0",
+          "estimate": "0x0.0p+0",
+          "nullValue": "-0x1.249ad2594c37dp+332",
+          "leftPValue": "0x1.0000000000000p+0",
+          "rightPValue": "0x1.1d2c540e361b9p-334",
+          "pValue": "0x1.1d2c540e361b9p-334",
+          "confidenceInterval.lower": "-0x1.45f306dc9c883p+52",
+          "confidenceInterval.upper": "0x1.45f306dc9c883p+52",
+          "confidenceInterval.confidence": "0x1.fffffffffffffp-1"
+        }
+      }
+    },
+    {
+      "id": "t-welch",
+      "requirements": [
+        "INFER-004",
+        "INFER-010",
+        "INFER-011",
+        "INFER-012",
+        "INFER-013",
+        "INFER-014",
+        "INFER-015",
+        "INFER-016",
+        "INFER-017",
+        "INFER-018",
+        "INFER-019"
+      ],
+      "request": {
+        "operation": "statistics",
+        "arguments": {
+          "op": "twoSampleT",
+          "summaryX": {
+            "count": 4,
+            "mean": 14,
+            "sd": 2
+          },
+          "summaryY": {
+            "count": 6,
+            "mean": 10,
+            "sd": 5
+          },
+          "null": 1
+        }
+      },
+      "expected": {
+        "family": "studentT",
+        "alternative": "twoSided",
+        "numbers": {
+          "statistic": "0x1.51dffceba00acp+0",
+          "standardError": "0x1.22f2a803c9d06p+1",
+          "degreesOfFreedom": "0x1.c0ef2eb71fc43p+2",
+          "estimate": "0x1.0000000000000p+2",
+          "nullValue": "0x1.0000000000000p+0",
+          "leftPValue": "0x1.c58be5e4cd767p-1",
+          "rightPValue": "0x1.d3a0d0d9944c5p-4",
+          "pValue": "0x1.d3a0d0d9944c5p-3",
+          "confidenceInterval.lower": "-0x1.5f626f9ae3afcp+0",
+          "confidenceInterval.upper": "0x1.2bec4df35c75fp+3",
+          "confidenceInterval.confidence": "0x1.e666666666666p-1"
+        }
+      }
+    },
+    {
+      "id": "t-pooled",
+      "requirements": [
+        "INFER-004",
+        "INFER-010",
+        "INFER-011",
+        "INFER-012",
+        "INFER-013",
+        "INFER-014",
+        "INFER-015",
+        "INFER-016",
+        "INFER-017",
+        "INFER-018",
+        "INFER-019"
+      ],
+      "request": {
+        "operation": "statistics",
+        "arguments": {
+          "op": "twoSampleT",
+          "summaryX": {
+            "count": 4,
+            "mean": 14,
+            "sd": 2
+          },
+          "summaryY": {
+            "count": 6,
+            "mean": 10,
+            "sd": 5
+          },
+          "equalVariances": true
+        }
+      },
+      "expected": {
+        "family": "studentT",
+        "alternative": "twoSided",
+        "numbers": {
+          "statistic": "0x1.7f586defd95c4p+0",
+          "standardError": "0x1.55ea8a0e42deap+1",
+          "degreesOfFreedom": "0x1.0000000000000p+3",
+          "estimate": "0x1.0000000000000p+2",
+          "nullValue": "0x0.0p+0",
+          "leftPValue": "0x1.d3cd08cfa07ffp-1",
+          "rightPValue": "0x1.6197b982fc007p-4",
+          "pValue": "0x1.6197b982fc007p-3",
+          "confidenceInterval.lower": "-0x1.1475c918ece79p+1",
+          "confidenceInterval.upper": "0x1.451d72463b39ep+3",
+          "confidenceInterval.confidence": "0x1.e666666666666p-1"
+        }
+      }
+    },
+    {
+      "id": "t-one-constant",
+      "requirements": [
+        "INFER-004",
+        "INFER-010",
+        "INFER-011",
+        "INFER-012",
+        "INFER-013",
+        "INFER-014",
+        "INFER-015",
+        "INFER-016",
+        "INFER-017",
+        "INFER-018",
+        "INFER-019"
+      ],
+      "request": {
+        "operation": "statistics",
+        "arguments": {
+          "op": "twoSampleT",
+          "summaryX": {
+            "count": 4,
+            "mean": 1,
+            "sd": 0
+          },
+          "summaryY": {
+            "count": 6,
+            "mean": 0,
+            "sd": 2
+          }
+        }
+      },
+      "expected": {
+        "family": "studentT",
+        "alternative": "twoSided",
+        "numbers": {
+          "statistic": "0x1.3988e1409212ep+0",
+          "standardError": "0x1.a20bd700c2c3ep-1",
+          "degreesOfFreedom": "0x1.4000000000000p+2",
+          "estimate": "0x1.0000000000000p+0",
+          "nullValue": "0x0.0p+0",
+          "leftPValue": "0x1.b98b331bf535ep-1",
+          "rightPValue": "0x1.19d333902b289p-3",
+          "pValue": "0x1.19d333902b289p-2",
+          "confidenceInterval.lower": "-0x1.194fa0d1385d3p+0",
+          "confidenceInterval.upper": "0x1.8ca7d0689c2e9p+1",
+          "confidenceInterval.confidence": "0x1.e666666666666p-1"
+        }
+      }
+    },
+    {
+      "id": "t-subnormal-df",
+      "requirements": [
+        "INFER-004",
+        "INFER-010",
+        "INFER-011",
+        "INFER-012",
+        "INFER-013",
+        "INFER-014",
+        "INFER-015",
+        "INFER-016",
+        "INFER-017",
+        "INFER-018",
+        "INFER-019"
+      ],
+      "request": {
+        "operation": "statistics",
+        "arguments": {
+          "op": "twoSampleT",
+          "summaryX": {
+            "count": 2,
+            "mean": 5e-324,
+            "sd": 5e-324
+          },
+          "summaryY": {
+            "count": 2,
+            "mean": 0,
+            "sd": 5e-324
+          }
+        }
+      },
+      "expected": {
+        "family": "studentT",
+        "alternative": "twoSided",
+        "numbers": {
+          "statistic": "0x1.0000000000000p+0",
+          "standardError": "0x0.0000000000001p-1022",
+          "degreesOfFreedom": "0x1.0000000000000p+1",
+          "estimate": "0x0.0000000000001p-1022",
+          "nullValue": "0x0.0p+0",
+          "leftPValue": "0x1.93cd3a2c8198ep-1",
+          "rightPValue": "0x1.b0cb174df99c7p-3",
+          "pValue": "0x1.b0cb174df99c7p-2",
+          "confidenceInterval.lower": "-0x0.0000000000003p-1022",
+          "confidenceInterval.upper": "0x0.0000000000005p-1022",
+          "confidenceInterval.confidence": "0x1.e666666666666p-1"
+        }
+      }
+    },
+    {
+      "id": "t-paired",
+      "requirements": [
+        "INFER-004",
+        "INFER-010",
+        "INFER-011",
+        "INFER-012",
+        "INFER-013",
+        "INFER-014",
+        "INFER-015",
+        "INFER-016",
+        "INFER-017",
+        "INFER-018",
+        "INFER-019"
+      ],
+      "request": {
+        "operation": "statistics",
+        "arguments": {
+          "op": "pairedT",
+          "x": [
+            2,
+            3,
+            7,
+            6,
+            12
+          ],
+          "y": [
+            1,
+            2,
+            4,
+            1,
+            5
+          ]
+        }
+      },
+      "expected": {
+        "family": "studentT",
+        "alternative": "twoSided",
+        "numbers": {
+          "statistic": "0x1.752e50db3a3a2p+1",
+          "standardError": "0x1.2a8b73e294fb5p+0",
+          "degreesOfFreedom": "0x1.0000000000000p+2",
+          "estimate": "0x1.b333333333333p+1",
+          "nullValue": "0x0.0p+0",
+          "leftPValue": "0x1.f4e126363c56fp-1",
+          "rightPValue": "0x1.63db393875222p-6",
+          "pValue": "0x1.63db393875222p-5",
+          "confidenceInterval.lower": "0x1.4c0e2f56bd42bp-3",
+          "confidenceInterval.upper": "0x1.a8d2c1b87d492p+2",
+          "confidenceInterval.confidence": "0x1.e666666666666p-1"
+        }
+      }
+    },
+    {
+      "id": "proportion",
+      "requirements": [
+        "INFER-005",
+        "INFER-010",
+        "INFER-011",
+        "INFER-012",
+        "INFER-013",
+        "INFER-015",
+        "INFER-016",
+        "INFER-017",
+        "INFER-018",
+        "INFER-019"
+      ],
+      "request": {
+        "operation": "statistics",
+        "arguments": {
+          "op": "proportionZ",
+          "successes": 13,
+          "trials": 40,
+          "null": 0.25
+        }
+      },
+      "expected": {
+        "family": "standardNormal",
+        "alternative": "twoSided",
+        "numbers": {
+          "statistic": "0x1.186f174f88472p+0",
+          "standardError": "0x1.186f174f88472p-4",
+          "estimate": "0x1.4cccccccccccdp-2",
+          "nullValue": "0x1.0000000000000p-2",
+          "leftPValue": "0x1.ba07972a725dfp-1",
+          "rightPValue": "0x1.17e1a35636883p-3",
+          "pValue": "0x1.17e1a35636883p-2",
+          "confidenceInterval.lower": "0x1.9b54a2935b0c6p-3",
+          "confidenceInterval.upper": "0x1.eb5699741d26bp-2",
+          "confidenceInterval.confidence": "0x1.e666666666666p-1"
+        }
+      }
+    },
+    {
+      "id": "proportion-null-subnormal",
+      "requirements": [
+        "INFER-005",
+        "INFER-010",
+        "INFER-011",
+        "INFER-012",
+        "INFER-013",
+        "INFER-015",
+        "INFER-016",
+        "INFER-017",
+        "INFER-018",
+        "INFER-019"
+      ],
+      "request": {
+        "operation": "statistics",
+        "arguments": {
+          "op": "proportionZ",
+          "successes": 0,
+          "trials": 1000000,
+          "null": 5e-324
+        }
+      },
+      "expected": {
+        "family": "standardNormal",
+        "alternative": "twoSided",
+        "numbers": {
+          "statistic": "-0x1.f400000000000p-528",
+          "standardError": "0x1.0624dd2f1a9fcp-547",
+          "estimate": "0x0.0p+0",
+          "nullValue": "0x0.0000000000001p-1022",
+          "leftPValue": "0x1.0000000000000p-1",
+          "rightPValue": "0x1.0000000000000p-1",
+          "pValue": "0x1.0000000000000p+0",
+          "confidenceInterval.lower": "0x0.0p+0",
+          "confidenceInterval.upper": "0x1.01cb81a9bc9c5p-18",
+          "confidenceInterval.confidence": "0x1.e666666666666p-1"
+        }
+      }
+    },
+    {
+      "id": "proportion-null-subnormal-one",
+      "requirements": [
+        "INFER-005",
+        "INFER-010",
+        "INFER-011",
+        "INFER-012",
+        "INFER-013",
+        "INFER-015",
+        "INFER-016",
+        "INFER-017",
+        "INFER-018",
+        "INFER-019"
+      ],
+      "request": {
+        "operation": "statistics",
+        "arguments": {
+          "op": "proportionZ",
+          "successes": 1,
+          "trials": 1000000,
+          "null": 5e-324
+        }
+      },
+      "expected": {
+        "family": "standardNormal",
+        "alternative": "twoSided",
+        "numbers": {
+          "statistic": "0x1.0624dd2f1a9fcp+527",
+          "standardError": "0x1.0624dd2f1a9fcp-547",
+          "estimate": "0x1.0c6f7a0b5ed8dp-20",
+          "nullValue": "0x0.0000000000001p-1022",
+          "leftPValue": "0x1.0000000000000p+0",
+          "rightPValue": "0x0.0p+0",
+          "pValue": "0x0.0p+0",
+          "confidenceInterval.lower": "0x1.7b1569906ae27p-23",
+          "confidenceInterval.upper": "0x1.7c2a7198bef57p-18",
+          "confidenceInterval.confidence": "0x1.e666666666666p-1"
+        }
+      }
+    },
+    {
+      "id": "proportion-near-one",
+      "requirements": [
+        "INFER-005",
+        "INFER-010",
+        "INFER-011",
+        "INFER-012",
+        "INFER-013",
+        "INFER-015",
+        "INFER-016",
+        "INFER-017",
+        "INFER-018",
+        "INFER-019"
+      ],
+      "request": {
+        "operation": "statistics",
+        "arguments": {
+          "op": "proportionZ",
+          "successes": 999999,
+          "trials": 1000000,
+          "null": 0.9999999999999999,
+          "alternative": "greater"
+        }
+      },
+      "expected": {
+        "family": "standardNormal",
+        "alternative": "greater",
+        "numbers": {
+          "statistic": "-0x1.72ba43ff42aaap+16",
+          "standardError": "0x1.72ba43fff3717p-37",
+          "estimate": "0x1.ffffde7210be9p-1",
+          "nullValue": "0x1.fffffffffffffp-1",
+          "leftPValue": "0x0.0p+0",
+          "rightPValue": "0x1.0000000000000p+0",
+          "pValue": "0x1.0000000000000p+0",
+          "confidenceInterval.lower": "0x1.ffff41eac733ap-1",
+          "confidenceInterval.upper": "0x1.fffffa13aa59cp-1",
+          "confidenceInterval.confidence": "0x1.e666666666666p-1"
+        }
+      }
+    },
+    {
+      "id": "two-proportion-pooled",
+      "requirements": [
+        "INFER-006",
+        "INFER-010",
+        "INFER-011",
+        "INFER-012",
+        "INFER-013",
+        "INFER-015",
+        "INFER-016",
+        "INFER-017",
+        "INFER-018",
+        "INFER-019"
+      ],
+      "request": {
+        "operation": "statistics",
+        "arguments": {
+          "op": "twoProportionZ",
+          "successesX": 60,
+          "trialsX": 100,
+          "successesY": 35,
+          "trialsY": 100
+        }
+      },
+      "expected": {
+        "family": "standardNormal",
+        "alternative": "twoSided",
+        "numbers": {
+          "statistic": "0x1.c51d766c94d63p+1",
+          "standardError": "0x1.2144c7b5f5573p-4",
+          "estimate": "0x1.0000000000000p-2",
+          "nullValue": "0x0.0p+0",
+          "leftPValue": "0x1.ffe5c60197554p-1",
+          "rightPValue": "0x1.a39fe68aab9fap-13",
+          "pValue": "0x1.a39fe68aab9fap-12",
+          "confidenceInterval.lower": "0x1.c9e7d084c0ff8p-4",
+          "confidenceInterval.upper": "0x1.802ab3043217ap-2",
+          "confidenceInterval.confidence": "0x1.e666666666666p-1"
+        }
+      }
+    },
+    {
+      "id": "two-proportion-score",
+      "requirements": [
+        "INFER-006",
+        "INFER-010",
+        "INFER-011",
+        "INFER-012",
+        "INFER-013",
+        "INFER-015",
+        "INFER-016",
+        "INFER-017",
+        "INFER-018",
+        "INFER-019"
+      ],
+      "request": {
+        "operation": "statistics",
+        "arguments": {
+          "op": "twoProportionZ",
+          "successesX": 45,
+          "trialsX": 80,
+          "successesY": 50,
+          "trialsY": 100,
+          "null": 0.1
+        }
+      },
+      "expected": {
+        "family": "standardNormal",
+        "alternative": "twoSided",
+        "numbers": {
+          "statistic": "-0x1.020d96037d70ap-1",
+          "standardError": "0x1.30c183c272a12p-4",
+          "estimate": "0x1.0000000000000p-4",
+          "nullValue": "0x1.999999999999ap-4",
+          "leftPValue": "0x1.3a7f8e1a04dfdp-2",
+          "rightPValue": "0x1.62c038f2fd902p-1",
+          "pValue": "0x1.3a7f8e1a04dfdp-1",
+          "confidenceInterval.lower": "-0x1.53aa2bb460a2ep-4",
+          "confidenceInterval.upper": "0x1.a123468bb0dedp-3",
+          "confidenceInterval.confidence": "0x1.e666666666666p-1"
+        }
+      }
+    },
+    {
+      "id": "two-proportion-reversed",
+      "requirements": [
+        "INFER-006",
+        "INFER-010",
+        "INFER-011",
+        "INFER-012",
+        "INFER-013",
+        "INFER-015",
+        "INFER-016",
+        "INFER-017",
+        "INFER-018",
+        "INFER-019"
+      ],
+      "request": {
+        "operation": "statistics",
+        "arguments": {
+          "op": "twoProportionZ",
+          "successesX": 50,
+          "trialsX": 100,
+          "successesY": 45,
+          "trialsY": 80,
+          "null": -0.1,
+          "alternative": "less"
+        }
+      },
+      "expected": {
+        "family": "standardNormal",
+        "alternative": "less",
+        "numbers": {
+          "statistic": "0x1.020d96037d70ap-1",
+          "standardError": "0x1.30c183c272a12p-4",
+          "estimate": "-0x1.0000000000000p-4",
+          "nullValue": "-0x1.999999999999ap-4",
+          "leftPValue": "0x1.62c038f2fd902p-1",
+          "rightPValue": "0x1.3a7f8e1a04dfdp-2",
+          "pValue": "0x1.62c038f2fd902p-1",
+          "confidenceInterval.lower": "-0x1.a123468bb0dedp-3",
+          "confidenceInterval.upper": "0x1.53aa2bb460a2ep-4",
+          "confidenceInterval.confidence": "0x1.e666666666666p-1"
+        }
+      }
+    },
+    {
+      "id": "two-proportion-near-one",
+      "requirements": [
+        "INFER-006",
+        "INFER-010",
+        "INFER-011",
+        "INFER-012",
+        "INFER-013",
+        "INFER-015",
+        "INFER-016",
+        "INFER-017",
+        "INFER-018",
+        "INFER-019"
+      ],
+      "request": {
+        "operation": "statistics",
+        "arguments": {
+          "op": "twoProportionZ",
+          "successesX": 4,
+          "trialsX": 5,
+          "successesY": 1,
+          "trialsY": 2,
+          "null": 0.9999999999999999
+        }
+      },
+      "expected": {
+        "family": "standardNormal",
+        "alternative": "twoSided",
+        "numbers": {
+          "statistic": "-0x1.ac5eb3f7ab2f7p+26",
+          "standardError": "0x1.ac5eb3f7ab2f8p-28",
+          "estimate": "0x1.3333333333333p-2",
+          "nullValue": "0x1.fffffffffffffp-1",
+          "leftPValue": "0x0.0p+0",
+          "rightPValue": "0x1.0000000000000p+0",
+          "pValue": "0x0.0p+0",
+          "confidenceInterval.lower": "-0x1.25e4d84f11499p-2",
+          "confidenceInterval.upper": "0x1.797ed0c281728p-1",
+          "confidenceInterval.confidence": "0x1.e666666666666p-1"
+        }
+      }
+    },
+    {
+      "id": "two-proportion-near-minus-one",
+      "requirements": [
+        "INFER-006",
+        "INFER-010",
+        "INFER-011",
+        "INFER-012",
+        "INFER-013",
+        "INFER-015",
+        "INFER-016",
+        "INFER-017",
+        "INFER-018",
+        "INFER-019"
+      ],
+      "request": {
+        "operation": "statistics",
+        "arguments": {
+          "op": "twoProportionZ",
+          "successesX": 1,
+          "trialsX": 2,
+          "successesY": 4,
+          "trialsY": 5,
+          "null": -0.9999999999999999
+        }
+      },
+      "expected": {
+        "family": "standardNormal",
+        "alternative": "twoSided",
+        "numbers": {
+          "statistic": "0x1.ac5eb3f7ab2f7p+26",
+          "standardError": "0x1.ac5eb3f7ab2f8p-28",
+          "estimate": "-0x1.3333333333333p-2",
+          "nullValue": "-0x1.fffffffffffffp-1",
+          "leftPValue": "0x1.0000000000000p+0",
+          "rightPValue": "0x0.0p+0",
+          "pValue": "0x0.0p+0",
+          "confidenceInterval.lower": "-0x1.797ed0c281728p-1",
+          "confidenceInterval.upper": "0x1.25e4d84f11499p-2",
+          "confidenceInterval.confidence": "0x1.e666666666666p-1"
+        }
+      }
+    },
+    {
+      "id": "two-proportion-upper-boundary",
+      "requirements": [
+        "INFER-006",
+        "INFER-010",
+        "INFER-011",
+        "INFER-012",
+        "INFER-013",
+        "INFER-015",
+        "INFER-016",
+        "INFER-017",
+        "INFER-018",
+        "INFER-019"
+      ],
+      "request": {
+        "operation": "statistics",
+        "arguments": {
+          "op": "twoProportionZ",
+          "successesX": 1,
+          "trialsX": 1,
+          "successesY": 1,
+          "trialsY": 1,
+          "null": 1e-30
+        }
+      },
+      "expected": {
+        "family": "standardNormal",
+        "alternative": "twoSided",
+        "numbers": {
+          "statistic": "-0x1.203af9ee75616p-50",
+          "standardError": "0x1.203af9ee75616p-50",
+          "estimate": "0x0.0p+0",
+          "nullValue": "0x1.4484bfeebc2a0p-100",
+          "leftPValue": "0x1.ffffffffffff9p-2",
+          "rightPValue": "0x1.0000000000004p-1",
+          "pValue": "0x1.ffffffffffff9p-1",
+          "confidenceInterval.lower": "-0x1.963f2b137a224p-1",
+          "confidenceInterval.upper": "0x1.963f2b137a224p-1",
+          "confidenceInterval.confidence": "0x1.e666666666666p-1"
+        }
+      }
+    },
+    {
+      "id": "two-proportion-lower-boundary",
+      "requirements": [
+        "INFER-006",
+        "INFER-010",
+        "INFER-011",
+        "INFER-012",
+        "INFER-013",
+        "INFER-015",
+        "INFER-016",
+        "INFER-017",
+        "INFER-018",
+        "INFER-019"
+      ],
+      "request": {
+        "operation": "statistics",
+        "arguments": {
+          "op": "twoProportionZ",
+          "successesX": 0,
+          "trialsX": 1,
+          "successesY": 0,
+          "trialsY": 1,
+          "null": 5e-324
+        }
+      },
+      "expected": {
+        "family": "standardNormal",
+        "alternative": "twoSided",
+        "numbers": {
+          "statistic": "-0x1.0000000000000p-537",
+          "standardError": "0x1.0000000000000p-537",
+          "estimate": "0x0.0p+0",
+          "nullValue": "0x0.0000000000001p-1022",
+          "leftPValue": "0x1.0000000000000p-1",
+          "rightPValue": "0x1.0000000000000p-1",
+          "pValue": "0x1.0000000000000p+0",
+          "confidenceInterval.lower": "-0x1.963f2b137a224p-1",
+          "confidenceInterval.upper": "0x1.963f2b137a224p-1",
+          "confidenceInterval.confidence": "0x1.e666666666666p-1"
+        }
+      }
+    },
+    {
+      "id": "independence",
+      "requirements": [
+        "INFER-007",
+        "INFER-010",
+        "INFER-011",
+        "INFER-012",
+        "INFER-013",
+        "INFER-014"
+      ],
+      "request": {
+        "operation": "statistics",
+        "arguments": {
+          "op": "chiSquareIndependence",
+          "values": [
+            [
+              10,
+              20
+            ],
+            [
+              20,
+              10
+            ]
+          ]
+        }
+      },
+      "expected": {
+        "family": "chiSquared",
+        "alternative": "greater",
+        "numbers": {
+          "statistic": "0x1.aaaaaaaaaaaabp+2",
+          "degreesOfFreedom": "0x1.0000000000000p+0",
+          "leftPValue": "0x1.faf8719a804b4p-1",
+          "rightPValue": "0x1.41e3995fed2e3p-7",
+          "pValue": "0x1.41e3995fed2e3p-7"
+        }
+      }
+    },
+    {
+      "id": "independence-proportional",
+      "requirements": [
+        "INFER-007",
+        "INFER-010",
+        "INFER-011",
+        "INFER-012",
+        "INFER-013",
+        "INFER-014"
+      ],
+      "request": {
+        "operation": "statistics",
+        "arguments": {
+          "op": "chiSquareIndependence",
+          "values": [
+            [
+              11,
+              33
+            ],
+            [
+              7,
+              21
+            ]
+          ]
+        }
+      },
+      "expected": {
+        "family": "chiSquared",
+        "alternative": "greater",
+        "numbers": {
+          "statistic": "0x0.0p+0",
+          "degreesOfFreedom": "0x1.0000000000000p+0",
+          "leftPValue": "0x0.0p+0",
+          "rightPValue": "0x1.0000000000000p+0",
+          "pValue": "0x1.0000000000000p+0"
+        }
+      }
+    },
+    {
+      "id": "independence-tiny",
+      "requirements": [
+        "INFER-007",
+        "INFER-010",
+        "INFER-011",
+        "INFER-012",
+        "INFER-013",
+        "INFER-014"
+      ],
+      "request": {
+        "operation": "statistics",
+        "arguments": {
+          "op": "chiSquareIndependence",
+          "values": [
+            [
+              1e-300,
+              2e-300
+            ],
+            [
+              2e-300,
+              1e-300
+            ]
+          ]
+        }
+      },
+      "expected": {
+        "family": "chiSquared",
+        "alternative": "greater",
+        "numbers": {
+          "statistic": "0x1.c92d503f699ccp-998",
+          "degreesOfFreedom": "0x1.0000000000000p+0",
+          "leftPValue": "0x1.10f6475cc488fp-499",
+          "rightPValue": "0x1.0000000000000p+0",
+          "pValue": "0x1.0000000000000p+0"
+        }
+      }
+    },
+    {
+      "id": "independence-wide",
+      "requirements": [
+        "INFER-007",
+        "INFER-010",
+        "INFER-011",
+        "INFER-012",
+        "INFER-013",
+        "INFER-014"
+      ],
+      "request": {
+        "operation": "statistics",
+        "arguments": {
+          "op": "chiSquareIndependence",
+          "values": [
+            [
+              1e-250,
+              0
+            ],
+            [
+              0,
+              1e+250
+            ]
+          ]
+        }
+      },
+      "expected": {
+        "family": "chiSquared",
+        "alternative": "greater",
+        "numbers": {
+          "statistic": "0x1.658e3ab795204p+830",
+          "degreesOfFreedom": "0x1.0000000000000p+0",
+          "leftPValue": "0x1.0000000000000p+0",
+          "rightPValue": "0x0.0p+0",
+          "pValue": "0x0.0p+0"
+        }
+      }
+    },
+    {
+      "id": "independence-total",
+      "requirements": [
+        "INFER-007",
+        "INFER-010",
+        "INFER-011",
+        "INFER-012",
+        "INFER-013",
+        "INFER-014"
+      ],
+      "request": {
+        "operation": "statistics",
+        "arguments": {
+          "op": "chiSquareIndependence",
+          "values": [
+            [
+              1e+308,
+              1e+308
+            ],
+            [
+              1e+308,
+              1e+308
+            ]
+          ]
+        }
+      },
+      "expected": {
+        "family": "chiSquared",
+        "alternative": "greater",
+        "numbers": {
+          "statistic": "0x0.0p+0",
+          "degreesOfFreedom": "0x1.0000000000000p+0",
+          "leftPValue": "0x0.0p+0",
+          "rightPValue": "0x1.0000000000000p+0",
+          "pValue": "0x1.0000000000000p+0"
+        }
+      }
+    },
+    {
+      "id": "gof-ordinary",
+      "requirements": [
+        "INFER-008",
+        "INFER-010",
+        "INFER-011",
+        "INFER-012",
+        "INFER-013",
+        "INFER-014"
+      ],
+      "request": {
+        "operation": "statistics",
+        "arguments": {
+          "op": "chiSquareGoodnessOfFit",
+          "data": [
+            30,
+            20,
+            25,
+            25
+          ]
+        }
+      },
+      "expected": {
+        "family": "chiSquared",
+        "alternative": "greater",
+        "numbers": {
+          "statistic": "0x1.0000000000000p+1",
+          "degreesOfFreedom": "0x1.8000000000000p+1",
+          "leftPValue": "0x1.b5db0451254f0p-2",
+          "rightPValue": "0x1.25127dd76d588p-1",
+          "pValue": "0x1.25127dd76d588p-1"
+        }
+      }
+    },
+    {
+      "id": "gof-fitted",
+      "requirements": [
+        "INFER-008",
+        "INFER-010",
+        "INFER-011",
+        "INFER-012",
+        "INFER-013",
+        "INFER-014"
+      ],
+      "request": {
+        "operation": "statistics",
+        "arguments": {
+          "op": "chiSquareGoodnessOfFit",
+          "data": [
+            30,
+            20,
+            25,
+            25
+          ],
+          "estimatedParameters": 1
+        }
+      },
+      "expected": {
+        "family": "chiSquared",
+        "alternative": "greater",
+        "numbers": {
+          "statistic": "0x1.0000000000000p+1",
+          "degreesOfFreedom": "0x1.0000000000000p+1",
+          "leftPValue": "0x1.43a54e4e98864p-1",
+          "rightPValue": "0x1.78b56362cef38p-2",
+          "pValue": "0x1.78b56362cef38p-2"
+        }
+      }
+    },
+    {
+      "id": "gof-huge",
+      "requirements": [
+        "INFER-008",
+        "INFER-010",
+        "INFER-011",
+        "INFER-012",
+        "INFER-013",
+        "INFER-014"
+      ],
+      "request": {
+        "operation": "statistics",
+        "arguments": {
+          "op": "chiSquareGoodnessOfFit",
+          "data": [
+            1e+200,
+            3e+200
+          ],
+          "expected": [
+            2e+200,
+            2e+200
+          ]
+        }
+      },
+      "expected": {
+        "family": "chiSquared",
+        "alternative": "greater",
+        "numbers": {
+          "statistic": "0x1.4e718d7d7625ap+664",
+          "degreesOfFreedom": "0x1.0000000000000p+0",
+          "leftPValue": "0x1.0000000000000p+0",
+          "rightPValue": "0x0.0p+0",
+          "pValue": "0x0.0p+0"
+        }
+      }
+    },
+    {
+      "id": "gof-tiny",
+      "requirements": [
+        "INFER-008",
+        "INFER-010",
+        "INFER-011",
+        "INFER-012",
+        "INFER-013",
+        "INFER-014"
+      ],
+      "request": {
+        "operation": "statistics",
+        "arguments": {
+          "op": "chiSquareGoodnessOfFit",
+          "data": [
+            1e-300,
+            3e-300
+          ],
+          "expected": [
+            2e-300,
+            2e-300
+          ]
+        }
+      },
+      "expected": {
+        "family": "chiSquared",
+        "alternative": "greater",
+        "numbers": {
+          "statistic": "0x1.56e1fc2f8f35ap-997",
+          "degreesOfFreedom": "0x1.0000000000000p+0",
+          "leftPValue": "0x1.4e4f1043a39edp-499",
+          "rightPValue": "0x1.0000000000000p+0",
+          "pValue": "0x1.0000000000000p+0"
+        }
+      }
+    },
+    {
+      "id": "gof-overflow-total",
+      "requirements": [
+        "INFER-008",
+        "INFER-010",
+        "INFER-011",
+        "INFER-012",
+        "INFER-013",
+        "INFER-014"
+      ],
+      "request": {
+        "operation": "statistics",
+        "arguments": {
+          "op": "chiSquareGoodnessOfFit",
+          "data": [
+            1e+308,
+            1e+308,
+            1e+308
+          ]
+        }
+      },
+      "expected": {
+        "family": "chiSquared",
+        "alternative": "greater",
+        "numbers": {
+          "statistic": "0x0.0p+0",
+          "degreesOfFreedom": "0x1.0000000000000p+1",
+          "leftPValue": "0x0.0p+0",
+          "rightPValue": "0x1.0000000000000p+0",
+          "pValue": "0x1.0000000000000p+0"
+        }
+      }
+    },
+    {
+      "id": "gof-normalized",
+      "requirements": [
+        "INFER-008",
+        "INFER-010",
+        "INFER-011",
+        "INFER-012",
+        "INFER-013",
+        "INFER-014"
+      ],
+      "request": {
+        "operation": "statistics",
+        "arguments": {
+          "op": "chiSquareGoodnessOfFit",
+          "data": [
+            5,
+            4,
+            1
+          ],
+          "expected": [
+            2,
+            4,
+            4
+          ]
+        }
+      },
+      "expected": {
+        "family": "chiSquared",
+        "alternative": "greater",
+        "numbers": {
+          "statistic": "0x1.b000000000000p+2",
+          "degreesOfFreedom": "0x1.0000000000000p+1",
+          "leftPValue": "0x1.ee7af679d76abp-1",
+          "rightPValue": "0x1.1850986289556p-5",
+          "pValue": "0x1.1850986289556p-5"
+        }
+      }
+    },
+    {
+      "id": "wilson-zero",
+      "requirements": [
+        "INFER-016",
+        "INFER-017",
+        "INFER-018"
+      ],
+      "request": {
+        "operation": "statistics",
+        "arguments": {
+          "op": "proportionInterval",
+          "successes": 0,
+          "trials": 5
+        }
+      },
+      "expected": {
+        "family": "wilson",
+        "numbers": {
+          "lower": "0x0.0p+0",
+          "upper": "0x1.bce8f8a3b7821p-2",
+          "confidence": "0x1.e666666666666p-1"
+        }
+      }
+    },
+    {
+      "id": "wilson-all",
+      "requirements": [
+        "INFER-016",
+        "INFER-017",
+        "INFER-018"
+      ],
+      "request": {
+        "operation": "statistics",
+        "arguments": {
+          "op": "proportionInterval",
+          "successes": 5,
+          "trials": 5
+        }
+      },
+      "expected": {
+        "family": "wilson",
+        "numbers": {
+          "lower": "0x1.218b83ae243efp-1",
+          "upper": "0x1.0000000000000p+0",
+          "confidence": "0x1.e666666666666p-1"
+        }
+      }
+    },
+    {
+      "id": "wilson-wide",
+      "requirements": [
+        "INFER-016",
+        "INFER-017",
+        "INFER-018"
+      ],
+      "request": {
+        "operation": "statistics",
+        "arguments": {
+          "op": "proportionInterval",
+          "successes": 5,
+          "trials": 10,
+          "confidence": 0.9999999999999999
+        }
+      },
+      "expected": {
+        "family": "wilson",
+        "numbers": {
+          "lower": "0x1.0cd7afcfd6133p-5",
+          "upper": "0x1.ef328503029edp-1",
+          "confidence": "0x1.fffffffffffffp-1"
+        }
+      }
+    },
+    {
+      "id": "wilson-middle",
+      "requirements": [
+        "INFER-016",
+        "INFER-017",
+        "INFER-018"
+      ],
+      "request": {
+        "operation": "statistics",
+        "arguments": {
+          "op": "proportionInterval",
+          "successes": 11,
+          "trials": 42,
+          "confidence": 0.9
+        }
+      },
+      "expected": {
+        "family": "wilson",
+        "numbers": {
+          "lower": "0x1.566b27bda4e90p-3",
+          "upper": "0x1.8aae96034d02bp-2",
+          "confidence": "0x1.ccccccccccccdp-1"
+        }
+      }
+    },
+    {
+      "id": "diagram-z",
+      "requirements": [
+        "INFER-001",
+        "INFER-009",
+        "INFER-010",
+        "INFER-011",
+        "INFER-012",
+        "INFER-013",
+        "INFER-015",
+        "INFER-016",
+        "INFER-017",
+        "INFER-018",
+        "INFER-019"
+      ],
+      "request": {
+        "operation": "statistics.diagram",
+        "arguments": {
+          "op": "ztest",
+          "summary": {
+            "count": 1,
+            "mean": 2,
+            "sd": 1
+          },
+          "samples": 101,
+          "format": "svg"
+        }
+      },
+      "expected": {
+        "family": "standardNormal",
+        "alternative": "twoSided",
+        "numbers": {
+          "statistic": "0x1.0000000000000p+1",
+          "standardError": "0x1.0000000000000p+0",
+          "estimate": "0x1.0000000000000p+1",
+          "nullValue": "0x0.0p+0",
+          "leftPValue": "0x1.f45a183e9b13dp-1",
+          "rightPValue": "0x1.74bcf82c9d860p-6",
+          "pValue": "0x1.74bcf82c9d860p-5",
+          "confidenceInterval.lower": "0x1.47f99c2200f9cp-5",
+          "confidenceInterval.upper": "0x1.fae0198f77fc2p+1",
+          "confidenceInterval.confidence": "0x1.e666666666666p-1"
+        }
+      }
+    },
+    {
+      "id": "diagram-z-joint",
+      "requirements": [
+        "INFER-001",
+        "INFER-009",
+        "INFER-010",
+        "INFER-011",
+        "INFER-012",
+        "INFER-013",
+        "INFER-015",
+        "INFER-016",
+        "INFER-017",
+        "INFER-018",
+        "INFER-019"
+      ],
+      "request": {
+        "operation": "statistics.diagram",
+        "arguments": {
+          "op": "ztest",
+          "summary": {
+            "count": 1,
+            "mean": 38.49,
+            "sd": 1
+          },
+          "samples": 101,
+          "format": "svg"
+        }
+      },
+      "expected": {
+        "family": "standardNormal",
+        "alternative": "twoSided",
+        "numbers": {
+          "statistic": "0x1.33eb851eb851fp+5",
+          "standardError": "0x1.0000000000000p+0",
+          "estimate": "0x1.33eb851eb851fp+5",
+          "nullValue": "0x0.0p+0",
+          "leftPValue": "0x1.0000000000000p+0",
+          "rightPValue": "0x0.0p+0",
+          "pValue": "0x0.0000000000001p-1022",
+          "confidenceInterval.lower": "0x1.243d8385c0d23p+5",
+          "confidenceInterval.upper": "0x1.439986b7afd1bp+5",
+          "confidenceInterval.confidence": "0x1.e666666666666p-1"
+        }
+      }
+    },
+    {
+      "id": "diagram-z-rounded-up",
+      "requirements": [
+        "INFER-001",
+        "INFER-009",
+        "INFER-010",
+        "INFER-011",
+        "INFER-012",
+        "INFER-013",
+        "INFER-015",
+        "INFER-016",
+        "INFER-017",
+        "INFER-018",
+        "INFER-019"
+      ],
+      "request": {
+        "operation": "statistics.diagram",
+        "arguments": {
+          "op": "ztest",
+          "summary": {
+            "count": 1,
+            "mean": 38.48,
+            "sd": 1
+          },
+          "samples": 101,
+          "format": "svg"
+        }
+      },
+      "expected": {
+        "family": "standardNormal",
+        "alternative": "twoSided",
+        "numbers": {
+          "statistic": "0x1.33d70a3d70a3dp+5",
+          "standardError": "0x1.0000000000000p+0",
+          "estimate": "0x1.33d70a3d70a3dp+5",
+          "nullValue": "0x0.0p+0",
+          "leftPValue": "0x1.0000000000000p+0",
+          "rightPValue": "0x0.0000000000001p-1022",
+          "pValue": "0x0.0000000000001p-1022",
+          "confidenceInterval.lower": "0x1.242908a479241p+5",
+          "confidenceInterval.upper": "0x1.43850bd668239p+5",
+          "confidenceInterval.confidence": "0x1.e666666666666p-1"
+        }
+      }
+    },
+    {
+      "id": "diagram-t",
+      "requirements": [
+        "INFER-003",
+        "INFER-009",
+        "INFER-010",
+        "INFER-011",
+        "INFER-012",
+        "INFER-013",
+        "INFER-014",
+        "INFER-015",
+        "INFER-016",
+        "INFER-017",
+        "INFER-018",
+        "INFER-019"
+      ],
+      "request": {
+        "operation": "statistics.diagram",
+        "arguments": {
+          "op": "ttest",
+          "data": [
+            2,
+            4,
+            6,
+            8,
+            10
+          ],
+          "null": 5,
+          "samples": 101,
+          "format": "svg"
+        }
+      },
+      "expected": {
+        "family": "studentT",
+        "alternative": "twoSided",
+        "numbers": {
+          "statistic": "0x1.6a09e667f3bcdp-1",
+          "standardError": "0x1.6a09e667f3bcdp+0",
+          "degreesOfFreedom": "0x1.0000000000000p+2",
+          "estimate": "0x1.8000000000000p+2",
+          "nullValue": "0x1.4000000000000p+2",
+          "leftPValue": "0x1.7b425ed097b42p-1",
+          "rightPValue": "0x1.097b425ed097bp-2",
+          "pValue": "0x1.097b425ed097bp-1",
+          "confidenceInterval.lower": "0x1.0968e56b5bb5fp+1",
+          "confidenceInterval.upper": "0x1.3da5c6a529128p+3",
+          "confidenceInterval.confidence": "0x1.e666666666666p-1"
+        }
+      }
+    },
+    {
+      "id": "diagram-t-joint",
+      "requirements": [
+        "INFER-003",
+        "INFER-009",
+        "INFER-010",
+        "INFER-011",
+        "INFER-012",
+        "INFER-013",
+        "INFER-014",
+        "INFER-015",
+        "INFER-016",
+        "INFER-017",
+        "INFER-018",
+        "INFER-019"
+      ],
+      "request": {
+        "operation": "statistics.diagram",
+        "arguments": {
+          "op": "ttest",
+          "summary": {
+            "count": 3,
+            "mean": 0,
+            "sd": 1.7320508075688772
+          },
+          "null": -4.6e+161,
+          "samples": 101,
+          "format": "svg"
+        }
+      },
+      "expected": {
+        "family": "studentT",
+        "alternative": "twoSided",
+        "numbers": {
+          "statistic": "0x1.05c087ae87dacp+537",
+          "standardError": "0x1.fffffffffffffp-1",
+          "degreesOfFreedom": "0x1.0000000000000p+1",
+          "estimate": "0x0.0p+0",
+          "nullValue": "-0x1.05c087ae87dacp+537",
+          "leftPValue": "0x1.0000000000000p+0",
+          "rightPValue": "0x0.0p+0",
+          "pValue": "0x0.0000000000001p-1022",
+          "confidenceInterval.lower": "-0x1.135ea98e146b9p+2",
+          "confidenceInterval.upper": "0x1.135ea98e146b9p+2",
+          "confidenceInterval.confidence": "0x1.e666666666666p-1"
+        }
+      }
+    },
+    {
+      "id": "diagram-chi",
+      "requirements": [
+        "INFER-008",
+        "INFER-009",
+        "INFER-010",
+        "INFER-011",
+        "INFER-012",
+        "INFER-013",
+        "INFER-014"
+      ],
+      "request": {
+        "operation": "statistics.diagram",
+        "arguments": {
+          "op": "chiSquareGoodnessOfFit",
+          "data": [
+            15,
+            10,
+            5
+          ],
+          "samples": 101,
+          "format": "svg"
+        }
+      },
+      "expected": {
+        "family": "chiSquared",
+        "alternative": "greater",
+        "numbers": {
+          "statistic": "0x1.4000000000000p+2",
+          "degreesOfFreedom": "0x1.0000000000000p+1",
+          "leftPValue": "0x1.d5f8f47ed617bp-1",
+          "rightPValue": "0x1.50385c094f425p-4",
+          "pValue": "0x1.50385c094f425p-4"
+        }
+      }
+    },
+    {
+      "id": "diagram-chi-singular",
+      "requirements": [
+        "INFER-008",
+        "INFER-009",
+        "INFER-010",
+        "INFER-011",
+        "INFER-012",
+        "INFER-013",
+        "INFER-014"
+      ],
+      "request": {
+        "operation": "statistics.diagram",
+        "arguments": {
+          "op": "chiSquareGoodnessOfFit",
+          "data": [
+            10,
+            10
+          ],
+          "samples": 101,
+          "format": "svg"
+        }
+      },
+      "expected": {
+        "family": "chiSquared",
+        "alternative": "greater",
+        "numbers": {
+          "statistic": "0x0.0p+0",
+          "degreesOfFreedom": "0x1.0000000000000p+0",
+          "leftPValue": "0x0.0p+0",
+          "rightPValue": "0x1.0000000000000p+0",
+          "pValue": "0x1.0000000000000p+0"
+        }
+      }
+    },
+    {
+      "id": "formula-z",
+      "requirements": [
+        "INFER-001",
+        "INFER-010",
+        "INFER-011",
+        "INFER-012",
+        "INFER-013",
+        "INFER-015",
+        "INFER-016",
+        "INFER-017",
+        "INFER-018",
+        "INFER-019"
+      ],
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "ztest([1e200,3,-1e200],1)"
+        }
+      },
+      "expected": {
+        "family": "standardNormal",
+        "alternative": "twoSided",
+        "numbers": {
+          "statistic": "0x1.bb67ae8584caap+0",
+          "standardError": "0x1.279a74590331cp-1",
+          "estimate": "0x1.0000000000000p+0",
+          "nullValue": "0x0.0p+0",
+          "leftPValue": "0x1.eaaf2d3803472p-1",
+          "rightPValue": "0x1.550d2c7fcb8e2p-5",
+          "pValue": "0x1.550d2c7fcb8e2p-4",
+          "confidenceInterval.lower": "-0x1.0d7cd243d187dp-3",
+          "confidenceInterval.upper": "0x1.10d7cd243d188p+1",
+          "confidenceInterval.confidence": "0x1.e666666666666p-1"
+        }
+      }
+    },
+    {
+      "id": "formula-two-z",
+      "requirements": [
+        "INFER-002",
+        "INFER-010",
+        "INFER-011",
+        "INFER-012",
+        "INFER-013",
+        "INFER-015",
+        "INFER-016",
+        "INFER-017",
+        "INFER-018",
+        "INFER-019"
+      ],
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "ztest(4,14,2,6,10,5)"
+        }
+      },
+      "expected": {
+        "family": "standardNormal",
+        "alternative": "twoSided",
+        "numbers": {
+          "statistic": "0x1.c27ffbe4d563bp+0",
+          "standardError": "0x1.22f2a803c9d06p+1",
+          "estimate": "0x1.0000000000000p+2",
+          "nullValue": "0x0.0p+0",
+          "leftPValue": "0x1.ebeadbc024a90p-1",
+          "rightPValue": "0x1.415243fdb5707p-5",
+          "pValue": "0x1.415243fdb5707p-4",
+          "confidenceInterval.lower": "-0x1.d1fa97376b7a1p-2",
+          "confidenceInterval.upper": "0x1.0e8fd4b9bb5bdp+3",
+          "confidenceInterval.confidence": "0x1.e666666666666p-1"
+        }
+      }
+    },
+    {
+      "id": "formula-t",
+      "requirements": [
+        "INFER-003",
+        "INFER-010",
+        "INFER-011",
+        "INFER-012",
+        "INFER-013",
+        "INFER-014",
+        "INFER-015",
+        "INFER-016",
+        "INFER-017",
+        "INFER-018",
+        "INFER-019"
+      ],
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "ttest([2,4,6,8,10]).null(5)"
+        }
+      },
+      "expected": {
+        "family": "studentT",
+        "alternative": "twoSided",
+        "numbers": {
+          "statistic": "0x1.6a09e667f3bcdp-1",
+          "standardError": "0x1.6a09e667f3bcdp+0",
+          "degreesOfFreedom": "0x1.0000000000000p+2",
+          "estimate": "0x1.8000000000000p+2",
+          "nullValue": "0x1.4000000000000p+2",
+          "leftPValue": "0x1.7b425ed097b42p-1",
+          "rightPValue": "0x1.097b425ed097bp-2",
+          "pValue": "0x1.097b425ed097bp-1",
+          "confidenceInterval.lower": "0x1.0968e56b5bb5fp+1",
+          "confidenceInterval.upper": "0x1.3da5c6a529128p+3",
+          "confidenceInterval.confidence": "0x1.e666666666666p-1"
+        }
+      }
+    },
+    {
+      "id": "formula-two-t",
+      "requirements": [
+        "INFER-004",
+        "INFER-010",
+        "INFER-011",
+        "INFER-012",
+        "INFER-013",
+        "INFER-014",
+        "INFER-015",
+        "INFER-016",
+        "INFER-017",
+        "INFER-018",
+        "INFER-019"
+      ],
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "ttest(4,14,2,6,10,5).null(1)"
+        }
+      },
+      "expected": {
+        "family": "studentT",
+        "alternative": "twoSided",
+        "numbers": {
+          "statistic": "0x1.51dffceba00acp+0",
+          "standardError": "0x1.22f2a803c9d06p+1",
+          "degreesOfFreedom": "0x1.c0ef2eb71fc43p+2",
+          "estimate": "0x1.0000000000000p+2",
+          "nullValue": "0x1.0000000000000p+0",
+          "leftPValue": "0x1.c58be5e4cd767p-1",
+          "rightPValue": "0x1.d3a0d0d9944c5p-4",
+          "pValue": "0x1.d3a0d0d9944c5p-3",
+          "confidenceInterval.lower": "-0x1.5f626f9ae3afcp+0",
+          "confidenceInterval.upper": "0x1.2bec4df35c75fp+3",
+          "confidenceInterval.confidence": "0x1.e666666666666p-1"
+        }
+      }
+    },
+    {
+      "id": "formula-proportion",
+      "requirements": [
+        "INFER-005",
+        "INFER-010",
+        "INFER-011",
+        "INFER-012",
+        "INFER-013",
+        "INFER-015",
+        "INFER-016",
+        "INFER-017",
+        "INFER-018",
+        "INFER-019"
+      ],
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "zproptest(0,1000000).null(5e-324)"
+        }
+      },
+      "expected": {
+        "family": "standardNormal",
+        "alternative": "twoSided",
+        "numbers": {
+          "statistic": "-0x1.f400000000000p-528",
+          "standardError": "0x1.0624dd2f1a9fcp-547",
+          "estimate": "0x0.0p+0",
+          "nullValue": "0x0.0000000000001p-1022",
+          "leftPValue": "0x1.0000000000000p-1",
+          "rightPValue": "0x1.0000000000000p-1",
+          "pValue": "0x1.0000000000000p+0",
+          "confidenceInterval.lower": "0x0.0p+0",
+          "confidenceInterval.upper": "0x1.01cb81a9bc9c5p-18",
+          "confidenceInterval.confidence": "0x1.e666666666666p-1"
+        }
+      }
+    },
+    {
+      "id": "formula-two-proportion",
+      "requirements": [
+        "INFER-006",
+        "INFER-010",
+        "INFER-011",
+        "INFER-012",
+        "INFER-013",
+        "INFER-015",
+        "INFER-016",
+        "INFER-017",
+        "INFER-018",
+        "INFER-019"
+      ],
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "zproptest(45,80,50,100).null(.1)"
+        }
+      },
+      "expected": {
+        "family": "standardNormal",
+        "alternative": "twoSided",
+        "numbers": {
+          "statistic": "-0x1.020d96037d70ap-1",
+          "standardError": "0x1.30c183c272a12p-4",
+          "estimate": "0x1.0000000000000p-4",
+          "nullValue": "0x1.999999999999ap-4",
+          "leftPValue": "0x1.3a7f8e1a04dfdp-2",
+          "rightPValue": "0x1.62c038f2fd902p-1",
+          "pValue": "0x1.3a7f8e1a04dfdp-1",
+          "confidenceInterval.lower": "-0x1.53aa2bb460a2ep-4",
+          "confidenceInterval.upper": "0x1.a123468bb0dedp-3",
+          "confidenceInterval.confidence": "0x1.e666666666666p-1"
+        }
+      }
+    },
+    {
+      "id": "formula-independence",
+      "requirements": [
+        "INFER-007",
+        "INFER-010",
+        "INFER-011",
+        "INFER-012",
+        "INFER-013",
+        "INFER-014"
+      ],
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "chisqtest([[10,20],[20,10]])"
+        }
+      },
+      "expected": {
+        "family": "chiSquared",
+        "alternative": "greater",
+        "numbers": {
+          "statistic": "0x1.aaaaaaaaaaaabp+2",
+          "degreesOfFreedom": "0x1.0000000000000p+0",
+          "leftPValue": "0x1.faf8719a804b4p-1",
+          "rightPValue": "0x1.41e3995fed2e3p-7",
+          "pValue": "0x1.41e3995fed2e3p-7"
+        }
+      }
+    },
+    {
+      "id": "formula-gof",
+      "requirements": [
+        "INFER-008",
+        "INFER-010",
+        "INFER-011",
+        "INFER-012",
+        "INFER-013",
+        "INFER-014"
+      ],
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "chisqgof([1e-300,3e-300])"
+        }
+      },
+      "expected": {
+        "family": "chiSquared",
+        "alternative": "greater",
+        "numbers": {
+          "statistic": "0x1.56e1fc2f8f35ap-997",
+          "degreesOfFreedom": "0x1.0000000000000p+0",
+          "leftPValue": "0x1.4e4f1043a39edp-499",
+          "rightPValue": "0x1.0000000000000p+0",
+          "pValue": "0x1.0000000000000p+0"
+        }
+      }
+    },
+    {
+      "id": "member-pValue",
+      "requirements": [
+        "INFER-010"
+      ],
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "ttest([2,4,6,8,10]).null(5).p"
+        }
+      },
+      "expected": {
+        "family": "studentT",
+        "member": "pValue",
+        "numbers": {
+          "pValue": "0x1.097b425ed097bp-1"
+        }
+      }
+    },
+    {
+      "id": "member-leftPValue",
+      "requirements": [
+        "INFER-011"
+      ],
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "ttest([2,4,6,8,10]).null(5).pleft"
+        }
+      },
+      "expected": {
+        "family": "studentT",
+        "member": "leftPValue",
+        "numbers": {
+          "leftPValue": "0x1.7b425ed097b42p-1"
+        }
+      }
+    },
+    {
+      "id": "member-rightPValue",
+      "requirements": [
+        "INFER-012"
+      ],
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "ttest([2,4,6,8,10]).null(5).pright"
+        }
+      },
+      "expected": {
+        "family": "studentT",
+        "member": "rightPValue",
+        "numbers": {
+          "rightPValue": "0x1.097b425ed097bp-2"
+        }
+      }
+    },
+    {
+      "id": "member-statistic",
+      "requirements": [
+        "INFER-013"
+      ],
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "ttest([2,4,6,8,10]).null(5).score"
+        }
+      },
+      "expected": {
+        "family": "studentT",
+        "member": "statistic",
+        "numbers": {
+          "statistic": "0x1.6a09e667f3bcdp-1"
+        }
+      }
+    },
+    {
+      "id": "member-degreesOfFreedom",
+      "requirements": [
+        "INFER-014"
+      ],
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "ttest([2,4,6,8,10]).null(5).dof"
+        }
+      },
+      "expected": {
+        "family": "studentT",
+        "member": "degreesOfFreedom",
+        "numbers": {
+          "degreesOfFreedom": "0x1.0000000000000p+2"
+        }
+      }
+    },
+    {
+      "id": "member-standardError",
+      "requirements": [
+        "INFER-015"
+      ],
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "ttest([2,4,6,8,10]).null(5).stderr"
+        }
+      },
+      "expected": {
+        "family": "studentT",
+        "member": "standardError",
+        "numbers": {
+          "standardError": "0x1.6a09e667f3bcdp+0"
+        }
+      }
+    },
+    {
+      "id": "member-confidenceInterval.confidence",
+      "requirements": [
+        "INFER-016"
+      ],
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "ttest([2,4,6,8,10]).null(5).conf(.9).confidence"
+        }
+      },
+      "expected": {
+        "family": "studentT",
+        "member": "confidenceInterval.confidence",
+        "numbers": {
+          "confidenceInterval.confidence": "0x1.ccccccccccccdp-1"
+        }
+      }
+    },
+    {
+      "id": "member-confidenceInterval.lower",
+      "requirements": [
+        "INFER-017"
+      ],
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "ttest([2,4,6,8,10]).null(5).conf(.9).lower"
+        }
+      },
+      "expected": {
+        "family": "studentT",
+        "member": "confidenceInterval.lower",
+        "numbers": {
+          "confidenceInterval.lower": "0x1.7e1831d40dba9p+1"
+        }
+      }
+    },
+    {
+      "id": "member-confidenceInterval.upper",
+      "requirements": [
+        "INFER-018"
+      ],
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "ttest([2,4,6,8,10]).null(5).conf(.9).upper"
+        }
+      },
+      "expected": {
+        "family": "studentT",
+        "member": "confidenceInterval.upper",
+        "numbers": {
+          "confidenceInterval.upper": "0x1.2079f38afc916p+3"
+        }
+      }
+    },
+    {
+      "id": "member-estimate",
+      "requirements": [
+        "INFER-019"
+      ],
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "ttest([2,4,6,8,10]).null(5).estimate"
+        }
+      },
+      "expected": {
+        "family": "studentT",
+        "member": "estimate",
+        "numbers": {
+          "estimate": "0x1.8000000000000p+2"
+        }
+      }
+    },
+    {
+      "id": "formula-joint-tail",
+      "requirements": [
+        "INFER-010"
+      ],
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "ttest(3,0,sqrt(3)).null(-4.6e161).p"
+        }
+      },
+      "expected": {
+        "family": "studentT",
+        "member": "pValue",
+        "numbers": {
+          "pValue": "0x0.0000000000001p-1022"
+        }
+      }
+    },
+    {
+      "id": "formula-tiny-left",
+      "requirements": [
+        "INFER-011"
+      ],
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "chisqgof([1e-300,3e-300]).pleft"
+        }
+      },
+      "expected": {
+        "family": "chiSquared",
+        "member": "leftPValue",
+        "numbers": {
+          "leftPValue": "0x1.4e4f1043a39edp-499"
+        }
+      }
+    },
+    {
+      "id": "sigma-zero",
+      "requirements": [
+        "INFER-001"
+      ],
+      "request": {
+        "operation": "statistics",
+        "arguments": {
+          "op": "ztest",
+          "summary": {
+            "count": 4,
+            "mean": 0,
+            "sd": 0
+          }
+        }
+      },
+      "expected": {
+        "error": "operation_error"
+      }
+    },
+    {
+      "id": "confidence-zero",
+      "requirements": [
+        "INFER-001"
+      ],
+      "request": {
+        "operation": "statistics",
+        "arguments": {
+          "op": "ztest",
+          "summary": {
+            "count": 2,
+            "mean": 1,
+            "sd": 1
+          },
+          "confidence": 0
+        }
+      },
+      "expected": {
+        "error": "operation_error"
+      }
+    },
+    {
+      "id": "interval-unresolved",
+      "requirements": [
+        "INFER-001"
+      ],
+      "request": {
+        "operation": "statistics",
+        "arguments": {
+          "op": "ztest",
+          "summary": {
+            "count": 2,
+            "mean": 0,
+            "sd": 1
+          },
+          "confidence": 1e-30
+        }
+      },
+      "expected": {
+        "error": "operation_error"
+      }
+    },
+    {
+      "id": "z-summary-and-raw",
+      "requirements": [
+        "INFER-001"
+      ],
+      "request": {
+        "operation": "statistics",
+        "arguments": {
+          "op": "ztest",
+          "summary": {
+            "count": 3,
+            "mean": 0,
+            "sd": 1
+          },
+          "data": [
+            1,
+            2,
+            3
+          ]
+        }
+      },
+      "expected": {
+        "error": "operation_error"
+      }
+    },
+    {
+      "id": "t-constant",
+      "requirements": [
+        "INFER-003"
+      ],
+      "request": {
+        "operation": "statistics",
+        "arguments": {
+          "op": "ttest",
+          "data": [
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      "expected": {
+        "error": "operation_error"
+      }
+    },
+    {
+      "id": "t-sigma",
+      "requirements": [
+        "INFER-003"
+      ],
+      "request": {
+        "operation": "statistics",
+        "arguments": {
+          "op": "ttest",
+          "data": [
+            2,
+            4,
+            6,
+            8,
+            10
+          ],
+          "null": 5,
+          "sigma": 4
+        }
+      },
+      "expected": {
+        "error": "operation_error"
+      }
+    },
+    {
+      "id": "t-zero-df",
+      "requirements": [
+        "INFER-003"
+      ],
+      "request": {
+        "operation": "statistics",
+        "arguments": {
+          "op": "ttest",
+          "summary": {
+            "count": 1,
+            "mean": 0,
+            "sd": 1
+          }
+        }
+      },
+      "expected": {
+        "error": "operation_error"
+      }
+    },
+    {
+      "id": "t-invalid-pool",
+      "requirements": [
+        "INFER-004"
+      ],
+      "request": {
+        "operation": "statistics",
+        "arguments": {
+          "op": "twoSampleT",
+          "summaryX": {
+            "count": 4,
+            "mean": 14,
+            "sd": 2
+          },
+          "summaryY": {
+            "count": 6,
+            "mean": 10,
+            "sd": 5
+          },
+          "equalVariances": "false"
+        }
+      },
+      "expected": {
+        "error": "operation_error"
+      }
+    },
+    {
+      "id": "t-no-variance",
+      "requirements": [
+        "INFER-004"
+      ],
+      "request": {
+        "operation": "statistics",
+        "arguments": {
+          "op": "twoSampleT",
+          "summaryX": {
+            "count": 4,
+            "mean": 1,
+            "sd": 0
+          },
+          "summaryY": {
+            "count": 4,
+            "mean": 1,
+            "sd": 0
+          }
+        }
+      },
+      "expected": {
+        "error": "operation_error"
+      }
+    },
+    {
+      "id": "paired-no-variance",
+      "requirements": [
+        "INFER-004"
+      ],
+      "request": {
+        "operation": "statistics",
+        "arguments": {
+          "op": "pairedT",
+          "x": [
+            2,
+            3,
+            4
+          ],
+          "y": [
+            1,
+            2,
+            3
+          ]
+        }
+      },
+      "expected": {
+        "error": "operation_error"
+      }
+    },
+    {
+      "id": "invalid-proportion",
+      "requirements": [
+        "INFER-005"
+      ],
+      "request": {
+        "operation": "statistics",
+        "arguments": {
+          "op": "proportionZ",
+          "successes": 2,
+          "trials": 1,
+          "null": 0.5
+        }
+      },
+      "expected": {
+        "error": "operation_error"
+      }
+    },
+    {
+      "id": "boundary-null",
+      "requirements": [
+        "INFER-005"
+      ],
+      "request": {
+        "operation": "statistics",
+        "arguments": {
+          "op": "proportionZ",
+          "successes": 0,
+          "trials": 5,
+          "null": 0
+        }
+      },
+      "expected": {
+        "error": "operation_error"
+      }
+    },
+    {
+      "id": "two-proportion-no-variance",
+      "requirements": [
+        "INFER-006"
+      ],
+      "request": {
+        "operation": "statistics",
+        "arguments": {
+          "op": "twoProportionZ",
+          "successesX": 0,
+          "trialsX": 10,
+          "successesY": 0,
+          "trialsY": 20
+        }
+      },
+      "expected": {
+        "error": "operation_error"
+      }
+    },
+    {
+      "id": "impossible-difference",
+      "requirements": [
+        "INFER-006"
+      ],
+      "request": {
+        "operation": "statistics",
+        "arguments": {
+          "op": "twoProportionZ",
+          "successesX": 1,
+          "trialsX": 3,
+          "successesY": 2,
+          "trialsY": 5,
+          "null": 1
+        }
+      },
+      "expected": {
+        "error": "operation_error"
+      }
+    },
+    {
+      "id": "empty-row",
+      "requirements": [
+        "INFER-007"
+      ],
+      "request": {
+        "operation": "statistics",
+        "arguments": {
+          "op": "chiSquareIndependence",
+          "values": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              2
+            ]
+          ]
+        }
+      },
+      "expected": {
+        "error": "operation_error"
+      }
+    },
+    {
+      "id": "negative-frequency",
+      "requirements": [
+        "INFER-007"
+      ],
+      "request": {
+        "operation": "statistics",
+        "arguments": {
+          "op": "chiSquareIndependence",
+          "values": [
+            [
+              -1,
+              2
+            ],
+            [
+              3,
+              4
+            ]
+          ]
+        }
+      },
+      "expected": {
+        "error": "operation_error"
+      }
+    },
+    {
+      "id": "zero-total",
+      "requirements": [
+        "INFER-008"
+      ],
+      "request": {
+        "operation": "statistics",
+        "arguments": {
+          "op": "chiSquareGoodnessOfFit",
+          "data": [
+            0,
+            0
+          ],
+          "expected": [
+            1e-30,
+            1e-30
+          ]
+        }
+      },
+      "expected": {
+        "error": "operation_error"
+      }
+    },
+    {
+      "id": "different-totals",
+      "requirements": [
+        "INFER-008"
+      ],
+      "request": {
+        "operation": "statistics",
+        "arguments": {
+          "op": "chiSquareGoodnessOfFit",
+          "data": [
+            1e-30,
+            2e-30
+          ],
+          "expected": [
+            1e-30,
+            1e-30
+          ]
+        }
+      },
+      "expected": {
+        "error": "operation_error"
+      }
+    },
+    {
+      "id": "no-dof",
+      "requirements": [
+        "INFER-008"
+      ],
+      "request": {
+        "operation": "statistics",
+        "arguments": {
+          "op": "chiSquareGoodnessOfFit",
+          "data": [
+            2,
+            4
+          ],
+          "estimatedParameters": 1
+        }
+      },
+      "expected": {
+        "error": "operation_error"
+      }
+    },
+    {
+      "id": "wrong-tail",
+      "requirements": [
+        "INFER-008"
+      ],
+      "request": {
+        "operation": "statistics",
+        "arguments": {
+          "op": "chiSquareGoodnessOfFit",
+          "data": [
+            4,
+            5,
+            6
+          ],
+          "alternative": "less"
+        }
+      },
+      "expected": {
+        "error": "operation_error"
+      }
+    },
+    {
+      "id": "invalid-chi-null",
+      "requirements": [
+        "INFER-008"
+      ],
+      "request": {
+        "operation": "statistics",
+        "arguments": {
+          "op": "chiSquareGoodnessOfFit",
+          "data": [
+            4,
+            5,
+            6
+          ],
+          "null": 3
+        }
+      },
+      "expected": {
+        "error": "operation_error"
+      }
+    },
+    {
+      "id": "invalid-chi-ci",
+      "requirements": [
+        "INFER-008"
+      ],
+      "request": {
+        "operation": "statistics",
+        "arguments": {
+          "op": "chiSquareGoodnessOfFit",
+          "data": [
+            4,
+            5,
+            6
+          ],
+          "confidence": 0.9
+        }
+      },
+      "expected": {
+        "error": "operation_error"
+      }
+    },
+    {
+      "id": "wilson-unresolved",
+      "requirements": [
+        "INFER-016"
+      ],
+      "request": {
+        "operation": "statistics",
+        "arguments": {
+          "op": "proportionInterval",
+          "successes": 4,
+          "trials": 12,
+          "confidence": 1e-30
+        }
+      },
+      "expected": {
+        "error": "operation_error"
+      }
+    },
+    {
+      "id": "wilson-boundary-unresolved",
+      "requirements": [
+        "INFER-016"
+      ],
+      "request": {
+        "operation": "statistics",
+        "arguments": {
+          "op": "proportionInterval",
+          "successes": 0,
+          "trials": 12,
+          "confidence": 1e-30
+        }
+      },
+      "expected": {
+        "error": "operation_error"
+      }
+    },
+    {
+      "id": "fractional-trial",
+      "requirements": [
+        "INFER-005"
+      ],
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "zproptest(1+1e-20,4).p"
+        }
+      },
+      "expected": {
+        "error": "domain_error"
+      }
+    },
+    {
+      "id": "undefined-dof",
+      "requirements": [
+        "INFER-014"
+      ],
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "ztest(2,0,1).dof"
+        }
+      },
+      "expected": {
+        "error": "domain_error"
+      }
+    },
+    {
+      "id": "undefined-stderr",
+      "requirements": [
+        "INFER-015"
+      ],
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "chisqgof([3,4]).stderr"
+        }
+      },
+      "expected": {
+        "error": "domain_error"
+      }
+    },
+    {
+      "id": "undefined-interval",
+      "requirements": [
+        "INFER-016"
+      ],
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "chisqgof([3,4]).conf(.9)"
+        }
+      },
+      "expected": {
+        "error": "unsupported_operation"
+      }
+    }
+  ],
+  "nativeCases": [
+    {
+      "family": "studentT",
+      "df": 1,
+      "score": 0,
+      "side": 0,
+      "hex": "0x1.0000000000000p-1"
+    },
+    {
+      "family": "studentT",
+      "df": 1,
+      "score": 0,
+      "side": 1,
+      "hex": "0x1.0000000000000p-1"
+    },
+    {
+      "family": "studentT",
+      "df": 1,
+      "score": 0,
+      "side": 2,
+      "hex": "0x1.0000000000000p+0"
+    },
+    {
+      "family": "studentT",
+      "df": 1,
+      "score": 1,
+      "side": 0,
+      "hex": "0x1.8000000000000p-1"
+    },
+    {
+      "family": "studentT",
+      "df": 1,
+      "score": 1,
+      "side": 1,
+      "hex": "0x1.0000000000000p-2"
+    },
+    {
+      "family": "studentT",
+      "df": 1,
+      "score": 1,
+      "side": 2,
+      "hex": "0x1.0000000000000p-1"
+    },
+    {
+      "family": "studentT",
+      "df": 1,
+      "score": -1e+100,
+      "side": 0,
+      "hex": "0x1.1d2c540e361b9p-334"
+    },
+    {
+      "family": "studentT",
+      "df": 1,
+      "score": -1e+100,
+      "side": 1,
+      "hex": "0x1.0000000000000p+0"
+    },
+    {
+      "family": "studentT",
+      "df": 1,
+      "score": -1e+100,
+      "side": 2,
+      "hex": "0x1.1d2c540e361b9p-333"
+    },
+    {
+      "family": "studentT",
+      "df": 1,
+      "score": 1e+308,
+      "side": 0,
+      "hex": "0x1.0000000000000p+0"
+    },
+    {
+      "family": "studentT",
+      "df": 1,
+      "score": 1e+308,
+      "side": 1,
+      "hex": "0x0.249f4f4d91278p-1022"
+    },
+    {
+      "family": "studentT",
+      "df": 1,
+      "score": 1e+308,
+      "side": 2,
+      "hex": "0x0.493e9e9b224f0p-1022"
+    },
+    {
+      "family": "studentT",
+      "df": 2,
+      "score": 4.6e+161,
+      "side": 0,
+      "hex": "0x1.0000000000000p+0"
+    },
+    {
+      "family": "studentT",
+      "df": 2,
+      "score": 4.6e+161,
+      "side": 1,
+      "hex": "0x0.0p+0"
+    },
+    {
+      "family": "studentT",
+      "df": 2,
+      "score": 4.6e+161,
+      "side": 2,
+      "hex": "0x0.0000000000001p-1022"
+    },
+    {
+      "family": "studentT",
+      "df": 2,
+      "score": -4.6e+161,
+      "side": 0,
+      "hex": "0x0.0p+0"
+    },
+    {
+      "family": "studentT",
+      "df": 2,
+      "score": -4.6e+161,
+      "side": 1,
+      "hex": "0x1.0000000000000p+0"
+    },
+    {
+      "family": "studentT",
+      "df": 2,
+      "score": -4.6e+161,
+      "side": 2,
+      "hex": "0x0.0000000000001p-1022"
+    },
+    {
+      "family": "studentT",
+      "df": 3,
+      "score": 8e+107,
+      "side": 0,
+      "hex": "0x1.0000000000000p+0"
+    },
+    {
+      "family": "studentT",
+      "df": 3,
+      "score": 8e+107,
+      "side": 1,
+      "hex": "0x0.0p+0"
+    },
+    {
+      "family": "studentT",
+      "df": 3,
+      "score": 8e+107,
+      "side": 2,
+      "hex": "0x0.0000000000001p-1022"
+    },
+    {
+      "family": "studentT",
+      "df": 3,
+      "score": 1e+108,
+      "side": 0,
+      "hex": "0x1.0000000000000p+0"
+    },
+    {
+      "family": "studentT",
+      "df": 3,
+      "score": 1e+108,
+      "side": 1,
+      "hex": "0x0.0p+0"
+    },
+    {
+      "family": "studentT",
+      "df": 3,
+      "score": 1e+108,
+      "side": 2,
+      "hex": "0x0.0p+0"
+    },
+    {
+      "family": "studentT",
+      "df": 7.25,
+      "score": 0.33,
+      "side": 0,
+      "hex": "0x1.3fd0165987677p-1"
+    },
+    {
+      "family": "studentT",
+      "df": 7.25,
+      "score": 0.33,
+      "side": 1,
+      "hex": "0x1.805fd34cf1312p-2"
+    },
+    {
+      "family": "studentT",
+      "df": 7.25,
+      "score": 0.33,
+      "side": 2,
+      "hex": "0x1.805fd34cf1312p-1"
+    },
+    {
+      "family": "studentT",
+      "df": 14,
+      "score": -12.25,
+      "side": 0,
+      "hex": "0x1.ed1115218bfabp-29"
+    },
+    {
+      "family": "studentT",
+      "df": 14,
+      "score": -12.25,
+      "side": 1,
+      "hex": "0x1.ffffffe12eeebp-1"
+    },
+    {
+      "family": "studentT",
+      "df": 14,
+      "score": -12.25,
+      "side": 2,
+      "hex": "0x1.ed1115218bfabp-28"
+    },
+    {
+      "family": "studentT",
+      "df": 1.01,
+      "score": 1.7e+308,
+      "side": 0,
+      "hex": "0x1.0000000000000p+0"
+    },
+    {
+      "family": "studentT",
+      "df": 1.01,
+      "score": 1.7e+308,
+      "side": 1,
+      "hex": "0x0.0004926070153p-1022"
+    },
+    {
+      "family": "studentT",
+      "df": 1.01,
+      "score": 1.7e+308,
+      "side": 2,
+      "hex": "0x0.000924c0e02a7p-1022"
+    },
+    {
+      "family": "studentT",
+      "df": 41,
+      "score": 100000000.0,
+      "side": 0,
+      "hex": "0x1.0000000000000p+0"
+    },
+    {
+      "family": "studentT",
+      "df": 41,
+      "score": 100000000.0,
+      "side": 1,
+      "hex": "0x1.2b04337f45c47p-984"
+    },
+    {
+      "family": "studentT",
+      "df": 41,
+      "score": 100000000.0,
+      "side": 2,
+      "hex": "0x1.2b04337f45c47p-983"
+    },
+    {
+      "family": "studentT",
+      "df": 1000000,
+      "score": 38.49,
+      "side": 0,
+      "hex": "0x1.0000000000000p+0"
+    },
+    {
+      "family": "studentT",
+      "df": 1000000,
+      "score": 38.49,
+      "side": 1,
+      "hex": "0x0.0000000000001p-1022"
+    },
+    {
+      "family": "studentT",
+      "df": 1000000,
+      "score": 38.49,
+      "side": 2,
+      "hex": "0x0.0000000000001p-1022"
+    },
+    {
+      "family": "chiSquared",
+      "df": 1,
+      "score": 0,
+      "side": 0,
+      "hex": "0x0.0p+0"
+    },
+    {
+      "family": "chiSquared",
+      "df": 1,
+      "score": 0,
+      "side": 1,
+      "hex": "0x1.0000000000000p+0"
+    },
+    {
+      "family": "chiSquared",
+      "df": 1,
+      "score": 5e-324,
+      "side": 0,
+      "hex": "0x1.9884533d43651p-538"
+    },
+    {
+      "family": "chiSquared",
+      "df": 1,
+      "score": 5e-324,
+      "side": 1,
+      "hex": "0x1.0000000000000p+0"
+    },
+    {
+      "family": "chiSquared",
+      "df": 1,
+      "score": 1e-300,
+      "side": 0,
+      "hex": "0x1.4e4f1043a39edp-499"
+    },
+    {
+      "family": "chiSquared",
+      "df": 1,
+      "score": 1e-300,
+      "side": 1,
+      "hex": "0x1.0000000000000p+0"
+    },
+    {
+      "family": "chiSquared",
+      "df": 1,
+      "score": 1400,
+      "side": 0,
+      "hex": "0x1.0000000000000p+0"
+    },
+    {
+      "family": "chiSquared",
+      "df": 1,
+      "score": 1400,
+      "side": 1,
+      "hex": "0x1.79b2ac036252cp-1016"
+    },
+    {
+      "family": "chiSquared",
+      "df": 1,
+      "score": 1e+308,
+      "side": 0,
+      "hex": "0x1.0000000000000p+0"
+    },
+    {
+      "family": "chiSquared",
+      "df": 1,
+      "score": 1e+308,
+      "side": 1,
+      "hex": "0x0.0p+0"
+    },
+    {
+      "family": "chiSquared",
+      "df": 2,
+      "score": 4,
+      "side": 0,
+      "hex": "0x1.bab5557101f8dp-1"
+    },
+    {
+      "family": "chiSquared",
+      "df": 2,
+      "score": 4,
+      "side": 1,
+      "hex": "0x1.152aaa3bf81ccp-3"
+    },
+    {
+      "family": "chiSquared",
+      "df": 7,
+      "score": 10,
+      "side": 0,
+      "hex": "0x1.9f734c6845d80p-1"
+    },
+    {
+      "family": "chiSquared",
+      "df": 7,
+      "score": 10,
+      "side": 1,
+      "hex": "0x1.8232ce5ee8a01p-3"
+    },
+    {
+      "family": "chiSquared",
+      "df": 15,
+      "score": 110,
+      "side": 0,
+      "hex": "0x1.fffffffffffffp-1"
+    },
+    {
+      "family": "chiSquared",
+      "df": 15,
+      "score": 110,
+      "side": 1,
+      "hex": "0x1.73d1e00f2e16fp-53"
+    },
+    {
+      "family": "chiSquared",
+      "df": 512,
+      "score": 512,
+      "side": 0,
+      "hex": "0x1.044166ddcad02p-1"
+    },
+    {
+      "family": "chiSquared",
+      "df": 512,
+      "score": 512,
+      "side": 1,
+      "hex": "0x1.f77d32446a5fcp-2"
+    },
+    {
+      "family": "chiSquared",
+      "df": 1024,
+      "score": 2048,
+      "side": 0,
+      "hex": "0x1.0000000000000p+0"
+    },
+    {
+      "family": "chiSquared",
+      "df": 1024,
+      "score": 2048,
+      "side": 1,
+      "hex": "0x1.6c31b4f28f02ap-233"
+    }
+  ]
+}

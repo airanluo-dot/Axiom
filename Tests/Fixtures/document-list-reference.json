@@ -1,0 +1,106 @@
+{
+  "schemaVersion": 1,
+  "scope": "Actual document.create/open/list through both executables. This fixture does not claim native App Intents or complete file-management acceptance.",
+  "documents": [
+    {
+      "id": "create-study",
+      "path": "study.axiom",
+      "title": "Study"
+    },
+    {
+      "id": "create-uppercase",
+      "path": "Upper.AXIOM",
+      "title": "Uppercase extension"
+    },
+    {
+      "id": "create-nested",
+      "path": "nested/lesson.axiom",
+      "title": "Nested lesson"
+    },
+    {
+      "id": "create-inside-document-directory",
+      "path": "folder.axiom/inside.axiom",
+      "title": "Inside a directory named .axiom"
+    },
+    {
+      "id": "create-hidden-file",
+      "path": ".hidden.axiom",
+      "title": "Hidden file"
+    },
+    {
+      "id": "create-hidden-directory-child",
+      "path": ".hidden/hidden-child.axiom",
+      "title": "Hidden directory child"
+    },
+    {
+      "id": "create-nested-hidden-file",
+      "path": "nested/.hidden.axiom",
+      "title": "Nested hidden file"
+    }
+  ],
+  "directories": [
+    "empty.axiom",
+    "empty"
+  ],
+  "ordinaryFiles": {
+    "notes.txt": "Ordinary notes are not Axiom documents.\n"
+  },
+  "symbolicLinks": {
+    "alias.axiom": "study.axiom",
+    "linked-folder": "nested"
+  },
+  "checks": [
+    {
+      "id": "open-study",
+      "operation": "document.open",
+      "path": "study.axiom",
+      "created": "create-study"
+    },
+    {
+      "id": "open-inside-document-directory",
+      "operation": "document.open",
+      "path": "folder.axiom/inside.axiom",
+      "created": "create-inside-document-directory"
+    },
+    {
+      "id": "open-file-symlink",
+      "operation": "document.open",
+      "path": "alias.axiom",
+      "created": "create-study"
+    },
+    {
+      "id": "list-root",
+      "operation": "document.list",
+      "path": ".",
+      "expected": [
+        "Upper.AXIOM",
+        "alias.axiom",
+        "folder.axiom/inside.axiom",
+        "nested/lesson.axiom",
+        "study.axiom"
+      ]
+    },
+    {
+      "id": "list-document-directory",
+      "operation": "document.list",
+      "path": "folder.axiom",
+      "expected": [
+        "folder.axiom/inside.axiom"
+      ]
+    },
+    {
+      "id": "list-empty-directory",
+      "operation": "document.list",
+      "path": "empty",
+      "expected": []
+    },
+    {
+      "id": "list-explicit-hidden-directory",
+      "operation": "document.list",
+      "path": ".hidden",
+      "expected": [
+        ".hidden/hidden-child.axiom"
+      ]
+    }
+  ]
+}

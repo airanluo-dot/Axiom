@@ -1,0 +1,103 @@
+{
+  "schemaVersion": 1,
+  "recordedUTC": "2026-12-31T11:54:48.177171+00:00",
+  "version": {
+    "major": 0,
+    "minor": 1,
+    "patch": 0,
+    "prerelease": [
+      "beta",
+      "1"
+    ],
+    "build": 67,
+    "product": "Axiom",
+    "marketing": "0.1.0",
+    "semver": "0.1.0-beta.1",
+    "tag": "v0.1.0-beta.1",
+    "title": "Axiom 0.1.0 Beta 1",
+    "channel": "beta"
+  },
+  "branch": "codex/cloud-computation-20261231",
+  "parentCommit": "fd5fcb95a1f61116b4661362f935dc4b5a61c20c",
+  "sourceFingerprint": "2ec8e4648aa6164f1dd4c99211d2ea8284244f4fbd98a6bf80b3139bbad98c8b",
+  "platform": "Linux x86_64",
+  "swift": "Swift version 6.2 (swift-6.2-RELEASE)\nTarget: x86_64-unknown-linux-gnu",
+  "commands": [
+    "swift test --parallel --filter 'ListedPathSpellingTests|DocumentListingTests|DocumentTests|DocumentFileOperationsTests|AutomationTests.FileOperationsTests|DocumentListScopeTests|WorkspaceSessionTests|AutomationTests.AutomationTests' --xunit-output artifacts/listPath67.xml",
+    "swift build --product axiom",
+    "swift build --product axiom-mcp",
+    "python3 script/test_document_list_reference.py",
+    "python3 script/test_document_file_reference.py",
+    "python3 script/test_installed_examples_reference.py",
+    "python3 script/test_interfaces.py"
+  ],
+  "summary": "Build 67 on the Mac returned /private/var entries for a /var request in six test methods. Two assertions in one new Linux test reproduced the selected-root rewrite with a real directory link. Enumeration now keeps the selected path and every file alias using the actual depth. Authorization and metadata checks continue to use the resolved location. Both listings reject a retargeted root. All 81 focused XCTest and one Swift Testing case passed. Each helper passed 14 listing and 36 file cases, the original scope controls, two selected-root probes and 11 offline examples.",
+  "details": {
+    "originalFailure": "https://github.com/airanluo-dot/Axiom/actions/runs/52951897364/job/163943342003",
+    "selectionChecks": [
+      "relative",
+      "absolute",
+      "nested",
+      "retargeted"
+    ],
+    "nativeTrashExecuted": false
+  },
+  "nativeUIExecuted": false,
+  "releaseAcceptance": "pending",
+  "requirements": {
+    "AGENT-012": "Alias enumeration with Unicode, percent and hash, nested paths, excluded links, retained target bytes, and unchanged original comparisons. Awaiting the Darwin rerun.",
+    "FILES-001": "A selected root spelling is preserved for documents and typed entry responses. A directory link redirected after authorization is rejected."
+  },
+  "files": [
+    {
+      "path": "logs/listPath67-before.xml.orig",
+      "bytes": 1928,
+      "sha256": "d9e74bfa09555ea65fb6565ecf37be250415e08dccec1f08054a22534eabe01f"
+    },
+    {
+      "path": "logs/listPath67-before.log",
+      "bytes": 5533,
+      "sha256": "7873d619c8ef1524e6f0508d291fd74e9846d48b03910712fbec07e9f4988584"
+    },
+    {
+      "path": "logs/listPath67-first.log",
+      "bytes": 9591,
+      "sha256": "05c18a5334303e5bfb15bfb5da6049daa1a1bb3c67b33e8828fc401e05cbc899"
+    },
+    {
+      "path": "artifacts/listPath67.xml",
+      "bytes": 12856,
+      "sha256": "87ea8f23f0534c26061504bbbcb3d9b7f09260e0a0c84f9bf147d84c1fe726e6"
+    },
+    {
+      "path": "artifacts/listPath67-swift-testing.xml",
+      "bytes": 311,
+      "sha256": "a9035d5b3d3da876fd299178db40a533fac41cdf2aa318366d3c6ca427c02a3f"
+    },
+    {
+      "path": "artifacts/document-list/ReferenceResults.json",
+      "bytes": 126636,
+      "sha256": "006348a6962da33227548c99e841468cb4d682d6158ab9770beca044eab78cda"
+    },
+    {
+      "path": "artifacts/file-management/ReferenceResults.json",
+      "bytes": 875195,
+      "sha256": "8d6762a59530be9829212e05e0adf08f8d411d5b77833e72e1c97a7e24fac25f"
+    },
+    {
+      "path": "artifacts/offline-library/ReferenceResults.json",
+      "bytes": 950818,
+      "sha256": "48ebf151688d55e81599e792f75fb365d0c7a8263f0aa134ab4790a68a0e5446"
+    },
+    {
+      "path": "artifacts/protocol/InterfaceResults.json",
+      "bytes": 240607,
+      "sha256": "0c91e4624bab83342916ce6e11a0055b0536a3d08cb5bebddaf311c17e368679"
+    }
+  ],
+  "archive": {
+    "path": "Docs/Evidence/Cloud-ListedPath67.zip",
+    "sha256": "1a8ae0d41a9efa97b9d06198ffb4b687d499f34f8af9e90ccbc66be3a9e837c8",
+    "bytes": 137659
+  }
+}

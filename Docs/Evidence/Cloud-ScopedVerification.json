@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "recordedUTC": "2026-12-31T06:53:50.207311+00:00",
+  "version": {
+    "major": 0,
+    "minor": 1,
+    "patch": 0,
+    "prerelease": [
+      "beta",
+      "1"
+    ],
+    "build": 64,
+    "product": "Axiom",
+    "marketing": "0.1.0",
+    "semver": "0.1.0-beta.1",
+    "tag": "v0.1.0-beta.1",
+    "title": "Axiom 0.1.0 Beta 1",
+    "channel": "beta"
+  },
+  "branch": "codex/cloud-computation-20261231",
+  "parentCommit": "638888410f9fc092b22719a55946e8e8c5cf2129",
+  "sourceFingerprint": "2032bb599583ba9c9737e70e77345f8a343be52361778cbfa84471d9abae8124",
+  "platform": "Linux x86_64",
+  "swift": "Swift version 6.2 (swift-6.2-RELEASE)\nTarget: x86_64-unknown-linux-gnu",
+  "commands": [
+    "python3 script/preserve_native_raster_artifact.py",
+    "python3 script/check_native_raster_xunit.py --self-test",
+    "python3 script/check_repository.py",
+    "python3 script/test_coverage_gate.py"
+  ],
+  "summary": "The matrix-specific checkout failure was reproduced with foreign ownership and corrected using command-local trust for only the actual checkout. The original Mac raster ZIP is now archived and validated offline, including all four hashes, the identified host and the 27 input point IDs, indices and coordinates. No extra native execution is attributed to this replay.",
+  "details": {
+    "mergedBranch": "codex/cloud-matrix-20261231 and codex/native-diagnostics-20261231",
+    "matrixCI": "Docs/Evidence/Cloud-MatrixBoundary-47d098e.zip",
+    "nativeArtifact": "Docs/Evidence/NativeRaster-bb3dc585.zip",
+    "verifiedMacRun": "https://github.com/airanluo-dot/Axiom/actions/runs/52917415544"
+  },
+  "nativeUIExecuted": false,
+  "releaseAcceptance": "pending",
+  "requirements": {
+    "INPUT-013": "Offline archive verification. See the separate bb3dc58 source-specific Mac receipt.",
+    "MAT-017": "Validated checkout-scoped Git metadata and retained actual CI 47d098e."
+  },
+  "files": [
+    {
+      "path": "logs/old-diff.log",
+      "bytes": 7446,
+      "sha256": "810c9b5775548ea6cb5225b4e9e9b77cdeb072a14c7931cb4a110d94679cb533"
+    },
+    {
+      "path": "logs/old-head.log",
+      "bytes": 200,
+      "sha256": "1d0a3c20b7ea90cb38b2531d18cf00714aff46e2d5762250fe656496adf37325"
+    },
+    {
+      "path": "logs/raster-verified.json",
+      "bytes": 284,
+      "sha256": "d2fbfbdce5a14f134997b23f39817f246fd189a00ce0574fcce67d3fe33fbe5a"
+    }
+  ],
+  "archive": {
+    "path": "Docs/Evidence/Cloud-ScopedVerification.zip",
+    "sha256": "da780fd675fbe982ee9b9f708295eebaf71162ebe8648cc01d644ed4ac933fb5",
+    "bytes": 3094
+  }
+}

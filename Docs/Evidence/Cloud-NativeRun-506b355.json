@@ -1,0 +1,315 @@
+{
+  "schemaVersion": 1,
+  "sourceCommit": "506b355e1633a115a0a245347672065078fb8020",
+  "sourceFingerprint": "3660e666069389bacdd74060e66eff3f638ce2aa78c4acdd8c9f9e9c438f72aa",
+  "build": 66,
+  "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52941743467",
+  "platform": {
+    "system": "Darwin",
+    "machine": "arm64",
+    "platform": "macOS-27.0.1-arm64-arm-64bit-Mach-O",
+    "macos": "27.0.1",
+    "xcode": "Xcode 27.1\nBuild version 27A9275",
+    "sdk": "27.0",
+    "hw.model": "VirtualMac2,1",
+    "hw.memsize": "7516192768"
+  },
+  "conclusion": "success",
+  "scope": "Original Apple Silicon student validation. Accessible coordinates reappeared, but AX still marks the view disabled. Physical accessibility and a shorter editable source remain open.",
+  "physicalMacAcceptance": "pending",
+  "evidence": {
+    "evidence": {
+      "id": 18319614727,
+      "bytes": 15041729,
+      "sha256": "71bff283ddcbc75508e4bbde3e4eb0198f97ec432bff28b347366156ea5c2790",
+      "source": "506b355e1633a115a0a245347672065078fb8020",
+      "url": "https://github.com/airanluo-dot/Axiom/actions/runs/52941743467/artifacts/18319614727",
+      "redownloadDigestVerified": true,
+      "archive": "Docs/Evidence/Cloud-Student-506b355.zip"
+    },
+    "xcresults": {
+      "id": 18319559875,
+      "bytes": 19007862,
+      "sha256": "91e82ae5288f2895a8ace0275ef104797304a76ef4ec84d37656bddecd6ace54",
+      "source": "506b355e1633a115a0a245347672065078fb8020",
+      "url": "https://github.com/airanluo-dot/Axiom/actions/runs/52941743467/artifacts/18319559875",
+      "redownloadDigestVerified": true,
+      "manifestAndEnvelopeMatch": true
+    },
+    "formats": {
+      "id": 18321745301,
+      "bytes": 7474452,
+      "sha256": "0c5566a44930a034fd922844548eb404868604d7e4938fce7a88e6c389e0fce9",
+      "source": "506b355e1633a115a0a245347672065078fb8020",
+      "url": "https://github.com/airanluo-dot/Axiom/actions/runs/52941743467/artifacts/18321745301",
+      "redownloadDigestVerified": true,
+      "archive": "Docs/Evidence/Cloud-NativeFormat-506b355.zip"
+    }
+  },
+  "attachmentLedger": {
+    "manifestSHA256": "a6349cac7e34140fdd9d57c3addd9e0fdd37dfcb7797419dcfa311e9320a9f40",
+    "filename": "A99C2D5F-5759-4AF7-B0B0-DB7F5581CEC7.json",
+    "sha256": "3d0e49e2ae3f84b7541e3dd3b2c278b2944c5f6c2d2497385c4a6b6d54142cb5",
+    "files": {
+      "00-empty-workspace-accessibility.txt": "d3fd7f8930e6bb7cf361bf106d0f33ba317ce32865d6abe2881f4be35904ef48",
+      "00-empty-workspace.png": "32c2e725aca6030b2d01b144251a4f5380f6cd3df5e0ba7678f8f3a644e79098",
+      "00-open-panel-accessibility.txt": "14645b2cea1eaec966da4f23880d215f85d5d13622d21b3b71e0cf885951c4a8",
+      "01-entered-curves-and-intersections-accessibility.txt": "fe30a472b33cba2c389700930ba51d02f2c6e024cd2510385df7bcbcfe63c396",
+      "01-entered-curves-and-intersections.png": "4b122b7f77ff5e5a2b8952c56af4f14d178a5d743fed7d5e4463403d9d45238f",
+      "02-canvas-before-save.png": "ec5c3278beca20f77daaa40ad5dbc3f2cfdc5cff24d361d2bf7ddef8f5ac9e31",
+      "03-location-accessibility.txt": "cf6c6c55f447f49ef508041e8aac8bee08349ff20586c423fd7456cec79e98fb",
+      "03-location.png": "66a9aab0d48b5a7e7d39831985b1ffa4c80b607293de66f981c5fc3382044474",
+      "03-system-save-panel-accessibility.txt": "77032db25e9e40a181bfd953248412133c0a36daa0cb882803cfd5e338cd5def",
+      "03-system-save-panel.png": "89ea85e0ec231824cfc86a1ca0f6f50c5cafc2c7026fc85226f6d9e670b45975",
+      "04-location-accessibility.txt": "17a0062644a4a3f07a2c930a739ed3e1899882351d23e4f8d30c5e57ab2a90bd",
+      "04-location.png": "ca5996f53a049d8359b2d02337a3161a679f40b2a549b26e1b1c3bf2d30bf820",
+      "04-system-open-panel-accessibility.txt": "3e32076bca0eb328d1302d3ae4da48e4a9d70c3e013e699f85b22b2994335047",
+      "04-system-open-panel.png": "71e063b8b83d43b36377c22be97977dad7ff69f2a0424839ddef4b3d074c10d5",
+      "05-reopened-curves-and-intersections-accessibility.txt": "cae8c42d8f28f727072aad540763f58de1ed7ef1997ac9708da3630ccebc2bff",
+      "05-reopened-curves-and-intersections.png": "189e5014bc183e4286141cb8d563fa37334a761ed7b225b2c41d33d2d9bbd942",
+      "06-canvas-after-reopen.png": "9d172ec9faedcaf58a91de6c490072646988f95bc5b44cd0dbdc7d3a1ec37f24",
+      "07-independent-window-after-redo-accessibility.txt": "81fb1d0422772b559ddf72ad1a7cc10a5354a166660f35a68d3bb5e18a53b2bd",
+      "07-independent-window-after-redo.png": "7afe3d235d2f82f373153d15eaee7a1424c7a07a631ba1986abd186c34bd53bd",
+      "07-location-accessibility.txt": "e9a35f29af6853bb93508866cfa97b92629ff18d5addc4b8398fc251d14acc44",
+      "07-location.png": "a817cf1d5ca1639760d0f2a3da9ffca8145c2c9f04df3b3a36db989747fb3f7e",
+      "07-new-window-accessibility.txt": "0aedb6747010860be9f29b4c2670981bc8b0d7af70dfff65fd9e735a11810a19",
+      "07-new-window.png": "85e7ecf22eb6405c548e81d431dc95cbb1593a6a808503be095f7e1ecd7fb201",
+      "07-system-save-panel-accessibility.txt": "5e4229f9a157cdd57e8c1055204afb9fbcb5888a87f059cd6237b9c613a632e0",
+      "07-system-save-panel.png": "2361de80fe4df49c03dcf91235e517b65e27acee80e3ebb58a5745f6ed8ceabf",
+      "08-original-after-independent-window.png": "64cac43c57948221d7ac6b0c0f37c4de81a506c9d64705ed8ffded00344b40f3",
+      "09-point-before-drag-accessibility.txt": "f77b06b27dd7a487337830b9fd74ce54c2f1f44fce85ff9c06cda9888d8ff20f",
+      "09-point-before-drag.png": "4c27dd254dc9a2f52de66e9db904d4a7e6c319cf58491f2b93a3b69041c2ac54",
+      "10-point-after-drag-accessibility.txt": "862d0ec5b28c956b60f181672e801d0738f0f272b0df49ec1d68772ce79e6842",
+      "10-point-after-drag.png": "1ef060eaf009532dc1da070138d1b64996683f804e2df0fb396f7bf4d30d201b",
+      "11-point-after-keyboard-accessibility.txt": "8fb9eed78628039b66943287beb0d5dc02a397a9836a13233e5b175e514165ec",
+      "11-point-after-keyboard.png": "98fd64b6ece7ebcd7bd147b393508ccd9ddce6766f5c1e57725d3327f9d94231",
+      "12-point-after-redo-accessibility.txt": "ad134169b4a6c8c891571bc11ad2af476cae50218e011a8058050ba44ebc4b21",
+      "12-point-after-redo.png": "1e9c38210b7ee891b28bc6fef551fc2d59898c91005882aef987ae12c29ef40a",
+      "13-autosave-disabled-accessibility.txt": "72b148a8ae9667a749d7258fed32f9a1921db19bb2dfd52eb4831ad1fd0da718",
+      "13-autosave-disabled.png": "eabf9cde8606afe14b432e6f3b8053376dda3f392c2d9bb7bdc996ff0967a544",
+      "13-autosave-initial-accessibility.txt": "179c2bfbcdea2df342528b4e5a76551a1c49b6f7b971b5b9e326ff755aedc230",
+      "13-autosave-initial.png": "53b41ecc47881d5c5fb357ab709ad63e77588bd77476d2d97cda22af0f4c0e16",
+      "13-autosave-restored-accessibility.txt": "67f68c28077c8112e68d37a575288c02fbed7dab22b482ecdb6b8f30436b5a56",
+      "13-autosave-restored.png": "417109963e28e097fdb0cbeaad80ece4865a2fc10046804c7695064a6b1db990",
+      "13-location-accessibility.txt": "232cd1b8fbab1c6e3d3ed9853d3bc73074a2b7bb452fd253e43d8ea8fd5f12c1",
+      "13-location.png": "9092a8f4875d972805f18b956e3d0be199871ae880b664892ed6037cb697986f",
+      "13-system-save-panel-accessibility.txt": "4864811ebac89fa902996faa1c540c1a01f72426095dab3f3abd4263d048b405",
+      "13-system-save-panel.png": "cd55f786bc19bcca3d9159d083d18a1b500c093d93108cb69c35d2d701646888",
+      "14-location-accessibility.txt": "5f6e82e8c0c39c5599048b2cc90384ce398810c43bdcde2c284c93284a7357fd",
+      "14-location.png": "ebbb06687bc620ba8c55cb1752ed4a2acce1ca041e595ad163d89451e4e7074a",
+      "14-system-open-panel-accessibility.txt": "87e516b38447d9b403830c0bc2643e1cf58fc24c00e321daa7fee24569b28b90",
+      "14-system-open-panel.png": "567364ebb38383c0fba004dc23f55300e6ab3d5bf186fe6fa6ce28949532c895",
+      "15-point-after-reopen-accessibility.txt": "c48a0a7f0429144461ad3ec073086a1e16c7aedabd438ce23b82df9b81f1dc0c",
+      "15-point-after-reopen.png": "163843e98600a0a9deb5a7d63d688edd174bb314fdc099b81397317f1e63207f",
+      "AutosaveResults.json": "cd67f9d64678c37a31670b6901685c97cca3acb86299d7e4c0c98e224e31c0ab",
+      "UIResults.json": "f87a9159634016e0ab64ddad46a1a7faf61902be234756517717bf9946b73f71"
+    }
+  },
+  "attachmentBytesMatched": 52,
+  "componentMethods": {
+    "path": "tests-swift-testing.xml",
+    "sha256": "26f38d9fc4cf68328d9467870b9656d55df0c0177575eb45a94feee58a610fab",
+    "executed": 5,
+    "requiredMethods": {
+      "AxiomAppTests": [
+        "sourceTextRetainsCaretAcrossRepaintDuringTypingAndAppliesActualRevisions()",
+        "sceneCameraAdjustsInertiaWithoutChangingTheDocumentPoseOrDisablingControls()",
+        "documentCardRendersOpaqueAtBothScalesWithReducedTransparency()",
+        "nativeSVGImageDecoderPreservesTheOriginalAssetColorsAndOrientation()",
+        "plotTracePublishesCoordinatesAndReplacesActionsWithTheLatestDocument()"
+      ]
+    }
+  },
+  "audioMethods": {
+    "path": "tests.xml",
+    "sha256": "2b277d7f7e58df68b9ce644b8ce7d10c02d470a7c99e1df58fcbaf0f1da7b3b5",
+    "executed": 5,
+    "requiredMethods": {
+      "AxiomAppTests.NativeToneTests": [
+        "testActualRendererPreservesFrequencyGainAndStereoAtBothRangeEnds",
+        "testActualRendererUpdatesControlsAndProducesZeroAfterMute",
+        "testActualMixerRetainsIndependentRelativeGains",
+        "testActualRendererLimitsHeadroomAndRejectsExcessVoices",
+        "testToneLayoutUsesTheNativeTypesetterAndRejectsWrongAudioFormats"
+      ]
+    }
+  },
+  "nativeSVG": {
+    "measurements": {
+      "decoder": "AppKit NSImage(data:), also used by WorkspaceBlockCard",
+      "nativeUIImportExecuted": false,
+      "physicalMacAcceptance": false,
+      "results": [
+        {
+          "height": 240,
+          "interiorSamples": 36,
+          "maximumChannelDifference": 0,
+          "scale": 1,
+          "width": 320
+        },
+        {
+          "height": 480,
+          "interiorSamples": 36,
+          "maximumChannelDifference": 0,
+          "scale": 2,
+          "width": 640
+        }
+      ],
+      "schemaVersion": 1,
+      "scope": "Actual AppKit SVG decoding and raster comparison against an independently encoded original input PNG",
+      "source": "Docs/ValidationCases/FormatRoundtrip.json assets.svg",
+      "sourceSHA256": "3baee9cab462089ac30165a431b06d3bfc307edde2182fd93189055d7e7a6cc7"
+    },
+    "pngSHA256": {
+      "native-svg-decoded-1x.png": "3336b88b919c18704a154d70d3d6b6fb4cc16e23526d33e0f11101fd428776b9",
+      "native-svg-reference-input-1x.png": "5f3bea8fada18e39189ce80e2aad3a29c65d81ba328b9649e0c1c3b2dcea14fd",
+      "native-svg-decoded-2x.png": "deaefedf654bbce69612a08be5968998612efb03f204db4dc4c7421afcd2065d",
+      "native-svg-reference-input-2x.png": "baafa6ae6a22840fab1e2c1dccd08b91483cc4b042af7e6717123d25f3989f98"
+    }
+  },
+  "nativeExchange": {
+    "passed": 12,
+    "inspections": 18,
+    "otherRetainedFilesVerified": 104
+  },
+  "documentSHA256": {
+    "IndependentWorkspace.axiom": "97602379a2d7c37510c1c4cfeff366a37217655d40a6e8cc2eccefe40d3f7086",
+    "StudentWorkflow.axiom": "082f039c4e2e1389a38ec38225cfc83a0126b5a62ed59f30ddf19dea1662e026",
+    "DraggedPoint.axiom": "fb649d7ca400c4226cd1c4ce30974350b3a5f3a46abafd3d39f5cc5af64782bb"
+  },
+  "studentExpressions": [
+    "y=(x²−4)/2",
+    "y=x+2"
+  ],
+  "intersections": [
+    "交点，横坐标 -2，纵坐标 0，已证明",
+    "交点，横坐标 4，纵坐标 6，已证明"
+  ],
+  "canvasComparison": {
+    "size": [
+      532,
+      354
+    ],
+    "reopened": {
+      "differentPixels": 67,
+      "boundsByAxis": [
+        [
+          347,
+          355
+        ],
+        [
+          80,
+          88
+        ]
+      ]
+    },
+    "afterSecondWindow": {
+      "differentPixels": 66,
+      "boundsByAxis": [
+        [
+          135,
+          143
+        ],
+        [
+          7,
+          15
+        ]
+      ]
+    },
+    "probes": 57
+  },
+  "point": {
+    "afterKeyboardMove": [
+      3.199999541,
+      4.000000311
+    ],
+    "afterMouseDrag": [
+      2.999999541,
+      4.000000311
+    ],
+    "afterRedo": [
+      3.199999541,
+      4.000000311
+    ],
+    "afterReopen": [
+      3.199999541,
+      4.000000311
+    ],
+    "afterUndo": [
+      1,
+      2
+    ],
+    "autosave": {
+      "evidence": "AutosaveResults.json",
+      "evidenceSHA256": "cd67f9d64678c37a31670b6901685c97cca3acb86299d7e4c0c98e224e31c0ab",
+      "status": "passed"
+    },
+    "canvasFrame": [
+      212,
+      315,
+      532,
+      393
+    ],
+    "commands": [
+      "mouse-hover",
+      "mouse-drag",
+      "right-arrow-trace",
+      "option-right-arrow",
+      "command-z",
+      "command-z",
+      "command-shift-z",
+      "command-shift-z",
+      "system-save-panel",
+      "system-open-panel"
+    ],
+    "documentPath": "/Users/runner/work/Axiom/Axiom/artifacts/native-student-ui/Documents/DraggedPoint.axiom",
+    "documentSHA256": "fb649d7ca400c4226cd1c4ce30974350b3a5f3a46abafd3d39f5cc5af64782bb",
+    "firstSavedDocumentSHA256": "fb649d7ca400c4226cd1c4ce30974350b3a5f3a46abafd3d39f5cc5af64782bb",
+    "input": "(1,2)",
+    "mouseTarget": [
+      3,
+      4
+    ],
+    "originalDocumentSHA256After": "082f039c4e2e1389a38ec38225cfc83a0126b5a62ed59f30ddf19dea1662e026",
+    "physicalTrackpadAcceptance": "pending",
+    "reopenedDocumentSHA256": "fb649d7ca400c4226cd1c4ce30974350b3a5f3a46abafd3d39f5cc5af64782bb",
+    "screenPointTolerance": [
+      0.03761398496240601,
+      0.050910585241730276
+    ],
+    "sources": {
+      "dragged": "((7499998852722629/2500000000000000), (2000000155305741/500000000000000))",
+      "initial": "(1,2)",
+      "nudged": "((31999995410890527/10000000000000000), (2000000155305741/500000000000000))"
+    },
+    "status": "passed",
+    "title": "交互点",
+    "viewport": [
+      -10,
+      10,
+      -10,
+      10
+    ]
+  },
+  "accessibilityAtHover": "StaticText, 0x77efefc8c0, {{212.0, 315.0}, {532.0, 393.0}}, identifier: 'workspace.plot2d.canvas', label: '二维数学图像，1 个图形分量', value: 交互点，x 等于 1，y 等于 2, Disabled",
+  "autosave": {
+    "status": "passed",
+    "documentPath": "/Users/runner/work/Axiom/Axiom/artifacts/native-student-ui/Documents/DraggedPoint.axiom",
+    "observationSHA256": {
+      "initial-save": "fb649d7ca400c4226cd1c4ce30974350b3a5f3a46abafd3d39f5cc5af64782bb",
+      "disabled-autosave": "00e27db1dac96e3f1ccbd589cd8255d9c6948b740d048d2fd9bb221f02a72671",
+      "restored-autosave": "fb649d7ca400c4226cd1c4ce30974350b3a5f3a46abafd3d39f5cc5af64782bb",
+      "reopened": "fb649d7ca400c4226cd1c4ce30974350b3a5f3a46abafd3d39f5cc5af64782bb"
+    },
+    "disabledObservedAfterEventSeconds": 12.219869000000017,
+    "restoredObservedAfterEventSeconds": 15.808884999999918,
+    "finalDocumentSHA256": "fb649d7ca400c4226cd1c4ce30974350b3a5f3a46abafd3d39f5cc5af64782bb",
+    "allOtherDocumentFieldsPreserved": true,
+    "physicalMacAcceptance": "pending"
+  },
+  "crossProtocolEquality": {
+    "pointCrossProtocolResultsEqual": true,
+    "autosaveCrossProtocolResultsEqual": true,
+    "crossProtocolResultsEqual": true
+  }
+}

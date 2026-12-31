@@ -20,6 +20,127 @@ PREFIX = ROOT / ".native-math"
 OUTPUT = ROOT / "artifacts/native-math"
 
 
+def check_gaussian_determinants(library):
+    """Exercise the native boundary independently of the Swift matrix parser."""
+    class Location(ctypes.Structure):
+        _fields_ = [('path', ctypes.c_char_p), ('base', ctypes.c_void_p),
+                    ('symbol', ctypes.c_char_p), ('address', ctypes.c_void_p)]
+
+    location = Location()
+    origin = ctypes.CDLL(None).dladdr
+    origin.argtypes = [ctypes.c_void_p, ctypes.POINTER(Location)]
+    origin.restype = ctypes.c_int
+    if not origin(ctypes.cast(library.gr_mat_det_fflu, ctypes.c_void_p), ctypes.byref(location)) or not location.path:
+        raise RuntimeError('Cannot identify the determinant implementation')
+    resolved = pathlib.Path(location.path.decode()).resolve()
+    suffix = '.dylib' if platform.system() == 'Darwin' else '.so'
+    if resolved != (PREFIX / 'lib' / ('libflint' + suffix)).resolve():
+        raise RuntimeError('Gaussian determinant did not load the selected FLINT library')
+    call = library.axiom_gaussian_integer_determinant
+    pointer = ctypes.c_void_p
+    size = ctypes.c_size_t
+    call.argtypes = [size, ctypes.c_char_p, size, ctypes.POINTER(pointer), ctypes.POINTER(size)]
+    call.restype = ctypes.c_int
+    results = []
+
+    def check(label, n, raw, expected_status, expected=None):
+        value, length = pointer(1), size(9)
+        status = call(n, raw, len(raw) if raw is not None else 1, ctypes.byref(value), ctypes.byref(length))
+        if status:
+            if value.value is not None or length.value != 0:
+                raise RuntimeError('Error paths must clear all outputs')
+            actual = None
+        else:
+            if not value.value or value.value == 1 or not 3 <= length.value <= 200_002:
+                raise RuntimeError('Invalid output storage')
+            try:
+                data = ctypes.string_at(value, length.value + 1)
+                if data[-1] != 0:
+                    raise RuntimeError('Missing terminator on the returned integer pair')
+                actual = data[:-1].decode('ascii')
+            finally:
+                library.axiom_native_free(value)
+        if status != expected_status or actual != expected:
+            raise RuntimeError(f'{label}: expected {expected_status}/{expected}, got {status}/{actual}')
+        results.append(dict(id=label, inputBytes=len(raw) if raw is not None else None, status=status, value=actual))
+
+    for label, n, text, expected in [
+            ('empty', 1, b'', 1), ('null', 1, None, 1), ('zero-order', 0, b'0;0', 1),
+            ('over-order', 129, b'0;0', 3), ('short', 2, b'0;0', 1),
+            ('trailing', 1, b'0;0;', 1), ('extra', 1, b'1;2;3', 1),
+            ('empty-cell', 1, b'1;;', 1), ('embedded-nul', 1, b'0;8\x00', 1),
+            ('fraction', 1, b'1/2;0', 1), ('excess-bits', 1, str(1 << 8192).encode() + b';0', 3)]:
+        check(label, n, text, expected)
+    limit = str((1 << 8192) - 1) + ';0'
+    check('exact-bit-limit', 1, limit.encode(), 0, limit)
+    check('scalar', 1, b'23;-7', 0, '23;-7')
+    check('zero-determinant', 2, b'1;0;0;1;0;1;-1;0', 0, '0;0')
+    # A=(1-i)I+iJ. The all-ones direction and its sum-zero complement
+    # give the two eigenvalues used in this independent integer product.
+    for n in (2, 3, 5, 8, 32, 64):
+        text = ';'.join('1;0' if i == j else '0;1' for i in range(n) for j in range(n))
+        real, imaginary = 1, n - 1
+        for _ in range(n - 1):
+            real, imaginary = real + imaginary, imaginary - real
+        check('dense-' + str(n), n, text.encode(), 0, f'{real};{imaginary}')
+    symbol = 'gr_mat_nonsingular_solve_den_fflu'
+    if not origin(ctypes.cast(getattr(library, symbol), ctypes.c_void_p), ctypes.byref(location)):
+        raise RuntimeError('Cannot identify the Gaussian solve implementation')
+    if pathlib.Path(location.path.decode()).resolve() != resolved:
+        raise RuntimeError('The native Gaussian solve did not use the selected FLINT library')
+    solve = library.axiom_gaussian_integer_inverse
+    solve.argtypes, solve.restype = call.argtypes, ctypes.c_int
+    inverses = []
+
+    def inverse(label, n, raw, expected_status):
+        value, length = pointer(1), size(9)
+        status = solve(n, raw, len(raw), ctypes.byref(value), ctypes.byref(length))
+        if status:
+            if status != expected_status or value.value is not None or length.value != 0:
+                raise RuntimeError(f'Wrong inverse status or output storage for {label}: {status}')
+        else:
+            if not value.value or value.value == 1:
+                raise RuntimeError('Missing integer-matrix result')
+            try:
+                if expected_status != 0 or not 3 <= length.value <= 16_777_216:
+                    raise RuntimeError(f'Unexpected inverse success or invalid length for {label}')
+                actual = ctypes.string_at(value, length.value + 1)
+                if actual[-1] != 0:
+                    raise RuntimeError('Missing inverse output terminator')
+                numbers = list(map(int, actual[:-1].split(b';')))
+            finally:
+                library.axiom_native_free(value)
+            if len(numbers) != 2 + 2*n*n or numbers[:2] == [0, 0]:
+                raise RuntimeError('Invalid common Gaussian denominator or result dimensions')
+            source = list(map(int, raw.split(b';')))
+            a, b = list(zip(source[::2], source[1::2])), list(zip(numbers[2::2], numbers[3::2]))
+            # Exact Python integer products, independent of FLINT multiplication.
+            for left, right in ((a, b), (b, a)):
+                for row in range(n):
+                    for column in range(n):
+                        real = imaginary = 0
+                        for k in range(n):
+                            x, y = left[row*n + k]
+                            u, v = right[k*n + column]
+                            real += x*u - y*v
+                            imaginary += y*u + x*v
+                        if [real, imaginary] != (numbers[:2] if row == column else [0, 0]):
+                            raise RuntimeError(f'Unverified integer inverse at {label} ({row}, {column})')
+        inverses.append(dict(id=label, order=n, status=status, checkedBothProducts=status == 0))
+
+    inverse('bad-entry-count', 2, b'1;1', 1)
+    inverse('dense-work-limit', 96, b'1;1', 3)
+    inverse('singular', 2, b'1;0;0;1;0;1;-1;0', 2)
+    inverse('row-permutation', 2, b'0;0;3;4;1;0;-2;1', 0)
+    for n in (1, 2, 3, 5, 12, 32):
+        # Strictly diagonally dominant, with varied nonzero imaginary parts.
+        raw = ';'.join(f'{10*n if r == c else (r+2*c)%5-2};{(r*3-c)%7-3}'
+                       for r in range(n) for c in range(n))
+        inverse('dense-' + str(n), n, raw.encode(), 0)
+    return dict(symbol='gr_mat_det_fflu', path=str(resolved), sha256=hashlib.sha256(resolved.read_bytes()).hexdigest(),
+                checks=results, inverseSymbol=symbol, inverseChecks=inverses)
+
+
 def main():
     OUTPUT.mkdir(parents=True, exist_ok=True)
     library_path = OUTPUT / ("libAxiomNativeTests.dylib" if platform.system() == "Darwin" else "libAxiomNativeTests.so")
@@ -383,6 +504,7 @@ for value in [b"0", b"1", b"2", b"1;2;3"]:
     receipt = {"system": platform.system(), "architecture": platform.machine(), "versions": versions,
                "integerReferenceChecks": checks, "elementaryReferenceChecks": decimal_checks, "polynomialReferenceChecks": 6, "intervalBoundaryChecks": interval_checks,
                "rationalBinary64Checks": rational_checks,
+               "gaussianDeterminant": check_gaussian_determinants(library),
                "reference": "Python arbitrary-precision integers, Fraction, math.gcd and Decimal at 300/600/1200/2500 significant digits; exact root inequalities, binomial coefficients, logarithm and reciprocal hyperbolic identities",
                "bridgePath": str(library_path), "bridgeSHA256": hashlib.sha256(library_path.read_bytes()).hexdigest(), "result": "passed"}
     (OUTPUT / "IndependentReferenceResults.json").write_text(json.dumps(receipt, indent=2) + "\n")

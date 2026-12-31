@@ -1,7 +1,7 @@
 import Foundation
 
 enum MatrixBuiltins {
-    static let names: Set<String> = ["matrix", "identity", "zeros", "matmul", "matadd", "matsub", "transpose", "trace", "det", "determinant", "inverse", "rref", "rank", "rows", "columns", "eigenvalues", "eigenvectors", "nullspace", "pseudoinverse", "singularvalues", "matrixat", "matrixrows", "matrixcolumns", "matrixslice"]
+    static let names: Set<String> = ["matrix", "identity", "zeros", "matmul", "matadd", "matsub", "transpose", "trace", "det", "determinant", "inverse", "rref", "rank", "rows", "columns", "eigenvalues", "eigenvectors", "nullspace", "leftnullspace", "rowspace", "columnspace", "pseudoinverse", "singularvalues", "matrixat", "matrixrows", "matrixcolumns", "matrixslice"]
 
     /// Explicit matrix operations accept legacy nested-list arguments. Normal
     /// list arithmetic never calls this conversion implicitly.
@@ -11,6 +11,7 @@ enum MatrixBuiltins {
         guard !outer.isEmpty else { throw MathError.dimensionMismatch("A matrix requires at least one row") }
         var result: [[MathValue]] = []
         for rowValue in outer {
+            try Task.checkCancellation()
             let row = try rowValue.requireList()
             guard !row.isEmpty else { throw MathError.dimensionMismatch("A matrix requires at least one column") }
             let height = row[0].matrixValue?.rowCount ?? 1
@@ -74,9 +75,8 @@ enum MatrixBuiltins {
         switch name {
         case "transpose": return .matrix(try source.transposed())
         case "trace": return try source.trace()
-        case "rows": return .list(try source.values.map { .matrix(try MathMatrix([$0])) })
-        case "columns":
-            return .list(try (0..<source.columnCount).map { column in .matrix(try MathMatrix(source.values.map { [$0[column]] })) })
+        case "rows": return .list(try source.rows().map(MathValue.matrix))
+        case "columns": return .list(try source.columns().map(MathValue.matrix))
         default:
             guard let operation = MatrixOperation(rawValue: name == "det" ? "determinant" : name) else { throw MathError.unknownFunction(name) }
             return try performMatrixOperation(operation, matrix: source, backend: backend)
@@ -86,6 +86,9 @@ enum MatrixBuiltins {
     private static func indices(_ value: MathValue, limit: Int) throws -> [Int] {
         let values = value.listValue ?? [value]
         guard !values.isEmpty else { throw MathError.dimensionMismatch("An empty selection cannot form a nonempty matrix") }
+        // Check the output dimensions before materializing the Cartesian
+        // product. Repeated selections count towards the same dimension limit.
+        guard values.count <= 1024 else { throw MathError.resourceLimit("Matrix selection dimensions must not exceed 1024") }
         return try values.map { value in
             let index = try BuiltinFunctions.integer(value)
             guard index >= 1, index <= limit else { throw MathError.domain("Matrix indices start at 1 and must not exceed the corresponding dimension") }

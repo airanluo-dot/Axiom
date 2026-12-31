@@ -1,0 +1,143 @@
+{
+  "schemaVersion": 1,
+  "recordedUTC": "2026-12-31T09:17:35.280301+00:00",
+  "version": {
+    "major": 0,
+    "minor": 1,
+    "patch": 0,
+    "prerelease": [
+      "beta",
+      "1"
+    ],
+    "build": 65,
+    "product": "Axiom",
+    "marketing": "0.1.0",
+    "semver": "0.1.0-beta.1",
+    "tag": "v0.1.0-beta.1",
+    "title": "Axiom 0.1.0 Beta 1",
+    "channel": "beta"
+  },
+  "branch": "codex/cloud-computation-20261231",
+  "parentCommit": "8a414ba48964fc77aeb4e322e8bfae75d593cf0a",
+  "sourceFingerprint": "4d4beedfb1f540ed4d3ac960ec0f1d4ab7627094906e4f8aa60757bb6918e985",
+  "platform": "Linux x86_64",
+  "swift": "Swift version 6.2 (swift-6.2-RELEASE)\nTarget: x86_64-unknown-linux-gnu",
+  "commands": [
+    "swift test --parallel --filter 'Geometry|Complex|Segment|Spatial|Constraint|LinearProjection|WorkspaceLinear|Primitive|RationalProjection|ArcIntersection' --xunit-output artifacts/linear-signed.xml",
+    "swift build --product axiom",
+    "swift build --product axiom-mcp",
+    "python3 script/test_geometry_linear_projection_reference.py",
+    "python3 script/test_geometry_constraint_residual_reference.py",
+    "python3 script/test_geometry_measurement_reference.py",
+    "python3 script/test_planar_geometry_reference.py",
+    "python3 script/test_arc_intersections_reference.py",
+    "python3 script/test_complex_hyperbolic_reference.py",
+    "python3 script/test_complex_elementary_reference.py",
+    "python3 script/test_complex_arithmetic_reference.py",
+    "python3 script/test_spatial_entities_reference.py"
+  ],
+  "summary": "The four added complex branch checks initially returned positive pi when the selected coordinate was negative zero. Shared segment interpolation now keeps endpoint and constant-axis signs without relabeling exact coordinates. Both interfaces passed 22/22 linear, 17/17 constraint, 20/20 range, 152/152 planar, 99/99 spatial and all arc checks. Linux passed 269 XCTest and four Swift Testing methods. The separate complex elementary set retained 140/140 through the ABI and both helpers.",
+  "details": {
+    "merged": "a5a6f74d2f75bc123b8eca5f9262e73ce4aa18e7",
+    "baselinePassesPerProtocol": 18,
+    "referenceCasesPerProtocol": 22,
+    "hyperbolicNative": 98,
+    "hyperbolicPerProtocol": 94,
+    "elementaryNativeAndPerProtocol": 140,
+    "complexArithmeticPerProtocol": 36
+  },
+  "nativeUIExecuted": false,
+  "releaseAcceptance": "pending",
+  "requirements": {
+    "GEO-004": "Signed zero, mixed endpoints, extrapolation, three-dimensional coordinates, exact types and underflow.",
+    "GEO-016": "Native, typed and saved/reopened segment gliders agree on original live input signs.",
+    "SCI-006": "Negative-axis argument after real glider interpolation, alongside hyperbolic, elementary and arithmetic regressions."
+  },
+  "files": [
+    {
+      "path": "artifacts/linear-signed.xml",
+      "bytes": 43859,
+      "sha256": "9c81bd60d3e805324ec74beb06867217a7edb27a5705a9982996bd0110b5650a"
+    },
+    {
+      "path": "artifacts/linear-signed-swift-testing.xml",
+      "bytes": 734,
+      "sha256": "61e84d4654597bbd91a7e9b3123e588f34745e24c09931c3009f93e8d57cfb40"
+    },
+    {
+      "path": "artifacts/geometry-measurement/LinearReferenceResults.json",
+      "bytes": 150275,
+      "sha256": "97fc4ba5411cda61c1b12151749003ee5779dcc4286a2b15b65dda2982a40a5a"
+    },
+    {
+      "path": "artifacts/geometry-measurement/ResidualReferenceResults.json",
+      "bytes": 160967,
+      "sha256": "636b5ab41835ca74b1537dde52c5f842591ff2b650dfd7bb5c9a5c7de2794afb"
+    },
+    {
+      "path": "artifacts/geometry-measurement/ReferenceResults.json",
+      "bytes": 74935,
+      "sha256": "fe361c0a19e61a82135cde7c3d4c25f213fc407e4e5075f71551878e28a096ad"
+    },
+    {
+      "path": "artifacts/planar-geometry/ReferenceResults.json",
+      "bytes": 623855,
+      "sha256": "3fbd1442fe293b22ef93e2c24876c8997fbc46f60ee95e393bf712a123d3979a"
+    },
+    {
+      "path": "artifacts/arc-intersections/ReferenceResults.json",
+      "bytes": 309342,
+      "sha256": "0b0bb3dabbc2bcf7aa96f2ccaedb3b849fc4f3ee301271b4220a0c107a7ad596"
+    },
+    {
+      "path": "artifacts/complex/ComplexHyperbolicResults.json",
+      "bytes": 256602,
+      "sha256": "177e62e5d46a62b7fa90a219fd38c36b1197a1baa799c41266e43bc3af30c94d"
+    },
+    {
+      "path": "artifacts/complex/ComplexElementaryResults.json",
+      "bytes": 365200,
+      "sha256": "bb4a527d775beee14801ce6e56cc44aaf96dbb531b5aa4608bd15d6670cb6296"
+    },
+    {
+      "path": "artifacts/complex/ComplexArithmeticResults.json",
+      "bytes": 75944,
+      "sha256": "9662609ea50075c1a1f4333e45aaa1a15b888f7dfa6cd108f6ce545f5949029e"
+    },
+    {
+      "path": "artifacts/spatial-entities/ReferenceResults.json",
+      "bytes": 2495444,
+      "sha256": "92aaa2fb1209ce099c7ff0f36d750a3cc725a28d6bd1302ef3db0cc7515f641c"
+    },
+    {
+      "path": "logs/zero-before.xml.orig",
+      "bytes": 2141,
+      "sha256": "487a413dfe0c6bc2e92e9bdbe0146d61e671933b66518133ff0637f88b5b8452"
+    },
+    {
+      "path": "logs/zero-before.log",
+      "bytes": 8976,
+      "sha256": "4490408a368a01843c55f70ed53c54d890bdd357afd01e2b337c39e0de09537c"
+    },
+    {
+      "path": "logs/zero-sign-initial.json",
+      "bytes": 150574,
+      "sha256": "65415f6edd24f38f6eed2c72a2053a6322ceb321a9b456b65f043fda86207671"
+    },
+    {
+      "path": "logs/linear-signed-first.log",
+      "bytes": 34839,
+      "sha256": "61329233b1dbdbbd3dedf7e2f18fc78954c3130938a68b79d3dd80f6415c32b5"
+    },
+    {
+      "path": "Docs/Evidence/GeometryLinear-18Passed/Summary.json",
+      "bytes": 2407,
+      "sha256": "b068078f3e55d2ee051724e0d3be600ee0f131586428f23916c9ae86b2ab2877"
+    }
+  ],
+  "archive": {
+    "path": "Docs/Evidence/Cloud-GliderZeroSigns65.zip",
+    "sha256": "9ebff35a2a022f1860532af4c8d6084ab80329da84dd7be4c46cf5fe0278f837",
+    "bytes": 313676
+  }
+}

@@ -1,0 +1,48 @@
+Command line invocation:
+    /Applications/Xcode_27.1.app/Contents/Developer/usr/bin/xcodebuild test-without-building -xctestrun /Users/runner/work/Axiom/Axiom/artifacts/native-student-ui/DerivedData/Build/Products/AxiomStudentUI-Configured.xctestrun -destination platform=macOS,arch=arm64 -parallel-testing-enabled NO -resultBundlePath /Users/runner/work/Axiom/Axiom/artifacts/native-student-ui/StudentUI.xcresult
+
+Writing result bundle at path:
+	/Users/runner/work/Axiom/Axiom/artifacts/native-student-ui/StudentUI.xcresult
+
+--- xcodebuild: WARNING: Using the first of multiple matching destinations:
+{ platform:macOS, arch:arm64, id:f6f7db8af78ec4a41f0299ca47f5e2d833adf252, name:My Mac }
+{ platform:macOS, arch:arm64, variant:Mac Catalyst, id:f6f7db8af78ec4a41f0299ca47f5e2d833adf252, name:My Mac }
+{ platform:macOS, arch:arm64, variant:DriverKit, id:f6f7db8af78ec4a41f0299ca47f5e2d833adf252, name:My Mac }
+{ platform:macOS, arch:arm64, variant:Designed for [iPad,iPhone], id:f6f7db8af78ec4a41f0299ca47f5e2d833adf252, name:My Mac }
+2026-12-31 06:57:23.735848+0000 AxiomStudentUITests-Runner[75755:193649] [Default] Running tests...
+Test Suite 'All tests' started at 2026-12-31 06:57:25.168.
+Test Suite 'AxiomStudentUITests.xctest' started at 2026-12-31 06:57:25.172.
+Test Suite 'StudentWorkflowUITests' started at 2026-12-31 06:57:25.173.
+Test Case '-[AxiomStudentUITests.StudentWorkflowUITests testTypedCurvesIntersectionsSaveAndReopen]' started.
+    t =     0.00s Start Test at 2026-12-31 06:57:25.175
+    t =     1.87s Set Up
+    t =     1.91s Open io.github.airanluo-dot.Axiom
+    t =     2.02s     Launch io.github.airanluo-dot.Axiom
+    t =     2.54s         Wait for accessibility to load
+    t =     5.52s         Setting up automation session
+    t =     5.55s         Wait for io.github.airanluo-dot.Axiom to idle
+    t =     5.56s Wait for io.github.airanluo-dot.Axiom to become Running Foreground
+2026-12-31 06:57:32.307609+0000 AxiomStudentUITests-Runner[75755:193649] [Default] Exception attempting to serialize sanitized error of issue. All userInfo with be discarded except localized description: NSInvalidUnarchiveOperationException: The data couldn’t be read because it isn’t in the correct format.
+/Users/runner/work/Axiom/Axiom/Tests/AxiomStudentUITests/StudentWorkflowUITests.swift:141: error: -[AxiomStudentUITests.StudentWorkflowUITests testTypedCurvesIntersectionsSaveAndReopen] : failed: caught error: "Error Domain=NSCocoaErrorDomain Code=513 "You don’t have permission to save the file “UIResults.json” in the folder “native-student-ui”." UserInfo={NSFilePath=/Users/runner/work/Axiom/Axiom/artifacts/native-student-ui/UIResults.json, NSURL=file:///Users/runner/work/Axiom/Axiom/artifacts/native-student-ui/UIResults.json, NSUnderlyingError=0x7bef448bd0 {Error Domain=NSPOSIXErrorDomain Code=1 "Operation not permitted"}}"
+    t =     7.14s Tear Down
+    t =     7.14s     Terminate io.github.airanluo-dot.Axiom:75767
+Test Case '-[AxiomStudentUITests.StudentWorkflowUITests testTypedCurvesIntersectionsSaveAndReopen]' failed (8.289 seconds).
+Test Suite 'StudentWorkflowUITests' failed at 2026-12-31 06:57:33.465.
+	 Executed 1 test, with 1 failure (1 unexpected) in 8.289 (8.292) seconds
+Test Suite 'AxiomStudentUITests.xctest' failed at 2026-12-31 06:57:33.466.
+	 Executed 1 test, with 1 failure (1 unexpected) in 8.289 (8.294) seconds
+Test Suite 'All tests' failed at 2026-12-31 06:57:33.467.
+	 Executed 1 test, with 1 failure (1 unexpected) in 8.289 (8.299) seconds
+2026-12-31 06:57:37.672 xcodebuild[75328:192566] [MT] IDETestOperationsObserverDebug: 15.873 elapsed -- Testing started completed.
+2026-12-31 06:57:37.673 xcodebuild[75328:192566] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-31 06:57:37.673 xcodebuild[75328:192566] [MT] IDETestOperationsObserverDebug: 15.873 sec, +15.873 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/Axiom/Axiom/artifacts/native-student-ui/StudentUI.xcresult
+
+Failing tests:
+	StudentWorkflowUITests.testTypedCurvesIntersectionsSaveAndReopen()
+
+** TEST EXECUTE FAILED **
+
+Testing started

@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "recordedUTC": "2026-12-31T05:04:45.892592+00:00",
+  "version": {
+    "major": 0,
+    "minor": 1,
+    "patch": 0,
+    "prerelease": [
+      "beta",
+      "1"
+    ],
+    "build": 62,
+    "product": "Axiom",
+    "marketing": "0.1.0",
+    "semver": "0.1.0-beta.1",
+    "tag": "v0.1.0-beta.1",
+    "title": "Axiom 0.1.0 Beta 1",
+    "channel": "beta"
+  },
+  "branch": "codex/cloud-computation-20261231",
+  "parentCommit": "2745e3d46725f9ff734ae7bd535517362eba8860",
+  "sourceFingerprint": "7a34e4bfeed246dd491f73d9b762ae39e131a75010e6a2d38331ceb3c1a40d0f",
+  "platform": "Linux x86_64",
+  "swift": "Swift version 6.2 (swift-6.2-RELEASE)\nTarget: x86_64-unknown-linux-gnu",
+  "commands": [
+    "GIT_TEST_ASSUME_DIFFERENT_OWNER=1 python3 script/test_rational_projection_native.py",
+    "swift test --parallel --filter 'NativeRational|ExactComparisonAndSortTests|NormalInterval|NativeStudentPlotWorkflowTests' --xunit-output artifacts/projection-integration.xml"
+  ],
+  "summary": "Integrated the parallel 41c16aa rational projection bridge and retained both sets of Build 58 evidence. The direct GMP/MPFR ABI passed 61 cases, and 28 existing Swift regressions passed. This check covers the native library call on Linux. Further product call sites and Darwin behavior remain to be verified.",
+  "details": {
+    "mergedSource": "41c16aaf2c8912ee013212cf0944ab52f9117815",
+    "originalPortablePR1": {
+      "head": "e2b3112fe6181ff2296c256c200a914ddcd1ee17",
+      "mergeCommit": "010c6f1d5848c77eeee94d31a0dfeedf2f149509",
+      "tree": "635a25fcbab69e0146df2b22921ed593f028b4d4",
+      "sourceFingerprint": "4d31694119203cd88b317bdf07d5ffa5441779433339f458e9d6874ad6b3fedf",
+      "artifactSHA256": "8a9059be0d786168328dd03865c8fe826998a0e3dd6ea4be880c4de7f1e8d9cd",
+      "artifact": "https://github.com/airanluo-dot/Axiom/actions/runs/52904469752/artifacts/18305980337",
+      "conclusion": "success",
+      "job": 163786840641
+    }
+  },
+  "nativeUIExecuted": false,
+  "releaseAcceptance": "pending",
+  "requirements": [
+    "SCI-002",
+    "SCI-007"
+  ],
+  "files": [
+    {
+      "path": "artifacts/rational-projection-native/Results.json",
+      "bytes": 48980,
+      "sha256": "ba61859fb7a3c94aa7a3db65bf2e8eb662ba8cfdcec050af353ab520ff2e2f20"
+    },
+    {
+      "path": "artifacts/projection-integration.xml",
+      "bytes": 4761,
+      "sha256": "5208126ca8b54e09073c3192e84948971082ce5fb6b026cd559ca02325d63da3"
+    },
+    {
+      "path": "logs/projection-integration.log",
+      "bytes": 19020,
+      "sha256": "da8f9793b2b610b99e8910eb1f501696a118f42cd6cb434901615fa5e69dc0ac"
+    }
+  ],
+  "archive": {
+    "path": "Docs/Evidence/Cloud-ProjectionMerge.zip",
+    "sha256": "645cf334030cb7f6a71327d21e2c4ec85554f1d0f0f61db1404150169da78b9a",
+    "bytes": 10364
+  }
+}

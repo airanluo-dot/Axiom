@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "recordedUTC": "2026-12-31T09:29:10.701938+00:00",
+  "version": {
+    "major": 0,
+    "minor": 1,
+    "patch": 0,
+    "prerelease": [
+      "beta",
+      "1"
+    ],
+    "build": 65,
+    "product": "Axiom",
+    "marketing": "0.1.0",
+    "semver": "0.1.0-beta.1",
+    "tag": "v0.1.0-beta.1",
+    "title": "Axiom 0.1.0 Beta 1",
+    "channel": "beta"
+  },
+  "branch": "codex/cloud-computation-20261231",
+  "parentCommit": "9e542956cc5c4b7cee76e0cf1c89224a38ad7274",
+  "sourceFingerprint": "5c8b73eff28dd9940fe0b57b498e0aa3471e5c3bbebf97d758c0e2de3bba95b9",
+  "platform": "Linux x86_64",
+  "swift": "Swift version 6.2 (swift-6.2-RELEASE)\nTarget: x86_64-unknown-linux-gnu",
+  "commands": [
+    "swift test --parallel --filter 'Geometry|Complex|SegmentZero|WorkspaceLinear|Motion|LearningReference|Trace' --xunit-output artifacts/linear-signed-merge.xml",
+    "swift build --product axiom",
+    "swift build --product axiom-mcp",
+    "python3 script/test_geometry_linear_projection_reference.py",
+    "python3 script/test_complex_elementary_reference.py",
+    "python3 script/test_geometry_constraint_residual_reference.py",
+    "python3 script/test_planar_geometry_reference.py",
+    "python3 script/test_arc_intersections_reference.py"
+  ],
+  "summary": "Combined the signed-zero changes from b5c2bdc without adding a second interpolation implementation. Native segment endpoints now pass through the same code as interior and typed values. Linux passed 221 XCTest, three Swift Testing checks, all 22/22 sign and range requests and all 140 elementary complex cases per interface. Constraint, planar and arc reference suites also passed.",
+  "details": {
+    "merged": "b5c2bdc2a3fac19e43369ba02bb654921e04076f"
+  },
+  "nativeUIExecuted": false,
+  "releaseAcceptance": "pending",
+  "requirements": {
+    "GEO-016": "Direct and typed segment endpoints, signed constant axes, extrapolation, workspace reopening and negative-axis arguments remain aligned."
+  },
+  "files": [
+    {
+      "path": "artifacts/linear-signed-merge.xml",
+      "bytes": 36120,
+      "sha256": "8f672027a7eee34dbeebcbebf9bc8e478039d78ba3f74eaa661cc19bb1011c59"
+    },
+    {
+      "path": "artifacts/linear-signed-merge-swift-testing.xml",
+      "bytes": 603,
+      "sha256": "5aba8c8699232523d0f87bc955d8b930b2195cc361c4963f24082bbb5564444e"
+    },
+    {
+      "path": "artifacts/geometry-measurement/LinearReferenceResults.json",
+      "bytes": 150000,
+      "sha256": "dbacdc739ef301a81537fed90af6d20731fdd3f9a0fa8e0a16299e25cad36acf"
+    },
+    {
+      "path": "artifacts/complex/ComplexElementaryResults.json",
+      "bytes": 364926,
+      "sha256": "6c578f9ca7093d5bb286b2c12281d5705027dacfae049f96fcccfa85c82f5a3e"
+    },
+    {
+      "path": "artifacts/geometry-measurement/ResidualReferenceResults.json",
+      "bytes": 160692,
+      "sha256": "4ebed5d72e9f2317fc8e506c7bd4353b151cc252702d2fef1ab16eefdc5ac52c"
+    },
+    {
+      "path": "artifacts/planar-geometry/ReferenceResults.json",
+      "bytes": 623583,
+      "sha256": "e5ead385e51769b07c7ee760af29707bff7582d4794421acb47875fa9061a6f5"
+    },
+    {
+      "path": "artifacts/arc-intersections/ReferenceResults.json",
+      "bytes": 309071,
+      "sha256": "4bb5db9db38263d58d0f2a059eb1dcf66220403629c55217e7008709611e04eb"
+    },
+    {
+      "path": "Docs/Evidence/GeometryGliderZero-Baseline/Summary.json",
+      "bytes": 2407,
+      "sha256": "df45000360c9c6d20cb9e3820cfe4a4409d968f40f8f424dd21de6db3c47727c"
+    },
+    {
+      "path": "logs/linear-signed-merge-first.log",
+      "bytes": 27678,
+      "sha256": "cd2f67d48db794fea01942cff3b29ed74936674739e0ba9de2c9dc4ed972127f"
+    }
+  ],
+  "archive": {
+    "path": "Docs/Evidence/Cloud-GliderIntegration65.zip",
+    "sha256": "2e307e50be7bdf789139f0938c2947f255e0966cbae5b34934cc6e63e936b2ca",
+    "bytes": 105076
+  }
+}

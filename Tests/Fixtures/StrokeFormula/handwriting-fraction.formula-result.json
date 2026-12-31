@@ -1,0 +1,350 @@
+{
+  "engineVersion" : "CoreML PP-FormulaNet_plus-L a994339cda5fe6ba90170981219395dfb025332b",
+  "formula" : {
+    "computeUnits" : "cpuOnly",
+    "decoderCallsAttempted" : 15,
+    "decoderStepMilliseconds" : [
+      42.35762500002238,
+      17.445458333213537,
+      23.5816250001335,
+      26.33791666653451,
+      31.55549999996765,
+      24.065500000006068,
+      26.39974999988226,
+      25.638916666821387,
+      30.739374999939173,
+      21.97758333340971,
+      18.488124999976208,
+      21.424249999881795,
+      20.55241666676011,
+      33.09612500015646,
+      23.802916666681995
+    ],
+    "elapsedMilliseconds" : 2970.0175416667207,
+    "encoderCallAttempted" : true,
+    "encoderCallCompleted" : true,
+    "encoderMilliseconds" : 676.8609999999171,
+    "imageSHA256" : "cd9fd60b087c08c0a7268d535fd992236914e668d6838d38ca3de5af634c878f",
+    "isComplete" : true,
+    "modelLoadMilliseconds" : 0.28429166650312254,
+    "modelLockSHA256" : "72eee716e21f5865899d434220392b40939d78362b27a264b676a270edc9011d",
+    "modelName" : "PP-FormulaNet_plus-L",
+    "modelRevision" : "a994339cda5fe6ba90170981219395dfb025332b",
+    "preprocessing" : {
+      "alphaComposite" : "white",
+      "borderMeanGray" : 254,
+      "cropRectangle" : [
+        50,
+        50,
+        204,
+        352
+      ],
+      "interpolation" : [
+        "CoreGraphics.medium",
+        "CoreGraphics.high"
+      ],
+      "inverted" : false,
+      "orientation" : 1,
+      "paddingLeftTop" : [
+        161,
+        0
+      ],
+      "preparedRGBSHA256" : "2f86db40d8541c907006c1e643dda1d1eb8956ce88dfe6f5364035c059a3e7aa",
+      "rawPixelPadding" : 0,
+      "resizeStage1" : [
+        768,
+        1325
+      ],
+      "resizeStage2" : [
+        445,
+        768
+      ],
+      "sourceHeight" : 452,
+      "sourceWidth" : 304,
+      "tensorStorageSHA256" : "9054e19e06bb5166a464d39c86b6bbc26b5d2c61a82ee20626a13db6bc3f0d4c",
+      "torchvisionPixelParityVerified" : false
+    },
+    "preprocessingMilliseconds" : 1903.446458333292,
+    "rawLaTeX" : "\\frac { 2 } { 3 }",
+    "rawTokenStrings" : [
+      "\\",
+      "frac",
+      "Ġ",
+      "{",
+      "Ġ",
+      "2",
+      "Ġ",
+      "}",
+      "Ġ",
+      "{",
+      "Ġ",
+      "3",
+      "Ġ",
+      "}",
+      "<\/s>"
+    ],
+    "rawUTF8Valid" : true,
+    "regionSelectionReasons" : [
+
+    ],
+    "requiresRegionSelection" : false,
+    "termination" : "end-token",
+    "tokenIDs" : [
+      82,
+      707,
+      243,
+      113,
+      243,
+      40,
+      243,
+      115,
+      243,
+      113,
+      243,
+      41,
+      243,
+      115,
+      2
+    ],
+    "unexpectedSpecialTokenIDs" : [
+
+    ],
+    "withinTimeBudget" : true
+  },
+  "formulaDrawing" : {
+    "background" : "opaque white RGBA(255,255,255,255)",
+    "colorSpace" : "sRGB",
+    "contextTransform" : [
+      1,
+      0,
+      0,
+      1,
+      0,
+      0
+    ],
+    "darkUserInterfaceStyle" : false,
+    "drawingBounds" : {
+      "height" : 89,
+      "origin" : "topLeft",
+      "unit" : "points",
+      "width" : 52,
+      "x" : 97,
+      "y" : 35
+    },
+    "elapsedMilliseconds" : 49.22170833333439,
+    "maximumPixelSide" : 2048,
+    "nativeAPI" : "PKDrawing.draw(in:frame:from:darkUserInterfaceStyle:)",
+    "nativeDrawingByteCount" : 1698,
+    "nativeDrawingSHA256" : "901d8ed47f814ecb96018e62fd2d298ee86657f24e8e8fadb57925a783831f4a",
+    "paddingPoints" : 12,
+    "pixelHeight" : 452,
+    "pixelWidth" : 304,
+    "pngByteCount" : 8945,
+    "pngSHA256" : "cd9fd60b087c08c0a7268d535fd992236914e668d6838d38ca3de5af634c878f",
+    "pointCount" : 27,
+    "renderBounds" : {
+      "height" : 113,
+      "origin" : "topLeft",
+      "unit" : "points",
+      "width" : 76,
+      "x" : 85,
+      "y" : 23
+    },
+    "requestedScale" : 4,
+    "rgbaBytesSHA256" : "6199b408a3ace313aec2255a0f394b233ed4ee4aec0cb35015414df9e5da4e65",
+    "sourceDrawingCanonicalByteCount" : 1190,
+    "sourceDrawingCanonicalSHA256" : "dd9b2b9e5e5e065cdfe2853095582cd205a76e09ccf10f32fbe4dc366763bad9",
+    "sourceDrawingEncoding" : "Foundation JSONEncoder sortedKeys; not a hash of original imported file bytes",
+    "strokeCount" : 3,
+    "strokeIDs" : [
+      "00000000-0000-4000-8000-000000000001",
+      "00000000-0000-4000-8000-000000000002",
+      "00000000-0000-4000-8000-000000000003"
+    ]
+  },
+  "imageByteCount" : 8945,
+  "languageHints" : [
+
+  ],
+  "lines" : [
+    {
+      "alternatives" : [
+
+      ],
+      "text" : "\\frac { 2 } { 3 }"
+    }
+  ],
+  "notes" : [
+    "This explicit image-formula backend proposes LaTeX; it does not recognize ordinary prose or establish mathematical correctness.",
+    "Review and correct the output against the original image before insertion or calculation. A normal end token is not an accuracy guarantee.",
+    "The model runs offline in this process with CPU-only Core ML. No model download, Python, external process, or network service is used.",
+    "Core Graphics resampling has been exercised on fixed native fixtures; pixel parity with torchvision and broad handwritten-formula coverage are not established.",
+    "Only upright EXIF orientation 1 images are currently supported; a non-upright image produces an explicit preparation error.",
+    "The deadline and cancellation are checked between synchronous Core ML predictions; an in-flight prediction cannot be forcibly interrupted.",
+    "The original pen samples were rasterized by PencilKit and proposed as LaTeX by the explicit Core ML formula backend. PKStrokeRecognizer was not called on this path. Review and correct the raw proposal before insertion or calculation."
+  ],
+  "recognitionLevel" : "formula",
+  "requiresCorrection" : true,
+  "source" : "coreml-formula-drawing",
+  "sourceDrawing" : {
+    "coordinateUnit" : "points",
+    "origin" : "topLeft",
+    "schemaVersion" : 1,
+    "strokes" : [
+      {
+        "createdAt" : 1001,
+        "id" : "00000000-0000-4000-8000-000000000001",
+        "points" : [
+          {
+            "time" : 0,
+            "x" : 110,
+            "y" : 43
+          },
+          {
+            "time" : 0.025,
+            "x" : 112,
+            "y" : 38
+          },
+          {
+            "time" : 0.05,
+            "x" : 116,
+            "y" : 36
+          },
+          {
+            "time" : 0.07500000000000001,
+            "x" : 120,
+            "y" : 36
+          },
+          {
+            "time" : 0.1,
+            "x" : 124,
+            "y" : 38
+          },
+          {
+            "time" : 0.125,
+            "x" : 126,
+            "y" : 41
+          },
+          {
+            "time" : 0.15000000000000002,
+            "x" : 126,
+            "y" : 45
+          },
+          {
+            "time" : 0.17500000000000002,
+            "x" : 124,
+            "y" : 49
+          },
+          {
+            "time" : 0.2,
+            "x" : 121,
+            "y" : 53
+          },
+          {
+            "time" : 0.225,
+            "x" : 116,
+            "y" : 58
+          },
+          {
+            "time" : 0.25,
+            "x" : 110,
+            "y" : 63
+          },
+          {
+            "time" : 0.275,
+            "x" : 127,
+            "y" : 63
+          }
+        ]
+      },
+      {
+        "createdAt" : 1002,
+        "id" : "00000000-0000-4000-8000-000000000002",
+        "points" : [
+          {
+            "time" : 0,
+            "x" : 98,
+            "y" : 80
+          },
+          {
+            "time" : 0.025,
+            "x" : 148,
+            "y" : 80
+          }
+        ]
+      },
+      {
+        "createdAt" : 1003,
+        "id" : "00000000-0000-4000-8000-000000000003",
+        "points" : [
+          {
+            "time" : 0,
+            "x" : 108,
+            "y" : 96
+          },
+          {
+            "time" : 0.025,
+            "x" : 114,
+            "y" : 94
+          },
+          {
+            "time" : 0.05,
+            "x" : 121,
+            "y" : 95
+          },
+          {
+            "time" : 0.07500000000000001,
+            "x" : 125,
+            "y" : 99
+          },
+          {
+            "time" : 0.1,
+            "x" : 125,
+            "y" : 103
+          },
+          {
+            "time" : 0.125,
+            "x" : 122,
+            "y" : 106
+          },
+          {
+            "time" : 0.15000000000000002,
+            "x" : 117,
+            "y" : 108
+          },
+          {
+            "time" : 0.17500000000000002,
+            "x" : 122,
+            "y" : 109
+          },
+          {
+            "time" : 0.2,
+            "x" : 126,
+            "y" : 112
+          },
+          {
+            "time" : 0.225,
+            "x" : 126,
+            "y" : 117
+          },
+          {
+            "time" : 0.25,
+            "x" : 122,
+            "y" : 121
+          },
+          {
+            "time" : 0.275,
+            "x" : 115,
+            "y" : 123
+          },
+          {
+            "time" : 0.30000000000000004,
+            "x" : 108,
+            "y" : 121
+          }
+        ]
+      }
+    ]
+  },
+  "text" : "\\frac { 2 } { 3 }"
+}

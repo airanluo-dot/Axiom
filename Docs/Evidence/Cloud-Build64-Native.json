@@ -1,0 +1,89 @@
+{
+  "head": "3e569da64e28916365fac703b844c4c2f2bc3aef",
+  "testedMerge": "790fca7740c26a916111827048d41b98ee658b31",
+  "sameTree": "cb3ad6f2f5f684e00c2f30398a22d9d5fadc1c4d",
+  "sourceFingerprint": "3c3be67526a7afe257021f790b0a1daadfc85eea998a93c502ce55f39af0476d",
+  "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52914142268",
+  "nativeJob": 163818420291,
+  "overall": "failure",
+  "nativeEnvironment": {
+    "system": "Darwin",
+    "machine": "arm64",
+    "platform": "macOS-27.0.1-arm64-arm-64bit-Mach-O",
+    "macos": "27.0.1",
+    "xcode": "Xcode 27.1\nBuild version 27A9275",
+    "sdk": "27.0",
+    "hw.model": "VirtualMac2,1",
+    "hw.memsize": "7516192768"
+  },
+  "nativeXCTestPassed": 1138,
+  "nativeSwiftTestingPassed": 124,
+  "verifiedNamedCases": [
+    "nativeHandwrittenFractionRetainsRealStrokeEvidenceThroughExplicitCorrection()",
+    "nativeFormulaDrawingUsesArchivedStrokesAndKeepsRawModelEvidence()",
+    "nativeHandwritingRasterizationRetainsSourceCoordinateOrientation()",
+    "nativeGraphAnalysisIntentReadsAnActualAxiomDocument()"
+  ],
+  "executableSuitesPassed": 40,
+  "relocation": "passed",
+  "distinctImages": 6,
+  "distinctDrawings": 1,
+  "formulaChecksPassed": {
+    "recognitionChecks": 12,
+    "mathematicalChecks": 20,
+    "incompleteChecks": 2,
+    "drawingRecognitionChecks": 2,
+    "drawingMathematicalChecks": 4,
+    "sharedStrokeRecognitionChecks": 2,
+    "sharedStrokeMathematicalChecks": 4,
+    "sharedStrokeCorrectionChecks": 2
+  },
+  "handwritingDiagnostic": "processes-completed",
+  "handwritingFailures": [],
+  "pencilKitWholeText": [
+    false,
+    false
+  ],
+  "candidates": [
+    {
+      "protocol": "CLI",
+      "candidateSource": "coreml-formula-drawing",
+      "recognizedExpression": "\\frac { 2 } { 3 }",
+      "simulatedUserEdit": "\\frac { 2 } { 4 }"
+    },
+    {
+      "protocol": "MCP",
+      "candidateSource": "coreml-formula-drawing",
+      "recognizedExpression": "\\frac { 2 } { 3 }",
+      "simulatedUserEdit": "\\frac { 2 } { 4 }"
+    }
+  ],
+  "isolatedRaster": {
+    "path": "/Users/runner/work/Axiom/Axiom/artifacts/formula-recognition/handwriting-raster-isolated.png",
+    "bytes": 8945,
+    "sha256": "cd9fd60b087c08c0a7268d535fd992236914e668d6838d38ca3de5af634c878f",
+    "copiedUnchanged": true
+  },
+  "crashCollector": "no-matching-report-available",
+  "uiStatus": "failed",
+  "uiIssues": [
+    "Actual XCUITest execution failed",
+    "No UI test receipt; an empty/aborted test run is not a pass",
+    "No UI-saved document; helpers were not allowed to create one"
+  ],
+  "uiFailures": [
+    {
+      "failureText": "failed: caught error: \"Error Domain=NSCocoaErrorDomain Code=513 \"You don’t have permission to save the file “UIResults.json” in the folder “native-student-ui”.\" UserInfo={NSFilePath=/Users/runner/work/Axiom/Axiom/artifacts/native-student-ui/UIResults.json, NSURL=file:///Users/runner/work/Axiom/Axiom/artifacts/native-student-ui/UIResults.json, NSUnderlyingError=0x7bef448bd0 {Error Domain=NSPOSIXErrorDomain Code=1 \"Operation not permitted\"}}\"",
+      "targetName": "AxiomStudentUITests",
+      "testIdentifier": 1,
+      "testIdentifierString": "StudentWorkflowUITests/testTypedCurvesIntersectionsSaveAndReopen()",
+      "testIdentifierURL": "test://com.apple.xcode/Axiom/AxiomStudentUITests/StudentWorkflowUITests/testTypedCurvesIntersectionsSaveAndReopen",
+      "testName": "testTypedCurvesIntersectionsSaveAndReopen()"
+    }
+  ],
+  "physicalAcceptance": "pending",
+  "artifact": "https://github.com/airanluo-dot/Axiom/actions/runs/52914142268/artifacts/18309873941",
+  "archive": "Docs/Evidence/Cloud-Build64-Native.zip",
+  "digest": "sha256:4581d17105c483dc48198efd52186ce897b28a9f557845898eb6ebd89d39ede9",
+  "fullXCResults": "https://github.com/airanluo-dot/Axiom/actions/runs/52914142268/artifacts/18311086503"
+}

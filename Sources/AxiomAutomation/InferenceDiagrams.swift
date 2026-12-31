@@ -130,7 +130,11 @@ public enum InferenceDiagrams {
         let tails = try boundaries.map { side, threshold in
             try tailRegion(side: side, threshold: threshold, distribution: distribution, density: density, minimum: minimum, maximum: maximum)
         }
-        let recomputed = min(1, tails.reduce(0) { $0 + $1.probability })
+        let recomputed = try Statistics.pValue(test.statistic, distribution: distribution, alternative: test.alternative)
+        if test.alternative == .twoSided && tails.contains(where: { !$0.probability.isNormal }) &&
+            tails.reduce(0, { $0 + $1.probability }) != recomputed {
+            warnings.append("Individual tails round at the binary64 underflow boundary. The two-sided probability was calculated before rounding each tail.")
+        }
         guard consistent(test.pValue, recomputed) else {
             throw AutomationError.invalidArgument("The supplied test p-value does not match the requested null distribution, degrees of freedom and alternative.")
         }
@@ -283,7 +287,7 @@ public enum InferenceDiagrams {
         let probability: Double, visible: Double, clipped: Double
         let points: [InferenceDensityPoint]
         if side == .left {
-            probability = try distribution.cdf(threshold)
+            probability = try Statistics.pValue(threshold, distribution: distribution, alternative: .less)
             let end = min(threshold, maximum)
             visible = end > minimum ? try distribution.probability(from: minimum, through: end) : 0
             let leftOutside = try distribution.cdf(min(threshold, minimum))
@@ -291,7 +295,7 @@ public enum InferenceDiagrams {
             clipped = min(probability, leftOutside + rightOutside)
             points = density.filter { $0.x <= threshold }
         } else {
-            probability = try distribution.survival(threshold)
+            probability = try Statistics.pValue(threshold, distribution: distribution, alternative: .greater)
             let start = max(threshold, minimum)
             visible = start < maximum ? try distribution.probability(from: start, through: maximum) : 0
             let rightOutside = try distribution.survival(max(threshold, maximum))

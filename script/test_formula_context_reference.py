@@ -187,7 +187,8 @@ def document_for(case, functions):
 
 
 class ProtocolRunner:
-    def __init__(self, binary, protocol, version):
+    def __init__(self, binary, protocol, version, *, root=None):
+        self.root = root
         self.binary, self.protocol, self.version = binary, protocol, version
         self.transcripts = []
 
@@ -206,6 +207,8 @@ class ProtocolRunner:
                           'params': {'name': value['operation'], 'arguments': value['arguments']}}
                          for key, value in requests.items()]
             command = [str(self.binary/'axiom-mcp')]
+        if self.root is not None:
+            command[1:1] = ['--root', str(self.root)]
         process = subprocess.run(command, cwd=ROOT, input=''.join(json.dumps(message)+'\n' for message in messages),
                                  text=True, capture_output=True, timeout=120)
         self.transcripts.append({'requests': messages, 'exitCode': process.returncode,

@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "sourceCommit": "1d0745ae81c70933db1561661dfa92bdc8ed5745",
+  "sourceFingerprint": "9fd44a8aa7817d43f5826e749b760906cfeb98e23df8dd398f22439124452971",
+  "build": 58,
+  "scope": "Focused recognition workflow attempt 1 only. The separate full native job and any later focused attempts are outside this snapshot.",
+  "status": "cancelled-before-runner-acquisition",
+  "observedAtUTC": "2026-12-31 04:23:58 UTC",
+  "workflow": {
+    "id": 52898681552,
+    "html_url": "https://github.com/airanluo-dot/Axiom/actions/runs/52898681552",
+    "head_sha": "1d0745ae81c70933db1561661dfa92bdc8ed5745",
+    "run_attempt": 1,
+    "status": "completed",
+    "conclusion": "failure",
+    "created_at": "2026-12-31T04:06:04Z",
+    "updated_at": "2026-12-31T04:21:06Z"
+  },
+  "job": {
+    "id": 163767874515,
+    "name": "native-recognition",
+    "status": "completed",
+    "conclusion": "cancelled",
+    "run_id": 52898681552,
+    "logs_url": null,
+    "steps": null
+  },
+  "reportedErrors": [
+    "Internal server error. Correlation ID: 65919ccb-e659-4594-99d6-4a253a9c8180",
+    "The job was not acquired by Runner of type hosted even after multiple attempts"
+  ],
+  "reportedCause": "GitHub reported that no hosted runner acquired this job. No native build, host identity, rasterization or recognition test executed. The underlying GitHub platform cause is not identified.",
+  "nativeTestResult": null,
+  "nativeArtifact": null,
+  "evidence": {
+    "path": "Docs/Evidence/Build58-FocusedQueue-Evidence.zip",
+    "bytes": 2635,
+    "sha256": "e6102f78c8aca9eddf261e79d4686e3daaa589f130c99269a727cc18df1b03bd",
+    "members": [
+      {
+        "path": "Build58-Focused-Attempt1-Run.json",
+        "bytes": 12303,
+        "sha256": "e204aa10e000f11a97c150d1b75967c7e9a2464b37787c4c8ce9a9af0e157872"
+      },
+      {
+        "path": "Build58-Focused-Attempt1-Jobs.json",
+        "bytes": 229,
+        "sha256": "e98b584ae140e1e2e76e30e61127dcc5ed0c410e52cf2997e01a4a04c04d6175"
+      },
+      {
+        "path": "Build58-Focused-Attempt1-BrowserAnnotations.json",
+        "bytes": 692,
+        "sha256": "0fb5e9d8645ed01e6154b652760d5e409cc83bc30dac0ddce9a58e91cb539c1f"
+      }
+    ]
+  },
+  "releaseStatus": "Not released; this queue cancellation provides no native acceptance evidence."
+}

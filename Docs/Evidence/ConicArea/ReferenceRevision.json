@@ -1,0 +1,137 @@
+{
+  "schemaVersion": 1,
+  "reason": "Correct only the independently verified declared conic coefficient boundary and numeric-scalar MCP fixture declaration after preserving the failed 728f8123 run.",
+  "originalFailedCommit": "728f81232f3ed701f654b72ec32451e9ea73b8c5",
+  "originalFailedRunID": 52989990410,
+  "productSourcesUnchanged": true,
+  "productSourcesTree": "f8e2050429f8ecdd5a8f79397fa9a85d408cdca0",
+  "originalRequestCount": 35,
+  "revisedRequestCount": 36,
+  "originalRequestsUnchanged": true,
+  "originalIDsUnchanged": true,
+  "fixtureEdits": [
+    {
+      "id": "negative-dilation",
+      "requestUnchanged": true,
+      "oldExpected": {
+        "kind": "ellipse-area",
+        "coefficients": [
+          "1/36",
+          "0",
+          "1/9",
+          "0",
+          "0",
+          "-1"
+        ],
+        "coverageIDs": [
+          "GEO-006",
+          "GEO-020",
+          "GEO-033"
+        ]
+      },
+      "newExpected": {
+        "kind": "ellipse-area",
+        "coefficients": [
+          "1/36",
+          "0",
+          "1/9",
+          "0",
+          "0",
+          "-1"
+        ],
+        "coverageIDs": [
+          "GEO-006",
+          "GEO-020",
+          "GEO-033"
+        ],
+        "coefficientProjection": "stored-binary64",
+        "basis": "The numerical conic transform explicitly returns binary64 coefficients. Independently round the ideal rational coefficients once, then evaluate the area of that stored polynomial with Fraction and Machin/Decimal; do not use the product area as a reference."
+      },
+      "idealCoefficient": "18",
+      "storedCoefficient": "36028797018963968/2001599834386887",
+      "maximumULPs": 0
+    },
+    {
+      "id": "stored-document-measure",
+      "requestUnchanged": true,
+      "oldNumericScalar": false,
+      "newNumericScalar": true,
+      "expectedUnchanged": true
+    }
+  ],
+  "additionalRequest": {
+    "id": "negative-dilation-returned-coefficients",
+    "request": {
+      "operation": "evaluate",
+      "arguments": {
+        "expression": "dilate(ellipse((0,0),2,1),(0,0),-3)",
+        "angleMode": "radians"
+      }
+    },
+    "expected": {
+      "kind": "projected-conic",
+      "coefficients": [
+        "1/36",
+        "0",
+        "1/9",
+        "0",
+        "0",
+        "-1"
+      ],
+      "coefficientProjection": "stored-binary64",
+      "coverageIDs": [
+        "GEO-006",
+        "GEO-020",
+        "GEO-033"
+      ],
+      "basis": "Read the actual transformed coefficients and approximate types. Each coefficient must equal the independent nearest-even binary64 projection of its exact rational source."
+    }
+  },
+  "unchangedOtherExpectedIDs": [
+    "direct-ellipse-control",
+    "original-zero-rotation",
+    "quarter-turn-rotation",
+    "translated-ellipse",
+    "reflected-ellipse",
+    "member-area-after-rotation",
+    "general-axis-aligned",
+    "translated-cross-term",
+    "irrational-determinant",
+    "negative-equation-scale",
+    "signedarea-elliptic-locus",
+    "large-common-scale",
+    "tiny-common-scale",
+    "anisotropic-unprojectable-axes",
+    "near-rank-one-exact-determinant",
+    "translated-large-cancellation",
+    "stored-double-coefficients",
+    "stored-double-anisotropy",
+    "subnormal-area",
+    "rescued-final-subnormal-area",
+    "finite-large-area",
+    "nonzero-area-underflow",
+    "final-area-overflow",
+    "empty-real-locus",
+    "point-degeneracy",
+    "hyperbola-is-unbounded",
+    "parabola-is-unbounded",
+    "parallel-lines",
+    "double-line",
+    "direct-circle-control",
+    "zero-radius-circle-control",
+    "exact-polygon-control",
+    "stored-document-property",
+    "stored-document-measure"
+  ],
+  "sourceContractFiles": [
+    "Sources/AxiomMath/GeometryValues.swift",
+    "Sources/AxiomMath/GeometryTransforms.swift",
+    "Sources/AxiomAutomation/GeometryFunctionBridge.swift",
+    "Sources/AxiomGeometry/GeometryDocument.swift",
+    "Docs/ConicTransformRange.md",
+    "Sources/AxiomAutomation/MCPConnection.swift",
+    "script/test_exact_geometry_reference.py"
+  ],
+  "preservedLimitation": "General conic numerical transforms expose approximate coefficients and do not retain a conicSource. The overbroad exact-similarity sentence in GeometryBindings is corrected; this limitation is not marked complete.",
+  "validation": "The existing 27 independent controls remain. Added exact IEEE ratio/area-identity and actual-returned-coefficient checks, strict scalar-wrapper positive and negative controls. Actual revised execution is still pending at this commit."
+}

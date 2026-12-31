@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "recordType": "completed-native-job-log-readback",
+  "run": 52904469752,
+  "job": 163786840035,
+  "runURL": "https://github.com/airanluo-dot/Axiom/actions/runs/52904469752",
+  "jobURL": "https://github.com/airanluo-dot/Axiom/actions/runs/52904469752/job/163786840035",
+  "conclusion": "failure",
+  "checkoutSHA": "010c6f1d5848c77eeee94d31a0dfeedf2f149509",
+  "pullRequestHead": "e2b3112fe6181ff2296c256c200a914ddcd1ee17",
+  "environment": {
+    "architecture": "arm64",
+    "macOS": "27.0.1",
+    "xcode": "27.1",
+    "xcodeBuild": "27A9275",
+    "sdk": "27.0",
+    "swift": "6.4"
+  },
+  "log": {
+    "path": "Docs/Evidence/CloudPR52904469752-NativeJob.log",
+    "format": "UTF-8 re-encoding of connector-decoded job log",
+    "characters": 1014714,
+    "encodedBytes": 1016810,
+    "gitBlobSHA": "52fa510d28d15666909e4fec741ed09d5c3bb94a",
+    "originalDownloadSHA256": null
+  },
+  "observations": [
+    {
+      "stage": "native dependencies",
+      "result": "cache restored; build_native_math.py --check reported already built and verified"
+    },
+    {
+      "stage": "new upstream FLINT functions",
+      "result": "failed before make check",
+      "firstError": "ValueError: The upstream test build and installed FLINT library differ",
+      "upstreamFunctionsExecuted": 0
+    },
+    {
+      "stage": "independent native real-root ABI",
+      "result": "28/28 passed"
+    },
+    {
+      "stage": "independent normal ABI",
+      "probabilities": 37,
+      "quantiles": 23,
+      "boundaryEnvironment": 25,
+      "concurrentCalls": 60,
+      "result": "passed"
+    },
+    {
+      "stage": "independent installed factor ABI",
+      "factors": 18,
+      "boundaries": 12,
+      "concurrentCalls": 54,
+      "result": "passed"
+    },
+    {
+      "stage": "formula cache/preparation",
+      "result": "steps skipped after prior failure"
+    },
+    {
+      "stage": "recognition Swift Testing host",
+      "tests": 46,
+      "issues": 7,
+      "result": "failed; six missing-file/model issues and original fraction-candidate assertion"
+    },
+    {
+      "stage": "app Swift Testing host",
+      "tests": 66,
+      "result": "passed"
+    },
+    {
+      "stage": "isolated raster test",
+      "tests": 1,
+      "result": "failed; missing fixture file"
+    },
+    {
+      "stage": "executable reference scripts",
+      "scripts": 24,
+      "result": "all exit 0"
+    },
+    {
+      "stage": "relocated helper bundle",
+      "result": "passed"
+    },
+    {
+      "stage": "packaged formula recognition",
+      "result": "script printed passed; this readback did not extract per-case receipts"
+    },
+    {
+      "stage": "packaged handwriting diagnostics",
+      "failedCommands": 9,
+      "result": "isolated native raster PNG unavailable"
+    },
+    {
+      "stage": "app process launch",
+      "result": "PID 32503 observed; not UI acceptance"
+    },
+    {
+      "stage": "crash collection",
+      "collections": 2,
+      "reportsEach": 0,
+      "errorsEach": 0
+    }
+  ],
+  "publishedArtifacts": [
+    {
+      "id": 18305823344,
+      "name": "native evidence",
+      "sizeInBytes": 2149639,
+      "digest": "sha256:f528e542d07c29052a152a68f2331ee22553db3fae7df4803e8f96697166159e",
+      "createdAt": "2026-12-31T05:23:59Z",
+      "expiresAt": "2027-01-14T05:23:56Z"
+    },
+    {
+      "id": 18305980337,
+      "name": "portable evidence",
+      "sizeInBytes": 766773,
+      "digest": "sha256:8a9059be0d786168328dd03865c8fe826998a0e3dd6ea4be880c4de7f1e8d9cd"
+    }
+  ],
+  "limitations": [
+    "Artifact digests and sizes are GitHub metadata; this root log-readback did not independently download, hash or extract the archive.",
+    "Parallel source-specific archive readback is separately recorded in Cloud-PR1-010c6f1.json.",
+    "No claim that all original Build 55 failure sites share a cause.",
+    "No result applies to the current Build 63 candidate without a new actual run.",
+    "No full native UI, physical or final feature acceptance."
+  ]
+}

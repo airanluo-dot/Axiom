@@ -1,0 +1,203 @@
+{
+  "schemaVersion": 1,
+  "recordedUTC": "2026-12-31T14:17:10.240902+00:00",
+  "version": {
+    "major": 0,
+    "minor": 1,
+    "patch": 0,
+    "prerelease": [
+      "beta",
+      "1"
+    ],
+    "build": 69,
+    "product": "Axiom",
+    "marketing": "0.1.0",
+    "semver": "0.1.0-beta.1",
+    "tag": "v0.1.0-beta.1",
+    "title": "Axiom 0.1.0 Beta 1",
+    "channel": "beta"
+  },
+  "branch": "codex/cloud-computation-20261231",
+  "parentCommit": "7b954eb5bd23566e0e222d838238f29d1815e595",
+  "sourceFingerprint": "da9fcee2309b726283864372836c470e08a2c425bd2d1f03db2dfac33bd563bd",
+  "platform": "Linux x86_64",
+  "swift": "Swift version 6.2 (swift-6.2-RELEASE)\nTarget: x86_64-unknown-linux-gnu",
+  "commands": [
+    "swift test --parallel --filter 'CenteredDilationRangeTests|CenteredDilationDocumentRangeTests|ConicTransformRangeTests|GeometryTests|ArcGeometryOperationTests|AffineFinalProjectionTests' --xunit-output artifacts/affine69.xml",
+    "swift build --product axiom",
+    "swift build --product axiom-mcp",
+    "python3 script/test_centered_affine_reference.py --self-test",
+    "python3 script/test_centered_affine_reference.py",
+    "python3 script/test_conic_transform_reference.py",
+    "python3 script/test_planar_geometry_reference.py",
+    "python3 script/test_arc_intersections_reference.py",
+    "python3 script/test_conic_precision_reference.py",
+    "python3 script/test_exact_geometry_reference.py",
+    "python3 script/test_geometry_measurement_reference.py",
+    "python3 script/test_geometry_constraint_residual_reference.py",
+    "python3 script/test_geometry_linear_projection_reference.py"
+  ],
+  "summary": "A centered similarity can have an unrepresentable translation and still yield finite coordinates. Stored documents and shared construction operations now preserve the offset until the final projection. Circle radii use one projection of the complete scaled length. The 12 fixed CLI and MCP cases improved from 7/12 to 12/12 per helper. Nine failures in 156 selected methods were reproduced before the change. All original methods and four additional endpoint, rotation, norm and true-underflow checks now pass.",
+  "details": {
+    "beforeFailureCount": 9,
+    "beforeFailedCases": [
+      "original-large-centered-circle",
+      "original-subnormal-centered-circle",
+      "negative-centered-scale",
+      "stored-large-circle",
+      "stored-subnormal-circle"
+    ],
+    "unchangedFixtureSHA256": "cc7bc1fe4b5689f149eaa9ff638b3d5293c2e3fb152825ff25925bd09b4486eb",
+    "initialRegressionRun": "https://github.com/airanluo-dot/Axiom/actions/runs/52978813563",
+    "afterMethods": 160
+  },
+  "nativeUIExecuted": false,
+  "releaseAcceptance": "pending",
+  "requirements": {
+    "GEO-005": "Circle centers, scaled radii and exact provenance, including finite output after an overflowing translation or norm.",
+    "GEO-032": "Positive, negative and zero dilation, large and subnormal center, stored document encoding and genuine final range errors.",
+    "GEO-013": "24 arc cases and 14 returned document checks retained with exact image translation and approximate provenance."
+  },
+  "files": [
+    {
+      "path": "logs/before.xml.orig",
+      "bytes": 25964,
+      "sha256": "7d7f8c1bdfd26700f2b9d2d442e9248082dc43b099abf51440300849c1ffd9fe"
+    },
+    {
+      "path": "logs/before.json",
+      "bytes": 57676,
+      "sha256": "7f99c340f67c126e6bdf7c7229f244005038148131905127b0774f3f4970b9cb"
+    },
+    {
+      "path": "logs/first.xml",
+      "bytes": 25635,
+      "sha256": "88e05d93b63613235effb50f7f7ef1e4c0606927eca410d274d82a8a0d0e0e79"
+    },
+    {
+      "path": "logs/after-swift.log",
+      "bytes": 21093,
+      "sha256": "56ee5bf9171012710bd7441c081dd140bcd72cd1df20d7ccd1d36f3254641788"
+    },
+    {
+      "path": "logs/arc_intersections.log",
+      "bytes": 164,
+      "sha256": "10ea9cd2f2c2a7a48331634b00ca3e5289ed0ab18701bec68868ab973c5f9eed"
+    },
+    {
+      "path": "logs/before-cli.log",
+      "bytes": 93,
+      "sha256": "5e0e5c7d58549b820886aae37e75627c48a105846bd5e212e8267652456c52a4"
+    },
+    {
+      "path": "logs/before-swift.log",
+      "bytes": 28861,
+      "sha256": "0a2b93095a855e330c6c934028898318a1e2860a216caae44e8d09618dbb2e46"
+    },
+    {
+      "path": "logs/centered_affine.log",
+      "bytes": 94,
+      "sha256": "f897f2f775ac1141dd36d23c01abc8f63bf31ac797bb307377a48b58fa978f31"
+    },
+    {
+      "path": "logs/conic_precision.log",
+      "bytes": 105,
+      "sha256": "98669abd91521b1af6b34f8b8eb9b26e20e7a0548a579424af259004155b0d0d"
+    },
+    {
+      "path": "logs/conic_transform.log",
+      "bytes": 94,
+      "sha256": "5c5453e50991c9c0dca32fdb8a7af0f34b38e7f58a4be2475b131a7ca60dfac6"
+    },
+    {
+      "path": "logs/exact_geometry.log",
+      "bytes": 153,
+      "sha256": "b2ba0878c767bab3934634c63a353d8806c885ca305258ae31eaafba81b86df5"
+    },
+    {
+      "path": "logs/first.log",
+      "bytes": 20545,
+      "sha256": "3232c68ea18c88e14a00752065ea72493c486f0a68fc4449c1f5f13e7ae37e5e"
+    },
+    {
+      "path": "logs/geometry_constraint_residual.log",
+      "bytes": 151,
+      "sha256": "3ef0e5ba91a66ba95b24c53bdec75f1fe863846a9e2c973ad66f29f1dbbe5b23"
+    },
+    {
+      "path": "logs/geometry_linear_projection.log",
+      "bytes": 94,
+      "sha256": "ffd57783ee673e5b1c3f5cf8f7e29530175ae271fcfc0f56923d9df7f611f280"
+    },
+    {
+      "path": "logs/geometry_measurement.log",
+      "bytes": 94,
+      "sha256": "56ca42b8d4c8b4d7f038062a3b065b2fcbe8a08e0d7f4e87a2fa8c300d3f5823"
+    },
+    {
+      "path": "logs/planar_geometry.log",
+      "bytes": 97,
+      "sha256": "0878e098fc538bc5304a79e56d1a5478419fa1bfb5f76006b7ca379ff3ca20a9"
+    },
+    {
+      "path": "artifacts/affine69.xml",
+      "bytes": 26276,
+      "sha256": "bf6aea28ebebc5e4feb60fb01e2e324367241a14453e0daa17e347f230357927"
+    },
+    {
+      "path": "artifacts/centered-affine/ReferenceControls.json",
+      "bytes": 204,
+      "sha256": "cd0b7ac1e7326f4dcadbec7dd6387efa5dcd0aba1c67e972c7938b0c807580cd"
+    },
+    {
+      "path": "artifacts/centered-affine/ReferenceResults.json",
+      "bytes": 65944,
+      "sha256": "a894cba55feba3a2d47d5ac396d57a9eb55a9f71444aec59573fb3fc60b5f2c7"
+    },
+    {
+      "path": "artifacts/conic-transform/ReferenceResults.json",
+      "bytes": 85810,
+      "sha256": "7a7720e2f6cf332bf983173ffc96e1170fe7236e2e49a0dd373701124fc56983"
+    },
+    {
+      "path": "artifacts/planar-geometry/ReferenceResults.json",
+      "bytes": 623510,
+      "sha256": "f54dff91edaf3b82bfab4f28aefd5477a0b0f2f10e3e701593fb0c859e5e4623"
+    },
+    {
+      "path": "artifacts/arc-intersections/ReferenceResults.json",
+      "bytes": 308998,
+      "sha256": "2685b1c00ff151af4f17625772cb352488af37df4b4eb24763fa18956f0a366d"
+    },
+    {
+      "path": "artifacts/conic-precision/ReferenceResults.json",
+      "bytes": 153960,
+      "sha256": "089152db7de6c1dc6da4776e74a0d1331b8b4b7175b9724ed4e929da451599fe"
+    },
+    {
+      "path": "artifacts/exact-geometry/ReferenceResults.json",
+      "bytes": 119148,
+      "sha256": "a727378d7b42742b132cf51d2ad742ae7516b6338e286cfd528fd5417aac87ac"
+    },
+    {
+      "path": "artifacts/geometry-measurement/ReferenceResults.json",
+      "bytes": 74588,
+      "sha256": "f1cbe5c697decdfb37185c63ba80961baa0ab1a252a9005f4e0171c03e77c40d"
+    },
+    {
+      "path": "artifacts/geometry-measurement/ResidualReferenceResults.json",
+      "bytes": 160619,
+      "sha256": "478c7bcd0d3a3686d8486636d064257cf8a48406bdfc155b7c17789b76f018a8"
+    },
+    {
+      "path": "artifacts/geometry-measurement/LinearReferenceResults.json",
+      "bytes": 149926,
+      "sha256": "9d42e9bf9e722c22ff899b4ffe24254cf12249a17819240878b8b70aaf02f8f8"
+    }
+  ],
+  "archive": {
+    "path": "Docs/Evidence/Cloud-AffineFinal69.zip",
+    "sha256": "234bdbde3a2adac288aa91bdd442f5cc5904fca1c081550bb2b468774ef48207",
+    "bytes": 144268
+  }
+}

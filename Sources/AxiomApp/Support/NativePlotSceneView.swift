@@ -180,6 +180,15 @@ struct NativeSpaceCurveSource {
         eventMonitor = nil
     }
 
+    /// Stop coasting when the system preference changes. Do not finish an
+    /// in-progress pointer gesture or discard its pending undo transaction.
+    func applyReduceMotion(_ enabled: Bool) {
+        let controller = defaultCameraController
+        if enabled && controller.isInertiaRunning { controller.stopInertia() }
+        let allowInertia = !enabled
+        if controller.inertiaEnabled != allowInertia { controller.inertiaEnabled = allowInertia }
+    }
+
     func cancelCameraMotion() {
         defaultCameraController.stopInertia()
         pointerActive = false; gestureActive = false; pointerOrigin = nil

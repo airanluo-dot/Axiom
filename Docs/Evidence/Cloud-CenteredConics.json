@@ -1,0 +1,111 @@
+{
+  "schemaVersion": 1,
+  "recordedUTC": "2026-12-31T05:38:46.678299+00:00",
+  "version": {
+    "major": 0,
+    "minor": 1,
+    "patch": 0,
+    "prerelease": [
+      "beta",
+      "1"
+    ],
+    "build": 62,
+    "product": "Axiom",
+    "marketing": "0.1.0",
+    "semver": "0.1.0-beta.1",
+    "tag": "v0.1.0-beta.1",
+    "title": "Axiom 0.1.0 Beta 1",
+    "channel": "beta"
+  },
+  "branch": "codex/cloud-computation-20261231",
+  "parentCommit": "a6eed3b0f3b213d7a24287922f6ca9f2cc2ca578",
+  "sourceFingerprint": "3e09c2d85e69d4a36fc15ea0ebc4d5c8f278d3c78b1197a380520e2bdabf3e24",
+  "platform": "Linux x86_64",
+  "swift": "Swift version 6.2 (swift-6.2-RELEASE)\nTarget: x86_64-unknown-linux-gnu",
+  "commands": [
+    "swift test --parallel --filter 'CenteredRankOne|Conic|ArcIntersection|ElementaryIntersection|GeometryProjection|GeometryBinding|GeometryValue' --xunit-output artifacts/centered-rank-tests.xml",
+    "swift build --product axiom",
+    "swift build --product axiom-mcp",
+    "python3 script/test_centered_rank_one_reference.py",
+    "python3 script/test_factored_conic_reference.py",
+    "python3 script/test_conic_precision_reference.py",
+    "python3 script/test_arc_intersections_reference.py",
+    "python3 script/test_exact_geometry_reference.py",
+    "PYTHONPATH=script python3 /workspace/scratch/logs/centered-grid.py /workspace/scratch/centered-bin"
+  ],
+  "summary": "A centered rank-one conic intersecting a circle or arc retains both independent radicals until ordering and arc membership are known. Both real helpers passed 45/45 fixed cases, up from 15/45. Both passed a separate 600-request grid including 53 required collision diagnostics. All 76 targeted XCTest methods, 25 factored and 29 earlier conic references, 24 arc cases, 14 document checks and 21 exact-geometry checks passed.",
+  "details": {
+    "negativeBaseline": "Docs/Evidence/CenteredRankOne-Build62-Before.zip",
+    "independentGrid": {
+      "cases": 600,
+      "cliPassed": 600,
+      "mcpPassed": 600,
+      "issues": []
+    }
+  },
+  "nativeUIExecuted": false,
+  "releaseAcceptance": "pending",
+  "requirements": [
+    "GEO-005",
+    "GEO-006",
+    "GEO-009",
+    "GEO-013"
+  ],
+  "files": [
+    {
+      "path": "artifacts/centered-rank-tests.xml",
+      "bytes": 12503,
+      "sha256": "fd7610a86e8e30d7ea46bc9df5083ae6f482b2ef5f3d007431b30e3368549f0c"
+    },
+    {
+      "path": "logs/centered-first.log",
+      "bytes": 11310,
+      "sha256": "b19b0a3079f6eb6cb378a8e2b4f6f69217726c3bb3d1e047ddaf9b57573fb5b1"
+    },
+    {
+      "path": "logs/Grid.json",
+      "bytes": 4819281,
+      "sha256": "d54f897863d8d4985428cf5020b347aa3999e87b2b046a56bc06bb8b606bd578"
+    },
+    {
+      "path": "logs/centered-grid.log",
+      "bytes": 60,
+      "sha256": "d96a797cd725382151c7ea7dc583b46c1c416a620c1dffe264486f5b00df9c05"
+    },
+    {
+      "path": "logs/centered-grid.py",
+      "bytes": 4921,
+      "sha256": "668a574361b5e892b1852e1100e7a87eeda65a1940ab36c5bb69496f411bd8ee"
+    },
+    {
+      "path": "artifacts/centered-rank-one/ReferenceResults.json",
+      "bytes": 412593,
+      "sha256": "6199ca927fdbb8f9ac039693322f5919e5a065d6dc9559182cf1c418720412de"
+    },
+    {
+      "path": "artifacts/factored-conic-intersections/ReferenceResults.json",
+      "bytes": 206656,
+      "sha256": "6370f40425584727a1a565f91f6394f116cccd8f6dabac891cdc8277bdefa930"
+    },
+    {
+      "path": "artifacts/conic-precision/ReferenceResults.json",
+      "bytes": 153841,
+      "sha256": "5076f6294a963b1204922055af407814466f497ebe6f51d71611006496e89299"
+    },
+    {
+      "path": "artifacts/arc-intersections/ReferenceResults.json",
+      "bytes": 308875,
+      "sha256": "b224b2f8bac8a5c4e65224a8bc22bf4fadfe29f721b08ab6fb0bedf9a88b69fb"
+    },
+    {
+      "path": "artifacts/exact-geometry/ReferenceResults.json",
+      "bytes": 119026,
+      "sha256": "5c713a62cd191f6345e910ac0e578979bf17b1f1d1fd65e39a0149627b514989"
+    }
+  ],
+  "archive": {
+    "path": "Docs/Evidence/Cloud-CenteredConics.zip",
+    "sha256": "ffc811ec3931808c9a90b69dedb5ffb60f339153eddfe6004eccf514a9d74121",
+    "bytes": 280619
+  }
+}

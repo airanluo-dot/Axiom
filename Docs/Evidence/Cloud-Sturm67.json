@@ -1,0 +1,131 @@
+{
+  "schemaVersion": 1,
+  "recordedUTC": "2026-12-31T12:22:52.614049+00:00",
+  "version": {
+    "major": 0,
+    "minor": 1,
+    "patch": 0,
+    "prerelease": [
+      "beta",
+      "1"
+    ],
+    "build": 67,
+    "product": "Axiom",
+    "marketing": "0.1.0",
+    "semver": "0.1.0-beta.1",
+    "tag": "v0.1.0-beta.1",
+    "title": "Axiom 0.1.0 Beta 1",
+    "channel": "beta"
+  },
+  "branch": "codex/cloud-computation-20261231",
+  "parentCommit": "df9475f478869c481cb89f1c9eb2ca742095c975",
+  "sourceFingerprint": "0f28ed53659574ad217bb282dcc8ac60f1dbc78f62aec5e59eff405b38467504",
+  "platform": "Linux x86_64",
+  "swift": "Swift version 6.2 (swift-6.2-RELEASE)\nTarget: x86_64-unknown-linux-gnu",
+  "commands": [
+    "swift test --parallel --filter 'SturmZeroRootSolveTests|NativePolynomialSolveTests|LearningPolynomialSolveTests|RationalFactorSolverTests|SolverDomainPrecisionTests|SquareFreeSolverTests|PolynomialExclusionTests|RationalGraphFeature|LearningReferenceTests|GraphAnalysis|EquationDerivation|AlgebraicDomain' --xunit-output artifacts/sturm67.xml",
+    "swift build --product axiom",
+    "swift build --product axiom-mcp",
+    "python3 script/test_sturm_zero_root_solve_reference.py",
+    "python3 script/test_native_polynomial_solve_reference.py",
+    "python3 script/test_polynomial_exclusions_reference.py",
+    "python3 script/test_polynomial_real_root_count.py",
+    "python3 script/test_polynomial_factor_candidate.py --installed",
+    "python3 script/test_interfaces.py",
+    "python3 script/test_quadratic_projection_reference.py",
+    "python3 script/test_polynomial_factor_reference.py"
+  ],
+  "summary": "Reproduced four failing methods and 5/22 cases per helper on the original inputs. The shared solver now calls the existing FLINT Sturm adapter on verified irreducible quartic factors. A zero count discharges only that factor. A positive count supplies no root coordinates, and an unsupported higher degree still has no completeness claim. A new bilingual derivation step reports only the proof obtained in the same solve. All 70 focused XCTest and all 22 fixed cases per helper passed. The original 17 solver, 39 exclusion, 27 quadratic projection and 21 factor checks passed in both interfaces. The native root count ABI passed 28 checks on Linux.",
+  "details": {
+    "unchangedOriginalTests": "24ad5d493bf14480c0a7e850ffb7939fd6371743",
+    "baselineLinuxJob": "https://github.com/airanluo-dot/Axiom/actions/runs/52961776745/job/163976097863",
+    "baselineLocalXCTest": 59,
+    "baselineLocalFailures": 4,
+    "beforePerAdapter": 5,
+    "afterPerAdapter": 22,
+    "newHigherDegreeABI": false
+  },
+  "nativeUIExecuted": false,
+  "releaseAcceptance": "pending",
+  "requirements": {
+    "CAS-001": "Exact zero counts remove empty quartic branches after original-domain exclusion. Repeated factors, closed endpoints, large inputs and cancellation tested.",
+    "CAS-015": "A dedicated learning event retains unresolved sibling factors and original candidates. No numeric sample is used as an absence proof."
+  },
+  "files": [
+    {
+      "path": "logs/before-reference.log",
+      "bytes": 93,
+      "sha256": "c665b61229f6df38d5077bab5942a5e4c18387fd3bc755a711bf11b03e796ef2"
+    },
+    {
+      "path": "logs/before.json",
+      "bytes": 337333,
+      "sha256": "7a0a7f69cb47f68a37b83388b3902344e68ca6ced2452bf42bf2fd88576ffa08"
+    },
+    {
+      "path": "logs/before.log",
+      "bytes": 18214,
+      "sha256": "27db38e7d0ad74792f73612cd4f08941eb7279555ba98045d8653c17cbdc032b"
+    },
+    {
+      "path": "logs/before.xml.orig",
+      "bytes": 9960,
+      "sha256": "cbe7361b0d3178e17ce9e1f3408fb234369001b8fa78875e39872cdce12333ad"
+    },
+    {
+      "path": "logs/sturm67-first.log",
+      "bytes": 11396,
+      "sha256": "517fd8687b10f9af8078f87c9be0dac5479454e51c9f3cbcb43a3e4bb8ae7420"
+    },
+    {
+      "path": "artifacts/sturm67.xml",
+      "bytes": 11584,
+      "sha256": "5b511434e4b11c9eac94b4d2af8672f8e81018c0cd9d09a325427d9b71fe0f72"
+    },
+    {
+      "path": "artifacts/polynomial-real-root-count/Results.json",
+      "bytes": 62494,
+      "sha256": "7f3a338c87d712375b2d9dab738473ce6dc3ec268f315b98c1940bf03d4463b9"
+    },
+    {
+      "path": "artifacts/polynomial-factor-native/NativeResults.json",
+      "bytes": 121422,
+      "sha256": "b722714de750ddafd21474d8c9de9fd9745ec2a0e7cc30cb5ea60be163faa41c"
+    },
+    {
+      "path": "artifacts/protocol/InterfaceResults.json",
+      "bytes": 240607,
+      "sha256": "62d73fbcb70aaf0d2f685255decce93c5b10d278c93bcf3e78318e105906f615"
+    },
+    {
+      "path": "artifacts/sturm-zero-root-solve/ReferenceResults.json",
+      "bytes": 316853,
+      "sha256": "a82fbd3f525bdd439886dfc92ecc5417496efda673c8cef9256a36b809423025"
+    },
+    {
+      "path": "artifacts/native-polynomial-solve/ReferenceResults.json",
+      "bytes": 159355,
+      "sha256": "7814b41b5a0658df2cbfcade302061bd95dcfabf39c0d268e305f4a1f2130363"
+    },
+    {
+      "path": "artifacts/polynomial-exclusions/ReferenceResults.json",
+      "bytes": 238966,
+      "sha256": "e5efc122ed96357f23c4937d7bbc9fc65c102a22d880eafb027cafb84e82696e"
+    },
+    {
+      "path": "artifacts/quadratic-projection/ReferenceResults.json",
+      "bytes": 350283,
+      "sha256": "dc80992092234a21f89587cb4f64e8d54cb6a7d89e9c6edb5e24c5ac7418913d"
+    },
+    {
+      "path": "artifacts/polynomial-factor/ReferenceResults.json",
+      "bytes": 764967,
+      "sha256": "de3e553e7c29f138ed1a1f01d64f489e58381b414b099895dbb8c933fefe4633"
+    }
+  ],
+  "archive": {
+    "path": "Docs/Evidence/Cloud-Sturm67.zip",
+    "sha256": "6ce2ba8aa07df67db26d255068cfc79adb2e3866caebe18961a36f36459572a6",
+    "bytes": 183883
+  }
+}

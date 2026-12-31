@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "recordedUTC": "2026-12-31T08:57:57.128025+00:00",
+  "version": {
+    "major": 0,
+    "minor": 1,
+    "patch": 0,
+    "prerelease": [
+      "beta",
+      "1"
+    ],
+    "build": 65,
+    "product": "Axiom",
+    "marketing": "0.1.0",
+    "semver": "0.1.0-beta.1",
+    "tag": "v0.1.0-beta.1",
+    "title": "Axiom 0.1.0 Beta 1",
+    "channel": "beta"
+  },
+  "branch": "codex/cloud-computation-20261231",
+  "parentCommit": "bea175ace144468caf79644541923420165edfca",
+  "sourceFingerprint": "712ce12206fe8f33dd6306e74d3bc59b05745998443a1cf883f3f188ff368185",
+  "platform": "Linux x86_64",
+  "swift": "Swift version 6.2 (swift-6.2-RELEASE)\nTarget: x86_64-unknown-linux-gnu",
+  "commands": [
+    "python3 script/test_geometry_linear_projection_reference.py",
+    "swift test --parallel --filter GeometryLinearProjectionRangeTests --xunit-output artifacts/linear65-before.xml"
+  ],
+  "summary": "Reproduced 7 failed methods out of 9 new geometry regressions. Both helpers passed 7 of 14 original linear cases. Stored inputs at the smallest positive coordinate went through exact decimal interpretation. Projection of tiny or huge segments collapsed, and a representable final distance could suffer intermediate overflow. These are observed failures.",
+  "details": {
+    "historicalFailures": true,
+    "merged": "3ba69337c3cac32e75a36e0bdb72b4ede0ddecd0"
+  },
+  "nativeUIExecuted": false,
+  "releaseAcceptance": "pending",
+  "requirements": {},
+  "files": [
+    {
+      "path": "logs/linear65-before.json",
+      "bytes": 117613,
+      "sha256": "12adfde6ab363f5051646ee458b2069dd03eb36db4a1b55164730b2ccd1c9a27"
+    },
+    {
+      "path": "logs/linear65-before.xml.orig",
+      "bytes": 1933,
+      "sha256": "11c6e2f0f5855728d80b9244c9871f98892f7a927524869295a1f702f52cead7"
+    },
+    {
+      "path": "logs/linear65-before.log",
+      "bytes": 12284,
+      "sha256": "24aa9413d9e0aabe27d07838bce19d73d92818da7fefdea3e77ab7520ae48a18"
+    },
+    {
+      "path": "Docs/Evidence/GeometryResidual-Passed/Summary.json",
+      "bytes": 2295,
+      "sha256": "69e68b713db014366b3d12517cce6fc6e0b1e9cc4c00e86ea9b77f13098ada51"
+    }
+  ],
+  "archive": {
+    "path": "Docs/Evidence/Cloud-LinearInputsBefore.zip",
+    "sha256": "b0e12b12b048ce2bf4c27b4f2b324dfce66b62bb89334ae33159410fab36819b",
+    "bytes": 10390
+  }
+}

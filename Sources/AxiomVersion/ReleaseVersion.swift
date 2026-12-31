@@ -58,7 +58,13 @@ public struct SemanticVersion: Codable, Hashable, Sendable, Comparable, CustomSt
     }
     public func hasSamePrecedence(as other: Self) -> Bool { !(self < other) && !(other < self) }
     public func isUpdate(over installed: Self, channel: UpdateChannel) -> Bool {
-        self > installed && (channel == .beta || !isPrerelease)
+        guard self > installed else { return false }
+        if !isPrerelease { return true }
+        // A valid SemVer prerelease may be an alpha, RC or private preview.
+        // Only numbered Axiom Betas belong on the public Beta channel.
+        guard channel == .beta, prerelease.count == 2, prerelease[0] == "beta",
+              let first = prerelease[1].first, first != "0" else { return false }
+        return prerelease[1].allSatisfy { $0.isASCII && $0.isNumber }
     }
 }
 

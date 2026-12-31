@@ -1,7 +1,7 @@
 #if os(macOS)
 import Foundation
 import Testing
-import AxiomRecognition
+@testable import AxiomRecognition
 import AxiomMath
 
 /// These are deliberately drawn pen paths, not text rendered from a font and
@@ -32,7 +32,9 @@ private func handwrittenFraction() -> StrokeDrawing {
     } else { directory = nil }
     let result: RecognitionResult
     do {
-        result = try await AxiomRecognitionEngine.recognizeStrokes(drawing, languages: ["en-US"])
+        let modelPath = try #require(ProcessInfo.processInfo.environment["AXIOM_FORMULA_MODEL_DIRECTORY"])
+        let model = URL(fileURLWithPath: modelPath, isDirectory: true)
+        result = try await AxiomRecognitionEngine.recognizeStrokes(drawing, languages: ["en-US"], formulaModelDirectory: model)
         if let directory { try encoder.encode(result).write(to: directory.appendingPathComponent("handwriting-fraction.result.json"), options: .atomic) }
     } catch {
         if let directory {
@@ -51,6 +53,24 @@ private func handwrittenFraction() -> StrokeDrawing {
     #expect(source.tokens.allSatisfy { $0.sourceStrokeIDs?.isEmpty == false })
     let candidate = try #require(result.layoutCandidates?.first { $0.kind == "fraction" })
     #expect(candidate.requiresCorrection && candidate.sourceStrokeIDs?.count == 3)
+    if candidate.source == "coreml-formula-drawing" {
+        let supplement = try #require(result.handwritingFormula)
+        let formula = try #require(supplement.formula)
+        let raster = try #require(supplement.rasterization)
+        #expect(supplement.status == .candidate && supplement.candidateIDs == [candidate.id])
+        #expect(formula.isComplete && formula.termination == .endToken && !formula.requiresRegionSelection)
+        #expect(raster.strokeIDs == drawing.strokes.map(\.id) && raster.pointCount == 27)
+        #expect(raster.pngSHA256 == formula.imageSHA256 && candidate.latex == formula.rawLaTeX)
+        #expect(candidate.engineVersion == supplement.engineVersion)
+        #expect(candidate.sourceTokenIDs.isEmpty && candidate.sourceObservationIndices.isEmpty)
+        #expect(result.formula == nil && result.formulaDrawing == nil)
+        let evidence = try #require(candidate.formulaEvidence)
+        #expect(evidence.formula == formula && evidence.raster == raster)
+        #expect(formula.encoderCallCompleted && formula.nativeFailure == nil)
+        #expect(candidate.expression == formula.rawLaTeX)
+    } else {
+        #expect(!candidate.sourceTokenIDs.isEmpty && !candidate.sourceObservationIndices.isEmpty)
+    }
     let engine = MathEngine()
     let before = try engine.evaluate(candidate.expression)
     #expect(before.description == "2/3")

@@ -1,0 +1,2223 @@
+{
+  "schemaVersion": 1,
+  "startedAt": "2026-12-31T08:34:59.488430+00:00",
+  "sourceCommit": "7e074dc5e31e1b023dc884fcd1393f77586fafe1",
+  "sourceFingerprint": "38b9ce7ae40ad88027c5d34a9a3720fd7d47e87d67c2853daf1f2b7d8fb3189b",
+  "worktreeChanges": [],
+  "system": "Linux",
+  "architecture": "x86_64",
+  "baselineOnly": false,
+  "swiftWasRun": false,
+  "fixture": "Docs/ValidationCases/Tone.json",
+  "entryPointSHA256": "587448fd9be9332023f87d7e0e6d7b9afedf78138e65f06f49f691c74ef2829d",
+  "fixtureSHA256": "669f3271bf4e5cd04e67091869c8e93df39962c79df92b63445da618761b2fe7",
+  "scriptSHA256": "388437fafbf26e068e2a4e22a5b91fb093792fe0b4795053e3ab1969b36ceee9",
+  "caseCount": 39,
+  "binarySHA256": {
+    "axiom": "0113e99a81632da0accf404f1d20899f08b2b5fb69d1dbbbc67b989eb4a4a8c2",
+    "axiom-mcp": "eb03a980264b7d5f4217a074b88ea91cea8a26cfc54f807ba6f197d040752081"
+  },
+  "adjacentResourceSHA256": {
+    "Axiom_AxiomDocument.resources/function-plugin.schema.json": "a72a2b298e8de0329c8be5a479232ad7c3ddf2e5e159c4a00813c6562c0d9b32",
+    "Axiom_AxiomDocument.resources/geometry.schema.json": "c2cf45e02d93dfedb2e75f195f3920d266a1c790f08ca8fc411d00fa0d5f6637",
+    "Axiom_AxiomDocument.resources/plot-series.schema.json": "5040c8f84a85dd6364a9231196b16bd4b7f4ae5d0926d39718cf5d80e0d3da0e",
+    "Axiom_AxiomDocument.resources/strokes.schema.json": "cea241c32454bcd975734b93ce1d9ecf42466382c6016609e05a3e881e21183f",
+    "Axiom_AxiomDocument.resources/workspace.schema.json": "0d081bb1ff3485c8fb3bf0e1c4a66ea18067a9e0a24504a2c6e85f8112d7f73d",
+    "Axiom_AxiomVersion.resources/Version.json": "33cb96cd353a100ab870cea335e33f34e1e0cd910731a5473dda8f2801d5ce5d"
+  },
+  "transcripts": {
+    "version": {
+      "command": [
+        "/__w/Axiom/Axiom/.build/x86_64-unknown-linux-gnu/debug/axiom",
+        "--version"
+      ],
+      "stdin": null,
+      "startedAt": "2026-12-31T08:34:59.618776+00:00",
+      "exitCode": 0,
+      "stdout": "{\"build\":\"65\",\"displayName\":\"Axiom 0.1.0 Beta 1\",\"version\":\"0.1.0-beta.1\"}\n",
+      "stderr": "",
+      "finishedAt": "2026-12-31T08:34:59.629008+00:00",
+      "elapsedMilliseconds": 10.232346000066173
+    },
+    "CLI": {
+      "command": [
+        "/__w/Axiom/Axiom/.build/x86_64-unknown-linux-gnu/debug/axiom",
+        "serve"
+      ],
+      "stdin": "{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"tone(20)\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"tone(440)\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"tone(20000)\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"tone(66,10)\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"tone(660,1)\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"tone(1000,33/50)\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"tone(440,0)\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"tone(440,1/2)\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"tone(881/2,1/3)\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"tone(f,g)\", \"variables\": {\"f\": 400, \"g\": 0.25}}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"tone(complex(440,0),1/2)\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"tone(20+10^-30,1)\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"tone(20000-10^-30,0)\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"tone(20-10^-30)\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"tone(20000+10^-30)\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"tone(0)\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"tone(-440)\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"tone(440,-10^-30)\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"tone(20,10+10^-30)\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"tone(1000,33/50+10^-30)\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"tone(440,10^-1000)\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"tone(complex(440,1))\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"tone(true)\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"tone()\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"tone(440,1,2)\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"tone([20,400,20000],0)\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"tone(440,[0,1/4,1])\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"tone([40,400,4000],[2,1,1/10])\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"tone([[40],[400]],1/2)\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"tone([],1)\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"tone([40,400],[1,1,1])\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"if(true,tone(440,1/2),tone(0,-1))\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"if(false,tone(1/0),tone(440,1/4))\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"if(false,tone(440),tone(0))\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"tone(f,1/4) with f=400\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"beep(400)\", \"functions\": [{\"name\": \"beep\", \"parameters\": [\"f\"], \"expression\": \"tone(f,1/4)\"}]}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"tone(400)\", \"functions\": [{\"name\": \"tone\", \"parameters\": [\"f\"], \"expression\": \"f+1\"}]}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"builtin(tone,400,1/4)\", \"functions\": [{\"name\": \"tone\", \"parameters\": [\"f\"], \"expression\": \"f+1\"}]}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"20+1\"}}\n",
+      "startedAt": "2026-12-31T08:34:59.629392+00:00",
+      "exitCode": 0,
+      "stdout": "{\"error\":{\"code\":\"unknown_function\",\"message\":\"Unknown function: tone\"},\"ok\":false}\n{\"error\":{\"code\":\"unknown_function\",\"message\":\"Unknown function: tone\"},\"ok\":false}\n{\"error\":{\"code\":\"unknown_function\",\"message\":\"Unknown function: tone\"},\"ok\":false}\n{\"error\":{\"code\":\"unknown_function\",\"message\":\"Unknown function: tone\"},\"ok\":false}\n{\"error\":{\"code\":\"unknown_function\",\"message\":\"Unknown function: tone\"},\"ok\":false}\n{\"error\":{\"code\":\"unknown_function\",\"message\":\"Unknown function: tone\"},\"ok\":false}\n{\"error\":{\"code\":\"unknown_function\",\"message\":\"Unknown function: tone\"},\"ok\":false}\n{\"error\":{\"code\":\"unknown_function\",\"message\":\"Unknown function: tone\"},\"ok\":false}\n{\"error\":{\"code\":\"unknown_function\",\"message\":\"Unknown function: tone\"},\"ok\":false}\n{\"error\":{\"code\":\"unknown_function\",\"message\":\"Unknown function: tone\"},\"ok\":false}\n{\"error\":{\"code\":\"unknown_function\",\"message\":\"Unknown function: tone\"},\"ok\":false}\n{\"error\":{\"code\":\"unknown_function\",\"message\":\"Unknown function: tone\"},\"ok\":false}\n{\"error\":{\"code\":\"unknown_function\",\"message\":\"Unknown function: tone\"},\"ok\":false}\n{\"error\":{\"code\":\"unknown_function\",\"message\":\"Unknown function: tone\"},\"ok\":false}\n{\"error\":{\"code\":\"unknown_function\",\"message\":\"Unknown function: tone\"},\"ok\":false}\n{\"error\":{\"code\":\"unknown_function\",\"message\":\"Unknown function: tone\"},\"ok\":false}\n{\"error\":{\"code\":\"unknown_function\",\"message\":\"Unknown function: tone\"},\"ok\":false}\n{\"error\":{\"code\":\"unknown_function\",\"message\":\"Unknown function: tone\"},\"ok\":false}\n{\"error\":{\"code\":\"unknown_function\",\"message\":\"Unknown function: tone\"},\"ok\":false}\n{\"error\":{\"code\":\"unknown_function\",\"message\":\"Unknown function: tone\"},\"ok\":false}\n{\"error\":{\"code\":\"unknown_function\",\"message\":\"Unknown function: tone\"},\"ok\":false}\n{\"error\":{\"code\":\"unknown_function\",\"message\":\"Unknown function: tone\"},\"ok\":false}\n{\"error\":{\"code\":\"unknown_function\",\"message\":\"Unknown function: tone\"},\"ok\":false}\n{\"error\":{\"code\":\"unknown_function\",\"message\":\"Unknown function: tone\"},\"ok\":false}\n{\"error\":{\"code\":\"unknown_function\",\"message\":\"Unknown function: tone\"},\"ok\":false}\n{\"error\":{\"code\":\"unknown_function\",\"message\":\"Unknown function: tone\"},\"ok\":false}\n{\"error\":{\"code\":\"unknown_function\",\"message\":\"Unknown function: tone\"},\"ok\":false}\n{\"error\":{\"code\":\"unknown_function\",\"message\":\"Unknown function: tone\"},\"ok\":false}\n{\"error\":{\"code\":\"unknown_function\",\"message\":\"Unknown function: tone\"},\"ok\":false}\n{\"error\":{\"code\":\"unknown_function\",\"message\":\"Unknown function: tone\"},\"ok\":false}\n{\"error\":{\"code\":\"unknown_function\",\"message\":\"Unknown function: tone\"},\"ok\":false}\n{\"error\":{\"code\":\"unknown_function\",\"message\":\"Unknown function: tone\"},\"ok\":false}\n{\"error\":{\"code\":\"unknown_function\",\"message\":\"Unknown function: tone\"},\"ok\":false}\n{\"error\":{\"code\":\"unknown_function\",\"message\":\"Unknown function: tone\"},\"ok\":false}\n{\"error\":{\"code\":\"unknown_function\",\"message\":\"Unknown function: tone\"},\"ok\":false}\n{\"error\":{\"code\":\"unknown_function\",\"message\":\"Unknown function: tone\"},\"ok\":false}\n{\"ok\":true,\"result\":{\"exact\":true,\"text\":\"401\",\"value\":{\"exact\":{\"_0\":{\"denominator\":\"1\",\"numerator\":\"401\"}}}}}\n{\"error\":{\"code\":\"unknown_function\",\"message\":\"Unknown function: tone\"},\"ok\":false}\n{\"ok\":true,\"result\":{\"exact\":true,\"text\":\"21\",\"value\":{\"exact\":{\"_0\":{\"denominator\":\"1\",\"numerator\":\"21\"}}}}}\n",
+      "stderr": "",
+      "finishedAt": "2026-12-31T08:34:59.717477+00:00",
+      "elapsedMilliseconds": 88.10233700000936
+    },
+    "MCP": {
+      "command": [
+        "/__w/Axiom/Axiom/.build/x86_64-unknown-linux-gnu/debug/axiom-mcp"
+      ],
+      "stdin": "{\"jsonrpc\": \"2.0\", \"id\": \"initialize\", \"method\": \"initialize\", \"params\": {\"protocolVersion\": \"2025-11-25\", \"capabilities\": {}, \"clientInfo\": {\"name\": \"axiom-factor-reference\", \"version\": \"1\"}}}\n{\"jsonrpc\": \"2.0\", \"method\": \"notifications/initialized\"}\n{\"jsonrpc\": \"2.0\", \"id\": \"default-low\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"tone(20)\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"default-middle\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"tone(440)\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"default-high\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"tone(20000)\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"gain-bound-low\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"tone(66,10)\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"gain-bound-transition\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"tone(660,1)\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"gain-bound-high\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"tone(1000,33/50)\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"silent-zero-gain\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"tone(440,0)\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"fraction-gain\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"tone(440,1/2)\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"fraction-frequency\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"tone(881/2,1/3)\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"variables\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"tone(f,g)\", \"variables\": {\"f\": 400, \"g\": 0.25}}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"real-complex-frequency\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"tone(complex(440,0),1/2)\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"lower-exact-inside\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"tone(20+10^-30,1)\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"upper-exact-inside\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"tone(20000-10^-30,0)\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"lower-exact-outside\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"tone(20-10^-30)\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"upper-exact-outside\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"tone(20000+10^-30)\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"zero-frequency\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"tone(0)\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"negative-frequency\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"tone(-440)\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"negative-gain\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"tone(440,-10^-30)\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"gain-over-low-limit\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"tone(20,10+10^-30)\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"gain-over-frequency-limit\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"tone(1000,33/50+10^-30)\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"unrepresentable-gain\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"tone(440,10^-1000)\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"complex-frequency\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"tone(complex(440,1))\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"boolean-frequency\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"tone(true)\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"arity-missing\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"tone()\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"arity-extra\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"tone(440,1,2)\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"frequency-list\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"tone([20,400,20000],0)\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"gain-list\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"tone(440,[0,1/4,1])\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"paired-lists\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"tone([40,400,4000],[2,1,1/10])\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"nested-list\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"tone([[40],[400]],1/2)\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"empty-list\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"tone([],1)\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"list-dimensions\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"tone([40,400],[1,1,1])\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"unselected-invalid\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"if(true,tone(440,1/2),tone(0,-1))\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"unselected-divide-zero\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"if(false,tone(1/0),tone(440,1/4))\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"selected-invalid\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"if(false,tone(440),tone(0))\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"local-variable\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"tone(f,1/4) with f=400\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"function-parameter\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"beep(400)\", \"functions\": [{\"name\": \"beep\", \"parameters\": [\"f\"], \"expression\": \"tone(f,1/4)\"}]}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"function-override\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"tone(400)\", \"functions\": [{\"name\": \"tone\", \"parameters\": [\"f\"], \"expression\": \"f+1\"}]}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"qualified-builtin\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"builtin(tone,400,1/4)\", \"functions\": [{\"name\": \"tone\", \"parameters\": [\"f\"], \"expression\": \"f+1\"}]}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"scalar-control\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"20+1\"}}}\n",
+      "startedAt": "2026-12-31T08:34:59.717782+00:00",
+      "exitCode": 0,
+      "stdout": "{\"id\":\"initialize\",\"jsonrpc\":\"2.0\",\"result\":{\"capabilities\":{\"tools\":{\"listChanged\":false}},\"instructions\":\"Offline math and editable documents through Axiom's shared engine. Inspect convergence, residuals, domains and diagnostics. Rendered images are not editable documents. Existing file saves require revision preconditions. Recognition results require review before calculation.\",\"protocolVersion\":\"2025-11-25\",\"serverInfo\":{\"name\":\"axiom-mcp\",\"title\":\"Axiom\",\"version\":\"0.1.0-beta.1\"}}}\n{\"id\":\"default-middle\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"unknown_function\\\",\\\"message\\\":\\\"Unknown function: tone\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"unknown_function\",\"message\":\"Unknown function: tone\"}}}}\n{\"id\":\"default-low\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"unknown_function\\\",\\\"message\\\":\\\"Unknown function: tone\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"unknown_function\",\"message\":\"Unknown function: tone\"}}}}\n{\"id\":\"gain-bound-low\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"unknown_function\\\",\\\"message\\\":\\\"Unknown function: tone\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"unknown_function\",\"message\":\"Unknown function: tone\"}}}}\n{\"id\":\"default-high\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"unknown_function\\\",\\\"message\\\":\\\"Unknown function: tone\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"unknown_function\",\"message\":\"Unknown function: tone\"}}}}\n{\"id\":\"gain-bound-high\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"unknown_function\\\",\\\"message\\\":\\\"Unknown function: tone\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"unknown_function\",\"message\":\"Unknown function: tone\"}}}}\n{\"id\":\"silent-zero-gain\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"unknown_function\\\",\\\"message\\\":\\\"Unknown function: tone\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"unknown_function\",\"message\":\"Unknown function: tone\"}}}}\n{\"id\":\"gain-bound-transition\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"unknown_function\\\",\\\"message\\\":\\\"Unknown function: tone\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"unknown_function\",\"message\":\"Unknown function: tone\"}}}}\n{\"id\":\"fraction-gain\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"unknown_function\\\",\\\"message\\\":\\\"Unknown function: tone\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"unknown_function\",\"message\":\"Unknown function: tone\"}}}}\n{\"id\":\"fraction-frequency\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"unknown_function\\\",\\\"message\\\":\\\"Unknown function: tone\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"unknown_function\",\"message\":\"Unknown function: tone\"}}}}\n{\"id\":\"real-complex-frequency\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"unknown_function\\\",\\\"message\\\":\\\"Unknown function: tone\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"unknown_function\",\"message\":\"Unknown function: tone\"}}}}\n{\"id\":\"lower-exact-inside\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"unknown_function\\\",\\\"message\\\":\\\"Unknown function: tone\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"unknown_function\",\"message\":\"Unknown function: tone\"}}}}\n{\"id\":\"variables\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"unknown_function\\\",\\\"message\\\":\\\"Unknown function: tone\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"unknown_function\",\"message\":\"Unknown function: tone\"}}}}\n{\"id\":\"upper-exact-inside\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"unknown_function\\\",\\\"message\\\":\\\"Unknown function: tone\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"unknown_function\",\"message\":\"Unknown function: tone\"}}}}\n{\"id\":\"lower-exact-outside\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"unknown_function\\\",\\\"message\\\":\\\"Unknown function: tone\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"unknown_function\",\"message\":\"Unknown function: tone\"}}}}\n{\"id\":\"upper-exact-outside\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"unknown_function\\\",\\\"message\\\":\\\"Unknown function: tone\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"unknown_function\",\"message\":\"Unknown function: tone\"}}}}\n{\"id\":\"zero-frequency\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"unknown_function\\\",\\\"message\\\":\\\"Unknown function: tone\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"unknown_function\",\"message\":\"Unknown function: tone\"}}}}\n{\"id\":\"negative-frequency\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"unknown_function\\\",\\\"message\\\":\\\"Unknown function: tone\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"unknown_function\",\"message\":\"Unknown function: tone\"}}}}\n{\"id\":\"gain-over-frequency-limit\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"unknown_function\\\",\\\"message\\\":\\\"Unknown function: tone\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"unknown_function\",\"message\":\"Unknown function: tone\"}}}}\n{\"id\":\"negative-gain\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"unknown_function\\\",\\\"message\\\":\\\"Unknown function: tone\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"unknown_function\",\"message\":\"Unknown function: tone\"}}}}\n{\"id\":\"gain-over-low-limit\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"unknown_function\\\",\\\"message\\\":\\\"Unknown function: tone\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"unknown_function\",\"message\":\"Unknown function: tone\"}}}}\n{\"id\":\"unrepresentable-gain\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"unknown_function\\\",\\\"message\\\":\\\"Unknown function: tone\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"unknown_function\",\"message\":\"Unknown function: tone\"}}}}\n{\"id\":\"arity-missing\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"unknown_function\\\",\\\"message\\\":\\\"Unknown function: tone\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"unknown_function\",\"message\":\"Unknown function: tone\"}}}}\n{\"id\":\"complex-frequency\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"unknown_function\\\",\\\"message\\\":\\\"Unknown function: tone\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"unknown_function\",\"message\":\"Unknown function: tone\"}}}}\n{\"id\":\"boolean-frequency\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"unknown_function\\\",\\\"message\\\":\\\"Unknown function: tone\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"unknown_function\",\"message\":\"Unknown function: tone\"}}}}\n{\"id\":\"arity-extra\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"unknown_function\\\",\\\"message\\\":\\\"Unknown function: tone\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"unknown_function\",\"message\":\"Unknown function: tone\"}}}}\n{\"id\":\"frequency-list\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"unknown_function\\\",\\\"message\\\":\\\"Unknown function: tone\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"unknown_function\",\"message\":\"Unknown function: tone\"}}}}\n{\"id\":\"gain-list\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"unknown_function\\\",\\\"message\\\":\\\"Unknown function: tone\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"unknown_function\",\"message\":\"Unknown function: tone\"}}}}\n{\"id\":\"paired-lists\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"unknown_function\\\",\\\"message\\\":\\\"Unknown function: tone\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"unknown_function\",\"message\":\"Unknown function: tone\"}}}}\n{\"id\":\"list-dimensions\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"unknown_function\\\",\\\"message\\\":\\\"Unknown function: tone\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"unknown_function\",\"message\":\"Unknown function: tone\"}}}}\n{\"id\":\"unselected-invalid\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"unknown_function\\\",\\\"message\\\":\\\"Unknown function: tone\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"unknown_function\",\"message\":\"Unknown function: tone\"}}}}\n{\"id\":\"nested-list\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"unknown_function\\\",\\\"message\\\":\\\"Unknown function: tone\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"unknown_function\",\"message\":\"Unknown function: tone\"}}}}\n{\"id\":\"empty-list\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"unknown_function\\\",\\\"message\\\":\\\"Unknown function: tone\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"unknown_function\",\"message\":\"Unknown function: tone\"}}}}\n{\"id\":\"unselected-divide-zero\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"unknown_function\\\",\\\"message\\\":\\\"Unknown function: tone\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"unknown_function\",\"message\":\"Unknown function: tone\"}}}}\n{\"id\":\"selected-invalid\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"unknown_function\\\",\\\"message\\\":\\\"Unknown function: tone\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"unknown_function\",\"message\":\"Unknown function: tone\"}}}}\n{\"id\":\"local-variable\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"unknown_function\\\",\\\"message\\\":\\\"Unknown function: tone\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"unknown_function\",\"message\":\"Unknown function: tone\"}}}}\n{\"id\":\"function-parameter\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"unknown_function\\\",\\\"message\\\":\\\"Unknown function: tone\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"unknown_function\",\"message\":\"Unknown function: tone\"}}}}\n{\"id\":\"function-override\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"exact\\\":true,\\\"text\\\":\\\"401\\\",\\\"value\\\":{\\\"exact\\\":{\\\"_0\\\":{\\\"denominator\\\":\\\"1\\\",\\\"numerator\\\":\\\"401\\\"}}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"exact\":true,\"text\":\"401\",\"value\":{\"exact\":{\"_0\":{\"denominator\":\"1\",\"numerator\":\"401\"}}}}}}\n{\"id\":\"qualified-builtin\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"unknown_function\\\",\\\"message\\\":\\\"Unknown function: tone\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"unknown_function\",\"message\":\"Unknown function: tone\"}}}}\n{\"id\":\"scalar-control\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"exact\\\":true,\\\"text\\\":\\\"21\\\",\\\"value\\\":{\\\"exact\\\":{\\\"_0\\\":{\\\"denominator\\\":\\\"1\\\",\\\"numerator\\\":\\\"21\\\"}}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"exact\":true,\"text\":\"21\",\"value\":{\"exact\":{\"_0\":{\"denominator\":\"1\",\"numerator\":\"21\"}}}}}}\n",
+      "stderr": "",
+      "finishedAt": "2026-12-31T08:34:59.769511+00:00",
+      "elapsedMilliseconds": 51.74329900000885
+    }
+  },
+  "results": [
+    {
+      "id": "default-low",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "tone(20)"
+        }
+      },
+      "expected": {
+        "tone": {
+          "frequency": "20",
+          "gain": "1"
+        }
+      },
+      "CLI": {
+        "passed": false,
+        "issues": [
+          "Unexpected error: {'code': 'unknown_function', 'message': 'Unknown function: tone'}"
+        ],
+        "reply": {
+          "error": {
+            "code": "unknown_function",
+            "message": "Unknown function: tone"
+          },
+          "ok": false
+        }
+      },
+      "MCP": {
+        "passed": false,
+        "issues": [
+          "Unexpected error: {'code': 'unknown_function', 'message': 'Unknown function: tone'}"
+        ],
+        "reply": {
+          "id": "default-low",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"code\":\"unknown_function\",\"message\":\"Unknown function: tone\"}",
+                "type": "text"
+              }
+            ],
+            "isError": true,
+            "structuredContent": {
+              "error": {
+                "code": "unknown_function",
+                "message": "Unknown function: tone"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "default-middle",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "tone(440)"
+        }
+      },
+      "expected": {
+        "tone": {
+          "frequency": "440",
+          "gain": "1"
+        }
+      },
+      "CLI": {
+        "passed": false,
+        "issues": [
+          "Unexpected error: {'code': 'unknown_function', 'message': 'Unknown function: tone'}"
+        ],
+        "reply": {
+          "error": {
+            "code": "unknown_function",
+            "message": "Unknown function: tone"
+          },
+          "ok": false
+        }
+      },
+      "MCP": {
+        "passed": false,
+        "issues": [
+          "Unexpected error: {'code': 'unknown_function', 'message': 'Unknown function: tone'}"
+        ],
+        "reply": {
+          "id": "default-middle",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"code\":\"unknown_function\",\"message\":\"Unknown function: tone\"}",
+                "type": "text"
+              }
+            ],
+            "isError": true,
+            "structuredContent": {
+              "error": {
+                "code": "unknown_function",
+                "message": "Unknown function: tone"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "default-high",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "tone(20000)"
+        }
+      },
+      "expected": {
+        "tone": {
+          "frequency": "20000",
+          "gain": "33/1000"
+        }
+      },
+      "CLI": {
+        "passed": false,
+        "issues": [
+          "Unexpected error: {'code': 'unknown_function', 'message': 'Unknown function: tone'}"
+        ],
+        "reply": {
+          "error": {
+            "code": "unknown_function",
+            "message": "Unknown function: tone"
+          },
+          "ok": false
+        }
+      },
+      "MCP": {
+        "passed": false,
+        "issues": [
+          "Unexpected error: {'code': 'unknown_function', 'message': 'Unknown function: tone'}"
+        ],
+        "reply": {
+          "id": "default-high",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"code\":\"unknown_function\",\"message\":\"Unknown function: tone\"}",
+                "type": "text"
+              }
+            ],
+            "isError": true,
+            "structuredContent": {
+              "error": {
+                "code": "unknown_function",
+                "message": "Unknown function: tone"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "gain-bound-low",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "tone(66,10)"
+        }
+      },
+      "expected": {
+        "tone": {
+          "frequency": "66",
+          "gain": "10"
+        }
+      },
+      "CLI": {
+        "passed": false,
+        "issues": [
+          "Unexpected error: {'code': 'unknown_function', 'message': 'Unknown function: tone'}"
+        ],
+        "reply": {
+          "error": {
+            "code": "unknown_function",
+            "message": "Unknown function: tone"
+          },
+          "ok": false
+        }
+      },
+      "MCP": {
+        "passed": false,
+        "issues": [
+          "Unexpected error: {'code': 'unknown_function', 'message': 'Unknown function: tone'}"
+        ],
+        "reply": {
+          "id": "gain-bound-low",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"code\":\"unknown_function\",\"message\":\"Unknown function: tone\"}",
+                "type": "text"
+              }
+            ],
+            "isError": true,
+            "structuredContent": {
+              "error": {
+                "code": "unknown_function",
+                "message": "Unknown function: tone"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "gain-bound-transition",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "tone(660,1)"
+        }
+      },
+      "expected": {
+        "tone": {
+          "frequency": "660",
+          "gain": "1"
+        }
+      },
+      "CLI": {
+        "passed": false,
+        "issues": [
+          "Unexpected error: {'code': 'unknown_function', 'message': 'Unknown function: tone'}"
+        ],
+        "reply": {
+          "error": {
+            "code": "unknown_function",
+            "message": "Unknown function: tone"
+          },
+          "ok": false
+        }
+      },
+      "MCP": {
+        "passed": false,
+        "issues": [
+          "Unexpected error: {'code': 'unknown_function', 'message': 'Unknown function: tone'}"
+        ],
+        "reply": {
+          "id": "gain-bound-transition",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"code\":\"unknown_function\",\"message\":\"Unknown function: tone\"}",
+                "type": "text"
+              }
+            ],
+            "isError": true,
+            "structuredContent": {
+              "error": {
+                "code": "unknown_function",
+                "message": "Unknown function: tone"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "gain-bound-high",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "tone(1000,33/50)"
+        }
+      },
+      "expected": {
+        "tone": {
+          "frequency": "1000",
+          "gain": "33/50"
+        }
+      },
+      "CLI": {
+        "passed": false,
+        "issues": [
+          "Unexpected error: {'code': 'unknown_function', 'message': 'Unknown function: tone'}"
+        ],
+        "reply": {
+          "error": {
+            "code": "unknown_function",
+            "message": "Unknown function: tone"
+          },
+          "ok": false
+        }
+      },
+      "MCP": {
+        "passed": false,
+        "issues": [
+          "Unexpected error: {'code': 'unknown_function', 'message': 'Unknown function: tone'}"
+        ],
+        "reply": {
+          "id": "gain-bound-high",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"code\":\"unknown_function\",\"message\":\"Unknown function: tone\"}",
+                "type": "text"
+              }
+            ],
+            "isError": true,
+            "structuredContent": {
+              "error": {
+                "code": "unknown_function",
+                "message": "Unknown function: tone"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "silent-zero-gain",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "tone(440,0)"
+        }
+      },
+      "expected": {
+        "tone": {
+          "frequency": "440",
+          "gain": "0"
+        }
+      },
+      "CLI": {
+        "passed": false,
+        "issues": [
+          "Unexpected error: {'code': 'unknown_function', 'message': 'Unknown function: tone'}"
+        ],
+        "reply": {
+          "error": {
+            "code": "unknown_function",
+            "message": "Unknown function: tone"
+          },
+          "ok": false
+        }
+      },
+      "MCP": {
+        "passed": false,
+        "issues": [
+          "Unexpected error: {'code': 'unknown_function', 'message': 'Unknown function: tone'}"
+        ],
+        "reply": {
+          "id": "silent-zero-gain",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"code\":\"unknown_function\",\"message\":\"Unknown function: tone\"}",
+                "type": "text"
+              }
+            ],
+            "isError": true,
+            "structuredContent": {
+              "error": {
+                "code": "unknown_function",
+                "message": "Unknown function: tone"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "fraction-gain",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "tone(440,1/2)"
+        }
+      },
+      "expected": {
+        "tone": {
+          "frequency": "440",
+          "gain": "1/2"
+        }
+      },
+      "CLI": {
+        "passed": false,
+        "issues": [
+          "Unexpected error: {'code': 'unknown_function', 'message': 'Unknown function: tone'}"
+        ],
+        "reply": {
+          "error": {
+            "code": "unknown_function",
+            "message": "Unknown function: tone"
+          },
+          "ok": false
+        }
+      },
+      "MCP": {
+        "passed": false,
+        "issues": [
+          "Unexpected error: {'code': 'unknown_function', 'message': 'Unknown function: tone'}"
+        ],
+        "reply": {
+          "id": "fraction-gain",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"code\":\"unknown_function\",\"message\":\"Unknown function: tone\"}",
+                "type": "text"
+              }
+            ],
+            "isError": true,
+            "structuredContent": {
+              "error": {
+                "code": "unknown_function",
+                "message": "Unknown function: tone"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "fraction-frequency",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "tone(881/2,1/3)"
+        }
+      },
+      "expected": {
+        "tone": {
+          "frequency": "881/2",
+          "gain": "1/3"
+        }
+      },
+      "CLI": {
+        "passed": false,
+        "issues": [
+          "Unexpected error: {'code': 'unknown_function', 'message': 'Unknown function: tone'}"
+        ],
+        "reply": {
+          "error": {
+            "code": "unknown_function",
+            "message": "Unknown function: tone"
+          },
+          "ok": false
+        }
+      },
+      "MCP": {
+        "passed": false,
+        "issues": [
+          "Unexpected error: {'code': 'unknown_function', 'message': 'Unknown function: tone'}"
+        ],
+        "reply": {
+          "id": "fraction-frequency",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"code\":\"unknown_function\",\"message\":\"Unknown function: tone\"}",
+                "type": "text"
+              }
+            ],
+            "isError": true,
+            "structuredContent": {
+              "error": {
+                "code": "unknown_function",
+                "message": "Unknown function: tone"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "variables",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "tone(f,g)",
+          "variables": {
+            "f": 400,
+            "g": 0.25
+          }
+        }
+      },
+      "expected": {
+        "tone": {
+          "frequency": "400",
+          "gain": "1/4"
+        }
+      },
+      "CLI": {
+        "passed": false,
+        "issues": [
+          "Unexpected error: {'code': 'unknown_function', 'message': 'Unknown function: tone'}"
+        ],
+        "reply": {
+          "error": {
+            "code": "unknown_function",
+            "message": "Unknown function: tone"
+          },
+          "ok": false
+        }
+      },
+      "MCP": {
+        "passed": false,
+        "issues": [
+          "Unexpected error: {'code': 'unknown_function', 'message': 'Unknown function: tone'}"
+        ],
+        "reply": {
+          "id": "variables",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"code\":\"unknown_function\",\"message\":\"Unknown function: tone\"}",
+                "type": "text"
+              }
+            ],
+            "isError": true,
+            "structuredContent": {
+              "error": {
+                "code": "unknown_function",
+                "message": "Unknown function: tone"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "real-complex-frequency",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "tone(complex(440,0),1/2)"
+        }
+      },
+      "expected": {
+        "tone": {
+          "frequency": "440",
+          "gain": "1/2"
+        }
+      },
+      "CLI": {
+        "passed": false,
+        "issues": [
+          "Unexpected error: {'code': 'unknown_function', 'message': 'Unknown function: tone'}"
+        ],
+        "reply": {
+          "error": {
+            "code": "unknown_function",
+            "message": "Unknown function: tone"
+          },
+          "ok": false
+        }
+      },
+      "MCP": {
+        "passed": false,
+        "issues": [
+          "Unexpected error: {'code': 'unknown_function', 'message': 'Unknown function: tone'}"
+        ],
+        "reply": {
+          "id": "real-complex-frequency",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"code\":\"unknown_function\",\"message\":\"Unknown function: tone\"}",
+                "type": "text"
+              }
+            ],
+            "isError": true,
+            "structuredContent": {
+              "error": {
+                "code": "unknown_function",
+                "message": "Unknown function: tone"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "lower-exact-inside",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "tone(20+10^-30,1)"
+        }
+      },
+      "expected": {
+        "tone": {
+          "frequency": "20000000000000000000000000000001/1000000000000000000000000000000",
+          "gain": "1"
+        }
+      },
+      "CLI": {
+        "passed": false,
+        "issues": [
+          "Unexpected error: {'code': 'unknown_function', 'message': 'Unknown function: tone'}"
+        ],
+        "reply": {
+          "error": {
+            "code": "unknown_function",
+            "message": "Unknown function: tone"
+          },
+          "ok": false
+        }
+      },
+      "MCP": {
+        "passed": false,
+        "issues": [
+          "Unexpected error: {'code': 'unknown_function', 'message': 'Unknown function: tone'}"
+        ],
+        "reply": {
+          "id": "lower-exact-inside",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"code\":\"unknown_function\",\"message\":\"Unknown function: tone\"}",
+                "type": "text"
+              }
+            ],
+            "isError": true,
+            "structuredContent": {
+              "error": {
+                "code": "unknown_function",
+                "message": "Unknown function: tone"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "upper-exact-inside",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "tone(20000-10^-30,0)"
+        }
+      },
+      "expected": {
+        "tone": {
+          "frequency": "19999999999999999999999999999999999/1000000000000000000000000000000",
+          "gain": "0"
+        }
+      },
+      "CLI": {
+        "passed": false,
+        "issues": [
+          "Unexpected error: {'code': 'unknown_function', 'message': 'Unknown function: tone'}"
+        ],
+        "reply": {
+          "error": {
+            "code": "unknown_function",
+            "message": "Unknown function: tone"
+          },
+          "ok": false
+        }
+      },
+      "MCP": {
+        "passed": false,
+        "issues": [
+          "Unexpected error: {'code': 'unknown_function', 'message': 'Unknown function: tone'}"
+        ],
+        "reply": {
+          "id": "upper-exact-inside",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"code\":\"unknown_function\",\"message\":\"Unknown function: tone\"}",
+                "type": "text"
+              }
+            ],
+            "isError": true,
+            "structuredContent": {
+              "error": {
+                "code": "unknown_function",
+                "message": "Unknown function: tone"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "lower-exact-outside",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "tone(20-10^-30)"
+        }
+      },
+      "expected": {
+        "error": "domain_error"
+      },
+      "CLI": {
+        "passed": false,
+        "issues": [
+          "Expected domain_error, received {'code': 'unknown_function', 'message': 'Unknown function: tone'}"
+        ],
+        "reply": {
+          "error": {
+            "code": "unknown_function",
+            "message": "Unknown function: tone"
+          },
+          "ok": false
+        }
+      },
+      "MCP": {
+        "passed": false,
+        "issues": [
+          "Expected domain_error, received {'code': 'unknown_function', 'message': 'Unknown function: tone'}"
+        ],
+        "reply": {
+          "id": "lower-exact-outside",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"code\":\"unknown_function\",\"message\":\"Unknown function: tone\"}",
+                "type": "text"
+              }
+            ],
+            "isError": true,
+            "structuredContent": {
+              "error": {
+                "code": "unknown_function",
+                "message": "Unknown function: tone"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "upper-exact-outside",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "tone(20000+10^-30)"
+        }
+      },
+      "expected": {
+        "error": "domain_error"
+      },
+      "CLI": {
+        "passed": false,
+        "issues": [
+          "Expected domain_error, received {'code': 'unknown_function', 'message': 'Unknown function: tone'}"
+        ],
+        "reply": {
+          "error": {
+            "code": "unknown_function",
+            "message": "Unknown function: tone"
+          },
+          "ok": false
+        }
+      },
+      "MCP": {
+        "passed": false,
+        "issues": [
+          "Expected domain_error, received {'code': 'unknown_function', 'message': 'Unknown function: tone'}"
+        ],
+        "reply": {
+          "id": "upper-exact-outside",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"code\":\"unknown_function\",\"message\":\"Unknown function: tone\"}",
+                "type": "text"
+              }
+            ],
+            "isError": true,
+            "structuredContent": {
+              "error": {
+                "code": "unknown_function",
+                "message": "Unknown function: tone"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "zero-frequency",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "tone(0)"
+        }
+      },
+      "expected": {
+        "error": "domain_error"
+      },
+      "CLI": {
+        "passed": false,
+        "issues": [
+          "Expected domain_error, received {'code': 'unknown_function', 'message': 'Unknown function: tone'}"
+        ],
+        "reply": {
+          "error": {
+            "code": "unknown_function",
+            "message": "Unknown function: tone"
+          },
+          "ok": false
+        }
+      },
+      "MCP": {
+        "passed": false,
+        "issues": [
+          "Expected domain_error, received {'code': 'unknown_function', 'message': 'Unknown function: tone'}"
+        ],
+        "reply": {
+          "id": "zero-frequency",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"code\":\"unknown_function\",\"message\":\"Unknown function: tone\"}",
+                "type": "text"
+              }
+            ],
+            "isError": true,
+            "structuredContent": {
+              "error": {
+                "code": "unknown_function",
+                "message": "Unknown function: tone"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "negative-frequency",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "tone(-440)"
+        }
+      },
+      "expected": {
+        "error": "domain_error"
+      },
+      "CLI": {
+        "passed": false,
+        "issues": [
+          "Expected domain_error, received {'code': 'unknown_function', 'message': 'Unknown function: tone'}"
+        ],
+        "reply": {
+          "error": {
+            "code": "unknown_function",
+            "message": "Unknown function: tone"
+          },
+          "ok": false
+        }
+      },
+      "MCP": {
+        "passed": false,
+        "issues": [
+          "Expected domain_error, received {'code': 'unknown_function', 'message': 'Unknown function: tone'}"
+        ],
+        "reply": {
+          "id": "negative-frequency",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"code\":\"unknown_function\",\"message\":\"Unknown function: tone\"}",
+                "type": "text"
+              }
+            ],
+            "isError": true,
+            "structuredContent": {
+              "error": {
+                "code": "unknown_function",
+                "message": "Unknown function: tone"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "negative-gain",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "tone(440,-10^-30)"
+        }
+      },
+      "expected": {
+        "error": "domain_error"
+      },
+      "CLI": {
+        "passed": false,
+        "issues": [
+          "Expected domain_error, received {'code': 'unknown_function', 'message': 'Unknown function: tone'}"
+        ],
+        "reply": {
+          "error": {
+            "code": "unknown_function",
+            "message": "Unknown function: tone"
+          },
+          "ok": false
+        }
+      },
+      "MCP": {
+        "passed": false,
+        "issues": [
+          "Expected domain_error, received {'code': 'unknown_function', 'message': 'Unknown function: tone'}"
+        ],
+        "reply": {
+          "id": "negative-gain",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"code\":\"unknown_function\",\"message\":\"Unknown function: tone\"}",
+                "type": "text"
+              }
+            ],
+            "isError": true,
+            "structuredContent": {
+              "error": {
+                "code": "unknown_function",
+                "message": "Unknown function: tone"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "gain-over-low-limit",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "tone(20,10+10^-30)"
+        }
+      },
+      "expected": {
+        "error": "domain_error"
+      },
+      "CLI": {
+        "passed": false,
+        "issues": [
+          "Expected domain_error, received {'code': 'unknown_function', 'message': 'Unknown function: tone'}"
+        ],
+        "reply": {
+          "error": {
+            "code": "unknown_function",
+            "message": "Unknown function: tone"
+          },
+          "ok": false
+        }
+      },
+      "MCP": {
+        "passed": false,
+        "issues": [
+          "Expected domain_error, received {'code': 'unknown_function', 'message': 'Unknown function: tone'}"
+        ],
+        "reply": {
+          "id": "gain-over-low-limit",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"code\":\"unknown_function\",\"message\":\"Unknown function: tone\"}",
+                "type": "text"
+              }
+            ],
+            "isError": true,
+            "structuredContent": {
+              "error": {
+                "code": "unknown_function",
+                "message": "Unknown function: tone"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "gain-over-frequency-limit",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "tone(1000,33/50+10^-30)"
+        }
+      },
+      "expected": {
+        "error": "domain_error"
+      },
+      "CLI": {
+        "passed": false,
+        "issues": [
+          "Expected domain_error, received {'code': 'unknown_function', 'message': 'Unknown function: tone'}"
+        ],
+        "reply": {
+          "error": {
+            "code": "unknown_function",
+            "message": "Unknown function: tone"
+          },
+          "ok": false
+        }
+      },
+      "MCP": {
+        "passed": false,
+        "issues": [
+          "Expected domain_error, received {'code': 'unknown_function', 'message': 'Unknown function: tone'}"
+        ],
+        "reply": {
+          "id": "gain-over-frequency-limit",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"code\":\"unknown_function\",\"message\":\"Unknown function: tone\"}",
+                "type": "text"
+              }
+            ],
+            "isError": true,
+            "structuredContent": {
+              "error": {
+                "code": "unknown_function",
+                "message": "Unknown function: tone"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "unrepresentable-gain",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "tone(440,10^-1000)"
+        }
+      },
+      "expected": {
+        "error": "resource_limit"
+      },
+      "CLI": {
+        "passed": false,
+        "issues": [
+          "Expected resource_limit, received {'code': 'unknown_function', 'message': 'Unknown function: tone'}"
+        ],
+        "reply": {
+          "error": {
+            "code": "unknown_function",
+            "message": "Unknown function: tone"
+          },
+          "ok": false
+        }
+      },
+      "MCP": {
+        "passed": false,
+        "issues": [
+          "Expected resource_limit, received {'code': 'unknown_function', 'message': 'Unknown function: tone'}"
+        ],
+        "reply": {
+          "id": "unrepresentable-gain",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"code\":\"unknown_function\",\"message\":\"Unknown function: tone\"}",
+                "type": "text"
+              }
+            ],
+            "isError": true,
+            "structuredContent": {
+              "error": {
+                "code": "unknown_function",
+                "message": "Unknown function: tone"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "complex-frequency",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "tone(complex(440,1))"
+        }
+      },
+      "expected": {
+        "error": "non_real_result"
+      },
+      "CLI": {
+        "passed": false,
+        "issues": [
+          "Expected non_real_result, received {'code': 'unknown_function', 'message': 'Unknown function: tone'}"
+        ],
+        "reply": {
+          "error": {
+            "code": "unknown_function",
+            "message": "Unknown function: tone"
+          },
+          "ok": false
+        }
+      },
+      "MCP": {
+        "passed": false,
+        "issues": [
+          "Expected non_real_result, received {'code': 'unknown_function', 'message': 'Unknown function: tone'}"
+        ],
+        "reply": {
+          "id": "complex-frequency",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"code\":\"unknown_function\",\"message\":\"Unknown function: tone\"}",
+                "type": "text"
+              }
+            ],
+            "isError": true,
+            "structuredContent": {
+              "error": {
+                "code": "unknown_function",
+                "message": "Unknown function: tone"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "boolean-frequency",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "tone(true)"
+        }
+      },
+      "expected": {
+        "error": "non_real_result"
+      },
+      "CLI": {
+        "passed": false,
+        "issues": [
+          "Expected non_real_result, received {'code': 'unknown_function', 'message': 'Unknown function: tone'}"
+        ],
+        "reply": {
+          "error": {
+            "code": "unknown_function",
+            "message": "Unknown function: tone"
+          },
+          "ok": false
+        }
+      },
+      "MCP": {
+        "passed": false,
+        "issues": [
+          "Expected non_real_result, received {'code': 'unknown_function', 'message': 'Unknown function: tone'}"
+        ],
+        "reply": {
+          "id": "boolean-frequency",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"code\":\"unknown_function\",\"message\":\"Unknown function: tone\"}",
+                "type": "text"
+              }
+            ],
+            "isError": true,
+            "structuredContent": {
+              "error": {
+                "code": "unknown_function",
+                "message": "Unknown function: tone"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "arity-missing",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "tone()"
+        }
+      },
+      "expected": {
+        "error": "function_arity"
+      },
+      "CLI": {
+        "passed": false,
+        "issues": [
+          "Expected function_arity, received {'code': 'unknown_function', 'message': 'Unknown function: tone'}"
+        ],
+        "reply": {
+          "error": {
+            "code": "unknown_function",
+            "message": "Unknown function: tone"
+          },
+          "ok": false
+        }
+      },
+      "MCP": {
+        "passed": false,
+        "issues": [
+          "Expected function_arity, received {'code': 'unknown_function', 'message': 'Unknown function: tone'}"
+        ],
+        "reply": {
+          "id": "arity-missing",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"code\":\"unknown_function\",\"message\":\"Unknown function: tone\"}",
+                "type": "text"
+              }
+            ],
+            "isError": true,
+            "structuredContent": {
+              "error": {
+                "code": "unknown_function",
+                "message": "Unknown function: tone"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "arity-extra",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "tone(440,1,2)"
+        }
+      },
+      "expected": {
+        "error": "function_arity"
+      },
+      "CLI": {
+        "passed": false,
+        "issues": [
+          "Expected function_arity, received {'code': 'unknown_function', 'message': 'Unknown function: tone'}"
+        ],
+        "reply": {
+          "error": {
+            "code": "unknown_function",
+            "message": "Unknown function: tone"
+          },
+          "ok": false
+        }
+      },
+      "MCP": {
+        "passed": false,
+        "issues": [
+          "Expected function_arity, received {'code': 'unknown_function', 'message': 'Unknown function: tone'}"
+        ],
+        "reply": {
+          "id": "arity-extra",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"code\":\"unknown_function\",\"message\":\"Unknown function: tone\"}",
+                "type": "text"
+              }
+            ],
+            "isError": true,
+            "structuredContent": {
+              "error": {
+                "code": "unknown_function",
+                "message": "Unknown function: tone"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "frequency-list",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "tone([20,400,20000],0)"
+        }
+      },
+      "expected": {
+        "list": [
+          {
+            "tone": {
+              "frequency": "20",
+              "gain": "0"
+            }
+          },
+          {
+            "tone": {
+              "frequency": "400",
+              "gain": "0"
+            }
+          },
+          {
+            "tone": {
+              "frequency": "20000",
+              "gain": "0"
+            }
+          }
+        ]
+      },
+      "CLI": {
+        "passed": false,
+        "issues": [
+          "Unexpected error: {'code': 'unknown_function', 'message': 'Unknown function: tone'}"
+        ],
+        "reply": {
+          "error": {
+            "code": "unknown_function",
+            "message": "Unknown function: tone"
+          },
+          "ok": false
+        }
+      },
+      "MCP": {
+        "passed": false,
+        "issues": [
+          "Unexpected error: {'code': 'unknown_function', 'message': 'Unknown function: tone'}"
+        ],
+        "reply": {
+          "id": "frequency-list",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"code\":\"unknown_function\",\"message\":\"Unknown function: tone\"}",
+                "type": "text"
+              }
+            ],
+            "isError": true,
+            "structuredContent": {
+              "error": {
+                "code": "unknown_function",
+                "message": "Unknown function: tone"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "gain-list",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "tone(440,[0,1/4,1])"
+        }
+      },
+      "expected": {
+        "list": [
+          {
+            "tone": {
+              "frequency": "440",
+              "gain": "0"
+            }
+          },
+          {
+            "tone": {
+              "frequency": "440",
+              "gain": "1/4"
+            }
+          },
+          {
+            "tone": {
+              "frequency": "440",
+              "gain": "1"
+            }
+          }
+        ]
+      },
+      "CLI": {
+        "passed": false,
+        "issues": [
+          "Unexpected error: {'code': 'unknown_function', 'message': 'Unknown function: tone'}"
+        ],
+        "reply": {
+          "error": {
+            "code": "unknown_function",
+            "message": "Unknown function: tone"
+          },
+          "ok": false
+        }
+      },
+      "MCP": {
+        "passed": false,
+        "issues": [
+          "Unexpected error: {'code': 'unknown_function', 'message': 'Unknown function: tone'}"
+        ],
+        "reply": {
+          "id": "gain-list",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"code\":\"unknown_function\",\"message\":\"Unknown function: tone\"}",
+                "type": "text"
+              }
+            ],
+            "isError": true,
+            "structuredContent": {
+              "error": {
+                "code": "unknown_function",
+                "message": "Unknown function: tone"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "paired-lists",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "tone([40,400,4000],[2,1,1/10])"
+        }
+      },
+      "expected": {
+        "list": [
+          {
+            "tone": {
+              "frequency": "40",
+              "gain": "2"
+            }
+          },
+          {
+            "tone": {
+              "frequency": "400",
+              "gain": "1"
+            }
+          },
+          {
+            "tone": {
+              "frequency": "4000",
+              "gain": "1/10"
+            }
+          }
+        ]
+      },
+      "CLI": {
+        "passed": false,
+        "issues": [
+          "Unexpected error: {'code': 'unknown_function', 'message': 'Unknown function: tone'}"
+        ],
+        "reply": {
+          "error": {
+            "code": "unknown_function",
+            "message": "Unknown function: tone"
+          },
+          "ok": false
+        }
+      },
+      "MCP": {
+        "passed": false,
+        "issues": [
+          "Unexpected error: {'code': 'unknown_function', 'message': 'Unknown function: tone'}"
+        ],
+        "reply": {
+          "id": "paired-lists",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"code\":\"unknown_function\",\"message\":\"Unknown function: tone\"}",
+                "type": "text"
+              }
+            ],
+            "isError": true,
+            "structuredContent": {
+              "error": {
+                "code": "unknown_function",
+                "message": "Unknown function: tone"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "nested-list",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "tone([[40],[400]],1/2)"
+        }
+      },
+      "expected": {
+        "list": [
+          {
+            "list": [
+              {
+                "tone": {
+                  "frequency": "40",
+                  "gain": "1/2"
+                }
+              }
+            ]
+          },
+          {
+            "list": [
+              {
+                "tone": {
+                  "frequency": "400",
+                  "gain": "1/2"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "CLI": {
+        "passed": false,
+        "issues": [
+          "Unexpected error: {'code': 'unknown_function', 'message': 'Unknown function: tone'}"
+        ],
+        "reply": {
+          "error": {
+            "code": "unknown_function",
+            "message": "Unknown function: tone"
+          },
+          "ok": false
+        }
+      },
+      "MCP": {
+        "passed": false,
+        "issues": [
+          "Unexpected error: {'code': 'unknown_function', 'message': 'Unknown function: tone'}"
+        ],
+        "reply": {
+          "id": "nested-list",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"code\":\"unknown_function\",\"message\":\"Unknown function: tone\"}",
+                "type": "text"
+              }
+            ],
+            "isError": true,
+            "structuredContent": {
+              "error": {
+                "code": "unknown_function",
+                "message": "Unknown function: tone"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "empty-list",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "tone([],1)"
+        }
+      },
+      "expected": {
+        "list": []
+      },
+      "CLI": {
+        "passed": false,
+        "issues": [
+          "Unexpected error: {'code': 'unknown_function', 'message': 'Unknown function: tone'}"
+        ],
+        "reply": {
+          "error": {
+            "code": "unknown_function",
+            "message": "Unknown function: tone"
+          },
+          "ok": false
+        }
+      },
+      "MCP": {
+        "passed": false,
+        "issues": [
+          "Unexpected error: {'code': 'unknown_function', 'message': 'Unknown function: tone'}"
+        ],
+        "reply": {
+          "id": "empty-list",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"code\":\"unknown_function\",\"message\":\"Unknown function: tone\"}",
+                "type": "text"
+              }
+            ],
+            "isError": true,
+            "structuredContent": {
+              "error": {
+                "code": "unknown_function",
+                "message": "Unknown function: tone"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "list-dimensions",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "tone([40,400],[1,1,1])"
+        }
+      },
+      "expected": {
+        "error": "dimension_mismatch"
+      },
+      "CLI": {
+        "passed": false,
+        "issues": [
+          "Expected dimension_mismatch, received {'code': 'unknown_function', 'message': 'Unknown function: tone'}"
+        ],
+        "reply": {
+          "error": {
+            "code": "unknown_function",
+            "message": "Unknown function: tone"
+          },
+          "ok": false
+        }
+      },
+      "MCP": {
+        "passed": false,
+        "issues": [
+          "Expected dimension_mismatch, received {'code': 'unknown_function', 'message': 'Unknown function: tone'}"
+        ],
+        "reply": {
+          "id": "list-dimensions",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"code\":\"unknown_function\",\"message\":\"Unknown function: tone\"}",
+                "type": "text"
+              }
+            ],
+            "isError": true,
+            "structuredContent": {
+              "error": {
+                "code": "unknown_function",
+                "message": "Unknown function: tone"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "unselected-invalid",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "if(true,tone(440,1/2),tone(0,-1))"
+        }
+      },
+      "expected": {
+        "tone": {
+          "frequency": "440",
+          "gain": "1/2"
+        }
+      },
+      "CLI": {
+        "passed": false,
+        "issues": [
+          "Unexpected error: {'code': 'unknown_function', 'message': 'Unknown function: tone'}"
+        ],
+        "reply": {
+          "error": {
+            "code": "unknown_function",
+            "message": "Unknown function: tone"
+          },
+          "ok": false
+        }
+      },
+      "MCP": {
+        "passed": false,
+        "issues": [
+          "Unexpected error: {'code': 'unknown_function', 'message': 'Unknown function: tone'}"
+        ],
+        "reply": {
+          "id": "unselected-invalid",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"code\":\"unknown_function\",\"message\":\"Unknown function: tone\"}",
+                "type": "text"
+              }
+            ],
+            "isError": true,
+            "structuredContent": {
+              "error": {
+                "code": "unknown_function",
+                "message": "Unknown function: tone"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "unselected-divide-zero",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "if(false,tone(1/0),tone(440,1/4))"
+        }
+      },
+      "expected": {
+        "tone": {
+          "frequency": "440",
+          "gain": "1/4"
+        }
+      },
+      "CLI": {
+        "passed": false,
+        "issues": [
+          "Unexpected error: {'code': 'unknown_function', 'message': 'Unknown function: tone'}"
+        ],
+        "reply": {
+          "error": {
+            "code": "unknown_function",
+            "message": "Unknown function: tone"
+          },
+          "ok": false
+        }
+      },
+      "MCP": {
+        "passed": false,
+        "issues": [
+          "Unexpected error: {'code': 'unknown_function', 'message': 'Unknown function: tone'}"
+        ],
+        "reply": {
+          "id": "unselected-divide-zero",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"code\":\"unknown_function\",\"message\":\"Unknown function: tone\"}",
+                "type": "text"
+              }
+            ],
+            "isError": true,
+            "structuredContent": {
+              "error": {
+                "code": "unknown_function",
+                "message": "Unknown function: tone"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "selected-invalid",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "if(false,tone(440),tone(0))"
+        }
+      },
+      "expected": {
+        "error": "domain_error"
+      },
+      "CLI": {
+        "passed": false,
+        "issues": [
+          "Expected domain_error, received {'code': 'unknown_function', 'message': 'Unknown function: tone'}"
+        ],
+        "reply": {
+          "error": {
+            "code": "unknown_function",
+            "message": "Unknown function: tone"
+          },
+          "ok": false
+        }
+      },
+      "MCP": {
+        "passed": false,
+        "issues": [
+          "Expected domain_error, received {'code': 'unknown_function', 'message': 'Unknown function: tone'}"
+        ],
+        "reply": {
+          "id": "selected-invalid",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"code\":\"unknown_function\",\"message\":\"Unknown function: tone\"}",
+                "type": "text"
+              }
+            ],
+            "isError": true,
+            "structuredContent": {
+              "error": {
+                "code": "unknown_function",
+                "message": "Unknown function: tone"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "local-variable",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "tone(f,1/4) with f=400"
+        }
+      },
+      "expected": {
+        "tone": {
+          "frequency": "400",
+          "gain": "1/4"
+        }
+      },
+      "CLI": {
+        "passed": false,
+        "issues": [
+          "Unexpected error: {'code': 'unknown_function', 'message': 'Unknown function: tone'}"
+        ],
+        "reply": {
+          "error": {
+            "code": "unknown_function",
+            "message": "Unknown function: tone"
+          },
+          "ok": false
+        }
+      },
+      "MCP": {
+        "passed": false,
+        "issues": [
+          "Unexpected error: {'code': 'unknown_function', 'message': 'Unknown function: tone'}"
+        ],
+        "reply": {
+          "id": "local-variable",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"code\":\"unknown_function\",\"message\":\"Unknown function: tone\"}",
+                "type": "text"
+              }
+            ],
+            "isError": true,
+            "structuredContent": {
+              "error": {
+                "code": "unknown_function",
+                "message": "Unknown function: tone"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "function-parameter",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "beep(400)",
+          "functions": [
+            {
+              "name": "beep",
+              "parameters": [
+                "f"
+              ],
+              "expression": "tone(f,1/4)"
+            }
+          ]
+        }
+      },
+      "expected": {
+        "tone": {
+          "frequency": "400",
+          "gain": "1/4"
+        }
+      },
+      "CLI": {
+        "passed": false,
+        "issues": [
+          "Unexpected error: {'code': 'unknown_function', 'message': 'Unknown function: tone'}"
+        ],
+        "reply": {
+          "error": {
+            "code": "unknown_function",
+            "message": "Unknown function: tone"
+          },
+          "ok": false
+        }
+      },
+      "MCP": {
+        "passed": false,
+        "issues": [
+          "Unexpected error: {'code': 'unknown_function', 'message': 'Unknown function: tone'}"
+        ],
+        "reply": {
+          "id": "function-parameter",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"code\":\"unknown_function\",\"message\":\"Unknown function: tone\"}",
+                "type": "text"
+              }
+            ],
+            "isError": true,
+            "structuredContent": {
+              "error": {
+                "code": "unknown_function",
+                "message": "Unknown function: tone"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "function-override",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "tone(400)",
+          "functions": [
+            {
+              "name": "tone",
+              "parameters": [
+                "f"
+              ],
+              "expression": "f+1"
+            }
+          ]
+        }
+      },
+      "expected": {
+        "exact": "401"
+      },
+      "CLI": {
+        "passed": false,
+        "issues": [
+          "argument should be a string or a Rational instance"
+        ],
+        "reply": {
+          "ok": true,
+          "result": {
+            "exact": true,
+            "text": "401",
+            "value": {
+              "exact": {
+                "_0": {
+                  "denominator": "1",
+                  "numerator": "401"
+                }
+              }
+            }
+          }
+        }
+      },
+      "MCP": {
+        "passed": false,
+        "issues": [
+          "argument should be a string or a Rational instance"
+        ],
+        "reply": {
+          "id": "function-override",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"exact\":true,\"text\":\"401\",\"value\":{\"exact\":{\"_0\":{\"denominator\":\"1\",\"numerator\":\"401\"}}}}",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "exact": true,
+              "text": "401",
+              "value": {
+                "exact": {
+                  "_0": {
+                    "denominator": "1",
+                    "numerator": "401"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "qualified-builtin",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "builtin(tone,400,1/4)",
+          "functions": [
+            {
+              "name": "tone",
+              "parameters": [
+                "f"
+              ],
+              "expression": "f+1"
+            }
+          ]
+        }
+      },
+      "expected": {
+        "tone": {
+          "frequency": "400",
+          "gain": "1/4"
+        }
+      },
+      "CLI": {
+        "passed": false,
+        "issues": [
+          "Unexpected error: {'code': 'unknown_function', 'message': 'Unknown function: tone'}"
+        ],
+        "reply": {
+          "error": {
+            "code": "unknown_function",
+            "message": "Unknown function: tone"
+          },
+          "ok": false
+        }
+      },
+      "MCP": {
+        "passed": false,
+        "issues": [
+          "Unexpected error: {'code': 'unknown_function', 'message': 'Unknown function: tone'}"
+        ],
+        "reply": {
+          "id": "qualified-builtin",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"code\":\"unknown_function\",\"message\":\"Unknown function: tone\"}",
+                "type": "text"
+              }
+            ],
+            "isError": true,
+            "structuredContent": {
+              "error": {
+                "code": "unknown_function",
+                "message": "Unknown function: tone"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "scalar-control",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "20+1"
+        }
+      },
+      "expected": {
+        "exact": "21"
+      },
+      "CLI": {
+        "passed": false,
+        "issues": [
+          "argument should be a string or a Rational instance"
+        ],
+        "reply": {
+          "ok": true,
+          "result": {
+            "exact": true,
+            "text": "21",
+            "value": {
+              "exact": {
+                "_0": {
+                  "denominator": "1",
+                  "numerator": "21"
+                }
+              }
+            }
+          }
+        }
+      },
+      "MCP": {
+        "passed": false,
+        "issues": [
+          "argument should be a string or a Rational instance"
+        ],
+        "reply": {
+          "id": "scalar-control",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"exact\":true,\"text\":\"21\",\"value\":{\"exact\":{\"_0\":{\"denominator\":\"1\",\"numerator\":\"21\"}}}}",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "exact": true,
+              "text": "21",
+              "value": {
+                "exact": {
+                  "_0": {
+                    "denominator": "1",
+                    "numerator": "21"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "verificationIssues": [],
+  "scope": "Fixed nonmusical tone descriptors through actual CLI and MCP; never plays audio. Neither full algebra nor UI acceptance is established.",
+  "version": {
+    "build": "65",
+    "displayName": "Axiom 0.1.0 Beta 1",
+    "version": "0.1.0-beta.1"
+  },
+  "sourceFingerprintAfter": "38b9ce7ae40ad88027c5d34a9a3720fd7d47e87d67c2853daf1f2b7d8fb3189b",
+  "cliPassed": 0,
+  "mcpPassed": 0,
+  "passed": false,
+  "finishedAt": "2026-12-31T08:34:59.893179+00:00"
+}

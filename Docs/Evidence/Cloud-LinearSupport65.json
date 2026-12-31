@@ -1,0 +1,107 @@
+{
+  "schemaVersion": 1,
+  "recordedUTC": "2026-12-31T09:11:09.010653+00:00",
+  "version": {
+    "major": 0,
+    "minor": 1,
+    "patch": 0,
+    "prerelease": [
+      "beta",
+      "1"
+    ],
+    "build": 65,
+    "product": "Axiom",
+    "marketing": "0.1.0",
+    "semver": "0.1.0-beta.1",
+    "tag": "v0.1.0-beta.1",
+    "title": "Axiom 0.1.0 Beta 1",
+    "channel": "beta"
+  },
+  "branch": "codex/cloud-computation-20261231",
+  "parentCommit": "0d42fdeedea0b0289b83cd42f301ca2629f6617c",
+  "sourceFingerprint": "bd6655673357e72868b1541699a73749e60db07729d78c265a234a100a40351b",
+  "platform": "Linux x86_64",
+  "swift": "Swift version 6.2 (swift-6.2-RELEASE)\nTarget: x86_64-unknown-linux-gnu",
+  "commands": [
+    "swift test --parallel --filter 'Geometry|Constraint|ArcIntersection|WorkspaceLinear|WorkspaceRegression|PointArithmetic|Projection|NaturalPrecision' --xunit-output artifacts/linear-tied.xml",
+    "swift build --product axiom",
+    "swift build --product axiom-mcp",
+    "python3 script/test_geometry_linear_projection_reference.py",
+    "python3 script/test_geometry_constraint_residual_reference.py",
+    "python3 script/test_geometry_measurement_reference.py",
+    "python3 script/test_planar_geometry_reference.py",
+    "python3 script/test_arc_intersections_reference.py",
+    "python3 script/test_natural_precision_reference.py"
+  ],
+  "summary": "Integrated 8efd888 with the same stable inline label for both adapters. A new exact-coordinate regression covers premature rounding of a subnormal determinant. The original typed range error and node label are both required. Linux passed 227 XCTest, three Swift Testing cases and the original 18 linear, 17 constraint, 20 range, 152 planar, arc and nine natural command references through both helpers.",
+  "details": {
+    "merged": "8efd8888d9070ac758c5c95f110a4ac17b3746a4",
+    "actualDiagnostic": {
+      "code": "resource_limit",
+      "message": "Geometry Inline / g: The geometry result is outside binary64 range; use exact coordinates or high-precision scalar arithmetic"
+    }
+  },
+  "nativeUIExecuted": false,
+  "releaseAcceptance": "pending",
+  "requirements": {
+    "GEO-002": "Scale homogeneous coefficients before rounding an undersized determinant.",
+    "GEO-016": "Stable failing node and the original resource_limit value survive independent request UUIDs."
+  },
+  "files": [
+    {
+      "path": "artifacts/linear-tied.xml",
+      "bytes": 37489,
+      "sha256": "5393b5d58eded87ad3ec39724cebba94738a01d498bc08330526e90d3a28e5a9"
+    },
+    {
+      "path": "artifacts/linear-tied-swift-testing.xml",
+      "bytes": 603,
+      "sha256": "d315c30f89a77cd0676ef251a9c5559675710637b7ea594787d90ece8f74815b"
+    },
+    {
+      "path": "artifacts/geometry-measurement/LinearReferenceResults.json",
+      "bytes": 138704,
+      "sha256": "9adb3b5cb1bbbd2c6beedfafae2b8840b19e0199d944b106ce32bf411129932b"
+    },
+    {
+      "path": "artifacts/geometry-measurement/ResidualReferenceResults.json",
+      "bytes": 160834,
+      "sha256": "1769322d3f8b87a32f7e7b667d5f13a57d73afe7c47d98bd796ca4529832d125"
+    },
+    {
+      "path": "artifacts/geometry-measurement/ReferenceResults.json",
+      "bytes": 74803,
+      "sha256": "f5113fc1703c089a8f99593c1433c71c8016956d9d963fb98eaf220a08a5810f"
+    },
+    {
+      "path": "artifacts/planar-geometry/ReferenceResults.json",
+      "bytes": 623722,
+      "sha256": "0ca8c5ab2a2075ff616555bc82ac99cfdfc6dfcb88152a9ad43023408ee406e3"
+    },
+    {
+      "path": "artifacts/arc-intersections/ReferenceResults.json",
+      "bytes": 309210,
+      "sha256": "db8f86d6ef1eae12cc90e4d7a5336a589e39eba118ee17d8e45466b908346ac7"
+    },
+    {
+      "path": "artifacts/natural-precision/ReferenceResults.json",
+      "bytes": 165180,
+      "sha256": "03b0456b55335b03d8bd478ba8ad5ada0bf9efa793fa7fa52c2094fc3fe4431e"
+    },
+    {
+      "path": "Docs/Evidence/GeometryStoredLine-Baseline/Summary.json",
+      "bytes": 2407,
+      "sha256": "3637d3d7f7363024bd907249ebd0853134c4379437a76b4b52818f840d9f96c1"
+    },
+    {
+      "path": "logs/linear-tied-first.log",
+      "bytes": 30198,
+      "sha256": "260c3796ffbebf8796d4168ac1bd52ad83d9b9fb894c075a2433ee861a59f1a1"
+    }
+  ],
+  "archive": {
+    "path": "Docs/Evidence/Cloud-LinearSupport65.zip",
+    "sha256": "7f4f63691d46995e04b45abe4c655f496a64a033bfbd742d614731c88e26422e",
+    "bytes": 98666
+  }
+}

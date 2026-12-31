@@ -1,0 +1,134 @@
+{
+  "schemaVersion": 1,
+  "recordedUTC": "2026-12-31T08:18:06.204116+00:00",
+  "version": {
+    "major": 0,
+    "minor": 1,
+    "patch": 0,
+    "prerelease": [
+      "beta",
+      "1"
+    ],
+    "build": 65,
+    "product": "Axiom",
+    "marketing": "0.1.0",
+    "semver": "0.1.0-beta.1",
+    "tag": "v0.1.0-beta.1",
+    "title": "Axiom 0.1.0 Beta 1",
+    "channel": "beta"
+  },
+  "branch": "codex/cloud-computation-20261231",
+  "parentCommit": "cc0ff3d9bea66551ced6d7538384d0a7cb4b48f2",
+  "sourceFingerprint": "c7eccd542f4398ea3c52faf5bf44565f504f0cd8270c00d25076f5e894936752",
+  "platform": "Linux x86_64",
+  "swift": "Swift version 6.2 (swift-6.2-RELEASE)\nTarget: x86_64-unknown-linux-gnu",
+  "commands": [
+    "python3 script/test_release_history.py",
+    "python3 -O /workspace/scratch/invalid-canonical.py",
+    "git ls-remote --tags origin",
+    "python3 script/release_history.py --capture-from airanluo-dot/Axiom --releases artifacts/history65/pages.json --output artifacts/history65/History.json",
+    "python3 -O script/check_repository.py",
+    "python3 script/test_coverage_gate.py",
+    "swift test --parallel --filter 'VersionTests|UpdateSelectionTests|Schema|ResourceBundle|MCPConnection' --xunit-output artifacts/history-65.xml",
+    "swift build --product axiom",
+    "swift build --product axiom-mcp",
+    "python3 script/test_interfaces.py"
+  ],
+  "summary": "Rechecked the real release and tag lists. Neither contains entries, so the first Beta comparison is initial. Linux passed 16 history methods, 11 targeted XCTest cases, interface checks and all 16 coverage controls. The older GitHub CLI rejected --slurp. The revised reader handles consecutive pages, rejects malformed inputs and requires a successful API process. Python -O previously accepted all five invalid version controls. It now rejects all five. The updater no longer offers arbitrary prereleases on the Beta channel.",
+  "details": {
+    "merged": "8eecb43bbc4a9b5d5d5e307323ad5410836c63a3",
+    "gh": "gh version 2.46.0 (2025-01-13 Debian 2.46.0-3)",
+    "initialTestCorrection": "A test used backslash-n in place of a newline between pages. The malformed spelling is now a rejection case and the real newline is accepted.",
+    "actualReleaseGatePassed": false
+  },
+  "nativeUIExecuted": false,
+  "releaseAcceptance": "pending",
+  "requirements": {
+    "RELEASE-001": "Current and historical canonical sources have common explicit validation under normal and optimized interpreters.",
+    "RELEASE-003": "Read-only tag and release snapshots plus synthetic published-build comparisons.",
+    "RELEASE-004": "SemVer numeric ordering through long identifiers.",
+    "RELEASE-005": "Numeric Beta continuity and new-version reset controls.",
+    "RELEASE-007": "Older and equal versions are not offered in either channel.",
+    "RELEASE-008": "Beta filters invalid Beta tags, Alpha and RC entries.",
+    "RELEASE-009": "Stable filters prereleases independently of list order.",
+    "RELEASE-010": "Same-channel comparisons and initial release history. Actual release notes not yet approved.",
+    "RELEASE-013": "Read-only Git and API conflict checks reject existing targets, including drafts. No project tags created."
+  },
+  "files": [
+    {
+      "path": "artifacts/history65/History.json",
+      "bytes": 546,
+      "sha256": "03afd861bf1cbdb57f5e998cb51a3c79d1c15dfee3d2601826b1bb1aae037bae"
+    },
+    {
+      "path": "artifacts/history65/pages.json",
+      "bytes": 9,
+      "sha256": "93a632246f28a39eedc6577fda8be826f662ca408592e96b1b2b26b4256eea3d"
+    },
+    {
+      "path": "artifacts/history65/tags.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "artifacts/history-65.xml",
+      "bytes": 1735,
+      "sha256": "eda1255e24ac61fffb1baf94de53c6209efb90a55701c7fd18517200e4f1a084"
+    },
+    {
+      "path": "artifacts/coverage/CoverageGateResults.json",
+      "bytes": 11636,
+      "sha256": "99884b206c3abc55f065b406cdb3a039c7a130f16b6c184327ec0b1cdf04cf64"
+    },
+    {
+      "path": "artifacts/protocol/InterfaceResults.json",
+      "bytes": 130056,
+      "sha256": "4a6dbdb081efc760b017b8db7f5722064394f8314df0728f2ec6ca33322e3b6a"
+    },
+    {
+      "path": "logs/invalid-canonical.py",
+      "bytes": 595,
+      "sha256": "4035def4d793d28b093435ca706b5d6dff0e7e1bb03b6e3af276376e1864a01b"
+    },
+    {
+      "path": "logs/history65-first.log",
+      "bytes": 2366,
+      "sha256": "9558de3d5d310cbdf120f4f1c33b730bda9b307549de88634fb4b049daefcc6b"
+    },
+    {
+      "path": "logs/history65-final.log",
+      "bytes": 2686,
+      "sha256": "37461990001669b7a63846058091dd84f48dbac64647dd3e0a5518df63243b61"
+    },
+    {
+      "path": "logs/invalid-version-before.log",
+      "bytes": 185,
+      "sha256": "76c14b90c2d63966ca82c2c86b335ee5caaf715d09732052476eb9f98de8bfe8"
+    },
+    {
+      "path": "logs/invalid-version-after.log",
+      "bytes": 257,
+      "sha256": "63837c27c236775c0cbaab0fb505b53ee5b8d9b1e43f414033665954cd802316"
+    },
+    {
+      "path": "logs/update-selection-before.log",
+      "bytes": 4942,
+      "sha256": "3b2fb6a70c13046412d562698d908ab842fdb748880ad18829adee0a56dd8d9e"
+    },
+    {
+      "path": "logs/history-65-first.log",
+      "bytes": 1686,
+      "sha256": "05358f5c4b3174315f0e86126fd27a37252c43eb8c64f0eb7428693bf16bcb2f"
+    },
+    {
+      "path": "logs/history-integrated.log",
+      "bytes": 4131,
+      "sha256": "8db3359fe4a6cbb9119f32350d814eb07bd5376324d1cf63ab69b4702d04e6ba"
+    }
+  ],
+  "archive": {
+    "path": "Docs/Evidence/Cloud-VersionHistory65.zip",
+    "sha256": "5ac1c98c079fcfda89e2f834e5659cbf8d4a15f581c42a3513df88d1c6f7cb9b",
+    "bytes": 19274
+  }
+}

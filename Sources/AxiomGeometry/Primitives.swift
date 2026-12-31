@@ -21,6 +21,13 @@ public struct GeometryPoint: Codable, Equatable, Sendable {
     public init(x: Double, y: Double) { self.x = x; self.y = y }
     public var isFinite: Bool { x.isFinite && y.isFinite }
     public var length: Double { hypot(x, y) }
+    var mathPoint: MathPoint { get throws { try MathPoint([.real(x), .real(y)]) } }
+    init(projecting point: MathPoint) throws {
+        self.init(x: try point.x.requireReal(), y: try point.y.requireReal())
+    }
+    func midpoint(with other: GeometryPoint) throws -> GeometryPoint {
+        try GeometryPoint(projecting: mathPoint.midpoint(with: other.mathPoint))
+    }
     public func distance(to other: GeometryPoint) -> Double { (self - other).length }
     public func dot(_ other: GeometryPoint) -> Double { x * other.x + y * other.y }
     public func cross(_ other: GeometryPoint) -> Double { x * other.y - y * other.x }
@@ -34,18 +41,121 @@ public struct GeometryLine: Codable, Equatable, Sendable {
     public let b: Double
     public let c: Double
     public init(a: Double, b: Double, c: Double) throws {
-        let norm = hypot(a, b)
-        guard [a, b, c].allSatisfy(\.isFinite), norm > 0, norm.isFinite else { throw GeometryError.invalid("A line needs finite coefficients and a nonzero normal.") }
-        let sign = a < 0 || (a == 0 && b < 0) ? -1.0 : 1.0
-        self.a = sign * a / norm; self.b = sign * b / norm; self.c = sign * c / norm
+        guard a.isFinite, b.isFinite, c.isFinite else { throw GeometryError.invalid("Line coefficients must be finite.") }
+        try self.init(normalX: Rational(exactBinary64: a), normalY: Rational(exactBinary64: b),
+                      constant: Rational(exactBinary64: c))
     }
+
+    private enum CodingKeys: String, CodingKey { case a, b, c }
+    public init(from decoder: Decoder) throws {
+        let fields = try decoder.container(keyedBy: CodingKeys.self)
+        let a = try fields.decode(Double.self, forKey: .a)
+        let b = try fields.decode(Double.self, forKey: .b)
+        let c = try fields.decode(Double.self, forKey: .c)
+        guard a.isFinite, b.isFinite, c.isFinite, abs(hypot(a, b) - 1) <= 2 * Double.ulpOfOne else {
+            throw GeometryError.invalid("An encoded line must have a unit normal and a finite offset.")
+        }
+        // Preserve the stored sign (older sources may orient it oppositely)
+        // and avoid accumulating rounding on repeated document reads.
+        self.a = a
+        self.b = b
+        self.c = c
+    }
+
+    package init(normalX x: Rational, normalY y: Rational, constant z: Rational) throws {
+        let square = x*x + y*y
+        guard !square.isZero else { throw GeometryError.invalid("A line needs a nonzero normal.") }
+        let reverse = x < 0 || (x.isZero && y < 0)
+        func projected(_ coefficient: Rational) throws -> Double {
+            if coefficient.isZero { return 0 }
+            let result = try (coefficient * coefficient).divided(by: square).binary64(squareRoot: true)
+            guard result.isFinite, result != 0 else {
+                throw GeometryError.unsupported("A nonzero normalized line coefficient exceeds binary64 range.")
+            }
+            return (coefficient < 0) != reverse ? -result : result
+        }
+        self.a = try projected(x)
+        self.b = try projected(y)
+        self.c = try projected(z)
+    }
+
+    init(normalX a: Rational, normalY b: Rational, through p: GeometryPoint) throws {
+        let offset = try a * Rational(exactBinary64: p.x) + b * Rational(exactBinary64: p.y)
+        try self.init(normalX: a, normalY: b, constant: -offset)
+    }
+
     public init(through first: GeometryPoint, and second: GeometryPoint) throws {
         guard first.isFinite, second.isFinite, first != second else { throw GeometryError.invalid("Two distinct finite points define a line.") }
-        try self.init(a: first.y - second.y, b: second.x - first.x, c: first.x * second.y - second.x * first.y)
+        let a = try Rational(exactBinary64: first.y) - Rational(exactBinary64: second.y)
+        let b = try Rational(exactBinary64: second.x) - Rational(exactBinary64: first.x)
+        try self.init(normalX: a, normalY: b, through: first)
     }
-    public func signedDistance(to point: GeometryPoint) -> Double { a * point.x + b * point.y + c }
-    public func projection(of point: GeometryPoint) -> GeometryPoint { point - GeometryPoint(x: a, y: b) * signedDistance(to: point) }
-    public var origin: GeometryPoint { GeometryPoint(x: -a * c, y: -b * c) }
+
+    static func perpendicularBisector(_ first: GeometryPoint, _ second: GeometryPoint) throws -> Self {
+        let x = try Rational(exactBinary64: first.x), y = try Rational(exactBinary64: first.y)
+        let u = try Rational(exactBinary64: second.x), v = try Rational(exactBinary64: second.y)
+        let c = try ((x - u)*(x + u) + (y - v)*(y + v)).divided(by: 2)
+        return try Self(normalX: u - x, normalY: v - y, constant: c)
+    }
+    /// Throwing measurement for consumers that must distinguish an
+    /// unrepresentable nonzero distance from an exactly satisfied line.
+    public func checkedSignedDistance(to point: GeometryPoint) throws -> Double {
+        try distanceResidual(to: point, tolerance: 0).value
+    }
+
+    func distanceResidual(to point: GeometryPoint, tolerance: Double) throws -> (value: Double, withinTolerance: Bool) {
+        guard point.isFinite else { throw GeometryError.invalid("A line distance requires a finite point.") }
+        let exact = try Rational(exactBinary64: a) * Rational(exactBinary64: point.x)
+            + Rational(exactBinary64: b) * Rational(exactBinary64: point.y)
+            + Rational(exactBinary64: c)
+        let value = try exact.roundedBinary64()
+        guard value.isFinite, value != 0 || exact.isZero else {
+            throw MathError.resourceLimit("The nonzero line distance is outside binary64 range")
+        }
+        if abs(value) == tolerance {
+            let magnitude = exact < 0 ? -exact : exact
+            return (value, try magnitude <= Rational(exactBinary64: tolerance))
+        }
+        return (value, abs(value) < tolerance)
+    }
+    public func signedDistance(to point: GeometryPoint) -> Double {
+        (try? checkedSignedDistance(to: point)) ?? .nan
+    }
+    private static func project(_ value: Rational) throws -> Double {
+        let coordinate = try value.binary64()
+        guard coordinate.isFinite, coordinate != 0 || value.isZero else {
+            throw MathError.resourceLimit("The nonzero line glider result is outside binary64 range")
+        }
+        return coordinate
+    }
+
+    private func parameter(of point: GeometryPoint) throws -> Rational {
+        guard point.isFinite else { throw GeometryError.invalid("A line projection requires finite coordinates.") }
+        let x = try Rational(exactBinary64: point.x), y = try Rational(exactBinary64: point.y)
+        let u = try Rational(exactBinary64: a), v = try Rational(exactBinary64: b)
+        // The base point is parallel to the normal. Eliminating it before
+        // the dot product avoids subtracting opposite maximal coordinates.
+        return try (u * y - v * x).divided(by: u * u + v * v)
+    }
+
+    func closestParameter(to point: GeometryPoint) throws -> Double {
+        try Self.project(parameter(of: point))
+    }
+
+    private func position(_ t: Rational) throws -> GeometryPoint {
+        let u = try Rational(exactBinary64: a), v = try Rational(exactBinary64: b)
+        let offset = try Rational(exactBinary64: -c).divided(by: u * u + v * v)
+        return try GeometryPoint(x: Self.project(u * offset - v * t), y: Self.project(v * offset + u * t))
+    }
+
+    package func point(at parameter: Double) throws -> GeometryPoint {
+        try position(Rational(exactBinary64: parameter))
+    }
+
+    public func projection(of point: GeometryPoint) -> GeometryPoint {
+        (try? position(parameter(of: point))) ?? .init(x: .nan, y: .nan)
+    }
+    public var origin: GeometryPoint { projection(of: .init(x: 0, y: 0)) }
     public var direction: GeometryPoint { GeometryPoint(x: -b, y: a) }
 }
 public struct GeometrySegment: Codable, Equatable, Sendable {
@@ -53,14 +163,66 @@ public struct GeometrySegment: Codable, Equatable, Sendable {
     public var end: GeometryPoint
     public init(start: GeometryPoint, end: GeometryPoint) { self.start = start; self.end = end }
     public var length: Double { start.distance(to: end) }
-    public func point(at parameter: Double) -> GeometryPoint { start * (1 - parameter) + end * parameter }
+    public func interpolated(at parameter: Double) throws -> GeometryPoint {
+        guard start.isFinite, end.isFinite, parameter.isFinite else {
+            throw GeometryError.invalid("Segment interpolation requires finite coordinates and parameter.")
+        }
+        // Coordinate arithmetic, range checks and preserved real zero bits
+        // all belong to the same shared interpolation used by typed gliders.
+        let segment = try MathSegment(start: start.mathPoint, end: end.mathPoint)
+        return try GeometryPoint(projecting: segment.interpolated(at: .real(parameter)))
+    }
+    public func point(at parameter: Double) -> GeometryPoint {
+        (try? interpolated(at: parameter)) ?? GeometryPoint(x: .nan, y: .nan)
+    }
+    public func closestParameter(to point: GeometryPoint) throws -> Double {
+        guard start != end else { throw GeometryError.invalid("Cannot drag a glider on a zero-length segment.") }
+        return try MathSegment(start: start.mathPoint, end: end.mathPoint)
+            .closestParameter(to: point.mathPoint).requireReal()
+    }
 }
 public struct GeometryRay: Codable, Equatable, Sendable {
     public let origin: GeometryPoint
     public let direction: GeometryPoint
     public init(origin: GeometryPoint, direction: GeometryPoint) throws {
-        guard origin.isFinite, direction.isFinite, direction.length > 0 else { throw GeometryError.invalid("A ray needs a finite origin and a nonzero direction.") }
-        self.origin = origin; self.direction = direction * (1 / direction.length)
+        guard origin.isFinite, direction.isFinite, direction.x != 0 || direction.y != 0 else {
+            throw GeometryError.invalid("A ray needs a finite origin and a nonzero direction.")
+        }
+        self.origin = origin
+        let unit = try GeometryPoint(projecting: MathVector(displacement: direction.mathPoint).unitDisplacement)
+        self.direction = try Self.preservingAxes(unit, original: direction)
+    }
+
+    public init(origin: GeometryPoint, through: GeometryPoint) throws {
+        guard origin.isFinite, through.isFinite, origin != through else {
+            throw GeometryError.invalid("Two distinct finite points define a ray.")
+        }
+        // Subtraction of opposite finite endpoints can overflow. The
+        // anchored vector forms both differences in the shared exact kernel.
+        let displacement = try MathVector(start: origin.mathPoint, end: through.mathPoint)
+        let unit = try GeometryPoint(projecting: displacement.unitDisplacement)
+        self.origin = origin
+        self.direction = try Self.preservingAxes(unit, original: through - origin)
+    }
+
+    private enum CodingKeys: String, CodingKey { case origin, direction }
+    public init(from decoder: Decoder) throws {
+        let fields = try decoder.container(keyedBy: CodingKeys.self)
+        let origin = try fields.decode(GeometryPoint.self, forKey: .origin)
+        let direction = try fields.decode(GeometryPoint.self, forKey: .direction)
+        guard origin.isFinite, direction.isFinite, abs(direction.length - 1) <= 2 * Double.ulpOfOne else {
+            throw GeometryError.invalid("An encoded ray must contain a finite origin and a unit direction.")
+        }
+        self.origin = origin
+        self.direction = direction
+    }
+
+    private static func preservingAxes(_ projected: GeometryPoint, original: GeometryPoint) throws -> GeometryPoint {
+        guard projected.isFinite, projected.x != 0 || original.x == 0, projected.y != 0 || original.y == 0 else {
+            throw GeometryError.unsupported("A nonzero unit ray component falls outside binary64 range.")
+        }
+        return GeometryPoint(x: original.x == 0 ? original.x : projected.x,
+                             y: original.y == 0 ? original.y : projected.y)
     }
 }
 public struct GeometryCircle: Codable, Equatable, Sendable {
@@ -206,9 +368,13 @@ public struct GeometryAngle: Codable, Equatable, Sendable {
     public let second: GeometryPoint
     public let directed: Bool
     public let turns: Int
+    /// Derived once from the validated source, never read from serialized data.
+    public let radians: Double
     public init(first: GeometryPoint, vertex: GeometryPoint, second: GeometryPoint, directed: Bool = false, turns: Int = 0) throws {
         guard first.isFinite, vertex.isFinite, second.isFinite, first != vertex, second != vertex,
               (-1000...1000).contains(turns) else { throw GeometryError.invalid("An angle requires finite points, nonzero rays and bounded full turns.") }
+        self.radians = try MathGeometryObject(kind: directed ? .directedAngle : .angle,
+            points: [first.mathPoint, vertex.mathPoint, second.mathPoint], angleUnit: .radians, turns: turns).radians
         self.first = first; self.vertex = vertex; self.second = second; self.directed = directed; self.turns = turns
     }
     private enum CodingKeys: String, CodingKey { case first, vertex, second, directed, turns }
@@ -218,19 +384,6 @@ public struct GeometryAngle: Codable, Equatable, Sendable {
                       second: c.decode(GeometryPoint.self, forKey: .second), directed: c.decodeIfPresent(Bool.self, forKey: .directed) ?? false,
                       turns: c.decodeIfPresent(Int.self, forKey: .turns) ?? 0)
     }
-    public var radians: Double {
-        func direction(_ point: GeometryPoint) -> GeometryPoint {
-            var difference = point - vertex
-            if !difference.isFinite {
-                let scale = max(abs(point.x), max(abs(point.y), max(abs(vertex.x), abs(vertex.y))))
-                difference = GeometryPoint(x: point.x / scale - vertex.x / scale, y: point.y / scale - vertex.y / scale)
-            }
-            let scale = max(abs(difference.x), abs(difference.y))
-            return GeometryPoint(x: difference.x / scale, y: difference.y / scale)
-        }
-        let a = direction(first), b = direction(second), signed = atan2(a.cross(b), a.dot(b))
-        return (directed ? signed : abs(signed)) + Double(turns) * 2 * .pi
-    }
 }
 
 public enum GeometryValue: Codable, Equatable, Sendable {
@@ -239,44 +392,59 @@ public enum GeometryValue: Codable, Equatable, Sendable {
 }
 
 public enum GeometryMeasurements {
+    static func signedAngle(_ first: GeometryPoint, vertex: GeometryPoint, _ second: GeometryPoint) throws -> Double {
+        guard first.isFinite, second.isFinite, vertex.isFinite, first != vertex, second != vertex else {
+            throw GeometryError.invalid("An angle requires two finite nonzero rays.")
+        }
+        return try MathGeometryObject(kind: .directedAngle, points: [first.mathPoint, vertex.mathPoint, second.mathPoint],
+                                      angleUnit: .radians).radians
+    }
     public static func angle(_ first: GeometryPoint, vertex: GeometryPoint, _ second: GeometryPoint) throws -> Double {
-        let a = first - vertex, b = second - vertex
-        guard a.length > 0, b.length > 0 else { throw GeometryError.invalid("An angle requires two nonzero rays.") }
-        return atan2(abs(a.cross(b)), a.dot(b))
+        abs(try signedAngle(first, vertex: vertex, second))
     }
     public static func directedAngle(_ first: GeometryPoint, vertex: GeometryPoint, _ second: GeometryPoint) throws -> Double {
-        let a = first - vertex, b = second - vertex
-        guard a.length > 0, b.length > 0 else { throw GeometryError.invalid("An angle requires two nonzero rays.") }
-        let value = atan2(a.cross(b), a.dot(b)); return value < 0 ? value + 2 * .pi : value
+        // The direct Geometry API retains its original nonnegative range.
+        let value = try signedAngle(first, vertex: vertex, second)
+        return value < 0 ? value + 2 * .pi : value
+    }
+    private static func polygonMeasurement(_ name: String, _ points: [GeometryPoint]) throws -> Double {
+        let minimum = name == "perimeter" ? 2 : 3
+        guard points.count >= minimum, points.allSatisfy(\.isFinite) else {
+            throw GeometryError.invalid("This polygon measurement needs at least \(minimum) finite vertices.")
+        }
+        return try MathGeometryObject(kind: .polygon, points: points.map { try $0.mathPoint }).planarMeasurement(name)
     }
     public static func signedArea(_ polygon: [GeometryPoint]) throws -> Double {
-        guard polygon.count >= 3, polygon.allSatisfy(\.isFinite) else { throw GeometryError.invalid("A polygon needs at least three finite vertices.") }
-        // Translation avoids cancellation from a large common coordinate origin.
-        let origin = polygon[0]
-        var sum = 0.0
-        for i in polygon.indices { sum += (polygon[i] - origin).cross(polygon[(i + 1) % polygon.count] - origin) }
-        return sum / 2
+        try polygonMeasurement("signedarea", polygon)
     }
-    public static func area(_ polygon: [GeometryPoint]) throws -> Double { abs(try signedArea(polygon)) }
+    public static func area(_ polygon: [GeometryPoint]) throws -> Double {
+        try polygonMeasurement("area", polygon)
+    }
     public static func perimeter(_ polygon: [GeometryPoint]) throws -> Double {
-        guard polygon.count >= 2, polygon.allSatisfy(\.isFinite) else { throw GeometryError.invalid("A perimeter needs at least two finite vertices.") }
-        return polygon.indices.reduce(0) { $0 + polygon[$1].distance(to: polygon[($1 + 1) % polygon.count]) }
+        try polygonMeasurement("perimeter", polygon)
     }
     public static func area(_ value: GeometryValue) throws -> Double {
         switch value {
         case .polygon(let points): try area(points)
-        case .circle(let circle): circle.area
-        case .conic(.ellipse(_, let a, let b, _)): .pi * a * b
+        case .circle(let circle):
+            try MathGeometryObject(kind: .circle, points: [circle.center.mathPoint], parameters: [.real(circle.radius)]).planarMeasurement("area")
+        case .conic(.ellipse(let center, let a, let b, let angle)):
+            try MathGeometryObject(kind: .ellipse, points: [center.mathPoint],
+                                   parameters: [.real(a), .real(b), .real(angle)]).planarMeasurement("area")
+        case .conic(.quadratic(let a, let b, let c, let d, let e, let f)):
+            try MathGeometryObject(kind: .conic, parameters: [a, b, c, d, e, f].map { .real($0) }).planarMeasurement("area")
         default: throw GeometryError.unsupported("This object has no finite enclosed area supported by this operation.")
         }
     }
     public static func length(_ value: GeometryValue) throws -> Double {
         switch value {
-        case .segment(let segment): segment.length
-        case .circle(let circle): circle.circumference
+        case .segment(let segment), .vector(let segment):
+            try segment.start.mathPoint.distance(to: segment.end.mathPoint).requireReal()
+        case .circle(let circle):
+            try MathGeometryObject(kind: .circle, points: [circle.center.mathPoint], parameters: [.real(circle.radius)]).planarMeasurement("perimeter")
         case .arc(let arc): arc.length
         case .polygon(let points): try perimeter(points)
-        default: throw GeometryError.unsupported("This operation requires a segment, circle, arc or polygon.")
+        default: throw GeometryError.unsupported("This operation requires a segment, vector, circle, arc or polygon.")
         }
     }
 }

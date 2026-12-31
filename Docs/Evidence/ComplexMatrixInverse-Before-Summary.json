@@ -1,0 +1,325 @@
+{
+  "schemaVersion": 1,
+  "sourceCommit": "76561cc5795e5fc1c039a4b9b973d1108690a0d7",
+  "sourceFingerprint": "440ba7f660901d408b25483033a039a42be8b5dc32e86a3952929208035a32c4",
+  "branch": "codex/complex-matrix-inverse-20261231",
+  "productBase": "0b2982df582207385ac7de4a5a5e7892cd1fbda2",
+  "sourceIdentity": {
+    "sourceCommit": "76561cc5795e5fc1c039a4b9b973d1108690a0d7",
+    "baseSource": "0b2982df582207385ac7de4a5a5e7892cd1fbda2",
+    "sourceFingerprint": "440ba7f660901d408b25483033a039a42be8b5dc32e86a3952929208035a32c4",
+    "phase": "before",
+    "productDifferencesFromBase": [],
+    "worktreeChanges": [],
+    "system": "Linux",
+    "architecture": "x86_64",
+    "nativeExecuted": false
+  },
+  "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52971962289",
+  "job": "https://github.com/airanluo-dot/Axiom/actions/runs/52971962289/job/164009894633",
+  "phase": "before",
+  "result": "failure",
+  "environment": {
+    "system": "Linux",
+    "architecture": "x86_64",
+    "toolchain": "swift:6.2-noble"
+  },
+  "version": {
+    "build": "68",
+    "displayName": "Axiom 0.1.0 Beta 1",
+    "version": "0.1.0-beta.1"
+  },
+  "xctest": {
+    "count": 30,
+    "passed": 20,
+    "failed": 10,
+    "skipped": 0,
+    "groups": {
+      "AxiomNumericsTests.MatrixRangeReplayTests": 6,
+      "AxiomNumericsTests.SmallEigenTests": 2,
+      "AxiomAutomationTests.ComplexMatrixInverseTests": 11,
+      "AxiomAutomationTests.MatrixBridgeTests": 7,
+      "AxiomAutomationTests.MatrixExpressionTests": 4
+    },
+    "failedMethods": [
+      "AxiomAutomationTests.ComplexMatrixInverseTests.testExtremeFiniteComponentsAndSmallestNonzeroComponent",
+      "AxiomAutomationTests.ComplexMatrixInverseTests.testExactRealCellsAreNotProjectedBeforeComplexInversion",
+      "AxiomAutomationTests.ComplexMatrixInverseTests.testExpandedDenseWorkBudgetIsReportedExplicitly",
+      "AxiomAutomationTests.ComplexMatrixInverseTests.testNondiagonalAndDenseGaussianRationalInverses",
+      "AxiomAutomationTests.ComplexMatrixInverseTests.testScalarAndComplexDiagonalInverses",
+      "AxiomAutomationTests.ComplexMatrixInverseTests.testScalarZeroOrientationsAreRetainedWhereDefinedByTheInput",
+      "AxiomAutomationTests.ComplexMatrixInverseTests.testStructuredOperationPowersAndUserFunctionsShareTheInverse",
+      "AxiomAutomationTests.ComplexMatrixInverseTests.testUnselectedSingularBranchIsNotEvaluated",
+      "AxiomAutomationTests.ComplexMatrixInverseTests.testSingularDimensionsAndRepresentabilityHaveDistinctErrors",
+      "AxiomAutomationTests.ComplexMatrixInverseTests.testOriginalMaximumDimensionIsNotHalvedByInternalRealBlocks"
+    ],
+    "assertionOrErrorRecords": 10,
+    "xmlSHA256": "5ecb5f2c4e3394c9627b14cf2bf0e59a7364ba3a4ff7d988236162a2524adc91"
+  },
+  "caseCount": 32,
+  "cliPassed": 7,
+  "mcpPassed": 7,
+  "passedCases": [
+    "direct-user-inverse-override",
+    "retained-exact-real-inverse",
+    "retained-real-binary64-inverse",
+    "retained-zero-imaginary-input",
+    "invalid-zero-tolerance",
+    "unimplemented-complex-eigen-stays-explicit",
+    "ordinary-real-control-through-evaluator"
+  ],
+  "firstFailure": {
+    "id": "imaginary-unit-scalar",
+    "requirements": [
+      "MAT-008"
+    ],
+    "request": {
+      "operation": "evaluate",
+      "arguments": {
+        "expression": "inverse(matrix([[i]]))"
+      }
+    },
+    "reference": "Independent Gaussian-rational Laplace cofactors; both products with the original matrix are checked exactly.",
+    "sourceValues": [
+      [
+        [
+          "0",
+          "1"
+        ]
+      ]
+    ],
+    "sourceArithmetic": "exact-rational-components",
+    "expected": {
+      "kind": "inverse",
+      "exact": false,
+      "power": 1,
+      "maximumULPs": 0
+    },
+    "CLI": {
+      "passed": false,
+      "issues": [
+        "Unexpected operation error: {'code': 'unsupported_operation', 'message': 'This numerical matrix backend accepts real entries; complex matrix elimination and decomposition require a complex backend.'}"
+      ],
+      "reply": {
+        "error": {
+          "code": "unsupported_operation",
+          "message": "This numerical matrix backend accepts real entries; complex matrix elimination and decomposition require a complex backend."
+        },
+        "ok": false
+      }
+    },
+    "MCP": {
+      "passed": false,
+      "issues": [
+        "Unexpected operation error: {'code': 'unsupported_operation', 'message': 'This numerical matrix backend accepts real entries; complex matrix elimination and decomposition require a complex backend.'}"
+      ],
+      "reply": {
+        "id": "imaginary-unit-scalar",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"code\":\"unsupported_operation\",\"message\":\"This numerical matrix backend accepts real entries; complex matrix elimination and decomposition require a complex backend.\"}",
+              "type": "text"
+            }
+          ],
+          "isError": true,
+          "structuredContent": {
+            "error": {
+              "code": "unsupported_operation",
+              "message": "This numerical matrix backend accepts real entries; complex matrix elimination and decomposition require a complex backend."
+            }
+          }
+        }
+      }
+    },
+    "independentInverse": [
+      [
+        [
+          "0",
+          "-1"
+        ]
+      ]
+    ]
+  },
+  "referenceChecks": [
+    {
+      "sourceCommit": "76561cc5795e5fc1c039a4b9b973d1108690a0d7",
+      "sourceFingerprint": "440ba7f660901d408b25483033a039a42be8b5dc32e86a3952929208035a32c4",
+      "caseCount": 32,
+      "cliPassed": 7,
+      "mcpPassed": 7,
+      "passed": false,
+      "verificationIssues": [],
+      "binarySHA256": {
+        "axiom": "8a212279c3e85e2f933c3aace7234114befa86a9c2e0865623fa2ac4a529bd5a",
+        "axiom-mcp": "76b69a63ce68aec87a97d69ea9d7f68b3bf4ffad2eef9a998306e1122b05f21a"
+      },
+      "adjacentResourceSHA256": {
+        "Axiom_AxiomDocument.resources/function-plugin.schema.json": "a72a2b298e8de0329c8be5a479232ad7c3ddf2e5e159c4a00813c6562c0d9b32",
+        "Axiom_AxiomDocument.resources/geometry.schema.json": "c2cf45e02d93dfedb2e75f195f3920d266a1c790f08ca8fc411d00fa0d5f6637",
+        "Axiom_AxiomDocument.resources/plot-series.schema.json": "6d275f22b0542fd0d5043240153ce7fbdf817ffd0baf8d3c68a27d77337f7f87",
+        "Axiom_AxiomDocument.resources/strokes.schema.json": "cea241c32454bcd975734b93ce1d9ecf42466382c6016609e05a3e881e21183f",
+        "Axiom_AxiomDocument.resources/workspace.schema.json": "7b5c97489c199456e41fe463f97b9c8d01767fd71649977c22aa4c2eb75a896d",
+        "Axiom_AxiomVersion.resources/Version.json": "95c16916f5d1e4df2a2af2300997b3ef9276acc40ca9b23bc56a83caba9063fb"
+      },
+      "requestCounts": null,
+      "path": "artifacts/complex-matrix-inverse/ReferenceResults.json",
+      "sha256": "346e9e1b401ddb64261183cba112c4e848ab5dc6c194d3b4037667ace1361617"
+    },
+    {
+      "sourceCommit": "76561cc5795e5fc1c039a4b9b973d1108690a0d7",
+      "sourceFingerprint": "440ba7f660901d408b25483033a039a42be8b5dc32e86a3952929208035a32c4",
+      "caseCount": 97,
+      "cliPassed": 97,
+      "mcpPassed": 97,
+      "passed": true,
+      "verificationIssues": [],
+      "binarySHA256": {
+        "axiom": "8a212279c3e85e2f933c3aace7234114befa86a9c2e0865623fa2ac4a529bd5a",
+        "axiom-mcp": "76b69a63ce68aec87a97d69ea9d7f68b3bf4ffad2eef9a998306e1122b05f21a"
+      },
+      "adjacentResourceSHA256": {
+        "Axiom_AxiomDocument.resources/function-plugin.schema.json": "a72a2b298e8de0329c8be5a479232ad7c3ddf2e5e159c4a00813c6562c0d9b32",
+        "Axiom_AxiomDocument.resources/geometry.schema.json": "c2cf45e02d93dfedb2e75f195f3920d266a1c790f08ca8fc411d00fa0d5f6637",
+        "Axiom_AxiomDocument.resources/plot-series.schema.json": "6d275f22b0542fd0d5043240153ce7fbdf817ffd0baf8d3c68a27d77337f7f87",
+        "Axiom_AxiomDocument.resources/strokes.schema.json": "cea241c32454bcd975734b93ce1d9ecf42466382c6016609e05a3e881e21183f",
+        "Axiom_AxiomDocument.resources/workspace.schema.json": "7b5c97489c199456e41fe463f97b9c8d01767fd71649977c22aa4c2eb75a896d",
+        "Axiom_AxiomVersion.resources/Version.json": "95c16916f5d1e4df2a2af2300997b3ef9276acc40ca9b23bc56a83caba9063fb"
+      },
+      "requestCounts": null,
+      "path": "artifacts/matrix-operations/ReferenceResults.json",
+      "sha256": "c49456329a24aa2ee8ed6536c089f4edf2f3076f22151893629cd86917df26c9"
+    },
+    {
+      "sourceCommit": "76561cc5795e5fc1c039a4b9b973d1108690a0d7",
+      "sourceFingerprint": "440ba7f660901d408b25483033a039a42be8b5dc32e86a3952929208035a32c4",
+      "caseCount": 124,
+      "cliPassed": 124,
+      "mcpPassed": 124,
+      "passed": true,
+      "verificationIssues": [],
+      "binarySHA256": {
+        "axiom": "8a212279c3e85e2f933c3aace7234114befa86a9c2e0865623fa2ac4a529bd5a",
+        "axiom-mcp": "76b69a63ce68aec87a97d69ea9d7f68b3bf4ffad2eef9a998306e1122b05f21a"
+      },
+      "adjacentResourceSHA256": {
+        "Axiom_AxiomDocument.resources/function-plugin.schema.json": "a72a2b298e8de0329c8be5a479232ad7c3ddf2e5e159c4a00813c6562c0d9b32",
+        "Axiom_AxiomDocument.resources/geometry.schema.json": "c2cf45e02d93dfedb2e75f195f3920d266a1c790f08ca8fc411d00fa0d5f6637",
+        "Axiom_AxiomDocument.resources/plot-series.schema.json": "6d275f22b0542fd0d5043240153ce7fbdf817ffd0baf8d3c68a27d77337f7f87",
+        "Axiom_AxiomDocument.resources/strokes.schema.json": "cea241c32454bcd975734b93ce1d9ecf42466382c6016609e05a3e881e21183f",
+        "Axiom_AxiomDocument.resources/workspace.schema.json": "7b5c97489c199456e41fe463f97b9c8d01767fd71649977c22aa4c2eb75a896d",
+        "Axiom_AxiomVersion.resources/Version.json": "95c16916f5d1e4df2a2af2300997b3ef9276acc40ca9b23bc56a83caba9063fb"
+      },
+      "requestCounts": null,
+      "path": "artifacts/matrix-range/ReferenceResults.json",
+      "sha256": "6588033729075f02764579b147b8e6d4a2a3a80046807a6d39f5b7130d81f18d"
+    },
+    {
+      "sourceCommit": "76561cc5795e5fc1c039a4b9b973d1108690a0d7",
+      "sourceFingerprint": "440ba7f660901d408b25483033a039a42be8b5dc32e86a3952929208035a32c4",
+      "caseCount": 20,
+      "cliPassed": 20,
+      "mcpPassed": 20,
+      "passed": true,
+      "verificationIssues": [],
+      "binarySHA256": {
+        "axiom": "8a212279c3e85e2f933c3aace7234114befa86a9c2e0865623fa2ac4a529bd5a",
+        "axiom-mcp": "76b69a63ce68aec87a97d69ea9d7f68b3bf4ffad2eef9a998306e1122b05f21a"
+      },
+      "adjacentResourceSHA256": {
+        "Axiom_AxiomDocument.resources/function-plugin.schema.json": "a72a2b298e8de0329c8be5a479232ad7c3ddf2e5e159c4a00813c6562c0d9b32",
+        "Axiom_AxiomDocument.resources/geometry.schema.json": "c2cf45e02d93dfedb2e75f195f3920d266a1c790f08ca8fc411d00fa0d5f6637",
+        "Axiom_AxiomDocument.resources/plot-series.schema.json": "6d275f22b0542fd0d5043240153ce7fbdf817ffd0baf8d3c68a27d77337f7f87",
+        "Axiom_AxiomDocument.resources/strokes.schema.json": "cea241c32454bcd975734b93ce1d9ecf42466382c6016609e05a3e881e21183f",
+        "Axiom_AxiomDocument.resources/workspace.schema.json": "7b5c97489c199456e41fe463f97b9c8d01767fd71649977c22aa4c2eb75a896d",
+        "Axiom_AxiomVersion.resources/Version.json": "95c16916f5d1e4df2a2af2300997b3ef9276acc40ca9b23bc56a83caba9063fb"
+      },
+      "requestCounts": null,
+      "path": "artifacts/small-eigen/ReferenceResults.json",
+      "sha256": "116d89ff1b9544dcdd52605989b37d870feb5f712cb17eeeb00ea69e4593b0c5"
+    },
+    {
+      "sourceCommit": "76561cc5795e5fc1c039a4b9b973d1108690a0d7",
+      "sourceFingerprint": "440ba7f660901d408b25483033a039a42be8b5dc32e86a3952929208035a32c4",
+      "caseCount": 32,
+      "cliPassed": 32,
+      "mcpPassed": 32,
+      "passed": true,
+      "verificationIssues": [],
+      "binarySHA256": {
+        "axiom": "8a212279c3e85e2f933c3aace7234114befa86a9c2e0865623fa2ac4a529bd5a",
+        "axiom-mcp": "76b69a63ce68aec87a97d69ea9d7f68b3bf4ffad2eef9a998306e1122b05f21a"
+      },
+      "adjacentResourceSHA256": {
+        "Axiom_AxiomDocument.resources/function-plugin.schema.json": "a72a2b298e8de0329c8be5a479232ad7c3ddf2e5e159c4a00813c6562c0d9b32",
+        "Axiom_AxiomDocument.resources/geometry.schema.json": "c2cf45e02d93dfedb2e75f195f3920d266a1c790f08ca8fc411d00fa0d5f6637",
+        "Axiom_AxiomDocument.resources/plot-series.schema.json": "6d275f22b0542fd0d5043240153ce7fbdf817ffd0baf8d3c68a27d77337f7f87",
+        "Axiom_AxiomDocument.resources/strokes.schema.json": "cea241c32454bcd975734b93ce1d9ecf42466382c6016609e05a3e881e21183f",
+        "Axiom_AxiomDocument.resources/workspace.schema.json": "7b5c97489c199456e41fe463f97b9c8d01767fd71649977c22aa4c2eb75a896d",
+        "Axiom_AxiomVersion.resources/Version.json": "95c16916f5d1e4df2a2af2300997b3ef9276acc40ca9b23bc56a83caba9063fb"
+      },
+      "requestCounts": null,
+      "path": "artifacts/list-control-reference/ReferenceResults.json",
+      "sha256": "a2e15ccdbb6c96db6c24c91ba4b0c29dd6365fc261f6143b0d44683f532fb057"
+    }
+  ],
+  "binarySHA256": {
+    "axiom": "8a212279c3e85e2f933c3aace7234114befa86a9c2e0865623fa2ac4a529bd5a",
+    "axiom-mcp": "76b69a63ce68aec87a97d69ea9d7f68b3bf4ffad2eef9a998306e1122b05f21a"
+  },
+  "adjacentResourceSHA256": {
+    "Axiom_AxiomDocument.resources/function-plugin.schema.json": "a72a2b298e8de0329c8be5a479232ad7c3ddf2e5e159c4a00813c6562c0d9b32",
+    "Axiom_AxiomDocument.resources/geometry.schema.json": "c2cf45e02d93dfedb2e75f195f3920d266a1c790f08ca8fc411d00fa0d5f6637",
+    "Axiom_AxiomDocument.resources/plot-series.schema.json": "6d275f22b0542fd0d5043240153ce7fbdf817ffd0baf8d3c68a27d77337f7f87",
+    "Axiom_AxiomDocument.resources/strokes.schema.json": "cea241c32454bcd975734b93ce1d9ecf42466382c6016609e05a3e881e21183f",
+    "Axiom_AxiomDocument.resources/workspace.schema.json": "7b5c97489c199456e41fe463f97b9c8d01767fd71649977c22aa4c2eb75a896d",
+    "Axiom_AxiomVersion.resources/Version.json": "95c16916f5d1e4df2a2af2300997b3ef9276acc40ca9b23bc56a83caba9063fb"
+  },
+  "fixedSHA256": {
+    "Docs/ValidationCases/ComplexMatrixInverse.json": "c03baf03ef50b0ef695ab6aecabce3ba0d488fed9db435d50a87b2bdf4719504",
+    "script/test_complex_matrix_inverse_reference.py": "5207e4e934f6a6df79dc30153a8035cc536113d63e76e51c4ef73031227a26c4",
+    "Tests/AxiomAutomationTests/ComplexMatrixInverseTests.swift": "ad66d52c5ebc6c1d75182f51e85c89356ae312185ac183224592e0c9fc9402be",
+    "Tests/AxiomAutomationTests/MatrixExpressionTests.swift": "74cf6abc99d5b44b1644afc44b33ba9b41fdbb397e37184974bd995468bea239",
+    "Tests/AxiomNumericsTests/MatrixRangeReplayTests.swift": "231ff36cc97d170d2595803853775ca3d3ffe35628b14effcc63bdbe1609ec5b",
+    "Tests/AxiomNumericsTests/SmallEigenTests.swift": "9c32b35c2233b6864dbf5a25dac6c10aaa9fbc467b8ee2d1921dd92a0922c568",
+    "Docs/ValidationCases/MatrixOperations.json": "3b30977e7cf48b5aa71fb1da31d690daea6cd62bac3b03575c79cacea38f8f4a",
+    "Docs/ValidationCases/MatrixRange.json": "149a7cfb4057f608691ee7a91be7dde8024eea6413e4d43460214c8abb1f834c",
+    "Docs/ValidationCases/SmallEigen.json": "23a255fd4bda320e10651ffdaa226807ecdcc43e70de12ee95fc9e05e5403b64",
+    "Docs/ValidationCases/ListControl.json": "adca54557c8a5c2e19d9140d41ab452f1adca62d89ae34038bc551c3a0ffb2b7"
+  },
+  "referenceVerificationIssues": [],
+  "collectorVerificationIssues": [
+    "Reference did not pass: artifacts/complex-matrix-inverse/ReferenceResults.json",
+    "A fixed reference case set is incomplete or failed: artifacts/complex-matrix-inverse/ReferenceResults.json"
+  ],
+  "artifact": {
+    "id": 18333058088,
+    "name": "ComplexMatrixInverse-76561cc5795e5fc1c039a4b9b973d1108690a0d7",
+    "size_in_bytes": 121020,
+    "url": "https://api.github.com/repos/airanluo-dot/Axiom/actions/artifacts/18333058088",
+    "archive_download_url": "https://api.github.com/repos/airanluo-dot/Axiom/actions/artifacts/18333058088/zip",
+    "expired": false,
+    "created_at": "2026-12-31T13:26:29Z",
+    "expires_at": "2027-01-14T13:26:29Z",
+    "updated_at": "2026-12-31T13:26:29Z",
+    "digest": "sha256:6899df648b19645c2569e597283987b53cb4bc777fba88e48a1ed480e41f941a",
+    "workflow_run": {
+      "id": 52971962289,
+      "repository_id": 1518101032,
+      "head_repository_id": 1518101032,
+      "head_branch": "codex/complex-matrix-inverse-20261231",
+      "head_sha": "76561cc5795e5fc1c039a4b9b973d1108690a0d7"
+    }
+  },
+  "completeJobLogCharacters": 559445,
+  "rawFiles": [
+    "Docs/Evidence/ComplexMatrixInverse-Before.log",
+    "Docs/Evidence/ComplexMatrixInverse-Before-Reference.json",
+    "Docs/Evidence/ComplexMatrixInverse-Before-Validation.json",
+    "Docs/Evidence/ComplexMatrixInverse-Before-Tests.xml"
+  ],
+  "nativeMacExecuted": false,
+  "fullFeatureAcceptance": false,
+  "scope": "Actual unchanged-product Linux baseline against strict Build 68. Seven protocol controls pass; 25 requested complex inverse/error cases fail. Nineteen retained XCTest and the new cancellation control pass. No setup/transport failure substitutes for the observed mathematical limitation."
+}

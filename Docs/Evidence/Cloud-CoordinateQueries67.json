@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 1,
+  "recordedUTC": "2026-12-31T12:47:58.053414+00:00",
+  "version": {
+    "major": 0,
+    "minor": 1,
+    "patch": 0,
+    "prerelease": [
+      "beta",
+      "1"
+    ],
+    "build": 67,
+    "product": "Axiom",
+    "marketing": "0.1.0",
+    "semver": "0.1.0-beta.1",
+    "tag": "v0.1.0-beta.1",
+    "title": "Axiom 0.1.0 Beta 1",
+    "channel": "beta"
+  },
+  "branch": "codex/cloud-computation-20261231",
+  "parentCommit": "46c54e9e5cdd55d93d3ca2196dcc6258060a375f",
+  "sourceFingerprint": "3380b56aba236220e8e42e29acebe218b7f6390d5db510003f60f3f0504cba7e",
+  "platform": "Linux x86_64",
+  "swift": "Swift version 6.2 (swift-6.2-RELEASE)\nTarget: x86_64-unknown-linux-gnu",
+  "commands": [
+    "python3 script/test_native_component_host.py --self-test",
+    "TMPDIR=<selected-link> python3 script/test_native_component_host.py --self-test",
+    "python3 script/test_native_component_host.py --check-configuration",
+    "python3 script/test_native_student_ui.py --check-configuration",
+    "swiftc -frontend -parse -target arm64-apple-macosx27.0 Tests/AxiomAppTests/NativePointReadoutTests.swift",
+    "actionlint .github/workflows/native-component-host.yml"
+  ],
+  "summary": "The separate be268ee Xcode host activated a real application and its clipboard check succeeded. All 32 AX walks reached six objects and returned no matching readouts. The revised probe retains the original traversals and adds public screen-coordinate accessibility hit tests and actual AX parent queries. It never inserts fields into the result based on the view hierarchy. Source guards confirmed all three test bodies were byte-identical. Seven verifier controls passed with both regular and symlinked temporary roots.",
+  "details": {
+    "previousRun": "https://github.com/airanluo-dot/Axiom/actions/runs/52966177405/job/163990819475",
+    "sourceOfPreviousProbeRecords": "be268eed08f0fd230670f5ff0f08ca8164519e47",
+    "previousWalkCount": 32,
+    "sourceOfRecords": "Decoded AXIOM_COMPONENT_HOST_PROBES from the completed job log. The separate large xcresult archive was not downloaded."
+  },
+  "nativeUIExecuted": false,
+  "releaseAcceptance": "pending",
+  "requirements": {
+    "NATIVE-011": "The real app-host result remains a failure. Probe queries, actual window targets and diagnostics were updated, with no physical VoiceOver claim."
+  },
+  "files": [
+    {
+      "path": "logs/earlier-probes.json",
+      "bytes": 45290,
+      "sha256": "f309ccbb79045f50fcab826c40c9e04a468da984adf0ddac1d1d5f3679d52154"
+    },
+    {
+      "path": "logs/scheme.json",
+      "bytes": 392,
+      "sha256": "3317e1cc36469fdd38d60950a41eef4a870323440b24a5c3e7034c6200eac22a"
+    },
+    {
+      "path": "logs/scoped.log",
+      "bytes": 2391,
+      "sha256": "b80d22a49ac82b64803f96706f7dc989298401d7dffb58a0c617118166a8d451"
+    },
+    {
+      "path": "logs/student.json",
+      "bytes": 308,
+      "sha256": "441065b27e9193ba7e08c03dc6360efe0a35205881c6b059b446c9692f3baeae"
+    },
+    {
+      "path": "logs/tests.log",
+      "bytes": 2391,
+      "sha256": "b80d22a49ac82b64803f96706f7dc989298401d7dffb58a0c617118166a8d451"
+    },
+    {
+      "path": "artifacts/native-component-gates/Source.json",
+      "bytes": 1176,
+      "sha256": "9d43dafc1c34f9e5c7fa209df5fe49f2494d62c17d98e932309521a1fbee9838"
+    }
+  ],
+  "archive": {
+    "path": "Docs/Evidence/Cloud-CoordinateQueries67.zip",
+    "sha256": "6b435d250bafa833303cb863c1f7ea1c22f95c722b35f9a5e3f935f174274410",
+    "bytes": 8026
+  }
+}

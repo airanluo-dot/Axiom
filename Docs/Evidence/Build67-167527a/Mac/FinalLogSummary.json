@@ -1,0 +1,410 @@
+{
+  "schemaVersion": 1,
+  "sourceRun": 52951897364,
+  "sourceJob": 163943342003,
+  "sourceCommit": "167527a95b0ff98939e7d5c4b440c1e97d31e1d1",
+  "conclusion": "failure",
+  "rawLog": {
+    "path": "Mac/Job.log",
+    "gitBlob": "98041524e1f323d3dca13f7d9be2daa16f5ad7ca",
+    "UTF8Bytes": 2108995,
+    "SHA256": "80bf8f57af28af51fe3a22c894971965fb40bc98361547072a17366a58fd6a33"
+  },
+  "originalXMLAvailable": true,
+  "verifiedXMLCounts": {
+    "XCTest": {
+      "tests": 1410,
+      "unique": 1410,
+      "failures": 8,
+      "errors": 0,
+      "skipped": 0
+    },
+    "SwiftTesting": {
+      "tests": 135,
+      "unique": 135,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  },
+  "failedMethodsFromOriginalLog": [
+    {
+      "text": "Test Case '-[AxiomAppTests.NativePointReadoutTests testHostedPointReadoutPreservesUpdatedNamesSignedZeroAndFullPrecision]' failed (2.936 seconds).",
+      "line": 8412,
+      "method": "-[AxiomAppTests.NativePointReadoutTests testHostedPointReadoutPreservesUpdatedNamesSignedZeroAndFullPrecision]"
+    },
+    {
+      "text": "Test Case '-[AxiomAppTests.NativePointReadoutTests testHostedPointReadoutHasNativeAXLabelValueAndSelectableCoordinates]' failed (3.266 seconds).",
+      "line": 8491,
+      "method": "-[AxiomAppTests.NativePointReadoutTests testHostedPointReadoutHasNativeAXLabelValueAndSelectableCoordinates]"
+    },
+    {
+      "text": "Test Case '-[AxiomDocumentTests.DocumentListingTests testHiddenFilesAndDirectoriesKeepExistingEnumerationSemantics]' failed (0.202 seconds).",
+      "line": 8522,
+      "method": "-[AxiomDocumentTests.DocumentListingTests testHiddenFilesAndDirectoriesKeepExistingEnumerationSemantics]"
+    },
+    {
+      "text": "Test Case '-[AxiomDocumentTests.DocumentListingTests testFileSymlinkRetainsItsNameWithoutFollowingDirectoryLinks]' failed (0.199 seconds).",
+      "line": 8536,
+      "method": "-[AxiomDocumentTests.DocumentListingTests testFileSymlinkRetainsItsNameWithoutFollowingDirectoryLinks]"
+    },
+    {
+      "text": "Test Case '-[AxiomDocumentTests.DocumentListingTests testListingDoesNotDecodeAnInProgressRegularDocument]' failed (0.224 seconds).",
+      "line": 8551,
+      "method": "-[AxiomDocumentTests.DocumentListingTests testListingDoesNotDecodeAnInProgressRegularDocument]"
+    },
+    {
+      "text": "Test Case '-[AxiomDocumentTests.DocumentListingTests testNonrecursiveReturnsFilesWithoutDirectoriesNamedAxiom]' failed (0.129 seconds).",
+      "line": 8564,
+      "method": "-[AxiomDocumentTests.DocumentListingTests testNonrecursiveReturnsFilesWithoutDirectoriesNamedAxiom]"
+    },
+    {
+      "text": "Test Case '-[AxiomDocumentTests.DocumentListingTests testRecursiveReturnsDescendantsWithoutDocumentNamedDirectories]' failed (0.113 seconds).",
+      "line": 8577,
+      "method": "-[AxiomDocumentTests.DocumentListingTests testRecursiveReturnsDescendantsWithoutDocumentNamedDirectories]"
+    },
+    {
+      "text": "Test Case '-[AxiomAutomationTests.DocumentListScopeTests testOnlyUsableAliasesAreReturnedAndDepthIsExplicit]' failed (0.929 seconds).",
+      "line": 8591,
+      "method": "-[AxiomAutomationTests.DocumentListScopeTests testOnlyUsableAliasesAreReturnedAndDepthIsExplicit]"
+    }
+  ],
+  "failedAssertionRecords": 110,
+  "assertionsByFile": {
+    "AxiomAppTests/NativePointReadoutTests.swift": {
+      "assertionLines": {
+        "16": 1,
+        "23": 16,
+        "24": 16,
+        "25": 16,
+        "33": 1,
+        "34": 1,
+        "58": 16,
+        "59": 16,
+        "60": 16
+      },
+      "count": 99
+    },
+    "AxiomDocumentTests/DocumentListingTests.swift": {
+      "assertionLines": {
+        "30": 1,
+        "42": 1,
+        "54": 1,
+        "55": 1,
+        "56": 1,
+        "68": 1,
+        "69": 1,
+        "78": 1,
+        "79": 1
+      },
+      "count": 9
+    },
+    "AxiomAutomationTests/DocumentListScopeTests.swift": {
+      "assertionLines": {
+        "27": 2
+      },
+      "count": 2
+    }
+  },
+  "referenceScriptLogEntries": [
+    {
+      "text": "test_interfaces.py: exit 0",
+      "line": 9914
+    },
+    {
+      "text": "test_installed_examples_reference.py: exit 0",
+      "line": 9915
+    },
+    {
+      "text": "test_precision_reference.py: exit 0",
+      "line": 9916
+    },
+    {
+      "text": "test_rational_projection_reference.py: exit 0",
+      "line": 9917
+    },
+    {
+      "text": "test_scientific_functions_reference.py: exit 0",
+      "line": 9918
+    },
+    {
+      "text": "test_linear_algebra_reference.py: exit 0",
+      "line": 9919
+    },
+    {
+      "text": "test_matrix_operations_reference.py: exit 0",
+      "line": 9920
+    },
+    {
+      "text": "test_matrix_input_reference.py: exit 0",
+      "line": 9921
+    },
+    {
+      "text": "test_distribution_moments_reference.py: exit 0",
+      "line": 9922
+    },
+    {
+      "text": "test_distribution_density_reference.py: exit 0",
+      "line": 9923
+    },
+    {
+      "text": "test_normal_tail_reference.py: exit 0",
+      "line": 9924
+    },
+    {
+      "text": "test_normal_interval_reference.py: exit 0",
+      "line": 9925
+    },
+    {
+      "text": "test_inference_reference.py: exit 0",
+      "line": 9926
+    },
+    {
+      "text": "test_descriptive_reference.py: exit 0",
+      "line": 9927
+    },
+    {
+      "text": "test_statistical_plot_fences_reference.py: exit 0",
+      "line": 9928
+    },
+    {
+      "text": "test_statistical_plot_expressions_reference.py: exit 0",
+      "line": 9929
+    },
+    {
+      "text": "test_statistical_bin_edges_reference.py: exit 0",
+      "line": 9930
+    },
+    {
+      "text": "test_statistical_bin_projection_reference.py: exit 0",
+      "line": 9931
+    },
+    {
+      "text": "test_formula_context_reference.py: exit 0",
+      "line": 9932
+    },
+    {
+      "text": "test_recognized_latex_reference.py: exit 0",
+      "line": 9933
+    },
+    {
+      "text": "test_handwriting_diagnostics.py: exit 0",
+      "line": 9934
+    },
+    {
+      "text": "test_scope_boundary_reference.py: exit 0",
+      "line": 9935
+    },
+    {
+      "text": "test_exact_geometry_reference.py: exit 0",
+      "line": 9936
+    },
+    {
+      "text": "test_spatial_entities_reference.py: exit 0",
+      "line": 9937
+    },
+    {
+      "text": "test_complex_hyperbolic_reference.py: exit 0",
+      "line": 9938
+    },
+    {
+      "text": "test_complex_elementary_reference.py: exit 0",
+      "line": 9939
+    },
+    {
+      "text": "test_complex_arithmetic_reference.py: exit 0",
+      "line": 9940
+    },
+    {
+      "text": "test_polynomial_factor_reference.py: exit 0",
+      "line": 9941
+    },
+    {
+      "text": "test_native_polynomial_solve_reference.py: exit 0",
+      "line": 9942
+    },
+    {
+      "text": "test_polynomial_exclusions_reference.py: exit 0",
+      "line": 9943
+    },
+    {
+      "text": "test_quadratic_projection_reference.py: exit 0",
+      "line": 9944
+    },
+    {
+      "text": "test_list_control_reference.py: exit 0",
+      "line": 9945
+    },
+    {
+      "text": "test_conditional_component_shapes.py: exit 0",
+      "line": 9946
+    },
+    {
+      "text": "test_nested_control_shapes.py: exit 0",
+      "line": 9947
+    },
+    {
+      "text": "test_collection_control_shapes.py: exit 0",
+      "line": 9948
+    },
+    {
+      "text": "test_arc_intersections_reference.py: exit 0",
+      "line": 9949
+    },
+    {
+      "text": "test_conic_precision_reference.py: exit 0",
+      "line": 9950
+    },
+    {
+      "text": "test_factored_conic_reference.py: exit 0",
+      "line": 9951
+    },
+    {
+      "text": "test_centered_rank_one_reference.py: exit 0",
+      "line": 9952
+    },
+    {
+      "text": "test_small_eigen_reference.py: exit 0",
+      "line": 9953
+    },
+    {
+      "text": "test_planar_geometry_reference.py: exit 0",
+      "line": 9954
+    },
+    {
+      "text": "test_matrix_quadrature_reference.py: exit 0",
+      "line": 9955
+    },
+    {
+      "text": "test_inference_quantile_reference.py: exit 0",
+      "line": 9956
+    },
+    {
+      "text": "test_matrix_range_reference.py: exit 0",
+      "line": 9957
+    },
+    {
+      "text": "test_radian_reference.py: exit 0",
+      "line": 9958
+    },
+    {
+      "text": "test_graph_contact_reference.py: exit 0",
+      "line": 9959
+    },
+    {
+      "text": "test_reciprocal_domain_reference.py: exit 0",
+      "line": 9960
+    },
+    {
+      "text": "test_elementary_graph_reference.py: exit 0",
+      "line": 9961
+    },
+    {
+      "text": "test_radian_propagation_reference.py: exit 0",
+      "line": 9962
+    },
+    {
+      "text": "test_discrete_distribution_reference.py: exit 0",
+      "line": 9963
+    },
+    {
+      "text": "test_discrete_exact_reference.py: exit 0",
+      "line": 9964
+    },
+    {
+      "text": "test_geometry_measurement_reference.py: exit 0",
+      "line": 9965
+    },
+    {
+      "text": "test_geometry_constraint_residual_reference.py: exit 0",
+      "line": 9966
+    },
+    {
+      "text": "test_geometry_linear_projection_reference.py: exit 0",
+      "line": 9967
+    },
+    {
+      "text": "test_workspace_radians.py: exit 0",
+      "line": 9968
+    },
+    {
+      "text": "test_format_roundtrip_reference.py: exit 0",
+      "line": 9969
+    },
+    {
+      "text": "test_tone_reference.py: exit 0",
+      "line": 9970
+    },
+    {
+      "text": "test_natural_precision_reference.py: exit 0",
+      "line": 9971
+    },
+    {
+      "text": "test_conic_transform_reference.py: exit 0",
+      "line": 9972
+    },
+    {
+      "text": "test_formula_insertion_boundary_reference.py: exit 0",
+      "line": 9973
+    },
+    {
+      "text": "test_drag_source_reference.py: exit 0",
+      "line": 9974
+    },
+    {
+      "text": "test_document_list_reference.py: exit 0",
+      "line": 9975
+    },
+    {
+      "text": "test_statistical_plot_persistence_reference.py: exit 0",
+      "line": 9976
+    },
+    {
+      "text": "test_student_workflow.py: exit 0",
+      "line": 9977
+    }
+  ],
+  "referenceRegistrationMatchesSource": true,
+  "stageSummaries": [
+    {
+      "line": 9984,
+      "text": "{\"sourceCommit\": \"167527a95b0ff98939e7d5c4b440c1e97d31e1d1\", \"caseCount\": 12, \"passedCases\": 12, \"failedCases\": [], \"verificationIssues\": [], \"nativeRenderingExecuted\": true, \"passed\": true}"
+    },
+    {
+      "line": 9991,
+      "text": "Native bundle relocation: passed; receipt: artifacts/native-bundle/RelocationResults.json"
+    },
+    {
+      "line": 9998,
+      "text": "{\"passed\": true, \"networkPolicyCalibrated\": true, \"commandExecuted\": true, \"output\": \"/Users/runner/work/Axiom/Axiom/artifacts/native-offline/relocation/NetworkPolicy.json\", \"error\": null}"
+    },
+    {
+      "line": 10015,
+      "text": "Packaged formula recognition: passed; receipt: artifacts/formula-recognition-bundle/Results.json"
+    },
+    {
+      "line": 10022,
+      "text": "{\"passed\": true, \"networkPolicyCalibrated\": true, \"commandExecuted\": true, \"output\": \"/Users/runner/work/Axiom/Axiom/artifacts/native-offline/recognition/NetworkPolicy.json\", \"error\": null}"
+    },
+    {
+      "line": 10029,
+      "text": "{\"status\": \"processes-completed\", \"commands\": 11, \"failures\": [], \"fullRecognitionAcceptance\": \"not-established\"}"
+    },
+    {
+      "line": 10048,
+      "text": "{\"passed\": true, \"uiTestExecution\": \"passed\", \"output\": \"/Users/runner/work/Axiom/Axiom/artifacts/native-student-ui/NativeStudentUIResults.json\", \"verificationIssues\": []}"
+    }
+  ],
+  "skippedWorkflowSteps": [
+    {
+      "number": 14,
+      "name": "Save verified native dependencies"
+    },
+    {
+      "number": 18,
+      "name": "Save verified formula sources"
+    }
+  ],
+  "scope": "Complete original Mac job log and final jobs API, subsequently cross-checked with original XML members and native Swift log in the repository repack. This failed virtual Mac run does not establish complete feature or physical acceptance.",
+  "originalXMLReadback": "Selected original XML members independently read from the repository repack; see Mac/VerifiedSummary.json and MemberIdentities.json. Original artifact whole-ZIP identity was not claimed."
+}

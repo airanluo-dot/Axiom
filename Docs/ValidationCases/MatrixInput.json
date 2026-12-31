@@ -1,0 +1,1445 @@
+{
+  "schemaVersion": 1,
+  "reference": "https://help.desmos.com/hc/en-us/articles/49219289186317-Matrices",
+  "cases": [
+    {
+      "id": "hash-default-pair",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "#24"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "exact": true,
+        "value": {
+          "matrix": [
+            [
+              {
+                "exact": "0"
+              },
+              {
+                "exact": "0"
+              },
+              {
+                "exact": "0"
+              },
+              {
+                "exact": "0"
+              }
+            ],
+            [
+              {
+                "exact": "0"
+              },
+              {
+                "exact": "0"
+              },
+              {
+                "exact": "0"
+              },
+              {
+                "exact": "0"
+              }
+            ]
+          ]
+        },
+        "requirements": [
+          "MAT-013"
+        ],
+        "reference": "Two explicitly zero-filled rows, four columns."
+      }
+    },
+    {
+      "id": "hash-rectangular",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "#43"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "exact": true,
+        "value": {
+          "matrix": [
+            [
+              {
+                "exact": "0"
+              },
+              {
+                "exact": "0"
+              },
+              {
+                "exact": "0"
+              }
+            ],
+            [
+              {
+                "exact": "0"
+              },
+              {
+                "exact": "0"
+              },
+              {
+                "exact": "0"
+              }
+            ],
+            [
+              {
+                "exact": "0"
+              },
+              {
+                "exact": "0"
+              },
+              {
+                "exact": "0"
+              }
+            ],
+            [
+              {
+                "exact": "0"
+              },
+              {
+                "exact": "0"
+              },
+              {
+                "exact": "0"
+              }
+            ]
+          ]
+        },
+        "requirements": [
+          "MAT-013"
+        ],
+        "reference": "The first digit counts rows, the second columns."
+      }
+    },
+    {
+      "id": "hash-minimum",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "#11"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "exact": true,
+        "value": {
+          "matrix": [
+            [
+              {
+                "exact": "0"
+              }
+            ]
+          ]
+        },
+        "requirements": [
+          "MAT-013"
+        ],
+        "reference": "One row and one column still produce a typed matrix."
+      }
+    },
+    {
+      "id": "hash-transpose",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "#32^T"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "exact": true,
+        "value": {
+          "matrix": [
+            [
+              {
+                "exact": "0"
+              },
+              {
+                "exact": "0"
+              },
+              {
+                "exact": "0"
+              }
+            ],
+            [
+              {
+                "exact": "0"
+              },
+              {
+                "exact": "0"
+              },
+              {
+                "exact": "0"
+              }
+            ]
+          ]
+        },
+        "requirements": [
+          "MAT-009",
+          "MAT-013"
+        ],
+        "reference": "Transposition exchanges the original shape."
+      }
+    },
+    {
+      "id": "hash-index",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "#24[2;4]"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "exact": true,
+        "value": {
+          "exact": "0"
+        },
+        "requirements": [
+          "MAT-013",
+          "MAT-014"
+        ],
+        "reference": "One-based selection of the last cell."
+      }
+    },
+    {
+      "id": "hash-block",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "matrix([[identity(2),#21],[#12,matrix([[3]])]])"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "exact": true,
+        "value": {
+          "matrix": [
+            [
+              {
+                "exact": "1"
+              },
+              {
+                "exact": "0"
+              },
+              {
+                "exact": "0"
+              }
+            ],
+            [
+              {
+                "exact": "0"
+              },
+              {
+                "exact": "1"
+              },
+              {
+                "exact": "0"
+              }
+            ],
+            [
+              {
+                "exact": "0"
+              },
+              {
+                "exact": "0"
+              },
+              {
+                "exact": "3"
+              }
+            ]
+          ]
+        },
+        "requirements": [
+          "MAT-013"
+        ],
+        "reference": "Explicit compatible block dimensions give a 3x3 diagonal."
+      }
+    },
+    {
+      "id": "hash-shadow",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "#12",
+          "functions": [
+            {
+              "name": "matrix",
+              "parameters": [
+                "u"
+              ],
+              "expression": "17"
+            }
+          ]
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "exact": true,
+        "value": {
+          "matrix": [
+            [
+              {
+                "exact": "0"
+              },
+              {
+                "exact": "0"
+              }
+            ]
+          ]
+        },
+        "requirements": [
+          "MAT-013"
+        ],
+        "reference": "The dimension literal retains the standard matrix constructor."
+      }
+    },
+    {
+      "id": "custom-matrix",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "matrix([[1,2]])",
+          "functions": [
+            {
+              "name": "matrix",
+              "parameters": [
+                "u"
+              ],
+              "expression": "17"
+            }
+          ]
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "exact": true,
+        "value": {
+          "exact": "17"
+        },
+        "requirements": [
+          "MAT-013",
+          "SCI-011"
+        ],
+        "reference": "A named user call retains the supplied function."
+      }
+    },
+    {
+      "id": "variable-matrix",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "(matrix+1) with matrix=8"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "exact": true,
+        "value": {
+          "exact": "9"
+        },
+        "requirements": [
+          "MAT-013",
+          "LIST-024"
+        ],
+        "reference": "An explicit variable named matrix keeps its value."
+      }
+    },
+    {
+      "id": "ordinary-default",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "matrix()"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "exact": true,
+        "value": {
+          "matrix": [
+            [
+              {
+                "exact": "0"
+              },
+              {
+                "exact": "0"
+              }
+            ],
+            [
+              {
+                "exact": "0"
+              },
+              {
+                "exact": "0"
+              }
+            ]
+          ]
+        },
+        "requirements": [
+          "MAT-013"
+        ],
+        "reference": "The existing explicit no-argument constructor remains available."
+      }
+    },
+    {
+      "id": "cartesian-add",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "a+b for a=[1…3];b=[1…4]"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "exact": true,
+        "value": {
+          "matrix": [
+            [
+              {
+                "exact": "2"
+              },
+              {
+                "exact": "3"
+              },
+              {
+                "exact": "4"
+              },
+              {
+                "exact": "5"
+              }
+            ],
+            [
+              {
+                "exact": "3"
+              },
+              {
+                "exact": "4"
+              },
+              {
+                "exact": "5"
+              },
+              {
+                "exact": "6"
+              }
+            ],
+            [
+              {
+                "exact": "4"
+              },
+              {
+                "exact": "5"
+              },
+              {
+                "exact": "6"
+              },
+              {
+                "exact": "7"
+              }
+            ]
+          ]
+        },
+        "requirements": [
+          "MAT-013",
+          "LIST-023"
+        ],
+        "reference": "Entry r,c is r+c, with the original row and column axes."
+      }
+    },
+    {
+      "id": "stepped-axis",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "a*b for a=[5,3…-1];b=[0,1/3,1]"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "exact": true,
+        "value": {
+          "matrix": [
+            [
+              {
+                "exact": "0"
+              },
+              {
+                "exact": "5/3"
+              },
+              {
+                "exact": "5"
+              }
+            ],
+            [
+              {
+                "exact": "0"
+              },
+              {
+                "exact": "1"
+              },
+              {
+                "exact": "3"
+              }
+            ],
+            [
+              {
+                "exact": "0"
+              },
+              {
+                "exact": "1/3"
+              },
+              {
+                "exact": "1"
+              }
+            ],
+            [
+              {
+                "exact": "0"
+              },
+              {
+                "exact": "-1/3"
+              },
+              {
+                "exact": "-1"
+              }
+            ]
+          ]
+        },
+        "requirements": [
+          "MAT-013",
+          "LIST-023"
+        ],
+        "reference": "Each descending row value multiplies each exact column scale."
+      }
+    },
+    {
+      "id": "rectangular-identity",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "if(a=b,1,0) for a=[1...2];b=[1...4]"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "exact": true,
+        "value": {
+          "matrix": [
+            [
+              {
+                "exact": "1"
+              },
+              {
+                "exact": "0"
+              },
+              {
+                "exact": "0"
+              },
+              {
+                "exact": "0"
+              }
+            ],
+            [
+              {
+                "exact": "0"
+              },
+              {
+                "exact": "1"
+              },
+              {
+                "exact": "0"
+              },
+              {
+                "exact": "0"
+              }
+            ]
+          ]
+        },
+        "requirements": [
+          "MAT-013",
+          "LIST-023"
+        ],
+        "reference": "A two-by-four Kronecker delta has two diagonal ones."
+      }
+    },
+    {
+      "id": "lexical-axis",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "(a+b for a=[1,2];b=[a,a+1]) with a=10"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "exact": true,
+        "value": {
+          "matrix": [
+            [
+              {
+                "exact": "11"
+              },
+              {
+                "exact": "12"
+              }
+            ],
+            [
+              {
+                "exact": "12"
+              },
+              {
+                "exact": "13"
+              }
+            ]
+          ]
+        },
+        "requirements": [
+          "MAT-013",
+          "LIST-023",
+          "LIST-024"
+        ],
+        "reference": "The second source sees the enclosing a=10 once, not the row binder."
+      }
+    },
+    {
+      "id": "captured-function",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "(f(c)+r for r=[1,2];c=[3,4]) with r=10",
+          "functions": [
+            {
+              "name": "f",
+              "parameters": [
+                "k"
+              ],
+              "expression": "r+k"
+            }
+          ]
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "exact": true,
+        "value": {
+          "matrix": [
+            [
+              {
+                "exact": "14"
+              },
+              {
+                "exact": "15"
+              }
+            ],
+            [
+              {
+                "exact": "15"
+              },
+              {
+                "exact": "16"
+              }
+            ]
+          ]
+        },
+        "requirements": [
+          "MAT-013",
+          "LIST-023",
+          "SCI-011"
+        ],
+        "reference": "A named function captures the global override r=10 while the added row symbol remains local."
+      }
+    },
+    {
+      "id": "nontrivial-fractions",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "1/(r+c) for r=[1,2]; c=[1,2,3]"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "exact": true,
+        "value": {
+          "matrix": [
+            [
+              {
+                "exact": "1/2"
+              },
+              {
+                "exact": "1/3"
+              },
+              {
+                "exact": "1/4"
+              }
+            ],
+            [
+              {
+                "exact": "1/3"
+              },
+              {
+                "exact": "1/4"
+              },
+              {
+                "exact": "1/5"
+              }
+            ]
+          ]
+        },
+        "requirements": [
+          "MAT-013",
+          "LIST-023"
+        ],
+        "reference": "Use exact rational reciprocals for every entry."
+      }
+    },
+    {
+      "id": "matrix-derivation-det",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "det(a+b for a=[1,2];b=[3,4])"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "exact": true,
+        "value": {
+          "exact": "-1"
+        },
+        "requirements": [
+          "MAT-007",
+          "MAT-013"
+        ],
+        "reference": "4*6-5*5=-1."
+      }
+    },
+    {
+      "id": "comprehension-slice",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "(10*x+y for x=[2,3];y=[4,5,6])[2,1;3,1]"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "exact": true,
+        "value": {
+          "matrix": [
+            [
+              {
+                "exact": "36"
+              },
+              {
+                "exact": "34"
+              }
+            ],
+            [
+              {
+                "exact": "26"
+              },
+              {
+                "exact": "24"
+              }
+            ]
+          ]
+        },
+        "requirements": [
+          "MAT-013",
+          "MAT-014"
+        ],
+        "reference": "Select the requested row and column permutation, retaining matrix shape."
+      }
+    },
+    {
+      "id": "comprehension-shadow",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "a+b for a=[1,2];b=[3,4]",
+          "functions": [
+            {
+              "name": "matrix",
+              "parameters": [
+                "u"
+              ],
+              "expression": "17"
+            },
+            {
+              "name": "matrixFor",
+              "parameters": [
+                "u"
+              ],
+              "expression": "41"
+            }
+          ]
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "exact": true,
+        "value": {
+          "matrix": [
+            [
+              {
+                "exact": "4"
+              },
+              {
+                "exact": "5"
+              }
+            ],
+            [
+              {
+                "exact": "5"
+              },
+              {
+                "exact": "6"
+              }
+            ]
+          ]
+        },
+        "requirements": [
+          "MAT-013",
+          "LIST-023",
+          "SCI-011"
+        ],
+        "reference": "The grammatical construct is independent of named matrix and matrixFor overrides."
+      }
+    },
+    {
+      "id": "comprehension-lazy",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "if(r=c,1,1/(r-c)) for r=[1,2];c=[1,2]"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "exact": true,
+        "value": {
+          "matrix": [
+            [
+              {
+                "exact": "1"
+              },
+              {
+                "exact": "-1"
+              }
+            ],
+            [
+              {
+                "exact": "1"
+              },
+              {
+                "exact": "1"
+              }
+            ]
+          ]
+        },
+        "requirements": [
+          "MAT-013",
+          "LIST-023"
+        ],
+        "reference": "The unchosen reciprocal at equal indices must never be evaluated."
+      }
+    },
+    {
+      "id": "comprehension-inactive",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "if(false,(1/0 for r=[1,2];c=[1,2]),7)"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "exact": true,
+        "value": {
+          "exact": "7"
+        },
+        "requirements": [
+          "MAT-013",
+          "LIST-023"
+        ],
+        "reference": "A complete unselected matrix branch does no work."
+      }
+    },
+    {
+      "id": "comprehension-digits",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "a/b for a=[1,2];b=[2,3]",
+          "digits": 55
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "exact": true,
+        "value": {
+          "matrix": [
+            [
+              {
+                "exact": "1/2"
+              },
+              {
+                "exact": "1/3"
+              }
+            ],
+            [
+              {
+                "exact": "1"
+              },
+              {
+                "exact": "2/3"
+              }
+            ]
+          ]
+        },
+        "requirements": [
+          "MAT-013",
+          "SCI-007"
+        ],
+        "reference": "Professional precision retains typed rational matrix arithmetic."
+      }
+    },
+    {
+      "id": "one-row",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "a-b for a=[2];b=[0,1,2]"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "exact": true,
+        "value": {
+          "matrix": [
+            [
+              {
+                "exact": "2"
+              },
+              {
+                "exact": "1"
+              },
+              {
+                "exact": "0"
+              }
+            ]
+          ]
+        },
+        "requirements": [
+          "MAT-013",
+          "LIST-023"
+        ],
+        "reference": "A singleton first axis stays a row."
+      }
+    },
+    {
+      "id": "one-column",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "a-b for a=[0,1,2];b=[2]"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "exact": true,
+        "value": {
+          "matrix": [
+            [
+              {
+                "exact": "-2"
+              }
+            ],
+            [
+              {
+                "exact": "-1"
+              }
+            ],
+            [
+              {
+                "exact": "0"
+              }
+            ]
+          ]
+        },
+        "requirements": [
+          "MAT-013",
+          "LIST-023"
+        ],
+        "reference": "A singleton second axis stays a column."
+      }
+    },
+    {
+      "id": "point-transformation",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "(if(r=c,2,0) for r=[1,2];c=[1,2])*(2,3)"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "exact": true,
+        "value": {
+          "point": [
+            {
+              "exact": "4"
+            },
+            {
+              "exact": "6"
+            }
+          ]
+        },
+        "requirements": [
+          "MAT-003",
+          "MAT-013"
+        ],
+        "reference": "Twice the identity scales both point coordinates."
+      }
+    },
+    {
+      "id": "flat-comma",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "a+b for a=[1,2],b=[3,4]"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "exact": true,
+        "value": {
+          "list": [
+            {
+              "exact": "4"
+            },
+            {
+              "exact": "5"
+            },
+            {
+              "exact": "5"
+            },
+            {
+              "exact": "6"
+            }
+          ]
+        },
+        "requirements": [
+          "LIST-023"
+        ],
+        "reference": "Comma syntax keeps the existing flat Cartesian list."
+      }
+    },
+    {
+      "id": "nested-list-body",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "matrix([a,b] for a=[1,2],b=[3,4])"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "exact": true,
+        "value": {
+          "matrix": [
+            [
+              {
+                "exact": "1"
+              },
+              {
+                "exact": "3"
+              }
+            ],
+            [
+              {
+                "exact": "1"
+              },
+              {
+                "exact": "4"
+              }
+            ],
+            [
+              {
+                "exact": "2"
+              },
+              {
+                "exact": "3"
+              }
+            ],
+            [
+              {
+                "exact": "2"
+              },
+              {
+                "exact": "4"
+              }
+            ]
+          ]
+        },
+        "requirements": [
+          "MAT-013",
+          "LIST-023"
+        ],
+        "reference": "The old comma comprehension with two-cell list bodies still supplies actual matrix rows."
+      }
+    },
+    {
+      "id": "existing-index-semicolon",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "matrix([[1,2],[3,4]])[k for k=[2,1];1]"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "exact": true,
+        "value": {
+          "matrix": [
+            [
+              {
+                "exact": "3"
+              }
+            ],
+            [
+              {
+                "exact": "1"
+              }
+            ]
+          ]
+        },
+        "requirements": [
+          "MAT-014",
+          "LIST-023"
+        ],
+        "reference": "A matrix index semicolon followed by a numeric selector is not an axis binding."
+      }
+    },
+    {
+      "id": "argument-separators",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "if(true;matrix([[7]]);1/0)"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "exact": true,
+        "value": {
+          "matrix": [
+            [
+              {
+                "exact": "7"
+              }
+            ]
+          ]
+        },
+        "requirements": [
+          "MAT-013"
+        ],
+        "reference": "Semicolon argument delimiters retain lazy conditionals."
+      }
+    },
+    {
+      "id": "hash-zero-rows",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "π + #04"
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "code": "syntax_error",
+        "requirements": [
+          "MAT-013"
+        ],
+        "reference": "Both dimensions must be nonzero digits. The UTF-8 range follows the two-byte pi character.",
+        "sourceSpan": [
+          5,
+          8
+        ]
+      }
+    },
+    {
+      "id": "hash-zero-columns",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "#30"
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "code": "syntax_error",
+        "requirements": [
+          "MAT-013"
+        ],
+        "reference": "An explicit zero-width matrix cannot be constructed.",
+        "sourceSpan": [
+          0,
+          3
+        ]
+      }
+    },
+    {
+      "id": "hash-extra-digit",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "#243"
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "code": "syntax_error",
+        "requirements": [
+          "MAT-013"
+        ],
+        "reference": "A third digit is ambiguous. Multi-digit dimensions require a full constructor.",
+        "sourceSpan": [
+          0,
+          4
+        ]
+      }
+    },
+    {
+      "id": "hash-short",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "#2"
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "code": "syntax_error",
+        "requirements": [
+          "MAT-013"
+        ],
+        "reference": "The column digit is missing.",
+        "sourceSpan": [
+          0,
+          2
+        ]
+      }
+    },
+    {
+      "id": "blank-cell",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "matrix([[,0],[0,0]])"
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "code": "syntax_error",
+        "requirements": [
+          "MAT-013"
+        ],
+        "reference": "An unfinished template cell cannot silently become the number zero."
+      }
+    },
+    {
+      "id": "duplicate-binder",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "θ+1 for θ=[1,2];theta=[3,4]"
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "code": "domain_error",
+        "requirements": [
+          "MAT-013"
+        ],
+        "reference": "The normalized axis names are identical."
+      }
+    },
+    {
+      "id": "nonlist-axis",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "a+b for a=3;b=[1,2]"
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "code": "domain_error",
+        "requirements": [
+          "MAT-013"
+        ],
+        "reference": "Axis expressions must yield lists."
+      }
+    },
+    {
+      "id": "no-row-axis",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "1/0 for a=[];b=[1,2]"
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "code": "dimension_mismatch",
+        "requirements": [
+          "MAT-013"
+        ],
+        "reference": "An empty axis is rejected before evaluating any cell."
+      }
+    },
+    {
+      "id": "no-column-axis",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "1/0 for a=[1];b=[]"
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "code": "dimension_mismatch",
+        "requirements": [
+          "MAT-013"
+        ],
+        "reference": "An empty axis is rejected before evaluating any cell."
+      }
+    },
+    {
+      "id": "many-rows",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "1/0 for a=[1...1025];b=[1]"
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "code": "resource_limit",
+        "requirements": [
+          "MAT-013"
+        ],
+        "reference": "The 1024-row cap applies before the failing cell expression."
+      }
+    },
+    {
+      "id": "many-columns",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "1/0 for a=[1];b=[1...1025]"
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "code": "resource_limit",
+        "requirements": [
+          "MAT-013"
+        ],
+        "reference": "The 1024-column cap applies before the failing cell expression."
+      }
+    },
+    {
+      "id": "many-cells",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "1/0 for a=[1...500];b=[1...500]"
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "code": "resource_limit",
+        "requirements": [
+          "MAT-013"
+        ],
+        "reference": "The 100000 Cartesian combination budget is shared."
+      }
+    },
+    {
+      "id": "mixed-axes",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "a+b for a=[1],b=[2];c=[3]"
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "code": "syntax_error",
+        "requirements": [
+          "MAT-013"
+        ],
+        "reference": "A matrix comprehension has one row and one column binder."
+      }
+    },
+    {
+      "id": "three-axes",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "a+b for a=[1];b=[2];c=[3]"
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "code": "syntax_error",
+        "requirements": [
+          "MAT-013"
+        ],
+        "reference": "A third axis cannot denote a two-dimensional matrix."
+      }
+    },
+    {
+      "id": "boolean-cell",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "r=c for r=[1];c=[1]"
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "code": "domain_error",
+        "requirements": [
+          "MAT-013"
+        ],
+        "reference": "A Boolean condition needs an explicit numerical choice for each matrix entry."
+      }
+    },
+    {
+      "id": "selected-undefined",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "1/(r-c) for r=[1,2];c=[2,3]"
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "code": "division_by_zero",
+        "requirements": [
+          "MAT-013"
+        ],
+        "reference": "An active undefined cell invalidates the matrix."
+      }
+    }
+  ]
+}

@@ -1,0 +1,160 @@
+name: Formula insertion boundary focused checks
+on:
+  push:
+    branches: [codex/formula-insertion-boundary-20261231]
+    paths:
+      - 'Sources/AxiomApp/Editor/**'
+      - 'Tests/AxiomAppTests/**'
+      - 'Docs/ValidationCases/FormulaInsertionBoundary.json'
+      - 'script/test_formula_insertion_boundary_reference.py'
+      - '.github/workflows/formula-insertion-boundary-focused.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: axiom-formula-insertion-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  formula-insertion:
+    name: Actual shared structural edits and CLI MCP values
+    runs-on: ubuntu-24.04
+    container: swift:6.2-noble
+    timeout-minutes: 20
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 0
+      - name: Install native build prerequisites
+        run: |
+          apt-get update -qq
+          apt-get install -y --no-install-recommends python3 build-essential m4 cmake curl xz-utils ca-certificates
+      - uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
+        id: native-cache
+        with:
+          path: .native-math
+          key: native-math-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('ThirdParty/native-math.lock.json', 'script/build_native_math.py') }}
+      - name: Check native dependencies and formula component
+        id: dependencies
+        run: |
+          mkdir -p artifacts/formula-insertion-boundary
+          set -o pipefail
+          python3 script/build_native_math.py --check 2>&1 | tee artifacts/formula-insertion-boundary/native-math-check.log
+          python3 script/verify_swiftmath.py 2>&1 | tee artifacts/formula-insertion-boundary/swiftmath-check.log
+          python3 script/version.py
+      - uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
+        if: ${{ !cancelled() && steps.dependencies.outcome == 'success' && steps.native-cache.outputs.cache-hit != 'true' }}
+        with:
+          path: .native-math
+          key: ${{ steps.native-cache.outputs.cache-primary-key }}
+      - name: Require exact source identity
+        id: identity
+        if: ${{ !cancelled() && steps.dependencies.outcome == 'success' }}
+        run: |
+          python3 - <<'PY'
+          import datetime, json, os, pathlib, platform, subprocess, sys
+          sys.path.insert(0, "script")
+          from release_gate import source_fingerprint
+          from test_formula_context_reference import git_metadata
+          source = git_metadata("rev-parse", "HEAD")
+          if not source or source != os.environ["GITHUB_SHA"]:
+              raise SystemExit("Nonempty checkout SHA must match the workflow SHA")
+          base = "c49e3e10305a6f07063ef75579e7ea7fa8917815"
+          phase = "correction"
+          actual_tree = git_metadata("rev-parse", "HEAD:Sources")
+          base_tree = git_metadata("rev-parse", base + ":Sources")
+          if phase == "baseline" and actual_tree != base_tree:
+              raise SystemExit("The baseline must use the unchanged actual product Sources")
+          receipt = {"schemaVersion": 1, "phase": phase, "sourceCommit": source, "baseCommit": base,
+              "recordedAtUTC": datetime.datetime.now(datetime.timezone.utc).isoformat(),
+              "productSourcesTree": actual_tree, "baseProductSourcesTree": base_tree,
+              "sourceFingerprint": source_fingerprint(), "platform": platform.platform(),
+              "swiftVersion": subprocess.check_output(["swift", "--version"], text=True).strip(),
+              "runURL": os.environ["GITHUB_SERVER_URL"]+"/"+os.environ["GITHUB_REPOSITORY"]+"/actions/runs/"+os.environ["GITHUB_RUN_ID"],
+              "nativeUIExecuted": False, "releaseAcceptance": "pending"}
+          pathlib.Path("artifacts/formula-insertion-boundary/SourceIdentity.json").write_text(
+              json.dumps(receipt, indent=2, ensure_ascii=False)+"\n")
+          with open(os.environ["GITHUB_ENV"], "a") as environment:
+              environment.write("AXIOM_FORMULA_BOUNDARY_FINGERPRINT="+receipt["sourceFingerprint"]+"\n")
+          print(json.dumps(receipt, sort_keys=True))
+          PY
+      - name: Generate and assert actual structural edits
+        id: tests
+        if: ${{ !cancelled() && steps.dependencies.outcome == 'success' && steps.identity.outcome == 'success' }}
+        env:
+          AXIOM_FORMULA_BOUNDARY_OUTPUT: ${{ github.workspace }}/artifacts/formula-insertion-boundary/GeneratedCases.json
+        run: |
+          set -o pipefail
+          swift test --parallel --filter 'FormulaInsertionBoundaryTests|FormulaStructuralEditingTests|FormulaFunctionContextTests|MatrixShortcutEditingTests|FormulaOperandBoundaryTests|FormulaNormalizedBoundaryTests' --xunit-output artifacts/formula-insertion-boundary/tests.xml 2>&1 | tee artifacts/formula-insertion-boundary/swift-tests.log
+      - name: Build actual helpers independently of assertions
+        id: helpers
+        if: ${{ !cancelled() && steps.dependencies.outcome == 'success' && steps.identity.outcome == 'success' }}
+        run: |
+          set -o pipefail
+          swift build --product axiom 2>&1 | tee artifacts/formula-insertion-boundary/cli-build.log
+          swift build --product axiom-mcp 2>&1 | tee artifacts/formula-insertion-boundary/mcp-build.log
+      - name: Verify actual generated sources through both protocols
+        if: ${{ !cancelled() && steps.helpers.outcome == 'success' }}
+        run: |
+          set -o pipefail
+          python3 script/test_formula_insertion_boundary_reference.py --exercise-editor 2>&1 | tee artifacts/formula-insertion-boundary/reference.log
+      - name: Preserve existing registered-function and interchange checks
+        if: ${{ !cancelled() && steps.helpers.outcome == 'success' }}
+        run: |
+          set -o pipefail
+          python3 script/test_formula_context_reference.py --skip-build 2>&1 | tee artifacts/formula-insertion-boundary/function-context-reference.log
+      - name: Retain complete original results including failures
+        if: always()
+        run: |
+          python3 - <<'PY' 2>&1
+          import json, pathlib, xml.etree.ElementTree as ET
+          root = pathlib.Path("artifacts/formula-insertion-boundary")
+          root.mkdir(parents=True, exist_ok=True)
+          summary = {"schemaVersion": 1, "nativeUIExecuted": False, "releaseAcceptance": "pending"}
+          xml = root/"tests.xml"
+          if xml.exists():
+              cases = ET.parse(xml).getroot().findall(".//testcase")
+              failed = [x.get("classname","")+"."+x.get("name","") for x in cases if x.find("failure") is not None or x.find("error") is not None]
+              selected = [x for x in cases if x.get("classname","").endswith(".FormulaInsertionBoundaryTests")
+                          and x.get("name") == "testActualStructuralEditsPreserveTheIndependentExpressionAndBindings"]
+              summary.update(xctestCount=len(cases), failedTests=failed, boundaryMethodCount=len(selected),
+                  boundaryMethodSkipped=any(x.find("skipped") is not None for x in selected))
+              normalized = [x for x in cases if x.get("classname","").endswith(".FormulaNormalizedBoundaryTests")]
+              summary["normalizedMethods"] = [x.get("name") for x in normalized]
+              summary["normalizedMethodSkipped"] = any(x.find("skipped") is not None for x in normalized)
+              print("BEGIN_FORMULA_BOUNDARY_XUNIT")
+              print(xml.read_text())
+              print("END_FORMULA_BOUNDARY_XUNIT")
+          else:
+              summary["missingXCTestResults"] = True
+          for name in ["SourceIdentity.json","GeneratedCases.json","NormalizedIdentifierCases.json","ReferenceResults.json","FunctionContextReferenceResults.json"]:
+              path = pathlib.Path("artifacts/formula-context")/name if name == "FunctionContextReferenceResults.json" else root/name
+              if path.exists():
+                  payload = json.loads(path.read_text())
+                  summary[name] = {key:payload[key] for key in ["sourceCommit","caseCount","cliPassed","mcpPassed","failedCases","passed","verificationIssues"] if key in payload}
+                  print("BEGIN_FORMULA_BOUNDARY_"+name)
+                  print(path.read_text())
+                  print("END_FORMULA_BOUNDARY_"+name)
+              else:
+                  summary[name] = {"missing": True}
+          (root/"RunSummary.json").write_text(json.dumps(summary, indent=2)+"\n")
+          print(json.dumps(summary, sort_keys=True))
+          if summary.get("boundaryMethodCount") != 1 or summary.get("boundaryMethodSkipped"):
+              raise SystemExit("The actual structural-edit test was absent or skipped")
+          expected_normalized = {"testSubscriptAndUnicodePrimeSuffixesKeepTheNewRootSeparate",
+                                 "testStandaloneSubscriptsAndFollowingGroupedOperandsRetainTheirMeaning"}
+          if set(summary.get("normalizedMethods", [])) != expected_normalized or len(summary.get("normalizedMethods", [])) != 2 or summary.get("normalizedMethodSkipped"):
+              raise SystemExit("The actual normalized-boundary tests were absent or skipped")
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: Formula-insertion-boundary-${{ github.sha }}
+          path: |
+            artifacts/formula-insertion-boundary/
+            artifacts/formula-context/
+            .native-math/BuildReceipt.json
+          if-no-files-found: warn
+          retention-days: 14

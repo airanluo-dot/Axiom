@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "recordedUTC": "2026-12-31T05:37:09.675603+00:00",
+  "version": {
+    "major": 0,
+    "minor": 1,
+    "patch": 0,
+    "prerelease": [
+      "beta",
+      "1"
+    ],
+    "build": 62,
+    "product": "Axiom",
+    "marketing": "0.1.0",
+    "semver": "0.1.0-beta.1",
+    "tag": "v0.1.0-beta.1",
+    "title": "Axiom 0.1.0 Beta 1",
+    "channel": "beta"
+  },
+  "branch": "codex/cloud-computation-20261231",
+  "parentCommit": "f1264497d93a2d7c8da75d09c40c575db068a9d3",
+  "sourceFingerprint": "4c4ce14d224076e068dfaff1c801460382b3db3cde3e185c5d1c18adb3c453dc",
+  "platform": "Linux x86_64",
+  "swift": "Swift version 6.2 (swift-6.2-RELEASE)\nTarget: x86_64-unknown-linux-gnu",
+  "commands": [
+    "swift test --parallel --filter 'CollectionShapeTests|NestedConditionalComponentShapeTests|ConditionalComponentShapeTests|LazyListComponentTests|LazyListControlTests|ComponentEvaluationTests|ComponentCancellationTests|PlotSeriesIntegrationTests' --xunit-output artifacts/lists.xml",
+    "swift build --product axiom",
+    "swift build --product axiom-mcp",
+    "python3 script/test_collection_control_shapes.py",
+    "python3 script/test_nested_control_shapes.py",
+    "python3 script/test_conditional_component_shapes.py",
+    "python3 script/test_list_control_reference.py"
+  ],
+  "summary": "Fixed collection axes in list-controlled plots. Both interfaces passed 19/19 new graph checks, previously 0/19, with all original 32 lazy controls, 7 conditional shapes and 6 nested shapes unchanged. 72 targeted XCTest methods passed. Bounded unique results and literal piecewise frequencies now expose gaps where a component is absent.",
+  "details": {
+    "negativeArchive": "Docs/Evidence/Cloud-ListShape-Before.zip",
+    "negativeArchiveSHA256": "0e6b0fd914769aa1fc3cb64113371c5622add5ebf65d28e77619ab4929b4bc40",
+    "earlierPortablePR1": {
+      "head": "f1264497d93a2d7c8da75d09c40c575db068a9d3",
+      "merge": "a18fe2d39c6fbb6f031fe3dc38395713db0af8db",
+      "tree": "a6e9449ab681d0cc62840ca3f05254ce27d5690e",
+      "url": "https://github.com/airanluo-dot/Axiom/actions/runs/52908944907/artifacts/18305928580",
+      "sha256": "764e9ccfa4e42537392e190aa4404f64a168478307a2eaad087af4772a043287"
+    }
+  },
+  "nativeUIExecuted": false,
+  "releaseAcceptance": "pending",
+  "requirements": [
+    "SCI-012",
+    "SCI-013",
+    "LIST-018",
+    "LIST-019",
+    "LIST-022",
+    "LIST-023",
+    "PLOT2-001",
+    "PLOT2-005"
+  ],
+  "files": [
+    {
+      "path": "artifacts/lists.xml",
+      "bytes": 12014,
+      "sha256": "64fbfd927e8d388e8b708eed84c2981f878595aa2a9dae5b4aa2b67925b80a8d"
+    },
+    {
+      "path": "logs/lists-whole.log",
+      "bytes": 10533,
+      "sha256": "9f77a37240cfb0fea08e4e29340416c5d82ee5bd25ad0651c597cede06893620"
+    },
+    {
+      "path": "artifacts/list-control-reference/ReferenceResults.json",
+      "bytes": 141759,
+      "sha256": "564dd13c7b728d98ccb90035303c44c88fbb5db602a48d9cd514c91682a8148c"
+    },
+    {
+      "path": "artifacts/nested-control-shape/ReferenceResults.json",
+      "bytes": 122315,
+      "sha256": "caf93c502c9d3a3466701f5e6ded502b645430daf746afd66a3b63adfb4a4af2"
+    },
+    {
+      "path": "artifacts/list-control-shape/ReferenceResults.json",
+      "bytes": 187449,
+      "sha256": "5f481676c191d34f3e60e7f99a531a190e9559c07532086c382bc6559d626fea"
+    },
+    {
+      "path": "artifacts/collection-control-shape/ReferenceResults.json",
+      "bytes": 467266,
+      "sha256": "71bf648023174b667b5675850754b33b9b221bd8fa3c059bfa5ea564e64f9648"
+    }
+  ],
+  "archive": {
+    "path": "Docs/Evidence/Cloud-CollectionShapes.zip",
+    "sha256": "dd2fa39d7be9b7aaad7b1f52510be90f435c333dd7834827f1b5b53c0326f7e7",
+    "bytes": 50293
+  }
+}

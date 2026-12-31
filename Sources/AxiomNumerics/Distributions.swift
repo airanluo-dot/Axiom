@@ -48,7 +48,7 @@ public enum Distribution: Codable, Sendable, Equatable {
         case .gamma(let shape, let scale): valid = positive(shape) && positive(scale)
         case .beta(let a, let b), .f(let a, let b): valid = positive(a) && positive(b)
         case .discrete(let values, let weights):
-            valid = !values.isEmpty && values.count == weights.count && values.allSatisfy(\.isFinite) && weights.allSatisfy({ $0.isFinite && $0 >= 0 }) && weights.reduce(0, +) > 0 && weights.reduce(0, +).isFinite
+            valid = !values.isEmpty && values.count == weights.count && values.allSatisfy(\.isFinite) && weights.allSatisfy({ $0.isFinite && $0 >= 0 }) && weights.contains(where: { $0 > 0 })
         }
         guard valid else { throw NumericsError.invalidArgument("Invalid probability distribution parameters.") }
     }
@@ -82,6 +82,10 @@ public enum Distribution: Codable, Sendable, Equatable {
         case .uniform(let a, let b): return x >= a && x <= b ? 1 / (b - a) : 0
         case .binomial(let n, let p):
             guard x >= 0, x <= Double(n), x.rounded(.down) == x else { return 0 }
+            // These exact degree-zero/one forms avoid logGamma cancellation
+            // and the log/exp round trip at a Bernoulli endpoint.
+            if n == 0 { return 1 }
+            if n == 1 { return x == 0 ? 1 - p : p }
             if p == 0 { return x == 0 ? 1 : 0 }; if p == 1 { return x == Double(n) ? 1 : 0 }
             return exp(SpecialFunctions.logGamma(Double(n) + 1) - SpecialFunctions.logGamma(x + 1) - SpecialFunctions.logGamma(Double(n) - x + 1) + x * log(p) + (Double(n) - x) * log1p(-p))
         case .poisson(let lambda):
@@ -129,8 +133,7 @@ public enum Distribution: Codable, Sendable, Equatable {
                        - weightedLogOnePlusExp(d2 / 2, logRatio)
                        - log(x) - SpecialFunctions.logBeta(d1 / 2, d2 / 2))
         case .discrete(let values, let weights):
-            let total = weights.reduce(0, +)
-            return zip(values, weights).filter { $0.0 == x }.reduce(0) { $0 + $1.1 } / total
+            return try DiscreteMeasure(values: values, weights: weights).mass(at: x)
         }
     }
 
@@ -164,7 +167,12 @@ public enum Distribution: Codable, Sendable, Equatable {
         if x == -.infinity { return 0 }; if x == .infinity { return 1 }
         let result: Double
         switch self {
-        case .normal(let mean, let sd): result = 0.5 * erfc(-standardized(x, location: mean, scale: sd) / sqrt(2))
+        case .normal(let mean, let sd):
+            let ordinary = 0.5 * erfc(-standardized(x, location: mean, scale: sd) / sqrt(2))
+            // Keep the established platform path in its normal range. Near
+            // underflow, rounding erfc and then halving can lose a nonzero tail.
+            result = ordinary.isNormal ? ordinary
+                : try NativeNormal.probability(x, mean: mean, standardDeviation: sd)
         case .studentT(let nu):
             let tail = try studentTail(abs(x), degrees: nu)
             result = x > 0 ? 1 - tail : tail
@@ -189,7 +197,7 @@ public enum Distribution: Codable, Sendable, Equatable {
             let logarithm = log(d1) + log(x) - log(d2)
             let ratio = logarithm >= 0 ? 1 / (1 + exp(-logarithm)) : exp(logarithm) / (1 + exp(logarithm))
             result = try SpecialFunctions.regularizedBeta(ratio, a: d1 / 2, b: d2 / 2)
-        case .discrete(let values, let weights): result = zip(values, weights).filter { $0.0 <= x }.reduce(0) { $0 + $1.1 } / weights.reduce(0, +)
+        case .discrete(let values, let weights): result = try DiscreteMeasure(values: values, weights: weights).cdf(x)
         }
         guard result.isFinite else { throw NumericsError.nonFiniteResult }
         return min(1, max(0, result))
@@ -204,7 +212,10 @@ public enum Distribution: Codable, Sendable, Equatable {
         if x == -.infinity { return 1 }; if x == .infinity { return 0 }
         let result: Double
         switch self {
-        case .normal(let mean, let deviation): result = 0.5 * erfc(standardized(x, location: mean, scale: deviation) / sqrt(2))
+        case .normal(let mean, let deviation):
+            let ordinary = 0.5 * erfc(standardized(x, location: mean, scale: deviation) / sqrt(2))
+            result = ordinary.isNormal ? ordinary
+                : try NativeNormal.probability(x, mean: mean, standardDeviation: deviation, upperTail: true)
         case .studentT(let degrees):
             let tail = try studentTail(abs(x), degrees: degrees)
             result = x >= 0 ? tail : 1 - tail
@@ -234,7 +245,7 @@ public enum Distribution: Codable, Sendable, Equatable {
             let reciprocal = logarithm >= 0 ? exp(-logarithm) / (1 + exp(-logarithm)) : 1 / (1 + exp(logarithm))
             result = try SpecialFunctions.regularizedBeta(reciprocal, a: second / 2, b: first / 2)
         case .discrete(let values, let weights):
-            result = zip(values, weights).filter { $0.0 > x }.reduce(0) { $0 + $1.1 } / weights.reduce(0, +)
+            result = try DiscreteMeasure(values: values, weights: weights).survival(x)
         }
         guard result.isFinite else { throw NumericsError.nonFiniteResult }
         return min(1, max(0, result))
@@ -257,7 +268,7 @@ public enum Distribution: Codable, Sendable, Equatable {
             let logarithm = log1p(-probability), tail = exp(first * logarithm)
             return last == .infinity ? tail : tail * -expm1((last - first + 1) * logarithm)
         case .discrete(let values, let weights):
-            return zip(values, weights).filter { $0.0 >= lower && $0.0 <= upper }.reduce(0) { $0 + $1.1 } / weights.reduce(0, +)
+            return try DiscreteMeasure(values: values, weights: weights).probability(from: lower, through: upper)
         case .uniform(let a, let b): return max(0, min(b, upper) - max(a, lower)) / (b - a)
         case .exponential(let rate):
             if upper <= 0 { return 0 }
@@ -266,14 +277,12 @@ public enum Distribution: Codable, Sendable, Equatable {
             return exp(-rate * first) * -expm1(-rate * (upper - first))
         case .normal(let mean, let deviation):
             if lower == upper { return 0 }
-            let a = standardized(lower, location: mean, scale: deviation), b = standardized(upper, location: mean, scale: deviation)
-            let midpoint = a / 2 + b / 2
-            let rawWidth = upper - lower
-            let width = rawWidth.isFinite ? rawWidth / deviation : b - a
-            if midpoint.isFinite, width > 0, width <= 0.01 / max(1, abs(midpoint)) {
-                return normalShortInterval(midpoint: midpoint, width: width)
-            }
-            return try intervalDifference(lower: lower, upper: upper)
+            if lower == -.infinity { return try cdf(upper) }
+            if upper == .infinity { return try survival(lower) }
+            // Separately rounding endpoint tails can both erase a positive
+            // interval and introduce a spurious subnormal mass.
+            return try NativeNormal.intervalProbability(from: lower, through: upper,
+                                                        mean: mean, standardDeviation: deviation)
         default:
             if lower == upper { return 0 }
             return try intervalDifference(lower: lower, upper: upper)
@@ -295,23 +304,6 @@ public enum Distribution: Codable, Sendable, Equatable {
         else { result = try cdf(upper) - lowerCDF }
         guard result.isFinite, result >= 0 else { throw NumericsError.notConverged("The interval probability could not be resolved at binary64 precision.") }
         return min(1, result)
-    }
-
-    /// Eight-point Gaussian quadrature is used only on a short standardized
-    /// interval: |midpoint|*width <= 0.01 and width <= 0.01. Scaling out the
-    /// midpoint density prevents narrow central intervals from subtracting
-    /// two indistinguishable CDFs, and preserves small representable masses.
-    private func normalShortInterval(midpoint: Double, width: Double) -> Double {
-        let nodes = [0.1834346424956498, 0.5255324099163290, 0.7966664774136267, 0.9602898564975363]
-        let weights = [0.3626837833783620, 0.3137066458778873, 0.2223810344533745, 0.1012285362903763]
-        var average = 0.0
-        for index in nodes.indices {
-            let offset = width / 2 * nodes[index]
-            let first = exp(-midpoint * offset - 0.5 * offset * offset)
-            let second = exp(midpoint * offset - 0.5 * offset * offset)
-            average += weights[index] * (first + second) / 2
-        }
-        return exp(-0.5 * midpoint * midpoint - 0.5 * log(2 * .pi) + log(width)) * average
     }
 
     private func studentTail(_ magnitude: Double, degrees: Double) throws -> Double {
@@ -376,11 +368,7 @@ public enum Distribution: Codable, Sendable, Equatable {
         switch self {
         case .uniform(let a, let b): return a * (1 - p) + b * p
         case .discrete(let values, let weights):
-            let ordered = zip(values, weights).filter { $0.1 > 0 }.sorted { $0.0 < $1.0 }
-            let target = p * weights.reduce(0, +)
-            var cumulative = 0.0
-            for item in ordered { cumulative += item.1; if cumulative >= target { return item.0 } }
-            return ordered.last!.0
+            return try DiscreteMeasure(values: values, weights: weights).quantile(Rational(exactBinary64: p))
         case .binomial(let n, let probability):
             if probability == 0 { return 0 }; if probability == 1 { return Double(n) }
             if p == 0 { return 0 }; if p == 1 { return Double(n) }
@@ -412,7 +400,8 @@ public enum Distribution: Codable, Sendable, Equatable {
             }
             while lo < hi { let mid = lo + (hi - lo) / 2; if try cdf(Double(mid)) >= p { hi = mid } else { lo = mid + 1 } }
             return Double(lo)
-        case .chiSquared(let degrees): return try Distribution.gamma(shape: degrees / 2, scale: 2).quantile(p)
+        case .chiSquared(let degrees):
+            return try inferenceQuantile(p, family: .chiSquare, degrees: degrees)
         case .gamma(let shape, let scale):
             if p == 0 { return 0 }
             if p == 1 { throw NumericsError.invalidArgument("The quantile at probability one is unbounded.") }
@@ -421,14 +410,17 @@ public enum Distribution: Codable, Sendable, Equatable {
             if p == 0 { return 0 }
             if p == 1 { throw NumericsError.invalidArgument("The quantile at probability one is unbounded.") }
         case .studentTLocationScale(let degrees, let location, let scale):
-            return try finiteQuantile(location + scale * Distribution.studentT(degreesOfFreedom: degrees).quantile(p))
+            return try inferenceQuantile(p, family: .studentT, degrees: degrees, location: location, scale: scale)
         case .normal(let mean, let deviation):
             if p == 0 || p == 1 { throw NumericsError.invalidArgument("Endpoint quantiles for this distribution are unbounded.") }
             if p == 0.5 { return mean }
-            if mean != 0 || deviation != 1 { return try finiteQuantile(mean + deviation * Distribution.normal(mean: 0, standardDeviation: 1).quantile(p)) }
-        case .studentT:
-            if p == 0 || p == 1 { throw NumericsError.invalidArgument("Endpoint quantiles for this distribution are unbounded.") }
-            if p == 0.5 { return 0 }
+            // The mature inverse-complementary-error-function ball retains the
+            // probability before a CDF can round to one or a subnormal plateau.
+            // Apply location/scale to the enclosure, not an already rounded
+            // standard quantile; the final finite-range policy is unchanged.
+            return try finiteQuantile(NativeNormal.quantile(p, mean: mean, standardDeviation: deviation))
+        case .studentT(let degrees):
+            return try inferenceQuantile(p, family: .studentT, degrees: degrees)
         }
         var lower = -1.0, upper = 1.0
         if case .beta = self { lower = 0; upper = 1 }
@@ -465,6 +457,9 @@ public enum Distribution: Codable, Sendable, Equatable {
     public func sample(count: Int, seed: UInt64) throws -> [Double] {
         guard count >= 0, count <= 1_000_000 else { throw NumericsError.invalidArgument("Sample count must be between 0 and 1,000,000.") }
         try validate()
+        if case .discrete(let values, let weights) = self {
+            return try DiscreteMeasure(values: values, weights: weights).sample(count: count, seed: seed)
+        }
         var generator = SimulationRandom(seed: seed)
         return try (0..<count).map { _ in try Task.checkCancellation(); return try quantile(generator.uniform()) }
     }
@@ -532,14 +527,9 @@ public enum Distribution: Codable, Sendable, Equatable {
             if d2 <= 2 { notes.append("Mean is not finite for denominator degrees of freedom <= 2.") }
             if d2 <= 4 { notes.append("Variance is not finite for denominator degrees of freedom <= 4.") }
         case .discrete(let values, let weights):
-            // Arbitrary weighted data retain the existing accumulation path;
-            // this change is limited to bounded closed-form distribution moments.
-            let total = weights.reduce(0,+), center = zip(values, weights).reduce(0) { $0 + $1.0 * ($1.1 / total) }
-            let spread = zip(values, weights).reduce(0) { $0 + pow($1.0 - center, 2) * ($1.1 / total) }
-            let finiteMean = center.isFinite ? center : nil, finiteVariance = spread.isFinite ? spread : nil
-            if finiteMean == nil || finiteVariance == nil { notes.append("A moment overflowed binary64 and is omitted.") }
-            return DistributionSummary(mean: finiteMean, median: try summaryMedian(), variance: finiteVariance,
-                                       standardDeviation: finiteVariance.map(sqrt), notes: notes)
+            let moments = try DiscreteMeasure(values: values, weights: weights).moments()
+            mean = moments.mean
+            variance = moments.variance
         }
         let roundedMean = try roundedSummaryMoment(mean, name: "mean", notes: &notes)
         let roundedVariance = try roundedSummaryMoment(variance, name: "variance", notes: &notes)

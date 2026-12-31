@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "recordedUTC": "2026-12-31T11:27:58.894526+00:00",
+  "version": {
+    "major": 0,
+    "minor": 1,
+    "patch": 0,
+    "prerelease": [
+      "beta",
+      "1"
+    ],
+    "build": 67,
+    "product": "Axiom",
+    "marketing": "0.1.0",
+    "semver": "0.1.0-beta.1",
+    "tag": "v0.1.0-beta.1",
+    "title": "Axiom 0.1.0 Beta 1",
+    "channel": "beta"
+  },
+  "branch": "codex/cloud-computation-20261231",
+  "parentCommit": "5be65bb5b2920efcd4afedfd32dc26da020752b9",
+  "sourceFingerprint": "31d2bdd3fd4370c9864088b8c0bdd8d66fbe8d37e73d78ed6db70c459f71abed",
+  "platform": "Linux x86_64",
+  "swift": "Swift version 6.2 (swift-6.2-RELEASE)\nTarget: x86_64-unknown-linux-gnu",
+  "commands": [
+    "swift test --parallel --filter 'BatchOperationsTests|FileOperationsTests|AutomationTests.AutomationTests|WorkspaceSessionTests|MCPServerTests|DocumentListScopeTests' --xunit-output artifacts/batch67.xml",
+    "swift build --product axiom",
+    "swift build --product axiom-mcp",
+    "python3 script/test_batch_reference.py",
+    "python3 script/test_document_file_reference.py",
+    "python3 script/test_document_list_reference.py",
+    "python3 script/test_installed_examples_reference.py",
+    "python3 script/test_interfaces.py"
+  ],
+  "summary": "A malformed item could discard the reported results of earlier writes and abort later operations. Both helpers went from 4/9 to 9/9 mixed sequences. The real temporary workspaces before and after each rejected item were compared. The same input and error semantics apply in sync and async execution, with one-based error positions, preserved math source ranges, cancellation propagation and preflight rejection at 1,001 items. Thirty-four selected XCTest methods plus file, listing, guide and protocol checks passed.",
+  "details": {
+    "version": 67,
+    "atomic": false,
+    "scope": "Calls do not roll back prior completed writes. A real cancellation stops further work. Batching does not implicitly authorize extra directories."
+  },
+  "nativeUIExecuted": false,
+  "releaseAcceptance": "pending",
+  "requirements": {
+    "AGENT-015": "Real CLI/MCP writes, invalid entries, nested call refusal, 1,000 and 1,001 limits, cancellation and sequential dependent reads.",
+    "AGENT-016": "Error entries identify one-based requestIndex, preserve the original code and include sourceRange where supplied.",
+    "AGENT-017": "The live batch tool publishes item fields and a discriminated result schema."
+  },
+  "files": [
+    {
+      "path": "logs/batch67-before.json",
+      "bytes": 1040032,
+      "sha256": "403d4f2b57789dd552ab9fcd9678a6a87cd8a82892c0873277a477286cf20663"
+    },
+    {
+      "path": "logs/batch67-first.log",
+      "bytes": 39127,
+      "sha256": "b1944ddb1edab86e93842159567fd900375c815b41d72374621775c9ea918d7a"
+    },
+    {
+      "path": "artifacts/batch67.xml",
+      "bytes": 5386,
+      "sha256": "63f43f4492746d33e3fca47cf32b31f34903d338c61315090ecb4dc62e1695e1"
+    },
+    {
+      "path": "artifacts/batch/ReferenceResults.json",
+      "bytes": 1051669,
+      "sha256": "096779c6310a7c544edfa44a4ed3d3ed5a2d33754a707026a2267b0795d5864e"
+    },
+    {
+      "path": "artifacts/file-management/ReferenceResults.json",
+      "bytes": 875200,
+      "sha256": "c9f511b3629e8948536362895f0dc91e9acbd4e33077de7c61d48997530a47a7"
+    },
+    {
+      "path": "artifacts/document-list/ReferenceResults.json",
+      "bytes": 111029,
+      "sha256": "7951b00063cc336022b79517cb644100da5c9d89244b5088df3d439aeec9ee71"
+    },
+    {
+      "path": "artifacts/offline-library/ReferenceResults.json",
+      "bytes": 950710,
+      "sha256": "7b6f18456a475bbd53da5b483f24856dea1dbce3da212ccc63f7657fe7dae2e6"
+    },
+    {
+      "path": "artifacts/protocol/InterfaceResults.json",
+      "bytes": 240607,
+      "sha256": "5949fdd06b5183dc3b8087a009cfd20ab398390d07d49e674f3ed25b50f1c238"
+    }
+  ],
+  "archive": {
+    "path": "Docs/Evidence/Cloud-OrderedBatch67.zip",
+    "sha256": "230066ea7174dbbd44689dd999aafafbb670212b05ab0c560a924ea40177cc35",
+    "bytes": 155972
+  }
+}

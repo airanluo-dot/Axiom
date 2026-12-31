@@ -1,0 +1,2138 @@
+{
+  "schemaVersion": 1,
+  "sourceCommit": "167527a95b0ff98939e7d5c4b440c1e97d31e1d1",
+  "worktreeChanges": [],
+  "sourceFingerprint": "f2b2b3e7f0f71b0a791c0d9545622d268e8f30559d60d92a74d9730e803bf94b",
+  "platform": "macOS-27.0.1-arm64-arm-64bit-Mach-O",
+  "fixture": "Docs/ValidationCases/ComplexArithmetic.json",
+  "fixtureSHA256": "bd9e22584f301112ee01dc056cdc532de8ba97221c70e33d5e99b55782e15b6f",
+  "cliBinarySHA256": "62b932797bcfc3ad0216fd13f2d4440c713664b73380e9351e9bbbe00dcc6754",
+  "mcpBinarySHA256": "42f94d4821217b7d04261472af7900bfc330dcd665e9990f1a4cb95595e0116b",
+  "version": {
+    "build": "67",
+    "displayName": "Axiom 0.1.0 Beta 1",
+    "version": "0.1.0-beta.1"
+  },
+  "cliRequests": [
+    {
+      "operation": "evaluate",
+      "arguments": {
+        "expression": "complex(1.0,1.0)*complex(3.0,4.0)"
+      }
+    },
+    {
+      "operation": "evaluate",
+      "arguments": {
+        "expression": "complex(1.0,1.0)/complex(1.0,-1.0)"
+      }
+    },
+    {
+      "operation": "evaluate",
+      "arguments": {
+        "expression": "complex(1.7e+308,8.5e+307)*complex(1.1,0.2)"
+      }
+    },
+    {
+      "operation": "evaluate",
+      "arguments": {
+        "expression": "complex(-1.7e+308,8.5e+307)*complex(1.1,-0.2)"
+      }
+    },
+    {
+      "operation": "evaluate",
+      "arguments": {
+        "expression": "complex(1.0000000000000002,1.0)*complex(0.9999999999999998,1.0)"
+      }
+    },
+    {
+      "operation": "evaluate",
+      "arguments": {
+        "expression": "complex(1.0000000000000002,1.0)*complex(1.0,-0.9999999999999998)"
+      }
+    },
+    {
+      "operation": "evaluate",
+      "arguments": {
+        "expression": "complex(1.0000000000000002,1.0)/complex(1.0,0.9999999999999998)"
+      }
+    },
+    {
+      "operation": "evaluate",
+      "arguments": {
+        "expression": "complex(1.0000000000000002,1.0)/complex(1.0,-0.9999999999999998)"
+      }
+    },
+    {
+      "operation": "evaluate",
+      "arguments": {
+        "expression": "complex(5e-324,5e-324)*complex(0.5,0.5)"
+      }
+    },
+    {
+      "operation": "evaluate",
+      "arguments": {
+        "expression": "complex(5e-324,0.0)*complex(0.5,0.5)"
+      }
+    },
+    {
+      "operation": "evaluate",
+      "arguments": {
+        "expression": "complex(5e-324,0.0)/complex(1e-308,1e-308)"
+      }
+    },
+    {
+      "operation": "evaluate",
+      "arguments": {
+        "expression": "complex(1.7e+308,1.7e+308)/complex(1.7e+308,1.7e+308)"
+      }
+    },
+    {
+      "operation": "evaluate",
+      "arguments": {
+        "expression": "complex(1e+308,-5e+307)/complex(0.5,0.5)"
+      }
+    },
+    {
+      "operation": "evaluate",
+      "arguments": {
+        "expression": "complex(1.0,1.0)/complex(1e+308,1e-308)"
+      }
+    },
+    {
+      "operation": "evaluate",
+      "arguments": {
+        "expression": "complex(1e-320,1e-320)/complex(1e-308,1e-308)"
+      }
+    },
+    {
+      "operation": "evaluate",
+      "arguments": {
+        "expression": "complex(3e-300,3e-300)/complex(1e+24,1e+24)"
+      }
+    },
+    {
+      "operation": "evaluate",
+      "arguments": {
+        "expression": "complex(1e-300,1e-300)/complex(1e+100,1e+100)"
+      }
+    },
+    {
+      "operation": "evaluate",
+      "arguments": {
+        "expression": "complex(0.0,0.0)/complex(1e+308,1e-308)"
+      }
+    },
+    {
+      "operation": "evaluate",
+      "arguments": {
+        "expression": "complex(1.0,1.0)/complex(0.0,0.0)"
+      }
+    },
+    {
+      "operation": "evaluate",
+      "arguments": {
+        "expression": "complex(1e+308,1e+308)*complex(2.0,2.0)"
+      }
+    },
+    {
+      "operation": "evaluate",
+      "arguments": {
+        "expression": "complex(0.0,0.0)*complex(1e+308,-1e+308)"
+      }
+    },
+    {
+      "operation": "evaluate",
+      "arguments": {
+        "expression": "complex(5e-324,0.0)*0.5"
+      }
+    },
+    {
+      "operation": "evaluate",
+      "arguments": {
+        "expression": "complex(1e-300,1e-300)/1e+100"
+      }
+    },
+    {
+      "operation": "evaluate",
+      "arguments": {
+        "expression": "1e-300/complex(1e+100,0.0)"
+      }
+    },
+    {
+      "operation": "evaluate",
+      "arguments": {
+        "expression": "complex(1e+308,1e+308)*2.0"
+      }
+    },
+    {
+      "operation": "evaluate",
+      "arguments": {
+        "expression": "complex(0.0,1.0)^complex(2.0,0.0)"
+      }
+    },
+    {
+      "operation": "evaluate",
+      "arguments": {
+        "expression": "complex(0.0,1.0)^complex(4.0,0.0)"
+      }
+    },
+    {
+      "operation": "evaluate",
+      "arguments": {
+        "expression": "complex(0.0,1.0)^complex(-2.0,0.0)"
+      }
+    },
+    {
+      "operation": "evaluate",
+      "arguments": {
+        "expression": "complex(1.0,1.0)^complex(17.0,0.0)"
+      }
+    },
+    {
+      "operation": "evaluate",
+      "arguments": {
+        "expression": "complex(1.0000000000000002,1.0)^complex(2.0,0.0)"
+      }
+    },
+    {
+      "operation": "evaluate",
+      "arguments": {
+        "expression": "complex(1.7e+308,8.5e+307)^complex(1.0,0.0)"
+      }
+    },
+    {
+      "operation": "evaluate",
+      "arguments": {
+        "expression": "complex(1e+308,1e+308)^complex(-1.0,0.0)"
+      }
+    },
+    {
+      "operation": "evaluate",
+      "arguments": {
+        "expression": "complex(1e-160,1e-160)^complex(2.0,0.0)"
+      }
+    },
+    {
+      "operation": "evaluate",
+      "arguments": {
+        "expression": "complex(1e-200,1e-200)^complex(2.0,0.0)"
+      }
+    },
+    {
+      "operation": "evaluate",
+      "arguments": {
+        "expression": "complex(1e+200,1e+200)^complex(2.0,0.0)"
+      }
+    },
+    {
+      "operation": "evaluate",
+      "arguments": {
+        "expression": "complex(0.0,0.0)^complex(0.0,0.0)"
+      }
+    }
+  ],
+  "cliTranscript": {
+    "command": [
+      "/Users/runner/work/Axiom/Axiom/.build/out/Products/Debug/axiom",
+      "serve"
+    ],
+    "exitCode": 0,
+    "stdout": "{\"ok\":true,\"result\":{\"exact\":false,\"text\":\"-1 + 7i\",\"value\":{\"complex\":{\"_0\":{\"imaginary\":7,\"real\":-1}}}}}\n{\"ok\":true,\"result\":{\"exact\":false,\"text\":\"1i\",\"value\":{\"complex\":{\"_0\":{\"imaginary\":1,\"real\":0}}}}}\n{\"ok\":true,\"result\":{\"exact\":false,\"text\":\"1.7E+308 + 1.275E+308i\",\"value\":{\"complex\":{\"_0\":{\"imaginary\":1.275e+308,\"real\":1.7000000000000001e+308}}}}}\n{\"ok\":true,\"result\":{\"exact\":false,\"text\":\"-1.7E+308 + 1.275E+308i\",\"value\":{\"complex\":{\"_0\":{\"imaginary\":1.275e+308,\"real\":-1.7000000000000001e+308}}}}}\n{\"ok\":true,\"result\":{\"exact\":false,\"text\":\"-4.93038065763132E-32 + 2i\",\"value\":{\"complex\":{\"_0\":{\"imaginary\":2,\"real\":-4.930380657631324e-32}}}}}\n{\"ok\":true,\"result\":{\"exact\":false,\"text\":\"2 + 4.93038065763132E-32i\",\"value\":{\"complex\":{\"_0\":{\"imaginary\":4.930380657631324e-32,\"real\":2}}}}}\n{\"ok\":true,\"result\":{\"exact\":false,\"text\":\"1 + 2.46519032881566E-32i\",\"value\":{\"complex\":{\"_0\":{\"imaginary\":2.4651903288156624e-32,\"real\":1.0000000000000002}}}}}\n{\"ok\":true,\"result\":{\"exact\":false,\"text\":\"2.22044604925031E-16 + 1i\",\"value\":{\"complex\":{\"_0\":{\"imaginary\":1.0000000000000002,\"real\":2.2204460492503136e-16}}}}}\n{\"ok\":true,\"result\":{\"exact\":false,\"text\":\"5E-324i\",\"value\":{\"complex\":{\"_0\":{\"imaginary\":5e-324,\"real\":0}}}}}\n{\"error\":{\"code\":\"unsupported_operation\",\"message\":\"Nonzero complex arithmetic result exceeds finite binary64 range\"},\"ok\":false}\n{\"ok\":true,\"result\":{\"exact\":false,\"text\":\"2.47032822920623E-16 - 2.47032822920623E-16i\",\"value\":{\"complex\":{\"_0\":{\"imaginary\":-2.4703282292062327e-16,\"real\":2.4703282292062327e-16}}}}}\n{\"ok\":true,\"result\":{\"exact\":false,\"text\":\"1\",\"value\":{\"complex\":{\"_0\":{\"imaginary\":0,\"real\":1}}}}}\n{\"ok\":true,\"result\":{\"exact\":false,\"text\":\"5E+307 - 1.5E+308i\",\"value\":{\"complex\":{\"_0\":{\"imaginary\":-1.5e+308,\"real\":5e+307}}}}}\n{\"ok\":true,\"result\":{\"exact\":false,\"text\":\"1E-308 + 1E-308i\",\"value\":{\"complex\":{\"_0\":{\"imaginary\":1e-308,\"real\":1e-308}}}}}\n{\"ok\":true,\"result\":{\"exact\":false,\"text\":\"9.99988867182683E-13\",\"value\":{\"complex\":{\"_0\":{\"imaginary\":0,\"real\":9.999888671826832e-13}}}}}\n{\"ok\":true,\"result\":{\"exact\":false,\"text\":\"5E-324\",\"value\":{\"complex\":{\"_0\":{\"imaginary\":0,\"real\":5e-324}}}}}\n{\"error\":{\"code\":\"unsupported_operation\",\"message\":\"Nonzero complex arithmetic result exceeds finite binary64 range\"},\"ok\":false}\n{\"ok\":true,\"result\":{\"exact\":false,\"text\":\"0\",\"value\":{\"complex\":{\"_0\":{\"imaginary\":0,\"real\":0}}}}}\n{\"error\":{\"code\":\"division_by_zero\",\"message\":\"Division by zero is undefined.\"},\"ok\":false}\n{\"error\":{\"code\":\"unsupported_operation\",\"message\":\"Nonzero complex arithmetic result exceeds finite binary64 range\"},\"ok\":false}\n{\"ok\":true,\"result\":{\"exact\":false,\"text\":\"0\",\"value\":{\"complex\":{\"_0\":{\"imaginary\":0,\"real\":0}}}}}\n{\"error\":{\"code\":\"unsupported_operation\",\"message\":\"Nonzero complex arithmetic result exceeds finite binary64 range\"},\"ok\":false}\n{\"error\":{\"code\":\"unsupported_operation\",\"message\":\"Nonzero complex arithmetic result exceeds finite binary64 range\"},\"ok\":false}\n{\"error\":{\"code\":\"unsupported_operation\",\"message\":\"Nonzero complex arithmetic result exceeds finite binary64 range\"},\"ok\":false}\n{\"error\":{\"code\":\"unsupported_operation\",\"message\":\"Nonzero complex arithmetic result exceeds finite binary64 range\"},\"ok\":false}\n{\"ok\":true,\"result\":{\"exact\":false,\"text\":\"-1\",\"value\":{\"complex\":{\"_0\":{\"imaginary\":0,\"real\":-1}}}}}\n{\"ok\":true,\"result\":{\"exact\":false,\"text\":\"1\",\"value\":{\"complex\":{\"_0\":{\"imaginary\":-0,\"real\":1}}}}}\n{\"ok\":true,\"result\":{\"exact\":false,\"text\":\"-1\",\"value\":{\"complex\":{\"_0\":{\"imaginary\":-0,\"real\":-1}}}}}\n{\"ok\":true,\"result\":{\"exact\":false,\"text\":\"256 + 256i\",\"value\":{\"complex\":{\"_0\":{\"imaginary\":256,\"real\":256}}}}}\n{\"ok\":true,\"result\":{\"exact\":false,\"text\":\"4.44089209850063E-16 + 2i\",\"value\":{\"complex\":{\"_0\":{\"imaginary\":2.0000000000000004,\"real\":4.440892098500626e-16}}}}}\n{\"ok\":true,\"result\":{\"exact\":false,\"text\":\"1.7E+308 + 8.5E+307i\",\"value\":{\"complex\":{\"_0\":{\"imaginary\":8.5e+307,\"real\":1.7e+308}}}}}\n{\"ok\":true,\"result\":{\"exact\":false,\"text\":\"5E-309 - 5E-309i\",\"value\":{\"complex\":{\"_0\":{\"imaginary\":-5e-309,\"real\":5e-309}}}}}\n{\"ok\":true,\"result\":{\"exact\":false,\"text\":\"2E-320i\",\"value\":{\"complex\":{\"_0\":{\"imaginary\":2e-320,\"real\":0}}}}}\n{\"error\":{\"code\":\"unsupported_operation\",\"message\":\"Nonzero complex arithmetic result exceeds finite binary64 range\"},\"ok\":false}\n{\"error\":{\"code\":\"unsupported_operation\",\"message\":\"Nonzero complex arithmetic result exceeds finite binary64 range\"},\"ok\":false}\n{\"error\":{\"code\":\"domain_error\",\"message\":\"Zero to a nonpositive or complex power is undefined\"},\"ok\":false}\n",
+    "stderr": ""
+  },
+  "mcpRequests": [
+    {
+      "jsonrpc": "2.0",
+      "id": "initialize",
+      "method": "initialize",
+      "params": {
+        "protocolVersion": "2025-11-25",
+        "capabilities": {},
+        "clientInfo": {
+          "name": "axiom-complex-reference",
+          "version": "1"
+        }
+      }
+    },
+    {
+      "jsonrpc": "2.0",
+      "method": "notifications/initialized"
+    },
+    {
+      "jsonrpc": "2.0",
+      "id": "multiply-ordinary",
+      "method": "tools/call",
+      "params": {
+        "name": "evaluate",
+        "arguments": {
+          "expression": "complex(1.0,1.0)*complex(3.0,4.0)"
+        }
+      }
+    },
+    {
+      "jsonrpc": "2.0",
+      "id": "divide-ordinary",
+      "method": "tools/call",
+      "params": {
+        "name": "evaluate",
+        "arguments": {
+          "expression": "complex(1.0,1.0)/complex(1.0,-1.0)"
+        }
+      }
+    },
+    {
+      "jsonrpc": "2.0",
+      "id": "multiply-intermediate-overflow",
+      "method": "tools/call",
+      "params": {
+        "name": "evaluate",
+        "arguments": {
+          "expression": "complex(1.7e+308,8.5e+307)*complex(1.1,0.2)"
+        }
+      }
+    },
+    {
+      "jsonrpc": "2.0",
+      "id": "multiply-negative-intermediate-overflow",
+      "method": "tools/call",
+      "params": {
+        "name": "evaluate",
+        "arguments": {
+          "expression": "complex(-1.7e+308,8.5e+307)*complex(1.1,-0.2)"
+        }
+      }
+    },
+    {
+      "jsonrpc": "2.0",
+      "id": "multiply-real-cancellation",
+      "method": "tools/call",
+      "params": {
+        "name": "evaluate",
+        "arguments": {
+          "expression": "complex(1.0000000000000002,1.0)*complex(0.9999999999999998,1.0)"
+        }
+      }
+    },
+    {
+      "jsonrpc": "2.0",
+      "id": "multiply-imaginary-cancellation",
+      "method": "tools/call",
+      "params": {
+        "name": "evaluate",
+        "arguments": {
+          "expression": "complex(1.0000000000000002,1.0)*complex(1.0,-0.9999999999999998)"
+        }
+      }
+    },
+    {
+      "jsonrpc": "2.0",
+      "id": "divide-imaginary-cancellation",
+      "method": "tools/call",
+      "params": {
+        "name": "evaluate",
+        "arguments": {
+          "expression": "complex(1.0000000000000002,1.0)/complex(1.0,0.9999999999999998)"
+        }
+      }
+    },
+    {
+      "jsonrpc": "2.0",
+      "id": "divide-real-cancellation",
+      "method": "tools/call",
+      "params": {
+        "name": "evaluate",
+        "arguments": {
+          "expression": "complex(1.0000000000000002,1.0)/complex(1.0,-0.9999999999999998)"
+        }
+      }
+    },
+    {
+      "jsonrpc": "2.0",
+      "id": "multiply-subnormal-accumulation",
+      "method": "tools/call",
+      "params": {
+        "name": "evaluate",
+        "arguments": {
+          "expression": "complex(5e-324,5e-324)*complex(0.5,0.5)"
+        }
+      }
+    },
+    {
+      "jsonrpc": "2.0",
+      "id": "multiply-nonzero-underflow",
+      "method": "tools/call",
+      "params": {
+        "name": "evaluate",
+        "arguments": {
+          "expression": "complex(5e-324,0.0)*complex(0.5,0.5)"
+        }
+      }
+    },
+    {
+      "jsonrpc": "2.0",
+      "id": "divide-least-subnormal-numerator",
+      "method": "tools/call",
+      "params": {
+        "name": "evaluate",
+        "arguments": {
+          "expression": "complex(5e-324,0.0)/complex(1e-308,1e-308)"
+        }
+      }
+    },
+    {
+      "jsonrpc": "2.0",
+      "id": "divide-identical-huge-values",
+      "method": "tools/call",
+      "params": {
+        "name": "evaluate",
+        "arguments": {
+          "expression": "complex(1.7e+308,1.7e+308)/complex(1.7e+308,1.7e+308)"
+        }
+      }
+    },
+    {
+      "jsonrpc": "2.0",
+      "id": "divide-preserved-scaled-quotient",
+      "method": "tools/call",
+      "params": {
+        "name": "evaluate",
+        "arguments": {
+          "expression": "complex(1e+308,-5e+307)/complex(0.5,0.5)"
+        }
+      }
+    },
+    {
+      "jsonrpc": "2.0",
+      "id": "divide-wide-denominator-components",
+      "method": "tools/call",
+      "params": {
+        "name": "evaluate",
+        "arguments": {
+          "expression": "complex(1.0,1.0)/complex(1e+308,1e-308)"
+        }
+      }
+    },
+    {
+      "jsonrpc": "2.0",
+      "id": "divide-small-components",
+      "method": "tools/call",
+      "params": {
+        "name": "evaluate",
+        "arguments": {
+          "expression": "complex(1e-320,1e-320)/complex(1e-308,1e-308)"
+        }
+      }
+    },
+    {
+      "jsonrpc": "2.0",
+      "id": "divide-subnormal-accumulation",
+      "method": "tools/call",
+      "params": {
+        "name": "evaluate",
+        "arguments": {
+          "expression": "complex(3e-300,3e-300)/complex(1e+24,1e+24)"
+        }
+      }
+    },
+    {
+      "jsonrpc": "2.0",
+      "id": "divide-nonzero-underflow",
+      "method": "tools/call",
+      "params": {
+        "name": "evaluate",
+        "arguments": {
+          "expression": "complex(1e-300,1e-300)/complex(1e+100,1e+100)"
+        }
+      }
+    },
+    {
+      "jsonrpc": "2.0",
+      "id": "divide-zero",
+      "method": "tools/call",
+      "params": {
+        "name": "evaluate",
+        "arguments": {
+          "expression": "complex(0.0,0.0)/complex(1e+308,1e-308)"
+        }
+      }
+    },
+    {
+      "jsonrpc": "2.0",
+      "id": "divide-zero-pole",
+      "method": "tools/call",
+      "params": {
+        "name": "evaluate",
+        "arguments": {
+          "expression": "complex(1.0,1.0)/complex(0.0,0.0)"
+        }
+      }
+    },
+    {
+      "jsonrpc": "2.0",
+      "id": "multiply-true-overflow",
+      "method": "tools/call",
+      "params": {
+        "name": "evaluate",
+        "arguments": {
+          "expression": "complex(1e+308,1e+308)*complex(2.0,2.0)"
+        }
+      }
+    },
+    {
+      "jsonrpc": "2.0",
+      "id": "multiply-zero",
+      "method": "tools/call",
+      "params": {
+        "name": "evaluate",
+        "arguments": {
+          "expression": "complex(0.0,0.0)*complex(1e+308,-1e+308)"
+        }
+      }
+    },
+    {
+      "jsonrpc": "2.0",
+      "id": "multiply-real-scalar-underflow",
+      "method": "tools/call",
+      "params": {
+        "name": "evaluate",
+        "arguments": {
+          "expression": "complex(5e-324,0.0)*0.5"
+        }
+      }
+    },
+    {
+      "jsonrpc": "2.0",
+      "id": "divide-real-scalar-underflow",
+      "method": "tools/call",
+      "params": {
+        "name": "evaluate",
+        "arguments": {
+          "expression": "complex(1e-300,1e-300)/1e+100"
+        }
+      }
+    },
+    {
+      "jsonrpc": "2.0",
+      "id": "real-scalar-divide-underflow",
+      "method": "tools/call",
+      "params": {
+        "name": "evaluate",
+        "arguments": {
+          "expression": "1e-300/complex(1e+100,0.0)"
+        }
+      }
+    },
+    {
+      "jsonrpc": "2.0",
+      "id": "multiply-real-scalar-overflow",
+      "method": "tools/call",
+      "params": {
+        "name": "evaluate",
+        "arguments": {
+          "expression": "complex(1e+308,1e+308)*2.0"
+        }
+      }
+    },
+    {
+      "jsonrpc": "2.0",
+      "id": "power-imaginary-square",
+      "method": "tools/call",
+      "params": {
+        "name": "evaluate",
+        "arguments": {
+          "expression": "complex(0.0,1.0)^complex(2.0,0.0)"
+        }
+      }
+    },
+    {
+      "jsonrpc": "2.0",
+      "id": "power-imaginary-fourth",
+      "method": "tools/call",
+      "params": {
+        "name": "evaluate",
+        "arguments": {
+          "expression": "complex(0.0,1.0)^complex(4.0,0.0)"
+        }
+      }
+    },
+    {
+      "jsonrpc": "2.0",
+      "id": "power-negative-square",
+      "method": "tools/call",
+      "params": {
+        "name": "evaluate",
+        "arguments": {
+          "expression": "complex(0.0,1.0)^complex(-2.0,0.0)"
+        }
+      }
+    },
+    {
+      "jsonrpc": "2.0",
+      "id": "power-seventeen",
+      "method": "tools/call",
+      "params": {
+        "name": "evaluate",
+        "arguments": {
+          "expression": "complex(1.0,1.0)^complex(17.0,0.0)"
+        }
+      }
+    },
+    {
+      "jsonrpc": "2.0",
+      "id": "power-cancellation",
+      "method": "tools/call",
+      "params": {
+        "name": "evaluate",
+        "arguments": {
+          "expression": "complex(1.0000000000000002,1.0)^complex(2.0,0.0)"
+        }
+      }
+    },
+    {
+      "jsonrpc": "2.0",
+      "id": "power-identity-huge",
+      "method": "tools/call",
+      "params": {
+        "name": "evaluate",
+        "arguments": {
+          "expression": "complex(1.7e+308,8.5e+307)^complex(1.0,0.0)"
+        }
+      }
+    },
+    {
+      "jsonrpc": "2.0",
+      "id": "power-huge-reciprocal",
+      "method": "tools/call",
+      "params": {
+        "name": "evaluate",
+        "arguments": {
+          "expression": "complex(1e+308,1e+308)^complex(-1.0,0.0)"
+        }
+      }
+    },
+    {
+      "jsonrpc": "2.0",
+      "id": "power-subnormal-output",
+      "method": "tools/call",
+      "params": {
+        "name": "evaluate",
+        "arguments": {
+          "expression": "complex(1e-160,1e-160)^complex(2.0,0.0)"
+        }
+      }
+    },
+    {
+      "jsonrpc": "2.0",
+      "id": "power-entire-underflow",
+      "method": "tools/call",
+      "params": {
+        "name": "evaluate",
+        "arguments": {
+          "expression": "complex(1e-200,1e-200)^complex(2.0,0.0)"
+        }
+      }
+    },
+    {
+      "jsonrpc": "2.0",
+      "id": "power-true-overflow",
+      "method": "tools/call",
+      "params": {
+        "name": "evaluate",
+        "arguments": {
+          "expression": "complex(1e+200,1e+200)^complex(2.0,0.0)"
+        }
+      }
+    },
+    {
+      "jsonrpc": "2.0",
+      "id": "power-zero-zero",
+      "method": "tools/call",
+      "params": {
+        "name": "evaluate",
+        "arguments": {
+          "expression": "complex(0.0,0.0)^complex(0.0,0.0)"
+        }
+      }
+    }
+  ],
+  "mcpTranscript": {
+    "command": [
+      "/Users/runner/work/Axiom/Axiom/.build/out/Products/Debug/axiom-mcp"
+    ],
+    "exitCode": 0,
+    "stdout": "{\"id\":\"initialize\",\"jsonrpc\":\"2.0\",\"result\":{\"capabilities\":{\"tools\":{\"listChanged\":false}},\"instructions\":\"Offline math and editable documents through Axiom's shared engine. Inspect convergence, residuals, domains and diagnostics. Rendered images are not editable documents. Existing file saves require revision preconditions. Recognition results require review before calculation.\",\"protocolVersion\":\"2025-11-25\",\"serverInfo\":{\"name\":\"axiom-mcp\",\"title\":\"Axiom\",\"version\":\"0.1.0-beta.1\"}}}\n{\"id\":\"divide-ordinary\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"exact\\\":false,\\\"text\\\":\\\"1i\\\",\\\"value\\\":{\\\"complex\\\":{\\\"_0\\\":{\\\"imaginary\\\":1,\\\"real\\\":0}}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"exact\":false,\"text\":\"1i\",\"value\":{\"complex\":{\"_0\":{\"imaginary\":1,\"real\":0}}}}}}\n{\"id\":\"multiply-ordinary\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"exact\\\":false,\\\"text\\\":\\\"-1 + 7i\\\",\\\"value\\\":{\\\"complex\\\":{\\\"_0\\\":{\\\"imaginary\\\":7,\\\"real\\\":-1}}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"exact\":false,\"text\":\"-1 + 7i\",\"value\":{\"complex\":{\"_0\":{\"imaginary\":7,\"real\":-1}}}}}}\n{\"id\":\"multiply-intermediate-overflow\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"exact\\\":false,\\\"text\\\":\\\"1.7E+308 + 1.275E+308i\\\",\\\"value\\\":{\\\"complex\\\":{\\\"_0\\\":{\\\"imaginary\\\":1.275e+308,\\\"real\\\":1.7000000000000001e+308}}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"exact\":false,\"text\":\"1.7E+308 + 1.275E+308i\",\"value\":{\"complex\":{\"_0\":{\"imaginary\":1.275e+308,\"real\":1.7000000000000001e+308}}}}}}\n{\"id\":\"multiply-negative-intermediate-overflow\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"exact\\\":false,\\\"text\\\":\\\"-1.7E+308 + 1.275E+308i\\\",\\\"value\\\":{\\\"complex\\\":{\\\"_0\\\":{\\\"imaginary\\\":1.275e+308,\\\"real\\\":-1.7000000000000001e+308}}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"exact\":false,\"text\":\"-1.7E+308 + 1.275E+308i\",\"value\":{\"complex\":{\"_0\":{\"imaginary\":1.275e+308,\"real\":-1.7000000000000001e+308}}}}}}\n{\"id\":\"multiply-real-cancellation\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"exact\\\":false,\\\"text\\\":\\\"-4.93038065763132E-32 + 2i\\\",\\\"value\\\":{\\\"complex\\\":{\\\"_0\\\":{\\\"imaginary\\\":2,\\\"real\\\":-4.930380657631324e-32}}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"exact\":false,\"text\":\"-4.93038065763132E-32 + 2i\",\"value\":{\"complex\":{\"_0\":{\"imaginary\":2,\"real\":-4.930380657631324e-32}}}}}}\n{\"id\":\"multiply-imaginary-cancellation\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"exact\\\":false,\\\"text\\\":\\\"2 + 4.93038065763132E-32i\\\",\\\"value\\\":{\\\"complex\\\":{\\\"_0\\\":{\\\"imaginary\\\":4.930380657631324e-32,\\\"real\\\":2}}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"exact\":false,\"text\":\"2 + 4.93038065763132E-32i\",\"value\":{\"complex\":{\"_0\":{\"imaginary\":4.930380657631324e-32,\"real\":2}}}}}}\n{\"id\":\"divide-imaginary-cancellation\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"exact\\\":false,\\\"text\\\":\\\"1 + 2.46519032881566E-32i\\\",\\\"value\\\":{\\\"complex\\\":{\\\"_0\\\":{\\\"imaginary\\\":2.4651903288156624e-32,\\\"real\\\":1.0000000000000002}}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"exact\":false,\"text\":\"1 + 2.46519032881566E-32i\",\"value\":{\"complex\":{\"_0\":{\"imaginary\":2.4651903288156624e-32,\"real\":1.0000000000000002}}}}}}\n{\"id\":\"divide-real-cancellation\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"exact\\\":false,\\\"text\\\":\\\"2.22044604925031E-16 + 1i\\\",\\\"value\\\":{\\\"complex\\\":{\\\"_0\\\":{\\\"imaginary\\\":1.0000000000000002,\\\"real\\\":2.2204460492503136e-16}}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"exact\":false,\"text\":\"2.22044604925031E-16 + 1i\",\"value\":{\"complex\":{\"_0\":{\"imaginary\":1.0000000000000002,\"real\":2.2204460492503136e-16}}}}}}\n{\"id\":\"multiply-subnormal-accumulation\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"exact\\\":false,\\\"text\\\":\\\"5E-324i\\\",\\\"value\\\":{\\\"complex\\\":{\\\"_0\\\":{\\\"imaginary\\\":5e-324,\\\"real\\\":0}}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"exact\":false,\"text\":\"5E-324i\",\"value\":{\"complex\":{\"_0\":{\"imaginary\":5e-324,\"real\":0}}}}}}\n{\"id\":\"multiply-nonzero-underflow\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"unsupported_operation\\\",\\\"message\\\":\\\"Nonzero complex arithmetic result exceeds finite binary64 range\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"unsupported_operation\",\"message\":\"Nonzero complex arithmetic result exceeds finite binary64 range\"}}}}\n{\"id\":\"divide-least-subnormal-numerator\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"exact\\\":false,\\\"text\\\":\\\"2.47032822920623E-16 - 2.47032822920623E-16i\\\",\\\"value\\\":{\\\"complex\\\":{\\\"_0\\\":{\\\"imaginary\\\":-2.4703282292062327e-16,\\\"real\\\":2.4703282292062327e-16}}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"exact\":false,\"text\":\"2.47032822920623E-16 - 2.47032822920623E-16i\",\"value\":{\"complex\":{\"_0\":{\"imaginary\":-2.4703282292062327e-16,\"real\":2.4703282292062327e-16}}}}}}\n{\"id\":\"divide-identical-huge-values\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"exact\\\":false,\\\"text\\\":\\\"1\\\",\\\"value\\\":{\\\"complex\\\":{\\\"_0\\\":{\\\"imaginary\\\":0,\\\"real\\\":1}}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"exact\":false,\"text\":\"1\",\"value\":{\"complex\":{\"_0\":{\"imaginary\":0,\"real\":1}}}}}}\n{\"id\":\"divide-preserved-scaled-quotient\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"exact\\\":false,\\\"text\\\":\\\"5E+307 - 1.5E+308i\\\",\\\"value\\\":{\\\"complex\\\":{\\\"_0\\\":{\\\"imaginary\\\":-1.5e+308,\\\"real\\\":5e+307}}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"exact\":false,\"text\":\"5E+307 - 1.5E+308i\",\"value\":{\"complex\":{\"_0\":{\"imaginary\":-1.5e+308,\"real\":5e+307}}}}}}\n{\"id\":\"divide-wide-denominator-components\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"exact\\\":false,\\\"text\\\":\\\"1E-308 + 1E-308i\\\",\\\"value\\\":{\\\"complex\\\":{\\\"_0\\\":{\\\"imaginary\\\":1e-308,\\\"real\\\":1e-308}}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"exact\":false,\"text\":\"1E-308 + 1E-308i\",\"value\":{\"complex\":{\"_0\":{\"imaginary\":1e-308,\"real\":1e-308}}}}}}\n{\"id\":\"divide-small-components\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"exact\\\":false,\\\"text\\\":\\\"9.99988867182683E-13\\\",\\\"value\\\":{\\\"complex\\\":{\\\"_0\\\":{\\\"imaginary\\\":0,\\\"real\\\":9.999888671826832e-13}}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"exact\":false,\"text\":\"9.99988867182683E-13\",\"value\":{\"complex\":{\"_0\":{\"imaginary\":0,\"real\":9.999888671826832e-13}}}}}}\n{\"id\":\"divide-subnormal-accumulation\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"exact\\\":false,\\\"text\\\":\\\"5E-324\\\",\\\"value\\\":{\\\"complex\\\":{\\\"_0\\\":{\\\"imaginary\\\":0,\\\"real\\\":5e-324}}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"exact\":false,\"text\":\"5E-324\",\"value\":{\"complex\":{\"_0\":{\"imaginary\":0,\"real\":5e-324}}}}}}\n{\"id\":\"divide-nonzero-underflow\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"unsupported_operation\\\",\\\"message\\\":\\\"Nonzero complex arithmetic result exceeds finite binary64 range\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"unsupported_operation\",\"message\":\"Nonzero complex arithmetic result exceeds finite binary64 range\"}}}}\n{\"id\":\"divide-zero\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"exact\\\":false,\\\"text\\\":\\\"0\\\",\\\"value\\\":{\\\"complex\\\":{\\\"_0\\\":{\\\"imaginary\\\":0,\\\"real\\\":0}}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"exact\":false,\"text\":\"0\",\"value\":{\"complex\":{\"_0\":{\"imaginary\":0,\"real\":0}}}}}}\n{\"id\":\"divide-zero-pole\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"division_by_zero\\\",\\\"message\\\":\\\"Division by zero is undefined.\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"division_by_zero\",\"message\":\"Division by zero is undefined.\"}}}}\n{\"id\":\"multiply-true-overflow\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"unsupported_operation\\\",\\\"message\\\":\\\"Nonzero complex arithmetic result exceeds finite binary64 range\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"unsupported_operation\",\"message\":\"Nonzero complex arithmetic result exceeds finite binary64 range\"}}}}\n{\"id\":\"multiply-zero\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"exact\\\":false,\\\"text\\\":\\\"0\\\",\\\"value\\\":{\\\"complex\\\":{\\\"_0\\\":{\\\"imaginary\\\":0,\\\"real\\\":0}}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"exact\":false,\"text\":\"0\",\"value\":{\"complex\":{\"_0\":{\"imaginary\":0,\"real\":0}}}}}}\n{\"id\":\"multiply-real-scalar-underflow\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"unsupported_operation\\\",\\\"message\\\":\\\"Nonzero complex arithmetic result exceeds finite binary64 range\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"unsupported_operation\",\"message\":\"Nonzero complex arithmetic result exceeds finite binary64 range\"}}}}\n{\"id\":\"divide-real-scalar-underflow\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"unsupported_operation\\\",\\\"message\\\":\\\"Nonzero complex arithmetic result exceeds finite binary64 range\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"unsupported_operation\",\"message\":\"Nonzero complex arithmetic result exceeds finite binary64 range\"}}}}\n{\"id\":\"real-scalar-divide-underflow\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"unsupported_operation\\\",\\\"message\\\":\\\"Nonzero complex arithmetic result exceeds finite binary64 range\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"unsupported_operation\",\"message\":\"Nonzero complex arithmetic result exceeds finite binary64 range\"}}}}\n{\"id\":\"multiply-real-scalar-overflow\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"unsupported_operation\\\",\\\"message\\\":\\\"Nonzero complex arithmetic result exceeds finite binary64 range\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"unsupported_operation\",\"message\":\"Nonzero complex arithmetic result exceeds finite binary64 range\"}}}}\n{\"id\":\"power-imaginary-square\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"exact\\\":false,\\\"text\\\":\\\"-1\\\",\\\"value\\\":{\\\"complex\\\":{\\\"_0\\\":{\\\"imaginary\\\":0,\\\"real\\\":-1}}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"exact\":false,\"text\":\"-1\",\"value\":{\"complex\":{\"_0\":{\"imaginary\":0,\"real\":-1}}}}}}\n{\"id\":\"power-imaginary-fourth\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"exact\\\":false,\\\"text\\\":\\\"1\\\",\\\"value\\\":{\\\"complex\\\":{\\\"_0\\\":{\\\"imaginary\\\":-0,\\\"real\\\":1}}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"exact\":false,\"text\":\"1\",\"value\":{\"complex\":{\"_0\":{\"imaginary\":-0,\"real\":1}}}}}}\n{\"id\":\"power-negative-square\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"exact\\\":false,\\\"text\\\":\\\"-1\\\",\\\"value\\\":{\\\"complex\\\":{\\\"_0\\\":{\\\"imaginary\\\":-0,\\\"real\\\":-1}}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"exact\":false,\"text\":\"-1\",\"value\":{\"complex\":{\"_0\":{\"imaginary\":-0,\"real\":-1}}}}}}\n{\"id\":\"power-seventeen\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"exact\\\":false,\\\"text\\\":\\\"256 + 256i\\\",\\\"value\\\":{\\\"complex\\\":{\\\"_0\\\":{\\\"imaginary\\\":256,\\\"real\\\":256}}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"exact\":false,\"text\":\"256 + 256i\",\"value\":{\"complex\":{\"_0\":{\"imaginary\":256,\"real\":256}}}}}}\n{\"id\":\"power-cancellation\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"exact\\\":false,\\\"text\\\":\\\"4.44089209850063E-16 + 2i\\\",\\\"value\\\":{\\\"complex\\\":{\\\"_0\\\":{\\\"imaginary\\\":2.0000000000000004,\\\"real\\\":4.440892098500626e-16}}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"exact\":false,\"text\":\"4.44089209850063E-16 + 2i\",\"value\":{\"complex\":{\"_0\":{\"imaginary\":2.0000000000000004,\"real\":4.440892098500626e-16}}}}}}\n{\"id\":\"power-identity-huge\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"exact\\\":false,\\\"text\\\":\\\"1.7E+308 + 8.5E+307i\\\",\\\"value\\\":{\\\"complex\\\":{\\\"_0\\\":{\\\"imaginary\\\":8.5e+307,\\\"real\\\":1.7e+308}}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"exact\":false,\"text\":\"1.7E+308 + 8.5E+307i\",\"value\":{\"complex\":{\"_0\":{\"imaginary\":8.5e+307,\"real\":1.7e+308}}}}}}\n{\"id\":\"power-huge-reciprocal\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"exact\\\":false,\\\"text\\\":\\\"5E-309 - 5E-309i\\\",\\\"value\\\":{\\\"complex\\\":{\\\"_0\\\":{\\\"imaginary\\\":-5e-309,\\\"real\\\":5e-309}}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"exact\":false,\"text\":\"5E-309 - 5E-309i\",\"value\":{\"complex\":{\"_0\":{\"imaginary\":-5e-309,\"real\":5e-309}}}}}}\n{\"id\":\"power-subnormal-output\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"exact\\\":false,\\\"text\\\":\\\"2E-320i\\\",\\\"value\\\":{\\\"complex\\\":{\\\"_0\\\":{\\\"imaginary\\\":2e-320,\\\"real\\\":0}}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"exact\":false,\"text\":\"2E-320i\",\"value\":{\"complex\":{\"_0\":{\"imaginary\":2e-320,\"real\":0}}}}}}\n{\"id\":\"power-entire-underflow\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"unsupported_operation\\\",\\\"message\\\":\\\"Nonzero complex arithmetic result exceeds finite binary64 range\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"unsupported_operation\",\"message\":\"Nonzero complex arithmetic result exceeds finite binary64 range\"}}}}\n{\"id\":\"power-true-overflow\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"unsupported_operation\\\",\\\"message\\\":\\\"Nonzero complex arithmetic result exceeds finite binary64 range\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"unsupported_operation\",\"message\":\"Nonzero complex arithmetic result exceeds finite binary64 range\"}}}}\n{\"id\":\"power-zero-zero\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"domain_error\\\",\\\"message\\\":\\\"Zero to a nonpositive or complex power is undefined\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"domain_error\",\"message\":\"Zero to a nonpositive or complex power is undefined\"}}}}\n",
+    "stderr": ""
+  },
+  "machineCaseCount": 36,
+  "machineResults": [
+    {
+      "id": "multiply-ordinary",
+      "cli": {
+        "ok": true,
+        "result": {
+          "exact": false,
+          "text": "-1 + 7i",
+          "value": {
+            "complex": {
+              "_0": {
+                "imaginary": 7,
+                "real": -1
+              }
+            }
+          }
+        }
+      },
+      "mcp": {
+        "id": "multiply-ordinary",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"exact\":false,\"text\":\"-1 + 7i\",\"value\":{\"complex\":{\"_0\":{\"imaginary\":7,\"real\":-1}}}}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "exact": false,
+            "text": "-1 + 7i",
+            "value": {
+              "complex": {
+                "_0": {
+                  "imaginary": 7,
+                  "real": -1
+                }
+              }
+            }
+          }
+        }
+      },
+      "cliPassed": true,
+      "mcpPassed": true
+    },
+    {
+      "id": "divide-ordinary",
+      "cli": {
+        "ok": true,
+        "result": {
+          "exact": false,
+          "text": "1i",
+          "value": {
+            "complex": {
+              "_0": {
+                "imaginary": 1,
+                "real": 0
+              }
+            }
+          }
+        }
+      },
+      "mcp": {
+        "id": "divide-ordinary",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"exact\":false,\"text\":\"1i\",\"value\":{\"complex\":{\"_0\":{\"imaginary\":1,\"real\":0}}}}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "exact": false,
+            "text": "1i",
+            "value": {
+              "complex": {
+                "_0": {
+                  "imaginary": 1,
+                  "real": 0
+                }
+              }
+            }
+          }
+        }
+      },
+      "cliPassed": true,
+      "mcpPassed": true
+    },
+    {
+      "id": "multiply-intermediate-overflow",
+      "cli": {
+        "ok": true,
+        "result": {
+          "exact": false,
+          "text": "1.7E+308 + 1.275E+308i",
+          "value": {
+            "complex": {
+              "_0": {
+                "imaginary": 1.275e+308,
+                "real": 1.7000000000000001e+308
+              }
+            }
+          }
+        }
+      },
+      "mcp": {
+        "id": "multiply-intermediate-overflow",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"exact\":false,\"text\":\"1.7E+308 + 1.275E+308i\",\"value\":{\"complex\":{\"_0\":{\"imaginary\":1.275e+308,\"real\":1.7000000000000001e+308}}}}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "exact": false,
+            "text": "1.7E+308 + 1.275E+308i",
+            "value": {
+              "complex": {
+                "_0": {
+                  "imaginary": 1.275e+308,
+                  "real": 1.7000000000000001e+308
+                }
+              }
+            }
+          }
+        }
+      },
+      "cliPassed": true,
+      "mcpPassed": true
+    },
+    {
+      "id": "multiply-negative-intermediate-overflow",
+      "cli": {
+        "ok": true,
+        "result": {
+          "exact": false,
+          "text": "-1.7E+308 + 1.275E+308i",
+          "value": {
+            "complex": {
+              "_0": {
+                "imaginary": 1.275e+308,
+                "real": -1.7000000000000001e+308
+              }
+            }
+          }
+        }
+      },
+      "mcp": {
+        "id": "multiply-negative-intermediate-overflow",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"exact\":false,\"text\":\"-1.7E+308 + 1.275E+308i\",\"value\":{\"complex\":{\"_0\":{\"imaginary\":1.275e+308,\"real\":-1.7000000000000001e+308}}}}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "exact": false,
+            "text": "-1.7E+308 + 1.275E+308i",
+            "value": {
+              "complex": {
+                "_0": {
+                  "imaginary": 1.275e+308,
+                  "real": -1.7000000000000001e+308
+                }
+              }
+            }
+          }
+        }
+      },
+      "cliPassed": true,
+      "mcpPassed": true
+    },
+    {
+      "id": "multiply-real-cancellation",
+      "cli": {
+        "ok": true,
+        "result": {
+          "exact": false,
+          "text": "-4.93038065763132E-32 + 2i",
+          "value": {
+            "complex": {
+              "_0": {
+                "imaginary": 2,
+                "real": -4.930380657631324e-32
+              }
+            }
+          }
+        }
+      },
+      "mcp": {
+        "id": "multiply-real-cancellation",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"exact\":false,\"text\":\"-4.93038065763132E-32 + 2i\",\"value\":{\"complex\":{\"_0\":{\"imaginary\":2,\"real\":-4.930380657631324e-32}}}}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "exact": false,
+            "text": "-4.93038065763132E-32 + 2i",
+            "value": {
+              "complex": {
+                "_0": {
+                  "imaginary": 2,
+                  "real": -4.930380657631324e-32
+                }
+              }
+            }
+          }
+        }
+      },
+      "cliPassed": true,
+      "mcpPassed": true
+    },
+    {
+      "id": "multiply-imaginary-cancellation",
+      "cli": {
+        "ok": true,
+        "result": {
+          "exact": false,
+          "text": "2 + 4.93038065763132E-32i",
+          "value": {
+            "complex": {
+              "_0": {
+                "imaginary": 4.930380657631324e-32,
+                "real": 2
+              }
+            }
+          }
+        }
+      },
+      "mcp": {
+        "id": "multiply-imaginary-cancellation",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"exact\":false,\"text\":\"2 + 4.93038065763132E-32i\",\"value\":{\"complex\":{\"_0\":{\"imaginary\":4.930380657631324e-32,\"real\":2}}}}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "exact": false,
+            "text": "2 + 4.93038065763132E-32i",
+            "value": {
+              "complex": {
+                "_0": {
+                  "imaginary": 4.930380657631324e-32,
+                  "real": 2
+                }
+              }
+            }
+          }
+        }
+      },
+      "cliPassed": true,
+      "mcpPassed": true
+    },
+    {
+      "id": "divide-imaginary-cancellation",
+      "cli": {
+        "ok": true,
+        "result": {
+          "exact": false,
+          "text": "1 + 2.46519032881566E-32i",
+          "value": {
+            "complex": {
+              "_0": {
+                "imaginary": 2.4651903288156624e-32,
+                "real": 1.0000000000000002
+              }
+            }
+          }
+        }
+      },
+      "mcp": {
+        "id": "divide-imaginary-cancellation",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"exact\":false,\"text\":\"1 + 2.46519032881566E-32i\",\"value\":{\"complex\":{\"_0\":{\"imaginary\":2.4651903288156624e-32,\"real\":1.0000000000000002}}}}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "exact": false,
+            "text": "1 + 2.46519032881566E-32i",
+            "value": {
+              "complex": {
+                "_0": {
+                  "imaginary": 2.4651903288156624e-32,
+                  "real": 1.0000000000000002
+                }
+              }
+            }
+          }
+        }
+      },
+      "cliPassed": true,
+      "mcpPassed": true
+    },
+    {
+      "id": "divide-real-cancellation",
+      "cli": {
+        "ok": true,
+        "result": {
+          "exact": false,
+          "text": "2.22044604925031E-16 + 1i",
+          "value": {
+            "complex": {
+              "_0": {
+                "imaginary": 1.0000000000000002,
+                "real": 2.2204460492503136e-16
+              }
+            }
+          }
+        }
+      },
+      "mcp": {
+        "id": "divide-real-cancellation",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"exact\":false,\"text\":\"2.22044604925031E-16 + 1i\",\"value\":{\"complex\":{\"_0\":{\"imaginary\":1.0000000000000002,\"real\":2.2204460492503136e-16}}}}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "exact": false,
+            "text": "2.22044604925031E-16 + 1i",
+            "value": {
+              "complex": {
+                "_0": {
+                  "imaginary": 1.0000000000000002,
+                  "real": 2.2204460492503136e-16
+                }
+              }
+            }
+          }
+        }
+      },
+      "cliPassed": true,
+      "mcpPassed": true
+    },
+    {
+      "id": "multiply-subnormal-accumulation",
+      "cli": {
+        "ok": true,
+        "result": {
+          "exact": false,
+          "text": "5E-324i",
+          "value": {
+            "complex": {
+              "_0": {
+                "imaginary": 5e-324,
+                "real": 0
+              }
+            }
+          }
+        }
+      },
+      "mcp": {
+        "id": "multiply-subnormal-accumulation",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"exact\":false,\"text\":\"5E-324i\",\"value\":{\"complex\":{\"_0\":{\"imaginary\":5e-324,\"real\":0}}}}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "exact": false,
+            "text": "5E-324i",
+            "value": {
+              "complex": {
+                "_0": {
+                  "imaginary": 5e-324,
+                  "real": 0
+                }
+              }
+            }
+          }
+        }
+      },
+      "cliPassed": true,
+      "mcpPassed": true
+    },
+    {
+      "id": "multiply-nonzero-underflow",
+      "cli": {
+        "error": {
+          "code": "unsupported_operation",
+          "message": "Nonzero complex arithmetic result exceeds finite binary64 range"
+        },
+        "ok": false
+      },
+      "mcp": {
+        "id": "multiply-nonzero-underflow",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"code\":\"unsupported_operation\",\"message\":\"Nonzero complex arithmetic result exceeds finite binary64 range\"}",
+              "type": "text"
+            }
+          ],
+          "isError": true,
+          "structuredContent": {
+            "error": {
+              "code": "unsupported_operation",
+              "message": "Nonzero complex arithmetic result exceeds finite binary64 range"
+            }
+          }
+        }
+      },
+      "cliPassed": true,
+      "mcpPassed": true
+    },
+    {
+      "id": "divide-least-subnormal-numerator",
+      "cli": {
+        "ok": true,
+        "result": {
+          "exact": false,
+          "text": "2.47032822920623E-16 - 2.47032822920623E-16i",
+          "value": {
+            "complex": {
+              "_0": {
+                "imaginary": -2.4703282292062327e-16,
+                "real": 2.4703282292062327e-16
+              }
+            }
+          }
+        }
+      },
+      "mcp": {
+        "id": "divide-least-subnormal-numerator",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"exact\":false,\"text\":\"2.47032822920623E-16 - 2.47032822920623E-16i\",\"value\":{\"complex\":{\"_0\":{\"imaginary\":-2.4703282292062327e-16,\"real\":2.4703282292062327e-16}}}}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "exact": false,
+            "text": "2.47032822920623E-16 - 2.47032822920623E-16i",
+            "value": {
+              "complex": {
+                "_0": {
+                  "imaginary": -2.4703282292062327e-16,
+                  "real": 2.4703282292062327e-16
+                }
+              }
+            }
+          }
+        }
+      },
+      "cliPassed": true,
+      "mcpPassed": true
+    },
+    {
+      "id": "divide-identical-huge-values",
+      "cli": {
+        "ok": true,
+        "result": {
+          "exact": false,
+          "text": "1",
+          "value": {
+            "complex": {
+              "_0": {
+                "imaginary": 0,
+                "real": 1
+              }
+            }
+          }
+        }
+      },
+      "mcp": {
+        "id": "divide-identical-huge-values",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"exact\":false,\"text\":\"1\",\"value\":{\"complex\":{\"_0\":{\"imaginary\":0,\"real\":1}}}}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "exact": false,
+            "text": "1",
+            "value": {
+              "complex": {
+                "_0": {
+                  "imaginary": 0,
+                  "real": 1
+                }
+              }
+            }
+          }
+        }
+      },
+      "cliPassed": true,
+      "mcpPassed": true
+    },
+    {
+      "id": "divide-preserved-scaled-quotient",
+      "cli": {
+        "ok": true,
+        "result": {
+          "exact": false,
+          "text": "5E+307 - 1.5E+308i",
+          "value": {
+            "complex": {
+              "_0": {
+                "imaginary": -1.5e+308,
+                "real": 5e+307
+              }
+            }
+          }
+        }
+      },
+      "mcp": {
+        "id": "divide-preserved-scaled-quotient",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"exact\":false,\"text\":\"5E+307 - 1.5E+308i\",\"value\":{\"complex\":{\"_0\":{\"imaginary\":-1.5e+308,\"real\":5e+307}}}}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "exact": false,
+            "text": "5E+307 - 1.5E+308i",
+            "value": {
+              "complex": {
+                "_0": {
+                  "imaginary": -1.5e+308,
+                  "real": 5e+307
+                }
+              }
+            }
+          }
+        }
+      },
+      "cliPassed": true,
+      "mcpPassed": true
+    },
+    {
+      "id": "divide-wide-denominator-components",
+      "cli": {
+        "ok": true,
+        "result": {
+          "exact": false,
+          "text": "1E-308 + 1E-308i",
+          "value": {
+            "complex": {
+              "_0": {
+                "imaginary": 1e-308,
+                "real": 1e-308
+              }
+            }
+          }
+        }
+      },
+      "mcp": {
+        "id": "divide-wide-denominator-components",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"exact\":false,\"text\":\"1E-308 + 1E-308i\",\"value\":{\"complex\":{\"_0\":{\"imaginary\":1e-308,\"real\":1e-308}}}}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "exact": false,
+            "text": "1E-308 + 1E-308i",
+            "value": {
+              "complex": {
+                "_0": {
+                  "imaginary": 1e-308,
+                  "real": 1e-308
+                }
+              }
+            }
+          }
+        }
+      },
+      "cliPassed": true,
+      "mcpPassed": true
+    },
+    {
+      "id": "divide-small-components",
+      "cli": {
+        "ok": true,
+        "result": {
+          "exact": false,
+          "text": "9.99988867182683E-13",
+          "value": {
+            "complex": {
+              "_0": {
+                "imaginary": 0,
+                "real": 9.999888671826832e-13
+              }
+            }
+          }
+        }
+      },
+      "mcp": {
+        "id": "divide-small-components",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"exact\":false,\"text\":\"9.99988867182683E-13\",\"value\":{\"complex\":{\"_0\":{\"imaginary\":0,\"real\":9.999888671826832e-13}}}}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "exact": false,
+            "text": "9.99988867182683E-13",
+            "value": {
+              "complex": {
+                "_0": {
+                  "imaginary": 0,
+                  "real": 9.999888671826832e-13
+                }
+              }
+            }
+          }
+        }
+      },
+      "cliPassed": true,
+      "mcpPassed": true
+    },
+    {
+      "id": "divide-subnormal-accumulation",
+      "cli": {
+        "ok": true,
+        "result": {
+          "exact": false,
+          "text": "5E-324",
+          "value": {
+            "complex": {
+              "_0": {
+                "imaginary": 0,
+                "real": 5e-324
+              }
+            }
+          }
+        }
+      },
+      "mcp": {
+        "id": "divide-subnormal-accumulation",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"exact\":false,\"text\":\"5E-324\",\"value\":{\"complex\":{\"_0\":{\"imaginary\":0,\"real\":5e-324}}}}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "exact": false,
+            "text": "5E-324",
+            "value": {
+              "complex": {
+                "_0": {
+                  "imaginary": 0,
+                  "real": 5e-324
+                }
+              }
+            }
+          }
+        }
+      },
+      "cliPassed": true,
+      "mcpPassed": true
+    },
+    {
+      "id": "divide-nonzero-underflow",
+      "cli": {
+        "error": {
+          "code": "unsupported_operation",
+          "message": "Nonzero complex arithmetic result exceeds finite binary64 range"
+        },
+        "ok": false
+      },
+      "mcp": {
+        "id": "divide-nonzero-underflow",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"code\":\"unsupported_operation\",\"message\":\"Nonzero complex arithmetic result exceeds finite binary64 range\"}",
+              "type": "text"
+            }
+          ],
+          "isError": true,
+          "structuredContent": {
+            "error": {
+              "code": "unsupported_operation",
+              "message": "Nonzero complex arithmetic result exceeds finite binary64 range"
+            }
+          }
+        }
+      },
+      "cliPassed": true,
+      "mcpPassed": true
+    },
+    {
+      "id": "divide-zero",
+      "cli": {
+        "ok": true,
+        "result": {
+          "exact": false,
+          "text": "0",
+          "value": {
+            "complex": {
+              "_0": {
+                "imaginary": 0,
+                "real": 0
+              }
+            }
+          }
+        }
+      },
+      "mcp": {
+        "id": "divide-zero",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"exact\":false,\"text\":\"0\",\"value\":{\"complex\":{\"_0\":{\"imaginary\":0,\"real\":0}}}}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "exact": false,
+            "text": "0",
+            "value": {
+              "complex": {
+                "_0": {
+                  "imaginary": 0,
+                  "real": 0
+                }
+              }
+            }
+          }
+        }
+      },
+      "cliPassed": true,
+      "mcpPassed": true
+    },
+    {
+      "id": "divide-zero-pole",
+      "cli": {
+        "error": {
+          "code": "division_by_zero",
+          "message": "Division by zero is undefined."
+        },
+        "ok": false
+      },
+      "mcp": {
+        "id": "divide-zero-pole",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"code\":\"division_by_zero\",\"message\":\"Division by zero is undefined.\"}",
+              "type": "text"
+            }
+          ],
+          "isError": true,
+          "structuredContent": {
+            "error": {
+              "code": "division_by_zero",
+              "message": "Division by zero is undefined."
+            }
+          }
+        }
+      },
+      "cliPassed": true,
+      "mcpPassed": true
+    },
+    {
+      "id": "multiply-true-overflow",
+      "cli": {
+        "error": {
+          "code": "unsupported_operation",
+          "message": "Nonzero complex arithmetic result exceeds finite binary64 range"
+        },
+        "ok": false
+      },
+      "mcp": {
+        "id": "multiply-true-overflow",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"code\":\"unsupported_operation\",\"message\":\"Nonzero complex arithmetic result exceeds finite binary64 range\"}",
+              "type": "text"
+            }
+          ],
+          "isError": true,
+          "structuredContent": {
+            "error": {
+              "code": "unsupported_operation",
+              "message": "Nonzero complex arithmetic result exceeds finite binary64 range"
+            }
+          }
+        }
+      },
+      "cliPassed": true,
+      "mcpPassed": true
+    },
+    {
+      "id": "multiply-zero",
+      "cli": {
+        "ok": true,
+        "result": {
+          "exact": false,
+          "text": "0",
+          "value": {
+            "complex": {
+              "_0": {
+                "imaginary": 0,
+                "real": 0
+              }
+            }
+          }
+        }
+      },
+      "mcp": {
+        "id": "multiply-zero",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"exact\":false,\"text\":\"0\",\"value\":{\"complex\":{\"_0\":{\"imaginary\":0,\"real\":0}}}}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "exact": false,
+            "text": "0",
+            "value": {
+              "complex": {
+                "_0": {
+                  "imaginary": 0,
+                  "real": 0
+                }
+              }
+            }
+          }
+        }
+      },
+      "cliPassed": true,
+      "mcpPassed": true
+    },
+    {
+      "id": "multiply-real-scalar-underflow",
+      "cli": {
+        "error": {
+          "code": "unsupported_operation",
+          "message": "Nonzero complex arithmetic result exceeds finite binary64 range"
+        },
+        "ok": false
+      },
+      "mcp": {
+        "id": "multiply-real-scalar-underflow",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"code\":\"unsupported_operation\",\"message\":\"Nonzero complex arithmetic result exceeds finite binary64 range\"}",
+              "type": "text"
+            }
+          ],
+          "isError": true,
+          "structuredContent": {
+            "error": {
+              "code": "unsupported_operation",
+              "message": "Nonzero complex arithmetic result exceeds finite binary64 range"
+            }
+          }
+        }
+      },
+      "cliPassed": true,
+      "mcpPassed": true
+    },
+    {
+      "id": "divide-real-scalar-underflow",
+      "cli": {
+        "error": {
+          "code": "unsupported_operation",
+          "message": "Nonzero complex arithmetic result exceeds finite binary64 range"
+        },
+        "ok": false
+      },
+      "mcp": {
+        "id": "divide-real-scalar-underflow",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"code\":\"unsupported_operation\",\"message\":\"Nonzero complex arithmetic result exceeds finite binary64 range\"}",
+              "type": "text"
+            }
+          ],
+          "isError": true,
+          "structuredContent": {
+            "error": {
+              "code": "unsupported_operation",
+              "message": "Nonzero complex arithmetic result exceeds finite binary64 range"
+            }
+          }
+        }
+      },
+      "cliPassed": true,
+      "mcpPassed": true
+    },
+    {
+      "id": "real-scalar-divide-underflow",
+      "cli": {
+        "error": {
+          "code": "unsupported_operation",
+          "message": "Nonzero complex arithmetic result exceeds finite binary64 range"
+        },
+        "ok": false
+      },
+      "mcp": {
+        "id": "real-scalar-divide-underflow",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"code\":\"unsupported_operation\",\"message\":\"Nonzero complex arithmetic result exceeds finite binary64 range\"}",
+              "type": "text"
+            }
+          ],
+          "isError": true,
+          "structuredContent": {
+            "error": {
+              "code": "unsupported_operation",
+              "message": "Nonzero complex arithmetic result exceeds finite binary64 range"
+            }
+          }
+        }
+      },
+      "cliPassed": true,
+      "mcpPassed": true
+    },
+    {
+      "id": "multiply-real-scalar-overflow",
+      "cli": {
+        "error": {
+          "code": "unsupported_operation",
+          "message": "Nonzero complex arithmetic result exceeds finite binary64 range"
+        },
+        "ok": false
+      },
+      "mcp": {
+        "id": "multiply-real-scalar-overflow",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"code\":\"unsupported_operation\",\"message\":\"Nonzero complex arithmetic result exceeds finite binary64 range\"}",
+              "type": "text"
+            }
+          ],
+          "isError": true,
+          "structuredContent": {
+            "error": {
+              "code": "unsupported_operation",
+              "message": "Nonzero complex arithmetic result exceeds finite binary64 range"
+            }
+          }
+        }
+      },
+      "cliPassed": true,
+      "mcpPassed": true
+    },
+    {
+      "id": "power-imaginary-square",
+      "cli": {
+        "ok": true,
+        "result": {
+          "exact": false,
+          "text": "-1",
+          "value": {
+            "complex": {
+              "_0": {
+                "imaginary": 0,
+                "real": -1
+              }
+            }
+          }
+        }
+      },
+      "mcp": {
+        "id": "power-imaginary-square",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"exact\":false,\"text\":\"-1\",\"value\":{\"complex\":{\"_0\":{\"imaginary\":0,\"real\":-1}}}}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "exact": false,
+            "text": "-1",
+            "value": {
+              "complex": {
+                "_0": {
+                  "imaginary": 0,
+                  "real": -1
+                }
+              }
+            }
+          }
+        }
+      },
+      "cliPassed": true,
+      "mcpPassed": true
+    },
+    {
+      "id": "power-imaginary-fourth",
+      "cli": {
+        "ok": true,
+        "result": {
+          "exact": false,
+          "text": "1",
+          "value": {
+            "complex": {
+              "_0": {
+                "imaginary": 0,
+                "real": 1
+              }
+            }
+          }
+        }
+      },
+      "mcp": {
+        "id": "power-imaginary-fourth",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"exact\":false,\"text\":\"1\",\"value\":{\"complex\":{\"_0\":{\"imaginary\":-0,\"real\":1}}}}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "exact": false,
+            "text": "1",
+            "value": {
+              "complex": {
+                "_0": {
+                  "imaginary": 0,
+                  "real": 1
+                }
+              }
+            }
+          }
+        }
+      },
+      "cliPassed": true,
+      "mcpPassed": true
+    },
+    {
+      "id": "power-negative-square",
+      "cli": {
+        "ok": true,
+        "result": {
+          "exact": false,
+          "text": "-1",
+          "value": {
+            "complex": {
+              "_0": {
+                "imaginary": 0,
+                "real": -1
+              }
+            }
+          }
+        }
+      },
+      "mcp": {
+        "id": "power-negative-square",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"exact\":false,\"text\":\"-1\",\"value\":{\"complex\":{\"_0\":{\"imaginary\":-0,\"real\":-1}}}}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "exact": false,
+            "text": "-1",
+            "value": {
+              "complex": {
+                "_0": {
+                  "imaginary": 0,
+                  "real": -1
+                }
+              }
+            }
+          }
+        }
+      },
+      "cliPassed": true,
+      "mcpPassed": true
+    },
+    {
+      "id": "power-seventeen",
+      "cli": {
+        "ok": true,
+        "result": {
+          "exact": false,
+          "text": "256 + 256i",
+          "value": {
+            "complex": {
+              "_0": {
+                "imaginary": 256,
+                "real": 256
+              }
+            }
+          }
+        }
+      },
+      "mcp": {
+        "id": "power-seventeen",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"exact\":false,\"text\":\"256 + 256i\",\"value\":{\"complex\":{\"_0\":{\"imaginary\":256,\"real\":256}}}}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "exact": false,
+            "text": "256 + 256i",
+            "value": {
+              "complex": {
+                "_0": {
+                  "imaginary": 256,
+                  "real": 256
+                }
+              }
+            }
+          }
+        }
+      },
+      "cliPassed": true,
+      "mcpPassed": true
+    },
+    {
+      "id": "power-cancellation",
+      "cli": {
+        "ok": true,
+        "result": {
+          "exact": false,
+          "text": "4.44089209850063E-16 + 2i",
+          "value": {
+            "complex": {
+              "_0": {
+                "imaginary": 2.0000000000000004,
+                "real": 4.440892098500626e-16
+              }
+            }
+          }
+        }
+      },
+      "mcp": {
+        "id": "power-cancellation",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"exact\":false,\"text\":\"4.44089209850063E-16 + 2i\",\"value\":{\"complex\":{\"_0\":{\"imaginary\":2.0000000000000004,\"real\":4.440892098500626e-16}}}}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "exact": false,
+            "text": "4.44089209850063E-16 + 2i",
+            "value": {
+              "complex": {
+                "_0": {
+                  "imaginary": 2.0000000000000004,
+                  "real": 4.440892098500626e-16
+                }
+              }
+            }
+          }
+        }
+      },
+      "cliPassed": true,
+      "mcpPassed": true
+    },
+    {
+      "id": "power-identity-huge",
+      "cli": {
+        "ok": true,
+        "result": {
+          "exact": false,
+          "text": "1.7E+308 + 8.5E+307i",
+          "value": {
+            "complex": {
+              "_0": {
+                "imaginary": 8.5e+307,
+                "real": 1.7e+308
+              }
+            }
+          }
+        }
+      },
+      "mcp": {
+        "id": "power-identity-huge",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"exact\":false,\"text\":\"1.7E+308 + 8.5E+307i\",\"value\":{\"complex\":{\"_0\":{\"imaginary\":8.5e+307,\"real\":1.7e+308}}}}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "exact": false,
+            "text": "1.7E+308 + 8.5E+307i",
+            "value": {
+              "complex": {
+                "_0": {
+                  "imaginary": 8.5e+307,
+                  "real": 1.7e+308
+                }
+              }
+            }
+          }
+        }
+      },
+      "cliPassed": true,
+      "mcpPassed": true
+    },
+    {
+      "id": "power-huge-reciprocal",
+      "cli": {
+        "ok": true,
+        "result": {
+          "exact": false,
+          "text": "5E-309 - 5E-309i",
+          "value": {
+            "complex": {
+              "_0": {
+                "imaginary": -5e-309,
+                "real": 5e-309
+              }
+            }
+          }
+        }
+      },
+      "mcp": {
+        "id": "power-huge-reciprocal",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"exact\":false,\"text\":\"5E-309 - 5E-309i\",\"value\":{\"complex\":{\"_0\":{\"imaginary\":-5e-309,\"real\":5e-309}}}}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "exact": false,
+            "text": "5E-309 - 5E-309i",
+            "value": {
+              "complex": {
+                "_0": {
+                  "imaginary": -5e-309,
+                  "real": 5e-309
+                }
+              }
+            }
+          }
+        }
+      },
+      "cliPassed": true,
+      "mcpPassed": true
+    },
+    {
+      "id": "power-subnormal-output",
+      "cli": {
+        "ok": true,
+        "result": {
+          "exact": false,
+          "text": "2E-320i",
+          "value": {
+            "complex": {
+              "_0": {
+                "imaginary": 2e-320,
+                "real": 0
+              }
+            }
+          }
+        }
+      },
+      "mcp": {
+        "id": "power-subnormal-output",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"exact\":false,\"text\":\"2E-320i\",\"value\":{\"complex\":{\"_0\":{\"imaginary\":2e-320,\"real\":0}}}}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "exact": false,
+            "text": "2E-320i",
+            "value": {
+              "complex": {
+                "_0": {
+                  "imaginary": 2e-320,
+                  "real": 0
+                }
+              }
+            }
+          }
+        }
+      },
+      "cliPassed": true,
+      "mcpPassed": true
+    },
+    {
+      "id": "power-entire-underflow",
+      "cli": {
+        "error": {
+          "code": "unsupported_operation",
+          "message": "Nonzero complex arithmetic result exceeds finite binary64 range"
+        },
+        "ok": false
+      },
+      "mcp": {
+        "id": "power-entire-underflow",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"code\":\"unsupported_operation\",\"message\":\"Nonzero complex arithmetic result exceeds finite binary64 range\"}",
+              "type": "text"
+            }
+          ],
+          "isError": true,
+          "structuredContent": {
+            "error": {
+              "code": "unsupported_operation",
+              "message": "Nonzero complex arithmetic result exceeds finite binary64 range"
+            }
+          }
+        }
+      },
+      "cliPassed": true,
+      "mcpPassed": true
+    },
+    {
+      "id": "power-true-overflow",
+      "cli": {
+        "error": {
+          "code": "unsupported_operation",
+          "message": "Nonzero complex arithmetic result exceeds finite binary64 range"
+        },
+        "ok": false
+      },
+      "mcp": {
+        "id": "power-true-overflow",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"code\":\"unsupported_operation\",\"message\":\"Nonzero complex arithmetic result exceeds finite binary64 range\"}",
+              "type": "text"
+            }
+          ],
+          "isError": true,
+          "structuredContent": {
+            "error": {
+              "code": "unsupported_operation",
+              "message": "Nonzero complex arithmetic result exceeds finite binary64 range"
+            }
+          }
+        }
+      },
+      "cliPassed": true,
+      "mcpPassed": true
+    },
+    {
+      "id": "power-zero-zero",
+      "cli": {
+        "error": {
+          "code": "domain_error",
+          "message": "Zero to a nonpositive or complex power is undefined"
+        },
+        "ok": false
+      },
+      "mcp": {
+        "id": "power-zero-zero",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"code\":\"domain_error\",\"message\":\"Zero to a nonpositive or complex power is undefined\"}",
+              "type": "text"
+            }
+          ],
+          "isError": true,
+          "structuredContent": {
+            "error": {
+              "code": "domain_error",
+              "message": "Zero to a nonpositive or complex power is undefined"
+            }
+          }
+        }
+      },
+      "cliPassed": true,
+      "mcpPassed": true
+    }
+  ],
+  "cliPassed": 36,
+  "mcpPassed": 36,
+  "passed": true
+}

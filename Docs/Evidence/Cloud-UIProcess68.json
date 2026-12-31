@@ -1,0 +1,117 @@
+{
+  "schemaVersion": 1,
+  "recordedUTC": "2026-12-31T13:51:43.778575+00:00",
+  "version": {
+    "major": 0,
+    "minor": 1,
+    "patch": 0,
+    "prerelease": [
+      "beta",
+      "1"
+    ],
+    "build": 68,
+    "product": "Axiom",
+    "marketing": "0.1.0",
+    "semver": "0.1.0-beta.1",
+    "tag": "v0.1.0-beta.1",
+    "title": "Axiom 0.1.0 Beta 1",
+    "channel": "beta"
+  },
+  "branch": "codex/cloud-computation-20261231",
+  "parentCommit": "993739f1e8f21866604f021d60e7e06e34254f3f",
+  "sourceFingerprint": "d826e28be9bce4e0cb0278d1202a42f6a451bf7f72fc50f0bae5f4eb66676d93",
+  "platform": "Linux x86_64",
+  "swift": "Swift version 6.2 (swift-6.2-RELEASE)\nTarget: x86_64-unknown-linux-gnu",
+  "commands": [
+    "python3 script/test_native_ui_process.py -v",
+    "python3 script/test_native_finder_ui.py --check-configuration",
+    "python3 script/test_native_student_ui.py --check-configuration",
+    "python3 script/test_native_finder_evidence.py",
+    "python3 script/test_native_student_evidence.py",
+    "python3 script/test_native_statistical_ui_controls.py",
+    "python3 script/test_native_statistical_settings_controls.py",
+    "python3 script/test_student_attachments.py",
+    "python3 script/verify_native_student_document.py --self-test-autosave",
+    "python3 script/test_student_canvas_archive.py",
+    "python3 script/test_native_student_artifact_replay.py --output <new folder>",
+    "actionlint -config-file <xcode-27 runner config> .github/workflows/{student-ui-validation,verify}.yml"
+  ],
+  "summary": "The original curves and statistics XCTest methods share one serial xcodebuild process. The combined timeout now provides 30 minutes per method. Only the owned xcodebuild child may receive an interrupt on timeout, with up to 45 seconds to finalize its xcresult before forcible cleanup. The original exit status and timeout flag are retained and a timed-out step always fails, including a zero exit during cleanup. Both UI drivers share the wait logic.",
+  "details": {
+    "childProcesses": 4,
+    "nativeAppExecuted": false,
+    "operatingSystem": "Linux",
+    "timeLimitPerSerialMethodSeconds": 1800,
+    "maximumInterruptGraceSeconds": 45
+  },
+  "nativeUIExecuted": false,
+  "releaseAcceptance": "pending",
+  "requirements": {},
+  "files": [
+    {
+      "path": "logs/test_native_finder_evidence.log",
+      "bytes": 10218,
+      "sha256": "cb1b2baf0a8b051a49e97df4f828e2795fd8c6b84e9dfb00abeb7e607f039223"
+    },
+    {
+      "path": "logs/test_native_finder_ui.log",
+      "bytes": 693,
+      "sha256": "70baf16cbfb6ecfae7d25645dce1785aee34be289248c475e646edbd6eb8e7ea"
+    },
+    {
+      "path": "logs/test_native_statistical_settings_controls.log",
+      "bytes": 2998,
+      "sha256": "87fc79d739790e1277a5059240b6bc285ba4c17709621179d4ce54ef8dc43216"
+    },
+    {
+      "path": "logs/test_native_statistical_ui_controls.log",
+      "bytes": 2206,
+      "sha256": "8e70b69784ecccc17ea8221eedfcb1f5b062586b1f770908296891c252ea4ebb"
+    },
+    {
+      "path": "logs/test_native_student_artifact_replay.log",
+      "bytes": 3989,
+      "sha256": "2983a15ca0e4d1cc15bf1e92a19a40b7e2b96dd1986eec8958c4012be192b9e3"
+    },
+    {
+      "path": "logs/test_native_student_evidence.log",
+      "bytes": 2314,
+      "sha256": "abc80981337e5363f250bbbed4789ec611e705fc145225b976929bca506cb818"
+    },
+    {
+      "path": "logs/test_native_student_ui.log",
+      "bytes": 308,
+      "sha256": "441065b27e9193ba7e08c03dc6360efe0a35205881c6b059b446c9692f3baeae"
+    },
+    {
+      "path": "logs/test_native_ui_process.log",
+      "bytes": 624,
+      "sha256": "3569f29fca09897324e504c4eaa35feabdfa1d8b0c5a23ccd6d83be1dbaaccf5"
+    },
+    {
+      "path": "logs/test_student_attachments.log",
+      "bytes": 76,
+      "sha256": "6b55558f7177398e70c47d681e657745a63740cb89f2a296757ef3dfc9f4ee5c"
+    },
+    {
+      "path": "logs/test_student_canvas_archive.log",
+      "bytes": 100,
+      "sha256": "2f73c063894b2bc0459d69fc4130c75e215d4754980df11efdb687a0cb38a3fa"
+    },
+    {
+      "path": "logs/verify_native_student_document.log",
+      "bytes": 1116,
+      "sha256": "a2df679b9f3e4cc29e415e9039fa3948a3f064d596f6a7bf71775cd759119f77"
+    },
+    {
+      "path": "artifacts/finder-evidence-controls/Results.json",
+      "bytes": 5997,
+      "sha256": "47a151071f57018a4f60a808e762ec4dded5a8cd2b0fd39813316d8de1eb9ca6"
+    }
+  ],
+  "archive": {
+    "path": "Docs/Evidence/Cloud-UIProcess68.zip",
+    "sha256": "722cb1dba0833813eab9145bb5a4f304b4a5f2598f9c4b99172deefcc97b296a",
+    "bytes": 10058
+  }
+}

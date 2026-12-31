@@ -17,6 +17,12 @@ public struct EquationSolution: Codable, Sendable, Equatable {
     public var roots: [Double]
     public var exactRoots: [String]
     public var excludedPoints: [Double]
+    /// The exact subset of excludedPoints. Distinct values can share a
+    /// display coordinate. Nil when decoding reports from older versions.
+    public var exactExcludedPoints: [String]?
+    /// Whether all original rational-domain exclusions in this interval were
+    /// resolved. Separate from completeness of the accepted solution set.
+    public var exclusionsAreComplete: Bool?
     public var method: String
     public var notes: [String]
     /// True only when the implemented algebraic method establishes all real solutions in the requested interval.
@@ -28,13 +34,20 @@ public struct EquationSolution: Codable, Sendable, Equatable {
 
 /// Internal observations of operations actually performed by the shared solver.
 /// They do not provide a second root search or alter the public result schema.
+struct PolynomialSolveFactor: Sendable {
+    let polynomial: Polynomial
+    let multiplicity: Int
+    let provenEmpty: Bool
+}
+
 enum PolynomialSolveEvent: Sendable {
     case emptyOriginalDomain
     case rationalForm(numerator: Polynomial, denominator: Polynomial)
     case excludedFactor(before: Polynomial, factor: Polynomial, after: Polynomial, condition: Polynomial)
     case rationalFactor(before: Polynomial, root: Rational, after: Polynomial)
     case squareFreeReduction(before: Polynomial, repeated: Polynomial, after: Polynomial)
-    case remainder(Polynomial)
+    case nativeFactorization(before: Polynomial, content: Rational, factors: [PolynomialSolveFactor])
+    case remainder(Polynomial, provenEmpty: Bool = false)
 }
 
 public struct ODEPoint: Codable, Sendable, Equatable {
@@ -52,9 +65,8 @@ extension MathEngine {
     }
     public func integrateNumerically(_ expression: MathExpression, variable rawVariable: String = "x", lower: Double, upper: Double, tolerance: Double = 1e-9) throws -> NumericalResult {
         let variable = Self.canonicalIdentifier(rawVariable)
-        return try NumericalQuadrature.integrate(lower: lower, upper: upper, tolerance: tolerance) { x in
-            try evaluateReal(expression, variables: [variable: x])
-        }
+        let sample = integrationSampler(expression, variable: variable)
+        return try NumericalQuadrature.integrate(lower: lower, upper: upper, tolerance: tolerance) { try sample($0).requireReal() }
     }
 
     public enum LimitSide: String, Codable, Sendable { case left, right, both }
@@ -245,28 +257,30 @@ extension MathEngine {
             return abs(a - b) / max(1, abs(a), abs(b)) <= tolerance * 10
         }
 
-        var excluded = try excludedRoots(lhs, variable: variable, interval: interval, tolerance: tolerance)
-            + excludedRoots(rhs, variable: variable, interval: interval, tolerance: tolerance)
-        excluded = uniqueRoots(excluded, tolerance: tolerance)
-        var algebraicForm = try rationalPolynomial(residual, variable: variable)
+        let originalForm = try rationalPolynomial(residual, variable: variable)
+        var algebraicForm = originalForm
         if algebraicForm == nil, let simplified = try solverAttempt({ try simplify(residual) }) {
             algebraicForm = try rationalPolynomial(simplified, variable: variable)
         }
+        var domainPolynomials = try denominatorPolynomials(lhs, variable: variable)
+            + denominatorPolynomials(rhs, variable: variable)
+        if let form = algebraicForm { domainPolynomials.append(form.denominator) }
+        let exclusions = try polynomialExclusions(domainPolynomials, variable: variable, interval: interval,
+            tolerance: tolerance, originalFormKnown: originalForm != nil)
         if let form = algebraicForm {
             if form.denominator.isZero {
                 record?(.emptyOriginalDomain)
-                return EquationSolution(status: .none, roots: [], excludedPoints: excluded, method: "exact rational polynomial",
+                return EquationSolution(status: .none, roots: [], method: "exact rational polynomial",
                     notes: ["The equation is undefined for every value of the variable."], isComplete: true)
             }
-            excluded = uniqueRoots(excluded + (try polynomialRoots(form.denominator, interval: interval, tolerance: tolerance)), tolerance: tolerance)
             record?(.rationalForm(numerator: form.numerator, denominator: form.denominator))
             if form.numerator.isZero {
                 record?(.remainder(form.numerator))
-                return EquationSolution(status: .identity, roots: [], excludedPoints: excluded, method: "exact rational polynomial identity",
-                    notes: ["Every value in the requested interval where the original equation is defined is a solution.", "Excluded points are retained from the original denominators."], isComplete: true)
+                return exclusions.attaching(to: EquationSolution(status: .identity, roots: [], method: "exact rational polynomial identity",
+                    notes: ["Every value in the requested interval where the original equation is defined is a solution."],
+                    isComplete: exclusions.complete))
             }
             var allowedNumerator = form.numerator
-            let domainPolynomials = try denominatorPolynomials(lhs, variable: variable) + denominatorPolynomials(rhs, variable: variable) + [form.denominator]
             if domainPolynomials.allSatisfy({ $0.degree == 0 && !$0.isZero }),
                try polynomial(lhs, variable: variable) != nil,
                try polynomial(rhs, variable: variable) != nil {
@@ -291,9 +305,10 @@ extension MathEngine {
                 if try validExact(root) { accepted.append((coordinate, root.description)) }
                 else { unverifiedCandidate = true }
             }
-            // Reuse the same bounded, exact rational-root search as factor().
-            // This is performed after original denominator factors are removed;
-            // every candidate still passes substitution in the original source.
+            // Keep the existing rational-root and repeated-factor operations
+            // that supply the verified teaching trace. Original denominator
+            // factors have already been removed; candidates still require
+            // substitution in the original equation.
             var rationalFactorsRemoved = 0
             var removedRepeatedFactors = false
             while allowedNumerator.degree > 2 {
@@ -322,51 +337,73 @@ extension MathEngine {
                     rationalFactorsRemoved += 1
                 } while allowedNumerator.degree > 0 && allowedNumerator.value(at: root).isZero
             }
-            record?(.remainder(allowedNumerator))
-            if allowedNumerator.degree == 1 {
-                try acceptExact((-allowedNumerator.coefficients[0]).divided(by: allowedNumerator.coefficients[1]))
-            } else if allowedNumerator.degree == 2 {
-                let a = allowedNumerator.coefficients[2], b = allowedNumerator.coefficients[1], c = allowedNumerator.coefficients[0]
-                let discriminant = b * b - Rational(4) * a * c
-                if discriminant.isZero {
-                    try acceptExact((-b).divided(by: Rational(2) * a))
-                } else if discriminant > 0 {
-                    let numeratorRoot = try discriminant.numerator.squareRoot()
-                    let denominatorRoot = try discriminant.denominator.squareRoot()
-                    if numeratorRoot.remainder.isZero, denominatorRoot.remainder.isZero {
-                        let radical = try Rational(numeratorRoot.root, denominatorRoot.root)
-                        try acceptExact((-b - radical).divided(by: Rational(2) * a))
-                        try acceptExact((-b + radical).divided(by: Rational(2) * a))
-                    } else {
-                        for pair in try quadraticRootValues(a: a, b: b, c: c) {
-                            // Decide membership for the exact algebraic root.
-                            // Its display coordinate may round onto an endpoint
-                            // or just outside the interval without moving the root.
-                            let lowerComparison = try compareQuadraticRoot(a: a, b: b, discriminant: discriminant,
-                                radicalSign: pair.sign, to: exactLower)
-                            let upperComparison = try compareQuadraticRoot(a: a, b: b, discriminant: discriminant,
-                                radicalSign: pair.sign, to: exactUpper)
-                            guard lowerComparison >= 0, upperComparison <= 0 else { continue }
-                            if try valid(pair.root, intervalProven: true) {
-                                let sign = pair.sign < 0 ? "-" : "+"
-                                let exact = "(-(" + b.description + ") " + sign + " builtin(sqrt," + discriminant.description + "))/(2*(" + a.description + "))"
-                                accepted.append((pair.root, exact))
-                            } else { unverifiedCandidate = true }
+            var remainingFactors = [PolynomialSolveFactor(polynomial: allowedNumerator, multiplicity: 1, provenEmpty: false)]
+            var nativeFactorCount = 0
+            if allowedNumerator.degree > 2 {
+                let factorization = try RationalPolynomialFactorization.factor(allowedNumerator.coefficients)
+                let factors = try factorization.factors.map { factor in
+                    try Task.checkCancellation()
+                    // Linear and quadratic branches have exact formulas. Odd
+                    // degrees have a real zero. Of the remaining factors only
+                    // a quartic is within the verified native Sturm interface.
+                    let empty = try factor.coefficients.count == 5
+                        && factor.coefficients.allSatisfy(\.isInteger) && factor.realRootCount() == 0
+                    return PolynomialSolveFactor(polynomial: Polynomial(factor.coefficients),
+                                                 multiplicity: factor.multiplicity, provenEmpty: empty)
+                }
+                // NativePolynomial validates the typed representation and the C
+                // bridge verifies the complete exact product before returning.
+                // Multiplicity changes no distinct real-root branch.
+                remainingFactors = factors
+                nativeFactorCount = factors.count
+                record?(.nativeFactorization(before: allowedNumerator, content: factorization.content, factors: factors))
+            }
+            func resolveRemaining(_ branch: PolynomialSolveFactor) throws {
+                let remaining = branch.polynomial
+                record?(.remainder(remaining, provenEmpty: branch.provenEmpty))
+                guard !branch.provenEmpty else { return }
+                if remaining.degree == 1 {
+                    try acceptExact((-remaining.coefficients[0]).divided(by: remaining.coefficients[1]))
+                } else if remaining.degree == 2 {
+                    let a = remaining.coefficients[2], b = remaining.coefficients[1], c = remaining.coefficients[0]
+                    let discriminant = b * b - Rational(4) * a * c
+                    if discriminant.isZero {
+                        try acceptExact((-b).divided(by: Rational(2) * a))
+                    } else if discriminant > 0 {
+                        let numeratorRoot = try discriminant.numerator.squareRoot()
+                        let denominatorRoot = try discriminant.denominator.squareRoot()
+                        if numeratorRoot.remainder.isZero, denominatorRoot.remainder.isZero {
+                            let radical = try Rational(numeratorRoot.root, denominatorRoot.root)
+                            try acceptExact((-b - radical).divided(by: Rational(2) * a))
+                            try acceptExact((-b + radical).divided(by: Rational(2) * a))
+                        } else {
+                            let roots = try projectedIrrationalQuadraticRoots(a: a, b: b, discriminant: discriminant,
+                                lower: exactLower, upper: exactUpper)
+                            for pair in roots {
+                                if try valid(pair.root, intervalProven: true) {
+                                    accepted.append((pair.root, pair.exact))
+                                } else { unverifiedCandidate = true }
+                            }
                         }
                     }
+                } else if remaining.degree > 2 {
+                    for root in try polynomialRoots(remaining, interval: interval, tolerance: tolerance) {
+                        try Task.checkCancellation()
+                        let exactCoordinate = try Rational(exactBinary64: root)
+                        if remaining.value(at: exactCoordinate).isZero { try acceptExact(exactCoordinate) }
+                        else if try valid(root) { accepted.append((root, nil)) }
+                        else { unverifiedCandidate = true }
+                    }
                 }
-            } else if allowedNumerator.degree > 2 {
-                for root in try polynomialRoots(allowedNumerator, interval: interval, tolerance: tolerance) {
-                    try Task.checkCancellation()
-                    let exactCoordinate = try Rational(exactBinary64: root)
-                    if allowedNumerator.value(at: exactCoordinate).isZero { try acceptExact(exactCoordinate) }
-                    else if try valid(root) { accepted.append((root, nil)) }
-                    else { unverifiedCandidate = true }
-                }
+            }
+            for factor in remainingFactors {
+                try Task.checkCancellation()
+                try resolveRemaining(factor)
             }
             accepted.sort { $0.coordinate < $1.coordinate }
             let roots = accepted.map(\.coordinate), exact = accepted.compactMap(\.exact)
-            let complete = allowedNumerator.degree <= 2 && !unverifiedCandidate
+            let unresolved = remainingFactors.contains { $0.polynomial.degree > 2 && !$0.provenEmpty }
+            let complete = !unresolved && !unverifiedCandidate
             let status: EquationSolution.Status = roots.isEmpty ? (complete ? .none : .undetermined) : .finite
             var notes = ["Real solutions within [\(interval.lowerBound), \(interval.upperBound)].",
                 "Common factors at original denominator zeros are excluded algebraically, including irrational zeros.",
@@ -377,12 +414,19 @@ extension MathEngine {
             if removedRepeatedFactors {
                 notes.append("Exact gcd(P,P′) reduction removed repeated polynomial factors while preserving distinct real zeros. Multiplicities do not create additional solutions; original-domain and interval checks still apply.")
             }
-            if allowedNumerator.degree > 2 {
-                notes.append("The bounded rational-factor search did not resolve the remaining higher-degree polynomial. Its roots are numerical approximations unless separately verified exactly; completeness is not established.")
+            if nativeFactorCount > 0 {
+                notes.append("The native exact rational-polynomial backend produced \(nativeFactorCount) distinct factor branches after the existing rational-root and repeated-factor steps. Its complete product was verified exactly; each branch retains the original-domain and interval checks.")
+            }
+            let emptyCount = remainingFactors.count(where: { $0.provenEmpty })
+            if emptyCount > 0 {
+                notes.append("Number of distinct quartic factors with zero real roots proven by exact FLINT Sturm counts: \(emptyCount). This does not exclude complex roots. Other branches are checked independently.")
+            }
+            if unresolved {
+                notes.append("A higher-degree factor branch remains unresolved by the implemented algebraic root methods. Its roots are numerical approximations unless separately verified exactly; completeness is not established for the whole equation.")
             }
             if unverifiedCandidate { notes.append("Some algebraic candidates could not be verified at the available numerical precision. This is not a proof that those roots do not exist, and completeness is not claimed.") }
-            return EquationSolution(status: status, roots: roots, exactRoots: exact, excludedPoints: excluded,
-                method: "rational polynomial isolation with original-domain validation", notes: notes, isComplete: complete)
+            return exclusions.attaching(to: EquationSolution(status: status, roots: roots, exactRoots: exact,
+                method: "rational polynomial isolation with original-domain validation", notes: notes, isComplete: complete))
         }
         if polynomialOnly {
             throw MathError.unsupported("Equation derivations require a recognized exact rational-polynomial equation; no verified algebraic trace is available for this form")
@@ -406,47 +450,36 @@ extension MathEngine {
             beforePrevious = previous; previous = (x, y)
         }
         if unresolvedZeroRegion {
-            return EquationSolution(status: .undetermined, roots: [], excludedPoints: excluded, method: "numerical zero-region detection",
-                notes: ["The residual vanishes at neighboring sample points. This may indicate a continuum of solutions, an identity, or numerical cancellation; a finite solution list is not established."], isComplete: false)
+            return exclusions.attaching(to: EquationSolution(status: .undetermined, roots: [], method: "numerical zero-region detection",
+                notes: ["The residual vanishes at neighboring sample points. This may indicate a continuum of solutions, an identity, or numerical cancellation; a finite solution list is not established."], isComplete: false))
         }
         roots = uniqueRoots(try roots.filter { try valid($0) }, tolerance: tolerance)
-        return EquationSolution(status: roots.isEmpty ? .undetermined : .finite, roots: roots, excludedPoints: excluded,
+        return exclusions.attaching(to: EquationSolution(status: roots.isEmpty ? .undetermined : .finite, roots: roots,
             method: "sampled brackets and safeguarded Newton with original-domain validation",
-            notes: ["The search is limited to the requested interval; completeness is not established.", roots.isEmpty ? "No root was confirmed. This does not prove that no solution exists." : "Every returned root was checked in the original equation."], isComplete: false)
+            notes: ["The search is limited to the requested interval; completeness is not established.", roots.isEmpty ? "No root was confirmed. This does not prove that no solution exists." : "Every returned root was checked in the original equation."], isComplete: false))
     }
 
-    private func excludedRoots(_ expression: MathExpression, variable: String, interval: ClosedRange<Double>, tolerance: Double) throws -> [Double] {
-        try Task.checkCancellation()
-        switch expression {
-        case .binary(let operation, let a, let b):
-            var roots = try excludedRoots(a, variable: variable, interval: interval, tolerance: tolerance) + excludedRoots(b, variable: variable, interval: interval, tolerance: tolerance)
-            let denominator: MathExpression?
-            if operation == "/" { denominator = b }
-            else if operation == "^", let power = try exactConstantRational(b, variable: variable), power <= 0 { denominator = a }
-            else { denominator = nil }
-            if let denominator, let form = try rationalPolynomial(denominator, variable: variable) { roots += try polynomialRoots(form.numerator, interval: interval, tolerance: tolerance) }
-            return roots
-        case .unary(_, let value): return try excludedRoots(value, variable: variable, interval: interval, tolerance: tolerance)
-        case .call(_, let arguments), .list(let arguments): return try arguments.flatMap { try excludedRoots($0, variable: variable, interval: interval, tolerance: tolerance) }
-        default: return []
+    /// Higher irreducible factors have no rational roots. A change in exact
+    /// sign at two dyadic sample coordinates witnesses a real exclusion
+    /// strictly between them. Approximate critical points only partition the
+    /// search. They cannot establish the completeness of the excluded set.
+    func bracketedExclusionCoordinates(_ polynomial: Polynomial, interval: ClosedRange<Double>, tolerance: Double) throws -> [Double] {
+        let critical = try polynomialRoots(polynomial.derivative, interval: interval, tolerance: tolerance)
+        let bounds = Array(Set([interval.lowerBound, interval.upperBound] + critical.filter { interval.contains($0) })).sorted()
+        func sign(_ x: Double) throws -> Double? {
+            try Task.checkCancellation()
+            let value = try polynomial.value(at: Rational(exactBinary64: x))
+            return value.isZero ? 0 : value < 0 ? -1 : 1
         }
-    }
-    private func denominatorPolynomials(_ expression: MathExpression, variable: String) throws -> [Polynomial] {
-        try Task.checkCancellation()
-        switch expression {
-        case .binary(let operation, let a, let b):
-            var conditions = try denominatorPolynomials(a, variable: variable) + denominatorPolynomials(b, variable: variable)
-            let excluded: MathExpression?
-            if operation == "/" { excluded = b }
-            else if operation == "^", let power = try exactConstantRational(b, variable: variable), power <= 0 { excluded = a }
-            else { excluded = nil }
-            if let excluded, let form = try rationalPolynomial(excluded, variable: variable) { conditions.append(form.numerator) }
-            return conditions
-        case .unary(_, let child): return try denominatorPolynomials(child, variable: variable)
-        case .call(_, let arguments), .list(let arguments): return try arguments.flatMap { try denominatorPolynomials($0, variable: variable) }
-        default: return []
+        var results: [Double] = []
+        for (a, b) in zip(bounds, bounds.dropFirst()) {
+            if let root = try bisect(lower: a, upper: b, tolerance: min(tolerance, Double.ulpOfOne), function: sign), root != 0 {
+                results.append(root)
+            }
         }
+        return results
     }
+
     private func polynomialRoots(_ polynomial: Polynomial, interval: ClosedRange<Double>, tolerance: Double) throws -> [Double] {
         try Task.checkCancellation()
         if polynomial.degree == 0 { return [] }
@@ -474,17 +507,11 @@ extension MathEngine {
                     (-b + radical).divided(by: Rational(2) * a)]
                 return try exactRoots.filter { $0 >= exactLower && $0 <= exactUpper }.map(representableRoot).sorted()
             }
-            var roots: [Double] = []
-            for pair in try quadraticRootValues(a: a, b: b, c: c) {
-                let lowerComparison = try compareQuadraticRoot(a: a, b: b, discriminant: discriminant,
-                    radicalSign: pair.sign, to: exactLower)
-                let upperComparison = try compareQuadraticRoot(a: a, b: b, discriminant: discriminant,
-                    radicalSign: pair.sign, to: exactUpper)
-                if lowerComparison >= 0, upperComparison <= 0 { roots.append(pair.root) }
-            }
-            return roots.sorted()
+            let pairs = try projectedIrrationalQuadraticRoots(a: a, b: b, discriminant: discriminant,
+                lower: exactLower, upper: exactUpper)
+            return pairs.map(\.root).sorted()
         }
-        let coefficients = polynomial.coefficients.map(\.doubleValue)
+        let coefficients = try polynomial.coefficients.map { try $0.binary64() }
         guard coefficients.allSatisfy(\.isFinite), zip(coefficients, polynomial.coefficients).allSatisfy({ $0.0 != 0 || $0.1.isZero }) else { throw MathError.resourceLimit("Polynomial coefficients cannot be represented reliably in binary64") }
         let repeated = try Polynomial.gcd(polynomial, polynomial.derivative)
         if repeated.degree > 0 {
@@ -497,10 +524,10 @@ extension MathEngine {
         // are clipped and deduplicated; this does not establish root membership.
         let samples = critical.map { min(interval.upperBound, max(interval.lowerBound, $0)) }
         let bounds = Array(Set([interval.lowerBound] + samples + [interval.upperBound])).sorted()
-        func f(_ x: Double) -> Double? { let value = polynomial.value(at: x); return value.isFinite ? value : nil }
+        func f(_ x: Double) -> Double? { let value = coefficients.reversed().reduce(0.0) { $0*x + $1 }; return value.isFinite ? value : nil }
         var roots: [Double] = []
         for x in bounds {
-            let exactX = try Rational(decimal: String(x))
+            let exactX = try Rational(exactBinary64: x)
             if polynomial.value(at: exactX).isZero { roots.append(x) }
         }
         for index in 0..<(bounds.count - 1) {
@@ -528,8 +555,8 @@ private func uniqueRoots(_ values: [Double], tolerance: Double) -> [Double] {
     return result
 }
 
-private func representableRoot(_ value: Rational) throws -> Double {
-    let root = value.doubleValue
+func representableRoot(_ value: Rational) throws -> Double {
+    let root = try value.binary64()
     guard root.isFinite, root != 0 || value.isZero else { throw MathError.resourceLimit("A real root is outside binary64 range; retain the exact equation or use decimal arithmetic") }
     return root
 }
@@ -559,20 +586,41 @@ private func compareQuadraticRoot(a: Rational, b: Rational, discriminant: Ration
     return a < 0 ? -numeratorComparison : numeratorComparison
 }
 
-private func quadraticRootValues(a: Rational, b: Rational, c: Rational) throws -> [(root: Double, sign: Int)] {
-    let discriminant = b * b - Rational(4) * a * c
-    if discriminant < 0 { return [] }
-    if discriminant.isZero { return [(try representableRoot((-b).divided(by: Rational(2) * a)), 0)] }
-    let magnitude = max(a.numerator.isNegative ? -a : a, b.numerator.isNegative ? -b : b, c.numerator.isNegative ? -c : c)
-    let normalizedA = try a.divided(by: magnitude), normalizedB = try b.divided(by: magnitude), normalizedC = try c.divided(by: magnitude)
-    let normalizedDiscriminant = normalizedB * normalizedB - Rational(4) * normalizedA * normalizedC
-    let radical = try normalizedDiscriminant.squareRootApproximation()
-    let q = -0.5 * normalizedB.doubleValue - 0.5 * (b.numerator.isNegative ? -radical : radical)
-    guard q.isFinite, q != 0 else { throw MathError.resourceLimit("Quadratic roots exceed the supported binary64 representation") }
-    let exactQ = try Rational(decimal: String(q))
-    let first = try representableRoot(exactQ.divided(by: normalizedA))
-    let second = try representableRoot(normalizedC.divided(by: exactQ))
-    return [(first, b.numerator.isNegative ? 1 : -1), (second, b.numerator.isNegative ? -1 : 1)]
+/// Project only members of the requested closed interval. An out-of-range
+/// conjugate need not have a finite Double. The caller has already handled
+/// zero and rational-square discriminants by exact rational substitution.
+func projectedIrrationalQuadraticRoots(a: Rational, b: Rational, discriminant: Rational,
+                                       lower: Rational, upper: Rational) throws -> [(root: Double, exact: String)] {
+    var results: [(root: Double, exact: String)] = []
+    for sign in [-1, 1] {
+        let lo = try compareQuadraticRoot(a: a, b: b, discriminant: discriminant, radicalSign: sign, to: lower)
+        let hi = try compareQuadraticRoot(a: a, b: b, discriminant: discriminant, radicalSign: sign, to: upper)
+        guard lo >= 0, hi <= 0 else { continue }
+        let center = try (-b).divided(by: 2 * a)
+        let square = try discriminant.divided(by: 4 * a * a)
+        let positiveOffset = (sign > 0) == (a > 0)
+        let squaredCenter = center * center
+        let root: Double
+        var projection = MathEngine()
+        if !center.isZero, positiveOffset != (center > 0), square <= 4 * squaredCenter {
+            // For opposite signs rationalize h ± sqrt(q) before projection.
+            // Here sqrt(q)/|h| <= 2, so the denominator stays in [1,3]
+            // even if h and the discarded conjugate exceed binary64 range.
+            let numerator = try (squaredCenter - square).divided(by: center)
+            let ratio = try square.divided(by: squaredCenter)
+            projection.constants = ["n": .exact(numerator), "q": .exact(ratio)]
+            root = try projection.highPrecisionBinary64("n/(1+builtin(sqrt,q))")
+        } else {
+            // Same-sign terms, a zero shift, or a radical larger than twice
+            // the shift. No subtraction of nearly equal terms is needed.
+            projection.constants = ["h": .exact(center), "q": .exact(square)]
+            root = try projection.highPrecisionBinary64(positiveOffset ? "h+builtin(sqrt,q)" : "h-builtin(sqrt,q)")
+        }
+        let op = sign < 0 ? "-" : "+"
+        let exact = "(-(\(b)) \(op) builtin(sqrt,\(discriminant)))/(2*(\(a)))"
+        results.append((root, exact))
+    }
+    return results
 }
 
 private func bisect(lower: Double, upper: Double, tolerance: Double, function: (Double) throws -> Double?) throws -> Double? {
@@ -607,63 +655,135 @@ private func newton(initial: Double, interval: ClosedRange<Double>, tolerance: D
     return nil
 }
 
-/// One quadrature implementation shared by direct calculus and expression calls.
-/// The closure preserves lexical scope when integration occurs inside a function.
+/// Finite integrals share the same adaptive Simpson rule, panel order and
+/// independent grids. A matrix step is accepted only when every entry meets
+/// the local error budget.
 enum NumericalQuadrature {
-    static func integrate(lower: Double, upper: Double, tolerance: Double, function: (Double) throws -> Double) throws -> NumericalResult {
-        guard lower.isFinite, upper.isFinite, (upper - lower).isFinite, tolerance.isFinite, tolerance > 0 else { throw MathError.domain("Integration needs finite bounds and positive tolerance") }
-        if lower == upper { return NumericalResult(value: 0, estimatedError: 0, evaluations: 0, method: "adaptive Simpson") }
+    struct BudgetExhausted: Error { let limit: Int }
+
+    static func integrate(lower: Double, upper: Double, tolerance: Double, maximumEvaluations: Int = 500_000,
+                          function: (Double) throws -> Double) throws -> NumericalResult {
+        do {
+            let result = try adaptive(lower: lower, upper: upper, tolerance: tolerance,
+                                      maximumEvaluations: maximumEvaluations, zero: 0.0,
+                                      acceptable: { $0 <= $1 }, function: function)
+            return NumericalResult(value: result.value, estimatedError: result.error, evaluations: result.evaluations,
+                method: lower == upper ? "adaptive Simpson" : "adaptive Simpson with agreement on independent initial grids")
+        } catch let stop as BudgetExhausted {
+            throw MathError.nonConvergence("Quadrature exceeded \(stop.limit) evaluations")
+        }
+    }
+
+    static func validate(lower: Double, upper: Double, tolerance: Double, maximumEvaluations: Int) throws {
+        try Task.checkCancellation()
+        guard lower.isFinite, upper.isFinite, (upper - lower).isFinite, tolerance.isFinite, tolerance > 0 else {
+            throw MathError.domain("Integration needs finite bounds and positive tolerance")
+        }
+        guard (1...500_000).contains(maximumEvaluations) else {
+            throw MathError.domain("Quadrature requires an evaluation budget between 1 and 500000")
+        }
+    }
+
+    static func adaptive<Value: QuadratureValue>(lower: Double, upper: Double, tolerance: Double, maximumEvaluations: Int,
+                                                  zero: Value, coordinateMap: ((Double) -> Double)? = nil,
+                                                  acceptable: (Value, Double) -> Bool,
+                                                  function: (Double) throws -> Value) throws
+        -> (value: Value, error: Value, evaluations: Int, reductionDepth: Int) {
+        try validate(lower: lower, upper: upper, tolerance: tolerance, maximumEvaluations: maximumEvaluations)
+        if lower == upper { return (zero, zero, 0, 0) }
         let a = min(lower, upper), b = max(lower, upper), sign = lower < upper ? 1.0 : -1.0
-        var count = 0
-        func f(_ x: Double) throws -> Double {
-            count += 1; guard count <= 500_000 else { throw MathError.nonConvergence("Quadrature exceeded 500000 evaluations") }
+        let recursionLimit = 22
+        var count = 0, subdivisions = 0
+        func f(_ position: Double) throws -> Value {
+            guard count < maximumEvaluations else { throw BudgetExhausted(limit: maximumEvaluations) }
+            count += 1
             if count & 255 == 0 { try Task.checkCancellation() }
+            let x = coordinateMap?(position) ?? position
+            guard x.isFinite else { throw MathError.nonConvergence("Quadrature produced a nonfinite coordinate") }
             let value = try function(x)
-            guard value.isFinite else { throw MathError.domain("Integrand is undefined or nonfinite") }
+            guard value.quadratureFinite else { throw MathError.domain("Integrand is undefined or nonfinite") }
             return value
         }
-        func recurse(_ a: Double, _ b: Double, _ fa: Double, _ fm: Double, _ fb: Double, _ estimate: Double, _ budget: Double, _ depth: Int) throws -> (Double, Double) {
+        func simpson(_ width: Double, _ left: Value, _ middle: Value, _ right: Value) throws -> Value {
+            try Value.combine(left, middle, right) { width / 6 * ($0 + 4 * $1 + $2) }
+        }
+        func add(_ lhs: Value, _ rhs: Value) throws -> Value {
+            try Value.combine(lhs, rhs, zero) { a, b, _ in a + b }
+        }
+        func recurse(_ a: Double, _ b: Double, _ fa: Value, _ fm: Value, _ fb: Value, _ estimate: Value,
+                     _ budget: Double, _ depth: Int) throws -> (Value, Value) {
+            subdivisions = max(subdivisions, recursionLimit - depth)
             let middle = a + (b - a) / 2
             let lm = a + (middle - a) / 2, rm = middle + (b - middle) / 2
             guard lm != a && rm != b else { throw MathError.nonConvergence("Quadrature reached binary64 resolution before tolerance") }
+            if let map = coordinateMap {
+                guard map(a) < map(lm), map(lm) < map(middle), map(middle) < map(rm), map(rm) < map(b) else {
+                    throw MathError.nonConvergence("Mapped quadrature points reached the original coordinate resolution")
+                }
+            }
             let fl = try f(lm), fr = try f(rm)
-            let left = (middle - a) / 6 * (fa + 4 * fl + fm)
-            let right = (b - middle) / 6 * (fm + 4 * fr + fb)
-            let error = abs(left + right - estimate) / 15
-            if error <= budget { return (left + right + (left + right - estimate) / 15, error) }
+            let left = try simpson(middle - a, fa, fl, fm)
+            let right = try simpson(b - middle, fm, fr, fb)
+            let error = try Value.combine(left, right, estimate) { abs($0 + $1 - $2) / 15 }
+            if acceptable(error, budget) {
+                return (try Value.combine(left, right, estimate) { $0 + $1 + ($0 + $1 - $2) / 15 }, error)
+            }
             guard depth > 0 else { throw MathError.nonConvergence("Adaptive quadrature did not converge; split the interval at known discontinuities") }
             let l = try recurse(a, middle, fa, fl, fm, left, budget / 2, depth - 1)
             let r = try recurse(middle, b, fm, fr, fb, right, budget / 2, depth - 1)
-            return (l.0 + r.0, l.1 + r.1)
+            return try (add(l.0, r.0), add(l.1, r.1))
         }
-        func integrateGrid(panels: Int) throws -> (value: Double, error: Double) {
-            var result = 0.0, error = 0.0
+        func integrateGrid(panels: Int) throws -> (value: Value, error: Value) {
+            var result = zero, error = zero
+            func coordinate(_ index: Int) -> Double {
+                // a + (b - a) can lose the endpoint b under cancellation.
+                if index == 0 { return a }
+                if index == panels { return b }
+                let product = (b - a) * Double(index)
+                return a + (product.isFinite ? product / Double(panels) : (b - a) * (Double(index) / Double(panels)))
+            }
             for panel in 0..<panels {
-                let left = a + (b - a) * Double(panel) / Double(panels)
-                let right = a + (b - a) * Double(panel + 1) / Double(panels)
+                let left = coordinate(panel), right = coordinate(panel + 1)
                 let middle = left + (right - left) / 2
                 let fa = try f(left), fm = try f(middle), fb = try f(right)
-                let initial = (right - left) / 6 * (fa + 4 * fm + fb)
-                let part = try recurse(left, right, fa, fm, fb, initial, tolerance / (4 * Double(panels)), 22)
-                result += part.0; error += part.1
+                let initial = try simpson(right - left, fa, fm, fb)
+                let part = try recurse(left, right, fa, fm, fb, initial, tolerance / (4 * Double(panels)), recursionLimit)
+                result = try add(result, part.0)
+                error = try add(error, part.1)
             }
-            guard result.isFinite else { throw MathError.nonConvergence("Quadrature result is not finite") }
+            guard result.quadratureFinite, error.quadratureFinite else { throw MathError.nonConvergence("Quadrature result is not finite") }
             return (result, error)
         }
         // Dyadic nodes alone can all coincide with zeros of a periodic
         // integrand. Require agreement on two nonnested initial grids.
-        var previous: (value: Double, error: Double)?
+        var previous: (value: Value, error: Value)?
         for panels in [16, 17, 31, 47] {
             let current = try integrateGrid(panels: panels)
             if let previous {
-                let discrepancy = abs(current.value - previous.value)
-                let error = max(current.error, previous.error, discrepancy)
-                if error <= tolerance {
-                    return NumericalResult(value: sign * current.value, estimatedError: error, evaluations: count, method: "adaptive Simpson with agreement on independent initial grids")
+                let discrepancy = try Value.combine(current.value, previous.value, zero) { x, y, _ in abs(x - y) }
+                let error = try Value.combine(current.error, previous.error, discrepancy) { max($0, $1, $2) }
+                if acceptable(error, tolerance) {
+                    try Task.checkCancellation()
+                    let value = try Value.combine(current.value, zero, zero) { result, _, _ in sign * result }
+                    // Each leaf contributes through a single recursive path
+                    // and the panel accumulator. Grids are compared, never summed.
+                    return (value, error, count, subdivisions + panels)
                 }
             }
             previous = current
         }
         throw MathError.nonConvergence("Independent quadrature grids disagree; subdivide at known discontinuities or oscillations")
+    }
+}
+
+protocol QuadratureValue {
+    var quadratureFinite: Bool { get }
+    static func combine(_ a: Self, _ b: Self, _ c: Self, _ body: (Double, Double, Double) -> Double) throws -> Self
+}
+
+extension Double: QuadratureValue {
+    var quadratureFinite: Bool { isFinite }
+    static func combine(_ a: Double, _ b: Double, _ c: Double, _ body: (Double, Double, Double) -> Double) -> Double {
+        body(a, b, c)
     }
 }

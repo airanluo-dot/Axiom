@@ -1,0 +1,97 @@
+{
+  "schemaVersion": 1,
+  "recordedUTC": "2026-12-31T11:14:47.366798+00:00",
+  "version": {
+    "major": 0,
+    "minor": 1,
+    "patch": 0,
+    "prerelease": [
+      "beta",
+      "1"
+    ],
+    "build": 67,
+    "product": "Axiom",
+    "marketing": "0.1.0",
+    "semver": "0.1.0-beta.1",
+    "tag": "v0.1.0-beta.1",
+    "title": "Axiom 0.1.0 Beta 1",
+    "channel": "beta"
+  },
+  "branch": "codex/cloud-computation-20261231",
+  "parentCommit": "d93db4096e67b236fa6103d42d5eba2f12979d79",
+  "sourceFingerprint": "0b0882784e783b70eb69931bd854c591838cc1f5791e013aca5b429b16882bc1",
+  "platform": "Linux x86_64",
+  "swift": "Swift version 6.2 (swift-6.2-RELEASE)\nTarget: x86_64-unknown-linux-gnu",
+  "commands": [
+    "swift test --parallel --filter 'DocumentVersionCompatibilityTests|DocumentCompatibilityTests|WorkspaceFieldValidationTests|DocumentFileOperationsTests|DocumentTests|FormatPreservationTests' --xunit-output artifacts/documentTypes67.xml",
+    "swift build --product axiom",
+    "swift build --product axiom-mcp",
+    "python3 script/test_document_compatibility_reference.py",
+    "python3 script/test_document_file_reference.py",
+    "python3 script/test_format_roundtrip_reference.py",
+    "python3 script/test_installed_examples_reference.py"
+  ],
+  "summary": "Two additional compatibility methods exposed seven mismatches on the first integration. A malformed version now remains a Swift DecodingError with a precise missing-key, null, type or corruption category. Its underlying header diagnostic still supplies the stable CLI and MCP code. Unsupported older inputs name the supported schema without calling them newer. All 67 selected XCTest methods, one Swift Testing method, original 18 compatibility rows per helper, 36 file cases, 60 format checks and 11 guide checks passed.",
+  "details": {
+    "inputBranch": "1890d47",
+    "changeToLocalTest": "The initial check expected a bare DocumentError. The test now requires both the pre-existing Swift DecodingError type and an explicit underlying invalidVersionHeader signal. No original incoming test or document fixture was changed."
+  },
+  "nativeUIExecuted": false,
+  "releaseAcceptance": "pending",
+  "requirements": {
+    "FILES-003": "DecodingError compatibility and underlying version diagnostics coexist. Original unknown-body checks preserved.",
+    "FILES-011": "Original earliest version 1 input remains byte-identical and alternate header tests pass. No historical version 0 conversion inferred."
+  },
+  "files": [
+    {
+      "path": "logs/headerTypes67-before.log",
+      "bytes": 5938,
+      "sha256": "42fc499db2c6f65cdd72211371ecc5de9a34a7ede40a2bd43ef12e68a1e6344a"
+    },
+    {
+      "path": "logs/headerTypes67-before.xml.orig",
+      "bytes": 1544,
+      "sha256": "f8c51fad37b11fa6fc8f369936d318f4c90a730942b8c9b47936a7c9e4f22865"
+    },
+    {
+      "path": "logs/documentTypes67-first.log",
+      "bytes": 10837,
+      "sha256": "e1d041751d50d0763813cffd3ab1d9810921b50796f6e983e7b2be5496af17d6"
+    },
+    {
+      "path": "artifacts/documentTypes67.xml",
+      "bytes": 10844,
+      "sha256": "2b1d28b03541860a465e851eabef09630f3592dd77c0b9b4d8e64459d51eba72"
+    },
+    {
+      "path": "artifacts/documentTypes67-swift-testing.xml",
+      "bytes": 311,
+      "sha256": "cd9dc81aa4c5294cafb0852aa91f2c1e1648fccd7f5a658bf7e23f0b6e2ca402"
+    },
+    {
+      "path": "artifacts/document-compatibility/ReferenceResults.json",
+      "bytes": 283277,
+      "sha256": "2b522bd2385506e33055ab32b7efae27522602ad869f19e1b0a70215bc51336f"
+    },
+    {
+      "path": "artifacts/file-management/ReferenceResults.json",
+      "bytes": 875196,
+      "sha256": "0ebadcc0e329adc0519caebb9967abc1c588f70628a636c7ad89bec3d831a70c"
+    },
+    {
+      "path": "artifacts/format-roundtrip/ReferenceResults.json",
+      "bytes": 2426484,
+      "sha256": "4497b74424d35cde2ef398bad681ebd3f96cbe94b34224a3d4d01e1836d6d982"
+    },
+    {
+      "path": "artifacts/offline-library/ReferenceResults.json",
+      "bytes": 950813,
+      "sha256": "7b2c6a0b4eadd29fb1d42ce5abf1cf0d620183a7102101cbb675247e3a23ebff"
+    }
+  ],
+  "archive": {
+    "path": "Docs/Evidence/Cloud-TypedVersionErrors67.zip",
+    "sha256": "f94fe3c63b1cc0924ec0fe4290f5845f221c98054b05b81008e8767426403413",
+    "bytes": 339252
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "devicesAndConfigurations" : [
+    {
+      "device" : {
+        "architecture" : "arm64",
+        "deviceId" : "4380191ffe219bebffc4b8b2c9605a117262fff5",
+        "deviceName" : "My Mac",
+        "modelName" : "Virtual Machine",
+        "osBuildNumber" : "26A434",
+        "osVersion" : "27.0.1",
+        "platform" : "macOS"
+      },
+      "expectedFailures" : 0,
+      "failedTests" : 1,
+      "passedTests" : 1,
+      "skippedTests" : 0,
+      "testPlanConfiguration" : {
+        "configurationId" : "1",
+        "configurationName" : "Test Scheme Action"
+      }
+    }
+  ],
+  "environmentDescription" : "AxiomStudentUITests · Built with macOS 27.0.1",
+  "expectedFailures" : 0,
+  "failedTests" : 1,
+  "finishTime" : 1798722592.936,
+  "passedTests" : 1,
+  "result" : "Failed",
+  "runtimeWarnings" : [
+
+  ],
+  "skippedTests" : 0,
+  "startTime" : 1798721925.346,
+  "statistics" : [
+
+  ],
+  "testFailures" : [
+    {
+      "failureText" : "failed: caught error: \"WorkflowFailure(message: \"The visible statistical summary differs at binCount\")\"",
+      "targetName" : "AxiomStudentUITests",
+      "testIdentifier" : 2,
+      "testIdentifierString" : "StudentWorkflowUITests/testTypedStatisticalPlotsSaveAndReopen()",
+      "testIdentifierURL" : "test://com.apple.xcode/Axiom/AxiomStudentUITests/StudentWorkflowUITests/testTypedStatisticalPlotsSaveAndReopen",
+      "testName" : "testTypedStatisticalPlotsSaveAndReopen()"
+    }
+  ],
+  "title" : "Test - AxiomStudentUITests",
+  "topInsights" : [
+
+  ],
+  "totalTestCount" : 2
+}

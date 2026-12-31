@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "recordedUTC": "2026-12-31T11:34:35.361963+00:00",
+  "version": {
+    "major": 0,
+    "minor": 1,
+    "patch": 0,
+    "prerelease": [
+      "beta",
+      "1"
+    ],
+    "build": 67,
+    "product": "Axiom",
+    "marketing": "0.1.0",
+    "semver": "0.1.0-beta.1",
+    "tag": "v0.1.0-beta.1",
+    "title": "Axiom 0.1.0 Beta 1",
+    "channel": "beta"
+  },
+  "branch": "codex/cloud-computation-20261231",
+  "parentCommit": "61e6b406e6a251982b802f8a005e37bc13fa7253",
+  "sourceFingerprint": "4cdf72510b479a5ad9b45530e2e6e74b0323ebbd0b0ca95f6853867604b51c9b",
+  "platform": "Linux x86_64",
+  "swift": "Swift version 6.2 (swift-6.2-RELEASE)\nTarget: x86_64-unknown-linux-gnu",
+  "commands": [
+    "swift test --parallel --filter 'LocalExplanationTests|NativeLearningSolveTests|NativeStudentPlotWorkflowTests|OfflineLibraryTests|WorkspaceEvaluationTests|WorkspaceToneTests|LearningReferenceTests|BatchOperationsTests' --xunit-output artifacts/localExplain67.xml",
+    "swift build --product axiom",
+    "swift build --product axiom-mcp",
+    "python3 script/test_installed_examples_reference.py",
+    "python3 script/test_batch_reference.py",
+    "python3 script/test_native_offline.py",
+    "python3 script/test_interfaces.py"
+  ],
+  "summary": "One per-window task now binds its evaluation to document content and explicit refresh. A previous result cannot be used after a local or external edit. Optional explanations require an enabled learning-mode expression and an actual successful math value. Tests checked the real 1/2 calculation, serialized payload contents, allowed loopback URL forms, rejection of redirection, invalid or excessive responses and stale input handling. All 35 targeted XCTest methods, seven offline policy controls, the guide, batch and real interface checks passed on Linux. No model or HTTP server was contacted.",
+  "details": {
+    "HTTPConnectionsOpened": 0,
+    "modelInferenceExecuted": false,
+    "protocolOnly": true,
+    "availability": "The HTTP transport and the view are macOS-only. Swift syntax parsed for arm64 macOS. Endpoint, payload, redirect and snapshot logic executed in portable tests."
+  },
+  "nativeUIExecuted": false,
+  "releaseAcceptance": "pending",
+  "requirements": {
+    "LEARN-013": "Seven local request and response-policy controls. No generated explanation, local model quality or live model integration claim.",
+    "NATIVE-003": "Core calculations ran without model requests or credentials. The optional explanation path limits its destination and rejects redirection."
+  },
+  "files": [
+    {
+      "path": "logs/localExplain67-first.log",
+      "bytes": 5783,
+      "sha256": "ce950a3c9846df45553699b8930b157d86c7e7ad6fb11716cdecd1133b3f6e52"
+    },
+    {
+      "path": "artifacts/localExplain67.xml",
+      "bytes": 5801,
+      "sha256": "3c9a1ada7ad9f24d1f22c434069c2446338d207806e7e6331a9a834034e4a29d"
+    },
+    {
+      "path": "artifacts/offline-library/ReferenceResults.json",
+      "bytes": 950685,
+      "sha256": "17ef9ef03b44affd3266bb7e906c8a6ea42960b03237fe013c28bb6a6c62705b"
+    },
+    {
+      "path": "artifacts/batch/ReferenceResults.json",
+      "bytes": 1051644,
+      "sha256": "15714673c09bdd6cfcdc9bd7ef32bca63c568a7683136f78f55e826e3eb28a19"
+    },
+    {
+      "path": "artifacts/protocol/InterfaceResults.json",
+      "bytes": 240607,
+      "sha256": "1a7ea33c04bcd25c2a61abfb471ad689b10cfe5d8a49b4c8dc6910be8638693a"
+    }
+  ],
+  "archive": {
+    "path": "Docs/Evidence/Cloud-LocalExplanation67.zip",
+    "sha256": "03673f26f64dea6ad66cfd510a9386fb77d62d63804a8f92216c29d19745126b",
+    "bytes": 108893
+  }
+}

@@ -1,0 +1,578 @@
+{
+  "schemaVersion": 1,
+  "scope": "Finite-input conic similarity transformations, exact homogeneous coefficient ratios and explicit final binary64 range errors. Original 152 planar, 24 arc and 22 linear references remain unchanged.",
+  "cases": [
+    {
+      "id": "original-large-dilation",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "dilate(ellipse((0,0),1,2),(0,0),2^520)",
+          "angleMode": "radians"
+        }
+      },
+      "expected": {
+        "kind": "conic-transform",
+        "sourceCoefficients": [
+          "1",
+          "0",
+          "1/4",
+          "0",
+          "0",
+          "-1"
+        ],
+        "matrix": [
+          [
+            "2^520",
+            "0"
+          ],
+          [
+            "0",
+            "2^520"
+          ]
+        ],
+        "translation": [
+          "0",
+          "0"
+        ],
+        "coverageIDs": [
+          "GEO-006",
+          "GEO-032"
+        ],
+        "basis": "Substitute the exact rational inverse affine coordinates into the original polynomial. Compare every homogeneous coefficient ratio, without binary64 squaring or product-provided references."
+      }
+    },
+    {
+      "id": "negative-large-dilation",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "dilate(ellipse((0,0),1,2),(0,0),-2^520)",
+          "angleMode": "radians"
+        }
+      },
+      "expected": {
+        "kind": "conic-transform",
+        "sourceCoefficients": [
+          "1",
+          "0",
+          "1/4",
+          "0",
+          "0",
+          "-1"
+        ],
+        "matrix": [
+          [
+            "-2^520",
+            "0"
+          ],
+          [
+            "0",
+            "-2^520"
+          ]
+        ],
+        "translation": [
+          "0",
+          "0"
+        ],
+        "coverageIDs": [
+          "GEO-006",
+          "GEO-032"
+        ],
+        "basis": "Substitute the exact rational inverse affine coordinates into the original polynomial. Compare every homogeneous coefficient ratio, without binary64 squaring or product-provided references."
+      }
+    },
+    {
+      "id": "subnormal-determinant",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "dilate(ellipse((0,0),1,2),(0,0),2^(-520))",
+          "angleMode": "radians"
+        }
+      },
+      "expected": {
+        "kind": "conic-transform",
+        "sourceCoefficients": [
+          "1",
+          "0",
+          "1/4",
+          "0",
+          "0",
+          "-1"
+        ],
+        "matrix": [
+          [
+            "2^-520",
+            "0"
+          ],
+          [
+            "0",
+            "2^-520"
+          ]
+        ],
+        "translation": [
+          "0",
+          "0"
+        ],
+        "coverageIDs": [
+          "GEO-006",
+          "GEO-032"
+        ],
+        "basis": "Substitute the exact rational inverse affine coordinates into the original polynomial. Compare every homogeneous coefficient ratio, without binary64 squaring or product-provided references."
+      }
+    },
+    {
+      "id": "underflowing-determinant",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "dilate(ellipse((0,0),1,2),(0,0),2^(-540))",
+          "angleMode": "radians"
+        }
+      },
+      "expected": {
+        "kind": "conic-transform",
+        "sourceCoefficients": [
+          "1",
+          "0",
+          "1/4",
+          "0",
+          "0",
+          "-1"
+        ],
+        "matrix": [
+          [
+            "2^-540",
+            "0"
+          ],
+          [
+            "0",
+            "2^-540"
+          ]
+        ],
+        "translation": [
+          "0",
+          "0"
+        ],
+        "coverageIDs": [
+          "GEO-006",
+          "GEO-032"
+        ],
+        "basis": "Substitute the exact rational inverse affine coordinates into the original polynomial. Compare every homogeneous coefficient ratio, without binary64 squaring or product-provided references."
+      }
+    },
+    {
+      "id": "wide-representable-homogeneous-range",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "dilate(ellipse((0,0),1,2),(0,0),2^1023)",
+          "angleMode": "radians"
+        }
+      },
+      "expected": {
+        "kind": "conic-transform",
+        "sourceCoefficients": [
+          "1",
+          "0",
+          "1/4",
+          "0",
+          "0",
+          "-1"
+        ],
+        "matrix": [
+          [
+            "2^1023",
+            "0"
+          ],
+          [
+            "0",
+            "2^1023"
+          ]
+        ],
+        "translation": [
+          "0",
+          "0"
+        ],
+        "coverageIDs": [
+          "GEO-006",
+          "GEO-032"
+        ],
+        "basis": "Substitute the exact rational inverse affine coordinates into the original polynomial. Compare every homogeneous coefficient ratio, without binary64 squaring or product-provided references."
+      }
+    },
+    {
+      "id": "large-source-identity",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "translate(ellipse((0,0),2^520,2^521),(0,0))",
+          "angleMode": "radians"
+        }
+      },
+      "expected": {
+        "kind": "conic-transform",
+        "sourceCoefficients": [
+          "2^-1040",
+          "0",
+          "2^-1042",
+          "0",
+          "0",
+          "-1"
+        ],
+        "matrix": [
+          [
+            "1",
+            "0"
+          ],
+          [
+            "0",
+            "1"
+          ]
+        ],
+        "translation": [
+          "0",
+          "0"
+        ],
+        "coverageIDs": [
+          "GEO-006",
+          "GEO-032"
+        ],
+        "basis": "Substitute the exact rational inverse affine coordinates into the original polynomial. Compare every homogeneous coefficient ratio, without binary64 squaring or product-provided references."
+      }
+    },
+    {
+      "id": "translated-large-center-cancellation",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "translate(ellipse((2^520,0),1,2),(-2^520,0))",
+          "angleMode": "radians"
+        }
+      },
+      "expected": {
+        "kind": "conic-transform",
+        "sourceCoefficients": [
+          "1",
+          "0",
+          "1/4",
+          "-2^521",
+          "0",
+          "11781361728633673532894774498354952494238773929196300355071513798753168641589311119865182769801300280680127783231251635087526446289021607771691249214388576215221396663491984443067742263787264024212477244347842938066577043117995647400274369612403653814737339068225047641453182709824206687753689912418253153056587775"
+        ],
+        "matrix": [
+          [
+            "1",
+            "0"
+          ],
+          [
+            "0",
+            "1"
+          ]
+        ],
+        "translation": [
+          "-2^520",
+          "0"
+        ],
+        "coverageIDs": [
+          "GEO-006",
+          "GEO-032"
+        ],
+        "basis": "Substitute the exact rational inverse affine coordinates into the original polynomial. Compare every homogeneous coefficient ratio, without binary64 squaring or product-provided references."
+      }
+    },
+    {
+      "id": "large-hyperbola-dilation",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "dilate(hyperbola((0,0),1,2),(0,0),2^520)",
+          "angleMode": "radians"
+        }
+      },
+      "expected": {
+        "kind": "conic-transform",
+        "sourceCoefficients": [
+          "1",
+          "0",
+          "-1/4",
+          "0",
+          "0",
+          "-1"
+        ],
+        "matrix": [
+          [
+            "2^520",
+            "0"
+          ],
+          [
+            "0",
+            "2^520"
+          ]
+        ],
+        "translation": [
+          "0",
+          "0"
+        ],
+        "coverageIDs": [
+          "GEO-006",
+          "GEO-032"
+        ],
+        "basis": "Substitute the exact rational inverse affine coordinates into the original polynomial. Compare every homogeneous coefficient ratio, without binary64 squaring or product-provided references."
+      }
+    },
+    {
+      "id": "large-parabola-dilation",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "dilate(parabola((0,0),1),(0,0),2^520)",
+          "angleMode": "radians"
+        }
+      },
+      "expected": {
+        "kind": "conic-transform",
+        "sourceCoefficients": [
+          "0",
+          "0",
+          "1",
+          "-4",
+          "0",
+          "0"
+        ],
+        "matrix": [
+          [
+            "2^520",
+            "0"
+          ],
+          [
+            "0",
+            "2^520"
+          ]
+        ],
+        "translation": [
+          "0",
+          "0"
+        ],
+        "coverageIDs": [
+          "GEO-006",
+          "GEO-032"
+        ],
+        "basis": "Substitute the exact rational inverse affine coordinates into the original polynomial. Compare every homogeneous coefficient ratio, without binary64 squaring or product-provided references."
+      }
+    },
+    {
+      "id": "large-general-quadratic-dilation",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "dilate(conic(1,0,1/4,0,0,-1),(0,0),2^520)",
+          "angleMode": "radians"
+        }
+      },
+      "expected": {
+        "kind": "conic-transform",
+        "sourceCoefficients": [
+          "1",
+          "0",
+          "1/4",
+          "0",
+          "0",
+          "-1"
+        ],
+        "matrix": [
+          [
+            "2^520",
+            "0"
+          ],
+          [
+            "0",
+            "2^520"
+          ]
+        ],
+        "translation": [
+          "0",
+          "0"
+        ],
+        "coverageIDs": [
+          "GEO-006",
+          "GEO-032"
+        ],
+        "basis": "Substitute the exact rational inverse affine coordinates into the original polynomial. Compare every homogeneous coefficient ratio, without binary64 squaring or product-provided references."
+      }
+    },
+    {
+      "id": "ordinary-combined-similarity-control",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "translate(rotate(dilate(ellipse((0,0),1,2),(0,0),2),(0,0),90),(3,4))",
+          "angleMode": "degrees"
+        }
+      },
+      "expected": {
+        "kind": "conic-transform",
+        "sourceCoefficients": [
+          "1",
+          "0",
+          "1/4",
+          "0",
+          "0",
+          "-1"
+        ],
+        "matrix": [
+          [
+            "0",
+            "-2"
+          ],
+          [
+            "2",
+            "0"
+          ]
+        ],
+        "translation": [
+          "3",
+          "4"
+        ],
+        "coverageIDs": [
+          "GEO-006",
+          "GEO-032",
+          "GEO-033",
+          "GEO-035"
+        ],
+        "basis": "Substitute the exact rational inverse affine coordinates into the original polynomial. Compare every homogeneous coefficient ratio, without binary64 squaring or product-provided references."
+      }
+    },
+    {
+      "id": "unrepresentable-coefficient-ratios",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "dilate(conic(2^(-1074),0,1,0,0,-1),(0,0),2^1023)",
+          "angleMode": "radians"
+        }
+      },
+      "expected": {
+        "kind": "coefficient-range-error",
+        "sourceCoefficients": [
+          "2^-1074",
+          "0",
+          "1",
+          "0",
+          "0",
+          "-1"
+        ],
+        "matrix": [
+          [
+            "2^1023",
+            "0"
+          ],
+          [
+            "0",
+            "2^1023"
+          ]
+        ],
+        "translation": [
+          "0",
+          "0"
+        ],
+        "coverageIDs": [
+          "GEO-006",
+          "GEO-032"
+        ],
+        "basis": "Substitute the exact rational inverse affine coordinates into the original polynomial. Compare every homogeneous coefficient ratio, without binary64 squaring or product-provided references.",
+        "code": "resource_limit",
+        "messageContains": [
+          "conic",
+          "binary64"
+        ]
+      }
+    },
+    {
+      "id": "full-power-range-dilation",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "dilate(conic(2^(-51),0,1,0,0,-1),(0,0),2^1023)",
+          "angleMode": "radians"
+        }
+      },
+      "expected": {
+        "kind": "conic-transform",
+        "sourceCoefficients": [
+          "2^-51",
+          "0",
+          "1",
+          "0",
+          "0",
+          "-1"
+        ],
+        "matrix": [
+          [
+            "2^1023",
+            "0"
+          ],
+          [
+            "0",
+            "2^1023"
+          ]
+        ],
+        "translation": [
+          "0",
+          "0"
+        ],
+        "coverageIDs": [
+          "GEO-006",
+          "GEO-032"
+        ],
+        "basis": "Substitute the exact rational inverse affine coordinates into the original polynomial. Compare every homogeneous coefficient ratio, without binary64 squaring or product-provided references."
+      }
+    },
+    {
+      "id": "beyond-full-power-range",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "dilate(conic(2^(-52),0,1,0,0,-1),(0,0),2^1023)",
+          "angleMode": "radians"
+        }
+      },
+      "expected": {
+        "kind": "coefficient-range-error",
+        "sourceCoefficients": [
+          "2^-52",
+          "0",
+          "1",
+          "0",
+          "0",
+          "-1"
+        ],
+        "matrix": [
+          [
+            "2^1023",
+            "0"
+          ],
+          [
+            "0",
+            "2^1023"
+          ]
+        ],
+        "translation": [
+          "0",
+          "0"
+        ],
+        "coverageIDs": [
+          "GEO-006",
+          "GEO-032"
+        ],
+        "basis": "Substitute the exact rational inverse affine coordinates into the original polynomial. Compare every homogeneous coefficient ratio, without binary64 squaring or product-provided references.",
+        "code": "resource_limit",
+        "messageContains": [
+          "conic",
+          "binary64"
+        ]
+      }
+    }
+  ]
+}

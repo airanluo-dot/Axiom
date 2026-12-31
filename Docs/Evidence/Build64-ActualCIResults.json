@@ -1,0 +1,458 @@
+{
+  "schemaVersion": 1,
+  "run": 52914142268,
+  "head": "3e569da64e28916365fac703b844c4c2f2bc3aef",
+  "testMerge": "790fca7740c26a916111827048d41b98ee658b31",
+  "sourceFingerprint": "3c3be67526a7afe257021f790b0a1daadfc85eea998a93c502ce55f39af0476d",
+  "version": {
+    "major": 0,
+    "minor": 1,
+    "patch": 0,
+    "prerelease": [
+      "beta",
+      "1"
+    ],
+    "build": 64,
+    "product": "Axiom"
+  },
+  "environment": {
+    "system": "Darwin",
+    "machine": "arm64",
+    "platform": "macOS-27.0.1-arm64-arm-64bit-Mach-O",
+    "macos": "27.0.1",
+    "xcode": "Xcode 27.1\nBuild version 27A9275",
+    "sdk": "27.0",
+    "hw.model": "VirtualMac2,1",
+    "hw.memsize": "7516192768"
+  },
+  "overall": "failed",
+  "scope": "Actual source-specific Build64 CI; no full product acceptance or physical Mac acceptance.",
+  "portable": {
+    "job": 163818420685,
+    "caseCounts": [
+      {
+        "path": "artifacts/portable-tests-swift-testing.xml",
+        "cases": 70,
+        "failures": [],
+        "skipped": 0,
+        "sha256": "198ef6741e0c9ee783f5828cfae1018be34e39dfb8969456b214d9606c028095"
+      },
+      {
+        "path": "artifacts/portable-tests.xml",
+        "cases": 1108,
+        "failures": [],
+        "skipped": 0,
+        "sha256": "7d9e810756372a4ac4dbd36b6dbcd040f924c7f4703236dd88a8bdb0a4c7f8a6"
+      }
+    ]
+  },
+  "native": {
+    "job": 163818420291,
+    "caseCounts": [
+      {
+        "path": "artifacts/recognition-check/raster-tests-swift-testing.xml",
+        "cases": 1,
+        "failures": [],
+        "skipped": 0,
+        "sha256": "8ce3fb5a27f98a0f0e8411d4753e2d7b36735b65c5bd8a6f5e684f08658fec6b"
+      },
+      {
+        "path": "artifacts/native-tests.xml",
+        "cases": 1138,
+        "failures": [],
+        "skipped": 0,
+        "sha256": "00e339e7d6f71a0fbd3991ff261affbfa7ec8a7d847070e2d8a9397e8a920af7"
+      },
+      {
+        "path": "artifacts/native-tests-swift-testing.xml",
+        "cases": 124,
+        "failures": [],
+        "skipped": 0,
+        "sha256": "356b5980c8c5a7a0f042a6a354ebb55cc249ad42959622c5d0f1d67a56754f6e"
+      }
+    ],
+    "ui": {
+      "executed": 1,
+      "passed": 0,
+      "failed": 1,
+      "skipped": 0,
+      "currentStage": "first receipt after app reached foreground, before new-document selection",
+      "error": "failed: caught error: \"Error Domain=NSCocoaErrorDomain Code=513 \"You don’t have permission to save the file “UIResults.json” in the folder “native-student-ui”.\" UserInfo={NSFilePath=/Users/runner/work/Axiom/Axiom/artifacts/native-student-ui/UIResults.json, NSURL=file:///Users/runner/work/Axiom/Axiom/artifacts/native-student-ui/UIResults.json, NSUnderlyingError=0x7bef448bd0 {Error Domain=NSPOSIXErrorDomain Code=1 \"Operation not permitted\"}}\"",
+      "documentSaved": false
+    }
+  },
+  "artifacts": [
+    {
+      "kind": "ARCHIVE_IDENTITY",
+      "id": 18307479759,
+      "name": "Axiom-core-evidence-790fca7740c26a916111827048d41b98ee658b31",
+      "bytes": 1303534,
+      "SHA256": "9a732e68beacad9ed95e8addd7033a967c4f6f6229c76c3347e1a159773ffaf8",
+      "publishedDigest": "sha256:9a732e68beacad9ed95e8addd7033a967c4f6f6229c76c3347e1a159773ffaf8"
+    },
+    {
+      "kind": "ARCHIVE_IDENTITY",
+      "id": 18309873941,
+      "name": "Axiom-native-evidence-790fca7740c26a916111827048d41b98ee658b31",
+      "bytes": 3274968,
+      "SHA256": "4581d17105c483dc48198efd52186ce897b28a9f557845898eb6ebd89d39ede9",
+      "publishedDigest": "sha256:4581d17105c483dc48198efd52186ce897b28a9f557845898eb6ebd89d39ede9"
+    }
+  ],
+  "readback": {
+    "run": 52920209320,
+    "job": 163838215812,
+    "scope": "Read and independently hash existing artifacts only; no product test execution."
+  },
+  "remaining": "All 358 final acceptances pending; later source changes need their own native verification.",
+  "formula": {
+    "status": "passed",
+    "originalImagesPerProtocol": 6,
+    "normalRecognitionPerProtocol": 7,
+    "recognition": 12,
+    "recognitionFailures": [],
+    "math": 20,
+    "drawing": 2,
+    "drawingMath": 4,
+    "sharedStroke": 2,
+    "sharedStrokeMath": 4,
+    "corrections": 2,
+    "full": "not-established"
+  },
+  "references": [
+    {
+      "artifact": 18307479759,
+      "passed": true,
+      "count": 40,
+      "results": [
+        {
+          "name": "script/test_interfaces.py",
+          "exitCode": 0
+        },
+        {
+          "name": "script/test_precision_reference.py",
+          "exitCode": 0
+        },
+        {
+          "name": "script/test_rational_projection_reference.py",
+          "exitCode": 0
+        },
+        {
+          "name": "script/test_scientific_functions_reference.py",
+          "exitCode": 0
+        },
+        {
+          "name": "script/test_linear_algebra_reference.py",
+          "exitCode": 0
+        },
+        {
+          "name": "script/test_matrix_operations_reference.py",
+          "exitCode": 0
+        },
+        {
+          "name": "script/test_matrix_input_reference.py",
+          "exitCode": 0
+        },
+        {
+          "name": "script/test_distribution_moments_reference.py",
+          "exitCode": 0
+        },
+        {
+          "name": "script/test_distribution_density_reference.py",
+          "exitCode": 0
+        },
+        {
+          "name": "script/test_normal_tail_reference.py",
+          "exitCode": 0
+        },
+        {
+          "name": "script/test_normal_interval_reference.py",
+          "exitCode": 0
+        },
+        {
+          "name": "script/test_inference_reference.py",
+          "exitCode": 0
+        },
+        {
+          "name": "script/test_descriptive_reference.py",
+          "exitCode": 0
+        },
+        {
+          "name": "script/test_formula_context_reference.py",
+          "exitCode": 0
+        },
+        {
+          "name": "script/test_recognized_latex_reference.py",
+          "exitCode": 0
+        },
+        {
+          "name": "script/test_handwriting_diagnostics.py",
+          "exitCode": 0
+        },
+        {
+          "name": "script/test_scope_boundary_reference.py",
+          "exitCode": 0
+        },
+        {
+          "name": "script/test_exact_geometry_reference.py",
+          "exitCode": 0
+        },
+        {
+          "name": "script/test_spatial_entities_reference.py",
+          "exitCode": 0
+        },
+        {
+          "name": "script/test_complex_hyperbolic_reference.py",
+          "exitCode": 0
+        },
+        {
+          "name": "script/test_complex_elementary_reference.py",
+          "exitCode": 0
+        },
+        {
+          "name": "script/test_complex_arithmetic_reference.py",
+          "exitCode": 0
+        },
+        {
+          "name": "script/test_polynomial_factor_reference.py",
+          "exitCode": 0
+        },
+        {
+          "name": "script/test_native_polynomial_solve_reference.py",
+          "exitCode": 0
+        },
+        {
+          "name": "script/test_polynomial_exclusions_reference.py",
+          "exitCode": 0
+        },
+        {
+          "name": "script/test_quadratic_projection_reference.py",
+          "exitCode": 0
+        },
+        {
+          "name": "script/test_list_control_reference.py",
+          "exitCode": 0
+        },
+        {
+          "name": "script/test_conditional_component_shapes.py",
+          "exitCode": 0
+        },
+        {
+          "name": "script/test_nested_control_shapes.py",
+          "exitCode": 0
+        },
+        {
+          "name": "script/test_collection_control_shapes.py",
+          "exitCode": 0
+        },
+        {
+          "name": "script/test_arc_intersections_reference.py",
+          "exitCode": 0
+        },
+        {
+          "name": "script/test_conic_precision_reference.py",
+          "exitCode": 0
+        },
+        {
+          "name": "script/test_factored_conic_reference.py",
+          "exitCode": 0
+        },
+        {
+          "name": "script/test_centered_rank_one_reference.py",
+          "exitCode": 0
+        },
+        {
+          "name": "script/test_small_eigen_reference.py",
+          "exitCode": 0
+        },
+        {
+          "name": "script/test_planar_geometry_reference.py",
+          "exitCode": 0
+        },
+        {
+          "name": "script/test_matrix_quadrature_reference.py",
+          "exitCode": 0
+        },
+        {
+          "name": "script/test_inference_quantile_reference.py",
+          "exitCode": 0
+        },
+        {
+          "name": "script/test_matrix_range_reference.py",
+          "exitCode": 0
+        },
+        {
+          "name": "script/test_student_workflow.py",
+          "exitCode": 0
+        }
+      ]
+    },
+    {
+      "artifact": 18309873941,
+      "passed": true,
+      "count": 40,
+      "results": [
+        {
+          "name": "script/test_interfaces.py",
+          "exitCode": 0
+        },
+        {
+          "name": "script/test_precision_reference.py",
+          "exitCode": 0
+        },
+        {
+          "name": "script/test_rational_projection_reference.py",
+          "exitCode": 0
+        },
+        {
+          "name": "script/test_scientific_functions_reference.py",
+          "exitCode": 0
+        },
+        {
+          "name": "script/test_linear_algebra_reference.py",
+          "exitCode": 0
+        },
+        {
+          "name": "script/test_matrix_operations_reference.py",
+          "exitCode": 0
+        },
+        {
+          "name": "script/test_matrix_input_reference.py",
+          "exitCode": 0
+        },
+        {
+          "name": "script/test_distribution_moments_reference.py",
+          "exitCode": 0
+        },
+        {
+          "name": "script/test_distribution_density_reference.py",
+          "exitCode": 0
+        },
+        {
+          "name": "script/test_normal_tail_reference.py",
+          "exitCode": 0
+        },
+        {
+          "name": "script/test_normal_interval_reference.py",
+          "exitCode": 0
+        },
+        {
+          "name": "script/test_inference_reference.py",
+          "exitCode": 0
+        },
+        {
+          "name": "script/test_descriptive_reference.py",
+          "exitCode": 0
+        },
+        {
+          "name": "script/test_formula_context_reference.py",
+          "exitCode": 0
+        },
+        {
+          "name": "script/test_recognized_latex_reference.py",
+          "exitCode": 0
+        },
+        {
+          "name": "script/test_handwriting_diagnostics.py",
+          "exitCode": 0
+        },
+        {
+          "name": "script/test_scope_boundary_reference.py",
+          "exitCode": 0
+        },
+        {
+          "name": "script/test_exact_geometry_reference.py",
+          "exitCode": 0
+        },
+        {
+          "name": "script/test_spatial_entities_reference.py",
+          "exitCode": 0
+        },
+        {
+          "name": "script/test_complex_hyperbolic_reference.py",
+          "exitCode": 0
+        },
+        {
+          "name": "script/test_complex_elementary_reference.py",
+          "exitCode": 0
+        },
+        {
+          "name": "script/test_complex_arithmetic_reference.py",
+          "exitCode": 0
+        },
+        {
+          "name": "script/test_polynomial_factor_reference.py",
+          "exitCode": 0
+        },
+        {
+          "name": "script/test_native_polynomial_solve_reference.py",
+          "exitCode": 0
+        },
+        {
+          "name": "script/test_polynomial_exclusions_reference.py",
+          "exitCode": 0
+        },
+        {
+          "name": "script/test_quadratic_projection_reference.py",
+          "exitCode": 0
+        },
+        {
+          "name": "script/test_list_control_reference.py",
+          "exitCode": 0
+        },
+        {
+          "name": "script/test_conditional_component_shapes.py",
+          "exitCode": 0
+        },
+        {
+          "name": "script/test_nested_control_shapes.py",
+          "exitCode": 0
+        },
+        {
+          "name": "script/test_collection_control_shapes.py",
+          "exitCode": 0
+        },
+        {
+          "name": "script/test_arc_intersections_reference.py",
+          "exitCode": 0
+        },
+        {
+          "name": "script/test_conic_precision_reference.py",
+          "exitCode": 0
+        },
+        {
+          "name": "script/test_factored_conic_reference.py",
+          "exitCode": 0
+        },
+        {
+          "name": "script/test_centered_rank_one_reference.py",
+          "exitCode": 0
+        },
+        {
+          "name": "script/test_small_eigen_reference.py",
+          "exitCode": 0
+        },
+        {
+          "name": "script/test_planar_geometry_reference.py",
+          "exitCode": 0
+        },
+        {
+          "name": "script/test_matrix_quadrature_reference.py",
+          "exitCode": 0
+        },
+        {
+          "name": "script/test_inference_quantile_reference.py",
+          "exitCode": 0
+        },
+        {
+          "name": "script/test_matrix_range_reference.py",
+          "exitCode": 0
+        },
+        {
+          "name": "script/test_student_workflow.py",
+          "exitCode": 0
+        }
+      ]
+    }
+  ]
+}

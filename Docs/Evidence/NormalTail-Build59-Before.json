@@ -1,0 +1,1246 @@
+{
+  "schemaVersion": 1,
+  "createdAt": "2026-12-31T04:11:59.922304+00:00",
+  "scope": "Actual Build59 baseline before the isolated normal-tail fix; not Build58 or a post-change result.",
+  "verifierSourceCommit": "1d0745ae81c70933db1561661dfa92bdc8ed5745",
+  "binarySourceRoot": "/workspace/scratch/043efd7648fb/Axiom",
+  "sourceCommit": "94c93720ca92d29098ac535e813375109b251133",
+  "sourceFingerprint": "0d602130d2553051e9965bd1de61a62c7683efa836a9271d7ed5c47a183c7d96",
+  "worktreeChanges": [
+    " M .github/workflows/verify.yml",
+    " M Docs/Architecture.md",
+    " M Docs/Coverage.json",
+    " M Sources/AxiomVersion/Resources/Version.json",
+    " M script/run_reference_checks.py"
+  ],
+  "system": "Linux",
+  "architecture": "x86_64",
+  "reference": {
+    "library": "mpmath",
+    "version": "1.3.0",
+    "decimalDigits": 400,
+    "inputMeaning": "Exact values of the binary64 request numbers",
+    "functions": [
+      "erfc",
+      "sqrt",
+      "erfinv"
+    ]
+  },
+  "binarySHA256": {
+    "axiom": "47e495459fb92d27ad40fe67b23f42aae2025be43b73dc8dfe435a8bb87906a6",
+    "axiom-mcp": "7d06df80f47ed9974f07101db2ad6419d0d29cefee4b4ec86b58503315067adf"
+  },
+  "adjacentResourceSHA256": {
+    "Axiom_AxiomDocument.resources/function-plugin.schema.json": "a72a2b298e8de0329c8be5a479232ad7c3ddf2e5e159c4a00813c6562c0d9b32",
+    "Axiom_AxiomDocument.resources/geometry.schema.json": "c2cf45e02d93dfedb2e75f195f3920d266a1c790f08ca8fc411d00fa0d5f6637",
+    "Axiom_AxiomDocument.resources/plot-series.schema.json": "5040c8f84a85dd6364a9231196b16bd4b7f4ae5d0926d39718cf5d80e0d3da0e",
+    "Axiom_AxiomDocument.resources/strokes.schema.json": "cea241c32454bcd975734b93ce1d9ecf42466382c6016609e05a3e881e21183f",
+    "Axiom_AxiomDocument.resources/workspace.schema.json": "0d081bb1ff3485c8fb3bf0e1c4a66ea18067a9e0a24504a2c6e85f8112d7f73d",
+    "Axiom_AxiomVersion.resources/Version.json": "14d58c1c9a8357854c4b25c4fa0d02ea9fe0c0e03932b955a9ddbb3957ee96a8"
+  },
+  "transcripts": {
+    "version": {
+      "command": [
+        "/workspace/scratch/043efd7648fb/Axiom/.build/x86_64-unknown-linux-gnu/debug/axiom",
+        "--version"
+      ],
+      "stdin": null,
+      "startedAt": "2026-12-31T04:12:00.098902+00:00",
+      "exitCode": 0,
+      "stdout": "{\"build\":\"59\",\"displayName\":\"Axiom 0.1.0 Beta 1\",\"version\":\"0.1.0-beta.1\"}\n",
+      "stderr": "",
+      "finishedAt": "2026-12-31T04:12:00.114813+00:00",
+      "elapsedMilliseconds": 15.90466000197921
+    },
+    "CLI": {
+      "command": [
+        "/workspace/scratch/043efd7648fb/Axiom/.build/x86_64-unknown-linux-gnu/debug/axiom",
+        "serve"
+      ],
+      "stdin": "{\"operation\": \"distribution\", \"arguments\": {\"name\": \"normal\", \"op\": \"cdf\", \"x\": -10.0}}\n{\"operation\": \"distribution\", \"arguments\": {\"name\": \"normal\", \"op\": \"cdf\", \"x\": -38.4}}\n{\"operation\": \"distribution\", \"arguments\": {\"name\": \"normal\", \"op\": \"cdf\", \"x\": -38.46}}\n{\"operation\": \"distribution\", \"arguments\": {\"name\": \"normal\", \"op\": \"cdf\", \"x\": -38.48}}\n{\"operation\": \"distribution\", \"arguments\": {\"name\": \"normal\", \"op\": \"cdf\", \"x\": -38.49}}\n{\"operation\": \"distribution\", \"arguments\": {\"name\": \"normal\", \"op\": \"cdf\", \"x\": -38.5}}\n{\"operation\": \"distribution\", \"arguments\": {\"name\": \"normal\", \"op\": \"cdf\", \"x\": -39.0}}\n{\"operation\": \"distribution\", \"arguments\": {\"name\": \"normal\", \"op\": \"quantile\", \"p\": 0.49999999999999994}}\n{\"operation\": \"distribution\", \"arguments\": {\"name\": \"normal\", \"op\": \"quantile\", \"p\": 0.5000000000000001}}\n{\"operation\": \"distribution\", \"arguments\": {\"name\": \"normal\", \"op\": \"quantile\", \"p\": 0.9999999999999999}}\n{\"operation\": \"distribution\", \"arguments\": {\"name\": \"normal\", \"op\": \"quantile\", \"p\": 1e-300}}\n{\"operation\": \"distribution\", \"arguments\": {\"name\": \"normal\", \"op\": \"quantile\", \"p\": 1e-320}}\n{\"operation\": \"distribution\", \"arguments\": {\"name\": \"normal\", \"op\": \"quantile\", \"p\": 5e-324}}\n{\"operation\": \"statistics\", \"arguments\": {\"op\": \"ztest\", \"data\": [10.0], \"sigma\": 1, \"null\": 0, \"alternative\": \"greater\"}}\n{\"operation\": \"statistics\", \"arguments\": {\"op\": \"ztest\", \"data\": [-10.0], \"sigma\": 1, \"null\": 0, \"alternative\": \"less\"}}\n{\"operation\": \"statistics\", \"arguments\": {\"op\": \"ztest\", \"data\": [10.0], \"sigma\": 1, \"null\": 0, \"alternative\": \"twoSided\"}}\n{\"operation\": \"statistics\", \"arguments\": {\"op\": \"ztest\", \"data\": [38.48], \"sigma\": 1, \"null\": 0, \"alternative\": \"greater\"}}\n{\"operation\": \"statistics\", \"arguments\": {\"op\": \"ztest\", \"data\": [38.48], \"sigma\": 1, \"null\": 0, \"alternative\": \"twoSided\"}}\n{\"operation\": \"statistics\", \"arguments\": {\"op\": \"ztest\", \"data\": [38.49], \"sigma\": 1, \"null\": 0, \"alternative\": \"twoSided\"}}\n{\"operation\": \"statistics\", \"arguments\": {\"op\": \"ztest\", \"data\": [38.5], \"sigma\": 1, \"null\": 0, \"alternative\": \"twoSided\"}}\n{\"operation\": \"statistics\", \"arguments\": {\"op\": \"ztest\", \"data\": [39.0], \"sigma\": 1, \"null\": 0, \"alternative\": \"twoSided\"}}\n",
+      "startedAt": "2026-12-31T04:12:00.114973+00:00",
+      "exitCode": 0,
+      "stdout": "{\"ok\":true,\"result\":7.619853024160593e-24}\n{\"ok\":true,\"result\":7e-323}\n{\"ok\":true,\"result\":1e-323}\n{\"ok\":true,\"result\":0}\n{\"ok\":true,\"result\":0}\n{\"ok\":true,\"result\":0}\n{\"ok\":true,\"result\":0}\n{\"ok\":true,\"result\":-2.0871873185037916e-16}\n{\"ok\":true,\"result\":1.391458212335819e-16}\n{\"ok\":true,\"result\":8.160707840858464}\n{\"ok\":true,\"result\":-37.047096299364114}\n{\"ok\":true,\"result\":-38.26913499029723}\n{\"ok\":true,\"result\":-38.475365730408214}\n{\"ok\":true,\"result\":{\"alternative\":\"greater\",\"confidenceInterval\":{\"confidence\":0.95,\"lower\":8.040036015459975,\"method\":\"Known-sigma normal interval; two-sided\",\"upper\":11.959963984540025},\"estimate\":10,\"method\":\"One-sample z test; known population standard deviation\",\"nullValue\":0,\"pValue\":7.619853024160593e-24,\"standardError\":1,\"statistic\":10}}\n{\"ok\":true,\"result\":{\"alternative\":\"less\",\"confidenceInterval\":{\"confidence\":0.95,\"lower\":-11.959963984540025,\"method\":\"Known-sigma normal interval; two-sided\",\"upper\":-8.040036015459975},\"estimate\":-10,\"method\":\"One-sample z test; known population standard deviation\",\"nullValue\":0,\"pValue\":7.619853024160593e-24,\"standardError\":1,\"statistic\":-10}}\n{\"ok\":true,\"result\":{\"alternative\":\"twoSided\",\"confidenceInterval\":{\"confidence\":0.95,\"lower\":8.040036015459975,\"method\":\"Known-sigma normal interval; two-sided\",\"upper\":11.959963984540025},\"estimate\":10,\"method\":\"One-sample z test; known population standard deviation\",\"nullValue\":0,\"pValue\":1.5239706048321186e-23,\"standardError\":1,\"statistic\":10}}\n{\"ok\":true,\"result\":{\"alternative\":\"greater\",\"confidenceInterval\":{\"confidence\":0.95,\"lower\":36.52003601545997,\"method\":\"Known-sigma normal interval; two-sided\",\"upper\":40.43996398454002},\"estimate\":38.48,\"method\":\"One-sample z test; known population standard deviation\",\"nullValue\":0,\"pValue\":0,\"standardError\":1,\"statistic\":38.48}}\n{\"ok\":true,\"result\":{\"alternative\":\"twoSided\",\"confidenceInterval\":{\"confidence\":0.95,\"lower\":36.52003601545997,\"method\":\"Known-sigma normal interval; two-sided\",\"upper\":40.43996398454002},\"estimate\":38.48,\"method\":\"One-sample z test; known population standard deviation\",\"nullValue\":0,\"pValue\":0,\"standardError\":1,\"statistic\":38.48}}\n{\"ok\":true,\"result\":{\"alternative\":\"twoSided\",\"confidenceInterval\":{\"confidence\":0.95,\"lower\":36.53003601545998,\"method\":\"Known-sigma normal interval; two-sided\",\"upper\":40.44996398454003},\"estimate\":38.49,\"method\":\"One-sample z test; known population standard deviation\",\"nullValue\":0,\"pValue\":0,\"standardError\":1,\"statistic\":38.49}}\n{\"ok\":true,\"result\":{\"alternative\":\"twoSided\",\"confidenceInterval\":{\"confidence\":0.95,\"lower\":36.540036015459975,\"method\":\"Known-sigma normal interval; two-sided\",\"upper\":40.459963984540025},\"estimate\":38.5,\"method\":\"One-sample z test; known population standard deviation\",\"nullValue\":0,\"pValue\":0,\"standardError\":1,\"statistic\":38.5}}\n{\"ok\":true,\"result\":{\"alternative\":\"twoSided\",\"confidenceInterval\":{\"confidence\":0.95,\"lower\":37.040036015459975,\"method\":\"Known-sigma normal interval; two-sided\",\"upper\":40.959963984540025},\"estimate\":39,\"method\":\"One-sample z test; known population standard deviation\",\"nullValue\":0,\"pValue\":0,\"standardError\":1,\"statistic\":39}}\n",
+      "stderr": "",
+      "finishedAt": "2026-12-31T04:12:00.137375+00:00",
+      "elapsedMilliseconds": 22.41238800343126
+    },
+    "MCP": {
+      "command": [
+        "/workspace/scratch/043efd7648fb/Axiom/.build/x86_64-unknown-linux-gnu/debug/axiom-mcp"
+      ],
+      "stdin": "{\"jsonrpc\": \"2.0\", \"id\": \"initialize\", \"method\": \"initialize\", \"params\": {\"protocolVersion\": \"2025-11-25\", \"capabilities\": {}, \"clientInfo\": {\"name\": \"axiom-factor-reference\", \"version\": \"1\"}}}\n{\"jsonrpc\": \"2.0\", \"method\": \"notifications/initialized\"}\n{\"jsonrpc\": \"2.0\", \"id\": \"cdf-negative-10.0\", \"method\": \"tools/call\", \"params\": {\"name\": \"distribution\", \"arguments\": {\"name\": \"normal\", \"op\": \"cdf\", \"x\": -10.0}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"cdf-negative-38.4\", \"method\": \"tools/call\", \"params\": {\"name\": \"distribution\", \"arguments\": {\"name\": \"normal\", \"op\": \"cdf\", \"x\": -38.4}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"cdf-negative-38.46\", \"method\": \"tools/call\", \"params\": {\"name\": \"distribution\", \"arguments\": {\"name\": \"normal\", \"op\": \"cdf\", \"x\": -38.46}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"cdf-negative-38.48\", \"method\": \"tools/call\", \"params\": {\"name\": \"distribution\", \"arguments\": {\"name\": \"normal\", \"op\": \"cdf\", \"x\": -38.48}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"cdf-negative-38.49\", \"method\": \"tools/call\", \"params\": {\"name\": \"distribution\", \"arguments\": {\"name\": \"normal\", \"op\": \"cdf\", \"x\": -38.49}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"cdf-negative-38.5\", \"method\": \"tools/call\", \"params\": {\"name\": \"distribution\", \"arguments\": {\"name\": \"normal\", \"op\": \"cdf\", \"x\": -38.5}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"cdf-negative-39.0\", \"method\": \"tools/call\", \"params\": {\"name\": \"distribution\", \"arguments\": {\"name\": \"normal\", \"op\": \"cdf\", \"x\": -39.0}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"quantile-0x1.fffffffffffffp-2\", \"method\": \"tools/call\", \"params\": {\"name\": \"distribution\", \"arguments\": {\"name\": \"normal\", \"op\": \"quantile\", \"p\": 0.49999999999999994}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"quantile-0x1.0000000000001p-1\", \"method\": \"tools/call\", \"params\": {\"name\": \"distribution\", \"arguments\": {\"name\": \"normal\", \"op\": \"quantile\", \"p\": 0.5000000000000001}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"quantile-0x1.fffffffffffffp-1\", \"method\": \"tools/call\", \"params\": {\"name\": \"distribution\", \"arguments\": {\"name\": \"normal\", \"op\": \"quantile\", \"p\": 0.9999999999999999}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"quantile-0x1.56e1fc2f8f359p-997\", \"method\": \"tools/call\", \"params\": {\"name\": \"distribution\", \"arguments\": {\"name\": \"normal\", \"op\": \"quantile\", \"p\": 1e-300}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"quantile-0x0.00000000007e8p-1022\", \"method\": \"tools/call\", \"params\": {\"name\": \"distribution\", \"arguments\": {\"name\": \"normal\", \"op\": \"quantile\", \"p\": 1e-320}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"quantile-0x0.0000000000001p-1022\", \"method\": \"tools/call\", \"params\": {\"name\": \"distribution\", \"arguments\": {\"name\": \"normal\", \"op\": \"quantile\", \"p\": 5e-324}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"ztest-10.0-greater\", \"method\": \"tools/call\", \"params\": {\"name\": \"statistics\", \"arguments\": {\"op\": \"ztest\", \"data\": [10.0], \"sigma\": 1, \"null\": 0, \"alternative\": \"greater\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"ztest--10.0-less\", \"method\": \"tools/call\", \"params\": {\"name\": \"statistics\", \"arguments\": {\"op\": \"ztest\", \"data\": [-10.0], \"sigma\": 1, \"null\": 0, \"alternative\": \"less\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"ztest-10.0-twoSided\", \"method\": \"tools/call\", \"params\": {\"name\": \"statistics\", \"arguments\": {\"op\": \"ztest\", \"data\": [10.0], \"sigma\": 1, \"null\": 0, \"alternative\": \"twoSided\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"ztest-38.48-greater\", \"method\": \"tools/call\", \"params\": {\"name\": \"statistics\", \"arguments\": {\"op\": \"ztest\", \"data\": [38.48], \"sigma\": 1, \"null\": 0, \"alternative\": \"greater\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"ztest-38.48-twoSided\", \"method\": \"tools/call\", \"params\": {\"name\": \"statistics\", \"arguments\": {\"op\": \"ztest\", \"data\": [38.48], \"sigma\": 1, \"null\": 0, \"alternative\": \"twoSided\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"ztest-38.49-twoSided\", \"method\": \"tools/call\", \"params\": {\"name\": \"statistics\", \"arguments\": {\"op\": \"ztest\", \"data\": [38.49], \"sigma\": 1, \"null\": 0, \"alternative\": \"twoSided\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"ztest-38.5-twoSided\", \"method\": \"tools/call\", \"params\": {\"name\": \"statistics\", \"arguments\": {\"op\": \"ztest\", \"data\": [38.5], \"sigma\": 1, \"null\": 0, \"alternative\": \"twoSided\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"ztest-39.0-twoSided\", \"method\": \"tools/call\", \"params\": {\"name\": \"statistics\", \"arguments\": {\"op\": \"ztest\", \"data\": [39.0], \"sigma\": 1, \"null\": 0, \"alternative\": \"twoSided\"}}}\n",
+      "startedAt": "2026-12-31T04:12:00.137666+00:00",
+      "exitCode": 0,
+      "stdout": "{\"id\":\"initialize\",\"jsonrpc\":\"2.0\",\"result\":{\"capabilities\":{\"tools\":{\"listChanged\":false}},\"instructions\":\"Offline math and editable documents through Axiom's shared engine. Inspect convergence, residuals, domains and diagnostics. Rendered images are not editable documents. Existing file saves require revision preconditions. Recognition results require review before calculation.\",\"protocolVersion\":\"2025-11-25\",\"serverInfo\":{\"name\":\"axiom-mcp\",\"title\":\"Axiom\",\"version\":\"0.1.0-beta.1\"}}}\n{\"id\":\"cdf-negative-10.0\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"7.619853024160593e-24\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"result\":7.619853024160593e-24}}}\n{\"id\":\"cdf-negative-38.4\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"7e-323\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"result\":7e-323}}}\n{\"id\":\"cdf-negative-38.46\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"1e-323\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"result\":1e-323}}}\n{\"id\":\"cdf-negative-38.48\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"0\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"result\":0}}}\n{\"id\":\"cdf-negative-38.49\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"0\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"result\":0}}}\n{\"id\":\"cdf-negative-38.5\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"0\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"result\":0}}}\n{\"id\":\"cdf-negative-39.0\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"0\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"result\":0}}}\n{\"id\":\"quantile-0x1.fffffffffffffp-2\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"-2.0871873185037916e-16\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"result\":-2.0871873185037916e-16}}}\n{\"id\":\"quantile-0x1.0000000000001p-1\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"1.391458212335819e-16\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"result\":1.391458212335819e-16}}}\n{\"id\":\"quantile-0x1.fffffffffffffp-1\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"8.160707840858464\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"result\":8.160707840858464}}}\n{\"id\":\"quantile-0x1.56e1fc2f8f359p-997\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"-37.047096299364114\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"result\":-37.047096299364114}}}\n{\"id\":\"quantile-0x0.00000000007e8p-1022\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"-38.26913499029723\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"result\":-38.26913499029723}}}\n{\"id\":\"quantile-0x0.0000000000001p-1022\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"-38.475365730408214\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"result\":-38.475365730408214}}}\n{\"id\":\"ztest-10.0-twoSided\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"alternative\\\":\\\"twoSided\\\",\\\"confidenceInterval\\\":{\\\"confidence\\\":0.95,\\\"lower\\\":8.040036015459975,\\\"method\\\":\\\"Known-sigma normal interval; two-sided\\\",\\\"upper\\\":11.959963984540025},\\\"estimate\\\":10,\\\"method\\\":\\\"One-sample z test; known population standard deviation\\\",\\\"nullValue\\\":0,\\\"pValue\\\":1.5239706048321186e-23,\\\"standardError\\\":1,\\\"statistic\\\":10}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"alternative\":\"twoSided\",\"confidenceInterval\":{\"confidence\":0.95,\"lower\":8.040036015459975,\"method\":\"Known-sigma normal interval; two-sided\",\"upper\":11.959963984540025},\"estimate\":10,\"method\":\"One-sample z test; known population standard deviation\",\"nullValue\":0,\"pValue\":1.5239706048321186e-23,\"standardError\":1,\"statistic\":10}}}\n{\"id\":\"ztest-10.0-greater\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"alternative\\\":\\\"greater\\\",\\\"confidenceInterval\\\":{\\\"confidence\\\":0.95,\\\"lower\\\":8.040036015459975,\\\"method\\\":\\\"Known-sigma normal interval; two-sided\\\",\\\"upper\\\":11.959963984540025},\\\"estimate\\\":10,\\\"method\\\":\\\"One-sample z test; known population standard deviation\\\",\\\"nullValue\\\":0,\\\"pValue\\\":7.619853024160593e-24,\\\"standardError\\\":1,\\\"statistic\\\":10}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"alternative\":\"greater\",\"confidenceInterval\":{\"confidence\":0.95,\"lower\":8.040036015459975,\"method\":\"Known-sigma normal interval; two-sided\",\"upper\":11.959963984540025},\"estimate\":10,\"method\":\"One-sample z test; known population standard deviation\",\"nullValue\":0,\"pValue\":7.619853024160593e-24,\"standardError\":1,\"statistic\":10}}}\n{\"id\":\"ztest-38.48-greater\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"alternative\\\":\\\"greater\\\",\\\"confidenceInterval\\\":{\\\"confidence\\\":0.95,\\\"lower\\\":36.52003601545997,\\\"method\\\":\\\"Known-sigma normal interval; two-sided\\\",\\\"upper\\\":40.43996398454002},\\\"estimate\\\":38.48,\\\"method\\\":\\\"One-sample z test; known population standard deviation\\\",\\\"nullValue\\\":0,\\\"pValue\\\":0,\\\"standardError\\\":1,\\\"statistic\\\":38.48}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"alternative\":\"greater\",\"confidenceInterval\":{\"confidence\":0.95,\"lower\":36.52003601545997,\"method\":\"Known-sigma normal interval; two-sided\",\"upper\":40.43996398454002},\"estimate\":38.48,\"method\":\"One-sample z test; known population standard deviation\",\"nullValue\":0,\"pValue\":0,\"standardError\":1,\"statistic\":38.48}}}\n{\"id\":\"ztest--10.0-less\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"alternative\\\":\\\"less\\\",\\\"confidenceInterval\\\":{\\\"confidence\\\":0.95,\\\"lower\\\":-11.959963984540025,\\\"method\\\":\\\"Known-sigma normal interval; two-sided\\\",\\\"upper\\\":-8.040036015459975},\\\"estimate\\\":-10,\\\"method\\\":\\\"One-sample z test; known population standard deviation\\\",\\\"nullValue\\\":0,\\\"pValue\\\":7.619853024160593e-24,\\\"standardError\\\":1,\\\"statistic\\\":-10}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"alternative\":\"less\",\"confidenceInterval\":{\"confidence\":0.95,\"lower\":-11.959963984540025,\"method\":\"Known-sigma normal interval; two-sided\",\"upper\":-8.040036015459975},\"estimate\":-10,\"method\":\"One-sample z test; known population standard deviation\",\"nullValue\":0,\"pValue\":7.619853024160593e-24,\"standardError\":1,\"statistic\":-10}}}\n{\"id\":\"ztest-38.49-twoSided\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"alternative\\\":\\\"twoSided\\\",\\\"confidenceInterval\\\":{\\\"confidence\\\":0.95,\\\"lower\\\":36.53003601545998,\\\"method\\\":\\\"Known-sigma normal interval; two-sided\\\",\\\"upper\\\":40.44996398454003},\\\"estimate\\\":38.49,\\\"method\\\":\\\"One-sample z test; known population standard deviation\\\",\\\"nullValue\\\":0,\\\"pValue\\\":0,\\\"standardError\\\":1,\\\"statistic\\\":38.49}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"alternative\":\"twoSided\",\"confidenceInterval\":{\"confidence\":0.95,\"lower\":36.53003601545998,\"method\":\"Known-sigma normal interval; two-sided\",\"upper\":40.44996398454003},\"estimate\":38.49,\"method\":\"One-sample z test; known population standard deviation\",\"nullValue\":0,\"pValue\":0,\"standardError\":1,\"statistic\":38.49}}}\n{\"id\":\"ztest-38.48-twoSided\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"alternative\\\":\\\"twoSided\\\",\\\"confidenceInterval\\\":{\\\"confidence\\\":0.95,\\\"lower\\\":36.52003601545997,\\\"method\\\":\\\"Known-sigma normal interval; two-sided\\\",\\\"upper\\\":40.43996398454002},\\\"estimate\\\":38.48,\\\"method\\\":\\\"One-sample z test; known population standard deviation\\\",\\\"nullValue\\\":0,\\\"pValue\\\":0,\\\"standardError\\\":1,\\\"statistic\\\":38.48}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"alternative\":\"twoSided\",\"confidenceInterval\":{\"confidence\":0.95,\"lower\":36.52003601545997,\"method\":\"Known-sigma normal interval; two-sided\",\"upper\":40.43996398454002},\"estimate\":38.48,\"method\":\"One-sample z test; known population standard deviation\",\"nullValue\":0,\"pValue\":0,\"standardError\":1,\"statistic\":38.48}}}\n{\"id\":\"ztest-38.5-twoSided\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"alternative\\\":\\\"twoSided\\\",\\\"confidenceInterval\\\":{\\\"confidence\\\":0.95,\\\"lower\\\":36.540036015459975,\\\"method\\\":\\\"Known-sigma normal interval; two-sided\\\",\\\"upper\\\":40.459963984540025},\\\"estimate\\\":38.5,\\\"method\\\":\\\"One-sample z test; known population standard deviation\\\",\\\"nullValue\\\":0,\\\"pValue\\\":0,\\\"standardError\\\":1,\\\"statistic\\\":38.5}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"alternative\":\"twoSided\",\"confidenceInterval\":{\"confidence\":0.95,\"lower\":36.540036015459975,\"method\":\"Known-sigma normal interval; two-sided\",\"upper\":40.459963984540025},\"estimate\":38.5,\"method\":\"One-sample z test; known population standard deviation\",\"nullValue\":0,\"pValue\":0,\"standardError\":1,\"statistic\":38.5}}}\n{\"id\":\"ztest-39.0-twoSided\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"alternative\\\":\\\"twoSided\\\",\\\"confidenceInterval\\\":{\\\"confidence\\\":0.95,\\\"lower\\\":37.040036015459975,\\\"method\\\":\\\"Known-sigma normal interval; two-sided\\\",\\\"upper\\\":40.959963984540025},\\\"estimate\\\":39,\\\"method\\\":\\\"One-sample z test; known population standard deviation\\\",\\\"nullValue\\\":0,\\\"pValue\\\":0,\\\"standardError\\\":1,\\\"statistic\\\":39}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"alternative\":\"twoSided\",\"confidenceInterval\":{\"confidence\":0.95,\"lower\":37.040036015459975,\"method\":\"Known-sigma normal interval; two-sided\",\"upper\":40.959963984540025},\"estimate\":39,\"method\":\"One-sample z test; known population standard deviation\",\"nullValue\":0,\"pValue\":0,\"standardError\":1,\"statistic\":39}}}\n",
+      "stderr": "",
+      "finishedAt": "2026-12-31T04:12:00.155157+00:00",
+      "elapsedMilliseconds": 17.504900999483652
+    }
+  },
+  "results": [
+    {
+      "id": "cdf-negative-10.0",
+      "request": {
+        "operation": "distribution",
+        "arguments": {
+          "name": "normal",
+          "op": "cdf",
+          "x": -10.0
+        }
+      },
+      "reference": {
+        "decimal": "0.00000000000000000000000761985302416052606597334325159930836350403327795696057803535546289661562205964817033415139",
+        "nearestBinary64": 7.619853024160525e-24,
+        "binary64Hex": "0x1.26c75e84fb10dp-77"
+      },
+      "CLI": {
+        "reply": {
+          "ok": true,
+          "result": 7.619853024160593e-24
+        },
+        "issues": []
+      },
+      "MCP": {
+        "reply": {
+          "id": "cdf-negative-10.0",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "7.619853024160593e-24",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "result": 7.619853024160593e-24
+            }
+          }
+        },
+        "issues": []
+      }
+    },
+    {
+      "id": "cdf-negative-38.4",
+      "request": {
+        "operation": "distribution",
+        "arguments": {
+          "name": "normal",
+          "op": "cdf",
+          "x": -38.4
+        }
+      },
+      "reference": {
+        "decimal": "6.60159985432676802421869036785676563993462544479754110827506971645221881446499984936279849e-323",
+        "nearestBinary64": 6.4e-323,
+        "binary64Hex": "0x0.000000000000dp-1022"
+      },
+      "CLI": {
+        "reply": {
+          "ok": true,
+          "result": 7e-323
+        },
+        "issues": []
+      },
+      "MCP": {
+        "reply": {
+          "id": "cdf-negative-38.4",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "7e-323",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "result": 7e-323
+            }
+          }
+        },
+        "issues": []
+      }
+    },
+    {
+      "id": "cdf-negative-38.46",
+      "request": {
+        "operation": "distribution",
+        "arguments": {
+          "name": "normal",
+          "op": "cdf",
+          "x": -38.46
+        }
+      },
+      "reference": {
+        "decimal": "6.57015839774999712385115888522279554339912537665640773945976403841341561830325237735478827e-324",
+        "nearestBinary64": 5e-324,
+        "binary64Hex": "0x0.0000000000001p-1022"
+      },
+      "CLI": {
+        "reply": {
+          "ok": true,
+          "result": 1e-323
+        },
+        "issues": []
+      },
+      "MCP": {
+        "reply": {
+          "id": "cdf-negative-38.46",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "1e-323",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "result": 1e-323
+            }
+          }
+        },
+        "issues": []
+      }
+    },
+    {
+      "id": "cdf-negative-38.48",
+      "request": {
+        "operation": "distribution",
+        "arguments": {
+          "name": "normal",
+          "op": "cdf",
+          "x": -38.48
+        }
+      },
+      "reference": {
+        "decimal": "3.04231505250480925257480972073980476625758258821741266198288516599158126334320674377632491e-324",
+        "nearestBinary64": 5e-324,
+        "binary64Hex": "0x0.0000000000001p-1022"
+      },
+      "CLI": {
+        "reply": {
+          "ok": true,
+          "result": 0
+        },
+        "issues": []
+      },
+      "MCP": {
+        "reply": {
+          "id": "cdf-negative-38.48",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "0",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "result": 0
+            }
+          }
+        },
+        "issues": []
+      }
+    },
+    {
+      "id": "cdf-negative-38.49",
+      "request": {
+        "operation": "distribution",
+        "arguments": {
+          "name": "normal",
+          "op": "cdf",
+          "x": -38.49
+        }
+      },
+      "reference": {
+        "decimal": "2.06991856149561776285431136339811617152721960752032344420216656618495155287431903601990076e-324",
+        "nearestBinary64": 0.0,
+        "binary64Hex": "0x0.0p+0"
+      },
+      "CLI": {
+        "reply": {
+          "ok": true,
+          "result": 0
+        },
+        "issues": []
+      },
+      "MCP": {
+        "reply": {
+          "id": "cdf-negative-38.49",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "0",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "result": 0
+            }
+          }
+        },
+        "issues": []
+      }
+    },
+    {
+      "id": "cdf-negative-38.5",
+      "request": {
+        "operation": "distribution",
+        "arguments": {
+          "name": "normal",
+          "op": "cdf",
+          "x": -38.5
+        }
+      },
+      "reference": {
+        "decimal": "1.40818246317051746177009963024519838735398435391239951351303819665701132766995805150600011e-324",
+        "nearestBinary64": 0.0,
+        "binary64Hex": "0x0.0p+0"
+      },
+      "CLI": {
+        "reply": {
+          "ok": true,
+          "result": 0
+        },
+        "issues": []
+      },
+      "MCP": {
+        "reply": {
+          "id": "cdf-negative-38.5",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "0",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "result": 0
+            }
+          }
+        },
+        "issues": []
+      }
+    },
+    {
+      "id": "cdf-negative-39.0",
+      "request": {
+        "operation": "distribution",
+        "arguments": {
+          "name": "normal",
+          "op": "cdf",
+          "x": -39.0
+        }
+      },
+      "reference": {
+        "decimal": "5.35311911215094535181548966989785359761222640249683732185030896537812958864845405555950303e-333",
+        "nearestBinary64": 0.0,
+        "binary64Hex": "0x0.0p+0"
+      },
+      "CLI": {
+        "reply": {
+          "ok": true,
+          "result": 0
+        },
+        "issues": []
+      },
+      "MCP": {
+        "reply": {
+          "id": "cdf-negative-39.0",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "0",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "result": 0
+            }
+          }
+        },
+        "issues": []
+      }
+    },
+    {
+      "id": "quantile-0x1.fffffffffffffp-2",
+      "request": {
+        "operation": "distribution",
+        "arguments": {
+          "name": "normal",
+          "op": "quantile",
+          "p": 0.49999999999999994
+        }
+      },
+      "reference": {
+        "decimal": "-0.0000000000000001391458212335883461116961703935597983568211209367002495007769482618081707370317217588071",
+        "nearestBinary64": -1.3914582123358836e-16,
+        "binary64Hex": "-0x1.40d931ff62706p-53"
+      },
+      "CLI": {
+        "reply": {
+          "ok": true,
+          "result": -2.0871873185037916e-16
+        },
+        "issues": []
+      },
+      "MCP": {
+        "reply": {
+          "id": "quantile-0x1.fffffffffffffp-2",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "-2.0871873185037916e-16",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "result": -2.0871873185037916e-16
+            }
+          }
+        },
+        "issues": []
+      }
+    },
+    {
+      "id": "quantile-0x1.0000000000001p-1",
+      "request": {
+        "operation": "distribution",
+        "arguments": {
+          "name": "normal",
+          "op": "quantile",
+          "p": 0.5000000000000001
+        }
+      },
+      "reference": {
+        "decimal": "0.000000000000000278291642467176692223392340787122290793748523085842979293429922759002232129261471459541323",
+        "nearestBinary64": 2.782916424671767e-16,
+        "binary64Hex": "0x1.40d931ff62706p-52"
+      },
+      "CLI": {
+        "reply": {
+          "ok": true,
+          "result": 1.391458212335819e-16
+        },
+        "issues": []
+      },
+      "MCP": {
+        "reply": {
+          "id": "quantile-0x1.0000000000001p-1",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "1.391458212335819e-16",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "result": 1.391458212335819e-16
+            }
+          }
+        },
+        "issues": []
+      }
+    },
+    {
+      "id": "quantile-0x1.fffffffffffffp-1",
+      "request": {
+        "operation": "distribution",
+        "arguments": {
+          "name": "normal",
+          "op": "quantile",
+          "p": 0.9999999999999999
+        }
+      },
+      "reference": {
+        "decimal": "8.20953615160138685563076877866598494175345920324536516797573670347388461788887302575560851",
+        "nearestBinary64": 8.209536151601387,
+        "binary64Hex": "0x1.06b48528cea52p+3"
+      },
+      "CLI": {
+        "reply": {
+          "ok": true,
+          "result": 8.160707840858464
+        },
+        "issues": []
+      },
+      "MCP": {
+        "reply": {
+          "id": "quantile-0x1.fffffffffffffp-1",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "8.160707840858464",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "result": 8.160707840858464
+            }
+          }
+        },
+        "issues": []
+      }
+    },
+    {
+      "id": "quantile-0x1.56e1fc2f8f359p-997",
+      "request": {
+        "operation": "distribution",
+        "arguments": {
+          "name": "normal",
+          "op": "quantile",
+          "p": 1e-300
+        }
+      },
+      "reference": {
+        "decimal": "-37.0470962993611992365470425048902223436384537238454353213190823441688606226621331430836279",
+        "nearestBinary64": -37.0470962993612,
+        "binary64Hex": "-0x1.286074064c26ep+5"
+      },
+      "CLI": {
+        "reply": {
+          "ok": true,
+          "result": -37.047096299364114
+        },
+        "issues": []
+      },
+      "MCP": {
+        "reply": {
+          "id": "quantile-0x1.56e1fc2f8f359p-997",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "-37.047096299364114",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "result": -37.047096299364114
+            }
+          }
+        },
+        "issues": []
+      }
+    },
+    {
+      "id": "quantile-0x0.00000000007e8p-1022",
+      "request": {
+        "operation": "distribution",
+        "arguments": {
+          "name": "normal",
+          "op": "quantile",
+          "p": 1e-320
+        }
+      },
+      "reference": {
+        "decimal": "-38.2691253430326510181810063596423083346502096146117194990369592230543575306694000857897755",
+        "nearestBinary64": -38.26912534303265,
+        "binary64Hex": "-0x1.32272b3016ccdp+5"
+      },
+      "CLI": {
+        "reply": {
+          "ok": true,
+          "result": -38.26913499029723
+        },
+        "issues": []
+      },
+      "MCP": {
+        "reply": {
+          "id": "quantile-0x0.00000000007e8p-1022",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "-38.26913499029723",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "result": -38.26913499029723
+            }
+          }
+        },
+        "issues": []
+      }
+    },
+    {
+      "id": "quantile-0x0.0000000000001p-1022",
+      "request": {
+        "operation": "distribution",
+        "arguments": {
+          "name": "normal",
+          "op": "quantile",
+          "p": 5e-324
+        }
+      },
+      "reference": {
+        "decimal": "-38.4674056171443462507843621684615236824168355074938436311648255029863827937497873322938559",
+        "nearestBinary64": -38.467405617144344,
+        "binary64Hex": "-0x1.33bd3f27fcd03p+5"
+      },
+      "CLI": {
+        "reply": {
+          "ok": true,
+          "result": -38.475365730408214
+        },
+        "issues": []
+      },
+      "MCP": {
+        "reply": {
+          "id": "quantile-0x0.0000000000001p-1022",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "-38.475365730408214",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "result": -38.475365730408214
+            }
+          }
+        },
+        "issues": []
+      }
+    },
+    {
+      "id": "ztest-10.0-greater",
+      "request": {
+        "operation": "statistics",
+        "arguments": {
+          "op": "ztest",
+          "data": [
+            10.0
+          ],
+          "sigma": 1,
+          "null": 0,
+          "alternative": "greater"
+        }
+      },
+      "reference": {
+        "decimal": "0.00000000000000000000000761985302416052606597334325159930836350403327795696057803535546289661562205964817033415139",
+        "nearestBinary64": 7.619853024160525e-24,
+        "binary64Hex": "0x1.26c75e84fb10dp-77"
+      },
+      "CLI": {
+        "reply": {
+          "ok": true,
+          "result": {
+            "alternative": "greater",
+            "confidenceInterval": {
+              "confidence": 0.95,
+              "lower": 8.040036015459975,
+              "method": "Known-sigma normal interval; two-sided",
+              "upper": 11.959963984540025
+            },
+            "estimate": 10,
+            "method": "One-sample z test; known population standard deviation",
+            "nullValue": 0,
+            "pValue": 7.619853024160593e-24,
+            "standardError": 1,
+            "statistic": 10
+          }
+        },
+        "issues": []
+      },
+      "MCP": {
+        "reply": {
+          "id": "ztest-10.0-greater",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"alternative\":\"greater\",\"confidenceInterval\":{\"confidence\":0.95,\"lower\":8.040036015459975,\"method\":\"Known-sigma normal interval; two-sided\",\"upper\":11.959963984540025},\"estimate\":10,\"method\":\"One-sample z test; known population standard deviation\",\"nullValue\":0,\"pValue\":7.619853024160593e-24,\"standardError\":1,\"statistic\":10}",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "alternative": "greater",
+              "confidenceInterval": {
+                "confidence": 0.95,
+                "lower": 8.040036015459975,
+                "method": "Known-sigma normal interval; two-sided",
+                "upper": 11.959963984540025
+              },
+              "estimate": 10,
+              "method": "One-sample z test; known population standard deviation",
+              "nullValue": 0,
+              "pValue": 7.619853024160593e-24,
+              "standardError": 1,
+              "statistic": 10
+            }
+          }
+        },
+        "issues": []
+      }
+    },
+    {
+      "id": "ztest--10.0-less",
+      "request": {
+        "operation": "statistics",
+        "arguments": {
+          "op": "ztest",
+          "data": [
+            -10.0
+          ],
+          "sigma": 1,
+          "null": 0,
+          "alternative": "less"
+        }
+      },
+      "reference": {
+        "decimal": "0.00000000000000000000000761985302416052606597334325159930836350403327795696057803535546289661562205964817033415139",
+        "nearestBinary64": 7.619853024160525e-24,
+        "binary64Hex": "0x1.26c75e84fb10dp-77"
+      },
+      "CLI": {
+        "reply": {
+          "ok": true,
+          "result": {
+            "alternative": "less",
+            "confidenceInterval": {
+              "confidence": 0.95,
+              "lower": -11.959963984540025,
+              "method": "Known-sigma normal interval; two-sided",
+              "upper": -8.040036015459975
+            },
+            "estimate": -10,
+            "method": "One-sample z test; known population standard deviation",
+            "nullValue": 0,
+            "pValue": 7.619853024160593e-24,
+            "standardError": 1,
+            "statistic": -10
+          }
+        },
+        "issues": []
+      },
+      "MCP": {
+        "reply": {
+          "id": "ztest--10.0-less",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"alternative\":\"less\",\"confidenceInterval\":{\"confidence\":0.95,\"lower\":-11.959963984540025,\"method\":\"Known-sigma normal interval; two-sided\",\"upper\":-8.040036015459975},\"estimate\":-10,\"method\":\"One-sample z test; known population standard deviation\",\"nullValue\":0,\"pValue\":7.619853024160593e-24,\"standardError\":1,\"statistic\":-10}",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "alternative": "less",
+              "confidenceInterval": {
+                "confidence": 0.95,
+                "lower": -11.959963984540025,
+                "method": "Known-sigma normal interval; two-sided",
+                "upper": -8.040036015459975
+              },
+              "estimate": -10,
+              "method": "One-sample z test; known population standard deviation",
+              "nullValue": 0,
+              "pValue": 7.619853024160593e-24,
+              "standardError": 1,
+              "statistic": -10
+            }
+          }
+        },
+        "issues": []
+      }
+    },
+    {
+      "id": "ztest-10.0-twoSided",
+      "request": {
+        "operation": "statistics",
+        "arguments": {
+          "op": "ztest",
+          "data": [
+            10.0
+          ],
+          "sigma": 1,
+          "null": 0,
+          "alternative": "twoSided"
+        }
+      },
+      "reference": {
+        "decimal": "0.0000000000000000000000152397060483210521319466865031986167270080665559139211560707109257932312441192963406683028",
+        "nearestBinary64": 1.523970604832105e-23,
+        "binary64Hex": "0x1.26c75e84fb10dp-76"
+      },
+      "CLI": {
+        "reply": {
+          "ok": true,
+          "result": {
+            "alternative": "twoSided",
+            "confidenceInterval": {
+              "confidence": 0.95,
+              "lower": 8.040036015459975,
+              "method": "Known-sigma normal interval; two-sided",
+              "upper": 11.959963984540025
+            },
+            "estimate": 10,
+            "method": "One-sample z test; known population standard deviation",
+            "nullValue": 0,
+            "pValue": 1.5239706048321186e-23,
+            "standardError": 1,
+            "statistic": 10
+          }
+        },
+        "issues": []
+      },
+      "MCP": {
+        "reply": {
+          "id": "ztest-10.0-twoSided",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"alternative\":\"twoSided\",\"confidenceInterval\":{\"confidence\":0.95,\"lower\":8.040036015459975,\"method\":\"Known-sigma normal interval; two-sided\",\"upper\":11.959963984540025},\"estimate\":10,\"method\":\"One-sample z test; known population standard deviation\",\"nullValue\":0,\"pValue\":1.5239706048321186e-23,\"standardError\":1,\"statistic\":10}",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "alternative": "twoSided",
+              "confidenceInterval": {
+                "confidence": 0.95,
+                "lower": 8.040036015459975,
+                "method": "Known-sigma normal interval; two-sided",
+                "upper": 11.959963984540025
+              },
+              "estimate": 10,
+              "method": "One-sample z test; known population standard deviation",
+              "nullValue": 0,
+              "pValue": 1.5239706048321186e-23,
+              "standardError": 1,
+              "statistic": 10
+            }
+          }
+        },
+        "issues": []
+      }
+    },
+    {
+      "id": "ztest-38.48-greater",
+      "request": {
+        "operation": "statistics",
+        "arguments": {
+          "op": "ztest",
+          "data": [
+            38.48
+          ],
+          "sigma": 1,
+          "null": 0,
+          "alternative": "greater"
+        }
+      },
+      "reference": {
+        "decimal": "3.04231505250480925257480972073980476625758258821741266198288516599158126334320674377632491e-324",
+        "nearestBinary64": 5e-324,
+        "binary64Hex": "0x0.0000000000001p-1022"
+      },
+      "CLI": {
+        "reply": {
+          "ok": true,
+          "result": {
+            "alternative": "greater",
+            "confidenceInterval": {
+              "confidence": 0.95,
+              "lower": 36.52003601545997,
+              "method": "Known-sigma normal interval; two-sided",
+              "upper": 40.43996398454002
+            },
+            "estimate": 38.48,
+            "method": "One-sample z test; known population standard deviation",
+            "nullValue": 0,
+            "pValue": 0,
+            "standardError": 1,
+            "statistic": 38.48
+          }
+        },
+        "issues": []
+      },
+      "MCP": {
+        "reply": {
+          "id": "ztest-38.48-greater",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"alternative\":\"greater\",\"confidenceInterval\":{\"confidence\":0.95,\"lower\":36.52003601545997,\"method\":\"Known-sigma normal interval; two-sided\",\"upper\":40.43996398454002},\"estimate\":38.48,\"method\":\"One-sample z test; known population standard deviation\",\"nullValue\":0,\"pValue\":0,\"standardError\":1,\"statistic\":38.48}",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "alternative": "greater",
+              "confidenceInterval": {
+                "confidence": 0.95,
+                "lower": 36.52003601545997,
+                "method": "Known-sigma normal interval; two-sided",
+                "upper": 40.43996398454002
+              },
+              "estimate": 38.48,
+              "method": "One-sample z test; known population standard deviation",
+              "nullValue": 0,
+              "pValue": 0,
+              "standardError": 1,
+              "statistic": 38.48
+            }
+          }
+        },
+        "issues": []
+      }
+    },
+    {
+      "id": "ztest-38.48-twoSided",
+      "request": {
+        "operation": "statistics",
+        "arguments": {
+          "op": "ztest",
+          "data": [
+            38.48
+          ],
+          "sigma": 1,
+          "null": 0,
+          "alternative": "twoSided"
+        }
+      },
+      "reference": {
+        "decimal": "6.08463010500961850514961944147960953251516517643482532396577033198316252668641348755264982e-324",
+        "nearestBinary64": 5e-324,
+        "binary64Hex": "0x0.0000000000001p-1022"
+      },
+      "CLI": {
+        "reply": {
+          "ok": true,
+          "result": {
+            "alternative": "twoSided",
+            "confidenceInterval": {
+              "confidence": 0.95,
+              "lower": 36.52003601545997,
+              "method": "Known-sigma normal interval; two-sided",
+              "upper": 40.43996398454002
+            },
+            "estimate": 38.48,
+            "method": "One-sample z test; known population standard deviation",
+            "nullValue": 0,
+            "pValue": 0,
+            "standardError": 1,
+            "statistic": 38.48
+          }
+        },
+        "issues": []
+      },
+      "MCP": {
+        "reply": {
+          "id": "ztest-38.48-twoSided",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"alternative\":\"twoSided\",\"confidenceInterval\":{\"confidence\":0.95,\"lower\":36.52003601545997,\"method\":\"Known-sigma normal interval; two-sided\",\"upper\":40.43996398454002},\"estimate\":38.48,\"method\":\"One-sample z test; known population standard deviation\",\"nullValue\":0,\"pValue\":0,\"standardError\":1,\"statistic\":38.48}",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "alternative": "twoSided",
+              "confidenceInterval": {
+                "confidence": 0.95,
+                "lower": 36.52003601545997,
+                "method": "Known-sigma normal interval; two-sided",
+                "upper": 40.43996398454002
+              },
+              "estimate": 38.48,
+              "method": "One-sample z test; known population standard deviation",
+              "nullValue": 0,
+              "pValue": 0,
+              "standardError": 1,
+              "statistic": 38.48
+            }
+          }
+        },
+        "issues": []
+      }
+    },
+    {
+      "id": "ztest-38.49-twoSided",
+      "request": {
+        "operation": "statistics",
+        "arguments": {
+          "op": "ztest",
+          "data": [
+            38.49
+          ],
+          "sigma": 1,
+          "null": 0,
+          "alternative": "twoSided"
+        }
+      },
+      "reference": {
+        "decimal": "4.13983712299123552570862272679623234305443921504064688840433313236990310574863807203980152e-324",
+        "nearestBinary64": 5e-324,
+        "binary64Hex": "0x0.0000000000001p-1022"
+      },
+      "CLI": {
+        "reply": {
+          "ok": true,
+          "result": {
+            "alternative": "twoSided",
+            "confidenceInterval": {
+              "confidence": 0.95,
+              "lower": 36.53003601545998,
+              "method": "Known-sigma normal interval; two-sided",
+              "upper": 40.44996398454003
+            },
+            "estimate": 38.49,
+            "method": "One-sample z test; known population standard deviation",
+            "nullValue": 0,
+            "pValue": 0,
+            "standardError": 1,
+            "statistic": 38.49
+          }
+        },
+        "issues": []
+      },
+      "MCP": {
+        "reply": {
+          "id": "ztest-38.49-twoSided",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"alternative\":\"twoSided\",\"confidenceInterval\":{\"confidence\":0.95,\"lower\":36.53003601545998,\"method\":\"Known-sigma normal interval; two-sided\",\"upper\":40.44996398454003},\"estimate\":38.49,\"method\":\"One-sample z test; known population standard deviation\",\"nullValue\":0,\"pValue\":0,\"standardError\":1,\"statistic\":38.49}",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "alternative": "twoSided",
+              "confidenceInterval": {
+                "confidence": 0.95,
+                "lower": 36.53003601545998,
+                "method": "Known-sigma normal interval; two-sided",
+                "upper": 40.44996398454003
+              },
+              "estimate": 38.49,
+              "method": "One-sample z test; known population standard deviation",
+              "nullValue": 0,
+              "pValue": 0,
+              "standardError": 1,
+              "statistic": 38.49
+            }
+          }
+        },
+        "issues": []
+      }
+    },
+    {
+      "id": "ztest-38.5-twoSided",
+      "request": {
+        "operation": "statistics",
+        "arguments": {
+          "op": "ztest",
+          "data": [
+            38.5
+          ],
+          "sigma": 1,
+          "null": 0,
+          "alternative": "twoSided"
+        }
+      },
+      "reference": {
+        "decimal": "2.81636492634103492354019926049039677470796870782479902702607639331402265533991610301200022e-324",
+        "nearestBinary64": 5e-324,
+        "binary64Hex": "0x0.0000000000001p-1022"
+      },
+      "CLI": {
+        "reply": {
+          "ok": true,
+          "result": {
+            "alternative": "twoSided",
+            "confidenceInterval": {
+              "confidence": 0.95,
+              "lower": 36.540036015459975,
+              "method": "Known-sigma normal interval; two-sided",
+              "upper": 40.459963984540025
+            },
+            "estimate": 38.5,
+            "method": "One-sample z test; known population standard deviation",
+            "nullValue": 0,
+            "pValue": 0,
+            "standardError": 1,
+            "statistic": 38.5
+          }
+        },
+        "issues": []
+      },
+      "MCP": {
+        "reply": {
+          "id": "ztest-38.5-twoSided",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"alternative\":\"twoSided\",\"confidenceInterval\":{\"confidence\":0.95,\"lower\":36.540036015459975,\"method\":\"Known-sigma normal interval; two-sided\",\"upper\":40.459963984540025},\"estimate\":38.5,\"method\":\"One-sample z test; known population standard deviation\",\"nullValue\":0,\"pValue\":0,\"standardError\":1,\"statistic\":38.5}",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "alternative": "twoSided",
+              "confidenceInterval": {
+                "confidence": 0.95,
+                "lower": 36.540036015459975,
+                "method": "Known-sigma normal interval; two-sided",
+                "upper": 40.459963984540025
+              },
+              "estimate": 38.5,
+              "method": "One-sample z test; known population standard deviation",
+              "nullValue": 0,
+              "pValue": 0,
+              "standardError": 1,
+              "statistic": 38.5
+            }
+          }
+        },
+        "issues": []
+      }
+    },
+    {
+      "id": "ztest-39.0-twoSided",
+      "request": {
+        "operation": "statistics",
+        "arguments": {
+          "op": "ztest",
+          "data": [
+            39.0
+          ],
+          "sigma": 1,
+          "null": 0,
+          "alternative": "twoSided"
+        }
+      },
+      "reference": {
+        "decimal": "1.07062382243018907036309793397957071952244528049936746437006179307562591772969081111190061e-332",
+        "nearestBinary64": 0.0,
+        "binary64Hex": "0x0.0p+0"
+      },
+      "CLI": {
+        "reply": {
+          "ok": true,
+          "result": {
+            "alternative": "twoSided",
+            "confidenceInterval": {
+              "confidence": 0.95,
+              "lower": 37.040036015459975,
+              "method": "Known-sigma normal interval; two-sided",
+              "upper": 40.959963984540025
+            },
+            "estimate": 39,
+            "method": "One-sample z test; known population standard deviation",
+            "nullValue": 0,
+            "pValue": 0,
+            "standardError": 1,
+            "statistic": 39
+          }
+        },
+        "issues": []
+      },
+      "MCP": {
+        "reply": {
+          "id": "ztest-39.0-twoSided",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"alternative\":\"twoSided\",\"confidenceInterval\":{\"confidence\":0.95,\"lower\":37.040036015459975,\"method\":\"Known-sigma normal interval; two-sided\",\"upper\":40.959963984540025},\"estimate\":39,\"method\":\"One-sample z test; known population standard deviation\",\"nullValue\":0,\"pValue\":0,\"standardError\":1,\"statistic\":39}",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "alternative": "twoSided",
+              "confidenceInterval": {
+                "confidence": 0.95,
+                "lower": 37.040036015459975,
+                "method": "Known-sigma normal interval; two-sided",
+                "upper": 40.959963984540025
+              },
+              "estimate": 39,
+              "method": "One-sample z test; known population standard deviation",
+              "nullValue": 0,
+              "pValue": 0,
+              "standardError": 1,
+              "statistic": 39
+            }
+          }
+        },
+        "issues": []
+      }
+    }
+  ],
+  "verificationIssues": [],
+  "version": [
+    {
+      "build": "59",
+      "displayName": "Axiom 0.1.0 Beta 1",
+      "version": "0.1.0-beta.1"
+    }
+  ],
+  "sourceFingerprintAfter": "0d602130d2553051e9965bd1de61a62c7683efa836a9271d7ed5c47a183c7d96",
+  "binarySHA256After": {
+    "axiom": "47e495459fb92d27ad40fe67b23f42aae2025be43b73dc8dfe435a8bb87906a6",
+    "axiom-mcp": "7d06df80f47ed9974f07101db2ad6419d0d29cefee4b4ec86b58503315067adf"
+  },
+  "adjacentResourceSHA256After": {
+    "Axiom_AxiomDocument.resources/function-plugin.schema.json": "a72a2b298e8de0329c8be5a479232ad7c3ddf2e5e159c4a00813c6562c0d9b32",
+    "Axiom_AxiomDocument.resources/geometry.schema.json": "c2cf45e02d93dfedb2e75f195f3920d266a1c790f08ca8fc411d00fa0d5f6637",
+    "Axiom_AxiomDocument.resources/plot-series.schema.json": "5040c8f84a85dd6364a9231196b16bd4b7f4ae5d0926d39718cf5d80e0d3da0e",
+    "Axiom_AxiomDocument.resources/strokes.schema.json": "cea241c32454bcd975734b93ce1d9ecf42466382c6016609e05a3e881e21183f",
+    "Axiom_AxiomDocument.resources/workspace.schema.json": "0d081bb1ff3485c8fb3bf0e1c4a66ea18067a9e0a24504a2c6e85f8112d7f73d",
+    "Axiom_AxiomVersion.resources/Version.json": "14d58c1c9a8357854c4b25c4fa0d02ea9fe0c0e03932b955a9ddbb3957ee96a8"
+  },
+  "inputsStable": true,
+  "decoderCorrection": {
+    "previousReceipt": "NormalTail-Build59-BaselineDecoderFirstAttempt.json.gz",
+    "previousTopLevelIssues": [
+      "cdf-negative-10.0: CLI/MCP mismatch",
+      "cdf-negative-38.4: CLI/MCP mismatch",
+      "cdf-negative-38.46: CLI/MCP mismatch",
+      "cdf-negative-38.48: CLI/MCP mismatch",
+      "cdf-negative-38.49: CLI/MCP mismatch",
+      "cdf-negative-38.5: CLI/MCP mismatch",
+      "cdf-negative-39.0: CLI/MCP mismatch",
+      "quantile-0x1.fffffffffffffp-2: CLI/MCP mismatch",
+      "quantile-0x1.0000000000001p-1: CLI/MCP mismatch",
+      "quantile-0x1.fffffffffffffp-1: CLI/MCP mismatch",
+      "quantile-0x1.56e1fc2f8f359p-997: CLI/MCP mismatch",
+      "quantile-0x0.00000000007e8p-1022: CLI/MCP mismatch",
+      "quantile-0x0.0000000000001p-1022: CLI/MCP mismatch"
+    ],
+    "reason": "The first collector reused an object-only MCP decoder for scalar distribution replies. The documented structuredContent.result scalar wrapper must be unwrapped for those requests. Raw CLI/MCP replies and process transcripts are unchanged; this receipt rechecks those same recorded replies."
+  }
+}

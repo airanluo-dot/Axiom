@@ -3,12 +3,13 @@ import SwiftUI
 import AppKit
 import AxiomDocument
 import AxiomAutomation
+import AxiomPlot
 
 struct WorkspaceInspector: View {
     @Binding var workspace: WorkspaceDocument
     var selectedID: UUID?
     var evaluation: WorkspaceEvaluation?
-    @State private var analysis: FunctionFeatureAnalysis?
+    @State private var analysis: NativePlotWorkflow.Inspection?
     @State private var analyzing = false
     @State private var analysisError: String?
     @State private var seedDraft = "0"
@@ -21,13 +22,24 @@ struct WorkspaceInspector: View {
         guard let index = selectedIndex else { return nil }
         return NativeExpressionRole.coordinateAssignmentName(in: workspace.blocks[index])
     }
-    private var analysisSource: String { selectedIndex.map { workspace.blocks[$0].source } ?? "" }
-    private var comparisonSources: [String] {
-        workspace.blocks.filter { $0.id != selectedID && $0.enabled && $0.kind == .plot2D && !$0.source.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }.map(\.source)
+    private var analysisBlock: MathBlock? {
+        guard let index = selectedIndex else { return nil }
+        let block = workspace.blocks[index]
+        guard [.expression, .plot2D].contains(block.kind), block.enabled,
+              block.isValueDefinition != true, !block.source.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else { return nil }
+        return block
     }
 
     var body: some View {
         Form {
+            if analysisBlock?.kind == .plot2D { featureSection }
+            if let index = selectedIndex, workspace.blocks[index].kind == .plot2D,
+               case .statistics(let series) = analysis {
+                StatisticalPlotSettingsView(kinds: series.members.compactMap { $0.geometry?.source.kind },
+                    configuration: $workspace.blocks[index].statisticalPlot)
+                    .id(workspace.blocks[index].id)
+            }
+
             Section("文档") {
                 TextField("标题", text: $workspace.title)
                 Picker("模式", selection: Binding(get: { workspace.mode }, set: { mode in
@@ -159,19 +171,7 @@ struct WorkspaceInspector: View {
                             .font(.caption).foregroundStyle(.secondary)
                     }
                 }
-                if [.expression, .plot2D].contains(workspace.blocks[index].kind), !analysisSource.isEmpty {
-                    Section("数学信息") {
-                        if analyzing { ProgressView("分析定义域与关键点…").controlSize(.small) }
-                        if let analysisError { Text(analysisError).font(.caption).foregroundStyle(.secondary).textSelection(.enabled) }
-                        if let analysis {
-                            NativeFunctionFeatureView(report: analysis, bilingual: bilingual)
-                            if comparisonSources.count > 32 {
-                                Text("已分析文档顺序中的前 32 个其他二维图形。其余 \(comparisonSources.count - 32) 个未参与本次交点分析。")
-                                    .font(.caption).foregroundStyle(.secondary)
-                            }
-                        }
-                    }
-                }
+                if analysisBlock?.kind == .expression { featureSection }
             }
             if let evaluation, !evaluation.variables.isEmpty {
                 Section("当前变量") {
@@ -181,13 +181,7 @@ struct WorkspaceInspector: View {
                 }
             }
             if workspace.mode == .learning {
-                Section(bilingual ? "术语 / Concepts" : "术语") {
-                    Text("定义域：表达式有意义的输入集合。")
-                    Text("零点：函数值为 0 的位置。")
-                    Text("驻点：可导函数的导数为 0 的候选点；不一定是极值。")
-                    Text("交点：两条关系同时成立的坐标。")
-                }
-                .font(.caption).foregroundStyle(.secondary)
+                LearningConceptSection(bilingual: bilingual)
             }
         }
         .formStyle(.grouped)
@@ -195,6 +189,108 @@ struct WorkspaceInspector: View {
         .onChange(of: workspace.settings.randomSeed) { _, seed in seedDraft = seed ?? "0"; seedError = nil }
         .onChange(of: seedFocused) { _, focused in if !focused { applySeed() } }
         .task(id: "\(workspace.revision)-\(selectedID?.uuidString ?? "")") { await analyze() }
+    }
+
+    private var featureSection: some View {
+        Section("数学信息") {
+            if analyzing { ProgressView("分析数学信息…").controlSize(.small) }
+            if let analysisError { Text(analysisError).font(.caption).foregroundStyle(.secondary).textSelection(.enabled) }
+            if case .points(let points) = analysis {
+                pointDetails(points)
+            }
+            if case .statistics(let series) = analysis {
+                statisticalDetails(series)
+            }
+            if case .function(let analysis) = analysis {
+                NativeFunctionFeatureView(report: analysis, bilingual: bilingual)
+                if let omitted = analysis.selection?.omittedComparisonCount, omitted > 0 {
+                    Text("已分析文档顺序中的前 \(WorkspaceFeatureSelection.comparisonLimit) 个其他二维图形。其余 \(omitted) 个未参与本次交点分析。")
+                        .font(.caption).foregroundStyle(.secondary)
+                }
+            }
+        }
+    }
+
+    private func pointDetails(_ points: PlotInteractionDescription) -> some View {
+        VStack(alignment: .leading, spacing: 8) {
+            LabeledContent("类型", value: bilingual ? "平面点 / Point" : "平面点")
+            ForEach(points.members.prefix(32), id: \.path) { member in
+                if let point = member.point {
+                    let name = member.path.map { "[\($0)]" }.joined()
+                    let x = AxiomFormatting.number(point.x, digits: workspace.settings.precision)
+                    let y = AxiomFormatting.number(point.y, digits: workspace.settings.precision)
+                    NativePointCoordinateReadout(name: name, x: x, y: y)
+                    let horizontal = member.dragAxes.contains("x")
+                    let vertical = member.dragAxes.contains("y")
+                    Text(horizontal && vertical ? "可沿两个坐标轴移动" :
+                         horizontal ? "可水平移动" : vertical ? "可竖直移动" : "坐标由表达式确定")
+                        .font(.caption).foregroundStyle(.secondary)
+                }
+            }
+            if points.members.count > 32 {
+                Text("已显示前 32 个点，共 \(points.members.count) 个。")
+                    .font(.caption).foregroundStyle(.secondary)
+            }
+        }
+    }
+
+    private func statisticalDetails(_ series: PlotSeries<StatisticalPlotGeometry>) -> some View {
+        VStack(alignment: .leading, spacing: 10) {
+            ForEach(series.members.prefix(32), id: \.path) { member in
+                VStack(alignment: .leading, spacing: 4) {
+                    if !member.path.isEmpty {
+                        Text(NativePlotMemberID.componentLabel(member.path)).font(.caption).foregroundStyle(.secondary)
+                    }
+                    if let geometry = member.geometry {
+                        statisticRow("类型", value: NativePlotWorkflow.statisticalTitle(geometry.source.kind, bilingual: bilingual), id: "kind")
+                        statisticRow("观测值", value: String(geometry.source.data.count), id: "count")
+                        if let histogram = geometry.chart.histogram {
+                            statisticRow("分组数", value: String(histogram.bins.count), id: "binCount")
+                            statisticRow("组距", value: statisticNumber(histogram.binWidth), id: "binWidth")
+                            statisticRow("纵轴", value: histogram.scale == .count ? "频数" :
+                                histogram.scale == .relative ? "相对频率" : "概率密度", id: "scale")
+                        }
+                        if let dots = geometry.chart.dotplot {
+                            statisticRow("组距", value: statisticNumber(dots.binWidth), id: "binWidth")
+                            statisticRow("横坐标", value: dots.position == .exact ? "原始观测值" : "分组中心", id: "position")
+                        }
+                        if let box = geometry.chart.boxplot {
+                            statisticRow("第一四分位数", value: statisticNumber(box.firstQuartile), id: "q1")
+                            statisticRow("中位数", value: statisticNumber(box.median), id: "median")
+                            statisticRow("第三四分位数", value: statisticNumber(box.thirdQuartile), id: "q3")
+                            statisticRow("下须", value: statisticNumber(box.lowerWhisker), id: "lowerWhisker")
+                            statisticRow("上须", value: statisticNumber(box.upperWhisker), id: "upperWhisker")
+                            statisticRow("离群值", value: String(box.identifiedOutlierCount), id: "outlierCount")
+                        }
+                    } else if let error = member.componentError {
+                        Text(error.message).font(.caption).foregroundStyle(.secondary).textSelection(.enabled)
+                    }
+                    ForEach(Array(member.diagnostics.enumerated()), id: \.offset) { _, message in
+                        Text(message).font(.caption).foregroundStyle(.secondary).textSelection(.enabled)
+                    }
+                }
+                .accessibilityElement(children: .contain)
+                .accessibilityIdentifier("workspace.analysis.statistical")
+            }
+            if series.members.count > 32 {
+                Text("已显示前 32 个统计图，共 \(series.members.count) 个。").font(.caption).foregroundStyle(.secondary)
+            }
+            ForEach(Array(series.diagnostics.enumerated()), id: \.offset) { _, message in
+                Text(message).font(.caption).foregroundStyle(.secondary).textSelection(.enabled)
+            }
+        }
+    }
+
+    private func statisticRow(_ title: String, value: String, id: String) -> some View {
+        HStack(alignment: .firstTextBaseline, spacing: 8) {
+            Text(title).fixedSize().accessibilityHidden(true)
+            NativeStatisticReadout(title: title, value: value, key: id)
+                .frame(maxWidth: .infinity, alignment: .trailing)
+        }
+    }
+
+    private func statisticNumber(_ value: Double) -> String {
+        AxiomFormatting.number(value, digits: workspace.settings.precision)
     }
 
     private func applySeed() {
@@ -258,31 +354,59 @@ struct WorkspaceInspector: View {
     }
 
     private func analyze() async {
-        guard let index = selectedIndex, [.expression, .plot2D].contains(workspace.blocks[index].kind), !analysisSource.isEmpty else {
-            analysis = nil; analysisError = nil; analyzing = false; return
-        }
-        analysis = nil; analysisError = nil
+        analysis = nil; analysisError = nil; analyzing = false
+        guard let block = analysisBlock else { return }
         do { try await Task.sleep(for: .milliseconds(250)) } catch { return }
         analyzing = true
-        let document = workspace, expression = analysisSource, blockID = selectedID
-        let comparisons = Array(comparisonSources.prefix(32))
+        let document = workspace
         let worker = Task.detached(priority: .utility) {
-            Result {
-                let value = try AutomationService().execute(AutomationRequest(operation: "analyze", arguments: [
-                    "document": try .from(document), "expression": .string(expression),
-                    "lower": .number(document.settings.xMin), "upper": .number(document.settings.xMax),
-                    "compareExpressions": .array(comparisons.map(JSONValue.string))
-                ]))
-                return try value.decode(FunctionFeatureAnalysis.self)
-            }
+            Result { try NativePlotWorkflow.inspect(block, in: document) }
         }
         let result = await withTaskCancellationHandler { await worker.value } onCancel: { worker.cancel() }
-        guard !Task.isCancelled, workspace.revision == document.revision, selectedID == blockID, analysisSource == expression else { return }
+        guard !Task.isCancelled, workspace.revision == document.revision, analysisBlock == block else { return }
         switch result {
         case .success(let value): analysis = value; analysisError = nil
         case .failure(let error): analysis = nil; analysisError = error.localizedDescription
         }
         analyzing = false
+    }
+}
+private struct LearningConceptSection: View {
+    let bilingual: Bool
+    @State private var query = ""
+    @State private var showAll = false
+
+    var body: some View {
+        Section(bilingual ? "术语 / Concepts" : "术语") {
+            TextField("搜索中文或英文术语", text: $query)
+                .textFieldStyle(.roundedBorder)
+                .accessibilityIdentifier("workspace.concepts.search")
+            let matches = LearningReference.search(query)
+            let limited = query.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+            if matches.isEmpty {
+                Text("未找到匹配的术语").foregroundStyle(.secondary)
+            }
+            ForEach(limited && !showAll ? Array(matches.prefix(4)) : matches) { item in
+                DisclosureGroup {
+                    VStack(alignment: .leading, spacing: 5) {
+                        Text(item.explanationChinese)
+                        if bilingual { Text(item.explanationEnglish).foregroundStyle(.secondary) }
+                        Text(item.example).font(.system(.body, design: .serif))
+                    }
+                    .textSelection(.enabled)
+                    .padding(.vertical, 4)
+                } label: {
+                    Text(item.title(bilingual: bilingual))
+                }
+                .accessibilityIdentifier("workspace.concepts." + item.id)
+            }
+            if limited {
+                Button(showAll ? "只显示常用术语" : "查看全部 \(matches.count) 个术语") { showAll.toggle() }
+                    .buttonStyle(.link)
+                    .accessibilityIdentifier("workspace.concepts.all")
+            }
+        }
+        .font(.callout)
     }
 }
 #endif

@@ -133,9 +133,11 @@ enum GeometryFunctions {
                 guard a.count == 2 else { throw MathError.functionArity(name, expected: "two arguments for a segment", actual: a.count) }
                 let t = try SpatialMath.rational(a[1])
                 guard t >= 0, t <= 1 else { throw MathError.domain("A segment glider parameter must be in [0,1]") }
-                let delta = try SpatialMath.differences(segment.end, segment.start)
-                let start = try segment.start.coordinates.map(SpatialMath.rational)
-                return .point(try SpatialMath.point(zip(start, delta).map { $0 + $1 * t }, exact: segment.isExact && a[1].isExact))
+                return .point(try segment.interpolated(at: a[1]))
+            }
+            if let ray = a[0].geometryValue, ray.kind == .ray {
+                guard a.count == 2 else { throw MathError.functionArity(name, expected: "two arguments for a ray", actual: a.count) }
+                return .point(try GeometryMath.rayGlider(ray, parameter: a[1]))
             }
             var arguments = a
             if let geometry = a[0].geometryValue, geometry.kind == .circle || geometry.kind == .ellipse, name == "glider" {
@@ -144,16 +146,20 @@ enum GeometryFunctions {
             return try run(.glider, arguments)
         case "coterminal":
             guard let angle = a[0].geometryValue, angle.isAngle else { throw MathError.domain("coterminal requires an angle object") }
-            let turns = angle.turns + ((try angle.radians) >= 0 ? -1 : 1)
+            let orientation = try GeometryMath.angleProducts(angle)
+            let negative = angle.turns < 0 || (angle.turns == 0 && angle.kind == .directedAngle && orientation.cross < 0)
+            let turns = angle.turns + (negative ? 1 : -1)
             return .geometry(try MathGeometryObject(kind: angle.kind, points: angle.points, angleUnit: angle.angleUnit, turns: turns))
         case "supplement":
             guard let angle = a[0].geometryValue, angle.isAngle else { throw MathError.domain("supplement requires an angle object") }
             let vertex = angle.points[1]
             let opposite = try SpatialMath.add(vertex, SpatialMath.difference(vertex, angle.points[0]))
-            let next = try MathGeometryObject(kind: .directedAngle, points: [angle.points[2], vertex, opposite], angleUnit: angle.angleUnit)
-            let target = Double.pi - (try angle.radians)
-            let turns = Int(((target - (try next.radians)) / (2 * Double.pi)).rounded())
-            return .geometry(try MathGeometryObject(kind: .directedAngle, points: next.points, angleUnit: next.angleUnit, turns: turns))
+            // Keep an ordinary supplement unsigned. For a clockwise directed
+            // input, π−α crosses the principal cut and needs one extra turn.
+            let orientation = try GeometryMath.angleProducts(angle)
+            let turns = (angle.kind == .directedAngle && orientation.cross < 0 ? 1 : 0) - angle.turns
+            return .geometry(try MathGeometryObject(kind: angle.kind, points: [angle.points[2], vertex, opposite],
+                                                    angleUnit: angle.angleUnit, turns: turns))
         case "translate", "rotate", "dilate", "reflect":
             return try GeometryTransforms.apply(name, a, options: options, backend: backend)
         default: return try property(name, a[0], options: options)
@@ -181,26 +187,26 @@ enum GeometryFunctions {
             let points = try GeometryMath.polygon(value)
             guard points.count >= 3 else { throw MathError.domain("At least three vertices are required to measure polygon angles") }
             try GeometryMath.validateSimplePolygon(points)
-            let signed = try SpatialMath.rational(GeometryMath.signedArea(points))
+            let signed = try GeometryMath.twiceSignedArea(points)
             guard !signed.isZero else { throw MathError.domain("A zero-area polygon has no oriented interior-angle list") }
             return .list(try points.indices.map { index in
                 try Task.checkCancellation()
                 let previous = points[(index + points.count - 1) % points.count], next = points[(index + 1) % points.count]
                 let angle = try MathGeometryObject(kind: .directedAngle, points: [previous, points[index], next], angleUnit: options.angleUnit)
-                var radians = try angle.radians
+                var measure = try GeometryMath.angleMeasure(angle)
                 if name == "angles" {
-                    if !signed.numerator.isNegative { radians = -radians }
-                    if radians < 0 { radians += 2 * Double.pi }
+                    if !signed.numerator.isNegative { measure = -measure }
+                    if measure < 0 { measure += options.angleUnit == .degrees ? 360 : 2 * Double.pi }
                 }
-                return .real(options.angleUnit == .degrees ? radians * (180 / Double.pi) : radians)
+                return .real(measure)
             })
         case "area", "signedarea":
-            if object?.kind == .circle {
-                return try arithmetic("*", .real(Double.pi), arithmetic("*", object!.parameters[0], object!.parameters[0]))
+            if let object, object.kind == .circle || object.kind == .ellipse {
+                let a = try SpatialMath.rational(object.parameters[0])
+                let b = try object.kind == .circle ? a : SpatialMath.rational(object.parameters[1])
+                return try GeometryMath.piMultiple(a * b)
             }
-            if object?.kind == .ellipse {
-                return try arithmetic("*", .real(Double.pi), arithmetic("*", object!.parameters[0], object!.parameters[1]))
-            }
+            if let object, object.kind == .conic { return try GeometryMath.conicArea(object) }
             let polygon = try GeometryMath.polygon(value)
             if name == "area" { try GeometryMath.validateSimplePolygon(polygon) }
             let area = try GeometryMath.signedArea(polygon)
@@ -208,7 +214,9 @@ enum GeometryFunctions {
             let rational = try SpatialMath.rational(area)
             return try SpatialMath.value(rational.numerator.isNegative ? -rational : rational, exact: area.isExact)
         case "perimeter", "length":
-            if object?.kind == .circle { return try arithmetic("*", .real(2 * Double.pi), object!.parameters[0]) }
+            if let object, object.kind == .circle {
+                return try GeometryMath.piMultiple(2 * SpatialMath.rational(object.parameters[0]))
+            }
             if object?.kind == .arc {
                 if object!.arcSource != nil { return try MathArcDescriptor(arc: object!).length() }
                 return try arithmetic("*", object!.parameters[0], .real(abs(try object!.parameters[2].requireReal())))
@@ -223,5 +231,28 @@ enum GeometryFunctions {
         guard properties.contains(name), containsGeometry(receiver) || receiver.triangleValue?.dimension == 2 else { return nil }
         try BuiltinFunctions.arity(".\(rawName)", arguments, 0...0)
         return try broadcastArguments([receiver]) { try property(name, $0[0], options: options) }
+    }
+}
+
+extension MathGeometryObject {
+    /// Native geometry measurements share the typed evaluator's domains,
+    /// orientation and final rounding without reparsing a display string.
+    package func planarMeasurement(_ name: String) throws -> Double {
+        try GeometryFunctions.property(name, .geometry(self), options: .init()).requireReal()
+    }
+}
+
+extension MathGeometryObject {
+    package static func circumcircle(_ a: MathPoint, _ b: MathPoint, _ c: MathPoint) throws -> Self {
+        try GeometryMath.circumcircle(a, b, c)
+    }
+
+    package func bisectingLineDirection(external: Bool) throws -> MathPoint {
+        guard isAngle else { throw MathError.domain("An angle is required") }
+        let products = try GeometryMath.angleProducts(self)
+        if products.cross.isZero && (external ? products.dot > 0 : products.dot < 0) {
+            throw MathError.domain("The requested angle bisector has no unique direction")
+        }
+        return try GeometryMath.angleBisector(self, external: external).points[1]
     }
 }

@@ -51,6 +51,13 @@ solution plus nullspace basis when consistent. Matrix expression indices are
 one-based; JSON array positions and returned pivot/free column offsets are
 zero-based.
 
+For a complex inverse, determinant or reduced row echelon form, use a typed matrix expression.
+For example, `{"operation":"matrix","arguments":{"op":"inverse","expression":"matrix([[1,i],[i,1]])"}}`
+retains both components. The engine verifies its integer inverse products
+before projecting the answer. For a rectangular matrix, try
+`{"operation":"matrix","arguments":{"op":"rref","expression":"matrix([[1,i,2],[0,0,0]])"}}`.
+The result retains the imaginary entry. Read the [work and range limits](MatrixOperations.md).
+
 `matrix` with `op: "leastSquares"` accepts overdetermined or square real
 full-column-rank systems. Matrix and response scaling avoid intermediate
 overflow; the supplied `tolerance` still determines numerical rank relative to
@@ -239,12 +246,46 @@ a formula. Handwriting uses `Schema/strokes.schema.json`, retains the original
 samples and does not invent per-character confidence. See the accuracy and
 two-dimensional layout acceptance requirements before treating OCR as complete.
 
+### Original strokes and supplementary formula candidates
+
+Default stroke recognition first preserves the actual PencilKit result. If
+neither its text nor an existing layout candidate parses as mathematics, the
+same validated drawing can be rasterized and passed to the installed local
+formula model. The original `source`, `text`, `lines`, `sourceDrawing`,
+`strokeLayout`, nil recognition groups and native failures remain unchanged.
+
+An optional `handwritingFormula` records the supplementary `source`,
+`engineVersion`, trigger, status (`candidate`, `review-required`, or `failed`),
+actual `formula` output, `rasterization`, candidate IDs, failure, parsing error
+and notes. A complete, single-region, parseable result can add a
+`layoutCandidates` entry with `source:"coreml-formula-drawing"` and its actual
+`engineVersion`. Its `expression` and `latex` preserve the model's raw LaTeX;
+parsing only validates syntax and suggests the candidate kind. It does not
+rewrite the expression using a default function context or evaluate it.
+
+The candidate identifies the original stroke IDs and entire drawing bounds;
+empty token/observation arrays do not invent per-character PencilKit positions.
+Incomplete, multi-region, mismatched-provenance or unparseable results retain
+their evidence without adding a mathematical candidate. Missing model
+resources retain the actual failure and still permit manual correction.
+Cancellation propagates. The user or agent must explicitly select and correct
+the candidate before inserting it into a workspace. See
+`Docs/HandwritingFormulaSupplement.md` for the evidence and remaining native
+verification. Images in default text mode still use Vision only.
+
 ### Explicit formula image and drawing recognition
 
 `recognize` accepts exactly one of `path`, `imageBase64`, or `drawing`.
 `imageMode` is `text` by default: images continue to use Vision, and open stroke
 drawings continue to use PencilKit. `languages` retains its existing array of
 language identifiers; an empty array selects automatic text/stroke recognition.
+
+Each whole-drawing model candidate also carries self-contained
+`formulaEvidence.formula` and `formulaEvidence.raster` from that same invocation.
+Candidate IDs link back to `handwritingFormula`. A partial or unsuitable
+observation with matching drawing and PNG metadata remains available in
+`unadoptedStrokeFormula`. A failed request is recorded in
+`handwritingFormula.failure`. No model result overwrites the primary text.
 
 For a formula image or formula drawing, explicitly set `imageMode:"formula"`.
 The existing parameter name also applies to the `drawing` source. Images call
@@ -302,8 +343,8 @@ native preprocessing, timings and any recorded native failure. Incomplete
 decoding retains its actual partial text and tokens. Ordinary text/stroke
 responses retain their existing fields and omit `formula`.
 
-Neither the shared recognition operation nor CLI/MCP parses or executes this
-LaTeX. A completed token stream is not a correctness guarantee. Explicit
+Explicit formula mode returns this LaTeX without parsing or executing it.
+A completed token stream is not a correctness guarantee. Explicit
 separators such as top-level `\\quad` or a multi-line formula environment require
 selecting or correcting a single region; separate formulas are never joined
 into a product or silently evaluated together. Retain the raw result, review
@@ -390,6 +431,16 @@ over lists. Discrete `.pdf(x)` uses nearest-integer input, with ties away from
 zero; `.pmf(x)` evaluates actual support points without rounding. Interval CDF
 includes both endpoints for discrete distributions. Undefined moments and
 unbounded quantiles return errors rather than NaN or made-up finite values.
+
+For `discretedist([1,1+1e-30],[1,3])`, `.pmf(1)` returns exactly 1/4.
+Formula values carry typed `discreteSource.values` and `discreteSource.weights`
+with the original exact rational or real inputs. The legacy `values` and
+`weights` arrays remain a binary64 view. Both are empty when a projection
+would merge distinct support points, overflow, or turn a nonzero into zero.
+Read the typed source in that case. A decoder checks the input arrays
+against the source, including zero signs. Legacy numerical distributions
+without a source remain readable. See [weighted data](DiscreteDistributionValidation.md).
+
 
 `ztest`, `ttest`, `pairedttest`, `zproptest`, `chisqtest` and `chisqgof` return
 serializable inference objects. `T.null(value)` recomputes the test from its
@@ -803,3 +854,214 @@ and interval completeness remain separate. In particular, an exact root near a
 pole must not be discarded solely because its binary64 projection evaluates
 poorly. See [GraphAnalysis.md](GraphAnalysis.md) for the report fields, branch
 semantics, budgets, and current single-function scope.
+
+### Automatic document graph analysis
+
+Supply a stable `blockID` and exactly one of `document` or `path` to `analyze`
+to use the same graph selection as the native inspector. The block must be an
+enabled nonempty 2D plot or expression. An explicit variable definition is
+ineligible. The default search interval is the document's horizontal viewport.
+Optional `lower` and `upper` override that interval. The file stays unchanged.
+
+```bash
+axiom request '{"operation":"analyze","arguments":{"path":"Examples/ParabolaAndLine.axiom","blockID":"E0010000-0000-4000-8000-000000000001"}}'
+```
+
+The report includes `selection.revision`, `selection.blockID`, the ordered
+`comparisonIDs` and `omittedComparisonCount`. At most 32 other enabled nonempty
+2D plots are compared in document order. Equal formulas in different blocks
+retain separate IDs. Individual unsupported comparisons retain diagnostics.
+For an explicit expression, use `expression` with optional `compareExpressions`
+instead. This form has no selection metadata and defaults to [−10, 10].
+
+The App Intent **分析 Axiom 文档中的函数图形** takes a workspace JSON file and
+the one-based index of an active 2D graph, then returns the same report. The
+[editable example](../Examples/ParabolaAndLine.axiom) and
+[student workflow](StudentPlotWorkflow.md) cover the typed inputs. Shortcuts
+discovery and physical interaction require separate Mac checks.
+
+### Exclusions in equation reports
+
+`solve` and `explain.solve` now include `exactExcludedPoints` when exact
+rational or quadratic excluded inputs can be listed. `excludedPoints` holds
+their display coordinates and any bracketed numerical estimates. Distinct
+inputs can project to the same coordinate. `exclusionsAreComplete` describes
+the original domain enumeration separately from `isComplete` for the solution
+set. Older reports may omit both fields. See
+[PolynomialExclusions.md](PolynomialExclusions.md).
+
+### Matrix bases
+
+The `matrix` operation and formula names `rowspace`, `columnspace`,
+`nullspace` and `leftnullspace` share the basis calculations. Columns come
+from the original matrix and rows from its reduced form. Read
+[MatrixOperations.md](MatrixOperations.md) for exact inputs, result shapes,
+tolerance semantics and worked requests.
+
+### Enter a matrix
+
+`#24` creates a two-row, four-column zero matrix. Use `matrix(12,4)` for
+larger dimensions. A semicolon between two comprehension binders constructs
+a matrix in row-major order. A comma retains Cartesian-list semantics.
+`(r+c for r=[1...3];c=[1...4])[2;3]` evaluates to 5. For machine-readable
+requests and source-preserving editing see [MatrixInput.md](MatrixInput.md).
+
+### Spatial coordinates and vectors
+
+`plot3d` uses the same spherical and cylindrical coordinates for implicit
+surfaces, regions and sections. Strict inequalities exclude centers on the
+boundary. Azimuth is undefined on the axis and inclination is undefined at the
+origin. Lazy guards can select a different branch at those positions. An
+anchored vector's `v.dot(w)` uses the two displacement vectors. See
+[spatial cases and conventions](SpatialEntities.md).
+
+### Inference
+
+[Inference checks](Inference.md) describe each mean, proportion and Pearson
+test, independent left and right probabilities, confidence intervals, and
+diagnostics. For a two-sample mean test each sample accepts either observations
+or a summary containing count, mean and sd. Supply a separate population
+deviation only with the corresponding raw z-test group. Only the independent
+two-sample t test takes the Boolean `equalVariances`. Pearson tests are
+right-tailed and do not take a scalar null value or confidence interval.
+
+### Natural instructions and professional precision
+
+Use `natural.interpret` to preview the selected operation, the parsed operands
+and the original workspace. Use `natural` with the same input to execute it.
+A `digits` value must be an integer from 1 through 256. It controls decimal
+places for scalar evaluation. Other operations keep their declared numerical
+methods, error estimates, intervals and completeness fields.
+
+For a document with `a=2`, the command `integrate a*x from 0 to 1` gives 1,
+and `解方程 x=a 关于 x` gives the exact root 2. A precision preference of 50
+remains in the preview and leaves both definitions accessible to the operation.
+`计算 a/3` with that setting requests 50 decimal places. Explicit variable
+overrides also apply to integral endpoints. See [regression inputs and commands](NaturalPrecisionContext.md).
+
+### Bilingual explanations without evaluation
+
+`learning.terms` is a read-only local tool. Omit `query` to enumerate the
+32 concepts. Provide a Chinese name, English name, identifier or fragment
+of a definition to filter them. Each result has a stable `id`, `chinese`,
+`english`, `explanationChinese`, `explanationEnglish` and `example`.
+Examples illustrate the definition. They are independent of the current
+document. Search strings are never executed.
+
+Pass a `rule` from a derivation step to get a Chinese heading and a bilingual
+heading. The rule ID, original mathematical expressions and proof explanations
+are retained. Unknown identifiers are returned unchanged with `known=false`.
+
+```json
+{"operation":"learning.terms","arguments":{"query":"驻点","rule":"product"}}
+```
+
+For this request the concept explains that a zero derivative need not give
+an extremum. The rule heading is `乘积法则 / Product rule`. The native
+learning inspector uses the same index. The language preference switches
+the headings and English explanation without changing a document.
+
+## Listing local workspaces
+
+`document.list` returns a sorted array of paths to visible, regular `.axiom`
+files under the selected directory. Extension matching ignores case.
+`recursive` defaults to true. Use false to inspect only immediate children.
+
+```json
+{"operation":"document.list","arguments":{"path":".","recursive":false}}
+```
+
+A directory whose name ends in `.axiom` is still a directory. Recursive
+enumeration finds real workspaces inside it. A usable file link keeps its
+listed name. Directory links, dangling links and links rejected by the
+configured workspace root are omitted. The reader does not decode each
+document or change its contents. Use `document.open` to check an individual
+file and retrieve its current revision before editing.
+
+Both listing tools preserve the selected directory name in returned paths,
+including an authorized directory alias. Relative requests use the directory
+selected with `--root`, or the current directory if unscoped. A path containing
+`..` uses its resolved location. Authorization always checks the resolved
+location, including when reopening a listed file.
+
+## Statistical graphs in the expression list
+
+`histogram(list[, width])`, `dotplot(list[, width])` and `boxplot(list)` keep
+their observations as typed data. A width list requests a family of graphs.
+A single result from `plot2d` has kind `statistical` with source, chart and
+region inside `statistical`. Families have kind `statisticalSeries` and use
+one-based paths in `series.members`.
+
+```json
+{"operation":"plot2d","arguments":{"expression":"histogram([0,0,1,3],2)","statisticalOptions":{"alignment":"left","scale":"density"}}}
+```
+
+Use `expression` for a standalone request or `blockID` with a `document` for a
+saved 2D graph. Missing or conflicting sources return `invalid_argument` with
+both field names. A selected block supplies its viewport and `statisticalPlot`
+settings. An explicit `statisticalOptions` object replaces that configuration
+for the current call only. Unspecified options in the replacement use defaults.
+
+| Setting | Values | Default |
+| --- | --- | --- |
+| alignment | center, left | center |
+| scale | count, relative, density | count |
+| position | exact, binned | exact |
+| excludeOutliers | boolean | true |
+| verticalOffset | finite number | 1 |
+| boxHeight | positive, resolvable height | 1 |
+
+Bin boundaries use the original numeric values before display rounding. For
+example, the exact expression `histogram([0.4,0.5],0.2)` puts the two data in
+different bins. The numeric JSON width 0.2 supplied to `statistics` or the
+table chart API is a binary64 value slightly larger than 1/5. Both samples
+then belong to the same centered bin. Use an exact expression when the exact
+decimal boundary matters. A saved graph keeps its expression and settings
+separately. A rendered SVG preserves visible shapes, while the editable
+workspace is required to change observations and grouping later.
+
+## Organizing files
+
+All operations respect the configured root for both source and destination.
+A copy preserves the exact bytes and internal document identity. For a new
+independent document, use `document.create` with the intended contents.
+A move or rename needs the revision last read from the original file.
+A changed source or occupied destination, including a dangling symbolic link,
+causes an error. Existing source links resolve to their targets.
+
+| Operation | Required fields | Result |
+| --- | --- | --- |
+| `directory.create` | path | Newly created directory under an existing parent |
+| `directory.list` | path | Typed entries sorted by path. Optional recursive defaults to false, maximumItems defaults to 10,000 |
+| `document.copy` | path, destination | Original document with source and destination paths. Optional expectedRevision |
+| `document.move` | path, destination, expectedRevision | Moved document and actual paths |
+| `document.trash` | path, expectedRevision | System Trash destination when returned by macOS. Unsupported platforms leave the document untouched |
+
+Directory enumeration distinguishes files, directories and links. It skips
+hidden files, does not descend through directory links and rejects a listing
+above the requested limit instead of silently truncating it. There is no
+permanent-delete fallback. A batch reports individual outcomes and cannot
+roll back a completed move.
+
+## Reading ordered batch results
+
+The top-level `requests` value must be an array with at most 1,000 items.
+A malformed envelope or an oversized array is rejected before the first call.
+Each item needs an `operation` string and an `arguments` object. Use `{}` when
+the operation needs no arguments.
+
+```json
+{"operation":"batch","arguments":{"requests":[{"operation":"evaluate","arguments":{"expression":"1/3+1/6"}},{"operation":"evaluate","arguments":{"expression":"1/0"}},{"operation":"version","arguments":{}}]}}
+```
+
+This returns `atomic: false` and a three-entry `results` array. The first
+entry holds the exact result 1/2. The middle entry has `ok: false` and an
+error with one-based `requestIndex` 2. The last entry still reports the version.
+Malformed items and nested batches return `invalid_batch_item` without
+executing that item. Other errors retain their original code, message and
+any expression source range.
+
+Cancellation stops the remaining operations. Earlier writes stay on disk.
+If a client loses a reply, read back current revisions before retrying a write.
+Operations that depend on a previous value must supply actual arguments, so
+fetch generated IDs and revisions before constructing the dependent request.

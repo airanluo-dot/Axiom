@@ -1,0 +1,90 @@
+{
+  "schemaVersion": 1,
+  "scope": "Portable evidence-checker rejection controls; not native UI or component execution",
+  "sourceCommit": "1024dd27f8c92ecbbb8854c396f28c6f045436fc",
+  "sourceTree": "6f0c7163f27dae8729627188b5a310ce03acb652",
+  "sourceFingerprint": "33efb17df6460b1a53c30e97ad278c1d907dcc4df9c2c44b00cceb57ef966f95",
+  "sourceWorktreeChanges": [],
+  "branch": "codex/native-statistical-ui-20261231",
+  "run": {
+    "id": 52959481986,
+    "url": "https://github.com/airanluo-dot/Axiom/actions/runs/52959481986",
+    "jobID": 163968532945,
+    "jobURL": "https://github.com/airanluo-dot/Axiom/actions/runs/52959481986/job/163968532945",
+    "conclusion": "success"
+  },
+  "environment": {
+    "system": "Ubuntu",
+    "release": "26.04.1 LTS",
+    "runnerImage": "ubuntu-26.04",
+    "runnerImageVersion": "20261214.36.1"
+  },
+  "settingsControls": {
+    "sourceRoot": "/home/runner/work/Axiom/Axiom",
+    "sourceCommit": "1024dd27f8c92ecbbb8854c396f28c6f045436fc",
+    "sourceWorktreeChanges": [],
+    "sourceFingerprint": "33efb17df6460b1a53c30e97ad278c1d907dcc4df9c2c44b00cceb57ef966f95",
+    "testsRun": 10,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "passed": true,
+    "scope": "synthetic verifier rejection controls only; no native app or helper execution",
+    "nativeUIExecuted": false,
+    "swiftCompile": "not-run",
+    "helperProcesses": "not-run",
+    "physicalMacAcceptance": "pending"
+  },
+  "defaultStatisticalControls": {
+    "sourceRoot": "/home/runner/work/Axiom/Axiom",
+    "sourceCommit": "1024dd27f8c92ecbbb8854c396f28c6f045436fc",
+    "sourceWorktreeChanges": [],
+    "sourceFingerprint": "33efb17df6460b1a53c30e97ad278c1d907dcc4df9c2c44b00cceb57ef966f95",
+    "testsRun": 7,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "passed": true,
+    "scope": "portable rejection controls using synthetic inputs only",
+    "nativeUIExecuted": false,
+    "swiftCompile": "not-run",
+    "helperProcesses": "not-run",
+    "physicalMacAcceptance": "pending"
+  },
+  "existingControls": {
+    "studentTransportControls": 16,
+    "studentEvidenceTestMethods": 12,
+    "autosaveControls": 21,
+    "originalArchiveTestMethods": 2,
+    "allPassed": true
+  },
+  "unchangedReferences": {
+    "originalStudentAssertions": true,
+    "onlyAuthorizedPointCopyCallAndBindingAdded": true,
+    "defaultStatisticalCanvasFunction": true,
+    "defaultStatisticalFixture": true,
+    "original17ProtocolFixture": true
+  },
+  "rawLog": {
+    "path": "NativeStatisticalSettingsUI-Controls-1024dd2.log",
+    "characters": 36578,
+    "utf8Bytes": 36580,
+    "timestampsPreserved": true
+  },
+  "artifact": {
+    "id": 18328240294,
+    "sizeInBytes": 4631,
+    "publishedSHA256": "38f342aaab7820f8c1c01c172e6c5ec0fc909851d277cd0c3098e3f23db9d410",
+    "url": "https://api.github.com/repos/airanluo-dot/Axiom/actions/artifacts/18328240294",
+    "archiveDownloadURL": "https://api.github.com/repos/airanluo-dot/Axiom/actions/artifacts/18328240294/zip",
+    "expiresAtUTC": "2027-01-14T11:51:19Z",
+    "independentArchiveDownloadVerified": false
+  },
+  "nativeUIExecuted": false,
+  "swiftCompile": "not-run",
+  "helperProcesses": "not-run",
+  "nativeSettingsAndClipboard": "pending unified Apple Silicon macOS 27 validation",
+  "physicalMacAcceptance": "pending",
+  "finderSelectionVerification": "not-run",
+  "original358FinalAcceptance": "pending"
+}

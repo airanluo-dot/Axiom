@@ -1,0 +1,445 @@
+{
+  "schemaVersion": 1,
+  "recordedUTC": "2026-12-31 13:41:25 UTC",
+  "readbackRuntime": "Tool V8; existing fflate 0.8.2, js-sha256 0.11.1 and sax-js 1.4.1; no new CI or product execution",
+  "originRepositoryCommit": "38412fcf023bfb35cf943b929434e71703730f37",
+  "originArchive": {
+    "path": "Docs/Evidence/Cloud-GaussianDeterminant68.zip",
+    "gitBlob": "f88d1ab1d4469328ca103f9be56de6f25eba0353",
+    "bytes": 112985,
+    "sha256": "f9efd6e73e5e4699712923f6a7ba1895d54d91c1e3eb1bf56296d93c0a37687c",
+    "independentlyVerified": true
+  },
+  "members": [
+    {
+      "path": "logs/before-det.json",
+      "bytes": 122176,
+      "sha256": "3fd102da2752e09a33ae0f55bd4b482f16a85ec394ea75088913b200e4c82e83"
+    },
+    {
+      "path": "logs/before-tests.log",
+      "bytes": 16229,
+      "sha256": "3fbcfd828313e74c078c395eef98b17dca5e1daa0d2e03fde718c9621edc1e23"
+    },
+    {
+      "path": "logs/before-inverse.json",
+      "bytes": 133314,
+      "sha256": "a14d3e0646ec4f4cea58959934973ea24a6c4c71117f73793ab7e79f447e211a"
+    },
+    {
+      "path": "logs/before.xml.orig",
+      "bytes": 5339,
+      "sha256": "cc103a406f673e6a9a849f6b8a394af8840cf41ed3723aefe82f7d17e9d33a32"
+    },
+    {
+      "path": "logs/gaussian-pre.log",
+      "bytes": 29212,
+      "sha256": "ef53e5bcba59dc1c0afa1af4ba09cd4e53d351eb9bb1138f3cf7031d7f3d2ec2"
+    },
+    {
+      "path": "logs/gaussian-pre.xml.orig",
+      "bytes": 2048,
+      "sha256": "ef7733320e728b2169496555496ec84ce9cf79db0f248b4008d520693682ead8"
+    },
+    {
+      "path": "logs/first-size-control.log",
+      "bytes": 3142,
+      "sha256": "d02473b689999199af765e3c57addd04ae4e26335b531073a8228beb525a77c1"
+    },
+    {
+      "path": "logs/native-gauss.log",
+      "bytes": 5764,
+      "sha256": "9c72ef9b8163ff6a7f301999635145f0f9f26e12fb75447e71336d78affc4bcc"
+    },
+    {
+      "path": "logs/gaussian68-first.log",
+      "bytes": 3815,
+      "sha256": "1c2b78536ad6aa9c62a75e9992322d75f34d6090d361e053029033b7b03a310a"
+    },
+    {
+      "path": "artifacts/gaussian68.xml",
+      "bytes": 5052,
+      "sha256": "042d5b2f4b2aedb08031c0b0d7ce53950817d4ac0f911d42d193feb6034c05f0"
+    },
+    {
+      "path": "artifacts/native-math/IndependentReferenceResults.json",
+      "bytes": 5764,
+      "sha256": "9c72ef9b8163ff6a7f301999635145f0f9f26e12fb75447e71336d78affc4bcc"
+    },
+    {
+      "path": "artifacts/complex-matrix-determinant/ReferenceResults.json",
+      "bytes": 109125,
+      "sha256": "c7af54c053069d8b2aa56fa2749dfb7e2e148ac9d4eb6ec1fa7ded005a5ac069"
+    },
+    {
+      "path": "artifacts/matrix-operations/ReferenceResults.json",
+      "bytes": 519448,
+      "sha256": "2bdb33b5dd86ff5b994ed3edb417ba30d176f18ee55259e33e9b96e4cf873515"
+    },
+    {
+      "path": "artifacts/matrix-range/ReferenceResults.json",
+      "bytes": 313716,
+      "sha256": "58c49df1e10ae8357e5ced6bf9a0cc266399f79feb3e667054cb3b0896460b8c"
+    },
+    {
+      "path": "artifacts/small-eigen/ReferenceResults.json",
+      "bytes": 185404,
+      "sha256": "fbcf74f3a27719eebf28b1fb1400d950c2922872c1c5582a29edd1edcdbf90ce"
+    },
+    {
+      "path": "artifacts/complex/ComplexArithmeticResults.json",
+      "bytes": 75479,
+      "sha256": "3a9668e2b4f94c05eba4aadf11aef86799acc13fbc80afc21dd116cb2e0da16f"
+    },
+    {
+      "path": "artifacts/protocol/InterfaceResults.json",
+      "bytes": 240607,
+      "sha256": "4acde1269597bd23282caaa478d053fba4785805e245c8aa0893fa81801ebb37"
+    }
+  ],
+  "before": {
+    "sourceCommit": "95e092cd962ea1777644065ae6b757585a9f93f7",
+    "sourceFingerprint": "ec67957208c4b69d353107cf9dfbc976534df504fc50b09eea3f446f3deae209",
+    "caseCount": 27,
+    "cliPassed": 3,
+    "mcpPassed": 3,
+    "verificationIssues": [],
+    "binarySHA256": {
+      "axiom": "57d22be6ba6aa76860f48ba804039f7e5bfa6cd6e2753da810918fabbb39b5bc",
+      "axiom-mcp": "665b629bd1a658eb7ce79b72cc724494bcb77cfb52b8a79aa87b7df0c5367770"
+    }
+  },
+  "after": {
+    "sourceCommit": "5cbb7d3a7f6a510e6425cba36ab3851478cffd45",
+    "sourceFingerprint": "c47079a9bddb1361d88c4a6e7cb0f39ffff0d5b5cc0d31501f2f9f11d606b424",
+    "worktreeChanges": [
+      "M .github/workflows/verify.yml",
+      " M Docs/MatrixOperations.md",
+      " M Sources/AxiomMath/MathMatrix.swift",
+      " M Sources/CNativeMath/include/module.modulemap",
+      " M script/run_reference_checks.py",
+      " M script/test_native_math.py",
+      "?? Sources/AxiomMath/GaussianDeterminant.swift",
+      "?? Sources/CNativeMath/GaussianDeterminant.cpp",
+      "?? Sources/CNativeMath/include/AxiomGaussianDeterminant.h",
+      "?? Tests/AxiomMathTests/GaussianDeterminantTests.swift",
+      "?? script/test_complex_determinant_reference.py"
+    ],
+    "caseCount": 27,
+    "cliPassed": 27,
+    "mcpPassed": 27,
+    "verificationIssues": [],
+    "binarySHA256": {
+      "axiom": "a4a8ca2e94291c37b64a1f8d10e74d2a07844136e8c88460785c0ebce16f4b77",
+      "axiom-mcp": "877115129ccf55a4aaf296f3d29dbafdafdcc96296eacc4e92d71aa9a40ea57d"
+    }
+  },
+  "caseIdentity": {
+    "sameVerbatimCasesSection": true,
+    "characters": 20729,
+    "beforeSHA256": "0b56ed87c49c69c2c9ecaa19d0e57440009a7be37a2594813c6970e1e613cf09",
+    "afterSHA256": "0b56ed87c49c69c2c9ecaa19d0e57440009a7be37a2594813c6970e1e613cf09",
+    "beforeCheckerSHA256": "aecbf9cafe8c84a89dcdb9f5fb27d923bafea33a5e16b26ee60502babf1843c4",
+    "afterCheckerSHA256": "aecbf9cafe8c84a89dcdb9f5fb27d923bafea33a5e16b26ee60502babf1843c4"
+  },
+  "xml": [
+    {
+      "path": "logs/before.xml.orig",
+      "suites": [
+        {
+          "name": "TestResults",
+          "errors": "0",
+          "tests": "30",
+          "failures": "10",
+          "time": "2.9987361989999997"
+        }
+      ],
+      "count": 30,
+      "unique": 30,
+      "failed": 10,
+      "skipped": 0,
+      "invalidTime": 0,
+      "failures": [
+        {
+          "identity": "AxiomAutomationTests.ComplexMatrixInverseTests/testExactRealCellsAreNotProjectedBeforeComplexInversion",
+          "message": "failure",
+          "text": ""
+        },
+        {
+          "identity": "AxiomAutomationTests.ComplexMatrixInverseTests/testExpandedDenseWorkBudgetIsReportedExplicitly",
+          "message": "failure",
+          "text": ""
+        },
+        {
+          "identity": "AxiomAutomationTests.ComplexMatrixInverseTests/testNondiagonalAndDenseGaussianRationalInverses",
+          "message": "failure",
+          "text": ""
+        },
+        {
+          "identity": "AxiomAutomationTests.ComplexMatrixInverseTests/testExtremeFiniteComponentsAndSmallestNonzeroComponent",
+          "message": "failure",
+          "text": ""
+        },
+        {
+          "identity": "AxiomAutomationTests.ComplexMatrixInverseTests/testScalarAndComplexDiagonalInverses",
+          "message": "failure",
+          "text": ""
+        },
+        {
+          "identity": "AxiomAutomationTests.ComplexMatrixInverseTests/testScalarZeroOrientationsAreRetainedWhereDefinedByTheInput",
+          "message": "failure",
+          "text": ""
+        },
+        {
+          "identity": "AxiomAutomationTests.ComplexMatrixInverseTests/testStructuredOperationPowersAndUserFunctionsShareTheInverse",
+          "message": "failure",
+          "text": ""
+        },
+        {
+          "identity": "AxiomAutomationTests.ComplexMatrixInverseTests/testSingularDimensionsAndRepresentabilityHaveDistinctErrors",
+          "message": "failure",
+          "text": ""
+        },
+        {
+          "identity": "AxiomAutomationTests.ComplexMatrixInverseTests/testUnselectedSingularBranchIsNotEvaluated",
+          "message": "failure",
+          "text": ""
+        },
+        {
+          "identity": "AxiomAutomationTests.ComplexMatrixInverseTests/testOriginalMaximumDimensionIsNotHalvedByInternalRealBlocks",
+          "message": "failure",
+          "text": ""
+        }
+      ]
+    },
+    {
+      "path": "logs/gaussian-pre.xml.orig",
+      "suites": [
+        {
+          "name": "TestResults",
+          "errors": "0",
+          "tests": "12",
+          "failures": "1",
+          "time": "0.7117781620000001"
+        }
+      ],
+      "count": 12,
+      "unique": 12,
+      "failed": 1,
+      "skipped": 0,
+      "invalidTime": 0,
+      "failures": [
+        {
+          "identity": "AxiomMathTests.GaussianDeterminantTests/testConcurrentIndependentDenseDeterminants",
+          "message": "failure",
+          "text": ""
+        }
+      ]
+    },
+    {
+      "path": "artifacts/gaussian68.xml",
+      "suites": [
+        {
+          "name": "TestResults",
+          "errors": "0",
+          "tests": "31",
+          "failures": "0",
+          "time": "1.8765446239999999"
+        }
+      ],
+      "count": 31,
+      "unique": 31,
+      "failed": 0,
+      "skipped": 0,
+      "invalidTime": 0,
+      "failures": []
+    }
+  ],
+  "abi": {
+    "system": "Linux",
+    "architecture": "x86_64",
+    "versions": {
+      "bigint": "6.3.0",
+      "decimal": "4.2.2",
+      "polynomial": "0.16.1",
+      "polynomial_factor": "3.6.0"
+    },
+    "result": "passed",
+    "bridgeSHA256": "ff86482cc0c6e5d1b517e8b2b871dac1918be2dd5e74a3bdaa96c5247d513934",
+    "symbol": "gr_mat_det_fflu",
+    "loadedLibrary": "/workspace/Axiom/.native-math/lib/libflint.so.24.0.0",
+    "loadedLibrarySHA256": "093869a383d58da930454b2172841ac3501fbe5abc16c1637fce753577e333ec",
+    "checks": [
+      {
+        "id": "empty",
+        "inputBytes": 0,
+        "status": 1,
+        "valueRecorded": false
+      },
+      {
+        "id": "null",
+        "inputBytes": null,
+        "status": 1,
+        "valueRecorded": false
+      },
+      {
+        "id": "zero-order",
+        "inputBytes": 3,
+        "status": 1,
+        "valueRecorded": false
+      },
+      {
+        "id": "over-order",
+        "inputBytes": 3,
+        "status": 3,
+        "valueRecorded": false
+      },
+      {
+        "id": "short",
+        "inputBytes": 3,
+        "status": 1,
+        "valueRecorded": false
+      },
+      {
+        "id": "trailing",
+        "inputBytes": 4,
+        "status": 1,
+        "valueRecorded": false
+      },
+      {
+        "id": "extra",
+        "inputBytes": 5,
+        "status": 1,
+        "valueRecorded": false
+      },
+      {
+        "id": "empty-cell",
+        "inputBytes": 3,
+        "status": 1,
+        "valueRecorded": false
+      },
+      {
+        "id": "embedded-nul",
+        "inputBytes": 4,
+        "status": 1,
+        "valueRecorded": false
+      },
+      {
+        "id": "fraction",
+        "inputBytes": 5,
+        "status": 1,
+        "valueRecorded": false
+      },
+      {
+        "id": "excess-bits",
+        "inputBytes": 2469,
+        "status": 3,
+        "valueRecorded": false
+      },
+      {
+        "id": "exact-bit-limit",
+        "inputBytes": 2469,
+        "status": 0,
+        "valueRecorded": true
+      },
+      {
+        "id": "scalar",
+        "inputBytes": 5,
+        "status": 0,
+        "valueRecorded": true
+      },
+      {
+        "id": "zero-determinant",
+        "inputBytes": 16,
+        "status": 0,
+        "valueRecorded": true
+      },
+      {
+        "id": "dense-2",
+        "inputBytes": 15,
+        "status": 0,
+        "valueRecorded": true
+      },
+      {
+        "id": "dense-3",
+        "inputBytes": 35,
+        "status": 0,
+        "valueRecorded": true
+      },
+      {
+        "id": "dense-5",
+        "inputBytes": 99,
+        "status": 0,
+        "valueRecorded": true
+      },
+      {
+        "id": "dense-8",
+        "inputBytes": 255,
+        "status": 0,
+        "valueRecorded": true
+      },
+      {
+        "id": "dense-32",
+        "inputBytes": 4095,
+        "status": 0,
+        "valueRecorded": true
+      },
+      {
+        "id": "dense-64",
+        "inputBytes": 16383,
+        "status": 0,
+        "valueRecorded": true
+      }
+    ],
+    "count": 20
+  },
+  "fixtureCorrections": [
+    {
+      "kind": "new-XCTest-reference-correction",
+      "originalRecord": "logs/gaussian-pre.log",
+      "method": "GaussianDeterminantTests.testConcurrentIndependentDenseDeterminants",
+      "originalExpected": "-1-3i",
+      "observedResult": "-4i",
+      "correctedExpected": "-4i",
+      "independentCalculation": "For [[1,i,2],[0,1,i],[i,1,0]], expansion along row 1 is -i-i-2i=-4i.",
+      "originalFailures": "One failing method, 24 repeated concurrency assertions; original log and original XML retained."
+    },
+    {
+      "kind": "new-ABI-size-control-correction",
+      "originalRecord": "logs/first-size-control.log",
+      "originalInput": "10^2466",
+      "originalExpectedStatus": 3,
+      "originalActualStatus": 0,
+      "exactV8BigIntBitLengths": {
+        "tenPower2466Bits": 8192,
+        "limitInsideBits": 8192,
+        "limitOutsideBits": 8193
+      },
+      "correction": "The unchanged 8192-bit input limit is now tested by 2^8192-1 (8192 bits, success) and 2^8192 (8193 bits, resource limit)."
+    }
+  ],
+  "inverseBaseline": {
+    "sourceCommit": "95e092cd962ea1777644065ae6b757585a9f93f7",
+    "sourceFingerprint": "7b764560c81c99ecf0cc67db524f7800af6798f702763b74c6f42ff08e9b9041",
+    "worktreeChanges": [
+      "A  .github/workflows/complex-matrix-inverse.yml",
+      "A  Docs/ComplexMatrixInverse.md",
+      "A  Docs/ValidationCases/ComplexMatrixInverse.json",
+      "A  Tests/AxiomAutomationTests/ComplexMatrixInverseTests.swift",
+      "A  script/collect_complex_matrix_inverse_evidence.py",
+      "A  script/test_complex_matrix_inverse_reference.py"
+    ],
+    "caseCount": 32,
+    "cliPassed": 7,
+    "mcpPassed": 7,
+    "verificationIssues": [],
+    "status": "separate unresolved baseline at this determinant checkpoint; not credited as an inverse fix"
+  },
+  "boundaries": [
+    "Original retained execution is Linux x86_64 and precommit source 5cbb7d3 plus listed working-tree files, fingerprint c47079. This readback is not a clean 38412fc, strict integration, Darwin or physical rerun.",
+    "No full committed-source fingerprint was independently reconstructed by this readback.",
+    "The 27 protocol cases/checker stayed unchanged, but the new concurrent 3x3 XCTest expectation and first ABI size probe did change for the documented mathematical reasons; do not say every fixture was unchanged.",
+    "No native UI, Mac execution, complete feature or release acceptance is established."
+  ],
+  "completeAcceptance": "pending"
+}

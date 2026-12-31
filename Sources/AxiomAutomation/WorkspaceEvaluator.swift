@@ -51,6 +51,7 @@ public enum WorkspaceEvaluator {
         try Task.checkCancellation()
         let built = build(document, mathModules: mathModules, evaluateScalarDefinitions: !deferScalarDefinitions)
         try Task.checkCancellation()
+        if let resource = built.primaryResourceError { throw resource }
         if let diagnostic = built.diagnostics.first { throw AutomationError.invalidArgument(diagnostic) }
         return (built.engine, built.variables)
     }
@@ -98,12 +99,13 @@ public enum WorkspaceEvaluator {
         return result
     }
 
-    private static func build(_ document: WorkspaceDocument, mathModules: [any MathFunctionModule] = [], evaluateScalarDefinitions: Bool = true) -> (engine: MathEngine, variables: [String: Double], definitions: [UUID: MathValue], diagnostics: [String], blockErrors: [UUID: BlockEvaluation]) {
+    private static func build(_ document: WorkspaceDocument, mathModules: [any MathFunctionModule] = [], evaluateScalarDefinitions: Bool = true) -> (engine: MathEngine, variables: [String: Double], definitions: [UUID: EvaluatedMathValue], diagnostics: [String], blockErrors: [UUID: BlockEvaluation], primaryResourceError: MathError?) {
         var engine = MathEngine(angleMode: document.settings.angleMode == "degrees" ? .degrees : .radians, randomSeed: UInt64(document.settings.randomSeed ?? "0") ?? 0)
         NumericalFunctionBridge.install(into: &engine)
         var variables: [String: Double] = [:]
-        var values: [UUID: MathValue] = [:]; var diagnostics: [String] = []
+        var values: [UUID: EvaluatedMathValue] = [:]; var diagnostics: [String] = []
         var blockErrors: [UUID: BlockEvaluation] = [:]
+        var primaryResourceError: MathError?
         do { variables = try canonicalVariables(document.variables) }
         catch { diagnostics.append(error.localizedDescription) }
         for module in mathModules {
@@ -124,7 +126,7 @@ public enum WorkspaceEvaluator {
         var allDefinitions = document.blocks.filter(\.enabled).compactMap(definition)
         for block in document.blocks where block.enabled && block.kind == .geometry {
             do { allDefinitions += try WorkspaceGeometryBindings.definitions(block, engine: engine) }
-            catch is CancellationError { return (engine, variables, values, diagnostics, blockErrors) }
+            catch is CancellationError { return (engine, variables, values, diagnostics, blockErrors, primaryResourceError) }
             catch {
                 let message = "Geometry \(block.title.isEmpty ? String(block.id.uuidString.prefix(8)) : block.title): " + error.localizedDescription
                 diagnostics.append(message); blockErrors[block.id] = .init(text: "", error: message)
@@ -194,8 +196,8 @@ public enum WorkspaceEvaluator {
         let reservedNames = Set(allDefinitions.map(\.name)).union(groupedColumns.keys).union(variables.keys)
         WorkspaceRegressions.resolve(document, definitions: definitions, reservedNames: reservedNames,
             evaluateScalarDefinitions: evaluateScalarDefinitions, engine: &engine, variables: &variables,
-            values: &values, diagnostics: &diagnostics, blockErrors: &blockErrors)
-        return (engine, variables, values, diagnostics, blockErrors)
+            values: &values, diagnostics: &diagnostics, blockErrors: &blockErrors, primaryResourceError: &primaryResourceError)
+        return (engine, variables, values, diagnostics, blockErrors, primaryResourceError)
     }
 
     public static func evaluate(_ document: WorkspaceDocument, mathModules: [any MathFunctionModule] = []) -> WorkspaceEvaluation {
@@ -221,21 +223,22 @@ public enum WorkspaceEvaluator {
             if let d = definition(block), d.parameters != nil { results[block.id] = .init(text: block.source); continue }
             guard block.kind == .expression, !block.source.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else { continue }
             do {
-                if let value = state.definitions[block.id], let fit = value.regressionValue {
+                if let value = state.definitions[block.id]?.value, let fit = value.regressionValue {
                     results[block.id] = .init(text: display(value, precision: document.settings.precision), value: value,
                         notes: fit.notes + ["Fitting and parameter uncertainty use binary64 numerical algorithms; extra decimal places do not increase their precision."])
-                    state.engine.constants["ans"] = value
+                    state.engine.setVariable(name: "ans", value: value)
                     decimalBindings.removeValue(forKey: "ans")
                     continue
                 }
                 if document.mode == .professional && document.settings.precision > 15 {
                     let source = definition(block)?.expression ?? block.source
-                    if let value = try structuredValue(source, engine: state.engine, definitions: definitions) {
+                    if let evaluated = try structuredResult(source, engine: state.engine, definitions: definitions) {
+                        let value = evaluated.value
                         let note = value.isExact
                             ? "Exact rational structured arithmetic; the decimal-place setting applies to scalar decimal calculations."
                             : "Structured numerical and statistical values use binary64; the decimal-place setting does not increase their precision."
                         results[block.id] = .init(text: display(value), value: value, notes: [note])
-                        state.engine.constants["ans"] = value
+                        state.engine.setEvaluatedVariable(name: "ans", result: evaluated)
                         decimalBindings.removeValue(forKey: "ans")
                         continue
                     }
@@ -244,15 +247,12 @@ public enum WorkspaceEvaluator {
                     if (try? state.engine.parse(source).symbols.contains("ans")) == true { notes.append("ans uses the previous displayed decimal result.") }
                     results[block.id] = .init(text: precise.decimal, notes: notes)
                     decimalBindings["ans"] = precise.decimal
-                    state.engine.constants["ans"] = .exact(try Rational(decimal: precise.decimal))
+                    state.engine.setVariable(name: "ans", value: .exact(try Rational(decimal: precise.decimal)))
                     continue
                 }
-                if let value = state.definitions[block.id] {
-                    state.engine.constants["ans"] = value
-                    results[block.id] = .init(text: display(value, precision: document.settings.precision), value: value); continue
-                }
-                let value = try state.engine.evaluate(block.source)
-                state.engine.constants["ans"] = value
+                let evaluated = try state.definitions[block.id] ?? state.engine.evaluated(state.engine.parse(block.source))
+                state.engine.setEvaluatedVariable(name: "ans", result: evaluated)
+                let value = evaluated.value
                 results[block.id] = .init(text: display(value, precision: document.settings.precision), value: value)
             } catch {
                 var range = (error as? MathError)?.sourceSpan
@@ -280,6 +280,10 @@ public enum WorkspaceEvaluator {
     /// selected. Dependencies are loaded only when the evaluator requests them;
     /// an unrelated exp(1000) definition therefore never overflows binary64 here.
     static func structuredValue(_ source: String, engine: MathEngine, definitions: [String: String]) throws -> MathValue? {
+        try structuredResult(source, engine: engine, definitions: definitions)?.value
+    }
+
+    private static func structuredResult(_ source: String, engine: MathEngine, definitions: [String: String]) throws -> EvaluatedMathValue? {
         let expression = try engine.parse(source)
         var visited = Set<String>()
         func usesCollections(_ expression: MathExpression) throws -> Bool {
@@ -288,7 +292,7 @@ public enum WorkspaceEvaluator {
             case .number, .real: return false
             case .symbol(let spelling):
                 let name = MathEngine.canonicalIdentifier(spelling)
-                if let value = engine.constants[name], value.listValue != nil || value.matrixValue != nil || value.pointValue != nil || value.spatialValue != nil || value.geometryValue != nil || value.colorValue != nil || value.regressionValue != nil || value.distributionValue != nil || value.inferenceTestValue != nil || value.confidenceIntervalValue != nil { return true }
+                if let value = engine.constants[name], value.listValue != nil || value.matrixValue != nil || value.pointValue != nil || value.spatialValue != nil || value.geometryValue != nil || value.colorValue != nil || value.toneValue != nil || value.statisticalPlotValue != nil || value.regressionValue != nil || value.distributionValue != nil || value.inferenceTestValue != nil || value.confidenceIntervalValue != nil { return true }
                 guard visited.insert("variable:" + name).inserted, let source = definitions[name] else { return false }
                 return try usesCollections(engine.parse(source))
             case .unary(_, let child): return try usesCollections(child)
@@ -296,6 +300,10 @@ public enum WorkspaceEvaluator {
                 if operation == "~" { return true }
                 return try usesCollections(left) || usesCollections(right)
             case .call(let name, let arguments):
+                if name == "builtin", case .symbol("tone")? = arguments.first { return true }
+                if name == "tone" || ["histogram", "dotplot", "boxplot"].contains(name) { return true }
+                if name == "builtin", case .symbol(let builtin)? = arguments.first,
+                   ["histogram", "dotplot", "boxplot"].contains(builtin) { return true }
                 if MathEngine.geometryFunctionNames.contains(name.lowercased()) { return true }
                 if ["matrix", "identity", "zeros", "point", "segment", "triangle", "sphere", "vector", "midpoint", "rgb", "hsv", "okhsv", "oklab", "oklch", "range", "sequence", "repeat", "random", "shuffle", "normaldist", "tdist", "chisqdist", "uniformdist", "binomialdist", "poissondist", "geodist", "discretedist", "exponentialdist", "gammadist", "betadist", "fdist", "ztest", "ttest", "pairedttest", "slopetest", "zproptest", "chisqtest", "chisqgof"].contains(name) { return true }
                 for argument in arguments { if try usesCollections(argument) { return true } }
@@ -309,15 +317,15 @@ public enum WorkspaceEvaluator {
         guard try usesCollections(expression) else { return nil }
         var evaluator = engine, resolving = Set<String>()
         var loaded = Set<String>()
-        func evaluate(_ expression: MathExpression) throws -> MathValue {
-            do { return try evaluator.evaluate(expression) }
+        func evaluate(_ expression: MathExpression) throws -> EvaluatedMathValue {
+            do { return try evaluator.evaluated(expression) }
             catch MathError.undefinedSymbol(let spelling) {
                 let name = MathEngine.canonicalIdentifier(spelling)
                 guard let source = definitions[name], !loaded.contains(name), resolving.insert(name).inserted else { throw MathError.undefinedSymbol(spelling) }
                 guard resolving.count <= 256 else { throw MathError.resourceLimit("Structured dependency depth exceeds 256") }
                 let value = try evaluate(evaluator.parse(source))
                 resolving.remove(name); loaded.insert(name)
-                evaluator.setVariable(name: name, value: value)
+                evaluator.setEvaluatedVariable(name: name, result: value)
                 return try evaluate(expression)
             }
         }

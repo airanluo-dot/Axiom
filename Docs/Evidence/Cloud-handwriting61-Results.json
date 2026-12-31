@@ -1,0 +1,189 @@
+{
+  "startedAt": "2026-12-31T04:53:05.979966+00:00",
+  "sourceCommit": "e2b3112fe6181ff2296c256c200a914ddcd1ee17",
+  "tree": "635a25fcbab69e0146df2b22921ed593f028b4d4",
+  "sourceFingerprint": "4d31694119203cd88b317bdf07d5ffa5441779433339f458e9d6874ad6b3fedf",
+  "branch": "codex/cloud-integration-20261231",
+  "worktreeChanges": [],
+  "version": {
+    "major": 0,
+    "minor": 1,
+    "patch": 0,
+    "prerelease": [
+      "beta",
+      "1"
+    ],
+    "build": 61,
+    "product": "Axiom",
+    "marketing": "0.1.0",
+    "semver": "0.1.0-beta.1",
+    "tag": "v0.1.0-beta.1",
+    "title": "Axiom 0.1.0 Beta 1",
+    "channel": "beta"
+  },
+  "machine": "Linux x86_64",
+  "swift": "Swift version 6.2 (swift-6.2-RELEASE)\nTarget: x86_64-unknown-linux-gnu",
+  "commands": [
+    {
+      "command": "python3 script/version.py",
+      "simulatedForeignOwner": false,
+      "exit": 0,
+      "seconds": 0.073,
+      "logFile": "00-python3.log",
+      "sha256": "d6a472d799ec4444a4c6367d3223779c5c2beda6f80c7f44e7c5cfb598f1f00d"
+    },
+    {
+      "command": "python3 script/build_native_math.py --check",
+      "simulatedForeignOwner": false,
+      "exit": 0,
+      "seconds": 0.216,
+      "logFile": "01-python3.log",
+      "sha256": "9e6cd21ccd7f85da9060e16740c22db76f5170d26515b54a3deda9ab648e28ff"
+    },
+    {
+      "command": "python3 script/verify_swiftmath.py",
+      "simulatedForeignOwner": false,
+      "exit": 0,
+      "seconds": 0.055,
+      "logFile": "02-python3.log",
+      "sha256": "5531e79bd1c1d0cc1324ce685d19a4ac4948208e7611c0ad3a77406a8c078b94"
+    },
+    {
+      "command": "python3 script/test_native_math.py",
+      "simulatedForeignOwner": false,
+      "exit": 0,
+      "seconds": 4.701,
+      "logFile": "03-python3.log",
+      "sha256": "a1793ef9692654ca2729b9cb956ab6b325ee73b2f6199e2e891f9f5aab6535d1"
+    },
+    {
+      "command": "python3 script/test_polynomial_factor_candidate.py --installed",
+      "simulatedForeignOwner": false,
+      "exit": 0,
+      "seconds": 0.738,
+      "logFile": "04-python3.log",
+      "sha256": "f1d33137e9c509ac75eeed818da2835cb4cb85f98eee3083f3e1dbb0f1685a18"
+    },
+    {
+      "command": "python3 script/test_polynomial_real_root_count.py",
+      "simulatedForeignOwner": false,
+      "exit": 0,
+      "seconds": 0.492,
+      "logFile": "05-python3.log",
+      "sha256": "6b827d89227f9aded88ff5828467c53d039c833d1829aa0bce5a7909773ed907"
+    },
+    {
+      "command": "python3 script/test_normal_tail_native.py",
+      "simulatedForeignOwner": false,
+      "exit": 0,
+      "seconds": 0.602,
+      "logFile": "06-python3.log",
+      "sha256": "5ee398e1e44b92255fb04c66ce42f2cf2a8b89edd537f89caa67d9779ba12ac0"
+    },
+    {
+      "command": "python3 script/test_native_flint_functions.py",
+      "simulatedForeignOwner": false,
+      "exit": 0,
+      "seconds": 1.189,
+      "logFile": "07-python3.log",
+      "sha256": "104a5331160c7a9ea59ffd53bf17bce38de77b197623385f0c730d760ba9e527"
+    },
+    {
+      "command": "python3 script/check_repository.py",
+      "simulatedForeignOwner": false,
+      "exit": 0,
+      "seconds": 0.104,
+      "logFile": "08-python3.log",
+      "sha256": "d53e93f397580e1d142566cd789879ed05c98616afbea51a6f44b6149c3f1c17"
+    },
+    {
+      "command": "python3 script/test_coverage_gate.py",
+      "simulatedForeignOwner": false,
+      "exit": 0,
+      "seconds": 0.426,
+      "logFile": "09-python3.log",
+      "sha256": "57772df38319b7d05e88128e5e6dc25547e7ff75d7539337a8efb4b28bab1ab8"
+    },
+    {
+      "command": "swift test --parallel --xunit-output artifacts/portable-tests.xml",
+      "simulatedForeignOwner": false,
+      "exit": 0,
+      "seconds": 28.107,
+      "logFile": "10-swift.log",
+      "sha256": "af7f1fc2aa39e1e46f8f2356af025d3fbb0888ca62be42a5444a00a538dc291c"
+    },
+    {
+      "command": "swift build --product axiom",
+      "simulatedForeignOwner": false,
+      "exit": 0,
+      "seconds": 0.734,
+      "logFile": "11-swift.log",
+      "sha256": "baeef3548eabddc18eca98024308833281dc4fb5ebbcb794301101cd12579893"
+    },
+    {
+      "command": "swift build --product axiom-mcp",
+      "simulatedForeignOwner": false,
+      "exit": 0,
+      "seconds": 0.548,
+      "logFile": "12-swift.log",
+      "sha256": "3831a226241e293354d75f2b05bb0513f84402bbcc4fc7f346708d4690c22510"
+    },
+    {
+      "command": "python3 script/run_reference_checks.py",
+      "simulatedForeignOwner": false,
+      "exit": 0,
+      "seconds": 22.663,
+      "logFile": "13-python3.log",
+      "sha256": "458e28858f0328ecda12cae4db9c220e6dd0d4d320a22dbe7290575f3ee516c2"
+    }
+  ],
+  "finishedAt": "2026-12-31T04:54:06.766645+00:00",
+  "sourceFingerprintAfter": "4d31694119203cd88b317bdf07d5ffa5441779433339f458e9d6874ad6b3fedf",
+  "sourceCommitAfter": "e2b3112fe6181ff2296c256c200a914ddcd1ee17",
+  "worktreeChangesAfter": [],
+  "passed": true,
+  "archive": {
+    "name": "Cloud-handwriting61-Validation.zip",
+    "sha256": "249f2571b678e2f677f55156d752dea999c6bb8d5e000fda606c8f4e57261516",
+    "bytes": 550519
+  },
+  "XCTest": {
+    "tests": 965,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "SwiftTesting": {
+    "tests": 62,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "referenceSuites": [
+    "script/test_interfaces.py",
+    "script/test_precision_reference.py",
+    "script/test_linear_algebra_reference.py",
+    "script/test_distribution_moments_reference.py",
+    "script/test_distribution_density_reference.py",
+    "script/test_normal_tail_reference.py",
+    "script/test_formula_context_reference.py",
+    "script/test_recognized_latex_reference.py",
+    "script/test_handwriting_diagnostics.py",
+    "script/test_scope_boundary_reference.py",
+    "script/test_exact_geometry_reference.py",
+    "script/test_complex_hyperbolic_reference.py",
+    "script/test_complex_elementary_reference.py",
+    "script/test_complex_arithmetic_reference.py",
+    "script/test_polynomial_factor_reference.py",
+    "script/test_native_polynomial_solve_reference.py",
+    "script/test_list_control_reference.py",
+    "script/test_conditional_component_shapes.py",
+    "script/test_nested_control_shapes.py",
+    "script/test_arc_intersections_reference.py",
+    "script/test_conic_precision_reference.py",
+    "script/test_factored_conic_reference.py",
+    "script/test_small_eigen_reference.py",
+    "script/test_student_workflow.py"
+  ],
+  "scope": "Linux shared correctness and real executable interfaces only. No native app or physical acceptance is established here."
+}

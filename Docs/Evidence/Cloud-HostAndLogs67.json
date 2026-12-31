@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "recordedUTC": "2026-12-31T12:59:57.626829+00:00",
+  "version": {
+    "major": 0,
+    "minor": 1,
+    "patch": 0,
+    "prerelease": [
+      "beta",
+      "1"
+    ],
+    "build": 67,
+    "product": "Axiom",
+    "marketing": "0.1.0",
+    "semver": "0.1.0-beta.1",
+    "tag": "v0.1.0-beta.1",
+    "title": "Axiom 0.1.0 Beta 1",
+    "channel": "beta"
+  },
+  "branch": "codex/cloud-computation-20261231",
+  "parentCommit": "635ea24851ec784ee11c694b38f991632dfbc3df",
+  "sourceFingerprint": "ea6358a5bf82d5a53ba379cbfe2c07e2dade07463e769313d4427de0b4aa959c",
+  "platform": "Linux x86_64",
+  "swift": "Swift version 6.2 (swift-6.2-RELEASE)\nTarget: x86_64-unknown-linux-gnu",
+  "commands": [
+    "python3 script/check_repository.py",
+    "python3 script/test_coverage_gate.py",
+    "actionlint .github/workflows/{verify,student-ui-validation}.yml",
+    "Read actual TestSummary, TestTests, BuildSettings, 42 probe files and command log hashes with script/test_native_component_host.py functions"
+  ],
+  "summary": "Verified the original Xcode application-hosted result from ab1f004. All 3 methods ran without failures or skips, with 32 AX observations, real selection and 42 matched probe files. The earlier SwiftPM case on 15dd39b predates the screen and parent change. Integrated both native result-log profiles. Replayed 14 file slots from earlier archives through the log writer and checked each byte sequence, hash and explicit missing record. No old test count is credited to the upcoming build.",
+  "details": {
+    "appHostRecord": "Docs/Evidence/Cloud-AppHost-ab1f004.json",
+    "actualArchive": "https://github.com/airanluo-dot/Axiom/actions/runs/52967414218/job/163994917289",
+    "transportSlots": 14
+  },
+  "nativeUIExecuted": false,
+  "releaseAcceptance": "pending",
+  "requirements": {
+    "NATIVE-011": "Verified real Mac Xcode receipt separately and checked recoverability of prior failed native test output. No physical result granted."
+  },
+  "files": [
+    {
+      "path": "logs/replay.json",
+      "bytes": 6300,
+      "sha256": "9921adb0ba0f30476e18f65fd1cde04ca6ef90545e901f98ddc4484170f69cd2"
+    }
+  ],
+  "archive": {
+    "path": "Docs/Evidence/Cloud-HostAndLogs67.zip",
+    "sha256": "e7df8f168b4528e1f10cb78d71a83bf4099eec85c8fd3eea3605c7dbf91505f8",
+    "bytes": 1331
+  }
+}

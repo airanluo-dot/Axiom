@@ -1,0 +1,3556 @@
+{
+  "schemaVersion": 1,
+  "startedAt": "2026-12-31T04:20:52.581551+00:00",
+  "sourceCommit": "1d0745ae81c70933db1561661dfa92bdc8ed5745",
+  "sourceFingerprint": "a9e405fde0a3d66363b8d029de848033189644dfb708825724d032e98f7d7027",
+  "worktreeChanges": [
+    "M Docs/ValidationCases/ConicPrecision.json",
+    " M Sources/AxiomGeometry/ElementaryIntersections.swift",
+    " M Sources/CNativeMath/include/module.modulemap",
+    " M script/test_conic_precision_reference.py",
+    "?? Docs/ValidationCases/FactoredConicIntersections.json",
+    "?? Sources/AxiomMath/RationalPolynomialFactorization.swift",
+    "?? Sources/CNativeMath/PolynomialRealRootCount.cpp",
+    "?? Sources/CNativeMath/include/AxiomPolynomialRealRootCount.h",
+    "?? script/test_factored_conic_reference.py",
+    "?? script/test_polynomial_real_root_count.py"
+  ],
+  "baselineOnly": true,
+  "declaredBinarySourceCommit": "1d0745ae81c70933db1561661dfa92bdc8ed5745",
+  "sourceVersion": {
+    "major": 0,
+    "minor": 1,
+    "patch": 0,
+    "prerelease": [
+      "beta",
+      "1"
+    ],
+    "build": 58,
+    "product": "Axiom",
+    "marketing": "0.1.0",
+    "semver": "0.1.0-beta.1",
+    "tag": "v0.1.0-beta.1",
+    "title": "Axiom 0.1.0 Beta 1",
+    "channel": "beta"
+  },
+  "system": "Linux",
+  "architecture": "x86_64",
+  "fixture": "Docs/ValidationCases/FactoredConicIntersections.json",
+  "fixtureSHA256": "f3bb58e961e0b4e1f5962cb3ac5236184ee87a20e6738ade27ed9be000c4dea7",
+  "binaryDirectory": "/workspace/scratch/043efd7648fb/evidence-conic-intersections-build58-baseline",
+  "binarySHA256": {
+    "axiom": "9db51992d67da3ed0a62f9d057fa1dbb3c4591f823d31aa2690c03647d73d7ac",
+    "axiom-mcp": "cb5420e464d4f89b742b821fd4e220cebe6154300f11997ca0a176083527a92b"
+  },
+  "adjacentResourceSHA256": {
+    "Axiom_AxiomDocument.resources/function-plugin.schema.json": "a72a2b298e8de0329c8be5a479232ad7c3ddf2e5e159c4a00813c6562c0d9b32",
+    "Axiom_AxiomDocument.resources/geometry.schema.json": "c2cf45e02d93dfedb2e75f195f3920d266a1c790f08ca8fc411d00fa0d5f6637",
+    "Axiom_AxiomDocument.resources/plot-series.schema.json": "5040c8f84a85dd6364a9231196b16bd4b7f4ae5d0926d39718cf5d80e0d3da0e",
+    "Axiom_AxiomDocument.resources/strokes.schema.json": "cea241c32454bcd975734b93ce1d9ecf42466382c6016609e05a3e881e21183f",
+    "Axiom_AxiomDocument.resources/workspace.schema.json": "0d081bb1ff3485c8fb3bf0e1c4a66ea18067a9e0a24504a2c6e85f8112d7f73d",
+    "Axiom_AxiomVersion.resources/Version.json": "7426c43e0a3103962fb17f15d6f99b528bf8e7a9cfb1a2603969aa543b1d2733"
+  },
+  "transcripts": {
+    "version": {
+      "command": [
+        "/workspace/scratch/043efd7648fb/evidence-conic-intersections-build58-baseline/axiom",
+        "--version"
+      ],
+      "stdin": null,
+      "startedAt": "2026-12-31T04:20:52.957384+00:00",
+      "exitCode": 0,
+      "stdout": "{\"build\":\"58\",\"displayName\":\"Axiom 0.1.0 Beta 1\",\"version\":\"0.1.0-beta.1\"}\n",
+      "stderr": "",
+      "finishedAt": "2026-12-31T04:20:52.979210+00:00",
+      "elapsedMilliseconds": 21.818793000420555
+    },
+    "conic-incidence": {
+      "cli": {
+        "command": [
+          "/workspace/scratch/043efd7648fb/evidence-conic-intersections-build58-baseline/axiom",
+          "serve"
+        ],
+        "stdin": "{\"operation\": \"version\", \"arguments\": {}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"intersections(circle((0,0),1),conic(5,-6,5,0,0,-8+3e-20))\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"intersections(conic(5,-6,5,0,0,-8+3e-20),circle((0,0),1))\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"intersections(circle((0,0),1),conic(5e200,-6e200,5e200,0,0,-8e200+3e180))\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"intersections(circle((0,0),1),conic(0,2,0,0,0,-1+1e-20))\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"intersections(circle((0,0),1),conic(5,-6,5,0,0,-8-3e-20))\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"intersections(circle((0,0),1),conic(5,-6,5,0,0,-8))\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"intersections(circle((0,0),1),conic(0,2,0,0,0,-1))\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"intersections(circle((0,0),1),conic(5,-6,5,0,0,-5))\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"intersections(circle((2,-3),5),conic(10,24,17,32,54,-1))\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"intersections(conic(10,24,17,32,54,-1),conic(12,24,19,24,66,-25))\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"intersections(conic(1,0,0,0,0,-2),conic(0,0,1,0,0,-3))\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"intersections(conic(1,0,-1,0,0,0),conic(5,1,0,0,0,-12))\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"intersections(conic(1,0,0,0,0,-2),conic(0,-2,1,0,0,0))\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"intersections(conic(0,1,0,0,0,-1),conic(0,1,0,1,0,0))\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"intersections(conic(1,0,0,0,-1,0),conic(0,0,1,-1,0,0))\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"intersections(arcCenter((0,0),(1,0),(-1,0),true),conic(5,-6,5,0,0,-8+3e-20))\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"intersections(arcCenter((0,0),(1,0),(0,1),true),conic(5,-6,5,0,0,-8+3e-20))\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"intersections(arcCenter((0,0),(1,0),(0,1),true),conic(5,-6,5,0,0,-5))\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"intersections(arcCenter((0,0),(1,0),(1,0),true),conic(5,-6,5,0,0,-5))\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"intersections(arcCenter((0,0),(1,1),(-1,1),true),conic(0,1,0,0,0,-1))\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"intersections(conic(1,0,-1,1,3,-2),conic(2,5,3,-1,-2,-1))\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"intersections(circle((0,0),1),conic(5,-6,5,0,0,-8+3e-40))\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"intersections(circle((0,0),1),conic(5,-6,5,0,0,-8+6e-20))\"}}\n{\"operation\": \"geometry\", \"arguments\": {\"op\": \"conicIntersections\", \"first\": {\"quadratic\": {\"a\": 1, \"b\": 0, \"c\": 1, \"d\": 0, \"e\": 0, \"f\": -1}}, \"second\": {\"quadratic\": {\"a\": 5, \"b\": -6, \"c\": 5, \"d\": 0, \"e\": 0, \"f\": -8}}, \"tolerance\": 0.1}}\n{\"operation\": \"geometry\", \"arguments\": {\"op\": \"conicIntersections\", \"first\": {\"quadratic\": {\"a\": 1, \"b\": 0, \"c\": 1, \"d\": 0, \"e\": 0, \"f\": -1}}, \"second\": {\"quadratic\": {\"a\": 5, \"b\": -6, \"c\": 5, \"d\": 0, \"e\": 0, \"f\": -5}}, \"tolerance\": 0.1}}\n",
+        "startedAt": "2026-12-31T04:20:52.979499+00:00",
+        "exitCode": 0,
+        "stdout": "{\"ok\":true,\"result\":{\"build\":58,\"major\":0,\"minor\":1,\"patch\":0,\"prerelease\":[\"beta\",\"1\"],\"product\":\"Axiom\"}}\n{\"error\":{\"code\":\"non_convergence\",\"message\":\"The general conic's exact coefficient ratios cannot be represented by the numerical intersection backend; no coincident, empty, or finite result was inferred from rounded coefficients.\"},\"ok\":false}\n{\"error\":{\"code\":\"non_convergence\",\"message\":\"The general conic's exact coefficient ratios cannot be represented by the numerical intersection backend; no coincident, empty, or finite result was inferred from rounded coefficients.\"},\"ok\":false}\n{\"error\":{\"code\":\"non_convergence\",\"message\":\"The general conic's exact coefficient ratios cannot be represented by the numerical intersection backend; no coincident, empty, or finite result was inferred from rounded coefficients.\"},\"ok\":false}\n{\"error\":{\"code\":\"non_convergence\",\"message\":\"The general conic's exact coefficient ratios cannot be represented by the numerical intersection backend; no coincident, empty, or finite result was inferred from rounded coefficients.\"},\"ok\":false}\n{\"error\":{\"code\":\"non_convergence\",\"message\":\"The general conic's exact coefficient ratios cannot be represented by the numerical intersection backend; no coincident, empty, or finite result was inferred from rounded coefficients.\"},\"ok\":false}\n{\"ok\":true,\"result\":{\"exact\":false,\"text\":\"[(-0.707106781186548, 0.707106781186547), (0.707106781186548, -0.707106781186547)]\",\"value\":{\"list\":{\"_0\":[{\"point\":{\"_0\":{\"coordinates\":[{\"real\":{\"_0\":-0.7071067811865481}},{\"real\":{\"_0\":0.7071067811865469}}]}}},{\"point\":{\"_0\":{\"coordinates\":[{\"real\":{\"_0\":0.7071067811865481}},{\"real\":{\"_0\":-0.7071067811865469}}]}}}]}}}}\n{\"ok\":true,\"result\":{\"exact\":false,\"text\":\"[(-0.707106781186548, -0.707106781186547), (0.707106781186548, 0.707106781186547)]\",\"value\":{\"list\":{\"_0\":[{\"point\":{\"_0\":{\"coordinates\":[{\"real\":{\"_0\":-0.7071067811865481}},{\"real\":{\"_0\":-0.7071067811865469}}]}}},{\"point\":{\"_0\":{\"coordinates\":[{\"real\":{\"_0\":0.7071067811865481}},{\"real\":{\"_0\":0.7071067811865469}}]}}}]}}}}\n{\"ok\":true,\"result\":{\"exact\":false,\"text\":\"[(-1, -3.23117426778526E-27), (0, -1), (0, 1), (1, 3.23117426778526E-27)]\",\"value\":{\"list\":{\"_0\":[{\"point\":{\"_0\":{\"coordinates\":[{\"real\":{\"_0\":-1}},{\"real\":{\"_0\":-3.2311742677852644e-27}}]}}},{\"point\":{\"_0\":{\"coordinates\":[{\"real\":{\"_0\":0}},{\"real\":{\"_0\":-1}}]}}},{\"point\":{\"_0\":{\"coordinates\":[{\"real\":{\"_0\":0}},{\"real\":{\"_0\":1}}]}}},{\"point\":{\"_0\":{\"coordinates\":[{\"real\":{\"_0\":1}},{\"real\":{\"_0\":3.2311742677852644e-27}}]}}}]}}}}\n{\"ok\":true,\"result\":{\"exact\":false,\"text\":\"[(-2.51918358845308, -0.860612308660186), (-1.31918358845308, 0.739387691339814), (5.31918358845309, -6.73938769133981), (6.51918358845308, -5.13938769133981)]\",\"value\":{\"list\":{\"_0\":[{\"point\":{\"_0\":{\"coordinates\":[{\"real\":{\"_0\":-2.519183588453085}},{\"real\":{\"_0\":-0.8606123086601859}}]}}},{\"point\":{\"_0\":{\"coordinates\":[{\"real\":{\"_0\":-1.319183588453085}},{\"real\":{\"_0\":0.7393876913398137}}]}}},{\"point\":{\"_0\":{\"coordinates\":[{\"real\":{\"_0\":5.319183588453087}},{\"real\":{\"_0\":-6.739387691339812}}]}}},{\"point\":{\"_0\":{\"coordinates\":[{\"real\":{\"_0\":6.519183588453085}},{\"real\":{\"_0\":-5.139387691339814}}]}}}]}}}}\n{\"ok\":true,\"result\":{\"exact\":false,\"text\":\"[(-2.51918358845308, -0.860612308660187), (-1.31918358845308, 0.739387691339814), (5.31918358845308, -6.73938769133981), (6.51918358845309, -5.13938769133982)]\",\"value\":{\"list\":{\"_0\":[{\"point\":{\"_0\":{\"coordinates\":[{\"real\":{\"_0\":-2.519183588453085}},{\"real\":{\"_0\":-0.8606123086601868}}]}}},{\"point\":{\"_0\":{\"coordinates\":[{\"real\":{\"_0\":-1.3191835884530845}},{\"real\":{\"_0\":0.7393876913398135}}]}}},{\"point\":{\"_0\":{\"coordinates\":[{\"real\":{\"_0\":5.319183588453082}},{\"real\":{\"_0\":-6.7393876913398145}}]}}},{\"point\":{\"_0\":{\"coordinates\":[{\"real\":{\"_0\":6.519183588453086}},{\"real\":{\"_0\":-5.139387691339815}}]}}}]}}}}\n{\"ok\":true,\"result\":{\"exact\":false,\"text\":\"[(-1.4142135623731, -1.73205080756888), (-1.4142135623731, 1.73205080756888), (1.4142135623731, -1.73205080756888), (1.4142135623731, 1.73205080756888)]\",\"value\":{\"list\":{\"_0\":[{\"point\":{\"_0\":{\"coordinates\":[{\"real\":{\"_0\":-1.414213562373095}},{\"real\":{\"_0\":-1.7320508075688774}}]}}},{\"point\":{\"_0\":{\"coordinates\":[{\"real\":{\"_0\":-1.414213562373095}},{\"real\":{\"_0\":1.7320508075688774}}]}}},{\"point\":{\"_0\":{\"coordinates\":[{\"real\":{\"_0\":1.414213562373095}},{\"real\":{\"_0\":-1.7320508075688774}}]}}},{\"point\":{\"_0\":{\"coordinates\":[{\"real\":{\"_0\":1.414213562373095}},{\"real\":{\"_0\":1.7320508075688774}}]}}}]}}}}\n{\"ok\":true,\"result\":{\"exact\":false,\"text\":\"[(-1.73205080756888, 1.73205080756888), (-1.4142135623731, -1.4142135623731), (1.4142135623731, 1.4142135623731), (1.73205080756888, -1.73205080756888)]\",\"value\":{\"list\":{\"_0\":[{\"point\":{\"_0\":{\"coordinates\":[{\"real\":{\"_0\":-1.7320508075688774}},{\"real\":{\"_0\":1.7320508075688774}}]}}},{\"point\":{\"_0\":{\"coordinates\":[{\"real\":{\"_0\":-1.414213562373095}},{\"real\":{\"_0\":-1.414213562373095}}]}}},{\"point\":{\"_0\":{\"coordinates\":[{\"real\":{\"_0\":1.4142135623730951}},{\"real\":{\"_0\":1.4142135623730951}}]}}},{\"point\":{\"_0\":{\"coordinates\":[{\"real\":{\"_0\":1.7320508075688774}},{\"real\":{\"_0\":-1.7320508075688774}}]}}}]}}}}\n{\"ok\":true,\"result\":{\"exact\":false,\"text\":\"[(-1.4142135623731, -2.82842712474619), (-1.4142135623731, 0), (1.4142135623731, 0), (1.4142135623731, 2.82842712474619)]\",\"value\":{\"list\":{\"_0\":[{\"point\":{\"_0\":{\"coordinates\":[{\"real\":{\"_0\":-1.414213562373095}},{\"real\":{\"_0\":-2.82842712474619}}]}}},{\"point\":{\"_0\":{\"coordinates\":[{\"real\":{\"_0\":-1.414213562373095}},{\"real\":{\"_0\":0}}]}}},{\"point\":{\"_0\":{\"coordinates\":[{\"real\":{\"_0\":1.414213562373095}},{\"real\":{\"_0\":0}}]}}},{\"point\":{\"_0\":{\"coordinates\":[{\"real\":{\"_0\":1.414213562373095}},{\"real\":{\"_0\":2.82842712474619}}]}}}]}}}}\n{\"ok\":true,\"result\":{\"exact\":true,\"text\":\"[(-1, -1)]\",\"value\":{\"list\":{\"_0\":[{\"point\":{\"_0\":{\"coordinates\":[{\"exact\":{\"_0\":{\"denominator\":\"1\",\"numerator\":\"-1\"}}},{\"exact\":{\"_0\":{\"denominator\":\"1\",\"numerator\":\"-1\"}}}]}}}]}}}}\n{\"ok\":true,\"result\":{\"exact\":false,\"text\":\"[(0, 0), (1, 1)]\",\"value\":{\"list\":{\"_0\":[{\"point\":{\"_0\":{\"coordinates\":[{\"real\":{\"_0\":0}},{\"real\":{\"_0\":0}}]}}},{\"point\":{\"_0\":{\"coordinates\":[{\"real\":{\"_0\":1}},{\"real\":{\"_0\":1}}]}}}]}}}}\n{\"error\":{\"code\":\"non_convergence\",\"message\":\"The general conic's exact coefficient ratios cannot be represented by the numerical intersection backend; no coincident, empty, or finite result was inferred from rounded coefficients.\"},\"ok\":false}\n{\"error\":{\"code\":\"non_convergence\",\"message\":\"The general conic's exact coefficient ratios cannot be represented by the numerical intersection backend; no coincident, empty, or finite result was inferred from rounded coefficients.\"},\"ok\":false}\n{\"error\":{\"code\":\"operation_error\",\"message\":\"Intersection supports points, lines, segments, rays, circles, and conics.\"},\"ok\":false}\n{\"error\":{\"code\":\"operation_error\",\"message\":\"Intersection supports points, lines, segments, rays, circles, and conics.\"},\"ok\":false}\n{\"error\":{\"code\":\"operation_error\",\"message\":\"Intersection supports points, lines, segments, rays, circles, and conics.\"},\"ok\":false}\n{\"error\":{\"code\":\"operation_error\",\"message\":\"These objects have infinitely many intersection points.\"},\"ok\":false}\n{\"error\":{\"code\":\"non_convergence\",\"message\":\"The general conic's exact coefficient ratios cannot be represented by the numerical intersection backend; no coincident, empty, or finite result was inferred from rounded coefficients.\"},\"ok\":false}\n{\"error\":{\"code\":\"non_convergence\",\"message\":\"The general conic's exact coefficient ratios cannot be represented by the numerical intersection backend; no coincident, empty, or finite result was inferred from rounded coefficients.\"},\"ok\":false}\n{\"ok\":true,\"result\":{\"maximumNormalizedResidual\":0,\"method\":\"Two coordinate resultants, derivative-isolated real roots, back-substitution and Newton refinement\",\"notes\":[\"Float64 numerical candidates validated against both conics; points closer than the requested tolerance may be unresolved. No symbolic completeness certificate is claimed.\"],\"points\":[{\"x\":-0.7071067811865481,\"y\":0.7071067811865469},{\"x\":0.7071067811865481,\"y\":-0.7071067811865469}],\"tolerance\":0.1}}\n{\"ok\":true,\"result\":{\"maximumNormalizedResidual\":0,\"method\":\"Two coordinate resultants, derivative-isolated real roots, back-substitution and Newton refinement\",\"notes\":[\"Float64 numerical candidates validated against both conics; points closer than the requested tolerance may be unresolved. No symbolic completeness certificate is claimed.\"],\"points\":[{\"x\":-1,\"y\":-3.2311742677852644e-27},{\"x\":1,\"y\":3.2311742677852644e-27}],\"tolerance\":0.1}}\n",
+        "stderr": "",
+        "finishedAt": "2026-12-31T04:20:53.095827+00:00",
+        "elapsedMilliseconds": 116.34275999676902
+      },
+      "mcp": {
+        "command": [
+          "/workspace/scratch/043efd7648fb/evidence-conic-intersections-build58-baseline/axiom-mcp"
+        ],
+        "stdin": "{\"jsonrpc\": \"2.0\", \"id\": \"initialize\", \"method\": \"initialize\", \"params\": {\"protocolVersion\": \"2025-11-25\", \"capabilities\": {}, \"clientInfo\": {\"name\": \"axiom-arc-reference\", \"version\": \"1\"}}}\n{\"jsonrpc\": \"2.0\", \"method\": \"notifications/initialized\"}\n{\"jsonrpc\": \"2.0\", \"id\": \"version\", \"method\": \"tools/call\", \"params\": {\"name\": \"version\", \"arguments\": {}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"rotated-ellipse-near-four\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"intersections(circle((0,0),1),conic(5,-6,5,0,0,-8+3e-20))\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"rotated-ellipse-near-reversed\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"intersections(conic(5,-6,5,0,0,-8+3e-20),circle((0,0),1))\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"rotated-ellipse-scaled-near-four\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"intersections(circle((0,0),1),conic(5e200,-6e200,5e200,0,0,-8e200+3e180))\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"rotated-hyperbola-near-four\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"intersections(circle((0,0),1),conic(0,2,0,0,0,-1+1e-20))\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"rotated-ellipse-near-empty\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"intersections(circle((0,0),1),conic(5,-6,5,0,0,-8-3e-20))\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"rotated-ellipse-tangent-two\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"intersections(circle((0,0),1),conic(5,-6,5,0,0,-8))\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"rotated-hyperbola-tangent-two\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"intersections(circle((0,0),1),conic(0,2,0,0,0,-1))\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"rotated-ellipse-rational-cardinal\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"intersections(circle((0,0),1),conic(5,-6,5,0,0,-5))\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"oblique-translated-ellipse-circle\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"intersections(circle((2,-3),5),conic(10,24,17,32,54,-1))\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"two-oblique-translated-ellipses\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"intersections(conic(10,24,17,32,54,-1),conic(12,24,19,24,66,-25))\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"independent-quadratic-fields\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"intersections(conic(1,0,0,0,0,-2),conic(0,0,1,0,0,-3))\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"cross-field-spurious-pair-rejection\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"intersections(conic(1,0,-1,0,0,0),conic(5,1,0,0,0,-12))\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"shared-field-different-radicands\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"intersections(conic(1,0,0,0,0,-2),conic(0,-2,1,0,0,0))\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"leading-coefficient-artifact-rejection\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"intersections(conic(0,1,0,0,0,-1),conic(0,1,0,1,0,0))\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"crossed-parabolas\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"intersections(conic(1,0,0,0,-1,0),conic(0,0,1,-1,0,0))\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"closed-upper-arc-near-pair\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"intersections(arcCenter((0,0),(1,0),(-1,0),true),conic(5,-6,5,0,0,-8+3e-20))\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"quarter-arc-excludes-supporting-circle\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"intersections(arcCenter((0,0),(1,0),(0,1),true),conic(5,-6,5,0,0,-8+3e-20))\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"quarter-arc-includes-both-endpoints\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"intersections(arcCenter((0,0),(1,0),(0,1),true),conic(5,-6,5,0,0,-5))\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"singleton-arc-keeps-one-endpoint\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"intersections(arcCenter((0,0),(1,0),(1,0),true),conic(5,-6,5,0,0,-5))\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"arc-closed-tangent-endpoint\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"intersections(arcCenter((0,0),(1,1),(-1,1),true),conic(0,1,0,0,0,-1))\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"true-shared-component\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"intersections(conic(1,0,-1,1,3,-2),conic(2,5,3,-1,-2,-1))\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"distinct-points-binary64-collision\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"intersections(circle((0,0),1),conic(5,-6,5,0,0,-8+3e-40))\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"nonempty-irreducible-quartic-remains-unresolved\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"intersections(circle((0,0),1),conic(5,-6,5,0,0,-8+6e-20))\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"direct-rotated-tangency\", \"method\": \"tools/call\", \"params\": {\"name\": \"geometry\", \"arguments\": {\"op\": \"conicIntersections\", \"first\": {\"quadratic\": {\"a\": 1, \"b\": 0, \"c\": 1, \"d\": 0, \"e\": 0, \"f\": -1}}, \"second\": {\"quadratic\": {\"a\": 5, \"b\": -6, \"c\": 5, \"d\": 0, \"e\": 0, \"f\": -8}}, \"tolerance\": 0.1}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"direct-rational-cardinal\", \"method\": \"tools/call\", \"params\": {\"name\": \"geometry\", \"arguments\": {\"op\": \"conicIntersections\", \"first\": {\"quadratic\": {\"a\": 1, \"b\": 0, \"c\": 1, \"d\": 0, \"e\": 0, \"f\": -1}}, \"second\": {\"quadratic\": {\"a\": 5, \"b\": -6, \"c\": 5, \"d\": 0, \"e\": 0, \"f\": -5}}, \"tolerance\": 0.1}}}\n",
+        "startedAt": "2026-12-31T04:20:53.096094+00:00",
+        "exitCode": 0,
+        "stdout": "{\"id\":\"initialize\",\"jsonrpc\":\"2.0\",\"result\":{\"capabilities\":{\"tools\":{\"listChanged\":false}},\"instructions\":\"Offline math and editable documents through Axiom's shared engine. Inspect convergence, residuals, domains and diagnostics. Rendered images are not editable documents. Existing file saves require revision preconditions. Recognition results require review before calculation.\",\"protocolVersion\":\"2025-11-25\",\"serverInfo\":{\"name\":\"axiom-mcp\",\"title\":\"Axiom\",\"version\":\"0.1.0-beta.1\"}}}\n{\"id\":\"version\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"build\\\":58,\\\"major\\\":0,\\\"minor\\\":1,\\\"patch\\\":0,\\\"prerelease\\\":[\\\"beta\\\",\\\"1\\\"],\\\"product\\\":\\\"Axiom\\\"}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"build\":58,\"major\":0,\"minor\":1,\"patch\":0,\"prerelease\":[\"beta\",\"1\"],\"product\":\"Axiom\"}}}\n{\"id\":\"rotated-ellipse-scaled-near-four\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"non_convergence\\\",\\\"message\\\":\\\"The general conic's exact coefficient ratios cannot be represented by the numerical intersection backend; no coincident, empty, or finite result was inferred from rounded coefficients.\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"non_convergence\",\"message\":\"The general conic's exact coefficient ratios cannot be represented by the numerical intersection backend; no coincident, empty, or finite result was inferred from rounded coefficients.\"}}}}\n{\"id\":\"rotated-ellipse-near-reversed\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"non_convergence\\\",\\\"message\\\":\\\"The general conic's exact coefficient ratios cannot be represented by the numerical intersection backend; no coincident, empty, or finite result was inferred from rounded coefficients.\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"non_convergence\",\"message\":\"The general conic's exact coefficient ratios cannot be represented by the numerical intersection backend; no coincident, empty, or finite result was inferred from rounded coefficients.\"}}}}\n{\"id\":\"rotated-ellipse-near-four\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"non_convergence\\\",\\\"message\\\":\\\"The general conic's exact coefficient ratios cannot be represented by the numerical intersection backend; no coincident, empty, or finite result was inferred from rounded coefficients.\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"non_convergence\",\"message\":\"The general conic's exact coefficient ratios cannot be represented by the numerical intersection backend; no coincident, empty, or finite result was inferred from rounded coefficients.\"}}}}\n{\"id\":\"rotated-ellipse-near-empty\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"non_convergence\\\",\\\"message\\\":\\\"The general conic's exact coefficient ratios cannot be represented by the numerical intersection backend; no coincident, empty, or finite result was inferred from rounded coefficients.\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"non_convergence\",\"message\":\"The general conic's exact coefficient ratios cannot be represented by the numerical intersection backend; no coincident, empty, or finite result was inferred from rounded coefficients.\"}}}}\n{\"id\":\"rotated-hyperbola-near-four\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"non_convergence\\\",\\\"message\\\":\\\"The general conic's exact coefficient ratios cannot be represented by the numerical intersection backend; no coincident, empty, or finite result was inferred from rounded coefficients.\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"non_convergence\",\"message\":\"The general conic's exact coefficient ratios cannot be represented by the numerical intersection backend; no coincident, empty, or finite result was inferred from rounded coefficients.\"}}}}\n{\"id\":\"leading-coefficient-artifact-rejection\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"exact\\\":true,\\\"text\\\":\\\"[(-1, -1)]\\\",\\\"value\\\":{\\\"list\\\":{\\\"_0\\\":[{\\\"point\\\":{\\\"_0\\\":{\\\"coordinates\\\":[{\\\"exact\\\":{\\\"_0\\\":{\\\"denominator\\\":\\\"1\\\",\\\"numerator\\\":\\\"-1\\\"}}},{\\\"exact\\\":{\\\"_0\\\":{\\\"denominator\\\":\\\"1\\\",\\\"numerator\\\":\\\"-1\\\"}}}]}}}]}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"exact\":true,\"text\":\"[(-1, -1)]\",\"value\":{\"list\":{\"_0\":[{\"point\":{\"_0\":{\"coordinates\":[{\"exact\":{\"_0\":{\"denominator\":\"1\",\"numerator\":\"-1\"}}},{\"exact\":{\"_0\":{\"denominator\":\"1\",\"numerator\":\"-1\"}}}]}}}]}}}}}\n{\"id\":\"rotated-hyperbola-tangent-two\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"exact\\\":false,\\\"text\\\":\\\"[(-0.707106781186548, -0.707106781186547), (0.707106781186548, 0.707106781186547)]\\\",\\\"value\\\":{\\\"list\\\":{\\\"_0\\\":[{\\\"point\\\":{\\\"_0\\\":{\\\"coordinates\\\":[{\\\"real\\\":{\\\"_0\\\":-0.7071067811865481}},{\\\"real\\\":{\\\"_0\\\":-0.7071067811865469}}]}}},{\\\"point\\\":{\\\"_0\\\":{\\\"coordinates\\\":[{\\\"real\\\":{\\\"_0\\\":0.7071067811865481}},{\\\"real\\\":{\\\"_0\\\":0.7071067811865469}}]}}}]}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"exact\":false,\"text\":\"[(-0.707106781186548, -0.707106781186547), (0.707106781186548, 0.707106781186547)]\",\"value\":{\"list\":{\"_0\":[{\"point\":{\"_0\":{\"coordinates\":[{\"real\":{\"_0\":-0.7071067811865481}},{\"real\":{\"_0\":-0.7071067811865469}}]}}},{\"point\":{\"_0\":{\"coordinates\":[{\"real\":{\"_0\":0.7071067811865481}},{\"real\":{\"_0\":0.7071067811865469}}]}}}]}}}}}\n{\"id\":\"rotated-ellipse-rational-cardinal\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"exact\\\":false,\\\"text\\\":\\\"[(-1, -3.23117426778526E-27), (0, -1), (0, 1), (1, 3.23117426778526E-27)]\\\",\\\"value\\\":{\\\"list\\\":{\\\"_0\\\":[{\\\"point\\\":{\\\"_0\\\":{\\\"coordinates\\\":[{\\\"real\\\":{\\\"_0\\\":-1}},{\\\"real\\\":{\\\"_0\\\":-3.2311742677852644e-27}}]}}},{\\\"point\\\":{\\\"_0\\\":{\\\"coordinates\\\":[{\\\"real\\\":{\\\"_0\\\":0}},{\\\"real\\\":{\\\"_0\\\":-1}}]}}},{\\\"point\\\":{\\\"_0\\\":{\\\"coordinates\\\":[{\\\"real\\\":{\\\"_0\\\":0}},{\\\"real\\\":{\\\"_0\\\":1}}]}}},{\\\"point\\\":{\\\"_0\\\":{\\\"coordinates\\\":[{\\\"real\\\":{\\\"_0\\\":1}},{\\\"real\\\":{\\\"_0\\\":3.2311742677852644e-27}}]}}}]}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"exact\":false,\"text\":\"[(-1, -3.23117426778526E-27), (0, -1), (0, 1), (1, 3.23117426778526E-27)]\",\"value\":{\"list\":{\"_0\":[{\"point\":{\"_0\":{\"coordinates\":[{\"real\":{\"_0\":-1}},{\"real\":{\"_0\":-3.2311742677852644e-27}}]}}},{\"point\":{\"_0\":{\"coordinates\":[{\"real\":{\"_0\":0}},{\"real\":{\"_0\":-1}}]}}},{\"point\":{\"_0\":{\"coordinates\":[{\"real\":{\"_0\":0}},{\"real\":{\"_0\":1}}]}}},{\"point\":{\"_0\":{\"coordinates\":[{\"real\":{\"_0\":1}},{\"real\":{\"_0\":3.2311742677852644e-27}}]}}}]}}}}}\n{\"id\":\"rotated-ellipse-tangent-two\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"exact\\\":false,\\\"text\\\":\\\"[(-0.707106781186548, 0.707106781186547), (0.707106781186548, -0.707106781186547)]\\\",\\\"value\\\":{\\\"list\\\":{\\\"_0\\\":[{\\\"point\\\":{\\\"_0\\\":{\\\"coordinates\\\":[{\\\"real\\\":{\\\"_0\\\":-0.7071067811865481}},{\\\"real\\\":{\\\"_0\\\":0.7071067811865469}}]}}},{\\\"point\\\":{\\\"_0\\\":{\\\"coordinates\\\":[{\\\"real\\\":{\\\"_0\\\":0.7071067811865481}},{\\\"real\\\":{\\\"_0\\\":-0.7071067811865469}}]}}}]}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"exact\":false,\"text\":\"[(-0.707106781186548, 0.707106781186547), (0.707106781186548, -0.707106781186547)]\",\"value\":{\"list\":{\"_0\":[{\"point\":{\"_0\":{\"coordinates\":[{\"real\":{\"_0\":-0.7071067811865481}},{\"real\":{\"_0\":0.7071067811865469}}]}}},{\"point\":{\"_0\":{\"coordinates\":[{\"real\":{\"_0\":0.7071067811865481}},{\"real\":{\"_0\":-0.7071067811865469}}]}}}]}}}}}\n{\"id\":\"oblique-translated-ellipse-circle\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"exact\\\":false,\\\"text\\\":\\\"[(-2.51918358845308, -0.860612308660186), (-1.31918358845308, 0.739387691339814), (5.31918358845309, -6.73938769133981), (6.51918358845308, -5.13938769133981)]\\\",\\\"value\\\":{\\\"list\\\":{\\\"_0\\\":[{\\\"point\\\":{\\\"_0\\\":{\\\"coordinates\\\":[{\\\"real\\\":{\\\"_0\\\":-2.519183588453085}},{\\\"real\\\":{\\\"_0\\\":-0.8606123086601859}}]}}},{\\\"point\\\":{\\\"_0\\\":{\\\"coordinates\\\":[{\\\"real\\\":{\\\"_0\\\":-1.319183588453085}},{\\\"real\\\":{\\\"_0\\\":0.7393876913398137}}]}}},{\\\"point\\\":{\\\"_0\\\":{\\\"coordinates\\\":[{\\\"real\\\":{\\\"_0\\\":5.319183588453087}},{\\\"real\\\":{\\\"_0\\\":-6.739387691339812}}]}}},{\\\"point\\\":{\\\"_0\\\":{\\\"coordinates\\\":[{\\\"real\\\":{\\\"_0\\\":6.519183588453085}},{\\\"real\\\":{\\\"_0\\\":-5.139387691339814}}]}}}]}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"exact\":false,\"text\":\"[(-2.51918358845308, -0.860612308660186), (-1.31918358845308, 0.739387691339814), (5.31918358845309, -6.73938769133981), (6.51918358845308, -5.13938769133981)]\",\"value\":{\"list\":{\"_0\":[{\"point\":{\"_0\":{\"coordinates\":[{\"real\":{\"_0\":-2.519183588453085}},{\"real\":{\"_0\":-0.8606123086601859}}]}}},{\"point\":{\"_0\":{\"coordinates\":[{\"real\":{\"_0\":-1.319183588453085}},{\"real\":{\"_0\":0.7393876913398137}}]}}},{\"point\":{\"_0\":{\"coordinates\":[{\"real\":{\"_0\":5.319183588453087}},{\"real\":{\"_0\":-6.739387691339812}}]}}},{\"point\":{\"_0\":{\"coordinates\":[{\"real\":{\"_0\":6.519183588453085}},{\"real\":{\"_0\":-5.139387691339814}}]}}}]}}}}}\n{\"id\":\"cross-field-spurious-pair-rejection\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"exact\\\":false,\\\"text\\\":\\\"[(-1.73205080756888, 1.73205080756888), (-1.4142135623731, -1.4142135623731), (1.4142135623731, 1.4142135623731), (1.73205080756888, -1.73205080756888)]\\\",\\\"value\\\":{\\\"list\\\":{\\\"_0\\\":[{\\\"point\\\":{\\\"_0\\\":{\\\"coordinates\\\":[{\\\"real\\\":{\\\"_0\\\":-1.7320508075688774}},{\\\"real\\\":{\\\"_0\\\":1.7320508075688774}}]}}},{\\\"point\\\":{\\\"_0\\\":{\\\"coordinates\\\":[{\\\"real\\\":{\\\"_0\\\":-1.414213562373095}},{\\\"real\\\":{\\\"_0\\\":-1.414213562373095}}]}}},{\\\"point\\\":{\\\"_0\\\":{\\\"coordinates\\\":[{\\\"real\\\":{\\\"_0\\\":1.4142135623730951}},{\\\"real\\\":{\\\"_0\\\":1.4142135623730951}}]}}},{\\\"point\\\":{\\\"_0\\\":{\\\"coordinates\\\":[{\\\"real\\\":{\\\"_0\\\":1.7320508075688774}},{\\\"real\\\":{\\\"_0\\\":-1.7320508075688774}}]}}}]}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"exact\":false,\"text\":\"[(-1.73205080756888, 1.73205080756888), (-1.4142135623731, -1.4142135623731), (1.4142135623731, 1.4142135623731), (1.73205080756888, -1.73205080756888)]\",\"value\":{\"list\":{\"_0\":[{\"point\":{\"_0\":{\"coordinates\":[{\"real\":{\"_0\":-1.7320508075688774}},{\"real\":{\"_0\":1.7320508075688774}}]}}},{\"point\":{\"_0\":{\"coordinates\":[{\"real\":{\"_0\":-1.414213562373095}},{\"real\":{\"_0\":-1.414213562373095}}]}}},{\"point\":{\"_0\":{\"coordinates\":[{\"real\":{\"_0\":1.4142135623730951}},{\"real\":{\"_0\":1.4142135623730951}}]}}},{\"point\":{\"_0\":{\"coordinates\":[{\"real\":{\"_0\":1.7320508075688774}},{\"real\":{\"_0\":-1.7320508075688774}}]}}}]}}}}}\n{\"id\":\"independent-quadratic-fields\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"exact\\\":false,\\\"text\\\":\\\"[(-1.4142135623731, -1.73205080756888), (-1.4142135623731, 1.73205080756888), (1.4142135623731, -1.73205080756888), (1.4142135623731, 1.73205080756888)]\\\",\\\"value\\\":{\\\"list\\\":{\\\"_0\\\":[{\\\"point\\\":{\\\"_0\\\":{\\\"coordinates\\\":[{\\\"real\\\":{\\\"_0\\\":-1.414213562373095}},{\\\"real\\\":{\\\"_0\\\":-1.7320508075688774}}]}}},{\\\"point\\\":{\\\"_0\\\":{\\\"coordinates\\\":[{\\\"real\\\":{\\\"_0\\\":-1.414213562373095}},{\\\"real\\\":{\\\"_0\\\":1.7320508075688774}}]}}},{\\\"point\\\":{\\\"_0\\\":{\\\"coordinates\\\":[{\\\"real\\\":{\\\"_0\\\":1.414213562373095}},{\\\"real\\\":{\\\"_0\\\":-1.7320508075688774}}]}}},{\\\"point\\\":{\\\"_0\\\":{\\\"coordinates\\\":[{\\\"real\\\":{\\\"_0\\\":1.414213562373095}},{\\\"real\\\":{\\\"_0\\\":1.7320508075688774}}]}}}]}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"exact\":false,\"text\":\"[(-1.4142135623731, -1.73205080756888), (-1.4142135623731, 1.73205080756888), (1.4142135623731, -1.73205080756888), (1.4142135623731, 1.73205080756888)]\",\"value\":{\"list\":{\"_0\":[{\"point\":{\"_0\":{\"coordinates\":[{\"real\":{\"_0\":-1.414213562373095}},{\"real\":{\"_0\":-1.7320508075688774}}]}}},{\"point\":{\"_0\":{\"coordinates\":[{\"real\":{\"_0\":-1.414213562373095}},{\"real\":{\"_0\":1.7320508075688774}}]}}},{\"point\":{\"_0\":{\"coordinates\":[{\"real\":{\"_0\":1.414213562373095}},{\"real\":{\"_0\":-1.7320508075688774}}]}}},{\"point\":{\"_0\":{\"coordinates\":[{\"real\":{\"_0\":1.414213562373095}},{\"real\":{\"_0\":1.7320508075688774}}]}}}]}}}}}\n{\"id\":\"crossed-parabolas\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"exact\\\":false,\\\"text\\\":\\\"[(0, 0), (1, 1)]\\\",\\\"value\\\":{\\\"list\\\":{\\\"_0\\\":[{\\\"point\\\":{\\\"_0\\\":{\\\"coordinates\\\":[{\\\"real\\\":{\\\"_0\\\":0}},{\\\"real\\\":{\\\"_0\\\":0}}]}}},{\\\"point\\\":{\\\"_0\\\":{\\\"coordinates\\\":[{\\\"real\\\":{\\\"_0\\\":1}},{\\\"real\\\":{\\\"_0\\\":1}}]}}}]}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"exact\":false,\"text\":\"[(0, 0), (1, 1)]\",\"value\":{\"list\":{\"_0\":[{\"point\":{\"_0\":{\"coordinates\":[{\"real\":{\"_0\":0}},{\"real\":{\"_0\":0}}]}}},{\"point\":{\"_0\":{\"coordinates\":[{\"real\":{\"_0\":1}},{\"real\":{\"_0\":1}}]}}}]}}}}}\n{\"id\":\"shared-field-different-radicands\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"exact\\\":false,\\\"text\\\":\\\"[(-1.4142135623731, -2.82842712474619), (-1.4142135623731, 0), (1.4142135623731, 0), (1.4142135623731, 2.82842712474619)]\\\",\\\"value\\\":{\\\"list\\\":{\\\"_0\\\":[{\\\"point\\\":{\\\"_0\\\":{\\\"coordinates\\\":[{\\\"real\\\":{\\\"_0\\\":-1.414213562373095}},{\\\"real\\\":{\\\"_0\\\":-2.82842712474619}}]}}},{\\\"point\\\":{\\\"_0\\\":{\\\"coordinates\\\":[{\\\"real\\\":{\\\"_0\\\":-1.414213562373095}},{\\\"real\\\":{\\\"_0\\\":0}}]}}},{\\\"point\\\":{\\\"_0\\\":{\\\"coordinates\\\":[{\\\"real\\\":{\\\"_0\\\":1.414213562373095}},{\\\"real\\\":{\\\"_0\\\":0}}]}}},{\\\"point\\\":{\\\"_0\\\":{\\\"coordinates\\\":[{\\\"real\\\":{\\\"_0\\\":1.414213562373095}},{\\\"real\\\":{\\\"_0\\\":2.82842712474619}}]}}}]}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"exact\":false,\"text\":\"[(-1.4142135623731, -2.82842712474619), (-1.4142135623731, 0), (1.4142135623731, 0), (1.4142135623731, 2.82842712474619)]\",\"value\":{\"list\":{\"_0\":[{\"point\":{\"_0\":{\"coordinates\":[{\"real\":{\"_0\":-1.414213562373095}},{\"real\":{\"_0\":-2.82842712474619}}]}}},{\"point\":{\"_0\":{\"coordinates\":[{\"real\":{\"_0\":-1.414213562373095}},{\"real\":{\"_0\":0}}]}}},{\"point\":{\"_0\":{\"coordinates\":[{\"real\":{\"_0\":1.414213562373095}},{\"real\":{\"_0\":0}}]}}},{\"point\":{\"_0\":{\"coordinates\":[{\"real\":{\"_0\":1.414213562373095}},{\"real\":{\"_0\":2.82842712474619}}]}}}]}}}}}\n{\"id\":\"closed-upper-arc-near-pair\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"non_convergence\\\",\\\"message\\\":\\\"The general conic's exact coefficient ratios cannot be represented by the numerical intersection backend; no coincident, empty, or finite result was inferred from rounded coefficients.\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"non_convergence\",\"message\":\"The general conic's exact coefficient ratios cannot be represented by the numerical intersection backend; no coincident, empty, or finite result was inferred from rounded coefficients.\"}}}}\n{\"id\":\"two-oblique-translated-ellipses\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"exact\\\":false,\\\"text\\\":\\\"[(-2.51918358845308, -0.860612308660187), (-1.31918358845308, 0.739387691339814), (5.31918358845308, -6.73938769133981), (6.51918358845309, -5.13938769133982)]\\\",\\\"value\\\":{\\\"list\\\":{\\\"_0\\\":[{\\\"point\\\":{\\\"_0\\\":{\\\"coordinates\\\":[{\\\"real\\\":{\\\"_0\\\":-2.519183588453085}},{\\\"real\\\":{\\\"_0\\\":-0.8606123086601868}}]}}},{\\\"point\\\":{\\\"_0\\\":{\\\"coordinates\\\":[{\\\"real\\\":{\\\"_0\\\":-1.3191835884530845}},{\\\"real\\\":{\\\"_0\\\":0.7393876913398135}}]}}},{\\\"point\\\":{\\\"_0\\\":{\\\"coordinates\\\":[{\\\"real\\\":{\\\"_0\\\":5.319183588453082}},{\\\"real\\\":{\\\"_0\\\":-6.7393876913398145}}]}}},{\\\"point\\\":{\\\"_0\\\":{\\\"coordinates\\\":[{\\\"real\\\":{\\\"_0\\\":6.519183588453086}},{\\\"real\\\":{\\\"_0\\\":-5.139387691339815}}]}}}]}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"exact\":false,\"text\":\"[(-2.51918358845308, -0.860612308660187), (-1.31918358845308, 0.739387691339814), (5.31918358845308, -6.73938769133981), (6.51918358845309, -5.13938769133982)]\",\"value\":{\"list\":{\"_0\":[{\"point\":{\"_0\":{\"coordinates\":[{\"real\":{\"_0\":-2.519183588453085}},{\"real\":{\"_0\":-0.8606123086601868}}]}}},{\"point\":{\"_0\":{\"coordinates\":[{\"real\":{\"_0\":-1.3191835884530845}},{\"real\":{\"_0\":0.7393876913398135}}]}}},{\"point\":{\"_0\":{\"coordinates\":[{\"real\":{\"_0\":5.319183588453082}},{\"real\":{\"_0\":-6.7393876913398145}}]}}},{\"point\":{\"_0\":{\"coordinates\":[{\"real\":{\"_0\":6.519183588453086}},{\"real\":{\"_0\":-5.139387691339815}}]}}}]}}}}}\n{\"id\":\"distinct-points-binary64-collision\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"non_convergence\\\",\\\"message\\\":\\\"The general conic's exact coefficient ratios cannot be represented by the numerical intersection backend; no coincident, empty, or finite result was inferred from rounded coefficients.\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"non_convergence\",\"message\":\"The general conic's exact coefficient ratios cannot be represented by the numerical intersection backend; no coincident, empty, or finite result was inferred from rounded coefficients.\"}}}}\n{\"id\":\"quarter-arc-includes-both-endpoints\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"operation_error\\\",\\\"message\\\":\\\"Intersection supports points, lines, segments, rays, circles, and conics.\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"operation_error\",\"message\":\"Intersection supports points, lines, segments, rays, circles, and conics.\"}}}}\n{\"id\":\"arc-closed-tangent-endpoint\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"operation_error\\\",\\\"message\\\":\\\"Intersection supports points, lines, segments, rays, circles, and conics.\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"operation_error\",\"message\":\"Intersection supports points, lines, segments, rays, circles, and conics.\"}}}}\n{\"id\":\"singleton-arc-keeps-one-endpoint\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"operation_error\\\",\\\"message\\\":\\\"Intersection supports points, lines, segments, rays, circles, and conics.\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"operation_error\",\"message\":\"Intersection supports points, lines, segments, rays, circles, and conics.\"}}}}\n{\"id\":\"direct-rotated-tangency\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"maximumNormalizedResidual\\\":0,\\\"method\\\":\\\"Two coordinate resultants, derivative-isolated real roots, back-substitution and Newton refinement\\\",\\\"notes\\\":[\\\"Float64 numerical candidates validated against both conics; points closer than the requested tolerance may be unresolved. No symbolic completeness certificate is claimed.\\\"],\\\"points\\\":[{\\\"x\\\":-0.7071067811865481,\\\"y\\\":0.7071067811865469},{\\\"x\\\":0.7071067811865481,\\\"y\\\":-0.7071067811865469}],\\\"tolerance\\\":0.1}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"maximumNormalizedResidual\":0,\"method\":\"Two coordinate resultants, derivative-isolated real roots, back-substitution and Newton refinement\",\"notes\":[\"Float64 numerical candidates validated against both conics; points closer than the requested tolerance may be unresolved. No symbolic completeness certificate is claimed.\"],\"points\":[{\"x\":-0.7071067811865481,\"y\":0.7071067811865469},{\"x\":0.7071067811865481,\"y\":-0.7071067811865469}],\"tolerance\":0.1}}}\n{\"id\":\"direct-rational-cardinal\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"maximumNormalizedResidual\\\":0,\\\"method\\\":\\\"Two coordinate resultants, derivative-isolated real roots, back-substitution and Newton refinement\\\",\\\"notes\\\":[\\\"Float64 numerical candidates validated against both conics; points closer than the requested tolerance may be unresolved. No symbolic completeness certificate is claimed.\\\"],\\\"points\\\":[{\\\"x\\\":-1,\\\"y\\\":-3.2311742677852644e-27},{\\\"x\\\":1,\\\"y\\\":3.2311742677852644e-27}],\\\"tolerance\\\":0.1}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"maximumNormalizedResidual\":0,\"method\":\"Two coordinate resultants, derivative-isolated real roots, back-substitution and Newton refinement\",\"notes\":[\"Float64 numerical candidates validated against both conics; points closer than the requested tolerance may be unresolved. No symbolic completeness certificate is claimed.\"],\"points\":[{\"x\":-1,\"y\":-3.2311742677852644e-27},{\"x\":1,\"y\":3.2311742677852644e-27}],\"tolerance\":0.1}}}\n{\"id\":\"true-shared-component\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"operation_error\\\",\\\"message\\\":\\\"These objects have infinitely many intersection points.\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"operation_error\",\"message\":\"These objects have infinitely many intersection points.\"}}}}\n{\"id\":\"nonempty-irreducible-quartic-remains-unresolved\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"non_convergence\\\",\\\"message\\\":\\\"The general conic's exact coefficient ratios cannot be represented by the numerical intersection backend; no coincident, empty, or finite result was inferred from rounded coefficients.\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"non_convergence\",\"message\":\"The general conic's exact coefficient ratios cannot be represented by the numerical intersection backend; no coincident, empty, or finite result was inferred from rounded coefficients.\"}}}}\n{\"id\":\"quarter-arc-excludes-supporting-circle\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"non_convergence\\\",\\\"message\\\":\\\"The general conic's exact coefficient ratios cannot be represented by the numerical intersection backend; no coincident, empty, or finite result was inferred from rounded coefficients.\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"non_convergence\",\"message\":\"The general conic's exact coefficient ratios cannot be represented by the numerical intersection backend; no coincident, empty, or finite result was inferred from rounded coefficients.\"}}}}\n",
+        "stderr": "",
+        "finishedAt": "2026-12-31T04:20:53.134751+00:00",
+        "elapsedMilliseconds": 38.67104899836704
+      }
+    }
+  },
+  "results": [
+    {
+      "id": "rotated-ellipse-near-four",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "intersections(circle((0,0),1),conic(5,-6,5,0,0,-8+3e-20))"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "list": [
+            {
+              "point": [
+                {
+                  "numeric": "-0.707106781236547524399076595151882670473831617074520706029114020988241748466432370241540146990183499174069653955619954975755255284303290621274404477215",
+                  "maxULPs": 1,
+                  "scalarType": "real"
+                },
+                {
+                  "numeric": "0.707106781136547524399076595151882670473831617074520706029114020988241748466432370241540146990183499174069653955619954975755255284303290621274404477215",
+                  "maxULPs": 1,
+                  "scalarType": "real"
+                }
+              ]
+            },
+            {
+              "point": [
+                {
+                  "numeric": "-0.707106781136547524399076595151882670473831617074520706029114020988241748466432370241540146990183499174069653955619954975755255284303290621274404477215",
+                  "maxULPs": 1,
+                  "scalarType": "real"
+                },
+                {
+                  "numeric": "0.707106781236547524399076595151882670473831617074520706029114020988241748466432370241540146990183499174069653955619954975755255284303290621274404477215",
+                  "maxULPs": 1,
+                  "scalarType": "real"
+                }
+              ]
+            },
+            {
+              "point": [
+                {
+                  "numeric": "0.707106781136547524399076595151882670473831617074520706029114020988241748466432370241540146990183499174069653955619954975755255284303290621274404477215",
+                  "maxULPs": 1,
+                  "scalarType": "real"
+                },
+                {
+                  "numeric": "-0.707106781236547524399076595151882670473831617074520706029114020988241748466432370241540146990183499174069653955619954975755255284303290621274404477215",
+                  "maxULPs": 1,
+                  "scalarType": "real"
+                }
+              ]
+            },
+            {
+              "point": [
+                {
+                  "numeric": "0.707106781236547524399076595151882670473831617074520706029114020988241748466432370241540146990183499174069653955619954975755255284303290621274404477215",
+                  "maxULPs": 1,
+                  "scalarType": "real"
+                },
+                {
+                  "numeric": "-0.707106781136547524399076595151882670473831617074520706029114020988241748466432370241540146990183499174069653955619954975755255284303290621274404477215",
+                  "maxULPs": 1,
+                  "scalarType": "real"
+                }
+              ]
+            }
+          ]
+        },
+        "exact": false
+      },
+      "analyticReference": "On x²+y²=1, the second equation is (x+y)²=δ², δ=10^-10. Thus x=(sδ+t√(2-δ²))/2, y=(sδ-t√(2-δ²))/2 for s,t∈{-1,1}. The four distinct points are separated before binary64 projection. 150-digit Decimal square roots generate the fixed coordinates.",
+      "cli": {
+        "error": {
+          "code": "non_convergence",
+          "message": "The general conic's exact coefficient ratios cannot be represented by the numerical intersection backend; no coincident, empty, or finite result was inferred from rounded coefficients."
+        },
+        "ok": false
+      },
+      "mcp": {
+        "id": "rotated-ellipse-near-four",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"code\":\"non_convergence\",\"message\":\"The general conic's exact coefficient ratios cannot be represented by the numerical intersection backend; no coincident, empty, or finite result was inferred from rounded coefficients.\"}",
+              "type": "text"
+            }
+          ],
+          "isError": true,
+          "structuredContent": {
+            "error": {
+              "code": "non_convergence",
+              "message": "The general conic's exact coefficient ratios cannot be represented by the numerical intersection backend; no coincident, empty, or finite result was inferred from rounded coefficients."
+            }
+          }
+        }
+      },
+      "cliPassed": false,
+      "mcpPassed": false,
+      "cliIssues": [
+        "Unexpected mathematical operation error: {'code': 'non_convergence', 'message': \"The general conic's exact coefficient ratios cannot be represented by the numerical intersection backend; no coincident, empty, or finite result was inferred from rounded coefficients.\"}"
+      ],
+      "mcpIssues": [
+        "Unexpected mathematical operation error: {'code': 'non_convergence', 'message': \"The general conic's exact coefficient ratios cannot be represented by the numerical intersection backend; no coincident, empty, or finite result was inferred from rounded coefficients.\"}"
+      ]
+    },
+    {
+      "id": "rotated-ellipse-near-reversed",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "intersections(conic(5,-6,5,0,0,-8+3e-20),circle((0,0),1))"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "list": [
+            {
+              "point": [
+                {
+                  "numeric": "-0.707106781236547524399076595151882670473831617074520706029114020988241748466432370241540146990183499174069653955619954975755255284303290621274404477215",
+                  "maxULPs": 1,
+                  "scalarType": "real"
+                },
+                {
+                  "numeric": "0.707106781136547524399076595151882670473831617074520706029114020988241748466432370241540146990183499174069653955619954975755255284303290621274404477215",
+                  "maxULPs": 1,
+                  "scalarType": "real"
+                }
+              ]
+            },
+            {
+              "point": [
+                {
+                  "numeric": "-0.707106781136547524399076595151882670473831617074520706029114020988241748466432370241540146990183499174069653955619954975755255284303290621274404477215",
+                  "maxULPs": 1,
+                  "scalarType": "real"
+                },
+                {
+                  "numeric": "0.707106781236547524399076595151882670473831617074520706029114020988241748466432370241540146990183499174069653955619954975755255284303290621274404477215",
+                  "maxULPs": 1,
+                  "scalarType": "real"
+                }
+              ]
+            },
+            {
+              "point": [
+                {
+                  "numeric": "0.707106781136547524399076595151882670473831617074520706029114020988241748466432370241540146990183499174069653955619954975755255284303290621274404477215",
+                  "maxULPs": 1,
+                  "scalarType": "real"
+                },
+                {
+                  "numeric": "-0.707106781236547524399076595151882670473831617074520706029114020988241748466432370241540146990183499174069653955619954975755255284303290621274404477215",
+                  "maxULPs": 1,
+                  "scalarType": "real"
+                }
+              ]
+            },
+            {
+              "point": [
+                {
+                  "numeric": "0.707106781236547524399076595151882670473831617074520706029114020988241748466432370241540146990183499174069653955619954975755255284303290621274404477215",
+                  "maxULPs": 1,
+                  "scalarType": "real"
+                },
+                {
+                  "numeric": "-0.707106781136547524399076595151882670473831617074520706029114020988241748466432370241540146990183499174069653955619954975755255284303290621274404477215",
+                  "maxULPs": 1,
+                  "scalarType": "real"
+                }
+              ]
+            }
+          ]
+        },
+        "exact": false
+      },
+      "analyticReference": "On x²+y²=1, the second equation is (x+y)²=δ², δ=10^-10. Thus x=(sδ+t√(2-δ²))/2, y=(sδ-t√(2-δ²))/2 for s,t∈{-1,1}. The four distinct points are separated before binary64 projection. 150-digit Decimal square roots generate the fixed coordinates. Reversing arguments preserves the set and ordering.",
+      "cli": {
+        "error": {
+          "code": "non_convergence",
+          "message": "The general conic's exact coefficient ratios cannot be represented by the numerical intersection backend; no coincident, empty, or finite result was inferred from rounded coefficients."
+        },
+        "ok": false
+      },
+      "mcp": {
+        "id": "rotated-ellipse-near-reversed",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"code\":\"non_convergence\",\"message\":\"The general conic's exact coefficient ratios cannot be represented by the numerical intersection backend; no coincident, empty, or finite result was inferred from rounded coefficients.\"}",
+              "type": "text"
+            }
+          ],
+          "isError": true,
+          "structuredContent": {
+            "error": {
+              "code": "non_convergence",
+              "message": "The general conic's exact coefficient ratios cannot be represented by the numerical intersection backend; no coincident, empty, or finite result was inferred from rounded coefficients."
+            }
+          }
+        }
+      },
+      "cliPassed": false,
+      "mcpPassed": false,
+      "cliIssues": [
+        "Unexpected mathematical operation error: {'code': 'non_convergence', 'message': \"The general conic's exact coefficient ratios cannot be represented by the numerical intersection backend; no coincident, empty, or finite result was inferred from rounded coefficients.\"}"
+      ],
+      "mcpIssues": [
+        "Unexpected mathematical operation error: {'code': 'non_convergence', 'message': \"The general conic's exact coefficient ratios cannot be represented by the numerical intersection backend; no coincident, empty, or finite result was inferred from rounded coefficients.\"}"
+      ]
+    },
+    {
+      "id": "rotated-ellipse-scaled-near-four",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "intersections(circle((0,0),1),conic(5e200,-6e200,5e200,0,0,-8e200+3e180))"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "list": [
+            {
+              "point": [
+                {
+                  "numeric": "-0.707106781236547524399076595151882670473831617074520706029114020988241748466432370241540146990183499174069653955619954975755255284303290621274404477215",
+                  "maxULPs": 1,
+                  "scalarType": "real"
+                },
+                {
+                  "numeric": "0.707106781136547524399076595151882670473831617074520706029114020988241748466432370241540146990183499174069653955619954975755255284303290621274404477215",
+                  "maxULPs": 1,
+                  "scalarType": "real"
+                }
+              ]
+            },
+            {
+              "point": [
+                {
+                  "numeric": "-0.707106781136547524399076595151882670473831617074520706029114020988241748466432370241540146990183499174069653955619954975755255284303290621274404477215",
+                  "maxULPs": 1,
+                  "scalarType": "real"
+                },
+                {
+                  "numeric": "0.707106781236547524399076595151882670473831617074520706029114020988241748466432370241540146990183499174069653955619954975755255284303290621274404477215",
+                  "maxULPs": 1,
+                  "scalarType": "real"
+                }
+              ]
+            },
+            {
+              "point": [
+                {
+                  "numeric": "0.707106781136547524399076595151882670473831617074520706029114020988241748466432370241540146990183499174069653955619954975755255284303290621274404477215",
+                  "maxULPs": 1,
+                  "scalarType": "real"
+                },
+                {
+                  "numeric": "-0.707106781236547524399076595151882670473831617074520706029114020988241748466432370241540146990183499174069653955619954975755255284303290621274404477215",
+                  "maxULPs": 1,
+                  "scalarType": "real"
+                }
+              ]
+            },
+            {
+              "point": [
+                {
+                  "numeric": "0.707106781236547524399076595151882670473831617074520706029114020988241748466432370241540146990183499174069653955619954975755255284303290621274404477215",
+                  "maxULPs": 1,
+                  "scalarType": "real"
+                },
+                {
+                  "numeric": "-0.707106781136547524399076595151882670473831617074520706029114020988241748466432370241540146990183499174069653955619954975755255284303290621274404477215",
+                  "maxULPs": 1,
+                  "scalarType": "real"
+                }
+              ]
+            }
+          ]
+        },
+        "exact": false
+      },
+      "analyticReference": "On x²+y²=1, the second equation is (x+y)²=δ², δ=10^-10. Thus x=(sδ+t√(2-δ²))/2, y=(sδ-t√(2-δ²))/2 for s,t∈{-1,1}. The four distinct points are separated before binary64 projection. 150-digit Decimal square roots generate the fixed coordinates. Multiplication of the entire second equation by 10^200 does not change its locus.",
+      "cli": {
+        "error": {
+          "code": "non_convergence",
+          "message": "The general conic's exact coefficient ratios cannot be represented by the numerical intersection backend; no coincident, empty, or finite result was inferred from rounded coefficients."
+        },
+        "ok": false
+      },
+      "mcp": {
+        "id": "rotated-ellipse-scaled-near-four",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"code\":\"non_convergence\",\"message\":\"The general conic's exact coefficient ratios cannot be represented by the numerical intersection backend; no coincident, empty, or finite result was inferred from rounded coefficients.\"}",
+              "type": "text"
+            }
+          ],
+          "isError": true,
+          "structuredContent": {
+            "error": {
+              "code": "non_convergence",
+              "message": "The general conic's exact coefficient ratios cannot be represented by the numerical intersection backend; no coincident, empty, or finite result was inferred from rounded coefficients."
+            }
+          }
+        }
+      },
+      "cliPassed": false,
+      "mcpPassed": false,
+      "cliIssues": [
+        "Unexpected mathematical operation error: {'code': 'non_convergence', 'message': \"The general conic's exact coefficient ratios cannot be represented by the numerical intersection backend; no coincident, empty, or finite result was inferred from rounded coefficients.\"}"
+      ],
+      "mcpIssues": [
+        "Unexpected mathematical operation error: {'code': 'non_convergence', 'message': \"The general conic's exact coefficient ratios cannot be represented by the numerical intersection backend; no coincident, empty, or finite result was inferred from rounded coefficients.\"}"
+      ]
+    },
+    {
+      "id": "rotated-hyperbola-near-four",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "intersections(circle((0,0),1),conic(0,2,0,0,0,-1+1e-20))"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "list": [
+            {
+              "point": [
+                {
+                  "numeric": "-0.707106781236547524399076595151882670473831617074520706029114020988241748466432370241540146990183499174069653955619954975755255284303290621274404477215",
+                  "maxULPs": 1,
+                  "scalarType": "real"
+                },
+                {
+                  "numeric": "-0.707106781136547524399076595151882670473831617074520706029114020988241748466432370241540146990183499174069653955619954975755255284303290621274404477215",
+                  "maxULPs": 1,
+                  "scalarType": "real"
+                }
+              ]
+            },
+            {
+              "point": [
+                {
+                  "numeric": "-0.707106781136547524399076595151882670473831617074520706029114020988241748466432370241540146990183499174069653955619954975755255284303290621274404477215",
+                  "maxULPs": 1,
+                  "scalarType": "real"
+                },
+                {
+                  "numeric": "-0.707106781236547524399076595151882670473831617074520706029114020988241748466432370241540146990183499174069653955619954975755255284303290621274404477215",
+                  "maxULPs": 1,
+                  "scalarType": "real"
+                }
+              ]
+            },
+            {
+              "point": [
+                {
+                  "numeric": "0.707106781136547524399076595151882670473831617074520706029114020988241748466432370241540146990183499174069653955619954975755255284303290621274404477215",
+                  "maxULPs": 1,
+                  "scalarType": "real"
+                },
+                {
+                  "numeric": "0.707106781236547524399076595151882670473831617074520706029114020988241748466432370241540146990183499174069653955619954975755255284303290621274404477215",
+                  "maxULPs": 1,
+                  "scalarType": "real"
+                }
+              ]
+            },
+            {
+              "point": [
+                {
+                  "numeric": "0.707106781236547524399076595151882670473831617074520706029114020988241748466432370241540146990183499174069653955619954975755255284303290621274404477215",
+                  "maxULPs": 1,
+                  "scalarType": "real"
+                },
+                {
+                  "numeric": "0.707106781136547524399076595151882670473831617074520706029114020988241748466432370241540146990183499174069653955619954975755255284303290621274404477215",
+                  "maxULPs": 1,
+                  "scalarType": "real"
+                }
+              ]
+            }
+          ]
+        },
+        "exact": false
+      },
+      "analyticReference": "The equations give (x-y)²=δ² and (x+y)²=2-δ², δ=10^-10. All four sign combinations are distinct.",
+      "cli": {
+        "error": {
+          "code": "non_convergence",
+          "message": "The general conic's exact coefficient ratios cannot be represented by the numerical intersection backend; no coincident, empty, or finite result was inferred from rounded coefficients."
+        },
+        "ok": false
+      },
+      "mcp": {
+        "id": "rotated-hyperbola-near-four",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"code\":\"non_convergence\",\"message\":\"The general conic's exact coefficient ratios cannot be represented by the numerical intersection backend; no coincident, empty, or finite result was inferred from rounded coefficients.\"}",
+              "type": "text"
+            }
+          ],
+          "isError": true,
+          "structuredContent": {
+            "error": {
+              "code": "non_convergence",
+              "message": "The general conic's exact coefficient ratios cannot be represented by the numerical intersection backend; no coincident, empty, or finite result was inferred from rounded coefficients."
+            }
+          }
+        }
+      },
+      "cliPassed": false,
+      "mcpPassed": false,
+      "cliIssues": [
+        "Unexpected mathematical operation error: {'code': 'non_convergence', 'message': \"The general conic's exact coefficient ratios cannot be represented by the numerical intersection backend; no coincident, empty, or finite result was inferred from rounded coefficients.\"}"
+      ],
+      "mcpIssues": [
+        "Unexpected mathematical operation error: {'code': 'non_convergence', 'message': \"The general conic's exact coefficient ratios cannot be represented by the numerical intersection backend; no coincident, empty, or finite result was inferred from rounded coefficients.\"}"
+      ]
+    },
+    {
+      "id": "rotated-ellipse-near-empty",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "intersections(circle((0,0),1),conic(5,-6,5,0,0,-8-3e-20))"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "list": []
+        },
+        "exact": true
+      },
+      "analyticReference": "Subtracting eight times the circle equation gives (x+y)²=-10^-20, impossible over the reals. Its irreducible QQ quartic resultant has exactly zero real roots; this is an exact sign proof, not a sampling observation.",
+      "cli": {
+        "error": {
+          "code": "non_convergence",
+          "message": "The general conic's exact coefficient ratios cannot be represented by the numerical intersection backend; no coincident, empty, or finite result was inferred from rounded coefficients."
+        },
+        "ok": false
+      },
+      "mcp": {
+        "id": "rotated-ellipse-near-empty",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"code\":\"non_convergence\",\"message\":\"The general conic's exact coefficient ratios cannot be represented by the numerical intersection backend; no coincident, empty, or finite result was inferred from rounded coefficients.\"}",
+              "type": "text"
+            }
+          ],
+          "isError": true,
+          "structuredContent": {
+            "error": {
+              "code": "non_convergence",
+              "message": "The general conic's exact coefficient ratios cannot be represented by the numerical intersection backend; no coincident, empty, or finite result was inferred from rounded coefficients."
+            }
+          }
+        }
+      },
+      "cliPassed": false,
+      "mcpPassed": false,
+      "cliIssues": [
+        "Unexpected mathematical operation error: {'code': 'non_convergence', 'message': \"The general conic's exact coefficient ratios cannot be represented by the numerical intersection backend; no coincident, empty, or finite result was inferred from rounded coefficients.\"}"
+      ],
+      "mcpIssues": [
+        "Unexpected mathematical operation error: {'code': 'non_convergence', 'message': \"The general conic's exact coefficient ratios cannot be represented by the numerical intersection backend; no coincident, empty, or finite result was inferred from rounded coefficients.\"}"
+      ]
+    },
+    {
+      "id": "rotated-ellipse-tangent-two",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "intersections(circle((0,0),1),conic(5,-6,5,0,0,-8))"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "list": [
+            {
+              "point": [
+                {
+                  "numeric": "-0.707106781186547524400844362104849039284835937688474036588339868995366239231053519425193767163820786367506923115456148512462418027925368606322060748550",
+                  "maxULPs": 1,
+                  "scalarType": "real"
+                },
+                {
+                  "numeric": "0.707106781186547524400844362104849039284835937688474036588339868995366239231053519425193767163820786367506923115456148512462418027925368606322060748550",
+                  "maxULPs": 1,
+                  "scalarType": "real"
+                }
+              ]
+            },
+            {
+              "point": [
+                {
+                  "numeric": "0.707106781186547524400844362104849039284835937688474036588339868995366239231053519425193767163820786367506923115456148512462418027925368606322060748550",
+                  "maxULPs": 1,
+                  "scalarType": "real"
+                },
+                {
+                  "numeric": "-0.707106781186547524400844362104849039284835937688474036588339868995366239231053519425193767163820786367506923115456148512462418027925368606322060748550",
+                  "maxULPs": 1,
+                  "scalarType": "real"
+                }
+              ]
+            }
+          ]
+        },
+        "exact": false
+      },
+      "analyticReference": "The circle equation reduces the ellipse to (x+y)²=0. There are exactly two tangent points with x=-y=±1/√2; the repeated resultant factor must not duplicate them.",
+      "cli": {
+        "ok": true,
+        "result": {
+          "exact": false,
+          "text": "[(-0.707106781186548, 0.707106781186547), (0.707106781186548, -0.707106781186547)]",
+          "value": {
+            "list": {
+              "_0": [
+                {
+                  "point": {
+                    "_0": {
+                      "coordinates": [
+                        {
+                          "real": {
+                            "_0": -0.7071067811865481
+                          }
+                        },
+                        {
+                          "real": {
+                            "_0": 0.7071067811865469
+                          }
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "point": {
+                    "_0": {
+                      "coordinates": [
+                        {
+                          "real": {
+                            "_0": 0.7071067811865481
+                          }
+                        },
+                        {
+                          "real": {
+                            "_0": -0.7071067811865469
+                          }
+                        }
+                      ]
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        }
+      },
+      "mcp": {
+        "id": "rotated-ellipse-tangent-two",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"exact\":false,\"text\":\"[(-0.707106781186548, 0.707106781186547), (0.707106781186548, -0.707106781186547)]\",\"value\":{\"list\":{\"_0\":[{\"point\":{\"_0\":{\"coordinates\":[{\"real\":{\"_0\":-0.7071067811865481}},{\"real\":{\"_0\":0.7071067811865469}}]}}},{\"point\":{\"_0\":{\"coordinates\":[{\"real\":{\"_0\":0.7071067811865481}},{\"real\":{\"_0\":-0.7071067811865469}}]}}}]}}}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "exact": false,
+            "text": "[(-0.707106781186548, 0.707106781186547), (0.707106781186548, -0.707106781186547)]",
+            "value": {
+              "list": {
+                "_0": [
+                  {
+                    "point": {
+                      "_0": {
+                        "coordinates": [
+                          {
+                            "real": {
+                              "_0": -0.7071067811865481
+                            }
+                          },
+                          {
+                            "real": {
+                              "_0": 0.7071067811865469
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  {
+                    "point": {
+                      "_0": {
+                        "coordinates": [
+                          {
+                            "real": {
+                              "_0": 0.7071067811865481
+                            }
+                          },
+                          {
+                            "real": {
+                              "_0": -0.7071067811865469
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        }
+      },
+      "cliPassed": false,
+      "mcpPassed": false,
+      "cliIssues": [
+        "list[0]: point[0]: Independent real-value reference differs",
+        "list[0]: point[1]: Independent real-value reference differs",
+        "list[1]: point[0]: Independent real-value reference differs",
+        "list[1]: point[1]: Independent real-value reference differs"
+      ],
+      "mcpIssues": [
+        "list[0]: point[0]: Independent real-value reference differs",
+        "list[0]: point[1]: Independent real-value reference differs",
+        "list[1]: point[0]: Independent real-value reference differs",
+        "list[1]: point[1]: Independent real-value reference differs"
+      ]
+    },
+    {
+      "id": "rotated-hyperbola-tangent-two",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "intersections(circle((0,0),1),conic(0,2,0,0,0,-1))"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "list": [
+            {
+              "point": [
+                {
+                  "numeric": "-0.707106781186547524400844362104849039284835937688474036588339868995366239231053519425193767163820786367506923115456148512462418027925368606322060748550",
+                  "maxULPs": 1,
+                  "scalarType": "real"
+                },
+                {
+                  "numeric": "-0.707106781186547524400844362104849039284835937688474036588339868995366239231053519425193767163820786367506923115456148512462418027925368606322060748550",
+                  "maxULPs": 1,
+                  "scalarType": "real"
+                }
+              ]
+            },
+            {
+              "point": [
+                {
+                  "numeric": "0.707106781186547524400844362104849039284835937688474036588339868995366239231053519425193767163820786367506923115456148512462418027925368606322060748550",
+                  "maxULPs": 1,
+                  "scalarType": "real"
+                },
+                {
+                  "numeric": "0.707106781186547524400844362104849039284835937688474036588339868995366239231053519425193767163820786367506923115456148512462418027925368606322060748550",
+                  "maxULPs": 1,
+                  "scalarType": "real"
+                }
+              ]
+            }
+          ]
+        },
+        "exact": false
+      },
+      "analyticReference": "x²+y²=1 and 2xy=1 imply x=y and x²=1/2.",
+      "cli": {
+        "ok": true,
+        "result": {
+          "exact": false,
+          "text": "[(-0.707106781186548, -0.707106781186547), (0.707106781186548, 0.707106781186547)]",
+          "value": {
+            "list": {
+              "_0": [
+                {
+                  "point": {
+                    "_0": {
+                      "coordinates": [
+                        {
+                          "real": {
+                            "_0": -0.7071067811865481
+                          }
+                        },
+                        {
+                          "real": {
+                            "_0": -0.7071067811865469
+                          }
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "point": {
+                    "_0": {
+                      "coordinates": [
+                        {
+                          "real": {
+                            "_0": 0.7071067811865481
+                          }
+                        },
+                        {
+                          "real": {
+                            "_0": 0.7071067811865469
+                          }
+                        }
+                      ]
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        }
+      },
+      "mcp": {
+        "id": "rotated-hyperbola-tangent-two",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"exact\":false,\"text\":\"[(-0.707106781186548, -0.707106781186547), (0.707106781186548, 0.707106781186547)]\",\"value\":{\"list\":{\"_0\":[{\"point\":{\"_0\":{\"coordinates\":[{\"real\":{\"_0\":-0.7071067811865481}},{\"real\":{\"_0\":-0.7071067811865469}}]}}},{\"point\":{\"_0\":{\"coordinates\":[{\"real\":{\"_0\":0.7071067811865481}},{\"real\":{\"_0\":0.7071067811865469}}]}}}]}}}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "exact": false,
+            "text": "[(-0.707106781186548, -0.707106781186547), (0.707106781186548, 0.707106781186547)]",
+            "value": {
+              "list": {
+                "_0": [
+                  {
+                    "point": {
+                      "_0": {
+                        "coordinates": [
+                          {
+                            "real": {
+                              "_0": -0.7071067811865481
+                            }
+                          },
+                          {
+                            "real": {
+                              "_0": -0.7071067811865469
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  {
+                    "point": {
+                      "_0": {
+                        "coordinates": [
+                          {
+                            "real": {
+                              "_0": 0.7071067811865481
+                            }
+                          },
+                          {
+                            "real": {
+                              "_0": 0.7071067811865469
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        }
+      },
+      "cliPassed": false,
+      "mcpPassed": false,
+      "cliIssues": [
+        "list[0]: point[0]: Independent real-value reference differs",
+        "list[0]: point[1]: Independent real-value reference differs",
+        "list[1]: point[0]: Independent real-value reference differs",
+        "list[1]: point[1]: Independent real-value reference differs"
+      ],
+      "mcpIssues": [
+        "list[0]: point[0]: Independent real-value reference differs",
+        "list[0]: point[1]: Independent real-value reference differs",
+        "list[1]: point[0]: Independent real-value reference differs",
+        "list[1]: point[1]: Independent real-value reference differs"
+      ]
+    },
+    {
+      "id": "rotated-ellipse-rational-cardinal",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "intersections(circle((0,0),1),conic(5,-6,5,0,0,-5))"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "list": [
+            {
+              "point": [
+                {
+                  "exact": "-1"
+                },
+                {
+                  "exact": "0"
+                }
+              ]
+            },
+            {
+              "point": [
+                {
+                  "exact": "0"
+                },
+                {
+                  "exact": "-1"
+                }
+              ]
+            },
+            {
+              "point": [
+                {
+                  "exact": "0"
+                },
+                {
+                  "exact": "1"
+                }
+              ]
+            },
+            {
+              "point": [
+                {
+                  "exact": "1"
+                },
+                {
+                  "exact": "0"
+                }
+              ]
+            }
+          ]
+        },
+        "exact": true
+      },
+      "analyticReference": "The circle reduces the ellipse to xy=0. Its four axis intersections are rational, including exact zero coordinates.",
+      "cli": {
+        "ok": true,
+        "result": {
+          "exact": false,
+          "text": "[(-1, -3.23117426778526E-27), (0, -1), (0, 1), (1, 3.23117426778526E-27)]",
+          "value": {
+            "list": {
+              "_0": [
+                {
+                  "point": {
+                    "_0": {
+                      "coordinates": [
+                        {
+                          "real": {
+                            "_0": -1
+                          }
+                        },
+                        {
+                          "real": {
+                            "_0": -3.2311742677852644e-27
+                          }
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "point": {
+                    "_0": {
+                      "coordinates": [
+                        {
+                          "real": {
+                            "_0": 0
+                          }
+                        },
+                        {
+                          "real": {
+                            "_0": -1
+                          }
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "point": {
+                    "_0": {
+                      "coordinates": [
+                        {
+                          "real": {
+                            "_0": 0
+                          }
+                        },
+                        {
+                          "real": {
+                            "_0": 1
+                          }
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "point": {
+                    "_0": {
+                      "coordinates": [
+                        {
+                          "real": {
+                            "_0": 1
+                          }
+                        },
+                        {
+                          "real": {
+                            "_0": 3.2311742677852644e-27
+                          }
+                        }
+                      ]
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        }
+      },
+      "mcp": {
+        "id": "rotated-ellipse-rational-cardinal",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"exact\":false,\"text\":\"[(-1, -3.23117426778526E-27), (0, -1), (0, 1), (1, 3.23117426778526E-27)]\",\"value\":{\"list\":{\"_0\":[{\"point\":{\"_0\":{\"coordinates\":[{\"real\":{\"_0\":-1}},{\"real\":{\"_0\":-3.2311742677852644e-27}}]}}},{\"point\":{\"_0\":{\"coordinates\":[{\"real\":{\"_0\":0}},{\"real\":{\"_0\":-1}}]}}},{\"point\":{\"_0\":{\"coordinates\":[{\"real\":{\"_0\":0}},{\"real\":{\"_0\":1}}]}}},{\"point\":{\"_0\":{\"coordinates\":[{\"real\":{\"_0\":1}},{\"real\":{\"_0\":3.2311742677852644e-27}}]}}}]}}}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "exact": false,
+            "text": "[(-1, -3.23117426778526E-27), (0, -1), (0, 1), (1, 3.23117426778526E-27)]",
+            "value": {
+              "list": {
+                "_0": [
+                  {
+                    "point": {
+                      "_0": {
+                        "coordinates": [
+                          {
+                            "real": {
+                              "_0": -1
+                            }
+                          },
+                          {
+                            "real": {
+                              "_0": -3.2311742677852644e-27
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  {
+                    "point": {
+                      "_0": {
+                        "coordinates": [
+                          {
+                            "real": {
+                              "_0": 0
+                            }
+                          },
+                          {
+                            "real": {
+                              "_0": -1
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  {
+                    "point": {
+                      "_0": {
+                        "coordinates": [
+                          {
+                            "real": {
+                              "_0": 0
+                            }
+                          },
+                          {
+                            "real": {
+                              "_0": 1
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  {
+                    "point": {
+                      "_0": {
+                        "coordinates": [
+                          {
+                            "real": {
+                              "_0": 1
+                            }
+                          },
+                          {
+                            "real": {
+                              "_0": 3.2311742677852644e-27
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        }
+      },
+      "cliPassed": false,
+      "mcpPassed": false,
+      "cliIssues": [
+        "list[0]: point[0]: Expected the exact rational -1",
+        "list[0]: point[1]: Expected the exact rational 0",
+        "list[1]: point[0]: Expected the exact rational 0",
+        "list[1]: point[1]: Expected the exact rational -1",
+        "list[2]: point[0]: Expected the exact rational 0",
+        "list[2]: point[1]: Expected the exact rational 1",
+        "list[3]: point[0]: Expected the exact rational 1",
+        "list[3]: point[1]: Expected the exact rational 0",
+        "Exactness metadata differs from the retained input/output types"
+      ],
+      "mcpIssues": [
+        "list[0]: point[0]: Expected the exact rational -1",
+        "list[0]: point[1]: Expected the exact rational 0",
+        "list[1]: point[0]: Expected the exact rational 0",
+        "list[1]: point[1]: Expected the exact rational -1",
+        "list[2]: point[0]: Expected the exact rational 0",
+        "list[2]: point[1]: Expected the exact rational 1",
+        "list[3]: point[0]: Expected the exact rational 1",
+        "list[3]: point[1]: Expected the exact rational 0",
+        "Exactness metadata differs from the retained input/output types"
+      ]
+    },
+    {
+      "id": "oblique-translated-ellipse-circle",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "intersections(circle((2,-3),5),conic(10,24,17,32,54,-1))"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "list": [
+            {
+              "point": [
+                {
+                  "numeric": "-2.51918358845308495711565451952942622714551596905067220549230810760153660393170404246377509296742437570975136196258270259977418473574041174660125432198",
+                  "maxULPs": 1,
+                  "scalarType": "real"
+                },
+                {
+                  "numeric": "-0.86061230866018628216325911035293032964086302321199584588076891929884754705122196815216868027443171821768647852806297305016936144819469119004905925851",
+                  "maxULPs": 1,
+                  "scalarType": "real"
+                }
+              ]
+            },
+            {
+              "point": [
+                {
+                  "numeric": "-1.31918358845308495711565451952942622714551596905067220549230810760153660393170404246377509296742437570975136196258270259977418473574041174660125432198",
+                  "maxULPs": 1,
+                  "scalarType": "real"
+                },
+                {
+                  "numeric": "0.73938769133981371783674088964706967035913697678800415411923108070115245294877803184783131972556828178231352147193702694983063855180530880995094074149",
+                  "maxULPs": 1,
+                  "scalarType": "real"
+                }
+              ]
+            },
+            {
+              "point": [
+                {
+                  "numeric": "5.31918358845308495711565451952942622714551596905067220549230810760153660393170404246377509296742437570975136196258270259977418473574041174660125432198",
+                  "maxULPs": 1,
+                  "scalarType": "real"
+                },
+                {
+                  "numeric": "-6.73938769133981371783674088964706967035913697678800415411923108070115245294877803184783131972556828178231352147193702694983063855180530880995094074149",
+                  "maxULPs": 1,
+                  "scalarType": "real"
+                }
+              ]
+            },
+            {
+              "point": [
+                {
+                  "numeric": "6.51918358845308495711565451952942622714551596905067220549230810760153660393170404246377509296742437570975136196258270259977418473574041174660125432198",
+                  "maxULPs": 1,
+                  "scalarType": "real"
+                },
+                {
+                  "numeric": "-5.13938769133981371783674088964706967035913697678800415411923108070115245294877803184783131972556828178231352147193702694983063855180530880995094074149",
+                  "maxULPs": 1,
+                  "scalarType": "real"
+                }
+              ]
+            }
+          ]
+        },
+        "exact": false
+      },
+      "analyticReference": "Put u=x-2 and v=y+3. The circle is u²+v²=25; the rotated ellipse is that equation plus (3u+4v)²-25. Hence 3u+4v=±5; orthogonal decomposition gives u=3s/5-8t√6/5 and v=4s/5+6t√6/5.",
+      "cli": {
+        "ok": true,
+        "result": {
+          "exact": false,
+          "text": "[(-2.51918358845308, -0.860612308660186), (-1.31918358845308, 0.739387691339814), (5.31918358845309, -6.73938769133981), (6.51918358845308, -5.13938769133981)]",
+          "value": {
+            "list": {
+              "_0": [
+                {
+                  "point": {
+                    "_0": {
+                      "coordinates": [
+                        {
+                          "real": {
+                            "_0": -2.519183588453085
+                          }
+                        },
+                        {
+                          "real": {
+                            "_0": -0.8606123086601859
+                          }
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "point": {
+                    "_0": {
+                      "coordinates": [
+                        {
+                          "real": {
+                            "_0": -1.319183588453085
+                          }
+                        },
+                        {
+                          "real": {
+                            "_0": 0.7393876913398137
+                          }
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "point": {
+                    "_0": {
+                      "coordinates": [
+                        {
+                          "real": {
+                            "_0": 5.319183588453087
+                          }
+                        },
+                        {
+                          "real": {
+                            "_0": -6.739387691339812
+                          }
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "point": {
+                    "_0": {
+                      "coordinates": [
+                        {
+                          "real": {
+                            "_0": 6.519183588453085
+                          }
+                        },
+                        {
+                          "real": {
+                            "_0": -5.139387691339814
+                          }
+                        }
+                      ]
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        }
+      },
+      "mcp": {
+        "id": "oblique-translated-ellipse-circle",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"exact\":false,\"text\":\"[(-2.51918358845308, -0.860612308660186), (-1.31918358845308, 0.739387691339814), (5.31918358845309, -6.73938769133981), (6.51918358845308, -5.13938769133981)]\",\"value\":{\"list\":{\"_0\":[{\"point\":{\"_0\":{\"coordinates\":[{\"real\":{\"_0\":-2.519183588453085}},{\"real\":{\"_0\":-0.8606123086601859}}]}}},{\"point\":{\"_0\":{\"coordinates\":[{\"real\":{\"_0\":-1.319183588453085}},{\"real\":{\"_0\":0.7393876913398137}}]}}},{\"point\":{\"_0\":{\"coordinates\":[{\"real\":{\"_0\":5.319183588453087}},{\"real\":{\"_0\":-6.739387691339812}}]}}},{\"point\":{\"_0\":{\"coordinates\":[{\"real\":{\"_0\":6.519183588453085}},{\"real\":{\"_0\":-5.139387691339814}}]}}}]}}}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "exact": false,
+            "text": "[(-2.51918358845308, -0.860612308660186), (-1.31918358845308, 0.739387691339814), (5.31918358845309, -6.73938769133981), (6.51918358845308, -5.13938769133981)]",
+            "value": {
+              "list": {
+                "_0": [
+                  {
+                    "point": {
+                      "_0": {
+                        "coordinates": [
+                          {
+                            "real": {
+                              "_0": -2.519183588453085
+                            }
+                          },
+                          {
+                            "real": {
+                              "_0": -0.8606123086601859
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  {
+                    "point": {
+                      "_0": {
+                        "coordinates": [
+                          {
+                            "real": {
+                              "_0": -1.319183588453085
+                            }
+                          },
+                          {
+                            "real": {
+                              "_0": 0.7393876913398137
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  {
+                    "point": {
+                      "_0": {
+                        "coordinates": [
+                          {
+                            "real": {
+                              "_0": 5.319183588453087
+                            }
+                          },
+                          {
+                            "real": {
+                              "_0": -6.739387691339812
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  {
+                    "point": {
+                      "_0": {
+                        "coordinates": [
+                          {
+                            "real": {
+                              "_0": 6.519183588453085
+                            }
+                          },
+                          {
+                            "real": {
+                              "_0": -5.139387691339814
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        }
+      },
+      "cliPassed": false,
+      "mcpPassed": false,
+      "cliIssues": [
+        "list[0]: point[1]: Independent real-value reference differs",
+        "list[2]: point[0]: Independent real-value reference differs",
+        "list[2]: point[1]: Independent real-value reference differs"
+      ],
+      "mcpIssues": [
+        "list[0]: point[1]: Independent real-value reference differs",
+        "list[2]: point[0]: Independent real-value reference differs",
+        "list[2]: point[1]: Independent real-value reference differs"
+      ]
+    },
+    {
+      "id": "two-oblique-translated-ellipses",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "intersections(conic(10,24,17,32,54,-1),conic(12,24,19,24,66,-25))"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "list": [
+            {
+              "point": [
+                {
+                  "numeric": "-2.51918358845308495711565451952942622714551596905067220549230810760153660393170404246377509296742437570975136196258270259977418473574041174660125432198",
+                  "maxULPs": 1,
+                  "scalarType": "real"
+                },
+                {
+                  "numeric": "-0.86061230866018628216325911035293032964086302321199584588076891929884754705122196815216868027443171821768647852806297305016936144819469119004905925851",
+                  "maxULPs": 1,
+                  "scalarType": "real"
+                }
+              ]
+            },
+            {
+              "point": [
+                {
+                  "numeric": "-1.31918358845308495711565451952942622714551596905067220549230810760153660393170404246377509296742437570975136196258270259977418473574041174660125432198",
+                  "maxULPs": 1,
+                  "scalarType": "real"
+                },
+                {
+                  "numeric": "0.73938769133981371783674088964706967035913697678800415411923108070115245294877803184783131972556828178231352147193702694983063855180530880995094074149",
+                  "maxULPs": 1,
+                  "scalarType": "real"
+                }
+              ]
+            },
+            {
+              "point": [
+                {
+                  "numeric": "5.31918358845308495711565451952942622714551596905067220549230810760153660393170404246377509296742437570975136196258270259977418473574041174660125432198",
+                  "maxULPs": 1,
+                  "scalarType": "real"
+                },
+                {
+                  "numeric": "-6.73938769133981371783674088964706967035913697678800415411923108070115245294877803184783131972556828178231352147193702694983063855180530880995094074149",
+                  "maxULPs": 1,
+                  "scalarType": "real"
+                }
+              ]
+            },
+            {
+              "point": [
+                {
+                  "numeric": "6.51918358845308495711565451952942622714551596905067220549230810760153660393170404246377509296742437570975136196258270259977418473574041174660125432198",
+                  "maxULPs": 1,
+                  "scalarType": "real"
+                },
+                {
+                  "numeric": "-5.13938769133981371783674088964706967035913697678800415411923108070115245294877803184783131972556828178231352147193702694983063855180530880995094074149",
+                  "maxULPs": 1,
+                  "scalarType": "real"
+                }
+              ]
+            }
+          ]
+        },
+        "exact": false
+      },
+      "analyticReference": "Put u=x-2 and v=y+3. The circle is u²+v²=25; the rotated ellipse is that equation plus (3u+4v)²-25. Hence 3u+4v=±5; orthogonal decomposition gives u=3s/5-8t√6/5 and v=4s/5+6t√6/5. The second conic is the first plus twice the circle polynomial, so their intersection set is identical.",
+      "cli": {
+        "ok": true,
+        "result": {
+          "exact": false,
+          "text": "[(-2.51918358845308, -0.860612308660187), (-1.31918358845308, 0.739387691339814), (5.31918358845308, -6.73938769133981), (6.51918358845309, -5.13938769133982)]",
+          "value": {
+            "list": {
+              "_0": [
+                {
+                  "point": {
+                    "_0": {
+                      "coordinates": [
+                        {
+                          "real": {
+                            "_0": -2.519183588453085
+                          }
+                        },
+                        {
+                          "real": {
+                            "_0": -0.8606123086601868
+                          }
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "point": {
+                    "_0": {
+                      "coordinates": [
+                        {
+                          "real": {
+                            "_0": -1.3191835884530845
+                          }
+                        },
+                        {
+                          "real": {
+                            "_0": 0.7393876913398135
+                          }
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "point": {
+                    "_0": {
+                      "coordinates": [
+                        {
+                          "real": {
+                            "_0": 5.319183588453082
+                          }
+                        },
+                        {
+                          "real": {
+                            "_0": -6.7393876913398145
+                          }
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "point": {
+                    "_0": {
+                      "coordinates": [
+                        {
+                          "real": {
+                            "_0": 6.519183588453086
+                          }
+                        },
+                        {
+                          "real": {
+                            "_0": -5.139387691339815
+                          }
+                        }
+                      ]
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        }
+      },
+      "mcp": {
+        "id": "two-oblique-translated-ellipses",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"exact\":false,\"text\":\"[(-2.51918358845308, -0.860612308660187), (-1.31918358845308, 0.739387691339814), (5.31918358845308, -6.73938769133981), (6.51918358845309, -5.13938769133982)]\",\"value\":{\"list\":{\"_0\":[{\"point\":{\"_0\":{\"coordinates\":[{\"real\":{\"_0\":-2.519183588453085}},{\"real\":{\"_0\":-0.8606123086601868}}]}}},{\"point\":{\"_0\":{\"coordinates\":[{\"real\":{\"_0\":-1.3191835884530845}},{\"real\":{\"_0\":0.7393876913398135}}]}}},{\"point\":{\"_0\":{\"coordinates\":[{\"real\":{\"_0\":5.319183588453082}},{\"real\":{\"_0\":-6.7393876913398145}}]}}},{\"point\":{\"_0\":{\"coordinates\":[{\"real\":{\"_0\":6.519183588453086}},{\"real\":{\"_0\":-5.139387691339815}}]}}}]}}}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "exact": false,
+            "text": "[(-2.51918358845308, -0.860612308660187), (-1.31918358845308, 0.739387691339814), (5.31918358845308, -6.73938769133981), (6.51918358845309, -5.13938769133982)]",
+            "value": {
+              "list": {
+                "_0": [
+                  {
+                    "point": {
+                      "_0": {
+                        "coordinates": [
+                          {
+                            "real": {
+                              "_0": -2.519183588453085
+                            }
+                          },
+                          {
+                            "real": {
+                              "_0": -0.8606123086601868
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  {
+                    "point": {
+                      "_0": {
+                        "coordinates": [
+                          {
+                            "real": {
+                              "_0": -1.3191835884530845
+                            }
+                          },
+                          {
+                            "real": {
+                              "_0": 0.7393876913398135
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  {
+                    "point": {
+                      "_0": {
+                        "coordinates": [
+                          {
+                            "real": {
+                              "_0": 5.319183588453082
+                            }
+                          },
+                          {
+                            "real": {
+                              "_0": -6.7393876913398145
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  {
+                    "point": {
+                      "_0": {
+                        "coordinates": [
+                          {
+                            "real": {
+                              "_0": 6.519183588453086
+                            }
+                          },
+                          {
+                            "real": {
+                              "_0": -5.139387691339815
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        }
+      },
+      "cliPassed": false,
+      "mcpPassed": false,
+      "cliIssues": [
+        "list[0]: point[1]: Independent real-value reference differs",
+        "list[1]: point[0]: Independent real-value reference differs",
+        "list[1]: point[1]: Independent real-value reference differs",
+        "list[2]: point[0]: Independent real-value reference differs"
+      ],
+      "mcpIssues": [
+        "list[0]: point[1]: Independent real-value reference differs",
+        "list[1]: point[0]: Independent real-value reference differs",
+        "list[1]: point[1]: Independent real-value reference differs",
+        "list[2]: point[0]: Independent real-value reference differs"
+      ]
+    },
+    {
+      "id": "independent-quadratic-fields",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "intersections(conic(1,0,0,0,0,-2),conic(0,0,1,0,0,-3))"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "list": [
+            {
+              "point": [
+                {
+                  "numeric": "-1.41421356237309504880168872420969807856967187537694807317667973799073247846210703885038753432764157273501384623091229702492483605585073721264412149710",
+                  "maxULPs": 1,
+                  "scalarType": "real"
+                },
+                {
+                  "numeric": "-1.73205080756887729352744634150587236694280525381038062805580697945193301690880003708114618675724857567562614141540670302996994509499895247881165551209",
+                  "maxULPs": 1,
+                  "scalarType": "real"
+                }
+              ]
+            },
+            {
+              "point": [
+                {
+                  "numeric": "-1.41421356237309504880168872420969807856967187537694807317667973799073247846210703885038753432764157273501384623091229702492483605585073721264412149710",
+                  "maxULPs": 1,
+                  "scalarType": "real"
+                },
+                {
+                  "numeric": "1.73205080756887729352744634150587236694280525381038062805580697945193301690880003708114618675724857567562614141540670302996994509499895247881165551209",
+                  "maxULPs": 1,
+                  "scalarType": "real"
+                }
+              ]
+            },
+            {
+              "point": [
+                {
+                  "numeric": "1.41421356237309504880168872420969807856967187537694807317667973799073247846210703885038753432764157273501384623091229702492483605585073721264412149710",
+                  "maxULPs": 1,
+                  "scalarType": "real"
+                },
+                {
+                  "numeric": "-1.73205080756887729352744634150587236694280525381038062805580697945193301690880003708114618675724857567562614141540670302996994509499895247881165551209",
+                  "maxULPs": 1,
+                  "scalarType": "real"
+                }
+              ]
+            },
+            {
+              "point": [
+                {
+                  "numeric": "1.41421356237309504880168872420969807856967187537694807317667973799073247846210703885038753432764157273501384623091229702492483605585073721264412149710",
+                  "maxULPs": 1,
+                  "scalarType": "real"
+                },
+                {
+                  "numeric": "1.73205080756887729352744634150587236694280525381038062805580697945193301690880003708114618675724857567562614141540670302996994509499895247881165551209",
+                  "maxULPs": 1,
+                  "scalarType": "real"
+                }
+              ]
+            }
+          ]
+        },
+        "exact": false
+      },
+      "analyticReference": "x²=2 and y²=3 give all four independent signs. Coordinates inhabit distinct quadratic fields and must be tested over the four-dimensional rational basis.",
+      "cli": {
+        "ok": true,
+        "result": {
+          "exact": false,
+          "text": "[(-1.4142135623731, -1.73205080756888), (-1.4142135623731, 1.73205080756888), (1.4142135623731, -1.73205080756888), (1.4142135623731, 1.73205080756888)]",
+          "value": {
+            "list": {
+              "_0": [
+                {
+                  "point": {
+                    "_0": {
+                      "coordinates": [
+                        {
+                          "real": {
+                            "_0": -1.414213562373095
+                          }
+                        },
+                        {
+                          "real": {
+                            "_0": -1.7320508075688774
+                          }
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "point": {
+                    "_0": {
+                      "coordinates": [
+                        {
+                          "real": {
+                            "_0": -1.414213562373095
+                          }
+                        },
+                        {
+                          "real": {
+                            "_0": 1.7320508075688774
+                          }
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "point": {
+                    "_0": {
+                      "coordinates": [
+                        {
+                          "real": {
+                            "_0": 1.414213562373095
+                          }
+                        },
+                        {
+                          "real": {
+                            "_0": -1.7320508075688774
+                          }
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "point": {
+                    "_0": {
+                      "coordinates": [
+                        {
+                          "real": {
+                            "_0": 1.414213562373095
+                          }
+                        },
+                        {
+                          "real": {
+                            "_0": 1.7320508075688774
+                          }
+                        }
+                      ]
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        }
+      },
+      "mcp": {
+        "id": "independent-quadratic-fields",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"exact\":false,\"text\":\"[(-1.4142135623731, -1.73205080756888), (-1.4142135623731, 1.73205080756888), (1.4142135623731, -1.73205080756888), (1.4142135623731, 1.73205080756888)]\",\"value\":{\"list\":{\"_0\":[{\"point\":{\"_0\":{\"coordinates\":[{\"real\":{\"_0\":-1.414213562373095}},{\"real\":{\"_0\":-1.7320508075688774}}]}}},{\"point\":{\"_0\":{\"coordinates\":[{\"real\":{\"_0\":-1.414213562373095}},{\"real\":{\"_0\":1.7320508075688774}}]}}},{\"point\":{\"_0\":{\"coordinates\":[{\"real\":{\"_0\":1.414213562373095}},{\"real\":{\"_0\":-1.7320508075688774}}]}}},{\"point\":{\"_0\":{\"coordinates\":[{\"real\":{\"_0\":1.414213562373095}},{\"real\":{\"_0\":1.7320508075688774}}]}}}]}}}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "exact": false,
+            "text": "[(-1.4142135623731, -1.73205080756888), (-1.4142135623731, 1.73205080756888), (1.4142135623731, -1.73205080756888), (1.4142135623731, 1.73205080756888)]",
+            "value": {
+              "list": {
+                "_0": [
+                  {
+                    "point": {
+                      "_0": {
+                        "coordinates": [
+                          {
+                            "real": {
+                              "_0": -1.414213562373095
+                            }
+                          },
+                          {
+                            "real": {
+                              "_0": -1.7320508075688774
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  {
+                    "point": {
+                      "_0": {
+                        "coordinates": [
+                          {
+                            "real": {
+                              "_0": -1.414213562373095
+                            }
+                          },
+                          {
+                            "real": {
+                              "_0": 1.7320508075688774
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  {
+                    "point": {
+                      "_0": {
+                        "coordinates": [
+                          {
+                            "real": {
+                              "_0": 1.414213562373095
+                            }
+                          },
+                          {
+                            "real": {
+                              "_0": -1.7320508075688774
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  {
+                    "point": {
+                      "_0": {
+                        "coordinates": [
+                          {
+                            "real": {
+                              "_0": 1.414213562373095
+                            }
+                          },
+                          {
+                            "real": {
+                              "_0": 1.7320508075688774
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        }
+      },
+      "cliPassed": true,
+      "mcpPassed": true,
+      "cliIssues": [],
+      "mcpIssues": []
+    },
+    {
+      "id": "cross-field-spurious-pair-rejection",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "intersections(conic(1,0,-1,0,0,0),conic(5,1,0,0,0,-12))"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "list": [
+            {
+              "point": [
+                {
+                  "numeric": "-1.73205080756887729352744634150587236694280525381038062805580697945193301690880003708114618675724857567562614141540670302996994509499895247881165551209",
+                  "maxULPs": 1,
+                  "scalarType": "real"
+                },
+                {
+                  "numeric": "1.73205080756887729352744634150587236694280525381038062805580697945193301690880003708114618675724857567562614141540670302996994509499895247881165551209",
+                  "maxULPs": 1,
+                  "scalarType": "real"
+                }
+              ]
+            },
+            {
+              "point": [
+                {
+                  "numeric": "-1.41421356237309504880168872420969807856967187537694807317667973799073247846210703885038753432764157273501384623091229702492483605585073721264412149710",
+                  "maxULPs": 1,
+                  "scalarType": "real"
+                },
+                {
+                  "numeric": "-1.41421356237309504880168872420969807856967187537694807317667973799073247846210703885038753432764157273501384623091229702492483605585073721264412149710",
+                  "maxULPs": 1,
+                  "scalarType": "real"
+                }
+              ]
+            },
+            {
+              "point": [
+                {
+                  "numeric": "1.41421356237309504880168872420969807856967187537694807317667973799073247846210703885038753432764157273501384623091229702492483605585073721264412149710",
+                  "maxULPs": 1,
+                  "scalarType": "real"
+                },
+                {
+                  "numeric": "1.41421356237309504880168872420969807856967187537694807317667973799073247846210703885038753432764157273501384623091229702492483605585073721264412149710",
+                  "maxULPs": 1,
+                  "scalarType": "real"
+                }
+              ]
+            },
+            {
+              "point": [
+                {
+                  "numeric": "1.73205080756887729352744634150587236694280525381038062805580697945193301690880003708114618675724857567562614141540670302996994509499895247881165551209",
+                  "maxULPs": 1,
+                  "scalarType": "real"
+                },
+                {
+                  "numeric": "-1.73205080756887729352744634150587236694280525381038062805580697945193301690880003708114618675724857567562614141540670302996994509499895247881165551209",
+                  "maxULPs": 1,
+                  "scalarType": "real"
+                }
+              ]
+            }
+          ]
+        },
+        "exact": false
+      },
+      "analyticReference": "The first conic is y=±x. For y=x, the second becomes 6x²=12; for y=-x it becomes 4x²=12. Pairing x from Q(√2) with y from Q(√3) cannot satisfy either original equation.",
+      "cli": {
+        "ok": true,
+        "result": {
+          "exact": false,
+          "text": "[(-1.73205080756888, 1.73205080756888), (-1.4142135623731, -1.4142135623731), (1.4142135623731, 1.4142135623731), (1.73205080756888, -1.73205080756888)]",
+          "value": {
+            "list": {
+              "_0": [
+                {
+                  "point": {
+                    "_0": {
+                      "coordinates": [
+                        {
+                          "real": {
+                            "_0": -1.7320508075688774
+                          }
+                        },
+                        {
+                          "real": {
+                            "_0": 1.7320508075688774
+                          }
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "point": {
+                    "_0": {
+                      "coordinates": [
+                        {
+                          "real": {
+                            "_0": -1.414213562373095
+                          }
+                        },
+                        {
+                          "real": {
+                            "_0": -1.414213562373095
+                          }
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "point": {
+                    "_0": {
+                      "coordinates": [
+                        {
+                          "real": {
+                            "_0": 1.4142135623730951
+                          }
+                        },
+                        {
+                          "real": {
+                            "_0": 1.4142135623730951
+                          }
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "point": {
+                    "_0": {
+                      "coordinates": [
+                        {
+                          "real": {
+                            "_0": 1.7320508075688774
+                          }
+                        },
+                        {
+                          "real": {
+                            "_0": -1.7320508075688774
+                          }
+                        }
+                      ]
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        }
+      },
+      "mcp": {
+        "id": "cross-field-spurious-pair-rejection",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"exact\":false,\"text\":\"[(-1.73205080756888, 1.73205080756888), (-1.4142135623731, -1.4142135623731), (1.4142135623731, 1.4142135623731), (1.73205080756888, -1.73205080756888)]\",\"value\":{\"list\":{\"_0\":[{\"point\":{\"_0\":{\"coordinates\":[{\"real\":{\"_0\":-1.7320508075688774}},{\"real\":{\"_0\":1.7320508075688774}}]}}},{\"point\":{\"_0\":{\"coordinates\":[{\"real\":{\"_0\":-1.414213562373095}},{\"real\":{\"_0\":-1.414213562373095}}]}}},{\"point\":{\"_0\":{\"coordinates\":[{\"real\":{\"_0\":1.4142135623730951}},{\"real\":{\"_0\":1.4142135623730951}}]}}},{\"point\":{\"_0\":{\"coordinates\":[{\"real\":{\"_0\":1.7320508075688774}},{\"real\":{\"_0\":-1.7320508075688774}}]}}}]}}}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "exact": false,
+            "text": "[(-1.73205080756888, 1.73205080756888), (-1.4142135623731, -1.4142135623731), (1.4142135623731, 1.4142135623731), (1.73205080756888, -1.73205080756888)]",
+            "value": {
+              "list": {
+                "_0": [
+                  {
+                    "point": {
+                      "_0": {
+                        "coordinates": [
+                          {
+                            "real": {
+                              "_0": -1.7320508075688774
+                            }
+                          },
+                          {
+                            "real": {
+                              "_0": 1.7320508075688774
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  {
+                    "point": {
+                      "_0": {
+                        "coordinates": [
+                          {
+                            "real": {
+                              "_0": -1.414213562373095
+                            }
+                          },
+                          {
+                            "real": {
+                              "_0": -1.414213562373095
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  {
+                    "point": {
+                      "_0": {
+                        "coordinates": [
+                          {
+                            "real": {
+                              "_0": 1.4142135623730951
+                            }
+                          },
+                          {
+                            "real": {
+                              "_0": 1.4142135623730951
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  {
+                    "point": {
+                      "_0": {
+                        "coordinates": [
+                          {
+                            "real": {
+                              "_0": 1.7320508075688774
+                            }
+                          },
+                          {
+                            "real": {
+                              "_0": -1.7320508075688774
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        }
+      },
+      "cliPassed": true,
+      "mcpPassed": true,
+      "cliIssues": [],
+      "mcpIssues": []
+    },
+    {
+      "id": "shared-field-different-radicands",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "intersections(conic(1,0,0,0,0,-2),conic(0,-2,1,0,0,0))"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "list": [
+            {
+              "point": [
+                {
+                  "numeric": "-1.41421356237309504880168872420969807856967187537694807317667973799073247846210703885038753432764157273501384623091229702492483605585073721264412149710",
+                  "maxULPs": 1,
+                  "scalarType": "real"
+                },
+                {
+                  "numeric": "-2.82842712474619009760337744841939615713934375075389614635335947598146495692421407770077506865528314547002769246182459404984967211170147442528824299420",
+                  "maxULPs": 1,
+                  "scalarType": "real"
+                }
+              ]
+            },
+            {
+              "point": [
+                {
+                  "numeric": "-1.41421356237309504880168872420969807856967187537694807317667973799073247846210703885038753432764157273501384623091229702492483605585073721264412149710",
+                  "maxULPs": 1,
+                  "scalarType": "real"
+                },
+                {
+                  "exact": "0"
+                }
+              ]
+            },
+            {
+              "point": [
+                {
+                  "numeric": "1.41421356237309504880168872420969807856967187537694807317667973799073247846210703885038753432764157273501384623091229702492483605585073721264412149710",
+                  "maxULPs": 1,
+                  "scalarType": "real"
+                },
+                {
+                  "exact": "0"
+                }
+              ]
+            },
+            {
+              "point": [
+                {
+                  "numeric": "1.41421356237309504880168872420969807856967187537694807317667973799073247846210703885038753432764157273501384623091229702492483605585073721264412149710",
+                  "maxULPs": 1,
+                  "scalarType": "real"
+                },
+                {
+                  "numeric": "2.82842712474619009760337744841939615713934375075389614635335947598146495692421407770077506865528314547002769246182459404984967211170147442528824299420",
+                  "maxULPs": 1,
+                  "scalarType": "real"
+                }
+              ]
+            }
+          ]
+        },
+        "exact": false
+      },
+      "analyticReference": "x²=2 and y(y-2x)=0. The y²-8 and x²-2 quadratic factors yield radicands differing by a rational square; exact common-field conversion is required.",
+      "cli": {
+        "ok": true,
+        "result": {
+          "exact": false,
+          "text": "[(-1.4142135623731, -2.82842712474619), (-1.4142135623731, 0), (1.4142135623731, 0), (1.4142135623731, 2.82842712474619)]",
+          "value": {
+            "list": {
+              "_0": [
+                {
+                  "point": {
+                    "_0": {
+                      "coordinates": [
+                        {
+                          "real": {
+                            "_0": -1.414213562373095
+                          }
+                        },
+                        {
+                          "real": {
+                            "_0": -2.82842712474619
+                          }
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "point": {
+                    "_0": {
+                      "coordinates": [
+                        {
+                          "real": {
+                            "_0": -1.414213562373095
+                          }
+                        },
+                        {
+                          "real": {
+                            "_0": 0
+                          }
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "point": {
+                    "_0": {
+                      "coordinates": [
+                        {
+                          "real": {
+                            "_0": 1.414213562373095
+                          }
+                        },
+                        {
+                          "real": {
+                            "_0": 0
+                          }
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "point": {
+                    "_0": {
+                      "coordinates": [
+                        {
+                          "real": {
+                            "_0": 1.414213562373095
+                          }
+                        },
+                        {
+                          "real": {
+                            "_0": 2.82842712474619
+                          }
+                        }
+                      ]
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        }
+      },
+      "mcp": {
+        "id": "shared-field-different-radicands",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"exact\":false,\"text\":\"[(-1.4142135623731, -2.82842712474619), (-1.4142135623731, 0), (1.4142135623731, 0), (1.4142135623731, 2.82842712474619)]\",\"value\":{\"list\":{\"_0\":[{\"point\":{\"_0\":{\"coordinates\":[{\"real\":{\"_0\":-1.414213562373095}},{\"real\":{\"_0\":-2.82842712474619}}]}}},{\"point\":{\"_0\":{\"coordinates\":[{\"real\":{\"_0\":-1.414213562373095}},{\"real\":{\"_0\":0}}]}}},{\"point\":{\"_0\":{\"coordinates\":[{\"real\":{\"_0\":1.414213562373095}},{\"real\":{\"_0\":0}}]}}},{\"point\":{\"_0\":{\"coordinates\":[{\"real\":{\"_0\":1.414213562373095}},{\"real\":{\"_0\":2.82842712474619}}]}}}]}}}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "exact": false,
+            "text": "[(-1.4142135623731, -2.82842712474619), (-1.4142135623731, 0), (1.4142135623731, 0), (1.4142135623731, 2.82842712474619)]",
+            "value": {
+              "list": {
+                "_0": [
+                  {
+                    "point": {
+                      "_0": {
+                        "coordinates": [
+                          {
+                            "real": {
+                              "_0": -1.414213562373095
+                            }
+                          },
+                          {
+                            "real": {
+                              "_0": -2.82842712474619
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  {
+                    "point": {
+                      "_0": {
+                        "coordinates": [
+                          {
+                            "real": {
+                              "_0": -1.414213562373095
+                            }
+                          },
+                          {
+                            "real": {
+                              "_0": 0
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  {
+                    "point": {
+                      "_0": {
+                        "coordinates": [
+                          {
+                            "real": {
+                              "_0": 1.414213562373095
+                            }
+                          },
+                          {
+                            "real": {
+                              "_0": 0
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  {
+                    "point": {
+                      "_0": {
+                        "coordinates": [
+                          {
+                            "real": {
+                              "_0": 1.414213562373095
+                            }
+                          },
+                          {
+                            "real": {
+                              "_0": 2.82842712474619
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        }
+      },
+      "cliPassed": false,
+      "mcpPassed": false,
+      "cliIssues": [
+        "list[1]: point[1]: Expected the exact rational 0",
+        "list[2]: point[1]: Expected the exact rational 0"
+      ],
+      "mcpIssues": [
+        "list[1]: point[1]: Expected the exact rational 0",
+        "list[2]: point[1]: Expected the exact rational 0"
+      ]
+    },
+    {
+      "id": "leading-coefficient-artifact-rejection",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "intersections(conic(0,1,0,0,0,-1),conic(0,1,0,1,0,0))"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "list": [
+            {
+              "point": [
+                {
+                  "exact": "-1"
+                },
+                {
+                  "exact": "-1"
+                }
+              ]
+            }
+          ]
+        },
+        "exact": true
+      },
+      "analyticReference": "Elimination gives x(x+1)=0, but x=0 cannot satisfy xy=1. Exact back-incidence retains only (-1,-1).",
+      "cli": {
+        "ok": true,
+        "result": {
+          "exact": true,
+          "text": "[(-1, -1)]",
+          "value": {
+            "list": {
+              "_0": [
+                {
+                  "point": {
+                    "_0": {
+                      "coordinates": [
+                        {
+                          "exact": {
+                            "_0": {
+                              "denominator": "1",
+                              "numerator": "-1"
+                            }
+                          }
+                        },
+                        {
+                          "exact": {
+                            "_0": {
+                              "denominator": "1",
+                              "numerator": "-1"
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        }
+      },
+      "mcp": {
+        "id": "leading-coefficient-artifact-rejection",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"exact\":true,\"text\":\"[(-1, -1)]\",\"value\":{\"list\":{\"_0\":[{\"point\":{\"_0\":{\"coordinates\":[{\"exact\":{\"_0\":{\"denominator\":\"1\",\"numerator\":\"-1\"}}},{\"exact\":{\"_0\":{\"denominator\":\"1\",\"numerator\":\"-1\"}}}]}}}]}}}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "exact": true,
+            "text": "[(-1, -1)]",
+            "value": {
+              "list": {
+                "_0": [
+                  {
+                    "point": {
+                      "_0": {
+                        "coordinates": [
+                          {
+                            "exact": {
+                              "_0": {
+                                "denominator": "1",
+                                "numerator": "-1"
+                              }
+                            }
+                          },
+                          {
+                            "exact": {
+                              "_0": {
+                                "denominator": "1",
+                                "numerator": "-1"
+                              }
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        }
+      },
+      "cliPassed": true,
+      "mcpPassed": true,
+      "cliIssues": [],
+      "mcpIssues": []
+    },
+    {
+      "id": "crossed-parabolas",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "intersections(conic(1,0,0,0,-1,0),conic(0,0,1,-1,0,0))"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "list": [
+            {
+              "point": [
+                {
+                  "exact": "0"
+                },
+                {
+                  "exact": "0"
+                }
+              ]
+            },
+            {
+              "point": [
+                {
+                  "exact": "1"
+                },
+                {
+                  "exact": "1"
+                }
+              ]
+            }
+          ]
+        },
+        "exact": true
+      },
+      "analyticReference": "y=x² and x=y² yield x(x-1)(x²+x+1)=0. The irreducible quadratic has no real roots.",
+      "cli": {
+        "ok": true,
+        "result": {
+          "exact": false,
+          "text": "[(0, 0), (1, 1)]",
+          "value": {
+            "list": {
+              "_0": [
+                {
+                  "point": {
+                    "_0": {
+                      "coordinates": [
+                        {
+                          "real": {
+                            "_0": 0
+                          }
+                        },
+                        {
+                          "real": {
+                            "_0": 0
+                          }
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "point": {
+                    "_0": {
+                      "coordinates": [
+                        {
+                          "real": {
+                            "_0": 1
+                          }
+                        },
+                        {
+                          "real": {
+                            "_0": 1
+                          }
+                        }
+                      ]
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        }
+      },
+      "mcp": {
+        "id": "crossed-parabolas",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"exact\":false,\"text\":\"[(0, 0), (1, 1)]\",\"value\":{\"list\":{\"_0\":[{\"point\":{\"_0\":{\"coordinates\":[{\"real\":{\"_0\":0}},{\"real\":{\"_0\":0}}]}}},{\"point\":{\"_0\":{\"coordinates\":[{\"real\":{\"_0\":1}},{\"real\":{\"_0\":1}}]}}}]}}}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "exact": false,
+            "text": "[(0, 0), (1, 1)]",
+            "value": {
+              "list": {
+                "_0": [
+                  {
+                    "point": {
+                      "_0": {
+                        "coordinates": [
+                          {
+                            "real": {
+                              "_0": 0
+                            }
+                          },
+                          {
+                            "real": {
+                              "_0": 0
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  {
+                    "point": {
+                      "_0": {
+                        "coordinates": [
+                          {
+                            "real": {
+                              "_0": 1
+                            }
+                          },
+                          {
+                            "real": {
+                              "_0": 1
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        }
+      },
+      "cliPassed": false,
+      "mcpPassed": false,
+      "cliIssues": [
+        "list[0]: point[0]: Expected the exact rational 0",
+        "list[0]: point[1]: Expected the exact rational 0",
+        "list[1]: point[0]: Expected the exact rational 1",
+        "list[1]: point[1]: Expected the exact rational 1",
+        "Exactness metadata differs from the retained input/output types"
+      ],
+      "mcpIssues": [
+        "list[0]: point[0]: Expected the exact rational 0",
+        "list[0]: point[1]: Expected the exact rational 0",
+        "list[1]: point[0]: Expected the exact rational 1",
+        "list[1]: point[1]: Expected the exact rational 1",
+        "Exactness metadata differs from the retained input/output types"
+      ]
+    },
+    {
+      "id": "closed-upper-arc-near-pair",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "intersections(arcCenter((0,0),(1,0),(-1,0),true),conic(5,-6,5,0,0,-8+3e-20))"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "list": [
+            {
+              "point": [
+                {
+                  "numeric": "-0.707106781236547524399076595151882670473831617074520706029114020988241748466432370241540146990183499174069653955619954975755255284303290621274404477215",
+                  "maxULPs": 1,
+                  "scalarType": "real"
+                },
+                {
+                  "numeric": "0.707106781136547524399076595151882670473831617074520706029114020988241748466432370241540146990183499174069653955619954975755255284303290621274404477215",
+                  "maxULPs": 1,
+                  "scalarType": "real"
+                }
+              ]
+            },
+            {
+              "point": [
+                {
+                  "numeric": "-0.707106781136547524399076595151882670473831617074520706029114020988241748466432370241540146990183499174069653955619954975755255284303290621274404477215",
+                  "maxULPs": 1,
+                  "scalarType": "real"
+                },
+                {
+                  "numeric": "0.707106781236547524399076595151882670473831617074520706029114020988241748466432370241540146990183499174069653955619954975755255284303290621274404477215",
+                  "maxULPs": 1,
+                  "scalarType": "real"
+                }
+              ]
+            }
+          ]
+        },
+        "exact": false
+      },
+      "analyticReference": "On x²+y²=1, the second equation is (x+y)²=δ², δ=10^-10. Thus x=(sδ+t√(2-δ²))/2, y=(sδ-t√(2-δ²))/2 for s,t∈{-1,1}. The four distinct points are separated before binary64 projection. 150-digit Decimal square roots generate the fixed coordinates. The closed upper semicircle retains exactly the two positive-y points.",
+      "cli": {
+        "error": {
+          "code": "non_convergence",
+          "message": "The general conic's exact coefficient ratios cannot be represented by the numerical intersection backend; no coincident, empty, or finite result was inferred from rounded coefficients."
+        },
+        "ok": false
+      },
+      "mcp": {
+        "id": "closed-upper-arc-near-pair",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"code\":\"non_convergence\",\"message\":\"The general conic's exact coefficient ratios cannot be represented by the numerical intersection backend; no coincident, empty, or finite result was inferred from rounded coefficients.\"}",
+              "type": "text"
+            }
+          ],
+          "isError": true,
+          "structuredContent": {
+            "error": {
+              "code": "non_convergence",
+              "message": "The general conic's exact coefficient ratios cannot be represented by the numerical intersection backend; no coincident, empty, or finite result was inferred from rounded coefficients."
+            }
+          }
+        }
+      },
+      "cliPassed": false,
+      "mcpPassed": false,
+      "cliIssues": [
+        "Unexpected mathematical operation error: {'code': 'non_convergence', 'message': \"The general conic's exact coefficient ratios cannot be represented by the numerical intersection backend; no coincident, empty, or finite result was inferred from rounded coefficients.\"}"
+      ],
+      "mcpIssues": [
+        "Unexpected mathematical operation error: {'code': 'non_convergence', 'message': \"The general conic's exact coefficient ratios cannot be represented by the numerical intersection backend; no coincident, empty, or finite result was inferred from rounded coefficients.\"}"
+      ]
+    },
+    {
+      "id": "quarter-arc-excludes-supporting-circle",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "intersections(arcCenter((0,0),(1,0),(0,1),true),conic(5,-6,5,0,0,-8+3e-20))"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "list": []
+        },
+        "exact": true
+      },
+      "analyticReference": "Every near-tangent point has xy<0. None lies on the closed first-quadrant arc although the supporting circle has four intersections.",
+      "cli": {
+        "error": {
+          "code": "non_convergence",
+          "message": "The general conic's exact coefficient ratios cannot be represented by the numerical intersection backend; no coincident, empty, or finite result was inferred from rounded coefficients."
+        },
+        "ok": false
+      },
+      "mcp": {
+        "id": "quarter-arc-excludes-supporting-circle",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"code\":\"non_convergence\",\"message\":\"The general conic's exact coefficient ratios cannot be represented by the numerical intersection backend; no coincident, empty, or finite result was inferred from rounded coefficients.\"}",
+              "type": "text"
+            }
+          ],
+          "isError": true,
+          "structuredContent": {
+            "error": {
+              "code": "non_convergence",
+              "message": "The general conic's exact coefficient ratios cannot be represented by the numerical intersection backend; no coincident, empty, or finite result was inferred from rounded coefficients."
+            }
+          }
+        }
+      },
+      "cliPassed": false,
+      "mcpPassed": false,
+      "cliIssues": [
+        "Unexpected mathematical operation error: {'code': 'non_convergence', 'message': \"The general conic's exact coefficient ratios cannot be represented by the numerical intersection backend; no coincident, empty, or finite result was inferred from rounded coefficients.\"}"
+      ],
+      "mcpIssues": [
+        "Unexpected mathematical operation error: {'code': 'non_convergence', 'message': \"The general conic's exact coefficient ratios cannot be represented by the numerical intersection backend; no coincident, empty, or finite result was inferred from rounded coefficients.\"}"
+      ]
+    },
+    {
+      "id": "quarter-arc-includes-both-endpoints",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "intersections(arcCenter((0,0),(1,0),(0,1),true),conic(5,-6,5,0,0,-5))"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "list": [
+            {
+              "point": [
+                {
+                  "exact": "0"
+                },
+                {
+                  "exact": "1"
+                }
+              ]
+            },
+            {
+              "point": [
+                {
+                  "exact": "1"
+                },
+                {
+                  "exact": "0"
+                }
+              ]
+            }
+          ]
+        },
+        "exact": true
+      },
+      "analyticReference": "The supporting intersection has four axis points; closed first-quadrant arc membership retains exactly its two endpoints.",
+      "cli": {
+        "error": {
+          "code": "operation_error",
+          "message": "Intersection supports points, lines, segments, rays, circles, and conics."
+        },
+        "ok": false
+      },
+      "mcp": {
+        "id": "quarter-arc-includes-both-endpoints",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"code\":\"operation_error\",\"message\":\"Intersection supports points, lines, segments, rays, circles, and conics.\"}",
+              "type": "text"
+            }
+          ],
+          "isError": true,
+          "structuredContent": {
+            "error": {
+              "code": "operation_error",
+              "message": "Intersection supports points, lines, segments, rays, circles, and conics."
+            }
+          }
+        }
+      },
+      "cliPassed": false,
+      "mcpPassed": false,
+      "cliIssues": [
+        "Unexpected mathematical operation error: {'code': 'operation_error', 'message': 'Intersection supports points, lines, segments, rays, circles, and conics.'}"
+      ],
+      "mcpIssues": [
+        "Unexpected mathematical operation error: {'code': 'operation_error', 'message': 'Intersection supports points, lines, segments, rays, circles, and conics.'}"
+      ]
+    },
+    {
+      "id": "singleton-arc-keeps-one-endpoint",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "intersections(arcCenter((0,0),(1,0),(1,0),true),conic(5,-6,5,0,0,-5))"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "list": [
+            {
+              "point": [
+                {
+                  "exact": "1"
+                },
+                {
+                  "exact": "0"
+                }
+              ]
+            }
+          ]
+        },
+        "exact": true
+      },
+      "analyticReference": "Equal explicit endpoints designate a singleton arc, not the full supporting circle.",
+      "cli": {
+        "error": {
+          "code": "operation_error",
+          "message": "Intersection supports points, lines, segments, rays, circles, and conics."
+        },
+        "ok": false
+      },
+      "mcp": {
+        "id": "singleton-arc-keeps-one-endpoint",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"code\":\"operation_error\",\"message\":\"Intersection supports points, lines, segments, rays, circles, and conics.\"}",
+              "type": "text"
+            }
+          ],
+          "isError": true,
+          "structuredContent": {
+            "error": {
+              "code": "operation_error",
+              "message": "Intersection supports points, lines, segments, rays, circles, and conics."
+            }
+          }
+        }
+      },
+      "cliPassed": false,
+      "mcpPassed": false,
+      "cliIssues": [
+        "Unexpected mathematical operation error: {'code': 'operation_error', 'message': 'Intersection supports points, lines, segments, rays, circles, and conics.'}"
+      ],
+      "mcpIssues": [
+        "Unexpected mathematical operation error: {'code': 'operation_error', 'message': 'Intersection supports points, lines, segments, rays, circles, and conics.'}"
+      ]
+    },
+    {
+      "id": "arc-closed-tangent-endpoint",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "intersections(arcCenter((0,0),(1,1),(-1,1),true),conic(0,1,0,0,0,-1))"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "list": [
+            {
+              "point": [
+                {
+                  "exact": "1"
+                },
+                {
+                  "exact": "1"
+                }
+              ]
+            }
+          ]
+        },
+        "exact": true
+      },
+      "analyticReference": "The supporting circle x²+y²=2 is tangent to xy=1 at ±(1,1); the closed upper arc includes only its start endpoint (1,1).",
+      "cli": {
+        "error": {
+          "code": "operation_error",
+          "message": "Intersection supports points, lines, segments, rays, circles, and conics."
+        },
+        "ok": false
+      },
+      "mcp": {
+        "id": "arc-closed-tangent-endpoint",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"code\":\"operation_error\",\"message\":\"Intersection supports points, lines, segments, rays, circles, and conics.\"}",
+              "type": "text"
+            }
+          ],
+          "isError": true,
+          "structuredContent": {
+            "error": {
+              "code": "operation_error",
+              "message": "Intersection supports points, lines, segments, rays, circles, and conics."
+            }
+          }
+        }
+      },
+      "cliPassed": false,
+      "mcpPassed": false,
+      "cliIssues": [
+        "Unexpected mathematical operation error: {'code': 'operation_error', 'message': 'Intersection supports points, lines, segments, rays, circles, and conics.'}"
+      ],
+      "mcpIssues": [
+        "Unexpected mathematical operation error: {'code': 'operation_error', 'message': 'Intersection supports points, lines, segments, rays, circles, and conics.'}"
+      ]
+    },
+    {
+      "id": "true-shared-component",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "intersections(conic(1,0,-1,1,3,-2),conic(2,5,3,-1,-2,-1))"
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "code": "operation_error",
+        "messageContains": [
+          "infinitely many"
+        ]
+      },
+      "analyticReference": "The exact factors share x+y-1=0, an entire real line. A zero resultant must not be returned as an empty finite set.",
+      "cli": {
+        "error": {
+          "code": "operation_error",
+          "message": "These objects have infinitely many intersection points."
+        },
+        "ok": false
+      },
+      "mcp": {
+        "id": "true-shared-component",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"code\":\"operation_error\",\"message\":\"These objects have infinitely many intersection points.\"}",
+              "type": "text"
+            }
+          ],
+          "isError": true,
+          "structuredContent": {
+            "error": {
+              "code": "operation_error",
+              "message": "These objects have infinitely many intersection points."
+            }
+          }
+        }
+      },
+      "cliPassed": true,
+      "mcpPassed": true,
+      "cliIssues": [],
+      "mcpIssues": []
+    },
+    {
+      "id": "distinct-points-binary64-collision",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "intersections(circle((0,0),1),conic(5,-6,5,0,0,-8+3e-40))"
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "code": "operation_error",
+        "messageContains": [
+          "Distinct intersections",
+          "coordinate representation"
+        ]
+      },
+      "analyticReference": "The same four-point construction has δ=10^-20. Distinct exact points collapse in binary64; explicit representation failure must replace any merged or incomplete point list.",
+      "cli": {
+        "error": {
+          "code": "non_convergence",
+          "message": "The general conic's exact coefficient ratios cannot be represented by the numerical intersection backend; no coincident, empty, or finite result was inferred from rounded coefficients."
+        },
+        "ok": false
+      },
+      "mcp": {
+        "id": "distinct-points-binary64-collision",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"code\":\"non_convergence\",\"message\":\"The general conic's exact coefficient ratios cannot be represented by the numerical intersection backend; no coincident, empty, or finite result was inferred from rounded coefficients.\"}",
+              "type": "text"
+            }
+          ],
+          "isError": true,
+          "structuredContent": {
+            "error": {
+              "code": "non_convergence",
+              "message": "The general conic's exact coefficient ratios cannot be represented by the numerical intersection backend; no coincident, empty, or finite result was inferred from rounded coefficients."
+            }
+          }
+        }
+      },
+      "cliPassed": false,
+      "mcpPassed": false,
+      "cliIssues": [
+        "Expected the explicit error operation_error"
+      ],
+      "mcpIssues": [
+        "Expected the explicit error operation_error"
+      ]
+    },
+    {
+      "id": "nonempty-irreducible-quartic-remains-unresolved",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "intersections(circle((0,0),1),conic(5,-6,5,0,0,-8+6e-20))"
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "code": "non_convergence",
+        "messageContains": [
+          "coefficient ratios"
+        ]
+      },
+      "analyticReference": "Now (x+y)²=2*10^-20 has four real intersections whose coordinate resultant is irreducible over QQ. An exact positive Sturm count is not a root-isolation result. This path must retain the original unresolved-precision diagnostic.",
+      "cli": {
+        "error": {
+          "code": "non_convergence",
+          "message": "The general conic's exact coefficient ratios cannot be represented by the numerical intersection backend; no coincident, empty, or finite result was inferred from rounded coefficients."
+        },
+        "ok": false
+      },
+      "mcp": {
+        "id": "nonempty-irreducible-quartic-remains-unresolved",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"code\":\"non_convergence\",\"message\":\"The general conic's exact coefficient ratios cannot be represented by the numerical intersection backend; no coincident, empty, or finite result was inferred from rounded coefficients.\"}",
+              "type": "text"
+            }
+          ],
+          "isError": true,
+          "structuredContent": {
+            "error": {
+              "code": "non_convergence",
+              "message": "The general conic's exact coefficient ratios cannot be represented by the numerical intersection backend; no coincident, empty, or finite result was inferred from rounded coefficients."
+            }
+          }
+        }
+      },
+      "cliPassed": true,
+      "mcpPassed": true,
+      "cliIssues": [],
+      "mcpIssues": []
+    },
+    {
+      "id": "direct-rotated-tangency",
+      "request": {
+        "operation": "geometry",
+        "arguments": {
+          "op": "conicIntersections",
+          "first": {
+            "quadratic": {
+              "a": 1,
+              "b": 0,
+              "c": 1,
+              "d": 0,
+              "e": 0,
+              "f": -1
+            }
+          },
+          "second": {
+            "quadratic": {
+              "a": 5,
+              "b": -6,
+              "c": 5,
+              "d": 0,
+              "e": 0,
+              "f": -8
+            }
+          },
+          "tolerance": 0.1
+        }
+      },
+      "expected": {
+        "kind": "conic-result",
+        "points": [
+          {
+            "x": -0.7071067811865476,
+            "y": 0.7071067811865476
+          },
+          {
+            "x": 0.7071067811865476,
+            "y": -0.7071067811865476
+          }
+        ],
+        "maxULPs": 1,
+        "tolerance": 0.1,
+        "maximumResidual": 1e-15
+      },
+      "analyticReference": "The rotated tangent points are ±(1/√2,-1/√2), independent of a loose residual tolerance.",
+      "cli": {
+        "ok": true,
+        "result": {
+          "maximumNormalizedResidual": 0,
+          "method": "Two coordinate resultants, derivative-isolated real roots, back-substitution and Newton refinement",
+          "notes": [
+            "Float64 numerical candidates validated against both conics; points closer than the requested tolerance may be unresolved. No symbolic completeness certificate is claimed."
+          ],
+          "points": [
+            {
+              "x": -0.7071067811865481,
+              "y": 0.7071067811865469
+            },
+            {
+              "x": 0.7071067811865481,
+              "y": -0.7071067811865469
+            }
+          ],
+          "tolerance": 0.1
+        }
+      },
+      "mcp": {
+        "id": "direct-rotated-tangency",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"maximumNormalizedResidual\":0,\"method\":\"Two coordinate resultants, derivative-isolated real roots, back-substitution and Newton refinement\",\"notes\":[\"Float64 numerical candidates validated against both conics; points closer than the requested tolerance may be unresolved. No symbolic completeness certificate is claimed.\"],\"points\":[{\"x\":-0.7071067811865481,\"y\":0.7071067811865469},{\"x\":0.7071067811865481,\"y\":-0.7071067811865469}],\"tolerance\":0.1}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "maximumNormalizedResidual": 0,
+            "method": "Two coordinate resultants, derivative-isolated real roots, back-substitution and Newton refinement",
+            "notes": [
+              "Float64 numerical candidates validated against both conics; points closer than the requested tolerance may be unresolved. No symbolic completeness certificate is claimed."
+            ],
+            "points": [
+              {
+                "x": -0.7071067811865481,
+                "y": 0.7071067811865469
+              },
+              {
+                "x": 0.7071067811865481,
+                "y": -0.7071067811865469
+              }
+            ],
+            "tolerance": 0.1
+          }
+        }
+      },
+      "cliPassed": false,
+      "mcpPassed": false,
+      "cliIssues": [
+        "Direct point 0 x differs from the independent value",
+        "Direct point 0 y differs from the independent value",
+        "Direct point 1 x differs from the independent value",
+        "Direct point 1 y differs from the independent value"
+      ],
+      "mcpIssues": [
+        "Direct point 0 x differs from the independent value",
+        "Direct point 0 y differs from the independent value",
+        "Direct point 1 x differs from the independent value",
+        "Direct point 1 y differs from the independent value"
+      ]
+    },
+    {
+      "id": "direct-rational-cardinal",
+      "request": {
+        "operation": "geometry",
+        "arguments": {
+          "op": "conicIntersections",
+          "first": {
+            "quadratic": {
+              "a": 1,
+              "b": 0,
+              "c": 1,
+              "d": 0,
+              "e": 0,
+              "f": -1
+            }
+          },
+          "second": {
+            "quadratic": {
+              "a": 5,
+              "b": -6,
+              "c": 5,
+              "d": 0,
+              "e": 0,
+              "f": -5
+            }
+          },
+          "tolerance": 0.1
+        }
+      },
+      "expected": {
+        "kind": "conic-result",
+        "points": [
+          {
+            "x": -1.0,
+            "y": 0.0
+          },
+          {
+            "x": 0.0,
+            "y": -1.0
+          },
+          {
+            "x": 0.0,
+            "y": 1.0
+          },
+          {
+            "x": 1.0,
+            "y": 0.0
+          }
+        ],
+        "maxULPs": 1,
+        "tolerance": 0.1,
+        "maximumResidual": 1e-15
+      },
+      "analyticReference": "Subtracting five circle equations gives xy=0; exact cardinal points include genuine zero coordinates.",
+      "cli": {
+        "ok": true,
+        "result": {
+          "maximumNormalizedResidual": 0,
+          "method": "Two coordinate resultants, derivative-isolated real roots, back-substitution and Newton refinement",
+          "notes": [
+            "Float64 numerical candidates validated against both conics; points closer than the requested tolerance may be unresolved. No symbolic completeness certificate is claimed."
+          ],
+          "points": [
+            {
+              "x": -1,
+              "y": -3.2311742677852644e-27
+            },
+            {
+              "x": 1,
+              "y": 3.2311742677852644e-27
+            }
+          ],
+          "tolerance": 0.1
+        }
+      },
+      "mcp": {
+        "id": "direct-rational-cardinal",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"maximumNormalizedResidual\":0,\"method\":\"Two coordinate resultants, derivative-isolated real roots, back-substitution and Newton refinement\",\"notes\":[\"Float64 numerical candidates validated against both conics; points closer than the requested tolerance may be unresolved. No symbolic completeness certificate is claimed.\"],\"points\":[{\"x\":-1,\"y\":-3.2311742677852644e-27},{\"x\":1,\"y\":3.2311742677852644e-27}],\"tolerance\":0.1}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "maximumNormalizedResidual": 0,
+            "method": "Two coordinate resultants, derivative-isolated real roots, back-substitution and Newton refinement",
+            "notes": [
+              "Float64 numerical candidates validated against both conics; points closer than the requested tolerance may be unresolved. No symbolic completeness certificate is claimed."
+            ],
+            "points": [
+              {
+                "x": -1,
+                "y": -3.2311742677852644e-27
+              },
+              {
+                "x": 1,
+                "y": 3.2311742677852644e-27
+              }
+            ],
+            "tolerance": 0.1
+          }
+        }
+      },
+      "cliPassed": false,
+      "mcpPassed": false,
+      "cliIssues": [
+        "Direct conic point cardinality differs"
+      ],
+      "mcpIssues": [
+        "Direct conic point cardinality differs"
+      ]
+    }
+  ],
+  "verificationIssues": [],
+  "swiftWasRun": false,
+  "scope": "Fixed conic incidence, exact topology and declared numerical limits. No general quartic completeness, native UI, physical acceptance or Beta completion is inferred.",
+  "caseCount": 25,
+  "version": {
+    "build": "58",
+    "displayName": "Axiom 0.1.0 Beta 1",
+    "version": "0.1.0-beta.1"
+  },
+  "versionResponses": {
+    "cli": {
+      "ok": true,
+      "result": {
+        "build": 58,
+        "major": 0,
+        "minor": 1,
+        "patch": 0,
+        "prerelease": [
+          "beta",
+          "1"
+        ],
+        "product": "Axiom"
+      }
+    },
+    "mcp": {
+      "id": "version",
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\"build\":58,\"major\":0,\"minor\":1,\"patch\":0,\"prerelease\":[\"beta\",\"1\"],\"product\":\"Axiom\"}",
+            "type": "text"
+          }
+        ],
+        "isError": false,
+        "structuredContent": {
+          "build": 58,
+          "major": 0,
+          "minor": 1,
+          "patch": 0,
+          "prerelease": [
+            "beta",
+            "1"
+          ],
+          "product": "Axiom"
+        }
+      }
+    }
+  },
+  "sourceFingerprintAfter": "a9e405fde0a3d66363b8d029de848033189644dfb708825724d032e98f7d7027",
+  "fixtureSHA256After": "f3bb58e961e0b4e1f5962cb3ac5236184ee87a20e6738ade27ed9be000c4dea7",
+  "binarySHA256After": {
+    "axiom": "9db51992d67da3ed0a62f9d057fa1dbb3c4591f823d31aa2690c03647d73d7ac",
+    "axiom-mcp": "cb5420e464d4f89b742b821fd4e220cebe6154300f11997ca0a176083527a92b"
+  },
+  "adjacentResourceSHA256After": {
+    "Axiom_AxiomDocument.resources/function-plugin.schema.json": "a72a2b298e8de0329c8be5a479232ad7c3ddf2e5e159c4a00813c6562c0d9b32",
+    "Axiom_AxiomDocument.resources/geometry.schema.json": "c2cf45e02d93dfedb2e75f195f3920d266a1c790f08ca8fc411d00fa0d5f6637",
+    "Axiom_AxiomDocument.resources/plot-series.schema.json": "5040c8f84a85dd6364a9231196b16bd4b7f4ae5d0926d39718cf5d80e0d3da0e",
+    "Axiom_AxiomDocument.resources/strokes.schema.json": "cea241c32454bcd975734b93ce1d9ecf42466382c6016609e05a3e881e21183f",
+    "Axiom_AxiomDocument.resources/workspace.schema.json": "0d081bb1ff3485c8fb3bf0e1c4a66ea18067a9e0a24504a2c6e85f8112d7f73d",
+    "Axiom_AxiomVersion.resources/Version.json": "7426c43e0a3103962fb17f15d6f99b528bf8e7a9cfb1a2603969aa543b1d2733"
+  },
+  "cliPassed": 5,
+  "mcpPassed": 5,
+  "failedCases": [
+    "rotated-ellipse-near-four",
+    "rotated-ellipse-near-reversed",
+    "rotated-ellipse-scaled-near-four",
+    "rotated-hyperbola-near-four",
+    "rotated-ellipse-near-empty",
+    "rotated-ellipse-tangent-two",
+    "rotated-hyperbola-tangent-two",
+    "rotated-ellipse-rational-cardinal",
+    "oblique-translated-ellipse-circle",
+    "two-oblique-translated-ellipses",
+    "shared-field-different-radicands",
+    "crossed-parabolas",
+    "closed-upper-arc-near-pair",
+    "quarter-arc-excludes-supporting-circle",
+    "quarter-arc-includes-both-endpoints",
+    "singleton-arc-keeps-one-endpoint",
+    "arc-closed-tangent-endpoint",
+    "distinct-points-binary64-collision",
+    "direct-rotated-tangency",
+    "direct-rational-cardinal"
+  ],
+  "passed": false,
+  "finishedAt": "2026-12-31T04:20:53.215036+00:00"
+}

@@ -1,0 +1,208 @@
+{
+  "schemaVersion": 1,
+  "startedAt": "2026-12-31T04:58:44.771870+00:00",
+  "verifierSourceCommit": "1c11c1ac725f411d684bbcfc5585e3163fb285d7",
+  "binaryDirectory": "/workspace/scratch/043efd7648fb/evidence-conic-intersections-build58-baseline",
+  "binarySHA256": {
+    "axiom": "9db51992d67da3ed0a62f9d057fa1dbb3c4591f823d31aa2690c03647d73d7ac",
+    "axiom-mcp": "cb5420e464d4f89b742b821fd4e220cebe6154300f11997ca0a176083527a92b"
+  },
+  "adjacentResourceSHA256": {
+    "Axiom_AxiomDocument.resources/function-plugin.schema.json": "a72a2b298e8de0329c8be5a479232ad7c3ddf2e5e159c4a00813c6562c0d9b32",
+    "Axiom_AxiomDocument.resources/geometry.schema.json": "c2cf45e02d93dfedb2e75f195f3920d266a1c790f08ca8fc411d00fa0d5f6637",
+    "Axiom_AxiomDocument.resources/plot-series.schema.json": "5040c8f84a85dd6364a9231196b16bd4b7f4ae5d0926d39718cf5d80e0d3da0e",
+    "Axiom_AxiomDocument.resources/strokes.schema.json": "cea241c32454bcd975734b93ce1d9ecf42466382c6016609e05a3e881e21183f",
+    "Axiom_AxiomDocument.resources/workspace.schema.json": "0d081bb1ff3485c8fb3bf0e1c4a66ea18067a9e0a24504a2c6e85f8112d7f73d",
+    "Axiom_AxiomVersion.resources/Version.json": "7426c43e0a3103962fb17f15d6f99b528bf8e7a9cfb1a2603969aa543b1d2733"
+  },
+  "requests": {
+    "bernoulli-correct-binary-input": {
+      "operation": "evaluate",
+      "arguments": {
+        "expression": "binomialdist(1,p).pmf(0)",
+        "variables": {
+          "p": 0.9999999999999999
+        }
+      }
+    },
+    "noninteger-root-control": {
+      "operation": "evaluate",
+      "arguments": {
+        "expression": "nthroot(-8,3+1e-30)"
+      }
+    },
+    "near-integer-negative-power": {
+      "operation": "evaluate",
+      "arguments": {
+        "expression": "(-1)^(1+1e-30)"
+      }
+    }
+  },
+  "transcripts": {
+    "bernoulli-and-root-source-contract": {
+      "cli": {
+        "command": [
+          "/workspace/scratch/043efd7648fb/evidence-conic-intersections-build58-baseline/axiom",
+          "serve"
+        ],
+        "stdin": "{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"binomialdist(1,p).pmf(0)\", \"variables\": {\"p\": 0.9999999999999999}}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"nthroot(-8,3+1e-30)\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"(-1)^(1+1e-30)\"}}\n",
+        "startedAt": "2026-12-31T04:58:44.943553+00:00",
+        "exitCode": 0,
+        "stdout": "{\"ok\":true,\"result\":{\"exact\":false,\"text\":\"1.11022302462516E-16\",\"value\":{\"real\":{\"_0\":1.1102230246251573e-16}}}}\n{\"ok\":true,\"result\":{\"exact\":false,\"text\":\"1 + 1.73205080756888i\",\"value\":{\"complex\":{\"_0\":{\"imaginary\":1.7320508075688774,\"real\":0.9999999999999998}}}}}\n{\"ok\":true,\"result\":{\"exact\":false,\"text\":\"-1\",\"value\":{\"real\":{\"_0\":-1}}}}\n",
+        "stderr": "",
+        "finishedAt": "2026-12-31T04:58:44.977431+00:00",
+        "elapsedMilliseconds": 33.90144799777772
+      },
+      "mcp": {
+        "command": [
+          "/workspace/scratch/043efd7648fb/evidence-conic-intersections-build58-baseline/axiom-mcp"
+        ],
+        "stdin": "{\"jsonrpc\": \"2.0\", \"id\": \"initialize\", \"method\": \"initialize\", \"params\": {\"protocolVersion\": \"2025-11-25\", \"capabilities\": {}, \"clientInfo\": {\"name\": \"axiom-arc-reference\", \"version\": \"1\"}}}\n{\"jsonrpc\": \"2.0\", \"method\": \"notifications/initialized\"}\n{\"jsonrpc\": \"2.0\", \"id\": \"bernoulli-correct-binary-input\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"binomialdist(1,p).pmf(0)\", \"variables\": {\"p\": 0.9999999999999999}}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"noninteger-root-control\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"nthroot(-8,3+1e-30)\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"near-integer-negative-power\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"(-1)^(1+1e-30)\"}}}\n",
+        "startedAt": "2026-12-31T04:58:44.977573+00:00",
+        "exitCode": 0,
+        "stdout": "{\"id\":\"initialize\",\"jsonrpc\":\"2.0\",\"result\":{\"capabilities\":{\"tools\":{\"listChanged\":false}},\"instructions\":\"Offline math and editable documents through Axiom's shared engine. Inspect convergence, residuals, domains and diagnostics. Rendered images are not editable documents. Existing file saves require revision preconditions. Recognition results require review before calculation.\",\"protocolVersion\":\"2025-11-25\",\"serverInfo\":{\"name\":\"axiom-mcp\",\"title\":\"Axiom\",\"version\":\"0.1.0-beta.1\"}}}\n{\"id\":\"bernoulli-correct-binary-input\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"exact\\\":false,\\\"text\\\":\\\"1.11022302462516E-16\\\",\\\"value\\\":{\\\"real\\\":{\\\"_0\\\":1.1102230246251573e-16}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"exact\":false,\"text\":\"1.11022302462516E-16\",\"value\":{\"real\":{\"_0\":1.1102230246251573e-16}}}}}\n{\"id\":\"near-integer-negative-power\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"exact\\\":false,\\\"text\\\":\\\"-1\\\",\\\"value\\\":{\\\"real\\\":{\\\"_0\\\":-1}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"exact\":false,\"text\":\"-1\",\"value\":{\"real\":{\"_0\":-1}}}}}\n{\"id\":\"noninteger-root-control\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"exact\\\":false,\\\"text\\\":\\\"1 + 1.73205080756888i\\\",\\\"value\\\":{\\\"complex\\\":{\\\"_0\\\":{\\\"imaginary\\\":1.7320508075688774,\\\"real\\\":0.9999999999999998}}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"exact\":false,\"text\":\"1 + 1.73205080756888i\",\"value\":{\"complex\":{\"_0\":{\"imaginary\":1.7320508075688774,\"real\":0.9999999999999998}}}}}}\n",
+        "stderr": "",
+        "finishedAt": "2026-12-31T04:58:44.998426+00:00",
+        "elapsedMilliseconds": 20.86120999592822
+      }
+    }
+  },
+  "verificationIssues": [],
+  "scope": "Original Build58 supplement; the correct input is a binary64 variable, not the expected PMF. No revised product was run.",
+  "responses": {
+    "bernoulli-correct-binary-input": [
+      {
+        "ok": true,
+        "result": {
+          "exact": false,
+          "text": "1.11022302462516E-16",
+          "value": {
+            "real": {
+              "_0": 1.1102230246251573e-16
+            }
+          }
+        }
+      },
+      {
+        "id": "bernoulli-correct-binary-input",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"exact\":false,\"text\":\"1.11022302462516E-16\",\"value\":{\"real\":{\"_0\":1.1102230246251573e-16}}}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "exact": false,
+            "text": "1.11022302462516E-16",
+            "value": {
+              "real": {
+                "_0": 1.1102230246251573e-16
+              }
+            }
+          }
+        }
+      }
+    ],
+    "noninteger-root-control": [
+      {
+        "ok": true,
+        "result": {
+          "exact": false,
+          "text": "1 + 1.73205080756888i",
+          "value": {
+            "complex": {
+              "_0": {
+                "imaginary": 1.7320508075688774,
+                "real": 0.9999999999999998
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "noninteger-root-control",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"exact\":false,\"text\":\"1 + 1.73205080756888i\",\"value\":{\"complex\":{\"_0\":{\"imaginary\":1.7320508075688774,\"real\":0.9999999999999998}}}}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "exact": false,
+            "text": "1 + 1.73205080756888i",
+            "value": {
+              "complex": {
+                "_0": {
+                  "imaginary": 1.7320508075688774,
+                  "real": 0.9999999999999998
+                }
+              }
+            }
+          }
+        }
+      }
+    ],
+    "near-integer-negative-power": [
+      {
+        "ok": true,
+        "result": {
+          "exact": false,
+          "text": "-1",
+          "value": {
+            "real": {
+              "_0": -1
+            }
+          }
+        }
+      },
+      {
+        "id": "near-integer-negative-power",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"exact\":false,\"text\":\"-1\",\"value\":{\"real\":{\"_0\":-1}}}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "exact": false,
+            "text": "-1",
+            "value": {
+              "real": {
+                "_0": -1
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "independentCheck": {
+    "bernoulliIdentity": "Pr(X=0)=1-p for every Bernoulli p in [0,1]",
+    "targetHex": "0x1.0000000000000p-53",
+    "actualHex": "0x1.0000000000003p-53",
+    "signedULPError": 3.0,
+    "nonintegerRootControl": "Existing complex principal result must remain complex, not -2 after corrected input projection."
+  },
+  "binarySHA256After": {
+    "axiom": "9db51992d67da3ed0a62f9d057fa1dbb3c4591f823d31aa2690c03647d73d7ac",
+    "axiom-mcp": "cb5420e464d4f89b742b821fd4e220cebe6154300f11997ca0a176083527a92b"
+  },
+  "adjacentResourceSHA256After": {
+    "Axiom_AxiomDocument.resources/function-plugin.schema.json": "a72a2b298e8de0329c8be5a479232ad7c3ddf2e5e159c4a00813c6562c0d9b32",
+    "Axiom_AxiomDocument.resources/geometry.schema.json": "c2cf45e02d93dfedb2e75f195f3920d266a1c790f08ca8fc411d00fa0d5f6637",
+    "Axiom_AxiomDocument.resources/plot-series.schema.json": "5040c8f84a85dd6364a9231196b16bd4b7f4ae5d0926d39718cf5d80e0d3da0e",
+    "Axiom_AxiomDocument.resources/strokes.schema.json": "cea241c32454bcd975734b93ce1d9ecf42466382c6016609e05a3e881e21183f",
+    "Axiom_AxiomDocument.resources/workspace.schema.json": "0d081bb1ff3485c8fb3bf0e1c4a66ea18067a9e0a24504a2c6e85f8112d7f73d",
+    "Axiom_AxiomVersion.resources/Version.json": "7426c43e0a3103962fb17f15d6f99b528bf8e7a9cfb1a2603969aa543b1d2733"
+  },
+  "finishedAt": "2026-12-31T04:58:45.047657+00:00"
+}

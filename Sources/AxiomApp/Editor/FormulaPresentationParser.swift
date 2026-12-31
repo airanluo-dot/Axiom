@@ -8,7 +8,7 @@ enum FormulaPresentationParser {
     static func parse(_ original: String, knownFunctions: Set<String> = MathEngine.builtinFunctionNames,
                       customFunctions: Set<String> = []) -> FormulaTree {
         guard original.utf8.count <= 100_000 else { return .atom(original) }
-        let needsNormalization = original.contains("\\") || original.contains(where: { "⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺".contains($0) })
+        let needsNormalization = original.contains("\\") || original.contains("#") || original.contains(where: { "⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺".contains($0) })
         let source: String
         if needsNormalization {
             guard let normalized = try? MathParser.normalizedInput(original, customFunctions: customFunctions) else { return .atom(original) }

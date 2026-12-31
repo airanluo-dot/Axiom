@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "recordedUTC": "2026-12-31T09:53:44.852344+00:00",
+  "version": {
+    "major": 0,
+    "minor": 1,
+    "patch": 0,
+    "prerelease": [
+      "beta",
+      "1"
+    ],
+    "build": 66,
+    "product": "Axiom",
+    "marketing": "0.1.0",
+    "semver": "0.1.0-beta.1",
+    "tag": "v0.1.0-beta.1",
+    "title": "Axiom 0.1.0 Beta 1",
+    "channel": "beta"
+  },
+  "branch": "codex/cloud-computation-20261231",
+  "parentCommit": "d9f98b4bf2f30c69dacb695775a1e6b414c73c04",
+  "sourceFingerprint": "3a62487ef5755d0b3b35d71178aa90b3bc2b60c24180d17b106ca21ab4057998",
+  "platform": "Linux x86_64",
+  "swift": "Swift version 6.2 (swift-6.2-RELEASE)\nTarget: x86_64-unknown-linux-gnu",
+  "commands": [
+    "swiftc -frontend -parse -target arm64-apple-macosx27.0 Sources/AxiomApp/App/{AxiomCommands,AxiomApp}.swift Sources/AxiomApp/Views/OfflineGuideView.swift Sources/AxiomApp/Support/GuideParagraph.swift Tests/AxiomAppTests/OfflineGuideTests.swift",
+    "swift test --parallel --filter 'OfflineLibraryTests|OfflineGuideTests|SchemaBundleTests|DocumentTests|PlotColorTests' --xunit-output artifacts/library66.xml",
+    "swift build --product axiom",
+    "swift build --product axiom-mcp",
+    "python3 script/test_installed_examples_reference.py",
+    "python3 script/test_installed_docs.py"
+  ],
+  "summary": "The Help menu opens a native searchable guide with grouped topics, local links, literal source blocks and independent editable copies of both example documents. A copy receives a new document and revision identity, keeps internal block references and refuses an existing destination. Linux executed 32 XCTest methods, 8 Swift Testing methods, nine installer controls and 11 live operations per helper.",
+  "details": {
+    "XCTest": 32,
+    "SwiftTesting": 8,
+    "scope": "Linux checks parse the Apple-only view and exercise the shared reader, actual examples and paragraph handling. No Apple SDK type-check, help interaction or Mac acceptance inferred."
+  },
+  "nativeUIExecuted": false,
+  "releaseAcceptance": "pending",
+  "requirements": {
+    "AGENT-018": "Indexed local Agent guide, UTF-8 search, schema links and literal samples. SwiftUI window pending native validation.",
+    "FILES-001": "Real DocumentStore saves and reopens independent example copies with original Unicode and references. Guarded against overwriting modified copies."
+  },
+  "files": [
+    {
+      "path": "artifacts/library66.xml",
+      "bytes": 5150,
+      "sha256": "b9bf758c1bd0a63c80ea680b43ac437cb7c93baec8142e46ba7bc22850beea4d"
+    },
+    {
+      "path": "artifacts/library66-swift-testing.xml",
+      "bytes": 1243,
+      "sha256": "4f3c4132de2260487ec1a3b8392e21c17e258312e1e80e70fcef45abf1d4d29e"
+    },
+    {
+      "path": "artifacts/offline-library/ReferenceResults.json",
+      "bytes": 816169,
+      "sha256": "33948e4f8315d916da367ed4ca67edf9ade8903587b759e8912e830f85d905ab"
+    },
+    {
+      "path": "logs/library66-first.log",
+      "bytes": 8108,
+      "sha256": "3b9c9d66a3b829d6bce5ec2fc4360a5161c7109e48ad17389069d31e2582a2f6"
+    }
+  ],
+  "archive": {
+    "path": "Docs/Evidence/Cloud-GuideReader66.zip",
+    "sha256": "dd0a55136338998d15e17133664f3acd221f49b712c35eddd4d62049e05ce390",
+    "bytes": 75130
+  }
+}

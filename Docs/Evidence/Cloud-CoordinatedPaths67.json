@@ -1,0 +1,113 @@
+{
+  "schemaVersion": 1,
+  "recordedUTC": "2026-12-31T12:34:11.576950+00:00",
+  "version": {
+    "major": 0,
+    "minor": 1,
+    "patch": 0,
+    "prerelease": [
+      "beta",
+      "1"
+    ],
+    "build": 67,
+    "product": "Axiom",
+    "marketing": "0.1.0",
+    "semver": "0.1.0-beta.1",
+    "tag": "v0.1.0-beta.1",
+    "title": "Axiom 0.1.0 Beta 1",
+    "channel": "beta"
+  },
+  "branch": "codex/cloud-computation-20261231",
+  "parentCommit": "46670831cfbf30dc16d9cce1daf0ae5f39db023a",
+  "sourceFingerprint": "20952d710b26396a0456ac77e08a8821c4414616abec26cd4c524e6495d6cd06",
+  "platform": "Linux x86_64",
+  "swift": "Swift version 6.2 (swift-6.2-RELEASE)\nTarget: x86_64-unknown-linux-gnu",
+  "commands": [
+    "swift test --parallel --filter 'CoordinatedPathTests|DocumentListingTests|ListedPathSpellingTests|DocumentListScopeTests|FileOperationsTests|AutomationTests.AutomationTests|WorkspaceSessionTests' --xunit-output artifacts/coordinated67.xml",
+    "swift build --product axiom",
+    "swift build --product axiom-mcp",
+    "python3 script/test_document_file_reference.py",
+    "python3 script/test_document_list_reference.py",
+    "python3 script/test_batch_reference.py",
+    "python3 script/test_interfaces.py",
+    "swiftc -frontend -parse -target arm64-apple-macosx27.0 Sources/AxiomDocument/DocumentFileOperations.swift Tests/AxiomDocumentTests/CoordinatedPathTests.swift"
+  ],
+  "summary": "The Darwin 798d558 scoped tests passed the 28 directory and coordinated writer methods but each packaged helper failed 7/36 file cases. Six receipts shortened the requested /private/var parent, two moves also emitted a sandbox extension diagnostic, and the missing parent error depended on localized Cocoa text. A real parent link and missing directory reproduced two failing methods on Linux. Receipts now report the requested equivalent parent while disk access still uses actual coordinated URLs. The app-sandbox extension request is conditional on the entitlement. Post-move presenter notification and the original system Trash URL remain intact. All 43 selected Linux XCTest passed, with 36 file and 14 listing cases per helper. Darwin checks remain open.",
+  "details": {
+    "previousDarwinSource": "798d558a7d150c069d8f28fb519886bc4e921160",
+    "failedFileChecks": [
+      "create-document-named-directory",
+      "copy-original-bytes",
+      "copy-current-revision",
+      "rename-copy-on-disk",
+      "move-into-directory",
+      "trash-uses-native-system-service",
+      "directory-create-requires-existing-parent"
+    ],
+    "earlierMacRun": "https://github.com/airanluo-dot/Axiom/actions/runs/52961519887/job/163975243256",
+    "nativeTrashOnLinux": false
+  },
+  "nativeUIExecuted": false,
+  "releaseAcceptance": "pending",
+  "requirements": {
+    "AGENT-012": "The earlier Darwin listing passed, file operations reached 29/36 per executable. Linux is now 36/36 per helper. Await Darwin for the corrected receipts, error details, stderr and byte-preserving Trash round trip.",
+    "FILES-001": "Input directory aliases and real file link targets remain distinct. Added a real AppKit file-presenter regression, pending on macOS."
+  },
+  "files": [
+    {
+      "path": "logs/mac-before.json",
+      "bytes": 915099,
+      "sha256": "6292035177930e637118c1ba540144937e022eb6b225e8adea154fd7fce5b6e4"
+    },
+    {
+      "path": "logs/mac-before-listing.xml",
+      "bytes": 4626,
+      "sha256": "27f0f6732a815bde26fdcfc8b027afdac26c91562b523155a06d0cb2a0fccb39"
+    },
+    {
+      "path": "logs/before.log",
+      "bytes": 8765,
+      "sha256": "cab408ac65b36df0ffc03500a9d5ca16899009153fb4f7d838f06a39d8e01d90"
+    },
+    {
+      "path": "logs/before.xml.orig",
+      "bytes": 557,
+      "sha256": "ee4304e4a8ea6ab379622d1faa22f51f9bc69bdd7f7ce276031cac8272f96158"
+    },
+    {
+      "path": "logs/coordinated67-first.log",
+      "bytes": 5409,
+      "sha256": "c02ed0e2aca9ceb1936db8ee15107dcc6288e011f3b362b89990463f7c99756b"
+    },
+    {
+      "path": "artifacts/coordinated67.xml",
+      "bytes": 6787,
+      "sha256": "a4bc9fc892ff942ff02524dce21b6890297cf20014463bd7a6b449dc64156d9a"
+    },
+    {
+      "path": "artifacts/file-management/ReferenceResults.json",
+      "bytes": 875557,
+      "sha256": "011633debb68a29e8cbf0f94679c562d659ea0e8ae0983a2ccecae41cb78c81b"
+    },
+    {
+      "path": "artifacts/document-list/ReferenceResults.json",
+      "bytes": 126636,
+      "sha256": "f554984d001a8ab9ab3eaa704824de3330239d403a7d4fe624b06f51e5c1be14"
+    },
+    {
+      "path": "artifacts/batch/ReferenceResults.json",
+      "bytes": 1051549,
+      "sha256": "957a71ebd3e91eb5805db1c4aa7cc7bc6be1b0bc15715c80fe7706265d74adc1"
+    },
+    {
+      "path": "artifacts/protocol/InterfaceResults.json",
+      "bytes": 240607,
+      "sha256": "d42a2960343b8f8848a45b3216471e9861ced638276f4bc0d14e82f7f9c48ad2"
+    }
+  ],
+  "archive": {
+    "path": "Docs/Evidence/Cloud-CoordinatedPaths67.zip",
+    "sha256": "10be3bc1b093dce16be9cb986aed2e1c05cca42d3f0baafc60d0734100f7e382",
+    "bytes": 95556
+  }
+}

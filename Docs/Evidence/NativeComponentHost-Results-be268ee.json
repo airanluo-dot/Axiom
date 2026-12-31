@@ -1,0 +1,487 @@
+{
+  "schemaVersion": 1,
+  "startedUTC": "2026-12-31T12:40:07.311716+00:00",
+  "scope": "Three existing point component tests in the real AxiomMac host; final acceptance remains pending",
+  "expectedTests": [
+    "NativePointReadoutTests/testHostedPointReadoutCopiesAdvertisedNativeSelectionTypes()",
+    "NativePointReadoutTests/testHostedPointReadoutHasNativeAXLabelValueAndSelectableCoordinates()",
+    "NativePointReadoutTests/testHostedPointReadoutPreservesUpdatedNamesSignedZeroAndFullPrecision()"
+  ],
+  "commands": [
+    {
+      "name": "macos",
+      "argv": [
+        "sw_vers",
+        "-productVersion"
+      ],
+      "stdout": "Logs/macos.stdout.log",
+      "stderr": "Logs/macos.stderr.log",
+      "processID": 1493,
+      "exitCode": 0,
+      "elapsedSeconds": 0.028579709000013054,
+      "stdoutSHA256": "2035e21f9b58eea2c669f2bab5c2c90d87c1cdcb4dc8ccf96d8f25e64870ce9d",
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "xcode",
+      "argv": [
+        "xcodebuild",
+        "-version"
+      ],
+      "stdout": "Logs/xcode.stdout.log",
+      "stderr": "Logs/xcode.stderr.log",
+      "processID": 1494,
+      "exitCode": 0,
+      "elapsedSeconds": 0.22246383299999195,
+      "stdoutSHA256": "ee3fe26035862d2b9653c1a570be3eca4ee5be2815f0ce99ff2d8ffa3399e4c8",
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "sdk",
+      "argv": [
+        "xcrun",
+        "--sdk",
+        "macosx",
+        "--show-sdk-version"
+      ],
+      "stdout": "Logs/sdk.stdout.log",
+      "stderr": "Logs/sdk.stderr.log",
+      "processID": 1495,
+      "exitCode": 0,
+      "elapsedSeconds": 2.745883958999997,
+      "stdoutSHA256": "7b01c549928398a045692f24bcac7803b348524cdd76f21265b02984b2ba556a",
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "existing-app",
+      "argv": [
+        "pgrep",
+        "-x",
+        "Axiom"
+      ],
+      "stdout": "Logs/existing-app.stdout.log",
+      "stderr": "Logs/existing-app.stderr.log",
+      "processID": 1546,
+      "exitCode": 1,
+      "elapsedSeconds": 0.04136287500000435,
+      "stdoutSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "nonzeroLogs": {
+        "stdout": {
+          "schemaVersion": 1,
+          "command": "existing-app",
+          "channel": "stdout",
+          "file": "existing-app.stdout.log",
+          "originalBytes": 0,
+          "originalSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "byteRange": {
+            "startInclusive": 0,
+            "endExclusive": 0
+          },
+          "includedBytes": 0,
+          "complete": true,
+          "encoding": "base64",
+          "chunks": 0
+        },
+        "stderr": {
+          "schemaVersion": 1,
+          "command": "existing-app",
+          "channel": "stderr",
+          "file": "existing-app.stderr.log",
+          "originalBytes": 0,
+          "originalSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "byteRange": {
+            "startInclusive": 0,
+            "endExclusive": 0
+          },
+          "includedBytes": 0,
+          "complete": true,
+          "encoding": "base64",
+          "chunks": 0
+        }
+      }
+    },
+    {
+      "name": "native-dependency-check",
+      "argv": [
+        "/opt/homebrew/opt/python@3.15/bin/python3.15",
+        "/Users/runner/work/Axiom/Axiom/script/build_native_math.py",
+        "--check"
+      ],
+      "stdout": "Logs/native-dependency-check.stdout.log",
+      "stderr": "Logs/native-dependency-check.stderr.log",
+      "processID": 1556,
+      "exitCode": 0,
+      "elapsedSeconds": 2.356785957999989,
+      "stdoutSHA256": "9e6cd21ccd7f85da9060e16740c22db76f5170d26515b54a3deda9ab648e28ff",
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "swiftmath-check",
+      "argv": [
+        "/opt/homebrew/opt/python@3.15/bin/python3.15",
+        "/Users/runner/work/Axiom/Axiom/script/verify_swiftmath.py"
+      ],
+      "stdout": "Logs/swiftmath-check.stdout.log",
+      "stderr": "Logs/swiftmath-check.stderr.log",
+      "processID": 1606,
+      "exitCode": 0,
+      "elapsedSeconds": 0.1097367909999889,
+      "stdoutSHA256": "5531e79bd1c1d0cc1324ce685d19a4ac4948208e7611c0ad3a77406a8c078b94",
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "project-plist",
+      "argv": [
+        "plutil",
+        "-lint",
+        "/Users/runner/work/Axiom/Axiom/Axiom.xcodeproj/project.pbxproj"
+      ],
+      "stdout": "Logs/project-plist.stdout.log",
+      "stderr": "Logs/project-plist.stderr.log",
+      "processID": 1609,
+      "exitCode": 0,
+      "elapsedSeconds": 0.017144500000000562,
+      "stdoutSHA256": "18a4cb2c77a56ee8c1a61d337131e41d7de62eb158c6f3b61e1bcc3cacee320c",
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "build-for-testing",
+      "argv": [
+        "xcodebuild",
+        "-project",
+        "/Users/runner/work/Axiom/Axiom/Axiom.xcodeproj",
+        "-scheme",
+        "AxiomNativeComponentTests",
+        "-configuration",
+        "Debug",
+        "-destination",
+        "platform=macOS,arch=arm64",
+        "-derivedDataPath",
+        "/Users/runner/work/Axiom/Axiom/artifacts/native-component-host/DerivedData",
+        "CODE_SIGNING_ALLOWED=YES",
+        "CODE_SIGN_IDENTITY=-",
+        "CODE_SIGN_STYLE=Manual",
+        "-resultBundlePath",
+        "/Users/runner/work/Axiom/Axiom/artifacts/native-component-host/Build.xcresult",
+        "build-for-testing"
+      ],
+      "stdout": "Logs/build-for-testing.stdout.log",
+      "stderr": "Logs/build-for-testing.stderr.log",
+      "processID": 1610,
+      "exitCode": 0,
+      "elapsedSeconds": 196.902971917,
+      "stdoutSHA256": "b663c98e34b3aa06efad7389f37a93235093b2e9be52fd50b8db09c03a051d91",
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "actual-build-settings",
+      "argv": [
+        "xcodebuild",
+        "-project",
+        "/Users/runner/work/Axiom/Axiom/Axiom.xcodeproj",
+        "-scheme",
+        "AxiomNativeComponentTests",
+        "-configuration",
+        "Debug",
+        "-destination",
+        "platform=macOS,arch=arm64",
+        "-derivedDataPath",
+        "/Users/runner/work/Axiom/Axiom/artifacts/native-component-host/DerivedData",
+        "CODE_SIGNING_ALLOWED=YES",
+        "CODE_SIGN_IDENTITY=-",
+        "CODE_SIGN_STYLE=Manual",
+        "build-for-testing",
+        "-quiet",
+        "-showBuildSettings",
+        "-json"
+      ],
+      "stdout": "Logs/actual-build-settings.stdout.log",
+      "stderr": "Logs/actual-build-settings.stderr.log",
+      "processID": 6820,
+      "exitCode": 0,
+      "elapsedSeconds": 9.512538709000012,
+      "stdoutSHA256": "27629bd6ea94671c6a90cb9c89328fa08dcaba40a1585fa71ca6203aa1af2804",
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "Axiom-architecture",
+      "argv": [
+        "lipo",
+        "-archs",
+        "/Users/runner/work/Axiom/Axiom/artifacts/native-component-host/DerivedData/Build/Products/Debug/Axiom.app/Contents/MacOS/Axiom"
+      ],
+      "stdout": "Logs/Axiom-architecture.stdout.log",
+      "stderr": "Logs/Axiom-architecture.stderr.log",
+      "processID": 7175,
+      "exitCode": 0,
+      "elapsedSeconds": 1.7190592499999866,
+      "stdoutSHA256": "c1669e1d8edca98769c37d494b76442a1d6e5ffffd7b4da1fb63aef8ebaf6f01",
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "Axiom-linked-libraries",
+      "argv": [
+        "otool",
+        "-L",
+        "/Users/runner/work/Axiom/Axiom/artifacts/native-component-host/DerivedData/Build/Products/Debug/Axiom.app/Contents/MacOS/Axiom"
+      ],
+      "stdout": "Logs/Axiom-linked-libraries.stdout.log",
+      "stderr": "Logs/Axiom-linked-libraries.stderr.log",
+      "processID": 7403,
+      "exitCode": 0,
+      "elapsedSeconds": 1.0994262919999755,
+      "stdoutSHA256": "1f5c1267901e514c255355c5033cd68cfeeee5b5dd1ebb1da4329d5ca4170b94",
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "componentTests-architecture",
+      "argv": [
+        "lipo",
+        "-archs",
+        "/Users/runner/work/Axiom/Axiom/artifacts/native-component-host/DerivedData/Build/Products/Debug/Axiom.app/Contents/PlugIns/AxiomNativeComponentTests.xctest/Contents/MacOS/AxiomNativeComponentTests"
+      ],
+      "stdout": "Logs/componentTests-architecture.stdout.log",
+      "stderr": "Logs/componentTests-architecture.stderr.log",
+      "processID": 7470,
+      "exitCode": 0,
+      "elapsedSeconds": 0.02824170899998535,
+      "stdoutSHA256": "c1669e1d8edca98769c37d494b76442a1d6e5ffffd7b4da1fb63aef8ebaf6f01",
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "componentTests-linked-libraries",
+      "argv": [
+        "otool",
+        "-L",
+        "/Users/runner/work/Axiom/Axiom/artifacts/native-component-host/DerivedData/Build/Products/Debug/Axiom.app/Contents/PlugIns/AxiomNativeComponentTests.xctest/Contents/MacOS/AxiomNativeComponentTests"
+      ],
+      "stdout": "Logs/componentTests-linked-libraries.stdout.log",
+      "stderr": "Logs/componentTests-linked-libraries.stderr.log",
+      "processID": 7471,
+      "exitCode": 0,
+      "elapsedSeconds": 0.015740833000052135,
+      "stdoutSHA256": "6fa07fb6c147760107a68597549f1047c7f6065244b2374ca394ff104a5c7e2e",
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "host-signature",
+      "argv": [
+        "codesign",
+        "--verify",
+        "--deep",
+        "--strict",
+        "/Users/runner/work/Axiom/Axiom/artifacts/native-component-host/DerivedData/Build/Products/Debug/Axiom.app"
+      ],
+      "stdout": "Logs/host-signature.stdout.log",
+      "stderr": "Logs/host-signature.stderr.log",
+      "processID": 7473,
+      "exitCode": 0,
+      "elapsedSeconds": 0.0897551250000106,
+      "stdoutSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "test-bundle-signature",
+      "argv": [
+        "codesign",
+        "--verify",
+        "--deep",
+        "--strict",
+        "/Users/runner/work/Axiom/Axiom/artifacts/native-component-host/DerivedData/Build/Products/Debug/Axiom.app/Contents/PlugIns/AxiomNativeComponentTests.xctest"
+      ],
+      "stdout": "Logs/test-bundle-signature.stdout.log",
+      "stderr": "Logs/test-bundle-signature.stderr.log",
+      "processID": 7479,
+      "exitCode": 0,
+      "elapsedSeconds": 0.025145042000019657,
+      "stdoutSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "test-without-building",
+      "argv": [
+        "xcodebuild",
+        "test-without-building",
+        "-xctestrun",
+        "/Users/runner/work/Axiom/Axiom/artifacts/native-component-host/DerivedData/Build/Products/AxiomNativeComponent-Configured.xctestrun",
+        "-destination",
+        "platform=macOS,arch=arm64",
+        "-parallel-testing-enabled",
+        "NO",
+        "-resultBundlePath",
+        "/Users/runner/work/Axiom/Axiom/artifacts/native-component-host/Tests.xcresult"
+      ],
+      "stdout": "Logs/test-without-building.stdout.log",
+      "stderr": "Logs/test-without-building.stderr.log",
+      "processID": 7485,
+      "exitCode": 65,
+      "elapsedSeconds": 19.20618562499999,
+      "stdoutSHA256": "5f4945b11f72a4bd97af784974b241cd5fbba3a697f79db5014f08106ee1eaa8",
+      "stderrSHA256": "e5e59334aec27546f134d5888dbb21062bcf2519848f8ff64459d15b237d6281",
+      "nonzeroLogs": {
+        "stdout": {
+          "schemaVersion": 1,
+          "command": "test-without-building",
+          "channel": "stdout",
+          "file": "test-without-building.stdout.log",
+          "originalBytes": 79527,
+          "originalSHA256": "5f4945b11f72a4bd97af784974b241cd5fbba3a697f79db5014f08106ee1eaa8",
+          "byteRange": {
+            "startInclusive": 13991,
+            "endExclusive": 79527
+          },
+          "includedBytes": 65536,
+          "complete": false,
+          "encoding": "base64",
+          "chunks": 22
+        },
+        "stderr": {
+          "schemaVersion": 1,
+          "command": "test-without-building",
+          "channel": "stderr",
+          "file": "test-without-building.stderr.log",
+          "originalBytes": 1487,
+          "originalSHA256": "e5e59334aec27546f134d5888dbb21062bcf2519848f8ff64459d15b237d6281",
+          "byteRange": {
+            "startInclusive": 0,
+            "endExclusive": 1487
+          },
+          "includedBytes": 1487,
+          "complete": true,
+          "encoding": "base64",
+          "chunks": 1
+        }
+      }
+    },
+    {
+      "name": "xcresult-summary",
+      "argv": [
+        "xcrun",
+        "xcresulttool",
+        "get",
+        "test-results",
+        "summary",
+        "--path",
+        "/Users/runner/work/Axiom/Axiom/artifacts/native-component-host/Tests.xcresult"
+      ],
+      "stdout": "Logs/xcresult-summary.stdout.log",
+      "stderr": "Logs/xcresult-summary.stderr.log",
+      "processID": 7958,
+      "exitCode": 0,
+      "elapsedSeconds": 5.295714500000031,
+      "stdoutSHA256": "ca74bc0f75e09b9555973dd3f780ba549bd78a5ddb29ebf5a8d3ceea5069de52",
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "xcresult-tests",
+      "argv": [
+        "xcrun",
+        "xcresulttool",
+        "get",
+        "test-results",
+        "tests",
+        "--path",
+        "/Users/runner/work/Axiom/Axiom/artifacts/native-component-host/Tests.xcresult"
+      ],
+      "stdout": "Logs/xcresult-tests.stdout.log",
+      "stderr": "Logs/xcresult-tests.stderr.log",
+      "processID": 8337,
+      "exitCode": 0,
+      "elapsedSeconds": 0.08673729100001992,
+      "stdoutSHA256": "1d05e7eb1ca5a490d27cc41ca1755a6ab4282fd2fd52ab3af64ecf4926fd78c1",
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "xcresult-attachments",
+      "argv": [
+        "xcrun",
+        "xcresulttool",
+        "export",
+        "attachments",
+        "--path",
+        "/Users/runner/work/Axiom/Axiom/artifacts/native-component-host/Tests.xcresult",
+        "--output-path",
+        "/Users/runner/work/Axiom/Axiom/artifacts/native-component-host/Attachments"
+      ],
+      "stdout": "Logs/xcresult-attachments.stdout.log",
+      "stderr": "Logs/xcresult-attachments.stderr.log",
+      "processID": 8339,
+      "exitCode": 0,
+      "elapsedSeconds": 0.0770574999999667,
+      "stdoutSHA256": "d275b150fc8f62cebbb35b344e5bbe110e672fe7ab8bf933f5349cde0b792ad2",
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "verificationIssues": [
+    "Actual app-hosted XCTest execution failed",
+    "Actual xcresult summary: Hosted XCTest summary did not pass",
+    "Actual xcresult tests: An actual hosted test identity or result differs: NativePointReadoutTests/testHostedPointReadoutHasNativeAXLabelValueAndSelectableCoordinates()",
+    "Actual app-hosted observations: The real hosted AX tree did not retain all coordinate readouts"
+  ],
+  "environment": {
+    "system": "Darwin",
+    "machine": "arm64",
+    "platform": "macOS-27.0.1-arm64-arm-64bit-Mach-O",
+    "macos": "27.0.1",
+    "xcode": "Xcode 27.1\nBuild version 27A9275",
+    "sdk": "27.0"
+  },
+  "nativeExecution": "failed",
+  "physicalMacAcceptance": "pending",
+  "passed": false,
+  "sourceRoot": "/Users/runner/work/Axiom/Axiom",
+  "sourceCommit": "be268eed08f0fd230670f5ff0f08ca8164519e47",
+  "sourceWorktreeChanges": [],
+  "sourceFingerprint": "602598873270c5cbf6849edc34c91e9843c0dd5d94f339576952cc278c23b9cb",
+  "configuration": {
+    "passed": true,
+    "declaredTests": [
+      "testHostedPointReadoutHasNativeAXLabelValueAndSelectableCoordinates",
+      "testHostedPointReadoutCopiesAdvertisedNativeSelectionTypes",
+      "testHostedPointReadoutPreservesUpdatedNamesSignedZeroAndFullPrecision"
+    ],
+    "hostModule": "AxiomMac",
+    "xcodeParse": "not-run-by-static-check",
+    "swiftCompile": "not-run",
+    "nativeExecution": false
+  },
+  "testSourceSHA256": "bd9648099784e3f5dd126bc454478ff02fb6c8ebedc7b953c5e134df9767b4c7",
+  "productReadoutSHA256": "d69237909a121af0cdbb674b2ab6206aed933c4c686c3dc4babb24781e94ba31",
+  "generatedTestRunOriginalSHA256": "bb8384f7aaddf7a9c6175bdaf938d863beb318ee255c93a191b054797990f539",
+  "appPath": "/Users/runner/work/Axiom/Axiom/artifacts/native-component-host/DerivedData/Build/Products/Debug/Axiom.app",
+  "configuredVersion": {
+    "major": 0,
+    "minor": 1,
+    "patch": 0,
+    "prerelease": [
+      "beta",
+      "1"
+    ],
+    "build": 67,
+    "product": "Axiom"
+  },
+  "appInfo": {
+    "CFBundleIdentifier": "io.github.airanluo-dot.Axiom",
+    "CFBundleExecutable": "Axiom",
+    "CFBundleVersion": "67",
+    "CFBundleShortVersionString": "0.1.0"
+  },
+  "signingScope": "local ad-hoc Debug test host only; no distribution signature or notarization",
+  "generatedTestRun": {
+    "testHostPath": "/Users/runner/work/Axiom/Axiom/artifacts/native-component-host/DerivedData/Build/Products/Debug/Axiom.app",
+    "appPath": "/Users/runner/work/Axiom/Axiom/artifacts/native-component-host/DerivedData/Build/Products/Debug/Axiom.app",
+    "testBundlePath": "/Users/runner/work/Axiom/Axiom/artifacts/native-component-host/DerivedData/Build/Products/Debug/Axiom.app/Contents/PlugIns/AxiomNativeComponentTests.xctest",
+    "isAppHostedTestBundle": true,
+    "isUITestBundle": false,
+    "completeAppLaunchComparisonFlagPresent": false,
+    "originalSHA256": "bb8384f7aaddf7a9c6175bdaf938d863beb318ee255c93a191b054797990f539",
+    "configuredSHA256": "dda4eea82f96db3c8403424b8f9c13bbe637c12ba5c5a864a8e919226e966551",
+    "executedPath": "/Users/runner/work/Axiom/Axiom/artifacts/native-component-host/DerivedData/Build/Products/AxiomNativeComponent-Configured.xctestrun"
+  },
+  "binarySHA256": {
+    "/Users/runner/work/Axiom/Axiom/artifacts/native-component-host/DerivedData/Build/Products/Debug/Axiom.app/Contents/MacOS/Axiom": "2ed6f710e5349a9f4a3dadfd05d03b840e5f8f72ff1b31b949c80076550b7e28",
+    "/Users/runner/work/Axiom/Axiom/artifacts/native-component-host/DerivedData/Build/Products/Debug/Axiom.app/Contents/PlugIns/AxiomNativeComponentTests.xctest/Contents/MacOS/AxiomNativeComponentTests": "baf727e884fe246cf183ae6ab06d66775acd41da3bedd51f1d025658ed1a091a"
+  }
+}
+

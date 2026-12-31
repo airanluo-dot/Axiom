@@ -1,0 +1,237 @@
+﻿2026-12-31T13:28:10.9053295Z Current runner version: '2.338.2'
+2026-12-31T13:28:10.9069676Z ##[group]Runner Image Provisioner
+2026-12-31T13:28:10.9070350Z Hosted Compute Agent
+2026-12-31T13:28:10.9070757Z Version: 20261111.635
+2026-12-31T13:28:10.9071450Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-31T13:28:10.9071973Z Build Date: 2026-11-11T01:49:01Z
+2026-12-31T13:28:10.9072439Z Worker ID: {cd9114ab-b35d-4dc7-a838-da5e966c4550}
+2026-12-31T13:28:10.9073013Z Region: us-west-2
+2026-12-31T13:28:10.9073389Z Cloud: AWS
+2026-12-31T13:28:10.9073767Z ##[endgroup]
+2026-12-31T13:28:10.9074717Z ##[group]Operating System
+2026-12-31T13:28:10.9075136Z Ubuntu
+2026-12-31T13:28:10.9075534Z 24.04.5
+2026-12-31T13:28:10.9075886Z LTS
+2026-12-31T13:28:10.9076248Z ##[endgroup]
+2026-12-31T13:28:10.9076631Z ##[group]Runner Image
+2026-12-31T13:28:10.9077092Z Image: ubuntu-24.04
+2026-12-31T13:28:10.9077533Z Version: 20261129.29.1
+2026-12-31T13:28:10.9078392Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+2026-12-31T13:28:10.9079475Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+2026-12-31T13:28:10.9080139Z ##[endgroup]
+2026-12-31T13:28:10.9081405Z ##[group]GITHUB_TOKEN Permissions
+2026-12-31T13:28:10.9082992Z Contents: read
+2026-12-31T13:28:10.9083426Z Metadata: read
+2026-12-31T13:28:10.9083804Z ##[endgroup]
+2026-12-31T13:28:10.9085289Z Secret source: Actions
+2026-12-31T13:28:10.9085944Z Cache mode: write
+2026-12-31T13:28:10.9086409Z Prepare workflow directory
+2026-12-31T13:28:10.9353196Z Prepare all required actions
+2026-12-31T13:28:10.9403465Z Getting action download info
+2026-12-31T13:28:11.3872525Z Download action repository 'actions/checkout@11d5960a326750d5838078e36cf38b85af677262' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-31T13:28:12.4372565Z Download action repository 'actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-31T13:28:12.7029638Z Complete job name: evidence-controls
+2026-12-31T13:28:12.7641460Z ##[group]Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+2026-12-31T13:28:12.7642424Z with:
+2026-12-31T13:28:12.7642840Z   repository: airanluo-dot/Axiom
+2026-12-31T13:28:12.7646292Z   token: ***
+2026-12-31T13:28:12.7646699Z   ssh-strict: true
+2026-12-31T13:28:12.7647100Z   ssh-user: git
+2026-12-31T13:28:12.7647562Z   persist-credentials: true
+2026-12-31T13:28:12.7648009Z   clean: true
+2026-12-31T13:28:12.7648449Z   sparse-checkout-cone-mode: true
+2026-12-31T13:28:12.7648921Z   fetch-depth: 1
+2026-12-31T13:28:12.7649308Z   fetch-tags: false
+2026-12-31T13:28:12.7649740Z   show-progress: true
+2026-12-31T13:28:12.7650163Z   lfs: false
+2026-12-31T13:28:12.7650570Z   submodules: false
+2026-12-31T13:28:12.7651153Z   set-safe-directory: true
+2026-12-31T13:28:12.7651666Z   allow-unsafe-pr-checkout: false
+2026-12-31T13:28:12.7652334Z ##[endgroup]
+2026-12-31T13:28:14.6207798Z Syncing repository: airanluo-dot/Axiom
+2026-12-31T13:28:14.6209911Z ##[group]Getting Git version info
+2026-12-31T13:28:14.6211257Z Working directory is '/home/runner/work/Axiom/Axiom'
+2026-12-31T13:28:14.6212823Z [command]/usr/bin/git version
+2026-12-31T13:28:14.7027837Z git version 2.56.1
+2026-12-31T13:28:14.7042134Z ##[endgroup]
+2026-12-31T13:28:14.7052616Z Temporarily overriding HOME='/home/runner/work/_temp/048b2e8e-4fdc-4506-94cf-e10275b8f25b' before making global git config changes
+2026-12-31T13:28:14.7055257Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-31T13:28:14.7057397Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/Axiom/Axiom
+2026-12-31T13:28:14.7113755Z Deleting the contents of '/home/runner/work/Axiom/Axiom'
+2026-12-31T13:28:14.7116640Z ##[group]Initializing the repository
+2026-12-31T13:28:14.7119313Z [command]/usr/bin/git init /home/runner/work/Axiom/Axiom
+2026-12-31T13:28:14.8207880Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-31T13:28:14.8210440Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-31T13:28:14.8212411Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-31T13:28:14.8213951Z hint: call:
+2026-12-31T13:28:14.8214892Z hint:
+2026-12-31T13:28:14.8216008Z hint: 	git config --global init.defaultBranch <name>
+2026-12-31T13:28:14.8217298Z hint:
+2026-12-31T13:28:14.8219527Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-31T13:28:14.8221797Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-31T13:28:14.8223518Z hint:
+2026-12-31T13:28:14.8224601Z hint: 	git branch -m <name>
+2026-12-31T13:28:14.8225708Z hint:
+2026-12-31T13:28:14.8227126Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-31T13:28:14.8229300Z Initialized empty Git repository in /home/runner/work/Axiom/Axiom/.git/
+2026-12-31T13:28:14.8233124Z [command]/usr/bin/git remote add origin https://github.com/airanluo-dot/Axiom
+2026-12-31T13:28:14.8296172Z ##[endgroup]
+2026-12-31T13:28:14.8297886Z ##[group]Disabling automatic garbage collection
+2026-12-31T13:28:14.8299329Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-31T13:28:14.8325217Z ##[endgroup]
+2026-12-31T13:28:14.8326696Z ##[group]Setting up auth
+2026-12-31T13:28:14.8328425Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-31T13:28:14.8356130Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-31T13:28:15.0355376Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-31T13:28:15.0380333Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-31T13:28:15.0529263Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-31T13:28:15.0553942Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-31T13:28:15.0700481Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-31T13:28:15.0728036Z ##[endgroup]
+2026-12-31T13:28:15.0728683Z ##[group]Fetching the repository
+2026-12-31T13:28:15.0736978Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +017cbf410c563220b83c424a5fe9a5bb8c8c9413:refs/remotes/origin/codex/finder-ui-independent-20261231
+2026-12-31T13:28:21.8811681Z From https://github.com/airanluo-dot/Axiom
+2026-12-31T13:28:21.8812643Z  * [new ref]         017cbf410c563220b83c424a5fe9a5bb8c8c9413 -> origin/codex/finder-ui-independent-20261231
+2026-12-31T13:28:21.8815035Z ##[endgroup]
+2026-12-31T13:28:21.8815589Z ##[group]Determining the checkout info
+2026-12-31T13:28:21.8817544Z ##[endgroup]
+2026-12-31T13:28:21.8822751Z [command]/usr/bin/git sparse-checkout disable
+2026-12-31T13:28:21.8916557Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-31T13:28:21.8943149Z ##[group]Checking out the ref
+2026-12-31T13:28:21.8946830Z [command]/usr/bin/git checkout --progress --force -B codex/finder-ui-independent-20261231 refs/remotes/origin/codex/finder-ui-independent-20261231
+2026-12-31T13:28:22.7547162Z Switched to a new branch 'codex/finder-ui-independent-20261231'
+2026-12-31T13:28:22.7554933Z branch 'codex/finder-ui-independent-20261231' set up to track 'origin/codex/finder-ui-independent-20261231'.
+2026-12-31T13:28:22.7636022Z ##[endgroup]
+2026-12-31T13:28:22.7638494Z [command]/usr/bin/git log -1 --format=%H
+2026-12-31T13:28:22.7658037Z 017cbf410c563220b83c424a5fe9a5bb8c8c9413
+2026-12-31T13:28:22.7828129Z ##[group]Run mkdir -p artifacts/finder-evidence-controls
+2026-12-31T13:28:22.7828589Z [36;1mmkdir -p artifacts/finder-evidence-controls[0m
+2026-12-31T13:28:22.7829040Z [36;1mpython3 - <<'PY'[0m
+2026-12-31T13:28:22.7829348Z [36;1mimport json, os, pathlib, subprocess[0m
+2026-12-31T13:28:22.7829680Z [36;1mroot = pathlib.Path(os.environ['GITHUB_WORKSPACE']).resolve()[0m
+2026-12-31T13:28:22.7830049Z [36;1mdef git(*args):[0m
+2026-12-31T13:28:22.7830455Z [36;1m    return subprocess.check_output(['git', '-c', 'safe.directory=' + str(root), *args], cwd=root, text=True).strip()[0m
+2026-12-31T13:28:22.7830885Z [36;1msource = git('rev-parse', 'HEAD')[0m
+2026-12-31T13:28:22.7831426Z [36;1mif not source or source != os.environ['GITHUB_SHA']:[0m
+2026-12-31T13:28:22.7831793Z [36;1m    raise SystemExit('Nonempty actual HEAD must equal GITHUB_SHA')[0m
+2026-12-31T13:28:22.7832262Z [36;1mrecord = {'sourceCommit': source, 'tree': git('rev-parse', 'HEAD^{tree}'),[0m
+2026-12-31T13:28:22.7832712Z [36;1m          'sourcesTree': git('rev-parse', 'HEAD:Sources'),[0m
+2026-12-31T13:28:22.7833100Z [36;1m          'nativeUIExecuted': False, 'xcodeCompilationExecuted': False}[0m
+2026-12-31T13:28:22.7833624Z [36;1mpathlib.Path('artifacts/finder-evidence-controls/SourceIdentity.json').write_text(json.dumps(record, indent=2) + '\n')[0m
+2026-12-31T13:28:22.7834094Z [36;1mprint(json.dumps(record, sort_keys=True))[0m
+2026-12-31T13:28:22.7834426Z [36;1mPY[0m
+2026-12-31T13:28:23.1782065Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-31T13:28:23.1782435Z ##[endgroup]
+2026-12-31T13:28:23.2088951Z {"nativeUIExecuted": false, "sourceCommit": "017cbf410c563220b83c424a5fe9a5bb8c8c9413", "sourcesTree": "1a4179900a44866544a92a886bcf6d79ff77a740", "tree": "39c4616288ce9740c3282f18eec9f5c826cdb093", "xcodeCompilationExecuted": false}
+2026-12-31T13:28:23.2153228Z ##[group]Run set -o pipefail
+2026-12-31T13:28:23.2153570Z [36;1mset -o pipefail[0m
+2026-12-31T13:28:23.2154021Z [36;1mpython3 -m py_compile script/test_native_finder_ui.py script/verify_native_finder_evidence.py script/test_native_finder_evidence.py[0m
+2026-12-31T13:28:23.2154715Z [36;1mpython3 script/test_native_finder_ui.py --check-configuration 2>&1 | tee artifacts/finder-evidence-controls/Configuration.log[0m
+2026-12-31T13:28:23.2180435Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-31T13:28:23.2180817Z ##[endgroup]
+2026-12-31T13:28:23.4708647Z Traceback (most recent call last):
+2026-12-31T13:28:23.4709424Z   File "/home/runner/work/Axiom/Axiom/script/test_native_finder_ui.py", line 259, in <module>
+2026-12-31T13:28:23.4709890Z     sys.exit(main())
+2026-12-31T13:28:23.4710164Z              ^^^^^^
+2026-12-31T13:28:23.4710563Z   File "/home/runner/work/Axiom/Axiom/script/test_native_finder_ui.py", line 110, in main
+2026-12-31T13:28:23.4714647Z     print(json.dumps(check_configuration(), ensure_ascii=False, indent=2))
+2026-12-31T13:28:23.4715537Z                      ^^^^^^^^^^^^^^^^^^^^^
+2026-12-31T13:28:23.4716429Z   File "/home/runner/work/Axiom/Axiom/script/test_native_finder_ui.py", line 46, in check_configuration
+2026-12-31T13:28:23.4717564Z     require(target is not None and 'productType = "com.apple.product-type.bundle.ui-testing";' in target[1] and
+2026-12-31T13:28:23.4718308Z   File "/home/runner/work/Axiom/Axiom/script/verify_native_student_document.py", line 38, in require
+2026-12-31T13:28:23.4718836Z     raise RuntimeError(message)
+2026-12-31T13:28:23.4719298Z RuntimeError: Finder must have its own actual UI-test product and source phase
+2026-12-31T13:28:23.4865309Z ##[error]Process completed with exit code 1.
+2026-12-31T13:28:23.4906516Z ##[group]Run set -o pipefail
+2026-12-31T13:28:23.4906801Z [36;1mset -o pipefail[0m
+2026-12-31T13:28:23.4907400Z [36;1mpython3 script/test_native_finder_evidence.py --output artifacts/finder-evidence-controls/Results.json 2>&1 | tee artifacts/finder-evidence-controls/Tests.log[0m
+2026-12-31T13:28:23.4935618Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-31T13:28:23.4935940Z ##[endgroup]
+2026-12-31T13:28:23.6735436Z test_a_non_file_pasteboard_type_is_rejected (__main__.FinderBindingControls.test_a_non_file_pasteboard_type_is_rejected) ... ok
+2026-12-31T13:28:23.6737185Z test_another_app_installation_is_rejected (__main__.FinderBindingControls.test_another_app_installation_is_rejected) ... ok
+2026-12-31T13:28:23.6738198Z test_boolean_item_count_is_not_integer_one (__main__.FinderBindingControls.test_boolean_item_count_is_not_integer_one) ... ok
+2026-12-31T13:28:23.6739489Z test_boolean_schema_version_is_rejected (__main__.FinderBindingControls.test_boolean_schema_version_is_rejected) ... ok
+2026-12-31T13:28:23.6740640Z test_complete_record_only_grants_structural_binding (__main__.FinderBindingControls.test_complete_record_only_grants_structural_binding) ... ok
+2026-12-31T13:28:23.6741956Z test_default_file_association_change_is_rejected (__main__.FinderBindingControls.test_default_file_association_change_is_rejected) ... ok
+2026-12-31T13:28:23.6743072Z test_failed_native_receipt_is_not_upgraded (__main__.FinderBindingControls.test_failed_native_receipt_is_not_upgraded) ... ok
+2026-12-31T13:28:23.6744140Z test_incorrect_actual_intersection_is_rejected (__main__.FinderBindingControls.test_incorrect_actual_intersection_is_rejected) ... ok
+2026-12-31T13:28:23.6745252Z test_incorrect_actual_source_is_rejected (__main__.FinderBindingControls.test_incorrect_actual_source_is_rejected) ... ok
+2026-12-31T13:28:23.6746270Z test_missing_original_capture_is_rejected (__main__.FinderBindingControls.test_missing_original_capture_is_rejected) ... ok
+2026-12-31T13:28:23.6747316Z test_missing_reopened_file_selection_is_rejected (__main__.FinderBindingControls.test_missing_reopened_file_selection_is_rejected) ... ok
+2026-12-31T13:28:23.6748399Z test_modified_original_bytes_are_rejected (__main__.FinderBindingControls.test_modified_original_bytes_are_rejected) ... ok
+2026-12-31T13:28:23.6749446Z test_modified_original_revision_is_rejected (__main__.FinderBindingControls.test_modified_original_revision_is_rejected) ... ok
+2026-12-31T13:28:23.6750496Z test_multiple_file_items_are_rejected (__main__.FinderBindingControls.test_multiple_file_items_are_rejected) ... ok
+2026-12-31T13:28:23.6751758Z test_native_summary_requires_one_real_unskipped_case (__main__.FinderBindingControls.test_native_summary_requires_one_real_unskipped_case) ... ok
+2026-12-31T13:28:23.6752882Z test_programmatic_document_write_is_rejected (__main__.FinderBindingControls.test_programmatic_document_write_is_rejected) ... ok
+2026-12-31T13:28:23.6753971Z test_programmatic_pasteboard_write_is_rejected (__main__.FinderBindingControls.test_programmatic_pasteboard_write_is_rejected) ... ok
+2026-12-31T13:28:23.6755014Z test_running_native_receipt_is_not_upgraded (__main__.FinderBindingControls.test_running_native_receipt_is_not_upgraded) ... ok
+2026-12-31T13:28:23.6756166Z test_same_basename_in_another_directory_is_rejected (__main__.FinderBindingControls.test_same_basename_in_another_directory_is_rejected) ... ok
+2026-12-31T13:28:23.6757388Z test_selection_after_double_click_cannot_prove_the_click_target (__main__.FinderBindingControls.test_selection_after_double_click_cannot_prove_the_click_target) ... ok
+2026-12-31T13:28:23.6758582Z test_setup_panel_cannot_replace_double_click (__main__.FinderBindingControls.test_setup_panel_cannot_replace_double_click) ... ok
+2026-12-31T13:28:23.6759653Z test_stale_pasteboard_does_not_prove_selection (__main__.FinderBindingControls.test_stale_pasteboard_does_not_prove_selection) ... ok
+2026-12-31T13:28:23.6760977Z test_unchanged_bytes_with_another_inode_are_rejected (__main__.FinderBindingControls.test_unchanged_bytes_with_another_inode_are_rejected) ... ok
+2026-12-31T13:28:23.6762135Z test_unsaved_menu_must_be_disabled (__main__.FinderBindingControls.test_unsaved_menu_must_be_disabled) ... ok
+2026-12-31T13:28:23.6762975Z test_another_binary_is_rejected (__main__.OriginalStudentProvenanceControls.test_another_binary_is_rejected) ... ok
+2026-12-31T13:28:23.6763639Z test_failed_prior_helper_readback_is_rejected (__main__.OriginalStudentProvenanceControls.test_failed_prior_helper_readback_is_rejected) ... ok
+2026-12-31T13:28:23.6764550Z test_independent_statistical_failure_does_not_hide_original_student_pass (__main__.OriginalStudentProvenanceControls.test_independent_statistical_failure_does_not_hide_original_student_pass) ... ok
+2026-12-31T13:28:23.6765327Z test_old_source_receipt_is_rejected (__main__.OriginalStudentProvenanceControls.test_old_source_receipt_is_rejected) ... ok
+2026-12-31T13:28:23.6766170Z test_original_student_method_failure_blocks_input (__main__.OriginalStudentProvenanceControls.test_original_student_method_failure_blocks_input) ... ok
+2026-12-31T13:28:23.6777602Z test_a_workspace_payload_is_never_exported (__main__.FinderEnvelopeControls.test_a_workspace_payload_is_never_exported) ... ok
+2026-12-31T13:28:23.6783579Z test_corrupted_original_bytes_are_rejected (__main__.FinderEnvelopeControls.test_corrupted_original_bytes_are_rejected) ... ok
+2026-12-31T13:28:23.6789751Z test_duplicate_evidence_member_is_rejected (__main__.FinderEnvelopeControls.test_duplicate_evidence_member_is_rejected) ... ok
+2026-12-31T13:28:23.6796458Z test_existing_diagnostic_bytes_are_not_overwritten (__main__.FinderEnvelopeControls.test_existing_diagnostic_bytes_are_not_overwritten) ... ok
+2026-12-31T13:28:23.6803940Z test_failed_receipt_is_transported_without_becoming_a_pass (__main__.FinderEnvelopeControls.test_failed_receipt_is_transported_without_becoming_a_pass) ... ok
+2026-12-31T13:28:23.6808721Z test_wrong_actual_xctest_identity_is_rejected (__main__.FinderEnvelopeControls.test_wrong_actual_xctest_identity_is_rejected) ... ok
+2026-12-31T13:28:23.6809431Z 
+2026-12-31T13:28:23.6809605Z ----------------------------------------------------------------------
+2026-12-31T13:28:23.6809971Z Ran 35 tests in 0.008s
+2026-12-31T13:28:23.6810150Z 
+2026-12-31T13:28:23.6810244Z OK
+2026-12-31T13:28:24.3369180Z {"errorCount": 0, "failureCount": 0, "finderExecuted": false, "nativeUIExecuted": false, "passed": true, "pasteboardWritten": false, "platform": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39", "results": [{"id": "__main__.FinderBindingControls.test_a_non_file_pasteboard_type_is_rejected", "status": "passed"}, {"id": "__main__.FinderBindingControls.test_another_app_installation_is_rejected", "status": "passed"}, {"id": "__main__.FinderBindingControls.test_boolean_item_count_is_not_integer_one", "status": "passed"}, {"id": "__main__.FinderBindingControls.test_boolean_schema_version_is_rejected", "status": "passed"}, {"id": "__main__.FinderBindingControls.test_complete_record_only_grants_structural_binding", "status": "passed"}, {"id": "__main__.FinderBindingControls.test_default_file_association_change_is_rejected", "status": "passed"}, {"id": "__main__.FinderBindingControls.test_failed_native_receipt_is_not_upgraded", "status": "passed"}, {"id": "__main__.FinderBindingControls.test_incorrect_actual_intersection_is_rejected", "status": "passed"}, {"id": "__main__.FinderBindingControls.test_incorrect_actual_source_is_rejected", "status": "passed"}, {"id": "__main__.FinderBindingControls.test_missing_original_capture_is_rejected", "status": "passed"}, {"id": "__main__.FinderBindingControls.test_missing_reopened_file_selection_is_rejected", "status": "passed"}, {"id": "__main__.FinderBindingControls.test_modified_original_bytes_are_rejected", "status": "passed"}, {"id": "__main__.FinderBindingControls.test_modified_original_revision_is_rejected", "status": "passed"}, {"id": "__main__.FinderBindingControls.test_multiple_file_items_are_rejected", "status": "passed"}, {"id": "__main__.FinderBindingControls.test_native_summary_requires_one_real_unskipped_case", "status": "passed"}, {"id": "__main__.FinderBindingControls.test_programmatic_document_write_is_rejected", "status": "passed"}, {"id": "__main__.FinderBindingControls.test_programmatic_pasteboard_write_is_rejected", "status": "passed"}, {"id": "__main__.FinderBindingControls.test_running_native_receipt_is_not_upgraded", "status": "passed"}, {"id": "__main__.FinderBindingControls.test_same_basename_in_another_directory_is_rejected", "status": "passed"}, {"id": "__main__.FinderBindingControls.test_selection_after_double_click_cannot_prove_the_click_target", "status": "passed"}, {"id": "__main__.FinderBindingControls.test_setup_panel_cannot_replace_double_click", "status": "passed"}, {"id": "__main__.FinderBindingControls.test_stale_pasteboard_does_not_prove_selection", "status": "passed"}, {"id": "__main__.FinderBindingControls.test_unchanged_bytes_with_another_inode_are_rejected", "status": "passed"}, {"id": "__main__.FinderBindingControls.test_unsaved_menu_must_be_disabled", "status": "passed"}, {"id": "__main__.OriginalStudentProvenanceControls.test_another_binary_is_rejected", "status": "passed"}, {"id": "__main__.OriginalStudentProvenanceControls.test_failed_prior_helper_readback_is_rejected", "status": "passed"}, {"id": "__main__.OriginalStudentProvenanceControls.test_independent_statistical_failure_does_not_hide_original_student_pass", "status": "passed"}, {"id": "__main__.OriginalStudentProvenanceControls.test_old_source_receipt_is_rejected", "status": "passed"}, {"id": "__main__.OriginalStudentProvenanceControls.test_original_student_method_failure_blocks_input", "status": "passed"}, {"id": "__main__.FinderEnvelopeControls.test_a_workspace_payload_is_never_exported", "status": "passed"}, {"id": "__main__.FinderEnvelopeControls.test_corrupted_original_bytes_are_rejected", "status": "passed"}, {"id": "__main__.FinderEnvelopeControls.test_duplicate_evidence_member_is_rejected", "status": "passed"}, {"id": "__main__.FinderEnvelopeControls.test_existing_diagnostic_bytes_are_not_overwritten", "status": "passed"}, {"id": "__main__.FinderEnvelopeControls.test_failed_receipt_is_transported_without_becoming_a_pass", "status": "passed"}, {"id": "__main__.FinderEnvelopeControls.test_wrong_actual_xctest_identity_is_rejected", "status": "passed"}], "schemaVersion": 1, "scope": "In-memory diagnostic binding and temporary diagnostic-envelope controls only.", "skippedCount": 0, "sourceCommit": "017cbf410c563220b83c424a5fe9a5bb8c8c9413", "sourceFingerprint": "9c107c03cbbe909e5e138bf595a8270a21cf612a75e8dcb89e7e72fa8075577d", "sourceRoot": "/home/runner/work/Axiom/Axiom", "sourceWorktreeChanges": [], "systemTrashExecuted": false, "testsRun": 35, "testsSHA256": "ff5d6543461bd75f8cc9fbe0349757f419c15ef736afe0d355d93b8b06afce18", "verifierSHA256": "e7b463c1d40c22d51636d1c28ff52d8bc795eaeec59f09c61d72e24e81c5caa3", "workspaceFilesWritten": false}
+2026-12-31T13:28:24.3522384Z ##[group]Run set -o pipefail
+2026-12-31T13:28:24.3522690Z [36;1mset -o pipefail[0m
+2026-12-31T13:28:24.3523233Z [36;1mpython3 script/test_coverage_gate.py --output artifacts/finder-evidence-controls/CoverageGateResults.json 2>&1 | tee artifacts/finder-evidence-controls/CoverageGate.log[0m
+2026-12-31T13:28:24.3550833Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-31T13:28:24.3551374Z ##[endgroup]
+2026-12-31T13:28:24.7717432Z 16 focused scope/status checks passed; repository metadata valid; actual release still blocked.
+2026-12-31T13:28:24.7718036Z Receipt: artifacts/finder-evidence-controls/CoverageGateResults.json
+2026-12-31T13:28:24.7898666Z ##[group]Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+2026-12-31T13:28:24.7899055Z with:
+2026-12-31T13:28:24.7899336Z   name: Axiom-independent-finder-evidence-controls
+2026-12-31T13:28:24.7899655Z   path: artifacts/finder-evidence-controls/
+2026-12-31T13:28:24.7899917Z   if-no-files-found: error
+2026-12-31T13:28:24.7900177Z   retention-days: 14
+2026-12-31T13:28:24.7900420Z   compression-level: 6
+2026-12-31T13:28:24.7900646Z   overwrite: false
+2026-12-31T13:28:24.7900888Z   include-hidden-files: false
+2026-12-31T13:28:24.7901314Z ##[endgroup]
+2026-12-31T13:28:24.9162529Z (node:2178) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-31T13:28:24.9163182Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-31T13:28:24.9218012Z With the provided path, there will be 6 files uploaded
+2026-12-31T13:28:24.9231768Z Artifact name is valid!
+2026-12-31T13:28:24.9232795Z Root directory input is valid!
+2026-12-31T13:28:25.4412132Z Beginning upload of artifact content to blob storage
+2026-12-31T13:28:25.4602574Z (node:2178) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-31T13:28:25.7983371Z Uploaded bytes 6688
+2026-12-31T13:28:25.8897556Z Finished uploading artifact content to blob storage!
+2026-12-31T13:28:25.8898742Z SHA256 digest of uploaded artifact zip is dffe1b3e501335d3af4a229a66860107308aafabbfa69f585d90106ad2dba6a8
+2026-12-31T13:28:25.8899449Z Finalizing artifact upload
+2026-12-31T13:28:26.2605771Z Artifact Axiom-independent-finder-evidence-controls.zip successfully finalized. Artifact ID 18332824074
+2026-12-31T13:28:26.2606822Z Artifact Axiom-independent-finder-evidence-controls has been successfully uploaded! Final size is 6688 bytes. Artifact ID is 18332824074
+2026-12-31T13:28:26.2611770Z Artifact download URL: https://github.com/airanluo-dot/Axiom/actions/runs/52973104922/artifacts/18332824074
+2026-12-31T13:28:26.2772767Z Post job cleanup.
+2026-12-31T13:28:26.3423400Z [command]/usr/bin/git version
+2026-12-31T13:28:26.3442549Z git version 2.56.1
+2026-12-31T13:28:26.3466222Z Temporarily overriding HOME='/home/runner/work/_temp/e737b537-0027-4f24-9fc5-42c9cfb9086b' before making global git config changes
+2026-12-31T13:28:26.3467211Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-31T13:28:26.3468731Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/Axiom/Axiom
+2026-12-31T13:28:26.3496898Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-31T13:28:26.3519021Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-31T13:28:26.3680015Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-31T13:28:26.3701565Z http.https://github.com/.extraheader
+2026-12-31T13:28:26.3707699Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-31T13:28:26.3730009Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-31T13:28:26.3918981Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-31T13:28:26.3940211Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-31T13:28:26.4208266Z Cleaning up orphan processes
+2026-12-31T13:28:26.4463851Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@11d5960a326750d5838078e36cf38b85af677262, actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

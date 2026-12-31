@@ -1,0 +1,152 @@
+{
+  "schemaVersion": 1,
+  "recordedUTC": "2026-12-31T09:08:22.219427+00:00",
+  "version": {
+    "major": 0,
+    "minor": 1,
+    "patch": 0,
+    "prerelease": [
+      "beta",
+      "1"
+    ],
+    "build": 65,
+    "product": "Axiom",
+    "marketing": "0.1.0",
+    "semver": "0.1.0-beta.1",
+    "tag": "v0.1.0-beta.1",
+    "title": "Axiom 0.1.0 Beta 1",
+    "channel": "beta"
+  },
+  "branch": "codex/cloud-computation-20261231",
+  "parentCommit": "e71a85ac11cb22d5966d79322ec30cfca350663d",
+  "sourceFingerprint": "c93711d82c51389e2012fd18bf3f13cc93e865b46bd7c96b218e5cadb44d8f52",
+  "platform": "Linux x86_64",
+  "swift": "Swift version 6.2 (swift-6.2-RELEASE)\nTarget: x86_64-unknown-linux-gnu",
+  "commands": [
+    "swift test --parallel --filter 'Geometry|Constraint|Conic|ArcIntersection|Primitive|WorkspaceLinear|WorkspaceRegression|Analytic|RationalProjection|Spatial|Segment' --xunit-output artifacts/linear-dyadic.xml",
+    "swift build --product axiom",
+    "swift build --product axiom-mcp",
+    "python3 script/test_geometry_linear_projection_reference.py",
+    "python3 script/test_geometry_constraint_residual_reference.py",
+    "python3 script/test_geometry_measurement_reference.py",
+    "python3 script/test_planar_geometry_reference.py",
+    "python3 script/test_arc_intersections_reference.py",
+    "python3 script/test_exact_geometry_reference.py",
+    "python3 script/test_spatial_entities_reference.py",
+    "python3 script/test_scope_boundary_reference.py",
+    "python3 script/test_interfaces.py"
+  ],
+  "summary": "Merged f1f9c90 and checked the original 14 requests, up from 7/14 to 14/14 per helper. Segment interpolation, exact drag ratios and line residuals no longer need a representable intermediate displacement. Static free points retain their binary64 type and signed zero. Line projections cover a foot that remains finite when the distance does not. Linux passed 254 XCTest, four Swift Testing cases and all selected helper references.",
+  "details": {
+    "merged": "f1f9c90435c758f0bde9c41a08f148e9c2e79d8a",
+    "priorSource": "e71a85ac11cb22d5966d79322ec30cfca350663d",
+    "intermediate": "The preliminary integration returned operation_error for a valid range failure and failed three exact arc comparisons. An integer promotion shortcut was evaluated and discarded. The f8398f5 split now compares raw stored endpoints as typed real values and requires explicit exact source to pass all three original exact assertions. No typed point is silently promoted. The original test is in the raw archive.",
+    "legacyRequestIdentity": "Unchanged 14-case fixture including resource_limit at the unrepresentable midpoint."
+  },
+  "nativeUIExecuted": false,
+  "releaseAcceptance": "pending",
+  "requirements": {
+    "GEO-004": "Nonzero range loss is an explicit resource_limit with the original request. Endpoints and constant signed-zero axes are retained.",
+    "GEO-016": "Native and shared drags clamp an exact projection ratio and retain glider identity.",
+    "GEO-036": "The true linear residual decides the tolerance tie. Original length and planar controls still pass.",
+    "GEO-002": "Huge and subnormal line supports, point projection and dragging across the full finite coordinate range.",
+    "GEO-013": "Both original stored coordinates and explicit exact source are checked separately through arc intersections and glider endpoints."
+  },
+  "files": [
+    {
+      "path": "artifacts/linear-dyadic.xml",
+      "bytes": 41746,
+      "sha256": "6863a94fab83da7fa1b919f2bb321b3f4942a12c23724e3df402485be06429b0"
+    },
+    {
+      "path": "artifacts/linear-dyadic-swift-testing.xml",
+      "bytes": 735,
+      "sha256": "fe730213aa11966d0c19bd7017fc0120d0dca673ad52f6436b07ad15557e69ec"
+    },
+    {
+      "path": "artifacts/geometry-measurement/LinearReferenceResults.json",
+      "bytes": 116292,
+      "sha256": "fe144197be96a90a60f42a210f3fff4107e8d994a8f3c52dc479df0acbbf2b0d"
+    },
+    {
+      "path": "artifacts/geometry-measurement/ResidualReferenceResults.json",
+      "bytes": 161599,
+      "sha256": "d29873cdb939c8fea97f5d325ced317c51aca33d79c289f5eae6791fd4963cea"
+    },
+    {
+      "path": "artifacts/geometry-measurement/ReferenceResults.json",
+      "bytes": 75570,
+      "sha256": "f61a5d3c8e99ec18552895d0f6bb0a26f9934f4c3e2f4b44cc560f7e1b780e54"
+    },
+    {
+      "path": "artifacts/planar-geometry/ReferenceResults.json",
+      "bytes": 624491,
+      "sha256": "c97231f3760b5034c14c6019807d89c1ca56b652e2f08849f37d4af59f88388c"
+    },
+    {
+      "path": "artifacts/arc-intersections/ReferenceResults.json",
+      "bytes": 309977,
+      "sha256": "2e654f4b67ff1fce51d3515fb8a737e8bc43c7053eaf507747a2851d406d5ae9"
+    },
+    {
+      "path": "artifacts/exact-geometry/ReferenceResults.json",
+      "bytes": 120129,
+      "sha256": "c44bdb066aa5e0118376fcfa122d0e53851090a2dbd028954976eb91eb0f8a66"
+    },
+    {
+      "path": "artifacts/spatial-entities/ReferenceResults.json",
+      "bytes": 2496078,
+      "sha256": "7a013e6346800b862a2f69da6fc591dbd72d6629faf87b19864ca039ce6ce8a4"
+    },
+    {
+      "path": "artifacts/scope-boundaries/ReferenceResults.json",
+      "bytes": 340551,
+      "sha256": "0ce7c4026a410d160dfb06815d5de8a0bde5430513875338a4e349a1bc43ffe3"
+    },
+    {
+      "path": "artifacts/protocol/InterfaceResults.json",
+      "bytes": 130056,
+      "sha256": "4874be6c43f6165eefd6ae82abf4e16ccf44ecd3c18d3dfb524490c736538e3c"
+    },
+    {
+      "path": "logs/linear65-early.json",
+      "bytes": 116219,
+      "sha256": "4373aaa702433c3dffa052ef64034c82ff595c4fe7cb27d45ab5a56103986ce7"
+    },
+    {
+      "path": "logs/linear-early.xml.orig",
+      "bytes": 37668,
+      "sha256": "f3d5c12a32736d4884227780a944a948ebb77757c6593d2670f33fd3af4a8641"
+    },
+    {
+      "path": "logs/linear-early-first.log",
+      "bytes": 33543,
+      "sha256": "f556644956909f156f21397472d62a817897b1865cdefd76443ba129ff953de0"
+    },
+    {
+      "path": "logs/linear-native-before.xml.orig",
+      "bytes": 938,
+      "sha256": "10db0d4c7d70753bb0de80127bb7c706a8cb842701526c223486e90889de7a22"
+    },
+    {
+      "path": "logs/linear-native-before.log",
+      "bytes": 4401,
+      "sha256": "48be291d9d0cadc7186870409f50650c353a92452e73e79fae41f6244e923101"
+    },
+    {
+      "path": "logs/linear-dyadic-first.log",
+      "bytes": 35412,
+      "sha256": "f80b13d774030fbf63c9c29878af2ba700e7dbe6cbd569c22429aa873b7b4c08"
+    },
+    {
+      "path": "logs/arc-linear-original-test.swift",
+      "bytes": 8676,
+      "sha256": "d07fa7ff91faf1bb90258f811135f0c6fa25a6f71e5739ccde381c426ecaac78"
+    }
+  ],
+  "archive": {
+    "path": "Docs/Evidence/Cloud-LinearRange65.zip",
+    "sha256": "45c5d0a6d0e305979a70a9c29eb50544a88c560422c56a8ef5f6956f8f6cfb86",
+    "bytes": 324921
+  }
+}

@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "startedUTC": "2026-12-31T11:26:29.089186+00:00",
+  "environment": {
+    "system": "Darwin",
+    "architecture": "arm64",
+    "macOS": "27.0.1",
+    "python": "3.15.3 (main, Dec  8 2026, 12:07:03) [Clang 21.0.0 (clang-2100.4.1.1)]"
+  },
+  "policy": "(version 1)\n(allow default)\n(deny network*)\n",
+  "policySHA256": "5c358b8d847211333e7ba22df82d84f796b5f30a41a2682209a949d783adbd08",
+  "networkPolicyCalibrated": true,
+  "commandExecuted": true,
+  "passed": true,
+  "physicalMacAcceptance": false,
+  "scope": "This command and its directly inherited process sandbox only; not physical network-disconnection or every OS service",
+  "sourceCommit": "167527a95b0ff98939e7d5c4b440c1e97d31e1d1",
+  "sourceFingerprint": "f2b2b3e7f0f71b0a791c0d9545622d268e8f30559d60d92a74d9730e803bf94b",
+  "networkControl": {
+    "address": "127.0.0.1",
+    "port": 49226,
+    "nonce": "cee41b059c1f431f9cac8bb808642fe3",
+    "unconfined": {
+      "argv": [
+        "/opt/homebrew/opt/python@3.15/bin/python3.15",
+        "-c",
+        "\nimport json, socket, sys\nstage = \"socket\"\ntry:\n    with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as connection:\n        connection.settimeout(3)\n        stage = \"connect\"\n        connection.connect((\"127.0.0.1\", int(sys.argv[1])))\n        stage = \"send\"\n        connection.sendall(sys.argv[2].encode(\"ascii\") + b\"\\n\")\n        stage = \"receive\"\n        received = b\"\"\n        while not received.endswith(b\"\\n\"):\n            part = connection.recv(4096)\n            if not part:\n                break\n            received += part\n        print(json.dumps({\"status\": \"connected\", \"stage\": stage,\n                          \"echo\": received.decode(\"ascii\").rstrip(\"\\n\")}))\nexcept OSError as error:\n    print(json.dumps({\"status\": \"denied\", \"stage\": stage,\n                      \"errno\": error.errno, \"message\": str(error)}))\n",
+        "49226",
+        "cee41b059c1f431f9cac8bb808642fe3"
+      ],
+      "returncode": 0,
+      "stdout": "{\"status\": \"connected\", \"stage\": \"receive\", \"echo\": \"cee41b059c1f431f9cac8bb808642fe3\"}\n",
+      "stderr": "",
+      "elapsedSeconds": 0.030950915999937934
+    },
+    "confined": {
+      "argv": [
+        "/usr/bin/sandbox-exec",
+        "-p",
+        "(version 1)\n(allow default)\n(deny network*)\n",
+        "/opt/homebrew/opt/python@3.15/bin/python3.15",
+        "-c",
+        "\nimport json, socket, sys\nstage = \"socket\"\ntry:\n    with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as connection:\n        connection.settimeout(3)\n        stage = \"connect\"\n        connection.connect((\"127.0.0.1\", int(sys.argv[1])))\n        stage = \"send\"\n        connection.sendall(sys.argv[2].encode(\"ascii\") + b\"\\n\")\n        stage = \"receive\"\n        received = b\"\"\n        while not received.endswith(b\"\\n\"):\n            part = connection.recv(4096)\n            if not part:\n                break\n            received += part\n        print(json.dumps({\"status\": \"connected\", \"stage\": stage,\n                          \"echo\": received.decode(\"ascii\").rstrip(\"\\n\")}))\nexcept OSError as error:\n    print(json.dumps({\"status\": \"denied\", \"stage\": stage,\n                      \"errno\": error.errno, \"message\": str(error)}))\n",
+        "49226",
+        "cee41b059c1f431f9cac8bb808642fe3"
+      ],
+      "returncode": 0,
+      "stdout": "{\"status\": \"denied\", \"stage\": \"connect\", \"errno\": 1, \"message\": \"[Errno 1] Operation not permitted\"}\n",
+      "stderr": "",
+      "elapsedSeconds": 0.03886891599995579
+    },
+    "listener": {
+      "requests": [
+        {
+          "peer": "127.0.0.1",
+          "payload": "cee41b059c1f431f9cac8bb808642fe3\n"
+        }
+      ],
+      "errors": []
+    }
+  },
+  "command": {
+    "argv": [
+      "/usr/bin/sandbox-exec",
+      "-p",
+      "(version 1)\n(allow default)\n(deny network*)\n",
+      "python3",
+      "script/test_native_bundle.py",
+      "dist/Axiom.app",
+      "--output",
+      "artifacts/native-offline/relocation/RelocationResults.json"
+    ],
+    "cwd": "/Users/runner/work/Axiom/Axiom",
+    "returncode": 0,
+    "elapsedSeconds": 3.2417346249999355,
+    "stdout": {
+      "path": "/Users/runner/work/Axiom/Axiom/artifacts/native-offline/relocation/NetworkPolicy.stdout.log",
+      "bytes": 102,
+      "sha256": "8d4be6ee4dfc307404d34e3aa5314d927afe570368595554227f3c40d788989f"
+    },
+    "stderr": {
+      "path": "/Users/runner/work/Axiom/Axiom/artifacts/native-offline/relocation/NetworkPolicy.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "sourceAfter": {
+    "sourceCommit": "167527a95b0ff98939e7d5c4b440c1e97d31e1d1",
+    "sourceFingerprint": "f2b2b3e7f0f71b0a791c0d9545622d268e8f30559d60d92a74d9730e803bf94b"
+  },
+  "finishedUTC": "2026-12-31T11:26:32.693688+00:00"
+}

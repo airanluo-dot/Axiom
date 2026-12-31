@@ -58,10 +58,10 @@ def record_direct_case(case, replies):
             'cliIssues':cli_issues,'mcpIssues':mcp_issues}
 
 
-def main():
+def main(fixture_path=FIXTURE, default_output=OUTPUT):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--binary-dir', type=Path, default=ROOT/'.build/debug')
-    parser.add_argument('--output', type=Path, default=OUTPUT)
+    parser.add_argument('--output', type=Path, default=default_output)
     parser.add_argument('--baseline', action='store_true')
     parser.add_argument('--binary-source-commit', help='Explicit provenance of a retained baseline; not a build attestation')
     args = parser.parse_args()
@@ -72,14 +72,14 @@ def main():
         'worktreeChanges': git_metadata('status','--porcelain').splitlines(),
         'baselineOnly': args.baseline, 'declaredBinarySourceCommit': args.binary_source_commit,
         'sourceVersion': version(), 'system': platform.system(), 'architecture': platform.machine(),
-        'fixture': str(FIXTURE.relative_to(ROOT)), 'fixtureSHA256': digest(FIXTURE),
+        'fixture': str(fixture_path.relative_to(ROOT)), 'fixtureSHA256': digest(fixture_path),
         'binaryDirectory': str(binary), 'binarySHA256': {}, 'adjacentResourceSHA256': {},
         'transcripts': {}, 'results': [], 'verificationIssues': [], 'swiftWasRun': False,
         'scope': 'Fixed conic incidence, exact topology and declared numerical limits. '
                  'No general quartic completeness, native UI, physical acceptance or Beta completion is inferred.',
     }
     try:
-        fixture = json.loads(FIXTURE.read_text())
+        fixture = json.loads(fixture_path.read_text())
         cases = fixture['cases']
         if fixture['schemaVersion'] != 1 or not cases or len({c['id'] for c in cases}) != len(cases):
             raise ValueError('Invalid fixed conic fixture')
@@ -116,7 +116,7 @@ def main():
         receipt['verificationIssues'].append(type(error).__name__+': '+str(error))
     finally:
         receipt['sourceFingerprintAfter'] = source_fingerprint()
-        receipt['fixtureSHA256After'] = digest(FIXTURE)
+        receipt['fixtureSHA256After'] = digest(fixture_path)
         receipt['binarySHA256After'] = {name:digest(binary/name) for name in receipt['binarySHA256']}
         receipt['adjacentResourceSHA256After'] = adjacent_resources(binary)
         for before, after in [('sourceFingerprint','sourceFingerprintAfter'),('fixtureSHA256','fixtureSHA256After'),

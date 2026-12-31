@@ -1,0 +1,114 @@
+{
+  "schemaVersion": 1,
+  "recordedUTC": "2026-12-31T10:35:26.959131+00:00",
+  "version": {
+    "major": 0,
+    "minor": 1,
+    "patch": 0,
+    "prerelease": [
+      "beta",
+      "1"
+    ],
+    "build": 66,
+    "product": "Axiom",
+    "marketing": "0.1.0",
+    "semver": "0.1.0-beta.1",
+    "tag": "v0.1.0-beta.1",
+    "title": "Axiom 0.1.0 Beta 1",
+    "channel": "beta"
+  },
+  "branch": "codex/cloud-computation-20261231",
+  "parentCommit": "e3f631e85631ee8e6315e514dba73f9da6d79a26",
+  "sourceFingerprint": "d3749c230090d1c208a0668d7cc054e35e1aaf656e9ea47959dca9367813449b",
+  "platform": "Linux x86_64",
+  "swift": "Swift version 6.2 (swift-6.2-RELEASE)\nTarget: x86_64-unknown-linux-gnu",
+  "commands": [
+    "swift test --parallel --filter 'StatisticalPlotTests|TableChartTests|StatisticalChartRenderingTests|BoxPlotFencePrecisionTests|StatisticalFenceRenderingTests|StatisticalPlotExpressionTests|StatisticalPlotWorkspaceTests|NativeStatisticalPlotTests|PointInspectionTests|NativeStudentPlotWorkflowTests|NativePlotSeriesTests|PlotInteractionTests|DragSourceTests|SchemaBundleTests' --xunit-output artifacts/statExpr66.xml",
+    "swift build --product axiom",
+    "swift build --product axiom-mcp",
+    "python3 script/test_statistical_plot_expressions_reference.py",
+    "python3 script/test_statistical_plot_fences_reference.py",
+    "python3 script/test_list_control_reference.py",
+    "python3 script/test_drag_source_reference.py",
+    "python3 script/test_installed_examples_reference.py",
+    "python3 script/test_document_list_reference.py",
+    "python3 script/test_student_workflow.py --output artifacts/statistical-plot-expressions/student"
+  ],
+  "summary": "Integrated histogram, dotplot and boxplot descriptors into the shared evaluator, retained statistical geometry, native Canvas routing, preview and inspector. Original 5/27 results include a missing document title in one baseline request. After restoring that required field and the product implementation, each adapter passed 27/27. All 86 selected XCTest methods, 39 fence checks, 32 list-control checks, 7 point pairs, 11 guide cases and document listing and student controls passed. The older direct binary64 bin-edge discrepancy remains separate.",
+  "details": {
+    "nativeBranch": "e4f8128",
+    "expressionBranch": "58cfc9d",
+    "finderBranch": "23f9774",
+    "nativeScope": "Only the shared native presentation models and test code executed under Linux. SwiftUI routing and the saved-document Finder command were syntax parsed, not executed.",
+    "openIssue": "Direct statistics and table charts with binary64 width 0.2 put sample 0.5 in the next bin. Exact 1/5 binding has a different true edge. The two input types must remain distinct."
+  },
+  "nativeUIExecuted": false,
+  "releaseAcceptance": "pending",
+  "requirements": {
+    "PLOT2-017": "Histogram expressions, exact observations, empty-bin topology and clipping. Direct binary64 edge issue open.",
+    "PLOT2-018": "Dot plot expressions, original indices, real and binned positions. Direct binary64 edge issue open.",
+    "PLOT2-019": "Box plot expression and exact fences, separated outlier point and plot styling."
+  },
+  "files": [
+    {
+      "path": "logs/statExpr66-before.json",
+      "bytes": 82662,
+      "sha256": "3c7da77d01215f68f52b2a081239e239d4b89cfd58c44b2b43b028520a1adf6a"
+    },
+    {
+      "path": "logs/statExpr66-before.log",
+      "bytes": 93,
+      "sha256": "c3a2a804faa7486358a0a482a4f076b2eefe8399eb098460eac76fd52e1c51e9"
+    },
+    {
+      "path": "logs/statExpr66-first.log",
+      "bytes": 72408,
+      "sha256": "7f459c143990448ce0ec3c57edbf1fc3833c244b6d99088c1028fcb8c176ecec"
+    },
+    {
+      "path": "artifacts/statExpr66.xml",
+      "bytes": 14199,
+      "sha256": "bf529f046dc224dcf3f048317904d9f1b7a0720be7533b82a4bba367af8787c0"
+    },
+    {
+      "path": "artifacts/statistical-plot-expressions/ReferenceResults.json",
+      "bytes": 390495,
+      "sha256": "cadb555644bfe64ba34a5a81b38365cbfe581bfe4aa6323aa3d8eee8930a314a"
+    },
+    {
+      "path": "artifacts/statistical-plot-fences/ReferenceResults.json",
+      "bytes": 596378,
+      "sha256": "d788b0839092cccc6be603c5df6658dd4053a9343ace3ae375540d8fee866e9e"
+    },
+    {
+      "path": "artifacts/list-control-reference/ReferenceResults.json",
+      "bytes": 142012,
+      "sha256": "bf04d5389cfc2f86d8fcb1bfb16d38e8e9ba3f124127105a0cd03d1dc684a73e"
+    },
+    {
+      "path": "artifacts/drag-source/ReferenceResults.json",
+      "bytes": 172318,
+      "sha256": "8bf4af32aa161341d042eb7a7494a79d1381ce7b59a210eb6edc76f9b0fe56ed"
+    },
+    {
+      "path": "artifacts/offline-library/ReferenceResults.json",
+      "bytes": 940841,
+      "sha256": "0ed8cea58c20584040e1bb27737425fe858ea4772dc6487a58ca1a27c4b63e42"
+    },
+    {
+      "path": "artifacts/document-list/ReferenceResults.json",
+      "bytes": 111028,
+      "sha256": "b9d1c79b3ab3795c05da9c3edca591ec9f646b028565622981735a82e285d3d1"
+    },
+    {
+      "path": "artifacts/statistical-plot-expressions/student/Results.json",
+      "bytes": 588592,
+      "sha256": "abef6acdde4a401b2af1d2e43e48e999f1f5c5a0518bc1bf578cac2caaab98a9"
+    }
+  ],
+  "archive": {
+    "path": "Docs/Evidence/Cloud-StatisticalExpressions66.zip",
+    "sha256": "7af6310469af8a86e21491ce827fff93b8e180d028ba15745e44d7b1bce86196",
+    "bytes": 215058
+  }
+}

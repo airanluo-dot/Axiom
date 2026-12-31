@@ -1,0 +1,102 @@
+{
+  "schemaVersion": 1,
+  "recordedUTC": "2026-12-31T11:22:36.777795+00:00",
+  "version": {
+    "major": 0,
+    "minor": 1,
+    "patch": 0,
+    "prerelease": [
+      "beta",
+      "1"
+    ],
+    "build": 67,
+    "product": "Axiom",
+    "marketing": "0.1.0",
+    "semver": "0.1.0-beta.1",
+    "tag": "v0.1.0-beta.1",
+    "title": "Axiom 0.1.0 Beta 1",
+    "channel": "beta"
+  },
+  "branch": "codex/cloud-computation-20261231",
+  "parentCommit": "65036f35f1704e8c089574ddc1eeb394a22c832c",
+  "sourceFingerprint": "ac6c7329635d881944ca8daa8f817be85b0c13fa45e1f484fd865e641d011020",
+  "platform": "Linux x86_64",
+  "swift": "Swift version 6.2 (swift-6.2-RELEASE)\nTarget: x86_64-unknown-linux-gnu",
+  "commands": [
+    "swiftc -frontend -parse -target arm64-apple-macosx27.0 Tests/AxiomStudentUITests/StudentWorkflowUITests.swift",
+    "python3 script/test_native_student_ui.py --check-configuration",
+    "python3 script/test_native_statistical_ui_controls.py",
+    "python3 script/test_native_student_artifact_replay.py --output <fresh-directory>",
+    "python3 script/test_student_canvas_archive.py",
+    "python3 script/test_native_student_evidence.py",
+    "python3 script/test_student_attachments.py",
+    "python3 script/verify_native_student_document.py --self-test-autosave",
+    "actionlint on modified workflows"
+  ],
+  "summary": "Added the independent three-graph XCUITest and its raw attachment, pixel and helper readback requirements to the packaged test target. Both real UI methods must execute without skips or expected failures. The earlier complete student method and helpers remain byte-identical. The focused Mac workflow also checks actual hosted point traversal and pasteboard selection. Five structural configuration controls, seven statistical evidence tests, 16 transport checks, 12 binding tests, two canvas archive checks and 21 autosave controls passed on Linux. These results establish only the verification tooling, not native UI execution.",
+  "details": {
+    "originalStudentSource": "7eb6bee628b1bf4382f511b72743296cc3e4f353",
+    "unchangedStudentMethodAndHelpers": true,
+    "controlSubjects": [
+      "PLOT2-017",
+      "PLOT2-018",
+      "PLOT2-019"
+    ],
+    "firstReplayAttempt": "Protected previous output, then repeated the original archive replay with a fresh directory. No prior result was overwritten."
+  },
+  "nativeUIExecuted": false,
+  "releaseAcceptance": "pending",
+  "requirements": {},
+  "files": [
+    {
+      "path": "logs/autosave.json",
+      "bytes": 1116,
+      "sha256": "a2df679b9f3e4cc29e415e9039fa3948a3f064d596f6a7bf71775cd759119f77"
+    },
+    {
+      "path": "logs/configuration.json",
+      "bytes": 308,
+      "sha256": "441065b27e9193ba7e08c03dc6360efe0a35205881c6b059b446c9692f3baeae"
+    },
+    {
+      "path": "logs/earlier-output-protected.log",
+      "bytes": 500,
+      "sha256": "55f22905c19a6c07425ee44be52950d4d09b1cf76058d4ae133211bbd262784a"
+    },
+    {
+      "path": "logs/parse.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "logs/test_native_statistical_ui_controls.log",
+      "bytes": 2442,
+      "sha256": "a170880d6f788301e9eb2a238b554dff908fadc2e4d340ec952e4460ec300b3c"
+    },
+    {
+      "path": "logs/test_native_student_artifact_replay.log",
+      "bytes": 3989,
+      "sha256": "2983a15ca0e4d1cc15bf1e92a19a40b7e2b96dd1986eec8958c4012be192b9e3"
+    },
+    {
+      "path": "logs/test_native_student_evidence.log",
+      "bytes": 2314,
+      "sha256": "8910c80493bcde5b5cf55ed3cc90393588341f5de19a482965193f2777c25c13"
+    },
+    {
+      "path": "logs/test_student_attachments.log",
+      "bytes": 76,
+      "sha256": "6b55558f7177398e70c47d681e657745a63740cb89f2a296757ef3dfc9f4ee5c"
+    },
+    {
+      "path": "logs/test_student_canvas_archive.log",
+      "bytes": 100,
+      "sha256": "4a2324a2d344e95c994c75e306f8c923c1bb2701b54c31dca9f468755ceb16f3"
+    }
+  ],
+  "archive": {
+    "path": "Docs/Evidence/Cloud-StatisticalUIControls67.zip",
+    "sha256": "feb8a21cf901bd27e14238b352437d220270e829dccb96ac49e89bf12793bb8c",
+    "bytes": 5260
+  }
+}

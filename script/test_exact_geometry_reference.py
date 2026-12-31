@@ -121,7 +121,7 @@ def unpack_cli(reply):
     return None, reply['error'], []
 
 
-def unpack_mcp(reply):
+def unpack_mcp(reply, *, numeric_scalar=False):
     if not isinstance(reply, dict) or reply.get('jsonrpc') != '2.0' or 'error' in reply:
         return None, None, ['Missing tool result or unexpected JSON-RPC transport error']
     tool = reply.get('result')
@@ -130,8 +130,12 @@ def unpack_mcp(reply):
     structured = tool.get('structuredContent')
     if not isinstance(structured, dict):
         return None, None, ['MCP structuredContent must be an object']
-    # All successful fixture requests are evaluate/version objects, so the
-    # non-object {result: ...} wrapper must not be guessed or stripped here.
+    # Only fixtures that explicitly declare a numeric scalar may use the
+    # result envelope. Never infer the operation contract from a response.
+    if numeric_scalar and not tool['isError']:
+        if set(structured) != {'result'} or type(structured['result']) not in (int, float):
+            return None, None, ['Expected exactly one numeric MCP result']
+        structured = structured['result']
     error = structured.get('error') if tool['isError'] else None
     output = None if tool['isError'] else structured
     issues = []

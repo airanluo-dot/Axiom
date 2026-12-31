@@ -184,6 +184,21 @@ def main():
             'compareExpressions': [document['blocks'][1]['source']], 'document': document,
             'lower': BOUNDS['xMin'], 'upper': BOUNDS['xMax']}, folder)
         result['intersectionCheck'] = check_intersections(result['analysis'])
+        # Automatic comparison uses only a stable block ID and the saved
+        # workspace. Neither the other expression nor its answers are input.
+        result['automatic'] = {}
+        for how, source in [('inline', {'document': document}), ('file', {'path': str(path)})]:
+            auto = call(protocol, 'analyze', dict(source, blockID=document['blocks'][0]['id']), folder)
+            check_intersections(auto)
+            selection = auto.get('selection', {})
+            require(selection.get('revision') == document['revision'] and
+                    selection.get('blockID') == document['blocks'][0]['id'] and
+                    selection.get('comparisonIDs') == [document['blocks'][1]['id']] and
+                    selection.get('omittedComparisonCount') == 0, 'Workspace selection or revision differs')
+            require({k: v for k, v in auto.items() if k != 'selection'} == result['analysis'],
+                    'Automatic analysis differs from independent explicit comparison')
+            result['automatic'][how] = auto
+        require(sha256(path) == before_hash, 'A read-only analysis changed the document')
         for index, block in enumerate(document['blocks']):
             graph = {'blockID': block['id'], 'source': block['source']}
             graph['plotResult'] = call(protocol, 'plot2d', {'expression': block['source'], 'document': document,

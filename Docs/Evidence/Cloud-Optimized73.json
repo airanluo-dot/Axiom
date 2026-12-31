@@ -1,0 +1,177 @@
+{
+  "sourceCommit": "6991494bae9436f19ec3521953e1084077b88843",
+  "sourceTree": "fe7426258d277222105805f3edc3a443b1190b5d",
+  "sourceFingerprint": "ec17f794597e3acbe5696cbf5019fef78244e374ecb3f27fa116b6a796b4973e",
+  "version": {
+    "major": 0,
+    "minor": 1,
+    "patch": 0,
+    "prerelease": [
+      "beta",
+      "1"
+    ],
+    "build": 73,
+    "product": "Axiom",
+    "marketing": "0.1.0",
+    "semver": "0.1.0-beta.1",
+    "tag": "v0.1.0-beta.1",
+    "title": "Axiom 0.1.0 Beta 1",
+    "channel": "beta"
+  },
+  "binarySHA256": {
+    "axiom": "e0131467e22ee87f32a353a88e9a84df62300399ec76b8bd17605c496195e25e",
+    "axiom-mcp": "90282f4b45509c87862f3b9b011e83fdb211fc3939b412927ecf2f5292045135"
+  },
+  "host": "Linux x86_64",
+  "swift": "Swift version 6.2 (swift-6.2-RELEASE)\nTarget: x86_64-unknown-linux-gnu",
+  "commands": [
+    "swift build -c release --scratch-path <fresh> --jobs 2 --product axiom",
+    "swift build -c release --scratch-path <fresh> --jobs 2 --product axiom-mcp",
+    "python3 script/test_arc_intersections_reference.py --binary-dir <optimized> --output <receipt>",
+    "python3 script/test_centered_affine_reference.py --binary-dir <optimized> --output <receipt>",
+    "python3 script/test_collection_control_shapes.py --binary-dir <optimized> --output <receipt>",
+    "python3 script/test_complex_arithmetic_reference.py --binary-dir <optimized> --output <receipt>",
+    "python3 script/test_complex_determinant_reference.py --binary-dir <optimized> --output <receipt>",
+    "python3 script/test_complex_hyperbolic_reference.py --binary-dir <optimized> --output <receipt>",
+    "python3 script/test_complex_matrix_inverse_reference.py --binary-dir <optimized> --output <receipt>",
+    "python3 script/test_complex_matrix_inverse_unified_reference.py --binary-dir <optimized> --output <receipt>",
+    "python3 script/test_conditional_component_shapes.py --binary-dir <optimized> --output <receipt>",
+    "python3 script/test_conic_transform_reference.py --binary-dir <optimized> --output <receipt>",
+    "python3 script/test_linear_algebra_reference.py --binary-dir <optimized> --output <receipt>",
+    "python3 script/test_list_control_reference.py --binary-dir <optimized> --output <receipt>",
+    "python3 script/test_matrix_operations_reference.py --binary-dir <optimized> --output <receipt>",
+    "python3 script/test_nested_control_shapes.py --binary-dir <optimized> --output <receipt>",
+    "python3 script/test_planar_geometry_reference.py --binary-dir <optimized> --output <receipt>",
+    "python3 script/test_precision_reference.py --binary-dir <optimized> --output <receipt>",
+    "python3 script/test_rational_partial_fractions_reference.py --binary-dir <optimized> --output <receipt>",
+    "python3 Docs/Evidence/Cloud-MatrixSampling69/MatrixSampling69.py <optimized> <new directory>",
+    "python3 script/test_student_workflow.py --binary-dir <optimized> --output <new directory>"
+  ],
+  "checks": {
+    "arc_intersections_reference": {
+      "file": "release/arc_intersections_referenceResults.json",
+      "sha256": "a0d10281a67e6ae349416d148e5d7472d0a1798bc07fc95a4e84f9e6a71368af",
+      "passed": true,
+      "cases": 24
+    },
+    "centered_affine_reference": {
+      "file": "release/centered_affine_referenceResults.json",
+      "sha256": "c14dca529309976d44a049e930cc1fa9a8c4e07c54366fcd48730b066fef7adb",
+      "passed": true,
+      "cases": 14
+    },
+    "collection_control_shapes": {
+      "file": "release/collection_control_shapesResults.json",
+      "sha256": "382e0910a6a9b467d9fc594e50ee29e5695051506ceec8b731c4ef9f94c332f4",
+      "passed": true,
+      "cases": 19
+    },
+    "complex_arithmetic_reference": {
+      "file": "release/complex_arithmetic_referenceResults.json",
+      "sha256": "14fe66c774dd62c9152346bf6ac92f83d96f1d94be8e2c39982ec5cbfc874efe",
+      "passed": true,
+      "cases": 36
+    },
+    "complex_determinant_reference": {
+      "file": "release/complex_determinant_referenceResults.json",
+      "sha256": "9e240ef246574e2ce865810a5a78f3e397a1f318825388a20fe2f7c177ee39fc",
+      "passed": true,
+      "cases": 27
+    },
+    "complex_hyperbolic_reference": {
+      "file": "release/complex_hyperbolic_referenceResults.json",
+      "sha256": "dbd8760dd51f5c3679996910466aa0cce754ccf3a6748a8b31551f5ea647fd70",
+      "passed": true,
+      "cases": 94
+    },
+    "complex_matrix_inverse_reference": {
+      "file": "release/complex_matrix_inverse_referenceResults.json",
+      "sha256": "929f3196f87f1a5e9a6f84d9877ae4ddd0e92ae9a51315443876479983edd356",
+      "passed": true,
+      "cases": 32
+    },
+    "complex_matrix_inverse_unified_reference": {
+      "file": "release/complex_matrix_inverse_unified_referenceResults.json",
+      "sha256": "d89e700280444daac945cb4e369f1a6732ae24679200976079dea963f53a63f9",
+      "passed": true,
+      "cases": 7
+    },
+    "conditional_component_shapes": {
+      "file": "release/conditional_component_shapesResults.json",
+      "sha256": "3c9e435e08934572d665a5a2ad9e9be590c613d660aef26d8355d877f37af059",
+      "passed": true,
+      "cases": 7
+    },
+    "conic_transform_reference": {
+      "file": "release/conic_transform_referenceResults.json",
+      "sha256": "f4597f8fd0ecbc6b198e393ec1f2d9ff0c8a320514f6c71101009bdef7bd31f9",
+      "passed": true,
+      "cases": 14
+    },
+    "linear_algebra_reference": {
+      "file": "release/linear_algebra_referenceResults.json",
+      "sha256": "abfd5f4e39bf57a7b71a127c29f1b30b79d425cfd267e0428055a138dd9f7d50",
+      "passed": true,
+      "cases": 16
+    },
+    "list_control_reference": {
+      "file": "release/list_control_referenceResults.json",
+      "sha256": "b5fbb5b20e48d16bf4fd311a2a7fbe566760d62a71ee6a0f7cc4c0833409f5e6",
+      "passed": true,
+      "cases": 32
+    },
+    "matrix_operations_reference": {
+      "file": "release/matrix_operations_referenceResults.json",
+      "sha256": "bd660f6b12cc933072084092b02997762271c73b9f9fab366ac59622c916c983",
+      "passed": true,
+      "cases": 97
+    },
+    "nested_control_shapes": {
+      "file": "release/nested_control_shapesResults.json",
+      "sha256": "c873c17a2e262262c4c724d6fdbdf11803b66d2e23f058ecfd0116d25885dfae",
+      "passed": true,
+      "cases": 6
+    },
+    "planar_geometry_reference": {
+      "file": "release/planar_geometry_referenceResults.json",
+      "sha256": "fc827ef85deca1507b46654a4caa99239ce6f7d4b3358d91b77a6d4eba04eb13",
+      "passed": true,
+      "cases": 152
+    },
+    "precision_reference": {
+      "file": "release/precision_referenceResults.json",
+      "sha256": "1e092b3c032ffd40e6c251a5ea4120df5ac4246d4a3bef92bdc39733e2125b11",
+      "passed": true,
+      "cases": 95
+    },
+    "rational_partial_fractions_reference": {
+      "file": "release/rational_partial_fractions_referenceResults.json",
+      "sha256": "2b5774fbe78b685d1f554b40b4275b1d3c01f56142659ffe5bd9279bbbc3777c",
+      "passed": true,
+      "cases": 20
+    },
+    "sample": {
+      "file": "release/sample/Results.json",
+      "sha256": "7218d6c1ae970c3d90561e9c49896d1c11e526026365c8174426a70b3e432486",
+      "passed": true,
+      "requests": 108,
+      "componentsPerHelper": 27868
+    },
+    "student": {
+      "file": "release/student/Results.json",
+      "sha256": "3b941c0cc13432afafbdd72e3824b4332da70c486b09b2f267f4b5f4faebe22e",
+      "passed": true,
+      "directions": [
+        "CLI to MCP",
+        "MCP to CLI"
+      ]
+    }
+  },
+  "scope": "Linux production-optimized helper build and public request/response checks only. No application UI, Darwin or release approval is inferred.",
+  "passed": true,
+  "archive": {
+    "name": "Cloud-Optimized73.zip",
+    "sha256": "81664f46447efaf69be2caa64524066741b2d9895b5e87020300292c4db08cc5",
+    "bytes": 593035
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "recordedUTC": "2026-12-31T13:01:04.528292+00:00",
+  "version": {
+    "major": 0,
+    "minor": 1,
+    "patch": 0,
+    "prerelease": [
+      "beta",
+      "1"
+    ],
+    "build": 67,
+    "product": "Axiom",
+    "marketing": "0.1.0",
+    "semver": "0.1.0-beta.1",
+    "tag": "v0.1.0-beta.1",
+    "title": "Axiom 0.1.0 Beta 1",
+    "channel": "beta"
+  },
+  "branch": "codex/cloud-computation-20261231",
+  "parentCommit": "060bce45c82bbb895c2b0dd64c36d2f49f9ad389",
+  "sourceFingerprint": "b145e866fffb6a2a95556df4ff82de9604d489bff13cc5f4f5477c79839a9df5",
+  "platform": "Linux x86_64",
+  "swift": "Swift version 6.2 (swift-6.2-RELEASE)\nTarget: x86_64-unknown-linux-gnu",
+  "commands": [
+    "python3 script/test_document_file_cleanup.py",
+    "python3 script/test_document_file_reference.py",
+    "python3 script/test_document_list_reference.py",
+    "actionlint .github/workflows/{document-file-cleanup,verify}.yml"
+  ],
+  "summary": "Register a returned temporary Trash item only after checking its full original bytes and regular-file identity. If a later result comparison fails, cleanup still runs. A replacement, a symbolic link or a newly occupied input path is refused. All 17 portable cleanup controls passed. Both Linux helpers passed the 36 file and 14 listing cases. No native Trash operation was performed by the controls.",
+  "details": {
+    "fixtureSHA256": "71776a1c54bd896fcd3c3ae9ab73d79b00cf50ca62161ae84a090e5bafc7d887",
+    "controlCount": 17
+  },
+  "nativeUIExecuted": false,
+  "releaseAcceptance": "pending",
+  "requirements": {
+    "AGENT-012": "Separate verifier-only cleanup tests, including identity checks on a changed destination. See the earlier actual Mac run for product operations."
+  },
+  "files": [
+    {
+      "path": "artifacts/document-file-cleanup/Results.json",
+      "bytes": 3358,
+      "sha256": "6b5143486d000744adc7309e0924b401ba0b52845ee2852b48c2e66f4ff52a79"
+    },
+    {
+      "path": "artifacts/file-management/ReferenceResults.json",
+      "bytes": 875555,
+      "sha256": "180bfc5fe1844d64fedcb619b058b309165dc13e08235a8f12f826ca9cabefea"
+    },
+    {
+      "path": "artifacts/document-list/ReferenceResults.json",
+      "bytes": 126636,
+      "sha256": "86b5ef886d04fd1e2a82e00bc8271a2aaf5e46cb7cf3e054de06a86008f26caf"
+    },
+    {
+      "path": "logs/tests.log",
+      "bytes": 5688,
+      "sha256": "29b6ffc36d4b6db62d8820ac769d5ae061325cbe67d4a5321974942d6ca4b778"
+    }
+  ],
+  "archive": {
+    "path": "Docs/Evidence/Cloud-TrashRecord67.zip",
+    "sha256": "c161b7c735d34c9686493ca4c8f1e25e56c6b1a5fb070e4bab20dbe8665241b1",
+    "bytes": 37610
+  }
+}

@@ -1,0 +1,772 @@
+{
+  "schemaVersion": 1,
+  "status": "failed-original-baseline",
+  "sourceBase": "d5449b742acfb1978ccf52115c8a36a862aa8496",
+  "sourceCommit": "3749dfc5af6fde2a1f584f8d8adb72a0ffcc3a29",
+  "sourceFingerprint": "2cccd40fbdc52f1572819d451f759554b98b397569466ba9bdf80ae0b643160f",
+  "version": {
+    "build": "64",
+    "displayName": "Axiom 0.1.0 Beta 1",
+    "version": "0.1.0-beta.1"
+  },
+  "binarySHA256": {
+    "axiom": "eecd7751da75f7fd81522fa12d3b77ca689d696d4067d87190ad751db84893f5",
+    "axiom-mcp": "1dd73a7f440ce7ed3302a367271e1389aa65135eaad21c05b1e1574b75253202"
+  },
+  "workflow": "https://github.com/airanluo-dot/Axiom/actions/runs/52918340643",
+  "job": "https://github.com/airanluo-dot/Axiom/actions/runs/52918340643/job/163832197149",
+  "caseCount": 46,
+  "cliPassed": 33,
+  "mcpPassed": 33,
+  "verificationIssues": [],
+  "passed": false,
+  "artifact": {
+    "id": 18310078432,
+    "url": "https://github.com/airanluo-dot/Axiom/actions/runs/52918340643/artifacts/18310078432",
+    "bytes": 28361,
+    "sha256": "6b745671bd4f54aa3eed7a790373b056b72d41c122c8aa36e1e86a6ea7d41aee",
+    "retainedPath": "Docs/Evidence/DiscreteDistribution-Build64-Before.zip"
+  },
+  "receipt": {
+    "path": "artifacts/discrete-distribution/ReferenceResults.json",
+    "bytes": 110540,
+    "sha256": "371866c77344609f952d4e81784f8c97b8de19ba5511dae427e5b1ae52211c62"
+  },
+  "readback": {
+    "sourceCommit": "a95e75e2681524d4b162d963434e158630eb9501",
+    "workflow": "https://github.com/airanluo-dot/Axiom/actions/runs/52919684590",
+    "job": "https://github.com/airanluo-dot/Axiom/actions/runs/52919684590/job/163836552202",
+    "archiveSizeAndHashVerified": true
+  },
+  "failures": [
+    {
+      "id": "finite-weights-overflow-total",
+      "request": {
+        "operation": "distribution",
+        "arguments": {
+          "name": "discretedist",
+          "op": "cdf",
+          "values": [
+            0,
+            1
+          ],
+          "x": 0,
+          "weights": [
+            1e+308,
+            1e+308
+          ]
+        }
+      },
+      "expected": {
+        "rational": "1/2"
+      },
+      "CLI": {
+        "passed": false,
+        "issues": [
+          "Unexpected operation error: {'code': 'operation_error', 'message': 'Invalid probability distribution parameters.'}"
+        ],
+        "reply": {
+          "error": {
+            "code": "operation_error",
+            "message": "Invalid probability distribution parameters."
+          },
+          "ok": false
+        }
+      },
+      "MCP": {
+        "passed": false,
+        "issues": [
+          "Unexpected operation error: {'code': 'operation_error', 'message': 'Invalid probability distribution parameters.'}"
+        ],
+        "reply": {
+          "id": "finite-weights-overflow-total",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"code\":\"operation_error\",\"message\":\"Invalid probability distribution parameters.\"}",
+                "type": "text"
+              }
+            ],
+            "isError": true,
+            "structuredContent": {
+              "error": {
+                "code": "operation_error",
+                "message": "Invalid probability distribution parameters."
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "overflow-total-quantile",
+      "request": {
+        "operation": "distribution",
+        "arguments": {
+          "name": "discretedist",
+          "op": "quantile",
+          "values": [
+            0,
+            1
+          ],
+          "p": 0.75,
+          "weights": [
+            1e+308,
+            1e+308
+          ]
+        }
+      },
+      "expected": {
+        "rational": "1"
+      },
+      "CLI": {
+        "passed": false,
+        "issues": [
+          "Unexpected operation error: {'code': 'operation_error', 'message': 'Invalid probability distribution parameters.'}"
+        ],
+        "reply": {
+          "error": {
+            "code": "operation_error",
+            "message": "Invalid probability distribution parameters."
+          },
+          "ok": false
+        }
+      },
+      "MCP": {
+        "passed": false,
+        "issues": [
+          "Unexpected operation error: {'code': 'operation_error', 'message': 'Invalid probability distribution parameters.'}"
+        ],
+        "reply": {
+          "id": "overflow-total-quantile",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"code\":\"operation_error\",\"message\":\"Invalid probability distribution parameters.\"}",
+                "type": "text"
+              }
+            ],
+            "isError": true,
+            "structuredContent": {
+              "error": {
+                "code": "operation_error",
+                "message": "Invalid probability distribution parameters."
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "rounded-total-crosses-middle",
+      "request": {
+        "operation": "distribution",
+        "arguments": {
+          "name": "discretedist",
+          "op": "quantile",
+          "values": [
+            0,
+            1,
+            2
+          ],
+          "p": 0.5,
+          "weights": [
+            9007199254740992,
+            1,
+            9007199254740992
+          ]
+        }
+      },
+      "expected": {
+        "rational": "1"
+      },
+      "CLI": {
+        "passed": false,
+        "issues": [
+          "Actual 0 differs from independently rounded 1.0"
+        ],
+        "reply": {
+          "ok": true,
+          "result": 0
+        }
+      },
+      "MCP": {
+        "passed": false,
+        "issues": [
+          "Actual 0 differs from independently rounded 1.0"
+        ],
+        "reply": {
+          "id": "rounded-total-crosses-middle",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "0",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "result": 0
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "rounded-total-loses-last-atom",
+      "request": {
+        "operation": "distribution",
+        "arguments": {
+          "name": "discretedist",
+          "op": "quantile",
+          "values": [
+            0,
+            1
+          ],
+          "p": 1,
+          "weights": [
+            9007199254740992,
+            1
+          ]
+        }
+      },
+      "expected": {
+        "rational": "1"
+      },
+      "CLI": {
+        "passed": false,
+        "issues": [
+          "Actual 0 differs from independently rounded 1.0"
+        ],
+        "reply": {
+          "ok": true,
+          "result": 0
+        }
+      },
+      "MCP": {
+        "passed": false,
+        "issues": [
+          "Actual 0 differs from independently rounded 1.0"
+        ],
+        "reply": {
+          "id": "rounded-total-loses-last-atom",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "0",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "result": 0
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "mass-keeps-two-small-weights",
+      "request": {
+        "operation": "distribution",
+        "arguments": {
+          "name": "discretedist",
+          "op": "pmf",
+          "values": [
+            0,
+            1,
+            2
+          ],
+          "x": 0,
+          "weights": [
+            9007199254740992,
+            1,
+            1
+          ]
+        }
+      },
+      "expected": {
+        "rational": "9007199254740992/9007199254740994"
+      },
+      "CLI": {
+        "passed": false,
+        "issues": [
+          "Actual 1 differs from independently rounded 0.9999999999999998"
+        ],
+        "reply": {
+          "ok": true,
+          "result": 1
+        }
+      },
+      "MCP": {
+        "passed": false,
+        "issues": [
+          "Actual 1 differs from independently rounded 0.9999999999999998"
+        ],
+        "reply": {
+          "id": "mass-keeps-two-small-weights",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "1",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "result": 1
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "cdf-keeps-two-small-weights",
+      "request": {
+        "operation": "distribution",
+        "arguments": {
+          "name": "discretedist",
+          "op": "cdf",
+          "values": [
+            0,
+            1,
+            2
+          ],
+          "x": 0,
+          "weights": [
+            9007199254740992,
+            1,
+            1
+          ]
+        }
+      },
+      "expected": {
+        "rational": "9007199254740992/9007199254740994"
+      },
+      "CLI": {
+        "passed": false,
+        "issues": [
+          "Actual 1 differs from independently rounded 0.9999999999999998"
+        ],
+        "reply": {
+          "ok": true,
+          "result": 1
+        }
+      },
+      "MCP": {
+        "passed": false,
+        "issues": [
+          "Actual 1 differs from independently rounded 0.9999999999999998"
+        ],
+        "reply": {
+          "id": "cdf-keeps-two-small-weights",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "1",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "result": 1
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "interval-keeps-small-weights",
+      "request": {
+        "operation": "distribution",
+        "arguments": {
+          "name": "discretedist",
+          "op": "probability",
+          "values": [
+            0,
+            1,
+            2
+          ],
+          "lower": 1,
+          "upper": 2,
+          "weights": [
+            9007199254740992,
+            1,
+            1
+          ]
+        }
+      },
+      "expected": {
+        "rational": "2/9007199254740994"
+      },
+      "CLI": {
+        "passed": false,
+        "issues": [
+          "Actual 2.220446049250313e-16 differs from independently rounded 2.2204460492503126e-16"
+        ],
+        "reply": {
+          "ok": true,
+          "result": 2.220446049250313e-16
+        }
+      },
+      "MCP": {
+        "passed": false,
+        "issues": [
+          "Actual 2.220446049250313e-16 differs from independently rounded 2.2204460492503126e-16"
+        ],
+        "reply": {
+          "id": "interval-keeps-small-weights",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "2.220446049250313e-16",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "result": 2.220446049250313e-16
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "expression-overflow-total",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "discretedist([0,1],[1e308,1e308]).cdf(0)"
+        }
+      },
+      "expected": {
+        "rational": "1/2"
+      },
+      "CLI": {
+        "passed": false,
+        "issues": [
+          "Unexpected operation error: {'code': 'domain_error', 'message': 'Invalid discrete distribution parameters'}"
+        ],
+        "reply": {
+          "error": {
+            "code": "domain_error",
+            "message": "Invalid discrete distribution parameters"
+          },
+          "ok": false
+        }
+      },
+      "MCP": {
+        "passed": false,
+        "issues": [
+          "Unexpected operation error: {'code': 'domain_error', 'message': 'Invalid discrete distribution parameters'}"
+        ],
+        "reply": {
+          "id": "expression-overflow-total",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"code\":\"domain_error\",\"message\":\"Invalid discrete distribution parameters\"}",
+                "type": "text"
+              }
+            ],
+            "isError": true,
+            "structuredContent": {
+              "error": {
+                "code": "domain_error",
+                "message": "Invalid discrete distribution parameters"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "expression-middle-threshold",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "discretedist([0,1,2],[2^53,1,2^53]).inversecdf(1/2)"
+        }
+      },
+      "expected": {
+        "rational": "1"
+      },
+      "CLI": {
+        "passed": false,
+        "issues": [
+          "Actual 0 differs from independently rounded 1.0"
+        ],
+        "reply": {
+          "ok": true,
+          "result": {
+            "exact": false,
+            "text": "0",
+            "value": {
+              "real": {
+                "_0": 0
+              }
+            }
+          }
+        }
+      },
+      "MCP": {
+        "passed": false,
+        "issues": [
+          "Actual 0 differs from independently rounded 1.0"
+        ],
+        "reply": {
+          "id": "expression-middle-threshold",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"exact\":false,\"text\":\"0\",\"value\":{\"real\":{\"_0\":0}}}",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "exact": false,
+              "text": "0",
+              "value": {
+                "real": {
+                  "_0": 0
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "expression-last-positive-atom",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "discretedist([0,1],[2^53,1]).inversecdf(1)"
+        }
+      },
+      "expected": {
+        "rational": "1"
+      },
+      "CLI": {
+        "passed": false,
+        "issues": [
+          "Actual 0 differs from independently rounded 1.0"
+        ],
+        "reply": {
+          "ok": true,
+          "result": {
+            "exact": false,
+            "text": "0",
+            "value": {
+              "real": {
+                "_0": 0
+              }
+            }
+          }
+        }
+      },
+      "MCP": {
+        "passed": false,
+        "issues": [
+          "Actual 0 differs from independently rounded 1.0"
+        ],
+        "reply": {
+          "id": "expression-last-positive-atom",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"exact\":false,\"text\":\"0\",\"value\":{\"real\":{\"_0\":0}}}",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "exact": false,
+              "text": "0",
+              "value": {
+                "real": {
+                  "_0": 0
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "expression-exact-probability-after-jump",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "discretedist([0,1],[1,2]).inversecdf(1/3+1/10^30)"
+        }
+      },
+      "expected": {
+        "rational": "1"
+      },
+      "CLI": {
+        "passed": false,
+        "issues": [
+          "Actual 0 differs from independently rounded 1.0"
+        ],
+        "reply": {
+          "ok": true,
+          "result": {
+            "exact": false,
+            "text": "0",
+            "value": {
+              "real": {
+                "_0": 0
+              }
+            }
+          }
+        }
+      },
+      "MCP": {
+        "passed": false,
+        "issues": [
+          "Actual 0 differs from independently rounded 1.0"
+        ],
+        "reply": {
+          "id": "expression-exact-probability-after-jump",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"exact\":false,\"text\":\"0\",\"value\":{\"real\":{\"_0\":0}}}",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "exact": false,
+              "text": "0",
+              "value": {
+                "real": {
+                  "_0": 0
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "expression-random-overflow-total",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "discretedist([0,1],[1e308,1e308]).random(32)",
+          "randomSeed": "314159"
+        }
+      },
+      "expected": {
+        "samples": [
+          0,
+          1
+        ],
+        "count": 32
+      },
+      "CLI": {
+        "passed": false,
+        "issues": [
+          "Unexpected operation error: {'code': 'domain_error', 'message': 'Invalid discrete distribution parameters'}"
+        ],
+        "reply": {
+          "error": {
+            "code": "domain_error",
+            "message": "Invalid discrete distribution parameters"
+          },
+          "ok": false
+        }
+      },
+      "MCP": {
+        "passed": false,
+        "issues": [
+          "Unexpected operation error: {'code': 'domain_error', 'message': 'Invalid discrete distribution parameters'}"
+        ],
+        "reply": {
+          "id": "expression-random-overflow-total",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"code\":\"domain_error\",\"message\":\"Invalid discrete distribution parameters\"}",
+                "type": "text"
+              }
+            ],
+            "isError": true,
+            "structuredContent": {
+              "error": {
+                "code": "domain_error",
+                "message": "Invalid discrete distribution parameters"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "expression-standard-deviation-retains-range",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "discretedist([-1e308,1e308],[1,1]).stdev"
+        }
+      },
+      "expected": {
+        "binary64": "1e308"
+      },
+      "CLI": {
+        "passed": false,
+        "issues": [
+          "Unexpected operation error: {'code': 'domain_error', 'message': 'standardDeviation is undefined or outside binary64 for this distribution. A moment overflowed binary64 and is omitted.'}"
+        ],
+        "reply": {
+          "error": {
+            "code": "domain_error",
+            "message": "standardDeviation is undefined or outside binary64 for this distribution. A moment overflowed binary64 and is omitted."
+          },
+          "ok": false
+        }
+      },
+      "MCP": {
+        "passed": false,
+        "issues": [
+          "Unexpected operation error: {'code': 'domain_error', 'message': 'standardDeviation is undefined or outside binary64 for this distribution. A moment overflowed binary64 and is omitted.'}"
+        ],
+        "reply": {
+          "id": "expression-standard-deviation-retains-range",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"code\":\"domain_error\",\"message\":\"standardDeviation is undefined or outside binary64 for this distribution. A moment overflowed binary64 and is omitted.\"}",
+                "type": "text"
+              }
+            ],
+            "isError": true,
+            "structuredContent": {
+              "error": {
+                "code": "domain_error",
+                "message": "standardDeviation is undefined or outside binary64 for this distribution. A moment overflowed binary64 and is omitted."
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "scope": "Real Linux CLI/MCP baseline after both locked dependency checks. Product sources were unchanged from the stated base; no native macOS execution, final DIST-008 acceptance, or completion of the original 358 requirements is claimed."
+}

@@ -1,0 +1,2563 @@
+{
+  "schemaVersion": 1,
+  "scope": "Read-only original Build58 conic and native-factor calls, plus the original capture manifest. No new Swift binary was built by this agent.",
+  "manifest": {
+    "checkoutCommitAtCapture": "94c93720ca92d29098ac535e813375109b251133",
+    "buildDirectory": "/workspace/scratch/043efd7648fb/Axiom/.build/x86_64-unknown-linux-gnu/debug",
+    "reportedBinaryBuild": "Build 58 per coordinating agent; binary identity follows below, separate from checkout commit",
+    "files": [
+      {
+        "path": "Axiom_AxiomDocument.resources/function-plugin.schema.json",
+        "sha256": "a72a2b298e8de0329c8be5a479232ad7c3ddf2e5e159c4a00813c6562c0d9b32",
+        "bytes": 1020
+      },
+      {
+        "path": "Axiom_AxiomDocument.resources/geometry.schema.json",
+        "sha256": "c2cf45e02d93dfedb2e75f195f3920d266a1c790f08ca8fc411d00fa0d5f6637",
+        "bytes": 41024
+      },
+      {
+        "path": "Axiom_AxiomDocument.resources/plot-series.schema.json",
+        "sha256": "5040c8f84a85dd6364a9231196b16bd4b7f4ae5d0926d39718cf5d80e0d3da0e",
+        "bytes": 30162
+      },
+      {
+        "path": "Axiom_AxiomDocument.resources/strokes.schema.json",
+        "sha256": "cea241c32454bcd975734b93ce1d9ecf42466382c6016609e05a3e881e21183f",
+        "bytes": 2380
+      },
+      {
+        "path": "Axiom_AxiomDocument.resources/workspace.schema.json",
+        "sha256": "0d081bb1ff3485c8fb3bf0e1c4a66ea18067a9e0a24504a2c6e85f8112d7f73d",
+        "bytes": 15660
+      },
+      {
+        "path": "Axiom_AxiomVersion.resources/Version.json",
+        "sha256": "7426c43e0a3103962fb17f15d6f99b528bf8e7a9cfb1a2603969aa543b1d2733",
+        "bytes": 125
+      },
+      {
+        "path": "axiom",
+        "sha256": "9db51992d67da3ed0a62f9d057fa1dbb3c4591f823d31aa2690c03647d73d7ac",
+        "bytes": 33508824
+      },
+      {
+        "path": "axiom-mcp",
+        "sha256": "cb5420e464d4f89b742b821fd4e220cebe6154300f11997ca0a176083527a92b",
+        "bytes": 33485512
+      },
+      {
+        "path": "native-libraries/cmake/symengine/SymEngineConfig.cmake",
+        "sha256": "11f8bc4f957c771df3d37e857a711e317d4c473f6ecd2afb17d85d2364cf8b78",
+        "bytes": 5285
+      },
+      {
+        "path": "native-libraries/cmake/symengine/SymEngineConfigVersion.cmake",
+        "sha256": "f137eab0393941e55571d48f6183936a61075a61241c47d6e71b61176f3be423",
+        "bytes": 1299
+      },
+      {
+        "path": "native-libraries/cmake/symengine/SymEngineTargets-release.cmake",
+        "sha256": "7ecb57c5209a9f96993b57937a7f0a882c0a6da1db70a270ac7277028c7501ce",
+        "bytes": 824
+      },
+      {
+        "path": "native-libraries/cmake/symengine/SymEngineTargets.cmake",
+        "sha256": "c75ff8cff1a3ea9d9f61c3fca76fdc3871d5dac5550ed4cee5d319d8819c1ea3",
+        "bytes": 4183
+      },
+      {
+        "path": "native-libraries/libflint.so.24.0.0",
+        "sha256": "046d820b634ca8e5fbe5c7b7ffe07d5b078543c371f35a388525bbb65491ba30",
+        "bytes": 12905304
+      },
+      {
+        "path": "native-libraries/libgmp.la",
+        "sha256": "e25f9d8f0c99953c0eb2cc4d5b7d5b50a8aba57e0282287868ed5c622364f509",
+        "bytes": 1002
+      },
+      {
+        "path": "native-libraries/libgmp.so.10.5.0",
+        "sha256": "1b845a7a433f1659d862b7929a914636359dd737b0946e7f30ee7ca36e70d90c",
+        "bytes": 549336
+      },
+      {
+        "path": "native-libraries/libmpfr.la",
+        "sha256": "41bad0f72d19763da1d3fa2ca8b472a69c1055b0989336061e7c1b8e413ac88d",
+        "bytes": 1084
+      },
+      {
+        "path": "native-libraries/libmpfr.so.6.2.2",
+        "sha256": "d5eb17f39149ae5c6b96b8f8fb2477bc9aa6c420997610438af38b9793f43983",
+        "bytes": 811552
+      },
+      {
+        "path": "native-libraries/libsymengine.a",
+        "sha256": "3ea291f050845f5b8b234c50a39faca2dabcddfbef2beb9a1583656a1e529bcf",
+        "bytes": 17208026
+      },
+      {
+        "path": "native-libraries/pkgconfig/flint.pc",
+        "sha256": "1711bcf1acaa3aa3a5b036d3265e3b754100aacf42fb01cfc7f0ebcaf1ef804e",
+        "bytes": 321
+      },
+      {
+        "path": "native-libraries/pkgconfig/gmp.pc",
+        "sha256": "b5e0f4a3ef41783de04bcb924407593738a1296b48597e3b87539dd3130940cd",
+        "bytes": 291
+      },
+      {
+        "path": "native-libraries/pkgconfig/mpfr.pc",
+        "sha256": "32422f26df60044c1814adb54c92542e1a516ad050f4834c0e75f423436a4aaf",
+        "bytes": 318
+      }
+    ],
+    "version": {
+      "argv": [
+        "/workspace/scratch/043efd7648fb/evidence-conic-intersections-build58-baseline/axiom",
+        "version"
+      ],
+      "exitCode": 0,
+      "stdout": "{\"build\":\"58\",\"displayName\":\"Axiom 0.1.0 Beta 1\",\"version\":\"0.1.0-beta.1\"}\n",
+      "stderr": ""
+    }
+  },
+  "initial": {
+    "timestamp": "2026-12-31T04:11:54.028722+00:00",
+    "system": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "requests": {
+      "rotated-ellipse-near-four": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "intersections(circle((0,0),1),conic(5,-6,5,0,0,-8+3e-20))"
+        }
+      },
+      "rotated-ellipse-tangent-two": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "intersections(circle((0,0),1),conic(5,-6,5,0,0,-8))"
+        }
+      },
+      "rotated-ellipse-empty": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "intersections(circle((0,0),1),conic(5,-6,5,0,0,-8-3e-20))"
+        }
+      },
+      "rotated-hyperbola-near-four": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "intersections(circle((0,0),1),conic(0,2,0,0,0,-1+1e-20))"
+        }
+      },
+      "rotated-ellipse-four": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "intersections(circle((0,0),1),conic(5,-6,5,0,0,-5))"
+        }
+      }
+    },
+    "transcripts": {
+      "rotated-conics": {
+        "cli": {
+          "command": [
+            "/workspace/scratch/043efd7648fb/evidence-conic-intersections-build58-baseline/axiom",
+            "serve"
+          ],
+          "stdin": "{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"intersections(circle((0,0),1),conic(5,-6,5,0,0,-8+3e-20))\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"intersections(circle((0,0),1),conic(5,-6,5,0,0,-8))\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"intersections(circle((0,0),1),conic(5,-6,5,0,0,-8-3e-20))\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"intersections(circle((0,0),1),conic(0,2,0,0,0,-1+1e-20))\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"intersections(circle((0,0),1),conic(5,-6,5,0,0,-5))\"}}\n",
+          "startedAt": "2026-12-31T04:11:54.030266+00:00",
+          "exitCode": 0,
+          "stdout": "{\"error\":{\"code\":\"non_convergence\",\"message\":\"The general conic's exact coefficient ratios cannot be represented by the numerical intersection backend; no coincident, empty, or finite result was inferred from rounded coefficients.\"},\"ok\":false}\n{\"ok\":true,\"result\":{\"exact\":false,\"text\":\"[(-0.707106781186548, 0.707106781186547), (0.707106781186548, -0.707106781186547)]\",\"value\":{\"list\":{\"_0\":[{\"point\":{\"_0\":{\"coordinates\":[{\"real\":{\"_0\":-0.7071067811865481}},{\"real\":{\"_0\":0.7071067811865469}}]}}},{\"point\":{\"_0\":{\"coordinates\":[{\"real\":{\"_0\":0.7071067811865481}},{\"real\":{\"_0\":-0.7071067811865469}}]}}}]}}}}\n{\"error\":{\"code\":\"non_convergence\",\"message\":\"The general conic's exact coefficient ratios cannot be represented by the numerical intersection backend; no coincident, empty, or finite result was inferred from rounded coefficients.\"},\"ok\":false}\n{\"error\":{\"code\":\"non_convergence\",\"message\":\"The general conic's exact coefficient ratios cannot be represented by the numerical intersection backend; no coincident, empty, or finite result was inferred from rounded coefficients.\"},\"ok\":false}\n{\"ok\":true,\"result\":{\"exact\":false,\"text\":\"[(-1, -3.23117426778526E-27), (0, -1), (0, 1), (1, 3.23117426778526E-27)]\",\"value\":{\"list\":{\"_0\":[{\"point\":{\"_0\":{\"coordinates\":[{\"real\":{\"_0\":-1}},{\"real\":{\"_0\":-3.2311742677852644e-27}}]}}},{\"point\":{\"_0\":{\"coordinates\":[{\"real\":{\"_0\":0}},{\"real\":{\"_0\":-1}}]}}},{\"point\":{\"_0\":{\"coordinates\":[{\"real\":{\"_0\":0}},{\"real\":{\"_0\":1}}]}}},{\"point\":{\"_0\":{\"coordinates\":[{\"real\":{\"_0\":1}},{\"real\":{\"_0\":3.2311742677852644e-27}}]}}}]}}}}\n",
+          "stderr": "",
+          "finishedAt": "2026-12-31T04:11:54.081728+00:00",
+          "elapsedMilliseconds": 51.47189499984961
+        },
+        "mcp": {
+          "command": [
+            "/workspace/scratch/043efd7648fb/evidence-conic-intersections-build58-baseline/axiom-mcp"
+          ],
+          "stdin": "{\"jsonrpc\": \"2.0\", \"id\": \"initialize\", \"method\": \"initialize\", \"params\": {\"protocolVersion\": \"2025-11-25\", \"capabilities\": {}, \"clientInfo\": {\"name\": \"axiom-arc-reference\", \"version\": \"1\"}}}\n{\"jsonrpc\": \"2.0\", \"method\": \"notifications/initialized\"}\n{\"jsonrpc\": \"2.0\", \"id\": \"rotated-ellipse-near-four\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"intersections(circle((0,0),1),conic(5,-6,5,0,0,-8+3e-20))\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"rotated-ellipse-tangent-two\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"intersections(circle((0,0),1),conic(5,-6,5,0,0,-8))\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"rotated-ellipse-empty\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"intersections(circle((0,0),1),conic(5,-6,5,0,0,-8-3e-20))\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"rotated-hyperbola-near-four\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"intersections(circle((0,0),1),conic(0,2,0,0,0,-1+1e-20))\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"rotated-ellipse-four\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"intersections(circle((0,0),1),conic(5,-6,5,0,0,-5))\"}}}\n",
+          "startedAt": "2026-12-31T04:11:54.081844+00:00",
+          "exitCode": 0,
+          "stdout": "{\"id\":\"initialize\",\"jsonrpc\":\"2.0\",\"result\":{\"capabilities\":{\"tools\":{\"listChanged\":false}},\"instructions\":\"Offline math and editable documents through Axiom's shared engine. Inspect convergence, residuals, domains and diagnostics. Rendered images are not editable documents. Existing file saves require revision preconditions. Recognition results require review before calculation.\",\"protocolVersion\":\"2025-11-25\",\"serverInfo\":{\"name\":\"axiom-mcp\",\"title\":\"Axiom\",\"version\":\"0.1.0-beta.1\"}}}\n{\"id\":\"rotated-ellipse-empty\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"non_convergence\\\",\\\"message\\\":\\\"The general conic's exact coefficient ratios cannot be represented by the numerical intersection backend; no coincident, empty, or finite result was inferred from rounded coefficients.\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"non_convergence\",\"message\":\"The general conic's exact coefficient ratios cannot be represented by the numerical intersection backend; no coincident, empty, or finite result was inferred from rounded coefficients.\"}}}}\n{\"id\":\"rotated-ellipse-near-four\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"non_convergence\\\",\\\"message\\\":\\\"The general conic's exact coefficient ratios cannot be represented by the numerical intersection backend; no coincident, empty, or finite result was inferred from rounded coefficients.\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"non_convergence\",\"message\":\"The general conic's exact coefficient ratios cannot be represented by the numerical intersection backend; no coincident, empty, or finite result was inferred from rounded coefficients.\"}}}}\n{\"id\":\"rotated-hyperbola-near-four\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"non_convergence\\\",\\\"message\\\":\\\"The general conic's exact coefficient ratios cannot be represented by the numerical intersection backend; no coincident, empty, or finite result was inferred from rounded coefficients.\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"non_convergence\",\"message\":\"The general conic's exact coefficient ratios cannot be represented by the numerical intersection backend; no coincident, empty, or finite result was inferred from rounded coefficients.\"}}}}\n{\"id\":\"rotated-ellipse-four\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"exact\\\":false,\\\"text\\\":\\\"[(-1, -3.23117426778526E-27), (0, -1), (0, 1), (1, 3.23117426778526E-27)]\\\",\\\"value\\\":{\\\"list\\\":{\\\"_0\\\":[{\\\"point\\\":{\\\"_0\\\":{\\\"coordinates\\\":[{\\\"real\\\":{\\\"_0\\\":-1}},{\\\"real\\\":{\\\"_0\\\":-3.2311742677852644e-27}}]}}},{\\\"point\\\":{\\\"_0\\\":{\\\"coordinates\\\":[{\\\"real\\\":{\\\"_0\\\":0}},{\\\"real\\\":{\\\"_0\\\":-1}}]}}},{\\\"point\\\":{\\\"_0\\\":{\\\"coordinates\\\":[{\\\"real\\\":{\\\"_0\\\":0}},{\\\"real\\\":{\\\"_0\\\":1}}]}}},{\\\"point\\\":{\\\"_0\\\":{\\\"coordinates\\\":[{\\\"real\\\":{\\\"_0\\\":1}},{\\\"real\\\":{\\\"_0\\\":3.2311742677852644e-27}}]}}}]}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"exact\":false,\"text\":\"[(-1, -3.23117426778526E-27), (0, -1), (0, 1), (1, 3.23117426778526E-27)]\",\"value\":{\"list\":{\"_0\":[{\"point\":{\"_0\":{\"coordinates\":[{\"real\":{\"_0\":-1}},{\"real\":{\"_0\":-3.2311742677852644e-27}}]}}},{\"point\":{\"_0\":{\"coordinates\":[{\"real\":{\"_0\":0}},{\"real\":{\"_0\":-1}}]}}},{\"point\":{\"_0\":{\"coordinates\":[{\"real\":{\"_0\":0}},{\"real\":{\"_0\":1}}]}}},{\"point\":{\"_0\":{\"coordinates\":[{\"real\":{\"_0\":1}},{\"real\":{\"_0\":3.2311742677852644e-27}}]}}}]}}}}}\n{\"id\":\"rotated-ellipse-tangent-two\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"exact\\\":false,\\\"text\\\":\\\"[(-0.707106781186548, 0.707106781186547), (0.707106781186548, -0.707106781186547)]\\\",\\\"value\\\":{\\\"list\\\":{\\\"_0\\\":[{\\\"point\\\":{\\\"_0\\\":{\\\"coordinates\\\":[{\\\"real\\\":{\\\"_0\\\":-0.7071067811865481}},{\\\"real\\\":{\\\"_0\\\":0.7071067811865469}}]}}},{\\\"point\\\":{\\\"_0\\\":{\\\"coordinates\\\":[{\\\"real\\\":{\\\"_0\\\":0.7071067811865481}},{\\\"real\\\":{\\\"_0\\\":-0.7071067811865469}}]}}}]}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"exact\":false,\"text\":\"[(-0.707106781186548, 0.707106781186547), (0.707106781186548, -0.707106781186547)]\",\"value\":{\"list\":{\"_0\":[{\"point\":{\"_0\":{\"coordinates\":[{\"real\":{\"_0\":-0.7071067811865481}},{\"real\":{\"_0\":0.7071067811865469}}]}}},{\"point\":{\"_0\":{\"coordinates\":[{\"real\":{\"_0\":0.7071067811865481}},{\"real\":{\"_0\":-0.7071067811865469}}]}}}]}}}}}\n",
+          "stderr": "",
+          "finishedAt": "2026-12-31T04:11:54.117648+00:00",
+          "elapsedMilliseconds": 35.81644900259562
+        }
+      }
+    },
+    "verificationIssues": [],
+    "responses": {
+      "rotated-ellipse-near-four": [
+        {
+          "error": {
+            "code": "non_convergence",
+            "message": "The general conic's exact coefficient ratios cannot be represented by the numerical intersection backend; no coincident, empty, or finite result was inferred from rounded coefficients."
+          },
+          "ok": false
+        },
+        {
+          "id": "rotated-ellipse-near-four",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"code\":\"non_convergence\",\"message\":\"The general conic's exact coefficient ratios cannot be represented by the numerical intersection backend; no coincident, empty, or finite result was inferred from rounded coefficients.\"}",
+                "type": "text"
+              }
+            ],
+            "isError": true,
+            "structuredContent": {
+              "error": {
+                "code": "non_convergence",
+                "message": "The general conic's exact coefficient ratios cannot be represented by the numerical intersection backend; no coincident, empty, or finite result was inferred from rounded coefficients."
+              }
+            }
+          }
+        }
+      ],
+      "rotated-ellipse-tangent-two": [
+        {
+          "ok": true,
+          "result": {
+            "exact": false,
+            "text": "[(-0.707106781186548, 0.707106781186547), (0.707106781186548, -0.707106781186547)]",
+            "value": {
+              "list": {
+                "_0": [
+                  {
+                    "point": {
+                      "_0": {
+                        "coordinates": [
+                          {
+                            "real": {
+                              "_0": -0.7071067811865481
+                            }
+                          },
+                          {
+                            "real": {
+                              "_0": 0.7071067811865469
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  {
+                    "point": {
+                      "_0": {
+                        "coordinates": [
+                          {
+                            "real": {
+                              "_0": 0.7071067811865481
+                            }
+                          },
+                          {
+                            "real": {
+                              "_0": -0.7071067811865469
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "id": "rotated-ellipse-tangent-two",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"exact\":false,\"text\":\"[(-0.707106781186548, 0.707106781186547), (0.707106781186548, -0.707106781186547)]\",\"value\":{\"list\":{\"_0\":[{\"point\":{\"_0\":{\"coordinates\":[{\"real\":{\"_0\":-0.7071067811865481}},{\"real\":{\"_0\":0.7071067811865469}}]}}},{\"point\":{\"_0\":{\"coordinates\":[{\"real\":{\"_0\":0.7071067811865481}},{\"real\":{\"_0\":-0.7071067811865469}}]}}}]}}}",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "exact": false,
+              "text": "[(-0.707106781186548, 0.707106781186547), (0.707106781186548, -0.707106781186547)]",
+              "value": {
+                "list": {
+                  "_0": [
+                    {
+                      "point": {
+                        "_0": {
+                          "coordinates": [
+                            {
+                              "real": {
+                                "_0": -0.7071067811865481
+                              }
+                            },
+                            {
+                              "real": {
+                                "_0": 0.7071067811865469
+                              }
+                            }
+                          ]
+                        }
+                      }
+                    },
+                    {
+                      "point": {
+                        "_0": {
+                          "coordinates": [
+                            {
+                              "real": {
+                                "_0": 0.7071067811865481
+                              }
+                            },
+                            {
+                              "real": {
+                                "_0": -0.7071067811865469
+                              }
+                            }
+                          ]
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      ],
+      "rotated-ellipse-empty": [
+        {
+          "error": {
+            "code": "non_convergence",
+            "message": "The general conic's exact coefficient ratios cannot be represented by the numerical intersection backend; no coincident, empty, or finite result was inferred from rounded coefficients."
+          },
+          "ok": false
+        },
+        {
+          "id": "rotated-ellipse-empty",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"code\":\"non_convergence\",\"message\":\"The general conic's exact coefficient ratios cannot be represented by the numerical intersection backend; no coincident, empty, or finite result was inferred from rounded coefficients.\"}",
+                "type": "text"
+              }
+            ],
+            "isError": true,
+            "structuredContent": {
+              "error": {
+                "code": "non_convergence",
+                "message": "The general conic's exact coefficient ratios cannot be represented by the numerical intersection backend; no coincident, empty, or finite result was inferred from rounded coefficients."
+              }
+            }
+          }
+        }
+      ],
+      "rotated-hyperbola-near-four": [
+        {
+          "error": {
+            "code": "non_convergence",
+            "message": "The general conic's exact coefficient ratios cannot be represented by the numerical intersection backend; no coincident, empty, or finite result was inferred from rounded coefficients."
+          },
+          "ok": false
+        },
+        {
+          "id": "rotated-hyperbola-near-four",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"code\":\"non_convergence\",\"message\":\"The general conic's exact coefficient ratios cannot be represented by the numerical intersection backend; no coincident, empty, or finite result was inferred from rounded coefficients.\"}",
+                "type": "text"
+              }
+            ],
+            "isError": true,
+            "structuredContent": {
+              "error": {
+                "code": "non_convergence",
+                "message": "The general conic's exact coefficient ratios cannot be represented by the numerical intersection backend; no coincident, empty, or finite result was inferred from rounded coefficients."
+              }
+            }
+          }
+        }
+      ],
+      "rotated-ellipse-four": [
+        {
+          "ok": true,
+          "result": {
+            "exact": false,
+            "text": "[(-1, -3.23117426778526E-27), (0, -1), (0, 1), (1, 3.23117426778526E-27)]",
+            "value": {
+              "list": {
+                "_0": [
+                  {
+                    "point": {
+                      "_0": {
+                        "coordinates": [
+                          {
+                            "real": {
+                              "_0": -1
+                            }
+                          },
+                          {
+                            "real": {
+                              "_0": -3.2311742677852644e-27
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  {
+                    "point": {
+                      "_0": {
+                        "coordinates": [
+                          {
+                            "real": {
+                              "_0": 0
+                            }
+                          },
+                          {
+                            "real": {
+                              "_0": -1
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  {
+                    "point": {
+                      "_0": {
+                        "coordinates": [
+                          {
+                            "real": {
+                              "_0": 0
+                            }
+                          },
+                          {
+                            "real": {
+                              "_0": 1
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  {
+                    "point": {
+                      "_0": {
+                        "coordinates": [
+                          {
+                            "real": {
+                              "_0": 1
+                            }
+                          },
+                          {
+                            "real": {
+                              "_0": 3.2311742677852644e-27
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "id": "rotated-ellipse-four",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"exact\":false,\"text\":\"[(-1, -3.23117426778526E-27), (0, -1), (0, 1), (1, 3.23117426778526E-27)]\",\"value\":{\"list\":{\"_0\":[{\"point\":{\"_0\":{\"coordinates\":[{\"real\":{\"_0\":-1}},{\"real\":{\"_0\":-3.2311742677852644e-27}}]}}},{\"point\":{\"_0\":{\"coordinates\":[{\"real\":{\"_0\":0}},{\"real\":{\"_0\":-1}}]}}},{\"point\":{\"_0\":{\"coordinates\":[{\"real\":{\"_0\":0}},{\"real\":{\"_0\":1}}]}}},{\"point\":{\"_0\":{\"coordinates\":[{\"real\":{\"_0\":1}},{\"real\":{\"_0\":3.2311742677852644e-27}}]}}}]}}}",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "exact": false,
+              "text": "[(-1, -3.23117426778526E-27), (0, -1), (0, 1), (1, 3.23117426778526E-27)]",
+              "value": {
+                "list": {
+                  "_0": [
+                    {
+                      "point": {
+                        "_0": {
+                          "coordinates": [
+                            {
+                              "real": {
+                                "_0": -1
+                              }
+                            },
+                            {
+                              "real": {
+                                "_0": -3.2311742677852644e-27
+                              }
+                            }
+                          ]
+                        }
+                      }
+                    },
+                    {
+                      "point": {
+                        "_0": {
+                          "coordinates": [
+                            {
+                              "real": {
+                                "_0": 0
+                              }
+                            },
+                            {
+                              "real": {
+                                "_0": -1
+                              }
+                            }
+                          ]
+                        }
+                      }
+                    },
+                    {
+                      "point": {
+                        "_0": {
+                          "coordinates": [
+                            {
+                              "real": {
+                                "_0": 0
+                              }
+                            },
+                            {
+                              "real": {
+                                "_0": 1
+                              }
+                            }
+                          ]
+                        }
+                      }
+                    },
+                    {
+                      "point": {
+                        "_0": {
+                          "coordinates": [
+                            {
+                              "real": {
+                                "_0": 1
+                              }
+                            },
+                            {
+                              "real": {
+                                "_0": 3.2311742677852644e-27
+                              }
+                            }
+                          ]
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  "factor": {
+    "requests": {
+      "ellipse-near-resultant": {
+        "operation": "factor",
+        "arguments": {
+          "expression": "36*x^4-36*x^2+9*(1-1e-20)^2"
+        }
+      },
+      "ellipse-tangent-resultant": {
+        "operation": "factor",
+        "arguments": {
+          "expression": "36*x^4-36*x^2+9"
+        }
+      },
+      "ellipse-cardinal-resultant": {
+        "operation": "factor",
+        "arguments": {
+          "expression": "36*x^4-36*x^2"
+        }
+      },
+      "empty-resultant": {
+        "operation": "factor",
+        "arguments": {
+          "expression": "36*x^4-36*x^2+9*(1+1e-20)^2"
+        }
+      }
+    },
+    "transcripts": {
+      "actual-native-resultant-factorization": {
+        "cli": {
+          "command": [
+            "/workspace/scratch/043efd7648fb/evidence-conic-intersections-build58-baseline/axiom",
+            "serve"
+          ],
+          "stdin": "{\"operation\": \"factor\", \"arguments\": {\"expression\": \"36*x^4-36*x^2+9*(1-1e-20)^2\"}}\n{\"operation\": \"factor\", \"arguments\": {\"expression\": \"36*x^4-36*x^2+9\"}}\n{\"operation\": \"factor\", \"arguments\": {\"expression\": \"36*x^4-36*x^2\"}}\n{\"operation\": \"factor\", \"arguments\": {\"expression\": \"36*x^4-36*x^2+9*(1+1e-20)^2\"}}\n",
+          "startedAt": "2026-12-31T04:12:47.881425+00:00",
+          "exitCode": 0,
+          "stdout": "{\"ok\":true,\"result\":{\"ast\":{\"kind\":\"binary\",\"left\":{\"kind\":\"binary\",\"left\":{\"kind\":\"number\",\"value\":{\"denominator\":\"10000000000000000000000000000000000000000\",\"numerator\":\"9\"}},\"operation\":\"*\",\"right\":{\"kind\":\"binary\",\"left\":{\"kind\":\"binary\",\"left\":{\"kind\":\"binary\",\"left\":{\"kind\":\"number\",\"value\":{\"denominator\":\"1\",\"numerator\":\"200000000000000000000\"}},\"operation\":\"*\",\"right\":{\"kind\":\"binary\",\"left\":{\"kind\":\"symbol\",\"name\":\"x\"},\"operation\":\"^\",\"right\":{\"kind\":\"number\",\"value\":{\"denominator\":\"1\",\"numerator\":\"2\"}}}},\"operation\":\"+\",\"right\":{\"kind\":\"binary\",\"left\":{\"kind\":\"number\",\"value\":{\"denominator\":\"1\",\"numerator\":\"20000000000\"}},\"operation\":\"*\",\"right\":{\"kind\":\"symbol\",\"name\":\"x\"}}},\"operation\":\"+\",\"right\":{\"kind\":\"number\",\"value\":{\"denominator\":\"1\",\"numerator\":\"-99999999999999999999\"}}}},\"operation\":\"*\",\"right\":{\"kind\":\"binary\",\"left\":{\"kind\":\"binary\",\"left\":{\"kind\":\"binary\",\"left\":{\"kind\":\"number\",\"value\":{\"denominator\":\"1\",\"numerator\":\"200000000000000000000\"}},\"operation\":\"*\",\"right\":{\"kind\":\"binary\",\"left\":{\"kind\":\"symbol\",\"name\":\"x\"},\"operation\":\"^\",\"right\":{\"kind\":\"number\",\"value\":{\"denominator\":\"1\",\"numerator\":\"2\"}}}},\"operation\":\"+\",\"right\":{\"kind\":\"binary\",\"left\":{\"kind\":\"number\",\"value\":{\"denominator\":\"1\",\"numerator\":\"-20000000000\"}},\"operation\":\"*\",\"right\":{\"kind\":\"symbol\",\"name\":\"x\"}}},\"operation\":\"+\",\"right\":{\"kind\":\"number\",\"value\":{\"denominator\":\"1\",\"numerator\":\"-99999999999999999999\"}}}},\"expression\":\"(((9/10000000000000000000000000000000000000000) * (((200000000000000000000 * ((x) ^ 2)) + (20000000000 * x)) + -99999999999999999999)) * (((200000000000000000000 * ((x) ^ 2)) + (-20000000000 * x)) + -99999999999999999999))\"}}\n{\"ok\":true,\"result\":{\"ast\":{\"kind\":\"binary\",\"left\":{\"kind\":\"number\",\"value\":{\"denominator\":\"1\",\"numerator\":\"9\"}},\"operation\":\"*\",\"right\":{\"kind\":\"binary\",\"left\":{\"kind\":\"binary\",\"left\":{\"kind\":\"binary\",\"left\":{\"kind\":\"number\",\"value\":{\"denominator\":\"1\",\"numerator\":\"2\"}},\"operation\":\"*\",\"right\":{\"kind\":\"binary\",\"left\":{\"kind\":\"symbol\",\"name\":\"x\"},\"operation\":\"^\",\"right\":{\"kind\":\"number\",\"value\":{\"denominator\":\"1\",\"numerator\":\"2\"}}}},\"operation\":\"+\",\"right\":{\"kind\":\"number\",\"value\":{\"denominator\":\"1\",\"numerator\":\"-1\"}}},\"operation\":\"^\",\"right\":{\"kind\":\"number\",\"value\":{\"denominator\":\"1\",\"numerator\":\"2\"}}}},\"expression\":\"(9 * ((((2 * ((x) ^ 2)) + -1)) ^ 2))\"}}\n{\"ok\":true,\"result\":{\"ast\":{\"kind\":\"binary\",\"left\":{\"kind\":\"binary\",\"left\":{\"kind\":\"binary\",\"left\":{\"kind\":\"number\",\"value\":{\"denominator\":\"1\",\"numerator\":\"36\"}},\"operation\":\"*\",\"right\":{\"kind\":\"binary\",\"left\":{\"kind\":\"symbol\",\"name\":\"x\"},\"operation\":\"^\",\"right\":{\"kind\":\"number\",\"value\":{\"denominator\":\"1\",\"numerator\":\"2\"}}}},\"operation\":\"*\",\"right\":{\"kind\":\"binary\",\"left\":{\"kind\":\"symbol\",\"name\":\"x\"},\"operation\":\"+\",\"right\":{\"kind\":\"number\",\"value\":{\"denominator\":\"1\",\"numerator\":\"-1\"}}}},\"operation\":\"*\",\"right\":{\"kind\":\"binary\",\"left\":{\"kind\":\"symbol\",\"name\":\"x\"},\"operation\":\"+\",\"right\":{\"kind\":\"number\",\"value\":{\"denominator\":\"1\",\"numerator\":\"1\"}}}},\"expression\":\"(((36 * ((x) ^ 2)) * (x + -1)) * (x + 1))\"}}\n{\"ok\":true,\"result\":{\"ast\":{\"kind\":\"binary\",\"left\":{\"kind\":\"number\",\"value\":{\"denominator\":\"10000000000000000000000000000000000000000\",\"numerator\":\"9\"}},\"operation\":\"*\",\"right\":{\"kind\":\"binary\",\"left\":{\"kind\":\"binary\",\"left\":{\"kind\":\"binary\",\"left\":{\"kind\":\"number\",\"value\":{\"denominator\":\"1\",\"numerator\":\"40000000000000000000000000000000000000000\"}},\"operation\":\"*\",\"right\":{\"kind\":\"binary\",\"left\":{\"kind\":\"symbol\",\"name\":\"x\"},\"operation\":\"^\",\"right\":{\"kind\":\"number\",\"value\":{\"denominator\":\"1\",\"numerator\":\"4\"}}}},\"operation\":\"+\",\"right\":{\"kind\":\"binary\",\"left\":{\"kind\":\"number\",\"value\":{\"denominator\":\"1\",\"numerator\":\"-40000000000000000000000000000000000000000\"}},\"operation\":\"*\",\"right\":{\"kind\":\"binary\",\"left\":{\"kind\":\"symbol\",\"name\":\"x\"},\"operation\":\"^\",\"right\":{\"kind\":\"number\",\"value\":{\"denominator\":\"1\",\"numerator\":\"2\"}}}}},\"operation\":\"+\",\"right\":{\"kind\":\"number\",\"value\":{\"denominator\":\"1\",\"numerator\":\"10000000000000000000200000000000000000001\"}}}},\"expression\":\"((9/10000000000000000000000000000000000000000) * (((40000000000000000000000000000000000000000 * ((x) ^ 4)) + (-40000000000000000000000000000000000000000 * ((x) ^ 2))) + 10000000000000000000200000000000000000001))\"}}\n",
+          "stderr": "",
+          "finishedAt": "2026-12-31T04:12:47.908302+00:00",
+          "elapsedMilliseconds": 26.879315002588555
+        },
+        "mcp": {
+          "command": [
+            "/workspace/scratch/043efd7648fb/evidence-conic-intersections-build58-baseline/axiom-mcp"
+          ],
+          "stdin": "{\"jsonrpc\": \"2.0\", \"id\": \"initialize\", \"method\": \"initialize\", \"params\": {\"protocolVersion\": \"2025-11-25\", \"capabilities\": {}, \"clientInfo\": {\"name\": \"axiom-arc-reference\", \"version\": \"1\"}}}\n{\"jsonrpc\": \"2.0\", \"method\": \"notifications/initialized\"}\n{\"jsonrpc\": \"2.0\", \"id\": \"ellipse-near-resultant\", \"method\": \"tools/call\", \"params\": {\"name\": \"factor\", \"arguments\": {\"expression\": \"36*x^4-36*x^2+9*(1-1e-20)^2\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"ellipse-tangent-resultant\", \"method\": \"tools/call\", \"params\": {\"name\": \"factor\", \"arguments\": {\"expression\": \"36*x^4-36*x^2+9\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"ellipse-cardinal-resultant\", \"method\": \"tools/call\", \"params\": {\"name\": \"factor\", \"arguments\": {\"expression\": \"36*x^4-36*x^2\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"empty-resultant\", \"method\": \"tools/call\", \"params\": {\"name\": \"factor\", \"arguments\": {\"expression\": \"36*x^4-36*x^2+9*(1+1e-20)^2\"}}}\n",
+          "startedAt": "2026-12-31T04:12:47.908406+00:00",
+          "exitCode": 0,
+          "stdout": "{\"id\":\"initialize\",\"jsonrpc\":\"2.0\",\"result\":{\"capabilities\":{\"tools\":{\"listChanged\":false}},\"instructions\":\"Offline math and editable documents through Axiom's shared engine. Inspect convergence, residuals, domains and diagnostics. Rendered images are not editable documents. Existing file saves require revision preconditions. Recognition results require review before calculation.\",\"protocolVersion\":\"2025-11-25\",\"serverInfo\":{\"name\":\"axiom-mcp\",\"title\":\"Axiom\",\"version\":\"0.1.0-beta.1\"}}}\n{\"id\":\"ellipse-tangent-resultant\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"ast\\\":{\\\"kind\\\":\\\"binary\\\",\\\"left\\\":{\\\"kind\\\":\\\"number\\\",\\\"value\\\":{\\\"denominator\\\":\\\"1\\\",\\\"numerator\\\":\\\"9\\\"}},\\\"operation\\\":\\\"*\\\",\\\"right\\\":{\\\"kind\\\":\\\"binary\\\",\\\"left\\\":{\\\"kind\\\":\\\"binary\\\",\\\"left\\\":{\\\"kind\\\":\\\"binary\\\",\\\"left\\\":{\\\"kind\\\":\\\"number\\\",\\\"value\\\":{\\\"denominator\\\":\\\"1\\\",\\\"numerator\\\":\\\"2\\\"}},\\\"operation\\\":\\\"*\\\",\\\"right\\\":{\\\"kind\\\":\\\"binary\\\",\\\"left\\\":{\\\"kind\\\":\\\"symbol\\\",\\\"name\\\":\\\"x\\\"},\\\"operation\\\":\\\"^\\\",\\\"right\\\":{\\\"kind\\\":\\\"number\\\",\\\"value\\\":{\\\"denominator\\\":\\\"1\\\",\\\"numerator\\\":\\\"2\\\"}}}},\\\"operation\\\":\\\"+\\\",\\\"right\\\":{\\\"kind\\\":\\\"number\\\",\\\"value\\\":{\\\"denominator\\\":\\\"1\\\",\\\"numerator\\\":\\\"-1\\\"}}},\\\"operation\\\":\\\"^\\\",\\\"right\\\":{\\\"kind\\\":\\\"number\\\",\\\"value\\\":{\\\"denominator\\\":\\\"1\\\",\\\"numerator\\\":\\\"2\\\"}}}},\\\"expression\\\":\\\"(9 * ((((2 * ((x) ^ 2)) + -1)) ^ 2))\\\"}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"ast\":{\"kind\":\"binary\",\"left\":{\"kind\":\"number\",\"value\":{\"denominator\":\"1\",\"numerator\":\"9\"}},\"operation\":\"*\",\"right\":{\"kind\":\"binary\",\"left\":{\"kind\":\"binary\",\"left\":{\"kind\":\"binary\",\"left\":{\"kind\":\"number\",\"value\":{\"denominator\":\"1\",\"numerator\":\"2\"}},\"operation\":\"*\",\"right\":{\"kind\":\"binary\",\"left\":{\"kind\":\"symbol\",\"name\":\"x\"},\"operation\":\"^\",\"right\":{\"kind\":\"number\",\"value\":{\"denominator\":\"1\",\"numerator\":\"2\"}}}},\"operation\":\"+\",\"right\":{\"kind\":\"number\",\"value\":{\"denominator\":\"1\",\"numerator\":\"-1\"}}},\"operation\":\"^\",\"right\":{\"kind\":\"number\",\"value\":{\"denominator\":\"1\",\"numerator\":\"2\"}}}},\"expression\":\"(9 * ((((2 * ((x) ^ 2)) + -1)) ^ 2))\"}}}\n{\"id\":\"ellipse-cardinal-resultant\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"ast\\\":{\\\"kind\\\":\\\"binary\\\",\\\"left\\\":{\\\"kind\\\":\\\"binary\\\",\\\"left\\\":{\\\"kind\\\":\\\"binary\\\",\\\"left\\\":{\\\"kind\\\":\\\"number\\\",\\\"value\\\":{\\\"denominator\\\":\\\"1\\\",\\\"numerator\\\":\\\"36\\\"}},\\\"operation\\\":\\\"*\\\",\\\"right\\\":{\\\"kind\\\":\\\"binary\\\",\\\"left\\\":{\\\"kind\\\":\\\"symbol\\\",\\\"name\\\":\\\"x\\\"},\\\"operation\\\":\\\"^\\\",\\\"right\\\":{\\\"kind\\\":\\\"number\\\",\\\"value\\\":{\\\"denominator\\\":\\\"1\\\",\\\"numerator\\\":\\\"2\\\"}}}},\\\"operation\\\":\\\"*\\\",\\\"right\\\":{\\\"kind\\\":\\\"binary\\\",\\\"left\\\":{\\\"kind\\\":\\\"symbol\\\",\\\"name\\\":\\\"x\\\"},\\\"operation\\\":\\\"+\\\",\\\"right\\\":{\\\"kind\\\":\\\"number\\\",\\\"value\\\":{\\\"denominator\\\":\\\"1\\\",\\\"numerator\\\":\\\"-1\\\"}}}},\\\"operation\\\":\\\"*\\\",\\\"right\\\":{\\\"kind\\\":\\\"binary\\\",\\\"left\\\":{\\\"kind\\\":\\\"symbol\\\",\\\"name\\\":\\\"x\\\"},\\\"operation\\\":\\\"+\\\",\\\"right\\\":{\\\"kind\\\":\\\"number\\\",\\\"value\\\":{\\\"denominator\\\":\\\"1\\\",\\\"numerator\\\":\\\"1\\\"}}}},\\\"expression\\\":\\\"(((36 * ((x) ^ 2)) * (x + -1)) * (x + 1))\\\"}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"ast\":{\"kind\":\"binary\",\"left\":{\"kind\":\"binary\",\"left\":{\"kind\":\"binary\",\"left\":{\"kind\":\"number\",\"value\":{\"denominator\":\"1\",\"numerator\":\"36\"}},\"operation\":\"*\",\"right\":{\"kind\":\"binary\",\"left\":{\"kind\":\"symbol\",\"name\":\"x\"},\"operation\":\"^\",\"right\":{\"kind\":\"number\",\"value\":{\"denominator\":\"1\",\"numerator\":\"2\"}}}},\"operation\":\"*\",\"right\":{\"kind\":\"binary\",\"left\":{\"kind\":\"symbol\",\"name\":\"x\"},\"operation\":\"+\",\"right\":{\"kind\":\"number\",\"value\":{\"denominator\":\"1\",\"numerator\":\"-1\"}}}},\"operation\":\"*\",\"right\":{\"kind\":\"binary\",\"left\":{\"kind\":\"symbol\",\"name\":\"x\"},\"operation\":\"+\",\"right\":{\"kind\":\"number\",\"value\":{\"denominator\":\"1\",\"numerator\":\"1\"}}}},\"expression\":\"(((36 * ((x) ^ 2)) * (x + -1)) * (x + 1))\"}}}\n{\"id\":\"empty-resultant\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"ast\\\":{\\\"kind\\\":\\\"binary\\\",\\\"left\\\":{\\\"kind\\\":\\\"number\\\",\\\"value\\\":{\\\"denominator\\\":\\\"10000000000000000000000000000000000000000\\\",\\\"numerator\\\":\\\"9\\\"}},\\\"operation\\\":\\\"*\\\",\\\"right\\\":{\\\"kind\\\":\\\"binary\\\",\\\"left\\\":{\\\"kind\\\":\\\"binary\\\",\\\"left\\\":{\\\"kind\\\":\\\"binary\\\",\\\"left\\\":{\\\"kind\\\":\\\"number\\\",\\\"value\\\":{\\\"denominator\\\":\\\"1\\\",\\\"numerator\\\":\\\"40000000000000000000000000000000000000000\\\"}},\\\"operation\\\":\\\"*\\\",\\\"right\\\":{\\\"kind\\\":\\\"binary\\\",\\\"left\\\":{\\\"kind\\\":\\\"symbol\\\",\\\"name\\\":\\\"x\\\"},\\\"operation\\\":\\\"^\\\",\\\"right\\\":{\\\"kind\\\":\\\"number\\\",\\\"value\\\":{\\\"denominator\\\":\\\"1\\\",\\\"numerator\\\":\\\"4\\\"}}}},\\\"operation\\\":\\\"+\\\",\\\"right\\\":{\\\"kind\\\":\\\"binary\\\",\\\"left\\\":{\\\"kind\\\":\\\"number\\\",\\\"value\\\":{\\\"denominator\\\":\\\"1\\\",\\\"numerator\\\":\\\"-40000000000000000000000000000000000000000\\\"}},\\\"operation\\\":\\\"*\\\",\\\"right\\\":{\\\"kind\\\":\\\"binary\\\",\\\"left\\\":{\\\"kind\\\":\\\"symbol\\\",\\\"name\\\":\\\"x\\\"},\\\"operation\\\":\\\"^\\\",\\\"right\\\":{\\\"kind\\\":\\\"number\\\",\\\"value\\\":{\\\"denominator\\\":\\\"1\\\",\\\"numerator\\\":\\\"2\\\"}}}}},\\\"operation\\\":\\\"+\\\",\\\"right\\\":{\\\"kind\\\":\\\"number\\\",\\\"value\\\":{\\\"denominator\\\":\\\"1\\\",\\\"numerator\\\":\\\"10000000000000000000200000000000000000001\\\"}}}},\\\"expression\\\":\\\"((9/10000000000000000000000000000000000000000) * (((40000000000000000000000000000000000000000 * ((x) ^ 4)) + (-40000000000000000000000000000000000000000 * ((x) ^ 2))) + 10000000000000000000200000000000000000001))\\\"}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"ast\":{\"kind\":\"binary\",\"left\":{\"kind\":\"number\",\"value\":{\"denominator\":\"10000000000000000000000000000000000000000\",\"numerator\":\"9\"}},\"operation\":\"*\",\"right\":{\"kind\":\"binary\",\"left\":{\"kind\":\"binary\",\"left\":{\"kind\":\"binary\",\"left\":{\"kind\":\"number\",\"value\":{\"denominator\":\"1\",\"numerator\":\"40000000000000000000000000000000000000000\"}},\"operation\":\"*\",\"right\":{\"kind\":\"binary\",\"left\":{\"kind\":\"symbol\",\"name\":\"x\"},\"operation\":\"^\",\"right\":{\"kind\":\"number\",\"value\":{\"denominator\":\"1\",\"numerator\":\"4\"}}}},\"operation\":\"+\",\"right\":{\"kind\":\"binary\",\"left\":{\"kind\":\"number\",\"value\":{\"denominator\":\"1\",\"numerator\":\"-40000000000000000000000000000000000000000\"}},\"operation\":\"*\",\"right\":{\"kind\":\"binary\",\"left\":{\"kind\":\"symbol\",\"name\":\"x\"},\"operation\":\"^\",\"right\":{\"kind\":\"number\",\"value\":{\"denominator\":\"1\",\"numerator\":\"2\"}}}}},\"operation\":\"+\",\"right\":{\"kind\":\"number\",\"value\":{\"denominator\":\"1\",\"numerator\":\"10000000000000000000200000000000000000001\"}}}},\"expression\":\"((9/10000000000000000000000000000000000000000) * (((40000000000000000000000000000000000000000 * ((x) ^ 4)) + (-40000000000000000000000000000000000000000 * ((x) ^ 2))) + 10000000000000000000200000000000000000001))\"}}}\n{\"id\":\"ellipse-near-resultant\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"ast\\\":{\\\"kind\\\":\\\"binary\\\",\\\"left\\\":{\\\"kind\\\":\\\"binary\\\",\\\"left\\\":{\\\"kind\\\":\\\"number\\\",\\\"value\\\":{\\\"denominator\\\":\\\"10000000000000000000000000000000000000000\\\",\\\"numerator\\\":\\\"9\\\"}},\\\"operation\\\":\\\"*\\\",\\\"right\\\":{\\\"kind\\\":\\\"binary\\\",\\\"left\\\":{\\\"kind\\\":\\\"binary\\\",\\\"left\\\":{\\\"kind\\\":\\\"binary\\\",\\\"left\\\":{\\\"kind\\\":\\\"number\\\",\\\"value\\\":{\\\"denominator\\\":\\\"1\\\",\\\"numerator\\\":\\\"200000000000000000000\\\"}},\\\"operation\\\":\\\"*\\\",\\\"right\\\":{\\\"kind\\\":\\\"binary\\\",\\\"left\\\":{\\\"kind\\\":\\\"symbol\\\",\\\"name\\\":\\\"x\\\"},\\\"operation\\\":\\\"^\\\",\\\"right\\\":{\\\"kind\\\":\\\"number\\\",\\\"value\\\":{\\\"denominator\\\":\\\"1\\\",\\\"numerator\\\":\\\"2\\\"}}}},\\\"operation\\\":\\\"+\\\",\\\"right\\\":{\\\"kind\\\":\\\"binary\\\",\\\"left\\\":{\\\"kind\\\":\\\"number\\\",\\\"value\\\":{\\\"denominator\\\":\\\"1\\\",\\\"numerator\\\":\\\"20000000000\\\"}},\\\"operation\\\":\\\"*\\\",\\\"right\\\":{\\\"kind\\\":\\\"symbol\\\",\\\"name\\\":\\\"x\\\"}}},\\\"operation\\\":\\\"+\\\",\\\"right\\\":{\\\"kind\\\":\\\"number\\\",\\\"value\\\":{\\\"denominator\\\":\\\"1\\\",\\\"numerator\\\":\\\"-99999999999999999999\\\"}}}},\\\"operation\\\":\\\"*\\\",\\\"right\\\":{\\\"kind\\\":\\\"binary\\\",\\\"left\\\":{\\\"kind\\\":\\\"binary\\\",\\\"left\\\":{\\\"kind\\\":\\\"binary\\\",\\\"left\\\":{\\\"kind\\\":\\\"number\\\",\\\"value\\\":{\\\"denominator\\\":\\\"1\\\",\\\"numerator\\\":\\\"200000000000000000000\\\"}},\\\"operation\\\":\\\"*\\\",\\\"right\\\":{\\\"kind\\\":\\\"binary\\\",\\\"left\\\":{\\\"kind\\\":\\\"symbol\\\",\\\"name\\\":\\\"x\\\"},\\\"operation\\\":\\\"^\\\",\\\"right\\\":{\\\"kind\\\":\\\"number\\\",\\\"value\\\":{\\\"denominator\\\":\\\"1\\\",\\\"numerator\\\":\\\"2\\\"}}}},\\\"operation\\\":\\\"+\\\",\\\"right\\\":{\\\"kind\\\":\\\"binary\\\",\\\"left\\\":{\\\"kind\\\":\\\"number\\\",\\\"value\\\":{\\\"denominator\\\":\\\"1\\\",\\\"numerator\\\":\\\"-20000000000\\\"}},\\\"operation\\\":\\\"*\\\",\\\"right\\\":{\\\"kind\\\":\\\"symbol\\\",\\\"name\\\":\\\"x\\\"}}},\\\"operation\\\":\\\"+\\\",\\\"right\\\":{\\\"kind\\\":\\\"number\\\",\\\"value\\\":{\\\"denominator\\\":\\\"1\\\",\\\"numerator\\\":\\\"-99999999999999999999\\\"}}}},\\\"expression\\\":\\\"(((9/10000000000000000000000000000000000000000) * (((200000000000000000000 * ((x) ^ 2)) + (20000000000 * x)) + -99999999999999999999)) * (((200000000000000000000 * ((x) ^ 2)) + (-20000000000 * x)) + -99999999999999999999))\\\"}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"ast\":{\"kind\":\"binary\",\"left\":{\"kind\":\"binary\",\"left\":{\"kind\":\"number\",\"value\":{\"denominator\":\"10000000000000000000000000000000000000000\",\"numerator\":\"9\"}},\"operation\":\"*\",\"right\":{\"kind\":\"binary\",\"left\":{\"kind\":\"binary\",\"left\":{\"kind\":\"binary\",\"left\":{\"kind\":\"number\",\"value\":{\"denominator\":\"1\",\"numerator\":\"200000000000000000000\"}},\"operation\":\"*\",\"right\":{\"kind\":\"binary\",\"left\":{\"kind\":\"symbol\",\"name\":\"x\"},\"operation\":\"^\",\"right\":{\"kind\":\"number\",\"value\":{\"denominator\":\"1\",\"numerator\":\"2\"}}}},\"operation\":\"+\",\"right\":{\"kind\":\"binary\",\"left\":{\"kind\":\"number\",\"value\":{\"denominator\":\"1\",\"numerator\":\"20000000000\"}},\"operation\":\"*\",\"right\":{\"kind\":\"symbol\",\"name\":\"x\"}}},\"operation\":\"+\",\"right\":{\"kind\":\"number\",\"value\":{\"denominator\":\"1\",\"numerator\":\"-99999999999999999999\"}}}},\"operation\":\"*\",\"right\":{\"kind\":\"binary\",\"left\":{\"kind\":\"binary\",\"left\":{\"kind\":\"binary\",\"left\":{\"kind\":\"number\",\"value\":{\"denominator\":\"1\",\"numerator\":\"200000000000000000000\"}},\"operation\":\"*\",\"right\":{\"kind\":\"binary\",\"left\":{\"kind\":\"symbol\",\"name\":\"x\"},\"operation\":\"^\",\"right\":{\"kind\":\"number\",\"value\":{\"denominator\":\"1\",\"numerator\":\"2\"}}}},\"operation\":\"+\",\"right\":{\"kind\":\"binary\",\"left\":{\"kind\":\"number\",\"value\":{\"denominator\":\"1\",\"numerator\":\"-20000000000\"}},\"operation\":\"*\",\"right\":{\"kind\":\"symbol\",\"name\":\"x\"}}},\"operation\":\"+\",\"right\":{\"kind\":\"number\",\"value\":{\"denominator\":\"1\",\"numerator\":\"-99999999999999999999\"}}}},\"expression\":\"(((9/10000000000000000000000000000000000000000) * (((200000000000000000000 * ((x) ^ 2)) + (20000000000 * x)) + -99999999999999999999)) * (((200000000000000000000 * ((x) ^ 2)) + (-20000000000 * x)) + -99999999999999999999))\"}}}\n",
+          "stderr": "",
+          "finishedAt": "2026-12-31T04:12:47.926134+00:00",
+          "elapsedMilliseconds": 17.737093003233895
+        }
+      }
+    },
+    "verificationIssues": [],
+    "responses": {
+      "ellipse-near-resultant": [
+        {
+          "ok": true,
+          "result": {
+            "ast": {
+              "kind": "binary",
+              "left": {
+                "kind": "binary",
+                "left": {
+                  "kind": "number",
+                  "value": {
+                    "denominator": "10000000000000000000000000000000000000000",
+                    "numerator": "9"
+                  }
+                },
+                "operation": "*",
+                "right": {
+                  "kind": "binary",
+                  "left": {
+                    "kind": "binary",
+                    "left": {
+                      "kind": "binary",
+                      "left": {
+                        "kind": "number",
+                        "value": {
+                          "denominator": "1",
+                          "numerator": "200000000000000000000"
+                        }
+                      },
+                      "operation": "*",
+                      "right": {
+                        "kind": "binary",
+                        "left": {
+                          "kind": "symbol",
+                          "name": "x"
+                        },
+                        "operation": "^",
+                        "right": {
+                          "kind": "number",
+                          "value": {
+                            "denominator": "1",
+                            "numerator": "2"
+                          }
+                        }
+                      }
+                    },
+                    "operation": "+",
+                    "right": {
+                      "kind": "binary",
+                      "left": {
+                        "kind": "number",
+                        "value": {
+                          "denominator": "1",
+                          "numerator": "20000000000"
+                        }
+                      },
+                      "operation": "*",
+                      "right": {
+                        "kind": "symbol",
+                        "name": "x"
+                      }
+                    }
+                  },
+                  "operation": "+",
+                  "right": {
+                    "kind": "number",
+                    "value": {
+                      "denominator": "1",
+                      "numerator": "-99999999999999999999"
+                    }
+                  }
+                }
+              },
+              "operation": "*",
+              "right": {
+                "kind": "binary",
+                "left": {
+                  "kind": "binary",
+                  "left": {
+                    "kind": "binary",
+                    "left": {
+                      "kind": "number",
+                      "value": {
+                        "denominator": "1",
+                        "numerator": "200000000000000000000"
+                      }
+                    },
+                    "operation": "*",
+                    "right": {
+                      "kind": "binary",
+                      "left": {
+                        "kind": "symbol",
+                        "name": "x"
+                      },
+                      "operation": "^",
+                      "right": {
+                        "kind": "number",
+                        "value": {
+                          "denominator": "1",
+                          "numerator": "2"
+                        }
+                      }
+                    }
+                  },
+                  "operation": "+",
+                  "right": {
+                    "kind": "binary",
+                    "left": {
+                      "kind": "number",
+                      "value": {
+                        "denominator": "1",
+                        "numerator": "-20000000000"
+                      }
+                    },
+                    "operation": "*",
+                    "right": {
+                      "kind": "symbol",
+                      "name": "x"
+                    }
+                  }
+                },
+                "operation": "+",
+                "right": {
+                  "kind": "number",
+                  "value": {
+                    "denominator": "1",
+                    "numerator": "-99999999999999999999"
+                  }
+                }
+              }
+            },
+            "expression": "(((9/10000000000000000000000000000000000000000) * (((200000000000000000000 * ((x) ^ 2)) + (20000000000 * x)) + -99999999999999999999)) * (((200000000000000000000 * ((x) ^ 2)) + (-20000000000 * x)) + -99999999999999999999))"
+          }
+        },
+        {
+          "id": "ellipse-near-resultant",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"ast\":{\"kind\":\"binary\",\"left\":{\"kind\":\"binary\",\"left\":{\"kind\":\"number\",\"value\":{\"denominator\":\"10000000000000000000000000000000000000000\",\"numerator\":\"9\"}},\"operation\":\"*\",\"right\":{\"kind\":\"binary\",\"left\":{\"kind\":\"binary\",\"left\":{\"kind\":\"binary\",\"left\":{\"kind\":\"number\",\"value\":{\"denominator\":\"1\",\"numerator\":\"200000000000000000000\"}},\"operation\":\"*\",\"right\":{\"kind\":\"binary\",\"left\":{\"kind\":\"symbol\",\"name\":\"x\"},\"operation\":\"^\",\"right\":{\"kind\":\"number\",\"value\":{\"denominator\":\"1\",\"numerator\":\"2\"}}}},\"operation\":\"+\",\"right\":{\"kind\":\"binary\",\"left\":{\"kind\":\"number\",\"value\":{\"denominator\":\"1\",\"numerator\":\"20000000000\"}},\"operation\":\"*\",\"right\":{\"kind\":\"symbol\",\"name\":\"x\"}}},\"operation\":\"+\",\"right\":{\"kind\":\"number\",\"value\":{\"denominator\":\"1\",\"numerator\":\"-99999999999999999999\"}}}},\"operation\":\"*\",\"right\":{\"kind\":\"binary\",\"left\":{\"kind\":\"binary\",\"left\":{\"kind\":\"binary\",\"left\":{\"kind\":\"number\",\"value\":{\"denominator\":\"1\",\"numerator\":\"200000000000000000000\"}},\"operation\":\"*\",\"right\":{\"kind\":\"binary\",\"left\":{\"kind\":\"symbol\",\"name\":\"x\"},\"operation\":\"^\",\"right\":{\"kind\":\"number\",\"value\":{\"denominator\":\"1\",\"numerator\":\"2\"}}}},\"operation\":\"+\",\"right\":{\"kind\":\"binary\",\"left\":{\"kind\":\"number\",\"value\":{\"denominator\":\"1\",\"numerator\":\"-20000000000\"}},\"operation\":\"*\",\"right\":{\"kind\":\"symbol\",\"name\":\"x\"}}},\"operation\":\"+\",\"right\":{\"kind\":\"number\",\"value\":{\"denominator\":\"1\",\"numerator\":\"-99999999999999999999\"}}}},\"expression\":\"(((9/10000000000000000000000000000000000000000) * (((200000000000000000000 * ((x) ^ 2)) + (20000000000 * x)) + -99999999999999999999)) * (((200000000000000000000 * ((x) ^ 2)) + (-20000000000 * x)) + -99999999999999999999))\"}",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "ast": {
+                "kind": "binary",
+                "left": {
+                  "kind": "binary",
+                  "left": {
+                    "kind": "number",
+                    "value": {
+                      "denominator": "10000000000000000000000000000000000000000",
+                      "numerator": "9"
+                    }
+                  },
+                  "operation": "*",
+                  "right": {
+                    "kind": "binary",
+                    "left": {
+                      "kind": "binary",
+                      "left": {
+                        "kind": "binary",
+                        "left": {
+                          "kind": "number",
+                          "value": {
+                            "denominator": "1",
+                            "numerator": "200000000000000000000"
+                          }
+                        },
+                        "operation": "*",
+                        "right": {
+                          "kind": "binary",
+                          "left": {
+                            "kind": "symbol",
+                            "name": "x"
+                          },
+                          "operation": "^",
+                          "right": {
+                            "kind": "number",
+                            "value": {
+                              "denominator": "1",
+                              "numerator": "2"
+                            }
+                          }
+                        }
+                      },
+                      "operation": "+",
+                      "right": {
+                        "kind": "binary",
+                        "left": {
+                          "kind": "number",
+                          "value": {
+                            "denominator": "1",
+                            "numerator": "20000000000"
+                          }
+                        },
+                        "operation": "*",
+                        "right": {
+                          "kind": "symbol",
+                          "name": "x"
+                        }
+                      }
+                    },
+                    "operation": "+",
+                    "right": {
+                      "kind": "number",
+                      "value": {
+                        "denominator": "1",
+                        "numerator": "-99999999999999999999"
+                      }
+                    }
+                  }
+                },
+                "operation": "*",
+                "right": {
+                  "kind": "binary",
+                  "left": {
+                    "kind": "binary",
+                    "left": {
+                      "kind": "binary",
+                      "left": {
+                        "kind": "number",
+                        "value": {
+                          "denominator": "1",
+                          "numerator": "200000000000000000000"
+                        }
+                      },
+                      "operation": "*",
+                      "right": {
+                        "kind": "binary",
+                        "left": {
+                          "kind": "symbol",
+                          "name": "x"
+                        },
+                        "operation": "^",
+                        "right": {
+                          "kind": "number",
+                          "value": {
+                            "denominator": "1",
+                            "numerator": "2"
+                          }
+                        }
+                      }
+                    },
+                    "operation": "+",
+                    "right": {
+                      "kind": "binary",
+                      "left": {
+                        "kind": "number",
+                        "value": {
+                          "denominator": "1",
+                          "numerator": "-20000000000"
+                        }
+                      },
+                      "operation": "*",
+                      "right": {
+                        "kind": "symbol",
+                        "name": "x"
+                      }
+                    }
+                  },
+                  "operation": "+",
+                  "right": {
+                    "kind": "number",
+                    "value": {
+                      "denominator": "1",
+                      "numerator": "-99999999999999999999"
+                    }
+                  }
+                }
+              },
+              "expression": "(((9/10000000000000000000000000000000000000000) * (((200000000000000000000 * ((x) ^ 2)) + (20000000000 * x)) + -99999999999999999999)) * (((200000000000000000000 * ((x) ^ 2)) + (-20000000000 * x)) + -99999999999999999999))"
+            }
+          }
+        }
+      ],
+      "ellipse-tangent-resultant": [
+        {
+          "ok": true,
+          "result": {
+            "ast": {
+              "kind": "binary",
+              "left": {
+                "kind": "number",
+                "value": {
+                  "denominator": "1",
+                  "numerator": "9"
+                }
+              },
+              "operation": "*",
+              "right": {
+                "kind": "binary",
+                "left": {
+                  "kind": "binary",
+                  "left": {
+                    "kind": "binary",
+                    "left": {
+                      "kind": "number",
+                      "value": {
+                        "denominator": "1",
+                        "numerator": "2"
+                      }
+                    },
+                    "operation": "*",
+                    "right": {
+                      "kind": "binary",
+                      "left": {
+                        "kind": "symbol",
+                        "name": "x"
+                      },
+                      "operation": "^",
+                      "right": {
+                        "kind": "number",
+                        "value": {
+                          "denominator": "1",
+                          "numerator": "2"
+                        }
+                      }
+                    }
+                  },
+                  "operation": "+",
+                  "right": {
+                    "kind": "number",
+                    "value": {
+                      "denominator": "1",
+                      "numerator": "-1"
+                    }
+                  }
+                },
+                "operation": "^",
+                "right": {
+                  "kind": "number",
+                  "value": {
+                    "denominator": "1",
+                    "numerator": "2"
+                  }
+                }
+              }
+            },
+            "expression": "(9 * ((((2 * ((x) ^ 2)) + -1)) ^ 2))"
+          }
+        },
+        {
+          "id": "ellipse-tangent-resultant",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"ast\":{\"kind\":\"binary\",\"left\":{\"kind\":\"number\",\"value\":{\"denominator\":\"1\",\"numerator\":\"9\"}},\"operation\":\"*\",\"right\":{\"kind\":\"binary\",\"left\":{\"kind\":\"binary\",\"left\":{\"kind\":\"binary\",\"left\":{\"kind\":\"number\",\"value\":{\"denominator\":\"1\",\"numerator\":\"2\"}},\"operation\":\"*\",\"right\":{\"kind\":\"binary\",\"left\":{\"kind\":\"symbol\",\"name\":\"x\"},\"operation\":\"^\",\"right\":{\"kind\":\"number\",\"value\":{\"denominator\":\"1\",\"numerator\":\"2\"}}}},\"operation\":\"+\",\"right\":{\"kind\":\"number\",\"value\":{\"denominator\":\"1\",\"numerator\":\"-1\"}}},\"operation\":\"^\",\"right\":{\"kind\":\"number\",\"value\":{\"denominator\":\"1\",\"numerator\":\"2\"}}}},\"expression\":\"(9 * ((((2 * ((x) ^ 2)) + -1)) ^ 2))\"}",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "ast": {
+                "kind": "binary",
+                "left": {
+                  "kind": "number",
+                  "value": {
+                    "denominator": "1",
+                    "numerator": "9"
+                  }
+                },
+                "operation": "*",
+                "right": {
+                  "kind": "binary",
+                  "left": {
+                    "kind": "binary",
+                    "left": {
+                      "kind": "binary",
+                      "left": {
+                        "kind": "number",
+                        "value": {
+                          "denominator": "1",
+                          "numerator": "2"
+                        }
+                      },
+                      "operation": "*",
+                      "right": {
+                        "kind": "binary",
+                        "left": {
+                          "kind": "symbol",
+                          "name": "x"
+                        },
+                        "operation": "^",
+                        "right": {
+                          "kind": "number",
+                          "value": {
+                            "denominator": "1",
+                            "numerator": "2"
+                          }
+                        }
+                      }
+                    },
+                    "operation": "+",
+                    "right": {
+                      "kind": "number",
+                      "value": {
+                        "denominator": "1",
+                        "numerator": "-1"
+                      }
+                    }
+                  },
+                  "operation": "^",
+                  "right": {
+                    "kind": "number",
+                    "value": {
+                      "denominator": "1",
+                      "numerator": "2"
+                    }
+                  }
+                }
+              },
+              "expression": "(9 * ((((2 * ((x) ^ 2)) + -1)) ^ 2))"
+            }
+          }
+        }
+      ],
+      "ellipse-cardinal-resultant": [
+        {
+          "ok": true,
+          "result": {
+            "ast": {
+              "kind": "binary",
+              "left": {
+                "kind": "binary",
+                "left": {
+                  "kind": "binary",
+                  "left": {
+                    "kind": "number",
+                    "value": {
+                      "denominator": "1",
+                      "numerator": "36"
+                    }
+                  },
+                  "operation": "*",
+                  "right": {
+                    "kind": "binary",
+                    "left": {
+                      "kind": "symbol",
+                      "name": "x"
+                    },
+                    "operation": "^",
+                    "right": {
+                      "kind": "number",
+                      "value": {
+                        "denominator": "1",
+                        "numerator": "2"
+                      }
+                    }
+                  }
+                },
+                "operation": "*",
+                "right": {
+                  "kind": "binary",
+                  "left": {
+                    "kind": "symbol",
+                    "name": "x"
+                  },
+                  "operation": "+",
+                  "right": {
+                    "kind": "number",
+                    "value": {
+                      "denominator": "1",
+                      "numerator": "-1"
+                    }
+                  }
+                }
+              },
+              "operation": "*",
+              "right": {
+                "kind": "binary",
+                "left": {
+                  "kind": "symbol",
+                  "name": "x"
+                },
+                "operation": "+",
+                "right": {
+                  "kind": "number",
+                  "value": {
+                    "denominator": "1",
+                    "numerator": "1"
+                  }
+                }
+              }
+            },
+            "expression": "(((36 * ((x) ^ 2)) * (x + -1)) * (x + 1))"
+          }
+        },
+        {
+          "id": "ellipse-cardinal-resultant",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"ast\":{\"kind\":\"binary\",\"left\":{\"kind\":\"binary\",\"left\":{\"kind\":\"binary\",\"left\":{\"kind\":\"number\",\"value\":{\"denominator\":\"1\",\"numerator\":\"36\"}},\"operation\":\"*\",\"right\":{\"kind\":\"binary\",\"left\":{\"kind\":\"symbol\",\"name\":\"x\"},\"operation\":\"^\",\"right\":{\"kind\":\"number\",\"value\":{\"denominator\":\"1\",\"numerator\":\"2\"}}}},\"operation\":\"*\",\"right\":{\"kind\":\"binary\",\"left\":{\"kind\":\"symbol\",\"name\":\"x\"},\"operation\":\"+\",\"right\":{\"kind\":\"number\",\"value\":{\"denominator\":\"1\",\"numerator\":\"-1\"}}}},\"operation\":\"*\",\"right\":{\"kind\":\"binary\",\"left\":{\"kind\":\"symbol\",\"name\":\"x\"},\"operation\":\"+\",\"right\":{\"kind\":\"number\",\"value\":{\"denominator\":\"1\",\"numerator\":\"1\"}}}},\"expression\":\"(((36 * ((x) ^ 2)) * (x + -1)) * (x + 1))\"}",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "ast": {
+                "kind": "binary",
+                "left": {
+                  "kind": "binary",
+                  "left": {
+                    "kind": "binary",
+                    "left": {
+                      "kind": "number",
+                      "value": {
+                        "denominator": "1",
+                        "numerator": "36"
+                      }
+                    },
+                    "operation": "*",
+                    "right": {
+                      "kind": "binary",
+                      "left": {
+                        "kind": "symbol",
+                        "name": "x"
+                      },
+                      "operation": "^",
+                      "right": {
+                        "kind": "number",
+                        "value": {
+                          "denominator": "1",
+                          "numerator": "2"
+                        }
+                      }
+                    }
+                  },
+                  "operation": "*",
+                  "right": {
+                    "kind": "binary",
+                    "left": {
+                      "kind": "symbol",
+                      "name": "x"
+                    },
+                    "operation": "+",
+                    "right": {
+                      "kind": "number",
+                      "value": {
+                        "denominator": "1",
+                        "numerator": "-1"
+                      }
+                    }
+                  }
+                },
+                "operation": "*",
+                "right": {
+                  "kind": "binary",
+                  "left": {
+                    "kind": "symbol",
+                    "name": "x"
+                  },
+                  "operation": "+",
+                  "right": {
+                    "kind": "number",
+                    "value": {
+                      "denominator": "1",
+                      "numerator": "1"
+                    }
+                  }
+                }
+              },
+              "expression": "(((36 * ((x) ^ 2)) * (x + -1)) * (x + 1))"
+            }
+          }
+        }
+      ],
+      "empty-resultant": [
+        {
+          "ok": true,
+          "result": {
+            "ast": {
+              "kind": "binary",
+              "left": {
+                "kind": "number",
+                "value": {
+                  "denominator": "10000000000000000000000000000000000000000",
+                  "numerator": "9"
+                }
+              },
+              "operation": "*",
+              "right": {
+                "kind": "binary",
+                "left": {
+                  "kind": "binary",
+                  "left": {
+                    "kind": "binary",
+                    "left": {
+                      "kind": "number",
+                      "value": {
+                        "denominator": "1",
+                        "numerator": "40000000000000000000000000000000000000000"
+                      }
+                    },
+                    "operation": "*",
+                    "right": {
+                      "kind": "binary",
+                      "left": {
+                        "kind": "symbol",
+                        "name": "x"
+                      },
+                      "operation": "^",
+                      "right": {
+                        "kind": "number",
+                        "value": {
+                          "denominator": "1",
+                          "numerator": "4"
+                        }
+                      }
+                    }
+                  },
+                  "operation": "+",
+                  "right": {
+                    "kind": "binary",
+                    "left": {
+                      "kind": "number",
+                      "value": {
+                        "denominator": "1",
+                        "numerator": "-40000000000000000000000000000000000000000"
+                      }
+                    },
+                    "operation": "*",
+                    "right": {
+                      "kind": "binary",
+                      "left": {
+                        "kind": "symbol",
+                        "name": "x"
+                      },
+                      "operation": "^",
+                      "right": {
+                        "kind": "number",
+                        "value": {
+                          "denominator": "1",
+                          "numerator": "2"
+                        }
+                      }
+                    }
+                  }
+                },
+                "operation": "+",
+                "right": {
+                  "kind": "number",
+                  "value": {
+                    "denominator": "1",
+                    "numerator": "10000000000000000000200000000000000000001"
+                  }
+                }
+              }
+            },
+            "expression": "((9/10000000000000000000000000000000000000000) * (((40000000000000000000000000000000000000000 * ((x) ^ 4)) + (-40000000000000000000000000000000000000000 * ((x) ^ 2))) + 10000000000000000000200000000000000000001))"
+          }
+        },
+        {
+          "id": "empty-resultant",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"ast\":{\"kind\":\"binary\",\"left\":{\"kind\":\"number\",\"value\":{\"denominator\":\"10000000000000000000000000000000000000000\",\"numerator\":\"9\"}},\"operation\":\"*\",\"right\":{\"kind\":\"binary\",\"left\":{\"kind\":\"binary\",\"left\":{\"kind\":\"binary\",\"left\":{\"kind\":\"number\",\"value\":{\"denominator\":\"1\",\"numerator\":\"40000000000000000000000000000000000000000\"}},\"operation\":\"*\",\"right\":{\"kind\":\"binary\",\"left\":{\"kind\":\"symbol\",\"name\":\"x\"},\"operation\":\"^\",\"right\":{\"kind\":\"number\",\"value\":{\"denominator\":\"1\",\"numerator\":\"4\"}}}},\"operation\":\"+\",\"right\":{\"kind\":\"binary\",\"left\":{\"kind\":\"number\",\"value\":{\"denominator\":\"1\",\"numerator\":\"-40000000000000000000000000000000000000000\"}},\"operation\":\"*\",\"right\":{\"kind\":\"binary\",\"left\":{\"kind\":\"symbol\",\"name\":\"x\"},\"operation\":\"^\",\"right\":{\"kind\":\"number\",\"value\":{\"denominator\":\"1\",\"numerator\":\"2\"}}}}},\"operation\":\"+\",\"right\":{\"kind\":\"number\",\"value\":{\"denominator\":\"1\",\"numerator\":\"10000000000000000000200000000000000000001\"}}}},\"expression\":\"((9/10000000000000000000000000000000000000000) * (((40000000000000000000000000000000000000000 * ((x) ^ 4)) + (-40000000000000000000000000000000000000000 * ((x) ^ 2))) + 10000000000000000000200000000000000000001))\"}",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "ast": {
+                "kind": "binary",
+                "left": {
+                  "kind": "number",
+                  "value": {
+                    "denominator": "10000000000000000000000000000000000000000",
+                    "numerator": "9"
+                  }
+                },
+                "operation": "*",
+                "right": {
+                  "kind": "binary",
+                  "left": {
+                    "kind": "binary",
+                    "left": {
+                      "kind": "binary",
+                      "left": {
+                        "kind": "number",
+                        "value": {
+                          "denominator": "1",
+                          "numerator": "40000000000000000000000000000000000000000"
+                        }
+                      },
+                      "operation": "*",
+                      "right": {
+                        "kind": "binary",
+                        "left": {
+                          "kind": "symbol",
+                          "name": "x"
+                        },
+                        "operation": "^",
+                        "right": {
+                          "kind": "number",
+                          "value": {
+                            "denominator": "1",
+                            "numerator": "4"
+                          }
+                        }
+                      }
+                    },
+                    "operation": "+",
+                    "right": {
+                      "kind": "binary",
+                      "left": {
+                        "kind": "number",
+                        "value": {
+                          "denominator": "1",
+                          "numerator": "-40000000000000000000000000000000000000000"
+                        }
+                      },
+                      "operation": "*",
+                      "right": {
+                        "kind": "binary",
+                        "left": {
+                          "kind": "symbol",
+                          "name": "x"
+                        },
+                        "operation": "^",
+                        "right": {
+                          "kind": "number",
+                          "value": {
+                            "denominator": "1",
+                            "numerator": "2"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "operation": "+",
+                  "right": {
+                    "kind": "number",
+                    "value": {
+                      "denominator": "1",
+                      "numerator": "10000000000000000000200000000000000000001"
+                    }
+                  }
+                }
+              },
+              "expression": "((9/10000000000000000000000000000000000000000) * (((40000000000000000000000000000000000000000 * ((x) ^ 4)) + (-40000000000000000000000000000000000000000 * ((x) ^ 2))) + 10000000000000000000200000000000000000001))"
+            }
+          }
+        }
+      ]
+    }
+  },
+  "additional": {
+    "requests": {
+      "prior-unresolved": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "intersections(circle((0,0),1),conic(1+1e-30,1e-30,1,0,0,-1))"
+        }
+      },
+      "rotation-translation": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "intersections(circle((2,-3),5),conic(10,24,17,32,54,-1))"
+        }
+      },
+      "two-rotated-ellipses": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "intersections(conic(10,24,17,32,54,-1),conic(12,24,19,24,66,-25))"
+        }
+      },
+      "independent-fields": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "intersections(conic(1,0,0,0,0,-2),conic(0,0,1,0,0,-3))"
+        }
+      },
+      "shared-field-different-radicands": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "intersections(conic(1,0,0,0,0,-2),conic(0,-2,1,0,0,0))"
+        }
+      },
+      "leading-artifact": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "intersections(conic(0,1,0,0,0,-1),conic(0,1,0,1,0,0))"
+        }
+      },
+      "parabola-pair": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "intersections(conic(1,0,0,0,-1,0),conic(0,0,1,-1,0,0))"
+        }
+      },
+      "general-quartic": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "intersections(circle((0,0),1),conic(1,1,2,-1,0,-2))"
+        }
+      }
+    },
+    "transcripts": {
+      "additional-conics": {
+        "cli": {
+          "command": [
+            "/workspace/scratch/043efd7648fb/evidence-conic-intersections-build58-baseline/axiom",
+            "serve"
+          ],
+          "stdin": "{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"intersections(circle((0,0),1),conic(1+1e-30,1e-30,1,0,0,-1))\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"intersections(circle((2,-3),5),conic(10,24,17,32,54,-1))\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"intersections(conic(10,24,17,32,54,-1),conic(12,24,19,24,66,-25))\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"intersections(conic(1,0,0,0,0,-2),conic(0,0,1,0,0,-3))\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"intersections(conic(1,0,0,0,0,-2),conic(0,-2,1,0,0,0))\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"intersections(conic(0,1,0,0,0,-1),conic(0,1,0,1,0,0))\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"intersections(conic(1,0,0,0,-1,0),conic(0,0,1,-1,0,0))\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"intersections(circle((0,0),1),conic(1,1,2,-1,0,-2))\"}}\n",
+          "startedAt": "2026-12-31T04:15:45.023486+00:00",
+          "exitCode": 0,
+          "stdout": "{\"error\":{\"code\":\"non_convergence\",\"message\":\"The general conic's exact coefficient ratios cannot be represented by the numerical intersection backend; no coincident, empty, or finite result was inferred from rounded coefficients.\"},\"ok\":false}\n{\"ok\":true,\"result\":{\"exact\":false,\"text\":\"[(-2.51918358845308, -0.860612308660186), (-1.31918358845308, 0.739387691339814), (5.31918358845309, -6.73938769133981), (6.51918358845308, -5.13938769133981)]\",\"value\":{\"list\":{\"_0\":[{\"point\":{\"_0\":{\"coordinates\":[{\"real\":{\"_0\":-2.519183588453085}},{\"real\":{\"_0\":-0.8606123086601859}}]}}},{\"point\":{\"_0\":{\"coordinates\":[{\"real\":{\"_0\":-1.319183588453085}},{\"real\":{\"_0\":0.7393876913398137}}]}}},{\"point\":{\"_0\":{\"coordinates\":[{\"real\":{\"_0\":5.319183588453087}},{\"real\":{\"_0\":-6.739387691339812}}]}}},{\"point\":{\"_0\":{\"coordinates\":[{\"real\":{\"_0\":6.519183588453085}},{\"real\":{\"_0\":-5.139387691339814}}]}}}]}}}}\n{\"ok\":true,\"result\":{\"exact\":false,\"text\":\"[(-2.51918358845308, -0.860612308660187), (-1.31918358845308, 0.739387691339814), (5.31918358845308, -6.73938769133981), (6.51918358845309, -5.13938769133982)]\",\"value\":{\"list\":{\"_0\":[{\"point\":{\"_0\":{\"coordinates\":[{\"real\":{\"_0\":-2.519183588453085}},{\"real\":{\"_0\":-0.8606123086601868}}]}}},{\"point\":{\"_0\":{\"coordinates\":[{\"real\":{\"_0\":-1.3191835884530845}},{\"real\":{\"_0\":0.7393876913398135}}]}}},{\"point\":{\"_0\":{\"coordinates\":[{\"real\":{\"_0\":5.319183588453082}},{\"real\":{\"_0\":-6.7393876913398145}}]}}},{\"point\":{\"_0\":{\"coordinates\":[{\"real\":{\"_0\":6.519183588453086}},{\"real\":{\"_0\":-5.139387691339815}}]}}}]}}}}\n{\"ok\":true,\"result\":{\"exact\":false,\"text\":\"[(-1.4142135623731, -1.73205080756888), (-1.4142135623731, 1.73205080756888), (1.4142135623731, -1.73205080756888), (1.4142135623731, 1.73205080756888)]\",\"value\":{\"list\":{\"_0\":[{\"point\":{\"_0\":{\"coordinates\":[{\"real\":{\"_0\":-1.414213562373095}},{\"real\":{\"_0\":-1.7320508075688774}}]}}},{\"point\":{\"_0\":{\"coordinates\":[{\"real\":{\"_0\":-1.414213562373095}},{\"real\":{\"_0\":1.7320508075688774}}]}}},{\"point\":{\"_0\":{\"coordinates\":[{\"real\":{\"_0\":1.414213562373095}},{\"real\":{\"_0\":-1.7320508075688774}}]}}},{\"point\":{\"_0\":{\"coordinates\":[{\"real\":{\"_0\":1.414213562373095}},{\"real\":{\"_0\":1.7320508075688774}}]}}}]}}}}\n{\"ok\":true,\"result\":{\"exact\":false,\"text\":\"[(-1.4142135623731, -2.82842712474619), (-1.4142135623731, 0), (1.4142135623731, 0), (1.4142135623731, 2.82842712474619)]\",\"value\":{\"list\":{\"_0\":[{\"point\":{\"_0\":{\"coordinates\":[{\"real\":{\"_0\":-1.414213562373095}},{\"real\":{\"_0\":-2.82842712474619}}]}}},{\"point\":{\"_0\":{\"coordinates\":[{\"real\":{\"_0\":-1.414213562373095}},{\"real\":{\"_0\":0}}]}}},{\"point\":{\"_0\":{\"coordinates\":[{\"real\":{\"_0\":1.414213562373095}},{\"real\":{\"_0\":0}}]}}},{\"point\":{\"_0\":{\"coordinates\":[{\"real\":{\"_0\":1.414213562373095}},{\"real\":{\"_0\":2.82842712474619}}]}}}]}}}}\n{\"ok\":true,\"result\":{\"exact\":true,\"text\":\"[(-1, -1)]\",\"value\":{\"list\":{\"_0\":[{\"point\":{\"_0\":{\"coordinates\":[{\"exact\":{\"_0\":{\"denominator\":\"1\",\"numerator\":\"-1\"}}},{\"exact\":{\"_0\":{\"denominator\":\"1\",\"numerator\":\"-1\"}}}]}}}]}}}}\n{\"ok\":true,\"result\":{\"exact\":false,\"text\":\"[(0, 0), (1, 1)]\",\"value\":{\"list\":{\"_0\":[{\"point\":{\"_0\":{\"coordinates\":[{\"real\":{\"_0\":0}},{\"real\":{\"_0\":0}}]}}},{\"point\":{\"_0\":{\"coordinates\":[{\"real\":{\"_0\":1}},{\"real\":{\"_0\":1}}]}}}]}}}}\n{\"ok\":true,\"result\":{\"exact\":false,\"text\":\"[(-1, 0), (0, -1), (-0, 1)]\",\"value\":{\"list\":{\"_0\":[{\"point\":{\"_0\":{\"coordinates\":[{\"real\":{\"_0\":-1}},{\"real\":{\"_0\":0}}]}}},{\"point\":{\"_0\":{\"coordinates\":[{\"real\":{\"_0\":0}},{\"real\":{\"_0\":-1}}]}}},{\"point\":{\"_0\":{\"coordinates\":[{\"real\":{\"_0\":-0}},{\"real\":{\"_0\":1}}]}}}]}}}}\n",
+          "stderr": "",
+          "finishedAt": "2026-12-31T04:15:45.093408+00:00",
+          "elapsedMilliseconds": 69.92599899240304
+        },
+        "mcp": {
+          "command": [
+            "/workspace/scratch/043efd7648fb/evidence-conic-intersections-build58-baseline/axiom-mcp"
+          ],
+          "stdin": "{\"jsonrpc\": \"2.0\", \"id\": \"initialize\", \"method\": \"initialize\", \"params\": {\"protocolVersion\": \"2025-11-25\", \"capabilities\": {}, \"clientInfo\": {\"name\": \"axiom-arc-reference\", \"version\": \"1\"}}}\n{\"jsonrpc\": \"2.0\", \"method\": \"notifications/initialized\"}\n{\"jsonrpc\": \"2.0\", \"id\": \"prior-unresolved\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"intersections(circle((0,0),1),conic(1+1e-30,1e-30,1,0,0,-1))\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"rotation-translation\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"intersections(circle((2,-3),5),conic(10,24,17,32,54,-1))\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"two-rotated-ellipses\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"intersections(conic(10,24,17,32,54,-1),conic(12,24,19,24,66,-25))\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"independent-fields\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"intersections(conic(1,0,0,0,0,-2),conic(0,0,1,0,0,-3))\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"shared-field-different-radicands\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"intersections(conic(1,0,0,0,0,-2),conic(0,-2,1,0,0,0))\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"leading-artifact\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"intersections(conic(0,1,0,0,0,-1),conic(0,1,0,1,0,0))\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"parabola-pair\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"intersections(conic(1,0,0,0,-1,0),conic(0,0,1,-1,0,0))\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"general-quartic\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"intersections(circle((0,0),1),conic(1,1,2,-1,0,-2))\"}}}\n",
+          "startedAt": "2026-12-31T04:15:45.093580+00:00",
+          "exitCode": 0,
+          "stdout": "{\"id\":\"initialize\",\"jsonrpc\":\"2.0\",\"result\":{\"capabilities\":{\"tools\":{\"listChanged\":false}},\"instructions\":\"Offline math and editable documents through Axiom's shared engine. Inspect convergence, residuals, domains and diagnostics. Rendered images are not editable documents. Existing file saves require revision preconditions. Recognition results require review before calculation.\",\"protocolVersion\":\"2025-11-25\",\"serverInfo\":{\"name\":\"axiom-mcp\",\"title\":\"Axiom\",\"version\":\"0.1.0-beta.1\"}}}\n{\"id\":\"prior-unresolved\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"non_convergence\\\",\\\"message\\\":\\\"The general conic's exact coefficient ratios cannot be represented by the numerical intersection backend; no coincident, empty, or finite result was inferred from rounded coefficients.\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"non_convergence\",\"message\":\"The general conic's exact coefficient ratios cannot be represented by the numerical intersection backend; no coincident, empty, or finite result was inferred from rounded coefficients.\"}}}}\n{\"id\":\"leading-artifact\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"exact\\\":true,\\\"text\\\":\\\"[(-1, -1)]\\\",\\\"value\\\":{\\\"list\\\":{\\\"_0\\\":[{\\\"point\\\":{\\\"_0\\\":{\\\"coordinates\\\":[{\\\"exact\\\":{\\\"_0\\\":{\\\"denominator\\\":\\\"1\\\",\\\"numerator\\\":\\\"-1\\\"}}},{\\\"exact\\\":{\\\"_0\\\":{\\\"denominator\\\":\\\"1\\\",\\\"numerator\\\":\\\"-1\\\"}}}]}}}]}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"exact\":true,\"text\":\"[(-1, -1)]\",\"value\":{\"list\":{\"_0\":[{\"point\":{\"_0\":{\"coordinates\":[{\"exact\":{\"_0\":{\"denominator\":\"1\",\"numerator\":\"-1\"}}},{\"exact\":{\"_0\":{\"denominator\":\"1\",\"numerator\":\"-1\"}}}]}}}]}}}}}\n{\"id\":\"independent-fields\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"exact\\\":false,\\\"text\\\":\\\"[(-1.4142135623731, -1.73205080756888), (-1.4142135623731, 1.73205080756888), (1.4142135623731, -1.73205080756888), (1.4142135623731, 1.73205080756888)]\\\",\\\"value\\\":{\\\"list\\\":{\\\"_0\\\":[{\\\"point\\\":{\\\"_0\\\":{\\\"coordinates\\\":[{\\\"real\\\":{\\\"_0\\\":-1.414213562373095}},{\\\"real\\\":{\\\"_0\\\":-1.7320508075688774}}]}}},{\\\"point\\\":{\\\"_0\\\":{\\\"coordinates\\\":[{\\\"real\\\":{\\\"_0\\\":-1.414213562373095}},{\\\"real\\\":{\\\"_0\\\":1.7320508075688774}}]}}},{\\\"point\\\":{\\\"_0\\\":{\\\"coordinates\\\":[{\\\"real\\\":{\\\"_0\\\":1.414213562373095}},{\\\"real\\\":{\\\"_0\\\":-1.7320508075688774}}]}}},{\\\"point\\\":{\\\"_0\\\":{\\\"coordinates\\\":[{\\\"real\\\":{\\\"_0\\\":1.414213562373095}},{\\\"real\\\":{\\\"_0\\\":1.7320508075688774}}]}}}]}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"exact\":false,\"text\":\"[(-1.4142135623731, -1.73205080756888), (-1.4142135623731, 1.73205080756888), (1.4142135623731, -1.73205080756888), (1.4142135623731, 1.73205080756888)]\",\"value\":{\"list\":{\"_0\":[{\"point\":{\"_0\":{\"coordinates\":[{\"real\":{\"_0\":-1.414213562373095}},{\"real\":{\"_0\":-1.7320508075688774}}]}}},{\"point\":{\"_0\":{\"coordinates\":[{\"real\":{\"_0\":-1.414213562373095}},{\"real\":{\"_0\":1.7320508075688774}}]}}},{\"point\":{\"_0\":{\"coordinates\":[{\"real\":{\"_0\":1.414213562373095}},{\"real\":{\"_0\":-1.7320508075688774}}]}}},{\"point\":{\"_0\":{\"coordinates\":[{\"real\":{\"_0\":1.414213562373095}},{\"real\":{\"_0\":1.7320508075688774}}]}}}]}}}}}\n{\"id\":\"two-rotated-ellipses\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"exact\\\":false,\\\"text\\\":\\\"[(-2.51918358845308, -0.860612308660187), (-1.31918358845308, 0.739387691339814), (5.31918358845308, -6.73938769133981), (6.51918358845309, -5.13938769133982)]\\\",\\\"value\\\":{\\\"list\\\":{\\\"_0\\\":[{\\\"point\\\":{\\\"_0\\\":{\\\"coordinates\\\":[{\\\"real\\\":{\\\"_0\\\":-2.519183588453085}},{\\\"real\\\":{\\\"_0\\\":-0.8606123086601868}}]}}},{\\\"point\\\":{\\\"_0\\\":{\\\"coordinates\\\":[{\\\"real\\\":{\\\"_0\\\":-1.3191835884530845}},{\\\"real\\\":{\\\"_0\\\":0.7393876913398135}}]}}},{\\\"point\\\":{\\\"_0\\\":{\\\"coordinates\\\":[{\\\"real\\\":{\\\"_0\\\":5.319183588453082}},{\\\"real\\\":{\\\"_0\\\":-6.7393876913398145}}]}}},{\\\"point\\\":{\\\"_0\\\":{\\\"coordinates\\\":[{\\\"real\\\":{\\\"_0\\\":6.519183588453086}},{\\\"real\\\":{\\\"_0\\\":-5.139387691339815}}]}}}]}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"exact\":false,\"text\":\"[(-2.51918358845308, -0.860612308660187), (-1.31918358845308, 0.739387691339814), (5.31918358845308, -6.73938769133981), (6.51918358845309, -5.13938769133982)]\",\"value\":{\"list\":{\"_0\":[{\"point\":{\"_0\":{\"coordinates\":[{\"real\":{\"_0\":-2.519183588453085}},{\"real\":{\"_0\":-0.8606123086601868}}]}}},{\"point\":{\"_0\":{\"coordinates\":[{\"real\":{\"_0\":-1.3191835884530845}},{\"real\":{\"_0\":0.7393876913398135}}]}}},{\"point\":{\"_0\":{\"coordinates\":[{\"real\":{\"_0\":5.319183588453082}},{\"real\":{\"_0\":-6.7393876913398145}}]}}},{\"point\":{\"_0\":{\"coordinates\":[{\"real\":{\"_0\":6.519183588453086}},{\"real\":{\"_0\":-5.139387691339815}}]}}}]}}}}}\n{\"id\":\"shared-field-different-radicands\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"exact\\\":false,\\\"text\\\":\\\"[(-1.4142135623731, -2.82842712474619), (-1.4142135623731, 0), (1.4142135623731, 0), (1.4142135623731, 2.82842712474619)]\\\",\\\"value\\\":{\\\"list\\\":{\\\"_0\\\":[{\\\"point\\\":{\\\"_0\\\":{\\\"coordinates\\\":[{\\\"real\\\":{\\\"_0\\\":-1.414213562373095}},{\\\"real\\\":{\\\"_0\\\":-2.82842712474619}}]}}},{\\\"point\\\":{\\\"_0\\\":{\\\"coordinates\\\":[{\\\"real\\\":{\\\"_0\\\":-1.414213562373095}},{\\\"real\\\":{\\\"_0\\\":0}}]}}},{\\\"point\\\":{\\\"_0\\\":{\\\"coordinates\\\":[{\\\"real\\\":{\\\"_0\\\":1.414213562373095}},{\\\"real\\\":{\\\"_0\\\":0}}]}}},{\\\"point\\\":{\\\"_0\\\":{\\\"coordinates\\\":[{\\\"real\\\":{\\\"_0\\\":1.414213562373095}},{\\\"real\\\":{\\\"_0\\\":2.82842712474619}}]}}}]}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"exact\":false,\"text\":\"[(-1.4142135623731, -2.82842712474619), (-1.4142135623731, 0), (1.4142135623731, 0), (1.4142135623731, 2.82842712474619)]\",\"value\":{\"list\":{\"_0\":[{\"point\":{\"_0\":{\"coordinates\":[{\"real\":{\"_0\":-1.414213562373095}},{\"real\":{\"_0\":-2.82842712474619}}]}}},{\"point\":{\"_0\":{\"coordinates\":[{\"real\":{\"_0\":-1.414213562373095}},{\"real\":{\"_0\":0}}]}}},{\"point\":{\"_0\":{\"coordinates\":[{\"real\":{\"_0\":1.414213562373095}},{\"real\":{\"_0\":0}}]}}},{\"point\":{\"_0\":{\"coordinates\":[{\"real\":{\"_0\":1.414213562373095}},{\"real\":{\"_0\":2.82842712474619}}]}}}]}}}}}\n{\"id\":\"parabola-pair\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"exact\\\":false,\\\"text\\\":\\\"[(0, 0), (1, 1)]\\\",\\\"value\\\":{\\\"list\\\":{\\\"_0\\\":[{\\\"point\\\":{\\\"_0\\\":{\\\"coordinates\\\":[{\\\"real\\\":{\\\"_0\\\":0}},{\\\"real\\\":{\\\"_0\\\":0}}]}}},{\\\"point\\\":{\\\"_0\\\":{\\\"coordinates\\\":[{\\\"real\\\":{\\\"_0\\\":1}},{\\\"real\\\":{\\\"_0\\\":1}}]}}}]}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"exact\":false,\"text\":\"[(0, 0), (1, 1)]\",\"value\":{\"list\":{\"_0\":[{\"point\":{\"_0\":{\"coordinates\":[{\"real\":{\"_0\":0}},{\"real\":{\"_0\":0}}]}}},{\"point\":{\"_0\":{\"coordinates\":[{\"real\":{\"_0\":1}},{\"real\":{\"_0\":1}}]}}}]}}}}}\n{\"id\":\"general-quartic\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"exact\\\":false,\\\"text\\\":\\\"[(-1, 0), (0, -1), (-0, 1)]\\\",\\\"value\\\":{\\\"list\\\":{\\\"_0\\\":[{\\\"point\\\":{\\\"_0\\\":{\\\"coordinates\\\":[{\\\"real\\\":{\\\"_0\\\":-1}},{\\\"real\\\":{\\\"_0\\\":0}}]}}},{\\\"point\\\":{\\\"_0\\\":{\\\"coordinates\\\":[{\\\"real\\\":{\\\"_0\\\":0}},{\\\"real\\\":{\\\"_0\\\":-1}}]}}},{\\\"point\\\":{\\\"_0\\\":{\\\"coordinates\\\":[{\\\"real\\\":{\\\"_0\\\":-0}},{\\\"real\\\":{\\\"_0\\\":1}}]}}}]}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"exact\":false,\"text\":\"[(-1, 0), (0, -1), (-0, 1)]\",\"value\":{\"list\":{\"_0\":[{\"point\":{\"_0\":{\"coordinates\":[{\"real\":{\"_0\":-1}},{\"real\":{\"_0\":0}}]}}},{\"point\":{\"_0\":{\"coordinates\":[{\"real\":{\"_0\":0}},{\"real\":{\"_0\":-1}}]}}},{\"point\":{\"_0\":{\"coordinates\":[{\"real\":{\"_0\":-0}},{\"real\":{\"_0\":1}}]}}}]}}}}}\n{\"id\":\"rotation-translation\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"exact\\\":false,\\\"text\\\":\\\"[(-2.51918358845308, -0.860612308660186), (-1.31918358845308, 0.739387691339814), (5.31918358845309, -6.73938769133981), (6.51918358845308, -5.13938769133981)]\\\",\\\"value\\\":{\\\"list\\\":{\\\"_0\\\":[{\\\"point\\\":{\\\"_0\\\":{\\\"coordinates\\\":[{\\\"real\\\":{\\\"_0\\\":-2.519183588453085}},{\\\"real\\\":{\\\"_0\\\":-0.8606123086601859}}]}}},{\\\"point\\\":{\\\"_0\\\":{\\\"coordinates\\\":[{\\\"real\\\":{\\\"_0\\\":-1.319183588453085}},{\\\"real\\\":{\\\"_0\\\":0.7393876913398137}}]}}},{\\\"point\\\":{\\\"_0\\\":{\\\"coordinates\\\":[{\\\"real\\\":{\\\"_0\\\":5.319183588453087}},{\\\"real\\\":{\\\"_0\\\":-6.739387691339812}}]}}},{\\\"point\\\":{\\\"_0\\\":{\\\"coordinates\\\":[{\\\"real\\\":{\\\"_0\\\":6.519183588453085}},{\\\"real\\\":{\\\"_0\\\":-5.139387691339814}}]}}}]}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"exact\":false,\"text\":\"[(-2.51918358845308, -0.860612308660186), (-1.31918358845308, 0.739387691339814), (5.31918358845309, -6.73938769133981), (6.51918358845308, -5.13938769133981)]\",\"value\":{\"list\":{\"_0\":[{\"point\":{\"_0\":{\"coordinates\":[{\"real\":{\"_0\":-2.519183588453085}},{\"real\":{\"_0\":-0.8606123086601859}}]}}},{\"point\":{\"_0\":{\"coordinates\":[{\"real\":{\"_0\":-1.319183588453085}},{\"real\":{\"_0\":0.7393876913398137}}]}}},{\"point\":{\"_0\":{\"coordinates\":[{\"real\":{\"_0\":5.319183588453087}},{\"real\":{\"_0\":-6.739387691339812}}]}}},{\"point\":{\"_0\":{\"coordinates\":[{\"real\":{\"_0\":6.519183588453085}},{\"real\":{\"_0\":-5.139387691339814}}]}}}]}}}}}\n",
+          "stderr": "",
+          "finishedAt": "2026-12-31T04:15:45.132686+00:00",
+          "elapsedMilliseconds": 39.11748000246007
+        }
+      }
+    },
+    "verificationIssues": [],
+    "responses": {
+      "prior-unresolved": [
+        {
+          "error": {
+            "code": "non_convergence",
+            "message": "The general conic's exact coefficient ratios cannot be represented by the numerical intersection backend; no coincident, empty, or finite result was inferred from rounded coefficients."
+          },
+          "ok": false
+        },
+        {
+          "id": "prior-unresolved",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"code\":\"non_convergence\",\"message\":\"The general conic's exact coefficient ratios cannot be represented by the numerical intersection backend; no coincident, empty, or finite result was inferred from rounded coefficients.\"}",
+                "type": "text"
+              }
+            ],
+            "isError": true,
+            "structuredContent": {
+              "error": {
+                "code": "non_convergence",
+                "message": "The general conic's exact coefficient ratios cannot be represented by the numerical intersection backend; no coincident, empty, or finite result was inferred from rounded coefficients."
+              }
+            }
+          }
+        }
+      ],
+      "rotation-translation": [
+        {
+          "ok": true,
+          "result": {
+            "exact": false,
+            "text": "[(-2.51918358845308, -0.860612308660186), (-1.31918358845308, 0.739387691339814), (5.31918358845309, -6.73938769133981), (6.51918358845308, -5.13938769133981)]",
+            "value": {
+              "list": {
+                "_0": [
+                  {
+                    "point": {
+                      "_0": {
+                        "coordinates": [
+                          {
+                            "real": {
+                              "_0": -2.519183588453085
+                            }
+                          },
+                          {
+                            "real": {
+                              "_0": -0.8606123086601859
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  {
+                    "point": {
+                      "_0": {
+                        "coordinates": [
+                          {
+                            "real": {
+                              "_0": -1.319183588453085
+                            }
+                          },
+                          {
+                            "real": {
+                              "_0": 0.7393876913398137
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  {
+                    "point": {
+                      "_0": {
+                        "coordinates": [
+                          {
+                            "real": {
+                              "_0": 5.319183588453087
+                            }
+                          },
+                          {
+                            "real": {
+                              "_0": -6.739387691339812
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  {
+                    "point": {
+                      "_0": {
+                        "coordinates": [
+                          {
+                            "real": {
+                              "_0": 6.519183588453085
+                            }
+                          },
+                          {
+                            "real": {
+                              "_0": -5.139387691339814
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "id": "rotation-translation",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"exact\":false,\"text\":\"[(-2.51918358845308, -0.860612308660186), (-1.31918358845308, 0.739387691339814), (5.31918358845309, -6.73938769133981), (6.51918358845308, -5.13938769133981)]\",\"value\":{\"list\":{\"_0\":[{\"point\":{\"_0\":{\"coordinates\":[{\"real\":{\"_0\":-2.519183588453085}},{\"real\":{\"_0\":-0.8606123086601859}}]}}},{\"point\":{\"_0\":{\"coordinates\":[{\"real\":{\"_0\":-1.319183588453085}},{\"real\":{\"_0\":0.7393876913398137}}]}}},{\"point\":{\"_0\":{\"coordinates\":[{\"real\":{\"_0\":5.319183588453087}},{\"real\":{\"_0\":-6.739387691339812}}]}}},{\"point\":{\"_0\":{\"coordinates\":[{\"real\":{\"_0\":6.519183588453085}},{\"real\":{\"_0\":-5.139387691339814}}]}}}]}}}",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "exact": false,
+              "text": "[(-2.51918358845308, -0.860612308660186), (-1.31918358845308, 0.739387691339814), (5.31918358845309, -6.73938769133981), (6.51918358845308, -5.13938769133981)]",
+              "value": {
+                "list": {
+                  "_0": [
+                    {
+                      "point": {
+                        "_0": {
+                          "coordinates": [
+                            {
+                              "real": {
+                                "_0": -2.519183588453085
+                              }
+                            },
+                            {
+                              "real": {
+                                "_0": -0.8606123086601859
+                              }
+                            }
+                          ]
+                        }
+                      }
+                    },
+                    {
+                      "point": {
+                        "_0": {
+                          "coordinates": [
+                            {
+                              "real": {
+                                "_0": -1.319183588453085
+                              }
+                            },
+                            {
+                              "real": {
+                                "_0": 0.7393876913398137
+                              }
+                            }
+                          ]
+                        }
+                      }
+                    },
+                    {
+                      "point": {
+                        "_0": {
+                          "coordinates": [
+                            {
+                              "real": {
+                                "_0": 5.319183588453087
+                              }
+                            },
+                            {
+                              "real": {
+                                "_0": -6.739387691339812
+                              }
+                            }
+                          ]
+                        }
+                      }
+                    },
+                    {
+                      "point": {
+                        "_0": {
+                          "coordinates": [
+                            {
+                              "real": {
+                                "_0": 6.519183588453085
+                              }
+                            },
+                            {
+                              "real": {
+                                "_0": -5.139387691339814
+                              }
+                            }
+                          ]
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      ],
+      "two-rotated-ellipses": [
+        {
+          "ok": true,
+          "result": {
+            "exact": false,
+            "text": "[(-2.51918358845308, -0.860612308660187), (-1.31918358845308, 0.739387691339814), (5.31918358845308, -6.73938769133981), (6.51918358845309, -5.13938769133982)]",
+            "value": {
+              "list": {
+                "_0": [
+                  {
+                    "point": {
+                      "_0": {
+                        "coordinates": [
+                          {
+                            "real": {
+                              "_0": -2.519183588453085
+                            }
+                          },
+                          {
+                            "real": {
+                              "_0": -0.8606123086601868
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  {
+                    "point": {
+                      "_0": {
+                        "coordinates": [
+                          {
+                            "real": {
+                              "_0": -1.3191835884530845
+                            }
+                          },
+                          {
+                            "real": {
+                              "_0": 0.7393876913398135
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  {
+                    "point": {
+                      "_0": {
+                        "coordinates": [
+                          {
+                            "real": {
+                              "_0": 5.319183588453082
+                            }
+                          },
+                          {
+                            "real": {
+                              "_0": -6.7393876913398145
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  {
+                    "point": {
+                      "_0": {
+                        "coordinates": [
+                          {
+                            "real": {
+                              "_0": 6.519183588453086
+                            }
+                          },
+                          {
+                            "real": {
+                              "_0": -5.139387691339815
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "id": "two-rotated-ellipses",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"exact\":false,\"text\":\"[(-2.51918358845308, -0.860612308660187), (-1.31918358845308, 0.739387691339814), (5.31918358845308, -6.73938769133981), (6.51918358845309, -5.13938769133982)]\",\"value\":{\"list\":{\"_0\":[{\"point\":{\"_0\":{\"coordinates\":[{\"real\":{\"_0\":-2.519183588453085}},{\"real\":{\"_0\":-0.8606123086601868}}]}}},{\"point\":{\"_0\":{\"coordinates\":[{\"real\":{\"_0\":-1.3191835884530845}},{\"real\":{\"_0\":0.7393876913398135}}]}}},{\"point\":{\"_0\":{\"coordinates\":[{\"real\":{\"_0\":5.319183588453082}},{\"real\":{\"_0\":-6.7393876913398145}}]}}},{\"point\":{\"_0\":{\"coordinates\":[{\"real\":{\"_0\":6.519183588453086}},{\"real\":{\"_0\":-5.139387691339815}}]}}}]}}}",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "exact": false,
+              "text": "[(-2.51918358845308, -0.860612308660187), (-1.31918358845308, 0.739387691339814), (5.31918358845308, -6.73938769133981), (6.51918358845309, -5.13938769133982)]",
+              "value": {
+                "list": {
+                  "_0": [
+                    {
+                      "point": {
+                        "_0": {
+                          "coordinates": [
+                            {
+                              "real": {
+                                "_0": -2.519183588453085
+                              }
+                            },
+                            {
+                              "real": {
+                                "_0": -0.8606123086601868
+                              }
+                            }
+                          ]
+                        }
+                      }
+                    },
+                    {
+                      "point": {
+                        "_0": {
+                          "coordinates": [
+                            {
+                              "real": {
+                                "_0": -1.3191835884530845
+                              }
+                            },
+                            {
+                              "real": {
+                                "_0": 0.7393876913398135
+                              }
+                            }
+                          ]
+                        }
+                      }
+                    },
+                    {
+                      "point": {
+                        "_0": {
+                          "coordinates": [
+                            {
+                              "real": {
+                                "_0": 5.319183588453082
+                              }
+                            },
+                            {
+                              "real": {
+                                "_0": -6.7393876913398145
+                              }
+                            }
+                          ]
+                        }
+                      }
+                    },
+                    {
+                      "point": {
+                        "_0": {
+                          "coordinates": [
+                            {
+                              "real": {
+                                "_0": 6.519183588453086
+                              }
+                            },
+                            {
+                              "real": {
+                                "_0": -5.139387691339815
+                              }
+                            }
+                          ]
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      ],
+      "independent-fields": [
+        {
+          "ok": true,
+          "result": {
+            "exact": false,
+            "text": "[(-1.4142135623731, -1.73205080756888), (-1.4142135623731, 1.73205080756888), (1.4142135623731, -1.73205080756888), (1.4142135623731, 1.73205080756888)]",
+            "value": {
+              "list": {
+                "_0": [
+                  {
+                    "point": {
+                      "_0": {
+                        "coordinates": [
+                          {
+                            "real": {
+                              "_0": -1.414213562373095
+                            }
+                          },
+                          {
+                            "real": {
+                              "_0": -1.7320508075688774
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  {
+                    "point": {
+                      "_0": {
+                        "coordinates": [
+                          {
+                            "real": {
+                              "_0": -1.414213562373095
+                            }
+                          },
+                          {
+                            "real": {
+                              "_0": 1.7320508075688774
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  {
+                    "point": {
+                      "_0": {
+                        "coordinates": [
+                          {
+                            "real": {
+                              "_0": 1.414213562373095
+                            }
+                          },
+                          {
+                            "real": {
+                              "_0": -1.7320508075688774
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  {
+                    "point": {
+                      "_0": {
+                        "coordinates": [
+                          {
+                            "real": {
+                              "_0": 1.414213562373095
+                            }
+                          },
+                          {
+                            "real": {
+                              "_0": 1.7320508075688774
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "id": "independent-fields",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"exact\":false,\"text\":\"[(-1.4142135623731, -1.73205080756888), (-1.4142135623731, 1.73205080756888), (1.4142135623731, -1.73205080756888), (1.4142135623731, 1.73205080756888)]\",\"value\":{\"list\":{\"_0\":[{\"point\":{\"_0\":{\"coordinates\":[{\"real\":{\"_0\":-1.414213562373095}},{\"real\":{\"_0\":-1.7320508075688774}}]}}},{\"point\":{\"_0\":{\"coordinates\":[{\"real\":{\"_0\":-1.414213562373095}},{\"real\":{\"_0\":1.7320508075688774}}]}}},{\"point\":{\"_0\":{\"coordinates\":[{\"real\":{\"_0\":1.414213562373095}},{\"real\":{\"_0\":-1.7320508075688774}}]}}},{\"point\":{\"_0\":{\"coordinates\":[{\"real\":{\"_0\":1.414213562373095}},{\"real\":{\"_0\":1.7320508075688774}}]}}}]}}}",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "exact": false,
+              "text": "[(-1.4142135623731, -1.73205080756888), (-1.4142135623731, 1.73205080756888), (1.4142135623731, -1.73205080756888), (1.4142135623731, 1.73205080756888)]",
+              "value": {
+                "list": {
+                  "_0": [
+                    {
+                      "point": {
+                        "_0": {
+                          "coordinates": [
+                            {
+                              "real": {
+                                "_0": -1.414213562373095
+                              }
+                            },
+                            {
+                              "real": {
+                                "_0": -1.7320508075688774
+                              }
+                            }
+                          ]
+                        }
+                      }
+                    },
+                    {
+                      "point": {
+                        "_0": {
+                          "coordinates": [
+                            {
+                              "real": {
+                                "_0": -1.414213562373095
+                              }
+                            },
+                            {
+                              "real": {
+                                "_0": 1.7320508075688774
+                              }
+                            }
+                          ]
+                        }
+                      }
+                    },
+                    {
+                      "point": {
+                        "_0": {
+                          "coordinates": [
+                            {
+                              "real": {
+                                "_0": 1.414213562373095
+                              }
+                            },
+                            {
+                              "real": {
+                                "_0": -1.7320508075688774
+                              }
+                            }
+                          ]
+                        }
+                      }
+                    },
+                    {
+                      "point": {
+                        "_0": {
+                          "coordinates": [
+                            {
+                              "real": {
+                                "_0": 1.414213562373095
+                              }
+                            },
+                            {
+                              "real": {
+                                "_0": 1.7320508075688774
+                              }
+                            }
+                          ]
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      ],
+      "shared-field-different-radicands": [
+        {
+          "ok": true,
+          "result": {
+            "exact": false,
+            "text": "[(-1.4142135623731, -2.82842712474619), (-1.4142135623731, 0), (1.4142135623731, 0), (1.4142135623731, 2.82842712474619)]",
+            "value": {
+              "list": {
+                "_0": [
+                  {
+                    "point": {
+                      "_0": {
+                        "coordinates": [
+                          {
+                            "real": {
+                              "_0": -1.414213562373095
+                            }
+                          },
+                          {
+                            "real": {
+                              "_0": -2.82842712474619
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  {
+                    "point": {
+                      "_0": {
+                        "coordinates": [
+                          {
+                            "real": {
+                              "_0": -1.414213562373095
+                            }
+                          },
+                          {
+                            "real": {
+                              "_0": 0
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  {
+                    "point": {
+                      "_0": {
+                        "coordinates": [
+                          {
+                            "real": {
+                              "_0": 1.414213562373095
+                            }
+                          },
+                          {
+                            "real": {
+                              "_0": 0
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  {
+                    "point": {
+                      "_0": {
+                        "coordinates": [
+                          {
+                            "real": {
+                              "_0": 1.414213562373095
+                            }
+                          },
+                          {
+                            "real": {
+                              "_0": 2.82842712474619
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "id": "shared-field-different-radicands",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"exact\":false,\"text\":\"[(-1.4142135623731, -2.82842712474619), (-1.4142135623731, 0), (1.4142135623731, 0), (1.4142135623731, 2.82842712474619)]\",\"value\":{\"list\":{\"_0\":[{\"point\":{\"_0\":{\"coordinates\":[{\"real\":{\"_0\":-1.414213562373095}},{\"real\":{\"_0\":-2.82842712474619}}]}}},{\"point\":{\"_0\":{\"coordinates\":[{\"real\":{\"_0\":-1.414213562373095}},{\"real\":{\"_0\":0}}]}}},{\"point\":{\"_0\":{\"coordinates\":[{\"real\":{\"_0\":1.414213562373095}},{\"real\":{\"_0\":0}}]}}},{\"point\":{\"_0\":{\"coordinates\":[{\"real\":{\"_0\":1.414213562373095}},{\"real\":{\"_0\":2.82842712474619}}]}}}]}}}",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "exact": false,
+              "text": "[(-1.4142135623731, -2.82842712474619), (-1.4142135623731, 0), (1.4142135623731, 0), (1.4142135623731, 2.82842712474619)]",
+              "value": {
+                "list": {
+                  "_0": [
+                    {
+                      "point": {
+                        "_0": {
+                          "coordinates": [
+                            {
+                              "real": {
+                                "_0": -1.414213562373095
+                              }
+                            },
+                            {
+                              "real": {
+                                "_0": -2.82842712474619
+                              }
+                            }
+                          ]
+                        }
+                      }
+                    },
+                    {
+                      "point": {
+                        "_0": {
+                          "coordinates": [
+                            {
+                              "real": {
+                                "_0": -1.414213562373095
+                              }
+                            },
+                            {
+                              "real": {
+                                "_0": 0
+                              }
+                            }
+                          ]
+                        }
+                      }
+                    },
+                    {
+                      "point": {
+                        "_0": {
+                          "coordinates": [
+                            {
+                              "real": {
+                                "_0": 1.414213562373095
+                              }
+                            },
+                            {
+                              "real": {
+                                "_0": 0
+                              }
+                            }
+                          ]
+                        }
+                      }
+                    },
+                    {
+                      "point": {
+                        "_0": {
+                          "coordinates": [
+                            {
+                              "real": {
+                                "_0": 1.414213562373095
+                              }
+                            },
+                            {
+                              "real": {
+                                "_0": 2.82842712474619
+                              }
+                            }
+                          ]
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      ],
+      "leading-artifact": [
+        {
+          "ok": true,
+          "result": {
+            "exact": true,
+            "text": "[(-1, -1)]",
+            "value": {
+              "list": {
+                "_0": [
+                  {
+                    "point": {
+                      "_0": {
+                        "coordinates": [
+                          {
+                            "exact": {
+                              "_0": {
+                                "denominator": "1",
+                                "numerator": "-1"
+                              }
+                            }
+                          },
+                          {
+                            "exact": {
+                              "_0": {
+                                "denominator": "1",
+                                "numerator": "-1"
+                              }
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "id": "leading-artifact",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"exact\":true,\"text\":\"[(-1, -1)]\",\"value\":{\"list\":{\"_0\":[{\"point\":{\"_0\":{\"coordinates\":[{\"exact\":{\"_0\":{\"denominator\":\"1\",\"numerator\":\"-1\"}}},{\"exact\":{\"_0\":{\"denominator\":\"1\",\"numerator\":\"-1\"}}}]}}}]}}}",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "exact": true,
+              "text": "[(-1, -1)]",
+              "value": {
+                "list": {
+                  "_0": [
+                    {
+                      "point": {
+                        "_0": {
+                          "coordinates": [
+                            {
+                              "exact": {
+                                "_0": {
+                                  "denominator": "1",
+                                  "numerator": "-1"
+                                }
+                              }
+                            },
+                            {
+                              "exact": {
+                                "_0": {
+                                  "denominator": "1",
+                                  "numerator": "-1"
+                                }
+                              }
+                            }
+                          ]
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      ],
+      "parabola-pair": [
+        {
+          "ok": true,
+          "result": {
+            "exact": false,
+            "text": "[(0, 0), (1, 1)]",
+            "value": {
+              "list": {
+                "_0": [
+                  {
+                    "point": {
+                      "_0": {
+                        "coordinates": [
+                          {
+                            "real": {
+                              "_0": 0
+                            }
+                          },
+                          {
+                            "real": {
+                              "_0": 0
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  {
+                    "point": {
+                      "_0": {
+                        "coordinates": [
+                          {
+                            "real": {
+                              "_0": 1
+                            }
+                          },
+                          {
+                            "real": {
+                              "_0": 1
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "id": "parabola-pair",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"exact\":false,\"text\":\"[(0, 0), (1, 1)]\",\"value\":{\"list\":{\"_0\":[{\"point\":{\"_0\":{\"coordinates\":[{\"real\":{\"_0\":0}},{\"real\":{\"_0\":0}}]}}},{\"point\":{\"_0\":{\"coordinates\":[{\"real\":{\"_0\":1}},{\"real\":{\"_0\":1}}]}}}]}}}",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "exact": false,
+              "text": "[(0, 0), (1, 1)]",
+              "value": {
+                "list": {
+                  "_0": [
+                    {
+                      "point": {
+                        "_0": {
+                          "coordinates": [
+                            {
+                              "real": {
+                                "_0": 0
+                              }
+                            },
+                            {
+                              "real": {
+                                "_0": 0
+                              }
+                            }
+                          ]
+                        }
+                      }
+                    },
+                    {
+                      "point": {
+                        "_0": {
+                          "coordinates": [
+                            {
+                              "real": {
+                                "_0": 1
+                              }
+                            },
+                            {
+                              "real": {
+                                "_0": 1
+                              }
+                            }
+                          ]
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general-quartic": [
+        {
+          "ok": true,
+          "result": {
+            "exact": false,
+            "text": "[(-1, 0), (0, -1), (-0, 1)]",
+            "value": {
+              "list": {
+                "_0": [
+                  {
+                    "point": {
+                      "_0": {
+                        "coordinates": [
+                          {
+                            "real": {
+                              "_0": -1
+                            }
+                          },
+                          {
+                            "real": {
+                              "_0": 0
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  {
+                    "point": {
+                      "_0": {
+                        "coordinates": [
+                          {
+                            "real": {
+                              "_0": 0
+                            }
+                          },
+                          {
+                            "real": {
+                              "_0": -1
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  {
+                    "point": {
+                      "_0": {
+                        "coordinates": [
+                          {
+                            "real": {
+                              "_0": 0
+                            }
+                          },
+                          {
+                            "real": {
+                              "_0": 1
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "id": "general-quartic",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"exact\":false,\"text\":\"[(-1, 0), (0, -1), (-0, 1)]\",\"value\":{\"list\":{\"_0\":[{\"point\":{\"_0\":{\"coordinates\":[{\"real\":{\"_0\":-1}},{\"real\":{\"_0\":0}}]}}},{\"point\":{\"_0\":{\"coordinates\":[{\"real\":{\"_0\":0}},{\"real\":{\"_0\":-1}}]}}},{\"point\":{\"_0\":{\"coordinates\":[{\"real\":{\"_0\":-0}},{\"real\":{\"_0\":1}}]}}}]}}}",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "exact": false,
+              "text": "[(-1, 0), (0, -1), (-0, 1)]",
+              "value": {
+                "list": {
+                  "_0": [
+                    {
+                      "point": {
+                        "_0": {
+                          "coordinates": [
+                            {
+                              "real": {
+                                "_0": -1
+                              }
+                            },
+                            {
+                              "real": {
+                                "_0": 0
+                              }
+                            }
+                          ]
+                        }
+                      }
+                    },
+                    {
+                      "point": {
+                        "_0": {
+                          "coordinates": [
+                            {
+                              "real": {
+                                "_0": 0
+                              }
+                            },
+                            {
+                              "real": {
+                                "_0": -1
+                              }
+                            }
+                          ]
+                        }
+                      }
+                    },
+                    {
+                      "point": {
+                        "_0": {
+                          "coordinates": [
+                            {
+                              "real": {
+                                "_0": 0
+                              }
+                            },
+                            {
+                              "real": {
+                                "_0": 1
+                              }
+                            }
+                          ]
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

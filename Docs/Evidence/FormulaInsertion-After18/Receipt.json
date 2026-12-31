@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "phase": "first-structural-boundary-correction",
+  "sourceCommit": "002d3c5392206914861e598356a61861b50f2d42",
+  "sourceFingerprint": "3719060c1e3d07471946012be65cbc17f91c8a5fa2f1beef24eb0387b60a6a88",
+  "baseCommit": "e4c96458d692b2eab46fbf87054f5ddba0d09819",
+  "productSourcesTree": "fe6a9034f3804eb55b4e137c994ec21c3ea6ecfa",
+  "baseProductSourcesTree": "29c5cd00ee50f86ab301aba567de379b65c8a897",
+  "runURL": "https://github.com/airanluo-dot/Axiom/actions/runs/52943897882",
+  "jobURL": "https://github.com/airanluo-dot/Axiom/actions/runs/52943897882/job/163916621091",
+  "system": "Linux",
+  "architecture": "x86_64",
+  "swiftVersion": "Swift version 6.2.4 (swift-6.2.4-RELEASE)\nTarget: x86_64-unknown-linux-gnu",
+  "version": {
+    "build": "65",
+    "displayName": "Axiom 0.1.0 Beta 1",
+    "version": "0.1.0-beta.1"
+  },
+  "binarySHA256": {
+    "axiom": "bfc5b8d22f641ab0c1858ed95c07411ac26bf6ac328fd53ddaa7b78593610e15",
+    "axiom-mcp": "1f87c96d69b74cf2ae6233b2d45c0b5562ab519eb5fd8f39ca9dcdfc4ad40365"
+  },
+  "fixtureSHA256": "cc2c8c5f6e2414812066472ab1067e79bc77a3b93b2584e2b444be931972f7b9",
+  "scriptSHA256": "d6e484b4a3d6f25dc03b31444fb6bb3211cde584dff7305a8178add196909f53",
+  "generatedSourceSHA256": "77a215f7995355c7a580c67ee40f60b394bf8f1f3656661c5e7df5fed86219b4",
+  "fixedFixtureAndCheckerUnchangedFromBaseline": true,
+  "xctest": {
+    "executed": 18,
+    "passed": 18,
+    "failed": 0,
+    "structuralSampleCount": 18,
+    "structuralSamplesPassed": 18
+  },
+  "interfaces": {
+    "caseCount": 18,
+    "cliPassed": 18,
+    "mcpPassed": 18,
+    "verificationIssues": [],
+    "failedCases": []
+  },
+  "legacyFunctionContextReference": {
+    "caseCount": 10,
+    "cliPassed": 10,
+    "mcpPassed": 10,
+    "verificationErrors": [],
+    "failedCases": [],
+    "fullResultsFile": "FunctionContextReferenceResults.json"
+  },
+  "artifactMetadata": [
+    {
+      "id": 18320569950,
+      "name": "Formula-insertion-boundary-002d3c5392206914861e598356a61861b50f2d42",
+      "size_in_bytes": 195752,
+      "url": "https://api.github.com/repos/airanluo-dot/Axiom/actions/artifacts/18320569950",
+      "archive_download_url": "https://api.github.com/repos/airanluo-dot/Axiom/actions/artifacts/18320569950/zip",
+      "expired": false,
+      "created_at": "2026-12-31T10:01:06Z",
+      "expires_at": "2027-01-14T10:01:05Z",
+      "updated_at": "2026-12-31T10:01:06Z",
+      "digest": "sha256:0c848c47c8bb6843753bcecb1df4d196fef290375cc558daa1e5095724c2b9a0",
+      "workflow_run": {
+        "id": 52943897882,
+        "repository_id": 1518101032,
+        "head_repository_id": 1518101032,
+        "head_branch": "codex/formula-insertion-boundary-20261231",
+        "head_sha": "002d3c5392206914861e598356a61861b50f2d42"
+      }
+    }
+  ],
+  "artifactDigestIndependentlyRecomputed": false,
+  "artifactDigestSource": "GitHub Actions artifact metadata; archive not independently downloaded in this offline workspace.",
+  "evidenceExtraction": "The complete JSON/XML payloads were obtained from the actual job log's explicit markers. Only GitHub timestamp prefixes, including a log-segment BOM before a timestamp, were removed. Full original failures remain in FormulaInsertion-Before/Job.log.",
+  "nativeUIExecuted": false,
+  "releaseAcceptance": "pending",
+  "additionalBoundaryAudit": "The first correction passes the original 18 cases. A source review identified normalized subscript and Unicode-prime suffixes for additional real regression checks; those are not yet claimed fixed by this receipt."
+}

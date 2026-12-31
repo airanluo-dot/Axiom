@@ -1,4 +1,5 @@
 import Foundation
+import AxiomMath
 
 struct FormulaTextSelection: Equatable, Sendable {
     var id: UUID
@@ -25,6 +26,32 @@ enum FormulaEditError: Error, LocalizedError {
 
 extension FormulaTree {
     func node(id: UUID) -> FormulaTree? { path(to: id).flatMap { node(at: $0) } }
+
+    /// A complete shortcut at the caret (or selected exactly) can be
+    /// expanded by an explicit matrix command. Never eat part of a longer
+    /// identifier, an existing call, or a split UTF-16 character.
+    func matrixShortcut(at selection: FormulaTextSelection?) -> (shortcut: MatrixShortcut, selection: FormulaTextSelection)? {
+        guard let selection, let field = node(id: selection.id), field.kind == .atom,
+              let selected = try? Self.characterRange(selection.range, in: field.text) else { return nil }
+        let text = field.text
+        let end = selected.upperBound
+        var start = selected.lowerBound
+        if selected.isEmpty {
+            let prefix = text[..<end]
+            let length = prefix.hasSuffix("matrix") ? 6 : 3
+            guard let lower = text.index(end, offsetBy: -length, limitedBy: text.startIndex) else { return nil }
+            start = lower
+        }
+        guard let shortcut = MatrixShortcut(String(text[start..<end])) else { return nil }
+        func partOfName(_ character: Character) -> Bool {
+            character.isLetter || character.isNumber || character == "_" || character == "'"
+        }
+        if let before = text[..<start].last, partOfName(before) || before == "\\" { return nil }
+        if let after = text[end...].first, partOfName(after) { return nil }
+        if text[end...].first == ".", text[end...].dropFirst().first?.isNumber == true { return nil }
+        if text[end...].first(where: { !$0.isWhitespace }) == "(" { return nil }
+        return (shortcut, FormulaTextSelection(id: field.id, range: NSRange(start..<end, in: text)))
+    }
 
     /// A structure is selected as a whole at a slot boundary. This avoids
     /// presenting a disjoint selection as if numerator and denominator were
@@ -62,6 +89,12 @@ extension FormulaTree {
             insertion = FormulaTextSelection(id: last, range: NSRange(location: node.text.utf16.count, length: 0))
         }
         guard let current = node(id: insertion.id), current.kind == .atom else { throw FormulaEditError.staleSelection }
+        if kind == .matrix, let expansion = matrixShortcut(at: insertion) {
+            let grid = FormulaTree.fromSource(expansion.shortcut.source, customFunctions: customFunctions)
+            guard grid.kind == .matrix, let first = grid.firstAtomID else { throw FormulaEditError.invalidStructure }
+            _ = try insert(grid, at: expansion.selection)
+            return FormulaNavigationTarget(id: first, caret: .selectAll)
+        }
         let range = try Self.characterRange(insertion.range, in: current.text)
         var template = FormulaTree.template(kind, customFunctions: customFunctions)
         let selected = String(current.text[range])

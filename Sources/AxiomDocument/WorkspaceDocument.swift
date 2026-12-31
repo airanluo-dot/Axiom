@@ -55,10 +55,12 @@ public struct MathBlock: Codable, Identifiable, Equatable, Sendable {
     /// ordinary expression equations keep their existing plotting semantics.
     public var isValueDefinition: Bool?
     public var interaction: PlotInteractionConfiguration?
-    public init(id: UUID = UUID(), kind: BlockKind = .expression, title: String = "", source: String = "", enabled: Bool = true, style: BlockStyle = .init(), table: TableData? = nil, asset: DocumentAsset? = nil, slider: SliderConfiguration? = nil, plotKind: String? = nil, timerInterval: Double? = nil, column: Int? = nil, isValueDefinition: Bool? = nil, interaction: PlotInteractionConfiguration? = nil) {
+    public var statisticalPlot: StatisticalPlotConfiguration?
+    public init(id: UUID = UUID(), kind: BlockKind = .expression, title: String = "", source: String = "", enabled: Bool = true, style: BlockStyle = .init(), table: TableData? = nil, asset: DocumentAsset? = nil, slider: SliderConfiguration? = nil, plotKind: String? = nil, timerInterval: Double? = nil, column: Int? = nil, isValueDefinition: Bool? = nil, interaction: PlotInteractionConfiguration? = nil, statisticalPlot: StatisticalPlotConfiguration? = nil) {
         self.id = id; self.kind = kind; self.title = title; self.source = source; self.enabled = enabled; self.style = style; self.table = table; self.asset = asset; self.slider = slider; self.plotKind = plotKind; self.timerInterval = timerInterval; self.column = column
         self.isValueDefinition = isValueDefinition
         self.interaction = interaction
+        self.statisticalPlot = statisticalPlot
     }
 }
 public struct WorkspaceSettings: Codable, Equatable, Sendable {
@@ -83,6 +85,8 @@ public struct WorkspaceSettings: Codable, Equatable, Sendable {
     }
 }
 public struct WorkspaceDocument: Codable, Identifiable, Equatable, Sendable {
+    /// Independent of the application build and marketing version.
+    public static let currentSchemaVersion = 1
     public var schemaVersion: Int
     public var id: UUID
     public var title: String
@@ -92,12 +96,12 @@ public struct WorkspaceDocument: Codable, Identifiable, Equatable, Sendable {
     public var variables: [String: Double]
     public var settings: WorkspaceSettings
     public var actionState: ActionExecutionState?
-    public init(schemaVersion: Int = 1, id: UUID = UUID(), title: String = "Untitled", revision: UUID = UUID(), mode: WorkspaceMode = .learning, blocks: [MathBlock] = [], variables: [String: Double] = [:], settings: WorkspaceSettings = .init(), actionState: ActionExecutionState? = nil) {
+    public init(schemaVersion: Int = WorkspaceDocument.currentSchemaVersion, id: UUID = UUID(), title: String = "Untitled", revision: UUID = UUID(), mode: WorkspaceMode = .learning, blocks: [MathBlock] = [], variables: [String: Double] = [:], settings: WorkspaceSettings = .init(), actionState: ActionExecutionState? = nil) {
         self.schemaVersion = schemaVersion; self.id = id; self.title = title; self.revision = revision; self.mode = mode; self.blocks = blocks; self.variables = variables; self.settings = settings
         self.actionState = actionState
     }
     public func validated() throws -> Self {
-        guard schemaVersion == 1 else { throw DocumentError.unsupportedVersion(schemaVersion) }
+        guard schemaVersion == Self.currentSchemaVersion else { throw DocumentError.unsupportedVersion(schemaVersion) }
         _ = try actionState?.validated()
         _ = try settings.camera3D?.validated()
         guard Set(blocks.map(\.id)).count == blocks.count else { throw DocumentError.invalid("Block identifiers must be unique") }
@@ -110,6 +114,7 @@ public struct WorkspaceDocument: Codable, Identifiable, Equatable, Sendable {
         let columns = settings.notebookColumns ?? 1
         guard (1...4).contains(columns) else { throw DocumentError.invalid("Notebook columns must be 1...4") }
         for block in blocks {
+            _ = try block.statisticalPlot?.validated()
             if let interaction = block.interaction {
                 guard [.plot2D, .plot3D].contains(block.kind) else { throw DocumentError.invalid("Plot interactions require a graph block") }
                 _ = try interaction.validated()
@@ -137,11 +142,17 @@ public struct WorkspaceDocument: Codable, Identifiable, Equatable, Sendable {
     }
 }
 public enum DocumentError: Error, LocalizedError, Sendable {
+    case invalidVersionHeader
     case invalid(String), unsupportedVersion(Int), conflict(expected: UUID, actual: UUID), exists(String), missing(String)
     public var errorDescription: String? {
         switch self {
         case .invalid(let message): return message
-        case .unsupportedVersion(let version): return "Document schema \(version) is newer than this reader supports"
+        case .invalidVersionHeader: return "A workspace must declare an integer schemaVersion."
+        case .unsupportedVersion(let version):
+            if version > WorkspaceDocument.currentSchemaVersion {
+                return "Document schema \(version) is newer than this reader supports"
+            }
+            return "Document schema \(version) is unsupported. This reader supports schema \(WorkspaceDocument.currentSchemaVersion)."
         case .conflict(let expected, let actual): return "External changes detected; expected revision \(expected), found \(actual). Reload before saving."
         case .exists(let path): return "A file already exists at \(path)"
         case .missing(let path): return "No document exists at \(path)"

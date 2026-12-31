@@ -1,0 +1,98 @@
+{
+  "schemaVersion": 1,
+  "recordedUTC": "2026-12-31T09:09:31.767728+00:00",
+  "version": {
+    "major": 0,
+    "minor": 1,
+    "patch": 0,
+    "prerelease": [
+      "beta",
+      "1"
+    ],
+    "build": 65,
+    "product": "Axiom",
+    "marketing": "0.1.0",
+    "semver": "0.1.0-beta.1",
+    "tag": "v0.1.0-beta.1",
+    "title": "Axiom 0.1.0 Beta 1",
+    "channel": "beta"
+  },
+  "branch": "codex/cloud-computation-20261231",
+  "parentCommit": "d7befd540d192cfc92e329857e00da1233977a6c",
+  "sourceFingerprint": "e0ee1c9e2e9190b7356bcccbb148160eee66c7e934ad414178256b2d4da8b8e5",
+  "platform": "Linux x86_64",
+  "swift": "Swift version 6.2 (swift-6.2-RELEASE)\nTarget: x86_64-unknown-linux-gnu",
+  "commands": [
+    "swift test --parallel --filter 'Geometry|LinearProjection|WorkspaceLinear|Segment|Constraint|ArcIntersection|WorkspaceRegression' --xunit-output artifacts/linear-extended.xml",
+    "swift build --product axiom",
+    "swift build --product axiom-mcp",
+    "python3 script/test_geometry_linear_projection_reference.py",
+    "python3 script/test_geometry_constraint_residual_reference.py",
+    "python3 script/test_planar_geometry_reference.py",
+    "python3 script/test_geometry_measurement_reference.py",
+    "python3 script/test_arc_intersections_reference.py"
+  ],
+  "summary": "Integrated f8398f5 with four additional raw-coordinate cases. Preserved the exact 14 earlier requests and error codes. The half-minimum must return resource_limit and both specific range message fragments. Linux passed 191 XCTest, four Swift Testing cases, both adapters at 18/18, and the original 17, 20, 152 and closed-arc references.",
+  "details": {
+    "merged": "f8398f5470cb8ed2af008f165282b17231da47f9",
+    "preservedOriginalCases": 14
+  },
+  "nativeUIExecuted": false,
+  "releaseAcceptance": "pending",
+  "requirements": {
+    "GEO-002": "Stored huge, tiny and opposite endpoints including a strictly nonexact ordinary line.",
+    "GEO-004": "Unrepresentable glider still requires the original resource_limit, with additional diagnostic checks."
+  },
+  "files": [
+    {
+      "path": "artifacts/linear-extended.xml",
+      "bytes": 31518,
+      "sha256": "54550b24cae315ced1c0eba8636fb8a67311d533c3dc9176f5c8204884f3b142"
+    },
+    {
+      "path": "artifacts/linear-extended-swift-testing.xml",
+      "bytes": 735,
+      "sha256": "90d0dc8c1e58043372cab791c4a309af6c75d52486a16a1ceac93101128780e0"
+    },
+    {
+      "path": "artifacts/geometry-measurement/LinearReferenceResults.json",
+      "bytes": 138555,
+      "sha256": "4894758d595f6f97e672428cf860fcf1d5381be8051492a6603a7bdad1f12e32"
+    },
+    {
+      "path": "artifacts/geometry-measurement/ResidualReferenceResults.json",
+      "bytes": 160811,
+      "sha256": "a8a329bfee9322e46c8a75ca415c89a608358dcd5215f58344dd662a971309a8"
+    },
+    {
+      "path": "artifacts/geometry-measurement/ReferenceResults.json",
+      "bytes": 74780,
+      "sha256": "b361532ff5622396eb7642259752b8bafef2bc8b6bc58be7905a69d8a6b75835"
+    },
+    {
+      "path": "artifacts/planar-geometry/ReferenceResults.json",
+      "bytes": 623700,
+      "sha256": "06c5440cd98860241169e7c36f5f7e1f0644cc6ffaee8592c7b307b1ecef63cc"
+    },
+    {
+      "path": "artifacts/arc-intersections/ReferenceResults.json",
+      "bytes": 309185,
+      "sha256": "de2d17336c011e7ae722e7b9274100cedb865d05ad10fb58e6d0189e6256486b"
+    },
+    {
+      "path": "Docs/Evidence/GeometryLinear-FirstFix/Summary.json",
+      "bytes": 2407,
+      "sha256": "df1560620c6899c6a9e18177e1af496904f94540ef7d35d0a5e786e2dd03b3f6"
+    },
+    {
+      "path": "logs/linear-extended-first.log",
+      "bytes": 25662,
+      "sha256": "ff7e97f2edc3aa5d09f6895627f3e43a9a4a8980b8bc4369b4a26a329462e539"
+    }
+  ],
+  "archive": {
+    "path": "Docs/Evidence/Cloud-StoredLineInputs65.zip",
+    "sha256": "8e76fe5f6b157035971e0834b6226add29c0f704ad1728eb63be6c822875570c",
+    "bytes": 86834
+  }
+}

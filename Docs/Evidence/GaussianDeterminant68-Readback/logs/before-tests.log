@@ -1,0 +1,178 @@
+[0/1] Planning build
+Building for debugging...
+[0/30] Write sources
+[1/30] Write swift-version--23A3961722F85CA1.txt
+[3/11] Emitting module AxiomAutomationTests
+[4/11] Compiling AxiomAutomationTests ComplexMatrixInverseTests.swift
+/workspace/Axiom/Tests/AxiomAutomationTests/ComplexMatrixInverseTests.swift:94:102: warning: '-5e-309' underflows and loses precision during conversion to 'Double'
+ 92 |     func testExtremeFiniteComponentsAndSmallestNonzeroComponent() throws {
+ 93 |         let engine = engine()
+ 94 |         try assertMatrix(engine.evaluate("inverse(matrix([[complex(1e308,1e308)]]))"), [[5e-309]], [[-5e-309]])
+    |                                                                                                      `- warning: '-5e-309' underflows and loses precision during conversion to 'Double'
+ 95 |         try assertMatrix(engine.evaluate("inverse(matrix([[complex(1e-308,1e-308)]]))"), [[5e307]], [[-5e307]])
+ 96 |         var bound = engine
+
+/workspace/Axiom/Tests/AxiomAutomationTests/ComplexMatrixInverseTests.swift:94:90: warning: '5e-309' underflows and loses precision during conversion to 'Double'
+ 92 |     func testExtremeFiniteComponentsAndSmallestNonzeroComponent() throws {
+ 93 |         let engine = engine()
+ 94 |         try assertMatrix(engine.evaluate("inverse(matrix([[complex(1e308,1e308)]]))"), [[5e-309]], [[-5e-309]])
+    |                                                                                          `- warning: '5e-309' underflows and loses precision during conversion to 'Double'
+ 95 |         try assertMatrix(engine.evaluate("inverse(matrix([[complex(1e-308,1e-308)]]))"), [[5e307]], [[-5e307]])
+ 96 |         var bound = engine
+[5/12] Wrapping AST for AxiomAutomationTests for debugging
+[6/12] /workspace/Axiom/.build/x86_64-unknown-linux-gnu/debug/AxiomPackageDiscoveredTests.derived/all-discovered-tests.swift
+[7/13] Write sources
+[9/22] Compiling AxiomPackageDiscoveredTests AxiomDocumentTests.swift
+[10/22] Compiling AxiomPackageDiscoveredTests AxiomGeometryTests.swift
+[11/22] Compiling AxiomPackageDiscoveredTests AxiomPlotTests.swift
+[12/22] Compiling AxiomPackageDiscoveredTests AxiomRecognitionTests.swift
+[13/22] Compiling AxiomPackageDiscoveredTests AxiomMathTests.swift
+[14/22] Compiling AxiomPackageDiscoveredTests AxiomNumericsTests.swift
+[15/24] Compiling AxiomPackageDiscoveredTests AxiomVersionTests.swift
+[16/24] Compiling AxiomPackageDiscoveredTests all-discovered-tests.swift
+[17/24] Emitting module AxiomPackageDiscoveredTests
+[18/24] Compiling AxiomPackageDiscoveredTests AxiomAppTests.swift
+[19/24] Compiling AxiomPackageDiscoveredTests AxiomAutomationTests.swift
+[20/25] /workspace/Axiom/.build/x86_64-unknown-linux-gnu/debug/AxiomPackageTests.derived/runner.swift
+[21/26] Write sources
+[22/26] Wrapping AST for AxiomPackageDiscoveredTests for debugging
+[24/28] Emitting module AxiomPackageTests
+[25/28] Compiling AxiomPackageTests runner.swift
+[26/28] Write Objects.LinkFileList
+[27/28] Linking AxiomPackageTests.xctest
+Build complete! (7.06s)
+[1/30] Testing AxiomNumericsTests.MatrixRangeReplayTests/testInconsistencyIsDecidedBeforeProjectingUnrepresentableCoordinates
+[2/30] Testing AxiomNumericsTests.MatrixRangeReplayTests/testRestorationIsOnlyRequiredForRequestedCoordinates
+[3/30] Testing AxiomNumericsTests.MatrixRangeReplayTests/testRestoredSmallestCoordinateSurvivesAndUnrepresentableCoordinatesFail
+[4/30] Testing AxiomNumericsTests.MatrixRangeReplayTests/testCancellationReachesOriginalInputReplay
+[5/30] Testing AxiomNumericsTests.MatrixRangeReplayTests/testExactReplayKeepsRelativePivotAndConsistencyThresholds
+[6/30] Testing AxiomNumericsTests.MatrixRangeReplayTests/testRetainsOffDiagonalInformationBeforeRestoringUnits
+[7/30] Testing AxiomAutomationTests.ComplexMatrixInverseTests/testExactRealCellsAreNotProjectedBeforeComplexInversion
+[8/30] Testing AxiomAutomationTests.ComplexMatrixInverseTests/testExpandedDenseWorkBudgetIsReportedExplicitly
+[9/30] Testing AxiomAutomationTests.ComplexMatrixInverseTests/testNondiagonalAndDenseGaussianRationalInverses
+[10/30] Testing AxiomAutomationTests.ComplexMatrixInverseTests/testExtremeFiniteComponentsAndSmallestNonzeroComponent
+[11/30] Testing AxiomAutomationTests.ComplexMatrixInverseTests/testScalarAndComplexDiagonalInverses
+[12/30] Testing AxiomNumericsTests.SmallEigenTests/testIndependentClosedFormEigenvaluesAndNormalizedVectors
+[13/30] Testing AxiomNumericsTests.SmallEigenTests/testOriginalNonzeroDiagonalRootsAndStructuredCancellation
+[14/30] Testing AxiomAutomationTests.ComplexMatrixInverseTests/testCancellationRemainsCancellation
+[15/30] Testing AxiomAutomationTests.ComplexMatrixInverseTests/testScalarZeroOrientationsAreRetainedWhereDefinedByTheInput
+[16/30] Testing AxiomAutomationTests.ComplexMatrixInverseTests/testStructuredOperationPowersAndUserFunctionsShareTheInverse
+[17/30] Testing AxiomAutomationTests.ComplexMatrixInverseTests/testSingularDimensionsAndRepresentabilityHaveDistinctErrors
+[18/30] Testing AxiomAutomationTests.MatrixBridgeTests/testComplexBackendInputIsRejectedWithoutDroppingImaginaryParts
+[19/30] Testing AxiomAutomationTests.MatrixBridgeTests/testApproximateNullspaceReturnsIndependentColumnBasis
+[20/30] Testing AxiomAutomationTests.MatrixBridgeTests/testApproximateBackendKeepsScaledRowsAndTypedOutput
+[21/30] Testing AxiomAutomationTests.MatrixBridgeTests/testInstallingBackendPreservesExactDeterminantAndInverse
+[22/30] Testing AxiomAutomationTests.ComplexMatrixInverseTests/testUnselectedSingularBranchIsNotEvaluated
+[23/30] Testing AxiomAutomationTests.MatrixBridgeTests/testDocumentAndAgentEvaluationShareTypedMatrixMultiplication
+[24/30] Testing AxiomAutomationTests.MatrixBridgeTests/testComplexEigenvectorsAreTypedColumnsPairedWithEigenvalues
+[25/30] Testing AxiomAutomationTests.MatrixBridgeTests/testNativeSVDAndPseudoinverseReturnTypedResults
+[26/30] Testing AxiomAutomationTests.MatrixExpressionTests/testExactLinearSystemsDistinguishUniqueInfiniteAndInconsistent
+[27/30] Testing AxiomAutomationTests.MatrixExpressionTests/testProfessionalPrecisionRetainsTypedMatricesAndLazyScalarDependencies
+[28/30] Testing AxiomAutomationTests.MatrixExpressionTests/testSourceMatrixToolsPreserveFractionsAndTheirArithmeticLabel
+[29/30] Testing AxiomAutomationTests.MatrixExpressionTests/testMathMLAndLaTeXMatrixRoundtripKeepsMatrixSemantics
+[30/30] Testing AxiomAutomationTests.ComplexMatrixInverseTests/testOriginalMaximumDimensionIsNotHalvedByInternalRealBlocks
+Test Suite 'Selected tests' started at 2026-12-31 21:22:53.265
+Test Suite 'ComplexMatrixInverseTests' started at 2026-12-31 21:22:53.267
+Test Case 'ComplexMatrixInverseTests.testExactRealCellsAreNotProjectedBeforeComplexInversion' started at 2026-12-31 21:22:53.267
+<EXPR>:0: error: ComplexMatrixInverseTests.testExactRealCellsAreNotProjectedBeforeComplexInversion : threw error "unsupported("This numerical matrix backend accepts real entries; complex matrix elimination and decomposition require a complex backend.")"
+Test Case 'ComplexMatrixInverseTests.testExactRealCellsAreNotProjectedBeforeComplexInversion' failed (0.021 seconds)
+Test Suite 'ComplexMatrixInverseTests' failed at 2026-12-31 21:22:53.288
+	 Executed 1 test, with 1 failure (1 unexpected) in 0.021 (0.021) seconds
+Test Suite 'Selected tests' failed at 2026-12-31 21:22:53.288
+	 Executed 1 test, with 1 failure (1 unexpected) in 0.021 (0.021) seconds
+
+Test Suite 'Selected tests' started at 2026-12-31 21:22:53.286
+Test Suite 'ComplexMatrixInverseTests' started at 2026-12-31 21:22:53.287
+Test Case 'ComplexMatrixInverseTests.testExpandedDenseWorkBudgetIsReportedExplicitly' started at 2026-12-31 21:22:53.287
+/workspace/Axiom/Tests/AxiomAutomationTests/ComplexMatrixInverseTests.swift:145: error: ComplexMatrixInverseTests.testExpandedDenseWorkBudgetIsReportedExplicitly : failed - Expanded work must report a resource limit, not a dimension/singularity result: unsupported("This numerical matrix backend accepts real entries; complex matrix elimination and decomposition require a complex backend.")
+Test Case 'ComplexMatrixInverseTests.testExpandedDenseWorkBudgetIsReportedExplicitly' failed (0.006 seconds)
+Test Suite 'ComplexMatrixInverseTests' failed at 2026-12-31 21:22:53.293
+	 Executed 1 test, with 1 failure (0 unexpected) in 0.006 (0.006) seconds
+Test Suite 'Selected tests' failed at 2026-12-31 21:22:53.293
+	 Executed 1 test, with 1 failure (0 unexpected) in 0.006 (0.006) seconds
+
+Test Suite 'Selected tests' started at 2026-12-31 21:22:53.316
+Test Suite 'ComplexMatrixInverseTests' started at 2026-12-31 21:22:53.317
+Test Case 'ComplexMatrixInverseTests.testNondiagonalAndDenseGaussianRationalInverses' started at 2026-12-31 21:22:53.317
+<EXPR>:0: error: ComplexMatrixInverseTests.testNondiagonalAndDenseGaussianRationalInverses : threw error "unsupported("This numerical matrix backend accepts real entries; complex matrix elimination and decomposition require a complex backend.")"
+Test Case 'ComplexMatrixInverseTests.testNondiagonalAndDenseGaussianRationalInverses' failed (0.004 seconds)
+Test Suite 'ComplexMatrixInverseTests' failed at 2026-12-31 21:22:53.321
+	 Executed 1 test, with 1 failure (1 unexpected) in 0.004 (0.004) seconds
+Test Suite 'Selected tests' failed at 2026-12-31 21:22:53.321
+	 Executed 1 test, with 1 failure (1 unexpected) in 0.004 (0.004) seconds
+
+Test Suite 'Selected tests' started at 2026-12-31 21:22:53.321
+Test Suite 'ComplexMatrixInverseTests' started at 2026-12-31 21:22:53.322
+Test Case 'ComplexMatrixInverseTests.testExtremeFiniteComponentsAndSmallestNonzeroComponent' started at 2026-12-31 21:22:53.322
+<EXPR>:0: error: ComplexMatrixInverseTests.testExtremeFiniteComponentsAndSmallestNonzeroComponent : threw error "unsupported("This numerical matrix backend accepts real entries; complex matrix elimination and decomposition require a complex backend.")"
+Test Case 'ComplexMatrixInverseTests.testExtremeFiniteComponentsAndSmallestNonzeroComponent' failed (0.006 seconds)
+Test Suite 'ComplexMatrixInverseTests' failed at 2026-12-31 21:22:53.328
+	 Executed 1 test, with 1 failure (1 unexpected) in 0.006 (0.006) seconds
+Test Suite 'Selected tests' failed at 2026-12-31 21:22:53.328
+	 Executed 1 test, with 1 failure (1 unexpected) in 0.006 (0.006) seconds
+
+Test Suite 'Selected tests' started at 2026-12-31 21:22:53.357
+Test Suite 'ComplexMatrixInverseTests' started at 2026-12-31 21:22:53.359
+Test Case 'ComplexMatrixInverseTests.testScalarAndComplexDiagonalInverses' started at 2026-12-31 21:22:53.359
+<EXPR>:0: error: ComplexMatrixInverseTests.testScalarAndComplexDiagonalInverses : threw error "unsupported("This numerical matrix backend accepts real entries; complex matrix elimination and decomposition require a complex backend.")"
+Test Case 'ComplexMatrixInverseTests.testScalarAndComplexDiagonalInverses' failed (0.007 seconds)
+Test Suite 'ComplexMatrixInverseTests' failed at 2026-12-31 21:22:53.366
+	 Executed 1 test, with 1 failure (1 unexpected) in 0.007 (0.007) seconds
+Test Suite 'Selected tests' failed at 2026-12-31 21:22:53.366
+	 Executed 1 test, with 1 failure (1 unexpected) in 0.007 (0.007) seconds
+
+Test Suite 'Selected tests' started at 2026-12-31 21:22:53.398
+Test Suite 'ComplexMatrixInverseTests' started at 2026-12-31 21:22:53.400
+Test Case 'ComplexMatrixInverseTests.testScalarZeroOrientationsAreRetainedWhereDefinedByTheInput' started at 2026-12-31 21:22:53.400
+<EXPR>:0: error: ComplexMatrixInverseTests.testScalarZeroOrientationsAreRetainedWhereDefinedByTheInput : threw error "unsupported("This numerical matrix backend accepts real entries; complex matrix elimination and decomposition require a complex backend.")"
+Test Case 'ComplexMatrixInverseTests.testScalarZeroOrientationsAreRetainedWhereDefinedByTheInput' failed (0.008 seconds)
+Test Suite 'ComplexMatrixInverseTests' failed at 2026-12-31 21:22:53.407
+	 Executed 1 test, with 1 failure (1 unexpected) in 0.008 (0.008) seconds
+Test Suite 'Selected tests' failed at 2026-12-31 21:22:53.407
+	 Executed 1 test, with 1 failure (1 unexpected) in 0.008 (0.008) seconds
+
+Test Suite 'Selected tests' started at 2026-12-31 21:22:53.409
+Test Suite 'ComplexMatrixInverseTests' started at 2026-12-31 21:22:53.410
+Test Case 'ComplexMatrixInverseTests.testStructuredOperationPowersAndUserFunctionsShareTheInverse' started at 2026-12-31 21:22:53.410
+<EXPR>:0: error: ComplexMatrixInverseTests.testStructuredOperationPowersAndUserFunctionsShareTheInverse : threw error "unsupported("This numerical matrix backend accepts real entries; complex matrix elimination and decomposition require a complex backend.")"
+Test Case 'ComplexMatrixInverseTests.testStructuredOperationPowersAndUserFunctionsShareTheInverse' failed (0.009 seconds)
+Test Suite 'ComplexMatrixInverseTests' failed at 2026-12-31 21:22:53.419
+	 Executed 1 test, with 1 failure (1 unexpected) in 0.009 (0.009) seconds
+Test Suite 'Selected tests' failed at 2026-12-31 21:22:53.420
+	 Executed 1 test, with 1 failure (1 unexpected) in 0.009 (0.009) seconds
+
+Test Suite 'Selected tests' started at 2026-12-31 21:22:53.409
+Test Suite 'ComplexMatrixInverseTests' started at 2026-12-31 21:22:53.410
+Test Case 'ComplexMatrixInverseTests.testSingularDimensionsAndRepresentabilityHaveDistinctErrors' started at 2026-12-31 21:22:53.410
+/workspace/Axiom/Tests/AxiomAutomationTests/ComplexMatrixInverseTests.swift:87: error: ComplexMatrixInverseTests.testSingularDimensionsAndRepresentabilityHaveDistinctErrors : XCTAssertEqual failed: ("Optional("unsupported_operation")") is not equal to ("Optional("domain_error")") - 
+/workspace/Axiom/Tests/AxiomAutomationTests/ComplexMatrixInverseTests.swift:87: error: ComplexMatrixInverseTests.testSingularDimensionsAndRepresentabilityHaveDistinctErrors : XCTAssertEqual failed: ("Optional("unsupported_operation")") is not equal to ("Optional("dimension_mismatch")") - 
+Test Case 'ComplexMatrixInverseTests.testSingularDimensionsAndRepresentabilityHaveDistinctErrors' failed (0.011 seconds)
+Test Suite 'ComplexMatrixInverseTests' failed at 2026-12-31 21:22:53.421
+	 Executed 1 test, with 2 failures (0 unexpected) in 0.011 (0.011) seconds
+Test Suite 'Selected tests' failed at 2026-12-31 21:22:53.421
+	 Executed 1 test, with 2 failures (0 unexpected) in 0.011 (0.011) seconds
+
+Test Suite 'Selected tests' started at 2026-12-31 21:22:53.397
+Test Suite 'ComplexMatrixInverseTests' started at 2026-12-31 21:22:53.398
+Test Case 'ComplexMatrixInverseTests.testUnselectedSingularBranchIsNotEvaluated' started at 2026-12-31 21:22:53.398
+<EXPR>:0: error: ComplexMatrixInverseTests.testUnselectedSingularBranchIsNotEvaluated : threw error "unsupported("This numerical matrix backend accepts real entries; complex matrix elimination and decomposition require a complex backend.")"
+Test Case 'ComplexMatrixInverseTests.testUnselectedSingularBranchIsNotEvaluated' failed (0.104 seconds)
+Test Suite 'ComplexMatrixInverseTests' failed at 2026-12-31 21:22:53.503
+	 Executed 1 test, with 1 failure (1 unexpected) in 0.104 (0.104) seconds
+Test Suite 'Selected tests' failed at 2026-12-31 21:22:53.503
+	 Executed 1 test, with 1 failure (1 unexpected) in 0.104 (0.104) seconds
+
+Test Suite 'Selected tests' started at 2026-12-31 21:22:53.342
+Test Suite 'ComplexMatrixInverseTests' started at 2026-12-31 21:22:53.343
+Test Case 'ComplexMatrixInverseTests.testOriginalMaximumDimensionIsNotHalvedByInternalRealBlocks' started at 2026-12-31 21:22:53.343
+<EXPR>:0: error: ComplexMatrixInverseTests.testOriginalMaximumDimensionIsNotHalvedByInternalRealBlocks : threw error "unsupported("This numerical matrix backend accepts real entries; complex matrix elimination and decomposition require a complex backend.")"
+Test Case 'ComplexMatrixInverseTests.testOriginalMaximumDimensionIsNotHalvedByInternalRealBlocks' failed (1.156 seconds)
+Test Suite 'ComplexMatrixInverseTests' failed at 2026-12-31 21:22:54.499
+	 Executed 1 test, with 1 failure (1 unexpected) in 1.156 (1.156) seconds
+Test Suite 'Selected tests' failed at 2026-12-31 21:22:54.499
+	 Executed 1 test, with 1 failure (1 unexpected) in 1.156 (1.156) seconds
+
+◇ Test run started.
+↳ Testing Library Version: 6.2 (3fdabe5392108d8)
+↳ Target Platform: x86_64-unknown-linux-gnu
+✔ Test run with 0 tests in 0 suites passed after 0.001 seconds.

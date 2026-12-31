@@ -108,17 +108,22 @@ struct Plot3DView: View {
                 .accessibilityLabel("三维数学图像")
                 .accessibilityValue("\(snapshot.meshes.count) 个曲面，\(snapshot.curves.count) 条空间曲线，\(snapshot.meshes.reduce(0) { $0 + $1.mesh.triangles.count }) 个三角面")
                 .accessibilityHint("方向键旋转，或使用相机菜单中的旋转与缩放命令。图形数据可通过 Agent 接口读取。")
-                .overlay(alignment: .bottomLeading) {
-                    if !displayedDiagnostics.isEmpty {
-                        ScrollView {
-                            VStack(alignment: .leading, spacing: 4) {
-                                ForEach(displayedDiagnostics, id: \.self) { Text($0).font(.caption).textSelection(.enabled) }
-                            }.padding(10)
+            if !displayedDiagnostics.isEmpty {
+                Divider()
+                ScrollView {
+                    VStack(alignment: .leading, spacing: 3) {
+                        ForEach(displayedDiagnostics, id: \.self) { diagnostic in
+                            Text(diagnostic).textSelection(.enabled)
+                                .accessibilityIdentifier("workspace.plot3d.diagnostic")
                         }
-                        .frame(maxHeight: 150)
-                        .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 8)).padding(10)
                     }
+                    .font(.caption)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .padding(.horizontal, 10).padding(.vertical, 4)
                 }
+                .scrollBounceBehavior(.basedOnSize)
+                .frame(height: CGFloat(min(5, displayedDiagnostics.count) * 20 + 10))
+            }
         }
         .task(id: geometryInput) { await render() }
         .onDisappear { interactionWorker?.cancel() }
@@ -178,17 +183,23 @@ struct Plot3DView: View {
             let space: PlotCoordinateSpace3D
             do { space = try PlotCoordinateSpace3D(settings: settings); result.space = space }
             catch { result.errors.append(error.localizedDescription); return result }
-            for block in document.blocks where block.enabled && block.kind == .plot3D && !block.source.isEmpty {
+            let graphs = document.blocks.filter { $0.enabled && $0.kind == .plot3D && !$0.source.isEmpty }
+            guard !graphs.isEmpty else { return result }
+            // One captured set of definitions per render, shared by every
+            // block. Never cache it across revisions or other documents.
+            let definitions = Result { try WorkspaceEvaluator.makeEngine(document).0 }
+            for block in graphs {
                 if Task.isCancelled { break }
                 do {
                     let title = block.title.isEmpty ? block.source : block.title
                     let warnings: [String]
+                    let engine = try definitions.get()
                     let isPrimitive: Bool
                     if block.plotKind == "primitive" { isPrimitive = true }
-                    else { isPrimitive = try WorkspacePrimitivePlotter.matches(source: block.source, document: document) }
+                    else { isPrimitive = try WorkspacePrimitivePlotter.matches(source: block.source, document: document, preparedEngine: engine) }
                     if isPrimitive {
-                        let primitives = try WorkspacePrimitivePlotter.evaluate(source: block.source, document: document, dimension: 3)
-                        let presentation = try NativePrimitivePlotColors.threeDimensional(primitives.series, style: block.style, document: document)
+                        let primitives = try WorkspacePrimitivePlotter.evaluate(source: block.source, document: document, dimension: 3, preparedEngine: engine)
+                        let presentation = try NativePrimitivePlotColors.threeDimensional(primitives.series, style: block.style, document: document, preparedEngine: engine)
                         for member in presentation.visibleMembers {
                             do {
                                 if let curve = member.curve, let colors = member.curveColors {
@@ -206,8 +217,8 @@ struct Plot3DView: View {
                         }
                         warnings = presentation.diagnostics
                     } else if block.plotKind == "curve" {
-                        let series = try WorkspacePlotter.curveSeries3D(source: block.source, document: document, range: settings.xMin...settings.xMax)
-                        let presentation = try NativePlotSeriesColors.curve3D(series, style: block.style, document: document)
+                        let series = try WorkspacePlotter.curveSeries3D(source: block.source, document: document, range: settings.xMin...settings.xMax, preparedEngine: engine)
+                        let presentation = try NativePlotSeriesColors.curve3D(series, style: block.style, document: document, preparedEngine: engine)
                         for member in presentation.visibleMembers {
                             do {
                                 let curve = member.geometry
@@ -221,8 +232,8 @@ struct Plot3DView: View {
                         }
                         warnings = presentation.diagnostics
                     } else if let relation = WorkspacePlotter.relation(block.source), ["<", "<=", ">", ">="].contains(relation.op) {
-                        let series = try WorkspacePlotter.regionSeries3D(source: block.source, document: document, bounds: bounds)
-                        let presentation = try NativePlotSeriesColors.region3D(series, style: block.style, document: document)
+                        let series = try WorkspacePlotter.regionSeries3D(source: block.source, document: document, bounds: bounds, preparedEngine: engine)
+                        let presentation = try NativePlotSeriesColors.region3D(series, style: block.style, document: document, preparedEngine: engine)
                         for member in presentation.visibleMembers {
                             do {
                                 let region = member.geometry
@@ -236,8 +247,8 @@ struct Plot3DView: View {
                         }
                         warnings = presentation.diagnostics
                     } else {
-                        let series = try WorkspacePlotter.meshSeries3D(source: block.source, document: document, bounds: bounds)
-                        let presentation = try NativePlotSeriesColors.mesh3D(series, style: block.style, document: document)
+                        let series = try WorkspacePlotter.meshSeries3D(source: block.source, document: document, bounds: bounds, preparedEngine: engine)
+                        let presentation = try NativePlotSeriesColors.mesh3D(series, style: block.style, document: document, preparedEngine: engine)
                         for member in presentation.visibleMembers {
                             do {
                                 result.meshes.append(RenderedMesh(block: block, mesh: try space.mesh(member.geometry), colors: member.colors, path: member.path))
@@ -286,11 +297,12 @@ private struct NativeSurfaceView: NSViewRepresentable {
         view.backgroundColor = .textBackgroundColor
         view.preferredFramesPerSecond = 120
         view.rendersContinuously = false
-        view.defaultCameraController.inertiaEnabled = true
+        view.applyReduceMotion(context.environment.accessibilityReduceMotion)
         return view
     }
 
     func updateNSView(_ view: NativePlotSceneView, context: Context) {
+        view.applyReduceMotion(context.environment.accessibilityReduceMotion)
         view.onRibbonDiagnostics = onRibbonDiagnostics
         let coordinator = context.coordinator
         coordinator.session.begin = beginInteraction

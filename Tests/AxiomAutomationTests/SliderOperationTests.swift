@@ -53,7 +53,7 @@ final class SliderOperationTests: XCTestCase {
         XCTAssertEqual(disk, output.document)
         XCTAssertEqual(disk.blocks[0].slider?.maximumExpression, "b")
 
-        var connection = MCPConnection(service: service)
+        let connection = MCPConnection(service: service)
         _ = connection.handle(.object(["jsonrpc": .string("2.0"), "id": .number(1), "method": .string("initialize"),
             "params": .object(["protocolVersion": .string("2025-11-25"), "clientInfo": .object(["name": .string("slider-test"), "version": .string("1")]), "capabilities": .object([:])])]))
         _ = connection.handle(.object(["jsonrpc": .string("2.0"), "method": .string("notifications/initialized")]))

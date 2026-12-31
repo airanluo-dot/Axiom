@@ -1,0 +1,476 @@
+{
+  "startedAt": "2026-12-31T13:53:13.791345+00:00",
+  "sourceCommit": "91436f020721b4501ebf97203dd367407fec47cb",
+  "tree": "5e18fbc4cf0e39e4b509055237f410f30b331112",
+  "sourceFingerprint": "dd6a66dd1c06dbfbac5e5cdec413e003720644868e3241138c694524fe9d4d79",
+  "branch": "codex/cloud-computation-20261231",
+  "worktreeChanges": [],
+  "version": {
+    "major": 0,
+    "minor": 1,
+    "patch": 0,
+    "prerelease": [
+      "beta",
+      "1"
+    ],
+    "build": 69,
+    "product": "Axiom",
+    "marketing": "0.1.0",
+    "semver": "0.1.0-beta.1",
+    "tag": "v0.1.0-beta.1",
+    "title": "Axiom 0.1.0 Beta 1",
+    "channel": "beta"
+  },
+  "machine": "Linux x86_64",
+  "swift": "Swift version 6.2 (swift-6.2-RELEASE)\nTarget: x86_64-unknown-linux-gnu",
+  "commands": [
+    {
+      "command": "python3 script/version.py",
+      "simulatedForeignOwner": false,
+      "exit": 0,
+      "seconds": 0.051,
+      "logFile": "00-python3.log",
+      "sha256": "5494021d75a7ad352493ac6ef177199eeb6caf1e2ae6669a15083adf48620089"
+    },
+    {
+      "command": "python3 script/build_native_math.py --check",
+      "simulatedForeignOwner": false,
+      "exit": 0,
+      "seconds": 0.086,
+      "logFile": "01-python3.log",
+      "sha256": "9e6cd21ccd7f85da9060e16740c22db76f5170d26515b54a3deda9ab648e28ff"
+    },
+    {
+      "command": "python3 script/verify_swiftmath.py",
+      "simulatedForeignOwner": false,
+      "exit": 0,
+      "seconds": 0.052,
+      "logFile": "02-python3.log",
+      "sha256": "5531e79bd1c1d0cc1324ce685d19a4ac4948208e7611c0ad3a77406a8c078b94"
+    },
+    {
+      "command": "python3 script/test_native_math.py",
+      "simulatedForeignOwner": false,
+      "exit": 0,
+      "seconds": 7.035,
+      "logFile": "03-python3.log",
+      "sha256": "d1fd49c9acfff422db00951a0d1f95fc9b7787ec9a504457ad792c768ee117fe"
+    },
+    {
+      "command": "python3 script/test_complex_matrix_inverse_native.py",
+      "simulatedForeignOwner": false,
+      "exit": 0,
+      "seconds": 1.31,
+      "logFile": "04-python3.log",
+      "sha256": "b82389d76352a0e82e7f5bd8869b57a1679efc8d2b7aee63ee0c6f0627d17370"
+    },
+    {
+      "command": "python3 script/test_scientific_native.py",
+      "simulatedForeignOwner": false,
+      "exit": 0,
+      "seconds": 0.139,
+      "logFile": "05-python3.log",
+      "sha256": "2b66b6168a77ce4da0fae8023feeb8bc3f7e62ba865bd34f819e33a6562b684e"
+    },
+    {
+      "command": "python3 script/test_inference_native.py",
+      "simulatedForeignOwner": false,
+      "exit": 0,
+      "seconds": 0.15,
+      "logFile": "06-python3.log",
+      "sha256": "0b7b058a724e52ec66f507b07c7d17cada559a33006302d3c4b52155b1a34c9d"
+    },
+    {
+      "command": "python3 script/test_inference_quantile_native.py",
+      "simulatedForeignOwner": false,
+      "exit": 0,
+      "seconds": 0.138,
+      "logFile": "07-python3.log",
+      "sha256": "94fa9804a2527b8c7283f7b7eb787df4a7d05cd0cab59243c156b90db74563a8"
+    },
+    {
+      "command": "python3 script/test_rational_projection_native.py",
+      "simulatedForeignOwner": false,
+      "exit": 0,
+      "seconds": 1.284,
+      "logFile": "08-python3.log",
+      "sha256": "cf7316a3db15f781d449c295c6aa285b71e20bd79ba9cf799460cf13ca260289"
+    },
+    {
+      "command": "python3 script/test_native_student_ui.py --check-configuration",
+      "simulatedForeignOwner": false,
+      "exit": 0,
+      "seconds": 0.057,
+      "logFile": "09-python3.log",
+      "sha256": "441065b27e9193ba7e08c03dc6360efe0a35205881c6b059b446c9692f3baeae"
+    },
+    {
+      "command": "python3 script/test_native_finder_ui.py --check-configuration",
+      "simulatedForeignOwner": false,
+      "exit": 0,
+      "seconds": 0.064,
+      "logFile": "10-python3.log",
+      "sha256": "70baf16cbfb6ecfae7d25645dce1785aee34be289248c475e646edbd6eb8e7ea"
+    },
+    {
+      "command": "python3 script/test_native_finder_evidence.py",
+      "simulatedForeignOwner": false,
+      "exit": 0,
+      "seconds": 0.255,
+      "logFile": "11-python3.log",
+      "sha256": "bf336f4b29762bea8baf0e389a15e4bcdd77a31225fd57b596a66922fcbbeb6d"
+    },
+    {
+      "command": "python3 script/test_native_ui_process.py",
+      "simulatedForeignOwner": false,
+      "exit": 0,
+      "seconds": 0.403,
+      "logFile": "12-python3.log",
+      "sha256": "603a3bd18c683368e0b298af62ead62d7a254a22083250e2fc2bc8fa47a90ff0"
+    },
+    {
+      "command": "python3 script/test_polynomial_factor_candidate.py --installed",
+      "simulatedForeignOwner": false,
+      "exit": 0,
+      "seconds": 0.69,
+      "logFile": "13-python3.log",
+      "sha256": "f1d33137e9c509ac75eeed818da2835cb4cb85f98eee3083f3e1dbb0f1685a18"
+    },
+    {
+      "command": "python3 script/test_polynomial_real_root_count.py",
+      "simulatedForeignOwner": false,
+      "exit": 0,
+      "seconds": 0.445,
+      "logFile": "14-python3.log",
+      "sha256": "6b827d89227f9aded88ff5828467c53d039c833d1829aa0bce5a7909773ed907"
+    },
+    {
+      "command": "python3 script/test_normal_tail_native.py",
+      "simulatedForeignOwner": false,
+      "exit": 0,
+      "seconds": 0.625,
+      "logFile": "15-python3.log",
+      "sha256": "9947f78b1dbcbd5aff9d99b6b0d06a6a28ed104bbbf4e664f0e0d83c2a197701"
+    },
+    {
+      "command": "python3 script/test_native_flint_functions.py",
+      "simulatedForeignOwner": false,
+      "exit": 0,
+      "seconds": 2.021,
+      "logFile": "16-python3.log",
+      "sha256": "4e8349c3328414e195fc1ea896d1d98e6d4a46ca33f8eee262af455817683011"
+    },
+    {
+      "command": "python3 script/check_repository.py",
+      "simulatedForeignOwner": false,
+      "exit": 0,
+      "seconds": 0.12,
+      "logFile": "17-python3.log",
+      "sha256": "d53e93f397580e1d142566cd789879ed05c98616afbea51a6f44b6149c3f1c17"
+    },
+    {
+      "command": "python3 script/test_coverage_gate.py",
+      "simulatedForeignOwner": false,
+      "exit": 0,
+      "seconds": 0.552,
+      "logFile": "18-python3.log",
+      "sha256": "87cf3f1cae59c0d0aa0f35093e778106df07b18e2de100e71a634f813b568d34"
+    },
+    {
+      "command": "python3 script/test_installed_docs.py",
+      "simulatedForeignOwner": false,
+      "exit": 0,
+      "seconds": 0.313,
+      "logFile": "19-python3.log",
+      "sha256": "0aafb8d5681204346c3f78ff91992e3ed6d4fd8c153865372a81c23a7ab1eb2d"
+    },
+    {
+      "command": "python3 script/test_document_file_cleanup.py",
+      "simulatedForeignOwner": false,
+      "exit": 0,
+      "seconds": 0.257,
+      "logFile": "20-python3.log",
+      "sha256": "1213c29ad43a4569faa8212d88b9d8736227784a513c6a96bc9365ae67c6ec2f"
+    },
+    {
+      "command": "python3 script/app_icon.py",
+      "simulatedForeignOwner": false,
+      "exit": 0,
+      "seconds": 0.052,
+      "logFile": "21-python3.log",
+      "sha256": "af1c7a3d8b48111d9e2dec125a207726ae07c70e5e56d09dd3b4f8922322dba6"
+    },
+    {
+      "command": "python3 script/test_release_history.py",
+      "simulatedForeignOwner": false,
+      "exit": 0,
+      "seconds": 0.24,
+      "logFile": "22-python3.log",
+      "sha256": "4c2fbd3e183da1848749209c62772d07dc535689de4e535432e5135e9ec6f922"
+    },
+    {
+      "command": "python3 script/test_native_statistical_ui_controls.py",
+      "simulatedForeignOwner": false,
+      "exit": 0,
+      "seconds": 0.353,
+      "logFile": "23-python3.log",
+      "sha256": "1c109291fba098939c7458cb5d73f0aaa933c7a96067b8c9827afdad0153f174"
+    },
+    {
+      "command": "python3 script/test_native_statistical_settings_controls.py",
+      "simulatedForeignOwner": false,
+      "exit": 0,
+      "seconds": 0.449,
+      "logFile": "24-python3.log",
+      "sha256": "9860d578a99b93ee325f013d4ede1b31b3f8ffce9fc2ce0ac82d6653b93b3915"
+    },
+    {
+      "command": "python3 script/test_native_component_host.py --check-configuration",
+      "simulatedForeignOwner": false,
+      "exit": 0,
+      "seconds": 0.096,
+      "logFile": "25-python3.log",
+      "sha256": "3317e1cc36469fdd38d60950a41eef4a870323440b24a5c3e7034c6200eac22a"
+    },
+    {
+      "command": "python3 script/test_native_component_host.py --self-test",
+      "simulatedForeignOwner": false,
+      "exit": 0,
+      "seconds": 0.352,
+      "logFile": "26-python3.log",
+      "sha256": "675ae32e447256661ae6203d072ff5e144bafefdde9b60cef70083801bc4be47"
+    },
+    {
+      "command": "python3 script/test_rational_partial_fractions_reference.py --check-reference",
+      "simulatedForeignOwner": false,
+      "exit": 0,
+      "seconds": 0.088,
+      "logFile": "27-python3.log",
+      "sha256": "d696e4e9a34e0b12a5a0e8286dc1f9a43f1e7c7fe4457208afc17ea2c81393e5"
+    },
+    {
+      "command": "python3 script/test_distribution.py",
+      "simulatedForeignOwner": false,
+      "exit": 0,
+      "seconds": 0.209,
+      "logFile": "28-python3.log",
+      "sha256": "d258f040b76cc1b6cd82bbaad12bbc86103c5e5b957aab8d6cbed22a0759dcbb"
+    },
+    {
+      "command": "python3 -O script/test_distribution.py",
+      "simulatedForeignOwner": false,
+      "exit": 0,
+      "seconds": 0.536,
+      "logFile": "29-python3.log",
+      "sha256": "8a14fb2c190845b72d6710205a36d5d6bb783a4e2e2985faf4193ca33fb01642"
+    },
+    {
+      "command": "python3 script/test_conic_transform_reference.py --self-test",
+      "simulatedForeignOwner": false,
+      "exit": 0,
+      "seconds": 0.068,
+      "logFile": "30-python3.log",
+      "sha256": "e87f0eb24416aeee6d487f63785f1c3b10c19204bb008c9289d2c01239b8188c"
+    },
+    {
+      "command": "python3 script/test_tone_reference_checker.py",
+      "simulatedForeignOwner": false,
+      "exit": 0,
+      "seconds": 0.095,
+      "logFile": "31-python3.log",
+      "sha256": "e6ec182765cd965f2837d8eeaef5a64af48a104f245cd1a0b7281559194c57c1"
+    },
+    {
+      "command": "python3 script/check_native_raster_xunit.py --self-test",
+      "simulatedForeignOwner": false,
+      "exit": 0,
+      "seconds": 0.043,
+      "logFile": "32-python3.log",
+      "sha256": "657d12c7ab70bfcb35dd0ce9b2efbe2a75c39560259c33ee1a696ea2861756d1"
+    },
+    {
+      "command": "python3 script/test_student_attachments.py",
+      "simulatedForeignOwner": false,
+      "exit": 0,
+      "seconds": 0.034,
+      "logFile": "33-python3.log",
+      "sha256": "6b55558f7177398e70c47d681e657745a63740cb89f2a296757ef3dfc9f4ee5c"
+    },
+    {
+      "command": "python3 script/verify_native_student_document.py --self-test-autosave",
+      "simulatedForeignOwner": false,
+      "exit": 0,
+      "seconds": 0.051,
+      "logFile": "34-python3.log",
+      "sha256": "a2df679b9f3e4cc29e415e9039fa3948a3f064d596f6a7bf71775cd759119f77"
+    },
+    {
+      "command": "python3 script/test_native_student_evidence.py",
+      "simulatedForeignOwner": false,
+      "exit": 0,
+      "seconds": 0.104,
+      "logFile": "35-python3.log",
+      "sha256": "8910c80493bcde5b5cf55ed3cc90393588341f5de19a482965193f2777c25c13"
+    },
+    {
+      "command": "python3 script/test_native_student_artifact_replay.py",
+      "simulatedForeignOwner": false,
+      "exit": 0,
+      "seconds": 0.066,
+      "logFile": "36-python3.log",
+      "sha256": "2983a15ca0e4d1cc15bf1e92a19a40b7e2b96dd1986eec8958c4012be192b9e3"
+    },
+    {
+      "command": "python3 script/test_student_canvas_archive.py",
+      "simulatedForeignOwner": false,
+      "exit": 0,
+      "seconds": 0.251,
+      "logFile": "37-python3.log",
+      "sha256": "5ba2344f7c077537b21b38f58c7f93d225b1d32496accdaf62711f6bc618d4ce"
+    },
+    {
+      "command": "python3 script/test_native_offline.py",
+      "simulatedForeignOwner": false,
+      "exit": 0,
+      "seconds": 0.309,
+      "logFile": "38-python3.log",
+      "sha256": "45e6cabe6375e32cb89a446807acbcfe071294db6a83ef9904bd259740c1ef6d"
+    },
+    {
+      "command": "python3 script/test_native_format_roundtrip.py --self-test",
+      "simulatedForeignOwner": false,
+      "exit": 0,
+      "seconds": 0.078,
+      "logFile": "39-python3.log",
+      "sha256": "36e761a4034ca86a3b5abe086be7f1008187d8ddfe46912931ca2ee1e47a7f9c"
+    },
+    {
+      "command": "swift test --parallel --xunit-output artifacts/portable-tests.xml",
+      "simulatedForeignOwner": false,
+      "exit": 0,
+      "seconds": 137.09,
+      "logFile": "40-swift.log",
+      "sha256": "8eb1cbd24df72b4c6341538e4bdfa40c51bea02dd964f31048613596ec826efb"
+    },
+    {
+      "command": "swift build --product axiom",
+      "simulatedForeignOwner": false,
+      "exit": 0,
+      "seconds": 0.886,
+      "logFile": "41-swift.log",
+      "sha256": "8812550a87abd1f6b63bc2d53f172916f3d23e7765a800698475db08565c054e"
+    },
+    {
+      "command": "swift build --product axiom-mcp",
+      "simulatedForeignOwner": false,
+      "exit": 0,
+      "seconds": 0.396,
+      "logFile": "42-swift.log",
+      "sha256": "58afc21380380e75d79a611f3a3a7a0a7693c3e306637babddd514aa9b0c26a4"
+    },
+    {
+      "command": "python3 script/run_reference_checks.py",
+      "simulatedForeignOwner": false,
+      "exit": 0,
+      "seconds": 150.36,
+      "logFile": "43-python3.log",
+      "sha256": "40e58be03a90c2abdee1d20b491732717dfa69d02322b7634e5430e737eed9a0"
+    }
+  ],
+  "finishedAt": "2026-12-31T13:58:22.247210+00:00",
+  "sourceFingerprintAfter": "dd6a66dd1c06dbfbac5e5cdec413e003720644868e3241138c694524fe9d4d79",
+  "sourceCommitAfter": "91436f020721b4501ebf97203dd367407fec47cb",
+  "worktreeChangesAfter": [],
+  "passed": true,
+  "archive": {
+    "name": "Cloud-clean69-Validation.zip",
+    "sha256": "95ebde3829f718065732e772ecb7dbc4ba87cdc9dbbd442ed920fd5ed936e8e1",
+    "bytes": 2211900
+  },
+  "XCTest": {
+    "tests": 1502,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "SwiftTesting": {
+    "tests": 75,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "referenceSuites": [
+    "script/test_interfaces.py",
+    "script/test_installed_examples_reference.py",
+    "script/test_precision_reference.py",
+    "script/test_rational_projection_reference.py",
+    "script/test_scientific_functions_reference.py",
+    "script/test_linear_algebra_reference.py",
+    "script/test_matrix_operations_reference.py",
+    "script/test_matrix_input_reference.py",
+    "script/test_distribution_moments_reference.py",
+    "script/test_distribution_density_reference.py",
+    "script/test_normal_tail_reference.py",
+    "script/test_normal_interval_reference.py",
+    "script/test_inference_reference.py",
+    "script/test_descriptive_reference.py",
+    "script/test_statistical_plot_fences_reference.py",
+    "script/test_statistical_plot_expressions_reference.py",
+    "script/test_statistical_bin_edges_reference.py",
+    "script/test_statistical_bin_projection_reference.py",
+    "script/test_formula_context_reference.py",
+    "script/test_recognized_latex_reference.py",
+    "script/test_handwriting_diagnostics.py",
+    "script/test_scope_boundary_reference.py",
+    "script/test_exact_geometry_reference.py",
+    "script/test_spatial_entities_reference.py",
+    "script/test_complex_hyperbolic_reference.py",
+    "script/test_complex_elementary_reference.py",
+    "script/test_complex_arithmetic_reference.py",
+    "script/test_polynomial_factor_reference.py",
+    "script/test_native_polynomial_solve_reference.py",
+    "script/test_sturm_zero_root_solve_reference.py",
+    "script/test_rational_partial_fractions_reference.py",
+    "script/test_polynomial_exclusions_reference.py",
+    "script/test_quadratic_projection_reference.py",
+    "script/test_list_control_reference.py",
+    "script/test_conditional_component_shapes.py",
+    "script/test_nested_control_shapes.py",
+    "script/test_collection_control_shapes.py",
+    "script/test_arc_intersections_reference.py",
+    "script/test_conic_precision_reference.py",
+    "script/test_factored_conic_reference.py",
+    "script/test_centered_rank_one_reference.py",
+    "script/test_small_eigen_reference.py",
+    "script/test_planar_geometry_reference.py",
+    "script/test_matrix_quadrature_reference.py",
+    "script/test_inference_quantile_reference.py",
+    "script/test_matrix_range_reference.py",
+    "script/test_radian_reference.py",
+    "script/test_graph_contact_reference.py",
+    "script/test_reciprocal_domain_reference.py",
+    "script/test_elementary_graph_reference.py",
+    "script/test_radian_propagation_reference.py",
+    "script/test_discrete_distribution_reference.py",
+    "script/test_discrete_exact_reference.py",
+    "script/test_geometry_measurement_reference.py",
+    "script/test_geometry_constraint_residual_reference.py",
+    "script/test_geometry_linear_projection_reference.py",
+    "script/test_workspace_radians.py",
+    "script/test_format_roundtrip_reference.py",
+    "script/test_tone_reference.py",
+    "script/test_natural_precision_reference.py",
+    "script/test_conic_transform_reference.py",
+    "script/test_formula_insertion_boundary_reference.py",
+    "script/test_drag_source_reference.py",
+    "script/test_document_list_reference.py",
+    "script/test_statistical_plot_persistence_reference.py",
+    "script/test_document_file_reference.py",
+    "script/test_document_compatibility_reference.py",
+    "script/test_batch_reference.py",
+    "script/test_complex_determinant_reference.py",
+    "script/test_complex_matrix_inverse_reference.py",
+    "script/test_student_workflow.py"
+  ],
+  "scope": "Linux shared correctness and real executable interfaces only. No native app or physical acceptance is established here."
+}

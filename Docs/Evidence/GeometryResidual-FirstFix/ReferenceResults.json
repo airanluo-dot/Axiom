@@ -1,0 +1,3376 @@
+{
+  "schemaVersion": 1,
+  "startedAt": "2026-12-31T08:29:43.360365+00:00",
+  "sourceCommit": "57edf7bed87f7a045921615b48416995621b83ec",
+  "sourceFingerprint": "b1523d5cd631e1704260a5a76c44007c35f6692116224b966e27323c539088ab",
+  "worktreeChanges": [],
+  "system": "Linux",
+  "architecture": "x86_64",
+  "baselineOnly": false,
+  "swiftWasRun": false,
+  "fixture": "Docs/ValidationCases/GeometryConstraintResiduals.json",
+  "entryPointSHA256": "03431f2302b2345b0d2c2b5b11febb9f7a2c3bfa8505480d80468b170f31d7b7",
+  "fixtureSHA256": "032f20ee9620d547502c9e27d7db54769c6abd25893820af90d9a60d557af371",
+  "scriptSHA256": "388437fafbf26e068e2a4e22a5b91fb093792fe0b4795053e3ab1969b36ceee9",
+  "caseCount": 17,
+  "binarySHA256": {
+    "axiom": "a92c962968703907d6c0e3c837d756686f5416828a7b1a381499c4f8386a031a",
+    "axiom-mcp": "647346a8513ab9da3d116fa01fd1c416306da4af20f11131b51c672b0ef9ff55"
+  },
+  "adjacentResourceSHA256": {
+    "Axiom_AxiomDocument.resources/function-plugin.schema.json": "a72a2b298e8de0329c8be5a479232ad7c3ddf2e5e159c4a00813c6562c0d9b32",
+    "Axiom_AxiomDocument.resources/geometry.schema.json": "c2cf45e02d93dfedb2e75f195f3920d266a1c790f08ca8fc411d00fa0d5f6637",
+    "Axiom_AxiomDocument.resources/plot-series.schema.json": "5040c8f84a85dd6364a9231196b16bd4b7f4ae5d0926d39718cf5d80e0d3da0e",
+    "Axiom_AxiomDocument.resources/strokes.schema.json": "cea241c32454bcd975734b93ce1d9ecf42466382c6016609e05a3e881e21183f",
+    "Axiom_AxiomDocument.resources/workspace.schema.json": "0d081bb1ff3485c8fb3bf0e1c4a66ea18067a9e0a24504a2c6e85f8112d7f73d",
+    "Axiom_AxiomVersion.resources/Version.json": "33cb96cd353a100ab870cea335e33f34e1e0cd910731a5473dda8f2801d5ce5d"
+  },
+  "transcripts": {
+    "version": {
+      "command": [
+        "/__w/Axiom/Axiom/.build/x86_64-unknown-linux-gnu/debug/axiom",
+        "--version"
+      ],
+      "stdin": null,
+      "startedAt": "2026-12-31T08:29:43.500785+00:00",
+      "exitCode": 0,
+      "stdout": "{\"build\":\"65\",\"displayName\":\"Axiom 0.1.0 Beta 1\",\"version\":\"0.1.0-beta.1\"}\n",
+      "stderr": "",
+      "finishedAt": "2026-12-31T08:29:43.511298+00:00",
+      "elapsedMilliseconds": 10.504306000001407
+    },
+    "CLI": {
+      "command": [
+        "/__w/Axiom/Axiom/.build/x86_64-unknown-linux-gnu/debug/axiom",
+        "serve"
+      ],
+      "stdin": "{\"operation\": \"geometry\", \"arguments\": {\"op\": \"constraints\", \"geometry\": {\"nodes\": [{\"id\": \"o\", \"label\": \"o\", \"construction\": {\"freePoint\": {\"_0\": {\"x\": 0, \"y\": 0}}}}, {\"id\": \"a\", \"label\": \"a\", \"construction\": {\"freePoint\": {\"_0\": {\"x\": 4.149515568880993e+180, \"y\": 3.8645375230172583e+171}}}}, {\"id\": \"b\", \"label\": \"b\", \"construction\": {\"freePoint\": {\"_0\": {\"x\": 4.149515568880993e+180, \"y\": 0}}}}], \"constraints\": [{\"distance\": {\"first\": \"o\", \"second\": \"a\", \"value\": 4.149515568880993e+180}}]}, \"iterations\": 1, \"tolerance\": 3.432398830065305e+156}}\n{\"operation\": \"geometry\", \"arguments\": {\"op\": \"constraints\", \"geometry\": {\"nodes\": [{\"id\": \"o\", \"label\": \"o\", \"construction\": {\"freePoint\": {\"_0\": {\"x\": 0, \"y\": 0}}}}, {\"id\": \"a\", \"label\": \"a\", \"construction\": {\"freePoint\": {\"_0\": {\"x\": 4.149515568880993e+180, \"y\": 3.8645375230172583e+171}}}}, {\"id\": \"b\", \"label\": \"b\", \"construction\": {\"freePoint\": {\"_0\": {\"x\": 4.149515568880993e+180, \"y\": 0}}}}, {\"id\": \"c\", \"label\": \"c\", \"construction\": {\"circleRadius\": {\"center\": \"o\", \"radius\": 4.149515568880993e+180}}}], \"constraints\": [{\"pointOnCircle\": {\"point\": \"a\", \"circle\": \"c\"}}]}, \"iterations\": 1, \"tolerance\": 3.432398830065305e+156}}\n{\"operation\": \"geometry\", \"arguments\": {\"op\": \"constraints\", \"geometry\": {\"nodes\": [{\"id\": \"o\", \"label\": \"o\", \"construction\": {\"freePoint\": {\"_0\": {\"x\": 0, \"y\": 0}}}}, {\"id\": \"a\", \"label\": \"a\", \"construction\": {\"freePoint\": {\"_0\": {\"x\": 4.149515568880993e+180, \"y\": 3.8645375230172583e+171}}}}, {\"id\": \"b\", \"label\": \"b\", \"construction\": {\"freePoint\": {\"_0\": {\"x\": 4.149515568880993e+180, \"y\": 0}}}}], \"constraints\": [{\"equalLength\": {\"firstStart\": \"o\", \"firstEnd\": \"a\", \"secondStart\": \"o\", \"secondEnd\": \"b\"}}]}, \"iterations\": 1, \"tolerance\": 3.432398830065305e+156}}\n{\"operation\": \"geometry\", \"arguments\": {\"op\": \"constraints\", \"geometry\": {\"nodes\": [{\"id\": \"o\", \"label\": \"o\", \"construction\": {\"freePoint\": {\"_0\": {\"x\": 0, \"y\": 0}}}}, {\"id\": \"a\", \"label\": \"a\", \"construction\": {\"freePoint\": {\"_0\": {\"x\": 1, \"y\": 9.313225746154785e-10}}}}, {\"id\": \"b\", \"label\": \"b\", \"construction\": {\"freePoint\": {\"_0\": {\"x\": 1, \"y\": 0}}}}], \"constraints\": [{\"distance\": {\"first\": \"o\", \"second\": \"a\", \"value\": 1}}]}, \"iterations\": 1, \"tolerance\": 8.271806125530277e-25}}\n{\"operation\": \"geometry\", \"arguments\": {\"op\": \"constraints\", \"geometry\": {\"nodes\": [{\"id\": \"o\", \"label\": \"o\", \"construction\": {\"freePoint\": {\"_0\": {\"x\": 0, \"y\": 0}}}}, {\"id\": \"a\", \"label\": \"a\", \"construction\": {\"freePoint\": {\"_0\": {\"x\": 1, \"y\": 9.313225746154785e-10}}}}, {\"id\": \"b\", \"label\": \"b\", \"construction\": {\"freePoint\": {\"_0\": {\"x\": 1, \"y\": 0}}}}, {\"id\": \"c\", \"label\": \"c\", \"construction\": {\"circleRadius\": {\"center\": \"o\", \"radius\": 1}}}], \"constraints\": [{\"pointOnCircle\": {\"point\": \"a\", \"circle\": \"c\"}}]}, \"iterations\": 1, \"tolerance\": 8.271806125530277e-25}}\n{\"operation\": \"geometry\", \"arguments\": {\"op\": \"constraints\", \"geometry\": {\"nodes\": [{\"id\": \"o\", \"label\": \"o\", \"construction\": {\"freePoint\": {\"_0\": {\"x\": 0, \"y\": 0}}}}, {\"id\": \"a\", \"label\": \"a\", \"construction\": {\"freePoint\": {\"_0\": {\"x\": 1, \"y\": 9.313225746154785e-10}}}}, {\"id\": \"b\", \"label\": \"b\", \"construction\": {\"freePoint\": {\"_0\": {\"x\": 1, \"y\": 0}}}}], \"constraints\": [{\"equalLength\": {\"firstStart\": \"o\", \"firstEnd\": \"a\", \"secondStart\": \"o\", \"secondEnd\": \"b\"}}]}, \"iterations\": 1, \"tolerance\": 8.271806125530277e-25}}\n{\"operation\": \"geometry\", \"arguments\": {\"op\": \"constraints\", \"geometry\": {\"nodes\": [{\"id\": \"o\", \"label\": \"o\", \"construction\": {\"freePoint\": {\"_0\": {\"x\": 0, \"y\": 0}}}}, {\"id\": \"a\", \"label\": \"a\", \"construction\": {\"freePoint\": {\"_0\": {\"x\": 3.054936363499605e-151, \"y\": 2.8451311993408992e-160}}}}, {\"id\": \"b\", \"label\": \"b\", \"construction\": {\"freePoint\": {\"_0\": {\"x\": 3.054936363499605e-151, \"y\": 0}}}}], \"constraints\": [{\"distance\": {\"first\": \"o\", \"second\": \"a\", \"value\": 3.054936363499605e-151}}]}, \"iterations\": 1, \"tolerance\": 2.526984132470122e-175}}\n{\"operation\": \"geometry\", \"arguments\": {\"op\": \"constraints\", \"geometry\": {\"nodes\": [{\"id\": \"o\", \"label\": \"o\", \"construction\": {\"freePoint\": {\"_0\": {\"x\": 0, \"y\": 0}}}}, {\"id\": \"a\", \"label\": \"a\", \"construction\": {\"freePoint\": {\"_0\": {\"x\": 3.054936363499605e-151, \"y\": 2.8451311993408992e-160}}}}, {\"id\": \"b\", \"label\": \"b\", \"construction\": {\"freePoint\": {\"_0\": {\"x\": 3.054936363499605e-151, \"y\": 0}}}}, {\"id\": \"c\", \"label\": \"c\", \"construction\": {\"circleRadius\": {\"center\": \"o\", \"radius\": 3.054936363499605e-151}}}], \"constraints\": [{\"pointOnCircle\": {\"point\": \"a\", \"circle\": \"c\"}}]}, \"iterations\": 1, \"tolerance\": 2.526984132470122e-175}}\n{\"operation\": \"geometry\", \"arguments\": {\"op\": \"constraints\", \"geometry\": {\"nodes\": [{\"id\": \"o\", \"label\": \"o\", \"construction\": {\"freePoint\": {\"_0\": {\"x\": 0, \"y\": 0}}}}, {\"id\": \"a\", \"label\": \"a\", \"construction\": {\"freePoint\": {\"_0\": {\"x\": 3.054936363499605e-151, \"y\": 2.8451311993408992e-160}}}}, {\"id\": \"b\", \"label\": \"b\", \"construction\": {\"freePoint\": {\"_0\": {\"x\": 3.054936363499605e-151, \"y\": 0}}}}], \"constraints\": [{\"equalLength\": {\"firstStart\": \"o\", \"firstEnd\": \"a\", \"secondStart\": \"o\", \"secondEnd\": \"b\"}}]}, \"iterations\": 1, \"tolerance\": 2.526984132470122e-175}}\n{\"operation\": \"geometry\", \"arguments\": {\"op\": \"constraints\", \"geometry\": {\"nodes\": [{\"id\": \"o\", \"label\": \"o\", \"construction\": {\"freePoint\": {\"_0\": {\"x\": 0, \"y\": 0}}}}, {\"id\": \"a\", \"label\": \"a\", \"construction\": {\"freePoint\": {\"_0\": {\"x\": 9.332636185032189e-302, \"y\": 8.691694759794e-311}}}}, {\"id\": \"b\", \"label\": \"b\", \"construction\": {\"freePoint\": {\"_0\": {\"x\": 9.332636185032189e-302, \"y\": 0}}}}], \"constraints\": [{\"distance\": {\"first\": \"o\", \"second\": \"a\", \"value\": 9.332636185032189e-302}}]}, \"iterations\": 1, \"tolerance\": 5e-324}}\n{\"operation\": \"geometry\", \"arguments\": {\"op\": \"constraints\", \"geometry\": {\"nodes\": [{\"id\": \"o\", \"label\": \"o\", \"construction\": {\"freePoint\": {\"_0\": {\"x\": 0, \"y\": 0}}}}, {\"id\": \"a\", \"label\": \"a\", \"construction\": {\"freePoint\": {\"_0\": {\"x\": 9.332636185032189e-302, \"y\": 8.691694759794e-311}}}}, {\"id\": \"b\", \"label\": \"b\", \"construction\": {\"freePoint\": {\"_0\": {\"x\": 9.332636185032189e-302, \"y\": 0}}}}, {\"id\": \"c\", \"label\": \"c\", \"construction\": {\"circleRadius\": {\"center\": \"o\", \"radius\": 9.332636185032189e-302}}}], \"constraints\": [{\"pointOnCircle\": {\"point\": \"a\", \"circle\": \"c\"}}]}, \"iterations\": 1, \"tolerance\": 5e-324}}\n{\"operation\": \"geometry\", \"arguments\": {\"op\": \"constraints\", \"geometry\": {\"nodes\": [{\"id\": \"o\", \"label\": \"o\", \"construction\": {\"freePoint\": {\"_0\": {\"x\": 0, \"y\": 0}}}}, {\"id\": \"a\", \"label\": \"a\", \"construction\": {\"freePoint\": {\"_0\": {\"x\": 9.332636185032189e-302, \"y\": 8.691694759794e-311}}}}, {\"id\": \"b\", \"label\": \"b\", \"construction\": {\"freePoint\": {\"_0\": {\"x\": 9.332636185032189e-302, \"y\": 0}}}}], \"constraints\": [{\"equalLength\": {\"firstStart\": \"o\", \"firstEnd\": \"a\", \"secondStart\": \"o\", \"secondEnd\": \"b\"}}]}, \"iterations\": 1, \"tolerance\": 5e-324}}\n{\"operation\": \"geometry\", \"arguments\": {\"op\": \"constraints\", \"geometry\": {\"nodes\": [{\"id\": \"a\", \"label\": \"a\", \"construction\": {\"freePoint\": {\"_0\": {\"x\": -1.7976931348623157e+308, \"y\": 0}}}}, {\"id\": \"b\", \"label\": \"b\", \"construction\": {\"freePoint\": {\"_0\": {\"x\": 1.7976931348623157e+308, \"y\": 0}}}}, {\"id\": \"c\", \"label\": \"c\", \"construction\": {\"freePoint\": {\"_0\": {\"x\": 0, \"y\": -1.7976931348623157e+308}}}}, {\"id\": \"d\", \"label\": \"d\", \"construction\": {\"freePoint\": {\"_0\": {\"x\": 0, \"y\": 1.7976931348623157e+308}}}}], \"constraints\": [{\"equalLength\": {\"firstStart\": \"a\", \"firstEnd\": \"b\", \"secondStart\": \"c\", \"secondEnd\": \"d\"}}]}, \"iterations\": 1, \"tolerance\": 1e-14}}\n{\"operation\": \"geometry\", \"arguments\": {\"op\": \"constraints\", \"geometry\": {\"nodes\": [{\"id\": \"o\", \"label\": \"o\", \"construction\": {\"freePoint\": {\"_0\": {\"x\": 0, \"y\": 0}}}}, {\"id\": \"p\", \"label\": \"p\", \"construction\": {\"freePoint\": {\"_0\": {\"x\": 2.2250738585072014e-308, \"y\": 5e-324}}}}], \"constraints\": [{\"distance\": {\"first\": \"o\", \"second\": \"p\", \"value\": 2.2250738585072014e-308}}]}, \"iterations\": 1, \"tolerance\": 5e-324}}\n{\"operation\": \"geometry\", \"arguments\": {\"op\": \"constraints\", \"geometry\": {\"nodes\": [{\"id\": \"o\", \"label\": \"o\", \"construction\": {\"freePoint\": {\"_0\": {\"x\": 0, \"y\": 0}}}}, {\"id\": \"p\", \"label\": \"p\", \"construction\": {\"freePoint\": {\"_0\": {\"x\": 2.535813749451193e+271, \"y\": 3.3810849992682576e+271}}}}], \"constraints\": [{\"distance\": {\"first\": \"o\", \"second\": \"p\", \"value\": 4.226356249085322e+271}}]}, \"iterations\": 1, \"tolerance\": 6.991919901971426e+246}}\n{\"operation\": \"geometry\", \"arguments\": {\"op\": \"constraints\", \"geometry\": {\"nodes\": [{\"id\": \"o\", \"label\": \"o\", \"construction\": {\"freePoint\": {\"_0\": {\"x\": 0, \"y\": 0}}}}, {\"id\": \"p\", \"label\": \"p\", \"construction\": {\"freePoint\": {\"_0\": {\"x\": 3, \"y\": 4}}}}], \"constraints\": [{\"distance\": {\"first\": \"o\", \"second\": \"p\", \"value\": 5}}]}, \"iterations\": 1, \"tolerance\": 8.271806125530277e-25}}\n{\"operation\": \"geometry\", \"arguments\": {\"op\": \"constraints\", \"geometry\": {\"nodes\": [{\"id\": \"o\", \"label\": \"o\", \"construction\": {\"freePoint\": {\"_0\": {\"x\": 0, \"y\": 0}}}}, {\"id\": \"p\", \"label\": \"p\", \"construction\": {\"freePoint\": {\"_0\": {\"x\": 2.7997908555096566e-301, \"y\": 3.7330544740128755e-301}}}}], \"constraints\": [{\"distance\": {\"first\": \"o\", \"second\": \"p\", \"value\": 4.666318092516094e-301}}]}, \"iterations\": 1, \"tolerance\": 5e-324}}\n",
+      "startedAt": "2026-12-31T08:29:43.511738+00:00",
+      "exitCode": 0,
+      "stdout": "{\"ok\":true,\"result\":{\"converged\":false,\"document\":{\"constraints\":[{\"distance\":{\"first\":\"o\",\"second\":\"a\",\"value\":4.149515568880993e+180}}],\"nodes\":[{\"construction\":{\"freePoint\":{\"_0\":{\"x\":0,\"y\":0}}},\"id\":\"o\",\"label\":\"o\"},{\"construction\":{\"freePoint\":{\"_0\":{\"x\":4.149515568880993e+180,\"y\":3.8645375230172583e+171}}},\"id\":\"a\",\"label\":\"a\"},{\"construction\":{\"freePoint\":{\"_0\":{\"x\":4.149515568880993e+180,\"y\":0}}},\"id\":\"b\",\"label\":\"b\"}]},\"iterations\":1,\"residuals\":[1.7995655178172786e+162]}}\n{\"ok\":true,\"result\":{\"converged\":false,\"document\":{\"constraints\":[{\"pointOnCircle\":{\"circle\":\"c\",\"point\":\"a\"}}],\"nodes\":[{\"construction\":{\"freePoint\":{\"_0\":{\"x\":0,\"y\":0}}},\"id\":\"o\",\"label\":\"o\"},{\"construction\":{\"freePoint\":{\"_0\":{\"x\":4.149515568880993e+180,\"y\":3.8645375230172583e+171}}},\"id\":\"a\",\"label\":\"a\"},{\"construction\":{\"freePoint\":{\"_0\":{\"x\":4.149515568880993e+180,\"y\":0}}},\"id\":\"b\",\"label\":\"b\"},{\"construction\":{\"circleRadius\":{\"center\":\"o\",\"radius\":4.149515568880993e+180}},\"id\":\"c\",\"label\":\"c\"}]},\"iterations\":1,\"residuals\":[1.7995655178172786e+162]}}\n{\"ok\":true,\"result\":{\"converged\":false,\"document\":{\"constraints\":[{\"equalLength\":{\"firstEnd\":\"a\",\"firstStart\":\"o\",\"secondEnd\":\"b\",\"secondStart\":\"o\"}}],\"nodes\":[{\"construction\":{\"freePoint\":{\"_0\":{\"x\":0,\"y\":0}}},\"id\":\"o\",\"label\":\"o\"},{\"construction\":{\"freePoint\":{\"_0\":{\"x\":4.149515568880993e+180,\"y\":3.8645375230172583e+171}}},\"id\":\"a\",\"label\":\"a\"},{\"construction\":{\"freePoint\":{\"_0\":{\"x\":4.149515568880993e+180,\"y\":0}}},\"id\":\"b\",\"label\":\"b\"}]},\"iterations\":1,\"residuals\":[1.7995655178172786e+162]}}\n{\"ok\":true,\"result\":{\"converged\":false,\"document\":{\"constraints\":[{\"distance\":{\"first\":\"o\",\"second\":\"a\",\"value\":1}}],\"nodes\":[{\"construction\":{\"freePoint\":{\"_0\":{\"x\":2.1683935030044763e-19,\"y\":2.019473820009005e-28}}},\"id\":\"o\",\"label\":\"o\"},{\"construction\":{\"freePoint\":{\"_0\":{\"x\":1,\"y\":9.313225746154785e-10}}},\"id\":\"a\",\"label\":\"a\"},{\"construction\":{\"freePoint\":{\"_0\":{\"x\":1,\"y\":0}}},\"id\":\"b\",\"label\":\"b\"}]},\"iterations\":1,\"residuals\":[2.1684151869375415e-19]}}\n{\"ok\":true,\"result\":{\"converged\":false,\"document\":{\"constraints\":[{\"pointOnCircle\":{\"circle\":\"c\",\"point\":\"a\"}}],\"nodes\":[{\"construction\":{\"freePoint\":{\"_0\":{\"x\":2.1683935030044763e-19,\"y\":2.019473820009005e-28}}},\"id\":\"o\",\"label\":\"o\"},{\"construction\":{\"freePoint\":{\"_0\":{\"x\":1,\"y\":9.313225746154785e-10}}},\"id\":\"a\",\"label\":\"a\"},{\"construction\":{\"freePoint\":{\"_0\":{\"x\":1,\"y\":0}}},\"id\":\"b\",\"label\":\"b\"},{\"construction\":{\"circleRadius\":{\"center\":\"o\",\"radius\":1}},\"id\":\"c\",\"label\":\"c\"}]},\"iterations\":1,\"residuals\":[2.1684151869375415e-19]}}\n{\"ok\":true,\"result\":{\"converged\":false,\"document\":{\"constraints\":[{\"equalLength\":{\"firstEnd\":\"a\",\"firstStart\":\"o\",\"secondEnd\":\"b\",\"secondStart\":\"o\"}}],\"nodes\":[{\"construction\":{\"freePoint\":{\"_0\":{\"x\":0,\"y\":0}}},\"id\":\"o\",\"label\":\"o\"},{\"construction\":{\"freePoint\":{\"_0\":{\"x\":1,\"y\":9.313225746154785e-10}}},\"id\":\"a\",\"label\":\"a\"},{\"construction\":{\"freePoint\":{\"_0\":{\"x\":1,\"y\":0}}},\"id\":\"b\",\"label\":\"b\"}]},\"iterations\":1,\"residuals\":[4.336808689942018e-19]}}\n{\"ok\":true,\"result\":{\"converged\":false,\"document\":{\"constraints\":[{\"distance\":{\"first\":\"o\",\"second\":\"a\",\"value\":3.054936363499605e-151}}],\"nodes\":[{\"construction\":{\"freePoint\":{\"_0\":{\"x\":0,\"y\":0}}},\"id\":\"o\",\"label\":\"o\"},{\"construction\":{\"freePoint\":{\"_0\":{\"x\":3.054936363499605e-151,\"y\":2.8451311993408992e-160}}},\"id\":\"a\",\"label\":\"a\"},{\"construction\":{\"freePoint\":{\"_0\":{\"x\":3.054936363499605e-151,\"y\":0}}},\"id\":\"b\",\"label\":\"b\"}]},\"iterations\":1,\"residuals\":[1.3248674568444952e-169]}}\n{\"ok\":true,\"result\":{\"converged\":false,\"document\":{\"constraints\":[{\"pointOnCircle\":{\"circle\":\"c\",\"point\":\"a\"}}],\"nodes\":[{\"construction\":{\"freePoint\":{\"_0\":{\"x\":0,\"y\":0}}},\"id\":\"o\",\"label\":\"o\"},{\"construction\":{\"freePoint\":{\"_0\":{\"x\":3.054936363499605e-151,\"y\":2.8451311993408992e-160}}},\"id\":\"a\",\"label\":\"a\"},{\"construction\":{\"freePoint\":{\"_0\":{\"x\":3.054936363499605e-151,\"y\":0}}},\"id\":\"b\",\"label\":\"b\"},{\"construction\":{\"circleRadius\":{\"center\":\"o\",\"radius\":3.054936363499605e-151}},\"id\":\"c\",\"label\":\"c\"}]},\"iterations\":1,\"residuals\":[1.3248674568444952e-169]}}\n{\"ok\":true,\"result\":{\"converged\":false,\"document\":{\"constraints\":[{\"equalLength\":{\"firstEnd\":\"a\",\"firstStart\":\"o\",\"secondEnd\":\"b\",\"secondStart\":\"o\"}}],\"nodes\":[{\"construction\":{\"freePoint\":{\"_0\":{\"x\":0,\"y\":0}}},\"id\":\"o\",\"label\":\"o\"},{\"construction\":{\"freePoint\":{\"_0\":{\"x\":3.054936363499605e-151,\"y\":2.8451311993408992e-160}}},\"id\":\"a\",\"label\":\"a\"},{\"construction\":{\"freePoint\":{\"_0\":{\"x\":3.054936363499605e-151,\"y\":0}}},\"id\":\"b\",\"label\":\"b\"}]},\"iterations\":1,\"residuals\":[1.3248674568444952e-169]}}\n{\"ok\":true,\"result\":{\"converged\":false,\"document\":{\"constraints\":[{\"distance\":{\"first\":\"o\",\"second\":\"a\",\"value\":9.332636185032189e-302}}],\"nodes\":[{\"construction\":{\"freePoint\":{\"_0\":{\"x\":0,\"y\":0}}},\"id\":\"o\",\"label\":\"o\"},{\"construction\":{\"freePoint\":{\"_0\":{\"x\":9.332636185032189e-302,\"y\":8.691694759794e-311}}},\"id\":\"a\",\"label\":\"a\"},{\"construction\":{\"freePoint\":{\"_0\":{\"x\":9.332636185032189e-302,\"y\":0}}},\"id\":\"b\",\"label\":\"b\"}]},\"iterations\":1,\"residuals\":[4.0474e-320]}}\n{\"ok\":true,\"result\":{\"converged\":false,\"document\":{\"constraints\":[{\"pointOnCircle\":{\"circle\":\"c\",\"point\":\"a\"}}],\"nodes\":[{\"construction\":{\"freePoint\":{\"_0\":{\"x\":0,\"y\":0}}},\"id\":\"o\",\"label\":\"o\"},{\"construction\":{\"freePoint\":{\"_0\":{\"x\":9.332636185032189e-302,\"y\":8.691694759794e-311}}},\"id\":\"a\",\"label\":\"a\"},{\"construction\":{\"freePoint\":{\"_0\":{\"x\":9.332636185032189e-302,\"y\":0}}},\"id\":\"b\",\"label\":\"b\"},{\"construction\":{\"circleRadius\":{\"center\":\"o\",\"radius\":9.332636185032189e-302}},\"id\":\"c\",\"label\":\"c\"}]},\"iterations\":1,\"residuals\":[4.0474e-320]}}\n{\"error\":{\"code\":\"resource_limit\",\"message\":\"The nonzero real result underflows binary64\"},\"ok\":false}\n{\"ok\":true,\"result\":{\"converged\":true,\"document\":{\"constraints\":[{\"equalLength\":{\"firstEnd\":\"b\",\"firstStart\":\"a\",\"secondEnd\":\"d\",\"secondStart\":\"c\"}}],\"nodes\":[{\"construction\":{\"freePoint\":{\"_0\":{\"x\":-1.7976931348623157e+308,\"y\":0}}},\"id\":\"a\",\"label\":\"a\"},{\"construction\":{\"freePoint\":{\"_0\":{\"x\":1.7976931348623157e+308,\"y\":0}}},\"id\":\"b\",\"label\":\"b\"},{\"construction\":{\"freePoint\":{\"_0\":{\"x\":0,\"y\":-1.7976931348623157e+308}}},\"id\":\"c\",\"label\":\"c\"},{\"construction\":{\"freePoint\":{\"_0\":{\"x\":0,\"y\":1.7976931348623157e+308}}},\"id\":\"d\",\"label\":\"d\"}]},\"iterations\":0,\"residuals\":[0]}}\n{\"error\":{\"code\":\"resource_limit\",\"message\":\"The nonzero real result underflows binary64\"},\"ok\":false}\n{\"ok\":true,\"result\":{\"converged\":true,\"document\":{\"constraints\":[{\"distance\":{\"first\":\"o\",\"second\":\"p\",\"value\":4.226356249085322e+271}}],\"nodes\":[{\"construction\":{\"freePoint\":{\"_0\":{\"x\":0,\"y\":0}}},\"id\":\"o\",\"label\":\"o\"},{\"construction\":{\"freePoint\":{\"_0\":{\"x\":2.535813749451193e+271,\"y\":3.3810849992682576e+271}}},\"id\":\"p\",\"label\":\"p\"}]},\"iterations\":0,\"residuals\":[0]}}\n{\"ok\":true,\"result\":{\"converged\":true,\"document\":{\"constraints\":[{\"distance\":{\"first\":\"o\",\"second\":\"p\",\"value\":5}}],\"nodes\":[{\"construction\":{\"freePoint\":{\"_0\":{\"x\":0,\"y\":0}}},\"id\":\"o\",\"label\":\"o\"},{\"construction\":{\"freePoint\":{\"_0\":{\"x\":3,\"y\":4}}},\"id\":\"p\",\"label\":\"p\"}]},\"iterations\":0,\"residuals\":[0]}}\n{\"ok\":true,\"result\":{\"converged\":true,\"document\":{\"constraints\":[{\"distance\":{\"first\":\"o\",\"second\":\"p\",\"value\":4.666318092516094e-301}}],\"nodes\":[{\"construction\":{\"freePoint\":{\"_0\":{\"x\":0,\"y\":0}}},\"id\":\"o\",\"label\":\"o\"},{\"construction\":{\"freePoint\":{\"_0\":{\"x\":2.7997908555096566e-301,\"y\":3.7330544740128755e-301}}},\"id\":\"p\",\"label\":\"p\"}]},\"iterations\":0,\"residuals\":[0]}}\n",
+      "stderr": "",
+      "finishedAt": "2026-12-31T08:29:45.013665+00:00",
+      "elapsedMilliseconds": 1501.9391670000175
+    },
+    "MCP": {
+      "command": [
+        "/__w/Axiom/Axiom/.build/x86_64-unknown-linux-gnu/debug/axiom-mcp"
+      ],
+      "stdin": "{\"jsonrpc\": \"2.0\", \"id\": \"initialize\", \"method\": \"initialize\", \"params\": {\"protocolVersion\": \"2025-11-25\", \"capabilities\": {}, \"clientInfo\": {\"name\": \"axiom-factor-reference\", \"version\": \"1\"}}}\n{\"jsonrpc\": \"2.0\", \"method\": \"notifications/initialized\"}\n{\"jsonrpc\": \"2.0\", \"id\": \"distance-huge\", \"method\": \"tools/call\", \"params\": {\"name\": \"geometry\", \"arguments\": {\"op\": \"constraints\", \"geometry\": {\"nodes\": [{\"id\": \"o\", \"label\": \"o\", \"construction\": {\"freePoint\": {\"_0\": {\"x\": 0, \"y\": 0}}}}, {\"id\": \"a\", \"label\": \"a\", \"construction\": {\"freePoint\": {\"_0\": {\"x\": 4.149515568880993e+180, \"y\": 3.8645375230172583e+171}}}}, {\"id\": \"b\", \"label\": \"b\", \"construction\": {\"freePoint\": {\"_0\": {\"x\": 4.149515568880993e+180, \"y\": 0}}}}], \"constraints\": [{\"distance\": {\"first\": \"o\", \"second\": \"a\", \"value\": 4.149515568880993e+180}}]}, \"iterations\": 1, \"tolerance\": 3.432398830065305e+156}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"circle-huge\", \"method\": \"tools/call\", \"params\": {\"name\": \"geometry\", \"arguments\": {\"op\": \"constraints\", \"geometry\": {\"nodes\": [{\"id\": \"o\", \"label\": \"o\", \"construction\": {\"freePoint\": {\"_0\": {\"x\": 0, \"y\": 0}}}}, {\"id\": \"a\", \"label\": \"a\", \"construction\": {\"freePoint\": {\"_0\": {\"x\": 4.149515568880993e+180, \"y\": 3.8645375230172583e+171}}}}, {\"id\": \"b\", \"label\": \"b\", \"construction\": {\"freePoint\": {\"_0\": {\"x\": 4.149515568880993e+180, \"y\": 0}}}}, {\"id\": \"c\", \"label\": \"c\", \"construction\": {\"circleRadius\": {\"center\": \"o\", \"radius\": 4.149515568880993e+180}}}], \"constraints\": [{\"pointOnCircle\": {\"point\": \"a\", \"circle\": \"c\"}}]}, \"iterations\": 1, \"tolerance\": 3.432398830065305e+156}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"equal-length-huge\", \"method\": \"tools/call\", \"params\": {\"name\": \"geometry\", \"arguments\": {\"op\": \"constraints\", \"geometry\": {\"nodes\": [{\"id\": \"o\", \"label\": \"o\", \"construction\": {\"freePoint\": {\"_0\": {\"x\": 0, \"y\": 0}}}}, {\"id\": \"a\", \"label\": \"a\", \"construction\": {\"freePoint\": {\"_0\": {\"x\": 4.149515568880993e+180, \"y\": 3.8645375230172583e+171}}}}, {\"id\": \"b\", \"label\": \"b\", \"construction\": {\"freePoint\": {\"_0\": {\"x\": 4.149515568880993e+180, \"y\": 0}}}}], \"constraints\": [{\"equalLength\": {\"firstStart\": \"o\", \"firstEnd\": \"a\", \"secondStart\": \"o\", \"secondEnd\": \"b\"}}]}, \"iterations\": 1, \"tolerance\": 3.432398830065305e+156}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"distance-ordinary\", \"method\": \"tools/call\", \"params\": {\"name\": \"geometry\", \"arguments\": {\"op\": \"constraints\", \"geometry\": {\"nodes\": [{\"id\": \"o\", \"label\": \"o\", \"construction\": {\"freePoint\": {\"_0\": {\"x\": 0, \"y\": 0}}}}, {\"id\": \"a\", \"label\": \"a\", \"construction\": {\"freePoint\": {\"_0\": {\"x\": 1, \"y\": 9.313225746154785e-10}}}}, {\"id\": \"b\", \"label\": \"b\", \"construction\": {\"freePoint\": {\"_0\": {\"x\": 1, \"y\": 0}}}}], \"constraints\": [{\"distance\": {\"first\": \"o\", \"second\": \"a\", \"value\": 1}}]}, \"iterations\": 1, \"tolerance\": 8.271806125530277e-25}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"circle-ordinary\", \"method\": \"tools/call\", \"params\": {\"name\": \"geometry\", \"arguments\": {\"op\": \"constraints\", \"geometry\": {\"nodes\": [{\"id\": \"o\", \"label\": \"o\", \"construction\": {\"freePoint\": {\"_0\": {\"x\": 0, \"y\": 0}}}}, {\"id\": \"a\", \"label\": \"a\", \"construction\": {\"freePoint\": {\"_0\": {\"x\": 1, \"y\": 9.313225746154785e-10}}}}, {\"id\": \"b\", \"label\": \"b\", \"construction\": {\"freePoint\": {\"_0\": {\"x\": 1, \"y\": 0}}}}, {\"id\": \"c\", \"label\": \"c\", \"construction\": {\"circleRadius\": {\"center\": \"o\", \"radius\": 1}}}], \"constraints\": [{\"pointOnCircle\": {\"point\": \"a\", \"circle\": \"c\"}}]}, \"iterations\": 1, \"tolerance\": 8.271806125530277e-25}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"equal-length-ordinary\", \"method\": \"tools/call\", \"params\": {\"name\": \"geometry\", \"arguments\": {\"op\": \"constraints\", \"geometry\": {\"nodes\": [{\"id\": \"o\", \"label\": \"o\", \"construction\": {\"freePoint\": {\"_0\": {\"x\": 0, \"y\": 0}}}}, {\"id\": \"a\", \"label\": \"a\", \"construction\": {\"freePoint\": {\"_0\": {\"x\": 1, \"y\": 9.313225746154785e-10}}}}, {\"id\": \"b\", \"label\": \"b\", \"construction\": {\"freePoint\": {\"_0\": {\"x\": 1, \"y\": 0}}}}], \"constraints\": [{\"equalLength\": {\"firstStart\": \"o\", \"firstEnd\": \"a\", \"secondStart\": \"o\", \"secondEnd\": \"b\"}}]}, \"iterations\": 1, \"tolerance\": 8.271806125530277e-25}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"distance-tiny\", \"method\": \"tools/call\", \"params\": {\"name\": \"geometry\", \"arguments\": {\"op\": \"constraints\", \"geometry\": {\"nodes\": [{\"id\": \"o\", \"label\": \"o\", \"construction\": {\"freePoint\": {\"_0\": {\"x\": 0, \"y\": 0}}}}, {\"id\": \"a\", \"label\": \"a\", \"construction\": {\"freePoint\": {\"_0\": {\"x\": 3.054936363499605e-151, \"y\": 2.8451311993408992e-160}}}}, {\"id\": \"b\", \"label\": \"b\", \"construction\": {\"freePoint\": {\"_0\": {\"x\": 3.054936363499605e-151, \"y\": 0}}}}], \"constraints\": [{\"distance\": {\"first\": \"o\", \"second\": \"a\", \"value\": 3.054936363499605e-151}}]}, \"iterations\": 1, \"tolerance\": 2.526984132470122e-175}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"circle-tiny\", \"method\": \"tools/call\", \"params\": {\"name\": \"geometry\", \"arguments\": {\"op\": \"constraints\", \"geometry\": {\"nodes\": [{\"id\": \"o\", \"label\": \"o\", \"construction\": {\"freePoint\": {\"_0\": {\"x\": 0, \"y\": 0}}}}, {\"id\": \"a\", \"label\": \"a\", \"construction\": {\"freePoint\": {\"_0\": {\"x\": 3.054936363499605e-151, \"y\": 2.8451311993408992e-160}}}}, {\"id\": \"b\", \"label\": \"b\", \"construction\": {\"freePoint\": {\"_0\": {\"x\": 3.054936363499605e-151, \"y\": 0}}}}, {\"id\": \"c\", \"label\": \"c\", \"construction\": {\"circleRadius\": {\"center\": \"o\", \"radius\": 3.054936363499605e-151}}}], \"constraints\": [{\"pointOnCircle\": {\"point\": \"a\", \"circle\": \"c\"}}]}, \"iterations\": 1, \"tolerance\": 2.526984132470122e-175}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"equal-length-tiny\", \"method\": \"tools/call\", \"params\": {\"name\": \"geometry\", \"arguments\": {\"op\": \"constraints\", \"geometry\": {\"nodes\": [{\"id\": \"o\", \"label\": \"o\", \"construction\": {\"freePoint\": {\"_0\": {\"x\": 0, \"y\": 0}}}}, {\"id\": \"a\", \"label\": \"a\", \"construction\": {\"freePoint\": {\"_0\": {\"x\": 3.054936363499605e-151, \"y\": 2.8451311993408992e-160}}}}, {\"id\": \"b\", \"label\": \"b\", \"construction\": {\"freePoint\": {\"_0\": {\"x\": 3.054936363499605e-151, \"y\": 0}}}}], \"constraints\": [{\"equalLength\": {\"firstStart\": \"o\", \"firstEnd\": \"a\", \"secondStart\": \"o\", \"secondEnd\": \"b\"}}]}, \"iterations\": 1, \"tolerance\": 2.526984132470122e-175}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"distance-subnormal-residual\", \"method\": \"tools/call\", \"params\": {\"name\": \"geometry\", \"arguments\": {\"op\": \"constraints\", \"geometry\": {\"nodes\": [{\"id\": \"o\", \"label\": \"o\", \"construction\": {\"freePoint\": {\"_0\": {\"x\": 0, \"y\": 0}}}}, {\"id\": \"a\", \"label\": \"a\", \"construction\": {\"freePoint\": {\"_0\": {\"x\": 9.332636185032189e-302, \"y\": 8.691694759794e-311}}}}, {\"id\": \"b\", \"label\": \"b\", \"construction\": {\"freePoint\": {\"_0\": {\"x\": 9.332636185032189e-302, \"y\": 0}}}}], \"constraints\": [{\"distance\": {\"first\": \"o\", \"second\": \"a\", \"value\": 9.332636185032189e-302}}]}, \"iterations\": 1, \"tolerance\": 5e-324}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"circle-subnormal-residual\", \"method\": \"tools/call\", \"params\": {\"name\": \"geometry\", \"arguments\": {\"op\": \"constraints\", \"geometry\": {\"nodes\": [{\"id\": \"o\", \"label\": \"o\", \"construction\": {\"freePoint\": {\"_0\": {\"x\": 0, \"y\": 0}}}}, {\"id\": \"a\", \"label\": \"a\", \"construction\": {\"freePoint\": {\"_0\": {\"x\": 9.332636185032189e-302, \"y\": 8.691694759794e-311}}}}, {\"id\": \"b\", \"label\": \"b\", \"construction\": {\"freePoint\": {\"_0\": {\"x\": 9.332636185032189e-302, \"y\": 0}}}}, {\"id\": \"c\", \"label\": \"c\", \"construction\": {\"circleRadius\": {\"center\": \"o\", \"radius\": 9.332636185032189e-302}}}], \"constraints\": [{\"pointOnCircle\": {\"point\": \"a\", \"circle\": \"c\"}}]}, \"iterations\": 1, \"tolerance\": 5e-324}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"equal-length-subnormal-residual\", \"method\": \"tools/call\", \"params\": {\"name\": \"geometry\", \"arguments\": {\"op\": \"constraints\", \"geometry\": {\"nodes\": [{\"id\": \"o\", \"label\": \"o\", \"construction\": {\"freePoint\": {\"_0\": {\"x\": 0, \"y\": 0}}}}, {\"id\": \"a\", \"label\": \"a\", \"construction\": {\"freePoint\": {\"_0\": {\"x\": 9.332636185032189e-302, \"y\": 8.691694759794e-311}}}}, {\"id\": \"b\", \"label\": \"b\", \"construction\": {\"freePoint\": {\"_0\": {\"x\": 9.332636185032189e-302, \"y\": 0}}}}], \"constraints\": [{\"equalLength\": {\"firstStart\": \"o\", \"firstEnd\": \"a\", \"secondStart\": \"o\", \"secondEnd\": \"b\"}}]}, \"iterations\": 1, \"tolerance\": 5e-324}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"equal-length-overflowing-norms\", \"method\": \"tools/call\", \"params\": {\"name\": \"geometry\", \"arguments\": {\"op\": \"constraints\", \"geometry\": {\"nodes\": [{\"id\": \"a\", \"label\": \"a\", \"construction\": {\"freePoint\": {\"_0\": {\"x\": -1.7976931348623157e+308, \"y\": 0}}}}, {\"id\": \"b\", \"label\": \"b\", \"construction\": {\"freePoint\": {\"_0\": {\"x\": 1.7976931348623157e+308, \"y\": 0}}}}, {\"id\": \"c\", \"label\": \"c\", \"construction\": {\"freePoint\": {\"_0\": {\"x\": 0, \"y\": -1.7976931348623157e+308}}}}, {\"id\": \"d\", \"label\": \"d\", \"construction\": {\"freePoint\": {\"_0\": {\"x\": 0, \"y\": 1.7976931348623157e+308}}}}], \"constraints\": [{\"equalLength\": {\"firstStart\": \"a\", \"firstEnd\": \"b\", \"secondStart\": \"c\", \"secondEnd\": \"d\"}}]}, \"iterations\": 1, \"tolerance\": 1e-14}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"nonzero-residual-below-binary64\", \"method\": \"tools/call\", \"params\": {\"name\": \"geometry\", \"arguments\": {\"op\": \"constraints\", \"geometry\": {\"nodes\": [{\"id\": \"o\", \"label\": \"o\", \"construction\": {\"freePoint\": {\"_0\": {\"x\": 0, \"y\": 0}}}}, {\"id\": \"p\", \"label\": \"p\", \"construction\": {\"freePoint\": {\"_0\": {\"x\": 2.2250738585072014e-308, \"y\": 5e-324}}}}], \"constraints\": [{\"distance\": {\"first\": \"o\", \"second\": \"p\", \"value\": 2.2250738585072014e-308}}]}, \"iterations\": 1, \"tolerance\": 5e-324}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"exact-pythagorean-900\", \"method\": \"tools/call\", \"params\": {\"name\": \"geometry\", \"arguments\": {\"op\": \"constraints\", \"geometry\": {\"nodes\": [{\"id\": \"o\", \"label\": \"o\", \"construction\": {\"freePoint\": {\"_0\": {\"x\": 0, \"y\": 0}}}}, {\"id\": \"p\", \"label\": \"p\", \"construction\": {\"freePoint\": {\"_0\": {\"x\": 2.535813749451193e+271, \"y\": 3.3810849992682576e+271}}}}], \"constraints\": [{\"distance\": {\"first\": \"o\", \"second\": \"p\", \"value\": 4.226356249085322e+271}}]}, \"iterations\": 1, \"tolerance\": 6.991919901971426e+246}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"exact-pythagorean-0\", \"method\": \"tools/call\", \"params\": {\"name\": \"geometry\", \"arguments\": {\"op\": \"constraints\", \"geometry\": {\"nodes\": [{\"id\": \"o\", \"label\": \"o\", \"construction\": {\"freePoint\": {\"_0\": {\"x\": 0, \"y\": 0}}}}, {\"id\": \"p\", \"label\": \"p\", \"construction\": {\"freePoint\": {\"_0\": {\"x\": 3, \"y\": 4}}}}], \"constraints\": [{\"distance\": {\"first\": \"o\", \"second\": \"p\", \"value\": 5}}]}, \"iterations\": 1, \"tolerance\": 8.271806125530277e-25}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"exact-pythagorean--1000\", \"method\": \"tools/call\", \"params\": {\"name\": \"geometry\", \"arguments\": {\"op\": \"constraints\", \"geometry\": {\"nodes\": [{\"id\": \"o\", \"label\": \"o\", \"construction\": {\"freePoint\": {\"_0\": {\"x\": 0, \"y\": 0}}}}, {\"id\": \"p\", \"label\": \"p\", \"construction\": {\"freePoint\": {\"_0\": {\"x\": 2.7997908555096566e-301, \"y\": 3.7330544740128755e-301}}}}], \"constraints\": [{\"distance\": {\"first\": \"o\", \"second\": \"p\", \"value\": 4.666318092516094e-301}}]}, \"iterations\": 1, \"tolerance\": 5e-324}}}\n",
+      "startedAt": "2026-12-31T08:29:45.014164+00:00",
+      "exitCode": 0,
+      "stdout": "{\"id\":\"initialize\",\"jsonrpc\":\"2.0\",\"result\":{\"capabilities\":{\"tools\":{\"listChanged\":false}},\"instructions\":\"Offline math and editable documents through Axiom's shared engine. Inspect convergence, residuals, domains and diagnostics. Rendered images are not editable documents. Existing file saves require revision preconditions. Recognition results require review before calculation.\",\"protocolVersion\":\"2025-11-25\",\"serverInfo\":{\"name\":\"axiom-mcp\",\"title\":\"Axiom\",\"version\":\"0.1.0-beta.1\"}}}\n{\"id\":\"distance-ordinary\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"converged\\\":false,\\\"document\\\":{\\\"constraints\\\":[{\\\"distance\\\":{\\\"first\\\":\\\"o\\\",\\\"second\\\":\\\"a\\\",\\\"value\\\":1}}],\\\"nodes\\\":[{\\\"construction\\\":{\\\"freePoint\\\":{\\\"_0\\\":{\\\"x\\\":2.1683935030044763e-19,\\\"y\\\":2.019473820009005e-28}}},\\\"id\\\":\\\"o\\\",\\\"label\\\":\\\"o\\\"},{\\\"construction\\\":{\\\"freePoint\\\":{\\\"_0\\\":{\\\"x\\\":1,\\\"y\\\":9.313225746154785e-10}}},\\\"id\\\":\\\"a\\\",\\\"label\\\":\\\"a\\\"},{\\\"construction\\\":{\\\"freePoint\\\":{\\\"_0\\\":{\\\"x\\\":1,\\\"y\\\":0}}},\\\"id\\\":\\\"b\\\",\\\"label\\\":\\\"b\\\"}]},\\\"iterations\\\":1,\\\"residuals\\\":[2.1684151869375415e-19]}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"converged\":false,\"document\":{\"constraints\":[{\"distance\":{\"first\":\"o\",\"second\":\"a\",\"value\":1}}],\"nodes\":[{\"construction\":{\"freePoint\":{\"_0\":{\"x\":2.1683935030044763e-19,\"y\":2.019473820009005e-28}}},\"id\":\"o\",\"label\":\"o\"},{\"construction\":{\"freePoint\":{\"_0\":{\"x\":1,\"y\":9.313225746154785e-10}}},\"id\":\"a\",\"label\":\"a\"},{\"construction\":{\"freePoint\":{\"_0\":{\"x\":1,\"y\":0}}},\"id\":\"b\",\"label\":\"b\"}]},\"iterations\":1,\"residuals\":[2.1684151869375415e-19]}}}\n{\"id\":\"equal-length-huge\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"converged\\\":false,\\\"document\\\":{\\\"constraints\\\":[{\\\"equalLength\\\":{\\\"firstEnd\\\":\\\"a\\\",\\\"firstStart\\\":\\\"o\\\",\\\"secondEnd\\\":\\\"b\\\",\\\"secondStart\\\":\\\"o\\\"}}],\\\"nodes\\\":[{\\\"construction\\\":{\\\"freePoint\\\":{\\\"_0\\\":{\\\"x\\\":0,\\\"y\\\":0}}},\\\"id\\\":\\\"o\\\",\\\"label\\\":\\\"o\\\"},{\\\"construction\\\":{\\\"freePoint\\\":{\\\"_0\\\":{\\\"x\\\":4.149515568880993e+180,\\\"y\\\":3.8645375230172583e+171}}},\\\"id\\\":\\\"a\\\",\\\"label\\\":\\\"a\\\"},{\\\"construction\\\":{\\\"freePoint\\\":{\\\"_0\\\":{\\\"x\\\":4.149515568880993e+180,\\\"y\\\":0}}},\\\"id\\\":\\\"b\\\",\\\"label\\\":\\\"b\\\"}]},\\\"iterations\\\":1,\\\"residuals\\\":[1.7995655178172786e+162]}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"converged\":false,\"document\":{\"constraints\":[{\"equalLength\":{\"firstEnd\":\"a\",\"firstStart\":\"o\",\"secondEnd\":\"b\",\"secondStart\":\"o\"}}],\"nodes\":[{\"construction\":{\"freePoint\":{\"_0\":{\"x\":0,\"y\":0}}},\"id\":\"o\",\"label\":\"o\"},{\"construction\":{\"freePoint\":{\"_0\":{\"x\":4.149515568880993e+180,\"y\":3.8645375230172583e+171}}},\"id\":\"a\",\"label\":\"a\"},{\"construction\":{\"freePoint\":{\"_0\":{\"x\":4.149515568880993e+180,\"y\":0}}},\"id\":\"b\",\"label\":\"b\"}]},\"iterations\":1,\"residuals\":[1.7995655178172786e+162]}}}\n{\"id\":\"distance-huge\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"converged\\\":false,\\\"document\\\":{\\\"constraints\\\":[{\\\"distance\\\":{\\\"first\\\":\\\"o\\\",\\\"second\\\":\\\"a\\\",\\\"value\\\":4.149515568880993e+180}}],\\\"nodes\\\":[{\\\"construction\\\":{\\\"freePoint\\\":{\\\"_0\\\":{\\\"x\\\":0,\\\"y\\\":0}}},\\\"id\\\":\\\"o\\\",\\\"label\\\":\\\"o\\\"},{\\\"construction\\\":{\\\"freePoint\\\":{\\\"_0\\\":{\\\"x\\\":4.149515568880993e+180,\\\"y\\\":3.8645375230172583e+171}}},\\\"id\\\":\\\"a\\\",\\\"label\\\":\\\"a\\\"},{\\\"construction\\\":{\\\"freePoint\\\":{\\\"_0\\\":{\\\"x\\\":4.149515568880993e+180,\\\"y\\\":0}}},\\\"id\\\":\\\"b\\\",\\\"label\\\":\\\"b\\\"}]},\\\"iterations\\\":1,\\\"residuals\\\":[1.7995655178172786e+162]}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"converged\":false,\"document\":{\"constraints\":[{\"distance\":{\"first\":\"o\",\"second\":\"a\",\"value\":4.149515568880993e+180}}],\"nodes\":[{\"construction\":{\"freePoint\":{\"_0\":{\"x\":0,\"y\":0}}},\"id\":\"o\",\"label\":\"o\"},{\"construction\":{\"freePoint\":{\"_0\":{\"x\":4.149515568880993e+180,\"y\":3.8645375230172583e+171}}},\"id\":\"a\",\"label\":\"a\"},{\"construction\":{\"freePoint\":{\"_0\":{\"x\":4.149515568880993e+180,\"y\":0}}},\"id\":\"b\",\"label\":\"b\"}]},\"iterations\":1,\"residuals\":[1.7995655178172786e+162]}}}\n{\"id\":\"circle-huge\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"converged\\\":false,\\\"document\\\":{\\\"constraints\\\":[{\\\"pointOnCircle\\\":{\\\"circle\\\":\\\"c\\\",\\\"point\\\":\\\"a\\\"}}],\\\"nodes\\\":[{\\\"construction\\\":{\\\"freePoint\\\":{\\\"_0\\\":{\\\"x\\\":0,\\\"y\\\":0}}},\\\"id\\\":\\\"o\\\",\\\"label\\\":\\\"o\\\"},{\\\"construction\\\":{\\\"freePoint\\\":{\\\"_0\\\":{\\\"x\\\":4.149515568880993e+180,\\\"y\\\":3.8645375230172583e+171}}},\\\"id\\\":\\\"a\\\",\\\"label\\\":\\\"a\\\"},{\\\"construction\\\":{\\\"freePoint\\\":{\\\"_0\\\":{\\\"x\\\":4.149515568880993e+180,\\\"y\\\":0}}},\\\"id\\\":\\\"b\\\",\\\"label\\\":\\\"b\\\"},{\\\"construction\\\":{\\\"circleRadius\\\":{\\\"center\\\":\\\"o\\\",\\\"radius\\\":4.149515568880993e+180}},\\\"id\\\":\\\"c\\\",\\\"label\\\":\\\"c\\\"}]},\\\"iterations\\\":1,\\\"residuals\\\":[1.7995655178172786e+162]}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"converged\":false,\"document\":{\"constraints\":[{\"pointOnCircle\":{\"circle\":\"c\",\"point\":\"a\"}}],\"nodes\":[{\"construction\":{\"freePoint\":{\"_0\":{\"x\":0,\"y\":0}}},\"id\":\"o\",\"label\":\"o\"},{\"construction\":{\"freePoint\":{\"_0\":{\"x\":4.149515568880993e+180,\"y\":3.8645375230172583e+171}}},\"id\":\"a\",\"label\":\"a\"},{\"construction\":{\"freePoint\":{\"_0\":{\"x\":4.149515568880993e+180,\"y\":0}}},\"id\":\"b\",\"label\":\"b\"},{\"construction\":{\"circleRadius\":{\"center\":\"o\",\"radius\":4.149515568880993e+180}},\"id\":\"c\",\"label\":\"c\"}]},\"iterations\":1,\"residuals\":[1.7995655178172786e+162]}}}\n{\"id\":\"equal-length-ordinary\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"converged\\\":false,\\\"document\\\":{\\\"constraints\\\":[{\\\"equalLength\\\":{\\\"firstEnd\\\":\\\"a\\\",\\\"firstStart\\\":\\\"o\\\",\\\"secondEnd\\\":\\\"b\\\",\\\"secondStart\\\":\\\"o\\\"}}],\\\"nodes\\\":[{\\\"construction\\\":{\\\"freePoint\\\":{\\\"_0\\\":{\\\"x\\\":0,\\\"y\\\":0}}},\\\"id\\\":\\\"o\\\",\\\"label\\\":\\\"o\\\"},{\\\"construction\\\":{\\\"freePoint\\\":{\\\"_0\\\":{\\\"x\\\":1,\\\"y\\\":9.313225746154785e-10}}},\\\"id\\\":\\\"a\\\",\\\"label\\\":\\\"a\\\"},{\\\"construction\\\":{\\\"freePoint\\\":{\\\"_0\\\":{\\\"x\\\":1,\\\"y\\\":0}}},\\\"id\\\":\\\"b\\\",\\\"label\\\":\\\"b\\\"}]},\\\"iterations\\\":1,\\\"residuals\\\":[4.336808689942018e-19]}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"converged\":false,\"document\":{\"constraints\":[{\"equalLength\":{\"firstEnd\":\"a\",\"firstStart\":\"o\",\"secondEnd\":\"b\",\"secondStart\":\"o\"}}],\"nodes\":[{\"construction\":{\"freePoint\":{\"_0\":{\"x\":0,\"y\":0}}},\"id\":\"o\",\"label\":\"o\"},{\"construction\":{\"freePoint\":{\"_0\":{\"x\":1,\"y\":9.313225746154785e-10}}},\"id\":\"a\",\"label\":\"a\"},{\"construction\":{\"freePoint\":{\"_0\":{\"x\":1,\"y\":0}}},\"id\":\"b\",\"label\":\"b\"}]},\"iterations\":1,\"residuals\":[4.336808689942018e-19]}}}\n{\"id\":\"distance-tiny\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"converged\\\":false,\\\"document\\\":{\\\"constraints\\\":[{\\\"distance\\\":{\\\"first\\\":\\\"o\\\",\\\"second\\\":\\\"a\\\",\\\"value\\\":3.054936363499605e-151}}],\\\"nodes\\\":[{\\\"construction\\\":{\\\"freePoint\\\":{\\\"_0\\\":{\\\"x\\\":0,\\\"y\\\":0}}},\\\"id\\\":\\\"o\\\",\\\"label\\\":\\\"o\\\"},{\\\"construction\\\":{\\\"freePoint\\\":{\\\"_0\\\":{\\\"x\\\":3.054936363499605e-151,\\\"y\\\":2.8451311993408992e-160}}},\\\"id\\\":\\\"a\\\",\\\"label\\\":\\\"a\\\"},{\\\"construction\\\":{\\\"freePoint\\\":{\\\"_0\\\":{\\\"x\\\":3.054936363499605e-151,\\\"y\\\":0}}},\\\"id\\\":\\\"b\\\",\\\"label\\\":\\\"b\\\"}]},\\\"iterations\\\":1,\\\"residuals\\\":[1.3248674568444952e-169]}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"converged\":false,\"document\":{\"constraints\":[{\"distance\":{\"first\":\"o\",\"second\":\"a\",\"value\":3.054936363499605e-151}}],\"nodes\":[{\"construction\":{\"freePoint\":{\"_0\":{\"x\":0,\"y\":0}}},\"id\":\"o\",\"label\":\"o\"},{\"construction\":{\"freePoint\":{\"_0\":{\"x\":3.054936363499605e-151,\"y\":2.8451311993408992e-160}}},\"id\":\"a\",\"label\":\"a\"},{\"construction\":{\"freePoint\":{\"_0\":{\"x\":3.054936363499605e-151,\"y\":0}}},\"id\":\"b\",\"label\":\"b\"}]},\"iterations\":1,\"residuals\":[1.3248674568444952e-169]}}}\n{\"id\":\"circle-ordinary\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"converged\\\":false,\\\"document\\\":{\\\"constraints\\\":[{\\\"pointOnCircle\\\":{\\\"circle\\\":\\\"c\\\",\\\"point\\\":\\\"a\\\"}}],\\\"nodes\\\":[{\\\"construction\\\":{\\\"freePoint\\\":{\\\"_0\\\":{\\\"x\\\":2.1683935030044763e-19,\\\"y\\\":2.019473820009005e-28}}},\\\"id\\\":\\\"o\\\",\\\"label\\\":\\\"o\\\"},{\\\"construction\\\":{\\\"freePoint\\\":{\\\"_0\\\":{\\\"x\\\":1,\\\"y\\\":9.313225746154785e-10}}},\\\"id\\\":\\\"a\\\",\\\"label\\\":\\\"a\\\"},{\\\"construction\\\":{\\\"freePoint\\\":{\\\"_0\\\":{\\\"x\\\":1,\\\"y\\\":0}}},\\\"id\\\":\\\"b\\\",\\\"label\\\":\\\"b\\\"},{\\\"construction\\\":{\\\"circleRadius\\\":{\\\"center\\\":\\\"o\\\",\\\"radius\\\":1}},\\\"id\\\":\\\"c\\\",\\\"label\\\":\\\"c\\\"}]},\\\"iterations\\\":1,\\\"residuals\\\":[2.1684151869375415e-19]}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"converged\":false,\"document\":{\"constraints\":[{\"pointOnCircle\":{\"circle\":\"c\",\"point\":\"a\"}}],\"nodes\":[{\"construction\":{\"freePoint\":{\"_0\":{\"x\":2.1683935030044763e-19,\"y\":2.019473820009005e-28}}},\"id\":\"o\",\"label\":\"o\"},{\"construction\":{\"freePoint\":{\"_0\":{\"x\":1,\"y\":9.313225746154785e-10}}},\"id\":\"a\",\"label\":\"a\"},{\"construction\":{\"freePoint\":{\"_0\":{\"x\":1,\"y\":0}}},\"id\":\"b\",\"label\":\"b\"},{\"construction\":{\"circleRadius\":{\"center\":\"o\",\"radius\":1}},\"id\":\"c\",\"label\":\"c\"}]},\"iterations\":1,\"residuals\":[2.1684151869375415e-19]}}}\n{\"id\":\"circle-tiny\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"converged\\\":false,\\\"document\\\":{\\\"constraints\\\":[{\\\"pointOnCircle\\\":{\\\"circle\\\":\\\"c\\\",\\\"point\\\":\\\"a\\\"}}],\\\"nodes\\\":[{\\\"construction\\\":{\\\"freePoint\\\":{\\\"_0\\\":{\\\"x\\\":0,\\\"y\\\":0}}},\\\"id\\\":\\\"o\\\",\\\"label\\\":\\\"o\\\"},{\\\"construction\\\":{\\\"freePoint\\\":{\\\"_0\\\":{\\\"x\\\":3.054936363499605e-151,\\\"y\\\":2.8451311993408992e-160}}},\\\"id\\\":\\\"a\\\",\\\"label\\\":\\\"a\\\"},{\\\"construction\\\":{\\\"freePoint\\\":{\\\"_0\\\":{\\\"x\\\":3.054936363499605e-151,\\\"y\\\":0}}},\\\"id\\\":\\\"b\\\",\\\"label\\\":\\\"b\\\"},{\\\"construction\\\":{\\\"circleRadius\\\":{\\\"center\\\":\\\"o\\\",\\\"radius\\\":3.054936363499605e-151}},\\\"id\\\":\\\"c\\\",\\\"label\\\":\\\"c\\\"}]},\\\"iterations\\\":1,\\\"residuals\\\":[1.3248674568444952e-169]}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"converged\":false,\"document\":{\"constraints\":[{\"pointOnCircle\":{\"circle\":\"c\",\"point\":\"a\"}}],\"nodes\":[{\"construction\":{\"freePoint\":{\"_0\":{\"x\":0,\"y\":0}}},\"id\":\"o\",\"label\":\"o\"},{\"construction\":{\"freePoint\":{\"_0\":{\"x\":3.054936363499605e-151,\"y\":2.8451311993408992e-160}}},\"id\":\"a\",\"label\":\"a\"},{\"construction\":{\"freePoint\":{\"_0\":{\"x\":3.054936363499605e-151,\"y\":0}}},\"id\":\"b\",\"label\":\"b\"},{\"construction\":{\"circleRadius\":{\"center\":\"o\",\"radius\":3.054936363499605e-151}},\"id\":\"c\",\"label\":\"c\"}]},\"iterations\":1,\"residuals\":[1.3248674568444952e-169]}}}\n{\"id\":\"equal-length-subnormal-residual\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"resource_limit\\\",\\\"message\\\":\\\"The nonzero real result underflows binary64\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"resource_limit\",\"message\":\"The nonzero real result underflows binary64\"}}}}\n{\"id\":\"equal-length-overflowing-norms\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"converged\\\":true,\\\"document\\\":{\\\"constraints\\\":[{\\\"equalLength\\\":{\\\"firstEnd\\\":\\\"b\\\",\\\"firstStart\\\":\\\"a\\\",\\\"secondEnd\\\":\\\"d\\\",\\\"secondStart\\\":\\\"c\\\"}}],\\\"nodes\\\":[{\\\"construction\\\":{\\\"freePoint\\\":{\\\"_0\\\":{\\\"x\\\":-1.7976931348623157e+308,\\\"y\\\":0}}},\\\"id\\\":\\\"a\\\",\\\"label\\\":\\\"a\\\"},{\\\"construction\\\":{\\\"freePoint\\\":{\\\"_0\\\":{\\\"x\\\":1.7976931348623157e+308,\\\"y\\\":0}}},\\\"id\\\":\\\"b\\\",\\\"label\\\":\\\"b\\\"},{\\\"construction\\\":{\\\"freePoint\\\":{\\\"_0\\\":{\\\"x\\\":0,\\\"y\\\":-1.7976931348623157e+308}}},\\\"id\\\":\\\"c\\\",\\\"label\\\":\\\"c\\\"},{\\\"construction\\\":{\\\"freePoint\\\":{\\\"_0\\\":{\\\"x\\\":0,\\\"y\\\":1.7976931348623157e+308}}},\\\"id\\\":\\\"d\\\",\\\"label\\\":\\\"d\\\"}]},\\\"iterations\\\":0,\\\"residuals\\\":[0]}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"converged\":true,\"document\":{\"constraints\":[{\"equalLength\":{\"firstEnd\":\"b\",\"firstStart\":\"a\",\"secondEnd\":\"d\",\"secondStart\":\"c\"}}],\"nodes\":[{\"construction\":{\"freePoint\":{\"_0\":{\"x\":-1.7976931348623157e+308,\"y\":0}}},\"id\":\"a\",\"label\":\"a\"},{\"construction\":{\"freePoint\":{\"_0\":{\"x\":1.7976931348623157e+308,\"y\":0}}},\"id\":\"b\",\"label\":\"b\"},{\"construction\":{\"freePoint\":{\"_0\":{\"x\":0,\"y\":-1.7976931348623157e+308}}},\"id\":\"c\",\"label\":\"c\"},{\"construction\":{\"freePoint\":{\"_0\":{\"x\":0,\"y\":1.7976931348623157e+308}}},\"id\":\"d\",\"label\":\"d\"}]},\"iterations\":0,\"residuals\":[0]}}}\n{\"id\":\"nonzero-residual-below-binary64\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"resource_limit\\\",\\\"message\\\":\\\"The nonzero real result underflows binary64\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"resource_limit\",\"message\":\"The nonzero real result underflows binary64\"}}}}\n{\"id\":\"exact-pythagorean-900\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"converged\\\":true,\\\"document\\\":{\\\"constraints\\\":[{\\\"distance\\\":{\\\"first\\\":\\\"o\\\",\\\"second\\\":\\\"p\\\",\\\"value\\\":4.226356249085322e+271}}],\\\"nodes\\\":[{\\\"construction\\\":{\\\"freePoint\\\":{\\\"_0\\\":{\\\"x\\\":0,\\\"y\\\":0}}},\\\"id\\\":\\\"o\\\",\\\"label\\\":\\\"o\\\"},{\\\"construction\\\":{\\\"freePoint\\\":{\\\"_0\\\":{\\\"x\\\":2.535813749451193e+271,\\\"y\\\":3.3810849992682576e+271}}},\\\"id\\\":\\\"p\\\",\\\"label\\\":\\\"p\\\"}]},\\\"iterations\\\":0,\\\"residuals\\\":[0]}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"converged\":true,\"document\":{\"constraints\":[{\"distance\":{\"first\":\"o\",\"second\":\"p\",\"value\":4.226356249085322e+271}}],\"nodes\":[{\"construction\":{\"freePoint\":{\"_0\":{\"x\":0,\"y\":0}}},\"id\":\"o\",\"label\":\"o\"},{\"construction\":{\"freePoint\":{\"_0\":{\"x\":2.535813749451193e+271,\"y\":3.3810849992682576e+271}}},\"id\":\"p\",\"label\":\"p\"}]},\"iterations\":0,\"residuals\":[0]}}}\n{\"id\":\"exact-pythagorean-0\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"converged\\\":true,\\\"document\\\":{\\\"constraints\\\":[{\\\"distance\\\":{\\\"first\\\":\\\"o\\\",\\\"second\\\":\\\"p\\\",\\\"value\\\":5}}],\\\"nodes\\\":[{\\\"construction\\\":{\\\"freePoint\\\":{\\\"_0\\\":{\\\"x\\\":0,\\\"y\\\":0}}},\\\"id\\\":\\\"o\\\",\\\"label\\\":\\\"o\\\"},{\\\"construction\\\":{\\\"freePoint\\\":{\\\"_0\\\":{\\\"x\\\":3,\\\"y\\\":4}}},\\\"id\\\":\\\"p\\\",\\\"label\\\":\\\"p\\\"}]},\\\"iterations\\\":0,\\\"residuals\\\":[0]}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"converged\":true,\"document\":{\"constraints\":[{\"distance\":{\"first\":\"o\",\"second\":\"p\",\"value\":5}}],\"nodes\":[{\"construction\":{\"freePoint\":{\"_0\":{\"x\":0,\"y\":0}}},\"id\":\"o\",\"label\":\"o\"},{\"construction\":{\"freePoint\":{\"_0\":{\"x\":3,\"y\":4}}},\"id\":\"p\",\"label\":\"p\"}]},\"iterations\":0,\"residuals\":[0]}}}\n{\"id\":\"exact-pythagorean--1000\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"converged\\\":true,\\\"document\\\":{\\\"constraints\\\":[{\\\"distance\\\":{\\\"first\\\":\\\"o\\\",\\\"second\\\":\\\"p\\\",\\\"value\\\":4.666318092516094e-301}}],\\\"nodes\\\":[{\\\"construction\\\":{\\\"freePoint\\\":{\\\"_0\\\":{\\\"x\\\":0,\\\"y\\\":0}}},\\\"id\\\":\\\"o\\\",\\\"label\\\":\\\"o\\\"},{\\\"construction\\\":{\\\"freePoint\\\":{\\\"_0\\\":{\\\"x\\\":2.7997908555096566e-301,\\\"y\\\":3.7330544740128755e-301}}},\\\"id\\\":\\\"p\\\",\\\"label\\\":\\\"p\\\"}]},\\\"iterations\\\":0,\\\"residuals\\\":[0]}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"converged\":true,\"document\":{\"constraints\":[{\"distance\":{\"first\":\"o\",\"second\":\"p\",\"value\":4.666318092516094e-301}}],\"nodes\":[{\"construction\":{\"freePoint\":{\"_0\":{\"x\":0,\"y\":0}}},\"id\":\"o\",\"label\":\"o\"},{\"construction\":{\"freePoint\":{\"_0\":{\"x\":2.7997908555096566e-301,\"y\":3.7330544740128755e-301}}},\"id\":\"p\",\"label\":\"p\"}]},\"iterations\":0,\"residuals\":[0]}}}\n{\"id\":\"equal-length-tiny\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"converged\\\":false,\\\"document\\\":{\\\"constraints\\\":[{\\\"equalLength\\\":{\\\"firstEnd\\\":\\\"a\\\",\\\"firstStart\\\":\\\"o\\\",\\\"secondEnd\\\":\\\"b\\\",\\\"secondStart\\\":\\\"o\\\"}}],\\\"nodes\\\":[{\\\"construction\\\":{\\\"freePoint\\\":{\\\"_0\\\":{\\\"x\\\":0,\\\"y\\\":0}}},\\\"id\\\":\\\"o\\\",\\\"label\\\":\\\"o\\\"},{\\\"construction\\\":{\\\"freePoint\\\":{\\\"_0\\\":{\\\"x\\\":3.054936363499605e-151,\\\"y\\\":2.8451311993408992e-160}}},\\\"id\\\":\\\"a\\\",\\\"label\\\":\\\"a\\\"},{\\\"construction\\\":{\\\"freePoint\\\":{\\\"_0\\\":{\\\"x\\\":3.054936363499605e-151,\\\"y\\\":0}}},\\\"id\\\":\\\"b\\\",\\\"label\\\":\\\"b\\\"}]},\\\"iterations\\\":1,\\\"residuals\\\":[1.3248674568444952e-169]}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"converged\":false,\"document\":{\"constraints\":[{\"equalLength\":{\"firstEnd\":\"a\",\"firstStart\":\"o\",\"secondEnd\":\"b\",\"secondStart\":\"o\"}}],\"nodes\":[{\"construction\":{\"freePoint\":{\"_0\":{\"x\":0,\"y\":0}}},\"id\":\"o\",\"label\":\"o\"},{\"construction\":{\"freePoint\":{\"_0\":{\"x\":3.054936363499605e-151,\"y\":2.8451311993408992e-160}}},\"id\":\"a\",\"label\":\"a\"},{\"construction\":{\"freePoint\":{\"_0\":{\"x\":3.054936363499605e-151,\"y\":0}}},\"id\":\"b\",\"label\":\"b\"}]},\"iterations\":1,\"residuals\":[1.3248674568444952e-169]}}}\n{\"id\":\"distance-subnormal-residual\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"converged\\\":false,\\\"document\\\":{\\\"constraints\\\":[{\\\"distance\\\":{\\\"first\\\":\\\"o\\\",\\\"second\\\":\\\"a\\\",\\\"value\\\":9.332636185032189e-302}}],\\\"nodes\\\":[{\\\"construction\\\":{\\\"freePoint\\\":{\\\"_0\\\":{\\\"x\\\":0,\\\"y\\\":0}}},\\\"id\\\":\\\"o\\\",\\\"label\\\":\\\"o\\\"},{\\\"construction\\\":{\\\"freePoint\\\":{\\\"_0\\\":{\\\"x\\\":9.332636185032189e-302,\\\"y\\\":8.691694759794e-311}}},\\\"id\\\":\\\"a\\\",\\\"label\\\":\\\"a\\\"},{\\\"construction\\\":{\\\"freePoint\\\":{\\\"_0\\\":{\\\"x\\\":9.332636185032189e-302,\\\"y\\\":0}}},\\\"id\\\":\\\"b\\\",\\\"label\\\":\\\"b\\\"}]},\\\"iterations\\\":1,\\\"residuals\\\":[4.0474e-320]}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"converged\":false,\"document\":{\"constraints\":[{\"distance\":{\"first\":\"o\",\"second\":\"a\",\"value\":9.332636185032189e-302}}],\"nodes\":[{\"construction\":{\"freePoint\":{\"_0\":{\"x\":0,\"y\":0}}},\"id\":\"o\",\"label\":\"o\"},{\"construction\":{\"freePoint\":{\"_0\":{\"x\":9.332636185032189e-302,\"y\":8.691694759794e-311}}},\"id\":\"a\",\"label\":\"a\"},{\"construction\":{\"freePoint\":{\"_0\":{\"x\":9.332636185032189e-302,\"y\":0}}},\"id\":\"b\",\"label\":\"b\"}]},\"iterations\":1,\"residuals\":[4.0474e-320]}}}\n{\"id\":\"circle-subnormal-residual\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"converged\\\":false,\\\"document\\\":{\\\"constraints\\\":[{\\\"pointOnCircle\\\":{\\\"circle\\\":\\\"c\\\",\\\"point\\\":\\\"a\\\"}}],\\\"nodes\\\":[{\\\"construction\\\":{\\\"freePoint\\\":{\\\"_0\\\":{\\\"x\\\":0,\\\"y\\\":0}}},\\\"id\\\":\\\"o\\\",\\\"label\\\":\\\"o\\\"},{\\\"construction\\\":{\\\"freePoint\\\":{\\\"_0\\\":{\\\"x\\\":9.332636185032189e-302,\\\"y\\\":8.691694759794e-311}}},\\\"id\\\":\\\"a\\\",\\\"label\\\":\\\"a\\\"},{\\\"construction\\\":{\\\"freePoint\\\":{\\\"_0\\\":{\\\"x\\\":9.332636185032189e-302,\\\"y\\\":0}}},\\\"id\\\":\\\"b\\\",\\\"label\\\":\\\"b\\\"},{\\\"construction\\\":{\\\"circleRadius\\\":{\\\"center\\\":\\\"o\\\",\\\"radius\\\":9.332636185032189e-302}},\\\"id\\\":\\\"c\\\",\\\"label\\\":\\\"c\\\"}]},\\\"iterations\\\":1,\\\"residuals\\\":[4.0474e-320]}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"converged\":false,\"document\":{\"constraints\":[{\"pointOnCircle\":{\"circle\":\"c\",\"point\":\"a\"}}],\"nodes\":[{\"construction\":{\"freePoint\":{\"_0\":{\"x\":0,\"y\":0}}},\"id\":\"o\",\"label\":\"o\"},{\"construction\":{\"freePoint\":{\"_0\":{\"x\":9.332636185032189e-302,\"y\":8.691694759794e-311}}},\"id\":\"a\",\"label\":\"a\"},{\"construction\":{\"freePoint\":{\"_0\":{\"x\":9.332636185032189e-302,\"y\":0}}},\"id\":\"b\",\"label\":\"b\"},{\"construction\":{\"circleRadius\":{\"center\":\"o\",\"radius\":9.332636185032189e-302}},\"id\":\"c\",\"label\":\"c\"}]},\"iterations\":1,\"residuals\":[4.0474e-320]}}}\n",
+      "stderr": "",
+      "finishedAt": "2026-12-31T08:29:45.782976+00:00",
+      "elapsedMilliseconds": 768.8244839999925
+    }
+  },
+  "results": [
+    {
+      "id": "distance-huge",
+      "request": {
+        "operation": "geometry",
+        "arguments": {
+          "op": "constraints",
+          "geometry": {
+            "nodes": [
+              {
+                "id": "o",
+                "label": "o",
+                "construction": {
+                  "freePoint": {
+                    "_0": {
+                      "x": 0,
+                      "y": 0
+                    }
+                  }
+                }
+              },
+              {
+                "id": "a",
+                "label": "a",
+                "construction": {
+                  "freePoint": {
+                    "_0": {
+                      "x": 4.149515568880993e+180,
+                      "y": 3.8645375230172583e+171
+                    }
+                  }
+                }
+              },
+              {
+                "id": "b",
+                "label": "b",
+                "construction": {
+                  "freePoint": {
+                    "_0": {
+                      "x": 4.149515568880993e+180,
+                      "y": 0
+                    }
+                  }
+                }
+              }
+            ],
+            "constraints": [
+              {
+                "distance": {
+                  "first": "o",
+                  "second": "a",
+                  "value": 4.149515568880993e+180
+                }
+              }
+            ]
+          },
+          "iterations": 1,
+          "tolerance": 3.432398830065305e+156
+        }
+      },
+      "expected": {
+        "kind": "constraint-residual",
+        "coverageIDs": [
+          "GEO-036"
+        ],
+        "basis": "For the original points, sqrt(s^2+(s*2^-30)^2)-s rounds to s*2^-61, not zero. Recompute the residual from the actual returned document before checking convergence."
+      },
+      "CLI": {
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "ok": true,
+          "result": {
+            "converged": false,
+            "document": {
+              "constraints": [
+                {
+                  "distance": {
+                    "first": "o",
+                    "second": "a",
+                    "value": 4.149515568880993e+180
+                  }
+                }
+              ],
+              "nodes": [
+                {
+                  "construction": {
+                    "freePoint": {
+                      "_0": {
+                        "x": 0,
+                        "y": 0
+                      }
+                    }
+                  },
+                  "id": "o",
+                  "label": "o"
+                },
+                {
+                  "construction": {
+                    "freePoint": {
+                      "_0": {
+                        "x": 4.149515568880993e+180,
+                        "y": 3.8645375230172583e+171
+                      }
+                    }
+                  },
+                  "id": "a",
+                  "label": "a"
+                },
+                {
+                  "construction": {
+                    "freePoint": {
+                      "_0": {
+                        "x": 4.149515568880993e+180,
+                        "y": 0
+                      }
+                    }
+                  },
+                  "id": "b",
+                  "label": "b"
+                }
+              ]
+            },
+            "iterations": 1,
+            "residuals": [
+              1.7995655178172786e+162
+            ]
+          }
+        }
+      },
+      "MCP": {
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "id": "distance-huge",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"converged\":false,\"document\":{\"constraints\":[{\"distance\":{\"first\":\"o\",\"second\":\"a\",\"value\":4.149515568880993e+180}}],\"nodes\":[{\"construction\":{\"freePoint\":{\"_0\":{\"x\":0,\"y\":0}}},\"id\":\"o\",\"label\":\"o\"},{\"construction\":{\"freePoint\":{\"_0\":{\"x\":4.149515568880993e+180,\"y\":3.8645375230172583e+171}}},\"id\":\"a\",\"label\":\"a\"},{\"construction\":{\"freePoint\":{\"_0\":{\"x\":4.149515568880993e+180,\"y\":0}}},\"id\":\"b\",\"label\":\"b\"}]},\"iterations\":1,\"residuals\":[1.7995655178172786e+162]}",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "converged": false,
+              "document": {
+                "constraints": [
+                  {
+                    "distance": {
+                      "first": "o",
+                      "second": "a",
+                      "value": 4.149515568880993e+180
+                    }
+                  }
+                ],
+                "nodes": [
+                  {
+                    "construction": {
+                      "freePoint": {
+                        "_0": {
+                          "x": 0,
+                          "y": 0
+                        }
+                      }
+                    },
+                    "id": "o",
+                    "label": "o"
+                  },
+                  {
+                    "construction": {
+                      "freePoint": {
+                        "_0": {
+                          "x": 4.149515568880993e+180,
+                          "y": 3.8645375230172583e+171
+                        }
+                      }
+                    },
+                    "id": "a",
+                    "label": "a"
+                  },
+                  {
+                    "construction": {
+                      "freePoint": {
+                        "_0": {
+                          "x": 4.149515568880993e+180,
+                          "y": 0
+                        }
+                      }
+                    },
+                    "id": "b",
+                    "label": "b"
+                  }
+                ]
+              },
+              "iterations": 1,
+              "residuals": [
+                1.7995655178172786e+162
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "circle-huge",
+      "request": {
+        "operation": "geometry",
+        "arguments": {
+          "op": "constraints",
+          "geometry": {
+            "nodes": [
+              {
+                "id": "o",
+                "label": "o",
+                "construction": {
+                  "freePoint": {
+                    "_0": {
+                      "x": 0,
+                      "y": 0
+                    }
+                  }
+                }
+              },
+              {
+                "id": "a",
+                "label": "a",
+                "construction": {
+                  "freePoint": {
+                    "_0": {
+                      "x": 4.149515568880993e+180,
+                      "y": 3.8645375230172583e+171
+                    }
+                  }
+                }
+              },
+              {
+                "id": "b",
+                "label": "b",
+                "construction": {
+                  "freePoint": {
+                    "_0": {
+                      "x": 4.149515568880993e+180,
+                      "y": 0
+                    }
+                  }
+                }
+              },
+              {
+                "id": "c",
+                "label": "c",
+                "construction": {
+                  "circleRadius": {
+                    "center": "o",
+                    "radius": 4.149515568880993e+180
+                  }
+                }
+              }
+            ],
+            "constraints": [
+              {
+                "pointOnCircle": {
+                  "point": "a",
+                  "circle": "c"
+                }
+              }
+            ]
+          },
+          "iterations": 1,
+          "tolerance": 3.432398830065305e+156
+        }
+      },
+      "expected": {
+        "kind": "constraint-residual",
+        "coverageIDs": [
+          "GEO-036"
+        ],
+        "basis": "The point is outside its circle by a nonzero representable radial residual even though the standalone norm rounds onto the radius."
+      },
+      "CLI": {
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "ok": true,
+          "result": {
+            "converged": false,
+            "document": {
+              "constraints": [
+                {
+                  "pointOnCircle": {
+                    "circle": "c",
+                    "point": "a"
+                  }
+                }
+              ],
+              "nodes": [
+                {
+                  "construction": {
+                    "freePoint": {
+                      "_0": {
+                        "x": 0,
+                        "y": 0
+                      }
+                    }
+                  },
+                  "id": "o",
+                  "label": "o"
+                },
+                {
+                  "construction": {
+                    "freePoint": {
+                      "_0": {
+                        "x": 4.149515568880993e+180,
+                        "y": 3.8645375230172583e+171
+                      }
+                    }
+                  },
+                  "id": "a",
+                  "label": "a"
+                },
+                {
+                  "construction": {
+                    "freePoint": {
+                      "_0": {
+                        "x": 4.149515568880993e+180,
+                        "y": 0
+                      }
+                    }
+                  },
+                  "id": "b",
+                  "label": "b"
+                },
+                {
+                  "construction": {
+                    "circleRadius": {
+                      "center": "o",
+                      "radius": 4.149515568880993e+180
+                    }
+                  },
+                  "id": "c",
+                  "label": "c"
+                }
+              ]
+            },
+            "iterations": 1,
+            "residuals": [
+              1.7995655178172786e+162
+            ]
+          }
+        }
+      },
+      "MCP": {
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "id": "circle-huge",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"converged\":false,\"document\":{\"constraints\":[{\"pointOnCircle\":{\"circle\":\"c\",\"point\":\"a\"}}],\"nodes\":[{\"construction\":{\"freePoint\":{\"_0\":{\"x\":0,\"y\":0}}},\"id\":\"o\",\"label\":\"o\"},{\"construction\":{\"freePoint\":{\"_0\":{\"x\":4.149515568880993e+180,\"y\":3.8645375230172583e+171}}},\"id\":\"a\",\"label\":\"a\"},{\"construction\":{\"freePoint\":{\"_0\":{\"x\":4.149515568880993e+180,\"y\":0}}},\"id\":\"b\",\"label\":\"b\"},{\"construction\":{\"circleRadius\":{\"center\":\"o\",\"radius\":4.149515568880993e+180}},\"id\":\"c\",\"label\":\"c\"}]},\"iterations\":1,\"residuals\":[1.7995655178172786e+162]}",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "converged": false,
+              "document": {
+                "constraints": [
+                  {
+                    "pointOnCircle": {
+                      "circle": "c",
+                      "point": "a"
+                    }
+                  }
+                ],
+                "nodes": [
+                  {
+                    "construction": {
+                      "freePoint": {
+                        "_0": {
+                          "x": 0,
+                          "y": 0
+                        }
+                      }
+                    },
+                    "id": "o",
+                    "label": "o"
+                  },
+                  {
+                    "construction": {
+                      "freePoint": {
+                        "_0": {
+                          "x": 4.149515568880993e+180,
+                          "y": 3.8645375230172583e+171
+                        }
+                      }
+                    },
+                    "id": "a",
+                    "label": "a"
+                  },
+                  {
+                    "construction": {
+                      "freePoint": {
+                        "_0": {
+                          "x": 4.149515568880993e+180,
+                          "y": 0
+                        }
+                      }
+                    },
+                    "id": "b",
+                    "label": "b"
+                  },
+                  {
+                    "construction": {
+                      "circleRadius": {
+                        "center": "o",
+                        "radius": 4.149515568880993e+180
+                      }
+                    },
+                    "id": "c",
+                    "label": "c"
+                  }
+                ]
+              },
+              "iterations": 1,
+              "residuals": [
+                1.7995655178172786e+162
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "equal-length-huge",
+      "request": {
+        "operation": "geometry",
+        "arguments": {
+          "op": "constraints",
+          "geometry": {
+            "nodes": [
+              {
+                "id": "o",
+                "label": "o",
+                "construction": {
+                  "freePoint": {
+                    "_0": {
+                      "x": 0,
+                      "y": 0
+                    }
+                  }
+                }
+              },
+              {
+                "id": "a",
+                "label": "a",
+                "construction": {
+                  "freePoint": {
+                    "_0": {
+                      "x": 4.149515568880993e+180,
+                      "y": 3.8645375230172583e+171
+                    }
+                  }
+                }
+              },
+              {
+                "id": "b",
+                "label": "b",
+                "construction": {
+                  "freePoint": {
+                    "_0": {
+                      "x": 4.149515568880993e+180,
+                      "y": 0
+                    }
+                  }
+                }
+              }
+            ],
+            "constraints": [
+              {
+                "equalLength": {
+                  "firstStart": "o",
+                  "firstEnd": "a",
+                  "secondStart": "o",
+                  "secondEnd": "b"
+                }
+              }
+            ]
+          },
+          "iterations": 1,
+          "tolerance": 3.432398830065305e+156
+        }
+      },
+      "expected": {
+        "kind": "constraint-residual",
+        "coverageIDs": [
+          "GEO-036"
+        ],
+        "basis": "The two rounded lengths can be equal while their mathematical difference is nonzero. Check independently on the actual returned endpoints."
+      },
+      "CLI": {
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "ok": true,
+          "result": {
+            "converged": false,
+            "document": {
+              "constraints": [
+                {
+                  "equalLength": {
+                    "firstEnd": "a",
+                    "firstStart": "o",
+                    "secondEnd": "b",
+                    "secondStart": "o"
+                  }
+                }
+              ],
+              "nodes": [
+                {
+                  "construction": {
+                    "freePoint": {
+                      "_0": {
+                        "x": 0,
+                        "y": 0
+                      }
+                    }
+                  },
+                  "id": "o",
+                  "label": "o"
+                },
+                {
+                  "construction": {
+                    "freePoint": {
+                      "_0": {
+                        "x": 4.149515568880993e+180,
+                        "y": 3.8645375230172583e+171
+                      }
+                    }
+                  },
+                  "id": "a",
+                  "label": "a"
+                },
+                {
+                  "construction": {
+                    "freePoint": {
+                      "_0": {
+                        "x": 4.149515568880993e+180,
+                        "y": 0
+                      }
+                    }
+                  },
+                  "id": "b",
+                  "label": "b"
+                }
+              ]
+            },
+            "iterations": 1,
+            "residuals": [
+              1.7995655178172786e+162
+            ]
+          }
+        }
+      },
+      "MCP": {
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "id": "equal-length-huge",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"converged\":false,\"document\":{\"constraints\":[{\"equalLength\":{\"firstEnd\":\"a\",\"firstStart\":\"o\",\"secondEnd\":\"b\",\"secondStart\":\"o\"}}],\"nodes\":[{\"construction\":{\"freePoint\":{\"_0\":{\"x\":0,\"y\":0}}},\"id\":\"o\",\"label\":\"o\"},{\"construction\":{\"freePoint\":{\"_0\":{\"x\":4.149515568880993e+180,\"y\":3.8645375230172583e+171}}},\"id\":\"a\",\"label\":\"a\"},{\"construction\":{\"freePoint\":{\"_0\":{\"x\":4.149515568880993e+180,\"y\":0}}},\"id\":\"b\",\"label\":\"b\"}]},\"iterations\":1,\"residuals\":[1.7995655178172786e+162]}",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "converged": false,
+              "document": {
+                "constraints": [
+                  {
+                    "equalLength": {
+                      "firstEnd": "a",
+                      "firstStart": "o",
+                      "secondEnd": "b",
+                      "secondStart": "o"
+                    }
+                  }
+                ],
+                "nodes": [
+                  {
+                    "construction": {
+                      "freePoint": {
+                        "_0": {
+                          "x": 0,
+                          "y": 0
+                        }
+                      }
+                    },
+                    "id": "o",
+                    "label": "o"
+                  },
+                  {
+                    "construction": {
+                      "freePoint": {
+                        "_0": {
+                          "x": 4.149515568880993e+180,
+                          "y": 3.8645375230172583e+171
+                        }
+                      }
+                    },
+                    "id": "a",
+                    "label": "a"
+                  },
+                  {
+                    "construction": {
+                      "freePoint": {
+                        "_0": {
+                          "x": 4.149515568880993e+180,
+                          "y": 0
+                        }
+                      }
+                    },
+                    "id": "b",
+                    "label": "b"
+                  }
+                ]
+              },
+              "iterations": 1,
+              "residuals": [
+                1.7995655178172786e+162
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "distance-ordinary",
+      "request": {
+        "operation": "geometry",
+        "arguments": {
+          "op": "constraints",
+          "geometry": {
+            "nodes": [
+              {
+                "id": "o",
+                "label": "o",
+                "construction": {
+                  "freePoint": {
+                    "_0": {
+                      "x": 0,
+                      "y": 0
+                    }
+                  }
+                }
+              },
+              {
+                "id": "a",
+                "label": "a",
+                "construction": {
+                  "freePoint": {
+                    "_0": {
+                      "x": 1,
+                      "y": 9.313225746154785e-10
+                    }
+                  }
+                }
+              },
+              {
+                "id": "b",
+                "label": "b",
+                "construction": {
+                  "freePoint": {
+                    "_0": {
+                      "x": 1,
+                      "y": 0
+                    }
+                  }
+                }
+              }
+            ],
+            "constraints": [
+              {
+                "distance": {
+                  "first": "o",
+                  "second": "a",
+                  "value": 1
+                }
+              }
+            ]
+          },
+          "iterations": 1,
+          "tolerance": 8.271806125530277e-25
+        }
+      },
+      "expected": {
+        "kind": "constraint-residual",
+        "coverageIDs": [
+          "GEO-036"
+        ],
+        "basis": "For the original points, sqrt(s^2+(s*2^-30)^2)-s rounds to s*2^-61, not zero. Recompute the residual from the actual returned document before checking convergence."
+      },
+      "CLI": {
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "ok": true,
+          "result": {
+            "converged": false,
+            "document": {
+              "constraints": [
+                {
+                  "distance": {
+                    "first": "o",
+                    "second": "a",
+                    "value": 1
+                  }
+                }
+              ],
+              "nodes": [
+                {
+                  "construction": {
+                    "freePoint": {
+                      "_0": {
+                        "x": 2.1683935030044763e-19,
+                        "y": 2.019473820009005e-28
+                      }
+                    }
+                  },
+                  "id": "o",
+                  "label": "o"
+                },
+                {
+                  "construction": {
+                    "freePoint": {
+                      "_0": {
+                        "x": 1,
+                        "y": 9.313225746154785e-10
+                      }
+                    }
+                  },
+                  "id": "a",
+                  "label": "a"
+                },
+                {
+                  "construction": {
+                    "freePoint": {
+                      "_0": {
+                        "x": 1,
+                        "y": 0
+                      }
+                    }
+                  },
+                  "id": "b",
+                  "label": "b"
+                }
+              ]
+            },
+            "iterations": 1,
+            "residuals": [
+              2.1684151869375415e-19
+            ]
+          }
+        }
+      },
+      "MCP": {
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "id": "distance-ordinary",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"converged\":false,\"document\":{\"constraints\":[{\"distance\":{\"first\":\"o\",\"second\":\"a\",\"value\":1}}],\"nodes\":[{\"construction\":{\"freePoint\":{\"_0\":{\"x\":2.1683935030044763e-19,\"y\":2.019473820009005e-28}}},\"id\":\"o\",\"label\":\"o\"},{\"construction\":{\"freePoint\":{\"_0\":{\"x\":1,\"y\":9.313225746154785e-10}}},\"id\":\"a\",\"label\":\"a\"},{\"construction\":{\"freePoint\":{\"_0\":{\"x\":1,\"y\":0}}},\"id\":\"b\",\"label\":\"b\"}]},\"iterations\":1,\"residuals\":[2.1684151869375415e-19]}",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "converged": false,
+              "document": {
+                "constraints": [
+                  {
+                    "distance": {
+                      "first": "o",
+                      "second": "a",
+                      "value": 1
+                    }
+                  }
+                ],
+                "nodes": [
+                  {
+                    "construction": {
+                      "freePoint": {
+                        "_0": {
+                          "x": 2.1683935030044763e-19,
+                          "y": 2.019473820009005e-28
+                        }
+                      }
+                    },
+                    "id": "o",
+                    "label": "o"
+                  },
+                  {
+                    "construction": {
+                      "freePoint": {
+                        "_0": {
+                          "x": 1,
+                          "y": 9.313225746154785e-10
+                        }
+                      }
+                    },
+                    "id": "a",
+                    "label": "a"
+                  },
+                  {
+                    "construction": {
+                      "freePoint": {
+                        "_0": {
+                          "x": 1,
+                          "y": 0
+                        }
+                      }
+                    },
+                    "id": "b",
+                    "label": "b"
+                  }
+                ]
+              },
+              "iterations": 1,
+              "residuals": [
+                2.1684151869375415e-19
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "circle-ordinary",
+      "request": {
+        "operation": "geometry",
+        "arguments": {
+          "op": "constraints",
+          "geometry": {
+            "nodes": [
+              {
+                "id": "o",
+                "label": "o",
+                "construction": {
+                  "freePoint": {
+                    "_0": {
+                      "x": 0,
+                      "y": 0
+                    }
+                  }
+                }
+              },
+              {
+                "id": "a",
+                "label": "a",
+                "construction": {
+                  "freePoint": {
+                    "_0": {
+                      "x": 1,
+                      "y": 9.313225746154785e-10
+                    }
+                  }
+                }
+              },
+              {
+                "id": "b",
+                "label": "b",
+                "construction": {
+                  "freePoint": {
+                    "_0": {
+                      "x": 1,
+                      "y": 0
+                    }
+                  }
+                }
+              },
+              {
+                "id": "c",
+                "label": "c",
+                "construction": {
+                  "circleRadius": {
+                    "center": "o",
+                    "radius": 1
+                  }
+                }
+              }
+            ],
+            "constraints": [
+              {
+                "pointOnCircle": {
+                  "point": "a",
+                  "circle": "c"
+                }
+              }
+            ]
+          },
+          "iterations": 1,
+          "tolerance": 8.271806125530277e-25
+        }
+      },
+      "expected": {
+        "kind": "constraint-residual",
+        "coverageIDs": [
+          "GEO-036"
+        ],
+        "basis": "The point is outside its circle by a nonzero representable radial residual even though the standalone norm rounds onto the radius."
+      },
+      "CLI": {
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "ok": true,
+          "result": {
+            "converged": false,
+            "document": {
+              "constraints": [
+                {
+                  "pointOnCircle": {
+                    "circle": "c",
+                    "point": "a"
+                  }
+                }
+              ],
+              "nodes": [
+                {
+                  "construction": {
+                    "freePoint": {
+                      "_0": {
+                        "x": 2.1683935030044763e-19,
+                        "y": 2.019473820009005e-28
+                      }
+                    }
+                  },
+                  "id": "o",
+                  "label": "o"
+                },
+                {
+                  "construction": {
+                    "freePoint": {
+                      "_0": {
+                        "x": 1,
+                        "y": 9.313225746154785e-10
+                      }
+                    }
+                  },
+                  "id": "a",
+                  "label": "a"
+                },
+                {
+                  "construction": {
+                    "freePoint": {
+                      "_0": {
+                        "x": 1,
+                        "y": 0
+                      }
+                    }
+                  },
+                  "id": "b",
+                  "label": "b"
+                },
+                {
+                  "construction": {
+                    "circleRadius": {
+                      "center": "o",
+                      "radius": 1
+                    }
+                  },
+                  "id": "c",
+                  "label": "c"
+                }
+              ]
+            },
+            "iterations": 1,
+            "residuals": [
+              2.1684151869375415e-19
+            ]
+          }
+        }
+      },
+      "MCP": {
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "id": "circle-ordinary",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"converged\":false,\"document\":{\"constraints\":[{\"pointOnCircle\":{\"circle\":\"c\",\"point\":\"a\"}}],\"nodes\":[{\"construction\":{\"freePoint\":{\"_0\":{\"x\":2.1683935030044763e-19,\"y\":2.019473820009005e-28}}},\"id\":\"o\",\"label\":\"o\"},{\"construction\":{\"freePoint\":{\"_0\":{\"x\":1,\"y\":9.313225746154785e-10}}},\"id\":\"a\",\"label\":\"a\"},{\"construction\":{\"freePoint\":{\"_0\":{\"x\":1,\"y\":0}}},\"id\":\"b\",\"label\":\"b\"},{\"construction\":{\"circleRadius\":{\"center\":\"o\",\"radius\":1}},\"id\":\"c\",\"label\":\"c\"}]},\"iterations\":1,\"residuals\":[2.1684151869375415e-19]}",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "converged": false,
+              "document": {
+                "constraints": [
+                  {
+                    "pointOnCircle": {
+                      "circle": "c",
+                      "point": "a"
+                    }
+                  }
+                ],
+                "nodes": [
+                  {
+                    "construction": {
+                      "freePoint": {
+                        "_0": {
+                          "x": 2.1683935030044763e-19,
+                          "y": 2.019473820009005e-28
+                        }
+                      }
+                    },
+                    "id": "o",
+                    "label": "o"
+                  },
+                  {
+                    "construction": {
+                      "freePoint": {
+                        "_0": {
+                          "x": 1,
+                          "y": 9.313225746154785e-10
+                        }
+                      }
+                    },
+                    "id": "a",
+                    "label": "a"
+                  },
+                  {
+                    "construction": {
+                      "freePoint": {
+                        "_0": {
+                          "x": 1,
+                          "y": 0
+                        }
+                      }
+                    },
+                    "id": "b",
+                    "label": "b"
+                  },
+                  {
+                    "construction": {
+                      "circleRadius": {
+                        "center": "o",
+                        "radius": 1
+                      }
+                    },
+                    "id": "c",
+                    "label": "c"
+                  }
+                ]
+              },
+              "iterations": 1,
+              "residuals": [
+                2.1684151869375415e-19
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "equal-length-ordinary",
+      "request": {
+        "operation": "geometry",
+        "arguments": {
+          "op": "constraints",
+          "geometry": {
+            "nodes": [
+              {
+                "id": "o",
+                "label": "o",
+                "construction": {
+                  "freePoint": {
+                    "_0": {
+                      "x": 0,
+                      "y": 0
+                    }
+                  }
+                }
+              },
+              {
+                "id": "a",
+                "label": "a",
+                "construction": {
+                  "freePoint": {
+                    "_0": {
+                      "x": 1,
+                      "y": 9.313225746154785e-10
+                    }
+                  }
+                }
+              },
+              {
+                "id": "b",
+                "label": "b",
+                "construction": {
+                  "freePoint": {
+                    "_0": {
+                      "x": 1,
+                      "y": 0
+                    }
+                  }
+                }
+              }
+            ],
+            "constraints": [
+              {
+                "equalLength": {
+                  "firstStart": "o",
+                  "firstEnd": "a",
+                  "secondStart": "o",
+                  "secondEnd": "b"
+                }
+              }
+            ]
+          },
+          "iterations": 1,
+          "tolerance": 8.271806125530277e-25
+        }
+      },
+      "expected": {
+        "kind": "constraint-residual",
+        "coverageIDs": [
+          "GEO-036"
+        ],
+        "basis": "The two rounded lengths can be equal while their mathematical difference is nonzero. Check independently on the actual returned endpoints."
+      },
+      "CLI": {
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "ok": true,
+          "result": {
+            "converged": false,
+            "document": {
+              "constraints": [
+                {
+                  "equalLength": {
+                    "firstEnd": "a",
+                    "firstStart": "o",
+                    "secondEnd": "b",
+                    "secondStart": "o"
+                  }
+                }
+              ],
+              "nodes": [
+                {
+                  "construction": {
+                    "freePoint": {
+                      "_0": {
+                        "x": 0,
+                        "y": 0
+                      }
+                    }
+                  },
+                  "id": "o",
+                  "label": "o"
+                },
+                {
+                  "construction": {
+                    "freePoint": {
+                      "_0": {
+                        "x": 1,
+                        "y": 9.313225746154785e-10
+                      }
+                    }
+                  },
+                  "id": "a",
+                  "label": "a"
+                },
+                {
+                  "construction": {
+                    "freePoint": {
+                      "_0": {
+                        "x": 1,
+                        "y": 0
+                      }
+                    }
+                  },
+                  "id": "b",
+                  "label": "b"
+                }
+              ]
+            },
+            "iterations": 1,
+            "residuals": [
+              4.336808689942018e-19
+            ]
+          }
+        }
+      },
+      "MCP": {
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "id": "equal-length-ordinary",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"converged\":false,\"document\":{\"constraints\":[{\"equalLength\":{\"firstEnd\":\"a\",\"firstStart\":\"o\",\"secondEnd\":\"b\",\"secondStart\":\"o\"}}],\"nodes\":[{\"construction\":{\"freePoint\":{\"_0\":{\"x\":0,\"y\":0}}},\"id\":\"o\",\"label\":\"o\"},{\"construction\":{\"freePoint\":{\"_0\":{\"x\":1,\"y\":9.313225746154785e-10}}},\"id\":\"a\",\"label\":\"a\"},{\"construction\":{\"freePoint\":{\"_0\":{\"x\":1,\"y\":0}}},\"id\":\"b\",\"label\":\"b\"}]},\"iterations\":1,\"residuals\":[4.336808689942018e-19]}",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "converged": false,
+              "document": {
+                "constraints": [
+                  {
+                    "equalLength": {
+                      "firstEnd": "a",
+                      "firstStart": "o",
+                      "secondEnd": "b",
+                      "secondStart": "o"
+                    }
+                  }
+                ],
+                "nodes": [
+                  {
+                    "construction": {
+                      "freePoint": {
+                        "_0": {
+                          "x": 0,
+                          "y": 0
+                        }
+                      }
+                    },
+                    "id": "o",
+                    "label": "o"
+                  },
+                  {
+                    "construction": {
+                      "freePoint": {
+                        "_0": {
+                          "x": 1,
+                          "y": 9.313225746154785e-10
+                        }
+                      }
+                    },
+                    "id": "a",
+                    "label": "a"
+                  },
+                  {
+                    "construction": {
+                      "freePoint": {
+                        "_0": {
+                          "x": 1,
+                          "y": 0
+                        }
+                      }
+                    },
+                    "id": "b",
+                    "label": "b"
+                  }
+                ]
+              },
+              "iterations": 1,
+              "residuals": [
+                4.336808689942018e-19
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "distance-tiny",
+      "request": {
+        "operation": "geometry",
+        "arguments": {
+          "op": "constraints",
+          "geometry": {
+            "nodes": [
+              {
+                "id": "o",
+                "label": "o",
+                "construction": {
+                  "freePoint": {
+                    "_0": {
+                      "x": 0,
+                      "y": 0
+                    }
+                  }
+                }
+              },
+              {
+                "id": "a",
+                "label": "a",
+                "construction": {
+                  "freePoint": {
+                    "_0": {
+                      "x": 3.054936363499605e-151,
+                      "y": 2.8451311993408992e-160
+                    }
+                  }
+                }
+              },
+              {
+                "id": "b",
+                "label": "b",
+                "construction": {
+                  "freePoint": {
+                    "_0": {
+                      "x": 3.054936363499605e-151,
+                      "y": 0
+                    }
+                  }
+                }
+              }
+            ],
+            "constraints": [
+              {
+                "distance": {
+                  "first": "o",
+                  "second": "a",
+                  "value": 3.054936363499605e-151
+                }
+              }
+            ]
+          },
+          "iterations": 1,
+          "tolerance": 2.526984132470122e-175
+        }
+      },
+      "expected": {
+        "kind": "constraint-residual",
+        "coverageIDs": [
+          "GEO-036"
+        ],
+        "basis": "For the original points, sqrt(s^2+(s*2^-30)^2)-s rounds to s*2^-61, not zero. Recompute the residual from the actual returned document before checking convergence."
+      },
+      "CLI": {
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "ok": true,
+          "result": {
+            "converged": false,
+            "document": {
+              "constraints": [
+                {
+                  "distance": {
+                    "first": "o",
+                    "second": "a",
+                    "value": 3.054936363499605e-151
+                  }
+                }
+              ],
+              "nodes": [
+                {
+                  "construction": {
+                    "freePoint": {
+                      "_0": {
+                        "x": 0,
+                        "y": 0
+                      }
+                    }
+                  },
+                  "id": "o",
+                  "label": "o"
+                },
+                {
+                  "construction": {
+                    "freePoint": {
+                      "_0": {
+                        "x": 3.054936363499605e-151,
+                        "y": 2.8451311993408992e-160
+                      }
+                    }
+                  },
+                  "id": "a",
+                  "label": "a"
+                },
+                {
+                  "construction": {
+                    "freePoint": {
+                      "_0": {
+                        "x": 3.054936363499605e-151,
+                        "y": 0
+                      }
+                    }
+                  },
+                  "id": "b",
+                  "label": "b"
+                }
+              ]
+            },
+            "iterations": 1,
+            "residuals": [
+              1.3248674568444952e-169
+            ]
+          }
+        }
+      },
+      "MCP": {
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "id": "distance-tiny",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"converged\":false,\"document\":{\"constraints\":[{\"distance\":{\"first\":\"o\",\"second\":\"a\",\"value\":3.054936363499605e-151}}],\"nodes\":[{\"construction\":{\"freePoint\":{\"_0\":{\"x\":0,\"y\":0}}},\"id\":\"o\",\"label\":\"o\"},{\"construction\":{\"freePoint\":{\"_0\":{\"x\":3.054936363499605e-151,\"y\":2.8451311993408992e-160}}},\"id\":\"a\",\"label\":\"a\"},{\"construction\":{\"freePoint\":{\"_0\":{\"x\":3.054936363499605e-151,\"y\":0}}},\"id\":\"b\",\"label\":\"b\"}]},\"iterations\":1,\"residuals\":[1.3248674568444952e-169]}",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "converged": false,
+              "document": {
+                "constraints": [
+                  {
+                    "distance": {
+                      "first": "o",
+                      "second": "a",
+                      "value": 3.054936363499605e-151
+                    }
+                  }
+                ],
+                "nodes": [
+                  {
+                    "construction": {
+                      "freePoint": {
+                        "_0": {
+                          "x": 0,
+                          "y": 0
+                        }
+                      }
+                    },
+                    "id": "o",
+                    "label": "o"
+                  },
+                  {
+                    "construction": {
+                      "freePoint": {
+                        "_0": {
+                          "x": 3.054936363499605e-151,
+                          "y": 2.8451311993408992e-160
+                        }
+                      }
+                    },
+                    "id": "a",
+                    "label": "a"
+                  },
+                  {
+                    "construction": {
+                      "freePoint": {
+                        "_0": {
+                          "x": 3.054936363499605e-151,
+                          "y": 0
+                        }
+                      }
+                    },
+                    "id": "b",
+                    "label": "b"
+                  }
+                ]
+              },
+              "iterations": 1,
+              "residuals": [
+                1.3248674568444952e-169
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "circle-tiny",
+      "request": {
+        "operation": "geometry",
+        "arguments": {
+          "op": "constraints",
+          "geometry": {
+            "nodes": [
+              {
+                "id": "o",
+                "label": "o",
+                "construction": {
+                  "freePoint": {
+                    "_0": {
+                      "x": 0,
+                      "y": 0
+                    }
+                  }
+                }
+              },
+              {
+                "id": "a",
+                "label": "a",
+                "construction": {
+                  "freePoint": {
+                    "_0": {
+                      "x": 3.054936363499605e-151,
+                      "y": 2.8451311993408992e-160
+                    }
+                  }
+                }
+              },
+              {
+                "id": "b",
+                "label": "b",
+                "construction": {
+                  "freePoint": {
+                    "_0": {
+                      "x": 3.054936363499605e-151,
+                      "y": 0
+                    }
+                  }
+                }
+              },
+              {
+                "id": "c",
+                "label": "c",
+                "construction": {
+                  "circleRadius": {
+                    "center": "o",
+                    "radius": 3.054936363499605e-151
+                  }
+                }
+              }
+            ],
+            "constraints": [
+              {
+                "pointOnCircle": {
+                  "point": "a",
+                  "circle": "c"
+                }
+              }
+            ]
+          },
+          "iterations": 1,
+          "tolerance": 2.526984132470122e-175
+        }
+      },
+      "expected": {
+        "kind": "constraint-residual",
+        "coverageIDs": [
+          "GEO-036"
+        ],
+        "basis": "The point is outside its circle by a nonzero representable radial residual even though the standalone norm rounds onto the radius."
+      },
+      "CLI": {
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "ok": true,
+          "result": {
+            "converged": false,
+            "document": {
+              "constraints": [
+                {
+                  "pointOnCircle": {
+                    "circle": "c",
+                    "point": "a"
+                  }
+                }
+              ],
+              "nodes": [
+                {
+                  "construction": {
+                    "freePoint": {
+                      "_0": {
+                        "x": 0,
+                        "y": 0
+                      }
+                    }
+                  },
+                  "id": "o",
+                  "label": "o"
+                },
+                {
+                  "construction": {
+                    "freePoint": {
+                      "_0": {
+                        "x": 3.054936363499605e-151,
+                        "y": 2.8451311993408992e-160
+                      }
+                    }
+                  },
+                  "id": "a",
+                  "label": "a"
+                },
+                {
+                  "construction": {
+                    "freePoint": {
+                      "_0": {
+                        "x": 3.054936363499605e-151,
+                        "y": 0
+                      }
+                    }
+                  },
+                  "id": "b",
+                  "label": "b"
+                },
+                {
+                  "construction": {
+                    "circleRadius": {
+                      "center": "o",
+                      "radius": 3.054936363499605e-151
+                    }
+                  },
+                  "id": "c",
+                  "label": "c"
+                }
+              ]
+            },
+            "iterations": 1,
+            "residuals": [
+              1.3248674568444952e-169
+            ]
+          }
+        }
+      },
+      "MCP": {
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "id": "circle-tiny",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"converged\":false,\"document\":{\"constraints\":[{\"pointOnCircle\":{\"circle\":\"c\",\"point\":\"a\"}}],\"nodes\":[{\"construction\":{\"freePoint\":{\"_0\":{\"x\":0,\"y\":0}}},\"id\":\"o\",\"label\":\"o\"},{\"construction\":{\"freePoint\":{\"_0\":{\"x\":3.054936363499605e-151,\"y\":2.8451311993408992e-160}}},\"id\":\"a\",\"label\":\"a\"},{\"construction\":{\"freePoint\":{\"_0\":{\"x\":3.054936363499605e-151,\"y\":0}}},\"id\":\"b\",\"label\":\"b\"},{\"construction\":{\"circleRadius\":{\"center\":\"o\",\"radius\":3.054936363499605e-151}},\"id\":\"c\",\"label\":\"c\"}]},\"iterations\":1,\"residuals\":[1.3248674568444952e-169]}",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "converged": false,
+              "document": {
+                "constraints": [
+                  {
+                    "pointOnCircle": {
+                      "circle": "c",
+                      "point": "a"
+                    }
+                  }
+                ],
+                "nodes": [
+                  {
+                    "construction": {
+                      "freePoint": {
+                        "_0": {
+                          "x": 0,
+                          "y": 0
+                        }
+                      }
+                    },
+                    "id": "o",
+                    "label": "o"
+                  },
+                  {
+                    "construction": {
+                      "freePoint": {
+                        "_0": {
+                          "x": 3.054936363499605e-151,
+                          "y": 2.8451311993408992e-160
+                        }
+                      }
+                    },
+                    "id": "a",
+                    "label": "a"
+                  },
+                  {
+                    "construction": {
+                      "freePoint": {
+                        "_0": {
+                          "x": 3.054936363499605e-151,
+                          "y": 0
+                        }
+                      }
+                    },
+                    "id": "b",
+                    "label": "b"
+                  },
+                  {
+                    "construction": {
+                      "circleRadius": {
+                        "center": "o",
+                        "radius": 3.054936363499605e-151
+                      }
+                    },
+                    "id": "c",
+                    "label": "c"
+                  }
+                ]
+              },
+              "iterations": 1,
+              "residuals": [
+                1.3248674568444952e-169
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "equal-length-tiny",
+      "request": {
+        "operation": "geometry",
+        "arguments": {
+          "op": "constraints",
+          "geometry": {
+            "nodes": [
+              {
+                "id": "o",
+                "label": "o",
+                "construction": {
+                  "freePoint": {
+                    "_0": {
+                      "x": 0,
+                      "y": 0
+                    }
+                  }
+                }
+              },
+              {
+                "id": "a",
+                "label": "a",
+                "construction": {
+                  "freePoint": {
+                    "_0": {
+                      "x": 3.054936363499605e-151,
+                      "y": 2.8451311993408992e-160
+                    }
+                  }
+                }
+              },
+              {
+                "id": "b",
+                "label": "b",
+                "construction": {
+                  "freePoint": {
+                    "_0": {
+                      "x": 3.054936363499605e-151,
+                      "y": 0
+                    }
+                  }
+                }
+              }
+            ],
+            "constraints": [
+              {
+                "equalLength": {
+                  "firstStart": "o",
+                  "firstEnd": "a",
+                  "secondStart": "o",
+                  "secondEnd": "b"
+                }
+              }
+            ]
+          },
+          "iterations": 1,
+          "tolerance": 2.526984132470122e-175
+        }
+      },
+      "expected": {
+        "kind": "constraint-residual",
+        "coverageIDs": [
+          "GEO-036"
+        ],
+        "basis": "The two rounded lengths can be equal while their mathematical difference is nonzero. Check independently on the actual returned endpoints."
+      },
+      "CLI": {
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "ok": true,
+          "result": {
+            "converged": false,
+            "document": {
+              "constraints": [
+                {
+                  "equalLength": {
+                    "firstEnd": "a",
+                    "firstStart": "o",
+                    "secondEnd": "b",
+                    "secondStart": "o"
+                  }
+                }
+              ],
+              "nodes": [
+                {
+                  "construction": {
+                    "freePoint": {
+                      "_0": {
+                        "x": 0,
+                        "y": 0
+                      }
+                    }
+                  },
+                  "id": "o",
+                  "label": "o"
+                },
+                {
+                  "construction": {
+                    "freePoint": {
+                      "_0": {
+                        "x": 3.054936363499605e-151,
+                        "y": 2.8451311993408992e-160
+                      }
+                    }
+                  },
+                  "id": "a",
+                  "label": "a"
+                },
+                {
+                  "construction": {
+                    "freePoint": {
+                      "_0": {
+                        "x": 3.054936363499605e-151,
+                        "y": 0
+                      }
+                    }
+                  },
+                  "id": "b",
+                  "label": "b"
+                }
+              ]
+            },
+            "iterations": 1,
+            "residuals": [
+              1.3248674568444952e-169
+            ]
+          }
+        }
+      },
+      "MCP": {
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "id": "equal-length-tiny",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"converged\":false,\"document\":{\"constraints\":[{\"equalLength\":{\"firstEnd\":\"a\",\"firstStart\":\"o\",\"secondEnd\":\"b\",\"secondStart\":\"o\"}}],\"nodes\":[{\"construction\":{\"freePoint\":{\"_0\":{\"x\":0,\"y\":0}}},\"id\":\"o\",\"label\":\"o\"},{\"construction\":{\"freePoint\":{\"_0\":{\"x\":3.054936363499605e-151,\"y\":2.8451311993408992e-160}}},\"id\":\"a\",\"label\":\"a\"},{\"construction\":{\"freePoint\":{\"_0\":{\"x\":3.054936363499605e-151,\"y\":0}}},\"id\":\"b\",\"label\":\"b\"}]},\"iterations\":1,\"residuals\":[1.3248674568444952e-169]}",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "converged": false,
+              "document": {
+                "constraints": [
+                  {
+                    "equalLength": {
+                      "firstEnd": "a",
+                      "firstStart": "o",
+                      "secondEnd": "b",
+                      "secondStart": "o"
+                    }
+                  }
+                ],
+                "nodes": [
+                  {
+                    "construction": {
+                      "freePoint": {
+                        "_0": {
+                          "x": 0,
+                          "y": 0
+                        }
+                      }
+                    },
+                    "id": "o",
+                    "label": "o"
+                  },
+                  {
+                    "construction": {
+                      "freePoint": {
+                        "_0": {
+                          "x": 3.054936363499605e-151,
+                          "y": 2.8451311993408992e-160
+                        }
+                      }
+                    },
+                    "id": "a",
+                    "label": "a"
+                  },
+                  {
+                    "construction": {
+                      "freePoint": {
+                        "_0": {
+                          "x": 3.054936363499605e-151,
+                          "y": 0
+                        }
+                      }
+                    },
+                    "id": "b",
+                    "label": "b"
+                  }
+                ]
+              },
+              "iterations": 1,
+              "residuals": [
+                1.3248674568444952e-169
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "distance-subnormal-residual",
+      "request": {
+        "operation": "geometry",
+        "arguments": {
+          "op": "constraints",
+          "geometry": {
+            "nodes": [
+              {
+                "id": "o",
+                "label": "o",
+                "construction": {
+                  "freePoint": {
+                    "_0": {
+                      "x": 0,
+                      "y": 0
+                    }
+                  }
+                }
+              },
+              {
+                "id": "a",
+                "label": "a",
+                "construction": {
+                  "freePoint": {
+                    "_0": {
+                      "x": 9.332636185032189e-302,
+                      "y": 8.691694759794e-311
+                    }
+                  }
+                }
+              },
+              {
+                "id": "b",
+                "label": "b",
+                "construction": {
+                  "freePoint": {
+                    "_0": {
+                      "x": 9.332636185032189e-302,
+                      "y": 0
+                    }
+                  }
+                }
+              }
+            ],
+            "constraints": [
+              {
+                "distance": {
+                  "first": "o",
+                  "second": "a",
+                  "value": 9.332636185032189e-302
+                }
+              }
+            ]
+          },
+          "iterations": 1,
+          "tolerance": 5e-324
+        }
+      },
+      "expected": {
+        "kind": "constraint-residual",
+        "coverageIDs": [
+          "GEO-036"
+        ],
+        "basis": "For the original points, sqrt(s^2+(s*2^-30)^2)-s rounds to s*2^-61, not zero. Recompute the residual from the actual returned document before checking convergence."
+      },
+      "CLI": {
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "ok": true,
+          "result": {
+            "converged": false,
+            "document": {
+              "constraints": [
+                {
+                  "distance": {
+                    "first": "o",
+                    "second": "a",
+                    "value": 9.332636185032189e-302
+                  }
+                }
+              ],
+              "nodes": [
+                {
+                  "construction": {
+                    "freePoint": {
+                      "_0": {
+                        "x": 0,
+                        "y": 0
+                      }
+                    }
+                  },
+                  "id": "o",
+                  "label": "o"
+                },
+                {
+                  "construction": {
+                    "freePoint": {
+                      "_0": {
+                        "x": 9.332636185032189e-302,
+                        "y": 8.691694759794e-311
+                      }
+                    }
+                  },
+                  "id": "a",
+                  "label": "a"
+                },
+                {
+                  "construction": {
+                    "freePoint": {
+                      "_0": {
+                        "x": 9.332636185032189e-302,
+                        "y": 0
+                      }
+                    }
+                  },
+                  "id": "b",
+                  "label": "b"
+                }
+              ]
+            },
+            "iterations": 1,
+            "residuals": [
+              4.0474e-320
+            ]
+          }
+        }
+      },
+      "MCP": {
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "id": "distance-subnormal-residual",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"converged\":false,\"document\":{\"constraints\":[{\"distance\":{\"first\":\"o\",\"second\":\"a\",\"value\":9.332636185032189e-302}}],\"nodes\":[{\"construction\":{\"freePoint\":{\"_0\":{\"x\":0,\"y\":0}}},\"id\":\"o\",\"label\":\"o\"},{\"construction\":{\"freePoint\":{\"_0\":{\"x\":9.332636185032189e-302,\"y\":8.691694759794e-311}}},\"id\":\"a\",\"label\":\"a\"},{\"construction\":{\"freePoint\":{\"_0\":{\"x\":9.332636185032189e-302,\"y\":0}}},\"id\":\"b\",\"label\":\"b\"}]},\"iterations\":1,\"residuals\":[4.0474e-320]}",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "converged": false,
+              "document": {
+                "constraints": [
+                  {
+                    "distance": {
+                      "first": "o",
+                      "second": "a",
+                      "value": 9.332636185032189e-302
+                    }
+                  }
+                ],
+                "nodes": [
+                  {
+                    "construction": {
+                      "freePoint": {
+                        "_0": {
+                          "x": 0,
+                          "y": 0
+                        }
+                      }
+                    },
+                    "id": "o",
+                    "label": "o"
+                  },
+                  {
+                    "construction": {
+                      "freePoint": {
+                        "_0": {
+                          "x": 9.332636185032189e-302,
+                          "y": 8.691694759794e-311
+                        }
+                      }
+                    },
+                    "id": "a",
+                    "label": "a"
+                  },
+                  {
+                    "construction": {
+                      "freePoint": {
+                        "_0": {
+                          "x": 9.332636185032189e-302,
+                          "y": 0
+                        }
+                      }
+                    },
+                    "id": "b",
+                    "label": "b"
+                  }
+                ]
+              },
+              "iterations": 1,
+              "residuals": [
+                4.0474e-320
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "circle-subnormal-residual",
+      "request": {
+        "operation": "geometry",
+        "arguments": {
+          "op": "constraints",
+          "geometry": {
+            "nodes": [
+              {
+                "id": "o",
+                "label": "o",
+                "construction": {
+                  "freePoint": {
+                    "_0": {
+                      "x": 0,
+                      "y": 0
+                    }
+                  }
+                }
+              },
+              {
+                "id": "a",
+                "label": "a",
+                "construction": {
+                  "freePoint": {
+                    "_0": {
+                      "x": 9.332636185032189e-302,
+                      "y": 8.691694759794e-311
+                    }
+                  }
+                }
+              },
+              {
+                "id": "b",
+                "label": "b",
+                "construction": {
+                  "freePoint": {
+                    "_0": {
+                      "x": 9.332636185032189e-302,
+                      "y": 0
+                    }
+                  }
+                }
+              },
+              {
+                "id": "c",
+                "label": "c",
+                "construction": {
+                  "circleRadius": {
+                    "center": "o",
+                    "radius": 9.332636185032189e-302
+                  }
+                }
+              }
+            ],
+            "constraints": [
+              {
+                "pointOnCircle": {
+                  "point": "a",
+                  "circle": "c"
+                }
+              }
+            ]
+          },
+          "iterations": 1,
+          "tolerance": 5e-324
+        }
+      },
+      "expected": {
+        "kind": "constraint-residual",
+        "coverageIDs": [
+          "GEO-036"
+        ],
+        "basis": "The point is outside its circle by a nonzero representable radial residual even though the standalone norm rounds onto the radius."
+      },
+      "CLI": {
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "ok": true,
+          "result": {
+            "converged": false,
+            "document": {
+              "constraints": [
+                {
+                  "pointOnCircle": {
+                    "circle": "c",
+                    "point": "a"
+                  }
+                }
+              ],
+              "nodes": [
+                {
+                  "construction": {
+                    "freePoint": {
+                      "_0": {
+                        "x": 0,
+                        "y": 0
+                      }
+                    }
+                  },
+                  "id": "o",
+                  "label": "o"
+                },
+                {
+                  "construction": {
+                    "freePoint": {
+                      "_0": {
+                        "x": 9.332636185032189e-302,
+                        "y": 8.691694759794e-311
+                      }
+                    }
+                  },
+                  "id": "a",
+                  "label": "a"
+                },
+                {
+                  "construction": {
+                    "freePoint": {
+                      "_0": {
+                        "x": 9.332636185032189e-302,
+                        "y": 0
+                      }
+                    }
+                  },
+                  "id": "b",
+                  "label": "b"
+                },
+                {
+                  "construction": {
+                    "circleRadius": {
+                      "center": "o",
+                      "radius": 9.332636185032189e-302
+                    }
+                  },
+                  "id": "c",
+                  "label": "c"
+                }
+              ]
+            },
+            "iterations": 1,
+            "residuals": [
+              4.0474e-320
+            ]
+          }
+        }
+      },
+      "MCP": {
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "id": "circle-subnormal-residual",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"converged\":false,\"document\":{\"constraints\":[{\"pointOnCircle\":{\"circle\":\"c\",\"point\":\"a\"}}],\"nodes\":[{\"construction\":{\"freePoint\":{\"_0\":{\"x\":0,\"y\":0}}},\"id\":\"o\",\"label\":\"o\"},{\"construction\":{\"freePoint\":{\"_0\":{\"x\":9.332636185032189e-302,\"y\":8.691694759794e-311}}},\"id\":\"a\",\"label\":\"a\"},{\"construction\":{\"freePoint\":{\"_0\":{\"x\":9.332636185032189e-302,\"y\":0}}},\"id\":\"b\",\"label\":\"b\"},{\"construction\":{\"circleRadius\":{\"center\":\"o\",\"radius\":9.332636185032189e-302}},\"id\":\"c\",\"label\":\"c\"}]},\"iterations\":1,\"residuals\":[4.0474e-320]}",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "converged": false,
+              "document": {
+                "constraints": [
+                  {
+                    "pointOnCircle": {
+                      "circle": "c",
+                      "point": "a"
+                    }
+                  }
+                ],
+                "nodes": [
+                  {
+                    "construction": {
+                      "freePoint": {
+                        "_0": {
+                          "x": 0,
+                          "y": 0
+                        }
+                      }
+                    },
+                    "id": "o",
+                    "label": "o"
+                  },
+                  {
+                    "construction": {
+                      "freePoint": {
+                        "_0": {
+                          "x": 9.332636185032189e-302,
+                          "y": 8.691694759794e-311
+                        }
+                      }
+                    },
+                    "id": "a",
+                    "label": "a"
+                  },
+                  {
+                    "construction": {
+                      "freePoint": {
+                        "_0": {
+                          "x": 9.332636185032189e-302,
+                          "y": 0
+                        }
+                      }
+                    },
+                    "id": "b",
+                    "label": "b"
+                  },
+                  {
+                    "construction": {
+                      "circleRadius": {
+                        "center": "o",
+                        "radius": 9.332636185032189e-302
+                      }
+                    },
+                    "id": "c",
+                    "label": "c"
+                  }
+                ]
+              },
+              "iterations": 1,
+              "residuals": [
+                4.0474e-320
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "equal-length-subnormal-residual",
+      "request": {
+        "operation": "geometry",
+        "arguments": {
+          "op": "constraints",
+          "geometry": {
+            "nodes": [
+              {
+                "id": "o",
+                "label": "o",
+                "construction": {
+                  "freePoint": {
+                    "_0": {
+                      "x": 0,
+                      "y": 0
+                    }
+                  }
+                }
+              },
+              {
+                "id": "a",
+                "label": "a",
+                "construction": {
+                  "freePoint": {
+                    "_0": {
+                      "x": 9.332636185032189e-302,
+                      "y": 8.691694759794e-311
+                    }
+                  }
+                }
+              },
+              {
+                "id": "b",
+                "label": "b",
+                "construction": {
+                  "freePoint": {
+                    "_0": {
+                      "x": 9.332636185032189e-302,
+                      "y": 0
+                    }
+                  }
+                }
+              }
+            ],
+            "constraints": [
+              {
+                "equalLength": {
+                  "firstStart": "o",
+                  "firstEnd": "a",
+                  "secondStart": "o",
+                  "secondEnd": "b"
+                }
+              }
+            ]
+          },
+          "iterations": 1,
+          "tolerance": 5e-324
+        }
+      },
+      "expected": {
+        "kind": "constraint-residual",
+        "coverageIDs": [
+          "GEO-036"
+        ],
+        "basis": "The two rounded lengths can be equal while their mathematical difference is nonzero. Check independently on the actual returned endpoints."
+      },
+      "CLI": {
+        "passed": false,
+        "issues": [
+          "Unexpected constraint operation failure: {'code': 'resource_limit', 'message': 'The nonzero real result underflows binary64'}"
+        ],
+        "reply": {
+          "error": {
+            "code": "resource_limit",
+            "message": "The nonzero real result underflows binary64"
+          },
+          "ok": false
+        }
+      },
+      "MCP": {
+        "passed": false,
+        "issues": [
+          "Unexpected constraint operation failure: {'code': 'resource_limit', 'message': 'The nonzero real result underflows binary64'}"
+        ],
+        "reply": {
+          "id": "equal-length-subnormal-residual",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"code\":\"resource_limit\",\"message\":\"The nonzero real result underflows binary64\"}",
+                "type": "text"
+              }
+            ],
+            "isError": true,
+            "structuredContent": {
+              "error": {
+                "code": "resource_limit",
+                "message": "The nonzero real result underflows binary64"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "equal-length-overflowing-norms",
+      "request": {
+        "operation": "geometry",
+        "arguments": {
+          "op": "constraints",
+          "geometry": {
+            "nodes": [
+              {
+                "id": "a",
+                "label": "a",
+                "construction": {
+                  "freePoint": {
+                    "_0": {
+                      "x": -1.7976931348623157e+308,
+                      "y": 0
+                    }
+                  }
+                }
+              },
+              {
+                "id": "b",
+                "label": "b",
+                "construction": {
+                  "freePoint": {
+                    "_0": {
+                      "x": 1.7976931348623157e+308,
+                      "y": 0
+                    }
+                  }
+                }
+              },
+              {
+                "id": "c",
+                "label": "c",
+                "construction": {
+                  "freePoint": {
+                    "_0": {
+                      "x": 0,
+                      "y": -1.7976931348623157e+308
+                    }
+                  }
+                }
+              },
+              {
+                "id": "d",
+                "label": "d",
+                "construction": {
+                  "freePoint": {
+                    "_0": {
+                      "x": 0,
+                      "y": 1.7976931348623157e+308
+                    }
+                  }
+                }
+              }
+            ],
+            "constraints": [
+              {
+                "equalLength": {
+                  "firstStart": "a",
+                  "firstEnd": "b",
+                  "secondStart": "c",
+                  "secondEnd": "d"
+                }
+              }
+            ]
+          },
+          "iterations": 1,
+          "tolerance": 1e-14
+        }
+      },
+      "expected": {
+        "kind": "constraint-residual",
+        "stationary": true,
+        "coverageIDs": [
+          "GEO-036"
+        ],
+        "basis": "Both norms are 2*maxDouble, and their exact difference is zero before projection."
+      },
+      "CLI": {
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "ok": true,
+          "result": {
+            "converged": true,
+            "document": {
+              "constraints": [
+                {
+                  "equalLength": {
+                    "firstEnd": "b",
+                    "firstStart": "a",
+                    "secondEnd": "d",
+                    "secondStart": "c"
+                  }
+                }
+              ],
+              "nodes": [
+                {
+                  "construction": {
+                    "freePoint": {
+                      "_0": {
+                        "x": -1.7976931348623157e+308,
+                        "y": 0
+                      }
+                    }
+                  },
+                  "id": "a",
+                  "label": "a"
+                },
+                {
+                  "construction": {
+                    "freePoint": {
+                      "_0": {
+                        "x": 1.7976931348623157e+308,
+                        "y": 0
+                      }
+                    }
+                  },
+                  "id": "b",
+                  "label": "b"
+                },
+                {
+                  "construction": {
+                    "freePoint": {
+                      "_0": {
+                        "x": 0,
+                        "y": -1.7976931348623157e+308
+                      }
+                    }
+                  },
+                  "id": "c",
+                  "label": "c"
+                },
+                {
+                  "construction": {
+                    "freePoint": {
+                      "_0": {
+                        "x": 0,
+                        "y": 1.7976931348623157e+308
+                      }
+                    }
+                  },
+                  "id": "d",
+                  "label": "d"
+                }
+              ]
+            },
+            "iterations": 0,
+            "residuals": [
+              0
+            ]
+          }
+        }
+      },
+      "MCP": {
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "id": "equal-length-overflowing-norms",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"converged\":true,\"document\":{\"constraints\":[{\"equalLength\":{\"firstEnd\":\"b\",\"firstStart\":\"a\",\"secondEnd\":\"d\",\"secondStart\":\"c\"}}],\"nodes\":[{\"construction\":{\"freePoint\":{\"_0\":{\"x\":-1.7976931348623157e+308,\"y\":0}}},\"id\":\"a\",\"label\":\"a\"},{\"construction\":{\"freePoint\":{\"_0\":{\"x\":1.7976931348623157e+308,\"y\":0}}},\"id\":\"b\",\"label\":\"b\"},{\"construction\":{\"freePoint\":{\"_0\":{\"x\":0,\"y\":-1.7976931348623157e+308}}},\"id\":\"c\",\"label\":\"c\"},{\"construction\":{\"freePoint\":{\"_0\":{\"x\":0,\"y\":1.7976931348623157e+308}}},\"id\":\"d\",\"label\":\"d\"}]},\"iterations\":0,\"residuals\":[0]}",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "converged": true,
+              "document": {
+                "constraints": [
+                  {
+                    "equalLength": {
+                      "firstEnd": "b",
+                      "firstStart": "a",
+                      "secondEnd": "d",
+                      "secondStart": "c"
+                    }
+                  }
+                ],
+                "nodes": [
+                  {
+                    "construction": {
+                      "freePoint": {
+                        "_0": {
+                          "x": -1.7976931348623157e+308,
+                          "y": 0
+                        }
+                      }
+                    },
+                    "id": "a",
+                    "label": "a"
+                  },
+                  {
+                    "construction": {
+                      "freePoint": {
+                        "_0": {
+                          "x": 1.7976931348623157e+308,
+                          "y": 0
+                        }
+                      }
+                    },
+                    "id": "b",
+                    "label": "b"
+                  },
+                  {
+                    "construction": {
+                      "freePoint": {
+                        "_0": {
+                          "x": 0,
+                          "y": -1.7976931348623157e+308
+                        }
+                      }
+                    },
+                    "id": "c",
+                    "label": "c"
+                  },
+                  {
+                    "construction": {
+                      "freePoint": {
+                        "_0": {
+                          "x": 0,
+                          "y": 1.7976931348623157e+308
+                        }
+                      }
+                    },
+                    "id": "d",
+                    "label": "d"
+                  }
+                ]
+              },
+              "iterations": 0,
+              "residuals": [
+                0
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "nonzero-residual-below-binary64",
+      "request": {
+        "operation": "geometry",
+        "arguments": {
+          "op": "constraints",
+          "geometry": {
+            "nodes": [
+              {
+                "id": "o",
+                "label": "o",
+                "construction": {
+                  "freePoint": {
+                    "_0": {
+                      "x": 0,
+                      "y": 0
+                    }
+                  }
+                }
+              },
+              {
+                "id": "p",
+                "label": "p",
+                "construction": {
+                  "freePoint": {
+                    "_0": {
+                      "x": 2.2250738585072014e-308,
+                      "y": 5e-324
+                    }
+                  }
+                }
+              }
+            ],
+            "constraints": [
+              {
+                "distance": {
+                  "first": "o",
+                  "second": "p",
+                  "value": 2.2250738585072014e-308
+                }
+              }
+            ]
+          },
+          "iterations": 1,
+          "tolerance": 5e-324
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "code": "resource_limit",
+        "coverageIDs": [
+          "GEO-036"
+        ],
+        "basis": "The positive distance residual is approximately 2^-1127, below binary64. It must be an explicit range error instead of zero."
+      },
+      "CLI": {
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "error": {
+            "code": "resource_limit",
+            "message": "The nonzero real result underflows binary64"
+          },
+          "ok": false
+        }
+      },
+      "MCP": {
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "id": "nonzero-residual-below-binary64",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"code\":\"resource_limit\",\"message\":\"The nonzero real result underflows binary64\"}",
+                "type": "text"
+              }
+            ],
+            "isError": true,
+            "structuredContent": {
+              "error": {
+                "code": "resource_limit",
+                "message": "The nonzero real result underflows binary64"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "exact-pythagorean-900",
+      "request": {
+        "operation": "geometry",
+        "arguments": {
+          "op": "constraints",
+          "geometry": {
+            "nodes": [
+              {
+                "id": "o",
+                "label": "o",
+                "construction": {
+                  "freePoint": {
+                    "_0": {
+                      "x": 0,
+                      "y": 0
+                    }
+                  }
+                }
+              },
+              {
+                "id": "p",
+                "label": "p",
+                "construction": {
+                  "freePoint": {
+                    "_0": {
+                      "x": 2.535813749451193e+271,
+                      "y": 3.3810849992682576e+271
+                    }
+                  }
+                }
+              }
+            ],
+            "constraints": [
+              {
+                "distance": {
+                  "first": "o",
+                  "second": "p",
+                  "value": 4.226356249085322e+271
+                }
+              }
+            ]
+          },
+          "iterations": 1,
+          "tolerance": 6.991919901971426e+246
+        }
+      },
+      "expected": {
+        "kind": "constraint-residual",
+        "stationary": true,
+        "coverageIDs": [
+          "GEO-036"
+        ],
+        "basis": "The original 3-4-5 triangle exactly satisfies its length; the solver must remain stationary."
+      },
+      "CLI": {
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "ok": true,
+          "result": {
+            "converged": true,
+            "document": {
+              "constraints": [
+                {
+                  "distance": {
+                    "first": "o",
+                    "second": "p",
+                    "value": 4.226356249085322e+271
+                  }
+                }
+              ],
+              "nodes": [
+                {
+                  "construction": {
+                    "freePoint": {
+                      "_0": {
+                        "x": 0,
+                        "y": 0
+                      }
+                    }
+                  },
+                  "id": "o",
+                  "label": "o"
+                },
+                {
+                  "construction": {
+                    "freePoint": {
+                      "_0": {
+                        "x": 2.535813749451193e+271,
+                        "y": 3.3810849992682576e+271
+                      }
+                    }
+                  },
+                  "id": "p",
+                  "label": "p"
+                }
+              ]
+            },
+            "iterations": 0,
+            "residuals": [
+              0
+            ]
+          }
+        }
+      },
+      "MCP": {
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "id": "exact-pythagorean-900",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"converged\":true,\"document\":{\"constraints\":[{\"distance\":{\"first\":\"o\",\"second\":\"p\",\"value\":4.226356249085322e+271}}],\"nodes\":[{\"construction\":{\"freePoint\":{\"_0\":{\"x\":0,\"y\":0}}},\"id\":\"o\",\"label\":\"o\"},{\"construction\":{\"freePoint\":{\"_0\":{\"x\":2.535813749451193e+271,\"y\":3.3810849992682576e+271}}},\"id\":\"p\",\"label\":\"p\"}]},\"iterations\":0,\"residuals\":[0]}",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "converged": true,
+              "document": {
+                "constraints": [
+                  {
+                    "distance": {
+                      "first": "o",
+                      "second": "p",
+                      "value": 4.226356249085322e+271
+                    }
+                  }
+                ],
+                "nodes": [
+                  {
+                    "construction": {
+                      "freePoint": {
+                        "_0": {
+                          "x": 0,
+                          "y": 0
+                        }
+                      }
+                    },
+                    "id": "o",
+                    "label": "o"
+                  },
+                  {
+                    "construction": {
+                      "freePoint": {
+                        "_0": {
+                          "x": 2.535813749451193e+271,
+                          "y": 3.3810849992682576e+271
+                        }
+                      }
+                    },
+                    "id": "p",
+                    "label": "p"
+                  }
+                ]
+              },
+              "iterations": 0,
+              "residuals": [
+                0
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "exact-pythagorean-0",
+      "request": {
+        "operation": "geometry",
+        "arguments": {
+          "op": "constraints",
+          "geometry": {
+            "nodes": [
+              {
+                "id": "o",
+                "label": "o",
+                "construction": {
+                  "freePoint": {
+                    "_0": {
+                      "x": 0,
+                      "y": 0
+                    }
+                  }
+                }
+              },
+              {
+                "id": "p",
+                "label": "p",
+                "construction": {
+                  "freePoint": {
+                    "_0": {
+                      "x": 3,
+                      "y": 4
+                    }
+                  }
+                }
+              }
+            ],
+            "constraints": [
+              {
+                "distance": {
+                  "first": "o",
+                  "second": "p",
+                  "value": 5
+                }
+              }
+            ]
+          },
+          "iterations": 1,
+          "tolerance": 8.271806125530277e-25
+        }
+      },
+      "expected": {
+        "kind": "constraint-residual",
+        "stationary": true,
+        "coverageIDs": [
+          "GEO-036"
+        ],
+        "basis": "The original 3-4-5 triangle exactly satisfies its length; the solver must remain stationary."
+      },
+      "CLI": {
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "ok": true,
+          "result": {
+            "converged": true,
+            "document": {
+              "constraints": [
+                {
+                  "distance": {
+                    "first": "o",
+                    "second": "p",
+                    "value": 5
+                  }
+                }
+              ],
+              "nodes": [
+                {
+                  "construction": {
+                    "freePoint": {
+                      "_0": {
+                        "x": 0,
+                        "y": 0
+                      }
+                    }
+                  },
+                  "id": "o",
+                  "label": "o"
+                },
+                {
+                  "construction": {
+                    "freePoint": {
+                      "_0": {
+                        "x": 3,
+                        "y": 4
+                      }
+                    }
+                  },
+                  "id": "p",
+                  "label": "p"
+                }
+              ]
+            },
+            "iterations": 0,
+            "residuals": [
+              0
+            ]
+          }
+        }
+      },
+      "MCP": {
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "id": "exact-pythagorean-0",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"converged\":true,\"document\":{\"constraints\":[{\"distance\":{\"first\":\"o\",\"second\":\"p\",\"value\":5}}],\"nodes\":[{\"construction\":{\"freePoint\":{\"_0\":{\"x\":0,\"y\":0}}},\"id\":\"o\",\"label\":\"o\"},{\"construction\":{\"freePoint\":{\"_0\":{\"x\":3,\"y\":4}}},\"id\":\"p\",\"label\":\"p\"}]},\"iterations\":0,\"residuals\":[0]}",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "converged": true,
+              "document": {
+                "constraints": [
+                  {
+                    "distance": {
+                      "first": "o",
+                      "second": "p",
+                      "value": 5
+                    }
+                  }
+                ],
+                "nodes": [
+                  {
+                    "construction": {
+                      "freePoint": {
+                        "_0": {
+                          "x": 0,
+                          "y": 0
+                        }
+                      }
+                    },
+                    "id": "o",
+                    "label": "o"
+                  },
+                  {
+                    "construction": {
+                      "freePoint": {
+                        "_0": {
+                          "x": 3,
+                          "y": 4
+                        }
+                      }
+                    },
+                    "id": "p",
+                    "label": "p"
+                  }
+                ]
+              },
+              "iterations": 0,
+              "residuals": [
+                0
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "exact-pythagorean--1000",
+      "request": {
+        "operation": "geometry",
+        "arguments": {
+          "op": "constraints",
+          "geometry": {
+            "nodes": [
+              {
+                "id": "o",
+                "label": "o",
+                "construction": {
+                  "freePoint": {
+                    "_0": {
+                      "x": 0,
+                      "y": 0
+                    }
+                  }
+                }
+              },
+              {
+                "id": "p",
+                "label": "p",
+                "construction": {
+                  "freePoint": {
+                    "_0": {
+                      "x": 2.7997908555096566e-301,
+                      "y": 3.7330544740128755e-301
+                    }
+                  }
+                }
+              }
+            ],
+            "constraints": [
+              {
+                "distance": {
+                  "first": "o",
+                  "second": "p",
+                  "value": 4.666318092516094e-301
+                }
+              }
+            ]
+          },
+          "iterations": 1,
+          "tolerance": 5e-324
+        }
+      },
+      "expected": {
+        "kind": "constraint-residual",
+        "stationary": true,
+        "coverageIDs": [
+          "GEO-036"
+        ],
+        "basis": "The original 3-4-5 triangle exactly satisfies its length; the solver must remain stationary."
+      },
+      "CLI": {
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "ok": true,
+          "result": {
+            "converged": true,
+            "document": {
+              "constraints": [
+                {
+                  "distance": {
+                    "first": "o",
+                    "second": "p",
+                    "value": 4.666318092516094e-301
+                  }
+                }
+              ],
+              "nodes": [
+                {
+                  "construction": {
+                    "freePoint": {
+                      "_0": {
+                        "x": 0,
+                        "y": 0
+                      }
+                    }
+                  },
+                  "id": "o",
+                  "label": "o"
+                },
+                {
+                  "construction": {
+                    "freePoint": {
+                      "_0": {
+                        "x": 2.7997908555096566e-301,
+                        "y": 3.7330544740128755e-301
+                      }
+                    }
+                  },
+                  "id": "p",
+                  "label": "p"
+                }
+              ]
+            },
+            "iterations": 0,
+            "residuals": [
+              0
+            ]
+          }
+        }
+      },
+      "MCP": {
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "id": "exact-pythagorean--1000",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"converged\":true,\"document\":{\"constraints\":[{\"distance\":{\"first\":\"o\",\"second\":\"p\",\"value\":4.666318092516094e-301}}],\"nodes\":[{\"construction\":{\"freePoint\":{\"_0\":{\"x\":0,\"y\":0}}},\"id\":\"o\",\"label\":\"o\"},{\"construction\":{\"freePoint\":{\"_0\":{\"x\":2.7997908555096566e-301,\"y\":3.7330544740128755e-301}}},\"id\":\"p\",\"label\":\"p\"}]},\"iterations\":0,\"residuals\":[0]}",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "converged": true,
+              "document": {
+                "constraints": [
+                  {
+                    "distance": {
+                      "first": "o",
+                      "second": "p",
+                      "value": 4.666318092516094e-301
+                    }
+                  }
+                ],
+                "nodes": [
+                  {
+                    "construction": {
+                      "freePoint": {
+                        "_0": {
+                          "x": 0,
+                          "y": 0
+                        }
+                      }
+                    },
+                    "id": "o",
+                    "label": "o"
+                  },
+                  {
+                    "construction": {
+                      "freePoint": {
+                        "_0": {
+                          "x": 2.7997908555096566e-301,
+                          "y": 3.7330544740128755e-301
+                        }
+                      }
+                    },
+                    "id": "p",
+                    "label": "p"
+                  }
+                ]
+              },
+              "iterations": 0,
+              "residuals": [
+                0
+              ]
+            }
+          }
+        }
+      }
+    }
+  ],
+  "verificationIssues": [],
+  "scope": "Independently check geometric norm differences before binary64 projection. Neither full algebra nor UI acceptance is established.",
+  "version": {
+    "build": "65",
+    "displayName": "Axiom 0.1.0 Beta 1",
+    "version": "0.1.0-beta.1"
+  },
+  "sourceFingerprintAfter": "b1523d5cd631e1704260a5a76c44007c35f6692116224b966e27323c539088ab",
+  "cliPassed": 16,
+  "mcpPassed": 16,
+  "passed": false,
+  "finishedAt": "2026-12-31T08:29:45.919006+00:00"
+}
+

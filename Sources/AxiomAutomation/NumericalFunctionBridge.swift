@@ -41,7 +41,7 @@ public enum NumericalFunctionBridge {
         case .rref:
             return try value(matrix.rref(tolerance: tolerance).matrix)
         case .rank:
-            return .integer(Int64(try matrix.rref(tolerance: tolerance).rank))
+            return .integer(Int64(try matrix.rank(tolerance: tolerance)))
         case .eigenvalues:
             let decomposition = try matrix.eigendecomposition(tolerance: tolerance)
             return .list(decomposition.eigenvalues.map { value($0) })
@@ -53,8 +53,14 @@ public enum NumericalFunctionBridge {
                 columns.append(.matrix(try MathMatrix(rows)))
             }
             return .list(columns)
-        case .nullspace:
-            let basis = try matrix.nullspace(tolerance: tolerance)
+        case .rowspace:
+            let basis = try matrix.rowSpace(tolerance: tolerance)
+            return .list(try basis.map { .matrix(try MathMatrix([$0.map(MathValue.real)])) })
+        case .nullspace, .leftnullspace, .columnspace:
+            let basis: [[Double]]
+            if operation == .columnspace { basis = try matrix.columnSpace(tolerance: tolerance) }
+            else if operation == .leftnullspace { basis = try matrix.transposed().nullspace(tolerance: tolerance) }
+            else { basis = try matrix.nullspace(tolerance: tolerance) }
             var columns: [MathValue] = []
             for vector in basis {
                 let rows: [[MathValue]] = vector.map { [.real($0)] }
@@ -79,10 +85,20 @@ public enum NumericalFunctionBridge {
         engine.registerMatrixBackend { operation, matrix, tolerance in
             try perform(operation, matrix: matrix, tolerance: tolerance)
         }
-        engine.registerFunction(name: "spearman") { args in try arity(args, 2, "spearman"); return .real(try Statistics.spearmanCorrelation(list(args[0]), list(args[1]))) }
+        engine.registerFunction(name: "spearman") { args in
+            try arity(args, 2, "spearman")
+            let x = try ListStatistics.exactValues(args[0].requireList())
+            let y = try ListStatistics.exactValues(args[1].requireList())
+            return .real(try ListStatistics.correlation(x, y, ranks: true))
+        }
         engine.registerFunction(name: "stats") { args in
-            try arity(args, 1, "stats"); let s = try Statistics.summary(list(args[0]))
-            return .list([s.minimum, s.firstQuartile, s.median, s.thirdQuartile, s.maximum].map(MathValue.real))
+            // The five-number list has no dependence on whether the total,
+            // mean or variance can be represented as a Double.
+            try arity(args, 1, "stats")
+            let data = try ListStatistics.exactValues(args[0].requireList())
+            let summary = try ListStatistics.quantiles(data, probabilities: (0...4).map { try Rational(Int64($0)).divided(by: 4) })
+            if args[0].isExact { return .list(summary.map(MathValue.exact)) }
+            return .list(try summary.map { .real(try MathValue.exact($0).requireReal()) })
         }
         let distributions = ["normalpdf", "normalcdf", "normalquantile", "tpdf", "tcdf", "tquantile", "chisqpdf", "chisqcdf", "chisqquantile", "binomialpmf", "binomialpdf", "binomialcdf", "binomialquantile", "poissonpmf", "poissonpdf", "poissoncdf", "poissonquantile", "uniformpdf", "uniformcdf", "uniformquantile", "geometricpmf", "geometricpdf", "geometriccdf", "geometricquantile"]
         for name in distributions {
@@ -112,11 +128,10 @@ public enum NumericalFunctionBridge {
         for name in ["discretepmf", "discretecdf", "discretequantile"] {
             engine.registerFunction(name: name, broadcast: .arguments([0])) { args in
                 guard args.count == 2 || args.count == 3 else { throw MathError.functionArity(name, expected: "2 or 3 (x/probability, values, optional weights)", actual: args.count) }
-                let x = try args[0].requireReal(), values = try list(args[1]), weights = args.count == 3 ? try list(args[2]) : Array(repeating: 1.0, count: values.count)
-                let distribution = Distribution.discrete(values: values, weights: weights)
-                if name.hasSuffix("cdf") { return .real(try distribution.cdf(x)) }
-                if name.hasSuffix("quantile") { return .real(try distribution.quantile(x)) }
-                return .real(try distribution.pdf(x))
+                let law = try MathDistribution(discreteValues: args[1].requireList(),
+                    weights: args.count == 3 ? args[2].requireList() : nil)
+                let op: DistributionOperation = name.hasSuffix("cdf") ? .cdf : name.hasSuffix("quantile") ? .inverseCDF : .pmf
+                return try StatisticalValueBridge.perform(op, distribution: law, arguments: [args[0]])
             }
         }
     }

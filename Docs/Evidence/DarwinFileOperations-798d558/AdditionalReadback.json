@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "sourceCommit": "798d558a7d150c069d8f28fb519886bc4e921160",
+  "sourceFingerprint": "5f56ed1b7b0131fa42318b17e0629d24fecaa25278542a58eaf1608065664485",
+  "run": 52961519887,
+  "job": 163975243256,
+  "originalArtifact": {
+    "id": 18329402003,
+    "bytes": 16630428,
+    "sha256": "fd613aa1880262d587f3a77676b2a2db1da0c348971cba8b897e4d52df52a88f",
+    "independentReader": "UIReadback/Readback.json"
+  },
+  "retainedSubset": {
+    "repositoryCommit": "46c54e9e5cdd55d93d3ca2196dcc6258060a375f",
+    "path": "Docs/Evidence/Cloud-Native-798d558.zip",
+    "gitBlob": "23b02afa1870b4b163752fe43d9410581fb3d8e9",
+    "bytes": 11020949,
+    "sha256": "336509574333999eddab295524277a2710695ae656af8a9a7ec20b6460c94f33",
+    "wholeSHA256Verified": true,
+    "isOriginalArtifactArchive": false
+  },
+  "extraction": {
+    "libraries": {
+      "pakoSHA256": "fa226c8e1e3556993260e6a5c1fe94e225da59b3418a06811fdc51d308f8bb43",
+      "pakoCRC32SHA256": "5452655b14329267c4c3fc58c43df53f4e6f5196fde9d2d431b1ad089e5f3742",
+      "sha256LibrarySHA256": "fdf2bc79f22c43887286d92b68cfae11761d106b838d8cad0e16df37b5bc1d54"
+    },
+    "method": "Read selected existing ZIP members in memory with fixed official pako inflateRaw, validate ZIP lengths/CRC32 and SHA256, then validate original envelope base64 against per-file SHA256. No new reader or product run."
+  },
+  "files": [
+    {
+      "path": "UIReadback/native-student-ui/Attachments/768BFD9D-0859-4C6D-9A96-8AA9BDD9B7F0.json",
+      "bytes": 617060,
+      "sha256": "ec326b365918a3c94d14d6fce8b9e6d426057a1b12289905b5413d7f9651d2cc",
+      "crc32Verified": true
+    },
+    {
+      "path": "UIReadback/native-student-ui/Attachments/stat99-final-ui-state-accessibility.txt",
+      "bytes": 40579,
+      "sha256": "9c4f7058bdf0806c320f73f9a45ad1363e15eb3207b7ac2d7ed071e87925db71",
+      "envelopeHashVerified": true
+    },
+    {
+      "path": "UIReadback/native-student-ui/Attachments/stat99-final-ui-state.png",
+      "bytes": 176205,
+      "sha256": "709b236fb86e7a526435e7542b1ca28282e1b55b403963cb7d3281d5b508158f",
+      "envelopeHashVerified": true
+    },
+    {
+      "path": "FileResults.json",
+      "bytes": 915099,
+      "sha256": "6292035177930e637118c1ba540144937e022eb6b225e8adea154fd7fce5b6e4",
+      "crc32Verified": true
+    },
+    {
+      "path": "file-tests.xml",
+      "bytes": 4626,
+      "sha256": "27f0f6732a815bde26fdcfc8b027afdac26c91562b523155a06d0cb2a0fccb39",
+      "crc32Verified": true
+    }
+  ],
+  "missingRequestedEvidence": [
+    "stat-failure-accessibility.txt (not in original statistical envelope or retained ZIP)",
+    "Complete formula.source.input AX value and selected range: debugDescription truncates value and records no selected range."
+  ],
+  "observations": {
+    "statisticalFlow": "failed at first histogram typeText; no saved statistical document",
+    "screenshotVisibleSource": "histogram([-7,-7,-7,-6,-6,-5]",
+    "screenshotInsertionCaret": "after the closing list bracket",
+    "notEnteredSuffix": ",1/2)",
+    "screenshotDiagnostic": "Expected ) after function arguments (bytes 29..<29)",
+    "ax": "formula.source.input is Keyboard Focused, value histogram([-7,-7,-...; debug description marks it Disabled, as it does many app nodes. This does not diagnose the cause.",
+    "studentFirstFlow": "passed; retained original UIResults/ReadbackResults and real Command-C PointCoordinateCopy receipt",
+    "pointReadout": "3 methods, 2 failed with NSArray type trap; copy method passed. Original evidence is not conflated with later app-host probe outcomes."
+  },
+  "newCIStarted": false,
+  "newProductTestsRun": false
+}

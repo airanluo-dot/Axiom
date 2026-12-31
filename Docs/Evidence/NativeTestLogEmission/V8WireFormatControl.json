@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "scope": "Executed V8 control of 4096-character base64 chunk transport using two actual Linux artifact members. Python emitter and macOS workflow have not run.",
+  "initialHarnessError": "First readSelectedZIP call supplied Set instead of its Array argument; TypeError wanted.includes is not a function. Corrected the caller only; archive bytes and extraction implementation unchanged.",
+  "pythonExecuted": false,
+  "nativeTestsExecuted": false,
+  "results": [
+    {
+      "sourceArtifact": 18324827190,
+      "path": "portable-tests-swift-testing.xml",
+      "bytes": 10491,
+      "SHA256": "f021b6731e7e6bbed6f19b32cb5af6fb3bcf9dbc1311dee4d2383b14ecd11ba5",
+      "base64Characters": 13988,
+      "chunks": 4,
+      "maximumChunkCharacters": 4096,
+      "roundTripSHA256": "f021b6731e7e6bbed6f19b32cb5af6fb3bcf9dbc1311dee4d2383b14ecd11ba5",
+      "exactBytesEqual": true
+    },
+    {
+      "sourceArtifact": 18324827190,
+      "path": "portable-tests.xml",
+      "bytes": 220494,
+      "SHA256": "8bc24aa88eb0c9691cb0336bcb24a33ebfa9ad869824f7d974556956bbc73966",
+      "base64Characters": 293992,
+      "chunks": 72,
+      "maximumChunkCharacters": 4096,
+      "roundTripSHA256": "8bc24aa88eb0c9691cb0336bcb24a33ebfa9ad869824f7d974556956bbc73966",
+      "exactBytesEqual": true
+    }
+  ]
+}

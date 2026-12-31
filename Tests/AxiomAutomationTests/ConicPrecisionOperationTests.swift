@@ -69,9 +69,22 @@ final class ConicPrecisionOperationTests: XCTestCase {
         let projected = try XCTUnwrap(GeometryOperations.certifiedQuadraticProjection(of: object))
         guard case .quadratic(let a,let b,let c,let d,let e,let f) = projected else { return XCTFail("Expected a coefficient-preserving quadratic") }
         XCTAssertEqual([a,b,c,d,e,f], [1,2,3,4,5,6])
-        XCTAssertThrowsError(try evaluate("intersections(circle((0,0),1),conic(1+1e-30,1e-30,1,0,0,-1))")) { error in
+        let previouslyUnresolved = "conic(1+1e-30,1e-30,1,0,0,-1)"
+        let exactObject = try XCTUnwrap(try MathEngine().evaluate(previouslyUnresolved).geometryValue)
+        XCTAssertThrowsError(try GeometryOperations.certifiedQuadraticProjection(of: exactObject)) { error in
             XCTAssertEqual((error as? MathError)?.code, "non_convergence")
             XCTAssertTrue(error.localizedDescription.contains("coefficient ratios"))
+        }
+        // Subtracting the circle gives 10^-30*x*(x+y)=0. The native
+        // coefficient-factor path now obtains these four intersections before
+        // the unchanged, deliberately strict coefficient projection boundary.
+        let points = try XCTUnwrap(try evaluate("intersections(circle((0,0),1),\(previouslyUnresolved))").listValue)
+        XCTAssertEqual(points.count, 4)
+        let expectedPoints: [(Double, Double)] = [(-sqrt(0.5),sqrt(0.5)),(0,-1),(0,1),(sqrt(0.5),-sqrt(0.5))]
+        for (value, expectedPoint) in zip(points, expectedPoints) {
+            let point = try XCTUnwrap(value.pointValue)
+            XCTAssertEqual(try point.x.requireReal(), expectedPoint.0)
+            XCTAssertEqual(try point.y.requireReal(), expectedPoint.1)
         }
     }
 }

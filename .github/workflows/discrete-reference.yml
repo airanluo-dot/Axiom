@@ -1,0 +1,89 @@
+name: Focused discrete distribution reference
+on:
+  push:
+    branches: [codex/discrete-distribution-20261231]
+    paths: ['Sources/**', 'Tests/**', 'script/**', 'Docs/ValidationCases/DiscreteDistribution.json', '.github/workflows/discrete-reference.yml']
+permissions:
+  contents: read
+concurrency:
+  group: axiom-discrete-focused-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  discrete:
+    runs-on: ubuntu-24.04
+    container: swift:6.2-noble
+    timeout-minutes: 25
+    defaults:
+      run:
+        shell: bash
+        working-directory: ${{ github.workspace }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - name: Install existing build and reference prerequisites
+        run: |
+          apt-get update -qq
+          apt-get install -y --no-install-recommends python3 build-essential m4 cmake curl xz-utils ca-certificates
+      - name: Identify the exact checked-out source
+        run: |
+          python3 - <<'PY'
+          import json, os, subprocess
+          from pathlib import Path
+          root = Path(os.environ['GITHUB_WORKSPACE']).resolve()
+          head = subprocess.check_output(
+              ['git', '-c', 'safe.directory='+str(root), '-C', str(root), 'rev-parse', 'HEAD'],
+              text=True).strip()
+          expected = os.environ['GITHUB_SHA']
+          if not head or head != expected:
+              raise SystemExit('Actual source commit differs from the triggering commit')
+          print(json.dumps({'sourceCommit': head, 'root': str(root), 'expected': expected}))
+          PY
+      - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: .native-math
+          key: native-math-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('ThirdParty/native-math.lock.json', 'script/build_native_math.py') }}
+      - name: Check the existing locked arithmetic and formula dependencies
+        run: |
+          python3 script/build_native_math.py --check
+          python3 script/verify_swiftmath.py
+      - name: Build actual shared-engine CLI and MCP helpers
+        run: |
+          python3 script/version.py
+          mkdir -p artifacts/discrete-distribution
+          set -o pipefail
+          swift --version
+          swift build --product axiom 2>&1 | tee artifacts/discrete-distribution/cli-build.log
+          swift build --product axiom-mcp 2>&1 | tee artifacts/discrete-distribution/mcp-build.log
+      - name: Run focused distribution and bridge XCTest regressions
+        run: |
+          set -o pipefail
+          swift test --parallel --filter 'DiscreteMeasureTests|DiscreteDistributionModelTests|DiscreteDistributionBridgeTests|DistributionTailTests|DistributionDensityScalingTests|DistributionMomentScalingTests|StatisticalValueTests|StatisticalValueBridgeTests' --xunit-output artifacts/discrete-distribution/swift-tests.xml 2>&1 | tee artifacts/discrete-distribution/swift-tests.log
+      - name: Check fixed discrete-measure references
+        if: ${{ !cancelled() }}
+        run: python3 script/test_discrete_distribution_reference.py
+      - name: Preserve readable result diagnostics
+        if: always()
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          path = Path('artifacts/discrete-distribution/ReferenceResults.json')
+          if not path.is_file():
+              print('AXIOM_DISCRETE_RECEIPT_MISSING')
+              raise SystemExit(1)
+          receipt = json.loads(path.read_text())
+          print('AXIOM_DISCRETE_METADATA '+json.dumps({key: receipt[key] for key in (
+              'sourceCommit', 'sourceFingerprint', 'version', 'binarySHA256', 'caseCount',
+              'cliPassed', 'mcpPassed', 'verificationIssues', 'passed')}))
+          for row in receipt['results']:
+              if not row['CLI']['passed'] or not row['MCP']['passed']:
+                  print('AXIOM_DISCRETE_FAILED_CASE '+json.dumps(row, separators=(',', ':')))
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: Axiom-discrete-focused-${{ github.sha }}
+          path: |
+            artifacts/discrete-distribution/
+            .native-math/BuildReceipt.json
+          if-no-files-found: warn
+          retention-days: 14

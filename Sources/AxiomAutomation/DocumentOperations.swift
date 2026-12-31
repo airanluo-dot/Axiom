@@ -21,7 +21,15 @@ extension AutomationService {
             guard let input = a["document"] else { throw AutomationError.invalidArgument("document is required") }
             let document = try input.decode(WorkspaceDocument.self)
             return try .from(store.save(document, to: resolvedURL(a.string("path")), expectedRevision: suppliedRevision))
-        case "document.list": return .array(try store.list(in: resolvedURL(a.string("path", default: "."))).map { .string($0.path) })
+        case "document.list":
+            if let flag = a["recursive"], flag.boolValue == nil {
+                throw AutomationError.invalidArgument("recursive must be a Boolean")
+            }
+            let entries = try store.list(in: listingRoot(a.string("path", default: ".")),
+                                         recursive: a["recursive"]?.boolValue ?? true) { alias in
+                try? self.resolvedURL(alias.path)
+            }
+            return .array(entries.map { .string($0.path) })
         default:
             var document: WorkspaceDocument
             let path = try optionalString("path")

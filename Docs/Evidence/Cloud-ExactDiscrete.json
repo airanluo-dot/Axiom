@@ -1,0 +1,162 @@
+{
+  "schemaVersion": 1,
+  "recordedUTC": "2026-12-31T07:28:03.261736+00:00",
+  "version": {
+    "major": 0,
+    "minor": 1,
+    "patch": 0,
+    "prerelease": [
+      "beta",
+      "1"
+    ],
+    "build": 64,
+    "product": "Axiom",
+    "marketing": "0.1.0",
+    "semver": "0.1.0-beta.1",
+    "tag": "v0.1.0-beta.1",
+    "title": "Axiom 0.1.0 Beta 1",
+    "channel": "beta"
+  },
+  "branch": "codex/cloud-computation-20261231",
+  "parentCommit": "74f65a51bf6b5b139c6eef54b017708114c7caad",
+  "sourceFingerprint": "02b7b2db6a8007871bf9f260edd95ccea236bf36aa8441064f7b1a57e6181c91",
+  "platform": "Linux x86_64",
+  "swift": "Swift version 6.2 (swift-6.2-RELEASE)\nTarget: x86_64-unknown-linux-gnu",
+  "commands": [
+    "swift test --parallel --filter 'FiniteMeasure|ExactDiscrete|DiscreteDistribution|DistributionTail|DistributionMoment|StatisticalValue|Seeded|Simulation|DistributionOperation|Random|InferenceQuantile|Probability|DiscreteMeasure|WorkspaceAction|ActionExecution' --xunit-output artifacts/typed-discrete.xml",
+    "swift build --product axiom",
+    "swift build --product axiom-mcp",
+    "python3 script/test_discrete_exact_reference.py",
+    "python3 script/test_discrete_distribution_reference.py",
+    "python3 script/test_distribution_moments_reference.py",
+    "python3 script/test_distribution_density_reference.py",
+    "python3 script/test_inference_reference.py",
+    "python3 script/test_inference_quantile_reference.py",
+    "python3 script/test_descriptive_reference.py",
+    "python3 script/test_interfaces.py",
+    "python3 /workspace/scratch/discrete-bulk.py"
+  ],
+  "summary": "Formula support values and relative weights remain rational through ordering, mass and quantile decisions, moments and sampling. Both helpers passed 158/158 exact-type checks, all 54 existing distribution checks and the protocol suite. The focused Linux run passed 78 XCTest. All 32768 binary64 samples agreed bitwise with independent original-seed enumeration.",
+  "details": {
+    "before": {
+      "path": "/workspace/scratch/before-discrete-exact-source",
+      "head": "74f65a51bf6b5b139c6eef54b017708114c7caad",
+      "status": [],
+      "limit": "The inspected checkout is separate from the verifier source; executable hashes/resources identify the actual programs."
+    },
+    "mergedParent": "0d4bf2f6d8ddc323ff805e8cb4d8c992fdd67460",
+    "sampleCount": 32768,
+    "observedCLIDebugSeconds": [
+      0.43344103199888195,
+      0.09325714800070273
+    ]
+  },
+  "nativeUIExecuted": false,
+  "releaseAcceptance": "pending",
+  "requirements": {
+    "DIST-008": "Typed discrete source round trips, precise mass and jump comparisons, numeric and exact regressions. See original requests and outcomes.",
+    "DIST-009": "Typed discrete source round trips, precise mass and jump comparisons, numeric and exact regressions. See original requests and outcomes.",
+    "DIST-010": "Typed discrete source round trips, precise mass and jump comparisons, numeric and exact regressions. See original requests and outcomes.",
+    "DIST-011": "Typed discrete source round trips, precise mass and jump comparisons, numeric and exact regressions. See original requests and outcomes.",
+    "DIST-012": "Typed discrete source round trips, precise mass and jump comparisons, numeric and exact regressions. See original requests and outcomes.",
+    "SCI-007": "Typed discrete source round trips, precise mass and jump comparisons, numeric and exact regressions. See original requests and outcomes.",
+    "AGENT-016": "Typed discrete source round trips, precise mass and jump comparisons, numeric and exact regressions. See original requests and outcomes."
+  },
+  "files": [
+    {
+      "path": "artifacts/discrete-exact/ReferenceResults.json",
+      "bytes": 1117774,
+      "sha256": "16cbd59f3ac5fe064410ca1620cbf2b002fc9649dcf1e40b588ba4493d9b38b0"
+    },
+    {
+      "path": "artifacts/discrete-distribution/ReferenceResults.json",
+      "bytes": 183498,
+      "sha256": "0965974ad0402df26eb3e679d96c2108d62cedd9d4e6a8c9162e0e82e5d2b731"
+    },
+    {
+      "path": "artifacts/distribution-density/ReferenceResults.json",
+      "bytes": 119268,
+      "sha256": "58fc449d15205121e323ccfe1eb3f4c5665a41270cad07e5996f0b5e19f816a8"
+    },
+    {
+      "path": "artifacts/inference/ReferenceResults.json",
+      "bytes": 649743,
+      "sha256": "517d4519790fb3c25baf1a6cd683acf0e28eb187195dd2b3563f2b4eb8b4afed"
+    },
+    {
+      "path": "artifacts/inference-quantiles/ReferenceResults.json",
+      "bytes": 102440,
+      "sha256": "d6bb46a8d4d675e864a2a10d86ae0705333a12f6c841cea948f0113de9b8f4d9"
+    },
+    {
+      "path": "artifacts/descriptive/ReferenceResults.json",
+      "bytes": 240136,
+      "sha256": "2b5af036c89e2ab9c1d56739c1f05c06d251a745ecb5cad341a7860a213390e8"
+    },
+    {
+      "path": "artifacts/distribution-moments/MomentReferenceResults.json",
+      "bytes": 45034,
+      "sha256": "32c3e5073f932f8ce80feac4b7692175cc3e59afb263b7b890d12731e69bbc77"
+    },
+    {
+      "path": "artifacts/protocol/InterfaceResults.json",
+      "bytes": 130056,
+      "sha256": "270855845e7c9767e1b7d4350fa1a1788a10bfdb0dffdb229f3216298c9765b6"
+    },
+    {
+      "path": "artifacts/typed-discrete.xml",
+      "bytes": 12832,
+      "sha256": "ca03912f71c8229b436c7fc116a3ac0acfb3f11327dd421fae89029cfc245fe2"
+    },
+    {
+      "path": "logs/typed-discrete-first.log",
+      "bytes": 10781,
+      "sha256": "5b6b9fee2ed3a7172ff96a1cf96175988b9909e30bc39a39e7d4c0727d677063"
+    },
+    {
+      "path": "logs/before-exact-discrete.json",
+      "bytes": 697929,
+      "sha256": "e2bd05171cba1122f45c7354ef9b277ccba3145a5ffa3c3fffc0ce5d2bb9a3c0"
+    },
+    {
+      "path": "logs/probes.json",
+      "bytes": 76087,
+      "sha256": "ae6cc6f5e89fc269cd38e988bd8b7ca3cc036cd94f534ce1fa396eecd60753e3"
+    },
+    {
+      "path": "logs/probe.py",
+      "bytes": 4542,
+      "sha256": "35c17c25f7e351e391f5630e432e089ccdc3c88b38cac8d3d8f9889c83eaf674"
+    },
+    {
+      "path": "logs/discrete-zero-first-failure.log",
+      "bytes": 97193,
+      "sha256": "b4d05172e277a442e3affe6da2a90a35e909d12f035e74245b6907d6fa67a8a8"
+    },
+    {
+      "path": "logs/discrete-zero-first.xml.orig",
+      "bytes": 12863,
+      "sha256": "1bd1e88f43209ddf10e549b7ab84b82ca9399e74c565d66b7c841deaad4da347"
+    },
+    {
+      "path": "logs/discrete-zero-first-test.swift",
+      "bytes": 4314,
+      "sha256": "c57d1b004cd50a1696154ab7f09a8aeea02bd51a68f270c840263f1b01145fc5"
+    },
+    {
+      "path": "logs/discrete-bulk.py",
+      "bytes": 1909,
+      "sha256": "b10f0c9ae2e11e0124dc6d290988072108f86e4910e3cb581c90f81e017fdb29"
+    },
+    {
+      "path": "logs/discrete-bulk.json",
+      "bytes": 381053,
+      "sha256": "0b55d21021cb105ce33e2bf1cc1785a84ef2abdad00056259c5318ef08a1ae50"
+    }
+  ],
+  "archive": {
+    "path": "Docs/Evidence/Cloud-ExactDiscrete.zip",
+    "sha256": "2e30a24d8477b04ca8bffe56727d477bcce6cea30e4a6dbf74ca7c40b737d02d",
+    "bytes": 240528
+  }
+}

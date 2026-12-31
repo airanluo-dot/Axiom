@@ -7,7 +7,19 @@ public typealias NativeMathFunction = @Sendable ([MathValue]) throws -> MathValu
 /// Rational operations are arbitrary precision; transcendental operations use IEEE binary64.
 public struct MathEngine: Sendable {
     public var options: EvaluationOptions
-    public var constants: [String: MathValue]
+    private var rawConstants: [String: MathValue] = [:]
+    private(set) var constantTurns: [String: RadianSource] = [:]
+
+    /// A caller replacing the raw dictionary supplies only numeric values.
+    /// Even assigning the same bits cannot certify the old mathematical source.
+    /// Use setVariable for a scoped replacement preserving unrelated bindings.
+    public var constants: [String: MathValue] {
+        get { rawConstants }
+        set {
+            rawConstants = newValue
+            constantTurns.removeAll()
+        }
+    }
     public private(set) var userFunctions: [String: UserFunction]
     var nativeFunctions: [String: NativeMathFunction]
     var nativeBroadcasts: [String: FunctionBroadcast]
@@ -24,11 +36,11 @@ public struct MathEngine: Sendable {
     }
     public init(angleMode: AngleMode = .radians, randomSeed: UInt64 = 0) {
         options = EvaluationOptions(angleUnit: angleMode)
-        constants = [:]; userFunctions = [:]; nativeFunctions = [:]; nativeBroadcasts = [:]; matrixBackend = nil
+        userFunctions = [:]; nativeFunctions = [:]; nativeBroadcasts = [:]; matrixBackend = nil
         distributionBackend = nil; inferenceBackend = nil; regressionBackend = nil; geometryBackend = nil; self.randomSeed = randomSeed
     }
     public init(options: EvaluationOptions, randomSeed: UInt64 = 0) {
-        self.options = options; constants = [:]; userFunctions = [:]; nativeFunctions = [:]; nativeBroadcasts = [:]; matrixBackend = nil
+        self.options = options; userFunctions = [:]; nativeFunctions = [:]; nativeBroadcasts = [:]; matrixBackend = nil
         distributionBackend = nil; inferenceBackend = nil; regressionBackend = nil; geometryBackend = nil; self.randomSeed = randomSeed
     }
     public static let builtinFunctionNames: Set<String> = Set([
@@ -37,10 +49,10 @@ public struct MathEngine: Sendable {
         "sqrt", "root", "nthroot", "cbrt", "exp", "ln", "log", "log10", "log2", "abs", "sign", "sgn", "floor", "ceil", "round", "trunc", "mod", "remainder", "factorial", "nCr", "nPr", "ncr", "npr", "gcd", "lcm",
         "real", "imag", "imaginary", "conj", "arg", "complex", "polar", "degrees", "radians", "min", "max", "sum", "total", "product", "mean", "median", "count", "length", "join", "sort", "reverse", "unique", "repeat", "range", "sequence", "at", "quantile", "quartile", "variance", "var", "varp", "stdev", "stdevp", "mad", "cov", "covp", "corr",
         "if", "with", "for", "rangePattern", "slice", "derivative", "integral", "onDomain", "builtin", "erf", "gamma", "lgamma", "hypot", "clamp",
-        "matrix", "identity", "zeros", "matmul", "matadd", "matsub", "transpose", "trace", "det", "determinant", "inverse", "rref", "rank", "rows", "columns", "eigenvalues", "eigenvectors", "nullspace", "pseudoinverse", "singularvalues", "matrixAt", "matrixRows", "matrixColumns", "matrixSlice",
+        "matrix", "identity", "zeros", "matmul", "matadd", "matsub", "transpose", "trace", "det", "determinant", "inverse", "rref", "rank", "rows", "columns", "eigenvalues", "eigenvectors", "nullspace", "leftnullspace", "rowspace", "columnspace", "pseudoinverse", "singularvalues", "matrixAt", "matrixRows", "matrixColumns", "matrixSlice",
         "normaldist", "tdist", "chisqdist", "uniformdist", "binomialdist", "poissondist", "geodist", "discretedist", "exponentialdist", "gammadist", "betadist", "fdist",
         "ztest", "ttest", "pairedttest", "slopetest", "zproptest", "chisqtest", "chisqgof", "member", "random", "shuffle",
-        "point", "rgb", "hsv", "okhsv", "oklab", "oklch"
+        "point", "rgb", "hsv", "okhsv", "oklab", "oklch", "tone", "histogram", "dotplot", "boxplot"
     ]).union(SpatialFunctions.names).union(GeometryFunctions.names)
     public static let builtinConstantNames: Set<String> = ["pi", "tau", "e", "i", "true", "false"]
     public static let geometryFunctionNames: Set<String> = GeometryFunctions.names
@@ -76,14 +88,24 @@ public struct MathEngine: Sendable {
         return result
     }
     public mutating func setVariable(name: String, value: MathValue) {
-        let key = Self.canonicalIdentifier(name)
-        for existing in Array(constants.keys) where Self.canonicalIdentifier(existing) == key { constants.removeValue(forKey: existing) }
-        constants[key] = value
+        setEvaluatedVariable(name: name, result: .init(value))
     }
+
+    package mutating func setEvaluatedVariable(name: String, result: EvaluatedMathValue) {
+        let key = Self.canonicalIdentifier(name)
+        removeVariable(name: key)
+        rawConstants[key] = result.value
+        constantTurns[key] = result.source
+    }
+
     public mutating func removeVariable(name: String) {
         let key = Self.canonicalIdentifier(name)
-        for existing in Array(constants.keys) where Self.canonicalIdentifier(existing) == key { constants.removeValue(forKey: existing) }
+        for existing in Array(rawConstants.keys) where Self.canonicalIdentifier(existing) == key {
+            rawConstants.removeValue(forKey: existing)
+        }
+        constantTurns.removeValue(forKey: key)
     }
+
     public mutating func define(name: String, parameters: [String], expression: String) throws {
         try defineAll([UserFunctionSource(name: name, parameters: parameters, expression: expression)])
     }
@@ -127,13 +149,13 @@ public struct MathEngine: Sendable {
         try evaluate(parse(source), bindings: bindings)
     }
     public func evaluate(_ expression: MathExpression, bindings: [String: MathValue]) throws -> MathValue {
-        try Task.checkCancellation()
-        guard options.maximumSteps > 0, options.maximumRecursionDepth > 0 else { throw MathError.resourceLimit("Evaluation limits must be positive") }
-        var variables = Self.canonicalBindings(constants)
-        variables.merge(Self.canonicalBindings(bindings)) { _, new in new }
-        let evaluator = ExpressionEvaluator(engine: self, globalBindings: variables, randomSource: expression.description)
-        return try evaluator.evaluate(expression, variables: variables, depth: 0)
+        try evaluated(expression, bindings: bindings).value
     }
+
+    package func evaluated(_ expression: MathExpression, bindings: [String: MathValue] = [:]) throws -> EvaluatedMathValue {
+        try evaluatedScoped(expression, contextBindings: bindings)
+    }
+
     public func evaluateReal(_ source: String, variables: [String: Double] = [:]) throws -> Double {
         try evaluate(source, variables: variables).requireReal()
     }
@@ -146,12 +168,18 @@ final class ExpressionEvaluator {
     let engine: MathEngine
     let componentSelection: Bool
     var globalBindings: [String: MathValue]
+    // Symbolic turns are scoped exactly like numeric arguments. Do not
+    // attach expression provenance to serializable binary64 MathValues.
+    var localTurns: [String: RadianSource] = [:]
+    var globalTurns: [String: RadianSource] = [:]
     var steps = 0
     var randomFrameSeed: UInt64
     var randomOrdinal: UInt64 = 0
     init(engine: MathEngine, globalBindings: [String: MathValue], randomSource: String = "", componentSelection: Bool = false) {
         self.engine = engine; self.globalBindings = globalBindings
         self.componentSelection = componentSelection
+        globalTurns = engine.constantTurns
+        localTurns = globalTurns
         randomFrameSeed = SimulationSeed.derive(engine.randomSeed, components: ["expression", randomSource])
     }
     func nextRandomSeed(_ operation: String, values: [MathValue]) throws -> UInt64 {
@@ -191,124 +219,151 @@ final class ExpressionEvaluator {
         }
     }
     func evaluate(_ expression: MathExpression, variables: [String: MathValue], depth: Int) throws -> MathValue {
+        try evaluated(expression, variables: variables, depth: depth).value
+    }
+
+    /// Values and their temporary mathematical source travel together through
+    /// the actual execution. A sibling evaluation cannot overwrite this pair.
+    func evaluated(_ expression: MathExpression, variables: [String: MathValue], depth: Int) throws -> EvaluatedMathValue {
         try consumeStep(depth: depth)
         switch expression {
-        case .number(let value): return .exact(value)
-        case .real(let value): return try checked(.real(value))
+        case .number(let value): return .init(.exact(value))
+        case .real(let value): return .init(try checked(.real(value)))
         case .symbol(let originalName):
             let name = MathEngine.canonicalIdentifier(originalName)
-            if let value = variables[name] { return try checked(value) }
+            if let value = variables[name] { return .init(try checked(value), source: localTurns[name]) }
             switch name {
-            case "pi": return .real(.pi)
-            case "tau": return .real(2 * .pi)
-            case "e": return .real(exp(1))
-            case "i": return .complex(ComplexNumber(real: 0, imaginary: 1))
-            case "true": return .boolean(true)
-            case "false": return .boolean(false)
+            case "pi": return .init(.real(.pi), source: .constant(name))
+            case "tau": return .init(.real(2 * .pi), source: .constant(name))
+            case "e": return .init(.real(exp(1)))
+            case "i": return .init(.complex(ComplexNumber(real: 0, imaginary: 1)))
+            case "true": return .init(.boolean(true))
+            case "false": return .init(.boolean(false))
             default: throw MathError.undefinedSymbol(name)
             }
-        case .list(let values): return .list(try values.map { try evaluate($0, variables: variables, depth: depth + 1) })
+        case .list(let values):
+            return .list(try values.map { try evaluated($0, variables: variables, depth: depth + 1) })
         case .piecewise(let branches, let otherwise):
             for (index, branch) in branches.enumerated() {
                 let condition = try evaluate(branch.condition, variables: variables, depth: depth + 1)
                 if condition.listValue != nil {
                     let remaining = Array(branches.dropFirst(index + 1))
                     let fallback: MathExpression? = remaining.isEmpty ? otherwise : .piecewise(remaining, otherwise: otherwise)
-                    return try evaluateListControl(.conditional(value: branch.value, otherwise: fallback), condition: condition, variables: variables, depth: depth)
+                    return try evaluatedListControl(.conditional(value: branch.value, otherwise: fallback), condition: condition, variables: variables, depth: depth)
                 }
-                if try truth(condition) { return try evaluate(branch.value, variables: variables, depth: depth + 1) }
+                if try truth(condition) { return try evaluated(branch.value, variables: variables, depth: depth + 1) }
             }
-            if let otherwise { return try evaluate(otherwise, variables: variables, depth: depth + 1) }
+            if let otherwise { return try evaluated(otherwise, variables: variables, depth: depth + 1) }
             throw MathError.domain("No piecewise branch applies at this point")
         case .unary(let operation, let child):
-            return try applyUnary(operation, value: evaluate(child, variables: variables, depth: depth + 1))
+            let input = try evaluated(child, variables: variables, depth: depth + 1)
+            let value = try applyUnary(operation, value: input.value)
+            return try .init(value, source: input.source?.unary(operation))
         case .binary(let operation, let left, let right):
             if operation == "~" {
                 guard variables == globalBindings else { throw MathError.unsupported("A regression relation requires a standalone global scope; publish its coefficients before using them inside a function or comprehension") }
-                return .regression(try engine.regression(expression, bindings: variables))
+                return .init(.regression(try engine.regression(expression, bindings: variables)))
             }
-            let a = try evaluate(left, variables: variables, depth: depth + 1)
-            if operation == "^", case .symbol("T") = right, let matrix = a.matrixValue { return .matrix(try matrix.transposed()) }
-            if (operation == "and" || operation == "or"), a.listValue != nil {
-                return try evaluateListControl(.logical(operation, right: right), condition: a, variables: variables, depth: depth)
+            let a = try evaluated(left, variables: variables, depth: depth + 1)
+            if operation == "^", case .symbol("T") = right, let matrix = a.value.matrixValue {
+                return .init(.matrix(try matrix.transposed()))
             }
-            if operation == "and", try !truth(a) { return .boolean(false) }
-            if operation == "or", try truth(a) { return .boolean(true) }
-            let b = try evaluate(right, variables: variables, depth: depth + 1)
+            if (operation == "and" || operation == "or"), a.value.listValue != nil {
+                return try evaluatedListControl(.logical(operation, right: right), condition: a.value, variables: variables, depth: depth)
+            }
+            if operation == "and", try !truth(a.value) { return .init(.boolean(false)) }
+            if operation == "or", try truth(a.value) { return .init(.boolean(true)) }
+            let b = try evaluated(right, variables: variables, depth: depth + 1)
             if operation == "and" || operation == "or" {
-                return try broadcastArguments([b]) { .boolean(try truth($0[0])) }
+                return .init(try broadcastArguments([b.value]) { .boolean(try truth($0[0])) })
             }
-            return try arithmetic(operation, a, b, matrixBackend: engine.matrixBackend)
+            let value = try arithmetic(operation, a.value, b.value, matrixBackend: engine.matrixBackend)
+            return try .init(value, source: RadianSource.combine(operation, a.value, b.value, a.source, b.source, result: value))
         case .call(let originalName, let arguments):
             let name = MathEngine.canonicalIdentifier(originalName)
-            if name == "builtin" {
+            let matrixBindings = try MatrixComprehension.bindings(name, arguments)
+            if name == "builtin", matrixBindings == nil {
                 guard let first = arguments.first, case .symbol(let rawFunction) = first else { throw MathError.domain("builtin requires the name of a standard mathematical function followed by its arguments") }
                 let function = MathEngine.canonicalIdentifier(rawFunction)
-                let values = try arguments.dropFirst().map { try evaluate($0, variables: variables, depth: depth + 1) }
+                let inputs = try arguments.dropFirst().map { try evaluated($0, variables: variables, depth: depth + 1) }
+                let values = inputs.map(\.value)
                 if values.isEmpty {
                     switch function {
-                    case "pi": return .real(.pi)
-                    case "tau": return .real(2 * .pi)
-                    case "e": return .real(exp(1))
-                    case "i": return .complex(ComplexNumber(real: 0, imaginary: 1))
+                    case "pi": return .init(.real(.pi), source: .constant(function))
+                    case "tau": return .init(.real(2 * .pi), source: .constant(function))
+                    case "e": return .init(.real(exp(1)))
+                    case "i": return .init(.complex(ComplexNumber(real: 0, imaginary: 1)))
                     default: break
                     }
                 }
-                return try checked(BuiltinFunctions.apply(function, values, options: engine.options, matrixBackend: engine.matrixBackend, geometryBackend: engine.geometryBackend))
+                return try applyCallValue(function, values: values, variables: variables, depth: depth,
+                                          builtinOnly: true, evaluatedSources: inputs.map(\.source))
             }
             if name == "onDomain" {
                 guard arguments.count == 2 else { throw MathError.functionArity(name, expected: "source, value", actual: arguments.count) }
                 _ = try evaluate(arguments[0], variables: variables, depth: depth + 1)
-                return try evaluate(arguments[1], variables: variables, depth: depth + 1)
+                return try evaluated(arguments[1], variables: variables, depth: depth + 1)
             }
             if name == "member" {
                 guard arguments.count >= 2, case .symbol(let member) = arguments[1] else { throw MathError.domain("A member call requires a receiver and a property name") }
                 let receiver = try evaluate(arguments[0], variables: variables, depth: depth + 1)
                 let values = try arguments.dropFirst(2).map { try evaluate($0, variables: variables, depth: depth + 1) }
-                return try applyMember(member, receiver: receiver, arguments: values)
+                return .init(try applyMember(member, receiver: receiver, arguments: values))
             }
             if name == "point" {
                 guard arguments.count == 2 || arguments.count == 3 else { throw MathError.functionArity(name, expected: "two or three real coordinates", actual: arguments.count) }
                 let values = try arguments.map { try evaluate($0, variables: variables, depth: depth + 1) }
-                return try BuiltinFunctions.apply(name, values, options: engine.options)
+                return .init(try BuiltinFunctions.apply(name, values, options: engine.options))
             }
             if name == "if" {
                 guard arguments.count == 2 || arguments.count == 3 else { throw MathError.functionArity(name, expected: "2 or 3", actual: arguments.count) }
                 let condition = try evaluate(arguments[0], variables: variables, depth: depth + 1)
                 if condition.listValue != nil {
-                    return try evaluateListControl(.conditional(value: arguments[1], otherwise: arguments.count == 3 ? arguments[2] : nil), condition: condition, variables: variables, depth: depth)
+                    return try evaluatedListControl(.conditional(value: arguments[1], otherwise: arguments.count == 3 ? arguments[2] : nil), condition: condition, variables: variables, depth: depth)
                 }
-                if try truth(condition) { return try evaluate(arguments[1], variables: variables, depth: depth + 1) }
+                if try truth(condition) { return try evaluated(arguments[1], variables: variables, depth: depth + 1) }
                 guard arguments.count == 3 else { throw MathError.domain("Condition does not hold") }
-                return try evaluate(arguments[2], variables: variables, depth: depth + 1)
+                return try evaluated(arguments[2], variables: variables, depth: depth + 1)
             }
-            if name == "for" {
+            if name == "for" || matrixBindings != nil {
+                let arguments = matrixBindings ?? arguments
                 guard arguments.count >= 3, arguments.count % 2 == 1 else { throw MathError.functionArity(name, expected: "expression, variable, list, ...", actual: arguments.count) }
                 guard arguments.count <= 129 else { throw MathError.resourceLimit("A comprehension supports at most 64 bound variables") }
-                var names: [String] = [], collections: [[MathValue]] = []
+                var names: [String] = [], collections: [[MathValue]] = [], collectionSources: [RadianSource?] = []
                 for index in stride(from: 1, to: arguments.count, by: 2) {
                     guard case .symbol(let variable) = arguments[index] else { throw MathError.domain("A comprehension binder must be a variable name") }
                     let key = MathEngine.canonicalIdentifier(variable)
                     guard !names.contains(key) else { throw MathError.domain("A comprehension cannot bind the same variable twice") }
                     names.append(key)
-                    collections.append(try evaluate(arguments[index + 1], variables: variables, depth: depth + 1).requireList())
+                    let input = try evaluated(arguments[index + 1], variables: variables, depth: depth + 1)
+                    collections.append(try input.value.requireList())
+                    collectionSources.append(input.source)
                 }
-                if collections.contains(where: \.isEmpty) { return .list([]) }
+                let matrix = try matrixBindings.map { _ in try MatrixComprehension(axes: collections) }
+                if collections.contains(where: \.isEmpty) { return .init(.list([])) }
                 var count = 1
                 for list in collections {
                     let product = count.multipliedReportingOverflow(by: list.count)
                     guard !product.overflow, product.partialValue <= 100_000 else { throw MathError.resourceLimit("A comprehension exceeds 100000 combinations") }
                     count = product.partialValue
                 }
-                var result: [MathValue] = []; result.reserveCapacity(count)
+                var result: [EvaluatedMathValue] = []; result.reserveCapacity(count)
                 func visit(_ index: Int, local: [String: MathValue]) throws {
-                    if index == names.count { result.append(try evaluate(arguments[0], variables: local, depth: depth + 1)); return }
-                    for value in collections[index] {
+                    if index == names.count { result.append(try evaluated(arguments[0], variables: local, depth: depth + 1)); return }
+                    for (position, value) in collections[index].enumerated() {
                         var nested = local; nested[names[index]] = value
+                        localTurns[names[index]] = collectionSources[index]?.element(position)
                         try visit(index + 1, local: nested)
                     }
                 }
+                let savedTurns = localTurns
+                for name in names { localTurns.removeValue(forKey: name) }
+                defer { localTurns = savedTurns }
                 try visit(0, local: variables)
+                if let matrix {
+                    let rows = try matrix.grouped(result.map(\.value)).map(MathValue.list)
+                    return .init(.matrix(try MatrixBuiltins.matrix(.list(rows))))
+                }
                 return .list(result)
             }
             if ["sum", "product", "sequence"].contains(name), arguments.count == 4 || arguments.count == 5 {
@@ -317,55 +372,79 @@ final class ExpressionEvaluator {
                 let end = try BuiltinFunctions.integer(evaluate(arguments[3], variables: variables, depth: depth + 1))
                 let stride = arguments.count == 5 ? try BuiltinFunctions.integer(evaluate(arguments[4], variables: variables, depth: depth + 1)) : 1
                 guard stride != 0 else { throw MathError.domain("Sequence step cannot be zero") }
-                var index = start; var result: MathValue?; var values: [MathValue] = []
+                var index = start; var result: EvaluatedMathValue?; var values: [EvaluatedMathValue] = []
                 var local = variables
+                let savedTurns = localTurns
+                localTurns.removeValue(forKey: variable)
+                defer { localTurns = savedTurns }
                 while stride > 0 ? index <= end : index >= end {
                     local[variable] = .integer(Int64(index))
-                    let value = try evaluate(arguments[0], variables: local, depth: depth + 1)
-                    if name == "sequence" { values.append(value) }
-                    else if let previous = result { result = try arithmetic(name == "sum" ? "+" : "*", previous, value, matrixBackend: engine.matrixBackend) }
-                    else { result = value }
+                    let input = try evaluated(arguments[0], variables: local, depth: depth + 1)
+                    if name == "sequence" { values.append(input) }
+                    else if let previous = result {
+                        let operation = name == "sum" ? "+" : "*"
+                        let value = try arithmetic(operation, previous.value, input.value, matrixBackend: engine.matrixBackend)
+                        result = try .init(value, source: RadianSource.combine(operation, previous.value, input.value,
+                            previous.source, input.source, result: value))
+                    } else { result = input }
                     let next = index.addingReportingOverflow(stride)
                     guard !next.overflow else { throw MathError.resourceLimit("Sequence index overflow") }
                     index = next.partialValue
                 }
-                return name == "sequence" ? .list(values) : (result ?? .integer(name == "product" ? 1 : 0))
+                return name == "sequence" ? .list(values) : (result ?? .init(.integer(name == "product" ? 1 : 0)))
             }
             if name == "with" {
                 guard arguments.count >= 3, arguments.count % 2 == 1 else { throw MathError.functionArity(name, expected: "expression, variable, value, ...", actual: arguments.count) }
                 var local = variables
                 var overrides: [String: MathValue] = [:]
+                var turns: [String: RadianSource] = [:]
                 for index in stride(from: 1, to: arguments.count, by: 2) {
                     guard case .symbol(let variable) = arguments[index] else { throw MathError.domain("with requires variable names in odd argument positions") }
                     let key = MathEngine.canonicalIdentifier(variable)
-                    let value = try evaluate(arguments[index + 1], variables: variables, depth: depth + 1)
-                    local[key] = value; overrides[key] = value
+                    let input = try evaluated(arguments[index + 1], variables: variables, depth: depth + 1)
+                    local[key] = input.value; overrides[key] = input.value
+                    turns[key] = input.source
                 }
-                let savedGlobals = globalBindings
+                let savedGlobals = globalBindings, savedGlobalTurns = globalTurns, savedLocalTurns = localTurns
                 globalBindings.merge(overrides) { _, new in new }
-                defer { globalBindings = savedGlobals }
-                return try evaluate(arguments[0], variables: local, depth: depth + 1)
+                for key in overrides.keys { globalTurns[key] = turns[key]; localTurns[key] = turns[key] }
+                defer { globalBindings = savedGlobals; globalTurns = savedGlobalTurns; localTurns = savedLocalTurns }
+                return try evaluated(arguments[0], variables: local, depth: depth + 1)
             }
             if name == "derivative" {
                 guard arguments.count == 2 || arguments.count == 3, case .symbol(let variable) = arguments[1] else { throw MathError.functionArity(name, expected: "expression, variable, [point]", actual: arguments.count) }
                 var local = variables
-                if arguments.count == 3 { local[variable] = try evaluate(arguments[2], variables: variables, depth: depth + 1) }
+                let savedTurns = localTurns
+                defer { localTurns = savedTurns }
+                if arguments.count == 3 {
+                    let input = try evaluated(arguments[2], variables: variables, depth: depth + 1)
+                    local[variable] = input.value
+                    localTurns[variable] = input.source
+                }
                 let derived = try engine.derivative(arguments[0], variable: variable)
-                return try evaluate(derived, variables: local, depth: depth + 1)
+                return try evaluated(derived, variables: local, depth: depth + 1)
             }
             if name == "integral" {
                 guard arguments.count == 4, case .symbol(let variable) = arguments[1] else { throw MathError.functionArity(name, expected: "expression, variable, lower, upper", actual: arguments.count) }
                 let a = try evaluate(arguments[2], variables: variables, depth: depth + 1).requireReal()
                 let b = try evaluate(arguments[3], variables: variables, depth: depth + 1).requireReal()
                 let globals = globalBindings, key = MathEngine.canonicalIdentifier(variable)
-                return .real(try NumericalQuadrature.integrate(lower: a, upper: b, tolerance: 1e-9) { x in
+                let value = try NumericalQuadrature.typed(lower: a, upper: b, tolerance: 1e-9, emptyShape: {
+                    try self.emptyIntegralShape(arguments[0], variable: key, variables: variables)
+                }) { x in
                     var local = variables; local[key] = .real(x)
                     let integrand = ExpressionEvaluator(engine: self.engine, globalBindings: globals, componentSelection: self.componentSelection)
-                    return try integrand.evaluate(arguments[0], variables: local, depth: depth + 1).requireReal()
-                }.value)
+                    integrand.globalTurns = self.globalTurns
+                    integrand.localTurns = self.localTurns
+                    integrand.localTurns.removeValue(forKey: key)
+                    return try integrand.evaluate(arguments[0], variables: local, depth: depth + 1)
+                }.resolvedValue()
+                return .init(value)
             }
-            let values = try arguments.map { try evaluate($0, variables: variables, depth: depth + 1) }
-            return try applyCall(name, values: values, variables: variables, depth: depth)
+            let inputs = try arguments.map { try evaluated($0, variables: variables, depth: depth + 1) }
+            let values = inputs.map(\.value)
+            return try applyCallValue(name, values: values, variables: variables, depth: depth,
+                                      evaluatedSources: inputs.map(\.source))
         }
     }
 
@@ -399,42 +478,83 @@ final class ExpressionEvaluator {
 
     /// The ordinary evaluator and selective list-component evaluator use this
     /// same dispatcher; a native override must never become a builtin guess.
-    func applyCall(_ name: String, values: [MathValue], variables: [String: MathValue], depth: Int, builtinOnly: Bool = false) throws -> MathValue {
+    func applyCall(_ name: String, values: [MathValue], variables: [String: MathValue], depth: Int,
+                   builtinOnly: Bool = false) throws -> MathValue {
+        try applyCallValue(name, values: values, variables: variables, depth: depth,
+                           builtinOnly: builtinOnly).value
+    }
+
+    func applyCallValue(_ name: String, values: [MathValue], variables: [String: MathValue], depth: Int,
+                        builtinOnly: Bool = false,
+                        evaluatedSources: [RadianSource?]? = nil) throws -> EvaluatedMathValue {
         try Task.checkCancellation()
-        if builtinOnly || name == "point" {
-            return try checked(BuiltinFunctions.apply(name, values, options: engine.options, matrixBackend: engine.matrixBackend, geometryBackend: engine.geometryBackend))
+        if values.count == 1, let source = evaluatedSources?.first ?? nil,
+           RadianForm.applies(name, engine: engine, builtinOnly: builtinOnly) {
+            return .init(try checked(source.circular(name, value: values[0], engine: engine)))
         }
+        if builtinOnly, values.isEmpty {
+            if name == "pi" { return .init(.real(.pi), source: .constant(name)) }
+            if name == "tau" { return .init(.real(2 * .pi), source: .constant(name)) }
+        }
+        func standard() throws -> EvaluatedMathValue {
+            let result = try checked(BuiltinFunctions.apply(name, values, options: engine.options,
+                matrixBackend: engine.matrixBackend, geometryBackend: engine.geometryBackend))
+            guard let evaluatedSources, evaluatedSources.contains(where: { $0 != nil }) else { return .init(result) }
+            let source = try RadianSource.returned(by: name.lowercased(), values: values, sources: evaluatedSources, result: result)
+            return .init(result, source: source)
+        }
+        if builtinOnly || name == "point" { return try standard() }
         if let native = engine.nativeFunctions[name] {
-            return try broadcastArguments(values, mode: engine.nativeBroadcasts[name] ?? .none, function: native)
+            return .init(try broadcastArguments(values, mode: engine.nativeBroadcasts[name] ?? .none, function: native))
         }
         if let function = engine.userFunctions[name] {
             guard values.count == function.parameters.count else { throw MathError.functionArity(name, expected: String(function.parameters.count), actual: values.count) }
             // Only the function's own parameters shadow document globals.
             // Caller parameters are not free variables of another function.
             var local = globalBindings
-            for (parameter, value) in zip(function.parameters, values) { local[parameter] = value }
+            var turns = globalTurns
+            for i in values.indices {
+                let parameter = function.parameters[i]
+                local[parameter] = values[i]
+                turns[parameter] = evaluatedSources?[i]
+            }
+            let savedTurns = localTurns
+            localTurns = turns
+            defer { localTurns = savedTurns }
             let savedSeed = randomFrameSeed, savedOrdinal = randomOrdinal
             randomFrameSeed = SimulationSeed.derive(engine.randomSeed, components: ["function", name] + (try values.map(SimulationSeed.key)))
             randomOrdinal = 0
             defer { randomFrameSeed = savedSeed; randomOrdinal = savedOrdinal }
-            return try evaluate(function.expression, variables: local, depth: depth + 1)
+            return try evaluated(function.expression, variables: local, depth: depth + 1)
         }
-        if name.lowercased() == "random" { return try random(receiver: nil, arguments: values) }
+        if name.lowercased() == "random" { return .init(try random(receiver: nil, arguments: values)) }
         if name.lowercased() == "shuffle" {
             try BuiltinFunctions.arity(name, values, 1...2)
-            return try shuffled(receiver: values[0], arguments: Array(values.dropFirst()))
+            return .init(try shuffled(receiver: values[0], arguments: Array(values.dropFirst())))
         }
-        if let result = try StatisticalConstructors.apply(name, values, engine: engine) { return result }
+        if let result = try StatisticalConstructors.apply(name, values, engine: engine) { return .init(result) }
         if let reference = engine.primeReference(name) {
             guard values.count == 1 else { throw MathError.functionArity(name, expected: "one argument", actual: values.count) }
             let function = try engine.functionDerivative(reference.name, order: reference.order)
-            return try broadcastArguments(values) { inputs in
-                var local = globalBindings; local[function.parameter] = inputs[0]
-                return try evaluate(function.expression, variables: local, depth: depth + 1)
+            func apply(_ input: MathValue, source: RadianSource?) throws -> EvaluatedMathValue {
+                try Task.checkCancellation()
+                if case .list(let items) = input {
+                    let output = EvaluatedMathValue.list(try items.enumerated().map { try apply($1, source: source?.element($0)) })
+                    return .init(try checked(output.value), source: output.source)
+                }
+                var local = globalBindings; local[function.parameter] = input
+                let savedTurns = localTurns
+                var turns = globalTurns
+                turns[function.parameter] = source
+                localTurns = turns
+                defer { localTurns = savedTurns }
+                return try evaluated(function.expression, variables: local, depth: depth + 1)
             }
+            return try apply(values[0], source: evaluatedSources?.first ?? nil)
         }
-        return try checked(BuiltinFunctions.apply(name, values, options: engine.options, matrixBackend: engine.matrixBackend, geometryBackend: engine.geometryBackend))
+        return try standard()
     }
+
 }
 
 func truth(_ value: MathValue) throws -> Bool {
@@ -448,7 +568,7 @@ func checked(_ value: MathValue) throws -> MathValue {
     case .complex(let value): guard value.isFinite else { throw MathError.domain("Complex result is undefined or exceeds binary64 range") }
     case .exact(let value): guard value.numerator.decimalDigitCount <= 100_000, value.denominator.decimalDigitCount <= 100_000 else { throw MathError.resourceLimit("Exact result exceeds 100000 digits") }
     case .list(let values): guard values.count <= 100_000 else { throw MathError.resourceLimit("List exceeds 100000 entries") }; for value in values { _ = try checked(value) }
-    case .matrix, .point, .spatial, .geometry, .color, .regression, .regressionParameter, .distribution, .inferenceTest, .confidenceInterval: break // Validated immutable value types.
+    case .matrix, .point, .spatial, .geometry, .color, .tone, .statisticalPlot, .regression, .regressionParameter, .distribution, .inferenceTest, .confidenceInterval: break // Validated immutable value types.
     case .boolean: break
     }
     return value
@@ -460,8 +580,8 @@ func checked(_ value: MathValue) throws -> MathValue {
 private func exactRealComparisonOperands(_ a: MathValue, _ b: MathValue) throws -> (Rational, Rational)? {
     switch (a, b) {
     case (.exact, .exact): break
-    case (.exact, _): guard b.realValue != nil else { return nil }
-    case (_, .exact): guard a.realValue != nil else { return nil }
+    case (.exact, _): guard b.isRealScalar else { return nil }
+    case (_, .exact): guard a.isRealScalar else { return nil }
     default: return nil
     }
     let values = try ListStatistics.exactValues([a, b])
@@ -493,9 +613,10 @@ func arithmetic(_ operation: String, _ a: MathValue, _ b: MathValue, matrixBacke
             }
         }
         if operation == "=" || operation == "!=" {
-            if a.binary64Underflows || b.binary64Underflows { return .boolean(operation == "!=") }
+            let left = try a.projectedComplex(), right = try b.projectedComplex()
+            if a.binary64Underflows(projected: left?.real) || b.binary64Underflows(projected: right?.real) { return .boolean(operation == "!=") }
             let equal: Bool
-            if let left = a.complexValue, let right = b.complexValue { equal = left == right } else { equal = a == b }
+            if let left, let right { equal = left == right } else { equal = a == b }
             return .boolean(operation == "=" ? equal : !equal)
         }
         let left = try a.requireReal(), right = try b.requireReal()
@@ -514,12 +635,18 @@ func arithmetic(_ operation: String, _ a: MathValue, _ b: MathValue, matrixBacke
         default: break
         }
     }
-    if a.binary64Underflows || b.binary64Underflows { throw MathError.resourceLimit("A nonzero exact operand is below binary64 range; use high-precision arithmetic") }
+    let projectedLeft = try a.projectedComplex(), projectedRight = try b.projectedComplex()
+    if a.binary64Underflows(projected: projectedLeft?.real) || b.binary64Underflows(projected: projectedRight?.real) { throw MathError.resourceLimit("A nonzero exact operand is below binary64 range; use high-precision arithmetic") }
+    if operation == "^", let left = projectedLeft, left.real < 0, left.imaginary == 0,
+       case .exact(let exponent) = b, !exponent.isInteger,
+       let right = projectedRight, right.real.isFinite, right.imaginary == 0, right.real.rounded() == right.real {
+        throw MathError.resourceLimit("A noninteger exact exponent becomes an integer in binary64; preserving the principal complex branch requires greater precision")
+    }
     let leftIsComplex: Bool, rightIsComplex: Bool
     if case .complex = a { leftIsComplex = true } else { leftIsComplex = false }
     if case .complex = b { rightIsComplex = true } else { rightIsComplex = false }
     let hasExplicitComplex = leftIsComplex || rightIsComplex
-    if !hasExplicitComplex, let left = a.realValue, let right = b.realValue, operation != "^" || left >= 0 || right.rounded() == right {
+    if !hasExplicitComplex, let left = projectedLeft?.real, let right = projectedRight?.real, operation != "^" || left >= 0 || right.rounded() == right {
         let result: Double
         switch operation {
         case "+": result = left + right
@@ -531,7 +658,7 @@ func arithmetic(_ operation: String, _ a: MathValue, _ b: MathValue, matrixBacke
         }
         return try checked(.real(result))
     }
-    guard let left = a.complexValue, let right = b.complexValue else { throw MathError.domain("Arithmetic requires numeric values") }
+    guard let left = projectedLeft, let right = projectedRight else { throw MathError.domain("Arithmetic requires numeric values") }
     let result: ComplexNumber
     switch operation {
     case "+":

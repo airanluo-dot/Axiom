@@ -63,7 +63,12 @@ public enum AxiomRecognitionEngine {
         #endif
     }
 
-    public static func recognizeStrokes(_ drawing: StrokeDrawing, languages: [String] = []) async throws -> RecognitionResult {
+    /// Keep native PencilKit text and grouping evidence. When those yield no
+    /// usable mathematics, the same original drawing may supply a separately
+    /// identified, reviewable proposal from the verified local formula model.
+    /// An explicit model directory is only for Swift development callers;
+    /// installed App/CLI/MCP calls use the normal bundle resource discovery.
+    public static func recognizeStrokes(_ drawing: StrokeDrawing, languages: [String] = [], formulaModelDirectory: URL? = nil) async throws -> RecognitionResult {
         #if os(macOS)
         guard #available(macOS 27.0, *) else { throw RecognitionError.unsupportedPlatform }
         let source = try drawing.validated()
@@ -81,7 +86,10 @@ public enum AxiomRecognitionEngine {
             RecognitionTrace.emit("strokes.native", "begin")
             let native = try makeNativeStrokeDrawing(source)
             RecognitionTrace.emit("strokes.native", "end")
-            return try await NativeStrokeRecognition.recognize(source: source, native: native, recognizer: recognizer, languages: languages)
+            let primary = try await NativeStrokeRecognition.recognize(source: source, native: native, recognizer: recognizer, languages: languages)
+            return try await HandwritingFormulaRecovery.supplement(primary, drawing: source) { drawing in
+                try await recognizeFormulaDrawing(drawing, modelDirectory: formulaModelDirectory)
+            }
         }
         return try await withTaskCancellationHandler {
             let result = try await worker.value

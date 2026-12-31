@@ -13,7 +13,13 @@ struct AxiomApp: App {
         } makeDocument: { configuration, _ in
             NativeWorkspaceDocument(configuration: configuration)
         }
-        .defaultSize(width: 1280, height: 820)
+        .defaultWindowPlacement { _, context in
+            // Start inside the active display's usable area. The system
+            // still owns restoration, zoom, and user-resized documents.
+            let available = context.defaultDisplay.visibleRect
+            return WindowPlacement(size: CGSize(width: min(1280, available.width),
+                                                height: min(820, available.height)))
+        }
         .commands {
             AxiomCommands()
         }
@@ -21,6 +27,10 @@ struct AxiomApp: App {
         Settings {
             AxiomSettingsView()
         }
+        Window("Axiom 使用手册", id: "offline-guide") {
+            OfflineGuideView()
+        }
+        .defaultSize(width: 900, height: 640)
         Window("关于 Axiom", id: "about") {
             AboutAxiomView()
         }

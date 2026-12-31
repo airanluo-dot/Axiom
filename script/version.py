@@ -9,13 +9,24 @@ import re
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "Sources/AxiomVersion/Resources/Version.json"
 
+def validated_source(v):
+    """Validate before generating any bundle fields, even in optimized Python."""
+    if not isinstance(v, dict) or v.get("product") != "Axiom":
+        raise ValueError("Invalid Axiom version source")
+    if not all(type(v.get(k)) is int and v[k] >= 0 for k in ("major", "minor", "patch")):
+        raise ValueError("Invalid source version core")
+    if type(v.get("build")) is not int or not 0 < v["build"] <= 999999999:
+        raise ValueError("Invalid source build number")
+    pre = v.get("prerelease")
+    if pre != [] and not (isinstance(pre, list) and len(pre) == 2 and pre[0] == "beta"
+                          and isinstance(pre[1], str) and re.fullmatch(r"[1-9][0-9]*", pre[1])):
+        raise ValueError("Invalid source Beta metadata")
+    return v
+
+
 def version():
-    v = json.loads(SOURCE.read_text())
-    assert all(type(v[k]) is int and v[k] >= 0 for k in ("major", "minor", "patch"))
-    assert type(v["build"]) is int and 0 < v["build"] <= 999999999
-    assert v["product"] == "Axiom"
+    v = validated_source(json.loads(SOURCE.read_text()))
     pre = v["prerelease"]
-    assert pre == [] or (len(pre) == 2 and pre[0] == "beta" and re.fullmatch(r"[1-9][0-9]*", pre[1]))
     marketing = ".".join(str(v[k]) for k in ("major", "minor", "patch"))
     semver = marketing + ("-" + ".".join(pre) if pre else "")
     title = "Axiom " + marketing + (" Beta " + pre[1] if pre else "")

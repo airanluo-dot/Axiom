@@ -34,7 +34,10 @@ struct FormulaTree: Equatable, Identifiable, Sendable {
     var source: String {
         switch kind {
         case .atom: return text
-        case .row: return children.map(\.source).joined()
+        case .row:
+            var output = ""
+            appendRow(to: &output)
+            return output
         case .fraction: return "((\(child(0)))/(\(child(1))))"
         case .root: return call(functionName ?? "sqrt", [child(0)])
         case .indexedRoot: return call(functionName ?? "root", [child(0), child(1)])
@@ -43,6 +46,38 @@ struct FormulaTree: Equatable, Identifiable, Sendable {
         case .matrix: return call("matrix", ["[" + children.map { "[" + $0.children.map(\.source).joined(separator: ",") + "]" }.joined(separator: ",") + "]"])
         case .cases: return "{" + children.map { $0.children.count == 1 ? $0.child(0) : "\($0.child(1)):\($0.child(0))" }.joined(separator: ",") + "}"
         }
+    }
+
+    /// A structural operand carries a token boundary that juxtaposed text
+    /// alone cannot express. Revisit it on each serialization: an empty
+    /// insertion edge can become a variable long after the template was made.
+    /// Flatten only layout rows, retaining the parser's delimiters inside
+    /// fractions, calls, matrix cells and piecewise branches.
+    private func appendRow(to output: inout String) {
+        if kind == .row {
+            for child in children { child.appendRow(to: &output) }
+            return
+        }
+        if kind != .atom {
+            func namePart(_ value: Character) -> Bool {
+                value.isLetter || value.isNumber || value == "_" || value == "'"
+            }
+            let end = output.reversed().drop(while: { $0.isWhitespace })
+            // Grouped subscripts end in a brace before normalization.
+            // The same lexer maps prime glyphs and infinity to identifier
+            // characters. Preserve the boundary before that conversion.
+            if let last = end.first, "}′″‴∞".contains(last) {
+                output.append("*")
+            } else if let last = end.first, namePart(last) {
+                let word = String(end.prefix(while: namePart).reversed())
+                if ["and", "or", "not", "for", "with"].contains(word) {
+                    if output.last?.isWhitespace == false { output.append(" ") }
+                } else {
+                    output.append("*")
+                }
+            }
+        }
+        output += source
     }
 
     private func child(_ index: Int) -> String { children.indices.contains(index) ? children[index].source : "" }

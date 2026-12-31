@@ -1,0 +1,110 @@
+{
+  "schemaVersion": 1,
+  "recordedUTC": "2026-12-31T12:13:16.831034+00:00",
+  "version": {
+    "major": 0,
+    "minor": 1,
+    "patch": 0,
+    "prerelease": [
+      "beta",
+      "1"
+    ],
+    "build": 67,
+    "product": "Axiom",
+    "marketing": "0.1.0",
+    "semver": "0.1.0-beta.1",
+    "tag": "v0.1.0-beta.1",
+    "title": "Axiom 0.1.0 Beta 1",
+    "channel": "beta"
+  },
+  "branch": "codex/cloud-computation-20261231",
+  "parentCommit": "db4044c159e662c54856c1144496ce0505728b48",
+  "sourceFingerprint": "acc8ecd4aa10abd8f22fcce198dd55263b64d6221c7e273c09111838c6f82a71",
+  "platform": "Linux x86_64",
+  "swift": "Swift version 6.2 (swift-6.2-RELEASE)\nTarget: x86_64-unknown-linux-gnu",
+  "commands": [
+    "python3 script/app_icon.py",
+    "python3 script/test_distribution.py",
+    "python3 -O script/test_distribution.py",
+    "python3 script/test_native_student_ui.py --check-configuration",
+    "python3 script/test_native_component_host.py --check-configuration",
+    "swiftc -frontend -parse -target arm64-apple-macosx27.0 script/InspectAppIcon.swift",
+    "swiftc -frontend -parse -target arm64-apple-macosx27.0 Sources/AxiomApp/Views/AxiomSettingsView.swift",
+    "swift package describe --type json",
+    "swift build --product AxiomApp",
+    "swift test --parallel --filter 'NativePlotSeriesTests|NativeStudentPlotWorkflowTests|OfflineGuideTests|AxiomVersionTests' --xunit-output artifacts/icon67.xml"
+  ],
+  "summary": "Added an original layered app icon for macOS. The parabola and secant form an A. Their right intersection marks the third layer. The About panel uses the system application icon. Both native configurations select the same Icon Composer source. Distribution inspection now compares compiled resources across the original app, DMG and ZIP and asks NSWorkspace for 32 and 256 pixel previews. Checked source layers, both project schemes, 19 installer controls in two Python modes, 22 XCTest and two Swift Testing cases on Linux. The flat design preview omits system-applied glass and is not evidence of a Mac build.",
+  "details": {
+    "artwork": {
+      "Parabola.svg": "5401644b9005032cdbbd98befe947e0e4cccb28271db5e612d7494ddb60c88f0",
+      "Secant.svg": "1ec5a0aecd9133f8763da09465f4cef03bcf457e25f5483cf51524c2fd10b42e",
+      "Intersection.svg": "0a917eafbced8c2db5741f6e5e2d1ec2e4ff88f5bd9b7806dd2685f59a4bb2e0"
+    },
+    "appleAssetCompiler": "not available in Linux",
+    "installedResourcesVerified": false
+  },
+  "nativeUIExecuted": false,
+  "releaseAcceptance": "pending",
+  "requirements": {
+    "RELEASE-011": "Added verification of actual icon identity and resource bytes after unpacking. Native execution pending.",
+    "NATIVE-010": "The new artwork has distinct light and dark backgrounds. Only source-level appearance checks and a flat design review have run so far."
+  },
+  "files": [
+    {
+      "path": "logs/build.log",
+      "bytes": 438,
+      "sha256": "41d1d22ba007c80eb5541c7702cfbfa7c972f255dec129413c463f61966a3c05"
+    },
+    {
+      "path": "logs/tests.log",
+      "bytes": 4141,
+      "sha256": "f85f7fec3ee7bb8c87914d61616d725516d813b47bdcbb74353063f791ed3860"
+    },
+    {
+      "path": "logs/host.json",
+      "bytes": 392,
+      "sha256": "3317e1cc36469fdd38d60950a41eef4a870323440b24a5c3e7034c6200eac22a"
+    },
+    {
+      "path": "logs/student.json",
+      "bytes": 308,
+      "sha256": "441065b27e9193ba7e08c03dc6360efe0a35205881c6b059b446c9692f3baeae"
+    },
+    {
+      "path": "logs/layers.json",
+      "bytes": 319,
+      "sha256": "af1c7a3d8b48111d9e2dec125a207726ae07c70e5e56d09dd3b4f8922322dba6"
+    },
+    {
+      "path": "logs/distribution.log",
+      "bytes": 2956,
+      "sha256": "27d319f69a03f68144ec01e6a9467e00f792fe36dcd78c133143a50da11ff1e5"
+    },
+    {
+      "path": "logs/distribution-O.log",
+      "bytes": 2956,
+      "sha256": "7b9158abf78eda7281035409c42216fcb44294a8cf87504187fe08deeee87e54"
+    },
+    {
+      "path": "artifacts/icon67.xml",
+      "bytes": 3580,
+      "sha256": "f3c1887bcc92ed456d917419fbe3a01a004762aace9473539984654dc48e8626"
+    },
+    {
+      "path": "artifacts/icon67-swift-testing.xml",
+      "bytes": 425,
+      "sha256": "bc490b5199ea4e82712fec25b6971f5d3007da1cb5835ff6fe1abe1ea0e61dc5"
+    },
+    {
+      "path": "logs/flat-icon-preview.png",
+      "bytes": 18707,
+      "sha256": "f5198285df6f1e1853f8971ec21385096e731548625f054ab0400e8aa7e4ba6d"
+    }
+  ],
+  "archive": {
+    "path": "Docs/Evidence/Cloud-Icon67.zip",
+    "sha256": "e3b2f359608c11a07787b2a5ba9e7d488801b231dd421c89a86f5154bdb18033",
+    "bytes": 24733
+  }
+}

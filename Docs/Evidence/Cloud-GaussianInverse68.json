@@ -1,0 +1,167 @@
+{
+  "schemaVersion": 1,
+  "recordedUTC": "2026-12-31T13:41:08.624900+00:00",
+  "version": {
+    "major": 0,
+    "minor": 1,
+    "patch": 0,
+    "prerelease": [
+      "beta",
+      "1"
+    ],
+    "build": 68,
+    "product": "Axiom",
+    "marketing": "0.1.0",
+    "semver": "0.1.0-beta.1",
+    "tag": "v0.1.0-beta.1",
+    "title": "Axiom 0.1.0 Beta 1",
+    "channel": "beta"
+  },
+  "branch": "codex/cloud-computation-20261231",
+  "parentCommit": "38412fcf023bfb35cf943b929434e71703730f37",
+  "sourceFingerprint": "9456c23c263775781f17753568a04958b0268a04bee29b5c0c5c3d0ef7a04d63",
+  "platform": "Linux x86_64",
+  "swift": "Swift version 6.2 (swift-6.2-RELEASE)\nTarget: x86_64-unknown-linux-gnu",
+  "commands": [
+    "python3 script/test_complex_matrix_inverse_reference.py --check-reference",
+    "python3 script/test_native_math.py",
+    "swift test --parallel --filter 'GaussianDeterminantTests|GaussianInverseScalingTests' --xunit-output artifacts/gaussAdditional68.xml",
+    "swift test --parallel --jobs 2 --filter 'ComplexMatrixInverseTests|MatrixBridgeTests|MatrixExpressionTests|MatrixRangeReplayTests|SmallEigenTests' --xunit-output artifacts/complex-matrix-inverse/Tests.xml",
+    "swift build --product axiom",
+    "swift build --product axiom-mcp",
+    "python3 script/test_complex_matrix_inverse_reference.py",
+    "python3 script/test_complex_determinant_reference.py",
+    "python3 script/test_matrix_operations_reference.py",
+    "python3 script/test_matrix_range_reference.py",
+    "python3 script/test_small_eigen_reference.py",
+    "python3 script/test_list_control_reference.py",
+    "python3 script/test_complex_arithmetic_reference.py",
+    "python3 script/test_polynomial_factor_candidate.py --installed",
+    "AXIOM_COMPLEX_MATRIX_INVERSE_PHASE=after python3 script/collect_complex_matrix_inverse_evidence.py"
+  ],
+  "summary": "The complex inverse uses FLINT fraction-free solves on the original matrix order with exact row scales and two exact products. Both CLI and MCP improved from 7/32 to 32/32 at zero ULP. Passed 30/30 retained and inverse XCTest plus eight additional Gaussian tests, ten inverse and twenty determinant direct ABI checks. Verified per helper 27 determinant, 97 matrix operation, 124 range, 20 small eigen, 32 list control and 36 complex arithmetic cases.",
+  "details": {
+    "backend": "gr_mat_nonsingular_solve_den_fflu",
+    "loadedLibrarySHA256": "093869a383d58da930454b2172841ac3501fbe5abc16c1637fce753577e333ec",
+    "fixtureSHA256": "c03baf03ef50b0ef695ab6aecabce3ba0d488fed9db435d50a87b2bdf4719504",
+    "beforeRun": "https://github.com/airanluo-dot/Axiom/actions/runs/52971962289"
+  },
+  "nativeUIExecuted": false,
+  "releaseAcceptance": "pending",
+  "requirements": {
+    "MAT-007": "Retained 27 determinant cases and exact two-sided product checks in the shared native matrix bridge.",
+    "MAT-008": "Passed 32/32 per interface and 30 retained and new methods. Added distinct row denominators, differences lost by early projection, permuted scalar signed zero and direct ABI controls."
+  },
+  "files": [
+    {
+      "path": "logs/before-tests.log",
+      "bytes": 16229,
+      "sha256": "3fbcfd828313e74c078c395eef98b17dca5e1daa0d2e03fde718c9621edc1e23"
+    },
+    {
+      "path": "logs/before-inverse.json",
+      "bytes": 133314,
+      "sha256": "a14d3e0646ec4f4cea58959934973ea24a6c4c71117f73793ab7e79f447e211a"
+    },
+    {
+      "path": "logs/before.xml.orig",
+      "bytes": 5339,
+      "sha256": "cc103a406f673e6a9a849f6b8a394af8840cf41ed3723aefe82f7d17e9d33a32"
+    },
+    {
+      "path": "logs/after-source.log",
+      "bytes": 1762,
+      "sha256": "4bca30e4d00bcd49d8b85e2030000aa3b7317ca06e022308be0f2364fd8bb67f"
+    },
+    {
+      "path": "logs/after-abi.log",
+      "bytes": 7075,
+      "sha256": "4353f32b27ca2c1c10552784c326c020e8697096ef0befea2a4e6bc2cbf9ac5c"
+    },
+    {
+      "path": "logs/after-swift.log",
+      "bytes": 3711,
+      "sha256": "dc3d33718a3f44ff321e2a179f72ab29201efe5338fecceae6ff61def7f53437"
+    },
+    {
+      "path": "logs/additional.log",
+      "bytes": 17760,
+      "sha256": "85cfb25b0885847469f634345c33b2b92bc9ad6392302262ab2565c5fd4847cc"
+    },
+    {
+      "path": "logs/collector.log",
+      "bytes": 358911,
+      "sha256": "21a2c6890e974ed568e47cf75d48578c5b5c88c695b1a6d3bb232e038823c16b"
+    },
+    {
+      "path": "artifacts/complex-matrix-inverse/Tests.xml",
+      "bytes": 4951,
+      "sha256": "7f3d5c96f0eadf9bc95f0103a4e77e94ebe22613c9ffa66687bf21768f93d956"
+    },
+    {
+      "path": "artifacts/complex-matrix-inverse/SourceIdentity.json",
+      "bytes": 1898,
+      "sha256": "74a4d6cecbb3d79fd81cbc9b8db5cfb4ba44f5aafe6fa959414ed04b1b848aff"
+    },
+    {
+      "path": "artifacts/complex-matrix-inverse/ValidationResults.json",
+      "bytes": 263858,
+      "sha256": "fa7a028e105e34e962ce09e13bb164ef9459d51aedf090a724c652900b7d177c"
+    },
+    {
+      "path": "artifacts/complex-matrix-inverse/ReferenceResults.json",
+      "bytes": 183883,
+      "sha256": "36fa903bad9eed47ed344cf6512decb0be95993ddd0fb26613764649d42e7755"
+    },
+    {
+      "path": "artifacts/gaussAdditional68.xml",
+      "bytes": 1392,
+      "sha256": "2878478c59b22e19a3322ee2bd2e2dce02a32d2dc629ce0cfcf082d99d7d02a2"
+    },
+    {
+      "path": "artifacts/native-math/IndependentReferenceResults.json",
+      "bytes": 7075,
+      "sha256": "4353f32b27ca2c1c10552784c326c020e8697096ef0befea2a4e6bc2cbf9ac5c"
+    },
+    {
+      "path": "artifacts/complex-matrix-determinant/ReferenceResults.json",
+      "bytes": 109123,
+      "sha256": "e63da6a38d29f04c9d31c553a6f49d3a2f30a9cfb3109d67db88c3f2a6d0ed74"
+    },
+    {
+      "path": "artifacts/matrix-operations/ReferenceResults.json",
+      "bytes": 520072,
+      "sha256": "8ae598ba9cb713b9965330e1470a98611a282f76ead63a2021f03902334afcb0"
+    },
+    {
+      "path": "artifacts/matrix-range/ReferenceResults.json",
+      "bytes": 314340,
+      "sha256": "1da80da813a005418d0f7a41641fc716deb548cd2216b5c3cddb4389e0232b9d"
+    },
+    {
+      "path": "artifacts/small-eigen/ReferenceResults.json",
+      "bytes": 186028,
+      "sha256": "e422a6ec48ede2741d98075fe9621e99057f161a657a302fa3889f55a0fc0bb1"
+    },
+    {
+      "path": "artifacts/list-control-reference/ReferenceResults.json",
+      "bytes": 142623,
+      "sha256": "a5e5523f5bbabf2ef1af2a78a879d2c86d72ea533e0561f54efb80804210bd81"
+    },
+    {
+      "path": "artifacts/complex/ComplexArithmeticResults.json",
+      "bytes": 76102,
+      "sha256": "7146cc9807d0fbabbc0c731bfad2364b35320dcf38f865e87bff119d6a55678a"
+    },
+    {
+      "path": "artifacts/polynomial-factor-native/NativeResults.json",
+      "bytes": 121960,
+      "sha256": "b2fdb98e29e93420a278fc1f0d110484fa2d91982137033e72072dfcb03d593e"
+    }
+  ],
+  "archive": {
+    "path": "Docs/Evidence/Cloud-GaussianInverse68.zip",
+    "sha256": "1792d6aba3bc5d917e1449a5fd39ce399dacb966eb5eaef635f6ef31b20e5b8a",
+    "bytes": 245680
+  }
+}

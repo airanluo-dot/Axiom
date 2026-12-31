@@ -285,3 +285,23 @@ packaged load path and nontrivial factor structure through both installed
 helpers. That Darwin verification has not yet run for Build58. The numerical
 solver still has separate exact-factor reuse work; successful factor requests
 do not establish complete equation solving or general CAS acceptance.
+
+## Build 58 CI metadata failure and isolated repair
+
+The Build58 portable job163767874910 failed before compiling the standalone
+factor bridge: direct `git rev-parse HEAD` was rejected by Git's ownership check
+for the container-mounted checkout. Its source-specific raw logs and artifact
+are preserved in `Evidence/Build58-PortableCIResults.json`; no native-factor
+receipt was emitted. This is not a factor arithmetic failure. Subsequent
+independent937 XCTest,58 Swift Testing and20 reference suites passed, while
+the job correctly remained failed.
+
+The verifier now uses the repository's existing `git_metadata` helper, which
+sets `safe.directory` to exactly this checkout for each read-only Git command.
+It still requires the actual commit/status; no global Git setting, wildcard
+trust or placeholder commit is used. With `GIT_TEST_ASSUME_DIFFERENT_OWNER=1`,
+the original unqualified Git read reproduced exit128 and the fixed verifier
+actually compiled/loaded the verified libraries and passed18 factors,12 ABI
+boundaries and54 concurrent calls. `Evidence/NativeFactor-GitOwnership-Results.json`
+indexes the original rejection and new raw receipt. New CI/Darwin verification
+remains separate and pending.

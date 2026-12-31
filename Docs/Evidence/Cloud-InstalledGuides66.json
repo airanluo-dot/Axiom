@@ -1,0 +1,97 @@
+{
+  "schemaVersion": 1,
+  "recordedUTC": "2026-12-31T09:50:03.746599+00:00",
+  "version": {
+    "major": 0,
+    "minor": 1,
+    "patch": 0,
+    "prerelease": [
+      "beta",
+      "1"
+    ],
+    "build": 66,
+    "product": "Axiom",
+    "marketing": "0.1.0",
+    "semver": "0.1.0-beta.1",
+    "tag": "v0.1.0-beta.1",
+    "title": "Axiom 0.1.0 Beta 1",
+    "channel": "beta"
+  },
+  "branch": "codex/cloud-computation-20261231",
+  "parentCommit": "506b355e1633a115a0a245347672065078fb8020",
+  "sourceFingerprint": "8b9d4164786becb165c4890c961cda2209b311ca5b4f2441995f5ff6dbe283a0",
+  "platform": "Linux x86_64",
+  "swift": "Swift version 6.2 (swift-6.2-RELEASE)\nTarget: x86_64-unknown-linux-gnu",
+  "commands": [
+    "python3 script/test_installed_docs.py",
+    "bash -n script/package_app.sh",
+    "python3 script/check_repository.py",
+    "swift test --parallel --filter 'PlotColorTests|DocumentStoreTests|WorkspaceDocumentTests|DocumentSchemaTests|FunctionPluginTests|LearningReferenceTests' --xunit-output artifacts/guides66.xml",
+    "swift build --product axiom",
+    "swift build --product axiom-mcp",
+    "python3 script/test_installed_examples_reference.py",
+    "python3 script/test_interfaces.py",
+    "python3 script/test_student_workflow.py"
+  ],
+  "summary": "The guide inventory stages 40 files including its index, five schemas, two editable workspaces, a function extension and offline Agent instructions. It excludes test logs, historical captures and maintenance files. Original source files remain available in the repository. The new receipts cover nine installer controls, nine XCTest and five Swift Testing methods. Against the previous binaries only the updated legal notices differed (10/11 checks each). Both rebuilt helpers passed 11/11, including all schemas, both examples and the exact 5/32 extension result. Interface and typed-student regressions passed in both directions.",
+  "details": {
+    "stagedBytes": 347965,
+    "stagedFiles": 40,
+    "scope": "Staged guide tree on Linux. Size excludes fonts, model, licenses, mathematical libraries and the other application resources. The package verifier repeats byte and actual helper checks after moving the signed app."
+  },
+  "nativeUIExecuted": false,
+  "releaseAcceptance": "pending",
+  "requirements": {
+    "AGENT-018": "Staged instructions with offline links. Native reading window remains to be verified.",
+    "AGENT-017": "All five installed JSON schemas matched the output of both actual helpers.",
+    "FILES-002": "Two complete editable example files read back unchanged through both adapters.",
+    "NATIVE-003": "Indexed, relocatable guide materials and examples. Real installed bundle and network-denied tests are pending for this fingerprint."
+  },
+  "files": [
+    {
+      "path": "logs/guide-controls66.log",
+      "bytes": 1104,
+      "sha256": "43b278aa91bef2d1a91d1948a9594739da5f6009540fef4e36957078321e6a8f"
+    },
+    {
+      "path": "logs/guide-examples-before-rebuild.json",
+      "bytes": 811811,
+      "sha256": "ecd28f1c91d3e66b1a9753e56b02a5ef9e1395a6cfde171e18718078f0dec309"
+    },
+    {
+      "path": "logs/guides66-first.log",
+      "bytes": 5445,
+      "sha256": "f6519f47d5fbfe3c0caebea166328895f342f1a41d0e0c6e3beb776ca5bce903"
+    },
+    {
+      "path": "artifacts/guides66.xml",
+      "bytes": 1603,
+      "sha256": "7a914b982501d418d3f1a1f976edd10ac1be7cb551600b9ad2499b640b7e3bcc"
+    },
+    {
+      "path": "artifacts/guides66-swift-testing.xml",
+      "bytes": 866,
+      "sha256": "110b2dc2b270fbe6ed3a32683ae3682a80da6b287b3981da721937a3812faaf1"
+    },
+    {
+      "path": "artifacts/offline-library/ReferenceResults.json",
+      "bytes": 816290,
+      "sha256": "67f1b7679bd93e3342ce81c3b2d1f95a40f892517a26e51548b0f66aedbd20cd"
+    },
+    {
+      "path": "artifacts/student-workflow/Results.json",
+      "bytes": 585175,
+      "sha256": "935aa69d2037a447d548fe2ca56f7958a29df3dbf4be952b359bd9593eb073f3"
+    },
+    {
+      "path": "artifacts/protocol/InterfaceResults.json",
+      "bytes": 240607,
+      "sha256": "584629060affe4f75ebdedda96f84c19c0895837315e05c522bfead9ae46bac7"
+    }
+  ],
+  "archive": {
+    "path": "Docs/Evidence/Cloud-InstalledGuides66.zip",
+    "sha256": "7b0873f26167496db40d8314e3c22ecc387dda528e68fb09dc58fe4d7d224174",
+    "bytes": 193950
+  }
+}

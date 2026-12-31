@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "recordedAt": "2026-12-31T04:41:08.059314+00:00",
+  "sourceCommit": "68abc1225b387a9d13805b3c46ac63ed0c1fb338",
+  "environment": "Linux x86_64, Swift 6.2; not Darwin or native UI acceptance",
+  "targetedXCTestSuites": [
+    {
+      "name": "TestResults",
+      "errors": "0",
+      "tests": "26",
+      "failures": "0",
+      "time": "0.626113379"
+    }
+  ],
+  "independentResults": [
+    {
+      "record": "artifacts/normal-tail-native/NativeResults.json",
+      "sourceCommit": "68abc1225b387a9d13805b3c46ac63ed0c1fb338",
+      "sourceFingerprint": "4d665293c21ca6fed88db53b7bd98096ccd1be713f92f050a3ce8cc71d20a3be",
+      "probabilitiesPassed": 37,
+      "quantilesPassed": 23,
+      "boundariesPassed": 25,
+      "concurrentPassed": 60,
+      "passed": true,
+      "startedAt": "2026-12-31T04:36:55.765551+00:00",
+      "finishedAt": "2026-12-31T04:36:56.477354+00:00"
+    },
+    {
+      "record": "artifacts/normal-tail/ReferenceResults.json",
+      "sourceCommit": "68abc1225b387a9d13805b3c46ac63ed0c1fb338",
+      "sourceFingerprint": "4d665293c21ca6fed88db53b7bd98096ccd1be713f92f050a3ce8cc71d20a3be",
+      "caseCount": 50,
+      "cliPassed": 50,
+      "mcpPassed": 50,
+      "passed": true,
+      "startedAt": "2026-12-31T04:38:12.850471+00:00",
+      "finishedAt": "2026-12-31T04:38:13.217297+00:00"
+    },
+    {
+      "record": "artifacts/native-flint-functions/Results.json",
+      "sourceCommit": "68abc1225b387a9d13805b3c46ac63ed0c1fb338",
+      "passed": true,
+      "startedAt": "2026-12-31T04:39:53.961003+00:00",
+      "finishedAt": "2026-12-31T04:39:59.651437+00:00"
+    }
+  ],
+  "upstreamScope": "The exact upstream fmpz_poly_is_squarefree and fmpz_poly_num_real_roots_sturm functions, and arb_hypgeom_erfinv (including erfcinv), passed. This is not the complete FLINT or Arb suite. The original build receipt scope remains unchanged.",
+  "rawArchive": {
+    "path": "Docs/Evidence/Build60-Normal-Validation.zip",
+    "sha256": "5f16df85038b0c7f7ad6db4491e3ec7400d97d01600cb3f4c3f739423bb3c4bf",
+    "bytes": 41791,
+    "members": 11
+  },
+  "remaining": "Complete integrated Build60, native Mac, relocated helpers, native UI, physical acceptance and the release gate remain pending."
+}

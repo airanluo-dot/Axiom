@@ -141,7 +141,7 @@ extension MathEngine {
                     break
                 }
                 if let previous = exact {
-                    let numeric = previous.doubleValue
+                    let numeric = try previous.binary64()
                     guard numeric.isFinite, numeric != 0 || previous.isZero else {
                         stop = .numericalRange; failedIndex = n; errorMessage = "The exact prefix cannot be represented in binary64 for mixed numerical summation"; break
                     }
@@ -157,7 +157,7 @@ extension MathEngine {
             }
             terms += 1; lastIndex = n
             let numeric: Double?
-            if let number = value.realValue, number.isFinite {
+            if let number = try value.projectedReal(), number.isFinite {
                 if case .exact(let term) = value, number == 0 && !term.isZero { numeric = nil }
                 else { numeric = number }
             } else { numeric = nil }
@@ -173,7 +173,7 @@ extension MathEngine {
                         let rational: Rational?
                         if let boundValue, case .exact(let value) = boundValue { rational = value } else { rational = nil }
                         let approximation: Double?
-                        if let value = boundValue?.realValue, value.isFinite, value > 0 || rational?.isZero == true { approximation = value }
+                        if let boundValue, let value = try boundValue.projectedReal(), value.isFinite, value > 0 || rational?.isZero == true { approximation = value }
                         else { approximation = nil }
                         remainder = .init(upperBound: bound.expression, exactUpperBound: rational,
                             approximateUpperBound: approximation, rule: bound.rule,

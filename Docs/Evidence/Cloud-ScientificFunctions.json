@@ -1,0 +1,363 @@
+{
+  "schemaVersion": 1,
+  "recordedUTC": "2026-12-31T05:22:52.825602+00:00",
+  "version": {
+    "major": 0,
+    "minor": 1,
+    "patch": 0,
+    "prerelease": [
+      "beta",
+      "1"
+    ],
+    "build": 62,
+    "product": "Axiom",
+    "marketing": "0.1.0",
+    "semver": "0.1.0-beta.1",
+    "tag": "v0.1.0-beta.1",
+    "title": "Axiom 0.1.0 Beta 1",
+    "channel": "beta"
+  },
+  "branch": "codex/cloud-computation-20261231",
+  "parentCommit": "7e947ee76a4c3438fe83a342f73c906e24399b3c",
+  "sourceFingerprint": "ffb5e447d530b56a4af659f36c7614fb576a444b19877b652cd79ae6de7b9661",
+  "platform": "Linux x86_64",
+  "swift": "Swift version 6.2 (swift-6.2-RELEASE)\nTarget: x86_64-unknown-linux-gnu",
+  "commands": [
+    "python3 script/test_native_math.py",
+    "python3 script/test_scientific_native.py",
+    "swift test --parallel --filter 'ExactIntegerInputTests|ScientificFunctionTests|RationalProjection|Complex|Matri[xc]|Trig|ArithmeticPrecision|HighPrecisionRootSemantics|NativePolynomialSolve' --xunit-output artifacts/scientific-tests.xml",
+    "swift build --product axiom",
+    "swift build --product axiom-mcp",
+    "python3 script/test_scientific_functions_reference.py",
+    "python3 script/test_rational_projection_reference.py",
+    "swift test --parallel --xunit-output artifacts/scientific-full.xml",
+    "python3 script/run_reference_checks.py"
+  ],
+  "summary": "Both real interfaces passed 156/156 fixed scientific cases across FN-001 through FN-040, up from 113/156 on the immediately preceding helper bytes. Direct C checks passed 94 references, 14 boundaries and 94 concurrent calls. A full Linux run passed 1017 XCTest, 69 Swift Testing cases and 29 executable suites.",
+  "details": {
+    "firstVersionCheck": "The checker from the earlier isolated branch correctly rejected the later helper build number. The repeat used --baseline with source.txt and verified frozen helper hashes. Both receipts are retained.",
+    "baselineSource": {
+      "sourceCommit": "7e947ee76a4c3438fe83a342f73c906e24399b3c",
+      "sourceFingerprint": "d0bc537c3071cc3117237b1787440c1f35fe94f82d345f6ca532368c94bb15cd"
+    },
+    "requirements": {
+      "FN-001": {
+        "caseCount": 4,
+        "CLI": 4,
+        "MCP": 4
+      },
+      "FN-002": {
+        "caseCount": 5,
+        "CLI": 5,
+        "MCP": 5
+      },
+      "FN-003": {
+        "caseCount": 8,
+        "CLI": 8,
+        "MCP": 8
+      },
+      "FN-004": {
+        "caseCount": 7,
+        "CLI": 7,
+        "MCP": 7
+      },
+      "FN-005": {
+        "caseCount": 7,
+        "CLI": 7,
+        "MCP": 7
+      },
+      "FN-006": {
+        "caseCount": 7,
+        "CLI": 7,
+        "MCP": 7
+      },
+      "FN-007": {
+        "caseCount": 3,
+        "CLI": 3,
+        "MCP": 3
+      },
+      "FN-008": {
+        "caseCount": 4,
+        "CLI": 4,
+        "MCP": 4
+      },
+      "FN-009": {
+        "caseCount": 3,
+        "CLI": 3,
+        "MCP": 3
+      },
+      "FN-010": {
+        "caseCount": 3,
+        "CLI": 3,
+        "MCP": 3
+      },
+      "FN-011": {
+        "caseCount": 4,
+        "CLI": 4,
+        "MCP": 4
+      },
+      "FN-012": {
+        "caseCount": 3,
+        "CLI": 3,
+        "MCP": 3
+      },
+      "FN-013": {
+        "caseCount": 1,
+        "CLI": 1,
+        "MCP": 1
+      },
+      "FN-014": {
+        "caseCount": 1,
+        "CLI": 1,
+        "MCP": 1
+      },
+      "FN-015": {
+        "caseCount": 1,
+        "CLI": 1,
+        "MCP": 1
+      },
+      "FN-016": {
+        "caseCount": 4,
+        "CLI": 4,
+        "MCP": 4
+      },
+      "FN-017": {
+        "caseCount": 5,
+        "CLI": 5,
+        "MCP": 5
+      },
+      "FN-018": {
+        "caseCount": 2,
+        "CLI": 2,
+        "MCP": 2
+      },
+      "FN-019": {
+        "caseCount": 3,
+        "CLI": 3,
+        "MCP": 3
+      },
+      "FN-020": {
+        "caseCount": 4,
+        "CLI": 4,
+        "MCP": 4
+      },
+      "FN-021": {
+        "caseCount": 5,
+        "CLI": 5,
+        "MCP": 5
+      },
+      "FN-022": {
+        "caseCount": 8,
+        "CLI": 8,
+        "MCP": 8
+      },
+      "FN-023": {
+        "caseCount": 2,
+        "CLI": 2,
+        "MCP": 2
+      },
+      "FN-024": {
+        "caseCount": 1,
+        "CLI": 1,
+        "MCP": 1
+      },
+      "FN-025": {
+        "caseCount": 2,
+        "CLI": 2,
+        "MCP": 2
+      },
+      "FN-026": {
+        "caseCount": 3,
+        "CLI": 3,
+        "MCP": 3
+      },
+      "FN-027": {
+        "caseCount": 3,
+        "CLI": 3,
+        "MCP": 3
+      },
+      "FN-028": {
+        "caseCount": 3,
+        "CLI": 3,
+        "MCP": 3
+      },
+      "FN-029": {
+        "caseCount": 3,
+        "CLI": 3,
+        "MCP": 3
+      },
+      "FN-030": {
+        "caseCount": 3,
+        "CLI": 3,
+        "MCP": 3
+      },
+      "FN-031": {
+        "caseCount": 2,
+        "CLI": 2,
+        "MCP": 2
+      },
+      "FN-032": {
+        "caseCount": 2,
+        "CLI": 2,
+        "MCP": 2
+      },
+      "FN-033": {
+        "caseCount": 7,
+        "CLI": 7,
+        "MCP": 7
+      },
+      "FN-034": {
+        "caseCount": 2,
+        "CLI": 2,
+        "MCP": 2
+      },
+      "FN-035": {
+        "caseCount": 13,
+        "CLI": 13,
+        "MCP": 13
+      },
+      "FN-036": {
+        "caseCount": 3,
+        "CLI": 3,
+        "MCP": 3
+      },
+      "FN-037": {
+        "caseCount": 3,
+        "CLI": 3,
+        "MCP": 3
+      },
+      "FN-038": {
+        "caseCount": 7,
+        "CLI": 7,
+        "MCP": 7
+      },
+      "FN-039": {
+        "caseCount": 2,
+        "CLI": 2,
+        "MCP": 2
+      },
+      "FN-040": {
+        "caseCount": 3,
+        "CLI": 3,
+        "MCP": 3
+      }
+    }
+  },
+  "nativeUIExecuted": false,
+  "releaseAcceptance": "pending",
+  "requirements": {
+    "FN-001": "Each real CLI and MCP passed all 4 fixed FN-001 cases on Linux. The per-case requests and independent references are in scientific-functions/ReferenceResults.json. Broader functional and native acceptance remain open.",
+    "FN-002": "Each real CLI and MCP passed all 5 fixed FN-002 cases on Linux. The per-case requests and independent references are in scientific-functions/ReferenceResults.json. Broader functional and native acceptance remain open.",
+    "FN-003": "Each real CLI and MCP passed all 8 fixed FN-003 cases on Linux. The per-case requests and independent references are in scientific-functions/ReferenceResults.json. Broader functional and native acceptance remain open.",
+    "FN-004": "Each real CLI and MCP passed all 7 fixed FN-004 cases on Linux. The per-case requests and independent references are in scientific-functions/ReferenceResults.json. Broader functional and native acceptance remain open.",
+    "FN-005": "Each real CLI and MCP passed all 7 fixed FN-005 cases on Linux. The per-case requests and independent references are in scientific-functions/ReferenceResults.json. Broader functional and native acceptance remain open.",
+    "FN-006": "Each real CLI and MCP passed all 7 fixed FN-006 cases on Linux. The per-case requests and independent references are in scientific-functions/ReferenceResults.json. Broader functional and native acceptance remain open.",
+    "FN-007": "Each real CLI and MCP passed all 3 fixed FN-007 cases on Linux. The per-case requests and independent references are in scientific-functions/ReferenceResults.json. Broader functional and native acceptance remain open.",
+    "FN-008": "Each real CLI and MCP passed all 4 fixed FN-008 cases on Linux. The per-case requests and independent references are in scientific-functions/ReferenceResults.json. Broader functional and native acceptance remain open.",
+    "FN-009": "Each real CLI and MCP passed all 3 fixed FN-009 cases on Linux. The per-case requests and independent references are in scientific-functions/ReferenceResults.json. Broader functional and native acceptance remain open.",
+    "FN-010": "Each real CLI and MCP passed all 3 fixed FN-010 cases on Linux. The per-case requests and independent references are in scientific-functions/ReferenceResults.json. Broader functional and native acceptance remain open.",
+    "FN-011": "Each real CLI and MCP passed all 4 fixed FN-011 cases on Linux. The per-case requests and independent references are in scientific-functions/ReferenceResults.json. Broader functional and native acceptance remain open.",
+    "FN-012": "Each real CLI and MCP passed all 3 fixed FN-012 cases on Linux. The per-case requests and independent references are in scientific-functions/ReferenceResults.json. Broader functional and native acceptance remain open.",
+    "FN-013": "Each real CLI and MCP passed all 1 fixed FN-013 cases on Linux. The per-case requests and independent references are in scientific-functions/ReferenceResults.json. Broader functional and native acceptance remain open.",
+    "FN-014": "Each real CLI and MCP passed all 1 fixed FN-014 cases on Linux. The per-case requests and independent references are in scientific-functions/ReferenceResults.json. Broader functional and native acceptance remain open.",
+    "FN-015": "Each real CLI and MCP passed all 1 fixed FN-015 cases on Linux. The per-case requests and independent references are in scientific-functions/ReferenceResults.json. Broader functional and native acceptance remain open.",
+    "FN-016": "Each real CLI and MCP passed all 4 fixed FN-016 cases on Linux. The per-case requests and independent references are in scientific-functions/ReferenceResults.json. Broader functional and native acceptance remain open.",
+    "FN-017": "Each real CLI and MCP passed all 5 fixed FN-017 cases on Linux. The per-case requests and independent references are in scientific-functions/ReferenceResults.json. Broader functional and native acceptance remain open.",
+    "FN-018": "Each real CLI and MCP passed all 2 fixed FN-018 cases on Linux. The per-case requests and independent references are in scientific-functions/ReferenceResults.json. Broader functional and native acceptance remain open.",
+    "FN-019": "Each real CLI and MCP passed all 3 fixed FN-019 cases on Linux. The per-case requests and independent references are in scientific-functions/ReferenceResults.json. Broader functional and native acceptance remain open.",
+    "FN-020": "Each real CLI and MCP passed all 4 fixed FN-020 cases on Linux. The per-case requests and independent references are in scientific-functions/ReferenceResults.json. Broader functional and native acceptance remain open.",
+    "FN-021": "Each real CLI and MCP passed all 5 fixed FN-021 cases on Linux. The per-case requests and independent references are in scientific-functions/ReferenceResults.json. Broader functional and native acceptance remain open.",
+    "FN-022": "Each real CLI and MCP passed all 8 fixed FN-022 cases on Linux. The per-case requests and independent references are in scientific-functions/ReferenceResults.json. Broader functional and native acceptance remain open.",
+    "FN-023": "Each real CLI and MCP passed all 2 fixed FN-023 cases on Linux. The per-case requests and independent references are in scientific-functions/ReferenceResults.json. Broader functional and native acceptance remain open.",
+    "FN-024": "Each real CLI and MCP passed all 1 fixed FN-024 cases on Linux. The per-case requests and independent references are in scientific-functions/ReferenceResults.json. Broader functional and native acceptance remain open.",
+    "FN-025": "Each real CLI and MCP passed all 2 fixed FN-025 cases on Linux. The per-case requests and independent references are in scientific-functions/ReferenceResults.json. Broader functional and native acceptance remain open.",
+    "FN-026": "Each real CLI and MCP passed all 3 fixed FN-026 cases on Linux. The per-case requests and independent references are in scientific-functions/ReferenceResults.json. Broader functional and native acceptance remain open.",
+    "FN-027": "Each real CLI and MCP passed all 3 fixed FN-027 cases on Linux. The per-case requests and independent references are in scientific-functions/ReferenceResults.json. Broader functional and native acceptance remain open.",
+    "FN-028": "Each real CLI and MCP passed all 3 fixed FN-028 cases on Linux. The per-case requests and independent references are in scientific-functions/ReferenceResults.json. Broader functional and native acceptance remain open.",
+    "FN-029": "Each real CLI and MCP passed all 3 fixed FN-029 cases on Linux. The per-case requests and independent references are in scientific-functions/ReferenceResults.json. Broader functional and native acceptance remain open.",
+    "FN-030": "Each real CLI and MCP passed all 3 fixed FN-030 cases on Linux. The per-case requests and independent references are in scientific-functions/ReferenceResults.json. Broader functional and native acceptance remain open.",
+    "FN-031": "Each real CLI and MCP passed all 2 fixed FN-031 cases on Linux. The per-case requests and independent references are in scientific-functions/ReferenceResults.json. Broader functional and native acceptance remain open.",
+    "FN-032": "Each real CLI and MCP passed all 2 fixed FN-032 cases on Linux. The per-case requests and independent references are in scientific-functions/ReferenceResults.json. Broader functional and native acceptance remain open.",
+    "FN-033": "Each real CLI and MCP passed all 7 fixed FN-033 cases on Linux. The per-case requests and independent references are in scientific-functions/ReferenceResults.json. Broader functional and native acceptance remain open.",
+    "FN-034": "Each real CLI and MCP passed all 2 fixed FN-034 cases on Linux. The per-case requests and independent references are in scientific-functions/ReferenceResults.json. Broader functional and native acceptance remain open.",
+    "FN-035": "Each real CLI and MCP passed all 13 fixed FN-035 cases on Linux. The per-case requests and independent references are in scientific-functions/ReferenceResults.json. Broader functional and native acceptance remain open.",
+    "FN-036": "Each real CLI and MCP passed all 3 fixed FN-036 cases on Linux. The per-case requests and independent references are in scientific-functions/ReferenceResults.json. Broader functional and native acceptance remain open.",
+    "FN-037": "Each real CLI and MCP passed all 3 fixed FN-037 cases on Linux. The per-case requests and independent references are in scientific-functions/ReferenceResults.json. Broader functional and native acceptance remain open.",
+    "FN-038": "Each real CLI and MCP passed all 7 fixed FN-038 cases on Linux. The per-case requests and independent references are in scientific-functions/ReferenceResults.json. Broader functional and native acceptance remain open.",
+    "FN-039": "Each real CLI and MCP passed all 2 fixed FN-039 cases on Linux. The per-case requests and independent references are in scientific-functions/ReferenceResults.json. Broader functional and native acceptance remain open.",
+    "FN-040": "Each real CLI and MCP passed all 3 fixed FN-040 cases on Linux. The per-case requests and independent references are in scientific-functions/ReferenceResults.json. Broader functional and native acceptance remain open.",
+    "SCI-004": "Selected scalar exponential range, underflow and exact-input controls passed via CLI/MCP. See FN-019."
+  },
+  "files": [
+    {
+      "path": "artifacts/scientific-functions/ReferenceResults.json",
+      "bytes": 276304,
+      "sha256": "5258be97fdd9e45e77c5ce306d156354ae2b3f06740894d48803759005f4cfb1"
+    },
+    {
+      "path": "artifacts/scientific-functions/NativeResults.json",
+      "bytes": 61284,
+      "sha256": "630c46654143f32e84ccee06e70a7f729441d455a8486f3b9ce5a0bccff9e66a"
+    },
+    {
+      "path": "artifacts/scientific-full.xml",
+      "bytes": 163061,
+      "sha256": "8423dc409353292c06e940d19971203f646b9bfb5cbaece2f514e3b749295888"
+    },
+    {
+      "path": "artifacts/scientific-full-swift-testing.xml",
+      "bytes": 9691,
+      "sha256": "6be7c64ae33aa2206a30817ef6d792d84eaada9d298e25a3c5014fc9e389878c"
+    },
+    {
+      "path": "artifacts/scientific-tests.xml",
+      "bytes": 15144,
+      "sha256": "a200ac6d785fd8f0366d411e1effa1b88127eb2879aaa508600a12574aff342d"
+    },
+    {
+      "path": "artifacts/protocol/ReferenceSuiteResults.json",
+      "bytes": 15082,
+      "sha256": "0b23a3eb804da0f59c00a097c6cad627ca90dbc8a677ef234ea725c61c41ece9"
+    },
+    {
+      "path": "artifacts/rational-projection/ReferenceResults.json",
+      "bytes": 107474,
+      "sha256": "651b5b13f325f0dafae44501c0d1646304a6633587d0eff2b03f5ab835ff8a86"
+    },
+    {
+      "path": "artifacts/native-math/IndependentReferenceResults.json",
+      "bytes": 758,
+      "sha256": "6cc4cf411447975ff96708c829ccb7a5fab64264e9dd871188be47ba61369fc2"
+    },
+    {
+      "path": "logs/scientific-62-baseline.json",
+      "bytes": 296937,
+      "sha256": "2e25fd9614bd38629216767f444b35922e064baeb2be794387bf974b18acb2be"
+    },
+    {
+      "path": "logs/just-before-scientific.json",
+      "bytes": 296741,
+      "sha256": "fa61077577a5dcd0006a8a64c932c630276c8c31c981bed4645e380ee009ae45"
+    },
+    {
+      "path": "logs/sci-integration.log",
+      "bytes": 28677,
+      "sha256": "c38068cbbd50ea5e6b7cedf6ff210a164cdcfa8c60adaee12cae7b5a1dabb315"
+    },
+    {
+      "path": "logs/scientific-full.log",
+      "bytes": 133138,
+      "sha256": "a32e3dcbfa7ea6d275a9acae053d8099e47a34d4fd7a3bbeae60fbbc1345ca83"
+    },
+    {
+      "path": "logs/scientific-interfaces.log",
+      "bytes": 1222,
+      "sha256": "669e3463561bfc353d256a25b412e1446fa1ec3912f83ad23d3d244df21fffc4"
+    }
+  ],
+  "archive": {
+    "path": "Docs/Evidence/Cloud-ScientificFunctions.zip",
+    "sha256": "42f71ab50ff9cb1aeb2744775a2b7583a483f163f1baa25490a070036adbbade",
+    "bytes": 150994
+  }
+}

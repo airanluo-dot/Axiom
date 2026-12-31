@@ -1,0 +1,529 @@
+{
+  "sourceRun": 52945996033,
+  "sourceCommit": "0b8c18459b12e37c28440a25a05f319bf01ce05e",
+  "originalArtifact": 18323297691,
+  "manifestSHA256": "e6cbde61e058a90cc838fecb97beb9d26ec34ea9d85045001f2d826c85b7f061",
+  "exportedFile": "26C42C10-0C21-44C0-9DB4-E4D483544E5A.ips",
+  "reportSHA256": "d134a4916fe3630b0f48aef0b691a84a75700c6c39a56bc6346af3d21c703e87",
+  "reportBytes": 37081,
+  "diagnosticURL": "https://github.com/airanluo-dot/Axiom/actions/runs/52949752267/artifacts/18321724984",
+  "originalZipSHA256": "1c59532c13343096f9fde7a4fd698ddb4fdac9fbe7dcffa5d579723005636953",
+  "diagnosticZipSHA256": "ab742cb8a3cb99abc4759e9879c360a35a3b9e638edc66589b85022c0770ae78",
+  "crashTime": "2026-12-31 10:36:14.5858 +0000",
+  "exception": {
+    "codes": "0x0000000000000002, 0x000000016e673fc0",
+    "message": "Could not determine thread index for stack guard region",
+    "rawCodes": [
+      2,
+      6147227584
+    ],
+    "type": "EXC_BAD_ACCESS",
+    "signal": "SIGSEGV",
+    "subtype": "KERN_PROTECTION_FAILURE at 0x000000016e673fc0"
+  },
+  "termination": {
+    "flags": 0,
+    "code": 11,
+    "namespace": "SIGNAL",
+    "indicator": "Segmentation fault: 11",
+    "byProc": "exc handler",
+    "byPid": 25722
+  },
+  "recursionDepth": 5611,
+  "originalFrameCount": 67368,
+  "selectedFrames": [
+    {
+      "image": "AppKit",
+      "symbol": "___NSAccessibilityEntryPointValueForAttribute_block_invoke.772"
+    },
+    {
+      "image": "AppKit",
+      "symbol": "NSAccessibilityPerformEntryPointObject"
+    },
+    {
+      "image": "AppKit",
+      "symbol": "_NSAccessibilityEntryPointValueForAttribute"
+    },
+    {
+      "image": "SwiftUI",
+      "symbol": "PlatformAccessibilityElementProtocol<>.valueForAttribute<A>(_:asType:)"
+    },
+    {
+      "image": "SwiftUI",
+      "symbol": "AccessibilityNode.resolvedRole(forPlatformElement:)"
+    },
+    {
+      "image": "SwiftUI",
+      "symbol": "AccessibilityNode.labelExposedAs.getter"
+    },
+    {
+      "image": "SwiftUI",
+      "symbol": "AccessibilityNode.labelsToResolve.getter"
+    },
+    {
+      "image": "SwiftUI",
+      "symbol": "AccessibilityNode.accessibilityLabel()"
+    },
+    {
+      "image": "SwiftUI",
+      "symbol": "@objc AccessibilityNode.accessibilityLabel()"
+    },
+    {
+      "image": "SwiftUI",
+      "symbol": "closure #4 in AccessibilityNode.applyProperties(to:)"
+    },
+    {
+      "image": "SwiftUI",
+      "symbol": "partial apply for closure #4 in AccessibilityNode.applyProperties(to:)"
+    },
+    {
+      "image": "SwiftUI",
+      "symbol": "thunk for @escaping @callee_guaranteed () -> (@out Any?)"
+    },
+    {
+      "image": "AppKit",
+      "symbol": "_accessibilityGetAssociatedObjectForAttribute"
+    },
+    {
+      "image": "AppKit",
+      "symbol": "NSAccessibilityGetObjectValueForAttribute"
+    },
+    {
+      "image": "AppKit",
+      "symbol": "_NSAccessibilityOverrideValueForAttribute"
+    },
+    {
+      "image": "AppKit",
+      "symbol": "___NSAccessibilityEntryPointValueForAttribute_block_invoke.772"
+    },
+    {
+      "image": "AppKit",
+      "symbol": "NSAccessibilityPerformEntryPointObject"
+    },
+    {
+      "image": "AppKit",
+      "symbol": "_NSAccessibilityEntryPointValueForAttribute"
+    },
+    {
+      "image": "SwiftUI",
+      "symbol": "PlatformAccessibilityElementProtocol<>.valueForAttribute<A>(_:asType:)"
+    },
+    {
+      "image": "SwiftUI",
+      "symbol": "AccessibilityNode.accessibilityLabel()"
+    },
+    {
+      "image": "SwiftUI",
+      "symbol": "@objc AccessibilityNode.accessibilityLabel()"
+    },
+    {
+      "image": "SwiftUI",
+      "symbol": "closure #4 in AccessibilityNode.applyProperties(to:)"
+    },
+    {
+      "image": "SwiftUI",
+      "symbol": "partial apply for closure #4 in AccessibilityNode.applyProperties(to:)"
+    },
+    {
+      "image": "SwiftUI",
+      "symbol": "thunk for @escaping @callee_guaranteed () -> (@out Any?)"
+    },
+    {
+      "image": "AppKit",
+      "symbol": "_accessibilityGetAssociatedObjectForAttribute"
+    },
+    {
+      "image": "AppKit",
+      "symbol": "NSAccessibilityGetObjectValueForAttribute"
+    },
+    {
+      "image": "AppKit",
+      "symbol": "_NSAccessibilityOverrideValueForAttribute"
+    },
+    {
+      "image": "AppKit",
+      "symbol": "___NSAccessibilityEntryPointValueForAttribute_block_invoke.772"
+    },
+    {
+      "image": "AppKit",
+      "symbol": "NSAccessibilityPerformEntryPointObject"
+    },
+    {
+      "image": "AppKit",
+      "symbol": "_NSAccessibilityEntryPointValueForAttribute"
+    },
+    {
+      "image": "SwiftUI",
+      "symbol": "PlatformAccessibilityElementProtocol<>.valueForAttribute<A>(_:asType:)"
+    },
+    {
+      "image": "SwiftUI",
+      "symbol": "AccessibilityNode.accessibilityLabel()"
+    },
+    {
+      "image": "SwiftUI",
+      "symbol": "@objc AccessibilityNode.accessibilityLabel()"
+    },
+    {
+      "image": "SwiftUI",
+      "symbol": "closure #4 in AccessibilityNode.applyProperties(to:)"
+    },
+    {
+      "image": "SwiftUI",
+      "symbol": "partial apply for closure #4 in AccessibilityNode.applyProperties(to:)"
+    },
+    {
+      "image": "SwiftUI",
+      "symbol": "thunk for @escaping @callee_guaranteed () -> (@out Any?)"
+    },
+    {
+      "image": "AppKit",
+      "symbol": "_accessibilityGetAssociatedObjectForAttribute"
+    },
+    {
+      "image": "AppKit",
+      "symbol": "NSAccessibilityGetObjectValueForAttribute"
+    },
+    {
+      "image": "AppKit",
+      "symbol": "_NSAccessibilityOverrideValueForAttribute"
+    },
+    {
+      "image": "AppKit",
+      "symbol": "___NSAccessibilityEntryPointValueForAttribute_block_invoke.772"
+    },
+    {
+      "image": "AppKit",
+      "symbol": "NSAccessibilityPerformEntryPointObject"
+    },
+    {
+      "image": "AppKit",
+      "symbol": "_NSAccessibilityEntryPointValueForAttribute"
+    },
+    {
+      "image": "SwiftUI",
+      "symbol": "PlatformAccessibilityElementProtocol<>.valueForAttribute<A>(_:asType:)"
+    },
+    {
+      "image": "SwiftUI",
+      "symbol": "AccessibilityNode.accessibilityLabel()"
+    },
+    {
+      "image": "SwiftUI",
+      "symbol": "@objc AccessibilityNode.accessibilityLabel()"
+    },
+    {
+      "image": "SwiftUI",
+      "symbol": "closure #4 in AccessibilityNode.applyProperties(to:)"
+    },
+    {
+      "image": "SwiftUI",
+      "symbol": "partial apply for closure #4 in AccessibilityNode.applyProperties(to:)"
+    },
+    {
+      "image": "SwiftUI",
+      "symbol": "thunk for @escaping @callee_guaranteed () -> (@out Any?)"
+    },
+    {
+      "image": "AppKit",
+      "symbol": "_accessibilityGetAssociatedObjectForAttribute"
+    },
+    {
+      "image": "AppKit",
+      "symbol": "NSAccessibilityGetObjectValueForAttribute"
+    },
+    {
+      "image": "AppKit",
+      "symbol": "_NSAccessibilityOverrideValueForAttribute"
+    },
+    {
+      "image": "AppKit",
+      "symbol": "___NSAccessibilityEntryPointValueForAttribute_block_invoke.772"
+    },
+    {
+      "image": "AppKit",
+      "symbol": "NSAccessibilityPerformEntryPointObject"
+    },
+    {
+      "image": "AppKit",
+      "symbol": "_NSAccessibilityEntryPointValueForAttribute"
+    },
+    {
+      "image": "SwiftUI",
+      "symbol": "PlatformAccessibilityElementProtocol<>.valueForAttribute<A>(_:asType:)"
+    },
+    {
+      "image": "SwiftUI",
+      "symbol": "AccessibilityNode.accessibilityLabel()"
+    },
+    {
+      "image": "SwiftUI",
+      "symbol": "@objc AccessibilityNode.accessibilityLabel()"
+    },
+    {
+      "image": "SwiftUI",
+      "symbol": "closure #4 in AccessibilityNode.applyProperties(to:)"
+    },
+    {
+      "image": "SwiftUI",
+      "symbol": "partial apply for closure #4 in AccessibilityNode.applyProperties(to:)"
+    },
+    {
+      "image": "SwiftUI",
+      "symbol": "thunk for @escaping @callee_guaranteed () -> (@out Any?)"
+    },
+    {
+      "image": "AppKit",
+      "symbol": "_accessibilityGetAssociatedObjectForAttribute"
+    },
+    {
+      "image": "AppKit",
+      "symbol": "NSAccessibilityGetObjectValueForAttribute"
+    },
+    {
+      "image": "AppKit",
+      "symbol": "_NSAccessibilityOverrideValueForAttribute"
+    },
+    {
+      "image": "AppKit",
+      "symbol": "___NSAccessibilityEntryPointValueForAttribute_block_invoke.772"
+    },
+    {
+      "image": "AppKit",
+      "symbol": "NSAccessibilityPerformEntryPointObject"
+    },
+    {
+      "image": "AppKit",
+      "symbol": "_NSAccessibilityEntryPointValueForAttribute"
+    },
+    {
+      "image": "AppKit",
+      "symbol": "-[NSObject(NSAccessibilityInternal) _accessibilityValueForAttribute:clientError:]"
+    },
+    {
+      "image": "AppKit",
+      "symbol": "CopyAppKitUIElementAttributeValueNoCatch"
+    },
+    {
+      "image": "AppKit",
+      "symbol": "CopyMultipleAttributeValues"
+    },
+    {
+      "image": "HIServices",
+      "symbol": "_AXXMIGCopyMultipleAttributeValues"
+    },
+    {
+      "image": "HIServices",
+      "symbol": "AXUIElementCopyMultipleAttributeValues"
+    },
+    {
+      "image": "XCTAutomationSupport",
+      "symbol": "-[XCTAccessibilityFramework attributes:forElement:error:]"
+    },
+    {
+      "image": "XCTAutomationSupport",
+      "symbol": "-[XCTAccessibilityFramework attributesForElement:attributes:error:]"
+    },
+    {
+      "image": "XCTAutomationSupport",
+      "symbol": "-[XCTAutomationSession attributesForElement:attributes:error:]"
+    },
+    {
+      "image": "XCTAutomationSupport",
+      "symbol": "-[XCElementSnapshot _fetchSimpleValueForKey:]"
+    },
+    {
+      "image": "XCTAutomationSupport",
+      "symbol": "-[XCElementSnapshot title]"
+    },
+    {
+      "image": "XCTAutomationSupport",
+      "symbol": "-[XCElementSnapshot identifiers]"
+    },
+    {
+      "image": "Foundation",
+      "symbol": "-[NSObject(NSKeyValueCoding) valueForKey:]"
+    },
+    {
+      "image": "Foundation",
+      "symbol": "-[NSFunctionExpression expressionValueWithObject:context:]"
+    },
+    {
+      "image": "Foundation",
+      "symbol": "-[NSKeyPathExpression expressionValueWithObject:context:]"
+    },
+    {
+      "image": "Foundation",
+      "symbol": "-[NSComparisonPredicate evaluateWithObject:substitutionVariables:]"
+    },
+    {
+      "image": "XCTAutomationSupport",
+      "symbol": "-[XCTFilteringTransformerIterator nextMatch]"
+    },
+    {
+      "image": "XCTAutomationSupport",
+      "symbol": "-[XCTElementQuery _firstMatchingSnapshotForInput:transformers:relatedElements:noMatchesMessage:error:]"
+    },
+    {
+      "image": "XCTAutomationSupport",
+      "symbol": "-[XCTElementQuery _firstMatchingSnapshotForInput:transformersSubarrays:relatedElements:noMatchesMessage:error:]"
+    },
+    {
+      "image": "XCTAutomationSupport",
+      "symbol": "__90-[XCTElementQuery matchingSnapshotsInSnapshotTree:relatedElements:noMatchesMessage:error:]_block_invoke_2"
+    },
+    {
+      "image": "XCTAutomationSupport",
+      "symbol": "+[XCTRuntimeIssueContext captureIssuesWithContext:inScope:]"
+    },
+    {
+      "image": "XCTAutomationSupport",
+      "symbol": "__90-[XCTElementQuery matchingSnapshotsInSnapshotTree:relatedElements:noMatchesMessage:error:]_block_invoke"
+    },
+    {
+      "image": "XCTAutomationSupport",
+      "symbol": "__XCTPerformOnMainRunLoop_block_invoke"
+    },
+    {
+      "image": "CoreFoundation",
+      "symbol": "__CFRUNLOOP_IS_CALLING_OUT_TO_A_BLOCK__"
+    },
+    {
+      "image": "CoreFoundation",
+      "symbol": "__CFRunLoopDoBlocks"
+    },
+    {
+      "image": "CoreFoundation",
+      "symbol": "__CFRunLoopRun"
+    },
+    {
+      "image": "CoreFoundation",
+      "symbol": "_CFRunLoopRunSpecificWithOptions"
+    },
+    {
+      "image": "HIToolbox",
+      "symbol": "RunCurrentEventLoopInMode"
+    },
+    {
+      "image": "HIToolbox",
+      "symbol": "ReceiveNextEventCommon"
+    },
+    {
+      "image": "HIToolbox",
+      "symbol": "_BlockUntilNextEventMatchingListInMode"
+    },
+    {
+      "image": "AppKit",
+      "symbol": "_DPSBlockUntilNextEventMatchingListInMode"
+    },
+    {
+      "image": "AppKit",
+      "symbol": "_DPSNextEvent"
+    },
+    {
+      "image": "AppKit",
+      "symbol": "-[NSApplication(NSEventRouting) _nextEventMatchingEventMask:untilDate:inMode:dequeue:]"
+    },
+    {
+      "image": "AppKit",
+      "symbol": "-[NSApplication(NSEventRouting) nextEventMatchingMask:untilDate:inMode:dequeue:]"
+    },
+    {
+      "image": "AppKit",
+      "symbol": "-[NSApplication run]"
+    },
+    {
+      "image": "AppKit",
+      "symbol": "NSApplicationMain"
+    },
+    {
+      "image": "SwiftUI",
+      "symbol": "specialized runApp(_:)"
+    },
+    {
+      "image": "SwiftUI",
+      "symbol": "runApp<A>(_:)"
+    },
+    {
+      "image": "SwiftUI",
+      "symbol": "static App.main()"
+    },
+    {
+      "image": "Axiom.debug.dylib",
+      "symbol": "static AxiomApp.$main()"
+    },
+    {
+      "image": "Axiom.debug.dylib",
+      "symbol": "__debug_main_executable_dylib_entry_point"
+    },
+    {
+      "image": "dyld",
+      "symbol": "start"
+    }
+  ],
+  "testFailure": "WorkflowFailure(message: \"The visible formula source toggle is missing\")",
+  "sourceMethods": {
+    "path": "tests-swift-testing.xml",
+    "sha256": "bddf2998212fcd85d1deaf47947845a541553cef3e8f3ec34d8946b62f1dd85a",
+    "executed": 6,
+    "requiredMethods": {
+      "AxiomAppTests": [
+        "nativeHelpLoadsTheInstalledLibraryAndBothActualWorkspaces()",
+        "plotTracePublishesCoordinatesAndReplacesActionsWithTheLatestDocument()",
+        "sourceTextRetainsCaretAcrossRepaintDuringTypingAndAppliesActualRevisions()",
+        "sceneCameraAdjustsInertiaWithoutChangingTheDocumentPoseOrDisablingControls()",
+        "documentCardRendersOpaqueAtBothScalesWithReducedTransparency()",
+        "nativeSVGImageDecoderPreservesTheOriginalAssetColorsAndOrientation()"
+      ]
+    }
+  },
+  "audioMethods": {
+    "path": "tests.xml",
+    "sha256": "ab4c12e0cea9bae7d53f510210834c96f23ee0ca1ba79b0feccf620bb19e9248",
+    "executed": 5,
+    "requiredMethods": {
+      "AxiomAppTests.NativeToneTests": [
+        "testActualRendererPreservesFrequencyGainAndStereoAtBothRangeEnds",
+        "testActualRendererUpdatesControlsAndProducesZeroAfterMute",
+        "testActualMixerRetainsIndependentRelativeGains",
+        "testActualRendererLimitsHeadroomAndRejectsExcessVoices",
+        "testToneLayoutUsesTheNativeTypesetterAndRejectsWrongAudioFormats"
+      ]
+    }
+  },
+  "svg": {
+    "measurements": {
+      "decoder": "AppKit NSImage(data:), also used by WorkspaceBlockCard",
+      "nativeUIImportExecuted": false,
+      "physicalMacAcceptance": false,
+      "results": [
+        {
+          "height": 240,
+          "interiorSamples": 36,
+          "maximumChannelDifference": 0,
+          "scale": 1,
+          "width": 320
+        },
+        {
+          "height": 480,
+          "interiorSamples": 36,
+          "maximumChannelDifference": 0,
+          "scale": 2,
+          "width": 640
+        }
+      ],
+      "schemaVersion": 1,
+      "scope": "Actual AppKit SVG decoding and raster comparison against an independently encoded original input PNG",
+      "source": "Docs/ValidationCases/FormatRoundtrip.json assets.svg",
+      "sourceSHA256": "3baee9cab462089ac30165a431b06d3bfc307edde2182fd93189055d7e7a6cc7"
+    },
+    "pngSHA256": {
+      "native-svg-decoded-1x.png": "3336b88b919c18704a154d70d3d6b6fb4cc16e23526d33e0f11101fd428776b9",
+      "native-svg-reference-input-1x.png": "5f3bea8fada18e39189ce80e2aad3a29c65d81ba328b9649e0c1c3b2dcea14fd",
+      "native-svg-decoded-2x.png": "deaefedf654bbce69612a08be5968998612efb03f204db4dc4c7421afcd2065d",
+      "native-svg-reference-input-2x.png": "baafa6ae6a22840fab1e2c1dccd08b91483cc4b042af7e6717123d25f3989f98"
+    }
+  },
+  "verifiedAttachments": 27,
+  "physicalAcceptance": "pending"
+}

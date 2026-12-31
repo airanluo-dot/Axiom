@@ -1,0 +1,3122 @@
+{
+  "schemaVersion": 1,
+  "references": [
+    "https://help.desmos.com/hc/en-us/articles/49219289186317-Matrices",
+    "https://help.desmos.com/hc/en-us/articles/4404851938445-Matrix-Calculator",
+    "Docs/ProductRequirements.md"
+  ],
+  "arithmetic": "Closed-form rational results and exact Fraction evaluation of represented binary64 operands. Numeric bounds apply per required component. Canonical bases are verified separately by exact rank and residual tests.",
+  "cases": [
+    {
+      "id": "rational-add",
+      "requirements": [
+        "MAT-001"
+      ],
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "add",
+          "otherExpression": "matrix([[1/3,3],[-2,7]])",
+          "expression": "matrix([[1/2,-3],[2,0]])"
+        }
+      },
+      "expected": {
+        "kind": "matrix",
+        "exact": true,
+        "value": [
+          [
+            "5/6",
+            "0"
+          ],
+          [
+            "0",
+            "7"
+          ]
+        ]
+      },
+      "reference": "Entrywise sums preserve 1/2+1/3=5/6 and both exact cancellations."
+    },
+    {
+      "id": "rational-difference",
+      "requirements": [
+        "MAT-002"
+      ],
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "subtract",
+          "otherExpression": "matrix([[1/3,3],[-2,7]])",
+          "expression": "matrix([[1/2,-3],[2,0]])"
+        }
+      },
+      "expected": {
+        "kind": "matrix",
+        "exact": true,
+        "value": [
+          [
+            "1/6",
+            "-6"
+          ],
+          [
+            "4",
+            "-7"
+          ]
+        ]
+      },
+      "reference": "In A-B the off-diagonal differences are -6 and 4."
+    },
+    {
+      "id": "large-integer-difference",
+      "requirements": [
+        "MAT-002"
+      ],
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "matrix([[10^60+1]])-matrix([[10^60]])"
+        }
+      },
+      "expected": {
+        "kind": "matrix",
+        "exact": true,
+        "value": [
+          [
+            "1"
+          ]
+        ]
+      },
+      "reference": "Exact opposite offsets differ by one even when both integers have the same binary64 projection."
+    },
+    {
+      "id": "matrix-aggregate",
+      "requirements": [
+        "MAT-001",
+        "MAT-004"
+      ],
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "mean(matrix([[1/2,-3],[2,0]]),matrix([[1/3,3],[-2,7]]))"
+        }
+      },
+      "expected": {
+        "kind": "matrix",
+        "exact": true,
+        "value": [
+          [
+            "5/12",
+            "0"
+          ],
+          [
+            "0",
+            "7/2"
+          ]
+        ]
+      },
+      "reference": "Entrywise mean is half the exact sum."
+    },
+    {
+      "id": "matrix-total",
+      "requirements": [
+        "MAT-001"
+      ],
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "total([matrix([[1/2,-3],[2,0]]),matrix([[1/3,3],[-2,7]])])"
+        }
+      },
+      "expected": {
+        "kind": "matrix",
+        "exact": true,
+        "value": [
+          [
+            "5/6",
+            "0"
+          ],
+          [
+            "0",
+            "7"
+          ]
+        ]
+      },
+      "reference": "A list of two matrices totals to the entrywise sum."
+    },
+    {
+      "id": "addition-shape",
+      "requirements": [
+        "MAT-001"
+      ],
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "add",
+          "otherExpression": "matrix([[1,2,3],[4,5,6]])",
+          "expression": "matrix([[1/2,-3],[2,0]])"
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "code": "dimension_mismatch"
+      },
+      "reference": "A 2x2 and 2x3 matrix cannot be added."
+    },
+    {
+      "id": "subtraction-shape",
+      "requirements": [
+        "MAT-002"
+      ],
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "matrix([[1/2,-3],[2,0]])-matrix([[1],[2]])"
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "code": "dimension_mismatch"
+      },
+      "reference": "Entrywise subtraction cannot broadcast a single column."
+    },
+    {
+      "id": "rectangular-product",
+      "requirements": [
+        "MAT-003"
+      ],
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "multiply",
+          "otherExpression": "[[1/3,2],[1/2,0],[-1,3]]",
+          "expression": "matrix([[1,2,3],[4,5,6]])"
+        }
+      },
+      "expected": {
+        "kind": "matrix",
+        "exact": true,
+        "value": [
+          [
+            "-5/3",
+            "11"
+          ],
+          [
+            "-13/6",
+            "26"
+          ]
+        ]
+      },
+      "reference": "Independent row-column dot products give 1/3+1-3, 2+9, 4/3+5/2-6 and 8+18."
+    },
+    {
+      "id": "rotate-point",
+      "requirements": [
+        "MAT-003"
+      ],
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "matrix([[0,-1],[1,0]])*point(2,3)"
+        }
+      },
+      "expected": {
+        "kind": "point",
+        "exact": true,
+        "value": [
+          "-3",
+          "2"
+        ]
+      },
+      "reference": "Counterclockwise quarter turn maps (x,y) to (-y,x)."
+    },
+    {
+      "id": "space-point",
+      "requirements": [
+        "MAT-003"
+      ],
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "matrix([[1,0,0],[0,-1,0],[0,0,2]])*(2,3,-4)"
+        }
+      },
+      "expected": {
+        "kind": "point",
+        "exact": true,
+        "value": [
+          "2",
+          "-3",
+          "-8"
+        ]
+      },
+      "reference": "Diagonal action leaves x unchanged, negates y and doubles z."
+    },
+    {
+      "id": "nonconformable-product",
+      "requirements": [
+        "MAT-003"
+      ],
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "multiply",
+          "otherExpression": "matrix([[1/2,-3],[2,0]])",
+          "expression": "matrix([[1,2,3],[4,5,6]])"
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "code": "dimension_mismatch"
+      },
+      "reference": "The inner dimensions 3 and 2 differ."
+    },
+    {
+      "id": "scale-fraction",
+      "requirements": [
+        "MAT-004"
+      ],
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "scale",
+          "scalarExpression": "-2/3",
+          "expression": "matrix([[1/2,-3],[2,0]])"
+        }
+      },
+      "expected": {
+        "kind": "matrix",
+        "exact": true,
+        "value": [
+          [
+            "-1/3",
+            "2"
+          ],
+          [
+            "-4/3",
+            "0"
+          ]
+        ]
+      },
+      "reference": "Each cell is multiplied by -2/3."
+    },
+    {
+      "id": "divide-scalar",
+      "requirements": [
+        "MAT-004"
+      ],
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "matrix([[1/2,-3],[2,0]])/(-3)"
+        }
+      },
+      "expected": {
+        "kind": "matrix",
+        "exact": true,
+        "value": [
+          [
+            "-1/6",
+            "1"
+          ],
+          [
+            "-2/3",
+            "0"
+          ]
+        ]
+      },
+      "reference": "Each cell is divided by negative three."
+    },
+    {
+      "id": "scale-rejects-matrix",
+      "requirements": [
+        "MAT-004"
+      ],
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "scale",
+          "scalarExpression": "matrix([[1],[1]])",
+          "expression": "matrix([[2,3],[4,5]])"
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "code": "domain_error"
+      },
+      "reference": "A declared scalar operand must not switch scale to matrix multiplication."
+    },
+    {
+      "id": "scale-rejects-list",
+      "requirements": [
+        "MAT-004"
+      ],
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "scale",
+          "scalarExpression": "[1,2]",
+          "expression": "matrix([[2]])"
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "code": "domain_error"
+      },
+      "reference": "A list is not one scalar factor."
+    },
+    {
+      "id": "noncommuting-product",
+      "requirements": [
+        "MAT-003",
+        "MAT-005"
+      ],
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "matrix([[1,2],[3,4]])^2"
+        }
+      },
+      "expected": {
+        "kind": "matrix",
+        "exact": true,
+        "value": [
+          [
+            "7",
+            "10"
+          ],
+          [
+            "15",
+            "22"
+          ]
+        ]
+      },
+      "reference": "For A squared use row-column products, not squares of the cells."
+    },
+    {
+      "id": "zero-power",
+      "requirements": [
+        "MAT-005"
+      ],
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "power",
+          "exponent": 0,
+          "expression": "matrix([[1/2,-3],[2,0]])"
+        }
+      },
+      "expected": {
+        "kind": "matrix",
+        "exact": true,
+        "value": [
+          [
+            "1",
+            "0"
+          ],
+          [
+            "0",
+            "1"
+          ]
+        ]
+      },
+      "reference": "An empty matrix product on a two-dimensional square space is its identity."
+    },
+    {
+      "id": "inverse-square",
+      "requirements": [
+        "MAT-005",
+        "MAT-008"
+      ],
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "power",
+          "exponent": -2,
+          "expression": "matrix([[1,2],[3,4]])"
+        }
+      },
+      "expected": {
+        "kind": "matrix",
+        "exact": true,
+        "value": [
+          [
+            "11/2",
+            "-5/2"
+          ],
+          [
+            "-15/4",
+            "7/4"
+          ]
+        ]
+      },
+      "reference": "Squaring the adjugate divided by determinant -2 gives this exact inverse square."
+    },
+    {
+      "id": "singular-negative-power",
+      "requirements": [
+        "MAT-005",
+        "MAT-008"
+      ],
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "matrix([[1,2],[2,4]])^(-1)"
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "code": "domain_error"
+      },
+      "reference": "The second row is twice the first, so there can be no inverse."
+    },
+    {
+      "id": "rectangular-zero-power",
+      "requirements": [
+        "MAT-005"
+      ],
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "matrix([[1,2,3],[4,5,6]])^0"
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "code": "dimension_mismatch"
+      },
+      "reference": "A rectangular transformation does not have a square identity power."
+    },
+    {
+      "id": "power-last-digit-fraction",
+      "requirements": [
+        "MAT-005"
+      ],
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "matrix([[3]])^(1-10^-100)"
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "code": "domain_error"
+      },
+      "reference": "1-10^-100 is strictly between 0 and 1, so it is not an integer exponent."
+    },
+    {
+      "id": "trace",
+      "requirements": [
+        "MAT-006"
+      ],
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "trace",
+          "expression": "matrix([[1/2,-3],[2,0]])"
+        }
+      },
+      "expected": {
+        "kind": "scalar",
+        "exact": true,
+        "value": "1/2"
+      },
+      "reference": "The two diagonal entries sum to 1/2."
+    },
+    {
+      "id": "trace-nonsquare",
+      "requirements": [
+        "MAT-006"
+      ],
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "trace",
+          "expression": "matrix([[1,2,3],[4,5,6]])"
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "code": "dimension_mismatch"
+      },
+      "reference": "The declared trace operation requires a square matrix."
+    },
+    {
+      "id": "trace-explicit-operation",
+      "requirements": [
+        "MAT-006"
+      ],
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "trace",
+          "functions": [
+            {
+              "name": "trace",
+              "parameters": [
+                "M"
+              ],
+              "expression": "99"
+            }
+          ],
+          "expression": "matrix([[2,3],[4,5]])"
+        }
+      },
+      "expected": {
+        "kind": "scalar",
+        "exact": true,
+        "value": "7"
+      },
+      "reference": "Explicit matrix operations use the standard algorithm even in the presence of a same-named custom formula."
+    },
+    {
+      "id": "trace-custom-call",
+      "requirements": [
+        "MAT-006"
+      ],
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "trace(matrix([[2,3],[4,5]]))",
+          "functions": [
+            {
+              "name": "trace",
+              "parameters": [
+                "M"
+              ],
+              "expression": "99"
+            }
+          ]
+        }
+      },
+      "expected": {
+        "kind": "scalar",
+        "exact": true,
+        "value": "99"
+      },
+      "reference": "A direct formula call still dispatches to the user definition."
+    },
+    {
+      "id": "transpose-explicit-operation",
+      "requirements": [
+        "MAT-009"
+      ],
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "transpose",
+          "functions": [
+            {
+              "name": "transpose",
+              "parameters": [
+                "M"
+              ],
+              "expression": "99"
+            }
+          ],
+          "expression": "matrix([[2,3],[4,5]])"
+        }
+      },
+      "expected": {
+        "kind": "matrix",
+        "exact": true,
+        "value": [
+          [
+            "2",
+            "4"
+          ],
+          [
+            "3",
+            "5"
+          ]
+        ]
+      },
+      "reference": "Explicit matrix operations use the standard algorithm even in the presence of a same-named custom formula."
+    },
+    {
+      "id": "transpose-custom-call",
+      "requirements": [
+        "MAT-009"
+      ],
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "transpose(matrix([[2,3],[4,5]]))",
+          "functions": [
+            {
+              "name": "transpose",
+              "parameters": [
+                "M"
+              ],
+              "expression": "99"
+            }
+          ]
+        }
+      },
+      "expected": {
+        "kind": "scalar",
+        "exact": true,
+        "value": "99"
+      },
+      "reference": "A direct formula call still dispatches to the user definition."
+    },
+    {
+      "id": "preserve-user-operand",
+      "requirements": [
+        "MAT-003"
+      ],
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "multiply",
+          "otherExpression": "matrix([[__axiom_matrix_left]])",
+          "variables": {
+            "__axiom_matrix_left": 8
+          },
+          "expression": "matrix([[2]])"
+        }
+      },
+      "expected": {
+        "kind": "matrix",
+        "exact": false,
+        "value": [
+          [
+            {
+              "real": 16
+            }
+          ]
+        ]
+      },
+      "reference": "The second factor references the caller's real variable 8, giving 2*8 and binary64 provenance."
+    },
+    {
+      "id": "exact-swap-det",
+      "requirements": [
+        "MAT-007"
+      ],
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "det",
+          "expression": "[[0,2/3],[3/5,1]]"
+        }
+      },
+      "expected": {
+        "kind": "scalar",
+        "exact": true,
+        "value": "-2/5"
+      },
+      "reference": "A single row swap negates the product (2/3)(3/5)."
+    },
+    {
+      "id": "large-cancel-det",
+      "requirements": [
+        "MAT-007"
+      ],
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "det([[10^50+1,10^50],[10^50,10^50-1]])"
+        }
+      },
+      "expected": {
+        "kind": "scalar",
+        "exact": true,
+        "value": "-1"
+      },
+      "reference": "(n+1)(n-1)-n²=-1 for every integer n."
+    },
+    {
+      "id": "singular-det",
+      "requirements": [
+        "MAT-007"
+      ],
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "determinant",
+          "expression": "[[1,2],[2,4]]"
+        }
+      },
+      "expected": {
+        "kind": "scalar",
+        "exact": true,
+        "value": "0"
+      },
+      "reference": "Linearly dependent rows give determinant zero."
+    },
+    {
+      "id": "det-nonsquare",
+      "requirements": [
+        "MAT-007"
+      ],
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "det",
+          "expression": "matrix([[1,2,3],[4,5,6]])"
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "code": "dimension_mismatch"
+      },
+      "reference": "A rectangular matrix has no determinant."
+    },
+    {
+      "id": "tiny-pivot-det",
+      "requirements": [
+        "MAT-007"
+      ],
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "determinant",
+          "tolerance": 0.5,
+          "expression": "[[1,1],[1,1+10^-100]]"
+        }
+      },
+      "expected": {
+        "kind": "scalar",
+        "exact": true,
+        "value": "1/10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+      },
+      "reference": "The exact rational determinant is 10^-100, independent of numerical tolerance."
+    },
+    {
+      "id": "tiny-pivot-inverse",
+      "requirements": [
+        "MAT-007",
+        "MAT-008"
+      ],
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "inverse",
+          "tolerance": 0.5,
+          "expression": "[[1,1],[1,1+10^-100]]"
+        }
+      },
+      "expected": {
+        "kind": "matrix",
+        "productIdentity": [
+          [
+            "1",
+            "1"
+          ],
+          [
+            "1",
+            "10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001/10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+          ]
+        ],
+        "exact": true,
+        "value": [
+          [
+            "10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001",
+            "-10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+          ],
+          [
+            "-10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+            "10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+          ]
+        ]
+      },
+      "reference": "The exact 2x2 adjugate divided by 10^-100 has integer entries."
+    },
+    {
+      "id": "tiny-pivot-rref",
+      "requirements": [
+        "MAT-010",
+        "MAT-017"
+      ],
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "rref",
+          "expression": "[[1,1],[1,1+10^-100]]"
+        }
+      },
+      "expected": {
+        "kind": "matrix",
+        "exact": true,
+        "value": [
+          [
+            "1",
+            "0"
+          ],
+          [
+            "0",
+            "1"
+          ]
+        ]
+      },
+      "reference": "Two independent rows force the identity regardless of the tiny exact pivot."
+    },
+    {
+      "id": "rectangular-transpose",
+      "requirements": [
+        "MAT-009"
+      ],
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "matrix([[1,2,3],[4,5,6]])^T"
+        }
+      },
+      "expected": {
+        "kind": "matrix",
+        "exact": true,
+        "value": [
+          [
+            "1",
+            "4"
+          ],
+          [
+            "2",
+            "5"
+          ],
+          [
+            "3",
+            "6"
+          ]
+        ]
+      },
+      "reference": "Transposition turns the three original columns into rows."
+    },
+    {
+      "id": "transpose-twice",
+      "requirements": [
+        "MAT-009"
+      ],
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "transpose",
+          "expression": "transpose(matrix([[1,2,3],[4,5,6]]))"
+        }
+      },
+      "expected": {
+        "kind": "matrix",
+        "exact": true,
+        "value": [
+          [
+            "1",
+            "2",
+            "3"
+          ],
+          [
+            "4",
+            "5",
+            "6"
+          ]
+        ]
+      },
+      "reference": "Transposition is an involution on rectangular matrices."
+    },
+    {
+      "id": "rows-typed",
+      "requirements": [
+        "MAT-011"
+      ],
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "rows(matrix([[1,2,3],[4,5,6]]))"
+        }
+      },
+      "expected": {
+        "kind": "listOfMatrices",
+        "exact": true,
+        "value": [
+          [
+            [
+              "1",
+              "2",
+              "3"
+            ]
+          ],
+          [
+            [
+              "4",
+              "5",
+              "6"
+            ]
+          ]
+        ]
+      },
+      "reference": "Extract the two original rows as independent 1x3 matrices."
+    },
+    {
+      "id": "columns-typed",
+      "requirements": [
+        "MAT-012"
+      ],
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "columns(matrix([[1,2,3],[4,5,6]]))"
+        }
+      },
+      "expected": {
+        "kind": "listOfMatrices",
+        "exact": true,
+        "value": [
+          [
+            [
+              "1"
+            ],
+            [
+              "4"
+            ]
+          ],
+          [
+            [
+              "2"
+            ],
+            [
+              "5"
+            ]
+          ],
+          [
+            [
+              "3"
+            ],
+            [
+              "6"
+            ]
+          ]
+        ]
+      },
+      "reference": "Extract the three original columns as independent 2x1 matrices."
+    },
+    {
+      "id": "default-template",
+      "requirements": [
+        "MAT-013"
+      ],
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "matrix()"
+        }
+      },
+      "expected": {
+        "kind": "matrix",
+        "exact": true,
+        "value": [
+          [
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0"
+          ]
+        ]
+      },
+      "reference": "The shared default constructor creates a two-by-two zero matrix."
+    },
+    {
+      "id": "zero-rectangle",
+      "requirements": [
+        "MAT-013"
+      ],
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "matrix(2,4)"
+        }
+      },
+      "expected": {
+        "kind": "matrix",
+        "exact": true,
+        "value": [
+          [
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "0",
+            "0"
+          ]
+        ]
+      },
+      "reference": "Two rows and four columns are requested explicitly."
+    },
+    {
+      "id": "tex-matrix",
+      "requirements": [
+        "MAT-013"
+      ],
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "\\begin{bmatrix}1 & \\frac{2}{3}\\\\4 & 5\\end{bmatrix}"
+        }
+      },
+      "expected": {
+        "kind": "matrix",
+        "exact": true,
+        "value": [
+          [
+            "1",
+            "2/3"
+          ],
+          [
+            "4",
+            "5"
+          ]
+        ]
+      },
+      "reference": "A literal LaTeX matrix retains its dimensions and exact fractional cell."
+    },
+    {
+      "id": "block-matrix",
+      "requirements": [
+        "MAT-013"
+      ],
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "matrix([[identity(2),zeros(2,1)],[zeros(1,2),matrix([[3]])]])"
+        }
+      },
+      "expected": {
+        "kind": "matrix",
+        "exact": true,
+        "value": [
+          [
+            "1",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "1",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "3"
+          ]
+        ]
+      },
+      "reference": "The block diagonal contains I2 and the scalar block 3."
+    },
+    {
+      "id": "block-operation",
+      "requirements": [
+        "MAT-003",
+        "MAT-013"
+      ],
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "multiply",
+          "otherExpression": "[[1],[2],[3]]",
+          "expression": "[[identity(2),zeros(2,1)]]"
+        }
+      },
+      "expected": {
+        "kind": "matrix",
+        "exact": true,
+        "value": [
+          [
+            "1"
+          ],
+          [
+            "2"
+          ]
+        ]
+      },
+      "reference": "The explicit matrix operation accepts a row of two matching-height blocks and projects onto the first two coordinates."
+    },
+    {
+      "id": "ragged",
+      "requirements": [
+        "MAT-013"
+      ],
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "matrix([[1,2],[3]])"
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "code": "dimension_mismatch"
+      },
+      "reference": "Row sizes differ."
+    },
+    {
+      "id": "block-height",
+      "requirements": [
+        "MAT-013"
+      ],
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "matrix([[identity(2),1]])"
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "code": "dimension_mismatch"
+      },
+      "reference": "The scalar block has height one, not two."
+    },
+    {
+      "id": "boolean-cell",
+      "requirements": [
+        "MAT-013"
+      ],
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "matrix([[true]])"
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "code": "domain_error"
+      },
+      "reference": "A Boolean is not a numeric scalar matrix entry."
+    },
+    {
+      "id": "zeros-fractional-dimension",
+      "requirements": [
+        "MAT-013"
+      ],
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "zeros(1+10^-100,1)"
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "code": "domain_error"
+      },
+      "reference": "The exact dimension differs from an integer by a nonzero rational."
+    },
+    {
+      "id": "matrix-fractional-dimension",
+      "requirements": [
+        "MAT-013"
+      ],
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "matrix(1-10^-100,1)"
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "code": "domain_error"
+      },
+      "reference": "The exact dimension differs from an integer by a nonzero rational."
+    },
+    {
+      "id": "identity-fractional-dimension",
+      "requirements": [
+        "MAT-013"
+      ],
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "identity(2+10^-100)"
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "code": "domain_error"
+      },
+      "reference": "The exact dimension differs from an integer by a nonzero rational."
+    },
+    {
+      "id": "row-index",
+      "requirements": [
+        "MAT-011",
+        "MAT-014"
+      ],
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "matrix([[1,2,3],[4,5,6]])[2;]"
+        }
+      },
+      "expected": {
+        "kind": "matrix",
+        "exact": true,
+        "value": [
+          [
+            "4",
+            "5",
+            "6"
+          ]
+        ]
+      },
+      "reference": "An omitted column selects all columns, keeping row shape."
+    },
+    {
+      "id": "column-index",
+      "requirements": [
+        "MAT-012",
+        "MAT-014"
+      ],
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "matrix([[1,2,3],[4,5,6]])[;2]"
+        }
+      },
+      "expected": {
+        "kind": "matrix",
+        "exact": true,
+        "value": [
+          [
+            "2"
+          ],
+          [
+            "5"
+          ]
+        ]
+      },
+      "reference": "An omitted row preserves all rows in a single column."
+    },
+    {
+      "id": "singleton-list",
+      "requirements": [
+        "MAT-014"
+      ],
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "matrix([[1,2,3],[4,5,6]])[[2];[1]]"
+        }
+      },
+      "expected": {
+        "kind": "matrix",
+        "exact": true,
+        "value": [
+          [
+            "4"
+          ]
+        ]
+      },
+      "reference": "List-valued selectors retain a typed one-by-one submatrix."
+    },
+    {
+      "id": "element-index",
+      "requirements": [
+        "MAT-014"
+      ],
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "matrix([[1,2,3],[4,5,6]])[2;3]"
+        }
+      },
+      "expected": {
+        "kind": "scalar",
+        "exact": true,
+        "value": "6"
+      },
+      "reference": "Scalar one-based coordinates select the lower-right cell."
+    },
+    {
+      "id": "cartesian-selection",
+      "requirements": [
+        "MAT-014"
+      ],
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "matrix([[1,2,3],[4,5,6]])[2,1,2;3,1]"
+        }
+      },
+      "expected": {
+        "kind": "matrix",
+        "exact": true,
+        "value": [
+          [
+            "6",
+            "4"
+          ],
+          [
+            "3",
+            "1"
+          ],
+          [
+            "6",
+            "4"
+          ]
+        ]
+      },
+      "reference": "Row and column sequences form an ordered Cartesian submatrix, including repetitions."
+    },
+    {
+      "id": "whole-index",
+      "requirements": [
+        "MAT-014"
+      ],
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "matrix([[1,2,3],[4,5,6]])[;]"
+        }
+      },
+      "expected": {
+        "kind": "matrix",
+        "exact": true,
+        "value": [
+          [
+            "1",
+            "2",
+            "3"
+          ],
+          [
+            "4",
+            "5",
+            "6"
+          ]
+        ]
+      },
+      "reference": "Omitting both selectors retains the matrix."
+    },
+    {
+      "id": "index-low",
+      "requirements": [
+        "MAT-014"
+      ],
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "matrix([[1,2,3],[4,5,6]])[0;1]"
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "code": "domain_error"
+      },
+      "reference": "Both coordinates must be exact integers within their one-based axes."
+    },
+    {
+      "id": "index-high",
+      "requirements": [
+        "MAT-014"
+      ],
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "matrix([[1,2,3],[4,5,6]])[1;4]"
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "code": "domain_error"
+      },
+      "reference": "Both coordinates must be exact integers within their one-based axes."
+    },
+    {
+      "id": "index-row-near",
+      "requirements": [
+        "MAT-014"
+      ],
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "matrix([[1,2,3],[4,5,6]])[1+10^-100;1]"
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "code": "domain_error"
+      },
+      "reference": "Both coordinates must be exact integers within their one-based axes."
+    },
+    {
+      "id": "index-column-near",
+      "requirements": [
+        "MAT-014"
+      ],
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "matrix([[1,2,3],[4,5,6]])[1;1-10^-100]"
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "code": "domain_error"
+      },
+      "reference": "Both coordinates must be exact integers within their one-based axes."
+    },
+    {
+      "id": "index-empty",
+      "requirements": [
+        "MAT-014"
+      ],
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "matrix([[1,2,3],[4,5,6]])[[];2]"
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "code": "dimension_mismatch"
+      },
+      "reference": "An empty selection cannot form a nonempty typed matrix."
+    },
+    {
+      "id": "index-budget",
+      "requirements": [
+        "MAT-014"
+      ],
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "matrix([[1]])[repeat(1,1025);1]"
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "code": "resource_limit"
+      },
+      "reference": "A selection cannot exceed the 1024-row typed matrix limit."
+    },
+    {
+      "id": "rectangular-rref",
+      "requirements": [
+        "MAT-010",
+        "MAT-017"
+      ],
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "rref",
+          "expression": "[[0,1,2,-1],[0,2,4,-2],[1,0,3,5]]"
+        }
+      },
+      "expected": {
+        "kind": "matrix",
+        "exact": true,
+        "value": [
+          [
+            "1",
+            "0",
+            "3",
+            "5"
+          ],
+          [
+            "0",
+            "1",
+            "2",
+            "-1"
+          ],
+          [
+            "0",
+            "0",
+            "0",
+            "0"
+          ]
+        ]
+      },
+      "reference": "The first two columns are independent, row 2 equals twice row 1, and row 3 starts at the first pivot."
+    },
+    {
+      "id": "rank",
+      "requirements": [
+        "MAT-017"
+      ],
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "rank",
+          "expression": "[[0,1,2,-1],[0,2,4,-2],[1,0,3,5]]"
+        }
+      },
+      "expected": {
+        "kind": "scalar",
+        "exact": true,
+        "value": "2"
+      },
+      "reference": "The first two columns are independent, row 2 equals twice row 1, and row 3 starts at the first pivot."
+    },
+    {
+      "id": "formula-rowspace",
+      "requirements": [
+        "MAT-010",
+        "MAT-017"
+      ],
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "rowspace([[0,1,2,-1],[0,2,4,-2],[1,0,3,5]])"
+        }
+      },
+      "expected": {
+        "kind": "listOfMatrices",
+        "basis": {
+          "space": "rowspace",
+          "source": [
+            [
+              0,
+              1,
+              2,
+              -1
+            ],
+            [
+              0,
+              2,
+              4,
+              -2
+            ],
+            [
+              1,
+              0,
+              3,
+              5
+            ]
+          ],
+          "rank": 2
+        },
+        "exact": true,
+        "value": [
+          [
+            [
+              "1",
+              "0",
+              "3",
+              "5"
+            ]
+          ],
+          [
+            [
+              "0",
+              "1",
+              "2",
+              "-1"
+            ]
+          ]
+        ]
+      },
+      "reference": "The first two columns are independent, row 2 equals twice row 1, and row 3 starts at the first pivot."
+    },
+    {
+      "id": "operation-rowspace",
+      "requirements": [
+        "MAT-010",
+        "MAT-017"
+      ],
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "rowspace",
+          "expression": "[[0,1,2,-1],[0,2,4,-2],[1,0,3,5]]"
+        }
+      },
+      "expected": {
+        "kind": "listOfMatrices",
+        "basis": {
+          "space": "rowspace",
+          "source": [
+            [
+              0,
+              1,
+              2,
+              -1
+            ],
+            [
+              0,
+              2,
+              4,
+              -2
+            ],
+            [
+              1,
+              0,
+              3,
+              5
+            ]
+          ],
+          "rank": 2
+        },
+        "exact": true,
+        "value": [
+          [
+            [
+              "1",
+              "0",
+              "3",
+              "5"
+            ]
+          ],
+          [
+            [
+              "0",
+              "1",
+              "2",
+              "-1"
+            ]
+          ]
+        ]
+      },
+      "reference": "The first two columns are independent, row 2 equals twice row 1, and row 3 starts at the first pivot."
+    },
+    {
+      "id": "numeric-rowspace",
+      "requirements": [
+        "MAT-010",
+        "MAT-017"
+      ],
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "rowspace",
+          "values": [
+            [
+              0,
+              1,
+              2,
+              -1
+            ],
+            [
+              0,
+              2,
+              4,
+              -2
+            ],
+            [
+              1,
+              0,
+              3,
+              5
+            ]
+          ]
+        }
+      },
+      "expected": {
+        "kind": "numeric",
+        "maximumULPs": 0,
+        "basis": {
+          "space": "rowspace",
+          "source": [
+            [
+              0,
+              1,
+              2,
+              -1
+            ],
+            [
+              0,
+              2,
+              4,
+              -2
+            ],
+            [
+              1,
+              0,
+              3,
+              5
+            ]
+          ],
+          "rank": 2
+        },
+        "value": [
+          [
+            1,
+            0,
+            3,
+            5
+          ],
+          [
+            0,
+            1,
+            2,
+            -1
+          ]
+        ]
+      },
+      "reference": "The first two columns are independent, row 2 equals twice row 1, and row 3 starts at the first pivot."
+    },
+    {
+      "id": "formula-columnspace",
+      "requirements": [
+        "MAT-010",
+        "MAT-017"
+      ],
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "columnspace([[0,1,2,-1],[0,2,4,-2],[1,0,3,5]])"
+        }
+      },
+      "expected": {
+        "kind": "listOfMatrices",
+        "basis": {
+          "space": "columnspace",
+          "source": [
+            [
+              0,
+              1,
+              2,
+              -1
+            ],
+            [
+              0,
+              2,
+              4,
+              -2
+            ],
+            [
+              1,
+              0,
+              3,
+              5
+            ]
+          ],
+          "rank": 2
+        },
+        "exact": true,
+        "value": [
+          [
+            [
+              "0"
+            ],
+            [
+              "0"
+            ],
+            [
+              "1"
+            ]
+          ],
+          [
+            [
+              "1"
+            ],
+            [
+              "2"
+            ],
+            [
+              "0"
+            ]
+          ]
+        ]
+      },
+      "reference": "The first two columns are independent, row 2 equals twice row 1, and row 3 starts at the first pivot."
+    },
+    {
+      "id": "operation-columnspace",
+      "requirements": [
+        "MAT-010",
+        "MAT-017"
+      ],
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "columnspace",
+          "expression": "[[0,1,2,-1],[0,2,4,-2],[1,0,3,5]]"
+        }
+      },
+      "expected": {
+        "kind": "listOfMatrices",
+        "basis": {
+          "space": "columnspace",
+          "source": [
+            [
+              0,
+              1,
+              2,
+              -1
+            ],
+            [
+              0,
+              2,
+              4,
+              -2
+            ],
+            [
+              1,
+              0,
+              3,
+              5
+            ]
+          ],
+          "rank": 2
+        },
+        "exact": true,
+        "value": [
+          [
+            [
+              "0"
+            ],
+            [
+              "0"
+            ],
+            [
+              "1"
+            ]
+          ],
+          [
+            [
+              "1"
+            ],
+            [
+              "2"
+            ],
+            [
+              "0"
+            ]
+          ]
+        ]
+      },
+      "reference": "The first two columns are independent, row 2 equals twice row 1, and row 3 starts at the first pivot."
+    },
+    {
+      "id": "numeric-columnspace",
+      "requirements": [
+        "MAT-010",
+        "MAT-017"
+      ],
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "columnspace",
+          "values": [
+            [
+              0,
+              1,
+              2,
+              -1
+            ],
+            [
+              0,
+              2,
+              4,
+              -2
+            ],
+            [
+              1,
+              0,
+              3,
+              5
+            ]
+          ]
+        }
+      },
+      "expected": {
+        "kind": "numeric",
+        "maximumULPs": 0,
+        "basis": {
+          "space": "columnspace",
+          "source": [
+            [
+              0,
+              1,
+              2,
+              -1
+            ],
+            [
+              0,
+              2,
+              4,
+              -2
+            ],
+            [
+              1,
+              0,
+              3,
+              5
+            ]
+          ],
+          "rank": 2
+        },
+        "value": [
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            1,
+            2,
+            0
+          ]
+        ]
+      },
+      "reference": "The first two columns are independent, row 2 equals twice row 1, and row 3 starts at the first pivot."
+    },
+    {
+      "id": "formula-nullspace",
+      "requirements": [
+        "MAT-017"
+      ],
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "nullspace([[0,1,2,-1],[0,2,4,-2],[1,0,3,5]])"
+        }
+      },
+      "expected": {
+        "kind": "listOfMatrices",
+        "basis": {
+          "space": "nullspace",
+          "source": [
+            [
+              0,
+              1,
+              2,
+              -1
+            ],
+            [
+              0,
+              2,
+              4,
+              -2
+            ],
+            [
+              1,
+              0,
+              3,
+              5
+            ]
+          ],
+          "rank": 2
+        },
+        "exact": true,
+        "value": [
+          [
+            [
+              "-3"
+            ],
+            [
+              "-2"
+            ],
+            [
+              "1"
+            ],
+            [
+              "0"
+            ]
+          ],
+          [
+            [
+              "-5"
+            ],
+            [
+              "1"
+            ],
+            [
+              "0"
+            ],
+            [
+              "1"
+            ]
+          ]
+        ]
+      },
+      "reference": "The first two columns are independent, row 2 equals twice row 1, and row 3 starts at the first pivot."
+    },
+    {
+      "id": "operation-nullspace",
+      "requirements": [
+        "MAT-017"
+      ],
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "nullspace",
+          "expression": "[[0,1,2,-1],[0,2,4,-2],[1,0,3,5]]"
+        }
+      },
+      "expected": {
+        "kind": "listOfMatrices",
+        "basis": {
+          "space": "nullspace",
+          "source": [
+            [
+              0,
+              1,
+              2,
+              -1
+            ],
+            [
+              0,
+              2,
+              4,
+              -2
+            ],
+            [
+              1,
+              0,
+              3,
+              5
+            ]
+          ],
+          "rank": 2
+        },
+        "exact": true,
+        "value": [
+          [
+            [
+              "-3"
+            ],
+            [
+              "-2"
+            ],
+            [
+              "1"
+            ],
+            [
+              "0"
+            ]
+          ],
+          [
+            [
+              "-5"
+            ],
+            [
+              "1"
+            ],
+            [
+              "0"
+            ],
+            [
+              "1"
+            ]
+          ]
+        ]
+      },
+      "reference": "The first two columns are independent, row 2 equals twice row 1, and row 3 starts at the first pivot."
+    },
+    {
+      "id": "numeric-nullspace",
+      "requirements": [
+        "MAT-017"
+      ],
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "nullspace",
+          "values": [
+            [
+              0,
+              1,
+              2,
+              -1
+            ],
+            [
+              0,
+              2,
+              4,
+              -2
+            ],
+            [
+              1,
+              0,
+              3,
+              5
+            ]
+          ]
+        }
+      },
+      "expected": {
+        "kind": "numeric",
+        "maximumULPs": 0,
+        "basis": {
+          "space": "nullspace",
+          "source": [
+            [
+              0,
+              1,
+              2,
+              -1
+            ],
+            [
+              0,
+              2,
+              4,
+              -2
+            ],
+            [
+              1,
+              0,
+              3,
+              5
+            ]
+          ],
+          "rank": 2
+        },
+        "value": [
+          [
+            -3,
+            -2,
+            1,
+            0
+          ],
+          [
+            -5,
+            1,
+            0,
+            1
+          ]
+        ]
+      },
+      "reference": "The first two columns are independent, row 2 equals twice row 1, and row 3 starts at the first pivot."
+    },
+    {
+      "id": "formula-leftnullspace",
+      "requirements": [
+        "MAT-017"
+      ],
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "leftnullspace([[0,1,2,-1],[0,2,4,-2],[1,0,3,5]])"
+        }
+      },
+      "expected": {
+        "kind": "listOfMatrices",
+        "basis": {
+          "space": "leftnullspace",
+          "source": [
+            [
+              0,
+              1,
+              2,
+              -1
+            ],
+            [
+              0,
+              2,
+              4,
+              -2
+            ],
+            [
+              1,
+              0,
+              3,
+              5
+            ]
+          ],
+          "rank": 2
+        },
+        "exact": true,
+        "value": [
+          [
+            [
+              "-2"
+            ],
+            [
+              "1"
+            ],
+            [
+              "0"
+            ]
+          ]
+        ]
+      },
+      "reference": "The first two columns are independent, row 2 equals twice row 1, and row 3 starts at the first pivot."
+    },
+    {
+      "id": "operation-leftnullspace",
+      "requirements": [
+        "MAT-017"
+      ],
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "leftnullspace",
+          "expression": "[[0,1,2,-1],[0,2,4,-2],[1,0,3,5]]"
+        }
+      },
+      "expected": {
+        "kind": "listOfMatrices",
+        "basis": {
+          "space": "leftnullspace",
+          "source": [
+            [
+              0,
+              1,
+              2,
+              -1
+            ],
+            [
+              0,
+              2,
+              4,
+              -2
+            ],
+            [
+              1,
+              0,
+              3,
+              5
+            ]
+          ],
+          "rank": 2
+        },
+        "exact": true,
+        "value": [
+          [
+            [
+              "-2"
+            ],
+            [
+              "1"
+            ],
+            [
+              "0"
+            ]
+          ]
+        ]
+      },
+      "reference": "The first two columns are independent, row 2 equals twice row 1, and row 3 starts at the first pivot."
+    },
+    {
+      "id": "numeric-leftnullspace",
+      "requirements": [
+        "MAT-017"
+      ],
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "leftnullspace",
+          "values": [
+            [
+              0,
+              1,
+              2,
+              -1
+            ],
+            [
+              0,
+              2,
+              4,
+              -2
+            ],
+            [
+              1,
+              0,
+              3,
+              5
+            ]
+          ]
+        }
+      },
+      "expected": {
+        "kind": "numeric",
+        "maximumULPs": 0,
+        "basis": {
+          "space": "leftnullspace",
+          "source": [
+            [
+              0,
+              1,
+              2,
+              -1
+            ],
+            [
+              0,
+              2,
+              4,
+              -2
+            ],
+            [
+              1,
+              0,
+              3,
+              5
+            ]
+          ],
+          "rank": 2
+        },
+        "value": [
+          [
+            -2,
+            1,
+            0
+          ]
+        ]
+      },
+      "reference": "The first two columns are independent, row 2 equals twice row 1, and row 3 starts at the first pivot."
+    },
+    {
+      "id": "zero-space",
+      "requirements": [
+        "MAT-017"
+      ],
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "columnspace(zeros(2,3))"
+        }
+      },
+      "expected": {
+        "kind": "listOfMatrices",
+        "exact": true,
+        "value": []
+      },
+      "reference": "The zero map has rank zero. Its image basis is empty."
+    },
+    {
+      "id": "trivial-kernel",
+      "requirements": [
+        "MAT-017"
+      ],
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "nullspace(identity(3))"
+        }
+      },
+      "expected": {
+        "kind": "listOfMatrices",
+        "exact": true,
+        "value": []
+      },
+      "reference": "The identity has a zero-dimensional kernel."
+    },
+    {
+      "id": "full-kernel",
+      "requirements": [
+        "MAT-017"
+      ],
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "nullspace",
+          "expression": "zeros(2,3)"
+        }
+      },
+      "expected": {
+        "kind": "listOfMatrices",
+        "exact": true,
+        "value": [
+          [
+            [
+              "1"
+            ],
+            [
+              "0"
+            ],
+            [
+              "0"
+            ]
+          ],
+          [
+            [
+              "0"
+            ],
+            [
+              "1"
+            ],
+            [
+              "0"
+            ]
+          ],
+          [
+            [
+              "0"
+            ],
+            [
+              "0"
+            ],
+            [
+              "1"
+            ]
+          ]
+        ]
+      },
+      "reference": "Every vector lies in the kernel. The three coordinate columns form a basis."
+    },
+    {
+      "id": "rectangular-infinite",
+      "requirements": [
+        "MAT-010",
+        "MAT-017"
+      ],
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "solve",
+          "rhsExpression": "[2,4,3]",
+          "expression": "[[0,1,2,-1],[0,2,4,-2],[1,0,3,5]]"
+        }
+      },
+      "expected": {
+        "kind": "system",
+        "status": "infinite",
+        "pivotColumns": [
+          0,
+          1
+        ],
+        "freeColumns": [
+          2,
+          3
+        ],
+        "particular": [
+          "3",
+          "2",
+          "0",
+          "0"
+        ],
+        "nullspace": [
+          [
+            -3,
+            -2,
+            1,
+            0
+          ],
+          [
+            -5,
+            1,
+            0,
+            1
+          ]
+        ],
+        "coefficients": [
+          [
+            0,
+            1,
+            2,
+            -1
+          ],
+          [
+            0,
+            2,
+            4,
+            -2
+          ],
+          [
+            1,
+            0,
+            3,
+            5
+          ]
+        ],
+        "rhs": [
+          2,
+          4,
+          3
+        ]
+      },
+      "reference": "Check exact coefficient rank, original equations, canonical pivots/free columns and the homogeneous basis."
+    },
+    {
+      "id": "rectangular-inconsistent",
+      "requirements": [
+        "MAT-010",
+        "MAT-017"
+      ],
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "solve",
+          "rhsExpression": "[2,5,3]",
+          "expression": "[[0,1,2,-1],[0,2,4,-2],[1,0,3,5]]"
+        }
+      },
+      "expected": {
+        "kind": "system",
+        "status": "none",
+        "pivotColumns": [
+          0,
+          1
+        ],
+        "freeColumns": [
+          2,
+          3
+        ],
+        "particular": null,
+        "nullspace": null,
+        "coefficients": [
+          [
+            0,
+            1,
+            2,
+            -1
+          ],
+          [
+            0,
+            2,
+            4,
+            -2
+          ],
+          [
+            1,
+            0,
+            3,
+            5
+          ]
+        ],
+        "rhs": [
+          2,
+          5,
+          3
+        ]
+      },
+      "reference": "Check exact coefficient rank, original equations, canonical pivots/free columns and the homogeneous basis."
+    },
+    {
+      "id": "rectangular-unique",
+      "requirements": [
+        "MAT-010",
+        "MAT-017"
+      ],
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "solve",
+          "rhsExpression": "[1,0,1]",
+          "expression": "[[1,1],[1,-1],[2,0]]"
+        }
+      },
+      "expected": {
+        "kind": "system",
+        "status": "unique",
+        "pivotColumns": [
+          0,
+          1
+        ],
+        "freeColumns": [],
+        "particular": [
+          "1/2",
+          "1/2"
+        ],
+        "nullspace": [],
+        "coefficients": [
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            -1
+          ],
+          [
+            2,
+            0
+          ]
+        ],
+        "rhs": [
+          1,
+          0,
+          1
+        ]
+      },
+      "reference": "Check exact coefficient rank, original equations, canonical pivots/free columns and the homogeneous basis."
+    },
+    {
+      "id": "negative-power-custom-pivot",
+      "requirements": [
+        "MAT-005",
+        "MAT-008"
+      ],
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "power",
+          "exponent": -1,
+          "tolerance": 1e-16,
+          "variables": {
+            "v": 1.0000000000000284
+          },
+          "expression": "matrix([[1,1],[1,v]])"
+        }
+      },
+      "expected": {
+        "kind": "matrix",
+        "exact": false,
+        "value": [
+          [
+            {
+              "real": 35184372088833
+            },
+            {
+              "real": -35184372088832
+            }
+          ],
+          [
+            {
+              "real": -35184372088832
+            },
+            {
+              "real": 35184372088832
+            }
+          ]
+        ]
+      },
+      "reference": "The second pivot 2^-45 exceeds 10^-16 and the inverse has exactly representable integer cells."
+    },
+    {
+      "id": "negative-power-default-pivot",
+      "requirements": [
+        "MAT-005",
+        "MAT-008"
+      ],
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "power",
+          "exponent": -1,
+          "variables": {
+            "v": 1.0000000000000284
+          },
+          "expression": "matrix([[1,1],[1,v]])"
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "code": "operation_error",
+        "messageContains": "singular"
+      },
+      "reference": "At the unchanged default relative tolerance the small pivot is numerically singular."
+    },
+    {
+      "id": "negative-power-zero-tolerance",
+      "requirements": [
+        "MAT-005",
+        "MAT-008"
+      ],
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "power",
+          "exponent": -1,
+          "tolerance": 0,
+          "variables": {
+            "v": 1.0000000000000284
+          },
+          "expression": "matrix([[1,1],[1,v]])"
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "code": "domain_error"
+      },
+      "reference": "An inverse power must enforce the same positive tolerance as an explicit inverse."
+    },
+    {
+      "id": "relative-rref",
+      "requirements": [
+        "MAT-010",
+        "MAT-017"
+      ],
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "rref",
+          "values": [
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              1.00000000000001
+            ]
+          ]
+        }
+      },
+      "expected": {
+        "kind": "numericalReduction",
+        "pivotColumns": [
+          0
+        ],
+        "maximumULPs": 0,
+        "value": [
+          [
+            1,
+            1
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      "reference": "At tolerance 10^-12, the second pivot is below the relative threshold. RREF cannot retain a spurious nonzero second row."
+    },
+    {
+      "id": "wide-rref",
+      "requirements": [
+        "MAT-010",
+        "MAT-017"
+      ],
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "rref",
+          "values": [
+            [
+              1e-308,
+              1e+308
+            ],
+            [
+              1e-308,
+              -1e+308
+            ]
+          ]
+        }
+      },
+      "expected": {
+        "kind": "numericalReduction",
+        "pivotColumns": [
+          0,
+          1
+        ],
+        "maximumULPs": 0,
+        "value": [
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            1
+          ]
+        ]
+      },
+      "reference": "The two columns are orthogonal and nonzero, so the reduced matrix is I2 even though naive row normalization overflows."
+    },
+    {
+      "id": "wide-determinant",
+      "requirements": [
+        "MAT-007"
+      ],
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "det",
+          "values": [
+            [
+              1e-308,
+              1e+308
+            ],
+            [
+              1e-308,
+              -1e+308
+            ]
+          ]
+        }
+      },
+      "expected": {
+        "kind": "numeric",
+        "maximumULPs": 1,
+        "value": -1.9999999999999998
+      },
+      "reference": "Exact lifted binary64 determinant -2*A11*A12 projected once."
+    },
+    {
+      "id": "wide-inverse",
+      "requirements": [
+        "MAT-008"
+      ],
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "inverse",
+          "values": [
+            [
+              1e-308,
+              1e+308
+            ],
+            [
+              1e-308,
+              -1e+308
+            ]
+          ]
+        }
+      },
+      "expected": {
+        "kind": "numericalMatrix",
+        "maximumULPs": 1,
+        "value": [
+          [
+            5e+307,
+            5e+307
+          ],
+          [
+            5e-309,
+            -5e-309
+          ]
+        ]
+      },
+      "reference": "Columns form a scaled Hadamard matrix. Compute 1/(2*x) without overflowing the intermediate 2*x."
+    },
+    {
+      "id": "wide-solve",
+      "requirements": [
+        "MAT-017"
+      ],
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "solve",
+          "rhs": [
+            1,
+            1
+          ],
+          "values": [
+            [
+              1e-308,
+              1e+308
+            ],
+            [
+              1e-308,
+              -1e+308
+            ]
+          ]
+        }
+      },
+      "expected": {
+        "kind": "numericalSolution",
+        "maximumULPs": 1,
+        "value": [
+          1e+308,
+          0
+        ]
+      },
+      "reference": "The two equations add to 2*x*10^-308=2 and subtract to y=0."
+    },
+    {
+      "id": "trace-cancellation",
+      "requirements": [
+        "MAT-006"
+      ],
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "trace",
+          "values": [
+            [
+              1e+20,
+              0,
+              0
+            ],
+            [
+              0,
+              3,
+              0
+            ],
+            [
+              0,
+              0,
+              -1e+20
+            ]
+          ]
+        }
+      },
+      "expected": {
+        "kind": "numeric",
+        "maximumULPs": 0,
+        "value": 3
+      },
+      "reference": "Add the opposite diagonal entries exactly before converting the surviving 3."
+    },
+    {
+      "id": "trace-cancellation-source",
+      "requirements": [
+        "MAT-006"
+      ],
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "trace",
+          "variables": {
+            "a": 1e+20
+          },
+          "expression": "matrix([[a,0,0],[0,3,0],[0,0,-a]])"
+        }
+      },
+      "expected": {
+        "kind": "scalar",
+        "exact": false,
+        "value": {
+          "real": 3
+        }
+      },
+      "reference": "The two rounded source-variable entries cancel in the trace."
+    },
+    {
+      "id": "numeric-cancellation",
+      "requirements": [
+        "MAT-003"
+      ],
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "multiply",
+          "other": [
+            [
+              1
+            ],
+            [
+              1
+            ],
+            [
+              1
+            ]
+          ],
+          "values": [
+            [
+              1e+20,
+              3,
+              -1e+20
+            ]
+          ]
+        }
+      },
+      "expected": {
+        "kind": "numericalMatrix",
+        "maximumULPs": 0,
+        "value": [
+          [
+            3.0
+          ]
+        ]
+      },
+      "reference": "Exact Fraction sum of products over the input binary64 values, projected once at the end."
+    },
+    {
+      "id": "numeric-product-overflow",
+      "requirements": [
+        "MAT-003"
+      ],
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "multiply",
+          "other": [
+            [
+              2
+            ],
+            [
+              2
+            ],
+            [
+              1
+            ]
+          ],
+          "values": [
+            [
+              1e+308,
+              -1e+308,
+              3
+            ]
+          ]
+        }
+      },
+      "expected": {
+        "kind": "numericalMatrix",
+        "maximumULPs": 0,
+        "value": [
+          [
+            3.0
+          ]
+        ]
+      },
+      "reference": "Exact Fraction sum of products over the input binary64 values, projected once at the end."
+    },
+    {
+      "id": "numeric-underflow-rounded-once",
+      "requirements": [
+        "MAT-003"
+      ],
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "multiply",
+          "other": [
+            [
+              0.5
+            ],
+            [
+              0.5
+            ]
+          ],
+          "values": [
+            [
+              5e-324,
+              5e-324
+            ]
+          ]
+        }
+      },
+      "expected": {
+        "kind": "numericalMatrix",
+        "maximumULPs": 0,
+        "value": [
+          [
+            5e-324
+          ]
+        ]
+      },
+      "reference": "Exact Fraction sum of products over the input binary64 values, projected once at the end."
+    },
+    {
+      "id": "source-product-cancellation",
+      "requirements": [
+        "MAT-003"
+      ],
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "multiply",
+          "variables": {
+            "a": 1e+20
+          },
+          "otherExpression": "[[1],[1],[1]]",
+          "expression": "matrix([[a,3,-a]])"
+        }
+      },
+      "expected": {
+        "kind": "matrix",
+        "exact": false,
+        "value": [
+          [
+            {
+              "real": 3
+            }
+          ]
+        ]
+      },
+      "reference": "The opposite input variables cancel before the surviving 3 is rounded."
+    },
+    {
+      "id": "source-product-overflow",
+      "requirements": [
+        "MAT-003"
+      ],
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "multiply",
+          "variables": {
+            "a": 1e+308
+          },
+          "otherExpression": "[[2],[2],[1]]",
+          "expression": "matrix([[a,-a,3]])"
+        }
+      },
+      "expected": {
+        "kind": "matrix",
+        "exact": false,
+        "value": [
+          [
+            {
+              "real": 3
+            }
+          ]
+        ]
+      },
+      "reference": "The two opposite products cancel even though both individually exceed binary64."
+    }
+  ]
+}

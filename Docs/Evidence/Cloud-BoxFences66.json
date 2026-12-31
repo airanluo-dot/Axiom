@@ -1,0 +1,249 @@
+{
+  "schemaVersion": 1,
+  "recordedUTC": "2026-12-31T09:39:10.180769+00:00",
+  "version": {
+    "major": 0,
+    "minor": 1,
+    "patch": 0,
+    "prerelease": [
+      "beta",
+      "1"
+    ],
+    "build": 66,
+    "product": "Axiom",
+    "marketing": "0.1.0",
+    "semver": "0.1.0-beta.1",
+    "tag": "v0.1.0-beta.1",
+    "title": "Axiom 0.1.0 Beta 1",
+    "channel": "beta"
+  },
+  "branch": "codex/cloud-computation-20261231",
+  "parentCommit": "853ab51b7a2a90b13eb42a682946430c751c3d9e",
+  "sourceFingerprint": "03fab0f7b9d72df03e4fc59cf7275ee0c9f23353b1f13190dd2e0abc8102a6f8",
+  "platform": "Linux x86_64",
+  "swift": "Swift version 6.2 (swift-6.2-RELEASE)\nTarget: x86_64-unknown-linux-gnu",
+  "commands": [
+    "python3 script/build_native_math.py --check",
+    "python3 script/verify_swiftmath.py",
+    "swift test --parallel --filter 'BoxPlotFencePrecisionTests|StatisticalFenceRenderingTests|StatisticalPlotTests|TableChartTests|StatisticalChartRenderingTests' --xunit-output artifacts/fences66final.xml",
+    "swift build --product axiom",
+    "swift build --product axiom-mcp",
+    "python3 script/test_statistical_plot_fences_reference.py",
+    "python3 script/test_descriptive_reference.py",
+    "python3 /workspace/scratch/box-bench.py after"
+  ],
+  "summary": "Reproduced four failing numerical methods on Linux and 13/39 checks per interface. The original checker sent 13 invalid table.chart requests. Of the 26 valid operations, 13 failed mathematically or in SVG. Merged 0ebb98d and the canonical Build 66 from 2348378. Exact comparisons now search the sorted tails, retaining all duplicates, signed zero and strict fence semantics. All 26 XCTest methods passed, with 39/39 statistical, table and SVG checks and 110/110 descriptive checks in each helper.",
+  "details": {
+    "sourceBases": [
+      "07dadd59116305d74d848f48eb3fa9e517279e57",
+      "0ebb98d2233a213f21507d24cd467618fc8ef9fe",
+      "2348378d5bdaed515b33d1fdec5d2e32c2c08617"
+    ],
+    "scope": "Raw failures and both pre- and post-optimization executions retained. Historical versions are not evidence for this fingerprint.",
+    "CLIComparativeTrial": {
+      "observations": 100000,
+      "trials": 3,
+      "beforeMedianSeconds": 0.678942787,
+      "afterMedianSeconds": 0.256087273,
+      "identicalInputAndReply": true,
+      "scope": "Three fresh debug serve processes per version, including startup and JSON. No general throughput guarantee."
+    }
+  },
+  "nativeUIExecuted": false,
+  "releaseAcceptance": "pending",
+  "requirements": {
+    "PLOT2-019": "Box-plot computations and actual statistics.chart and SVG export for the 13 exact-source datasets. No native chart or list-expression acceptance."
+  },
+  "files": [
+    {
+      "path": "logs/fence-protocol-before.json",
+      "bytes": 516945,
+      "sha256": "28d8023b5417c6c694ba3f479b98b803611ada57dbcd30500c52aad21764fc74"
+    },
+    {
+      "path": "logs/fences-before.xml.orig",
+      "bytes": 1273,
+      "sha256": "97c321d15b2dc23d2cf35d095bbb33de434224c49bd61bf7fd8a55482a809659"
+    },
+    {
+      "path": "logs/fences-before.log",
+      "bytes": 8927,
+      "sha256": "42a23b03e0a0bf924d35fc6a7c4fad43d6aed502d6e475c8fb94c8ba46b95a64"
+    },
+    {
+      "path": "logs/fence-merged-before-optimization.json",
+      "bytes": 596065,
+      "sha256": "f94542ba1b3928ccf6929defc0a3c1455003eefa2aa030f718ee98c58a4978d0"
+    },
+    {
+      "path": "logs/fence-bench-before.json",
+      "bytes": 957,
+      "sha256": "95daec7ba0b470f36226e9287f774dd33167e8601ef7693266638773494cd04d"
+    },
+    {
+      "path": "logs/fence-bench-after.json",
+      "bytes": 957,
+      "sha256": "5ade5313ecfaecbd03c52e889c313f3b4c7ca2a8cbe94284a158e249592fb472"
+    },
+    {
+      "path": "logs/fences66final-first.log",
+      "bytes": 5014,
+      "sha256": "9542a0f978471d9bed364e4110e61cbfd9446efdc06d325a33a21d8259418974"
+    },
+    {
+      "path": "logs/box-bench.py",
+      "bytes": 937,
+      "sha256": "266dcb54451cd1e376dfb35db53e4d2acdf0442565dff26f79b697ba0fd13ea0"
+    },
+    {
+      "path": "artifacts/fences66final.xml",
+      "bytes": 4366,
+      "sha256": "9f42d617dec4f2b4f153e7380a0bfa75545dbc4f7dfbf2d7a1c5161fac0aeeba"
+    },
+    {
+      "path": "artifacts/descriptive/ReferenceResults.json",
+      "bytes": 239643,
+      "sha256": "ba612fcc209ed6d97a8361b84e7192e20e22c350ca76561cf6bd9b80143334e0"
+    },
+    {
+      "path": "artifacts/statistical-plot-fences/ReferenceResults.json",
+      "bytes": 596188,
+      "sha256": "617da8905034af1c6c99891670bfae257d7471b690d128194f13a1f5a31e779f"
+    },
+    {
+      "path": "artifacts/statistical-plot-fences/cli/above-exact-fence.svg",
+      "bytes": 4366,
+      "sha256": "deeeb1cc7ff9a2824469598edfcc887c8c36e29fac9d4b659b99d0fa870525c2"
+    },
+    {
+      "path": "artifacts/statistical-plot-fences/cli/below-exact-fence.svg",
+      "bytes": 4198,
+      "sha256": "3f760d1352132cbaee04108e8d9e37ab2ee18331bdab7e7e62b682f1c1bf45d3"
+    },
+    {
+      "path": "artifacts/statistical-plot-fences/cli/duplicate-outliers.svg",
+      "bytes": 4390,
+      "sha256": "7ed4dddbb64d41c073ea058b28c33190e7a4f39b5aa03913df9d47c0d6b5b2d9"
+    },
+    {
+      "path": "artifacts/statistical-plot-fences/cli/included-extreme-observation.svg",
+      "bytes": 4235,
+      "sha256": "9a681115e9ae7003f861e8fc9802f3037d0fbbc5b6e07f6b0f5bde51f016ab19"
+    },
+    {
+      "path": "artifacts/statistical-plot-fences/cli/lower-rounded-fence.svg",
+      "bytes": 4413,
+      "sha256": "0a1e86d84e7465ac8d67bd517a77da10bd8f828af2920994d80ca077f9cb9471"
+    },
+    {
+      "path": "artifacts/statistical-plot-fences/cli/lower-unrounded-quartile.svg",
+      "bytes": 4341,
+      "sha256": "0d943f2b88efff0598ad93d873ff3f25bc170a4d4a011d9a3e1899f23fb9a0ff"
+    },
+    {
+      "path": "artifacts/statistical-plot-fences/cli/on-exact-fence.svg",
+      "bytes": 4192,
+      "sha256": "c91bcb4e90af18e7ba01cabe0b3752fe88db799741f48d277503f6961c57a20d"
+    },
+    {
+      "path": "artifacts/statistical-plot-fences/cli/range-overflows-binary64.svg",
+      "bytes": 4374,
+      "sha256": "fc2157d735713dc82ab2373c3b574faa871a721c48143f481428d499f8ecd9e5"
+    },
+    {
+      "path": "artifacts/statistical-plot-fences/cli/singleton.svg",
+      "bytes": 4168,
+      "sha256": "11a34e14f6715156c7b4e1941d64754fccfa54b791062c718f43d46d41e42997"
+    },
+    {
+      "path": "artifacts/statistical-plot-fences/cli/subnormal-half-quartile.svg",
+      "bytes": 4367,
+      "sha256": "0c86dc9b3e3e0387d4a6f483f166ff825ed21a8c1600100602323a821fbcb46a"
+    },
+    {
+      "path": "artifacts/statistical-plot-fences/cli/subnormal-rounded-fence.svg",
+      "bytes": 4434,
+      "sha256": "4111a26768824d5a49f8a141026c286f87eb24f33b3e8dc71821e531df9d8e4d"
+    },
+    {
+      "path": "artifacts/statistical-plot-fences/cli/upper-rounded-fence.svg",
+      "bytes": 4336,
+      "sha256": "2809fff5b052810ebc16087488e1070bfabfbf1fdcc091b3616075a5064a2c67"
+    },
+    {
+      "path": "artifacts/statistical-plot-fences/cli/upper-unrounded-quartile.svg",
+      "bytes": 4321,
+      "sha256": "cf9e54fbab80fac68d3d6772fe7b1a95a54f01aa3a8acda58b4912e9ffd27b04"
+    },
+    {
+      "path": "artifacts/statistical-plot-fences/mcp/above-exact-fence.svg",
+      "bytes": 4366,
+      "sha256": "deeeb1cc7ff9a2824469598edfcc887c8c36e29fac9d4b659b99d0fa870525c2"
+    },
+    {
+      "path": "artifacts/statistical-plot-fences/mcp/below-exact-fence.svg",
+      "bytes": 4198,
+      "sha256": "3f760d1352132cbaee04108e8d9e37ab2ee18331bdab7e7e62b682f1c1bf45d3"
+    },
+    {
+      "path": "artifacts/statistical-plot-fences/mcp/duplicate-outliers.svg",
+      "bytes": 4390,
+      "sha256": "7ed4dddbb64d41c073ea058b28c33190e7a4f39b5aa03913df9d47c0d6b5b2d9"
+    },
+    {
+      "path": "artifacts/statistical-plot-fences/mcp/included-extreme-observation.svg",
+      "bytes": 4235,
+      "sha256": "9a681115e9ae7003f861e8fc9802f3037d0fbbc5b6e07f6b0f5bde51f016ab19"
+    },
+    {
+      "path": "artifacts/statistical-plot-fences/mcp/lower-rounded-fence.svg",
+      "bytes": 4413,
+      "sha256": "0a1e86d84e7465ac8d67bd517a77da10bd8f828af2920994d80ca077f9cb9471"
+    },
+    {
+      "path": "artifacts/statistical-plot-fences/mcp/lower-unrounded-quartile.svg",
+      "bytes": 4341,
+      "sha256": "0d943f2b88efff0598ad93d873ff3f25bc170a4d4a011d9a3e1899f23fb9a0ff"
+    },
+    {
+      "path": "artifacts/statistical-plot-fences/mcp/on-exact-fence.svg",
+      "bytes": 4192,
+      "sha256": "c91bcb4e90af18e7ba01cabe0b3752fe88db799741f48d277503f6961c57a20d"
+    },
+    {
+      "path": "artifacts/statistical-plot-fences/mcp/range-overflows-binary64.svg",
+      "bytes": 4374,
+      "sha256": "fc2157d735713dc82ab2373c3b574faa871a721c48143f481428d499f8ecd9e5"
+    },
+    {
+      "path": "artifacts/statistical-plot-fences/mcp/singleton.svg",
+      "bytes": 4168,
+      "sha256": "11a34e14f6715156c7b4e1941d64754fccfa54b791062c718f43d46d41e42997"
+    },
+    {
+      "path": "artifacts/statistical-plot-fences/mcp/subnormal-half-quartile.svg",
+      "bytes": 4367,
+      "sha256": "0c86dc9b3e3e0387d4a6f483f166ff825ed21a8c1600100602323a821fbcb46a"
+    },
+    {
+      "path": "artifacts/statistical-plot-fences/mcp/subnormal-rounded-fence.svg",
+      "bytes": 4434,
+      "sha256": "4111a26768824d5a49f8a141026c286f87eb24f33b3e8dc71821e531df9d8e4d"
+    },
+    {
+      "path": "artifacts/statistical-plot-fences/mcp/upper-rounded-fence.svg",
+      "bytes": 4336,
+      "sha256": "2809fff5b052810ebc16087488e1070bfabfbf1fdcc091b3616075a5064a2c67"
+    },
+    {
+      "path": "artifacts/statistical-plot-fences/mcp/upper-unrounded-quartile.svg",
+      "bytes": 4321,
+      "sha256": "cf9e54fbab80fac68d3d6772fe7b1a95a54f01aa3a8acda58b4912e9ffd27b04"
+    }
+  ],
+  "archive": {
+    "path": "Docs/Evidence/Cloud-BoxFences66.zip",
+    "sha256": "9985fd14af3c333653a4859de08728aa5b0777b0feab230831b1b9f85a0b4ae6",
+    "bytes": 123151
+  }
+}

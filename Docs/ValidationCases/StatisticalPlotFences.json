@@ -1,0 +1,206 @@
+{
+  "schemaVersion": 1,
+  "datasetCount": 13,
+  "operationsPerDataset": 3,
+  "reference": "Each hexadecimal input denotes its exact serialized binary64 value. Independent Python fractions.Fraction medians of halves exclude the odd sample median; outliers are strictly beyond Q1-3/2*(Q3-Q1) or Q3+3/2*(Q3-Q1) before any projection. Fixed source outlier indices independently constrain the classification. SVG checks inspect actual exported marks and their coordinates; they do not claim native UI or pixel acceptance.",
+  "cases": [
+    {
+      "id": "upper-rounded-fence",
+      "hexData": [
+        "0x0p+0",
+        "0x0p+0",
+        "0x0p+0",
+        "0x0p+0",
+        "0x1.0000000000001p+0",
+        "0x1.0000000000001p+0",
+        "0x1.4000000000002p+1"
+      ],
+      "outlierSourceIndices": [
+        6
+      ],
+      "excludeOutliers": true
+    },
+    {
+      "id": "lower-rounded-fence",
+      "hexData": [
+        "0x0p+0",
+        "0x0p+0",
+        "0x0p+0",
+        "0x0p+0",
+        "-0x1.0000000000001p+0",
+        "-0x1.0000000000001p+0",
+        "-0x1.4000000000002p+1"
+      ],
+      "outlierSourceIndices": [
+        6
+      ],
+      "excludeOutliers": true
+    },
+    {
+      "id": "upper-unrounded-quartile",
+      "hexData": [
+        "0x1p+0",
+        "0x1p+0",
+        "0x1p+0",
+        "0x1p+0",
+        "0x1.0000000000001p+0",
+        "0x1.0000000000001p+0",
+        "0x1.0000000000002p+0",
+        "0x1.0000000000004p+0"
+      ],
+      "outlierSourceIndices": [
+        7
+      ],
+      "excludeOutliers": true
+    },
+    {
+      "id": "lower-unrounded-quartile",
+      "hexData": [
+        "-0x1p+0",
+        "-0x1p+0",
+        "-0x1p+0",
+        "-0x1p+0",
+        "-0x1.0000000000001p+0",
+        "-0x1.0000000000001p+0",
+        "-0x1.0000000000002p+0",
+        "-0x1.0000000000004p+0"
+      ],
+      "outlierSourceIndices": [
+        7
+      ],
+      "excludeOutliers": true
+    },
+    {
+      "id": "subnormal-rounded-fence",
+      "hexData": [
+        "0x0p+0",
+        "0x0p+0",
+        "0x0p+0",
+        "0x0p+0",
+        "0x1p-1074",
+        "0x1p-1074",
+        "0x3p-1074"
+      ],
+      "outlierSourceIndices": [
+        6
+      ],
+      "excludeOutliers": true
+    },
+    {
+      "id": "subnormal-half-quartile",
+      "hexData": [
+        "0x0p+0",
+        "0x0p+0",
+        "0x0p+0",
+        "0x0p+0",
+        "0x0p+0",
+        "0x1p-1074",
+        "0x2p-1074",
+        "0x4p-1074"
+      ],
+      "outlierSourceIndices": [
+        7
+      ],
+      "excludeOutliers": true
+    },
+    {
+      "id": "below-exact-fence",
+      "hexData": [
+        "0x0p+0",
+        "0x0p+0",
+        "0x0p+0",
+        "0x0p+0",
+        "0x1p+0",
+        "0x1p+0",
+        "0x1.3ffffffffffffp+1"
+      ],
+      "outlierSourceIndices": [],
+      "excludeOutliers": true
+    },
+    {
+      "id": "on-exact-fence",
+      "hexData": [
+        "0x0p+0",
+        "0x0p+0",
+        "0x0p+0",
+        "0x0p+0",
+        "0x1p+0",
+        "0x1p+0",
+        "0x1.4p+1"
+      ],
+      "outlierSourceIndices": [],
+      "excludeOutliers": true
+    },
+    {
+      "id": "above-exact-fence",
+      "hexData": [
+        "0x0p+0",
+        "0x0p+0",
+        "0x0p+0",
+        "0x0p+0",
+        "0x1p+0",
+        "0x1p+0",
+        "0x1.4000000000001p+1"
+      ],
+      "outlierSourceIndices": [
+        6
+      ],
+      "excludeOutliers": true
+    },
+    {
+      "id": "duplicate-outliers",
+      "hexData": [
+        "0x0p+0",
+        "0x0p+0",
+        "0x0p+0",
+        "0x0p+0",
+        "0x0p+0",
+        "0x1p+0",
+        "0x1p+0",
+        "0x1p+0",
+        "0x1p+0",
+        "0x1p+2",
+        "0x1p+2"
+      ],
+      "outlierSourceIndices": [
+        9,
+        10
+      ],
+      "excludeOutliers": true
+    },
+    {
+      "id": "range-overflows-binary64",
+      "hexData": [
+        "-0x1p+1023",
+        "0x0p+0",
+        "0x1p+1023"
+      ],
+      "outlierSourceIndices": [],
+      "excludeOutliers": true
+    },
+    {
+      "id": "singleton",
+      "hexData": [
+        "0x1.4p+2"
+      ],
+      "outlierSourceIndices": [],
+      "excludeOutliers": true
+    },
+    {
+      "id": "included-extreme-observation",
+      "hexData": [
+        "0x0p+0",
+        "0x0p+0",
+        "0x0p+0",
+        "0x0p+0",
+        "0x1.0000000000001p+0",
+        "0x1.0000000000001p+0",
+        "0x1.4000000000002p+1"
+      ],
+      "outlierSourceIndices": [
+        6
+      ],
+      "excludeOutliers": false
+    }
+  ]
+}

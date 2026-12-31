@@ -31,7 +31,7 @@ public enum WorkspaceGeometryEvaluator {
         if let index = workspace.blocks.firstIndex(where: { $0.id == id }) {
             guard workspace.blocks[index].kind == .geometry else { throw AutomationError.invalidArgument("The supplied block ID is not a geometry block") }
             workspace.blocks[index].source = source; workspace.blocks[index].enabled = true
-        } else { workspace.blocks.append(MathBlock(id: id, kind: .geometry, source: source)) }
+        } else { workspace.blocks.append(MathBlock(id: id, kind: .geometry, title: "Inline", source: source)) }
         return try evaluate(blockID: id, in: workspace, mathModules: mathModules)
     }
     public static func residuals(_ geometry: GeometryDocument, in document: WorkspaceDocument = .init(), blockID: UUID? = nil,
@@ -170,7 +170,11 @@ enum WorkspaceGeometryBindings {
         func call(_ name: String, _ arguments: [String]) -> String { "builtin(" + name.lowercased() + (arguments.isEmpty ? "" : "," + arguments.joined(separator: ",")) + ")" }
         func number(_ value: Double) throws -> String {
             guard value.isFinite else { throw AutomationError.invalidArgument("Stored geometry coordinates/parameters must be finite") }
-            return call("real", [String(value)])
+            // real(exact) intentionally preserves a rational. Stored document
+            // doubles need the explicit binary64 boundary already used by
+            // WorkspaceActions.literal, including the sign of zero.
+            let positive = call("real", [call("complex", [String(abs(value)), "0"])])
+            return value.sign == .minus ? "-(" + positive + ")" : positive
         }
         func parameter(_ key: String, _ value: Double, radians: Bool = false) throws -> String {
             used.insert(key)

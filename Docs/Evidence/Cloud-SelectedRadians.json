@@ -1,0 +1,132 @@
+{
+  "schemaVersion": 1,
+  "recordedUTC": "2026-12-31T07:06:12.995873+00:00",
+  "version": {
+    "major": 0,
+    "minor": 1,
+    "patch": 0,
+    "prerelease": [
+      "beta",
+      "1"
+    ],
+    "build": 64,
+    "product": "Axiom",
+    "marketing": "0.1.0",
+    "semver": "0.1.0-beta.1",
+    "tag": "v0.1.0-beta.1",
+    "title": "Axiom 0.1.0 Beta 1",
+    "channel": "beta"
+  },
+  "branch": "codex/cloud-computation-20261231",
+  "parentCommit": "aa4305a717642c81d3d5b98f5d42832560b51459",
+  "sourceFingerprint": "7a65f1eff1c07c8a229488d3799dbb96c4f64750f92475a017ab14266d22635e",
+  "platform": "Linux x86_64",
+  "swift": "Swift version 6.2 (swift-6.2-RELEASE)\nTarget: x86_64-unknown-linux-gnu",
+  "commands": [
+    "swift test --parallel --filter 'RadianForm|RadianPropagation|LazyListControl|LazyListComponent|ComponentEvaluation|IntegrationFunctionContext|FunctionContext|ScopeBoundary|Sequence|UserFunction|ScopedEvaluation|FormulaContext|PrimeDerivative' --xunit-output artifacts/returns.xml",
+    "swift build --product axiom",
+    "swift build --product axiom-mcp",
+    "python3 script/test_radian_propagation_reference.py",
+    "python3 script/test_radian_reference.py",
+    "python3 script/test_list_control_reference.py",
+    "python3 script/test_collection_control_shapes.py",
+    "python3 script/test_scope_boundary_reference.py"
+  ],
+  "summary": "The ordinary evaluator, delayed lists and planned components now preserve the angle returned by an actual call or selected branch. The original four 5762528 regressions first failed locally and now pass. Each helper improved from 21/57 to 57/57 on symbolic, numeric, list and large-offset probes. All 89 focused XCTest, one Swift Testing, 138 original radian and 32 plus 19 list checks passed.",
+  "details": {
+    "initialFailures": "Docs/Evidence/Cloud-Propagation-Before-5762528.zip",
+    "negativeBaseline": {
+      "path": "/workspace/scratch/verified-domains",
+      "head": "0bcf788b2ad625e854feec8a1694d25b35445a31",
+      "status": [],
+      "limit": "The inspected checkout is separate from the verifier source; executable hashes/resources identify the actual programs."
+    },
+    "checkerCorrection": "Outer square brackets create a nested list for the comprehension. Both nested and direct cases remain checked. The original receipts are included."
+  },
+  "nativeUIExecuted": false,
+  "releaseAcceptance": "pending",
+  "requirements": {
+    "FN-001": "Call results, scalar conditions, lazy and nested lists, unmodified binary64 controls and exact large offsets through both machine interfaces.",
+    "FN-003": "Call results, scalar conditions, lazy and nested lists, unmodified binary64 controls and exact large offsets through both machine interfaces.",
+    "SCI-010": "Call results, scalar conditions, lazy and nested lists, unmodified binary64 controls and exact large offsets through both machine interfaces.",
+    "SCI-011": "Call results, scalar conditions, lazy and nested lists, unmodified binary64 controls and exact large offsets through both machine interfaces.",
+    "SCI-012": "Call results, scalar conditions, lazy and nested lists, unmodified binary64 controls and exact large offsets through both machine interfaces."
+  },
+  "files": [
+    {
+      "path": "artifacts/radian-propagation/ReferenceResults.json",
+      "bytes": 180342,
+      "sha256": "9d660398a528148316ef5ec6ae46ca19e274f4e71eb4af5bdc35e5877d4f5cab"
+    },
+    {
+      "path": "artifacts/radians/ReferenceResults.json",
+      "bytes": 323368,
+      "sha256": "c27830e75bc2ecb4c6e557e75141482fb04d437a584886dac2468a755fd71e2d"
+    },
+    {
+      "path": "artifacts/list-control-reference/ReferenceResults.json",
+      "bytes": 142106,
+      "sha256": "377b56766ad77d75a46b8cd1b5a6981fc2d48c6f0e5aacc49cda42623e7a8950"
+    },
+    {
+      "path": "artifacts/collection-control-shape/ReferenceResults.json",
+      "bytes": 467615,
+      "sha256": "e174f8920bab4efbb334764a783315f6fbb38a85f526d51e21ed6193d518f91f"
+    },
+    {
+      "path": "artifacts/scope-boundaries/ReferenceResults.json",
+      "bytes": 339557,
+      "sha256": "372b2d0ca4defe63b5d90751252847b9ae0137883d8337e429cdd6571ae0335a"
+    },
+    {
+      "path": "artifacts/returns.xml",
+      "bytes": 14550,
+      "sha256": "68846a680b7815c18fca3b579e8768f2193c95bbd7f5f8e1e09ff53f079b6d0c"
+    },
+    {
+      "path": "artifacts/returns-swift-testing.xml",
+      "bytes": 323,
+      "sha256": "91ca3a8f19fcf5ba5aa7e401a46eafc947af565ac6ad8d1a0eca1a3f8e68d8e0"
+    },
+    {
+      "path": "logs/returns-first.log",
+      "bytes": 10869,
+      "sha256": "dfece16011e22edbf305acb4a52aad959b3d4d158de9641d8e2c57d822fefcc7"
+    },
+    {
+      "path": "logs/return-before.json",
+      "bytes": 190721,
+      "sha256": "ee3e4332fa70383c327e0381957be5c5e69f9a37610cc7f88e64f3448c918b2d"
+    },
+    {
+      "path": "logs/return-first-shape.json",
+      "bytes": 172979,
+      "sha256": "8741d3723f839e4f7f4a8168e40fa4302e3112ab5ca0613fc9ffca933e85ca6c"
+    },
+    {
+      "path": "logs/return-before-first-shape.json",
+      "bytes": 182468,
+      "sha256": "a6c744e7c128020f8e8398d94ca6d3fa9a77127a26c7791db3adcfb3df467ed2"
+    },
+    {
+      "path": "logs/propagation-before.xml.orig",
+      "bytes": 945,
+      "sha256": "34a3334d6cec22505afea4b1beef3eece5de7598b47048377defa0c0baf4f842"
+    },
+    {
+      "path": "logs/propagation-before.log",
+      "bytes": 6710,
+      "sha256": "1c97df51e82b91c1ee03f3d43c91a8e209a7a6bbd43d1c340d8b1523fd8ffb0b"
+    },
+    {
+      "path": "logs/runtime-radian-first.log",
+      "bytes": 15389,
+      "sha256": "be375014901faa58f788e5f014558aa4db27485075d9945e4437cad6f3124eae"
+    }
+  ],
+  "archive": {
+    "path": "Docs/Evidence/Cloud-SelectedRadians.zip",
+    "sha256": "46a28df52f8858d437dbcf0c964d469cdb9e05c17a129a10d6635298b7f6b381",
+    "bytes": 110140
+  }
+}

@@ -1,0 +1,97 @@
+{
+  "schemaVersion": 1,
+  "recordedUTC": "2026-12-31T08:38:53.902628+00:00",
+  "version": {
+    "major": 0,
+    "minor": 1,
+    "patch": 0,
+    "prerelease": [
+      "beta",
+      "1"
+    ],
+    "build": 65,
+    "product": "Axiom",
+    "marketing": "0.1.0",
+    "semver": "0.1.0-beta.1",
+    "tag": "v0.1.0-beta.1",
+    "title": "Axiom 0.1.0 Beta 1",
+    "channel": "beta"
+  },
+  "branch": "codex/cloud-computation-20261231",
+  "parentCommit": "e11db395e10ea14b0a99fdf471ecd0bd8081f86f",
+  "sourceFingerprint": "90412f283501989be7610ef05a90a1cdbc2ce8c0e06f04513207cf4a6f3fc8d3",
+  "platform": "Linux x86_64",
+  "swift": "Swift version 6.2 (swift-6.2-RELEASE)\nTarget: x86_64-unknown-linux-gnu",
+  "commands": [
+    "swift test --parallel --filter 'Geometry|Constraint|Conic|RationalProjection|ArcIntersection|Primitive|NativeCamera' --xunit-output artifacts/constraint-joined.xml",
+    "swift build --product axiom",
+    "swift build --product axiom-mcp",
+    "python3 script/test_geometry_constraint_residual_reference.py",
+    "python3 script/test_geometry_measurement_reference.py",
+    "python3 script/test_planar_geometry_reference.py",
+    "python3 script/test_rational_projection_native.py",
+    "python3 script/test_arc_intersections_reference.py"
+  ],
+  "summary": "Integrated 8a1b2fb including its residual failure record and subnormal-probe regression. The solver uses incident geometry per point and common binary units. It rejects a nonzero trial coordinate that would round to zero. Linux passed 191 XCTest, 6 Swift Testing methods, all 17, 20 and 152 geometry cases per helper, the arc checks and 61 projection plus 99 residual ABI comparisons.",
+  "details": {
+    "merged": "8a1b2fb4d75f9e3524c425817424ed272f37a9a6",
+    "originalFailures": "Docs/Evidence/GeometryResidual-FirstFix/"
+  },
+  "nativeUIExecuted": false,
+  "releaseAcceptance": "pending",
+  "requirements": {
+    "GEO-036": "The original distant probe still gives a range error, while the local solver reports the actual nonzero residual and original convergence test."
+  },
+  "files": [
+    {
+      "path": "artifacts/constraint-joined.xml",
+      "bytes": 31446,
+      "sha256": "0ed8ad5bed1cf7cd7495a9428eba07d277116f3031400c78168e2f152bd29b39"
+    },
+    {
+      "path": "artifacts/constraint-joined-swift-testing.xml",
+      "bytes": 1008,
+      "sha256": "a002eb7f94368be912833277bdd81c955cf94e1d291b5002c26d29f022998585"
+    },
+    {
+      "path": "artifacts/geometry-measurement/ResidualReferenceResults.json",
+      "bytes": 160462,
+      "sha256": "bd211e9d798fa3779f18d5784193a106807cd8aebea5718c076ea5441c008ed4"
+    },
+    {
+      "path": "artifacts/geometry-measurement/ReferenceResults.json",
+      "bytes": 74431,
+      "sha256": "1843afd520db403c71ae7ffbcefa68a1d84621647985f298fedc5e2f1dcf7d38"
+    },
+    {
+      "path": "artifacts/planar-geometry/ReferenceResults.json",
+      "bytes": 623351,
+      "sha256": "87ce0311c17a557139aa8b5ce1cac3964b94a5009674725ff3eba526485d75e8"
+    },
+    {
+      "path": "artifacts/rational-projection-native/Results.json",
+      "bytes": 113014,
+      "sha256": "bb3319877b19bc7801a61335ed0a7b8054eb7de76467da4edf9caf7c11af85df"
+    },
+    {
+      "path": "artifacts/arc-intersections/ReferenceResults.json",
+      "bytes": 308838,
+      "sha256": "891c68abeb02b378bf0b296f6f38b1986ae403f19434b70ffaa16a91e9c592e5"
+    },
+    {
+      "path": "Docs/Evidence/GeometryResidual-FirstFix/Summary.json",
+      "bytes": 2406,
+      "sha256": "0bf5f1db9a1f6432ba31604ec1923c73a1c73c157735fad7082630b4802d26b7"
+    },
+    {
+      "path": "logs/constraint-joined-first.log",
+      "bytes": 26114,
+      "sha256": "84854a910973bee1eab45c3c1d55dc75cca7e37636bda288db7885da896a6731"
+    }
+  ],
+  "archive": {
+    "path": "Docs/Evidence/Cloud-ConstraintProbeMerge.zip",
+    "sha256": "cbf286a4d708b90f9c9a7e342fedc6e2883aa9904994cbd341299d2da2dc2503",
+    "bytes": 90849
+  }
+}

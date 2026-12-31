@@ -1,0 +1,779 @@
+{
+  "schemaVersion": 1,
+  "test": "testTypedStatisticalPlotsSaveAndReopen",
+  "receiptName": "StatisticalSettingsUIResults.json",
+  "defaultDocumentName": "StatisticalWorkflow.axiom",
+  "configuredDocumentName": "ConfiguredStatisticalWorkflow.axiom",
+  "scope": "Visible persisted statistical controls, native Save As, real Undo/Redo and native save/reopen",
+  "unchangedDefaultReference": "NativeStatisticalWorkflow.json",
+  "unchangedProtocolReference": "StatisticalPlotPersistence.json",
+  "viewport": {
+    "xMin": -10,
+    "xMax": 10,
+    "yMin": -10,
+    "yMax": 10
+  },
+  "minimumCanvasSize": [
+    480,
+    300
+  ],
+  "graphs": [
+    {
+      "kind": "histogram",
+      "title": "统计直方图",
+      "source": "histogram([-7,-7,-7,-6,-6,-5],1/2)",
+      "color": "#0A84FF",
+      "colorName": "blue",
+      "data": [
+        "-7",
+        "-7",
+        "-7",
+        "-6",
+        "-6",
+        "-5"
+      ],
+      "width": "1/2",
+      "inspector": {
+        "kind": "直方图 / Histogram",
+        "count": "6",
+        "binCount": "5",
+        "binWidth": "0.5",
+        "scale": "概率密度"
+      },
+      "settings": {
+        "alignment": "left",
+        "scale": "density",
+        "position": "exact",
+        "excludeOutliers": true,
+        "verticalOffset": 1,
+        "boxHeight": 1
+      },
+      "controls": {
+        "alignment": "左边界对齐",
+        "scale": "概率密度"
+      }
+    },
+    {
+      "kind": "dotplot",
+      "title": "统计点图",
+      "source": "dotplot([0,0,1,1,1,2],1/2)",
+      "color": "#FF9500",
+      "colorName": "orange",
+      "data": [
+        "0",
+        "0",
+        "1",
+        "1",
+        "1",
+        "2"
+      ],
+      "width": "1/2",
+      "inspector": {
+        "kind": "点图 / Dot plot",
+        "count": "6",
+        "binWidth": "0.5",
+        "position": "分组中心"
+      },
+      "settings": {
+        "alignment": "left",
+        "scale": "count",
+        "position": "binned",
+        "excludeOutliers": true,
+        "verticalOffset": 1,
+        "boxHeight": 1
+      },
+      "controls": {
+        "alignment": "左边界对齐",
+        "position": "分组中心"
+      }
+    },
+    {
+      "kind": "boxplot",
+      "title": "统计箱线图",
+      "source": "boxplot([7/2,4,4,4,5,5,5,6,6,13/2,19/2])",
+      "color": "#AF52DE",
+      "colorName": "purple",
+      "data": [
+        "7/2",
+        "4",
+        "4",
+        "4",
+        "5",
+        "5",
+        "5",
+        "6",
+        "6",
+        "13/2",
+        "19/2"
+      ],
+      "width": "1",
+      "inspector": {
+        "kind": "箱线图 / Box plot",
+        "count": "11",
+        "q1": "4",
+        "median": "5",
+        "q3": "6",
+        "lowerWhisker": "3.5",
+        "upperWhisker": "9.5",
+        "outlierCount": "1"
+      },
+      "settings": {
+        "alignment": "center",
+        "scale": "count",
+        "position": "exact",
+        "excludeOutliers": false,
+        "verticalOffset": -3,
+        "boxHeight": 2
+      },
+      "controls": {
+        "outliers": false,
+        "offset": -3,
+        "height": 2
+      }
+    }
+  ],
+  "actions": [
+    {
+      "block": 0,
+      "kind": "picker",
+      "id": "workspace.statistics.alignment",
+      "before": "中心对齐",
+      "after": "左边界对齐"
+    },
+    {
+      "block": 0,
+      "kind": "picker",
+      "id": "workspace.statistics.scale",
+      "before": "频数",
+      "after": "概率密度"
+    },
+    {
+      "block": 1,
+      "kind": "picker",
+      "id": "workspace.statistics.alignment",
+      "before": "中心对齐",
+      "after": "左边界对齐"
+    },
+    {
+      "block": 1,
+      "kind": "picker",
+      "id": "workspace.statistics.position",
+      "before": "原始观测值",
+      "after": "分组中心"
+    },
+    {
+      "block": 2,
+      "kind": "toggle",
+      "id": "workspace.statistics.outliers",
+      "before": true,
+      "after": false
+    },
+    {
+      "block": 2,
+      "kind": "text",
+      "id": "workspace.statistics.offset",
+      "before": 1,
+      "after": -3
+    },
+    {
+      "block": 2,
+      "kind": "text",
+      "id": "workspace.statistics.height",
+      "before": 1,
+      "after": 2
+    },
+    {
+      "block": 2,
+      "kind": "apply",
+      "id": "workspace.statistics.apply"
+    }
+  ],
+  "states": {
+    "configured": {
+      "settings": [
+        {
+          "alignment": "left",
+          "scale": "density",
+          "position": "exact",
+          "excludeOutliers": true,
+          "verticalOffset": 1,
+          "boxHeight": 1
+        },
+        {
+          "alignment": "left",
+          "scale": "count",
+          "position": "binned",
+          "excludeOutliers": true,
+          "verticalOffset": 1,
+          "boxHeight": 1
+        },
+        {
+          "alignment": "center",
+          "scale": "count",
+          "position": "exact",
+          "excludeOutliers": false,
+          "verticalOffset": -3,
+          "boxHeight": 2
+        }
+      ],
+      "probes": [
+        {
+          "id": "configured-histogram-interior-1",
+          "x": -6.75,
+          "y": 0.25,
+          "expectedColor": "blue"
+        },
+        {
+          "id": "configured-histogram-interior-2",
+          "x": -6.75,
+          "y": 0.75,
+          "expectedColor": "blue"
+        },
+        {
+          "id": "configured-histogram-interior-3",
+          "x": -5.75,
+          "y": 0.16666666666666666,
+          "expectedColor": "blue"
+        },
+        {
+          "id": "configured-histogram-interior-4",
+          "x": -5.75,
+          "y": 0.5,
+          "expectedColor": "blue"
+        },
+        {
+          "id": "configured-histogram-interior-5",
+          "x": -4.75,
+          "y": 0.16666666666666666,
+          "expectedColor": "blue"
+        },
+        {
+          "id": "configured-histogram-interior-6",
+          "x": -7,
+          "y": 0.5,
+          "expectedColor": "blue"
+        },
+        {
+          "id": "configured-histogram-height-control-1",
+          "x": -6.75,
+          "y": 1.5,
+          "expectedColor": "none"
+        },
+        {
+          "id": "configured-histogram-height-control-2",
+          "x": -5.75,
+          "y": 1.1666666666666667,
+          "expectedColor": "none"
+        },
+        {
+          "id": "configured-histogram-height-control-3",
+          "x": -4.75,
+          "y": 0.8333333333333334,
+          "expectedColor": "none"
+        },
+        {
+          "id": "configured-histogram-gap-control-1",
+          "x": -7.25,
+          "y": 0.5,
+          "expectedColor": "none"
+        },
+        {
+          "id": "configured-histogram-gap-control-2",
+          "x": -6.25,
+          "y": 0.5,
+          "expectedColor": "none"
+        },
+        {
+          "id": "configured-histogram-gap-control-3",
+          "x": -5.25,
+          "y": 0.25,
+          "expectedColor": "none"
+        },
+        {
+          "id": "configured-histogram-gap-control-4",
+          "x": -4.25,
+          "y": 0.25,
+          "expectedColor": "none"
+        },
+        {
+          "id": "configured-histogram-gap-control-5",
+          "x": -6.75,
+          "y": -0.5,
+          "expectedColor": "none"
+        },
+        {
+          "id": "configured-dot-stack-1",
+          "x": 0.25,
+          "y": 1,
+          "expectedColor": "orange"
+        },
+        {
+          "id": "configured-dot-stack-2",
+          "x": 0.25,
+          "y": 2,
+          "expectedColor": "orange"
+        },
+        {
+          "id": "configured-dot-stack-3",
+          "x": 1.25,
+          "y": 1,
+          "expectedColor": "orange"
+        },
+        {
+          "id": "configured-dot-stack-4",
+          "x": 1.25,
+          "y": 2,
+          "expectedColor": "orange"
+        },
+        {
+          "id": "configured-dot-stack-5",
+          "x": 1.25,
+          "y": 3,
+          "expectedColor": "orange"
+        },
+        {
+          "id": "configured-dot-stack-6",
+          "x": 2.25,
+          "y": 1,
+          "expectedColor": "orange"
+        },
+        {
+          "id": "configured-dot-shift-control-1",
+          "x": 0,
+          "y": 1,
+          "expectedColor": "none"
+        },
+        {
+          "id": "configured-dot-shift-control-2",
+          "x": 1,
+          "y": 1,
+          "expectedColor": "none"
+        },
+        {
+          "id": "configured-dot-shift-control-3",
+          "x": 2,
+          "y": 1,
+          "expectedColor": "none"
+        },
+        {
+          "id": "configured-dot-shift-control-4",
+          "x": 0.25,
+          "y": 3,
+          "expectedColor": "none"
+        },
+        {
+          "id": "configured-dot-shift-control-5",
+          "x": 1.25,
+          "y": 4,
+          "expectedColor": "none"
+        },
+        {
+          "id": "configured-dot-shift-control-6",
+          "x": 2.25,
+          "y": 2,
+          "expectedColor": "none"
+        },
+        {
+          "id": "configured-box-mark-1",
+          "x": 4.5,
+          "y": -3,
+          "expectedColor": "purple"
+        },
+        {
+          "id": "configured-box-mark-2",
+          "x": 5.5,
+          "y": -3,
+          "expectedColor": "purple"
+        },
+        {
+          "id": "configured-box-mark-3",
+          "x": 4,
+          "y": -4,
+          "expectedColor": "purple"
+        },
+        {
+          "id": "configured-box-mark-4",
+          "x": 6,
+          "y": -2,
+          "expectedColor": "purple"
+        },
+        {
+          "id": "configured-box-mark-5",
+          "x": 3.75,
+          "y": -3,
+          "expectedColor": "purple"
+        },
+        {
+          "id": "configured-box-mark-6",
+          "x": 7.5,
+          "y": -3,
+          "expectedColor": "purple"
+        },
+        {
+          "id": "configured-box-mark-7",
+          "x": 3.5,
+          "y": -3.4,
+          "expectedColor": "purple"
+        },
+        {
+          "id": "configured-box-mark-8",
+          "x": 9.5,
+          "y": -2.6,
+          "expectedColor": "purple"
+        },
+        {
+          "id": "configured-box-mark-9",
+          "x": 9.5,
+          "y": -3,
+          "expectedColor": "purple"
+        },
+        {
+          "id": "configured-box-gap-control-1",
+          "x": 3,
+          "y": -3,
+          "expectedColor": "none"
+        },
+        {
+          "id": "configured-box-gap-control-2",
+          "x": 5,
+          "y": 1,
+          "expectedColor": "none"
+        },
+        {
+          "id": "configured-box-gap-control-3",
+          "x": 9.5,
+          "y": 1,
+          "expectedColor": "none"
+        },
+        {
+          "id": "configured-box-gap-control-4",
+          "x": 5,
+          "y": -1,
+          "expectedColor": "none"
+        },
+        {
+          "id": "configured-box-gap-control-5",
+          "x": 5,
+          "y": -5,
+          "expectedColor": "none"
+        },
+        {
+          "id": "configured-box-gap-control-6",
+          "x": 7.5,
+          "y": -2,
+          "expectedColor": "none"
+        }
+      ]
+    },
+    "undo": {
+      "settings": [
+        {
+          "alignment": "left",
+          "scale": "density",
+          "position": "exact",
+          "excludeOutliers": true,
+          "verticalOffset": 1,
+          "boxHeight": 1
+        },
+        {
+          "alignment": "left",
+          "scale": "count",
+          "position": "binned",
+          "excludeOutliers": true,
+          "verticalOffset": 1,
+          "boxHeight": 1
+        },
+        {
+          "alignment": "center",
+          "scale": "count",
+          "position": "exact",
+          "excludeOutliers": false,
+          "verticalOffset": 1,
+          "boxHeight": 1
+        }
+      ],
+      "probes": [
+        {
+          "id": "configured-histogram-interior-1",
+          "x": -6.75,
+          "y": 0.25,
+          "expectedColor": "blue"
+        },
+        {
+          "id": "configured-histogram-interior-2",
+          "x": -6.75,
+          "y": 0.75,
+          "expectedColor": "blue"
+        },
+        {
+          "id": "configured-histogram-interior-3",
+          "x": -5.75,
+          "y": 0.16666666666666666,
+          "expectedColor": "blue"
+        },
+        {
+          "id": "configured-histogram-interior-4",
+          "x": -5.75,
+          "y": 0.5,
+          "expectedColor": "blue"
+        },
+        {
+          "id": "configured-histogram-interior-5",
+          "x": -4.75,
+          "y": 0.16666666666666666,
+          "expectedColor": "blue"
+        },
+        {
+          "id": "configured-histogram-interior-6",
+          "x": -7,
+          "y": 0.5,
+          "expectedColor": "blue"
+        },
+        {
+          "id": "configured-histogram-height-control-1",
+          "x": -6.75,
+          "y": 1.5,
+          "expectedColor": "none"
+        },
+        {
+          "id": "configured-histogram-height-control-2",
+          "x": -5.75,
+          "y": 1.1666666666666667,
+          "expectedColor": "none"
+        },
+        {
+          "id": "configured-histogram-height-control-3",
+          "x": -4.75,
+          "y": 0.8333333333333334,
+          "expectedColor": "none"
+        },
+        {
+          "id": "configured-histogram-gap-control-1",
+          "x": -7.25,
+          "y": 0.5,
+          "expectedColor": "none"
+        },
+        {
+          "id": "configured-histogram-gap-control-2",
+          "x": -6.25,
+          "y": 0.5,
+          "expectedColor": "none"
+        },
+        {
+          "id": "configured-histogram-gap-control-3",
+          "x": -5.25,
+          "y": 0.25,
+          "expectedColor": "none"
+        },
+        {
+          "id": "configured-histogram-gap-control-4",
+          "x": -4.25,
+          "y": 0.25,
+          "expectedColor": "none"
+        },
+        {
+          "id": "configured-histogram-gap-control-5",
+          "x": -6.75,
+          "y": -0.5,
+          "expectedColor": "none"
+        },
+        {
+          "id": "configured-dot-stack-1",
+          "x": 0.25,
+          "y": 1,
+          "expectedColor": "orange"
+        },
+        {
+          "id": "configured-dot-stack-2",
+          "x": 0.25,
+          "y": 2,
+          "expectedColor": "orange"
+        },
+        {
+          "id": "configured-dot-stack-3",
+          "x": 1.25,
+          "y": 1,
+          "expectedColor": "orange"
+        },
+        {
+          "id": "configured-dot-stack-4",
+          "x": 1.25,
+          "y": 2,
+          "expectedColor": "orange"
+        },
+        {
+          "id": "configured-dot-stack-5",
+          "x": 1.25,
+          "y": 3,
+          "expectedColor": "orange"
+        },
+        {
+          "id": "configured-dot-stack-6",
+          "x": 2.25,
+          "y": 1,
+          "expectedColor": "orange"
+        },
+        {
+          "id": "configured-dot-shift-control-1",
+          "x": 0,
+          "y": 1,
+          "expectedColor": "none"
+        },
+        {
+          "id": "configured-dot-shift-control-2",
+          "x": 1,
+          "y": 1,
+          "expectedColor": "none"
+        },
+        {
+          "id": "configured-dot-shift-control-3",
+          "x": 2,
+          "y": 1,
+          "expectedColor": "none"
+        },
+        {
+          "id": "configured-dot-shift-control-4",
+          "x": 0.25,
+          "y": 3,
+          "expectedColor": "none"
+        },
+        {
+          "id": "configured-dot-shift-control-5",
+          "x": 1.25,
+          "y": 4,
+          "expectedColor": "none"
+        },
+        {
+          "id": "configured-dot-shift-control-6",
+          "x": 2.25,
+          "y": 2,
+          "expectedColor": "none"
+        },
+        {
+          "id": "configured-box-mark-1",
+          "x": 4.5,
+          "y": 1,
+          "expectedColor": "purple"
+        },
+        {
+          "id": "configured-box-mark-2",
+          "x": 5.5,
+          "y": 1,
+          "expectedColor": "purple"
+        },
+        {
+          "id": "configured-box-mark-3",
+          "x": 4,
+          "y": 0.5,
+          "expectedColor": "purple"
+        },
+        {
+          "id": "configured-box-mark-4",
+          "x": 6,
+          "y": 1.5,
+          "expectedColor": "purple"
+        },
+        {
+          "id": "configured-box-mark-5",
+          "x": 3.75,
+          "y": 1,
+          "expectedColor": "purple"
+        },
+        {
+          "id": "configured-box-mark-6",
+          "x": 7.5,
+          "y": 1,
+          "expectedColor": "purple"
+        },
+        {
+          "id": "configured-box-mark-7",
+          "x": 3.5,
+          "y": 0.8,
+          "expectedColor": "purple"
+        },
+        {
+          "id": "configured-box-mark-8",
+          "x": 9.5,
+          "y": 1.2,
+          "expectedColor": "purple"
+        },
+        {
+          "id": "configured-box-mark-9",
+          "x": 9.5,
+          "y": 1,
+          "expectedColor": "purple"
+        },
+        {
+          "id": "configured-box-gap-control-1",
+          "x": 3,
+          "y": 1,
+          "expectedColor": "none"
+        },
+        {
+          "id": "configured-box-gap-control-2",
+          "x": 5,
+          "y": 3,
+          "expectedColor": "none"
+        },
+        {
+          "id": "configured-box-gap-control-3",
+          "x": 9.5,
+          "y": 3,
+          "expectedColor": "none"
+        },
+        {
+          "id": "configured-box-gap-control-4",
+          "x": 5,
+          "y": 2,
+          "expectedColor": "none"
+        },
+        {
+          "id": "configured-box-gap-control-5",
+          "x": 5,
+          "y": 0,
+          "expectedColor": "none"
+        },
+        {
+          "id": "configured-box-gap-control-6",
+          "x": 7.5,
+          "y": 1.5,
+          "expectedColor": "none"
+        }
+      ]
+    }
+  },
+  "snapshotStages": [
+    "save-as-default",
+    "applied",
+    "undo",
+    "redo",
+    "reopened"
+  ],
+  "canvasStages": [
+    {
+      "name": "settings11-canvas-applied",
+      "state": "configured"
+    },
+    {
+      "name": "settings12-canvas-undo",
+      "state": "undo"
+    },
+    {
+      "name": "settings13-canvas-redo",
+      "state": "configured"
+    },
+    {
+      "name": "settings15-canvas-reopened",
+      "state": "configured"
+    }
+  ],
+  "reference": {
+    "histogram": "Original data/width unchanged. Left bins [-7,-6.5),[-6.5,-6),[-6,-5.5),[-5.5,-5),[-5,-4.5); counts 3,0,2,0,1; density heights 1,0,2/3,0,1/3.",
+    "dotplot": "Left alignment and binned position shift display stacks to 1/4,5/4,9/4; the exact original observations and indices remain unchanged. Canvas width >=480 points separates the 1/4-unit shift from marker radius and the fixed pixel-probe radius.",
+    "boxplot": "Turning off separate outliers preserves identifiedOutlierCount=1 but includes 19/2 in the whisker and removes isolated outlier marks. Final box y range [-4,-2], caps [-7/2,-5/2]; Undo restores offset/height 1/1 while keeping other configured fields.",
+    "undoRedo": "The actual Apply action changes offset and height together. The Canvas gains focus before Cmd-Z/Cmd-Shift-Z; the UI saves each actual state. No inverse arithmetic or text-field-local undo is assumed.",
+    "savedFiles": "System Save As writes the configured path before any setting edit, keeping the original default UI-saved file byte-identical. The test only reads product files; diagnostics contain original byte observations."
+  },
+  "nativeUIExecuted": false,
+  "physicalMacAcceptance": "pending"
+}

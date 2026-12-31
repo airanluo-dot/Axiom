@@ -56,11 +56,11 @@ public enum WorkspacePrimitivePlotter {
     /// use the primitive route. Unknown or variable-dependent forms can still
     /// use an explicit primitive request and receive their actual diagnostic.
     public static func matches(source: String, document: WorkspaceDocument,
-                               mathModules: [any MathFunctionModule] = []) throws -> Bool {
+                               mathModules: [any MathFunctionModule] = [], preparedEngine: MathEngine? = nil) throws -> Bool {
         guard WorkspacePlotter.relation(source) == nil else { return false }
-        let engine = try WorkspaceEvaluator.makeEngine(document, mathModules: mathModules).0
+        let engine = try preparedEngine ?? WorkspaceEvaluator.makeEngine(document, mathModules: mathModules).0
         if case .call("polyline", _) = try engine.parse(source), !engine.functionNames.contains("polyline") { return false }
-        let plan = try engine.componentPlan(source, independentVariables: ["x", "y", "z", "t", "u", "v", "r", "rho", "theta", "phi"])
+        let plan = try engine.componentPlan(source, independentVariables: Set(WorkspacePlotter.coordinateNames3D + ["t", "u", "v"]))
         let known: [MathComponentValueKind] = [.point2D, .point3D, .spatial2D, .spatial3D, .angle2D]
         return plan.independentSymbols.isEmpty && plan.components.allSatisfy { known.contains($0.valueKind) }
             && plan.components.contains { $0.valueKind == .spatial2D || $0.valueKind == .spatial3D || $0.valueKind == .angle2D }
@@ -68,12 +68,12 @@ public enum WorkspacePrimitivePlotter {
 
     public static func evaluate(source: String, document: WorkspaceDocument, dimension: Int? = nil, bounds2D: PlotBounds2D? = nil,
         options: SpatialPrimitiveRenderOptions = .init(), mathModules: [any MathFunctionModule] = [],
-        maximumComponents: Int = 1024, maximumVertices: Int = 1_000_000) throws -> PrimitivePlotResult {
+        maximumComponents: Int = 1024, maximumVertices: Int = 1_000_000, preparedEngine: MathEngine? = nil) throws -> PrimitivePlotResult {
         try options.validate()
         try bounds2D?.validate()
         guard dimension == nil || dimension == 2 || dimension == 3 else { throw PlotError.invalidArgument("Primitive dimension must be two or three") }
         guard (1...1024).contains(maximumComponents), (1...10_000_000).contains(maximumVertices) else { throw PlotError.invalidArgument("Primitive limits require 1...1024 components and 1...10000000 retained vertices") }
-        let engine = try WorkspaceEvaluator.makeEngine(document, mathModules: mathModules).0
+        let engine = try preparedEngine ?? WorkspaceEvaluator.makeEngine(document, mathModules: mathModules).0
         let plan = try engine.componentPlan(source, independentVariables: [], maximumComponents: maximumComponents)
         let session = try plan.makeSession(maximumEvaluations: maximumComponents)
         var members: [PlotSeriesMember<SpatialPrimitiveRenderResult>] = [], values: [PrimitiveValueRecord] = []
@@ -113,13 +113,13 @@ public enum WorkspacePrimitivePlotter {
 }
 
 extension AutomationService {
-    func primitivePlotOperation(_ arguments: [String: JSONValue]) throws -> JSONValue {
+    func primitivePlotOperation(_ arguments: [String: JSONValue], preparedEngine: MathEngine? = nil) throws -> JSONValue {
         let dimension = try arguments["dimension"].map { _ in try arguments.integer("dimension", range: 2...3) }
         let options = try arguments["options"].map { try $0.decode(SpatialPrimitiveRenderOptions.self) } ?? .init()
         let bounds = try arguments["bounds"].map { _ in try bounds2D(arguments) }
         return try .from(WorkspacePrimitivePlotter.evaluate(source: arguments.string("expression"), document: workspace(arguments),
             dimension: dimension, bounds2D: bounds, options: options, mathModules: mathModules,
             maximumComponents: arguments.integer("maximumComponents", default: 1024, range: 1...1024),
-            maximumVertices: arguments.integer("maximumVertices", default: 1_000_000, range: 1...10_000_000)))
+            maximumVertices: arguments.integer("maximumVertices", default: 1_000_000, range: 1...10_000_000), preparedEngine: preparedEngine))
     }
 }

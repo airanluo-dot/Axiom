@@ -9,12 +9,12 @@ enum WorkspaceActions {
     private enum Step: Hashable { case list(Int), matrix(Int, Int) }
     private enum Selector { case list(MathExpression), matrix(MathExpression, MathExpression) }
     private struct Target { let name: String; let selectors: [Selector] }
-    private struct Write { let path: [Step]; let value: MathValue }
+    private struct Write { let path: [Step]; let value: EvaluatedMathValue }
     private final class WriteNode {
-        var value: MathValue?
+        var value: EvaluatedMathValue?
         var children: [Step:WriteNode] = [:]
     }
-    private struct Update { let name: String; let original: MathValue; let tree: WriteNode }
+    private struct Update { let name: String; let original: EvaluatedMathValue; let tree: WriteNode }
     private struct TableColumn { let block: Int; let column: Int }
 
     static func perform(_ source: String, in document: WorkspaceDocument, context: WorkspaceActionContext, mathModules: [any MathFunctionModule]) throws -> WorkspaceDocument {
@@ -34,9 +34,9 @@ enum WorkspaceActions {
                 throw AutomationError.invalidArgument("Action parameters and event inputs are read-only; assign a document variable instead of " + target.name)
             }
             let value = try evaluation.evaluate(action.expression, locals: action.locals, namespace: action.namespace + "/rhs")
-            let original = target.selectors.isEmpty ? nil : try engine.evaluate(.symbol(target.name))
+            let original = target.selectors.isEmpty ? nil : try engine.evaluated(.symbol(target.name))
             let resolvedWrites = try writes(target, value: value, original: original) { expression, position in
-                try evaluation.evaluate(expression, locals: action.locals, namespace: action.namespace + "/index" + String(position))
+                try evaluation.evaluate(expression, locals: action.locals, namespace: action.namespace + "/index" + String(position)).value
             }
             if resolvedWrites.isEmpty { continue }
             let position: Int
@@ -54,19 +54,20 @@ enum WorkspaceActions {
         }
         var result = document
         result.actionState = evaluation.nextState
-        var expected: [String:MathValue] = [:]
+        var expected: [String:EvaluatedMathValue] = [:]
         var tableUpdates: [Int:[Int:[Double]]] = [:]
         for update in updates {
-            let value = try applying(update.tree, to: update.original)
+            let evaluated = try applying(update.tree, to: update.original)
+            let value = evaluated.value
             try validateTargetName(update.name, document: document)
             if let column = try tableColumn(update.name, document: document) {
                 guard let list = value.listValue else { throw AutomationError.invalidArgument("A table column action requires a list: " + update.name) }
                 let numbers = try list.map { try binary64Storage($0, target: "table column " + update.name) }
                 tableUpdates[column.block, default: [:]][column.column] = numbers
-                expected[update.name] = .list(numbers.map(MathValue.real))
+                expected[update.name] = .init(.list(numbers.map(MathValue.real)))
             } else {
-                result = try replacing(update.name, value: value, in: result, context: engine)
-                expected[update.name] = hasSlider(update.name, document: document) ? .real(try value.requireReal()) : value
+                result = try replacing(update.name, evaluated: evaluated, in: result, context: engine)
+                expected[update.name] = hasSlider(update.name, document: document) ? .init(.real(try value.requireReal())) : evaluated
             }
         }
         for (block, columns) in tableUpdates {
@@ -89,39 +90,42 @@ enum WorkspaceActions {
         try WorkspaceSliders.validate(candidate, engine: finalEngine)
         for (name, value) in expected {
             try Task.checkCancellation()
-            guard try finalEngine.evaluate(.symbol(name)) == value else {
-                throw AutomationError.notSupported("The action's editable representation changes the value or type of " + name + " in the resulting workspace")
+            let actual = try finalEngine.evaluated(.symbol(name))
+            guard actual.value == value.value, actual.origin == value.origin else {
+                throw AutomationError.notSupported("The action's editable representation changes the value, type or angle source of " + name + " in the resulting workspace")
             }
         }
         return candidate
     }
 
-    static func replacing(_ name: String, value: MathValue, in document: WorkspaceDocument, context: MathEngine) throws -> WorkspaceDocument {
+    private static func replacing(_ name: String, evaluated: EvaluatedMathValue, in document: WorkspaceDocument, context: MathEngine) throws -> WorkspaceDocument {
+        let value = evaluated.value
         try validateTargetName(name, document: document)
         if let result = try WorkspaceGeometryBindings.replacing(name, value: value, in: document, context: context) { return result }
         let definitions = document.blocks.filter(\.enabled).compactMap(WorkspaceEvaluator.definition).filter { $0.name == name && $0.parameters == nil }
         let hadScalarMirror = document.variables.keys.contains { MathEngine.canonicalIdentifier($0) == name }
-        let stored: MathValue
+        let stored: EvaluatedMathValue
         var result = document
         if hasSlider(name, document: document) {
             // Sliders are explicitly binary64 controls with visible bounds.
             let number = try binary64Storage(value, target: "slider " + name)
             result = try WorkspaceEvaluator.replacingVariableUnchecked(name, value: number, in: document)
             if definitions.isEmpty { return result }
-            stored = .real(number)
+            stored = .init(.real(number))
         } else {
-            stored = value
+            stored = evaluated
             // Explicit document variables already preserve the binary64 type.
             // Source definitions must go through the typed literal path below.
-            if case .real(let number) = value, definitions.isEmpty {
+            if case .real(let number) = value, definitions.isEmpty, !evaluated.hasSource {
                 return try WorkspaceEvaluator.replacingVariableUnchecked(name, value: number, in: document)
             }
         }
-        let source = try literal(stored)
+        let source = try literal(stored.value, evaluated: stored)
         guard source.utf8.count <= 1_000_000 else { throw MathError.resourceLimit("An assigned value exceeds the one-megabyte editable-expression limit") }
         // A user can redefine constructor names. Verify the actual current
         // engine rather than writing source whose meaning would silently differ.
-        guard try context.evaluate(source) == stored else {
+        let actual = try context.evaluated(context.parse(source))
+        guard actual.value == stored.value, actual.origin == stored.origin else {
             throw AutomationError.notSupported("This action value cannot be represented exactly by editable source in the current function context")
         }
         for key in Array(result.variables.keys) where MathEngine.canonicalIdentifier(key) == name { result.variables.removeValue(forKey: key) }
@@ -129,10 +133,10 @@ enum WorkspaceActions {
         // exactly the same number. The editable typed source remains authoritative.
         // An exact 1/3 or out-of-range integer must not be rounded for this mirror.
         if hadScalarMirror || hasSlider(name, document: document) {
-            switch stored {
+            switch stored.value {
             case .real(let number): result.variables[name] = number
             case .exact:
-                if let number = try? binary64Storage(stored, target: "scalar mirror " + name) { result.variables[name] = number }
+                if let number = try? binary64Storage(stored.value, target: "scalar mirror " + name) { result.variables[name] = number }
             default: break
             }
         }
@@ -207,6 +211,8 @@ enum WorkspaceActions {
                 try visit(args[0]); selectors.append(.list(args[1]))
             case "matrixat" where args.count == 3:
                 try visit(args[0]); selectors.append(.matrix(args[1],args[2]))
+            case "builtin" where args.count == 4 && args[0] == .symbol("matrixAt"):
+                try visit(args[1]); selectors.append(.matrix(args[2],args[3]))
             default: throw AutomationError.notSupported("Action indexing supports list entries and matrix cells with both indices; replace a complete value for other selections")
             }
         }
@@ -235,9 +241,9 @@ enum WorkspaceActions {
         }
         return (try list.map { try index($0, count: count) }, true)
     }
-    private static func writes(_ target: Target, value: MathValue, original: MathValue?, evaluate: (MathExpression, Int) throws -> MathValue) throws -> [Write] {
+    private static func writes(_ target: Target, value: EvaluatedMathValue, original: EvaluatedMathValue?, evaluate: (MathExpression, Int) throws -> MathValue) throws -> [Write] {
         guard !target.selectors.isEmpty else { return [.init(path: [], value: value)] }
-        guard var current = original else { throw AutomationError.invalidArgument("An indexed action target must already exist") }
+        guard var current = original?.value else { throw AutomationError.invalidArgument("An indexed action target must already exist") }
         var path: [Step] = []
         for (offset, selector) in target.selectors.enumerated() {
             let final = offset == target.selectors.count - 1
@@ -249,10 +255,10 @@ enum WorkspaceActions {
                     guard !selected.multiple, let position = selected.positions.first else { throw AutomationError.notSupported("Only scalar intermediate indices are supported in a nested action target") }
                     path.append(.list(position)); current = list[position]
                 } else {
-                    let replacements: [MathValue]
-                    if selected.multiple, let values = value.listValue {
+                    let replacements: [EvaluatedMathValue]
+                    if selected.multiple, let values = value.value.listValue {
                         guard values.count == selected.positions.count else { throw AutomationError.invalidArgument("An indexed replacement list must match the number of selected entries") }
-                        replacements = values
+                        replacements = try value.members()
                     } else { replacements = Array(repeating: value, count: selected.positions.count) }
                     return zip(selected.positions,replacements).map { entry in
                         .init(path: path + [.list(entry.0)], value: entry.1)
@@ -283,25 +289,29 @@ enum WorkspaceActions {
         guard node.value == nil, node.children.isEmpty else { throw AutomationError.invalidArgument("An action writes overlapping targets in " + name) }
         node.value = write.value
     }
-    private static func applying(_ node: WriteNode, to value: MathValue) throws -> MathValue {
+    private static func applying(_ node: WriteNode, to input: EvaluatedMathValue) throws -> EvaluatedMathValue {
         try Task.checkCancellation()
         if let replacement = node.value { return replacement }
-        if var values = value.listValue {
+        if input.value.listValue != nil {
+            var values = try input.members()
             for (step,child) in node.children {
                 guard case .list(let position) = step, values.indices.contains(position) else { throw AutomationError.invalidArgument("An action changed the shape of another indexed target") }
                 values[position] = try applying(child, to: values[position])
             }
             return .list(values)
         }
-        if let matrix = value.matrixValue {
+        if let matrix = input.value.matrixValue {
             var values = matrix.values
             for (step,child) in node.children {
                 guard case .matrix(let row,let column) = step, values.indices.contains(row), values[row].indices.contains(column) else {
                     throw AutomationError.invalidArgument("An action changed the shape of another matrix target")
                 }
-                values[row][column] = try applying(child, to: values[row][column])
+                let replacement = try applying(child, to: .init(values[row][column]))
+                // Matrix cells have the same numeric boundary as the
+                // matrix constructor. A list keeps individual angle sources.
+                values[row][column] = replacement.value
             }
-            return .matrix(try MathMatrix(values))
+            return .init(.matrix(try MathMatrix(values)))
         }
         throw AutomationError.invalidArgument("An indexed target must be a list or typed matrix")
     }
@@ -309,7 +319,7 @@ enum WorkspaceActions {
     /// The portable document keeps actual math source, not display-rounded
     /// strings or base64 state. Exact rationals and nested value kinds survive
     /// reopen, agent calls and undo without a second calculation language.
-    static func literal(_ value: MathValue, depth: Int = 0) throws -> String {
+    static func literal(_ value: MathValue, depth: Int = 0, evaluated: EvaluatedMathValue? = nil) throws -> String {
         var source = "", remaining = 1_000_000
         func append(_ text: String) throws {
             let count = text.utf8.count
@@ -332,9 +342,13 @@ enum WorkspaceActions {
             }
             try append("])")
         }
-        func emit(_ value: MathValue, depth: Int) throws {
+        func emit(_ value: MathValue, depth: Int, evaluated: EvaluatedMathValue? = nil) throws {
             try Task.checkCancellation()
             guard depth < 128 else { throw MathError.resourceLimit("Assigned value nesting exceeds 128") }
+            if let source = try evaluated?.scalarSource(maximumBytes: remaining) {
+                try append(source)
+                return
+            }
             switch value {
             case .exact(let number): try append("(" + number.description + ")")
             case .real(let number):
@@ -347,15 +361,34 @@ enum WorkspaceActions {
                 try append(","); try emit(.real(number.imaginary), depth: depth + 1); try append(")")
             case .boolean(let value): try append(value ? "true" : "false")
             case .list(let values):
+                let members = try evaluated?.members()
                 try append("[")
                 for (index, child) in values.enumerated() {
                     if index > 0 { try append(",") }
-                    try emit(child, depth: depth + 1)
+                    try emit(child, depth: depth + 1, evaluated: members?[index])
                 }
                 try append("]")
             case .point(let value): try point(value, depth: depth)
             case .matrix(let value): try matrix(value, depth: depth, builtin: false)
             case .color(let color): try append(color.description)
+            case .tone(let tone):
+                try append("builtin(tone,(" + tone.frequencySource.description + "),(" + tone.gainSource.description + "))")
+            case .statisticalPlot(let plot):
+                func scalar(_ value: MathValue) throws {
+                    if case .real(let number) = value {
+                        guard number.isFinite else { throw MathError.domain("Statistical plot actions require finite observations") }
+                        let source = "builtin(real,builtin(complex," + String(abs(number)) + ",0))"
+                        try append(number.sign == .minus ? "-(" + source + ")" : source)
+                    } else { try emit(value, depth: depth + 1) }
+                }
+                try append("builtin(" + plot.kind.rawValue + ",[")
+                for (index, value) in plot.data.enumerated() {
+                    if index > 0 { try append(",") }
+                    try scalar(value)
+                }
+                try append("]")
+                if plot.kind != .boxplot { try append(","); try scalar(plot.binWidth) }
+                try append(")")
             case .geometry(let geometry):
                 let constructor = geometry.constructor
                 let builtinArc = geometry.kind == .arc
@@ -391,7 +424,7 @@ enum WorkspaceActions {
                 throw AutomationError.notSupported("Fit and inference results retain their calculation provenance; an action may assign their source data or ordinary numerical/point/list values instead")
             }
         }
-        try emit(value, depth: depth)
+        try emit(value, depth: depth, evaluated: evaluated)
         return source
     }
 

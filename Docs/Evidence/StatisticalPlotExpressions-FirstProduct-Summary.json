@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 1,
+  "sourceCommit": "922147831e18e6c345ad062b5b750b3a8e126a69",
+  "sourceFingerprint": "2c58f6428c23b965b62e86cebb55f5e89e14efa30ce647f78f55e62761394ceb",
+  "runURL": "https://github.com/airanluo-dot/Axiom/actions/runs/52946733974",
+  "jobURL": "https://github.com/airanluo-dot/Axiom/actions/runs/52946733974/job/163926067073",
+  "overallPassed": false,
+  "helperBuildPassed": true,
+  "xctestExecuted": 0,
+  "xctestBuildFailure": "Four new Math tests omitted the required componentPlan independentVariables argument; the remaining reported contextual inference diagnostics are in those dependent expressions. No product function or expected value is changed.",
+  "compilationErrors": [
+    "/__w/Axiom/Axiom/Tests/AxiomMathTests/StatisticalPlotExpressionTests.swift:45:69: error: missing argument for parameter 'independentVariables' in call",
+    "/__w/Axiom/Axiom/Tests/AxiomMathTests/StatisticalPlotExpressionTests.swift:46:77: error: missing argument for parameter 'independentVariables' in call",
+    "/__w/Axiom/Axiom/Tests/AxiomMathTests/StatisticalPlotExpressionTests.swift:57:51: error: missing argument for parameter 'independentVariables' in call",
+    "/__w/Axiom/Axiom/Tests/AxiomMathTests/StatisticalPlotExpressionTests.swift:61:49: error: cannot infer contextual base in reference to member 'init'",
+    "/__w/Axiom/Axiom/Tests/AxiomMathTests/StatisticalPlotExpressionTests.swift:62:58: error: cannot convert value of type '[Any]' to expected argument type 'Optional<_>'",
+    "/__w/Axiom/Axiom/Tests/AxiomMathTests/StatisticalPlotExpressionTests.swift:62:60: error: type 'Any' has no member 'integer'",
+    "/__w/Axiom/Axiom/Tests/AxiomMathTests/StatisticalPlotExpressionTests.swift:62:73: error: type 'Any' has no member 'integer'",
+    "/__w/Axiom/Axiom/Tests/AxiomMathTests/StatisticalPlotExpressionTests.swift:70:88: error: missing argument for parameter 'independentVariables' in call",
+    "/__w/Axiom/Axiom/Tests/AxiomMathTests/StatisticalPlotExpressionTests.swift:71:44: error: cannot infer key path type from context; consider explicitly specifying a root type",
+    "/__w/Axiom/Axiom/Tests/AxiomMathTests/StatisticalPlotExpressionTests.swift:72:69: error: cannot infer contextual base in reference to member 'statistical2D'"
+  ],
+  "caseCount": 27,
+  "cliPassed": 27,
+  "mcpPassed": 27,
+  "oldLazyControlCases": 32,
+  "oldLazyControlPassed": true,
+  "oldFenceCases": 39,
+  "oldFenceCLIPassed": 39,
+  "oldFenceMCPPassed": 39,
+  "fixtureSHA256": "3d73979fa1d67ee8cfdcdcd8f5d36a9debfb369109911a9ebfddbe4f4cb726c2",
+  "binarySHA256": {
+    "axiom": "0b84fa79988d652ae7253ae23327c20fa1048b35269a59c135628995a53d00ac",
+    "axiom-mcp": "8d0c05001d0fbbba322b776a2360eac9e1ff2f75027f4720670c1cfcdb0d5166"
+  },
+  "adjacentResourceSHA256": {
+    "Axiom_AxiomDocument.resources/function-plugin.schema.json": "a72a2b298e8de0329c8be5a479232ad7c3ddf2e5e159c4a00813c6562c0d9b32",
+    "Axiom_AxiomDocument.resources/geometry.schema.json": "c2cf45e02d93dfedb2e75f195f3920d266a1c790f08ca8fc411d00fa0d5f6637",
+    "Axiom_AxiomDocument.resources/plot-series.schema.json": "6d275f22b0542fd0d5043240153ce7fbdf817ffd0baf8d3c68a27d77337f7f87",
+    "Axiom_AxiomDocument.resources/strokes.schema.json": "cea241c32454bcd975734b93ce1d9ecf42466382c6016609e05a3e881e21183f",
+    "Axiom_AxiomDocument.resources/workspace.schema.json": "0d081bb1ff3485c8fb3bf0e1c4a66ea18067a9e0a24504a2c6e85f8112d7f73d",
+    "Axiom_AxiomVersion.resources/Version.json": "828949348aab96e98cec5d68b306205b91d3a11aad9be4227abefe16e3aaada8"
+  },
+  "version": {
+    "build": "66",
+    "displayName": "Axiom 0.1.0 Beta 1",
+    "version": "0.1.0-beta.1"
+  },
+  "verificationIssues": [],
+  "receiptTransport": {
+    "excludedLines": [
+      "Traceback (most recent call last):",
+      "  File \"<stdin>\", line 16, in <module>",
+      "  File \"/usr/lib/python3.12/xml/etree/ElementTree.py\", line 1204, in parse",
+      "    tree.parse(source, parser)",
+      "  File \"/usr/lib/python3.12/xml/etree/ElementTree.py\", line 558, in parse",
+      "    source = open(source, \"rb\")",
+      "             ^^^^^^^^^^^^^^^^^^",
+      "FileNotFoundError: [Errno 2] No such file or directory: 'artifacts/statistical-plot-expressions/tests.xml'"
+    ],
+    "reason": "The XML FileNotFoundError traceback from the failed test-build gate interleaved with buffered receipt stdout. Complete original log is retained."
+  },
+  "artifact": {
+    "id": 18322166955,
+    "name": "StatisticalPlotExpressions-922147831e18e6c345ad062b5b750b3a8e126a69",
+    "size_in_bytes": 122076,
+    "url": "https://api.github.com/repos/airanluo-dot/Axiom/actions/artifacts/18322166955",
+    "archive_download_url": "https://api.github.com/repos/airanluo-dot/Axiom/actions/artifacts/18322166955/zip",
+    "expired": false,
+    "created_at": "2026-12-31T10:20:51Z",
+    "expires_at": "2027-01-14T10:20:50Z",
+    "updated_at": "2026-12-31T10:20:51Z",
+    "digest": "sha256:7403dc4f6e934d5ddfa2006fa8b19a91e46fe4c78cfe74636ae13a5225ef1fcd",
+    "workflow_run": {
+      "id": 52946733974,
+      "repository_id": 1518101032,
+      "head_repository_id": 1518101032,
+      "head_branch": "codex/statistical-plot-expressions-20261231",
+      "head_sha": "922147831e18e6c345ad062b5b750b3a8e126a69"
+    }
+  },
+  "nativeUIExecuted": false,
+  "nativePixelsInspected": false,
+  "releaseAcceptance": "pending"
+}

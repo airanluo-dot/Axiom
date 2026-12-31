@@ -1,0 +1,2520 @@
+{
+  "schemaVersion": 1,
+  "sourceCommit": "1d0745ae81c70933db1561661dfa92bdc8ed5745",
+  "sourceFingerprint": "9fd44a8aa7817d43f5826e749b760906cfeb98e23df8dd398f22439124452971",
+  "version": {
+    "major": 0,
+    "minor": 1,
+    "patch": 0,
+    "prerelease": [
+      "beta",
+      "1"
+    ],
+    "build": 58,
+    "product": "Axiom",
+    "marketing": "0.1.0",
+    "semver": "0.1.0-beta.1",
+    "tag": "v0.1.0-beta.1",
+    "title": "Axiom 0.1.0 Beta 1",
+    "channel": "beta"
+  },
+  "status": "native-failed-one-original-stroke-text-candidate-assertion",
+  "scope": "Original completed full native job only, with the separate focused queue result referenced below. These are fixture and automated results, not complete feature, general OCR or physical UI acceptance.",
+  "workflow": {
+    "id": 52898681523,
+    "html_url": "https://github.com/airanluo-dot/Axiom/actions/runs/52898681523",
+    "head_sha": "1d0745ae81c70933db1561661dfa92bdc8ed5745",
+    "run_attempt": 1,
+    "status": "completed",
+    "conclusion": "failure",
+    "created_at": "2026-12-31T04:06:04Z",
+    "updated_at": "2026-12-31T04:43:35Z"
+  },
+  "nativeJob": {
+    "id": 163767874247,
+    "run_id": 52898681523,
+    "workflow_name": "Verify native Axiom",
+    "head_branch": "main",
+    "run_url": "https://api.github.com/repos/airanluo-dot/Axiom/actions/runs/52898681523",
+    "run_attempt": 1,
+    "node_id": "CR_kwDOWnxiKM8AAAAmIVNyxw",
+    "head_sha": "1d0745ae81c70933db1561661dfa92bdc8ed5745",
+    "url": "https://api.github.com/repos/airanluo-dot/Axiom/actions/jobs/163767874247",
+    "html_url": "https://github.com/airanluo-dot/Axiom/actions/runs/52898681523/job/163767874247",
+    "status": "completed",
+    "conclusion": "failure",
+    "created_at": "2026-12-31T04:06:04Z",
+    "started_at": "2026-12-31T04:16:16Z",
+    "completed_at": "2026-12-31T04:43:34Z",
+    "name": "native",
+    "steps": [
+      {
+        "name": "Set up job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 1,
+        "started_at": "2026-12-31T04:16:17Z",
+        "completed_at": "2026-12-31T04:16:18Z"
+      },
+      {
+        "name": "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 2,
+        "started_at": "2026-12-31T04:16:18Z",
+        "completed_at": "2026-12-31T04:16:22Z"
+      },
+      {
+        "name": "Run actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 3,
+        "started_at": "2026-12-31T04:16:22Z",
+        "completed_at": "2026-12-31T04:16:23Z"
+      },
+      {
+        "name": "Confirm native SDK and version metadata",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 4,
+        "started_at": "2026-12-31T04:16:23Z",
+        "completed_at": "2026-12-31T04:26:17Z"
+      },
+      {
+        "name": "Verify native arithmetic ABI independently",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 5,
+        "started_at": "2026-12-31T04:26:17Z",
+        "completed_at": "2026-12-31T04:26:20Z"
+      },
+      {
+        "name": "Verify installed polynomial factor ABI independently",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 6,
+        "started_at": "2026-12-31T04:26:20Z",
+        "completed_at": "2026-12-31T04:26:23Z"
+      },
+      {
+        "name": "Save verified native dependencies",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 7,
+        "started_at": "2026-12-31T04:26:23Z",
+        "completed_at": "2026-12-31T04:26:33Z"
+      },
+      {
+        "name": "Run actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 8,
+        "started_at": "2026-12-31T04:26:33Z",
+        "completed_at": "2026-12-31T04:26:37Z"
+      },
+      {
+        "name": "Prepare verified offline formula model",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 9,
+        "started_at": "2026-12-31T04:26:37Z",
+        "completed_at": "2026-12-31T04:26:39Z"
+      },
+      {
+        "name": "Save verified formula sources",
+        "status": "completed",
+        "conclusion": "skipped",
+        "number": 10,
+        "started_at": "2026-12-31T04:26:39Z",
+        "completed_at": "2026-12-31T04:26:39Z"
+      },
+      {
+        "name": "Build actual Apple Silicon distribution",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 11,
+        "started_at": "2026-12-31T04:26:39Z",
+        "completed_at": "2026-12-31T04:37:03Z"
+      },
+      {
+        "name": "Mathematical and document correctness",
+        "status": "completed",
+        "conclusion": "failure",
+        "number": 12,
+        "started_at": "2026-12-31T04:37:03Z",
+        "completed_at": "2026-12-31T04:41:32Z"
+      },
+      {
+        "name": "Isolate native pen conversion and rasterization",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 13,
+        "started_at": "2026-12-31T04:41:32Z",
+        "completed_at": "2026-12-31T04:41:43Z"
+      },
+      {
+        "name": "Preserve native process failure diagnostics",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 14,
+        "started_at": "2026-12-31T04:41:43Z",
+        "completed_at": "2026-12-31T04:41:44Z"
+      },
+      {
+        "name": "CLI and MCP interoperability",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 15,
+        "started_at": "2026-12-31T04:41:44Z",
+        "completed_at": "2026-12-31T04:42:34Z"
+      },
+      {
+        "name": "Verify relocated native helpers",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 16,
+        "started_at": "2026-12-31T04:42:34Z",
+        "completed_at": "2026-12-31T04:42:36Z"
+      },
+      {
+        "name": "Launch app process",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 17,
+        "started_at": "2026-12-31T04:42:36Z",
+        "completed_at": "2026-12-31T04:42:40Z"
+      },
+      {
+        "name": "Verify relocated offline formula recognition",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 18,
+        "started_at": "2026-12-31T04:42:40Z",
+        "completed_at": "2026-12-31T04:43:11Z"
+      },
+      {
+        "name": "Isolate packaged handwriting failures and retain stopped stacks",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 19,
+        "started_at": "2026-12-31T04:43:11Z",
+        "completed_at": "2026-12-31T04:43:22Z"
+      },
+      {
+        "name": "Preserve final native and helper process failure diagnostics",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 20,
+        "started_at": "2026-12-31T04:43:22Z",
+        "completed_at": "2026-12-31T04:43:22Z"
+      },
+      {
+        "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 21,
+        "started_at": "2026-12-31T04:43:22Z",
+        "completed_at": "2026-12-31T04:43:25Z"
+      },
+      {
+        "name": "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 42,
+        "started_at": "2026-12-31T04:43:25Z",
+        "completed_at": "2026-12-31T04:43:26Z"
+      },
+      {
+        "name": "Complete job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 43,
+        "started_at": "2026-12-31T04:43:26Z",
+        "completed_at": "2026-12-31T04:43:32Z"
+      }
+    ],
+    "check_run_url": "https://api.github.com/repos/airanluo-dot/Axiom/check-runs/163767874247",
+    "labels": [
+      "xcode-27"
+    ],
+    "runner_id": 1000007926,
+    "runner_name": "GitHub Actions 1000007926",
+    "runner_group_id": 0,
+    "runner_group_name": "GitHub Actions"
+  },
+  "environment": {
+    "system": "Darwin",
+    "osVersion": "27.0.1",
+    "architecture": "arm64",
+    "xcode": "27.1",
+    "sdkVersion": "27.0"
+  },
+  "nativeTests": {
+    "xctest": {
+      "artifactPath": "artifacts/native-tests.xml",
+      "total": 967,
+      "failed": 0,
+      "skipped": 0,
+      "passed": 967,
+      "failures": [],
+      "sha256": "554658726604954485a0bf475ea622c259340a324fe7331cb235a045a45a6958"
+    },
+    "swiftTesting": {
+      "artifactPath": "artifacts/native-tests-swift-testing.xml",
+      "total": 109,
+      "failed": 1,
+      "skipped": 0,
+      "passed": 108,
+      "failures": [
+        {
+          "name": "nativeHandwrittenFractionRetainsRealStrokeEvidenceThroughExplicitCorrection()",
+          "class": "AxiomRecognitionTests",
+          "issues": [
+            {
+              "type": "failure",
+              "message": "Expectation failed: result.layoutCandidates?.first { $0.kind == \"fraction\" } (error)",
+              "text": null
+            }
+          ]
+        }
+      ],
+      "sha256": "15fbba6036bcce00d4ede606fc3967f34a43a6558c7f5a11201dc3b122da53f1"
+    },
+    "independentRasterSwiftTesting": {
+      "artifactPath": "artifacts/recognition-check/raster-tests-swift-testing.xml",
+      "total": 1,
+      "failed": 0,
+      "skipped": 0,
+      "passed": 1,
+      "failures": [],
+      "sha256": "6c6cd35ada9dacce365acb6dcbcbc7d9b997882d653bad0caa1585e29b20e42c"
+    }
+  },
+  "firstRemainingFailure": {
+    "test": "nativeHandwrittenFractionRetainsRealStrokeEvidenceThroughExplicitCorrection()",
+    "location": "Tests/AxiomRecognitionTests/NativeStrokeRecognitionTests.swift:52",
+    "failedExpectation": "result.layoutCandidates?.first { $0.kind == \"fraction\" }",
+    "firstNoResultLayer": "PencilKit.PKStrokeRecognizer recognizedText returned nil for the full drawing and each of its three actual stroke subsets. The retained layout therefore contains no text tokens or fraction candidate.",
+    "engineVersion": "PencilKit.PKStrokeRecognizer 9",
+    "source": "pencilkit-strokes",
+    "primaryText": "",
+    "wholeTextReturned": false,
+    "queriedGroupCount": 3,
+    "nilGroupCount": 3,
+    "tokenCount": 0,
+    "candidateCount": 0,
+    "rawResultPath": "artifacts/recognition/handwriting-fraction.result.json",
+    "originalAssertionPreserved": true
+  },
+  "nativeHostReceipts": [
+    {
+      "artifactPath": "artifacts/native-test-host/20261231T043703.831309Z/Results.json",
+      "sha256": "a0699ac9a8258b9b9463dae920a33aff30cb4024efb851c4a16864a41bb99e5a",
+      "sourceCommit": "1d0745ae81c70933db1561661dfa92bdc8ed5745",
+      "status": "failed",
+      "exitCode": 1,
+      "sdk": {
+        "name": "macosx",
+        "path": "/Applications/Xcode_27.1.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk",
+        "version": "27.0"
+      },
+      "testArguments": [
+        "--parallel",
+        "--xunit-output",
+        "artifacts/native-tests.xml"
+      ],
+      "swiftTestExitCode": 1,
+      "identifiedHostActuallyUsed": true,
+      "host": {
+        "path": "/Users/runner/work/Axiom/Axiom/.build/NativeTestHost/bin/swiftpm-testing-helper",
+        "sha256": "cb13fb8bb5b2f939442972119cfc6dcbb14630d511c78922d3eb60cd099fb50b",
+        "sourceSHA256": "2587d20a361370d04057f7dbb67d079a60ac6b4218d0c7a5c3f53d54b47c579c",
+        "infoSHA256": "df0b79825975bd16a2442a26b6ed6aa64b20fe4154bc7fb4a31316c05a529348",
+        "identity": {
+          "bundleIdentifier": "io.github.airanluo-dot.Axiom.native-test-host",
+          "processID": 66189
+        },
+        "toolset": "/Users/runner/work/Axiom/Axiom/.build/NativeTestHost/toolset.json",
+        "toolsetSHA256": "d62f973adaf029e6433e104381402b759aadbf11cdf74d6332a4d580c71665c0"
+      },
+      "processCount": 9,
+      "hostedProcesses": [
+        {
+          "schemaVersion": 1,
+          "bundleIdentifier": "io.github.airanluo-dot.Axiom.native-test-host",
+          "processID": 75552,
+          "testEntryPointLoaded": true
+        },
+        {
+          "schemaVersion": 1,
+          "bundleIdentifier": "io.github.airanluo-dot.Axiom.native-test-host",
+          "processID": 75577,
+          "testEntryPointLoaded": true
+        },
+        {
+          "schemaVersion": 1,
+          "bundleIdentifier": "io.github.airanluo-dot.Axiom.native-test-host",
+          "processID": 77053,
+          "testEntryPointLoaded": true
+        },
+        {
+          "schemaVersion": 1,
+          "bundleIdentifier": "io.github.airanluo-dot.Axiom.native-test-host",
+          "processID": 77085,
+          "testEntryPointLoaded": true
+        },
+        {
+          "schemaVersion": 1,
+          "bundleIdentifier": "io.github.airanluo-dot.Axiom.native-test-host",
+          "processID": 77106,
+          "testEntryPointLoaded": true
+        },
+        {
+          "schemaVersion": 1,
+          "bundleIdentifier": "io.github.airanluo-dot.Axiom.native-test-host",
+          "processID": 77126,
+          "testEntryPointLoaded": true
+        },
+        {
+          "schemaVersion": 1,
+          "bundleIdentifier": "io.github.airanluo-dot.Axiom.native-test-host",
+          "processID": 77147,
+          "testEntryPointLoaded": true
+        },
+        {
+          "schemaVersion": 1,
+          "bundleIdentifier": "io.github.airanluo-dot.Axiom.native-test-host",
+          "processID": 77166,
+          "testEntryPointLoaded": true
+        },
+        {
+          "schemaVersion": 1,
+          "bundleIdentifier": "io.github.airanluo-dot.Axiom.native-test-host",
+          "processID": 77192,
+          "testEntryPointLoaded": true
+        }
+      ]
+    },
+    {
+      "artifactPath": "artifacts/native-test-host/20261231T044133.188547Z/Results.json",
+      "sha256": "c4bc0e607a7bf393c3b3224400626fef56f966f8ae06040680d85ffe97474452",
+      "sourceCommit": "1d0745ae81c70933db1561661dfa92bdc8ed5745",
+      "status": "passed",
+      "exitCode": 0,
+      "sdk": {
+        "name": "macosx",
+        "path": "/Applications/Xcode_27.1.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk",
+        "version": "27.0"
+      },
+      "testArguments": [
+        "--skip-build",
+        "--filter",
+        "nativeHandwritingRasterizationRetainsSourceCoordinateOrientation",
+        "--xunit-output",
+        "artifacts/recognition-check/raster-tests.xml"
+      ],
+      "swiftTestExitCode": 0,
+      "identifiedHostActuallyUsed": true,
+      "host": {
+        "path": "/Users/runner/work/Axiom/Axiom/.build/NativeTestHost/bin/swiftpm-testing-helper",
+        "sha256": "cb13fb8bb5b2f939442972119cfc6dcbb14630d511c78922d3eb60cd099fb50b",
+        "sourceSHA256": "2587d20a361370d04057f7dbb67d079a60ac6b4218d0c7a5c3f53d54b47c579c",
+        "infoSHA256": "df0b79825975bd16a2442a26b6ed6aa64b20fe4154bc7fb4a31316c05a529348",
+        "identity": {
+          "bundleIdentifier": "io.github.airanluo-dot.Axiom.native-test-host",
+          "processID": 77444
+        },
+        "toolset": "/Users/runner/work/Axiom/Axiom/.build/NativeTestHost/toolset.json",
+        "toolsetSHA256": "d62f973adaf029e6433e104381402b759aadbf11cdf74d6332a4d580c71665c0"
+      },
+      "processCount": 9,
+      "hostedProcesses": [
+        {
+          "schemaVersion": 1,
+          "bundleIdentifier": "io.github.airanluo-dot.Axiom.native-test-host",
+          "processID": 77768,
+          "testEntryPointLoaded": true
+        },
+        {
+          "schemaVersion": 1,
+          "bundleIdentifier": "io.github.airanluo-dot.Axiom.native-test-host",
+          "processID": 77775,
+          "testEntryPointLoaded": true
+        },
+        {
+          "schemaVersion": 1,
+          "bundleIdentifier": "io.github.airanluo-dot.Axiom.native-test-host",
+          "processID": 77874,
+          "testEntryPointLoaded": true
+        },
+        {
+          "schemaVersion": 1,
+          "bundleIdentifier": "io.github.airanluo-dot.Axiom.native-test-host",
+          "processID": 77905,
+          "testEntryPointLoaded": true
+        },
+        {
+          "schemaVersion": 1,
+          "bundleIdentifier": "io.github.airanluo-dot.Axiom.native-test-host",
+          "processID": 77928,
+          "testEntryPointLoaded": true
+        },
+        {
+          "schemaVersion": 1,
+          "bundleIdentifier": "io.github.airanluo-dot.Axiom.native-test-host",
+          "processID": 77950,
+          "testEntryPointLoaded": true
+        },
+        {
+          "schemaVersion": 1,
+          "bundleIdentifier": "io.github.airanluo-dot.Axiom.native-test-host",
+          "processID": 77975,
+          "testEntryPointLoaded": true
+        },
+        {
+          "schemaVersion": 1,
+          "bundleIdentifier": "io.github.airanluo-dot.Axiom.native-test-host",
+          "processID": 77995,
+          "testEntryPointLoaded": true
+        },
+        {
+          "schemaVersion": 1,
+          "bundleIdentifier": "io.github.airanluo-dot.Axiom.native-test-host",
+          "processID": 78022,
+          "testEntryPointLoaded": true
+        }
+      ]
+    }
+  ],
+  "pixelRegistration": [
+    {
+      "artifactPath": "artifacts/formula-recognition/handwriting-fraction.pixel-registration.json",
+      "samples": 27,
+      "originalLocationInk": 27,
+      "reflectedLocationInk": 19
+    },
+    {
+      "artifactPath": "artifacts/formula-recognition/handwriting-raster-isolated.pixel-registration.json",
+      "samples": 27,
+      "originalLocationInk": 27,
+      "reflectedLocationInk": 19
+    }
+  ],
+  "validatedDrawingFormulaFixture": {
+    "source": "coreml-formula-drawing",
+    "engineVersion": "CoreML PP-FormulaNet_plus-L a994339cda5fe6ba90170981219395dfb025332b",
+    "rawLaTeX": "\\frac { 2 } { 3 }",
+    "formulaComplete": true,
+    "rawTokenIDs": [
+      82,
+      707,
+      243,
+      113,
+      243,
+      40,
+      243,
+      115,
+      243,
+      113,
+      243,
+      41,
+      243,
+      115,
+      2
+    ],
+    "originalStrokeCount": 3,
+    "originalPointCount": 27,
+    "originalCanonicalDrawingSHA256": "dd9b2b9e5e5e065cdfe2853095582cd205a76e09ccf10f32fbe4dc366763bad9",
+    "derivedPNGPath": "artifacts/formula-recognition/handwriting-raster-isolated.png",
+    "derivedPNGBytes": 8945,
+    "derivedPNGSHA256": "cd9fd60b087c08c0a7268d535fd992236914e668d6838d38ca3de5af634c878f",
+    "rawResultPath": "artifacts/formula-recognition/handwriting-fraction.formula-result.json",
+    "scope": "One existing synthetic three-stroke fraction, 27 original points. Native rasterization, archive, original drawing and real model output are preserved. It is not broad handwriting acceptance."
+  },
+  "relocatedFormulaVerification": {
+    "artifactPath": "artifacts/formula-recognition-bundle/Results.json",
+    "status": "passed",
+    "uniqueImageInputs": 6,
+    "singleFormulaImageInputs": 4,
+    "uniqueDrawingInputs": 1,
+    "recognitionChecks": {
+      "passed": 12,
+      "total": 12,
+      "protocols": {
+        "CLI": 6,
+        "MCP": 6
+      },
+      "caseIDs": [
+        "printed-text",
+        "printed-two-dimensional",
+        "swiftmath-cases",
+        "swiftmath-fraction",
+        "swiftmath-indexed-root",
+        "swiftmath-matrix"
+      ]
+    },
+    "mathematicalChecks": {
+      "passed": 20,
+      "total": 20,
+      "protocols": {
+        "CLI": 10,
+        "MCP": 10
+      },
+      "caseIDs": [
+        "swiftmath-cases",
+        "swiftmath-fraction",
+        "swiftmath-indexed-root",
+        "swiftmath-matrix"
+      ]
+    },
+    "incompleteChecks": {
+      "passed": 2,
+      "total": 2,
+      "protocols": {
+        "CLI": 1,
+        "MCP": 1
+      },
+      "caseIDs": []
+    },
+    "drawingRecognitionChecks": {
+      "passed": 2,
+      "total": 2,
+      "protocols": {
+        "CLI": 1,
+        "MCP": 1
+      },
+      "caseIDs": [
+        "handwriting-fraction"
+      ]
+    },
+    "drawingMathematicalChecks": {
+      "passed": 4,
+      "total": 4,
+      "protocols": {
+        "CLI": 2,
+        "MCP": 2
+      },
+      "caseIDs": [
+        "handwriting-fraction"
+      ]
+    },
+    "combinedNormalRecognitionChecks": 14,
+    "combinedMathematicalChecks": 24,
+    "interpretation": "Six image fixtures produce 12 protocol checks; four single-formula images produce 20 parse/evaluate checks. One original handwriting drawing produces two recognition checks and four parse/evaluate checks. Two bounded truncation checks intentionally perform no evaluation.",
+    "physicalAcceptance": "not-established",
+    "handwritingAcceptance": "not-established",
+    "generalRecognitionAccuracy": "not-established"
+  },
+  "independentHelperDiagnostics": {
+    "artifactPath": "artifacts/handwriting-diagnostics/Results.json",
+    "status": "processes-completed",
+    "processes": [
+      {
+        "name": "stroke-text-cli",
+        "protocol": "CLI",
+        "exitCode": 0,
+        "source": "pencilkit-strokes",
+        "text": "",
+        "rawLaTeX": null,
+        "formulaComplete": null,
+        "layoutCandidateCount": 0,
+        "wholeTextReturned": false,
+        "nilStrokeSubsetCount": 3,
+        "observedMainBundleIdentifiers": [
+          "io.github.airanluo-dot.Axiom.cli"
+        ],
+        "stageEventCount": 31,
+        "lastStageEvent": {
+          "state": "end",
+          "uptimeSeconds": 1699.9807097083335,
+          "stage": "strokes.subset",
+          "mainThread": false,
+          "mainBundleIdentifier": "io.github.airanluo-dot.Axiom.cli",
+          "details": {
+            "index": "2",
+            "returnedText": "false"
+          },
+          "processID": 81724
+        }
+      },
+      {
+        "name": "stroke-text-mcp",
+        "protocol": "MCP",
+        "exitCode": 0,
+        "source": "pencilkit-strokes",
+        "text": "",
+        "rawLaTeX": null,
+        "formulaComplete": null,
+        "layoutCandidateCount": 0,
+        "wholeTextReturned": false,
+        "nilStrokeSubsetCount": 3,
+        "observedMainBundleIdentifiers": [
+          "io.github.airanluo-dot.Axiom.mcp"
+        ],
+        "stageEventCount": 31,
+        "lastStageEvent": {
+          "mainBundleIdentifier": "io.github.airanluo-dot.Axiom.mcp",
+          "mainThread": false,
+          "state": "end",
+          "stage": "strokes.subset",
+          "processID": 81725,
+          "uptimeSeconds": 1700.0838144583333,
+          "details": {
+            "index": "2",
+            "returnedText": "false"
+          }
+        }
+      },
+      {
+        "name": "stroke-formula-cli",
+        "protocol": "CLI",
+        "exitCode": 0,
+        "source": "coreml-formula-drawing",
+        "text": "\\frac { 2 } { 3 }",
+        "rawLaTeX": "\\frac { 2 } { 3 }",
+        "formulaComplete": true,
+        "layoutCandidateCount": 0,
+        "wholeTextReturned": null,
+        "nilStrokeSubsetCount": 0,
+        "observedMainBundleIdentifiers": [
+          "io.github.airanluo-dot.Axiom.cli"
+        ],
+        "stageEventCount": 83,
+        "lastStageEvent": {
+          "processID": 81726,
+          "stage": "drawing.inference",
+          "details": {},
+          "state": "end",
+          "mainBundleIdentifier": "io.github.airanluo-dot.Axiom.cli",
+          "mainThread": false,
+          "uptimeSeconds": 1703.4617111250002
+        }
+      },
+      {
+        "name": "stroke-formula-mcp",
+        "protocol": "MCP",
+        "exitCode": 0,
+        "source": "coreml-formula-drawing",
+        "text": "\\frac { 2 } { 3 }",
+        "rawLaTeX": "\\frac { 2 } { 3 }",
+        "formulaComplete": true,
+        "layoutCandidateCount": 0,
+        "wholeTextReturned": null,
+        "nilStrokeSubsetCount": 0,
+        "observedMainBundleIdentifiers": [
+          "io.github.airanluo-dot.Axiom.mcp"
+        ],
+        "stageEventCount": 83,
+        "lastStageEvent": {
+          "processID": 82095,
+          "mainThread": false,
+          "state": "end",
+          "details": {},
+          "stage": "drawing.inference",
+          "uptimeSeconds": 1706.79119575,
+          "mainBundleIdentifier": "io.github.airanluo-dot.Axiom.mcp"
+        }
+      },
+      {
+        "name": "derived-image-formula-cli",
+        "protocol": "CLI",
+        "exitCode": 0,
+        "source": "coreml-formula-image",
+        "text": "\\frac { 2 } { 3 }",
+        "rawLaTeX": "\\frac { 2 } { 3 }",
+        "formulaComplete": true,
+        "layoutCandidateCount": 0,
+        "wholeTextReturned": null,
+        "nilStrokeSubsetCount": 0,
+        "observedMainBundleIdentifiers": [
+          "io.github.airanluo-dot.Axiom.cli"
+        ],
+        "stageEventCount": 48,
+        "lastStageEvent": {
+          "processID": 82116,
+          "stage": "formula.review",
+          "mainBundleIdentifier": "io.github.airanluo-dot.Axiom.cli",
+          "uptimeSeconds": 1708.4429309166667,
+          "details": {},
+          "state": "end",
+          "mainThread": false
+        }
+      },
+      {
+        "name": "derived-image-formula-mcp",
+        "protocol": "MCP",
+        "exitCode": 0,
+        "source": "coreml-formula-image",
+        "text": "\\frac { 2 } { 3 }",
+        "rawLaTeX": "\\frac { 2 } { 3 }",
+        "formulaComplete": true,
+        "layoutCandidateCount": 0,
+        "wholeTextReturned": null,
+        "nilStrokeSubsetCount": 0,
+        "observedMainBundleIdentifiers": [
+          "io.github.airanluo-dot.Axiom.mcp"
+        ],
+        "stageEventCount": 48,
+        "lastStageEvent": {
+          "details": {},
+          "state": "end",
+          "uptimeSeconds": 1709.7400677500002,
+          "mainThread": false,
+          "mainBundleIdentifier": "io.github.airanluo-dot.Axiom.mcp",
+          "stage": "formula.review",
+          "processID": 82118
+        }
+      }
+    ],
+    "processFailures": [],
+    "scope": "All six actual processes exited zero. The two PencilKit text requests still return nil/empty candidates; the four formula requests return the same real LaTeX from the original strokes or their unchanged derived PNG. Process completion alone is not recognition acceptance."
+  },
+  "independentReferences": {
+    "passed": true,
+    "suiteCount": 20,
+    "results": [
+      {
+        "script": "script/test_interfaces.py",
+        "command": [
+          "/opt/homebrew/opt/python@3.15/bin/python3.15",
+          "/Users/runner/work/Axiom/Axiom/script/test_interfaces.py"
+        ],
+        "exitCode": 0,
+        "elapsedSeconds": 12.57832150000013,
+        "log": "artifacts/protocol/reference-logs/test_interfaces.log",
+        "logSHA256": "bda8a4a60ed9a1213c557380eb6e8204db2565eb948f57cc61b80fab92bf1241"
+      },
+      {
+        "script": "script/test_precision_reference.py",
+        "command": [
+          "/opt/homebrew/opt/python@3.15/bin/python3.15",
+          "/Users/runner/work/Axiom/Axiom/script/test_precision_reference.py"
+        ],
+        "exitCode": 0,
+        "elapsedSeconds": 6.4396146249998765,
+        "log": "artifacts/protocol/reference-logs/test_precision_reference.log",
+        "logSHA256": "a7c781c1f7dd6e3914c6a3951483ec464c351621e727bee563b6d684d7b020c3"
+      },
+      {
+        "script": "script/test_linear_algebra_reference.py",
+        "command": [
+          "/opt/homebrew/opt/python@3.15/bin/python3.15",
+          "/Users/runner/work/Axiom/Axiom/script/test_linear_algebra_reference.py"
+        ],
+        "exitCode": 0,
+        "elapsedSeconds": 5.875774167000145,
+        "log": "artifacts/protocol/reference-logs/test_linear_algebra_reference.log",
+        "logSHA256": "415a7d8621a59bbb8ddb072243f6d3b65653edb54a0367a1c0671bfe6b5b2ba5"
+      },
+      {
+        "script": "script/test_distribution_moments_reference.py",
+        "command": [
+          "/opt/homebrew/opt/python@3.15/bin/python3.15",
+          "/Users/runner/work/Axiom/Axiom/script/test_distribution_moments_reference.py"
+        ],
+        "exitCode": 0,
+        "elapsedSeconds": 4.929535417000125,
+        "log": "artifacts/protocol/reference-logs/test_distribution_moments_reference.log",
+        "logSHA256": "10b7618ff89ee67bb7bddb91b6102e495186b73ad2b6849874ffcb5eb8652ea0"
+      },
+      {
+        "script": "script/test_distribution_density_reference.py",
+        "command": [
+          "/opt/homebrew/opt/python@3.15/bin/python3.15",
+          "/Users/runner/work/Axiom/Axiom/script/test_distribution_density_reference.py"
+        ],
+        "exitCode": 0,
+        "elapsedSeconds": 0.564030042000013,
+        "log": "artifacts/protocol/reference-logs/test_distribution_density_reference.log",
+        "logSHA256": "27d97d783b96a4aca96da983c7380221acc3aa28aa68bed706cf442005c0b23d"
+      },
+      {
+        "script": "script/test_formula_context_reference.py",
+        "command": [
+          "/opt/homebrew/opt/python@3.15/bin/python3.15",
+          "/Users/runner/work/Axiom/Axiom/script/test_formula_context_reference.py"
+        ],
+        "exitCode": 0,
+        "elapsedSeconds": 5.35632591600006,
+        "log": "artifacts/protocol/reference-logs/test_formula_context_reference.log",
+        "logSHA256": "44dd81f46652d4304967159605456ec9af82b40505071b1959b379829097634b"
+      },
+      {
+        "script": "script/test_recognized_latex_reference.py",
+        "command": [
+          "/opt/homebrew/opt/python@3.15/bin/python3.15",
+          "/Users/runner/work/Axiom/Axiom/script/test_recognized_latex_reference.py"
+        ],
+        "exitCode": 0,
+        "elapsedSeconds": 0.4271341669998492,
+        "log": "artifacts/protocol/reference-logs/test_recognized_latex_reference.log",
+        "logSHA256": "cf91067d0592583e1d81240d8765b212f630ef44799a8e34ed54824b27a1bb3b"
+      },
+      {
+        "script": "script/test_scope_boundary_reference.py",
+        "command": [
+          "/opt/homebrew/opt/python@3.15/bin/python3.15",
+          "/Users/runner/work/Axiom/Axiom/script/test_scope_boundary_reference.py"
+        ],
+        "exitCode": 0,
+        "elapsedSeconds": 0.9945443750000322,
+        "log": "artifacts/protocol/reference-logs/test_scope_boundary_reference.log",
+        "logSHA256": "c557351723cd0a6782f8b24ffcd7b442d502ef74471db8c24cdcbf3e7838b577"
+      },
+      {
+        "script": "script/test_exact_geometry_reference.py",
+        "command": [
+          "/opt/homebrew/opt/python@3.15/bin/python3.15",
+          "/Users/runner/work/Axiom/Axiom/script/test_exact_geometry_reference.py"
+        ],
+        "exitCode": 0,
+        "elapsedSeconds": 0.3289449169999443,
+        "log": "artifacts/protocol/reference-logs/test_exact_geometry_reference.log",
+        "logSHA256": "d34333dc55f012a695b9b3136bf0c444aa653ec90d59bdd6bfc634f9796f7525"
+      },
+      {
+        "script": "script/test_complex_hyperbolic_reference.py",
+        "command": [
+          "/opt/homebrew/opt/python@3.15/bin/python3.15",
+          "/Users/runner/work/Axiom/Axiom/script/test_complex_hyperbolic_reference.py"
+        ],
+        "exitCode": 0,
+        "elapsedSeconds": 3.8257213750000574,
+        "log": "artifacts/protocol/reference-logs/test_complex_hyperbolic_reference.log",
+        "logSHA256": "4031aeff3475b57b25cefe02f77d2aeefd6a3d559046d1f1c58fbb7fa88fc773"
+      },
+      {
+        "script": "script/test_complex_elementary_reference.py",
+        "command": [
+          "/opt/homebrew/opt/python@3.15/bin/python3.15",
+          "/Users/runner/work/Axiom/Axiom/script/test_complex_elementary_reference.py"
+        ],
+        "exitCode": 0,
+        "elapsedSeconds": 0.8021037920000254,
+        "log": "artifacts/protocol/reference-logs/test_complex_elementary_reference.log",
+        "logSHA256": "6388730d0f9f75b7addd5b1ec7403dcdf1d4f9410fcae26ecd9cd5e87c96f629"
+      },
+      {
+        "script": "script/test_complex_arithmetic_reference.py",
+        "command": [
+          "/opt/homebrew/opt/python@3.15/bin/python3.15",
+          "/Users/runner/work/Axiom/Axiom/script/test_complex_arithmetic_reference.py"
+        ],
+        "exitCode": 0,
+        "elapsedSeconds": 0.3190444169999864,
+        "log": "artifacts/protocol/reference-logs/test_complex_arithmetic_reference.log",
+        "logSHA256": "58b58de40cb8378af3597ff06f1028a7ce12da93deae7c2fa8ad4dd29614b374"
+      },
+      {
+        "script": "script/test_polynomial_factor_reference.py",
+        "command": [
+          "/opt/homebrew/opt/python@3.15/bin/python3.15",
+          "/Users/runner/work/Axiom/Axiom/script/test_polynomial_factor_reference.py"
+        ],
+        "exitCode": 0,
+        "elapsedSeconds": 0.6908256250001159,
+        "log": "artifacts/protocol/reference-logs/test_polynomial_factor_reference.log",
+        "logSHA256": "7edc5fad76ff7f485d5615d0f5ebc7e670096eb52d6738ab6322898c0807f26c"
+      },
+      {
+        "script": "script/test_list_control_reference.py",
+        "command": [
+          "/opt/homebrew/opt/python@3.15/bin/python3.15",
+          "/Users/runner/work/Axiom/Axiom/script/test_list_control_reference.py"
+        ],
+        "exitCode": 0,
+        "elapsedSeconds": 0.4925996249999116,
+        "log": "artifacts/protocol/reference-logs/test_list_control_reference.log",
+        "logSHA256": "da29b0f8d87d607628dddf8f9f788cebdefede50c144e09918dfbb115f94c156"
+      },
+      {
+        "script": "script/test_conditional_component_shapes.py",
+        "command": [
+          "/opt/homebrew/opt/python@3.15/bin/python3.15",
+          "/Users/runner/work/Axiom/Axiom/script/test_conditional_component_shapes.py"
+        ],
+        "exitCode": 0,
+        "elapsedSeconds": 0.5854755410000507,
+        "log": "artifacts/protocol/reference-logs/test_conditional_component_shapes.log",
+        "logSHA256": "ee6cb608940eb82718fe087d88516edf04b06437c2f0ae1311881fa34420d4b1"
+      },
+      {
+        "script": "script/test_nested_control_shapes.py",
+        "command": [
+          "/opt/homebrew/opt/python@3.15/bin/python3.15",
+          "/Users/runner/work/Axiom/Axiom/script/test_nested_control_shapes.py"
+        ],
+        "exitCode": 0,
+        "elapsedSeconds": 0.49016379199997573,
+        "log": "artifacts/protocol/reference-logs/test_nested_control_shapes.log",
+        "logSHA256": "efcd584c647ae47703faf08b4729876aaeedbd4531679e12692ab83496f20ff9"
+      },
+      {
+        "script": "script/test_arc_intersections_reference.py",
+        "command": [
+          "/opt/homebrew/opt/python@3.15/bin/python3.15",
+          "/Users/runner/work/Axiom/Axiom/script/test_arc_intersections_reference.py"
+        ],
+        "exitCode": 0,
+        "elapsedSeconds": 0.7958959590000632,
+        "log": "artifacts/protocol/reference-logs/test_arc_intersections_reference.log",
+        "logSHA256": "7e90a35eff0176ff5c6954e7ec10cdb07e1729678b4e18ef5bc70a1991bb25d1"
+      },
+      {
+        "script": "script/test_conic_precision_reference.py",
+        "command": [
+          "/opt/homebrew/opt/python@3.15/bin/python3.15",
+          "/Users/runner/work/Axiom/Axiom/script/test_conic_precision_reference.py"
+        ],
+        "exitCode": 0,
+        "elapsedSeconds": 0.44797737499993673,
+        "log": "artifacts/protocol/reference-logs/test_conic_precision_reference.log",
+        "logSHA256": "6715b482388c28d61881ae80aa6d4a896e5aa4099a766aa9084c9b1fb0f52456"
+      },
+      {
+        "script": "script/test_small_eigen_reference.py",
+        "command": [
+          "/opt/homebrew/opt/python@3.15/bin/python3.15",
+          "/Users/runner/work/Axiom/Axiom/script/test_small_eigen_reference.py"
+        ],
+        "exitCode": 0,
+        "elapsedSeconds": 0.5358295000000908,
+        "log": "artifacts/protocol/reference-logs/test_small_eigen_reference.log",
+        "logSHA256": "56ca42b8d4c8b4d7f038062a3b065b2fcbe8a08e0d7f4e87a2fa8c300d3f5823"
+      },
+      {
+        "script": "script/test_student_workflow.py",
+        "command": [
+          "/opt/homebrew/opt/python@3.15/bin/python3.15",
+          "/Users/runner/work/Axiom/Axiom/script/test_student_workflow.py",
+          "--output",
+          "/Users/runner/work/Axiom/Axiom/artifacts/student-workflow/runs/624d1ddde0da4d9f8f9ed23c15a36dff"
+        ],
+        "exitCode": 0,
+        "elapsedSeconds": 2.9892577919999894,
+        "log": "artifacts/protocol/reference-logs/test_student_workflow.log",
+        "logSHA256": "a1c5c35e30053d06e1fe3990a8a34d5118b900a4d2628536ca745013c931593e"
+      }
+    ],
+    "artifactPath": "artifacts/protocol/ReferenceSuiteResults.json"
+  },
+  "crashReports": {
+    "schemaVersion": 1,
+    "jobStartUnix": 1798690583.2244747,
+    "collectedAtUTC": "2026-12-31T04:43:22.412004+00:00",
+    "status": "no-matching-report-available",
+    "reports": [],
+    "collectionErrors": [],
+    "scope": "Actual crash diagnostics only. Does not change test outcomes or establish acceptance."
+  },
+  "packagingAndRelocation": {
+    "distributionStep": "success",
+    "relocation": {
+      "status": "passed",
+      "system": "Darwin",
+      "architecture": "arm64",
+      "physicalMacAcceptance": "not-established-by-this-script",
+      "notarization": "not-evaluated",
+      "limitations": [],
+      "environment": {
+        "inheritedKeys": [
+          "HOME",
+          "LANG",
+          "LC_ALL",
+          "LOGNAME",
+          "PATH",
+          "USER"
+        ],
+        "removedLoaderVariableNames": [],
+        "runtimeDiagnosticAddition": {
+          "DYLD_PRINT_LIBRARIES": "1"
+        }
+      },
+      "expectedVersion": {
+        "major": 0,
+        "minor": 1,
+        "patch": 0,
+        "prerelease": [
+          "beta",
+          "1"
+        ],
+        "build": 58,
+        "product": "Axiom"
+      },
+      "bundleInfo": {
+        "CFBundleIdentifier": "io.github.airanluo-dot.Axiom",
+        "CFBundleVersion": "58",
+        "CFBundleShortVersionString": "0.1.0"
+      },
+      "signature": {
+        "details": "Executable=/private/tmp/axiom-relocation-v9udcu_e/Axiom.app/Contents/MacOS/Axiom\nIdentifier=io.github.airanluo-dot.Axiom\nFormat=app bundle with Mach-O thin (arm64)\nCodeDirectory v=20400 size=49973 flags=0x2(adhoc) hashes=1555+3 location=embedded\nVersionPlatform=1\nVersionMin=1769472\nVersionSDK=1769472\nHash type=sha256 size=32\nCandidateCDHash sha256=a3601156f71f2fa6064c9030468ac67af15b9d48\nCandidateCDHashFull sha256=a3601156f71f2fa6064c9030468ac67af15b9d48ec8331c9c1725ad7d21572ae\nHash choices=sha256\nCMSDigest=a3601156f71f2fa6064c9030468ac67af15b9d48ec8331c9c1725ad7d21572ae\nCMSDigestType=2\nExecutable Segment base=0\nExecutable Segment limit=11354112\nExecutable Segment flags=0x1\nPage size=16384\nCDHash=a3601156f71f2fa6064c9030468ac67af15b9d48\nSignature=adhoc\nInfo.plist entries=30\nTeamIdentifier=not set\nSealed Resources version=2 rules=13 files=275\nInternal requirements count=0 size=12\nTotal signatures=1\nChosen signature=1\n",
+        "displayExitCode": 0,
+        "kind": "ad-hoc",
+        "deepStrictVerificationPassed": true
+      },
+      "cliVersion": {
+        "build": "58",
+        "displayName": "Axiom 0.1.0 Beta 1",
+        "version": "0.1.0-beta.1"
+      },
+      "documentSchemaResourceVerified": true,
+      "factorizationCheck": {
+        "fixtureID": "original-x4-plus4",
+        "expectedContent": "1",
+        "expectedFactors": [
+          {
+            "coefficients": [
+              "2",
+              "-2",
+              "1"
+            ],
+            "multiplicity": 1
+          },
+          {
+            "coefficients": [
+              "2",
+              "2",
+              "1"
+            ],
+            "multiplicity": 1
+          }
+        ],
+        "observed": {
+          "content": "1",
+          "factors": [
+            {
+              "coefficients": [
+                "2",
+                "-2",
+                "1"
+              ],
+              "multiplicity": 1
+            },
+            {
+              "coefficients": [
+                "2",
+                "2",
+                "1"
+              ],
+              "multiplicity": 1
+            }
+          ]
+        },
+        "independentExactProductVerified": true
+      },
+      "nativeMath": {
+        "elementaryLibrary": "MPFR",
+        "elementaryThreadLocalState": true,
+        "elementaryVersion": "4.2.2",
+        "integerLibrary": "GMP",
+        "integerVersion": "6.3.0",
+        "polynomialFactorLibrary": "FLINT",
+        "polynomialFactorVersion": "3.6.0",
+        "polynomialLibrary": "SymEngine",
+        "polynomialVersion": "0.16.1"
+      },
+      "dyldObservedMathImages": [
+        "/private/tmp/axiom-relocation-v9udcu_e/Axiom.app/Contents/Frameworks/libflint.24.0.dylib",
+        "/private/tmp/axiom-relocation-v9udcu_e/Axiom.app/Contents/Frameworks/libgmp.10.dylib",
+        "/private/tmp/axiom-relocation-v9udcu_e/Axiom.app/Contents/Frameworks/libmpfr.6.dylib"
+      ],
+      "dependencyEvidence": "otool-audit-and-actual-dyld-image-trace",
+      "temporaryCopyRemoved": true,
+      "mathChecks": [
+        {
+          "id": "gmp",
+          "request": {
+            "operation": "evaluate",
+            "arguments": {
+              "expression": "9999999999999999999999999999999999999999^2"
+            }
+          },
+          "cli": {
+            "exact": true,
+            "text": "99999999999999999999999999999999999999980000000000000000000000000000000000000001",
+            "value": {
+              "exact": {
+                "_0": {
+                  "denominator": "1",
+                  "numerator": "99999999999999999999999999999999999999980000000000000000000000000000000000000001"
+                }
+              }
+            }
+          },
+          "mcpStructured": {
+            "exact": true,
+            "text": "99999999999999999999999999999999999999980000000000000000000000000000000000000001",
+            "value": {
+              "exact": {
+                "_0": {
+                  "denominator": "1",
+                  "numerator": "99999999999999999999999999999999999999980000000000000000000000000000000000000001"
+                }
+              }
+            }
+          },
+          "passed": true
+        },
+        {
+          "id": "mpfr",
+          "request": {
+            "operation": "evaluate",
+            "arguments": {
+              "expression": "sqrt(2)",
+              "digits": 80
+            }
+          },
+          "cli": {
+            "decimal": "1.41421356237309504880168872420969807856967187537694807317667973799073247846210704",
+            "digits": 80,
+            "method": "adaptive GMP rational intervals with MPFR outward-rounded elementary functions",
+            "notes": [
+              "The propagated real enclosure has one rounded value at every requested decimal place. Comparisons and domain decisions must be resolved before a result is returned. This certifies rounding for the represented inputs; it does not add precision to the supplied data."
+            ],
+            "workingDigits": 112
+          },
+          "mcpStructured": {
+            "decimal": "1.41421356237309504880168872420969807856967187537694807317667973799073247846210704",
+            "digits": 80,
+            "method": "adaptive GMP rational intervals with MPFR outward-rounded elementary functions",
+            "notes": [
+              "The propagated real enclosure has one rounded value at every requested decimal place. Comparisons and domain decisions must be resolved before a result is returned. This certifies rounding for the represented inputs; it does not add precision to the supplied data."
+            ],
+            "workingDigits": 112
+          },
+          "passed": true
+        },
+        {
+          "id": "symengine",
+          "request": {
+            "operation": "solve",
+            "arguments": {
+              "expression": "(3*x+1)^2=0"
+            }
+          },
+          "cli": {
+            "exactRoots": [
+              "-1/3"
+            ],
+            "excludedPoints": [],
+            "isComplete": true,
+            "method": "rational polynomial isolation with original-domain validation",
+            "notes": [
+              "Real solutions within [-100.0, 100.0].",
+              "Common factors at original denominator zeros are excluded algebraically, including irrational zeros.",
+              "Exact rational roots are verified by exact substitution in the original equation. roots contains binary64 display coordinates; distinct exact roots can share a coordinate, and evaluating a rounded coordinate near a pole may be unstable."
+            ],
+            "roots": [
+              -0.3333333333333333
+            ],
+            "status": "finite"
+          },
+          "mcpStructured": {
+            "exactRoots": [
+              "-1/3"
+            ],
+            "excludedPoints": [],
+            "isComplete": true,
+            "method": "rational polynomial isolation with original-domain validation",
+            "notes": [
+              "Real solutions within [-100.0, 100.0].",
+              "Common factors at original denominator zeros are excluded algebraically, including irrational zeros.",
+              "Exact rational roots are verified by exact substitution in the original equation. roots contains binary64 display coordinates; distinct exact roots can share a coordinate, and evaluating a rounded coordinate near a pole may be unstable."
+            ],
+            "roots": [
+              -0.3333333333333333
+            ],
+            "status": "finite"
+          },
+          "passed": true
+        },
+        {
+          "id": "flint",
+          "request": {
+            "operation": "factor",
+            "arguments": {
+              "expression": "x^4+4"
+            }
+          },
+          "cli": {
+            "ast": {
+              "kind": "binary",
+              "left": {
+                "kind": "binary",
+                "left": {
+                  "kind": "binary",
+                  "left": {
+                    "kind": "binary",
+                    "left": {
+                      "kind": "symbol",
+                      "name": "x"
+                    },
+                    "operation": "^",
+                    "right": {
+                      "kind": "number",
+                      "value": {
+                        "denominator": "1",
+                        "numerator": "2"
+                      }
+                    }
+                  },
+                  "operation": "+",
+                  "right": {
+                    "kind": "binary",
+                    "left": {
+                      "kind": "number",
+                      "value": {
+                        "denominator": "1",
+                        "numerator": "2"
+                      }
+                    },
+                    "operation": "*",
+                    "right": {
+                      "kind": "symbol",
+                      "name": "x"
+                    }
+                  }
+                },
+                "operation": "+",
+                "right": {
+                  "kind": "number",
+                  "value": {
+                    "denominator": "1",
+                    "numerator": "2"
+                  }
+                }
+              },
+              "operation": "*",
+              "right": {
+                "kind": "binary",
+                "left": {
+                  "kind": "binary",
+                  "left": {
+                    "kind": "binary",
+                    "left": {
+                      "kind": "symbol",
+                      "name": "x"
+                    },
+                    "operation": "^",
+                    "right": {
+                      "kind": "number",
+                      "value": {
+                        "denominator": "1",
+                        "numerator": "2"
+                      }
+                    }
+                  },
+                  "operation": "+",
+                  "right": {
+                    "kind": "binary",
+                    "left": {
+                      "kind": "number",
+                      "value": {
+                        "denominator": "1",
+                        "numerator": "-2"
+                      }
+                    },
+                    "operation": "*",
+                    "right": {
+                      "kind": "symbol",
+                      "name": "x"
+                    }
+                  }
+                },
+                "operation": "+",
+                "right": {
+                  "kind": "number",
+                  "value": {
+                    "denominator": "1",
+                    "numerator": "2"
+                  }
+                }
+              }
+            },
+            "expression": "(((((x) ^ 2) + (2 * x)) + 2) * ((((x) ^ 2) + (-2 * x)) + 2))"
+          },
+          "mcpStructured": {
+            "ast": {
+              "kind": "binary",
+              "left": {
+                "kind": "binary",
+                "left": {
+                  "kind": "binary",
+                  "left": {
+                    "kind": "binary",
+                    "left": {
+                      "kind": "symbol",
+                      "name": "x"
+                    },
+                    "operation": "^",
+                    "right": {
+                      "kind": "number",
+                      "value": {
+                        "denominator": "1",
+                        "numerator": "2"
+                      }
+                    }
+                  },
+                  "operation": "+",
+                  "right": {
+                    "kind": "binary",
+                    "left": {
+                      "kind": "number",
+                      "value": {
+                        "denominator": "1",
+                        "numerator": "2"
+                      }
+                    },
+                    "operation": "*",
+                    "right": {
+                      "kind": "symbol",
+                      "name": "x"
+                    }
+                  }
+                },
+                "operation": "+",
+                "right": {
+                  "kind": "number",
+                  "value": {
+                    "denominator": "1",
+                    "numerator": "2"
+                  }
+                }
+              },
+              "operation": "*",
+              "right": {
+                "kind": "binary",
+                "left": {
+                  "kind": "binary",
+                  "left": {
+                    "kind": "binary",
+                    "left": {
+                      "kind": "symbol",
+                      "name": "x"
+                    },
+                    "operation": "^",
+                    "right": {
+                      "kind": "number",
+                      "value": {
+                        "denominator": "1",
+                        "numerator": "2"
+                      }
+                    }
+                  },
+                  "operation": "+",
+                  "right": {
+                    "kind": "binary",
+                    "left": {
+                      "kind": "number",
+                      "value": {
+                        "denominator": "1",
+                        "numerator": "-2"
+                      }
+                    },
+                    "operation": "*",
+                    "right": {
+                      "kind": "symbol",
+                      "name": "x"
+                    }
+                  }
+                },
+                "operation": "+",
+                "right": {
+                  "kind": "number",
+                  "value": {
+                    "denominator": "1",
+                    "numerator": "2"
+                  }
+                }
+              }
+            },
+            "expression": "(((((x) ^ 2) + (2 * x)) + 2) * ((((x) ^ 2) + (-2 * x)) + 2))"
+          },
+          "passed": true
+        }
+      ],
+      "artifactPath": "artifacts/native-bundle/RelocationResults.json"
+    },
+    "appProcessLaunchStep": "success",
+    "physicalUIAcceptance": "not-established"
+  },
+  "separateFocusedAttempt": "Docs/Evidence/Build58-FocusedQueueResults.json",
+  "portableScope": "The separate portable job also failed. Its detailed cause, successful checks and correction belong to the portable checkpoint, not the native results summarized here. The native installed-factor ABI step in this job passed.",
+  "originalArtifact": {
+    "id": 18303219617,
+    "url": "https://github.com/airanluo-dot/Axiom/actions/runs/52898681523/artifacts/18303219617",
+    "path": "Docs/Evidence/Build58-Native-CI.zip",
+    "bytes": 2436194,
+    "sha256": "aca6fe4ff60b9f52b194ed0d9e6d32a445a32edf864492dddf5240cd7b787f39",
+    "members": [
+      {
+        "path": "artifacts/native-swift-tests.log",
+        "bytes": 347362,
+        "sha256": "3672923eab3b6dbc7939ec21a56ec5189e31f907336903bb4eb78b7436d384a7"
+      },
+      {
+        "path": "artifacts/native-test-host/20261231T043703.831309Z/processes/host-75577.json",
+        "bytes": 133,
+        "sha256": "8cf29a60693a316f10af3870cd5e1123d56f1ac8a8ee730d94d1b07fec78f587"
+      },
+      {
+        "path": "artifacts/native-test-host/20261231T043703.831309Z/processes/host-75552.json",
+        "bytes": 133,
+        "sha256": "603ad23277b18af6571e9b4ef4027cc4cb89fdf28a7c3328e5447b430ac65528"
+      },
+      {
+        "path": "artifacts/native-test-host/20261231T043703.831309Z/Results.json",
+        "bytes": 6599,
+        "sha256": "a0699ac9a8258b9b9463dae920a33aff30cb4024efb851c4a16864a41bb99e5a"
+      },
+      {
+        "path": "artifacts/native-test-host/20261231T043703.831309Z/processes/host-77053.json",
+        "bytes": 133,
+        "sha256": "fe336e254ab746bca72d106c77316b7167e3895bc0a29887c44ffec92c73070f"
+      },
+      {
+        "path": "artifacts/native-test-host/20261231T043703.831309Z/processes/host-77085.json",
+        "bytes": 133,
+        "sha256": "ad20db1bd6ce3ced2aa6ef2c41089c3f527f52344006974b8f77b46991934984"
+      },
+      {
+        "path": "artifacts/native-test-host/20261231T043703.831309Z/processes/host-77126.json",
+        "bytes": 133,
+        "sha256": "98725174ac006928f5ac0210467a1825bf54065740a06729219d23887f0c3621"
+      },
+      {
+        "path": "artifacts/native-test-host/20261231T043703.831309Z/processes/host-77106.json",
+        "bytes": 133,
+        "sha256": "5e32fd7474e2d6d6480fce0d3900abbd54cb97d206ed9c8c83c58a3eddc4ddf1"
+      },
+      {
+        "path": "artifacts/native-test-host/20261231T043703.831309Z/processes/host-77147.json",
+        "bytes": 133,
+        "sha256": "65cd99b03856a827f3477209327ecae35aa83c88fb1b6f18c410428e3477b218"
+      },
+      {
+        "path": "artifacts/native-test-host/20261231T043703.831309Z/processes/host-77166.json",
+        "bytes": 133,
+        "sha256": "b0cac0d44ac952a9302ef721c1f2f0f71bedd61b1f962d58be8e130aaa22fa44"
+      },
+      {
+        "path": "artifacts/native-test-host/20261231T043703.831309Z/processes/host-77192.json",
+        "bytes": 133,
+        "sha256": "24af88e0cecd3c95db64c6d89e6982b7decf86b497b7f286e02cff0fa47a955c"
+      },
+      {
+        "path": "artifacts/native-test-host/20261231T044133.188547Z/Results.json",
+        "bytes": 6815,
+        "sha256": "c4bc0e607a7bf393c3b3224400626fef56f966f8ae06040680d85ffe97474452"
+      },
+      {
+        "path": "artifacts/native-test-host/20261231T044133.188547Z/processes/host-77768.json",
+        "bytes": 133,
+        "sha256": "cbef46cc250ccd82a45a6fdf4ddf13ccf17fe1160aede923fc3e103b8ca79b1e"
+      },
+      {
+        "path": "artifacts/native-test-host/20261231T044133.188547Z/processes/host-77775.json",
+        "bytes": 133,
+        "sha256": "1c12e464da6f8e74adc5f66c4d6b12255ab3f4e892b998fa514f797e116c4585"
+      },
+      {
+        "path": "artifacts/native-test-host/20261231T044133.188547Z/processes/host-77874.json",
+        "bytes": 133,
+        "sha256": "a2d6ec206f3d25226c8ddc5c86a7a041b53f9f3e6110d47469f479c025baebb1"
+      },
+      {
+        "path": "artifacts/native-test-host/20261231T044133.188547Z/processes/host-77905.json",
+        "bytes": 133,
+        "sha256": "118dbf24b324308cb00a821c4e3f6ff8e19d04137a18dd545ac0a639e1b47f2d"
+      },
+      {
+        "path": "artifacts/native-test-host/20261231T044133.188547Z/processes/host-77928.json",
+        "bytes": 133,
+        "sha256": "f27723e37aad4324a9e7b70164d14e7cd64b6f6c7e662f27da69a3dceb207f4d"
+      },
+      {
+        "path": "artifacts/native-test-host/20261231T044133.188547Z/processes/host-77950.json",
+        "bytes": 133,
+        "sha256": "9a9fa5d941aca84bc86d5f7d1ff70c96db36aefd4853d95ef6d936da89a6cdb1"
+      },
+      {
+        "path": "artifacts/native-test-host/20261231T044133.188547Z/processes/host-77975.json",
+        "bytes": 133,
+        "sha256": "4b95ddc309818b5a76a117ec619941a0aaf363db6108d28c6cde041b05721a5d"
+      },
+      {
+        "path": "artifacts/native-test-host/20261231T044133.188547Z/processes/host-77995.json",
+        "bytes": 133,
+        "sha256": "73300ba1f39ca2b5a3ff812a46276180e1c7c7ef662321768e49371ca2bcea43"
+      },
+      {
+        "path": "artifacts/native-test-host/20261231T044133.188547Z/processes/host-78022.json",
+        "bytes": 133,
+        "sha256": "b44248a426be271a9c44e3b8b5d0a0a5528d87b47d5d62428d3e77db711aa272"
+      },
+      {
+        "path": "artifacts/recognition-check/raster-tests-swift-testing.xml",
+        "bytes": 1137,
+        "sha256": "6c6cd35ada9dacce365acb6dcbcbc7d9b997882d653bad0caa1585e29b20e42c"
+      },
+      {
+        "path": "artifacts/recognition-check/raster-tests.log",
+        "bytes": 8409,
+        "sha256": "7da43c5a5d2b9d968668176aa38a50626aed9395f50d84e1f2bd8a0f4c7defe5"
+      },
+      {
+        "path": "artifacts/handwriting-diagnostics/Results.json",
+        "bytes": 244472,
+        "sha256": "3dd22dc289d606ad989de8934f8a5fc02e488a654e78bd5c1619dfbe1250fc4b"
+      },
+      {
+        "path": "artifacts/handwriting-diagnostics/derived-image-formula-cli.stdout.txt",
+        "bytes": 2934,
+        "sha256": "4e7bd6b6bccd2cea58ac4e02f71892f2f1fce61b5814e2257b5174764a8e5290"
+      },
+      {
+        "path": "artifacts/handwriting-diagnostics/derived-image-formula-mcp.stderr.txt",
+        "bytes": 10566,
+        "sha256": "42b817b6eba6e3bb5ea8101868b0022c077bb070a16ae1597b522dc2472fc94e"
+      },
+      {
+        "path": "artifacts/handwriting-diagnostics/derived-image-formula-mcp.stdout.txt",
+        "bytes": 6628,
+        "sha256": "3e3153460872b1eff5b9afd15fc40f4e562fb3a7ef5d32049cb4768d6bc1aa79"
+      },
+      {
+        "path": "artifacts/handwriting-diagnostics/derived-image-formula-cli.stderr.txt",
+        "bytes": 10589,
+        "sha256": "ddb15f359c51a013b803ccbb7818e7772b1ab63a248bdb78e77fa50401aaea07"
+      },
+      {
+        "path": "artifacts/handwriting-diagnostics/relocate-app.stderr.txt",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "artifacts/handwriting-diagnostics/relocate-app.stdout.txt",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "artifacts/handwriting-diagnostics/stroke-formula-cli.stderr.txt",
+        "bytes": 18077,
+        "sha256": "8e9044d12780f9a76f745305a576ea3780993f2956b0bc58d62110a47724f4ac"
+      },
+      {
+        "path": "artifacts/handwriting-diagnostics/stroke-formula-cli.stdout.txt",
+        "bytes": 5628,
+        "sha256": "24c74eaeff35a2279d2042e28028a34cac18ae328192ff0b2a6f9b4e041a92b8"
+      },
+      {
+        "path": "artifacts/handwriting-diagnostics/stroke-formula-mcp.stderr.txt",
+        "bytes": 18080,
+        "sha256": "6bb38ab864db53edee81b6bf7435d3117e42654ffb525b74df6c4b38539ec295"
+      },
+      {
+        "path": "artifacts/handwriting-diagnostics/stroke-formula-mcp.stdout.txt",
+        "bytes": 12316,
+        "sha256": "a6a697741d71713d0acef592f13dee584f964a2e40842d76c929cabc537dfda6"
+      },
+      {
+        "path": "artifacts/handwriting-diagnostics/stroke-text-cli.stderr.txt",
+        "bytes": 6742,
+        "sha256": "08be08af22a9b4429c89a3e08c75d96f94690389204ba4bfa3784854af401ea0"
+      },
+      {
+        "path": "artifacts/handwriting-diagnostics/stroke-text-cli.stdout.txt",
+        "bytes": 5171,
+        "sha256": "25557512366d38028c8f04fdd5338fac3a2f2041d5e6bcc075fce4d4d201d149"
+      },
+      {
+        "path": "artifacts/handwriting-diagnostics/stroke-text-mcp.stderr.txt",
+        "bytes": 6756,
+        "sha256": "e43d62879481bf698a8dcc0db41c2aa35c06e685f765a559e576cb8ed6e9b7e3"
+      },
+      {
+        "path": "artifacts/handwriting-diagnostics/stroke-text-mcp.stdout.txt",
+        "bytes": 11334,
+        "sha256": "77d84e4f7256133a7b1842b1d2a8bd94b75020e896ceacae9fea3727946a7208"
+      },
+      {
+        "path": "artifacts/native-tests.xml",
+        "bytes": 154816,
+        "sha256": "554658726604954485a0bf475ea622c259340a324fe7331cb235a045a45a6958"
+      },
+      {
+        "path": "artifacts/native-tests-swift-testing.xml",
+        "bytes": 16157,
+        "sha256": "15fbba6036bcce00d4ede606fc3967f34a43a6558c7f5a11201dc3b122da53f1"
+      },
+      {
+        "path": "artifacts/native-crashes/ReportManifest.json",
+        "bytes": 306,
+        "sha256": "c45486a5822e6a20cadeddfd5d5628940d11c0bb0fe04f4d787590fef9288757"
+      },
+      {
+        "path": "artifacts/native-crashes/job-start",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "artifacts/recognition/handwriting-fraction.result.json",
+        "bytes": 8126,
+        "sha256": "c4da6020dd4abe2cb478919d78f291921e42be22b215da4ca98a8ad103c3efd5"
+      },
+      {
+        "path": "artifacts/recognition/handwriting-fraction.strokes.json",
+        "bytes": 2885,
+        "sha256": "1d6d0394b290b6b5e860cea7f7425f8660e895dbd5059a88e54a4dd6ccfbeebf"
+      },
+      {
+        "path": "artifacts/recognition/printed-text.json",
+        "bytes": 20971,
+        "sha256": "abdec6f40641f85e85ba0681f1276e70f9bf8ff1afe2a1bb27af20872d3227f3"
+      },
+      {
+        "path": "artifacts/recognition/printed-text.png",
+        "bytes": 24689,
+        "sha256": "05334433d1ba305e35ed2c2b47e4ce0134aba754458002d71593a36c9bb5cc1b"
+      },
+      {
+        "path": "artifacts/recognition/printed-two-dimensional.json",
+        "bytes": 19932,
+        "sha256": "cc50aeb6bfd734867e81545f6cdeba094f3264313f8053e61585a73dd3b0bcc0"
+      },
+      {
+        "path": "artifacts/recognition/printed-two-dimensional.png",
+        "bytes": 21719,
+        "sha256": "8dc82cc50fb3b01423b4d2b3a6de5878eb5feb5bdfb4942fb7ede13dfd273ef7"
+      },
+      {
+        "path": "artifacts/rendering/coincident-parameter-opaque.json",
+        "bytes": 584,
+        "sha256": "3cd5636f64e197c2395867ca62c5b4395280836405ea2cebcbb9f1ddac4d9d92"
+      },
+      {
+        "path": "artifacts/rendering/coincident-parameter-opaque.png",
+        "bytes": 434,
+        "sha256": "d97b04e1579dc31d097c533b53d67836e797d3281173519bd7a5da79703a7074"
+      },
+      {
+        "path": "artifacts/rendering/coincident-parameter-translucent.json",
+        "bytes": 642,
+        "sha256": "ef2667d2646b03c314b8e8bd427e8746cbdf3cbaa0e659103e47e3d427bc58fd"
+      },
+      {
+        "path": "artifacts/rendering/coincident-parameter-translucent.png",
+        "bytes": 434,
+        "sha256": "5a8796f86a51123a3134427cd52222d9bb3e06d92d7cf8af7757ee34b22d755d"
+      },
+      {
+        "path": "artifacts/rendering/radical-overscan-fraction-30-display.png",
+        "bytes": 16955,
+        "sha256": "cc925ff968b14bd1f3156d9978425db6b23c5ba4c7d7b896297d004670bc25bd"
+      },
+      {
+        "path": "artifacts/rendering/radical-overscan-fraction-30-inline.png",
+        "bytes": 16954,
+        "sha256": "bbb84d6b0acf357dfdfcb405f9cfb369cc3bc0fa5d49d0ef8d5a0f00107868bf"
+      },
+      {
+        "path": "artifacts/rendering/radical-overscan-fraction-48-display.png",
+        "bytes": 24558,
+        "sha256": "d5fae2b335f1d7e5d33e05ade44e92d3cd0743c3bd62dd4b262ae3578d1498d5"
+      },
+      {
+        "path": "artifacts/rendering/radical-overscan-fraction-48-inline.png",
+        "bytes": 24572,
+        "sha256": "efefceabbd02451777f4c96c21d2cee8f09bd8264dc1324307a2c44c6579a800"
+      },
+      {
+        "path": "artifacts/rendering/radical-overscan-high-30-display.png",
+        "bytes": 13725,
+        "sha256": "5b3dac8f73613a2f3875293259c60bc24533618c5e94afd4e254a1e368ef84b8"
+      },
+      {
+        "path": "artifacts/rendering/radical-overscan-high-30-inline.png",
+        "bytes": 13742,
+        "sha256": "ad2b335e5e5fc471a8efcfa57f1baaeb4751a8b0ffb2a273a1145ab9267796ec"
+      },
+      {
+        "path": "artifacts/rendering/radical-overscan-high-48-display.png",
+        "bytes": 18854,
+        "sha256": "483cbe26a6cd5f1e8b5797f209471547019d0663f7ad1b1147040d4900daa71a"
+      },
+      {
+        "path": "artifacts/rendering/radical-overscan-high-48-inline.png",
+        "bytes": 18890,
+        "sha256": "b38d399a6d3ca6ed1a5c2c06bee69ffa6fa4c1dc4200d5d013f00f6954fa5465"
+      },
+      {
+        "path": "artifacts/rendering/radical-overscan-nested-30-display.png",
+        "bytes": 16656,
+        "sha256": "914349ea9b2b4b822c6be11395cb2bcfa7c2398b25dc50d676b213d249311a48"
+      },
+      {
+        "path": "artifacts/rendering/radical-overscan-nested-30-inline.png",
+        "bytes": 16570,
+        "sha256": "d64a90feedfca144269a96eb84fa3702ae28bb11c95ba8350959259395e5a6ec"
+      },
+      {
+        "path": "artifacts/rendering/radical-overscan-nested-48-display.png",
+        "bytes": 23674,
+        "sha256": "a15808b4d84ec5acd71e4fb474076e8ad542e4cea671acd20dd888a690dc85e9"
+      },
+      {
+        "path": "artifacts/rendering/radical-overscan-nested-48-inline.png",
+        "bytes": 23720,
+        "sha256": "e62d622e7b00182adbcedc4378fe2c57094e5a1290491fc5da3226f4dba0999c"
+      },
+      {
+        "path": "artifacts/rendering/radical-overscan-simple-30-display.png",
+        "bytes": 12725,
+        "sha256": "f578b0c3ecb65de3851a892260482082b6f999b065afba5bd4b1597dec8ee8cd"
+      },
+      {
+        "path": "artifacts/rendering/radical-overscan-simple-30-inline.png",
+        "bytes": 12748,
+        "sha256": "c1a568c92f9050309e2deb6c6947e19135a8f38a4bae56617b5666f5724606f2"
+      },
+      {
+        "path": "artifacts/rendering/radical-overscan-simple-48-display.png",
+        "bytes": 17192,
+        "sha256": "c09b13a2c2fe49a3453f602c53a147552bd4a6da1e865cf215e5e7220776fa8f"
+      },
+      {
+        "path": "artifacts/rendering/radical-overscan-simple-48-inline.png",
+        "bytes": 17233,
+        "sha256": "4359e1bc94377828e973262efabb75da91e66c6ec58b64d982572ab951302646"
+      },
+      {
+        "path": "artifacts/rendering/radical-overscan-wide-30-display.png",
+        "bytes": 14726,
+        "sha256": "f8ab54ef7dfd041521568e69dd6365308447f8c9c6c2fd3aaaddfd6bc2912cb4"
+      },
+      {
+        "path": "artifacts/rendering/radical-overscan-wide-30-inline.png",
+        "bytes": 14719,
+        "sha256": "a893824d9819d64c55ebec6f25c8b43653cba6c8974ba45286493d4437738914"
+      },
+      {
+        "path": "artifacts/rendering/radical-overscan-wide-48-display.png",
+        "bytes": 20481,
+        "sha256": "dc59bf7ae30ae5b80030f0f3c3addc8d761ce659387ebb9c98e63ba46c9da865"
+      },
+      {
+        "path": "artifacts/rendering/radical-overscan-wide-48-inline.png",
+        "bytes": 20463,
+        "sha256": "ddbdb22d655de6f8c10b475f1269d21ff94a2586c1cb4b7fa22520239f8e2594"
+      },
+      {
+        "path": "artifacts/rendering/swiftmath-cases.png",
+        "bytes": 15295,
+        "sha256": "653c75f32eedd288681e1f0832e158a8795f09673f311f1bf6df346813a3344f"
+      },
+      {
+        "path": "artifacts/rendering/swiftmath-fraction.png",
+        "bytes": 1755,
+        "sha256": "b7b294f27d5e0f97a760b09edae41682670f792f62304849b7000a120765834a"
+      },
+      {
+        "path": "artifacts/rendering/swiftmath-indexed-root.png",
+        "bytes": 3426,
+        "sha256": "e60c188f1eabd7ead5e56164e8319ec8c70eed36ca1374668a289419fc2c6c6c"
+      },
+      {
+        "path": "artifacts/rendering/swiftmath-matrix.png",
+        "bytes": 4267,
+        "sha256": "1e956d06ca429f21dbca40b254a1bc10bf820aa636f6bd992ba013ed1c72ab77"
+      },
+      {
+        "path": "artifacts/rendering/swiftmath-scripts.png",
+        "bytes": 2578,
+        "sha256": "f865288976910f7b8d02b210f80eb1820b1a505960370a3d787e6ee5d71f8638"
+      },
+      {
+        "path": "artifacts/rendering/swiftmath-unicode.png",
+        "bytes": 9273,
+        "sha256": "528b41696914d2218c2956869c6646e0c90b99806c9f304c2107c9cd09f8ef1f"
+      },
+      {
+        "path": "artifacts/rendering/swiftmath-note-attachment.png",
+        "bytes": 12023,
+        "sha256": "9b8013ad837f197b3335c44bd709a2c136816008a9606907e29242ac1406f309"
+      },
+      {
+        "path": "artifacts/rendering/testLiteralPDFTextPreservesUnderscoresUnicodeAndLogicalOrder__.json",
+        "bytes": 8044,
+        "sha256": "d0b58ecc1f4eddc1c7edd4c81eca54dee3a1e0f3e2035374311f0a8bd8c6010c"
+      },
+      {
+        "path": "artifacts/rendering/testLiteralPDFTextPreservesUnderscoresUnicodeAndLogicalOrder__.pdf",
+        "bytes": 19052,
+        "sha256": "17fca6c36e5e524352ef081c536168e17c54cf5fca57dec55222c39396428e8a"
+      },
+      {
+        "path": "artifacts/rendering/testLiteralPDFTextPreservesUnderscoresUnicodeAndLogicalOrder__.png",
+        "bytes": 30503,
+        "sha256": "096710218771ae0e060fa7accf6d69721e789b05c67bb489defc5668b17b2896"
+      },
+      {
+        "path": "artifacts/rendering/testMathNotesPaginateAndRetainMalformedSourceAndSurroundingText__.json",
+        "bytes": 310424,
+        "sha256": "94b83cf8e57d23e03d724d4527fd5324b134feb907e0a6c3a129d883feb528ae"
+      },
+      {
+        "path": "artifacts/rendering/testMathNotesPaginateAndRetainMalformedSourceAndSurroundingText__.pdf",
+        "bytes": 193184,
+        "sha256": "6273aec96401d91067c631c471152ada3b0dbb02c52b715766d5039825f395dc"
+      },
+      {
+        "path": "artifacts/rendering/testMathNotesPaginateAndRetainMalformedSourceAndSurroundingText__.png",
+        "bytes": 91173,
+        "sha256": "f07a8cddd7056889d308637b9b4857a7dc79b300aa1be8d6956578a972bc624e"
+      },
+      {
+        "path": "artifacts/rendering/testNativeRewritePreservesEveryPixelImageAndPageWhileMakingUnicodeSearchable__.json",
+        "bytes": 7161,
+        "sha256": "467bc69a836cb42d794534106d223ad2f0e51329a6dfb1710e41ef5f0652d4af"
+      },
+      {
+        "path": "artifacts/rendering/testNativeRewritePreservesEveryPixelImageAndPageWhileMakingUnicodeSearchable__.pdf",
+        "bytes": 38944,
+        "sha256": "0b737d9fa7199a597bbeed9a34958cf28bdbf980f36cc2f66d32012c0f63477f"
+      },
+      {
+        "path": "artifacts/rendering/testNativeRewritePreservesEveryPixelImageAndPageWhileMakingUnicodeSearchable__.png",
+        "bytes": 30415,
+        "sha256": "02101c4937b2647f23f3e70ebf6333c3c29dece9360bd2d30de1a7e8a1432abf"
+      },
+      {
+        "path": "artifacts/rendering/testOversizedMatrixKeepsCompleteSourceWithVisibleDiagnostic__.json",
+        "bytes": 224062,
+        "sha256": "5ae48e2c8be5dbbc2167cf0290549f50d6c034940fc81f21aef0288f9bbe3259"
+      },
+      {
+        "path": "artifacts/rendering/testOversizedMatrixKeepsCompleteSourceWithVisibleDiagnostic__.pdf",
+        "bytes": 31862,
+        "sha256": "fb08abfc4adfe3920624bce67e35a3f1c1af3f9bac63e8cd7d72fa6fa45c0935"
+      },
+      {
+        "path": "artifacts/rendering/testOversizedMatrixKeepsCompleteSourceWithVisibleDiagnostic__.png",
+        "bytes": 90584,
+        "sha256": "010381480a4bacd70699ae4bc4b1f2c5ebd578c2244bfbdbaeba306fa060c061"
+      },
+      {
+        "path": "artifacts/rendering/testPDFMatrixAndCasesUseRealRowsAndColumns__.json",
+        "bytes": 9622,
+        "sha256": "b4b130065cf126b2c9156ac1462ff43e39d5297b755239a686adf64483dc485e"
+      },
+      {
+        "path": "artifacts/rendering/testPDFMatrixAndCasesUseRealRowsAndColumns__.pdf",
+        "bytes": 34248,
+        "sha256": "b3585d0ce3ebe71824fa416acf0131a2e53507a97097d13537bdecf0d9fc91ce"
+      },
+      {
+        "path": "artifacts/rendering/testPDFMatrixAndCasesUseRealRowsAndColumns__.png",
+        "bytes": 31647,
+        "sha256": "e58ba4fa9a087ac9f69abde771c1ce6f0eed9ab3cbe7fe89d7bcf10f2504d554"
+      },
+      {
+        "path": "artifacts/rendering/testPDFPlacesFractionAndScriptsAtMathematicalPositions__.json",
+        "bytes": 5096,
+        "sha256": "d9efe125b5afd2914cd338f5248bf816f6693c6d63021c30366af76c26144dd1"
+      },
+      {
+        "path": "artifacts/rendering/testPDFPlacesFractionAndScriptsAtMathematicalPositions__.pdf",
+        "bytes": 21195,
+        "sha256": "fecc371b52ab4382213fbd1296451fe06cbd9e76c3efc17af3076528791bd896"
+      },
+      {
+        "path": "artifacts/rendering/testPDFPlacesFractionAndScriptsAtMathematicalPositions__.png",
+        "bytes": 28629,
+        "sha256": "0062481ea4b3b4c9f93538fecd1d836b86928033c458b46f4862c16e6510b9e8"
+      },
+      {
+        "path": "artifacts/rendering/testPDFRendersWholeDocumentAcrossPagesAndWrapsLongText__.json",
+        "bytes": 592976,
+        "sha256": "a175f3e01031b80b8c94a41c8bab709541b006cbd0905b46ee0178cab206ba45"
+      },
+      {
+        "path": "artifacts/rendering/testPDFRendersWholeDocumentAcrossPagesAndWrapsLongText__.pdf",
+        "bytes": 517096,
+        "sha256": "bd580c134b300f481fa6fe631c95f1b6c0a19721abe706ff3f9753a8ec303f95"
+      },
+      {
+        "path": "artifacts/rendering/testPDFRendersWholeDocumentAcrossPagesAndWrapsLongText__.png",
+        "bytes": 157903,
+        "sha256": "6618e48980f4be549b4e2045149fd62158ecff474d51ed26e80dd2141daab131"
+      },
+      {
+        "path": "artifacts/rendering/testPNGEncodesVectorTypesettingAndDynamicMatrixNote__.json",
+        "bytes": 11663,
+        "sha256": "8988ce0c627a1c877f1d613b27e7ccbc73da3ac0e7bef569f560b6e4b33a3d4f"
+      },
+      {
+        "path": "artifacts/rendering/testPNGEncodesVectorTypesettingAndDynamicMatrixNote__.pdf",
+        "bytes": 27102,
+        "sha256": "4a8b0684d2d6220e1c717248c3de3db0040259084cd46c29dff7dac285832cba"
+      },
+      {
+        "path": "artifacts/rendering/testPNGEncodesVectorTypesettingAndDynamicMatrixNote__.png",
+        "bytes": 34235,
+        "sha256": "16d41cec84d29071d966527b9e8b2d2298b3849ad13cf04be905cfcf1a4205df"
+      },
+      {
+        "path": "artifacts/rendering/testSystemFontRunNormalizationKeepsPixelsAndSearchableTokens__.json",
+        "bytes": 7241,
+        "sha256": "d21bdbae156cfbaecc4b6db7a7b4fd0665b80cc761bb461436a470cb0ecbe302"
+      },
+      {
+        "path": "artifacts/rendering/testSystemFontRunNormalizationKeepsPixelsAndSearchableTokens__.pdf",
+        "bytes": 29014,
+        "sha256": "4caa48ce5f5a8e6b0a733679d77139fc714d6db54fe781c9897d5b47dc18ccc9"
+      },
+      {
+        "path": "artifacts/rendering/testSystemFontRunNormalizationKeepsPixelsAndSearchableTokens__.png",
+        "bytes": 30325,
+        "sha256": "e2f7730c143bd43bad8da56173a9682f10c5cd1c965a1aabe4ce7668660f89fc"
+      },
+      {
+        "path": "artifacts/rendering/testSystemFontRunNormalizationKeepsPixelsAndSearchableTokens___original.json",
+        "bytes": 8590,
+        "sha256": "993bf803a884532ccc3fd339d321b4bfe6dce70715ee34c70b435b3449bda572"
+      },
+      {
+        "path": "artifacts/rendering/testSystemFontRunNormalizationKeepsPixelsAndSearchableTokens___original.pdf",
+        "bytes": 20314,
+        "sha256": "fc8c7122fed16c8a5851a695ae9860d569d7a933de3e5c91aa12a9232695777f"
+      },
+      {
+        "path": "artifacts/rendering/testSystemFontRunNormalizationKeepsPixelsAndSearchableTokens___original.png",
+        "bytes": 30325,
+        "sha256": "e2f7730c143bd43bad8da56173a9682f10c5cd1c965a1aabe4ce7668660f89fc"
+      },
+      {
+        "path": "artifacts/formula-recognition/deadline.json",
+        "bytes": 3075,
+        "sha256": "3d96c64ffefaf762aa4ab45fc81413673356d22a37f3e06b379dc9cf4a2e0a97"
+      },
+      {
+        "path": "artifacts/formula-recognition/fraction-after-other-images.json",
+        "bytes": 3834,
+        "sha256": "ade598c1aa0aeaaf57641f4cde89a30eb0b867e4f9efc293cad92357bcadf621"
+      },
+      {
+        "path": "artifacts/native-bundle/RelocationResults.json",
+        "bytes": 1334722,
+        "sha256": "a69e098266581c821ba99855d476d94257505041273132d7c132d1dd6aad1771"
+      },
+      {
+        "path": "artifacts/formula-recognition/handwriting-fraction-derived.png",
+        "bytes": 8945,
+        "sha256": "cd9fd60b087c08c0a7268d535fd992236914e668d6838d38ca3de5af634c878f"
+      },
+      {
+        "path": "artifacts/formula-recognition/handwriting-fraction-prepared.png",
+        "bytes": 39213,
+        "sha256": "e7f3c1dd3f6c081134ada34d768004ad9aedce8c2425880aa2438b2bcca46d0c"
+      },
+      {
+        "path": "artifacts/formula-recognition/handwriting-fraction.formula-result.json",
+        "bytes": 8917,
+        "sha256": "7065ed20bf51224b77ec8fcd5888163fdc19a744aa52cc3b7f041a2f824152e2"
+      },
+      {
+        "path": "artifacts/formula-recognition/handwriting-fraction.pixel-registration.json",
+        "bytes": 6250,
+        "sha256": "62855f9d6f8ea093e4d41ddcd8a320b6985151a253b164038e24e505c99b38c0"
+      },
+      {
+        "path": "artifacts/formula-recognition/handwriting-fraction.pkdrawing",
+        "bytes": 1698,
+        "sha256": "7c906b84e98e59e523fe4a799565357b298f4adb258acedb91c97274112866c8"
+      },
+      {
+        "path": "artifacts/formula-recognition/handwriting-fraction.rasterization.json",
+        "bytes": 1489,
+        "sha256": "1210baaac590b6b96744031f2212da3140be3151447cd693eaecc6b8ea1ec36f"
+      },
+      {
+        "path": "artifacts/formula-recognition/handwriting-fraction.source.strokes.json",
+        "bytes": 2885,
+        "sha256": "1d6d0394b290b6b5e860cea7f7425f8660e895dbd5059a88e54a4dd6ccfbeebf"
+      },
+      {
+        "path": "artifacts/formula-recognition/handwriting-fraction.source.json",
+        "bytes": 659,
+        "sha256": "3fe80ba1328ef1f28821b02890d6ffa2352328358d3581770cf9de22dbdba669"
+      },
+      {
+        "path": "artifacts/formula-recognition/handwriting-raster-isolated.json",
+        "bytes": 1489,
+        "sha256": "13066a97bb2b33fd1fd0718ae239394cc2d6f03d506c9f0e86aa9ac743cd0e88"
+      },
+      {
+        "path": "artifacts/formula-recognition/handwriting-raster-isolated.pixel-registration.json",
+        "bytes": 6250,
+        "sha256": "62855f9d6f8ea093e4d41ddcd8a320b6985151a253b164038e24e505c99b38c0"
+      },
+      {
+        "path": "artifacts/formula-recognition/handwriting-raster-isolated.pkdrawing",
+        "bytes": 1698,
+        "sha256": "f3140b0e05272140283b52e50a0f8adc1e8a5cba15beb5eb6bb0b6983fde2db3"
+      },
+      {
+        "path": "artifacts/formula-recognition/handwriting-raster-isolated.png",
+        "bytes": 8945,
+        "sha256": "cd9fd60b087c08c0a7268d535fd992236914e668d6838d38ca3de5af634c878f"
+      },
+      {
+        "path": "artifacts/formula-recognition/one-step-limit.json",
+        "bytes": 3234,
+        "sha256": "6ef6eab74fb5c19bd1700ce53b246b079e0f4adcccbea988185f13bb3259e56d"
+      },
+      {
+        "path": "artifacts/formula-recognition/printed-text-prepared.png",
+        "bytes": 32102,
+        "sha256": "13e9bc7b26aac074daf7928ab15de0325e49d18e92ece25a8d17addc20d473dc"
+      },
+      {
+        "path": "artifacts/formula-recognition/printed-text.json",
+        "bytes": 4225,
+        "sha256": "ed184f0fd736eab1e3a1e496e6293d06921f2e6dfda163242543793e851c14fd"
+      },
+      {
+        "path": "artifacts/formula-recognition/printed-two-dimensional.json",
+        "bytes": 5629,
+        "sha256": "48f108095e987b5cedd7a4d3ca7b07d3a403e624af1a4106b47f2d30fb4fb750"
+      },
+      {
+        "path": "artifacts/formula-recognition/printed-two-dimensional-prepared.png",
+        "bytes": 19172,
+        "sha256": "70e59281ee961f65f1497acc834eed61744392606b3625e5c1812ce5397a6b18"
+      },
+      {
+        "path": "artifacts/formula-recognition/resource-private-tmp-alias.json",
+        "bytes": 827,
+        "sha256": "200e1d245d40f592ac2f00d37bb3ec79868b8708076e7edaef6ad47af7d7e742"
+      },
+      {
+        "path": "artifacts/formula-recognition/same-size-model-corruption.failure.json",
+        "bytes": 547,
+        "sha256": "f9f68923dfaa2bf47d24b63d27509bcc24b8767cd183a2aded97b493a229b920"
+      },
+      {
+        "path": "artifacts/formula-recognition/swiftmath-cases-prepared.png",
+        "bytes": 50117,
+        "sha256": "7612358755c088933bb732ce9743543b57a350e6411dc73ce8ea687b2c74ab39"
+      },
+      {
+        "path": "artifacts/formula-recognition/swiftmath-cases.json",
+        "bytes": 7792,
+        "sha256": "1ad68c0f6117375f00f2bb431e1c2202987c6341ee18855760b3687f7b423343"
+      },
+      {
+        "path": "artifacts/formula-recognition/swiftmath-fraction-prepared.png",
+        "bytes": 40891,
+        "sha256": "24e2978bb9d20843cf697a4ae153627e2643823c0ae5e9177f4c45abfd052ec9"
+      },
+      {
+        "path": "artifacts/formula-recognition/swiftmath-fraction.json",
+        "bytes": 3837,
+        "sha256": "4b34e02e199a3c06de224ca1f245a55dd995ee3b4e0190ee0cabae1b0c4fe485"
+      },
+      {
+        "path": "artifacts/formula-recognition/swiftmath-indexed-root-prepared.png",
+        "bytes": 143717,
+        "sha256": "807a1585725884b3e7c9cf21b527896648b9a3899690892a9a6c6c29ca3e840e"
+      },
+      {
+        "path": "artifacts/formula-recognition/swiftmath-indexed-root.json",
+        "bytes": 3843,
+        "sha256": "35acb40b1b3831453231b0423d188a926f5357d51b01ecf7269cdb9f6e2d718d"
+      },
+      {
+        "path": "artifacts/formula-recognition/swiftmath-matrix-prepared.png",
+        "bytes": 57006,
+        "sha256": "591c9b6ab31096afa6101c6d04cc8c1efcdd2c897dc8074d3bf9ef0f56ff0d98"
+      },
+      {
+        "path": "artifacts/formula-recognition/swiftmath-matrix.json",
+        "bytes": 4477,
+        "sha256": "ed3bbc94c038a66d0be5a8948611d23f709df94dbdc6af7686432d064afdc9ee"
+      },
+      {
+        "path": "artifacts/formula-recognition-bundle/Results.json",
+        "bytes": 585661,
+        "sha256": "f6fe7e46108e850ae94ff6dd3b74f582cce7ba225dfcdbdc13117fcb3f74c165"
+      },
+      {
+        "path": "artifacts/formula-model-probe/preparation.json",
+        "bytes": 9240,
+        "sha256": "067fcaa21b1ca8ae99418bed8dc6783400633f4f6acb9bf20c2bc45e728a7ac0"
+      },
+      {
+        "path": "artifacts/formula-model-probe/fixtures/handwriting-source-preparation.json",
+        "bytes": 929,
+        "sha256": "f2b36ae6b0485b4d1fb8231a2185f839cc09f606d4eeeda5ee3439411b156b36"
+      },
+      {
+        "path": "artifacts/formula-model/compiled/Manifest.json",
+        "bytes": 6616,
+        "sha256": "b8a7a1942f1cfc30f3954abfbd96ffce150411d4d9f5f68c0d8f36ea2c7faabe"
+      },
+      {
+        "path": "artifacts/precision/BoundaryReferenceResults.json",
+        "bytes": 113076,
+        "sha256": "4e3eaf4ec9589b344761be41fef592f43d77aeba1fbb3489c2b9b652a44068b0"
+      },
+      {
+        "path": "artifacts/linear-algebra/ScalingReferenceResults.json",
+        "bytes": 23159,
+        "sha256": "cb9b5cd761b161fe7c853e378ccdee4c387ae9574c69a63bcc74cfe172706f5c"
+      },
+      {
+        "path": "artifacts/protocol/InterfaceResults.json",
+        "bytes": 115830,
+        "sha256": "44f1d09719a3356e07e2af18c9e336dfbcb6a0f2441bcf50b9646ba3a2574362"
+      },
+      {
+        "path": "artifacts/protocol/ReferenceSuiteResults.json",
+        "bytes": 10314,
+        "sha256": "dcf27b94f6971fc38c1d49b17d28220642e2c5a3f753c18cbb644bfc94b4be3f"
+      },
+      {
+        "path": "artifacts/protocol/reference-logs/test_arc_intersections_reference.log",
+        "bytes": 178,
+        "sha256": "7e90a35eff0176ff5c6954e7ec10cdb07e1729678b4e18ef5bc70a1991bb25d1"
+      },
+      {
+        "path": "artifacts/protocol/reference-logs/test_complex_arithmetic_reference.log",
+        "bytes": 42,
+        "sha256": "58b58de40cb8378af3597ff06f1028a7ce12da93deae7c2fa8ad4dd29614b374"
+      },
+      {
+        "path": "artifacts/protocol/reference-logs/test_complex_elementary_reference.log",
+        "bytes": 73,
+        "sha256": "6388730d0f9f75b7addd5b1ec7403dcdf1d4f9410fcae26ecd9cd5e87c96f629"
+      },
+      {
+        "path": "artifacts/protocol/reference-logs/test_conditional_component_shapes.log",
+        "bytes": 170,
+        "sha256": "ee6cb608940eb82718fe087d88516edf04b06437c2f0ae1311881fa34420d4b1"
+      },
+      {
+        "path": "artifacts/protocol/reference-logs/test_complex_hyperbolic_reference.log",
+        "bytes": 75,
+        "sha256": "4031aeff3475b57b25cefe02f77d2aeefd6a3d559046d1f1c58fbb7fa88fc773"
+      },
+      {
+        "path": "artifacts/protocol/reference-logs/test_conic_precision_reference.log",
+        "bytes": 119,
+        "sha256": "6715b482388c28d61881ae80aa6d4a896e5aa4099a766aa9084c9b1fb0f52456"
+      },
+      {
+        "path": "artifacts/protocol/reference-logs/test_distribution_density_reference.log",
+        "bytes": 138,
+        "sha256": "27d97d783b96a4aca96da983c7380221acc3aa28aa68bed706cf442005c0b23d"
+      },
+      {
+        "path": "artifacts/protocol/reference-logs/test_distribution_moments_reference.log",
+        "bytes": 311,
+        "sha256": "10b7618ff89ee67bb7bddb91b6102e495186b73ad2b6849874ffcb5eb8652ea0"
+      },
+      {
+        "path": "artifacts/protocol/reference-logs/test_exact_geometry_reference.log",
+        "bytes": 167,
+        "sha256": "d34333dc55f012a695b9b3136bf0c444aa653ec90d59bdd6bfc634f9796f7525"
+      },
+      {
+        "path": "artifacts/protocol/reference-logs/test_formula_context_reference.log",
+        "bytes": 282,
+        "sha256": "44dd81f46652d4304967159605456ec9af82b40505071b1959b379829097634b"
+      },
+      {
+        "path": "artifacts/protocol/reference-logs/test_interfaces.log",
+        "bytes": 644,
+        "sha256": "bda8a4a60ed9a1213c557380eb6e8204db2565eb948f57cc61b80fab92bf1241"
+      },
+      {
+        "path": "artifacts/protocol/reference-logs/test_linear_algebra_reference.log",
+        "bytes": 285,
+        "sha256": "415a7d8621a59bbb8ddb072243f6d3b65653edb54a0367a1c0671bfe6b5b2ba5"
+      },
+      {
+        "path": "artifacts/protocol/reference-logs/test_list_control_reference.log",
+        "bytes": 158,
+        "sha256": "da29b0f8d87d607628dddf8f9f788cebdefede50c144e09918dfbb115f94c156"
+      },
+      {
+        "path": "artifacts/protocol/reference-logs/test_nested_control_shapes.log",
+        "bytes": 172,
+        "sha256": "efcd584c647ae47703faf08b4729876aaeedbd4531679e12692ab83496f20ff9"
+      },
+      {
+        "path": "artifacts/protocol/reference-logs/test_polynomial_factor_reference.log",
+        "bytes": 94,
+        "sha256": "7edc5fad76ff7f485d5615d0f5ebc7e670096eb52d6738ab6322898c0807f26c"
+      },
+      {
+        "path": "artifacts/protocol/reference-logs/test_precision_reference.log",
+        "bytes": 274,
+        "sha256": "a7c781c1f7dd6e3914c6a3951483ec464c351621e727bee563b6d684d7b020c3"
+      },
+      {
+        "path": "artifacts/protocol/reference-logs/test_recognized_latex_reference.log",
+        "bytes": 92,
+        "sha256": "cf91067d0592583e1d81240d8765b212f630ef44799a8e34ed54824b27a1bb3b"
+      },
+      {
+        "path": "artifacts/protocol/reference-logs/test_scope_boundary_reference.log",
+        "bytes": 130,
+        "sha256": "c557351723cd0a6782f8b24ffcd7b442d502ef74471db8c24cdcbf3e7838b577"
+      },
+      {
+        "path": "artifacts/protocol/reference-logs/test_small_eigen_reference.log",
+        "bytes": 94,
+        "sha256": "56ca42b8d4c8b4d7f038062a3b065b2fcbe8a08e0d7f4e87a2fa8c300d3f5823"
+      },
+      {
+        "path": "artifacts/protocol/reference-logs/test_student_workflow.log",
+        "bytes": 329,
+        "sha256": "a1c5c35e30053d06e1fe3990a8a34d5118b900a4d2628536ca745013c931593e"
+      },
+      {
+        "path": "artifacts/arc-intersections/ReferenceResults.json",
+        "bytes": 308345,
+        "sha256": "4dc73d3f9564ff8de6e1c15890df90e83e098f219a38d4eeb64a2aa0d1ced8bb"
+      },
+      {
+        "path": "artifacts/conic-precision/ReferenceResults.json",
+        "bytes": 146220,
+        "sha256": "d5bc671ad69a06428e6896dfa42b3348134d6883ecb8804296406098c6523001"
+      },
+      {
+        "path": "artifacts/small-eigen/ReferenceResults.json",
+        "bytes": 186330,
+        "sha256": "4b7e6148396371150f5eb9107428db0a2af063fe318f5ddce12dfba8a2eb51ac"
+      },
+      {
+        "path": "artifacts/distribution-density/ReferenceResults.json",
+        "bytes": 118423,
+        "sha256": "7525c2e7d8bd56ebc7fb266c182a5cad202a6b07f609ed5168d3e2de5816c509"
+      },
+      {
+        "path": "artifacts/list-control-shape/ReferenceResults.json",
+        "bytes": 188616,
+        "sha256": "eba76ce309b0bc7f57539bda1e54d67966bffe1b900688c9c37922f5164e52d0"
+      },
+      {
+        "path": "artifacts/nested-control-shape/ReferenceResults.json",
+        "bytes": 123482,
+        "sha256": "9987424cdf91ed54d9e255b7bc369a8cbf7d721393bfe7a7452c17013ee6b070"
+      },
+      {
+        "path": "artifacts/distribution-moments/MomentReferenceResults.json",
+        "bytes": 45034,
+        "sha256": "b9ea9c9ff72473dcab6828f4e8dd134596e58f685f67f8915ce3ca63dde81d0d"
+      },
+      {
+        "path": "artifacts/formula-context/FunctionContextReferenceResults.json",
+        "bytes": 1940607,
+        "sha256": "5e8de6f5169e7dde7dfc5348ebc2309f8acbbf756f8112647ac67e0dc656777c"
+      },
+      {
+        "path": "artifacts/scope-boundaries/ReferenceResults.json",
+        "bytes": 338472,
+        "sha256": "60eec7b39e5942645ed1ef9cd3df5ee3f03f5b1919b145cc88241be90022706d"
+      },
+      {
+        "path": "artifacts/recognized-latex/ReferenceResults.json",
+        "bytes": 29021,
+        "sha256": "b2d53e39ac38d6fdb819673dd3c364041fcd92aae7f00053d5d659d9e6a77f57"
+      },
+      {
+        "path": "artifacts/exact-geometry/ReferenceResults.json",
+        "bytes": 118492,
+        "sha256": "b53fbd45ba8409460d4b939b1f735117d12006adbf428015a07d6f682a40f401"
+      },
+      {
+        "path": "artifacts/complex/ComplexHyperbolicResults.json",
+        "bytes": 254829,
+        "sha256": "b29fcaaa915ac2e045092cac5f72f5e9dba60b4874f0a38073f5e9181fa2ad18"
+      },
+      {
+        "path": "artifacts/complex/ComplexElementaryResults.json",
+        "bytes": 363551,
+        "sha256": "cc1294226df1758acc2d5aa098e32c2e8fe83571a5e0e1534f023cfab84b23d6"
+      },
+      {
+        "path": "artifacts/complex/ComplexArithmeticResults.json",
+        "bytes": 74939,
+        "sha256": "0674587a87463cabe692900ca0d238ccb48f7b0d9825d91d199739304418e2d7"
+      },
+      {
+        "path": "artifacts/student-workflow/runs/624d1ddde0da4d9f8f9ed23c15a36dff/Results.json",
+        "bytes": 352968,
+        "sha256": "716991d9d8c3d31915eec2df16f690387db776e25417c7465832793fa591330e"
+      },
+      {
+        "path": "artifacts/student-workflow/runs/624d1ddde0da4d9f8f9ed23c15a36dff/created-by-cli/before-reopen-graph-1.svg",
+        "bytes": 27923,
+        "sha256": "d34837f85cbf09b4ac4f4b61bc60f1a15ad4a5d3b1aaa25441a4faed0af711d8"
+      },
+      {
+        "path": "artifacts/student-workflow/runs/624d1ddde0da4d9f8f9ed23c15a36dff/created-by-cli/cross-protocol-reopen-graph-1.svg",
+        "bytes": 27923,
+        "sha256": "d34837f85cbf09b4ac4f4b61bc60f1a15ad4a5d3b1aaa25441a4faed0af711d8"
+      },
+      {
+        "path": "artifacts/student-workflow/runs/624d1ddde0da4d9f8f9ed23c15a36dff/created-by-cli/before-reopen-graph-2.svg",
+        "bytes": 22603,
+        "sha256": "0c4f415060f0eb88a729a78eb2653158e2bd1b8b4b090052eddb33a33eb555d2"
+      },
+      {
+        "path": "artifacts/student-workflow/runs/624d1ddde0da4d9f8f9ed23c15a36dff/created-by-cli/cross-protocol-reopen-graph-2.svg",
+        "bytes": 22603,
+        "sha256": "0c4f415060f0eb88a729a78eb2653158e2bd1b8b4b090052eddb33a33eb555d2"
+      },
+      {
+        "path": "artifacts/student-workflow/runs/624d1ddde0da4d9f8f9ed23c15a36dff/created-by-cli/fresh-writer-reopen-graph-1.svg",
+        "bytes": 27923,
+        "sha256": "d34837f85cbf09b4ac4f4b61bc60f1a15ad4a5d3b1aaa25441a4faed0af711d8"
+      },
+      {
+        "path": "artifacts/student-workflow/runs/624d1ddde0da4d9f8f9ed23c15a36dff/created-by-cli/fresh-writer-reopen-graph-2.svg",
+        "bytes": 22603,
+        "sha256": "0c4f415060f0eb88a729a78eb2653158e2bd1b8b4b090052eddb33a33eb555d2"
+      },
+      {
+        "path": "artifacts/student-workflow/runs/624d1ddde0da4d9f8f9ed23c15a36dff/created-by-cli/student-intersections.axiom",
+        "bytes": 1035,
+        "sha256": "bce38cb713c5e8b444200918a666177592cba317c96a50e5a0c48d3583dbd21c"
+      },
+      {
+        "path": "artifacts/student-workflow/runs/624d1ddde0da4d9f8f9ed23c15a36dff/created-by-cli/student-intersections.axiom.lock",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "artifacts/student-workflow/runs/624d1ddde0da4d9f8f9ed23c15a36dff/created-by-mcp/before-reopen-graph-1.svg",
+        "bytes": 27923,
+        "sha256": "d34837f85cbf09b4ac4f4b61bc60f1a15ad4a5d3b1aaa25441a4faed0af711d8"
+      },
+      {
+        "path": "artifacts/student-workflow/runs/624d1ddde0da4d9f8f9ed23c15a36dff/created-by-mcp/before-reopen-graph-2.svg",
+        "bytes": 22603,
+        "sha256": "0c4f415060f0eb88a729a78eb2653158e2bd1b8b4b090052eddb33a33eb555d2"
+      },
+      {
+        "path": "artifacts/student-workflow/runs/624d1ddde0da4d9f8f9ed23c15a36dff/created-by-mcp/cross-protocol-reopen-graph-1.svg",
+        "bytes": 27923,
+        "sha256": "d34837f85cbf09b4ac4f4b61bc60f1a15ad4a5d3b1aaa25441a4faed0af711d8"
+      },
+      {
+        "path": "artifacts/student-workflow/runs/624d1ddde0da4d9f8f9ed23c15a36dff/created-by-mcp/cross-protocol-reopen-graph-2.svg",
+        "bytes": 22603,
+        "sha256": "0c4f415060f0eb88a729a78eb2653158e2bd1b8b4b090052eddb33a33eb555d2"
+      },
+      {
+        "path": "artifacts/student-workflow/runs/624d1ddde0da4d9f8f9ed23c15a36dff/created-by-mcp/fresh-writer-reopen-graph-1.svg",
+        "bytes": 27923,
+        "sha256": "d34837f85cbf09b4ac4f4b61bc60f1a15ad4a5d3b1aaa25441a4faed0af711d8"
+      },
+      {
+        "path": "artifacts/student-workflow/runs/624d1ddde0da4d9f8f9ed23c15a36dff/created-by-mcp/fresh-writer-reopen-graph-2.svg",
+        "bytes": 22603,
+        "sha256": "0c4f415060f0eb88a729a78eb2653158e2bd1b8b4b090052eddb33a33eb555d2"
+      },
+      {
+        "path": "artifacts/student-workflow/runs/624d1ddde0da4d9f8f9ed23c15a36dff/created-by-mcp/student-intersections.axiom",
+        "bytes": 1035,
+        "sha256": "765662758f705447f98290908f84758e9227c36d688443dab9aaa0ab9cfce7d7"
+      },
+      {
+        "path": "artifacts/student-workflow/runs/624d1ddde0da4d9f8f9ed23c15a36dff/created-by-mcp/student-intersections.axiom.lock",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "artifacts/list-control-reference/ReferenceResults.json",
+        "bytes": 144388,
+        "sha256": "7792d88a04e261d99430b4823e111a392da73b8061ee90ef9c39f4f1cf8b68b6"
+      },
+      {
+        "path": "artifacts/native-math/IndependentReferenceResults.json",
+        "bytes": 775,
+        "sha256": "30cdd271c866910af1c60c88a37bd1fd27b7601cb39425ecb753c76087dac7df"
+      },
+      {
+        "path": "artifacts/polynomial-factor-native/NativeResults.json",
+        "bytes": 130553,
+        "sha256": "734510caf9795761e0f2ed9e2fb30c13fae082e9f6ac97f6857176c90fa6809f"
+      },
+      {
+        "path": "artifacts/polynomial-factor/ReferenceResults.json",
+        "bytes": 758811,
+        "sha256": "84388eb1d0b33dfecbf885107e81e87ac2bf763cdd974c523b904ff7be5ce146"
+      },
+      {
+        "path": ".native-math/BuildReceipt.json",
+        "bytes": 54872,
+        "sha256": "28ae2e782f22e0e82f462c3af9adfcb143bac3364440c9e39b518b94439fbbc9"
+      },
+      {
+        "path": ".native-math/logs/flint.log",
+        "bytes": 198525,
+        "sha256": "e1f36cd4da77f825243031578ea4b0b4cc03a9fad34ff404360916794dd58660"
+      },
+      {
+        "path": ".native-math/logs/gmp.log",
+        "bytes": 774051,
+        "sha256": "c617f5c68d8355a90daf5c2337fb78bd8e7c6db2e8e8fb0db78bf8cd4d0ed7cc"
+      },
+      {
+        "path": ".native-math/logs/mpfr.log",
+        "bytes": 1366416,
+        "sha256": "dcb38613d7d126cffba2828fd2c82a329bf002fc2cfed4548bf9afc983b7e19d"
+      },
+      {
+        "path": ".native-math/logs/symengine.log",
+        "bytes": 27917,
+        "sha256": "578d070087b22cf1a3dc9ee5c88968553ec81fe38c330c6c987e2fe0d62bb050"
+      }
+    ]
+  },
+  "completeJobLogAndMetadata": {
+    "path": "Docs/Evidence/Build58-Native-CI-Logs.zip",
+    "bytes": 149656,
+    "sha256": "f3b3957edf1680f3b8d5f1aaa56a745cd5be0e3714b54b1f997e4879ded82fe2",
+    "members": [
+      {
+        "path": "Build58-Native-Job-163767874247.log",
+        "bytes": 1184929,
+        "sha256": "04f601b885c7e9f369ab997ec996b7e46688861177717660513698e1878e2fc9"
+      },
+      {
+        "path": "Build58-Final-run.json",
+        "bytes": 12278,
+        "sha256": "f4414423378c5549f195c458a092f488ee4787d4bdae7c5d6f92ad8e4b0b0581"
+      },
+      {
+        "path": "Build58-Final-jobs.json",
+        "bytes": 8826,
+        "sha256": "99b3315f32074abce5924a4ac4c53236834c35763c071340f87a199f4d3142af"
+      },
+      {
+        "path": "Build58-Final-artifacts.json",
+        "bytes": 1484,
+        "sha256": "83e2f25473be02ba4f2e2e69d9ef0279589436967fd87d0453c8787a0fa3b998"
+      },
+      {
+        "path": "Build58-Full-Jobs-AfterNativeTests.json",
+        "bytes": 8329,
+        "sha256": "0c40b813dd00c98c5eb0daae13fbd7d729959bfdfdd807a8507f309836f9e8b8"
+      }
+    ]
+  },
+  "releaseStatus": "Not released. The original PencilKit fraction candidate assertion and complete product/native UI acceptance remain open."
+}

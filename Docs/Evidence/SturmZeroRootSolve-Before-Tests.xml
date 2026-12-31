@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<testsuites>
+<testsuite name="TestResults" errors="0" tests="51" failures="4" time="3.804310694999999">
+<testcase classname="AxiomMathTests.LearningPolynomialSolveTests" name="testMissingDerivationAndExhaustedBudgetRemainDistinctErrors" time="0.119522864">
+</testcase>
+<testcase classname="AxiomMathTests.LearningPolynomialSolveTests" name="testExactIntervalAndCoincidentDisplayResultsAreNotReinterpretedByLearning" time="0.11957508">
+</testcase>
+<testcase classname="AxiomMathTests.LearningPolynomialSolveTests" name="testCubicDerivationRecordsExactIdentitiesAndKeepsOneRepeatedRoot" time="0.119958275">
+</testcase>
+<testcase classname="AxiomMathTests.LearningPolynomialSolveTests" name="testDomainExclusionsAndEmptyDomainsRemainPartOfTheActualTrace" time="0.119993071">
+</testcase>
+<testcase classname="AxiomMathTests.LearningPolynomialSolveTests" name="testUnresolvedRemainderRetainsTheExactSubsetAndEveryNumericalCoordinate" time="0.067597617">
+</testcase>
+<testcase classname="AxiomMathTests.NativePolynomialSolveTests" name="testDistinctExactValuesAreNotMergedAtTheSameDisplayCoordinate" time="0.077960922">
+</testcase>
+<testcase classname="AxiomMathTests.NativePolynomialSolveTests" name="testAnUnverifiedOrHigherDegreeBranchKeepsTheWholeResultIncomplete" time="0.07830808">
+</testcase>
+<testcase classname="AxiomMathTests.LearningPolynomialSolveTests" name="testQuadraticRemainderDoesNotEraseAnEarlierRationalBranch" time="0.07865001">
+</testcase>
+<testcase classname="AxiomMathTests.NativePolynomialSolveTests" name="testEveryNewFactorUsesExactIntervalMembership" time="0.067370869">
+</testcase>
+<testcase classname="AxiomMathTests.NativePolynomialSolveTests" name="testNativeBranchValidationKeepsResourceErrors" time="0.072238903">
+</testcase>
+<testcase classname="AxiomMathTests.NativePolynomialSolveTests" name="testNoRealFactorsAndRepeatedFactorsRemainDistinct" time="0.072242705">
+</testcase>
+<testcase classname="AxiomMathTests.NativePolynomialSolveTests" name="testLearningRecordsTheVerifiedIdentityAndKeepsEveryBranch" time="0.104744711">
+</testcase>
+<testcase classname="AxiomMathTests.NativePolynomialSolveTests" name="testOriginalDenominatorsAndZeroPowersStillExcludeTheirFactors" time="0.080404325">
+</testcase>
+<testcase classname="AxiomMathTests.RationalFactorSolverTests" name="testBoundedSearchMissUsesVerifiedNativeFactors" time="0.036186813">
+</testcase>
+<testcase classname="AxiomMathTests.RationalFactorSolverTests" name="testExactCandidateSubstitutionKeepsTheEvaluationBudgetError" time="0.026843206">
+</testcase>
+<testcase classname="AxiomMathTests.RationalFactorSolverTests" name="testDistinctRationalRootsSurviveACommonDisplayCoordinateAfterDeflation" time="0.039917421">
+</testcase>
+<testcase classname="AxiomMathTests.RationalFactorSolverTests" name="testAnUnresolvedCubicRemainderDoesNotAcquireACompletenessClaim" time="0.115635117">
+</testcase>
+<testcase classname="AxiomMathTests.NativePolynomialSolveTests" name="testReproducedNonmonicLinearAndQuadraticFactorGaps" time="0.117335067">
+</testcase>
+<testcase classname="AxiomMathTests.RationalFactorSolverTests" name="testExactIntervalMembershipPrecedesDisplayRounding" time="0.042740207">
+</testcase>
+<testcase classname="AxiomMathTests.RationalFactorSolverTests" name="testIrrationalIntervalComparisonDoesNotOverflowOrUnderflowWithCoefficientScale" time="0.070726438">
+</testcase>
+<testcase classname="AxiomMathTests.RationalFactorSolverTests" name="testIrrationalRootsSharingOneDisplayCoordinateStayOnTheirExactSideOfTheEndpoint" time="0.075362315">
+</testcase>
+<testcase classname="AxiomMathTests.RationalFactorSolverTests" name="testExcludedDenominatorAndZeroPowerPointsUseExactIntervalMembership" time="0.121310758">
+</testcase>
+<testcase classname="AxiomMathTests.RationalFactorSolverTests" name="testOriginalDenominatorAndZeroPowerHolesExcludeEveryMultiplicity" time="0.048971983">
+</testcase>
+<testcase classname="AxiomMathTests.RationalFactorSolverTests" name="testIrrationalQuadraticMembershipUsesExactPositiveAndNegativeEndpoints" time="0.127790723">
+</testcase>
+<testcase classname="AxiomMathTests.RationalFactorSolverTests" name="testRepeatedLinearRootOutsideSearchBoundUsesExistingExactGCDReduction" time="0.041146944">
+</testcase>
+<testcase classname="AxiomMathTests.RationalFactorSolverTests" name="testRationalDeflationRetainsTheExistingExactQuadraticRemainder" time="0.054831867">
+</testcase>
+<testcase classname="AxiomMathTests.RationalFactorSolverTests" name="testPolynomialSubtreeNormDoesNotMaskANearPoleElsewhereInTheEquation" time="0.070783322">
+</testcase>
+<testcase classname="AxiomMathTests.RationalFactorSolverTests" name="testRepeatedRationalFactorProducesOneExactCompleteRoot" time="0.048852128">
+</testcase>
+<testcase classname="AxiomMathTests.SolverDomainPrecisionTests" name="testDistinctExactRootsCanShareOneDisplayCoordinate" time="0.038025486">
+</testcase>
+<testcase classname="AxiomMathTests.SolverDomainPrecisionTests" name="testEvaluationAndSymbolicBudgetsStayErrorsInsteadOfRejectedRoots" time="0.043290324">
+</testcase>
+<testcase classname="AxiomMathTests.RationalFactorSolverTests" name="testUnverifiedQuadraticRootsNearPolesRemainIncompleteAfterDeflation" time="0.095703341">
+</testcase>
+<testcase classname="AxiomMathTests.SolverDomainPrecisionTests" name="testExactLinearRootSurvivesANearbyPoleAndAnUnusableRoundedCoordinate" time="0.045588943">
+</testcase>
+<testcase classname="AxiomMathTests.SolverDomainPrecisionTests" name="testEverywhereUndefinedArithmeticNeverBecomesAnIdentity" time="0.068886924">
+</testcase>
+<testcase classname="AxiomMathTests.RationalFactorSolverTests" name="testShiftedQuadraticMembershipHandlesEitherLinearCoefficientSign" time="0.146970606">
+</testcase>
+<testcase classname="AxiomMathTests.SolverDomainPrecisionTests" name="testNegativeConstantExponentKeepsItsOriginalZeroExclusion" time="0.044746849">
+</testcase>
+<testcase classname="AxiomMathTests.SolverDomainPrecisionTests" name="testExactRootTextCannotBeChangedByASqrtOverride" time="0.051617281">
+</testcase>
+<testcase classname="AxiomMathTests.SolverDomainPrecisionTests" name="testUnverifiedIrrationalApproximationIsNotACompleteNoSolutionClaim" time="0.053177794">
+</testcase>
+<testcase classname="AxiomMathTests.SolverDomainPrecisionTests" name="testRationalQuadraticRootsAreVerifiedBeforeBinary64Projection" time="0.057921405">
+</testcase>
+<testcase classname="AxiomMathTests.SquareFreeSolverTests" name="testOriginalDomainFactorsAreRemovedBeforeRepeatedFactorReduction" time="0.095262016">
+</testcase>
+<testcase classname="AxiomMathTests.SquareFreeSolverTests" name="testRepeatedFactorReductionDoesNotSwallowEvaluationBudgets" time="0.052102807">
+</testcase>
+<testcase classname="AxiomMathTests.SquareFreeSolverTests" name="testRepeatedCubicRetainsAnUnresolvedHigherDegreeRemainder" time="0.058227127">
+</testcase>
+<testcase classname="AxiomMathTests.SturmZeroRootSolveTests" name="testCancellationPropagatesBeforeAnyEmptyFactorProof" time="0.036015135">
+</testcase>
+<testcase classname="AxiomMathTests.SquareFreeSolverTests" name="testRepeatedIrrationalRootsSharingADisplayCoordinateRemainDistinct" time="0.058323151">
+</testcase>
+<testcase classname="AxiomMathTests.SolverDomainPrecisionTests" name="testOrdinaryRealDomainHolesRemainAbsentSamples" time="0.20298922">
+</testcase>
+<testcase classname="AxiomMathTests.SquareFreeSolverTests" name="testRepeatedIrrationalQuadraticGetsExactRootsAndAZeroSetEquivalenceStep" time="0.071343126">
+</testcase>
+<testcase classname="AxiomMathTests.SturmZeroRootSolveTests" name="testNativeInputBudgetIsNotConvertedToAnEmptySolution" time="0.046975329">
+</testcase>
+<testcase classname="AxiomMathTests.SturmZeroRootSolveTests" name="testLearningUsesTheActualEmptyFactorProofAndKeepsUnresolvedSiblings" time="0.070794192">
+<failure message="failure"></failure>
+</testcase>
+<testcase classname="AxiomMathTests.SturmZeroRootSolveTests" name="testOriginalRationalAndIrrationalDomainExclusionsRemainAttached" time="0.070654892">
+<failure message="failure"></failure>
+</testcase>
+<testcase classname="AxiomMathTests.SturmZeroRootSolveTests" name="testOtherFactorRootsAndClosedIntervalEndpointsStayComplete" time="0.07045536">
+<failure message="failure"></failure>
+</testcase>
+<testcase classname="AxiomMathTests.SturmZeroRootSolveTests" name="testPositiveIrreducibleFactorsHaveProvenEmptyRealZeroSets" time="0.057837607">
+<failure message="failure"></failure>
+</testcase>
+<testcase classname="AxiomMathTests.SturmZeroRootSolveTests" name="testPositiveRootCountsAndFactorsBeyondTheNarrowABIStayUnresolved" time="0.050400039">
+</testcase>
+</testsuite>
+</testsuites>

@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "sourceCommit": "2e43129643ee288284a162ec18db9140fe910673",
+  "productSourcesTree": "accb28f9583f708c4cb7d52384fca20f1a10e146",
+  "sourceFingerprint": "bdcca8db355b4dbda46a420581339fcd9b72cbd20592d4e630b94e273be1f5f6",
+  "baseCommit": "c49e3e10305a6f07063ef75579e7ea7fa8917815",
+  "scopedBaselineCommit": "71e4bc16851f4adc0520b136f69592eab887bd0a",
+  "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52947630227",
+  "job": "https://github.com/airanluo-dot/Axiom/actions/runs/52947630227/job/163929060695",
+  "conclusion": "success",
+  "environment": {
+    "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+    "swiftVersion": "Swift version 6.2.4 (swift-6.2.4-RELEASE)\nTarget: x86_64-unknown-linux-gnu"
+  },
+  "xctest": {
+    "count": 21,
+    "passed": 21,
+    "failedTests": []
+  },
+  "interfaces": {
+    "caseCount": 14,
+    "cliPassed": 14,
+    "mcpPassed": 14,
+    "passed": true,
+    "verificationIssues": []
+  },
+  "fixtureSHA256": "8cfe4a13337bb84cfce700519f51393d5875af0acd76f18181101815b7efc977",
+  "verifierSHA256": "82f23ee7c3490898087a6254b54fb3113b6c35e3e07a2861ba5c3c0242aa6fea",
+  "fixtureUnchangedFromScopedBaseline": true,
+  "verifierUnchangedFromScopedBaseline": true,
+  "onlyChangedProductPath": "Sources/AxiomDocument/DocumentStore.swift",
+  "originalRequirementIDs": [
+    "AGENT-012"
+  ],
+  "artifact": {
+    "id": 18322527197,
+    "name": "Document-list-2e43129643ee288284a162ec18db9140fe910673",
+    "digest": "sha256:84ebe264af3a9fce8bb58878c455e80d89a9b4418d016ee092677e443c06a47c",
+    "url": "https://github.com/airanluo-dot/Axiom/actions/runs/52947630227/artifacts/18322527197",
+    "archiveDownloadedAndIndependentlyChecked": false
+  },
+  "files": [
+    "Job.log",
+    "tests.xml",
+    "SourceIdentity.json",
+    "ReferenceResults.json",
+    "RunSummary.json"
+  ],
+  "extraction": "Job.log is the raw decoded GitHub log. Other files are exact JSON/XML bodies printed by the workflow with only log framing removed.",
+  "aggregateCommand": "python3 script/test_document_list_reference.py",
+  "aggregateArtifact": "artifacts/document-list/ReferenceResults.json",
+  "nativeUIExecuted": false,
+  "releaseAcceptance": "pending"
+}

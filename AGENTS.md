@@ -2,8 +2,8 @@
 
 Work in this repository. Its existing `main` history is the only project base.
 The single delivery goal is **Axiom 0.1.0 Beta 1**, tag `v0.1.0-beta.1`.
-The entire product requirement is in `Docs/ProductRequirements.md`; do not shrink
-the first Beta into an MVP or turn internal module work into separate releases.
+Keep the product goals in `Docs/ProductRequirements.md` and the reference ledger
+intact. The owner updated the first Beta publication policy on 2026-12-31.
 
 ## Architecture
 
@@ -66,7 +66,7 @@ Never replace an unsupported operation with fabricated output. Record remaining
 scope in `Docs/Coverage.json`; `implemented`, `tested`, and `accepted` are separate.
 Do not mark a row accepted without a reproducible evidence link.
 `Docs/CoverageBaseline.json` fixes the original Build 39 identities/descriptions;
-shared repository/release checks preserve all 358 while allowing additional
+repository checks preserve all 358 reference entries while allowing additional
 requirements. Run `python3 script/test_coverage_gate.py` after changing coverage
 validation. Its rejected copies are test inputs, never product acceptance.
 
@@ -80,12 +80,15 @@ legal numeric build. Beta metadata stays separate. Compare SemVer numerically;
 Stable follows all Betas for the same core version. Never overwrite a published
 tag or release, and never downgrade. Beta accepts later Betas and Stable; Stable
 defaults to Stable only. Release notes compare a Beta to the preceding Beta and
-a Stable to the preceding Stable. The first Beta must meet every requirement.
+a Stable to the preceding Stable. Use an initial baseline for the first release.
 
-Publishing is gated by `script/release_gate.py`, complete feature evidence,
-actual native build/tests, physical acceptance, real artifacts, checksums and
-accurate release notes. Do not publish an empty release or claim a Developer ID,
-notarization, accessibility/performance result that was not actually obtained.
+For `v0.1.0-beta.1`, assess trial readiness from actual use and relevant tests.
+The 358 feature records are advisory. Per-feature sign-off and a physical Mac
+run are optional for this release. Keep all results and limitations truthful.
+Run `python3 script/release_gate.py --policy` to identify the applicable policy.
+Publish from main using the verified ARM64 DMG, ZIP, checksums and manifest,
+with accurate notes. Verify the public downloads and immutable tag. Never
+claim unmeasured Developer ID, notarization, accessibility or device results.
 
 ## Agent operation
 

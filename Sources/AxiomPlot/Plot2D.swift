@@ -35,6 +35,7 @@ public struct PlotBounds2D: Codable, Equatable, Sendable {
     }
 }
 public struct Curve2D: Codable, Sendable {
+    public static let adaptiveSamplingNotice = "Finite adaptive samples cannot prove continuity or resolve all narrow features."
     public var segments: [[Point2D]]
     public var evaluationCount: Int
     public var warnings: [String]
@@ -144,7 +145,7 @@ public enum PlotSampler2D {
         }
         let segments = try assemble(ordered)
         guard !segments.isEmpty else { throw PlotError.noFiniteSamples }
-        var warnings = ["Finite adaptive samples cannot prove continuity or resolve all narrow features."]
+        var warnings = [Curve2D.adaptiveSamplingNotice]
         if breaks > 0 { warnings.append("Split \(breaks) intervals at undefined samples or unresolved curvature/discontinuities; a gap is not proof of an empty solution interval.") }
         if undefined > 0 { warnings.append("Excluded \(undefined) non-finite or undefined samples.") }
         return Curve2D(segments: segments, evaluationCount: budget.count, warnings: warnings)

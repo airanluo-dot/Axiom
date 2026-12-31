@@ -1,7 +1,7 @@
 import Foundation
 
 enum FormulaNavigationDirection: Equatable, Sendable { case left, right, up, down, next, previous }
-enum FormulaCaretPosition: Equatable, Sendable { case start, end, offset(Int) }
+enum FormulaCaretPosition: Equatable, Sendable { case start, end, selectAll, offset(Int) }
 struct FormulaNavigationTarget: Equatable, Sendable { var id: UUID; var caret: FormulaCaretPosition }
 
 extension FormulaTree {
@@ -10,11 +10,20 @@ extension FormulaTree {
     func navigationTarget(from atom: UUID, direction: FormulaNavigationDirection, caretOffset: Int) -> FormulaNavigationTarget? {
         let all = atomIDs
         guard let index = all.firstIndex(of: atom) else { return nil }
+        func horizontal(_ id: UUID, caret: FormulaCaretPosition) -> FormulaNavigationTarget {
+            // Tabbing into an initial zero cell should replace that value on
+            // typing. Ordinary arrow movement still positions a text caret.
+            if direction == .next || direction == .previous, let path = path(to: id), path.count >= 2,
+               node(at: Array(path.dropLast(2)))?.kind == .matrix, node(at: path)?.text == "0" {
+                return FormulaNavigationTarget(id: id, caret: .selectAll)
+            }
+            return FormulaNavigationTarget(id: id, caret: caret)
+        }
         switch direction {
         case .left, .previous:
-            return index > 0 ? FormulaNavigationTarget(id: all[index - 1], caret: .end) : nil
+            return index > 0 ? horizontal(all[index - 1], caret: .end) : nil
         case .right, .next:
-            return index + 1 < all.count ? FormulaNavigationTarget(id: all[index + 1], caret: .start) : nil
+            return index + 1 < all.count ? horizontal(all[index + 1], caret: .start) : nil
         case .up, .down:
             guard let path = path(to: atom) else { return nil }
             let down = direction == .down

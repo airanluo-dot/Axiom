@@ -1,0 +1,128 @@
+{
+  "schemaVersion": 1,
+  "recordedUTC": "2026-12-31T08:54:47.884733+00:00",
+  "version": {
+    "major": 0,
+    "minor": 1,
+    "patch": 0,
+    "prerelease": [
+      "beta",
+      "1"
+    ],
+    "build": 65,
+    "product": "Axiom",
+    "marketing": "0.1.0",
+    "semver": "0.1.0-beta.1",
+    "tag": "v0.1.0-beta.1",
+    "title": "Axiom 0.1.0 Beta 1",
+    "channel": "beta"
+  },
+  "branch": "codex/cloud-computation-20261231",
+  "parentCommit": "fc76c4fc33af21a9a10b9ab6585b6baf78641554",
+  "sourceFingerprint": "b5564b7eb55a7b7ef80cf383d6d91dc64465009f8ced7d845d6fc200c6138f27",
+  "platform": "Linux x86_64",
+  "swift": "Swift version 6.2 (swift-6.2-RELEASE)\nTarget: x86_64-unknown-linux-gnu",
+  "commands": [
+    "swiftc -frontend -parse -target arm64-apple-macosx27.0 Sources/AxiomApp/Views/MathToolsView.swift",
+    "swift test --parallel --filter 'Natural|Precision|Scope|Context|IntegrationFunction|DocumentEvaluation|WorkspaceRadian|WorkspaceTone|ElementaryIntegration|SolverTests' --xunit-output artifacts/natural-final.xml",
+    "swift build --product axiom",
+    "swift build --product axiom-mcp",
+    "python3 script/test_natural_precision_reference.py",
+    "python3 script/test_scope_boundary_reference.py",
+    "python3 script/test_native_polynomial_solve_reference.py",
+    "python3 script/test_formula_context_reference.py",
+    "python3 script/test_workspace_radians.py",
+    "python3 script/test_precision_reference.py",
+    "python3 script/test_interfaces.py"
+  ],
+  "summary": "Fixed natural-command integration and equation solving with a professional precision preference. Document bindings resolve for ordinary operations. Only scalar decimal evaluation defers its source definitions. Preview preserves the requested digits. Linux passed 185 XCTest and two Swift Testing cases. Both actual interfaces improved from 7/9 to all nine fixed cases and retained high-precision, context, polynomial and lazy-angle results.",
+  "details": {
+    "merged": "78cabcc314c221a90afd0bb8d80406158918e462",
+    "previousFailures": [
+      "integral-document-digits50",
+      "solve-document-digits50"
+    ],
+    "originalCases": 9
+  },
+  "nativeUIExecuted": false,
+  "releaseAcceptance": "pending",
+  "requirements": {
+    "INPUT-011": "Bilingual previews and execution, explicit variables and document functions. No unrestricted language understanding claim.",
+    "LEARN-007": "Professional workspace digits reach scalar calculation and leave nondecimal operations in their real context.",
+    "LEARN-012": "Invalid digit counts rejected on preview or execution. Exact and approximate result types stay separate.",
+    "SCI-007": "Deferred decimal definitions and a true 50-place decimal control.",
+    "AGENT-019": "Preview, direct dispatch and natural execution use the same definition and bound inputs."
+  },
+  "files": [
+    {
+      "path": "artifacts/natural-final.xml",
+      "bytes": 30623,
+      "sha256": "bb5775d2205c1804ef0a2dc4f5643e5c9f1d15b4800120e32b6080986aef95c7"
+    },
+    {
+      "path": "artifacts/natural-final-swift-testing.xml",
+      "bytes": 447,
+      "sha256": "03ef288fdc5c2cb53aeb6eb309eaed71f88f805861ae0d197e5ac813a44a4961"
+    },
+    {
+      "path": "artifacts/natural-precision/ReferenceResults.json",
+      "bytes": 164827,
+      "sha256": "82b2f62933b81d58ae66076b3ee2cc8866ad996bdcd38fc284b495c8c6bb04b5"
+    },
+    {
+      "path": "artifacts/native-polynomial-solve/ReferenceResults.json",
+      "bytes": 159246,
+      "sha256": "31a40a3268d9815607ce8b3f111c4d3ee354e999a471b2d2b90907fc50cb3e06"
+    },
+    {
+      "path": "artifacts/scope-boundaries/ReferenceResults.json",
+      "bytes": 339431,
+      "sha256": "98500438921737017d050d2cee0295c98a0c397197d99bb203abe4f3c8ccba50"
+    },
+    {
+      "path": "artifacts/formula-context/FunctionContextReferenceResults.json",
+      "bytes": 1946466,
+      "sha256": "f40e8837a18b2c49e38a7941669b5cc6986770b4f9370496f4b9e4c17a08ba3c"
+    },
+    {
+      "path": "artifacts/workspace-radians/ReferenceResults.json",
+      "bytes": 224366,
+      "sha256": "3ee664ab639df06df895c45801a617ef63cb7590cd4b0fadfca30906916e1b16"
+    },
+    {
+      "path": "artifacts/precision/BoundaryReferenceResults.json",
+      "bytes": 113599,
+      "sha256": "9e50c258bc509d146c9cf4c668e7fa996fc1b933aaa687d84877d677568925e5"
+    },
+    {
+      "path": "artifacts/protocol/InterfaceResults.json",
+      "bytes": 130056,
+      "sha256": "c29811efbcfc244580636b784b79569ced6a1061fa5e941713d4f06b74ebd29e"
+    },
+    {
+      "path": "logs/natural-before.json",
+      "bytes": 168233,
+      "sha256": "d620dd43b56e68f2fe23f1ea8ea2cde5741baf9bbc3b8a5a460d0a851750c9ae"
+    },
+    {
+      "path": "logs/natural-before.log",
+      "bytes": 11908,
+      "sha256": "e13e16ce482379a31ed1eb7104293ccb16e423830a6bc89b4640da1396375c62"
+    },
+    {
+      "path": "logs/natural-before.xml.orig",
+      "bytes": 1144,
+      "sha256": "a55a758b5f3f4941a07fc70ec894fe6222e50239702ed86c1a8abf9b236b7067"
+    },
+    {
+      "path": "logs/natural-final-first.log",
+      "bytes": 67887,
+      "sha256": "e317da0cec361edb5d4f71b90969207798277809b2e9f2676df52f3574aa03fd"
+    }
+  ],
+  "archive": {
+    "path": "Docs/Evidence/Cloud-NaturalContext65.zip",
+    "sha256": "b13828d23737fafc7d7ae6e318f7490355ed098e284d52c477f5d0aa131d262f",
+    "bytes": 190059
+  }
+}

@@ -35,6 +35,14 @@ public struct RationalGraphAnalysis: Codable, Sendable, Equatable {
     public let holes: [RationalGraphHole]
     public let asymptote: PolynomialAsymptote?
     public let diagnostics: [String]
+    /// Degrees of the reduced function. Its original domain is retained above.
+    public internal(set) var numeratorDegree: Int?
+    public internal(set) var denominatorDegree: Int?
+    /// Distinct real locations over the entire axis, when proved.
+    public internal(set) var realExclusionCount: Int?
+    public internal(set) var realPoleCount: Int?
+    /// In-interval subset with exact one-sided limits, not an enumeration claim.
+    public internal(set) var verticalAsymptotes: [GraphVerticalAsymptote]?
 }
 
 extension MathEngine {
@@ -75,7 +83,7 @@ extension MathEngine {
         }
         try inspect(original)
         conditions = Array(Set(conditions)).sorted()
-        var notes = [
+        let notes = [
             "Domain conditions retain the original eager arithmetic expression, including cancelled denominators and zero-base powers.",
             "Polynomial equations describe exact excluded sets. Numeric root coordinates are approximations unless exactX is supplied; the shared solver reports search completeness."
         ]
@@ -103,17 +111,19 @@ extension MathEngine {
         }
         let holeEquation = removable.degree > 0 ? equation(removable) : nil
         let holeLocations = try holeEquation.map { try solve($0, variable: variable, interval: interval, tolerance: tolerance) }
-        var locations: [(x: Double, exact: Rational?)] = []
+        // Consume one exact rational per matching display coordinate. Other
+        // algebraic holes may round to exactly that same Double, or to one
+        // another. Filtering by coordinate equality would erase them.
+        var rationalLocations: [Double: [Rational]] = [:]
         for source in holeLocations?.exactRoots ?? [] {
             if let root = try exactConstantRational(parse(source), variable: variable), removable.value(at: root).isZero {
-                let projected = root.doubleValue
-                if projected.isFinite, projected != 0 || root.isZero { locations.append((projected, root)) }
-                else { notes.append("The exact removable input \(root) has no finite non-underflowing binary64 coordinate; it is retained in holeLocations.exactRoots.") }
+                let projected = try representableRoot(root)
+                rationalLocations[projected, default: []].append(root)
             }
         }
-        for x in holeLocations?.roots ?? [] where !locations.contains(where: { $0.x == x }) {
-            let represented = try Rational(exactBinary64: x)
-            locations.append((x, removable.value(at: represented).isZero ? represented : nil))
+        var locations: [(x: Double, exact: Rational?)] = []
+        for x in holeLocations?.roots ?? [] {
+            locations.append((x, rationalLocations[x]?.popLast()))
         }
         var holes: [RationalGraphHole] = []
         for location in locations {
@@ -125,7 +135,7 @@ extension MathEngine {
             } else { exactLimit = nil }
             let finite: Double?
             if let exactLimit {
-                let projected = exactLimit.doubleValue
+                let projected = try exactLimit.binary64()
                 finite = projected.isFinite && (projected != 0 || exactLimit.isZero) ? projected : nil
             } else {
                 do {
@@ -147,9 +157,17 @@ extension MathEngine {
             asymptote = .init(kind: kind, expression: division.quotient.expression(variable: variable).description,
                 isProven: true, method: "Exact polynomial division leaves a proper rational remainder, which tends to zero as the variable tends to either infinity.")
         } else { asymptote = nil }
-        return .init(source: source, variable: variable, domainConditions: conditions, domainIsEmpty: false,
+        let poleSet = try GraphRootSet(denominator, interval: interval)
+        let holeSet = try GraphRootSet(removable, interval: interval)
+        var result = RationalGraphAnalysis(source: source, variable: variable, domainConditions: conditions, domainIsEmpty: false,
             reducedExpression: reducedSource, excludedEquation: excludedEquation, excludedPoints: excluded,
             poleEquation: poleEquation, poles: poles, holeEquation: holeEquation, holeLocations: holeLocations,
             holes: holes, asymptote: asymptote, diagnostics: notes)
+        result.numeratorDegree = numerator.degree
+        result.denominatorDegree = denominator.degree
+        result.realPoleCount = poleSet.realCount
+        if let p = poleSet.realCount, let h = holeSet.realCount { result.realExclusionCount = p + h }
+        result.verticalAsymptotes = try poleSet.verticalAsymptotes(numerator: numerator, denominator: denominator)
+        return result
     }
 }

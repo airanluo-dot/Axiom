@@ -1,0 +1,272 @@
+{
+  "schemaVersion": 1,
+  "phase": "unchanged-product-baseline",
+  "sourceCommit": "db9e540cb902ae8e7ae37ba210a61a56c48f70c9",
+  "sourceFingerprint": "0c6c8983857484560c7bf06a4ffcbdf44e2a6bce6800a4ccad35b783b68bf978",
+  "productBase": "e4f812839ca9a34f00fc790f8b9c47670eb5d920",
+  "runURL": "https://github.com/airanluo-dot/Axiom/actions/runs/52949535331",
+  "jobURL": "https://github.com/airanluo-dot/Axiom/actions/runs/52949535331/job/163935447360",
+  "system": "Linux",
+  "architecture": "x86_64",
+  "version": {
+    "build": "66",
+    "displayName": "Axiom 0.1.0 Beta 1",
+    "version": "0.1.0-beta.1"
+  },
+  "caseCount": 17,
+  "cliPassed": 0,
+  "mcpPassed": 0,
+  "verificationIssues": [],
+  "fixtureSHA256": "cca571231c7bd5c41f04a6b15425438f1c0fb750a59e1060b8e5dd1ba6cb0e8c",
+  "scriptSHA256": "7c0c77f30f8d0835e1e6213036f0eef7030e81a1b3ae2e3ee134d46d479dbfef",
+  "binarySHA256": {
+    "axiom": "7ea543d90bd1dd254f65e721ccc5905596ae67378bcc99ec17d2803160bc2c80",
+    "axiom-mcp": "3bcd751a20eb2edccf001a6caf596dbedefb7c996bedde1d808a55e37d39bdd0"
+  },
+  "adjacentResourceSHA256": {
+    "Axiom_AxiomDocument.resources/function-plugin.schema.json": "a72a2b298e8de0329c8be5a479232ad7c3ddf2e5e159c4a00813c6562c0d9b32",
+    "Axiom_AxiomDocument.resources/geometry.schema.json": "c2cf45e02d93dfedb2e75f195f3920d266a1c790f08ca8fc411d00fa0d5f6637",
+    "Axiom_AxiomDocument.resources/plot-series.schema.json": "6d275f22b0542fd0d5043240153ce7fbdf817ffd0baf8d3c68a27d77337f7f87",
+    "Axiom_AxiomDocument.resources/strokes.schema.json": "cea241c32454bcd975734b93ce1d9ecf42466382c6016609e05a3e881e21183f",
+    "Axiom_AxiomDocument.resources/workspace.schema.json": "0d081bb1ff3485c8fb3bf0e1c4a66ea18067a9e0a24504a2c6e85f8112d7f73d",
+    "Axiom_AxiomVersion.resources/Version.json": "828949348aab96e98cec5d68b306205b91d3a11aad9be4227abefe16e3aaada8"
+  },
+  "failedCases": [
+    {
+      "id": "cli-default-histogram-svg",
+      "issues": [
+        "ValueError: Actual SVG polygon count differs; blank graphs cannot pass"
+      ]
+    },
+    {
+      "id": "cli-default-dotplot-svg",
+      "issues": [
+        "ValueError: Actual SVG mark count differs from the mathematical marks"
+      ]
+    },
+    {
+      "id": "cli-default-boxplot-svg",
+      "issues": [
+        "ValueError: Actual SVG polygon count differs; blank graphs cannot pass"
+      ]
+    },
+    {
+      "id": "cli-configured-histogram-svg",
+      "issues": [
+        "ValueError: CLI operation failed: {\"code\": \"operation_error\", \"message\": \"Unknown workspace field at $.blocks[0].statisticalPlot; the document was not imported.\"}"
+      ]
+    },
+    {
+      "id": "cli-configured-dotplot-svg",
+      "issues": [
+        "ValueError: CLI operation failed: {\"code\": \"operation_error\", \"message\": \"Unknown workspace field at $.blocks[0].statisticalPlot; the document was not imported.\"}"
+      ]
+    },
+    {
+      "id": "cli-configured-boxplot-svg",
+      "issues": [
+        "ValueError: CLI operation failed: {\"code\": \"operation_error\", \"message\": \"Unknown workspace field at $.blocks[0].statisticalPlot; the document was not imported.\"}"
+      ]
+    },
+    {
+      "id": "cli-saved-options-json",
+      "issues": [
+        "ValueError: CLI operation failed: {\"code\": \"operation_error\", \"message\": \"Unknown workspace field at $.blocks[0].statisticalPlot; the document was not imported.\"}"
+      ]
+    },
+    {
+      "id": "cli-saved-options-md",
+      "issues": [
+        "ValueError: CLI operation failed: {\"code\": \"operation_error\", \"message\": \"Unknown workspace field at $.blocks[0].statisticalPlot; the document was not imported.\"}"
+      ]
+    },
+    {
+      "id": "cli-saved-options-latex",
+      "issues": [
+        "ValueError: CLI operation failed: {\"code\": \"operation_error\", \"message\": \"Unknown workspace field at $.blocks[0].statisticalPlot; the document was not imported.\"}"
+      ]
+    },
+    {
+      "id": "cli-saved-options-mathml",
+      "issues": [
+        "ValueError: CLI operation failed: {\"code\": \"operation_error\", \"message\": \"Unknown workspace field at $.blocks[0].statisticalPlot; the document was not imported.\"}"
+      ]
+    },
+    {
+      "id": "cli-selected-histogram",
+      "issues": [
+        "ValueError: CLI operation failed: {\"code\": \"operation_error\", \"message\": \"Unknown workspace field at $.blocks[0].statisticalPlot; the document was not imported.\"}"
+      ]
+    },
+    {
+      "id": "cli-selected-dotplot",
+      "issues": [
+        "ValueError: CLI operation failed: {\"code\": \"operation_error\", \"message\": \"Unknown workspace field at $.blocks[0].statisticalPlot; the document was not imported.\"}"
+      ]
+    },
+    {
+      "id": "cli-selected-boxplot",
+      "issues": [
+        "ValueError: CLI operation failed: {\"code\": \"operation_error\", \"message\": \"Unknown workspace field at $.blocks[0].statisticalPlot; the document was not imported.\"}"
+      ]
+    },
+    {
+      "id": "cli-identical-source-selected-by-id",
+      "issues": [
+        "ValueError: CLI operation failed: {\"code\": \"operation_error\", \"message\": \"Unknown workspace field at $.blocks[0].statisticalPlot; the document was not imported.\"}"
+      ]
+    },
+    {
+      "id": "cli-explicit-options-override",
+      "issues": [
+        "ValueError: CLI operation failed: {\"code\": \"operation_error\", \"message\": \"Unknown workspace field at $.blocks[0].statisticalPlot; the document was not imported.\"}"
+      ]
+    },
+    {
+      "id": "cli-invalid-box-dimensions-no-output",
+      "issues": [
+        "ValueError: Invalid boxHeight did not receive its actual configuration diagnostic"
+      ]
+    },
+    {
+      "id": "cli-expression-and-block-id-are-ambiguous",
+      "issues": [
+        "ValueError: Supplying both expression and blockID must fail explicitly"
+      ]
+    },
+    {
+      "id": "mcp-default-histogram-svg",
+      "issues": [
+        "ValueError: Actual SVG polygon count differs; blank graphs cannot pass"
+      ]
+    },
+    {
+      "id": "mcp-default-dotplot-svg",
+      "issues": [
+        "ValueError: Actual SVG mark count differs from the mathematical marks"
+      ]
+    },
+    {
+      "id": "mcp-default-boxplot-svg",
+      "issues": [
+        "ValueError: Actual SVG polygon count differs; blank graphs cannot pass"
+      ]
+    },
+    {
+      "id": "mcp-configured-histogram-svg",
+      "issues": [
+        "ValueError: MCP operation failed: {\"id\": \"mcp-configured-histogram-svg::export\", \"jsonrpc\": \"2.0\", \"result\": {\"content\": [{\"text\": \"{\\\"code\\\":\\\"operation_error\\\",\\\"message\\\":\\\"Unknown workspace field at $.blocks[0].statisticalPlot; the document was not imported.\\\"}\", \"type\": \"text\"}], \"isError\": true, \"structuredContent\": {\"error\": {\"code\": \"operation_error\", \"message\": \"Unknown workspace field at $.blocks[0].statisticalPlot; the document was not imported.\"}}}}; MCP text and structured content disagree"
+      ]
+    },
+    {
+      "id": "mcp-configured-dotplot-svg",
+      "issues": [
+        "ValueError: MCP operation failed: {\"id\": \"mcp-configured-dotplot-svg::export\", \"jsonrpc\": \"2.0\", \"result\": {\"content\": [{\"text\": \"{\\\"code\\\":\\\"operation_error\\\",\\\"message\\\":\\\"Unknown workspace field at $.blocks[0].statisticalPlot; the document was not imported.\\\"}\", \"type\": \"text\"}], \"isError\": true, \"structuredContent\": {\"error\": {\"code\": \"operation_error\", \"message\": \"Unknown workspace field at $.blocks[0].statisticalPlot; the document was not imported.\"}}}}; MCP text and structured content disagree"
+      ]
+    },
+    {
+      "id": "mcp-configured-boxplot-svg",
+      "issues": [
+        "ValueError: MCP operation failed: {\"id\": \"mcp-configured-boxplot-svg::export\", \"jsonrpc\": \"2.0\", \"result\": {\"content\": [{\"text\": \"{\\\"code\\\":\\\"operation_error\\\",\\\"message\\\":\\\"Unknown workspace field at $.blocks[0].statisticalPlot; the document was not imported.\\\"}\", \"type\": \"text\"}], \"isError\": true, \"structuredContent\": {\"error\": {\"code\": \"operation_error\", \"message\": \"Unknown workspace field at $.blocks[0].statisticalPlot; the document was not imported.\"}}}}; MCP text and structured content disagree"
+      ]
+    },
+    {
+      "id": "mcp-saved-options-json",
+      "issues": [
+        "ValueError: MCP operation failed: {\"id\": \"mcp-saved-options-json::export\", \"jsonrpc\": \"2.0\", \"result\": {\"content\": [{\"text\": \"{\\\"code\\\":\\\"operation_error\\\",\\\"message\\\":\\\"Unknown workspace field at $.blocks[0].statisticalPlot; the document was not imported.\\\"}\", \"type\": \"text\"}], \"isError\": true, \"structuredContent\": {\"error\": {\"code\": \"operation_error\", \"message\": \"Unknown workspace field at $.blocks[0].statisticalPlot; the document was not imported.\"}}}}; MCP text and structured content disagree"
+      ]
+    },
+    {
+      "id": "mcp-saved-options-md",
+      "issues": [
+        "ValueError: MCP operation failed: {\"id\": \"mcp-saved-options-md::export\", \"jsonrpc\": \"2.0\", \"result\": {\"content\": [{\"text\": \"{\\\"code\\\":\\\"operation_error\\\",\\\"message\\\":\\\"Unknown workspace field at $.blocks[0].statisticalPlot; the document was not imported.\\\"}\", \"type\": \"text\"}], \"isError\": true, \"structuredContent\": {\"error\": {\"code\": \"operation_error\", \"message\": \"Unknown workspace field at $.blocks[0].statisticalPlot; the document was not imported.\"}}}}; MCP text and structured content disagree"
+      ]
+    },
+    {
+      "id": "mcp-saved-options-latex",
+      "issues": [
+        "ValueError: MCP operation failed: {\"id\": \"mcp-saved-options-latex::export\", \"jsonrpc\": \"2.0\", \"result\": {\"content\": [{\"text\": \"{\\\"code\\\":\\\"operation_error\\\",\\\"message\\\":\\\"Unknown workspace field at $.blocks[0].statisticalPlot; the document was not imported.\\\"}\", \"type\": \"text\"}], \"isError\": true, \"structuredContent\": {\"error\": {\"code\": \"operation_error\", \"message\": \"Unknown workspace field at $.blocks[0].statisticalPlot; the document was not imported.\"}}}}; MCP text and structured content disagree"
+      ]
+    },
+    {
+      "id": "mcp-saved-options-mathml",
+      "issues": [
+        "ValueError: MCP operation failed: {\"id\": \"mcp-saved-options-mathml::export\", \"jsonrpc\": \"2.0\", \"result\": {\"content\": [{\"text\": \"{\\\"code\\\":\\\"operation_error\\\",\\\"message\\\":\\\"Unknown workspace field at $.blocks[0].statisticalPlot; the document was not imported.\\\"}\", \"type\": \"text\"}], \"isError\": true, \"structuredContent\": {\"error\": {\"code\": \"operation_error\", \"message\": \"Unknown workspace field at $.blocks[0].statisticalPlot; the document was not imported.\"}}}}; MCP text and structured content disagree"
+      ]
+    },
+    {
+      "id": "mcp-selected-histogram",
+      "issues": [
+        "ValueError: MCP operation failed: {\"id\": \"mcp-selected-histogram::plot-selected\", \"jsonrpc\": \"2.0\", \"result\": {\"content\": [{\"text\": \"{\\\"code\\\":\\\"operation_error\\\",\\\"message\\\":\\\"Unknown workspace field at $.blocks[0].statisticalPlot; the document was not imported.\\\"}\", \"type\": \"text\"}], \"isError\": true, \"structuredContent\": {\"error\": {\"code\": \"operation_error\", \"message\": \"Unknown workspace field at $.blocks[0].statisticalPlot; the document was not imported.\"}}}}; MCP text and structured content disagree"
+      ]
+    },
+    {
+      "id": "mcp-selected-dotplot",
+      "issues": [
+        "ValueError: MCP operation failed: {\"id\": \"mcp-selected-dotplot::plot-selected\", \"jsonrpc\": \"2.0\", \"result\": {\"content\": [{\"text\": \"{\\\"code\\\":\\\"operation_error\\\",\\\"message\\\":\\\"Unknown workspace field at $.blocks[0].statisticalPlot; the document was not imported.\\\"}\", \"type\": \"text\"}], \"isError\": true, \"structuredContent\": {\"error\": {\"code\": \"operation_error\", \"message\": \"Unknown workspace field at $.blocks[0].statisticalPlot; the document was not imported.\"}}}}; MCP text and structured content disagree"
+      ]
+    },
+    {
+      "id": "mcp-selected-boxplot",
+      "issues": [
+        "ValueError: MCP operation failed: {\"id\": \"mcp-selected-boxplot::plot-selected\", \"jsonrpc\": \"2.0\", \"result\": {\"content\": [{\"text\": \"{\\\"code\\\":\\\"operation_error\\\",\\\"message\\\":\\\"Unknown workspace field at $.blocks[0].statisticalPlot; the document was not imported.\\\"}\", \"type\": \"text\"}], \"isError\": true, \"structuredContent\": {\"error\": {\"code\": \"operation_error\", \"message\": \"Unknown workspace field at $.blocks[0].statisticalPlot; the document was not imported.\"}}}}; MCP text and structured content disagree"
+      ]
+    },
+    {
+      "id": "mcp-identical-source-selected-by-id",
+      "issues": [
+        "ValueError: MCP operation failed: {\"id\": \"mcp-identical-source-selected-by-id::plot-selected\", \"jsonrpc\": \"2.0\", \"result\": {\"content\": [{\"text\": \"{\\\"code\\\":\\\"operation_error\\\",\\\"message\\\":\\\"Unknown workspace field at $.blocks[0].statisticalPlot; the document was not imported.\\\"}\", \"type\": \"text\"}], \"isError\": true, \"structuredContent\": {\"error\": {\"code\": \"operation_error\", \"message\": \"Unknown workspace field at $.blocks[0].statisticalPlot; the document was not imported.\"}}}}; MCP text and structured content disagree"
+      ]
+    },
+    {
+      "id": "mcp-explicit-options-override",
+      "issues": [
+        "ValueError: MCP operation failed: {\"id\": \"mcp-explicit-options-override::plot-selected\", \"jsonrpc\": \"2.0\", \"result\": {\"content\": [{\"text\": \"{\\\"code\\\":\\\"operation_error\\\",\\\"message\\\":\\\"Unknown workspace field at $.blocks[0].statisticalPlot; the document was not imported.\\\"}\", \"type\": \"text\"}], \"isError\": true, \"structuredContent\": {\"error\": {\"code\": \"operation_error\", \"message\": \"Unknown workspace field at $.blocks[0].statisticalPlot; the document was not imported.\"}}}}; MCP text and structured content disagree"
+      ]
+    },
+    {
+      "id": "mcp-invalid-box-dimensions-no-output",
+      "issues": [
+        "ValueError: Invalid boxHeight did not receive its actual configuration diagnostic"
+      ]
+    },
+    {
+      "id": "mcp-expression-and-block-id-are-ambiguous",
+      "issues": [
+        "ValueError: Supplying both expression and blockID must fail explicitly"
+      ]
+    }
+  ],
+  "rawEvidence": {
+    "receiptBytes": 248743,
+    "jobLogBytes": 503276,
+    "receipt": "StatisticalPlotPersistence-Before.json",
+    "jobLog": "StatisticalPlotPersistence-Before.log",
+    "transport": "Complete base64 JSON receipt decoded without alteration."
+  },
+  "artifacts": [
+    {
+      "id": 18323723321,
+      "name": "StatisticalPlotPersistence-db9e540cb902ae8e7ae37ba210a61a56c48f70c9",
+      "size_in_bytes": 40046,
+      "url": "https://api.github.com/repos/airanluo-dot/Axiom/actions/artifacts/18323723321",
+      "archive_download_url": "https://api.github.com/repos/airanluo-dot/Axiom/actions/artifacts/18323723321/zip",
+      "expired": false,
+      "created_at": "2026-12-31T10:46:52Z",
+      "expires_at": "2027-01-14T10:46:52Z",
+      "updated_at": "2026-12-31T10:46:52Z",
+      "digest": "sha256:bd65ae61dad3cc68899ce976c0927df8271918dee10406b170c09fe9f57de4e5",
+      "workflow_run": {
+        "id": 52949535331,
+        "repository_id": 1518101032,
+        "head_repository_id": 1518101032,
+        "head_branch": "codex/statistical-persistence-20261231",
+        "head_sha": "db9e540cb902ae8e7ae37ba210a61a56c48f70c9"
+      }
+    }
+  ],
+  "nativeUIExecuted": false,
+  "nativePixelsInspected": false,
+  "conclusion": "failed",
+  "completeAcceptance": "pending"
+}

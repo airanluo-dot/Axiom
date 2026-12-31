@@ -1,4 +1,5 @@
 import Foundation
+import AxiomMath
 import AxiomPlot
 import AxiomDocument
 import AxiomAutomation
@@ -51,8 +52,8 @@ struct NativePrimitiveSeries3D: Sendable {
 /// its palette into the existing native display buffers.
 enum NativePrimitivePlotColors {
     static func twoDimensional(_ series: PlotSeries<SpatialPrimitiveRenderResult>, style: BlockStyle,
-                               document: WorkspaceDocument) throws -> NativeColoredPlotSeries<Region2D> {
-        let palette = try PlotSeriesColorResolver.resolve(series: series, style: style, document: document)
+                               document: WorkspaceDocument, preparedEngine: MathEngine? = nil) throws -> NativeColoredPlotSeries<Region2D> {
+        let palette = try PlotSeriesColorResolver.resolve(series: series, style: style, document: document, preparedEngine: preparedEngine)
         let colored = try NativePlotSeriesColors.assemble(series, colors: palette, layout: { geometry in
             guard geometry.dimension == 2 else { throw PlotError.invalidArgument("A 2D viewport cannot project a 3D primitive without an explicit transformation") }
             let layout = try PrimitivePlotLayout(geometry)
@@ -70,8 +71,8 @@ enum NativePrimitivePlotColors {
     }
 
     static func threeDimensional(_ series: PlotSeries<SpatialPrimitiveRenderResult>, style: BlockStyle,
-                                 document: WorkspaceDocument) throws -> NativePrimitiveSeries3D {
-        let palette = try PlotSeriesColorResolver.resolve(series: series, style: style, document: document)
+                                 document: WorkspaceDocument, preparedEngine: MathEngine? = nil) throws -> NativePrimitiveSeries3D {
+        let palette = try PlotSeriesColorResolver.resolve(series: series, style: style, document: document, preparedEngine: preparedEngine)
         let colored = try NativePlotSeriesColors.assemble(series, colors: palette, layout: { geometry in
             guard geometry.dimension == 3 else { throw PlotError.invalidArgument("A 3D viewport requires a spatial primitive; embed 2D coordinates explicitly") }
             let layout = try PrimitivePlotLayout(geometry)

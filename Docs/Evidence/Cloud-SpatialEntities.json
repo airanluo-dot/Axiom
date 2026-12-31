@@ -1,0 +1,238 @@
+{
+  "schemaVersion": 1,
+  "recordedUTC": "2026-12-31T05:42:40.365622+00:00",
+  "version": {
+    "major": 0,
+    "minor": 1,
+    "patch": 0,
+    "prerelease": [
+      "beta",
+      "1"
+    ],
+    "build": 62,
+    "product": "Axiom",
+    "marketing": "0.1.0",
+    "semver": "0.1.0-beta.1",
+    "tag": "v0.1.0-beta.1",
+    "title": "Axiom 0.1.0 Beta 1",
+    "channel": "beta"
+  },
+  "branch": "codex/cloud-computation-20261231",
+  "parentCommit": "690f17048f46ab03e5709bca1a78111aa12d84e8",
+  "sourceFingerprint": "38a65fed4ed851a54a39ebb3f96c206cda4547510500fe52d2e88e1ad590ce6d",
+  "platform": "Linux x86_64",
+  "swift": "Swift version 6.2 (swift-6.2-RELEASE)\nTarget: x86_64-unknown-linux-gnu",
+  "commands": [
+    "swift test --parallel --filter 'Spatial|PrimitivePlot|PlotSeriesIntegration|PlotDomainCorrectness|PlotDataSource|Plot3D|Mesh|Spherical|Camera' --xunit-output artifacts/spatial-integration.xml",
+    "swift build --product axiom",
+    "swift build --product axiom-mcp",
+    "python3 script/test_spatial_entities_reference.py",
+    "python3 script/test_exact_geometry_reference.py",
+    "python3 script/test_centered_rank_one_reference.py",
+    "python3 script/test_arc_intersections_reference.py"
+  ],
+  "summary": "The two helper protocols each passed 99/99 spatial entity checks, up from 45/99 on earlier Build 62 helpers. Tests covered strict cell inclusion, real spherical and cylindrical coordinates in sections, unselected polar angles, anchored vector dot products and rotation under extreme units. Passed 82 targeted XCTest and 4 Swift Testing cases, plus 21 exact geometry cases, 45 conic cases and all original 24 arc and 14 document checks.",
+  "details": {
+    "negativeBaseline": "Docs/Evidence/SpatialEntities-Build62-Before.zip",
+    "caseMap": {
+      "PLOT3-006": [
+        "anchored-start",
+        "anchored-end",
+        "displacement",
+        "rebase-start",
+        "new-anchor-end",
+        "translated-dot",
+        "anchored-dot",
+        "list-dot",
+        "free-dot",
+        "oriented-cross",
+        "rational-unit",
+        "unit",
+        "huge-unit",
+        "tiny-unit",
+        "unit-three",
+        "half-turn",
+        "half-turn-huge",
+        "fixed-on-axis",
+        "quarter-irrational",
+        "full-turn",
+        "cyclic",
+        "reverse-cyclic",
+        "segment-axis",
+        "rotated-start",
+        "rotated-end",
+        "rotated-sphere-center",
+        "preserve-free-vector-domain",
+        "zero-direction",
+        "invalid-dot-dimension",
+        "invalid-dot-kind",
+        "zero-axis",
+        "primitive-shaft",
+        "plot3d-shaft",
+        "primitive-zero-vector"
+      ],
+      "PLOT3-010": [
+        "section-sphere",
+        "section-unicode",
+        "section-inclination",
+        "section-latex-phi",
+        "section-horizontal",
+        "section-free-function",
+        "mesh-sphere",
+        "mesh-inclination",
+        "mesh-alternate-phi",
+        "mesh-latex-phi",
+        "region-spherical-<",
+        "region-spherical-<=",
+        "region-spherical->",
+        "region-spherical->=",
+        "region-phi-open",
+        "region-phi-closed",
+        "region-alternate-phi",
+        "region-tex-phi",
+        "region-lazy-inclination",
+        "region-lower-half",
+        "region-fourth-quadrant"
+      ],
+      "PLOT3-011": [
+        "section-cylinder",
+        "section-vertical",
+        "mesh-cylinder",
+        "mesh-azimuth",
+        "region-cylindrical-<",
+        "region-cylindrical-<=",
+        "region-cylindrical->",
+        "region-cylindrical->=",
+        "region-theta-open",
+        "region-theta-closed",
+        "region-lazy-azimuth",
+        "mesh-azimuth-degrees",
+        "mesh-azimuth-radians",
+        "region-lower-half",
+        "region-fourth-quadrant",
+        "section-azimuth-270"
+      ],
+      "PLOT3-013": [
+        "segment-exact-length",
+        "segment-midpoint",
+        "segment-axis",
+        "mixed-segment",
+        "primitive-endpoints",
+        "plot3d-endpoints",
+        "primitive-zero-segment"
+      ],
+      "PLOT3-014": [
+        "triangle-area",
+        "triangle-perimeter",
+        "triangle-exact-perimeter",
+        "triangle-winding",
+        "mixed-triangle",
+        "primitive-face",
+        "plot3d-face",
+        "primitive-flat"
+      ],
+      "PLOT3-015": [
+        "sphere-radius",
+        "sphere-negative-scale",
+        "sphere-center",
+        "rotated-sphere-center",
+        "negative-radius",
+        "nonuniform-sphere",
+        "primitive-regular-sphere",
+        "plot3d-regular-sphere",
+        "primitive-large-sphere",
+        "primitive-singleton-sphere"
+      ],
+      "PLOT3-016": [
+        "segment-exact-length",
+        "distance-rational",
+        "distance-irrational",
+        "distance-large",
+        "distance-tiny",
+        "mixed-distance"
+      ],
+      "PLOT3-017": [
+        "segment-midpoint",
+        "point-midpoint",
+        "mixed-midpoint"
+      ],
+      "PLOT3-018": [
+        "anchored-start",
+        "displacement",
+        "rebase-start",
+        "translated-dot",
+        "rotated-start",
+        "primitive-shaft",
+        "plot3d-shaft",
+        "primitive-zero-vector"
+      ],
+      "PLOT3-019": [
+        "anchored-end",
+        "displacement",
+        "new-anchor-end",
+        "translated-dot",
+        "oriented-cross",
+        "rotated-end",
+        "primitive-shaft",
+        "plot3d-shaft",
+        "primitive-zero-vector"
+      ]
+    }
+  },
+  "nativeUIExecuted": false,
+  "releaseAcceptance": "pending",
+  "requirements": {
+    "PLOT3-006": "34 selected PLOT3-006 cases passed through both Linux helpers. See byRequirement in spatial-entities/ReferenceResults.json. Native rendering and full acceptance pending.",
+    "PLOT3-010": "21 selected PLOT3-010 cases passed through both Linux helpers. See byRequirement in spatial-entities/ReferenceResults.json. Native rendering and full acceptance pending.",
+    "PLOT3-011": "16 selected PLOT3-011 cases passed through both Linux helpers. See byRequirement in spatial-entities/ReferenceResults.json. Native rendering and full acceptance pending.",
+    "PLOT3-013": "7 selected PLOT3-013 cases passed through both Linux helpers. See byRequirement in spatial-entities/ReferenceResults.json. Native rendering and full acceptance pending.",
+    "PLOT3-014": "8 selected PLOT3-014 cases passed through both Linux helpers. See byRequirement in spatial-entities/ReferenceResults.json. Native rendering and full acceptance pending.",
+    "PLOT3-015": "10 selected PLOT3-015 cases passed through both Linux helpers. See byRequirement in spatial-entities/ReferenceResults.json. Native rendering and full acceptance pending.",
+    "PLOT3-016": "6 selected PLOT3-016 cases passed through both Linux helpers. See byRequirement in spatial-entities/ReferenceResults.json. Native rendering and full acceptance pending.",
+    "PLOT3-017": "3 selected PLOT3-017 cases passed through both Linux helpers. See byRequirement in spatial-entities/ReferenceResults.json. Native rendering and full acceptance pending.",
+    "PLOT3-018": "8 selected PLOT3-018 cases passed through both Linux helpers. See byRequirement in spatial-entities/ReferenceResults.json. Native rendering and full acceptance pending.",
+    "PLOT3-019": "9 selected PLOT3-019 cases passed through both Linux helpers. See byRequirement in spatial-entities/ReferenceResults.json. Native rendering and full acceptance pending."
+  },
+  "files": [
+    {
+      "path": "artifacts/spatial-integration.xml",
+      "bytes": 13664,
+      "sha256": "361a5ebe8aae7a8b449b8e39bfc5e08b25c09d47fb41144a307a1993b5b74f08"
+    },
+    {
+      "path": "artifacts/spatial-integration-swift-testing.xml",
+      "bytes": 730,
+      "sha256": "f5a95c98f2f8f7246bafcddf002f83f1191140ac9925411858a300e9f4737ec4"
+    },
+    {
+      "path": "logs/spatial-first.log",
+      "bytes": 17502,
+      "sha256": "d542cc04d67d8cf708fd22419dfdb0ed70d0ede090184707cb36d442db40a357"
+    },
+    {
+      "path": "artifacts/spatial-entities/ReferenceResults.json",
+      "bytes": 2495424,
+      "sha256": "aa717c9fc078a5634b91ef82ff479b9328cf2e90a59ceda4e9f89e955424d444"
+    },
+    {
+      "path": "artifacts/exact-geometry/ReferenceResults.json",
+      "bytes": 119474,
+      "sha256": "eb0a26f1eab0b67d3a4918c74b0502f3bb2cebfe9fec60bb34072a6e32c652f4"
+    },
+    {
+      "path": "artifacts/centered-rank-one/ReferenceResults.json",
+      "bytes": 413041,
+      "sha256": "e1b14097008aa53c83f9405ea7ee643d474f2d44547a50ae8ad8adc4be4d6293"
+    },
+    {
+      "path": "artifacts/arc-intersections/ReferenceResults.json",
+      "bytes": 309323,
+      "sha256": "2e2d3e8ffb349987c6bb59b161441c6aba2ce90e5687e93a7dcc78f5de1d4493"
+    }
+  ],
+  "archive": {
+    "path": "Docs/Evidence/Cloud-SpatialEntities.zip",
+    "sha256": "5b2b164df659715d60f52d0422192bb9b46c79fd5b7fb78a974f5302ad24dc3c",
+    "bytes": 223541
+  }
+}

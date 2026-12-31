@@ -60,7 +60,7 @@ public enum PlotRendering {
                 let lower = min(otherA, otherB), upper = max(otherA, otherB)
                 let exactA = try Rational(exactBinary64: otherA), exactB = try Rational(exactBinary64: otherB)
                 let exact = exactA + (exactB - exactA) * fraction
-                let approximate = exact.doubleValue
+                let approximate = try exact.binary64()
                 guard approximate.isFinite, approximate != 0 || exact.isZero else { throw PlotError.invalidArgument("Polygon intersection is outside the numerical rendering range") }
                 // Convex interpolation is provably between these endpoints;
                 // range clamping only removes conversion roundoff at an endpoint.
@@ -206,10 +206,13 @@ public enum PlotRendering {
         // independently and must never be reconstructed from these fractions.
         return try .init(start: start, end: end, startFraction: rounded(enter), endFraction: rounded(exit))
     }
-    public static func svg(expression: String, document: WorkspaceDocument, bounds: PlotBounds2D, width: Int = 1200, height: Int = 900, style: BlockStyle = .init(), mathModules: [any MathFunctionModule] = [], primitiveMode: Bool = false) throws -> String {
-        let primitive = primitiveMode ? true : try WorkspacePrimitivePlotter.matches(source: expression, document: document, mathModules: mathModules)
-        if primitive || !(style.colorExpression ?? "").trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
-            return try ColorPlotRendering.svg(expression: expression, document: document, bounds: bounds, width: width, height: height, style: style, mathModules: mathModules, primitiveMode: primitive)
+    public static func svg(expression: String, document: WorkspaceDocument, bounds: PlotBounds2D, width: Int = 1200, height: Int = 900, style: BlockStyle = .init(), mathModules: [any MathFunctionModule] = [], primitiveMode: Bool = false, statisticalConfiguration: StatisticalPlotConfiguration? = nil) throws -> String {
+        try bounds.validate()
+        let prepared = try WorkspaceStatisticalPlotter.prepare(source: expression, document: document, mathModules: mathModules)
+        let primitive = prepared.statisticalPlan != nil ? false : primitiveMode ? true :
+            try WorkspacePrimitivePlotter.matches(source: expression, document: document, mathModules: mathModules, preparedEngine: prepared.engine)
+        if prepared.statisticalPlan != nil || primitive || !(style.colorExpression ?? "").trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
+            return try ColorPlotRendering.svg(expression: expression, document: document, bounds: bounds, width: width, height: height, style: style, mathModules: mathModules, primitiveMode: primitive, statisticalConfiguration: statisticalConfiguration, prepared: prepared)
         }
         try bounds.validate()
         guard (100...16_384).contains(width), (100...16_384).contains(height) else { throw AutomationError.invalidArgument("Export dimensions must be 100...16384 pixels") }
@@ -232,7 +235,7 @@ public enum PlotRendering {
         }
         var curves: [Curve2D] = [], diagnostics: [String] = []
         if inequality {
-            let family = try WorkspacePlotter.regionSeries2D(source: expression, document: document, bounds: bounds, mathModules: mathModules)
+            let family = try WorkspacePlotter.regionSeries2D(source: expression, document: document, bounds: bounds, mathModules: mathModules, preparedEngine: prepared.engine)
             diagnostics += family.diagnostics
             for member in family.members {
                 diagnostics += member.diagnostics
@@ -242,7 +245,7 @@ public enum PlotRendering {
                 for polygon in region.polygons { content += "<polygon points=\"" + (try polygon.map(point)).joined(separator: " ") + "\" fill=\"\(color.hex)\" fill-opacity=\"\(0.18 * color.alpha)\"/>" }
             }
         } else {
-            let family = try WorkspacePlotter.curveSeries2D(source: expression, document: document, bounds: bounds, samples: 1024, mathModules: mathModules)
+            let family = try WorkspacePlotter.curveSeries2D(source: expression, document: document, bounds: bounds, samples: 1024, mathModules: mathModules, preparedEngine: prepared.engine)
             diagnostics += family.diagnostics
             for member in family.members {
                 diagnostics += member.diagnostics
@@ -283,13 +286,14 @@ public enum PlotRendering {
         }
         let layout = PageLayout(context: context, isPDF: format == "pdf", page: CGRect(x: 0, y: 0, width: CGFloat(width), height: CGFloat(height)))
         let mathematics = MathTypesettingContext(document: document, mathModules: mathModules)
+        var export = PlotExportContext(document: document, mathModules: mathModules)
         try layout.text(document.title, size: 26)
         layout.y -= 12
         if let expression {
             try layout.formula(expression, mathematics: mathematics, size: 22)
             let style = selected?.style ?? document.blocks.first(where: { $0.source == expression && [.expression, .plot2D].contains($0.kind) })?.style ?? .init()
             let frame = try layout.frame(height: 600)
-            try drawGraph(expression, document: document, bounds: bounds, style: style, context: context, frame: frame, mathModules: mathModules, primitiveMode: selected?.plotKind == "primitive")
+            try drawGraph(expression, document: document, bounds: bounds, style: style, context: context, frame: frame, mathModules: mathModules, primitiveMode: selected?.plotKind == "primitive", statisticalConfiguration: selected?.statisticalPlot, preparedEngine: export.engine())
         } else {
             for block in selected.map({ [$0] }) ?? document.blocks {
                 try Task.checkCancellation()
@@ -316,12 +320,12 @@ public enum PlotRendering {
                 case .plot2D:
                     try layout.formula(block.source, mathematics: mathematics, size: 20)
                     let frame = try layout.frame(height: 430)
-                    try drawGraph(block.source, document: document, bounds: bounds, style: block.style, context: context, frame: frame, mathModules: mathModules, primitiveMode: block.plotKind == "primitive")
+                    try drawGraph(block.source, document: document, bounds: bounds, style: block.style, context: context, frame: frame, mathModules: mathModules, primitiveMode: block.plotKind == "primitive", statisticalConfiguration: block.statisticalPlot, preparedEngine: export.engine())
                 case .plot3D:
                     try layout.formula(block.source, mathematics: mathematics, size: 20)
                     try layout.text("[default isometric view]", size: 12)
                     let frame = try layout.frame(height: 430)
-                    try draw3D(block, document: document, context: context, frame: frame, mathModules: mathModules)
+                    try draw3D(block, document: document, context: context, frame: frame, mathModules: mathModules, preparedEngine: { try export.engine() })
                 case .geometry:
                     let geometry = try WorkspaceGeometryEvaluator.evaluate(blockID: block.id, in: document, mathModules: mathModules)
                     let frame = try layout.frame(height: 430)
@@ -671,10 +675,11 @@ public enum PlotRendering {
             } else { context.addLines(between: try segment.map(map)); context.strokePath() }
         }
     }
-    private static func drawGraph(_ expression: String, document: WorkspaceDocument, bounds: PlotBounds2D, style: BlockStyle, context: CGContext, frame: CGRect, mathModules: [any MathFunctionModule], primitiveMode: Bool = false) throws {
+    private static func drawGraph(_ expression: String, document: WorkspaceDocument, bounds: PlotBounds2D, style: BlockStyle, context: CGContext, frame: CGRect, mathModules: [any MathFunctionModule], primitiveMode: Bool = false, statisticalConfiguration: StatisticalPlotConfiguration? = nil, preparedEngine: MathEngine) throws {
         context.saveGState(); defer { context.restoreGState() }; context.clip(to: frame)
         try drawAxes(bounds: bounds, context: context, frame: frame)
-        try ColorPlotRendering.draw2D(expression: expression, document: document, bounds: bounds, style: style, context: context, frame: frame, mathModules: mathModules, primitiveMode: primitiveMode)
+        let prepared = try WorkspaceStatisticalPlotter.prepare(source: expression, document: document, mathModules: mathModules, preparedEngine: preparedEngine)
+        try ColorPlotRendering.draw2D(expression: expression, document: document, bounds: bounds, style: style, context: context, frame: frame, mathModules: mathModules, primitiveMode: primitiveMode, statisticalConfiguration: statisticalConfiguration, prepared: prepared)
     }
 
     private static func drawAsset(_ asset: DocumentAsset, layout: PageLayout) throws {
@@ -731,7 +736,7 @@ public enum PlotRendering {
             }
         }
     }
-    private static func draw3D(_ block: MathBlock, document: WorkspaceDocument, context: CGContext, frame: CGRect, mathModules: [any MathFunctionModule]) throws {
+    private static func draw3D(_ block: MathBlock, document: WorkspaceDocument, context: CGContext, frame: CGRect, mathModules: [any MathFunctionModule], preparedEngine: () throws -> MathEngine) throws {
         let settings = document.settings
         let bounds = PlotBounds3D(xMin: settings.xMin, xMax: settings.xMax, yMin: settings.yMin, yMax: settings.yMax, zMin: settings.zMin, zMax: settings.zMax)
         try bounds.validate()
@@ -747,43 +752,8 @@ public enum PlotRendering {
         func projected(_ p: Point3D) -> CGPoint { CGPoint(x: frame.midX + (p.x - p.y) * sqrt(0.5) * scale, y: frame.midY + (p.z * sqrt(2.0 / 3) - (p.x + p.y) / sqrt(6)) * scale) }
         func depth(_ p: Point3D) -> Double { p.x + p.y + p.z }
         context.saveGState(); defer { context.restoreGState() }; context.clip(to: frame)
-        var curves: [(curve: Curve3D, palette: ResolvedPlotSeriesMemberColors)] = []
-        var surfaces: [(mesh: Mesh3D, interior: [Point3D], palette: ResolvedPlotSeriesMemberColors)] = []
-        let primitive = block.plotKind == "primitive" ? true : try WorkspacePrimitivePlotter.matches(source: block.source, document: document, mathModules: mathModules)
-        if primitive {
-            let result = try WorkspacePrimitivePlotter.evaluate(source: block.source, document: document, dimension: 3, mathModules: mathModules)
-            let colors = try PlotSeriesColorResolver.resolve(series: result.series, style: block.style, document: document, mathModules: mathModules)
-            for (member, palette) in zip(result.series.members, colors.members) {
-                guard let geometry = member.geometry, !palette.hiddenByColor else { continue }
-                let layout = try PrimitivePlotLayout(geometry)
-                let curveCount = layout.curve3D?.segments.reduce(0, { $0 + $1.count }) ?? 0
-                let meshCount = layout.mesh3D?.vertices.count ?? 0
-                guard palette.colors.count == curveCount + meshCount, palette.opacities.count == curveCount + meshCount else { throw AutomationError.invalidArgument("Primitive colors do not match retained geometry") }
-                func part(_ range: Range<Int>) -> ResolvedPlotSeriesMemberColors {
-                    .init(path: member.path, colors: Array(palette.colors[range]), opacities: Array(palette.opacities[range]), hiddenByColor: false, diagnostics: palette.diagnostics)
-                }
-                if let curve = layout.curve3D { curves.append((curve, part(0..<curveCount))) }
-                if let mesh = layout.mesh3D { surfaces.append((mesh, [], part(curveCount..<(curveCount + meshCount)))) }
-            }
-        } else if block.plotKind == "curve" {
-            let family = try WorkspacePlotter.curveSeries3D(source: block.source, document: document, range: bounds.xMin...bounds.xMax, mathModules: mathModules)
-            let colors = try PlotSeriesColorResolver.resolve(series: family, style: block.style, document: document, mathModules: mathModules)
-            for (member, palette) in zip(family.members, colors.members) {
-                if let curve = member.geometry, !palette.hiddenByColor { curves.append((curve, palette)) }
-            }
-        } else if let relation = WorkspacePlotter.relation(block.source), ["<","<=",">",">="].contains(relation.op) {
-            let family = try WorkspacePlotter.regionSeries3D(source: block.source, document: document, bounds: bounds, resolution: 24, mathModules: mathModules)
-            let colors = try PlotSeriesColorResolver.resolve(series: family, style: block.style, document: document, mathModules: mathModules)
-            for (member, palette) in zip(family.members, colors.members) {
-                if let region = member.geometry, !palette.hiddenByColor { surfaces.append((region.boundary, region.interiorSamples, palette)) }
-            }
-        } else {
-            let family = try WorkspacePlotter.meshSeries3D(source: block.source, document: document, bounds: bounds, resolution: 40, mathModules: mathModules)
-            let colors = try PlotSeriesColorResolver.resolve(series: family, style: block.style, document: document, mathModules: mathModules)
-            for (member, palette) in zip(family.members, colors.members) {
-                if let mesh = member.geometry, !palette.hiddenByColor { surfaces.append((mesh, [], palette)) }
-            }
-        }
+        let scene = try SpatialPlotRendering.scene(block, document: document, bounds: bounds, mathModules: mathModules, preparedEngine: preparedEngine())
+        let curves = scene.curves, surfaces = scene.surfaces
         // Keep each member's indexed topology. Sorting finished triangles for
         // the isometric projection never joins unrelated surfaces.
         struct Face {

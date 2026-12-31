@@ -25,9 +25,9 @@ public struct PlotInteractionDescription: Codable, Sendable, Equatable {
 /// typed assignments and document validation. No inverse-function guess is used.
 public enum WorkspacePlotInteractions {
     public static func describe(blockID: UUID, in document: WorkspaceDocument,
-        mathModules: [any MathFunctionModule] = []) throws -> PlotInteractionDescription {
+        mathModules: [any MathFunctionModule] = [], preparedEngine: MathEngine? = nil) throws -> PlotInteractionDescription {
         let block = try graph(blockID, in: document), configuration = block.interaction ?? .init()
-        let engine = try WorkspaceEvaluator.makeEngine(document, mathModules: mathModules).0
+        let engine = try preparedEngine ?? WorkspaceEvaluator.makeEngine(document, mathModules: mathModules).0
         let ast = try engine.parse(block.source)
         let clickable = clean(configuration.clickAction) != nil
         if case .call("polyline", _) = ast, !engine.functionNames.contains("polyline"),
@@ -45,7 +45,7 @@ public enum WorkspacePlotInteractions {
             if component.independentSymbols.isEmpty, component.valueKind == .point2D {
                 do {
                     let value = try session.evaluate(path: component.path)
-                    if let value = value.pointValue, let x = value.x.realValue, let y = value.y.realValue, x.isFinite, y.isFinite {
+                    if let value = value.pointValue, let x = try value.x.projectedReal(), let y = try value.y.projectedReal(), x.isFinite, y.isFinite {
                         point = .init(x: x, y: y)
                     }
                 } catch is CancellationError { throw CancellationError() }
@@ -115,7 +115,8 @@ public enum WorkspacePlotInteractions {
         if !literals.isEmpty {
             let engine = try WorkspaceEvaluator.makeEngine(document, mathModules: mathModules).0
             let ast = try engine.parse(block.source)
-            let replacement = try replaceLiteralPoint(ast, path: path, x: x, y: y, axes: literals)
+            let replacement = try replaceLiteralPoint(ast, path: path, destination: .init(x: x, y: y),
+                                                      previous: previous, axes: literals)
             guard let index = changed.blocks.firstIndex(where: { $0.id == blockID }) else { throw AutomationError.invalidArgument("The graph no longer exists") }
             changed.blocks[index].source = replacement.description
         }
@@ -169,7 +170,7 @@ public enum WorkspacePlotInteractions {
     }
 
     private static func binding(_ source: MathExpression, path: [Int], engine: MathEngine) throws -> String? {
-        guard let result = try assignmentBinding(source, path: path, engine: engine), result.value.realValue?.isFinite == true else { return nil }
+        guard let result = try assignmentBinding(source, path: path, engine: engine), try result.value.projectedReal()?.isFinite == true else { return nil }
         return result.target
     }
 
@@ -214,24 +215,41 @@ public enum WorkspacePlotInteractions {
         }
     }
 
-    private static func replaceLiteralPoint(_ node: MathExpression, path: [Int], x: Double, y: Double, axes: [String]) throws -> MathExpression {
+    private static func replaceLiteralPoint(_ node: MathExpression, path: [Int], destination: Point2D,
+                                            previous: Point2D, axes: [String]) throws -> MathExpression {
         if case .list(var values) = node, let first = path.first, values.indices.contains(first - 1) {
-            values[first - 1] = try replaceLiteralPoint(values[first - 1], path: Array(path.dropFirst()), x: x, y: y, axes: axes)
+            values[first - 1] = try replaceLiteralPoint(values[first - 1], path: Array(path.dropFirst()), destination: destination, previous: previous, axes: axes)
             return .list(values)
         }
         guard case .call("point", var values) = node, values.count == 2 else { throw AutomationError.notSupported("This point is not a directly editable literal") }
-        if axes.contains("x") { values[0] = try replaceLiteralCoordinate(values[0], path: path, with: x) }
-        if axes.contains("y") { values[1] = try replaceLiteralCoordinate(values[1], path: path, with: y) }
+        if axes.contains("x") { values[0] = try replaceLiteralCoordinate(values[0], path: path, with: destination.x, previous: previous.x) }
+        if axes.contains("y") { values[1] = try replaceLiteralCoordinate(values[1], path: path, with: destination.y, previous: previous.y) }
         return .call("point", values)
     }
 
-    private static func replaceLiteralCoordinate(_ node: MathExpression, path: [Int], with coordinate: Double) throws -> MathExpression {
+    private static func replaceLiteralCoordinate(_ node: MathExpression, path: [Int], with coordinate: Double,
+                                                 previous: Double) throws -> MathExpression {
         if case .list(var values) = node, let first = path.first, values.indices.contains(first - 1) {
-            values[first - 1] = try replaceLiteralCoordinate(values[first - 1], path: Array(path.dropFirst()), with: coordinate)
+            values[first - 1] = try replaceLiteralCoordinate(values[first - 1], path: Array(path.dropFirst()), with: coordinate, previous: previous)
             return .list(values)
         }
         guard numericLiteral(node) else { throw AutomationError.notSupported("This coordinate is not a directly editable literal") }
-        return .number(try Rational(decimal: String(coordinate)))
+        // The projected Double of an untouched axis may stand for 1/3 or
+        // a much more precise decimal. Never feed its projection back into
+        // the source unless the stored literal has exactly the same value.
+        if coordinate == previous {
+            let exact: Rational
+            switch node {
+            case .number(let value): exact = value
+            case .unary("-", .number(let value)): exact = -value
+            default: return node
+            }
+            guard !exact.isInteger, try Rational(decimal: String(coordinate)) == exact else { return node }
+        }
+        // This transient node is serialized immediately, never evaluated.
+        // The shared parser reads the shortest round-tripping decimal back
+        // as an exact value, without displaying its expanded numerator.
+        return .real(coordinate)
     }
 
     private static func clean(_ text: String?) -> String? {

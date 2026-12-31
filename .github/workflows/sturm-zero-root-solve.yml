@@ -1,0 +1,131 @@
+name: Exact zero-root solver checks
+on:
+  push:
+    branches: [codex/sturm-zero-root-solve-20261231]
+    paths:
+      - 'Sources/**'
+      - 'Tests/**'
+      - 'script/**'
+      - '.github/workflows/sturm-zero-root-solve.yml'
+permissions:
+  contents: read
+concurrency:
+  group: axiom-sturm-zero-root-solve-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  zero-root-solver:
+    runs-on: ubuntu-24.04
+    container: swift:6.2-noble
+    timeout-minutes: 30
+    env:
+      AXIOM_STURM_PHASE: after
+      AXIOM_STURM_BASE: db1851c0ef4a4b7776a695a1b85d880fada6e07c
+    defaults:
+      run:
+        shell: bash
+        working-directory: ${{ github.workspace }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 0
+      - name: Install build prerequisites
+        run: |
+          apt-get update -qq
+          apt-get install -y --no-install-recommends python3 build-essential m4 cmake curl xz-utils ca-certificates
+      - name: Identify the actual source and preserve the unchanged-product baseline
+        id: identity
+        run: |
+          mkdir -p artifacts/sturm-zero-root-solve
+          python3 -u - <<'PY'
+          import json, os, pathlib, platform, sys
+          sys.path.insert(0, 'script')
+          from test_formula_context_reference import git_metadata
+          from release_gate import source_fingerprint
+          source = git_metadata('rev-parse', 'HEAD')
+          if not source or source != os.environ['GITHUB_SHA']:
+              raise SystemExit('Actual checkout differs from the triggering source')
+          paths = git_metadata('diff', '--name-only', os.environ['AXIOM_STURM_BASE'], '--',
+                               'Sources', 'Package.swift', 'Package.resolved', 'Schema', 'ThirdParty').splitlines()
+          record = dict(sourceCommit=source, baseSource=os.environ['AXIOM_STURM_BASE'],
+                        sourceFingerprint=source_fingerprint(), phase=os.environ['AXIOM_STURM_PHASE'],
+                        productDifferencesFromBase=paths,
+                        worktreeChanges=git_metadata('status', '--porcelain').splitlines(),
+                        system=platform.system(), architecture=platform.machine(), nativeExecuted=False)
+          pathlib.Path('artifacts/sturm-zero-root-solve/SourceIdentity.json').write_text(json.dumps(record, indent=2)+'\n')
+          print(json.dumps(record))
+          if os.environ['AXIOM_STURM_PHASE'] == 'before' and paths:
+              raise SystemExit('The before run must retain the actual baseline product source')
+          PY
+      - uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
+        id: native-cache
+        with:
+          path: .native-math
+          key: native-math-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('ThirdParty/native-math.lock.json', 'script/build_native_math.py') }}
+      - name: Verify actual native math, formula sources and version
+        id: dependencies
+        run: |
+          set -o pipefail
+          python3 script/build_native_math.py --check 2>&1 | tee artifacts/sturm-zero-root-solve/native-math-check.log
+          python3 script/verify_swiftmath.py 2>&1 | tee artifacts/sturm-zero-root-solve/swiftmath-check.log
+          python3 script/version.py
+          python3 -m py_compile script/test_sturm_zero_root_solve_reference.py script/collect_sturm_zero_root_solve_evidence.py
+          python3 script/test_coverage_gate.py
+      - name: Preserve independently verified native dependencies
+        if: ${{ !cancelled() && steps.dependencies.outcome == 'success' && steps.native-cache.outputs.cache-hit != 'true' }}
+        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: .native-math
+          key: ${{ steps.native-cache.outputs.cache-primary-key }}
+      - name: Verify the existing product Sturm C ABI and loaded library identity
+        if: ${{ !cancelled() && steps.dependencies.outcome == 'success' && steps.identity.outcome == 'success' }}
+        run: |
+          set -o pipefail
+          python3 script/test_polynomial_real_root_count.py 2>&1 | tee artifacts/sturm-zero-root-solve/native-sturm-reference.log
+      - name: Build both actual helpers
+        id: helpers
+        if: ${{ !cancelled() && steps.dependencies.outcome == 'success' && steps.identity.outcome == 'success' }}
+        run: |
+          set -o pipefail
+          swift build --jobs 2 --product axiom 2>&1 | tee artifacts/sturm-zero-root-solve/cli-build.log
+          swift build --jobs 2 --product axiom-mcp 2>&1 | tee artifacts/sturm-zero-root-solve/mcp-build.log
+      - name: Run fixed mathematical and retained solver XCTest methods
+        if: ${{ !cancelled() && steps.helpers.outcome == 'success' }}
+        run: |
+          set -o pipefail
+          swift test --parallel --jobs 2 --filter 'SturmZeroRootSolveTests|NativePolynomialSolveTests|LearningPolynomialSolveTests|RationalFactorSolverTests|SolverDomainPrecisionTests|SquareFreeSolverTests' --xunit-output artifacts/sturm-zero-root-solve/Tests.xml 2>&1 | tee artifacts/sturm-zero-root-solve/tests.log
+      - name: Exercise all fixed zero-root cases through actual CLI and MCP
+        if: ${{ !cancelled() && steps.helpers.outcome == 'success' }}
+        run: |
+          set -o pipefail
+          python3 script/test_sturm_zero_root_solve_reference.py 2>&1 | tee artifacts/sturm-zero-root-solve/reference.log
+      - name: Retain the original 17 factor-solver cases
+        if: ${{ !cancelled() && steps.helpers.outcome == 'success' }}
+        run: |
+          set -o pipefail
+          python3 script/test_native_polynomial_solve_reference.py 2>&1 | tee artifacts/sturm-zero-root-solve/original-solve-reference.log
+      - name: Retain the original 39 domain-exclusion cases
+        if: ${{ !cancelled() && steps.helpers.outcome == 'success' }}
+        run: |
+          set -o pipefail
+          python3 script/test_polynomial_exclusions_reference.py 2>&1 | tee artifacts/sturm-zero-root-solve/exclusion-reference.log
+      - name: Retain the original 27 quadratic projections
+        if: ${{ !cancelled() && steps.helpers.outcome == 'success' }}
+        run: |
+          set -o pipefail
+          python3 script/test_quadratic_projection_reference.py 2>&1 | tee artifacts/sturm-zero-root-solve/quadratic-reference.log
+      - name: Preserve raw source-bound evidence and enforce the original assertions
+        if: ${{ !cancelled() }}
+        run: python3 -u script/collect_sturm_zero_root_solve_evidence.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: ${{ always() }}
+        with:
+          name: SturmZeroRootSolve-${{ github.sha }}
+          path: |
+            artifacts/sturm-zero-root-solve
+            artifacts/native-polynomial-solve
+            artifacts/polynomial-exclusions
+            artifacts/quadratic-projection
+            artifacts/polynomial-real-root-count
+            .native-math/receipt.json
+          retention-days: 14
+          if-no-files-found: error

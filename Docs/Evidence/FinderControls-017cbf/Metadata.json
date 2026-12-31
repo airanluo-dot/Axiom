@@ -1,0 +1,126 @@
+{
+  "schemaVersion": 1,
+  "sourceCommit": "017cbf410c563220b83c424a5fe9a5bb8c8c9413",
+  "runID": 52973104922,
+  "jobID": 164013655573,
+  "runURL": "https://github.com/airanluo-dot/Axiom/actions/runs/52973104922",
+  "jobURL": "https://github.com/airanluo-dot/Axiom/actions/runs/52973104922/job/164013655573",
+  "conclusion": "failure",
+  "sourceTree": "1a4179900a44866544a92a886bcf6d79ff77a740",
+  "commitTree": "39c4616288ce9740c3282f18eec9f5c826cdb093",
+  "log": {
+    "path": "Job.log",
+    "utf8Bytes": 27878,
+    "sha256": "ce7f2c563ebb6f2375954dc3c28a11ddf8508e21d3555cb8b42571e51e6da22a",
+    "origin": "Complete decoded original GitHub job-log endpoint; stored UTF-8 bytes, not a claimed downloaded artifact ZIP"
+  },
+  "controls": {
+    "testsRun": 35,
+    "passed": 35,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "origin": "Exact JSON stdout line in Job.log",
+    "record": "Results.stdout.json"
+  },
+  "configuration": {
+    "status": "failed",
+    "error": "Finder must have its own actual UI-test product and source phase",
+    "diagnosis": "The unanchored Python regular expression matched the nested TargetAttributes D700 key before the actual top-level PBXNativeTarget. The actual D target has its own D600 source phase and com.apple.product-type.bundle.ui-testing product."
+  },
+  "fullScopeGate": {
+    "status": "passed",
+    "focusedChecks": 16,
+    "releaseStillBlocked": true
+  },
+  "nativeUIExecuted": false,
+  "xcodeCompilationExecuted": false,
+  "finderExecuted": false,
+  "artifacts": [
+    {
+      "id": 18332824074,
+      "name": "Axiom-independent-finder-evidence-controls",
+      "size_in_bytes": 6688,
+      "url": "https://api.github.com/repos/airanluo-dot/Axiom/actions/artifacts/18332824074",
+      "archive_download_url": "https://api.github.com/repos/airanluo-dot/Axiom/actions/artifacts/18332824074/zip",
+      "expired": false,
+      "created_at": "2026-12-31T13:28:26Z",
+      "expires_at": "2027-01-14T13:28:24Z",
+      "updated_at": "2026-12-31T13:28:26Z",
+      "digest": "sha256:dffe1b3e501335d3af4a229a66860107308aafabbfa69f585d90106ad2dba6a8",
+      "workflow_run": {
+        "id": 52973104922,
+        "repository_id": 1518101032,
+        "head_repository_id": 1518101032,
+        "head_branch": "codex/finder-ui-independent-20261231",
+        "head_sha": "017cbf410c563220b83c424a5fe9a5bb8c8c9413"
+      }
+    }
+  ],
+  "jobs": [
+    {
+      "id": 164013655573,
+      "name": "evidence-controls",
+      "status": "completed",
+      "conclusion": "failure",
+      "run_id": 52973104922,
+      "logs_url": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Record actual checkout",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Check separate target references and unchanged original student cases",
+          "status": "completed",
+          "conclusion": "failure",
+          "number": 4
+        },
+        {
+          "name": "Run in-memory and temporary diagnostic-envelope controls",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "Retain unchanged full-scope regression gate",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6
+        },
+        {
+          "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7
+        },
+        {
+          "name": "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 14
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15
+        }
+      ]
+    }
+  ]
+}

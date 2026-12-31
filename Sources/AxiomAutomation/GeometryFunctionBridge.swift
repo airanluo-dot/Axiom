@@ -39,13 +39,13 @@ public enum GeometryFunctionBridge {
                 }
                 let result: GeometryPoint
                 switch object {
-                case .line(let line): result = line.origin + line.direction * parameter
+                case .line(let line): result = try line.point(at: parameter)
                 case .ray(let ray):
                     guard parameter >= 0 else { throw GeometryError.invalid("A ray glider parameter must be nonnegative") }
                     result = ray.origin + ray.direction * parameter
                 case .segment(let segment), .vector(let segment):
                     guard (0...1).contains(parameter) else { throw GeometryError.invalid("A segment/vector glider parameter must be in [0,1]") }
-                    result = segment.point(at: parameter)
+                    result = try segment.interpolated(at: parameter)
                 case .circle(let circle): result = circle.point(at: parameter)
                 case .arc(let arc):
                     guard (0...1).contains(parameter) else { throw GeometryError.invalid("An arc glider parameter must be in [0,1]") }
@@ -57,7 +57,7 @@ public enum GeometryFunctionBridge {
                     guard (0...1).contains(parameter) else { throw GeometryError.invalid("A polygon glider parameter must be in [0,1]") }
                     let position = parameter * Double(edgeCount)
                     let index = min(edgeCount - 1, Int(position)), fraction = position - Double(index)
-                    result = GeometrySegment(start: vertices[index], end: vertices[(index + 1) % vertices.count]).point(at: fraction)
+                    result = try GeometrySegment(start: vertices[index], end: vertices[(index + 1) % vertices.count]).interpolated(at: fraction)
                 case .point(let point): result = point
                 case .angle: throw GeometryError.unsupported("An angle object is not a glider path; use its rays or an arc")
                 }
@@ -66,10 +66,17 @@ public enum GeometryFunctionBridge {
             case .transform:
                 guard arguments.count == 3, let matrix = arguments[1].matrixValue,
                       matrix.rowCount == 2, matrix.columnCount == 2 else { throw AutomationError.invalidArgument("A planar similarity needs a 2×2 matrix and a translation point") }
-                let offset = try point(arguments[2])
-                let transform = SimilarityTransform(m11: try matrix[0, 0].requireReal(), m12: try matrix[0, 1].requireReal(),
-                    m21: try matrix[1, 0].requireReal(), m22: try matrix[1, 1].requireReal(), tx: offset.x, ty: offset.y)
-                return try mathValue(GeometryOperations.transform(geometryValue(arguments[0]), by: transform))
+                guard let offset = arguments[2].pointValue, offset.dimension == 2 else {
+                    throw AutomationError.invalidArgument("A planar similarity needs a two-dimensional translation")
+                }
+                func coordinate(_ value: MathValue) throws -> Rational {
+                    if case .exact(let exact) = value { return exact }
+                    return try Rational(exactBinary64: value.requireReal())
+                }
+                let linear = try SimilarityTransform(m11: matrix[0, 0].requireReal(), m12: matrix[0, 1].requireReal(),
+                    m21: matrix[1, 0].requireReal(), m22: matrix[1, 1].requireReal(), tx: 0, ty: 0)
+                return try mathValue(GeometryOperations.transform(geometryValue(arguments[0]), linear: linear,
+                    offset: (coordinate(offset.x), coordinate(offset.y))))
             }
         }
     }
@@ -93,7 +100,7 @@ public enum GeometryFunctionBridge {
         let scale = numbers.prefix(normalCount).map { $0.numerator.isNegative ? -$0 : $0 }.max() ?? 0
         guard !scale.isZero else { throw AutomationError.invalidArgument("The geometric coefficients have a zero normal") }
         return try numbers.map {
-            let ratio = try $0.divided(by: scale), number = ratio.doubleValue
+            let ratio = try $0.divided(by: scale), number = try ratio.binary64()
             guard number.isFinite, number != 0 || ratio.isZero else { throw AutomationError.notSupported("Geometry coefficient normalization exceeds binary64 range") }
             return number
         }
@@ -124,8 +131,8 @@ public enum GeometryFunctionBridge {
         let points = try geometry.points.map { try point(.point($0)) }
         switch geometry.kind {
         case .line:
-            let coefficients = try normalized(geometry.parameters, normalCount: 2)
-            return .line(try GeometryLine(a: coefficients[0], b: coefficients[1], c: coefficients[2]))
+            let coefficients = try geometry.parameters.map(rational)
+            return .line(try GeometryLine(normalX: coefficients[0], normalY: coefficients[1], constant: coefficients[2]))
         case .ray: return .ray(try GeometryRay(origin: points[0], direction: points[1]))
         case .circle: return .circle(try GeometryCircle(center: points[0], radius: geometry.parameters[0].requireReal()))
         case .polygon: return .polygon(points)

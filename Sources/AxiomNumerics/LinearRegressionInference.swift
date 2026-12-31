@@ -99,7 +99,7 @@ public extension Statistics {
         let distribution = Distribution.studentT(degreesOfFreedom: Double(analysis.degreesOfFreedom))
         let interval = try symmetricInterval(estimate: estimate, standardError: error, distribution: distribution,
             confidence: confidence, method: "Linear regression slope Student t interval")
-        return HypothesisTestResult(statistic: score, pValue: try pValue(score, distribution: distribution, alternative: alternative),
+        return try HypothesisTestResult(statistic: score, distribution: distribution,
             degreesOfFreedom: Double(analysis.degreesOfFreedom), standardError: error, alternative: alternative,
             estimate: estimate, nullValue: nullSlope, confidenceInterval: interval,
             method: "Ordinary least-squares slope Student t test; independent normal constant-variance errors; intercept estimated")

@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "sourceCommit": "435f2138fe4dc9d4586f4ddba95ad57f50f563db",
+  "productSourcesBase": "74f65a51bf6b5b139c6eef54b017708114c7caad",
+  "runId": 52923218622,
+  "jobId": 163848064916,
+  "runURL": "https://github.com/airanluo-dot/Axiom/actions/runs/52923218622",
+  "system": "Linux x86_64; Swift 6.2 container",
+  "compiled": true,
+  "dependencyChecks": "passed",
+  "sourceIdentityStep": "passed",
+  "xctestMethods": 82,
+  "passedMethods": 81,
+  "failedMethods": 1,
+  "assertionFailures": 1,
+  "unexpectedFailures": 0,
+  "assertions": [
+    "2026-12-31T07:33:22.3645907Z /__w/Axiom/Axiom/Tests/AxiomMathTests/RadianPropagationTests.swift:193: error: RadianPropagationTests.testSequenceReducersRetainTheSourcesTheyActuallyCombine : XCTAssertEqual failed: (\"1.2246467991473532e-16\") is not equal to (\"0.0\") - "
+  ],
+  "independentChecks": {
+    "listControl": {
+      "CLI": 32,
+      "MCP": 32,
+      "caseCount": 32
+    },
+    "radians": {
+      "CLI": 138,
+      "MCP": 138,
+      "caseCount": 138,
+      "verificationIssues": []
+    },
+    "cloudPropagation": {
+      "CLI": 57,
+      "MCP": 57,
+      "caseCount": 57,
+      "verificationIssues": []
+    }
+  },
+  "artifact": {
+    "id": 18312143690,
+    "sizeInBytes": 72752,
+    "sha256": "b2550b586c43677589b5dbb3f0cc58f96915a7c92f1cac20d868746ea90a2d55"
+  },
+  "rawLogFile": "Docs/Evidence/RadianPropagation-CloudFc3-435f213.log",
+  "rawLogCharacters": 213058,
+  "nativeUIExecuted": false,
+  "releaseAcceptance": "pending",
+  "subsequentProductFix": "d7e7d2b4b9de06067287ccd8bc28e97cd2a8bfcb adds affine product propagation in the collection reducer. This baseline result does not verify that later commit."
+}

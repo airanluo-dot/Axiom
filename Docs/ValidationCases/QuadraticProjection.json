@@ -1,0 +1,616 @@
+{
+  "schemaVersion": 1,
+  "reference": {
+    "coefficients": "[a,b,c] in descending order, exact decimal coefficients of each original quadratic factor. All factors with real roots in this set have nonsquare discriminants.",
+    "bounds": "The actual binary64 endpoints define a closed interval. Integer square roots generate strict rational enclosures before a single binary64 projection.",
+    "scope": "Ordinary real polynomial roots, selected zero-power domain exclusions and the shared learning report."
+  },
+  "cases": [
+    {
+      "id": "huge-partner",
+      "request": {
+        "operation": "solve",
+        "arguments": {
+          "expression": "x^2+1e400*x-1e400=0",
+          "lower": 0,
+          "upper": 2
+        }
+      },
+      "expected": {
+        "quadraticFactors": [
+          [
+            "1",
+            "1e400",
+            "-1e400"
+          ]
+        ],
+        "count": 1,
+        "field": "roots"
+      }
+    },
+    {
+      "id": "huge-partner-mirror",
+      "request": {
+        "operation": "solve",
+        "arguments": {
+          "expression": "x^2-1e400*x-1e400=0",
+          "lower": -2,
+          "upper": 0
+        }
+      },
+      "expected": {
+        "quadraticFactors": [
+          [
+            "1",
+            "-1e400",
+            "-1e400"
+          ]
+        ],
+        "count": 1,
+        "field": "roots"
+      }
+    },
+    {
+      "id": "huge-partner-negative-leading",
+      "request": {
+        "operation": "solve",
+        "arguments": {
+          "expression": "-x^2-1e400*x+1e400=0",
+          "lower": 0,
+          "upper": 2
+        }
+      },
+      "expected": {
+        "quadraticFactors": [
+          [
+            "-1",
+            "-1e400",
+            "1e400"
+          ]
+        ],
+        "count": 1,
+        "field": "roots"
+      }
+    },
+    {
+      "id": "neither-root-in-range",
+      "request": {
+        "operation": "solve",
+        "arguments": {
+          "expression": "x^2+1e400*x-1e400=0",
+          "lower": -2,
+          "upper": -1
+        }
+      },
+      "expected": {
+        "quadraticFactors": [
+          [
+            "1",
+            "1e400",
+            "-1e400"
+          ]
+        ],
+        "count": 0,
+        "field": "roots"
+      }
+    },
+    {
+      "id": "rounds-up-outside",
+      "request": {
+        "operation": "solve",
+        "arguments": {
+          "expression": "x^2+1e400*x-1e400=0",
+          "lower": 1,
+          "upper": 2
+        }
+      },
+      "expected": {
+        "quadraticFactors": [
+          [
+            "1",
+            "1e400",
+            "-1e400"
+          ]
+        ],
+        "count": 0,
+        "field": "roots"
+      }
+    },
+    {
+      "id": "rounds-up-inside",
+      "request": {
+        "operation": "solve",
+        "arguments": {
+          "expression": "x^2+1e400*x-1e400=0",
+          "lower": 0.9999999999999999,
+          "upper": 1
+        }
+      },
+      "expected": {
+        "quadraticFactors": [
+          [
+            "1",
+            "1e400",
+            "-1e400"
+          ]
+        ],
+        "count": 1,
+        "field": "roots"
+      }
+    },
+    {
+      "id": "negative-rounds-up-inside",
+      "request": {
+        "operation": "solve",
+        "arguments": {
+          "expression": "x^2+1e400*x+1e400=0",
+          "lower": -2,
+          "upper": -1
+        }
+      },
+      "expected": {
+        "quadraticFactors": [
+          [
+            "1",
+            "1e400",
+            "1e400"
+          ]
+        ],
+        "count": 1,
+        "field": "roots"
+      }
+    },
+    {
+      "id": "negative-rounds-up-outside",
+      "request": {
+        "operation": "solve",
+        "arguments": {
+          "expression": "x^2+1e400*x+1e400=0",
+          "lower": -1,
+          "upper": 0
+        }
+      },
+      "expected": {
+        "quadraticFactors": [
+          [
+            "1",
+            "1e400",
+            "1e400"
+          ]
+        ],
+        "count": 0,
+        "field": "roots"
+      }
+    },
+    {
+      "id": "underflow-outside",
+      "request": {
+        "operation": "solve",
+        "arguments": {
+          "expression": "x^2+1e-400*x-1e-800=0",
+          "lower": 1,
+          "upper": 2
+        }
+      },
+      "expected": {
+        "quadraticFactors": [
+          [
+            "1",
+            "1e-400",
+            "-1e-800"
+          ]
+        ],
+        "count": 0,
+        "field": "roots"
+      }
+    },
+    {
+      "id": "underflow-partner",
+      "request": {
+        "operation": "solve",
+        "arguments": {
+          "expression": "x^2-x+1e-400=0",
+          "lower": 0.5,
+          "upper": 1
+        }
+      },
+      "expected": {
+        "quadraticFactors": [
+          [
+            "1",
+            "-1",
+            "1e-400"
+          ]
+        ],
+        "count": 1,
+        "field": "roots"
+      }
+    },
+    {
+      "id": "underflow-rounds-up-outside",
+      "request": {
+        "operation": "solve",
+        "arguments": {
+          "expression": "x^2-x+1e-400=0",
+          "lower": 1,
+          "upper": 2
+        }
+      },
+      "expected": {
+        "quadraticFactors": [
+          [
+            "1",
+            "-1",
+            "1e-400"
+          ]
+        ],
+        "count": 0,
+        "field": "roots"
+      }
+    },
+    {
+      "id": "symmetric",
+      "request": {
+        "operation": "solve",
+        "arguments": {
+          "expression": "x^2-2=0",
+          "lower": -2,
+          "upper": 2
+        }
+      },
+      "expected": {
+        "quadraticFactors": [
+          [
+            "1",
+            "0",
+            "-2"
+          ]
+        ],
+        "count": 2,
+        "field": "roots"
+      }
+    },
+    {
+      "id": "pre-round-radicand",
+      "request": {
+        "operation": "solve",
+        "arguments": {
+          "expression": "x^2-2.000000001=0",
+          "lower": -2,
+          "upper": 2
+        }
+      },
+      "expected": {
+        "quadraticFactors": [
+          [
+            "1",
+            "0",
+            "-2.000000001"
+          ]
+        ],
+        "count": 2,
+        "field": "roots"
+      }
+    },
+    {
+      "id": "positive-shift",
+      "request": {
+        "operation": "solve",
+        "arguments": {
+          "expression": "x^2-2*x-1=0",
+          "lower": -3,
+          "upper": 3
+        }
+      },
+      "expected": {
+        "quadraticFactors": [
+          [
+            "1",
+            "-2",
+            "-1"
+          ]
+        ],
+        "count": 2,
+        "field": "roots"
+      }
+    },
+    {
+      "id": "negative-shift",
+      "request": {
+        "operation": "solve",
+        "arguments": {
+          "expression": "x^2+2*x-1=0",
+          "lower": -3,
+          "upper": 3
+        }
+      },
+      "expected": {
+        "quadraticFactors": [
+          [
+            "1",
+            "2",
+            "-1"
+          ]
+        ],
+        "count": 2,
+        "field": "roots"
+      }
+    },
+    {
+      "id": "negative-leading",
+      "request": {
+        "operation": "solve",
+        "arguments": {
+          "expression": "-2*x^2+3*x+7=0",
+          "lower": -3,
+          "upper": 3
+        }
+      },
+      "expected": {
+        "quadraticFactors": [
+          [
+            "-2",
+            "3",
+            "7"
+          ]
+        ],
+        "count": 2,
+        "field": "roots"
+      }
+    },
+    {
+      "id": "subnormal-pair",
+      "request": {
+        "operation": "solve",
+        "arguments": {
+          "expression": "x^2-2e-646=0",
+          "lower": -1,
+          "upper": 1
+        }
+      },
+      "expected": {
+        "quadraticFactors": [
+          [
+            "1",
+            "0",
+            "-2e-646"
+          ]
+        ],
+        "count": 2,
+        "field": "roots"
+      }
+    },
+    {
+      "id": "large-rescale",
+      "request": {
+        "operation": "solve",
+        "arguments": {
+          "expression": "1e300*x^2-2e300=0",
+          "lower": -2,
+          "upper": 2
+        }
+      },
+      "expected": {
+        "quadraticFactors": [
+          [
+            "1e300",
+            "0",
+            "-2e300"
+          ]
+        ],
+        "count": 2,
+        "field": "roots"
+      }
+    },
+    {
+      "id": "small-rescale",
+      "request": {
+        "operation": "solve",
+        "arguments": {
+          "expression": "1e-300*x^2-2e-300=0",
+          "lower": -2,
+          "upper": 2
+        }
+      },
+      "expected": {
+        "quadraticFactors": [
+          [
+            "1e-300",
+            "0",
+            "-2e-300"
+          ]
+        ],
+        "count": 2,
+        "field": "roots"
+      }
+    },
+    {
+      "id": "both-round-to-one",
+      "request": {
+        "operation": "solve",
+        "arguments": {
+          "expression": "(x-1)^2-2e-40=0",
+          "lower": 0.5,
+          "upper": 1.5
+        }
+      },
+      "expected": {
+        "quadraticFactors": [
+          [
+            "1",
+            "-2",
+            "0.9999999999999999999999999999999999999998"
+          ]
+        ],
+        "count": 2,
+        "field": "roots"
+      }
+    },
+    {
+      "id": "conjugate-underflow-inside",
+      "request": {
+        "operation": "solve",
+        "arguments": {
+          "expression": "x^2+1e-400*x-1e-800=0",
+          "lower": 0,
+          "upper": 2
+        }
+      },
+      "expected": {
+        "quadraticFactors": [
+          [
+            "1",
+            "1e-400",
+            "-1e-800"
+          ]
+        ],
+        "count": 1,
+        "field": "roots",
+        "error": "resource_limit"
+      }
+    },
+    {
+      "id": "single-underflow-inside",
+      "request": {
+        "operation": "solve",
+        "arguments": {
+          "expression": "x^2-x+1e-400=0",
+          "lower": 0,
+          "upper": 0.5
+        }
+      },
+      "expected": {
+        "quadraticFactors": [
+          [
+            "1",
+            "-1",
+            "1e-400"
+          ]
+        ],
+        "count": 1,
+        "field": "roots",
+        "error": "resource_limit"
+      }
+    },
+    {
+      "id": "huge-pole",
+      "request": {
+        "operation": "solve",
+        "arguments": {
+          "expression": "(x^2+1e400*x-1e400)^0=1",
+          "lower": 0,
+          "upper": 2
+        }
+      },
+      "expected": {
+        "quadraticFactors": [
+          [
+            "1",
+            "1e400",
+            "-1e400"
+          ]
+        ],
+        "count": 1,
+        "field": "excludedPoints"
+      }
+    },
+    {
+      "id": "huge-pole-outside",
+      "request": {
+        "operation": "solve",
+        "arguments": {
+          "expression": "(x^2+1e400*x-1e400)^0=1",
+          "lower": 1,
+          "upper": 2
+        }
+      },
+      "expected": {
+        "quadraticFactors": [
+          [
+            "1",
+            "1e400",
+            "-1e400"
+          ]
+        ],
+        "count": 0,
+        "field": "excludedPoints"
+      }
+    },
+    {
+      "id": "quartic-two-pairs",
+      "request": {
+        "operation": "solve",
+        "arguments": {
+          "expression": "(x^2-2)*(x^2-3)=0",
+          "lower": -2,
+          "upper": 2
+        }
+      },
+      "expected": {
+        "quadraticFactors": [
+          [
+            "1",
+            "0",
+            "-2"
+          ],
+          [
+            "1",
+            "0",
+            "-3"
+          ]
+        ],
+        "count": 4,
+        "field": "roots"
+      }
+    },
+    {
+      "id": "factored-huge-partner",
+      "request": {
+        "operation": "solve",
+        "arguments": {
+          "expression": "(x^2+1e400*x-1e400)*(x^2+1)=0",
+          "lower": 0,
+          "upper": 2
+        }
+      },
+      "expected": {
+        "quadraticFactors": [
+          [
+            "1",
+            "1e400",
+            "-1e400"
+          ],
+          [
+            "1",
+            "0",
+            "1"
+          ]
+        ],
+        "count": 1,
+        "field": "roots"
+      }
+    },
+    {
+      "id": "learn-huge-partner",
+      "request": {
+        "operation": "explain.solve",
+        "arguments": {
+          "expression": "x^2+1e400*x-1e400=0",
+          "lower": 0,
+          "upper": 2
+        }
+      },
+      "expected": {
+        "quadraticFactors": [
+          [
+            "1",
+            "1e400",
+            "-1e400"
+          ]
+        ],
+        "count": 1,
+        "field": "roots"
+      }
+    }
+  ]
+}

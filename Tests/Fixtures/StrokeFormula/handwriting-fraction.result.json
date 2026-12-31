@@ -1,0 +1,284 @@
+{
+  "engineVersion" : "PencilKit.PKStrokeRecognizer 9",
+  "languageHints" : [
+    "en-US"
+  ],
+  "layoutCandidates" : [
+
+  ],
+  "layoutSource" : {
+    "coordinateFrame" : {
+      "height" : 89,
+      "origin" : "topLeft",
+      "unit" : "points",
+      "width" : 89,
+      "x" : 97,
+      "y" : 35
+    },
+    "engineVersion" : "PencilKit.PKStrokeRecognizer 9",
+    "notes" : [
+      "Groups are geometric hypotheses based on input stroke proximity; they are not certified character boundaries.",
+      "Each group rectangle is the union of its actual PencilKit rendered-ink rectangles, including pen width.",
+      "At most 32 existing points per stroke participate in grouping. Original point samples and identifiers remain unchanged.",
+      "Connected handwriting can contain multiple characters in one group; it is never divided into fabricated character rectangles.",
+      "PencilKit returned nil for 3 queried groups, without an error or confidence value; no text or glyph was invented for them.",
+      "Token text is the actual result of PKStrokeRecognizer.recognizedText(strokeIDs:) for that group.",
+      "Token rectangles describe a complete stroke group, not a native per-character confidence or rectangle.",
+      "PencilKit supplies no confidence score. All text and mathematical-layout candidates require correction.",
+      "3 groups were unqueried or returned no usable single-line text; they remain in strokeLayout and cannot supply formula glyphs."
+    ],
+    "observations" : [
+
+    ],
+    "recognitionLevel" : "stroke-subsets",
+    "sourceStrokeIDs" : [
+      "00000000-0000-4000-8000-000000000001",
+      "00000000-0000-4000-8000-000000000002",
+      "00000000-0000-4000-8000-000000000003"
+    ],
+    "tokens" : [
+
+    ]
+  },
+  "lines" : [
+
+  ],
+  "notes" : [
+    "On-device handwriting recognition; the original drawing, stroke identifiers and point samples remain in sourceDrawing.",
+    "PencilKit exposes no confidence score or model error through recognizedText(strokeIDs:). Nil results are retained as nil, not interpreted as proof that no handwriting exists.",
+    "Primary text comes from the whole drawing. Independently queried stroke subsets never replace that transcript automatically.",
+    "Ink width and unmeasured stylus properties use rendering defaults. Layout rectangles come from the resulting PKStroke.renderBounds.",
+    "Actual PencilKit language priority: en.",
+    "Mathematical layout proposals combine actual subset transcripts and measured ink groups. They are unverified hypotheses and require correction before calculation.",
+    "The whole-drawing text query returned nil. Any available subset results remain independent candidates; they are not substituted into the primary transcript."
+  ],
+  "requiresCorrection" : true,
+  "source" : "pencilkit-strokes",
+  "sourceDrawing" : {
+    "coordinateUnit" : "points",
+    "origin" : "topLeft",
+    "schemaVersion" : 1,
+    "strokes" : [
+      {
+        "createdAt" : 1001,
+        "id" : "00000000-0000-4000-8000-000000000001",
+        "points" : [
+          {
+            "time" : 0,
+            "x" : 110,
+            "y" : 43
+          },
+          {
+            "time" : 0.025,
+            "x" : 112,
+            "y" : 38
+          },
+          {
+            "time" : 0.05,
+            "x" : 116,
+            "y" : 36
+          },
+          {
+            "time" : 0.07500000000000001,
+            "x" : 120,
+            "y" : 36
+          },
+          {
+            "time" : 0.1,
+            "x" : 124,
+            "y" : 38
+          },
+          {
+            "time" : 0.125,
+            "x" : 126,
+            "y" : 41
+          },
+          {
+            "time" : 0.15000000000000002,
+            "x" : 126,
+            "y" : 45
+          },
+          {
+            "time" : 0.17500000000000002,
+            "x" : 124,
+            "y" : 49
+          },
+          {
+            "time" : 0.2,
+            "x" : 121,
+            "y" : 53
+          },
+          {
+            "time" : 0.225,
+            "x" : 116,
+            "y" : 58
+          },
+          {
+            "time" : 0.25,
+            "x" : 110,
+            "y" : 63
+          },
+          {
+            "time" : 0.275,
+            "x" : 127,
+            "y" : 63
+          }
+        ]
+      },
+      {
+        "createdAt" : 1002,
+        "id" : "00000000-0000-4000-8000-000000000002",
+        "points" : [
+          {
+            "time" : 0,
+            "x" : 98,
+            "y" : 80
+          },
+          {
+            "time" : 0.025,
+            "x" : 148,
+            "y" : 80
+          }
+        ]
+      },
+      {
+        "createdAt" : 1003,
+        "id" : "00000000-0000-4000-8000-000000000003",
+        "points" : [
+          {
+            "time" : 0,
+            "x" : 108,
+            "y" : 96
+          },
+          {
+            "time" : 0.025,
+            "x" : 114,
+            "y" : 94
+          },
+          {
+            "time" : 0.05,
+            "x" : 121,
+            "y" : 95
+          },
+          {
+            "time" : 0.07500000000000001,
+            "x" : 125,
+            "y" : 99
+          },
+          {
+            "time" : 0.1,
+            "x" : 125,
+            "y" : 103
+          },
+          {
+            "time" : 0.125,
+            "x" : 122,
+            "y" : 106
+          },
+          {
+            "time" : 0.15000000000000002,
+            "x" : 117,
+            "y" : 108
+          },
+          {
+            "time" : 0.17500000000000002,
+            "x" : 122,
+            "y" : 109
+          },
+          {
+            "time" : 0.2,
+            "x" : 126,
+            "y" : 112
+          },
+          {
+            "time" : 0.225,
+            "x" : 126,
+            "y" : 117
+          },
+          {
+            "time" : 0.25,
+            "x" : 122,
+            "y" : 121
+          },
+          {
+            "time" : 0.275,
+            "x" : 115,
+            "y" : 123
+          },
+          {
+            "time" : 0.30000000000000004,
+            "x" : 108,
+            "y" : 121
+          }
+        ]
+      }
+    ]
+  },
+  "strokeLayout" : {
+    "coordinateFrame" : {
+      "height" : 89,
+      "origin" : "topLeft",
+      "unit" : "points",
+      "width" : 89,
+      "x" : 97,
+      "y" : 35
+    },
+    "groupingVersion" : "ink-connectivity-1",
+    "groups" : [
+      {
+        "bounds" : {
+          "height" : 29,
+          "origin" : "topLeft",
+          "unit" : "points",
+          "width" : 19,
+          "x" : 109,
+          "y" : 35
+        },
+        "id" : "ink-00000000-0000-4000-8000-000000000001",
+        "recognitionAttempted" : true,
+        "strokeIDs" : [
+          "00000000-0000-4000-8000-000000000001"
+        ]
+      },
+      {
+        "bounds" : {
+          "height" : 2,
+          "origin" : "topLeft",
+          "unit" : "points",
+          "width" : 52,
+          "x" : 97,
+          "y" : 79
+        },
+        "id" : "ink-00000000-0000-4000-8000-000000000002",
+        "recognitionAttempted" : true,
+        "strokeIDs" : [
+          "00000000-0000-4000-8000-000000000002"
+        ]
+      },
+      {
+        "bounds" : {
+          "height" : 31,
+          "origin" : "topLeft",
+          "unit" : "points",
+          "width" : 20,
+          "x" : 107,
+          "y" : 93
+        },
+        "id" : "ink-00000000-0000-4000-8000-000000000003",
+        "recognitionAttempted" : true,
+        "strokeIDs" : [
+          "00000000-0000-4000-8000-000000000003"
+        ]
+      }
+    ],
+    "notes" : [
+      "Groups are geometric hypotheses based on input stroke proximity; they are not certified character boundaries.",
+      "Each group rectangle is the union of its actual PencilKit rendered-ink rectangles, including pen width.",
+      "At most 32 existing points per stroke participate in grouping. Original point samples and identifiers remain unchanged.",
+      "Connected handwriting can contain multiple characters in one group; it is never divided into fabricated character rectangles.",
+      "PencilKit returned nil for 3 queried groups, without an error or confidence value; no text or glyph was invented for them."
+    ],
+    "wholeTextReturned" : false
+  },
+  "text" : ""
+}

@@ -235,6 +235,16 @@ final class FormulaKeyboardController {
     }
 
     @discardableResult func navigate(from id: UUID, direction: FormulaNavigationDirection, caretOffset: Int) -> Bool {
+        if direction == .next, !isComposing, selectedStructureID == nil, let insertTemplate,
+           let field = fields[id]?.value, !field.hasMarkedText(), field.selectedRange().length == 0,
+           field.string == tree.node(id: id)?.text {
+            let selection = FormulaTextSelection(id: id, range: field.selectedRange())
+            if let entry = tree.matrixShortcut(at: selection),
+               (field.string as NSString).substring(with: entry.selection.range).hasPrefix("#") {
+                insertTemplate(.matrix, selection, nil)
+                return true
+            }
+        }
         if let selectedStructureID, let node = tree.node(id: selectedStructureID) {
             let backwards = [.left, .previous, .up].contains(direction)
             if let destination = backwards ? node.atomIDs.first : node.atomIDs.last {
@@ -256,8 +266,12 @@ final class FormulaKeyboardController {
         if let window = field.window { _ = window.makeFirstResponder(field) }
         let length = (field.string as NSString).length
         let location: Int
-        switch target.caret { case .start: location = 0; case .end: location = length; case .offset(let value): location = min(max(0, value), length) }
-        field.setSelectedRange(NSRange(location: field.validCaretBoundary(location), length: 0))
+        switch target.caret {
+        case .start, .selectAll: location = 0
+        case .end: location = length
+        case .offset(let value): location = min(max(0, value), length)
+        }
+        field.setSelectedRange(NSRange(location: field.validCaretBoundary(location), length: target.caret == .selectAll ? length : 0))
         lastSelection = FormulaTextSelection(id: target.id, range: field.selectedRange())
         field.scrollRangeToVisible(field.selectedRange())
         pending = nil
@@ -361,6 +375,15 @@ final class FormulaKeyboardController {
         onFormulaAccessibilityAction = nil
     }
 
+    /// The document and the editor commit each keystroke immediately.
+    /// Only the cancellable calculation and drawing jobs wait for a pause.
+    static func waitForTypingPause() async throws {
+        if NSApplication.shared.keyWindow?.firstResponder is NativeFormulaTextView {
+            try await Task.sleep(for: .milliseconds(110))
+        }
+        try Task.checkCancellation()
+    }
+
     func configure(fontSize: CGFloat, monospaced: Bool = false) {
         guard !hasMarkedText(), inputDepth == 0 else { return }
         guard configuredFontSize != fontSize || configuredMonospaced != monospaced else { return }
@@ -384,6 +407,19 @@ final class FormulaKeyboardController {
         textContainerInset = NSSize(width: 3, height: 3)
         textContainer?.lineFragmentPadding = 0
         invalidateIntrinsicContentSize()
+    }
+
+    private var appliedSourceRevision: UInt64?
+
+    /// SwiftUI may deliver an earlier snapshot while the editor publishes
+    /// its own text. Replacing storage for those echoes can reset the caret
+    /// to the beginning of the next edit. Real undo, redo, template changes
+    /// and external replacements each advance the source revision.
+    func applySourceModelText(_ value: String, revision: UInt64) {
+        guard !hasMarkedText(), !isPerformingTextTransaction else { return }
+        if let last = appliedSourceRevision, revision <= last { return }
+        appliedSourceRevision = revision
+        applyModelText(value)
     }
 
     func applyModelText(_ value: String) {
@@ -794,6 +830,7 @@ struct NativeFormulaField: NSViewRepresentable {
 
 struct NativeFormulaSourceEditor: NSViewRepresentable {
     @Binding var text: String
+    let revision: UInt64
     var undoManager: UndoManager?
     var composing: (Bool) -> Void
     var knownFunctions = MathEngine.builtinFunctionNames
@@ -824,6 +861,7 @@ struct NativeFormulaSourceEditor: NSViewRepresentable {
         view.sharedUndoManager = undoManager
         view.configure(fontSize: NSFont.systemFontSize, monospaced: true)
         view.setAccessibilityLabel("公式源表达式")
+        view.setAccessibilityIdentifier("formula.source.input")
         view.onCommittedText = { [weak coordinator] value in coordinator?.parent.text = value }
         view.onComposition = { [weak coordinator] value in coordinator?.parent.composing(value) }
         view.onPasteFormula = { [weak coordinator, weak view] text, format, range in
@@ -834,7 +872,7 @@ struct NativeFormulaSourceEditor: NSViewRepresentable {
             } catch { parent.reportError(error.localizedDescription) }
             return true
         }
-        view.applyModelText(text)
+        view.applySourceModelText(text, revision: revision)
     }
     static func dismantleNSView(_ scroll: NSScrollView, coordinator: Coordinator) {
         if let view = scroll.documentView as? NativeFormulaTextView { view.onCommittedText = nil; view.onComposition = nil; view.onPasteFormula = nil }

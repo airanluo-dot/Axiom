@@ -16,12 +16,14 @@ public struct AutomationRequest: Codable, Sendable {
 /// All external adapters call this dispatcher; no UI-only mathematics exists.
 public struct AutomationService: Sendable {
     public let rootURL: URL?
+    private let selectedRoot: URL?
     private let modules: [String: any AlgorithmModule]
     private let plotModules: [String: any PlotAlgorithmModule]
     let importers: [String: any DataImporterModule]
     let mathModules: [any MathFunctionModule]
     let sessions: WorkspaceSessionRegistry?
     public init(rootURL: URL? = nil, modules: [any AlgorithmModule] = [], mathModules: [any MathFunctionModule] = [], plotModules: [any PlotAlgorithmModule] = [], importers: [any DataImporterModule] = [], sessions: WorkspaceSessionRegistry? = nil) {
+        self.selectedRoot = rootURL?.absoluteURL
         self.rootURL = rootURL?.standardizedFileURL.resolvingSymlinksInPath()
         self.modules = Dictionary(modules.map { ($0.descriptor.name, $0) }, uniquingKeysWith: { _, last in last })
         self.mathModules = mathModules
@@ -43,16 +45,19 @@ public struct AutomationService: Sendable {
         if let module = modules[request.operation] { return try module.execute(arguments: request.arguments) }
         if request.operation == "recognize" { return try await recognizeOperation(request.arguments) }
         if request.operation == "batch" {
-            guard let items = request.arguments["requests"]?.arrayValue, items.count <= 1000 else { throw AutomationError.invalidArgument("requests must be an array containing at most 1000 requests") }
+            let items = try BatchOperations.items(request.arguments)
             var results: [JSONValue] = []
-            for item in items {
+            results.reserveCapacity(items.count)
+            for (offset, input) in items.enumerated() {
                 try Task.checkCancellation()
-                let operation = try item.decode(AutomationRequest.self)
-                guard operation.operation != "batch" else { throw AutomationError.invalidArgument("Nested batches are not supported") }
-                do { results.append(.object(["ok": .bool(true), "result": try await executeAsync(operation)])) }
-                catch { results.append(.object(["ok": .bool(false), "error": Self.errorValue(error)])) }
+                do {
+                    let item = try BatchOperations.decode(input)
+                    results.append(BatchOperations.success(try await executeAsync(item)))
+                } catch {
+                    results.append(try BatchOperations.failure(error, offset: offset))
+                }
             }
-            return .object(["results": .array(results), "atomic": .bool(false)])
+            return try BatchOperations.response(results)
         }
         return try execute(request)
     }
@@ -67,6 +72,7 @@ public struct AutomationService: Sendable {
         if request.operation.hasPrefix("session.") { return try sessionOperation(request) }
         switch request.operation {
         case "recognize": throw AutomationError.notSupported("Native recognition is asynchronous. Use executeAsync, the CLI, or MCP.")
+        case "learning.terms": return try learningTerms(a)
         case "version": return try .from(ReleaseVersion.current)
         case "licenses": return .object(["text": .string(AxiomThirdPartyNotices.text)])
         case "schema":
@@ -76,16 +82,20 @@ public struct AutomationService: Sendable {
             let importerDetails: [JSONValue] = importers.values.sorted { $0.identifier < $1.identifier }.map { .object(["identifier": .string($0.identifier), "extensions": .array($0.supportedExtensions.sorted().map(JSONValue.string))]) }
             return .object([
                 "version": .string(ReleaseVersion.current.semver),
-                "documentSchema": .number(1), "offline": .bool(true),
+                "documentSchema": .number(Double(WorkspaceDocument.currentSchemaVersion)), "offline": .bool(true),
                 "tools": try .from(toolDescriptors), "importers": .array(importerDetails),
                 "mathFunctions": try .from(engine([:]).functionNames.sorted()),
                 "nativeMath": try .from(NativeMathBackendInfo.current),
                 "arithmetic": .string("GMP arbitrary-size exact rationals and typed rational matrices; MPFR elementary functions under the existing adaptive 1...256-place decimal context; SymEngine exact rational polynomial powers; IEEE 754 binary64 numerical algorithms")
             ])
         case "evaluate":
-            let engine = try engine(a); let source = try a.string("expression")
-            if a["digits"] != nil {
-                let digits = try a.integer("digits", range: 1...256)
+            // Only the high-precision evaluator consumes definitions as
+            // source. Previews also carry digits to other operations whose
+            // ordinary engines must still have the document's actual values.
+            let digits = try a["digits"] == nil ? nil : a.integer("digits", range: 1...256)
+            let engine = try engine(a, deferScalarDefinitions: digits != nil)
+            let source = try a.string("expression")
+            if let digits {
                 let bindings = a["decimalBindings"]?.objectValue ?? [:]
                 let decimals = try bindings.mapValues { item -> String in
                     guard let value = item.stringValue else { throw AutomationError.invalidArgument("decimalBindings values must be decimal strings") }; return value
@@ -131,7 +141,13 @@ public struct AutomationService: Sendable {
         case "integrate":
             let e = try engine(a), expression = try a.string("expression"), variable = try a.string("variable", default: "x")
             if a["lower"] != nil || a["upper"] != nil {
-                return try .from(e.integrateNumerically(expression, variable: variable, lower: a.number("lower"), upper: a.number("upper"), tolerance: a.number("tolerance", default: 1e-9)))
+                let result = try e.integrateFinite(expression, variable: variable, lower: a.number("lower"), upper: a.number("upper"),
+                    tolerance: a.number("tolerance", default: 1e-9),
+                    maximumEvaluations: a.integer("maximumEvaluations", default: 500_000, range: 1...500_000))
+                switch result {
+                case .scalar(let scalar): return try .from(scalar)
+                case .matrix(let matrix): return try .from(matrix)
+                }
             }
             var result = try symbolic(e.integrateSymbolically(expression, variable: variable)).objectValue ?? [:]
             result["integrationConstant"] = .string("C"); return .object(result)
@@ -165,13 +181,14 @@ public struct AutomationService: Sendable {
         case "plot3d": return try plot3DOperation(a)
         case "geometry": return try geometryOperation(a)
         case "convert": return try UnitConversions.convert(a)
+        case "document.move", "document.copy", "document.trash", "directory.create", "directory.list": return try fileOperation(request)
         case "document.create", "document.open", "document.save", "document.edit", "document.evaluate", "document.search", "document.list", "document.action": return try documentOperation(request)
         case "import": return try importOperation(a)
         case "export": return try exportOperation(a)
         case "natural", "natural.interpret":
+            if a["digits"] != nil { _ = try a.integer("digits", range: 1...256) }
             var interpreted = try NaturalLanguageInterpreter.interpret(a.string("text"), evaluateScalar: { source in
-                var context = a; context.removeValue(forKey: "digits")
-                return try engine(context).evaluateReal(source)
+                try engine(a).evaluateReal(source)
             })
             // Natural-language input changes the operation and its explicit
             // expression, never the document or calculation context. Parsed
@@ -180,21 +197,19 @@ public struct AutomationService: Sendable {
             if request.operation == "natural.interpret" { return try .from(interpreted) }
             return try execute(interpreted)
         case "batch":
-            guard let operations = a["requests"]?.arrayValue else { throw AutomationError.invalidArgument("requests must be an array") }
-            guard operations.count <= 1000 else { throw AutomationError.invalidArgument("A batch may contain at most 1000 requests") }
-            let results = try operations.map { operation -> JSONValue in
-                let item = try operation.decode(AutomationRequest.self)
-                guard item.operation != "batch" else { throw AutomationError.invalidArgument("Nested batches are not supported") }
-                do { return .object(["ok": .bool(true), "result": try execute(item)]) }
-                catch { return .object(["ok": .bool(false), "error": Self.errorValue(error)]) }
+            let items = try BatchOperations.items(a)
+            let results = try items.enumerated().map { offset, input -> JSONValue in
+                try Task.checkCancellation()
+                do { return BatchOperations.success(try execute(BatchOperations.decode(input))) }
+                catch { return try BatchOperations.failure(error, offset: offset) }
             }
-            return .object(["results": .array(results), "atomic": .bool(false)])
+            return try BatchOperations.response(results)
         default: throw AutomationError.unknownOperation(request.operation)
         }
     }
-    func engine(_ args: [String: JSONValue]) throws -> MathEngine {
+    func engine(_ args: [String: JSONValue], deferScalarDefinitions: Bool = false) throws -> MathEngine {
         var engine: MathEngine
-        if let document = args["document"] { engine = try WorkspaceEvaluator.makeEngine(document.decode(WorkspaceDocument.self).validated(), mathModules: mathModules, deferScalarDefinitions: args["digits"] != nil).0 }
+        if let document = args["document"] { engine = try WorkspaceEvaluator.makeEngine(document.decode(WorkspaceDocument.self).validated(), mathModules: mathModules, deferScalarDefinitions: deferScalarDefinitions).0 }
         else {
             let angle = try args.string("angleMode", default: "radians")
             guard ["radians", "degrees"].contains(angle) else { throw AutomationError.invalidArgument("angleMode must be radians or degrees") }
@@ -230,10 +245,35 @@ public struct AutomationService: Sendable {
         return lower...upper
     }
     func symbolic(_ expression: MathExpression) throws -> JSONValue { .object(["expression": .string(expression.description), "ast": try .from(expression)]) }
-    func resolvedURL(_ path: String) throws -> URL {
+    /// Never use the displayed name as authorization. A path containing ".."
+    /// depends on link expansion order, so report its resolved location.
+    func listingRoot(_ path: String) throws -> DirectoryListingRoot {
+        let directory = try resolvedURL(path)
+        let components = (path as NSString).pathComponents
+        if components.contains("..") {
+            return DirectoryListingRoot(directory: directory, requested: directory)
+        }
+        var requested: URL
+        if (path as NSString).isAbsolutePath {
+            requested = URL(fileURLWithPath: "/", isDirectory: true)
+        } else {
+            requested = selectedRoot ?? URL(fileURLWithPath: FileManager.default.currentDirectoryPath, isDirectory: true)
+        }
+        for part in components where part != "/" && part != "." && !part.isEmpty {
+            requested.appendPathComponent(part, isDirectory: true)
+        }
+        // A selected directory link may have been retargeted since this
+        // service was initialized. Never return paths below a different root.
+        guard try resolvedURL(requested.path).path == directory.path else {
+            throw AutomationError.invalidArgument("The selected directory changed during listing")
+        }
+        return DirectoryListingRoot(directory: directory, requested: requested)
+    }
+
+    func resolvedURL(_ path: String, preserveDestinationName: Bool = false) throws -> URL {
         let baseURL = try Self.resolveSymbolicComponents(rootURL ?? URL(fileURLWithPath: FileManager.default.currentDirectoryPath, isDirectory: true))
         let candidate = (path as NSString).isAbsolutePath ? URL(fileURLWithPath: path) : baseURL.appendingPathComponent(path)
-        let url = try Self.resolveSymbolicComponents(candidate)
+        let url = try Self.resolveSymbolicComponents(candidate, preserveDestinationName: preserveDestinationName)
         if rootURL != nil {
             let base = baseURL.path
             guard url.path == base || url.path.hasPrefix(base == "/" ? "/" : base + "/") else { throw AutomationError.pathOutsideRoot(path) }
@@ -243,7 +283,7 @@ public struct AutomationService: Sendable {
 
     /// Resolve existing symlink components even when the final file does not
     /// exist yet. Foundation's whole-path resolver can leave that prefix intact.
-    private static func resolveSymbolicComponents(_ input: URL) throws -> URL {
+    private static func resolveSymbolicComponents(_ input: URL, preserveDestinationName: Bool = false) throws -> URL {
         var remaining = input.pathComponents.filter { $0 != "/" }
         var result = URL(fileURLWithPath: "/", isDirectory: true)
         var links = 0
@@ -252,6 +292,10 @@ public struct AutomationService: Sendable {
             if component == "." || component.isEmpty { continue }
             if component == ".." { result.deleteLastPathComponent(); continue }
             let next = result.appendingPathComponent(component)
+            // A new file or directory must claim this exact directory entry.
+            // Resolve its parent for root validation, but let the writer see
+            // an occupied final name even when its link target is missing.
+            if preserveDestinationName && remaining.isEmpty { return next }
             if let destination = try? FileManager.default.destinationOfSymbolicLink(atPath: next.path) {
                 links += 1
                 guard links <= 64 else { throw AutomationError.invalidArgument("Too many symbolic links in file path") }
@@ -263,6 +307,23 @@ public struct AutomationService: Sendable {
         return result
     }
     public static func errorValue(_ error: Error) -> JSONValue {
+        if let failure = (error as? DocumentError) ?? DocumentCodec.versionDiagnostic(for: error) {
+            switch failure {
+            case .unsupportedVersion(let actual):
+                return .object(["code": .string("unsupported_document_version"),
+                                "message": .string(failure.localizedDescription),
+                                "foundVersion": .string(String(actual)),
+                                "supportedVersion": .number(Double(WorkspaceDocument.currentSchemaVersion))])
+            case .invalidVersionHeader:
+                return .object(["code": .string("invalid_document_version"),
+                                "message": .string(failure.localizedDescription), "field": .string("schemaVersion")])
+            default: break
+            }
+        }
+        if let failure = error as? AutomationError, case .exclusiveArguments(let names) = failure {
+            return .object(["code": .string("invalid_argument"), "message": .string(failure.localizedDescription),
+                            "arguments": .array(names.map(JSONValue.string))])
+        }
         if let e = error as? MathError {
             var value: [String: JSONValue] = ["code": .string(e.code), "message": .string(e.localizedDescription)]
             if let span = e.sourceSpan { value["sourceRange"] = .object(["start": .number(Double(span.start)), "end": .number(Double(span.end)), "unit": .string("utf8")]) }

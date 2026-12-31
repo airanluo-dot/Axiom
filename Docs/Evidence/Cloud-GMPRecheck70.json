@@ -1,0 +1,29 @@
+{
+  "host": "Linux x86_64",
+  "library": "gmp",
+  "version": "6.3.0",
+  "source": "https://gmplib.org/download/gmp/gmp-6.3.0.tar.xz",
+  "sourceArchiveSHA256": "a3c2b80201b89e68616f4ad30bc66aee4927c3ce50e33929ca819d5c43538898",
+  "installedFilesVerified": 333,
+  "receiptSHA256": "8461d43c9a96b810e07b2117c6dd599cbc147b68014127b0fd30417d0cf266e0",
+  "installedSHA256": "fd1cfdf09de8b58be86fd04e6741d06c5f994beee993b5e9966721184ad64a45",
+  "rebuiltSHA256": "fd1cfdf09de8b58be86fd04e6741d06c5f994beee993b5e9966721184ad64a45",
+  "reinstalled": false,
+  "tests": {
+    "TOTAL": 178,
+    "PASS": 177,
+    "SKIP": 1,
+    "FAIL": 0,
+    "ERROR": 0,
+    "XFAIL": 0,
+    "XPASS": 0
+  },
+  "skipped": "t-addaddmul exits 77 in upstream tests/mpn/t-addaddmul.c when the target lacks HAVE_NATIVE_mpn_addaddmul_1msb0. That macro is undefined in this configuration.",
+  "upstreamTestSourceSHA256": "510d7b08b3cef82936c796bfded8d2b3a33ea71525d59909b8f1880bf3f9a3c4",
+  "upstreamTestLogSHA256": "ec8d616e44546ef7707a19e99f4c2bff7fed4d67e039d9a8e52bfba10a018ba6",
+  "archive": {
+    "name": "Cloud-GMPRecheck70.zip",
+    "sha256": "5e0e11d5a47a55dd004258f6a7890fab82aa32bcfa27182557c517a41ab7b98d"
+  },
+  "scope": "A different checkout path triggered reconfiguration of the shared native cache. It stopped before installing. This is an additional build and upstream check from the verified original GMP archive, using the original prefix and no install. All locked installed files match the existing receipt. No Darwin result is inferred."
+}

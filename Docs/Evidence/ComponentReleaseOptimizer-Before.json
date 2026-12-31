@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "archivedAtCommit": "07d169a8f49057e110d89b4586ef40f71326b92d",
+  "originalPath": "Docs/Evidence/Cloud-MatrixSampling69/Swift62-Release-before.log",
+  "originalGitBlob": "ad7166eb8c595b106dc4569045708f134525e519",
+  "rawLogSHA256": "ae7c87ca6dc5f1cfcfcd0348840bc86a83263b36f931cbe5f23326b43ddfcd87",
+  "rawLogUTF8Bytes": 22651,
+  "reportedWorkspaceSource": "91436f020721b4501ebf97203dd367407fec47cb",
+  "reportedWorkspaceFingerprint": "dd6a66dd1c06dbfbac5e5cdec413e003720644868e3241138c694524fe9d4d79",
+  "provenanceBoundary": "The companion MatrixSampling Results.json identifies this workspace; the raw compiler log itself does not embed a Git SHA. The affected ComponentPlanner blob was independently matched against the strict base and archived source.",
+  "strictBase": "0db7e9fb33459536316d4bfac8832db8e9a983ea",
+  "unchangedPlannerGitBlob": "a7f8f091f1cc80a952e59e7f8baff5d6f65c0b73",
+  "toolchain": "Swift 6.2 Release, x86_64-unknown-linux-gnu",
+  "compilerConfiguration": "-O",
+  "observedFailure": {
+    "signal": 6,
+    "pass": "CopyPropagation",
+    "sourceFile": "Sources/AxiomMath/ComponentPlanner.swift",
+    "sourceLine": 1219,
+    "expression": "{ item in item.leaf.map { nodes[$0].kind == .scalar } == true }",
+    "diagnostics": [
+      "Found outside of lifetime use?!",
+      "Found ownership error?!"
+    ]
+  },
+  "rerunBefore": false,
+  "status": "Original compiler failure preserved. Candidate optimized builds and original semantic checks have not yet run.",
+  "scope": "Compiler-blocker repair only. No native or physical acceptance; all original 358 requirements remain."
+}

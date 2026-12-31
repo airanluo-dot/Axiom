@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "sourceCommit": "820f5017f4d733ffaac30b8b8242f7b7f1a4ab10",
+  "sourceFingerprint": "da1f191546598b0bb22bd444721c8d2806c6b1c91fc9870adc480559bea3f8d2",
+  "build": 65,
+  "sourceRun": 52922162200,
+  "sourceJob": 163844622048,
+  "sourceRunURL": "https://github.com/airanluo-dot/Axiom/actions/runs/52922162200",
+  "environment": {
+    "system": "Darwin",
+    "machine": "arm64",
+    "macOS": "27.0.1",
+    "xcode": "27.1 (27A9275)",
+    "sdk": "27.0",
+    "model": "VirtualMac2,1"
+  },
+  "overall": "failed",
+  "releaseApplicationBuilt": true,
+  "relocatedHelpersPassed": true,
+  "nativeUI": {
+    "total": 1,
+    "passed": 0,
+    "failed": 1,
+    "skipped": 0,
+    "originalFailure": "Native editor did not retain the typed Unicode expression",
+    "typedSource": "y=(x²−4)/2",
+    "observedAccessibilityValue": "=(x²−4)/2y",
+    "documentSaved": false
+  },
+  "separateEvidenceReaderFailure": "Expected exactly one student evidence attachment",
+  "observedAttachment": {
+    "testIdentifier": "StudentWorkflowUITests/testTypedCurvesIntersectionsSaveAndReopen()",
+    "suggestedHumanReadableName": "AxiomStudentUIEvidence_0_2DA54A41-0F16-4084-ABEE-6AF34134E465.json",
+    "exportedFileName": "B4C62A0F-B8D6-4A06-9C94-ABBC2AF62D90.json"
+  },
+  "originalArtifact": {
+    "id": 18311529429,
+    "path": "Docs/Evidence/NativeUI-820f5017-Original.zip",
+    "bytes": 1070418,
+    "sha256": "03985f82c8d295641ad21bcc402815ee3e0e6b94635ff87bf64febdcfc10bc68",
+    "downloadedAndHashVerified": true,
+    "readbackRun": 52924794605
+  },
+  "originalControlArtifact": {
+    "id": 18311388705,
+    "bytes": 2179,
+    "sha256": "69c21aacf1877d6f2c9ff68fbf53aa1c295099caafd1e30bacc91ae498a653ff",
+    "downloadedAndHashVerified": true
+  },
+  "xcresultArtifact": {
+    "id": 18311758974,
+    "bytes": 129390875,
+    "publishedDigest": "sha256:1b8526203df99813424799a5cd7deec02a2331def99e99fbb8353e417c12247f",
+    "downloadedByThisReader": false
+  },
+  "newCorrection": "Recognize actual xcresulttool name decoration. Validate against original immutable archive, retaining the original failed UI status and absent document.",
+  "newCorrectionValidation": "pending",
+  "physicalMacAcceptance": "pending",
+  "full358Acceptance": "pending"
+}

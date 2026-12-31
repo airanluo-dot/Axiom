@@ -1,0 +1,120 @@
+{
+  "schemaVersion": 1,
+  "sourceRun": 52951897364,
+  "sourceJob": 163943342659,
+  "sourceCommit": "167527a95b0ff98939e7d5c4b440c1e97d31e1d1",
+  "headCommit": "7eb6bee628b1bf4382f511b72743296cc3e4f353",
+  "archive": {
+    "schemaVersion": 1,
+    "sourceRun": 52951897364,
+    "artifact": 18324827190,
+    "repositoryCommit": "6f5ea70c63a34dd51fd46c1065042375c881d0fa",
+    "repositoryPath": "Docs/Evidence/Cloud-Portable-167527a.zip",
+    "gitBlob": "ae641d7de0a2b2a2d4f7f2e32a49677b67a048cb",
+    "bytes": 3424721,
+    "SHA256": "e1e032eab4d962801a46762beeb8d240f3e2f0c2ded3a51d472c65f2fe19d7db",
+    "publishedDigest": "sha256:e1e032eab4d962801a46762beeb8d240f3e2f0c2ded3a51d472c65f2fe19d7db",
+    "publishedBytes": 3424721,
+    "byteCountMatches": true,
+    "digestMatches": true,
+    "implementation": {
+      "name": "js-sha256",
+      "version": "0.11.0",
+      "commit": "dbb7a10027ee30304116a9ff8d8b810e0d1e6c7f",
+      "file": "src/sha256.js",
+      "blob": "d028388428dc23c43c8ea57133e8a0c5489b2816",
+      "license": "MIT",
+      "standardFunctionalControls": 2
+    },
+    "scope": "Read-only in-memory verification of original repository ZIP bytes followed by three selected original members; no product execution."
+  },
+  "extraction": {
+    "runtime": "functions.exec V8 isolate",
+    "network": "Existing authorized GitHub repository file tools only",
+    "originalArchiveMembers": 320,
+    "selectedMembers": [
+      {
+        "archiveArtifact": 18324827190,
+        "path": "artifacts/portable-tests-swift-testing.xml",
+        "canonical": "portable-tests-swift-testing.xml",
+        "bytes": 10491,
+        "SHA256": "f021b6731e7e6bbed6f19b32cb5af6fb3bcf9dbc1311dee4d2383b14ecd11ba5",
+        "compression": 8,
+        "crc32": 1977031533,
+        "crc32Verified": true
+      },
+      {
+        "archiveArtifact": 18324827190,
+        "path": "artifacts/portable-tests.xml",
+        "canonical": "portable-tests.xml",
+        "bytes": 220494,
+        "SHA256": "8bc24aa88eb0c9691cb0336bcb24a33ebfa9ad869824f7d974556956bbc73966",
+        "compression": 8,
+        "crc32": 923728086,
+        "crc32Verified": true
+      },
+      {
+        "archiveArtifact": 18324827190,
+        "path": "artifacts/protocol/ReferenceSuiteResults.json",
+        "canonical": "protocol/ReferenceSuiteResults.json",
+        "bytes": 28871,
+        "SHA256": "8537ff19eaa4c7cb3db895257641a5b681529eed40e0275cd173d4d1d7b41fbf",
+        "compression": 8,
+        "crc32": 528929424,
+        "crc32Verified": true
+      }
+    ],
+    "containerChecks": [
+      "EOCD bounds",
+      "ZIP64 safe integer bounds",
+      "single-disk archive",
+      "central/local filenames",
+      "unique selected members",
+      "declared lengths",
+      "DEFLATE method 8",
+      "uncompressed byte counts",
+      "CRC32"
+    ],
+    "productTestsRun": false,
+    "productSourcesModified": false
+  },
+  "libraries": [
+    {
+      "name": "pako",
+      "version": "2.1.0",
+      "repository": "nodeca/pako",
+      "commit": "3c06216518c259b569a5168dee867e6dabbe5160",
+      "path": "dist/pako_inflate.min.js",
+      "gitBlob": "587fbdd52115bb7d7215e0aeab5398280a4b1fdd",
+      "SHA256": "fa226c8e1e3556993260e6a5c1fe94e225da59b3418a06811fdc51d308f8bb43",
+      "license": "MIT AND Zlib",
+      "licensePath": "LICENSE",
+      "licenseBlob": "a934ef8db478453e38b2f29af67610916fa9fc99",
+      "usage": "Unmodified inflateRaw; raw-DEFLATE hello control passed"
+    },
+    {
+      "name": "pako CRC32",
+      "version": "2.1.0",
+      "repository": "nodeca/pako",
+      "commit": "3c06216518c259b569a5168dee867e6dabbe5160",
+      "path": "lib/zlib/crc32.js",
+      "gitBlob": "60cbd51ec44ca3c93dcb5b4015d1f24219849140",
+      "SHA256": "5452655b14329267c4c3fc58c43df53f4e6f5196fde9d2d431b1ad089e5f3742",
+      "license": "Zlib",
+      "usage": "Unmodified CRC32; all three selected member checks match original ZIP"
+    },
+    {
+      "name": "js-sha256",
+      "version": "0.11.0",
+      "commit": "dbb7a10027ee30304116a9ff8d8b810e0d1e6c7f",
+      "file": "src/sha256.js",
+      "blob": "d028388428dc23c43c8ea57133e8a0c5489b2816",
+      "license": "MIT",
+      "standardFunctionalControls": 2,
+      "repository": "emn178/js-sha256",
+      "SHA256": "fdf2bc79f22c43887286d92b68cfae11761d106b838d8cad0e16df37b5bc1d54",
+      "usage": "Unmodified SHA256; empty string and abc functional controls passed"
+    }
+  ],
+  "scope": "Integrity and inspection of this existing Linux artifact. Original Mac XML/receipts have not been extracted. No new build, product test, Mac task, release or acceptance claim."
+}

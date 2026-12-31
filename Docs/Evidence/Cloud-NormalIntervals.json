@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "recordedUTC": "2026-12-31T04:56:58.092589+00:00",
+  "version": {
+    "major": 0,
+    "minor": 1,
+    "patch": 0,
+    "prerelease": [
+      "beta",
+      "1"
+    ],
+    "build": 62,
+    "product": "Axiom",
+    "marketing": "0.1.0",
+    "semver": "0.1.0-beta.1",
+    "tag": "v0.1.0-beta.1",
+    "title": "Axiom 0.1.0 Beta 1",
+    "channel": "beta"
+  },
+  "branch": "codex/cloud-computation-20261231",
+  "parentCommit": "e2b3112fe6181ff2296c256c200a914ddcd1ee17",
+  "sourceFingerprint": "87e47bd896e024a70ba120e85e4486f1b71e9f6dc6c268278ddcbfcb09028226",
+  "platform": "Linux x86_64",
+  "swift": "Swift version 6.2 (swift-6.2-RELEASE)\nTarget: x86_64-unknown-linux-gnu",
+  "commands": [
+    "python3 script/test_normal_tail_native.py",
+    "swift test --parallel --filter 'NormalInterval|NormalTail|DistributionTail|StatisticalValueBridge|SummaryInferenceTests|TwoProportionInferenceTests' --xunit-output artifacts/interval-tests.xml",
+    "swift build --product axiom",
+    "swift build --product axiom-mcp",
+    "python3 script/test_normal_interval_reference.py",
+    "python3 script/test_normal_tail_reference.py"
+  ],
+  "summary": "The first receipt expected XCTest XML from a serial filtered run and left the coverage build stale. The parallel run produced XML for all 35 methods and the metadata was regenerated. The 35 fixed normal-interval cases improved from 15 to 35 passes per real CLI and MCP endpoint. All 50 existing tail and quantile cases per endpoint and 35 targeted XCTest methods passed. The direct ABI additionally passed 26 interval results, 15 boundary or environment checks and 26 concurrent calls.",
+  "details": {
+    "before": "Docs/Evidence/NormalInterval-Build60-Before.json.gz",
+    "independentReference": "Docs/ValidationCases/NormalIntervalAccuracy.json",
+    "method": "Outward MPFR erfc enclosures before subtraction and final nearest-even projection."
+  },
+  "nativeUIExecuted": false,
+  "releaseAcceptance": "pending",
+  "requirements": [
+    "DIST-001",
+    "DIST-010"
+  ],
+  "files": [
+    {
+      "path": "artifacts/normal-interval/ReferenceResults.json",
+      "bytes": 81274,
+      "sha256": "44592c4643ed6b819e9a02c9a46676d9b3f20f54a071359b410581e9532105d5"
+    },
+    {
+      "path": "artifacts/normal-tail/ReferenceResults.json",
+      "bytes": 130373,
+      "sha256": "1ebf0085ec19f36f630066849073a9eb679efe1e5f2a380cd6a73874514b5d5d"
+    },
+    {
+      "path": "artifacts/normal-tail-native/NativeResults.json",
+      "bytes": 113956,
+      "sha256": "5b927d05568879adb896e2097f0f0c327194f038e8439178596e04bcfe20ba3a"
+    },
+    {
+      "path": "artifacts/interval-tests.xml",
+      "bytes": 5836,
+      "sha256": "262e994db7adc2f98a846146069a47ea71f7f7eec190d4cdb3220f7cdc42eb16"
+    },
+    {
+      "path": "logs/normal-parallel-tests.log",
+      "bytes": 4387,
+      "sha256": "88740ca1d8f3aa4c36361c5f6f8d78a1172e3b6404399a692a8881bd1f92a81c"
+    },
+    {
+      "path": "logs/interval-receipt-first-error.log",
+      "bytes": 1975,
+      "sha256": "0c75b2813ecc1f918e66f528adebdd5f2b91a0ff0f5cfa18515e6201bcd250d9"
+    },
+    {
+      "path": "logs/normal-interval-tests.log",
+      "bytes": 77702,
+      "sha256": "9f590e26ebd3de8d0a64288654fba3bcbd4fd57874d7c143df762a8b8c5dbac6"
+    },
+    {
+      "path": "logs/normal-abi.log",
+      "bytes": 229,
+      "sha256": "9947f78b1dbcbd5aff9d99b6b0d06a6a28ed104bbbf4e664f0e0d83c2a197701"
+    }
+  ],
+  "archive": {
+    "path": "Docs/Evidence/Cloud-NormalIntervals.zip",
+    "sha256": "614b01d86af6889fb4a59217d211d0035654dfa279b2fb7692635e63343b2343",
+    "bytes": 52011
+  }
+}

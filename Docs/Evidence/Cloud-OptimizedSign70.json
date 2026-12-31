@@ -1,0 +1,26 @@
+{
+  "sourceCommit": "0f91bca12e446854395b45e8649a53f3b65b5976",
+  "branch": "codex/cloud-affine-sign-20261231",
+  "sourceFingerprint": "39fc5a588c37411b30ad7174cea9b33e807ca03f70da1147eda3bde85f2b2cf1",
+  "binarySHA256": {
+    "axiom": "0ef12ac372eeace2e014c1ebdef7d745f8453ab471d576d1a4a4eb03f6303eb2",
+    "axiom-mcp": "5d0128522fff508b761e93154a8946bc479a7d7d94c7faabf392ca7706c281a8"
+  },
+  "tests": 38,
+  "cliPassed": 14,
+  "mcpPassed": 14,
+  "platform": "Linux x86_64 Swift 6.2.0",
+  "configuration": "release",
+  "archive": {
+    "name": "Cloud-OptimizedSign70.zip",
+    "bytes": 11576,
+    "sha256": "b81a29ff8bceb8626a19e6d81e2a3ca501e01380b1eeb91fcad055e9635b14bc"
+  },
+  "commands": [
+    "swift test -c release --jobs 3 --parallel --filter 'CenteredConicRangeTests|CenteredDilationRangeTests|CenteredDilationDocumentRangeTests|AffineFinalProjectionTests|AffineZeroOrientationTests|CollectionShapeTests|ComplexInverseToleranceTests|UnifiedComplexMatrixInverseTests' --xunit-output <file>",
+    "swift build -c release --product axiom",
+    "swift build -c release --product axiom-mcp",
+    "python3 script/test_centered_affine_reference.py --binary-dir .build/release --output <file>"
+  ],
+  "scope": "Optimized Linux tests and helper requests, separate from the bd79740 Mac verification."
+}

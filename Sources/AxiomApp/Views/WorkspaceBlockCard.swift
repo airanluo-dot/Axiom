@@ -5,11 +5,29 @@ import AxiomDocument
 import AxiomAutomation
 import AxiomMath
 
+/// The document surface follows the system appearance. These preferences
+/// change the panel, leaving user-selected graph and fill opacity intact.
+struct WorkspaceCardBackground: View {
+    let reduceTransparency: Bool
+    let increasedContrast: Bool
+
+    var body: some View {
+        let shape = RoundedRectangle(cornerRadius: 10)
+        let border = increasedContrast ? Color.primary :
+            Color(nsColor: .separatorColor).opacity(reduceTransparency ? 1 : 0.45)
+        shape.fill(Color(nsColor: .textBackgroundColor).opacity(reduceTransparency ? 1 : 0.65))
+            .overlay(shape.stroke(border, lineWidth: increasedContrast ? 1.5 : 1))
+    }
+}
+
 struct WorkspaceBlockCard: View {
+    @Environment(\.accessibilityReduceTransparency) private var reduceTransparency
+    @Environment(\.colorSchemeContrast) private var contrast
     @Binding var block: MathBlock
     var workspace: WorkspaceDocument
     var result: BlockEvaluation?
     var showGraph: (String) -> Void
+    var convertToPlot: () -> Void
     var runAction: (String) -> Void
     var timerRunning: Bool
     var toggleTimer: () -> Void
@@ -19,18 +37,39 @@ struct WorkspaceBlockCard: View {
     var showTools: () -> Void
     var duplicate: () -> Void
     var remove: () -> Void
-    @State private var explanation: String?
+    var toneCount: Int = 0
+    var toneMuted: Bool = true
+    var toneGloballyMuted: Bool = true
+    var toggleTone: () -> Void = {}
+    private enum ExplanationOutcome {
+        case suggestion(String)
+        case failure(String)
+    }
+
+    @State private var explanation: ExplanationOutcome?
     @State private var explaining = false
     @State private var explanationTask: Task<Void, Never>?
     @AppStorage("localAIEnabled") private var localAIEnabled = false
     @AppStorage("localAIEndpoint") private var localAIEndpoint = "http://127.0.0.1:1234/v1"
     @AppStorage("localAIModel") private var localAIModel = ""
 
+    private var explanationRequest: LocalExplanationRequest? {
+        LocalExplanationRequest(enabled: localAIEnabled, document: workspace, block: block, result: result,
+                                endpoint: localAIEndpoint, model: localAIModel)
+    }
+
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
             HStack {
                 Image(systemName: block.kind.symbol).foregroundStyle(Color(axiomHex: block.style.color))
-                TextField(block.kind.displayName, text: $block.title).font(.headline).textFieldStyle(.plain)
+                // Some keyboards commit canonically equivalent CJK forms
+                // that lack glyphs in the sidebar font. Only edited titles
+                // are normalized. The formula retains its original spelling.
+                TextField(block.kind.displayName, text: Binding(
+                    get: { block.title },
+                    set: { block.title = $0.precomposedStringWithCanonicalMapping }
+                )).font(.headline).textFieldStyle(.plain)
+                    .accessibilityIdentifier("workspace.block.title")
                 Spacer()
                 if block.kind != .note && block.kind != .image {
                     Toggle("启用", isOn: $block.enabled).labelsHidden().toggleStyle(.switch).controlSize(.mini)
@@ -53,6 +92,7 @@ struct WorkspaceBlockCard: View {
                     HStack(alignment: .top) {
                         Text("=").foregroundStyle(.secondary)
                         Text(result.text).font(.system(.title3, design: .serif)).textSelection(.enabled)
+                            .accessibilityIdentifier("workspace.block.result")
                         Spacer()
                         if workspace.mode == .learning {
                             Button("数学工具", systemImage: "function", action: showTools)
@@ -64,28 +104,51 @@ struct WorkspaceBlockCard: View {
                     Text(note).font(.caption).foregroundStyle(.secondary).textSelection(.enabled)
                 }
             }
-            if workspace.mode == .learning, block.kind == .expression, localAIEnabled, let result, result.error == nil {
+            if toneCount > 0 {
                 HStack {
-                    Button("解释计算结果", systemImage: "text.bubble") { explain(([result.text] + result.notes).joined(separator: "\n")) }.disabled(explaining)
+                    Button(toneMuted ? "播放此项" : "静音此项",
+                           systemImage: toneMuted ? "speaker.wave.2" : "speaker.slash", action: toggleTone)
+                        .disabled(!block.enabled)
+                        .accessibilityIdentifier("workspace.tone.item")
+                    Text(toneCount == 1 ? "正弦音" : "\(toneCount) 个正弦音")
+                        .font(.caption).foregroundStyle(.secondary)
+                    if toneGloballyMuted {
+                        Text("文档静音").font(.caption).foregroundStyle(.secondary)
+                    }
+                }
+                .help("频率和增益来自当前已计算的结果；播放不会再次执行公式。多个音使用共同余量归一化。")
+            }
+            if let request = explanationRequest {
+                HStack {
+                    Button("解释计算结果", systemImage: "text.bubble") { explain(request) }
+                        .disabled(explaining)
+                        .help("仅将此表达式及已计算的结果发给设置中指定的本机服务。")
+                        .accessibilityIdentifier("workspace.explain-local")
                     if explaining {
                         ProgressView().controlSize(.small)
                         Button("取消解释") { cancelExplanation() }
                     }
                 }.controlSize(.small)
                 if let explanation {
-                    Text("本机 AI 解释").font(.caption).foregroundStyle(.secondary)
-                    Text(explanation).font(.callout).textSelection(.enabled)
+                    switch explanation {
+                    case .suggestion(let text):
+                        Text("本机 AI 解释 · 内容未经验证，以计算结果为准")
+                            .font(.caption).foregroundStyle(.secondary)
+                        Text(verbatim: text).font(.callout).textSelection(.enabled)
+                    case .failure(let text):
+                        Label("本机解释不可用", systemImage: "exclamationmark.triangle")
+                            .font(.caption).foregroundStyle(.secondary)
+                        Text(verbatim: text).font(.callout).textSelection(.enabled)
+                    }
                 }
             }
         }
         .padding(16)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(Color(nsColor: .textBackgroundColor).opacity(0.65), in: RoundedRectangle(cornerRadius: 10))
-        .overlay(RoundedRectangle(cornerRadius: 10).stroke(Color(nsColor: .separatorColor).opacity(0.45)))
-        .onChange(of: block.source) { _, _ in cancelExplanation(); explanation = nil }
-        .onChange(of: result?.text) { _, _ in cancelExplanation(); explanation = nil }
-        .onChange(of: result?.notes) { _, _ in cancelExplanation(); explanation = nil }
-        .onChange(of: localAIEnabled) { _, enabled in if !enabled { cancelExplanation() } }
+        .background {
+            WorkspaceCardBackground(reduceTransparency: reduceTransparency, increasedContrast: contrast == .increased)
+        }
+        .onChange(of: explanationRequest) { _, _ in cancelExplanation() }
         .onDisappear { cancelExplanation() }
     }
 
@@ -94,6 +157,11 @@ struct WorkspaceBlockCard: View {
         case .expression:
             FormulaEditor(source: $block.source, usesDocumentUndo: true, knownFunctions: WorkspaceEvaluator.functionNames(in: workspace),
                           customFunctions: WorkspaceEvaluator.customFunctionNames(in: workspace))
+            if NativePlotWorkflow.converted(block) != nil {
+                Button("转为二维图形", systemImage: "chart.xyaxis.line", action: convertToPlot)
+                    .help("保留原式和样式，在同一坐标系中绘图并分析交点。可以撤销。")
+                    .accessibilityHint("将此内容块改为二维图形，并在检查器中分析其他已启用函数的交点。")
+            }
         case .plot2D, .plot3D:
             FormulaEditor(source: $block.source, usesDocumentUndo: true, knownFunctions: WorkspaceEvaluator.functionNames(in: workspace),
                           customFunctions: WorkspaceEvaluator.customFunctionNames(in: workspace))
@@ -161,17 +229,21 @@ struct WorkspaceBlockCard: View {
         return interval.isFinite && (0.02...86_400).contains(interval)
     }
 
-    private func explain(_ result: String) {
+    private func explain(_ request: LocalExplanationRequest) {
         cancelExplanation()
+        guard explanationRequest == request else { return }
         explaining = true
-        let requestedExpression = block.source
         explanationTask = Task {
+            let outcome: ExplanationOutcome
             do {
-                let text = try await LocalExplanationService(endpoint: localAIEndpoint, model: localAIModel)
-                    .explain(expression: requestedExpression, verifiedResult: result, language: "简体中文，并在重要术语后附英文")
-                if !Task.isCancelled, block.source == requestedExpression { explanation = text }
-            } catch { if !Task.isCancelled, block.source == requestedExpression { explanation = error.localizedDescription } }
-            if !Task.isCancelled { explaining = false }
+                outcome = .suggestion(try await LocalExplanationService.explain(request))
+            } catch {
+                outcome = .failure(error.localizedDescription)
+            }
+            guard !Task.isCancelled, explanationRequest == request else { return }
+            explanation = outcome
+            explaining = false
+            explanationTask = nil
         }
     }
 
@@ -179,6 +251,7 @@ struct WorkspaceBlockCard: View {
         explanationTask?.cancel()
         explanationTask = nil
         explaining = false
+        explanation = nil
     }
 }
 

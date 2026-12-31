@@ -98,14 +98,16 @@ enum SpatialMath {
         guard a.count == 3, b.count == 3 else { throw MathError.dimensionMismatch("The cross product requires three dimensions") }
         return [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]]
     }
+    static func rationalLength(_ squared: Rational) throws -> Rational? {
+        let numerator = try squared.numerator.squareRoot(), denominator = try squared.denominator.squareRoot()
+        guard numerator.remainder.isZero && denominator.remainder.isZero else { return nil }
+        return try Rational(numerator.root, denominator.root)
+    }
     static func norm(_ coordinates: [Rational], exact: Bool, factor: Rational = 1) throws -> MathValue {
         try Task.checkCancellation()
         let squared = try dotRationals(coordinates, coordinates) * factor * factor
         _ = try checked(.exact(squared))
-        let numerator = try squared.numerator.squareRoot(), denominator = try squared.denominator.squareRoot()
-        if numerator.remainder.isZero && denominator.remainder.isZero {
-            return try value(Rational(numerator.root, denominator.root), exact: exact)
-        }
+        if let length = try rationalLength(squared) { return try value(length, exact: exact) }
         return .real(try squared.squareRootApproximation())
     }
     static func distance(_ a: MathPoint, _ b: MathPoint) throws -> MathValue {
@@ -138,9 +140,17 @@ enum SpatialMath {
         // Normalize after exact rescaling, so a valid direction is not lost
         // merely because the unnormalized length overflows binary64.
         let scaled = try coordinates.map { try $0.divided(by: largest) }
-        let length = try norm(scaled, exact: exact)
-        let divisor = try rational(length)
-        return try point(scaled.map { try $0.divided(by: divisor) }, exact: exact && length.isExact)
+        let squared = try dotRationals(scaled, scaled)
+        if let length = try rationalLength(squared) {
+            return try point(scaled.map { try $0.divided(by: length) }, exact: exact)
+        }
+        // Each component is sign(v_i) * sqrt(v_i² / sum(v_j²)). Keep
+        // the ratio exact, avoiding a rounded length before division.
+        return try MathPoint(scaled.map { component in
+            let ratio = try (component * component).divided(by: squared)
+            let magnitude = try ratio.squareRootApproximation()
+            return .real(component < 0 ? -magnitude : magnitude)
+        })
     }
     static func area(_ triangle: MathTriangle) throws -> MathValue {
         let a = try differences(triangle.vertices[1], triangle.vertices[0])
@@ -153,8 +163,19 @@ enum SpatialMath {
         return try norm(crossRationals(a, b), exact: triangle.isExact, factor: Rational(1).divided(by: 2))
     }
     static func perimeter(_ triangle: MathTriangle) throws -> MathValue {
-        let lengths = try (0..<3).map { try distance(triangle.vertices[$0], triangle.vertices[($0 + 1) % 3]) }
-        return try value(lengths.map(rational).reduce(Rational(0), +), exact: lengths.allSatisfy(\.isExact))
+        let squares = try (0..<3).map { index -> Rational in
+            let delta = try differences(triangle.vertices[index], triangle.vertices[(index + 1) % 3])
+            return try dotRationals(delta, delta)
+        }
+        let exactLengths = try squares.compactMap(rationalLength)
+        if exactLengths.count == 3 {
+            return try value(exactLengths.reduce(0, +), exact: triangle.isExact)
+        }
+        // Enclose the sum before projection. The three separate binary64
+        // lengths can lose a representable perimeter even for finite inputs.
+        var projection = MathEngine()
+        projection.constants = ["a": .exact(squares[0]), "b": .exact(squares[1]), "c": .exact(squares[2])]
+        return .real(try projection.highPrecisionBinary64("builtin(sqrt,a)+builtin(sqrt,b)+builtin(sqrt,c)"))
     }
     static func transformPoint(_ point: MathPoint, matrix: MathMatrix) throws -> MathPoint {
         guard matrix.columnCount == point.dimension, matrix.rowCount == 2 || matrix.rowCount == 3 else {

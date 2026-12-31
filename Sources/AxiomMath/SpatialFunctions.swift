@@ -101,13 +101,26 @@ enum SpatialFunctions {
 
     static func member(_ rawName: String, receiver: MathValue, arguments: [MathValue], options: EvaluationOptions) throws -> MathValue? {
         let name = rawName.lowercased()
-        guard ["start", "end", "displacement", "vertices", "center", "radius", "x", "y", "z", "length", "magnitude", "area", "perimeter"].contains(name) else { return nil }
+        guard ["dot", "start", "end", "displacement", "vertices", "center", "radius", "x", "y", "z", "length", "magnitude", "area", "perimeter"].contains(name) else { return nil }
         func hasGeometry(_ value: MathValue) -> Bool {
             if let list = value.listValue { return list.contains(where: hasGeometry) }
             return value.pointValue != nil || value.spatialValue != nil
         }
         // Preserve other namespaces (notably distribution properties).
         guard hasGeometry(receiver) || receiver.listValue?.isEmpty == true else { return nil }
+        if name == "dot" {
+            // A method on two drawn vectors explicitly uses their displacements.
+            // Keep the existing free-vector dot(a,b) and mixed-type contracts.
+            try BuiltinFunctions.arity(".\(rawName)", arguments, 1...1)
+            return try broadcastArguments([receiver, arguments[0]]) { pair in
+                guard let first = pair[0].vectorValue, let second = pair[1].vectorValue else {
+                    throw MathError.domain("The vector dot method requires two vectors")
+                }
+                let a = try SpatialMath.differences(first.end, first.start)
+                let b = try SpatialMath.differences(second.end, second.start)
+                return try SpatialMath.value(SpatialMath.dotRationals(a, b), exact: first.isExact && second.isExact)
+            }
+        }
         try BuiltinFunctions.arity(".\(rawName)", arguments, 0...0)
         return try broadcastArguments([receiver]) { values in
             let value = values[0]

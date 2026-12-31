@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "sourceRun": 52951897364,
+  "workflow": ".github/workflows/verify.yml",
+  "event": "pull_request",
+  "pullRequest": 1,
+  "version": {
+    "major": 0,
+    "minor": 1,
+    "patch": 0,
+    "prerelease": [
+      "beta",
+      "1"
+    ],
+    "build": 67,
+    "product": "Axiom"
+  },
+  "headCommit": "7eb6bee628b1bf4382f511b72743296cc3e4f353",
+  "checkoutCommit": "167527a95b0ff98939e7d5c4b440c1e97d31e1d1",
+  "checkoutParents": [
+    "1d0745ae81c70933db1561661dfa92bdc8ed5745",
+    "7eb6bee628b1bf4382f511b72743296cc3e4f353"
+  ],
+  "headTree": "23085132393f66832729efee08b3b72f9c79e4a5",
+  "checkoutTree": "23085132393f66832729efee08b3b72f9c79e4a5",
+  "wholeTreeEqual": true,
+  "sourcesTree": "cee5476ef13fdcf0c907822540fb4ae4b39269a2",
+  "fileManagementProductIncluded": false,
+  "fileManagementProductCommit": "846bccc54b91521402d7b5e6a746bdad00cb0829",
+  "fileManagementEvidenceCommit": "a40ed99ba7ac86dc2fabd193f41f75a86112cfa4",
+  "scope": "Identity of this existing full Build 67 run only. Linux results and historical replay controls are not native macOS acceptance."
+}

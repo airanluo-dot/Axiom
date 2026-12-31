@@ -1,0 +1,101 @@
+{
+  "schemaVersion": 1,
+  "recordedUTC": "2026-12-31T09:27:44.735191+00:00",
+  "version": {
+    "major": 0,
+    "minor": 1,
+    "patch": 0,
+    "prerelease": [
+      "beta",
+      "1"
+    ],
+    "build": 65,
+    "product": "Axiom",
+    "marketing": "0.1.0",
+    "semver": "0.1.0-beta.1",
+    "tag": "v0.1.0-beta.1",
+    "title": "Axiom 0.1.0 Beta 1",
+    "channel": "beta"
+  },
+  "branch": "codex/cloud-computation-20261231",
+  "parentCommit": "e12bccbf03c85486b61a47dc8e28a06f0a303868",
+  "sourceFingerprint": "60e8256568324ae4cb37020593eaa8d80c5cecda45870e3bdf22bf7ee7666b70",
+  "platform": "Linux x86_64",
+  "swift": "Swift version 6.2 (swift-6.2-RELEASE)\nTarget: x86_64-unknown-linux-gnu",
+  "commands": [
+    "swiftc -frontend -parse -target arm64-apple-macosx27.0 Sources/AxiomApp/Views/WorkspaceInspector.swift Sources/AxiomApp/Views/MathToolsView.swift",
+    "swift test --parallel --filter 'Learning|Derivation|Natural|ElementaryGraph|FunctionFeature|QuadraticProjection|NativeLearning|WorkspaceTone|Education|Bilingual' --xunit-output artifacts/learning-65.xml",
+    "swift build --product axiom",
+    "swift build --product axiom-mcp",
+    "python3 script/test_interfaces.py",
+    "python3 script/test_natural_precision_reference.py",
+    "python3 script/test_native_polynomial_solve_reference.py",
+    "python3 script/test_formula_context_reference.py"
+  ],
+  "summary": "Integrated e22ac56 and added the shared learning.terms operation. The learning inspector now searches 32 offline concepts with bilingual definitions and examples. The same source names 39 derivation rules and dynamic standard-function and chain-rule cases. Linux passed 74 XCTest. CLI and MCP matched on 19 term queries including 16 distinct rule IDs from real solver derivations. Search never evaluates the input.",
+  "details": {
+    "merged": "e22ac56e9a9c4e74da5dd6dc0b505539e27af33f",
+    "actualRules": [
+      "both-square-root-signs",
+      "clear-nonzero-denominator",
+      "collect-polynomial-terms",
+      "collect-rational-terms",
+      "complete-square",
+      "contradiction",
+      "discard-nonzero-remainder",
+      "divide-domain-excluded-factor",
+      "equal-subtraction",
+      "factor-theorem-and-synthetic-division",
+      "native-exact-polynomial-factorization",
+      "original-domain-and-interval-check",
+      "square-free-distinct-roots",
+      "unresolved-polynomial-remainder",
+      "zero-product-branches",
+      "zero-product-factor-branches"
+    ]
+  },
+  "nativeUIExecuted": false,
+  "releaseAcceptance": "pending",
+  "requirements": {
+    "LEARN-008": "Shared Chinese and English names and explanations, search, dynamic rule titles and fallback. Layout and VoiceOver review remain open.",
+    "LEARN-010": "32 concepts with examples, including stationary points, removable discontinuities and extraneous roots.",
+    "AGENT-018": "The learning.terms tool has a read-only description, schema and working example in the Agent guide."
+  },
+  "files": [
+    {
+      "path": "artifacts/learning-65.xml",
+      "bytes": 12150,
+      "sha256": "dddda33a4fa18ea1ca8028caa2f2c3ec6051a8b3588f3590195e04b65de8eeee"
+    },
+    {
+      "path": "artifacts/protocol/InterfaceResults.json",
+      "bytes": 240607,
+      "sha256": "944d33708a1d8f7f315473b1c3a44d16a438b2a0237085367618f1caa0b19a73"
+    },
+    {
+      "path": "artifacts/natural-precision/ReferenceResults.json",
+      "bytes": 164688,
+      "sha256": "32d69692ebacb67947b018126f7aa88c69f63886fb5f400ee0ec33f032e69026"
+    },
+    {
+      "path": "artifacts/native-polynomial-solve/ReferenceResults.json",
+      "bytes": 159107,
+      "sha256": "8fb0b18c42de172d69cadb231f4d7d576aa0d5ce67239944cbaab65b49d08a90"
+    },
+    {
+      "path": "artifacts/formula-context/FunctionContextReferenceResults.json",
+      "bytes": 1946327,
+      "sha256": "381b10dd0be5d64ae4e3d1705d795c91a68cc4276711c6f25a65cc335022bc9a"
+    },
+    {
+      "path": "logs/learning-65-first.log",
+      "bytes": 64763,
+      "sha256": "122720fac14499f65be9bd9cc728d620ab6f83d24185b73ab4df631969372d1c"
+    }
+  ],
+  "archive": {
+    "path": "Docs/Evidence/Cloud-LearningTerms65.zip",
+    "sha256": "558ea28153bb07b58a6ab885d784adf79368b15cf46179dc56bee2924201cf51",
+    "bytes": 136559
+  }
+}

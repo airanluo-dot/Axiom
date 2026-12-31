@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "kind": "actual-failed-baseline",
+  "recordedAt": "2026-12-31T08:50:19.833465+00:00",
+  "sourceCommit": "78cabcc314c221a90afd0bb8d80406158918e462",
+  "productBaseCommit": "c66511c0c6957e033a28cb459f63a80633290e7e",
+  "sourceFingerprint": "f06ad31d14dbba3d356ea56f0106a7ab4a6a62dea03ae9d7e962a22626d627ef",
+  "version": {
+    "build": "65",
+    "displayName": "Axiom 0.1.0 Beta 1",
+    "version": "0.1.0-beta.1"
+  },
+  "system": "Linux",
+  "architecture": "x86_64",
+  "binarySHA256": {
+    "axiom": "3a455a1c6c2142b8042f8fa7ce210d40403ea193a938d7774ffe8b4af810b07d",
+    "axiom-mcp": "1e9ae8596071f43b80fd28bd1358fb1e3e587c02d9daaa350a83d0984b7d76ec"
+  },
+  "fixtureSHA256": "8a3094d2765c95695be42be6e3146eb32cff78072c04c29a40631e678ea6efff",
+  "scriptSHA256": "d938dc7e3a1cf0808c7bd51edd4c6733fa47ef15861a504d060b678d56ce7a3f",
+  "workflowRun": "https://github.com/airanluo-dot/Axiom/actions/runs/52933648185",
+  "workflowJob": "https://github.com/airanluo-dot/Axiom/actions/runs/52933648185/job/163882329987",
+  "artifact": {
+    "id": 18316931402,
+    "name": "Axiom-natural-precision-78cabcc314c221a90afd0bb8d80406158918e462",
+    "size_in_bytes": 40280,
+    "url": "https://api.github.com/repos/airanluo-dot/Axiom/actions/artifacts/18316931402",
+    "archive_download_url": "https://api.github.com/repos/airanluo-dot/Axiom/actions/artifacts/18316931402/zip",
+    "expired": false,
+    "created_at": "2026-12-31T08:50:21Z",
+    "expires_at": "2027-01-14T08:50:20Z",
+    "updated_at": "2026-12-31T08:50:21Z",
+    "digest": "sha256:26217ad5857ba6b471b9f8e6b9151f947c8ea7b318b58773b5ad9a889c877483",
+    "workflow_run": {
+      "id": 52933648185,
+      "repository_id": 1518101032,
+      "head_repository_id": 1518101032,
+      "head_branch": "codex/natural-precision-20261231",
+      "head_sha": "78cabcc314c221a90afd0bb8d80406158918e462"
+    }
+  },
+  "retainedArtifacts": [
+    "ReferenceResults.json",
+    "Job.log"
+  ],
+  "originalXCTests": 9,
+  "caseCount": 9,
+  "cliPassed": 7,
+  "mcpPassed": 7,
+  "failedCases": [
+    "integral-document-digits50",
+    "solve-document-digits50"
+  ],
+  "passed": false,
+  "nativeUIExecuted": false,
+  "acceptance": "All 358 original requirements remain subject to complete acceptance.",
+  "note": "The full source-specific receipt and the original decoded GitHub job log are retained. The artifact archive is identified by the actual GitHub metadata; it has not been independently downloaded by this connector."
+}

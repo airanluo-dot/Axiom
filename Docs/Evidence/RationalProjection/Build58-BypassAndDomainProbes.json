@@ -1,0 +1,307 @@
+{
+  "baselineManifest": "Build58-RawProbes.json/baselineManifest",
+  "requests": {
+    "mixed-real-subtraction": {
+      "operation": "evaluate",
+      "arguments": {
+        "expression": "0.9999999999999999-cos(0)"
+      }
+    },
+    "exact-vs-real-comparison": {
+      "operation": "evaluate",
+      "arguments": {
+        "expression": "0.9999999999999999=cos(0)"
+      }
+    },
+    "noninteger-list-index": {
+      "operation": "evaluate",
+      "arguments": {
+        "expression": "at([10,20],1+1e-30)"
+      }
+    },
+    "near-one-list-index": {
+      "operation": "evaluate",
+      "arguments": {
+        "expression": "at([10,20],0.9999999999999999)"
+      }
+    },
+    "beyond-domain-rounds-in": {
+      "operation": "evaluate",
+      "arguments": {
+        "expression": "acos(1+1e-30)"
+      }
+    },
+    "exact-integer-index-control": {
+      "operation": "evaluate",
+      "arguments": {
+        "expression": "at([10,20],1)"
+      }
+    }
+  },
+  "transcripts": {
+    "projection-bypass-and-domain-audit": {
+      "cli": {
+        "command": [
+          "/workspace/scratch/043efd7648fb/evidence-conic-intersections-build58-baseline/axiom",
+          "serve"
+        ],
+        "stdin": "{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"0.9999999999999999-cos(0)\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"0.9999999999999999=cos(0)\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"at([10,20],1+1e-30)\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"at([10,20],0.9999999999999999)\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"acos(1+1e-30)\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"at([10,20],1)\"}}\n",
+        "startedAt": "2026-12-31T04:28:41.991679+00:00",
+        "exitCode": 0,
+        "stdout": "{\"ok\":true,\"result\":{\"exact\":false,\"text\":\"0\",\"value\":{\"real\":{\"_0\":0}}}}\n{\"ok\":true,\"result\":{\"exact\":false,\"text\":\"false\",\"value\":{\"boolean\":{\"_0\":false}}}}\n{\"ok\":true,\"result\":{\"exact\":true,\"text\":\"10\",\"value\":{\"exact\":{\"_0\":{\"denominator\":\"1\",\"numerator\":\"10\"}}}}}\n{\"ok\":true,\"result\":{\"exact\":true,\"text\":\"10\",\"value\":{\"exact\":{\"_0\":{\"denominator\":\"1\",\"numerator\":\"10\"}}}}}\n{\"ok\":true,\"result\":{\"exact\":false,\"text\":\"0\",\"value\":{\"real\":{\"_0\":0}}}}\n{\"ok\":true,\"result\":{\"exact\":true,\"text\":\"10\",\"value\":{\"exact\":{\"_0\":{\"denominator\":\"1\",\"numerator\":\"10\"}}}}}\n",
+        "stderr": "",
+        "finishedAt": "2026-12-31T04:28:42.021186+00:00",
+        "elapsedMilliseconds": 29.508830004488118
+      },
+      "mcp": {
+        "command": [
+          "/workspace/scratch/043efd7648fb/evidence-conic-intersections-build58-baseline/axiom-mcp"
+        ],
+        "stdin": "{\"jsonrpc\": \"2.0\", \"id\": \"initialize\", \"method\": \"initialize\", \"params\": {\"protocolVersion\": \"2025-11-25\", \"capabilities\": {}, \"clientInfo\": {\"name\": \"axiom-arc-reference\", \"version\": \"1\"}}}\n{\"jsonrpc\": \"2.0\", \"method\": \"notifications/initialized\"}\n{\"jsonrpc\": \"2.0\", \"id\": \"mixed-real-subtraction\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"0.9999999999999999-cos(0)\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"exact-vs-real-comparison\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"0.9999999999999999=cos(0)\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"noninteger-list-index\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"at([10,20],1+1e-30)\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"near-one-list-index\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"at([10,20],0.9999999999999999)\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"beyond-domain-rounds-in\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"acos(1+1e-30)\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"exact-integer-index-control\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"at([10,20],1)\"}}}\n",
+        "startedAt": "2026-12-31T04:28:42.021280+00:00",
+        "exitCode": 0,
+        "stdout": "{\"id\":\"initialize\",\"jsonrpc\":\"2.0\",\"result\":{\"capabilities\":{\"tools\":{\"listChanged\":false}},\"instructions\":\"Offline math and editable documents through Axiom's shared engine. Inspect convergence, residuals, domains and diagnostics. Rendered images are not editable documents. Existing file saves require revision preconditions. Recognition results require review before calculation.\",\"protocolVersion\":\"2025-11-25\",\"serverInfo\":{\"name\":\"axiom-mcp\",\"title\":\"Axiom\",\"version\":\"0.1.0-beta.1\"}}}\n{\"id\":\"exact-vs-real-comparison\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"exact\\\":false,\\\"text\\\":\\\"false\\\",\\\"value\\\":{\\\"boolean\\\":{\\\"_0\\\":false}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"exact\":false,\"text\":\"false\",\"value\":{\"boolean\":{\"_0\":false}}}}}\n{\"id\":\"exact-integer-index-control\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"exact\\\":true,\\\"text\\\":\\\"10\\\",\\\"value\\\":{\\\"exact\\\":{\\\"_0\\\":{\\\"denominator\\\":\\\"1\\\",\\\"numerator\\\":\\\"10\\\"}}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"exact\":true,\"text\":\"10\",\"value\":{\"exact\":{\"_0\":{\"denominator\":\"1\",\"numerator\":\"10\"}}}}}}\n{\"id\":\"noninteger-list-index\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"exact\\\":true,\\\"text\\\":\\\"10\\\",\\\"value\\\":{\\\"exact\\\":{\\\"_0\\\":{\\\"denominator\\\":\\\"1\\\",\\\"numerator\\\":\\\"10\\\"}}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"exact\":true,\"text\":\"10\",\"value\":{\"exact\":{\"_0\":{\"denominator\":\"1\",\"numerator\":\"10\"}}}}}}\n{\"id\":\"near-one-list-index\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"exact\\\":true,\\\"text\\\":\\\"10\\\",\\\"value\\\":{\\\"exact\\\":{\\\"_0\\\":{\\\"denominator\\\":\\\"1\\\",\\\"numerator\\\":\\\"10\\\"}}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"exact\":true,\"text\":\"10\",\"value\":{\"exact\":{\"_0\":{\"denominator\":\"1\",\"numerator\":\"10\"}}}}}}\n{\"id\":\"beyond-domain-rounds-in\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"exact\\\":false,\\\"text\\\":\\\"0\\\",\\\"value\\\":{\\\"real\\\":{\\\"_0\\\":0}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"exact\":false,\"text\":\"0\",\"value\":{\"real\":{\"_0\":0}}}}}\n{\"id\":\"mixed-real-subtraction\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"exact\\\":false,\\\"text\\\":\\\"0\\\",\\\"value\\\":{\\\"real\\\":{\\\"_0\\\":0}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"exact\":false,\"text\":\"0\",\"value\":{\"real\":{\"_0\":0}}}}}\n",
+        "stderr": "",
+        "finishedAt": "2026-12-31T04:28:42.039165+00:00",
+        "elapsedMilliseconds": 17.891572992084548
+      }
+    }
+  },
+  "verificationIssues": [],
+  "responses": {
+    "mixed-real-subtraction": [
+      {
+        "ok": true,
+        "result": {
+          "exact": false,
+          "text": "0",
+          "value": {
+            "real": {
+              "_0": 0
+            }
+          }
+        }
+      },
+      {
+        "id": "mixed-real-subtraction",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"exact\":false,\"text\":\"0\",\"value\":{\"real\":{\"_0\":0}}}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "exact": false,
+            "text": "0",
+            "value": {
+              "real": {
+                "_0": 0
+              }
+            }
+          }
+        }
+      }
+    ],
+    "exact-vs-real-comparison": [
+      {
+        "ok": true,
+        "result": {
+          "exact": false,
+          "text": "false",
+          "value": {
+            "boolean": {
+              "_0": false
+            }
+          }
+        }
+      },
+      {
+        "id": "exact-vs-real-comparison",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"exact\":false,\"text\":\"false\",\"value\":{\"boolean\":{\"_0\":false}}}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "exact": false,
+            "text": "false",
+            "value": {
+              "boolean": {
+                "_0": false
+              }
+            }
+          }
+        }
+      }
+    ],
+    "noninteger-list-index": [
+      {
+        "ok": true,
+        "result": {
+          "exact": true,
+          "text": "10",
+          "value": {
+            "exact": {
+              "_0": {
+                "denominator": "1",
+                "numerator": "10"
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "noninteger-list-index",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"exact\":true,\"text\":\"10\",\"value\":{\"exact\":{\"_0\":{\"denominator\":\"1\",\"numerator\":\"10\"}}}}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "exact": true,
+            "text": "10",
+            "value": {
+              "exact": {
+                "_0": {
+                  "denominator": "1",
+                  "numerator": "10"
+                }
+              }
+            }
+          }
+        }
+      }
+    ],
+    "near-one-list-index": [
+      {
+        "ok": true,
+        "result": {
+          "exact": true,
+          "text": "10",
+          "value": {
+            "exact": {
+              "_0": {
+                "denominator": "1",
+                "numerator": "10"
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "near-one-list-index",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"exact\":true,\"text\":\"10\",\"value\":{\"exact\":{\"_0\":{\"denominator\":\"1\",\"numerator\":\"10\"}}}}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "exact": true,
+            "text": "10",
+            "value": {
+              "exact": {
+                "_0": {
+                  "denominator": "1",
+                  "numerator": "10"
+                }
+              }
+            }
+          }
+        }
+      }
+    ],
+    "beyond-domain-rounds-in": [
+      {
+        "ok": true,
+        "result": {
+          "exact": false,
+          "text": "0",
+          "value": {
+            "real": {
+              "_0": 0
+            }
+          }
+        }
+      },
+      {
+        "id": "beyond-domain-rounds-in",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"exact\":false,\"text\":\"0\",\"value\":{\"real\":{\"_0\":0}}}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "exact": false,
+            "text": "0",
+            "value": {
+              "real": {
+                "_0": 0
+              }
+            }
+          }
+        }
+      }
+    ],
+    "exact-integer-index-control": [
+      {
+        "ok": true,
+        "result": {
+          "exact": true,
+          "text": "10",
+          "value": {
+            "exact": {
+              "_0": {
+                "denominator": "1",
+                "numerator": "10"
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "exact-integer-index-control",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"exact\":true,\"text\":\"10\",\"value\":{\"exact\":{\"_0\":{\"denominator\":\"1\",\"numerator\":\"10\"}}}}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "exact": true,
+            "text": "10",
+            "value": {
+              "exact": {
+                "_0": {
+                  "denominator": "1",
+                  "numerator": "10"
+                }
+              }
+            }
+          }
+        }
+      }
+    ]
+  }
+}

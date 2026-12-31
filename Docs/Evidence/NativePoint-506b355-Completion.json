@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "sourceCommit": "506b355e1633a115a0a245347672065078fb8020",
+  "run": 52941743467,
+  "job": 163909401405,
+  "conclusion": "success",
+  "reportedNativeComponentTests": {
+    "swiftTestingPassed": 5,
+    "methods": [
+      "plotTracePublishesCoordinatesAndReplacesActionsWithTheLatestDocument()",
+      "documentCardRendersOpaqueAtBothScalesWithReducedTransparency()",
+      "nativeSVGImageDecoderPreservesTheOriginalAssetColorsAndOrientation()",
+      "sourceTextRetainsCaretAcrossRepaintDuringTypingAndAppliesActualRevisions()",
+      "sceneCameraAdjustsInertiaWithoutChangingTheDocumentPoseOrDisablingControls()"
+    ]
+  },
+  "reportedNativeToneTests": {
+    "xctestProgressCompleted": 5,
+    "total": 5,
+    "stepConclusion": "success",
+    "xunitIndependentlyParsed": false
+  },
+  "reportedNativeFormat": {
+    "caseCount": 12,
+    "passedCases": 12,
+    "failedCases": [],
+    "verificationIssues": [],
+    "nativeRenderingExecuted": true,
+    "passed": true
+  },
+  "actualStudentDriverSummary": {
+    "passed": true,
+    "uiTestExecution": "passed",
+    "verificationIssues": []
+  },
+  "artifacts": [
+    {
+      "id": 18321745301,
+      "name": "Axiom-format-evidence-506b355e1633a115a0a245347672065078fb8020",
+      "bytes": 7474452,
+      "digest": "sha256:0c5566a44930a034fd922844548eb404868604d7e4938fce7a88e6c389e0fce9",
+      "expired": false
+    },
+    {
+      "id": 18319614727,
+      "name": "Axiom-student-evidence-506b355e1633a115a0a245347672065078fb8020",
+      "bytes": 15041729,
+      "digest": "sha256:71bff283ddcbc75508e4bbde3e4eb0198f97ec432bff28b347366156ea5c2790",
+      "expired": false
+    },
+    {
+      "id": 18319559875,
+      "name": "Axiom-student-xcresults-506b355e1633a115a0a245347672065078fb8020",
+      "bytes": 19007862,
+      "digest": "sha256:91e82ae5288f2895a8ace0275ef104797304a76ef4ec84d37656bddecd6ace54",
+      "expired": false
+    }
+  ],
+  "fullDecodedJobLog": "Docs/Evidence/NativePoint-506b355-Job.log",
+  "archiveIndependentlyParsed": false,
+  "limitation": "Native GitHub Actions runner evidence only. This source-specific targeted run is not the complete Build 66 native suite, a physical Mac acceptance, or final acceptance of the 358 requirements."
+}

@@ -10,12 +10,16 @@ struct WorkspaceView: View {
     @Bindable var document: NativeWorkspaceDocument
     @Environment(\.undoManager) private var undoManager
     @Environment(\.openDocument) private var openDocument
-    @SceneStorage("workspacePresentation") private var presentation = "notebook"
+    @Environment(\.openWindow) private var openWindow
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @SceneStorage("workspacePresentation") private var presentation = "automatic"
     @SceneStorage("workspaceInspectorVisible") private var inspectorVisible = true
     @State private var selectedID: UUID?
     @State private var searchText = ""
-    @State private var evaluation: WorkspaceEvaluation?
+    @State private var calculation: WorkspaceCalculation?
     @State private var evaluationToken = UUID()
+    @State private var toneSession = NativeToneSession()
+    @State private var exampleRequest: GraphExampleRequest?
     @State private var toolsVisible = false
     @State private var recognitionVisible = false
     @State private var exportVisible = false
@@ -34,6 +38,14 @@ struct WorkspaceView: View {
     @AppStorage("appearance") private var appearance = "system"
 
     private var workspace: WorkspaceDocument { document.workspace }
+    private var calculationInput: WorkspaceCalculationInput {
+        .init(document: workspace, refresh: evaluationToken)
+    }
+    private var evaluation: WorkspaceEvaluation? { calculation?.current(for: calculationInput) }
+    private var activePresentation: String {
+        guard presentation == "automatic" else { return presentation }
+        return NativePlotWorkflow.opensInPlotView(workspace) ? "2d" : "notebook"
+    }
     private var filteredBlocks: [MathBlock] {
         searchText.isEmpty ? workspace.blocks : workspace.search(searchText)
     }
@@ -51,8 +63,14 @@ struct WorkspaceView: View {
             detail
                 .inspector(isPresented: $inspectorVisible) {
                     WorkspaceInspector(workspace: workspaceBinding, selectedID: selectedID, evaluation: evaluation)
-                        .inspectorColumnWidth(min: 280, ideal: 320, max: 440)
+                        .inspectorColumnWidth(min: 280, ideal: 280, max: 440)
+                        .accessibilityIdentifier("workspace.inspector")
                 }
+        }
+        .background {
+            WorkspaceWindowSizingObserver()
+                .allowsHitTesting(false)
+                .accessibilityHidden(true)
         }
         .searchable(text: $searchText, placement: .sidebar, prompt: "搜索表达式、笔记与数据")
         .navigationTitle(workspace.title == "Untitled" ? "未命名" : workspace.title)
@@ -61,12 +79,15 @@ struct WorkspaceView: View {
         .focusedSceneValue(\.workspaceActions, WorkspaceActions(
             insert: insertBlock, evaluate: { evaluationToken = UUID() },
             recognize: { recognitionVisible = true }, toggleInspector: { inspectorVisible.toggle() },
-            showTools: { toolsVisible = true }, importFiles: chooseImportFiles, exportFile: { exportVisible = true }))
+            showTools: { toolsVisible = true }, importFiles: chooseImportFiles, exportFile: { exportVisible = true },
+            revealFile: document.configuration.fileURL.map { url in
+                { NSWorkspace.shared.activateFileViewerSelecting([url]) }
+            }))
         .sheet(isPresented: $toolsVisible) {
             MathToolsView(workspace: workspace, initialExpression: selectedBlock?.source ?? "",
                           insertExpression: insertExpression, insertBlocks: insertODEResult)
         }
-        .sheet(isPresented: $recognitionVisible) { RecognitionSheet(workspace: workspace, insert: insertExpression) }
+        .sheet(isPresented: $recognitionVisible) { RecognitionSheet(workspace: workspace, insert: insertFormula) }
         .sheet(isPresented: $exportVisible) { ExportWorkspaceSheet(workspace: workspace, selectedBlock: selectedBlock) }
         .alert(item: $message) { item in Alert(title: Text(item.title), message: Text(item.detail), dismissButton: .default(Text("好"))) }
         .alert("文档已被外部修改", isPresented: Binding(get: { document.externalChange != nil }, set: { _ in })) {
@@ -84,20 +105,24 @@ struct WorkspaceView: View {
             Text("磁盘内容与当前未保存的编辑不同。选择要保留的版本；加载外部版本后仍可使用撤销恢复当前编辑。")
         }
         .dropDestination(for: URL.self) { urls, _ in importURLs(urls) }
-        .task(id: document.workspace.revision) { await evaluate() }
-        .task(id: evaluationToken) { await evaluate() }
+        .task(id: exampleRequest) { await openGraphExample() }
+        .task(id: calculationInput) { await evaluate() }
         .task(id: timerToken) { await runActionTimer() }
         .task(id: sliderToken) { await runSliderAnimation() }
         .onChange(of: document.transientChangeID) { _, token in
             if let timerToken, timerToken != token { stopActionTimer() }
             if let sliderToken, sliderToken != token { stopSliderAnimation() }
         }
+        .onChange(of: workspace.id) { _, _ in toneSession.close() }
+        .onChange(of: document.configuration.fileURL) { _, _ in toneSession.mute() }
+        .onChange(of: document.externalChange != nil) { _, changed in if changed { toneSession.mute() } }
         .onDisappear {
+            toneSession.close()
             stopActionTimer(); stopSliderAnimation()
             if !openingImportedDocument { cancelImports() }
         }
-        .onChange(of: workspace.blocks.map(\.id)) { _, ids in
-            if let selectedID, !ids.contains(selectedID) { self.selectedID = ids.first }
+        .onChange(of: workspace.blocks.map(\.id), initial: true) { _, _ in
+            selectedID = NativePlotWorkflow.restoredSelection(selectedID, in: workspace)
         }
     }
 
@@ -112,6 +137,7 @@ struct WorkspaceView: View {
                         VStack(alignment: .leading, spacing: 3) {
                             Text(block.title.isEmpty ? block.kind.displayName : block.title)
                                 .lineLimit(1)
+                                .accessibilityIdentifier("workspace.block.row.\(block.id.uuidString)")
                             if !block.source.isEmpty, block.kind != .geometry {
                                 Text(block.source.replacingOccurrences(of: "\n", with: " "))
                                     .font(.caption).foregroundStyle(.secondary).lineLimit(1)
@@ -138,7 +164,7 @@ struct WorkspaceView: View {
             }
         }
         .listStyle(.sidebar)
-        .navigationSplitViewColumnWidth(min: 200, ideal: 260, max: 350)
+        .navigationSplitViewColumnWidth(min: 184, ideal: 212, max: 350)
         .safeAreaInset(edge: .bottom) {
             VStack(alignment: .leading, spacing: 8) {
                 if importing {
@@ -170,20 +196,72 @@ struct WorkspaceView: View {
         }
     }
 
+    private var availableExample: GraphExampleRequest? {
+        guard !importing, document.externalChange == nil else { return nil }
+        return GraphExampleRequest(workspace: workspace, fileURL: document.configuration.fileURL)
+    }
+
+    private var startActions: some View {
+        Group {
+            Button("新建表达式", systemImage: "plus") { insertBlock(.expression) }
+                .buttonStyle(.borderedProminent)
+            Button("绘制图像", systemImage: "chart.xyaxis.line") { insertBlock(.plot2D) }
+            Button("导入内容…", action: chooseImportFiles)
+        }
+    }
+
+    private func openGraphExample() async {
+        guard let request = exampleRequest else { return }
+        defer { if request == exampleRequest { exampleRequest = nil } }
+        do {
+            guard let resources = Bundle.main.resourceURL else { throw CocoaError(.fileNoSuchFile) }
+            let worker = Task.detached(priority: .userInitiated) { try request.load(from: resources) }
+            let graph = try await withTaskCancellationHandler {
+                try await worker.value
+            } onCancel: { worker.cancel() }
+            try Task.checkCancellation()
+            guard request == availableExample, request == exampleRequest else { return }
+            document.replace(with: graph, name: "打开图像示例", undoManager: undoManager)
+            searchText = ""
+            selectedID = NativePlotWorkflow.restoredSelection(nil, in: graph)
+            presentation = "2d"
+            inspectorVisible = true
+        } catch is CancellationError {
+            return
+        } catch {
+            message = AxiomMessage(title: "无法打开图像示例", detail: error.localizedDescription)
+        }
+    }
+
     @ViewBuilder private var detail: some View {
         if workspace.blocks.isEmpty {
             ContentUnavailableView {
                 Label("从一个想法开始", systemImage: "function")
             } description: {
-                Text("写下表达式、绘制图像、构造几何，或将课堂资料拖入工作区。")
+                Text("输入公式、绘制图像，或把表格和图片拖到这里。")
             } actions: {
-                HStack {
-                    Button("新建表达式", systemImage: "plus") { insertBlock(.expression) }.buttonStyle(.borderedProminent)
-                    Button("导入内容…", action: chooseImportFiles)
+                VStack(spacing: 14) {
+                    ViewThatFits(in: .horizontal) {
+                        HStack { startActions }.fixedSize()
+                        VStack { startActions }
+                    }
+                    if let request = availableExample {
+                        Button("试试抛物线与直线", systemImage: "point.topleft.down.to.point.bottomright.curvepath") {
+                            exampleRequest = request
+                        }
+                        .buttonStyle(.link)
+                        .accessibilityIdentifier("workspace.start.example")
+                        .accessibilityHint("在当前空白文档中打开两条可编辑曲线，在检查器查看交点。")
+                        .help("打开可编辑示例，修改直线，观察两个交点如何移动。")
+                        .disabled(exampleRequest != nil)
+                    }
+                    Button("使用手册", systemImage: "book") { openWindow(id: "offline-guide") }
+                        .buttonStyle(.link)
+                        .accessibilityIdentifier("workspace.start.guide")
                 }
             }
         } else {
-            switch presentation {
+            switch activePresentation {
             case "2d":
                 VStack(spacing: 0) {
                     if let block = selectedBlock, [.expression, .plot2D, .slider, .action].contains(block.kind) {
@@ -255,7 +333,16 @@ struct WorkspaceView: View {
                     .frame(minWidth: geometry.size.width, alignment: .top)
                 }
                 .onChange(of: selectedID) { _, id in
-                    if let id { withAnimation(.easeInOut(duration: 0.2)) { reader.scrollTo(id, anchor: .top) } }
+                    guard let id else { return }
+                    if reduceMotion {
+                        var transaction = Transaction(animation: nil)
+                        transaction.disablesAnimations = true
+                        withTransaction(transaction) { reader.scrollTo(id, anchor: .top) }
+                    } else {
+                        withAnimation(.easeInOut(duration: 0.2)) {
+                            reader.scrollTo(id, anchor: .top)
+                        }
+                    }
                 }
             }
         }
@@ -303,13 +390,15 @@ struct WorkspaceView: View {
 
     @ToolbarContentBuilder private var toolbar: some ToolbarContent {
         ToolbarItem(placement: .navigation) {
-            Picker("工作区视图", selection: $presentation) {
+            Picker("工作区视图", selection: Binding(get: { activePresentation }, set: { presentation = $0 })) {
                 Label("笔记", systemImage: "doc.richtext").tag("notebook")
                 Label("二维", systemImage: "chart.xyaxis.line").tag("2d")
                 Label("三维", systemImage: "cube.transparent").tag("3d")
             }
             .pickerStyle(.segmented)
-            .frame(width: 240)
+            .fixedSize()
+            .accessibilityLabel("工作区视图")
+            .accessibilityIdentifier("workspace.presentation")
         }
         ToolbarItemGroup(placement: .primaryAction) {
             Menu {
@@ -333,6 +422,28 @@ struct WorkspaceView: View {
                     Button(kind.displayName, systemImage: kind.symbol) { insertBlock(kind) }
                 }
             } label: { Label("插入", systemImage: "plus") }
+            .accessibilityIdentifier("workspace.insert")
+            if toneSession.selection.hasTones || toneSession.lastError != nil {
+                Menu {
+                    Button(toneSession.selection.isMuted ? "播放音频" : "全部静音",
+                           systemImage: toneSession.selection.isMuted ? "speaker.wave.2" : "speaker.slash") {
+                        toneSession.toggleGlobal()
+                    }
+                    .keyboardShortcut("m", modifiers: [.option])
+                    .disabled(!toneSession.selection.hasTones)
+                    Button("切换当前项静音") {
+                        if let selectedID { toneSession.toggleItem(selectedID) }
+                    }
+                    .keyboardShortcut("h", modifiers: [.option, .shift])
+                    .disabled(selectedID.map { toneSession.selection.count(for: $0) == 0 } ?? true)
+                    if let error = toneSession.lastError { Text(error) }
+                    Text("打开文档时静音；仅此窗口的显式播放操作启用声音。")
+                } label: {
+                    Label(toneSession.selection.isMuted ? "音频已静音" : "音频已启用",
+                          systemImage: toneSession.selection.isMuted ? "speaker.slash" : "speaker.wave.2")
+                }
+                .accessibilityIdentifier("workspace.tone.menu")
+            }
             Button("数学工具", systemImage: "function") { toolsVisible = true }
             Button("识别公式", systemImage: "text.viewfinder") { recognitionVisible = true }
             Button("导出", systemImage: "square.and.arrow.up") { exportVisible = true }
@@ -342,17 +453,25 @@ struct WorkspaceView: View {
 
     private func card(_ block: MathBlock) -> some View {
         WorkspaceBlockCard(block: blockBinding(block.id), workspace: workspace, result: evaluation?.results[block.id],
-                           showGraph: { presentation = $0; selectedID = block.id }, runAction: performAction,
+                           showGraph: { presentation = $0; selectedID = block.id },
+                           convertToPlot: { convertToPlot(block.id) }, runAction: performAction,
                            timerRunning: timerBlockID == block.id && timerToken == document.transientChangeID,
                            toggleTimer: { toggleActionTimer(block.id) },
                            sliderRunning: sliderBlockID == block.id && sliderToken == document.transientChangeID,
                            toggleSliderAnimation: { toggleSliderAnimation(block.id) },
                            chooseImage: { chooseImage(for: block.id) }, showTools: { selectedID = block.id; toolsVisible = true },
-                           duplicate: { duplicate(block.id) }, remove: { remove(block.id) })
+                           duplicate: { duplicate(block.id) }, remove: { remove(block.id) },
+                           toneCount: toneSession.selection.count(for: block.id),
+                           toneMuted: toneSession.selection.isItemMuted(block.id),
+                           toneGloballyMuted: toneSession.selection.isMuted,
+                           toggleTone: { toneSession.toggleItem(block.id) })
     }
 
     private func compactEditor(_ block: MathBlock) -> some View {
-        ScrollView { card(block).padding(12) }.frame(maxHeight: block.kind == .slider ? 340 : 240)
+        // Each selected block owns its editor, composition and undo state.
+        // Keep a useful graph area on short laptop and split-view windows.
+        ScrollView { card(block).padding(.horizontal, 12).padding(.vertical, 6).id(block.id) }
+            .frame(maxHeight: block.kind == .slider ? 340 : 200)
     }
 
     private func blockBinding(_ id: UUID) -> Binding<MathBlock> {
@@ -376,6 +495,10 @@ struct WorkspaceView: View {
     }
 
     private func insertBlock(_ kind: BlockKind, inColumn column: Int) {
+        if kind == .expression || kind == .plot2D {
+            insertFormula("", kind == .plot2D ? .plot2D : .expression, column: column)
+            return
+        }
         let block = MathBlock(kind: kind, table: kind == .table ? TableData() : nil,
                               slider: kind == .slider ? SliderConfiguration() : nil, column: column)
         var changed = workspace
@@ -385,16 +508,33 @@ struct WorkspaceView: View {
             document.change("插入\(kind.displayName)", undoManager: undoManager) { $0 = changed }
         } catch { message = AxiomMessage(title: "内容块未插入", detail: error.localizedDescription); return }
         selectedID = block.id
-        if kind == .plot2D { presentation = "2d" }
-        else if kind == .plot3D { presentation = "3d" }
-        else { presentation = "notebook" }
+        presentation = kind == .plot3D ? "3d" : "notebook"
         if kind == .image { chooseImage(for: block.id) }
     }
 
     private func insertExpression(_ source: String) {
-        let block = MathBlock(kind: .expression, source: source, column: selectedBlock?.column ?? 0)
-        document.change("插入表达式", undoManager: undoManager) { $0.blocks.append(block) }
-        selectedID = block.id; presentation = "notebook"
+        insertFormula(source, .expression)
+    }
+
+    private func insertFormula(_ source: String, _ destination: NativeFormulaDestination) {
+        insertFormula(source, destination, column: selectedBlock?.column ?? 0)
+    }
+
+    private func insertFormula(_ source: String, _ destination: NativeFormulaDestination, column: Int) {
+        let block = destination.block(source: source, column: column, in: workspace)
+        document.change("插入\(block.kind.displayName)", undoManager: undoManager) { $0.blocks.append(block) }
+        selectedID = block.id
+        presentation = destination == .plot2D ? "2d" : "notebook"
+        if destination == .plot2D { inspectorVisible = true }
+    }
+
+    private func convertToPlot(_ id: UUID) {
+        guard let index = workspace.blocks.firstIndex(where: { $0.id == id }),
+              let graph = NativePlotWorkflow.converted(workspace.blocks[index]) else { return }
+        document.change("转为二维图形", undoManager: undoManager) { $0.blocks[index] = graph }
+        selectedID = id
+        presentation = "2d"
+        inspectorVisible = true
     }
 
     private func insertODEResult(_ insertion: NativeODEInsertion) throws {
@@ -559,10 +699,14 @@ struct WorkspaceView: View {
     }
 
     private func evaluate() async {
-        let snapshot = document.workspace
-        let worker = Task.detached(priority: .userInitiated) { WorkspaceEvaluator.evaluate(snapshot) }
-        let result = await withTaskCancellationHandler { await worker.value } onCancel: { worker.cancel() }
-        if !Task.isCancelled, document.workspace.revision == snapshot.revision { evaluation = result }
+        do { try await NativeFormulaTextView.waitForTypingPause() } catch { return }
+        let input = calculationInput
+        let worker = Task.detached(priority: .userInitiated) { input.evaluate() }
+        let latest = await withTaskCancellationHandler { await worker.value } onCancel: { worker.cancel() }
+        if !Task.isCancelled, let result = latest.current(for: calculationInput) {
+            calculation = latest
+            toneSession.update(document: input.document, evaluation: result)
+        }
     }
 
     private func chooseImportFiles() {

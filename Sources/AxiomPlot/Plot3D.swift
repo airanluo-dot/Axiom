@@ -383,7 +383,10 @@ public enum MeshSampler3D {
         return Mesh3D(vertices: vertices, normals: normals, triangles: triangles, evaluationCount: budget.count - startCount, warnings: warnings)
     }
 
-    public static func inequality(bounds: PlotBounds3D, resolution: Int = 24, maximumEvaluations: Int = 8_000_000, function: (Double, Double, Double) throws -> Double) throws -> SpatialRegion {
+    /// The supplied residual is negative inside. Strict relations omit
+    /// centers on the boundary while retaining the same zero-level mesh.
+    public static func inequality(bounds: PlotBounds3D, resolution: Int = 24, maximumEvaluations: Int = 8_000_000,
+                                  strict: Bool = false, function: (Double, Double, Double) throws -> Double) throws -> SpatialRegion {
         try bounds.validate(); try validateResolution(resolution, maximum: 96)
         try validatePlotGridAxis(bounds.xMin, bounds.xMax, resolution: resolution)
         try validatePlotGridAxis(bounds.yMin, bounds.yMax, resolution: resolution)
@@ -393,7 +396,8 @@ public enum MeshSampler3D {
         var interior: [Point3D] = []
         for k in 0..<resolution { for j in 0..<resolution { for i in 0..<resolution {
             let p = Point3D(x: bounds.xMin + (Double(i) + 0.5) * cell.x, y: bounds.yMin + (Double(j) + 0.5) * cell.y, z: bounds.zMin + (Double(k) + 0.5) * cell.z)
-            if let value = try budget.evaluate({ try function(p.x, p.y, p.z) }), value.isFinite, value <= 0 { interior.append(p) }
+            if let value = try budget.evaluate({ try function(p.x, p.y, p.z) }), value.isFinite,
+               strict ? value < 0 : value <= 0 { interior.append(p) }
         } } }
         let boundary = try implicitMesh(bounds: bounds, resolution: resolution, budget: budget, function: function)
         let factors = [Double(interior.count), cell.x, cell.y, cell.z]

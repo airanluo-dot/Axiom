@@ -1,0 +1,610 @@
+{
+  "schemaVersion": 1,
+  "scope": "DIST-008 first implementation run; this record preserves a real failed workflow caused by four malformed new batch sampling requests.",
+  "sourceCommit": "0c9f5cf263127e4810678f19b0789068f7fcd2da",
+  "workflowRun": "https://github.com/airanluo-dot/Axiom/actions/runs/52920970450",
+  "workflowJob": "https://github.com/airanluo-dot/Axiom/actions/runs/52920970450/job/163840703571",
+  "workflowConclusion": "failure",
+  "verifiedReadbackRun": "https://github.com/airanluo-dot/Axiom/actions/runs/52922185545",
+  "verifiedReadbackJob": "https://github.com/airanluo-dot/Axiom/actions/runs/52922185545/job/163844699151",
+  "originalArtifact": {
+    "id": 18311713192,
+    "sourceCommit": "0c9f5cf263127e4810678f19b0789068f7fcd2da",
+    "bytes": 38324,
+    "sha256": "855fb3aacb7324f4bd2388bdd985623ffadee3539f33af724ae02d1cfa3bd3e0",
+    "repositoryFile": "Docs/Evidence/DiscreteDistribution-Build64-FirstImplementation.zip"
+  },
+  "receipt": {
+    "path": "artifacts/discrete-distribution/ReferenceResults.json",
+    "bytes": 131261,
+    "sha256": "eb68faa17b5f3692f7f39ee4eeaf16b786def872b1aa4fb08f579dfd4d07b33c",
+    "sourceCommit": "0c9f5cf263127e4810678f19b0789068f7fcd2da",
+    "sourceFingerprint": "090b0d7e9148354d6d389c75b01a309fe5e3a7be6e4e78347f59d3a69ea96bd7",
+    "version": {
+      "build": "64",
+      "displayName": "Axiom 0.1.0 Beta 1",
+      "version": "0.1.0-beta.1"
+    },
+    "binarySHA256": {
+      "axiom": "435d77e4c62acf9975c26e0ea6016e508f21a93704e1699fff6b633d09696d88",
+      "axiom-mcp": "aaa3d1a6a206e406de8034d41bf61e78e184a5cb2d1c73cc9b9a31a5f12ffb16"
+    },
+    "caseCount": 50,
+    "cliPassed": 46,
+    "mcpPassed": 46,
+    "verificationIssues": [],
+    "passed": false
+  },
+  "xunit": {
+    "path": "artifacts/discrete-distribution/swift-tests.xml",
+    "bytes": 7687,
+    "sha256": "3bf6903fce4fbd4e6df2f4163c2d7f7d3372cb7bb58f67c77db54f131ef9c2e3",
+    "caseCount": 46,
+    "cases": [
+      {
+        "classname": "AxiomMathTests.DiscreteDistributionModelTests",
+        "name": "testFiniteOriginalWeightsSurviveConstructionAndRoundTrip",
+        "time": "0.118939673"
+      },
+      {
+        "classname": "AxiomMathTests.DiscreteDistributionModelTests",
+        "name": "testInvalidWeightedDataRemainRejected",
+        "time": "0.118888667"
+      },
+      {
+        "classname": "AxiomMathTests.DiscreteDistributionModelTests",
+        "name": "testExpressionConstructorKeepsDataListsAndOptionalEqualWeights",
+        "time": "0.119007414"
+      },
+      {
+        "classname": "AxiomMathTests.StatisticalValueTests",
+        "name": "testDistributionConstructorsValidateAndPreserveDataArguments",
+        "time": "0.118881535"
+      },
+      {
+        "classname": "AxiomMathTests.StatisticalValueTests",
+        "name": "testMemberSelectorsAreNotFreeVariablesAndSurviveSubstitution",
+        "time": "0.027629648"
+      },
+      {
+        "classname": "AxiomMathTests.StatisticalValueTests",
+        "name": "testDistributionRandomBackendReceivesExactSeedAndValidatesShape",
+        "time": "0.028042125"
+      },
+      {
+        "classname": "AxiomMathTests.StatisticalValueTests",
+        "name": "testGeometryArgumentsRetainReproducibleFunctionSampling",
+        "time": "0.028011267"
+      },
+      {
+        "classname": "AxiomMathTests.StatisticalValueTests",
+        "name": "testFunctionRandomSeedsUseTheirOwnArgumentsAndRestoreCallerState",
+        "time": "0.02804549"
+      },
+      {
+        "classname": "AxiomNumericsTests.DiscreteMeasureTests",
+        "name": "testCancellationReachesTheExactMeasure",
+        "time": "0.01923885"
+      },
+      {
+        "classname": "AxiomMathTests.StatisticalValueTests",
+        "name": "testStatisticalModelsRoundTripWithoutLosingOriginalInputs",
+        "time": "0.019252984"
+      },
+      {
+        "classname": "AxiomNumericsTests.DiscreteMeasureTests",
+        "name": "testCumulativeWeightsRetainEveryPositiveAtomAtQuantileBoundaries",
+        "time": "0.021282878"
+      },
+      {
+        "classname": "AxiomNumericsTests.DiscreteMeasureTests",
+        "name": "testExistingRoundedPDFAndFiniteSupportBoundaryRulesAreUnchanged",
+        "time": "0.017886814"
+      },
+      {
+        "classname": "AxiomNumericsTests.DiscreteMeasureTests",
+        "name": "testExactProbabilitiesDoNotCrossAJumpDuringProjection",
+        "time": "0.018948007"
+      },
+      {
+        "classname": "AxiomNumericsTests.DiscreteMeasureTests",
+        "name": "testFiniteWeightsNormalizeWhenTheirSumExceedsBinary64",
+        "time": "0.017274686"
+      },
+      {
+        "classname": "AxiomMathTests.StatisticalValueTests",
+        "name": "testRandomSamplingIsReproducibleBoundedAndPreservesExactChoices",
+        "time": "0.046016703"
+      },
+      {
+        "classname": "AxiomNumericsTests.DiscreteMeasureTests",
+        "name": "testInvalidDataAndZeroWeightsRemainExplicit",
+        "time": "0.019291942"
+      },
+      {
+        "classname": "AxiomNumericsTests.DiscreteMeasureTests",
+        "name": "testProbabilitiesRoundOnlyAfterTheFullWeightSum",
+        "time": "0.018818763"
+      },
+      {
+        "classname": "AxiomNumericsTests.DiscreteMeasureTests",
+        "name": "testRepeatedPointsAndClosedIntervalsRetainTheirCombinedMass",
+        "time": "0.018637342"
+      },
+      {
+        "classname": "AxiomNumericsTests.DiscreteMeasureTests",
+        "name": "testSignedZeroSupportEntriesKeepTheirStableOrder",
+        "time": "0.015708777"
+      },
+      {
+        "classname": "AxiomNumericsTests.DiscreteMeasureTests",
+        "name": "testTheExistingSeedStreamAndScaleInvariantSamplingArePreserved",
+        "time": "0.018119717"
+      },
+      {
+        "classname": "AxiomNumericsTests.DiscreteMeasureTests",
+        "name": "testWeightedMomentsKeepFiniteDeviationWhenVarianceCannotFit",
+        "time": "0.018110092"
+      },
+      {
+        "classname": "AxiomNumericsTests.DistributionDensityScalingTests",
+        "name": "testExistingSupportAndFiniteParameterContractsRemainExplicit",
+        "time": "0.017921105"
+      },
+      {
+        "classname": "AxiomNumericsTests.DistributionDensityScalingTests",
+        "name": "testIndependentScaledDensityValuesRetainRepresentableTails",
+        "time": "0.015908817"
+      },
+      {
+        "classname": "AxiomNumericsTests.DistributionMomentScalingTests",
+        "name": "testNormalAndExponentialDeviationDoesNotDependOnRepresentableVariance",
+        "time": "0.016520723"
+      },
+      {
+        "classname": "AxiomNumericsTests.DistributionMomentScalingTests",
+        "name": "testBetaRetainsRepresentableDeviationWhenMeanAndVarianceAreTooSmall",
+        "time": "0.017646077"
+      },
+      {
+        "classname": "AxiomNumericsTests.DistributionMomentScalingTests",
+        "name": "testFVarianceAndLocationScaleStudentDeviationUseOriginalExactInputs",
+        "time": "0.019994744"
+      },
+      {
+        "classname": "AxiomNumericsTests.DistributionMomentScalingTests",
+        "name": "testSymmetricBetaMomentsSurviveIntermediateOverflow",
+        "time": "0.018085961"
+      },
+      {
+        "classname": "AxiomNumericsTests.DistributionMomentScalingTests",
+        "name": "testUndefinedMomentsAndGenuineDegenerateDistributionsRemainDistinct",
+        "time": "0.015889514"
+      },
+      {
+        "classname": "AxiomNumericsTests.DistributionTailTests",
+        "name": "testBetaComplementsUseUpperTailRatherThanRoundedCDF",
+        "time": "0.017466178"
+      },
+      {
+        "classname": "AxiomNumericsTests.DistributionTailTests",
+        "name": "testGammaAndChiSquareDirectUpperTailsAndTinyShape",
+        "time": "0.01500857"
+      },
+      {
+        "classname": "AxiomNumericsTests.DistributionTailTests",
+        "name": "testCDFAndStrictSurvivalPartitionProbabilityAtFiniteAndInfiniteBounds",
+        "time": "0.016056418"
+      },
+      {
+        "classname": "AxiomNumericsTests.DistributionTailTests",
+        "name": "testGeometricExponentialDiscreteAndFTailsRetainSmallMass",
+        "time": "0.015914746"
+      },
+      {
+        "classname": "AxiomNumericsTests.DistributionTailTests",
+        "name": "testNarrowNormalIntervalUsesDensityInsteadOfCancellingCentralCDFs",
+        "time": "0.015698555"
+      },
+      {
+        "classname": "AxiomNumericsTests.DistributionTailTests",
+        "name": "testNormalRightTailAndEightToNineIntervalRemainNonzero",
+        "time": "0.016802431"
+      },
+      {
+        "classname": "AxiomNumericsTests.DistributionTailTests",
+        "name": "testLargeDegreeBetaRatioAndStudentNormalLimit",
+        "time": "0.017897084"
+      },
+      {
+        "classname": "AxiomNumericsTests.DistributionTailTests",
+        "name": "testPoissonAndBinomialIntervalsKeepBothIntegerEndpoints",
+        "time": "0.017154861"
+      },
+      {
+        "classname": "AxiomNumericsTests.DistributionTailTests",
+        "name": "testStudentDirectComplementFixesThePublishedPooledTRegression",
+        "time": "0.014568526"
+      },
+      {
+        "classname": "AxiomAutomationTests.DiscreteDistributionBridgeTests",
+        "name": "testExpressionNormalizationAndExactJumpSelectionUseTheSharedMeasure",
+        "time": "0.022204092"
+      },
+      {
+        "classname": "AxiomAutomationTests.DiscreteDistributionBridgeTests",
+        "name": "testPDFPMFAndDomainConventionsRemainExplicit",
+        "time": "0.023726431"
+      },
+      {
+        "classname": "AxiomAutomationTests.DiscreteDistributionBridgeTests",
+        "name": "testQueryBroadcastingDoesNotSplitTheDistributionDataLists",
+        "time": "0.023758619"
+      },
+      {
+        "classname": "AxiomAutomationTests.DiscreteDistributionBridgeTests",
+        "name": "testStructuredRandomOperationKeepsTheActualSeedAndPositiveSupport",
+        "time": "0.022756698"
+      },
+      {
+        "classname": "AxiomAutomationTests.DiscreteDistributionBridgeTests",
+        "name": "testDocumentListsAndSampleSeedsSurviveSavingAndReopening",
+        "time": "0.046266164"
+      },
+      {
+        "classname": "AxiomAutomationTests.StatisticalValueBridgeTests",
+        "name": "testTwoSampleAndCategoricalTestsUseSharedNumericalResults",
+        "time": "0.038564805"
+      },
+      {
+        "classname": "AxiomAutomationTests.StatisticalValueBridgeTests",
+        "name": "testDistributionMembersPreserveDiscreteEndpointAndMassSemantics",
+        "time": "0.050796626"
+      },
+      {
+        "classname": "AxiomAutomationTests.StatisticalValueBridgeTests",
+        "name": "testInferenceNullAndConfidenceRecomputeWithSummaryEquivalence",
+        "time": "0.051585138"
+      },
+      {
+        "classname": "AxiomAutomationTests.StatisticalValueBridgeTests",
+        "name": "testPersistedSeedAndProfessionalTypedValuesAgreeWithAgentEvaluation",
+        "time": "0.043080584"
+      }
+    ],
+    "newDiscreteCaseCount": 19,
+    "failed": 0,
+    "skipped": 0
+  },
+  "diagnosis": "The original 46 cases passed through each actual helper. All four appended structured sampling requests used arguments.operations, but the existing ToolRegistry and AutomationService require arguments.requests. They were rejected by validation before sampling. This is a fixture defect; no product computation success is inferred for those four cases.",
+  "correctionCommit": "0d4bf2f6d8ddc323ff805e8cb4d8c992fdd67460",
+  "failedCases": [
+    {
+      "id": "structured-sampling-fixed-seed",
+      "request": {
+        "operation": "batch",
+        "arguments": {
+          "operations": [
+            {
+              "operation": "distribution",
+              "arguments": {
+                "name": "discretedist",
+                "op": "sample",
+                "values": [
+                  0,
+                  1
+                ],
+                "count": 16,
+                "randomSeed": "0",
+                "weights": [
+                  1,
+                  3
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "expected": {
+        "batchSamples": [
+          1,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "CLI": {
+        "passed": false,
+        "issues": [
+          "Unexpected operation error: {'code': 'operation_error', 'message': 'requests must be an array containing at most 1000 requests'}"
+        ],
+        "reply": {
+          "error": {
+            "code": "operation_error",
+            "message": "requests must be an array containing at most 1000 requests"
+          },
+          "ok": false
+        }
+      },
+      "MCP": {
+        "passed": false,
+        "issues": [
+          "Unexpected operation error: {'code': 'operation_error', 'message': 'requests must be an array containing at most 1000 requests'}"
+        ],
+        "reply": {
+          "id": "structured-sampling-fixed-seed",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"code\":\"operation_error\",\"message\":\"requests must be an array containing at most 1000 requests\"}",
+                "type": "text"
+              }
+            ],
+            "isError": true,
+            "structuredContent": {
+              "error": {
+                "code": "operation_error",
+                "message": "requests must be an array containing at most 1000 requests"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "structured-sampling-overflow-scale",
+      "request": {
+        "operation": "batch",
+        "arguments": {
+          "operations": [
+            {
+              "operation": "distribution",
+              "arguments": {
+                "name": "discretedist",
+                "op": "sample",
+                "values": [
+                  0,
+                  1
+                ],
+                "count": 16,
+                "randomSeed": "0",
+                "weights": [
+                  4.49423283715579e+307,
+                  1.348269851146737e+308
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "expected": {
+        "batchSamples": [
+          1,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "CLI": {
+        "passed": false,
+        "issues": [
+          "Unexpected operation error: {'code': 'operation_error', 'message': 'requests must be an array containing at most 1000 requests'}"
+        ],
+        "reply": {
+          "error": {
+            "code": "operation_error",
+            "message": "requests must be an array containing at most 1000 requests"
+          },
+          "ok": false
+        }
+      },
+      "MCP": {
+        "passed": false,
+        "issues": [
+          "Unexpected operation error: {'code': 'operation_error', 'message': 'requests must be an array containing at most 1000 requests'}"
+        ],
+        "reply": {
+          "id": "structured-sampling-overflow-scale",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"code\":\"operation_error\",\"message\":\"requests must be an array containing at most 1000 requests\"}",
+                "type": "text"
+              }
+            ],
+            "isError": true,
+            "structuredContent": {
+              "error": {
+                "code": "operation_error",
+                "message": "requests must be an array containing at most 1000 requests"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "structured-sampling-zero-weight-ends",
+      "request": {
+        "operation": "batch",
+        "arguments": {
+          "operations": [
+            {
+              "operation": "distribution",
+              "arguments": {
+                "name": "discretedist",
+                "op": "sample",
+                "values": [
+                  -9,
+                  0,
+                  1,
+                  9
+                ],
+                "count": 16,
+                "randomSeed": "0",
+                "weights": [
+                  0,
+                  1,
+                  3,
+                  0
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "expected": {
+        "batchSamples": [
+          1,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "CLI": {
+        "passed": false,
+        "issues": [
+          "Unexpected operation error: {'code': 'operation_error', 'message': 'requests must be an array containing at most 1000 requests'}"
+        ],
+        "reply": {
+          "error": {
+            "code": "operation_error",
+            "message": "requests must be an array containing at most 1000 requests"
+          },
+          "ok": false
+        }
+      },
+      "MCP": {
+        "passed": false,
+        "issues": [
+          "Unexpected operation error: {'code': 'operation_error', 'message': 'requests must be an array containing at most 1000 requests'}"
+        ],
+        "reply": {
+          "id": "structured-sampling-zero-weight-ends",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"code\":\"operation_error\",\"message\":\"requests must be an array containing at most 1000 requests\"}",
+                "type": "text"
+              }
+            ],
+            "isError": true,
+            "structuredContent": {
+              "error": {
+                "code": "operation_error",
+                "message": "requests must be an array containing at most 1000 requests"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "structured-sampling-zero-count",
+      "request": {
+        "operation": "batch",
+        "arguments": {
+          "operations": [
+            {
+              "operation": "distribution",
+              "arguments": {
+                "name": "discretedist",
+                "op": "sample",
+                "values": [
+                  7
+                ],
+                "count": 0,
+                "randomSeed": "0"
+              }
+            }
+          ]
+        }
+      },
+      "expected": {
+        "batchSamples": []
+      },
+      "CLI": {
+        "passed": false,
+        "issues": [
+          "Unexpected operation error: {'code': 'operation_error', 'message': 'requests must be an array containing at most 1000 requests'}"
+        ],
+        "reply": {
+          "error": {
+            "code": "operation_error",
+            "message": "requests must be an array containing at most 1000 requests"
+          },
+          "ok": false
+        }
+      },
+      "MCP": {
+        "passed": false,
+        "issues": [
+          "Unexpected operation error: {'code': 'operation_error', 'message': 'requests must be an array containing at most 1000 requests'}"
+        ],
+        "reply": {
+          "id": "structured-sampling-zero-count",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"code\":\"operation_error\",\"message\":\"requests must be an array containing at most 1000 requests\"}",
+                "type": "text"
+              }
+            ],
+            "isError": true,
+            "structuredContent": {
+              "error": {
+                "code": "operation_error",
+                "message": "requests must be an array containing at most 1000 requests"
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "pending": [
+    "Corrected four structured sample requests must execute against actual CLI and MCP",
+    "Darwin/macOS native validation",
+    "Original full-scope 358 requirement acceptance"
+  ]
+}

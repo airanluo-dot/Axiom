@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "recordedUTC": "2026-12-31T08:26:39.629106+00:00",
+  "version": {
+    "major": 0,
+    "minor": 1,
+    "patch": 0,
+    "prerelease": [
+      "beta",
+      "1"
+    ],
+    "build": 65,
+    "product": "Axiom",
+    "marketing": "0.1.0",
+    "semver": "0.1.0-beta.1",
+    "tag": "v0.1.0-beta.1",
+    "title": "Axiom 0.1.0 Beta 1",
+    "channel": "beta"
+  },
+  "branch": "codex/cloud-computation-20261231",
+  "parentCommit": "0c95514467c5926b4df7116ace1d86fc16a6c19c",
+  "sourceFingerprint": "7a3c64e28b7b749d433a6a031b0d7c4362d3bd03b49bf10667de8f9e5eda9c4d",
+  "platform": "Linux x86_64",
+  "swift": "Swift version 6.2 (swift-6.2-RELEASE)\nTarget: x86_64-unknown-linux-gnu",
+  "commands": [
+    "python3 script/test_student_canvas_archive.py -v",
+    "python3 script/verify_native_student_document.py /workspace/scratch/student_cea/artifacts/native-student-ui/Documents/StudentWorkflow.axiom --binary-dir .build/debug --output artifacts/student-stored/Archive65ReadbackResults.json"
+  ],
+  "summary": "The separate cea46e9 Mac debug test completed the typed student workflow. Actual system panels saved and reopened the file. Both canvases were 532 × 354 with identical PNGs. All 19 probes passed on both, along with both exact intersections and two packaged readbacks. On this Linux checkout the strengthened verifier rechecked the 18 originals against the actual xcresult attachment, rejected 11 altered controls, and read the original Mac document with the current Build 65 helpers.",
+  "details": {
+    "nativeSourceRecord": "Docs/Evidence/Cloud-Student-cea46e9.json",
+    "appleSource": "cea46e9ae39b9e5369bbc7612ece83d8583f817b",
+    "appleJob": "https://github.com/airanluo-dot/Axiom/actions/runs/52928668157/job/163865844225",
+    "nativeTestXML": "The included one-case AppKit XML belongs solely to cea46e9."
+  },
+  "nativeUIExecuted": false,
+  "releaseAcceptance": "pending",
+  "requirements": {
+    "AGENT-020": "Independent Linux helper readback of the unchanged Mac-authored student file. See the separate Apple source record for the native execution."
+  },
+  "files": [
+    {
+      "path": "artifacts/student-stored/Archive65ReadbackResults.json",
+      "bytes": 139805,
+      "sha256": "1ca27781ee012c7631e194d6ac4026bff3977a0e8b09b15bc8116b3c567fb7dc"
+    },
+    {
+      "path": "logs/cea46e9-archive.log",
+      "bytes": 233,
+      "sha256": "d57ad4722106fa55fc763eb31c34581f1420f312dc5ed6b074ec5db13002696b"
+    },
+    {
+      "path": "logs/tests-swift-testing.xml",
+      "bytes": 322,
+      "sha256": "5c40e48f48f423e75a285d0dff28dde5ff8551eb2108abe3488b9a4095f4e3f8"
+    }
+  ],
+  "archive": {
+    "path": "Docs/Evidence/Cloud-StudentArchiveCheck.zip",
+    "sha256": "fba27d0cbade9a96d65e924b909acbbafbfa977102b5bd3c5bf318a4b9907ebc",
+    "bytes": 12166
+  }
+}

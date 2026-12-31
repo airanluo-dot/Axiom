@@ -1,0 +1,1234 @@
+{
+  "schemaVersion": 1,
+  "kind": "independent readback of completed native UI evidence",
+  "repository": "airanluo-dot/Axiom",
+  "sourceCommit": "a69bcfdc99dcaf49ec16880004b7a2e6daa4f4a3",
+  "sourceFingerprint": "68cade03f302efd115a49a379a32b1e2ba73f1253ad02ef01f855c5744a7377c",
+  "sourceWorktreeChanges": [],
+  "sourceVersion": {
+    "major": 0,
+    "minor": 1,
+    "patch": 0,
+    "prerelease": [
+      "beta",
+      "1"
+    ],
+    "build": 68,
+    "product": "Axiom"
+  },
+  "environment": {
+    "system": "Darwin",
+    "machine": "arm64",
+    "platform": "macOS-27.0.1-arm64-arm-64bit-Mach-O",
+    "macos": "27.0.1",
+    "xcode": "Xcode 27.1\nBuild version 27A9275",
+    "sdk": "27.0",
+    "hw.model": "VirtualMac2,1",
+    "hw.memsize": "7516192768"
+  },
+  "binarySHA256": {
+    "Axiom": "b16e653fab059cc2d4b7f7872e8aec1ac52a3da12a6cbc8cba2c507a61956415",
+    "axiom": "3590c913e47cba0771e01c2236a98752257dee7570e0a39cbb4eee9fbf5d2165",
+    "axiom-mcp": "69779a587df1f263b4054751030cd1a8595f471d725c32142b325b348fa8c2a9"
+  },
+  "runID": 52971447946,
+  "jobID": 164008168893,
+  "jobConclusion": "success",
+  "runURL": "https://github.com/airanluo-dot/Axiom/actions/runs/52971447946",
+  "jobURL": "https://github.com/airanluo-dot/Axiom/actions/runs/52971447946/job/164008168893",
+  "transport": {
+    "method": "Complete GitHub job log, original AXIOM_NATIVE_TEST_EVIDENCE_BEGIN/DATA/END base64 frames; no reader CI or product test was started by this audit",
+    "originalJobLog": {
+      "bytes": 2493205,
+      "sha256": "3dd3e21f05d89d2e16c49894e3ba90385db8e978c0dba7c1f7c838d1c608ec34",
+      "characters": 2491973
+    },
+    "allBeginEndMetadataEqual": true,
+    "allChunkIndicesContiguousAndUnique": true,
+    "allBytesAndSHA256Verified": true,
+    "originalFiles": [
+      {
+        "path": "NativeStudentUIResults.json",
+        "bytes": 23066,
+        "sha256": "f18a4eaa4fadee556c18e5718c1ebfdc046d6196a451041aa918b63c5779f3f1",
+        "chunks": 8
+      },
+      {
+        "path": "UIResults.json",
+        "bytes": 25669,
+        "sha256": "2ac1f2fb7619f9c95fd3e224575707ddc744b90c9d7efc8cf449f37f05a339fb",
+        "chunks": 9
+      },
+      {
+        "path": "StatisticalUIResults.json",
+        "bytes": 33768,
+        "sha256": "aeb5232079f2b1d09f3826f9f652e65228fb78df371667c93ad05e44f74d72ed",
+        "chunks": 11
+      },
+      {
+        "path": "StatisticalSettingsUIResults.json",
+        "bytes": 83592,
+        "sha256": "d847f90f59089f7828da6365c1e403f73132aa6772d108355e863baf6f7c33af",
+        "chunks": 28
+      },
+      {
+        "path": "PointCoordinateCopy.json",
+        "bytes": 1127,
+        "sha256": "4b85d78faa6ef9f0d2153ae2319ac1f7c796d3503bd6b64a4e68893b746aa476",
+        "chunks": 1
+      },
+      {
+        "path": "ReadbackResults.json",
+        "bytes": 160189,
+        "sha256": "96e869f1c0dc96229fe83eadfaed3558e1244701cba08b162888d9eda2dd72de",
+        "chunks": 53
+      },
+      {
+        "path": "StatisticalReadbackResults.json",
+        "bytes": 190289,
+        "sha256": "8fae2df92e791b8d01715b7ad21fc2dbba456c7bc762d34cffe9358d5ef83141",
+        "chunks": 62
+      },
+      {
+        "path": "AutosaveResults.json",
+        "bytes": 7167,
+        "sha256": "c5d8b474b78a89dac06333f9db32557325e8f765586e3f2684a3877fb0c65a25",
+        "chunks": 3
+      },
+      {
+        "path": "Logs/test-without-building.log",
+        "bytes": 400302,
+        "sha256": "61456d6e60d866e86490ff44f1b29b37391ba2b021465014c5f3f93fa0221fa5",
+        "chunks": 131
+      },
+      {
+        "path": "Logs/xcresult-summary.log",
+        "bytes": 1014,
+        "sha256": "9ba6fc630264505d3bb72323947a220eb49e39b16012db9470d411302f79ff87",
+        "chunks": 1
+      },
+      {
+        "path": "Logs/read-only-cli-mcp.log",
+        "bytes": 136,
+        "sha256": "1933876206e82ec241078251d174339b69f143e361ca6730b19231cbdfc71b1b",
+        "chunks": 1
+      }
+    ],
+    "officialArtifactMetadata": [
+      {
+        "id": 18333967779,
+        "name": "Axiom-student-xcresults-a69bcfdc99dcaf49ec16880004b7a2e6daa4f4a3",
+        "size_in_bytes": 40938163,
+        "url": "https://api.github.com/repos/airanluo-dot/Axiom/actions/artifacts/18333967779",
+        "archive_download_url": "https://api.github.com/repos/airanluo-dot/Axiom/actions/artifacts/18333967779/zip",
+        "expired": false,
+        "created_at": "2026-12-31T13:54:09Z",
+        "expires_at": "2027-01-14T13:54:06Z",
+        "updated_at": "2026-12-31T13:54:09Z",
+        "digest": "sha256:ff964df0d2326f0caab74b1f1da4b1329b33d6360608f80e832c240fa213860a",
+        "workflow_run": {
+          "id": 52971447946,
+          "repository_id": 1518101032,
+          "head_repository_id": 1518101032,
+          "head_branch": "codex/cloud-student-20261231",
+          "head_sha": "a69bcfdc99dcaf49ec16880004b7a2e6daa4f4a3"
+        }
+      },
+      {
+        "id": 18333319165,
+        "name": "Axiom-format-evidence-a69bcfdc99dcaf49ec16880004b7a2e6daa4f4a3",
+        "size_in_bytes": 7474498,
+        "url": "https://api.github.com/repos/airanluo-dot/Axiom/actions/artifacts/18333319165",
+        "archive_download_url": "https://api.github.com/repos/airanluo-dot/Axiom/actions/artifacts/18333319165/zip",
+        "expired": false,
+        "created_at": "2026-12-31T13:54:06Z",
+        "expires_at": "2027-01-14T13:54:04Z",
+        "updated_at": "2026-12-31T13:54:06Z",
+        "digest": "sha256:25eeeba6afd4e80b47e3b66b1d60488012a7cb82227ffcffc117a65dd1a6b23a",
+        "workflow_run": {
+          "id": 52971447946,
+          "repository_id": 1518101032,
+          "head_repository_id": 1518101032,
+          "head_branch": "codex/cloud-student-20261231",
+          "head_sha": "a69bcfdc99dcaf49ec16880004b7a2e6daa4f4a3"
+        }
+      },
+      {
+        "id": 18333099920,
+        "name": "Axiom-student-evidence-a69bcfdc99dcaf49ec16880004b7a2e6daa4f4a3",
+        "size_in_bytes": 25580589,
+        "url": "https://api.github.com/repos/airanluo-dot/Axiom/actions/artifacts/18333099920",
+        "archive_download_url": "https://api.github.com/repos/airanluo-dot/Axiom/actions/artifacts/18333099920/zip",
+        "expired": false,
+        "created_at": "2026-12-31T13:54:04Z",
+        "expires_at": "2027-01-14T13:54:01Z",
+        "updated_at": "2026-12-31T13:54:04Z",
+        "digest": "sha256:737712812e9fd51f6e4107e5e6a84a1f82abe5edcd87ef5a4bcb9b1bb5743953",
+        "workflow_run": {
+          "id": 52971447946,
+          "repository_id": 1518101032,
+          "head_repository_id": 1518101032,
+          "head_branch": "codex/cloud-student-20261231",
+          "head_sha": "a69bcfdc99dcaf49ec16880004b7a2e6daa4f4a3"
+        }
+      },
+      {
+        "id": 18332798442,
+        "name": "Axiom-native-components-a69bcfdc99dcaf49ec16880004b7a2e6daa4f4a3",
+        "size_in_bytes": 138261,
+        "url": "https://api.github.com/repos/airanluo-dot/Axiom/actions/artifacts/18332798442",
+        "archive_download_url": "https://api.github.com/repos/airanluo-dot/Axiom/actions/artifacts/18332798442/zip",
+        "expired": false,
+        "created_at": "2026-12-31T13:25:30Z",
+        "expires_at": "2027-01-14T13:25:29Z",
+        "updated_at": "2026-12-31T13:25:30Z",
+        "digest": "sha256:6721693313598a4d86fba6f5c77baa5e4efd4d60be8c968f7f30e77002157f79",
+        "workflow_run": {
+          "id": 52971447946,
+          "repository_id": 1518101032,
+          "head_repository_id": 1518101032,
+          "head_branch": "codex/cloud-student-20261231",
+          "head_sha": "a69bcfdc99dcaf49ec16880004b7a2e6daa4f4a3"
+        }
+      }
+    ],
+    "officialArtifactZIPDownloaded": false,
+    "rawPNGsIndependentlyRetrieved": false,
+    "screenshotSHAOnlyScope": "The actual Mac UI test and readback checked image files; this audit has verified their recorded identities and exact frozen probes, but has not downloaded or re-rendered the PNG bytes."
+  },
+  "actualXCTest": {
+    "identifiers": [
+      "StudentWorkflowUITests/testTypedCurvesIntersectionsSaveAndReopen()",
+      "StudentWorkflowUITests/testTypedStatisticalPlotsSaveAndReopen()"
+    ],
+    "counts": {
+      "totalTestCount": 2,
+      "passedTests": 2,
+      "failedTests": 0,
+      "skippedTests": 0,
+      "expectedFailures": 0
+    },
+    "caseSeconds": {
+      "testTypedCurvesIntersectionsSaveAndReopen": 524.921,
+      "testTypedStatisticalPlotsSaveAndReopen": 936.592
+    },
+    "logSHA256": "61456d6e60d866e86490ff44f1b29b37391ba2b021465014c5f3f93fa0221fa5"
+  },
+  "originalStudent": {
+    "status": "passed",
+    "readbackPassed": true,
+    "copy": {
+      "copiedBytes": 6,
+      "copiedSHA256": "cf4dabed2ce0f4fc293425d4063a8c54df5e1164a6d4a6d85712e0f491ea08c8",
+      "copiedText": "(1, 2)",
+      "copyCommand": "command-c",
+      "copyIssuedUptime": 1234.6543655416667,
+      "fieldFrame": [
+        763,
+        146,
+        242,
+        18
+      ],
+      "fieldIdentifier": "workspace.analysis.point",
+      "fieldLabel": "平面点，x 等于 1，y 等于 2",
+      "fieldValue": "(1, 2)",
+      "kind": "axiom-native-point-coordinate-copy",
+      "nativeUIExecuted": true,
+      "observedUptime": 1235.286599125,
+      "pasteboardChangeCountAfter": 1,
+      "pasteboardChangeCountBefore": 0,
+      "schemaVersion": 1,
+      "selectionAX_SHA256": "30c042a7b99eeabb3be9b445330591ed86f84d147d61ca2046463c45b5af1c58",
+      "selectionCapture": "09-point-coordinate-selection",
+      "selectionEndOffset": [
+        241,
+        9
+      ],
+      "selectionMethod": "mouse-drag-across-visible-textfield",
+      "selectionPNG_SHA256": "0b3f82697ba7396ec179d60fc317fe81cd1ee7c11757d36e9c445c3ca9c0101e",
+      "selectionStartOffset": [
+        1,
+        9
+      ],
+      "status": "passed",
+      "test": "testTypedCurvesIntersectionsSaveAndReopen",
+      "testWrotePasteboard": false
+    },
+    "autosaveStatus": "passed"
+  },
+  "statisticalDefault": {
+    "status": "passed",
+    "currentStep": "complete",
+    "sourceExpressions": [
+      {
+        "source": "histogram([-7,-7,-7,-6,-6,-5],1/2)",
+        "title": "统计直方图"
+      },
+      {
+        "source": "dotplot([0,0,1,1,1,2],1/2)",
+        "title": "统计点图"
+      },
+      {
+        "source": "boxplot([7/2,4,4,4,5,5,5,6,6,13/2,19/2])",
+        "title": "统计箱线图"
+      }
+    ],
+    "originalFileBytes": 1395,
+    "originalFileSHA256": "71dd8ee53fb7e7b72aa228a375152ea7bcde6bde0a217f6eb3753249544aeb9a",
+    "reopenedFileSHA256": "71dd8ee53fb7e7b72aa228a375152ea7bcde6bde0a217f6eb3753249544aeb9a",
+    "inspectorStages": 2,
+    "graphsPerStage": 3,
+    "nativePixelProbes": 82,
+    "canvases": [
+      {
+        "name": "stat02-canvas-before-save.png",
+        "sha256": "0990ccca20dffbba900d0597b2e1fd0f3304d1d4b69519b7308a59088b11532b",
+        "width": 532,
+        "height": 393,
+        "actualNativePixelProbes": 41,
+        "pngPixelsReexecutedByThisPythonVerifier": false
+      },
+      {
+        "name": "stat06-canvas-after-reopen.png",
+        "sha256": "0990ccca20dffbba900d0597b2e1fd0f3304d1d4b69519b7308a59088b11532b",
+        "width": 532,
+        "height": 393,
+        "actualNativePixelProbes": 41,
+        "pngPixelsReexecutedByThisPythonVerifier": false
+      }
+    ]
+  },
+  "statisticalSettings": {
+    "status": "passed",
+    "currentStep": "complete",
+    "actualActions": [
+      {
+        "after": "左边界对齐",
+        "before": "中心对齐",
+        "block": 0,
+        "id": "workspace.statistics.alignment",
+        "issuedUptime": 1922.0395884166667,
+        "kind": "picker",
+        "observedUptime": 1929.4411975833334
+      },
+      {
+        "after": "概率密度",
+        "before": "频数",
+        "block": 0,
+        "id": "workspace.statistics.scale",
+        "issuedUptime": 1931.8932939166668,
+        "kind": "picker",
+        "observedUptime": 1940.0343790416669
+      },
+      {
+        "after": "左边界对齐",
+        "before": "中心对齐",
+        "block": 1,
+        "id": "workspace.statistics.alignment",
+        "issuedUptime": 1980.7209121666667,
+        "kind": "picker",
+        "observedUptime": 1988.593112125
+      },
+      {
+        "after": "分组中心",
+        "before": "原始观测值",
+        "block": 1,
+        "id": "workspace.statistics.position",
+        "issuedUptime": 1990.8997537083335,
+        "kind": "picker",
+        "observedUptime": 1998.5736040833335
+      },
+      {
+        "after": false,
+        "afterRaw": "0",
+        "before": true,
+        "beforeRaw": "1",
+        "block": 2,
+        "id": "workspace.statistics.outliers",
+        "issuedUptime": 2036.6688862916667,
+        "kind": "toggle",
+        "observedUptime": 2041.0997313750001
+      },
+      {
+        "after": -3,
+        "afterRaw": "-3",
+        "before": 1,
+        "beforeRaw": "1.0",
+        "block": 2,
+        "id": "workspace.statistics.offset",
+        "issuedUptime": 2043.4535925416667,
+        "kind": "text",
+        "observedUptime": 2048.049367416667
+      },
+      {
+        "after": 2,
+        "afterRaw": "2",
+        "before": 1,
+        "beforeRaw": "1.0",
+        "block": 2,
+        "id": "workspace.statistics.height",
+        "issuedUptime": 2050.6078329166667,
+        "kind": "text",
+        "observedUptime": 2054.3435506250003
+      },
+      {
+        "block": 2,
+        "id": "workspace.statistics.apply",
+        "issuedUptime": 2057.815173,
+        "kind": "apply",
+        "label": "应用位置与高度",
+        "observedUptime": 2061.33478825
+      }
+    ],
+    "controlsApplied": [
+      {
+        "fields": {
+          "alignment": {
+            "hittable": true,
+            "identifier": "workspace.statistics.alignment",
+            "label": "",
+            "value": "左边界对齐"
+          },
+          "scale": {
+            "hittable": true,
+            "identifier": "workspace.statistics.scale",
+            "label": "",
+            "value": "概率密度"
+          }
+        },
+        "status": "passed"
+      },
+      {
+        "fields": {
+          "alignment": {
+            "hittable": true,
+            "identifier": "workspace.statistics.alignment",
+            "label": "",
+            "value": "左边界对齐"
+          },
+          "position": {
+            "hittable": true,
+            "identifier": "workspace.statistics.position",
+            "label": "",
+            "value": "分组中心"
+          }
+        },
+        "status": "passed"
+      },
+      {
+        "fields": {
+          "height": {
+            "hittable": true,
+            "identifier": "workspace.statistics.height",
+            "label": "",
+            "value": "2.0"
+          },
+          "offset": {
+            "hittable": true,
+            "identifier": "workspace.statistics.offset",
+            "label": "",
+            "value": "-3.0"
+          },
+          "outliers": {
+            "hittable": true,
+            "identifier": "workspace.statistics.outliers",
+            "label": "",
+            "value": "0"
+          }
+        },
+        "status": "passed"
+      }
+    ],
+    "controlsAfterReopen": [
+      {
+        "fields": {
+          "alignment": {
+            "hittable": true,
+            "identifier": "workspace.statistics.alignment",
+            "label": "",
+            "value": "左边界对齐"
+          },
+          "scale": {
+            "hittable": true,
+            "identifier": "workspace.statistics.scale",
+            "label": "",
+            "value": "概率密度"
+          }
+        },
+        "status": "passed"
+      },
+      {
+        "fields": {
+          "alignment": {
+            "hittable": true,
+            "identifier": "workspace.statistics.alignment",
+            "label": "",
+            "value": "左边界对齐"
+          },
+          "position": {
+            "hittable": true,
+            "identifier": "workspace.statistics.position",
+            "label": "",
+            "value": "分组中心"
+          }
+        },
+        "status": "passed"
+      },
+      {
+        "fields": {
+          "height": {
+            "hittable": true,
+            "identifier": "workspace.statistics.height",
+            "label": "",
+            "value": "2.0"
+          },
+          "offset": {
+            "hittable": true,
+            "identifier": "workspace.statistics.offset",
+            "label": "",
+            "value": "-3.0"
+          },
+          "outliers": {
+            "hittable": true,
+            "identifier": "workspace.statistics.outliers",
+            "label": "",
+            "value": "0"
+          }
+        },
+        "status": "passed"
+      }
+    ],
+    "undoCommand": {
+      "issuedUptime": 2116.6895576666666,
+      "keys": "command-z"
+    },
+    "redoCommand": {
+      "issuedUptime": 2135.922166041667,
+      "keys": "command-shift-z"
+    },
+    "snapshotStages": [
+      {
+        "byteCount": 1395,
+        "configurations": [
+          null,
+          null,
+          null
+        ],
+        "documentID": "9D3CB776-D657-4105-A515-45416FED947F",
+        "fileModificationUnixTime": 1798724822.1444058,
+        "observedUnixTime": 1798724824.4057431,
+        "observedUptime": 1912.1423437916667,
+        "path": "/Users/runner/work/Axiom/Axiom/artifacts/native-student-ui/Documents/ConfiguredStatisticalWorkflow.axiom",
+        "revision": "6D7EE8F7-4D7F-4040-8FDB-AED2F23ADD8F",
+        "sha256": "71dd8ee53fb7e7b72aa228a375152ea7bcde6bde0a217f6eb3753249544aeb9a",
+        "stage": "save-as-default"
+      },
+      {
+        "byteCount": 2038,
+        "configurations": [
+          {
+            "alignment": "left",
+            "boxHeight": 1,
+            "excludeOutliers": true,
+            "position": "exact",
+            "scale": "density",
+            "verticalOffset": 1
+          },
+          {
+            "alignment": "left",
+            "boxHeight": 1,
+            "excludeOutliers": true,
+            "position": "binned",
+            "scale": "count",
+            "verticalOffset": 1
+          },
+          {
+            "alignment": "center",
+            "boxHeight": 2,
+            "excludeOutliers": false,
+            "position": "exact",
+            "scale": "count",
+            "verticalOffset": -3
+          }
+        ],
+        "documentID": "9D3CB776-D657-4105-A515-45416FED947F",
+        "fileModificationUnixTime": 1798725026.332324,
+        "observedUnixTime": 1798725027.7077231,
+        "observedUptime": 2115.444323125,
+        "path": "/Users/runner/work/Axiom/Axiom/artifacts/native-student-ui/Documents/ConfiguredStatisticalWorkflow.axiom",
+        "revision": "B17E4803-9BFF-4E55-8B04-4AE051E17587",
+        "saveCommand": "command-s",
+        "saveIssuedUptime": 2113.9281572083337,
+        "sha256": "58a12db95fd410e69e11d66cc32294885f039dccdf5516f789f76b97e21c68b9",
+        "stage": "applied"
+      },
+      {
+        "byteCount": 2037,
+        "configurations": [
+          {
+            "alignment": "left",
+            "boxHeight": 1,
+            "excludeOutliers": true,
+            "position": "exact",
+            "scale": "density",
+            "verticalOffset": 1
+          },
+          {
+            "alignment": "left",
+            "boxHeight": 1,
+            "excludeOutliers": true,
+            "position": "binned",
+            "scale": "count",
+            "verticalOffset": 1
+          },
+          {
+            "alignment": "center",
+            "boxHeight": 1,
+            "excludeOutliers": false,
+            "position": "exact",
+            "scale": "count",
+            "verticalOffset": 1
+          }
+        ],
+        "documentID": "9D3CB776-D657-4105-A515-45416FED947F",
+        "fileModificationUnixTime": 1798725045.740993,
+        "observedUnixTime": 1798725047.033864,
+        "observedUptime": 2134.770466916667,
+        "path": "/Users/runner/work/Axiom/Axiom/artifacts/native-student-ui/Documents/ConfiguredStatisticalWorkflow.axiom",
+        "revision": "CA5E1C5D-56CC-4207-A03C-087F8D6376F0",
+        "saveCommand": "command-s",
+        "saveIssuedUptime": 2133.3171354166666,
+        "sha256": "3e34986cfd85c9f3ebd588348b360dc43eace3c4e2ae0a523821a5864d832462",
+        "stage": "undo"
+      },
+      {
+        "byteCount": 2038,
+        "configurations": [
+          {
+            "alignment": "left",
+            "boxHeight": 1,
+            "excludeOutliers": true,
+            "position": "exact",
+            "scale": "density",
+            "verticalOffset": 1
+          },
+          {
+            "alignment": "left",
+            "boxHeight": 1,
+            "excludeOutliers": true,
+            "position": "binned",
+            "scale": "count",
+            "verticalOffset": 1
+          },
+          {
+            "alignment": "center",
+            "boxHeight": 2,
+            "excludeOutliers": false,
+            "position": "exact",
+            "scale": "count",
+            "verticalOffset": -3
+          }
+        ],
+        "documentID": "9D3CB776-D657-4105-A515-45416FED947F",
+        "fileModificationUnixTime": 1798725064.6058168,
+        "observedUnixTime": 1798725065.899867,
+        "observedUptime": 2153.6364682500002,
+        "path": "/Users/runner/work/Axiom/Axiom/artifacts/native-student-ui/Documents/ConfiguredStatisticalWorkflow.axiom",
+        "revision": "B17E4803-9BFF-4E55-8B04-4AE051E17587",
+        "saveCommand": "command-s",
+        "saveIssuedUptime": 2152.1647517916667,
+        "sha256": "58a12db95fd410e69e11d66cc32294885f039dccdf5516f789f76b97e21c68b9",
+        "stage": "redo"
+      },
+      {
+        "byteCount": 2038,
+        "configurations": [
+          {
+            "alignment": "left",
+            "boxHeight": 1,
+            "excludeOutliers": true,
+            "position": "exact",
+            "scale": "density",
+            "verticalOffset": 1
+          },
+          {
+            "alignment": "left",
+            "boxHeight": 1,
+            "excludeOutliers": true,
+            "position": "binned",
+            "scale": "count",
+            "verticalOffset": 1
+          },
+          {
+            "alignment": "center",
+            "boxHeight": 2,
+            "excludeOutliers": false,
+            "position": "exact",
+            "scale": "count",
+            "verticalOffset": -3
+          }
+        ],
+        "documentID": "9D3CB776-D657-4105-A515-45416FED947F",
+        "fileModificationUnixTime": 1798725064.6058168,
+        "observedUnixTime": 1798725216.793222,
+        "observedUptime": 2304.5298235,
+        "path": "/Users/runner/work/Axiom/Axiom/artifacts/native-student-ui/Documents/ConfiguredStatisticalWorkflow.axiom",
+        "revision": "B17E4803-9BFF-4E55-8B04-4AE051E17587",
+        "sha256": "58a12db95fd410e69e11d66cc32294885f039dccdf5516f789f76b97e21c68b9",
+        "stage": "reopened"
+      }
+    ],
+    "nativePixelProbes": 164,
+    "canvases": [
+      {
+        "name": "settings11-canvas-applied.png",
+        "sha256": "fb6eb4363608c67c16413d5c06011086d57dad0b34791e9df2d71629f57d9c58",
+        "width": 532,
+        "height": 393,
+        "actualNativePixelProbes": 41,
+        "pngPixelsReexecutedByThisPythonVerifier": false
+      },
+      {
+        "name": "settings12-canvas-undo.png",
+        "sha256": "fba9e7ee26b95fd2234bdbfccc97c394cb632ab281e564593203360722f06d4a",
+        "width": 532,
+        "height": 393,
+        "actualNativePixelProbes": 41,
+        "pngPixelsReexecutedByThisPythonVerifier": false
+      },
+      {
+        "name": "settings13-canvas-redo.png",
+        "sha256": "4b2b4fde0f74cf6d00ca0b8bd743e906dd68a7cc3370f0e7f0801fca81343447",
+        "width": 532,
+        "height": 393,
+        "actualNativePixelProbes": 41,
+        "pngPixelsReexecutedByThisPythonVerifier": false
+      },
+      {
+        "name": "settings15-canvas-reopened.png",
+        "sha256": "fb6eb4363608c67c16413d5c06011086d57dad0b34791e9df2d71629f57d9c58",
+        "width": 532,
+        "height": 393,
+        "actualNativePixelProbes": 41,
+        "pngPixelsReexecutedByThisPythonVerifier": false
+      }
+    ]
+  },
+  "mathematicalReadback": {
+    "sourceCommit": "a69bcfdc99dcaf49ec16880004b7a2e6daa4f4a3",
+    "sourceFingerprint": "68cade03f302efd115a49a379a32b1e2ba73f1253ad02ef01f855c5744a7377c",
+    "documentMutationOperations": [],
+    "verificationIssues": [],
+    "protocols": {
+      "CLI": {
+        "status": "passed",
+        "graphs": [
+          {
+            "source": "histogram([-7,-7,-7,-6,-6,-5],1/2)",
+            "status": "passed",
+            "check": {
+              "kind": "histogram",
+              "sourceCount": 6,
+              "polygonCount": 3,
+              "segmentCount": 3,
+              "comparison": "independent exact Fraction bins, half-sample quartiles and complete world geometry"
+            }
+          },
+          {
+            "source": "dotplot([0,0,1,1,1,2],1/2)",
+            "status": "passed",
+            "check": {
+              "kind": "dotplot",
+              "sourceCount": 6,
+              "polygonCount": 0,
+              "segmentCount": 6,
+              "comparison": "independent exact Fraction bins, half-sample quartiles and complete world geometry"
+            }
+          },
+          {
+            "source": "boxplot([7/2,4,4,4,5,5,5,6,6,13/2,19/2])",
+            "status": "passed",
+            "check": {
+              "kind": "boxplot",
+              "sourceCount": 11,
+              "polygonCount": 1,
+              "segmentCount": 7,
+              "comparison": "independent exact Fraction bins, half-sample quartiles and complete world geometry"
+            }
+          }
+        ]
+      },
+      "MCP": {
+        "status": "passed",
+        "graphs": [
+          {
+            "source": "histogram([-7,-7,-7,-6,-6,-5],1/2)",
+            "status": "passed",
+            "check": {
+              "kind": "histogram",
+              "sourceCount": 6,
+              "polygonCount": 3,
+              "segmentCount": 3,
+              "comparison": "independent exact Fraction bins, half-sample quartiles and complete world geometry"
+            }
+          },
+          {
+            "source": "dotplot([0,0,1,1,1,2],1/2)",
+            "status": "passed",
+            "check": {
+              "kind": "dotplot",
+              "sourceCount": 6,
+              "polygonCount": 0,
+              "segmentCount": 6,
+              "comparison": "independent exact Fraction bins, half-sample quartiles and complete world geometry"
+            }
+          },
+          {
+            "source": "boxplot([7/2,4,4,4,5,5,5,6,6,13/2,19/2])",
+            "status": "passed",
+            "check": {
+              "kind": "boxplot",
+              "sourceCount": 11,
+              "polygonCount": 1,
+              "segmentCount": 7,
+              "comparison": "independent exact Fraction bins, half-sample quartiles and complete world geometry"
+            }
+          }
+        ]
+      }
+    },
+    "settingsProtocols": {
+      "CLI": {
+        "status": "passed",
+        "graphs": [
+          {
+            "source": "histogram([-7,-7,-7,-6,-6,-5],1/2)",
+            "status": "passed",
+            "check": {
+              "kind": "histogram",
+              "sourceCount": 6,
+              "polygonCount": 3,
+              "segmentCount": 3,
+              "comparison": "exact Fraction settings reference and complete world geometry"
+            }
+          },
+          {
+            "source": "dotplot([0,0,1,1,1,2],1/2)",
+            "status": "passed",
+            "check": {
+              "kind": "dotplot",
+              "sourceCount": 6,
+              "polygonCount": 0,
+              "segmentCount": 6,
+              "comparison": "exact Fraction settings reference and complete world geometry"
+            }
+          },
+          {
+            "source": "boxplot([7/2,4,4,4,5,5,5,6,6,13/2,19/2])",
+            "status": "passed",
+            "check": {
+              "kind": "boxplot",
+              "sourceCount": 11,
+              "polygonCount": 1,
+              "segmentCount": 6,
+              "comparison": "exact Fraction settings reference and complete world geometry"
+            }
+          }
+        ]
+      },
+      "MCP": {
+        "status": "passed",
+        "graphs": [
+          {
+            "source": "histogram([-7,-7,-7,-6,-6,-5],1/2)",
+            "status": "passed",
+            "check": {
+              "kind": "histogram",
+              "sourceCount": 6,
+              "polygonCount": 3,
+              "segmentCount": 3,
+              "comparison": "exact Fraction settings reference and complete world geometry"
+            }
+          },
+          {
+            "source": "dotplot([0,0,1,1,1,2],1/2)",
+            "status": "passed",
+            "check": {
+              "kind": "dotplot",
+              "sourceCount": 6,
+              "polygonCount": 0,
+              "segmentCount": 6,
+              "comparison": "exact Fraction settings reference and complete world geometry"
+            }
+          },
+          {
+            "source": "boxplot([7/2,4,4,4,5,5,5,6,6,13/2,19/2])",
+            "status": "passed",
+            "check": {
+              "kind": "boxplot",
+              "sourceCount": 11,
+              "polygonCount": 1,
+              "segmentCount": 6,
+              "comparison": "exact Fraction settings reference and complete world geometry"
+            }
+          }
+        ]
+      }
+    },
+    "crossProtocolResultsEqual": true,
+    "crossSettingsProtocolResultsEqual": true,
+    "mathematicalReadbackPassed": true,
+    "settingsMathematicalReadbackPassed": true,
+    "settingsUIEvidencePassed": true,
+    "passed": true
+  },
+  "independentAudit": {
+    "checks": 286,
+    "checkNames": [
+      "default fixture original byte SHA matches actual runner",
+      "settings fixture original byte SHA matches actual runner",
+      "default-before exact 41 probe count",
+      "default-before probe histogram-interior-1 matches frozen fixture",
+      "default-before probe histogram-interior-2 matches frozen fixture",
+      "default-before probe histogram-interior-3 matches frozen fixture",
+      "default-before probe histogram-interior-4 matches frozen fixture",
+      "default-before probe histogram-interior-5 matches frozen fixture",
+      "default-before probe histogram-interior-6 matches frozen fixture",
+      "default-before probe histogram-height-control-1 matches frozen fixture",
+      "default-before probe histogram-height-control-2 matches frozen fixture",
+      "default-before probe histogram-height-control-3 matches frozen fixture",
+      "default-before probe histogram-gap-control-1 matches frozen fixture",
+      "default-before probe histogram-gap-control-2 matches frozen fixture",
+      "default-before probe histogram-gap-control-3 matches frozen fixture",
+      "default-before probe histogram-gap-control-4 matches frozen fixture",
+      "default-before probe histogram-gap-control-5 matches frozen fixture",
+      "default-before probe dot-stack-1 matches frozen fixture",
+      "default-before probe dot-stack-2 matches frozen fixture",
+      "default-before probe dot-stack-3 matches frozen fixture",
+      "default-before probe dot-stack-4 matches frozen fixture",
+      "default-before probe dot-stack-5 matches frozen fixture",
+      "default-before probe dot-stack-6 matches frozen fixture",
+      "default-before probe dot-gap-control-1 matches frozen fixture",
+      "default-before probe dot-gap-control-2 matches frozen fixture",
+      "default-before probe dot-gap-control-3 matches frozen fixture",
+      "default-before probe dot-gap-control-4 matches frozen fixture",
+      "default-before probe dot-gap-control-5 matches frozen fixture",
+      "default-before probe dot-gap-control-6 matches frozen fixture",
+      "default-before probe box-mark-1 matches frozen fixture",
+      "default-before probe box-mark-2 matches frozen fixture",
+      "default-before probe box-mark-3 matches frozen fixture",
+      "default-before probe box-mark-4 matches frozen fixture",
+      "default-before probe box-mark-5 matches frozen fixture",
+      "default-before probe box-mark-6 matches frozen fixture",
+      "default-before probe box-mark-7 matches frozen fixture",
+      "default-before probe box-mark-8 matches frozen fixture",
+      "default-before probe box-mark-9 matches frozen fixture",
+      "default-before probe box-gap-control-1 matches frozen fixture",
+      "default-before probe box-gap-control-2 matches frozen fixture",
+      "default-before probe box-gap-control-3 matches frozen fixture",
+      "default-before probe box-gap-control-4 matches frozen fixture",
+      "default-before probe box-gap-control-5 matches frozen fixture",
+      "default-before probe box-gap-control-6 matches frozen fixture",
+      "default-after exact 41 probe count",
+      "default-after probe histogram-interior-1 matches frozen fixture",
+      "default-after probe histogram-interior-2 matches frozen fixture",
+      "default-after probe histogram-interior-3 matches frozen fixture",
+      "default-after probe histogram-interior-4 matches frozen fixture",
+      "default-after probe histogram-interior-5 matches frozen fixture",
+      "default-after probe histogram-interior-6 matches frozen fixture",
+      "default-after probe histogram-height-control-1 matches frozen fixture",
+      "default-after probe histogram-height-control-2 matches frozen fixture",
+      "default-after probe histogram-height-control-3 matches frozen fixture",
+      "default-after probe histogram-gap-control-1 matches frozen fixture",
+      "default-after probe histogram-gap-control-2 matches frozen fixture",
+      "default-after probe histogram-gap-control-3 matches frozen fixture",
+      "default-after probe histogram-gap-control-4 matches frozen fixture",
+      "default-after probe histogram-gap-control-5 matches frozen fixture",
+      "default-after probe dot-stack-1 matches frozen fixture",
+      "default-after probe dot-stack-2 matches frozen fixture",
+      "default-after probe dot-stack-3 matches frozen fixture",
+      "default-after probe dot-stack-4 matches frozen fixture",
+      "default-after probe dot-stack-5 matches frozen fixture",
+      "default-after probe dot-stack-6 matches frozen fixture",
+      "default-after probe dot-gap-control-1 matches frozen fixture",
+      "default-after probe dot-gap-control-2 matches frozen fixture",
+      "default-after probe dot-gap-control-3 matches frozen fixture",
+      "default-after probe dot-gap-control-4 matches frozen fixture",
+      "default-after probe dot-gap-control-5 matches frozen fixture",
+      "default-after probe dot-gap-control-6 matches frozen fixture",
+      "default-after probe box-mark-1 matches frozen fixture",
+      "default-after probe box-mark-2 matches frozen fixture",
+      "default-after probe box-mark-3 matches frozen fixture",
+      "default-after probe box-mark-4 matches frozen fixture",
+      "default-after probe box-mark-5 matches frozen fixture",
+      "default-after probe box-mark-6 matches frozen fixture",
+      "default-after probe box-mark-7 matches frozen fixture",
+      "default-after probe box-mark-8 matches frozen fixture",
+      "default-after probe box-mark-9 matches frozen fixture",
+      "default-after probe box-gap-control-1 matches frozen fixture",
+      "default-after probe box-gap-control-2 matches frozen fixture",
+      "default-after probe box-gap-control-3 matches frozen fixture",
+      "default-after probe box-gap-control-4 matches frozen fixture",
+      "default-after probe box-gap-control-5 matches frozen fixture",
+      "default-after probe box-gap-control-6 matches frozen fixture",
+      "configured exact 41 probe count",
+      "configured probe configured-histogram-interior-1 matches frozen fixture",
+      "configured probe configured-histogram-interior-2 matches frozen fixture",
+      "configured probe configured-histogram-interior-3 matches frozen fixture",
+      "configured probe configured-histogram-interior-4 matches frozen fixture",
+      "configured probe configured-histogram-interior-5 matches frozen fixture",
+      "configured probe configured-histogram-interior-6 matches frozen fixture",
+      "configured probe configured-histogram-height-control-1 matches frozen fixture",
+      "configured probe configured-histogram-height-control-2 matches frozen fixture",
+      "configured probe configured-histogram-height-control-3 matches frozen fixture",
+      "configured probe configured-histogram-gap-control-1 matches frozen fixture",
+      "configured probe configured-histogram-gap-control-2 matches frozen fixture",
+      "configured probe configured-histogram-gap-control-3 matches frozen fixture",
+      "configured probe configured-histogram-gap-control-4 matches frozen fixture",
+      "configured probe configured-histogram-gap-control-5 matches frozen fixture",
+      "configured probe configured-dot-stack-1 matches frozen fixture",
+      "configured probe configured-dot-stack-2 matches frozen fixture",
+      "configured probe configured-dot-stack-3 matches frozen fixture",
+      "configured probe configured-dot-stack-4 matches frozen fixture",
+      "configured probe configured-dot-stack-5 matches frozen fixture",
+      "configured probe configured-dot-stack-6 matches frozen fixture",
+      "configured probe configured-dot-shift-control-1 matches frozen fixture",
+      "configured probe configured-dot-shift-control-2 matches frozen fixture",
+      "configured probe configured-dot-shift-control-3 matches frozen fixture",
+      "configured probe configured-dot-shift-control-4 matches frozen fixture",
+      "configured probe configured-dot-shift-control-5 matches frozen fixture",
+      "configured probe configured-dot-shift-control-6 matches frozen fixture",
+      "configured probe configured-box-mark-1 matches frozen fixture",
+      "configured probe configured-box-mark-2 matches frozen fixture",
+      "configured probe configured-box-mark-3 matches frozen fixture",
+      "configured probe configured-box-mark-4 matches frozen fixture",
+      "configured probe configured-box-mark-5 matches frozen fixture",
+      "configured probe configured-box-mark-6 matches frozen fixture",
+      "configured probe configured-box-mark-7 matches frozen fixture",
+      "configured probe configured-box-mark-8 matches frozen fixture",
+      "configured probe configured-box-mark-9 matches frozen fixture",
+      "configured probe configured-box-gap-control-1 matches frozen fixture",
+      "configured probe configured-box-gap-control-2 matches frozen fixture",
+      "configured probe configured-box-gap-control-3 matches frozen fixture",
+      "configured probe configured-box-gap-control-4 matches frozen fixture",
+      "configured probe configured-box-gap-control-5 matches frozen fixture",
+      "configured probe configured-box-gap-control-6 matches frozen fixture",
+      "undo exact 41 probe count",
+      "undo probe configured-histogram-interior-1 matches frozen fixture",
+      "undo probe configured-histogram-interior-2 matches frozen fixture",
+      "undo probe configured-histogram-interior-3 matches frozen fixture",
+      "undo probe configured-histogram-interior-4 matches frozen fixture",
+      "undo probe configured-histogram-interior-5 matches frozen fixture",
+      "undo probe configured-histogram-interior-6 matches frozen fixture",
+      "undo probe configured-histogram-height-control-1 matches frozen fixture",
+      "undo probe configured-histogram-height-control-2 matches frozen fixture",
+      "undo probe configured-histogram-height-control-3 matches frozen fixture",
+      "undo probe configured-histogram-gap-control-1 matches frozen fixture",
+      "undo probe configured-histogram-gap-control-2 matches frozen fixture",
+      "undo probe configured-histogram-gap-control-3 matches frozen fixture",
+      "undo probe configured-histogram-gap-control-4 matches frozen fixture",
+      "undo probe configured-histogram-gap-control-5 matches frozen fixture",
+      "undo probe configured-dot-stack-1 matches frozen fixture",
+      "undo probe configured-dot-stack-2 matches frozen fixture",
+      "undo probe configured-dot-stack-3 matches frozen fixture",
+      "undo probe configured-dot-stack-4 matches frozen fixture",
+      "undo probe configured-dot-stack-5 matches frozen fixture",
+      "undo probe configured-dot-stack-6 matches frozen fixture",
+      "undo probe configured-dot-shift-control-1 matches frozen fixture",
+      "undo probe configured-dot-shift-control-2 matches frozen fixture",
+      "undo probe configured-dot-shift-control-3 matches frozen fixture",
+      "undo probe configured-dot-shift-control-4 matches frozen fixture",
+      "undo probe configured-dot-shift-control-5 matches frozen fixture",
+      "undo probe configured-dot-shift-control-6 matches frozen fixture",
+      "undo probe configured-box-mark-1 matches frozen fixture",
+      "undo probe configured-box-mark-2 matches frozen fixture",
+      "undo probe configured-box-mark-3 matches frozen fixture",
+      "undo probe configured-box-mark-4 matches frozen fixture",
+      "undo probe configured-box-mark-5 matches frozen fixture",
+      "undo probe configured-box-mark-6 matches frozen fixture",
+      "undo probe configured-box-mark-7 matches frozen fixture",
+      "undo probe configured-box-mark-8 matches frozen fixture",
+      "undo probe configured-box-mark-9 matches frozen fixture",
+      "undo probe configured-box-gap-control-1 matches frozen fixture",
+      "undo probe configured-box-gap-control-2 matches frozen fixture",
+      "undo probe configured-box-gap-control-3 matches frozen fixture",
+      "undo probe configured-box-gap-control-4 matches frozen fixture",
+      "undo probe configured-box-gap-control-5 matches frozen fixture",
+      "undo probe configured-box-gap-control-6 matches frozen fixture",
+      "redo exact 41 probe count",
+      "redo probe configured-histogram-interior-1 matches frozen fixture",
+      "redo probe configured-histogram-interior-2 matches frozen fixture",
+      "redo probe configured-histogram-interior-3 matches frozen fixture",
+      "redo probe configured-histogram-interior-4 matches frozen fixture",
+      "redo probe configured-histogram-interior-5 matches frozen fixture",
+      "redo probe configured-histogram-interior-6 matches frozen fixture",
+      "redo probe configured-histogram-height-control-1 matches frozen fixture",
+      "redo probe configured-histogram-height-control-2 matches frozen fixture",
+      "redo probe configured-histogram-height-control-3 matches frozen fixture",
+      "redo probe configured-histogram-gap-control-1 matches frozen fixture",
+      "redo probe configured-histogram-gap-control-2 matches frozen fixture",
+      "redo probe configured-histogram-gap-control-3 matches frozen fixture",
+      "redo probe configured-histogram-gap-control-4 matches frozen fixture",
+      "redo probe configured-histogram-gap-control-5 matches frozen fixture",
+      "redo probe configured-dot-stack-1 matches frozen fixture",
+      "redo probe configured-dot-stack-2 matches frozen fixture",
+      "redo probe configured-dot-stack-3 matches frozen fixture",
+      "redo probe configured-dot-stack-4 matches frozen fixture",
+      "redo probe configured-dot-stack-5 matches frozen fixture",
+      "redo probe configured-dot-stack-6 matches frozen fixture",
+      "redo probe configured-dot-shift-control-1 matches frozen fixture",
+      "redo probe configured-dot-shift-control-2 matches frozen fixture",
+      "redo probe configured-dot-shift-control-3 matches frozen fixture",
+      "redo probe configured-dot-shift-control-4 matches frozen fixture",
+      "redo probe configured-dot-shift-control-5 matches frozen fixture",
+      "redo probe configured-dot-shift-control-6 matches frozen fixture",
+      "redo probe configured-box-mark-1 matches frozen fixture",
+      "redo probe configured-box-mark-2 matches frozen fixture",
+      "redo probe configured-box-mark-3 matches frozen fixture",
+      "redo probe configured-box-mark-4 matches frozen fixture",
+      "redo probe configured-box-mark-5 matches frozen fixture",
+      "redo probe configured-box-mark-6 matches frozen fixture",
+      "redo probe configured-box-mark-7 matches frozen fixture",
+      "redo probe configured-box-mark-8 matches frozen fixture",
+      "redo probe configured-box-mark-9 matches frozen fixture",
+      "redo probe configured-box-gap-control-1 matches frozen fixture",
+      "redo probe configured-box-gap-control-2 matches frozen fixture",
+      "redo probe configured-box-gap-control-3 matches frozen fixture",
+      "redo probe configured-box-gap-control-4 matches frozen fixture",
+      "redo probe configured-box-gap-control-5 matches frozen fixture",
+      "redo probe configured-box-gap-control-6 matches frozen fixture",
+      "reopened exact 41 probe count",
+      "reopened probe configured-histogram-interior-1 matches frozen fixture",
+      "reopened probe configured-histogram-interior-2 matches frozen fixture",
+      "reopened probe configured-histogram-interior-3 matches frozen fixture",
+      "reopened probe configured-histogram-interior-4 matches frozen fixture",
+      "reopened probe configured-histogram-interior-5 matches frozen fixture",
+      "reopened probe configured-histogram-interior-6 matches frozen fixture",
+      "reopened probe configured-histogram-height-control-1 matches frozen fixture",
+      "reopened probe configured-histogram-height-control-2 matches frozen fixture",
+      "reopened probe configured-histogram-height-control-3 matches frozen fixture",
+      "reopened probe configured-histogram-gap-control-1 matches frozen fixture",
+      "reopened probe configured-histogram-gap-control-2 matches frozen fixture",
+      "reopened probe configured-histogram-gap-control-3 matches frozen fixture",
+      "reopened probe configured-histogram-gap-control-4 matches frozen fixture",
+      "reopened probe configured-histogram-gap-control-5 matches frozen fixture",
+      "reopened probe configured-dot-stack-1 matches frozen fixture",
+      "reopened probe configured-dot-stack-2 matches frozen fixture",
+      "reopened probe configured-dot-stack-3 matches frozen fixture",
+      "reopened probe configured-dot-stack-4 matches frozen fixture",
+      "reopened probe configured-dot-stack-5 matches frozen fixture",
+      "reopened probe configured-dot-stack-6 matches frozen fixture",
+      "reopened probe configured-dot-shift-control-1 matches frozen fixture",
+      "reopened probe configured-dot-shift-control-2 matches frozen fixture",
+      "reopened probe configured-dot-shift-control-3 matches frozen fixture",
+      "reopened probe configured-dot-shift-control-4 matches frozen fixture",
+      "reopened probe configured-dot-shift-control-5 matches frozen fixture",
+      "reopened probe configured-dot-shift-control-6 matches frozen fixture",
+      "reopened probe configured-box-mark-1 matches frozen fixture",
+      "reopened probe configured-box-mark-2 matches frozen fixture",
+      "reopened probe configured-box-mark-3 matches frozen fixture",
+      "reopened probe configured-box-mark-4 matches frozen fixture",
+      "reopened probe configured-box-mark-5 matches frozen fixture",
+      "reopened probe configured-box-mark-6 matches frozen fixture",
+      "reopened probe configured-box-mark-7 matches frozen fixture",
+      "reopened probe configured-box-mark-8 matches frozen fixture",
+      "reopened probe configured-box-mark-9 matches frozen fixture",
+      "reopened probe configured-box-gap-control-1 matches frozen fixture",
+      "reopened probe configured-box-gap-control-2 matches frozen fixture",
+      "reopened probe configured-box-gap-control-3 matches frozen fixture",
+      "reopened probe configured-box-gap-control-4 matches frozen fixture",
+      "reopened probe configured-box-gap-control-5 matches frozen fixture",
+      "reopened probe configured-box-gap-control-6 matches frozen fixture",
+      "exact visible action count",
+      "visible action 0 matches frozen fixture and timestamps",
+      "visible action 1 matches frozen fixture and timestamps",
+      "visible action 2 matches frozen fixture and timestamps",
+      "visible action 3 matches frozen fixture and timestamps",
+      "visible action 4 matches frozen fixture and timestamps",
+      "visible action 5 matches frozen fixture and timestamps",
+      "visible action 6 matches frozen fixture and timestamps",
+      "visible action 7 matches frozen fixture and timestamps",
+      "save-as-default original file bytes/hash",
+      "save-as-default original ID/revision",
+      "save-as-default original three sources and colors preserved",
+      "save-as-default exact persisted settings",
+      "applied original file bytes/hash",
+      "applied original ID/revision",
+      "applied original three sources and colors preserved",
+      "applied exact persisted settings",
+      "undo original file bytes/hash",
+      "undo original ID/revision",
+      "undo original three sources and colors preserved",
+      "undo exact persisted settings",
+      "redo original file bytes/hash",
+      "redo original ID/revision",
+      "redo original three sources and colors preserved",
+      "redo exact persisted settings",
+      "reopened original file bytes/hash",
+      "reopened original ID/revision",
+      "reopened original three sources and colors preserved",
+      "reopened exact persisted settings",
+      "default bytes unchanged across settings",
+      "configured saved/reopened bytes match",
+      "helpers read-only and agree"
+    ],
+    "defaultProbeCount": 82,
+    "settingsProbeCount": 164,
+    "visibleControlActions": 8,
+    "documents": [
+      {
+        "stage": "save-as-default",
+        "bytes": 1395,
+        "sha256": "71dd8ee53fb7e7b72aa228a375152ea7bcde6bde0a217f6eb3753249544aeb9a",
+        "documentID": "9D3CB776-D657-4105-A515-45416FED947F",
+        "revision": "6D7EE8F7-4D7F-4040-8FDB-AED2F23ADD8F"
+      },
+      {
+        "stage": "applied",
+        "bytes": 2038,
+        "sha256": "58a12db95fd410e69e11d66cc32294885f039dccdf5516f789f76b97e21c68b9",
+        "documentID": "9D3CB776-D657-4105-A515-45416FED947F",
+        "revision": "B17E4803-9BFF-4E55-8B04-4AE051E17587"
+      },
+      {
+        "stage": "undo",
+        "bytes": 2037,
+        "sha256": "3e34986cfd85c9f3ebd588348b360dc43eace3c4e2ae0a523821a5864d832462",
+        "documentID": "9D3CB776-D657-4105-A515-45416FED947F",
+        "revision": "CA5E1C5D-56CC-4207-A03C-087F8D6376F0"
+      },
+      {
+        "stage": "redo",
+        "bytes": 2038,
+        "sha256": "58a12db95fd410e69e11d66cc32294885f039dccdf5516f789f76b97e21c68b9",
+        "documentID": "9D3CB776-D657-4105-A515-45416FED947F",
+        "revision": "B17E4803-9BFF-4E55-8B04-4AE051E17587"
+      },
+      {
+        "stage": "reopened",
+        "bytes": 2038,
+        "sha256": "58a12db95fd410e69e11d66cc32294885f039dccdf5516f789f76b97e21c68b9",
+        "documentID": "9D3CB776-D657-4105-A515-45416FED947F",
+        "revision": "B17E4803-9BFF-4E55-8B04-4AE051E17587"
+      }
+    ],
+    "referenceHashes": {
+      "default": "2c64be25a8b62892bd680e976b2e1b74dd9154c1ecf9ddfddd374c4496a35217",
+      "settings": "98d0a7afae6aa0af799cbcbe7d7a76eeaab6fe15d8ecd371f4f8ea44b367bc9b"
+    },
+    "nativeRenderingReexecuted": false,
+    "rawPNGsIndependentlyRetrieved": false
+  },
+  "boundaries": {
+    "full358Acceptance": "pending",
+    "physicalMacAcceptance": "pending",
+    "physicalTrackpadAcceptance": "pending",
+    "finderSelectionVerification": "not-run",
+    "fullVisualReview": "pending",
+    "releaseGateExecuted": false,
+    "sourceDoesNotClaimLaterBuild69WasTested": true,
+    "previous15ddFailurePreserved": true,
+    "productOrTestSourceModified": false,
+    "newCIStarted": false
+  }
+}

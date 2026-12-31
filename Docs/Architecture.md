@@ -33,9 +33,22 @@ Ordinary numerical algorithms use binary64 and return convergence/residual
 information appropriate to the operation. Exact rationals preserve integer
 arithmetic through immutable GMP values behind a C ABI. MPFR supplies the real
 elementary functions used by the existing decimal evaluator; SymEngine supplies
-exact rational polynomial powers. These libraries are actually linked and their
+exact rational polynomial powers, and FLINT supplies ordinary rational-polynomial
+factorization through a typed C ABI. The factor bridge multiplies the complete
+content and factors back exactly before accepting a result. Equation solving
+reuses these factors with the original exact interval and domain checks and
+existing linear/quadratic methods; unresolved higher-degree factors still make
+the whole answer incomplete. Learning output records the verified factor identity
+without inventing the backend's internal derivation. These libraries are actually linked and their
 running versions are available in `capabilities.nativeMath`. They do not replace
 the parser, lexical function scopes, domain restrictions or extraneous-root checks.
+The exact conic path reuses those rational factors and an existing FLINT Sturm
+count for excluding irreducible factors with no real roots. It constructs only
+resolved linear/quadratic roots and checks both original equations exactly;
+unisolated higher-degree real roots are not reported as a complete point set.
+Normal quantiles use the integrated Arb `erfcinv` call with interval location
+and scale transformation before final binary64 projection. Subnormal normal
+tails use MPFR `erfc` without discarding a nonzero tail before scaling.
 High precision resolves original source definitions using outward-rounded real
 intervals. GMP preserves rational bounds; MPFR supplies directed elementary
 function bounds. Working precision increases until both endpoints round to the
@@ -62,7 +75,7 @@ quantile paths remain separate; see `DistributionMomentsAndInverseHyperbolic.md`
 
 Native sources, versions, hashes and license choices are locked in
 `ThirdParty/native-math.lock.json`; build and installed-library receipts record
-actual toolchains, ABI checks and relocations. GMP/MPFR shared libraries and
+actual toolchains, ABI checks and relocations. GMP/MPFR/FLINT shared libraries and
 their corresponding sources accompany the app. Python is a development/reference
 tool only. App/CLI/MCP calculations do not launch it or any other process.
 
@@ -151,9 +164,12 @@ The Xcode project builds the real Apple Silicon app and App Intents metadata.
 CI checks the portable engine separately from the macOS 27 SDK and actual app
 bundle. A portable executable named Axiom is not accepted as a Mac app.
 
-A complete release needs the 358-row scope ledger, actual native build and protocol
-results, real installation artifacts and physical Mac evidence. Neither source
-presence, CI process launch nor a desired frame rate counts as measured acceptance.
+The 358-row reference ledger tracks implementation, automated results and full
+acceptance independently. The first public trial permits publication before
+individual feature sign-off and physical Mac testing. Its release workflow
+verifies the actual ARM64 application and installation archives, packaged
+helper results, version, checksums, signature disclosures and public downloads.
+See [ReleaseValidation.md](ReleaseValidation.md) for the applicable policy.
 
 ## Structural accessibility and recognition evidence
 
@@ -176,3 +192,25 @@ the controlled SwiftMath resource adapter resolve that path for app and helper
 processes. Packaged processes never fall back to absolute development checkout
 paths. No resource symlinks are placed at the app root or in Helpers; the actual
 relocated executables exercise version, schema, native math and formula resources.
+
+## Evaluation lifetime and optional local explanations
+
+Each window owns a single SwiftUI task keyed by its document inputs and
+explicit refresh token. It publishes a computed snapshot only when its
+original input is still current. A file editor that preserved the revision
+but changed a variable must not leave the old result available for a new
+explanation.
+
+After opt-in and a separate button click the app sends the chosen source and
+verified result with its engine notes. The request follows the local
+[LM Studio compatible API](https://lmstudio.ai/docs/developer/openai-compat).
+An empty model field requests the local models list before sending the
+completion. The conventional localhost name is pinned to IPv4 loopback.
+Use an explicit IPv6 literal for an IPv6-only listener. Credentials and URL
+query components are not part of this interface. A
+[URLSession redirect delegate](https://developer.apple.com/documentation/foundation/urlsessiontaskdelegate)
+declines every redirect. The native client checks the actual response
+address, bounds received data at 1 MiB and displays suggestion text separately
+from transport errors. An explanation never enters the evaluation engine,
+undo history or workspace encoding. The local service is a separately
+configured application whose own behavior is outside Axiom.

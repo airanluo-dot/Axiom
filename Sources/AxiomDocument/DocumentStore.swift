@@ -7,12 +7,65 @@ import Glibc
 
 /// The same JSON codec and version validation are used by the app, CLI and MCP.
 public enum DocumentCodec {
+    // Inspect the header on the original decoder, before requiring any
+    // version-specific fields. An unknown schema may change the entire body.
+    private struct VersionedWorkspace: Decodable {
+        private enum Header: String, CodingKey { case schemaVersion }
+        let document: WorkspaceDocument
+
+        init(from decoder: Decoder) throws {
+            try Task.checkCancellation()
+            let header = try decoder.container(keyedBy: Header.self)
+            let version: Int
+            do { version = try header.decode(Int.self, forKey: .schemaVersion) }
+            catch is CancellationError { throw CancellationError() }
+            // Foundation can report a nonintegral JSON number with its
+            // internal conversion error before creating a DecodingError.
+            // Confine this mapping to the Int header read, never the body.
+            catch {
+                let reason = DocumentError.invalidVersionHeader
+                let mismatch = DecodingError.Context(codingPath: decoder.codingPath + [Header.schemaVersion],
+                                                     debugDescription: reason.localizedDescription,
+                                                     underlyingError: reason)
+                // Keep Codable's missing-key, null, and type distinctions.
+                switch error {
+                case DecodingError.keyNotFound(let key, _):
+                    throw DecodingError.keyNotFound(key, .init(codingPath: decoder.codingPath,
+                        debugDescription: reason.localizedDescription, underlyingError: reason))
+                case DecodingError.valueNotFound(let type, _): throw DecodingError.valueNotFound(type, mismatch)
+                case DecodingError.typeMismatch(let type, _): throw DecodingError.typeMismatch(type, mismatch)
+                default: throw DecodingError.dataCorrupted(mismatch)
+                }
+            }
+            guard version == WorkspaceDocument.currentSchemaVersion else {
+                throw DocumentError.unsupportedVersion(version)
+            }
+            document = try WorkspaceDocument(from: decoder)
+        }
+    }
+
+    /// Preserve the typed Swift error while exposing one stable diagnostic
+    /// to the adapters. A nested field also named schemaVersion is unrelated.
+    public static func versionDiagnostic(for error: Error) -> DocumentError? {
+        let context: DecodingError.Context
+        switch error {
+        case DecodingError.keyNotFound(_, let c), DecodingError.valueNotFound(_, let c),
+             DecodingError.typeMismatch(_, let c), DecodingError.dataCorrupted(let c):
+            context = c
+        default: return nil
+        }
+        guard let reason = context.underlyingError as? DocumentError,
+              case .invalidVersionHeader = reason else { return nil }
+        return reason
+    }
+
     public static func encode(_ document: WorkspaceDocument) throws -> Data {
         let encoder = JSONEncoder(); encoder.outputFormatting = [.prettyPrinted, .sortedKeys, .withoutEscapingSlashes]
         return try encoder.encode(document.validated())
     }
     public static func decode(_ data: Data) throws -> WorkspaceDocument {
-        let document = try JSONDecoder().decode(WorkspaceDocument.self, from: data).validated()
+        try Task.checkCancellation()
+        let document = try JSONDecoder().decode(VersionedWorkspace.self, from: data).document.validated()
         // Inspect original keys after the existing type/version/value checks;
         // re-encoding the decoded value would already have discarded them.
         try WorkspaceDocumentFields.check(data)
@@ -54,28 +107,48 @@ public struct DocumentStore: Sendable {
     /// The OS coordinator notifies native document presenters. The advisory lock also
     /// serializes command-line writers on systems without a file coordinator.
     private func saveLocked(_ document: WorkspaceDocument, to url: URL, expectedRevision: UUID?) throws -> WorkspaceDocument {
-        let lockURL = url.appendingPathExtension("lock")
-        let descriptor = open(lockURL.path, O_CREAT | O_RDWR, mode_t(0o600))
-        guard descriptor >= 0 else { throw DocumentError.invalid("Cannot open document writer lock") }
-        defer { _ = close(descriptor) }
-        guard flock(descriptor, LOCK_EX) == 0 else { throw DocumentError.invalid("Cannot acquire document writer lock") }
-        defer { _ = flock(descriptor, LOCK_UN) }
-        if FileManager.default.fileExists(atPath: url.path) {
-            let existing = try DocumentCodec.decode(Data(contentsOf: url))
-            guard let expectedRevision else { throw DocumentError.exists(url.path) }
-            guard existing.revision == expectedRevision else { throw DocumentError.conflict(expected: expectedRevision, actual: existing.revision) }
-        } else if expectedRevision != nil { throw DocumentError.missing(url.path) }
-        var saved = document; saved.revision = UUID()
-        try DocumentCodec.encode(saved).write(to: url, options: .atomic)
-        return saved
+        return try DocumentWriterLocks.withLocks(at: [url]) {
+            if FileManager.default.fileExists(atPath: url.path) {
+                let existing = try DocumentCodec.decode(Data(contentsOf: url))
+                guard let expectedRevision else { throw DocumentError.exists(url.path) }
+                guard existing.revision == expectedRevision else { throw DocumentError.conflict(expected: expectedRevision, actual: existing.revision) }
+            } else if expectedRevision != nil { throw DocumentError.missing(url.path) }
+            var saved = document; saved.revision = UUID()
+            try DocumentCodec.encode(saved).write(to: url, options: .atomic)
+            return saved
+        }
     }
-    public func list(in directory: URL, recursive: Bool = true) throws -> [URL] {
-        let values: [URL]
-        if recursive {
-            guard let enumerator = FileManager.default.enumerator(at: directory, includingPropertiesForKeys: [.isRegularFileKey], options: [.skipsHiddenFiles]) else { throw DocumentError.missing(directory.path) }
-            values = enumerator.compactMap { $0 as? URL }
-        } else { values = try FileManager.default.contentsOfDirectory(at: directory, includingPropertiesForKeys: nil, options: [.skipsHiddenFiles]) }
-        return values.filter { $0.pathExtension.lowercased() == "axiom" }.sorted { $0.path < $1.path }
+    /// Read directory metadata without decoding documents. A caller with an
+    /// authorized root resolves file links inside that root before inspecting
+    /// their type. A denied or broken alias is omitted, not followed.
+    public func list(in directory: URL, recursive: Bool = true,
+                     resolveAlias: ((URL) -> URL?)? = nil) throws -> [URL] {
+        try list(in: DirectoryListingRoot(directory), recursive: recursive, resolveAlias: resolveAlias)
+    }
+
+    package func list(in root: DirectoryListingRoot, recursive: Bool,
+                      resolveAlias: ((URL) -> URL?)?) throws -> [URL] {
+        let keys: Set<URLResourceKey> = [.isRegularFileKey, .isSymbolicLinkKey]
+        var result: [URL] = []
+        try root.enumerate(recursive: recursive, keys: keys) { entry, depth in
+            guard entry.pathExtension.lowercased() == "axiom" else { return }
+            let type = try entry.resourceValues(forKeys: keys)
+            if type.isSymbolicLink == true {
+                let destination: URL
+                if let resolveAlias {
+                    guard let authorized = resolveAlias(entry) else { return }
+                    destination = authorized
+                } else {
+                    destination = entry.resolvingSymlinksInPath()
+                }
+                guard let target = try? destination.resourceValues(forKeys: keys),
+                      target.isRegularFile == true, target.isSymbolicLink != true else { return }
+            } else if type.isRegularFile != true {
+                return
+            }
+            result.append(try root.reportedURL(for: entry, depth: depth))
+        }
+        return result.sorted { $0.path < $1.path }
     }
 }
 

@@ -51,12 +51,21 @@ public struct RecognitionLayoutCandidate: Codable, Equatable, Sendable, Identifi
     public var limitations: [String]
     public var requiresCorrection: Bool
     public var heuristicVersion: String
+    /// Present only for a separate, whole-drawing Core ML observation.
+    /// Such a candidate does not claim any PencilKit transcript ranges.
+    public var formulaEvidence: StrokeFormulaEvidence?
+    /// Nil for legacy geometric candidates. A supplementary formula candidate
+    /// explicitly identifies the model path instead of claiming PencilKit text.
+    public var source: String?
+    public var engineVersion: String?
     public init(id: String, kind: String, expression: String, latex: String, bounds: RecognitionBounds,
-                sourceTokenIDs: [String], sourceObservationIndices: [Int], evidence: [String], limitations: [String], sourceStrokeIDs: [UUID]? = nil) {
+                sourceTokenIDs: [String], sourceObservationIndices: [Int], evidence: [String], limitations: [String], sourceStrokeIDs: [UUID]? = nil,
+                source: String? = nil, engineVersion: String? = nil, heuristicVersion: String = "geometry-2") {
         self.id = id; self.kind = kind; self.expression = expression; self.latex = latex; self.bounds = bounds
         self.sourceTokenIDs = sourceTokenIDs; self.sourceObservationIndices = sourceObservationIndices
         self.sourceStrokeIDs = sourceStrokeIDs
-        self.evidence = evidence; self.limitations = limitations; requiresCorrection = true; heuristicVersion = "geometry-2"
+        self.evidence = evidence; self.limitations = limitations; requiresCorrection = true
+        self.heuristicVersion = heuristicVersion; self.source = source; self.engineVersion = engineVersion
     }
 }
 

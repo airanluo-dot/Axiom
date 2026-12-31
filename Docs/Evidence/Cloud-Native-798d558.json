@@ -1,0 +1,348 @@
+{
+  "sourceCommit": "798d558a7d150c069d8f28fb519886bc4e921160",
+  "sourceFingerprint": "5f56ed1b7b0131fa42318b17e0629d24fecaa25278542a58eaf1608065664485",
+  "environment": {
+    "system": "Darwin",
+    "machine": "arm64",
+    "platform": "macOS-27.0.1-arm64-arm-64bit-Mach-O",
+    "macos": "27.0.1",
+    "xcode": "Xcode 27.1\nBuild version 27A9275",
+    "sdk": "27.0",
+    "hw.model": "VirtualMac2,1",
+    "hw.memsize": "7516192768"
+  },
+  "studentInput": "typed Unicode",
+  "studentFlow": "passed",
+  "fileHashes": {
+    "IndependentWorkspace.axiom": "e0fe5de3105b91ef657a3c051c7a09590cecf0ca690dab4c17276b9d37690dc9",
+    "StudentWorkflow.axiom": "61ab127437e8da549ed0ab1b4bc2fd8e4758d3d5e60b1baac3a26a76432be7f0",
+    "DraggedPoint.axiom": "7e7545b3af13072392e0b4aded707f1e4635c7bb2f9e178b402ddd65f21f0363"
+  },
+  "attachmentFilesVerified": 55,
+  "attachmentSourceSHA256": "3e46be0e77a131c31ea540ecb5a9d92812c67631a46584f48c5571d50facda90",
+  "intersections": [
+    "交点，横坐标 -2，纵坐标 0，已证明",
+    "交点，横坐标 4，纵坐标 6，已证明"
+  ],
+  "canvasProbes": 57,
+  "originalAfterIndependentWindow": "passed",
+  "pointInteraction": {
+    "afterKeyboardMove": [
+      3.199999541,
+      4.000000311
+    ],
+    "afterMouseDrag": [
+      2.999999541,
+      4.000000311
+    ],
+    "afterRedo": [
+      3.199999541,
+      4.000000311
+    ],
+    "afterReopen": [
+      3.199999541,
+      4.000000311
+    ],
+    "afterUndo": [
+      1,
+      2
+    ],
+    "autosave": {
+      "evidence": "AutosaveResults.json",
+      "evidenceSHA256": "32ea1eadc61b5de03aba8684a587ec4b669b881ee4ba3c9dcb40eea65d8bcce1",
+      "status": "passed"
+    },
+    "canvasFrame": [
+      212,
+      315,
+      532,
+      393
+    ],
+    "commands": [
+      "mouse-hover",
+      "mouse-drag",
+      "right-arrow-trace",
+      "option-right-arrow",
+      "command-z",
+      "command-z",
+      "command-shift-z",
+      "command-shift-z",
+      "system-save-panel",
+      "system-open-panel"
+    ],
+    "coordinateCopy": {
+      "evidence": "PointCoordinateCopy.json",
+      "evidenceSHA256": "aee755bfcbe6034c693583bd557f07e8f2729d5b83e53704a0b037c77c67cbfc",
+      "status": "passed"
+    },
+    "documentPath": "/Users/runner/work/Axiom/Axiom/artifacts/native-student-ui/Documents/DraggedPoint.axiom",
+    "documentSHA256": "7e7545b3af13072392e0b4aded707f1e4635c7bb2f9e178b402ddd65f21f0363",
+    "firstSavedDocumentSHA256": "7e7545b3af13072392e0b4aded707f1e4635c7bb2f9e178b402ddd65f21f0363",
+    "input": "(1,2)",
+    "mouseTarget": [
+      3,
+      4
+    ],
+    "originalDocumentSHA256After": "61ab127437e8da549ed0ab1b4bc2fd8e4758d3d5e60b1baac3a26a76432be7f0",
+    "physicalTrackpadAcceptance": "pending",
+    "reopenedDocumentSHA256": "7e7545b3af13072392e0b4aded707f1e4635c7bb2f9e178b402ddd65f21f0363",
+    "screenPointTolerance": [
+      0.03761398496240601,
+      0.050910585241730276
+    ],
+    "sources": {
+      "dragged": "(2.9999995410890516, 4.000000310611482)",
+      "initial": "(1,2)",
+      "nudged": "(3.199999541089052, 4.000000310611482)"
+    },
+    "status": "passed",
+    "title": "交互点",
+    "viewport": [
+      -10,
+      10,
+      -10,
+      10
+    ]
+  },
+  "autosaveObservations": {
+    "status": "passed",
+    "documentPath": "/Users/runner/work/Axiom/Axiom/artifacts/native-student-ui/Documents/DraggedPoint.axiom",
+    "observationSHA256": {
+      "initial-save": "7e7545b3af13072392e0b4aded707f1e4635c7bb2f9e178b402ddd65f21f0363",
+      "disabled-autosave": "2c5e3aa45e0359e22d3d241e559313317670801177b04eaa618fbdc939dcf37e",
+      "restored-autosave": "7e7545b3af13072392e0b4aded707f1e4635c7bb2f9e178b402ddd65f21f0363",
+      "reopened": "7e7545b3af13072392e0b4aded707f1e4635c7bb2f9e178b402ddd65f21f0363"
+    },
+    "disabledObservedAfterEventSeconds": 12.293685833333257,
+    "restoredObservedAfterEventSeconds": 16.44292054166681,
+    "finalDocumentSHA256": "7e7545b3af13072392e0b4aded707f1e4635c7bb2f9e178b402ddd65f21f0363",
+    "allOtherDocumentFieldsPreserved": true,
+    "physicalMacAcceptance": "pending"
+  },
+  "pointAX": "StaticText, 0x7bbfb5f980, {{763.0, 146.0}, {242.0, 18.0}}, identifier: 'workspace.analysis.point', label: '平面点，x 等于 1，y 等于 2', value: (1, 2), Keyboard Focused",
+  "originalHover": "Hover AX label=二维数学图像，1 个图形分量, value=Optional(交互点，x 等于 1，y 等于 2), frame=(212.0, 315.0, 532.0, 393.0)",
+  "canvasAfterFocusMovedToInspector": "StaticText, 0x7bbfb1f0c0, {{212.0, 315.0}, {532.0, 393.0}}, identifier: 'workspace.plot2d.canvas', label: '二维数学图像，1 个图形分量', value: 尚未选择追踪点",
+  "readBackBothHelpers": "passed",
+  "statisticalFlow": {
+    "appPath": "/Users/runner/work/Axiom/Axiom/dist/Axiom.app",
+    "currentStep": "input-1",
+    "documentPath": "/Users/runner/work/Axiom/Axiom/artifacts/native-student-ui/Documents/StatisticalWorkflow.axiom",
+    "finderSelectionVerification": "not-run",
+    "fullVisualReview": "pending",
+    "inputMethod": "visible native formula source editor; synthesized keyboard events",
+    "inputs": [
+      {
+        "source": "histogram([-7,-7,-7,-6,-6,-5],1/2)",
+        "title": "统计直方图"
+      },
+      {
+        "source": "dotplot([0,0,1,1,1,2],1/2)",
+        "title": "统计点图"
+      },
+      {
+        "source": "boxplot([7/2,4,4,4,5,5,5,6,6,13/2,19/2])",
+        "title": "统计箱线图"
+      }
+    ],
+    "nativeUIExecuted": true,
+    "newDocumentCommand": "NSOpenPanel.NewDocumentButton",
+    "physicalMacAcceptance": "pending",
+    "schemaVersion": 1,
+    "status": "running",
+    "test": "testTypedStatisticalPlotsSaveAndReopen"
+  },
+  "nativeFormatCount": 12,
+  "svg": {
+    "measurements": {
+      "decoder": "AppKit NSImage(data:), also used by WorkspaceBlockCard",
+      "nativeUIImportExecuted": false,
+      "physicalMacAcceptance": false,
+      "results": [
+        {
+          "height": 240,
+          "interiorSamples": 36,
+          "maximumChannelDifference": 0,
+          "scale": 1,
+          "width": 320
+        },
+        {
+          "height": 480,
+          "interiorSamples": 36,
+          "maximumChannelDifference": 0,
+          "scale": 2,
+          "width": 640
+        }
+      ],
+      "schemaVersion": 1,
+      "scope": "Actual AppKit SVG decoding and raster comparison against an independently encoded original input PNG",
+      "source": "Docs/ValidationCases/FormatRoundtrip.json assets.svg",
+      "sourceSHA256": "3baee9cab462089ac30165a431b06d3bfc307edde2182fd93189055d7e7a6cc7"
+    },
+    "pngSHA256": {
+      "native-svg-decoded-1x.png": "3336b88b919c18704a154d70d3d6b6fb4cc16e23526d33e0f11101fd428776b9",
+      "native-svg-reference-input-1x.png": "5f3bea8fada18e39189ce80e2aad3a29c65d81ba328b9649e0c1c3b2dcea14fd",
+      "native-svg-decoded-2x.png": "deaefedf654bbce69612a08be5968998612efb03f204db4dc4c7421afcd2065d",
+      "native-svg-reference-input-2x.png": "baafa6ae6a22840fab1e2c1dccd08b91483cc4b042af7e6717123d25f3989f98"
+    }
+  },
+  "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52961519887",
+  "job": 163975243256,
+  "conclusion": "failure",
+  "physicalAcceptance": "pending",
+  "archives": [
+    {
+      "id": 18330360089,
+      "name": "Axiom-format-evidence-798d558a7d150c069d8f28fb519886bc4e921160",
+      "digest": "sha256:34088119cebf03f290bd299201262ca68b42fcd444c6833f3acd6fa8d5004ae8",
+      "size_in_bytes": 7474421,
+      "redownloadDigestVerified": true
+    },
+    {
+      "id": 18329402003,
+      "name": "Axiom-student-evidence-798d558a7d150c069d8f28fb519886bc4e921160",
+      "digest": "sha256:fd613aa1880262d587f3a77676b2a2db1da0c348971cba8b897e4d52df52a88f",
+      "size_in_bytes": 16630428,
+      "redownloadDigestVerified": true
+    },
+    {
+      "id": 18327949926,
+      "name": "Axiom-student-xcresults-798d558a7d150c069d8f28fb519886bc4e921160",
+      "digest": "sha256:4cfb67db54c24d0dfe128e68ca8b05c07aa6057ebfdda91b3ec4c6626fa60e9c",
+      "size_in_bytes": 164001514,
+      "redownloadDigestVerified": false
+    }
+  ],
+  "actualPointCopy": {
+    "status": "passed",
+    "evidenceSHA256": "aee755bfcbe6034c693583bd557f07e8f2729d5b83e53704a0b037c77c67cbfc",
+    "copiedText": "(1, 2)",
+    "copiedSHA256": "cf4dabed2ce0f4fc293425d4063a8c54df5e1164a6d4a6d85712e0f491ea08c8",
+    "pasteboardChangeCountBefore": 0,
+    "pasteboardChangeCountAfter": 1,
+    "testWrotePasteboard": false
+  },
+  "directoryNamesPerHelper": 14,
+  "fileOperationsPerHelper": 29,
+  "fileCases": 36,
+  "componentResults": {
+    "coordinated": {
+      "executed": 28,
+      "failed": 0
+    },
+    "point": {
+      "executed": 3,
+      "failed": 2
+    },
+    "inputs": {
+      "executed": 6,
+      "failed": 0
+    },
+    "audio": {
+      "executed": 5,
+      "failed": 0
+    }
+  },
+  "repeatedComponentFailure": "Expected NSAccessibilityElement but found NSAccessibilityReparentingCellProxy",
+  "advertisedCopy": {
+    "advertisedTypes": [
+      "NSStringPboardType"
+    ],
+    "bundleIdentifier": "com.apple.dt.xctest.tool",
+    "bundlePath": "/Applications/Xcode_27.1.app/Contents/Developer/usr/bin",
+    "editorString": "(1, 2)",
+    "executablePath": "/Applications/Xcode_27.1.app/Contents/Developer/usr/bin/xctest",
+    "legacyString": "(1, 2)",
+    "pasteboardTypes": [
+      "public.utf8-plain-text",
+      "NSStringPboardType"
+    ],
+    "processID": 16760,
+    "processName": "xctest",
+    "recordKind": "AXIOM_NATIVE_POINT_SELECTION",
+    "selection": "{0, 6}",
+    "stage": "advertised-native-selection",
+    "standardString": "(1, 2)",
+    "stringObjects": [
+      "(1, 2)"
+    ],
+    "writeSucceeded": true
+  },
+  "statisticalExecutionFailure": "Timed out while synthesizing the first histogram input event. XCUI stopped while the in-flight attachment still said running. The last visible input ended at the list closing bracket. No saved statistical file.",
+  "retainedSubset": {
+    "file": "Docs/Evidence/Cloud-Native-798d558.zip",
+    "sha256": "336509574333999eddab295524277a2710695ae656af8a9a7ec20b6460c94f33",
+    "files": {
+      "artifacts/native-student-ui/Attachments/768BFD9D-0859-4C6D-9A96-8AA9BDD9B7F0.json": "ec326b365918a3c94d14d6fce8b9e6d426057a1b12289905b5413d7f9651d2cc",
+      "artifacts/native-student-ui/Attachments/C92DCBB1-B4BF-490F-A030-194C840B3362.json": "3e46be0e77a131c31ea540ecb5a9d92812c67631a46584f48c5571d50facda90",
+      "artifacts/native-student-ui/Attachments/manifest.json": "525af6a2f9e373a582617c5777c31cfbd14af8701f14c6a31c00f486c3c85111",
+      "artifacts/native-student-ui/AutosaveResults.json": "32ea1eadc61b5de03aba8684a587ec4b669b881ee4ba3c9dcb40eea65d8bcce1",
+      "artifacts/native-student-ui/Documents/DraggedPoint.axiom": "7e7545b3af13072392e0b4aded707f1e4635c7bb2f9e178b402ddd65f21f0363",
+      "artifacts/native-student-ui/Documents/IndependentWorkspace.axiom": "e0fe5de3105b91ef657a3c051c7a09590cecf0ca690dab4c17276b9d37690dc9",
+      "artifacts/native-student-ui/Documents/StudentWorkflow.axiom": "61ab127437e8da549ed0ab1b4bc2fd8e4758d3d5e60b1baac3a26a76432be7f0",
+      "artifacts/native-student-ui/Logs/app-signature-verification.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "artifacts/native-student-ui/Logs/build-for-testing.log": "9ff5a3598d416ee909476b9ca595ab0586c1d85c1081e2aaf06cd66e4e07e24a",
+      "artifacts/native-student-ui/Logs/existing-app-processes.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "artifacts/native-student-ui/Logs/hw-memsize.log": "ae0cc22f5ea218082f5dec9c827424ea217b458c0891472d43332507e3435b13",
+      "artifacts/native-student-ui/Logs/hw-model.log": "89ec503a97fe44e0427f4b470006d152f8df0d2797f393363c46ecaf2d20ceaa",
+      "artifacts/native-student-ui/Logs/macos-version.log": "2035e21f9b58eea2c669f2bab5c2c90d87c1cdcb4dc8ccf96d8f25e64870ce9d",
+      "artifacts/native-student-ui/Logs/read-only-cli-mcp.log": "1933876206e82ec241078251d174339b69f143e361ca6730b19231cbdfc71b1b",
+      "artifacts/native-student-ui/Logs/sdk-version.log": "7b01c549928398a045692f24bcac7803b348524cdd76f21265b02984b2ba556a",
+      "artifacts/native-student-ui/Logs/test-without-building.log": "7dbe844e350c52d67eec6d448ed0b5c99c7c95c83d4f4d33388f9e596a99a8e8",
+      "artifacts/native-student-ui/Logs/xcode-version.log": "ee3fe26035862d2b9653c1a570be3eca4ee5be2815f0ce99ff2d8ffa3399e4c8",
+      "artifacts/native-student-ui/Logs/xcresult-attachments.log": "47293c75e3f2e7a4706946299459bc3142519550942ad460484d4261c26d11c4",
+      "artifacts/native-student-ui/Logs/xcresult-summary.log": "732f82af14981f171c3cb319f121a3514126bfc6561f2eeccacae0af5c7bb1e1",
+      "artifacts/native-student-ui/NativeStudentUIResults.json": "c06d6c02f89ec85501130be909fbfd67ca31d14655be3842d0fefb09227cb9f9",
+      "artifacts/native-student-ui/PointCoordinateCopy.json": "aee755bfcbe6034c693583bd557f07e8f2729d5b83e53704a0b037c77c67cbfc",
+      "artifacts/native-student-ui/ReadbackResults.json": "45589b2e279ef4f34ad723e1566e9c93541d9a323ae5f446d76a4b61a6efe59e",
+      "artifacts/native-student-ui/StatisticalUIResults.json": "8373b0723c792a70331b664cc44deb49a5636d1bf937ec32616bda7aca2a53c1",
+      "artifacts/native-student-ui/UIResults.json": "eacb4331bce2cf1589b84de9f839926a767f50e63ddd29f3e975b1710c0a005e",
+      "artifacts/student-application-build.log": "a49496bd02a992454a92f6d787894ddf94b41c6a1dfa26209bd47931ccb5910a",
+      "artifacts/native-source/native-tests.log": "564a0b8b4ce10556fa614b0a53bec68cc5ae85afb02c702e0d7d1e0a5aac302c",
+      "artifacts/native-source/tests-swift-testing.xml": "fd34d5b39e6017c433ec0e938f7020b5ad57bfa93cecb47b1b37d0b1e76d73a1",
+      "artifacts/rendering/NativeSVGImageResults.json": "724886f6e0ba197a5a7a2f4bcb0018a03ed2ca01a3e277747261547fde4c3558",
+      "artifacts/rendering/native-svg-decoded-1x.png": "3336b88b919c18704a154d70d3d6b6fb4cc16e23526d33e0f11101fd428776b9",
+      "artifacts/rendering/native-svg-decoded-2x.png": "deaefedf654bbce69612a08be5968998612efb03f204db4dc4c7421afcd2065d",
+      "artifacts/rendering/native-svg-reference-input-1x.png": "5f3bea8fada18e39189ce80e2aad3a29c65d81ba328b9649e0c1c3b2dcea14fd",
+      "artifacts/rendering/native-svg-reference-input-2x.png": "baafa6ae6a22840fab1e2c1dccd08b91483cc4b042af7e6717123d25f3989f98",
+      "artifacts/native-tone/native-tests.log": "e072ffd58c025d1ff5677eea16e6d6151a5830f550fbd0f798c0cd5a7786a549",
+      "artifacts/native-tone/tests-swift-testing.xml": "b282e1b9f2a492b9fb01b9be3b6bd93093a427bbbea388986a5c2ff5e214ede8",
+      "artifacts/native-tone/tests.xml": "eb8b6f0012b2bbe088720140274b2b9239b9836ecda78808e1820da58bf611f3",
+      "artifacts/native-readout/observations/16759-0EBA7418-E8FC-486F-8F7F-C8C8B4CE2682.json": "425b239b512f77ccd0045bd38d2a215f5f175633bd015897b8b218595cf5e2cd",
+      "artifacts/native-readout/observations/16759-319FFF6D-7428-46B9-9CA2-8A1C6CD46C33.json": "7444088902f67dc172135b69c66d903aea9907b0621204df5b053f1c69dad331",
+      "artifacts/native-readout/observations/16759-3504A735-9084-4097-850A-570F75142BA1.json": "02574ea17d6275ee85beed058d97f6ed316638916f22452bb91d07dd49fd3155",
+      "artifacts/native-readout/observations/16759-5C9E43C6-ED77-4CE5-AD18-3E1D73CF61F5.json": "ad7bb33ca5e8d020da5006caaf5ee12a27613ea331793d9e690c67d4cd2e6dcf",
+      "artifacts/native-readout/observations/16760-07412738-B6C8-4C6A-A250-148B877B18CE.json": "4df026d7338dd2a2c5d8d674142a40c9be28d932a698bd76f9bfb5ccbb257652",
+      "artifacts/native-readout/observations/16760-225B74B9-C827-4C4F-A796-80D5CFE3F9DB.json": "93b527f57a5869c445cf31d28dd46392492c7d4ab19f60fc7ccfcf3f0d6d83d0",
+      "artifacts/native-readout/observations/16760-BF7C4A90-C2C1-4CDC-B01D-DE035962077A.json": "1c874b94936b8d3202b48dcc7b45083509a67224dfd5e684a0b73cac485e886a",
+      "artifacts/native-readout/observations/16761-725EA5AE-478B-4A90-A119-9288A3B25470.json": "9da28588f23485a655414950fc689dd42af3173582716902abcd58f50ad3a411",
+      "artifacts/native-readout/observations/16761-ED509E05-0668-4222-89FF-C594FC44353F.json": "eed739f2d14263d756b7a6a027408826f28edc10746cc1f2a9948522f48e6964",
+      "artifacts/native-readout/readouts.log": "c2fa90e07cd8fa78b34e4fe408694689fe3e4d9caac21e6ef5ee2e838d14d76d",
+      "artifacts/native-readout/tests-swift-testing.xml": "a0d1fe64050289add5266b8aeaad13226da82cd90b7d1ca2d49f3414236c07a6",
+      "artifacts/native-readout/tests.xml": "448fc4749d97ba63c995abc88ddd3f228dcc6190f4e131c0a6e0103193cd8a97",
+      "artifacts/native-list/FileResults.json": "6292035177930e637118c1ba540144937e022eb6b225e8adea154fd7fce5b6e4",
+      "artifacts/native-list/ListingResults.json": "766cba7ab321fa8526553929ebba54b9203f749f7db45a4e5fa46366e3cecbea",
+      "artifacts/native-list/file-tests.log": "ea044c8dd3442a9961d2822c82db100c0243471e4b10d7aed7c0260ad33e6edc",
+      "artifacts/native-list/tests-swift-testing.xml": "eb70d8c4f928c2f1a8ec1c8fc0edb8f348814dac803a428f16e584e99fae281a",
+      "artifacts/native-list/tests.xml": "27f0f6732a815bde26fdcfc8b027afdac26c91562b523155a06d0cb2a0fccb39",
+      "artifacts/native-format-roundtrip/NativeResults.json": "9167c710135117a43a2b03cb765d4e731c198b07098527c461c92db9a4f389da",
+      "artifacts/native-test-host/20261231T121139.392547Z/Results.json": "63a0cdc223d3d5093d82a2c21913a41675cb30a2a6f7c4069e4173cb16d67e9d",
+      "artifacts/native-test-host/20261231T121139.392547Z/processes/host-13982.json": "74647b6b844e3618a43eaeeb2a4f4a3c74cae5497ec5a246211ef38e5396f1da",
+      "artifacts/native-test-host/20261231T121318.882003Z/Results.json": "62348a4d642813aa4cf768ae40ea748e526452d74297ba3ae92dcbeadcae46c7",
+      "artifacts/native-test-host/20261231T121318.882003Z/processes/host-16184.json": "e0eb4efd566d8bed48044b16c04e12e9e4fd5bf5c882bc7ead53884334ef56ad",
+      "artifacts/native-test-host/20261231T121318.882003Z/processes/host-16185.json": "65ddf8ed8b6fbfd46bcb4ba4894bc23f76948ca3631b2ef3ecafe8d2e6fc1272",
+      "artifacts/native-test-host/20261231T121318.882003Z/processes/host-16188.json": "4be3325bb8984c2962bd915ccef96f8b8c280f74f7c451e31423c07cf00a6949",
+      "artifacts/native-test-host/20261231T121318.882003Z/processes/host-16189.json": "10274b7121623a10f102c0f2606ee89d4765e0ef9db864d6e231e7fff318702e",
+      "artifacts/native-test-host/20261231T121318.882003Z/processes/host-16190.json": "bd87935a018b7e0f3a1b781f779f84b72bc2f42902d6d08e109dc5d7f903e25e",
+      "artifacts/native-test-host/20261231T121318.882003Z/processes/host-16191.json": "7d081864e134e6ba841c427aa2a1453fdd8b0c040082b6e891b6946235749850",
+      "artifacts/native-test-host/20261231T121318.882003Z/processes/host-16192.json": "27e15a847356bce6c899061d6f70c612c999a03642ef1b4c4d5717e50322d9c6",
+      "artifacts/native-test-host/20261231T121318.882003Z/processes/host-16193.json": "6d8424c2e9699aeacb503d3477321d1a737275b7c29037b1e31d24a5f5a735ed",
+      "artifacts/native-test-host/20261231T121318.882003Z/processes/host-16194.json": "4c774caaa6cfee79aa39cd703a1fc45054859941cea3d72cc2626e1dd13114a2",
+      "artifacts/native-test-host/20261231T121416.431580Z/Results.json": "38cd32acffe9ec47289e36747dd052067646f05892dbc81143307c5a0749247e",
+      "artifacts/native-test-host/20261231T121416.431580Z/processes/host-16838.json": "de75762e8aa6640304a9ff4c721c570336ea98ad4d88d36a9d3ab6aeacc1cbb3",
+      "artifacts/native-test-host/20261231T121426.444713Z/Results.json": "e16751730be76555fab4521595e44c14993b3b5163e60beb2c5feb7ab0924b34",
+      "artifacts/native-test-host/20261231T121426.444713Z/processes/host-17632.json": "7bb1938f3ebb28f6fdb57cc57acbca0165c64bf7f32ea6b90fbdf1061b178711",
+      ".native-math/BuildReceipt.json": "28ae2e782f22e0e82f462c3af9adfcb143bac3364440c9e39b518b94439fbbc9"
+    },
+    "scope": "Original checked bytes. Screenshots and AX text remain inside each original JSON envelope. Duplicate images and text, standalone native libraries and OS diagnostics are omitted. The separate format archive was checked independently."
+  }
+}

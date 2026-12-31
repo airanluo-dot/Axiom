@@ -1,0 +1,332 @@
+{
+  "schemaVersion": 1,
+  "kind": "independent readback of native file-management and listing evidence",
+  "sourceCommit": "a69bcfdc99dcaf49ec16880004b7a2e6daa4f4a3",
+  "sourceFingerprint": "68cade03f302efd115a49a379a32b1e2ba73f1253ad02ef01f855c5744a7377c",
+  "version": {
+    "major": 0,
+    "minor": 1,
+    "patch": 0,
+    "prerelease": [
+      "beta",
+      "1"
+    ],
+    "build": 68,
+    "product": "Axiom",
+    "marketing": "0.1.0",
+    "semver": "0.1.0-beta.1",
+    "tag": "v0.1.0-beta.1",
+    "title": "Axiom 0.1.0 Beta 1",
+    "channel": "beta"
+  },
+  "platform": "macOS-27.0.1-arm64-arm-64bit-Mach-O",
+  "binarySHA256": {
+    "axiom": "3590c913e47cba0771e01c2236a98752257dee7570e0a39cbb4eee9fbf5d2165",
+    "axiom-mcp": "69779a587df1f263b4054751030cd1a8595f471d725c32142b325b348fa8c2a9"
+  },
+  "runID": 52971447946,
+  "jobID": 164008168893,
+  "originalReport": {
+    "path": "Docs/Evidence/Cloud-Early-a69bcfd.json",
+    "gitBlob": "e907afce289c991868a9410006d02d844306404e",
+    "url": "https://github.com/airanluo-dot/Axiom/blob/91436f020721b4501ebf97203dd367407fec47cb/Docs/Evidence/Cloud-Early-a69bcfd.json"
+  },
+  "originalArchive": {
+    "path": "Docs/Evidence/Cloud-Early-a69bcfd.zip",
+    "gitBlob": "4a7959557cf0d3eb00249a8251528e269420f3c8",
+    "url": "https://github.com/airanluo-dot/Axiom/blob/91436f020721b4501ebf97203dd367407fec47cb/Docs/Evidence/Cloud-Early-a69bcfd.zip",
+    "artifactID": 18332798442,
+    "bytes": 138261,
+    "sha256": "6721693313598a4d86fba6f5c77baa5e4efd4d60be8c968f7f30e77002157f79",
+    "matchesOfficialArtifactBytesAndSHA256": true,
+    "members": 58
+  },
+  "selectedOriginalMembers": [
+    {
+      "path": "native-list/FileResults.json",
+      "bytes": 915780,
+      "sha256": "047fb643bce302f31027738cfc837ea6f9f7576dc2ed2a2c43b60c9accc307a0"
+    },
+    {
+      "path": "native-list/ListingResults.json",
+      "bytes": 135621,
+      "sha256": "9cf61d5975fa59416562ad65e4559262c52875d7614003e9af5a49d01d191085"
+    },
+    {
+      "path": "native-list/file-tests.log",
+      "bytes": 10165,
+      "sha256": "59cbe1c71fc7a3db7b3a22544b846b830867fc25b6c580c3fe03286ec8b53ebd"
+    },
+    {
+      "path": "native-list/tests-swift-testing.xml",
+      "bytes": 971,
+      "sha256": "8f6b4478057148fcb9b416a87410d7aef0b3b91110b18b182d59db508bec3e3b"
+    },
+    {
+      "path": "native-list/tests.xml",
+      "bytes": 5114,
+      "sha256": "1e7bd7af8ae5b108caaec5e38ef26258b0d683ee282ab1cfab02d3ac01bf0a76"
+    }
+  ],
+  "xctest": {
+    "path": "native-list/tests.xml",
+    "unique": 31,
+    "cases": 31,
+    "failure": 0,
+    "error": 0,
+    "skipped": 0,
+    "validTimes": true,
+    "identities": [
+      "AxiomDocumentTests.CoordinatedPathTests/testCoordinatedMoveNotifiesTheRegisteredPresenterOfTheActualNewFile",
+      "AxiomDocumentTests.CoordinatedPathTests/testMissingParentHasAStableDomainErrorAndIsNotCreated",
+      "AxiomDocumentTests.CoordinatedPathTests/testResultsKeepEquivalentParentSpellingsButFollowSourceFiles",
+      "AxiomDocumentTests.DocumentFileOperationsTests/testCancelledDirectoryListingDoesNotReturnPartialResults",
+      "AxiomDocumentTests.DocumentFileOperationsTests/testCopyPreservesOriginalBytesIdentityAndRevision",
+      "AxiomDocumentTests.DocumentFileOperationsTests/testCopyAndSaveShareDestinationExclusion",
+      "AxiomDocumentTests.DocumentFileOperationsTests/testDanglingDestinationLinkIsAnExistingEntryForEveryCreation",
+      "AxiomDocumentTests.DocumentFileOperationsTests/testDirectoryCreationAndFileTypeFailuresRetainExistingItems",
+      "AxiomDocumentTests.DocumentFileOperationsTests/testExistingDestinationsAreNeverOverwritten",
+      "AxiomDocumentTests.DocumentFileOperationsTests/testRenameAndMovePreserveOriginalBytesAndReopen",
+      "AxiomDocumentTests.DocumentFileOperationsTests/testSourceAliasesUseExistingPathResolution",
+      "AxiomDocumentTests.DocumentFileOperationsTests/testSamePathOperationsAreRejectedWithoutChangingDocument",
+      "AxiomDocumentTests.DocumentFileOperationsTests/testStaleCopyAndMoveDoNotCreateDestinationOrChangeSource",
+      "AxiomDocumentTests.DocumentFileOperationsTests/testTypedListingsPreserveHiddenAndLinkSemantics",
+      "AxiomDocumentTests.DocumentFileOperationsTests/testTrashUsesNativeServiceOrExplicitUnsupportedError",
+      "AxiomDocumentTests.DocumentListingTests/testEmptyDirectoryReturnsEmptyInBothModes",
+      "AxiomDocumentTests.DocumentListingTests/testFileSymlinkRetainsItsNameWithoutFollowingDirectoryLinks",
+      "AxiomDocumentTests.DocumentListingTests/testHiddenFilesAndDirectoriesKeepExistingEnumerationSemantics",
+      "AxiomDocumentTests.DocumentListingTests/testListingDoesNotDecodeAnInProgressRegularDocument",
+      "AxiomDocumentTests.DocumentListingTests/testMissingDirectoryStillThrowsInNonrecursiveMode",
+      "AxiomDocumentTests.DocumentListingTests/testRecursiveReturnsDescendantsWithoutDocumentNamedDirectories",
+      "AxiomDocumentTests.DocumentListingTests/testNonrecursiveReturnsFilesWithoutDirectoriesNamedAxiom",
+      "AxiomAutomationTests.FileOperationsTests/testAsyncBatchUsesSharedFileOperationsAndKeepsIndependentFailures",
+      "AxiomAutomationTests.DocumentListScopeTests/testOnlyUsableAliasesAreReturnedAndDepthIsExplicit",
+      "AxiomAutomationTests.DocumentListScopeTests/testCancellationPreventsEnumeration",
+      "AxiomAutomationTests.FileOperationsTests/testFileToolsPublishActualRequiredFieldsAndResultSchemas",
+      "AxiomAutomationTests.FileOperationsTests/testSharedFileOperationsResolveBothPathsInsideTheConfiguredRoot",
+      "AxiomAutomationTests.ListedPathSpellingTests/testDirectoryEntriesKeepTheSelectedNameAndReportLinkTypes",
+      "AxiomAutomationTests.ListedPathSpellingTests/testDirectReaderKeepsTheRequestedParentAndTheAliasName",
+      "AxiomAutomationTests.ListedPathSpellingTests/testRetargetedRootDoesNotPublishPathsOutsideTheOriginalAuthorization",
+      "AxiomAutomationTests.ListedPathSpellingTests/testScopedReaderDoesNotRewriteAbsoluteOrRelativeDirectoryNames"
+    ]
+  },
+  "swiftTestingNote": "The companion native-list/tests-swift-testing.xml contains zero test cases and is not counted as another successful suite.",
+  "fileProtocols": [
+    {
+      "protocol": "CLI",
+      "caseCount": 36,
+      "passedCount": 36,
+      "passed": true,
+      "verificationIssues": [],
+      "everyCasePassed": true,
+      "uniqueCaseIDs": 36,
+      "executionCount": 36,
+      "allExecutionStderrEmpty": true,
+      "allExecutionExitCodesZero": true
+    },
+    {
+      "protocol": "MCP",
+      "caseCount": 36,
+      "passedCount": 36,
+      "passed": true,
+      "verificationIssues": [],
+      "everyCasePassed": true,
+      "uniqueCaseIDs": 36,
+      "executionCount": 36,
+      "allExecutionStderrEmpty": true,
+      "allExecutionExitCodesZero": true
+    }
+  ],
+  "listingProtocols": [
+    {
+      "protocol": "CLI",
+      "caseCount": 14,
+      "passedCount": 14,
+      "passed": true,
+      "verificationIssues": [],
+      "everyCasePassed": true,
+      "uniqueCaseIDs": 14,
+      "executionCount": 2,
+      "allExecutionStderrEmpty": true,
+      "allExecutionExitCodesZero": true
+    },
+    {
+      "protocol": "MCP",
+      "caseCount": 14,
+      "passedCount": 14,
+      "passed": true,
+      "verificationIssues": [],
+      "everyCasePassed": true,
+      "uniqueCaseIDs": 14,
+      "executionCount": 2,
+      "allExecutionStderrEmpty": true,
+      "allExecutionExitCodesZero": true
+    }
+  ],
+  "scopedAliases": {
+    "CLI": {
+      "passed": true,
+      "verificationIssues": [],
+      "exitCode": 0,
+      "stderr": ""
+    },
+    "MCP": {
+      "passed": true,
+      "verificationIssues": [],
+      "exitCode": 0,
+      "stderr": ""
+    }
+  },
+  "selectedRootAliases": {
+    "CLI": {
+      "passed": true,
+      "verificationIssues": [],
+      "exitCode": 0,
+      "stderr": ""
+    },
+    "MCP": {
+      "passed": true,
+      "verificationIssues": [],
+      "exitCode": 0,
+      "stderr": ""
+    }
+  },
+  "nativeTrashExecuted": true,
+  "nativeTrash": [
+    {
+      "protocol": "CLI",
+      "request": {
+        "operation": "document.trash",
+        "arguments": {
+          "path": "/private/var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/axiom-file-management-cli-z2xd9ixm/workspace/trash.axiom",
+          "expectedRevision": "6F54F4CE-81D5-43C9-A7A4-18597DB9284D"
+        }
+      },
+      "output": {
+        "document": {
+          "blocks": [],
+          "id": "21EDA4B8-6754-4DE2-9054-0334032F5568",
+          "mode": "learning",
+          "revision": "6F54F4CE-81D5-43C9-A7A4-18597DB9284D",
+          "schemaVersion": 1,
+          "settings": {
+            "angleMode": "radians",
+            "precision": 15,
+            "showGrid": true,
+            "xMax": 10,
+            "xMin": -10,
+            "yMax": 10,
+            "yMin": -10,
+            "zMax": 10,
+            "zMin": -10
+          },
+          "title": "Temporary Trash control",
+          "variables": {}
+        },
+        "path": "/Users/runner/.Trash/trash.axiom",
+        "source": "/private/var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/axiom-file-management-cli-z2xd9ixm/workspace/trash.axiom",
+        "trashed": true
+      },
+      "passed": true,
+      "issues": [],
+      "sourceBefore": {
+        "kind": "file",
+        "bytes": 436,
+        "sha256": "c0d01a9dfaf74892d305e45e08c8e87bef9e4e820447f23a635b7c309e478feb"
+      },
+      "sourceAbsentAfter": true,
+      "observed": {
+        "nativeTrashExecuted": true,
+        "resultingItemURL": "/Users/runner/.Trash/trash.axiom",
+        "sha256": "c0d01a9dfaf74892d305e45e08c8e87bef9e4e820447f23a635b7c309e478feb"
+      },
+      "cleanup": [
+        {
+          "from": "/Users/runner/.Trash/trash.axiom",
+          "to": "/private/var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/axiom-file-management-cli-z2xd9ixm/workspace/trash.axiom",
+          "restored": true,
+          "purpose": "Restore only this synthetic Trash fixture for temporary-directory cleanup.",
+          "verifiedDestination": {
+            "device": 16777230,
+            "inode": 2404634,
+            "bytes": 436,
+            "sha256": "c0d01a9dfaf74892d305e45e08c8e87bef9e4e820447f23a635b7c309e478feb"
+          }
+        }
+      ]
+    },
+    {
+      "protocol": "MCP",
+      "request": {
+        "operation": "document.trash",
+        "arguments": {
+          "path": "/private/var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/axiom-file-management-mcp-36cw9yr2/workspace/trash.axiom",
+          "expectedRevision": "53BBD9F4-717F-4666-A061-7BB502028A85"
+        }
+      },
+      "output": {
+        "document": {
+          "blocks": [],
+          "id": "B5021829-447B-45F9-942E-EA68AB7EACD2",
+          "mode": "learning",
+          "revision": "53BBD9F4-717F-4666-A061-7BB502028A85",
+          "schemaVersion": 1,
+          "settings": {
+            "angleMode": "radians",
+            "precision": 15,
+            "showGrid": true,
+            "xMax": 10,
+            "xMin": -10,
+            "yMax": 10,
+            "yMin": -10,
+            "zMax": 10,
+            "zMin": -10
+          },
+          "title": "Temporary Trash control",
+          "variables": {}
+        },
+        "path": "/Users/runner/.Trash/trash.axiom",
+        "source": "/private/var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/axiom-file-management-mcp-36cw9yr2/workspace/trash.axiom",
+        "trashed": true
+      },
+      "passed": true,
+      "issues": [],
+      "sourceBefore": {
+        "kind": "file",
+        "bytes": 436,
+        "sha256": "fa6db3ff0a1896d9f25abb03441887170ed9d166a5de2b0616a98da6f57b4f61"
+      },
+      "sourceAbsentAfter": true,
+      "observed": {
+        "nativeTrashExecuted": true,
+        "resultingItemURL": "/Users/runner/.Trash/trash.axiom",
+        "sha256": "fa6db3ff0a1896d9f25abb03441887170ed9d166a5de2b0616a98da6f57b4f61"
+      },
+      "cleanup": [
+        {
+          "from": "/Users/runner/.Trash/trash.axiom",
+          "to": "/private/var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/axiom-file-management-mcp-36cw9yr2/workspace/trash.axiom",
+          "restored": true,
+          "purpose": "Restore only this synthetic Trash fixture for temporary-directory cleanup.",
+          "verifiedDestination": {
+            "device": 16777230,
+            "inode": 2404683,
+            "bytes": 436,
+            "sha256": "fa6db3ff0a1896d9f25abb03441887170ed9d166a5de2b0616a98da6f57b4f61"
+          }
+        }
+      ]
+    }
+  ],
+  "recommendation": {
+    "requirementID": "AGENT-012",
+    "automatedVerification": "partial_pass",
+    "acceptance": "pending",
+    "reason": "The actual packaged CLI/MCP and Darwin file operations now pass these preserved cases. Keep earlier 798 failures and pending Finder, broader workflows and physical acceptance."
+  },
+  "noProductReexecution": true,
+  "newCIStarted": false,
+  "coverageModified": false,
+  "physicalMacAcceptance": "pending",
+  "full358Acceptance": "pending"
+}

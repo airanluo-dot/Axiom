@@ -76,6 +76,10 @@ public enum TestAlternative: String, Codable, Sendable { case twoSided, less, gr
 public struct HypothesisTestResult: Codable, Sendable {
     public let statistic: Double
     public let pValue: Double
+    /// Optional for serialized results from earlier builds. Every freshly
+    /// calculated test carries both tails independently of its alternative.
+    public let leftPValue: Double?
+    public let rightPValue: Double?
     public let degreesOfFreedom: Double?
     public let standardError: Double?
     public let alternative: TestAlternative
@@ -83,6 +87,28 @@ public struct HypothesisTestResult: Codable, Sendable {
     public let nullValue: Double?
     public let confidenceInterval: ConfidenceInterval?
     public let method: String
+
+    init(statistic: Double, distribution: Distribution, degreesOfFreedom: Double?, standardError: Double?,
+         alternative: TestAlternative, estimate: Double?, nullValue: Double?,
+         confidenceInterval: ConfidenceInterval?, method: String) throws {
+        let left = try Statistics.pValue(statistic, distribution: distribution, alternative: .less)
+        let right = try Statistics.pValue(statistic, distribution: distribution, alternative: .greater)
+        switch alternative {
+        case .less: pValue = left
+        case .greater: pValue = right
+        case .twoSided: pValue = try Statistics.pValue(statistic, distribution: distribution, alternative: .twoSided)
+        }
+        self.statistic = statistic
+        leftPValue = left
+        rightPValue = right
+        self.degreesOfFreedom = degreesOfFreedom
+        self.standardError = standardError
+        self.alternative = alternative
+        self.estimate = estimate
+        self.nullValue = nullValue
+        self.confidenceInterval = confidenceInterval
+        self.method = method
+    }
 }
 
 public enum Statistics {
@@ -118,35 +144,23 @@ public enum Statistics {
     public static func covariance(_ x: [Double], _ y: [Double], sample: Bool = true) throws -> Double {
         try validatePair(x, y)
         if sample && x.count < 2 { throw NumericsError.invalidArgument("Sample covariance requires two observations.") }
-        let xm = try summary(x).mean, ym = try summary(y).mean
-        let total = zip(x, y).reduce(0.0) { $0 + ($1.0 - xm) * ($1.1 - ym) }
-        let result = total / Double(x.count - (sample ? 1 : 0))
-        guard result.isFinite else { throw NumericsError.nonFiniteResult }
-        return result
+        let result = try ListStatistics.covariance(ListStatistics.exactValues(x), ListStatistics.exactValues(y), sample: sample)
+        return try MathValue.exact(result).requireReal()
     }
     public static func correlation(_ x: [Double], _ y: [Double]) throws -> Double {
-        try validatePair(x, y)
-        guard x.count >= 2 else { throw NumericsError.invalidArgument("Correlation requires at least two paired observations.") }
-        func scaledOffsets(_ values: [Double]) -> [Double] {
-            let scale = values.map(abs).max() ?? 0, origin = values[0]
-            if scale == 0 { return Array(repeating: 0, count: values.count) }
-            return values.map { value in
-                let difference = value - origin
-                return difference.isFinite ? difference / scale : value / scale - origin / scale
-            }
-        }
-        let a = scaledOffsets(x), b = scaledOffsets(y)
-        let am = a.reduce(0, +) / Double(a.count), bm = b.reduce(0, +) / Double(b.count)
-        var aa = 0.0, bb = 0.0, ab = 0.0
-        for (u, v) in zip(a, b) { let du = u - am, dv = v - bm; aa += du * du; bb += dv * dv; ab += du * dv }
-        guard aa > 0, bb > 0 else { throw NumericsError.invalidArgument("Correlation requires two nonconstant samples.") }
-        let result = ab / sqrt(aa) / sqrt(bb)
-        guard result.isFinite else { throw NumericsError.nonFiniteResult }
-        return min(1, max(-1, result))
+        try pairedCorrelation(x, y, ranks: false)
     }
     public static func spearmanCorrelation(_ x: [Double], _ y: [Double]) throws -> Double {
+        try pairedCorrelation(x, y, ranks: true)
+    }
+    private static func pairedCorrelation(_ x: [Double], _ y: [Double], ranks: Bool) throws -> Double {
         try validatePair(x, y)
-        return try correlation(ranks(x), ranks(y))
+        guard x.count >= 2 else { throw NumericsError.invalidArgument("Correlation requires at least two paired observations.") }
+        do {
+            return try ListStatistics.correlation(ListStatistics.exactValues(x), ListStatistics.exactValues(y), ranks: ranks)
+        } catch MathError.domain {
+            throw NumericsError.invalidArgument("Correlation requires two nonconstant samples.")
+        }
     }
 
     public static func linearRegression(x: [Double], y: [Double]) throws -> RegressionResult {
@@ -215,38 +229,48 @@ public enum Statistics {
     }
 
     public static func zTest(_ sample: [Double], populationMean: Double, populationStandardDeviation: Double, alternative: TestAlternative = .twoSided, confidence: Double = 0.95) throws -> HypothesisTestResult {
-        let summary = try inferenceMoments(sample, standardDeviation: false)
-        return try zTest(count: summary.count, mean: summary.mean, populationMean: populationMean, populationStandardDeviation: populationStandardDeviation, alternative: alternative, confidence: confidence)
+        try meanTest(MeanTestSample(observations: sample, populationStandardDeviation: populationStandardDeviation),
+                     nullValue: populationMean, alternative: alternative, confidence: confidence)
     }
 
     public static func tTest(_ sample: [Double], populationMean: Double, alternative: TestAlternative = .twoSided, confidence: Double = 0.95) throws -> HypothesisTestResult {
-        let summary = try inferenceMoments(sample, standardDeviation: true)
-        guard let deviation = summary.standardDeviation else { throw NumericsError.invalidArgument("A t test requires at least two observations.") }
-        return try tTest(count: summary.count, mean: summary.mean, sampleStandardDeviation: deviation, populationMean: populationMean, alternative: alternative, confidence: confidence)
+        try meanTest(MeanTestSample(observations: sample),
+                     nullValue: populationMean, alternative: alternative, confidence: confidence)
     }
 
     public static func twoSampleTTest(_ first: [Double], _ second: [Double], nullDifference: Double = 0, equalVariances: Bool = false, alternative: TestAlternative = .twoSided, confidence: Double = 0.95) throws -> HypothesisTestResult {
-        let a = try inferenceMoments(first, standardDeviation: true), b = try inferenceMoments(second, standardDeviation: true)
-        guard let firstSD = a.standardDeviation, let secondSD = b.standardDeviation else { throw NumericsError.invalidArgument("Two-sample t tests require at least two observations in each sample.") }
-        return try twoSampleTTest(firstCount: a.count, firstMean: a.mean, firstSampleSD: firstSD, secondCount: b.count, secondMean: b.mean, secondSampleSD: secondSD, nullDifference: nullDifference, equalVariances: equalVariances, alternative: alternative, confidence: confidence)
+        try meanTest(MeanTestSample(observations: first), MeanTestSample(observations: second),
+                     nullValue: nullDifference, equalVariances: equalVariances, alternative: alternative, confidence: confidence)
     }
 
     public static func pairedTTest(_ first: [Double], _ second: [Double], nullDifference: Double = 0, alternative: TestAlternative = .twoSided, confidence: Double = 0.95) throws -> HypothesisTestResult {
         try validatePair(first, second)
-        return try tTest(zip(first, second).map { $0.0 - $0.1 }, populationMean: nullDifference, alternative: alternative, confidence: confidence)
+        let differences = try zip(first, second).map { a, b -> Rational in
+            try Task.checkCancellation()
+            return try Rational(exactBinary64: a) - Rational(exactBinary64: b)
+        }
+        return try meanTest(MeanTestSample(values: differences),
+                            nullValue: nullDifference, alternative: alternative, confidence: confidence)
     }
 
     public static func twoSampleZTest(_ first: [Double], _ second: [Double], firstPopulationSD: Double, secondPopulationSD: Double, nullDifference: Double = 0, alternative: TestAlternative = .twoSided, confidence: Double = 0.95) throws -> HypothesisTestResult {
-        let a = try inferenceMoments(first, standardDeviation: false), b = try inferenceMoments(second, standardDeviation: false)
-        return try twoSampleZTest(firstCount: a.count, firstMean: a.mean, firstPopulationSD: firstPopulationSD, secondCount: b.count, secondMean: b.mean, secondPopulationSD: secondPopulationSD, nullDifference: nullDifference, alternative: alternative, confidence: confidence)
+        try meanTest(MeanTestSample(observations: first, populationStandardDeviation: firstPopulationSD),
+                     MeanTestSample(observations: second, populationStandardDeviation: secondPopulationSD),
+                     nullValue: nullDifference, alternative: alternative, confidence: confidence)
     }
 
     public static func proportionZTest(successes: Int, trials: Int, nullProportion: Double, alternative: TestAlternative = .twoSided, confidence: Double = 0.95) throws -> HypothesisTestResult {
         try validateProportion(successes: successes, trials: trials); try validateConfidence(confidence)
         guard nullProportion > 0, nullProportion < 1 else { throw NumericsError.invalidArgument("The null proportion must be strictly between zero and one.") }
-        let estimate = Double(successes) / Double(trials), se = sqrt(nullProportion * (1 - nullProportion) / Double(trials))
-        let statistic = (estimate - nullProportion) / se
-        return HypothesisTestResult(statistic: statistic, pValue: try pValue(statistic, distribution: .normal(mean: 0, standardDeviation: 1), alternative: alternative), degreesOfFreedom: nil, standardError: se, alternative: alternative, estimate: estimate, nullValue: nullProportion, confidenceInterval: try proportionInterval(successes: successes, trials: trials, confidence: confidence), method: "One-proportion normal approximation z test; Wilson confidence interval")
+        let n = Rational(Int64(trials)), p = try Rational(exactBinary64: nullProportion)
+        let estimate = try Rational(Int64(successes)).divided(by: n)
+        let variance = try (p * (1 - p)).divided(by: n)
+        let (se, statistic) = try standardize(estimate: estimate, nullValue: nullProportion, variance: variance)
+        return try HypothesisTestResult(statistic: statistic, distribution: .normal(mean: 0, standardDeviation: 1),
+            degreesOfFreedom: nil, standardError: se, alternative: alternative,
+            estimate: estimate.binary64(), nullValue: nullProportion,
+            confidenceInterval: proportionInterval(successes: successes, trials: trials, confidence: confidence),
+            method: "One-proportion normal approximation z test; Wilson confidence interval")
     }
 
     public static func twoProportionZTest(firstSuccesses: Int, firstTrials: Int, secondSuccesses: Int, secondTrials: Int, alternative: TestAlternative = .twoSided, confidence: Double = 0.95) throws -> HypothesisTestResult {
@@ -255,49 +279,21 @@ public enum Statistics {
 
     public static func proportionInterval(successes: Int, trials: Int, confidence: Double = 0.95) throws -> ConfidenceInterval {
         try validateProportion(successes: successes, trials: trials); try validateConfidence(confidence)
-        let n = Double(trials), p = Double(successes) / n, z = try -Distribution.normal(mean: 0, standardDeviation: 1).quantile((1 - confidence) / 2)
-        let denominator = 1 + z * z / n, center = (p + z * z / (2 * n)) / denominator
-        let radius = z * sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / denominator
-        return ConfidenceInterval(lower: max(0, center - radius), upper: min(1, center + radius), confidence: confidence, method: "Wilson score interval")
-    }
-
-    public static func chiSquareGoodnessOfFit(observed: [Double], expected: [Double], estimatedParameters: Int = 0) throws -> HypothesisTestResult {
-        try validatePair(observed, expected)
-        guard observed.allSatisfy({ $0 >= 0 }), expected.allSatisfy({ $0 > 0 }), estimatedParameters >= 0 else { throw NumericsError.invalidArgument("Observed counts must be nonnegative and expected counts positive.") }
-        let observedTotal = observed.reduce(0, +), expectedTotal = expected.reduce(0, +)
-        guard abs(observedTotal - expectedTotal) <= 1e-9 * max(1, expectedTotal) else { throw NumericsError.invalidArgument("Observed and expected counts must have equal totals.") }
-        let df = Double(observed.count - 1 - estimatedParameters)
-        guard df > 0 else { throw NumericsError.invalidArgument("The goodness-of-fit degrees of freedom must be positive.") }
-        let statistic = zip(observed, expected).reduce(0.0) { $0 + pow($1.0 - $1.1, 2) / $1.1 }
-        return HypothesisTestResult(statistic: statistic, pValue: try SpecialFunctions.regularizedGammaQ(df / 2, statistic / 2), degreesOfFreedom: df, standardError: nil, alternative: .greater, estimate: nil, nullValue: nil, confidenceInterval: nil, method: "Pearson chi-square goodness-of-fit test; asymptotic")
-    }
-
-    public static func chiSquareIndependence(_ counts: [[Double]]) throws -> HypothesisTestResult {
-        let matrix = try Matrix(counts)
-        guard matrix.rowCount >= 2, matrix.columnCount >= 2, counts.joined().allSatisfy({ $0 >= 0 }) else { throw NumericsError.invalidArgument("Independence testing requires a nonnegative contingency table with at least two rows and columns.") }
-        let rowTotals = counts.map { $0.reduce(0, +) }, total = rowTotals.reduce(0, +)
-        let columnTotals = (0..<matrix.columnCount).map { column in counts.reduce(0) { $0 + $1[column] } }
-        guard total > 0, total.isFinite, rowTotals.allSatisfy({ $0 > 0 && $0.isFinite }), columnTotals.allSatisfy({ $0 > 0 && $0.isFinite }) else { throw NumericsError.invalidArgument("Contingency table row and column totals must be finite and positive.") }
-        var statistic = 0.0
-        for i in 0..<matrix.rowCount { for j in 0..<matrix.columnCount {
-            let expected = rowTotals[i] * (columnTotals[j] / total)
-            statistic += pow((counts[i][j] - expected) / sqrt(expected), 2)
-        } }
-        let df = Double((matrix.rowCount - 1) * (matrix.columnCount - 1))
-        return HypothesisTestResult(statistic: statistic, pValue: try SpecialFunctions.regularizedGammaQ(df / 2, statistic / 2), degreesOfFreedom: df, standardError: nil, alternative: .greater, estimate: nil, nullValue: nil, confidenceInterval: nil, method: "Pearson chi-square independence test; no continuity correction; asymptotic")
-    }
-
-    private static func ranks(_ data: [Double]) -> [Double] {
-        let order = data.indices.sorted { data[$0] < data[$1] }
-        var result = Array(repeating: 0.0, count: data.count), i = 0
-        while i < order.count {
-            var end = i + 1
-            while end < order.count && data[order[end]] == data[order[i]] { end += 1 }
-            let rank = (Double(i) + Double(end - 1)) / 2 + 1
-            for j in i..<end { result[order[j]] = rank }; i = end
+        let n = Double(trials), k = Double(successes)
+        let z = try -Distribution.normal(mean: 0, standardDeviation: 1).quantile((1 - confidence) / 2)
+        guard z > 0 else { throw NumericsError.unsupported("The Wilson confidence level is unresolved at binary64 precision.") }
+        // Wilson roots have product k^2 / (n * (n + z^2)). This form avoids
+        // cancellation in the smaller root and preserves exact endpoints.
+        let squared = z * z, divisor = n + squared
+        let far = k + squared / 2 + z * sqrt(k * (Double(trials - successes) / n) + squared / 4)
+        let lower = successes == 0 ? 0 : (k / n) * (k / far)
+        let upper = successes == trials ? 1 : min(1, far / divisor)
+        guard lower < upper, successes == 0 || lower < k / n, successes == trials || upper > k / n else {
+            throw NumericsError.unsupported("The Wilson interval cannot be resolved at binary64 precision.")
         }
-        return result
+        return ConfidenceInterval(lower: lower, upper: upper, confidence: confidence, method: "Wilson score interval")
     }
+
     private static func validate(_ data: [Double]) throws {
         guard !data.isEmpty, data.allSatisfy(\.isFinite) else { throw NumericsError.invalidArgument("A nonempty list of finite observations is required.") }
     }
@@ -311,17 +307,61 @@ public enum Statistics {
     private static func validateProportion(successes: Int, trials: Int) throws {
         guard trials > 0, successes >= 0, successes <= trials else { throw NumericsError.invalidArgument("Require 0 <= successes <= trials and trials > 0.") }
     }
-    static func pValue(_ statistic: Double, distribution: Distribution, alternative: TestAlternative) throws -> Double {
+    /// Recompute the selected tail from an actual score, including for
+    /// diagrams. Two individually rounded subnormal tails can have a different
+    /// sum from the two-sided probability rounded just once.
+    public static func pValue(_ statistic: Double, distribution: Distribution, alternative: TestAlternative) throws -> Double {
+        try Task.checkCancellation()
+        let side: NativeInferenceTails.Side
+        switch alternative { case .less: side = .left; case .greater: side = .right; case .twoSided: side = .twoSided }
+        if statistic.isFinite {
+            switch distribution {
+            case .studentT(let degrees) where degrees >= 1 && degrees <= 0x1p64:
+                return try NativeInferenceTails.probability(.studentT, score: statistic, degrees: degrees, side: side)
+            case .chiSquared(let degrees) where degrees >= 1 && degrees <= 1024 && statistic >= 0:
+                return try NativeInferenceTails.probability(.chiSquare, score: statistic, degrees: degrees, side: side)
+            default: break
+            }
+        }
         switch alternative {
         case .less: return try distribution.cdf(statistic)
-        case .greater: return try distribution.cdf(-statistic)
-        case .twoSided: return min(1, 2 * (try distribution.cdf(-abs(statistic))))
+        case .greater: return try distribution.survival(statistic)
+        case .twoSided:
+            switch distribution {
+            case .normal(let mean, _) where mean == 0: break
+            case .studentT: break
+            default: throw NumericsError.invalidArgument("Two-sided inference requires a symmetric null centered at zero.")
+            }
+            let tail = try distribution.cdf(-abs(statistic))
+            if case .normal(let mean, let deviation) = distribution, statistic.isFinite, !tail.isNormal {
+                return min(1, try NativeNormal.probability(-abs(statistic), mean: mean,
+                    standardDeviation: deviation, multiplier: 2))
+            }
+            return min(1, 2 * tail)
         }
     }
-    static func symmetricInterval(estimate: Double, standardError: Double, distribution: Distribution, confidence: Double, method: String) throws -> ConfidenceInterval {
-        let critical = try -distribution.quantile((1 - confidence) / 2)
-        let radius = critical * standardError
-        let lower = estimate - radius, upper = estimate + radius
+
+    static func symmetricInterval(estimate: Double, standardError: Double, distribution: Distribution,
+                                  confidence: Double, method: String,
+                                  exactCenter: Rational? = nil, exactVariance: Rational? = nil) throws -> ConfidenceInterval {
+        let tail = (1 - confidence) / 2
+        let critical: Double
+        if case .studentT(let df) = distribution, tail < 0.5, df == 1 {
+            critical = confidence > 0.5 ? 1 / tan(tail * .pi) : tan(confidence * (.pi / 2))
+        } else if case .studentT(let df) = distribution, tail < 0.5, df == 2 {
+            critical = confidence * sqrt(2 / ((1 - confidence) * (1 + confidence)))
+        } else { critical = try -distribution.quantile(tail) }
+        let lower: Double, upper: Double, radius: Double
+        if let exactCenter, let exactVariance {
+            let z = try Rational(exactBinary64: critical)
+            let radiusSquared = z * z * exactVariance
+            radius = try projectInference(radiusSquared, name: "confidence radius", squareRoot: true)
+            (lower, upper) = try confidenceBounds(center: exactCenter, radiusSquared: radiusSquared)
+        } else {
+            radius = critical * standardError
+            lower = estimate - radius
+            upper = estimate + radius
+        }
         guard lower.isFinite, upper.isFinite else { throw NumericsError.nonFiniteResult }
         if standardError > 0 && (critical <= 0 || radius == 0 || lower >= estimate || upper <= estimate) {
             throw NumericsError.unsupported("This nonzero confidence interval cannot be resolved at the estimate's binary64 scale; change units or use higher precision.")

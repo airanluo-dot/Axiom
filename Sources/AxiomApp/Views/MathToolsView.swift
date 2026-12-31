@@ -78,8 +78,15 @@ struct MathToolsView: View {
                             FormulaEditor(source: $expression, knownFunctions: WorkspaceEvaluator.functionNames(in: workspace),
                           customFunctions: WorkspaceEvaluator.customFunctionNames(in: workspace))
                         }
-                        if operation.hasPrefix("natural") { Text("例如：对 t^3 关于 t 求导；integrate x^2 from 0 to 1；mean of L。未指定自变量时使用下方设置。指令预览只显示解析结果，便于修改后计算。")
-                            .font(.caption).foregroundStyle(.secondary) }
+                        if operation.hasPrefix("natural") {
+                            Text("可以输入“对 t^3 关于 t 求导”或“integrate x^2 from 0 to 1”。指令预览会显示解析结果，便于修改后计算。")
+                                .font(.caption).foregroundStyle(.secondary)
+                            if workspace.mode == .professional && workspace.settings.precision > 15 {
+                                Text("标量计算保留 \(workspace.settings.precision) 位小数。积分和求解使用各自的算法，请查看结果中的精确解、容差或误差估计。")
+                                    .font(.caption).foregroundStyle(.secondary)
+                                    .accessibilityIdentifier("workspace.natural.precision")
+                            }
+                        }
                         if operation == "regression.fit" {
                             Text("例如 y1 ~ m*x1+b；x1、y1 可来自文档中的列表或表格列。也可直接写入观测列表。仅已收敛且可识别的拟合会发布参数。")
                                 .font(.caption).foregroundStyle(.secondary)
@@ -210,7 +217,9 @@ struct MathToolsView: View {
         [("rref", "简化行阶梯形"), ("rank", "秩"), ("determinant", "行列式"), ("inverse", "逆矩阵"), ("transpose", "转置"),
          ("trace", "迹"), ("eigen", "一般矩阵特征分解"), ("eigenSymmetric", "对称矩阵特征分解"),
          ("svd", "奇异值分解"), ("pseudoinverse", "Moore–Penrose 伪逆"),
-         ("nullspace", "零空间"), ("solve", "线性方程组"),
+         ("rows", "提取各行"), ("columns", "提取各列"),
+         ("rowspace", "行空间基"), ("columnspace", "列空间基"),
+         ("nullspace", "零空间基"), ("leftnullspace", "左零空间基"), ("solve", "线性方程组"),
          ("leastSquares", "最小二乘"), ("add", "加法"), ("subtract", "减法"), ("multiply", "乘法"),
          ("scale", "数乘"), ("power", "矩阵幂")]
     }
@@ -443,16 +452,7 @@ private struct VerifiedDerivationStepsView: View {
         }
     }
     private func ruleName(_ rule: String) -> String {
-        if rule.hasPrefix("chain-") { return "链式法则 · " + String(rule.dropFirst(6)) }
-        return ["constant": "常数求导", "variable": "自变量求导", "constant-parameter": "常数参数", "constant-factor": "常数因子", "sum-difference": "和差法则", "product": "乘积法则", "quotient": "商法则", "variable-power": "对数求导", "power-chain": "幂函数与链式法则", "list": "逐项求导", "piecewise-interior": "分段内部求导", "equal-subtraction": "等式两边同减", "collect-polynomial-terms": "合并同次幂", "identity": "恒等式", "contradiction": "矛盾等式", "isolate-linear-term": "分离一次项", "divide-nonzero-coefficient": "除以非零系数", "complete-square": "配方法", "negative-discriminant": "负判别式", "double-root": "重根", "both-square-root-signs": "保留正负平方根", "original-domain-and-interval-check": "原式与区间检验", "distributive-law": "分配律", "finite-integer-power": "非负整数幂展开", "exact-algebraic-identity": "精确代数恒等式", "factor-theorem-and-synthetic-division": "因式定理与综合除法",
-                "empty-original-domain": "原定义域为空",
-                "collect-rational-terms": "整理有理式",
-                "clear-nonzero-denominator": "清除非零分母",
-                "divide-domain-excluded-factor": "除去定义域排除因式",
-                "zero-product-branches": "零积法则与解分支",
-                "discard-nonzero-remainder": "排除非零常数余式",
-                "unresolved-polynomial-remainder": "未解决的多项式余式",
-                "square-free-distinct-roots": "去重因子并保留不同实根"][rule] ?? rule
+        LearningReference.ruleTitle(rule, bilingual: bilingual)
     }
 }
 

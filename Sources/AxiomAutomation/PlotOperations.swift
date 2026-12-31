@@ -47,15 +47,49 @@ extension AutomationService {
         return PlotBounds3D(xMin: try b.number("xMin", default: -5), xMax: try b.number("xMax", default: 5), yMin: try b.number("yMin", default: -5), yMax: try b.number("yMax", default: 5), zMin: try b.number("zMin", default: -5), zMax: try b.number("zMax", default: 5))
     }
     func plot2DOperation(_ a: [String: JSONValue]) throws -> JSONValue {
-        let document = try workspace(a), expression = try a.string("expression"), bounds = try bounds2D(a)
+        guard (a["expression"] != nil) != (a["blockID"] != nil) else {
+            throw AutomationError.exclusiveArguments(["expression", "blockID"])
+        }
+        let document = try workspace(a)
+        let selected: MathBlock?
+        let expression: String
+        if let identifier = a["blockID"] {
+            guard a["document"] != nil, let text = identifier.stringValue, let id = UUID(uuidString: text),
+                  let block = document.blocks.first(where: { $0.id == id }), block.kind == .plot2D else {
+                throw AutomationError.invalidArgument("blockID must identify a plot2D block in the supplied document")
+            }
+            selected = block; expression = block.source
+        } else {
+            selected = nil; expression = try a.string("expression")
+        }
+        let explicitBounds = a["bounds"] != nil || ["xMin", "xMax", "yMin", "yMax"].contains { a[$0] != nil }
+        let bounds = selected != nil && !explicitBounds
+            ? PlotBounds2D(xMin: document.settings.xMin, xMax: document.settings.xMax,
+                           yMin: document.settings.yMin, yMax: document.settings.yMax)
+            : try bounds2D(a)
         try bounds.validate()
-        let kind = try a.string("kind", default: "auto")
-        guard ["auto", "primitive"].contains(kind) else { throw AutomationError.invalidArgument("2D plot kind must be auto or primitive") }
-        let primitive = kind == "primitive" ? true : try WorkspacePrimitivePlotter.matches(source: expression, document: document, mathModules: mathModules)
+        let kind = try a.string("kind", default: selected?.plotKind == "primitive" ? "primitive" : "auto")
+        guard ["auto", "primitive", "statistical"].contains(kind) else { throw AutomationError.invalidArgument("2D plot kind must be auto, primitive or statistical") }
+        let prepared = try WorkspaceStatisticalPlotter.prepare(source: expression, document: document, mathModules: mathModules,
+            maximumComponents: a.integer("maximumComponents", default: 1024, range: 1...1024))
+        if kind == "statistical" || (kind == "auto" && prepared.statisticalPlan != nil) {
+            guard let plan = kind == "statistical" ? prepared.componentPlan : prepared.statisticalPlan else {
+                throw AutomationError.invalidArgument("A statistical plot requires a bound descriptor expression")
+            }
+            let options = try a["statisticalOptions"]?.decode(StatisticalPlotOptions.self)
+                ?? StatisticalPlotOptions(configuration: selected?.statisticalPlot)
+            let series = try WorkspaceStatisticalPlotter.series2D(plan: plan, options: options,
+                maximumEvaluations: a.integer("maximumEvaluations", default: 1_000_000, range: 1...100_000_000),
+                maximumVertices: a.integer("maximumVertices", default: 1_000_000, range: 1...10_000_000))
+            return try plotSeriesResult(series, kind: "statistical", field: "statistical", dimension: 2,
+                extra: ["bounds": .from(bounds)])
+        }
+        let primitive = kind == "primitive" ? true : try WorkspacePrimitivePlotter.matches(source: expression, document: document, mathModules: mathModules, preparedEngine: prepared.engine)
         if primitive {
             var arguments = a; arguments["dimension"] = .number(2)
+            arguments["expression"] = .string(expression)
             arguments["bounds"] = try .from(bounds)
-            return .object(["kind": .string("primitiveSeries"), "dimension": .number(2), "primitive": try primitivePlotOperation(arguments), "bounds": try .from(bounds)])
+            return .object(["kind": .string("primitiveSeries"), "dimension": .number(2), "primitive": try primitivePlotOperation(arguments, preparedEngine: prepared.engine), "bounds": try .from(bounds)])
         }
         let relation = WorkspacePlotter.relation(expression)
         let isInequality = relation.map { ["<", "<=", ">", ">="].contains($0.op) } ?? false
@@ -63,44 +97,52 @@ extension AutomationService {
             let series = try WorkspacePlotter.regionSeries2D(source: expression, document: document, bounds: bounds,
                 resolution: a.integer("resolution", default: 96, range: 8...512), mathModules: mathModules,
                 maximumEvaluations: a.integer("maximumEvaluations", default: 1_000_000, range: 1...100_000_000),
-                maximumComponents: a.integer("maximumComponents", default: 1024, range: 1...1024))
+                maximumComponents: a.integer("maximumComponents", default: 1024, range: 1...1024), preparedEngine: prepared.engine)
             return try plotSeriesResult(series, kind: "region", field: "region", dimension: 2,
                 extra: ["strict": .bool(relation?.op == "<" || relation?.op == ">"), "bounds": .from(bounds)])
         }
         let series = try WorkspacePlotter.curveSeries2D(source: expression, document: document, bounds: bounds,
             samples: a.integer("samples", default: 256, range: 16...8192), mathModules: mathModules,
             maximumEvaluations: a.integer("maximumEvaluations", default: 1_000_000, range: 1...100_000_000),
-            maximumComponents: a.integer("maximumComponents", default: 1024, range: 1...1024))
+            maximumComponents: a.integer("maximumComponents", default: 1024, range: 1...1024), preparedEngine: prepared.engine)
         return try plotSeriesResult(series, kind: "curve", field: "curve", dimension: 2, extra: ["bounds": .from(bounds)])
     }
     func plot3DOperation(_ a: [String: JSONValue]) throws -> JSONValue {
         let document = try workspace(a), expression = try a.string("expression"), bounds = try bounds3D(a)
         try bounds.validate()
         let kind = try a.string("kind", default: "surface")
+        guard ["surface", "implicit", "parametric", "curve", "region", "primitive",
+               "tangent", "section", "revolution"].contains(kind) else {
+            throw AutomationError.invalidArgument("Unknown 3D plot kind")
+        }
+        // Structural dispatch, sampling and primitive extraction must see
+        // the same values, even if a document definition reads a changing source.
+        let engine = try WorkspaceEvaluator.makeEngine(document, mathModules: mathModules).0
         let primitive: Bool
         if kind == "primitive" { primitive = true }
-        else if ["surface", "implicit", "parametric", "curve"].contains(kind) { primitive = try WorkspacePrimitivePlotter.matches(source: expression, document: document, mathModules: mathModules) }
+        else if ["surface", "implicit", "parametric", "curve"].contains(kind) { primitive = try WorkspacePrimitivePlotter.matches(source: expression, document: document, mathModules: mathModules, preparedEngine: engine) }
         else { primitive = false }
         if primitive {
             var arguments = a; arguments["dimension"] = .number(3)
-            return .object(["kind": .string("primitiveSeries"), "dimension": .number(3), "primitive": try primitivePlotOperation(arguments)])
+            return .object(["kind": .string("primitiveSeries"), "dimension": .number(3), "primitive": try primitivePlotOperation(arguments, preparedEngine: engine)])
         }
         if kind == "curve" {
             let series = try WorkspacePlotter.curveSeries3D(source: expression, document: document,
                 range: interval(a, defaultLower: 0, defaultUpper: 2 * .pi), samples: a.integer("samples", default: 512, range: 2...8192), mathModules: mathModules,
                 maximumEvaluations: a.integer("maximumEvaluations", default: 1_000_000, range: 1...100_000_000),
-                maximumComponents: a.integer("maximumComponents", default: 1024, range: 1...1024))
+                maximumComponents: a.integer("maximumComponents", default: 1024, range: 1...1024), preparedEngine: engine)
             return try plotSeriesResult(series, kind: "curve", field: "curve", dimension: 3)
         }
         if kind == "region" {
             let series = try WorkspacePlotter.regionSeries3D(source: expression, document: document, bounds: bounds,
                 resolution: a.integer("resolution", default: 24, range: 4...64), mathModules: mathModules,
                 maximumEvaluations: a.integer("maximumEvaluations", default: 4_000_000, range: 1...100_000_000),
-                maximumComponents: a.integer("maximumComponents", default: 1024, range: 1...1024))
-            return try plotSeriesResult(series, kind: "region", field: "region", dimension: 3)
+                maximumComponents: a.integer("maximumComponents", default: 1024, range: 1...1024), preparedEngine: engine)
+            let relation = WorkspacePlotter.relation(expression)
+            return try plotSeriesResult(series, kind: "region", field: "region", dimension: 3,
+                extra: ["strict": .bool(relation?.op == "<" || relation?.op == ">")])
         }
         if ["tangent", "section", "revolution"].contains(kind) {
-            let (engine, _) = try WorkspaceEvaluator.makeEngine(document, mathModules: mathModules)
             let residual = WorkspacePlotter.relation(expression).map(WorkspacePlotter.residual) ?? expression
             let parsed = try engine.parse(kind == "revolution" ? expression : residual)
             let evaluate: (Double, Double, Double) throws -> Double = { x, y, z in
@@ -123,18 +165,18 @@ extension AutomationService {
                 }
                 return try .from(MeshSampler3D.crossSection(axis: axis, value: a.number("value", default: 0), bounds: sectionBounds,
                     resolution: a.integer("resolution", default: 128, range: 2...1024),
-                    maximumEvaluations: a.integer("maximumEvaluations", default: 4_000_000, range: 1...100_000_000), function: evaluate))
+                    maximumEvaluations: a.integer("maximumEvaluations", default: 4_000_000, range: 1...100_000_000),
+                    function: WorkspacePlotter.field3D(parsed, engine: engine)))
             default:
                 return try .from(MeshSampler3D.revolution(xRange: interval(a, defaultLower: 0, defaultUpper: 5),
                     resolution: a.integer("resolution", default: 64, range: 4...256),
                     maximumEvaluations: a.integer("maximumEvaluations", default: 4_000_000, range: 1...100_000_000)) { x in try evaluate(x, 0, 0) })
             }
         }
-        guard ["surface", "implicit", "parametric"].contains(kind) else { throw AutomationError.invalidArgument("Unknown 3D plot kind") }
         let series = try WorkspacePlotter.meshSeries3D(source: expression, document: document, bounds: bounds,
             resolution: a.integer("resolution", default: 40, range: 4...128), mathModules: mathModules,
             maximumEvaluations: a.integer("maximumEvaluations", default: 4_000_000, range: 1...100_000_000),
-            maximumComponents: a.integer("maximumComponents", default: 1024, range: 1...1024))
+            maximumComponents: a.integer("maximumComponents", default: 1024, range: 1...1024), preparedEngine: engine)
         return try plotSeriesResult(series, kind: "mesh", field: "mesh", dimension: 3)
     }
 

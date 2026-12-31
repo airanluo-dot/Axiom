@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "recordedUTC": "2026-12-31T08:22:22.659115+00:00",
+  "version": {
+    "major": 0,
+    "minor": 1,
+    "patch": 0,
+    "prerelease": [
+      "beta",
+      "1"
+    ],
+    "build": 65,
+    "product": "Axiom",
+    "marketing": "0.1.0",
+    "semver": "0.1.0-beta.1",
+    "tag": "v0.1.0-beta.1",
+    "title": "Axiom 0.1.0 Beta 1",
+    "channel": "beta"
+  },
+  "branch": "codex/cloud-computation-20261231",
+  "parentCommit": "8f1bf0e810a7b8a49cba20dcc3123cb4a40ad3c5",
+  "sourceFingerprint": "d89ba5d476ce96e8cbebf9b50633f68e7532ea4e7806f69f96da04076c1c6999",
+  "platform": "Linux x86_64",
+  "swift": "Swift version 6.2 (swift-6.2-RELEASE)\nTarget: x86_64-unknown-linux-gnu",
+  "commands": [
+    "swiftc -frontend -parse -target arm64-apple-macosx27.0 Sources/AxiomApp/Views/Plot3DView.swift Sources/AxiomApp/Views/WorkspaceView.swift Sources/AxiomApp/Views/WorkspaceBlockCard.swift Sources/AxiomApp/Support/NativePlotSceneView.swift Tests/AxiomAppTests/NativeAppearanceTests.swift",
+    "swift test --parallel --filter 'Camera|Plot3D|Surface|Slider|ActionExecution|NativePlot|Ribbon|Trace|NativeAppearance|WorkspaceSession|NativeWorkspace' --xunit-output artifacts/motion-65.xml",
+    "swift build --product axiom",
+    "swift build --product axiom-mcp",
+    "python3 script/test_interfaces.py",
+    "python3 script/test_workspace_radians.py"
+  ],
+  "summary": "The notebook uses an animation-free selection transaction under Reduce Motion. The SceneKit adapter disables inertia without changing the document pose. Card backgrounds respond to Reduce Transparency and Increased Contrast. The 3D diagnostics no longer cover the viewport. ARM64 Swift syntax parsed. Linux passed 65 XCTest, 14 Swift Testing cases and both real protocol checks, including live timers, slider playback and undo. The two new native rendering/camera methods still require macOS.",
+  "details": {
+    "merged": "a89e8afc004a3cc531bc3f58c9c402b986120a54",
+    "nativeMethodsAwaitingExecution": [
+      "sceneCameraAdjustsInertiaWithoutChangingTheDocumentPoseOrDisablingControls",
+      "documentCardRendersOpaqueAtBothScalesWithReducedTransparency"
+    ]
+  },
+  "nativeUIExecuted": false,
+  "releaseAcceptance": "pending",
+  "requirements": {
+    "PLOT3-012": "Camera sampling, stale transaction handling and unchanged geometry inputs passed in the portable adapter. SceneKit preference execution pending.",
+    "WORK-004": "Actual measured timer duration, manual click restrictions and single undo transaction for a run on Linux. Native timer UI pending.",
+    "PLOT2-014": "Dynamic bounds and cross-protocol saved slider formulas.",
+    "PLOT2-015": "Measured playback, one undo for a run, pause and reverse direction, invalid tick rejection. No native gesture assertion."
+  },
+  "files": [
+    {
+      "path": "artifacts/motion-65.xml",
+      "bytes": 10803,
+      "sha256": "2d77c9595c020d97f76621623f0cbc39793d038173ba1dc3388b79d49e2196fd"
+    },
+    {
+      "path": "artifacts/motion-65-swift-testing.xml",
+      "bytes": 2098,
+      "sha256": "464041d487b8c0a68af731c1c84d68fa8a454a4b9dc682239aa7f2b4792ed9f4"
+    },
+    {
+      "path": "artifacts/protocol/InterfaceResults.json",
+      "bytes": 130056,
+      "sha256": "d08dffe671764e60856606b8c9ca9a2df01171ec7f9a39b33fb69cbe11f412e2"
+    },
+    {
+      "path": "artifacts/workspace-radians/ReferenceResults.json",
+      "bytes": 224194,
+      "sha256": "d6416992a13e89eb1c5eb843a0fa73533799f6e6019b57237e10e66507c7309a"
+    },
+    {
+      "path": "logs/motion-65-first.log",
+      "bytes": 12303,
+      "sha256": "c3b341947b28242af0a298a9972ab81ec386cf678029350334341b065ef5fea3"
+    }
+  ],
+  "archive": {
+    "path": "Docs/Evidence/Cloud-DisplayPreferences.zip",
+    "sha256": "344e74f943f56cb4913e55adfd25226449d6e69c119bb07a15081c2403c1ad31",
+    "bytes": 27182
+  }
+}

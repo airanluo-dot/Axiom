@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "recordedUTC": "2026-12-31T07:31:41.860951+00:00",
+  "version": {
+    "major": 0,
+    "minor": 1,
+    "patch": 0,
+    "prerelease": [
+      "beta",
+      "1"
+    ],
+    "build": 64,
+    "product": "Axiom",
+    "marketing": "0.1.0",
+    "semver": "0.1.0-beta.1",
+    "tag": "v0.1.0-beta.1",
+    "title": "Axiom 0.1.0 Beta 1",
+    "channel": "beta"
+  },
+  "branch": "codex/cloud-computation-20261231",
+  "parentCommit": "d6e21d44090d10983ccc90792bac2a009dc67e0b",
+  "sourceFingerprint": "208a85687e923710c5a2f6b90c6ac8ea57663c9ede77d2b6dfc1de5457f409d0",
+  "platform": "Linux x86_64",
+  "swift": "Swift version 6.2 (swift-6.2-RELEASE)\nTarget: x86_64-unknown-linux-gnu",
+  "commands": [
+    "python3 script/test_student_attachments.py",
+    "python3 script/test_native_student_ui.py --check-configuration",
+    "swift test --parallel --filter 'Formula|Student|GraphContact|ElementaryGraph|WorkspaceFeatureSelection' --xunit-output artifacts/native-ui-merged.xml",
+    "python3 script/test_student_workflow.py --output artifacts/student-workflow/ui-merged"
+  ],
+  "summary": "Included d6e714e and the original Build 64 Mac report. On the earlier 3e569da tree all native tests and both real handwriting paths passed, with simulated review. The UI step failed before typing. The 82ec37b debug run then reached the editor and exposed reordered Unicode input. Both failures and the original screenshots are retained. On this integrated Linux tree 63 XCTest, 16 Swift Testing and both student cross-read workflows passed.",
+  "details": {
+    "mergedParent": "d6e714eaa8f24fd885739676983462035d8bfae5",
+    "priorNativeRun": "https://github.com/airanluo-dot/Axiom/actions/runs/52914142268",
+    "priorStudentRun": "https://github.com/airanluo-dot/Axiom/actions/runs/52920392637"
+  },
+  "nativeUIExecuted": false,
+  "releaseAcceptance": "pending",
+  "requirements": {
+    "INPUT-010": "The entered text was reordered in 82ec37b. Test the integrated source to establish the correction.",
+    "NATIVE-006": "The application was focused and the first formula was typed. Its order must be reverified.",
+    "INPUT-013": "See the distinct Build 64 Swift Testing, packaged recognition, original pen and isolated raster receipts. No human session."
+  },
+  "files": [
+    {
+      "path": "artifacts/native-ui-merged.xml",
+      "bytes": 10517,
+      "sha256": "9d412a858d39923c0c0ea3072b50597e6c4d23f4939f161e96673d13f9de1e5f"
+    },
+    {
+      "path": "artifacts/native-ui-merged-swift-testing.xml",
+      "bytes": 2423,
+      "sha256": "e7a0a328effdacd4bde51b848fa32c989d82d513fbf4601ae8d7f0da6292968a"
+    },
+    {
+      "path": "artifacts/student-workflow/ui-merged/Results.json",
+      "bytes": 587253,
+      "sha256": "d9e9765eb9ebe52d9c4b9ebb63923e218c6258c0d86d939febb337849b3b5eb4"
+    },
+    {
+      "path": "logs/native-ui-merged.log",
+      "bytes": 11360,
+      "sha256": "bbc8e0e74fbb37f4617814e3b80f6ec68be93e57b5c0cd0dad943e368dfc1b0d"
+    },
+    {
+      "path": "Docs/Evidence/Cloud-Build64-Native.json",
+      "bytes": 3836,
+      "sha256": "ce3d8816277a360723df9f7d3e25cecd28d5145a9d6fb4cc3ac986ac60c6582c"
+    }
+  ],
+  "archive": {
+    "path": "Docs/Evidence/Cloud-IntegratedStudentEditor.zip",
+    "sha256": "fa7fa132e436b3938097357da676b167c42fc03a5591a44ee75411747d9ba7bf",
+    "bytes": 47182
+  }
+}

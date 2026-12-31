@@ -1,0 +1,262 @@
+name: Exercise the packaged student UI and document readback
+on:
+  push:
+    branches: [codex/cloud-student-20261231]
+    paths:
+      - '.github/workflows/student-ui-validation.yml'
+      - 'Tests/AxiomStudentUITests/**'
+      - 'Tests/AxiomAppTests/**'
+      - 'Sources/AxiomApp/**'
+      - 'script/test_native_student_ui.py'
+      - 'script/native_ui_process.py'
+      - 'script/student_attachments.py'
+      - 'script/extract_native_student_evidence.py'
+      - 'script/verify_native_student_document.py'
+      - 'script/statistical_attachments.py'
+      - 'script/test_native_statistical_ui_controls.py'
+      - 'script/test_native_statistical_settings_controls.py'
+      - 'script/native_statistical_settings_evidence.py'
+      - 'Docs/ValidationCases/NativeStatisticalSettingsWorkflow.json'
+      - 'script/verify_native_statistical_document.py'
+      - 'Docs/ValidationCases/NativeStatisticalWorkflow.json'
+permissions:
+  contents: read
+jobs:
+  student:
+    runs-on: xcode-27
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
+        id: math
+        with:
+          path: .native-math
+          key: native-math-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('ThirdParty/native-math.lock.json', 'script/build_native_math.py') }}
+      - uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
+        id: model
+        with:
+          path: artifacts/formula-model-probe/model
+          key: formula-model-${{ hashFiles('ThirdParty/formula-model-probe.lock.json') }}
+      - name: Check the actual CLI, MCP, app and UI test build inputs
+        id: inputs
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          mkdir -p artifacts/native-crashes
+          touch artifacts/native-crashes/job-start
+          python3 script/version.py
+          python3 script/build_native_math.py --check
+          python3 script/verify_swiftmath.py
+          python3 script/check_repository.py
+          python3 script/test_installed_docs.py
+      - name: Check UI evidence transport independently of packaging and native tests
+        if: ${{ !cancelled() && steps.inputs.outcome == 'success' }}
+        run: |
+          set -euo pipefail
+          python3 script/test_student_attachments.py
+          python3 script/verify_native_student_document.py --self-test-autosave
+          python3 script/test_native_student_evidence.py
+          python3 script/test_native_statistical_ui_controls.py
+          python3 script/test_native_statistical_settings_controls.py
+          python3 script/test_native_student_ui.py --check-configuration
+      - name: Save the verified native dependency cache
+        if: ${{ !cancelled() && steps.inputs.outcome == 'success' && steps.math.outputs.cache-hit != 'true' }}
+        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
+        continue-on-error: true
+        with:
+          path: .native-math
+          key: ${{ steps.math.outputs.cache-primary-key }}
+      - name: Build the real debug app and native helpers
+        id: package
+        if: ${{ !cancelled() && steps.inputs.outcome == 'success' }}
+        run: |
+          set -euo pipefail
+          mkdir -p artifacts
+          python3 script/prepare_formula_model_probe.py
+          ./script/package_app.sh debug 2>&1 | tee artifacts/student-application-build.log
+      - name: Preserve the verified model sources
+        if: ${{ !cancelled() && steps.package.outcome == 'success' && steps.model.outputs.cache-hit != 'true' }}
+        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
+        continue-on-error: true
+        with:
+          path: artifacts/formula-model-probe/model
+          key: ${{ steps.model.outputs.cache-primary-key }}
+      - name: Verify the staged offline library and actual schemas
+        if: ${{ !cancelled() && steps.package.outcome == 'success' }}
+        run: python3 script/installed_docs.py verify dist/Axiom.app/Contents/Resources
+      - name: Check the source editor, SceneKit motion and appearance settings
+        if: ${{ !cancelled() && steps.package.outcome == 'success' }}
+        run: |
+          set -euo pipefail
+          mkdir -p artifacts/native-source artifacts/rendering
+          export AXIOM_NATIVE_APP_BUNDLE="$PWD/dist/Axiom.app"
+          export AXIOM_RENDER_FIXTURE_OUTPUT="$PWD/artifacts/rendering"
+          python3 script/native_swift_test.py --test-product AxiomAppTests --filter 'nativeStatisticNameAndSelectableValueUpdateIndependently|longStatisticalSourcePreservesEveryCommitDuringRapidInput|sourceTextRetainsCaretAcrossRepaintDuringTypingAndAppliesActualRevisions|sceneCameraAdjustsInertiaWithoutChangingTheDocumentPoseOrDisablingControls|documentCardRendersOpaqueAtBothScalesWithReducedTransparency|plotTracePublishesCoordinatesAndReplacesActionsWithTheLatestDocument|nativeSVGImageDecoderPreservesTheOriginalAssetColorsAndOrientation|nativeHelpLoadsTheInstalledLibraryAndBothActualWorkspaces' --xunit-output artifacts/native-source/tests.xml 2>&1 | tee artifacts/native-source/native-tests.log
+          python3 - <<'PY'
+          from xml.etree import ElementTree as ET
+          root = ET.parse('artifacts/native-source/tests-swift-testing.xml')
+          items = root.findall('.//testcase')
+          expected = {
+              'nativeStatisticNameAndSelectableValueUpdateIndependently()',
+              'longStatisticalSourcePreservesEveryCommitDuringRapidInput()',
+              'sourceTextRetainsCaretAcrossRepaintDuringTypingAndAppliesActualRevisions()',
+              'sceneCameraAdjustsInertiaWithoutChangingTheDocumentPoseOrDisablingControls()',
+              'documentCardRendersOpaqueAtBothScalesWithReducedTransparency()',
+              'plotTracePublishesCoordinatesAndReplacesActionsWithTheLatestDocument()',
+              'nativeSVGImageDecoderPreservesTheOriginalAssetColorsAndOrientation()',
+              'nativeHelpLoadsTheInstalledLibraryAndBothActualWorkspaces()',
+          }
+          if len(items) != len(expected) or {item.get('name') for item in items} != expected or any(root.findall('.//'+tag) for tag in ('error','failure','skipped')):
+              raise ValueError('Expected eight native source, guide, accessibility and display tests without skips')
+          import sys
+          from pathlib import Path
+          sys.path.insert(0, 'script')
+          from check_native_methods import check_svg
+          check_svg(Path('artifacts/rendering'))
+          PY
+      - name: Exercise real coordinated file operations and listing names on Darwin
+        if: ${{ !cancelled() && steps.package.outcome == 'success' }}
+        run: |
+          set -euo pipefail
+          mkdir -p artifacts/native-list
+          python3 script/native_swift_test.py --parallel --filter 'CoordinatedPathTests|DocumentListingTests|DocumentListScopeTests|ListedPathSpellingTests|DocumentFileOperationsTests|AutomationTests.FileOperationsTests' --xunit-output artifacts/native-list/tests.xml 2>&1 | tee artifacts/native-list/file-tests.log
+          PYTHONPATH=script python3 - <<'PY'
+          from pathlib import Path
+          from check_native_methods import check_cases, LISTING_TESTS
+          print(check_cases(Path('artifacts/native-list/tests.xml'), LISTING_TESTS))
+          PY
+      - name: Verify selected directory aliases through the packaged helpers
+        if: ${{ !cancelled() && steps.package.outcome == 'success' }}
+        run: python3 script/test_document_list_reference.py --binary-dir dist/Axiom.app/Contents/Helpers --output artifacts/native-list/ListingResults.json
+      - name: Verify file moves and system Trash with temporary helper fixtures
+        if: ${{ !cancelled() && steps.package.outcome == 'success' }}
+        run: python3 script/test_document_file_reference.py --binary-dir dist/Axiom.app/Contents/Helpers --output artifacts/native-list/FileResults.json
+      - name: Exercise the hosted point field, assistive readout and actual text selection
+        if: ${{ !cancelled() && steps.package.outcome == 'success' }}
+        run: |
+          set -euo pipefail
+          mkdir -p artifacts/native-readout
+          export AXIOM_POINT_PROBE_LOG_DIRECTORY="$PWD/artifacts/native-readout/observations"
+          python3 script/native_swift_test.py --test-product AxiomAppTests --parallel --filter 'NativePointReadoutTests' --xunit-output artifacts/native-readout/tests.xml 2>&1 | tee artifacts/native-readout/readouts.log
+          python3 - <<'PY'
+          import sys
+          from pathlib import Path
+          sys.path.insert(0, 'script')
+          from check_native_methods import check_cases, XCTESTS
+          suite = 'AxiomAppTests.NativePointReadoutTests'
+          record = check_cases(Path('artifacts/native-readout/tests.xml'), {suite: XCTESTS[suite]})
+          if record['executed'] != len(XCTESTS[suite]):
+              raise ValueError('Unexpected number of point inspection methods')
+          PY
+      - name: Measure signal rendering in the native audio engine without opening a speaker
+        if: ${{ !cancelled() && steps.package.outcome == 'success' }}
+        run: |
+          set -euo pipefail
+          mkdir -p artifacts/native-tone
+          python3 script/native_swift_test.py --test-product AxiomAppTests --parallel --filter 'NativeToneTests' --xunit-output artifacts/native-tone/tests.xml 2>&1 | tee artifacts/native-tone/native-tests.log
+          python3 - <<'PY'
+          from xml.etree import ElementTree as ET
+          root = ET.parse('artifacts/native-tone/tests.xml')
+          items = root.findall('.//testcase')
+          expected = {
+              'testActualRendererPreservesFrequencyGainAndStereoAtBothRangeEnds',
+              'testActualRendererUpdatesControlsAndProducesZeroAfterMute',
+              'testActualMixerRetainsIndependentRelativeGains',
+              'testActualRendererLimitsHeadroomAndRejectsExcessVoices',
+              'testCoordinateCueRendersTheSelectedStereoSideOffline',
+              'testToneLayoutUsesTheNativeTypesetterAndRejectsWrongAudioFormats',
+          }
+          if len(items) != len(expected) or {item.get('name') for item in items} != expected or any(root.findall('.//'+tag) for tag in ('error','failure','skipped')):
+              raise ValueError('Expected all six native audio and typesetting tests')
+          PY
+      - name: Capture the packaged application's system icon at two display sizes
+        if: ${{ !cancelled() && steps.package.outcome == 'success' }}
+        run: |
+          set -euo pipefail
+          mkdir -p artifacts/native-icon
+          PYTHONPATH=script python3 - <<'PY'
+          import json, plistlib
+          from pathlib import Path
+          from app_icon import check_installation, check_source
+          app = Path("dist/Axiom.app")
+          info = plistlib.loads((app / 'Contents/Info.plist').read_bytes())
+          report = dict(source=check_source(), packaged=check_installation(app, info))
+          Path("artifacts/native-icon/Icon.json").write_text(json.dumps(report, indent=2)+'\n')
+          PY
+          xcrun swift script/InspectAppIcon.swift dist/Axiom.app artifacts/native-icon
+      - name: Keep early component results before running the full window scenarios
+        if: ${{ always() && steps.package.outcome == 'success' }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: Axiom-native-components-${{ github.sha }}
+          path: |
+            artifacts/native-list/
+            artifacts/native-readout/
+            artifacts/native-icon/
+            artifacts/native-source/
+            artifacts/native-tone/
+          if-no-files-found: error
+          retention-days: 14
+      - name: Compare the actual PNG pixels, PDF pages and reopened documents
+        if: ${{ !cancelled() && steps.package.outcome == 'success' }}
+        run: python3 script/test_native_format_roundtrip.py --app dist/Axiom.app
+      - name: Use visible controls, save and reopen, then read the actual file through both helpers
+        id: native-student-ui
+        if: ${{ !cancelled() && steps.package.outcome == 'success' }}
+        run: python3 script/test_native_student_ui.py --app dist/Axiom.app --output artifacts/native-student-ui
+      - name: Preserve original student UI results and command logs
+        if: ${{ always() }}
+        run: >-
+          python3 script/emit_native_test_evidence.py --profile student-ui
+          --artifacts artifacts/native-student-ui
+          --test-step-outcome '${{ steps.native-student-ui.outcome }}'
+      - name: Retain matching application reports even after a failed UI assertion
+        if: always()
+        run: python3 script/collect_native_crash_reports.py --since artifacts/native-crashes/job-start
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: Axiom-student-evidence-${{ github.sha }}
+          path: |
+            artifacts/native-student-ui/*.json
+            artifacts/native-student-ui/*.png
+            artifacts/native-student-ui/*-accessibility.txt
+            artifacts/native-student-ui/Logs/
+            artifacts/native-student-ui/Documents/
+            artifacts/native-student-ui/Attachments/*.json
+            artifacts/native-student-ui/Attachments/*.txt
+            artifacts/native-student-ui/Attachments/*.ips
+            artifacts/native-student-ui/Attachments/*.crash
+            artifacts/native-crashes/
+            artifacts/student-application-build.log
+            artifacts/native-source/
+            artifacts/rendering/
+            artifacts/native-tone/
+            artifacts/native-readout/
+            artifacts/native-list/
+            artifacts/native-icon/
+            artifacts/native-format-roundtrip/NativeResults.json
+            artifacts/native-test-host/
+            .native-math/BuildReceipt.json
+          include-hidden-files: true
+          if-no-files-found: warn
+          retention-days: 14
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: Axiom-format-evidence-${{ github.sha }}
+          path: |
+            artifacts/native-format-roundtrip/
+            !artifacts/native-format-roundtrip/runs/*/NativeFormatInspector
+          if-no-files-found: warn
+          retention-days: 14
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: Axiom-student-xcresults-${{ github.sha }}
+          path: |
+            artifacts/native-student-ui/Attachments/
+            artifacts/native-student-ui/Build.xcresult/
+            artifacts/native-student-ui/StudentUI.xcresult/
+          if-no-files-found: warn
+          retention-days: 14

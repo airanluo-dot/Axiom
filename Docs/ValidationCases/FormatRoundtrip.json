@@ -1,0 +1,232 @@
+{
+  "schemaVersion": 1,
+  "reference": "Preserve exact UTF-8 table cells, complete workspace JSON and original asset bytes across actual CLI/MCP file operations. CSV syntax is independently parsed with Python's csv module; SVG coordinates are checked against y=x^2-1. PNG/PDF input bytes are fixtures, not claimed product rendering results.",
+  "sources": [
+    "https://www.rfc-editor.org/rfc/rfc4180.html",
+    "https://docs.python.org/3/library/csv.html",
+    "Docs/FileFormats.md",
+    "Schema/workspace.schema.json"
+  ],
+  "editableFormats": [
+    "json",
+    "markdown",
+    "latex",
+    "mathml"
+  ],
+  "tables": [
+    {
+      "id": "bom-header",
+      "columns": [
+        "﻿mass",
+        "value"
+      ],
+      "rows": [
+        [
+          "1",
+          "2"
+        ]
+      ]
+    },
+    {
+      "id": "combining-leading-row-cell",
+      "columns": [
+        "left",
+        "right"
+      ],
+      "rows": [
+        [
+          "A",
+          "́B"
+        ]
+      ]
+    },
+    {
+      "id": "combining-leading-header",
+      "columns": [
+        "left",
+        "́right"
+      ],
+      "rows": [
+        [
+          "A",
+          "B"
+        ]
+      ]
+    },
+    {
+      "id": "quote-combining-mark",
+      "columns": [
+        "text",
+        "value"
+      ],
+      "rows": [
+        [
+          "\"́quoted",
+          "7"
+        ]
+      ]
+    },
+    {
+      "id": "standard-quoted-controls",
+      "columns": [
+        "label",
+        "value",
+        "tail"
+      ],
+      "rows": [
+        [
+          "plain",
+          "commas, tabs\t and \"quotes\"",
+          ""
+        ],
+        [
+          " line \r\nbreak ",
+          "中文🙂",
+          ""
+        ]
+      ]
+    },
+    {
+      "id": "empty-single-column",
+      "columns": [
+        ""
+      ],
+      "rows": [
+        [
+          ""
+        ],
+        [
+          ""
+        ]
+      ]
+    },
+    {
+      "id": "unicode-scalar-preservation",
+      "columns": [
+        "café",
+        "café"
+      ],
+      "rows": [
+        [
+          "é",
+          "é"
+        ],
+        [
+          "👩🏽‍💻",
+          "क"
+        ]
+      ]
+    }
+  ],
+  "foreignTables": [
+    {
+      "id": "csv-file-bom",
+      "format": "csv",
+      "text": "﻿left,right\r\n1,2\r\n",
+      "columns": [
+        "left",
+        "right"
+      ],
+      "rows": [
+        [
+          "1",
+          "2"
+        ]
+      ]
+    },
+    {
+      "id": "csv-quoted-leading-combining",
+      "format": "csv",
+      "text": "text\r\n\"́alpha\"\r\n",
+      "columns": [
+        "text"
+      ],
+      "rows": [
+        [
+          "́alpha"
+        ]
+      ]
+    },
+    {
+      "id": "tsv-quoted-leading-combining",
+      "format": "tsv",
+      "text": "text\r\n\"́alpha\"\r\n",
+      "columns": [
+        "text"
+      ],
+      "rows": [
+        [
+          "́alpha"
+        ]
+      ]
+    },
+    {
+      "id": "csv-quoted-content-bom",
+      "format": "csv",
+      "text": "\"﻿mass\",value\r\n1,2\r\n",
+      "columns": [
+        "﻿mass",
+        "value"
+      ],
+      "rows": [
+        [
+          "1",
+          "2"
+        ]
+      ]
+    }
+  ],
+  "assets": {
+    "svg": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"8\" height=\"6\" viewBox=\"0 0 8 6\"><title>原始附件 &amp; exact bytes</title><rect x=\"0\" y=\"0\" width=\"4\" height=\"3\" fill=\"#DC1E28\"/><rect x=\"4\" y=\"0\" width=\"4\" height=\"3\" fill=\"#14A046\"/><rect x=\"0\" y=\"3\" width=\"4\" height=\"3\" fill=\"#1E46DC\"/><rect x=\"4\" y=\"3\" width=\"4\" height=\"3\" fill=\"#F0BE0A\"/></svg>\n",
+    "png": {
+      "width": 8,
+      "height": 6,
+      "quadrants": [
+        [
+          220,
+          30,
+          40
+        ],
+        [
+          20,
+          160,
+          70
+        ],
+        [
+          30,
+          70,
+          220
+        ],
+        [
+          240,
+          190,
+          10
+        ]
+      ]
+    },
+    "pdf": {
+      "pages": [
+        "AXIOM_IMPORT_PAGE_ONE",
+        "AXIOM_IMPORT_PAGE_TWO"
+      ],
+      "mediaBox": [
+        0,
+        0,
+        320,
+        240
+      ]
+    }
+  },
+  "graph": {
+    "expression": "x^2-1",
+    "bounds": {
+      "xMin": -2,
+      "xMax": 2,
+      "yMin": -2,
+      "yMax": 4
+    },
+    "color": "#3264C8"
+  },
+  "expectedCaseCount": 60,
+  "nativeScope": "Portable import verifies original PNG/PDF bytes and document persistence only. PNG/PDF rendering, pixels, PDF pages and native autosave require a separate actual macOS run."
+}

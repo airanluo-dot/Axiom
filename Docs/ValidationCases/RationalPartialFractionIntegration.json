@@ -1,0 +1,613 @@
+{
+  "schemaVersion": 1,
+  "scope": "CAS-010 finite rational partial fractions; independent primitives are test-only and never supplied as product answers",
+  "reference": {
+    "caseCount": 20,
+    "decimalDigits": 110,
+    "derivativeAbsoluteTolerance": "2e-11",
+    "primitiveIncrementAbsoluteTolerance": "2e-11",
+    "mathematicalSource": "https://openstax.org/books/calculus-volume-2/pages/3-4-partial-fractions",
+    "note": "Components never cross original poles. Returned primitives are independently differentiated and compared at exact rational sample points; every original singular input remains an explicit failure. The fixed reference primitives are evaluated only by the independent test interpreter."
+  },
+  "cases": [
+    {
+      "id": "three-linear-poles",
+      "source": "1/(x^3-x)",
+      "variable": "x",
+      "context": {},
+      "oracleIntegrand": "1/(x**3-x)",
+      "referencePrimitive": "log(abs(x*x-1))/2-log(abs(x))",
+      "points": [
+        "-3",
+        "-2",
+        "-3/4",
+        "-1/4",
+        "1/4",
+        "3/4",
+        "2",
+        "3"
+      ],
+      "components": [
+        [
+          "-3",
+          "-2"
+        ],
+        [
+          "-3/4",
+          "-1/4"
+        ],
+        [
+          "1/4",
+          "3/4"
+        ],
+        [
+          "2",
+          "3"
+        ]
+      ],
+      "undefinedAt": [
+        "-1",
+        "0",
+        "1"
+      ]
+    },
+    {
+      "id": "linear-and-positive-quadratic",
+      "source": "1/(x^3+x)",
+      "variable": "x",
+      "context": {},
+      "oracleIntegrand": "1/(x**3+x)",
+      "referencePrimitive": "log(abs(x))-log(x*x+1)/2",
+      "points": [
+        "-2",
+        "-1",
+        "1",
+        "2"
+      ],
+      "components": [
+        [
+          "-2",
+          "-1"
+        ],
+        [
+          "1",
+          "2"
+        ]
+      ],
+      "undefinedAt": [
+        "0"
+      ]
+    },
+    {
+      "id": "repeated-linear-factor",
+      "source": "1/(x^2*(x+1))",
+      "variable": "x",
+      "context": {},
+      "oracleIntegrand": "1/(x*x*(x+1))",
+      "referencePrimitive": "-log(abs(x))-1/x+log(abs(x+1))",
+      "points": [
+        "-3",
+        "-2",
+        "-3/4",
+        "-1/4",
+        "1",
+        "2"
+      ],
+      "components": [
+        [
+          "-3",
+          "-2"
+        ],
+        [
+          "-3/4",
+          "-1/4"
+        ],
+        [
+          "1",
+          "2"
+        ]
+      ],
+      "undefinedAt": [
+        "-1",
+        "0"
+      ]
+    },
+    {
+      "id": "third-power-linear-factor",
+      "source": "1/(x*(x-1)^3)",
+      "variable": "x",
+      "context": {},
+      "oracleIntegrand": "1/(x*(x-1)**3)",
+      "referencePrimitive": "-log(abs(x))+log(abs(x-1))+1/(x-1)-1/(2*(x-1)**2)",
+      "points": [
+        "-2",
+        "-1",
+        "1/4",
+        "3/4",
+        "2",
+        "3"
+      ],
+      "components": [
+        [
+          "-2",
+          "-1"
+        ],
+        [
+          "1/4",
+          "3/4"
+        ],
+        [
+          "2",
+          "3"
+        ]
+      ],
+      "undefinedAt": [
+        "0",
+        "1"
+      ]
+    },
+    {
+      "id": "two-positive-quadratics",
+      "source": "1/((x^2+1)*(x^2+4))",
+      "variable": "x",
+      "context": {},
+      "oracleIntegrand": "1/((x*x+1)*(x*x+4))",
+      "referencePrimitive": "atan(x)/3-atan(x/2)/6",
+      "points": [
+        "-2",
+        "-1",
+        "0",
+        "1",
+        "2"
+      ],
+      "components": [
+        [
+          "-2",
+          "2"
+        ]
+      ],
+      "undefinedAt": []
+    },
+    {
+      "id": "squared-positive-quadratic",
+      "source": "1/(x^2+1)^2",
+      "variable": "x",
+      "context": {},
+      "oracleIntegrand": "1/(x*x+1)**2",
+      "referencePrimitive": "x/(2*(x*x+1))+atan(x)/2",
+      "points": [
+        "-2",
+        "-1",
+        "0",
+        "1",
+        "2"
+      ],
+      "components": [
+        [
+          "-2",
+          "2"
+        ]
+      ],
+      "undefinedAt": []
+    },
+    {
+      "id": "linear-numerator-squared-quadratic",
+      "source": "(2*x+3)/(x^2+1)^2",
+      "variable": "x",
+      "context": {},
+      "oracleIntegrand": "(2*x+3)/(x*x+1)**2",
+      "referencePrimitive": "-1/(x*x+1)+3*x/(2*(x*x+1))+3*atan(x)/2",
+      "points": [
+        "-2",
+        "-1",
+        "0",
+        "1",
+        "2"
+      ],
+      "components": [
+        [
+          "-2",
+          "2"
+        ]
+      ],
+      "undefinedAt": []
+    },
+    {
+      "id": "cubed-positive-quadratic",
+      "source": "1/(x^2+1)^3",
+      "variable": "x",
+      "context": {},
+      "oracleIntegrand": "1/(x*x+1)**3",
+      "referencePrimitive": "x/(4*(x*x+1)**2)+3*x/(8*(x*x+1))+3*atan(x)/8",
+      "points": [
+        "-2",
+        "-1",
+        "0",
+        "1",
+        "2"
+      ],
+      "components": [
+        [
+          "-2",
+          "2"
+        ]
+      ],
+      "undefinedAt": []
+    },
+    {
+      "id": "real-linear-and-complex-quadratic-roots",
+      "source": "1/(x^4-1)",
+      "variable": "x",
+      "context": {},
+      "oracleIntegrand": "1/(x**4-1)",
+      "referencePrimitive": "log(abs((x-1)/(x+1)))/4-atan(x)/2",
+      "points": [
+        "-3",
+        "-2",
+        "-1/2",
+        "1/2",
+        "2",
+        "3"
+      ],
+      "components": [
+        [
+          "-3",
+          "-2"
+        ],
+        [
+          "-1/2",
+          "1/2"
+        ],
+        [
+          "2",
+          "3"
+        ]
+      ],
+      "undefinedAt": [
+        "-1",
+        "1"
+      ]
+    },
+    {
+      "id": "nonmonic-rational-factor-coefficients",
+      "source": "(7*x+11)/((2*x+1)*(x^2+1))",
+      "variable": "x",
+      "context": {},
+      "oracleIntegrand": "(7*x+11)/((2*x+1)*(x*x+1))",
+      "referencePrimitive": "3*log(abs(2*x+1))-3*log(x*x+1)/2+5*atan(x)",
+      "points": [
+        "-2",
+        "-1",
+        "0",
+        "1",
+        "2"
+      ],
+      "components": [
+        [
+          "-2",
+          "-1"
+        ],
+        [
+          "0",
+          "2"
+        ]
+      ],
+      "undefinedAt": [
+        "-1/2"
+      ]
+    },
+    {
+      "id": "improper-fraction-polynomial-part",
+      "source": "(x^4+1)/(x^3-x)",
+      "variable": "x",
+      "context": {},
+      "oracleIntegrand": "(x**4+1)/(x**3-x)",
+      "referencePrimitive": "x*x/2-log(abs(x))+log(abs(x*x-1))",
+      "points": [
+        "-3",
+        "-2",
+        "-3/4",
+        "-1/4",
+        "1/4",
+        "3/4",
+        "2",
+        "3"
+      ],
+      "components": [
+        [
+          "-3",
+          "-2"
+        ],
+        [
+          "-3/4",
+          "-1/4"
+        ],
+        [
+          "1/4",
+          "3/4"
+        ],
+        [
+          "2",
+          "3"
+        ]
+      ],
+      "undefinedAt": [
+        "-1",
+        "0",
+        "1"
+      ]
+    },
+    {
+      "id": "cancelled-hole-retained",
+      "source": "((x-2)/(x-2))/(x^3-x)",
+      "variable": "x",
+      "context": {},
+      "oracleIntegrand": "1/(x**3-x)",
+      "referencePrimitive": "log(abs(x*x-1))/2-log(abs(x))",
+      "points": [
+        "-3",
+        "-2",
+        "1/4",
+        "3/4",
+        "5/2",
+        "3"
+      ],
+      "components": [
+        [
+          "-3",
+          "-2"
+        ],
+        [
+          "1/4",
+          "3/4"
+        ],
+        [
+          "5/2",
+          "3"
+        ]
+      ],
+      "undefinedAt": [
+        "-1",
+        "0",
+        "1",
+        "2"
+      ]
+    },
+    {
+      "id": "user-function-original-definition",
+      "source": "f(x)",
+      "variable": "x",
+      "context": {
+        "functions": [
+          {
+            "name": "f",
+            "parameters": [
+              "t"
+            ],
+            "expression": "1/(t^3-t)"
+          }
+        ]
+      },
+      "oracleIntegrand": "1/(x**3-x)",
+      "referencePrimitive": "log(abs(x*x-1))/2-log(abs(x))",
+      "points": [
+        "-3",
+        "-2",
+        "1/4",
+        "3/4",
+        "2",
+        "3"
+      ],
+      "components": [
+        [
+          "-3",
+          "-2"
+        ],
+        [
+          "1/4",
+          "3/4"
+        ],
+        [
+          "2",
+          "3"
+        ]
+      ],
+      "undefinedAt": [
+        "-1",
+        "0",
+        "1"
+      ]
+    },
+    {
+      "id": "auxiliary-names-cannot-change-primitive",
+      "source": "(7*x+11)/((2*x+1)*(x^2+1))",
+      "variable": "x",
+      "context": {
+        "functions": [
+          {
+            "name": "ln",
+            "parameters": [
+              "t"
+            ],
+            "expression": "100*t"
+          },
+          {
+            "name": "atan",
+            "parameters": [
+              "t"
+            ],
+            "expression": "-t"
+          },
+          {
+            "name": "abs",
+            "parameters": [
+              "t"
+            ],
+            "expression": "-t"
+          },
+          {
+            "name": "sqrt",
+            "parameters": [
+              "t"
+            ],
+            "expression": "3"
+          }
+        ]
+      },
+      "oracleIntegrand": "(7*x+11)/((2*x+1)*(x*x+1))",
+      "referencePrimitive": "3*log(abs(2*x+1))-3*log(x*x+1)/2+5*atan(x)",
+      "points": [
+        "-2",
+        "-1",
+        "0",
+        "1",
+        "2"
+      ],
+      "components": [
+        [
+          "-2",
+          "-1"
+        ],
+        [
+          "0",
+          "2"
+        ]
+      ],
+      "undefinedAt": [
+        "-1/2"
+      ]
+    },
+    {
+      "id": "degree-mode-primitive-is-still-a-real-integral",
+      "source": "1/((x^2+1)*(x^2+4))",
+      "variable": "x",
+      "context": {
+        "angleMode": "degrees",
+        "variables": {
+          "pi": 3
+        }
+      },
+      "oracleIntegrand": "1/((x*x+1)*(x*x+4))",
+      "referencePrimitive": "atan(x)/3-atan(x/2)/6",
+      "points": [
+        "-2",
+        "-1",
+        "0",
+        "1",
+        "2"
+      ],
+      "components": [
+        [
+          "-2",
+          "2"
+        ]
+      ],
+      "undefinedAt": []
+    },
+    {
+      "id": "alternate-integration-variable",
+      "source": "1/(t^3-t)",
+      "variable": "t",
+      "context": {},
+      "oracleIntegrand": "1/(x**3-x)",
+      "referencePrimitive": "log(abs(x*x-1))/2-log(abs(x))",
+      "points": [
+        "-3",
+        "-2",
+        "1/4",
+        "3/4",
+        "2",
+        "3"
+      ],
+      "components": [
+        [
+          "-3",
+          "-2"
+        ],
+        [
+          "1/4",
+          "3/4"
+        ],
+        [
+          "2",
+          "3"
+        ]
+      ],
+      "undefinedAt": [
+        "-1",
+        "0",
+        "1"
+      ]
+    },
+    {
+      "id": "retained-zero-with-original-poles",
+      "source": "0/(x^3-x)",
+      "variable": "x",
+      "context": {},
+      "oracleIntegrand": "0",
+      "referencePrimitive": "0",
+      "points": [
+        "-2",
+        "1/2",
+        "2"
+      ],
+      "components": [],
+      "undefinedAt": [
+        "-1",
+        "0",
+        "1"
+      ]
+    },
+    {
+      "id": "retained-quadratic-rule",
+      "source": "1/(1+x^2)",
+      "variable": "x",
+      "context": {},
+      "oracleIntegrand": "1/(1+x*x)",
+      "referencePrimitive": "atan(x)",
+      "points": [
+        "-2",
+        "-1",
+        "0",
+        "1",
+        "2"
+      ],
+      "components": [
+        [
+          "-2",
+          "2"
+        ]
+      ],
+      "undefinedAt": []
+    },
+    {
+      "id": "retained-direct-substitution",
+      "source": "2*x/(x^2+1)",
+      "variable": "x",
+      "context": {},
+      "oracleIntegrand": "2*x/(x*x+1)",
+      "referencePrimitive": "log(x*x+1)",
+      "points": [
+        "-2",
+        "-1",
+        "0",
+        "1",
+        "2"
+      ],
+      "components": [
+        [
+          "-2",
+          "2"
+        ]
+      ],
+      "undefinedAt": []
+    },
+    {
+      "id": "unresolved-higher-irreducible-factor",
+      "source": "1/(x^4+x+1)",
+      "variable": "x",
+      "context": {},
+      "expectedError": "unsupported_operation"
+    }
+  ]
+}

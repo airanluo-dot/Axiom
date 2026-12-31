@@ -34,12 +34,37 @@ enum StatisticalConstructors {
         }
         try BuiltinFunctions.arity(name, values, counts)
         if name == "discretedist" {
-            let support = try values[0].requireList().map { try $0.requireReal() }
-            let weights = values.count == 2 ? try values[1].requireList().map { try $0.requireReal() } : Array(repeating: 1.0, count: support.count)
-            return .distribution(try MathDistribution(family: .discrete, values: support, weights: weights))
+            return .distribution(try MathDistribution(discreteValues: values[0].requireList(),
+                                                      weights: values.count == 2 ? values[1].requireList() : nil))
         }
         return try broadcastArguments(values) { arguments in
+            if name == "binomialdist", case .exact(let count) = arguments[0], !count.isInteger {
+                throw MathError.domain("Binomial trial count must be an integer")
+            }
+            let probabilityIndex: Int? = name == "binomialdist" && arguments.count == 2 ? 1 : (name == "geodist" ? 0 : nil)
+            if let index = probabilityIndex, case .exact(let probability) = arguments[index] {
+                guard probability >= 0, probability <= 1 else {
+                    throw MathError.domain("Invalid exact distribution probability")
+                }
+            }
+            if name == "uniformdist" {
+                let lower = arguments.first ?? .integer(0), upper = arguments.count > 1 ? arguments[1] : .integer(1)
+                if case .exact(let a) = lower, case .exact(let b) = upper, a >= b {
+                    throw MathError.domain("Invalid uniform distribution parameters")
+                }
+            }
             let p = try arguments.map { try $0.requireReal() }
+            if let index = probabilityIndex, case .exact(let probability) = arguments[index],
+               probability > 0, probability < 1, p[index] == 0 || p[index] == 1 {
+                throw MathError.resourceLimit("An interior exact probability becomes an endpoint in binary64; this distribution requires greater parameter precision")
+            }
+            if name == "uniformdist" {
+                let lower = arguments.first ?? .integer(0), upper = arguments.count > 1 ? arguments[1] : .integer(1)
+                if case .exact(let a) = lower, case .exact(let b) = upper, a < b,
+                   (p.first ?? 0) == (p.count > 1 ? p[1] : 1) {
+                    throw MathError.resourceLimit("Distinct exact uniform endpoints cannot be separated in binary64")
+                }
+            }
             let family: MathDistribution.Family, parameters: [Double]
             switch name {
             case "normaldist": family = .normal; parameters = [p.first ?? 0, p.count > 1 ? p[1] : 1]
@@ -86,7 +111,16 @@ extension MathEngine {
                     operation = .pmf
                 case "cdf":
                     if args.count == 2 {
-                        guard try args[0].requireReal() <= args[1].requireReal() else { throw MathError.domain("CDF interval bounds must be ordered from lower to upper") }
+                        // Check order before projecting adjacent exact bounds.
+                        // Preserve the typed arguments for the backend.
+                        let ordered: Bool
+                        if distribution.family == .normal || distribution.family == .discrete {
+                            let bounds = try ListStatistics.exactValues(args)
+                            ordered = bounds[0] <= bounds[1]
+                        } else {
+                            ordered = try args[0].requireReal() <= args[1].requireReal()
+                        }
+                        guard ordered else { throw MathError.domain("CDF interval bounds must be ordered from lower to upper") }
                     }
                     operation = .cdf
                 case "inversecdf", "quantile": operation = .inverseCDF

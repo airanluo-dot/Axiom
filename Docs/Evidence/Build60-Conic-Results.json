@@ -1,0 +1,86 @@
+{
+  "schemaVersion": 1,
+  "recordedAt": "2026-12-31T04:36:41.895929+00:00",
+  "sourceCommit": "1f5a551df6899da101f733fd5c32c40804cdddb0",
+  "sourceFingerprintAtRecording": "3b516c0942b66a327059d4b0a01e60e51572415ff4db56737582de70b46fbb21",
+  "environment": "Linux x86_64, Swift 6.2; not Darwin or native UI acceptance",
+  "targetedXCTestSuites": [
+    {
+      "name": "TestResults",
+      "errors": "0",
+      "tests": "70",
+      "failures": "0",
+      "time": "3.118806756000001"
+    }
+  ],
+  "independentResults": [
+    {
+      "record": "artifacts/factored-conic-intersections/ReferenceResults.json",
+      "sourceCommit": "1f5a551df6899da101f733fd5c32c40804cdddb0",
+      "sourceFingerprint": "5f6e502b004e3a124d4bc32c59a70a6a0b1581e0aa3c92cc4d7be2b21553aa88",
+      "caseCount": 25,
+      "cliPassed": 25,
+      "mcpPassed": 25,
+      "passed": true,
+      "startedAt": "2026-12-31T04:27:11.331293+00:00",
+      "finishedAt": "2026-12-31T04:27:11.846471+00:00"
+    },
+    {
+      "record": "artifacts/conic-precision/ReferenceResults.json",
+      "sourceCommit": "1f5a551df6899da101f733fd5c32c40804cdddb0",
+      "sourceFingerprint": "5f6e502b004e3a124d4bc32c59a70a6a0b1581e0aa3c92cc4d7be2b21553aa88",
+      "caseCount": 29,
+      "cliPassed": 29,
+      "mcpPassed": 29,
+      "passed": true,
+      "startedAt": "2026-12-31T04:27:11.912852+00:00",
+      "finishedAt": "2026-12-31T04:27:12.401716+00:00"
+    },
+    {
+      "record": "artifacts/arc-intersections/ReferenceResults.json",
+      "sourceCommit": "1f5a551df6899da101f733fd5c32c40804cdddb0",
+      "sourceFingerprint": "5f6e502b004e3a124d4bc32c59a70a6a0b1581e0aa3c92cc4d7be2b21553aa88",
+      "caseCount": 24,
+      "roundTripCount": 14,
+      "passed": true,
+      "startedAt": "2026-12-31T04:27:12.453538+00:00",
+      "finishedAt": "2026-12-31T04:27:13.236771+00:00"
+    },
+    {
+      "record": "artifacts/exact-geometry/ReferenceResults.json",
+      "sourceCommit": "1f5a551df6899da101f733fd5c32c40804cdddb0",
+      "sourceFingerprint": "5f6e502b004e3a124d4bc32c59a70a6a0b1581e0aa3c92cc4d7be2b21553aa88",
+      "caseCount": 21,
+      "passed": true,
+      "startedAt": "2026-12-31T04:27:13.302392+00:00",
+      "finishedAt": "2026-12-31T04:27:13.708662+00:00"
+    },
+    {
+      "record": "artifacts/polynomial-real-root-count/Results.json",
+      "sourceCommit": "1f5a551df6899da101f733fd5c32c40804cdddb0",
+      "caseCount": 28,
+      "passedCount": 28,
+      "passed": true,
+      "startedAt": "2026-12-31T04:27:13.760972+00:00",
+      "finishedAt": "2026-12-31T04:27:14.084919+00:00"
+    }
+  ],
+  "initialXCTestSuites": [
+    {
+      "name": "TestResults",
+      "errors": "0",
+      "tests": "70",
+      "failures": "1",
+      "time": "2.46693407"
+    }
+  ],
+  "initialFailure": "The collision guard correctly threw. Evaluating that throwing product call inside XCTUnwrap recorded an unexpected failure before the outer XCTAssertThrowsError could inspect it. The helper now evaluates the unchanged call before XCTUnwrap; inputs and the required throw assertion are unchanged. Both original and corrected actual results are retained.",
+  "sourceAssociation": "CLI/MCP and C receipts were produced at the clean 1f5a551 implementation. Only the XCTest helper changed before the passing targeted rerun; full integrated Build60 tests remain pending.",
+  "rawArchive": {
+    "path": "Docs/Evidence/Build60-Conic-Validation.zip",
+    "sha256": "10050489724d733d3f649f39c0151ce36e9ff323b9c4702e3b8b78845cac8c41",
+    "bytes": 75252,
+    "members": 16
+  },
+  "remaining": "Unisolated higher-degree real roots, complete geometry requirements, native Mac, UI, physical acceptance and release gate remain pending. No release authorized by these results."
+}

@@ -9,7 +9,8 @@ enum BuiltinFunctions {
         let name = rawName.lowercased()
         if GeometryFunctions.names.contains(name) { return GeometryFunctions.broadcastMode(name) }
         if SpatialFunctions.names.contains(name) { return .all }
-        if scalarUnaryNames.contains(name) || scalarBinaryNames.contains(name) || ["round", "log", "clamp", "point", "rgb", "hsv", "okhsv", "oklab", "oklch"].contains(name) { return .all }
+        if name == "histogram" || name == "dotplot" { return .arguments([1]) }
+        if scalarUnaryNames.contains(name) || scalarBinaryNames.contains(name) || ["round", "log", "clamp", "point", "rgb", "hsv", "okhsv", "oklab", "oklch", "tone"].contains(name) { return .all }
         if name.hasPrefix("log_"), Double(name.dropFirst(4)) != nil { return .all }
         return .none
     }
@@ -17,13 +18,20 @@ enum BuiltinFunctions {
         guard range.contains(values.count) else { throw MathError.functionArity(name, expected: range.lowerBound == range.upperBound ? String(range.lowerBound) : "\(range.lowerBound)...\(range.upperBound)", actual: values.count) }
     }
     static func integer(_ value: MathValue) throws -> Int {
-        if case .exact(let rational) = value, rational.isInteger, let integer = rational.numerator.int64Value {
-            guard integer >= Int64(Int.min), integer <= Int64(Int.max) else { throw MathError.resourceLimit("Integer is outside machine index range") }
-            return Int(integer)
+        // A rational just above or below an integer can round to that integer.
+        // Check the reduced denominator before any binary64 conversion.
+        if case .exact(let rational) = value {
+            guard rational.isInteger else { throw MathError.domain("An exactly representable integer is required") }
+            guard let raw = rational.numerator.int64Value, let integer = Int(exactly: raw) else {
+                throw MathError.resourceLimit("Integer is outside machine index range")
+            }
+            return integer
         }
         let real = try value.requireReal()
-        guard real.rounded() == real, abs(real) <= 9_007_199_254_740_991 else { throw MathError.domain("An exactly representable integer is required") }
-        return Int(real)
+        guard abs(real) <= 9_007_199_254_740_991, let integer = Int(exactly: real) else {
+            throw MathError.domain("An exactly representable integer is required")
+        }
+        return integer
     }
     static func exactInteger(_ value: MathValue) throws -> BigInteger {
         if case .exact(let rational) = value, rational.isInteger { return rational.numerator }
@@ -31,33 +39,6 @@ enum BuiltinFunctions {
     }
     static func flattened(_ values: [MathValue]) -> [MathValue] {
         values.flatMap { if case .list(let list) = $0 { return list }; return [$0] }
-    }
-    static func sum(_ values: [Double]) -> Double {
-        var result = 0.0, correction = 0.0
-        for value in values { let adjusted = value - correction; let next = result + adjusted; correction = (next - result) - adjusted; result = next }
-        return result
-    }
-    static func numericList(_ value: MathValue) throws -> [Double] { try value.requireList().map { try $0.requireReal() } }
-    /// Translation followed by independent scaling keeps the Pearson ratio
-    /// finite when the original squared values would overflow or underflow.
-    private static func correlation(_ x: [Double], _ y: [Double]) throws -> Double {
-        func normalizedOffsets(_ values: [Double]) -> [Double] {
-            let origin = values[0]
-            var offsets = values.map { $0 - origin }
-            if !offsets.allSatisfy(\.isFinite) {
-                let inputScale = values.map(abs).max() ?? 0
-                offsets = values.map { $0 / inputScale - origin / inputScale }
-            }
-            let scale = offsets.map(abs).max() ?? 0
-            return scale == 0 ? offsets : offsets.map { $0 / scale }
-        }
-        let a = normalizedOffsets(x), b = normalizedOffsets(y)
-        let am = sum(a) / Double(a.count), bm = sum(b) / Double(b.count)
-        let da = a.map { $0 - am }, db = b.map { $0 - bm }
-        let aa = sum(da.map { $0 * $0 }), bb = sum(db.map { $0 * $0 })
-        guard aa > 0, bb > 0 else { throw MathError.domain("Correlation is undefined for constant data") }
-        let cross = sum(zip(da, db).map { $0 * $1 })
-        return max(-1, min(1, cross / sqrt(aa) / sqrt(bb)))
     }
     static func apply(_ originalName: String, _ values: [MathValue], options: EvaluationOptions, matrixBackend: MatrixBackend? = nil, geometryBackend: GeometryBackend? = nil) throws -> MathValue {
         try Task.checkCancellation()
@@ -67,13 +48,15 @@ enum BuiltinFunctions {
         if let geometry = try GeometryFunctions.apply(name, values, options: options, backend: geometryBackend) { return geometry }
         if let spatial = try SpatialFunctions.apply(name, values, options: options) { return spatial }
         if let color = try ColorFunctions.apply(name, values) { return color }
+        if name == "tone" { return try ToneFunctions.apply(values) }
+        if StatisticalPlotFunctions.names.contains(name) { return try StatisticalPlotFunctions.apply(name, values) }
         if name == "point" {
             try arity(name, values, 2...3)
             return try broadcastArguments(values) { .point(try MathPoint($0)) }
         }
-        if name.hasPrefix("log_"), let base = Double(name.dropFirst(4)) {
+        if name.hasPrefix("log_"), let base = try? Rational(decimal: String(name.dropFirst(4))) {
             try arity(name, values, 1...1)
-            return try apply("log", [values[0], .real(base)], options: options)
+            return try apply("log", [values[0], .exact(base)], options: options)
         }
         let scalarFunction = scalarUnaryNames.contains(name) || scalarBinaryNames.contains(name) || ["round", "log", "clamp"].contains(name)
         if scalarFunction {
@@ -89,13 +72,19 @@ enum BuiltinFunctions {
             if name == "count" || name == "length" { return .integer(Int64(list.count)) }
             if name == "sum" || name == "total" || name == "product" {
                 guard let first = list.first else { return .integer(name == "product" ? 1 : 0) }
+                if name != "product", list.count > 1,
+                   list.contains(where: { if case .real = $0 { return true }; return false }),
+                   list.allSatisfy({ if case .real = $0 { return true }; if case .exact = $0 { return true }; return false }) {
+                    let total = try ListStatistics.total(ListStatistics.exactValues(list))
+                    return .real(try MathValue.exact(total).requireReal())
+                }
                 return try list.dropFirst().reduce(first) { try arithmetic(name == "product" ? "*" : "+", $0, $1, matrixBackend: matrixBackend) }
             }
             guard !list.isEmpty else { throw MathError.domain("\(name) requires at least one value") }
             // Keep the existing complex-valued mean. Real reducers share the
             // exact list arithmetic used by Statistics, without narrowing the
             // observations or an intermediate variance to binary64 first.
-            if name == "mean", list.contains(where: { $0.realValue == nil }) {
+            if name == "mean", list.contains(where: { !$0.isRealScalar }) {
                 return try arithmetic("/", apply("total", list, options: options), .integer(Int64(list.count)))
             }
             let exact = try ListStatistics.exactValues(list)
@@ -129,12 +118,13 @@ enum BuiltinFunctions {
             if case .exact = values[1], list.allSatisfy({ if case .exact = $0 { return true }; return false }) { return .exact(value) }
             return .real(try StatisticalRounding.required(value, name: name))
         case "cov", "covp", "corr":
-            try arity(name, values, 2...2); let x = try numericList(values[0]), y = try numericList(values[1])
-            guard x.count == y.count, x.count >= (name == "covp" ? 1 : 2) else { throw MathError.dimensionMismatch("Paired data must have equal lengths and sufficient observations") }
-            if name == "corr" { return .real(try correlation(x, y)) }
-            let mx = sum(x) / Double(x.count), my = sum(y) / Double(y.count)
-            let cross = sum(zip(x, y).map { ($0 - mx) * ($1 - my) })
-            return .real(cross / Double(x.count - (name == "covp" ? 0 : 1)))
+            try arity(name, values, 2...2)
+            let first = try values[0].requireList(), second = try values[1].requireList()
+            let x = try ListStatistics.exactValues(first), y = try ListStatistics.exactValues(second)
+            if name == "corr" { return .real(try ListStatistics.correlation(x, y)) }
+            let value = try ListStatistics.covariance(x, y, sample: name == "cov")
+            if values.allSatisfy(\.isExact) { return .exact(value) }
+            return .real(try MathValue.exact(value).requireReal())
         case "join": return .list(flattened(values))
         case "sort", "reverse", "unique":
             try arity(name, values, name == "sort" ? 1...2 : 1...1)
@@ -178,8 +168,14 @@ enum BuiltinFunctions {
             return .exact(Rational(result))
         case "factorial":
             try arity(name, values, 1...1)
-            let numeric = try values[0].requireReal()
-            if numeric.rounded() != numeric { return try checked(.real(tgamma(numeric + 1))) }
+            if case .exact(let x) = values[0] {
+                if !x.isInteger { return try ScalarElementary.fractionalFactorial(x) }
+            } else {
+                let numeric = try values[0].requireReal()
+                if numeric.rounded() != numeric {
+                    return try ScalarElementary.fractionalFactorial(Rational(exactBinary64: numeric))
+                }
+            }
             let n = try integer(values[0])
             guard (0...10_000).contains(n) else { throw MathError.domain("Integer factorial requires n in 0...10000") }
             var result = BigInteger.one
@@ -205,15 +201,33 @@ enum BuiltinFunctions {
             try arity(name, values, 2...2); let radius = try values[0].requireReal(), angle = try values[1].requireReal() * (options.angleUnit == .degrees ? .pi / 180 : 1)
             return .complex(ComplexNumber(real: radius * cos(angle), imaginary: radius * sin(angle)))
         case "root", "nthroot":
-            try arity(name, values, 2...2); let x = try values[0].requireReal(), n = try values[1].requireReal()
-            guard n != 0 else { throw MathError.domain("Zeroth root is undefined") }
-            if x < 0, n.rounded() == n, abs(n.truncatingRemainder(dividingBy: 2)) == 1 { return .real(-pow(-x, 1 / n)) }
-            return try arithmetic("^", values[0], .real(1 / n))
+            try arity(name, values, 2...2)
+            return try ScalarElementary.root(values[0], degree: values[1])
         case "log":
             try arity(name, values, 1...2)
-            let base = values.count == 2 ? try values[1].requireReal() : 10
-            guard base > 0, base != 1 else { throw MathError.domain("Logarithm base must be positive and unequal to 1") }
-            return try arithmetic("/", apply("ln", [values[0]], options: options), .real(log(base)))
+            if values.count == 2, case .exact(let base) = values[1], base <= 0 || base == 1 {
+                throw MathError.domain("Logarithm base must be positive and unequal to 1")
+            }
+            if case .exact(let x) = values[0] {
+                let base: Rational
+                if values.count == 1 { base = 10 }
+                else if case .exact(let exactBase) = values[1] { base = exactBase }
+                else { base = try Rational(exactBinary64: values[1].requireReal()) }
+                if base == 10 || base == 2 {
+                    return try apply(base == 10 ? "log10" : "log2", [values[0]], options: options)
+                }
+                return try ScalarElementary.logarithm(x, base: base)
+            }
+            let denominator: Double
+            if values.count == 2, case .exact(let exactBase) = values[1] {
+                denominator = try exactBase.elementaryBinary64("log")
+                guard denominator != 0 else { throw MathError.resourceLimit("The nonzero exact logarithm of the base is below binary64 range") }
+            } else {
+                let base = values.count == 2 ? try values[1].requireReal() : 10
+                guard base > 0, base != 1 else { throw MathError.domain("Logarithm base must be positive and unequal to 1") }
+                denominator = log(base)
+            }
+            return try arithmetic("/", apply("ln", [values[0]], options: options), .real(denominator))
         case "atan2", "hypot", "mod", "remainder":
             try arity(name, values, 2...2)
             if name == "mod" || name == "remainder", case .exact(let x) = values[0], case .exact(let y) = values[1] {
@@ -243,13 +257,11 @@ enum BuiltinFunctions {
             try arity(name, values, 1...2); let places = values.count == 2 ? try integer(values[1]) : 0
             if case .exact(let value) = values[0] { return try checked(.exact(value.rounded(places: places))) }
             guard (-300...300).contains(places) else { throw MathError.domain("Binary64 round digits must be in -300...300") }
-            let value = try values[0].requireReal(), factor = pow(10, Double(abs(places)))
-            if places >= 0 {
-                let scaled = value * factor
-                if !scaled.isFinite { return .real(value) }
-                return try checked(.real(scaled.rounded() / factor))
-            }
-            return try checked(.real((value / factor).rounded() * factor))
+            let value = try values[0].requireReal()
+            if places == 0 { return .real(value.rounded()) }
+            // Multiplication by 10^places in binary64 can manufacture a tie.
+            let rounded = try Rational(exactBinary64: value).rounded(places: places).roundedBinary64()
+            return try checked(.real(rounded == 0 && value.sign == .minus ? -0.0 : rounded))
         case "clamp":
             try arity(name, values, 3...3); let x = try values[0].requireReal(), a = try values[1].requireReal(), b = try values[2].requireReal()
             guard a <= b else { throw MathError.domain("Clamp lower bound exceeds upper bound") }; return .real(max(a, min(b, x)))
@@ -260,6 +272,41 @@ enum BuiltinFunctions {
         try arity(name, values, 1...1)
         let value = values[0]
         if case .exact(let rational) = value {
+            let magnitude = rational < 0 ? -rational : rational
+            switch name {
+            case "asin", "arcsin", "acos", "arccos":
+                guard magnitude <= 1 else { throw MathError.domain("\(name) requires a real argument in [-1,1]") }
+            case "acosh", "arccosh":
+                guard rational >= 1 else { throw MathError.domain("\(name) requires a real argument at least 1") }
+            case "atanh", "arctanh":
+                guard magnitude < 1 else { throw MathError.domain("\(name) requires a real argument strictly between -1 and 1") }
+            case "asec", "arcsec", "acsc", "arccsc":
+                guard magnitude >= 1 else { throw MathError.domain("\(name) requires an argument with absolute value at least 1") }
+            case "asech":
+                guard rational > 0, rational <= 1 else { throw MathError.domain("asech requires a real argument in (0,1]") }
+            case "acoth":
+                guard magnitude > 1 else { throw MathError.domain("acoth requires an argument with absolute value greater than 1") }
+            default: break
+            }
+            let inverseOperation: String?
+            switch name {
+            case "asin", "arcsin", "acsc", "arccsc": inverseOperation = "asin"
+            case "acos", "arccos", "asec", "arcsec": inverseOperation = "acos"
+            case "acosh", "arccosh", "asech": inverseOperation = "acosh"
+            case "atanh", "arctanh", "acoth": inverseOperation = "atanh"
+            default: inverseOperation = nil
+            }
+            if let operation = inverseOperation {
+                let reciprocal = ["asec", "arcsec", "acsc", "arccsc", "asech", "acoth"].contains(name)
+                let argument = try reciprocal ? Rational(1).divided(by: rational) : rational
+                let result = try argument.elementaryBinary64(operation,
+                    degrees: options.angleUnit == .degrees && (operation == "asin" || operation == "acos"))
+                let isZero = operation == "asin" || operation == "atanh" ? argument.isZero : argument == 1
+                guard result.isFinite, result != 0 || isZero else {
+                    throw MathError.resourceLimit("The nonzero exact \(name) result is outside binary64 range; use high-precision arithmetic")
+                }
+                return .real(result)
+            }
             if name == "abs" { return .exact(rational.numerator.isNegative ? -rational : rational) }
             if name == "sign" || name == "sgn" { return .integer(rational.isZero ? 0 : (rational.numerator.isNegative ? -1 : 1)) }
             if name == "arg" {
@@ -278,14 +325,21 @@ enum BuiltinFunctions {
             if ["ln", "log10", "log2"].contains(name) {
                 guard !rational.isZero else { throw MathError.domain("Logarithm of zero is undefined") }
                 let baseLog = name == "log10" ? log(10.0) : (name == "log2" ? log(2.0) : 1)
-                if rational.numerator.isNegative {
-                    return .complex(ComplexNumber(real: rational.logarithmicMagnitude / baseLog, imaginary: .pi / baseLog))
+                let result = try magnitude.elementaryBinary64(name == "ln" ? "log" : name)
+                guard result.isFinite, result != 0 || magnitude == 1 else {
+                    throw MathError.resourceLimit("The nonzero exact logarithm is outside binary64 range; use high-precision arithmetic")
                 }
-                return .real(rational.logarithmicMagnitude / baseLog)
+                if rational.numerator.isNegative {
+                    return .complex(ComplexNumber(real: result, imaginary: .pi / baseLog))
+                }
+                return .real(result)
+            }
+            if let result = try ScalarElementary.exactUnary(name, rational, degrees: options.angleUnit == .degrees) {
+                return result
             }
         }
         if ["real", "imag", "imaginary", "conj", "arg", "abs"].contains(name) {
-            guard let complex = value.complexValue else { throw MathError.domain("\(name) requires a numeric value") }
+            guard let complex = try value.projectedComplex() else { throw MathError.domain("\(name) requires a numeric value") }
             switch name {
             case "real": if case .exact = value { return value }; return .real(complex.real)
             case "imag", "imaginary": return .real(complex.imaginary)
@@ -311,11 +365,11 @@ enum BuiltinFunctions {
                 return .real(try rational.squareRootApproximation())
             }
             if case .real(let real) = value, real >= 0 { return .real(sqrt(real)) }
-            guard let complex = value.complexValue else { throw MathError.domain("sqrt requires a number") }
+            guard let complex = try value.projectedComplex() else { throw MathError.domain("sqrt requires a number") }
             let result = complex.squareRoot()
             return result.imaginary == 0 ? .real(result.real) : .complex(result)
         }
-        if name == "ln", let complex = value.complexValue {
+        if name == "ln", let complex = try value.projectedComplex() {
             let result = try complex.logarithm(); return result.imaginary == 0 ? .real(result.real) : .complex(result)
         }
         // An explicitly complex input retains its principal branch, including
@@ -325,16 +379,16 @@ enum BuiltinFunctions {
            let result = try NativeComplexHyperbolic.applyIfSupported(name, to: complex) {
             return .complex(result)
         }
-        let x = try value.requireReal(), angle = x * (options.angleUnit == .degrees ? .pi / 180 : 1)
+        let x = try value.requireReal()
+        if (["sech", "csch"].contains(name) && abs(x) > 700) ||
+            (["asech", "acsch"].contains(name) && x != 0 && abs(x) < Double.leastNormalMagnitude) {
+            return try apply(name, [.exact(Rational(exactBinary64: x))], options: options)
+        }
         let outputAngle = options.angleUnit == .degrees ? 180 / Double.pi : 1
         let result: Double
         switch name {
-        case "sin": result = sin(angle)
-        case "cos": result = cos(angle)
-        case "tan": guard abs(cos(angle)) > 4 * Double.ulpOfOne else { throw MathError.domain("Tangent is undefined at an odd multiple of π/2") }; result = tan(angle)
-        case "sec": guard abs(cos(angle)) > 4 * Double.ulpOfOne else { throw MathError.divisionByZero }; result = 1 / cos(angle)
-        case "csc": guard abs(sin(angle)) > 4 * Double.ulpOfOne else { throw MathError.divisionByZero }; result = 1 / sin(angle)
-        case "cot": guard abs(sin(angle)) > 4 * Double.ulpOfOne else { throw MathError.divisionByZero }; result = cos(angle) / sin(angle)
+        case "sin", "cos", "tan", "sec", "csc", "cot":
+            result = try ScalarElementary.circular(name, x, degrees: options.angleUnit == .degrees)
         case "asin", "arcsin": result = asin(x) * outputAngle
         case "acos", "arccos": result = acos(x) * outputAngle
         case "atan", "arctan": result = atan(x) * outputAngle
@@ -369,8 +423,8 @@ enum BuiltinFunctions {
                 return .exact(Rational(integer))
             }
             result = name == "floor" ? floor(x) : (name == "ceil" ? ceil(x) : x.rounded(.towardZero))
-        case "degrees": result = x * 180 / .pi
-        case "radians": result = x * .pi / 180
+        case "degrees": result = x * (180 / .pi)
+        case "radians": result = x * (.pi / 180)
         case "erf": result = erf(x)
         case "gamma": result = tgamma(x)
         case "lgamma": result = lgamma(x)

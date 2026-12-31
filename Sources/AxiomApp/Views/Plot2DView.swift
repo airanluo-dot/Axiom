@@ -22,6 +22,7 @@ private struct RenderedCurve: Sendable {
 private struct PlotSnapshot2D: Sendable {
     var curves: [RenderedCurve] = []
     var errors: [String] = []
+    var warnings = NativePlotMessages()
     var bounds: PlotBounds2D?
     var revision: UUID?
 }
@@ -35,11 +36,12 @@ struct Plot2DView: View {
     var commitInteraction: (WorkspaceDocument, String, UUID) -> Bool
     @State private var snapshot = PlotSnapshot2D()
     @State private var isRendering = false
+    @State private var showsSamplingDetails = false
+    @FocusState private var canvasFocused: Bool
     @State private var trace: Point2D?
     @State private var traceLabel = ""
     @State private var audioEnabled = false
     @State private var tone = TraceTonePlayer()
-    @State private var graphSize = CGSize(width: 600, height: 500)
     @State private var traceIndex = 0
     @State private var traceSelection: NativePlotMemberID?
     @State private var lastTracedMember: NativePlotMemberID?
@@ -62,13 +64,28 @@ struct Plot2DView: View {
             HStack {
                 if let trace {
                     Text("\(traceLabel)  (\(AxiomFormatting.number(trace.x)), \(AxiomFormatting.number(trace.y)))")
-                        .monospacedDigit().textSelection(.enabled)
-                } else { Text("拖动点或平移 · 双指缩放 · 指针追踪").foregroundStyle(.secondary) }
-                Spacer()
+                        .monospacedDigit().lineLimit(1).textSelection(.enabled).help(traceDescription)
+                } else {
+                    ViewThatFits(in: .horizontal) {
+                        Text("拖动点或平移 · 双指缩放 · 指针追踪").fixedSize()
+                        Text("拖动平移 · 双指缩放").fixedSize()
+                        Image(systemName: "hand.draw")
+                            .accessibilityLabel("拖动点或平移 · 双指缩放 · 指针追踪")
+                    }
+                    .foregroundStyle(.secondary)
+                    .help("拖动点或平移 · 双指缩放 · 指针追踪")
+                }
+                Spacer(minLength: 4)
                 if snapshot.curves.count > 1 { tracePicker }
-                if isRendering { ProgressView().controlSize(.small) }
+                if isRendering {
+                    ProgressView().controlSize(.small)
+                        .accessibilityIdentifier("workspace.plot2d.rendering")
+                }
                 Toggle("声音追踪", systemImage: "waveform", isOn: $audioEnabled)
                     .toggleStyle(.button).controlSize(.small)
+                    .help("纵坐标越高，提示音越高。横坐标决定声音的左右位置。")
+                    .accessibilityIdentifier("workspace.plot2d.audio")
+                    .accessibilityHint("纵坐标决定音高，横坐标决定左右声道。")
                 Button("缩小", systemImage: "minus.magnifyingglass") { zoom(1.5) }
                     .labelStyle(.iconOnly)
                 Button("放大", systemImage: "plus.magnifyingglass") { zoom(1 / 1.5) }
@@ -76,7 +93,8 @@ struct Plot2DView: View {
                 Button("重置坐标", systemImage: "scope") { setBounds(PlotBounds2D(), "重置坐标") }
                     .labelStyle(.iconOnly)
             }
-            .font(.callout).padding(10)
+            .font(.callout).controlSize(.small)
+            .padding(.horizontal, 10).padding(.vertical, 4)
             Divider()
             GeometryReader { geometry in
                 Canvas { context, size in
@@ -105,6 +123,7 @@ struct Plot2DView: View {
                 }
                 .gesture(DragGesture(minimumDistance: 0)
                     .onChanged { value in
+                        if !canvasFocused { canvasFocused = true }
                         guard hypot(value.translation.width, value.translation.height) >= 3 else { return }
                         guard gestureScale == 1 else { return }
                         guard pointDragToken != nil || snapshot.revision == workspace.revision else { return }
@@ -122,6 +141,7 @@ struct Plot2DView: View {
                         if value.translation.width.isFinite, value.translation.height.isFinite { dragOffset = value.translation }
                     }
                     .onEnded { value in
+                        canvasFocused = true
                         let wasPan = gestureIsPan
                         gestureIsPan = false
                         if let member = draggedMember, let token = pointDragToken {
@@ -145,9 +165,8 @@ struct Plot2DView: View {
                     if value.magnification.isFinite { gestureScale = min(10_000, max(0.0001, value.magnification)) }
                 }
                     .onEnded { value in gestureScale = 1; zoom(1 / Double(value.magnification)) })
-                .onAppear { graphSize = geometry.size }
-                .onChange(of: geometry.size) { _, value in graphSize = value }
-                .focusable()
+                .focusable(interactions: .edit)
+                .focused($canvasFocused)
                 .onKeyPress(.leftArrow, phases: [.down, .repeat]) { press in
                     if press.modifiers.contains(.option) { nudge(x: -1, y: 0) } else { moveTrace(-1) }
                     return .handled
@@ -168,33 +187,24 @@ struct Plot2DView: View {
                     guard let member = traceSelection ?? lastTracedMember else { return .ignored }
                     click(member); return .handled
                 }
-                .accessibilityElement(children: .ignore)
-                .accessibilityLabel("二维数学图像，\(snapshot.curves.count) 个图形分量")
-                .accessibilityValue(traceDescription)
-                .accessibilityHint("在追踪图形菜单中选择分量，使用左右方向键或调整操作追踪。自动选择会沿最近追踪的图形移动。声音追踪可将高度映射为音调。")
-                .accessibilityAdjustableAction { direction in moveTrace(direction == .increment ? 1 : -1) }
-                .accessibilityAction(named: Text("执行所选图形点击动作")) { if let member = traceSelection ?? lastTracedMember { click(member) } }
-                .accessibilityAction(named: Text("向左移动所选点")) { nudge(x: -1, y: 0) }
-                .accessibilityAction(named: Text("向右移动所选点")) { nudge(x: 1, y: 0) }
-                .accessibilityAction(named: Text("向上移动所选点")) { nudge(x: 0, y: 1) }
-                .accessibilityAction(named: Text("向下移动所选点")) { nudge(x: 0, y: -1) }
-                .overlay(alignment: .bottomLeading) {
-                    if !snapshot.errors.isEmpty || interactionError != nil {
-                        ScrollView {
-                            VStack(alignment: .leading, spacing: 4) {
-                                ForEach(snapshot.errors, id: \.self) { Text($0).font(.caption).textSelection(.enabled) }
-                                if let interactionError { Text(interactionError).font(.caption).textSelection(.enabled) }
-                            }.padding(10)
-                        }
-                        .frame(maxHeight: 120)
-                        .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 8))
-                        .padding(10)
-                    }
+                .accessibilityHidden(true)
+                .background {
+                    NativePlotTraceAccessibility(
+                        label: "二维数学图像，\(snapshot.curves.count) 个图形分量",
+                        value: traceDescription, step: moveTrace, actions: traceActions
+                    )
                 }
+            }
+            if !snapshot.errors.isEmpty || !snapshot.warnings.immediate.isEmpty
+                || !snapshot.warnings.samplingDetails.isEmpty || interactionError != nil {
+                Divider()
+                diagnostics
             }
         }
         .task(id: workspace.revision) { await render() }
-        .onChange(of: audioEnabled) { _, enabled in if !enabled { tone.stop() } }
+        .onChange(of: audioEnabled) { _, enabled in
+            if enabled { playTrace() } else { tone.stop() }
+        }
         .onChange(of: traceSelection) { _, selected in
             trace = nil; traceLabel = ""; traceIndex = 0
             lastTracedMember = selected
@@ -207,6 +217,62 @@ struct Plot2DView: View {
         }
     }
 
+    /// Reserve a compact, scrollable area outside the plot. No point,
+    /// tick label or drag target should sit beneath a warning material.
+    private var diagnostics: some View {
+        let details = snapshot.warnings.samplingDetails
+        let messages = snapshot.errors + snapshot.warnings.immediate + (showsSamplingDetails ? details : [])
+        let count = messages.count + (interactionError == nil ? 0 : 1)
+        return VStack(alignment: .leading, spacing: 0) {
+            if !details.isEmpty {
+                Button {
+                    showsSamplingDetails.toggle()
+                } label: {
+                    HStack(spacing: 5) {
+                        Image(systemName: "info.circle")
+                        ViewThatFits(in: .horizontal) {
+                            Text("有限采样不能证明曲线连续，也可能遗漏局部细节。").fixedSize()
+                            Text("有限采样的局限")
+                        }
+                        Spacer(minLength: 0)
+                        Image(systemName: showsSamplingDetails ? "chevron.up" : "chevron.down")
+                    }
+                    .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+                .font(.callout)
+                .foregroundStyle(.secondary)
+                .padding(.horizontal, 10).padding(.vertical, 5)
+                .accessibilityIdentifier("workspace.plot2d.sampling")
+                .accessibilityLabel("有限采样不能证明曲线连续，也可能遗漏局部细节。")
+                .accessibilityValue(showsSamplingDetails ? "已展开" : "已收起")
+                .help("查看每条曲线的采样说明")
+            }
+            if count > 0 {
+                ScrollView {
+                    VStack(alignment: .leading, spacing: 3) {
+                        if let interactionError {
+                            Text(interactionError).foregroundStyle(.red)
+                                .accessibilityIdentifier("workspace.plot2d.interaction-error")
+                        }
+                        ForEach(Array(messages.enumerated()), id: \.offset) { _, message in
+                            Text(verbatim: message)
+                                .accessibilityIdentifier("workspace.plot2d.diagnostic")
+                        }
+                    }
+                    .font(.caption).textSelection(.enabled)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .padding(.horizontal, 10).padding(.vertical, 3)
+                }
+                .scrollBounceBehavior(.basedOnSize)
+                .frame(height: CGFloat(min(4, count) * 30 + 6))
+            }
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .accessibilityElement(children: .contain)
+        .accessibilityIdentifier("workspace.plot2d.errors")
+    }
+
     private var tracePicker: some View {
         Picker("追踪图形", selection: $traceSelection) {
             Text("自动选择").tag(Optional<NativePlotMemberID>.none)
@@ -214,8 +280,29 @@ struct Plot2DView: View {
                 Text(curve.label).tag(Optional(curve.id))
             }
         }
-        .pickerStyle(.menu).controlSize(.small).frame(maxWidth: 240)
+        .pickerStyle(.menu).labelsHidden().controlSize(.small)
+        .frame(minWidth: 88, maxWidth: 160)
+        .accessibilityLabel("追踪图形")
         .accessibilityHint("选择文档中的一个图形或列表分量，以便键盘、坐标与声音追踪。")
+    }
+
+    private var traceActions: [(String, () -> Void)] {
+        guard snapshot.revision == workspace.revision, pointDragToken == nil,
+              let member = traceSelection ?? lastTracedMember,
+              let interaction = snapshot.curves.first(where: { $0.id == member })?.interaction else { return [] }
+        var result: [(String, () -> Void)] = []
+        if interaction.canClick {
+            result.append(("执行所选图形点击动作", { click(member) }))
+        }
+        if interaction.dragAxes.contains("x") {
+            result.append(("向左移动所选点", { nudge(x: -1, y: 0) }))
+            result.append(("向右移动所选点", { nudge(x: 1, y: 0) }))
+        }
+        if interaction.dragAxes.contains("y") {
+            result.append(("向上移动所选点", { nudge(x: 0, y: 1) }))
+            result.append(("向下移动所选点", { nudge(x: 0, y: -1) }))
+        }
+        return result
     }
 
     private var traceDescription: String {
@@ -225,6 +312,7 @@ struct Plot2DView: View {
 
     private func render() async {
         isRendering = true
+        do { try await NativeFormulaTextView.waitForTypingPause() } catch { return }
         let document = workspace, bounds = bounds
         let worker = Task.detached(priority: .userInitiated) {
             var result = PlotSnapshot2D()
@@ -232,12 +320,18 @@ struct Plot2DView: View {
             do { try bounds.validate() }
             catch { result.errors.append(error.localizedDescription); return result }
             result.bounds = bounds
-            for block in document.blocks where block.enabled && block.kind == .plot2D && !block.source.isEmpty {
+            let graphs = document.blocks.filter { $0.enabled && $0.kind == .plot2D && !$0.source.isEmpty }
+            guard !graphs.isEmpty else { return result }
+            // One captured set of definitions per render, shared by every
+            // block. Never cache it across revisions or other documents.
+            let definitions = Result { try WorkspaceEvaluator.makeEngine(document).0 }
+            for block in graphs {
                 if Task.isCancelled { break }
                 do {
                     let title = block.title.isEmpty ? block.source : block.title
+                    let prepared = try WorkspaceStatisticalPlotter.prepare(source: block.source, document: document, preparedEngine: definitions.get())
                     let interaction: PlotInteractionDescription?
-                    do { interaction = try WorkspacePlotInteractions.describe(blockID: block.id, in: document) }
+                    do { interaction = try WorkspacePlotInteractions.describe(blockID: block.id, in: document, preparedEngine: prepared.engine) }
                     catch {
                         interaction = nil
                         if block.interaction != nil { result.errors.append(title + "：" + error.localizedDescription) }
@@ -245,11 +339,31 @@ struct Plot2DView: View {
                     let start = result.curves.count
                     let warnings: [String]
                     let isPrimitive: Bool
-                    if block.plotKind == "primitive" { isPrimitive = true }
-                    else { isPrimitive = try WorkspacePrimitivePlotter.matches(source: block.source, document: document) }
-                    if isPrimitive {
-                        let primitives = try WorkspacePrimitivePlotter.evaluate(source: block.source, document: document, dimension: 2, bounds2D: bounds)
-                        let presentation = try NativePrimitivePlotColors.twoDimensional(primitives.series, style: block.style, document: document)
+                    if prepared.statisticalPlan != nil { isPrimitive = false }
+                    else if block.plotKind == "primitive" { isPrimitive = true }
+                    else { isPrimitive = try WorkspacePrimitivePlotter.matches(source: block.source, document: document, preparedEngine: prepared.engine) }
+                    if let plan = prepared.statisticalPlan {
+                        let options = try StatisticalPlotOptions(configuration: block.statisticalPlot)
+                        let series = try WorkspaceStatisticalPlotter.series2D(plan: plan, options: options)
+                        let regions = WorkspaceStatisticalPlotter.regionSeries(series)
+                        let presentation = try NativePlotSeriesColors.region2D(regions, style: block.style, document: document, preparedEngine: prepared.engine)
+                        for member in presentation.visibleMembers {
+                            do {
+                                let region = member.geometry
+                                let drawing = try NativePlotColors.drawing2D(region.boundary, colors: member.colors, bounds: bounds, singleVertexDotsOnly: true)
+                                // Resolve the original marks and their colors before viewport clipping.
+                                let polygons = try region.polygons.map { try PlotRendering.clipPolygon($0, bounds: bounds) }
+                                result.curves.append(RenderedCurve(block: block, curve: region.boundary, colors: member.colors,
+                                    drawing: drawing, polygons: polygons, path: member.path, fillOpacityScale: 1))
+                            } catch {
+                                let identity = NativePlotMemberID(blockID: block.id, path: member.path)
+                                result.errors.append(identity.label(title: title) + "：" + error.localizedDescription)
+                            }
+                        }
+                        warnings = presentation.diagnostics
+                    } else if isPrimitive {
+                        let primitives = try WorkspacePrimitivePlotter.evaluate(source: block.source, document: document, dimension: 2, bounds2D: bounds, preparedEngine: prepared.engine)
+                        let presentation = try NativePrimitivePlotColors.twoDimensional(primitives.series, style: block.style, document: document, preparedEngine: prepared.engine)
                         for member in presentation.visibleMembers {
                             do {
                                 let region = member.geometry
@@ -266,8 +380,8 @@ struct Plot2DView: View {
                         }
                         warnings = presentation.diagnostics
                     } else if let relation = WorkspacePlotter.relation(block.source), ["<", "<=", ">", ">="].contains(relation.op) {
-                        let series = try WorkspacePlotter.regionSeries2D(source: block.source, document: document, bounds: bounds)
-                        let presentation = try NativePlotSeriesColors.region2D(series, style: block.style, document: document)
+                        let series = try WorkspacePlotter.regionSeries2D(source: block.source, document: document, bounds: bounds, preparedEngine: prepared.engine)
+                        let presentation = try NativePlotSeriesColors.region2D(series, style: block.style, document: document, preparedEngine: prepared.engine)
                         for member in presentation.visibleMembers {
                             do {
                                 let region = member.geometry
@@ -282,8 +396,8 @@ struct Plot2DView: View {
                         }
                         warnings = presentation.diagnostics
                     } else {
-                        let series = try WorkspacePlotter.curveSeries2D(source: block.source, document: document, bounds: bounds)
-                        let presentation = try NativePlotSeriesColors.curve2D(series, style: block.style, document: document)
+                        let series = try WorkspacePlotter.curveSeries2D(source: block.source, document: document, bounds: bounds, preparedEngine: prepared.engine)
+                        let presentation = try NativePlotSeriesColors.curve2D(series, style: block.style, document: document, preparedEngine: prepared.engine)
                         for member in presentation.visibleMembers {
                             do {
                                 let drawing = try NativePlotColors.drawing2D(member.geometry, colors: member.colors, bounds: bounds)
@@ -297,8 +411,7 @@ struct Plot2DView: View {
                         warnings = presentation.diagnostics
                     }
                     for warning in warnings {
-                        let message = title + "：" + warning
-                        if !result.errors.contains(message) { result.errors.append(message) }
+                        result.warnings.append(warning, for: title)
                     }
                     for index in start..<result.curves.count {
                         let path = result.curves[index].path
@@ -354,6 +467,10 @@ struct Plot2DView: View {
         guard validViewport, size.width > 0, size.height > 0 else { return }
         let position = Point2D(x: bounds.xMin + Double(location.x / size.width) * (bounds.xMax - bounds.xMin),
                                y: bounds.yMax - Double(location.y / size.height) * (bounds.yMax - bounds.yMin))
+        queuePointDrag(member, token: token, position: position, final: final)
+    }
+
+    private func queuePointDrag(_ member: NativePlotMemberID, token: UUID, position: Point2D, final: Bool) {
         interactionWorker?.cancel()
         let original = workspace
         interactionWorker = Task {
@@ -400,8 +517,8 @@ struct Plot2DView: View {
               let point = snapshot.curves.first(where: { $0.id == member })?.interaction?.point else { return }
         let token = beginInteraction("移动图形点")
         pointDragToken = token; draggedMember = member
-        let target = Point2D(x: point.x + x * (bounds.xMax - bounds.xMin) / 100, y: point.y + y * (bounds.yMax - bounds.yMin) / 100)
-        queuePointDrag(member, token: token, location: project(target, size: graphSize), size: graphSize, final: true)
+        let target = NativePlotWorkflow.keyboardDestination(point, x: x, y: y, bounds: bounds)
+        queuePointDrag(member, token: token, position: target, final: true)
     }
 
     private func drawCurve(_ item: RenderedCurve, context: inout GraphicsContext, size: CGSize) {
@@ -533,21 +650,32 @@ struct Plot2DView: View {
             trace = nearest.point; traceLabel = nearest.label
             traceIndex = nearest.index; lastTracedMember = nearest.id
             playTrace()
+        } else if trace != nil {
+            // Keep the chosen curve for the next arrow key, but never report
+            // a stale coordinate when the pointer has moved into empty space.
+            trace = nil; traceLabel = ""; traceIndex = 0
+            tone.stop()
         }
     }
 
-    private func moveTrace(_ step: Int) {
-        guard snapshot.bounds == bounds, snapshot.revision == workspace.revision else { return }
+    @discardableResult
+    private func moveTrace(_ step: Int) -> Bool {
+        guard snapshot.bounds == bounds, snapshot.revision == workspace.revision else { return false }
         let preferred = traceSelection ?? lastTracedMember
         let chosen = preferred.flatMap { identity in snapshot.curves.first { $0.id == identity } } ?? snapshot.curves.first
-        guard let curve = chosen else { return }
+        guard let curve = chosen else { return false }
         let points = curve.curve.segments.joined().filter(contains)
-        guard !points.isEmpty else { return }
-        traceIndex = max(0, min(points.count - 1, traceIndex + step))
+        guard !points.isEmpty else { return false }
+        if trace == nil || lastTracedMember != curve.id {
+            traceIndex = step < 0 ? points.count - 1 : 0
+        } else {
+            traceIndex = max(0, min(points.count - 1, traceIndex + step))
+        }
         trace = points[traceIndex]
         traceLabel = curve.label
         lastTracedMember = curve.id
         playTrace()
+        return true
     }
 
     private func playTrace() {

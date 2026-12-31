@@ -213,6 +213,8 @@ public struct Rational: Sendable, Hashable, Comparable, Codable, CustomStringCon
     }
     public var isInteger: Bool { denominator == .one }
     public var isZero: Bool { numerator.isZero }
+    /// Legacy nonthrowing approximate view, retained for source compatibility.
+    /// Numeric computations use binary64() to round the entire rational once.
     public var doubleValue: Double {
         let n = numerator.doubleValue, d = denominator.doubleValue
         if n.isFinite, d.isFinite { return n / d }
@@ -233,8 +235,7 @@ public struct Rational: Sendable, Hashable, Comparable, Codable, CustomStringCon
     func squareRootApproximation() throws -> Double {
         guard !numerator.isNegative else { throw MathError.domain("Real square root requires a nonnegative value") }
         if isZero { return 0 }
-        let value = doubleValue
-        let result = value > 0 && value.isFinite ? sqrt(value) : exp(logarithmicMagnitude / 2)
+        let result = try binary64(squareRoot: true)
         guard result.isFinite, result != 0 else { throw MathError.resourceLimit("Square root is outside binary64 range; use high-precision or exact arithmetic") }
         return result
     }

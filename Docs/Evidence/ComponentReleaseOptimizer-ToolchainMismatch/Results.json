@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "buildConfiguration": "release",
+  "nativeExecuted": false,
+  "scope": "Swift 6.2 Linux optimized helper builds and unchanged bounded component/list tests; no macOS, physical or full-release acceptance.",
+  "issues": [
+    "IDENTITY step did not succeed: failure",
+    "DEPENDENCIES step did not succeed: skipped",
+    "CLI step did not succeed: skipped",
+    "MCP step did not succeed: skipped",
+    "PROVENANCE step did not succeed: skipped",
+    "TESTS step did not succeed: skipped",
+    "LIST step did not succeed: skipped",
+    "CONDITIONAL step did not succeed: skipped",
+    "NESTED step did not succeed: skipped",
+    "COLLECTION step did not succeed: skipped",
+    "FileNotFoundError: [Errno 2] No such file or directory: '/__w/Axiom/Axiom/artifacts/component-release/SourceIdentity.json'"
+  ],
+  "references": {},
+  "sourceCommit": "4db801168baa949c0b747b573d430ed90d16fd3e",
+  "sourceFingerprint": "e3074c576c6b72d981ef955e46547dcd9a8b3f28876b450c82fba0a687a699a6",
+  "worktreeChanges": [],
+  "passed": false
+}

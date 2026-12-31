@@ -234,3 +234,71 @@ import AxiomMath
     override var undoManager: UndoManager? { testManager }
 }
 #endif
+
+#if os(macOS)
+@Test @MainActor func sourceTextRetainsCaretAcrossRepaintDuringTypingAndAppliesActualRevisions() {
+    let view = NativeFormulaTextView(frame: NSRect(x: 0, y: 0, width: 420, height: 90))
+    view.configure(fontSize: 15, monospaced: true)
+    view.allowsLineBreaks = true
+    view.applySourceModelText("", revision: 0)
+    let cursor = NSRange(location: NSNotFound, length: 0)
+    var commits: [String] = []
+    view.onCommittedText = { text in
+        commits.append(text)
+        // An echo from the old view and the subsequent local publication
+        // cannot take the caret from the live AppKit transaction.
+        view.applySourceModelText("", revision: 0)
+        view.applySourceModelText(text, revision: 0)
+    }
+    let original = "y=(x²−4)/2"
+    var built = ""
+    for c in original {
+        built.append(c)
+        view.insertText(String(c), replacementRange: cursor)
+        #expect(view.string == built)
+        #expect(view.selectedRange() == NSRange(location: built.utf16.count, length: 0))
+    }
+    view.onCommittedText = nil
+    #expect(commits.count == original.count)
+    view.applySourceModelText("y=x+2", revision: 1)
+    #expect(view.string == "y=x+2")
+    view.applySourceModelText(original, revision: 0)
+    #expect(view.string == "y=x+2")
+    view.applySourceModelText(original, revision: 2)
+    #expect(view.string == original)
+    view.setMarkedText("ni", selectedRange: NSRange(location: 2, length: 0), replacementRange: cursor)
+    view.applySourceModelText("外部", revision: 3)
+    #expect(view.hasMarkedText())
+    view.insertText("你", replacementRange: cursor)
+    view.applySourceModelText("外部", revision: 3)
+    #expect(view.string == "外部")
+}
+
+@Test @MainActor func longStatisticalSourcePreservesEveryCommitDuringRapidInput() throws {
+    _ = NSApplication.shared
+    let view = NativeFormulaTextView(frame: NSRect(x: 0, y: 0, width: 420, height: 90))
+    view.configure(fontSize: 15, monospaced: true)
+    view.allowsLineBreaks = true
+    let sources = ["histogram([-7,-7,-7,-6,-6,-5],1/2)",
+                   "dotplot([0,0,1,1,1,2],1/2)",
+                   "boxplot([7/2,4,4,4,5,5,5,6,6,13/2,19/2])"]
+    var revision: UInt64 = 0
+    for source in sources {
+        revision += 1
+        view.applySourceModelText("", revision: revision)
+        var changes: [String] = []
+        view.onCommittedText = { changes.append($0) }
+        var prefix = ""
+        for character in source {
+            prefix.append(character)
+            view.insertText(String(character), replacementRange: NSRange(location: NSNotFound, length: 0))
+            view.applySourceModelText("", revision: revision)
+            #expect(view.string == prefix)
+            #expect(changes.last == prefix)
+            #expect(view.selectedRange().location == prefix.utf16.count)
+        }
+        #expect(changes.count == source.count)
+        view.onCommittedText = nil
+    }
+}
+#endif

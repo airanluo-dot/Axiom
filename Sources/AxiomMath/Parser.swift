@@ -21,6 +21,7 @@ enum MathInputNormalizer {
             "Γ": "Gamma", "Δ": "Delta", "Θ": "Theta", "Λ": "Lambda", "Ξ": "Xi", "Π": "Pi", "Σ": "Sigma", "Υ": "Upsilon", "Φ": "Phi", "Ψ": "Psi", "Ω": "Omega"
         ]
         let superscript: [Character: String] = ["⁰": "0", "¹": "1", "²": "2", "³": "3", "⁴": "4", "⁵": "5", "⁶": "6", "⁷": "7", "⁸": "8", "⁹": "9", "⁻": "-", "⁺": "+"]
+        var shortcutCells = 0
 
         func run(_ lower: Int, _ upper: Int, depth: Int, texGrouping: Bool = false) throws -> NormalizedSource {
             guard depth <= 128 else { throw MathError.resourceLimit("Formula nesting exceeds 128 levels") }
@@ -194,7 +195,26 @@ enum MathInputNormalizer {
             while i < upper {
                 if (i - lower) & 1023 == 0 { try Task.checkCancellation() }
                 let c = characters[i]
-                if c == "{" {
+                if c == "#" || (c == "\\" && i + 1 < upper && characters[i + 1] == "#") {
+                    let hash = c == "#" ? i : i + 1
+                    var after = hash + 1
+                    while after < upper && characters[after].isASCII && characters[after].isNumber { after += 1 }
+                    if after + 1 < upper, characters[after] == ".", characters[after + 1].isNumber {
+                        after += 1
+                        while after < upper && characters[after].isNumber { after += 1 }
+                        throw MathError.syntax("Matrix shortcut dimensions must be whole digits", span(i, after))
+                    }
+                    guard after == hash + 3, let shortcut = MatrixShortcut(String(characters[hash..<after])) else {
+                        throw MathError.syntax("Use # followed by one row digit and one column digit, each 1...9. For larger dimensions use matrix(rows,columns).",
+                                               span(i, after))
+                    }
+                    shortcutCells += shortcut.rows * shortcut.columns
+                    guard shortcutCells <= 100_000 else { throw MathError.resourceLimit("Matrix shortcuts exceed 100000 expanded entries") }
+                    // Keep an adjacent symbol from becoming part of the
+                    // generated constructor's name during tokenization.
+                    append(" " + shortcut.source + " ", span(i, after))
+                    i = after
+                } else if c == "{" {
                     var end = i + 1, nesting = 1
                     while end < upper && nesting > 0 {
                         if let token = control(at: end) { end = token.after; continue }
@@ -322,7 +342,6 @@ private struct PrattParser {
     let customFunctions: Set<String>
     var tokens: [Token] = []
     var cursor = 0
-    var depth = 0
     var absoluteDepth = 0
     var current: Token { tokens[cursor] }
 
@@ -399,194 +418,350 @@ private struct PrattParser {
     mutating func expect(_ kind: Token.Kind, _ message: String) throws {
         guard current.kind == kind else { throw MathError.syntax(message, current.span) }; advance()
     }
+    /// A child expression suspends its parent at a specific grammar rule.
+    /// Keep those rules on the heap. Deep but valid returned expressions
+    /// otherwise consume the small native stacks used by async callers.
+    private struct Context {
+        let minimum: Int
+        let allowOpenRange: Bool
+    }
+
+    private enum Step {
+        case value(MathExpression)
+        case child(Int, Resume, allowOpenRange: Bool = false)
+    }
+
+    // Sibling expressions append to a single buffer. Copying an accumulated
+    // argument array for each suspended child would make long lists quadratic.
+    private final class Elements {
+        var values: [MathExpression]
+        var ellipses: [Bool] = []
+        init(_ values: [MathExpression] = []) { self.values = values }
+    }
+
+    private final class Branches {
+        var pairs: [(condition: MathExpression, value: MathExpression)] = []
+    }
+
+    private enum Axis {
+        case row
+        case column(MathExpression?)
+    }
+
+    private enum Resume {
+        case binary(MathExpression, String, Int)
+        case unary(String)
+        case functionPower(String)
+        case argument(String, Elements, MathExpression?, String)
+        case group(SourceSpan)
+        case coordinate(SourceSpan, Elements)
+        case absolute
+        case radical
+        case listElement(SourceSpan, Elements, Int)
+        case condition(Branches)
+        case branch(Branches, MathExpression)
+        case restriction(MathExpression)
+        case binding(String, Elements, Bool)
+        case selection(MathExpression, Axis, Elements)
+    }
+
     mutating func expression(_ minimum: Int, allowOpenRange: Bool = false) throws -> MathExpression {
-        depth += 1; defer { depth -= 1 }
-        guard depth <= 256 else { throw MathError.resourceLimit("Expression nesting exceeds 256 levels") }
-        var left = try prefix()
+        var context = Context(minimum: minimum, allowOpenRange: allowOpenRange)
+        var parents: [(Context, Resume)] = []
+        var step = try prefix()
         while true {
-            if current.kind == .dot && minimum <= 10 {
-                advance()
-                guard case .identifier(let member) = current.kind else { throw MathError.syntax("Expected a property or method name after .", current.span) }
-                advance()
-                var arguments: [MathExpression] = [left, .symbol(member)]
-                if current.kind == .leftParen {
-                    advance()
-                    if current.kind != .rightParen {
-                        repeat {
-                            arguments.append(try expression(0))
-                            if current.kind != .comma && current.kind != .semicolon { break }; advance()
-                        } while true
-                    }
-                    try expect(.rightParen, "Expected ) after method arguments")
+            try Task.checkCancellation()
+            switch step {
+            case .child(let priority, let resume, let openRange):
+                // The root consumes one of the original 256 levels.
+                guard parents.count < 255 else {
+                    throw MathError.resourceLimit("Expression nesting exceeds 256 levels")
                 }
-                left = .call("member", arguments); continue
-            }
-            if case .operation(let keyword) = current.kind, ["for", "with"].contains(keyword), minimum <= 0 {
-                advance()
-                var arguments = [left]
-                repeat {
-                    guard case .identifier(let name) = current.kind else { throw MathError.syntax("Expected a variable after \(keyword)", current.span) }
-                    advance(); try expect(.operation("="), "Expected = after a bound variable")
-                    arguments += [.symbol(name), try expression(1)]
-                    guard current.kind == .comma, cursor + 2 < tokens.count,
-                          case .identifier = tokens[cursor + 1].kind, tokens[cursor + 2].kind == .operation("=") else { break }
-                    advance()
-                } while true
-                left = .call(keyword, arguments); continue
-            }
-            if case .operation(let op) = current.kind, ["!", "%"].contains(op), minimum <= 10 { advance(); left = .unary(op, left); continue }
-            if current.kind == .leftBracket && minimum <= 10 {
-                advance()
-                let row = try indexSelector()
-                if current.kind == .semicolon {
-                    advance(); let column = try indexSelector()
-                    try expect(.rightBracket, "Expected ] after matrix indices")
-                    if row?.isOpenRange == true || column?.isOpenRange == true { throw MathError.syntax("Use bounded ranges for matrix indices", current.span) }
-                    if let row, let column { left = .call("matrixAt", [left, row, column]) }
-                    else if let row { left = .call("matrixRows", [left, row]) }
-                    else if let column { left = .call("matrixColumns", [left, column]) }
-                    else { left = .call("matrix", [left]) }
+                parents.append((context, resume))
+                context = Context(minimum: priority, allowOpenRange: openRange)
+                step = try prefix()
+            case .value(let left):
+                if let next = try suffix(of: left, in: context) {
+                    step = next
+                } else if let (parent, rule) = parents.popLast() {
+                    context = parent
+                    step = try resume(rule, with: left)
                 } else {
-                    guard let row else { throw MathError.syntax("A list index is required", current.span) }
-                    try expect(.rightBracket, "Expected ] after list index")
-                    if case .call("__openRange", let arguments) = row { left = .call("slice", [left, arguments[0]]) }
-                    else { left = .call("at", [left, row]) }
-                }
-                continue
-            }
-            if current.kind == .leftBrace && minimum <= 2 {
-                advance(); let condition = try expression(0); try expect(.rightBrace, "Expected } after domain restriction")
-                left = .piecewise([(condition, left)], otherwise: nil); continue
-            }
-            let op: String; let binding: Int; let implicit: Bool
-            if case .operation(let operation) = current.kind {
-                op = operation; implicit = false
-                switch operation {
-                case "~": binding = 0
-                case "or": binding = 1
-                case "and": binding = 2
-                case "=", "!=", "<", ">", "<=", ">=": binding = 3
-                case "...": binding = 4
-                case "+", "-": binding = 5
-                case "*", "/": binding = 6
-                case "^": binding = 8
-                default: return left
-                }
-            } else {
-                switch current.kind {
-                case .number, .identifier, .leftParen: op = "*"; binding = 6; implicit = true
-                case .bar where absoluteDepth == 0: op = "*"; binding = 6; implicit = true
-                default: return left
+                    return left
                 }
             }
-            guard binding >= minimum else { return left }
-            if !implicit { advance() }
-            if op == "...", allowOpenRange, current.kind == .rightBracket || current.kind == .semicolon {
-                left = .call("__openRange", [left]); continue
-            }
-            let right = try expression(op == "^" ? binding : binding + 1)
-            if op == "..." { left = .call("range", [left, right]) }
-            else if binding == 3, let previous = lastComparisonOperand(left) { left = .binary("and", left, .binary(op, previous, right)) }
-            else { left = .binary(op, left, right) }
         }
     }
-    func lastComparisonOperand(_ expression: MathExpression) -> MathExpression? {
-        if case .binary(let operation, _, let right) = expression {
+
+    private mutating func suffix(of left: MathExpression, in context: Context) throws -> Step? {
+        let minimum = context.minimum
+        if current.kind == .dot && minimum <= 10 {
+            advance()
+            guard case .identifier(let member) = current.kind else {
+                throw MathError.syntax("Expected a property or method name after .", current.span)
+            }
+            advance()
+            let arguments: [MathExpression] = [left, .symbol(member)]
+            guard current.kind == .leftParen else { return .value(.call("member", arguments)) }
+            advance()
+            return try beginCall("member", arguments: arguments, message: "Expected ) after method arguments")
+        }
+        if case .operation(let keyword) = current.kind, ["for", "with"].contains(keyword), minimum <= 0 {
+            advance()
+            return try binding(keyword, Elements([left]), matrix: false)
+        }
+        if case .operation(let op) = current.kind, ["!", "%"].contains(op), minimum <= 10 {
+            advance()
+            return .value(.unary(op, left))
+        }
+        if current.kind == .leftBracket && minimum <= 10 {
+            advance()
+            return try selector(left, axis: .row)
+        }
+        if current.kind == .leftBrace && minimum <= 2 {
+            advance()
+            return .child(0, .restriction(left))
+        }
+
+        let op: String, binding: Int, implicit: Bool
+        if case .operation(let operation) = current.kind {
+            op = operation
+            implicit = false
+            switch operation {
+            case "~": binding = 0
+            case "or": binding = 1
+            case "and": binding = 2
+            case "=", "!=", "<", ">", "<=", ">=": binding = 3
+            case "...": binding = 4
+            case "+", "-": binding = 5
+            case "*", "/": binding = 6
+            case "^": binding = 8
+            default: return nil
+            }
+        } else {
+            switch current.kind {
+            case .number, .identifier, .leftParen: break
+            case .bar where absoluteDepth == 0: break
+            default: return nil
+            }
+            op = "*"
+            binding = 6
+            implicit = true
+        }
+        guard binding >= minimum else { return nil }
+        if !implicit { advance() }
+        if op == "...", context.allowOpenRange, current.kind == .rightBracket || current.kind == .semicolon {
+            return .value(.call("__openRange", [left]))
+        }
+        return .child(op == "^" ? binding : binding + 1, .binary(left, op, binding))
+    }
+
+    private func lastComparisonOperand(_ expression: MathExpression) -> MathExpression? {
+        var current = expression
+        while case .binary(let operation, _, let right) = current {
             if ["=", "!=", "<", ">", "<=", ">="].contains(operation) { return right }
-            if operation == "and" { return lastComparisonOperand(right) }
+            guard operation == "and" else { return nil }
+            current = right
         }
         return nil
     }
-    mutating func indexSelector() throws -> MathExpression? {
-        if current.kind == .semicolon || current.kind == .rightBracket { return nil }
-        var selections = [try expression(0, allowOpenRange: true)]
-        while current.kind == .comma { advance(); selections.append(try expression(0)) }
-        return selections.count == 1 ? selections[0] : .list(selections)
-    }
-    mutating func prefix() throws -> MathExpression {
-        let token = current; advance()
+
+    private mutating func prefix() throws -> Step {
+        let token = current
+        advance()
         switch token.kind {
-        case .number(let number): return .number(try Rational(decimal: number))
+        case .number(let number):
+            return .value(.number(try Rational(decimal: number)))
         case .identifier(let name):
             if current.kind == .operation("^"), functions.contains(name) {
-                advance(); let exponent = try expression(9)
-                try expect(.leftParen, "Expected ( after function power")
-                var arguments: [MathExpression] = []
-                if current.kind != .rightParen {
-                    repeat { arguments.append(try expression(0)); if current.kind != .comma && current.kind != .semicolon { break }; advance() } while true
-                }
-                try expect(.rightParen, "Expected ) after function arguments")
-                if exponent == .unary("-", .number(1)), let inverse = ["sin": "asin", "cos": "acos", "tan": "atan", "sec": "asec", "csc": "acsc", "cot": "acot"][name] { return .call(inverse, arguments) }
-                return .binary("^", .call(name, arguments), exponent)
+                advance()
+                return .child(9, .functionPower(name))
             }
             if current.kind == .leftParen && (functions.contains(name) || name.count > 1 || ["f", "g", "h"].contains(name)) {
-                advance(); var arguments: [MathExpression] = []
-                if current.kind != .rightParen {
-                    repeat {
-                        arguments.append(try expression(0))
-                        if current.kind != .comma && current.kind != .semicolon { break }; advance()
-                    } while true
-                }
-                try expect(.rightParen, "Expected ) after function arguments")
-                return .call(name, arguments)
+                advance()
+                return try beginCall(name)
             }
-            return .symbol(name)
-        case .operation(let op) where ["+", "-", "not"].contains(op): return .unary(op, try expression(op == "not" ? 3 : 7))
+            return .value(.symbol(name))
+        case .operation(let op) where ["+", "-", "not"].contains(op):
+            return .child(op == "not" ? 3 : 7, .unary(op))
         case .operation(let keyword) where ["for", "with"].contains(keyword):
             try expect(.leftParen, "Expected ( after \(keyword)")
-            var arguments: [MathExpression] = []
-            if current.kind != .rightParen {
-                repeat { arguments.append(try expression(0)); if current.kind != .comma && current.kind != .semicolon { break }; advance() } while true
-            }
-            try expect(.rightParen, "Expected ) after \(keyword) arguments")
-            return .call(keyword, arguments)
+            return try beginCall(keyword, message: "Expected ) after \(keyword) arguments")
         case .operation("sqrt"):
-            let radicand = try expression(7)
-            return customFunctions.contains("sqrt") ? .call("builtin", [.symbol("sqrt"), radicand]) : .call("sqrt", [radicand])
+            return .child(7, .radical)
         case .leftParen:
-            let value = try expression(0)
-            if current.kind != .comma { try expect(.rightParen, "Expected )"); return value }
-            var coordinates = [value]
-            while current.kind == .comma {
-                advance(); coordinates.append(try expression(0))
-                guard coordinates.count <= 3 else { throw MathError.syntax("A point has two or three coordinates; use [..] for a list", token.span) }
-            }
-            try expect(.rightParen, "Expected ) after point coordinates")
-            return .call("point", coordinates)
+            return .child(0, .group(token.span))
         case .bar:
             absoluteDepth += 1
-            let value = try expression(0); try expect(.bar, "Expected closing absolute-value bar"); absoluteDepth -= 1
-            return customFunctions.contains("abs") ? .call("builtin", [.symbol("abs"), value]) : .call("abs", [value])
+            return .child(0, .absolute)
         case .leftBracket:
-            var values: [MathExpression] = [], ellipses: [Bool] = []
-            if current.kind != .rightBracket {
-                repeat {
-                    let start = cursor
-                    values.append(try expression(0)); ellipses.append(hasTopLevelEllipsis(from: start, to: cursor))
-                    if current.kind != .comma && current.kind != .semicolon { break }; advance()
-                } while true
-            }
-            try expect(.rightBracket, "Expected ] after list")
-            if ellipses.last == true, let last = values.last, case .call("range", let bounds) = last, bounds.count == 2 {
-                guard !ellipses.dropLast().contains(true) else { throw MathError.syntax("Use join to combine separate ranges", token.span) }
-                if values.count == 1 { return last }
-                return .call("rangePattern", [.list(Array(values.dropLast()) + [bounds[0]]), bounds[1]])
-            }
-            if ellipses.contains(true) { throw MathError.syntax("A range ellipsis must terminate its list; use join for additional values", token.span) }
-            return .list(values)
+            if current.kind == .rightBracket { advance(); return .value(.list([])) }
+            return .child(0, .listElement(token.span, Elements(), cursor))
         case .leftBrace:
-            var pieces: [(condition: MathExpression, value: MathExpression)] = []; var otherwise: MathExpression?
-            while current.kind != .rightBrace {
-                let condition = try expression(0)
-                if current.kind == .colon { advance(); let value = try expression(0); pieces.append((condition, value)) }
-                else { otherwise = condition; break }
-                if current.kind != .comma && current.kind != .semicolon { break }; advance()
-            }
-            try expect(.rightBrace, "Expected } after piecewise expression")
-            return .piecewise(pieces, otherwise: otherwise)
-        default: throw MathError.syntax("Expected a number, variable, or expression", token.span)
+            if current.kind == .rightBrace { advance(); return .value(.piecewise([], otherwise: nil)) }
+            return .child(0, .condition(Branches()))
+        default:
+            throw MathError.syntax("Expected a number, variable, or expression", token.span)
         }
     }
+
+    private mutating func resume(_ rule: Resume, with value: MathExpression) throws -> Step {
+        switch rule {
+        case .binary(let left, let op, let binding):
+            if op == "..." { return .value(.call("range", [left, value])) }
+            if binding == 3, let previous = lastComparisonOperand(left) {
+                return .value(.binary("and", left, .binary(op, previous, value)))
+            }
+            return .value(.binary(op, left, value))
+        case .unary(let op): return .value(.unary(op, value))
+        case .functionPower(let name):
+            try expect(.leftParen, "Expected ( after function power")
+            return try beginCall(name, exponent: value)
+        case .argument(let name, let arguments, let exponent, let message):
+            arguments.values.append(value)
+            if separator() { return .child(0, rule) }
+            return try finishCall(name, arguments.values, exponent, message)
+        case .group(let span):
+            if current.kind != .comma { try expect(.rightParen, "Expected )"); return .value(value) }
+            advance()
+            return .child(0, .coordinate(span, Elements([value])))
+        case .coordinate(let span, let coordinates):
+            coordinates.values.append(value)
+            guard coordinates.values.count <= 3 else {
+                throw MathError.syntax("A point has two or three coordinates; use [..] for a list", span)
+            }
+            if current.kind == .comma { advance(); return .child(0, rule) }
+            try expect(.rightParen, "Expected ) after point coordinates")
+            return .value(.call("point", coordinates.values))
+        case .absolute:
+            try expect(.bar, "Expected closing absolute-value bar")
+            absoluteDepth -= 1
+            return .value(selection("abs", [value]))
+        case .radical:
+            return .value(selection("sqrt", [value]))
+        case .listElement(let span, let elements, let start):
+            elements.values.append(value)
+            elements.ellipses.append(hasTopLevelEllipsis(from: start, to: cursor))
+            if separator() { return .child(0, .listElement(span, elements, cursor)) }
+            try expect(.rightBracket, "Expected ] after list")
+            return try finishList(elements, span: span)
+        case .condition(let branches):
+            if current.kind == .colon { advance(); return .child(0, .branch(branches, value)) }
+            try expect(.rightBrace, "Expected } after piecewise expression")
+            return .value(.piecewise(branches.pairs, otherwise: value))
+        case .branch(let branches, let condition):
+            branches.pairs.append((condition, value))
+            if separator() && current.kind != .rightBrace { return .child(0, .condition(branches)) }
+            try expect(.rightBrace, "Expected } after piecewise expression")
+            return .value(.piecewise(branches.pairs, otherwise: nil))
+        case .restriction(let left):
+            try expect(.rightBrace, "Expected } after domain restriction")
+            return .value(.piecewise([(value, left)], otherwise: nil))
+        case .binding(let keyword, let arguments, let matrix):
+            arguments.values.append(value)
+            let axisSeparator = keyword == "for" && current.kind == .semicolon
+            if current.kind == .comma || axisSeparator, cursor + 2 < tokens.count,
+               case .identifier = tokens[cursor + 1].kind, tokens[cursor + 2].kind == .operation("=") {
+                if matrix || (axisSeparator && arguments.values.count != 3) {
+                    throw MathError.syntax("A matrix comprehension takes exactly one row and one column binding", current.span)
+                }
+                advance()
+                return try binding(keyword, arguments, matrix: axisSeparator)
+            }
+            return .value(matrix ? MatrixComprehension.expression(arguments.values) : .call(keyword, arguments.values))
+        case .selection(let base, let axis, let elements):
+            elements.values.append(value)
+            if current.kind == .comma { advance(); return .child(0, rule) }
+            let index: MathExpression = elements.values.count == 1 ? value : .list(elements.values)
+            return try finishSelector(base, axis: axis, index: index)
+        }
+    }
+
+    private mutating func separator() -> Bool {
+        guard current.kind == .comma || current.kind == .semicolon else { return false }
+        advance()
+        return true
+    }
+
+    private mutating func beginCall(_ name: String, arguments: [MathExpression] = [],
+                                    exponent: MathExpression? = nil,
+                                    message: String = "Expected ) after function arguments") throws -> Step {
+        if current.kind == .rightParen { return try finishCall(name, arguments, exponent, message) }
+        return .child(0, .argument(name, Elements(arguments), exponent, message))
+    }
+
+    private mutating func finishCall(_ name: String, _ arguments: [MathExpression],
+                                     _ exponent: MathExpression?, _ message: String) throws -> Step {
+        try expect(.rightParen, message)
+        guard let exponent else { return .value(.call(name, arguments)) }
+        if exponent == .unary("-", .number(1)),
+           let inverse = ["sin": "asin", "cos": "acos", "tan": "atan", "sec": "asec", "csc": "acsc", "cot": "acot"][name] {
+            return .value(.call(inverse, arguments))
+        }
+        return .value(.binary("^", .call(name, arguments), exponent))
+    }
+
+    private mutating func binding(_ keyword: String, _ arguments: Elements, matrix: Bool) throws -> Step {
+        guard case .identifier(let name) = current.kind else {
+            throw MathError.syntax("Expected a variable after \(keyword)", current.span)
+        }
+        advance()
+        try expect(.operation("="), "Expected = after a bound variable")
+        arguments.values.append(.symbol(name))
+        return .child(1, .binding(keyword, arguments, matrix))
+    }
+
+    private func finishList(_ elements: Elements, span: SourceSpan) throws -> Step {
+        let ellipses = elements.ellipses, values = elements.values
+        if ellipses.last == true, case .call("range", let bounds)? = values.last, bounds.count == 2 {
+            guard !ellipses.dropLast().contains(true) else { throw MathError.syntax("Use join to combine separate ranges", span) }
+            if values.count == 1 { return .value(values[0]) }
+            return .value(.call("rangePattern", [.list(Array(values.dropLast()) + [bounds[0]]), bounds[1]]))
+        }
+        if ellipses.contains(true) {
+            throw MathError.syntax("A range ellipsis must terminate its list; use join for additional values", span)
+        }
+        return .value(.list(values))
+    }
+
+    private mutating func selector(_ base: MathExpression, axis: Axis) throws -> Step {
+        if current.kind == .semicolon || current.kind == .rightBracket {
+            return try finishSelector(base, axis: axis, index: nil)
+        }
+        return .child(0, .selection(base, axis, Elements()), allowOpenRange: true)
+    }
+
+    private mutating func finishSelector(_ base: MathExpression, axis: Axis, index: MathExpression?) throws -> Step {
+        switch axis {
+        case .row:
+            if current.kind == .semicolon {
+                advance()
+                return try selector(base, axis: .column(index))
+            }
+            guard let index else { throw MathError.syntax("A list index is required", current.span) }
+            try expect(.rightBracket, "Expected ] after list index")
+            if case .call("__openRange", let arguments) = index, let start = arguments.first {
+                return .value(.call("slice", [base, start]))
+            }
+            return .value(.call("at", [base, index]))
+        case .column(let row):
+            try expect(.rightBracket, "Expected ] after matrix indices")
+            if row?.isOpenRange == true || index?.isOpenRange == true {
+                throw MathError.syntax("Use bounded ranges for matrix indices", current.span)
+            }
+            if let row, let index { return .value(selection("matrixAt", [base, row, index])) }
+            if let row { return .value(selection("matrixRows", [base, row])) }
+            if let index { return .value(selection("matrixColumns", [base, index])) }
+            return .value(selection("matrix", [base]))
+        }
+    }
+
+    // Bracket and radical syntax always selects the standard operation,
+    // including when an ordinary function of the same name is overridden.
+    private func selection(_ name: String, _ arguments: [MathExpression]) -> MathExpression {
+        customFunctions.contains(name) ? .call("builtin", [.symbol(name)] + arguments) : .call(name, arguments)
+    }
+
     private func hasTopLevelEllipsis(from start: Int, to end: Int) -> Bool {
         var nesting = 0
         for index in start..<end {

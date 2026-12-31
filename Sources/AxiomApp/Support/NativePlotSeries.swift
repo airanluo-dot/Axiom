@@ -1,4 +1,5 @@
 import Foundation
+import AxiomMath
 import AxiomPlot
 import AxiomDocument
 import AxiomAutomation
@@ -41,38 +42,38 @@ struct NativeColoredPlotSeries<Geometry: Codable & Sendable>: Sendable {
 
 enum NativePlotSeriesColors {
     static func curve2D(_ series: PlotSeries<Curve2D>, style: BlockStyle,
-                        document: WorkspaceDocument) throws -> NativeColoredPlotSeries<Curve2D> {
+                        document: WorkspaceDocument, preparedEngine: MathEngine? = nil) throws -> NativeColoredPlotSeries<Curve2D> {
         try series.validate()
-        let colors = try PlotSeriesColorResolver.resolve(series: series, style: style, document: document)
+        let colors = try PlotSeriesColorResolver.resolve(series: series, style: style, document: document, preparedEngine: preparedEngine)
         return try assemble(series, colors: colors, layout: { ($0.segments.map(\.count), 0) }, warnings: { $0.warnings })
     }
 
     static func region2D(_ series: PlotSeries<Region2D>, style: BlockStyle,
-                         document: WorkspaceDocument) throws -> NativeColoredPlotSeries<Region2D> {
+                         document: WorkspaceDocument, preparedEngine: MathEngine? = nil) throws -> NativeColoredPlotSeries<Region2D> {
         try series.validate()
-        let colors = try PlotSeriesColorResolver.resolve(series: series, style: style, document: document)
+        let colors = try PlotSeriesColorResolver.resolve(series: series, style: style, document: document, preparedEngine: preparedEngine)
         return try assemble(series, colors: colors,
             layout: { ($0.boundary.segments.map(\.count), $0.polygons.count) }, warnings: { $0.warnings + $0.boundary.warnings })
     }
 
     static func curve3D(_ series: PlotSeries<Curve3D>, style: BlockStyle,
-                        document: WorkspaceDocument) throws -> NativeColoredPlotSeries<Curve3D> {
+                        document: WorkspaceDocument, preparedEngine: MathEngine? = nil) throws -> NativeColoredPlotSeries<Curve3D> {
         try series.validate()
-        let colors = try PlotSeriesColorResolver.resolve(series: series, style: style, document: document)
+        let colors = try PlotSeriesColorResolver.resolve(series: series, style: style, document: document, preparedEngine: preparedEngine)
         return try assemble(series, colors: colors, layout: { ($0.segments.map(\.count), 0) }, warnings: { $0.warnings })
     }
 
     static func mesh3D(_ series: PlotSeries<Mesh3D>, style: BlockStyle,
-                       document: WorkspaceDocument) throws -> NativeColoredPlotSeries<Mesh3D> {
+                       document: WorkspaceDocument, preparedEngine: MathEngine? = nil) throws -> NativeColoredPlotSeries<Mesh3D> {
         try series.validate()
-        let colors = try PlotSeriesColorResolver.resolve(series: series, style: style, document: document)
+        let colors = try PlotSeriesColorResolver.resolve(series: series, style: style, document: document, preparedEngine: preparedEngine)
         return try assemble(series, colors: colors, layout: { ([$0.vertices.count], 0) }, warnings: { $0.warnings })
     }
 
     static func region3D(_ series: PlotSeries<SpatialRegion>, style: BlockStyle,
-                         document: WorkspaceDocument) throws -> NativeColoredPlotSeries<SpatialRegion> {
+                         document: WorkspaceDocument, preparedEngine: MathEngine? = nil) throws -> NativeColoredPlotSeries<SpatialRegion> {
         try series.validate()
-        let colors = try PlotSeriesColorResolver.resolve(series: series, style: style, document: document)
+        let colors = try PlotSeriesColorResolver.resolve(series: series, style: style, document: document, preparedEngine: preparedEngine)
         return try assemble(series, colors: colors,
             layout: { ([$0.boundary.vertices.count], $0.interiorSamples.count) }, warnings: { $0.warnings + $0.boundary.warnings })
     }

@@ -1,0 +1,116 @@
+{
+  "schemaVersion": 1,
+  "recordedUTC": "2026-12-31T06:08:24.866168+00:00",
+  "version": {
+    "major": 0,
+    "minor": 1,
+    "patch": 0,
+    "prerelease": [
+      "beta",
+      "1"
+    ],
+    "build": 63,
+    "product": "Axiom",
+    "marketing": "0.1.0",
+    "semver": "0.1.0-beta.1",
+    "tag": "v0.1.0-beta.1",
+    "title": "Axiom 0.1.0 Beta 1",
+    "channel": "beta"
+  },
+  "branch": "codex/cloud-computation-20261231",
+  "parentCommit": "4f210db926355328d63b01fe747af00dd3ef4a72",
+  "sourceFingerprint": "ea0cb7eea5d3e5960374ba2ea11cf809f24dd23d6eb625b50e0e136ae8abe800",
+  "platform": "Linux x86_64",
+  "swift": "Swift version 6.2 (swift-6.2-RELEASE)\nTarget: x86_64-unknown-linux-gnu",
+  "commands": [
+    "swift test --parallel --filter 'MatrixRangeReplay|MatrixElimination|MatrixOperation|MatrixBasis|LinearAlgebra|NumericalBoundary|MatrixInput|ExactMatrix|MatrixBinding|MatrixAccuracy' --xunit-output artifacts/range.xml",
+    "swift build --product axiom",
+    "swift build --product axiom-mcp",
+    "python3 script/test_matrix_range_reference.py",
+    "python3 script/test_matrix_operations_reference.py",
+    "python3 script/test_linear_algebra_reference.py",
+    "python3 script/test_polynomial_factor_reference.py",
+    "python3 script/test_native_polynomial_solve_reference.py",
+    "python3 script/test_exact_geometry_reference.py"
+  ],
+  "summary": "Recover underflowed row multipliers using the exact input bits, while keeping the requested numerical rank tolerance. CLI and MCP each improved from 88/120 to 120/120. Both ordered inverse products and all solution residuals agree exactly. The focused Linux run passed 47 XCTest and all earlier matrix, linear algebra, polynomial and geometry checks.",
+  "details": {
+    "negativeBaseline": "280312120778bf8faffed1f6fb0e36e71fdd11a5",
+    "cofactorChecksPerProtocol": 120
+  },
+  "nativeUIExecuted": false,
+  "releaseAcceptance": "pending",
+  "requirements": {
+    "MAT-007": "30 extreme-unit signed determinants and the tolerance-bound rank tests.",
+    "MAT-008": "30 inverse matrices with exact products in both orders.",
+    "MAT-010": "30 exact reduced forms and pivot lists.",
+    "MAT-017": "30 solution checks, plus rank, nullspace and consistency tests."
+  },
+  "files": [
+    {
+      "path": "artifacts/matrix-range/ReferenceResults.json",
+      "bytes": 303223,
+      "sha256": "7f9f5e64592f4113f69cce70c20c7f166506982fd4e3821862909b7eb847a3cb"
+    },
+    {
+      "path": "artifacts/matrix-operations/ReferenceResults.json",
+      "bytes": 519499,
+      "sha256": "35fcb14e071eb5ebfe890b85929b626fea9a7f982f17ac3d0e71506ebddedb16"
+    },
+    {
+      "path": "artifacts/polynomial-factor/ReferenceResults.json",
+      "bytes": 756544,
+      "sha256": "f9cd3ad463275b8d3d3211b97b89e636873ade300ae4c35bd40575ba354f1eb0"
+    },
+    {
+      "path": "artifacts/native-polynomial-solve/ReferenceResults.json",
+      "bytes": 159317,
+      "sha256": "749ef4c31228dfab53051c4a22c5a58d84dfbb1a921c763f2a0d7d8b27b54b12"
+    },
+    {
+      "path": "artifacts/exact-geometry/ReferenceResults.json",
+      "bytes": 119080,
+      "sha256": "5052b06af26bcc138a73579557488291f2237ec85c246b375c7279d49dc02844"
+    },
+    {
+      "path": "artifacts/linear-algebra/ScalingReferenceResults.json",
+      "bytes": 23813,
+      "sha256": "e0ad85bdaff4846b65453016f0e9034bffda34238750cd2df4300fa1b18e4871"
+    },
+    {
+      "path": "artifacts/range.xml",
+      "bytes": 7622,
+      "sha256": "bde4e3b391c47e8688ca87f3768490f2fcf24f4b49e322a11af3276b7ca8cf75"
+    },
+    {
+      "path": "logs/range-first.log",
+      "bytes": 34869,
+      "sha256": "0b00110620e8d5b5758137a6dd9f5c881495d6b6f33df47ff2a539e261d04736"
+    },
+    {
+      "path": "logs/matrix-range-before.json",
+      "bytes": 308213,
+      "sha256": "c47e94b9c92f9412986a499f39b0ae40aa4da624c41d0abdb5827194d6289606"
+    },
+    {
+      "path": "logs/matrix-range-initial-object-reader.json",
+      "bytes": 312792,
+      "sha256": "58d448253e3691159c51edd425bdd62d3c71f621b98ad77c52bd2c665d1e2335"
+    },
+    {
+      "path": "logs/risks-2803121.json",
+      "bytes": 18300,
+      "sha256": "b1d072c4d5f492a9e15e2fbec66c2c9b32607fea0283539376cdb5f9f194adab"
+    },
+    {
+      "path": "logs/risks-origin.py",
+      "bytes": 9170,
+      "sha256": "3b7ee5f4281b598a93f2d19d2aa93d526a0c29dbedf3603a6453c585469111ac"
+    }
+  ],
+  "archive": {
+    "path": "Docs/Evidence/Cloud-MatrixRange.zip",
+    "sha256": "53a1534cc683263f13878d0a0dc1f0af9bfb1aba942166b59b5a7b9603eadbcc",
+    "bytes": 139619
+  }
+}

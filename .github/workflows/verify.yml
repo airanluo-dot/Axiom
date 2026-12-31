@@ -2,9 +2,33 @@ name: Verify native Axiom
 on:
   push:
     branches: [main]
-    paths: ['**', '!Docs/**', '!**.md', 'Docs/ValidationCases/**', 'Docs/CoverageBaseline.json']
+    paths:
+      - '**'
+      - '!Docs/**'
+      - '!**.md'
+      - 'Docs/ValidationCases/**'
+      - 'Docs/CoverageBaseline.json'
+      - 'Docs/OfflineLibrary.json'
+      - 'Docs/ThirdPartyNotices.txt'
+      - 'Docs/*.md'
+      - '!Docs/DevelopmentProgress.md'
+      - '!Docs/Acceptance.md'
+      - '!Docs/Verification-*.md'
+      - '!Docs/OfflineContinuation-*.md'
   pull_request:
-    paths: ['**', '!Docs/**', '!**.md', 'Docs/ValidationCases/**', 'Docs/CoverageBaseline.json']
+    paths:
+      - '**'
+      - '!Docs/**'
+      - '!**.md'
+      - 'Docs/ValidationCases/**'
+      - 'Docs/CoverageBaseline.json'
+      - 'Docs/OfflineLibrary.json'
+      - 'Docs/ThirdPartyNotices.txt'
+      - 'Docs/*.md'
+      - '!Docs/DevelopmentProgress.md'
+      - '!Docs/Acceptance.md'
+      - '!Docs/Verification-*.md'
+      - '!Docs/OfflineContinuation-*.md'
   workflow_dispatch:
 permissions:
   contents: read
@@ -19,7 +43,7 @@ jobs:
       cancel-in-progress: true
     runs-on: ubuntu-24.04
     container: swift:6.2-noble
-    timeout-minutes: 20
+    timeout-minutes: 35
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4, pinned
       - name: Install protocol test runtime
@@ -36,14 +60,71 @@ jobs:
       - name: Verify native arithmetic ABI independently
         if: ${{ !cancelled() && steps.portable-dependencies.outcome == 'success' }}
         run: python3 script/test_native_math.py
+      - name: Verify scalar functions with the same native ABI
+        if: ${{ !cancelled() && steps.portable-dependencies.outcome == 'success' }}
+        run: python3 script/test_scientific_native.py
+      - name: Verify native inference tail bounds
+        if: ${{ !cancelled() && steps.portable-dependencies.outcome == 'success' }}
+        run: python3 script/test_inference_native.py
+      - name: Verify native inference quantile bounds
+        if: ${{ !cancelled() && steps.portable-dependencies.outcome == 'success' }}
+        run: python3 script/test_inference_quantile_native.py
       - name: Verify installed polynomial factor ABI independently
         if: ${{ !cancelled() && steps.portable-dependencies.outcome == 'success' }}
         run: python3 script/test_polynomial_factor_candidate.py --installed
+      - name: Verify exact complex inverse and projected residuals
+        if: ${{ !cancelled() && steps.portable-dependencies.outcome == 'success' }}
+        run: python3 script/test_complex_matrix_inverse_native.py
+      - name: Check the conic area interval projection on the native ABI
+        if: ${{ !cancelled() && steps.portable-dependencies.outcome == 'success' }}
+        run: python3 script/test_conic_area_native.py
+      - name: Verify exact nonreal row reduction and reconstruction
+        if: ${{ !cancelled() && steps.portable-dependencies.outcome == 'success' }}
+        run: python3 script/test_complex_matrix_rref_native.py
+      - name: Verify newly used FLINT functions
+        if: ${{ !cancelled() && steps.portable-dependencies.outcome == 'success' }}
+        run: python3 script/test_native_flint_functions.py
+      - name: Verify exact real-root count ABI independently
+        if: ${{ !cancelled() && steps.portable-dependencies.outcome == 'success' }}
+        run: python3 script/test_polynomial_real_root_count.py
+      - name: Verify normal tail and quantile ABI independently
+        if: ${{ !cancelled() && steps.portable-dependencies.outcome == 'success' }}
+        run: python3 script/test_normal_tail_native.py
+      - name: Verify exact-source rational projection ABI independently
+        if: ${{ !cancelled() && steps.portable-dependencies.outcome == 'success' }}
+        run: python3 script/test_rational_projection_native.py
       - name: Compile and exercise shared offline modules
+        id: portable-tests
         if: ${{ !cancelled() && steps.portable-dependencies.outcome == 'success' }}
         run: |
+          python3 script/version.py
+          python3 script/verify_swiftmath.py
           python3 script/check_repository.py
           python3 script/test_coverage_gate.py
+          python3 script/test_installed_docs.py
+          python3 script/app_icon.py
+          python3 script/test_conic_transform_reference.py --self-test
+          python3 script/test_release_history.py
+          python3 script/test_distribution.py
+          python3 -O script/test_distribution.py
+          python3 script/test_tone_reference_checker.py
+          python3 script/check_native_raster_xunit.py --self-test
+          python3 script/test_student_attachments.py
+          python3 script/verify_native_student_document.py --self-test-autosave
+          python3 script/test_native_student_evidence.py
+          python3 script/test_native_component_host.py --check-configuration
+          python3 script/test_native_component_host.py --self-test
+          python3 script/test_component_release_evidence.py
+          python3 script/test_document_file_cleanup.py --output artifacts/document-file-cleanup/Results.json
+          python3 script/test_native_statistical_ui_controls.py
+          python3 script/test_native_statistical_settings_controls.py
+          python3 script/test_native_student_artifact_replay.py
+          python3 script/test_native_finder_ui.py --check-configuration
+          python3 script/test_native_finder_evidence.py
+          python3 script/test_native_ui_process.py
+          python3 script/test_student_canvas_archive.py
+          python3 script/test_native_offline.py
+          python3 script/test_native_format_roundtrip.py --self-test
           swift --version
           mkdir -p artifacts
           set -o pipefail
@@ -52,20 +133,125 @@ jobs:
         if: ${{ !cancelled() && steps.portable-dependencies.outcome == 'success' }}
         run: |
           python3 script/run_reference_checks.py
+      - name: Compile the CLI with production optimizations
+        id: optimized-cli
+        if: ${{ !cancelled() && steps.portable-dependencies.outcome == 'success' }}
+        run: |
+          set -euo pipefail
+          mkdir -p artifacts/optimized
+          swift build -c release --product axiom 2>&1 | tee artifacts/optimized/cli-build.log
+      - name: Compile MCP with production optimizations
+        id: optimized-mcp
+        if: ${{ !cancelled() && steps.portable-dependencies.outcome == 'success' }}
+        run: |
+          set -euo pipefail
+          mkdir -p artifacts/optimized
+          swift build -c release --product axiom-mcp 2>&1 | tee artifacts/optimized/mcp-build.log
+      - name: Verify optimized precision through the actual helpers
+        if: ${{ !cancelled() && steps.optimized-cli.outcome == 'success' && steps.optimized-mcp.outcome == 'success' }}
+        run: >-
+          python3 script/test_precision_reference.py --binary-dir .build/release
+          --output artifacts/optimized/PrecisionResults.json
+      - name: Verify optimized linear algebra through the actual helpers
+        if: ${{ !cancelled() && steps.optimized-cli.outcome == 'success' && steps.optimized-mcp.outcome == 'success' }}
+        run: >-
+          python3 script/test_linear_algebra_reference.py --binary-dir .build/release
+          --output artifacts/optimized/LinearAlgebraResults.json
+      - name: Verify optimized lazy list control through the actual helpers
+        if: ${{ !cancelled() && steps.optimized-cli.outcome == 'success' && steps.optimized-mcp.outcome == 'success' }}
+        run: >-
+          python3 script/test_list_control_reference.py --binary-dir .build/release
+          --output artifacts/optimized/ListResults.json
+      - name: Verify optimized changing collection shapes through the actual helpers
+        if: ${{ !cancelled() && steps.optimized-cli.outcome == 'success' && steps.optimized-mcp.outcome == 'success' }}
+        run: >-
+          python3 script/test_collection_control_shapes.py --binary-dir .build/release
+          --output artifacts/optimized/CollectionResults.json
+      - name: Check optimized rational primitives and their returned derivatives
+        if: ${{ !cancelled() && steps.optimized-cli.outcome == 'success' && steps.optimized-mcp.outcome == 'success' }}
+        run: >-
+          python3 script/test_rational_partial_fractions_reference.py
+          --binary-dir .build/release --output artifacts/optimized/RationalIntegrationResults.json
+      - name: Preserve original portable test XML and reference-suite receipts
+        if: ${{ always() }}
+        run: python3 script/emit_native_test_evidence.py --profile portable --test-step-outcome '${{ steps.portable-tests.outcome }}'
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4, pinned
         if: always()
         with:
           name: Axiom-core-evidence-${{ github.sha }}
           path: |
             artifacts/portable-swift-tests.log
+            artifacts/component-release-evidence/Results.json
+            artifacts/optimized/
             artifacts/portable-tests.xml
             artifacts/portable-tests-swift-testing.xml
+            artifacts/NativeTestEvidence.json
             artifacts/coverage/CoverageGateResults.json
+            artifacts/finder-evidence-controls/Results.json
             artifacts/native-math/IndependentReferenceResults.json
             artifacts/polynomial-factor-native/NativeResults.json
+            artifacts/complex-matrix-inverse-native/Results.json
+            artifacts/polynomial-real-root-count/Results.json
+            artifacts/native-flint-functions/
+            artifacts/normal-tail-native/
+            artifacts/rational-projection-native/
+            artifacts/rational-projection/ReferenceResults.json
+            artifacts/scientific-functions/
+            artifacts/normal-tail/ReferenceResults.json
+            artifacts/normal-interval/ReferenceResults.json
+            artifacts/inference/
+            artifacts/descriptive/ReferenceResults.json
+            artifacts/complex-matrix-rref/ReferenceResults.json
+            artifacts/complex-matrix-rref-native/Results.json
+            artifacts/conic-area/ReferenceResults.json
+            artifacts/conic-area/NativeResults.json
+            artifacts/centered-affine/ReferenceResults.json
+            artifacts/complex-matrix-unified/ReferenceResults.json
+            artifacts/complex-matrix-inverse/ReferenceResults.json
+            artifacts/complex-matrix-determinant/ReferenceResults.json
+            artifacts/sturm-zero-root-solve/ReferenceResults.json
+            artifacts/rational-partial-fractions/ReferenceResults.json
+            artifacts/batch/ReferenceResults.json
+            artifacts/file-management/ReferenceResults.json
+            artifacts/document-compatibility/
+            artifacts/document-file-cleanup/
+            artifacts/statistical-persistence/
+            artifacts/document-list/ReferenceResults.json
+            artifacts/drag-source/ReferenceResults.json
+            artifacts/formula-insertion-boundary/
+            artifacts/conic-transform/
+            artifacts/offline-library/ReferenceResults.json
+            artifacts/statistical-plot-fences/
+            artifacts/statistical-plot-expressions/*.json
+            artifacts/natural-precision/ReferenceResults.json
+            artifacts/tone/ReferenceResults.json
+            artifacts/native-student-artifact-replay/
+            artifacts/format-roundtrip/
+            artifacts/workspace-radians/ReferenceResults.json
+            artifacts/geometry-measurement/ReferenceResults.json
+            artifacts/geometry-measurement/ResidualReferenceResults.json
+            artifacts/geometry-measurement/LinearReferenceResults.json
+            artifacts/discrete-exact/ReferenceResults.json
+            artifacts/discrete-distribution/ReferenceResults.json
+            artifacts/radian-propagation/ReferenceResults.json
+            artifacts/elementary-graphs/ReferenceResults.json
+            artifacts/reciprocal-domain/ReferenceResults.json
+            artifacts/graph-contacts/ReferenceResults.json
+            artifacts/radians/ReferenceResults.json
+            artifacts/matrix-range/ReferenceResults.json
+            artifacts/inference-quantiles/
+            artifacts/matrix-quadrature/ReferenceResults.json
+            artifacts/planar-geometry/ReferenceResults.json
+            artifacts/factored-conic-intersections/ReferenceResults.json
+            artifacts/centered-rank-one/ReferenceResults.json
             artifacts/polynomial-factor/ReferenceResults.json
+            artifacts/native-polynomial-solve/ReferenceResults.json
+            artifacts/polynomial-exclusions/ReferenceResults.json
+            artifacts/quadratic-projection/ReferenceResults.json
             artifacts/precision/BoundaryReferenceResults.json
             artifacts/linear-algebra/ScalingReferenceResults.json
+            artifacts/matrix-operations/ReferenceResults.json
+            artifacts/matrix-input/ReferenceResults.json
             artifacts/protocol/InterfaceResults.json
             artifacts/protocol/ReferenceSuiteResults.json
             artifacts/protocol/reference-logs/
@@ -75,11 +261,13 @@ jobs:
             artifacts/distribution-density/ReferenceResults.json
             artifacts/list-control-shape/ReferenceResults.json
             artifacts/nested-control-shape/ReferenceResults.json
+            artifacts/collection-control-shape/ReferenceResults.json
             artifacts/distribution-moments/MomentReferenceResults.json
             artifacts/formula-context/FunctionContextReferenceResults.json
             artifacts/recognized-latex/ReferenceResults.json
             artifacts/scope-boundaries/ReferenceResults.json
             artifacts/exact-geometry/ReferenceResults.json
+            artifacts/spatial-entities/ReferenceResults.json
             artifacts/complex/ComplexHyperbolicResults.json
             artifacts/complex/ComplexElementaryResults.json
             artifacts/complex/ComplexArithmeticResults.json
@@ -91,9 +279,10 @@ jobs:
           retention-days: 14
   native:
     # Independent platform checks share no portable job outputs. Queue the Mac
-    # job immediately; both jobs remain required evidence for acceptance.
+    # job immediately and report each platform separately.
     runs-on: xcode-27
-    timeout-minutes: 40
+    # The actual student XCUITest also compiles a separate debug test bundle.
+    timeout-minutes: 110
     env:
       AXIOM_RECOGNITION_DIAGNOSTICS: '1'
     steps:
@@ -115,44 +304,98 @@ jobs:
           python3 script/version.py
           python3 script/check_repository.py
           python3 script/build_native_math.py --check
+          python3 script/verify_swiftmath.py
       - name: Verify native arithmetic ABI independently
         if: ${{ !cancelled() && steps.native-environment.outcome == 'success' }}
         run: python3 script/test_native_math.py
+      - name: Verify scalar functions with the same native ABI
+        if: ${{ !cancelled() && steps.native-environment.outcome == 'success' }}
+        run: python3 script/test_scientific_native.py
+      - name: Verify native inference tail bounds
+        if: ${{ !cancelled() && steps.native-environment.outcome == 'success' }}
+        run: python3 script/test_inference_native.py
+      - name: Verify native inference quantile bounds
+        if: ${{ !cancelled() && steps.native-environment.outcome == 'success' }}
+        run: python3 script/test_inference_quantile_native.py
       - name: Verify installed polynomial factor ABI independently
         if: ${{ !cancelled() && steps.native-environment.outcome == 'success' }}
         run: python3 script/test_polynomial_factor_candidate.py --installed
+      - name: Verify exact complex inverse and projected residuals
+        if: ${{ !cancelled() && steps.native-environment.outcome == 'success' }}
+        run: python3 script/test_complex_matrix_inverse_native.py
+      - name: Check the conic area interval projection on the native ABI
+        if: ${{ !cancelled() && steps.native-environment.outcome == 'success' }}
+        run: python3 script/test_conic_area_native.py
+      - name: Verify exact nonreal row reduction and reconstruction
+        if: ${{ !cancelled() && steps.native-environment.outcome == 'success' }}
+        run: python3 script/test_complex_matrix_rref_native.py
+      - name: Verify newly used FLINT functions
+        if: ${{ !cancelled() && steps.native-environment.outcome == 'success' }}
+        run: python3 script/test_native_flint_functions.py
+      - name: Verify exact real-root count ABI independently
+        if: ${{ !cancelled() && steps.native-environment.outcome == 'success' }}
+        run: python3 script/test_polynomial_real_root_count.py
+      - name: Verify normal tail and quantile ABI independently
+        if: ${{ !cancelled() && steps.native-environment.outcome == 'success' }}
+        run: python3 script/test_normal_tail_native.py
+      - name: Verify exact-source rational projection ABI independently
+        if: ${{ !cancelled() && steps.native-environment.outcome == 'success' }}
+        run: python3 script/test_rational_projection_native.py
       - name: Save verified native dependencies
         uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830 # v4, pinned
-        if: ${{ steps.native-cache.outputs.cache-hit != 'true' }}
+        if: ${{ !cancelled() && steps.native-environment.outcome == 'success' && steps.native-cache.outputs.cache-hit != 'true' }}
         continue-on-error: true
         with:
           path: .native-math
           key: ${{ steps.native-cache.outputs.cache-primary-key }}
       - uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4, pinned
         id: formula-cache
+        if: ${{ !cancelled() }}
         with:
           path: artifacts/formula-model-probe/model
           key: formula-model-${{ hashFiles('ThirdParty/formula-model-probe.lock.json') }}
+      - name: Stage the original pen fixture independently
+        if: ${{ !cancelled() }}
+        run: python3 script/prepare_handwriting_formula_fixture.py --output artifacts/formula-model-probe/fixtures
       - name: Prepare verified offline formula model
         id: formula-model
+        if: ${{ !cancelled() }}
         run: |
           python3 script/prepare_formula_model_probe.py
-          python3 script/prepare_handwriting_formula_fixture.py --output artifacts/formula-model-probe/fixtures
           python3 script/bundle_formula_model.py --model-cache artifacts/formula-model-probe/model --output artifacts/formula-model/compiled
       - name: Save verified formula sources
         uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830 # v4, pinned
-        if: ${{ steps.formula-model.outcome == 'success' && steps.formula-cache.outputs.cache-hit != 'true' }}
+        if: ${{ !cancelled() && steps.formula-model.outcome == 'success' && steps.formula-cache.outputs.cache-hit != 'true' }}
         continue-on-error: true
         with:
           path: artifacts/formula-model-probe/model
           key: ${{ steps.formula-cache.outputs.cache-primary-key }}
+      - name: Exercise the original coordinate methods inside the actual native App host
+        id: native-component-host
+        if: ${{ !cancelled() && steps.native-environment.outcome == 'success' }}
+        run: python3 script/test_native_component_host.py --output artifacts/native-component-host
+      - name: Verify debug app build and launch on Apple Silicon
+        if: ${{ !cancelled() && steps.native-environment.outcome == 'success' }}
+        run: |
+          set -o pipefail
+          mkdir -p artifacts/debug-launch
+          ./script/build_and_run.sh --verify 2>&1 | tee artifacts/debug-launch/build-and-run.log
+          pgrep -x Axiom | tee artifacts/debug-launch/processes.txt
+          while read -r pid; do
+            if [[ "$(ps -p "$pid" -o comm=)" == "$PWD/dist/Axiom.app/Contents/MacOS/Axiom" ]]; then
+              kill -TERM "$pid"
+            fi
+          done < artifacts/debug-launch/processes.txt
       - name: Build actual Apple Silicon distribution
         id: distribution
         # Build before native tests so Launch Services can register the actual
         # exported document type. Only test/build evidence is uploaded.
-        # Installer publication belongs to the fully accepted release workflow.
+        # The release workflow separately verifies and publishes its own installer bytes.
         if: ${{ !cancelled() && steps.native-environment.outcome == 'success' }}
         run: ./script/make_distribution.sh
+      - name: Mount the DMG read-only and inspect the actual ZIP, app and helpers
+        if: ${{ !cancelled() && steps.distribution.outcome == 'success' }}
+        run: python3 script/verify_distribution.py
       - name: Mathematical and document correctness
         id: native-tests
         if: ${{ !cancelled() && steps.native-environment.outcome == 'success' }}
@@ -167,6 +410,24 @@ jobs:
           mkdir -p artifacts
           set -o pipefail
           python3 script/native_swift_test.py --parallel --xunit-output artifacts/native-tests.xml 2>&1 | tee artifacts/native-swift-tests.log
+          python3 script/check_native_methods.py
+      - name: Emit original native test results into recoverable logs
+        if: ${{ always() }}
+        run: python3 script/emit_native_test_evidence.py --test-step-outcome '${{ steps.native-tests.outcome }}'
+      - name: Retain mathematical diagnostics before independent native checks
+        if: ${{ always() && steps.native-environment.outcome == 'success' }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: Axiom-native-mathematical-diagnostics-${{ github.sha }}
+          path: |
+            artifacts/native-swift-tests.log
+            artifacts/native-tests.xml
+            artifacts/native-tests-swift-testing.xml
+            artifacts/NativeMethods.json
+            artifacts/NativeTestEvidence.json
+            artifacts/native-test-host/
+          if-no-files-found: warn
+          retention-days: 14
       - name: Isolate native pen conversion and rasterization
         if: ${{ !cancelled() && steps.native-environment.outcome == 'success' }}
         env:
@@ -175,7 +436,8 @@ jobs:
         run: |
           mkdir -p artifacts/recognition-check
           set -o pipefail
-          python3 script/native_swift_test.py --skip-build --filter nativeHandwritingRasterizationRetainsSourceCoordinateOrientation --xunit-output artifacts/recognition-check/raster-tests.xml 2>&1 | tee artifacts/recognition-check/raster-tests.log
+          python3 script/native_swift_test.py --test-product AxiomRecognitionTests --filter nativeHandwritingRasterizationRetainsSourceCoordinateOrientation --xunit-output artifacts/recognition-check/raster-tests.xml 2>&1 | tee artifacts/recognition-check/raster-tests.log
+          python3 script/check_native_raster_xunit.py artifacts/recognition-check/raster-tests-swift-testing.xml | tee artifacts/recognition-check/RasterXUnitGate.json
       - name: Preserve native process failure diagnostics
         if: ${{ always() && steps.native-environment.outcome == 'success' }}
         run: python3 script/collect_native_crash_reports.py --since artifacts/native-crashes/job-start
@@ -183,23 +445,117 @@ jobs:
         if: ${{ !cancelled() && steps.native-environment.outcome == 'success' }}
         run: |
           python3 script/run_reference_checks.py
+      - name: Inspect the actual integration batches from both debug helpers
+        if: ${{ !cancelled() && steps.native-environment.outcome == 'success' }}
+        run: >-
+          python3 script/diagnose_rational_integration.py --binary-dir .build/debug
+          --receipt artifacts/rational-partial-fractions/ReferenceResults.json
+          --output artifacts/rational-diagnostics
+      - name: Integrate, differentiate and re-evaluate through both packaged helpers
+        if: ${{ !cancelled() && steps.distribution.outcome == 'success' }}
+        run: >-
+          python3 script/test_rational_partial_fractions_reference.py
+          --binary-dir dist/Axiom.app/Contents/Helpers
+          --output artifacts/rational-packaged/ReferenceResults.json
+      - name: Inspect the packaged PNG and PDF exports in both file exchange directions
+        if: ${{ !cancelled() && steps.distribution.outcome == 'success' }}
+        run: python3 script/test_native_format_roundtrip.py --app dist/Axiom.app
       - name: Verify relocated native helpers
         id: relocation
         if: ${{ !cancelled() && steps.distribution.outcome == 'success' }}
         run: python3 script/test_native_bundle.py dist/Axiom.app --output artifacts/native-bundle/RelocationResults.json
+      - name: Verify relocation under independently calibrated network denial
+        if: ${{ !cancelled() && steps.distribution.outcome == 'success' }}
+        run: >-
+          python3 script/run_native_offline.py --output artifacts/native-offline/relocation/NetworkPolicy.json --
+          python3 script/test_native_bundle.py dist/Axiom.app --output artifacts/native-offline/relocation/RelocationResults.json
       - name: Launch app process
         if: ${{ !cancelled() && steps.relocation.outcome == 'success' }}
         run: |
+          set -euo pipefail
+          if pgrep -x Axiom >/dev/null; then
+            echo "Another Axiom process is running, leaving it untouched." >&2
+            exit 1
+          fi
           open -n dist/Axiom.app
           sleep 3
-          pgrep -x Axiom
-          pkill -x Axiom
+          pid="$(pgrep -x Axiom)"
+          [[ "$pid" =~ ^[0-9]+$ ]]
+          [[ "$(ps -p "$pid" -o comm=)" == "$PWD/dist/Axiom.app/Contents/MacOS/Axiom" ]]
+          kill -TERM "$pid"
       - name: Verify relocated offline formula recognition
         if: ${{ !cancelled() && steps.distribution.outcome == 'success' }}
         run: python3 script/test_formula_recognition_bundle.py dist/Axiom.app --output artifacts/formula-recognition-bundle/Results.json
+      - name: Verify recognition under independently calibrated network denial
+        if: ${{ !cancelled() && steps.distribution.outcome == 'success' }}
+        run: >-
+          python3 script/run_native_offline.py --output artifacts/native-offline/recognition/NetworkPolicy.json --
+          python3 script/test_formula_recognition_bundle.py dist/Axiom.app --output artifacts/native-offline/recognition/Results.json
       - name: Isolate packaged handwriting failures and retain stopped stacks
         if: ${{ !cancelled() && steps.distribution.outcome == 'success' }}
         run: python3 script/diagnose_native_handwriting.py dist/Axiom.app --output artifacts/handwriting-diagnostics
+      - name: Preserve installer and offline results before the long UI workflows
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: Axiom-native-package-reports-${{ github.sha }}
+          path: |
+            artifacts/debug-launch/
+            artifacts/distribution/
+            artifacts/native-bundle/RelocationResults.json
+            artifacts/native-offline/relocation/*.json
+            artifacts/native-offline/recognition/*.json
+            artifacts/formula-recognition-bundle/Results.json
+            artifacts/handwriting-diagnostics/Results.json
+            artifacts/native-component-host/*.json
+            artifacts/protocol/ReferenceSuiteResults.json
+            artifacts/protocol/reference-logs/*.log
+            artifacts/rational-partial-fractions/ReferenceResults.json
+            artifacts/rational-diagnostics/
+            artifacts/rational-packaged/ReferenceResults.json
+            artifacts/native-format-roundtrip/NativeResults.json
+            artifacts/NativeMethods.json
+            artifacts/complex/ComplexHyperbolicResults.json
+            artifacts/complex-matrix-inverse/ReferenceResults.json
+            artifacts/complex-matrix-determinant/ReferenceResults.json
+            artifacts/complex-matrix-unified/ReferenceResults.json
+            artifacts/centered-affine/ReferenceResults.json
+            artifacts/complex-matrix-rref/ReferenceResults.json
+            artifacts/complex-matrix-rref-native/Results.json
+            artifacts/conic-area/ReferenceResults.json
+            artifacts/conic-area/NativeResults.json
+          if-no-files-found: warn
+          retention-days: 14
+      - name: Exercise the native student save and reopen workflow
+        id: native-student-ui
+        if: ${{ !cancelled() && steps.distribution.outcome == 'success' }}
+        run: python3 script/test_native_student_ui.py --app dist/Axiom.app --output artifacts/native-student-ui
+      - name: Preserve original student UI results and command logs
+        if: ${{ always() }}
+        run: >-
+          python3 script/emit_native_test_evidence.py --profile student-ui
+          --artifacts artifacts/native-student-ui
+          --test-step-outcome '${{ steps.native-student-ui.outcome }}'
+      - name: Check Finder selection and double-click the original student document
+        id: native-finder-ui
+        if: ${{ !cancelled() && steps.distribution.outcome == 'success' }}
+        run: >-
+          python3 script/test_native_finder_ui.py --app dist/Axiom.app
+          --student-output artifacts/native-student-ui --output artifacts/native-finder-ui
+      - name: Retain the independent Finder inputs, receipts and diagnostic attachments
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: Axiom-native-finder-${{ github.sha }}
+          path: |
+            artifacts/native-finder-ui/*.json
+            artifacts/native-finder-ui/DerivedData/Build/Products/*.xctestrun
+            artifacts/native-finder-ui/*.png
+            artifacts/native-finder-ui/*-accessibility.txt
+            artifacts/native-finder-ui/Logs/
+            artifacts/native-finder-ui/Attachments/*.json
+          if-no-files-found: warn
+          retention-days: 14
       - name: Preserve final native and helper process failure diagnostics
         if: ${{ always() && steps.native-environment.outcome == 'success' }}
         run: python3 script/collect_native_crash_reports.py --since artifacts/native-crashes/job-start
@@ -208,16 +564,35 @@ jobs:
         with:
           name: Axiom-native-evidence-${{ github.sha }}
           path: |
+            artifacts/debug-launch/
             artifacts/native-swift-tests.log
             artifacts/native-test-host/
             artifacts/recognition-check/
             artifacts/handwriting-diagnostics/
+            artifacts/native-student-ui/*.json
+            artifacts/native-component-host/*.json
+            artifacts/native-component-host/*.xctestrun
+            artifacts/native-component-host/Logs/
+            artifacts/native-component-host/Probes/
+            artifacts/native-student-ui/*.png
+            artifacts/native-student-ui/*-accessibility.txt
+            artifacts/native-student-ui/Logs/
+            artifacts/native-student-ui/Documents/
+            artifacts/native-student-ui/Attachments/*.json
+            artifacts/native-student-ui/Attachments/*.txt
+            artifacts/native-student-ui/Attachments/*.ips
+            artifacts/native-student-ui/Attachments/*.crash
+            artifacts/NativeMethods.json
+            artifacts/NativeTestEvidence.json
             artifacts/native-tests.xml
             artifacts/native-tests-swift-testing.xml
             artifacts/native-crashes/
             artifacts/recognition/
             artifacts/rendering/
             artifacts/native-bundle/
+            artifacts/distribution/
+            artifacts/native-offline/
+            artifacts/native-format-roundtrip/NativeResults.json
             artifacts/formula-recognition/
             artifacts/formula-recognition-bundle/
             artifacts/formula-model-probe/preparation.json
@@ -225,6 +600,8 @@ jobs:
             artifacts/formula-model/compiled/Manifest.json
             artifacts/precision/BoundaryReferenceResults.json
             artifacts/linear-algebra/ScalingReferenceResults.json
+            artifacts/matrix-operations/ReferenceResults.json
+            artifacts/matrix-input/ReferenceResults.json
             artifacts/protocol/InterfaceResults.json
             artifacts/protocol/ReferenceSuiteResults.json
             artifacts/protocol/reference-logs/
@@ -234,11 +611,13 @@ jobs:
             artifacts/distribution-density/ReferenceResults.json
             artifacts/list-control-shape/ReferenceResults.json
             artifacts/nested-control-shape/ReferenceResults.json
+            artifacts/collection-control-shape/ReferenceResults.json
             artifacts/distribution-moments/MomentReferenceResults.json
             artifacts/formula-context/FunctionContextReferenceResults.json
             artifacts/recognized-latex/ReferenceResults.json
             artifacts/scope-boundaries/ReferenceResults.json
             artifacts/exact-geometry/ReferenceResults.json
+            artifacts/spatial-entities/ReferenceResults.json
             artifacts/complex/ComplexHyperbolicResults.json
             artifacts/complex/ComplexElementaryResults.json
             artifacts/complex/ComplexArithmeticResults.json
@@ -246,9 +625,89 @@ jobs:
             artifacts/list-control-reference/ReferenceResults.json
             artifacts/native-math/IndependentReferenceResults.json
             artifacts/polynomial-factor-native/NativeResults.json
+            artifacts/complex-matrix-inverse-native/Results.json
+            artifacts/polynomial-real-root-count/Results.json
+            artifacts/native-flint-functions/
+            artifacts/normal-tail-native/
+            artifacts/rational-projection-native/
+            artifacts/rational-projection/ReferenceResults.json
+            artifacts/scientific-functions/
+            artifacts/normal-tail/ReferenceResults.json
+            artifacts/normal-interval/ReferenceResults.json
+            artifacts/inference/
+            artifacts/descriptive/ReferenceResults.json
+            artifacts/complex-matrix-rref/ReferenceResults.json
+            artifacts/complex-matrix-rref-native/Results.json
+            artifacts/conic-area/ReferenceResults.json
+            artifacts/conic-area/NativeResults.json
+            artifacts/centered-affine/ReferenceResults.json
+            artifacts/complex-matrix-unified/ReferenceResults.json
+            artifacts/complex-matrix-inverse/ReferenceResults.json
+            artifacts/complex-matrix-determinant/ReferenceResults.json
+            artifacts/sturm-zero-root-solve/ReferenceResults.json
+            artifacts/rational-partial-fractions/ReferenceResults.json
+            artifacts/batch/ReferenceResults.json
+            artifacts/file-management/ReferenceResults.json
+            artifacts/document-compatibility/
+            artifacts/document-file-cleanup/
+            artifacts/statistical-persistence/
+            artifacts/document-list/ReferenceResults.json
+            artifacts/drag-source/ReferenceResults.json
+            artifacts/formula-insertion-boundary/
+            artifacts/conic-transform/
+            artifacts/offline-library/ReferenceResults.json
+            artifacts/statistical-plot-fences/
+            artifacts/statistical-plot-expressions/*.json
+            artifacts/natural-precision/ReferenceResults.json
+            artifacts/tone/ReferenceResults.json
+            artifacts/format-roundtrip/
+            artifacts/workspace-radians/ReferenceResults.json
+            artifacts/geometry-measurement/ReferenceResults.json
+            artifacts/geometry-measurement/ResidualReferenceResults.json
+            artifacts/geometry-measurement/LinearReferenceResults.json
+            artifacts/discrete-exact/ReferenceResults.json
+            artifacts/discrete-distribution/ReferenceResults.json
+            artifacts/radian-propagation/ReferenceResults.json
+            artifacts/elementary-graphs/ReferenceResults.json
+            artifacts/reciprocal-domain/ReferenceResults.json
+            artifacts/graph-contacts/ReferenceResults.json
+            artifacts/radians/ReferenceResults.json
+            artifacts/matrix-range/ReferenceResults.json
+            artifacts/inference-quantiles/
+            artifacts/matrix-quadrature/ReferenceResults.json
+            artifacts/planar-geometry/ReferenceResults.json
+            artifacts/factored-conic-intersections/ReferenceResults.json
+            artifacts/centered-rank-one/ReferenceResults.json
             artifacts/polynomial-factor/ReferenceResults.json
+            artifacts/native-polynomial-solve/ReferenceResults.json
+            artifacts/polynomial-exclusions/ReferenceResults.json
+            artifacts/quadratic-projection/ReferenceResults.json
             .native-math/BuildReceipt.json
             .native-math/logs/
           if-no-files-found: warn
           retention-days: 14
-
+      - name: Retain inspected native image and document files separately
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: Axiom-native-format-${{ github.sha }}
+          path: |
+            artifacts/native-format-roundtrip/
+            !artifacts/native-format-roundtrip/runs/*/NativeFormatInspector
+          if-no-files-found: warn
+          retention-days: 14
+      - name: Retain complete Xcode result bundles separately from the portable diagnostic logs
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4, pinned
+        with:
+          name: Axiom-native-xcresults-${{ github.sha }}
+          path: |
+            artifacts/native-student-ui/Attachments/
+            artifacts/native-student-ui/Build.xcresult/
+            artifacts/native-student-ui/StudentUI.xcresult/
+            artifacts/native-finder-ui/*.xcresult/
+            artifacts/native-finder-ui/Attachments/
+            artifacts/native-component-host/*.xcresult/
+            artifacts/native-component-host/Attachments/
+          if-no-files-found: warn
+          retention-days: 14

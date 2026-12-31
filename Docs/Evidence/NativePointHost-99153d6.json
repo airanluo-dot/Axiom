@@ -1,0 +1,1020 @@
+{
+  "schemaVersion": 1,
+  "scope": "Diagnostic comparison only; each original failed assertion remains a failure",
+  "runs": {
+    "original": {
+      "xmlExists": true,
+      "logExists": true,
+      "cases": [
+        {
+          "name": "testHostedPointReadoutPreservesUpdatedNamesSignedZeroAndFullPrecision",
+          "classname": "AxiomAppTests.NativePointReadoutTests",
+          "failures": [
+            {
+              "message": "failure",
+              "text": ""
+            }
+          ],
+          "skipped": 0
+        },
+        {
+          "name": "testHostedPointReadoutHasNativeAXLabelValueAndSelectableCoordinates",
+          "classname": "AxiomAppTests.NativePointReadoutTests",
+          "failures": [
+            {
+              "message": "failure",
+              "text": ""
+            }
+          ],
+          "skipped": 0
+        }
+      ],
+      "observations": [
+        {
+          "marker": "AXIOM_NATIVE_POINT_HOST",
+          "observed": {
+            "activationPolicy": 2,
+            "applicationActive": false,
+            "applicationRunning": false,
+            "completedLaunchRequested": false,
+            "editorSelection": "",
+            "editorString": "",
+            "editorTypes": [],
+            "fieldAXElement": false,
+            "fieldAXLabel": "",
+            "fieldAXRole": "",
+            "fieldAXValue": "",
+            "fieldFrame": "",
+            "fieldHidden": false,
+            "fieldString": "",
+            "hostAXChildren": 0,
+            "hostFrame": "{{0, 0}, {380, 320}}",
+            "pasteboardDirectRead": "Axiom native point pasteboard control",
+            "pasteboardDirectWrite": true,
+            "processID": 4006,
+            "stage": "window-created",
+            "windowAXChildren": 5,
+            "windowKey": false,
+            "windowOcclusionVisible": false,
+            "windowVisible": true
+          }
+        },
+        {
+          "marker": "AXIOM_NATIVE_POINT_HOST",
+          "observed": {
+            "activationPolicy": 2,
+            "applicationActive": false,
+            "applicationRunning": false,
+            "completedLaunchRequested": false,
+            "editorSelection": "",
+            "editorString": "",
+            "editorTypes": [],
+            "fieldAXElement": false,
+            "fieldAXLabel": "\u5e73\u9762\u70b9\uff0cx \u7b49\u4e8e 1\uff0cy \u7b49\u4e8e 2",
+            "fieldAXRole": "AXUnknown",
+            "fieldAXValue": "(1, 2)",
+            "fieldFrame": "{{-2, 0}, {324, 16}}",
+            "fieldHidden": false,
+            "fieldString": "(1, 2)",
+            "hostAXChildren": 0,
+            "hostFrame": "{{0, 0}, {380, 320}}",
+            "pasteboardDirectRead": "Axiom native point pasteboard control",
+            "pasteboardDirectWrite": true,
+            "processID": 4006,
+            "stage": "field-ready",
+            "windowAXChildren": 5,
+            "windowKey": false,
+            "windowOcclusionVisible": false,
+            "windowVisible": true
+          }
+        },
+        {
+          "marker": "AXIOM_NATIVE_POINT_HOST",
+          "observed": {
+            "activationPolicy": 2,
+            "applicationActive": false,
+            "applicationRunning": false,
+            "completedLaunchRequested": false,
+            "editorSelection": "",
+            "editorString": "",
+            "editorTypes": [],
+            "fieldAXElement": false,
+            "fieldAXLabel": "\u5e73\u9762\u70b9[3]\uff0cx \u7b49\u4e8e -4.5\uff0cy \u7b49\u4e8e 0.0000000000000000000000001",
+            "fieldAXRole": "AXUnknown",
+            "fieldAXValue": "[3]  (-4.5, 0.0000000000000000000000001)",
+            "fieldFrame": "{{-2, 0}, {324, 16}}",
+            "fieldHidden": false,
+            "fieldString": "[3]  (-4.5, 0.0000000000000000000000001)",
+            "hostAXChildren": 0,
+            "hostFrame": "{{0, 0}, {380, 320}}",
+            "pasteboardDirectRead": "Axiom native point pasteboard control",
+            "pasteboardDirectWrite": true,
+            "processID": 4006,
+            "stage": "field-ready",
+            "windowAXChildren": 5,
+            "windowKey": false,
+            "windowOcclusionVisible": false,
+            "windowVisible": true
+          }
+        },
+        {
+          "marker": "AXIOM_NATIVE_POINT_HOST",
+          "observed": {
+            "activationPolicy": 2,
+            "applicationActive": false,
+            "applicationRunning": false,
+            "completedLaunchRequested": false,
+            "editorSelection": "",
+            "editorString": "",
+            "editorTypes": [],
+            "fieldAXElement": false,
+            "fieldAXLabel": "\u5e73\u9762\u70b9[2][1]\uff0cx \u7b49\u4e8e 1.123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890\uff0cy \u7b49\u4e8e -0",
+            "fieldAXRole": "AXUnknown",
+            "fieldAXValue": "[2][1]  (1.123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890, -0)",
+            "fieldFrame": "{{-2, 0}, {324, 80}}",
+            "fieldHidden": false,
+            "fieldString": "[2][1]  (1.123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890, -0)",
+            "hostAXChildren": 0,
+            "hostFrame": "{{0, 0}, {380, 320}}",
+            "pasteboardDirectRead": "Axiom native point pasteboard control",
+            "pasteboardDirectWrite": true,
+            "processID": 4006,
+            "stage": "field-ready",
+            "windowAXChildren": 5,
+            "windowKey": false,
+            "windowOcclusionVisible": false,
+            "windowVisible": true
+          }
+        },
+        {
+          "marker": "AXIOM_NATIVE_POINT_READOUT_AX",
+          "observed": {
+            "readouts": [],
+            "stage": "updated-0",
+            "visited": 1
+          }
+        },
+        {
+          "marker": "AXIOM_NATIVE_POINT_READOUT_AX",
+          "observed": {
+            "readouts": [],
+            "stage": "updated-1",
+            "visited": 1
+          }
+        },
+        {
+          "marker": "AXIOM_NATIVE_POINT_READOUT_AX",
+          "observed": {
+            "readouts": [],
+            "stage": "updated-2",
+            "visited": 1
+          }
+        },
+        {
+          "marker": "AXIOM_NATIVE_POINT_READOUT_AX",
+          "observed": {
+            "readouts": [],
+            "stage": "updated-3",
+            "visited": 1
+          }
+        },
+        {
+          "marker": "AXIOM_NATIVE_POINT_READOUT_AX",
+          "observed": {
+            "readouts": [],
+            "stage": "updated-4",
+            "visited": 1
+          }
+        },
+        {
+          "marker": "AXIOM_NATIVE_POINT_READOUT_AX",
+          "observed": {
+            "readouts": [],
+            "stage": "updated-5",
+            "visited": 1
+          }
+        },
+        {
+          "marker": "AXIOM_NATIVE_POINT_READOUT_AX",
+          "observed": {
+            "readouts": [],
+            "stage": "updated-6",
+            "visited": 1
+          }
+        },
+        {
+          "marker": "AXIOM_NATIVE_POINT_READOUT_AX",
+          "observed": {
+            "readouts": [],
+            "stage": "updated-7",
+            "visited": 1
+          }
+        },
+        {
+          "marker": "AXIOM_NATIVE_POINT_READOUT_AX",
+          "observed": {
+            "readouts": [],
+            "stage": "updated-8",
+            "visited": 1
+          }
+        },
+        {
+          "marker": "AXIOM_NATIVE_POINT_READOUT_AX",
+          "observed": {
+            "readouts": [],
+            "stage": "updated-9",
+            "visited": 1
+          }
+        },
+        {
+          "marker": "AXIOM_NATIVE_POINT_READOUT_AX",
+          "observed": {
+            "readouts": [],
+            "stage": "updated-10",
+            "visited": 1
+          }
+        },
+        {
+          "marker": "AXIOM_NATIVE_POINT_READOUT_AX",
+          "observed": {
+            "readouts": [],
+            "stage": "updated-11",
+            "visited": 1
+          }
+        },
+        {
+          "marker": "AXIOM_NATIVE_POINT_READOUT_AX",
+          "observed": {
+            "readouts": [],
+            "stage": "updated-12",
+            "visited": 1
+          }
+        },
+        {
+          "marker": "AXIOM_NATIVE_POINT_READOUT_AX",
+          "observed": {
+            "readouts": [],
+            "stage": "updated-13",
+            "visited": 1
+          }
+        },
+        {
+          "marker": "AXIOM_NATIVE_POINT_READOUT_AX",
+          "observed": {
+            "readouts": [],
+            "stage": "updated-14",
+            "visited": 1
+          }
+        },
+        {
+          "marker": "AXIOM_NATIVE_POINT_READOUT_AX",
+          "observed": {
+            "readouts": [],
+            "stage": "updated-15",
+            "visited": 1
+          }
+        },
+        {
+          "marker": "AXIOM_NATIVE_POINT_HOST",
+          "observed": {
+            "activationPolicy": 2,
+            "applicationActive": false,
+            "applicationRunning": false,
+            "completedLaunchRequested": false,
+            "editorSelection": "",
+            "editorString": "",
+            "editorTypes": [],
+            "fieldAXElement": false,
+            "fieldAXLabel": "",
+            "fieldAXRole": "",
+            "fieldAXValue": "",
+            "fieldFrame": "",
+            "fieldHidden": false,
+            "fieldString": "",
+            "hostAXChildren": 0,
+            "hostFrame": "{{0, 0}, {380, 320}}",
+            "pasteboardDirectRead": "Axiom native point pasteboard control",
+            "pasteboardDirectWrite": true,
+            "processID": 4005,
+            "stage": "window-created",
+            "windowAXChildren": 5,
+            "windowKey": false,
+            "windowOcclusionVisible": false,
+            "windowVisible": true
+          }
+        },
+        {
+          "marker": "AXIOM_NATIVE_POINT_HOST",
+          "observed": {
+            "activationPolicy": 2,
+            "applicationActive": false,
+            "applicationRunning": false,
+            "completedLaunchRequested": false,
+            "editorSelection": "",
+            "editorString": "",
+            "editorTypes": [],
+            "fieldAXElement": false,
+            "fieldAXLabel": "\u5e73\u9762\u70b9\uff0cx \u7b49\u4e8e 1\uff0cy \u7b49\u4e8e 2",
+            "fieldAXRole": "AXUnknown",
+            "fieldAXValue": "(1, 2)",
+            "fieldFrame": "{{-2, 0}, {324, 16}}",
+            "fieldHidden": false,
+            "fieldString": "(1, 2)",
+            "hostAXChildren": 0,
+            "hostFrame": "{{0, 0}, {380, 320}}",
+            "pasteboardDirectRead": "Axiom native point pasteboard control",
+            "pasteboardDirectWrite": true,
+            "processID": 4005,
+            "stage": "field-ready",
+            "windowAXChildren": 5,
+            "windowKey": false,
+            "windowOcclusionVisible": false,
+            "windowVisible": true
+          }
+        },
+        {
+          "marker": "AXIOM_NATIVE_POINT_READOUT_AX",
+          "observed": {
+            "readouts": [],
+            "stage": "initial-0",
+            "visited": 1
+          }
+        },
+        {
+          "marker": "AXIOM_NATIVE_POINT_READOUT_AX",
+          "observed": {
+            "readouts": [],
+            "stage": "initial-1",
+            "visited": 1
+          }
+        },
+        {
+          "marker": "AXIOM_NATIVE_POINT_READOUT_AX",
+          "observed": {
+            "readouts": [],
+            "stage": "initial-2",
+            "visited": 1
+          }
+        },
+        {
+          "marker": "AXIOM_NATIVE_POINT_READOUT_AX",
+          "observed": {
+            "readouts": [],
+            "stage": "initial-3",
+            "visited": 1
+          }
+        },
+        {
+          "marker": "AXIOM_NATIVE_POINT_READOUT_AX",
+          "observed": {
+            "readouts": [],
+            "stage": "initial-4",
+            "visited": 1
+          }
+        },
+        {
+          "marker": "AXIOM_NATIVE_POINT_READOUT_AX",
+          "observed": {
+            "readouts": [],
+            "stage": "initial-5",
+            "visited": 1
+          }
+        },
+        {
+          "marker": "AXIOM_NATIVE_POINT_READOUT_AX",
+          "observed": {
+            "readouts": [],
+            "stage": "initial-6",
+            "visited": 1
+          }
+        },
+        {
+          "marker": "AXIOM_NATIVE_POINT_READOUT_AX",
+          "observed": {
+            "readouts": [],
+            "stage": "initial-7",
+            "visited": 1
+          }
+        },
+        {
+          "marker": "AXIOM_NATIVE_POINT_READOUT_AX",
+          "observed": {
+            "readouts": [],
+            "stage": "initial-8",
+            "visited": 1
+          }
+        },
+        {
+          "marker": "AXIOM_NATIVE_POINT_READOUT_AX",
+          "observed": {
+            "readouts": [],
+            "stage": "initial-9",
+            "visited": 1
+          }
+        },
+        {
+          "marker": "AXIOM_NATIVE_POINT_READOUT_AX",
+          "observed": {
+            "readouts": [],
+            "stage": "initial-10",
+            "visited": 1
+          }
+        },
+        {
+          "marker": "AXIOM_NATIVE_POINT_READOUT_AX",
+          "observed": {
+            "readouts": [],
+            "stage": "initial-11",
+            "visited": 1
+          }
+        },
+        {
+          "marker": "AXIOM_NATIVE_POINT_READOUT_AX",
+          "observed": {
+            "readouts": [],
+            "stage": "initial-12",
+            "visited": 1
+          }
+        },
+        {
+          "marker": "AXIOM_NATIVE_POINT_READOUT_AX",
+          "observed": {
+            "readouts": [],
+            "stage": "initial-13",
+            "visited": 1
+          }
+        },
+        {
+          "marker": "AXIOM_NATIVE_POINT_READOUT_AX",
+          "observed": {
+            "readouts": [],
+            "stage": "initial-14",
+            "visited": 1
+          }
+        },
+        {
+          "marker": "AXIOM_NATIVE_POINT_READOUT_AX",
+          "observed": {
+            "readouts": [],
+            "stage": "initial-15",
+            "visited": 1
+          }
+        },
+        {
+          "marker": "AXIOM_NATIVE_POINT_HOST",
+          "observed": {
+            "activationPolicy": 2,
+            "applicationActive": false,
+            "applicationRunning": false,
+            "completedLaunchRequested": false,
+            "editorSelection": "{0, 6}",
+            "editorString": "(1, 2)",
+            "editorTypes": [
+              "NSStringPboardType"
+            ],
+            "fieldAXElement": false,
+            "fieldAXLabel": "\u5e73\u9762\u70b9\uff0cx \u7b49\u4e8e 1\uff0cy \u7b49\u4e8e 2",
+            "fieldAXRole": "AXUnknown",
+            "fieldAXValue": "(1, 2)",
+            "fieldFrame": "{{-2, 0}, {324, 16}}",
+            "fieldHidden": false,
+            "fieldString": "(1, 2)",
+            "hostAXChildren": 0,
+            "hostFrame": "{{0, 0}, {380, 320}}",
+            "pasteboardDirectRead": "Axiom native point pasteboard control",
+            "pasteboardDirectWrite": true,
+            "processID": 4005,
+            "stage": "selected",
+            "windowAXChildren": 5,
+            "windowKey": false,
+            "windowOcclusionVisible": false,
+            "windowVisible": true
+          }
+        }
+      ],
+      "logSHA256": "fdb14499c54f35d599065af750dc3c5cb0e503ad8cf5101dff0efc08c5d89eb2"
+    },
+    "launched": {
+      "xmlExists": true,
+      "logExists": true,
+      "cases": [
+        {
+          "name": "testHostedPointReadoutHasNativeAXLabelValueAndSelectableCoordinates",
+          "classname": "AxiomAppTests.NativePointReadoutTests",
+          "failures": [
+            {
+              "message": "failure",
+              "text": ""
+            }
+          ],
+          "skipped": 0
+        },
+        {
+          "name": "testHostedPointReadoutPreservesUpdatedNamesSignedZeroAndFullPrecision",
+          "classname": "AxiomAppTests.NativePointReadoutTests",
+          "failures": [
+            {
+              "message": "failure",
+              "text": ""
+            }
+          ],
+          "skipped": 0
+        }
+      ],
+      "observations": [
+        {
+          "marker": "AXIOM_NATIVE_POINT_HOST",
+          "observed": {
+            "activationPolicy": 0,
+            "applicationActive": false,
+            "applicationRunning": false,
+            "completedLaunchRequested": true,
+            "editorSelection": "",
+            "editorString": "",
+            "editorTypes": [],
+            "fieldAXElement": false,
+            "fieldAXLabel": "",
+            "fieldAXRole": "",
+            "fieldAXValue": "",
+            "fieldFrame": "",
+            "fieldHidden": false,
+            "fieldString": "",
+            "hostAXChildren": 0,
+            "hostFrame": "{{0, 0}, {380, 320}}",
+            "pasteboardDirectRead": "Axiom native point pasteboard control",
+            "pasteboardDirectWrite": true,
+            "processID": 4329,
+            "stage": "window-created",
+            "windowAXChildren": 5,
+            "windowKey": false,
+            "windowOcclusionVisible": false,
+            "windowVisible": true
+          }
+        },
+        {
+          "marker": "AXIOM_NATIVE_POINT_HOST",
+          "observed": {
+            "activationPolicy": 0,
+            "applicationActive": false,
+            "applicationRunning": false,
+            "completedLaunchRequested": true,
+            "editorSelection": "",
+            "editorString": "",
+            "editorTypes": [],
+            "fieldAXElement": false,
+            "fieldAXLabel": "\u5e73\u9762\u70b9\uff0cx \u7b49\u4e8e 1\uff0cy \u7b49\u4e8e 2",
+            "fieldAXRole": "AXUnknown",
+            "fieldAXValue": "(1, 2)",
+            "fieldFrame": "{{-2, 0}, {324, 16}}",
+            "fieldHidden": false,
+            "fieldString": "(1, 2)",
+            "hostAXChildren": 0,
+            "hostFrame": "{{0, 0}, {380, 320}}",
+            "pasteboardDirectRead": "Axiom native point pasteboard control",
+            "pasteboardDirectWrite": true,
+            "processID": 4329,
+            "stage": "field-ready",
+            "windowAXChildren": 5,
+            "windowKey": false,
+            "windowOcclusionVisible": false,
+            "windowVisible": true
+          }
+        },
+        {
+          "marker": "AXIOM_NATIVE_POINT_READOUT_AX",
+          "observed": {
+            "readouts": [],
+            "stage": "initial-0",
+            "visited": 1
+          }
+        },
+        {
+          "marker": "AXIOM_NATIVE_POINT_READOUT_AX",
+          "observed": {
+            "readouts": [],
+            "stage": "initial-1",
+            "visited": 1
+          }
+        },
+        {
+          "marker": "AXIOM_NATIVE_POINT_READOUT_AX",
+          "observed": {
+            "readouts": [],
+            "stage": "initial-2",
+            "visited": 1
+          }
+        },
+        {
+          "marker": "AXIOM_NATIVE_POINT_READOUT_AX",
+          "observed": {
+            "readouts": [],
+            "stage": "initial-3",
+            "visited": 1
+          }
+        },
+        {
+          "marker": "AXIOM_NATIVE_POINT_READOUT_AX",
+          "observed": {
+            "readouts": [],
+            "stage": "initial-4",
+            "visited": 1
+          }
+        },
+        {
+          "marker": "AXIOM_NATIVE_POINT_READOUT_AX",
+          "observed": {
+            "readouts": [],
+            "stage": "initial-5",
+            "visited": 1
+          }
+        },
+        {
+          "marker": "AXIOM_NATIVE_POINT_READOUT_AX",
+          "observed": {
+            "readouts": [],
+            "stage": "initial-6",
+            "visited": 1
+          }
+        },
+        {
+          "marker": "AXIOM_NATIVE_POINT_READOUT_AX",
+          "observed": {
+            "readouts": [],
+            "stage": "initial-7",
+            "visited": 1
+          }
+        },
+        {
+          "marker": "AXIOM_NATIVE_POINT_READOUT_AX",
+          "observed": {
+            "readouts": [],
+            "stage": "initial-8",
+            "visited": 1
+          }
+        },
+        {
+          "marker": "AXIOM_NATIVE_POINT_READOUT_AX",
+          "observed": {
+            "readouts": [],
+            "stage": "initial-9",
+            "visited": 1
+          }
+        },
+        {
+          "marker": "AXIOM_NATIVE_POINT_READOUT_AX",
+          "observed": {
+            "readouts": [],
+            "stage": "initial-10",
+            "visited": 1
+          }
+        },
+        {
+          "marker": "AXIOM_NATIVE_POINT_READOUT_AX",
+          "observed": {
+            "readouts": [],
+            "stage": "initial-11",
+            "visited": 1
+          }
+        },
+        {
+          "marker": "AXIOM_NATIVE_POINT_READOUT_AX",
+          "observed": {
+            "readouts": [],
+            "stage": "initial-12",
+            "visited": 1
+          }
+        },
+        {
+          "marker": "AXIOM_NATIVE_POINT_READOUT_AX",
+          "observed": {
+            "readouts": [],
+            "stage": "initial-13",
+            "visited": 1
+          }
+        },
+        {
+          "marker": "AXIOM_NATIVE_POINT_READOUT_AX",
+          "observed": {
+            "readouts": [],
+            "stage": "initial-14",
+            "visited": 1
+          }
+        },
+        {
+          "marker": "AXIOM_NATIVE_POINT_READOUT_AX",
+          "observed": {
+            "readouts": [],
+            "stage": "initial-15",
+            "visited": 1
+          }
+        },
+        {
+          "marker": "AXIOM_NATIVE_POINT_HOST",
+          "observed": {
+            "activationPolicy": 0,
+            "applicationActive": false,
+            "applicationRunning": false,
+            "completedLaunchRequested": true,
+            "editorSelection": "{0, 6}",
+            "editorString": "(1, 2)",
+            "editorTypes": [
+              "NSStringPboardType"
+            ],
+            "fieldAXElement": false,
+            "fieldAXLabel": "\u5e73\u9762\u70b9\uff0cx \u7b49\u4e8e 1\uff0cy \u7b49\u4e8e 2",
+            "fieldAXRole": "AXUnknown",
+            "fieldAXValue": "(1, 2)",
+            "fieldFrame": "{{-2, 0}, {324, 16}}",
+            "fieldHidden": false,
+            "fieldString": "(1, 2)",
+            "hostAXChildren": 0,
+            "hostFrame": "{{0, 0}, {380, 320}}",
+            "pasteboardDirectRead": "Axiom native point pasteboard control",
+            "pasteboardDirectWrite": true,
+            "processID": 4329,
+            "stage": "selected",
+            "windowAXChildren": 5,
+            "windowKey": false,
+            "windowOcclusionVisible": false,
+            "windowVisible": true
+          }
+        },
+        {
+          "marker": "AXIOM_NATIVE_POINT_HOST",
+          "observed": {
+            "activationPolicy": 0,
+            "applicationActive": false,
+            "applicationRunning": false,
+            "completedLaunchRequested": true,
+            "editorSelection": "",
+            "editorString": "",
+            "editorTypes": [],
+            "fieldAXElement": false,
+            "fieldAXLabel": "",
+            "fieldAXRole": "",
+            "fieldAXValue": "",
+            "fieldFrame": "",
+            "fieldHidden": false,
+            "fieldString": "",
+            "hostAXChildren": 0,
+            "hostFrame": "{{0, 0}, {380, 320}}",
+            "pasteboardDirectRead": "Axiom native point pasteboard control",
+            "pasteboardDirectWrite": true,
+            "processID": 4330,
+            "stage": "window-created",
+            "windowAXChildren": 5,
+            "windowKey": false,
+            "windowOcclusionVisible": false,
+            "windowVisible": true
+          }
+        },
+        {
+          "marker": "AXIOM_NATIVE_POINT_HOST",
+          "observed": {
+            "activationPolicy": 0,
+            "applicationActive": false,
+            "applicationRunning": false,
+            "completedLaunchRequested": true,
+            "editorSelection": "",
+            "editorString": "",
+            "editorTypes": [],
+            "fieldAXElement": false,
+            "fieldAXLabel": "\u5e73\u9762\u70b9\uff0cx \u7b49\u4e8e 1\uff0cy \u7b49\u4e8e 2",
+            "fieldAXRole": "AXUnknown",
+            "fieldAXValue": "(1, 2)",
+            "fieldFrame": "{{-2, 0}, {324, 16}}",
+            "fieldHidden": false,
+            "fieldString": "(1, 2)",
+            "hostAXChildren": 0,
+            "hostFrame": "{{0, 0}, {380, 320}}",
+            "pasteboardDirectRead": "Axiom native point pasteboard control",
+            "pasteboardDirectWrite": true,
+            "processID": 4330,
+            "stage": "field-ready",
+            "windowAXChildren": 5,
+            "windowKey": false,
+            "windowOcclusionVisible": false,
+            "windowVisible": true
+          }
+        },
+        {
+          "marker": "AXIOM_NATIVE_POINT_HOST",
+          "observed": {
+            "activationPolicy": 0,
+            "applicationActive": false,
+            "applicationRunning": false,
+            "completedLaunchRequested": true,
+            "editorSelection": "",
+            "editorString": "",
+            "editorTypes": [],
+            "fieldAXElement": false,
+            "fieldAXLabel": "\u5e73\u9762\u70b9[3]\uff0cx \u7b49\u4e8e -4.5\uff0cy \u7b49\u4e8e 0.0000000000000000000000001",
+            "fieldAXRole": "AXUnknown",
+            "fieldAXValue": "[3]  (-4.5, 0.0000000000000000000000001)",
+            "fieldFrame": "{{-2, 0}, {324, 16}}",
+            "fieldHidden": false,
+            "fieldString": "[3]  (-4.5, 0.0000000000000000000000001)",
+            "hostAXChildren": 0,
+            "hostFrame": "{{0, 0}, {380, 320}}",
+            "pasteboardDirectRead": "Axiom native point pasteboard control",
+            "pasteboardDirectWrite": true,
+            "processID": 4330,
+            "stage": "field-ready",
+            "windowAXChildren": 5,
+            "windowKey": false,
+            "windowOcclusionVisible": false,
+            "windowVisible": true
+          }
+        },
+        {
+          "marker": "AXIOM_NATIVE_POINT_HOST",
+          "observed": {
+            "activationPolicy": 0,
+            "applicationActive": false,
+            "applicationRunning": false,
+            "completedLaunchRequested": true,
+            "editorSelection": "",
+            "editorString": "",
+            "editorTypes": [],
+            "fieldAXElement": false,
+            "fieldAXLabel": "\u5e73\u9762\u70b9[2][1]\uff0cx \u7b49\u4e8e 1.123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890\uff0cy \u7b49\u4e8e -0",
+            "fieldAXRole": "AXUnknown",
+            "fieldAXValue": "[2][1]  (1.123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890, -0)",
+            "fieldFrame": "{{-2, 0}, {324, 80}}",
+            "fieldHidden": false,
+            "fieldString": "[2][1]  (1.123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890, -0)",
+            "hostAXChildren": 0,
+            "hostFrame": "{{0, 0}, {380, 320}}",
+            "pasteboardDirectRead": "Axiom native point pasteboard control",
+            "pasteboardDirectWrite": true,
+            "processID": 4330,
+            "stage": "field-ready",
+            "windowAXChildren": 5,
+            "windowKey": false,
+            "windowOcclusionVisible": false,
+            "windowVisible": true
+          }
+        },
+        {
+          "marker": "AXIOM_NATIVE_POINT_READOUT_AX",
+          "observed": {
+            "readouts": [],
+            "stage": "updated-0",
+            "visited": 1
+          }
+        },
+        {
+          "marker": "AXIOM_NATIVE_POINT_READOUT_AX",
+          "observed": {
+            "readouts": [],
+            "stage": "updated-1",
+            "visited": 1
+          }
+        },
+        {
+          "marker": "AXIOM_NATIVE_POINT_READOUT_AX",
+          "observed": {
+            "readouts": [],
+            "stage": "updated-2",
+            "visited": 1
+          }
+        },
+        {
+          "marker": "AXIOM_NATIVE_POINT_READOUT_AX",
+          "observed": {
+            "readouts": [],
+            "stage": "updated-3",
+            "visited": 1
+          }
+        },
+        {
+          "marker": "AXIOM_NATIVE_POINT_READOUT_AX",
+          "observed": {
+            "readouts": [],
+            "stage": "updated-4",
+            "visited": 1
+          }
+        },
+        {
+          "marker": "AXIOM_NATIVE_POINT_READOUT_AX",
+          "observed": {
+            "readouts": [],
+            "stage": "updated-5",
+            "visited": 1
+          }
+        },
+        {
+          "marker": "AXIOM_NATIVE_POINT_READOUT_AX",
+          "observed": {
+            "readouts": [],
+            "stage": "updated-6",
+            "visited": 1
+          }
+        },
+        {
+          "marker": "AXIOM_NATIVE_POINT_READOUT_AX",
+          "observed": {
+            "readouts": [],
+            "stage": "updated-7",
+            "visited": 1
+          }
+        },
+        {
+          "marker": "AXIOM_NATIVE_POINT_READOUT_AX",
+          "observed": {
+            "readouts": [],
+            "stage": "updated-8",
+            "visited": 1
+          }
+        },
+        {
+          "marker": "AXIOM_NATIVE_POINT_READOUT_AX",
+          "observed": {
+            "readouts": [],
+            "stage": "updated-9",
+            "visited": 1
+          }
+        },
+        {
+          "marker": "AXIOM_NATIVE_POINT_READOUT_AX",
+          "observed": {
+            "readouts": [],
+            "stage": "updated-10",
+            "visited": 1
+          }
+        },
+        {
+          "marker": "AXIOM_NATIVE_POINT_READOUT_AX",
+          "observed": {
+            "readouts": [],
+            "stage": "updated-11",
+            "visited": 1
+          }
+        },
+        {
+          "marker": "AXIOM_NATIVE_POINT_READOUT_AX",
+          "observed": {
+            "readouts": [],
+            "stage": "updated-12",
+            "visited": 1
+          }
+        },
+        {
+          "marker": "AXIOM_NATIVE_POINT_READOUT_AX",
+          "observed": {
+            "readouts": [],
+            "stage": "updated-13",
+            "visited": 1
+          }
+        },
+        {
+          "marker": "AXIOM_NATIVE_POINT_READOUT_AX",
+          "observed": {
+            "readouts": [],
+            "stage": "updated-14",
+            "visited": 1
+          }
+        },
+        {
+          "marker": "AXIOM_NATIVE_POINT_READOUT_AX",
+          "observed": {
+            "readouts": [],
+            "stage": "updated-15",
+            "visited": 1
+          }
+        }
+      ],
+      "logSHA256": "ba937339468d8e8b622b4d4cd393eabf61e3daa80f084ddaf3779191d6e43bea"
+    }
+  },
+  "files": {
+    "launched-swift-testing.xml": {
+      "bytes": 180,
+      "sha256": "bb961f158cb81c01db4d72e7afa43d4407939701a077c914837204662320a94a"
+    },
+    "launched.xml": {
+      "bytes": 573,
+      "sha256": "ea355eae400b84f11c2aceb8400a540352670cd721f64396102508a401019f72"
+    },
+    "SourceIdentity.json": {
+      "bytes": 934,
+      "sha256": "c7ec2ede1b2fedd9e1704acaa032f6e8b11ab5a9abd2ff6279b9c2a12350ea72"
+    },
+    "original.xml": {
+      "bytes": 576,
+      "sha256": "ae80e1e669a3bf2dd4e7468e9d9ecc770417279aed43880f9874f6c1fc0927df"
+    },
+    "original-swift-testing.xml": {
+      "bytes": 180,
+      "sha256": "23e5ecb165a0a0d140fc4818fde148e066433ced029f997b9ca12b141ac28baf"
+    },
+    "original.log": {
+      "bytes": 75932,
+      "sha256": "fdb14499c54f35d599065af750dc3c5cb0e503ad8cf5101dff0efc08c5d89eb2"
+    },
+    "launched.log": {
+      "bytes": 43172,
+      "sha256": "ba937339468d8e8b622b4d4cd393eabf61e3daa80f084ddaf3779191d6e43bea"
+    }
+  }
+}

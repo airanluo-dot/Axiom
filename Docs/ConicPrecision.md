@@ -104,3 +104,17 @@ Retain that complete receipt alongside the original Build 55 failures. A
 successful fixed fixture is partial evidence only. In particular, arbitrary
 rotated arc/conic combinations, general quartic completeness, unresolved exact
 coefficient ratios, native UI and physical acceptance remain separate work.
+
+## Subsequent factorable-resultant source checkpoint
+
+`FactoredConicIntersections.md` records the next isolated change based on Build
+58: existing exact reductions remain first, followed by the already integrated
+native QQ polynomial factorizer and a narrow mature Sturm zero-real-root proof.
+It retains the original projection guard. One preserved case ID,
+`unresolved-general-coefficient-projection`, now has a stronger exact-path
+expectation because its original equations reduce to `x*(x+y)=0`; the original
+Build 58 rejection remains in the new probe evidence. Generic irreducible real
+quartic coordinates are still explicitly unresolved. The new checkpoint has
+local C ABI verification and saved failing Build 58 interfaces; its new Swift
+and machine-interface results must come from the coordinating root's build and
+are not asserted by the earlier Build 57 pass recorded above.

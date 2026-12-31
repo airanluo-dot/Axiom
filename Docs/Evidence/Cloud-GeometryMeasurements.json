@@ -1,0 +1,223 @@
+{
+  "schemaVersion": 1,
+  "recordedUTC": "2026-12-31T07:48:34.631187+00:00",
+  "version": {
+    "major": 0,
+    "minor": 1,
+    "patch": 0,
+    "prerelease": [
+      "beta",
+      "1"
+    ],
+    "build": 64,
+    "product": "Axiom",
+    "marketing": "0.1.0",
+    "semver": "0.1.0-beta.1",
+    "tag": "v0.1.0-beta.1",
+    "title": "Axiom 0.1.0 Beta 1",
+    "channel": "beta"
+  },
+  "branch": "codex/cloud-computation-20261231",
+  "parentCommit": "1f31929598a095a81a9f67bbf07326430d7232d2",
+  "sourceFingerprint": "abdebbd7f4c7f77478c0f2aa44bece963ccf487dbcb9c8c01d8a58ccbb573082",
+  "platform": "Linux x86_64",
+  "swift": "Swift version 6.2 (swift-6.2-RELEASE)\nTarget: x86_64-unknown-linux-gnu",
+  "commands": [
+    "python3 script/generate_planar_geometry_reference.py",
+    "swift test --parallel --filter 'Planar|Geometry|Angle|Constraint|Conic|Ray|Arc|SpatialValue|PointArithmetic|ProjectionTests' --xunit-output artifacts/planar-final.xml",
+    "swift build --product axiom",
+    "swift build --product axiom-mcp",
+    "python3 script/test_planar_geometry_reference.py",
+    "python3 script/test_geometry_measurement_reference.py",
+    "python3 script/test_arc_intersections_reference.py",
+    "python3 script/test_centered_rank_one_reference.py",
+    "python3 script/test_exact_geometry_reference.py",
+    "python3 script/test_spatial_entities_reference.py"
+  ],
+  "summary": "Linux passed 198 XCTest and 5 Swift Testing cases. CLI and MCP each passed 152/152 planar and 20/20 range checks. Frozen 1f31929 helpers had 120/152 and 6/20. The arc, conic, exact-geometry and spatial suites also passed. Verified the planar fixture regenerates byte for byte. Exact cross products now keep a nonzero angle of about 4.136e-25 radians on the display adapter. Unit lines, rays, transformed directions, circle and polygon measurements and extreme constraint residuals have direct regressions.",
+  "details": {
+    "referenceCaseCounts": {
+      "GEO-012": 22,
+      "GEO-014": 10,
+      "GEO-029": 9,
+      "GEO-015": 14,
+      "GEO-028": 4,
+      "GEO-034": 3,
+      "GEO-010": 5,
+      "GEO-011": 4,
+      "GEO-008": 4,
+      "GEO-017": 7,
+      "GEO-027": 6,
+      "GEO-033": 8,
+      "GEO-026": 5,
+      "GEO-031": 2,
+      "GEO-035": 4,
+      "GEO-030": 2,
+      "GEO-032": 5,
+      "GEO-007": 26,
+      "GEO-022": 2,
+      "GEO-018": 22,
+      "GEO-019": 6,
+      "GEO-020": 12,
+      "GEO-021": 14,
+      "GEO-016": 7,
+      "GEO-023": 6,
+      "GEO-024": 5,
+      "GEO-025": 5,
+      "GEO-036": 17
+    },
+    "baselineCommit": "1f31929598a095a81a9f67bbf07326430d7232d2",
+    "newTestCommit": "e538dfb437ea7cda9dfd13f847096be9da8906f7",
+    "originalRangeCases": 15,
+    "originalRangePassesPerInterface": 6,
+    "initialDisplayAndTransformFailures": "7 assertions across 3 new tests before the display, decoding and similarity changes. See geometry-new-before.log.",
+    "fixtureSemantics": "All 15 original requests retained. Five originally specified only a floating projection of an exactly rational result. Their exact numerator and denominator are now required. Five additional real-valued bindings keep every original numeric target, type and 2-ULP bound. Invalid missing angle units now have a negative check alongside the explicit-radians comparison."
+  },
+  "nativeUIExecuted": false,
+  "releaseAcceptance": "pending",
+  "requirements": {
+    "GEO-007": "26 fixed planar reference cases through CLI and MCP. See each analytic basis and raw responses in the named fixture and archive.",
+    "GEO-008": "4 fixed planar reference cases through CLI and MCP. See each analytic basis and raw responses in the named fixture and archive.",
+    "GEO-010": "5 fixed planar reference cases through CLI and MCP. See each analytic basis and raw responses in the named fixture and archive.",
+    "GEO-011": "4 fixed planar reference cases through CLI and MCP. See each analytic basis and raw responses in the named fixture and archive.",
+    "GEO-012": "22 fixed planar reference cases through CLI and MCP. See each analytic basis and raw responses in the named fixture and archive.",
+    "GEO-014": "10 fixed planar reference cases through CLI and MCP. See each analytic basis and raw responses in the named fixture and archive.",
+    "GEO-015": "14 fixed planar reference cases through CLI and MCP. See each analytic basis and raw responses in the named fixture and archive.",
+    "GEO-016": "7 fixed planar reference cases through CLI and MCP. See each analytic basis and raw responses in the named fixture and archive.",
+    "GEO-017": "7 fixed planar reference cases through CLI and MCP. See each analytic basis and raw responses in the named fixture and archive.",
+    "GEO-018": "22 fixed planar reference cases through CLI and MCP. See each analytic basis and raw responses in the named fixture and archive.",
+    "GEO-019": "6 fixed planar reference cases through CLI and MCP. See each analytic basis and raw responses in the named fixture and archive.",
+    "GEO-020": "12 fixed planar reference cases through CLI and MCP. See each analytic basis and raw responses in the named fixture and archive.",
+    "GEO-021": "14 fixed planar reference cases through CLI and MCP. See each analytic basis and raw responses in the named fixture and archive.",
+    "GEO-022": "2 fixed planar reference cases through CLI and MCP. See each analytic basis and raw responses in the named fixture and archive.",
+    "GEO-023": "6 fixed planar reference cases through CLI and MCP. See each analytic basis and raw responses in the named fixture and archive.",
+    "GEO-024": "5 fixed planar reference cases through CLI and MCP. See each analytic basis and raw responses in the named fixture and archive.",
+    "GEO-025": "5 fixed planar reference cases through CLI and MCP. See each analytic basis and raw responses in the named fixture and archive.",
+    "GEO-026": "5 fixed planar reference cases through CLI and MCP. See each analytic basis and raw responses in the named fixture and archive.",
+    "GEO-027": "6 fixed planar reference cases through CLI and MCP. See each analytic basis and raw responses in the named fixture and archive.",
+    "GEO-028": "4 fixed planar reference cases through CLI and MCP. See each analytic basis and raw responses in the named fixture and archive.",
+    "GEO-029": "9 fixed planar reference cases through CLI and MCP. See each analytic basis and raw responses in the named fixture and archive.",
+    "GEO-030": "2 fixed planar reference cases through CLI and MCP. See each analytic basis and raw responses in the named fixture and archive.",
+    "GEO-031": "2 fixed planar reference cases through CLI and MCP. See each analytic basis and raw responses in the named fixture and archive.",
+    "GEO-032": "5 fixed planar reference cases through CLI and MCP. See each analytic basis and raw responses in the named fixture and archive.",
+    "GEO-033": "8 fixed planar reference cases through CLI and MCP. See each analytic basis and raw responses in the named fixture and archive.",
+    "GEO-034": "3 fixed planar reference cases through CLI and MCP. See each analytic basis and raw responses in the named fixture and archive.",
+    "GEO-035": "4 fixed planar reference cases through CLI and MCP. See each analytic basis and raw responses in the named fixture and archive.",
+    "GEO-036": "17 fixed constraint cases. Residuals are independently recomputed on the returned document. The original convergence tolerance is unchanged.",
+    "GEO-002": "Unit normals, translated line images, invalid decoding and perpendicular bisectors across the binary64 range.",
+    "GEO-003": "Directions preserve usable subnormal and overflowing inputs. Unsupported nonzero projections are explicit. 20 glider and angle controls through both helpers.",
+    "GEO-005": "Recovered the circumradius before center rounding, checked subnormal areas and circumference."
+  },
+  "files": [
+    {
+      "path": "artifacts/planar-geometry/ReferenceResults.json",
+      "bytes": 623672,
+      "sha256": "e969957d6bdda4e2753e49f6fa41b6f0619496043deb11ac8ecf66005d16158b"
+    },
+    {
+      "path": "artifacts/geometry-measurement/ReferenceResults.json",
+      "bytes": 74738,
+      "sha256": "fd3ab4a571b536d544aafe746e6c4be96c8baeace1badf3325cc429ae1532b78"
+    },
+    {
+      "path": "artifacts/arc-intersections/ReferenceResults.json",
+      "bytes": 309145,
+      "sha256": "d4149a287c76802083a642fe6f98e13a956e7e3a20d58605d83083c0fab2dde5"
+    },
+    {
+      "path": "artifacts/centered-rank-one/ReferenceResults.json",
+      "bytes": 412864,
+      "sha256": "2e7af8f87c67f1287b769175b66660f838d84eedfc13685fe0d68ec5b2cf0a02"
+    },
+    {
+      "path": "artifacts/exact-geometry/ReferenceResults.json",
+      "bytes": 119298,
+      "sha256": "73df632a0a91f26fb9fc862c0a0b9503d05eb41777f0bb5fb0b750ebabce5b54"
+    },
+    {
+      "path": "artifacts/spatial-entities/ReferenceResults.json",
+      "bytes": 2495248,
+      "sha256": "6ef25d21a573a8423dd77bf4a2a2356d2123498b1c59e347a62dfbb98d93b7d1"
+    },
+    {
+      "path": "artifacts/planar-final.xml",
+      "bytes": 32075,
+      "sha256": "70c42ce139b176312e29e5760006496546236dd9f844c0dfcf209ed1d919c730"
+    },
+    {
+      "path": "artifacts/planar-final-swift-testing.xml",
+      "bytes": 866,
+      "sha256": "430dfe49c20fe6069ad0c7144b07feb786237df0d5f489db6faf535891f6df9a"
+    },
+    {
+      "path": "logs/planar-final-first.log",
+      "bytes": 27179,
+      "sha256": "a1b6209983f9a0c5d903da556534f30c832bb27c4165a4330a36d08cb8ac4553"
+    },
+    {
+      "path": "logs/geom-range-before.json",
+      "bytes": 49970,
+      "sha256": "044579a270017577efd1087f04969bcdbc9996c57fb772ae94fc47de79650a1b"
+    },
+    {
+      "path": "logs/geom-range-before.log",
+      "bytes": 22565,
+      "sha256": "70bd0c0d0c659be29087397f6481ef2351b37d4d4f2838ef6d32ae5f8c1a4b18"
+    },
+    {
+      "path": "logs/geom-range-before.xml.orig",
+      "bytes": 13931,
+      "sha256": "aff06f72b5f562b00646dcfeab15eb409c8f2f7d1ccc8b9cdd7435baa09498ac"
+    },
+    {
+      "path": "logs/geo-progress.log",
+      "bytes": 23251,
+      "sha256": "6ba8c1c16b3fa566e3f2290360c6cacfd605a8cfe80553584b813339c44ae6d9"
+    },
+    {
+      "path": "logs/geo-angle-original-input.xml.orig",
+      "bytes": 14661,
+      "sha256": "ab9d1d679f103446016a8cffd2ed226ded81d766313661cfbe4eb6420af9a7f5"
+    },
+    {
+      "path": "logs/geo-range-original-test.swift",
+      "bytes": 5896,
+      "sha256": "68093a39c8bdfbc19ba91da175851ad4344bf88c7cd5fbb81689010360498520"
+    },
+    {
+      "path": "logs/geometry-range-original.json",
+      "bytes": 11085,
+      "sha256": "48bd29e719065ac24a272d7f41f3f2b01280cbd40382c6e0ee54dac52b51233d"
+    },
+    {
+      "path": "logs/geo-progress-range.json",
+      "bytes": 58349,
+      "sha256": "ff06e83ac0c6e280f7b1a124de137cc13ba82f8e198f1b7135903e5db3a95ed2"
+    },
+    {
+      "path": "logs/geo-range-combined-before.json",
+      "bytes": 66522,
+      "sha256": "60b80251d7d3d5c3fa64698e8fa087e29acd378baf5af44d7b1692e3263a6b50"
+    },
+    {
+      "path": "logs/geo-measures-before.json",
+      "bytes": 628420,
+      "sha256": "7545c57f5bf3da42de54f0a8db094b1073f0287f5fbfe5c61068a02eab41eece"
+    },
+    {
+      "path": "logs/geometry-new-before.log",
+      "bytes": 5988,
+      "sha256": "e97839e2ed514ddc8b4f5fb50c99913f426357eb61117b896300d54099731fb3"
+    },
+    {
+      "path": "logs/source.txt",
+      "bytes": 106,
+      "sha256": "7d61f792a8049af1428a30b81fa6767429133418f604c8f6c74bdea1038ebfc6"
+    }
+  ],
+  "archive": {
+    "path": "Docs/Evidence/Cloud-GeometryMeasurements.zip",
+    "sha256": "75382d6740a696cbc752d224c748b262ee441ef7b7f6b90c5d0edd4ed970de3b",
+    "bytes": 335763
+  }
+}

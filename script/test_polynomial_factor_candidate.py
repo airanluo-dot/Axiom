@@ -15,6 +15,8 @@ import shlex
 import subprocess
 import time
 
+from test_formula_context_reference import git_metadata
+
 ROOT = Path(__file__).resolve().parent.parent
 FIXTURE = ROOT / 'Tests/Fixtures/polynomial-factor-reference.json'
 SOURCE = ROOT / 'Sources/CNativeMath/PolynomialFactorization.cpp'
@@ -187,7 +189,7 @@ def main():
         print(json.dumps(failure))
         return 1
     source_paths = [SOURCE, HEADER, ROOT / 'Sources/CNativeMath/NativeStatus.cpp', ROOT / 'Sources/CNativeMath/include/AxiomNativeStatus.h', FIXTURE,
-                    lock_path, Path(__file__)]
+                    lock_path, Path(__file__), ROOT / 'script/test_formula_context_reference.py']
     if args.installed:
         source_paths.append(ROOT / 'script/build_native_math.py')
     hashes = {str(path.relative_to(ROOT)): digest(path) for path in source_paths}
@@ -204,8 +206,8 @@ def main():
                 '-L' + str(native / 'lib'), '-Wl,-rpath,' + str(native / 'lib'),
                 '-lflint', '-lmpfr', '-lgmp', '-o', str(library_path)]
     receipt = {'schemaVersion': 1, 'startedAt': datetime.now(timezone.utc).isoformat(),
-               'sourceCommit': subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=ROOT, text=True).strip(),
-               'worktreeChanges': subprocess.check_output(['git', 'status', '--porcelain'], cwd=ROOT, text=True).splitlines(),
+               'sourceCommit': git_metadata('rev-parse', 'HEAD'),
+               'worktreeChanges': git_metadata('status', '--porcelain').splitlines(),
                'system': system, 'architecture': platform.machine(), 'sourceSHA256': hashes,
                'mode': 'installed' if args.installed else 'candidate', 'nativePrefix': str(native),
                'dependencySHA256': dependencies, 'buildReceiptPath': str(receipt_path), 'buildReceiptSHA256': digest(receipt_path),

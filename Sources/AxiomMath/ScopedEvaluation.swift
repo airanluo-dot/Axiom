@@ -18,14 +18,27 @@ extension MathEngine {
     }
 
     public func evaluateScoped(_ expression: MathExpression, localBindings: [String: MathValue] = [:], contextBindings: [String: MathValue] = [:], randomNamespace: String = "") throws -> MathValue {
+        try evaluatedScoped(expression, localBindings: localBindings.mapValues { .init($0) },
+                            contextBindings: contextBindings, randomNamespace: randomNamespace).value
+    }
+
+    package func evaluatedScoped(_ expression: MathExpression, localBindings: [String: EvaluatedMathValue] = [:],
+                                 contextBindings: [String: MathValue] = [:], randomNamespace: String = "") throws -> EvaluatedMathValue {
         try Task.checkCancellation()
         guard options.maximumSteps > 0, options.maximumRecursionDepth > 0 else { throw MathError.resourceLimit("Evaluation limits must be positive") }
+        let context = Self.canonicalBindings(contextBindings)
+        let locals = Self.canonicalBindings(localBindings)
         var globals = Self.canonicalBindings(constants)
-        globals.merge(Self.canonicalBindings(contextBindings)) { _, new in new }
-        var local = globals
-        local.merge(Self.canonicalBindings(localBindings)) { _, new in new }
+        globals.merge(context) { _, new in new }
+        var variables = globals
         let source = randomNamespace.isEmpty ? expression.description : randomNamespace + "\u{0}" + expression.description
         let evaluator = ExpressionEvaluator(engine: self, globalBindings: globals, randomSource: source)
-        return try evaluator.evaluate(expression, variables: local, depth: 0)
+        for key in context.keys { evaluator.globalTurns.removeValue(forKey: key) }
+        evaluator.localTurns = evaluator.globalTurns
+        for (name, result) in locals {
+            variables[name] = result.value
+            evaluator.localTurns[name] = result.source
+        }
+        return try evaluator.evaluated(expression, variables: variables, depth: 0)
     }
 }

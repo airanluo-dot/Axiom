@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 1,
+  "recordedUTC": "2026-12-31T12:09:34.284149+00:00",
+  "version": {
+    "major": 0,
+    "minor": 1,
+    "patch": 0,
+    "prerelease": [
+      "beta",
+      "1"
+    ],
+    "build": 67,
+    "product": "Axiom",
+    "marketing": "0.1.0",
+    "semver": "0.1.0-beta.1",
+    "tag": "v0.1.0-beta.1",
+    "title": "Axiom 0.1.0 Beta 1",
+    "channel": "beta"
+  },
+  "branch": "codex/cloud-computation-20261231",
+  "parentCommit": "030ddb285d09e333e943404fe2d9d9016b5f9a43",
+  "sourceFingerprint": "c8b068eedbeb0e22fa6f0135b274664c4717e6f3b8a4d3d577fa7e890e27aa9e",
+  "platform": "Linux x86_64",
+  "swift": "Swift version 6.2 (swift-6.2-RELEASE)\nTarget: x86_64-unknown-linux-gnu",
+  "commands": [
+    "python3 script/test_native_component_host.py --check-configuration",
+    "python3 script/test_native_component_host.py --self-test",
+    "TMPDIR=<symlinked-directory> python3 script/test_native_component_host.py --self-test",
+    "python3 script/test_native_student_ui.py --check-configuration",
+    "actionlint .github/workflows/native-component-host.yml"
+  ],
+  "summary": "Integrated the independent Xcode app-hosted target. It uses the same three coordinate methods as SwiftPM, binds observations to the actual executable and does not enable the previous lifecycle override. Linux checked both target configurations and five verifier controls with both regular and linked temporary roots.",
+  "details": {
+    "source": "1da3cf909747611912a78050d5c009908da65801",
+    "nativeExecution": false
+  },
+  "nativeUIExecuted": false,
+  "releaseAcceptance": "pending",
+  "requirements": {
+    "NATIVE-011": "Five result-verifier controls and structural project checks. No new application execution or VoiceOver outcome inferred."
+  },
+  "files": [
+    {
+      "path": "logs/scoped.log",
+      "bytes": 1555,
+      "sha256": "8d535ee9f0079f2a606649d910e4555ea16f162ff0599b6e77e87f6b6ed54fa3"
+    },
+    {
+      "path": "logs/self-test.log",
+      "bytes": 1555,
+      "sha256": "8d535ee9f0079f2a606649d910e4555ea16f162ff0599b6e77e87f6b6ed54fa3"
+    },
+    {
+      "path": "logs/student.json",
+      "bytes": 308,
+      "sha256": "441065b27e9193ba7e08c03dc6360efe0a35205881c6b059b446c9692f3baeae"
+    },
+    {
+      "path": "logs/target.json",
+      "bytes": 392,
+      "sha256": "3317e1cc36469fdd38d60950a41eef4a870323440b24a5c3e7034c6200eac22a"
+    }
+  ],
+  "archive": {
+    "path": "Docs/Evidence/Cloud-ComponentHost67.zip",
+    "sha256": "ff7b1c31cad16cd1eda6069b2b667132c7bc1aac404895c88e5446636e604f6f",
+    "bytes": 2242
+  }
+}

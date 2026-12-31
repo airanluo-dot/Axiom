@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "recordedUTC": "2026-12-31T07:49:33.045826+00:00",
+  "version": {
+    "major": 0,
+    "minor": 1,
+    "patch": 0,
+    "prerelease": [
+      "beta",
+      "1"
+    ],
+    "build": 64,
+    "product": "Axiom",
+    "marketing": "0.1.0",
+    "semver": "0.1.0-beta.1",
+    "tag": "v0.1.0-beta.1",
+    "title": "Axiom 0.1.0 Beta 1",
+    "channel": "beta"
+  },
+  "branch": "codex/cloud-computation-20261231",
+  "parentCommit": "7d9068770951edccc84eb6cc55778f918fa1a354",
+  "sourceFingerprint": "6a60d255c862995bbfb1f91ceb4e649c348a928b3cc7814e44380554da7e82a8",
+  "platform": "Linux x86_64",
+  "swift": "Swift version 6.2 (swift-6.2-RELEASE)\nTarget: x86_64-unknown-linux-gnu",
+  "commands": [
+    "swift test --parallel --filter 'GeometryMeasurementRangeTests|GeometryMeasurementDisplayTests|RangeGeometryConstructionTests|GeometryTests' --xunit-output artifacts/geom-display.xml",
+    "swift build --product axiom",
+    "swift build --product axiom-mcp",
+    "python3 script/test_geometry_measurement_reference.py",
+    "python3 script/test_planar_geometry_reference.py"
+  ],
+  "summary": "Merged eadc93c without reimplementing the geometry fixes. All 94 selected Linux XCTest cases passed including both display/measurement comparisons. CLI and MCP each passed all 20 range and 152 planar cases on this combined source.",
+  "details": {
+    "incomingCommit": "eadc93ccb160e51603be1d76307385217fb1ff02",
+    "retainedBaseline": "Docs/Evidence/GeometryMeasurement-FirstBaseline/Summary.json"
+  },
+  "nativeUIExecuted": false,
+  "releaseAcceptance": "pending",
+  "requirements": {
+    "GEO-014": "Magnitude and slope agree between direct measurements, typed angles and the display object despite overflowing displacement or subnormal coordinates.",
+    "GEO-015": "Direct and wrapped angle comparisons including an endpoint difference beyond finite binary64."
+  },
+  "files": [
+    {
+      "path": "artifacts/geom-display.xml",
+      "bytes": 15313,
+      "sha256": "b15ae9b1cf442520c3e1692efca44d109fdb9514d6484d9093826ae783d1b341"
+    },
+    {
+      "path": "artifacts/geometry-measurement/ReferenceResults.json",
+      "bytes": 74408,
+      "sha256": "d24876bce53897861e80f6b93fda3ea57bacd9247c4f5ec62d7427fd0f121b91"
+    },
+    {
+      "path": "artifacts/planar-geometry/ReferenceResults.json",
+      "bytes": 623339,
+      "sha256": "c62330d1f9db60088bb1e31e3a65beed070f84c41cbe568e592419f044d692f7"
+    },
+    {
+      "path": "logs/geom-display-first.log",
+      "bytes": 12740,
+      "sha256": "33057c53bbb7d9aafba1198b7b7d15836f2f35a2eaf1c69c80bbd15af5c78648"
+    }
+  ],
+  "archive": {
+    "path": "Docs/Evidence/Cloud-GeometryDisplay.zip",
+    "sha256": "fcfad845f88c4226848e94a669a64c72591735d31d0acfcb3b84c5295cd40c54",
+    "bytes": 44649
+  }
+}

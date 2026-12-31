@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "sourceCommit": "661275de3ef6ece1191a26e026b3924207ac4727",
+  "sourceFingerprint": "fef85cefccfd47be66a73252228f50588d0dd91f3c6d14c22d2b314616a0c0bb",
+  "version": {
+    "build": "65",
+    "displayName": "Axiom 0.1.0 Beta 1",
+    "version": "0.1.0-beta.1"
+  },
+  "system": "Linux",
+  "architecture": "x86_64",
+  "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52935606103",
+  "job": "https://github.com/airanluo-dot/Axiom/actions/runs/52935606103/job/163888934506",
+  "conclusion": "success",
+  "worktreeChanges": [],
+  "selectedXCTestCount": 64,
+  "selectedXCTestGroups": {
+    "AxiomAutomationTests.WorkspaceRadianActionTests": 8,
+    "AxiomAutomationTests.WorkspaceRadianSourceTests": 8,
+    "AxiomAutomationTests.WorkspaceTonePlaybackTests": 10,
+    "AxiomAutomationTests.WorkspaceToneTests": 5,
+    "AxiomMathTests.LazyListComponentTests": 9,
+    "AxiomMathTests.LazyListControlTests": 16,
+    "AxiomMathTests.ToneTests": 8
+  },
+  "validatorControlCount": 4,
+  "fixtureCasesPerInterface": 39,
+  "cliPassed": 39,
+  "mcpPassed": 39,
+  "verificationIssues": [],
+  "fixtureSHA256": "669f3271bf4e5cd04e67091869c8e93df39962c79df92b63445da618761b2fe7",
+  "binarySHA256": {
+    "axiom": "eb37ec6d8209dafd9039e8ddabd6c6f527e773d90e648bde3968736a40af2b36",
+    "axiom-mcp": "fa53293a93580c20d4ecee40d21c70c3e52004ec3e3181b268749fa4a0d0a83a"
+  },
+  "artifact": {
+    "id": 18316698039,
+    "name": "Tone-661275de3ef6ece1191a26e026b3924207ac4727",
+    "size_in_bytes": 102667,
+    "url": "https://api.github.com/repos/airanluo-dot/Axiom/actions/artifacts/18316698039",
+    "archive_download_url": "https://api.github.com/repos/airanluo-dot/Axiom/actions/artifacts/18316698039/zip",
+    "expired": false,
+    "created_at": "2026-12-31T09:01:14Z",
+    "expires_at": "2027-01-14T09:01:14Z",
+    "updated_at": "2026-12-31T09:01:14Z",
+    "digest": "sha256:c22508fba54125807ab9c64de2158200d46a342d0637123ba28e40fe5bc67726",
+    "workflow_run": {
+      "id": 52935606103,
+      "repository_id": 1518101032,
+      "head_repository_id": 1518101032,
+      "head_branch": "codex/tone-20261231",
+      "head_sha": "661275de3ef6ece1191a26e026b3924207ac4727"
+    }
+  },
+  "originalReceipt": "Tone-Shared-661275d.json",
+  "fullJobLog": "Tone-Shared-661275d.log",
+  "fullJobLogCharacters": 752076,
+  "originalFixedFixtureCasesUnchanged": true,
+  "nativeSwiftSyntaxParsed": true,
+  "nativeSDKCompiled": false,
+  "nativeAudioRendered": false,
+  "nativeUIExecuted": false,
+  "pendingNativeTests": [
+    "testActualRendererPreservesFrequencyGainAndStereoAtBothRangeEnds",
+    "testActualRendererUpdatesControlsAndProducesZeroAfterMute",
+    "testActualMixerRetainsIndependentRelativeGains",
+    "testActualRendererLimitsHeadroomAndRejectsExcessVoices",
+    "testToneLayoutUsesTheNativeTypesetterAndRejectsWrongAudioFormats"
+  ],
+  "remainingAcceptance": [
+    "macOS 27 / Xcode 27 native compilation and actual offline rendering",
+    "Native window lifecycle and manual playback controls",
+    "Physical output, device changes and real-time behavior",
+    "All original requirements and release gate"
+  ],
+  "releaseAcceptance": "pending"
+}

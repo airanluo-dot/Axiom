@@ -1,0 +1,31 @@
+Native Swift test host evidence: /Users/runner/work/Axiom/Axiom/artifacts/native-test-host/20261231T121416.431580Z
+Building for debugging...
+[Computing dependencies]
+[Pre-planning 1 / 502]
+[Planning deferred tasks]
+[2 / 36] SwiftMath
+[4 / 16] AxiomApp-product
+[6 / 7] AxiomAppTests-product
+Build complete! (1.89 sec)
+error: Process '/Applications/Xcode_27.1.app/Contents/Developer/usr/bin/xctest -XCTest AxiomAppTests.NativePointReadoutTests/testHostedPointReadoutHasNativeAXLabelValueAndSelectableCoordinates /Users/runner/work/Axiom/Axiom/.build/out/Products/Debug/AxiomAppTests.xctest' exited with unexpected signal code 5
+error: Process '/Applications/Xcode_27.1.app/Contents/Developer/usr/bin/xctest -XCTest AxiomAppTests.NativePointReadoutTests/testHostedPointReadoutPreservesUpdatedNamesSignedZeroAndFullPrecision /Users/runner/work/Axiom/Axiom/.build/out/Products/Debug/AxiomAppTests.xctest' exited with unexpected signal code 5
+[1/3] Testing AxiomAppTests.NativePointReadoutTests/testHostedPointReadoutHasNativeAXLabelValueAndSelectableCoordinates
+[2/3] Testing AxiomAppTests.NativePointReadoutTests/testHostedPointReadoutPreservesUpdatedNamesSignedZeroAndFullPrecision
+[3/3] Testing AxiomAppTests.NativePointReadoutTests/testHostedPointReadoutCopiesAdvertisedNativeSelectionTypes
+Test Suite 'Selected tests' started at 2026-12-31 12:14:24.067.
+Test Suite 'AxiomAppTests.xctest' started at 2026-12-31 12:14:24.070.
+Test Suite 'NativePointReadoutTests' started at 2026-12-31 12:14:24.070.
+Test Case '-[AxiomAppTests.NativePointReadoutTests testHostedPointReadoutHasNativeAXLabelValueAndSelectableCoordinates]' started.
+Fatal error: NSArray element failed to match the Swift Array Element type
+Expected NSAccessibilityElement but found NSAccessibilityReparentingCellProxy
+
+Test Suite 'Selected tests' started at 2026-12-31 12:14:24.062.
+Test Suite 'AxiomAppTests.xctest' started at 2026-12-31 12:14:24.069.
+Test Suite 'NativePointReadoutTests' started at 2026-12-31 12:14:24.069.
+Test Case '-[AxiomAppTests.NativePointReadoutTests testHostedPointReadoutPreservesUpdatedNamesSignedZeroAndFullPrecision]' started.
+Fatal error: NSArray element failed to match the Swift Array Element type
+Expected NSAccessibilityElement but found NSAccessibilityReparentingCellProxy
+
+AXIOM_NATIVE_TEST_HOST bundleIdentifier=io.github.airanluo-dot.Axiom.native-test-host processID=16838
+Note: Some test targets reported failures:
+  - AxiomAppTests (XCTest)
