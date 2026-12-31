@@ -1,0 +1,737 @@
+{
+  "schemaVersion": 1,
+  "readerSourceCommit": "c23c9812f3083a508646f6b87f524b111ac7f3b5",
+  "readerRunID": "52987295709",
+  "readerRunAttempt": "1",
+  "originalRunID": 52980778444,
+  "originalJobID": 164039131648,
+  "originalHeadCommit": "bd797400dd33ce756c5b2dca201dcac3add3d883",
+  "originalCheckout": "cde98ecb453e29a3ab4c62e6c4ac1a24d56a7ce8",
+  "originalFingerprint": "d2394c47b9be60f3a181dcacb730bce389cb4b10e0c5db6b9e9f306353082656",
+  "originalVersion": {
+    "major": 0,
+    "minor": 1,
+    "patch": 0,
+    "prerelease": [
+      "beta",
+      "1"
+    ],
+    "build": 70,
+    "product": "Axiom",
+    "marketing": "0.1.0",
+    "semver": "0.1.0-beta.1",
+    "tag": "v0.1.0-beta.1",
+    "title": "Axiom 0.1.0 Beta 1",
+    "channel": "beta"
+  },
+  "originalArtifact": {
+    "id": 18338112555,
+    "node_id": "MDg6QXJ0aWZhY3QxODMzODExMjU1NQ==",
+    "name": "Axiom-native-package-reports-cde98ecb453e29a3ab4c62e6c4ac1a24d56a7ce8",
+    "size_in_bytes": 7228398,
+    "url": "https://api.github.com/repos/airanluo-dot/Axiom/actions/artifacts/18338112555",
+    "archive_download_url": "https://api.github.com/repos/airanluo-dot/Axiom/actions/artifacts/18338112555/zip",
+    "expired": false,
+    "digest": "sha256:b1faf012a91fec9b8397719b53a7ab5a3a1287bfbd90a2c9ea7f9364561d7ad1",
+    "created_at": "2026-12-31T14:56:13Z",
+    "updated_at": "2026-12-31T14:56:13Z",
+    "expires_at": "2027-01-14T14:56:09Z",
+    "workflow_run": {
+      "id": 52980778444,
+      "repository_id": 1518101032,
+      "head_repository_id": 1518101032,
+      "head_branch": "codex/cloud-integration-20261231",
+      "head_sha": "bd797400dd33ce756c5b2dca201dcac3add3d883"
+    }
+  },
+  "zipBytesVerified": 7228398,
+  "zipSHA256Verified": "b1faf012a91fec9b8397719b53a7ab5a3a1287bfbd90a2c9ea7f9364561d7ad1",
+  "allArchiveMembers": [
+    "NativeMethods.json",
+    "centered-affine/ReferenceResults.json",
+    "complex-matrix-determinant/ReferenceResults.json",
+    "complex-matrix-inverse/ReferenceResults.json",
+    "complex-matrix-unified/ReferenceResults.json",
+    "complex/ComplexHyperbolicResults.json",
+    "debug-launch/build-and-run.log",
+    "debug-launch/processes.txt",
+    "distribution/AppIcon-256.png",
+    "distribution/AppIcon-32.png",
+    "distribution/BuildManifest.json",
+    "distribution/Inspection.json",
+    "distribution/SHA256SUMS.txt",
+    "formula-recognition-bundle/Results.json",
+    "handwriting-diagnostics/Results.json",
+    "native-bundle/RelocationResults.json",
+    "native-component-host/BuildSettings.json",
+    "native-component-host/NativeMathBuildReceipt.json",
+    "native-component-host/ProbeObservations.json",
+    "native-component-host/Results.json",
+    "native-component-host/TestSummary.json",
+    "native-component-host/TestTests.json",
+    "native-format-roundtrip/NativeResults.json",
+    "native-offline/recognition/NetworkPolicy.json",
+    "native-offline/recognition/Results.json",
+    "native-offline/relocation/NetworkPolicy.json",
+    "native-offline/relocation/RelocationResults.json",
+    "native-offline/relocation/factored-conic-RelocatedResults.json",
+    "native-offline/relocation/normal-interval-RelocatedResults.json",
+    "native-offline/relocation/normal-tail-RelocatedResults.json",
+    "native-offline/relocation/rational-projection-RelocatedResults.json",
+    "native-offline/relocation/scientific-functions-RelocatedResults.json",
+    "protocol/ReferenceSuiteResults.json",
+    "protocol/reference-logs/test_arc_intersections_reference.log",
+    "protocol/reference-logs/test_batch_reference.log",
+    "protocol/reference-logs/test_centered_affine_reference.log",
+    "protocol/reference-logs/test_centered_rank_one_reference.log",
+    "protocol/reference-logs/test_collection_control_shapes.log",
+    "protocol/reference-logs/test_complex_arithmetic_reference.log",
+    "protocol/reference-logs/test_complex_determinant_reference.log",
+    "protocol/reference-logs/test_complex_elementary_reference.log",
+    "protocol/reference-logs/test_complex_hyperbolic_reference.log",
+    "protocol/reference-logs/test_complex_matrix_inverse_reference.log",
+    "protocol/reference-logs/test_complex_matrix_inverse_unified_reference.log",
+    "protocol/reference-logs/test_conditional_component_shapes.log",
+    "protocol/reference-logs/test_conic_precision_reference.log",
+    "protocol/reference-logs/test_conic_transform_reference.log",
+    "protocol/reference-logs/test_descriptive_reference.log",
+    "protocol/reference-logs/test_discrete_distribution_reference.log",
+    "protocol/reference-logs/test_discrete_exact_reference.log",
+    "protocol/reference-logs/test_distribution_density_reference.log",
+    "protocol/reference-logs/test_distribution_moments_reference.log",
+    "protocol/reference-logs/test_document_compatibility_reference.log",
+    "protocol/reference-logs/test_document_file_reference.log",
+    "protocol/reference-logs/test_document_list_reference.log",
+    "protocol/reference-logs/test_drag_source_reference.log",
+    "protocol/reference-logs/test_elementary_graph_reference.log",
+    "protocol/reference-logs/test_exact_geometry_reference.log",
+    "protocol/reference-logs/test_factored_conic_reference.log",
+    "protocol/reference-logs/test_format_roundtrip_reference.log",
+    "protocol/reference-logs/test_formula_context_reference.log",
+    "protocol/reference-logs/test_formula_insertion_boundary_reference.log",
+    "protocol/reference-logs/test_geometry_constraint_residual_reference.log",
+    "protocol/reference-logs/test_geometry_linear_projection_reference.log",
+    "protocol/reference-logs/test_geometry_measurement_reference.log",
+    "protocol/reference-logs/test_graph_contact_reference.log",
+    "protocol/reference-logs/test_handwriting_diagnostics.log",
+    "protocol/reference-logs/test_inference_quantile_reference.log",
+    "protocol/reference-logs/test_inference_reference.log",
+    "protocol/reference-logs/test_installed_examples_reference.log",
+    "protocol/reference-logs/test_interfaces.log",
+    "protocol/reference-logs/test_linear_algebra_reference.log",
+    "protocol/reference-logs/test_list_control_reference.log",
+    "protocol/reference-logs/test_matrix_input_reference.log",
+    "protocol/reference-logs/test_matrix_operations_reference.log",
+    "protocol/reference-logs/test_matrix_quadrature_reference.log",
+    "protocol/reference-logs/test_matrix_range_reference.log",
+    "protocol/reference-logs/test_native_polynomial_solve_reference.log",
+    "protocol/reference-logs/test_natural_precision_reference.log",
+    "protocol/reference-logs/test_nested_control_shapes.log",
+    "protocol/reference-logs/test_normal_interval_reference.log",
+    "protocol/reference-logs/test_normal_tail_reference.log",
+    "protocol/reference-logs/test_planar_geometry_reference.log",
+    "protocol/reference-logs/test_polynomial_exclusions_reference.log",
+    "protocol/reference-logs/test_polynomial_factor_reference.log",
+    "protocol/reference-logs/test_precision_reference.log",
+    "protocol/reference-logs/test_quadratic_projection_reference.log",
+    "protocol/reference-logs/test_radian_propagation_reference.log",
+    "protocol/reference-logs/test_radian_reference.log",
+    "protocol/reference-logs/test_rational_partial_fractions_reference.log",
+    "protocol/reference-logs/test_rational_projection_reference.log",
+    "protocol/reference-logs/test_reciprocal_domain_reference.log",
+    "protocol/reference-logs/test_recognized_latex_reference.log",
+    "protocol/reference-logs/test_scientific_functions_reference.log",
+    "protocol/reference-logs/test_scope_boundary_reference.log",
+    "protocol/reference-logs/test_small_eigen_reference.log",
+    "protocol/reference-logs/test_spatial_entities_reference.log",
+    "protocol/reference-logs/test_statistical_bin_edges_reference.log",
+    "protocol/reference-logs/test_statistical_bin_projection_reference.log",
+    "protocol/reference-logs/test_statistical_plot_expressions_reference.log",
+    "protocol/reference-logs/test_statistical_plot_fences_reference.log",
+    "protocol/reference-logs/test_statistical_plot_persistence_reference.log",
+    "protocol/reference-logs/test_student_workflow.log",
+    "protocol/reference-logs/test_sturm_zero_root_solve_reference.log",
+    "protocol/reference-logs/test_tone_reference.log",
+    "protocol/reference-logs/test_workspace_radians.log"
+  ],
+  "selectedOriginalMembers": [
+    {
+      "path": "NativeMethods.json",
+      "originalPath": "NativeMethods.json",
+      "bytes": 5497,
+      "sha256": "c6b085a4ed0f93b39af692ff235a1cf77777feeaf20454968a334afd861c1632",
+      "crc32": 651289746
+    },
+    {
+      "path": "centered-affine/ReferenceResults.json",
+      "originalPath": "centered-affine/ReferenceResults.json",
+      "bytes": 66750,
+      "sha256": "f3ebbb1f32e967e728e15ae944805b0b82dcc32097184f9773ecf65fba7e1538",
+      "crc32": 1090623959
+    },
+    {
+      "path": "complex-matrix-determinant/ReferenceResults.json",
+      "originalPath": "complex-matrix-determinant/ReferenceResults.json",
+      "bytes": 109196,
+      "sha256": "5f3398e33cd6c6e8d11c146e4b2a4e6ece137ba4b404a38f7e727607cefe36f3",
+      "crc32": 2579214722
+    },
+    {
+      "path": "complex-matrix-inverse/ReferenceResults.json",
+      "originalPath": "complex-matrix-inverse/ReferenceResults.json",
+      "bytes": 184185,
+      "sha256": "bf018298dad06aa6da7ce27ca2b82614f4434f31ee5e2ac13273abd2cf9b3f74",
+      "crc32": 2981023622
+    },
+    {
+      "path": "complex-matrix-unified/ReferenceResults.json",
+      "originalPath": "complex-matrix-unified/ReferenceResults.json",
+      "bytes": 126679,
+      "sha256": "0cc65a1ca0af8a12ec57858d0bac58ee7780c8e8a550997432e77474c4710b2b",
+      "crc32": 2664246440
+    },
+    {
+      "path": "complex/ComplexHyperbolicResults.json",
+      "originalPath": "complex/ComplexHyperbolicResults.json",
+      "bytes": 254829,
+      "sha256": "e94d633355f644dfa0d5d54dcde107a5b20134faf2fd85056d042dca4bd74172",
+      "crc32": 2775005200
+    },
+    {
+      "path": "protocol/ReferenceSuiteResults.json",
+      "originalPath": "protocol/ReferenceSuiteResults.json",
+      "bytes": 35961,
+      "sha256": "b35fbb914489e57dfa26c7e3995776116b62f0ace98c20ea4e98894fe43fe7e1",
+      "crc32": 2947295067
+    },
+    {
+      "path": "protocol/reference-logs/test_arc_intersections_reference.log",
+      "originalPath": "protocol/reference-logs/test_arc_intersections_reference.log",
+      "bytes": 178,
+      "sha256": "7e90a35eff0176ff5c6954e7ec10cdb07e1729678b4e18ef5bc70a1991bb25d1",
+      "crc32": 979120275
+    },
+    {
+      "path": "protocol/reference-logs/test_batch_reference.log",
+      "originalPath": "protocol/reference-logs/test_batch_reference.log",
+      "bytes": 21,
+      "sha256": "7a73105120ce8605ff3c089fe6fbf2b96ad8afe614ec8848b30e513a26e82984",
+      "crc32": 694764434
+    },
+    {
+      "path": "protocol/reference-logs/test_centered_affine_reference.log",
+      "originalPath": "protocol/reference-logs/test_centered_affine_reference.log",
+      "bytes": 94,
+      "sha256": "f897f2f775ac1141dd36d23c01abc8f63bf31ac797bb307377a48b58fa978f31",
+      "crc32": 1334335593
+    },
+    {
+      "path": "protocol/reference-logs/test_centered_rank_one_reference.log",
+      "originalPath": "protocol/reference-logs/test_centered_rank_one_reference.log",
+      "bytes": 121,
+      "sha256": "7686a18b1152a47a430277c7044e9adb1d72bad562eb51cbf81120d736eb3557",
+      "crc32": 1392808609
+    },
+    {
+      "path": "protocol/reference-logs/test_collection_control_shapes.log",
+      "originalPath": "protocol/reference-logs/test_collection_control_shapes.log",
+      "bytes": 177,
+      "sha256": "32ed8a4648300087fa8edf4728aee2b7f602e0dd727e60ad80d720899c2de3c4",
+      "crc32": 4202811742
+    },
+    {
+      "path": "protocol/reference-logs/test_complex_arithmetic_reference.log",
+      "originalPath": "protocol/reference-logs/test_complex_arithmetic_reference.log",
+      "bytes": 42,
+      "sha256": "58b58de40cb8378af3597ff06f1028a7ce12da93deae7c2fa8ad4dd29614b374",
+      "crc32": 3135724367
+    },
+    {
+      "path": "protocol/reference-logs/test_complex_determinant_reference.log",
+      "originalPath": "protocol/reference-logs/test_complex_determinant_reference.log",
+      "bytes": 94,
+      "sha256": "7d321ee18a8e2ff866883d87c25e54b916b3515a496a282092875d9f55ed9513",
+      "crc32": 3870861087
+    },
+    {
+      "path": "protocol/reference-logs/test_complex_elementary_reference.log",
+      "originalPath": "protocol/reference-logs/test_complex_elementary_reference.log",
+      "bytes": 73,
+      "sha256": "6388730d0f9f75b7addd5b1ec7403dcdf1d4f9410fcae26ecd9cd5e87c96f629",
+      "crc32": 2319642057
+    },
+    {
+      "path": "protocol/reference-logs/test_complex_hyperbolic_reference.log",
+      "originalPath": "protocol/reference-logs/test_complex_hyperbolic_reference.log",
+      "bytes": 75,
+      "sha256": "4031aeff3475b57b25cefe02f77d2aeefd6a3d559046d1f1c58fbb7fa88fc773",
+      "crc32": 2891663232
+    },
+    {
+      "path": "protocol/reference-logs/test_complex_matrix_inverse_reference.log",
+      "originalPath": "protocol/reference-logs/test_complex_matrix_inverse_reference.log",
+      "bytes": 94,
+      "sha256": "da79a6d1e03079f066b48a7e0146fcb6f0246b17d2383a9b3d899a004ebdb73e",
+      "crc32": 691178205
+    },
+    {
+      "path": "protocol/reference-logs/test_complex_matrix_inverse_unified_reference.log",
+      "originalPath": "protocol/reference-logs/test_complex_matrix_inverse_unified_reference.log",
+      "bytes": 91,
+      "sha256": "0578710f5611b7756c62d319e97ac5f275fd8e1dbbe5f6d2dfec0316a5214ed3",
+      "crc32": 2167062015
+    },
+    {
+      "path": "protocol/reference-logs/test_conditional_component_shapes.log",
+      "originalPath": "protocol/reference-logs/test_conditional_component_shapes.log",
+      "bytes": 170,
+      "sha256": "ee6cb608940eb82718fe087d88516edf04b06437c2f0ae1311881fa34420d4b1",
+      "crc32": 1701449830
+    },
+    {
+      "path": "protocol/reference-logs/test_conic_precision_reference.log",
+      "originalPath": "protocol/reference-logs/test_conic_precision_reference.log",
+      "bytes": 119,
+      "sha256": "6715b482388c28d61881ae80aa6d4a896e5aa4099a766aa9084c9b1fb0f52456",
+      "crc32": 372051444
+    },
+    {
+      "path": "protocol/reference-logs/test_conic_transform_reference.log",
+      "originalPath": "protocol/reference-logs/test_conic_transform_reference.log",
+      "bytes": 94,
+      "sha256": "5c5453e50991c9c0dca32fdb8a7af0f34b38e7f58a4be2475b131a7ca60dfac6",
+      "crc32": 1371725126
+    },
+    {
+      "path": "protocol/reference-logs/test_descriptive_reference.log",
+      "originalPath": "protocol/reference-logs/test_descriptive_reference.log",
+      "bytes": 97,
+      "sha256": "fa1c7c6651e9b5993ad03fa56036e005cb84d4c895345a2aef8094bacc58a5b1",
+      "crc32": 2262204763
+    },
+    {
+      "path": "protocol/reference-logs/test_discrete_distribution_reference.log",
+      "originalPath": "protocol/reference-logs/test_discrete_distribution_reference.log",
+      "bytes": 94,
+      "sha256": "7d7e26c6e4fe43ceb0c3692504b0a0dbe99ec6b292894416613b5c1a53500bb0",
+      "crc32": 2629269550
+    },
+    {
+      "path": "protocol/reference-logs/test_discrete_exact_reference.log",
+      "originalPath": "protocol/reference-logs/test_discrete_exact_reference.log",
+      "bytes": 97,
+      "sha256": "4d22fb5e591eed47386d4ea7a5c4976e03ae552897de5c80ab6b45350bdaaa1f",
+      "crc32": 1285670601
+    },
+    {
+      "path": "protocol/reference-logs/test_distribution_density_reference.log",
+      "originalPath": "protocol/reference-logs/test_distribution_density_reference.log",
+      "bytes": 138,
+      "sha256": "27d97d783b96a4aca96da983c7380221acc3aa28aa68bed706cf442005c0b23d",
+      "crc32": 3614552936
+    },
+    {
+      "path": "protocol/reference-logs/test_distribution_moments_reference.log",
+      "originalPath": "protocol/reference-logs/test_distribution_moments_reference.log",
+      "bytes": 370,
+      "sha256": "f618b1da88f1aec115969bb4cf1676d585a260ff1222b24fc7f3409434326d51",
+      "crc32": 1211360424
+    },
+    {
+      "path": "protocol/reference-logs/test_document_compatibility_reference.log",
+      "originalPath": "protocol/reference-logs/test_document_compatibility_reference.log",
+      "bytes": 154,
+      "sha256": "ae8c3dd3bd2f700718187d06e0696527788d69249e5ff2ac1d30be92c1b01720",
+      "crc32": 1477671043
+    },
+    {
+      "path": "protocol/reference-logs/test_document_file_reference.log",
+      "originalPath": "protocol/reference-logs/test_document_file_reference.log",
+      "bytes": 213,
+      "sha256": "273e62c94316039636b436cec36f9967e607ab281ef3785a5723e20f4d187984",
+      "crc32": 1751188882
+    },
+    {
+      "path": "protocol/reference-logs/test_document_list_reference.log",
+      "originalPath": "protocol/reference-logs/test_document_list_reference.log",
+      "bytes": 184,
+      "sha256": "730fdf41d4d0e5efdb42977234118f2689a387531cd0cbe08bc9276663402fff",
+      "crc32": 932431512
+    },
+    {
+      "path": "protocol/reference-logs/test_drag_source_reference.log",
+      "originalPath": "protocol/reference-logs/test_drag_source_reference.log",
+      "bytes": 24,
+      "sha256": "e8bd430630917bed1b87d332be7ee19e9839a370f84a2bf327f16b8664c0ead6",
+      "crc32": 3032654664
+    },
+    {
+      "path": "protocol/reference-logs/test_elementary_graph_reference.log",
+      "originalPath": "protocol/reference-logs/test_elementary_graph_reference.log",
+      "bytes": 94,
+      "sha256": "70792a7b8f0dd99d457785b75fb17a9c19ccd0918469eb45669d5da564502693",
+      "crc32": 412117805
+    },
+    {
+      "path": "protocol/reference-logs/test_exact_geometry_reference.log",
+      "originalPath": "protocol/reference-logs/test_exact_geometry_reference.log",
+      "bytes": 167,
+      "sha256": "d34333dc55f012a695b9b3136bf0c444aa653ec90d59bdd6bfc634f9796f7525",
+      "crc32": 2198561675
+    },
+    {
+      "path": "protocol/reference-logs/test_factored_conic_reference.log",
+      "originalPath": "protocol/reference-logs/test_factored_conic_reference.log",
+      "bytes": 132,
+      "sha256": "edf4a95fea99f05c8072eae358abc854ab6c34ab492ce6a4c484a62f1863808e",
+      "crc32": 1270471222
+    },
+    {
+      "path": "protocol/reference-logs/test_format_roundtrip_reference.log",
+      "originalPath": "protocol/reference-logs/test_format_roundtrip_reference.log",
+      "bytes": 158,
+      "sha256": "a3a1680ed9f9df579fee887ca077f6ac75c87a3d5641eed61f0239347bd3b11d",
+      "crc32": 3941118894
+    },
+    {
+      "path": "protocol/reference-logs/test_formula_context_reference.log",
+      "originalPath": "protocol/reference-logs/test_formula_context_reference.log",
+      "bytes": 325,
+      "sha256": "0d0ec1717195c7ae5c5cc8d755e801789aad73b38d179c44f2d68b099751ae82",
+      "crc32": 2035617284
+    },
+    {
+      "path": "protocol/reference-logs/test_formula_insertion_boundary_reference.log",
+      "originalPath": "protocol/reference-logs/test_formula_insertion_boundary_reference.log",
+      "bytes": 113,
+      "sha256": "bc8ceabf7f6bc347863b7e7042329a5ffe6197d158d3225efafb7ea2ab8965df",
+      "crc32": 1555649808
+    },
+    {
+      "path": "protocol/reference-logs/test_geometry_constraint_residual_reference.log",
+      "originalPath": "protocol/reference-logs/test_geometry_constraint_residual_reference.log",
+      "bytes": 151,
+      "sha256": "3ef0e5ba91a66ba95b24c53bdec75f1fe863846a9e2c973ad66f29f1dbbe5b23",
+      "crc32": 3807719504
+    },
+    {
+      "path": "protocol/reference-logs/test_geometry_linear_projection_reference.log",
+      "originalPath": "protocol/reference-logs/test_geometry_linear_projection_reference.log",
+      "bytes": 94,
+      "sha256": "ffd57783ee673e5b1c3f5cf8f7e29530175ae271fcfc0f56923d9df7f611f280",
+      "crc32": 443540359
+    },
+    {
+      "path": "protocol/reference-logs/test_geometry_measurement_reference.log",
+      "originalPath": "protocol/reference-logs/test_geometry_measurement_reference.log",
+      "bytes": 94,
+      "sha256": "56ca42b8d4c8b4d7f038062a3b065b2fcbe8a08e0d7f4e87a2fa8c300d3f5823",
+      "crc32": 2793839965
+    },
+    {
+      "path": "protocol/reference-logs/test_graph_contact_reference.log",
+      "originalPath": "protocol/reference-logs/test_graph_contact_reference.log",
+      "bytes": 94,
+      "sha256": "81ae7586ad72628d56380765f0e231d2e87014abec7ddb20b277db43dd3832ac",
+      "crc32": 2305751426
+    },
+    {
+      "path": "protocol/reference-logs/test_handwriting_diagnostics.log",
+      "originalPath": "protocol/reference-logs/test_handwriting_diagnostics.log",
+      "bytes": 10193,
+      "sha256": "fed827f58c4b6706e8d94f4167db3fecb5b01a55a1577c10cbeafb0200355711",
+      "crc32": 479354921
+    },
+    {
+      "path": "protocol/reference-logs/test_inference_quantile_reference.log",
+      "originalPath": "protocol/reference-logs/test_inference_quantile_reference.log",
+      "bytes": 94,
+      "sha256": "39a4d7b832e757d2924b7f5fee52d811ed8e87393063e19eecec0e28b50fd887",
+      "crc32": 1028619682
+    },
+    {
+      "path": "protocol/reference-logs/test_inference_reference.log",
+      "originalPath": "protocol/reference-logs/test_inference_reference.log",
+      "bytes": 97,
+      "sha256": "baca97615aa43bc64fc42e7e44895c8d536a4fab5587e63ed6743963ba05d3e0",
+      "crc32": 2840255319
+    },
+    {
+      "path": "protocol/reference-logs/test_installed_examples_reference.log",
+      "originalPath": "protocol/reference-logs/test_installed_examples_reference.log",
+      "bytes": 90,
+      "sha256": "7a19d8a8951b0ed25c2322560ba31bf9b638f857df78e001129f9b7b0f3cf5c0",
+      "crc32": 3597521525
+    },
+    {
+      "path": "protocol/reference-logs/test_interfaces.log",
+      "originalPath": "protocol/reference-logs/test_interfaces.log",
+      "bytes": 596,
+      "sha256": "484607b3a9cd0ddb2c59d3707c928b27065196857ceb1af099ee58f6fef8b6ba",
+      "crc32": 712006356
+    },
+    {
+      "path": "protocol/reference-logs/test_linear_algebra_reference.log",
+      "originalPath": "protocol/reference-logs/test_linear_algebra_reference.log",
+      "bytes": 370,
+      "sha256": "5638ecb7895dc8fa0bc49ddb4edeeaa9aa1eb9541c309c11e8f71096e2574145",
+      "crc32": 1167096178
+    },
+    {
+      "path": "protocol/reference-logs/test_list_control_reference.log",
+      "originalPath": "protocol/reference-logs/test_list_control_reference.log",
+      "bytes": 158,
+      "sha256": "da29b0f8d87d607628dddf8f9f788cebdefede50c144e09918dfbb115f94c156",
+      "crc32": 2404245896
+    },
+    {
+      "path": "protocol/reference-logs/test_matrix_input_reference.log",
+      "originalPath": "protocol/reference-logs/test_matrix_input_reference.log",
+      "bytes": 94,
+      "sha256": "5dd298deacc37d10da38990a86ac5d1f4a4cc988f6dbad6c21a920de35cb1bcd",
+      "crc32": 4053708313
+    },
+    {
+      "path": "protocol/reference-logs/test_matrix_operations_reference.log",
+      "originalPath": "protocol/reference-logs/test_matrix_operations_reference.log",
+      "bytes": 94,
+      "sha256": "d2d9f93f84d7a5d753a0b650b5e287c60f3ddfaf9911f6390463b75e7a501935",
+      "crc32": 4073017440
+    },
+    {
+      "path": "protocol/reference-logs/test_matrix_quadrature_reference.log",
+      "originalPath": "protocol/reference-logs/test_matrix_quadrature_reference.log",
+      "bytes": 94,
+      "sha256": "112b7a7e748effe3d52da201bec23a6a999d330f0084616edc61d9f226827a10",
+      "crc32": 734855799
+    },
+    {
+      "path": "protocol/reference-logs/test_matrix_range_reference.log",
+      "originalPath": "protocol/reference-logs/test_matrix_range_reference.log",
+      "bytes": 97,
+      "sha256": "78fc4d691e2d95edb11083812d4dc243c29a62ebc50fb2ca1fa16f133dd2f328",
+      "crc32": 3664803281
+    },
+    {
+      "path": "protocol/reference-logs/test_native_polynomial_solve_reference.log",
+      "originalPath": "protocol/reference-logs/test_native_polynomial_solve_reference.log",
+      "bytes": 94,
+      "sha256": "bba3f73794fe75823e9260600111006a4a569e510021f035a9c827149aaf3414",
+      "crc32": 3009354993
+    },
+    {
+      "path": "protocol/reference-logs/test_natural_precision_reference.log",
+      "originalPath": "protocol/reference-logs/test_natural_precision_reference.log",
+      "bytes": 170,
+      "sha256": "435bd7e8ff817aa25170c64f4370f5da78fd2f5b25cb2a0337265c06004bd91e",
+      "crc32": 3899900821
+    },
+    {
+      "path": "protocol/reference-logs/test_nested_control_shapes.log",
+      "originalPath": "protocol/reference-logs/test_nested_control_shapes.log",
+      "bytes": 172,
+      "sha256": "efcd584c647ae47703faf08b4729876aaeedbd4531679e12692ab83496f20ff9",
+      "crc32": 3841819771
+    },
+    {
+      "path": "protocol/reference-logs/test_normal_interval_reference.log",
+      "originalPath": "protocol/reference-logs/test_normal_interval_reference.log",
+      "bytes": 94,
+      "sha256": "6f63b57d7d9dcf95c873d5a92e95affe677271b2fbcd4c73a9296d2c2c19c5d1",
+      "crc32": 1762439327
+    },
+    {
+      "path": "protocol/reference-logs/test_normal_tail_reference.log",
+      "originalPath": "protocol/reference-logs/test_normal_tail_reference.log",
+      "bytes": 94,
+      "sha256": "e43dd865a0429eb3716d11ddb4c446f336349035f16ac88b860e287b66014e14",
+      "crc32": 1041531867
+    },
+    {
+      "path": "protocol/reference-logs/test_planar_geometry_reference.log",
+      "originalPath": "protocol/reference-logs/test_planar_geometry_reference.log",
+      "bytes": 97,
+      "sha256": "0878e098fc538bc5304a79e56d1a5478419fa1bfb5f76006b7ca379ff3ca20a9",
+      "crc32": 2249972176
+    },
+    {
+      "path": "protocol/reference-logs/test_polynomial_exclusions_reference.log",
+      "originalPath": "protocol/reference-logs/test_polynomial_exclusions_reference.log",
+      "bytes": 94,
+      "sha256": "82079b48d5b7172d4af72d273721d36b53e170c59322e834cf8dd38c35edb29f",
+      "crc32": 1436138177
+    },
+    {
+      "path": "protocol/reference-logs/test_polynomial_factor_reference.log",
+      "originalPath": "protocol/reference-logs/test_polynomial_factor_reference.log",
+      "bytes": 94,
+      "sha256": "7edc5fad76ff7f485d5615d0f5ebc7e670096eb52d6738ab6322898c0807f26c",
+      "crc32": 4176618032
+    },
+    {
+      "path": "protocol/reference-logs/test_precision_reference.log",
+      "originalPath": "protocol/reference-logs/test_precision_reference.log",
+      "bytes": 326,
+      "sha256": "82fac6d9838a34ce88c5d8dcec41a8f4cd94f47d00ba3b0b116e41e0f2ba7b9e",
+      "crc32": 3897326837
+    },
+    {
+      "path": "protocol/reference-logs/test_quadratic_projection_reference.log",
+      "originalPath": "protocol/reference-logs/test_quadratic_projection_reference.log",
+      "bytes": 94,
+      "sha256": "7d321ee18a8e2ff866883d87c25e54b916b3515a496a282092875d9f55ed9513",
+      "crc32": 3870861087
+    },
+    {
+      "path": "protocol/reference-logs/test_radian_propagation_reference.log",
+      "originalPath": "protocol/reference-logs/test_radian_propagation_reference.log",
+      "bytes": 94,
+      "sha256": "61c11035b857613d4e5de51f0de3570a25a337f4fa3d7499c6cae4213cb4106a",
+      "crc32": 2116729241
+    },
+    {
+      "path": "protocol/reference-logs/test_radian_reference.log",
+      "originalPath": "protocol/reference-logs/test_radian_reference.log",
+      "bytes": 97,
+      "sha256": "079056381947db96ae028fb4ad28b088b6397b500206c51c1e6b9354f14a9f56",
+      "crc32": 3656267075
+    },
+    {
+      "path": "protocol/reference-logs/test_rational_partial_fractions_reference.log",
+      "originalPath": "protocol/reference-logs/test_rational_partial_fractions_reference.log",
+      "bytes": 218,
+      "sha256": "23347b186a3bc8dcc6205e210ab9cb76f1f5ea2e2bfb4390f3f40f8cbaeb62e7",
+      "crc32": 2670922829
+    },
+    {
+      "path": "protocol/reference-logs/test_rational_projection_reference.log",
+      "originalPath": "protocol/reference-logs/test_rational_projection_reference.log",
+      "bytes": 126,
+      "sha256": "ba3b48f1682990943920c9b97043d0453ea9c7d2dab55808aede1434b7512386",
+      "crc32": 1031109900
+    },
+    {
+      "path": "protocol/reference-logs/test_reciprocal_domain_reference.log",
+      "originalPath": "protocol/reference-logs/test_reciprocal_domain_reference.log",
+      "bytes": 97,
+      "sha256": "b3cc10860559f708c58dcf37e103b4ecd847b48defae88f9c7c437aa8303da6e",
+      "crc32": 50512189
+    },
+    {
+      "path": "protocol/reference-logs/test_recognized_latex_reference.log",
+      "originalPath": "protocol/reference-logs/test_recognized_latex_reference.log",
+      "bytes": 92,
+      "sha256": "cf91067d0592583e1d81240d8765b212f630ef44799a8e34ed54824b27a1bb3b",
+      "crc32": 1860349437
+    },
+    {
+      "path": "protocol/reference-logs/test_scientific_functions_reference.log",
+      "originalPath": "protocol/reference-logs/test_scientific_functions_reference.log",
+      "bytes": 97,
+      "sha256": "0501dd6cbc8f3d56f5f2db6768112b3eca49fd9bbe2034a6d0707fd2548d9762",
+      "crc32": 2417677471
+    },
+    {
+      "path": "protocol/reference-logs/test_scope_boundary_reference.log",
+      "originalPath": "protocol/reference-logs/test_scope_boundary_reference.log",
+      "bytes": 130,
+      "sha256": "c557351723cd0a6782f8b24ffcd7b442d502ef74471db8c24cdcbf3e7838b577",
+      "crc32": 2020057441
+    },
+    {
+      "path": "protocol/reference-logs/test_small_eigen_reference.log",
+      "originalPath": "protocol/reference-logs/test_small_eigen_reference.log",
+      "bytes": 94,
+      "sha256": "56ca42b8d4c8b4d7f038062a3b065b2fcbe8a08e0d7f4e87a2fa8c300d3f5823",
+      "crc32": 2793839965
+    },
+    {
+      "path": "protocol/reference-logs/test_spatial_entities_reference.log",
+      "originalPath": "protocol/reference-logs/test_spatial_entities_reference.log",
+      "bytes": 113,
+      "sha256": "b6f481c8480a4b0c5c9f9ae71d985c096df68f6efd34a0021df31ff62abdfa68",
+      "crc32": 866823790
+    },
+    {
+      "path": "protocol/reference-logs/test_statistical_bin_edges_reference.log",
+      "originalPath": "protocol/reference-logs/test_statistical_bin_edges_reference.log",
+      "bytes": 94,
+      "sha256": "51015976260e8a283e7debd79976daada0f62e905714ec56ed83706b1f014fd7",
+      "crc32": 2341564712
+    },
+    {
+      "path": "protocol/reference-logs/test_statistical_bin_projection_reference.log",
+      "originalPath": "protocol/reference-logs/test_statistical_bin_projection_reference.log",
+      "bytes": 26,
+      "sha256": "3b7eee907e4e94bc3ea25bca85858609fbe4cf348a8447097f7f6d0499110447",
+      "crc32": 2054515106
+    },
+    {
+      "path": "protocol/reference-logs/test_statistical_plot_expressions_reference.log",
+      "originalPath": "protocol/reference-logs/test_statistical_plot_expressions_reference.log",
+      "bytes": 94,
+      "sha256": "7d321ee18a8e2ff866883d87c25e54b916b3515a496a282092875d9f55ed9513",
+      "crc32": 3870861087
+    },
+    {
+      "path": "protocol/reference-logs/test_statistical_plot_fences_reference.log",
+      "originalPath": "protocol/reference-logs/test_statistical_plot_fences_reference.log",
+      "bytes": 193,
+      "sha256": "64e7b98b1f4b5bf17b42e4d6e9309a3b1117f45f95945d24da363415e5f196d7",
+      "crc32": 2959402174
+    },
+    {
+      "path": "protocol/reference-logs/test_statistical_plot_persistence_reference.log",
+      "originalPath": "protocol/reference-logs/test_statistical_plot_persistence_reference.log",
+      "bytes": 154,
+      "sha256": "e12766b6fdeb03c424d1412085c9372ae04be2c0ee44153c9ad726e23e21e0b7",
+      "crc32": 2249962346
+    },
+    {
+      "path": "protocol/reference-logs/test_student_workflow.log",
+      "originalPath": "protocol/reference-logs/test_student_workflow.log",
+      "bytes": 329,
+      "sha256": "44d66b0038286eefe16772be22203b96eb0f9191523f0174652743eb4d107fae",
+      "crc32": 3895740674
+    },
+    {
+      "path": "protocol/reference-logs/test_sturm_zero_root_solve_reference.log",
+      "originalPath": "protocol/reference-logs/test_sturm_zero_root_solve_reference.log",
+      "bytes": 94,
+      "sha256": "ffd57783ee673e5b1c3f5cf8f7e29530175ae271fcfc0f56923d9df7f611f280",
+      "crc32": 443540359
+    },
+    {
+      "path": "protocol/reference-logs/test_tone_reference.log",
+      "originalPath": "protocol/reference-logs/test_tone_reference.log",
+      "bytes": 94,
+      "sha256": "82079b48d5b7172d4af72d273721d36b53e170c59322e834cf8dd38c35edb29f",
+      "crc32": 1436138177
+    },
+    {
+      "path": "protocol/reference-logs/test_workspace_radians.log",
+      "originalPath": "protocol/reference-logs/test_workspace_radians.log",
+      "bytes": 66,
+      "sha256": "3d04ece12bcca904c951ac47e100b4664d68b50b86cae3b10b5105062f1659fd",
+      "crc32": 1984385813
+    }
+  ],
+  "missingSelectedMembers": [],
+  "referenceSuiteCount": 73,
+  "failedSuites": [
+    {
+      "script": "script/test_rational_partial_fractions_reference.py",
+      "exitCode": 1,
+      "log": "protocol/reference-logs/test_rational_partial_fractions_reference.log",
+      "logSHA256": "23347b186a3bc8dcc6205e210ab9cb76f1f5ea2e2bfb4390f3f40f8cbaeb62e7",
+      "lastLines": [
+        "{\"sourceCommit\": \"cde98ecb453e29a3ab4c62e6c4ac1a24d56a7ce8\", \"caseCount\": 20, \"cliPassed\": 0, \"mcpPassed\": 0, \"requestCounts\": {}, \"verificationIssues\": [\"Incomplete CLI factor verification replies\"], \"passed\": false}"
+      ]
+    }
+  ],
+  "originalReferencePassed": false,
+  "productExecuted": false,
+  "nativeTestsExecuted": false,
+  "swiftExecuted": false,
+  "scope": "Verified original ZIP bytes and selected unchanged members only. Reader success is not product success."
+}

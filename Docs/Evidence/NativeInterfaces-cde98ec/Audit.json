@@ -1,0 +1,120 @@
+{
+  "schemaVersion": 1,
+  "readOnly": true,
+  "productExecuted": false,
+  "swiftExecuted": false,
+  "nativeExecuted": false,
+  "repository": "airanluo-dot/Axiom",
+  "originalRunID": 52980778444,
+  "originalJobID": 164039131648,
+  "originalHead": "bd797400dd33ce756c5b2dca201dcac3add3d883",
+  "originalCheckout": "cde98ecb453e29a3ab4c62e6c4ac1a24d56a7ce8",
+  "sourceFingerprint": "d2394c47b9be60f3a181dcacb730bce389cb4b10e0c5db6b9e9f306353082656",
+  "version": {
+    "major": 0,
+    "minor": 1,
+    "patch": 0,
+    "prerelease": [
+      "beta",
+      "1"
+    ],
+    "build": 70,
+    "product": "Axiom",
+    "marketing": "0.1.0",
+    "semver": "0.1.0-beta.1",
+    "tag": "v0.1.0-beta.1",
+    "title": "Axiom 0.1.0 Beta 1",
+    "channel": "beta"
+  },
+  "originalArtifact": {
+    "id": 18338112555,
+    "name": "Axiom-native-package-reports-cde98ecb453e29a3ab4c62e6c4ac1a24d56a7ce8",
+    "bytes": 7228398,
+    "sha256": "b1faf012a91fec9b8397719b53a7ab5a3a1287bfbd90a2c9ea7f9364561d7ad1",
+    "completeZIPVerifiedByReader": true,
+    "completeZIPStoredInThisDirectory": false
+  },
+  "reader": {
+    "sourceCommit": "c23c9812f3083a508646f6b87f524b111ac7f3b5",
+    "runID": 52987295709,
+    "jobID": 164060839098,
+    "conclusion": "success",
+    "log": {
+      "characters": 151566,
+      "bytes": 151568,
+      "sha256": "db9fbe9baa3d16d576ff065968ae9f000862e6021ab1b79a88778dd11a2052c5"
+    }
+  },
+  "recoveredSelection": {
+    "filename": "SelectedOriginals.zip",
+    "path": "Mac70-cde98ec-SelectedOriginals.zip",
+    "bytes": 85570,
+    "sha256": "cb0a6730cb4021f65d10f58a6a88f4c08fbda4c48348a5d34d32e5b9bc1d6930",
+    "base64Characters": 114096,
+    "chunks": 28,
+    "originalMemberCount": 80,
+    "generatedReaderMembers": 2,
+    "allArchiveMemberCount": 106,
+    "allFrameAndMemberHashesVerifiedInV8": true
+  },
+  "referenceSuites": {
+    "count": 73,
+    "unique": 73,
+    "passed": 72,
+    "failed": [
+      {
+        "script": "script/test_rational_partial_fractions_reference.py",
+        "exitCode": 1,
+        "log": "artifacts/protocol/reference-logs/test_rational_partial_fractions_reference.log",
+        "logSHA256": "23347b186a3bc8dcc6205e210ab9cb76f1f5ea2e2bfb4390f3f40f8cbaeb62e7"
+      }
+    ],
+    "originalReceiptPassed": false
+  },
+  "failure": {
+    "originalText": "Incomplete CLI factor verification replies",
+    "reportedCases": 20,
+    "reportedCLIPassed": 0,
+    "reportedMCPPassed": 0,
+    "requestCounts": {},
+    "mathematicalAssertionCountEstablished": false,
+    "failedProtocolBatchEstablished": false,
+    "helperExitCodeAvailable": false,
+    "rawHelperStdoutAvailable": false,
+    "rawHelperStderrAvailable": false,
+    "fullPartialFractionsReceiptPresentInOriginalArtifact": false,
+    "sourceExplanation": "This factor-named error belongs to a shared transport helper reused for integrate/differentiate/evaluate. invoke() captures the command record then throws before returning it when response counts differ. The caller only persists transcripts after protocol_check returns. Its outer handler retains only the error string. Therefore this saved evidence does not determine the batch, exit status, timeout, output, or mathematical root cause."
+  },
+  "sourceAudit": [
+    {
+      "path": "script/test_polynomial_factor_reference.py",
+      "blob": "d8d69290a3787422927d219ee0ac62c8b8dc9900",
+      "lines": "129-145",
+      "finding": "CLI response count mismatch throws at line 133 before returning the captured command record."
+    },
+    {
+      "path": "script/test_rational_partial_fractions_reference.py",
+      "blob": "f1cfbfdaebcb0419b3457c398fb826aadf6ce904",
+      "lines": "151-258, 298-311",
+      "finding": "Shared invoke is used by all three protocol phases; protocol_check exception precedes persistence of its returned transcript, then the outer handler stores only str(failure)."
+    },
+    {
+      "path": "script/test_exact_geometry_reference.py",
+      "blob": "b511c6f2661cf58a0f9f1393677b31cae748db35",
+      "lines": "30-46",
+      "finding": "The subprocess helper captured stdout/stderr/exit or timeout before invoke discarded the local record."
+    }
+  ],
+  "boundaries": [
+    "The early original ZIP contains 73 suite logs, not the complete partial-fraction receipt.",
+    "A reported 0/20 pass count is not evidence of 20 mathematical assertion failures.",
+    "The old Build 69 native failure is not assumed to share this cause.",
+    "Reader success only certifies transport and hashes, not native product success.",
+    "Build 72 source-specific validation continues independently; no old result is reassigned."
+  ],
+  "optionalLinuxReadback": {
+    "runID": 52986161482,
+    "artifactAvailableDuringReader": false,
+    "productRerun": false
+  }
+}
