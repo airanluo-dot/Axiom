@@ -11,7 +11,7 @@ latest cloud at branch creation (`5d914fbe18fcaa5556ed4565bc25a97f944eaeab`) and
 file listing (`c6fd58a327e299a05bc748118c9c8f43433a98f6`). No existing cloud history is
 replaced. The first checkpoint adds only a fixed executable fixture, its checker,
 a focused Linux workflow and this record; product Sources are unchanged.
-Actual baseline results are pending.
+The original actual baseline is preserved below; no file-organization product methods were present in that run.
 
 ## Shared operation contract
 
@@ -78,3 +78,38 @@ single native validation batch. Existing system Rename, Duplicate and Move To
 menus are not reimplemented. Actual App Intents, file presenters, native menus,
 Trash, Finder and the complete original requirement remain pending runtime and
 acceptance evidence.
+
+## Original actual baseline
+
+[Run 52949657115](https://github.com/airanluo-dot/Axiom/actions/runs/52949657115)
+finished for source `3286cbe34a75864b187b99763f8191cfd21a6286`, Linux x86_64
+with Swift 6.2.4. The native dependency and SwiftMath checks passed. The cache log
+explicitly reported no matching entry. Its Sources tree
+`9d863226b17c5bf5a3b3abed9706bdc24e97a799` matches integration base
+`03c7a159de467f8f2507a90a8b2d599e0831c582` exactly.
+
+The original **21/21 shared XCTest** and **14/14 document-list requests in each
+executable passed**. The new file-organization fixture executed all **36 requests
+per executable** and passed **6/36** in CLI and MCP. Each adapter rejected the 28
+unregistered operation requests: CLI used the shared `Unknown operation` error;
+MCP returned its real `-32602 Unknown tool` JSON-RPC error. Two later reads failed
+because their missing copy/move operations had not produced files. The six passed
+controls were the three actual creates and original/source/protected reads. No
+protocol/setup issue was recorded. These failures are preserved, not converted
+into accepted negative-case passes. Native Trash did not run.
+
+Permanent [manifest](Evidence/FileManagement-Before/Manifest.json),
+[raw job log](Evidence/FileManagement-Before/Job.log),
+[XCTest XML](Evidence/FileManagement-Before/tests.xml),
+[original file-operation requests and replies](Evidence/FileManagement-Before/ReferenceResults.json),
+[existing listing controls](Evidence/FileManagement-Before/DocumentListReferenceResults.json)
+and [source identity](Evidence/FileManagement-Before/SourceIdentity.json) bind each
+result to this exact original source.
+
+Before implementing the product, cloud advanced to
+`016a33a5b71317aa28164c41b10bc862611753a9`. Its later document-list alias/root/
+cancellation behavior, two additional scope tests, unchanged original fourteen
+listing inputs plus two scoped alias queries, statistical-tool descriptions and
+parallel bin-projection work must all remain intact. The old baseline score is
+not a score for that newer tree. New file-organization edits will be applied to
+an explicit merge of both histories, and the combined source must run again.
