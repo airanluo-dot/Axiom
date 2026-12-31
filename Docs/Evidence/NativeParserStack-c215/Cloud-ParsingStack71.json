@@ -1,0 +1,263 @@
+{
+  "schemaVersion": 1,
+  "recordedUTC": "2026-12-31T15:11:48.797874+00:00",
+  "version": {
+    "major": 0,
+    "minor": 1,
+    "patch": 0,
+    "prerelease": [
+      "beta",
+      "1"
+    ],
+    "build": 71,
+    "product": "Axiom",
+    "marketing": "0.1.0",
+    "semver": "0.1.0-beta.1",
+    "tag": "v0.1.0-beta.1",
+    "title": "Axiom 0.1.0 Beta 1",
+    "channel": "beta"
+  },
+  "branch": "codex/cloud-rational-native-20261231",
+  "parentCommit": "8c0f3145bb37a741d34f03bbc6dff908b4db3605",
+  "sourceFingerprint": "fcfe1474b3c5bad892f284399416abddbd0bb22c5a158b0f10646359a0661206",
+  "platform": "Linux x86_64",
+  "swift": "Swift version 6.2 (swift-6.2-RELEASE)\nTarget: x86_64-unknown-linux-gnu",
+  "commands": [
+    "swift test --parallel --jobs 3 --filter 'ParserStackTests|RationalPartialFractionIntegrationTests|RationalPartialFractionQuadraticTests'",
+    "swift build --product axiom",
+    "swift build --product axiom-mcp",
+    "python3 script/test_rational_partial_fractions_reference.py --binary-dir .build/debug",
+    "python3 script/test_polynomial_factor_reference.py --binary-dir .build/debug",
+    "python3 script/diagnose_rational_integration.py --binary-dir .build/debug --receipt <file> --output <new folder>",
+    "python3 test_rational_stacks.py <original wire receipt> <new folder> <helper folder>",
+    "python3 compare_parser71.py <original CLI> <new CLI> <new folder>"
+  ],
+  "summary": "Both actual Darwin debug helpers stopped at ___chkstk_darwin in PrattParser.prefix during re-evaluation of a returned derivative. The isolated original release helpers passed 20/20 each. On Linux the same first unanswered CLI input failed at 512 KiB in parse alone. Evaluating an already parsed expression succeeded. The parser now stores pending grammar rules on an explicit stack. All 18 replays (three batches, two protocols, three stack sizes) completed, all 15 focused XCTest passed and 6,736 old/new CLI comparisons returned identical syntax trees or errors.",
+  "details": {
+    "beforeMacRun": "https://github.com/airanluo-dot/Axiom/actions/runs/52986739076/job/164059005776",
+    "beforeMac": [
+      {
+        "source": "8c0f3145bb37a741d34f03bbc6dff908b4db3605",
+        "id": 18338499125,
+        "sha256": "0ff291d31d653e6c8b1252e32daad9e3ee24adddbbc73b518f24dce769cc96c6",
+        "configuration": "rationalDebug",
+        "passed": false,
+        "stages": [
+          {
+            "stage": "integrate",
+            "protocol": "CLI",
+            "exitCode": 0,
+            "expectedReplies": 20,
+            "decodedReplies": 20,
+            "issues": [],
+            "stdoutCharacters": 50159,
+            "stderrCharacters": 0
+          },
+          {
+            "stage": "differentiateReturnedPrimitive",
+            "protocol": "CLI",
+            "exitCode": 0,
+            "expectedReplies": 19,
+            "decodedReplies": 19,
+            "issues": [],
+            "stdoutCharacters": 140411,
+            "stderrCharacters": 0
+          },
+          {
+            "stage": "evaluateReturnedExpressions",
+            "protocol": "CLI",
+            "exitCode": -10,
+            "expectedReplies": 264,
+            "decodedReplies": 89,
+            "issues": [
+              "CLI process failed, timed out, or could not start"
+            ],
+            "stdoutCharacters": 9021,
+            "stderrCharacters": 0,
+            "completePrefix": 89,
+            "firstUnansweredID": "linear-numerator-squared-quadratic/derivative/0",
+            "singleExitCode": -10,
+            "singleReplyCount": 0,
+            "repeatExitCode": -10,
+            "repeatReplyCount": 89,
+            "debuggerExitCode": 0
+          },
+          {
+            "stage": "integrate",
+            "protocol": "MCP",
+            "exitCode": 0,
+            "expectedReplies": 21,
+            "decodedReplies": 21,
+            "issues": [],
+            "stdoutCharacters": 113526,
+            "stderrCharacters": 0
+          },
+          {
+            "stage": "differentiateReturnedPrimitive",
+            "protocol": "MCP",
+            "exitCode": 0,
+            "expectedReplies": 20,
+            "decodedReplies": 20,
+            "issues": [],
+            "stdoutCharacters": 313949,
+            "stderrCharacters": 0
+          },
+          {
+            "stage": "evaluateReturnedExpressions",
+            "protocol": "MCP",
+            "exitCode": -10,
+            "expectedReplies": 265,
+            "decodedReplies": 60,
+            "issues": [
+              "MCP process failed, timed out, or could not start"
+            ],
+            "stdoutCharacters": 19776,
+            "stderrCharacters": 0,
+            "repeatExitCode": -10,
+            "repeatReplyCount": 2,
+            "debuggerExitCode": 0
+          }
+        ]
+      },
+      {
+        "source": "8c0f3145bb37a741d34f03bbc6dff908b4db3605",
+        "id": 18339392715,
+        "sha256": "8d913182c66267669aea596a8d8ffee4747d0c4c334a2752911ddcf5d3a31845",
+        "configuration": "rationalRelease",
+        "passed": true,
+        "stages": [
+          {
+            "stage": "integrate",
+            "protocol": "CLI",
+            "exitCode": 0,
+            "expectedReplies": 20,
+            "decodedReplies": 20,
+            "issues": [],
+            "stdoutCharacters": 50159,
+            "stderrCharacters": 0
+          },
+          {
+            "stage": "differentiateReturnedPrimitive",
+            "protocol": "CLI",
+            "exitCode": 0,
+            "expectedReplies": 19,
+            "decodedReplies": 19,
+            "issues": [],
+            "stdoutCharacters": 140411,
+            "stderrCharacters": 0
+          },
+          {
+            "stage": "evaluateReturnedExpressions",
+            "protocol": "CLI",
+            "exitCode": 0,
+            "expectedReplies": 264,
+            "decodedReplies": 264,
+            "issues": [],
+            "stdoutCharacters": 26361,
+            "stderrCharacters": 0
+          },
+          {
+            "stage": "integrate",
+            "protocol": "MCP",
+            "exitCode": 0,
+            "expectedReplies": 21,
+            "decodedReplies": 21,
+            "issues": [],
+            "stdoutCharacters": 113526,
+            "stderrCharacters": 0
+          },
+          {
+            "stage": "differentiateReturnedPrimitive",
+            "protocol": "MCP",
+            "exitCode": 0,
+            "expectedReplies": 20,
+            "decodedReplies": 20,
+            "issues": [],
+            "stdoutCharacters": 313949,
+            "stderrCharacters": 0
+          },
+          {
+            "stage": "evaluateReturnedExpressions",
+            "protocol": "MCP",
+            "exitCode": 0,
+            "expectedReplies": 265,
+            "decodedReplies": 265,
+            "issues": [],
+            "stdoutCharacters": 86396,
+            "stderrCharacters": 0
+          }
+        ]
+      }
+    ],
+    "originalCLIRequestSHA256": "ce9c376afb07ff2794937e32b04d8b4cedc8e767b074c1e7533a7c01a4519f33",
+    "beforeAndAfterLinuxComparison": {
+      "seed": 719245,
+      "beforeSHA256": "2b9b1e4ebfc93af91c6cae2b0ebba8600d28c626af48ba0a30b105718f329f0b",
+      "afterSHA256": "94d05be40065968d908be92dd7bc8f76e295cb8bab1ca3a3ce11c6f81970fa4d",
+      "scriptSHA256": "6b6f4bbc613fb8f9506f2cc61ce8389f2c5d4a83968ab437599e2dcc83264251",
+      "count": 6736,
+      "valid": 3248,
+      "invalid": 3488,
+      "differences": [],
+      "passed": true,
+      "rawSHA256": "37f18038e1b2f06b57ff036c4c36311cedf27db352df4ee3370c8fdff7ec69d6"
+    },
+    "firstCLIUnansweredOrdinal": 90,
+    "logicalDepthLimit": 256
+  },
+  "nativeUIExecuted": false,
+  "releaseAcceptance": "pending",
+  "requirements": {
+    "CAS-010": "Re-parsing the actual returned antiderivative and derivative, including the first lost response. 20/20 and 303 requests per helper on the repaired Linux source.",
+    "CAS-009": "Small-stack derivative replay after symbolic integration; independent primitive and derivative controls kept.",
+    "INPUT-005": "Unary minus, right-associative powers and the original expression-depth limit remain tested.",
+    "INPUT-010": "Checked original UTF-8 byte offsets in a malformed multi-byte point."
+  },
+  "files": [
+    {
+      "path": "logs/StackComparison.zip",
+      "bytes": 608379,
+      "sha256": "fdd9a9f94d10ad6f899ee70fdfb5b0b084a2b87dfccde6e629c090175807b90a"
+    },
+    {
+      "path": "logs/rationalDebug.zip",
+      "bytes": 103101,
+      "sha256": "0ff291d31d653e6c8b1252e32daad9e3ee24adddbbc73b518f24dce769cc96c6"
+    },
+    {
+      "path": "logs/rationalRelease.zip",
+      "bytes": 192390,
+      "sha256": "8d913182c66267669aea596a8d8ffee4747d0c4c334a2752911ddcf5d3a31845"
+    },
+    {
+      "path": "logs/fix-small.xml",
+      "bytes": 2650,
+      "sha256": "3ca7b9797b45f20a5837b8adb4ea4d695defa01e2bf13f6cfef5a096de240d10"
+    },
+    {
+      "path": "logs/fix-test.log",
+      "bytes": 120223,
+      "sha256": "c81f4ce0139db79bd104210da3790874a5eafeb7464b3082eb66fc3245aba407"
+    },
+    {
+      "path": "logs/ReferenceResults.json",
+      "bytes": 4248820,
+      "sha256": "469270c9eb3392fa130e36f720daab0a6b50cc3fa302a82eec204b45070d314a"
+    },
+    {
+      "path": "logs/FactorResults.json",
+      "bytes": 764584,
+      "sha256": "b82a56942432481686d91203589be2b96f76063a8d9ae3df11ba252249513b1d"
+    },
+    {
+      "path": "logs/Stages.json",
+      "bytes": 1717,
+      "sha256": "c2888d22c5019716e05957fc5b924b9d2e40cdee128a454aa16be57dd31da1d2"
+    }
+  ],
+  "archive": {
+    "path": "Docs/Evidence/Cloud-ParsingStack71.zip",
+    "sha256": "d82aadb5c33cd1856139df26142b067eeb7c93ac7dcd976099371e7fedfaf86d",
+    "bytes": 1097499
+  }
+}
