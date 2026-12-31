@@ -374,6 +374,12 @@
           "sourceFingerprint": "a7405697c0179355c1e8f28f9f4a11c54117836918bd4cadde639007d0783fc1",
           "record": "Docs/Evidence/Cloud-AngleProducts.json",
           "scope": "Radian and percent propagation through selected expressions, products and derivative lists."
+        },
+        {
+          "build": 64,
+          "sourceFingerprint": "a65a262208fb1662c2b425dc081b7859610acf84ea1b71e72171b768e45800c6",
+          "record": "Docs/Evidence/Cloud-WorkspaceAngles.json",
+          "scope": "Affine angle origins retained in workspace and component evaluation. Explicit raw rebindings stay numeric."
         }
       ]
     },
@@ -429,6 +435,12 @@
           "sourceFingerprint": "e1db7185a383ac3cb7b5f5437e90469d48c8285fc50b65555d8d25e4712697e3",
           "record": "Docs/Evidence/Cloud-ExecutedAngles.json",
           "scope": "Executed radian/collection source checks and per-sample native callback counts. Includes numeric inputs identical to a symbolic projection."
+        },
+        {
+          "build": 64,
+          "sourceFingerprint": "a65a262208fb1662c2b425dc081b7859610acf84ea1b71e72171b768e45800c6",
+          "record": "Docs/Evidence/Cloud-WorkspaceAngles.json",
+          "scope": "Aliases, user functions, action parameters and built-in overrides."
         }
       ]
     },
@@ -502,6 +514,12 @@
           "sourceFingerprint": "e1db7185a383ac3cb7b5f5437e90469d48c8285fc50b65555d8d25e4712697e3",
           "record": "Docs/Evidence/Cloud-ExecutedAngles.json",
           "scope": "Executed radian/collection source checks and per-sample native callback counts. Includes numeric inputs identical to a symbolic projection."
+        },
+        {
+          "build": 64,
+          "sourceFingerprint": "a65a262208fb1662c2b425dc081b7859610acf84ea1b71e72171b768e45800c6",
+          "record": "Docs/Evidence/Cloud-WorkspaceAngles.json",
+          "scope": "Nested selective writes with equal numeric values and distinct executed sources."
         }
       ]
     },
@@ -589,6 +607,12 @@
           "sourceFingerprint": "2d30b38078e3d94dc79d72f94ebd12cd8d9b10276548d45521cfc3517e6d97e6",
           "record": "Docs/Evidence/Cloud-Descriptive.json",
           "scope": "Both interfaces passed 2 checks including previous-fractions. See the case list and original inputs in the archived descriptive reference results."
+        },
+        {
+          "build": 64,
+          "sourceFingerprint": "a65a262208fb1662c2b425dc081b7859610acf84ea1b71e72171b768e45800c6",
+          "record": "Docs/Evidence/Cloud-WorkspaceAngles.json",
+          "scope": "tan(ans) reports the pole after pi/2, a definition or a selected expression. A raw real with the same bits remains numeric."
         }
       ]
     },
@@ -5343,6 +5367,12 @@
           "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52799486580",
           "testSource": "Tests/AxiomAutomationTests/WorkspaceRegressionTests.swift",
           "scope": "Regression parameter dependency scheduling, duplicate producers and cycles; portable workspace tests"
+        },
+        {
+          "build": 64,
+          "sourceFingerprint": "a65a262208fb1662c2b425dc081b7859610acf84ea1b71e72171b768e45800c6",
+          "record": "Docs/Evidence/Cloud-WorkspaceAngles.json",
+          "scope": "Source-carrying definition graph and resolved dependency values."
         }
       ]
     },
@@ -5361,6 +5391,12 @@
           "result": "Docs/Evidence/Build46-ReferenceResults.json",
           "testSource": "Tests/AxiomAppTests/NativeGeometryEditingTests.swift",
           "scope": "All 8 actual shared-operation methods passed on Linux, including exact linked values, fixed values, document versus conic angle units, four conic forms, native glider constructors, invalid bindings and preserved drafts. Dedicated SwiftUI controls are implemented; their native/physical execution and full feature acceptance remain pending."
+        },
+        {
+          "build": 64,
+          "sourceFingerprint": "a65a262208fb1662c2b425dc081b7859610acf84ea1b71e72171b768e45800c6",
+          "record": "Docs/Evidence/Cloud-WorkspaceAngles.json",
+          "scope": "Integral coordinate shadows the local angle only. Function globals retain their sources."
         }
       ]
     },
@@ -5378,6 +5414,12 @@
           "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52771129046",
           "testSource": "Tests/AxiomAutomationTests/AutomationTests.swift",
           "scope": "Selected portable regression cases; not full functional or native acceptance"
+        },
+        {
+          "build": 64,
+          "sourceFingerprint": "a65a262208fb1662c2b425dc081b7859610acf84ea1b71e72171b768e45800c6",
+          "record": "Docs/Evidence/Cloud-WorkspaceAngles.json",
+          "scope": "Single-evaluation action capture with editable closed arithmetic. Bounded representation, unchanged original on failure, 110 successful sign changes."
         }
       ]
     },
@@ -7829,6 +7871,12 @@
           "sourceFingerprint": "004ab41f049dcec8bcafce764eedff295a4c89b5ec9c9011525f2ae4e0c163d2",
           "record": "Docs/Evidence/Cloud-StudentGraphs.json",
           "scope": "The two Unicode functions produced the exact crossings (−2, 0) and (4, 6) using only the workspace and a selected block ID. Both CLI and MCP created a document, reopened it with fresh processes and cross-read the other file. Every 65-point curve and the individual SVG bytes survived reopening. A focused Linux run passed 21 XCTest and two Swift Testing methods. Correction provenance was tested independently of live recognition."
+        },
+        {
+          "build": 64,
+          "sourceFingerprint": "a65a262208fb1662c2b425dc081b7859610acf84ea1b71e72171b768e45800c6",
+          "record": "Docs/Evidence/Cloud-WorkspaceAngles.json",
+          "scope": "CLI and MCP both created, modified, saved and reopened real files across the two adapters."
         }
       ]
     },
@@ -8084,19 +8132,19 @@
     "branch": "codex/cloud-computation-20261231",
     "restoredCommit": "1d0745ae81c70933db1561661dfa92bdc8ed5745",
     "continuation": "Docs/DevelopmentProgress.md",
-    "validation": "Merged eadc93c without reimplementing the geometry fixes. All 94 selected Linux XCTest cases passed including both display/measurement comparisons. CLI and MCP each passed all 20 range and 152 planar cases on this combined source.",
+    "validation": "Integrated d53ae33 and reproduced 27 assertion failures in 6 of its 8 workspace tests. Ordinary and component evaluation, document definitions, ans, scoped arguments and partial list writes now retain the executed angle source. A saved action preserves both the binary64 projection and its exact affine form, including the case whose projection is 4 but whose sine is zero. Linux passed all 1204 XCTest and 70 Swift Testing tests. The two cross-protocol document directions improved from 6/14 to 14/14 mathematical reads each, with unchanged bytes after a rejected action.",
     "verificationRecord": "Docs/OfflineContinuation-2026-12-31.md",
     "previousImplementationCommit": "1e97c96009098713cdb685c8a74220401dfb4e3d",
-    "implementationParent": "7d9068770951edccc84eb6cc55778f918fa1a354",
+    "implementationParent": "f49593a6f4a2c9f8cbcf74b17d94b10d074f08bc",
     "previousReferenceResults": "Docs/Evidence/Build60-ReferenceResults.json",
     "previousCI": "https://github.com/airanluo-dot/Axiom/actions/runs/52914142268",
     "previousCIResults": "Docs/Evidence/Cloud-Build64-Native.json",
     "ciStatus": "This local source has no Mac or physical acceptance yet. Read the latest source-specific links in Docs/DevelopmentProgress.md.",
-    "sourceFingerprint": "6a60d255c862995bbfb1f91ceb4e649c348a928b3cc7814e44380554da7e82a8",
+    "sourceFingerprint": "a65a262208fb1662c2b425dc081b7859610acf84ea1b71e72171b768e45800c6",
     "previousNativeCIResults": "Docs/Evidence/Cloud-Build64-Native.json",
     "lastCompleteSharedSourceFingerprint": "3c3be67526a7afe257021f790b0a1daadfc85eea998a93c502ce55f39af0476d",
     "lastCompleteSharedReferenceResults": "Docs/Evidence/Cloud-build64-Results.json",
-    "moduleReferenceResults": "Docs/Evidence/Cloud-GeometryDisplay.json",
+    "moduleReferenceResults": "Docs/Evidence/Cloud-WorkspaceAngles.json",
     "conicReferenceResults": "Docs/Evidence/Build60-Conic-Results.json",
     "normalReferenceResults": "Docs/Evidence/Build60-Normal-Results.json",
     "mergedSource": "d6e714eaa8f24fd885739676983462035d8bfae5",

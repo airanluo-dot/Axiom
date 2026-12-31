@@ -65,7 +65,7 @@ jobs:
           source = git_metadata("rev-parse", "HEAD")
           if source != os.environ["GITHUB_SHA"]:
               raise SystemExit("Checkout SHA does not match the workflow SHA")
-          base = "74f65a51bf6b5b139c6eef54b017708114c7caad"
+          base = "1f31929598a095a81a9f67bbf07326430d7232d2"
           receipt = {
               "schemaVersion": 1,
               "recordedAtUTC": datetime.datetime.now(datetime.timezone.utc).isoformat(),
@@ -77,7 +77,7 @@ jobs:
               "platform": platform.platform(),
               "swiftVersion": subprocess.check_output(["swift", "--version"], text=True).strip(),
               "runURL": os.environ["GITHUB_SERVER_URL"] + "/" + os.environ["GITHUB_REPOSITORY"] + "/actions/runs/" + os.environ["GITHUB_RUN_ID"],
-              "command": ["swift", "test", "--parallel", "--filter", "Radian(Propagation|Form|CollectionSource)Tests|LazyListControlTests|LazyListComponentTests|ComponentEvaluationTests|ConditionalComponentShapeTests|NestedConditionalComponentShapeTests|IntegrationFunctionContextTests", "--xunit-output", "artifacts/radian-propagation/tests.xml"],
+              "command": ["swift", "test", "--parallel", "--filter", "WorkspaceRadianSourceTests|TypedActionTests|ActionExecutionTests|WorkspaceRegressionTests|WorkspaceSessionTests|Radian(Propagation|Form|CollectionSource)Tests|LazyListControlTests|LazyListComponentTests|ComponentEvaluationTests|ConditionalComponentShapeTests|NestedConditionalComponentShapeTests|IntegrationFunctionContextTests", "--xunit-output", "artifacts/radian-propagation/tests.xml"],
               "referenceCommands": [["python3", "script/test_list_control_reference.py", "--output", "artifacts/radian-propagation/ListControlReferenceResults.json"], ["python3", "script/test_radian_reference.py", "--output", "artifacts/radian-propagation/RadianReferenceResults.json"], ["python3", "script/test_radian_propagation_reference.py", "--output", "artifacts/radian-propagation/CloudPropagationReferenceResults.json"]],
               "nativeUIExecuted": False,
               "releaseAcceptance": "pending"
@@ -89,7 +89,7 @@ jobs:
         if: ${{ !cancelled() && steps.dependencies.outcome == 'success' && steps.identity.outcome == 'success' }}
         run: |
           set -o pipefail
-          swift test --parallel --filter 'Radian(Propagation|Form|CollectionSource)Tests|LazyListControlTests|LazyListComponentTests|ComponentEvaluationTests|ConditionalComponentShapeTests|NestedConditionalComponentShapeTests|IntegrationFunctionContextTests' --xunit-output artifacts/radian-propagation/tests.xml 2>&1 | tee artifacts/radian-propagation/swift-tests.log
+          swift test --parallel --filter 'WorkspaceRadianSourceTests|TypedActionTests|ActionExecutionTests|WorkspaceRegressionTests|WorkspaceSessionTests|Radian(Propagation|Form|CollectionSource)Tests|LazyListControlTests|LazyListComponentTests|ComponentEvaluationTests|ConditionalComponentShapeTests|NestedConditionalComponentShapeTests|IntegrationFunctionContextTests' --xunit-output artifacts/radian-propagation/tests.xml 2>&1 | tee artifacts/radian-propagation/swift-tests.log
       - name: Verify the unchanged 32 list-control cases through CLI and MCP
         if: ${{ !cancelled() && steps.dependencies.outcome == 'success' && steps.identity.outcome == 'success' }}
         run: |

@@ -1,5 +1,20 @@
 # Axiom development continuation
 
+## WorkspaceAngles on `codex/cloud-computation-20261231`, build 64
+
+Parent `f49593a6f4a2c9f8cbcf74b17d94b10d074f08bc`. The source fingerprint is
+`a65a262208fb1662c2b425dc081b7859610acf84ea1b71e72171b768e45800c6`. [Results and commands](Evidence/Cloud-WorkspaceAngles.json)
+and [raw outputs](Evidence/Cloud-WorkspaceAngles.zip) are from Linux before the push.
+
+Integrated d53ae33 and reproduced 27 assertion failures in 6 of its 8 workspace tests. Ordinary and component evaluation, document definitions, ans, scoped arguments and partial list writes now retain the executed angle source. A saved action preserves both the binary64 projection and its exact affine form, including the case whose projection is 4 but whose sine is zero. Linux passed all 1204 XCTest and 70 Swift Testing tests. The two cross-protocol document directions improved from 6/14 to 14/14 mathematical reads each, with unchanged bytes after a rejected action.
+
+[Binding and edit semantics](WorkspaceRadianSources.md) describe the replay
+limits and explicit raw bindings. Reproduce both file directions with
+`python3 script/test_workspace_radians.py` after building both products.
+Next integrate a81101d, reproduce the independent file exchange failures and
+check original bytes in both directions. Native source testing, actual human
+acceptance and release remain separate.
+
 ## GeometryDisplay on `codex/cloud-computation-20261231`, build 64
 
 Parent `7d9068770951edccc84eb6cc55778f918fa1a354`. The source fingerprint is

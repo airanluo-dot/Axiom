@@ -62,6 +62,7 @@ extension MathEngine {
             locals[variable] = .real(coordinate)
             let evaluator = ExpressionEvaluator(engine: self, globalBindings: captured[variable] == nil ? locals : captured,
                                                  randomSource: randomSource)
+            evaluator.localTurns.removeValue(forKey: variable)
             return try evaluator.evaluate(expression, variables: locals, depth: 0)
         }
     }

@@ -35,7 +35,7 @@ indirect enum RadianSource: Sendable {
             return try Self.grouped(children.map { try $0?.unary(operation) })
         case .scalar(let form):
             if operation == "%" {
-                return try form.combining("/", with: RadianForm(multiple: 0, offset: 100, usesPi: false)).map(Self.scalar)
+                return try form.combining("/", with: RadianForm(multiple: 0, offset: 100, usesPi: false, replay: .exact(100))).map(Self.scalar)
             }
             return form.unary(operation).map(Self.scalar)
         }
@@ -89,17 +89,22 @@ indirect enum RadianSource: Sendable {
 
 }
 
-/// A private execution result, not a new serialized MathValue case.
-struct EvaluatedMathValue {
-    let value: MathValue
+/// Keep the result of a single execution inside the package. Public
+/// MathValue encoding, CLI result types and document schemas stay unchanged.
+package struct EvaluatedMathValue: Sendable {
+    package let value: MathValue
     let source: RadianSource?
 
-    init(_ value: MathValue, source: RadianSource? = nil) {
+    package init(_ value: MathValue) {
+        self.init(value, source: nil)
+    }
+
+    init(_ value: MathValue, source: RadianSource?) {
         self.value = value
         self.source = source
     }
 
-    static func list(_ values: [Self]) -> Self {
+    package static func list(_ values: [Self]) -> Self {
         Self(.list(values.map(\.value)), source: .grouped(values.map(\.source)))
     }
 }
@@ -170,6 +175,9 @@ extension RadianSource {
             guard case .real = result else { return nil }
             let multiply = name == "product"
             var total = RadianForm(multiple: 0, offset: multiply ? 1 : 0, usesPi: false)
+            // Preserve the original reducer. A correctly rounded sum cannot
+            // be reconstructed by a left fold of binary64 additions.
+            var members: [RadianReplay?] = []
             var count: Int64 = 0
             for i in values.indices {
                 let items = values[i].listValue ?? [values[i]]
@@ -178,13 +186,16 @@ extension RadianSource {
                     let source = values[i].listValue == nil ? sources[i] : sources[i]?.element(j)
                     guard let item = try form(source, items[j]), let sum = try total.combining(multiply ? "*" : "+", with: item) else { return nil }
                     total = sum
+                    members.append(item.replay)
                     count += 1
                 }
             }
             if name == "mean" {
                 guard count > 0 else { return nil }
-                return try total.combining("/", with: RadianForm(multiple: 0, offset: Rational(count), usesPi: false)).map(Self.scalar)
+                guard let mean = try total.combining("/", with: RadianForm(multiple: 0, offset: Rational(count), usesPi: false)) else { return nil }
+                total = mean
             }
+            total.replay = .reduction(name, members)
             return .scalar(total)
         default: return nil
         }

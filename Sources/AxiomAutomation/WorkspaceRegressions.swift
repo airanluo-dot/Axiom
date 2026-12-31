@@ -22,7 +22,7 @@ enum WorkspaceRegressions {
     static func resolve(_ document: WorkspaceDocument, definitions: [WorkspaceEvaluator.Definition],
                         reservedNames: Set<String>, evaluateScalarDefinitions: Bool,
                         engine: inout MathEngine, variables: inout [String: Double],
-                        values: inout [UUID: MathValue], diagnostics: inout [String],
+                        values: inout [UUID: EvaluatedMathValue], diagnostics: inout [String],
                         blockErrors: inout [UUID: BlockEvaluation]) {
         if Task.isCancelled { return }
         let byBlock = Dictionary(definitions.map { ($0.blockID, $0) }, uniquingKeysWith: { first, _ in first })
@@ -115,11 +115,11 @@ enum WorkspaceRegressions {
                 if Task.isCancelled { return }
                 do {
                     try Task.checkCancellation()
-                    let value: MathValue
+                    let result: EvaluatedMathValue
                     if let parameters = work.parameters {
                         let fit = try engine.regression(work.source, parameters: parameters)
-                        value = .regression(fit)
-                        values[work.blockID] = value
+                        result = .init(.regression(fit))
+                        values[work.blockID] = result
                         // Validate the complete publication first. No partial
                         // set of coefficients survives an unsuccessful fit.
                         let bindings = try fit.parameterBindings()
@@ -128,13 +128,13 @@ enum WorkspaceRegressions {
                             variables[name] = try coefficient.requireReal()
                         }
                     } else {
-                        value = try engine.evaluate(work.expression)
-                        if work.isGeometry { try WorkspaceGeometryBindings.validate(value) }
-                        values[work.blockID] = value
+                        result = try engine.evaluated(work.expression)
+                        if work.isGeometry { try WorkspaceGeometryBindings.validate(result.value) }
+                        values[work.blockID] = result
                     }
                     if let name = work.name {
-                        engine.setVariable(name: name, value: value)
-                        if let real = try? value.requireReal() { variables[name] = real }
+                        engine.setEvaluatedVariable(name: name, result: result)
+                        if let real = try? result.value.requireReal() { variables[name] = real }
                         else { variables.removeValue(forKey: name) }
                     }
                     progressed = true
@@ -144,7 +144,7 @@ enum WorkspaceRegressions {
                 } catch is CancellationError {
                     return
                 } catch {
-                    record(error, blockID: work.blockID, label: work.label, value: values[work.blockID], diagnostics: &diagnostics, blockErrors: &blockErrors)
+                    record(error, blockID: work.blockID, label: work.label, value: values[work.blockID]?.value, diagnostics: &diagnostics, blockErrors: &blockErrors)
                     progressed = true
                 }
             }

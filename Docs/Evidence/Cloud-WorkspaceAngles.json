@@ -1,0 +1,202 @@
+{
+  "schemaVersion": 1,
+  "recordedUTC": "2026-12-31T07:59:56.990161+00:00",
+  "version": {
+    "major": 0,
+    "minor": 1,
+    "patch": 0,
+    "prerelease": [
+      "beta",
+      "1"
+    ],
+    "build": 64,
+    "product": "Axiom",
+    "marketing": "0.1.0",
+    "semver": "0.1.0-beta.1",
+    "tag": "v0.1.0-beta.1",
+    "title": "Axiom 0.1.0 Beta 1",
+    "channel": "beta"
+  },
+  "branch": "codex/cloud-computation-20261231",
+  "parentCommit": "f49593a6f4a2c9f8cbcf74b17d94b10d074f08bc",
+  "sourceFingerprint": "a65a262208fb1662c2b425dc081b7859610acf84ea1b71e72171b768e45800c6",
+  "platform": "Linux x86_64",
+  "swift": "Swift version 6.2 (swift-6.2-RELEASE)\nTarget: x86_64-unknown-linux-gnu",
+  "commands": [
+    "python3 script/build_native_math.py --check",
+    "python3 script/verify_swiftmath.py",
+    "swift test --parallel --xunit-output artifacts/workspace-turn-final.xml",
+    "swift build --product axiom",
+    "swift build --product axiom-mcp",
+    "python3 script/test_workspace_radians.py",
+    "python3 script/test_radian_propagation_reference.py",
+    "python3 script/test_radian_reference.py",
+    "python3 script/test_list_control_reference.py",
+    "python3 script/test_nested_control_shapes.py",
+    "python3 script/test_collection_control_shapes.py",
+    "python3 script/test_conditional_component_shapes.py",
+    "python3 script/test_matrix_quadrature_reference.py",
+    "python3 script/test_arc_intersections_reference.py",
+    "python3 script/test_scope_boundary_reference.py",
+    "python3 script/test_interfaces.py",
+    "python3 script/test_precision_reference.py",
+    "python3 script/test_linear_algebra_reference.py",
+    "python3 script/test_native_math.py",
+    "python3 script/test_polynomial_factor_candidate.py --installed"
+  ],
+  "summary": "Integrated d53ae33 and reproduced 27 assertion failures in 6 of its 8 workspace tests. Ordinary and component evaluation, document definitions, ans, scoped arguments and partial list writes now retain the executed angle source. A saved action preserves both the binary64 projection and its exact affine form, including the case whose projection is 4 but whose sine is zero. Linux passed all 1204 XCTest and 70 Swift Testing tests. The two cross-protocol document directions improved from 6/14 to 14/14 mathematical reads each, with unchanged bytes after a rejected action.",
+  "details": {
+    "mergedRegressionSource": "d53ae33e090b047d433e02247eed5f13b3197521",
+    "baselineProduct": "f49593a6f4a2c9f8cbcf74b17d94b10d074f08bc",
+    "historicalFailure": "https://github.com/airanluo-dot/Axiom/actions/runs/52924588241",
+    "earlierFailures": [
+      "The first runner used system temp outside the MCP root. It was correctly refused and its log is retained. Both actual comparisons then used new temporary directories inside the authorized workspace.",
+      "The unchanged product hit 27 assertions. With definitions and ans fixed, 9 remained in action code."
+    ],
+    "sourceLimits": "Rational linear forms and actual executed list leaves only. Numeric controls and matrices retain their declared storage semantics."
+  },
+  "nativeUIExecuted": false,
+  "releaseAcceptance": "pending",
+  "requirements": {
+    "SCI-010": "Affine angle origins retained in workspace and component evaluation. Explicit raw rebindings stay numeric.",
+    "SCI-011": "Aliases, user functions, action parameters and built-in overrides.",
+    "SCI-012": "Nested selective writes with equal numeric values and distinct executed sources.",
+    "SCI-016": "tan(ans) reports the pole after pi/2, a definition or a selected expression. A raw real with the same bits remains numeric.",
+    "WORK-001": "Source-carrying definition graph and resolved dependency values.",
+    "WORK-002": "Integral coordinate shadows the local angle only. Function globals retain their sources.",
+    "WORK-003": "Single-evaluation action capture with editable closed arithmetic. Bounded representation, unchanged original on failure, 110 successful sign changes.",
+    "AGENT-020": "CLI and MCP both created, modified, saved and reopened real files across the two adapters."
+  },
+  "files": [
+    {
+      "path": "artifacts/workspace-radians/ReferenceResults.json",
+      "bytes": 224849,
+      "sha256": "b799526a04c9cef93712b78190d02b1874ff7a43a455e532afaa8b6cca68d134"
+    },
+    {
+      "path": "artifacts/radian-propagation/ReferenceResults.json",
+      "bytes": 180931,
+      "sha256": "4b08d7cef65245cc1d91e845146733e0389e4b810c967fc7f098f2a4512241ba"
+    },
+    {
+      "path": "artifacts/radians/ReferenceResults.json",
+      "bytes": 323957,
+      "sha256": "d05ea07e9b08897d7d333d93966c837a49147bc89f364a0d8e7fbeb221ff304c"
+    },
+    {
+      "path": "artifacts/list-control-reference/ReferenceResults.json",
+      "bytes": 142695,
+      "sha256": "3c8d117960efa7f52097b86edeb07ba45b5fd636a102e2ca6cfe4ad8e85ec7ce"
+    },
+    {
+      "path": "artifacts/nested-control-shape/ReferenceResults.json",
+      "bytes": 123252,
+      "sha256": "80e6c3a1e13bb4933e301ddcffbf3950b5813b0cefd5f9eb8dc14085fa377c81"
+    },
+    {
+      "path": "artifacts/collection-control-shape/ReferenceResults.json",
+      "bytes": 468204,
+      "sha256": "87eff4c83c39681540f6e9bfea09a100d7e6f1dffdeaa35480c5f4c7bc953775"
+    },
+    {
+      "path": "artifacts/list-control-shape/ReferenceResults.json",
+      "bytes": 188384,
+      "sha256": "a20ace78f1b4afc7dac8a05b545fb72ce0207fa30579c66ea23a1f396efad645"
+    },
+    {
+      "path": "artifacts/matrix-quadrature/ReferenceResults.json",
+      "bytes": 360449,
+      "sha256": "24ca0c8f6268a12e94b8b9e2fe39517aa77e660fc7d95e2073dc0041ab752e0f"
+    },
+    {
+      "path": "artifacts/arc-intersections/ReferenceResults.json",
+      "bytes": 309571,
+      "sha256": "bbc91981cd49ceda45dbab1afcb509aa4b24df756fc9a7b8cfe9e1872f5b0086"
+    },
+    {
+      "path": "artifacts/scope-boundaries/ReferenceResults.json",
+      "bytes": 340145,
+      "sha256": "c872b4bbae76c805590c6513d194cea4e34561cc6c7dbad568f6c17df183fc04"
+    },
+    {
+      "path": "artifacts/protocol/InterfaceResults.json",
+      "bytes": 130056,
+      "sha256": "d94fbb6d4f52ffb93d8629dd4acd6e4b24d5eceb0c146df8e37fffe94f5bf7e7"
+    },
+    {
+      "path": "artifacts/precision/BoundaryReferenceResults.json",
+      "bytes": 114313,
+      "sha256": "110784c3323ee7790854242ac87409411322f329a4c173fc7a89c74f7cc0ee93"
+    },
+    {
+      "path": "artifacts/linear-algebra/ScalingReferenceResults.json",
+      "bytes": 24454,
+      "sha256": "65948e888c150c505b4af3b40d810d5350b5c929d51deb21fd621e4ed91d71be"
+    },
+    {
+      "path": "artifacts/native-math/IndependentReferenceResults.json",
+      "bytes": 758,
+      "sha256": "212e016e8d6d0e0e5609f38ed7d0e27fc7af09d3dc102c05fb35345ba4726975"
+    },
+    {
+      "path": "artifacts/polynomial-factor-native/NativeResults.json",
+      "bytes": 122030,
+      "sha256": "978aa6e81f02630ed1b7dcfc345328895b71f7e96be47dc127e55a52c2d623ba"
+    },
+    {
+      "path": "artifacts/workspace-turn-final.xml",
+      "bytes": 193235,
+      "sha256": "d88f1d19f8561cdca608fcd48f5adf99572a74b83c4d7cf7dffd30e654b7c06b"
+    },
+    {
+      "path": "artifacts/workspace-turn-final-swift-testing.xml",
+      "bytes": 9832,
+      "sha256": "931bf5e77b3173b5201ee18d4bb3d3480c9fa3b6add454ece8c265162737cbbd"
+    },
+    {
+      "path": "logs/workspace-turn-before.log",
+      "bytes": 58197,
+      "sha256": "9fc6c931fddfa68bc5dfb22d60fe88ab06fcac4f9a5d26f3cc6c9818000aaaa4"
+    },
+    {
+      "path": "logs/workspace-turn-definitions.log",
+      "bytes": 68179,
+      "sha256": "1757e7d7695d71f54133284351860780215ad0fc4ab6e054aab6a428914563be"
+    },
+    {
+      "path": "logs/workspace-angles-before.json",
+      "bytes": 176188,
+      "sha256": "1e57e2e02b8155d0a23d538c1ce145a4aeee1707b49cabe0efaf0482f0e81e9a"
+    },
+    {
+      "path": "logs/workspace-angles-root-guard.json",
+      "bytes": 14402,
+      "sha256": "22582e4e08fb1edceddef048703ba7928d562b2e599d82c100b1b82215d205a6"
+    },
+    {
+      "path": "logs/workspace-turn-final-first.log",
+      "bytes": 155874,
+      "sha256": "487dfc873ec6ac10c423ef5ebc0b8f77fa88d39a710b53fdeda45e2250325c18"
+    },
+    {
+      "path": "logs/workspace-turn-protocols.log",
+      "bytes": 3416,
+      "sha256": "bc7662cfb9da7cdcc782cebf45facf947b312a134e3fa89240d27ea80554e55d"
+    },
+    {
+      "path": "logs/workspace-native-before.log",
+      "bytes": 60,
+      "sha256": "9e6cd21ccd7f85da9060e16740c22db76f5170d26515b54a3deda9ab648e28ff"
+    },
+    {
+      "path": "logs/source.txt",
+      "bytes": 106,
+      "sha256": "f1250efd734169e9f2f9d292f55b1f1bd2e9d9f8f4fe5e2aeb85f590278d50e9"
+    }
+  ],
+  "archive": {
+    "path": "Docs/Evidence/Cloud-WorkspaceAngles.zip",
+    "sha256": "f65fc9dae287a0c6e2871228701d4c1e08e7ec51e26e35fd0b07b5770f7623c8",
+    "bytes": 300876
+  }
+}

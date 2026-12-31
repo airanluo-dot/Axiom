@@ -86,6 +86,8 @@ public final class MathComponentSession {
         engine.options.maximumSteps = min(engine.options.maximumSteps, maximumSteps - stepCount)
         guard engine.options.maximumSteps > 0 else { throw MathError.resourceLimit("The shared component step budget is exhausted") }
         let evaluator = ExpressionEvaluator(engine: engine, globalBindings: globals, randomSource: plan.source, componentSelection: true)
+        for key in overrides.keys { evaluator.globalTurns.removeValue(forKey: key) }
+        evaluator.localTurns = evaluator.globalTurns
         let frame = ComponentEvaluationFrame(nodes: plan.nodes, evaluator: evaluator, bindings: globals)
         defer { stepCount += evaluator.steps }
         let value = try frame.evaluate(root)

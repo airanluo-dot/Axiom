@@ -92,11 +92,12 @@ struct ActionEventEvaluation {
                                lastTimerElapsedMilliseconds: context.elapsedMilliseconds ?? existing?.lastTimerElapsedMilliseconds)
     }
 
-    func evaluate(_ source: String, locals: [String: MathValue] = [:], namespace: String) throws -> MathValue {
-        try engine.evaluateScoped(source, localBindings: locals, contextBindings: context.bindings, randomNamespace: namespace)
+    func evaluate(_ source: String, locals: [String: EvaluatedMathValue], namespace: String) throws -> EvaluatedMathValue {
+        try evaluate(engine.parse(source), locals: locals, namespace: namespace)
     }
-    func evaluate(_ expression: MathExpression, locals: [String: MathValue] = [:], namespace: String) throws -> MathValue {
-        try engine.evaluateScoped(expression, localBindings: locals, contextBindings: context.bindings, randomNamespace: namespace)
+
+    func evaluate(_ expression: MathExpression, locals: [String: EvaluatedMathValue], namespace: String) throws -> EvaluatedMathValue {
+        try engine.evaluatedScoped(expression, localBindings: locals, contextBindings: context.bindings, randomNamespace: namespace)
     }
 }
 

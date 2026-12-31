@@ -7,7 +7,19 @@ public typealias NativeMathFunction = @Sendable ([MathValue]) throws -> MathValu
 /// Rational operations are arbitrary precision; transcendental operations use IEEE binary64.
 public struct MathEngine: Sendable {
     public var options: EvaluationOptions
-    public var constants: [String: MathValue]
+    private var rawConstants: [String: MathValue] = [:]
+    private(set) var constantTurns: [String: RadianSource] = [:]
+
+    /// A caller replacing the raw dictionary supplies only numeric values.
+    /// Even assigning the same bits cannot certify the old mathematical source.
+    /// Use setVariable for a scoped replacement preserving unrelated bindings.
+    public var constants: [String: MathValue] {
+        get { rawConstants }
+        set {
+            rawConstants = newValue
+            constantTurns.removeAll()
+        }
+    }
     public private(set) var userFunctions: [String: UserFunction]
     var nativeFunctions: [String: NativeMathFunction]
     var nativeBroadcasts: [String: FunctionBroadcast]
@@ -24,11 +36,11 @@ public struct MathEngine: Sendable {
     }
     public init(angleMode: AngleMode = .radians, randomSeed: UInt64 = 0) {
         options = EvaluationOptions(angleUnit: angleMode)
-        constants = [:]; userFunctions = [:]; nativeFunctions = [:]; nativeBroadcasts = [:]; matrixBackend = nil
+        userFunctions = [:]; nativeFunctions = [:]; nativeBroadcasts = [:]; matrixBackend = nil
         distributionBackend = nil; inferenceBackend = nil; regressionBackend = nil; geometryBackend = nil; self.randomSeed = randomSeed
     }
     public init(options: EvaluationOptions, randomSeed: UInt64 = 0) {
-        self.options = options; constants = [:]; userFunctions = [:]; nativeFunctions = [:]; nativeBroadcasts = [:]; matrixBackend = nil
+        self.options = options; userFunctions = [:]; nativeFunctions = [:]; nativeBroadcasts = [:]; matrixBackend = nil
         distributionBackend = nil; inferenceBackend = nil; regressionBackend = nil; geometryBackend = nil; self.randomSeed = randomSeed
     }
     public static let builtinFunctionNames: Set<String> = Set([
@@ -76,14 +88,24 @@ public struct MathEngine: Sendable {
         return result
     }
     public mutating func setVariable(name: String, value: MathValue) {
-        let key = Self.canonicalIdentifier(name)
-        for existing in Array(constants.keys) where Self.canonicalIdentifier(existing) == key { constants.removeValue(forKey: existing) }
-        constants[key] = value
+        setEvaluatedVariable(name: name, result: .init(value))
     }
+
+    package mutating func setEvaluatedVariable(name: String, result: EvaluatedMathValue) {
+        let key = Self.canonicalIdentifier(name)
+        removeVariable(name: key)
+        rawConstants[key] = result.value
+        constantTurns[key] = result.source
+    }
+
     public mutating func removeVariable(name: String) {
         let key = Self.canonicalIdentifier(name)
-        for existing in Array(constants.keys) where Self.canonicalIdentifier(existing) == key { constants.removeValue(forKey: existing) }
+        for existing in Array(rawConstants.keys) where Self.canonicalIdentifier(existing) == key {
+            rawConstants.removeValue(forKey: existing)
+        }
+        constantTurns.removeValue(forKey: key)
     }
+
     public mutating func define(name: String, parameters: [String], expression: String) throws {
         try defineAll([UserFunctionSource(name: name, parameters: parameters, expression: expression)])
     }
@@ -127,13 +149,13 @@ public struct MathEngine: Sendable {
         try evaluate(parse(source), bindings: bindings)
     }
     public func evaluate(_ expression: MathExpression, bindings: [String: MathValue]) throws -> MathValue {
-        try Task.checkCancellation()
-        guard options.maximumSteps > 0, options.maximumRecursionDepth > 0 else { throw MathError.resourceLimit("Evaluation limits must be positive") }
-        var variables = Self.canonicalBindings(constants)
-        variables.merge(Self.canonicalBindings(bindings)) { _, new in new }
-        let evaluator = ExpressionEvaluator(engine: self, globalBindings: variables, randomSource: expression.description)
-        return try evaluator.evaluate(expression, variables: variables, depth: 0)
+        try evaluated(expression, bindings: bindings).value
     }
+
+    package func evaluated(_ expression: MathExpression, bindings: [String: MathValue] = [:]) throws -> EvaluatedMathValue {
+        try evaluatedScoped(expression, contextBindings: bindings)
+    }
+
     public func evaluateReal(_ source: String, variables: [String: Double] = [:]) throws -> Double {
         try evaluate(source, variables: variables).requireReal()
     }
@@ -156,6 +178,8 @@ final class ExpressionEvaluator {
     init(engine: MathEngine, globalBindings: [String: MathValue], randomSource: String = "", componentSelection: Bool = false) {
         self.engine = engine; self.globalBindings = globalBindings
         self.componentSelection = componentSelection
+        globalTurns = engine.constantTurns
+        localTurns = globalTurns
         randomFrameSeed = SimulationSeed.derive(engine.randomSeed, components: ["expression", randomSource])
     }
     func nextRandomSeed(_ operation: String, values: [MathValue]) throws -> UInt64 {

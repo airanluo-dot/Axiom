@@ -10,8 +10,12 @@ struct ActionProgram {
     struct Assignment {
         let target: String
         let expression: String
-        let locals: [String: MathValue]
+        let locals: [String: EvaluatedMathValue]
         let namespace: String
+    }
+    private struct Argument: Encodable {
+        let value: MathValue
+        let origin: EvaluationOrigin?
     }
     private struct Signature { let name: String; let parameters: [String] }
     private struct Definition { let signature: Signature; let body: String }
@@ -76,7 +80,7 @@ struct ActionProgram {
         var output: [Assignment] = [], parsed: [String: Node] = [:]
         var active = Set<String>(), visitedNodes = 0
         let encoder = JSONEncoder(); encoder.outputFormatting = [.sortedKeys]
-        func visit(_ node: Node, locals: [String: MathValue], path: String, depth: Int) throws {
+        func visit(_ node: Node, locals: [String: EvaluatedMathValue], path: String, depth: Int) throws {
             try Task.checkCancellation(); visitedNodes += 1
             guard depth < 64, visitedNodes <= 8192, output.count <= 1024 else { throw MathError.resourceLimit("Action execution exceeded 64 execution levels, 8192 nodes or 1024 assignments") }
             switch node {
@@ -88,7 +92,7 @@ struct ActionProgram {
             case .conditional(let branches, let fallback):
                 for (index, branch) in branches.enumerated() {
                     let value = try evaluation.evaluate(branch.condition, locals: locals, namespace: path + "/c" + String(index))
-                    guard case .boolean(let selected) = value else { throw MathError.domain("An action condition must produce one Boolean value") }
+                    guard case .boolean(let selected) = value.value else { throw MathError.domain("An action condition must produce one Boolean value") }
                     if selected {
                         try visit(branch.body, locals: locals, path: path + "/b" + String(index), depth: depth + 1)
                         return
@@ -102,7 +106,7 @@ struct ActionProgram {
                 }
                 // Repeating exactly the same call without a state change cannot
                 // make progress. Different arguments may recurse within budget.
-                let encoded = try encoder.encode(values)
+                let encoded = try encoder.encode(values.map { Argument(value: $0.value, origin: $0.origin) })
                 guard encoded.count <= 1_000_000 else { throw MathError.resourceLimit("Action arguments exceed the one-megabyte call-state budget") }
                 let key = name + ":" + String(decoding: encoded, as: UTF8.self)
                 guard active.insert(key).inserted else { throw AutomationError.invalidArgument("Named actions form a cycle at " + name) }
@@ -110,7 +114,7 @@ struct ActionProgram {
                 let body: Node
                 if let cached = parsed[name] { body = cached }
                 else { body = try Self.parse(definition.body); parsed[name] = body }
-                var ownLocals: [String: MathValue] = [:]
+                var ownLocals: [String: EvaluatedMathValue] = [:]
                 for (parameter, value) in zip(definition.signature.parameters, values) { ownLocals[parameter] = value }
                 try visit(body, locals: ownLocals, path: path + "/call:" + name, depth: depth + 1)
             }
