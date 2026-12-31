@@ -90,12 +90,13 @@ jobs:
           mkdir -p artifacts/native-source artifacts/rendering
           export AXIOM_NATIVE_APP_BUNDLE="$PWD/dist/Axiom.app"
           export AXIOM_RENDER_FIXTURE_OUTPUT="$PWD/artifacts/rendering"
-          python3 script/native_swift_test.py --test-product AxiomAppTests --filter 'sourceTextRetainsCaretAcrossRepaintDuringTypingAndAppliesActualRevisions|sceneCameraAdjustsInertiaWithoutChangingTheDocumentPoseOrDisablingControls|documentCardRendersOpaqueAtBothScalesWithReducedTransparency|plotTracePublishesCoordinatesAndReplacesActionsWithTheLatestDocument|nativeSVGImageDecoderPreservesTheOriginalAssetColorsAndOrientation|nativeHelpLoadsTheInstalledLibraryAndBothActualWorkspaces' --xunit-output artifacts/native-source/tests.xml 2>&1 | tee artifacts/native-source/native-tests.log
+          python3 script/native_swift_test.py --test-product AxiomAppTests --filter 'longStatisticalSourcePreservesEveryCommitDuringRapidInput|sourceTextRetainsCaretAcrossRepaintDuringTypingAndAppliesActualRevisions|sceneCameraAdjustsInertiaWithoutChangingTheDocumentPoseOrDisablingControls|documentCardRendersOpaqueAtBothScalesWithReducedTransparency|plotTracePublishesCoordinatesAndReplacesActionsWithTheLatestDocument|nativeSVGImageDecoderPreservesTheOriginalAssetColorsAndOrientation|nativeHelpLoadsTheInstalledLibraryAndBothActualWorkspaces' --xunit-output artifacts/native-source/tests.xml 2>&1 | tee artifacts/native-source/native-tests.log
           python3 - <<'PY'
           from xml.etree import ElementTree as ET
           root = ET.parse('artifacts/native-source/tests-swift-testing.xml')
           items = root.findall('.//testcase')
           expected = {
+              'longStatisticalSourcePreservesEveryCommitDuringRapidInput()',
               'sourceTextRetainsCaretAcrossRepaintDuringTypingAndAppliesActualRevisions()',
               'sceneCameraAdjustsInertiaWithoutChangingTheDocumentPoseOrDisablingControls()',
               'documentCardRendersOpaqueAtBothScalesWithReducedTransparency()',
@@ -104,7 +105,7 @@ jobs:
               'nativeHelpLoadsTheInstalledLibraryAndBothActualWorkspaces()',
           }
           if len(items) != len(expected) or {item.get('name') for item in items} != expected or any(root.findall('.//'+tag) for tag in ('error','failure','skipped')):
-              raise ValueError('Expected six native source, guide, accessibility and display tests without skips')
+              raise ValueError('Expected seven native source, guide, accessibility and display tests without skips')
           import sys
           from pathlib import Path
           sys.path.insert(0, 'script')
@@ -166,6 +167,34 @@ jobs:
           if len(items) != len(expected) or {item.get('name') for item in items} != expected or any(root.findall('.//'+tag) for tag in ('error','failure','skipped')):
               raise ValueError('Expected all six native audio and typesetting tests')
           PY
+      - name: Capture the packaged application's system icon at two display sizes
+        if: ${{ !cancelled() && steps.package.outcome == 'success' }}
+        run: |
+          set -euo pipefail
+          mkdir -p artifacts/native-icon
+          PYTHONPATH=script python3 - <<'PY'
+          import json, plistlib
+          from pathlib import Path
+          from app_icon import check_installation, check_source
+          app = Path("dist/Axiom.app")
+          info = plistlib.loads((app / 'Contents/Info.plist').read_bytes())
+          report = dict(source=check_source(), packaged=check_installation(app, info))
+          Path("artifacts/native-icon/Icon.json").write_text(json.dumps(report, indent=2)+'\n')
+          PY
+          xcrun swift script/InspectAppIcon.swift dist/Axiom.app artifacts/native-icon
+      - name: Keep early component results before running the full window scenarios
+        if: ${{ always() && steps.package.outcome == 'success' }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: Axiom-native-components-${{ github.sha }}
+          path: |
+            artifacts/native-list/
+            artifacts/native-readout/
+            artifacts/native-icon/
+            artifacts/native-source/
+            artifacts/native-tone/
+          if-no-files-found: error
+          retention-days: 14
       - name: Compare the actual PNG pixels, PDF pages and reopened documents
         if: ${{ !cancelled() && steps.package.outcome == 'success' }}
         run: python3 script/test_native_format_roundtrip.py --app dist/Axiom.app
@@ -196,6 +225,7 @@ jobs:
             artifacts/native-tone/
             artifacts/native-readout/
             artifacts/native-list/
+            artifacts/native-icon/
             artifacts/native-format-roundtrip/NativeResults.json
             artifacts/native-test-host/
             .native-math/BuildReceipt.json

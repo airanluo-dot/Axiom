@@ -3139,6 +3139,14 @@
           "build": 67,
           "record": "Docs/Evidence/Cloud-Native-5be65bb.json",
           "scope": "First student flow passed including trace and autosave. Hosted AX and statistical launch failed separately."
+        },
+        {
+          "sourceCommit": "798d558a7d150c069d8f28fb519886bc4e921160",
+          "sourceFingerprint": "5f56ed1b7b0131fa42318b17e0629d24fecaa25278542a58eaf1608065664485",
+          "build": 67,
+          "record": "Docs/Evidence/Cloud-Native-798d558.json",
+          "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52961519887",
+          "scope": "The measured hover preceded the pointer transfer to the inspector, followed by coordinate copy, drag and keyboard tracing."
         }
       ]
     },
@@ -7697,6 +7705,20 @@
           "sourceFingerprint": "0ba8651d588fb4035475ee651361f2ee7124d0e31c7b0f5776d4666ef000a768",
           "record": "Docs/Evidence/Cloud-PointCoordinates66.json",
           "scope": "Portable keyboard projection arithmetic. The updated focus and inspector assertions require a new native test."
+        },
+        {
+          "sourceCommit": "798d558a7d150c069d8f28fb519886bc4e921160",
+          "sourceFingerprint": "5f56ed1b7b0131fa42318b17e0629d24fecaa25278542a58eaf1608065664485",
+          "build": 67,
+          "record": "Docs/Evidence/Cloud-Native-798d558.json",
+          "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52961519887",
+          "scope": "A real mouse selection and Cmd-C copied (1, 2) from the visible app field without a test pasteboard write."
+        },
+        {
+          "build": 67,
+          "sourceFingerprint": "a0d06149f64d2fb350318773ad6d9f09224887e3bb31746698dd422c7f80ce01",
+          "record": "Docs/Evidence/Cloud-SourceInput67.json",
+          "scope": "Long sources are typed through the visible editor. Every eight-character prefix is checked. A separate native method checks all individual commits and carets."
         }
       ]
     },
@@ -7797,6 +7819,14 @@
           "build": 67,
           "record": "Docs/Evidence/Cloud-Native-5be65bb.json",
           "scope": "First student flow passed including trace and autosave. Hosted AX and statistical launch failed separately."
+        },
+        {
+          "sourceCommit": "798d558a7d150c069d8f28fb519886bc4e921160",
+          "sourceFingerprint": "5f56ed1b7b0131fa42318b17e0629d24fecaa25278542a58eaf1608065664485",
+          "build": 67,
+          "record": "Docs/Evidence/Cloud-Native-798d558.json",
+          "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52961519887",
+          "scope": "Student document interactions passed. Statistical workspace opened and timed out during the first long typing event."
         }
       ]
     },
@@ -7907,6 +7937,20 @@
           "sourceFingerprint": "06cc16c3daa3ef3a5ef60a496b65cfb00011e421fd84097eb156c29fe769c1c3",
           "record": "Docs/Evidence/Cloud-HostDestination67.json",
           "scope": "First Xcode target built but zero methods ran due to a destination query failure. Repaired scheme and verifier under test. No new Mac result here."
+        },
+        {
+          "sourceCommit": "798d558a7d150c069d8f28fb519886bc4e921160",
+          "sourceFingerprint": "5f56ed1b7b0131fa42318b17e0629d24fecaa25278542a58eaf1608065664485",
+          "build": 67,
+          "record": "Docs/Evidence/Cloud-Native-798d558.json",
+          "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52961519887",
+          "scope": "AppKit field was AXStaticText and the advertised selection passed, but two traversals trapped on a proxy cast. VoiceOver remains unmeasured."
+        },
+        {
+          "build": 67,
+          "sourceFingerprint": "a0d06149f64d2fb350318773ad6d9f09224887e3bb31746698dd422c7f80ce01",
+          "record": "Docs/Evidence/Cloud-SourceInput67.json",
+          "scope": "Guarded public getter access across AX proxies in the test process. The original two signal 5 failures remain recorded."
         }
       ]
     },
@@ -8278,6 +8322,14 @@
           "build": 67,
           "record": "Docs/Evidence/Cloud-Native-5be65bb.json",
           "scope": "First student flow passed including trace and autosave. Hosted AX and statistical launch failed separately."
+        },
+        {
+          "sourceCommit": "798d558a7d150c069d8f28fb519886bc4e921160",
+          "sourceFingerprint": "5f56ed1b7b0131fa42318b17e0629d24fecaa25278542a58eaf1608065664485",
+          "build": 67,
+          "record": "Docs/Evidence/Cloud-Native-798d558.json",
+          "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52961519887",
+          "scope": "The real autosaves and reopened source were checked through both helpers without a mutation."
         }
       ]
     },
@@ -10122,10 +10174,10 @@
     "build": 67,
     "branch": "codex/cloud-computation-20261231",
     "restoredCommit": "1d0745ae81c70933db1561661dfa92bdc8ed5745",
-    "implementationParent": "46670831cfbf30dc16d9cce1daf0ae5f39db023a",
+    "implementationParent": "fb5791f995577e034ca9b532e136e4cf5e90255e",
     "continuation": "Docs/DevelopmentProgress.md",
     "verificationRecord": "Docs/Build66Integration.json",
-    "validation": "The Darwin 798d558 scoped tests passed the 28 directory and coordinated writer methods but each packaged helper failed 7/36 file cases. Six receipts shortened the requested /private/var parent, two moves also emitted a sandbox extension diagnostic, and the missing parent error depended on localized Cocoa text. A real parent link and missing directory reproduced two failing methods on Linux. Receipts now report the requested equivalent parent while disk access still uses actual coordinated URLs. The app-sandbox extension request is conditional on the entitlement. Post-move presenter notification and the original system Trash URL remain intact. All 43 selected Linux XCTest passed, with 36 file and 14 listing cases per helper. Darwin checks remain open.",
+    "validation": "The coordinate probe traverses actual AppKit object arrays without requiring each proxy to declare a Swift protocol. Existing count, value, role, signed zero, precision and selection assertions remain unchanged. Each native editor keystroke still commits immediately. Cancellable recalculation and plot drawing wait 110 ms during formula input. The long-source UI driver uses bounded keyboard events and verifies every prefix. Added an independent single-character AppKit editor test for all three long statistical inputs. Linux passed 102 XCTest, 22 Swift Testing, 17 statistical persistence, 27 expression and 18 formula insertion cases per helper plus the two student workflows. Native results for this change are pending.",
     "ciStatus": "This local source has no Mac or physical acceptance yet. Read the latest source-specific links in Docs/DevelopmentProgress.md.",
     "sourceIdentity": "Actual sourceCommit and sourceFingerprint are recorded by the executing CI tools; neither is invented before the integration commit.",
     "releaseStatus": "Blocked; all 358 original requirements remain pending final acceptance.",
@@ -10250,9 +10302,9 @@
       "geometryHistoricalRun": "https://github.com/airanluo-dot/Axiom/actions/runs/52938364155",
       "autosaveControlResults": "Docs/Evidence/Cloud-AutosaveControls65.json"
     },
-    "sourceFingerprint": "20952d710b26396a0456ac77e08a8821c4414616abec26cd4c524e6495d6cd06",
-    "moduleReferenceResults": "Docs/Evidence/Cloud-CoordinatedPaths67.json",
-    "previousCI": "https://github.com/airanluo-dot/Axiom/actions/runs/52951897364",
+    "sourceFingerprint": "a0d06149f64d2fb350318773ad6d9f09224887e3bb31746698dd422c7f80ce01",
+    "moduleReferenceResults": "Docs/Evidence/Cloud-SourceInput67.json",
+    "previousCI": "https://github.com/airanluo-dot/Axiom/actions/runs/52961519887",
     "previousCIResults": "Docs/Evidence/Cloud-Native-d47f6f6.json",
     "parallelNativeStatistics": {
       "branch": "codex/native-statistical-presentation-20261231",
@@ -10273,7 +10325,7 @@
         "physicalAcceptance": "pending"
       }
     },
-    "previousNativeCIResults": "Docs/Evidence/Cloud-Native-167527a.json",
+    "previousNativeCIResults": "Docs/Evidence/Cloud-Native-798d558.json",
     "cleanPortableVerification": "Docs/Evidence/Cloud-clean67-Results.json",
     "prHead": "7eb6bee628b1bf4382f511b72743296cc3e4f353",
     "mergeCommit": "167527a95b0ff98939e7d5c4b440c1e97d31e1d1",

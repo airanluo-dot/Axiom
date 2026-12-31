@@ -1,5 +1,15 @@
 # Axiom development continuation
 
+## SourceInput67 on `codex/cloud-computation-20261231`, build 67
+
+Parent `fb5791f995577e034ca9b532e136e4cf5e90255e`. The source fingerprint is
+`a0d06149f64d2fb350318773ad6d9f09224887e3bb31746698dd422c7f80ce01`. [Results and commands](Evidence/Cloud-SourceInput67.json)
+and [raw outputs](Evidence/Cloud-SourceInput67.zip) are from Linux before the push.
+
+The coordinate probe traverses actual AppKit object arrays without requiring each proxy to declare a Swift protocol. Existing count, value, role, signed zero, precision and selection assertions remain unchanged. Each native editor keystroke still commits immediately. Cancellable recalculation and plot drawing wait 110 ms during formula input. The long-source UI driver uses bounded keyboard events and verifies every prefix. Added an independent single-character AppKit editor test for all three long statistical inputs. Linux passed 102 XCTest, 22 Swift Testing, 17 statistical persistence, 27 expression and 18 formula insertion cases per helper plus the two student workflows. Native results for this change are pending.
+
+The [previous Mac job](https://github.com/airanluo-dot/Axiom/actions/runs/52961519887/job/163975243256) failed. Its [verified report](Evidence/Cloud-Native-798d558.json) and [original records](Evidence/Cloud-Native-798d558.zip) include the raw readout logs, real UI attachments, selected text, point gestures and file operations. All 55 first-case files matched. In the second case, New succeeded and the first long histogram keyboard event timed out at the closing list bracket. No statistical workspace was created by a helper. Recheck both methods and the earlier file and point failures on codex/cloud-student-20261231. Its early component archive is saved before the long UI step.
+
 ## CoordinatedPaths67 on `codex/cloud-computation-20261231`, build 67
 
 Parent `46670831cfbf30dc16d9cce1daf0ae5f39db023a`. The source fingerprint is

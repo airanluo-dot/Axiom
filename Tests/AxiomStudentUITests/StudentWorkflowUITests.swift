@@ -1075,6 +1075,25 @@ final class StudentWorkflowUITests: XCTestCase {
         return ["status": "passed", "evidence": "PointCoordinateCopy.json", "evidenceSHA256": digest(raw)]
     }
 
+    /// Each call to typeText is a single timed system event. Preserve actual
+    /// keyboard input and check the live editor after each bounded sequence.
+    @MainActor
+    private func typeLongSource(_ value: String, into field: XCUIElement) {
+        field.click()
+        field.typeKey("a", modifierFlags: .command)
+        var remainder = value[...]
+        var prefix = ""
+        while !remainder.isEmpty {
+            let chunk = String(remainder.prefix(8))
+            remainder = remainder.dropFirst(chunk.count)
+            field.typeText(chunk)
+            prefix += chunk
+            let current = XCTNSPredicateExpectation(predicate: NSPredicate(format: "value == %@", prefix), object: field)
+            XCTAssertEqual(XCTWaiter.wait(for: [current], timeout: 10), .completed,
+                           "The visible source editor lost input at character \(prefix.count)")
+        }
+    }
+
     @MainActor
     private func toggleSamplingDetails(_ app: XCUIApplication, show: Bool) throws {
         let button = element("workspace.plot2d.sampling", app)
@@ -1741,6 +1760,10 @@ final class StudentWorkflowUITests: XCTestCase {
 
     @MainActor
     private func replace(_ field: XCUIElement, with value: String) {
+        if value.count > 12 && field.identifier == "formula.source.input" {
+            typeLongSource(value, into: field)
+            return
+        }
         field.click(); field.typeKey("a", modifierFlags: .command); field.typeText(value)
     }
 

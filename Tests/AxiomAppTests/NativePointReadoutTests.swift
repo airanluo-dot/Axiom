@@ -191,6 +191,21 @@ private final class NativePointReadoutProbe {
                       userInfo: [NSLocalizedDescriptionKey: "The hosted product readouts did not retain their actual coordinate strings"])
     }
 
+    // AppKit can place forwarding proxies in its AX arrays. Swift typed
+    // iteration traps when a proxy does not declare the expected protocol.
+    // Request only public, object-valued AX getters. Read NSArray entries
+    // individually so forwarding objects remain part of the actual tree.
+    private func property(_ name: String, of object: any NSObjectProtocol) -> AnyObject? {
+        let getter = NSSelectorFromString(name)
+        guard object.responds(to: getter) else { return nil }
+        return object.perform(getter)?.takeUnretainedValue()
+    }
+
+    private func children(_ name: String, of object: any NSObjectProtocol) -> [Any] {
+        guard let items = property(name, of: object) as? NSArray else { return [] }
+        return (0..<items.count).map { items.object(at: $0) }
+    }
+
     func accessibilityReadouts(stage: String) throws -> [[String: String]] {
         // NSHostingView can be ignored in the accessibility hierarchy.
         // Start from its real window so AppKit can expose unignored children.
@@ -200,7 +215,7 @@ private final class NativePointReadoutProbe {
         var visited: Set<ObjectIdentifier> = []
         var matches: [[String: String]] = []
         while let object = pending.popLast() {
-            guard let element = object as? any NSAccessibilityProtocol else { continue }
+            guard let element = object as? any NSObjectProtocol else { continue }
             guard visited.insert(ObjectIdentifier(element)).inserted else { continue }
             guard visited.count <= 4096 else {
                 throw NSError(domain: "NativePointReadoutTests", code: 2,
@@ -208,23 +223,21 @@ private final class NativePointReadoutProbe {
             }
             // Read all properties that XCTest's identity/title query can ask
             // for, including ordinary surrounding Form nodes.
-            let identifier = element.accessibilityIdentifier()
-            let label = element.accessibilityLabel()
-            let title = element.accessibilityTitle()
-            let value = element.accessibilityValue() as? String
-            let role = element.accessibilityRole()
+            let identifier = property("accessibilityIdentifier", of: element) as? String
+            let label = property("accessibilityLabel", of: element) as? String
+            let title = property("accessibilityTitle", of: element) as? String
+            let value = property("accessibilityValue", of: element) as? String
+            let role = property("accessibilityRole", of: element) as? String
             if nodes.count < 64 {
                 nodes.append(["class": String(describing: type(of: element)),
-                              "role": role?.rawValue ?? "", "identifier": identifier ?? ""])
+                              "role": role ?? "", "identifier": identifier ?? ""])
             }
             if identifier == "workspace.analysis.point" {
                 matches.append(["identifier": identifier ?? "", "label": label ?? "",
                                 "title": title ?? "", "value": value ?? ""])
             }
-            pending.append(contentsOf: element.accessibilityChildren() ?? [])
-            if let ordered = element.accessibilityChildrenInNavigationOrder() {
-                for child in ordered { pending.append(child) }
-            }
+            pending.append(contentsOf: children("accessibilityChildren", of: element))
+            pending.append(contentsOf: children("accessibilityChildrenInNavigationOrder", of: element))
         }
         record(["stage": stage, "visited": visited.count, "nodes": nodes, "readouts": matches],
                marker: "AXIOM_NATIVE_POINT_READOUT_AX")
@@ -247,8 +260,8 @@ private final class NativePointReadoutProbe {
             "windowKey": window.isKeyWindow,
             "windowOcclusionVisible": window.occlusionState.contains(.visible),
             "hostFrame": NSStringFromRect(host.frame),
-            "hostAXChildren": host.accessibilityChildren()?.count ?? -1,
-            "windowAXChildren": window.accessibilityChildren()?.count ?? -1,
+            "hostAXChildren": children("accessibilityChildren", of: host).count,
+            "windowAXChildren": children("accessibilityChildren", of: window).count,
             "fieldFrame": field.map { NSStringFromRect($0.frame) } ?? "",
             "fieldHidden": field?.isHiddenOrHasHiddenAncestor ?? false,
             "fieldAXElement": field?.isAccessibilityElement() ?? false,

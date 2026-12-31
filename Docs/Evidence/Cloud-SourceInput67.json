@@ -1,0 +1,179 @@
+{
+  "schemaVersion": 1,
+  "recordedUTC": "2026-12-31T12:39:14.356381+00:00",
+  "version": {
+    "major": 0,
+    "minor": 1,
+    "patch": 0,
+    "prerelease": [
+      "beta",
+      "1"
+    ],
+    "build": 67,
+    "product": "Axiom",
+    "marketing": "0.1.0",
+    "semver": "0.1.0-beta.1",
+    "tag": "v0.1.0-beta.1",
+    "title": "Axiom 0.1.0 Beta 1",
+    "channel": "beta"
+  },
+  "branch": "codex/cloud-computation-20261231",
+  "parentCommit": "fb5791f995577e034ca9b532e136e4cf5e90255e",
+  "sourceFingerprint": "a0d06149f64d2fb350318773ad6d9f09224887e3bb31746698dd422c7f80ce01",
+  "platform": "Linux x86_64",
+  "swift": "Swift version 6.2 (swift-6.2-RELEASE)\nTarget: x86_64-unknown-linux-gnu",
+  "commands": [
+    "swift test --parallel --filter 'NativePlotMessageTests|NativeStudentPlotWorkflowTests|Formula.*Tests|StatisticalPlot.*Tests|StatisticalFormTests|NativeStatisticalPlotTests|NativeStatisticalSettingsTests' --xunit-output artifacts/axBridge67.xml",
+    "swift build --product axiom",
+    "swift build --product axiom-mcp",
+    "python3 script/test_statistical_plot_persistence_reference.py",
+    "python3 script/test_statistical_plot_expressions_reference.py",
+    "python3 script/test_formula_insertion_boundary_reference.py --exercise-editor",
+    "python3 script/test_student_workflow.py --output artifacts/student-workflow/bridge67-verified",
+    "swiftc -frontend -parse -target arm64-apple-macosx27.0 <changed Swift files>",
+    "python3 script/test_native_student_ui.py --check-configuration",
+    "python3 script/test_native_component_host.py --self-test",
+    "python3 script/test_student_attachments.py",
+    "python3 script/test_native_student_evidence.py",
+    "python3 script/test_native_statistical_ui_controls.py",
+    "python3 script/test_native_statistical_settings_controls.py",
+    "python3 script/test_student_canvas_archive.py",
+    "python3 script/test_native_student_artifact_replay.py --output <fresh-directory>"
+  ],
+  "summary": "The coordinate probe traverses actual AppKit object arrays without requiring each proxy to declare a Swift protocol. Existing count, value, role, signed zero, precision and selection assertions remain unchanged. Each native editor keystroke still commits immediately. Cancellable recalculation and plot drawing wait 110 ms during formula input. The long-source UI driver uses bounded keyboard events and verifies every prefix. Added an independent single-character AppKit editor test for all three long statistical inputs. Linux passed 102 XCTest, 22 Swift Testing, 17 statistical persistence, 27 expression and 18 formula insertion cases per helper plus the two student workflows. Native results for this change are pending.",
+  "details": {
+    "originalMacReport": "Docs/Evidence/Cloud-Native-798d558.json",
+    "priorSource": "798d558a7d150c069d8f28fb519886bc4e921160",
+    "priorResults": {
+      "coordinated": {
+        "executed": 28,
+        "failed": 0
+      },
+      "point": {
+        "executed": 3,
+        "failed": 2
+      },
+      "inputs": {
+        "executed": 6,
+        "failed": 0
+      },
+      "audio": {
+        "executed": 5,
+        "failed": 0
+      }
+    },
+    "originalCopy": {
+      "status": "passed",
+      "evidenceSHA256": "aee755bfcbe6034c693583bd557f07e8f2729d5b83e53704a0b037c77c67cbfc",
+      "copiedText": "(1, 2)",
+      "copiedSHA256": "cf4dabed2ce0f4fc293425d4063a8c54df5e1164a6d4a6d85712e0f491ea08c8",
+      "pasteboardChangeCountBefore": 0,
+      "pasteboardChangeCountAfter": 1,
+      "testWrotePasteboard": false
+    },
+    "originalFailure": "Timed out while synthesizing the first histogram input event. XCUI stopped while the in-flight attachment still said running. The last visible input ended at the list closing bracket. No saved statistical file."
+  },
+  "nativeUIExecuted": false,
+  "releaseAcceptance": "pending",
+  "requirements": {
+    "NATIVE-011": "Guarded public getter access across AX proxies in the test process. The original two signal 5 failures remain recorded.",
+    "NATIVE-006": "Long sources are typed through the visible editor. Every eight-character prefix is checked. A separate native method checks all individual commits and carets."
+  },
+  "files": [
+    {
+      "path": "logs/axBridge67-first.log",
+      "bytes": 16747,
+      "sha256": "10a90c989982e9e6936754bef0938ff5499207e49817d2082e9220f2d00037ed"
+    },
+    {
+      "path": "artifacts/axBridge67.xml",
+      "bytes": 17129,
+      "sha256": "4a063d253549c0014a5fc4a2fce891e55781cec4b3c4ef2409be2b214600ec49"
+    },
+    {
+      "path": "artifacts/axBridge67-swift-testing.xml",
+      "bytes": 3202,
+      "sha256": "2c24e13690bb6de53b4f98173caf5b27cfc98791f39758524863c8d5c486c4b3"
+    },
+    {
+      "path": "artifacts/statistical-persistence/ReferenceResults.json",
+      "bytes": 491331,
+      "sha256": "277320d1201528b0560f08cfac6f0c59ba78ed21bd07a6da1326452c6e1e7d29"
+    },
+    {
+      "path": "artifacts/statistical-plot-expressions/ReferenceResults.json",
+      "bytes": 397098,
+      "sha256": "e95269571897e10061b5ab96e4a0dc75b3509af3c84527d690e63667ab2655b9"
+    },
+    {
+      "path": "artifacts/formula-insertion-boundary/ReferenceResults.json",
+      "bytes": 560575,
+      "sha256": "badf534c2bbc12d22f45d2e38616b648d1b758b042e8e5f15fe329e4bbf4714a"
+    },
+    {
+      "path": "artifacts/student-workflow/bridge67-verified/Results.json",
+      "bytes": 588351,
+      "sha256": "fed72a8bad56d0b1e1cd85932cfcd8cf9c07fe36511e615353086849ede1b6f8"
+    },
+    {
+      "path": "artifacts/native-statistical-ui-controls/Source.json",
+      "bytes": 828,
+      "sha256": "0817b4455ebc7f50e3cd8f152f55885abff5ce44a3d4b760a33a8985c7a5214e"
+    },
+    {
+      "path": "logs/host.log",
+      "bytes": 2031,
+      "sha256": "b91ba2aca19b752393f5cc10e568fa19ad4fa3dd494ad1ed11a3a76440a689bd"
+    },
+    {
+      "path": "logs/parse.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "logs/test_native_statistical_settings_controls.log",
+      "bytes": 3323,
+      "sha256": "0b5745773c88df74ba5427973d764dc2ff16c6c7b9a679d80b45c86940643f39"
+    },
+    {
+      "path": "logs/test_native_statistical_ui_controls.log",
+      "bytes": 2351,
+      "sha256": "97693eae62bee70efc3e217a631636f392873ac678cf123874ef065df3dcb58b"
+    },
+    {
+      "path": "logs/test_native_student_artifact_replay.log",
+      "bytes": 3989,
+      "sha256": "2983a15ca0e4d1cc15bf1e92a19a40b7e2b96dd1986eec8958c4012be192b9e3"
+    },
+    {
+      "path": "logs/test_native_student_evidence.log",
+      "bytes": 2314,
+      "sha256": "492f6b35840087bef0123198bb4467513aab73e1238c29f8547bba9e5924d855"
+    },
+    {
+      "path": "logs/test_student_attachments.log",
+      "bytes": 76,
+      "sha256": "6b55558f7177398e70c47d681e657745a63740cb89f2a296757ef3dfc9f4ee5c"
+    },
+    {
+      "path": "logs/test_student_canvas_archive.log",
+      "bytes": 100,
+      "sha256": "5c994218e54944f1a24903f922ce100b8da4f3629f33d6bea017f44108b85d87"
+    },
+    {
+      "path": "logs/autosave.json",
+      "bytes": 1116,
+      "sha256": "a2df679b9f3e4cc29e415e9039fa3948a3f064d596f6a7bf71775cd759119f77"
+    },
+    {
+      "path": "logs/configuration.json",
+      "bytes": 308,
+      "sha256": "441065b27e9193ba7e08c03dc6360efe0a35205881c6b059b446c9692f3baeae"
+    }
+  ],
+  "archive": {
+    "path": "Docs/Evidence/Cloud-SourceInput67.zip",
+    "sha256": "912fb5481cb190ef44be6716afa062fb0a02b88ca977ce80bbd7fd46ebda9243",
+    "bytes": 139611
+  }
+}

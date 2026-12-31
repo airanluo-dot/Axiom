@@ -639,6 +639,7 @@ struct WorkspaceView: View {
     }
 
     private func evaluate() async {
+        do { try await NativeFormulaTextView.waitForTypingPause() } catch { return }
         let input = calculationInput
         let worker = Task.detached(priority: .userInitiated) { input.evaluate() }
         let latest = await withTaskCancellationHandler { await worker.value } onCancel: { worker.cancel() }

@@ -312,6 +312,7 @@ struct Plot2DView: View {
 
     private func render() async {
         isRendering = true
+        do { try await NativeFormulaTextView.waitForTypingPause() } catch { return }
         let document = workspace, bounds = bounds
         let worker = Task.detached(priority: .userInitiated) {
             var result = PlotSnapshot2D()
