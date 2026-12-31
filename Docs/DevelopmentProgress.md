@@ -1,5 +1,16 @@
 # Axiom development continuation
 
+## 发布前版本历史核对已实现，待实际规则验证
+
+分支 `codex/release-history-20261231` 从 `f49593a6f4a2c9f8cbcf74b17d94b10d074f08bc` 接续。
+原发布工作流只检查目标标签/Release 冲突；本次增加对完整已发布历史、标签内唯一版本源、构建号递增、Beta 连号及说明比较对象的核验。
+[规则和命令](ReleaseValidation.md) 区分只读历史检查与完整发布门禁。Beta 仍为 1，Version.json 没有修改。
+
+新的独立 Python 控制使用合成历史和临时 Git 标签，不构建或发布应用；现尚未执行。
+完整 portable 验证也登记这些控制，原 16 项覆盖门禁继续保留。发布工作流只读获取历史后，将其交给原完整 release_gate；358 项最终验收、源指纹、实机、资产和草稿检查不变。
+下一步读取该分支实际 CI、记录规则控制和当前空 Release 历史的结果，再与最新数学/UI修复整合。
+没有创建发布标签、Release 或新 Beta 序号。
+
 ## GeometryDisplay on `codex/cloud-computation-20261231`, build 64
 
 Parent `7d9068770951edccc84eb6cc55778f918fa1a354`. The source fingerprint is

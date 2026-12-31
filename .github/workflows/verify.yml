@@ -66,6 +66,7 @@ jobs:
           python3 script/version.py
           python3 script/check_repository.py
           python3 script/test_coverage_gate.py
+          python3 script/test_release_history.py
           python3 script/check_native_raster_xunit.py --self-test
           swift --version
           mkdir -p artifacts

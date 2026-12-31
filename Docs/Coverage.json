@@ -7874,7 +7874,13 @@
       "implementation": "partial",
       "automatedVerification": "not_run",
       "acceptance": "pending",
-      "evidence": []
+      "evidence": [
+        {
+          "implementationParent": "f49593a6f4a2c9f8cbcf74b17d94b10d074f08bc",
+          "record": "Docs/ReleaseValidation.md",
+          "scope": "Version history/build/Beta sequence and actual same-channel note baseline checks implemented. Explicit synthetic/Git controls pending execution. No release created."
+        }
+      ]
     },
     {
       "id": "RELEASE-004",
@@ -7901,7 +7907,13 @@
       "implementation": "partial",
       "automatedVerification": "not_run",
       "acceptance": "pending",
-      "evidence": []
+      "evidence": [
+        {
+          "implementationParent": "f49593a6f4a2c9f8cbcf74b17d94b10d074f08bc",
+          "record": "Docs/ReleaseValidation.md",
+          "scope": "Version history/build/Beta sequence and actual same-channel note baseline checks implemented. Explicit synthetic/Git controls pending execution. No release created."
+        }
+      ]
     },
     {
       "id": "RELEASE-006",
@@ -7979,7 +7991,13 @@
       "implementation": "partial",
       "automatedVerification": "not_run",
       "acceptance": "pending",
-      "evidence": []
+      "evidence": [
+        {
+          "implementationParent": "f49593a6f4a2c9f8cbcf74b17d94b10d074f08bc",
+          "record": "Docs/ReleaseValidation.md",
+          "scope": "Version history/build/Beta sequence and actual same-channel note baseline checks implemented. Explicit synthetic/Git controls pending execution. No release created."
+        }
+      ]
     },
     {
       "id": "RELEASE-011",
@@ -8081,18 +8099,17 @@
   ],
   "developmentCheckpoint": {
     "build": 64,
-    "branch": "codex/cloud-computation-20261231",
+    "branch": "codex/release-history-20261231",
     "restoredCommit": "1d0745ae81c70933db1561661dfa92bdc8ed5745",
     "continuation": "Docs/DevelopmentProgress.md",
-    "validation": "Merged eadc93c without reimplementing the geometry fixes. All 94 selected Linux XCTest cases passed including both display/measurement comparisons. CLI and MCP each passed all 20 range and 152 planar cases on this combined source.",
+    "validation": "Release history policy code and explicit synthetic/Git controls are committed for actual validation; no new product/native/physical acceptance.",
     "verificationRecord": "Docs/OfflineContinuation-2026-12-31.md",
     "previousImplementationCommit": "1e97c96009098713cdb685c8a74220401dfb4e3d",
-    "implementationParent": "7d9068770951edccc84eb6cc55778f918fa1a354",
+    "implementationParent": "f49593a6f4a2c9f8cbcf74b17d94b10d074f08bc",
     "previousReferenceResults": "Docs/Evidence/Build60-ReferenceResults.json",
     "previousCI": "https://github.com/airanluo-dot/Axiom/actions/runs/52914142268",
     "previousCIResults": "Docs/Evidence/Cloud-Build64-Native.json",
-    "ciStatus": "This local source has no Mac or physical acceptance yet. Read the latest source-specific links in Docs/DevelopmentProgress.md.",
-    "sourceFingerprint": "6a60d255c862995bbfb1f91ceb4e649c348a928b3cc7814e44380554da7e82a8",
+    "ciStatus": "Release-history focused CI pending. Prior source-specific mathematical and native evidence remains unchanged.",
     "previousNativeCIResults": "Docs/Evidence/Cloud-Build64-Native.json",
     "lastCompleteSharedSourceFingerprint": "3c3be67526a7afe257021f790b0a1daadfc85eea998a93c502ce55f39af0476d",
     "lastCompleteSharedReferenceResults": "Docs/Evidence/Cloud-build64-Results.json",
@@ -8102,8 +8119,6 @@
     "mergedSource": "d6e714eaa8f24fd885739676983462035d8bfae5",
     "targetedReferenceResults": "Docs/Evidence/Build61-TargetedResults.json",
     "referenceResults": "Docs/Evidence/Build61-ReferenceResults.json",
-    "implementationCommit": "3e569da64e28916365fac703b844c4c2f2bc3aef",
-    "remoteImplementationCommit": "3e569da64e28916365fac703b844c4c2f2bc3aef",
     "releaseStatus": "Blocked; all 358 original requirements remain pending final acceptance.",
     "previousSharedCheckpoint": {
       "sourceCommit": "c42e6c5a22e276947599c12fa30ebf33bd7a2f78",
@@ -8137,6 +8152,12 @@
       "referenceResults": "Docs/Evidence/Build61-ReferenceResults.json",
       "implementationCommit": "4d43219f1fb40c28121b6be009de2cb322ba2bc9",
       "remoteImplementationCommit": "c42e6c5a22e276947599c12fa30ebf33bd7a2f78"
-    }
+    },
+    "releaseHistoryBaseSourceFingerprint": "6a60d255c862995bbfb1f91ceb4e649c348a928b3cc7814e44380554da7e82a8",
+    "priorImplementationMetadata": {
+      "implementationCommit": "3e569da64e28916365fac703b844c4c2f2bc3aef",
+      "remoteImplementationCommit": "3e569da64e28916365fac703b844c4c2f2bc3aef"
+    },
+    "releaseHistoryValidation": "Docs/ReleaseValidation.md"
   }
 }
