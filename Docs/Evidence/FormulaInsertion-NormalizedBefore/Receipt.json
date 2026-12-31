@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "phase": "normalized-identifier-suffix-baseline",
+  "sourceCommit": "797b228f0f90b444dc72c00aec760e86621d8693",
+  "sourceFingerprint": "0fdfdc3be3b6bf246afdaec7f6328f28877dd5e0542b6778ae3d9f675ddd709a",
+  "baseCommit": "002d3c5392206914861e598356a61861b50f2d42",
+  "productSourcesTree": "fe6a9034f3804eb55b4e137c994ec21c3ea6ecfa",
+  "baseProductSourcesTree": "fe6a9034f3804eb55b4e137c994ec21c3ea6ecfa",
+  "runURL": "https://github.com/airanluo-dot/Axiom/actions/runs/52944841052",
+  "jobURL": "https://github.com/airanluo-dot/Axiom/actions/runs/52944841052/job/163919740653",
+  "swiftVersion": "Swift version 6.2.4 (swift-6.2.4-RELEASE)\nTarget: x86_64-unknown-linux-gnu",
+  "version": {
+    "build": "65",
+    "displayName": "Axiom 0.1.0 Beta 1",
+    "version": "0.1.0-beta.1"
+  },
+  "binarySHA256": {
+    "axiom": "1d0859e290392795d7364d082d7196d32a0a481be1d60365a2eb92704280395b",
+    "axiom-mcp": "3a38cf36506fda205ae6a58d8551812b336577b0bc93da6afed6b27cba8ddcd9"
+  },
+  "fixtureSHA256": "cc2c8c5f6e2414812066472ab1067e79bc77a3b93b2584e2b444be931972f7b9",
+  "scriptSHA256": "d6e484b4a3d6f25dc03b31444fb6bb3211cde584dff7305a8178add196909f53",
+  "xctest": {
+    "executed": 19,
+    "passed": 18,
+    "failed": 1,
+    "normalizedSuffixSampleCount": 4,
+    "normalizedSuffixSamplesPassed": 0,
+    "normalizedSuffixSamplesFailed": 4
+  },
+  "failedCases": [
+    "a_1",
+    "a′",
+    "a″",
+    "a‴"
+  ],
+  "originalInterfaces": {
+    "caseCount": 18,
+    "cliPassed": 18,
+    "mcpPassed": 18,
+    "verificationIssues": []
+  },
+  "legacyFunctionContext": {
+    "caseCount": 10,
+    "cliPassed": 10,
+    "mcpPassed": 10,
+    "verificationErrors": []
+  },
+  "artifactMetadata": [
+    {
+      "id": 18321387014,
+      "name": "Formula-insertion-boundary-797b228f0f90b444dc72c00aec760e86621d8693",
+      "size_in_bytes": 196630,
+      "url": "https://api.github.com/repos/airanluo-dot/Axiom/actions/artifacts/18321387014",
+      "archive_download_url": "https://api.github.com/repos/airanluo-dot/Axiom/actions/artifacts/18321387014/zip",
+      "expired": false,
+      "created_at": "2026-12-31T10:07:11Z",
+      "expires_at": "2027-01-14T10:07:10Z",
+      "updated_at": "2026-12-31T10:07:11Z",
+      "digest": "sha256:66208b38de4234e79e7d0673e8c36421c8ea838c62830e5ed9c9a90812719914",
+      "workflow_run": {
+        "id": 52944841052,
+        "repository_id": 1518101032,
+        "head_repository_id": 1518101032,
+        "head_branch": "codex/formula-insertion-boundary-20261231",
+        "head_sha": "797b228f0f90b444dc72c00aec760e86621d8693"
+      }
+    }
+  ],
+  "artifactDigestIndependentlyRecomputed": false,
+  "nativeUIExecuted": false,
+  "releaseAcceptance": "pending",
+  "logScope": "SwiftTestStep.log is the verbatim failing swift-test step from the actual job log, including its command and final failure status; it is not the entire workflow job.",
+  "retainedOriginalFailures": "NormalizedIdentifierCases.json contains all four actual generated sources, ASTs, numeric values, reopened sources and failures."
+}

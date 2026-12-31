@@ -52,7 +52,7 @@ def exercise_editor(source, fingerprint, directory, receipt):
     log = run / 'editor.log'
     command = ([sys.executable, str(ROOT / 'script/native_swift_test.py')] if platform.system() == 'Darwin'
                else ['swift', 'test'])
-    command += ['--parallel', '--filter', 'FormulaInsertionBoundaryTests', '--xunit-output', str(result)]
+    command += ['--parallel', '--filter', 'FormulaInsertionBoundaryTests|FormulaNormalizedBoundaryTests', '--xunit-output', str(result)]
     env = dict(os.environ, AXIOM_FORMULA_BOUNDARY_COMMIT=source,
                AXIOM_FORMULA_BOUNDARY_FINGERPRINT=fingerprint, AXIOM_FORMULA_BOUNDARY_OUTPUT=str(generated))
     with log.open('w') as stream:
@@ -65,13 +65,58 @@ def exercise_editor(source, fingerprint, directory, receipt):
         receipt['editorRun']['testsSHA256'] = digest(result)
         report = ET.parse(result)
         names = [(t.get('classname'), t.get('name')) for t in report.findall('.//testcase')]
-        expected = ('AxiomAppTests.FormulaInsertionBoundaryTests',
-                    'testActualStructuralEditsPreserveTheIndependentExpressionAndBindings')
-        if names != [expected] or any(report.findall('.//'+tag) for tag in ('skipped', 'failure', 'error')):
+        expected = {
+            ('AxiomAppTests.FormulaInsertionBoundaryTests',
+             'testActualStructuralEditsPreserveTheIndependentExpressionAndBindings'),
+            ('AxiomAppTests.FormulaNormalizedBoundaryTests',
+             'testSubscriptAndUnicodePrimeSuffixesKeepTheNewRootSeparate'),
+            ('AxiomAppTests.FormulaNormalizedBoundaryTests',
+             'testStandaloneSubscriptsAndFollowingGroupedOperandsRetainTheirMeaning'),
+        }
+        if len(names) != len(expected) or set(names) != expected or any(report.findall('.//'+tag) for tag in ('skipped', 'failure', 'error')):
             receipt['verificationIssues'].append('Missing, failed or skipped structural editor test')
     else:
         receipt['verificationIssues'].append('No editor xUnit output')
     return generated
+
+
+def replay_normalized(generated, runners):
+    """Two actual model serializations per identifier, separate from the original 18 cases."""
+    bindings = {"a_1": "a_1", "a′": "a'", "a″": "a''", "a‴": "a" + "'"*3}
+    rows = generated['cases']
+    require(generated['schemaVersion'] == 1 and generated.get('nativeUIExecuted') is False
+            and len(rows) == generated['caseCount'] == len(bindings)
+            and [r['id'] for r in rows] == list(bindings), 'Normalized identifier inventory changed')
+    requests = {}
+    for row in rows:
+        name = bindings[row['id']]
+        require(row['binding'] == name and row['original'] == row['id'], 'Normalized identifier changed')
+        for field in ['generatedSource', 'reopenedSource']:
+            expression = row[field]
+            require(isinstance(expression, str) and expression, 'Missing actual generated expression')
+            key = row['id'] + '::' + field
+            case = dict(id=key, bindings={name: '2'}, functions=[
+                dict(name=name+'sqrt', parameters=['t'], expression='100')])
+            requests[key] = dict(operation='evaluate', arguments=dict(
+                expression=expression, document=document_for(case, expression)))
+    replay = {'caseCount': len(requests), 'protocols': {}, 'issues': []}
+    for name, runner in runners.items():
+        result = replay['protocols'][name] = {'passedCases': 0}
+        try:
+            packets = result['packets'] = runner.exchange(requests)
+            for key in requests:
+                packet = packets[key]
+                packet['issues'].extend(check_evaluation(packet['value'], {'exact': '6'}))
+                if not packet['issues']:
+                    result['passedCases'] += 1
+        except Exception as error:
+            replay['issues'].append(name + ': ' + str(error))
+    replay['passed'] = (set(replay['protocols']) == {'CLI','MCP'} and not replay['issues']
+                        and all(p['passedCases'] == len(requests) for p in replay['protocols'].values())
+                        and generated.get('failedCases') == []
+                        and all(row.get(k) is True for row in rows
+                                for k in ('reopenedASTEqual', 'reopenedRootPresent', 'astEqual', 'valueEqual')))
+    return replay
 
 
 def main():
@@ -155,6 +200,16 @@ def main():
             receipt['results'].append(dict(case, generatedSource=generated_row['generatedSource'],
                 CLI=cli, MCP=mcp, agreementIssues=agreement,
                 cliPassed=bool(cli and not cli['issues']), mcpPassed=bool(mcp and not mcp['issues'] and not agreement)))
+        if args.exercise_editor:
+            normalized_path = generated_path.with_name('NormalizedIdentifierCases.json')
+            normalized = json.loads(normalized_path.read_bytes())
+            require(normalized.get('sourceCommit') == source and normalized.get('sourceFingerprint') == fingerprint,
+                    'Normalized identifier checks belong to another source')
+            receipt['normalizedEditorSHA256'] = digest(normalized_path)
+            receipt['normalizedEditor'] = normalized
+            extra = receipt['normalizedReplay'] = replay_normalized(normalized, runners)
+            require(extra['passed'] and digest(normalized_path) == receipt['normalizedEditorSHA256'],
+                    'Normalized source or reopened expression differs from the exact product')
         require(git_metadata('rev-parse', 'HEAD') == source and source_fingerprint() == receipt['sourceFingerprint'],
                 'Source changed during verification')
         require(digest(FIXTURE) == receipt['fixtureSHA256'] and digest(Path(__file__)) == receipt['scriptSHA256']

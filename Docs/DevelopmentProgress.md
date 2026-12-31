@@ -1,5 +1,15 @@
 # Axiom development continuation
 
+## NormalizedEdits66 on `codex/cloud-computation-20261231`, build 66
+
+Parent `249de2437174d084ec6766c1e60cd931d921baac`. The source fingerprint is
+`77fa212e5cb1991e05fa07eba527468f2cf3ac9910e9a39b209ca37d7e2a06f3`. [Results and commands](Evidence/Cloud-NormalizedEdits66.json)
+and [raw outputs](Evidence/Cloud-NormalizedEdits66.zip) are from Linux before the push.
+
+A separate test initialization error in the incoming branch was corrected by passing Int64 to Rational. The unchanged editor then reproduced all four normalized-identifier problems. CLI and MCP each went from eight incorrect results of 100 to eight exact results of 6 for the actual generated and reopened expressions. All 23 selected XCTest methods, the original 18 evaluations per helper, 10 binding contexts and the existing recognized LaTeX checks passed.
+
+Run python3 script/test_formula_insertion_boundary_reference.py --exercise-editor against freshly built helpers. Check IME composition and navigation on Mac separately. The compilation failure and subsequent mathematical failures are preserved individually.
+
 ## PR 2 original Mac readback from codex/cloud-computation-20261231
 
 Parent `0b8c18459b12e37c28440a25a05f319bf01ce05e`. The [Mac job](https://github.com/airanluo-dot/Axiom/actions/runs/52940573415/job/163905473966)

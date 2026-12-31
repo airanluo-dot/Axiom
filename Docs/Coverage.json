@@ -6234,6 +6234,12 @@
           "sourceFingerprint": "e2474282eba75ebeefe89d28a9b1ca03b89220e2e71c9fbaee1a6545c0e3656a",
           "record": "Docs/Evidence/Cloud-FormulaEdits66.json",
           "scope": "Ordinary, indexed and shadowed radicals, including typed Unicode."
+        },
+        {
+          "build": 66,
+          "sourceFingerprint": "77fa212e5cb1991e05fa07eba527468f2cf3ac9910e9a39b209ca37d7e2a06f3",
+          "record": "Docs/Evidence/Cloud-NormalizedEdits66.json",
+          "scope": "Original and reopened root identities and exact products checked after subscript and prime inputs."
         }
       ]
     },
@@ -6253,6 +6259,12 @@
           "record": "Docs/FormulaTechnology.md",
           "testSource": "Tests/AxiomAppTests/NativeFormulaTypesetterTests.swift",
           "scope": "Four actual native SwiftMath typesetter tests passed and original transparent rendering PNGs were produced. This verifies selected formulas/result and note rendering, not complete structural editing, physical input, visual or accessibility acceptance."
+        },
+        {
+          "build": 66,
+          "sourceFingerprint": "77fa212e5cb1991e05fa07eba527468f2cf3ac9910e9a39b209ca37d7e2a06f3",
+          "record": "Docs/Evidence/Cloud-NormalizedEdits66.json",
+          "scope": "Grouped subscript followed by a root preserves the original binding and editable root across reopening."
         }
       ]
     },
@@ -6485,6 +6497,12 @@
           "sourceFingerprint": "e2474282eba75ebeefe89d28a9b1ca03b89220e2e71c9fbaee1a6545c0e3656a",
           "record": "Docs/Evidence/Cloud-FormulaEdits66.json",
           "scope": "Unicode variable boundaries, surrogate and composition checks."
+        },
+        {
+          "build": 66,
+          "sourceFingerprint": "77fa212e5cb1991e05fa07eba527468f2cf3ac9910e9a39b209ca37d7e2a06f3",
+          "record": "Docs/Evidence/Cloud-NormalizedEdits66.json",
+          "scope": "Ordinary Unicode single, double and triple primes no longer fuse with the neighboring root call."
         }
       ]
     },
@@ -9446,11 +9464,11 @@
     "build": 66,
     "branch": "codex/cloud-computation-20261231",
     "restoredCommit": "1d0745ae81c70933db1561661dfa92bdc8ed5745",
-    "implementationParent": "0b8c18459b12e37c28440a25a05f319bf01ce05e",
+    "implementationParent": "249de2437174d084ec6766c1e60cd931d921baac",
     "continuation": "Docs/DevelopmentProgress.md",
     "verificationRecord": "Docs/Build66Integration.json",
-    "validation": "Verified PR 2 original core, native and native format hashes. Native XML, 54 reference suites, both helpers and both network policies were read back.",
-    "ciStatus": "PR 2 failed on the old point UI. The independent 506b355 run passed. Follow 52945996033 for the new UI build.",
+    "validation": "A separate test initialization error in the incoming branch was corrected by passing Int64 to Rational. The unchanged editor then reproduced all four normalized-identifier problems. CLI and MCP each went from eight incorrect results of 100 to eight exact results of 6 for the actual generated and reopened expressions. All 23 selected XCTest methods, the original 18 evaluations per helper, 10 binding contexts and the existing recognized LaTeX checks passed.",
+    "ciStatus": "This local source has no Mac or physical acceptance yet. Read the latest source-specific links in Docs/DevelopmentProgress.md.",
     "sourceIdentity": "Actual sourceCommit and sourceFingerprint are recorded by the executing CI tools; neither is invented before the integration commit.",
     "releaseStatus": "Blocked; all 358 original requirements remain pending final acceptance.",
     "latestActualNativeMultiwindow": {
@@ -9574,8 +9592,8 @@
       "geometryHistoricalRun": "https://github.com/airanluo-dot/Axiom/actions/runs/52938364155",
       "autosaveControlResults": "Docs/Evidence/Cloud-AutosaveControls65.json"
     },
-    "sourceFingerprint": "856cd1d0d78683f013fad76ceacb16a7a6031553217341df5211c6aa4d74d71c",
-    "moduleReferenceResults": "Docs/Evidence/Cloud-PointCoordinates66.json",
+    "sourceFingerprint": "77fa212e5cb1991e05fa07eba527468f2cf3ac9910e9a39b209ca37d7e2a06f3",
+    "moduleReferenceResults": "Docs/Evidence/Cloud-NormalizedEdits66.json",
     "previousCI": "https://github.com/airanluo-dot/Axiom/actions/runs/52940573415",
     "previousCIResults": "Docs/Evidence/Cloud-Native-d47f6f6.json"
   }

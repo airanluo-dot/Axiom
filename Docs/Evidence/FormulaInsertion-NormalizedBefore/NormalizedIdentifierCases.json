@@ -1,0 +1,78 @@
+{
+  "caseCount" : 4,
+  "cases" : [
+    {
+      "actualAST" : "a_1sqrt(9)",
+      "actualValue" : "100",
+      "astEqual" : false,
+      "binding" : "a_1",
+      "expectedAST" : "(a_1 * sqrt(9))",
+      "expectedSource" : "a_1*sqrt(9)",
+      "expectedValue" : "6",
+      "generatedSource" : "{a}_{1}sqrt(9)",
+      "id" : "a_1",
+      "original" : "a_1",
+      "reopenedASTEqual" : false,
+      "reopenedRootPresent" : false,
+      "reopenedSource" : "{a}_{1}sqrt(9)",
+      "valueEqual" : false
+    },
+    {
+      "actualAST" : "a'sqrt(9)",
+      "actualValue" : "100",
+      "astEqual" : false,
+      "binding" : "a'",
+      "expectedAST" : "(a' * sqrt(9))",
+      "expectedSource" : "a'*sqrt(9)",
+      "expectedValue" : "6",
+      "generatedSource" : "a′sqrt(9)",
+      "id" : "a′",
+      "original" : "a′",
+      "reopenedASTEqual" : false,
+      "reopenedRootPresent" : false,
+      "reopenedSource" : "a′sqrt(9)",
+      "valueEqual" : false
+    },
+    {
+      "actualAST" : "a''sqrt(9)",
+      "actualValue" : "100",
+      "astEqual" : false,
+      "binding" : "a''",
+      "expectedAST" : "(a'' * sqrt(9))",
+      "expectedSource" : "a''*sqrt(9)",
+      "expectedValue" : "6",
+      "generatedSource" : "a″sqrt(9)",
+      "id" : "a″",
+      "original" : "a″",
+      "reopenedASTEqual" : false,
+      "reopenedRootPresent" : false,
+      "reopenedSource" : "a″sqrt(9)",
+      "valueEqual" : false
+    },
+    {
+      "actualAST" : "a'''sqrt(9)",
+      "actualValue" : "100",
+      "astEqual" : false,
+      "binding" : "a'''",
+      "expectedAST" : "(a''' * sqrt(9))",
+      "expectedSource" : "a'''*sqrt(9)",
+      "expectedValue" : "6",
+      "generatedSource" : "a‴sqrt(9)",
+      "id" : "a‴",
+      "original" : "a‴",
+      "reopenedASTEqual" : false,
+      "reopenedRootPresent" : false,
+      "reopenedSource" : "a‴sqrt(9)",
+      "valueEqual" : false
+    }
+  ],
+  "failedCases" : [
+    "a_1",
+    "a′",
+    "a″",
+    "a‴"
+  ],
+  "nativeUIExecuted" : false,
+  "schemaVersion" : 1,
+  "sourceCommit" : "797b228f0f90b444dc72c00aec760e86621d8693"
+}
