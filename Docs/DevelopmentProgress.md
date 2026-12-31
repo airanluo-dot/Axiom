@@ -1,5 +1,17 @@
 # Axiom development continuation
 
+## ConstraintProbeMerge on `codex/cloud-computation-20261231`, build 65
+
+Parent `e11db395e10ea14b0a99fdf471ecd0bd8081f86f`. The source fingerprint is
+`90412f283501989be7610ef05a90a1cdbc2ce8c0e06f04513207cf4a6f3fc8d3`. [Results and commands](Evidence/Cloud-ConstraintProbeMerge.json)
+and [raw outputs](Evidence/Cloud-ConstraintProbeMerge.zip) are from Linux before the push.
+
+Integrated 8a1b2fb including its residual failure record and subnormal-probe regression. The solver uses incident geometry per point and common binary units. It rejects a nonzero trial coordinate that would round to zero. Linux passed 191 XCTest, 6 Swift Testing methods, all 17, 20 and 152 geometry cases per helper, the arc checks and 61 projection plus 99 residual ABI comparisons.
+
+See [solver details](GeometryConstraintResiduals.md). Further work covers the
+real multiwindow flow, offline packaged checks and native file rendering.
+The mathematical change still needs Darwin validation.
+
 ## LengthSourceMerge on `codex/cloud-computation-20261231`, build 65
 
 Parent `f5aee34b8e02910be4ed77c8fd12bf1d1450359f`. The source fingerprint is

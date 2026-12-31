@@ -361,12 +361,12 @@ public struct GeometryDocument: Codable, Equatable, Sendable {
         if residuals.isEmpty { return GeometryConstraintSolution(document: self, residuals: [], converged: true, iterations: 0) }
         let coordinateCount = freeIndices.count * 2
         if coordinateCount == 0 { return GeometryConstraintSolution(document: self, residuals: residuals, converged: satisfied, iterations: 0) }
-        func changing(_ document: GeometryDocument, coordinate: Int, by amount: Double, scale: Double = 1) -> GeometryDocument {
+        func changing(_ document: GeometryDocument, coordinate: Int, by amount: Double) -> GeometryDocument {
             var copy = document
             let index = freeIndices[coordinate / 2]
             if case .freePoint(var p) = copy.nodes[index].construction {
-                if coordinate.isMultiple(of: 2) { p.x = p.x.addingProduct(amount, scale) }
-                else { p.y = p.y.addingProduct(amount, scale) }
+                if coordinate.isMultiple(of: 2) { p.x += amount }
+                else { p.y += amount }
                 copy.nodes[index].construction = .freePoint(p)
             }
             return copy
@@ -396,18 +396,36 @@ public struct GeometryDocument: Codable, Equatable, Sendable {
             // Solve for delta / unit. A power-of-two change of units
             // avoids underflow in Jᵀr for subnormal residuals. Apply the
             // inverse scale in the coordinate update with one rounding.
-            let unit = Double(sign: .plus, exponent: min(0, currentMaximum.exponent), significand: 1)
+            let leastExponent = residuals.lazy.filter { $0 != 0 }.map { abs($0).exponent }.min() ?? 0
+            // Do not push any smaller nonzero residual into the subnormal
+            // range by scaling down a large member of the same system.
+            let exponent = min(currentMaximum.exponent, max(0, leastExponent - Double.leastNormalMagnitude.exponent))
+            let unit = Double(sign: .plus, exponent: exponent, significand: 1)
             let gradient = try jt.multiplied(by: residuals.map { -$0 / unit })
             var regularized = normal.values
             for i in 0..<coordinateCount { regularized[i][i] += damping * max(1, abs(regularized[i][i])) }
             let step = try Matrix(regularized).solve(gradient)
             guard step.kind == .unique, let delta = step.particular else { damping *= 10; continue }
             var candidate = current
-            for coordinate in 0..<coordinateCount {
-                candidate = changing(candidate, coordinate: coordinate, by: delta[coordinate], scale: unit)
-            }
             let candidateResiduals: [Double], candidateSatisfied: Bool, candidateScales: [String: Double]
             do {
+                for coordinate in 0..<coordinateCount where delta[coordinate] != 0 {
+                    let index = freeIndices[coordinate / 2]
+                    guard case .freePoint(var point) = candidate.nodes[index].construction else { continue }
+                    let old = coordinate.isMultiple(of: 2) ? point.x : point.y
+                    let value = old.addingProduct(delta[coordinate], unit)
+                    guard value.isFinite else { throw MathError.resourceLimit("A trial coordinate overflowed") }
+                    if value == 0 {
+                        // Fused addition preserves the final rounding. A zero
+                        // result must still distinguish underflow from exact
+                        // cancellation before it can become a new coordinate.
+                        let exact = try Rational(exactBinary64: old) +
+                            Rational(exactBinary64: delta[coordinate]) * Rational(exactBinary64: unit)
+                        guard exact.isZero else { throw MathError.resourceLimit("A trial coordinate underflowed") }
+                    }
+                    if coordinate.isMultiple(of: 2) { point.x = value } else { point.y = value }
+                    candidate.nodes[index].construction = .freePoint(point)
+                }
                 (candidateResiduals, candidateSatisfied, candidateScales) = try candidate.measureConstraints(tolerance: tolerance, evaluator: evaluator)
             }
             catch is CancellationError { throw CancellationError() }

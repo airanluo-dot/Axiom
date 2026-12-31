@@ -113,3 +113,58 @@ python3 script/test_planar_geometry_reference.py --output artifacts/geometry-mea
 The 20-case range script is already registered in
 `script/run_reference_checks.py`. The new 17-case residual script is registered beside it with the correction. No extra complete Mac run is requested
 here; the integrated native validation remains a separate required gate.
+
+
+## First correction: one remaining genuine failure
+
+[Run 52931343747](https://github.com/airanluo-dot/Axiom/actions/runs/52931343747)
+tested `57edf7bed87f7a045921615b48416995621b83ec`. All 101 selected
+XCTest methods, 20/20 range checks and 152/152 planar checks passed; residual
+checks improved to 16/17 through each helper. The remaining
+`equal-length-subnormal-residual` returned an explicit underflow error.
+This run is retained in `Docs/Evidence/GeometryResidual-FirstFix/`;
+it is not a passing overall result.
+
+The initial residual is representable and already passed its direct test.
+The solver still sampled `h=1e-6*max(1,abs(coordinate))`: its zero-origin
+probe moved a `2^-1000` geometry to `1e-6`, where the difference of the two
+lengths really is below binary64 range. An added direct regression preserves
+both the valid initial residual and the explicitly unrepresentable old probe.
+
+The follow-up chooses a probe from the current finite coordinate scale, with
+an actual coordinate-ULP lower bound. The normal equation uses residuals
+normalized by their common maximum, and restores that scale inside an exact
+final endpoint sum. This avoids an unrepresentable intermediate gradient or
+delta while retaining the existing normal-equation solve, regularization,
+iteration limit and absolute convergence tolerance. An invalid trial endpoint
+is rejected just as an invalid candidate residual already was; the original
+input residual is never swallowed or reclassified as zero.
+
+All original seven methods and seventeen requests are unchanged. The new
+probe regression is additional. The next run must establish its own result.
+
+## Combined implementation and independent verification
+
+The combined source uses the native GMP/MPFR entry point
+`axiom_segment_length_difference` for the same rationalized difference. It
+requires matching directed bounds and an explicit error for a nonzero
+unrepresentable residual. When the final rounded value coincides with the
+tolerance, an exact squared inequality decides the true comparison. A circle
+constructed through a point uses its defining segment. An explicit numeric
+radius stays numeric.
+
+The solver limits each finite-difference probe to the shortest incident
+nonzero coordinate span below unit scale. An unrelated distant point cannot
+enlarge the probe. It scales the right-hand side by a common power of two
+without underflowing a smaller residual. Trial positions use fused addition.
+A zero trial coordinate is checked for exact cancellation before acceptance.
+
+The initial [native integration](Evidence/Cloud-LengthResiduals.json)
+and the [combined results](Evidence/Cloud-ConstraintProbeMerge.json) are
+distinct from the earlier CI above. The existing 17 cases, the added
+subnormal probe and the mixed-scale controls pass on Linux. Run
+`python3 script/test_rational_projection_native.py` for the 99 direct
+residual comparisons (separate from the original 61 projection cases).
+The independent oracle forms rational squares and subtracts 1800-digit
+Decimal roots directly. No Mac, global nonlinear convergence or physical
+geometry claim follows from these fixtures.

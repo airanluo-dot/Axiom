@@ -4514,6 +4514,12 @@
           "sourceFingerprint": "0781d3573846c80b953fa1b034690bf54f209fcbe86768a6a54029b5bc8eaba5",
           "record": "Docs/Evidence/Cloud-LengthSourceMerge.json",
           "scope": "Recovered the independent baseline, retained the 17 original inputs and their actual returned-document checks."
+        },
+        {
+          "build": 65,
+          "sourceFingerprint": "90412f283501989be7610ef05a90a1cdbc2ce8c0e06f04513207cf4a6f3fc8d3",
+          "record": "Docs/Evidence/Cloud-ConstraintProbeMerge.json",
+          "scope": "The original distant probe still gives a range error, while the local solver reports the actual nonzero residual and original convergence test."
         }
       ]
     },
@@ -8665,19 +8671,19 @@
     "branch": "codex/cloud-computation-20261231",
     "restoredCommit": "1d0745ae81c70933db1561661dfa92bdc8ed5745",
     "continuation": "Docs/DevelopmentProgress.md",
-    "validation": "Merged 57edf7b with its real failure receipts and explicit rejection of an invalid external circle. The rationalized difference uses the integrated GMP/MPFR primitive, including an exact tie decision on the original tolerance. All 114 selected XCTest, 17 residual, 20 range, 152 planar, 61 projection and 99 native length checks passed on Linux.",
+    "validation": "Integrated 8a1b2fb including its residual failure record and subnormal-probe regression. The solver uses incident geometry per point and common binary units. It rejects a nonzero trial coordinate that would round to zero. Linux passed 191 XCTest, 6 Swift Testing methods, all 17, 20 and 152 geometry cases per helper, the arc checks and 61 projection plus 99 residual ABI comparisons.",
     "verificationRecord": "Docs/OfflineContinuation-2026-12-31.md",
     "previousImplementationCommit": "1e97c96009098713cdb685c8a74220401dfb4e3d",
-    "implementationParent": "f5aee34b8e02910be4ed77c8fd12bf1d1450359f",
+    "implementationParent": "e11db395e10ea14b0a99fdf471ecd0bd8081f86f",
     "previousReferenceResults": "Docs/Evidence/Build60-ReferenceResults.json",
     "previousCI": "https://github.com/airanluo-dot/Axiom/actions/runs/52914142268",
     "previousCIResults": "Docs/Evidence/Cloud-Build64-Native.json",
     "ciStatus": "This local source has no Mac or physical acceptance yet. Read the latest source-specific links in Docs/DevelopmentProgress.md.",
-    "sourceFingerprint": "0781d3573846c80b953fa1b034690bf54f209fcbe86768a6a54029b5bc8eaba5",
+    "sourceFingerprint": "90412f283501989be7610ef05a90a1cdbc2ce8c0e06f04513207cf4a6f3fc8d3",
     "previousNativeCIResults": "Docs/Evidence/Cloud-Build64-Native.json",
     "lastCompleteSharedSourceFingerprint": "3c3be67526a7afe257021f790b0a1daadfc85eea998a93c502ce55f39af0476d",
     "lastCompleteSharedReferenceResults": "Docs/Evidence/Cloud-build64-Results.json",
-    "moduleReferenceResults": "Docs/Evidence/Cloud-LengthSourceMerge.json",
+    "moduleReferenceResults": "Docs/Evidence/Cloud-ConstraintProbeMerge.json",
     "conicReferenceResults": "Docs/Evidence/Build60-Conic-Results.json",
     "normalReferenceResults": "Docs/Evidence/Build60-Normal-Results.json",
     "mergedSource": "8eecb43bbc4a9b5d5d5e307323ad5410836c63a3",
