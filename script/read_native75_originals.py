@@ -28,6 +28,26 @@ TARGETS = [
   }
 ]
 
+# Limit log transport to original diagnostic receipts and test XML.
+# Full archives remain verified and retained as artifacts; no product is rerun.
+SELECTED_PATHS = {
+    "native-tests.xml", "native-tests-swift-testing.xml", "NativeMethods.json",
+    "NativeTestEvidence.json", "native-bundle/RelocationResults.json",
+    "formula-recognition-bundle/Results.json", "handwriting-diagnostics/Results.json",
+    "protocol/ReferenceSuiteResults.json",
+    "protocol/reference-logs/test_conic_area_reference.log",
+    "complex/ComplexHyperbolicResults.json",
+    "complex-matrix-inverse/ReferenceResults.json",
+    "complex-matrix-determinant/ReferenceResults.json",
+    "complex-matrix-unified/ReferenceResults.json",
+    "centered-affine/ReferenceResults.json",
+    "native-format-roundtrip/NativeResults.json",
+}
+def is_selected(name):
+    return (name in SELECTED_PATHS or
+            (name.startswith(("native-offline/", "native-test-host/", "native-component-host/", "distribution/"))
+             and name.endswith(".json")))
+
 def require(condition, message):
     if not condition:
         raise ValueError(message)
@@ -60,8 +80,7 @@ def main():
                 require(name not in seen and not PurePosixPath(name).is_absolute()
                         and ".." not in PurePosixPath(name).parts, "Ambiguous member path")
                 seen.add(name)
-                wanted = (".xcresult/" not in name and
-                          name.endswith((".json", ".xml", ".log", ".txt", ".stdout", ".stderr", ".ips", ".crash", ".axiom"))
+                wanted = (".xcresult/" not in name and is_selected(name)
                           and item.file_size <= transport.MAX_SELECTED)
                 members.append({"path": item.filename, "bytes": item.file_size, "CRC": item.CRC,
                                 "selected": wanted})
