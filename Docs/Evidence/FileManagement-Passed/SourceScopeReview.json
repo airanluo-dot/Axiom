@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "reviewKind": "read-only source review, not runtime evidence",
+  "sourceCommit": "846bccc54b91521402d7b5e6a746bdad00cb0829",
+  "paths": [
+    "Sources/AxiomDocument/DocumentFileOperations.swift",
+    "Sources/AxiomDocument/DocumentStore.swift",
+    "Sources/AxiomAutomation/FileOperations.swift"
+  ],
+  "result": "No definite new Swift type or coordinator-call blocker was found in this bounded independent source review.",
+  "observations": [
+    "Copy/move verify source revision and destination absence while holding cooperating-writer locks; FileManager transfers original bytes without re-encoding.",
+    "macOS Trash repeats revision validation under coordination and its source lock, takes the system resulting URL, and has no permanent-delete substitute.",
+    "The existing direct DocumentStore.save(alias) lock naming remains the caller's path. Automation resolves both source and destination before dispatch. A direct Store save through a distinct alias is not claimed to share the canonical-target lock or to be covered by the concurrent-writer test."
+  ],
+  "nativeExecutionPerformedByReview": false,
+  "additionalCITriggeredByReview": false
+}
