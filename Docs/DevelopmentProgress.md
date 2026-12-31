@@ -1,5 +1,17 @@
 # Axiom development continuation
 
+## 附件解析修正已通过原始产物回放
+
+`9dd848b025e423ded1b71be4bfacc33161df60ba` 的 [实际 CI](https://github.com/airanluo-dot/Axiom/actions/runs/52925749662)
+通过 12 项合成控制、16 项覆盖门禁控制及原始 358 项要求检查。固定 Build 65 原始 ZIP 的 7 个文件完整读回，
+原始 Unicode 输入失败与未保存文档保持不变。[记录](Evidence/NativeUI-9dd848b-AttachmentReplay.json) 明确区分回放与原生执行。
+
+同一只读工作还独立下载并核对 `d6e714e` 的 [实际 Mac 产物](Evidence/Cloud-Student-d6e714e.zip)。
+该源码的原生输入/组合文本回归执行一项并通过；实际 UI 保留了两公式、两个交点，19 项颜色/背景探针均匹配。
+[原始截图](Evidence/NativeStudent-d6e714e-Curves.png) 已查看。完整 UI 仍在 NSSavePanel 文件名字段定位失败，没有保存或辅助程序读回。
+`5cc1db4` 的保存面板修正正在 [独立 Mac run](https://github.com/airanluo-dot/Axiom/actions/runs/52925381794) 验证。
+本分支未覆盖另一分支的编辑器实现；下一步从最新 cloud 合并已证实修复，再验证完整应用。没有发布标签或安装包。
+
 ## Build 65 原始 Mac 失败已定位，附件解析修正待验证
 
 [实际 Mac job](https://github.com/airanluo-dot/Axiom/actions/runs/52922162200/job/163844622048) 测试 `820f5017`；

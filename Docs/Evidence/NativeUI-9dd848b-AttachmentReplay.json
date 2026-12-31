@@ -1,0 +1,121 @@
+{
+  "schemaVersion": 1,
+  "sourceCommit": "9dd848b025e423ded1b71be4bfacc33161df60ba",
+  "run": 52925749662,
+  "job": 163856337033,
+  "runURL": "https://github.com/airanluo-dot/Axiom/actions/runs/52925749662",
+  "environment": "Ubuntu 24.04 / Python standard library",
+  "overall": "passed",
+  "syntheticControls": {
+    "tests": 12,
+    "failures": 0,
+    "errors": 0,
+    "nativeUIExecuted": false
+  },
+  "coverageIdentity": {
+    "requirements": 358,
+    "gateControls": 16,
+    "passed": true
+  },
+  "originalArtifactReplay": {
+    "schemaVersion": 1,
+    "scope": "Historical artifact byte replay only; no product or native UI execution.",
+    "sourceCommit": "820f5017f4d733ffaac30b8b8242f7b7f1a4ab10",
+    "sourceRun": 52922162200,
+    "sourceArtifact": 18311529429,
+    "archiveSHA256": "03985f82c8d295641ad21bcc402815ee3e0e6b94635ff87bf64febdcfc10bc68",
+    "transportReplayPassed": true,
+    "nativeUIExecutedByThisReplay": false,
+    "originalNativeUITestPassed": false,
+    "originalUIStatus": "failed",
+    "originalFailure": "WorkflowFailure(message: \"Native editor did not retain the typed Unicode expression\")",
+    "originalDocumentWasSaved": false,
+    "observedXcodeAttachmentName": "AxiomStudentUIEvidence_0_2DA54A41-0F16-4084-ABEE-6AF34134E465.json",
+    "preservedFileCount": 7,
+    "transport": {
+      "schemaVersion": 1,
+      "transport": "XCTAttachment",
+      "transportValidated": true,
+      "nativeUIStatus": "failed",
+      "scope": "Byte-preserved XCTest evidence export only; this is not a native UI acceptance result.",
+      "testIdentifier": "StudentWorkflowUITests/testTypedCurvesIntersectionsSaveAndReopen()",
+      "manifest": "Attachments/manifest.json",
+      "manifestSHA256": "2d7aee2e9aec674c40d330c870a383b9381f07ff4851bb8c7f40d32212f618f3",
+      "attachment": "Attachments/B4C62A0F-B8D6-4A06-9C94-ABBC2AF62D90.json",
+      "attachmentSHA256": "5f6e7804ee9c264121713bc1f32a6b031268dc1fecd6638848bfd6951b91b387",
+      "originalEvidenceDirectory": "/Users/runner/Library/Containers/io.github.airanluo-dot.Axiom.StudentUITests.xctrunner/Data/tmp/AxiomStudentUI-71743B6C-C969-4AD6-90C2-1BECEBD4DE8A",
+      "originalDocumentPath": "/Users/runner/Library/Containers/io.github.airanluo-dot.Axiom.StudentUITests.xctrunner/Data/tmp/AxiomStudentUI-71743B6C-C969-4AD6-90C2-1BECEBD4DE8A/Documents/StudentWorkflow.axiom",
+      "uiReceiptSHA256": "38578e6baeb33de688b39658cd668a0d6b210c2b608d843917689512db2337a3",
+      "files": [
+        {
+          "path": "00-empty-workspace-accessibility.txt",
+          "bytes": 29683,
+          "sha256": "6d7f05077bc8b30cdbc69de5f2a894e901238e3530a30ec4eba531cde5b866f4"
+        },
+        {
+          "path": "00-empty-workspace.png",
+          "bytes": 157437,
+          "sha256": "062bfea3f1fdf06ec1737704b2a09c6a560fa5098ed9d707ade982f0d7ad7d75"
+        },
+        {
+          "path": "99-final-ui-state-accessibility.txt",
+          "bytes": 38427,
+          "sha256": "3aa2c9d75a165e3d888eb16c5c12f81381ce5b6631a548724c46db48d130f5a7"
+        },
+        {
+          "path": "99-final-ui-state.png",
+          "bytes": 174911,
+          "sha256": "891f410ee5d40cab33c606db54c8121cf2adf1b537045137ef654c7b2f5fcb85"
+        },
+        {
+          "path": "UIResults.json",
+          "bytes": 1046,
+          "sha256": "38578e6baeb33de688b39658cd668a0d6b210c2b608d843917689512db2337a3"
+        },
+        {
+          "path": "failure-accessibility.txt",
+          "bytes": 38427,
+          "sha256": "db6160c4028a43a755d7ff3fa17129b5247b956ddc24119812ebb42d0910e3a7"
+        },
+        {
+          "path": "failure.png",
+          "bytes": 174931,
+          "sha256": "dae002e0cf1464ffe49a71dfd5fc53e1989cbb23b1f8f7d2813009eb66a0bd5b"
+        }
+      ]
+    }
+  },
+  "independentEditorReadback": {
+    "sourceCommit": "d6e714eaa8f24fd885739676983462035d8bfae5",
+    "sourceFingerprint": "f9c73d34cc19d868c40f172ae3bc91902825373a861596c8b212823389a8d5a5",
+    "run": 52922781618,
+    "job": 163846647056,
+    "artifact": 18312158692,
+    "bytes": 1034993,
+    "sha256": "42ce880a431d986c115ab2bb0a2911dd70ee7273b6c6fff2ffccc7b744baa008",
+    "downloadedAndHashVerified": true,
+    "archive": "Docs/Evidence/Cloud-Student-d6e714e.zip",
+    "nativeSourceEditingTest": {
+      "tests": 1,
+      "passed": 1,
+      "skipped": 0
+    },
+    "originalNativeUI": {
+      "total": 1,
+      "passed": 0,
+      "failed": 1,
+      "skipped": 0,
+      "currentStep": "save",
+      "error": "WorkflowFailure(message: \"NSSavePanel filename field could not be located\")",
+      "intersectionLabels": [
+        "交点，横坐标 -2，纵坐标 0，已证明",
+        "交点，横坐标 4，纵坐标 6，已证明"
+      ],
+      "canvasChecksPassed": 19,
+      "documentSaved": false
+    },
+    "actualPlotScreenshot": "Docs/Evidence/NativeStudent-d6e714e-Curves.png"
+  },
+  "newNativeUIExecuted": false,
+  "fullAcceptance": "pending"
+}
