@@ -24,6 +24,8 @@ jobs:
   native-recognition:
     runs-on: xcode-27
     timeout-minutes: 40
+    env:
+      AXIOM_RECOGNITION_DIAGNOSTICS: '1'
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4, pinned
       - name: Record native environment and tested source
@@ -62,7 +64,15 @@ jobs:
           AXIOM_RECOGNITION_FIXTURE_OUTPUT: artifacts/recognition
         run: |
           set -o pipefail
-          swift test --parallel --filter 'native(Formula|ImageRecognition|TwoDimensionalFixture|HandwrittenFraction)' --xunit-output artifacts/recognition-check/tests.xml 2>&1 | tee artifacts/recognition-check/swift-tests.log
+          swift test --parallel --filter 'native(Formula|ImageRecognition|TwoDimensionalFixture|HandwrittenFraction|HandwritingRasterization)' --xunit-output artifacts/recognition-check/tests.xml 2>&1 | tee artifacts/recognition-check/swift-tests.log
+      - name: Preserve independent raster result after other recognition failures
+        if: ${{ !cancelled() }}
+        env:
+          AXIOM_FORMULA_FIXTURE_DIRECTORY: artifacts/formula-model-probe/fixtures
+          AXIOM_FORMULA_RESULT_OUTPUT: artifacts/formula-recognition
+        run: |
+          set -o pipefail
+          swift test --skip-build --filter nativeHandwritingRasterizationRetainsSourceCoordinateOrientation --xunit-output artifacts/recognition-check/raster-tests.xml 2>&1 | tee artifacts/recognition-check/raster-tests.log
       - name: Preserve native process failure diagnostics
         if: always()
         run: python3 script/collect_native_crash_reports.py --since artifacts/native-crashes/job-start

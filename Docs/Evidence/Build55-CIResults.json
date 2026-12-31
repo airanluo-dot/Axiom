@@ -1,0 +1,836 @@
+{
+  "checkedAt": "2026-12-31",
+  "sourceCommit": "632438bce975256b9b384708d597e38802d0c3c0",
+  "workflow": {
+    "id": 52878383276,
+    "url": "https://github.com/airanluo-dot/Axiom/actions/runs/52878383276",
+    "status": "completed",
+    "conclusion": "failure",
+    "createdAt": "2026-12-31T01:24:53Z",
+    "updatedAt": "2026-12-31T01:47:55Z"
+  },
+  "jobs": [
+    {
+      "id": 163700768335,
+      "name": "native",
+      "status": "completed",
+      "conclusion": "failure",
+      "run_id": 52878383276,
+      "logs_url": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Run actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Confirm native SDK and version metadata",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Save verified native dependencies",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 5
+        },
+        {
+          "name": "Run actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6
+        },
+        {
+          "name": "Prepare verified offline formula model",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7
+        },
+        {
+          "name": "Save verified formula sources",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 8
+        },
+        {
+          "name": "Build actual Apple Silicon distribution",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9
+        },
+        {
+          "name": "Mathematical and document correctness",
+          "status": "completed",
+          "conclusion": "failure",
+          "number": 10
+        },
+        {
+          "name": "Preserve native process failure diagnostics",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11
+        },
+        {
+          "name": "CLI and MCP interoperability",
+          "status": "completed",
+          "conclusion": "failure",
+          "number": 12
+        },
+        {
+          "name": "Verify relocated native helpers",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13
+        },
+        {
+          "name": "Launch app process",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 14
+        },
+        {
+          "name": "Verify relocated offline formula recognition",
+          "status": "completed",
+          "conclusion": "failure",
+          "number": 15
+        },
+        {
+          "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 16
+        },
+        {
+          "name": "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 32
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 33
+        }
+      ]
+    },
+    {
+      "id": 163700769132,
+      "name": "Shared engine and protocol portability",
+      "status": "completed",
+      "conclusion": "success",
+      "run_id": 52878383276,
+      "logs_url": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Initialize containers",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Install protocol test runtime",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Run actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "Build and independently verify locked native arithmetic",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6
+        },
+        {
+          "name": "Compile and exercise shared offline modules",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7
+        },
+        {
+          "name": "Exercise actual CLI and MCP binaries",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8
+        },
+        {
+          "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9
+        },
+        {
+          "name": "Post Run actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 16
+        },
+        {
+          "name": "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 17
+        },
+        {
+          "name": "Stop containers",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 18
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 19
+        }
+      ]
+    }
+  ],
+  "archives": [
+    {
+      "path": "Docs/Evidence/Build55-Native-CI.zip",
+      "bytes": 1530122,
+      "sha256": "1daf4cb419a38c94f271278fb97d2f27cc9960e3d8c74114ff2feb25f5636f4a"
+    },
+    {
+      "path": "Docs/Evidence/Build55-Portable-CI.zip",
+      "bytes": 301563,
+      "sha256": "06decb859f05744aae18eefcbf15f6b29354a5759342c1ca932aaafae247926f"
+    },
+    {
+      "path": "Docs/Evidence/Build55-Native-Logs.zip",
+      "bytes": 132558,
+      "sha256": "9239bdf59c475b95ebf3dc818a834b68a6431ebfce34b5846d05fcd237174087"
+    }
+  ],
+  "nativeArtifactMembers": [
+    {
+      "path": ".native-math/BuildReceipt.json",
+      "bytes": 28782,
+      "sha256": "90f9206357f97a2ade558913900c16b7ee89c567d34bfb7fce31f47ececc4b4d"
+    },
+    {
+      "path": ".native-math/logs/gmp.log",
+      "bytes": 751741,
+      "sha256": "0f5a6b170d366c106978213328aaabd91a224ab117ade45637ce588762edfce9"
+    },
+    {
+      "path": ".native-math/logs/mpfr.log",
+      "bytes": 1342079,
+      "sha256": "27e70aeb4bb7ad3d2ab1087023d9398ba26e0504f9e97dde7321734b8f98b408"
+    },
+    {
+      "path": ".native-math/logs/symengine.log",
+      "bytes": 27917,
+      "sha256": "758af4c668dcaeb8e0545ee619d9396f4426a546a49bcc32be3a8a240e2a2e05"
+    },
+    {
+      "path": "artifacts/complex/ComplexHyperbolicResults.json",
+      "bytes": 187737,
+      "sha256": "b8585321932acb912ed957abc82b044cc563372759c3ae40d94e227204652d58"
+    },
+    {
+      "path": "artifacts/distribution-moments/MomentReferenceResults.json",
+      "bytes": 45034,
+      "sha256": "c6d73374e21d38c541bd49a0de8ce304587ff834470766f8b3c71c033cd08380"
+    },
+    {
+      "path": "artifacts/exact-geometry/ReferenceResults.json",
+      "bytes": 118494,
+      "sha256": "81dcc8d5c525e1f28fd1e2abaf7e54513d86de8e33a1eedf987cf6a768e03da4"
+    },
+    {
+      "path": "artifacts/formula-context/FunctionContextReferenceResults.json",
+      "bytes": 1940607,
+      "sha256": "3d706e9bd46d59a4884ab57db6074d079096bb267b36bb670c4e842c2af540d3"
+    },
+    {
+      "path": "artifacts/formula-model/compiled/Manifest.json",
+      "bytes": 6616,
+      "sha256": "1666549d65530b03e97a305fbe2ec72eb0024d3435ad7090178f51fa6fe91a2c"
+    },
+    {
+      "path": "artifacts/formula-model-probe/fixtures/handwriting-source-preparation.json",
+      "bytes": 929,
+      "sha256": "f2b36ae6b0485b4d1fb8231a2185f839cc09f606d4eeeda5ee3439411b156b36"
+    },
+    {
+      "path": "artifacts/formula-model-probe/preparation.json",
+      "bytes": 9241,
+      "sha256": "ac65aeb178734829bb235968cc0c1952135516fc24b4c34eb499be15b7ed9bdb"
+    },
+    {
+      "path": "artifacts/formula-recognition/handwriting-fraction-derived.png",
+      "bytes": 8822,
+      "sha256": "630b369637ca2dcbb0f5c0dcbbdc0b0d923ed031b56824af673ebb94fd983651"
+    },
+    {
+      "path": "artifacts/formula-recognition/handwriting-fraction.pkdrawing",
+      "bytes": 1698,
+      "sha256": "cfed52a9d76d0ecba1d3a50d1e79067038dbbfac46a146875fb52542b248cba7"
+    },
+    {
+      "path": "artifacts/formula-recognition/handwriting-fraction.rasterization.json",
+      "bytes": 1494,
+      "sha256": "1c0bdfd97c15129f543f68e98b653c2606097fc5e6b01471fa8fe8e4d471d55f"
+    },
+    {
+      "path": "artifacts/formula-recognition/handwriting-fraction.source.json",
+      "bytes": 659,
+      "sha256": "54a9e8f37d3fada1fcfe6124949a3449436d58913f75e67e40e5a1745e9ffb07"
+    },
+    {
+      "path": "artifacts/formula-recognition/handwriting-fraction.source.strokes.json",
+      "bytes": 2885,
+      "sha256": "1d6d0394b290b6b5e860cea7f7425f8660e895dbd5059a88e54a4dd6ccfbeebf"
+    },
+    {
+      "path": "artifacts/formula-recognition/resource-private-tmp-alias.json",
+      "bytes": 827,
+      "sha256": "7e1dd5110705887ae23d1af7b4d48054a072032303eadf6bc4eee8a370519cde"
+    },
+    {
+      "path": "artifacts/formula-recognition/same-size-model-corruption.failure.json",
+      "bytes": 547,
+      "sha256": "f9f68923dfaa2bf47d24b63d27509bcc24b8767cd183a2aded97b493a229b920"
+    },
+    {
+      "path": "artifacts/formula-recognition-bundle/Results.json",
+      "bytes": 241949,
+      "sha256": "6517205d8cc13f2af12e55f034f23df2ede0dfdabf3df69a8aff0fa9894712b7"
+    },
+    {
+      "path": "artifacts/linear-algebra/ScalingReferenceResults.json",
+      "bytes": 23159,
+      "sha256": "f9ab0853b3e4ad44e244e27d8f2d247f32ecac85c0ee49b71f8af47cc9188677"
+    },
+    {
+      "path": "artifacts/native-bundle/RelocationResults.json",
+      "bytes": 1213759,
+      "sha256": "1187c827f1626433445c83eb70cea2e9ec2f256474f5adceaf03aac4d57ced89"
+    },
+    {
+      "path": "artifacts/native-crashes/ReportManifest.json",
+      "bytes": 306,
+      "sha256": "348fc1074637072c62d4f0cdedd72c2078e6d2373a32d008d58f49d37ed03f4e"
+    },
+    {
+      "path": "artifacts/native-crashes/job-start",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "artifacts/native-math/IndependentReferenceResults.json",
+      "bytes": 741,
+      "sha256": "f0cfc617d45be6313416ea38f0d7203ad1c72adb844ae65ccf8967787cb46c90"
+    },
+    {
+      "path": "artifacts/native-tests.xml",
+      "bytes": 143158,
+      "sha256": "0492e8a0fcc703cdd1384c66dafd9dc794f72f57bdf6e6781b43dc5c4695e6e1"
+    },
+    {
+      "path": "artifacts/precision/BoundaryReferenceResults.json",
+      "bytes": 113076,
+      "sha256": "7d91f898d9964e45a5535707be3e9ba69c60263c9fcfe9c62d842c2293cd8e39"
+    },
+    {
+      "path": "artifacts/protocol/InterfaceResults.json",
+      "bytes": 115830,
+      "sha256": "d388638fd949bab1d76c57ca5aa633aaa1563ce9700378a967017e77a1030996"
+    },
+    {
+      "path": "artifacts/recognition/handwriting-fraction.result.json",
+      "bytes": 8126,
+      "sha256": "c4da6020dd4abe2cb478919d78f291921e42be22b215da4ca98a8ad103c3efd5"
+    },
+    {
+      "path": "artifacts/recognition/handwriting-fraction.strokes.json",
+      "bytes": 2885,
+      "sha256": "1d6d0394b290b6b5e860cea7f7425f8660e895dbd5059a88e54a4dd6ccfbeebf"
+    },
+    {
+      "path": "artifacts/recognition/printed-text.png",
+      "bytes": 24689,
+      "sha256": "05334433d1ba305e35ed2c2b47e4ce0134aba754458002d71593a36c9bb5cc1b"
+    },
+    {
+      "path": "artifacts/recognition/printed-two-dimensional.png",
+      "bytes": 21719,
+      "sha256": "8dc82cc50fb3b01423b4d2b3a6de5878eb5feb5bdfb4942fb7ede13dfd273ef7"
+    },
+    {
+      "path": "artifacts/recognized-latex/ReferenceResults.json",
+      "bytes": 29021,
+      "sha256": "c335099fdf9420ea84fff010053838bee529276d8d33ad2030647305e6727e04"
+    },
+    {
+      "path": "artifacts/rendering/coincident-parameter-opaque.json",
+      "bytes": 584,
+      "sha256": "3cd5636f64e197c2395867ca62c5b4395280836405ea2cebcbb9f1ddac4d9d92"
+    },
+    {
+      "path": "artifacts/rendering/coincident-parameter-opaque.png",
+      "bytes": 434,
+      "sha256": "d97b04e1579dc31d097c533b53d67836e797d3281173519bd7a5da79703a7074"
+    },
+    {
+      "path": "artifacts/rendering/coincident-parameter-translucent.json",
+      "bytes": 642,
+      "sha256": "ef2667d2646b03c314b8e8bd427e8746cbdf3cbaa0e659103e47e3d427bc58fd"
+    },
+    {
+      "path": "artifacts/rendering/coincident-parameter-translucent.png",
+      "bytes": 434,
+      "sha256": "5a8796f86a51123a3134427cd52222d9bb3e06d92d7cf8af7757ee34b22d755d"
+    },
+    {
+      "path": "artifacts/rendering/radical-overscan-fraction-30-display.png",
+      "bytes": 16955,
+      "sha256": "cc925ff968b14bd1f3156d9978425db6b23c5ba4c7d7b896297d004670bc25bd"
+    },
+    {
+      "path": "artifacts/rendering/radical-overscan-fraction-30-inline.png",
+      "bytes": 16954,
+      "sha256": "bbb84d6b0acf357dfdfcb405f9cfb369cc3bc0fa5d49d0ef8d5a0f00107868bf"
+    },
+    {
+      "path": "artifacts/rendering/radical-overscan-fraction-48-display.png",
+      "bytes": 24558,
+      "sha256": "d5fae2b335f1d7e5d33e05ade44e92d3cd0743c3bd62dd4b262ae3578d1498d5"
+    },
+    {
+      "path": "artifacts/rendering/radical-overscan-fraction-48-inline.png",
+      "bytes": 24572,
+      "sha256": "efefceabbd02451777f4c96c21d2cee8f09bd8264dc1324307a2c44c6579a800"
+    },
+    {
+      "path": "artifacts/rendering/radical-overscan-high-30-display.png",
+      "bytes": 13725,
+      "sha256": "5b3dac8f73613a2f3875293259c60bc24533618c5e94afd4e254a1e368ef84b8"
+    },
+    {
+      "path": "artifacts/rendering/radical-overscan-high-30-inline.png",
+      "bytes": 13742,
+      "sha256": "ad2b335e5e5fc471a8efcfa57f1baaeb4751a8b0ffb2a273a1145ab9267796ec"
+    },
+    {
+      "path": "artifacts/rendering/radical-overscan-high-48-display.png",
+      "bytes": 18854,
+      "sha256": "483cbe26a6cd5f1e8b5797f209471547019d0663f7ad1b1147040d4900daa71a"
+    },
+    {
+      "path": "artifacts/rendering/radical-overscan-high-48-inline.png",
+      "bytes": 18890,
+      "sha256": "b38d399a6d3ca6ed1a5c2c06bee69ffa6fa4c1dc4200d5d013f00f6954fa5465"
+    },
+    {
+      "path": "artifacts/rendering/radical-overscan-nested-30-display.png",
+      "bytes": 16656,
+      "sha256": "914349ea9b2b4b822c6be11395cb2bcfa7c2398b25dc50d676b213d249311a48"
+    },
+    {
+      "path": "artifacts/rendering/radical-overscan-nested-30-inline.png",
+      "bytes": 16570,
+      "sha256": "d64a90feedfca144269a96eb84fa3702ae28bb11c95ba8350959259395e5a6ec"
+    },
+    {
+      "path": "artifacts/rendering/radical-overscan-nested-48-display.png",
+      "bytes": 23674,
+      "sha256": "a15808b4d84ec5acd71e4fb474076e8ad542e4cea671acd20dd888a690dc85e9"
+    },
+    {
+      "path": "artifacts/rendering/radical-overscan-nested-48-inline.png",
+      "bytes": 23720,
+      "sha256": "e62d622e7b00182adbcedc4378fe2c57094e5a1290491fc5da3226f4dba0999c"
+    },
+    {
+      "path": "artifacts/rendering/radical-overscan-simple-30-display.png",
+      "bytes": 12725,
+      "sha256": "f578b0c3ecb65de3851a892260482082b6f999b065afba5bd4b1597dec8ee8cd"
+    },
+    {
+      "path": "artifacts/rendering/radical-overscan-simple-30-inline.png",
+      "bytes": 12748,
+      "sha256": "c1a568c92f9050309e2deb6c6947e19135a8f38a4bae56617b5666f5724606f2"
+    },
+    {
+      "path": "artifacts/rendering/radical-overscan-simple-48-display.png",
+      "bytes": 17192,
+      "sha256": "c09b13a2c2fe49a3453f602c53a147552bd4a6da1e865cf215e5e7220776fa8f"
+    },
+    {
+      "path": "artifacts/rendering/radical-overscan-simple-48-inline.png",
+      "bytes": 17233,
+      "sha256": "4359e1bc94377828e973262efabb75da91e66c6ec58b64d982572ab951302646"
+    },
+    {
+      "path": "artifacts/rendering/radical-overscan-wide-30-display.png",
+      "bytes": 14726,
+      "sha256": "f8ab54ef7dfd041521568e69dd6365308447f8c9c6c2fd3aaaddfd6bc2912cb4"
+    },
+    {
+      "path": "artifacts/rendering/radical-overscan-wide-30-inline.png",
+      "bytes": 14719,
+      "sha256": "a893824d9819d64c55ebec6f25c8b43653cba6c8974ba45286493d4437738914"
+    },
+    {
+      "path": "artifacts/rendering/radical-overscan-wide-48-display.png",
+      "bytes": 20481,
+      "sha256": "dc59bf7ae30ae5b80030f0f3c3addc8d761ce659387ebb9c98e63ba46c9da865"
+    },
+    {
+      "path": "artifacts/rendering/radical-overscan-wide-48-inline.png",
+      "bytes": 20463,
+      "sha256": "ddbdb22d655de6f8c10b475f1269d21ff94a2586c1cb4b7fa22520239f8e2594"
+    },
+    {
+      "path": "artifacts/rendering/swiftmath-cases.png",
+      "bytes": 15295,
+      "sha256": "653c75f32eedd288681e1f0832e158a8795f09673f311f1bf6df346813a3344f"
+    },
+    {
+      "path": "artifacts/rendering/swiftmath-fraction.png",
+      "bytes": 1755,
+      "sha256": "b7b294f27d5e0f97a760b09edae41682670f792f62304849b7000a120765834a"
+    },
+    {
+      "path": "artifacts/rendering/swiftmath-indexed-root.png",
+      "bytes": 3426,
+      "sha256": "e60c188f1eabd7ead5e56164e8319ec8c70eed36ca1374668a289419fc2c6c6c"
+    },
+    {
+      "path": "artifacts/rendering/swiftmath-matrix.png",
+      "bytes": 4267,
+      "sha256": "1e956d06ca429f21dbca40b254a1bc10bf820aa636f6bd992ba013ed1c72ab77"
+    },
+    {
+      "path": "artifacts/rendering/swiftmath-note-attachment.png",
+      "bytes": 12023,
+      "sha256": "9b8013ad837f197b3335c44bd709a2c136816008a9606907e29242ac1406f309"
+    },
+    {
+      "path": "artifacts/rendering/swiftmath-scripts.png",
+      "bytes": 2578,
+      "sha256": "f865288976910f7b8d02b210f80eb1820b1a505960370a3d787e6ee5d71f8638"
+    },
+    {
+      "path": "artifacts/rendering/swiftmath-unicode.png",
+      "bytes": 9273,
+      "sha256": "528b41696914d2218c2956869c6646e0c90b99806c9f304c2107c9cd09f8ef1f"
+    },
+    {
+      "path": "artifacts/rendering/testLiteralPDFTextPreservesUnderscoresUnicodeAndLogicalOrder__.json",
+      "bytes": 8044,
+      "sha256": "d0b58ecc1f4eddc1c7edd4c81eca54dee3a1e0f3e2035374311f0a8bd8c6010c"
+    },
+    {
+      "path": "artifacts/rendering/testLiteralPDFTextPreservesUnderscoresUnicodeAndLogicalOrder__.pdf",
+      "bytes": 19052,
+      "sha256": "ce9344ab3ff1ed0bb63be7dd77a4db3b27e954f076c0d69c2559d593bc941c8c"
+    },
+    {
+      "path": "artifacts/rendering/testLiteralPDFTextPreservesUnderscoresUnicodeAndLogicalOrder__.png",
+      "bytes": 30503,
+      "sha256": "096710218771ae0e060fa7accf6d69721e789b05c67bb489defc5668b17b2896"
+    },
+    {
+      "path": "artifacts/rendering/testMathNotesPaginateAndRetainMalformedSourceAndSurroundingText__.json",
+      "bytes": 310424,
+      "sha256": "94b83cf8e57d23e03d724d4527fd5324b134feb907e0a6c3a129d883feb528ae"
+    },
+    {
+      "path": "artifacts/rendering/testMathNotesPaginateAndRetainMalformedSourceAndSurroundingText__.pdf",
+      "bytes": 193184,
+      "sha256": "773f6b5ca93537d0d0c2e9e093dc34e1e88f63d068ebfee40e49e25289f0bb05"
+    },
+    {
+      "path": "artifacts/rendering/testMathNotesPaginateAndRetainMalformedSourceAndSurroundingText__.png",
+      "bytes": 91173,
+      "sha256": "f07a8cddd7056889d308637b9b4857a7dc79b300aa1be8d6956578a972bc624e"
+    },
+    {
+      "path": "artifacts/rendering/testNativeRewritePreservesEveryPixelImageAndPageWhileMakingUnicodeSearchable__.json",
+      "bytes": 7161,
+      "sha256": "467bc69a836cb42d794534106d223ad2f0e51329a6dfb1710e41ef5f0652d4af"
+    },
+    {
+      "path": "artifacts/rendering/testNativeRewritePreservesEveryPixelImageAndPageWhileMakingUnicodeSearchable__.pdf",
+      "bytes": 38944,
+      "sha256": "0cce621ae39b5927c0fff43c1493b41de956d32049d0a60fbdf73489bc294510"
+    },
+    {
+      "path": "artifacts/rendering/testNativeRewritePreservesEveryPixelImageAndPageWhileMakingUnicodeSearchable__.png",
+      "bytes": 30415,
+      "sha256": "02101c4937b2647f23f3e70ebf6333c3c29dece9360bd2d30de1a7e8a1432abf"
+    },
+    {
+      "path": "artifacts/rendering/testOversizedMatrixKeepsCompleteSourceWithVisibleDiagnostic__.json",
+      "bytes": 224062,
+      "sha256": "5ae48e2c8be5dbbc2167cf0290549f50d6c034940fc81f21aef0288f9bbe3259"
+    },
+    {
+      "path": "artifacts/rendering/testOversizedMatrixKeepsCompleteSourceWithVisibleDiagnostic__.pdf",
+      "bytes": 31862,
+      "sha256": "f1d087a95106d5005a793c6e6eaa9962012dc26942d9b2293b44bd6d75686714"
+    },
+    {
+      "path": "artifacts/rendering/testOversizedMatrixKeepsCompleteSourceWithVisibleDiagnostic__.png",
+      "bytes": 90584,
+      "sha256": "010381480a4bacd70699ae4bc4b1f2c5ebd578c2244bfbdbaeba306fa060c061"
+    },
+    {
+      "path": "artifacts/rendering/testPDFMatrixAndCasesUseRealRowsAndColumns__.json",
+      "bytes": 9622,
+      "sha256": "b4b130065cf126b2c9156ac1462ff43e39d5297b755239a686adf64483dc485e"
+    },
+    {
+      "path": "artifacts/rendering/testPDFMatrixAndCasesUseRealRowsAndColumns__.pdf",
+      "bytes": 34248,
+      "sha256": "46c602f6366c91401f553526471c48d281052d8c2c75f385a8972319f2aa8b22"
+    },
+    {
+      "path": "artifacts/rendering/testPDFMatrixAndCasesUseRealRowsAndColumns__.png",
+      "bytes": 31647,
+      "sha256": "e58ba4fa9a087ac9f69abde771c1ce6f0eed9ab3cbe7fe89d7bcf10f2504d554"
+    },
+    {
+      "path": "artifacts/rendering/testPDFPlacesFractionAndScriptsAtMathematicalPositions__.json",
+      "bytes": 5096,
+      "sha256": "d9efe125b5afd2914cd338f5248bf816f6693c6d63021c30366af76c26144dd1"
+    },
+    {
+      "path": "artifacts/rendering/testPDFPlacesFractionAndScriptsAtMathematicalPositions__.pdf",
+      "bytes": 21195,
+      "sha256": "3c6fd8640a8cba23b3e44709c5809bc98feae8da1911a00d840f972eb7ad59f6"
+    },
+    {
+      "path": "artifacts/rendering/testPDFPlacesFractionAndScriptsAtMathematicalPositions__.png",
+      "bytes": 28629,
+      "sha256": "0062481ea4b3b4c9f93538fecd1d836b86928033c458b46f4862c16e6510b9e8"
+    },
+    {
+      "path": "artifacts/rendering/testPDFRendersWholeDocumentAcrossPagesAndWrapsLongText__.json",
+      "bytes": 592976,
+      "sha256": "a175f3e01031b80b8c94a41c8bab709541b006cbd0905b46ee0178cab206ba45"
+    },
+    {
+      "path": "artifacts/rendering/testPDFRendersWholeDocumentAcrossPagesAndWrapsLongText__.pdf",
+      "bytes": 517096,
+      "sha256": "8bb67662af066df34cf6a795b1ae1dcef1cb9c45e4b887c91a6a50f92f684ddc"
+    },
+    {
+      "path": "artifacts/rendering/testPDFRendersWholeDocumentAcrossPagesAndWrapsLongText__.png",
+      "bytes": 157903,
+      "sha256": "6618e48980f4be549b4e2045149fd62158ecff474d51ed26e80dd2141daab131"
+    },
+    {
+      "path": "artifacts/rendering/testPNGEncodesVectorTypesettingAndDynamicMatrixNote__.json",
+      "bytes": 11663,
+      "sha256": "8988ce0c627a1c877f1d613b27e7ccbc73da3ac0e7bef569f560b6e4b33a3d4f"
+    },
+    {
+      "path": "artifacts/rendering/testPNGEncodesVectorTypesettingAndDynamicMatrixNote__.pdf",
+      "bytes": 27102,
+      "sha256": "738744fa87ff01023a6bbeb009976dd9d2dd005506671c16c2572168a5bb94ea"
+    },
+    {
+      "path": "artifacts/rendering/testPNGEncodesVectorTypesettingAndDynamicMatrixNote__.png",
+      "bytes": 34235,
+      "sha256": "16d41cec84d29071d966527b9e8b2d2298b3849ad13cf04be905cfcf1a4205df"
+    },
+    {
+      "path": "artifacts/rendering/testSystemFontRunNormalizationKeepsPixelsAndSearchableTokens__.json",
+      "bytes": 7241,
+      "sha256": "d21bdbae156cfbaecc4b6db7a7b4fd0665b80cc761bb461436a470cb0ecbe302"
+    },
+    {
+      "path": "artifacts/rendering/testSystemFontRunNormalizationKeepsPixelsAndSearchableTokens__.pdf",
+      "bytes": 29014,
+      "sha256": "67217ceb59f7b8a9f132413b2c41c7d13a28f5fd17de48d3d264d5d44316692f"
+    },
+    {
+      "path": "artifacts/rendering/testSystemFontRunNormalizationKeepsPixelsAndSearchableTokens__.png",
+      "bytes": 30325,
+      "sha256": "e2f7730c143bd43bad8da56173a9682f10c5cd1c965a1aabe4ce7668660f89fc"
+    },
+    {
+      "path": "artifacts/rendering/testSystemFontRunNormalizationKeepsPixelsAndSearchableTokens___original.json",
+      "bytes": 8590,
+      "sha256": "993bf803a884532ccc3fd339d321b4bfe6dce70715ee34c70b435b3449bda572"
+    },
+    {
+      "path": "artifacts/rendering/testSystemFontRunNormalizationKeepsPixelsAndSearchableTokens___original.pdf",
+      "bytes": 20314,
+      "sha256": "a48002eba0040da25b2a2819841aaa5e04c4fd25f765f0195817568b095d5078"
+    },
+    {
+      "path": "artifacts/rendering/testSystemFontRunNormalizationKeepsPixelsAndSearchableTokens___original.png",
+      "bytes": 30325,
+      "sha256": "e2f7730c143bd43bad8da56173a9682f10c5cd1c965a1aabe4ce7668660f89fc"
+    },
+    {
+      "path": "artifacts/scope-boundaries/ReferenceResults.json",
+      "bytes": 338472,
+      "sha256": "f9e3e9f2009787da68cce61e2a494733e655dc4e6e60573dc237ff5313cef694"
+    }
+  ],
+  "portableArtifactMembers": [
+    {
+      "path": ".native-math/BuildReceipt.json",
+      "bytes": 28566,
+      "sha256": "8dbeb2fc798295c224fe63032d923369f6815684dc569a6828a77f9097e9cb8b"
+    },
+    {
+      "path": ".native-math/logs/gmp.log",
+      "bytes": 622954,
+      "sha256": "a24df17f46a6a81f8851cf8232cffd637984559b05de688642930c727e1f0a33"
+    },
+    {
+      "path": ".native-math/logs/mpfr.log",
+      "bytes": 1313378,
+      "sha256": "e5157479a141172bb0b3d125be79ec001c792197cce98bc9f15df54e00ff410b"
+    },
+    {
+      "path": ".native-math/logs/symengine.log",
+      "bytes": 27109,
+      "sha256": "5b160f6c6a73d9e86e6e405306cb67380bdb38c547910d72ab67ad37436acdc0"
+    },
+    {
+      "path": "artifacts/complex/ComplexHyperbolicResults.json",
+      "bytes": 188483,
+      "sha256": "6c34797444aa3f351786e31ced12552e2dbf1c6a3006c06f98801121feb2078f"
+    },
+    {
+      "path": "artifacts/coverage/CoverageGateResults.json",
+      "bytes": 11002,
+      "sha256": "5366ecc2161ae2cc9ad600b245334b2cb4086bd0927f8010c067e1741162f774"
+    },
+    {
+      "path": "artifacts/distribution-moments/MomentReferenceResults.json",
+      "bytes": 45034,
+      "sha256": "8a6d6709654c1b3d7c0ba0d8a2d02626c863e62c26e88c18f74b2690315c26c4"
+    },
+    {
+      "path": "artifacts/exact-geometry/ReferenceResults.json",
+      "bytes": 118485,
+      "sha256": "5e2c5c5932daf788c96b358b0c939464810cc1fae0cbad076484dc3a5ab7ab42"
+    },
+    {
+      "path": "artifacts/formula-context/FunctionContextReferenceResults.json",
+      "bytes": 1938255,
+      "sha256": "036a25a541e8bb3ddca2b1bc57f6f46943d045ab8956ffc3c2b3b3889fe8f12c"
+    },
+    {
+      "path": "artifacts/linear-algebra/ScalingReferenceResults.json",
+      "bytes": 23217,
+      "sha256": "5c2b4245634d13458aebe2287c0770b3b65a295043ca461c731fcdf640da5033"
+    },
+    {
+      "path": "artifacts/list-control-reference/ReferenceResults.json",
+      "bytes": 141455,
+      "sha256": "8569c53822c9c9e344b0664d7e45d6bfcbf76cd403ede18a5c3601a4d3c36995"
+    },
+    {
+      "path": "artifacts/native-math/IndependentReferenceResults.json",
+      "bytes": 724,
+      "sha256": "2f5acd9062f4f471847a37b91205175286c0a21a9f99c8f41d14c3c7c139e1fd"
+    },
+    {
+      "path": "artifacts/portable-tests-swift-testing.xml",
+      "bytes": 8124,
+      "sha256": "2ad4b86e4391a1efd374389131a8ba2df5c13d5931547d91831c6df3d7217996"
+    },
+    {
+      "path": "artifacts/portable-tests.xml",
+      "bytes": 138432,
+      "sha256": "81100d39d3ff79fcf44f0cd03964fca39c2e6c9c24ccbfa396cafd4a0195ba12"
+    },
+    {
+      "path": "artifacts/precision/BoundaryReferenceResults.json",
+      "bytes": 113076,
+      "sha256": "7d91f898d9964e45a5535707be3e9ba69c60263c9fcfe9c62d842c2293cd8e39"
+    },
+    {
+      "path": "artifacts/protocol/InterfaceResults.json",
+      "bytes": 115830,
+      "sha256": "8138d093843c5c932ac2aa41db1449da5d7757b84069fa810eafd0a28063acb8"
+    },
+    {
+      "path": "artifacts/recognized-latex/ReferenceResults.json",
+      "bytes": 29021,
+      "sha256": "c9218c45c2b4922b8e38f5af3c03db1d86b6f893b61ae223969274eef0ed73f5"
+    },
+    {
+      "path": "artifacts/scope-boundaries/ReferenceResults.json",
+      "bytes": 338472,
+      "sha256": "37d6427ad977139a4699e872306dfbee1df9b747a2b7edd2307a9bd41856267a"
+    }
+  ],
+  "summary": {
+    "portable": "864 XCTest and 58 Swift Testing passed; all original protocol checks including 32 list controls per CLI/MCP passed.",
+    "native": "Build, relocation, launch and printed-image formula recognition passed within the recorded bounds. Native test/complex/reference and handwriting checks failed.",
+    "printedImageCount": 6,
+    "printedProtocolChecks": {
+      "passed": 12,
+      "total": 12
+    },
+    "printedMathChecks": {
+      "passed": 20,
+      "total": 20
+    },
+    "singleFormulaSampleCount": 4,
+    "drawingRecognitionChecks": {
+      "passed": 0,
+      "total": 2
+    },
+    "drawingMathChecks": "not run after actual recognition process failures",
+    "complexNative": {
+      "passed": 75,
+      "total": 77
+    },
+    "complexCLI": {
+      "passed": 72,
+      "total": 74
+    },
+    "complexMCP": {
+      "passed": 72,
+      "total": 74
+    },
+    "diagnosticReportsCollected": 0,
+    "physicalAcceptance": "not-established",
+    "generalOCRAcceptance": "not-established",
+    "outdatedDocumentCorrected": "Build55 DevelopmentProgress claimed no native result yet; workflow52878383276 completed failure on2026-12-31T01:47:55Z."
+  }
+}

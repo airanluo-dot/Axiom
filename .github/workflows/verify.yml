@@ -11,6 +11,9 @@ permissions:
 jobs:
   portable-core:
     name: Shared engine and protocol portability
+    defaults:
+      run:
+        shell: bash
     concurrency:
       group: axiom-portable-${{ github.ref }}
       cancel-in-progress: true
@@ -37,24 +40,17 @@ jobs:
           python3 script/test_coverage_gate.py
           swift --version
           mkdir -p artifacts
-          swift test --parallel --xunit-output artifacts/portable-tests.xml
+          set -o pipefail
+          swift test --parallel --xunit-output artifacts/portable-tests.xml 2>&1 | tee artifacts/portable-swift-tests.log
       - name: Exercise actual CLI and MCP binaries
         run: |
-          python3 script/test_interfaces.py
-          python3 script/test_precision_reference.py
-          python3 script/test_linear_algebra_reference.py
-          python3 script/test_distribution_moments_reference.py
-          python3 script/test_formula_context_reference.py
-          python3 script/test_recognized_latex_reference.py
-          python3 script/test_scope_boundary_reference.py
-          python3 script/test_exact_geometry_reference.py
-          python3 script/test_complex_hyperbolic_reference.py
-          python3 script/test_list_control_reference.py
+          python3 script/run_reference_checks.py
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4, pinned
         if: always()
         with:
           name: Axiom-core-evidence-${{ github.sha }}
           path: |
+            artifacts/portable-swift-tests.log
             artifacts/portable-tests.xml
             artifacts/portable-tests-swift-testing.xml
             artifacts/coverage/CoverageGateResults.json
@@ -62,12 +58,18 @@ jobs:
             artifacts/precision/BoundaryReferenceResults.json
             artifacts/linear-algebra/ScalingReferenceResults.json
             artifacts/protocol/InterfaceResults.json
+            artifacts/protocol/ReferenceSuiteResults.json
+            artifacts/protocol/reference-logs/
+            artifacts/arc-intersections/ReferenceResults.json
+            artifacts/list-control-shape/ReferenceResults.json
             artifacts/distribution-moments/MomentReferenceResults.json
             artifacts/formula-context/FunctionContextReferenceResults.json
             artifacts/recognized-latex/ReferenceResults.json
             artifacts/scope-boundaries/ReferenceResults.json
             artifacts/exact-geometry/ReferenceResults.json
             artifacts/complex/ComplexHyperbolicResults.json
+            artifacts/complex/ComplexElementaryResults.json
+            artifacts/student-workflow/
             artifacts/list-control-reference/ReferenceResults.json
             .native-math/BuildReceipt.json
             .native-math/logs/
@@ -78,6 +80,8 @@ jobs:
     # job immediately; both jobs remain required evidence for acceptance.
     runs-on: xcode-27
     timeout-minutes: 40
+    env:
+      AXIOM_RECOGNITION_DIAGNOSTICS: '1'
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4, pinned
       - uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4, pinned
@@ -142,23 +146,24 @@ jobs:
           AXIOM_RENDER_FIXTURE_OUTPUT: artifacts/rendering
         run: |
           mkdir -p artifacts
-          swift test --parallel --xunit-output artifacts/native-tests.xml
+          set -o pipefail
+          swift test --parallel --xunit-output artifacts/native-tests.xml 2>&1 | tee artifacts/native-swift-tests.log
+      - name: Isolate native pen conversion and rasterization
+        if: ${{ !cancelled() && steps.native-environment.outcome == 'success' }}
+        env:
+          AXIOM_FORMULA_FIXTURE_DIRECTORY: artifacts/formula-model-probe/fixtures
+          AXIOM_FORMULA_RESULT_OUTPUT: artifacts/formula-recognition
+        run: |
+          mkdir -p artifacts/recognition-check
+          set -o pipefail
+          swift test --skip-build --filter nativeHandwritingRasterizationRetainsSourceCoordinateOrientation --xunit-output artifacts/recognition-check/raster-tests.xml 2>&1 | tee artifacts/recognition-check/raster-tests.log
       - name: Preserve native process failure diagnostics
         if: ${{ always() && steps.native-environment.outcome == 'success' }}
         run: python3 script/collect_native_crash_reports.py --since artifacts/native-crashes/job-start
       - name: CLI and MCP interoperability
         if: ${{ !cancelled() && steps.native-environment.outcome == 'success' }}
         run: |
-          python3 script/test_interfaces.py
-          python3 script/test_precision_reference.py
-          python3 script/test_linear_algebra_reference.py
-          python3 script/test_distribution_moments_reference.py
-          python3 script/test_formula_context_reference.py
-          python3 script/test_recognized_latex_reference.py
-          python3 script/test_scope_boundary_reference.py
-          python3 script/test_exact_geometry_reference.py
-          python3 script/test_complex_hyperbolic_reference.py
-          python3 script/test_list_control_reference.py
+          python3 script/run_reference_checks.py
       - name: Verify relocated native helpers
         id: relocation
         if: ${{ !cancelled() && steps.distribution.outcome == 'success' }}
@@ -173,11 +178,20 @@ jobs:
       - name: Verify relocated offline formula recognition
         if: ${{ !cancelled() && steps.distribution.outcome == 'success' }}
         run: python3 script/test_formula_recognition_bundle.py dist/Axiom.app --output artifacts/formula-recognition-bundle/Results.json
+      - name: Isolate packaged handwriting failures and retain stopped stacks
+        if: ${{ !cancelled() && steps.distribution.outcome == 'success' }}
+        run: python3 script/diagnose_native_handwriting.py dist/Axiom.app --output artifacts/handwriting-diagnostics
+      - name: Preserve final native and helper process failure diagnostics
+        if: ${{ always() && steps.native-environment.outcome == 'success' }}
+        run: python3 script/collect_native_crash_reports.py --since artifacts/native-crashes/job-start
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4, pinned
         if: always()
         with:
           name: Axiom-native-evidence-${{ github.sha }}
           path: |
+            artifacts/native-swift-tests.log
+            artifacts/recognition-check/
+            artifacts/handwriting-diagnostics/
             artifacts/native-tests.xml
             artifacts/native-tests-swift-testing.xml
             artifacts/native-crashes/
@@ -192,12 +206,18 @@ jobs:
             artifacts/precision/BoundaryReferenceResults.json
             artifacts/linear-algebra/ScalingReferenceResults.json
             artifacts/protocol/InterfaceResults.json
+            artifacts/protocol/ReferenceSuiteResults.json
+            artifacts/protocol/reference-logs/
+            artifacts/arc-intersections/ReferenceResults.json
+            artifacts/list-control-shape/ReferenceResults.json
             artifacts/distribution-moments/MomentReferenceResults.json
             artifacts/formula-context/FunctionContextReferenceResults.json
             artifacts/recognized-latex/ReferenceResults.json
             artifacts/scope-boundaries/ReferenceResults.json
             artifacts/exact-geometry/ReferenceResults.json
             artifacts/complex/ComplexHyperbolicResults.json
+            artifacts/complex/ComplexElementaryResults.json
+            artifacts/student-workflow/
             artifacts/list-control-reference/ReferenceResults.json
             artifacts/native-math/IndependentReferenceResults.json
             .native-math/BuildReceipt.json

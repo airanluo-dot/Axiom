@@ -27,7 +27,7 @@ The source checkpoints are `a360d261bc350e1077dae5836ea5da101c6a9b34` and
 `f3ce3858215469badc19b7a9c426f4aafaf6c072`. These are local branch commit IDs;
 the integration branch uses cherry-picked commits and records its own evidence.
 The new CLI/MCP reference suite below has a real failing Build 55 baseline;
-its post-fix run is still pending at this checkpoint. No native UI, complete
+its post-fix run now passes all seven cases through each actual interface, with no verification issues. Final source evidence is indexed in `Evidence/Build56-ReferenceResults.json`. No native UI, complete
 list-plotting acceptance or first-Beta acceptance is claimed.
 
 ## Implementation

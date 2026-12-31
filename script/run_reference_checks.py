@@ -1,0 +1,80 @@
+#!/usr/bin/env python3
+"""Run every independent executable reference suite and retain each outcome.
+
+A failed mathematical suite still fails this command, but does not prevent the
+remaining independent suites from producing evidence for the same source.
+"""
+from datetime import datetime, timezone
+import hashlib
+import json
+from pathlib import Path
+import subprocess
+import sys
+import time
+import uuid
+
+from release_gate import source_fingerprint
+from test_formula_context_reference import git_metadata
+from version import ROOT, version
+
+
+SUITES = (
+    'test_interfaces.py',
+    'test_precision_reference.py',
+    'test_linear_algebra_reference.py',
+    'test_distribution_moments_reference.py',
+    'test_formula_context_reference.py',
+    'test_recognized_latex_reference.py',
+    'test_scope_boundary_reference.py',
+    'test_exact_geometry_reference.py',
+    'test_complex_hyperbolic_reference.py',
+    'test_complex_elementary_reference.py',
+    'test_list_control_reference.py',
+    'test_conditional_component_shapes.py',
+    'test_arc_intersections_reference.py',
+    'test_student_workflow.py',
+)
+
+
+def main():
+    directory = ROOT / 'artifacts/protocol/reference-logs'
+    directory.mkdir(parents=True, exist_ok=True)
+    run_identifier = uuid.uuid4().hex
+    receipt = {
+        'schemaVersion': 1,
+        'startedAt': datetime.now(timezone.utc).isoformat(),
+        'sourceCommit': git_metadata('rev-parse', 'HEAD'),
+        'sourceFingerprint': source_fingerprint(),
+        'version': version(),
+        'worktreeChanges': git_metadata('status', '--porcelain').splitlines(),
+        'results': [],
+        'scope': 'Independent actual executable checks; not native UI or complete feature acceptance.',
+    }
+    for name in SUITES:
+        log = directory / (Path(name).stem + '.log')
+        command = [sys.executable, str(ROOT / 'script' / name)]
+        if name == 'test_student_workflow.py':
+            command += ['--output', str(ROOT / 'artifacts/student-workflow/runs' / run_identifier)]
+        began = time.monotonic()
+        with log.open('w') as stream:
+            result = subprocess.run(command, cwd=ROOT, stdout=stream, stderr=subprocess.STDOUT)
+        entry = {
+            'script': 'script/' + name,
+            'command': command,
+            'exitCode': result.returncode,
+            'elapsedSeconds': time.monotonic() - began,
+            'log': str(log.relative_to(ROOT)),
+            'logSHA256': hashlib.sha256(log.read_bytes()).hexdigest(),
+        }
+        receipt['results'].append(entry)
+        print(name + ': exit ' + str(result.returncode), flush=True)
+        if result.returncode != 0:
+            print('\n'.join(log.read_text(errors='replace').splitlines()[-30:]), flush=True)
+    receipt['finishedAt'] = datetime.now(timezone.utc).isoformat()
+    receipt['passed'] = all(item['exitCode'] == 0 for item in receipt['results'])
+    (directory.parent / 'ReferenceSuiteResults.json').write_text(json.dumps(receipt, indent=2) + '\n')
+    return 0 if receipt['passed'] else 1
+
+
+if __name__ == '__main__':
+    raise SystemExit(main())

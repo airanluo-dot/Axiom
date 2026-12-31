@@ -1,6 +1,6 @@
 {
   "target": "v0.1.0-beta.1",
-  "referenceDate": "2026-12-30",
+  "referenceDate": "2026-12-31",
   "scopePolicy": "All rows remain mandatory for the same complete first Beta. Source presence is not acceptance.",
   "requirements": [
     {
@@ -91,7 +91,7 @@
       "module": "AxiomMath",
       "source": "Docs/ProductRequirements.md",
       "implementation": "partial",
-      "automatedVerification": "partial_pass",
+      "automatedVerification": "failed",
       "acceptance": "pending",
       "evidence": [
         {
@@ -107,6 +107,19 @@
           "referenceResults": "Docs/Evidence/Build53-ReferenceResults.json",
           "testSource": "Tests/AxiomMathTests/ComplexHyperbolicTests.swift",
           "scope": "Platform C99 complex hyperbolic operations, principal branch/signed zero, representable extreme values, aliases, real/high-precision contract and cancellation. Fixed native77+11 controls and actual CLI/MCP74 cases passed; Apple runtime and full complex-domain acceptance remain pending."
+        },
+        {
+          "build": 55,
+          "sourceCommit": "632438bce975256b9b384708d597e38802d0c3c0",
+          "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52878383276/job/163700768335",
+          "record": "Docs/Evidence/Build55-CIResults.json",
+          "scope": "Native C references75/77 and CLI/MCP72/74 fail at tiny tanh/atanh components. Build56 local range repair passes C98/98,ABI11/11,CLI/MCP94/94; Darwin rerun pending."
+        },
+        {
+          "build": 56,
+          "sourceFingerprint": "a0d48ecf65085203f63bacab7985dae17e0b4ca226d3fcb7611b868c342b6bc0",
+          "referenceResults": "Docs/Evidence/Build56-ReferenceResults.json",
+          "scope": "Complex range C98/98+ABI11/11+CLI/MCP94/94 each and17 elementary functions C/CLI/MCP140/140 each passed. Original Darwin failures preserved; new Darwin validation and general complex arithmetic remain pending."
         }
       ]
     },
@@ -287,6 +300,12 @@
           "result": "Docs/Evidence/Build55-ReferenceResults.json",
           "sourceFingerprint": "ae5e3cd6379b1e35a3af75b3e6a89b323835f02198c31b3a8113147bf770aad1",
           "scope": "Actual shared59 targeted and864 XCTest/58 Swift Testing passed.32 independent CLI/MCP list-control cases passed (original baseline7/32 retained). Per-position Boolean/conditional domains, nested lists, user functions, whole-list reducers, eager arguments, lexical scopes and shared budgets verified within the documented shape limits; native/physical and full scope acceptance remain pending."
+        },
+        {
+          "build": 56,
+          "sourceFingerprint": "a0d48ecf65085203f63bacab7985dae17e0b4ca226d3fcb7611b868c342b6bc0",
+          "referenceResults": "Docs/Evidence/Build56-ReferenceResults.json",
+          "scope": "Original32/32 lazy list controls remain passing per CLI/MCP. Seven additional conditional plot structures now pass through both interfaces versus Build55 zero/seven; fixed Boolean binding proof preserves shadowing and unselected-branch laziness. Unknown/dynamic ranks remain incomplete."
         }
       ]
     },
@@ -2365,7 +2384,7 @@
       "module": "AxiomGeometry",
       "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
       "implementation": "partial",
-      "automatedVerification": "partial_pass",
+      "automatedVerification": "failed",
       "acceptance": "pending",
       "evidence": [
         {
@@ -2374,6 +2393,12 @@
           "result": "Docs/Evidence/Build46-ReferenceResults.json",
           "testSource": "Tests/AxiomAppTests/NativeGeometryEditingTests.swift",
           "scope": "All 8 actual shared-operation methods passed on Linux, including exact linked values, fixed values, document versus conic angle units, four conic forms, native glider constructors, invalid bindings and preserved drafts. Dedicated SwiftUI controls are implemented; their native/physical execution and full feature acceptance remain pending."
+        },
+        {
+          "build": 55,
+          "sourceCommit": "632438bce975256b9b384708d597e38802d0c3c0",
+          "record": "Docs/Evidence/ConicCoincidence-Build55-Before.json",
+          "scope": "Actual circle versus exact distinct general-conic request incorrectly reports infinitely many intersections after binary64 conversion; unresolved despite elementary exact-geometry cases."
         }
       ]
     },
@@ -2403,7 +2428,7 @@
       "module": "AxiomGeometry",
       "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
       "implementation": "partial",
-      "automatedVerification": "partial_pass",
+      "automatedVerification": "failed",
       "acceptance": "pending",
       "evidence": [
         {
@@ -2412,6 +2437,12 @@
           "referenceResults": "Docs/Evidence/Build52-ReferenceResults.json",
           "sourceFingerprint": "d866597f98b300131bd1f17e297737d7f63631b2447ba4cad3282844d1316cf0",
           "scope": "Selected exact topology/projection, stable sorting and mixed-comparison regressions passed in 826 XCTest/58 SwiftTesting and 21 actual CLI/MCP independent references; not full geometry/list or native acceptance."
+        },
+        {
+          "build": 55,
+          "sourceCommit": "632438bce975256b9b384708d597e38802d0c3c0",
+          "record": "Docs/Evidence/ConicCoincidence-Build55-Before.json",
+          "scope": "Actual circle versus exact distinct general-conic request incorrectly reports infinitely many intersections after binary64 conversion; unresolved despite elementary exact-geometry cases."
         }
       ]
     },
@@ -2451,7 +2482,7 @@
       "module": "AxiomGeometry",
       "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
       "implementation": "partial",
-      "automatedVerification": "failed",
+      "automatedVerification": "partial_pass",
       "acceptance": "pending",
       "evidence": [
         {
@@ -2459,6 +2490,12 @@
           "sourceCommit": "0f16e659933d2e6166da05b06938b9e87391134c",
           "record": "Docs/Evidence/Build51-Scope-Audit.json",
           "scope": "Actual line/arc intersection returned explicit unsupported. A supporting-circle result cannot substitute for correct closed-arc membership/overlap. This failure is preserved and is not corrected by Build52."
+        },
+        {
+          "build": 56,
+          "sourceFingerprint": "a0d48ecf65085203f63bacab7985dae17e0b4ca226d3fcb7611b868c342b6bc0",
+          "referenceResults": "Docs/Evidence/Build56-ReferenceResults.json",
+          "scope": "Recovered circular arc implementation:87 targeted geometry XCTest,24 actual CLI/MCP references and14 document roundtrips per interface passed. Exact range/endpoints/tangent/coincidence/transform source retained. General conics,arc gliders and native/full acceptance remain pending."
         }
       ]
     },
@@ -3891,6 +3928,19 @@
           "result": "Docs/Evidence/Build54-ReferenceResults.json",
           "sourceFingerprint": "31793101a1b0fb0bd48fc3330532266143686bcc8aa37cc54b0e967465b6e2c5",
           "scope": "Six actual portable filesystem tests passed for canonical root/child boundaries, parent aliases, Unicode paths, inventory and internal symlink rejection. Darwin /private/tmp alias and real compiled model-pack tests prepared but not executed locally. Original relocated model failure requires native rerun; signal5 and original PencilKit recognition not fixed by this path correction."
+        },
+        {
+          "build": 55,
+          "sourceCommit": "632438bce975256b9b384708d597e38802d0c3c0",
+          "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52878383276/job/163700768335",
+          "record": "Docs/Evidence/Build55-CIResults.json",
+          "scope": "Six printed image inputs passed12/12 packaged protocol checks and four formula inputs20/20 math checks. PencilKit fraction absent; recognition tests signal5; packaged stroke calls CLI/MCP both-5 before math. Full recognition remains incomplete; Build56 raster orientation and diagnostic source need native rerun."
+        },
+        {
+          "build": 56,
+          "sourceFingerprint": "a0d48ecf65085203f63bacab7985dae17e0b4ca226d3fcb7611b868c342b6bc0",
+          "referenceResults": "Docs/Evidence/Build56-ReferenceResults.json",
+          "scope": "Build55 six printed images12/12 protocol and four single-formula20/20 math results retained. Build56 adds synchronous stages and actual-input debugger capture; native execution and broad recognition remain pending."
         }
       ]
     },
@@ -3931,6 +3981,19 @@
           "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52871509460/job/163677845487",
           "result": "Docs/Evidence/Build52-CIResults.json",
           "scope": "Original PencilKit whole drawing and all three subsets still returned nil, so the original fraction assertion failed. The separate formula-drawing path produced actual PKDrawing/PNG/hash evidence; recognition process signal5 prevented its inference result. No fixture or expected output was substituted."
+        },
+        {
+          "build": 55,
+          "sourceCommit": "632438bce975256b9b384708d597e38802d0c3c0",
+          "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52878383276/job/163700768335",
+          "record": "Docs/Evidence/Build55-CIResults.json",
+          "scope": "Six printed image inputs passed12/12 packaged protocol checks and four formula inputs20/20 math checks. PencilKit fraction absent; recognition tests signal5; packaged stroke calls CLI/MCP both-5 before math. Full recognition remains incomplete; Build56 raster orientation and diagnostic source need native rerun."
+        },
+        {
+          "build": 56,
+          "sourceFingerprint": "a0d48ecf65085203f63bacab7985dae17e0b4ca226d3fcb7611b868c342b6bc0",
+          "referenceResults": "Docs/Evidence/Build56-ReferenceResults.json",
+          "scope": "Removed extra raster CTM inversion evidenced from original stroke pixels. Independent pixel-registration and native archive replay diagnostics added. PencilKit fraction nil,test signal5 and packaged CLI/MCP-5 remain unverified until new native execution; no answer is supplied to recognition."
         }
       ]
     },
@@ -4743,6 +4806,12 @@
           "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52799486580",
           "testSource": "Tests/AxiomAutomationTests/PlotDataSourceTests.swift",
           "scope": "Real SVG export parses as XML and retains ordered stored trajectory points with independently checked coordinates/style"
+        },
+        {
+          "build": 56,
+          "sourceFingerprint": "a0d48ecf65085203f63bacab7985dae17e0b4ca226d3fcb7611b868c342b6bc0",
+          "referenceResults": "Docs/Evidence/Build56-ReferenceResults.json",
+          "scope": "Student workflow verifies actual SVG vertices against independent rational formulas and unchanged exports after save/reopen through both protocols. Native UI and complete SVG acceptance remain pending."
         }
       ]
     },
@@ -5125,9 +5194,16 @@
       "module": "AxiomAutomation",
       "source": "Docs/ProductRequirements.md",
       "implementation": "partial",
-      "automatedVerification": "not_run",
+      "automatedVerification": "partial_pass",
       "acceptance": "pending",
-      "evidence": []
+      "evidence": [
+        {
+          "build": 56,
+          "sourceFingerprint": "a0d48ecf65085203f63bacab7985dae17e0b4ca226d3fcb7611b868c342b6bc0",
+          "referenceResults": "Docs/Evidence/Build56-ReferenceResults.json",
+          "scope": "Actual typed student workflow plots both required formulas, finds exact(-2,0),(4,6), checks65 points per curve and1025 exported SVG vertices, then saves/reopens through both CLI-to-MCP and MCP-to-CLI directions. No native UI or OCR acceptance."
+        }
+      ]
     },
     {
       "id": "AGENT-010",
@@ -5190,9 +5266,16 @@
       "module": "AxiomAutomation",
       "source": "Docs/ProductRequirements.md",
       "implementation": "partial",
-      "automatedVerification": "not_run",
+      "automatedVerification": "partial_pass",
       "acceptance": "pending",
-      "evidence": []
+      "evidence": [
+        {
+          "build": 56,
+          "sourceFingerprint": "a0d48ecf65085203f63bacab7985dae17e0b4ca226d3fcb7611b868c342b6bc0",
+          "referenceResults": "Docs/Evidence/Build56-ReferenceResults.json",
+          "scope": "Actual student workflow exports SVG before and after fresh-process reopen in both CLI/MCP directions and verifies preserved bytes,source/style/viewport and curve values. Other formats and complete agent export acceptance remain pending."
+        }
+      ]
     },
     {
       "id": "AGENT-015",
@@ -5556,24 +5639,19 @@
     }
   ],
   "developmentCheckpoint": {
-    "build": 55,
-    "branch": "main",
-    "restoredCommit": "a13a8a105b863f65ab48b220f55c552b7e15feb4",
+    "build": 56,
+    "branch": "codex/continuation-20261231",
+    "restoredCommit": "632438bce975256b9b384708d597e38802d0c3c0",
     "continuation": "Docs/DevelopmentProgress.md",
-    "validation": "Build55:864 XCTest+58 Swift Testing,59 targeted tests, all existing independent protocols, and32 new fixed list-control cases per CLI/MCP passed. Historical Build54 baseline passed7/32;25 original failures retained. All358 requirements retained; native/physical acceptance pending.",
+    "validation": "Build56 final Linux/shared verification passed: 909 XCTest + 58 SwiftTesting, locked dependency check,42 SwiftMath files,14 independent actual executable suites and16 coverage metadata controls. Not native or complete358-row acceptance.",
     "verificationRecord": "Docs/Verification-2026-12-31.md",
-    "previousImplementationCommit": "c8449be2cb9571595c86eb37cea91f435e5e114b",
-    "implementationParent": "c8449be2cb9571595c86eb37cea91f435e5e114b",
-    "referenceResults": "Docs/Evidence/Build55-ReferenceResults.json",
-    "sourceFingerprint": "ae5e3cd6379b1e35a3af75b3e6a89b323835f02198c31b3a8113147bf770aad1",
-    "previousReferenceResults": "Docs/Evidence/Build54-ReferenceResults.json",
-    "previousCI": "https://github.com/airanluo-dot/Axiom/actions/runs/52876993567",
-    "previousPortableJob": 163696148124,
-    "previousNativeJobs": [
-      163696147180
-    ],
-    "previousCIResults": "Docs/Evidence/Build54-CIResults.json",
-    "previousFocusedRecognitionCI": "https://github.com/airanluo-dot/Axiom/actions/runs/52876993633",
-    "ciStatus": "Build54 portable passed; native and focused recognition are queued at saved snapshot. Build55 source-specific CI identifiers must be recorded after push."
+    "previousImplementationCommit": "632438bce975256b9b384708d597e38802d0c3c0",
+    "implementationParent": "632438bce975256b9b384708d597e38802d0c3c0",
+    "previousReferenceResults": "Docs/Evidence/Build55-CIResults.json",
+    "previousCI": "https://github.com/airanluo-dot/Axiom/actions/runs/52878383276",
+    "previousCIResults": "Docs/Evidence/Build55-CIResults.json",
+    "ciStatus": "Pre-push record: Build55 completed native failure is preserved. Build56 local validation passed; new source-specific Mac CI is still required.",
+    "sourceFingerprint": "a0d48ecf65085203f63bacab7985dae17e0b4ca226d3fcb7611b868c342b6bc0",
+    "referenceResults": "Docs/Evidence/Build56-ReferenceResults.json"
   }
 }

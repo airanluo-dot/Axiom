@@ -27,16 +27,7 @@ jobs:
           AXIOM_FORMULA_MODEL_DIRECTORY: artifacts/formula-model/compiled
           AXIOM_FORMULA_FIXTURE_DIRECTORY: artifacts/formula-model-probe/fixtures
           AXIOM_FORMULA_RESULT_OUTPUT: artifacts/formula-recognition
-      - run: python3 script/test_interfaces.py
-      - run: python3 script/test_precision_reference.py
-      - run: python3 script/test_linear_algebra_reference.py
-      - run: python3 script/test_distribution_moments_reference.py
-      - run: python3 script/test_formula_context_reference.py
-      - run: python3 script/test_recognized_latex_reference.py
-      - run: python3 script/test_scope_boundary_reference.py
-      - run: python3 script/test_exact_geometry_reference.py
-      - run: python3 script/test_complex_hyperbolic_reference.py
-      - run: python3 script/test_list_control_reference.py
+      - run: python3 script/run_reference_checks.py
       - run: python3 script/test_native_bundle.py dist/Axiom.app --output artifacts/native-bundle/RelocationResults.json
       - run: python3 script/test_formula_recognition_bundle.py dist/Axiom.app --output artifacts/formula-recognition-bundle/Results.json
       - name: Full scope and evidence gate

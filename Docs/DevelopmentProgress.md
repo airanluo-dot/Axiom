@@ -1,38 +1,133 @@
 # Axiom development continuation
 
-## Current source checkpoint
+## Current source checkpoint — Build56 pre-push validation
 
 - Single goal: **Axiom 0.1.0 Beta 1**, `v0.1.0-beta.1`; **unreleased**.
-- Existing branch: `main`; numeric build: **55**, exclusively sourced from
-  `Sources/AxiomVersion/Resources/Version.json`.
-- Restored base: `a13a8a105b863f65ab48b220f55c552b7e15feb4` (Build 39).
-- Current working implementation: **Build 55, shared verification passed**.
-  Parent on main: `c8449be2cb9571595c86eb37cea91f435e5e114b` (Build54).
-  **864 XCTest +58 Swift Testing passed**, zero failures/errors, after59 focused
-  tests including25 new list-control cases. All existing independent executable
-  suites passed;32 new fixed list-control cases passed through both CLI and MCP.
-  The unchanged Build54 baseline passed7/32 and failed25/32 in each protocol;
-  original requests/results and an observed resource-version mismatch remain
-  preserved rather than relabeled. Copied development binaries now retain their
-  adjacent exact version/document bundles for reproducible baseline identity.
-  Source fingerprint after adding the fixed verifier and CI hooks:
-  `ae5e3cd6379b1e35a3af75b3e6a89b323835f02198c31b3a8113147bf770aad1`.
-  Full Swift and existing protocol checks ran at
-  `63e25518fd55d5de9237307e1f0f57157bf17ee5935e6cc793497ff4c8f20563`;
-  a recomputed fingerprint proves only two new verifier files and two workflow
-  hooks differ, with byte-identical Sources, Tests, version and dependencies.
-  `Evidence/Build55-ReferenceResults.json` indexes that proof and original logs.
-  Nested list Boolean/if/piecewise evaluation now shares the actual evaluator,
-  cache, lexical globals and budgets. Unselected positions do not evaluate
-  domains, callbacks or variable bindings; eager user arguments and complete-list
-  reducers preserve their contracts. Fixed-shape graph projections share the same
-  path. Extra selected leaf rank and changing scalar/list rank remain explicitly
-  unsupported in component plans; see `ListConditionalEvaluation.md`.
-  **No Build55 native/physical result or release exists yet.** All358 original
-  requirements remain pending full acceptance. Next: push and record actual CI;
-  integrate frozen arc source/intersection/roundtrip work after peer corrections;
-  then integrate independently verified complex elementary operations. Inspect
-  Build54 native recognition/crash evidence when a runner actually executes it.
+- Integration branch: `codex/continuation-20261231`; canonical build **56**.
+  Restored from actual `main` `632438bce975256b9b384708d597e38802d0c3c0`
+  (Build55). Original dirty worktrees were preserved; no rollback or force push.
+- Independently verified modules already saved on the remote continuation branch:
+  complex range repair `1e71813d380e3724cd227d9e8d722a11264d0250` and recovered
+  circular arcs `a26b38e5341165b6c2fc8d6fbd29fb0bddc94f9f`.
+  Their Git trees exactly match local tested module trees. This paragraph records
+  the pre-main-push state; subsequent native CI must identify its actual head SHA.
+- Final local source fingerprint: `a0d48ecf65085203f63bacab7985dae17e0b4ca226d3fcb7611b868c342b6bc0`.
+  The command receipt records local HEAD `ae936209493518671c2839702cb4b163a43083a1` plus the
+  explicit uncommitted integration changes. Fingerprint before/after all commands
+  is identical; committed document-only evidence does not change that fingerprint.
+- Actual Linux Swift6.2 results: **909 XCTest +58 Swift Testing**,
+  zero failures/errors; all **14 independent executable reference suites passed**.
+  `Evidence/Build56-ReferenceResults.json` indexes original logs,XML,protocol
+  requests/responses,binary hashes and `Build56-Validation.zip`.
+- Fresh native dependencies use the unchanged locked GMP6.3.0,MPFR4.2.2 and
+  SymEngine0.16.1 sources/hashes. GMP/MPFR upstream checks and final dependency
+  precheck passed;42 pinned SwiftMath files/two reversible patches verified.
+  Independent native ABI checks passed647 integer,15 elementary,6 polynomial,
+  42 interval and34 rational-binary64 cases. Original missing-m4/cmake failure is
+  retained; tools were extracted from verified configured Debian downloads into
+  the task directory, without changing product dependency versions.
+
+## Implemented and measured in this checkpoint
+
+- Complex range reduction preserves tiny tanh/atanh components at the native C
+  boundary: C98/98,ABI11/11,CLI/MCP94/94 each. Original77 input/expectation/tolerance
+  cases remain unchanged. Actual platform libm output and adapted output are
+  independently recorded. Darwin rerun remains required.
+- Recovered17 C99 complex elementary functions, preserving principal branches,
+  signed zero, explicit complex types and integer powers. C/CLI/MCP140/140 each
+  andABI11/11 passed. Near-overflow/cancellation complex multiplication/division
+  gaps remain separate; local follow-up commit
+  `8944e4219abc666b9e2303a9f9e7168857f3906f` has not yet been merged or verified.
+- Source-preserving circular arcs now filter support-circle intersections to
+  the closed arc and retain exact endpoint/tangent/coincidence/transform and
+  document semantics.87 targeted tests,24 reference cases and14 roundtrips per
+  CLI/MCP passed. General conic and arc-glider limits are still explicit.
+- Conditional list plotting retains statically proven extra result axes without
+  evaluating unused branches. Initial22 failed assertions were retained and
+  corrected by recording the shadowable Boolean fallback assumptions.34 targeted
+  tests and seven actual plot2d cases per CLI/MCP pass; the original32/32 lazy
+  list controls also pass. Dynamic/unknown result ranks are still incomplete.
+- Original handwriting raster evidence proved a vertical inversion. The extra
+  caller CTM flip is removed; actual native pixel registration, raw stroke/archive
+  preservation, synchronous per-stage diagnostics and same-input LLDB reruns are
+  ready. No native test or crash fix is inferred from the Linux result.
+- Student workflow entered `y=(x²−4)/2` and `y=x+2`, obtained exact intersections
+  `(-2,0)` and `(4,6)`, checked65 samples per curve and1025 SVG vertices, then
+  saved/reopened in fresh CLI and MCP processes in both directions. Expression,
+  style,viewport,geometry and exported SVG bytes survived. This is typed input;
+  OCR, GUI and physical interaction remain unaccepted.
+- CI runs all independent reference suites and retains overall failure, even if
+  an earlier reference fails. Native failed tests no longer block independent
+  raster,packaged helper,formula and debugger evidence. Each student rerun uses
+  a fresh output directory; the initial existing-output guard failure is kept.
+
+## Remaining work and exact resumption
+
+1. Push the coherent Build56 tree, verify the remote SHA, and inspect the native
+   and portable runs for that SHA. Keep local conclusions separate from CI.
+   No new native result exists in this pre-push record.
+2. Read `artifacts/native-swift-tests.log`, `recognition-check/raster-tests.log`,
+   `handwriting-diagnostics/Results.json` and the LLDB process stderr/stacks from
+   native CI. Isolate PencilKit fraction nil,recognition test signal5 and both
+   packaged helper traps independently. Preserve original strokes and every
+   failed result; do not provide expected formulas to the recognition engine.
+3. Confirm both old complex Darwin failures and all new elementary references.
+   Then merge/verify the separate complex-arithmetic checkpoint with
+   `swift test --filter ComplexArithmeticTests` and
+   `python3 script/test_complex_arithmetic_reference.py`, before full validation.
+4. General conics still falsely report coincidence after exact coefficients
+   are rounded to binary64. `Evidence/ConicCoincidence-Build55-Before.json`
+   preserves the actual counterexample. Follow-up is isolated on
+   `codex/conics-20261231`, in `ElementaryIntersections.swift` and
+   `ConicIntersections.swift`; no completion is claimed.
+5. Continue all original requirements, native formula editing/recognition,
+   rendering, documents, accessibility,Shortcuts,offline and physical acceptance.
+   All **358 original requirements remain pending final acceptance**. Coverage
+   states are evidence categories, never a product completion percentage.
+6. Run `python3 script/build_native_math.py --check`,
+   `python3 script/verify_swiftmath.py`, `swift test --parallel`,
+   `python3 script/test_native_math.py` and `python3 script/run_reference_checks.py`.
+   On authorized Apple Silicon/macOS27/Xcode27 follow `Docs/FormulaImageRecognition.md`,
+   then run `./script/build_and_run.sh`, `./script/make_distribution.sh`,
+   `python3 script/test_native_bundle.py dist/Axiom.app` and
+   `python3 script/test_formula_recognition_bundle.py dist/Axiom.app`.
+   `script/release_gate.py` remains blocked; no tag,release or accepted installer
+   may be published before complete native and physical evidence exists.
+
+## Build55 completed CI, recovered on 2026-12-31
+
+The earlier continuation claimed that Build55 native results had not yet arrived.
+Actual [CI52878383276](https://github.com/airanluo-dot/Axiom/actions/runs/52878383276)
+completed **failure** at 2026-12-31 09:47:55 Asia/Shanghai. This supersedes that
+stale status, not the original implementation or its successful shared evidence.
+`Evidence/Build55-CIResults.json` indexes the original portable/native ZIPs,
+complete native job log, each artifact member/hash and the source-specific jobs.
+
+- Portable job163700769132 passed **864 XCTest +58 Swift Testing** and all prior
+  executable references, including unchanged list controls **32/32 per CLI/MCP**.
+  The previous 7/32 baseline and all original failures remain preserved.
+- Native job163700768335 actually built the Apple Silicon application, verified
+  moved helpers and launched the process. This is not physical UI acceptance.
+- Formula resources loaded in the real relocated application. **Six distinct
+  image samples** passed **12/12 protocol checks**; **four single-formula samples**
+  passed **20/20 structural/value checks**. These are not twelve images or general
+  OCR/handwriting accuracy. The former alias-path failure no longer blocked this
+  printed fixture set.
+- PencilKit still produced no fraction candidate. The recognition test process
+  exited signal5. Both packaged original-stroke formula calls exited -5 with empty
+  stderr, before drawing math checks. The old collector found zero matching crash
+  reports. These observations do not establish one common cause.
+- The original handwritten PNG was vertically inverted relative to its source:
+  six-pixel registration found20/27 original positions versus27/27 mirrored ones.
+  The Build56 source removes the extra caller CTM flip and adds a real native
+  pixel-registration assertion; its native rerun is pending.
+- Complex native reference passed75/77; CLI and MCP each72/74. The two tiny
+  components were already zero at the C ABI reference layer, before Swift/JSON.
+  The exact original failures and tolerances remain. Build56 shared checks are
+  separate from the still-required Darwin rerun.
+
+## Historical checkpoints
+
 - Previous committed implementation: **Build 54**,
   `c8449be2cb9571595c86eb37cea91f435e5e114b` on `main`.
   [CI52876993567](https://github.com/airanluo-dot/Axiom/actions/runs/52876993567)
@@ -610,46 +705,33 @@ of the source fingerprint and its changes trigger CI. All 16 focused metadata re
 
 ## Native/remaining blockers
 
-- The latest completed full native product run is Build52 job163677845487
-  ([CI52871509460](https://github.com/airanluo-dot/Axiom/actions/runs/52871509460)).
-  Its actual ARM64 App distribution, strict ad-hoc signatures, relocated helpers,
-  CLI/MCP references, process launch,855 XCTest and66App+1Document Swift Testing
-  passed. Both original Vision image tests and runtime UTType conformance passed.
-  These are CI results, not notarization, physical use or general OCR acceptance.
-- The original PencilKit fraction still failed: the complete drawing and all
-  three native subsets returned nil. The independent formula-drawing path did
-  render the original PKDrawing and PNG, but the recognition test process exited
-  with signal5 before either that inference or the six-image test completed.
-  Do not assume concurrency, memory, deadline or the printed scaler diagnostic
-  caused the trap. Build53+ retains DiagnosticReports when actually available.
-- Build52 relocated formula inference failed at resource inventory because
-  /private/tmp and /tmp were compared with different path spellings. Build54
-  implements the component-based normalization repair while preserving all
-  payload hashes/size/inventory/internal-symlink checks. Six portable regressions
-  passed; the Darwin alias and full actual compiled pack tests, unchanged native
-  inference fixtures and relocated CLI/MCP harness need the new Mac execution.
-- Build53 native job163691582476 and focused recognition job163691582275
-  cancelled without a runner or steps; cause remains unestablished. Build54 native
-  job163696147180 and focused recognition job163696154106 were queued in the
-  recorded snapshot. No result is inferred from a queued job or from the successful
-  standalone Build48/49 six-image probes. Inspect actual completed jobs and
-  original artifacts before updating status.
-- The full original mathematical scope remains mandatory. Bounded rational
-  factor reuse does not implement complete higher-degree root isolation. General
-  coupled binary64 matrices retain documented working-range limits; unresolved
-  nonzero data are not silently erased. List controls, arcs and additional complex
-  functions have dedicated in-progress modules and keep their explicit limits.
-- All358 original coverage identities remain. Continue source/test/evidence
-  review per row; do not delete pending features or mark unsupported methods
-  complete. Automated evidence and physical acceptance are separate fields.
-- The four structural-editor AX regressions passed in the actual Build48 native
-  run. VoiceOver speech, rotor behavior, focus and Chinese IME interaction still
-  require physical acceptance; structural tests do not replace them.
-- Physical macOS27: Chinese IME, keyboard/trackpad, VoiceOver, document conflicts,
-  autosave, offline operation, recognition corpus, Shortcuts and measured
-  performance. Neither CI process launch nor CPU timing substitutes for this.
-- The complete `AcceptanceEvidence.json` is absent and `release_gate.py` blocks
-  publication. No tag, Release or accepted installer has been published.
+- Run the new Build56 source on the authorized Apple Silicon macOS27/Xcode27
+  runner. Its Linux success cannot replace native math, Core ML, PencilKit,
+  AppKit, relocated helpers or packaged model execution.
+- Original PencilKit fraction, recognition-test signal5 and packaged -5 remain
+  distinct open observations. Inspect `artifacts/native-swift-tests.log`,
+  `artifacts/recognition-check/`, `artifacts/handwriting-diagnostics/` and final
+  crash collection. Retain the first failed stage and debugger stack before any
+  cause claim; do not replace the source pen samples or expected assertions.
+- Verify stable complex tanh/atanh ranges and signed zeros on Darwin with the
+  unchanged77 references plus21 new boundary references, direct libm/C ABI/Swift
+  and CLI/MCP evidence. All platform results must match their source fingerprint.
+- Recovered arcs need the full shared reference run and native execution. General
+  conic intersections and all arc-glider/UI requirements remain scope. A newly
+  reproduced circle/general-conic near-coincidence error is retained in
+  `Evidence/ConicCoincidence-Build55-Before.json`; a binary64 equality must not
+  replace exact coefficient distinctions.
+- List-control evaluation keeps its validated unselected-branch laziness.
+  Additional nested plot result dimensions and varying component ranks remain
+  unfinished; `ListConditionalEvaluation.md` describes the exact current limits.
+- Complete higher-degree algebraic root isolation, remaining numerical working
+  ranges and the rest of the original mathematical/public-function ledger still
+  require actual implementation and individual evidence. No pending row is removed.
+- Physical macOS27 acceptance remains: Chinese IME, keyboard/trackpad, VoiceOver,
+  document conflicts, autosave, offline operation, recognition corpus, Shortcuts
+  and measured display/memory/performance. CI launch does not establish these.
+- `AcceptanceEvidence.json` remains absent. `script/release_gate.py` must continue
+  to block publication until the entire original scope and real acceptance pass.
 
 ## Resume and validate
 
