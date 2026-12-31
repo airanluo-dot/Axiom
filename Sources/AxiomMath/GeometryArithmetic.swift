@@ -67,14 +67,16 @@ enum GeometryMath {
         let center = try SpatialMath.point(data.center, exact: exact)
         return try MathGeometryObject(kind: .circle, points: [center], parameters: [SpatialMath.distance(center, first)])
     }
-    static func angleRadians(_ value: MathGeometryObject) throws -> Double {
+    static func angleProducts(_ value: MathGeometryObject) throws -> (cross: Rational, dot: Rational) {
         guard value.isAngle else { throw MathError.domain("An angle object is required") }
         let a = try SpatialMath.differences(value.points[0], value.points[1])
         let b = try SpatialMath.differences(value.points[2], value.points[1])
-        // Rescale the determinant and dot product together before binary64
-        // conversion, retaining angles at very large or very small coordinates.
-        let cross = a[0] * b[1] - a[1] * b[0]
-        let dot = a[0] * b[0] + a[1] * b[1]
+        return (a[0]*b[1] - a[1]*b[0], a[0]*b[0] + a[1]*b[1])
+    }
+    static func angleRadians(_ value: MathGeometryObject) throws -> Double {
+        // Retain the exact orientation even when the display angle rounds
+        // onto a quadrant boundary.
+        let (cross, dot) = try angleProducts(value)
         let magnitudeCross = cross.numerator.isNegative ? -cross : cross
         let magnitudeDot = dot.numerator.isNegative ? -dot : dot
         let scale = max(magnitudeCross, magnitudeDot)
@@ -141,18 +143,40 @@ enum GeometryMath {
     }
     static func angleBisector(_ angle: MathGeometryObject, external: Bool = false) throws -> MathGeometryObject {
         guard angle.isAngle else { throw MathError.domain("An angle object is required") }
-        let initial = try SpatialMath.differences(angle.points[0], angle.points[1])
-        let direction = try SpatialMath.normalizedCoordinates(initial, exact: angle.points.allSatisfy(\.isExact))
-        let signed = try angleRadians(angle) - Double(angle.turns) * 2 * Double.pi
-        let half = signed / 2 + (external ? Double.pi / 2 : 0)
-        // For an undirected angle, rotate toward the second ray, not always CCW.
-        let a = try SpatialMath.differences(angle.points[0], angle.points[1])
-        let b = try SpatialMath.differences(angle.points[2], angle.points[1])
-        let sign = angle.kind == .angle && (a[0] * b[1] - a[1] * b[0]).numerator.isNegative ? -1.0 : 1.0
-        let x = try direction.coordinates[0].requireReal(), y = try direction.coordinates[1].requireReal()
-        let cosine = cos(sign * half), sine = sin(sign * half)
-        let rotated = try MathPoint([.real(x * cosine - y * sine), .real(x * sine + y * cosine)])
-        return try MathGeometryObject(kind: .ray, points: [angle.points[1], rotated])
+        func direction(_ point: MathPoint) throws -> [Rational] {
+            let v = try SpatialMath.differences(point, angle.points[1])
+            let scale = max(v[0] < 0 ? -v[0] : v[0], v[1] < 0 ? -v[1] : v[1])
+            guard !scale.isZero else { throw MathError.domain("An angle bisector needs nonzero rays") }
+            return try v.map { try $0.divided(by: scale) }
+        }
+        let a = try direction(angle.points[0]), b = try direction(angle.points[2])
+        let dot = try SpatialMath.dotRationals(a, b), cross = a[0]*b[1] - a[1]*b[0]
+        var exact = angle.points.allSatisfy(\.isExact)
+        var v: [Rational]
+        if cross.isZero {
+            // The positive half-turn convention bisects antipodal rays CCW.
+            v = dot < 0 ? [-a[1], a[0]] : a
+        } else {
+            // For an obtuse angle use the difference of unit directions
+            // followed by a signed quarter turn. This avoids cancellation
+            // of the entire vector when the rays are almost opposite.
+            let ratio = try SpatialMath.dotRationals(a,a).divided(by: SpatialMath.dotRationals(b,b))
+            let signed = dot < 0 ? b.map { -$0 } : b
+            if let scale = try SpatialMath.rationalLength(ratio) {
+                v = [a[0] + signed[0]*scale, a[1] + signed[1]*scale]
+            } else {
+                exact = false
+                var projection = MathEngine()
+                v = try (0..<2).map { i in
+                    projection.constants = ["u": .exact(a[i]), "w": .exact(signed[i]), "q": .exact(ratio)]
+                    return try Rational(exactBinary64: projection.highPrecisionBinary64("u+w*builtin(sqrt,q)"))
+                }
+            }
+            if dot < 0 { v = cross > 0 ? [-v[1], v[0]] : [v[1], -v[0]] }
+        }
+        if external { v = angle.kind == .angle && cross < 0 ? [v[1], -v[0]] : [-v[1], v[0]] }
+        if !angle.turns.isMultiple(of: 2) { v = v.map { -$0 } }
+        return try MathGeometryObject(kind: .ray, points: [angle.points[1], SpatialMath.point(v, exact: exact)])
     }
 }
 
@@ -166,6 +190,26 @@ func geometryArithmetic(_ operation: String, _ left: MathValue, _ right: MathVal
             throw MathError.domain("An angle measurement cannot be combined arithmetically with a non-angle object")
         }
         return try arithmetic(operation, a?.isAngle == true ? a!.measure : left, b?.isAngle == true ? b!.measure : right, matrixBackend: matrixBackend)
+    }
+    if operation == "*", let matrix = left.matrixValue, let b {
+        return try GeometryTransforms.linearImage(b, by: matrix)
+    }
+    let implicit = (a ?? b).map { [.line, .ray, .circle, .polygon, .arc].contains($0.kind) } ?? false
+    if implicit, operation == "+" || operation == "-" {
+        if a != nil, let point = right.pointValue {
+            let delta = try operation == "-" ? SpatialMath.scalePoint(point, factor: .integer(-1)) : point
+            return try GeometryTransforms.apply("translate", [left, .point(delta)], options: .init(), backend: nil)
+        }
+        if operation == "+", b != nil, left.pointValue != nil {
+            return try GeometryTransforms.apply("translate", [right, left], options: .init(), backend: nil)
+        }
+    }
+    if implicit, operation == "*", (a == nil) != (b == nil) {
+        let shape = a == nil ? right : left
+        let factor = a == nil ? left : right
+        try SpatialMath.validateReal(factor)
+        return try GeometryTransforms.apply("dilate", [shape, .point(.origin(dimension: 2)), factor],
+                                            options: .init(), backend: nil)
     }
     if operation == "=" || operation == "!=" {
         var equal = left == right

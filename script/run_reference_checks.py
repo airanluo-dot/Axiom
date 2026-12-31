@@ -54,6 +54,7 @@ SUITES = (
     'test_factored_conic_reference.py',
     'test_centered_rank_one_reference.py',
     'test_small_eigen_reference.py',
+    'test_planar_geometry_reference.py',
     'test_student_workflow.py',
 )
 

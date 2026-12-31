@@ -144,16 +144,20 @@ enum GeometryFunctions {
             return try run(.glider, arguments)
         case "coterminal":
             guard let angle = a[0].geometryValue, angle.isAngle else { throw MathError.domain("coterminal requires an angle object") }
-            let turns = angle.turns + ((try angle.radians) >= 0 ? -1 : 1)
+            let orientation = try GeometryMath.angleProducts(angle)
+            let negative = angle.turns < 0 || (angle.turns == 0 && angle.kind == .directedAngle && orientation.cross < 0)
+            let turns = angle.turns + (negative ? 1 : -1)
             return .geometry(try MathGeometryObject(kind: angle.kind, points: angle.points, angleUnit: angle.angleUnit, turns: turns))
         case "supplement":
             guard let angle = a[0].geometryValue, angle.isAngle else { throw MathError.domain("supplement requires an angle object") }
             let vertex = angle.points[1]
             let opposite = try SpatialMath.add(vertex, SpatialMath.difference(vertex, angle.points[0]))
-            let next = try MathGeometryObject(kind: .directedAngle, points: [angle.points[2], vertex, opposite], angleUnit: angle.angleUnit)
-            let target = Double.pi - (try angle.radians)
-            let turns = Int(((target - (try next.radians)) / (2 * Double.pi)).rounded())
-            return .geometry(try MathGeometryObject(kind: .directedAngle, points: next.points, angleUnit: next.angleUnit, turns: turns))
+            // Keep an ordinary supplement unsigned. For a clockwise directed
+            // input, π−α crosses the principal cut and needs one extra turn.
+            let orientation = try GeometryMath.angleProducts(angle)
+            let turns = (angle.kind == .directedAngle && orientation.cross < 0 ? 1 : 0) - angle.turns
+            return .geometry(try MathGeometryObject(kind: angle.kind, points: [angle.points[2], vertex, opposite],
+                                                    angleUnit: angle.angleUnit, turns: turns))
         case "translate", "rotate", "dilate", "reflect":
             return try GeometryTransforms.apply(name, a, options: options, backend: backend)
         default: return try property(name, a[0], options: options)

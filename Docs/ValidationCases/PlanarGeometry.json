@@ -1,0 +1,1900 @@
+{
+  "schemaVersion": 1,
+  "scope": "Exact planar constructions, orientation, original-domain diagnostics, typed transformations and incidence. All expected values are held outside the original requests.",
+  "cases": [
+    {
+      "id": "right-internal",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "intersections(anglebisector(angle((1,0),(0,0),(0,1))),(1,1))",
+          "angleMode": "degrees"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "list": [
+            {
+              "point": [
+                {
+                  "exact": "1"
+                },
+                {
+                  "exact": "1"
+                }
+              ]
+            }
+          ]
+        },
+        "exact": true,
+        "coverageIDs": [
+          "GEO-012"
+        ],
+        "basis": "Exact incidence on the indicated half-line. The external ray differs by a signed quarter turn."
+      }
+    },
+    {
+      "id": "right-external",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "intersections(anglebisector(angle((1,0),(0,0),(0,1)),true),(-1,1))",
+          "angleMode": "degrees"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "list": [
+            {
+              "point": [
+                {
+                  "exact": "-1"
+                },
+                {
+                  "exact": "1"
+                }
+              ]
+            }
+          ]
+        },
+        "exact": true,
+        "coverageIDs": [
+          "GEO-012"
+        ],
+        "basis": "Exact incidence on the indicated half-line. The external ray differs by a signed quarter turn."
+      }
+    },
+    {
+      "id": "clockwise-internal",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "intersections(anglebisector(angle((1,0),(0,0),(0,-1))),(1,-1))",
+          "angleMode": "degrees"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "list": [
+            {
+              "point": [
+                {
+                  "exact": "1"
+                },
+                {
+                  "exact": "-1"
+                }
+              ]
+            }
+          ]
+        },
+        "exact": true,
+        "coverageIDs": [
+          "GEO-012"
+        ],
+        "basis": "Exact incidence on the indicated half-line. The external ray differs by a signed quarter turn."
+      }
+    },
+    {
+      "id": "clockwise-external",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "intersections(anglebisector(angle((1,0),(0,0),(0,-1)),true),(-1,-1))",
+          "angleMode": "degrees"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "list": [
+            {
+              "point": [
+                {
+                  "exact": "-1"
+                },
+                {
+                  "exact": "-1"
+                }
+              ]
+            }
+          ]
+        },
+        "exact": true,
+        "coverageIDs": [
+          "GEO-012"
+        ],
+        "basis": "Exact incidence on the indicated half-line. The external ray differs by a signed quarter turn."
+      }
+    },
+    {
+      "id": "unequal-internal",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "intersections(anglebisector(angle((3,0),(0,0),(0,7))),(1,1))",
+          "angleMode": "degrees"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "list": [
+            {
+              "point": [
+                {
+                  "exact": "1"
+                },
+                {
+                  "exact": "1"
+                }
+              ]
+            }
+          ]
+        },
+        "exact": true,
+        "coverageIDs": [
+          "GEO-012"
+        ],
+        "basis": "Exact incidence on the indicated half-line. The external ray differs by a signed quarter turn."
+      }
+    },
+    {
+      "id": "unequal-external",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "intersections(anglebisector(angle((3,0),(0,0),(0,7)),true),(-1,1))",
+          "angleMode": "degrees"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "list": [
+            {
+              "point": [
+                {
+                  "exact": "-1"
+                },
+                {
+                  "exact": "1"
+                }
+              ]
+            }
+          ]
+        },
+        "exact": true,
+        "coverageIDs": [
+          "GEO-012"
+        ],
+        "basis": "Exact incidence on the indicated half-line. The external ray differs by a signed quarter turn."
+      }
+    },
+    {
+      "id": "reversed-internal",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "intersections(anglebisector(angle((0,1),(0,0),(1,0))),(1,1))",
+          "angleMode": "degrees"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "list": [
+            {
+              "point": [
+                {
+                  "exact": "1"
+                },
+                {
+                  "exact": "1"
+                }
+              ]
+            }
+          ]
+        },
+        "exact": true,
+        "coverageIDs": [
+          "GEO-012"
+        ],
+        "basis": "Exact incidence on the indicated half-line. The external ray differs by a signed quarter turn."
+      }
+    },
+    {
+      "id": "reversed-external",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "intersections(anglebisector(angle((0,1),(0,0),(1,0)),true),(1,-1))",
+          "angleMode": "degrees"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "list": [
+            {
+              "point": [
+                {
+                  "exact": "1"
+                },
+                {
+                  "exact": "-1"
+                }
+              ]
+            }
+          ]
+        },
+        "exact": true,
+        "coverageIDs": [
+          "GEO-012"
+        ],
+        "basis": "Exact incidence on the indicated half-line. The external ray differs by a signed quarter turn."
+      }
+    },
+    {
+      "id": "straight-internal",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "intersections(anglebisector(angle((1,0),(0,0),(-1,0))),(0,1))",
+          "angleMode": "degrees"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "list": [
+            {
+              "point": [
+                {
+                  "exact": "0"
+                },
+                {
+                  "exact": "1"
+                }
+              ]
+            }
+          ]
+        },
+        "exact": true,
+        "coverageIDs": [
+          "GEO-012"
+        ],
+        "basis": "Exact incidence on the indicated half-line. The external ray differs by a signed quarter turn."
+      }
+    },
+    {
+      "id": "straight-external",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "intersections(anglebisector(angle((1,0),(0,0),(-1,0)),true),(-1,0))",
+          "angleMode": "degrees"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "list": [
+            {
+              "point": [
+                {
+                  "exact": "-1"
+                },
+                {
+                  "exact": "0"
+                }
+              ]
+            }
+          ]
+        },
+        "exact": true,
+        "coverageIDs": [
+          "GEO-012"
+        ],
+        "basis": "Exact incidence on the indicated half-line. The external ray differs by a signed quarter turn."
+      }
+    },
+    {
+      "id": "coincident-internal",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "intersections(anglebisector(angle((1,0),(0,0),(2,0))),(1,0))",
+          "angleMode": "degrees"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "list": [
+            {
+              "point": [
+                {
+                  "exact": "1"
+                },
+                {
+                  "exact": "0"
+                }
+              ]
+            }
+          ]
+        },
+        "exact": true,
+        "coverageIDs": [
+          "GEO-012"
+        ],
+        "basis": "Exact incidence on the indicated half-line. The external ray differs by a signed quarter turn."
+      }
+    },
+    {
+      "id": "coincident-external",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "intersections(anglebisector(angle((1,0),(0,0),(2,0)),true),(0,1))",
+          "angleMode": "degrees"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "list": [
+            {
+              "point": [
+                {
+                  "exact": "0"
+                },
+                {
+                  "exact": "1"
+                }
+              ]
+            }
+          ]
+        },
+        "exact": true,
+        "coverageIDs": [
+          "GEO-012"
+        ],
+        "basis": "Exact incidence on the indicated half-line. The external ray differs by a signed quarter turn."
+      }
+    },
+    {
+      "id": "extreme-magnitudes-internal",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "intersections(anglebisector(angle((1e400,0),(0,0),(0,1e-400))),(1,1))",
+          "angleMode": "degrees"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "list": [
+            {
+              "point": [
+                {
+                  "exact": "1"
+                },
+                {
+                  "exact": "1"
+                }
+              ]
+            }
+          ]
+        },
+        "exact": true,
+        "coverageIDs": [
+          "GEO-012"
+        ],
+        "basis": "Exact incidence on the indicated half-line. The external ray differs by a signed quarter turn."
+      }
+    },
+    {
+      "id": "extreme-magnitudes-external",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "intersections(anglebisector(angle((1e400,0),(0,0),(0,1e-400)),true),(-1,1))",
+          "angleMode": "degrees"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "list": [
+            {
+              "point": [
+                {
+                  "exact": "-1"
+                },
+                {
+                  "exact": "1"
+                }
+              ]
+            }
+          ]
+        },
+        "exact": true,
+        "coverageIDs": [
+          "GEO-012"
+        ],
+        "basis": "Exact incidence on the indicated half-line. The external ray differs by a signed quarter turn."
+      }
+    },
+    {
+      "id": "obtuse-internal",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "intersections(anglebisector(angle((4,-3),(0,0),(-4,-3))),(0,-1))",
+          "angleMode": "degrees"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "list": [
+            {
+              "point": [
+                {
+                  "exact": "0"
+                },
+                {
+                  "exact": "-1"
+                }
+              ]
+            }
+          ]
+        },
+        "exact": true,
+        "coverageIDs": [
+          "GEO-012"
+        ],
+        "basis": "Exact incidence on the indicated half-line. The external ray differs by a signed quarter turn."
+      }
+    },
+    {
+      "id": "obtuse-external",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "intersections(anglebisector(angle((4,-3),(0,0),(-4,-3)),true),(-1,0))",
+          "angleMode": "degrees"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "list": [
+            {
+              "point": [
+                {
+                  "exact": "-1"
+                },
+                {
+                  "exact": "0"
+                }
+              ]
+            }
+          ]
+        },
+        "exact": true,
+        "coverageIDs": [
+          "GEO-012"
+        ],
+        "basis": "Exact incidence on the indicated half-line. The external ray differs by a signed quarter turn."
+      }
+    },
+    {
+      "id": "coterminal-internal",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "intersections(anglebisector(coterminal(directedangle((1,0),(0,0),(0,-1)))),(-1,1))",
+          "angleMode": "degrees"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "list": [
+            {
+              "point": [
+                {
+                  "exact": "-1"
+                },
+                {
+                  "exact": "1"
+                }
+              ]
+            }
+          ]
+        },
+        "exact": true,
+        "coverageIDs": [
+          "GEO-012"
+        ],
+        "basis": "Exact incidence on the indicated half-line. The external ray differs by a signed quarter turn."
+      }
+    },
+    {
+      "id": "coterminal-external",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "intersections(anglebisector(coterminal(directedangle((1,0),(0,0),(0,-1))),true),(-1,-1))",
+          "angleMode": "degrees"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "list": [
+            {
+              "point": [
+                {
+                  "exact": "-1"
+                },
+                {
+                  "exact": "-1"
+                }
+              ]
+            }
+          ]
+        },
+        "exact": true,
+        "coverageIDs": [
+          "GEO-012"
+        ],
+        "basis": "Exact incidence on the indicated half-line. The external ray differs by a signed quarter turn."
+      }
+    },
+    {
+      "id": "negative-halfline",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "intersections(anglebisector(angle((3,0),(0,0),(0,7))),(-1,-1))",
+          "angleMode": "degrees"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "list": []
+        },
+        "exact": true,
+        "coverageIDs": [
+          "GEO-012"
+        ],
+        "basis": "The opposite point is on the supporting line but outside the ray."
+      }
+    },
+    {
+      "id": "translated-halfline",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "intersections((4,3),anglebisector(angle((4,2),(3,2),(3,9))))",
+          "angleMode": "degrees"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "list": [
+            {
+              "point": [
+                {
+                  "exact": "4"
+                },
+                {
+                  "exact": "3"
+                }
+              ]
+            }
+          ]
+        },
+        "exact": true,
+        "coverageIDs": [
+          "GEO-012"
+        ],
+        "basis": "The vertex is (3,2) and both positive coordinate offsets are one."
+      }
+    },
+    {
+      "id": "near-straight-1",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "glider(anglebisector(angle((1,0),(0,0),(-1,1e-20))),1)",
+          "angleMode": "degrees"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "point": [
+            {
+              "numeric": "5e-21",
+              "maxULPs": 2,
+              "scalarType": "real"
+            },
+            {
+              "numeric": "1",
+              "maxULPs": 0,
+              "scalarType": "real"
+            }
+          ]
+        },
+        "exact": false,
+        "coverageIDs": [
+          "GEO-012"
+        ],
+        "basis": "Half-angle expansion gives x = 5e-21 + O(1e-60) with the selected orientation."
+      }
+    },
+    {
+      "id": "near-straight--1",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "glider(anglebisector(angle((1,0),(0,0),(-1,-1e-20))),1)",
+          "angleMode": "degrees"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "point": [
+            {
+              "numeric": "5e-21",
+              "maxULPs": 2,
+              "scalarType": "real"
+            },
+            {
+              "numeric": "-1",
+              "maxULPs": 0,
+              "scalarType": "real"
+            }
+          ]
+        },
+        "exact": false,
+        "coverageIDs": [
+          "GEO-012"
+        ],
+        "basis": "Half-angle expansion gives x = 5e-21 + O(1e-60) with the selected orientation."
+      }
+    },
+    {
+      "id": "supplement-cw-right",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "supplement(angle((1,0),(0,0),(0,-1))).measure",
+          "angleMode": "degrees"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "numeric": "90",
+          "maxULPs": 2,
+          "scalarType": "real"
+        },
+        "exact": false,
+        "coverageIDs": [
+          "GEO-014",
+          "GEO-029"
+        ],
+        "basis": "Supplement in degrees is 180 minus the original unsigned or signed measure."
+      }
+    },
+    {
+      "id": "supplement-ccw-right",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "supplement(angle((1,0),(0,0),(0,1))).measure",
+          "angleMode": "degrees"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "numeric": "90",
+          "maxULPs": 2,
+          "scalarType": "real"
+        },
+        "exact": false,
+        "coverageIDs": [
+          "GEO-014",
+          "GEO-029"
+        ],
+        "basis": "Supplement in degrees is 180 minus the original unsigned or signed measure."
+      }
+    },
+    {
+      "id": "supplement-cw-small",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "supplement(angle((1,0),(0,0),(1,-1))).measure",
+          "angleMode": "degrees"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "numeric": "135",
+          "maxULPs": 2,
+          "scalarType": "real"
+        },
+        "exact": false,
+        "coverageIDs": [
+          "GEO-014",
+          "GEO-029"
+        ],
+        "basis": "Supplement in degrees is 180 minus the original unsigned or signed measure."
+      }
+    },
+    {
+      "id": "supplement-cw-large",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "supplement(angle((1,0),(0,0),(-1,-1))).measure",
+          "angleMode": "degrees"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "numeric": "45",
+          "maxULPs": 2,
+          "scalarType": "real"
+        },
+        "exact": false,
+        "coverageIDs": [
+          "GEO-014",
+          "GEO-029"
+        ],
+        "basis": "Supplement in degrees is 180 minus the original unsigned or signed measure."
+      }
+    },
+    {
+      "id": "supplement-signed-right",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "supplement(directedangle((1,0),(0,0),(0,-1))).measure",
+          "angleMode": "degrees"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "numeric": "270",
+          "maxULPs": 2,
+          "scalarType": "real"
+        },
+        "exact": false,
+        "coverageIDs": [
+          "GEO-015",
+          "GEO-029"
+        ],
+        "basis": "Supplement in degrees is 180 minus the original unsigned or signed measure."
+      }
+    },
+    {
+      "id": "supplement-signed-large",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "supplement(directedangle((1,0),(0,0),(-1,-1))).measure",
+          "angleMode": "degrees"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "numeric": "315",
+          "maxULPs": 2,
+          "scalarType": "real"
+        },
+        "exact": false,
+        "coverageIDs": [
+          "GEO-015",
+          "GEO-029"
+        ],
+        "basis": "Supplement in degrees is 180 minus the original unsigned or signed measure."
+      }
+    },
+    {
+      "id": "supplement-same-ray",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "supplement(directedangle((1,0),(0,0),(2,0))).measure",
+          "angleMode": "degrees"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "numeric": "180",
+          "maxULPs": 2,
+          "scalarType": "real"
+        },
+        "exact": false,
+        "coverageIDs": [
+          "GEO-015",
+          "GEO-029"
+        ],
+        "basis": "Supplement in degrees is 180 minus the original unsigned or signed measure."
+      }
+    },
+    {
+      "id": "supplement-antipodal",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "supplement(directedangle((1,0),(0,0),(-1,0))).measure",
+          "angleMode": "degrees"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "numeric": "0",
+          "maxULPs": 2,
+          "scalarType": "real"
+        },
+        "exact": false,
+        "coverageIDs": [
+          "GEO-015",
+          "GEO-029"
+        ],
+        "basis": "Supplement in degrees is 180 minus the original unsigned or signed measure."
+      }
+    },
+    {
+      "id": "cw",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "directedangle((1,0),(0,0),(0,-1)).measure",
+          "angleMode": "degrees"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "numeric": "-90",
+          "maxULPs": 2,
+          "scalarType": "real"
+        },
+        "exact": false,
+        "coverageIDs": [
+          "GEO-015"
+        ],
+        "basis": "Quarter-turn identities with signed whole turns and reflected orientation."
+      }
+    },
+    {
+      "id": "ccw",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "directedangle((1,0),(0,0),(0,1)).measure",
+          "angleMode": "degrees"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "numeric": "90",
+          "maxULPs": 2,
+          "scalarType": "real"
+        },
+        "exact": false,
+        "coverageIDs": [
+          "GEO-015"
+        ],
+        "basis": "Quarter-turn identities with signed whole turns and reflected orientation."
+      }
+    },
+    {
+      "id": "unsigned",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "angle((1,0),(0,0),(0,-1)).measure",
+          "angleMode": "degrees"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "numeric": "90",
+          "maxULPs": 2,
+          "scalarType": "real"
+        },
+        "exact": false,
+        "coverageIDs": [
+          "GEO-014"
+        ],
+        "basis": "Quarter-turn identities with signed whole turns and reflected orientation."
+      }
+    },
+    {
+      "id": "cw-complement",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "coterminal(directedangle((1,0),(0,0),(0,-1))).measure",
+          "angleMode": "degrees"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "numeric": "270",
+          "maxULPs": 2,
+          "scalarType": "real"
+        },
+        "exact": false,
+        "coverageIDs": [
+          "GEO-015",
+          "GEO-028"
+        ],
+        "basis": "Quarter-turn identities with signed whole turns and reflected orientation."
+      }
+    },
+    {
+      "id": "ccw-complement",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "coterminal(directedangle((1,0),(0,0),(0,1))).measure",
+          "angleMode": "degrees"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "numeric": "-270",
+          "maxULPs": 2,
+          "scalarType": "real"
+        },
+        "exact": false,
+        "coverageIDs": [
+          "GEO-015",
+          "GEO-028"
+        ],
+        "basis": "Quarter-turn identities with signed whole turns and reflected orientation."
+      }
+    },
+    {
+      "id": "multi-turn",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "angleObject((1,0),(0,0),(0,1),true,-3,true).measure",
+          "angleMode": "degrees"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "numeric": "-990",
+          "maxULPs": 2,
+          "scalarType": "real"
+        },
+        "exact": false,
+        "coverageIDs": [
+          "GEO-015",
+          "GEO-028"
+        ],
+        "basis": "Quarter-turn identities with signed whole turns and reflected orientation."
+      }
+    },
+    {
+      "id": "multi-turn-supplement",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "supplement(angleObject((1,0),(0,0),(0,1),true,-3,true)).measure",
+          "angleMode": "degrees"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "numeric": "1170",
+          "maxULPs": 2,
+          "scalarType": "real"
+        },
+        "exact": false,
+        "coverageIDs": [
+          "GEO-015",
+          "GEO-028",
+          "GEO-029"
+        ],
+        "basis": "Quarter-turn identities with signed whole turns and reflected orientation."
+      }
+    },
+    {
+      "id": "reflected-straight",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "reflect(directedangle((1,0),(0,0),(-1,0)),line((0,0),(1,0))).measure",
+          "angleMode": "degrees"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "numeric": "-180",
+          "maxULPs": 2,
+          "scalarType": "real"
+        },
+        "exact": false,
+        "coverageIDs": [
+          "GEO-015",
+          "GEO-034"
+        ],
+        "basis": "Quarter-turn identities with signed whole turns and reflected orientation."
+      }
+    },
+    {
+      "id": "radians-unit",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "angle((1,0),(0,0),(0,-1)).radians",
+          "angleMode": "degrees"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "numeric": "1.5707963267948966",
+          "maxULPs": 0,
+          "scalarType": "real"
+        },
+        "exact": false,
+        "coverageIDs": [
+          "GEO-014"
+        ],
+        "basis": "A right angle retains its radian interpretation independently of the degree setting."
+      }
+    },
+    {
+      "id": "parallel",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "parallel(segment((0,0),(3,4)),(1,2))=line((1,2),(4,6))",
+          "angleMode": "degrees"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "boolean": true
+        },
+        "exact": false,
+        "coverageIDs": [
+          "GEO-010"
+        ],
+        "basis": "Direct rational construction, endpoint substitution, signed permutation or exact affine image of the input vertices."
+      }
+    },
+    {
+      "id": "perpendicular",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "perpendicular(ray((0,0),(3,4)),(1,2))=line((1,2),(5,-1))",
+          "angleMode": "degrees"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "boolean": true
+        },
+        "exact": false,
+        "coverageIDs": [
+          "GEO-011"
+        ],
+        "basis": "Direct rational construction, endpoint substitution, signed permutation or exact affine image of the input vertices."
+      }
+    },
+    {
+      "id": "perpendicular-bisector",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "perpendicularbisector((1,2),(3,6))=line((2,4),(4,3))",
+          "angleMode": "degrees"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "boolean": true
+        },
+        "exact": false,
+        "coverageIDs": [
+          "GEO-008",
+          "GEO-011"
+        ],
+        "basis": "Direct rational construction, endpoint substitution, signed permutation or exact affine image of the input vertices."
+      }
+    },
+    {
+      "id": "parallel-vector",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "parallel(vector((1,2),(4,6)),(-2,1))=line((-2,1),(1,5))",
+          "angleMode": "degrees"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "boolean": true
+        },
+        "exact": false,
+        "coverageIDs": [
+          "GEO-010",
+          "GEO-017"
+        ],
+        "basis": "Direct rational construction, endpoint substitution, signed permutation or exact affine image of the input vertices."
+      }
+    },
+    {
+      "id": "midpoint",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "midpoint(segment((1/3,2),(2/3,4)))",
+          "angleMode": "degrees"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "point": [
+            {
+              "exact": "1/2"
+            },
+            {
+              "exact": "3"
+            }
+          ]
+        },
+        "exact": true,
+        "coverageIDs": [
+          "GEO-008"
+        ],
+        "basis": "Direct rational construction, endpoint substitution, signed permutation or exact affine image of the input vertices."
+      }
+    },
+    {
+      "id": "quarter-circle",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "rotate(circle((1,0),2),(0,0),90).center",
+          "angleMode": "degrees"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "point": [
+            {
+              "exact": "0"
+            },
+            {
+              "exact": "1"
+            }
+          ]
+        },
+        "exact": true,
+        "coverageIDs": [
+          "GEO-027",
+          "GEO-033"
+        ],
+        "basis": "Direct rational construction, endpoint substitution, signed permutation or exact affine image of the input vertices."
+      }
+    },
+    {
+      "id": "large-quarter",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "rotate(circle((1e300,0),2),(0,0),90).center",
+          "angleMode": "degrees"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "point": [
+            {
+              "exact": "0"
+            },
+            {
+              "exact": "1000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+            }
+          ]
+        },
+        "exact": true,
+        "coverageIDs": [
+          "GEO-027",
+          "GEO-033"
+        ],
+        "basis": "Direct rational construction, endpoint substitution, signed permutation or exact affine image of the input vertices."
+      }
+    },
+    {
+      "id": "huge-angle",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "rotate(circle((1,0),2),(0,0),360*10^400+90).center",
+          "angleMode": "degrees"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "point": [
+            {
+              "exact": "0"
+            },
+            {
+              "exact": "1"
+            }
+          ]
+        },
+        "exact": true,
+        "coverageIDs": [
+          "GEO-027",
+          "GEO-033"
+        ],
+        "basis": "Direct rational construction, endpoint substitution, signed permutation or exact affine image of the input vertices."
+      }
+    },
+    {
+      "id": "noncardinal-radius",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "rotate(circle((1,0),1/7),(0,0),30).radius",
+          "angleMode": "degrees"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "exact": "1/7"
+        },
+        "exact": true,
+        "coverageIDs": [
+          "GEO-026",
+          "GEO-033"
+        ],
+        "basis": "Direct rational construction, endpoint substitution, signed permutation or exact affine image of the input vertices."
+      }
+    },
+    {
+      "id": "rotation-by-rays",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "rotate(circle((1,0),2),(0,0),directedangle((1,0),(0,0),(3,4))).center",
+          "angleMode": "degrees"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "point": [
+            {
+              "exact": "3/5"
+            },
+            {
+              "exact": "4/5"
+            }
+          ]
+        },
+        "exact": true,
+        "coverageIDs": [
+          "GEO-015",
+          "GEO-027",
+          "GEO-033"
+        ],
+        "basis": "Direct rational construction, endpoint substitution, signed permutation or exact affine image of the input vertices."
+      }
+    },
+    {
+      "id": "quarter-line",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "rotate(line((1,0),(1,1)),(0,0),90)=line((0,1),(-1,1))",
+          "angleMode": "degrees"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "boolean": true
+        },
+        "exact": false,
+        "coverageIDs": [
+          "GEO-033"
+        ],
+        "basis": "Direct rational construction, endpoint substitution, signed permutation or exact affine image of the input vertices."
+      }
+    },
+    {
+      "id": "angle-segment",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "rotate(segment((1,0),(0,1)),(0,0),directedangle((1,0),(0,0),(3,4))).end",
+          "angleMode": "degrees"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "point": [
+            {
+              "exact": "-4/5"
+            },
+            {
+              "exact": "3/5"
+            }
+          ]
+        },
+        "exact": true,
+        "coverageIDs": [
+          "GEO-015",
+          "GEO-033"
+        ],
+        "basis": "Direct rational construction, endpoint substitution, signed permutation or exact affine image of the input vertices."
+      }
+    },
+    {
+      "id": "reflected-end",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "reflect(segment((1,2),(3,4)),line((0,0),(0,1))).end",
+          "angleMode": "degrees"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "point": [
+            {
+              "exact": "-3"
+            },
+            {
+              "exact": "4"
+            }
+          ]
+        },
+        "exact": true,
+        "coverageIDs": [
+          "GEO-034"
+        ],
+        "basis": "Direct rational construction, endpoint substitution, signed permutation or exact affine image of the input vertices."
+      }
+    },
+    {
+      "id": "reflected-center",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "reflect(circle((1,2),2),line((0,0),(1,1))).center",
+          "angleMode": "degrees"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "point": [
+            {
+              "exact": "2"
+            },
+            {
+              "exact": "1"
+            }
+          ]
+        },
+        "exact": true,
+        "coverageIDs": [
+          "GEO-027",
+          "GEO-034"
+        ],
+        "basis": "Direct rational construction, endpoint substitution, signed permutation or exact affine image of the input vertices."
+      }
+    },
+    {
+      "id": "translate-vector",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "translate(vector((1,2),(3,4)),vector((0,0),(2,-1))).end",
+          "angleMode": "degrees"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "point": [
+            {
+              "exact": "5"
+            },
+            {
+              "exact": "3"
+            }
+          ]
+        },
+        "exact": true,
+        "coverageIDs": [
+          "GEO-017",
+          "GEO-031",
+          "GEO-035"
+        ],
+        "basis": "Direct rational construction, endpoint substitution, signed permutation or exact affine image of the input vertices."
+      }
+    },
+    {
+      "id": "translate-start",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "translate(vector((1,2),(3,4)),(0,0),(2,-1)).start",
+          "angleMode": "degrees"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "point": [
+            {
+              "exact": "3"
+            },
+            {
+              "exact": "1"
+            }
+          ]
+        },
+        "exact": true,
+        "coverageIDs": [
+          "GEO-017",
+          "GEO-030",
+          "GEO-035"
+        ],
+        "basis": "Direct rational construction, endpoint substitution, signed permutation or exact affine image of the input vertices."
+      }
+    },
+    {
+      "id": "negative-dilation",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "dilate(circle((1,2),2),(0,0),-3).radius",
+          "angleMode": "degrees"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "exact": "6"
+        },
+        "exact": true,
+        "coverageIDs": [
+          "GEO-026",
+          "GEO-032"
+        ],
+        "basis": "Direct rational construction, endpoint substitution, signed permutation or exact affine image of the input vertices."
+      }
+    },
+    {
+      "id": "zero-dilation",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "dilate(circle((1,2),2),(3,4),0)",
+          "angleMode": "degrees"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "point": [
+            {
+              "exact": "3"
+            },
+            {
+              "exact": "4"
+            }
+          ]
+        },
+        "exact": true,
+        "coverageIDs": [
+          "GEO-032"
+        ],
+        "basis": "Direct rational construction, endpoint substitution, signed permutation or exact affine image of the input vertices."
+      }
+    },
+    {
+      "id": "translated-polygon",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "(polygon((0,0),(1,0),(0,1))+(3,4)).vertices",
+          "angleMode": "degrees"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "list": [
+            {
+              "point": [
+                {
+                  "exact": "3"
+                },
+                {
+                  "exact": "4"
+                }
+              ]
+            },
+            {
+              "point": [
+                {
+                  "exact": "4"
+                },
+                {
+                  "exact": "4"
+                }
+              ]
+            },
+            {
+              "point": [
+                {
+                  "exact": "3"
+                },
+                {
+                  "exact": "5"
+                }
+              ]
+            }
+          ]
+        },
+        "exact": true,
+        "coverageIDs": [
+          "GEO-007",
+          "GEO-022",
+          "GEO-035"
+        ],
+        "basis": "Direct rational construction, endpoint substitution, signed permutation or exact affine image of the input vertices."
+      }
+    },
+    {
+      "id": "translated-ray",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "intersections((3,4)+ray((0,0),(1,0)),(5,4))",
+          "angleMode": "degrees"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "list": [
+            {
+              "point": [
+                {
+                  "exact": "5"
+                },
+                {
+                  "exact": "4"
+                }
+              ]
+            }
+          ]
+        },
+        "exact": true,
+        "coverageIDs": [
+          "GEO-035"
+        ],
+        "basis": "Direct rational construction, endpoint substitution, signed permutation or exact affine image of the input vertices."
+      }
+    },
+    {
+      "id": "scaled-circle",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "(-2*circle((1,2),1/7)).radius",
+          "angleMode": "degrees"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "exact": "2/7"
+        },
+        "exact": true,
+        "coverageIDs": [
+          "GEO-026",
+          "GEO-032"
+        ],
+        "basis": "Direct rational construction, endpoint substitution, signed permutation or exact affine image of the input vertices."
+      }
+    },
+    {
+      "id": "scaled-center",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "(circle((1,2),1/7)*(-2)).center",
+          "angleMode": "degrees"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "point": [
+            {
+              "exact": "-2"
+            },
+            {
+              "exact": "-4"
+            }
+          ]
+        },
+        "exact": true,
+        "coverageIDs": [
+          "GEO-027",
+          "GEO-032"
+        ],
+        "basis": "Direct rational construction, endpoint substitution, signed permutation or exact affine image of the input vertices."
+      }
+    },
+    {
+      "id": "polygon-matrix",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "(matrix([[1,2],[3,4]])*polygon((0,0),(1,0),(0,1))).vertices",
+          "angleMode": "degrees"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "list": [
+            {
+              "point": [
+                {
+                  "exact": "0"
+                },
+                {
+                  "exact": "0"
+                }
+              ]
+            },
+            {
+              "point": [
+                {
+                  "exact": "1"
+                },
+                {
+                  "exact": "3"
+                }
+              ]
+            },
+            {
+              "point": [
+                {
+                  "exact": "2"
+                },
+                {
+                  "exact": "4"
+                }
+              ]
+            }
+          ]
+        },
+        "exact": true,
+        "coverageIDs": [
+          "GEO-007",
+          "GEO-022"
+        ],
+        "basis": "Direct rational construction, endpoint substitution, signed permutation or exact affine image of the input vertices."
+      }
+    },
+    {
+      "id": "singular-line-image",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "matrix([[1,0],[0,0]])*line((2,0),(2,1))",
+          "angleMode": "degrees"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "point": [
+            {
+              "exact": "2"
+            },
+            {
+              "exact": "0"
+            }
+          ]
+        },
+        "exact": true,
+        "coverageIDs": [
+          "GEO-010",
+          "GEO-011"
+        ],
+        "basis": "Direct rational construction, endpoint substitution, signed permutation or exact affine image of the input vertices."
+      }
+    },
+    {
+      "id": "singular-ray-image",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "matrix([[0,1],[0,0]])*ray((3,2),(4,2))",
+          "angleMode": "degrees"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "point": [
+            {
+              "exact": "2"
+            },
+            {
+              "exact": "0"
+            }
+          ]
+        },
+        "exact": true,
+        "coverageIDs": [
+          "GEO-010",
+          "GEO-011"
+        ],
+        "basis": "Direct rational construction, endpoint substitution, signed permutation or exact affine image of the input vertices."
+      }
+    },
+    {
+      "id": "invalid-circle-map",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "matrix([[1,2],[3,4]])*circle((0,0),1)",
+          "angleMode": "degrees"
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "code": "unsupported_operation",
+        "coverageIDs": [
+          "GEO-026",
+          "GEO-032"
+        ],
+        "basis": "Direct rational construction, endpoint substitution, signed permutation or exact affine image of the input vertices."
+      }
+    },
+    {
+      "id": "invalid-angle",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "angle((0,0),(0,0),(1,0))",
+          "angleMode": "degrees"
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "code": "domain_error",
+        "coverageIDs": [
+          "GEO-014"
+        ],
+        "basis": "Direct rational construction, endpoint substitution, signed permutation or exact affine image of the input vertices."
+      }
+    },
+    {
+      "id": "invalid-parallel",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "parallel(segment((0,0),(0,0)),(1,1))",
+          "angleMode": "degrees"
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "code": "domain_error",
+        "coverageIDs": [
+          "GEO-010"
+        ],
+        "basis": "Direct rational construction, endpoint substitution, signed permutation or exact affine image of the input vertices."
+      }
+    },
+    {
+      "id": "adjacent-quarter",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "rotate(circle((1,0),1),(0,0),90+1e-30).center.x",
+          "angleMode": "degrees"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "numeric": "-1.7453292519943295769236907684886127e-32",
+          "maxULPs": 1,
+          "scalarType": "real"
+        },
+        "exact": false,
+        "coverageIDs": [
+          "GEO-033"
+        ],
+        "basis": "The first term of −sin(π·10⁻³⁰/180) determines binary64. The absolute cubic remainder is below 1e-95."
+      }
+    }
+  ]
+}

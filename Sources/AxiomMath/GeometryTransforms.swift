@@ -1,6 +1,44 @@
 import Foundation
 
 enum GeometryTransforms {
+    /// Preserve polygon vertex order under 2×2 maps. A line or ray
+    /// whose entire direction maps to zero is a single image point.
+    static func linearImage(_ geometry: MathGeometryObject, by matrix: MathMatrix) throws -> MathValue {
+        guard matrix.rowCount == 2, matrix.columnCount == 2 else {
+            throw MathError.dimensionMismatch("A planar object requires a 2 by 2 linear map")
+        }
+        let rows = try matrix.values.map { try $0.map(SpatialMath.rational) }
+        let exact = geometry.isExact && matrix.isExact
+        func image(_ coordinates: [Rational]) throws -> [Rational] {
+            try rows.map { try SpatialMath.dotRationals($0, coordinates) }
+        }
+        if geometry.kind == .polygon {
+            return .geometry(try MathGeometryObject(kind: .polygon, points: geometry.points.map { point in
+                try SpatialMath.point(image(point.coordinates.map(SpatialMath.rational)), exact: exact)
+            }))
+        }
+        let origin: [Rational], direction: [Rational]
+        switch geometry.kind {
+        case .line:
+            let c = try geometry.parameters.map(SpatialMath.rational)
+            if c[0].isZero { origin = try image([0, (-c[2]).divided(by: c[1])]) }
+            else { origin = try image([(-c[2]).divided(by: c[0]), 0]) }
+            direction = try image([-c[1], c[0]])
+        case .ray:
+            origin = try image(geometry.points[0].coordinates.map(SpatialMath.rational))
+            direction = try image(geometry.points[1].coordinates.map(SpatialMath.rational))
+        default: throw MathError.unsupported("Planar matrix images support polygons, lines and rays. Use an explicit similarity for circles or arcs.")
+        }
+        if direction.allSatisfy(\.isZero) { return .point(try SpatialMath.point(origin, exact: exact)) }
+        if geometry.kind == .ray {
+            return .geometry(try MathGeometryObject(kind: .ray, points: [
+                SpatialMath.point(origin, exact: exact), SpatialMath.point(direction, exact: exact)]))
+        }
+        let coefficients = [-direction[1], direction[0], direction[1]*origin[0] - direction[0]*origin[1]]
+        return .geometry(try MathGeometryObject(kind: .line,
+            parameters: coefficients.map { try SpatialMath.value($0, exact: exact) }))
+    }
+
     static func apply(_ name: String, _ arguments: [MathValue], options: EvaluationOptions,
                       backend: GeometryBackend?) throws -> MathValue {
         let original = arguments[0]
@@ -27,15 +65,33 @@ enum GeometryTransforms {
             t = try center.coordinates.map { try SpatialMath.rational($0) * (1 - factor) }
         case "rotate":
             let center = try GeometryMath.point(arguments[1])
-            let angle: Double
-            if let geometry = arguments[2].geometryValue, geometry.isAngle { angle = try geometry.radians }
-            else {
-                let number = try arguments[2].requireReal()
-                angle = options.angleUnit == .degrees ? number * (Double.pi / 180) : number
+            let cosine: Rational, sine: Rational
+            if let angle = arguments[2].geometryValue, angle.isAngle {
+                // An angle carries its rays and its own unit. Reconstruct
+                // cos and sin directly, never via a rounded atan2 reading.
+                let products = try GeometryMath.angleProducts(angle)
+                let cross = angle.kind == .angle && products.cross < 0 ? -products.cross : products.cross
+                let pair = try SpatialMath.normalizedCoordinates([products.dot, cross],
+                    exact: angle.points.allSatisfy(\.isExact))
+                cosine = try SpatialMath.rational(pair.x)
+                sine = try SpatialMath.rational(pair.y)
+                exact = pair.isExact && center.isExact
+            } else {
+                let angle = arguments[2]
+                let q = try SpatialMath.rational(angle)
+                let quarterTurn = try options.angleUnit == .degrees && q.divided(by: 90).isInteger
+                if q.isZero || quarterTurn {
+                    let pair = try SpatialMath.sineCosine(angle, options: options)
+                    cosine = try SpatialMath.rational(pair.cosine)
+                    sine = try SpatialMath.rational(pair.sine)
+                    exact = angle.isExact && center.isExact
+                } else {
+                    cosine = try SpatialMath.rational(BuiltinFunctions.apply("cos", [angle], options: options))
+                    sine = try SpatialMath.rational(BuiltinFunctions.apply("sin", [angle], options: options))
+                    exact = false
+                }
             }
-            guard angle.isFinite else { throw MathError.domain("Rotation angle exceeds binary64 range") }
-            let cosine = try SpatialMath.rational(.real(cos(angle))), sine = try SpatialMath.rational(.real(sin(angle)))
-            m = [[cosine, -sine], [sine, cosine]]; exact = false
+            m = [[cosine, -sine], [sine, cosine]]
             let xy = try center.coordinates.map(SpatialMath.rational)
             t = [xy[0] - cosine * xy[0] + sine * xy[1], xy[1] - sine * xy[0] - cosine * xy[1]]
         case "reflect":
@@ -76,14 +132,28 @@ enum GeometryTransforms {
         case .ray:
             return .geometry(try MathGeometryObject(kind: .ray, points: [point(geometry.points[0]), point(geometry.points[1], translate: false)]))
         case .circle:
-            let scale = try SpatialMath.norm([m[0][0], m[1][0]], exact: exact)
+            // An isometry preserves the original radius including its
+            // rational provenance. A dilation changes it by |factor|.
+            let radius = geometry.parameters[0]
+            let transformed: MathValue
+            if name == "dilate" {
+                let scale = m[0][0] < 0 ? -m[0][0] : m[0][0]
+                transformed = try SpatialMath.value(SpatialMath.rational(radius) * scale,
+                                                    exact: radius.isExact && arguments[2].isExact)
+            } else { transformed = radius }
             return .geometry(try MathGeometryObject(kind: .circle, points: [point(geometry.points[0])],
-                parameters: [arithmetic("*", geometry.parameters[0], scale)]))
+                                                    parameters: [transformed]))
         case .polygon:
             return .geometry(try MathGeometryObject(kind: .polygon, points: geometry.points.map { try point($0) }))
         case .angle, .directedAngle:
             let determinant = m[0][0] * m[1][1] - m[0][1] * m[1][0]
-            let turns = geometry.kind == .directedAngle && determinant.numerator.isNegative ? -geometry.turns : geometry.turns
+            var turns = geometry.turns
+            if geometry.kind == .directedAngle && determinant < 0 {
+                let orientation = try GeometryMath.angleProducts(geometry)
+                // A straight angle has principal value +π on either side
+                // of a reflection. Negating it requires a full turn offset.
+                turns = -turns - (orientation.cross.isZero && orientation.dot < 0 ? 1 : 0)
+            }
             return .geometry(try MathGeometryObject(kind: geometry.kind, points: geometry.points.map { try point($0) }, angleUnit: geometry.angleUnit, turns: turns))
         case .arc:
             return .geometry(try MathArcSource.image(base: geometry, matrix: matrix, translation: translation, inputExact: exact).object())

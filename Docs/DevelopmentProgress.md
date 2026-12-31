@@ -1,5 +1,18 @@
 # Axiom development continuation
 
+## PlanarConstructions on `codex/cloud-computation-20261231`, build 63
+
+Parent `33f8ed1320395dbd1350044f566d51b507a8650c`. The source fingerprint is
+`396035ada7e456edb1b82ddf40695f2822fbc004e1717d39c76680d86f752892`. [Results and commands](Evidence/Cloud-PlanarConstructions.json)
+and [raw outputs](Evidence/Cloud-PlanarConstructions.zip) are from Linux before the push.
+
+Fixed right-angle bisector incidence, supplement orientation and straight-angle reflections. Matrix images preserve each source direction, and collapse to a point only when the image direction is zero. The two helpers improved from 28/68 to 68/68 on the fixed construction cases. Linux passed 62 focused XCTest, 24 arc cases plus 14 document checks, 21 geometry, 45 centered conic and 99 spatial cases.
+
+[Construction details and previous failures](PlanarGeometry.md) give the
+independent geometric tests. Polygon metrics and constraints need further
+work. Next run the matrix quadrature regression and then combine both changes
+for a clean shared build. No native session has run this revision.
+
 ## Descriptive on `codex/cloud-computation-20261231`, build 63
 
 Parent `bc229ea4a09d011e1a506d56675ac003c3b09d99`. The source fingerprint is

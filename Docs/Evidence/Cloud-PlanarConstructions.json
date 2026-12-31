@@ -1,0 +1,249 @@
+{
+  "schemaVersion": 1,
+  "recordedUTC": "2026-12-31T05:57:30.702580+00:00",
+  "version": {
+    "major": 0,
+    "minor": 1,
+    "patch": 0,
+    "prerelease": [
+      "beta",
+      "1"
+    ],
+    "build": 63,
+    "product": "Axiom",
+    "marketing": "0.1.0",
+    "semver": "0.1.0-beta.1",
+    "tag": "v0.1.0-beta.1",
+    "title": "Axiom 0.1.0 Beta 1",
+    "channel": "beta"
+  },
+  "branch": "codex/cloud-computation-20261231",
+  "parentCommit": "33f8ed1320395dbd1350044f566d51b507a8650c",
+  "sourceFingerprint": "396035ada7e456edb1b82ddf40695f2822fbc004e1717d39c76680d86f752892",
+  "platform": "Linux x86_64",
+  "swift": "Swift version 6.2 (swift-6.2-RELEASE)\nTarget: x86_64-unknown-linux-gnu",
+  "commands": [
+    "swift test --parallel --filter 'PlanarConstructionAccuracy|PlanarIncidence|GeometryValue|GeometryBinding|ArcGeometryOperation|GeometryTransform|GeometryArithmetic|ExactGeometry|Conic' --xunit-output artifacts/planar.xml",
+    "swift build --product axiom",
+    "swift build --product axiom-mcp",
+    "python3 script/test_planar_geometry_reference.py",
+    "python3 script/test_arc_intersections_reference.py",
+    "python3 script/test_exact_geometry_reference.py",
+    "python3 script/test_centered_rank_one_reference.py",
+    "python3 script/test_spatial_entities_reference.py"
+  ],
+  "summary": "Fixed right-angle bisector incidence, supplement orientation and straight-angle reflections. Matrix images preserve each source direction, and collapse to a point only when the image direction is zero. The two helpers improved from 28/68 to 68/68 on the fixed construction cases. Linux passed 62 focused XCTest, 24 arc cases plus 14 document checks, 21 geometry, 45 centered conic and 99 spatial cases.",
+  "details": {
+    "negativeBaseline": "Docs/Evidence/PlanarConstructions-Build62-Before.zip",
+    "byRequirement": {
+      "GEO-012": [
+        "right-internal",
+        "right-external",
+        "clockwise-internal",
+        "clockwise-external",
+        "unequal-internal",
+        "unequal-external",
+        "reversed-internal",
+        "reversed-external",
+        "straight-internal",
+        "straight-external",
+        "coincident-internal",
+        "coincident-external",
+        "extreme-magnitudes-internal",
+        "extreme-magnitudes-external",
+        "obtuse-internal",
+        "obtuse-external",
+        "coterminal-internal",
+        "coterminal-external",
+        "negative-halfline",
+        "translated-halfline",
+        "near-straight-1",
+        "near-straight--1"
+      ],
+      "GEO-014": [
+        "supplement-cw-right",
+        "supplement-ccw-right",
+        "supplement-cw-small",
+        "supplement-cw-large",
+        "unsigned",
+        "radians-unit",
+        "invalid-angle"
+      ],
+      "GEO-029": [
+        "supplement-cw-right",
+        "supplement-ccw-right",
+        "supplement-cw-small",
+        "supplement-cw-large",
+        "supplement-signed-right",
+        "supplement-signed-large",
+        "supplement-same-ray",
+        "supplement-antipodal",
+        "multi-turn-supplement"
+      ],
+      "GEO-015": [
+        "supplement-signed-right",
+        "supplement-signed-large",
+        "supplement-same-ray",
+        "supplement-antipodal",
+        "cw",
+        "ccw",
+        "cw-complement",
+        "ccw-complement",
+        "multi-turn",
+        "multi-turn-supplement",
+        "reflected-straight",
+        "rotation-by-rays",
+        "angle-segment"
+      ],
+      "GEO-028": [
+        "cw-complement",
+        "ccw-complement",
+        "multi-turn",
+        "multi-turn-supplement"
+      ],
+      "GEO-034": [
+        "reflected-straight",
+        "reflected-end",
+        "reflected-center"
+      ],
+      "GEO-010": [
+        "parallel",
+        "parallel-vector",
+        "singular-line-image",
+        "singular-ray-image",
+        "invalid-parallel"
+      ],
+      "GEO-011": [
+        "perpendicular",
+        "perpendicular-bisector",
+        "singular-line-image",
+        "singular-ray-image"
+      ],
+      "GEO-008": [
+        "perpendicular-bisector",
+        "midpoint"
+      ],
+      "GEO-017": [
+        "parallel-vector",
+        "translate-vector",
+        "translate-start"
+      ],
+      "GEO-027": [
+        "quarter-circle",
+        "large-quarter",
+        "huge-angle",
+        "rotation-by-rays",
+        "reflected-center",
+        "scaled-center"
+      ],
+      "GEO-033": [
+        "quarter-circle",
+        "large-quarter",
+        "huge-angle",
+        "noncardinal-radius",
+        "rotation-by-rays",
+        "quarter-line",
+        "angle-segment",
+        "adjacent-quarter"
+      ],
+      "GEO-026": [
+        "noncardinal-radius",
+        "negative-dilation",
+        "scaled-circle",
+        "invalid-circle-map"
+      ],
+      "GEO-031": [
+        "translate-vector"
+      ],
+      "GEO-035": [
+        "translate-vector",
+        "translate-start",
+        "translated-polygon",
+        "translated-ray"
+      ],
+      "GEO-030": [
+        "translate-start"
+      ],
+      "GEO-032": [
+        "negative-dilation",
+        "zero-dilation",
+        "scaled-circle",
+        "scaled-center",
+        "invalid-circle-map"
+      ],
+      "GEO-007": [
+        "translated-polygon",
+        "polygon-matrix"
+      ],
+      "GEO-022": [
+        "translated-polygon",
+        "polygon-matrix"
+      ]
+    }
+  },
+  "nativeUIExecuted": false,
+  "releaseAcceptance": "pending",
+  "requirements": {
+    "GEO-012": "Both helpers passed 22 construction checks including right-internal.",
+    "GEO-014": "Both helpers passed 7 construction checks including supplement-cw-right.",
+    "GEO-029": "Both helpers passed 9 construction checks including supplement-cw-right.",
+    "GEO-015": "Both helpers passed 13 construction checks including supplement-signed-right.",
+    "GEO-028": "Both helpers passed 4 construction checks including cw-complement.",
+    "GEO-034": "Both helpers passed 3 construction checks including reflected-straight.",
+    "GEO-010": "Both helpers passed 5 construction checks including parallel.",
+    "GEO-011": "Both helpers passed 4 construction checks including perpendicular.",
+    "GEO-008": "Both helpers passed 2 construction checks including perpendicular-bisector.",
+    "GEO-017": "Both helpers passed 3 construction checks including parallel-vector.",
+    "GEO-027": "Both helpers passed 6 construction checks including quarter-circle.",
+    "GEO-033": "Both helpers passed 8 construction checks including quarter-circle.",
+    "GEO-026": "Both helpers passed 4 construction checks including noncardinal-radius.",
+    "GEO-031": "Both helpers passed 1 construction checks including translate-vector.",
+    "GEO-035": "Both helpers passed 4 construction checks including translate-vector.",
+    "GEO-030": "Both helpers passed 1 construction checks including translate-start.",
+    "GEO-032": "Both helpers passed 5 construction checks including negative-dilation.",
+    "GEO-007": "Both helpers passed 2 construction checks including translated-polygon.",
+    "GEO-022": "Both helpers passed 2 construction checks including translated-polygon."
+  },
+  "files": [
+    {
+      "path": "artifacts/planar-geometry/ReferenceResults.json",
+      "bytes": 269771,
+      "sha256": "95585575d9243caf7b1e1935ce36af1f8efbf9188d56a3d43f512b4124a24e06"
+    },
+    {
+      "path": "artifacts/arc-intersections/ReferenceResults.json",
+      "bytes": 308960,
+      "sha256": "b1c838b229d09903f0798f8ae20e278b2150c50249cf63771d43a113ac473344"
+    },
+    {
+      "path": "artifacts/exact-geometry/ReferenceResults.json",
+      "bytes": 119110,
+      "sha256": "1350d57029079dce3ae5fdfe5a1f8c3073d4e585b838f395fad2d076c62c15b2"
+    },
+    {
+      "path": "artifacts/centered-rank-one/ReferenceResults.json",
+      "bytes": 412677,
+      "sha256": "a4143569206ddc9c10dc6f8a14483edb8221eeecb6518a6e7198e9920fe2093b"
+    },
+    {
+      "path": "artifacts/spatial-entities/ReferenceResults.json",
+      "bytes": 2495060,
+      "sha256": "be1de3788f0f1189383daa26efbc5f742c5e7af7075738a9bbac26ea125255d8"
+    },
+    {
+      "path": "artifacts/planar.xml",
+      "bytes": 10167,
+      "sha256": "272c7e55d587869423717dbee47a0b812559a6e6edaa4ffd4a5099668316ad4c"
+    },
+    {
+      "path": "logs/planar-first.log",
+      "bytes": 9969,
+      "sha256": "2e6d54ad8e858156b7bc28aa50546a0f8213a5bc20fe37eec2cb73ed42deb3aa"
+    }
+  ],
+  "archive": {
+    "path": "Docs/Evidence/Cloud-PlanarConstructions.zip",
+    "sha256": "638be094c87c6544a65fae77063327f80dfa96888c4ac315b5f9af95e3ef8826",
+    "bytes": 232468
+  }
+}
