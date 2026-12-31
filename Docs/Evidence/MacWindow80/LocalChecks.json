@@ -1,0 +1,79 @@
+{
+  "workingCopyBase": "8b0f7b661115c3edeaa414a35258e39d5206b66d",
+  "branch": "codex/mac-inspector-20270101",
+  "releaseTag": "v0.1.0-beta.1",
+  "tagSource": "8b0f7b661115c3edeaa414a35258e39d5206b66d",
+  "internalBuild": 80,
+  "tests": {
+    "before": {
+      "methods": 11,
+      "failures": 2,
+      "failedMethods": [
+        "testInitialDocumentKeepsTheDesktopCapAndAdaptsToScreenHeight",
+        "testInitialDocumentLeavesVerticalSpaceOnCompactDisplays"
+      ],
+      "sha256": "51e522f5813277963e2a22fb3bb995c5e685d8fdcdcb128124c3a3d37b1789b3"
+    },
+    "after": {
+      "methods": 60,
+      "failures": 0,
+      "failedMethods": [],
+      "sha256": "04bb5bb531808f49db0c810af55d86e79a92bc24c22f238f5f79cae210785e04"
+    },
+    "after-swift-testing": {
+      "methods": 5,
+      "failures": 0,
+      "failedMethods": [],
+      "sha256": "d5b45e487ba910886a84a75725b4ca27f4d2e83286b25fa01f814759018c954f"
+    },
+    "full": {
+      "methods": 1624,
+      "failures": 0,
+      "failedMethods": [],
+      "sha256": "309f7d3e65284bfe9f43378961bc4694d028c79b05b4f5cdb46311ac4914b377"
+    },
+    "full-swift-testing": {
+      "methods": 75,
+      "failures": 0,
+      "failedMethods": [],
+      "sha256": "6f4894e3a710470f24ae544c14caa2dfa26e84dae09f9decbdcffa0916f5083b"
+    }
+  },
+  "sourceFiles": {
+    "Sources/AxiomApp/App/AxiomApp.swift": "109f3f577fad0b2022ea515d37f584bb7e648621c31a9fd1c564bcb74a0b6951",
+    "Sources/AxiomApp/Views/WorkspaceView.swift": "34edb6c274fa82d8aa4ebadc604ba1ec381c133381bcf47b7b6c63bc4c8ac020",
+    "Sources/AxiomApp/Views/WorkspaceWindowSizing.swift": "86d54d4aac7880b6095f78a23efcade586f61d2ae2488f0dad928b3d87f53bec",
+    "Tests/AxiomAppTests/WorkspaceWindowSizingTests.swift": "2789fc4ee652a088516afc97d190931626f9b3bcd0a925685097fcf4ed1c94fc",
+    "Sources/AxiomVersion/Resources/Version.json": "fb06f4c2e73075bc8732afa0ea41d163b6ed8d613c52c743aaf9e32b7238a942"
+  },
+  "sourceFingerprint": "1e0b58fcd5cc9673cca77b4ecc8c19a46bb2b63adb53f85f7347a13468a70182",
+  "studentDirections": [
+    [
+      "CLI",
+      "MCP"
+    ],
+    [
+      "MCP",
+      "CLI"
+    ]
+  ],
+  "statistics": {
+    "externalOutput": {
+      "CLI": 13,
+      "MCP": 6,
+      "reason": "Output outside MCP workspace. All 15 failing original responses contain the path refusal, including the control that expected a boxHeight diagnostic."
+    },
+    "workspaceOutput": {
+      "CLI": 17,
+      "MCP": 17
+    },
+    "unchangedHelpers": true,
+    "unchangedFixture": true
+  },
+  "scope": "Local Linux x86_64 verification of a pending macOS source correction. The original placement formula was extracted for direct unit testing. Two new methods failed before changing it. Full UI checks must be read from the hosted Mac job. No public package is modified or replaced.",
+  "archive": {
+    "path": "Docs/Evidence/MacWindow80/LocalChecks.zip",
+    "sha256": "4877e681323372f5bc96ab9475b54964aae544073a58097208d683b6e7746403",
+    "bytes": 219668
+  }
+}

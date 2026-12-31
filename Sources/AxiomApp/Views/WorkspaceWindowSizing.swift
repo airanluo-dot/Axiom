@@ -1,8 +1,16 @@
 import Foundation
 
-/// Restore only oversized dimensions. A manually placed or multi-display
-/// document keeps its position, and regular-sized windows are left alone.
 enum WorkspaceWindowSizing {
+    /// Leave room for the title bar and desktop on compact screens. The
+    /// initial SwiftUI content proposal precedes final AppKit window layout.
+    static func initialDocumentSize(in available: CGSize) -> CGSize {
+        let clearance = min(72, available.height * 0.1)
+        return CGSize(width: min(1280, available.width),
+                      height: min(820, (available.height - clearance).rounded(.down)))
+    }
+
+    /// Restore only oversized dimensions. Manually placed or multi-display
+    /// documents keep their position, and regular-sized windows are left alone.
     static func fitRestoredFrame(_ frame: CGRect, visible: CGRect, minimum: CGSize,
                                  otherDisplays: [CGRect]) -> CGRect? {
         guard [frame.minX, frame.minY, frame.maxX, frame.maxY, visible.minX, visible.minY,

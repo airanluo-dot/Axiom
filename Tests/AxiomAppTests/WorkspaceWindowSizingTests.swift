@@ -89,4 +89,29 @@ final class WorkspaceWindowSizingTests: XCTestCase {
                 minimum: CGSize(width: 0, height: height), otherDisplays: []))
         }
     }
+
+    func testInitialDocumentLeavesVerticalSpaceOnCompactDisplays() {
+        // Build 79 reported a 677-point outer window over 674 usable points.
+        // Check the opening proposal separately from the restored-frame rule.
+        let available = CGSize(width: 1024, height: 674)
+        let proposed = WorkspaceWindowSizing.initialDocumentSize(in: available)
+        XCTAssertEqual(proposed.width, available.width)
+        XCTAssertLessThanOrEqual(proposed.height + (83 - 31), available.height)
+        XCTAssertGreaterThan(proposed.height, 500)
+    }
+
+    func testInitialDocumentKeepsTheDesktopCapAndAdaptsToScreenHeight() {
+        XCTAssertEqual(WorkspaceWindowSizing.initialDocumentSize(in: CGSize(width: 1920, height: 1040)),
+                       CGSize(width: 1280, height: 820))
+        let heights = [540, 600, 674, 720, 767, 820, 900, 1080].map { CGFloat($0) }
+        var previous: CGFloat = 0
+        for height in heights {
+            let size = WorkspaceWindowSizing.initialDocumentSize(in: CGSize(width: 900, height: height))
+            XCTAssertEqual(size.width, 900)
+            XCTAssertGreaterThanOrEqual(size.height, previous)
+            XCTAssertLessThan(size.height, height)
+            XCTAssertLessThanOrEqual(size.height, 820)
+            previous = size.height
+        }
+    }
 }
