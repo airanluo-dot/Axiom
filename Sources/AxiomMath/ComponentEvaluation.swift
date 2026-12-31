@@ -187,6 +187,7 @@ final class ComponentEvaluationFrame {
     let bindings: [String: MathValue]
     let slots: [Int: MathValue]
     var cache: [Int: MathValue] = [:]
+    var capturedTurns: [Int: RadianSource] = [:]
     var validatedShapes: [Int: ComponentShape] = [:]
     private var listControls: [Int: ListControlRuntime] = [:]
     init(nodes: [ComponentNode], evaluator: ExpressionEvaluator, bindings: [String: MathValue], slots: [Int: MathValue] = [:]) {
@@ -199,19 +200,31 @@ final class ComponentEvaluationFrame {
         let node = nodes[index]
         func child(_ id: Int) throws -> MathValue { try evaluate(id, depth: depth + 1) }
         let result: MathValue
+        var source: RadianSource?
         switch node.operation {
-        case .literal(let value): result = try checked(value)
+        case .literal(let value):
+            result = try checked(value)
+            source = capturedTurns[index]
         case .binding(let name, let path):
             let value: MathValue
-            if let binding = bindings[name] { value = binding }
-            else if MathEngine.builtinConstantNames.contains(name) { value = try evaluator.evaluate(.symbol(name), variables: bindings, depth: depth + 1) }
-            else { throw MathError.undefinedSymbol(name) }
+            if let binding = bindings[name] {
+                value = binding
+                source = evaluator.localTurns[name]?.selected(path[...])
+            } else if MathEngine.builtinConstantNames.contains(name) {
+                let input = try evaluator.evaluated(.symbol(name), variables: bindings, depth: depth + 1)
+                value = input.value
+                source = input.source?.selected(path[...])
+            } else { throw MathError.undefinedSymbol(name) }
             result = try select(value, path: path)
         case .slot(let identifier):
             guard let value = slots[identifier] else { throw MathError.undefinedSymbol("bound integration variable") }
             result = value
-        case .list(let values): result = .list(try values.map(child))
-        case .unary(let operation, let argument): result = try evaluator.applyUnary(operation, value: child(argument))
+        case .list(let values):
+            result = .list(try values.map(child))
+            source = .grouped(values.map { capturedTurns[$0] })
+        case .unary(let operation, let argument):
+            result = try evaluator.applyUnary(operation, value: child(argument))
+            source = try capturedTurns[argument]?.unary(operation)
         case .binary(let operation, let left, let right):
             let a = try child(left)
             if operation == "and", try !truth(a) { result = .boolean(false) }
@@ -219,22 +232,33 @@ final class ComponentEvaluationFrame {
             else {
                 let b = try child(right)
                 if operation == "and" || operation == "or" { result = .boolean(try truth(b)) }
-                else { result = try arithmetic(operation, a, b, matrixBackend: evaluator.engine.matrixBackend) }
+                else {
+                    result = try arithmetic(operation, a, b, matrixBackend: evaluator.engine.matrixBackend)
+                    source = try RadianSource.combining(operation, left: a, right: b,
+                                                        leftSource: capturedTurns[left], rightSource: capturedTurns[right])
+                }
             }
-        case .transposePower(let source, let fallback):
-            let value = try child(source)
+        case .transposePower(let argument, let fallback):
+            let value = try child(argument)
             if let matrix = value.matrixValue { result = .matrix(try matrix.transposed()) }
             else if let fallback { result = try arithmetic("^", value, child(fallback), matrixBackend: evaluator.engine.matrixBackend) }
             else { throw MathError.undefinedSymbol("T") }
         case .call(let name, let arguments, let builtinOnly, let overrides):
             let values = try arguments.map(child)
-            let saved = evaluator.globalBindings
+            let saved = evaluator.globalBindings, savedTurns = evaluator.globalTurns
             var evaluatedOverrides: [String: MathValue] = [:]
             for key in overrides.keys.sorted() { evaluatedOverrides[key] = try child(overrides[key]!) }
-            defer { evaluator.globalBindings = saved }
+            defer { evaluator.globalBindings = saved; evaluator.globalTurns = savedTurns }
             evaluator.globalBindings.merge(evaluatedOverrides) { _, new in new }
-            result = try circularSource(name, arguments: arguments, builtinOnly: builtinOnly)
-                ?? evaluator.applyCall(name, values: values, variables: bindings, depth: depth, builtinOnly: builtinOnly)
+            for (key, id) in overrides { evaluator.globalTurns[key] = capturedTurns[id] }
+            if let angle = try circularSource(name, arguments: arguments, builtinOnly: builtinOnly) {
+                result = angle
+            } else {
+                let output = try evaluator.applyCallValue(name, values: values, variables: bindings, depth: depth,
+                                                           builtinOnly: builtinOnly, evaluatedSources: arguments.map { capturedTurns[$0] })
+                result = output.value
+                source = output.source
+            }
         case .member(let name, let arguments):
             let values = try arguments.map(child)
             guard let receiver = values.first else { throw MathError.domain("A member needs a receiver") }
@@ -246,25 +270,33 @@ final class ComponentEvaluationFrame {
             }
             guard let selected else { throw MathError.domain("This list component is absent from the active piecewise branch") }
             result = try child(selected)
+            source = capturedTurns[selected]
         case .listControl:
-            result = try listControl(index, depth: depth).value()
+            let output = try listControl(index, depth: depth).evaluated()
+            result = output.value
+            source = output.source
         case .listControlProjection(let root, let path):
-            result = try listControl(root, depth: depth).value(path: path)
+            let output = try listControl(root, depth: depth).evaluated(path: path)
+            result = output.value
+            source = output.source
         case .required(let arguments, let value):
             for argument in arguments { _ = try child(argument) }
             result = try child(value)
-        case .projection(let source, let path, let shape):
-            let value = try child(source)
-            if let shape, validatedShapes[source] != shape {
+            source = capturedTurns[value]
+        case .projection(let argument, let path, let shape):
+            let value = try child(argument)
+            if let shape, validatedShapes[argument] != shape {
                 guard shape.accepts(value) else { throw MathError.unsupported("An operation changed its planned list shape or point dimension; create a new component plan") }
-                validatedShapes[source] = shape
+                validatedShapes[argument] = shape
             }
             result = try select(value, path: path)
+            source = capturedTurns[argument]?.selected(path[...])
         case .selection(let index, let candidates):
             let position = try BuiltinFunctions.integer(child(index))
             guard position >= 1, position <= candidates.count else { throw MathError.domain("List indices start at 1 and must not exceed the list length") }
             guard let selected = candidates[position - 1] else { throw MathError.domain("The selected list item has no component at this nested path") }
             result = try child(selected)
+            source = capturedTurns[selected]
         case .sliceIndex(let first, let last, let count, let offset):
             let lower = try BuiltinFunctions.integer(child(first))
             let upper = try last.map { try BuiltinFunctions.integer(child($0)) } ?? count
@@ -299,6 +331,7 @@ final class ComponentEvaluationFrame {
         }
         let value = try checked(result)
         cache[index] = value
+        capturedTurns[index] = source
         return value
     }
 

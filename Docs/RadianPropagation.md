@@ -4,7 +4,9 @@
 
 This checkpoint adds regression tests and a branch-scoped Linux workflow to
 `ceb1e0d21d454c42c8258e245cca245c59621ca6`. It retains that commit's
-`RadianForm` implementation and does not change product Sources.
+`RadianForm` implementation. The first checkpoint changed no product Sources;
+the follow-up repair carries that existing form with the value actually
+returned or selected.
 
 The regressions exercise the public ordinary evaluator and the component
 planner using the same mathematical expectations:
@@ -20,7 +22,16 @@ Paired raw binary64 bindings must remain numeric, including when their bits
 equal rounded `Double.pi`. Replacing the public `pi` binding must not change
 the meaning of an explicit `builtin(pi)` call.
 
-At preparation time these new regressions have not been compiled or executed.
+The unmodified baseline was actually compiled and executed by focused run
+[52917907778](https://github.com/airanluo-dot/Axiom/actions/runs/52917907778),
+job `163830789780`, source `576252829968315a3014ff36c85e4bec6ce769f0`.
+All four test methods failed: eight assertion failures and zero unexpected
+failures. Dependency checks and the exact source-identity step passed.
+The raw job log and a separate summary are preserved under
+`Docs/Evidence/RadianPropagation-Before-5762528.*`.
+The original artifact is `18310792134`, with SHA256
+`b0aadff36f41e67c1ee28c272f17aaeaabe0a6cfd8a1edb6a544e8efd9aeb952`.
+
 The isolated `codex/pi-value-20261231` workflow records the source commit,
 product Sources tree, source fingerprint, exact command, raw log and XCTest
 XML. Its baseline run is retained before applying a repair. A Linux result
@@ -50,3 +61,24 @@ status. Document definitions, `ans`, action arguments, persistence and
 reopening require their own propagation checks after the immediate ordinary
 and component evaluator regressions. The full 0.1.0 Beta 1 acceptance remains
 pending.
+
+## Targeted repair and validation boundary
+
+The ordinary evaluator now returns an internal value/source pair. Existing
+`evaluate` and `applyCall` entry points remain value-only wrappers.
+Explicit pi/tau constants, transparent user-function returns, selected
+conditionals, scoped bindings and corresponding list leaves carry provenance.
+The component evaluator stores it beside the actual node cache. Both paths
+retain ordinary arithmetic and domain checks before combining source algebra.
+
+The delayed-list bridge captures and materializes the same pairs, including
+clearing an old source when a scope binds a plain value. It does not retain
+evaluation closures as provenance. Native callbacks and opaque builtin
+results remain ordinary numeric values.
+
+The original four methods and their expectations are unchanged. Four further
+methods cover offset cancellation, opaque results, selected list branches,
+raw rebinding and single execution of a native condition. The focused
+follow-up also runs the existing component/list-control classes and the
+unchanged 32 list-control and 138 radian CLI/MCP fixtures. At the time this
+repair was prepared, those follow-up checks had not been executed.

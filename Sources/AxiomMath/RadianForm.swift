@@ -3,7 +3,7 @@ import Foundation
 /// A temporary description of a real argument q*pi + r in the current
 /// evaluation. The presence of pi follows the source, never its Double value.
 /// No user callbacks, conditionals or new graph samples are executed here.
-struct RadianForm {
+struct RadianForm: Sendable {
     let multiple: Rational
     let offset: Rational
     let usesPi: Bool
@@ -97,7 +97,7 @@ extension ExpressionEvaluator {
         case .real(let value): return try .numeric(.real(value))
         case .symbol(let key):
             let key = MathEngine.canonicalIdentifier(key)
-            if let phase = localTurns[key] { return phase }
+            if let phase = localTurns[key]?.form(at: path) { return phase }
             guard var value = variables[key] else { return .constant(key) }
             for index in path {
                 guard let list = value.listValue else { break }
@@ -119,26 +119,42 @@ extension ExpressionEvaluator {
         }
     }
 
-    /// Only scalar source arguments can be captured without re-running
-    /// evaluation. A value with the same bits as pi gets no special status.
+    /// Capture only the value that was evaluated. The structural path
+    /// retains existing exact affine arithmetic where it is available; a
+    /// returned or selected source comes from this same evaluation.
     func turnForBinding(_ source: MathExpression, value: MathValue,
-                        variables: [String: MathValue]) throws -> RadianForm? {
-        guard engine.options.angleUnit == .radians, case .real = value, hasTurn(source, variables),
-              let result = try form(source, variables, []), result.usesPi else { return nil }
-        return result
+                        variables: [String: MathValue], evaluated: RadianSource? = nil) throws -> RadianSource? {
+        guard engine.options.angleUnit == .radians else { return nil }
+        let structural = hasTurn(source, variables)
+        guard structural || evaluated != nil else { return nil }
+        func capture(_ value: MathValue, path: [Int]) throws -> RadianSource? {
+            if case .list(let values) = value {
+                return try .grouped(values.enumerated().map { try capture($1, path: path + [$0]) })
+            }
+            guard case .real = value else { return nil }
+            let result = try (structural ? form(source, variables, path[...]) : nil)
+                ?? evaluated?.form(at: path[...])
+            guard let result, result.usesPi else { return nil }
+            return .scalar(result)
+        }
+        return try capture(value, path: [])
     }
 
     /// Original evaluation has already checked arity, domains and shape.
-    /// Look only at algebra over literals and values already in scope.
+    /// Neither source route executes an AST or calls a user function again.
     func circularSource(_ name: String, expression: MathExpression, argument: MathValue,
-                        variables: [String: MathValue], builtinOnly: Bool = false) throws -> MathValue? {
+                        variables: [String: MathValue], builtinOnly: Bool = false,
+                        evaluated: RadianSource? = nil) throws -> MathValue? {
         guard RadianForm.applies(name, engine: engine, builtinOnly: builtinOnly) else { return nil }
-        guard hasTurn(expression, variables) else { return nil }
+        let structural = hasTurn(expression, variables)
+        guard structural || evaluated != nil else { return nil }
         func apply(_ value: MathValue, path: [Int]) throws -> MathValue {
             if case .list(let list) = value {
                 return try .list(list.enumerated().map { try apply($1, path: path + [$0]) })
             }
-            if case .real = value, let answer = try form(expression, variables, path[...])?.result(name) { return answer }
+            let phase = try (structural ? form(expression, variables, path[...]) : nil)
+                ?? evaluated?.form(at: path[...])
+            if case .real = value, let answer = try phase?.result(name) { return answer }
             return try BuiltinFunctions.apply(name, [value], options: engine.options,
                                                matrixBackend: engine.matrixBackend, geometryBackend: engine.geometryBackend)
         }
@@ -158,6 +174,7 @@ extension ComponentEvaluationFrame {
         func hasTurn(_ id: Int) -> Bool {
             if let found = turns[id] { return found }
             guard cache[id] != nil else { return false }
+            if capturedTurns[id] != nil { return true }
             let found: Bool
             switch nodes[id].operation {
             case .binding(let key, let path):
@@ -178,16 +195,17 @@ extension ComponentEvaluationFrame {
             guard let value = cache[id] else { return nil }
             try Task.checkCancellation()
             let result: RadianForm?
+            let captured = capturedTurns[id]?.form(at: [])
             switch nodes[id].operation {
             case .binding(let key, let path) where path.isEmpty && bindings[key] == nil: result = .constant(key)
             case .call(let key, let args, true, _) where args.isEmpty: result = .constant(key)
             case .required(_, let a): result = try form(a)
             case .unary(let op, let a): result = try form(a)?.unary(op)
             case .binary(let op, let a, let b):
-                guard let lhs = try form(a), let rhs = try form(b) else { return nil }
+                guard let lhs = try form(a), let rhs = try form(b) else { return captured }
                 result = try lhs.combining(op, with: rhs)
-            case .literal, .slot, .binding: result = try .numeric(value)
-            default: result = nil
+            case .literal, .slot, .binding: result = try captured ?? .numeric(value)
+            default: result = captured
             }
             known[id] = result
             return result

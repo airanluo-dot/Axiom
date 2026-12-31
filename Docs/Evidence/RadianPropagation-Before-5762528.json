@@ -1,0 +1,32 @@
+{
+  "sourceCommit": "576252829968315a3014ff36c85e4bec6ce769f0",
+  "baseCommit": "ceb1e0d21d454c42c8258e245cca245c59621ca6",
+  "runId": 52917907778,
+  "jobId": 163830789780,
+  "rawJobLogCharacters": 193399,
+  "tests": 4,
+  "failedTests": 4,
+  "assertionFailures": 8,
+  "unexpectedFailures": 0,
+  "artifactId": 18310792134,
+  "artifactSHA256": "b0aadff36f41e67c1ee28c272f17aaeaabe0a6cfd8a1edb6a544e8efd9aeb952",
+  "scope": "Linux shared engine public XCTest APIs; no Mac or UI execution",
+  "dependencyChecks": "passed",
+  "sourceIdentityStep": "passed",
+  "rawLogFile": "Docs/Evidence/RadianPropagation-Before-5762528.log",
+  "runURL": "https://github.com/airanluo-dot/Axiom/actions/runs/52917907778",
+  "artifactURL": "https://github.com/airanluo-dot/Axiom/actions/runs/52917907778/artifacts/18310792134",
+  "identityReceipt": "SourceIdentity.json inside the original artifact; the identity step required the real Git HEAD to equal GITHUB_SHA",
+  "assertions": [
+    "2026-12-31T06:49:26.2449237Z /__w/Axiom/Axiom/Tests/AxiomMathTests/RadianPropagationTests.swift:33: error: RadianPropagationTests.testUserListArgumentRetainsEachMembersRadianSource : XCTAssertEqual failed: (\"[1.2246467991473532e-16, 1.0]\") is not equal to (\"[0.0, 1.0]\") - ",
+    "2026-12-31T06:49:26.2453943Z /__w/Axiom/Axiom/Tests/AxiomMathTests/RadianPropagationTests.swift:92: error: RadianPropagationTests.testRawBinary64InputsRemainNumericAfterSelectionAndCalls : XCTAssertEqual failed: (\"1.2246467991473532e-16\") is not equal to (\"0.0\") - ",
+    "2026-12-31T06:49:26.2458686Z /__w/Axiom/Axiom/Tests/AxiomMathTests/RadianPropagationTests.swift:12: error: RadianPropagationTests.testReturnedUserArgumentRetainsItsRadianSource : XCTAssertThrowsError failed: did not throw error - ",
+    "2026-12-31T06:49:26.2462934Z /__w/Axiom/Axiom/Tests/AxiomMathTests/RadianPropagationTests.swift:57: error: RadianPropagationTests.testSelectedBranchesRetainRadianSourceWithoutEvaluatingDiscardedValues : XCTAssertEqual failed: (\"1.2246467991473532e-16\") is not equal to (\"0.0\") - ",
+    "2026-12-31T06:49:26.2464123Z /__w/Axiom/Axiom/Tests/AxiomMathTests/RadianPropagationTests.swift:57: error: RadianPropagationTests.testSelectedBranchesRetainRadianSourceWithoutEvaluatingDiscardedValues : XCTAssertEqual failed: (\"1.2246467991473532e-16\") is not equal to (\"0.0\") - ",
+    "2026-12-31T06:49:26.2465264Z /__w/Axiom/Axiom/Tests/AxiomMathTests/RadianPropagationTests.swift:62: error: RadianPropagationTests.testSelectedBranchesRetainRadianSourceWithoutEvaluatingDiscardedValues : XCTAssertThrowsError failed: did not throw error - ",
+    "2026-12-31T06:49:26.2466554Z /__w/Axiom/Axiom/Tests/AxiomMathTests/RadianPropagationTests.swift:71: error: RadianPropagationTests.testSelectedBranchesRetainRadianSourceWithoutEvaluatingDiscardedValues : XCTAssertEqual failed: (\"1.2246467991473532e-16\") is not equal to (\"0.0\") - ",
+    "2026-12-31T06:49:26.2720577Z /__w/Axiom/Axiom/Tests/AxiomMathTests/RadianPropagationTests.swift:73: error: RadianPropagationTests.testSelectedBranchesRetainRadianSourceWithoutEvaluatingDiscardedValues : XCTAssertEqual failed: (\"1.2246467991473532e-16\") is not equal to (\"0.0\") - "
+  ],
+  "testSourceGitBlobSHA": "624f167b13a18442ccbfcbb1dbaa9c08f0b86a40",
+  "referenceFixtureChanged": false
+}

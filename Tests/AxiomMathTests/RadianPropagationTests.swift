@@ -91,4 +91,75 @@ final class RadianPropagationTests: XCTestCase {
                        accuracy: 2 * sin(Double.pi).ulp)
         XCTAssertEqual(try engine.evaluate("sin(pass(builtin(pi)))"), .real(0))
     }
+
+    func testTransparentReturnsKeepOffsetsAndOpaqueResultsStayNumeric() throws {
+        var engine = MathEngine()
+        try engine.define(name: "pass", parameters: ["u"], expression: "u")
+        for expression in ["sin(pass((pi+1e-30)-pi))",
+                           "sin(pass(if(true,(pi+1e-30)-pi,1/0)))"] {
+            XCTAssertEqual(try engine.evaluateReal(expression), 1e-30)
+            let plan = try engine.componentPlan(expression, independentVariables: []).makeSession()
+            XCTAssertEqual(try plan.evaluate(path: .init()).requireReal(), 1e-30)
+        }
+        for expression in ["sin(sin(pi/2))", "sin(real(complex(pi,0)))"] {
+            let expected = expression == "sin(sin(pi/2))" ? sin(1.0) : sin(Double.pi)
+            XCTAssertEqual(try engine.evaluateReal(expression), expected, accuracy: 2 * expected.ulp)
+            let plan = try engine.componentPlan(expression, independentVariables: []).makeSession()
+            XCTAssertEqual(try plan.evaluate(path: .init()).requireReal(), expected, accuracy: 2 * expected.ulp)
+        }
+    }
+
+    func testDelayedListSelectionCarriesOnlySelectedSources() throws {
+        var engine = MathEngine()
+        try engine.define(name: "wave", parameters: ["u"], expression: "sin(u)")
+        let expressions = [
+            "sin(if([true,false],[pi,1/0],[1/0,pi/2]))",
+            "wave(if([true,false],[pi,1/0],[1/0,pi/2]))"
+        ]
+        for expression in expressions {
+            XCTAssertEqual(try engine.evaluate(expression), .list([.real(0), .real(1)]))
+            let plan = try engine.componentPlan(expression, independentVariables: []).makeSession()
+            XCTAssertEqual(try plan.evaluate(path: .init(indices: [1])), .real(0))
+            XCTAssertEqual(try plan.evaluate(path: .init(indices: [2])), .real(1))
+        }
+    }
+
+    func testRawRebindingClearsTheOuterSourceAcrossDelayedScopes() throws {
+        var engine = MathEngine()
+        try engine.define(name: "g", parameters: ["t"], expression: "sin(u)")
+        let plain = "with(with(g(0),u,real(complex(1,0))),u,pi)"
+        let delayed = "with(if([true],with(g(0),u,real(complex(1,0))),0),u,pi)"
+        XCTAssertEqual(try engine.evaluateReal(plain), sin(1), accuracy: 2 * sin(1.0).ulp)
+        let actual = try engine.evaluate(delayed).requireList()
+        XCTAssertEqual(actual.count, 1)
+        XCTAssertEqual(try actual[0].requireReal(), sin(1), accuracy: 2 * sin(1.0).ulp)
+        let plan = try engine.componentPlan(delayed, independentVariables: []).makeSession()
+        XCTAssertEqual(try plan.evaluate(path: .init(indices: [1])).requireReal(), sin(1),
+                       accuracy: 2 * sin(1.0).ulp)
+    }
+
+    func testSourceCaptureDoesNotRepeatConditionsOrNativeCalls() throws {
+        let calls = RadianPropagationCounter()
+        var engine = MathEngine()
+        engine.registerFunction(name: "gate") { _ in calls.increment(); return .boolean(true) }
+        let expression = "sin(if(gate(),pi,1/0))"
+        XCTAssertEqual(try engine.evaluate(expression), .real(0))
+        XCTAssertEqual(calls.count, 1)
+        let plan = try engine.componentPlan(expression, independentVariables: []).makeSession()
+        XCTAssertEqual(calls.count, 1)
+        XCTAssertEqual(try plan.evaluate(path: .init()), .real(0))
+        XCTAssertEqual(calls.count, 2)
+
+        engine.registerFunction(name: "opaque") { values in calls.increment(); return values[0] }
+        XCTAssertEqual(try engine.evaluateReal("sin(opaque(pi))"), sin(Double.pi),
+                       accuracy: 2 * sin(Double.pi).ulp)
+        XCTAssertEqual(calls.count, 3)
+    }
+}
+
+private final class RadianPropagationCounter: @unchecked Sendable {
+    private let lock = NSLock()
+    private var storage = 0
+    func increment() { lock.lock(); defer { lock.unlock() }; storage += 1 }
+    var count: Int { lock.lock(); defer { lock.unlock() }; return storage }
 }
