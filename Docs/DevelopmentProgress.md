@@ -1,5 +1,19 @@
 # Axiom development continuation
 
+## Build 65 证据传输控制已在实际 CI 通过
+
+源码 `820f5017f4d733ffaac30b8b8242f7b7f1a4ab10` 的 [Linux job](https://github.com/airanluo-dot/Axiom/actions/runs/52922162200/job/163844622473)
+实际通过 10 个合成传输控制、16 个覆盖门禁控制、358 项原始要求及版本一致性检查。
+[原始记录](Evidence/NativeUI-TransportControls-820f5017.json)与完整日志已提交。
+这些控制没有运行原生 UI，也不是数学或产品验收。
+
+同一运行的 [Mac job](https://github.com/airanluo-dot/Axiom/actions/runs/52922162200/job/163844622048)
+已完成真实 release ARM64 应用构建和移动后辅助程序检查，学生 XCUITest 正在执行；尚无最终 UI 结果。
+并行 `cloud-student` 分支的 `d6e714e` 已针对 SwiftUI 回显导致 AppKit 光标移动增加版本标识，
+[独立 Mac run](https://github.com/airanluo-dot/Axiom/actions/runs/52922781618)的原生编辑器回归通过，学生 UI 仍在执行。
+下一步核对两份实际结果，并从最新 cloud 整合有效的编辑器修复与数学增量。全部 358 项最终验收仍待完成。
+本次仅保存上述已执行控制的证据，不改变产品源码、不重复启动构建。后续各节保留其记录时的历史状态。
+
 ## Build 65 前置元数据失败已保存，校正后重跑
 
 [第一次专用 Linux job](https://github.com/airanluo-dot/Axiom/actions/runs/52921765086/job/163843330866)在版本一致性门禁停止：唯一版本源已是 65，覆盖 checkpoint 顶层仍为 64。没有执行运输控制，也没有由该 job 执行产品或 UI。
