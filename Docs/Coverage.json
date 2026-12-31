@@ -11403,7 +11403,7 @@
     "sourceFingerprint": "060b4764d6f23a61aa9ea9907af12864d28cd856eeaa3d3d60cf4477b8b65078",
     "verificationRecord": "Docs/Evidence/MacWindow81/LocalChecks.json",
     "validation": "Linux before commit: two new sizing tests failed with the old cap. 62 focused XCTest and 5 Swift Testing checks then passed, followed by 1626 XCTest and 75 Swift Testing and live student and statistical checks.",
-    "ciStatus": "The actual Mac canvas frame and inspector still need the new hosted workflow. Existing UI assertions are unchanged.",
+    "ciStatus": "Full portable run and reference logs verified. First Mac job did not acquire a hosted runner, retried on the original SHA. Await the actual Mac artifacts.",
     "releaseStatus": "The public beta is Build 79. Build 81 is a later unreleased workspace correction, with no change to the release or tag.",
     "previousSource": {
       "implementationCommit": "ae44107f60e14a139e5fc8095d6b86904bcb4c93",
@@ -11463,7 +11463,7 @@
     },
     "priorFinderRouting": "Docs/Evidence/Cloud-Verification74/MainLayoutAndRouting.json",
     "featureAndPhysicalAcceptanceRequired": false,
-    "localReceipt": "Docs/Evidence/MacWindow81/LocalChecks.json",
+    "localReceipt": "Docs/Evidence/MacWindow81/Integrated/Cloud-verified81-Results.json",
     "previousHostedPackage": "Docs/Evidence/Cloud-Verification77/HostedVerification.json",
     "releaseCommit": "8b0f7b661115c3edeaa414a35258e39d5206b66d",
     "releaseID": 505694341,
@@ -11472,6 +11472,12 @@
     "releasePublishedAt": "2026-12-31T18:15:55Z",
     "releaseWorkflow": "https://github.com/airanluo-dot/Axiom/actions/runs/53012295730",
     "publicEvidence": "Docs/Evidence/Release-0.1.0-beta.1/Readback.json",
-    "independentRecognition": "https://github.com/airanluo-dot/Axiom/actions/runs/53010824778"
+    "independentRecognition": "https://github.com/airanluo-dot/Axiom/actions/runs/53010824778",
+    "sourceTree": "feaab2b1922a45c903f572f778b31f3a82fddf65",
+    "implementationCommit": "37af388820bf66659d4b46559880b205f6a73965",
+    "prMerge": "00f82d10216970bef3ad3b631899f4506657f202",
+    "pullRequest": "https://github.com/airanluo-dot/Axiom/pull/7",
+    "prCI": "https://github.com/airanluo-dot/Axiom/actions/runs/53027214065",
+    "verificationBranch": "codex/mac-verified-20270101"
   }
 }

@@ -1,0 +1,22 @@
+{
+  "originalJob": {
+    "completed_at": "2026-12-31T19:56:45Z",
+    "conclusion": "cancelled",
+    "created_at": "2026-12-31T19:41:44Z",
+    "head_sha": "37af388820bf66659d4b46559880b205f6a73965",
+    "id": 164194590527,
+    "run_attempt": 1,
+    "run_id": 53027214065,
+    "runner_group_name": "",
+    "status": "completed",
+    "steps": []
+  },
+  "annotation": [
+    {
+      "annotation_level": "failure",
+      "message": "The job was not acquired by Runner of type hosted even after multiple attempts"
+    }
+  ],
+  "reason": "No host acquired. No Mac commands ran in the original job.",
+  "retryJob": 164201374351
+}

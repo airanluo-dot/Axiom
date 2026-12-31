@@ -1,5 +1,19 @@
 # Axiom development continuation
 
+## Build 81 · 已提交源码的复核
+
+[PR 7](https://github.com/airanluo-dot/Axiom/pull/7) 使用 `37af388`。
+临时合并 `00f82d1` 与候选树均为 `feaab2b1922a45c903f572f778b31f3a82fddf65`。
+[提交后本地检查](Evidence/MacWindow81/Integrated/Cloud-verified81-Results.json)执行 61 条命令。
+[云端共享原件](Evidence/MacWindow81/Integrated/PR7/SourceIndex.json)
+验证了 1,626 项 XCTest、75 项 Swift Testing、78 份接口日志和 10 组优化版检查。
+[初次 Mac 排队](Evidence/MacWindow81/Integrated/InitialMacQueue.json)没有获得运行器，未执行产品。
+[同一提交的重试](https://github.com/airanluo-dot/Axiom/actions/runs/53027214065/job/164201374351)
+单独记录实际结果。
+
+Build 80 已在[主分支原件](Evidence/MacWindow80/Integrated/Main/CanvasFailure.json)
+复核与 PR 6 一致的 299 点画布问题。两次 Finder 均因没有可用学生文档而未执行。
+
 ## Build 81 · 在紧凑窗口内保留图形与编辑空间
 
 分支 `codex/mac-canvas-space-20270101`，基于 Build 80 发布后开发源码 `9fed820`，

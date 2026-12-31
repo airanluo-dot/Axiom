@@ -1,0 +1,33 @@
+{
+  "artifactID": 18355544452,
+  "sha256": "dd00b13a621a018eda7864e1e9b54a282f84d823350171627b986891a57bc259",
+  "url": "https://github.com/airanluo-dot/Axiom/actions/runs/53027214065/job/164194591095",
+  "tree": "feaab2b1922a45c903f572f778b31f3a82fddf65",
+  "commit": "00f82d10216970bef3ad3b631899f4506657f202",
+  "head": "37af388820bf66659d4b46559880b205f6a73965",
+  "sourceFingerprint": "060b4764d6f23a61aa9ea9907af12864d28cd856eeaa3d3d60cf4477b8b65078",
+  "workflowRun": 53027214065,
+  "bothConfigurationsVerifiedOriginalMeasurement": true,
+  "integrationRequests": {
+    "CLI": 303,
+    "MCP": 303
+  },
+  "binarySHA256": {
+    "axiom": "2c07f048f19ef15e6ee8d07851f3075c96a4ff8199200cbb1db789052cbe9f8d",
+    "axiom-mcp": "455c51cf19b465b3dfd1bf3b634aedfdd0d251aa86751ad042e2245eb0c3ba67"
+  },
+  "passed": true,
+  "casesPerAdapter": {
+    "ListControl": 32,
+    "Collection": 19,
+    "Precision": 95,
+    "LinearAlgebra": 16,
+    "ConicArea": 38,
+    "ComplexRREF": 31,
+    "RationalIntegration": 20,
+    "ConicPerimeter": 34,
+    "ComplexSpaces": 48,
+    "StudentInterval": 78
+  },
+  "scope": "Original hosted Linux optimized helper records. Both adapters were checked against the same checkout and binary pair. Separate debug check on the original bare conic scalar measurement retained."
+}
