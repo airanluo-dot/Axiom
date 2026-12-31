@@ -1,5 +1,17 @@
 # Axiom development continuation
 
+## IndependentWindows65 on `codex/cloud-computation-20261231`, build 65
+
+Parent `c66511c0c6957e033a28cb459f63a80633290e7e`. The source fingerprint is
+`594d2e9876c64a25bf3c26dde82775098b2f94d7f7a31f4c02b0eaaca1218228`. [Results and commands](Evidence/Cloud-IndependentWindows65.json)
+and [raw outputs](Evidence/Cloud-IndependentWindows65.zip) are from Linux before the push.
+
+Integrated the two-window XCTest changes from 08d9f4a and 7fc342f. The current verifier checks both native files, three canvases, block identity and the visible undo and redo sequence. Linux passed 58 XCTest, three Swift Testing cases, two student workflows, a read of the earlier UI file and both 14-case angle exchanges. The new second-window workflow has no Linux UI result.
+
+Read the [focused Mac run](https://github.com/airanluo-dot/Axiom/actions/runs/52933142628)
+for 7fc342f. The [previous source](Evidence/Cloud-Student-cea46e9.json) exercised a single document.
+Next integrate the calibrated offline and native PNG/PDF checks in the full workflow.
+
 ## ConstraintProbeMerge on `codex/cloud-computation-20261231`, build 65
 
 Parent `e11db395e10ea14b0a99fdf471ecd0bd8081f86f`. The source fingerprint is
@@ -35,6 +47,28 @@ The native ABI and original failed inputs are in the [receipt](Evidence/Cloud-Le
 Next reconcile 57edf7b and retain its original CI files. The same mathematical
 projection must run on Darwin in the combined PR. Further constraints,
 interactive editing and physical acceptance remain open.
+
+## Two live Mac documents, undo and independent file readback
+
+Parent `08d9f4ada4fe9692a97ac1cad90f12597340bae6`, `codex/cloud-student-20261231`, Build 65.
+Pre-push source fingerprint `ba4cd42177b72223a599bc4ebeea23f9a2e56292837696df2e482ed89db8a661`.
+
+Integrated the real 08d9f4a interactions. Use the native window title attribute observed in the earlier tree. The current validator requires an independent file, unique document and block identities, the four edit counts and all three original canvases. Both packaged helpers read the second document without writing it. The original one-window archive remains independently testable. Swift ARM64 parsing, actionlint, Xcode scheme checks, 28 transport controls and the saved 18-file evidence replay passed. The focused job also requires the source, motion and card rendering tests.
+
+Linux checks cover syntax and the historical attachment controls only.
+Verify the packaged app with `python3 script/test_native_student_ui.py --app dist/Axiom.app --output artifacts/native-student-ui`
+on Apple Silicon. No new native or physical acceptance is inferred.
+
+## Two live native documents and Undo/Redo
+
+Branch `codex/native-multiwindow-20261231`, parent `bcd082f1361b8c2b38900d9121bef90331404c96`.
+The student UI test now continues after its original unchanged checks: it opens
+an independent document, reads a typed calculation, inserts/undoes/redoes a block,
+saves that second file through NSSavePanel, then checks the original window and
+file remain unchanged. The archived cea46e9 pass is a separate source.
+[Exact interactions and remaining verification](NativeMultiwindow.md).
+No native pass is claimed for this new test. Next include it in the combined
+Mac build with the geometry, format, audio and network-denial changes.
 
 ## StudentArchiveCheck on `codex/cloud-computation-20261231`, build 65
 

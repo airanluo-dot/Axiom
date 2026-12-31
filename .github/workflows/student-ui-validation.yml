@@ -5,6 +5,7 @@ on:
     paths:
       - '.github/workflows/student-ui-validation.yml'
       - 'Tests/AxiomStudentUITests/**'
+      - 'Tests/AxiomAppTests/NativeAppearanceTests.swift'
       - 'Sources/AxiomApp/**'
       - 'script/test_native_student_ui.py'
       - 'script/student_attachments.py'
@@ -61,18 +62,23 @@ jobs:
         with:
           path: artifacts/formula-model-probe/model
           key: ${{ steps.model.outputs.cache-primary-key }}
-      - name: Check the source editor against stale updates and composition
+      - name: Check the source editor, SceneKit motion and appearance settings
         if: ${{ !cancelled() && steps.package.outcome == 'success' }}
         run: |
           set -euo pipefail
           mkdir -p artifacts/native-source
-          python3 script/native_swift_test.py --test-product AxiomAppTests --filter sourceTextRetainsCaretAcrossRepaintDuringTypingAndAppliesActualRevisions --xunit-output artifacts/native-source/tests.xml 2>&1 | tee artifacts/native-source/native-tests.log
+          python3 script/native_swift_test.py --test-product AxiomAppTests --filter 'sourceTextRetainsCaretAcrossRepaintDuringTypingAndAppliesActualRevisions|sceneCameraAdjustsInertiaWithoutChangingTheDocumentPoseOrDisablingControls|documentCardRendersOpaqueAtBothScalesWithReducedTransparency' --xunit-output artifacts/native-source/tests.xml 2>&1 | tee artifacts/native-source/native-tests.log
           python3 - <<'PY'
           from xml.etree import ElementTree as ET
           root = ET.parse('artifacts/native-source/tests-swift-testing.xml')
           items = root.findall('.//testcase')
-          if len(items) != 1 or items[0].get('name') != 'sourceTextRetainsCaretAcrossRepaintDuringTypingAndAppliesActualRevisions()' or any(root.findall('.//'+tag) for tag in ('error','failure','skipped')):
-              raise ValueError('Expected one completed native source test')
+          expected = {
+              'sourceTextRetainsCaretAcrossRepaintDuringTypingAndAppliesActualRevisions()',
+              'sceneCameraAdjustsInertiaWithoutChangingTheDocumentPoseOrDisablingControls()',
+              'documentCardRendersOpaqueAtBothScalesWithReducedTransparency()',
+          }
+          if len(items) != len(expected) or {item.get('name') for item in items} != expected or any(root.findall('.//'+tag) for tag in ('error','failure','skipped')):
+              raise ValueError('Expected all three native source and display tests to complete without skips')
           PY
       - name: Use visible controls, save and reopen, then read the actual file through both helpers
         if: ${{ !cancelled() && steps.package.outcome == 'success' }}

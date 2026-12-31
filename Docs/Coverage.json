@@ -5654,6 +5654,12 @@
           "record": "Docs/Verification-2026-12-30.md#build-32-actual-results",
           "testSource": "Tests/AxiomAppTests/NativeFormulaInputTests.swift",
           "scope": "Corrects a stale summary while retaining the earlier failure: Build32 passed all 35 native App cases including IME commit and deletion/undo/redo. Build38 again passed 41 App cases. This is historical fixture evidence, not complete physical acceptance or a claim that the current native regression job has passed."
+        },
+        {
+          "build": 65,
+          "sourceFingerprint": "594d2e9876c64a25bf3c26dde82775098b2f94d7f7a31f4c02b0eaaca1218228",
+          "record": "Docs/Evidence/Cloud-IndependentWindows65.json",
+          "scope": "Shared session state and action undo checks. XCUITest results are tracked separately."
         }
       ]
     },
@@ -5684,6 +5690,12 @@
           "record": "Docs/Verification-2026-12-30.md#build-32-actual-results",
           "testSource": "Tests/AxiomAppTests/NativeFormulaInputTests.swift",
           "scope": "Corrects a stale summary while retaining the earlier failure: Build32 passed all 35 native App cases including IME commit and deletion/undo/redo. Build38 again passed 41 App cases. This is historical fixture evidence, not complete physical acceptance or a claim that the current native regression job has passed."
+        },
+        {
+          "build": 65,
+          "sourceFingerprint": "594d2e9876c64a25bf3c26dde82775098b2f94d7f7a31f4c02b0eaaca1218228",
+          "record": "Docs/Evidence/Cloud-IndependentWindows65.json",
+          "scope": "Shared session state and action redo checks. No second-window completion is inferred."
         }
       ]
     },
@@ -8325,6 +8337,12 @@
           "sourceFingerprint": "7a3c64e28b7b749d433a6a031b0d7c4362d3bd03b49bf10667de8f9e5eda9c4d",
           "record": "Docs/Evidence/Cloud-StudentArchiveCheck.json",
           "scope": "Independent Linux helper readback of the unchanged Mac-authored student file. See the separate Apple source record for the native execution."
+        },
+        {
+          "build": 65,
+          "sourceFingerprint": "594d2e9876c64a25bf3c26dde82775098b2f94d7f7a31f4c02b0eaaca1218228",
+          "record": "Docs/Evidence/Cloud-IndependentWindows65.json",
+          "scope": "Read-only single-window artifact replay remains valid while the current workflow requires an additional file."
         }
       ]
     },
@@ -8671,22 +8689,22 @@
     "branch": "codex/cloud-computation-20261231",
     "restoredCommit": "1d0745ae81c70933db1561661dfa92bdc8ed5745",
     "continuation": "Docs/DevelopmentProgress.md",
-    "validation": "Integrated 8a1b2fb including its residual failure record and subnormal-probe regression. The solver uses incident geometry per point and common binary units. It rejects a nonzero trial coordinate that would round to zero. Linux passed 191 XCTest, 6 Swift Testing methods, all 17, 20 and 152 geometry cases per helper, the arc checks and 61 projection plus 99 residual ABI comparisons.",
+    "validation": "Integrated the two-window XCTest changes from 08d9f4a and 7fc342f. The current verifier checks both native files, three canvases, block identity and the visible undo and redo sequence. Linux passed 58 XCTest, three Swift Testing cases, two student workflows, a read of the earlier UI file and both 14-case angle exchanges. The new second-window workflow has no Linux UI result.",
     "verificationRecord": "Docs/OfflineContinuation-2026-12-31.md",
     "previousImplementationCommit": "1e97c96009098713cdb685c8a74220401dfb4e3d",
-    "implementationParent": "e11db395e10ea14b0a99fdf471ecd0bd8081f86f",
+    "implementationParent": "c66511c0c6957e033a28cb459f63a80633290e7e",
     "previousReferenceResults": "Docs/Evidence/Build60-ReferenceResults.json",
     "previousCI": "https://github.com/airanluo-dot/Axiom/actions/runs/52914142268",
     "previousCIResults": "Docs/Evidence/Cloud-Build64-Native.json",
     "ciStatus": "This local source has no Mac or physical acceptance yet. Read the latest source-specific links in Docs/DevelopmentProgress.md.",
-    "sourceFingerprint": "90412f283501989be7610ef05a90a1cdbc2ce8c0e06f04513207cf4a6f3fc8d3",
+    "sourceFingerprint": "594d2e9876c64a25bf3c26dde82775098b2f94d7f7a31f4c02b0eaaca1218228",
     "previousNativeCIResults": "Docs/Evidence/Cloud-Build64-Native.json",
     "lastCompleteSharedSourceFingerprint": "3c3be67526a7afe257021f790b0a1daadfc85eea998a93c502ce55f39af0476d",
     "lastCompleteSharedReferenceResults": "Docs/Evidence/Cloud-build64-Results.json",
-    "moduleReferenceResults": "Docs/Evidence/Cloud-ConstraintProbeMerge.json",
+    "moduleReferenceResults": "Docs/Evidence/Cloud-IndependentWindows65.json",
     "conicReferenceResults": "Docs/Evidence/Build60-Conic-Results.json",
     "normalReferenceResults": "Docs/Evidence/Build60-Normal-Results.json",
-    "mergedSource": "8eecb43bbc4a9b5d5d5e307323ad5410836c63a3",
+    "mergedSource": "7fc342f9dfa52d29f13a1a15938791c10098ab0d",
     "targetedReferenceResults": "Docs/Evidence/Build61-TargetedResults.json",
     "referenceResults": "Docs/Evidence/Build61-ReferenceResults.json",
     "implementationCommit": "9dd848b025e423ded1b71be4bfacc33161df60ba",

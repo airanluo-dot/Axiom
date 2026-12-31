@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 1,
+  "recordedUTC": "2026-12-31T08:41:44.266375+00:00",
+  "version": {
+    "major": 0,
+    "minor": 1,
+    "patch": 0,
+    "prerelease": [
+      "beta",
+      "1"
+    ],
+    "build": 65,
+    "product": "Axiom",
+    "marketing": "0.1.0",
+    "semver": "0.1.0-beta.1",
+    "tag": "v0.1.0-beta.1",
+    "title": "Axiom 0.1.0 Beta 1",
+    "channel": "beta"
+  },
+  "branch": "codex/cloud-computation-20261231",
+  "parentCommit": "c66511c0c6957e033a28cb459f63a80633290e7e",
+  "sourceFingerprint": "594d2e9876c64a25bf3c26dde82775098b2f94d7f7a31f4c02b0eaaca1218228",
+  "platform": "Linux x86_64",
+  "swift": "Swift version 6.2 (swift-6.2-RELEASE)\nTarget: x86_64-unknown-linux-gnu",
+  "commands": [
+    "python3 script/test_student_attachments.py",
+    "python3 script/test_native_student_evidence.py",
+    "python3 script/test_student_canvas_archive.py -v",
+    "python3 script/test_native_student_ui.py --check-configuration",
+    "swift test --parallel --filter 'NativeWorkspace|Student|WorkspaceSession|Undo|TypedAction|ActionExecution|NativeCamera|WorkspaceRadian' --xunit-output artifacts/multiwin-65.xml",
+    "swift build --product axiom",
+    "swift build --product axiom-mcp",
+    "python3 script/test_workspace_radians.py",
+    "python3 script/test_student_workflow.py --output artifacts/student-workflow/multi-window-65",
+    "python3 script/verify_native_student_document.py /workspace/scratch/student_cea/artifacts/native-student-ui/Documents/StudentWorkflow.axiom --binary-dir .build/debug --output artifacts/student-stored/MultiWindowReadbackResults.json"
+  ],
+  "summary": "Integrated the two-window XCTest changes from 08d9f4a and 7fc342f. The current verifier checks both native files, three canvases, block identity and the visible undo and redo sequence. Linux passed 58 XCTest, three Swift Testing cases, two student workflows, a read of the earlier UI file and both 14-case angle exchanges. The new second-window workflow has no Linux UI result.",
+  "details": {
+    "merged": "7fc342f9dfa52d29f13a1a15938791c10098ab0d",
+    "focus": "https://github.com/airanluo-dot/Axiom/actions/runs/52933142628"
+  },
+  "nativeUIExecuted": false,
+  "releaseAcceptance": "pending",
+  "requirements": {
+    "WORK-009": "Shared session state and action undo checks. XCUITest results are tracked separately.",
+    "WORK-010": "Shared session state and action redo checks. No second-window completion is inferred.",
+    "AGENT-020": "Read-only single-window artifact replay remains valid while the current workflow requires an additional file."
+  },
+  "files": [
+    {
+      "path": "artifacts/multiwin-65.xml",
+      "bytes": 9783,
+      "sha256": "d0aff422396f1de0ef850f8fce00421235ae1f106005d556dd1f195feae83b05"
+    },
+    {
+      "path": "artifacts/multiwin-65-swift-testing.xml",
+      "bytes": 584,
+      "sha256": "2e3bd459b0e62bb88eea0813b6c242c69ba6a9d7ab992a08517543bab2c3efb5"
+    },
+    {
+      "path": "artifacts/workspace-radians/ReferenceResults.json",
+      "bytes": 224216,
+      "sha256": "492ca3bf0cbe8828e849258128fcea9315fe73ebe32cdbf19ee7a184ac33f5c8"
+    },
+    {
+      "path": "artifacts/student-workflow/multi-window-65/Results.json",
+      "bytes": 587568,
+      "sha256": "e3b190c5b02dc9193571216f8079dc7d33f01ffb69715f78b687019072227b60"
+    },
+    {
+      "path": "artifacts/student-stored/MultiWindowReadbackResults.json",
+      "bytes": 139874,
+      "sha256": "fecaa75eef74f87c9d6fbb1e80788506ed1698a8eeb9a383369713b3cc2a382a"
+    },
+    {
+      "path": "logs/multi-combined-65.log",
+      "bytes": 2887,
+      "sha256": "a341c5800d4763d2854ef31186ddf8d1c57b56511776cc1fcca7907dead6b099"
+    },
+    {
+      "path": "logs/multiwin-65-first.log",
+      "bytes": 7967,
+      "sha256": "906fa13eec3df62a2701425c462040de212d8d36b49e3b65719c8497a45373be"
+    }
+  ],
+  "archive": {
+    "path": "Docs/Evidence/Cloud-IndependentWindows65.zip",
+    "sha256": "930f358469957da4a7d7558cc2891b47b72c08160c17345a021f345f26f5a41d",
+    "bytes": 66552
+  }
+}
