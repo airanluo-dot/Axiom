@@ -1,5 +1,17 @@
 # Axiom development continuation
 
+## Build 79 · 小屏幕统计检查器
+
+分支 `codex/cloud-finder-window-20261231`，父提交 `8e368e2`。
+[Build 75 的 Mac 原件](Evidence/HostedWindow75/HostedUI.json)确认首次直方图的检查器底部超出可用区域 3 点。
+[窗口回归测试](Evidence/HostedWindow75/Readback.json)保留修复前 7 项中 3 项失败、
+中间 9 项中 1 项失败和本地最终 9/9。未通过更改测试分辨率、检查器断言或改变文件关联解决。
+后续以同源 `script/test_native_student_ui.py` 和 `script/test_native_finder_ui.py` 输出核对。
+
+Build 75 的[离线测量回放](Evidence/HostedWindow75/MacOfflineAreaReplay.json)
+仍保留实际移动失败。使用显式的标量声明重新检查了原始 38 条回复，两端回放均通过。
+[当时的数学与文档测试](Evidence/HostedWindow75/MathematicalSummary.json)与 UI 独立。
+
 ## Build 78 · 保留旋转椭圆的半轴与滑动点
 
 从 `dbf4ea6` 继续，包含 `6a2ecef` 的数学修复与 `8851dc9` 的并行证据。

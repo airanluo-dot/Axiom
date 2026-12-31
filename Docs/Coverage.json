@@ -9179,6 +9179,11 @@
           "sourceCommit": "75e747596853446dc3ea56eb5522d1faabd7f7e1",
           "record": "Docs/Evidence/Cloud-Verification74/PRLayoutAndRouting.json",
           "scope": "The saved document was selected in Finder but a different Axiom copy was the registered default and became the foreground application. The expected target instance did not activate. The original test remains failed."
+        },
+        {
+          "sourceCommit": "8b6f40954c2ed392ef7839be9ec05658e3d81823",
+          "record": "Docs/Evidence/HostedWindow75/HostedUI.json",
+          "scope": "The packaged application remained in the background while Finder selected the other indexed Debug product with the same identifier and build. No system association was modified."
         }
       ]
     },
@@ -11216,15 +11221,15 @@
     }
   ],
   "developmentCheckpoint": {
-    "build": 78,
-    "branch": "codex/cloud-ellipse-rotation-20261231",
-    "implementationParent": "dbf4ea6b0dce09b7034c7896c088935a52e85317",
+    "build": 79,
+    "branch": "codex/cloud-finder-window-20261231",
+    "implementationParent": "8e368e2f7bf914c292c30f2f424485433f94f33a",
     "integrationParent": "8851dc9631795d21bbebf8e8b843bd64ac0d8911",
-    "sourceFingerprint": "4839878e67aa9bfd73bf78e9571233c45c02e44f93a2f8e72429a8e13fb7c389",
-    "verificationRecord": "Docs/Evidence/EllipseRotation78/Readback.json",
-    "validation": "Focused Linux worktree passed 54 XCTest methods and 335 independent requests per interface. Recheck the complete clean build after commit.",
-    "ciStatus": "Build 78 has not yet run on GitHub. Build 77 had a separate job.",
-    "releaseStatus": "Unpublished at this checkpoint. The first trial uses verified binaries, version history and honest signing disclosures.",
+    "sourceFingerprint": "76814a62e5dea53be8873cce3ae32579db8eb71adeefa4f65029e997db372d4f",
+    "verificationRecord": "Docs/Evidence/HostedWindow75/Readback.json",
+    "validation": "9 window sizing checks passed after the initial 3 failures and 1 intermediate failure. Hosted Mac results are separate.",
+    "ciStatus": "No Build 79 run at this checkpoint.",
+    "releaseStatus": "First trial not yet published at this checkpoint. The reference ledger and physical Mac review remain advisory.",
     "previousSource": {
       "commit": "6a2ecefdeb5b5d6d45c9b2ef93efa75bb129c8ec",
       "ci": "https://github.com/airanluo-dot/Axiom/actions/runs/53003124134",

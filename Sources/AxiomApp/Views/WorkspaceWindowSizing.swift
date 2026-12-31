@@ -1,18 +1,24 @@
 import Foundation
 
-/// Restoring the inspector may add its width after the initial SwiftUI
-/// placement. Keep the vertical frame and any window that already fits.
+/// Restore only oversized dimensions. A manually placed or multi-display
+/// document keeps its position, and regular-sized windows are left alone.
 enum WorkspaceWindowSizing {
-    static func fitRestoredWidth(_ frame: CGRect, visible: CGRect, minimumWidth: CGFloat,
+    static func fitRestoredFrame(_ frame: CGRect, visible: CGRect, minimum: CGSize,
                                  otherDisplays: [CGRect]) -> CGRect? {
-        guard [frame.minX, frame.minY, frame.width, frame.height, visible.minX, visible.minY,
-               visible.width, visible.height, minimumWidth].allSatisfy(\.isFinite),
-              minimumWidth >= 0, !frame.isEmpty, !visible.isEmpty, !frame.isInfinite, !visible.isInfinite,
-              frame.intersects(visible), frame.width > visible.width,
-              visible.width >= minimumWidth else { return nil }
-        // A deliberately spanned window belongs to more than one screen.
-        guard !otherDisplays.contains(where: { !$0.intersection(frame).isEmpty }) else { return nil }
-        return CGRect(x: visible.minX, y: frame.minY, width: visible.width, height: frame.height)
+        guard [frame.minX, frame.minY, frame.maxX, frame.maxY, visible.minX, visible.minY,
+               visible.maxX, visible.maxY, minimum.width, minimum.height].allSatisfy(\.isFinite),
+              minimum.width >= 0, minimum.height >= 0,
+              minimum.width <= visible.width, minimum.height <= visible.height,
+              !frame.isEmpty, !visible.isEmpty, !frame.isInfinite, !visible.isInfinite,
+              frame.intersects(visible) else { return nil }
+        let fitWidth = frame.width > visible.width
+        let fitHeight = frame.height > visible.height
+        guard fitWidth || fitHeight,
+              !otherDisplays.contains(where: { !$0.intersection(frame).isEmpty }) else { return nil }
+        return CGRect(x: fitWidth ? visible.minX : frame.minX,
+                      y: fitHeight ? visible.minY : frame.minY,
+                      width: fitWidth ? visible.width : frame.width,
+                      height: fitHeight ? visible.height : frame.height)
     }
 }
 
@@ -39,7 +45,7 @@ final class WorkspaceWindowSizingView: NSView {
     private weak var observedWindow: NSWindow?
     private var userResized = false
     private var scheduled = false
-    private var previousAttempt: CGRect?
+    private var previousAttempt: (source: CGRect, proposed: CGRect)?
 
     override func viewDidMoveToWindow() {
         super.viewDidMoveToWindow()
@@ -50,17 +56,23 @@ final class WorkspaceWindowSizingView: NSView {
         userResized = false
         previousAttempt = nil
         let center = NotificationCenter.default
-        for event in [NSWindow.didResizeNotification, NSWindow.didBecomeKeyNotification, NSWindow.didChangeScreenNotification] {
+        for event in [NSWindow.didResizeNotification, NSWindow.didBecomeKeyNotification, NSWindow.didChangeScreenNotification,
+                      NSWindow.didChangeOcclusionStateNotification] {
             center.addObserver(self, selector: #selector(windowLayoutChanged(_:)), name: event, object: window)
         }
+        center.addObserver(self, selector: #selector(windowLayoutChanged(_:)),
+                           name: NSApplication.didChangeScreenParametersNotification, object: nil)
         center.addObserver(self, selector: #selector(userBeganResizing(_:)),
                            name: NSWindow.willStartLiveResizeNotification, object: window)
         schedule()
     }
 
     func stopObserving() {
-        guard let observedWindow else { return }
-        NotificationCenter.default.removeObserver(self, name: nil, object: observedWindow)
+        NotificationCenter.default.removeObserver(self, name: NSApplication.didChangeScreenParametersNotification,
+                                                  object: nil)
+        if let observedWindow {
+            NotificationCenter.default.removeObserver(self, name: nil, object: observedWindow)
+        }
         self.observedWindow = nil
     }
 
@@ -91,12 +103,14 @@ final class WorkspaceWindowSizingView: NSView {
               window.sheetParent == nil, let screen = window.screen else { return }
         let frame = window.frame
         let visible = screen.visibleFrame
-        if frame.width <= visible.width { previousAttempt = nil; return }
-        guard previousAttempt != frame else { return }
         let others = NSScreen.screens.filter { $0 !== screen && $0.frame != screen.frame }.map(\.frame)
-        guard let adjusted = WorkspaceWindowSizing.fitRestoredWidth(frame, visible: visible,
-            minimumWidth: window.minSize.width, otherDisplays: others) else { return }
-        previousAttempt = frame
+        guard let adjusted = WorkspaceWindowSizing.fitRestoredFrame(frame, visible: visible,
+            minimum: window.minSize, otherDisplays: others) else {
+            previousAttempt = nil
+            return
+        }
+        guard previousAttempt?.source != frame || previousAttempt?.proposed != adjusted else { return }
+        previousAttempt = (frame, adjusted)
         window.setFrame(adjusted, display: true, animate: false)
     }
 }

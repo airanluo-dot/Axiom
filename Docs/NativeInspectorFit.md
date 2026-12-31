@@ -1,5 +1,19 @@
 # 原生统计检查器横向可见性
 
+## Build 75 原件与后续修正
+
+[实际布局与进程记录](Evidence/HostedWindow75/HostedUI.json)来自
+[Mac 作业 164096764516](https://github.com/airanluo-dot/Axiom/actions/runs/52997986447/job/164096764516)。
+两个交点及文档验证通过。统计检查器的右边缘与屏幕对齐，
+首个直方图的检查器下缘为 708，可见屏幕下缘为 705。
+窗口高度 677、可用高度 674。该运行停止在首次录入，不能归因于重新打开或缺少计算结果。
+
+文档窗口观察器在显示范围变化和窗口重新可见时重新读取
+[屏幕可见区域](https://developer.apple.com/documentation/appkit/nsscreen/visibleframe)。
+仅收回超出可用宽度或高度的维度。保留其他维度和原有手动调整、跨屏、全屏、最小尺寸保护。
+检查器必须完整位于可见区域，原有 AX 和画布检查不变。
+[本地测试](Evidence/HostedWindow75/Readback.json)保存三次运行，包括首次修复的残留问题。
+
 ## 已有真实失败
 
 Build 69 的 [run 52976879480 / job 164036089223](https://github.com/airanluo-dot/Axiom/actions/runs/52976879480/job/164036089223) 在重开统计文档后失败，完整原件见 [NativeUIFailures-69-70](Evidence/NativeUIFailures-69-70/README.md)。1024×768 原图与 AX 显示窗口宽 1178、检查器 x=898…1178；第一次输入时窗口宽 1024。检查器的数值被屏幕右边缘裁切，24 次纵向滚动不能修复这个横向问题。Build 70 的相同步骤通过，是另一源提交的原成绩，不能抹掉此失败。
