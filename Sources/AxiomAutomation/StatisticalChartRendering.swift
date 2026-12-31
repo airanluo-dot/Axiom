@@ -100,38 +100,17 @@ struct StatisticalChartScene {
         }
         marks.append(.text(result.columnName, Point(x: left + plotWidth / 2, y: height - 8), size: font, anchor: .middle))
         marks.append(.text(yLabel, Point(x: 6, y: top - 8), size: font * 0.8, anchor: .start))
-        switch kind {
-        case .histogram:
-            guard let plot = result.histogram else { throw AutomationError.invalidArgument("Missing histogram data") }
-            for (index, bin) in plot.bins.enumerated() {
-                if index % 1024 == 0 { try Task.checkCancellation() }
-                let upperLeft = try point(bin.lower, bin.height), lowerRight = try point(bin.upper, 0)
-                let rect = Rectangle(x: upperLeft.x, y: upperLeft.y, width: lowerRight.x - upperLeft.x, height: lowerRight.y - upperLeft.y)
-                let detail = "[\(bin.lower), \(bin.upper)): count=\(bin.count), relative=\(bin.relativeFrequency), density=\(bin.density), height=\(bin.height)"
-                marks.append(.rectangle(rect, description: detail))
-            }
-        case .dotplot:
-            guard let plot = result.dotplot else { throw AutomationError.invalidArgument("Missing dot plot data") }
-            for (index, dot) in plot.points.enumerated() {
-                if index % 1024 == 0 { try Task.checkCancellation() }
-                let detail = "observation \(dot.sourceIndex + 1): value=\(dot.value), plotted x=\(dot.x), stack=\(dot.stack), bin=\(dot.binIndex)"
-                marks.append(.dot(try point(dot.x, Double(dot.stack)), radius: 3.5, description: detail))
-            }
-        case .boxplot:
-            guard let plot = result.boxplot else { throw AutomationError.invalidArgument("Missing box plot data") }
-            let half = plot.boxHeight / 2, cap = plot.boxHeight / 4, offset = plot.verticalOffset
-            let upperLeft = try point(plot.firstQuartile, offset + half)
-            let lowerRight = try point(plot.thirdQuartile, offset - half)
-            let rect = Rectangle(x: upperLeft.x, y: upperLeft.y, width: lowerRight.x - upperLeft.x, height: lowerRight.y - upperLeft.y)
-            marks.append(.rectangle(rect, description: "Q1=\(plot.firstQuartile), median=\(plot.median), Q3=\(plot.thirdQuartile)"))
-            marks.append(.line([try point(plot.lowerWhisker, offset), try point(plot.firstQuartile, offset)], data: true))
-            marks.append(.line([try point(plot.thirdQuartile, offset), try point(plot.upperWhisker, offset)], data: true))
-            marks.append(.line([try point(plot.lowerWhisker, offset - cap), try point(plot.lowerWhisker, offset + cap)], data: true))
-            marks.append(.line([try point(plot.upperWhisker, offset - cap), try point(plot.upperWhisker, offset + cap)], data: true))
-            marks.append(.line([try point(plot.median, offset - half), try point(plot.median, offset + half)], data: true))
-            for (index, outlier) in plot.outliers.enumerated() {
-                if index % 1024 == 0 { try Task.checkCancellation() }
-                marks.append(.dot(try point(outlier, offset), radius: 3.5, description: "outlier=\(outlier)"))
+        for mark in try StatisticalDataMarks.make(result) {
+            try Task.checkCancellation()
+            switch mark {
+            case .rectangle(let lower, let upper, let detail):
+                let upperLeft = try point(lower.x, upper.y), lowerRight = try point(upper.x, lower.y)
+                marks.append(.rectangle(Rectangle(x: upperLeft.x, y: upperLeft.y,
+                    width: lowerRight.x - upperLeft.x, height: lowerRight.y - upperLeft.y), description: detail))
+            case .line(let points):
+                marks.append(.line(try points.map { try point($0.x, $0.y) }, data: true))
+            case .dot(let coordinate, let detail):
+                marks.append(.dot(try point(coordinate.x, coordinate.y), radius: 3.5, description: detail))
             }
         }
         self.marks = marks

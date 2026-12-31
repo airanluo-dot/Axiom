@@ -19,3 +19,39 @@ Reproduce with actual built helpers:
 ```sh
 python3 script/test_statistical_plot_expressions_reference.py --binary-dir .build/debug --output artifacts/statistical-plot-expressions/ReferenceResults.json
 ```
+
+## Shared implementation and limits
+
+The implementation adds a validated MathStatisticalPlot value and the three ordinary builtins. The first argument is one data list; only histogram/dotplot widths broadcast. User functions retain their ordinary override precedence, while builtin(...) selects the registered constructor explicitly. No part of the descriptor generates an image, samples a graph or starts a device.
+
+Original exact/real observations survive the value, action-source and document encoders. Exact rationals and represented binary64 values use GMP rational classification before final MPFR-backed binary64 projection. The existing statistical algorithms share counting, stable within-bin sorting, exact Moore–McCabe fences, whisker selection and finite geometry checks. StatisticalDataMarks also supplies both the existing table SVG/Core Graphics scene and ordinary graph world coordinates. No UI contains an independent statistics algorithm.
+
+The public preparation contract is:
+
+- WorkspaceStatisticalPlotter.prepare(source:document:mathModules:maximumComponents:) returns WorkspacePlotPreparation, retaining the actual engine and optional component plan.
+- prepared.statisticalPlan and matches(plan) inspect structural types only; they do not probe coordinates, run callbacks, draw random values or evaluate an unselected branch.
+- series2D(plan:options:maximumEvaluations:maximumVertices:) produces PlotSeries<StatisticalPlotGeometry>. Each successful member retains its original source, TableChartResult and Region2D.
+- regionSeries(series) maps retained regions without changing path, error or diagnostic metadata. Existing native color/stroke/point renderers consume that result.
+- The existing primitive, curve, region and interaction-description paths accept an optional preparedEngine to reuse the original document definition evaluation.
+
+plot2d auto-selects known statistical descriptors; kind=statistical provides an explicit runtime-checked route for opaque functions. statisticalOptions reuses center/left alignment, count/relative/density height, exact/binned dot positions, outlier inclusion and box offset/height. Constructor defaults follow the verified public feature conventions; supplemental rendering defaults reuse the existing Axiom table-chart contract. Coordinate-dependent data must first be bound as actual observations; the router does not invent a sample point to determine data.
+
+The bounded contracts are 100000 observations, 100000 bins, the existing 100000-digit exact arithmetic budget, at most one million aggregate observations in a width family, 1024 plot components, and a configurable retained-vertex/evaluation budget. Nonzero values below finite binary64 output range, unresolvable bin edges/centers, unresolvable box heights, cancellation and exhausted resources remain explicit errors. Display-coordinate rounding never decides exact bin/fence membership. Empty bins remain in the mathematical result without positive-area bars.
+
+The original baseline document test omitted the required MathBlock.title field. The only fixture correction adds "Data list" as that title; its expression, all 27 expected mathematical results and every other request are unchanged. The original malformed request remains in Before.json and the baseline fixture at f8742bea.
+
+## Product verification pending
+
+The new product source and 20 focused XCTest methods are committed for actual Linux compilation and reference execution. Until that run completes, they are unverified implementation. The registry includes test_statistical_plot_expressions_reference.py (27 cases per helper), and the branch keeps the original 32 lazy-control and 39 fence cases unchanged. Native Plot2DView/NativePlotWorkflow hooks, real pixels and user interaction remain the integration thread's next native validation work; no full PLOT2 acceptance is claimed.
+
+## First product run (test-build failure retained)
+
+[Run 52946733974](https://github.com/airanluo-dot/Axiom/actions/runs/52946733974), source `922147831e18e6c345ad062b5b750b3a8e126a69`, built the actual CLI/MCP successfully. All 27 new requests passed through each interface, as did the original 32 lazy-control and 39 fence cases. The whole run failed: four newly added XCTest calls omitted the existing required `componentPlan(..., independentVariables:)` argument, so no XCTest method executed and no tests.xml existed. The full log, successful raw helper responses and compile diagnostics are retained as FirstProduct evidence. The next commit only supplies the missing empty independent-variable sets in those tests; every expression/expected value and all product Sources remain unchanged. The original product validation remains incomplete until the corrected XCTest build/run succeeds.
+
+## Actual shared verification
+
+Source `c3e869fbb89e352a970df1769db75d69f0cd6642` passed [run 52947390962](https://github.com/airanluo-dot/Axiom/actions/runs/52947390962), [job 163928253160](https://github.com/airanluo-dot/Axiom/actions/runs/52947390962/job/163928253160). All **46 XCTest methods** executed without failures or skips (26 original + 20 new). The fixed new CLI/MCP reference passed **27/27 for each helper**; the unchanged 32-case lazy-control and 39-case fence references also passed. Actual helper/source identity, dependencies, schema mirroring and version checks succeeded, with a clean worktree and no reference verification issues. The source fingerprint is `898e64a59539c1f71424a3b05bf2babb7c70efcc4c27fc5151fb51dff0818fc1`; the unchanged corrected fixture is `3d73979fa1d67ee8cfdcdcd8f5d36a9debfb369109911a9ebfddbe4f4cb726c2`.
+
+Complete After.json/After.log/After-Summary.json are saved in Docs/Evidence. This is Linux Swift 6.2, x86_64, Build 66; it is not Mac compilation or pixel acceptance. Main-thread native routing/pixel tests are still pending.
+
+A subsequent static review found a separate legacy Double-bin risk not covered by these 27 cases: actual binary64 width 0.2 has exact value 3602879701896397/2^54, so 2.5 times that width is 0.5+2^-55. A sample 0.5 belongs strictly to the lower bin, but the old Double grid compares against an already rounded edge. A separate actual-interface baseline must verify the direct-statistics/table disagreement before any fix. This remains an explicit unresolved item; the passing expression suite does not establish all histogram/dot-plot edge semantics.

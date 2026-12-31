@@ -25,9 +25,9 @@ public struct PlotInteractionDescription: Codable, Sendable, Equatable {
 /// typed assignments and document validation. No inverse-function guess is used.
 public enum WorkspacePlotInteractions {
     public static func describe(blockID: UUID, in document: WorkspaceDocument,
-        mathModules: [any MathFunctionModule] = []) throws -> PlotInteractionDescription {
+        mathModules: [any MathFunctionModule] = [], preparedEngine: MathEngine? = nil) throws -> PlotInteractionDescription {
         let block = try graph(blockID, in: document), configuration = block.interaction ?? .init()
-        let engine = try WorkspaceEvaluator.makeEngine(document, mathModules: mathModules).0
+        let engine = try preparedEngine ?? WorkspaceEvaluator.makeEngine(document, mathModules: mathModules).0
         let ast = try engine.parse(block.source)
         let clickable = clean(configuration.clickAction) != nil
         if case .call("polyline", _) = ast, !engine.functionNames.contains("polyline"),

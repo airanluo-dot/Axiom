@@ -373,6 +373,22 @@ enum WorkspaceActions {
             case .color(let color): try append(color.description)
             case .tone(let tone):
                 try append("builtin(tone,(" + tone.frequencySource.description + "),(" + tone.gainSource.description + "))")
+            case .statisticalPlot(let plot):
+                func scalar(_ value: MathValue) throws {
+                    if case .real(let number) = value {
+                        guard number.isFinite else { throw MathError.domain("Statistical plot actions require finite observations") }
+                        let source = "builtin(real,builtin(complex," + String(abs(number)) + ",0))"
+                        try append(number.sign == .minus ? "-(" + source + ")" : source)
+                    } else { try emit(value, depth: depth + 1) }
+                }
+                try append("builtin(" + plot.kind.rawValue + ",[")
+                for (index, value) in plot.data.enumerated() {
+                    if index > 0 { try append(",") }
+                    try scalar(value)
+                }
+                try append("]")
+                if plot.kind != .boxplot { try append(","); try scalar(plot.binWidth) }
+                try append(")")
             case .geometry(let geometry):
                 let constructor = geometry.constructor
                 let builtinArc = geometry.kind == .arc

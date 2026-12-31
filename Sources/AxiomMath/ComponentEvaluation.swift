@@ -8,7 +8,7 @@ public struct MathComponentPath: Codable, Hashable, Sendable {
 }
 
 public enum MathComponentValueKind: String, Codable, Sendable {
-    case scalar, point2D, point3D, spatial2D, spatial3D, angle2D, unknown
+    case scalar, point2D, point3D, spatial2D, spatial3D, angle2D, statistical2D, unknown
 }
 
 public struct MathComponentDescriptor: Codable, Equatable, Sendable {
@@ -112,6 +112,7 @@ indirect enum ComponentShape: Sendable, Equatable {
         case .point(let point): return point.dimension == 2 ? .point2D : .point3D
         case .spatial(let primitive): return primitive.dimension == 2 ? .spatial2D : .spatial3D
         case .geometry(let primitive): return primitive.isAngle ? .angle2D : .spatial2D
+        case .statisticalPlot: return .statistical2D
         default: return .unknown
         }
     }

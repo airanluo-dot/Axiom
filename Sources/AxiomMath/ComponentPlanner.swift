@@ -690,7 +690,8 @@ private final class ComponentPlanner {
                 return collection
             }
             let atom: ControlShape
-            if standard == "point", inputs.count == 2 || inputs.count == 3 { atom = .atom(inputs.count == 2 ? .point2D : .point3D) }
+            if StatisticalPlotFunctions.names.contains(standard) { atom = .atom(.statistical2D) }
+            else if standard == "point", inputs.count == 2 || inputs.count == 3 { atom = .atom(inputs.count == 2 ? .point2D : .point3D) }
             else if BuiltinFunctions.scalarUnaryNames.contains(standard) || BuiltinFunctions.scalarBinaryNames.contains(standard)
                 || ["round", "log", "clamp", "min", "max", "count", "length", "variance", "var", "varp", "stdev", "stdevp", "quantile", "median"].contains(standard) { atom = .atom(.scalar) }
             else { atom = .unknown }
@@ -874,6 +875,7 @@ private final class ComponentPlanner {
     }
     func callKind(_ name: String, _ arguments: [Int]) -> MathComponentValueKind {
         let name = name.lowercased()
+        if StatisticalPlotFunctions.names.contains(name) { return .statistical2D }
         if ["angle", "directedangle", "angleobject", "coterminal", "supplement"].contains(name) { return .angle2D }
         if ["line", "linecoefficients", "supportingline", "ray", "raydirection", "circle", "polygon", "arc", "arccenter", "arcradians", "arcaffine", "ellipse", "ellipseradians", "hyperbola", "hyperbolaradians", "parabola", "parabolaradians", "conic", "parallel", "perpendicular", "perpendicularbisector", "anglebisector", "circumcircle"].contains(name) { return .spatial2D }
         if ["radius", "measure", "signedarea"].contains(name) { return .scalar }

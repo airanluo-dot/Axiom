@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "sourceCommit": "c3e869fbb89e352a970df1769db75d69f0cd6642",
+  "sourceFingerprint": "898e64a59539c1f71424a3b05bf2babb7c70efcc4c27fc5151fb51dff0818fc1",
+  "runURL": "https://github.com/airanluo-dot/Axiom/actions/runs/52947390962",
+  "jobURL": "https://github.com/airanluo-dot/Axiom/actions/runs/52947390962/job/163928253160",
+  "actualEnvironment": {
+    "system": "Linux",
+    "architecture": "x86_64",
+    "version": {
+      "build": "66",
+      "displayName": "Axiom 0.1.0 Beta 1",
+      "version": "0.1.0-beta.1"
+    }
+  },
+  "overallPassed": true,
+  "helperBuildPassed": true,
+  "xctest": {
+    "count": 46,
+    "groups": {
+      "AxiomNumericsTests.BoxPlotFencePrecisionTests": 8,
+      "AxiomNumericsTests.StatisticalPlotTests": 8,
+      "AxiomAutomationTests.StatisticalChartRenderingTests": 5,
+      "AxiomAutomationTests.StatisticalFenceRenderingTests": 2,
+      "AxiomAutomationTests.StatisticalPlotWorkspaceTests": 10,
+      "AxiomAutomationTests.TableChartTests": 3,
+      "AxiomMathTests.StatisticalPlotExpressionTests": 10
+    },
+    "failedOrSkipped": []
+  },
+  "caseCount": 27,
+  "cliPassed": 27,
+  "mcpPassed": 27,
+  "oldLazyControlCases": 32,
+  "oldLazyControlPassed": true,
+  "oldFenceCases": 39,
+  "oldFenceCLIPassed": 39,
+  "oldFenceMCPPassed": 39,
+  "fixtureSHA256": "3d73979fa1d67ee8cfdcdcd8f5d36a9debfb369109911a9ebfddbe4f4cb726c2",
+  "entryPointSHA256": "f2c31c085aefc2341eba2ffb7268a51a2fa9d3210db1517b6ac31954ea1fd521",
+  "binarySHA256": {
+    "axiom": "6fcb07f0b074153df876a0e1c2dc30e5ab37e8ff340d810cdfe0daf228962a55",
+    "axiom-mcp": "4315444446b45311d3ed151fc3c0edef96bb209f95ee4cd3ea136d5d4e118349"
+  },
+  "adjacentResourceSHA256": {
+    "Axiom_AxiomDocument.resources/function-plugin.schema.json": "a72a2b298e8de0329c8be5a479232ad7c3ddf2e5e159c4a00813c6562c0d9b32",
+    "Axiom_AxiomDocument.resources/geometry.schema.json": "c2cf45e02d93dfedb2e75f195f3920d266a1c790f08ca8fc411d00fa0d5f6637",
+    "Axiom_AxiomDocument.resources/plot-series.schema.json": "6d275f22b0542fd0d5043240153ce7fbdf817ffd0baf8d3c68a27d77337f7f87",
+    "Axiom_AxiomDocument.resources/strokes.schema.json": "cea241c32454bcd975734b93ce1d9ecf42466382c6016609e05a3e881e21183f",
+    "Axiom_AxiomDocument.resources/workspace.schema.json": "0d081bb1ff3485c8fb3bf0e1c4a66ea18067a9e0a24504a2c6e85f8112d7f73d",
+    "Axiom_AxiomVersion.resources/Version.json": "828949348aab96e98cec5d68b306205b91d3a11aad9be4227abefe16e3aaada8"
+  },
+  "verificationIssues": [],
+  "worktreeChanges": [],
+  "rawReceiptBytes": 389941,
+  "rawLogBytes": 914344,
+  "artifact": {
+    "id": 18321753965,
+    "name": "StatisticalPlotExpressions-c3e869fbb89e352a970df1769db75d69f0cd6642",
+    "size_in_bytes": 125800,
+    "url": "https://api.github.com/repos/airanluo-dot/Axiom/actions/artifacts/18321753965",
+    "archive_download_url": "https://api.github.com/repos/airanluo-dot/Axiom/actions/artifacts/18321753965/zip",
+    "expired": false,
+    "created_at": "2026-12-31T10:26:17Z",
+    "expires_at": "2027-01-14T10:26:16Z",
+    "updated_at": "2026-12-31T10:26:17Z",
+    "digest": "sha256:f5eabd04c3636998ca1aa2df3b4b63c77a99678362beb7976bf7c00302fd3146",
+    "workflow_run": {
+      "id": 52947390962,
+      "repository_id": 1518101032,
+      "head_repository_id": 1518101032,
+      "head_branch": "codex/statistical-plot-expressions-20261231",
+      "head_sha": "c3e869fbb89e352a970df1769db75d69f0cd6642"
+    }
+  },
+  "nativeUIExecuted": false,
+  "nativePixelsInspected": false,
+  "releaseAcceptance": "pending",
+  "remainingKnownReview": "The original Double BinGrid may classify a sample at a rounded edge differently from the new exact-source path; width=actual binary64 0.2, sample=0.5 is a static counterexample requiring separate real-interface baseline. This run did not test that input."
+}
