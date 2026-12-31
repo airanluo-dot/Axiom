@@ -27,6 +27,10 @@ struct AxiomApp: App {
         Settings {
             AxiomSettingsView()
         }
+        Window("Axiom 使用手册", id: "offline-guide") {
+            OfflineGuideView()
+        }
+        .defaultSize(width: 900, height: 640)
         Window("关于 Axiom", id: "about") {
             AboutAxiomView()
         }

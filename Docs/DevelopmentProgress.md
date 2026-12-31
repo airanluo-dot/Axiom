@@ -1,5 +1,15 @@
 # Axiom development continuation
 
+## GuideReader66 on `codex/cloud-computation-20261231`, build 66
+
+Parent `d9f98b4bf2f30c69dacb695775a1e6b414c73c04`. The source fingerprint is
+`3a62487ef5755d0b3b35d71178aa90b3bc2b60c24180d17b106ca21ab4057998`. [Results and commands](Evidence/Cloud-GuideReader66.json)
+and [raw outputs](Evidence/Cloud-GuideReader66.zip) are from Linux before the push.
+
+The Help menu opens a native searchable guide with grouped topics, local links, literal source blocks and independent editable copies of both example documents. A copy receives a new document and revision identity, keeps internal block references and refuses an existing destination. Linux executed 32 XCTest methods, 8 Swift Testing methods, nine installer controls and 11 live operations per helper.
+
+On Apple Silicon compile and open Help → Axiom 使用手册. Verify the native method nativeHelpLoadsTheInstalledLibraryAndBothActualWorkspaces against the packaged Resources, then exercise search, links, the save panel and reopening an independent example. The original 358 requirements remain pending final acceptance.
+
 ## InstalledGuides66 on `codex/cloud-computation-20261231`, build 66
 
 Parent `506b355e1633a115a0a245347672065078fb8020`. The source fingerprint is

@@ -52,6 +52,10 @@ struct AxiomCommands: Commands {
             Button("显示／隐藏检查器", systemImage: "sidebar.right") { actions?.toggleInspector() }
                 .keyboardShortcut("i", modifiers: [.command, .option]).disabled(actions == nil)
         }
+        CommandGroup(replacing: .help) {
+            Button("Axiom 使用手册", systemImage: "book") { openWindow(id: "offline-guide") }
+                .keyboardShortcut("?", modifiers: .command)
+        }
         SidebarCommands()
     }
 }

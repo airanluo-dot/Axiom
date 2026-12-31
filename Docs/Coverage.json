@@ -7440,6 +7440,12 @@
           "record": "Docs/Evidence/Cloud-Student-cea46e9.json",
           "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52928668157",
           "scope": "The Mac app created the document via the real save panel, reopened and saved the same bytes."
+        },
+        {
+          "build": 66,
+          "sourceFingerprint": "3a62487ef5755d0b3b35d71178aa90b3bc2b60c24180d17b106ca21ab4057998",
+          "record": "Docs/Evidence/Cloud-GuideReader66.json",
+          "scope": "Real DocumentStore saves and reopens independent example copies with original Unicode and references. Guarded against overwriting modified copies."
         }
       ]
     },
@@ -8709,6 +8715,12 @@
           "sourceFingerprint": "8b9d4164786becb165c4890c961cda2209b311ca5b4f2441995f5ff6dbe283a0",
           "record": "Docs/Evidence/Cloud-InstalledGuides66.json",
           "scope": "Staged instructions with offline links. Native reading window remains to be verified."
+        },
+        {
+          "build": 66,
+          "sourceFingerprint": "3a62487ef5755d0b3b35d71178aa90b3bc2b60c24180d17b106ca21ab4057998",
+          "record": "Docs/Evidence/Cloud-GuideReader66.json",
+          "scope": "Indexed local Agent guide, UTF-8 search, schema links and literal samples. SwiftUI window pending native validation."
         }
       ]
     },
@@ -9212,10 +9224,10 @@
     "build": 66,
     "branch": "codex/cloud-computation-20261231",
     "restoredCommit": "1d0745ae81c70933db1561661dfa92bdc8ed5745",
-    "implementationParent": "506b355e1633a115a0a245347672065078fb8020",
+    "implementationParent": "d9f98b4bf2f30c69dacb695775a1e6b414c73c04",
     "continuation": "Docs/DevelopmentProgress.md",
     "verificationRecord": "Docs/Build66Integration.json",
-    "validation": "The guide inventory stages 40 files including its index, five schemas, two editable workspaces, a function extension and offline Agent instructions. It excludes test logs, historical captures and maintenance files. Original source files remain available in the repository. The new receipts cover nine installer controls, nine XCTest and five Swift Testing methods. Against the previous binaries only the updated legal notices differed (10/11 checks each). Both rebuilt helpers passed 11/11, including all schemas, both examples and the exact 5/32 extension result. Interface and typed-student regressions passed in both directions.",
+    "validation": "The Help menu opens a native searchable guide with grouped topics, local links, literal source blocks and independent editable copies of both example documents. A copy receives a new document and revision identity, keeps internal block references and refuses an existing destination. Linux executed 32 XCTest methods, 8 Swift Testing methods, nine installer controls and 11 live operations per helper.",
     "ciStatus": "This local source has no Mac or physical acceptance yet. Read the latest source-specific links in Docs/DevelopmentProgress.md.",
     "sourceIdentity": "Actual sourceCommit and sourceFingerprint are recorded by the executing CI tools; neither is invented before the integration commit.",
     "releaseStatus": "Blocked; all 358 original requirements remain pending final acceptance.",
@@ -9340,8 +9352,8 @@
       "geometryHistoricalRun": "https://github.com/airanluo-dot/Axiom/actions/runs/52938364155",
       "autosaveControlResults": "Docs/Evidence/Cloud-AutosaveControls65.json"
     },
-    "sourceFingerprint": "8b9d4164786becb165c4890c961cda2209b311ca5b4f2441995f5ff6dbe283a0",
-    "moduleReferenceResults": "Docs/Evidence/Cloud-InstalledGuides66.json",
+    "sourceFingerprint": "3a62487ef5755d0b3b35d71178aa90b3bc2b60c24180d17b106ca21ab4057998",
+    "moduleReferenceResults": "Docs/Evidence/Cloud-GuideReader66.json",
     "previousCI": "https://github.com/airanluo-dot/Axiom/actions/runs/52936835735",
     "previousCIResults": "Docs/Evidence/Cloud-Student-92d1709.zip"
   }
