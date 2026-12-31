@@ -88,3 +88,9 @@ AxiomMac。设置查询使用 `build-for-testing` 动作，保留 ARM64 目的�
 
 `codex/cloud-components-20261231` 上的专项检查还会从同一份 Xcode 应用读取实际
 图标、资源摘要和两个尺寸的系统预览，便于与后续发布构建区分。该专项不发布软件。
+
+### 针对首次真实阻塞的 runner 候选
+
+设置查询改为显式 `build-for-testing -showBuildSettings -json`，保留相同 scheme、Debug、独立 DerivedData、Mac ARM64 destination 和原严格设置核对。该测试专用 scheme、当前产品和三条组件方法不变；首次编译成功也不能代替后续三方法执行。
+
+构建成功即复制原生成的 xctestrun，避免后续设置诊断失败时丢失这一原件。每个非零命令在原 stdout/stderr 文件不变的同时，将各自最后最多 65536 字节按完整原文件字节数/SHA256、明确起止字节和 4096 字符 Base64 分帧写入实际 CI 日志，并另外打印转义后的可读文本。小日志完整保留，超限时明确标为后缀，`required` 的失败检查和非零返回不变。新增一个便携控制方法实际检查空日志、非法 UTF-8 和超限后缀的无损帧还原；此前五个门禁保持原样。保存候选时该新增控制和修复后的真实 App 执行仍待下一次同源 CI，不能写成已通过。

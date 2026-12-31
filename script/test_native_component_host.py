@@ -7,9 +7,12 @@ launch-comparison flag is enabled, and all original native failures remain
 failures. Native execution requires the actual Apple Silicon macOS 27 host.
 """
 import argparse
+import base64
+from contextlib import redirect_stdout
 from copy import deepcopy
 from datetime import datetime, timezone
 import hashlib
+import io
 import json
 import math
 import os
@@ -41,6 +44,33 @@ TEST_NAMES = (
 )
 TEST_IDENTIFIERS = frozenset('NativePointReadoutTests/' + name + '()' for name in TEST_NAMES)
 FORBIDDEN_LAUNCH_FLAG = 'AXIOM_POINT_PROBE_COMPLETE_APP_LAUNCH'
+
+
+def emit_command_log(name, channel, path, *, maximum_bytes=65536):
+    """Emit a lossless bounded suffix; keep the complete original log on disk."""
+    raw = path.read_bytes()
+    first = max(0, len(raw) - maximum_bytes)
+    included = raw[first:]
+    payload = base64.b64encode(included).decode('ascii')
+    chunks = (len(payload) + 4095) // 4096
+    record = {'schemaVersion': 1, 'command': name, 'channel': channel,
+              'file': path.name, 'originalBytes': len(raw),
+              'originalSHA256': hashlib.sha256(raw).hexdigest(),
+              'byteRange': {'startInclusive': first, 'endExclusive': len(raw)},
+              'includedBytes': len(included), 'complete': first == 0,
+              'encoding': 'base64', 'chunks': chunks}
+    print('AXIOM_NATIVE_COMPONENT_COMMAND_LOG_BEGIN ' + json.dumps(record), flush=True)
+    for index in range(chunks):
+        value = {'command': name, 'channel': channel, 'index': index,
+                 'data': payload[index * 4096:(index + 1) * 4096]}
+        print('AXIOM_NATIVE_COMPONENT_COMMAND_LOG_DATA ' + json.dumps(value), flush=True)
+    print('AXIOM_NATIVE_COMPONENT_COMMAND_LOG_END ' + json.dumps(record), flush=True)
+    # These escaped lines are readable diagnostics. The frames above preserve
+    # exact bytes, including invalid UTF-8 and a suffix beginning within a scalar.
+    for line in included.decode('utf-8', errors='backslashreplace').splitlines():
+        print('AXIOM_NATIVE_COMPONENT_COMMAND_LOG_TEXT ' + json.dumps(
+            {'command': name, 'channel': channel, 'text': line}, ensure_ascii=True), flush=True)
+    return record
 
 
 def check_configuration(root=ROOT):
@@ -305,6 +335,12 @@ def main():
         command.update(exitCode=code, elapsedSeconds=time.monotonic() - started,
                        stdoutSHA256=digest(stdout), stderrSHA256=digest(stderr))
         retain()
+        if code != 0:
+            command['nonzeroLogs'] = {
+                'stdout': emit_command_log(name, 'stdout', stdout),
+                'stderr': emit_command_log(name, 'stderr', stderr),
+            }
+            retain()
         if required:
             require(code == 0, name + ' failed; original stdout and stderr are retained')
         return code, stdout.read_text(errors='replace')
@@ -349,6 +385,8 @@ def main():
         generated = sorted((derived / 'Build/Products').glob('*.xctestrun'))
         require(len(generated) == 1, 'Xcode did not generate one unambiguous component xctestrun')
         (output / 'Generated.xctestrun').write_bytes(generated[0].read_bytes())
+        receipt['generatedTestRunOriginalSHA256'] = digest(generated[0])
+        retain()
         app = (generated[0].parent / 'Debug/Axiom.app').resolve(strict=True)
         require(app.is_relative_to(derived.resolve()), 'Generated host escaped its isolated build')
         try:
@@ -460,6 +498,38 @@ class GateControls(unittest.TestCase):
                 altered['buildSettings'][key] = str(products / 'Other.app/Contents/MacOS/Other')
                 with self.assertRaises(RuntimeError):
                     check_build_settings([app, altered], derived)
+
+    def test_nonzero_logs_keep_complete_files_and_losslessly_bind_emitted_ranges(self):
+        with TemporaryDirectory() as directory:
+            path = Path(directory) / 'original.stderr.log'
+            for raw in (b'', b'original error\n\xff\x00\n', bytes(range(256)) * 400):
+                with self.subTest(bytes=len(raw)):
+                    path.write_bytes(raw)
+                    output = io.StringIO()
+                    with redirect_stdout(output):
+                        record = emit_command_log('failed-original', 'stderr', path)
+                    self.assertEqual(path.read_bytes(), raw)
+                    self.assertEqual(record['originalBytes'], len(raw))
+                    self.assertEqual(record['originalSHA256'], hashlib.sha256(raw).hexdigest())
+                    lines = output.getvalue().splitlines()
+                    starts = [json.loads(line.split(' ', 1)[1]) for line in lines
+                              if line.startswith('AXIOM_NATIVE_COMPONENT_COMMAND_LOG_BEGIN ')]
+                    ends = [json.loads(line.split(' ', 1)[1]) for line in lines
+                            if line.startswith('AXIOM_NATIVE_COMPONENT_COMMAND_LOG_END ')]
+                    frames = [json.loads(line.split(' ', 1)[1]) for line in lines
+                              if line.startswith('AXIOM_NATIVE_COMPONENT_COMMAND_LOG_DATA ')]
+                    self.assertEqual(starts, [record])
+                    self.assertEqual(ends, [record])
+                    self.assertEqual(len(frames), record['chunks'])
+                    self.assertEqual([item['index'] for item in frames], list(range(len(frames))))
+                    self.assertTrue(all(item['command'] == 'failed-original' and item['channel'] == 'stderr'
+                                        for item in frames))
+                    actual = base64.b64decode(''.join(item['data'] for item in frames), validate=True)
+                    first = max(0, len(raw) - 65536)
+                    self.assertEqual(record['byteRange'], {'startInclusive': first, 'endExclusive': len(raw)})
+                    self.assertEqual(record['includedBytes'], len(actual))
+                    self.assertEqual(record['complete'], first == 0)
+                    self.assertEqual(actual, raw[first:])
 
     def test_configuration_remains_static_and_uses_original_three_methods(self):
         result = check_configuration()
