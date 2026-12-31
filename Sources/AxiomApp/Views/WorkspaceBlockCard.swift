@@ -10,6 +10,7 @@ struct WorkspaceBlockCard: View {
     var workspace: WorkspaceDocument
     var result: BlockEvaluation?
     var showGraph: (String) -> Void
+    var convertToPlot: () -> Void
     var runAction: (String) -> Void
     var timerRunning: Bool
     var toggleTimer: () -> Void
@@ -94,6 +95,11 @@ struct WorkspaceBlockCard: View {
         case .expression:
             FormulaEditor(source: $block.source, usesDocumentUndo: true, knownFunctions: WorkspaceEvaluator.functionNames(in: workspace),
                           customFunctions: WorkspaceEvaluator.customFunctionNames(in: workspace))
+            if NativePlotWorkflow.converted(block) != nil {
+                Button("转为二维图形", systemImage: "chart.xyaxis.line", action: convertToPlot)
+                    .help("保留原式和样式，在同一坐标系中绘图并分析交点。可以撤销。")
+                    .accessibilityHint("将此内容块改为二维图形，并在检查器中分析其他已启用函数的交点。")
+            }
         case .plot2D, .plot3D:
             FormulaEditor(source: $block.source, usesDocumentUndo: true, knownFunctions: WorkspaceEvaluator.functionNames(in: workspace),
                           customFunctions: WorkspaceEvaluator.customFunctionNames(in: workspace))

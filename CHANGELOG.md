@@ -2,6 +2,8 @@
 
 ## 0.1.0 Beta 1 development — cloud integration (unreleased)
 
+- Plot typed or corrected equations together. Inspect their intersections using
+  the selected block in the native inspector, App Intent, CLI or MCP.
 - Use MPFR enclosures to subtract normal probabilities before rounding. Preserve
   representable interval masses and reject collapsed exact endpoints.
 - Keep original PencilKit observations when recognition returns no text. Offer a

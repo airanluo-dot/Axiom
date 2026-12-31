@@ -68,7 +68,7 @@ struct RecognizeAxiomFormulaImageIntent: AppIntent {
 
 struct RecognizeAxiomStrokesIntent: AppIntent {
     static let title: LocalizedStringResource = "使用 Axiom 识别手写笔迹"
-    static let description = IntentDescription("使用 macOS 27 的 PencilKit 从开放 JSON 笔迹识别文字，不将笔迹栅格化。结果保留原始笔迹并要求校正。")
+    static let description = IntentDescription("使用 PencilKit 识别开放 JSON 笔迹。分组文字缺失的分式可由本机公式模型另行识别，结果保留笔迹和候选来源，使用前需校正。")
     static let openAppWhenRun = false
 
     @Parameter(title: "笔迹 JSON", supportedContentTypes: [.json]) var input: IntentFile
@@ -103,6 +103,23 @@ struct RecognizeAxiomFormulaDrawingIntent: AppIntent {
         ])
         let result = try await AutomationService().executeAsync(request)
         return .result(value: try result.json(pretty: true))
+    }
+}
+
+struct AnalyzeAxiomGraphIntent: AppIntent {
+    static let title: LocalizedStringResource = "分析 Axiom 文档中的函数图形"
+    static let description = IntentDescription("按文档顺序选择已启用的二维图形，在保存的范围内分析定义域、零点、极值和与其他函数的交点，返回结构化 JSON。")
+    static let openAppWhenRun = false
+
+    @Parameter(title: "Axiom 文档", supportedContentTypes: [.json]) var input: IntentFile
+    @Parameter(title: "图形序号（从 1 开始）", default: 1) var graphNumber: Int
+
+    func perform() async throws -> some IntentResult & ReturnsValue<String> {
+        let url = input.fileURL
+        let access = url?.startAccessingSecurityScopedResource() ?? false
+        defer { if access { url?.stopAccessingSecurityScopedResource() } }
+        let document = try DocumentCodec.decode(input.data)
+        return .result(value: try NativePlotWorkflow.graphAnalysisJSON(graphNumber, in: document))
     }
 }
 

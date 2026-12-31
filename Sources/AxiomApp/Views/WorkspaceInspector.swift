@@ -21,13 +21,17 @@ struct WorkspaceInspector: View {
         guard let index = selectedIndex else { return nil }
         return NativeExpressionRole.coordinateAssignmentName(in: workspace.blocks[index])
     }
-    private var analysisSource: String { selectedIndex.map { workspace.blocks[$0].source } ?? "" }
-    private var comparisonSources: [String] {
-        workspace.blocks.filter { $0.id != selectedID && $0.enabled && $0.kind == .plot2D && !$0.source.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }.map(\.source)
+    private var analysisBlock: MathBlock? {
+        guard let index = selectedIndex else { return nil }
+        let block = workspace.blocks[index]
+        guard [.expression, .plot2D].contains(block.kind), block.enabled,
+              block.isValueDefinition != true, !block.source.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else { return nil }
+        return block
     }
 
     var body: some View {
         Form {
+            if analysisBlock?.kind == .plot2D { featureSection }
             Section("文档") {
                 TextField("标题", text: $workspace.title)
                 Picker("模式", selection: Binding(get: { workspace.mode }, set: { mode in
@@ -159,19 +163,7 @@ struct WorkspaceInspector: View {
                             .font(.caption).foregroundStyle(.secondary)
                     }
                 }
-                if [.expression, .plot2D].contains(workspace.blocks[index].kind), !analysisSource.isEmpty {
-                    Section("数学信息") {
-                        if analyzing { ProgressView("分析定义域与关键点…").controlSize(.small) }
-                        if let analysisError { Text(analysisError).font(.caption).foregroundStyle(.secondary).textSelection(.enabled) }
-                        if let analysis {
-                            NativeFunctionFeatureView(report: analysis, bilingual: bilingual)
-                            if comparisonSources.count > 32 {
-                                Text("已分析文档顺序中的前 32 个其他二维图形。其余 \(comparisonSources.count - 32) 个未参与本次交点分析。")
-                                    .font(.caption).foregroundStyle(.secondary)
-                            }
-                        }
-                    }
-                }
+                if analysisBlock?.kind == .expression { featureSection }
             }
             if let evaluation, !evaluation.variables.isEmpty {
                 Section("当前变量") {
@@ -195,6 +187,20 @@ struct WorkspaceInspector: View {
         .onChange(of: workspace.settings.randomSeed) { _, seed in seedDraft = seed ?? "0"; seedError = nil }
         .onChange(of: seedFocused) { _, focused in if !focused { applySeed() } }
         .task(id: "\(workspace.revision)-\(selectedID?.uuidString ?? "")") { await analyze() }
+    }
+
+    private var featureSection: some View {
+        Section("数学信息") {
+            if analyzing { ProgressView("分析定义域与关键点…").controlSize(.small) }
+            if let analysisError { Text(analysisError).font(.caption).foregroundStyle(.secondary).textSelection(.enabled) }
+            if let analysis {
+                NativeFunctionFeatureView(report: analysis, bilingual: bilingual)
+                if let omitted = analysis.selection?.omittedComparisonCount, omitted > 0 {
+                    Text("已分析文档顺序中的前 \(WorkspaceFeatureSelection.comparisonLimit) 个其他二维图形。其余 \(omitted) 个未参与本次交点分析。")
+                        .font(.caption).foregroundStyle(.secondary)
+                }
+            }
+        }
     }
 
     private func applySeed() {
@@ -258,26 +264,16 @@ struct WorkspaceInspector: View {
     }
 
     private func analyze() async {
-        guard let index = selectedIndex, [.expression, .plot2D].contains(workspace.blocks[index].kind), !analysisSource.isEmpty else {
-            analysis = nil; analysisError = nil; analyzing = false; return
-        }
-        analysis = nil; analysisError = nil
+        analysis = nil; analysisError = nil; analyzing = false
+        guard let block = analysisBlock else { return }
         do { try await Task.sleep(for: .milliseconds(250)) } catch { return }
         analyzing = true
-        let document = workspace, expression = analysisSource, blockID = selectedID
-        let comparisons = Array(comparisonSources.prefix(32))
+        let document = workspace
         let worker = Task.detached(priority: .utility) {
-            Result {
-                let value = try AutomationService().execute(AutomationRequest(operation: "analyze", arguments: [
-                    "document": try .from(document), "expression": .string(expression),
-                    "lower": .number(document.settings.xMin), "upper": .number(document.settings.xMax),
-                    "compareExpressions": .array(comparisons.map(JSONValue.string))
-                ]))
-                return try value.decode(FunctionFeatureAnalysis.self)
-            }
+            Result { try NativePlotWorkflow.analysis(for: block.id, in: document) }
         }
         let result = await withTaskCancellationHandler { await worker.value } onCancel: { worker.cancel() }
-        guard !Task.isCancelled, workspace.revision == document.revision, selectedID == blockID, analysisSource == expression else { return }
+        guard !Task.isCancelled, workspace.revision == document.revision, analysisBlock == block else { return }
         switch result {
         case .success(let value): analysis = value; analysisError = nil
         case .failure(let error): analysis = nil; analysisError = error.localizedDescription

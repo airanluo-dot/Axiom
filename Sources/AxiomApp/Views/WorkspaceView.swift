@@ -10,7 +10,7 @@ struct WorkspaceView: View {
     @Bindable var document: NativeWorkspaceDocument
     @Environment(\.undoManager) private var undoManager
     @Environment(\.openDocument) private var openDocument
-    @SceneStorage("workspacePresentation") private var presentation = "notebook"
+    @SceneStorage("workspacePresentation") private var presentation = "automatic"
     @SceneStorage("workspaceInspectorVisible") private var inspectorVisible = true
     @State private var selectedID: UUID?
     @State private var searchText = ""
@@ -34,6 +34,10 @@ struct WorkspaceView: View {
     @AppStorage("appearance") private var appearance = "system"
 
     private var workspace: WorkspaceDocument { document.workspace }
+    private var activePresentation: String {
+        guard presentation == "automatic" else { return presentation }
+        return NativePlotWorkflow.opensInPlotView(workspace) ? "2d" : "notebook"
+    }
     private var filteredBlocks: [MathBlock] {
         searchText.isEmpty ? workspace.blocks : workspace.search(searchText)
     }
@@ -66,7 +70,7 @@ struct WorkspaceView: View {
             MathToolsView(workspace: workspace, initialExpression: selectedBlock?.source ?? "",
                           insertExpression: insertExpression, insertBlocks: insertODEResult)
         }
-        .sheet(isPresented: $recognitionVisible) { RecognitionSheet(workspace: workspace, insert: insertExpression) }
+        .sheet(isPresented: $recognitionVisible) { RecognitionSheet(workspace: workspace, insert: insertFormula) }
         .sheet(isPresented: $exportVisible) { ExportWorkspaceSheet(workspace: workspace, selectedBlock: selectedBlock) }
         .alert(item: $message) { item in Alert(title: Text(item.title), message: Text(item.detail), dismissButton: .default(Text("好"))) }
         .alert("文档已被外部修改", isPresented: Binding(get: { document.externalChange != nil }, set: { _ in })) {
@@ -96,8 +100,8 @@ struct WorkspaceView: View {
             stopActionTimer(); stopSliderAnimation()
             if !openingImportedDocument { cancelImports() }
         }
-        .onChange(of: workspace.blocks.map(\.id)) { _, ids in
-            if let selectedID, !ids.contains(selectedID) { self.selectedID = ids.first }
+        .onChange(of: workspace.blocks.map(\.id), initial: true) { _, _ in
+            selectedID = NativePlotWorkflow.restoredSelection(selectedID, in: workspace)
         }
     }
 
@@ -183,7 +187,7 @@ struct WorkspaceView: View {
                 }
             }
         } else {
-            switch presentation {
+            switch activePresentation {
             case "2d":
                 VStack(spacing: 0) {
                     if let block = selectedBlock, [.expression, .plot2D, .slider, .action].contains(block.kind) {
@@ -303,7 +307,7 @@ struct WorkspaceView: View {
 
     @ToolbarContentBuilder private var toolbar: some ToolbarContent {
         ToolbarItem(placement: .navigation) {
-            Picker("工作区视图", selection: $presentation) {
+            Picker("工作区视图", selection: Binding(get: { activePresentation }, set: { presentation = $0 })) {
                 Label("笔记", systemImage: "doc.richtext").tag("notebook")
                 Label("二维", systemImage: "chart.xyaxis.line").tag("2d")
                 Label("三维", systemImage: "cube.transparent").tag("3d")
@@ -342,7 +346,8 @@ struct WorkspaceView: View {
 
     private func card(_ block: MathBlock) -> some View {
         WorkspaceBlockCard(block: blockBinding(block.id), workspace: workspace, result: evaluation?.results[block.id],
-                           showGraph: { presentation = $0; selectedID = block.id }, runAction: performAction,
+                           showGraph: { presentation = $0; selectedID = block.id },
+                           convertToPlot: { convertToPlot(block.id) }, runAction: performAction,
                            timerRunning: timerBlockID == block.id && timerToken == document.transientChangeID,
                            toggleTimer: { toggleActionTimer(block.id) },
                            sliderRunning: sliderBlockID == block.id && sliderToken == document.transientChangeID,
@@ -376,6 +381,10 @@ struct WorkspaceView: View {
     }
 
     private func insertBlock(_ kind: BlockKind, inColumn column: Int) {
+        if kind == .expression || kind == .plot2D {
+            insertFormula("", kind == .plot2D ? .plot2D : .expression, column: column)
+            return
+        }
         let block = MathBlock(kind: kind, table: kind == .table ? TableData() : nil,
                               slider: kind == .slider ? SliderConfiguration() : nil, column: column)
         var changed = workspace
@@ -385,16 +394,33 @@ struct WorkspaceView: View {
             document.change("插入\(kind.displayName)", undoManager: undoManager) { $0 = changed }
         } catch { message = AxiomMessage(title: "内容块未插入", detail: error.localizedDescription); return }
         selectedID = block.id
-        if kind == .plot2D { presentation = "2d" }
-        else if kind == .plot3D { presentation = "3d" }
-        else { presentation = "notebook" }
+        presentation = kind == .plot3D ? "3d" : "notebook"
         if kind == .image { chooseImage(for: block.id) }
     }
 
     private func insertExpression(_ source: String) {
-        let block = MathBlock(kind: .expression, source: source, column: selectedBlock?.column ?? 0)
-        document.change("插入表达式", undoManager: undoManager) { $0.blocks.append(block) }
-        selectedID = block.id; presentation = "notebook"
+        insertFormula(source, .expression)
+    }
+
+    private func insertFormula(_ source: String, _ destination: NativeFormulaDestination) {
+        insertFormula(source, destination, column: selectedBlock?.column ?? 0)
+    }
+
+    private func insertFormula(_ source: String, _ destination: NativeFormulaDestination, column: Int) {
+        let block = destination.block(source: source, column: column, in: workspace)
+        document.change("插入\(block.kind.displayName)", undoManager: undoManager) { $0.blocks.append(block) }
+        selectedID = block.id
+        presentation = destination == .plot2D ? "2d" : "notebook"
+        if destination == .plot2D { inspectorVisible = true }
+    }
+
+    private func convertToPlot(_ id: UUID) {
+        guard let index = workspace.blocks.firstIndex(where: { $0.id == id }),
+              let graph = NativePlotWorkflow.converted(workspace.blocks[index]) else { return }
+        document.change("转为二维图形", undoManager: undoManager) { $0.blocks[index] = graph }
+        selectedID = id
+        presentation = "2d"
+        inspectorVisible = true
     }
 
     private func insertODEResult(_ insertion: NativeODEInsertion) throws {

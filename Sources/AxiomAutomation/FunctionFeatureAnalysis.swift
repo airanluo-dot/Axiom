@@ -27,6 +27,8 @@ public struct FunctionComparison: Codable, Sendable, Equatable {
 }
 
 public struct FunctionFeatureAnalysis: Codable, Sendable, Equatable {
+    /// Set when the caller selected a workspace block, absent for direct expressions.
+    public internal(set) var selection: WorkspaceFeatureSelection?
     public let expression: String
     public let variable: String
     public let classification: String
@@ -54,7 +56,7 @@ public enum FunctionFeatureAnalyzer {
         interval: ClosedRange<Double> = -10...10, comparisons: [String] = [], maximumPoints: Int = 256) throws -> FunctionFeatureAnalysis {
         let variable = try MathEngine.validatedIdentifier(rawVariable)
         guard interval.lowerBound.isFinite, interval.upperBound.isFinite, interval.lowerBound < interval.upperBound,
-              (interval.upperBound - interval.lowerBound).isFinite, comparisons.count <= 32, (1...4096).contains(maximumPoints) else {
+              (interval.upperBound - interval.lowerBound).isFinite, comparisons.count <= WorkspaceFeatureSelection.comparisonLimit, (1...4096).contains(maximumPoints) else {
             throw AutomationError.invalidArgument("Feature analysis needs a finite increasing interval, at most 32 comparisons, and 1...4096 points")
         }
         var engine = originalEngine

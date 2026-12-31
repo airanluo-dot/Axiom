@@ -1,0 +1,183 @@
+{
+  "schemaVersion": 1,
+  "recordedUTC": "2026-12-31T05:02:21.184852+00:00",
+  "version": {
+    "major": 0,
+    "minor": 1,
+    "patch": 0,
+    "prerelease": [
+      "beta",
+      "1"
+    ],
+    "build": 62,
+    "product": "Axiom",
+    "marketing": "0.1.0",
+    "semver": "0.1.0-beta.1",
+    "tag": "v0.1.0-beta.1",
+    "title": "Axiom 0.1.0 Beta 1",
+    "channel": "beta"
+  },
+  "branch": "codex/cloud-computation-20261231",
+  "parentCommit": "8fa626014814e2377b110498dddff34858020637",
+  "sourceFingerprint": "004ab41f049dcec8bcafce764eedff295a4c89b5ec9c9011525f2ae4e0c163d2",
+  "platform": "Linux x86_64",
+  "swift": "Swift version 6.2 (swift-6.2-RELEASE)\nTarget: x86_64-unknown-linux-gnu",
+  "commands": [
+    "swift test --parallel --filter 'WorkspaceFeatureSelectionTests|NativeStudentPlotWorkflowTests|FunctionFeatureAnalysisTests|NativeRecognitionReviewTests' --xunit-output artifacts/student-plot-tests.xml",
+    "swift build --product axiom",
+    "swift build --product axiom-mcp",
+    "python3 script/test_student_workflow.py --output artifacts/student-plot-integrated",
+    "python3 script/test_interfaces.py"
+  ],
+  "summary": "The two Unicode functions produced the exact crossings (−2, 0) and (4, 6) using only the workspace and a selected block ID. Both CLI and MCP created a document, reopened it with fresh processes and cross-read the other file. Every 65-point curve and the individual SVG bytes survived reopening. A focused Linux run passed 21 XCTest and two Swift Testing methods. Correction provenance was tested independently of live recognition.",
+  "details": {
+    "originalFailures": "Docs/Evidence/StudentSelection-Before.json.gz",
+    "beforeSHA256": "37ba5520c055e99006c296bb8e132dd6e9b29df6a1cce8f40e350ce5a46d8c45",
+    "input": "typed Unicode",
+    "example": "Examples/ParabolaAndLine.axiom",
+    "exampleSHA256": "b2df03fb4c8e28981419f85a6217574ce1d30a79c304a7d37017c498a87446af",
+    "ocrRan": false,
+    "appIntentsExecuted": false,
+    "comparisonLimit": 32,
+    "nativeSyntaxOnly": "swiftc -frontend -parse -target arm64-apple-macosx27.0"
+  },
+  "nativeUIExecuted": false,
+  "releaseAcceptance": "pending",
+  "requirements": [
+    "PLOT2-001",
+    "PLOT2-011",
+    "PLOT2-016",
+    "LEARN-004",
+    "FILES-002",
+    "FILES-025",
+    "FILES-030",
+    "INPUT-010",
+    "INPUT-014",
+    "AGENT-009",
+    "AGENT-011",
+    "AGENT-019",
+    "AGENT-020"
+  ],
+  "files": [
+    {
+      "path": "artifacts/student-plot-integrated/Results.json",
+      "bytes": 566308,
+      "sha256": "d2cd2f9b5cd160626f94d30ae26d1e4412b31676ae45653437a82a92ab52d058"
+    },
+    {
+      "path": "artifacts/student-plot-integrated/created-by-cli/student-intersections.axiom",
+      "bytes": 1035,
+      "sha256": "b2df03fb4c8e28981419f85a6217574ce1d30a79c304a7d37017c498a87446af"
+    },
+    {
+      "path": "artifacts/student-plot-integrated/created-by-mcp/student-intersections.axiom",
+      "bytes": 1035,
+      "sha256": "c7a7b0aa6fc867d91cea13db8b2c890c258a7645fc9f7631acfaf11889a8bf6a"
+    },
+    {
+      "path": "artifacts/student-plot-integrated/created-by-cli/before-reopen-graph-1.svg",
+      "bytes": 27923,
+      "sha256": "d34837f85cbf09b4ac4f4b61bc60f1a15ad4a5d3b1aaa25441a4faed0af711d8"
+    },
+    {
+      "path": "artifacts/student-plot-integrated/created-by-cli/before-reopen-graph-2.svg",
+      "bytes": 22603,
+      "sha256": "0c4f415060f0eb88a729a78eb2653158e2bd1b8b4b090052eddb33a33eb555d2"
+    },
+    {
+      "path": "artifacts/student-plot-integrated/created-by-cli/cross-protocol-reopen-graph-1.svg",
+      "bytes": 27923,
+      "sha256": "d34837f85cbf09b4ac4f4b61bc60f1a15ad4a5d3b1aaa25441a4faed0af711d8"
+    },
+    {
+      "path": "artifacts/student-plot-integrated/created-by-cli/cross-protocol-reopen-graph-2.svg",
+      "bytes": 22603,
+      "sha256": "0c4f415060f0eb88a729a78eb2653158e2bd1b8b4b090052eddb33a33eb555d2"
+    },
+    {
+      "path": "artifacts/student-plot-integrated/created-by-cli/fresh-writer-reopen-graph-1.svg",
+      "bytes": 27923,
+      "sha256": "d34837f85cbf09b4ac4f4b61bc60f1a15ad4a5d3b1aaa25441a4faed0af711d8"
+    },
+    {
+      "path": "artifacts/student-plot-integrated/created-by-cli/fresh-writer-reopen-graph-2.svg",
+      "bytes": 22603,
+      "sha256": "0c4f415060f0eb88a729a78eb2653158e2bd1b8b4b090052eddb33a33eb555d2"
+    },
+    {
+      "path": "artifacts/student-plot-integrated/created-by-mcp/before-reopen-graph-1.svg",
+      "bytes": 27923,
+      "sha256": "d34837f85cbf09b4ac4f4b61bc60f1a15ad4a5d3b1aaa25441a4faed0af711d8"
+    },
+    {
+      "path": "artifacts/student-plot-integrated/created-by-mcp/before-reopen-graph-2.svg",
+      "bytes": 22603,
+      "sha256": "0c4f415060f0eb88a729a78eb2653158e2bd1b8b4b090052eddb33a33eb555d2"
+    },
+    {
+      "path": "artifacts/student-plot-integrated/created-by-mcp/cross-protocol-reopen-graph-1.svg",
+      "bytes": 27923,
+      "sha256": "d34837f85cbf09b4ac4f4b61bc60f1a15ad4a5d3b1aaa25441a4faed0af711d8"
+    },
+    {
+      "path": "artifacts/student-plot-integrated/created-by-mcp/cross-protocol-reopen-graph-2.svg",
+      "bytes": 22603,
+      "sha256": "0c4f415060f0eb88a729a78eb2653158e2bd1b8b4b090052eddb33a33eb555d2"
+    },
+    {
+      "path": "artifacts/student-plot-integrated/created-by-mcp/fresh-writer-reopen-graph-1.svg",
+      "bytes": 27923,
+      "sha256": "d34837f85cbf09b4ac4f4b61bc60f1a15ad4a5d3b1aaa25441a4faed0af711d8"
+    },
+    {
+      "path": "artifacts/student-plot-integrated/created-by-mcp/fresh-writer-reopen-graph-2.svg",
+      "bytes": 22603,
+      "sha256": "0c4f415060f0eb88a729a78eb2653158e2bd1b8b4b090052eddb33a33eb555d2"
+    },
+    {
+      "path": "artifacts/student-plot-tests.xml",
+      "bytes": 3740,
+      "sha256": "fbae9d995deafeee924a4445e03da7f1b01676db23039ea4d857a3dec9b0a375"
+    },
+    {
+      "path": "artifacts/student-plot-tests-swift-testing.xml",
+      "bytes": 431,
+      "sha256": "a3ef8f8c693687324717f6dee92ec1518f835b8506e85a959462c132de100d1d"
+    },
+    {
+      "path": "artifacts/protocol/InterfaceResults.json",
+      "bytes": 125030,
+      "sha256": "2ab99745701d77c7aa80e1a482066e64cf1d2c7d9eba3f27f6619e9902dca585"
+    },
+    {
+      "path": "logs/student-auto-checks.log",
+      "bytes": 4469,
+      "sha256": "1eb13feaa8af3ca8433e1bd84d021d7c2a1857168ef0d8b8e00465fee10eb88d"
+    },
+    {
+      "path": "logs/student-analysis.json",
+      "bytes": 4956,
+      "sha256": "3b5c1528caaf2789d038ec9f5e80abe63074e09b20ac379ae98d1ffe103b1491"
+    },
+    {
+      "path": "logs/student-interfaces.log",
+      "bytes": 630,
+      "sha256": "8ae969e73fcb038c09b6a73df18078a474bc96e23a34430fadf25f9c9c36096c"
+    },
+    {
+      "path": "logs/before-regressions.log",
+      "bytes": 4191,
+      "sha256": "9a32a782ae2ae30e42375c53f7d8415fe3581edf4cb1209104431a996f930849"
+    },
+    {
+      "path": "logs/after-regressions.log",
+      "bytes": 2332,
+      "sha256": "05383faaf59016bb182d9b85e65a5651b0f1b6a3bf30d9da21fd84d9d292f568"
+    }
+  ],
+  "archive": {
+    "path": "Docs/Evidence/Cloud-StudentGraphs.zip",
+    "sha256": "df74b78f4e1f97bbe41fa49e6946aa2dedf62c01c7f0bae3a1d1f00e8c6d1b3a",
+    "bytes": 149976
+  }
+}

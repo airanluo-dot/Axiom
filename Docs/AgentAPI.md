@@ -813,3 +813,28 @@ and interval completeness remain separate. In particular, an exact root near a
 pole must not be discarded solely because its binary64 projection evaluates
 poorly. See [GraphAnalysis.md](GraphAnalysis.md) for the report fields, branch
 semantics, budgets, and current single-function scope.
+
+### Automatic document graph analysis
+
+Supply a stable `blockID` and exactly one of `document` or `path` to `analyze`
+to use the same graph selection as the native inspector. The block must be an
+enabled nonempty 2D plot or expression. An explicit variable definition is
+ineligible. The default search interval is the document's horizontal viewport.
+Optional `lower` and `upper` override that interval. The file stays unchanged.
+
+```bash
+axiom request '{"operation":"analyze","arguments":{"path":"Examples/ParabolaAndLine.axiom","blockID":"E0010000-0000-4000-8000-000000000001"}}'
+```
+
+The report includes `selection.revision`, `selection.blockID`, the ordered
+`comparisonIDs` and `omittedComparisonCount`. At most 32 other enabled nonempty
+2D plots are compared in document order. Equal formulas in different blocks
+retain separate IDs. Individual unsupported comparisons retain diagnostics.
+For an explicit expression, use `expression` with optional `compareExpressions`
+instead. This form has no selection metadata and defaults to [−10, 10].
+
+The App Intent **分析 Axiom 文档中的函数图形** takes a workspace JSON file and
+the one-based index of an active 2D graph, then returns the same report. The
+[editable example](../Examples/ParabolaAndLine.axiom) and
+[student workflow](StudentPlotWorkflow.md) cover the typed inputs. Shortcuts
+discovery and physical interaction require separate Mac checks.

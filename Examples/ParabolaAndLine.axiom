@@ -1,0 +1,47 @@
+{
+  "blocks" : [
+    {
+      "enabled" : true,
+      "id" : "E0010000-0000-4000-8000-000000000001",
+      "kind" : "plot2D",
+      "source" : "y=(x²−4)/2",
+      "style" : {
+        "color" : "#0A84FF",
+        "lineWidth" : 2,
+        "opacity" : 1
+      },
+      "title" : "抛物线：原始 Unicode 输入"
+    },
+    {
+      "enabled" : true,
+      "id" : "E0010000-0000-4000-8000-000000000002",
+      "kind" : "plot2D",
+      "source" : "y=x+2",
+      "style" : {
+        "color" : "#FF9500",
+        "lineWidth" : 2,
+        "opacity" : 1
+      },
+      "title" : "直线：原始输入"
+    }
+  ],
+  "id" : "B68BC188-25CE-43AF-8106-9B96D001A970",
+  "mode" : "learning",
+  "revision" : "65E94D0E-8C5F-41AC-91A2-4F829FD2D2E4",
+  "schemaVersion" : 1,
+  "settings" : {
+    "angleMode" : "radians",
+    "precision" : 15,
+    "showGrid" : true,
+    "xMax" : 5,
+    "xMin" : -3,
+    "yMax" : 12,
+    "yMin" : -3,
+    "zMax" : 10,
+    "zMin" : -10
+  },
+  "title" : "学生贯通：抛物线与直线交点",
+  "variables" : {
+
+  }
+}

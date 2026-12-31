@@ -1,5 +1,22 @@
 # Axiom development continuation
 
+## Student graph and file workflow on `codex/cloud-computation-20261231`, build 62
+
+Parent `8fa626014814e2377b110498dddff34858020637`. The source fingerprint is
+`004ab41f049dcec8bcafce764eedff295a4c89b5ec9c9011525f2ae4e0c163d2`. [Results and commands](Evidence/Cloud-StudentGraphs.json)
+and [raw outputs](Evidence/Cloud-StudentGraphs.zip) are from Linux before the push.
+
+The two Unicode functions produced the exact crossings (−2, 0) and (4, 6) using only the workspace and a selected block ID. Both CLI and MCP created a document, reopened it with fresh processes and cross-read the other file. Every 65-point curve and the individual SVG bytes survived reopening. A focused Linux run passed 21 XCTest and two Swift Testing methods. Correction provenance was tested independently of live recognition.
+
+Use [the example](../Examples/ParabolaAndLine.axiom) and follow the
+[student workflow](StudentPlotWorkflow.md). The native inspector, the dedicated
+App Intent and the two machine endpoints call the same block-based analysis.
+The native window, keyboard focus, undo, Finder, live OCR and Shortcuts remain
+to be verified. The CLI and MCP runs are distinct from those checks.
+[PR 1](https://github.com/airanluo-dot/Axiom/pull/1) currently tests the earlier
+handwriting commit. Integrate the parallel Build 61 branch before the next
+full run. All 358 original requirements remain pending final acceptance.
+
 ## Normal interval probabilities on `codex/cloud-computation-20261231`, build 62
 
 Parent `e2b3112fe6181ff2296c256c200a914ddcd1ee17`. The source fingerprint is
