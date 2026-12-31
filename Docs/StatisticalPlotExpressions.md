@@ -43,3 +43,7 @@ The original baseline document test omitted the required MathBlock.title field. 
 ## Product verification pending
 
 The new product source and 20 focused XCTest methods are committed for actual Linux compilation and reference execution. Until that run completes, they are unverified implementation. The registry includes test_statistical_plot_expressions_reference.py (27 cases per helper), and the branch keeps the original 32 lazy-control and 39 fence cases unchanged. Native Plot2DView/NativePlotWorkflow hooks, real pixels and user interaction remain the integration thread's next native validation work; no full PLOT2 acceptance is claimed.
+
+## First product run (test-build failure retained)
+
+[Run 52946733974](https://github.com/airanluo-dot/Axiom/actions/runs/52946733974), source `922147831e18e6c345ad062b5b750b3a8e126a69`, built the actual CLI/MCP successfully. All 27 new requests passed through each interface, as did the original 32 lazy-control and 39 fence cases. The whole run failed: four newly added XCTest calls omitted the existing required `componentPlan(..., independentVariables:)` argument, so no XCTest method executed and no tests.xml existed. The full log, successful raw helper responses and compile diagnostics are retained as FirstProduct evidence. The next commit only supplies the missing empty independent-variable sets in those tests; every expression/expected value and all product Sources remain unchanged. The original product validation remains incomplete until the corrected XCTest build/run succeeds.

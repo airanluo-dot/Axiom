@@ -42,8 +42,8 @@ final class StatisticalPlotExpressionTests: XCTestCase {
         try engine.define(name: "histogram", parameters: ["L"], expression: "sum(L)")
         XCTAssertEqual(try engine.evaluate("histogram([1,2,3])"), .integer(6))
         XCTAssertEqual(try plot("builtin(histogram,[1,2,3])", engine: engine).data.count, 3)
-        XCTAssertEqual(try engine.componentPlan("histogram([1,2,3])").components.first?.valueKind, .scalar)
-        XCTAssertEqual(try engine.componentPlan("builtin(histogram,[1,2,3])").components.first?.valueKind, .statistical2D)
+        XCTAssertEqual(try engine.componentPlan("histogram([1,2,3])", independentVariables: []).components.first?.valueKind, .scalar)
+        XCTAssertEqual(try engine.componentPlan("builtin(histogram,[1,2,3])", independentVariables: []).components.first?.valueKind, .statistical2D)
     }
 
     func testSelectedBranchesUseTheActualDataWithoutSpeculativeCallbacks() throws {
@@ -54,7 +54,7 @@ final class StatisticalPlotExpressionTests: XCTestCase {
             return .list([.integer(1), .integer(2)])
         }
         let source = "if(true,histogram(observations()),histogram([1/0]))"
-        let plan = try engine.componentPlan(source)
+        let plan = try engine.componentPlan(source, independentVariables: [])
         XCTAssertEqual(calls.value, 0)
         XCTAssertEqual(plan.components.first?.valueKind, .statistical2D)
         let session = try plan.makeSession()
@@ -67,7 +67,7 @@ final class StatisticalPlotExpressionTests: XCTestCase {
 
     func testComponentFamiliesRetainTheirOriginalPaths() throws {
         let engine = MathEngine()
-        let plan = try engine.componentPlan("[histogram([0,1],[1,2]),boxplot([1,2,3])]")
+        let plan = try engine.componentPlan("[histogram([0,1],[1,2]),boxplot([1,2,3])]", independentVariables: [])
         XCTAssertEqual(plan.components.map(\.path.indices), [[1,1], [1,2], [2]])
         XCTAssertTrue(plan.components.allSatisfy { $0.valueKind == .statistical2D })
         let session = try plan.makeSession()
