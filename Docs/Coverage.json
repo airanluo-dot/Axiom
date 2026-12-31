@@ -3185,6 +3185,11 @@
           "sourceFingerprint": "be041290479d6000b82636229ce659f5bf7f413ac369b8de4057e25b4faf0b4b",
           "record": "Docs/Evidence/Main-8b0f7b6/HostedUI.json",
           "scope": "Actual hosted Mac student workflow and readback verified with 57 sampled coordinates. Manual sign-off remains separate."
+        },
+        {
+          "sourceCommit": "3effe6e32eb9f82dff0cad13c9a8546aee8b44e0",
+          "record": "Docs/Evidence/MacWindow80/Integrated/PR6/CanvasFailure.json",
+          "scope": "The 299-point native canvas prevented a real save and downstream readback. Finder was not run. Earlier Build 79 successes remain tied to their original source."
         }
       ]
     },
@@ -3438,6 +3443,11 @@
           "sourceFingerprint": "1e0b58fcd5cc9673cca77b4ecc8c19a46bb2b63adb53f85f7347a13468a70182",
           "record": "Docs/Evidence/MacWindow80/LocalChecks.json",
           "scope": "Initial placement now leaves vertical clearance. Statistical persistence passed 17/17 per adapter in-root. The actual macOS inspector requires a new original UI run."
+        },
+        {
+          "sourceCommit": "3effe6e32eb9f82dff0cad13c9a8546aee8b44e0",
+          "record": "Docs/Evidence/MacWindow80/Integrated/PR6/CanvasFailure.json",
+          "scope": "The 299-point native canvas prevented a real save and downstream readback. Finder was not run. Earlier Build 79 successes remain tied to their original source."
         }
       ]
     },
@@ -9345,6 +9355,11 @@
           "sourceFingerprint": "be041290479d6000b82636229ce659f5bf7f413ac369b8de4057e25b4faf0b4b",
           "record": "Docs/Evidence/Main-8b0f7b6/HostedUI.json",
           "scope": "Actual macOS Finder selection, unchanged original document and double-click to the packaged app passed. User association unchanged."
+        },
+        {
+          "sourceCommit": "3effe6e32eb9f82dff0cad13c9a8546aee8b44e0",
+          "record": "Docs/Evidence/MacWindow80/Integrated/PR6/CanvasFailure.json",
+          "scope": "The 299-point native canvas prevented a real save and downstream readback. Finder was not run. Earlier Build 79 successes remain tied to their original source."
         }
       ]
     },
@@ -11388,7 +11403,7 @@
     "sourceFingerprint": "1e0b58fcd5cc9673cca77b4ecc8c19a46bb2b63adb53f85f7347a13468a70182",
     "verificationRecord": "Docs/Evidence/MacWindow80/LocalChecks.json",
     "validation": "Linux worktree: 1624 XCTest, 75 Swift Testing, student readback both directions, statistical persistence 17/17 per helper inside the required workspace. Before/after and out-of-root refusal preserved.",
-    "ciStatus": "PR Linux completed successfully. On both Mac runners, original GUI results are independent from shared and package validation.",
+    "ciStatus": "Both Mac packaging, protocol and math checks passed. PR 6 failed at a 299-point-high canvas. No genuine UI document was saved in that test and the subsequent Finder test could not run.",
     "releaseStatus": "Beta 1 remains the immutable Build 79 prerelease. Build 80 is a later unreleased workspace fix. No tag or installer update.",
     "previousSource": {
       "releaseCommit": "8b0f7b661115c3edeaa414a35258e39d5206b66d",
@@ -11468,6 +11483,10 @@
     "pullRequest": "https://github.com/airanluo-dot/Axiom/pull/6",
     "prMerge": "3effe6e32eb9f82dff0cad13c9a8546aee8b44e0",
     "prCI": "https://github.com/airanluo-dot/Axiom/actions/runs/53019964997",
-    "mainCI": "https://github.com/airanluo-dot/Axiom/actions/runs/53022948448"
+    "mainCI": "https://github.com/airanluo-dot/Axiom/actions/runs/53022948448",
+    "nativeRecords": [
+      "Docs/Evidence/MacWindow80/Integrated/PR6/SourceIndex.json",
+      "Docs/Evidence/MacWindow80/Integrated/Main/SourceIndex.json"
+    ]
   }
 }

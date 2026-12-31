@@ -1,5 +1,18 @@
 # Axiom development continuation
 
+## Build 80 · 原生画布回归
+
+[PR 6 的原始记录](Evidence/MacWindow80/Integrated/PR6/CanvasFailure.json)
+显示首次输入的窗口高度为 609 点。检查器高度已降至 545 点，
+曲线画布只有 532 × 299 点，原要求至少 480 × 300 点。
+学生用例在保存前停止，第二个统计测试没有取得全新空白文档。
+Finder 步骤因缺少原始学生文档回执而未运行，未据此认定文件关联回归。
+
+[PR 6](Evidence/MacWindow80/Integrated/PR6/SourceIndex.json)和
+[合并源码](Evidence/MacWindow80/Integrated/Main/SourceIndex.json)的两次托管 Mac 检查
+各通过 1,671 项 XCTest、137 项 Swift Testing、78 套接口测试和安装包离线检查。
+保留早期失败，并在不修改学生、统计、画布或 Finder 断言的前提下调整编辑器与画布的空间分配。
+
 ## Build 80 · 合入主分支后的复核
 
 [PR 6](https://github.com/airanluo-dot/Axiom/pull/6) 已合入
