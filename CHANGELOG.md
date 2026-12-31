@@ -88,6 +88,12 @@ Target tag: `v0.1.0-beta.1`; no release/tag is created until full acceptance.
 - Made linear/affine unit conversions exact until final rounding and added table
   column headers to shared full-text search. Preserved all original scope rows
   and independent executable evidence for the corrected counterexamples.
+- Added independent native fast text recovery after accurate Vision failures,
+  preserving true recognition quality, original errors and character evidence.
+- Connected formula handwriting from original native PKDrawing rasterization to
+  the same offline Core ML image engine, with raw source/render/model provenance
+  and shared UI, CLI/MCP and App Intent access. Added original-stroke native and
+  relocated-bundle checks; their actual macOS results remain required.
 - Native/physical acceptance and the remaining full-scope requirements still
   block this unreleased target; see the current development record.
 

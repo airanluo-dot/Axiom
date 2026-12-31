@@ -96,8 +96,19 @@ serializes predictions on one actor and creates fresh decoder state per image.
 It returns raw LaTeX/tokens, stop status and model provenance, without evaluating
 them. Incomplete and explicitly separated multi-region outputs stay in the
 review inspector instead of automatically entering the calculation draft.
-Ordinary text and stroke recognition retain their existing contracts. Corrected
-formulas enter the same parser and evaluation path. See `FormulaImageRecognition.md`.
+The explicit formula-drawing path reuses the original PencilKit stroke factory,
+renders that actual drawing into a bounded white sRGB image using native
+`PKDrawing.draw`, and calls the same formula-image backend. Original strokes,
+native archive identity, render bounds and pixel/PNG hashes remain in the result
+provenance. It does not substitute text for the separate PencilKit recognizer.
+The UI exposes the same formula/text choice for images and drawings; CLI/MCP
+retain the explicit mode and App Intents use the same native service.
+Vision text recognition can attempt a separately labeled fast request after the
+accurate recovery attempts fail. That request supplies both its actual text and
+approximate character evidence; the preceding accurate failures remain visible.
+Native success and physical acceptance are recorded separately from this source
+architecture. Corrected formulas enter the same parser and evaluation path.
+See `FormulaImageRecognition.md` and `RecognitionVerification.md`.
 Optional localhost language models receive computed results for explanation; they
 cannot provide substitute numeric answers to the math API. External redirects
 from the local explanation endpoint are rejected.

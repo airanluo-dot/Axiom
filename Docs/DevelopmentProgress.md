@@ -3,12 +3,45 @@
 ## Current source checkpoint
 
 - Single goal: **Axiom 0.1.0 Beta 1**, `v0.1.0-beta.1`; **unreleased**.
-- Existing branch: `main`; numeric build: **50**, exclusively sourced from
+- Existing branch: `main`; numeric build: **51**, exclusively sourced from
   `Sources/AxiomVersion/Resources/Version.json`.
 - Restored base: `a13a8a105b863f65ab48b220f55c552b7e15feb4` (Build 39).
-- Current implementation: **Build 50, locally verified**, prepared from Build49
-  `7c12e21d58511340d5b60eb2d6e86c4b4e2a354b` on `main`. The publishing commit
-  and CI identifiers must be recorded after this checkpoint is pushed.
+- Current implementation: **Build 51, shared verification passed**, prepared from
+  committed Build50 below. The publishing commit/CI must be recorded after push.
+  **776 XCTest +58 Swift Testing** passed with zero failures/errors in the
+  actual parallel build. Source fingerprint remained `2fc85fe4d93c218a9837e80838447357cb780ec955709265f2306550abb7d572`.
+  Actual executable checks passed 8 solver and 7 derivation cases per CLI/MCP,
+  other shared protocol checks, and 13 CLI recognition validation/host-boundary
+  requests. Linux MCP truthfully omits unavailable native recognition; it did
+  not perform model inference. `Evidence/Build51-ReferenceResults.json` and its
+  unchanged validation ZIP retain original logs/XML and protocol responses.
+  Vision now attempts independently labeled fast recognition only after actual
+  accurate recovery failures. The same completed fast request supplies both
+  primary text and character evidence; language and failure provenance remain.
+  Formula handwriting now renders the original PKDrawing into white sRGB using
+  the native async drawing API, then invokes the existing offline Core ML image
+  engine. UI, CLI/MCP and a separate App Intent share this path. Original
+  strokes, native archive identity, bounds and PNG hashes are retained. Existing
+  PencilKit text recognition and its failed fixture remain separate and unchanged.
+  A new seventh derived-image native test and relocated CLI/MCP checks retain
+  raw results and only then compare AST/value with the independent fraction.
+  The first fixture preparation caught a unified-diff EOF error that appended a
+  patch header to the JSON. Exact 2885 original bytes were restored from the
+  SHA-verified Build48 ZIP; all nine applied files were independently compared,
+  and the initial failure plus correction are preserved. Expected hash unchanged.
+  **Actual Mac rendering/inference, Vision recovery, new Intent metadata,
+  signing/relocation and physical acceptance are pending.** No release follows
+  from shared tests. Next: inspect the real native CI; review its saved PNG,
+  raw LaTeX/token sequence, failure chain and installed bundle behavior.
+- Latest committed implementation: **Build 50**,
+  `6a05d5e77d3d742c0791e9f83662c8d4db13ca0b`, based on Build49
+  `7c12e21d58511340d5b60eb2d6e86c4b4e2a354b` on `main`.
+  [Verification CI 52865416531](https://github.com/airanluo-dot/Axiom/actions/runs/52865416531)
+  portable job `163657283181` succeeded: 774 XCTest/55 Swift Testing and all
+  executable references. The unchanged 14-member portable artifact and exact
+  metadata are retained in `Evidence/Build50-Portable-CI.zip` and
+  `Evidence/Build50-CIResults.json`. Native job `163657282653` is queued at this
+  snapshot; no native result is inferred before actual execution.
   Shared compilation passed, followed by **774 XCTest +55 Swift Testing** with
   zero failures/errors, including the actual CI parallel mode and XML. The first
   run's two tangent failures exposed lost parentheses around negative power bases;
@@ -31,11 +64,11 @@
   General unresolved domains remain conditional; exact membership does not project
   approximate off-surface coordinates; real precision and resource limits remain.
   Next work is actual native validation and the observed Vision/PencilKit failures.
-  Build51 recognition changes are separate ignored drafts until this checkpoint
-  is committed; they are not implemented/verified by this record. Native and
+  Build51 recognition work is tracked separately above; it is not verified
+  by the Build50 record. Native and
   portable CI are now independently queued so one job need not wait for the other;
   no claim is made that this repairs the unexplained prior runner cancellation.
-- Latest committed implementation: **Build 49**,
+- Previous implementation: **Build 49**,
   `7c12e21d58511340d5b60eb2d6e86c4b4e2a354b`, based on
   `607dbbbfc39f52a0c87e8e58d08840061723e14a` on `main`.
   [Build49 verification](https://github.com/airanluo-dot/Axiom/actions/runs/52860377051)

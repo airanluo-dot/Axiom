@@ -120,21 +120,21 @@ This establishes a native nil-result blocker, not its cause. It does not prove
 that the input contains no handwriting or that recognition would fail on every
 physical Mac.
 
-## Source audit
+## Source audit at the Build 45 evidence checkpoint
 
 `ImageRecognitionOperation` validates input size, decodes the original pixels
 once, retains EXIF orientation, and creates a fresh request and handler for each
 retry. It assigns a CPU only when Vision advertises a CPU for every stage.
-Recovery retains accurate quality, requested language scripts and the original
+At that checkpoint, recovery retained accurate quality, requested language scripts and the original
 failures. `ModernImageRecognition` uses the Swift request API as an independent
-accurate attempt. Fast observations are used only for optional glyph rectangles.
+accurate attempt. Fast observations were then used only for optional glyph rectangles.
 
 Apple's documentation distinguishes fast character recognition and accurate
 neural-network recognition. It documents compute-device assignment as request
 configuration; it does not promise that an advertised CPU can execute a model
 whose runtime compiler failed. No verified Apple guidance was found that would
 make another identical retry a justified fix for the recorded error. The
-current tests therefore remain strict failures on that environment.
+recorded tests therefore remain strict failures on that environment.
 
 Primary references checked on 2026-12-31:
 
@@ -290,6 +290,75 @@ cannot be repaired by inventing tokens or inserting the known fixture answer.
 No handwritten image or general matrices/cases corpus was tested, and neither
 of the two original failing native tests was repaired or rerun by this Linux
 probe. Core image-to-formula and handwriting acceptance remains open.
+
+## Build 51 implementation and relocated-bundle checks: native execution pending
+
+The new Vision recovery path runs a separately identified fast request only
+after the existing accurate routes fail. It retains the original failure tree,
+validates languages against fast capabilities, and records the actual request
+quality, revision, configuration and observations. Runtime default languages
+are recorded as the actual recognition languages, without inventing user
+language hints. The successful request's own observations supply both primary
+text and character rectangles; no second fast layout request is needed. An
+empty fast result does not resolve the accurate failure. These changes do not
+establish that fast recognition succeeds on the original runner or a physical
+Mac. The original native image tests retain their provenance and layout checks
+and now also check the complete printed control text and the fast recovery
+failure history when that path is actually used.
+
+The separate formula drawing mode sends the original pen samples through
+native PencilKit drawing, then through the same locked local Core ML formula
+backend used for images. It preserves `sourceDrawing`, uses
+`source: "coreml-formula-drawing"`, and returns `formula` plus `formulaDrawing`
+metadata. This does not change the original `PKStrokeRecognizer` text path or
+erase its nil result. No expected transcript is supplied to rendering or model
+prediction.
+
+`ValidationCases/HandwritingFraction.strokes.json` preserves the original
+**2885 bytes**, SHA256
+`1d6d0394b290b6b5e860cea7f7425f8660e895dbd5059a88e54a4dd6ccfbeebf`.
+Its provenance file identifies the original member in
+`Evidence/Build48-Native-CI.zip`; all three stroke UUIDs and 27 point samples
+remain unchanged. Any PNG newly drawn from these samples is a derived native
+input, not an image that existed in the old archive. The six original image
+fixtures and their hashes remain separate and unchanged.
+
+The packaged verifier now checks the drawing through both actual relocated
+public helpers:
+
+```sh
+python3 script/test_formula_recognition_bundle.py dist/Axiom.app \
+  --output artifacts/formula-recognition-bundle/Results.json
+```
+
+It copies the real application outside the checkout, preserves `HOME`, removes
+loader overrides, and uses default bundled model discovery without a runtime
+model directory override. The original six-image checks, four printed-formula
+AST/value checks and one-step incomplete inference checks remain in place.
+The additional drawing request contains only the original drawing, explicit
+formula mode and inference budgets. After an actual complete, single-region
+prediction, its unchanged raw LaTeX is parsed and evaluated through the same
+CLI/MCP to check the independent fraction structure and exact value `2/3`.
+Neither the plain-text control nor the separated multi-formula image is
+silently converted to a single expression.
+
+The receipt retains requests, stdout/stderr, raw tokens, raw text, native
+failures, timings and mathematical results. Drawing checks retain both the
+original file hash and the distinct canonical JSON hash, verify original
+source equality and stroke identities, and cross-check the rasterized PNG hash
+and size against the image actually identified by inference. The protocol does
+not return PNG or PKDrawing bytes; these byte-level records are saved and
+checked separately by the native drawing test. The bundle verifier does not
+claim to have inspected bytes that the protocol did not return. If either
+public drawing entry fails, its actual error is retained, the other entry is
+still attempted, and the combined check fails.
+
+At this implementation checkpoint, only Python syntax and source/fixture
+checks have run for the extended verifier. The new native renderer, fast
+recovery and packaged drawing inference still require actual macOS execution.
+No Build 45/48 recognition failure is reclassified as passed, and no general
+handwriting accuracy or physical correction-workflow acceptance is established
+by adding these checks.
 
 ## Reproduction and acceptance still required
 

@@ -14,7 +14,7 @@ struct RecognitionSheet: View {
     var insert: (String) -> Void
     @State private var image: NSImage?
     @State private var imageData: Data?
-    @State private var imageMode = NativeImageRecognitionMode.formula
+    @State private var contentMode = NativeRecognitionContentMode.formula
     @State private var languageChoice = NativeRecognitionLanguageChoice.automatic
     @State private var customLanguages = ""
     @State private var recognized = ""
@@ -62,14 +62,12 @@ struct RecognitionSheet: View {
                     Button("取消") { cancelRecognition() }
                 }
             }
-            if !isDrawing {
-                Picker("图片内容", selection: $imageMode) {
-                    ForEach(NativeImageRecognitionMode.allCases, id: \.self) { mode in
+                Picker("识别内容", selection: $contentMode) {
+                    ForEach(NativeRecognitionContentMode.allCases, id: \.self) { mode in
                         Text(mode.label).tag(mode)
                     }
                 }.pickerStyle(.segmented).frame(maxWidth: 320).disabled(isRecognizing)
-            }
-            if isDrawing || imageMode == .text {
+            if contentMode == .text {
             HStack(alignment: .firstTextBaseline) {
                 Picker("识别语言", selection: $languageChoice) {
                     ForEach(NativeRecognitionLanguageChoice.allCases, id: \.self) { choice in
@@ -86,7 +84,9 @@ struct RecognitionSheet: View {
             Text("语言由本机识别引擎验证。自动检测无法运行时，可选择原图实际使用的语言后重试；不会擅自替换为其他语言。")
                 .font(.caption).foregroundStyle(.secondary)
             } else {
-                Text("选择正向、清晰的单条公式图片。模型在本机生成可校正的 LaTeX；识别完成不代表公式与原图完全一致。")
+                Text(isDrawing
+                     ? "书写单条公式，保持分数、根号和上下标的位置清晰。原始笔画会保留，请校正识别出的 LaTeX 后再插入。"
+                     : "选择正向、清晰的单条公式图片。模型在本机生成可校正的 LaTeX；识别完成不代表公式与原图完全一致。")
                     .font(.caption).foregroundStyle(.secondary)
             }
             Group {
@@ -136,7 +136,7 @@ struct RecognitionSheet: View {
                                 }
                             }
                             if result.sourceDrawing != nil {
-                                Text("系统未提供笔迹文字的置信度。原始笔迹可保存为开放 JSON，并由 Agent 调用同一识别模块。")
+                                Text("原始笔迹保留在结果中，可保存为开放 JSON，并由 Agent 调用同一识别模块。请核对识别候选与笔迹是否一致。")
                                     .font(.caption).foregroundStyle(.secondary)
                             }
                             ForEach(Array(result.notes.enumerated()), id: \.offset) { _, note in
@@ -311,10 +311,10 @@ struct RecognitionSheet: View {
     private enum Source: Sendable { case image(Data), strokes(StrokeDrawing) }
 
     private func recognize(_ source: Source) {
-        let selectedImageMode = imageMode
+        let selectedContentMode = contentMode
         let languages: [String]
         do {
-            if case .image = source, selectedImageMode == .formula { languages = [] }
+            if selectedContentMode == .formula { languages = [] }
             else { languages = try languageChoice.hints(custom: customLanguages) }
         }
         catch { notice = error.localizedDescription; return }
@@ -333,9 +333,11 @@ struct RecognitionSheet: View {
                 let result: RecognitionResult
                 switch source {
                 case .image(let data):
-                    if selectedImageMode == .formula { result = try await AxiomRecognitionEngine.recognizeFormulaImage(data) }
+                    if selectedContentMode == .formula { result = try await AxiomRecognitionEngine.recognizeFormulaImage(data) }
                     else { result = try await AxiomRecognitionEngine.recognizeImage(data, languages: languages) }
-                case .strokes(let value): result = try await AxiomRecognitionEngine.recognizeStrokes(value, languages: languages)
+                case .strokes(let value):
+                    if selectedContentMode == .formula { result = try await AxiomRecognitionEngine.recognizeFormulaDrawing(value) }
+                    else { result = try await AxiomRecognitionEngine.recognizeStrokes(value, languages: languages) }
                 }
                 guard !Task.isCancelled, recognitionToken == token else { return }
                 recognitionResult = result
@@ -358,7 +360,9 @@ struct RecognitionSheet: View {
                 if recognitionToken == token {
                     if case RecognitionError.nativeFailure(let failure) = error {
                         recognitionFailure = failure
-                        notice = languages.isEmpty
+                        notice = selectedContentMode == .formula
+                            ? "本机公式识别未能完成。原始输入保留，可查看诊断后重试或手动校正。"
+                            : languages.isEmpty
                             ? "本机自动语言识别未能完成。可选择明确的语言后重试；实际算法错误保留在识别诊断中。"
                             : "本机文字识别未能完成。实际算法版本、语言配置与错误保留在识别诊断中。"
                     } else { notice = error.localizedDescription }

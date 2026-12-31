@@ -83,6 +83,29 @@ struct RecognizeAxiomStrokesIntent: AppIntent {
     }
 }
 
+struct RecognizeAxiomFormulaDrawingIntent: AppIntent {
+    static let title: LocalizedStringResource = "使用 Axiom 识别手写公式"
+    static let description = IntentDescription("从开放 JSON 笔迹原生绘制公式图像，再用随应用提供的离线模型返回 LaTeX 候选。返回完整原始笔迹、实际绘制与模型来源、token 和停止状态 JSON。结果必须校正，计算另行执行；此操作不会替代 PencilKit 文字识别。")
+    static let openAppWhenRun = false
+
+    @Parameter(title: "公式笔迹 JSON", supportedContentTypes: [.json]) var input: IntentFile
+    @Parameter(title: "最大解码步数", default: 1024) var maxSteps: Int
+    @Parameter(title: "模型计算时限（秒）", default: 120.0) var timeoutSeconds: Double
+
+    func perform() async throws -> some IntentResult & ReturnsValue<String> {
+        let url = input.fileURL
+        let access = url?.startAccessingSecurityScopedResource() ?? false
+        defer { if access { url?.stopAccessingSecurityScopedResource() } }
+        let drawing = try JSONDecoder().decode(JSONValue.self, from: input.data)
+        let request = AutomationRequest(operation: "recognize", arguments: [
+            "drawing": drawing, "imageMode": .string("formula"),
+            "maxSteps": .number(Double(maxSteps)), "timeoutSeconds": .number(timeoutSeconds)
+        ])
+        let result = try await AutomationService().executeAsync(request)
+        return .result(value: try result.json(pretty: true))
+    }
+}
+
 struct CreateAxiomDocumentIntent: AppIntent {
     static let title: LocalizedStringResource = "创建 Axiom 文档"
     static let description = IntentDescription("创建可编辑的数学文档文件，可传给快捷指令中的存储文件或共享操作。")

@@ -1,0 +1,171 @@
+{
+  "schemaVersion": 1,
+  "recordedAtUTC": "2026-12-31T00:02:22.070967+00:00",
+  "build": 51,
+  "target": "v0.1.0-beta.1",
+  "branch": "main",
+  "sourceParent": "6a05d5e77d3d742c0791e9f83662c8d4db13ca0b",
+  "sourceFingerprint": "2fc85fe4d93c218a9837e80838447357cb780ec955709265f2306550abb7d572",
+  "system": "Linux",
+  "architecture": "x86_64",
+  "XCTest": {
+    "count": 776,
+    "failures": 0,
+    "errors": 0,
+    "caseSeconds": 56.308645297
+  },
+  "SwiftTesting": {
+    "count": 58,
+    "failures": 0,
+    "errors": 0,
+    "caseSeconds": 1.364327623
+  },
+  "testCommand": {
+    "command": [
+      "swift",
+      "test",
+      "--parallel",
+      "--jobs",
+      "2",
+      "--xunit-output",
+      "artifacts/build51/shared-tests.xml"
+    ],
+    "sourceFingerprintBefore": "2fc85fe4d93c218a9837e80838447357cb780ec955709265f2306550abb7d572",
+    "sourceFingerprintAfter": "2fc85fe4d93c218a9837e80838447357cb780ec955709265f2306550abb7d572",
+    "exitCode": 0,
+    "elapsedSeconds": 35.03927859599935,
+    "log": "artifacts/build51/shared-tests.log"
+  },
+  "interfaceCommand": {
+    "command": [
+      "python3",
+      "-B",
+      "script/test_interfaces.py"
+    ],
+    "exitCode": 0,
+    "elapsedSeconds": 9.333027439002763,
+    "log": "artifacts/build51/interface-verification.log"
+  },
+  "actualExecutableReferences": {
+    "solverPerProtocol": 8,
+    "derivationsPerProtocol": 7,
+    "otherProtocolChecksPassed": true,
+    "recognitionCLIValidationAndUnsupportedHostCases": 13,
+    "linuxMCPUnavailableNativeToolAdvertisement": "passed; recognition intentionally not advertised on this host",
+    "nativeMCPRecognition": "pending real macOS relocated-bundle execution"
+  },
+  "binarySHA256": {
+    "axiom": "d14a3080d9ed4cb67ffa92fbaade7fec34fec7ee454d0d98c1bfeb6913ff7753",
+    "axiom-mcp": "536a3863076dcff482265f3e0acc9758f04e8f558cc9ee7f054513c347b13203"
+  },
+  "originalHandwritingFixture": {
+    "path": "Docs/ValidationCases/HandwritingFraction.strokes.json",
+    "bytes": 2885,
+    "sha256": "1d6d0394b290b6b5e860cea7f7425f8660e895dbd5059a88e54a4dd6ccfbeebf",
+    "strokes": 3,
+    "points": 27,
+    "archiveByteEqualityVerified": true
+  },
+  "initialPreparationFailure": {
+    "cause": "The unified diff for a fixture with no trailing newline included the following patch file header in the applied JSON. Restored exact archived bytes; expected fixture/hash unchanged. Full source application is being checked separately.",
+    "originalBytes": 2885,
+    "originalSHA256": "1d6d0394b290b6b5e860cea7f7425f8660e895dbd5059a88e54a4dd6ccfbeebf",
+    "initialAppliedBytes": 3008,
+    "initialAppliedSHA256": "5bed440d97ff53eeda09760e1fc187636dd4c350658df5820332b17e88cd15f3",
+    "onlyTrailingLF": false,
+    "archive": "Docs/Evidence/Build48-Native-CI.zip",
+    "entry": "artifacts/recognition/handwriting-fraction.strokes.json"
+  },
+  "scope": "Native Vision fast recovery and PKDrawing formula-rendering sources, common UI/CLI/MCP/App Intent wiring, portable contracts, real protocol validation, original fixture preservation and static replay checks. No actual Mac inference or raster acceptance is inferred.",
+  "nativeRendering": "pending",
+  "nativeVisionRecovery": "pending",
+  "nativeFormulaDrawingInference": "pending",
+  "nativeAppIntentsMetadataAndInvocation": "pending",
+  "originalVisionPencilKitFailures": "retained; not converted to successes",
+  "physicalAcceptance": "not-performed",
+  "release": "blocked; original358 requirements retained",
+  "archive": {
+    "path": "Docs/Evidence/Build51-Validation.zip",
+    "bytes": 70669,
+    "sha256": "6e070c014f10bb5da42edfc35ef4ce134691607a49a5f8226da3e6b40c9debfe",
+    "memberCount": 15,
+    "allOriginalBytesVerified": true
+  },
+  "files": [
+    {
+      "path": "artifacts/build51/diff-check.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "artifacts/build51/handwriting-fixture-correction.json",
+      "bytes": 639,
+      "sha256": "9a505bac91a2febe503b2039614302465bf758df525038c39d4fa5b64f2a422a"
+    },
+    {
+      "path": "artifacts/build51/handwriting-preparation-initial-failure.log",
+      "bytes": 40,
+      "sha256": "48ab8c5e41dc25bb9b32d7ca1fb73177f3cfa57f3cb1d3e1bca482eb88066860"
+    },
+    {
+      "path": "artifacts/build51/handwriting-preparation.log",
+      "bytes": 943,
+      "sha256": "7699fe73209dc392742117b37769f9ddc6910fc600d902a36cb93682c27024d4"
+    },
+    {
+      "path": "artifacts/build51/interface-command.json",
+      "bytes": 193,
+      "sha256": "dc424c795b7e65532f27a18244c13e356bbe31097a096c6dc45dfcf181ddfc7e"
+    },
+    {
+      "path": "artifacts/build51/interface-verification.log",
+      "bytes": 485,
+      "sha256": "ac7a88a1ad33d7c0d49c5507ce7eb418eaa74e76a928b4879004c4a75bcc1937"
+    },
+    {
+      "path": "artifacts/build51/recognition-protocol.json",
+      "bytes": 57967,
+      "sha256": "2e3f861252ee776073568765d00abf0dbd5afd5a279968efa620f60d60e21758"
+    },
+    {
+      "path": "artifacts/build51/repository-check.log",
+      "bytes": 220,
+      "sha256": "d53e93f397580e1d142566cd789879ed05c98616afbea51a6f44b6149c3f1c17"
+    },
+    {
+      "path": "artifacts/build51/shared-tests-swift-testing.xml",
+      "bytes": 8121,
+      "sha256": "b9bbd148052900a001eaa5fc813402c06ab0a700d99355d3e806d4c3f508988a"
+    },
+    {
+      "path": "artifacts/build51/shared-tests.log",
+      "bytes": 108147,
+      "sha256": "6ae94977ab2815403cf9d0a11dbabea805fd0e0b533105a6877429328f317100"
+    },
+    {
+      "path": "artifacts/build51/shared-tests.xml",
+      "bytes": 123955,
+      "sha256": "233279ba54ad652bc31d9c40a87cceacf223b29b540840238171ef04e0ae37b2"
+    },
+    {
+      "path": "artifacts/build51/test-command.json",
+      "bytes": 448,
+      "sha256": "8d306cae5303b3cd278d0555d476b593591f078ab835c934b27b97530ff6fcb9"
+    },
+    {
+      "path": "artifacts/build51-draft/handwriting/DraftChecks.json",
+      "bytes": 11743,
+      "sha256": "ab4ef25d4cdf22b0415a1b68cb0dda9ccf40078fdcd008677a8aa5118f555c0d"
+    },
+    {
+      "path": "artifacts/formula-recognition-bundle/Build51-StaticChecks.json",
+      "bytes": 2986,
+      "sha256": "6cc729463ba34756c96591f8d7dd58cddbe5f735c2d21d5b62e5afe289d292b5"
+    },
+    {
+      "path": "artifacts/protocol/InterfaceResults.json",
+      "bytes": 115830,
+      "sha256": "a0ce723a007e1b49bdbce06242feae4d58453f31176dd808b0da2c8151d2d15d"
+    }
+  ]
+}

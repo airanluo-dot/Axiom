@@ -76,19 +76,42 @@ private func recognizeFixture(_ name: String, image: Data) async throws -> Recog
     }
 }
 
-@Test func nativeImageRecognitionPreservesItsActualTextAndCharacterProvenance() async throws {
-    let image = try recognitionFixture(twoDimensional: false)
-    let result = try await recognizeFixture("printed-text", image: image)
-    #expect(result.text.contains("12345"))
-    #expect(result.text == result.lines.map(\.text).joined(separator: "\n"))
-    #expect(result.source == "vision-image" && result.requiresCorrection)
-    #expect(result.recognitionLevel == "accurate")
+/// Read the actual returned quality and its own observations. An honest fast
+/// recovery is allowed only with preserved accurate failures, never by
+/// relabeling the response or weakening character/layout provenance checks.
+private func verifyNativePrimaryProvenance(_ result: RecognitionResult) throws {
     let configuration = try #require(result.requestConfiguration)
-    #expect(configuration.recognitionLevel == "accurate")
+    let quality = try #require(result.recognitionLevel)
+    #expect(quality == "accurate" || quality == "fast")
+    #expect(configuration.recognitionLevel == quality)
     #expect(configuration.languageHints == ["en-US"])
     #expect(!configuration.automaticallyDetectsLanguage && !configuration.usesLanguageCorrection)
     #expect(!configuration.recognitionLanguages.isEmpty && configuration.supportedRecognitionLanguages?.isEmpty == false)
     #expect(configuration.supportedRevisions.contains { result.engineVersion.hasSuffix($0) })
+    guard quality == "fast" else { return }
+    let failures = try #require(result.nativeFailures)
+    func attempts(_ failure: RecognitionFailure) -> [RecognitionFailure] {
+        (failure.previousAttempts ?? []).flatMap(attempts) + [failure]
+    }
+    let retained = failures.flatMap(attempts)
+    #expect(retained.contains { $0.stage.hasPrefix("accurate.") && $0.requestConfiguration?.recognitionLevel == "accurate" })
+    #expect(retained.contains { $0.stage.hasPrefix("swift.accurate.") && $0.requestConfiguration?.recognitionLevel == "accurate" })
+    #expect(retained.allSatisfy { !$0.rawError.isEmpty && !$0.domain.isEmpty && !$0.engineVersion.isEmpty })
+    let layout = try #require(result.layoutSource)
+    #expect(layout.recognitionLevel == "fast" && layout.engineVersion == result.engineVersion)
+    #expect(layout.observations == result.lines)
+    #expect(result.text == layout.observations.map(\.text).joined(separator: "\n"))
+    #expect(result.requiresCorrection)
+}
+
+@Test func nativeImageRecognitionPreservesItsActualTextAndCharacterProvenance() async throws {
+    let image = try recognitionFixture(twoDimensional: false)
+    let result = try await recognizeFixture("printed-text", image: image)
+    #expect(result.text.contains("12345"))
+    #expect(result.text.split(whereSeparator: { $0.isWhitespace }).joined(separator: " ") == "Axiom 12345")
+    #expect(result.text == result.lines.map(\.text).joined(separator: "\n"))
+    #expect(result.source == "vision-image" && result.requiresCorrection)
+    try verifyNativePrimaryProvenance(result)
     #expect(result.imageByteCount == image.count)
     #expect(result.lines.allSatisfy { $0.confidence.map { (0...1).contains($0) } ?? false })
     let layout = try #require(result.layoutSource)
@@ -102,8 +125,10 @@ private func recognizeFixture(_ name: String, image: Data) async throws -> Recog
     let image = try recognitionFixture(twoDimensional: true)
     let result = try await recognizeFixture("printed-two-dimensional", image: image)
     #expect(!result.text.isEmpty)
-    #expect(result.recognitionLevel == "accurate")
+    try verifyNativePrimaryProvenance(result)
     let source = try #require(result.layoutSource)
+    #expect(!source.tokens.isEmpty)
+    _ = try MathLayoutRecognition.candidates(from: source)
     let known = Set(source.tokens.map(\.id))
     for candidate in result.layoutCandidates ?? [] {
         #expect(candidate.requiresCorrection)

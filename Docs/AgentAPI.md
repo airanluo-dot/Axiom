@@ -123,7 +123,7 @@ and https://modelcontextprotocol.io/specification/2025-11-25/server/tools.
 | Geometry | geometry document DAG; evaluate, constraints, residuals, move, append |
 | Files | document.create/open/save/edit/evaluate/search/list/action, import, export |
 | Live Agent workspace | session.open/list/get/edit/action/undo/redo/save/close, session.timer.start/stop |
-| Native recognition | recognize: one image path, imageBase64, or open stroke drawing; explicit text/formula image mode, bounded formula decoding, optional text/stroke language hints |
+| Native recognition | recognize: one image path, imageBase64, or open stroke drawing; explicit text/formula mode for either source, bounded formula decoding, optional text/stroke language hints |
 | Convenience | convert units, documented bilingual natural commands, batch, capabilities, version |
 
 `solve` distinguishes finite solutions, identity, no solutions and undetermined.
@@ -239,16 +239,18 @@ a formula. Handwriting uses `Schema/strokes.schema.json`, retains the original
 samples and does not invent per-character confidence. See the accuracy and
 two-dimensional layout acceptance requirements before treating OCR as complete.
 
-### Explicit formula image recognition
+### Explicit formula image and drawing recognition
 
 `recognize` accepts exactly one of `path`, `imageBase64`, or `drawing`.
 `imageMode` is `text` by default: images continue to use Vision, and open stroke
 drawings continue to use PencilKit. `languages` retains its existing array of
 language identifiers; an empty array selects automatic text/stroke recognition.
 
-For a formula image, explicitly set `imageMode:"formula"`. This calls the
-shared `AxiomRecognitionEngine.recognizeFormulaImage` with the verified local
-Core ML model pack. The machine API cannot select an arbitrary `modelDirectory`.
+For a formula image or formula drawing, explicitly set `imageMode:"formula"`.
+The existing parameter name also applies to the `drawing` source. Images call
+the shared `AxiomRecognitionEngine.recognizeFormulaImage`; drawings call
+`recognizeFormulaDrawing` with the same verified local Core ML model pack.
+The machine API cannot select an arbitrary `modelDirectory`.
 Image paths pass through the same configured workspace-root authorization as
 other file operations. Missing or invalid model resources report the actual
 failure; formula mode does not silently substitute Vision text OCR.
@@ -258,17 +260,39 @@ failure; formula mode does not silently substitute Vision text OCR.
 | `maxSteps` | Integer from 1 through 1024; default 1024 |
 | `timeoutSeconds` | Finite number strictly greater than 0 and at most 120; default 120 |
 | `languages` | Omit or supply `[]`; nonempty language hints are rejected in formula mode |
-| Source | An image `path` or `imageBase64`; `drawing` cannot select formula mode |
+| Source | An image `path` or `imageBase64`, or a complete `drawing` object in the bundled `strokes` schema |
 
 `maxSteps` and `timeoutSeconds` require explicit formula mode and are rejected
-for ordinary text or stroke recognition. Mode, source-count and option checks
+for ordinary text or PencilKit stroke-text recognition. Mode, source-count and option checks
 run before reading an image file or decoding a drawing. The deadline is checked
 between synchronous native predictions; it is not a promise that an in-progress
-Core ML call can be interrupted at an exact wall-clock instant.
+Core ML call can be interrupted at an exact wall-clock instant. For a drawing it
+bounds model inference; the preceding native rasterization has its own recorded
+duration and does not silently consume or redefine this option.
 
 ```json
 {"operation":"recognize","arguments":{"path":"formula.png","imageMode":"formula","maxSteps":1024,"timeoutSeconds":120}}
 ```
+
+To recognize saved pen samples, read the open JSON drawing and put that object
+in `arguments.drawing`, with the same explicit formula mode and optional budgets.
+`path` continues to mean an image path; it does not guess whether a file contains
+JSON strokes. `schema` with `name:"strokes"` returns the complete format offline.
+The dispatcher validates the original drawing before platform discovery,
+rasterization or model access: schema version 1, coordinates in points with a
+top-left origin, unique stroke IDs, finite bounded coordinates, nondecreasing
+point times, 1...10000 strokes and at most 200000 points.
+
+Formula drawings are rendered from those actual samples through the shared
+native PencilKit drawing factory, then passed to the same image model. They are
+explicitly identified by `source:"coreml-formula-drawing"`. `sourceDrawing`
+retains the original validated drawing. The optional `formulaDrawing` object
+records its canonical JSON encoding/hash, stroke IDs and counts, actual native
+drawing archive size/hash, source/render bounds, scale/padding, pixel dimensions,
+color/background configuration, rendering transform, PNG/pixel hashes and
+elapsed milliseconds. The canonical drawing hash is not the hash of the caller's
+original JSON whitespace or file bytes. `formulaDrawing.pngSHA256` identifies
+the actual model input and must equal `formula.imageSHA256`.
 
 Successful formula responses preserve the model's exact output in both `text`
 and the optional `formula.rawLaTeX`, with `requiresCorrection:true`. The
@@ -326,9 +350,16 @@ operations rather than substituting a language-model answer.
 ## App Intents
 
 The macOS app target builds App Intents metadata for calculation, typed requests,
-document creation and document editing. Discoverability and permission handling
+document creation, document editing and explicit recognition modes. The
+**使用 Axiom 识别手写公式** intent accepts a JSON `IntentFile` using the public
+stroke format, plus `maxSteps` and `timeoutSeconds` with the same bounds/defaults
+as `recognize`. It calls the shared asynchronous dispatcher and returns its
+complete JSON, including original samples, rasterization provenance, raw model
+tokens and review/stop states. **使用 Axiom 识别手写笔迹** retains the separate
+PencilKit text-recognition behavior. Discoverability and permission handling
 must be verified in actual macOS Shortcuts before that acceptance row passes.
-The handlers call the same dispatcher; compilation alone is not discovery proof.
+The handlers use the shared dispatcher or native recognition engine; compilation
+alone is not discovery proof.
 
 The document-editing parameter uses the framework's `UTType.json` filter. The
 exported `io.github.airanluo-dot.axiom.workspace` type conforms to `public.json`

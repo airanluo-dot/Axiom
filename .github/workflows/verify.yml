@@ -105,6 +105,7 @@ jobs:
         id: formula-model
         run: |
           python3 script/prepare_formula_model_probe.py
+          python3 script/prepare_handwriting_formula_fixture.py --output artifacts/formula-model-probe/fixtures
           python3 script/bundle_formula_model.py --model-cache artifacts/formula-model-probe/model --output artifacts/formula-model/compiled
       - name: Save verified formula sources
         uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830 # v4, pinned
@@ -169,6 +170,7 @@ jobs:
             artifacts/formula-recognition/
             artifacts/formula-recognition-bundle/
             artifacts/formula-model-probe/preparation.json
+            artifacts/formula-model-probe/fixtures/handwriting-source-preparation.json
             artifacts/formula-model/compiled/Manifest.json
             artifacts/precision/BoundaryReferenceResults.json
             artifacts/linear-algebra/ScalingReferenceResults.json

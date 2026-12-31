@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Verify real relocated CLI/MCP formula recognition; no probe or model-path fallback."""
+"""Verify relocated CLI/MCP image and drawing formula recognition; no fallback probe."""
 import argparse
 from datetime import datetime, timezone
 import hashlib
@@ -25,6 +25,107 @@ from version import ROOT, version
 
 LOCK = ROOT/'ThirdParty/formula-model-probe.lock.json'
 REFERENCES = ROOT/'Docs/ValidationCases/RecognizedLaTeX.json'
+HANDWRITING_FIXTURE = ROOT/'Docs/ValidationCases/HandwritingFraction.strokes.json'
+HANDWRITING_ARCHIVE = ROOT/'Docs/Evidence/Build48-Native-CI.zip'
+HANDWRITING_ARCHIVE_SHA256 = 'ed5afc73a95947657319a66cfc7a15056b314a6250c3179fa8f93d55b782ff63'
+HANDWRITING_MEMBER = 'artifacts/recognition/handwriting-fraction.strokes.json'
+HANDWRITING_SHA256 = '1d6d0394b290b6b5e860cea7f7425f8660e895dbd5059a88e54a4dd6ccfbeebf'
+HANDWRITING_ID = 'handwriting-fraction'
+
+
+def load_handwriting_fixture():
+    """Read original pen samples, without rendering or generating any transcript."""
+    raw = HANDWRITING_FIXTURE.read_bytes()
+    require(len(raw) == 2885 and hashlib.sha256(raw).hexdigest() == HANDWRITING_SHA256,
+            'The original handwriting fixture bytes changed')
+    require(sha256(HANDWRITING_ARCHIVE) == HANDWRITING_ARCHIVE_SHA256,
+            'The original native handwriting evidence archive changed')
+    with zipfile.ZipFile(HANDWRITING_ARCHIVE) as archive:
+        require(archive.read(HANDWRITING_MEMBER) == raw,
+                'The tracked handwriting fixture differs from the original archived input')
+    drawing = json.loads(raw)
+    identifiers = [f'00000000-0000-4000-8000-{index:012d}' for index in range(1, 4)]
+    require([stroke['id'] for stroke in drawing['strokes']] == identifiers and
+            sum(len(stroke['points']) for stroke in drawing['strokes']) == 27,
+            'Original stroke identifiers or point samples changed')
+    # The locked native fixture was written by JSONEncoder with sortedKeys and
+    # prettyPrinted. Remove only insignificant JSON whitespace, preserving its
+    # exact numeric/string spelling, to obtain the same sortedKeys byte format.
+    # This is not a general replacement for Foundation's number serialization.
+    compact, quoted, escaped = bytearray(), False, False
+    for byte in raw:
+        if quoted or byte not in b' \t\r\n':
+            compact.append(byte)
+        if quoted:
+            if escaped:
+                escaped = False
+            elif byte == 92:
+                escaped = True
+            elif byte == 34:
+                quoted = False
+        elif byte == 34:
+            quoted = True
+    require(not quoted and json.loads(compact) == drawing, 'Original JSON compaction changed the input')
+    evidence = {'caseID': HANDWRITING_ID, 'path': str(HANDWRITING_FIXTURE.relative_to(ROOT)),
+                'archive': str(HANDWRITING_ARCHIVE.relative_to(ROOT)), 'archiveSHA256': HANDWRITING_ARCHIVE_SHA256,
+                'archiveMember': HANDWRITING_MEMBER, 'sourceBytes': len(raw), 'sourceSHA256': HANDWRITING_SHA256,
+                'canonicalBytes': len(compact), 'canonicalSHA256': hashlib.sha256(compact).hexdigest(),
+                'canonicalReference': 'Only whitespace removed from the original sortedKeys Foundation JSON; numeric spellings unchanged',
+                'strokeIDs': identifiers, 'strokeCount': 3, 'pointCount': 27,
+                'nativeRasterizationPerformedByVerifier': False}
+    return drawing, evidence
+
+
+def validate_drawing_metadata(output, drawing, source):
+    require(output.get('sourceDrawing') == drawing, 'The formula result lost or changed original pen samples')
+    raster = output.get('formulaDrawing')
+    require(isinstance(raster, dict), 'Drawing recognition omitted native rasterization provenance')
+    require(raster.get('strokeIDs') == source['strokeIDs'] and raster.get('strokeCount') == 3 and
+            raster.get('pointCount') == 27, 'The rasterization used different stroke identities or samples')
+    require(raster.get('sourceDrawingCanonicalSHA256') == source['canonicalSHA256'] and
+            raster.get('sourceDrawingCanonicalByteCount') == source['canonicalBytes'] and
+            raster.get('sourceDrawingEncoding') == 'Foundation JSONEncoder sortedKeys; not a hash of original imported file bytes',
+            'The native canonical drawing evidence differs from the unchanged archived structure')
+    for key in ('nativeDrawingSHA256', 'pngSHA256', 'rgbaBytesSHA256'):
+        require(isinstance(raster.get(key), str) and re.fullmatch(r'[0-9a-f]{64}', raster[key]) is not None,
+                'Missing actual native drawing/image hash: '+key)
+    for key in ('nativeDrawingByteCount', 'pngByteCount', 'pixelWidth', 'pixelHeight'):
+        require(type(raster.get(key)) is int and raster[key] > 0, 'Invalid native drawing/image size: '+key)
+    require(raster.get('maximumPixelSide') == 2048 and max(raster['pixelWidth'], raster['pixelHeight']) <= 2048,
+            'The native drawing exceeded its image allocation bound')
+    require(raster.get('nativeAPI') == 'PKDrawing.draw(in:frame:from:darkUserInterfaceStyle:)' and
+            raster.get('colorSpace') == 'sRGB' and raster.get('background') == 'opaque white RGBA(255,255,255,255)' and
+            raster.get('darkUserInterfaceStyle') is False and raster.get('paddingPoints') == 12,
+            'The explicit native renderer or appearance configuration differs')
+    require(type(raster.get('requestedScale')) in (int, float) and
+            math.isfinite(raster['requestedScale']) and 0 < raster['requestedScale'] <= 4 and
+            raster.get('contextTransform') == [1, 0, 0, -1, 0, raster['pixelHeight']],
+            'The original top-left pen coordinate system was not explicitly retained')
+    for key in ('drawingBounds', 'renderBounds'):
+        bounds = raster.get(key)
+        require(isinstance(bounds, dict) and bounds.get('unit') == 'points' and bounds.get('origin') == 'topLeft' and
+                all(type(bounds.get(axis)) in (int, float) and math.isfinite(bounds[axis])
+                    for axis in ('x', 'y', 'width', 'height')) and bounds['width'] > 0 and bounds['height'] > 0,
+                'Missing finite native drawing geometry: '+key)
+    bounds, rendered = raster['drawingBounds'], raster['renderBounds']
+    points = [point for stroke in drawing['strokes'] for point in stroke['points']]
+    require(all(bounds['x'] <= point['x'] <= bounds['x']+bounds['width'] and
+                bounds['y'] <= point['y'] <= bounds['y']+bounds['height'] for point in points),
+            'The reported native bounds do not contain the original pen samples')
+    require(rendered['x'] <= bounds['x']-12 and rendered['y'] <= bounds['y']-12 and
+            rendered['x']+rendered['width'] >= bounds['x']+bounds['width']+12 and
+            rendered['y']+rendered['height'] >= bounds['y']+bounds['height']+12,
+            'The rendered image omitted the original drawing or its declared padding')
+    elapsed = raster.get('elapsedMilliseconds')
+    require(type(elapsed) in (int, float) and math.isfinite(elapsed) and elapsed >= 0,
+            'Missing actual native rasterization time')
+    require(output['formula'].get('imageSHA256') == raster['pngSHA256'] and
+            output.get('imageByteCount') == raster['pngByteCount'],
+            'Formula inference did not identify the same PNG as native rasterization')
+    return {'originalDrawingPreserved': True, 'canonicalDrawingVerified': True,
+            'rasterization': raster, 'imageHashMatchesInference': True,
+            'pngAndArchiveBytesReturnedByProtocol': False,
+            'byteVerificationScope': 'Original source and canonical JSON verified here; native tests separately retain PNG/PKDrawing bytes'}
 
 
 def decoded_tokens(ids, vocabulary, special):
@@ -48,11 +149,13 @@ def decoded_tokens(ids, vocabulary, special):
         return data.decode('utf-8', errors='replace'), False, hashlib.sha256(data).hexdigest()
 
 
-def validate_recognition(output, case, lock, lock_hash, vocabulary, configuration, *, incomplete=False):
+def validate_recognition(output, case, lock, lock_hash, vocabulary, configuration, *, incomplete=False,
+                         drawing_input=None):
     require(isinstance(output, dict), 'Recognition response must be an object')
     formula = output.get('formula')
     require(isinstance(formula, dict), 'Explicit formula recognition omitted its formula metadata')
-    require(output.get('source') == 'coreml-formula-image' and output.get('recognitionLevel') == 'formula',
+    source = 'coreml-formula-image' if drawing_input is None else 'coreml-formula-drawing'
+    require(output.get('source') == source and output.get('recognitionLevel') == 'formula',
             'Formula mode did not call the actual shared Core ML backend')
     require(output.get('requiresCorrection') is True and output.get('languageHints') == [],
             'The candidate lost its mandatory review state')
@@ -60,8 +163,12 @@ def validate_recognition(output, case, lock, lock_hash, vocabulary, configuratio
             formula.get('modelRevision') == lock['model']['convertedRevision'] and
             formula.get('modelLockSHA256') == lock_hash and formula.get('computeUnits') == 'cpuOnly',
             'The running model identity or locked CPU configuration differs')
-    require(formula.get('imageSHA256') == case['sha256'] and output.get('imageByteCount') == case['bytes'],
-            'The recognizer did not receive the unchanged locked image')
+    drawing_evidence = None
+    if drawing_input is None:
+        require(formula.get('imageSHA256') == case['sha256'] and output.get('imageByteCount') == case['bytes'],
+                'The recognizer did not receive the unchanged locked image')
+    else:
+        drawing_evidence = validate_drawing_metadata(output, *drawing_input)
     ids = formula.get('tokenIDs')
     require(isinstance(ids, list) and ids and all(type(value) is int and 0 <= value < len(vocabulary) for value in ids),
             'Missing or invalid actual token IDs')
@@ -107,10 +214,13 @@ def validate_recognition(output, case, lock, lock_hash, vocabulary, configuratio
         elif kind == 'single-formula':
             require(formula.get('requiresRegionSelection') is False,
                     'A single-formula reference was flagged as an unresolved multi-region candidate')
-    return {'rawLaTeX': raw, 'rawUTF8SHA256': raw_hash, 'tokenCount': len(ids),
+    check = {'rawLaTeX': raw, 'rawUTF8SHA256': raw_hash, 'tokenCount': len(ids),
             'termination': formula['termination'], 'isComplete': formula['isComplete'],
             'requiresRegionSelection': formula.get('requiresRegionSelection'),
             'elapsedMilliseconds': formula['elapsedMilliseconds'], 'passed': True}
+    if drawing_evidence is not None:
+        check['drawingEvidence'] = drawing_evidence
+    return check
 
 
 def main():
@@ -119,15 +229,18 @@ def main():
     parser.add_argument('--output', type=Path,
                         default=ROOT/'artifacts/formula-recognition-bundle/Results.json')
     args = parser.parse_args()
-    receipt = {'schemaVersion': 1, 'status': 'not-run', 'startedAt': datetime.now(timezone.utc).isoformat(),
+    receipt = {'schemaVersion': 2, 'status': 'not-run', 'startedAt': datetime.now(timezone.utc).isoformat(),
                'system': platform.system(), 'osVersion': platform.mac_ver()[0], 'architecture': platform.machine(),
                'commands': [], 'recognitionChecks': [], 'mathematicalChecks': [],
-               'incompleteChecks': [], 'sourceBundle': str(args.app.resolve()),
+               'incompleteChecks': [], 'drawingRecognitionChecks': [], 'drawingMathematicalChecks': [],
+               'sourceBundle': str(args.app.resolve()),
                'physicalAcceptance': 'not-established', 'handwritingAcceptance': 'not-established',
                'generalRecognitionAccuracy': 'not-established',
-               'scope': 'Actual relocated packaged CLI/MCP, six original images and one bounded incomplete request per protocol. '
+               'scope': 'Actual relocated packaged CLI/MCP, six unchanged original images, one original archived pen drawing, '
+                        'and one bounded incomplete image request per protocol. '
                         'Four single-formula candidates receive independent AST/value checks; plain text and separated '
-                        'formulas are never sent to parse/evaluate. No installation artifact is published.'}
+                        'formulas are never sent to parse/evaluate. The drawing mathematical reference is used only after '
+                        'real inference. No installation artifact is published.'}
     clean = {key: os.environ[key] for key in ('HOME', 'USER', 'LOGNAME') if key in os.environ}
     clean.update(PATH='/usr/bin:/bin:/usr/sbin:/sbin', LANG='en_US.UTF-8', LC_ALL='en_US.UTF-8')
     receipt['environment'] = {'inheritedKeys': sorted(clean), 'homePreserved': clean.get('HOME') == os.environ.get('HOME'),
@@ -220,6 +333,8 @@ def main():
                 sha256(fixture_archive) == lock['fixtureArchive']['sha256'], 'Original image archive changed')
         receipt.update(modelLockSHA256=lock_hash, model=lock['model'], fixtureArchive=lock['fixtureArchive'],
                        mathematicalReferenceSHA256=sha256(REFERENCES), expectedVersion=expected_version)
+        drawing, drawing_source = load_handwriting_fixture()
+        receipt['handwritingFixture'] = drawing_source
         with tempfile.TemporaryDirectory(prefix='axiom-formula-relocation-', dir='/private/tmp') as folder:
             work = Path(folder).resolve(); copied = work/'Axiom.app'; temporary_copy = copied
             require(not work.is_relative_to(ROOT), 'The bundle must actually move outside the checkout')
@@ -299,8 +414,67 @@ def main():
             } for case in cases}
             require(len(receipt['recognitionChecks']) == 12 and len(receipt['incompleteChecks']) == 2 and
                     len(receipt['mathematicalChecks']) == 20, 'A required packaged recognition or mathematical check was omitted')
-            receipt.update(normalRecognitionCasesPerProtocol=6, incompleteRequestsPerProtocol=1,
-                           mathematicalRequestsPerProtocol=10, nonSingleMathematicalRequests=0)
+            # Preserve the six original image checks above. This is a separate
+            # actual drawing operation, with only original pen samples and
+            # inference budgets in its input. No expected formula enters it.
+            drawing_request = {'operation': 'recognize', 'arguments': {
+                'drawing': drawing, 'imageMode': 'formula', 'maxSteps': 1024, 'timeoutSeconds': 120}}
+            drawing_outputs = {}
+            for protocol, executable in [('CLI', cli), ('MCP', mcp)]:
+                record = {'protocol': protocol, 'caseID': HANDWRITING_ID, 'request': drawing_request,
+                          'passed': False, 'mathematicalEvaluationAttempted': False}
+                receipt['drawingRecognitionChecks'].append(record)
+                try:
+                    output = exchange(executable, protocol, [(HANDWRITING_ID, drawing_request)], work,
+                                      expected_version['semver'])[HANDWRITING_ID]
+                    record['result'] = output
+                    check = validate_recognition(output, {'reference': {'kind': 'single-formula'}},
+                        lock, lock_hash, vocabulary, configuration, drawing_input=(drawing, drawing_source))
+                    record.update(check)
+                    drawing_outputs[protocol] = output
+                    # Independent original pen-path meaning: numerator 2,
+                    # fraction rule, denominator 3. Construct the expected AST
+                    # only after actual recognition; never repair raw LaTeX.
+                    target_ast = {'kind': 'binary', 'operation': '/',
+                        'left': {'kind': 'number', 'value': {'numerator': '2', 'denominator': '1'}},
+                        'right': {'kind': 'number', 'value': {'numerator': '3', 'denominator': '1'}}}
+                    raw = output['formula']['rawLaTeX']
+                    requests = [(HANDWRITING_ID+'::parse', {'operation': 'parse', 'arguments': {'expression': raw}}),
+                                (HANDWRITING_ID+'::evaluate', {'operation': 'evaluate', 'arguments': {'expression': raw}})]
+                    record['mathematicalEvaluationAttempted'] = True
+                    results = exchange(executable, protocol, requests, work, expected_version['semver'])
+                    for key, request in requests:
+                        target = target_ast if request['operation'] == 'parse' else {'exact': '2/3'}
+                        issues = ([] if results[key] == target else ['Independent handwritten fraction structure differs']) \
+                            if request['operation'] == 'parse' else check_evaluation(results[key], target)
+                        receipt['drawingMathematicalChecks'].append({'protocol': protocol, 'id': key,
+                            'request': request, 'expected': target, 'result': results[key], 'issues': issues,
+                            'passed': not issues})
+                    require(all(item['passed'] for item in receipt['drawingMathematicalChecks'] if item['protocol'] == protocol),
+                            'The original handwritten fraction AST/value differs from actual model output')
+                except Exception as error:
+                    # Preserve real command output/errors and still attempt the
+                    # other public protocol. The combined gate below fails;
+                    # there is no fallback transcript or successful downgrade.
+                    record['passed'] = False
+                    record['error'] = {'type': type(error).__name__, 'message': str(error),
+                                       'traceback': traceback.format_exc()}
+            if set(drawing_outputs) == {'CLI', 'MCP'}:
+                left, right = drawing_outputs['CLI'], drawing_outputs['MCP']
+                receipt['drawingOutputComparison'] = {
+                    'rawTextEqualBetweenProtocols': left.get('text') == right.get('text'),
+                    'tokenIDsEqualBetweenProtocols': left.get('formula', {}).get('tokenIDs') == right.get('formula', {}).get('tokenIDs'),
+                    'pngHashesEqualBetweenProtocols': left.get('formulaDrawing', {}).get('pngSHA256') == right.get('formulaDrawing', {}).get('pngSHA256'),
+                    'rgbaHashesEqualBetweenProtocols': left.get('formulaDrawing', {}).get('rgbaBytesSHA256') == right.get('formulaDrawing', {}).get('rgbaBytesSHA256')}
+            require(len(receipt['drawingRecognitionChecks']) == 2 and
+                    all(item['passed'] for item in receipt['drawingRecognitionChecks']) and
+                    len(receipt['drawingMathematicalChecks']) == 4 and
+                    all(item['passed'] for item in receipt['drawingMathematicalChecks']),
+                    'A required actual packaged handwriting recognition/structure/value check failed')
+            receipt.update(normalRecognitionCasesPerProtocol=7, originalImageCasesPerProtocol=6,
+                           drawingCasesPerProtocol=1, incompleteRequestsPerProtocol=1,
+                           mathematicalRequestsPerProtocol=12, imageMathematicalRequestsPerProtocol=10,
+                           drawingMathematicalRequestsPerProtocol=2, nonSingleMathematicalRequests=0)
             require(source_fingerprint() == fingerprint, 'Source changed during actual packaged validation')
             receipt['status'] = 'passed'
     except Exception as error:

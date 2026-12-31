@@ -32,6 +32,24 @@ final class FormulaRecognitionOperationTests: XCTestCase {
         }
     }
 
+    func testFormulaDrawingUsesExplicitModeAndTheSameModelBudgets() async throws {
+        let defaults = try RecognitionOperationConfiguration([
+            "drawing": .object([:]), "imageMode": .string("formula")
+        ])
+        XCTAssertEqual(defaults.source, "drawing")
+        XCTAssertEqual(defaults.imageMode, .formula)
+        XCTAssertEqual(defaults.languages, [])
+        XCTAssertEqual(defaults.formulaOptions, FormulaRecognitionOptions())
+        let bounded = try RecognitionOperationConfiguration([
+            "drawing": .object([:]), "imageMode": .string("formula"),
+            "maxSteps": .number(1), "timeoutSeconds": .number(0.001), "languages": .array([])
+        ])
+        XCTAssertEqual(bounded.formulaOptions, FormulaRecognitionOptions(maxSteps: 1, timeoutSeconds: 0.001))
+        XCTAssertThrowsError(try RecognitionOperationConfiguration([
+            "drawing": .object([:]), "imageBase64": .string(""), "imageMode": .string("formula")
+        ]))
+    }
+
     func testInvalidModeAndBudgetsAreRejectedBeforeFileOrDrawingAccess() async {
         let root = FileManager.default.temporaryDirectory.appendingPathComponent("Axiom-Recognition-\(UUID().uuidString)")
         let service = AutomationService(rootURL: root)
@@ -66,18 +84,50 @@ final class FormulaRecognitionOperationTests: XCTestCase {
                 XCTFail("Options must fail before path authorization or I/O: \(error)")
             }
         }
-        let drawingOptions: [[String: JSONValue]] = [
-            ["imageMode": .string("formula")], ["maxSteps": .number(1)], ["timeoutSeconds": .number(1)]
+        let drawingOptions: [([String: JSONValue], String)] = [
+            (["maxSteps": .number(1)], "imageMode formula"),
+            (["timeoutSeconds": .number(1)], "imageMode formula"),
+            (["imageMode": .string("formula"), "maxSteps": .number(0)], "maxSteps"),
+            (["imageMode": .string("formula"), "timeoutSeconds": .number(0)], "timeoutSeconds"),
+            (["imageMode": .string("formula"), "languages": .array([.string("en")])], "languages"),
+            (["imageMode": .string("formula"), "modelDirectory": .string("/untrusted/model")], "modelDirectory")
         ]
-        for options in drawingOptions {
+        for (options, field) in drawingOptions {
             var arguments = options
             arguments["drawing"] = .string("invalid drawing that must not be decoded")
             do {
                 _ = try await service.executeAsync(.init(operation: "recognize", arguments: arguments))
-                XCTFail("A formula option cannot be applied to strokes")
+                XCTFail("Invalid formula drawing options must fail before decoding")
             } catch AutomationError.invalidArgument(let message) {
-                XCTAssertTrue(message.contains("drawing"), message)
+                XCTAssertTrue(message.contains(field), message)
             } catch { XCTFail("Mode validation must precede drawing decoding: \(error)") }
+        }
+    }
+
+    func testInvalidStrokeSamplesFailBeforePlatformOrModelDiscovery() async throws {
+        let id = UUID(uuidString: "9D09718A-82BE-4CEB-8F0A-1C920ABAD111")!
+        let stroke = RecognitionStroke(id: id, points: [.init(x: 0, y: 0, time: 0), .init(x: 10, y: 20, time: 0.1)])
+        let invalid = [
+            StrokeDrawing(),
+            StrokeDrawing(schemaVersion: 2, strokes: [stroke]),
+            StrokeDrawing(coordinateUnit: "pixels", strokes: [stroke]),
+            StrokeDrawing(origin: "bottomLeft", strokes: [stroke]),
+            StrokeDrawing(strokes: [stroke, stroke]),
+            StrokeDrawing(strokes: [.init(id: id, points: [.init(x: 0, y: 0, time: 1), .init(x: 1, y: 1, time: 0)])]),
+            StrokeDrawing(strokes: [.init(id: id, points: [.init(x: 10_000_001, y: 0)])])
+        ]
+        for drawing in invalid {
+            // The same public stroke validity requirements apply to both
+            // modes, without requiring an OS model to reject invalid samples.
+            for mode in ["text", "formula"] {
+                do {
+                    _ = try await AutomationService().executeAsync(.init(operation: "recognize", arguments: [
+                        "drawing": try .from(drawing), "imageMode": .string(mode)
+                    ]))
+                    XCTFail("Invalid source samples must not reach \(mode) recognition")
+                } catch RecognitionError.invalidDrawing {
+                } catch { XCTFail("Expected shared stroke validation, received \(error)") }
+            }
         }
     }
 
@@ -116,6 +166,11 @@ final class FormulaRecognitionOperationTests: XCTestCase {
         XCTAssertEqual(schema["additionalProperties"], .bool(false))
         XCTAssertEqual(schema["oneOf"].arrayValue?.count, 3)
         XCTAssertEqual(schema["allOf"].arrayValue?.count, 2)
+        let formulaRule = try XCTUnwrap(schema["allOf"].arrayValue?.first)
+        XCTAssertEqual(formulaRule["then"]["not"], .null, "Formula drawings are now an explicit supported source")
+        XCTAssertEqual(formulaRule["then"]["properties"]["languages"]["maxItems"], .number(0))
+        XCTAssertTrue(properties["drawing"]["description"].stringValue?.contains("strokes") == true)
+        XCTAssertTrue(descriptor.description.contains("formulaDrawing"))
     }
 
     #if os(macOS)
@@ -140,6 +195,19 @@ final class FormulaRecognitionOperationTests: XCTestCase {
         let textBlock = try XCTUnwrap(result["content"].arrayValue?.first)
         let text = try XCTUnwrap(textBlock["text"].stringValue)
         XCTAssertEqual(try JSONDecoder().decode(JSONValue.self, from: Data(text.utf8)), result["structuredContent"]["error"])
+
+        let drawingReply = await connection.handleAsync(.object([
+            "jsonrpc": .string("2.0"), "id": .number(3), "method": .string("tools/call"),
+            "params": .object(["name": .string("recognize"), "arguments": .object([
+                "drawing": try .from(StrokeDrawing()), "imageMode": .string("formula")
+            ])])
+        ]))
+        let drawingResult = try XCTUnwrap(drawingReply)["result"]
+        XCTAssertEqual(drawingResult["isError"], .bool(true))
+        XCTAssertTrue(drawingResult["structuredContent"]["error"]["message"].stringValue?.contains("no strokes") == true)
+        let drawingTextBlock = try XCTUnwrap(drawingResult["content"].arrayValue?.first)
+        let drawingText = try XCTUnwrap(drawingTextBlock["text"].stringValue)
+        XCTAssertEqual(try JSONDecoder().decode(JSONValue.self, from: Data(drawingText.utf8)), drawingResult["structuredContent"]["error"])
     }
     #endif
 }

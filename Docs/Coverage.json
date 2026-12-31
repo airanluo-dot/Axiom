@@ -3647,6 +3647,13 @@
           "build": 49,
           "record": "Docs/FormulaImageRecognition.md",
           "scope": "Explicit Core ML formula-image backend integrated into shared module, UI, CLI/MCP and separate AppIntent; compiled resources packaged. Local contract/review tests passed, but this product code has not yet run natively. Existing Vision failure and correction requirement preserved."
+        },
+        {
+          "build": 51,
+          "sourceFingerprint": "2fc85fe4d93c218a9837e80838447357cb780ec955709265f2306550abb7d572",
+          "referenceResults": "Docs/Evidence/Build51-ReferenceResults.json",
+          "record": "Docs/RecognitionVerification.md",
+          "scope": "Independent fast Vision recovery now follows exhausted accurate attempts, preserves actual failures/quality/language configuration, and uses one completed request for text plus character evidence. Original image assertions retained and text assertion strengthened. Two portable capability-policy tests passed, but actual new Vision execution is pending; historical native failures remain."
         }
       ]
     },
@@ -3655,7 +3662,7 @@
       "requirement": "handwriting-ocr",
       "module": "AxiomApp",
       "source": "Docs/ProductRequirements.md",
-      "implementation": "not_complete",
+      "implementation": "partial",
       "automatedVerification": "failed",
       "acceptance": "pending",
       "evidence": [
@@ -3673,6 +3680,13 @@
           "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52854799510/job/163622341661",
           "result": "Docs/Evidence/Build48-CIResults.json",
           "scope": "The actual PencilKit handwritten fraction still has no verified fraction candidate; its existing assertion failed. No substitution, acceptance, or claimed environmental cause."
+        },
+        {
+          "build": 51,
+          "sourceFingerprint": "2fc85fe4d93c218a9837e80838447357cb780ec955709265f2306550abb7d572",
+          "referenceResults": "Docs/Evidence/Build51-ReferenceResults.json",
+          "record": "Docs/RecognitionVerification.md",
+          "scope": "Explicit formula drawing now shares unchanged native PKDrawing conversion and actual in-process Core ML image inference. Original2885-byte drawing retained with provenance; native test adds a seventh derived image with real PNG/archive/tokens and post-inference exact2/3 checks. Portable contract and actual CLI guards passed. Native rendering/inference and original PencilKit failure remain unverified/unresolved."
         }
       ]
     },
@@ -3682,9 +3696,17 @@
       "module": "AxiomApp",
       "source": "Docs/ProductRequirements.md",
       "implementation": "partial",
-      "automatedVerification": "not_run",
+      "automatedVerification": "partial_pass",
       "acceptance": "pending",
-      "evidence": []
+      "evidence": [
+        {
+          "build": 51,
+          "sourceFingerprint": "2fc85fe4d93c218a9837e80838447357cb780ec955709265f2306550abb7d572",
+          "referenceResults": "Docs/Evidence/Build51-ReferenceResults.json",
+          "record": "Docs/RecognitionVerification.md",
+          "scope": "Native recognition sheet uses formula/text choice for both images and actual strokes, retains original input and raw proposals, and shares the existing incomplete/multiregion review policy. Shared review/contract tests passed; physical handwriting and correction UI acceptance pending."
+        }
+      ]
     },
     {
       "id": "LEARN-001",
@@ -4689,6 +4711,13 @@
           "build": 49,
           "record": "Docs/FormulaImageRecognition.md",
           "scope": "Adds a separate image-to-LaTeX AppIntent while retaining text and stroke intents. Runtime UTI regression now registers the actual built App rather than assuming an unregistered SwiftPM host supplies Info.plist; native result pending."
+        },
+        {
+          "build": 51,
+          "sourceFingerprint": "2fc85fe4d93c218a9837e80838447357cb780ec955709265f2306550abb7d572",
+          "referenceResults": "Docs/Evidence/Build51-ReferenceResults.json",
+          "record": "Docs/RecognitionVerification.md",
+          "scope": "Adds a formula-drawing App Intent over the same AutomationService, JSON drawing and validated model limits. Source/API and portable dispatcher tests passed; two native Intent guard tests and Xcode metadata extraction must execute on macOS."
         }
       ]
     },
@@ -5188,18 +5217,18 @@
     }
   ],
   "developmentCheckpoint": {
-    "build": 50,
+    "build": 51,
     "branch": "main",
     "restoredCommit": "a13a8a105b863f65ab48b220f55c552b7e15feb4",
     "continuation": "Docs/DevelopmentProgress.md",
-    "validation": "Build50 local compilation, 774 XCTest and 55 Swift Testing passed, including CI-mode parallel XML. Actual CLI/MCP: 95 precision, 51 cross-module boundary and 12 returned-domain-guard cases per protocol passed, alongside all existing references and 16 coverage checks. Original first-run serializer failures and harness-wrapper error preserved and corrected without weakening assertions. Native ABI checks 647 integer/15 elementary/6 polynomial/42 interval/34 rational-binary64 passed. Product macOS and physical acceptance pending; original358 rows retained. Build49 portable and independent model probe succeeded; product native job cancelled with runnerID0/no steps, cause unknown.",
+    "validation": "Build51 local shared build passed776 XCTest+58 SwiftTesting with zero failures/errors and stable source fingerprint. Actual CLI13 recognition guards/unsupported-host cases passed; Linux MCP correctly omits unavailable recognition. Actual shared CLI/MCP8solver+7derivation and existing protocol checks passed. New native fast recovery, actual PKDrawing rendering/formula inference, native Intent and relocation checks remain pending. Original358 rows and original Vision/PencilKit failures retained.",
     "verificationRecord": "Docs/Verification-2026-12-31.md",
-    "previousImplementationCommit": "7c12e21d58511340d5b60eb2d6e86c4b4e2a354b",
-    "implementationParent": "7c12e21d58511340d5b60eb2d6e86c4b4e2a354b",
-    "referenceResults": "Docs/Evidence/Build50-ReferenceResults.json",
-    "previousCI": "https://github.com/airanluo-dot/Axiom/actions/runs/52860377051",
+    "previousImplementationCommit": "6a05d5e77d3d742c0791e9f83662c8d4db13ca0b",
+    "implementationParent": "6a05d5e77d3d742c0791e9f83662c8d4db13ca0b",
+    "referenceResults": "Docs/Evidence/Build51-ReferenceResults.json",
+    "previousCI": "https://github.com/airanluo-dot/Axiom/actions/runs/52865416531",
     "previousNativeJobs": [
-      163641126308
+      163657282653
     ],
     "latestImplementationCommit": null,
     "ci": null,
@@ -5208,7 +5237,9 @@
     "modelProbeJob": 163640077046,
     "nativeJob": null,
     "ciResults": null,
-    "previousCIResults": "Docs/Evidence/Build49-CIResults.json",
-    "sourceFingerprint": "12f8c2ec27f3c8838da463ee3b8000ed2f5deb55b08f0996565277d7940e90c5"
+    "previousCIResults": "Docs/Evidence/Build50-CIResults.json",
+    "sourceFingerprint": "2fc85fe4d93c218a9837e80838447357cb780ec955709265f2306550abb7d572",
+    "previousPortableJob": 163657283181,
+    "previousReferenceResults": "Docs/Evidence/Build50-ReferenceResults.json"
   }
 }

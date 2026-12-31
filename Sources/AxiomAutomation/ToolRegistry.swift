@@ -123,8 +123,10 @@ public enum ToolRegistry {
         tool("session.slider.stop", "Pause the live slider and retain its actual phase/direction for resume. Ends the current play segment's single undo transaction.", properties: ["id": string], required: ["id"], writes: true)
     ]
     public static let recognitionTools: [ToolDescriptor] = {
-        var descriptor = tool("recognize", "Recognize an image with Vision by default (imageMode text), an explicit formula image with the verified local Core ML model (imageMode formula), or open JSON strokes with PencilKit. Formula mode accepts maxSteps=1...1024 (default 1024) and 0<timeoutSeconds<=120 (default 120); it rejects nonempty languages and drawing input. Formula-only options require formula mode. Returns unverified raw text, available provenance and optional formula metadata; never evaluates LaTeX or joins separate formulas. Incomplete output or requiresRegionSelection must be reviewed. No arbitrary model directory is accepted.", properties: [
-            "path": string, "imageBase64": string, "drawing": object, "languages": strings,
+        var descriptor = tool("recognize", "Recognize image text with Vision or open JSON stroke text with PencilKit by default (imageMode text). Explicit imageMode formula uses the same verified local Core ML model for an image or a native rendering of the original drawing. Formula drawing results retain sourceDrawing and formulaDrawing rasterization provenance. Formula mode accepts maxSteps=1...1024 (default 1024) and 0<timeoutSeconds<=120 (default 120); the deadline bounds model inference, while drawing rasterization time is recorded separately. It rejects nonempty languages. Formula-only options require formula mode. Returns unverified raw text, available provenance and optional formula metadata; never evaluates LaTeX or joins separate formulas. Incomplete output or requiresRegionSelection must be reviewed. No arbitrary model directory is accepted.", properties: [
+            "path": string, "imageBase64": string,
+            "drawing": .object(["type": .string("object"), "description": .string("Complete StrokeDrawing in the bundled strokes schema: schemaVersion 1, coordinateUnit points, origin topLeft, and 1...10000 uniquely identified strokes with finite, time-ordered point samples (at most 200000 total). Read schema with name strokes for the full offline format. Text is the default; explicit imageMode formula renders these same samples before model inference.")]),
+            "languages": strings,
             "imageMode": .object(["type": .string("string"), "enum": .array([.string("text"), .string("formula")]), "default": .string("text")]),
             "maxSteps": .object(["type": .string("integer"), "minimum": .number(1), "maximum": .number(1024), "default": .number(1024)]),
             "timeoutSeconds": .object(["type": .string("number"), "exclusiveMinimum": .number(0), "maximum": .number(120), "default": .number(120)])
@@ -134,8 +136,7 @@ public enum ToolRegistry {
             .object([
                 "if": .object(["required": .array([.string("imageMode")]),
                                "properties": .object(["imageMode": enumeration(["formula"])])]),
-                "then": .object(["not": .object(["required": .array([.string("drawing")])]),
-                                 "properties": .object(["languages": .object(["maxItems": .number(0)])])])
+                "then": .object(["properties": .object(["languages": .object(["maxItems": .number(0)])])])
             ]),
             .object([
                 "if": .object(["anyOf": .array(["maxSteps", "timeoutSeconds"].map {

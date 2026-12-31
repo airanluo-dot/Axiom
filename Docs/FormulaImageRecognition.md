@@ -1,4 +1,4 @@
-# Offline formula image recognition
+# Offline formula image and drawing recognition
 
 Build 49 adds an explicit **image-to-LaTeX proposal** path to the shared
 `AxiomRecognition` module. It uses the Apache-2.0 PP-FormulaNet_plus-L Core ML
@@ -14,7 +14,7 @@ let result = try await AxiomRecognitionEngine.recognizeFormulaImage(imageData)
 ```
 
 The native recognition sheet offers **数学公式** and **图片文字** for images.
-The formula mode has no language selector; text and stroke recognition retain
+The formula mode has no language selector; text and PencilKit stroke recognition retain
 their real language-priority controls. A separate App Intent returns the same
 formula result JSON. CLI/MCP use the existing `recognize` operation with explicit
 `imageMode: "formula"`; its default remains `"text"`. See `AgentAPI.md` for the
@@ -44,6 +44,50 @@ conditions, fill missing branches, or join disconnected formulas. Four original
 single-formula outputs are checked through actual parse/evaluate CLI and MCP
 requests using `script/test_recognized_latex_reference.py`. The text control and
 three separated formulas are deliberately not one calculation.
+
+## Explicit formula drawing entry point
+
+Build 51 adds a separate interpretation of open pen samples while preserving
+the existing default PencilKit text path:
+
+```swift
+let result = try await AxiomRecognitionEngine.recognizeFormulaDrawing(
+    drawing,
+    options: FormulaRecognitionOptions(maxSteps: 1024, timeoutSeconds: 120)
+)
+```
+
+`drawing` is the existing `StrokeDrawing` type, not an expected transcription or
+a list of formula labels. It is validated against the same point, coordinate,
+time, identifier and count requirements used by the public stroke format. The
+native module creates a `PKDrawing` from these samples through the shared
+factory, draws it onto a white image, and sends that actual image to the same
+verified local model. It does not substitute an expected fixture formula, call
+an external program or download an alternative model during recognition.
+
+The result uses `source:"coreml-formula-drawing"`, retains `sourceDrawing`, and
+keeps the same `formula` object as image recognition. Its additional
+`formulaDrawing` record identifies canonical source JSON, actual native drawing
+archive, source/render bounds, scale, padding, pixel dimensions, drawing
+configuration, image/pixel hashes and rasterization time. Canonical JSON hashes
+refer to the documented encoding of the decoded samples, not arbitrary source
+file whitespace. Its `pngSHA256` must match `formula.imageSHA256`.
+
+For CLI/MCP, keep the existing `recognize` operation and place the open drawing
+object in `drawing`, then explicitly select `imageMode:"formula"`. The
+historical parameter name now selects the mode for either source. Omitted/text
+mode still calls `recognizeStrokes`; formula mode rejects nonempty language
+hints and applies the same model step/time bounds as an image. A caller cannot
+supply `modelDirectory`. The **使用 Axiom 识别手写公式** App Intent accepts a JSON
+file and these two budget parameters, then calls the same asynchronous
+dispatcher. All adapters preserve the returned raw proposal and provenance.
+
+`timeoutSeconds` applies to the model call; drawing rasterization time is
+reported separately. Cancellation and invalid drawing/model errors propagate.
+Partial token output, explicit region separators and every correction flag
+retain their original meaning. Neither adapter turns a recognized drawing into
+an evaluated expression. Native inference evidence, handwriting correctness and
+actual Shortcuts discovery remain distinct from passing validation/adapter tests.
 
 ## Fixed model and installation resources
 

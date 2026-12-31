@@ -1,7 +1,7 @@
 import Foundation
 
 /// A bounded capability policy, not an OCR model. It never manufactures text,
-/// substitutes a fast request, guesses an image's language or enables an
+/// relabels recognition quality, guesses an image's language or enables an
 /// algorithm that the operating system did not advertise.
 enum RecognitionRecoveryPolicy {
     static func alternativeRevisions(supported: [Int], failedRevision: Int) -> [Int] {
@@ -28,6 +28,17 @@ enum RecognitionRecoveryPolicy {
             if !selected.contains(match) { selected.append(match) }
         }
         return selected
+    }
+
+    /// Fast recognition cannot auto-detect the image language. Preserve all
+    /// explicit hints, or validate the request's actual runtime defaults. Never
+    /// choose the first supported language merely to make a request run.
+    static func selectedFastLanguages(_ hints: [String], supported: [String], systemDefaults: [String]) throws -> [String] {
+        let requested = hints.isEmpty ? systemDefaults : hints
+        guard !requested.isEmpty else {
+            throw RecognitionError.unsupportedLanguage("fast recognition without explicit hints or runtime-provided default languages")
+        }
+        return try selectedLanguages(requested, supported: supported)
     }
 
     /// Revision 3 introduced automatic language identification for accurate

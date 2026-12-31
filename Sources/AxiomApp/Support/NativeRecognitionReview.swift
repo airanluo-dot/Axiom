@@ -1,10 +1,10 @@
 import Foundation
 import AxiomRecognition
 
-enum NativeImageRecognitionMode: String, CaseIterable, Sendable {
+enum NativeRecognitionContentMode: String, CaseIterable, Sendable {
     case formula, text
 
-    var label: String { self == .formula ? "数学公式" : "图片文字" }
+    var label: String { self == .formula ? "数学公式" : "文字" }
 }
 
 /// The editor only seeds a complete single-region proposal. Raw partial output

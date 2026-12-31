@@ -74,7 +74,7 @@ public enum AxiomRecognitionEngine {
         let recognizer = PKStrokeRecognizer(preferredLanguages: hints.isEmpty ? nil : hints)
         let worker = Task.detached(priority: .userInitiated) {
             try Task.checkCancellation()
-            let native = makeDrawing(source)
+            let native = makeNativeStrokeDrawing(source)
             return try await NativeStrokeRecognition.recognize(source: source, native: native, recognizer: recognizer, languages: languages)
         }
         return try await withTaskCancellationHandler {
@@ -89,35 +89,6 @@ public enum AxiomRecognitionEngine {
 }
 
 #if os(macOS)
-@available(macOS 27.0, *)
-private func makeDrawing(_ drawing: StrokeDrawing) -> PKDrawing {
-    let ink = PKInk(.pen, color: .black)
-    return PKDrawing(strokes: drawing.strokes.map { source in
-        let points = source.points
-        func nativePoint(_ location: CGPoint, time: Double, sample: RecognitionPoint) -> PKStrokePoint {
-            PKStrokePoint(location: location, timeOffset: time, size: CGSize(width: 2.5, height: 2.5),
-                          opacity: 1, force: CGFloat(sample.force ?? 1), azimuth: CGFloat(sample.azimuth ?? 0),
-                          altitude: CGFloat(sample.altitude ?? .pi / 2))
-        }
-        let createdAt = source.createdAt ?? Date(timeIntervalSince1970: 0)
-        let path: PKStrokePath
-        if points.count == 1, let point = points.first {
-            path = PKStrokePath(controlPoints: [nativePoint(CGPoint(x: point.x, y: point.y), time: point.time, sample: point)], creationDate: createdAt)
-        } else {
-            let bezier = CGMutablePath()
-            bezier.move(to: CGPoint(x: points[0].x, y: points[0].y))
-            for point in points.dropFirst() { bezier.addLine(to: CGPoint(x: point.x, y: point.y)) }
-            path = PKStrokePath(bezierPath: bezier, creationDate: createdAt) { converted in
-                let sample = points[min(points.count - 1, max(0, converted.bezierSegmentIndex))]
-                let fraction = Double(converted.index) / Double(max(1, converted.pointCount - 1))
-                let time = points[0].time + fraction * ((points.last?.time ?? 0) - points[0].time)
-                return nativePoint(converted.location, time: time, sample: sample)
-            }
-        }
-        return PKStroke(ink: ink, path: path, transform: .identity, mask: nil, randomSeed: 0,
-                        id: source.id, renderGroupID: nil, renderState: nil)
-    })
-}
 
 /// VNRequest is confined to one worker except for its documented cancel method.
 private final class ImageRecognitionOperation: @unchecked Sendable {
@@ -179,18 +150,17 @@ private final class ImageRecognitionOperation: @unchecked Sendable {
         return try recognize(input, revision: nil)
     }
 
-    /// A model execution failure may leave an older accurate algorithm usable.
-    /// Only runtime-advertised revisions are eligible, at most two. A skipped
-    /// language configuration remains a diagnostic, never a fabricated native
-    /// failure or a transcript from an unrequested language.
+    /// Prefer accurate recovery at at most two advertised earlier revisions.
+    /// If every accurate route fails, run one separately identified fast
+    /// request. A skipped configuration is never a fabricated perform failure.
     func recover(previousFailure: RecognitionFailure) throws -> RecognitionResult {
         try checkCancellation()
         guard let input, let initialRevision else { throw RecognitionError.nativeFailure(previousFailure) }
         let supported = Array(VNRecognizeTextRequest.supportedRevisions)
         let alternatives = RecognitionRecoveryPolicy.alternativeRevisions(supported: supported, failedRevision: initialRevision)
         var failure = previousFailure
-        var notes = ["Vision advertises request revisions: \(supported.map { String($0) }.joined(separator: ", ")). Recovery is limited to two earlier supported revisions and retains accurate recognition level."]
-        if alternatives.isEmpty { notes.append("No earlier supported revision is available; no alternate model was executed.") }
+        var notes = ["Vision advertises request revisions: \(supported.map { String($0) }.joined(separator: ", ")). Accurate recovery is limited to two earlier supported revisions; only after those routes fail may a separately identified fast request run."]
+        if alternatives.isEmpty { notes.append("No earlier supported accurate revision is available; no earlier accurate revision was executed.") }
         for revision in alternatives {
             try checkCancellation()
             do {
@@ -206,6 +176,28 @@ private final class ImageRecognitionOperation: @unchecked Sendable {
                 next.previousAttempts = [failure] + (next.previousAttempts ?? [])
                 failure = next
             }
+        }
+        try checkCancellation()
+        do {
+            let recovered = try recognizeFast(input, previousFailures: [failure], recoveryNotes: notes)
+            if !recovered.text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty { return recovered }
+            // A completed request with no transcript is an observed empty
+            // result, not a fabricated operating-system error or a recovery.
+            notes = recovered.notes + ["\(recovered.engineVersion) completed a fast recovery request but returned no non-whitespace transcript. Its language configuration was \(recovered.requestConfiguration?.recognitionLanguages.joined(separator: ", ") ?? "unavailable"); the accurate failure remains unresolved."]
+            if var retained = recovered.nativeFailures?.dropFirst().last {
+                retained.previousAttempts = [failure] + (retained.previousAttempts ?? [])
+                failure = retained
+            }
+        } catch RecognitionError.unsupportedLanguage(let language) {
+            notes.append("Fast recovery was not executed: \(language). No unsupported language or script was substituted.")
+            if let request, let available = supportedLanguages[ObjectIdentifier(request)] {
+                notes.append("The fast request reports these supported languages: \(available.joined(separator: ", ")).")
+            }
+        } catch {
+            try checkCancellation()
+            guard case RecognitionError.nativeFailure(var next) = error else { throw error }
+            next.previousAttempts = [failure] + (next.previousAttempts ?? [])
+            failure = next
         }
         try checkCancellation()
         failure.recoveryNotes = (failure.recoveryNotes ?? []) + notes
@@ -234,21 +226,7 @@ private final class ImageRecognitionOperation: @unchecked Sendable {
         if !selected.isEmpty { operation.recognitionLanguages = selected }
         let primary = try performPass(operation, image: input.image, orientation: input.orientation, stage: stage)
         try checkCancellation()
-        // A strict ordering avoids inconsistent pairwise "same row" comparisons.
-        // The original rectangles remain available for callers to review spatial layout.
-        let observations = (primary.operation.results ?? []).sorted {
-            if $0.boundingBox.midY != $1.boundingBox.midY { return $0.boundingBox.midY > $1.boundingBox.midY }
-            return $0.boundingBox.minX < $1.boundingBox.minX
-        }
-        let lines = observations.compactMap { observation -> RecognitionLine? in
-            let candidates = observation.topCandidates(3)
-            guard let first = candidates.first else { return nil }
-            let bounds = observation.boundingBox
-            return RecognitionLine(text: first.string, confidence: Double(first.confidence),
-                                   bounds: RecognitionBounds(x: Double(bounds.minX), y: Double(bounds.minY), width: Double(bounds.width), height: Double(bounds.height),
-                                                             unit: "normalized", origin: "bottomLeft"),
-                                   alternatives: candidates.dropFirst().map(\.string))
-        }
+        let lines = orderedObservations(primary.operation).compactMap(recognizedLine)
         var notes = [
             "On-device text recognition with language correction disabled.",
             "The primary text and its word-level rectangles come from Vision's accurate pass.",
@@ -280,6 +258,73 @@ private final class ImageRecognitionOperation: @unchecked Sendable {
                                  layoutSource: layoutSource, layoutCandidates: layoutCandidates,
                                  nativeFailures: nativeFailures.isEmpty ? nil : nativeFailures,
                                  recognitionLevel: "accurate", requestConfiguration: configuration(for: primary.operation))
+    }
+
+    /// This is an actual lower-latency Vision request after exhausted accurate
+    /// recovery, never an accurate label applied to a different model's text.
+    private func recognizeFast(_ input: ImageInput, previousFailures: [RecognitionFailure],
+                               recoveryNotes: [String]) throws -> RecognitionResult {
+        try checkCancellation()
+        let stage = "fast.recovery"
+        let operation = makeRequest(stage: stage)
+        try activate(operation)
+        operation.recognitionLevel = .fast
+        operation.usesLanguageCorrection = false
+        operation.automaticallyDetectsLanguage = false
+        let supported = try checked(stage: stage + ".supportedRecognitionLanguages", operation: operation) {
+            try operation.supportedRecognitionLanguages()
+        }
+        supportedLanguages[ObjectIdentifier(operation)] = supported
+        let selected = try RecognitionRecoveryPolicy.selectedFastLanguages(languages, supported: supported,
+            systemDefaults: operation.recognitionLanguages)
+        operation.recognitionLanguages = selected
+        let primary = try performPass(operation, image: input.image, orientation: input.orientation, stage: stage)
+        try checkCancellation()
+        // Source observations, primary text, character ranges and rectangles
+        // all come from this one successful request, including a CPU retry if
+        // required. Do not call recognizeLayout and perform fast a second time.
+        let source = try layoutSource(from: primary)
+        var notes = recoveryNotes + primary.notes + [
+            "All attempted accurate routes failed. Primary text now comes from an actual Vision fast request; it is reported as fast, not accurate.",
+            "The original accurate errors remain in nativeFailures. This recovery does not establish that any accurate request succeeded.",
+            "The same completed fast request supplies primary observations and their approximate character rectangles; no second fast layout request was performed.",
+            "Fast recognition does not automatically identify languages. The actual configured languages are \(primary.operation.recognitionLanguages.joined(separator: ", ")). Language correction is disabled.",
+            "Bounds are normalized image coordinates with a bottomLeft origin. All text and mathematical proposals require user correction."
+        ]
+        if languages.isEmpty {
+            notes.append("No language hints were supplied. Fast recognition used only the request's runtime-provided default languages after validating their support; those defaults are not a detected image language.")
+        }
+        var candidates: [RecognitionLayoutCandidate]?
+        do { candidates = try MathLayoutRecognition.candidates(from: source) }
+        catch {
+            try checkCancellation()
+            if error is CancellationError { throw error }
+            notes.append("The fast transcript and its original character evidence were retained, but optional mathematical-layout proposals are unavailable: \(error.localizedDescription)")
+        }
+        try checkCancellation()
+        return RecognitionResult(text: source.observations.map(\.text).joined(separator: "\n"), lines: source.observations,
+            source: "vision-image", engineVersion: source.engineVersion, languageHints: languages.isEmpty ? [] : selected,
+            notes: notes, imageByteCount: data.count, layoutSource: source, layoutCandidates: candidates,
+            nativeFailures: previousFailures + primary.failures, recognitionLevel: "fast",
+            requestConfiguration: configuration(for: primary.operation))
+    }
+
+    // A strict ordering avoids inconsistent pairwise "same row" comparisons.
+    private func orderedObservations(_ operation: VNRecognizeTextRequest) -> [VNRecognizedTextObservation] {
+        (operation.results ?? []).sorted {
+            if $0.boundingBox.midY != $1.boundingBox.midY { return $0.boundingBox.midY > $1.boundingBox.midY }
+            return $0.boundingBox.minX < $1.boundingBox.minX
+        }
+    }
+
+    private func recognizedLine(_ observation: VNRecognizedTextObservation) -> RecognitionLine? {
+        let candidates = observation.topCandidates(3)
+        guard let first = candidates.first else { return nil }
+        let bounds = observation.boundingBox
+        return RecognitionLine(text: first.string, confidence: Double(first.confidence),
+            bounds: RecognitionBounds(x: Double(bounds.minX), y: Double(bounds.minY), width: Double(bounds.width), height: Double(bounds.height),
+                                      unit: "normalized", origin: "bottomLeft"),
+            alternatives: candidates.dropFirst().map(\.string))
     }
 
     private struct TextPass {
@@ -442,6 +487,7 @@ private final class ImageRecognitionOperation: @unchecked Sendable {
         try checkCancellation()
         let operation = makeRequest(stage: "fast")
         operation.revision = revision
+        try activate(operation)
         operation.recognitionLevel = .fast
         operation.usesLanguageCorrection = false
         // Automatic language identification is an accurate-only feature.
@@ -456,10 +502,14 @@ private final class ImageRecognitionOperation: @unchecked Sendable {
         if !selectedLanguages.isEmpty { operation.recognitionLanguages = selectedLanguages }
         let pass = try performPass(operation, image: image, orientation: orientation, stage: "fast")
         try checkCancellation()
-        let observations = (pass.operation.results ?? []).sorted {
-            if $0.boundingBox.midY != $1.boundingBox.midY { return $0.boundingBox.midY > $1.boundingBox.midY }
-            return $0.boundingBox.minX < $1.boundingBox.minX
-        }
+        return (try layoutSource(from: pass), pass.failures)
+    }
+
+    /// Converts the successful request's own observations. It does not create,
+    /// configure or perform another Vision request.
+    private func layoutSource(from pass: TextPass) throws -> RecognitionLayoutSource {
+        try checkCancellation()
+        let observations = orderedObservations(pass.operation)
         var lines: [RecognitionLine] = []
         var tokens: [RecognitionLayoutToken] = []
         var omitted = 0
@@ -467,12 +517,9 @@ private final class ImageRecognitionOperation: @unchecked Sendable {
         for observation in observations {
             try checkCancellation()
             let alternatives = observation.topCandidates(3)
-            guard let first = alternatives.first else { continue }
+            guard let first = alternatives.first, let line = recognizedLine(observation) else { continue }
             let lineIndex = lines.count
-            let box = observation.boundingBox
-            lines.append(RecognitionLine(text: first.string, confidence: Double(first.confidence),
-                bounds: RecognitionBounds(x: Double(box.minX), y: Double(box.minY), width: Double(box.width), height: Double(box.height), unit: "normalized", origin: "bottomLeft"),
-                alternatives: alternatives.dropFirst().map(\.string)))
+            lines.append(line)
             let text = first.string
             for index in text.indices where !text[index].isWhitespace {
                 guard tokens.count < 2_048 else { omitted += 1; continue }
@@ -492,13 +539,12 @@ private final class ImageRecognitionOperation: @unchecked Sendable {
                      "Vision character rectangles are approximate. They are used only to propose reviewable relationships, never to assert correct mathematical transcription.",
                      "Confidence values belong to complete OCR observations, not individual glyphs or layout candidates.",
                      "Only recognized rule, root, or bracket glyphs can supply those structures; unrecognized strokes are not inferred from the image pixels."]
-        notes.append("The fast layout pass used revision \(pass.operation.revision) with languages \(pass.operation.recognitionLanguages.joined(separator: ", ")); it does not perform automatic language detection.")
+        notes.append("This fast request used revision \(pass.operation.revision) with languages \(pass.operation.recognitionLanguages.joined(separator: ", ")); it does not perform automatic language detection.")
         notes += pass.notes
         if omitted > 0 { notes.append("\(omitted) glyphs exceeded the 2048-token layout budget. The complete OCR observations are retained; proposals cover only retained tokens.") }
         if unavailable > 0 { notes.append("Vision supplied no usable character rectangle for \(unavailable) glyphs; they remain in the source observations but cannot participate in layout proposals.") }
-        let source = RecognitionLayoutSource(engineVersion: "Vision.VNRecognizeTextRequest revision \(pass.operation.revision)", recognitionLevel: "fast",
+        return RecognitionLayoutSource(engineVersion: "Vision.VNRecognizeTextRequest revision \(pass.operation.revision)", recognitionLevel: "fast",
             observations: lines, tokens: tokens, notes: notes)
-        return (source, pass.failures)
     }
 }
 

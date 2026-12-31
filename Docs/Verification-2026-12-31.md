@@ -1,5 +1,33 @@
 # Continuation verification — 2026-12-31 (Asia/Shanghai)
 
+## Build 51 recognition continuation checkpoint
+
+Prepared from Build50 `6a05d5e77d3d742c0791e9f83662c8d4db13ca0b` on existing
+`main`; numeric build **51**, unreleased first Beta. Actual local parallel
+compilation/testing passed **776 XCTest +58 Swift Testing**, zero failures or
+errors, in 35.039 seconds including compilation. Stable fingerprint:
+`2fc85fe4d93c218a9837e80838447357cb780ec955709265f2306550abb7d572`. Actual CLI/MCP shared protocol checks passed, including 8 solver
+and 7 derivation cases per protocol. Thirteen actual CLI drawing/mode/limit and
+unsupported-host checks passed; Linux MCP correctly reports no native recognition
+tool. This is not a native recognition success.
+
+The exact archived handwritten input, original six images and existing PencilKit
+fixture remain unchanged. New formula drawing uses the same original native
+stroke conversion and actual PKDrawing rendering before the existing Core ML
+backend. A separate fast Vision recovery preserves accurate failures and reports
+its true quality/configuration. Native tests and the relocated bundle harness
+retain the new derived image, original stroke/archive provenance and raw model
+result, checking the independent mathematical reference only after inference.
+Actual macOS execution is pending.
+
+`Evidence/Build51-ReferenceResults.json` indexes the unchanged 15-member
+`Evidence/Build51-Validation.zip`, SHA256
+`6e070c014f10bb5da42edfc35ef4ce134691607a49a5f8226da3e6b40c9debfe`. It preserves the first fixture-preparation failure caused
+by a missing unified-diff EOF marker, its exact-byte restoration, and independent
+full-file application checks. No expected hash or accuracy assertion was weakened.
+The Build50 portable CI artifact now confirms 774 XCTest/55 Swift Testing and all
+references; its native job is still queued in the recorded snapshot.
+
 ## Build 50 scope-correctness checkpoint
 
 Prepared on existing `main` from `7c12e21d58511340d5b60eb2d6e86c4b4e2a354b`,
