@@ -18,7 +18,7 @@ jobs:
     container: swift:6.2-noble
     timeout-minutes: 30
     env:
-      AXIOM_COMPLEX_MATRIX_INVERSE_PHASE: before
+      AXIOM_COMPLEX_MATRIX_INVERSE_PHASE: after
       AXIOM_COMPLEX_MATRIX_INVERSE_BASE: 0b2982df582207385ac7de4a5a5e7892cd1fbda2
     defaults:
       run:
@@ -68,7 +68,7 @@ jobs:
           python3 script/build_native_math.py --check 2>&1 | tee artifacts/complex-matrix-inverse/native-math-check.log
           python3 script/verify_swiftmath.py 2>&1 | tee artifacts/complex-matrix-inverse/swiftmath-check.log
           python3 script/version.py
-          python3 -m py_compile script/test_complex_matrix_inverse_reference.py script/collect_complex_matrix_inverse_evidence.py
+          python3 -m py_compile script/test_complex_matrix_inverse_reference.py script/test_complex_matrix_inverse_native.py script/collect_complex_matrix_inverse_evidence.py
           python3 script/test_complex_matrix_inverse_reference.py --check-reference
       - name: Preserve independently verified native dependencies
         if: ${{ !cancelled() && steps.dependencies.outcome == 'success' && steps.native-cache.outputs.cache-hit != 'true' }}
@@ -76,6 +76,11 @@ jobs:
         with:
           path: .native-math
           key: ${{ steps.native-cache.outputs.cache-primary-key }}
+      - name: Compile and exercise the actual bounded FLINT inverse C ABI
+        if: ${{ !cancelled() && steps.dependencies.outcome == 'success' && steps.identity.outcome == 'success' }}
+        run: |
+          set -o pipefail
+          python3 script/test_complex_matrix_inverse_native.py 2>&1 | tee artifacts/complex-matrix-inverse/native-abi.log
       - name: Build both actual helpers
         id: helpers
         if: ${{ !cancelled() && steps.dependencies.outcome == 'success' && steps.identity.outcome == 'success' }}
@@ -87,7 +92,7 @@ jobs:
         if: ${{ !cancelled() && steps.helpers.outcome == 'success' }}
         run: |
           set -o pipefail
-          swift test --parallel --jobs 2 --filter 'ComplexMatrixInverseTests|MatrixBridgeTests|MatrixExpressionTests|MatrixRangeReplayTests|SmallEigenTests' --xunit-output artifacts/complex-matrix-inverse/Tests.xml 2>&1 | tee artifacts/complex-matrix-inverse/tests.log
+          swift test --parallel --jobs 2 --filter 'ComplexMatrixInverseTests|ComplexMatrixInverseBoundaryTests|MatrixBridgeTests|MatrixExpressionTests|MatrixRangeReplayTests|SmallEigenTests' --xunit-output artifacts/complex-matrix-inverse/Tests.xml 2>&1 | tee artifacts/complex-matrix-inverse/tests.log
       - name: Exercise all 32 fixed inverse cases through actual CLI and MCP
         if: ${{ !cancelled() && steps.helpers.outcome == 'success' }}
         run: |
@@ -122,6 +127,7 @@ jobs:
           name: ComplexMatrixInverse-${{ github.sha }}
           path: |
             artifacts/complex-matrix-inverse
+            artifacts/complex-matrix-inverse-native
             artifacts/matrix-operations
             artifacts/matrix-range
             artifacts/small-eigen

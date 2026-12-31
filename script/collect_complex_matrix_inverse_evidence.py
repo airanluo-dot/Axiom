@@ -66,10 +66,40 @@ def main():
         observed = result['xctest']['methods']
         if len(observed) != len(METHODS) or set(observed) != METHODS:
             result['verificationIssues'].append('The eleven fixed complex inverse XCTest methods did not all execute')
-        if result['xctest']['count'] != 30:
-            result['verificationIssues'].append('All 19 retained and eleven new selected XCTest methods must execute')
+        if result['xctest']['count'] != (32 if result['phase'] == 'after' else 30):
+            result['verificationIssues'].append('All original 30 methods and the two independent after-boundary methods must execute in their phase')
     else:
         result['verificationIssues'].append('Actual XCTest XML is missing')
+    if result['phase'] == 'after':
+        extra_methods = set()
+        if xml.is_file():
+            for case in ET.parse(xml).getroot().iter('testcase'):
+                if case.get('classname') == 'AxiomAutomationTests.ComplexMatrixInverseBoundaryTests':
+                    extra_methods.add(case.get('name'))
+        expected_extra = {
+            'testLargeExactRatiosDoNotInheritTheOld4096ByteProjectionLimit',
+            'testToleranceChecksRoundedResidualWithoutChangingExactRank',
+        }
+        if extra_methods != expected_extra:
+            result['verificationIssues'].append('The two independent after-boundary controls did not execute')
+        abi_path = ROOT / 'artifacts/complex-matrix-inverse-native/Results.json'
+        if abi_path.is_file():
+            result['nativeABI'] = json.loads(abi_path.read_text())
+            result['nativeABISHA256'] = digest(abi_path)
+            abi = result['nativeABI']
+            if (abi.get('sourceCommit') != result['sourceCommit']
+                    or abi.get('sourceFingerprint') != result['sourceFingerprint']
+                    or abi.get('caseCount') != 42 or abi.get('passedCount') != 42
+                    or abi.get('passed') is not True or abi.get('verificationIssues')):
+                result['verificationIssues'].append('Actual same-source native inverse ABI verification failed')
+        else:
+            result['verificationIssues'].append('Actual native inverse ABI receipt is missing')
+        result['additionalTestSHA256'] = {
+            'Tests/AxiomAutomationTests/ComplexMatrixInverseBoundaryTests.swift':
+                digest(ROOT / 'Tests/AxiomAutomationTests/ComplexMatrixInverseBoundaryTests.swift'),
+            'Tests/AxiomAutomationTests/MatrixBridgeTests.swift':
+                digest(ROOT / 'Tests/AxiomAutomationTests/MatrixBridgeTests.swift'),
+        }
     result['referenceChecks'] = []
     for relative, count in [
         ('artifacts/complex-matrix-inverse/ReferenceResults.json', 32),
