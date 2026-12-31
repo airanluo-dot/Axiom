@@ -70,3 +70,21 @@ python3 script/test_native_component_host.py --self-test
 现有原生依赖检查、SwiftMath 校验和 `plutil` 均退出 0。`xcodebuild build-for-testing` 实际退出 0，耗时 249.28 秒，说明本次工程和当前三方法源已完成这一步编译。其后 runner 调用 `xcodebuild -showBuildSettings -json` 退出 64，先于 `test-without-building`；因此三条组件测试实际执行 **0 次**，`nativeExecution` 为 `not-run`，没有 ProbeObservations。不能把此结果记录为三条组件失败、通过或原 AX 问题的根因。
 
 完整未过滤 job 日志为 [NativeComponentHost-Mac-1da3cf9.log](Evidence/NativeComponentHost-Mac-1da3cf9.log)，含日志中实际 Results 对象的结构摘要为 [NativeComponentHost-Mac-1da3cf9.json](Evidence/NativeComponentHost-Mac-1da3cf9.json)。[原生 artifact 18328893173](https://github.com/airanluo-dot/Axiom/actions/runs/52961802044/artifacts/18328893173) 为 172375 字节，GitHub 发布的 SHA256 为 `9caa06b4163ff538f98e976720118ff1e996868619913ebaea32f96a13329a57`。保存此检查点时尚未独立解包核验 ZIP；原失败 stderr 保存在其中，下一步先取回该原件，再做明确的 runner 修复。没有重跑同一失败命令，也没有再执行完整产品 Mac 批次。
+
+
+### 原归档已独立核验，阻塞精确到设置查询
+
+只读 Ubuntu [run 52963843828 / job 163982977478](https://github.com/airanluo-dot/Axiom/actions/runs/52963843828/job/163982977478) 以 reader 源码 `443504ca3f48099d7cd78b5f52643758e0db4356` 实际下载原 ZIP，并核对其 172375 字节及上述 SHA256 完全一致。归档已永久保存为 [NativeComponentHost-Mac-1da3cf9.zip](Evidence/NativeComponentHost-Mac-1da3cf9.zip)，逐文件原字节清单见 [NativeComponentHost-ArtifactReadback-1da3cf9.json](Evidence/NativeComponentHost-ArtifactReadback-1da3cf9.json)，完整 reader 日志为 [NativeComponentHost-ArtifactReadback-1da3cf9.log](Evidence/NativeComponentHost-ArtifactReadback-1da3cf9.log)。该读取没有运行 App 或任何测试。
+
+原 [actual-build-settings.stderr.log](Evidence/NativeComponentHost-SettingsFailure-1da3cf9.log) 为 491 字节、SHA256 `969795b679de93dc2f2244a713cbbe9e10380e598a659006d7a17d10be3911f0`，与原 Results 记录一致。它报告当前 scheme 的 buildables supported platforms 为空，并且 show-build-settings 请求找不到 `{ platform:macOS, arch:arm64 }`。同 destination 的明确 `build-for-testing` 已成功；此测试专用 scheme 只有 `buildForTesting=YES`、`buildForRunning=NO`。下一修复应令查询明确选择测试构建动作，不能据此修改原点坐标组件或降低平台要求。
+
+
+## 合并后的目标配置
+
+`4235344` 将 AxiomMac 和测试包都列为方案的构建目标，启动目标明确指定
+AxiomMac。设置查询使用 `build-for-testing` 动作，保留 ARM64 目的地。
+先保存生成的 xctestrun，独立核对其中的应用、测试包和二进制。即使设置查询出现
+问题，也可以采集已核对身份的真实宿主测试结果。设置检查失败仍会让整个作业失败。
+
+`codex/cloud-components-20261231` 上的专项检查还会从同一份 Xcode 应用读取实际
+图标、资源摘要和两个尺寸的系统预览，便于与后续发布构建区分。该专项不发布软件。

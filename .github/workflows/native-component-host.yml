@@ -9,6 +9,9 @@ on:
       - 'script/test_native_component_host.py'
       - 'Tests/AxiomAppTests/NativePointReadoutTests.swift'
       - 'Sources/AxiomApp/Views/NativePlotTraceAccessibility.swift'
+      - 'Sources/AxiomApp/AppIcon.icon/**'
+      - 'script/InspectAppIcon.swift'
+      - 'script/app_icon.py'
 permissions:
   contents: read
 concurrency:
@@ -53,6 +56,7 @@ jobs:
       - name: Reject incomplete counts, wrong test hosts and altered actual observations
         run: |
           set -euo pipefail
+          python3 script/app_icon.py | tee artifacts/native-component-gates/icon-sources.json
           python3 script/test_native_component_host.py --check-configuration 2>&1 | tee artifacts/native-component-gates/configuration.log
           python3 script/test_native_component_host.py --self-test 2>&1 | tee artifacts/native-component-gates/gates.log
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
@@ -99,6 +103,11 @@ jobs:
           print(result)
           PY
           xcrun swift script/InspectAppIcon.swift "$app" "$out"
+          for size in 32 256; do
+            icon="$out/AppIcon-$size.png"
+            sips -g pixelWidth -g pixelHeight "$icon"
+            shasum -a 256 "$icon"
+          done
       - name: Retain readable original results and actual process observations
         if: always()
         run: |

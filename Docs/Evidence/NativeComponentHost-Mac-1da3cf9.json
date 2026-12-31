@@ -253,10 +253,21 @@
       }
     }
   ],
-  "archiveValidation": "ZIP fetched through GitHub connector; bytes/digest not independently decoded or verified at this checkpoint",
+  "archiveValidation": {
+    "status": "independently-verified-in-read-only-Ubuntu-job",
+    "readerSourceCommit": "443504ca3f48099d7cd78b5f52643758e0db4356",
+    "runID": 52963843828,
+    "jobID": 163982977478,
+    "zipBytes": 172375,
+    "zipSHA256": "9caa06b4163ff538f98e976720118ff1e996868619913ebaea32f96a13329a57",
+    "originalZIP": "NativeComponentHost-Mac-1da3cf9.zip",
+    "receipt": "NativeComponentHost-ArtifactReadback-1da3cf9.json",
+    "rawReaderLog": "NativeComponentHost-ArtifactReadback-1da3cf9.log"
+  },
   "remaining": [
-    "Read original Logs/actual-build-settings.stderr.log from immutable artifact before selecting a fix",
+    "Apply and validate an explicit build-for-testing action to the settings query, without changing targets, test source, destination or required failure checks",
     "Run all three current original methods in the real App host after the runner blockage is resolved",
     "Keep original SwiftPM tests, full native/UI gates, physical acceptance and 358 requirements pending"
-  ]
+  ],
+  "exactBlocker": "The show-build-settings request could not find a destination because the current scheme's buildables reported no supported platforms. The preceding build-for-testing request with the same macOS ARM64 destination passed. No component tests ran."
 }
