@@ -2,7 +2,11 @@
 import AppKit
 import SwiftUI
 import XCTest
+#if canImport(AxiomMac)
+@testable import AxiomMac
+#else
 @testable import AxiomApp
+#endif
 
 @MainActor
 final class NativePointReadoutTests: XCTestCase {
@@ -33,6 +37,39 @@ final class NativePointReadoutTests: XCTestCase {
         defer { pasteboard.releaseGlobally() }
         XCTAssertTrue(editor.writeSelection(to: pasteboard, types: [.string]))
         XCTAssertEqual(pasteboard.string(forType: .string), "(1, 2)")
+        XCTAssertEqual(field.stringValue, "(1, 2)")
+    }
+
+    func testHostedPointReadoutCopiesAdvertisedNativeSelectionTypes() throws {
+        let probe = NativePointReadoutProbe([.init(name: "", x: "1", y: "2")])
+        defer { probe.close() }
+        let field = try XCTUnwrap(probe.waitForFields(["(1, 2)"]).first)
+        field.selectText(nil)
+        let editor = try XCTUnwrap(field.currentEditor() as? NSTextView)
+        XCTAssertEqual(editor.selectedRange(), NSRange(location: 0, length: "(1, 2)".utf16.count))
+        let writableTypes = editor.writablePasteboardTypes
+        XCTAssertFalse(writableTypes.isEmpty)
+        let pasteboard = NSPasteboard.withUniqueName()
+        defer { pasteboard.releaseGlobally() }
+        let written = editor.writeSelection(to: pasteboard, types: writableTypes)
+        let standardString = pasteboard.string(forType: .string)
+        let legacyString = pasteboard.string(forType: .init("NSStringPboardType"))
+        let objects = pasteboard.readObjects(forClasses: [NSString.self], options: nil) as? [String]
+        probe.record([
+            "stage": "advertised-native-selection",
+            "processID": ProcessInfo.processInfo.processIdentifier,
+            "editorString": editor.string,
+            "selection": NSStringFromRange(editor.selectedRange()),
+            "advertisedTypes": writableTypes.map(\.rawValue),
+            "pasteboardTypes": pasteboard.types?.map(\.rawValue) ?? [],
+            "writeSucceeded": written,
+            "standardString": standardString as Any? ?? NSNull(),
+            "legacyString": legacyString as Any? ?? NSNull(),
+            "stringObjects": objects as Any? ?? NSNull()
+        ], marker: "AXIOM_NATIVE_POINT_SELECTION")
+        XCTAssertTrue(written)
+        XCTAssertEqual(standardString, "(1, 2)")
+        XCTAssertEqual(objects, ["(1, 2)"])
         XCTAssertEqual(field.stringValue, "(1, 2)")
     }
 
@@ -208,10 +245,24 @@ private final class NativePointReadoutProbe {
             "pasteboardDirectWrite": controlWrite,
             "pasteboardDirectRead": pasteboard.string(forType: .string) ?? ""
         ]
-        if let data = try? JSONSerialization.data(withJSONObject: record, options: [.sortedKeys]) {
-            print("AXIOM_NATIVE_POINT_HOST " + String(decoding: data, as: UTF8.self))
-        }
+        self.record(record, marker: "AXIOM_NATIVE_POINT_HOST")
         pasteboard.releaseGlobally()
+    }
+
+    func record(_ value: [String: Any], marker: String) {
+        do {
+            let data = try JSONSerialization.data(withJSONObject: value, options: [.sortedKeys])
+            print(marker + " " + String(decoding: data, as: UTF8.self))
+            if let directory = ProcessInfo.processInfo.environment["AXIOM_POINT_PROBE_LOG_DIRECTORY"] {
+                let root = URL(fileURLWithPath: directory, isDirectory: true)
+                try FileManager.default.createDirectory(at: root, withIntermediateDirectories: true)
+                let file = root.appendingPathComponent(
+                    "\(ProcessInfo.processInfo.processIdentifier)-\(UUID().uuidString).json")
+                try data.write(to: file, options: .atomic)
+            }
+        } catch {
+            XCTFail("The actual native point observation could not be retained: \(error)")
+        }
     }
 
     func close() {

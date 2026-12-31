@@ -30,3 +30,11 @@ Both phases retained actual `editorString="(1, 2)"`, `selectedRange={0,6}`, and 
 Completing public AppKit launch changed activation policy from 2 to 0, but the actual process remained inactive; its window was not key or visible in occlusion state. The host's AX children remained empty, and the native field's observed role remained AXUnknown. Calling activate is not evidence that activation occurred. These results do not prove that a real running application has the same AX state.
 
 Unchanged original results and complete job log are retained in `Docs/Evidence/NativePointHost-99153d6.json` and `Docs/Evidence/NativePointHost-99153d6.log`; the summary identifies the original artifact (34,127 bytes, SHA256 `3cd788c1b633bd945c9501279e042476f941da7bca4195bc2ce74da157d15ec8`). The previous 99 original Build 67 assertion failures remain preserved. The raw receipt indexes each original XML/log with its actual SHA256. No product repair or acceptance pass is claimed.
+
+## Real app-hosted follow-up candidate
+
+The next candidate keeps both existing methods and every existing assertion. Its only import adaptation selects `AxiomMac` when compiled by the native application test target and `AxiomApp` in SwiftPM. The same source file can therefore be compared in both hosts; neither old method is excluded.
+
+One separate method requests the real editor's own `writablePasteboardTypes`, records returned types and bytes through the native pasteboard, and still requires the same standard plain-text string and NSString-object readback. It does not write the expected coordinate string to that pasteboard. The original unsupported-type request remains in the original method until the new control actually establishes the correct contract.
+
+When a runner supplies `AXIOM_POINT_PROBE_LOG_DIRECTORY`, observations are also written to uniquely named per-process JSON files so successful parallel XCTest output suppression cannot hide them. Failure to preserve a requested record is a test failure. These are actual observations, not fabricated AX nodes or supplied expected responses. The application-hosted candidate has not yet run.
