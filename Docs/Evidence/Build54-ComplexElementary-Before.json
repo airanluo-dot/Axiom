@@ -1,0 +1,557 @@
+{
+  "schemaVersion": 1,
+  "scope": "Unmodified Build54 binaries; observed defects and controls, not evidence for pending source changes.",
+  "implementationCommit": "6c86021437c9f284e7a9325db5b89a54bce06384",
+  "binarySourceFingerprint": "31793101a1b0fb0bd48fc3330532266143686bcc8aa37cc54b0e967465b6e2c5",
+  "auditWorktreeCommit": "6c86021437c9f284e7a9325db5b89a54bce06384",
+  "auditWorktreeSourceFingerprint": "78e71e9a5f26a820d89bef396ba8fa7908d363e97dcab2ee484b9e19502536b2",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "binarySHA256": {
+    "axiom": "2837583659d7aac6403f513db1b726e1e52f7fd2790df51be2f8c03331d7fced",
+    "axiom-mcp": "53c9a9d5463a8f8f80268d94284ef09ff3a9fa44038e8ef39c12687941857da3"
+  },
+  "versionTranscript": {
+    "command": [
+      "/workspace/scratch/91eb9cb7a5e7/axiom-complex-elementary/artifacts/build54-before/axiom",
+      "--version"
+    ],
+    "startedAtUTC": "2026-12-31T01:15:23.639621+00:00",
+    "finishedAtUTC": "2026-12-31T01:15:23.655381+00:00",
+    "stdin": null,
+    "exitCode": 0,
+    "stdout": "{\"build\":\"54\",\"displayName\":\"Axiom 0.1.0 Beta 1\",\"version\":\"0.1.0-beta.1\"}\n",
+    "stderr": ""
+  },
+  "expressions": [
+    "tan(1+1000*i)",
+    "sin(1+710.5*i)",
+    "cos(1+710.5*i)",
+    "exp(710+0.8*i)",
+    "ln(complex(0.6,0.8))",
+    "sqrt(complex(-4,-real(i)))",
+    "ln(conj(complex(-4,-real(i))))",
+    "asin(1+i)",
+    "acos(1+i)",
+    "atan(1+i)",
+    "sec(1+710*i)",
+    "csc(1+710*i)",
+    "cot(1+1000*i)",
+    "asec(1+i)",
+    "acsc(1+i)",
+    "acot(1+i)",
+    "log10(1+i)",
+    "log2(1+i)",
+    "sqrt(complex(1e308,1e308))",
+    "ln(complex(1e308,1e308))",
+    "exp(complex(-1000,1))",
+    "atan(complex(0,1))",
+    "ln(complex(0,0))",
+    "asin(2)",
+    "sqrt(4)",
+    "sin(0)",
+    "cosh(1+i)"
+  ],
+  "cliRequests": [
+    {
+      "operation": "evaluate",
+      "arguments": {
+        "expression": "tan(1+1000*i)"
+      }
+    },
+    {
+      "operation": "evaluate",
+      "arguments": {
+        "expression": "sin(1+710.5*i)"
+      }
+    },
+    {
+      "operation": "evaluate",
+      "arguments": {
+        "expression": "cos(1+710.5*i)"
+      }
+    },
+    {
+      "operation": "evaluate",
+      "arguments": {
+        "expression": "exp(710+0.8*i)"
+      }
+    },
+    {
+      "operation": "evaluate",
+      "arguments": {
+        "expression": "ln(complex(0.6,0.8))"
+      }
+    },
+    {
+      "operation": "evaluate",
+      "arguments": {
+        "expression": "sqrt(complex(-4,-real(i)))"
+      }
+    },
+    {
+      "operation": "evaluate",
+      "arguments": {
+        "expression": "ln(conj(complex(-4,-real(i))))"
+      }
+    },
+    {
+      "operation": "evaluate",
+      "arguments": {
+        "expression": "asin(1+i)"
+      }
+    },
+    {
+      "operation": "evaluate",
+      "arguments": {
+        "expression": "acos(1+i)"
+      }
+    },
+    {
+      "operation": "evaluate",
+      "arguments": {
+        "expression": "atan(1+i)"
+      }
+    },
+    {
+      "operation": "evaluate",
+      "arguments": {
+        "expression": "sec(1+710*i)"
+      }
+    },
+    {
+      "operation": "evaluate",
+      "arguments": {
+        "expression": "csc(1+710*i)"
+      }
+    },
+    {
+      "operation": "evaluate",
+      "arguments": {
+        "expression": "cot(1+1000*i)"
+      }
+    },
+    {
+      "operation": "evaluate",
+      "arguments": {
+        "expression": "asec(1+i)"
+      }
+    },
+    {
+      "operation": "evaluate",
+      "arguments": {
+        "expression": "acsc(1+i)"
+      }
+    },
+    {
+      "operation": "evaluate",
+      "arguments": {
+        "expression": "acot(1+i)"
+      }
+    },
+    {
+      "operation": "evaluate",
+      "arguments": {
+        "expression": "log10(1+i)"
+      }
+    },
+    {
+      "operation": "evaluate",
+      "arguments": {
+        "expression": "log2(1+i)"
+      }
+    },
+    {
+      "operation": "evaluate",
+      "arguments": {
+        "expression": "sqrt(complex(1e308,1e308))"
+      }
+    },
+    {
+      "operation": "evaluate",
+      "arguments": {
+        "expression": "ln(complex(1e308,1e308))"
+      }
+    },
+    {
+      "operation": "evaluate",
+      "arguments": {
+        "expression": "exp(complex(-1000,1))"
+      }
+    },
+    {
+      "operation": "evaluate",
+      "arguments": {
+        "expression": "atan(complex(0,1))"
+      }
+    },
+    {
+      "operation": "evaluate",
+      "arguments": {
+        "expression": "ln(complex(0,0))"
+      }
+    },
+    {
+      "operation": "evaluate",
+      "arguments": {
+        "expression": "asin(2)"
+      }
+    },
+    {
+      "operation": "evaluate",
+      "arguments": {
+        "expression": "sqrt(4)"
+      }
+    },
+    {
+      "operation": "evaluate",
+      "arguments": {
+        "expression": "sin(0)"
+      }
+    },
+    {
+      "operation": "evaluate",
+      "arguments": {
+        "expression": "cosh(1+i)"
+      }
+    }
+  ],
+  "cliTranscript": {
+    "command": [
+      "/workspace/scratch/91eb9cb7a5e7/axiom-complex-elementary/artifacts/build54-before/axiom",
+      "serve"
+    ],
+    "startedAtUTC": "2026-12-31T01:15:23.655508+00:00",
+    "finishedAtUTC": "2026-12-31T01:15:23.726221+00:00",
+    "stdin": "{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"tan(1+1000*i)\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"sin(1+710.5*i)\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"cos(1+710.5*i)\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"exp(710+0.8*i)\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"ln(complex(0.6,0.8))\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"sqrt(complex(-4,-real(i)))\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"ln(conj(complex(-4,-real(i))))\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"asin(1+i)\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"acos(1+i)\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"atan(1+i)\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"sec(1+710*i)\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"csc(1+710*i)\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"cot(1+1000*i)\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"asec(1+i)\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"acsc(1+i)\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"acot(1+i)\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"log10(1+i)\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"log2(1+i)\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"sqrt(complex(1e308,1e308))\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"ln(complex(1e308,1e308))\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"exp(complex(-1000,1))\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"atan(complex(0,1))\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"ln(complex(0,0))\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"asin(2)\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"sqrt(4)\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"sin(0)\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"cosh(1+i)\"}}\n",
+    "exitCode": 0,
+    "stdout": "{\"error\":{\"code\":\"domain_error\",\"message\":\"Complex result is undefined or exceeds binary64 range\"},\"ok\":false}\n{\"error\":{\"code\":\"domain_error\",\"message\":\"Complex result is undefined or exceeds binary64 range\"},\"ok\":false}\n{\"error\":{\"code\":\"domain_error\",\"message\":\"Complex result is undefined or exceeds binary64 range\"},\"ok\":false}\n{\"error\":{\"code\":\"domain_error\",\"message\":\"Complex result is undefined or exceeds binary64 range\"},\"ok\":false}\n{\"ok\":true,\"result\":{\"exact\":false,\"text\":\"0.927295218001612i\",\"value\":{\"complex\":{\"_0\":{\"imaginary\":0.9272952180016123,\"real\":0}}}}}\n{\"ok\":true,\"result\":{\"exact\":false,\"text\":\"2i\",\"value\":{\"complex\":{\"_0\":{\"imaginary\":2,\"real\":0}}}}}\n{\"ok\":true,\"result\":{\"exact\":false,\"text\":\"1.38629436111989 - 3.14159265358979i\",\"value\":{\"complex\":{\"_0\":{\"imaginary\":-3.141592653589793,\"real\":1.3862943611198906}}}}}\n{\"error\":{\"code\":\"non_real_result\",\"message\":\"A finite real number is required, received 1.0+1.0i\"},\"ok\":false}\n{\"error\":{\"code\":\"non_real_result\",\"message\":\"A finite real number is required, received 1.0+1.0i\"},\"ok\":false}\n{\"error\":{\"code\":\"non_real_result\",\"message\":\"A finite real number is required, received 1.0+1.0i\"},\"ok\":false}\n{\"error\":{\"code\":\"non_real_result\",\"message\":\"A finite real number is required, received 1.0+710.0i\"},\"ok\":false}\n{\"error\":{\"code\":\"non_real_result\",\"message\":\"A finite real number is required, received 1.0+710.0i\"},\"ok\":false}\n{\"error\":{\"code\":\"non_real_result\",\"message\":\"A finite real number is required, received 1.0+1000.0i\"},\"ok\":false}\n{\"error\":{\"code\":\"non_real_result\",\"message\":\"A finite real number is required, received 1.0+1.0i\"},\"ok\":false}\n{\"error\":{\"code\":\"non_real_result\",\"message\":\"A finite real number is required, received 1.0+1.0i\"},\"ok\":false}\n{\"error\":{\"code\":\"non_real_result\",\"message\":\"A finite real number is required, received 1.0+1.0i\"},\"ok\":false}\n{\"error\":{\"code\":\"non_real_result\",\"message\":\"A finite real number is required, received 1.0+1.0i\"},\"ok\":false}\n{\"error\":{\"code\":\"non_real_result\",\"message\":\"A finite real number is required, received 1.0+1.0i\"},\"ok\":false}\n{\"ok\":true,\"result\":{\"exact\":false,\"text\":\"1.09868411346781E+154 + 4.55089860562227E+153i\",\"value\":{\"complex\":{\"_0\":{\"imaginary\":4.550898605622273e+153,\"real\":1.0986841134678101e+154}}}}}\n{\"ok\":true,\"result\":{\"exact\":false,\"text\":\"709.542782232446 + 0.785398163397448i\",\"value\":{\"complex\":{\"_0\":{\"imaginary\":0.7853981633974483,\"real\":709.542782232446}}}}}\n{\"ok\":true,\"result\":{\"exact\":false,\"text\":\"0\",\"value\":{\"complex\":{\"_0\":{\"imaginary\":0,\"real\":0}}}}}\n{\"error\":{\"code\":\"non_real_result\",\"message\":\"A finite real number is required, received 1.0i\"},\"ok\":false}\n{\"error\":{\"code\":\"domain_error\",\"message\":\"log(0) is undefined\"},\"ok\":false}\n{\"error\":{\"code\":\"domain_error\",\"message\":\"Result is undefined or exceeds binary64 range\"},\"ok\":false}\n{\"ok\":true,\"result\":{\"exact\":true,\"text\":\"2\",\"value\":{\"exact\":{\"_0\":{\"denominator\":\"1\",\"numerator\":\"2\"}}}}}\n{\"ok\":true,\"result\":{\"exact\":false,\"text\":\"0\",\"value\":{\"real\":{\"_0\":0}}}}\n{\"ok\":true,\"result\":{\"exact\":false,\"text\":\"0.833730025131149 + 0.988897705762865i\",\"value\":{\"complex\":{\"_0\":{\"imaginary\":0.9888977057628651,\"real\":0.8337300251311491}}}}}\n",
+    "stderr": ""
+  },
+  "mcpRequests": [
+    {
+      "jsonrpc": "2.0",
+      "id": "initialize",
+      "method": "initialize",
+      "params": {
+        "protocolVersion": "2025-11-25",
+        "capabilities": {},
+        "clientInfo": {
+          "name": "axiom-complex-elementary-before",
+          "version": "1"
+        }
+      }
+    },
+    {
+      "jsonrpc": "2.0",
+      "method": "notifications/initialized"
+    },
+    {
+      "jsonrpc": "2.0",
+      "id": 1,
+      "method": "tools/call",
+      "params": {
+        "name": "evaluate",
+        "arguments": {
+          "expression": "tan(1+1000*i)"
+        }
+      }
+    },
+    {
+      "jsonrpc": "2.0",
+      "id": 2,
+      "method": "tools/call",
+      "params": {
+        "name": "evaluate",
+        "arguments": {
+          "expression": "sin(1+710.5*i)"
+        }
+      }
+    },
+    {
+      "jsonrpc": "2.0",
+      "id": 3,
+      "method": "tools/call",
+      "params": {
+        "name": "evaluate",
+        "arguments": {
+          "expression": "cos(1+710.5*i)"
+        }
+      }
+    },
+    {
+      "jsonrpc": "2.0",
+      "id": 4,
+      "method": "tools/call",
+      "params": {
+        "name": "evaluate",
+        "arguments": {
+          "expression": "exp(710+0.8*i)"
+        }
+      }
+    },
+    {
+      "jsonrpc": "2.0",
+      "id": 5,
+      "method": "tools/call",
+      "params": {
+        "name": "evaluate",
+        "arguments": {
+          "expression": "ln(complex(0.6,0.8))"
+        }
+      }
+    },
+    {
+      "jsonrpc": "2.0",
+      "id": 6,
+      "method": "tools/call",
+      "params": {
+        "name": "evaluate",
+        "arguments": {
+          "expression": "sqrt(complex(-4,-real(i)))"
+        }
+      }
+    },
+    {
+      "jsonrpc": "2.0",
+      "id": 7,
+      "method": "tools/call",
+      "params": {
+        "name": "evaluate",
+        "arguments": {
+          "expression": "ln(conj(complex(-4,-real(i))))"
+        }
+      }
+    },
+    {
+      "jsonrpc": "2.0",
+      "id": 8,
+      "method": "tools/call",
+      "params": {
+        "name": "evaluate",
+        "arguments": {
+          "expression": "asin(1+i)"
+        }
+      }
+    },
+    {
+      "jsonrpc": "2.0",
+      "id": 9,
+      "method": "tools/call",
+      "params": {
+        "name": "evaluate",
+        "arguments": {
+          "expression": "acos(1+i)"
+        }
+      }
+    },
+    {
+      "jsonrpc": "2.0",
+      "id": 10,
+      "method": "tools/call",
+      "params": {
+        "name": "evaluate",
+        "arguments": {
+          "expression": "atan(1+i)"
+        }
+      }
+    },
+    {
+      "jsonrpc": "2.0",
+      "id": 11,
+      "method": "tools/call",
+      "params": {
+        "name": "evaluate",
+        "arguments": {
+          "expression": "sec(1+710*i)"
+        }
+      }
+    },
+    {
+      "jsonrpc": "2.0",
+      "id": 12,
+      "method": "tools/call",
+      "params": {
+        "name": "evaluate",
+        "arguments": {
+          "expression": "csc(1+710*i)"
+        }
+      }
+    },
+    {
+      "jsonrpc": "2.0",
+      "id": 13,
+      "method": "tools/call",
+      "params": {
+        "name": "evaluate",
+        "arguments": {
+          "expression": "cot(1+1000*i)"
+        }
+      }
+    },
+    {
+      "jsonrpc": "2.0",
+      "id": 14,
+      "method": "tools/call",
+      "params": {
+        "name": "evaluate",
+        "arguments": {
+          "expression": "asec(1+i)"
+        }
+      }
+    },
+    {
+      "jsonrpc": "2.0",
+      "id": 15,
+      "method": "tools/call",
+      "params": {
+        "name": "evaluate",
+        "arguments": {
+          "expression": "acsc(1+i)"
+        }
+      }
+    },
+    {
+      "jsonrpc": "2.0",
+      "id": 16,
+      "method": "tools/call",
+      "params": {
+        "name": "evaluate",
+        "arguments": {
+          "expression": "acot(1+i)"
+        }
+      }
+    },
+    {
+      "jsonrpc": "2.0",
+      "id": 17,
+      "method": "tools/call",
+      "params": {
+        "name": "evaluate",
+        "arguments": {
+          "expression": "log10(1+i)"
+        }
+      }
+    },
+    {
+      "jsonrpc": "2.0",
+      "id": 18,
+      "method": "tools/call",
+      "params": {
+        "name": "evaluate",
+        "arguments": {
+          "expression": "log2(1+i)"
+        }
+      }
+    },
+    {
+      "jsonrpc": "2.0",
+      "id": 19,
+      "method": "tools/call",
+      "params": {
+        "name": "evaluate",
+        "arguments": {
+          "expression": "sqrt(complex(1e308,1e308))"
+        }
+      }
+    },
+    {
+      "jsonrpc": "2.0",
+      "id": 20,
+      "method": "tools/call",
+      "params": {
+        "name": "evaluate",
+        "arguments": {
+          "expression": "ln(complex(1e308,1e308))"
+        }
+      }
+    },
+    {
+      "jsonrpc": "2.0",
+      "id": 21,
+      "method": "tools/call",
+      "params": {
+        "name": "evaluate",
+        "arguments": {
+          "expression": "exp(complex(-1000,1))"
+        }
+      }
+    },
+    {
+      "jsonrpc": "2.0",
+      "id": 22,
+      "method": "tools/call",
+      "params": {
+        "name": "evaluate",
+        "arguments": {
+          "expression": "atan(complex(0,1))"
+        }
+      }
+    },
+    {
+      "jsonrpc": "2.0",
+      "id": 23,
+      "method": "tools/call",
+      "params": {
+        "name": "evaluate",
+        "arguments": {
+          "expression": "ln(complex(0,0))"
+        }
+      }
+    },
+    {
+      "jsonrpc": "2.0",
+      "id": 24,
+      "method": "tools/call",
+      "params": {
+        "name": "evaluate",
+        "arguments": {
+          "expression": "asin(2)"
+        }
+      }
+    },
+    {
+      "jsonrpc": "2.0",
+      "id": 25,
+      "method": "tools/call",
+      "params": {
+        "name": "evaluate",
+        "arguments": {
+          "expression": "sqrt(4)"
+        }
+      }
+    },
+    {
+      "jsonrpc": "2.0",
+      "id": 26,
+      "method": "tools/call",
+      "params": {
+        "name": "evaluate",
+        "arguments": {
+          "expression": "sin(0)"
+        }
+      }
+    },
+    {
+      "jsonrpc": "2.0",
+      "id": 27,
+      "method": "tools/call",
+      "params": {
+        "name": "evaluate",
+        "arguments": {
+          "expression": "cosh(1+i)"
+        }
+      }
+    }
+  ],
+  "mcpTranscript": {
+    "command": [
+      "/workspace/scratch/91eb9cb7a5e7/axiom-complex-elementary/artifacts/build54-before/axiom-mcp"
+    ],
+    "startedAtUTC": "2026-12-31T01:15:23.726351+00:00",
+    "finishedAtUTC": "2026-12-31T01:15:23.761626+00:00",
+    "stdin": "{\"jsonrpc\": \"2.0\", \"id\": \"initialize\", \"method\": \"initialize\", \"params\": {\"protocolVersion\": \"2025-11-25\", \"capabilities\": {}, \"clientInfo\": {\"name\": \"axiom-complex-elementary-before\", \"version\": \"1\"}}}\n{\"jsonrpc\": \"2.0\", \"method\": \"notifications/initialized\"}\n{\"jsonrpc\": \"2.0\", \"id\": 1, \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"tan(1+1000*i)\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": 2, \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"sin(1+710.5*i)\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": 3, \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"cos(1+710.5*i)\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": 4, \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"exp(710+0.8*i)\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": 5, \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"ln(complex(0.6,0.8))\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": 6, \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"sqrt(complex(-4,-real(i)))\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": 7, \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"ln(conj(complex(-4,-real(i))))\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": 8, \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"asin(1+i)\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": 9, \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"acos(1+i)\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": 10, \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"atan(1+i)\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": 11, \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"sec(1+710*i)\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": 12, \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"csc(1+710*i)\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": 13, \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"cot(1+1000*i)\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": 14, \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"asec(1+i)\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": 15, \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"acsc(1+i)\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": 16, \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"acot(1+i)\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": 17, \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"log10(1+i)\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": 18, \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"log2(1+i)\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": 19, \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"sqrt(complex(1e308,1e308))\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": 20, \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"ln(complex(1e308,1e308))\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": 21, \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"exp(complex(-1000,1))\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": 22, \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"atan(complex(0,1))\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": 23, \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"ln(complex(0,0))\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": 24, \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"asin(2)\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": 25, \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"sqrt(4)\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": 26, \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"sin(0)\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": 27, \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"cosh(1+i)\"}}}\n",
+    "exitCode": 0,
+    "stdout": "{\"id\":\"initialize\",\"jsonrpc\":\"2.0\",\"result\":{\"capabilities\":{\"tools\":{\"listChanged\":false}},\"instructions\":\"Offline math and editable documents through Axiom's shared engine. Inspect convergence, residuals, domains and diagnostics. Rendered images are not editable documents. Existing file saves require revision preconditions. Recognition results require review before calculation.\",\"protocolVersion\":\"2025-11-25\",\"serverInfo\":{\"name\":\"axiom-mcp\",\"title\":\"Axiom\",\"version\":\"0.1.0-beta.1\"}}}\n{\"id\":3,\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"domain_error\\\",\\\"message\\\":\\\"Complex result is undefined or exceeds binary64 range\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"domain_error\",\"message\":\"Complex result is undefined or exceeds binary64 range\"}}}}\n{\"id\":1,\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"domain_error\\\",\\\"message\\\":\\\"Complex result is undefined or exceeds binary64 range\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"domain_error\",\"message\":\"Complex result is undefined or exceeds binary64 range\"}}}}\n{\"id\":2,\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"domain_error\\\",\\\"message\\\":\\\"Complex result is undefined or exceeds binary64 range\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"domain_error\",\"message\":\"Complex result is undefined or exceeds binary64 range\"}}}}\n{\"id\":8,\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"non_real_result\\\",\\\"message\\\":\\\"A finite real number is required, received 1.0+1.0i\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"non_real_result\",\"message\":\"A finite real number is required, received 1.0+1.0i\"}}}}\n{\"id\":4,\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"domain_error\\\",\\\"message\\\":\\\"Complex result is undefined or exceeds binary64 range\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"domain_error\",\"message\":\"Complex result is undefined or exceeds binary64 range\"}}}}\n{\"id\":12,\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"non_real_result\\\",\\\"message\\\":\\\"A finite real number is required, received 1.0+710.0i\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"non_real_result\",\"message\":\"A finite real number is required, received 1.0+710.0i\"}}}}\n{\"id\":5,\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"exact\\\":false,\\\"text\\\":\\\"0.927295218001612i\\\",\\\"value\\\":{\\\"complex\\\":{\\\"_0\\\":{\\\"imaginary\\\":0.9272952180016123,\\\"real\\\":0}}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"exact\":false,\"text\":\"0.927295218001612i\",\"value\":{\"complex\":{\"_0\":{\"imaginary\":0.9272952180016123,\"real\":0}}}}}}\n{\"id\":10,\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"non_real_result\\\",\\\"message\\\":\\\"A finite real number is required, received 1.0+1.0i\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"non_real_result\",\"message\":\"A finite real number is required, received 1.0+1.0i\"}}}}\n{\"id\":6,\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"exact\\\":false,\\\"text\\\":\\\"2i\\\",\\\"value\\\":{\\\"complex\\\":{\\\"_0\\\":{\\\"imaginary\\\":2,\\\"real\\\":0}}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"exact\":false,\"text\":\"2i\",\"value\":{\"complex\":{\"_0\":{\"imaginary\":2,\"real\":0}}}}}}\n{\"id\":9,\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"non_real_result\\\",\\\"message\\\":\\\"A finite real number is required, received 1.0+1.0i\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"non_real_result\",\"message\":\"A finite real number is required, received 1.0+1.0i\"}}}}\n{\"id\":11,\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"non_real_result\\\",\\\"message\\\":\\\"A finite real number is required, received 1.0+710.0i\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"non_real_result\",\"message\":\"A finite real number is required, received 1.0+710.0i\"}}}}\n{\"id\":7,\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"exact\\\":false,\\\"text\\\":\\\"1.38629436111989 - 3.14159265358979i\\\",\\\"value\\\":{\\\"complex\\\":{\\\"_0\\\":{\\\"imaginary\\\":-3.141592653589793,\\\"real\\\":1.3862943611198906}}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"exact\":false,\"text\":\"1.38629436111989 - 3.14159265358979i\",\"value\":{\"complex\":{\"_0\":{\"imaginary\":-3.141592653589793,\"real\":1.3862943611198906}}}}}}\n{\"id\":13,\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"non_real_result\\\",\\\"message\\\":\\\"A finite real number is required, received 1.0+1000.0i\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"non_real_result\",\"message\":\"A finite real number is required, received 1.0+1000.0i\"}}}}\n{\"id\":14,\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"non_real_result\\\",\\\"message\\\":\\\"A finite real number is required, received 1.0+1.0i\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"non_real_result\",\"message\":\"A finite real number is required, received 1.0+1.0i\"}}}}\n{\"id\":17,\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"non_real_result\\\",\\\"message\\\":\\\"A finite real number is required, received 1.0+1.0i\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"non_real_result\",\"message\":\"A finite real number is required, received 1.0+1.0i\"}}}}\n{\"id\":15,\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"non_real_result\\\",\\\"message\\\":\\\"A finite real number is required, received 1.0+1.0i\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"non_real_result\",\"message\":\"A finite real number is required, received 1.0+1.0i\"}}}}\n{\"id\":18,\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"non_real_result\\\",\\\"message\\\":\\\"A finite real number is required, received 1.0+1.0i\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"non_real_result\",\"message\":\"A finite real number is required, received 1.0+1.0i\"}}}}\n{\"id\":19,\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"exact\\\":false,\\\"text\\\":\\\"1.09868411346781E+154 + 4.55089860562227E+153i\\\",\\\"value\\\":{\\\"complex\\\":{\\\"_0\\\":{\\\"imaginary\\\":4.550898605622273e+153,\\\"real\\\":1.0986841134678101e+154}}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"exact\":false,\"text\":\"1.09868411346781E+154 + 4.55089860562227E+153i\",\"value\":{\"complex\":{\"_0\":{\"imaginary\":4.550898605622273e+153,\"real\":1.0986841134678101e+154}}}}}}\n{\"id\":16,\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"non_real_result\\\",\\\"message\\\":\\\"A finite real number is required, received 1.0+1.0i\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"non_real_result\",\"message\":\"A finite real number is required, received 1.0+1.0i\"}}}}\n{\"id\":20,\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"exact\\\":false,\\\"text\\\":\\\"709.542782232446 + 0.785398163397448i\\\",\\\"value\\\":{\\\"complex\\\":{\\\"_0\\\":{\\\"imaginary\\\":0.7853981633974483,\\\"real\\\":709.542782232446}}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"exact\":false,\"text\":\"709.542782232446 + 0.785398163397448i\",\"value\":{\"complex\":{\"_0\":{\"imaginary\":0.7853981633974483,\"real\":709.542782232446}}}}}}\n{\"id\":23,\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"domain_error\\\",\\\"message\\\":\\\"log(0) is undefined\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"domain_error\",\"message\":\"log(0) is undefined\"}}}}\n{\"id\":22,\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"non_real_result\\\",\\\"message\\\":\\\"A finite real number is required, received 1.0i\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"non_real_result\",\"message\":\"A finite real number is required, received 1.0i\"}}}}\n{\"id\":24,\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"domain_error\\\",\\\"message\\\":\\\"Result is undefined or exceeds binary64 range\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"domain_error\",\"message\":\"Result is undefined or exceeds binary64 range\"}}}}\n{\"id\":25,\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"exact\\\":true,\\\"text\\\":\\\"2\\\",\\\"value\\\":{\\\"exact\\\":{\\\"_0\\\":{\\\"denominator\\\":\\\"1\\\",\\\"numerator\\\":\\\"2\\\"}}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"exact\":true,\"text\":\"2\",\"value\":{\"exact\":{\"_0\":{\"denominator\":\"1\",\"numerator\":\"2\"}}}}}}\n{\"id\":21,\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"exact\\\":false,\\\"text\\\":\\\"0\\\",\\\"value\\\":{\\\"complex\\\":{\\\"_0\\\":{\\\"imaginary\\\":0,\\\"real\\\":0}}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"exact\":false,\"text\":\"0\",\"value\":{\"complex\":{\"_0\":{\"imaginary\":0,\"real\":0}}}}}}\n{\"id\":26,\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"exact\\\":false,\\\"text\\\":\\\"0\\\",\\\"value\\\":{\\\"real\\\":{\\\"_0\\\":0}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"exact\":false,\"text\":\"0\",\"value\":{\"real\":{\"_0\":0}}}}}\n{\"id\":27,\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"exact\\\":false,\\\"text\\\":\\\"0.833730025131149 + 0.988897705762865i\\\",\\\"value\\\":{\\\"complex\\\":{\\\"_0\\\":{\\\"imaginary\\\":0.9888977057628651,\\\"real\\\":0.8337300251311491}}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"exact\":false,\"text\":\"0.833730025131149 + 0.988897705762865i\",\"value\":{\"complex\":{\"_0\":{\"imaginary\":0.9888977057628651,\"real\":0.8337300251311491}}}}}}\n",
+    "stderr": ""
+  }
+}

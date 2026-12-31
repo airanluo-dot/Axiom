@@ -1,4 +1,5 @@
 import Foundation
+import CNativeMath
 
 public struct SourceSpan: Codable, Hashable, Sendable {
     /// UTF-8 byte offsets in the original source, half-open.
@@ -84,32 +85,51 @@ public struct ComplexNumber: Codable, Hashable, Sendable, CustomStringConvertibl
         return ComplexNumber(real: ar * br + ai * bi, imaginary: ai * br - ar * bi)
     }
     public func exponential() -> ComplexNumber {
-        let factor = exp(real)
-        return ComplexNumber(real: factor * cos(imaginary), imaginary: factor * sin(imaginary))
+        NativeComplexElementary.unchecked(AXIOM_COMPLEX_ELEMENTARY_EXP, to: self)
     }
     public func logarithm() throws -> ComplexNumber {
-        let scale = max(abs(real), abs(imaginary))
-        guard scale != 0 else { throw MathError.domain("log(0) is undefined") }
-        let ratio = min(abs(real), abs(imaginary)) / scale
-        return ComplexNumber(real: log(scale) + 0.5 * log1p(ratio * ratio), imaginary: argument)
+        try NativeComplexElementary.apply(AXIOM_COMPLEX_ELEMENTARY_LOG, to: self, name: "ln")
     }
     public func power(_ exponent: ComplexNumber) throws -> ComplexNumber {
         if magnitude == 0 {
             guard exponent.imaginary == 0, exponent.real > 0 else { throw MathError.domain("Zero to a nonpositive or complex power is undefined") }
             return ComplexNumber(real: 0)
         }
+        // Integral complex powers are algebraic operations. Passing them
+        // through exp(n*log(z)) would create spurious imaginary components on
+        // the axes (for example i^2), and would needlessly round power one.
+        if exponent.imaginary == 0, let integer = Int(exactly: exponent.real),
+           (-100_000...100_000).contains(integer) {
+            let reciprocal: ComplexNumber
+            if integer >= 0 { reciprocal = self }
+            else if imaginary == 0 { reciprocal = ComplexNumber(real: 1 / real, imaginary: -imaginary) }
+            else if real == 0 { reciprocal = ComplexNumber(real: real, imaginary: -1 / imaginary) }
+            else { reciprocal = try ComplexNumber(real: 1).divided(by: self) }
+            var factor = reciprocal, remaining = abs(integer)
+            var result: ComplexNumber?
+            func bounded(_ value: ComplexNumber) throws -> ComplexNumber {
+                guard value.isFinite, value.real != 0 || value.imaginary != 0 else {
+                    throw MathError.unsupported("Nonzero integral complex power exceeds finite binary64 range")
+                }
+                return value
+            }
+            while remaining > 0 {
+                try Task.checkCancellation()
+                if remaining & 1 == 1 {
+                    result = try bounded(result.map { $0 * factor } ?? factor)
+                }
+                remaining >>= 1
+                if remaining > 0 { factor = try bounded(factor * factor) }
+            }
+            return result ?? ComplexNumber(real: 1)
+        }
         return try (exponent * logarithm()).exponential()
     }
     public func squareRoot() -> ComplexNumber {
-        if imaginary == 0 { return real >= 0 ? ComplexNumber(real: sqrt(real)) : ComplexNumber(real: 0, imaginary: sqrt(-real)) }
-        let scale = max(abs(real), abs(imaginary))
-        let normalizedReal = real / scale, normalizedImaginary = imaginary / scale
-        let component = sqrt(scale) * sqrt((hypot(normalizedReal, normalizedImaginary) + abs(normalizedReal)) / 2)
-        if real >= 0 { return ComplexNumber(real: component, imaginary: imaginary / (2 * component)) }
-        return ComplexNumber(real: abs(imaginary) / (2 * component), imaginary: (imaginary < 0 ? -1 : 1) * component)
+        NativeComplexElementary.unchecked(AXIOM_COMPLEX_ELEMENTARY_SQRT, to: self)
     }
-    public func sine() -> ComplexNumber { ComplexNumber(real: sin(real) * cosh(imaginary), imaginary: cos(real) * sinh(imaginary)) }
-    public func cosine() -> ComplexNumber { ComplexNumber(real: cos(real) * cosh(imaginary), imaginary: -sin(real) * sinh(imaginary)) }
+    public func sine() -> ComplexNumber { NativeComplexElementary.unchecked(AXIOM_COMPLEX_ELEMENTARY_SIN, to: self) }
+    public func cosine() -> ComplexNumber { NativeComplexElementary.unchecked(AXIOM_COMPLEX_ELEMENTARY_COS, to: self) }
 }
 
 public indirect enum MathValue: Codable, Equatable, Sendable, CustomStringConvertible {

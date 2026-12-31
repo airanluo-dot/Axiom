@@ -515,7 +515,11 @@ func arithmetic(_ operation: String, _ a: MathValue, _ b: MathValue, matrixBacke
         }
     }
     if a.binary64Underflows || b.binary64Underflows { throw MathError.resourceLimit("A nonzero exact operand is below binary64 range; use high-precision arithmetic") }
-    if let left = a.realValue, let right = b.realValue, operation != "^" || left >= 0 || right.rounded() == right {
+    let leftIsComplex: Bool, rightIsComplex: Bool
+    if case .complex = a { leftIsComplex = true } else { leftIsComplex = false }
+    if case .complex = b { rightIsComplex = true } else { rightIsComplex = false }
+    let hasExplicitComplex = leftIsComplex || rightIsComplex
+    if !hasExplicitComplex, let left = a.realValue, let right = b.realValue, operation != "^" || left >= 0 || right.rounded() == right {
         let result: Double
         switch operation {
         case "+": result = left + right
@@ -530,12 +534,28 @@ func arithmetic(_ operation: String, _ a: MathValue, _ b: MathValue, matrixBacke
     guard let left = a.complexValue, let right = b.complexValue else { throw MathError.domain("Arithmetic requires numeric values") }
     let result: ComplexNumber
     switch operation {
-    case "+": result = left + right
-    case "-": result = left - right
-    case "*": result = left * right
-    case "/": result = try left.divided(by: right)
+    case "+":
+        result = ComplexNumber(real: left.real + right.real,
+            imaginary: !leftIsComplex ? right.imaginary : (!rightIsComplex ? left.imaginary : left.imaginary + right.imaginary))
+    case "-":
+        result = ComplexNumber(real: left.real - right.real,
+            imaginary: !leftIsComplex ? -right.imaginary : (!rightIsComplex ? left.imaginary : left.imaginary - right.imaginary))
+    case "*":
+        if !rightIsComplex { result = ComplexNumber(real: left.real * right.real, imaginary: left.imaginary * right.real) }
+        else if !leftIsComplex { result = ComplexNumber(real: left.real * right.real, imaginary: left.real * right.imaginary) }
+        else { result = left * right }
+    case "/":
+        if !rightIsComplex {
+            guard right.real != 0 else { throw MathError.divisionByZero }
+            result = ComplexNumber(real: left.real / right.real, imaginary: left.imaginary / right.real)
+        } else if !leftIsComplex && right.imaginary == 0 {
+            guard right.real != 0 else { throw MathError.divisionByZero }
+            result = ComplexNumber(real: left.real / right.real, imaginary: -right.imaginary * left.real)
+        } else if !leftIsComplex && right.real == 0 {
+            result = ComplexNumber(real: right.real * left.real, imaginary: -left.real / right.imaginary)
+        } else { result = try left.divided(by: right) }
     case "^": result = try left.power(right)
     default: throw MathError.unsupported("Unknown operation: \(operation)")
     }
-    return try checked(result.imaginary == 0 ? .real(result.real) : .complex(result))
+    return try checked(hasExplicitComplex || result.imaginary != 0 ? .complex(result) : .real(result.real))
 }

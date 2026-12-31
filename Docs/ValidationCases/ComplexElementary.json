@@ -1,0 +1,3010 @@
+{
+  "schemaVersion": 1,
+  "arithmetic": "complex-binary64",
+  "reference": {
+    "library": "mpmath",
+    "version": "1.3.0",
+    "precisionDecimalDigits": [
+      500,
+      650
+    ],
+    "inputInterpretation": "Round decimal inputs to binary64 first, then lift exactly, including stated branch sides.",
+    "zeroPolicy": "Expected nonzero components must stay nonzero; the ULP tolerance has no absolute floor.",
+    "runtimeDependency": false
+  },
+  "cases": [
+    {
+      "id": "sin-one-plus-i",
+      "category": "ordinary",
+      "function": "sin",
+      "input": {
+        "real": "1",
+        "imaginary": "1",
+        "realHex": "0x1.0000000000000p+0",
+        "imaginaryHex": "0x1.0000000000000p+0"
+      },
+      "ulpTolerance": 8,
+      "expression": "sin(complex(1,1))",
+      "referenceDecimal": {
+        "real": "1.298457581415977294826042365807815620313436561635208073",
+        "imaginary": "0.6349639147847361082550822029915097815170819514193794105"
+      },
+      "expected": {
+        "real": "1.2984575814159773",
+        "imaginary": "0.6349639147847361"
+      },
+      "mathematicalBasis": "Independent mpmath 1.3.0 evaluation of the exact stored binary64 input; 500/650 decimal digit results agree after binary64 rounding."
+    },
+    {
+      "id": "sin-negative-both",
+      "category": "ordinary",
+      "function": "sin",
+      "input": {
+        "real": "-1",
+        "imaginary": "-1",
+        "realHex": "-0x1.0000000000000p+0",
+        "imaginaryHex": "-0x1.0000000000000p+0"
+      },
+      "ulpTolerance": 8,
+      "expression": "sin(complex(-1,-1))",
+      "referenceDecimal": {
+        "real": "-1.298457581415977294826042365807815620313436561635208073",
+        "imaginary": "-0.6349639147847361082550822029915097815170819514193794105"
+      },
+      "expected": {
+        "real": "-1.2984575814159773",
+        "imaginary": "-0.6349639147847361"
+      },
+      "mathematicalBasis": "Independent mpmath 1.3.0 evaluation of the exact stored binary64 input; 500/650 decimal digit results agree after binary64 rounding."
+    },
+    {
+      "id": "cos-one-plus-i",
+      "category": "ordinary",
+      "function": "cos",
+      "input": {
+        "real": "1",
+        "imaginary": "1",
+        "realHex": "0x1.0000000000000p+0",
+        "imaginaryHex": "0x1.0000000000000p+0"
+      },
+      "ulpTolerance": 8,
+      "expression": "cos(complex(1,1))",
+      "referenceDecimal": {
+        "real": "0.8337300251311490488838853943350944798098747852096293123",
+        "imaginary": "-0.9888977057628650963821295408926861886421496950331476075"
+      },
+      "expected": {
+        "real": "0.833730025131149",
+        "imaginary": "-0.9888977057628651"
+      },
+      "mathematicalBasis": "Independent mpmath 1.3.0 evaluation of the exact stored binary64 input; 500/650 decimal digit results agree after binary64 rounding."
+    },
+    {
+      "id": "cos-negative-both",
+      "category": "ordinary",
+      "function": "cos",
+      "input": {
+        "real": "-1",
+        "imaginary": "-1",
+        "realHex": "-0x1.0000000000000p+0",
+        "imaginaryHex": "-0x1.0000000000000p+0"
+      },
+      "ulpTolerance": 8,
+      "expression": "cos(complex(-1,-1))",
+      "referenceDecimal": {
+        "real": "0.8337300251311490488838853943350944798098747852096293123",
+        "imaginary": "-0.9888977057628650963821295408926861886421496950331476075"
+      },
+      "expected": {
+        "real": "0.833730025131149",
+        "imaginary": "-0.9888977057628651"
+      },
+      "mathematicalBasis": "Independent mpmath 1.3.0 evaluation of the exact stored binary64 input; 500/650 decimal digit results agree after binary64 rounding."
+    },
+    {
+      "id": "tan-one-plus-i",
+      "category": "ordinary",
+      "function": "tan",
+      "input": {
+        "real": "1",
+        "imaginary": "1",
+        "realHex": "0x1.0000000000000p+0",
+        "imaginaryHex": "0x1.0000000000000p+0"
+      },
+      "ulpTolerance": 8,
+      "expression": "tan(complex(1,1))",
+      "referenceDecimal": {
+        "real": "0.2717525853195117165288437224985889207094641114617794531",
+        "imaginary": "1.083923327338694543475752061211971721344967527475389856"
+      },
+      "expected": {
+        "real": "0.27175258531951174",
+        "imaginary": "1.0839233273386946"
+      },
+      "mathematicalBasis": "Independent mpmath 1.3.0 evaluation of the exact stored binary64 input; 500/650 decimal digit results agree after binary64 rounding."
+    },
+    {
+      "id": "tan-negative-both",
+      "category": "ordinary",
+      "function": "tan",
+      "input": {
+        "real": "-1",
+        "imaginary": "-1",
+        "realHex": "-0x1.0000000000000p+0",
+        "imaginaryHex": "-0x1.0000000000000p+0"
+      },
+      "ulpTolerance": 8,
+      "expression": "tan(complex(-1,-1))",
+      "referenceDecimal": {
+        "real": "-0.2717525853195117165288437224985889207094641114617794531",
+        "imaginary": "-1.083923327338694543475752061211971721344967527475389856"
+      },
+      "expected": {
+        "real": "-0.27175258531951174",
+        "imaginary": "-1.0839233273386946"
+      },
+      "mathematicalBasis": "Independent mpmath 1.3.0 evaluation of the exact stored binary64 input; 500/650 decimal digit results agree after binary64 rounding."
+    },
+    {
+      "id": "sec-one-plus-i",
+      "category": "ordinary",
+      "function": "sec",
+      "input": {
+        "real": "1",
+        "imaginary": "1",
+        "realHex": "0x1.0000000000000p+0",
+        "imaginaryHex": "0x1.0000000000000p+0"
+      },
+      "ulpTolerance": 8,
+      "expression": "sec(complex(1,1))",
+      "referenceDecimal": {
+        "real": "0.4983370305551867852138058917721695344328779324710939881",
+        "imaginary": "0.5910838417210450480503916929743350715036586821258864642"
+      },
+      "expected": {
+        "real": "0.4983370305551868",
+        "imaginary": "0.591083841721045"
+      },
+      "mathematicalBasis": "Independent mpmath 1.3.0 evaluation of the exact stored binary64 input; 500/650 decimal digit results agree after binary64 rounding."
+    },
+    {
+      "id": "sec-negative-both",
+      "category": "ordinary",
+      "function": "sec",
+      "input": {
+        "real": "-1",
+        "imaginary": "-1",
+        "realHex": "-0x1.0000000000000p+0",
+        "imaginaryHex": "-0x1.0000000000000p+0"
+      },
+      "ulpTolerance": 8,
+      "expression": "sec(complex(-1,-1))",
+      "referenceDecimal": {
+        "real": "0.4983370305551867852138058917721695344328779324710939881",
+        "imaginary": "0.5910838417210450480503916929743350715036586821258864642"
+      },
+      "expected": {
+        "real": "0.4983370305551868",
+        "imaginary": "0.591083841721045"
+      },
+      "mathematicalBasis": "Independent mpmath 1.3.0 evaluation of the exact stored binary64 input; 500/650 decimal digit results agree after binary64 rounding."
+    },
+    {
+      "id": "csc-one-plus-i",
+      "category": "ordinary",
+      "function": "csc",
+      "input": {
+        "real": "1",
+        "imaginary": "1",
+        "realHex": "0x1.0000000000000p+0",
+        "imaginaryHex": "0x1.0000000000000p+0"
+      },
+      "ulpTolerance": 8,
+      "expression": "csc(complex(1,1))",
+      "referenceDecimal": {
+        "real": "0.6215180171704284212349078058559201481675121418107426099",
+        "imaginary": "-0.3039310016284264503344856045097032734887298819014627517"
+      },
+      "expected": {
+        "real": "0.6215180171704284",
+        "imaginary": "-0.30393100162842646"
+      },
+      "mathematicalBasis": "Independent mpmath 1.3.0 evaluation of the exact stored binary64 input; 500/650 decimal digit results agree after binary64 rounding."
+    },
+    {
+      "id": "csc-negative-both",
+      "category": "ordinary",
+      "function": "csc",
+      "input": {
+        "real": "-1",
+        "imaginary": "-1",
+        "realHex": "-0x1.0000000000000p+0",
+        "imaginaryHex": "-0x1.0000000000000p+0"
+      },
+      "ulpTolerance": 8,
+      "expression": "csc(complex(-1,-1))",
+      "referenceDecimal": {
+        "real": "-0.6215180171704284212349078058559201481675121418107426099",
+        "imaginary": "0.3039310016284264503344856045097032734887298819014627517"
+      },
+      "expected": {
+        "real": "-0.6215180171704284",
+        "imaginary": "0.30393100162842646"
+      },
+      "mathematicalBasis": "Independent mpmath 1.3.0 evaluation of the exact stored binary64 input; 500/650 decimal digit results agree after binary64 rounding."
+    },
+    {
+      "id": "cot-one-plus-i",
+      "category": "ordinary",
+      "function": "cot",
+      "input": {
+        "real": "1",
+        "imaginary": "1",
+        "realHex": "0x1.0000000000000p+0",
+        "imaginaryHex": "0x1.0000000000000p+0"
+      },
+      "ulpTolerance": 8,
+      "expression": "cot(complex(1,1))",
+      "referenceDecimal": {
+        "real": "0.2176215618544026813651342436052380735207543691678540409",
+        "imaginary": "-0.8680141428959249486358492089162738882734387499460932712"
+      },
+      "expected": {
+        "real": "0.21762156185440268",
+        "imaginary": "-0.8680141428959249"
+      },
+      "mathematicalBasis": "Independent mpmath 1.3.0 evaluation of the exact stored binary64 input; 500/650 decimal digit results agree after binary64 rounding."
+    },
+    {
+      "id": "cot-negative-both",
+      "category": "ordinary",
+      "function": "cot",
+      "input": {
+        "real": "-1",
+        "imaginary": "-1",
+        "realHex": "-0x1.0000000000000p+0",
+        "imaginaryHex": "-0x1.0000000000000p+0"
+      },
+      "ulpTolerance": 8,
+      "expression": "cot(complex(-1,-1))",
+      "referenceDecimal": {
+        "real": "-0.2176215618544026813651342436052380735207543691678540409",
+        "imaginary": "0.8680141428959249486358492089162738882734387499460932712"
+      },
+      "expected": {
+        "real": "-0.21762156185440268",
+        "imaginary": "0.8680141428959249"
+      },
+      "mathematicalBasis": "Independent mpmath 1.3.0 evaluation of the exact stored binary64 input; 500/650 decimal digit results agree after binary64 rounding."
+    },
+    {
+      "id": "asin-one-plus-i",
+      "category": "ordinary",
+      "function": "asin",
+      "input": {
+        "real": "1",
+        "imaginary": "1",
+        "realHex": "0x1.0000000000000p+0",
+        "imaginaryHex": "0x1.0000000000000p+0"
+      },
+      "ulpTolerance": 8,
+      "expression": "asin(complex(1,1))",
+      "referenceDecimal": {
+        "real": "0.6662394324925152551040048959777927206674901387259478428",
+        "imaginary": "1.061275061905035652033018916213573485806785498938633696"
+      },
+      "expected": {
+        "real": "0.6662394324925153",
+        "imaginary": "1.0612750619050357"
+      },
+      "mathematicalBasis": "Independent mpmath 1.3.0 evaluation of the exact stored binary64 input; 500/650 decimal digit results agree after binary64 rounding."
+    },
+    {
+      "id": "asin-negative-both",
+      "category": "ordinary",
+      "function": "asin",
+      "input": {
+        "real": "-1",
+        "imaginary": "-1",
+        "realHex": "-0x1.0000000000000p+0",
+        "imaginaryHex": "-0x1.0000000000000p+0"
+      },
+      "ulpTolerance": 8,
+      "expression": "asin(complex(-1,-1))",
+      "referenceDecimal": {
+        "real": "-0.6662394324925152551040048959777927206674901387259478428",
+        "imaginary": "-1.061275061905035652033018916213573485806785498938633696"
+      },
+      "expected": {
+        "real": "-0.6662394324925153",
+        "imaginary": "-1.0612750619050357"
+      },
+      "mathematicalBasis": "Independent mpmath 1.3.0 evaluation of the exact stored binary64 input; 500/650 decimal digit results agree after binary64 rounding."
+    },
+    {
+      "id": "acos-one-plus-i",
+      "category": "ordinary",
+      "function": "acos",
+      "input": {
+        "real": "1",
+        "imaginary": "1",
+        "realHex": "0x1.0000000000000p+0",
+        "imaginaryHex": "0x1.0000000000000p+0"
+      },
+      "ulpTolerance": 8,
+      "expression": "acos(complex(1,1))",
+      "referenceDecimal": {
+        "real": "0.9045568943023813641273167956619587214310945609616050677",
+        "imaginary": "-1.061275061905035652033018916213573485806785498938633696"
+      },
+      "expected": {
+        "real": "0.9045568943023814",
+        "imaginary": "-1.0612750619050357"
+      },
+      "mathematicalBasis": "Independent mpmath 1.3.0 evaluation of the exact stored binary64 input; 500/650 decimal digit results agree after binary64 rounding."
+    },
+    {
+      "id": "acos-negative-both",
+      "category": "ordinary",
+      "function": "acos",
+      "input": {
+        "real": "-1",
+        "imaginary": "-1",
+        "realHex": "-0x1.0000000000000p+0",
+        "imaginaryHex": "-0x1.0000000000000p+0"
+      },
+      "ulpTolerance": 8,
+      "expression": "acos(complex(-1,-1))",
+      "referenceDecimal": {
+        "real": "2.237035759287411874335326587617544162766074838413500753",
+        "imaginary": "1.061275061905035652033018916213573485806785498938633696"
+      },
+      "expected": {
+        "real": "2.2370357592874117",
+        "imaginary": "1.0612750619050357"
+      },
+      "mathematicalBasis": "Independent mpmath 1.3.0 evaluation of the exact stored binary64 input; 500/650 decimal digit results agree after binary64 rounding."
+    },
+    {
+      "id": "atan-one-plus-i",
+      "category": "ordinary",
+      "function": "atan",
+      "input": {
+        "real": "1",
+        "imaginary": "1",
+        "realHex": "0x1.0000000000000p+0",
+        "imaginaryHex": "0x1.0000000000000p+0"
+      },
+      "ulpTolerance": 8,
+      "expression": "atan(complex(1,1))",
+      "referenceDecimal": {
+        "real": "1.017221967897851367722788961550482922063560876986836587",
+        "imaginary": "0.4023594781085250936501898333065469098814003385671294305"
+      },
+      "expected": {
+        "real": "1.0172219678978514",
+        "imaginary": "0.40235947810852507"
+      },
+      "mathematicalBasis": "Independent mpmath 1.3.0 evaluation of the exact stored binary64 input; 500/650 decimal digit results agree after binary64 rounding."
+    },
+    {
+      "id": "atan-negative-both",
+      "category": "ordinary",
+      "function": "atan",
+      "input": {
+        "real": "-1",
+        "imaginary": "-1",
+        "realHex": "-0x1.0000000000000p+0",
+        "imaginaryHex": "-0x1.0000000000000p+0"
+      },
+      "ulpTolerance": 8,
+      "expression": "atan(complex(-1,-1))",
+      "referenceDecimal": {
+        "real": "-1.017221967897851367722788961550482922063560876986836587",
+        "imaginary": "-0.4023594781085250936501898333065469098814003385671294305"
+      },
+      "expected": {
+        "real": "-1.0172219678978514",
+        "imaginary": "-0.40235947810852507"
+      },
+      "mathematicalBasis": "Independent mpmath 1.3.0 evaluation of the exact stored binary64 input; 500/650 decimal digit results agree after binary64 rounding."
+    },
+    {
+      "id": "asec-one-plus-i",
+      "category": "ordinary",
+      "function": "asec",
+      "input": {
+        "real": "1",
+        "imaginary": "1",
+        "realHex": "0x1.0000000000000p+0",
+        "imaginaryHex": "0x1.0000000000000p+0"
+      },
+      "ulpTolerance": 8,
+      "expression": "asec(complex(1,1))",
+      "referenceDecimal": {
+        "real": "1.118517879643705937167663293808772081383037419206750377",
+        "imaginary": "0.5306375309525178260165094581067867429033927494693168482"
+      },
+      "expected": {
+        "real": "1.1185178796437059",
+        "imaginary": "0.5306375309525179"
+      },
+      "mathematicalBasis": "Independent mpmath 1.3.0 evaluation of the exact stored binary64 input; 500/650 decimal digit results agree after binary64 rounding."
+    },
+    {
+      "id": "asec-negative-both",
+      "category": "ordinary",
+      "function": "asec",
+      "input": {
+        "real": "-1",
+        "imaginary": "-1",
+        "realHex": "-0x1.0000000000000p+0",
+        "imaginaryHex": "-0x1.0000000000000p+0"
+      },
+      "ulpTolerance": 8,
+      "expression": "asec(complex(-1,-1))",
+      "referenceDecimal": {
+        "real": "2.023074773946087301294980089470730802814131980168355444",
+        "imaginary": "-0.5306375309525178260165094581067867429033927494693168482"
+      },
+      "expected": {
+        "real": "2.0230747739460875",
+        "imaginary": "-0.5306375309525179"
+      },
+      "mathematicalBasis": "Independent mpmath 1.3.0 evaluation of the exact stored binary64 input; 500/650 decimal digit results agree after binary64 rounding."
+    },
+    {
+      "id": "acsc-one-plus-i",
+      "category": "ordinary",
+      "function": "acsc",
+      "input": {
+        "real": "1",
+        "imaginary": "1",
+        "realHex": "0x1.0000000000000p+0",
+        "imaginaryHex": "0x1.0000000000000p+0"
+      },
+      "ulpTolerance": 8,
+      "expression": "acsc(complex(1,1))",
+      "referenceDecimal": {
+        "real": "0.4522784471511906820636583978309793607155472804808025338",
+        "imaginary": "-0.5306375309525178260165094581067867429033927494693168482"
+      },
+      "expected": {
+        "real": "0.4522784471511907",
+        "imaginary": "-0.5306375309525179"
+      },
+      "mathematicalBasis": "Independent mpmath 1.3.0 evaluation of the exact stored binary64 input; 500/650 decimal digit results agree after binary64 rounding."
+    },
+    {
+      "id": "acsc-negative-both",
+      "category": "ordinary",
+      "function": "acsc",
+      "input": {
+        "real": "-1",
+        "imaginary": "-1",
+        "realHex": "-0x1.0000000000000p+0",
+        "imaginaryHex": "-0x1.0000000000000p+0"
+      },
+      "ulpTolerance": 8,
+      "expression": "acsc(complex(-1,-1))",
+      "referenceDecimal": {
+        "real": "-0.4522784471511906820636583978309793607155472804808025338",
+        "imaginary": "0.5306375309525178260165094581067867429033927494693168482"
+      },
+      "expected": {
+        "real": "-0.4522784471511907",
+        "imaginary": "0.5306375309525179"
+      },
+      "mathematicalBasis": "Independent mpmath 1.3.0 evaluation of the exact stored binary64 input; 500/650 decimal digit results agree after binary64 rounding."
+    },
+    {
+      "id": "acot-one-plus-i",
+      "category": "ordinary",
+      "function": "acot",
+      "input": {
+        "real": "1",
+        "imaginary": "1",
+        "realHex": "0x1.0000000000000p+0",
+        "imaginaryHex": "0x1.0000000000000p+0"
+      },
+      "ulpTolerance": 8,
+      "expression": "acot(complex(1,1))",
+      "referenceDecimal": {
+        "real": "0.5535743588970452515085327300892685200350238227007163233",
+        "imaginary": "-0.4023594781085250936501898333065469098814003385671294305"
+      },
+      "expected": {
+        "real": "0.5535743588970452",
+        "imaginary": "-0.40235947810852507"
+      },
+      "mathematicalBasis": "Independent mpmath 1.3.0 evaluation of the exact stored binary64 input; 500/650 decimal digit results agree after binary64 rounding. The branch is pi/2-atan(z), extending the existing real (0,pi) range."
+    },
+    {
+      "id": "acot-negative-both",
+      "category": "ordinary",
+      "function": "acot",
+      "input": {
+        "real": "-1",
+        "imaginary": "-1",
+        "realHex": "-0x1.0000000000000p+0",
+        "imaginaryHex": "-0x1.0000000000000p+0"
+      },
+      "ulpTolerance": 8,
+      "expression": "acot(complex(-1,-1))",
+      "referenceDecimal": {
+        "real": "2.588018294692747986954110653190234364162145576674389498",
+        "imaginary": "0.4023594781085250936501898333065469098814003385671294305"
+      },
+      "expected": {
+        "real": "2.588018294692748",
+        "imaginary": "0.40235947810852507"
+      },
+      "mathematicalBasis": "Independent mpmath 1.3.0 evaluation of the exact stored binary64 input; 500/650 decimal digit results agree after binary64 rounding. The branch is pi/2-atan(z), extending the existing real (0,pi) range."
+    },
+    {
+      "id": "exp-one-plus-i",
+      "category": "ordinary",
+      "function": "exp",
+      "input": {
+        "real": "1",
+        "imaginary": "1",
+        "realHex": "0x1.0000000000000p+0",
+        "imaginaryHex": "0x1.0000000000000p+0"
+      },
+      "ulpTolerance": 8,
+      "expression": "exp(complex(1,1))",
+      "referenceDecimal": {
+        "real": "1.468693939915885157138967597326604261326956736629008723",
+        "imaginary": "2.287355287178842391208171906700501808955586256668355681"
+      },
+      "expected": {
+        "real": "1.4686939399158851",
+        "imaginary": "2.2873552871788423"
+      },
+      "mathematicalBasis": "Independent mpmath 1.3.0 evaluation of the exact stored binary64 input; 500/650 decimal digit results agree after binary64 rounding."
+    },
+    {
+      "id": "exp-negative-both",
+      "category": "ordinary",
+      "function": "exp",
+      "input": {
+        "real": "-1",
+        "imaginary": "-1",
+        "realHex": "-0x1.0000000000000p+0",
+        "imaginaryHex": "-0x1.0000000000000p+0"
+      },
+      "ulpTolerance": 8,
+      "expression": "exp(complex(-1,-1))",
+      "referenceDecimal": {
+        "real": "0.1987661103464129406288031913435846982927928337902499017",
+        "imaginary": "-0.3095598756531121984439128249151294316712868666020604659"
+      },
+      "expected": {
+        "real": "0.19876611034641295",
+        "imaginary": "-0.3095598756531122"
+      },
+      "mathematicalBasis": "Independent mpmath 1.3.0 evaluation of the exact stored binary64 input; 500/650 decimal digit results agree after binary64 rounding."
+    },
+    {
+      "id": "ln-one-plus-i",
+      "category": "ordinary",
+      "function": "ln",
+      "input": {
+        "real": "1",
+        "imaginary": "1",
+        "realHex": "0x1.0000000000000p+0",
+        "imaginaryHex": "0x1.0000000000000p+0"
+      },
+      "ulpTolerance": 8,
+      "expression": "ln(complex(1,1))",
+      "referenceDecimal": {
+        "real": "0.3465735902799726547086160607290882840377500671801276271",
+        "imaginary": "0.7853981633974483096156608458198757210492923498437764552"
+      },
+      "expected": {
+        "real": "0.34657359027997264",
+        "imaginary": "0.7853981633974483"
+      },
+      "mathematicalBasis": "Independent mpmath 1.3.0 evaluation of the exact stored binary64 input; 500/650 decimal digit results agree after binary64 rounding."
+    },
+    {
+      "id": "ln-negative-both",
+      "category": "ordinary",
+      "function": "ln",
+      "input": {
+        "real": "-1",
+        "imaginary": "-1",
+        "realHex": "-0x1.0000000000000p+0",
+        "imaginaryHex": "-0x1.0000000000000p+0"
+      },
+      "ulpTolerance": 8,
+      "expression": "ln(complex(-1,-1))",
+      "referenceDecimal": {
+        "real": "0.3465735902799726547086160607290882840377500671801276271",
+        "imaginary": "-2.356194490192344928846982537459627163147877049531329366"
+      },
+      "expected": {
+        "real": "0.34657359027997264",
+        "imaginary": "-2.356194490192345"
+      },
+      "mathematicalBasis": "Independent mpmath 1.3.0 evaluation of the exact stored binary64 input; 500/650 decimal digit results agree after binary64 rounding."
+    },
+    {
+      "id": "sqrt-one-plus-i",
+      "category": "ordinary",
+      "function": "sqrt",
+      "input": {
+        "real": "1",
+        "imaginary": "1",
+        "realHex": "0x1.0000000000000p+0",
+        "imaginaryHex": "0x1.0000000000000p+0"
+      },
+      "ulpTolerance": 8,
+      "expression": "sqrt(complex(1,1))",
+      "referenceDecimal": {
+        "real": "1.098684113467809966039801195240678378544393120927157744",
+        "imaginary": "0.4550898605622273413043577578224685696201903784831500926"
+      },
+      "expected": {
+        "real": "1.09868411346781",
+        "imaginary": "0.45508986056222733"
+      },
+      "mathematicalBasis": "Independent mpmath 1.3.0 evaluation of the exact stored binary64 input; 500/650 decimal digit results agree after binary64 rounding."
+    },
+    {
+      "id": "sqrt-negative-both",
+      "category": "ordinary",
+      "function": "sqrt",
+      "input": {
+        "real": "-1",
+        "imaginary": "-1",
+        "realHex": "-0x1.0000000000000p+0",
+        "imaginaryHex": "-0x1.0000000000000p+0"
+      },
+      "ulpTolerance": 8,
+      "expression": "sqrt(complex(-1,-1))",
+      "referenceDecimal": {
+        "real": "0.4550898605622273413043577578224685696201903784831500926",
+        "imaginary": "-1.098684113467809966039801195240678378544393120927157744"
+      },
+      "expected": {
+        "real": "0.45508986056222733",
+        "imaginary": "-1.09868411346781"
+      },
+      "mathematicalBasis": "Independent mpmath 1.3.0 evaluation of the exact stored binary64 input; 500/650 decimal digit results agree after binary64 rounding."
+    },
+    {
+      "id": "log10-one-plus-i",
+      "category": "ordinary",
+      "function": "log10",
+      "input": {
+        "real": "1",
+        "imaginary": "1",
+        "realHex": "0x1.0000000000000p+0",
+        "imaginaryHex": "0x1.0000000000000p+0"
+      },
+      "ulpTolerance": 8,
+      "expression": "log10(complex(1,1))",
+      "referenceDecimal": {
+        "real": "0.1505149978319905976068694473622465133840949407310542707",
+        "imaginary": "0.34109408846046033687144590635783894255253187093098135"
+      },
+      "expected": {
+        "real": "0.1505149978319906",
+        "imaginary": "0.34109408846046035"
+      },
+      "mathematicalBasis": "Independent mpmath 1.3.0 evaluation of the exact stored binary64 input; 500/650 decimal digit results agree after binary64 rounding."
+    },
+    {
+      "id": "log10-negative-both",
+      "category": "ordinary",
+      "function": "log10",
+      "input": {
+        "real": "-1",
+        "imaginary": "-1",
+        "realHex": "-0x1.0000000000000p+0",
+        "imaginaryHex": "-0x1.0000000000000p+0"
+      },
+      "ulpTolerance": 8,
+      "expression": "log10(complex(-1,-1))",
+      "referenceDecimal": {
+        "real": "0.1505149978319905976068694473622465133840949407310542707",
+        "imaginary": "-1.02328226538138101061433771907351682765759561279294405"
+      },
+      "expected": {
+        "real": "0.1505149978319906",
+        "imaginary": "-1.0232822653813811"
+      },
+      "mathematicalBasis": "Independent mpmath 1.3.0 evaluation of the exact stored binary64 input; 500/650 decimal digit results agree after binary64 rounding."
+    },
+    {
+      "id": "log2-one-plus-i",
+      "category": "ordinary",
+      "function": "log2",
+      "input": {
+        "real": "1",
+        "imaginary": "1",
+        "realHex": "0x1.0000000000000p+0",
+        "imaginaryHex": "0x1.0000000000000p+0"
+      },
+      "ulpTolerance": 8,
+      "expression": "log2(complex(1,1))",
+      "referenceDecimal": {
+        "real": "0.5",
+        "imaginary": "1.133090035456798452406920736429166702542965366930948896"
+      },
+      "expected": {
+        "real": "0.5",
+        "imaginary": "1.1330900354567985"
+      },
+      "mathematicalBasis": "Independent mpmath 1.3.0 evaluation of the exact stored binary64 input; 500/650 decimal digit results agree after binary64 rounding."
+    },
+    {
+      "id": "log2-negative-both",
+      "category": "ordinary",
+      "function": "log2",
+      "input": {
+        "real": "-1",
+        "imaginary": "-1",
+        "realHex": "-0x1.0000000000000p+0",
+        "imaginaryHex": "-0x1.0000000000000p+0"
+      },
+      "ulpTolerance": 8,
+      "expression": "log2(complex(-1,-1))",
+      "referenceDecimal": {
+        "real": "0.5",
+        "imaginary": "-3.399270106370395357220762209287500107628896100792846688"
+      },
+      "expected": {
+        "real": "0.5",
+        "imaginary": "-3.399270106370395"
+      },
+      "mathematicalBasis": "Independent mpmath 1.3.0 evaluation of the exact stored binary64 input; 500/650 decimal digit results agree after binary64 rounding."
+    },
+    {
+      "id": "asin-cut-2-imaginary-positive",
+      "category": "branch",
+      "function": "asin",
+      "input": {
+        "real": "2",
+        "imaginary": "0",
+        "realHex": "0x1.0000000000000p+1",
+        "imaginaryHex": "0x0.0p+0"
+      },
+      "ulpTolerance": 8,
+      "expression": "asin(complex(2,0))",
+      "sideLimit": "imaginary-positive",
+      "referenceDecimal": {
+        "real": "1.57079632679489661923132169163975144209858469968755291",
+        "imaginary": "1.31695789692481670862504634730796844402698197146751648"
+      },
+      "expected": {
+        "real": "1.5707963267948966",
+        "imaginary": "1.3169578969248168"
+      },
+      "mathematicalBasis": "Independent mpmath 1.3.0 evaluation of the exact stored binary64 input; 500/650 decimal digit results agree after binary64 rounding. The stated signed-zero side is the 1e-450 one-sided limit."
+    },
+    {
+      "id": "asin-cut-2-imaginary-negative",
+      "category": "branch",
+      "function": "asin",
+      "input": {
+        "real": "2",
+        "imaginary": "-0.0",
+        "realHex": "0x1.0000000000000p+1",
+        "imaginaryHex": "-0x0.0p+0"
+      },
+      "ulpTolerance": 8,
+      "expression": "asin(complex(2,-real(i)))",
+      "sideLimit": "imaginary-negative",
+      "referenceDecimal": {
+        "real": "1.57079632679489661923132169163975144209858469968755291",
+        "imaginary": "-1.31695789692481670862504634730796844402698197146751648"
+      },
+      "expected": {
+        "real": "1.5707963267948966",
+        "imaginary": "-1.3169578969248168"
+      },
+      "mathematicalBasis": "Independent mpmath 1.3.0 evaluation of the exact stored binary64 input; 500/650 decimal digit results agree after binary64 rounding. The stated signed-zero side is the 1e-450 one-sided limit."
+    },
+    {
+      "id": "asin-cut--2-imaginary-positive",
+      "category": "branch",
+      "function": "asin",
+      "input": {
+        "real": "-2",
+        "imaginary": "0",
+        "realHex": "-0x1.0000000000000p+1",
+        "imaginaryHex": "0x0.0p+0"
+      },
+      "ulpTolerance": 8,
+      "expression": "asin(complex(-2,0))",
+      "sideLimit": "imaginary-positive",
+      "referenceDecimal": {
+        "real": "-1.57079632679489661923132169163975144209858469968755291",
+        "imaginary": "1.31695789692481670862504634730796844402698197146751648"
+      },
+      "expected": {
+        "real": "-1.5707963267948966",
+        "imaginary": "1.3169578969248168"
+      },
+      "mathematicalBasis": "Independent mpmath 1.3.0 evaluation of the exact stored binary64 input; 500/650 decimal digit results agree after binary64 rounding. The stated signed-zero side is the 1e-450 one-sided limit."
+    },
+    {
+      "id": "asin-cut--2-imaginary-negative",
+      "category": "branch",
+      "function": "asin",
+      "input": {
+        "real": "-2",
+        "imaginary": "-0.0",
+        "realHex": "-0x1.0000000000000p+1",
+        "imaginaryHex": "-0x0.0p+0"
+      },
+      "ulpTolerance": 8,
+      "expression": "asin(complex(-2,-real(i)))",
+      "sideLimit": "imaginary-negative",
+      "referenceDecimal": {
+        "real": "-1.57079632679489661923132169163975144209858469968755291",
+        "imaginary": "-1.31695789692481670862504634730796844402698197146751648"
+      },
+      "expected": {
+        "real": "-1.5707963267948966",
+        "imaginary": "-1.3169578969248168"
+      },
+      "mathematicalBasis": "Independent mpmath 1.3.0 evaluation of the exact stored binary64 input; 500/650 decimal digit results agree after binary64 rounding. The stated signed-zero side is the 1e-450 one-sided limit."
+    },
+    {
+      "id": "acos-cut-2-imaginary-positive",
+      "category": "branch",
+      "function": "acos",
+      "input": {
+        "real": "2",
+        "imaginary": "0",
+        "realHex": "0x1.0000000000000p+1",
+        "imaginaryHex": "0x0.0p+0"
+      },
+      "ulpTolerance": 8,
+      "expression": "acos(complex(2,0))",
+      "sideLimit": "imaginary-positive",
+      "referenceDecimal": {
+        "real": "5.77350269189625764509148780501957455647601751270126876e-451",
+        "imaginary": "-1.31695789692481670862504634730796844402698197146751648"
+      },
+      "expected": {
+        "real": "0.0",
+        "imaginary": "-1.3169578969248168"
+      },
+      "mathematicalBasis": "Independent mpmath 1.3.0 evaluation of the exact stored binary64 input; 500/650 decimal digit results agree after binary64 rounding. The stated signed-zero side is the 1e-450 one-sided limit."
+    },
+    {
+      "id": "acos-cut-2-imaginary-negative",
+      "category": "branch",
+      "function": "acos",
+      "input": {
+        "real": "2",
+        "imaginary": "-0.0",
+        "realHex": "0x1.0000000000000p+1",
+        "imaginaryHex": "-0x0.0p+0"
+      },
+      "ulpTolerance": 8,
+      "expression": "acos(complex(2,-real(i)))",
+      "sideLimit": "imaginary-negative",
+      "referenceDecimal": {
+        "real": "5.77350269189625764509148780501957455647601751270126876e-451",
+        "imaginary": "1.31695789692481670862504634730796844402698197146751648"
+      },
+      "expected": {
+        "real": "0.0",
+        "imaginary": "1.3169578969248168"
+      },
+      "mathematicalBasis": "Independent mpmath 1.3.0 evaluation of the exact stored binary64 input; 500/650 decimal digit results agree after binary64 rounding. The stated signed-zero side is the 1e-450 one-sided limit."
+    },
+    {
+      "id": "acos-cut--2-imaginary-positive",
+      "category": "branch",
+      "function": "acos",
+      "input": {
+        "real": "-2",
+        "imaginary": "0",
+        "realHex": "-0x1.0000000000000p+1",
+        "imaginaryHex": "0x0.0p+0"
+      },
+      "ulpTolerance": 8,
+      "expression": "acos(complex(-2,0))",
+      "sideLimit": "imaginary-positive",
+      "referenceDecimal": {
+        "real": "3.141592653589793238462643383279502884197169399375105821",
+        "imaginary": "-1.31695789692481670862504634730796844402698197146751648"
+      },
+      "expected": {
+        "real": "3.141592653589793",
+        "imaginary": "-1.3169578969248168"
+      },
+      "mathematicalBasis": "Independent mpmath 1.3.0 evaluation of the exact stored binary64 input; 500/650 decimal digit results agree after binary64 rounding. The stated signed-zero side is the 1e-450 one-sided limit."
+    },
+    {
+      "id": "acos-cut--2-imaginary-negative",
+      "category": "branch",
+      "function": "acos",
+      "input": {
+        "real": "-2",
+        "imaginary": "-0.0",
+        "realHex": "-0x1.0000000000000p+1",
+        "imaginaryHex": "-0x0.0p+0"
+      },
+      "ulpTolerance": 8,
+      "expression": "acos(complex(-2,-real(i)))",
+      "sideLimit": "imaginary-negative",
+      "referenceDecimal": {
+        "real": "3.141592653589793238462643383279502884197169399375105821",
+        "imaginary": "1.31695789692481670862504634730796844402698197146751648"
+      },
+      "expected": {
+        "real": "3.141592653589793",
+        "imaginary": "1.3169578969248168"
+      },
+      "mathematicalBasis": "Independent mpmath 1.3.0 evaluation of the exact stored binary64 input; 500/650 decimal digit results agree after binary64 rounding. The stated signed-zero side is the 1e-450 one-sided limit."
+    },
+    {
+      "id": "asec-cut-0.5-imaginary-positive",
+      "category": "branch",
+      "function": "asec",
+      "input": {
+        "real": "0.5",
+        "imaginary": "0",
+        "realHex": "0x1.0000000000000p-1",
+        "imaginaryHex": "0x0.0p+0"
+      },
+      "ulpTolerance": 8,
+      "expression": "asec(complex(0.5,0))",
+      "sideLimit": "imaginary-positive",
+      "referenceDecimal": {
+        "real": "2.309401076758503058036595122007829822590407005080507504e-450",
+        "imaginary": "1.31695789692481670862504634730796844402698197146751648"
+      },
+      "expected": {
+        "real": "0.0",
+        "imaginary": "1.3169578969248168"
+      },
+      "mathematicalBasis": "Independent mpmath 1.3.0 evaluation of the exact stored binary64 input; 500/650 decimal digit results agree after binary64 rounding. The stated signed-zero side is the 1e-450 one-sided limit."
+    },
+    {
+      "id": "asec-cut-0.5-imaginary-negative",
+      "category": "branch",
+      "function": "asec",
+      "input": {
+        "real": "0.5",
+        "imaginary": "-0.0",
+        "realHex": "0x1.0000000000000p-1",
+        "imaginaryHex": "-0x0.0p+0"
+      },
+      "ulpTolerance": 8,
+      "expression": "asec(complex(0.5,-real(i)))",
+      "sideLimit": "imaginary-negative",
+      "referenceDecimal": {
+        "real": "2.309401076758503058036595122007829822590407005080507504e-450",
+        "imaginary": "-1.31695789692481670862504634730796844402698197146751648"
+      },
+      "expected": {
+        "real": "0.0",
+        "imaginary": "-1.3169578969248168"
+      },
+      "mathematicalBasis": "Independent mpmath 1.3.0 evaluation of the exact stored binary64 input; 500/650 decimal digit results agree after binary64 rounding. The stated signed-zero side is the 1e-450 one-sided limit."
+    },
+    {
+      "id": "asec-cut--0.5-imaginary-positive",
+      "category": "branch",
+      "function": "asec",
+      "input": {
+        "real": "-0.5",
+        "imaginary": "0",
+        "realHex": "-0x1.0000000000000p-1",
+        "imaginaryHex": "0x0.0p+0"
+      },
+      "ulpTolerance": 8,
+      "expression": "asec(complex(-0.5,0))",
+      "sideLimit": "imaginary-positive",
+      "referenceDecimal": {
+        "real": "3.141592653589793238462643383279502884197169399375105821",
+        "imaginary": "1.31695789692481670862504634730796844402698197146751648"
+      },
+      "expected": {
+        "real": "3.141592653589793",
+        "imaginary": "1.3169578969248168"
+      },
+      "mathematicalBasis": "Independent mpmath 1.3.0 evaluation of the exact stored binary64 input; 500/650 decimal digit results agree after binary64 rounding. The stated signed-zero side is the 1e-450 one-sided limit."
+    },
+    {
+      "id": "asec-cut--0.5-imaginary-negative",
+      "category": "branch",
+      "function": "asec",
+      "input": {
+        "real": "-0.5",
+        "imaginary": "-0.0",
+        "realHex": "-0x1.0000000000000p-1",
+        "imaginaryHex": "-0x0.0p+0"
+      },
+      "ulpTolerance": 8,
+      "expression": "asec(complex(-0.5,-real(i)))",
+      "sideLimit": "imaginary-negative",
+      "referenceDecimal": {
+        "real": "3.141592653589793238462643383279502884197169399375105821",
+        "imaginary": "-1.31695789692481670862504634730796844402698197146751648"
+      },
+      "expected": {
+        "real": "3.141592653589793",
+        "imaginary": "-1.3169578969248168"
+      },
+      "mathematicalBasis": "Independent mpmath 1.3.0 evaluation of the exact stored binary64 input; 500/650 decimal digit results agree after binary64 rounding. The stated signed-zero side is the 1e-450 one-sided limit."
+    },
+    {
+      "id": "acsc-cut-0.5-imaginary-positive",
+      "category": "branch",
+      "function": "acsc",
+      "input": {
+        "real": "0.5",
+        "imaginary": "0",
+        "realHex": "0x1.0000000000000p-1",
+        "imaginaryHex": "0x0.0p+0"
+      },
+      "ulpTolerance": 8,
+      "expression": "acsc(complex(0.5,0))",
+      "sideLimit": "imaginary-positive",
+      "referenceDecimal": {
+        "real": "1.57079632679489661923132169163975144209858469968755291",
+        "imaginary": "-1.31695789692481670862504634730796844402698197146751648"
+      },
+      "expected": {
+        "real": "1.5707963267948966",
+        "imaginary": "-1.3169578969248168"
+      },
+      "mathematicalBasis": "Independent mpmath 1.3.0 evaluation of the exact stored binary64 input; 500/650 decimal digit results agree after binary64 rounding. The stated signed-zero side is the 1e-450 one-sided limit."
+    },
+    {
+      "id": "acsc-cut-0.5-imaginary-negative",
+      "category": "branch",
+      "function": "acsc",
+      "input": {
+        "real": "0.5",
+        "imaginary": "-0.0",
+        "realHex": "0x1.0000000000000p-1",
+        "imaginaryHex": "-0x0.0p+0"
+      },
+      "ulpTolerance": 8,
+      "expression": "acsc(complex(0.5,-real(i)))",
+      "sideLimit": "imaginary-negative",
+      "referenceDecimal": {
+        "real": "1.57079632679489661923132169163975144209858469968755291",
+        "imaginary": "1.31695789692481670862504634730796844402698197146751648"
+      },
+      "expected": {
+        "real": "1.5707963267948966",
+        "imaginary": "1.3169578969248168"
+      },
+      "mathematicalBasis": "Independent mpmath 1.3.0 evaluation of the exact stored binary64 input; 500/650 decimal digit results agree after binary64 rounding. The stated signed-zero side is the 1e-450 one-sided limit."
+    },
+    {
+      "id": "acsc-cut--0.5-imaginary-positive",
+      "category": "branch",
+      "function": "acsc",
+      "input": {
+        "real": "-0.5",
+        "imaginary": "0",
+        "realHex": "-0x1.0000000000000p-1",
+        "imaginaryHex": "0x0.0p+0"
+      },
+      "ulpTolerance": 8,
+      "expression": "acsc(complex(-0.5,0))",
+      "sideLimit": "imaginary-positive",
+      "referenceDecimal": {
+        "real": "-1.57079632679489661923132169163975144209858469968755291",
+        "imaginary": "-1.31695789692481670862504634730796844402698197146751648"
+      },
+      "expected": {
+        "real": "-1.5707963267948966",
+        "imaginary": "-1.3169578969248168"
+      },
+      "mathematicalBasis": "Independent mpmath 1.3.0 evaluation of the exact stored binary64 input; 500/650 decimal digit results agree after binary64 rounding. The stated signed-zero side is the 1e-450 one-sided limit."
+    },
+    {
+      "id": "acsc-cut--0.5-imaginary-negative",
+      "category": "branch",
+      "function": "acsc",
+      "input": {
+        "real": "-0.5",
+        "imaginary": "-0.0",
+        "realHex": "-0x1.0000000000000p-1",
+        "imaginaryHex": "-0x0.0p+0"
+      },
+      "ulpTolerance": 8,
+      "expression": "acsc(complex(-0.5,-real(i)))",
+      "sideLimit": "imaginary-negative",
+      "referenceDecimal": {
+        "real": "-1.57079632679489661923132169163975144209858469968755291",
+        "imaginary": "1.31695789692481670862504634730796844402698197146751648"
+      },
+      "expected": {
+        "real": "-1.5707963267948966",
+        "imaginary": "1.3169578969248168"
+      },
+      "mathematicalBasis": "Independent mpmath 1.3.0 evaluation of the exact stored binary64 input; 500/650 decimal digit results agree after binary64 rounding. The stated signed-zero side is the 1e-450 one-sided limit."
+    },
+    {
+      "id": "atan-cut-2-real-positive",
+      "category": "branch",
+      "function": "atan",
+      "input": {
+        "real": "0",
+        "imaginary": "2",
+        "realHex": "0x0.0p+0",
+        "imaginaryHex": "0x1.0000000000000p+1"
+      },
+      "ulpTolerance": 8,
+      "expression": "atan(complex(0,2))",
+      "sideLimit": "real-positive",
+      "referenceDecimal": {
+        "real": "1.57079632679489661923132169163975144209858469968755291",
+        "imaginary": "0.5493061443340548456976226184612628523237452789113747259"
+      },
+      "expected": {
+        "real": "1.5707963267948966",
+        "imaginary": "0.5493061443340549"
+      },
+      "mathematicalBasis": "Independent mpmath 1.3.0 evaluation of the exact stored binary64 input; 500/650 decimal digit results agree after binary64 rounding. The stated signed-zero side is the 1e-450 one-sided limit."
+    },
+    {
+      "id": "atan-cut-2-real-negative",
+      "category": "branch",
+      "function": "atan",
+      "input": {
+        "real": "-0.0",
+        "imaginary": "2",
+        "realHex": "-0x0.0p+0",
+        "imaginaryHex": "0x1.0000000000000p+1"
+      },
+      "ulpTolerance": 8,
+      "expression": "atan(complex(-real(i),2))",
+      "sideLimit": "real-negative",
+      "referenceDecimal": {
+        "real": "-1.57079632679489661923132169163975144209858469968755291",
+        "imaginary": "0.5493061443340548456976226184612628523237452789113747259"
+      },
+      "expected": {
+        "real": "-1.5707963267948966",
+        "imaginary": "0.5493061443340549"
+      },
+      "mathematicalBasis": "Independent mpmath 1.3.0 evaluation of the exact stored binary64 input; 500/650 decimal digit results agree after binary64 rounding. The stated signed-zero side is the 1e-450 one-sided limit."
+    },
+    {
+      "id": "atan-cut--2-real-positive",
+      "category": "branch",
+      "function": "atan",
+      "input": {
+        "real": "0",
+        "imaginary": "-2",
+        "realHex": "0x0.0p+0",
+        "imaginaryHex": "-0x1.0000000000000p+1"
+      },
+      "ulpTolerance": 8,
+      "expression": "atan(complex(0,-2))",
+      "sideLimit": "real-positive",
+      "referenceDecimal": {
+        "real": "1.57079632679489661923132169163975144209858469968755291",
+        "imaginary": "-0.5493061443340548456976226184612628523237452789113747259"
+      },
+      "expected": {
+        "real": "1.5707963267948966",
+        "imaginary": "-0.5493061443340549"
+      },
+      "mathematicalBasis": "Independent mpmath 1.3.0 evaluation of the exact stored binary64 input; 500/650 decimal digit results agree after binary64 rounding. The stated signed-zero side is the 1e-450 one-sided limit."
+    },
+    {
+      "id": "atan-cut--2-real-negative",
+      "category": "branch",
+      "function": "atan",
+      "input": {
+        "real": "-0.0",
+        "imaginary": "-2",
+        "realHex": "-0x0.0p+0",
+        "imaginaryHex": "-0x1.0000000000000p+1"
+      },
+      "ulpTolerance": 8,
+      "expression": "atan(complex(-real(i),-2))",
+      "sideLimit": "real-negative",
+      "referenceDecimal": {
+        "real": "-1.57079632679489661923132169163975144209858469968755291",
+        "imaginary": "-0.5493061443340548456976226184612628523237452789113747259"
+      },
+      "expected": {
+        "real": "-1.5707963267948966",
+        "imaginary": "-0.5493061443340549"
+      },
+      "mathematicalBasis": "Independent mpmath 1.3.0 evaluation of the exact stored binary64 input; 500/650 decimal digit results agree after binary64 rounding. The stated signed-zero side is the 1e-450 one-sided limit."
+    },
+    {
+      "id": "acot-cut-2-real-positive",
+      "category": "branch",
+      "function": "acot",
+      "input": {
+        "real": "0",
+        "imaginary": "2",
+        "realHex": "0x0.0p+0",
+        "imaginaryHex": "0x1.0000000000000p+1"
+      },
+      "ulpTolerance": 8,
+      "expression": "acot(complex(0,2))",
+      "sideLimit": "real-positive",
+      "referenceDecimal": {
+        "real": "3.333333333333333333333333333333333333333333333333333333e-451",
+        "imaginary": "-0.5493061443340548456976226184612628523237452789113747259"
+      },
+      "expected": {
+        "real": "0.0",
+        "imaginary": "-0.5493061443340549"
+      },
+      "mathematicalBasis": "Independent mpmath 1.3.0 evaluation of the exact stored binary64 input; 500/650 decimal digit results agree after binary64 rounding. The branch is pi/2-atan(z), extending the existing real (0,pi) range. The stated signed-zero side is the 1e-450 one-sided limit."
+    },
+    {
+      "id": "acot-cut-2-real-negative",
+      "category": "branch",
+      "function": "acot",
+      "input": {
+        "real": "-0.0",
+        "imaginary": "2",
+        "realHex": "-0x0.0p+0",
+        "imaginaryHex": "0x1.0000000000000p+1"
+      },
+      "ulpTolerance": 8,
+      "expression": "acot(complex(-real(i),2))",
+      "sideLimit": "real-negative",
+      "referenceDecimal": {
+        "real": "3.141592653589793238462643383279502884197169399375105821",
+        "imaginary": "-0.5493061443340548456976226184612628523237452789113747259"
+      },
+      "expected": {
+        "real": "3.141592653589793",
+        "imaginary": "-0.5493061443340549"
+      },
+      "mathematicalBasis": "Independent mpmath 1.3.0 evaluation of the exact stored binary64 input; 500/650 decimal digit results agree after binary64 rounding. The branch is pi/2-atan(z), extending the existing real (0,pi) range. The stated signed-zero side is the 1e-450 one-sided limit."
+    },
+    {
+      "id": "acot-cut--2-real-positive",
+      "category": "branch",
+      "function": "acot",
+      "input": {
+        "real": "0",
+        "imaginary": "-2",
+        "realHex": "0x0.0p+0",
+        "imaginaryHex": "-0x1.0000000000000p+1"
+      },
+      "ulpTolerance": 8,
+      "expression": "acot(complex(0,-2))",
+      "sideLimit": "real-positive",
+      "referenceDecimal": {
+        "real": "3.333333333333333333333333333333333333333333333333333333e-451",
+        "imaginary": "0.5493061443340548456976226184612628523237452789113747259"
+      },
+      "expected": {
+        "real": "0.0",
+        "imaginary": "0.5493061443340549"
+      },
+      "mathematicalBasis": "Independent mpmath 1.3.0 evaluation of the exact stored binary64 input; 500/650 decimal digit results agree after binary64 rounding. The branch is pi/2-atan(z), extending the existing real (0,pi) range. The stated signed-zero side is the 1e-450 one-sided limit."
+    },
+    {
+      "id": "acot-cut--2-real-negative",
+      "category": "branch",
+      "function": "acot",
+      "input": {
+        "real": "-0.0",
+        "imaginary": "-2",
+        "realHex": "-0x0.0p+0",
+        "imaginaryHex": "-0x1.0000000000000p+1"
+      },
+      "ulpTolerance": 8,
+      "expression": "acot(complex(-real(i),-2))",
+      "sideLimit": "real-negative",
+      "referenceDecimal": {
+        "real": "3.141592653589793238462643383279502884197169399375105821",
+        "imaginary": "0.5493061443340548456976226184612628523237452789113747259"
+      },
+      "expected": {
+        "real": "3.141592653589793",
+        "imaginary": "0.5493061443340549"
+      },
+      "mathematicalBasis": "Independent mpmath 1.3.0 evaluation of the exact stored binary64 input; 500/650 decimal digit results agree after binary64 rounding. The branch is pi/2-atan(z), extending the existing real (0,pi) range. The stated signed-zero side is the 1e-450 one-sided limit."
+    },
+    {
+      "id": "ln-negative-axis-imaginary-positive",
+      "category": "branch",
+      "function": "ln",
+      "input": {
+        "real": "-4",
+        "imaginary": "0",
+        "realHex": "-0x1.0000000000000p+2",
+        "imaginaryHex": "0x0.0p+0"
+      },
+      "ulpTolerance": 8,
+      "expression": "ln(complex(-4,0))",
+      "sideLimit": "imaginary-positive",
+      "referenceDecimal": {
+        "real": "1.386294361119890618834464242916353136151000268720510508",
+        "imaginary": "3.141592653589793238462643383279502884197169399375105821"
+      },
+      "expected": {
+        "real": "1.3862943611198906",
+        "imaginary": "3.141592653589793"
+      },
+      "mathematicalBasis": "Independent mpmath 1.3.0 evaluation of the exact stored binary64 input; 500/650 decimal digit results agree after binary64 rounding. The stated signed-zero side is the 1e-450 one-sided limit."
+    },
+    {
+      "id": "ln-negative-axis-imaginary-negative",
+      "category": "branch",
+      "function": "ln",
+      "input": {
+        "real": "-4",
+        "imaginary": "-0.0",
+        "realHex": "-0x1.0000000000000p+2",
+        "imaginaryHex": "-0x0.0p+0"
+      },
+      "ulpTolerance": 8,
+      "expression": "ln(complex(-4,-real(i)))",
+      "sideLimit": "imaginary-negative",
+      "referenceDecimal": {
+        "real": "1.386294361119890618834464242916353136151000268720510508",
+        "imaginary": "-3.141592653589793238462643383279502884197169399375105821"
+      },
+      "expected": {
+        "real": "1.3862943611198906",
+        "imaginary": "-3.141592653589793"
+      },
+      "mathematicalBasis": "Independent mpmath 1.3.0 evaluation of the exact stored binary64 input; 500/650 decimal digit results agree after binary64 rounding. The stated signed-zero side is the 1e-450 one-sided limit."
+    },
+    {
+      "id": "log10-negative-axis-imaginary-positive",
+      "category": "branch",
+      "function": "log10",
+      "input": {
+        "real": "-4",
+        "imaginary": "0",
+        "realHex": "-0x1.0000000000000p+2",
+        "imaginaryHex": "0x0.0p+0"
+      },
+      "ulpTolerance": 8,
+      "expression": "log10(complex(-4,0))",
+      "sideLimit": "imaginary-positive",
+      "referenceDecimal": {
+        "real": "0.6020599913279623904274777894489860535363797629242170826",
+        "imaginary": "1.3643763538418413474857836254313557702101274837239254"
+      },
+      "expected": {
+        "real": "0.6020599913279624",
+        "imaginary": "1.3643763538418414"
+      },
+      "mathematicalBasis": "Independent mpmath 1.3.0 evaluation of the exact stored binary64 input; 500/650 decimal digit results agree after binary64 rounding. The stated signed-zero side is the 1e-450 one-sided limit."
+    },
+    {
+      "id": "log10-negative-axis-imaginary-negative",
+      "category": "branch",
+      "function": "log10",
+      "input": {
+        "real": "-4",
+        "imaginary": "-0.0",
+        "realHex": "-0x1.0000000000000p+2",
+        "imaginaryHex": "-0x0.0p+0"
+      },
+      "ulpTolerance": 8,
+      "expression": "log10(complex(-4,-real(i)))",
+      "sideLimit": "imaginary-negative",
+      "referenceDecimal": {
+        "real": "0.6020599913279623904274777894489860535363797629242170826",
+        "imaginary": "-1.3643763538418413474857836254313557702101274837239254"
+      },
+      "expected": {
+        "real": "0.6020599913279624",
+        "imaginary": "-1.3643763538418414"
+      },
+      "mathematicalBasis": "Independent mpmath 1.3.0 evaluation of the exact stored binary64 input; 500/650 decimal digit results agree after binary64 rounding. The stated signed-zero side is the 1e-450 one-sided limit."
+    },
+    {
+      "id": "log2-negative-axis-imaginary-positive",
+      "category": "branch",
+      "function": "log2",
+      "input": {
+        "real": "-4",
+        "imaginary": "0",
+        "realHex": "-0x1.0000000000000p+2",
+        "imaginaryHex": "0x0.0p+0"
+      },
+      "ulpTolerance": 8,
+      "expression": "log2(complex(-4,0))",
+      "sideLimit": "imaginary-positive",
+      "referenceDecimal": {
+        "real": "2.0",
+        "imaginary": "4.532360141827193809627682945716666810171861467723795584"
+      },
+      "expected": {
+        "real": "2.0",
+        "imaginary": "4.532360141827194"
+      },
+      "mathematicalBasis": "Independent mpmath 1.3.0 evaluation of the exact stored binary64 input; 500/650 decimal digit results agree after binary64 rounding. The stated signed-zero side is the 1e-450 one-sided limit."
+    },
+    {
+      "id": "log2-negative-axis-imaginary-negative",
+      "category": "branch",
+      "function": "log2",
+      "input": {
+        "real": "-4",
+        "imaginary": "-0.0",
+        "realHex": "-0x1.0000000000000p+2",
+        "imaginaryHex": "-0x0.0p+0"
+      },
+      "ulpTolerance": 8,
+      "expression": "log2(complex(-4,-real(i)))",
+      "sideLimit": "imaginary-negative",
+      "referenceDecimal": {
+        "real": "2.0",
+        "imaginary": "-4.532360141827193809627682945716666810171861467723795584"
+      },
+      "expected": {
+        "real": "2.0",
+        "imaginary": "-4.532360141827194"
+      },
+      "mathematicalBasis": "Independent mpmath 1.3.0 evaluation of the exact stored binary64 input; 500/650 decimal digit results agree after binary64 rounding. The stated signed-zero side is the 1e-450 one-sided limit."
+    },
+    {
+      "id": "sqrt-negative-axis-imaginary-positive",
+      "category": "branch",
+      "function": "sqrt",
+      "input": {
+        "real": "-4",
+        "imaginary": "0",
+        "realHex": "-0x1.0000000000000p+2",
+        "imaginaryHex": "0x0.0p+0"
+      },
+      "ulpTolerance": 8,
+      "expression": "sqrt(complex(-4,0))",
+      "sideLimit": "imaginary-positive",
+      "referenceDecimal": {
+        "real": "2.5e-451",
+        "imaginary": "2.0"
+      },
+      "expected": {
+        "real": "0.0",
+        "imaginary": "2.0"
+      },
+      "mathematicalBasis": "Independent mpmath 1.3.0 evaluation of the exact stored binary64 input; 500/650 decimal digit results agree after binary64 rounding. The stated signed-zero side is the 1e-450 one-sided limit."
+    },
+    {
+      "id": "sqrt-negative-axis-imaginary-negative",
+      "category": "branch",
+      "function": "sqrt",
+      "input": {
+        "real": "-4",
+        "imaginary": "-0.0",
+        "realHex": "-0x1.0000000000000p+2",
+        "imaginaryHex": "-0x0.0p+0"
+      },
+      "ulpTolerance": 8,
+      "expression": "sqrt(complex(-4,-real(i)))",
+      "sideLimit": "imaginary-negative",
+      "referenceDecimal": {
+        "real": "2.5e-451",
+        "imaginary": "-2.0"
+      },
+      "expected": {
+        "real": "0.0",
+        "imaginary": "-2.0"
+      },
+      "mathematicalBasis": "Independent mpmath 1.3.0 evaluation of the exact stored binary64 input; 500/650 decimal digit results agree after binary64 rounding. The stated signed-zero side is the 1e-450 one-sided limit."
+    },
+    {
+      "id": "sin-finite-above-hyperbolic-overflow",
+      "category": "range",
+      "function": "sin",
+      "input": {
+        "real": "1",
+        "imaginary": "710.5",
+        "realHex": "0x1.0000000000000p+0",
+        "imaginaryHex": "0x1.6340000000000p+9"
+      },
+      "ulpTolerance": 8,
+      "expression": "sin(complex(1,710.5))",
+      "referenceDecimal": {
+        "real": "1.549667560769662307785015089608620078531120673312621507e+308",
+        "imaginary": "9.950300979231658653527778467723432496974156843475390125e+307"
+      },
+      "expected": {
+        "real": "1.5496675607696623e+308",
+        "imaginary": "9.950300979231658e+307"
+      },
+      "mathematicalBasis": "Independent mpmath 1.3.0 evaluation of the exact stored binary64 input; 500/650 decimal digit results agree after binary64 rounding."
+    },
+    {
+      "id": "cos-finite-above-hyperbolic-overflow",
+      "category": "range",
+      "function": "cos",
+      "input": {
+        "real": "1",
+        "imaginary": "710.5",
+        "realHex": "0x1.0000000000000p+0",
+        "imaginaryHex": "0x1.6340000000000p+9"
+      },
+      "ulpTolerance": 8,
+      "expression": "cos(complex(1,710.5))",
+      "referenceDecimal": {
+        "real": "9.950300979231658653527778467723432496974156843475390125e+307",
+        "imaginary": "-1.549667560769662307785015089608620078531120673312621507e+308"
+      },
+      "expected": {
+        "real": "9.950300979231658e+307",
+        "imaginary": "-1.5496675607696623e+308"
+      },
+      "mathematicalBasis": "Independent mpmath 1.3.0 evaluation of the exact stored binary64 input; 500/650 decimal digit results agree after binary64 rounding."
+    },
+    {
+      "id": "tan-scaled-1-350",
+      "category": "range",
+      "function": "tan",
+      "input": {
+        "real": "1",
+        "imaginary": "350",
+        "realHex": "0x1.0000000000000p+0",
+        "imaginaryHex": "0x1.5e00000000000p+8"
+      },
+      "ulpTolerance": 8,
+      "expression": "tan(complex(1,350))",
+      "referenceDecimal": {
+        "real": "1.79307570211485808941198950368371311866693780104734094e-304",
+        "imaginary": "1.0"
+      },
+      "expected": {
+        "real": "1.793075702114858e-304",
+        "imaginary": "1.0"
+      },
+      "mathematicalBasis": "Independent mpmath 1.3.0 evaluation of the exact stored binary64 input; 500/650 decimal digit results agree after binary64 rounding."
+    },
+    {
+      "id": "tan-scaled--1--350",
+      "category": "range",
+      "function": "tan",
+      "input": {
+        "real": "-1",
+        "imaginary": "-350",
+        "realHex": "-0x1.0000000000000p+0",
+        "imaginaryHex": "-0x1.5e00000000000p+8"
+      },
+      "ulpTolerance": 8,
+      "expression": "tan(complex(-1,-350))",
+      "referenceDecimal": {
+        "real": "-1.79307570211485808941198950368371311866693780104734094e-304",
+        "imaginary": "-1.0"
+      },
+      "expected": {
+        "real": "-1.793075702114858e-304",
+        "imaginary": "-1.0"
+      },
+      "mathematicalBasis": "Independent mpmath 1.3.0 evaluation of the exact stored binary64 input; 500/650 decimal digit results agree after binary64 rounding."
+    },
+    {
+      "id": "tan-scaled-1-1000",
+      "category": "range",
+      "function": "tan",
+      "input": {
+        "real": "1",
+        "imaginary": "1000",
+        "realHex": "0x1.0000000000000p+0",
+        "imaginaryHex": "0x1.f400000000000p+9"
+      },
+      "ulpTolerance": 8,
+      "expression": "tan(complex(1,1000))",
+      "referenceDecimal": {
+        "real": "4.685674878815269769145050433301098256129969489431774405e-869",
+        "imaginary": "1.0"
+      },
+      "expected": {
+        "real": "0.0",
+        "imaginary": "1.0"
+      },
+      "mathematicalBasis": "Independent mpmath 1.3.0 evaluation of the exact stored binary64 input; 500/650 decimal digit results agree after binary64 rounding."
+    },
+    {
+      "id": "tan-scaled-1e308-350",
+      "category": "range",
+      "function": "tan",
+      "input": {
+        "real": "1e308",
+        "imaginary": "350",
+        "realHex": "0x1.1ccf385ebc8a0p+1023",
+        "imaginaryHex": "0x1.5e00000000000p+8"
+      },
+      "ulpTolerance": 8,
+      "expression": "tan(complex(1e308,350))",
+      "referenceDecimal": {
+        "real": "-1.593782576338076026330121646716362859321205415912123721e-304",
+        "imaginary": "1.0"
+      },
+      "expected": {
+        "real": "-1.593782576338076e-304",
+        "imaginary": "1.0"
+      },
+      "mathematicalBasis": "Independent mpmath 1.3.0 evaluation of the exact stored binary64 input; 500/650 decimal digit results agree after binary64 rounding."
+    },
+    {
+      "id": "cot-scaled-1-350",
+      "category": "range",
+      "function": "cot",
+      "input": {
+        "real": "1",
+        "imaginary": "350",
+        "realHex": "0x1.0000000000000p+0",
+        "imaginaryHex": "0x1.5e00000000000p+8"
+      },
+      "ulpTolerance": 8,
+      "expression": "cot(complex(1,350))",
+      "referenceDecimal": {
+        "real": "1.79307570211485808941198950368371311866693780104734094e-304",
+        "imaginary": "-1.0"
+      },
+      "expected": {
+        "real": "1.793075702114858e-304",
+        "imaginary": "-1.0"
+      },
+      "mathematicalBasis": "Independent mpmath 1.3.0 evaluation of the exact stored binary64 input; 500/650 decimal digit results agree after binary64 rounding."
+    },
+    {
+      "id": "cot-scaled--1--350",
+      "category": "range",
+      "function": "cot",
+      "input": {
+        "real": "-1",
+        "imaginary": "-350",
+        "realHex": "-0x1.0000000000000p+0",
+        "imaginaryHex": "-0x1.5e00000000000p+8"
+      },
+      "ulpTolerance": 8,
+      "expression": "cot(complex(-1,-350))",
+      "referenceDecimal": {
+        "real": "-1.79307570211485808941198950368371311866693780104734094e-304",
+        "imaginary": "1.0"
+      },
+      "expected": {
+        "real": "-1.793075702114858e-304",
+        "imaginary": "1.0"
+      },
+      "mathematicalBasis": "Independent mpmath 1.3.0 evaluation of the exact stored binary64 input; 500/650 decimal digit results agree after binary64 rounding."
+    },
+    {
+      "id": "cot-scaled-1-1000",
+      "category": "range",
+      "function": "cot",
+      "input": {
+        "real": "1",
+        "imaginary": "1000",
+        "realHex": "0x1.0000000000000p+0",
+        "imaginaryHex": "0x1.f400000000000p+9"
+      },
+      "ulpTolerance": 8,
+      "expression": "cot(complex(1,1000))",
+      "referenceDecimal": {
+        "real": "4.685674878815269769145050433301098256129969489431774405e-869",
+        "imaginary": "-1.0"
+      },
+      "expected": {
+        "real": "0.0",
+        "imaginary": "-1.0"
+      },
+      "mathematicalBasis": "Independent mpmath 1.3.0 evaluation of the exact stored binary64 input; 500/650 decimal digit results agree after binary64 rounding."
+    },
+    {
+      "id": "cot-scaled-1e308-350",
+      "category": "range",
+      "function": "cot",
+      "input": {
+        "real": "1e308",
+        "imaginary": "350",
+        "realHex": "0x1.1ccf385ebc8a0p+1023",
+        "imaginaryHex": "0x1.5e00000000000p+8"
+      },
+      "ulpTolerance": 8,
+      "expression": "cot(complex(1e308,350))",
+      "referenceDecimal": {
+        "real": "-1.593782576338076026330121646716362859321205415912123721e-304",
+        "imaginary": "-1.0"
+      },
+      "expected": {
+        "real": "-1.593782576338076e-304",
+        "imaginary": "-1.0"
+      },
+      "mathematicalBasis": "Independent mpmath 1.3.0 evaluation of the exact stored binary64 input; 500/650 decimal digit results agree after binary64 rounding."
+    },
+    {
+      "id": "sec-scaled-1-710",
+      "category": "range",
+      "function": "sec",
+      "input": {
+        "real": "1",
+        "imaginary": "710",
+        "realHex": "0x1.0000000000000p+0",
+        "imaginaryHex": "0x1.6300000000000p+9"
+      },
+      "ulpTolerance": 8,
+      "expression": "sec(complex(1,710))",
+      "referenceDecimal": {
+        "real": "4.837095538916129510819185932823181522157472479106703455e-309",
+        "imaginary": "7.53332995720174734594565231827495971944438343494720379e-309"
+      },
+      "expected": {
+        "real": "4.83709553891613e-309",
+        "imaginary": "7.53332995720175e-309"
+      },
+      "mathematicalBasis": "Independent mpmath 1.3.0 evaluation of the exact stored binary64 input; 500/650 decimal digit results agree after binary64 rounding."
+    },
+    {
+      "id": "sec-scaled-1-745",
+      "category": "range",
+      "function": "sec",
+      "input": {
+        "real": "1",
+        "imaginary": "745",
+        "realHex": "0x1.0000000000000p+0",
+        "imaginaryHex": "0x1.7480000000000p+9"
+      },
+      "ulpTolerance": 8,
+      "expression": "sec(complex(1,745))",
+      "referenceDecimal": {
+        "real": "3.049845215285232211453918255626395727765386294652127208e-324",
+        "imaginary": "4.749852497287013943443256913523189403669346512615866174e-324"
+      },
+      "expected": {
+        "real": "5e-324",
+        "imaginary": "5e-324"
+      },
+      "mathematicalBasis": "Independent mpmath 1.3.0 evaluation of the exact stored binary64 input; 500/650 decimal digit results agree after binary64 rounding."
+    },
+    {
+      "id": "sec-scaled--1--710",
+      "category": "range",
+      "function": "sec",
+      "input": {
+        "real": "-1",
+        "imaginary": "-710",
+        "realHex": "-0x1.0000000000000p+0",
+        "imaginaryHex": "-0x1.6300000000000p+9"
+      },
+      "ulpTolerance": 8,
+      "expression": "sec(complex(-1,-710))",
+      "referenceDecimal": {
+        "real": "4.837095538916129510819185932823181522157472479106703455e-309",
+        "imaginary": "7.53332995720174734594565231827495971944438343494720379e-309"
+      },
+      "expected": {
+        "real": "4.83709553891613e-309",
+        "imaginary": "7.53332995720175e-309"
+      },
+      "mathematicalBasis": "Independent mpmath 1.3.0 evaluation of the exact stored binary64 input; 500/650 decimal digit results agree after binary64 rounding."
+    },
+    {
+      "id": "csc-scaled-1-710",
+      "category": "range",
+      "function": "csc",
+      "input": {
+        "real": "1",
+        "imaginary": "710",
+        "realHex": "0x1.0000000000000p+0",
+        "imaginaryHex": "0x1.6300000000000p+9"
+      },
+      "ulpTolerance": 8,
+      "expression": "csc(complex(1,710))",
+      "referenceDecimal": {
+        "real": "7.53332995720174734594565231827495971944438343494720379e-309",
+        "imaginary": "-4.837095538916129510819185932823181522157472479106703455e-309"
+      },
+      "expected": {
+        "real": "7.53332995720175e-309",
+        "imaginary": "-4.83709553891613e-309"
+      },
+      "mathematicalBasis": "Independent mpmath 1.3.0 evaluation of the exact stored binary64 input; 500/650 decimal digit results agree after binary64 rounding."
+    },
+    {
+      "id": "csc-scaled-1-745",
+      "category": "range",
+      "function": "csc",
+      "input": {
+        "real": "1",
+        "imaginary": "745",
+        "realHex": "0x1.0000000000000p+0",
+        "imaginaryHex": "0x1.7480000000000p+9"
+      },
+      "ulpTolerance": 8,
+      "expression": "csc(complex(1,745))",
+      "referenceDecimal": {
+        "real": "4.749852497287013943443256913523189403669346512615866174e-324",
+        "imaginary": "-3.049845215285232211453918255626395727765386294652127208e-324"
+      },
+      "expected": {
+        "real": "5e-324",
+        "imaginary": "-5e-324"
+      },
+      "mathematicalBasis": "Independent mpmath 1.3.0 evaluation of the exact stored binary64 input; 500/650 decimal digit results agree after binary64 rounding."
+    },
+    {
+      "id": "csc-scaled--1--710",
+      "category": "range",
+      "function": "csc",
+      "input": {
+        "real": "-1",
+        "imaginary": "-710",
+        "realHex": "-0x1.0000000000000p+0",
+        "imaginaryHex": "-0x1.6300000000000p+9"
+      },
+      "ulpTolerance": 8,
+      "expression": "csc(complex(-1,-710))",
+      "referenceDecimal": {
+        "real": "-7.53332995720174734594565231827495971944438343494720379e-309",
+        "imaginary": "4.837095538916129510819185932823181522157472479106703455e-309"
+      },
+      "expected": {
+        "real": "-7.53332995720175e-309",
+        "imaginary": "4.83709553891613e-309"
+      },
+      "mathematicalBasis": "Independent mpmath 1.3.0 evaluation of the exact stored binary64 input; 500/650 decimal digit results agree after binary64 rounding."
+    },
+    {
+      "id": "asin-large-finite",
+      "category": "range",
+      "function": "asin",
+      "input": {
+        "real": "1e308",
+        "imaginary": "1e308",
+        "realHex": "0x1.1ccf385ebc8a0p+1023",
+        "imaginaryHex": "0x1.1ccf385ebc8a0p+1023"
+      },
+      "ulpTolerance": 8,
+      "expression": "asin(complex(1e308,1e308))",
+      "referenceDecimal": {
+        "real": "0.7853981633974483096156608458198757210492923498437764552",
+        "imaginary": "710.2359294130059886526462798544118961503875127063244655"
+      },
+      "expected": {
+        "real": "0.7853981633974483",
+        "imaginary": "710.235929413006"
+      },
+      "mathematicalBasis": "Independent mpmath 1.3.0 evaluation of the exact stored binary64 input; 500/650 decimal digit results agree after binary64 rounding."
+    },
+    {
+      "id": "acos-large-finite",
+      "category": "range",
+      "function": "acos",
+      "input": {
+        "real": "1e308",
+        "imaginary": "1e308",
+        "realHex": "0x1.1ccf385ebc8a0p+1023",
+        "imaginaryHex": "0x1.1ccf385ebc8a0p+1023"
+      },
+      "ulpTolerance": 8,
+      "expression": "acos(complex(1e308,1e308))",
+      "referenceDecimal": {
+        "real": "0.7853981633974483096156608458198757210492923498437764552",
+        "imaginary": "-710.2359294130059886526462798544118961503875127063244655"
+      },
+      "expected": {
+        "real": "0.7853981633974483",
+        "imaginary": "-710.235929413006"
+      },
+      "mathematicalBasis": "Independent mpmath 1.3.0 evaluation of the exact stored binary64 input; 500/650 decimal digit results agree after binary64 rounding."
+    },
+    {
+      "id": "atan-large-finite",
+      "category": "range",
+      "function": "atan",
+      "input": {
+        "real": "1e308",
+        "imaginary": "1e308",
+        "realHex": "0x1.1ccf385ebc8a0p+1023",
+        "imaginaryHex": "0x1.1ccf385ebc8a0p+1023"
+      },
+      "ulpTolerance": 8,
+      "expression": "atan(complex(1e308,1e308))",
+      "referenceDecimal": {
+        "real": "1.57079632679489661923132169163975144209858469968755291",
+        "imaginary": "4.999999999999999945104681852797723515674575412645529806e-309"
+      },
+      "expected": {
+        "real": "1.5707963267948966",
+        "imaginary": "5e-309"
+      },
+      "mathematicalBasis": "Independent mpmath 1.3.0 evaluation of the exact stored binary64 input; 500/650 decimal digit results agree after binary64 rounding."
+    },
+    {
+      "id": "acot-large-finite",
+      "category": "range",
+      "function": "acot",
+      "input": {
+        "real": "1e308",
+        "imaginary": "1e308",
+        "realHex": "0x1.1ccf385ebc8a0p+1023",
+        "imaginaryHex": "0x1.1ccf385ebc8a0p+1023"
+      },
+      "ulpTolerance": 8,
+      "expression": "acot(complex(1e308,1e308))",
+      "referenceDecimal": {
+        "real": "4.999999999999999945104681852797723515674575412645529806e-309",
+        "imaginary": "-4.999999999999999945104681852797723515674575412645529806e-309"
+      },
+      "expected": {
+        "real": "5e-309",
+        "imaginary": "-5e-309"
+      },
+      "mathematicalBasis": "Independent mpmath 1.3.0 evaluation of the exact stored binary64 input; 500/650 decimal digit results agree after binary64 rounding. The branch is pi/2-atan(z), extending the existing real (0,pi) range."
+    },
+    {
+      "id": "ln-large-finite",
+      "category": "range",
+      "function": "ln",
+      "input": {
+        "real": "1e308",
+        "imaginary": "1e308",
+        "realHex": "0x1.1ccf385ebc8a0p+1023",
+        "imaginaryHex": "0x1.1ccf385ebc8a0p+1023"
+      },
+      "ulpTolerance": 8,
+      "expression": "ln(complex(1e308,1e308))",
+      "referenceDecimal": {
+        "real": "709.5427822324460433432290477329537195823120125719642103",
+        "imaginary": "0.7853981633974483096156608458198757210492923498437764552"
+      },
+      "expected": {
+        "real": "709.542782232446",
+        "imaginary": "0.7853981633974483"
+      },
+      "mathematicalBasis": "Independent mpmath 1.3.0 evaluation of the exact stored binary64 input; 500/650 decimal digit results agree after binary64 rounding."
+    },
+    {
+      "id": "log10-large-finite",
+      "category": "range",
+      "function": "log10",
+      "input": {
+        "real": "1e308",
+        "imaginary": "1e308",
+        "realHex": "0x1.1ccf385ebc8a0p+1023",
+        "imaginaryHex": "0x1.1ccf385ebc8a0p+1023"
+      },
+      "ulpTolerance": 8,
+      "expression": "log10(complex(1e308,1e308))",
+      "referenceDecimal": {
+        "real": "308.1505149978319906023750161980929246823048392737353382",
+        "imaginary": "0.34109408846046033687144590635783894255253187093098135"
+      },
+      "expected": {
+        "real": "308.150514997832",
+        "imaginary": "0.34109408846046035"
+      },
+      "mathematicalBasis": "Independent mpmath 1.3.0 evaluation of the exact stored binary64 input; 500/650 decimal digit results agree after binary64 rounding."
+    },
+    {
+      "id": "log2-large-finite",
+      "category": "range",
+      "function": "log2",
+      "input": {
+        "real": "1e308",
+        "imaginary": "1e308",
+        "realHex": "0x1.1ccf385ebc8a0p+1023",
+        "imaginaryHex": "0x1.1ccf385ebc8a0p+1023"
+      },
+      "ulpTolerance": 8,
+      "expression": "log2(complex(1e308,1e308))",
+      "referenceDecimal": {
+        "real": "1023.653853225307603159897824934530302899096976615461838",
+        "imaginary": "1.133090035456798452406920736429166702542965366930948896"
+      },
+      "expected": {
+        "real": "1023.6538532253076",
+        "imaginary": "1.1330900354567985"
+      },
+      "mathematicalBasis": "Independent mpmath 1.3.0 evaluation of the exact stored binary64 input; 500/650 decimal digit results agree after binary64 rounding."
+    },
+    {
+      "id": "sqrt-large-finite",
+      "category": "range",
+      "function": "sqrt",
+      "input": {
+        "real": "1e308",
+        "imaginary": "1e308",
+        "realHex": "0x1.1ccf385ebc8a0p+1023",
+        "imaginaryHex": "0x1.1ccf385ebc8a0p+1023"
+      },
+      "ulpTolerance": 8,
+      "expression": "sqrt(complex(1e308,1e308))",
+      "referenceDecimal": {
+        "real": "1.098684113467809972071062590449909777102456763643310648e+154",
+        "imaginary": "4.550898605622273438025880259354078070804969957439233866e+153"
+      },
+      "expected": {
+        "real": "1.09868411346781e+154",
+        "imaginary": "4.5508986056222734e+153"
+      },
+      "mathematicalBasis": "Independent mpmath 1.3.0 evaluation of the exact stored binary64 input; 500/650 decimal digit results agree after binary64 rounding."
+    },
+    {
+      "id": "sin-subnormal-input",
+      "category": "range",
+      "function": "sin",
+      "input": {
+        "real": "1e-320",
+        "imaginary": "1e-320",
+        "realHex": "0x0.00000000007e8p-1022",
+        "imaginaryHex": "0x0.00000000007e8p-1022"
+      },
+      "ulpTolerance": 8,
+      "expression": "sin(complex(1e-320,1e-320))",
+      "referenceDecimal": {
+        "real": "9.999888671826830054133752367652800576668810404913933232e-321",
+        "imaginary": "9.999888671826830054133752367652800576668810404913933232e-321"
+      },
+      "expected": {
+        "real": "1e-320",
+        "imaginary": "1e-320"
+      },
+      "mathematicalBasis": "Independent mpmath 1.3.0 evaluation of the exact stored binary64 input; 500/650 decimal digit results agree after binary64 rounding."
+    },
+    {
+      "id": "tan-subnormal-input",
+      "category": "range",
+      "function": "tan",
+      "input": {
+        "real": "1e-320",
+        "imaginary": "1e-320",
+        "realHex": "0x0.00000000007e8p-1022",
+        "imaginaryHex": "0x0.00000000007e8p-1022"
+      },
+      "ulpTolerance": 8,
+      "expression": "tan(complex(1e-320,1e-320))",
+      "referenceDecimal": {
+        "real": "9.999888671826830054133752367652800576668810404913933232e-321",
+        "imaginary": "9.999888671826830054133752367652800576668810404913933232e-321"
+      },
+      "expected": {
+        "real": "1e-320",
+        "imaginary": "1e-320"
+      },
+      "mathematicalBasis": "Independent mpmath 1.3.0 evaluation of the exact stored binary64 input; 500/650 decimal digit results agree after binary64 rounding."
+    },
+    {
+      "id": "asin-subnormal-input",
+      "category": "range",
+      "function": "asin",
+      "input": {
+        "real": "1e-320",
+        "imaginary": "1e-320",
+        "realHex": "0x0.00000000007e8p-1022",
+        "imaginaryHex": "0x0.00000000007e8p-1022"
+      },
+      "ulpTolerance": 8,
+      "expression": "asin(complex(1e-320,1e-320))",
+      "referenceDecimal": {
+        "real": "9.999888671826830054133752367652800576668810404913933232e-321",
+        "imaginary": "9.999888671826830054133752367652800576668810404913933232e-321"
+      },
+      "expected": {
+        "real": "1e-320",
+        "imaginary": "1e-320"
+      },
+      "mathematicalBasis": "Independent mpmath 1.3.0 evaluation of the exact stored binary64 input; 500/650 decimal digit results agree after binary64 rounding."
+    },
+    {
+      "id": "atan-subnormal-input",
+      "category": "range",
+      "function": "atan",
+      "input": {
+        "real": "1e-320",
+        "imaginary": "1e-320",
+        "realHex": "0x0.00000000007e8p-1022",
+        "imaginaryHex": "0x0.00000000007e8p-1022"
+      },
+      "ulpTolerance": 8,
+      "expression": "atan(complex(1e-320,1e-320))",
+      "referenceDecimal": {
+        "real": "9.999888671826830054133752367652800576668810404913933232e-321",
+        "imaginary": "9.999888671826830054133752367652800576668810404913933232e-321"
+      },
+      "expected": {
+        "real": "1e-320",
+        "imaginary": "1e-320"
+      },
+      "mathematicalBasis": "Independent mpmath 1.3.0 evaluation of the exact stored binary64 input; 500/650 decimal digit results agree after binary64 rounding."
+    },
+    {
+      "id": "sqrt-subnormal-input",
+      "category": "range",
+      "function": "sqrt",
+      "input": {
+        "real": "1e-320",
+        "imaginary": "1e-320",
+        "realHex": "0x0.00000000007e8p-1022",
+        "imaginaryHex": "0x0.00000000007e8p-1022"
+      },
+      "ulpTolerance": 8,
+      "expression": "sqrt(complex(1e-320,1e-320))",
+      "referenceDecimal": {
+        "real": "1.098677997726026399016965520536334612735237840262914291e-160",
+        "imaginary": "4.550873273390366160217840591972848845719501811768681178e-161"
+      },
+      "expected": {
+        "real": "1.0986779977260263e-160",
+        "imaginary": "4.5508732733903664e-161"
+      },
+      "mathematicalBasis": "Independent mpmath 1.3.0 evaluation of the exact stored binary64 input; 500/650 decimal digit results agree after binary64 rounding."
+    },
+    {
+      "id": "asec-subnormal-reciprocal",
+      "category": "range",
+      "function": "asec",
+      "input": {
+        "real": "1e-320",
+        "imaginary": "1e-320",
+        "realHex": "0x0.00000000007e8p-1022",
+        "imaginaryHex": "0x0.00000000007e8p-1022"
+      },
+      "ulpTolerance": 8,
+      "expression": "asec(complex(1e-320,1e-320))",
+      "referenceDecimal": {
+        "real": "0.7853981633974483096156608458198757210492923498437764552",
+        "imaginary": "737.1738144812538788056955217326608672746343067982356519"
+      },
+      "expected": {
+        "real": "0.7853981633974483",
+        "imaginary": "737.1738144812539"
+      },
+      "mathematicalBasis": "Independent mpmath 1.3.0 evaluation of the exact stored binary64 input; 500/650 decimal digit results agree after binary64 rounding."
+    },
+    {
+      "id": "asec-negative-subnormal-reciprocal",
+      "category": "range",
+      "function": "asec",
+      "input": {
+        "real": "-1e-320",
+        "imaginary": "1e-320",
+        "realHex": "-0x0.00000000007e8p-1022",
+        "imaginaryHex": "0x0.00000000007e8p-1022"
+      },
+      "ulpTolerance": 8,
+      "expression": "asec(complex(-1e-320,1e-320))",
+      "referenceDecimal": {
+        "real": "2.356194490192344928846982537459627163147877049531329366",
+        "imaginary": "737.1738144812538788056955217326608672746343067982356519"
+      },
+      "expected": {
+        "real": "2.356194490192345",
+        "imaginary": "737.1738144812539"
+      },
+      "mathematicalBasis": "Independent mpmath 1.3.0 evaluation of the exact stored binary64 input; 500/650 decimal digit results agree after binary64 rounding."
+    },
+    {
+      "id": "asec-large-input",
+      "category": "range",
+      "function": "asec",
+      "input": {
+        "real": "1e308",
+        "imaginary": "1e308",
+        "realHex": "0x1.1ccf385ebc8a0p+1023",
+        "imaginaryHex": "0x1.1ccf385ebc8a0p+1023"
+      },
+      "ulpTolerance": 8,
+      "expression": "asec(complex(1e308,1e308))",
+      "referenceDecimal": {
+        "real": "1.57079632679489661923132169163975144209858469968755291",
+        "imaginary": "4.999999999999999945104681852797723515674575412645529806e-309"
+      },
+      "expected": {
+        "real": "1.5707963267948966",
+        "imaginary": "5e-309"
+      },
+      "mathematicalBasis": "Independent mpmath 1.3.0 evaluation of the exact stored binary64 input; 500/650 decimal digit results agree after binary64 rounding."
+    },
+    {
+      "id": "acsc-subnormal-reciprocal",
+      "category": "range",
+      "function": "acsc",
+      "input": {
+        "real": "1e-320",
+        "imaginary": "1e-320",
+        "realHex": "0x0.00000000007e8p-1022",
+        "imaginaryHex": "0x0.00000000007e8p-1022"
+      },
+      "ulpTolerance": 8,
+      "expression": "acsc(complex(1e-320,1e-320))",
+      "referenceDecimal": {
+        "real": "0.7853981633974483096156608458198757210492923498437764552",
+        "imaginary": "-737.1738144812538788056955217326608672746343067982356519"
+      },
+      "expected": {
+        "real": "0.7853981633974483",
+        "imaginary": "-737.1738144812539"
+      },
+      "mathematicalBasis": "Independent mpmath 1.3.0 evaluation of the exact stored binary64 input; 500/650 decimal digit results agree after binary64 rounding."
+    },
+    {
+      "id": "acsc-negative-subnormal-reciprocal",
+      "category": "range",
+      "function": "acsc",
+      "input": {
+        "real": "-1e-320",
+        "imaginary": "1e-320",
+        "realHex": "-0x0.00000000007e8p-1022",
+        "imaginaryHex": "0x0.00000000007e8p-1022"
+      },
+      "ulpTolerance": 8,
+      "expression": "acsc(complex(-1e-320,1e-320))",
+      "referenceDecimal": {
+        "real": "-0.7853981633974483096156608458198757210492923498437764552",
+        "imaginary": "-737.1738144812538788056955217326608672746343067982356519"
+      },
+      "expected": {
+        "real": "-0.7853981633974483",
+        "imaginary": "-737.1738144812539"
+      },
+      "mathematicalBasis": "Independent mpmath 1.3.0 evaluation of the exact stored binary64 input; 500/650 decimal digit results agree after binary64 rounding."
+    },
+    {
+      "id": "acsc-large-input",
+      "category": "range",
+      "function": "acsc",
+      "input": {
+        "real": "1e308",
+        "imaginary": "1e308",
+        "realHex": "0x1.1ccf385ebc8a0p+1023",
+        "imaginaryHex": "0x1.1ccf385ebc8a0p+1023"
+      },
+      "ulpTolerance": 8,
+      "expression": "acsc(complex(1e308,1e308))",
+      "referenceDecimal": {
+        "real": "4.999999999999999945104681852797723515674575412645529806e-309",
+        "imaginary": "-4.999999999999999945104681852797723515674575412645529806e-309"
+      },
+      "expected": {
+        "real": "5e-309",
+        "imaginary": "-5e-309"
+      },
+      "mathematicalBasis": "Independent mpmath 1.3.0 evaluation of the exact stored binary64 input; 500/650 decimal digit results agree after binary64 rounding."
+    },
+    {
+      "id": "acot-subnormal-reciprocal",
+      "category": "range",
+      "function": "acot",
+      "input": {
+        "real": "1e-320",
+        "imaginary": "1e-320",
+        "realHex": "0x0.00000000007e8p-1022",
+        "imaginaryHex": "0x0.00000000007e8p-1022"
+      },
+      "ulpTolerance": 8,
+      "expression": "acot(complex(1e-320,1e-320))",
+      "referenceDecimal": {
+        "real": "1.57079632679489661923132169163975144209858469968755291",
+        "imaginary": "-9.999888671826830054133752367652800576668810404913933232e-321"
+      },
+      "expected": {
+        "real": "1.5707963267948966",
+        "imaginary": "-1e-320"
+      },
+      "mathematicalBasis": "Independent mpmath 1.3.0 evaluation of the exact stored binary64 input; 500/650 decimal digit results agree after binary64 rounding. The branch is pi/2-atan(z), extending the existing real (0,pi) range."
+    },
+    {
+      "id": "acot-negative-subnormal-reciprocal",
+      "category": "range",
+      "function": "acot",
+      "input": {
+        "real": "-1e-320",
+        "imaginary": "1e-320",
+        "realHex": "-0x0.00000000007e8p-1022",
+        "imaginaryHex": "0x0.00000000007e8p-1022"
+      },
+      "ulpTolerance": 8,
+      "expression": "acot(complex(-1e-320,1e-320))",
+      "referenceDecimal": {
+        "real": "1.57079632679489661923132169163975144209858469968755291",
+        "imaginary": "-9.999888671826830054133752367652800576668810404913933232e-321"
+      },
+      "expected": {
+        "real": "1.5707963267948966",
+        "imaginary": "-1e-320"
+      },
+      "mathematicalBasis": "Independent mpmath 1.3.0 evaluation of the exact stored binary64 input; 500/650 decimal digit results agree after binary64 rounding. The branch is pi/2-atan(z), extending the existing real (0,pi) range."
+    },
+    {
+      "id": "acot-large-input",
+      "category": "range",
+      "function": "acot",
+      "input": {
+        "real": "1e308",
+        "imaginary": "1e308",
+        "realHex": "0x1.1ccf385ebc8a0p+1023",
+        "imaginaryHex": "0x1.1ccf385ebc8a0p+1023"
+      },
+      "ulpTolerance": 8,
+      "expression": "acot(complex(1e308,1e308))",
+      "referenceDecimal": {
+        "real": "4.999999999999999945104681852797723515674575412645529806e-309",
+        "imaginary": "-4.999999999999999945104681852797723515674575412645529806e-309"
+      },
+      "expected": {
+        "real": "5e-309",
+        "imaginary": "-5e-309"
+      },
+      "mathematicalBasis": "Independent mpmath 1.3.0 evaluation of the exact stored binary64 input; 500/650 decimal digit results agree after binary64 rounding. The branch is pi/2-atan(z), extending the existing real (0,pi) range."
+    },
+    {
+      "id": "ln-near-unit-magnitude",
+      "category": "range",
+      "function": "ln",
+      "input": {
+        "real": "0.6",
+        "imaginary": "0.8",
+        "realHex": "0x1.3333333333333p-1",
+        "imaginaryHex": "0x1.999999999999ap-1"
+      },
+      "ulpTolerance": 8,
+      "expression": "ln(complex(0.6,0.8))",
+      "referenceDecimal": {
+        "real": "0.00000000000000002220446049250313154802973200651493368213327064795683822",
+        "imaginary": "0.9272952180016122768374334479286894349262093059402889645"
+      },
+      "expected": {
+        "real": "2.2204460492503132e-17",
+        "imaginary": "0.9272952180016123"
+      },
+      "mathematicalBasis": "Independent mpmath 1.3.0 evaluation of the exact stored binary64 input; 500/650 decimal digit results agree after binary64 rounding."
+    },
+    {
+      "id": "ln-tiny-finite-real-part",
+      "category": "range",
+      "function": "ln",
+      "input": {
+        "real": "1",
+        "imaginary": "1e-150",
+        "realHex": "0x1.0000000000000p+0",
+        "imaginaryHex": "0x1.a2fe76a3f9475p-499"
+      },
+      "ulpTolerance": 8,
+      "expression": "ln(complex(1,1e-150))",
+      "referenceDecimal": {
+        "real": "5.000000000000000062953582321729640170266469720813311162e-301",
+        "imaginary": "1.00000000000000000629535823217296399721087933638737788e-150"
+      },
+      "expected": {
+        "real": "5e-301",
+        "imaginary": "1e-150"
+      },
+      "mathematicalBasis": "Independent mpmath 1.3.0 evaluation of the exact stored binary64 input; 500/650 decimal digit results agree after binary64 rounding."
+    },
+    {
+      "id": "log10-near-unit-magnitude",
+      "category": "range",
+      "function": "log10",
+      "input": {
+        "real": "0.6",
+        "imaginary": "0.8",
+        "realHex": "0x1.3333333333333p-1",
+        "imaginaryHex": "0x1.999999999999ap-1"
+      },
+      "ulpTolerance": 8,
+      "expression": "log10(complex(0.6,0.8))",
+      "referenceDecimal": {
+        "real": "9.643274665532871428387038763927717920950261895607009295e-18",
+        "imaginary": "0.4027191962733731613644497914531996806642025772987363608"
+      },
+      "expected": {
+        "real": "9.643274665532871e-18",
+        "imaginary": "0.40271919627337316"
+      },
+      "mathematicalBasis": "Independent mpmath 1.3.0 evaluation of the exact stored binary64 input; 500/650 decimal digit results agree after binary64 rounding."
+    },
+    {
+      "id": "log10-tiny-finite-real-part",
+      "category": "range",
+      "function": "log10",
+      "input": {
+        "real": "1",
+        "imaginary": "1e-150",
+        "realHex": "0x1.0000000000000p+0",
+        "imaginaryHex": "0x1.a2fe76a3f9475p-499"
+      },
+      "ulpTolerance": 8,
+      "expression": "log10(complex(1,1e-150))",
+      "referenceDecimal": {
+        "real": "2.171472409516259165596038012952312800822710411042266549e-301",
+        "imaginary": "4.342944819032518303851682607535338126235910051471291094e-151"
+      },
+      "expected": {
+        "real": "2.171472409516259e-301",
+        "imaginary": "4.3429448190325184e-151"
+      },
+      "mathematicalBasis": "Independent mpmath 1.3.0 evaluation of the exact stored binary64 input; 500/650 decimal digit results agree after binary64 rounding."
+    },
+    {
+      "id": "log2-near-unit-magnitude",
+      "category": "range",
+      "function": "log2",
+      "input": {
+        "real": "0.6",
+        "imaginary": "0.8",
+        "realHex": "0x1.3333333333333p-1",
+        "imaginaryHex": "0x1.999999999999ap-1"
+      },
+      "ulpTolerance": 8,
+      "expression": "log2(complex(0.6,0.8))",
+      "referenceDecimal": {
+        "real": "0.00000000000000003203426503814917792681443127701734361561305192728771423",
+        "imaginary": "1.337804212450976260419749538301060870688817377117726218"
+      },
+      "expected": {
+        "real": "3.203426503814918e-17",
+        "imaginary": "1.3378042124509764"
+      },
+      "mathematicalBasis": "Independent mpmath 1.3.0 evaluation of the exact stored binary64 input; 500/650 decimal digit results agree after binary64 rounding."
+    },
+    {
+      "id": "log2-tiny-finite-real-part",
+      "category": "range",
+      "function": "log2",
+      "input": {
+        "real": "1",
+        "imaginary": "1e-150",
+        "realHex": "0x1.0000000000000p+0",
+        "imaginaryHex": "0x1.a2fe76a3f9475p-499"
+      },
+      "ulpTolerance": 8,
+      "expression": "log2(complex(1,1e-150))",
+      "referenceDecimal": {
+        "real": "7.213475204444817127622444426763927827999720209011516406e-301",
+        "imaginary": "1.442695040888963416442206783177338822925185298553959e-150"
+      },
+      "expected": {
+        "real": "7.213475204444817e-301",
+        "imaginary": "1.4426950408889633e-150"
+      },
+      "mathematicalBasis": "Independent mpmath 1.3.0 evaluation of the exact stored binary64 input; 500/650 decimal digit results agree after binary64 rounding."
+    },
+    {
+      "id": "exp-finite-components-above-real-overflow",
+      "category": "range",
+      "function": "exp",
+      "input": {
+        "real": "710",
+        "imaginary": "0.8",
+        "realHex": "0x1.6300000000000p+9",
+        "imaginaryHex": "0x1.999999999999ap-1"
+      },
+      "ulpTolerance": 8,
+      "expression": "exp(complex(710,0.8))",
+      "referenceDecimal": {
+        "real": "1.556439142231315916554612099010091973632639853433957961e+308",
+        "imaginary": "1.602569752543758543728201548872035858828735246515047838e+308"
+      },
+      "expected": {
+        "real": "1.556439142231316e+308",
+        "imaginary": "1.6025697525437586e+308"
+      },
+      "mathematicalBasis": "Independent mpmath 1.3.0 evaluation of the exact stored binary64 input; 500/650 decimal digit results agree after binary64 rounding."
+    },
+    {
+      "id": "exp-subnormal-output",
+      "category": "range",
+      "function": "exp",
+      "input": {
+        "real": "-744",
+        "imaginary": "1",
+        "realHex": "-0x1.7400000000000p+9",
+        "imaginaryHex": "0x1.0000000000000p+0"
+      },
+      "ulpTolerance": 8,
+      "expression": "exp(complex(-744,1))",
+      "referenceDecimal": {
+        "real": "4.145169414161305735909247743417628374877120968497097409e-324",
+        "imaginary": "6.4557188656180532301940957704136536260634062155274623e-324"
+      },
+      "expected": {
+        "real": "5e-324",
+        "imaginary": "5e-324"
+      },
+      "mathematicalBasis": "Independent mpmath 1.3.0 evaluation of the exact stored binary64 input; 500/650 decimal digit results agree after binary64 rounding."
+    },
+    {
+      "id": "sin-zero",
+      "category": "identity",
+      "function": "sin",
+      "input": {
+        "real": "0",
+        "imaginary": "0",
+        "realHex": "0x0.0p+0",
+        "imaginaryHex": "0x0.0p+0"
+      },
+      "ulpTolerance": 8,
+      "expression": "sin(complex(0,0))",
+      "referenceDecimal": {
+        "real": "0.0",
+        "imaginary": "0.0"
+      },
+      "expected": {
+        "real": "0.0",
+        "imaginary": "0.0"
+      },
+      "mathematicalBasis": "Independent mpmath 1.3.0 evaluation of the exact stored binary64 input; 500/650 decimal digit results agree after binary64 rounding."
+    },
+    {
+      "id": "tan-zero",
+      "category": "identity",
+      "function": "tan",
+      "input": {
+        "real": "0",
+        "imaginary": "0",
+        "realHex": "0x0.0p+0",
+        "imaginaryHex": "0x0.0p+0"
+      },
+      "ulpTolerance": 8,
+      "expression": "tan(complex(0,0))",
+      "referenceDecimal": {
+        "real": "0.0",
+        "imaginary": "0.0"
+      },
+      "expected": {
+        "real": "0.0",
+        "imaginary": "0.0"
+      },
+      "mathematicalBasis": "Independent mpmath 1.3.0 evaluation of the exact stored binary64 input; 500/650 decimal digit results agree after binary64 rounding."
+    },
+    {
+      "id": "asin-zero",
+      "category": "identity",
+      "function": "asin",
+      "input": {
+        "real": "0",
+        "imaginary": "0",
+        "realHex": "0x0.0p+0",
+        "imaginaryHex": "0x0.0p+0"
+      },
+      "ulpTolerance": 8,
+      "expression": "asin(complex(0,0))",
+      "referenceDecimal": {
+        "real": "0.0",
+        "imaginary": "0.0"
+      },
+      "expected": {
+        "real": "0.0",
+        "imaginary": "0.0"
+      },
+      "mathematicalBasis": "Independent mpmath 1.3.0 evaluation of the exact stored binary64 input; 500/650 decimal digit results agree after binary64 rounding."
+    },
+    {
+      "id": "atan-zero",
+      "category": "identity",
+      "function": "atan",
+      "input": {
+        "real": "0",
+        "imaginary": "0",
+        "realHex": "0x0.0p+0",
+        "imaginaryHex": "0x0.0p+0"
+      },
+      "ulpTolerance": 8,
+      "expression": "atan(complex(0,0))",
+      "referenceDecimal": {
+        "real": "0.0",
+        "imaginary": "0.0"
+      },
+      "expected": {
+        "real": "0.0",
+        "imaginary": "0.0"
+      },
+      "mathematicalBasis": "Independent mpmath 1.3.0 evaluation of the exact stored binary64 input; 500/650 decimal digit results agree after binary64 rounding."
+    },
+    {
+      "id": "sqrt-zero",
+      "category": "identity",
+      "function": "sqrt",
+      "input": {
+        "real": "0",
+        "imaginary": "0",
+        "realHex": "0x0.0p+0",
+        "imaginaryHex": "0x0.0p+0"
+      },
+      "ulpTolerance": 8,
+      "expression": "sqrt(complex(0,0))",
+      "referenceDecimal": {
+        "real": "0.0",
+        "imaginary": "0.0"
+      },
+      "expected": {
+        "real": "0.0",
+        "imaginary": "0.0"
+      },
+      "mathematicalBasis": "Independent mpmath 1.3.0 evaluation of the exact stored binary64 input; 500/650 decimal digit results agree after binary64 rounding."
+    },
+    {
+      "id": "cos-zero",
+      "category": "identity",
+      "function": "cos",
+      "input": {
+        "real": "0",
+        "imaginary": "0",
+        "realHex": "0x0.0p+0",
+        "imaginaryHex": "0x0.0p+0"
+      },
+      "ulpTolerance": 8,
+      "expression": "cos(complex(0,0))",
+      "referenceDecimal": {
+        "real": "1.0",
+        "imaginary": "0.0"
+      },
+      "expected": {
+        "real": "1.0",
+        "imaginary": "0.0"
+      },
+      "mathematicalBasis": "Independent mpmath 1.3.0 evaluation of the exact stored binary64 input; 500/650 decimal digit results agree after binary64 rounding."
+    },
+    {
+      "id": "exp-zero",
+      "category": "identity",
+      "function": "exp",
+      "input": {
+        "real": "0",
+        "imaginary": "0",
+        "realHex": "0x0.0p+0",
+        "imaginaryHex": "0x0.0p+0"
+      },
+      "ulpTolerance": 8,
+      "expression": "exp(complex(0,0))",
+      "referenceDecimal": {
+        "real": "1.0",
+        "imaginary": "0.0"
+      },
+      "expected": {
+        "real": "1.0",
+        "imaginary": "0.0"
+      },
+      "mathematicalBasis": "Independent mpmath 1.3.0 evaluation of the exact stored binary64 input; 500/650 decimal digit results agree after binary64 rounding."
+    },
+    {
+      "id": "acot-zero",
+      "category": "identity",
+      "function": "acot",
+      "input": {
+        "real": "0",
+        "imaginary": "0",
+        "realHex": "0x0.0p+0",
+        "imaginaryHex": "0x0.0p+0"
+      },
+      "ulpTolerance": 8,
+      "expression": "acot(complex(0,0))",
+      "referenceDecimal": {
+        "real": "1.57079632679489661923132169163975144209858469968755291",
+        "imaginary": "0.0"
+      },
+      "expected": {
+        "real": "1.5707963267948966",
+        "imaginary": "0.0"
+      },
+      "mathematicalBasis": "Independent mpmath 1.3.0 evaluation of the exact stored binary64 input; 500/650 decimal digit results agree after binary64 rounding. The branch is pi/2-atan(z), extending the existing real (0,pi) range."
+    },
+    {
+      "id": "ln-one",
+      "category": "identity",
+      "function": "ln",
+      "input": {
+        "real": "1",
+        "imaginary": "0",
+        "realHex": "0x1.0000000000000p+0",
+        "imaginaryHex": "0x0.0p+0"
+      },
+      "ulpTolerance": 8,
+      "expression": "ln(complex(1,0))",
+      "referenceDecimal": {
+        "real": "0.0",
+        "imaginary": "0.0"
+      },
+      "expected": {
+        "real": "0.0",
+        "imaginary": "0.0"
+      },
+      "mathematicalBasis": "Independent mpmath 1.3.0 evaluation of the exact stored binary64 input; 500/650 decimal digit results agree after binary64 rounding."
+    },
+    {
+      "id": "log10-one",
+      "category": "identity",
+      "function": "log10",
+      "input": {
+        "real": "1",
+        "imaginary": "0",
+        "realHex": "0x1.0000000000000p+0",
+        "imaginaryHex": "0x0.0p+0"
+      },
+      "ulpTolerance": 8,
+      "expression": "log10(complex(1,0))",
+      "referenceDecimal": {
+        "real": "0.0",
+        "imaginary": "0.0"
+      },
+      "expected": {
+        "real": "0.0",
+        "imaginary": "0.0"
+      },
+      "mathematicalBasis": "Independent mpmath 1.3.0 evaluation of the exact stored binary64 input; 500/650 decimal digit results agree after binary64 rounding."
+    },
+    {
+      "id": "log2-one",
+      "category": "identity",
+      "function": "log2",
+      "input": {
+        "real": "1",
+        "imaginary": "0",
+        "realHex": "0x1.0000000000000p+0",
+        "imaginaryHex": "0x0.0p+0"
+      },
+      "ulpTolerance": 8,
+      "expression": "log2(complex(1,0))",
+      "referenceDecimal": {
+        "real": "0.0",
+        "imaginary": "0.0"
+      },
+      "expected": {
+        "real": "0.0",
+        "imaginary": "0.0"
+      },
+      "mathematicalBasis": "Independent mpmath 1.3.0 evaluation of the exact stored binary64 input; 500/650 decimal digit results agree after binary64 rounding."
+    },
+    {
+      "id": "csc-zero-pole",
+      "category": "diagnostic",
+      "function": "csc",
+      "input": {
+        "real": "0",
+        "imaginary": "0",
+        "realHex": "0x0.0p+0",
+        "imaginaryHex": "0x0.0p+0"
+      },
+      "ulpTolerance": 8,
+      "expression": "csc(complex(0,0))",
+      "expectedError": "division_by_zero",
+      "mathematicalBasis": "A stated pole or an entirely unrepresentable nonzero result is an explicit binary64 domain/range error."
+    },
+    {
+      "id": "cot-zero-pole",
+      "category": "diagnostic",
+      "function": "cot",
+      "input": {
+        "real": "0",
+        "imaginary": "0",
+        "realHex": "0x0.0p+0",
+        "imaginaryHex": "0x0.0p+0"
+      },
+      "ulpTolerance": 8,
+      "expression": "cot(complex(0,0))",
+      "expectedError": "division_by_zero",
+      "mathematicalBasis": "A stated pole or an entirely unrepresentable nonzero result is an explicit binary64 domain/range error."
+    },
+    {
+      "id": "asec-zero-pole",
+      "category": "diagnostic",
+      "function": "asec",
+      "input": {
+        "real": "0",
+        "imaginary": "0",
+        "realHex": "0x0.0p+0",
+        "imaginaryHex": "0x0.0p+0"
+      },
+      "ulpTolerance": 8,
+      "expression": "asec(complex(0,0))",
+      "expectedError": "division_by_zero",
+      "mathematicalBasis": "A stated pole or an entirely unrepresentable nonzero result is an explicit binary64 domain/range error."
+    },
+    {
+      "id": "acsc-zero-pole",
+      "category": "diagnostic",
+      "function": "acsc",
+      "input": {
+        "real": "0",
+        "imaginary": "0",
+        "realHex": "0x0.0p+0",
+        "imaginaryHex": "0x0.0p+0"
+      },
+      "ulpTolerance": 8,
+      "expression": "acsc(complex(0,0))",
+      "expectedError": "division_by_zero",
+      "mathematicalBasis": "A stated pole or an entirely unrepresentable nonzero result is an explicit binary64 domain/range error."
+    },
+    {
+      "id": "ln-zero-pole",
+      "category": "diagnostic",
+      "function": "ln",
+      "input": {
+        "real": "0",
+        "imaginary": "0",
+        "realHex": "0x0.0p+0",
+        "imaginaryHex": "0x0.0p+0"
+      },
+      "ulpTolerance": 8,
+      "expression": "ln(complex(0,0))",
+      "expectedError": "domain_error",
+      "mathematicalBasis": "A stated pole or an entirely unrepresentable nonzero result is an explicit binary64 domain/range error."
+    },
+    {
+      "id": "log10-zero-pole",
+      "category": "diagnostic",
+      "function": "log10",
+      "input": {
+        "real": "0",
+        "imaginary": "0",
+        "realHex": "0x0.0p+0",
+        "imaginaryHex": "0x0.0p+0"
+      },
+      "ulpTolerance": 8,
+      "expression": "log10(complex(0,0))",
+      "expectedError": "domain_error",
+      "mathematicalBasis": "A stated pole or an entirely unrepresentable nonzero result is an explicit binary64 domain/range error."
+    },
+    {
+      "id": "log2-zero-pole",
+      "category": "diagnostic",
+      "function": "log2",
+      "input": {
+        "real": "0",
+        "imaginary": "0",
+        "realHex": "0x0.0p+0",
+        "imaginaryHex": "0x0.0p+0"
+      },
+      "ulpTolerance": 8,
+      "expression": "log2(complex(0,0))",
+      "expectedError": "domain_error",
+      "mathematicalBasis": "A stated pole or an entirely unrepresentable nonzero result is an explicit binary64 domain/range error."
+    },
+    {
+      "id": "atan-pole-1",
+      "category": "diagnostic",
+      "function": "atan",
+      "input": {
+        "real": "0",
+        "imaginary": "1",
+        "realHex": "0x0.0p+0",
+        "imaginaryHex": "0x1.0000000000000p+0"
+      },
+      "ulpTolerance": 8,
+      "expression": "atan(complex(0,1))",
+      "expectedError": "domain_error",
+      "mathematicalBasis": "A stated pole or an entirely unrepresentable nonzero result is an explicit binary64 domain/range error."
+    },
+    {
+      "id": "atan-pole--1",
+      "category": "diagnostic",
+      "function": "atan",
+      "input": {
+        "real": "0",
+        "imaginary": "-1",
+        "realHex": "0x0.0p+0",
+        "imaginaryHex": "-0x1.0000000000000p+0"
+      },
+      "ulpTolerance": 8,
+      "expression": "atan(complex(0,-1))",
+      "expectedError": "domain_error",
+      "mathematicalBasis": "A stated pole or an entirely unrepresentable nonzero result is an explicit binary64 domain/range error."
+    },
+    {
+      "id": "acot-pole-1",
+      "category": "diagnostic",
+      "function": "acot",
+      "input": {
+        "real": "0",
+        "imaginary": "1",
+        "realHex": "0x0.0p+0",
+        "imaginaryHex": "0x1.0000000000000p+0"
+      },
+      "ulpTolerance": 8,
+      "expression": "acot(complex(0,1))",
+      "expectedError": "domain_error",
+      "mathematicalBasis": "A stated pole or an entirely unrepresentable nonzero result is an explicit binary64 domain/range error."
+    },
+    {
+      "id": "acot-pole--1",
+      "category": "diagnostic",
+      "function": "acot",
+      "input": {
+        "real": "0",
+        "imaginary": "-1",
+        "realHex": "0x0.0p+0",
+        "imaginaryHex": "-0x1.0000000000000p+0"
+      },
+      "ulpTolerance": 8,
+      "expression": "acot(complex(0,-1))",
+      "expectedError": "domain_error",
+      "mathematicalBasis": "A stated pole or an entirely unrepresentable nonzero result is an explicit binary64 domain/range error."
+    },
+    {
+      "id": "sin-outside-range",
+      "category": "diagnostic",
+      "function": "sin",
+      "input": {
+        "real": "1",
+        "imaginary": "1000",
+        "realHex": "0x1.0000000000000p+0",
+        "imaginaryHex": "0x1.f400000000000p+9"
+      },
+      "ulpTolerance": 8,
+      "expression": "sin(complex(1,1000))",
+      "expectedError": "unsupported_operation",
+      "mathematicalBasis": "A stated pole or an entirely unrepresentable nonzero result is an explicit binary64 domain/range error."
+    },
+    {
+      "id": "cos-outside-range",
+      "category": "diagnostic",
+      "function": "cos",
+      "input": {
+        "real": "1",
+        "imaginary": "1000",
+        "realHex": "0x1.0000000000000p+0",
+        "imaginaryHex": "0x1.f400000000000p+9"
+      },
+      "ulpTolerance": 8,
+      "expression": "cos(complex(1,1000))",
+      "expectedError": "unsupported_operation",
+      "mathematicalBasis": "A stated pole or an entirely unrepresentable nonzero result is an explicit binary64 domain/range error."
+    },
+    {
+      "id": "sec-underflow",
+      "category": "diagnostic",
+      "function": "sec",
+      "input": {
+        "real": "1",
+        "imaginary": "1000",
+        "realHex": "0x1.0000000000000p+0",
+        "imaginaryHex": "0x1.f400000000000p+9"
+      },
+      "ulpTolerance": 8,
+      "expression": "sec(complex(1,1000))",
+      "expectedError": "unsupported_operation",
+      "mathematicalBasis": "A stated pole or an entirely unrepresentable nonzero result is an explicit binary64 domain/range error."
+    },
+    {
+      "id": "csc-underflow",
+      "category": "diagnostic",
+      "function": "csc",
+      "input": {
+        "real": "1",
+        "imaginary": "1000",
+        "realHex": "0x1.0000000000000p+0",
+        "imaginaryHex": "0x1.f400000000000p+9"
+      },
+      "ulpTolerance": 8,
+      "expression": "csc(complex(1,1000))",
+      "expectedError": "unsupported_operation",
+      "mathematicalBasis": "A stated pole or an entirely unrepresentable nonzero result is an explicit binary64 domain/range error."
+    },
+    {
+      "id": "exp-outside-range-1000",
+      "category": "diagnostic",
+      "function": "exp",
+      "input": {
+        "real": "1000",
+        "imaginary": "1",
+        "realHex": "0x1.f400000000000p+9",
+        "imaginaryHex": "0x1.0000000000000p+0"
+      },
+      "ulpTolerance": 8,
+      "expression": "exp(complex(1000,1))",
+      "expectedError": "unsupported_operation",
+      "mathematicalBasis": "A stated pole or an entirely unrepresentable nonzero result is an explicit binary64 domain/range error."
+    },
+    {
+      "id": "exp-outside-range--1000",
+      "category": "diagnostic",
+      "function": "exp",
+      "input": {
+        "real": "-1000",
+        "imaginary": "1",
+        "realHex": "-0x1.f400000000000p+9",
+        "imaginaryHex": "0x1.0000000000000p+0"
+      },
+      "ulpTolerance": 8,
+      "expression": "exp(complex(-1000,1))",
+      "expectedError": "unsupported_operation",
+      "mathematicalBasis": "A stated pole or an entirely unrepresentable nonzero result is an explicit binary64 domain/range error."
+    }
+  ]
+}

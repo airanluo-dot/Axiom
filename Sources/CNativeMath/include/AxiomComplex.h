@@ -36,6 +36,36 @@ AxiomNativeStatus axiom_complex_hyperbolic(AxiomComplexFunction operation,
     double real, double imaginary, double *out_real, double *out_imaginary)
     AXIOM_NATIVE_NOEXCEPT;
 
+typedef enum AxiomComplexElementaryFunction {
+    AXIOM_COMPLEX_ELEMENTARY_SIN = 0,
+    AXIOM_COMPLEX_ELEMENTARY_COS = 1,
+    AXIOM_COMPLEX_ELEMENTARY_TAN = 2,
+    AXIOM_COMPLEX_ELEMENTARY_SEC = 3,
+    AXIOM_COMPLEX_ELEMENTARY_CSC = 4,
+    AXIOM_COMPLEX_ELEMENTARY_COT = 5,
+    AXIOM_COMPLEX_ELEMENTARY_ASIN = 6,
+    AXIOM_COMPLEX_ELEMENTARY_ACOS = 7,
+    AXIOM_COMPLEX_ELEMENTARY_ATAN = 8,
+    AXIOM_COMPLEX_ELEMENTARY_ASEC = 9,
+    AXIOM_COMPLEX_ELEMENTARY_ACSC = 10,
+    AXIOM_COMPLEX_ELEMENTARY_ACOT = 11,
+    AXIOM_COMPLEX_ELEMENTARY_EXP = 12,
+    AXIOM_COMPLEX_ELEMENTARY_LOG = 13,
+    AXIOM_COMPLEX_ELEMENTARY_SQRT = 14,
+    AXIOM_COMPLEX_ELEMENTARY_LOG10 = 15,
+    AXIOM_COMPLEX_ELEMENTARY_LOG2 = 16
+} AxiomComplexElementaryFunction;
+
+/* Same bounded scalar ABI and finite-input/output-address contract as above.
+ * Angles are radians. asin/acos/atan/log/sqrt use the C99 principal branches;
+ * asec/acsc are acos/asin(1/z). acot extends Axiom's real range (0, pi) using
+ * pi/2-atan(z), evaluated via the reciprocal to retain tiny finite results.
+ * An entirely underflowed nonzero exp/sec/csc/logarithm is RESOURCE_LIMIT.
+ * Individual components may correctly round to signed zero. */
+AxiomNativeStatus axiom_complex_elementary(AxiomComplexElementaryFunction operation,
+    double real, double imaginary, double *out_real, double *out_imaginary)
+    AXIOM_NATIVE_NOEXCEPT;
+
 #ifdef __cplusplus
 }
 #endif

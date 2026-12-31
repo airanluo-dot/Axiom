@@ -289,10 +289,19 @@ enum BuiltinFunctions {
             switch name {
             case "real": if case .exact = value { return value }; return .real(complex.real)
             case "imag", "imaginary": return .real(complex.imaginary)
-            case "conj": return complex.imaginary == 0 ? value : .complex(complex.conjugate)
+            case "conj":
+                if case .complex = value { return .complex(complex.conjugate) }
+                return value
             case "arg": guard complex.magnitude > 0 else { throw MathError.domain("arg(0) is undefined") }; return .real(complex.argument * (options.angleUnit == .degrees ? 180 / .pi : 1))
             default: if case .exact(let rational) = value { return .exact(rational.numerator.isNegative ? -rational : rational) }; return .real(complex.magnitude)
             }
+        }
+        // Explicit complex inputs retain both components, including signed
+        // zero. The ordinary real and exact-root/logarithm contracts below
+        // are unchanged; all complex elementary dispatch uses one C99 bridge.
+        if case .complex(let complex) = value,
+           let result = try NativeComplexElementary.applyIfSupported(name, to: complex, angleMode: options.angleUnit) {
+            return .complex(result)
         }
         if name == "sqrt" {
             if case .exact(let rational) = value {
@@ -301,6 +310,7 @@ enum BuiltinFunctions {
                 if n.remainder.isZero && d.remainder.isZero { return .exact(try Rational(n.root, d.root)) }
                 return .real(try rational.squareRootApproximation())
             }
+            if case .real(let real) = value, real >= 0 { return .real(sqrt(real)) }
             guard let complex = value.complexValue else { throw MathError.domain("sqrt requires a number") }
             let result = complex.squareRoot()
             return result.imaginary == 0 ? .real(result.real) : .complex(result)
@@ -314,15 +324,6 @@ enum BuiltinFunctions {
         if case .complex(let complex) = value,
            let result = try NativeComplexHyperbolic.applyIfSupported(name, to: complex) {
             return .complex(result)
-        }
-        if let complex = value.complexValue, complex.imaginary != 0, ["sin", "cos", "tan", "exp"].contains(name) {
-            let adjusted = options.angleUnit == .degrees && name != "exp" ? complex * ComplexNumber(real: .pi / 180) : complex
-            switch name {
-            case "sin": return .complex(adjusted.sine())
-            case "cos": return .complex(adjusted.cosine())
-            case "tan": return .complex(try adjusted.sine().divided(by: adjusted.cosine()))
-            default: return .complex(adjusted.exponential())
-            }
         }
         let x = try value.requireReal(), angle = x * (options.angleUnit == .degrees ? .pi / 180 : 1)
         let outputAngle = options.angleUnit == .degrees ? 180 / Double.pi : 1
