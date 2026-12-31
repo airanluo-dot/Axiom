@@ -1,0 +1,241 @@
+{
+  "schemaVersion": 1,
+  "sourceCommit": "eed97bbfe86b25339be4de1773aafffa09444938",
+  "sourceFingerprint": "02672995e314adc9d427fc3c70393152fd9c554afdc6bdcf5a710c5f4b0a22c6",
+  "workflowRunID": 52952789169,
+  "jobID": 163946285739,
+  "workflowURL": "https://github.com/airanluo-dot/Axiom/actions/runs/52952789169",
+  "conclusion": "failure",
+  "environment": {
+    "system": "Linux",
+    "architecture": "x86_64",
+    "version": {
+      "build": "67",
+      "displayName": "Axiom 0.1.0 Beta 1",
+      "version": "0.1.0-beta.1"
+    }
+  },
+  "logUTF8Bytes": 1889982,
+  "fixed17": {
+    "fixtureSHA256": "cca571231c7bd5c41f04a6b15425438f1c0fb750a59e1060b8e5dd1ba6cb0e8c",
+    "latestCheckerSHA256": "3745a9d2817795ceee5c824e9c96c1559662a6891af2c2dfbd0c39f003057f88",
+    "originalCheckerSHA256": "7c0c77f30f8d0835e1e6213036f0eef7030e81a1b3ae2e3ee134d46d479dbfef",
+    "latest": {
+      "cliPassed": 17,
+      "mcpPassed": 17
+    },
+    "original": {
+      "cliPassed": 17,
+      "mcpPassed": 17
+    },
+    "verificationIssues": []
+  },
+  "binarySHA256": {
+    "axiom": "8dd2c3224999d336bf8295ebc6b40336868319ff84cf3d60a1f567ac9d41a333",
+    "axiom-mcp": "c77969296832db1c3321267a9b862bc530d8e80f587d2f5b12e1091cf6d7cf1e"
+  },
+  "adjacentResourceSHA256": {
+    "Axiom_AxiomDocument.resources/function-plugin.schema.json": "a72a2b298e8de0329c8be5a479232ad7c3ddf2e5e159c4a00813c6562c0d9b32",
+    "Axiom_AxiomDocument.resources/geometry.schema.json": "c2cf45e02d93dfedb2e75f195f3920d266a1c790f08ca8fc411d00fa0d5f6637",
+    "Axiom_AxiomDocument.resources/plot-series.schema.json": "6d275f22b0542fd0d5043240153ce7fbdf817ffd0baf8d3c68a27d77337f7f87",
+    "Axiom_AxiomDocument.resources/strokes.schema.json": "cea241c32454bcd975734b93ce1d9ecf42466382c6016609e05a3e881e21183f",
+    "Axiom_AxiomDocument.resources/workspace.schema.json": "7b5c97489c199456e41fe463f97b9c8d01767fd71649977c22aa4c2eb75a896d",
+    "Axiom_AxiomVersion.resources/Version.json": "2b4ba013846d416e12af82c3cb72cfe87c07f546788bb20398e0af11c4a4b711"
+  },
+  "selectedXCTest": {
+    "count": 149,
+    "groups": {
+      "AxiomAutomationTests.FormatPreservationTests": 8,
+      "AxiomAutomationTests.PlotColorTests": 6,
+      "AxiomAutomationTests.PlotParameterColorTests": 7,
+      "AxiomAutomationTests.StatisticalChartRenderingTests": 5,
+      "AxiomAutomationTests.StatisticalFenceRenderingTests": 2,
+      "AxiomAutomationTests.StatisticalPlotPersistenceContractTests": 8,
+      "AxiomAutomationTests.StatisticalPlotPersistenceTests": 4,
+      "AxiomAutomationTests.StatisticalPlotWorkspaceTests": 10,
+      "AxiomAutomationTests.TableChartTests": 3,
+      "AxiomAppTests.NativePlotSeriesTests": 7,
+      "AxiomAppTests.NativeStatisticalPlotTests": 6,
+      "AxiomAppTests.NativeStatisticalSettingsTests": 4,
+      "AxiomAppTests.NativeStudentPlotWorkflowTests": 7,
+      "AxiomNumericsTests.BinProjectionTests": 3,
+      "AxiomNumericsTests.BoxPlotFencePrecisionTests": 8,
+      "AxiomNumericsTests.StatisticalBinEdgeTests": 4,
+      "AxiomNumericsTests.StatisticalPlotTests": 8,
+      "AxiomDocumentTests.CameraMetadataTests": 2,
+      "AxiomDocumentTests.DelimitedUnicodeTests": 5,
+      "AxiomDocumentTests.DocumentListingTests": 7,
+      "AxiomDocumentTests.DocumentTests": 4,
+      "AxiomDocumentTests.MarkdownCodeRangeTests": 3,
+      "AxiomDocumentTests.OfflineLibraryTests": 3,
+      "AxiomDocumentTests.NotebookMetadataTests": 1,
+      "AxiomDocumentTests.SliderMetadataTests": 2,
+      "AxiomDocumentTests.SchemaBundleTests": 1,
+      "AxiomDocumentTests.StatisticalPlotConfigurationTests": 6,
+      "AxiomDocumentTests.TimerMetadataTests": 1,
+      "AxiomDocumentTests.WorkspaceFieldValidationTests": 4,
+      "AxiomMathTests.StatisticalPlotExpressionTests": 10
+    },
+    "failedOrSkipped": [
+      {
+        "classname": "AxiomAutomationTests.StatisticalPlotPersistenceContractTests",
+        "name": "testConfiguredExportReusesActualDefinitionsForSampleAndObjectColors",
+        "time": "0.046187844"
+      }
+    ]
+  },
+  "otherReferenceChecks": [
+    {
+      "file": "ExpressionResults.json",
+      "result": {
+        "sourceCommit": "eed97bbfe86b25339be4de1773aafffa09444938",
+        "caseCount": 27,
+        "cliPassed": 27,
+        "mcpPassed": 27,
+        "passedCases": null,
+        "passed": true,
+        "verificationIssues": []
+      }
+    },
+    {
+      "file": "BinEdgeResults.json",
+      "result": {
+        "sourceCommit": "eed97bbfe86b25339be4de1773aafffa09444938",
+        "caseCount": 36,
+        "cliPassed": 36,
+        "mcpPassed": 36,
+        "passedCases": null,
+        "passed": true,
+        "verificationIssues": []
+      }
+    },
+    {
+      "file": "ProjectionResults.json",
+      "result": {
+        "sourceCommit": "eed97bbfe86b25339be4de1773aafffa09444938",
+        "caseCount": 48,
+        "cliPassed": null,
+        "mcpPassed": null,
+        "passedCases": null,
+        "passed": true,
+        "verificationIssues": [],
+        "protocolPassedCases": {
+          "CLI": 48,
+          "MCP": 48
+        }
+      }
+    },
+    {
+      "file": "ListControlResults.json",
+      "result": {
+        "sourceCommit": "eed97bbfe86b25339be4de1773aafffa09444938",
+        "caseCount": 32,
+        "cliPassed": null,
+        "mcpPassed": null,
+        "passedCases": 32,
+        "passed": true,
+        "verificationIssues": []
+      }
+    },
+    {
+      "file": "FenceResults.json",
+      "result": {
+        "sourceCommit": "eed97bbfe86b25339be4de1773aafffa09444938",
+        "caseCount": 39,
+        "cliPassed": 39,
+        "mcpPassed": 39,
+        "passedCases": null,
+        "passed": true,
+        "verificationIssues": []
+      }
+    },
+    {
+      "file": "FormatResults.json",
+      "result": {
+        "sourceCommit": "eed97bbfe86b25339be4de1773aafffa09444938",
+        "caseCount": 60,
+        "cliPassed": null,
+        "mcpPassed": null,
+        "passedCases": 60,
+        "passed": true,
+        "verificationIssues": []
+      }
+    }
+  ],
+  "observedFailure": "The same workspace observations() definition executes twice during configured SVG export with both sample and object color formulas. The plot uses the first returned data; its color formula observes the second result. The original assertion requires one definition evaluation and the first result's color.",
+  "actualFailureLogExcerpts": [
+    {
+      "line": 2221,
+      "context": [
+        "Test Suite 'Selected tests' started at 2026-12-31 11:04:35.891",
+        "Test Suite 'StatisticalPlotPersistenceContractTests' started at 2026-12-31 11:04:35.892",
+        "Test Case 'StatisticalPlotPersistenceContractTests.testConfiguredExportReusesActualDefinitionsForSampleAndObjectColors' started at 2026-12-31 11:04:35.892",
+        "/__w/Axiom/Axiom/Tests/AxiomAutomationTests/StatisticalPlotPersistenceContractTests.swift:118: error: StatisticalPlotPersistenceContractTests.testConfiguredExportReusesActualDefinitionsForSampleAndObjectColors : XCTAssertEqual failed: (\"2\") is not equal to (\"1\") - Data definitions must not execute again to choose colors",
+        "/__w/Axiom/Axiom/Tests/AxiomAutomationTests/StatisticalPlotPersistenceContractTests.swift:120: error: StatisticalPlotPersistenceContractTests.testConfiguredExportReusesActualDefinitionsForSampleAndObjectColors : XCTAssertTrue failed - ",
+        "/__w/Axiom/Axiom/Tests/AxiomAutomationTests/StatisticalPlotPersistenceContractTests.swift:118: error: StatisticalPlotPersistenceContractTests.testConfiguredExportReusesActualDefinitionsForSampleAndObjectColors : XCTAssertEqual failed: (\"2\") is not equal to (\"1\") - Data definitions must not execute again to choose colors",
+        "/__w/Axiom/Axiom/Tests/AxiomAutomationTests/StatisticalPlotPersistenceContractTests.swift:120: error: StatisticalPlotPersistenceContractTests.testConfiguredExportReusesActualDefinitionsForSampleAndObjectColors : XCTAssertTrue failed - "
+      ]
+    },
+    {
+      "line": 2222,
+      "context": [
+        "Test Suite 'StatisticalPlotPersistenceContractTests' started at 2026-12-31 11:04:35.892",
+        "Test Case 'StatisticalPlotPersistenceContractTests.testConfiguredExportReusesActualDefinitionsForSampleAndObjectColors' started at 2026-12-31 11:04:35.892",
+        "/__w/Axiom/Axiom/Tests/AxiomAutomationTests/StatisticalPlotPersistenceContractTests.swift:118: error: StatisticalPlotPersistenceContractTests.testConfiguredExportReusesActualDefinitionsForSampleAndObjectColors : XCTAssertEqual failed: (\"2\") is not equal to (\"1\") - Data definitions must not execute again to choose colors",
+        "/__w/Axiom/Axiom/Tests/AxiomAutomationTests/StatisticalPlotPersistenceContractTests.swift:120: error: StatisticalPlotPersistenceContractTests.testConfiguredExportReusesActualDefinitionsForSampleAndObjectColors : XCTAssertTrue failed - ",
+        "/__w/Axiom/Axiom/Tests/AxiomAutomationTests/StatisticalPlotPersistenceContractTests.swift:118: error: StatisticalPlotPersistenceContractTests.testConfiguredExportReusesActualDefinitionsForSampleAndObjectColors : XCTAssertEqual failed: (\"2\") is not equal to (\"1\") - Data definitions must not execute again to choose colors",
+        "/__w/Axiom/Axiom/Tests/AxiomAutomationTests/StatisticalPlotPersistenceContractTests.swift:120: error: StatisticalPlotPersistenceContractTests.testConfiguredExportReusesActualDefinitionsForSampleAndObjectColors : XCTAssertTrue failed - ",
+        "Test Case 'StatisticalPlotPersistenceContractTests.testConfiguredExportReusesActualDefinitionsForSampleAndObjectColors' failed (0.029 seconds)"
+      ]
+    },
+    {
+      "line": 2223,
+      "context": [
+        "Test Case 'StatisticalPlotPersistenceContractTests.testConfiguredExportReusesActualDefinitionsForSampleAndObjectColors' started at 2026-12-31 11:04:35.892",
+        "/__w/Axiom/Axiom/Tests/AxiomAutomationTests/StatisticalPlotPersistenceContractTests.swift:118: error: StatisticalPlotPersistenceContractTests.testConfiguredExportReusesActualDefinitionsForSampleAndObjectColors : XCTAssertEqual failed: (\"2\") is not equal to (\"1\") - Data definitions must not execute again to choose colors",
+        "/__w/Axiom/Axiom/Tests/AxiomAutomationTests/StatisticalPlotPersistenceContractTests.swift:120: error: StatisticalPlotPersistenceContractTests.testConfiguredExportReusesActualDefinitionsForSampleAndObjectColors : XCTAssertTrue failed - ",
+        "/__w/Axiom/Axiom/Tests/AxiomAutomationTests/StatisticalPlotPersistenceContractTests.swift:118: error: StatisticalPlotPersistenceContractTests.testConfiguredExportReusesActualDefinitionsForSampleAndObjectColors : XCTAssertEqual failed: (\"2\") is not equal to (\"1\") - Data definitions must not execute again to choose colors",
+        "/__w/Axiom/Axiom/Tests/AxiomAutomationTests/StatisticalPlotPersistenceContractTests.swift:120: error: StatisticalPlotPersistenceContractTests.testConfiguredExportReusesActualDefinitionsForSampleAndObjectColors : XCTAssertTrue failed - ",
+        "Test Case 'StatisticalPlotPersistenceContractTests.testConfiguredExportReusesActualDefinitionsForSampleAndObjectColors' failed (0.029 seconds)",
+        "Test Suite 'StatisticalPlotPersistenceContractTests' failed at 2026-12-31 11:04:35.921"
+      ]
+    },
+    {
+      "line": 2224,
+      "context": [
+        "/__w/Axiom/Axiom/Tests/AxiomAutomationTests/StatisticalPlotPersistenceContractTests.swift:118: error: StatisticalPlotPersistenceContractTests.testConfiguredExportReusesActualDefinitionsForSampleAndObjectColors : XCTAssertEqual failed: (\"2\") is not equal to (\"1\") - Data definitions must not execute again to choose colors",
+        "/__w/Axiom/Axiom/Tests/AxiomAutomationTests/StatisticalPlotPersistenceContractTests.swift:120: error: StatisticalPlotPersistenceContractTests.testConfiguredExportReusesActualDefinitionsForSampleAndObjectColors : XCTAssertTrue failed - ",
+        "/__w/Axiom/Axiom/Tests/AxiomAutomationTests/StatisticalPlotPersistenceContractTests.swift:118: error: StatisticalPlotPersistenceContractTests.testConfiguredExportReusesActualDefinitionsForSampleAndObjectColors : XCTAssertEqual failed: (\"2\") is not equal to (\"1\") - Data definitions must not execute again to choose colors",
+        "/__w/Axiom/Axiom/Tests/AxiomAutomationTests/StatisticalPlotPersistenceContractTests.swift:120: error: StatisticalPlotPersistenceContractTests.testConfiguredExportReusesActualDefinitionsForSampleAndObjectColors : XCTAssertTrue failed - ",
+        "Test Case 'StatisticalPlotPersistenceContractTests.testConfiguredExportReusesActualDefinitionsForSampleAndObjectColors' failed (0.029 seconds)",
+        "Test Suite 'StatisticalPlotPersistenceContractTests' failed at 2026-12-31 11:04:35.921",
+        "\t Executed 1 test, with 4 failures (0 unexpected) in 0.029 (0.029) seconds"
+      ]
+    }
+  ],
+  "artifact": {
+    "id": 18325650431,
+    "name": "StatisticalPlotPersistence-eed97bbfe86b25339be4de1773aafffa09444938",
+    "size_in_bytes": 657586,
+    "url": "https://api.github.com/repos/airanluo-dot/Axiom/actions/artifacts/18325650431",
+    "archive_download_url": "https://api.github.com/repos/airanluo-dot/Axiom/actions/artifacts/18325650431/zip",
+    "expired": false,
+    "created_at": "2026-12-31T11:04:45Z",
+    "expires_at": "2027-01-14T11:04:43Z",
+    "updated_at": "2026-12-31T11:04:45Z",
+    "digest": "sha256:60661dfac2f2308d8d70ad96d4a35bb6e2293dacaf552b652ff8dd938751bfbb",
+    "workflow_run": {
+      "id": 52952789169,
+      "repository_id": 1518101032,
+      "head_repository_id": 1518101032,
+      "head_branch": "codex/statistical-persistence-20261231",
+      "head_sha": "eed97bbfe86b25339be4de1773aafffa09444938"
+    }
+  },
+  "nativeUIExecuted": false,
+  "nativeSDKCompilationExecuted": false,
+  "limitations": [
+    "The macOS view parse step does not compile against the native SDK.",
+    "These Linux results do not validate native rendering, settings interaction, accessibility or final product acceptance."
+  ]
+}
