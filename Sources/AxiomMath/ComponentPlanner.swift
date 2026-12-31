@@ -59,6 +59,7 @@ private final class ComponentPlanner {
     var nodes: [ComponentNode] = []
     var globalTrees: [String: ComponentTree] = [:]
     var globalShapes: [String: ComponentShape] = [:]
+    var structuralConstants: [String: MathValue] = [:]
     var functionStack: [String] = []
     var diagnostics: [String] = []
     var staticSteps = 0
@@ -87,7 +88,7 @@ private final class ComponentPlanner {
         }
         return .init(source: source, isList: root.isList, components: descriptors, diagnostics: diagnostics,
                      independentSymbols: root.symbols, engine: engine, nodes: nodes, roots: roots,
-                     globalShapes: globalShapes, candidates: independentVariables)
+                     globalShapes: globalShapes, structuralConstants: structuralConstants, candidates: independentVariables)
     }
 
     func node(_ operation: ComponentNode.Operation, symbols: Set<String> = [], kind: MathComponentValueKind = .unknown, boolean: Bool = false) throws -> Int {
@@ -388,8 +389,10 @@ private final class ComponentPlanner {
         if case .symbol(let raw) = expression {
             let name = MathEngine.canonicalIdentifier(raw)
             guard environment.local[name] == nil, environment.global[name] == nil, constants[name] == nil else { return nil }
-            if name == "true" { return true }
-            if name == "false" { return false }
+            if name == "true" || name == "false", !independentVariables.contains(name) {
+                structuralConstants[name] = .boolean(name == "true")
+                return name == "true"
+            }
         }
         if case .unary("not", let child) = expression { return syntacticTruth(child, environment: environment).map { !$0 } }
         return nil
@@ -985,7 +988,9 @@ private final class ComponentPlanner {
     func immutable(_ index: Int) -> Bool {
         !reachable([index]).contains { identifier in
             switch nodes[identifier].operation {
-            case .binding, .slot: return true
+            case .binding(let name, let path):
+                return !(path.isEmpty && ["true", "false"].contains(name) && constants[name] == nil && !independentVariables.contains(name))
+            case .slot: return true
             case .listControl, .listControlProjection: return true
             case .call(let name, _, let builtinOnly, _): return !builtinOnly && (engine.nativeFunctions[name] != nil || engine.userFunctions[name] != nil)
             default: return false
@@ -994,7 +999,17 @@ private final class ComponentPlanner {
     }
     func knownTruth(_ index: Int) throws -> Bool? {
         guard immutable(index) else { return nil }
-        do { return try constantValue(index).map(truth) }
+        do {
+            let result = try constantValue(index).map(truth)
+            if result != nil {
+                for identifier in reachable([index]) {
+                    if case .binding(let name, _) = nodes[identifier].operation, ["true", "false"].contains(name) {
+                        structuralConstants[name] = .boolean(name == "true")
+                    }
+                }
+            }
+            return result
+        }
         catch MathError.domain { return nil }
         catch MathError.divisionByZero { return nil }
     }

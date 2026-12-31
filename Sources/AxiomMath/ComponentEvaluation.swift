@@ -34,6 +34,7 @@ public struct MathComponentPlan: Sendable {
     let nodes: [ComponentNode]
     let roots: [MathComponentPath: Int]
     let globalShapes: [String: ComponentShape]
+    let structuralConstants: [String: MathValue]
     let candidates: Set<String>
 
     public func makeSession(maximumSteps: Int = 10_000_000, maximumEvaluations: Int = 1_000_000) throws -> MathComponentSession {
@@ -70,6 +71,9 @@ public final class MathComponentSession {
         evaluationCount += 1
         let overrides = MathEngine.canonicalBindings(bindings)
         for (name, value) in overrides {
+            if let expected = plan.structuralConstants[name], value != expected {
+                throw MathError.unsupported("Binding \(name) changed a constant used to prove the component structure; create a new component plan")
+            }
             if let shape = plan.globalShapes[name] {
                 guard shape.accepts(value) else { throw MathError.unsupported("Binding \(name) changed the planned list shape or point dimension; create a new component plan") }
             } else if plan.candidates.contains(name), value.listValue != nil {

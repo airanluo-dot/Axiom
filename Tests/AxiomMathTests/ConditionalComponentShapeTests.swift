@@ -131,4 +131,19 @@ final class ConditionalComponentShapeTests: XCTestCase {
         XCTAssertEqual(reverse.components.map(\.path.indices), [[1,1],[1,2],[2]])
         XCTAssertEqual(try at(reverse.makeSession(),[1,2],["x":.integer(3)]), .integer(6))
     }
+    func testBooleanBuiltinShapeProofsRejectChangedFallbackBindings() throws {
+        let plan = try MathEngine().componentPlan("if([true,false],[[1,2],missing],0)", independentVariables: [])
+        XCTAssertEqual(plan.components.map(\.path.indices), [[1,1],[1,2],[2]])
+        let session = try plan.makeSession()
+        XCTAssertEqual(try at(session,[1,2],["true":.boolean(true)]), .integer(2))
+        XCTAssertThrowsError(try at(session,[1,2],["true":.boolean(false)])) { error in
+            XCTAssertEqual((error as? MathError)?.code, "unsupported_operation")
+        }
+        var shadowed = MathEngine()
+        shadowed.setVariable(name: "true", value: .boolean(false))
+        let dynamic = try shadowed.componentPlan("if([true],[[1,2]],[[3,4]])", independentVariables: []).makeSession()
+        XCTAssertEqual(try at(dynamic,[1,2]), .integer(4))
+        XCTAssertEqual(try at(dynamic,[1,2],["true":.boolean(true)]), .integer(2))
+    }
+
 }
