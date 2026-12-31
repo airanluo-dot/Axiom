@@ -557,7 +557,8 @@ public enum GeometryOperations {
             throw GeometryError.invalid("A similarity translation must be finite.")
         }
         return try self.transform(value, linear: transform,
-            offset: (Rational(exactBinary64: transform.tx), Rational(exactBinary64: transform.ty)))
+            offset: (Rational(exactBinary64: transform.tx), Rational(exactBinary64: transform.ty)),
+            preservingZeroSignsOf: transform)
     }
 
     /// Centering is c − M c. Neither the translated origin nor M p
@@ -573,7 +574,8 @@ public enum GeometryOperations {
     /// The explicit offset replaces tx and ty. It can contain rational
     /// components from a typed construction or exact lifts of stored doubles.
     package static func transform(_ value: GeometryValue, linear transform: SimilarityTransform,
-                                  offset: (x: Rational, y: Rational)) throws -> GeometryValue {
+                                  offset: (x: Rational, y: Rational),
+                                  preservingZeroSignsOf storedTransform: SimilarityTransform? = nil) throws -> GeometryValue {
         switch value {
         case .arc: break  // Arc sources apply the stricter exact Gram predicates.
         default: try transform.validate()
@@ -589,7 +591,22 @@ public enum GeometryOperations {
         }
         func image(_ point: GeometryPoint) throws -> GeometryPoint {
             let x = try Rational(exactBinary64: point.x), y = try Rational(exactBinary64: point.y)
-            return try GeometryPoint(x: project(u*x + v*y + offset.x), y: project(w*x + z*y + offset.y))
+            let xx = u*x, xy = v*y, yx = w*x, yy = z*y
+            var result = try GeometryPoint(x: project(xx + xy + offset.x), y: project(yx + yy + offset.y))
+            // Rational zero has no sign. Preserve the existing finite-Double
+            // behavior only when every original summand is itself zero.
+            // Nonzero cancellation and final range checks stay in the exact path.
+            if let storedTransform {
+                if xx.isZero, xy.isZero, offset.x.isZero {
+                    let zero = storedTransform.m11 * point.x + storedTransform.m12 * point.y + storedTransform.tx
+                    if zero == 0 { result.x = zero }
+                }
+                if yx.isZero, yy.isZero, offset.y.isZero {
+                    let zero = storedTransform.m21 * point.x + storedTransform.m22 * point.y + storedTransform.ty
+                    if zero == 0 { result.y = zero }
+                }
+            }
+            return result
         }
         switch value {
         case .point(let p): return .point(try image(p))

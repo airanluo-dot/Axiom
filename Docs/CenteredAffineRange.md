@@ -118,4 +118,28 @@ The strict-branch candidate now verifies those reused files against the original
 12 requests, the two new conic requests, all original native methods, the four
 external methods and the new finite-Double zero-sign control. The original
 152 planar, 14 conic-transform and 24 arc controls are restored for this product
-verification. Results remain pending until that actual workflow completes.
+verification. This run completed as source `098f99e68f406ecb7e155d6d590cf3afc8f300a6`,
+[run 52981322285](https://github.com/airanluo-dot/Axiom/actions/runs/52981322285).
+All 14 CLI and 14 MCP requests passed, as did the existing 14 conic-transform,
+152 planar and 24 arc requests plus 14 arc document round trips. The exact
+XML contains 163 methods, one failure, zero errors and zero skips. Original
+bytes and source identity are preserved in `Docs/Evidence/CenteredAffine-Reused/`.
+
+## Preserve the observed finite-Double zero sign
+
+The sole remaining failure is
+`CenteredConicRangeTests.testAffineZeroSignFromFiniteDoubleInputsIsPreserved`.
+The identical method passed on unchanged strict-0db product sources in the
+second baseline. With the reused implementation, center x changes from the
+original stored -0 bit pattern (9223372036854775808) to +0 (0). This is a real
+before/after regression, separate from any sign chosen for algebraic cancellation.
+
+The targeted correction keeps the exact GMP calculation and MPFR final projection.
+Only the public transform with original finite Double coefficients supplies a
+zero-sign source. After a successful checked projection, an axis whose three
+exact summands are all zero retains the original Double sum's zero sign. The
+centered and typed exact-offset routes do not supply this source. Nonzero-term
+cancellation, nonzero underflow errors, circles, arcs and homogeneous conic ratio
+checks continue through the unchanged exact path. No test body, fixture input,
+expected result or tolerance is changed. The correction still requires its own
+actual focused workflow result; native Mac acceptance remains pending.
