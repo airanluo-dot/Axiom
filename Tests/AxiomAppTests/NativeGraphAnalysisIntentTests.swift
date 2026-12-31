@@ -23,6 +23,9 @@ import AxiomDocument
     let comparison = try #require(report.comparisons.first)
     #expect(comparison.points.map(\.exactX) == ["-2", "4"])
     #expect(comparison.points.map(\.exactY) == ["0", "6"])
-    #expect(comparison.points.allSatisfy(\.isProven))
+    // Compute outside the macro so the SDK does not erase the key path's
+    // nonthrowing conversion in the expansion of the rethrows function.
+    let allPointsProven = comparison.points.allSatisfy { $0.isProven }
+    #expect(allPointsProven)
 }
 #endif

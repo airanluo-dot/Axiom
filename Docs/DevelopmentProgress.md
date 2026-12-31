@@ -1,5 +1,26 @@
 # Axiom development continuation
 
+## Native64 on `codex/cloud-computation-20261231`, build 64
+
+Parent `cd9e00a8bcbfb90c0081e6a713f5e81defefe560`. The source fingerprint is
+`3c3be67526a7afe257021f790b0a1daadfc85eea998a93c502ce55f39af0476d`. [Results and commands](Evidence/Cloud-Native64.json)
+and [raw outputs](Evidence/Cloud-Native64.zip) are from Linux before the push.
+
+Moved the proof predicate outside the failing Swift Testing macro. The UI test uses the window-scoped New Document control found in the real macOS hierarchy and window-scoped Save, Open and Go buttons. Separate Xcode result archives preserve the full diagnostics. Linux passed 34 focused XCTest, 20 Swift Testing, two student cross-read workflows, archived-stroke compute replay, Swift parsing and configuration checks. No macOS compilation is claimed for this revision.
+
+[Build 63 receipts](Evidence/Cloud-PR2-bb99ec8.json) tie head 96335ec to
+its identical checked tree bb99ec8. [PR 2](https://github.com/airanluo-dot/Axiom/actions/runs/52910621638)
+passed 1,042 XCTest and 69 Swift Testing on Linux, and 32 executable suites on
+each OS. Both packaged helpers returned the original handwritten fraction from
+one drawing via the real model and accepted a simulated edit. Native Swift
+tests never ran. Compilation failed, then the isolated raster test could not
+load its bundle and the PNG check failed. The separate UI run hit a Touch Bar
+Cancel button before input. It produced no student document.
+Next verify the new PR 1 run against its actual merge tree and correct any
+remaining UI failure. The parallel numeric diagnostic reproduced three wrong
+results per protocol. cd9e00a fixes both matrix probes. The radian fix remains
+open. All 358 still require full acceptance. Do not publish.
+
 ## MatrixRange on `codex/cloud-computation-20261231`, build 63
 
 Parent `4f210db926355328d63b01fe747af00dd3ef4a72`. The source fingerprint is

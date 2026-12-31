@@ -194,6 +194,14 @@
           "sourceFingerprint": "8e2f602b8349658ad68cd7ed6cf3159dc4273ce1ebb1bb17dcaf2359667fabb2",
           "referenceResults": "Docs/Evidence/Build61-ReferenceResults.json",
           "scope": "Original exact-source complex conversion and rounding failures repaired using bounded GMP/MPFR;12 targeted XCTest,45/45 CLI/MCP references and existing complex arithmetic/hyperbolic/elementary suites pass within the977+65 shared run. Build58 separately verifies the earlier Darwin range/log fixes. Current-source Mac and complete complex/high-precision scope remain pending."
+        },
+        {
+          "build": 63,
+          "sourceCommit": "bb99ec80031898c0b4f50804e1b7321ef30c6c02",
+          "sourceFingerprint": "f2c93bf5cd1f056d87aa5703523b796b4a1f01407958b0699cb213f2307c9c4a",
+          "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52910621638",
+          "record": "Docs/Evidence/Cloud-PR2-bb99ec8.json",
+          "scope": "Darwin elementary 140/140 for ABI, CLI and MCP. Hyperbolic 98 ABI and 94 per helper. Arithmetic 36 per helper."
         }
       ]
     },
@@ -2609,6 +2617,20 @@
           "sourceFingerprint": "d0bc537c3071cc3117237b1787440c1f35fe94f82d345f6ca532368c94bb15cd",
           "record": "Docs/Evidence/Cloud-StudentUIIntegration.json",
           "scope": "Integrated the full parallel Build 61 history through 521791a. Both typed student document flows passed. The UI readback verifier also passed using a document created by the CLI as a control. This did not run XCUITest or OCR. Targeted checks passed 51 XCTest and 23 Swift Testing cases. The exact-source ABI passed 61 cases and each helper passed 45 projection cases."
+        },
+        {
+          "build": 63,
+          "sourceCommit": "bb99ec80031898c0b4f50804e1b7321ef30c6c02",
+          "sourceFingerprint": "f2c93bf5cd1f056d87aa5703523b796b4a1f01407958b0699cb213f2307c9c4a",
+          "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52910621638",
+          "record": "Docs/Evidence/Cloud-PR2-bb99ec8.json",
+          "scope": "Student XCUITest stopped at the initial system panel before typing or saving."
+        },
+        {
+          "build": 64,
+          "sourceFingerprint": "3c3be67526a7afe257021f790b0a1daadfc85eea998a93c502ce55f39af0476d",
+          "record": "Docs/Evidence/Cloud-Native64.json",
+          "scope": "Both executable writers and opposite readers verified the two exact student intersections. Native execution pending."
         }
       ]
     },
@@ -5403,6 +5425,14 @@
           "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52898681523",
           "referenceResults": "Docs/Evidence/Build58-NativeCIResults.json",
           "scope": "Build58 actual ARM64/macOS27.0.1 nativeImageRecognitionPreservesItsActualTextAndCharacterProvenance and nativeTwoDimensionalFixtureRetainsUnverifiedLayoutEvidence both pass. Six actual printed image fixtures produce12/12 relocated protocol checks; four single-formula fixtures produce20/20 mathematical checks. Original Vision failures are retained. This is selected automated image evidence, not general OCR/native UI acceptance."
+        },
+        {
+          "build": 63,
+          "sourceCommit": "bb99ec80031898c0b4f50804e1b7321ef30c6c02",
+          "sourceFingerprint": "f2c93bf5cd1f056d87aa5703523b796b4a1f01407958b0699cb213f2307c9c4a",
+          "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52910621638",
+          "record": "Docs/Evidence/Cloud-PR2-bb99ec8.json",
+          "scope": "Six distinct images, 12 recognition and 20 mathematical checks on relocated helpers."
         }
       ]
     },
@@ -5508,6 +5538,20 @@
           "sourceFingerprint": "5178caa81acdbe048f18f6b413f5d66d230c90b0ffba4545cd308b3e07ace722",
           "record": "Docs/Evidence/Cloud-Parallel63.json",
           "scope": "Merged the 96335ec candidate with the matrix entry and spatial changes. Selection now rejects missing or inconsistent model provenance and mismatched pen IDs, while manual corrections retain the original observation. Verified long exact normal bounds, archived recognition, matrix input and spatial results. 49 XCTest and 14 Swift Testing passed. Both helpers passed 35 interval, 50 normal tail, 45 matrix input and 99 spatial cases."
+        },
+        {
+          "build": 63,
+          "sourceCommit": "bb99ec80031898c0b4f50804e1b7321ef30c6c02",
+          "sourceFingerprint": "f2c93bf5cd1f056d87aa5703523b796b4a1f01407958b0699cb213f2307c9c4a",
+          "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52910621638",
+          "record": "Docs/Evidence/Cloud-PR2-bb99ec8.json",
+          "scope": "One original drawing recovered using Core ML in both helpers. No native test execution or independent PNG on this run."
+        },
+        {
+          "build": 64,
+          "sourceFingerprint": "3c3be67526a7afe257021f790b0a1daadfc85eea998a93c502ce55f39af0476d",
+          "record": "Docs/Evidence/Cloud-Native64.json",
+          "scope": "Archived candidate and edited math verified only. Retain the prior native failure until real validation succeeds."
         }
       ]
     },
@@ -5562,6 +5606,14 @@
           "sourceFingerprint": "5178caa81acdbe048f18f6b413f5d66d230c90b0ffba4545cd308b3e07ace722",
           "record": "Docs/Evidence/Cloud-Parallel63.json",
           "scope": "Merged the 96335ec candidate with the matrix entry and spatial changes. Selection now rejects missing or inconsistent model provenance and mismatched pen IDs, while manual corrections retain the original observation. Verified long exact normal bounds, archived recognition, matrix input and spatial results. 49 XCTest and 14 Swift Testing passed. Both helpers passed 35 interval, 50 normal tail, 45 matrix input and 99 spatial cases."
+        },
+        {
+          "build": 63,
+          "sourceCommit": "bb99ec80031898c0b4f50804e1b7321ef30c6c02",
+          "sourceFingerprint": "f2c93bf5cd1f056d87aa5703523b796b4a1f01407958b0699cb213f2307c9c4a",
+          "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52910621638",
+          "record": "Docs/Evidence/Cloud-PR2-bb99ec8.json",
+          "scope": "One simulated edit per helper, from 2/3 to 2/4, evaluated to 1/2. Interactive correction unverified."
         }
       ]
     },
@@ -5761,6 +5813,14 @@
           "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52898681523",
           "referenceResults": "Docs/Evidence/Build58-NativeCIResults.json",
           "scope": "Build58 actually builds and runs on macOS27.0.1 with Xcode27.1/SDK27.0; the app, identified native test host and relocated helpers execute. This establishes only selected platform compatibility evidence, not HIG, all UI or physical acceptance."
+        },
+        {
+          "build": 63,
+          "sourceCommit": "bb99ec80031898c0b4f50804e1b7321ef30c6c02",
+          "sourceFingerprint": "f2c93bf5cd1f056d87aa5703523b796b4a1f01407958b0699cb213f2307c9c4a",
+          "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52910621638",
+          "record": "Docs/Evidence/Cloud-PR2-bb99ec8.json",
+          "scope": "macOS 27.0.1 VM packaged and launched. Test compilation failed."
         }
       ]
     },
@@ -5786,6 +5846,14 @@
           "sourceFingerprint": "44e690c8e06d3845e3af6e1b5693521fd8f89d7de06fa197931f7c2572c81799",
           "record": "Docs/Evidence/Cloud-NativeSetup.json",
           "scope": "On the PR test merge, both relocated helpers recovered a handwritten fraction with the original PencilKit nils intact. Each parsed the observed formula, evaluated it as 2/3 and evaluated the explicit denominator edit as 1/2. The job still failed. FLINT installation changed the dylib ID, and GitHub then skipped fixture preparation. All three upstream functions and eight setup controls passed on Linux after the workflow repair."
+        },
+        {
+          "build": 63,
+          "sourceCommit": "bb99ec80031898c0b4f50804e1b7321ef30c6c02",
+          "sourceFingerprint": "f2c93bf5cd1f056d87aa5703523b796b4a1f01407958b0699cb213f2307c9c4a",
+          "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52910621638",
+          "record": "Docs/Evidence/Cloud-PR2-bb99ec8.json",
+          "scope": "Arm64 macOS virtual machine. Relocated helpers passed, UI failed."
         }
       ]
     },
@@ -6728,6 +6796,20 @@
           "sourceFingerprint": "d0bc537c3071cc3117237b1787440c1f35fe94f82d345f6ca532368c94bb15cd",
           "record": "Docs/Evidence/Cloud-StudentUIIntegration.json",
           "scope": "Integrated the full parallel Build 61 history through 521791a. Both typed student document flows passed. The UI readback verifier also passed using a document created by the CLI as a control. This did not run XCUITest or OCR. Targeted checks passed 51 XCTest and 23 Swift Testing cases. The exact-source ABI passed 61 cases and each helper passed 45 projection cases."
+        },
+        {
+          "build": 63,
+          "sourceCommit": "bb99ec80031898c0b4f50804e1b7321ef30c6c02",
+          "sourceFingerprint": "f2c93bf5cd1f056d87aa5703523b796b4a1f01407958b0699cb213f2307c9c4a",
+          "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52910621638",
+          "record": "Docs/Evidence/Cloud-PR2-bb99ec8.json",
+          "scope": "Graph analysis intent test did not compile at macro expansion."
+        },
+        {
+          "build": 64,
+          "sourceFingerprint": "3c3be67526a7afe257021f790b0a1daadfc85eea998a93c502ce55f39af0476d",
+          "record": "Docs/Evidence/Cloud-Native64.json",
+          "scope": "Graph-analysis intent source parses. Native compilation still needed."
         }
       ]
     },
@@ -7296,30 +7378,30 @@
     }
   ],
   "developmentCheckpoint": {
-    "build": 63,
+    "build": 64,
     "branch": "codex/cloud-computation-20261231",
     "restoredCommit": "1d0745ae81c70933db1561661dfa92bdc8ed5745",
     "continuation": "Docs/DevelopmentProgress.md",
-    "validation": "Recover underflowed row multipliers using the exact input bits, while keeping the requested numerical rank tolerance. CLI and MCP each improved from 88/120 to 120/120. Both ordered inverse products and all solution residuals agree exactly. The focused Linux run passed 47 XCTest and all earlier matrix, linear algebra, polynomial and geometry checks.",
+    "validation": "Moved the proof predicate outside the failing Swift Testing macro. The UI test uses the window-scoped New Document control found in the real macOS hierarchy and window-scoped Save, Open and Go buttons. Separate Xcode result archives preserve the full diagnostics. Linux passed 34 focused XCTest, 20 Swift Testing, two student cross-read workflows, archived-stroke compute replay, Swift parsing and configuration checks. No macOS compilation is claimed for this revision.",
     "verificationRecord": "Docs/OfflineContinuation-2026-12-31.md",
     "previousImplementationCommit": "1e97c96009098713cdb685c8a74220401dfb4e3d",
-    "implementationParent": "4f210db926355328d63b01fe747af00dd3ef4a72",
+    "implementationParent": "cd9e00a8bcbfb90c0081e6a713f5e81defefe560",
     "previousReferenceResults": "Docs/Evidence/Build60-ReferenceResults.json",
-    "previousCI": "https://github.com/airanluo-dot/Axiom/actions/runs/52908944907",
-    "previousCIResults": "Docs/Evidence/CloudPR52904469752-NativeReadback.json",
+    "previousCI": "https://github.com/airanluo-dot/Axiom/actions/runs/52910621638",
+    "previousCIResults": "Docs/Evidence/Cloud-PR2-bb99ec8.json",
     "ciStatus": "This local source has no Mac or physical acceptance yet. Read the latest source-specific links in Docs/DevelopmentProgress.md.",
-    "sourceFingerprint": "ea0cb7eea5d3e5960374ba2ea11cf809f24dd23d6eb625b50e0e136ae8abe800",
-    "previousNativeCIResults": "Docs/Evidence/Cloud-PR1-010c6f1.json",
+    "sourceFingerprint": "3c3be67526a7afe257021f790b0a1daadfc85eea998a93c502ce55f39af0476d",
+    "previousNativeCIResults": "Docs/Evidence/Cloud-PR2-bb99ec8.json",
     "lastCompleteSharedSourceFingerprint": "44e690c8e06d3845e3af6e1b5693521fd8f89d7de06fa197931f7c2572c81799",
     "lastCompleteSharedReferenceResults": "Docs/Evidence/Cloud-f126-Results.json",
-    "moduleReferenceResults": "Docs/Evidence/Cloud-MatrixRange.json",
+    "moduleReferenceResults": "Docs/Evidence/Cloud-Native64.json",
     "conicReferenceResults": "Docs/Evidence/Build60-Conic-Results.json",
     "normalReferenceResults": "Docs/Evidence/Build60-Normal-Results.json",
     "mergedSource": "96335ec31ce591e10ecea9202fe3fff6de7fe828",
     "targetedReferenceResults": "Docs/Evidence/Build61-TargetedResults.json",
     "referenceResults": "Docs/Evidence/Build61-ReferenceResults.json",
-    "implementationCommit": "4d43219f1fb40c28121b6be009de2cb322ba2bc9",
-    "remoteImplementationCommit": "c42e6c5a22e276947599c12fa30ebf33bd7a2f78",
+    "implementationCommit": "cd9e00a8bcbfb90c0081e6a713f5e81defefe560",
+    "remoteImplementationCommit": "cd9e00a8bcbfb90c0081e6a713f5e81defefe560",
     "releaseStatus": "Blocked; all 358 original requirements remain pending final acceptance.",
     "previousSharedCheckpoint": {
       "sourceCommit": "c42e6c5a22e276947599c12fa30ebf33bd7a2f78",

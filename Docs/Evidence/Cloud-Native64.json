@@ -1,0 +1,159 @@
+{
+  "schemaVersion": 1,
+  "recordedUTC": "2026-12-31T06:12:56.965728+00:00",
+  "version": {
+    "major": 0,
+    "minor": 1,
+    "patch": 0,
+    "prerelease": [
+      "beta",
+      "1"
+    ],
+    "build": 64,
+    "product": "Axiom",
+    "marketing": "0.1.0",
+    "semver": "0.1.0-beta.1",
+    "tag": "v0.1.0-beta.1",
+    "title": "Axiom 0.1.0 Beta 1",
+    "channel": "beta"
+  },
+  "branch": "codex/cloud-computation-20261231",
+  "parentCommit": "cd9e00a8bcbfb90c0081e6a713f5e81defefe560",
+  "sourceFingerprint": "3c3be67526a7afe257021f790b0a1daadfc85eea998a93c502ce55f39af0476d",
+  "platform": "Linux x86_64",
+  "swift": "Swift version 6.2 (swift-6.2-RELEASE)\nTarget: x86_64-unknown-linux-gnu",
+  "commands": [
+    "python3 script/version.py",
+    "python3 script/build_native_math.py --check",
+    "python3 script/verify_swiftmath.py",
+    "swiftc -frontend -parse -target arm64-apple-macosx27.0 Tests/AxiomAppTests/NativeGraphAnalysisIntentTests.swift Tests/AxiomStudentUITests/StudentWorkflowUITests.swift",
+    "python3 script/test_native_student_ui.py --check-configuration",
+    "actionlint -config-file /workspace/scratch/tools/actionlint.yml .github/workflows/verify.yml",
+    "swift test --parallel --filter 'Handwriting|Stroke|FormulaDrawing|GraphAnalysis|FunctionFeature|NativeStudent|WorkspaceFeatureSelection|StudentWorkflow' --xunit-output artifacts/Native64.xml",
+    "swift build --product axiom",
+    "swift build --product axiom-mcp",
+    "python3 script/test_handwriting_diagnostics.py --binary-dir .build/debug",
+    "python3 script/test_student_workflow.py --output artifacts/student-workflow/native64-portable"
+  ],
+  "summary": "Moved the proof predicate outside the failing Swift Testing macro. The UI test uses the window-scoped New Document control found in the real macOS hierarchy and window-scoped Save, Open and Go buttons. Separate Xcode result archives preserve the full diagnostics. Linux passed 34 focused XCTest, 20 Swift Testing, two student cross-read workflows, archived-stroke compute replay, Swift parsing and configuration checks. No macOS compilation is claimed for this revision.",
+  "details": {
+    "previousRun": "Docs/Evidence/Cloud-PR2-bb99ec8.json",
+    "checkedMacSource": "96335ec",
+    "swiftParserOnly": true,
+    "configurationOnly": true
+  },
+  "nativeUIExecuted": false,
+  "releaseAcceptance": "pending",
+  "requirements": {
+    "AGENT-004": "Graph-analysis intent source parses. Native compilation still needed.",
+    "INPUT-013": "Archived candidate and edited math verified only. Retain the prior native failure until real validation succeeds.",
+    "PLOT2-011": "Both executable writers and opposite readers verified the two exact student intersections. Native execution pending."
+  },
+  "files": [
+    {
+      "path": "artifacts/Native64.xml",
+      "bytes": 5887,
+      "sha256": "fc27c3700c2d01fb90e37176471d647d28db6d4f0f5b58a9a4fc8807b7a2af2b"
+    },
+    {
+      "path": "artifacts/Native64-swift-testing.xml",
+      "bytes": 2999,
+      "sha256": "51d59b0c5f833895ba5af8cfcdb31fb87056a023a6c3de4907319f0eabc3c3a9"
+    },
+    {
+      "path": "logs/native64-first.log",
+      "bytes": 20711,
+      "sha256": "e7930fe39fa6fe152e1bf94916855d7ed547f8cd4fde1b7fb13b3036aba5e67e"
+    },
+    {
+      "path": "artifacts/student-workflow/native64-portable/Results.json",
+      "bytes": 577076,
+      "sha256": "2f8e8dfab795dfea51b605ab7e8e2b59aa5778f8caa0728a0607053c4a0d5526"
+    },
+    {
+      "path": "artifacts/student-workflow/native64-portable/created-by-cli/student-intersections.axiom.lock",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "artifacts/student-workflow/native64-portable/created-by-cli/cross-protocol-reopen-graph-1.svg",
+      "bytes": 27923,
+      "sha256": "d34837f85cbf09b4ac4f4b61bc60f1a15ad4a5d3b1aaa25441a4faed0af711d8"
+    },
+    {
+      "path": "artifacts/student-workflow/native64-portable/created-by-cli/fresh-writer-reopen-graph-1.svg",
+      "bytes": 27923,
+      "sha256": "d34837f85cbf09b4ac4f4b61bc60f1a15ad4a5d3b1aaa25441a4faed0af711d8"
+    },
+    {
+      "path": "artifacts/student-workflow/native64-portable/created-by-cli/student-intersections.axiom",
+      "bytes": 1035,
+      "sha256": "0b8d2b1413ceabffe7a8a58206bbe246766b2d5c5010139feb7e6aea483ccf86"
+    },
+    {
+      "path": "artifacts/student-workflow/native64-portable/created-by-cli/fresh-writer-reopen-graph-2.svg",
+      "bytes": 22603,
+      "sha256": "0c4f415060f0eb88a729a78eb2653158e2bd1b8b4b090052eddb33a33eb555d2"
+    },
+    {
+      "path": "artifacts/student-workflow/native64-portable/created-by-cli/before-reopen-graph-2.svg",
+      "bytes": 22603,
+      "sha256": "0c4f415060f0eb88a729a78eb2653158e2bd1b8b4b090052eddb33a33eb555d2"
+    },
+    {
+      "path": "artifacts/student-workflow/native64-portable/created-by-cli/cross-protocol-reopen-graph-2.svg",
+      "bytes": 22603,
+      "sha256": "0c4f415060f0eb88a729a78eb2653158e2bd1b8b4b090052eddb33a33eb555d2"
+    },
+    {
+      "path": "artifacts/student-workflow/native64-portable/created-by-cli/before-reopen-graph-1.svg",
+      "bytes": 27923,
+      "sha256": "d34837f85cbf09b4ac4f4b61bc60f1a15ad4a5d3b1aaa25441a4faed0af711d8"
+    },
+    {
+      "path": "artifacts/student-workflow/native64-portable/created-by-mcp/student-intersections.axiom.lock",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "artifacts/student-workflow/native64-portable/created-by-mcp/cross-protocol-reopen-graph-1.svg",
+      "bytes": 27923,
+      "sha256": "d34837f85cbf09b4ac4f4b61bc60f1a15ad4a5d3b1aaa25441a4faed0af711d8"
+    },
+    {
+      "path": "artifacts/student-workflow/native64-portable/created-by-mcp/fresh-writer-reopen-graph-1.svg",
+      "bytes": 27923,
+      "sha256": "d34837f85cbf09b4ac4f4b61bc60f1a15ad4a5d3b1aaa25441a4faed0af711d8"
+    },
+    {
+      "path": "artifacts/student-workflow/native64-portable/created-by-mcp/student-intersections.axiom",
+      "bytes": 1035,
+      "sha256": "b61a3ab6f0d1d1dbfa9151e118db1c88c595a23c02d0f5ef2e4f8ecc8fa0e352"
+    },
+    {
+      "path": "artifacts/student-workflow/native64-portable/created-by-mcp/fresh-writer-reopen-graph-2.svg",
+      "bytes": 22603,
+      "sha256": "0c4f415060f0eb88a729a78eb2653158e2bd1b8b4b090052eddb33a33eb555d2"
+    },
+    {
+      "path": "artifacts/student-workflow/native64-portable/created-by-mcp/before-reopen-graph-2.svg",
+      "bytes": 22603,
+      "sha256": "0c4f415060f0eb88a729a78eb2653158e2bd1b8b4b090052eddb33a33eb555d2"
+    },
+    {
+      "path": "artifacts/student-workflow/native64-portable/created-by-mcp/cross-protocol-reopen-graph-2.svg",
+      "bytes": 22603,
+      "sha256": "0c4f415060f0eb88a729a78eb2653158e2bd1b8b4b090052eddb33a33eb555d2"
+    },
+    {
+      "path": "artifacts/student-workflow/native64-portable/created-by-mcp/before-reopen-graph-1.svg",
+      "bytes": 27923,
+      "sha256": "d34837f85cbf09b4ac4f4b61bc60f1a15ad4a5d3b1aaa25441a4faed0af711d8"
+    }
+  ],
+  "archive": {
+    "path": "Docs/Evidence/Cloud-Native64.zip",
+    "sha256": "bb61766e713bd2a1d36151fad863a7bb1bee3cdaaf42968f232ab0fb987d1033",
+    "bytes": 142773
+  }
+}

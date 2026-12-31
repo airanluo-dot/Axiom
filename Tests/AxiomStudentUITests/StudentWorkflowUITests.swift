@@ -61,21 +61,34 @@ final class StudentWorkflowUITests: XCTestCase {
             app.launch()
             try require(app.wait(for: .runningForeground, timeout: 30), "Packaged app did not become foreground")
             receipt["nativeUIExecuted"] = true
-            // A document-based app may initially offer an Open panel. Dismiss
-            // only that visible app-owned panel before invoking the real New command.
-            if app.buttons["Cancel"].firstMatch.exists && !element("workspace.insert", app).exists {
-                app.buttons["Cancel"].firstMatch.click()
-            }
-            if element("workspace.insert", app).exists {
-                try require(app.buttons["新建表达式"].firstMatch.exists,
+            receipt["currentStep"] = "new"
+            try write(receipt, to: receiptURL)
+            // NSOpenPanel also publishes a Touch Bar containing buttons with
+            // the same titles. Query the actual window and control identifiers.
+            let panel = app.windows["open-panel"].firstMatch
+            let workspace = element("workspace.insert", app)
+            if panel.waitForExistence(timeout: 4) {
+                let newDocument = panel.buttons["NewDocumentButton"].firstMatch
+                try require(newDocument.waitForExistence(timeout: 10) && newDocument.isHittable,
+                            "The opening NSOpenPanel has no visible New Document control")
+                newDocument.click()
+                try wait(panel, predicate: "exists == false", message: "The New Document control did not dismiss the Open panel")
+                receipt["newDocumentCommand"] = "NSOpenPanel.NewDocumentButton"
+            } else if workspace.exists {
+                try require(app.windows.buttons["新建表达式"].firstMatch.exists,
                             "Use a clean authorized GUI profile; an existing nonempty document was restored")
-                app.typeKey("w", modifierFlags: .command)
-                try wait(element("workspace.insert", app), predicate: "exists == false",
-                         message: "An initial empty document did not close; do not mix windows in this workflow")
+                receipt["newDocumentCommand"] = "empty-application-window"
+            } else {
+                app.typeKey("n", modifierFlags: .command)
+                receipt["newDocumentCommand"] = "command-n"
             }
-            app.typeKey("n", modifierFlags: .command)
-            try require(element("workspace.insert", app).waitForExistence(timeout: 20), "The native New command did not create a workspace")
+            try require(workspace.waitForExistence(timeout: 20), "The native New command did not create a workspace")
+            try require(app.windows.buttons["新建表达式"].firstMatch.waitForExistence(timeout: 10),
+                        "The test requires a new, empty workspace")
             evidence.testDocumentIsOpen = true
+            receipt["currentStep"] = "input"
+            try write(receipt, to: receiptURL)
+            try capture("00-empty-workspace", app: app, output: output)
             try addPlot(title: "学生抛物线", source: "y=(x²−4)/2", app: app)
             try addPlot(title: "学生直线", source: "y=x+2", app: app)
             try selectBlock("学生抛物线", source: "y=(x²−4)/2", app: app)
@@ -86,11 +99,15 @@ final class StudentWorkflowUITests: XCTestCase {
             receipt["intersectionLabelsBeforeSave"] = intersectionLabels(app)
             try write(receipt, to: receiptURL)
 
+            receipt["currentStep"] = "save"
+            try write(receipt, to: receiptURL)
             try save(document, app: app, output: output)
             let savedBytes = try Data(contentsOf: document)
             receipt["savedDocumentSHA256"] = digest(savedBytes)
             app.typeKey("w", modifierFlags: .command)
             try wait(element("workspace.plot2d.canvas", app), predicate: "exists == false", message: "Close did not dismiss the saved document")
+            receipt["currentStep"] = "reopen"
+            try write(receipt, to: receiptURL)
             try open(document, app: app, output: output)
             try show2D(app)
             try selectBlock("学生直线", source: "y=x+2", app: app)
@@ -109,6 +126,7 @@ final class StudentWorkflowUITests: XCTestCase {
             app.typeKey("s", modifierFlags: .command)
             try require(try Data(contentsOf: document) == savedBytes, "Opening and reading source editors rewrote the saved document")
             receipt["reopenedDocumentSHA256"] = digest(try Data(contentsOf: document))
+            receipt["currentStep"] = "complete"
             receipt["status"] = "passed"
             receipt["completedSteps"] = ["new", "type-two-formulas", "draw-two-curves", "show-exact-intersections",
                                           "system-save-panel", "close", "system-open-panel", "read-both-editors",
@@ -200,14 +218,14 @@ final class StudentWorkflowUITests: XCTestCase {
     @MainActor
     private func save(_ document: URL, app: XCUIApplication, output: URL) throws {
         app.typeKey("s", modifierFlags: .command)
-        let save = app.buttons["Save"].firstMatch
+        let save = app.windows.buttons["Save"].firstMatch
         try require(save.waitForExistence(timeout: 15), "The real NSSavePanel did not appear")
-        let name = app.textFields.matching(NSPredicate(format: "identifier == %@ OR label BEGINSWITH %@", "NSSavePanelFileNameField", "Save As")).firstMatch
+        let name = app.windows.textFields.matching(NSPredicate(format: "identifier == %@ OR label BEGINSWITH %@", "NSSavePanelFileNameField", "Save As")).firstMatch
         try require(name.waitForExistence(timeout: 10), "NSSavePanel filename field could not be located")
         replace(name, with: document.lastPathComponent)
         try goTo(document.deletingLastPathComponent(), app: app)
         try capture("03-system-save-panel", app: app, output: output)
-        try require(save.exists && save.isEnabled, "Native Save button is disabled")
+        try require(save.exists && save.isEnabled && save.isHittable, "Native Save button is unavailable")
         save.click()
         let saved = XCTNSPredicateExpectation(predicate: NSPredicate { _, _ in FileManager.default.fileExists(atPath: document.path) }, object: nil)
         try require(XCTWaiter.wait(for: [saved], timeout: 20) == .completed, "The native document writer did not create the file")
@@ -217,11 +235,11 @@ final class StudentWorkflowUITests: XCTestCase {
     @MainActor
     private func open(_ document: URL, app: XCUIApplication, output: URL) throws {
         app.typeKey("o", modifierFlags: .command)
-        let open = app.buttons["Open"].firstMatch
+        let open = app.windows["open-panel"].buttons["OKButton"].firstMatch
         try require(open.waitForExistence(timeout: 15), "The real NSOpenPanel did not appear")
         try goTo(document, app: app)
         try capture("04-system-open-panel", app: app, output: output)
-        try require(open.exists && open.isEnabled, "The UI-saved file is not selectable in NSOpenPanel")
+        try require(open.exists && open.isEnabled && open.isHittable, "The UI-saved file is not selectable in NSOpenPanel")
         open.click()
         try wait(open, predicate: "exists == false", message: "Open panel remained open")
         try require(element("workspace.insert", app).waitForExistence(timeout: 20), "The native document reader did not open the saved workspace")
@@ -230,11 +248,12 @@ final class StudentWorkflowUITests: XCTestCase {
     @MainActor
     private func goTo(_ url: URL, app: XCUIApplication) throws {
         app.typeKey("g", modifierFlags: [.command, .shift])
-        let go = app.buttons["Go"].firstMatch
+        let go = app.windows.buttons["Go"].firstMatch
         try require(go.waitForExistence(timeout: 10), "The system Go to Folder sheet did not appear")
         // This is normal keyboard input into the sheet's initial focused field.
         app.typeKey("a", modifierFlags: .command)
         app.typeText(url.path)
+        try require(go.isHittable && go.isEnabled, "The system path confirmation is unavailable")
         go.click()
         try wait(go, predicate: "exists == false", message: "The system path field did not accept the requested location")
     }

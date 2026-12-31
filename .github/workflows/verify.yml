@@ -304,9 +304,8 @@ jobs:
             artifacts/native-student-ui/*-accessibility.txt
             artifacts/native-student-ui/Logs/
             artifacts/native-student-ui/Documents/
-            artifacts/native-student-ui/Attachments/
-            artifacts/native-student-ui/Build.xcresult/
-            artifacts/native-student-ui/StudentUI.xcresult/
+            artifacts/native-student-ui/Attachments/*.txt
+            artifacts/native-student-ui/Attachments/manifest.json
             artifacts/native-tests.xml
             artifacts/native-tests-swift-testing.xml
             artifacts/native-crashes/
@@ -369,4 +368,14 @@ jobs:
             .native-math/logs/
           if-no-files-found: warn
           retention-days: 14
-
+      - name: Retain complete Xcode result bundles separately from the portable diagnostic logs
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4, pinned
+        with:
+          name: Axiom-native-xcresults-${{ github.sha }}
+          path: |
+            artifacts/native-student-ui/Attachments/
+            artifacts/native-student-ui/Build.xcresult/
+            artifacts/native-student-ui/StudentUI.xcresult/
+          if-no-files-found: warn
+          retention-days: 14
