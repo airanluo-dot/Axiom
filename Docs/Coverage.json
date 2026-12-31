@@ -3272,6 +3272,13 @@
           "sourceCommit": "a69bcfdc99dcaf49ec16880004b7a2e6daa4f4a3",
           "record": "Docs/Evidence/Cloud-StatisticNames68.json",
           "scope": "Selected native readout repair separates the localized quantity label from the exact displayed string value and keeps selectable text enabled. Default/configured/reopened UI checks require identifier, label, value, enabled and hittable; original numerical fixtures unchanged. The local Linux report has fingerprint 68cade03f302efd115a49a379a32b1e2ba73f1253ad02ef01f855c5744a7377c. The actual candidate Mac run 52971447946 is in progress; neither integrated-source nor physical acceptance is established."
+        },
+        {
+          "build": 68,
+          "sourceCommit": "a69bcfdc99dcaf49ec16880004b7a2e6daa4f4a3",
+          "sourceFingerprint": "68cade03f302efd115a49a379a32b1e2ba73f1253ad02ef01f855c5744a7377c",
+          "record": "Docs/Evidence/Cloud-Native-a69bcfd.json",
+          "scope": "Both native UI methods passed. Verified the three named statistical inspectors and the original and configured files, 246 statistical and 57 curve pixel probes, controls, undo/redo and both helper protocols."
         }
       ]
     },
@@ -5792,6 +5799,13 @@
           "sourceFingerprint": "562938ef28c2bb9b4826842028fb457ca7185f175690922d97815fed6f2fa7e7",
           "record": "Docs/Evidence/Cloud-InverseResidual68.json",
           "scope": "27 determinant cases per helper and five Gaussian determinant tests retained with the shared component conversion."
+        },
+        {
+          "build": 69,
+          "sourceCommit": "91436f020721b4501ebf97203dd367407fec47cb",
+          "sourceFingerprint": "dd6a66dd1c06dbfbac5e5cdec413e003720644868e3241138c694524fe9d4d79",
+          "record": "Docs/Evidence/Cloud-MatrixSampling69/Results.json",
+          "scope": "108 CLI and MCP requests each. Exact permutation sums and rank-one formulas for orders 2 to 85. Singular controls and 27,868 numeric components per helper."
         }
       ]
     },
@@ -5839,6 +5853,13 @@
           "sourceFingerprint": "562938ef28c2bb9b4826842028fb457ca7185f175690922d97815fed6f2fa7e7",
           "record": "Docs/Evidence/Cloud-InverseResidual68.json",
           "scope": "Exact two-sided residual verification when the entrywise projection bound is inconclusive. Checked 5001 digits, a nearest adjacent tolerance on either side of 2^-54, a nonzero subnormal with minimal tolerance and an attainable norm bound that a component-only test would reject."
+        },
+        {
+          "build": 69,
+          "sourceCommit": "91436f020721b4501ebf97203dd367407fec47cb",
+          "sourceFingerprint": "dd6a66dd1c06dbfbac5e5cdec413e003720644868e3241138c694524fe9d4d79",
+          "record": "Docs/Evidence/Cloud-MatrixSampling69/Results.json",
+          "scope": "108 CLI and MCP requests each. Exact permutation sums and rank-one formulas for orders 2 to 85. Singular controls and 27,868 numeric components per helper."
         }
       ]
     },
@@ -8171,6 +8192,13 @@
           "sourceFingerprint": "68cade03f302efd115a49a379a32b1e2ba73f1253ad02ef01f855c5744a7377c",
           "record": "Docs/Evidence/Cloud-Early-a69bcfd.json",
           "scope": "All 32 AX queries now find their expected one or two readouts in Xcode testing processes. Compared with 15dd39b, the 2 failing tests now pass, and the pasteboard test stays green."
+        },
+        {
+          "build": 68,
+          "sourceCommit": "a69bcfdc99dcaf49ec16880004b7a2e6daa4f4a3",
+          "sourceFingerprint": "68cade03f302efd115a49a379a32b1e2ba73f1253ad02ef01f855c5744a7377c",
+          "record": "Docs/Evidence/Cloud-Native-a69bcfd.json",
+          "scope": "Both native UI methods passed. Verified the three named statistical inspectors and the original and configured files, 246 statistical and 57 curve pixel probes, controls, undo/redo and both helper protocols."
         }
       ]
     },
@@ -10492,11 +10520,11 @@
     "build": 69,
     "branch": "codex/cloud-computation-20261231",
     "restoredCommit": "1d0745ae81c70933db1561661dfa92bdc8ed5745",
-    "implementationParent": "1e869a671028bfeed2bd28a51a09498de6a112dc",
+    "implementationParent": "91436f020721b4501ebf97203dd367407fec47cb",
     "continuation": "Docs/DevelopmentProgress.md",
-    "verificationRecord": "Docs/Evidence/Cloud-clean68-Results.json",
-    "validation": "Frozen Build 69 for full validation. All prior receipts describe earlier inputs. See the actual source, binary and UI reports as they complete.",
-    "ciStatus": "Pending clean portable validation followed by the existing integration PR. Prior hosted and packaged observations are independent of this build.",
+    "verificationRecord": "Docs/Evidence/Cloud-clean69-Results.json",
+    "validation": "Clean Linux debug build passed 44 commands, 1502 XCTest, 75 Swift Testing and 71 suites. Separate Swift 6.2 production compilation aborted in ComponentPlanner.swift:1219.",
+    "ciStatus": "Separate PR 1 workflow on 91436f0. Independent UI success applies to a69bcfd only.",
     "sourceIdentity": "Actual sourceCommit and sourceFingerprint are recorded by the executing CI tools; neither is invented before the integration commit.",
     "releaseStatus": "Blocked; all 358 original requirements remain pending final acceptance.",
     "latestActualNativeMultiwindow": {
@@ -10643,7 +10671,7 @@
         "physicalAcceptance": "pending"
       }
     },
-    "previousNativeCIResults": "Docs/Evidence/Cloud-Early-a69bcfd.json",
+    "previousNativeCIResults": "Docs/Evidence/Cloud-Native-a69bcfd.json",
     "cleanPortableVerification": "Docs/Evidence/Cloud-clean67-Results.json",
     "prHead": "7eb6bee628b1bf4382f511b72743296cc3e4f353",
     "mergeCommit": "167527a95b0ff98939e7d5c4b440c1e97d31e1d1",
@@ -10652,6 +10680,6 @@
     "publicationPolicy": "beta-trial",
     "fullAcceptanceRequiredForTrial": false,
     "previousHostCIResults": "Docs/Evidence/Cloud-AppHost-ab1f004.json",
-    "currentRun": "https://github.com/airanluo-dot/Axiom/actions/runs/52969460666"
+    "currentRun": "https://github.com/airanluo-dot/Axiom/actions/runs/52976879480"
   }
 }

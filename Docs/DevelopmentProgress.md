@@ -1,5 +1,38 @@
 # Axiom development continuation
 
+## Build 69 干净构建与优化编译差异
+
+[91436f0](https://github.com/airanluo-dot/Axiom/commit/91436f020721b4501ebf97203dd367407fec47cb) 和
+[PR 1](https://github.com/airanluo-dot/Axiom/pull/1) 临时合并提交
+`6804f15a51350796324e3038c6eebcad0b6dd9a5` 的树一致，均为 `5e18fbc4cf0e39e4b509055237f410f30b331112`。
+Linux x86_64、Swift 6.2 从空的 .build 和 artifacts 目录执行
+[44 条命令](Evidence/Cloud-clean69-Results.json)，全部成功。1,502 项 XCTest 和
+75 项 Swift Testing 零失败、零跳过，71 套参考验证和各日志摘要通过。
+[验证归档](Evidence/Cloud-clean69-Validation.zip)中的首尾源码指纹、提交、工作区状态一致。
+另在两个真实助手各执行 [108 个复矩阵请求](Evidence/Cloud-MatrixSampling69/Results.json)，
+用排列展开、克拉默法则和秩一矩阵恒等式复核 27,868 个分量和 12 个奇异用例。
+用 `python3 Docs/Evidence/Cloud-MatrixSampling69/MatrixSampling69.py .build/debug <新目录>` 复验。
+
+另做 `swift build -c release --product axiom` 时，Linux Swift 6.2 在
+`ComponentPlanner.swift:1219` 执行 CopyPropagation 时中止并报告借用值生命周期错误。
+[原始 signal 6 日志](Evidence/Cloud-MatrixSampling69/Swift62-Release-before.log)
+与[GitHub 双平台作业](https://github.com/airanluo-dot/Axiom/actions/runs/52976879480)
+分开记录。需保留变化长度标量列表的原始求值及嵌套集合的显式拒绝。
+
+## a69bcfd 原生学生和统计工作流
+
+[实际 Mac 运行](https://github.com/airanluo-dot/Axiom/actions/runs/52971447946/job/164008168893)
+在 macOS 27.0.1、Apple Silicon、Xcode 27.1 虚拟机上两项均通过，0 跳过。
+[复核记录](Evidence/Cloud-Native-a69bcfd.json)与[原始附件子集](Evidence/Cloud-Native-a69bcfd.zip)
+保留 55 个学生流程、59 个统计流程文件的来源及校验。曲线交点为 (−2, 0)、(4, 6)，
+57 个曲线画面检查通过。拖动、键盘、复制、撤销、重做、自动保存与独立窗口均已执行。
+统计读数「分组数」与数值 5 分开发布且可操作。三个统计图及设置复核了 6 × 41 个画面检查。
+另存后原始文档保持不变。两套打包助手只读核对，结果一致。
+原始画面可查看[空白工作区](Evidence/Cloud-UI-a69bcfd-00-empty-workspace.png)、
+[重开曲线](Evidence/Cloud-UI-a69bcfd-05-reopened-curves-and-intersections.png)和
+[统计设置](Evidence/Cloud-UI-a69bcfd-settings15-reopened-1.png)。
+上述画面来自 Build 68，不代表另一版本或实体 Mac 的测试。
+
 ## Build 69 集成与试用判断
 
 当前分支 `codex/cloud-computation-20261231`，源码父提交 `1e869a671028bfeed2bd28a51a09498de6a112dc`，
