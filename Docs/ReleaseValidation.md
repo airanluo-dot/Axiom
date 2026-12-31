@@ -49,3 +49,31 @@ python3 script/release_gate.py --release-history artifacts/release-history.json
 Linux 上的 GitHub CLI 2.46.0 无法识别旧命令的 `--slurp` 选项。当前脚本直接读取 [GitHub CLI 分页响应](https://cli.github.com/manual/gh_api)的每一页，要求进程成功且流中至少有一页完整的 JSON 数组。没有发布记录时 API 仍应返回一个空数组。没有任何响应、截断的第二页、非数组或尾部多余内容都会导致检查失败。
 
 [SemVer 2.0.0](https://semver.org/spec/v2.0.0.html) 的优先级比较和产品更新渠道各自独立。版本解析器可以识别一般的预发行标识，Axiom 的 Beta 更新渠道只推荐更新的正式版和编号为正整数的 `beta.N`，Stable 渠道只推荐更新的正式版。两者都核对 GitHub 的预发行标记。历史构建和当前构建共用一份显式元数据校验，优化模式也会拒绝非法值。版本源只在 `Sources/AxiomVersion/Resources/Version.json`。
+
+## 发行物核验
+
+在授权的 Apple Silicon Mac 上按原说明准备原始模型与依赖，再依次执行以下两条命令。
+
+```sh
+./script/make_distribution.sh
+python3 script/verify_distribution.py
+```
+
+`BuildManifest.json` 记录源提交、源指纹、版本、构建、架构、实际签名类型、已验证票据状态、
+原生数学依赖、模型和整个应用文件树的摘要。`SHA256SUMS.txt` 只列出当前版本的 ARM64
+DMG 和 ZIP。脚本只读挂载 DMG，检查安装快捷方式并卸载，在另一目录用 ditto 解开
+ZIP。它对原始应用和两份解包应用逐一比对所有文件、执行位、符号链接、Info.plist、架构、
+深度签名校验、票据、离线资料以及实际 CLI、MCP 版本。结果位于
+`artifacts/distribution/Inspection.json`。工作流只上传检查记录与元数据。
+
+签名类型如实记录为 `ad-hoc`、`developer-id` 或 `other-verified-signature`。只有本机
+stapler 校验成功才写 `validated-staple`。其余情况写 `no-verified-staple`，不能据此推断服务端
+曾拒绝公证。发布说明须包括规范标题、清单中的签名和票据状态，以及同渠道比较标记。
+CHANGELOG 也须列出该版本的规范标题。最终验收材料要求见 [Acceptance.md](Acceptance.md)。
+
+在普通 Python 与优化模式下都可执行 `python3 script/test_distribution.py` 的临时字节和
+元数据控制。它们不启动签名、不提交公证、不创建版本，也不能证明安装包可用。
+现有发布工作流限定在原仓库的 main。所有门禁通过后才会选择两个规范文件名、清单和
+校验表。发布后 `verify_published_release.py` 检查标签指向、说明、预发行标记和精确资产清单，
+再用不带凭据的 HTTPS 请求读取四份公开文件并核对字节。若下载或校验失败应保留失败记录，
+不得覆盖既有标签或替换其资产。

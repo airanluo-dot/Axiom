@@ -1,5 +1,15 @@
 # Axiom development continuation
 
+## DistributionControls66 on `codex/cloud-computation-20261231`, build 66
+
+Parent `ab55eba10caff9192146db7fb9794b39568b4af3`. The source fingerprint is
+`faa87c297cc5e80d2b1c2003dcfcb2af9934bf6324c091e81f23298c01a9b29a`. [Results and commands](Evidence/Cloud-DistributionControls66.json)
+and [raw outputs](Evidence/Cloud-DistributionControls66.zip) are from Linux before the push.
+
+Both regular and optimized Python passed 16 distribution metadata and byte controls, and blocked the real release with the identical 358 unaccepted IDs. Sixteen coverage and sixteen release history checks passed. Read-only GitHub history confirmed the initial channel baseline. Linux correctly refused to inspect Mac installers. No native package inspection, signing service or publication ran in this check.
+
+The next complete Mac workflow runs python3 script/verify_distribution.py after ./script/make_distribution.sh. Compare the mounted read-only DMG and extracted ZIP with the signed source app through artifacts/distribution/Inspection.json. The focused 0b8c184 job predates this change. Actual physical review and all feature acceptances remain pending.
+
 ## NormalizedEdits66 on `codex/cloud-computation-20261231`, build 66
 
 Parent `249de2437174d084ec6766c1e60cd931d921baac`. The source fingerprint is

@@ -9335,9 +9335,16 @@
       "module": "AxiomVersion",
       "source": "Docs/ProductRequirements.md",
       "implementation": "partial",
-      "automatedVerification": "not_run",
+      "automatedVerification": "partial_pass",
       "acceptance": "pending",
-      "evidence": []
+      "evidence": [
+        {
+          "build": 66,
+          "sourceFingerprint": "faa87c297cc5e80d2b1c2003dcfcb2af9934bf6324c091e81f23298c01a9b29a",
+          "record": "Docs/Evidence/Cloud-DistributionControls66.json",
+          "scope": "Checks for exact names, independent byte digests, checksum-file membership, release metadata and download identity. Temporary byte inputs only."
+        }
+      ]
     },
     {
       "id": "RELEASE-013",
@@ -9353,6 +9360,12 @@
           "sourceFingerprint": "c7eccd542f4398ea3c52faf5bf44565f504f0cd8270c00d25076f5e894936752",
           "record": "Docs/Evidence/Cloud-VersionHistory65.json",
           "scope": "Read-only Git and API conflict checks reject existing targets, including drafts. No project tags created."
+        },
+        {
+          "build": 66,
+          "sourceFingerprint": "faa87c297cc5e80d2b1c2003dcfcb2af9934bf6324c091e81f23298c01a9b29a",
+          "record": "Docs/Evidence/Cloud-DistributionControls66.json",
+          "scope": "Existing history and tag protection preserved. Publication workflow rechecks remote main, tag and release identities."
         }
       ]
     },
@@ -9362,9 +9375,16 @@
       "module": "AxiomVersion",
       "source": "Docs/ProductRequirements.md",
       "implementation": "partial",
-      "automatedVerification": "not_run",
+      "automatedVerification": "partial_pass",
       "acceptance": "pending",
-      "evidence": []
+      "evidence": [
+        {
+          "build": 66,
+          "sourceFingerprint": "faa87c297cc5e80d2b1c2003dcfcb2af9934bf6324c091e81f23298c01a9b29a",
+          "record": "Docs/Evidence/Cloud-DistributionControls66.json",
+          "scope": "Signature metadata inconsistencies and mismatched per-package inspection records rejected on synthetic inputs. Real codesign pending."
+        }
+      ]
     },
     {
       "id": "RELEASE-015",
@@ -9372,9 +9392,16 @@
       "module": "AxiomVersion",
       "source": "Docs/ProductRequirements.md",
       "implementation": "partial",
-      "automatedVerification": "not_run",
+      "automatedVerification": "partial_pass",
       "acceptance": "pending",
-      "evidence": []
+      "evidence": [
+        {
+          "build": 66,
+          "sourceFingerprint": "faa87c297cc5e80d2b1c2003dcfcb2af9934bf6324c091e81f23298c01a9b29a",
+          "record": "Docs/Evidence/Cloud-DistributionControls66.json",
+          "scope": "No-verified-staple and verified ticket consistency controls. No notarization performed."
+        }
+      ]
     },
     {
       "id": "RELEASE-016",
@@ -9409,9 +9436,16 @@
       "module": "AxiomVersion",
       "source": "Docs/ProductRequirements.md",
       "implementation": "partial",
-      "automatedVerification": "not_run",
+      "automatedVerification": "partial_pass",
       "acceptance": "pending",
-      "evidence": []
+      "evidence": [
+        {
+          "build": 66,
+          "sourceFingerprint": "faa87c297cc5e80d2b1c2003dcfcb2af9934bf6324c091e81f23298c01a9b29a",
+          "record": "Docs/Evidence/Cloud-DistributionControls66.json",
+          "scope": "Actual gate remains blocked. Optimization cannot remove required acceptance, notes or asset checks."
+        }
+      ]
     },
     {
       "id": "AUDIO-001",
@@ -9464,10 +9498,10 @@
     "build": 66,
     "branch": "codex/cloud-computation-20261231",
     "restoredCommit": "1d0745ae81c70933db1561661dfa92bdc8ed5745",
-    "implementationParent": "249de2437174d084ec6766c1e60cd931d921baac",
+    "implementationParent": "ab55eba10caff9192146db7fb9794b39568b4af3",
     "continuation": "Docs/DevelopmentProgress.md",
     "verificationRecord": "Docs/Build66Integration.json",
-    "validation": "A separate test initialization error in the incoming branch was corrected by passing Int64 to Rational. The unchanged editor then reproduced all four normalized-identifier problems. CLI and MCP each went from eight incorrect results of 100 to eight exact results of 6 for the actual generated and reopened expressions. All 23 selected XCTest methods, the original 18 evaluations per helper, 10 binding contexts and the existing recognized LaTeX checks passed.",
+    "validation": "Both regular and optimized Python passed 16 distribution metadata and byte controls, and blocked the real release with the identical 358 unaccepted IDs. Sixteen coverage and sixteen release history checks passed. Read-only GitHub history confirmed the initial channel baseline. Linux correctly refused to inspect Mac installers. No native package inspection, signing service or publication ran in this check.",
     "ciStatus": "This local source has no Mac or physical acceptance yet. Read the latest source-specific links in Docs/DevelopmentProgress.md.",
     "sourceIdentity": "Actual sourceCommit and sourceFingerprint are recorded by the executing CI tools; neither is invented before the integration commit.",
     "releaseStatus": "Blocked; all 358 original requirements remain pending final acceptance.",
@@ -9592,8 +9626,8 @@
       "geometryHistoricalRun": "https://github.com/airanluo-dot/Axiom/actions/runs/52938364155",
       "autosaveControlResults": "Docs/Evidence/Cloud-AutosaveControls65.json"
     },
-    "sourceFingerprint": "77fa212e5cb1991e05fa07eba527468f2cf3ac9910e9a39b209ca37d7e2a06f3",
-    "moduleReferenceResults": "Docs/Evidence/Cloud-NormalizedEdits66.json",
+    "sourceFingerprint": "faa87c297cc5e80d2b1c2003dcfcb2af9934bf6324c091e81f23298c01a9b29a",
+    "moduleReferenceResults": "Docs/Evidence/Cloud-DistributionControls66.json",
     "previousCI": "https://github.com/airanluo-dot/Axiom/actions/runs/52940573415",
     "previousCIResults": "Docs/Evidence/Cloud-Native-d47f6f6.json"
   }

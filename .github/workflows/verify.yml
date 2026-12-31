@@ -94,6 +94,8 @@ jobs:
           python3 script/test_installed_docs.py
           python3 script/test_conic_transform_reference.py --self-test
           python3 script/test_release_history.py
+          python3 script/test_distribution.py
+          python3 -O script/test_distribution.py
           python3 script/test_tone_reference_checker.py
           python3 script/check_native_raster_xunit.py --self-test
           python3 script/test_student_attachments.py
@@ -294,6 +296,9 @@ jobs:
         # Installer publication belongs to the fully accepted release workflow.
         if: ${{ !cancelled() && steps.native-environment.outcome == 'success' }}
         run: ./script/make_distribution.sh
+      - name: Mount the DMG read-only and inspect the actual ZIP, app and helpers
+        if: ${{ !cancelled() && steps.distribution.outcome == 'success' }}
+        run: python3 script/verify_distribution.py
       - name: Mathematical and document correctness
         id: native-tests
         if: ${{ !cancelled() && steps.native-environment.outcome == 'success' }}
@@ -386,6 +391,7 @@ jobs:
             artifacts/recognition/
             artifacts/rendering/
             artifacts/native-bundle/
+            artifacts/distribution/
             artifacts/native-offline/
             artifacts/native-format-roundtrip/NativeResults.json
             artifacts/formula-recognition/

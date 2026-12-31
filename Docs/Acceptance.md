@@ -62,3 +62,32 @@ The release gate additionally requires accurate release notes, immutable tags,
 complete per-feature evidence, native artifacts and matching hashes. Optional
 Developer ID credentials are not fabricated; ad-hoc artifacts must be labeled
 as such. No release is created while any full-scope requirement is missing.
+
+## Final acceptance records
+
+A partial test run remains useful historical evidence. For the final decision each
+accepted row also needs an object in its existing `evidence` array with
+`acceptance` set to `passed`, the integer `build`, current `sourceFingerprint`,
+a nonempty `scope` describing the observed work, and a local `record` path with
+its file's lowercase SHA-256 in `sha256`. Several requirements may reference
+the same report when its contents actually establish each claim. Keep the
+original rows and diagnostics.
+
+The final `Docs/AcceptanceEvidence.json` is created only from completed checks.
+Use the canonical tag in `target`, integer `build` and the same `sourceFingerprint`.
+Each of `nativeBuild`, `mathematicalTests`, `interfaces`, `physicalMac`,
+`accessibility`, `performance`, `shortcutsDiscovery` and `offline` needs
+`status` equal to `passed` and a nonempty `evidence` array of objects carrying
+`record` and `sha256`. Use repository-relative regular files, for example
+a nonprivate report in Docs/Evidence. The physicalMac section also includes an
+`environment` object giving the real `model`, `architecture` (arm64), `macOS`
+version and boolean `physicalHardware`. The report itself must include the
+observations, hardware and actions described above. VirtualMac runs and automated
+checks cannot establish human acceptance. File and metadata validation does
+not assess the truth or adequacy of a report. Review the underlying records.
+
+Use `python3 script/release_gate.py --fingerprint` after freezing release inputs.
+The computation includes the installed guides, example sources and schemas.
+Ordinary reports and acceptance records are outside the input digest so they
+can reference a tested tree. Installer checks are described in
+[ReleaseValidation.md](ReleaseValidation.md).
