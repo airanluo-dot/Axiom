@@ -40,7 +40,6 @@ struct Plot2DView: View {
     @State private var traceLabel = ""
     @State private var audioEnabled = false
     @State private var tone = TraceTonePlayer()
-    @State private var graphSize = CGSize(width: 600, height: 500)
     @State private var traceIndex = 0
     @State private var traceSelection: NativePlotMemberID?
     @State private var lastTracedMember: NativePlotMemberID?
@@ -161,8 +160,6 @@ struct Plot2DView: View {
                     if value.magnification.isFinite { gestureScale = min(10_000, max(0.0001, value.magnification)) }
                 }
                     .onEnded { value in gestureScale = 1; zoom(1 / Double(value.magnification)) })
-                .onAppear { graphSize = geometry.size }
-                .onChange(of: geometry.size) { _, value in graphSize = value }
                 .focusable(interactions: .edit)
                 .focused($canvasFocused)
                 .onKeyPress(.leftArrow, phases: [.down, .repeat]) { press in
@@ -186,12 +183,11 @@ struct Plot2DView: View {
                     click(member); return .handled
                 }
                 .accessibilityHidden(true)
-                .overlay {
+                .background {
                     NativePlotTraceAccessibility(
                         label: "二维数学图像，\(snapshot.curves.count) 个图形分量",
                         value: traceDescription, step: moveTrace, actions: traceActions
                     )
-                    .allowsHitTesting(false)
                 }
             }
             if !snapshot.errors.isEmpty || interactionError != nil {
@@ -406,6 +402,10 @@ struct Plot2DView: View {
         guard validViewport, size.width > 0, size.height > 0 else { return }
         let position = Point2D(x: bounds.xMin + Double(location.x / size.width) * (bounds.xMax - bounds.xMin),
                                y: bounds.yMax - Double(location.y / size.height) * (bounds.yMax - bounds.yMin))
+        queuePointDrag(member, token: token, position: position, final: final)
+    }
+
+    private func queuePointDrag(_ member: NativePlotMemberID, token: UUID, position: Point2D, final: Bool) {
         interactionWorker?.cancel()
         let original = workspace
         interactionWorker = Task {
@@ -452,8 +452,8 @@ struct Plot2DView: View {
               let point = snapshot.curves.first(where: { $0.id == member })?.interaction?.point else { return }
         let token = beginInteraction("移动图形点")
         pointDragToken = token; draggedMember = member
-        let target = Point2D(x: point.x + x * (bounds.xMax - bounds.xMin) / 100, y: point.y + y * (bounds.yMax - bounds.yMin) / 100)
-        queuePointDrag(member, token: token, location: project(target, size: graphSize), size: graphSize, final: true)
+        let target = NativePlotWorkflow.keyboardDestination(point, x: x, y: y, bounds: bounds)
+        queuePointDrag(member, token: token, position: target, final: true)
     }
 
     private func drawCurve(_ item: RenderedCurve, context: inout GraphicsContext, size: CGSize) {

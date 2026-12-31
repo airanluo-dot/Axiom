@@ -1,0 +1,295 @@
+{
+  "schemaVersion": 1,
+  "run": 52940573415,
+  "job": 163905473966,
+  "conclusion": "failure",
+  "prHead": "2348378d5bdaed515b33d1fdec5d2e32c2c08617",
+  "actualCheckout": "d47f6f677b335a8c57b00918d9ad853a11a9e798",
+  "wholeTree": "ede5278127c07ac481cf4f500762f1f8865b091d",
+  "treesIdentical": true,
+  "nativeXCTestProgress": {
+    "completed": 1322,
+    "total": 1322,
+    "aggregateXMLIndependentlyParsed": false
+  },
+  "actualReferenceSuites": [
+    {
+      "script": "script/test_interfaces.py",
+      "exitCode": 0
+    },
+    {
+      "script": "script/test_precision_reference.py",
+      "exitCode": 0
+    },
+    {
+      "script": "script/test_rational_projection_reference.py",
+      "exitCode": 0
+    },
+    {
+      "script": "script/test_scientific_functions_reference.py",
+      "exitCode": 0
+    },
+    {
+      "script": "script/test_linear_algebra_reference.py",
+      "exitCode": 0
+    },
+    {
+      "script": "script/test_matrix_operations_reference.py",
+      "exitCode": 0
+    },
+    {
+      "script": "script/test_matrix_input_reference.py",
+      "exitCode": 0
+    },
+    {
+      "script": "script/test_distribution_moments_reference.py",
+      "exitCode": 0
+    },
+    {
+      "script": "script/test_distribution_density_reference.py",
+      "exitCode": 0
+    },
+    {
+      "script": "script/test_normal_tail_reference.py",
+      "exitCode": 0
+    },
+    {
+      "script": "script/test_normal_interval_reference.py",
+      "exitCode": 0
+    },
+    {
+      "script": "script/test_inference_reference.py",
+      "exitCode": 0
+    },
+    {
+      "script": "script/test_descriptive_reference.py",
+      "exitCode": 0
+    },
+    {
+      "script": "script/test_formula_context_reference.py",
+      "exitCode": 0
+    },
+    {
+      "script": "script/test_recognized_latex_reference.py",
+      "exitCode": 0
+    },
+    {
+      "script": "script/test_handwriting_diagnostics.py",
+      "exitCode": 0
+    },
+    {
+      "script": "script/test_scope_boundary_reference.py",
+      "exitCode": 0
+    },
+    {
+      "script": "script/test_exact_geometry_reference.py",
+      "exitCode": 0
+    },
+    {
+      "script": "script/test_spatial_entities_reference.py",
+      "exitCode": 0
+    },
+    {
+      "script": "script/test_complex_hyperbolic_reference.py",
+      "exitCode": 0
+    },
+    {
+      "script": "script/test_complex_elementary_reference.py",
+      "exitCode": 0
+    },
+    {
+      "script": "script/test_complex_arithmetic_reference.py",
+      "exitCode": 0
+    },
+    {
+      "script": "script/test_polynomial_factor_reference.py",
+      "exitCode": 0
+    },
+    {
+      "script": "script/test_native_polynomial_solve_reference.py",
+      "exitCode": 0
+    },
+    {
+      "script": "script/test_polynomial_exclusions_reference.py",
+      "exitCode": 0
+    },
+    {
+      "script": "script/test_quadratic_projection_reference.py",
+      "exitCode": 0
+    },
+    {
+      "script": "script/test_list_control_reference.py",
+      "exitCode": 0
+    },
+    {
+      "script": "script/test_conditional_component_shapes.py",
+      "exitCode": 0
+    },
+    {
+      "script": "script/test_nested_control_shapes.py",
+      "exitCode": 0
+    },
+    {
+      "script": "script/test_collection_control_shapes.py",
+      "exitCode": 0
+    },
+    {
+      "script": "script/test_arc_intersections_reference.py",
+      "exitCode": 0
+    },
+    {
+      "script": "script/test_conic_precision_reference.py",
+      "exitCode": 0
+    },
+    {
+      "script": "script/test_factored_conic_reference.py",
+      "exitCode": 0
+    },
+    {
+      "script": "script/test_centered_rank_one_reference.py",
+      "exitCode": 0
+    },
+    {
+      "script": "script/test_small_eigen_reference.py",
+      "exitCode": 0
+    },
+    {
+      "script": "script/test_planar_geometry_reference.py",
+      "exitCode": 0
+    },
+    {
+      "script": "script/test_matrix_quadrature_reference.py",
+      "exitCode": 0
+    },
+    {
+      "script": "script/test_inference_quantile_reference.py",
+      "exitCode": 0
+    },
+    {
+      "script": "script/test_matrix_range_reference.py",
+      "exitCode": 0
+    },
+    {
+      "script": "script/test_radian_reference.py",
+      "exitCode": 0
+    },
+    {
+      "script": "script/test_graph_contact_reference.py",
+      "exitCode": 0
+    },
+    {
+      "script": "script/test_reciprocal_domain_reference.py",
+      "exitCode": 0
+    },
+    {
+      "script": "script/test_elementary_graph_reference.py",
+      "exitCode": 0
+    },
+    {
+      "script": "script/test_radian_propagation_reference.py",
+      "exitCode": 0
+    },
+    {
+      "script": "script/test_discrete_distribution_reference.py",
+      "exitCode": 0
+    },
+    {
+      "script": "script/test_discrete_exact_reference.py",
+      "exitCode": 0
+    },
+    {
+      "script": "script/test_geometry_measurement_reference.py",
+      "exitCode": 0
+    },
+    {
+      "script": "script/test_geometry_constraint_residual_reference.py",
+      "exitCode": 0
+    },
+    {
+      "script": "script/test_geometry_linear_projection_reference.py",
+      "exitCode": 0
+    },
+    {
+      "script": "script/test_workspace_radians.py",
+      "exitCode": 0
+    },
+    {
+      "script": "script/test_format_roundtrip_reference.py",
+      "exitCode": 0
+    },
+    {
+      "script": "script/test_tone_reference.py",
+      "exitCode": 0
+    },
+    {
+      "script": "script/test_natural_precision_reference.py",
+      "exitCode": 0
+    },
+    {
+      "script": "script/test_student_workflow.py",
+      "exitCode": 0
+    }
+  ],
+  "sourceSpecificUIFailure": "2026-12-31T10:07:44.1896440Z XCUITest failure: failed: caught error: \"WorkflowFailure(message: \"Pointer tracing did not report the actual original point\")\"",
+  "nativeUIDriver": {
+    "passed": false,
+    "uiTestExecution": "failed",
+    "verificationIssues": [
+      "Actual XCUITest execution failed",
+      "Expected exactly one completed student UI test without skips or expected failures",
+      "The UI test did not complete the full typed/save/reopen workflow",
+      "The actual point drag, coordinate trace and native undo/redo workflow did not complete",
+      "The actual open-document edit and Undo autosave workflow did not complete",
+      "CLI/MCP readback of the UI-saved document failed"
+    ]
+  },
+  "nativeFormatReported": {
+    "caseCount": 12,
+    "passedCases": 12,
+    "verificationIssues": [],
+    "nativeRenderingExecuted": true
+  },
+  "calibratedOfflineRelocation": {
+    "passed": true,
+    "networkPolicyCalibrated": true,
+    "commandExecuted": true
+  },
+  "calibratedOfflineRecognition": {
+    "passed": true,
+    "networkPolicyCalibrated": true,
+    "commandExecuted": true
+  },
+  "artifacts": [
+    {
+      "id": 18321338247,
+      "name": "Axiom-native-evidence-d47f6f677b335a8c57b00918d9ad853a11a9e798",
+      "bytes": 15661128,
+      "digest": "sha256:d78366112b73e3005514c0aeae8092c11eb7267a06a34ed0b77dea0e449a5798"
+    },
+    {
+      "id": 18321037795,
+      "name": "Axiom-native-xcresults-d47f6f677b335a8c57b00918d9ad853a11a9e798",
+      "bytes": 112686677,
+      "digest": "sha256:9f6b24ef3c75047a9f83165aa5331c5b2a642d5b03a4490890d120ea0f882f7a"
+    },
+    {
+      "id": 18320359488,
+      "name": "Axiom-native-format-d47f6f677b335a8c57b00918d9ad853a11a9e798",
+      "bytes": 7474540,
+      "digest": "sha256:79a2461adaff213c20b813a3554af66ea8008d76fc2628f178ae479500f33093"
+    },
+    {
+      "id": 18319922736,
+      "name": "Axiom-core-evidence-d47f6f677b335a8c57b00918d9ad853a11a9e798",
+      "bytes": 3063824,
+      "digest": "sha256:a7e9a2868d59f07a8cb0f9768ccec241e64a340c9580ee53c3244b8a9f28a3a1"
+    }
+  ],
+  "fullDecodedLog": "Docs/Evidence/Build66-Native-Job.log",
+  "correctionSource": {
+    "commit": "506b355e1633a115a0a245347672065078fb8020",
+    "run": 52941743467,
+    "result": "Targeted native workflow passed; not the complete Build 66 native suite."
+  },
+  "limitation": "The full workflow failed and must not be reported as passed. Original artifacts remain source-specific. Neither this run nor the successful targeted correction establishes physical acceptance or release readiness."
+}

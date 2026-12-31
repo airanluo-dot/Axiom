@@ -19,3 +19,27 @@ Reproduce with actual built helpers:
 ```sh
 python3 script/test_statistical_plot_expressions_reference.py --binary-dir .build/debug --output artifacts/statistical-plot-expressions/ReferenceResults.json
 ```
+
+## Shared implementation and limits
+
+The implementation adds a validated MathStatisticalPlot value and the three ordinary builtins. The first argument is one data list; only histogram/dotplot widths broadcast. User functions retain their ordinary override precedence, while builtin(...) selects the registered constructor explicitly. No part of the descriptor generates an image, samples a graph or starts a device.
+
+Original exact/real observations survive the value, action-source and document encoders. Exact rationals and represented binary64 values use GMP rational classification before final MPFR-backed binary64 projection. The existing statistical algorithms share counting, stable within-bin sorting, exact Moore–McCabe fences, whisker selection and finite geometry checks. StatisticalDataMarks also supplies both the existing table SVG/Core Graphics scene and ordinary graph world coordinates. No UI contains an independent statistics algorithm.
+
+The public preparation contract is:
+
+- WorkspaceStatisticalPlotter.prepare(source:document:mathModules:maximumComponents:) returns WorkspacePlotPreparation, retaining the actual engine and optional component plan.
+- prepared.statisticalPlan and matches(plan) inspect structural types only; they do not probe coordinates, run callbacks, draw random values or evaluate an unselected branch.
+- series2D(plan:options:maximumEvaluations:maximumVertices:) produces PlotSeries<StatisticalPlotGeometry>. Each successful member retains its original source, TableChartResult and Region2D.
+- regionSeries(series) maps retained regions without changing path, error or diagnostic metadata. Existing native color/stroke/point renderers consume that result.
+- The existing primitive, curve, region and interaction-description paths accept an optional preparedEngine to reuse the original document definition evaluation.
+
+plot2d auto-selects known statistical descriptors; kind=statistical provides an explicit runtime-checked route for opaque functions. statisticalOptions reuses center/left alignment, count/relative/density height, exact/binned dot positions, outlier inclusion and box offset/height. Default arguments are the existing public feature conventions. Coordinate-dependent data must first be bound as actual observations; the router does not invent a sample point to determine data.
+
+The bounded contracts are 100000 observations, 100000 bins, the existing 100000-digit exact arithmetic budget, at most one million aggregate observations in a width family, 1024 plot components, and a configurable retained-vertex/evaluation budget. Nonzero values below finite binary64 output range, unresolvable bin edges/centers, unresolvable box heights, cancellation and exhausted resources remain explicit errors. Display-coordinate rounding never decides exact bin/fence membership. Empty bins remain in the mathematical result without positive-area bars.
+
+The original baseline document test omitted the required MathBlock.title field. The only fixture correction adds "Data list" as that title; its expression, all 27 expected mathematical results and every other request are unchanged. The original malformed request remains in Before.json and the baseline fixture at f8742bea.
+
+## Product verification pending
+
+The new product source and 20 focused XCTest methods are committed for actual Linux compilation and reference execution. Until that run completes, they are unverified implementation. The registry includes test_statistical_plot_expressions_reference.py (27 cases per helper), and the branch keeps the original 32 lazy-control and 39 fence cases unchanged. Native Plot2DView/NativePlotWorkflow hooks, real pixels and user interaction remain the integration thread's next native validation work; no full PLOT2 acceptance is claimed.

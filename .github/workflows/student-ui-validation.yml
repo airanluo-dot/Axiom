@@ -38,6 +38,7 @@ jobs:
           python3 script/build_native_math.py --check
           python3 script/verify_swiftmath.py
           python3 script/check_repository.py
+          python3 script/test_installed_docs.py
           python3 script/test_student_attachments.py
           python3 script/verify_native_student_document.py --self-test-autosave
           python3 script/test_native_student_evidence.py
@@ -63,13 +64,17 @@ jobs:
         with:
           path: artifacts/formula-model-probe/model
           key: ${{ steps.model.outputs.cache-primary-key }}
+      - name: Verify the staged offline library and actual schemas
+        if: ${{ !cancelled() && steps.package.outcome == 'success' }}
+        run: python3 script/installed_docs.py verify dist/Axiom.app/Contents/Resources
       - name: Check the source editor, SceneKit motion and appearance settings
         if: ${{ !cancelled() && steps.package.outcome == 'success' }}
         run: |
           set -euo pipefail
           mkdir -p artifacts/native-source artifacts/rendering
+          export AXIOM_NATIVE_APP_BUNDLE="$PWD/dist/Axiom.app"
           export AXIOM_RENDER_FIXTURE_OUTPUT="$PWD/artifacts/rendering"
-          python3 script/native_swift_test.py --test-product AxiomAppTests --filter 'sourceTextRetainsCaretAcrossRepaintDuringTypingAndAppliesActualRevisions|sceneCameraAdjustsInertiaWithoutChangingTheDocumentPoseOrDisablingControls|documentCardRendersOpaqueAtBothScalesWithReducedTransparency|plotTracePublishesCoordinatesAndReplacesActionsWithTheLatestDocument|nativeSVGImageDecoderPreservesTheOriginalAssetColorsAndOrientation' --xunit-output artifacts/native-source/tests.xml 2>&1 | tee artifacts/native-source/native-tests.log
+          python3 script/native_swift_test.py --test-product AxiomAppTests --filter 'sourceTextRetainsCaretAcrossRepaintDuringTypingAndAppliesActualRevisions|sceneCameraAdjustsInertiaWithoutChangingTheDocumentPoseOrDisablingControls|documentCardRendersOpaqueAtBothScalesWithReducedTransparency|plotTracePublishesCoordinatesAndReplacesActionsWithTheLatestDocument|nativeSVGImageDecoderPreservesTheOriginalAssetColorsAndOrientation|nativeHelpLoadsTheInstalledLibraryAndBothActualWorkspaces' --xunit-output artifacts/native-source/tests.xml 2>&1 | tee artifacts/native-source/native-tests.log
           python3 - <<'PY'
           from xml.etree import ElementTree as ET
           root = ET.parse('artifacts/native-source/tests-swift-testing.xml')
@@ -80,9 +85,10 @@ jobs:
               'documentCardRendersOpaqueAtBothScalesWithReducedTransparency()',
               'plotTracePublishesCoordinatesAndReplacesActionsWithTheLatestDocument()',
               'nativeSVGImageDecoderPreservesTheOriginalAssetColorsAndOrientation()',
+              'nativeHelpLoadsTheInstalledLibraryAndBothActualWorkspaces()',
           }
           if len(items) != len(expected) or {item.get('name') for item in items} != expected or any(root.findall('.//'+tag) for tag in ('error','failure','skipped')):
-              raise ValueError('Expected all five native source, accessibility and display tests without skips')
+              raise ValueError('Expected six native source, guide, accessibility and display tests without skips')
           import sys
           from pathlib import Path
           sys.path.insert(0, 'script')

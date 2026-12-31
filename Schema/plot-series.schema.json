@@ -3,7 +3,7 @@
   "$id": "https://github.com/airanluo-dot/Axiom/Schema/plot-series.schema.json",
   "title": "Axiom retained plot-series geometry",
   "type": "object",
-  "description": "The typed series objects accepted by plot.colors and returned by shared plotting operations. Choose the corresponding $defs series for a specific geometry input. Exact mathematical values from plot.primitives are separate from these render geometries. JSON numbers must be finite.",
+  "description": "The typed series objects accepted by plot.colors and returned by shared plotting operations. Choose the corresponding $defs series for a specific geometry input. Exact mathematical values from plot.primitives are separate from these render geometries. JSON numbers must be finite. Statistical series additionally retain their typed observation source and the shared chart result beside ordinary region geometry.",
   "anyOf": [
     {
       "$ref": "#/$defs/curve2DSeries"
@@ -22,6 +22,9 @@
     },
     {
       "$ref": "#/$defs/primitiveSeries"
+    },
+    {
+      "$ref": "#/$defs/statisticalSeries"
     }
   ],
   "$defs": {
@@ -1291,6 +1294,661 @@
           "type": "array",
           "items": {
             "$ref": "#/$defs/primitiveMember"
+          }
+        },
+        "evaluationCount": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "diagnostics": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "isList",
+        "members",
+        "evaluationCount"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "isList": {
+                "const": true
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "members": {
+                "items": {
+                  "properties": {
+                    "path": {
+                      "minItems": 1
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "members": {
+                "minItems": 1,
+                "maxItems": 1,
+                "items": {
+                  "properties": {
+                    "path": {
+                      "maxItems": 0
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "description": "Member paths are unique numeric-ordered one-based list leaves, with no parent/child path collision. Empty and singleton lists retain isList=true. Runtime validation enforces path order. A missing finite sample is not a no-solution proof."
+    },
+    "statisticalScalar": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "exact": {
+              "type": "object",
+              "properties": {
+                "_0": {
+                  "type": "object",
+                  "properties": {
+                    "numerator": {
+                      "type": "string",
+                      "pattern": "^-?[0-9]+$"
+                    },
+                    "denominator": {
+                      "type": "string",
+                      "pattern": "^[1-9][0-9]*$"
+                    }
+                  },
+                  "required": [
+                    "numerator",
+                    "denominator"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "_0"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "exact"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "real": {
+              "type": "object",
+              "properties": {
+                "_0": {
+                  "type": "number"
+                }
+              },
+              "required": [
+                "_0"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "real"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "regressionParameter": {
+              "type": "object",
+              "properties": {
+                "_0": {
+                  "type": "object",
+                  "description": "Validated regression parameter with original fit provenance; only its finite estimate participates in plot classification."
+                }
+              },
+              "required": [
+                "_0"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "regressionParameter"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "statisticalSource": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "enum": [
+            "histogram",
+            "dotplot",
+            "boxplot"
+          ]
+        },
+        "data": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 100000,
+          "items": {
+            "$ref": "#/$defs/statisticalScalar"
+          }
+        },
+        "binWidth": {
+          "$ref": "#/$defs/statisticalScalar"
+        }
+      },
+      "required": [
+        "kind",
+        "data",
+        "binWidth"
+      ],
+      "additionalProperties": false,
+      "description": "Original typed observations and width. Runtime validation requires finite projections and strictly positive width; boxplot has canonical width one."
+    },
+    "statisticalChartConfiguration": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "enum": [
+            "histogram",
+            "dotplot",
+            "boxplot"
+          ]
+        },
+        "column": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "binWidth": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "alignment": {
+          "enum": [
+            "center",
+            "left"
+          ]
+        },
+        "scale": {
+          "enum": [
+            "count",
+            "relative",
+            "density"
+          ]
+        },
+        "position": {
+          "enum": [
+            "exact",
+            "binned"
+          ]
+        },
+        "excludeOutliers": {
+          "type": "boolean"
+        },
+        "verticalOffset": {
+          "type": "number"
+        },
+        "boxHeight": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        }
+      },
+      "required": [
+        "kind",
+        "column",
+        "binWidth",
+        "alignment",
+        "scale",
+        "position",
+        "excludeOutliers",
+        "verticalOffset",
+        "boxHeight"
+      ],
+      "additionalProperties": false
+    },
+    "histogramPlot": {
+      "type": "object",
+      "properties": {
+        "bins": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 100000,
+          "items": {
+            "type": "object",
+            "properties": {
+              "lower": {
+                "type": "number"
+              },
+              "upper": {
+                "type": "number"
+              },
+              "center": {
+                "type": "number"
+              },
+              "count": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "relativeFrequency": {
+                "type": "number"
+              },
+              "density": {
+                "type": "number"
+              },
+              "height": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "lower",
+              "upper",
+              "center",
+              "count",
+              "relativeFrequency",
+              "density",
+              "height"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "binWidth": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "alignment": {
+          "enum": [
+            "center",
+            "left"
+          ]
+        },
+        "scale": {
+          "enum": [
+            "count",
+            "relative",
+            "density"
+          ]
+        },
+        "sampleCount": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100000
+        },
+        "boundaryRule": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "bins",
+        "binWidth",
+        "alignment",
+        "scale",
+        "sampleCount",
+        "boundaryRule"
+      ],
+      "additionalProperties": false
+    },
+    "dotPlot": {
+      "type": "object",
+      "properties": {
+        "points": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 100000,
+          "items": {
+            "type": "object",
+            "properties": {
+              "sourceIndex": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "value": {
+                "type": "number"
+              },
+              "x": {
+                "type": "number"
+              },
+              "stack": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "binIndex": {
+                "type": "integer"
+              }
+            },
+            "required": [
+              "sourceIndex",
+              "value",
+              "x",
+              "stack",
+              "binIndex"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "binWidth": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "alignment": {
+          "enum": [
+            "center",
+            "left"
+          ]
+        },
+        "position": {
+          "enum": [
+            "exact",
+            "binned"
+          ]
+        },
+        "sampleCount": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100000
+        },
+        "boundaryRule": {
+          "type": "string"
+        },
+        "stackOrder": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "points",
+        "binWidth",
+        "alignment",
+        "position",
+        "sampleCount",
+        "boundaryRule",
+        "stackOrder"
+      ],
+      "additionalProperties": false
+    },
+    "boxPlot": {
+      "type": "object",
+      "properties": {
+        "minimum": {
+          "type": "number"
+        },
+        "maximum": {
+          "type": "number"
+        },
+        "firstQuartile": {
+          "type": "number"
+        },
+        "median": {
+          "type": "number"
+        },
+        "thirdQuartile": {
+          "type": "number"
+        },
+        "lowerWhisker": {
+          "type": "number"
+        },
+        "upperWhisker": {
+          "type": "number"
+        },
+        "outliers": {
+          "type": "array",
+          "maxItems": 100000,
+          "items": {
+            "type": "number"
+          }
+        },
+        "identifiedOutlierCount": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "excludeOutliers": {
+          "type": "boolean"
+        },
+        "verticalOffset": {
+          "type": "number"
+        },
+        "boxHeight": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "sampleCount": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100000
+        },
+        "quartileMethod": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "minimum",
+        "maximum",
+        "firstQuartile",
+        "median",
+        "thirdQuartile",
+        "lowerWhisker",
+        "upperWhisker",
+        "outliers",
+        "identifiedOutlierCount",
+        "excludeOutliers",
+        "verticalOffset",
+        "boxHeight",
+        "sampleCount",
+        "quartileMethod"
+      ],
+      "additionalProperties": false
+    },
+    "statisticalChart": {
+      "type": "object",
+      "properties": {
+        "configuration": {
+          "$ref": "#/$defs/statisticalChartConfiguration"
+        },
+        "columnName": {
+          "type": "string"
+        },
+        "histogram": {
+          "$ref": "#/$defs/histogramPlot"
+        },
+        "dotplot": {
+          "$ref": "#/$defs/dotPlot"
+        },
+        "boxplot": {
+          "$ref": "#/$defs/boxPlot"
+        }
+      },
+      "required": [
+        "configuration",
+        "columnName"
+      ],
+      "additionalProperties": false,
+      "oneOf": [
+        {
+          "required": [
+            "histogram"
+          ],
+          "not": {
+            "anyOf": [
+              {
+                "required": [
+                  "dotplot"
+                ]
+              },
+              {
+                "required": [
+                  "boxplot"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "required": [
+            "dotplot"
+          ],
+          "not": {
+            "anyOf": [
+              {
+                "required": [
+                  "histogram"
+                ]
+              },
+              {
+                "required": [
+                  "boxplot"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "required": [
+            "boxplot"
+          ],
+          "not": {
+            "anyOf": [
+              {
+                "required": [
+                  "histogram"
+                ]
+              },
+              {
+                "required": [
+                  "dotplot"
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "statisticalGeometry": {
+      "type": "object",
+      "properties": {
+        "source": {
+          "$ref": "#/$defs/statisticalSource"
+        },
+        "chart": {
+          "$ref": "#/$defs/statisticalChart"
+        },
+        "region": {
+          "$ref": "#/$defs/region2D"
+        }
+      },
+      "required": [
+        "source",
+        "chart",
+        "region"
+      ],
+      "additionalProperties": false
+    },
+    "statisticalMember": {
+      "type": "object",
+      "properties": {
+        "path": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "geometry": {
+          "$ref": "#/$defs/statisticalGeometry"
+        },
+        "componentError": {
+          "$ref": "#/$defs/componentError"
+        },
+        "diagnostics": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "path"
+      ],
+      "additionalProperties": false,
+      "oneOf": [
+        {
+          "required": [
+            "geometry"
+          ],
+          "not": {
+            "required": [
+              "componentError"
+            ]
+          }
+        },
+        {
+          "required": [
+            "componentError"
+          ],
+          "not": {
+            "required": [
+              "geometry"
+            ]
+          }
+        },
+        {
+          "not": {
+            "anyOf": [
+              {
+                "required": [
+                  "geometry"
+                ]
+              },
+              {
+                "required": [
+                  "componentError"
+                ]
+              }
+            ]
+          },
+          "required": [
+            "diagnostics"
+          ],
+          "properties": {
+            "diagnostics": {
+              "contains": {
+                "type": "string",
+                "pattern": "\\S"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "statisticalSeries": {
+      "type": "object",
+      "properties": {
+        "isList": {
+          "type": "boolean"
+        },
+        "members": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/statisticalMember"
           }
         },
         "evaluationCount": {

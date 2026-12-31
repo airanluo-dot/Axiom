@@ -8,7 +8,7 @@ struct WorkspaceInspector: View {
     @Binding var workspace: WorkspaceDocument
     var selectedID: UUID?
     var evaluation: WorkspaceEvaluation?
-    @State private var analysis: FunctionFeatureAnalysis?
+    @State private var analysis: NativePlotWorkflow.Inspection?
     @State private var analyzing = false
     @State private var analysisError: String?
     @State private var seedDraft = "0"
@@ -187,12 +187,41 @@ struct WorkspaceInspector: View {
         Section("数学信息") {
             if analyzing { ProgressView("分析定义域与关键点…").controlSize(.small) }
             if let analysisError { Text(analysisError).font(.caption).foregroundStyle(.secondary).textSelection(.enabled) }
-            if let analysis {
+            if case .points(let points) = analysis {
+                pointDetails(points)
+            }
+            if case .function(let analysis) = analysis {
                 NativeFunctionFeatureView(report: analysis, bilingual: bilingual)
                 if let omitted = analysis.selection?.omittedComparisonCount, omitted > 0 {
                     Text("已分析文档顺序中的前 \(WorkspaceFeatureSelection.comparisonLimit) 个其他二维图形。其余 \(omitted) 个未参与本次交点分析。")
                         .font(.caption).foregroundStyle(.secondary)
                 }
+            }
+        }
+    }
+
+    private func pointDetails(_ points: PlotInteractionDescription) -> some View {
+        VStack(alignment: .leading, spacing: 8) {
+            LabeledContent("类型", value: bilingual ? "平面点 / Point" : "平面点")
+            ForEach(points.members.prefix(32), id: \.path) { member in
+                if let point = member.point {
+                    let name = member.path.map { "[\($0)]" }.joined()
+                    let x = AxiomFormatting.number(point.x, digits: workspace.settings.precision)
+                    let y = AxiomFormatting.number(point.y, digits: workspace.settings.precision)
+                    Text(verbatim: name + (name.isEmpty ? "" : "  ") + "(\(x), \(y))")
+                        .monospacedDigit().textSelection(.enabled)
+                        .accessibilityLabel("平面点\(name)，x 等于 \(x)，y 等于 \(y)")
+                        .accessibilityIdentifier("workspace.analysis.point")
+                    let horizontal = member.dragAxes.contains("x")
+                    let vertical = member.dragAxes.contains("y")
+                    Text(horizontal && vertical ? "可沿两个坐标轴移动" :
+                         horizontal ? "可水平移动" : vertical ? "可竖直移动" : "坐标由表达式确定")
+                        .font(.caption).foregroundStyle(.secondary)
+                }
+            }
+            if points.members.count > 32 {
+                Text("已显示前 32 个点，共 \(points.members.count) 个。")
+                    .font(.caption).foregroundStyle(.secondary)
             }
         }
     }
@@ -264,7 +293,7 @@ struct WorkspaceInspector: View {
         analyzing = true
         let document = workspace
         let worker = Task.detached(priority: .utility) {
-            Result { try NativePlotWorkflow.analysis(for: block.id, in: document) }
+            Result { try NativePlotWorkflow.inspect(block, in: document) }
         }
         let result = await withTaskCancellationHandler { await worker.value } onCancel: { worker.cancel() }
         guard !Task.isCancelled, workspace.revision == document.revision, analysisBlock == block else { return }

@@ -1,5 +1,104 @@
 # Axiom development continuation
 
+## PR 2 original Mac readback from codex/cloud-computation-20261231
+
+Parent `0b8c18459b12e37c28440a25a05f319bf01ce05e`. The [Mac job](https://github.com/airanluo-dot/Axiom/actions/runs/52940573415/job/163905473966)
+failed at pointer hover. [Verified archive results](Evidence/Cloud-Native-d47f6f6.json)
+and [original file bytes excluding OS diagnostics](Evidence/Cloud-Native-d47f6f6.zip) belong to
+`d47f6f677b335a8c57b00918d9ad853a11a9e798`, the merge tree of the same contents as `2348378d5bdaed515b33d1fdec5d2e32c2c08617`.
+On macOS 27.0.1 arm64 with Xcode 27.1, 1,322 XCTest and 131 Swift Testing methods
+completed with no errors or skips, followed by 54 executable suites. Original
+complex, exact polynomial, Core ML recognition, programmatic correction and
+network-denied checks are itemized in the report. One disk-write diagnostic
+for axiom-mcp recorded 8,589.95 MB over 1,275 seconds without a termination.
+Measure repeated model loads separately before attributing this to one request.
+
+The old hover failure prevented drag and autosave on PR 2. See the separate
+[successful point run](https://github.com/airanluo-dot/Axiom/actions/runs/52941743467)
+and [subsequent UI checks](https://github.com/airanluo-dot/Axiom/actions/runs/52945996033).
+Repeat python3 script/run_reference_checks.py and the full packaged Mac suite on
+the combined source. Physical acceptance remains open.
+
+## Focused Mac checks for the new point inspector and offline help bundle
+
+Parent `354fc16c4f179583bc543f3b3461134fceb9f70e`, `codex/cloud-student-20261231`, Build 66.
+Pre-push source fingerprint `6510640fd22964b22793ae51a934d19957f193c062b1cded983666832f3cee48`.
+
+Full typed curves, two windows, draggable point and system autosaves are unchanged checks. New assertions require an enabled AX readout, actual point information and compact decimal source. The guide must load all indexed pages from the packaged resources, with its two editable documents. Linux preflight passed nine guide packaging controls, target configuration, Swift syntax parsing and actionlint. Original products, tests and source-specific results are under 354fc16c4f179583bc543f3b3461134fceb9f70e.
+
+Linux checks cover syntax and the historical attachment controls only.
+Verify the packaged app with `python3 script/test_native_student_ui.py --app dist/Axiom.app --output artifacts/native-student-ui`
+on Apple Silicon. No new native or physical acceptance is inferred.
+
+## PointCoordinates66 on `codex/cloud-computation-20261231`, build 66
+
+Parent `c49e3e10305a6f07063ef75579e7ea7fa8917815`. The source fingerprint is
+`0ba8651d588fb4035475ee651361f2ee7124d0e31c7b0f5776d4666ef000a768`. [Results and commands](Evidence/Cloud-PointCoordinates66.json)
+and [raw outputs](Evidence/Cloud-PointCoordinates66.zip) are from Linux before the push.
+
+Both helpers went from 0/7 to 7/7 verified drag and readback pairs. Mouse coordinates keep the shortest round-tripping decimal, while an untouched 1/3 or a higher-precision decimal keeps its exact value. A keyboard step now acts directly on graph coordinates. The points inspector uses the same point and axis bindings as plot.interaction. Thirty-four selected XCTest methods, both student cross-reads and the real interface checks passed.
+
+Run python3 script/test_native_student_ui.py --app dist/Axiom.app --output artifacts/native-student-ui on the authorized Mac. The 506b355 readback had a disabled AX readout. Its replacement still needs live confirmation. Physical VoiceOver and trackpad use remain pending.
+
+## 根线程独立原件复核：506学生流程成功，完整Build66仍失败
+
+原源码506b355e的ZIP已通过只读运行[52945302821](https://github.com/airanluo-dot/Axiom/actions/runs/52945302821)独立核对，1项XCUITest、5项原生组件、5项音频及12项格式交换实际通过；57个Canvas探针匹配，点拖动/键盘/Undo/Redo/系统重开和打开文档的自动保存都有原始文件与真实CLI/MCP读回。见[完整复核](NativePointSuccessReview.md)，包括原截图、摘要和仍然存在的AX Disabled、长分数及点导数提示问题。物理验收未完成。
+
+Build66完整运行[52940573415](https://github.com/airanluo-dot/Axiom/actions/runs/52940573415)现已结束：Linux XML为1286 XCTest及73 SwiftTesting全过、无跳过；Mac的54个独立参考脚本全过，最后学生UI仍在旧的点追踪断言失败。实际checkout d47f6f6与PR头2348378整棵树相同；不能把506专项成功记为该完整运行成功。[完整Mac日志与结论](Evidence/Build66-Native-Summary.json)已保存。下一次完整整合必须包含506之后的修复并实际重跑。
+
+## Verified original Mac point workflow and independent Build 66 portable run
+
+Branch `codex/cloud-computation-20261231` at `a60b69cb858e6746556f6011207fae4815be1aac`. Results here are bound to
+their original trees. The [Mac run](https://github.com/airanluo-dot/Axiom/actions/runs/52941743467) used `506b355e1633a115a0a245347672065078fb8020`, an
+Apple Silicon VirtualMac2,1 with macOS 27.0.1 and Xcode 27.1. All five source,
+appearance, AX and SVG tests and five native audio/layout methods passed.
+[Archive comparison](Evidence/Cloud-NativeRun-506b355.json) checked the [52 UI attachments](Evidence/Cloud-Student-506b355.zip)
+against the actual xcresult envelope and the [104 format files](Evidence/Cloud-NativeFormat-506b355.zip)
+against their hashes. Twelve exchanges completed with eighteen inspections.
+The original SVG matched all 36 samples at each scale. All three downloaded
+archives matched GitHub SHA-256. The full xcresult stays on GitHub.
+
+The typed curves showed (−2,0) and (4,6). All 57 Canvas probes passed. Of the
+532 × 354 pixels, 67 changed after reopening and 66 after returning from a second
+window, both in small pointer regions. Original and reopened JSON bytes matched.
+The third document recorded (2.999999541, 4.000000311) after drag and
+(3.199999541, 4.000000311) after the keypress. Undo restored (1,2), redo and
+reopen restored the nudged location. The still-open document autosaved disable
+and undo after 12.22 s and 15.81 s. Both actual adapters read the files.
+
+The hover value is now correct, but AX marks it Disabled. Mouse-derived
+decimal coordinates also expand into long fractions and a point should not
+show symbolic derivative errors. Fix Plot2DView, WorkspacePlotInteractions
+and WorkspaceInspector. Retest with python3 script/test_native_student_ui.py
+--app dist/Axiom.app --output artifacts/native-student-ui on Apple Silicon.
+Manual VoiceOver, physical trackpad, listening and release acceptance are open.
+
+The separate [PR 2 Linux result](https://github.com/airanluo-dot/Axiom/actions/runs/52940573415/job/163905474610)
+was `d47f6f677b335a8c57b00918d9ad853a11a9e798`, the same tree as `2348378`. Rechecked
+[the original archive](Evidence/Cloud-Core-d47f6f6.zip), SHA-256 `a7e9a2868d59f07a8cb0f9768ccec241e64a340c9580ee53c3244b8a9f28a3a1`,
+1,286 XCTest, 73 Swift Testing and 54 executable suites, with no skipped tests.
+That source predates the AX fix, native help and later mathematics.
+
+## FormulaEdits66 on `codex/cloud-computation-20261231`, build 66
+
+Parent `55f455123d8760f66a220b8bb313ef86b0145005`. The source fingerprint is
+`e2474282eba75ebeefe89d28a9b1ca03b89220e2e71c9fbaee1a6545c0e3656a`. [Results and commands](Evidence/Cloud-FormulaEdits66.json)
+and [raw outputs](Evidence/Cloud-FormulaEdits66.zip) are from Linux before the push.
+
+The local baseline matched all 18 recorded editor rows. Twelve generated expressions failed, including the incorrect value 100 instead of 6 for a variable followed by a root. With the merged fix all 21 selected editor tests passed and either adapter returned 18/18 correct values. The 10 context cases and 10 parse/value checks on four retained recognition outputs also passed. The latter did not run OCR.
+
+The [original native-independent logs](https://github.com/airanluo-dot/Axiom/actions/runs/52942293421) and both variants are preserved. Rerun python3 script/test_formula_insertion_boundary_reference.py --exercise-editor after building both helpers. The aggregate runner now executes the exact editor model before each replay. Native UI and full acceptance remain pending.
+
+## ConicRange66 on `codex/cloud-computation-20261231`, build 66
+
+Parent `48c336e341c3c84c5d2e20cc7b62a738dce23aa5`. The source fingerprint is
+`049ecc7a2a9c0714b28ee5563f63731068d7d05890783a38574c88c34b9cdd14`. [Results and commands](Evidence/Cloud-ConicRange66.json)
+and [raw outputs](Evidence/Cloud-ConicRange66.zip) are from Linux before the push.
+
+The unchanged product lost finite conic coefficients in 11 of 14 focused methods and passed only 1/14 real requests per adapter. Integrated 0e11b50 with its exact homogeneous matrix products and bounded coefficient projection. All 159 selected XCTest methods passed. CLI and MCP each passed 14 transform, 29 conic precision, 25 factored conic, 22 linear, 152 planar and 24 arc checks plus 14 arc document readbacks. Eight Fraction controls check the independent verifier only.
+
+The [original CI](https://github.com/airanluo-dot/Axiom/actions/runs/52942064531) failed. The [repair branch](https://github.com/airanluo-dot/Axiom/actions/runs/52942928551) passed its selected Linux checks. The source above also has the new CLI/MCP suite in the aggregate runner. Repeat on the combined Apple build with python3 script/run_reference_checks.py.
+
 ## GuideReader66 on `codex/cloud-computation-20261231`, build 66
 
 Parent `d9f98b4bf2f30c69dacb695775a1e6b414c73c04`. The source fingerprint is

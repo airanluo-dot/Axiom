@@ -1,0 +1,255 @@
+{
+  "schemaVersion": 1,
+  "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52940573415",
+  "job": "https://github.com/airanluo-dot/Axiom/actions/runs/52940573415/job/163905474610",
+  "conclusion": "success",
+  "prHeadCommit": "2348378d5bdaed515b33d1fdec5d2e32c2c08617",
+  "actualCheckoutCommit": "d47f6f677b335a8c57b00918d9ad853a11a9e798",
+  "actualCheckoutTree": "ede5278127c07ac481cf4f500762f1f8865b091d",
+  "headTree": "ede5278127c07ac481cf4f500762f1f8865b091d",
+  "wholeTreesIdentical": true,
+  "version": {
+    "semver": "0.1.0-beta.1",
+    "build": 66
+  },
+  "environment": "Ubuntu 24.04, swift:6.2-noble container, Linux x86_64",
+  "observedXCTestProgress": {
+    "completedIndex": 1286,
+    "total": 1286,
+    "xunitIndependentlyRead": false
+  },
+  "swiftTestingPassed": 73,
+  "actualExecutableSuiteCount": 54,
+  "actualExecutableSuites": [
+    {
+      "script": "script/test_interfaces.py",
+      "exitCode": 0
+    },
+    {
+      "script": "script/test_precision_reference.py",
+      "exitCode": 0
+    },
+    {
+      "script": "script/test_rational_projection_reference.py",
+      "exitCode": 0
+    },
+    {
+      "script": "script/test_scientific_functions_reference.py",
+      "exitCode": 0
+    },
+    {
+      "script": "script/test_linear_algebra_reference.py",
+      "exitCode": 0
+    },
+    {
+      "script": "script/test_matrix_operations_reference.py",
+      "exitCode": 0
+    },
+    {
+      "script": "script/test_matrix_input_reference.py",
+      "exitCode": 0
+    },
+    {
+      "script": "script/test_distribution_moments_reference.py",
+      "exitCode": 0
+    },
+    {
+      "script": "script/test_distribution_density_reference.py",
+      "exitCode": 0
+    },
+    {
+      "script": "script/test_normal_tail_reference.py",
+      "exitCode": 0
+    },
+    {
+      "script": "script/test_normal_interval_reference.py",
+      "exitCode": 0
+    },
+    {
+      "script": "script/test_inference_reference.py",
+      "exitCode": 0
+    },
+    {
+      "script": "script/test_descriptive_reference.py",
+      "exitCode": 0
+    },
+    {
+      "script": "script/test_formula_context_reference.py",
+      "exitCode": 0
+    },
+    {
+      "script": "script/test_recognized_latex_reference.py",
+      "exitCode": 0
+    },
+    {
+      "script": "script/test_handwriting_diagnostics.py",
+      "exitCode": 0
+    },
+    {
+      "script": "script/test_scope_boundary_reference.py",
+      "exitCode": 0
+    },
+    {
+      "script": "script/test_exact_geometry_reference.py",
+      "exitCode": 0
+    },
+    {
+      "script": "script/test_spatial_entities_reference.py",
+      "exitCode": 0
+    },
+    {
+      "script": "script/test_complex_hyperbolic_reference.py",
+      "exitCode": 0
+    },
+    {
+      "script": "script/test_complex_elementary_reference.py",
+      "exitCode": 0
+    },
+    {
+      "script": "script/test_complex_arithmetic_reference.py",
+      "exitCode": 0
+    },
+    {
+      "script": "script/test_polynomial_factor_reference.py",
+      "exitCode": 0
+    },
+    {
+      "script": "script/test_native_polynomial_solve_reference.py",
+      "exitCode": 0
+    },
+    {
+      "script": "script/test_polynomial_exclusions_reference.py",
+      "exitCode": 0
+    },
+    {
+      "script": "script/test_quadratic_projection_reference.py",
+      "exitCode": 0
+    },
+    {
+      "script": "script/test_list_control_reference.py",
+      "exitCode": 0
+    },
+    {
+      "script": "script/test_conditional_component_shapes.py",
+      "exitCode": 0
+    },
+    {
+      "script": "script/test_nested_control_shapes.py",
+      "exitCode": 0
+    },
+    {
+      "script": "script/test_collection_control_shapes.py",
+      "exitCode": 0
+    },
+    {
+      "script": "script/test_arc_intersections_reference.py",
+      "exitCode": 0
+    },
+    {
+      "script": "script/test_conic_precision_reference.py",
+      "exitCode": 0
+    },
+    {
+      "script": "script/test_factored_conic_reference.py",
+      "exitCode": 0
+    },
+    {
+      "script": "script/test_centered_rank_one_reference.py",
+      "exitCode": 0
+    },
+    {
+      "script": "script/test_small_eigen_reference.py",
+      "exitCode": 0
+    },
+    {
+      "script": "script/test_planar_geometry_reference.py",
+      "exitCode": 0
+    },
+    {
+      "script": "script/test_matrix_quadrature_reference.py",
+      "exitCode": 0
+    },
+    {
+      "script": "script/test_inference_quantile_reference.py",
+      "exitCode": 0
+    },
+    {
+      "script": "script/test_matrix_range_reference.py",
+      "exitCode": 0
+    },
+    {
+      "script": "script/test_radian_reference.py",
+      "exitCode": 0
+    },
+    {
+      "script": "script/test_graph_contact_reference.py",
+      "exitCode": 0
+    },
+    {
+      "script": "script/test_reciprocal_domain_reference.py",
+      "exitCode": 0
+    },
+    {
+      "script": "script/test_elementary_graph_reference.py",
+      "exitCode": 0
+    },
+    {
+      "script": "script/test_radian_propagation_reference.py",
+      "exitCode": 0
+    },
+    {
+      "script": "script/test_discrete_distribution_reference.py",
+      "exitCode": 0
+    },
+    {
+      "script": "script/test_discrete_exact_reference.py",
+      "exitCode": 0
+    },
+    {
+      "script": "script/test_geometry_measurement_reference.py",
+      "exitCode": 0
+    },
+    {
+      "script": "script/test_geometry_constraint_residual_reference.py",
+      "exitCode": 0
+    },
+    {
+      "script": "script/test_geometry_linear_projection_reference.py",
+      "exitCode": 0
+    },
+    {
+      "script": "script/test_workspace_radians.py",
+      "exitCode": 0
+    },
+    {
+      "script": "script/test_format_roundtrip_reference.py",
+      "exitCode": 0
+    },
+    {
+      "script": "script/test_tone_reference.py",
+      "exitCode": 0
+    },
+    {
+      "script": "script/test_natural_precision_reference.py",
+      "exitCode": 0
+    },
+    {
+      "script": "script/test_student_workflow.py",
+      "exitCode": 0
+    }
+  ],
+  "autosaveSyntheticControls": {
+    "passed": true,
+    "controls": 21,
+    "nativeUIExecuted": false
+  },
+  "artifact": {
+    "id": 18319922736,
+    "bytes": 3063824,
+    "SHA256": "a7e9a2868d59f07a8cb0f9768ccec241e64a340c9580ee53c3244b8a9f28a3a1",
+    "archiveIndependentlyDownloaded": false
+  },
+  "nativeResult": "Still executing separately; no final native result is claimed by this portable receipt.",
+  "fullDecodedJobLog": "Docs/Evidence/Build66-Portable-Job.log",
+  "scope": "Actual post-push shared checks for the PR merge commit whose complete Git tree is identical to the requested head. Test counts do not establish full product or native/physical acceptance."
+}

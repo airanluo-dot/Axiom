@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "sourceCommit": "dfa86c9b3429823a52f13ec23041a1802748d2c2",
+  "baseCommit": "e4c96458d692b2eab46fbf87054f5ddba0d09819",
+  "runURL": "https://github.com/airanluo-dot/Axiom/actions/runs/52942064531",
+  "jobID": 163910910727,
+  "conclusion": "failure",
+  "nativeUIExecuted": false,
+  "acceptance": "pending",
+  "artifacts": [
+    {
+      "id": 18321000303,
+      "name": "Conic-transform-dfa86c9b3429823a52f13ec23041a1802748d2c2",
+      "size_in_bytes": 118753,
+      "url": "https://api.github.com/repos/airanluo-dot/Axiom/actions/artifacts/18321000303",
+      "archive_download_url": "https://api.github.com/repos/airanluo-dot/Axiom/actions/artifacts/18321000303/zip",
+      "expired": false,
+      "created_at": "2026-12-31T09:48:12Z",
+      "expires_at": "2027-01-14T09:48:12Z",
+      "updated_at": "2026-12-31T09:48:12Z",
+      "digest": "sha256:b3feca1f656c77be6c3d8996b05fbcc5ae3779014dbb7a29bb91048e92ece3f4",
+      "workflow_run": {
+        "id": 52942064531,
+        "repository_id": 1518101032,
+        "head_repository_id": 1518101032,
+        "head_branch": "codex/conic-transform-range-20261231",
+        "head_sha": "dfa86c9b3429823a52f13ec23041a1802748d2c2"
+      }
+    }
+  ],
+  "productSourcesUnchangedFromBase": true,
+  "cache": "matching key restored explicitly",
+  "xctestCount": 159,
+  "failedXCTestCount": 11,
+  "caseCount": 14,
+  "cliPassed": 1,
+  "mcpPassed": 1,
+  "referenceControlCount": 8,
+  "extraction": "Job.log is the original decoded job log. JSON/XML printed bodies remove transport timestamp/ANSI/BOM prefixes only; the complete control outputs remain in Job.log.",
+  "latestCloudBeforeRepair": "506b355e1633a115a0a245347672065078fb8020",
+  "ownedSourceFilesUnchangedOnLatestCloud": true
+}

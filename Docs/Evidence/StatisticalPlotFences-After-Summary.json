@@ -1,0 +1,124 @@
+{
+  "schemaVersion": 1,
+  "sourceCommit": "0ebb98d2233a213f21507d24cd467618fc8ef9fe",
+  "integratedParallelBase": "e4c96458d692b2eab46fbf87054f5ddba0d09819",
+  "runURL": "https://github.com/airanluo-dot/Axiom/actions/runs/52940637840",
+  "jobURL": "https://github.com/airanluo-dot/Axiom/actions/runs/52940637840/job/163905698280",
+  "artifact": {
+    "id": 18319353318,
+    "name": "StatisticalPlotFences-0ebb98d2233a213f21507d24cd467618fc8ef9fe",
+    "size_in_bytes": 86426,
+    "url": "https://api.github.com/repos/airanluo-dot/Axiom/actions/artifacts/18319353318",
+    "archive_download_url": "https://api.github.com/repos/airanluo-dot/Axiom/actions/artifacts/18319353318/zip",
+    "expired": false,
+    "created_at": "2026-12-31T09:43:58Z",
+    "expires_at": "2027-01-14T09:43:57Z",
+    "updated_at": "2026-12-31T09:43:58Z",
+    "digest": "sha256:0de6b18a3881eced3b25dddadeabfe86a9c800ba0f3e97daae9868f5ad4dd758",
+    "workflow_run": {
+      "id": 52940637840,
+      "repository_id": 1518101032,
+      "head_repository_id": 1518101032,
+      "head_branch": "codex/statistical-plots-20261231",
+      "head_sha": "0ebb98d2233a213f21507d24cd467618fc8ef9fe"
+    }
+  },
+  "sourceFingerprint": "adc567e6da4c404f35518935318d29bddc4b4572ce65dad77d3dc43206d4694a",
+  "fixtureSHA256": "a0fce81871b8a7faf5faf41d332d9197ef7cfabb0c39aff96b1544e71437ffaf",
+  "scriptSHA256": "cbc1e161f66b9e49ac73e2df446a1943e7f6948d8182e71e3d185fa4051bff5c",
+  "binarySHA256": {
+    "axiom": "2f1be82bf3c1ff1b77f5c8178f6a13abb4d9f816ecaf58b6a8e114b358d78450",
+    "axiom-mcp": "a5219fea8a5b5c5ec898205fe36e911f6e285c9c9307e27baddfa1e6e9f5c4e2"
+  },
+  "adjacentResourceSHA256": {
+    "Axiom_AxiomDocument.resources/function-plugin.schema.json": "a72a2b298e8de0329c8be5a479232ad7c3ddf2e5e159c4a00813c6562c0d9b32",
+    "Axiom_AxiomDocument.resources/geometry.schema.json": "c2cf45e02d93dfedb2e75f195f3920d266a1c790f08ca8fc411d00fa0d5f6637",
+    "Axiom_AxiomDocument.resources/plot-series.schema.json": "5040c8f84a85dd6364a9231196b16bd4b7f4ae5d0926d39718cf5d80e0d3da0e",
+    "Axiom_AxiomDocument.resources/strokes.schema.json": "cea241c32454bcd975734b93ce1d9ecf42466382c6016609e05a3e881e21183f",
+    "Axiom_AxiomDocument.resources/workspace.schema.json": "0d081bb1ff3485c8fb3bf0e1c4a66ea18067a9e0a24504a2c6e85f8112d7f73d",
+    "Axiom_AxiomVersion.resources/Version.json": "33cb96cd353a100ab870cea335e33f34e1e0cd910731a5473dda8f2801d5ce5d"
+  },
+  "system": "Linux",
+  "architecture": "x86_64",
+  "version": {
+    "build": "65",
+    "displayName": "Axiom 0.1.0 Beta 1",
+    "version": "0.1.0-beta.1"
+  },
+  "worktreeChanges": [],
+  "verificationIssues": [],
+  "xctest": {
+    "count": 24,
+    "groups": {
+      "AxiomNumericsTests.BoxPlotFencePrecisionTests": 6,
+      "AxiomNumericsTests.StatisticalPlotTests": 8,
+      "AxiomAutomationTests.StatisticalChartRenderingTests": 5,
+      "AxiomAutomationTests.StatisticalFenceRenderingTests": 2,
+      "AxiomAutomationTests.TableChartTests": 3
+    },
+    "failedOrSkipped": []
+  },
+  "reference": {
+    "datasets": 13,
+    "operationsPerProtocol": 39,
+    "cliPassed": 39,
+    "mcpPassed": 39,
+    "phaseResults": {
+      "statistics": {
+        "actualOperation": "statistics",
+        "cliPassed": 13,
+        "mcpPassed": 13
+      },
+      "table.chart": {
+        "actualOperation": "statistics.chart",
+        "cliPassed": 13,
+        "mcpPassed": 13
+      },
+      "svg": {
+        "actualOperation": "export",
+        "cliPassed": 13,
+        "mcpPassed": 13
+      }
+    }
+  },
+  "unchangedFixtureComparedWith": "07dadd59116305d74d848f48eb3fa9e517279e57",
+  "baseline": {
+    "statistics": {
+      "attemptedPerProtocol": 13,
+      "cliPassed": 6,
+      "mcpPassed": 6,
+      "classification": "actual product checks"
+    },
+    "table.chart": {
+      "attemptedPerProtocol": 13,
+      "cliPassed": 0,
+      "mcpPassed": 0,
+      "classification": "checker API name error"
+    },
+    "svg": {
+      "attemptedPerProtocol": 13,
+      "cliPassed": 7,
+      "mcpPassed": 7,
+      "classification": "actual product checks"
+    }
+  },
+  "rawReceipt": {
+    "characters": 595303,
+    "utf8Bytes": 595823
+  },
+  "rawLog": {
+    "characters": 1249490,
+    "utf8Bytes": 1249500
+  },
+  "nativeSDKCompiled": false,
+  "nativePixelsInspected": false,
+  "nativeUIExecuted": false,
+  "releaseAcceptance": "pending",
+  "notes": [
+    "The original failed baseline receipts and incorrect table.chart checker requests are unchanged.",
+    "The checker API name was corrected to statistics.chart; its historical phase IDs are retained.",
+    "The unchanged 13 datasets and exact classification expectations cover 39 actual operations per protocol.",
+    "Existing 16 XCTest methods and all 8 added portable methods passed. The added native Core Graphics pixel test was parsed only.",
+    "Ordinary histogram/dotplot/boxplot expression entry points and complete PLOT2-017/018/019 acceptance remain incomplete."
+  ]
+}

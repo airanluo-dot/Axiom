@@ -208,6 +208,14 @@
           "sourceFingerprint": "4d4beedfb1f540ed4d3ac960ec0f1d4ab7627094906e4f8aa60757bb6918e985",
           "record": "Docs/Evidence/Cloud-GliderZeroSigns65.json",
           "scope": "Negative-axis argument after real glider interpolation, alongside hyperbolic, elementary and arithmetic regressions."
+        },
+        {
+          "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52940573415",
+          "sourceCommit": "d47f6f677b335a8c57b00918d9ad853a11a9e798",
+          "sourceFingerprint": "520176416ab826161e9737fa0fb86bb7f324efde5bfc489ef4d5ffb1cf6a057d",
+          "build": 66,
+          "record": "Docs/Evidence/Cloud-Native-d47f6f6.json",
+          "scope": "Darwin 140 elementary, 98 hyperbolic cases. Executables 140 elementary, 94 hyperbolic and 36 arithmetic per interface."
         }
       ]
     },
@@ -3027,7 +3035,7 @@
       "module": "AxiomPlot",
       "source": "Docs/ProductRequirements.md",
       "implementation": "partial",
-      "automatedVerification": "not_run",
+      "automatedVerification": "partial_pass",
       "acceptance": "pending",
       "evidence": [
         {
@@ -3038,6 +3046,20 @@
           "record": "Docs/Evidence/Cloud-Student-92d1709.zip",
           "sha256": "cd5ce91601750d735a8f60422680edec5453b57b2bd6b29ac6cecb9f44bd77c8",
           "scope": "The original point rendered. No mouse drag ran after the preceding trace failure."
+        },
+        {
+          "sourceCommit": "506b355e1633a115a0a245347672065078fb8020",
+          "sourceFingerprint": "3660e666069389bacdd74060e66eff3f638ce2aa78c4acdd8c9f9e9c438f72aa",
+          "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52941743467",
+          "record": "Docs/Evidence/Cloud-NativeRun-506b355.json",
+          "build": 66,
+          "scope": "Real point hover and mouse drag from (1,2), keyboard nudge, two undo/redo operations, open window autosave and helper readbacks."
+        },
+        {
+          "build": 66,
+          "sourceFingerprint": "0ba8651d588fb4035475ee651361f2ee7124d0e31c7b0f5776d4666ef000a768",
+          "record": "Docs/Evidence/Cloud-PointCoordinates66.json",
+          "scope": "Mouse and keyboard destinations, nested list identity, untouched exact axes and no intermediate screen rounding."
         }
       ]
     },
@@ -3047,7 +3069,7 @@
       "module": "AxiomPlot",
       "source": "Docs/ProductRequirements.md",
       "implementation": "partial",
-      "automatedVerification": "failed",
+      "automatedVerification": "partial_pass",
       "acceptance": "pending",
       "evidence": [
         {
@@ -3058,6 +3080,20 @@
           "record": "Docs/Evidence/Cloud-Student-92d1709.zip",
           "sha256": "cd5ce91601750d735a8f60422680edec5453b57b2bd6b29ac6cecb9f44bd77c8",
           "scope": "92d1709 displayed the correct trace on hover, but the Canvas had no accessible value. The end-to-end point assertion failed."
+        },
+        {
+          "sourceCommit": "506b355e1633a115a0a245347672065078fb8020",
+          "sourceFingerprint": "3660e666069389bacdd74060e66eff3f638ce2aa78c4acdd8c9f9e9c438f72aa",
+          "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52941743467",
+          "record": "Docs/Evidence/Cloud-NativeRun-506b355.json",
+          "build": 66,
+          "scope": "The original hover assertion now saw x=1 and y=2. Keyboard arrow tracing, reopen and helper agreement passed. The observed AX enabled state still requires correction."
+        },
+        {
+          "build": 66,
+          "sourceFingerprint": "0ba8651d588fb4035475ee651361f2ee7124d0e31c7b0f5776d4666ef000a768",
+          "record": "Docs/Evidence/Cloud-PointCoordinates66.json",
+          "scope": "Reopened coordinates verified by binary64 bit patterns across extremes, including subnormals."
         }
       ]
     },
@@ -3900,6 +3936,12 @@
           "sourceFingerprint": "3e09c2d85e69d4a36fc15ea0ebc4d5c8f278d3c78b1197a380520e2bdabf3e24",
           "record": "Docs/Evidence/Cloud-CenteredConics.json",
           "scope": "A centered rank-one conic intersecting a circle or arc retains both independent radicals until ordering and arc membership are known. Both real helpers passed 45/45 fixed cases, up from 15/45. Both passed a separate 600-request grid including 53 required collision diagnostics. All 76 targeted XCTest methods, 25 factored and 29 earlier conic references, 24 arc cases, 14 document checks and 21 exact-geometry checks passed."
+        },
+        {
+          "build": 66,
+          "sourceFingerprint": "049ecc7a2a9c0714b28ee5563f63731068d7d05890783a38574c88c34b9cdd14",
+          "record": "Docs/Evidence/Cloud-ConicRange66.json",
+          "scope": "Exact dyadic homogeneous transformation and diagnostic when finite coefficient ratios cannot be retained."
         }
       ]
     },
@@ -4106,6 +4148,12 @@
           "sourceFingerprint": "c93711d82c51389e2012fd18bf3f13cc93e865b46bd7c96b218e5cadb44d8f52",
           "record": "Docs/Evidence/Cloud-LinearRange65.json",
           "scope": "Both original stored coordinates and explicit exact source are checked separately through arc intersections and glider endpoints."
+        },
+        {
+          "build": 66,
+          "sourceFingerprint": "049ecc7a2a9c0714b28ee5563f63731068d7d05890783a38574c88c34b9cdd14",
+          "record": "Docs/Evidence/Cloud-ConicRange66.json",
+          "scope": "Shared arc controls retained after integration. No native drawing acceptance inferred."
         }
       ]
     },
@@ -4609,6 +4657,12 @@
           "sourceFingerprint": "abdebbd7f4c7f77478c0f2aa44bece963ccf487dbcb9c8c01d8a58ccbb573082",
           "record": "Docs/Evidence/Cloud-GeometryMeasurements.json",
           "scope": "5 fixed planar reference cases through CLI and MCP. See each analytic basis and raw responses in the named fixture and archive."
+        },
+        {
+          "build": 66,
+          "sourceFingerprint": "049ecc7a2a9c0714b28ee5563f63731068d7d05890783a38574c88c34b9cdd14",
+          "record": "Docs/Evidence/Cloud-ConicRange66.json",
+          "scope": "Extreme positive and negative scales, range bounds, translation cancellation and graph round trips."
         }
       ]
     },
@@ -4808,6 +4862,14 @@
           "sourceFingerprint": "13e8ce8dc752d889cb1fbfc9a4e02649cdb6afcd01b901b4ef513f8de111b9ea",
           "record": "Docs/Evidence/Cloud-QuadraticProjection.json",
           "scope": "Reject out-of-interval algebraic conjugates before projection. Enclose the retained roots at higher precision and keep the original residual check. Graph analysis also retains different mathematical roots that round to the same coordinate. 94 targeted XCTest methods passed. Compared with 7/27 on the archived Build 61, both helpers now pass 27/27 quadratic, 39/39 exclusion and 17/17 original factored solver cases."
+        },
+        {
+          "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52940573415",
+          "sourceCommit": "d47f6f677b335a8c57b00918d9ad853a11a9e798",
+          "sourceFingerprint": "520176416ab826161e9737fa0fb86bb7f324efde5bfc489ef4d5ffb1cf6a057d",
+          "build": 66,
+          "record": "Docs/Evidence/Cloud-Native-d47f6f6.json",
+          "scope": "Darwin 17 native polynomial solves per helper including the two original exact-root cases."
         }
       ]
     },
@@ -5895,6 +5957,14 @@
           "sha256": "e35501093607a5e5122d2be4da9c349fecba219075a3a6b8e06ee22d802173e8",
           "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52933142628",
           "scope": "Real Command-Z reduced the second document to one block and preserved the original file."
+        },
+        {
+          "sourceCommit": "506b355e1633a115a0a245347672065078fb8020",
+          "sourceFingerprint": "3660e666069389bacdd74060e66eff3f638ce2aa78c4acdd8c9f9e9c438f72aa",
+          "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52941743467",
+          "record": "Docs/Evidence/Cloud-NativeRun-506b355.json",
+          "build": 66,
+          "scope": "Single undo per drag and nudge. Disabled state reverted by Undo on disk."
         }
       ]
     },
@@ -5947,6 +6017,14 @@
           "sha256": "e35501093607a5e5122d2be4da9c349fecba219075a3a6b8e06ee22d802173e8",
           "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52933142628",
           "scope": "Real Command-Shift-Z restored the second block. Subsequent native save and helper reads preserved both documents."
+        },
+        {
+          "sourceCommit": "506b355e1633a115a0a245347672065078fb8020",
+          "sourceFingerprint": "3660e666069389bacdd74060e66eff3f638ce2aa78c4acdd8c9f9e9c438f72aa",
+          "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52941743467",
+          "record": "Docs/Evidence/Cloud-NativeRun-506b355.json",
+          "build": 66,
+          "scope": "Two native Redo operations restored the dragged and then nudged sources."
         }
       ]
     },
@@ -6093,6 +6171,12 @@
           "referenceResults": "Docs/Evidence/Build47-ReferenceResults.json",
           "sourceFingerprint": "f64333bd54e1d6f0da2af012aa338fb23adb55d2cda7ba99de3797656c9665f7",
           "scope": "Build47: 16 portable formula XCTest and 10 actual CLI/MCP binding cases passed; 7 cases also passed complete LaTeX/MathML interchange and independent presentation identity checks. Native PDF/SwiftMath/pasteboard and physical editing/VoiceOver remain pending."
+        },
+        {
+          "build": 66,
+          "sourceFingerprint": "e2474282eba75ebeefe89d28a9b1ca03b89220e2e71c9fbaee1a6545c0e3656a",
+          "record": "Docs/Evidence/Cloud-FormulaEdits66.json",
+          "scope": "Actual editor-model insertion and structural replacement. Full window and input-method acceptance pending."
         }
       ]
     },
@@ -6112,6 +6196,12 @@
           "record": "Docs/FormulaTechnology.md",
           "testSource": "Tests/AxiomAppTests/NativeFormulaTypesetterTests.swift",
           "scope": "Four actual native SwiftMath typesetter tests passed and original transparent rendering PNGs were produced. This verifies selected formulas/result and note rendering, not complete structural editing, physical input, visual or accessibility acceptance."
+        },
+        {
+          "build": 66,
+          "sourceFingerprint": "e2474282eba75ebeefe89d28a9b1ca03b89220e2e71c9fbaee1a6545c0e3656a",
+          "record": "Docs/Evidence/Cloud-FormulaEdits66.json",
+          "scope": "Fraction and adjacent user function call ambiguity."
         }
       ]
     },
@@ -6138,6 +6228,12 @@
           "referenceResults": "Docs/Evidence/Build47-ReferenceResults.json",
           "sourceFingerprint": "f64333bd54e1d6f0da2af012aa338fb23adb55d2cda7ba99de3797656c9665f7",
           "scope": "Build47: 16 portable formula XCTest and 10 actual CLI/MCP binding cases passed; 7 cases also passed complete LaTeX/MathML interchange and independent presentation identity checks. Native PDF/SwiftMath/pasteboard and physical editing/VoiceOver remain pending."
+        },
+        {
+          "build": 66,
+          "sourceFingerprint": "e2474282eba75ebeefe89d28a9b1ca03b89220e2e71c9fbaee1a6545c0e3656a",
+          "record": "Docs/Evidence/Cloud-FormulaEdits66.json",
+          "scope": "Ordinary, indexed and shadowed radicals, including typed Unicode."
         }
       ]
     },
@@ -6176,6 +6272,12 @@
           "record": "Docs/FormulaTechnology.md",
           "testSource": "Tests/AxiomAppTests/NativeFormulaTypesetterTests.swift",
           "scope": "Four actual native SwiftMath typesetter tests passed and original transparent rendering PNGs were produced. This verifies selected formulas/result and note rendering, not complete structural editing, physical input, visual or accessibility acceptance."
+        },
+        {
+          "build": 66,
+          "sourceFingerprint": "e2474282eba75ebeefe89d28a9b1ca03b89220e2e71c9fbaee1a6545c0e3656a",
+          "record": "Docs/Evidence/Cloud-FormulaEdits66.json",
+          "scope": "Power inserted beside a defined function name."
         }
       ]
     },
@@ -6208,6 +6310,12 @@
           "sourceFingerprint": "86f458fadb8ffa7024d8aa69830c08e543234113cbbbf0cb5d6d459b69c55ee5",
           "record": "Docs/Evidence/Cloud-MatrixInput.json",
           "scope": "Implemented editable dimension shortcuts, matrix comprehensions with separate row and column bindings, and unambiguous bracket operations. Both helpers passed 45/45 input cases, previously 10/45, and 97/97 matrix operations. 72 targeted XCTest methods passed along with 19 collection shape, 10 formula context and 32 lazy control cases per interface."
+        },
+        {
+          "build": 66,
+          "sourceFingerprint": "e2474282eba75ebeefe89d28a9b1ca03b89220e2e71c9fbaee1a6545c0e3656a",
+          "record": "Docs/Evidence/Cloud-FormulaEdits66.json",
+          "scope": "Typed matrix paste and insertion in existing cells."
         }
       ]
     },
@@ -6280,6 +6388,12 @@
           "referenceResults": "Docs/Evidence/Build52-ReferenceResults.json",
           "sourceFingerprint": "d866597f98b300131bd1f17e297737d7f63631b2447ba4cad3282844d1316cf0",
           "scope": "Foreign function declarations and builtin notation preserve scope, literal Markdown code and original cross-line note tests pass. Actual returned imported documents were recomputed in 14 requests per protocol; ten existing editable binding/interchange cases still pass. Not complete syntax/native file or editing acceptance."
+        },
+        {
+          "build": 66,
+          "sourceFingerprint": "e2474282eba75ebeefe89d28a9b1ca03b89220e2e71c9fbaee1a6545c0e3656a",
+          "record": "Docs/Evidence/Cloud-FormulaEdits66.json",
+          "scope": "Structural LaTeX clipboard import and context-aware round trips."
         }
       ]
     },
@@ -6365,6 +6479,12 @@
           "record": "Docs/Evidence/Cloud-Student-cea46e9.json",
           "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52928668157",
           "scope": "The literal Unicode exponent and minus sign survived the native source editor, system save and reopen. The Mac AppKit caret test also passed."
+        },
+        {
+          "build": 66,
+          "sourceFingerprint": "e2474282eba75ebeefe89d28a9b1ca03b89220e2e71c9fbaee1a6545c0e3656a",
+          "record": "Docs/Evidence/Cloud-FormulaEdits66.json",
+          "scope": "Unicode variable boundaries, surrogate and composition checks."
         }
       ]
     },
@@ -6510,6 +6630,14 @@
           "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52914142268",
           "record": "Docs/Evidence/Build64-ActualCIResults.json",
           "scope": "Actual source-specific native tests and relocated helpers pass the retained printed and original stroke fixtures, including observed model candidates and explicit correction math. This is limited fixture coverage; general handwriting, UI and full acceptance remain pending."
+        },
+        {
+          "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52940573415",
+          "sourceCommit": "d47f6f677b335a8c57b00918d9ad853a11a9e798",
+          "sourceFingerprint": "520176416ab826161e9737fa0fb86bb7f324efde5bfc489ef4d5ffb1cf6a057d",
+          "build": 66,
+          "record": "Docs/Evidence/Cloud-Native-d47f6f6.json",
+          "scope": "Six printed inputs across two helpers. 12 recognition and 20 parse/evaluate checks."
         }
       ]
     },
@@ -6671,6 +6799,14 @@
           "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52914142268",
           "record": "Docs/Evidence/Build64-ActualCIResults.json",
           "scope": "Actual source-specific native tests and relocated helpers pass the retained printed and original stroke fixtures, including observed model candidates and explicit correction math. This is limited fixture coverage; general handwriting, UI and full acceptance remain pending."
+        },
+        {
+          "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52940573415",
+          "sourceCommit": "d47f6f677b335a8c57b00918d9ad853a11a9e798",
+          "sourceFingerprint": "520176416ab826161e9737fa0fb86bb7f324efde5bfc489ef4d5ffb1cf6a057d",
+          "build": 66,
+          "record": "Docs/Evidence/Cloud-Native-d47f6f6.json",
+          "scope": "One original stroke case, shared-stroke and explicit formula modes. Each had 2 recognition and 4 mathematical checks. See actual candidate provenance."
         }
       ]
     },
@@ -6741,6 +6877,14 @@
           "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52914142268",
           "record": "Docs/Evidence/Cloud-Build64-Native.json",
           "scope": "Each helper checked an explicit simulated edit from 2/3 to 2/4. No human correction session was certified."
+        },
+        {
+          "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52940573415",
+          "sourceCommit": "d47f6f677b335a8c57b00918d9ad853a11a9e798",
+          "sourceFingerprint": "520176416ab826161e9737fa0fb86bb7f324efde5bfc489ef4d5ffb1cf6a057d",
+          "build": 66,
+          "record": "Docs/Evidence/Cloud-Native-d47f6f6.json",
+          "scope": "Two candidate-preserving programmatic correction checks. Physical editing remains pending."
         }
       ]
     },
@@ -7110,6 +7254,14 @@
           "sourceFingerprint": "8b9d4164786becb165c4890c961cda2209b311ca5b4f2441995f5ff6dbe283a0",
           "record": "Docs/Evidence/Cloud-InstalledGuides66.json",
           "scope": "Indexed, relocatable guide materials and examples. Real installed bundle and network-denied tests are pending for this fingerprint."
+        },
+        {
+          "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52940573415",
+          "sourceCommit": "d47f6f677b335a8c57b00918d9ad853a11a9e798",
+          "sourceFingerprint": "520176416ab826161e9737fa0fb86bb7f324efde5bfc489ef4d5ffb1cf6a057d",
+          "build": 66,
+          "record": "Docs/Evidence/Cloud-Native-d47f6f6.json",
+          "scope": "Relocation and formula calls repeated under calibrated network denial, separate from regular checks."
         }
       ]
     },
@@ -7211,6 +7363,20 @@
           "sha256": "e35501093607a5e5122d2be4da9c349fecba219075a3a6b8e06ee22d802173e8",
           "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52933142628",
           "scope": "Native source field and input composition passed along with system Open, Save and ordered undo and redo."
+        },
+        {
+          "sourceCommit": "506b355e1633a115a0a245347672065078fb8020",
+          "sourceFingerprint": "3660e666069389bacdd74060e66eff3f638ce2aa78c4acdd8c9f9e9c438f72aa",
+          "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52941743467",
+          "record": "Docs/Evidence/Cloud-NativeRun-506b355.json",
+          "build": 66,
+          "scope": "Real keyboard trace, Option-Right, undo and redo through XCUITest."
+        },
+        {
+          "build": 66,
+          "sourceFingerprint": "0ba8651d588fb4035475ee651361f2ee7124d0e31c7b0f5776d4666ef000a768",
+          "record": "Docs/Evidence/Cloud-PointCoordinates66.json",
+          "scope": "Portable keyboard projection arithmetic. The updated focus and inspector assertions require a new native test."
         }
       ]
     },
@@ -7283,6 +7449,14 @@
           "record": "Docs/Evidence/Cloud-Student-92d1709.zip",
           "sha256": "cd5ce91601750d735a8f60422680edec5453b57b2bd6b29ac6cecb9f44bd77c8",
           "scope": "Two actual open windows with disjoint block and document IDs, native undo and redo."
+        },
+        {
+          "sourceCommit": "506b355e1633a115a0a245347672065078fb8020",
+          "sourceFingerprint": "3660e666069389bacdd74060e66eff3f638ce2aa78c4acdd8c9f9e9c438f72aa",
+          "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52941743467",
+          "record": "Docs/Evidence/Cloud-NativeRun-506b355.json",
+          "build": 66,
+          "scope": "Original graph and second document have independent window state, identifiers and persisted content."
         }
       ]
     },
@@ -7336,6 +7510,14 @@
           "record": "Docs/Evidence/Cloud-Student-92d1709.zip",
           "sha256": "cd5ce91601750d735a8f60422680edec5453b57b2bd6b29ac6cecb9f44bd77c8",
           "scope": "XCUITest did not receive the Canvas string value after a real hover. Manual VoiceOver testing remains pending."
+        },
+        {
+          "sourceCommit": "506b355e1633a115a0a245347672065078fb8020",
+          "sourceFingerprint": "3660e666069389bacdd74060e66eff3f638ce2aa78c4acdd8c9f9e9c438f72aa",
+          "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52941743467",
+          "record": "Docs/Evidence/Cloud-NativeRun-506b355.json",
+          "build": 66,
+          "scope": "The readout now contains the correct string but the actual AX dump marks it Disabled. VoiceOver and enabled actions require further testing."
         }
       ]
     },
@@ -7618,13 +7800,21 @@
       "module": "AxiomDocument",
       "source": "Docs/ProductRequirements.md",
       "implementation": "partial",
-      "automatedVerification": "not_run",
+      "automatedVerification": "partial_pass",
       "acceptance": "pending",
       "evidence": [
         {
           "sourceCommit": "ae1f2d95051b0f639657b0f9b7ccbf1aef41d0df",
           "record": "Docs/NativeAutosaveValidation.md",
           "scope": "Open-document edit and Undo autosave path implemented and checker controls separately recorded. Actual native autosave remains unexecuted; final pending and not_run are unchanged."
+        },
+        {
+          "sourceCommit": "506b355e1633a115a0a245347672065078fb8020",
+          "sourceFingerprint": "3660e666069389bacdd74060e66eff3f638ce2aa78c4acdd8c9f9e9c438f72aa",
+          "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52941743467",
+          "record": "Docs/Evidence/Cloud-NativeRun-506b355.json",
+          "build": 66,
+          "scope": "Four SHA-256 checked file observations, an open window disable and undo without manual save. Reopened and both adapters agreed."
         }
       ]
     },
@@ -8004,6 +8194,14 @@
           "sourceFingerprint": "da92b1c6262bb554360cada83b8545f824107f817f7bf8b25c9cd5b6a8283517",
           "record": "Docs/Evidence/Cloud-SVGDiscovery65.json",
           "scope": "Both portable SVG byte-preservation flows passed. Actual AppKit raster and scale checks require the combined Mac run."
+        },
+        {
+          "sourceCommit": "506b355e1633a115a0a245347672065078fb8020",
+          "sourceFingerprint": "3660e666069389bacdd74060e66eff3f638ce2aa78c4acdd8c9f9e9c438f72aa",
+          "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52941743467",
+          "record": "Docs/Evidence/Cloud-NativeRun-506b355.json",
+          "build": 66,
+          "scope": "AppKit decoded the original SVG, 36 interior probes at each of 1x and 2x had zero maximum channel error against a separate PNG input. No UI import inferred."
         }
       ]
     },
@@ -8096,6 +8294,14 @@
           "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52936835735",
           "record": "Docs/Evidence/Cloud-NativeRun-92d1709.json",
           "scope": "PNG-to-PDF, multipage PDF, graph PDF and pagination through CLI and MCP."
+        },
+        {
+          "sourceCommit": "506b355e1633a115a0a245347672065078fb8020",
+          "sourceFingerprint": "3660e666069389bacdd74060e66eff3f638ce2aa78c4acdd8c9f9e9c438f72aa",
+          "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52941743467",
+          "record": "Docs/Evidence/Cloud-NativeRun-506b355.json",
+          "build": 66,
+          "scope": "12 native format exchanges across PNG and PDF inputs, graphs and pagination."
         }
       ]
     },
@@ -8140,6 +8346,14 @@
           "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52936835735",
           "record": "Docs/Evidence/Cloud-NativeRun-92d1709.json",
           "scope": "Original asset PNG and graph PNG exports, native output pixels in both helper orders."
+        },
+        {
+          "sourceCommit": "506b355e1633a115a0a245347672065078fb8020",
+          "sourceFingerprint": "3660e666069389bacdd74060e66eff3f638ce2aa78c4acdd8c9f9e9c438f72aa",
+          "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52941743467",
+          "record": "Docs/Evidence/Cloud-NativeRun-506b355.json",
+          "build": 66,
+          "scope": "Image and graph outputs read back on Mac in both helper orders."
         }
       ]
     },
@@ -9216,6 +9430,14 @@
           "record": "Docs/Evidence/Cloud-Student-92d1709.zip",
           "sha256": "cd5ce91601750d735a8f60422680edec5453b57b2bd6b29ac6cecb9f44bd77c8",
           "scope": "Five native offline AVAudioEngine and CoreText tests passed. Physical listening was not attempted."
+        },
+        {
+          "sourceCommit": "506b355e1633a115a0a245347672065078fb8020",
+          "sourceFingerprint": "3660e666069389bacdd74060e66eff3f638ce2aa78c4acdd8c9f9e9c438f72aa",
+          "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52941743467",
+          "record": "Docs/Evidence/Cloud-NativeRun-506b355.json",
+          "build": 66,
+          "scope": "All five AVAudioEngine offline and layout methods executed. No speaker or listening acceptance."
         }
       ]
     }
@@ -9224,11 +9446,11 @@
     "build": 66,
     "branch": "codex/cloud-computation-20261231",
     "restoredCommit": "1d0745ae81c70933db1561661dfa92bdc8ed5745",
-    "implementationParent": "d9f98b4bf2f30c69dacb695775a1e6b414c73c04",
+    "implementationParent": "0b8c18459b12e37c28440a25a05f319bf01ce05e",
     "continuation": "Docs/DevelopmentProgress.md",
     "verificationRecord": "Docs/Build66Integration.json",
-    "validation": "The Help menu opens a native searchable guide with grouped topics, local links, literal source blocks and independent editable copies of both example documents. A copy receives a new document and revision identity, keeps internal block references and refuses an existing destination. Linux executed 32 XCTest methods, 8 Swift Testing methods, nine installer controls and 11 live operations per helper.",
-    "ciStatus": "This local source has no Mac or physical acceptance yet. Read the latest source-specific links in Docs/DevelopmentProgress.md.",
+    "validation": "Verified PR 2 original core, native and native format hashes. Native XML, 54 reference suites, both helpers and both network policies were read back.",
+    "ciStatus": "PR 2 failed on the old point UI. The independent 506b355 run passed. Follow 52945996033 for the new UI build.",
     "sourceIdentity": "Actual sourceCommit and sourceFingerprint are recorded by the executing CI tools; neither is invented before the integration commit.",
     "releaseStatus": "Blocked; all 358 original requirements remain pending final acceptance.",
     "latestActualNativeMultiwindow": {
@@ -9352,9 +9574,9 @@
       "geometryHistoricalRun": "https://github.com/airanluo-dot/Axiom/actions/runs/52938364155",
       "autosaveControlResults": "Docs/Evidence/Cloud-AutosaveControls65.json"
     },
-    "sourceFingerprint": "3a62487ef5755d0b3b35d71178aa90b3bc2b60c24180d17b106ca21ab4057998",
-    "moduleReferenceResults": "Docs/Evidence/Cloud-GuideReader66.json",
-    "previousCI": "https://github.com/airanluo-dot/Axiom/actions/runs/52936835735",
-    "previousCIResults": "Docs/Evidence/Cloud-Student-92d1709.zip"
+    "sourceFingerprint": "856cd1d0d78683f013fad76ceacb16a7a6031553217341df5211c6aa4d74d71c",
+    "moduleReferenceResults": "Docs/Evidence/Cloud-PointCoordinates66.json",
+    "previousCI": "https://github.com/airanluo-dot/Axiom/actions/runs/52940573415",
+    "previousCIResults": "Docs/Evidence/Cloud-Native-d47f6f6.json"
   }
 }
