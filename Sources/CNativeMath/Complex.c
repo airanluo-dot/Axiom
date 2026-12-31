@@ -25,6 +25,48 @@ static int zero_complex(double complex value)
     return creal(value) == 0 && cimag(value) == 0;
 }
 
+/* Some platform ctanh implementations return a zero imaginary component
+ * once the real part rounds to +/-1, although the imaginary part can remain
+ * representable for hundreds of further binary exponents. For |x| > 20 use
+ * the exact exponentially scaled identity, with d = exp(-|x|):
+ *   Re = sign(x) (1-d^4)/(1+d^4+2*d^2*cos(2*y))
+ *   Im = 4*d^2*sin(y)*cos(y)/(1+d^4+2*d^2*cos(2*y)).
+ * Separate sin/cos calls avoid overflowing 2*y; multiplying by d twice avoids
+ * underflowing d^2 before the numerator's factor of up to two is applied.
+ * All real transcendental operations still use the platform math runtime.
+ * The ordinary range, branch poles and signed zero at the origin use ctanh.
+ */
+static double complex scaled_tanh(double complex value)
+{
+    const double x = creal(value), y = cimag(value);
+    if (fabs(x) <= 20) return ctanh(value);
+    const double sine = sin(y), cosine = cos(y), decay = exp(-fabs(x));
+    const double squared_decay = decay * decay;
+    const double fourth_decay = squared_decay * squared_decay;
+    const double denominator = 1.0 + fourth_decay
+        + (2.0 * squared_decay) * (cosine * cosine - sine * sine);
+    const double real = copysign((1.0 - fourth_decay) / denominator, x);
+    const double imaginary = ((4.0 * sine * cosine * decay) * decay) / denominator;
+    return make_complex(real, imaginary);
+}
+
+/* Reduce a large finite argument before entering the platform inverse:
+ *   atanh(z) = atanh(1/z) + sign(Im z) * i*pi/2, |z| > 1.
+ * This is an exact principal-branch identity, not an asymptotic truncation.
+ * It prevents the large-argument catanh path from discarding Re(1/z), and
+ * keeps the small-argument, log1p-style path in the mature native runtime.
+ * Signed imaginary zero chooses the correct side of the real-axis cut.
+ */
+static double complex scaled_atanh(double complex value)
+{
+    if (fmax(fabs(creal(value)), fabs(cimag(value))) < 0x1p28)
+        return catanh(value);
+    const double half_pi = 0x1.921fb54442d18p+0;
+    const double complex reduced = catanh(1.0 / value);
+    return make_complex(creal(reduced),
+                        cimag(reduced) + copysign(half_pi, cimag(value)));
+}
+
 /* The standard library has no sech/csch entry points. Use its cosh/sinh and
  * complex division in the ordinary range. Beyond |Re z| > 20 factor out the
  * growing exponential, so even subnormal representable reciprocals survive.
@@ -99,19 +141,19 @@ AxiomNativeStatus axiom_complex_hyperbolic(AxiomComplexFunction operation,
     switch (operation) {
     case AXIOM_COMPLEX_SINH: result = csinh(value); break;
     case AXIOM_COMPLEX_COSH: result = ccosh(value); break;
-    case AXIOM_COMPLEX_TANH: result = ctanh(value); break;
+    case AXIOM_COMPLEX_TANH: result = scaled_tanh(value); break;
     case AXIOM_COMPLEX_SECH: result = reciprocal_hyperbolic(value, 0); break;
     case AXIOM_COMPLEX_CSCH:
         if (zero_complex(value)) return AXIOM_NATIVE_DOMAIN;
         result = reciprocal_hyperbolic(value, 1); break;
     case AXIOM_COMPLEX_COTH:
         if (zero_complex(value)) return AXIOM_NATIVE_DOMAIN;
-        result = 1.0 / ctanh(value); break;
+        result = 1.0 / scaled_tanh(value); break;
     case AXIOM_COMPLEX_ASINH: result = casinh(value); break;
     case AXIOM_COMPLEX_ACOSH: result = cacosh(value); break;
     case AXIOM_COMPLEX_ATANH:
         if (fabs(real) == 1 && imaginary == 0) return AXIOM_NATIVE_DOMAIN;
-        result = catanh(value); break;
+        result = scaled_atanh(value); break;
     case AXIOM_COMPLEX_ASECH:
     case AXIOM_COMPLEX_ACSCH:
     case AXIOM_COMPLEX_ACOTH: {
@@ -126,7 +168,7 @@ AxiomNativeStatus axiom_complex_hyperbolic(AxiomComplexFunction operation,
         } else {
             result = operation == AXIOM_COMPLEX_ASECH ? cacosh(reciprocal)
                    : operation == AXIOM_COMPLEX_ACSCH ? casinh(reciprocal)
-                   : catanh(reciprocal);
+                   : scaled_atanh(reciprocal);
         }
         break;
     }

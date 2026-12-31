@@ -1,0 +1,142 @@
+{
+  "schemaVersion": 1,
+  "sourceCommit": "632438bce975256b9b384708d597e38802d0c3c0",
+  "sourceFingerprint": "ae5e3cd6379b1e35a3af75b3e6a89b323835f02198c31b3a8113147bf770aad1",
+  "platform": "macOS-27.0.1-arm64-arm-64bit-Mach-O",
+  "nativeBackend": "Darwin libSystem C99 complex",
+  "workflowURL": "https://github.com/airanluo-dot/Axiom/actions/runs/52878383276",
+  "jobURL": "https://github.com/airanluo-dot/Axiom/actions/runs/52878383276/job/163700768335",
+  "artifactID": 18295236459,
+  "artifactMember": "artifacts/complex/ComplexHyperbolicResults.json",
+  "artifactMemberSHA256": "b8585321932acb912ed957abc82b044cc563372759c3ae40d94e227204652d58",
+  "counts": {
+    "nativePassed": 75,
+    "nativeCaseCount": 77,
+    "nativeControlsPassed": 11,
+    "nativeControlCount": 11,
+    "cliPassed": 72,
+    "mcpPassed": 72,
+    "machineCaseCount": 74
+  },
+  "nativeFailures": [
+    {
+      "id": "tanh-small-imaginary-component",
+      "input": {
+        "real": "350",
+        "imaginary": "1",
+        "realHex": "0x1.5e00000000000p+8",
+        "imaginaryHex": "0x1.0000000000000p+0"
+      },
+      "status": 0,
+      "real": 1.0,
+      "imaginary": 0.0,
+      "passed": false
+    },
+    {
+      "id": "atanh-large-finite",
+      "input": {
+        "real": "1e308",
+        "imaginary": "1e308",
+        "realHex": "0x1.1ccf385ebc8a0p+1023",
+        "imaginaryHex": "0x1.1ccf385ebc8a0p+1023"
+      },
+      "status": 0,
+      "real": 0.0,
+      "imaginary": 1.5707963267948966,
+      "passed": false
+    }
+  ],
+  "machineFailures": [
+    {
+      "id": "tanh-small-imaginary-component",
+      "cli": {
+        "ok": true,
+        "result": {
+          "exact": false,
+          "text": "1",
+          "value": {
+            "complex": {
+              "_0": {
+                "imaginary": 0,
+                "real": 1
+              }
+            }
+          }
+        }
+      },
+      "mcp": {
+        "id": "tanh-small-imaginary-component",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"exact\":false,\"text\":\"1\",\"value\":{\"complex\":{\"_0\":{\"imaginary\":0,\"real\":1}}}}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "exact": false,
+            "text": "1",
+            "value": {
+              "complex": {
+                "_0": {
+                  "imaginary": 0,
+                  "real": 1
+                }
+              }
+            }
+          }
+        }
+      },
+      "cliPassed": false,
+      "mcpPassed": false
+    },
+    {
+      "id": "atanh-large-finite",
+      "cli": {
+        "ok": true,
+        "result": {
+          "exact": false,
+          "text": "1.5707963267949i",
+          "value": {
+            "complex": {
+              "_0": {
+                "imaginary": 1.5707963267948966,
+                "real": 0
+              }
+            }
+          }
+        }
+      },
+      "mcp": {
+        "id": "atanh-large-finite",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"exact\":false,\"text\":\"1.5707963267949i\",\"value\":{\"complex\":{\"_0\":{\"imaginary\":1.5707963267948966,\"real\":0}}}}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "exact": false,
+            "text": "1.5707963267949i",
+            "value": {
+              "complex": {
+                "_0": {
+                  "imaginary": 1.5707963267948966,
+                  "real": 0
+                }
+              }
+            }
+          }
+        }
+      },
+      "cliPassed": false,
+      "mcpPassed": false
+    }
+  ],
+  "note": "Faithful extraction from the original Build55 native artifact. Both lost components are already zero at the scalar C ABI, before Swift and JSON serialization. Internal platform-library implementation cause is not inferred."
+}

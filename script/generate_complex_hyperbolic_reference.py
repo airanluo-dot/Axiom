@@ -36,11 +36,27 @@ add('atanh-cut-below','atanh',2,'-0.0','branch',side='imaginary-negative')
 for f in ['tanh','coth']: add(f+'-1000-plus-i',f,1000,1,'range')
 add('tanh-small-imaginary-component','tanh',350,1,'range')
 add('tanh-large-imaginary-argument','tanh',1,'1e308','range')
+for f in ['tanh','coth']:
+ for label,x,y in [('scaled-boundary',math.nextafter(20,math.inf),1),
+                   ('lower-half-plane',350,-1),('negative-real',-350,1),
+                   ('negative-both',-350,-1),('last-subnormal',373,1),
+                   ('scaled-large-angle',350,'1e308')]:
+  add(f+'-'+label,f,x,y,'range')
 for f in ['sinh','cosh']: add(f+'-finite-components-above-real-overflow',f,710.5,1,'range')
 for f in ['sech','csch']:
  for x,y in [(710,1),(-710,-1),(745,1)]: add(f+'-'+str(x),f,x,y,'range')
 for f in ['asinh','acosh','atanh']:
  add(f+'-large-finite',f,'1e308','1e308','range')
+for label,x,y in [('reduction-boundary',2**28,1),
+                  ('before-reduction',math.nextafter(2**28,0),1),
+                  ('large-negative-real','-1e308','1e308'),
+                  ('large-lower-half-plane','1e308','-1e308'),
+                  ('large-negative-both','-1e308','-1e308'),
+                  ('large-unbalanced-real',1,'1e308'),
+                  ('large-unbalanced-imaginary','1e308',1)]:
+ add('atanh-'+label,'atanh',x,y,'range')
+add('atanh-large-cut-above','atanh','1e308',0,'range',side='imaginary-positive')
+add('atanh-large-cut-below','atanh','1e308','-0.0','range',side='imaginary-negative')
 for f in ['sinh','tanh','asinh','atanh']:
  add(f+'-tiny-finite',f,'1e-320','1e-320','range')
 for f in ['asech','acsch','acoth']:

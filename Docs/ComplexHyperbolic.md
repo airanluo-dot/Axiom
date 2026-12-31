@@ -181,3 +181,51 @@ An explicit public C module map fixes incremental visibility of the added ABI;
 the expected-error evaluator call occurs outside XCTUnwrap so required errors
 are checked without XCTest recording them as unexpected unwrap failures.
 Apple ARM64 execution of this new module and physical acceptance still require CI.
+
+## Build 55 Darwin failure and range-reduction repair
+
+The completed [Build 55 native run](https://github.com/airanluo-dot/Axiom/actions/runs/52878383276/job/163700768335)
+ran on macOS 27.0.1 ARM64. Its C reference passed 75/77, and its actual CLI and
+MCP each passed 72/74. The two failing cases already lost a component at the C
+ABI boundary: `tanh(350+i)` returned imaginary zero instead of
+`1.793075702114858e-304`; `atanh(1e308+1e308*i)` returned real zero instead of
+`5e-309`. Both reported success, and the structured CLI/MCP values preserved
+those same zeros. Thus JSON or Swift display formatting is not the first loss.
+The original native receipt is preserved in [the failure record](Evidence/ComplexRangeReduction-Before.json).
+These observations do not establish the internal implementation of libSystem.
+
+The original C source sends those arguments directly to `ctanh`/`catanh` and
+copies `creal`/`cimag` to the scalar outputs. The fixed verifier now also builds
+a developer-only wrapper around the unmodified platform functions; every
+applicable row records those components as hexadecimal binary64 values next
+to the product C ABI result. Actual CLI/MCP responses remain in the same receipt.
+An additional Swift test checks the C adapter, MathValue and Codable roundtrip
+by component bit patterns, including tiny nonzero values and signed zero.
+
+For `|Re z| > 20`, `tanh` now uses the exact exponentially scaled identity with
+`d = exp(-|Re z|)`:
+
+```
+Re tanh(x+i*y) = sign(x)*(1-d^4)/(1+d^4+2*d^2*cos(2*y))
+Im tanh(x+i*y) = 4*d^2*sin(y)*cos(y)/(1+d^4+2*d^2*cos(2*y))
+```
+
+Native `sin`/`cos` reduce the original finite angle, so doubling a huge `y`
+cannot overflow. Multiplying the imaginary numerator by `d` twice preserves
+subnormal values which would be lost by prematurely rounding `d²` to zero.
+The ordinary range still uses `ctanh`; `coth` shares the corrected tangent.
+
+For `max(|Re z|,|Im z|) >= 2^28`, `atanh` uses the exact identity
+`atanh(z) = atanh(1/z) + sign(Im z)*i*pi/2`, including the sign of imaginary
+zero. The platform `catanh` receives the small finite reciprocal instead of
+the large original argument. This is an identity with no omitted series terms;
+the large-input threshold simply confines the adaptation to the problematic
+numerical range. `acoth` shares this adapter when its reciprocal is large.
+
+All 77 original fixed cases and their tolerances remain unchanged. Twenty-one
+additional independent references cover the reduction boundary, conjugate and
+odd symmetries, subnormal outputs, large finite angle reduction and both sides
+of the large real cut. The 500/650-digit mpmath generator remains development
+only. Linux verification of this repair passed 98/98 C cases and 11/11 ABI
+controls; it does not establish that the Darwin failure has been repaired.
+The next source-bound Mac CI must run these same checks and the actual helpers.

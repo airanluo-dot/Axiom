@@ -55,10 +55,34 @@ def run_record(command, **kwargs):
 def native_checks(cases, receipt, directory):
     darwin = platform.system() == 'Darwin'
     binary = directory / ('libAxiomComplexTests.dylib' if darwin else 'libAxiomComplexTests.so')
+    # A scalar-ABI probe of the unmodified platform functions records the first
+    # numerical layer independently from Axiom's range-reduction adapters. This
+    # is developer diagnostics only; it is not compiled into any product target.
+    probe = directory / 'PlatformComplexProbe.c'
+    probe.write_text('''#include <complex.h>
+#include <string.h>
+void axiom_platform_complex_probe(int operation, double x, double y,
+                                 double *real, double *imaginary) {
+    const double components[2] = {x, y};
+    double complex z, result;
+    _Static_assert(sizeof(z) == sizeof(components), "C complex representation");
+    memcpy(&z, components, sizeof(z));
+    switch (operation) {
+    case 0: result = csinh(z); break;
+    case 1: result = ccosh(z); break;
+    case 2: result = ctanh(z); break;
+    case 6: result = casinh(z); break;
+    case 7: result = cacosh(z); break;
+    default: result = catanh(z); break;
+    }
+    *real = creal(result); *imaginary = cimag(result);
+}
+''')
     compiler = shlex.split(os.environ.get('CC', 'clang' if darwin else 'cc'))
     command = compiler + ['-std=c11', '-O2', '-Wall', '-Wextra', '-Werror', '-fPIC',
                           '-dynamiclib' if darwin else '-shared',
                           str(ROOT / 'Sources/CNativeMath/Complex.c'),
+                          str(probe),
                           '-I' + str(ROOT / 'Sources/CNativeMath/include'), '-o', str(binary)]
     if not darwin:
         command += ['-lm']
@@ -69,6 +93,7 @@ def native_checks(cases, receipt, directory):
     receipt['nativeBinarySHA256'] = digest(binary)
     receipt['nativeSourceSHA256'] = digest(ROOT / 'Sources/CNativeMath/Complex.c')
     receipt['nativeHeaderSHA256'] = digest(ROOT / 'Sources/CNativeMath/include/AxiomComplex.h')
+    receipt['platformProbeSourceSHA256'] = digest(probe)
     receipt['nativeUndefinedSymbols'] = run_record(['nm', '-u', str(binary)], cwd=ROOT)
     receipt['nativeLinkage'] = run_record(['otool', '-L', str(binary)] if darwin else ['ldd', str(binary)], cwd=ROOT)
     symbols = receipt['nativeUndefinedSymbols']['stdout']
@@ -83,6 +108,8 @@ def native_checks(cases, receipt, directory):
     address = ctypes.POINTER(ctypes.c_double)
     call.argtypes = [ctypes.c_int, ctypes.c_double, ctypes.c_double, address, address]
     call.restype = ctypes.c_int
+    direct = library.axiom_platform_complex_probe
+    direct.argtypes, direct.restype = call.argtypes, None
     rows = []
     for case in cases:
         real, imaginary = ctypes.c_double(123), ctypes.c_double(456)
@@ -93,8 +120,17 @@ def native_checks(cases, receipt, directory):
             passed = status == expected_status and real.value == 0 and imaginary.value == 0
         else:
             passed = status == 0 and expected_components(case, real.value, imaginary.value)
-        rows.append({'id': case['id'], 'input': case['input'], 'status': status,
-                     'real': real.value, 'imaginary': imaginary.value, 'passed': passed})
+        row = {'id': case['id'], 'input': case['input'], 'status': status,
+               'real': real.value, 'imaginary': imaginary.value,
+               'realHex': real.value.hex(), 'imaginaryHex': imaginary.value.hex(), 'passed': passed}
+        if case['function'] in ['sinh', 'cosh', 'tanh', 'asinh', 'acosh', 'atanh'] and 'expected' in case:
+            direct_real, direct_imaginary = ctypes.c_double(), ctypes.c_double()
+            direct(OPERATIONS.index(case['function']), float(case['input']['real']),
+                   float(case['input']['imaginary']), ctypes.byref(direct_real), ctypes.byref(direct_imaginary))
+            row['unmodifiedPlatform'] = {
+                'realHex': direct_real.value.hex(), 'imaginaryHex': direct_imaginary.value.hex(),
+                'matchesReference': expected_components(case, direct_real.value, direct_imaginary.value)}
+        rows.append(row)
     controls = []
     for operation, x, y in [(1, math.inf, 1), (1, 1, math.nan), (1, -math.inf, 0), (999, 1, 1)]:
         real, imaginary = ctypes.c_double(123), ctypes.c_double(456)

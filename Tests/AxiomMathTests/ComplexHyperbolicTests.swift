@@ -78,6 +78,35 @@ final class ComplexHyperbolicTests: XCTestCase {
         try assertCases(["range"])
     }
 
+    func testTinyComponentsAndSignedZeroSurviveSwiftAndCodable() throws {
+        for (name, input) in [
+            ("tanh", ComplexNumber(real: 350, imaginary: 1)),
+            ("tanh", ComplexNumber(real: -350, imaginary: -1)),
+            ("atanh", ComplexNumber(real: 1e308, imaginary: 1e308)),
+            ("atanh", ComplexNumber(real: -1e308, imaginary: -1e308)),
+            ("atanh", ComplexNumber(real: 1e308, imaginary: -0.0)),
+            ("tanh", ComplexNumber(real: 350, imaginary: -0.0)),
+            ("tanh", ComplexNumber(real: -0.0, imaginary: -0.0))
+        ] {
+            let native = try XCTUnwrap(NativeComplexHyperbolic.applyIfSupported(name, to: input))
+            let evaluated = try MathEngine().evaluate("\(name)(z)", bindings: ["z": .complex(input)])
+            let engine = try XCTUnwrap(evaluated.complexValue)
+            let restored = try JSONDecoder().decode(MathValue.self, from: JSONEncoder().encode(evaluated))
+            let decoded = try XCTUnwrap(restored.complexValue)
+            for actual in [engine, decoded] {
+                XCTAssertEqual(actual.real.bitPattern, native.real.bitPattern, name)
+                XCTAssertEqual(actual.imaginary.bitPattern, native.imaginary.bitPattern, name)
+            }
+            if input.imaginary != 0 {
+                XCTAssertNotEqual(engine.real, 0, name)
+                XCTAssertNotEqual(engine.imaginary, 0, name)
+            } else if name == "tanh" {
+                XCTAssertEqual(native.imaginary.sign, input.imaginary.sign)
+                if input.real == 0 { XCTAssertEqual(native.real.sign, input.real.sign) }
+            }
+        }
+    }
+
     func testPolesAndUnrepresentableNonzeroValuesHaveExplicitDiagnostics() throws {
         try assertCases(["diagnostic"])
         for value in [ComplexNumber(real: .infinity, imaginary: 1),
