@@ -10637,14 +10637,13 @@
     }
   ],
   "developmentCheckpoint": {
-    "build": 69,
+    "build": 70,
     "branch": "codex/cloud-computation-20261231",
     "restoredCommit": "1d0745ae81c70933db1561661dfa92bdc8ed5745",
-    "implementationParent": "7b954eb5bd23566e0e222d838238f29d1815e595",
+    "implementationParent": "4885f31586951635b90b37b3c8de38204666c9c4",
     "continuation": "Docs/DevelopmentProgress.md",
-    "verificationRecord": "Docs/Evidence/Cloud-clean69-Results.json",
-    "validation": "A centered similarity can have an unrepresentable translation and still yield finite coordinates. Stored documents and shared construction operations now preserve the offset until the final projection. Circle radii use one projection of the complete scaled length. The 12 fixed CLI and MCP cases improved from 7/12 to 12/12 per helper. Nine failures in 156 selected methods were reproduced before the change. All original methods and four additional endpoint, rotation, norm and true-underflow checks now pass.",
-    "ciStatus": "This local source has no Mac or physical acceptance yet. Read the latest source-specific links in Docs/DevelopmentProgress.md.",
+    "validation": "Build 70 source selected for verification. Read new runs and receipts separately from prior source results.",
+    "ciStatus": "Clean portable verification and the integration PR will record actual outcomes separately. Earlier runs do not verify this source.",
     "sourceIdentity": "Actual sourceCommit and sourceFingerprint are recorded by the executing CI tools; neither is invented before the integration commit.",
     "releaseStatus": "Blocked; all 358 original requirements remain pending final acceptance.",
     "latestActualNativeMultiwindow": {
@@ -10768,7 +10767,7 @@
       "geometryHistoricalRun": "https://github.com/airanluo-dot/Axiom/actions/runs/52938364155",
       "autosaveControlResults": "Docs/Evidence/Cloud-AutosaveControls65.json"
     },
-    "sourceFingerprint": "da9fcee2309b726283864372836c470e08a2c425bd2d1f03db2dfac33bd563bd",
+    "sourceFingerprint": "d2394c47b9be60f3a181dcacb730bce389cb4b10e0c5db6b9e9f306353082656",
     "moduleReferenceResults": "Docs/Evidence/Cloud-AffineFinal69.json",
     "previousCI": "https://github.com/airanluo-dot/Axiom/actions/runs/52966194388",
     "previousCIResults": "Docs/Evidence/Cloud-Native-d47f6f6.json",
@@ -10800,7 +10799,6 @@
     "publicationPolicy": "beta-trial",
     "fullAcceptanceRequiredForTrial": false,
     "previousHostCIResults": "Docs/Evidence/Cloud-AppHost-ab1f004.json",
-    "currentRun": "https://github.com/airanluo-dot/Axiom/actions/runs/52976879480",
     "finder": {
       "implementationSource": "3a32d82eea3cacac756150c7e1b5911eb3a7640e",
       "proofCommit": "d75e759a4be6e0b18ede72d363a6a3ebfd0e38e7",
@@ -10842,6 +10840,8 @@
       "ownedChildControlsPassed": 4,
       "timeoutStillFails": true,
       "integratedVerification": "not-run"
-    }
+    },
+    "priorPortableVerification": "Docs/Evidence/Cloud-clean69-Results.json",
+    "priorRun": "https://github.com/airanluo-dot/Axiom/actions/runs/52976879480"
   }
 }

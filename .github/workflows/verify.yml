@@ -240,7 +240,7 @@ jobs:
           retention-days: 14
   native:
     # Independent platform checks share no portable job outputs. Queue the Mac
-    # job immediately; both jobs remain required evidence for acceptance.
+    # job immediately and report each platform separately.
     runs-on: xcode-27
     # The actual student XCUITest also compiles a separate debug test bundle.
     timeout-minutes: 110
@@ -437,6 +437,31 @@ jobs:
       - name: Isolate packaged handwriting failures and retain stopped stacks
         if: ${{ !cancelled() && steps.distribution.outcome == 'success' }}
         run: python3 script/diagnose_native_handwriting.py dist/Axiom.app --output artifacts/handwriting-diagnostics
+      - name: Preserve installer and offline results before the long UI workflows
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: Axiom-native-package-reports-${{ github.sha }}
+          path: |
+            artifacts/debug-launch/
+            artifacts/distribution/
+            artifacts/native-bundle/RelocationResults.json
+            artifacts/native-offline/relocation/*.json
+            artifacts/native-offline/recognition/*.json
+            artifacts/formula-recognition-bundle/Results.json
+            artifacts/handwriting-diagnostics/Results.json
+            artifacts/native-component-host/*.json
+            artifacts/protocol/ReferenceSuiteResults.json
+            artifacts/protocol/reference-logs/*.log
+            artifacts/native-format-roundtrip/NativeResults.json
+            artifacts/NativeMethods.json
+            artifacts/complex/ComplexHyperbolicResults.json
+            artifacts/complex-matrix-inverse/ReferenceResults.json
+            artifacts/complex-matrix-determinant/ReferenceResults.json
+            artifacts/complex-matrix-unified/ReferenceResults.json
+            artifacts/centered-affine/ReferenceResults.json
+          if-no-files-found: warn
+          retention-days: 14
       - name: Exercise the native student save and reopen workflow
         id: native-student-ui
         if: ${{ !cancelled() && steps.distribution.outcome == 'success' }}

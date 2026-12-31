@@ -1,5 +1,29 @@
 # Axiom development continuation
 
+## Build 70 试用候选
+
+分支 `codex/cloud-computation-20261231`，父提交 `4885f31586951635b90b37b3c8de38204666c9c4`，源码指纹
+`d2394c47b9be60f3a181dcacb730bce389cb4b10e0c5db6b9e9f306353082656`。目标 **Axiom 0.1.0 Beta 1**，标签 `v0.1.0-beta.1`。
+[发布规则](ReleaseValidation.md)以首次公开试用为准，358 项与实体 Mac 体验保留参考。
+安装包、来源、实际签名状态、公开下载和摘要需要分别核对。
+
+Build 69 之后修复 Linux Swift 6.2 编译变长列表归约时的优化器中止，
+把精确的仿射偏移保留至坐标与半径的最终投影。新增复矩阵一致性和几何范围的接口回归，
+在 Linux 常规验证中实际编译 Release 版助手并复算。
+[优化构建](Evidence/Cloud-OptimizedComponents69.json)、
+[复矩阵](Evidence/Cloud-UnifiedInverseControls69.json)、
+[圆与文档坐标](Evidence/Cloud-AffineFinal69.json)和
+[原生界面](Evidence/Cloud-Native-a69bcfd.json)均保留各自的版本与运行记录。
+
+新源码执行 `python3 script/build_native_math.py --check`、`python3 script/verify_swiftmath.py`、
+`python3 script/test_native_math.py`、`python3 script/test_complex_matrix_inverse_native.py`、
+`python3 script/test_polynomial_factor_candidate.py --installed`、`swift test --parallel`，
+再编译两个助手并执行 `python3 script/run_reference_checks.py`。
+优化构建另用 `swift build -c release --product axiom` 和
+`swift build -c release --product axiom-mcp`，通过 `--binary-dir .build/release` 指定实际助手。
+在[原 PR](https://github.com/airanluo-dot/Axiom/pull/1)核对最新合并树和作业。
+Mac 工作流在学生与 Finder 场景开始前另存应用、DMG、ZIP、离线校验及识别的原始报告。
+
 ## AffineFinal69 on `codex/cloud-computation-20261231`, build 69
 
 Parent `7b954eb5bd23566e0e222d838238f29d1815e595`. The source fingerprint is
