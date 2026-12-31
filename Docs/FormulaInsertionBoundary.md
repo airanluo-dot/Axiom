@@ -190,3 +190,17 @@ Linux 先在未修改的编辑器上独立生成了 18 条输入。原始 12 条
 严格 xunit 发现检查。所有原四条失败断言与输入不变。专项 workflow 纳入原新增 operand
 类及 normalized 类，校验两项新增方法实际执行，同时保留原 helper/旧上下文诊断。
 合并源码的这次运行尚未执行完；不能把旧 002 的通过结果称作本次 cloud 源码结果。
+
+### 最新 cloud 基线的测试准备失败
+
+`2e3f09541bd62fdcd7846d5ecd8af6356b903b77` /
+[run 52946057921](https://github.com/airanluo-dot/Axiom/actions/runs/52946057921)
+实际测试编译失败：新增控制方法用 `Rational(value: Int)`，现有类型没有此重载。
+这不是产品数学失败：XCTest 0 次，18 个新接口请求 0 次；独立原 context 脚本仍各 10/10。
+原始失败步骤、来源、缺生成文件结果及有效 RunSummary 保存至
+`Docs/Evidence/FormulaInsertion-CloudSetup/`。
+
+下一基线仅将三个原期望 9、3、9 明确标注为 `MathValue.exact`，不改变数值、输入或断言。
+四条规范化尾部固定用例完全不变，产品 Sources 仍须与 c49e3e1 相同。
+摘要步骤另把 stdout/stderr 合入同一管道，保留失败退出状态，防止长 JSON 的日志块间
+插入后续 gate 错误信息；原始此轮日志不改写，不伪造缺失的数学执行。
