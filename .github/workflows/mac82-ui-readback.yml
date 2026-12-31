@@ -1,0 +1,27 @@
+name: Verify selected Mac UI captures and original XCTest attachments
+on:
+  push:
+    branches: [codex/mac82-ui-readback-20270101]
+    paths:
+      - '.github/workflows/mac82-ui-readback.yml'
+      - 'script/read_native_ui_subset.py'
+      - 'script/native_ui_readback.json'
+permissions:
+  actions: read
+  contents: read
+jobs:
+  readback:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - name: Verify original digests, select UI packets and saved documents
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 script/read_native_ui_subset.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: Axiom-verified-ui-selection-${{ github.sha }}
+          path: artifacts/verified-ui-selection/
+          if-no-files-found: error
+          retention-days: 14
