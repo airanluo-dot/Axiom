@@ -126,7 +126,8 @@ def main():
                             "skipped": sum(any(e.tag == "skipped" for e in c) for c in cases)})
                     except ET.ParseError:
                         emit("AXIOM_TEXT", {**item, "text": text[-240000:], "printedTailOnly": len(text) > 240000})
-                elif any(word in Path(info.filename).name for word in ("test-without", "xcresult", "raster", "result", "launch")):
+                elif (any(word in Path(info.filename).name for word in ("test-without", "xcresult", "raster", "result", "launch"))
+                      or (info.filename.startswith("artifacts/native-student-ui/Attachments/") and info.filename.endswith(".txt"))):
                     emit("AXIOM_TEXT", {**item, "text": text[-240000:], "printedTailOnly": len(text) > 240000})
         index["artifacts"].append(record)
     index["readerSucceeded"] = True
