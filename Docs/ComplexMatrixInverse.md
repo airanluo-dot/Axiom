@@ -8,11 +8,12 @@ native macOS execution and final product acceptance remain separate.
 The isolated branch starts at strict source
 0b2982df582207385ac7de4a5a5e7892cd1fbda2.
 The before checkpoint adds only fixed tests, independent reference tooling and
-this record. It does not change the shared matrix engine. The permanent before run below is
-bound to its exact source, binary and adjacent-resource hashes.
+this record. It does not change the shared matrix engine. Both actual before and
+after runs below are bound to their exact source, binary and adjacent-resource
+hashes; the after source is an isolated implementation checkpoint.
 
-The existing matrix value accepts complex scalars, but
-`NumericalFunctionBridge.realMatrix` rejects a nonzero imaginary part before inverse
+Before the fix the matrix value accepted complex scalars, but
+`NumericalFunctionBridge.realMatrix` rejected a nonzero imaginary part before inverse
 dispatch. The actual unchanged-product CLI/MCP baseline has now reproduced this limitation.
 Ordinary real exact and numerical paths already have independent references;
 general native eigenpairs and SVD already use Accelerate and are not replaced.
@@ -90,12 +91,16 @@ Exact denominator LCMs and a conservative Hadamard bit bound reserve at most
 integers retain 100000 decimal digits plus a numerator sign, and aggregate
 canonical input bit lengths are bounded by 2^24. These explicit work/memory
 limits do not relabel a valid matrix as singular. Existing cancellation is
-checked before and after the bounded in-process native call.
+checked before and after the bounded in-process native call. The synchronous
+FLINT call has no mid-call cooperative cancellation hook; these work/memory
+reservations are not a claim about measured cancellation latency.
 
 Exact rank does not use a floating threshold. The requested tolerance instead
 checks both products of the actual returned binary64 inverse against identity,
 using exact-bit rational infinity norms and the scale
-`max(1, ||R(A)||infinity * ||R(B)||infinity)`. A failed rounded residual is a
+`max(1, ||R(A)||infinity * ||R(B)||infinity)`. For diagonal inputs, each 2x2
+direct-sum block must meet this bound separately, which is at least as strict
+as the whole-matrix bound. A failed rounded residual is a
 non-convergence error. Each nonzero projected component must remain finite and
 nonzero, so genuine output overflow or underflow is an explicit range error.
 
@@ -172,3 +177,38 @@ reference. Both the portable and Mac lanes run this ABI checker independently
 of the CLI and MCP reference suite. The original failure and separate
 pre-integration boundary failures remain archived with the source-specific
 reports. Results from different sources are not interchangeable.
+
+## Actual isolated after result
+
+Source `9306d64a8191e8dbd9fb091a83b5218b861ad94f`, fingerprint `a3ba1b0670ddc6b50a7d49645874fd4779f00f6d28dd419a2fc6250456cf9330`.
+Run [52974675268](https://github.com/airanluo-dot/Axiom/actions/runs/52974675268),
+job `164018878787`, Linux x86_64 / Swift 6.2 / Build 68. Dependency verification,
+SwiftMath/version checks, actual C compilation, both helper builds and the
+strict evidence collector succeeded. Source and worktree checks remained clean.
+
+All 32 selected XCTest methods passed, with zero failures and zero skips:
+11 unchanged complex-inverse methods, 2 new boundary methods, 7 retained matrix
+bridge methods, 4 matrix-expression methods, 6 matrix-range methods and 2 small-eigen
+methods. The frozen protocol cases passed **32/32 through CLI and 32/32 through MCP**,
+with their original zero-ULP comparisons. Original matrix-operation 97/97,
+matrix-range 124/124, small-eigen 20/20 and lazy-control 32/32 also passed per
+interface. All reference/collector verification-issue arrays are empty.
+
+The actual product C ABI passed **42/42** mathematical and failure-contract
+checks. Its loaded `fmpq_mat_inv` and `fmpq_mat_mul` symbols resolve to the
+installed locked FLINT 3.6.0 library; GMP and MPFR symbol paths and binary hashes
+are also recorded. The before/after dictionary of ten frozen fixture, checker
+and test SHA256 values is identical. The two additional boundary tests and the
+explicitly upgraded original inverse capability assertion have separate hashes.
+
+Complete original job logs, CLI/MCP requests and responses, raw XML and the
+consolidated source-bound receipt are retained under
+`Evidence/ComplexMatrixInverse-After*`. The native-ABI parsed copy is labelled
+as a decoded object; its original artifact-byte SHA256 is separately preserved.
+The after artifact is `18333379841`, SHA256
+`04d906a23c98096014befd24e0b903efd8e6c1fd6f70318c97809d7ff3f7a2d8`.
+
+This is verification of the isolated source above. A different parallel inverse
+implementation or a later integration does not inherit this result. Native App,
+Darwin linkage/execution, complete matrix coverage and final acceptance remain
+unverified here. MAT-008 is not fully accepted by this checkpoint.

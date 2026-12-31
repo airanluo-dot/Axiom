@@ -1,0 +1,4804 @@
+{
+  "schemaVersion": 1,
+  "startedAt": "2026-12-31T13:42:06.357701+00:00",
+  "sourceCommit": "9306d64a8191e8dbd9fb091a83b5218b861ad94f",
+  "sourceFingerprint": "a3ba1b0670ddc6b50a7d49645874fd4779f00f6d28dd419a2fc6250456cf9330",
+  "worktreeChanges": [],
+  "system": "Linux",
+  "architecture": "x86_64",
+  "caseCount": 32,
+  "binaryDirectory": "/__w/Axiom/Axiom/.build/x86_64-unknown-linux-gnu/debug",
+  "scriptSHA256": "5207e4e934f6a6df79dc30153a8035cc536113d63e76e51c4ef73031227a26c4",
+  "fixtureSHA256": "c03baf03ef50b0ef695ab6aecabce3ba0d488fed9db435d50a87b2bdf4719504",
+  "results": [
+    {
+      "id": "imaginary-unit-scalar",
+      "requirements": [
+        "MAT-008"
+      ],
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "inverse(matrix([[i]]))"
+        }
+      },
+      "reference": "Independent Gaussian-rational Laplace cofactors; both products with the original matrix are checked exactly.",
+      "sourceValues": [
+        [
+          [
+            "0",
+            "1"
+          ]
+        ]
+      ],
+      "sourceArithmetic": "exact-rational-components",
+      "expected": {
+        "kind": "inverse",
+        "exact": false,
+        "power": 1,
+        "maximumULPs": 0
+      },
+      "CLI": {
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "ok": true,
+          "result": {
+            "exact": false,
+            "text": "matrix([[-1i]])",
+            "value": {
+              "matrix": {
+                "_0": {
+                  "values": [
+                    [
+                      {
+                        "complex": {
+                          "_0": {
+                            "imaginary": -1,
+                            "real": 0
+                          }
+                        }
+                      }
+                    ]
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
+      "MCP": {
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "id": "imaginary-unit-scalar",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"exact\":false,\"text\":\"matrix([[-1i]])\",\"value\":{\"matrix\":{\"_0\":{\"values\":[[{\"complex\":{\"_0\":{\"imaginary\":-1,\"real\":0}}}]]}}}}",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "exact": false,
+              "text": "matrix([[-1i]])",
+              "value": {
+                "matrix": {
+                  "_0": {
+                    "values": [
+                      [
+                        {
+                          "complex": {
+                            "_0": {
+                              "imaginary": -1,
+                              "real": 0
+                            }
+                          }
+                        }
+                      ]
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "independentInverse": [
+        [
+          [
+            "0",
+            "-1"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "one-plus-i-scalar",
+      "requirements": [
+        "MAT-008"
+      ],
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "inverse(matrix([[1+i]]))"
+        }
+      },
+      "reference": "Independent Gaussian-rational Laplace cofactors; both products with the original matrix are checked exactly.",
+      "sourceValues": [
+        [
+          [
+            "1",
+            "1"
+          ]
+        ]
+      ],
+      "sourceArithmetic": "exact-rational-components",
+      "expected": {
+        "kind": "inverse",
+        "exact": false,
+        "power": 1,
+        "maximumULPs": 0
+      },
+      "CLI": {
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "ok": true,
+          "result": {
+            "exact": false,
+            "text": "matrix([[0.5 - 0.5i]])",
+            "value": {
+              "matrix": {
+                "_0": {
+                  "values": [
+                    [
+                      {
+                        "complex": {
+                          "_0": {
+                            "imaginary": -0.5,
+                            "real": 0.5
+                          }
+                        }
+                      }
+                    ]
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
+      "MCP": {
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "id": "one-plus-i-scalar",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"exact\":false,\"text\":\"matrix([[0.5 - 0.5i]])\",\"value\":{\"matrix\":{\"_0\":{\"values\":[[{\"complex\":{\"_0\":{\"imaginary\":-0.5,\"real\":0.5}}}]]}}}}",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "exact": false,
+              "text": "matrix([[0.5 - 0.5i]])",
+              "value": {
+                "matrix": {
+                  "_0": {
+                    "values": [
+                      [
+                        {
+                          "complex": {
+                            "_0": {
+                              "imaginary": -0.5,
+                              "real": 0.5
+                            }
+                          }
+                        }
+                      ]
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "independentInverse": [
+        [
+          [
+            "1/2",
+            "-1/2"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "imaginary-diagonal",
+      "requirements": [
+        "MAT-008"
+      ],
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "expression": "matrix([[i,0],[0,1]])",
+          "op": "inverse"
+        }
+      },
+      "reference": "Independent Gaussian-rational Laplace cofactors; both products with the original matrix are checked exactly.",
+      "sourceValues": [
+        [
+          [
+            "0",
+            "1"
+          ],
+          [
+            "0",
+            "0"
+          ]
+        ],
+        [
+          [
+            "0",
+            "0"
+          ],
+          [
+            "1",
+            "0"
+          ]
+        ]
+      ],
+      "sourceArithmetic": "exact-rational-components",
+      "expected": {
+        "kind": "inverse",
+        "exact": false,
+        "power": 1,
+        "maximumULPs": 0
+      },
+      "CLI": {
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "ok": true,
+          "result": {
+            "arithmetic": "binary64-real-or-complex",
+            "exact": false,
+            "text": "matrix([[-1i, 0], [0, 1]])",
+            "value": {
+              "matrix": {
+                "_0": {
+                  "values": [
+                    [
+                      {
+                        "complex": {
+                          "_0": {
+                            "imaginary": -1,
+                            "real": 0
+                          }
+                        }
+                      },
+                      {
+                        "complex": {
+                          "_0": {
+                            "imaginary": 0,
+                            "real": 0
+                          }
+                        }
+                      }
+                    ],
+                    [
+                      {
+                        "complex": {
+                          "_0": {
+                            "imaginary": 0,
+                            "real": 0
+                          }
+                        }
+                      },
+                      {
+                        "complex": {
+                          "_0": {
+                            "imaginary": 0,
+                            "real": 1
+                          }
+                        }
+                      }
+                    ]
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
+      "MCP": {
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "id": "imaginary-diagonal",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"arithmetic\":\"binary64-real-or-complex\",\"exact\":false,\"text\":\"matrix([[-1i, 0], [0, 1]])\",\"value\":{\"matrix\":{\"_0\":{\"values\":[[{\"complex\":{\"_0\":{\"imaginary\":-1,\"real\":0}}},{\"complex\":{\"_0\":{\"imaginary\":0,\"real\":0}}}],[{\"complex\":{\"_0\":{\"imaginary\":0,\"real\":0}}},{\"complex\":{\"_0\":{\"imaginary\":0,\"real\":1}}}]]}}}}",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "arithmetic": "binary64-real-or-complex",
+              "exact": false,
+              "text": "matrix([[-1i, 0], [0, 1]])",
+              "value": {
+                "matrix": {
+                  "_0": {
+                    "values": [
+                      [
+                        {
+                          "complex": {
+                            "_0": {
+                              "imaginary": -1,
+                              "real": 0
+                            }
+                          }
+                        },
+                        {
+                          "complex": {
+                            "_0": {
+                              "imaginary": 0,
+                              "real": 0
+                            }
+                          }
+                        }
+                      ],
+                      [
+                        {
+                          "complex": {
+                            "_0": {
+                              "imaginary": 0,
+                              "real": 0
+                            }
+                          }
+                        },
+                        {
+                          "complex": {
+                            "_0": {
+                              "imaginary": 0,
+                              "real": 1
+                            }
+                          }
+                        }
+                      ]
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "independentInverse": [
+        [
+          [
+            "0",
+            "-1"
+          ],
+          [
+            "0",
+            "0"
+          ]
+        ],
+        [
+          [
+            "0",
+            "0"
+          ],
+          [
+            "1",
+            "0"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "symmetric-complex-two-by-two",
+      "requirements": [
+        "MAT-008"
+      ],
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "inverse(matrix([[1,i],[i,1]]))"
+        }
+      },
+      "reference": "Independent Gaussian-rational Laplace cofactors; both products with the original matrix are checked exactly.",
+      "sourceValues": [
+        [
+          [
+            "1",
+            "0"
+          ],
+          [
+            "0",
+            "1"
+          ]
+        ],
+        [
+          [
+            "0",
+            "1"
+          ],
+          [
+            "1",
+            "0"
+          ]
+        ]
+      ],
+      "sourceArithmetic": "exact-rational-components",
+      "expected": {
+        "kind": "inverse",
+        "exact": false,
+        "power": 1,
+        "maximumULPs": 0
+      },
+      "CLI": {
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "ok": true,
+          "result": {
+            "exact": false,
+            "text": "matrix([[0.5, -0.5i], [-0.5i, 0.5]])",
+            "value": {
+              "matrix": {
+                "_0": {
+                  "values": [
+                    [
+                      {
+                        "complex": {
+                          "_0": {
+                            "imaginary": 0,
+                            "real": 0.5
+                          }
+                        }
+                      },
+                      {
+                        "complex": {
+                          "_0": {
+                            "imaginary": -0.5,
+                            "real": 0
+                          }
+                        }
+                      }
+                    ],
+                    [
+                      {
+                        "complex": {
+                          "_0": {
+                            "imaginary": -0.5,
+                            "real": 0
+                          }
+                        }
+                      },
+                      {
+                        "complex": {
+                          "_0": {
+                            "imaginary": 0,
+                            "real": 0.5
+                          }
+                        }
+                      }
+                    ]
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
+      "MCP": {
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "id": "symmetric-complex-two-by-two",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"exact\":false,\"text\":\"matrix([[0.5, -0.5i], [-0.5i, 0.5]])\",\"value\":{\"matrix\":{\"_0\":{\"values\":[[{\"complex\":{\"_0\":{\"imaginary\":0,\"real\":0.5}}},{\"complex\":{\"_0\":{\"imaginary\":-0.5,\"real\":0}}}],[{\"complex\":{\"_0\":{\"imaginary\":-0.5,\"real\":0}}},{\"complex\":{\"_0\":{\"imaginary\":0,\"real\":0.5}}}]]}}}}",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "exact": false,
+              "text": "matrix([[0.5, -0.5i], [-0.5i, 0.5]])",
+              "value": {
+                "matrix": {
+                  "_0": {
+                    "values": [
+                      [
+                        {
+                          "complex": {
+                            "_0": {
+                              "imaginary": 0,
+                              "real": 0.5
+                            }
+                          }
+                        },
+                        {
+                          "complex": {
+                            "_0": {
+                              "imaginary": -0.5,
+                              "real": 0
+                            }
+                          }
+                        }
+                      ],
+                      [
+                        {
+                          "complex": {
+                            "_0": {
+                              "imaginary": -0.5,
+                              "real": 0
+                            }
+                          }
+                        },
+                        {
+                          "complex": {
+                            "_0": {
+                              "imaginary": 0,
+                              "real": 0.5
+                            }
+                          }
+                        }
+                      ]
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "independentInverse": [
+        [
+          [
+            "1/2",
+            "0"
+          ],
+          [
+            "0",
+            "-1/2"
+          ]
+        ],
+        [
+          [
+            "0",
+            "-1/2"
+          ],
+          [
+            "1/2",
+            "0"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "hermitian-complex-two-by-two",
+      "requirements": [
+        "MAT-008"
+      ],
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "expression": "matrix([[2,i],[-i,2]])",
+          "op": "inverse"
+        }
+      },
+      "reference": "Independent Gaussian-rational Laplace cofactors; both products with the original matrix are checked exactly.",
+      "sourceValues": [
+        [
+          [
+            "2",
+            "0"
+          ],
+          [
+            "0",
+            "1"
+          ]
+        ],
+        [
+          [
+            "0",
+            "-1"
+          ],
+          [
+            "2",
+            "0"
+          ]
+        ]
+      ],
+      "sourceArithmetic": "exact-rational-components",
+      "expected": {
+        "kind": "inverse",
+        "exact": false,
+        "power": 1,
+        "maximumULPs": 0
+      },
+      "CLI": {
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "ok": true,
+          "result": {
+            "arithmetic": "binary64-real-or-complex",
+            "exact": false,
+            "text": "matrix([[0.666666666666667, -0.333333333333333i], [0.333333333333333i, 0.666666666666667]])",
+            "value": {
+              "matrix": {
+                "_0": {
+                  "values": [
+                    [
+                      {
+                        "complex": {
+                          "_0": {
+                            "imaginary": 0,
+                            "real": 0.6666666666666666
+                          }
+                        }
+                      },
+                      {
+                        "complex": {
+                          "_0": {
+                            "imaginary": -0.3333333333333333,
+                            "real": 0
+                          }
+                        }
+                      }
+                    ],
+                    [
+                      {
+                        "complex": {
+                          "_0": {
+                            "imaginary": 0.3333333333333333,
+                            "real": 0
+                          }
+                        }
+                      },
+                      {
+                        "complex": {
+                          "_0": {
+                            "imaginary": 0,
+                            "real": 0.6666666666666666
+                          }
+                        }
+                      }
+                    ]
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
+      "MCP": {
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "id": "hermitian-complex-two-by-two",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"arithmetic\":\"binary64-real-or-complex\",\"exact\":false,\"text\":\"matrix([[0.666666666666667, -0.333333333333333i], [0.333333333333333i, 0.666666666666667]])\",\"value\":{\"matrix\":{\"_0\":{\"values\":[[{\"complex\":{\"_0\":{\"imaginary\":0,\"real\":0.6666666666666666}}},{\"complex\":{\"_0\":{\"imaginary\":-0.3333333333333333,\"real\":0}}}],[{\"complex\":{\"_0\":{\"imaginary\":0.3333333333333333,\"real\":0}}},{\"complex\":{\"_0\":{\"imaginary\":0,\"real\":0.6666666666666666}}}]]}}}}",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "arithmetic": "binary64-real-or-complex",
+              "exact": false,
+              "text": "matrix([[0.666666666666667, -0.333333333333333i], [0.333333333333333i, 0.666666666666667]])",
+              "value": {
+                "matrix": {
+                  "_0": {
+                    "values": [
+                      [
+                        {
+                          "complex": {
+                            "_0": {
+                              "imaginary": 0,
+                              "real": 0.6666666666666666
+                            }
+                          }
+                        },
+                        {
+                          "complex": {
+                            "_0": {
+                              "imaginary": -0.3333333333333333,
+                              "real": 0
+                            }
+                          }
+                        }
+                      ],
+                      [
+                        {
+                          "complex": {
+                            "_0": {
+                              "imaginary": 0.3333333333333333,
+                              "real": 0
+                            }
+                          }
+                        },
+                        {
+                          "complex": {
+                            "_0": {
+                              "imaginary": 0,
+                              "real": 0.6666666666666666
+                            }
+                          }
+                        }
+                      ]
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "independentInverse": [
+        [
+          [
+            "2/3",
+            "0"
+          ],
+          [
+            "0",
+            "-1/3"
+          ]
+        ],
+        [
+          [
+            "0",
+            "1/3"
+          ],
+          [
+            "2/3",
+            "0"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "zero-real-diagonal-exchange",
+      "requirements": [
+        "MAT-008"
+      ],
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "inverse(matrix([[0,i],[i,0]]))"
+        }
+      },
+      "reference": "Independent Gaussian-rational Laplace cofactors; both products with the original matrix are checked exactly.",
+      "sourceValues": [
+        [
+          [
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "1"
+          ]
+        ],
+        [
+          [
+            "0",
+            "1"
+          ],
+          [
+            "0",
+            "0"
+          ]
+        ]
+      ],
+      "sourceArithmetic": "exact-rational-components",
+      "expected": {
+        "kind": "inverse",
+        "exact": false,
+        "power": 1,
+        "maximumULPs": 0
+      },
+      "CLI": {
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "ok": true,
+          "result": {
+            "exact": false,
+            "text": "matrix([[0, -1i], [-1i, 0]])",
+            "value": {
+              "matrix": {
+                "_0": {
+                  "values": [
+                    [
+                      {
+                        "complex": {
+                          "_0": {
+                            "imaginary": 0,
+                            "real": 0
+                          }
+                        }
+                      },
+                      {
+                        "complex": {
+                          "_0": {
+                            "imaginary": -1,
+                            "real": 0
+                          }
+                        }
+                      }
+                    ],
+                    [
+                      {
+                        "complex": {
+                          "_0": {
+                            "imaginary": -1,
+                            "real": 0
+                          }
+                        }
+                      },
+                      {
+                        "complex": {
+                          "_0": {
+                            "imaginary": 0,
+                            "real": 0
+                          }
+                        }
+                      }
+                    ]
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
+      "MCP": {
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "id": "zero-real-diagonal-exchange",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"exact\":false,\"text\":\"matrix([[0, -1i], [-1i, 0]])\",\"value\":{\"matrix\":{\"_0\":{\"values\":[[{\"complex\":{\"_0\":{\"imaginary\":0,\"real\":0}}},{\"complex\":{\"_0\":{\"imaginary\":-1,\"real\":0}}}],[{\"complex\":{\"_0\":{\"imaginary\":-1,\"real\":0}}},{\"complex\":{\"_0\":{\"imaginary\":0,\"real\":0}}}]]}}}}",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "exact": false,
+              "text": "matrix([[0, -1i], [-1i, 0]])",
+              "value": {
+                "matrix": {
+                  "_0": {
+                    "values": [
+                      [
+                        {
+                          "complex": {
+                            "_0": {
+                              "imaginary": 0,
+                              "real": 0
+                            }
+                          }
+                        },
+                        {
+                          "complex": {
+                            "_0": {
+                              "imaginary": -1,
+                              "real": 0
+                            }
+                          }
+                        }
+                      ],
+                      [
+                        {
+                          "complex": {
+                            "_0": {
+                              "imaginary": -1,
+                              "real": 0
+                            }
+                          }
+                        },
+                        {
+                          "complex": {
+                            "_0": {
+                              "imaginary": 0,
+                              "real": 0
+                            }
+                          }
+                        }
+                      ]
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "independentInverse": [
+        [
+          [
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "-1"
+          ]
+        ],
+        [
+          [
+            "0",
+            "-1"
+          ],
+          [
+            "0",
+            "0"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "dense-complex-three-by-three",
+      "requirements": [
+        "MAT-008"
+      ],
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "expression": "matrix([[1+i,2,0],[0,1-i,1],[i,0,2]])",
+          "op": "inverse"
+        }
+      },
+      "reference": "Independent Gaussian-rational Laplace cofactors; both products with the original matrix are checked exactly.",
+      "sourceValues": [
+        [
+          [
+            "1",
+            "1"
+          ],
+          [
+            "2",
+            "0"
+          ],
+          [
+            "0",
+            "0"
+          ]
+        ],
+        [
+          [
+            "0",
+            "0"
+          ],
+          [
+            "1",
+            "-1"
+          ],
+          [
+            "1",
+            "0"
+          ]
+        ],
+        [
+          [
+            "0",
+            "1"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "2",
+            "0"
+          ]
+        ]
+      ],
+      "sourceArithmetic": "exact-rational-components",
+      "expected": {
+        "kind": "inverse",
+        "exact": false,
+        "power": 1,
+        "maximumULPs": 0
+      },
+      "CLI": {
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "ok": true,
+          "result": {
+            "arithmetic": "binary64-real-or-complex",
+            "exact": false,
+            "text": "matrix([[0.2 - 0.6i, -0.8 + 0.4i, 0.4 - 0.2i], [0.1 + 0.2i, 0.6 + 0.2i, -0.3 - 0.1i], [-0.3 - 0.1i, 0.2 + 0.4i, 0.4 - 0.2i]])",
+            "value": {
+              "matrix": {
+                "_0": {
+                  "values": [
+                    [
+                      {
+                        "complex": {
+                          "_0": {
+                            "imaginary": -0.6,
+                            "real": 0.2
+                          }
+                        }
+                      },
+                      {
+                        "complex": {
+                          "_0": {
+                            "imaginary": 0.4,
+                            "real": -0.8
+                          }
+                        }
+                      },
+                      {
+                        "complex": {
+                          "_0": {
+                            "imaginary": -0.2,
+                            "real": 0.4
+                          }
+                        }
+                      }
+                    ],
+                    [
+                      {
+                        "complex": {
+                          "_0": {
+                            "imaginary": 0.2,
+                            "real": 0.1
+                          }
+                        }
+                      },
+                      {
+                        "complex": {
+                          "_0": {
+                            "imaginary": 0.2,
+                            "real": 0.6
+                          }
+                        }
+                      },
+                      {
+                        "complex": {
+                          "_0": {
+                            "imaginary": -0.1,
+                            "real": -0.3
+                          }
+                        }
+                      }
+                    ],
+                    [
+                      {
+                        "complex": {
+                          "_0": {
+                            "imaginary": -0.1,
+                            "real": -0.3
+                          }
+                        }
+                      },
+                      {
+                        "complex": {
+                          "_0": {
+                            "imaginary": 0.4,
+                            "real": 0.2
+                          }
+                        }
+                      },
+                      {
+                        "complex": {
+                          "_0": {
+                            "imaginary": -0.2,
+                            "real": 0.4
+                          }
+                        }
+                      }
+                    ]
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
+      "MCP": {
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "id": "dense-complex-three-by-three",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"arithmetic\":\"binary64-real-or-complex\",\"exact\":false,\"text\":\"matrix([[0.2 - 0.6i, -0.8 + 0.4i, 0.4 - 0.2i], [0.1 + 0.2i, 0.6 + 0.2i, -0.3 - 0.1i], [-0.3 - 0.1i, 0.2 + 0.4i, 0.4 - 0.2i]])\",\"value\":{\"matrix\":{\"_0\":{\"values\":[[{\"complex\":{\"_0\":{\"imaginary\":-0.6,\"real\":0.2}}},{\"complex\":{\"_0\":{\"imaginary\":0.4,\"real\":-0.8}}},{\"complex\":{\"_0\":{\"imaginary\":-0.2,\"real\":0.4}}}],[{\"complex\":{\"_0\":{\"imaginary\":0.2,\"real\":0.1}}},{\"complex\":{\"_0\":{\"imaginary\":0.2,\"real\":0.6}}},{\"complex\":{\"_0\":{\"imaginary\":-0.1,\"real\":-0.3}}}],[{\"complex\":{\"_0\":{\"imaginary\":-0.1,\"real\":-0.3}}},{\"complex\":{\"_0\":{\"imaginary\":0.4,\"real\":0.2}}},{\"complex\":{\"_0\":{\"imaginary\":-0.2,\"real\":0.4}}}]]}}}}",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "arithmetic": "binary64-real-or-complex",
+              "exact": false,
+              "text": "matrix([[0.2 - 0.6i, -0.8 + 0.4i, 0.4 - 0.2i], [0.1 + 0.2i, 0.6 + 0.2i, -0.3 - 0.1i], [-0.3 - 0.1i, 0.2 + 0.4i, 0.4 - 0.2i]])",
+              "value": {
+                "matrix": {
+                  "_0": {
+                    "values": [
+                      [
+                        {
+                          "complex": {
+                            "_0": {
+                              "imaginary": -0.6,
+                              "real": 0.2
+                            }
+                          }
+                        },
+                        {
+                          "complex": {
+                            "_0": {
+                              "imaginary": 0.4,
+                              "real": -0.8
+                            }
+                          }
+                        },
+                        {
+                          "complex": {
+                            "_0": {
+                              "imaginary": -0.2,
+                              "real": 0.4
+                            }
+                          }
+                        }
+                      ],
+                      [
+                        {
+                          "complex": {
+                            "_0": {
+                              "imaginary": 0.2,
+                              "real": 0.1
+                            }
+                          }
+                        },
+                        {
+                          "complex": {
+                            "_0": {
+                              "imaginary": 0.2,
+                              "real": 0.6
+                            }
+                          }
+                        },
+                        {
+                          "complex": {
+                            "_0": {
+                              "imaginary": -0.1,
+                              "real": -0.3
+                            }
+                          }
+                        }
+                      ],
+                      [
+                        {
+                          "complex": {
+                            "_0": {
+                              "imaginary": -0.1,
+                              "real": -0.3
+                            }
+                          }
+                        },
+                        {
+                          "complex": {
+                            "_0": {
+                              "imaginary": 0.4,
+                              "real": 0.2
+                            }
+                          }
+                        },
+                        {
+                          "complex": {
+                            "_0": {
+                              "imaginary": -0.2,
+                              "real": 0.4
+                            }
+                          }
+                        }
+                      ]
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "independentInverse": [
+        [
+          [
+            "1/5",
+            "-3/5"
+          ],
+          [
+            "-4/5",
+            "2/5"
+          ],
+          [
+            "2/5",
+            "-1/5"
+          ]
+        ],
+        [
+          [
+            "1/10",
+            "1/5"
+          ],
+          [
+            "3/5",
+            "1/5"
+          ],
+          [
+            "-3/10",
+            "-1/10"
+          ]
+        ],
+        [
+          [
+            "-3/10",
+            "-1/10"
+          ],
+          [
+            "1/5",
+            "2/5"
+          ],
+          [
+            "2/5",
+            "-1/5"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "complex-scaled-permutation",
+      "requirements": [
+        "MAT-008"
+      ],
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "inverse(matrix([[0,i,0],[0,0,2],[1-i,0,0]]))"
+        }
+      },
+      "reference": "Independent Gaussian-rational Laplace cofactors; both products with the original matrix are checked exactly.",
+      "sourceValues": [
+        [
+          [
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "1"
+          ],
+          [
+            "0",
+            "0"
+          ]
+        ],
+        [
+          [
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "2",
+            "0"
+          ]
+        ],
+        [
+          [
+            "1",
+            "-1"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0"
+          ]
+        ]
+      ],
+      "sourceArithmetic": "exact-rational-components",
+      "expected": {
+        "kind": "inverse",
+        "exact": false,
+        "power": 1,
+        "maximumULPs": 0
+      },
+      "CLI": {
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "ok": true,
+          "result": {
+            "exact": false,
+            "text": "matrix([[0, 0, 0.5 + 0.5i], [-1i, 0, 0], [0, 0.5, 0]])",
+            "value": {
+              "matrix": {
+                "_0": {
+                  "values": [
+                    [
+                      {
+                        "complex": {
+                          "_0": {
+                            "imaginary": 0,
+                            "real": 0
+                          }
+                        }
+                      },
+                      {
+                        "complex": {
+                          "_0": {
+                            "imaginary": 0,
+                            "real": 0
+                          }
+                        }
+                      },
+                      {
+                        "complex": {
+                          "_0": {
+                            "imaginary": 0.5,
+                            "real": 0.5
+                          }
+                        }
+                      }
+                    ],
+                    [
+                      {
+                        "complex": {
+                          "_0": {
+                            "imaginary": -1,
+                            "real": 0
+                          }
+                        }
+                      },
+                      {
+                        "complex": {
+                          "_0": {
+                            "imaginary": 0,
+                            "real": 0
+                          }
+                        }
+                      },
+                      {
+                        "complex": {
+                          "_0": {
+                            "imaginary": 0,
+                            "real": 0
+                          }
+                        }
+                      }
+                    ],
+                    [
+                      {
+                        "complex": {
+                          "_0": {
+                            "imaginary": 0,
+                            "real": 0
+                          }
+                        }
+                      },
+                      {
+                        "complex": {
+                          "_0": {
+                            "imaginary": 0,
+                            "real": 0.5
+                          }
+                        }
+                      },
+                      {
+                        "complex": {
+                          "_0": {
+                            "imaginary": 0,
+                            "real": 0
+                          }
+                        }
+                      }
+                    ]
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
+      "MCP": {
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "id": "complex-scaled-permutation",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"exact\":false,\"text\":\"matrix([[0, 0, 0.5 + 0.5i], [-1i, 0, 0], [0, 0.5, 0]])\",\"value\":{\"matrix\":{\"_0\":{\"values\":[[{\"complex\":{\"_0\":{\"imaginary\":0,\"real\":0}}},{\"complex\":{\"_0\":{\"imaginary\":0,\"real\":0}}},{\"complex\":{\"_0\":{\"imaginary\":0.5,\"real\":0.5}}}],[{\"complex\":{\"_0\":{\"imaginary\":-1,\"real\":0}}},{\"complex\":{\"_0\":{\"imaginary\":0,\"real\":0}}},{\"complex\":{\"_0\":{\"imaginary\":0,\"real\":0}}}],[{\"complex\":{\"_0\":{\"imaginary\":0,\"real\":0}}},{\"complex\":{\"_0\":{\"imaginary\":0,\"real\":0.5}}},{\"complex\":{\"_0\":{\"imaginary\":0,\"real\":0}}}]]}}}}",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "exact": false,
+              "text": "matrix([[0, 0, 0.5 + 0.5i], [-1i, 0, 0], [0, 0.5, 0]])",
+              "value": {
+                "matrix": {
+                  "_0": {
+                    "values": [
+                      [
+                        {
+                          "complex": {
+                            "_0": {
+                              "imaginary": 0,
+                              "real": 0
+                            }
+                          }
+                        },
+                        {
+                          "complex": {
+                            "_0": {
+                              "imaginary": 0,
+                              "real": 0
+                            }
+                          }
+                        },
+                        {
+                          "complex": {
+                            "_0": {
+                              "imaginary": 0.5,
+                              "real": 0.5
+                            }
+                          }
+                        }
+                      ],
+                      [
+                        {
+                          "complex": {
+                            "_0": {
+                              "imaginary": -1,
+                              "real": 0
+                            }
+                          }
+                        },
+                        {
+                          "complex": {
+                            "_0": {
+                              "imaginary": 0,
+                              "real": 0
+                            }
+                          }
+                        },
+                        {
+                          "complex": {
+                            "_0": {
+                              "imaginary": 0,
+                              "real": 0
+                            }
+                          }
+                        }
+                      ],
+                      [
+                        {
+                          "complex": {
+                            "_0": {
+                              "imaginary": 0,
+                              "real": 0
+                            }
+                          }
+                        },
+                        {
+                          "complex": {
+                            "_0": {
+                              "imaginary": 0,
+                              "real": 0.5
+                            }
+                          }
+                        },
+                        {
+                          "complex": {
+                            "_0": {
+                              "imaginary": 0,
+                              "real": 0
+                            }
+                          }
+                        }
+                      ]
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "independentInverse": [
+        [
+          [
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "1/2",
+            "1/2"
+          ]
+        ],
+        [
+          [
+            "0",
+            "-1"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0"
+          ]
+        ],
+        [
+          [
+            "0",
+            "0"
+          ],
+          [
+            "1/2",
+            "0"
+          ],
+          [
+            "0",
+            "0"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "mixed-exact-rational-cells",
+      "requirements": [
+        "MAT-008"
+      ],
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "expression": "matrix([[1/3,i],[i,2/3]])",
+          "op": "inverse"
+        }
+      },
+      "reference": "Independent Gaussian-rational Laplace cofactors; both products with the original matrix are checked exactly.",
+      "sourceValues": [
+        [
+          [
+            "1/3",
+            "0"
+          ],
+          [
+            "0",
+            "1"
+          ]
+        ],
+        [
+          [
+            "0",
+            "1"
+          ],
+          [
+            "2/3",
+            "0"
+          ]
+        ]
+      ],
+      "sourceArithmetic": "exact-rational-components",
+      "expected": {
+        "kind": "inverse",
+        "exact": false,
+        "power": 1,
+        "maximumULPs": 0
+      },
+      "CLI": {
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "ok": true,
+          "result": {
+            "arithmetic": "binary64-real-or-complex",
+            "exact": false,
+            "text": "matrix([[0.545454545454545, -0.818181818181818i], [-0.818181818181818i, 0.272727272727273]])",
+            "value": {
+              "matrix": {
+                "_0": {
+                  "values": [
+                    [
+                      {
+                        "complex": {
+                          "_0": {
+                            "imaginary": 0,
+                            "real": 0.5454545454545454
+                          }
+                        }
+                      },
+                      {
+                        "complex": {
+                          "_0": {
+                            "imaginary": -0.8181818181818182,
+                            "real": 0
+                          }
+                        }
+                      }
+                    ],
+                    [
+                      {
+                        "complex": {
+                          "_0": {
+                            "imaginary": -0.8181818181818182,
+                            "real": 0
+                          }
+                        }
+                      },
+                      {
+                        "complex": {
+                          "_0": {
+                            "imaginary": 0,
+                            "real": 0.2727272727272727
+                          }
+                        }
+                      }
+                    ]
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
+      "MCP": {
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "id": "mixed-exact-rational-cells",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"arithmetic\":\"binary64-real-or-complex\",\"exact\":false,\"text\":\"matrix([[0.545454545454545, -0.818181818181818i], [-0.818181818181818i, 0.272727272727273]])\",\"value\":{\"matrix\":{\"_0\":{\"values\":[[{\"complex\":{\"_0\":{\"imaginary\":0,\"real\":0.5454545454545454}}},{\"complex\":{\"_0\":{\"imaginary\":-0.8181818181818182,\"real\":0}}}],[{\"complex\":{\"_0\":{\"imaginary\":-0.8181818181818182,\"real\":0}}},{\"complex\":{\"_0\":{\"imaginary\":0,\"real\":0.2727272727272727}}}]]}}}}",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "arithmetic": "binary64-real-or-complex",
+              "exact": false,
+              "text": "matrix([[0.545454545454545, -0.818181818181818i], [-0.818181818181818i, 0.272727272727273]])",
+              "value": {
+                "matrix": {
+                  "_0": {
+                    "values": [
+                      [
+                        {
+                          "complex": {
+                            "_0": {
+                              "imaginary": 0,
+                              "real": 0.5454545454545454
+                            }
+                          }
+                        },
+                        {
+                          "complex": {
+                            "_0": {
+                              "imaginary": -0.8181818181818182,
+                              "real": 0
+                            }
+                          }
+                        }
+                      ],
+                      [
+                        {
+                          "complex": {
+                            "_0": {
+                              "imaginary": -0.8181818181818182,
+                              "real": 0
+                            }
+                          }
+                        },
+                        {
+                          "complex": {
+                            "_0": {
+                              "imaginary": 0,
+                              "real": 0.2727272727272727
+                            }
+                          }
+                        }
+                      ]
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "independentInverse": [
+        [
+          [
+            "6/11",
+            "0"
+          ],
+          [
+            "0",
+            "-9/11"
+          ]
+        ],
+        [
+          [
+            "0",
+            "-9/11"
+          ],
+          [
+            "3/11",
+            "0"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "large-components-avoid-norm-overflow",
+      "requirements": [
+        "MAT-008"
+      ],
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "inverse(matrix([[complex(1e308,1e308)]]))"
+        }
+      },
+      "reference": "Independent Gaussian-rational Laplace cofactors; both products with the original matrix are checked exactly.",
+      "sourceValues": [
+        [
+          [
+            1e+308,
+            1e+308
+          ]
+        ]
+      ],
+      "sourceArithmetic": "binary64-components",
+      "expected": {
+        "kind": "inverse",
+        "exact": false,
+        "power": 1,
+        "maximumULPs": 0
+      },
+      "CLI": {
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "ok": true,
+          "result": {
+            "exact": false,
+            "text": "matrix([[5E-309 - 5E-309i]])",
+            "value": {
+              "matrix": {
+                "_0": {
+                  "values": [
+                    [
+                      {
+                        "complex": {
+                          "_0": {
+                            "imaginary": -5e-309,
+                            "real": 5e-309
+                          }
+                        }
+                      }
+                    ]
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
+      "MCP": {
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "id": "large-components-avoid-norm-overflow",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"exact\":false,\"text\":\"matrix([[5E-309 - 5E-309i]])\",\"value\":{\"matrix\":{\"_0\":{\"values\":[[{\"complex\":{\"_0\":{\"imaginary\":-5e-309,\"real\":5e-309}}}]]}}}}",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "exact": false,
+              "text": "matrix([[5E-309 - 5E-309i]])",
+              "value": {
+                "matrix": {
+                  "_0": {
+                    "values": [
+                      [
+                        {
+                          "complex": {
+                            "_0": {
+                              "imaginary": -5e-309,
+                              "real": 5e-309
+                            }
+                          }
+                        }
+                      ]
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "independentInverse": [
+        [
+          [
+            "1/200000000000000002195812725888091083480984619354623692673621365806315170809822983074326657956989377798122499339442345031223180567486280176656614018396292092062543329005866054371394979399177118086676768932330002356853795252425890355256182391573414916245567940343568830210583605786415746545949771430860446236672",
+            "-1/200000000000000002195812725888091083480984619354623692673621365806315170809822983074326657956989377798122499339442345031223180567486280176656614018396292092062543329005866054371394979399177118086676768932330002356853795252425890355256182391573414916245567940343568830210583605786415746545949771430860446236672"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "small-components-avoid-norm-underflow",
+      "requirements": [
+        "MAT-008"
+      ],
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "expression": "matrix([[complex(1e-308,1e-308)]])",
+          "op": "inverse"
+        }
+      },
+      "reference": "Independent Gaussian-rational Laplace cofactors; both products with the original matrix are checked exactly.",
+      "sourceValues": [
+        [
+          [
+            1e-308,
+            1e-308
+          ]
+        ]
+      ],
+      "sourceArithmetic": "binary64-components",
+      "expected": {
+        "kind": "inverse",
+        "exact": false,
+        "power": 1,
+        "maximumULPs": 0
+      },
+      "CLI": {
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "ok": true,
+          "result": {
+            "arithmetic": "binary64-real-or-complex",
+            "exact": false,
+            "text": "matrix([[5E+307 - 5E+307i]])",
+            "value": {
+              "matrix": {
+                "_0": {
+                  "values": [
+                    [
+                      {
+                        "complex": {
+                          "_0": {
+                            "imaginary": -5e+307,
+                            "real": 5e+307
+                          }
+                        }
+                      }
+                    ]
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
+      "MCP": {
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "id": "small-components-avoid-norm-underflow",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"arithmetic\":\"binary64-real-or-complex\",\"exact\":false,\"text\":\"matrix([[5E+307 - 5E+307i]])\",\"value\":{\"matrix\":{\"_0\":{\"values\":[[{\"complex\":{\"_0\":{\"imaginary\":-5e+307,\"real\":5e+307}}}]]}}}}",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "arithmetic": "binary64-real-or-complex",
+              "exact": false,
+              "text": "matrix([[5E+307 - 5E+307i]])",
+              "value": {
+                "matrix": {
+                  "_0": {
+                    "values": [
+                      [
+                        {
+                          "complex": {
+                            "_0": {
+                              "imaginary": -5e+307,
+                              "real": 5e+307
+                            }
+                          }
+                        }
+                      ]
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "independentInverse": [
+        [
+          [
+            "50600563326827654588123836679729326762389162441035529589225339506857584891998836722990095925359281123796769466079202977847452184346448369216753349985184627480379356069141590341116726935523304085309941919618186267140501870856173174654525838912289889085202514128089692388083353653807625633046581877161501565826926935273373696/1012011266536553",
+            "-50600563326827654588123836679729326762389162441035529589225339506857584891998836722990095925359281123796769466079202977847452184346448369216753349985184627480379356069141590341116726935523304085309941919618186267140501870856173174654525838912289889085202514128089692388083353653807625633046581877161501565826926935273373696/1012011266536553"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "smallest-imaginary-component-survives",
+      "requirements": [
+        "MAT-008"
+      ],
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "inverse(matrix([[complex(1,5e-324)]]))"
+        }
+      },
+      "reference": "Independent Gaussian-rational Laplace cofactors; both products with the original matrix are checked exactly.",
+      "sourceValues": [
+        [
+          [
+            1,
+            5e-324
+          ]
+        ]
+      ],
+      "sourceArithmetic": "binary64-components",
+      "expected": {
+        "kind": "inverse",
+        "exact": false,
+        "power": 1,
+        "maximumULPs": 0
+      },
+      "CLI": {
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "ok": true,
+          "result": {
+            "exact": false,
+            "text": "matrix([[1 - 5E-324i]])",
+            "value": {
+              "matrix": {
+                "_0": {
+                  "values": [
+                    [
+                      {
+                        "complex": {
+                          "_0": {
+                            "imaginary": -5e-324,
+                            "real": 1
+                          }
+                        }
+                      }
+                    ]
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
+      "MCP": {
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "id": "smallest-imaginary-component-survives",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"exact\":false,\"text\":\"matrix([[1 - 5E-324i]])\",\"value\":{\"matrix\":{\"_0\":{\"values\":[[{\"complex\":{\"_0\":{\"imaginary\":-5e-324,\"real\":1}}}]]}}}}",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "exact": false,
+              "text": "matrix([[1 - 5E-324i]])",
+              "value": {
+                "matrix": {
+                  "_0": {
+                    "values": [
+                      [
+                        {
+                          "complex": {
+                            "_0": {
+                              "imaginary": -5e-324,
+                              "real": 1
+                            }
+                          }
+                        }
+                      ]
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "independentInverse": [
+        [
+          [
+            "40966672143876732145176228848043091143928566425868314369800638377010779053124493714260960149070292229477000187962034707314131344279013990700557084216067703100110397626915930050017669416781158249744236172365003101763600273594402063864722325201532144604115521818460662623935143647469165084514879475815880467163982182410113805509643338164835839186040845030529294117697218294439255325218264815180040054295920900280527835303063728875285777248462704511695944824230554347848626506942611938335291999257755662113691788246053880398723321865319809478918081631431889557552749507834196358292243660837246218506196446294893757162080795972525602568587162635206656/40966672143876732145176228848043091143928566425868314369800638377010779053124493714260960149070292229477000187962034707314131344279013990700557084216067703100110397626915930050017669416781158249744236172365003101763600273594402063864722325201532144604115521818460662623935143647469165084514879475815880467163982182410113805509643338164835839186040845030529294117697218294439255325218264815180040054295920900280527835303063728875285777248462704511695944824230554347848626506942611938335291999257755662113691788246053880398723321865319809478918081631431889557552749507834196358292243660837246218506196446294893757162080795972525602568587162635206657",
+            "-202402253307310618352495346718917307049556649764142118356901358027430339567995346891960383701437124495187077864316811911389808737385793476867013399940738509921517424276566361364466907742093216341239767678472745068562007483424692698618103355649159556340810056512358769552333414615230502532186327508646006263307707741093494784/40966672143876732145176228848043091143928566425868314369800638377010779053124493714260960149070292229477000187962034707314131344279013990700557084216067703100110397626915930050017669416781158249744236172365003101763600273594402063864722325201532144604115521818460662623935143647469165084514879475815880467163982182410113805509643338164835839186040845030529294117697218294439255325218264815180040054295920900280527835303063728875285777248462704511695944824230554347848626506942611938335291999257755662113691788246053880398723321865319809478918081631431889557552749507834196358292243660837246218506196446294893757162080795972525602568587162635206657"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "stored-binary64-variable",
+      "requirements": [
+        "MAT-008"
+      ],
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "inverse(matrix([[v,i],[i,1]]))",
+          "variables": {
+            "v": 0.9999999999999999
+          }
+        }
+      },
+      "reference": "Independent Gaussian-rational Laplace cofactors; both products with the original matrix are checked exactly.",
+      "sourceValues": [
+        [
+          [
+            0.9999999999999999,
+            0
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ]
+        ]
+      ],
+      "sourceArithmetic": "binary64-components",
+      "expected": {
+        "kind": "inverse",
+        "exact": false,
+        "power": 1,
+        "maximumULPs": 0
+      },
+      "CLI": {
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "ok": true,
+          "result": {
+            "exact": false,
+            "text": "matrix([[0.5, -0.5i], [-0.5i, 0.5]])",
+            "value": {
+              "matrix": {
+                "_0": {
+                  "values": [
+                    [
+                      {
+                        "complex": {
+                          "_0": {
+                            "imaginary": 0,
+                            "real": 0.5
+                          }
+                        }
+                      },
+                      {
+                        "complex": {
+                          "_0": {
+                            "imaginary": -0.5,
+                            "real": 0
+                          }
+                        }
+                      }
+                    ],
+                    [
+                      {
+                        "complex": {
+                          "_0": {
+                            "imaginary": -0.5,
+                            "real": 0
+                          }
+                        }
+                      },
+                      {
+                        "complex": {
+                          "_0": {
+                            "imaginary": 0,
+                            "real": 0.49999999999999994
+                          }
+                        }
+                      }
+                    ]
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
+      "MCP": {
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "id": "stored-binary64-variable",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"exact\":false,\"text\":\"matrix([[0.5, -0.5i], [-0.5i, 0.5]])\",\"value\":{\"matrix\":{\"_0\":{\"values\":[[{\"complex\":{\"_0\":{\"imaginary\":0,\"real\":0.5}}},{\"complex\":{\"_0\":{\"imaginary\":-0.5,\"real\":0}}}],[{\"complex\":{\"_0\":{\"imaginary\":-0.5,\"real\":0}}},{\"complex\":{\"_0\":{\"imaginary\":0,\"real\":0.49999999999999994}}}]]}}}}",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "exact": false,
+              "text": "matrix([[0.5, -0.5i], [-0.5i, 0.5]])",
+              "value": {
+                "matrix": {
+                  "_0": {
+                    "values": [
+                      [
+                        {
+                          "complex": {
+                            "_0": {
+                              "imaginary": 0,
+                              "real": 0.5
+                            }
+                          }
+                        },
+                        {
+                          "complex": {
+                            "_0": {
+                              "imaginary": -0.5,
+                              "real": 0
+                            }
+                          }
+                        }
+                      ],
+                      [
+                        {
+                          "complex": {
+                            "_0": {
+                              "imaginary": -0.5,
+                              "real": 0
+                            }
+                          }
+                        },
+                        {
+                          "complex": {
+                            "_0": {
+                              "imaginary": 0,
+                              "real": 0.49999999999999994
+                            }
+                          }
+                        }
+                      ]
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "independentInverse": [
+        [
+          [
+            "9007199254740992/18014398509481983",
+            "0"
+          ],
+          [
+            "0",
+            "-9007199254740992/18014398509481983"
+          ]
+        ],
+        [
+          [
+            "0",
+            "-9007199254740992/18014398509481983"
+          ],
+          [
+            "9007199254740991/18014398509481983",
+            "0"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "negative-first-power",
+      "requirements": [
+        "MAT-008"
+      ],
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "matrix([[1,i],[i,1]])^(-1)"
+        }
+      },
+      "reference": "Independent Gaussian-rational Laplace cofactors; both products with the original matrix are checked exactly.",
+      "sourceValues": [
+        [
+          [
+            "1",
+            "0"
+          ],
+          [
+            "0",
+            "1"
+          ]
+        ],
+        [
+          [
+            "0",
+            "1"
+          ],
+          [
+            "1",
+            "0"
+          ]
+        ]
+      ],
+      "sourceArithmetic": "exact-rational-components",
+      "expected": {
+        "kind": "inverse",
+        "exact": false,
+        "power": 1,
+        "maximumULPs": 0
+      },
+      "CLI": {
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "ok": true,
+          "result": {
+            "exact": false,
+            "text": "matrix([[0.5, -0.5i], [-0.5i, 0.5]])",
+            "value": {
+              "matrix": {
+                "_0": {
+                  "values": [
+                    [
+                      {
+                        "complex": {
+                          "_0": {
+                            "imaginary": 0,
+                            "real": 0.5
+                          }
+                        }
+                      },
+                      {
+                        "complex": {
+                          "_0": {
+                            "imaginary": -0.5,
+                            "real": 0
+                          }
+                        }
+                      }
+                    ],
+                    [
+                      {
+                        "complex": {
+                          "_0": {
+                            "imaginary": -0.5,
+                            "real": 0
+                          }
+                        }
+                      },
+                      {
+                        "complex": {
+                          "_0": {
+                            "imaginary": 0,
+                            "real": 0.5
+                          }
+                        }
+                      }
+                    ]
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
+      "MCP": {
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "id": "negative-first-power",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"exact\":false,\"text\":\"matrix([[0.5, -0.5i], [-0.5i, 0.5]])\",\"value\":{\"matrix\":{\"_0\":{\"values\":[[{\"complex\":{\"_0\":{\"imaginary\":0,\"real\":0.5}}},{\"complex\":{\"_0\":{\"imaginary\":-0.5,\"real\":0}}}],[{\"complex\":{\"_0\":{\"imaginary\":-0.5,\"real\":0}}},{\"complex\":{\"_0\":{\"imaginary\":0,\"real\":0.5}}}]]}}}}",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "exact": false,
+              "text": "matrix([[0.5, -0.5i], [-0.5i, 0.5]])",
+              "value": {
+                "matrix": {
+                  "_0": {
+                    "values": [
+                      [
+                        {
+                          "complex": {
+                            "_0": {
+                              "imaginary": 0,
+                              "real": 0.5
+                            }
+                          }
+                        },
+                        {
+                          "complex": {
+                            "_0": {
+                              "imaginary": -0.5,
+                              "real": 0
+                            }
+                          }
+                        }
+                      ],
+                      [
+                        {
+                          "complex": {
+                            "_0": {
+                              "imaginary": -0.5,
+                              "real": 0
+                            }
+                          }
+                        },
+                        {
+                          "complex": {
+                            "_0": {
+                              "imaginary": 0,
+                              "real": 0.5
+                            }
+                          }
+                        }
+                      ]
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "independentInverse": [
+        [
+          [
+            "1/2",
+            "0"
+          ],
+          [
+            "0",
+            "-1/2"
+          ]
+        ],
+        [
+          [
+            "0",
+            "-1/2"
+          ],
+          [
+            "1/2",
+            "0"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "explicit-operation-keeps-standard-inverse",
+      "requirements": [
+        "MAT-008"
+      ],
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "expression": "matrix([[1,i],[i,1]])",
+          "op": "inverse",
+          "functions": [
+            {
+              "name": "inverse",
+              "parameters": [
+                "M"
+              ],
+              "expression": "99"
+            }
+          ]
+        }
+      },
+      "reference": "Independent Gaussian-rational Laplace cofactors; both products with the original matrix are checked exactly.",
+      "sourceValues": [
+        [
+          [
+            "1",
+            "0"
+          ],
+          [
+            "0",
+            "1"
+          ]
+        ],
+        [
+          [
+            "0",
+            "1"
+          ],
+          [
+            "1",
+            "0"
+          ]
+        ]
+      ],
+      "sourceArithmetic": "exact-rational-components",
+      "expected": {
+        "kind": "inverse",
+        "exact": false,
+        "power": 1,
+        "maximumULPs": 0
+      },
+      "CLI": {
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "ok": true,
+          "result": {
+            "arithmetic": "binary64-real-or-complex",
+            "exact": false,
+            "text": "matrix([[0.5, -0.5i], [-0.5i, 0.5]])",
+            "value": {
+              "matrix": {
+                "_0": {
+                  "values": [
+                    [
+                      {
+                        "complex": {
+                          "_0": {
+                            "imaginary": 0,
+                            "real": 0.5
+                          }
+                        }
+                      },
+                      {
+                        "complex": {
+                          "_0": {
+                            "imaginary": -0.5,
+                            "real": 0
+                          }
+                        }
+                      }
+                    ],
+                    [
+                      {
+                        "complex": {
+                          "_0": {
+                            "imaginary": -0.5,
+                            "real": 0
+                          }
+                        }
+                      },
+                      {
+                        "complex": {
+                          "_0": {
+                            "imaginary": 0,
+                            "real": 0.5
+                          }
+                        }
+                      }
+                    ]
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
+      "MCP": {
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "id": "explicit-operation-keeps-standard-inverse",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"arithmetic\":\"binary64-real-or-complex\",\"exact\":false,\"text\":\"matrix([[0.5, -0.5i], [-0.5i, 0.5]])\",\"value\":{\"matrix\":{\"_0\":{\"values\":[[{\"complex\":{\"_0\":{\"imaginary\":0,\"real\":0.5}}},{\"complex\":{\"_0\":{\"imaginary\":-0.5,\"real\":0}}}],[{\"complex\":{\"_0\":{\"imaginary\":-0.5,\"real\":0}}},{\"complex\":{\"_0\":{\"imaginary\":0,\"real\":0.5}}}]]}}}}",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "arithmetic": "binary64-real-or-complex",
+              "exact": false,
+              "text": "matrix([[0.5, -0.5i], [-0.5i, 0.5]])",
+              "value": {
+                "matrix": {
+                  "_0": {
+                    "values": [
+                      [
+                        {
+                          "complex": {
+                            "_0": {
+                              "imaginary": 0,
+                              "real": 0.5
+                            }
+                          }
+                        },
+                        {
+                          "complex": {
+                            "_0": {
+                              "imaginary": -0.5,
+                              "real": 0
+                            }
+                          }
+                        }
+                      ],
+                      [
+                        {
+                          "complex": {
+                            "_0": {
+                              "imaginary": -0.5,
+                              "real": 0
+                            }
+                          }
+                        },
+                        {
+                          "complex": {
+                            "_0": {
+                              "imaginary": 0,
+                              "real": 0.5
+                            }
+                          }
+                        }
+                      ]
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "independentInverse": [
+        [
+          [
+            "1/2",
+            "0"
+          ],
+          [
+            "0",
+            "-1/2"
+          ]
+        ],
+        [
+          [
+            "0",
+            "-1/2"
+          ],
+          [
+            "1/2",
+            "0"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "direct-user-inverse-override",
+      "requirements": [
+        "MAT-008"
+      ],
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "inverse(matrix([[1,i],[i,1]]))",
+          "functions": [
+            {
+              "name": "inverse",
+              "parameters": [
+                "M"
+              ],
+              "expression": "99"
+            }
+          ]
+        }
+      },
+      "expected": {
+        "kind": "scalar",
+        "exact": true,
+        "value": "99"
+      },
+      "reference": "A direct source call retains the existing user-defined inverse function.",
+      "CLI": {
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "ok": true,
+          "result": {
+            "exact": true,
+            "text": "99",
+            "value": {
+              "exact": {
+                "_0": {
+                  "denominator": "1",
+                  "numerator": "99"
+                }
+              }
+            }
+          }
+        }
+      },
+      "MCP": {
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "id": "direct-user-inverse-override",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"exact\":true,\"text\":\"99\",\"value\":{\"exact\":{\"_0\":{\"denominator\":\"1\",\"numerator\":\"99\"}}}}",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "exact": true,
+              "text": "99",
+              "value": {
+                "exact": {
+                  "_0": {
+                    "denominator": "1",
+                    "numerator": "99"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "explicit-builtin-inverse-override",
+      "requirements": [
+        "MAT-008"
+      ],
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "builtin(inverse,matrix([[1,i],[i,1]]))",
+          "functions": [
+            {
+              "name": "inverse",
+              "parameters": [
+                "M"
+              ],
+              "expression": "99"
+            }
+          ]
+        }
+      },
+      "reference": "Independent Gaussian-rational Laplace cofactors; both products with the original matrix are checked exactly.",
+      "sourceValues": [
+        [
+          [
+            "1",
+            "0"
+          ],
+          [
+            "0",
+            "1"
+          ]
+        ],
+        [
+          [
+            "0",
+            "1"
+          ],
+          [
+            "1",
+            "0"
+          ]
+        ]
+      ],
+      "sourceArithmetic": "exact-rational-components",
+      "expected": {
+        "kind": "inverse",
+        "exact": false,
+        "power": 1,
+        "maximumULPs": 0
+      },
+      "CLI": {
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "ok": true,
+          "result": {
+            "exact": false,
+            "text": "matrix([[0.5, -0.5i], [-0.5i, 0.5]])",
+            "value": {
+              "matrix": {
+                "_0": {
+                  "values": [
+                    [
+                      {
+                        "complex": {
+                          "_0": {
+                            "imaginary": 0,
+                            "real": 0.5
+                          }
+                        }
+                      },
+                      {
+                        "complex": {
+                          "_0": {
+                            "imaginary": -0.5,
+                            "real": 0
+                          }
+                        }
+                      }
+                    ],
+                    [
+                      {
+                        "complex": {
+                          "_0": {
+                            "imaginary": -0.5,
+                            "real": 0
+                          }
+                        }
+                      },
+                      {
+                        "complex": {
+                          "_0": {
+                            "imaginary": 0,
+                            "real": 0.5
+                          }
+                        }
+                      }
+                    ]
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
+      "MCP": {
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "id": "explicit-builtin-inverse-override",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"exact\":false,\"text\":\"matrix([[0.5, -0.5i], [-0.5i, 0.5]])\",\"value\":{\"matrix\":{\"_0\":{\"values\":[[{\"complex\":{\"_0\":{\"imaginary\":0,\"real\":0.5}}},{\"complex\":{\"_0\":{\"imaginary\":-0.5,\"real\":0}}}],[{\"complex\":{\"_0\":{\"imaginary\":-0.5,\"real\":0}}},{\"complex\":{\"_0\":{\"imaginary\":0,\"real\":0.5}}}]]}}}}",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "exact": false,
+              "text": "matrix([[0.5, -0.5i], [-0.5i, 0.5]])",
+              "value": {
+                "matrix": {
+                  "_0": {
+                    "values": [
+                      [
+                        {
+                          "complex": {
+                            "_0": {
+                              "imaginary": 0,
+                              "real": 0.5
+                            }
+                          }
+                        },
+                        {
+                          "complex": {
+                            "_0": {
+                              "imaginary": -0.5,
+                              "real": 0
+                            }
+                          }
+                        }
+                      ],
+                      [
+                        {
+                          "complex": {
+                            "_0": {
+                              "imaginary": -0.5,
+                              "real": 0
+                            }
+                          }
+                        },
+                        {
+                          "complex": {
+                            "_0": {
+                              "imaginary": 0,
+                              "real": 0.5
+                            }
+                          }
+                        }
+                      ]
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "independentInverse": [
+        [
+          [
+            "1/2",
+            "0"
+          ],
+          [
+            "0",
+            "-1/2"
+          ]
+        ],
+        [
+          [
+            "0",
+            "-1/2"
+          ],
+          [
+            "1/2",
+            "0"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "unselected-singular-inverse-stays-lazy",
+      "requirements": [
+        "MAT-008"
+      ],
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "if(1=1,inverse(matrix([[1,i],[i,1]])),inverse(matrix([[1,i],[i,-1]])))"
+        }
+      },
+      "reference": "Independent Gaussian-rational Laplace cofactors; both products with the original matrix are checked exactly.",
+      "sourceValues": [
+        [
+          [
+            "1",
+            "0"
+          ],
+          [
+            "0",
+            "1"
+          ]
+        ],
+        [
+          [
+            "0",
+            "1"
+          ],
+          [
+            "1",
+            "0"
+          ]
+        ]
+      ],
+      "sourceArithmetic": "exact-rational-components",
+      "expected": {
+        "kind": "inverse",
+        "exact": false,
+        "power": 1,
+        "maximumULPs": 0
+      },
+      "CLI": {
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "ok": true,
+          "result": {
+            "exact": false,
+            "text": "matrix([[0.5, -0.5i], [-0.5i, 0.5]])",
+            "value": {
+              "matrix": {
+                "_0": {
+                  "values": [
+                    [
+                      {
+                        "complex": {
+                          "_0": {
+                            "imaginary": 0,
+                            "real": 0.5
+                          }
+                        }
+                      },
+                      {
+                        "complex": {
+                          "_0": {
+                            "imaginary": -0.5,
+                            "real": 0
+                          }
+                        }
+                      }
+                    ],
+                    [
+                      {
+                        "complex": {
+                          "_0": {
+                            "imaginary": -0.5,
+                            "real": 0
+                          }
+                        }
+                      },
+                      {
+                        "complex": {
+                          "_0": {
+                            "imaginary": 0,
+                            "real": 0.5
+                          }
+                        }
+                      }
+                    ]
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
+      "MCP": {
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "id": "unselected-singular-inverse-stays-lazy",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"exact\":false,\"text\":\"matrix([[0.5, -0.5i], [-0.5i, 0.5]])\",\"value\":{\"matrix\":{\"_0\":{\"values\":[[{\"complex\":{\"_0\":{\"imaginary\":0,\"real\":0.5}}},{\"complex\":{\"_0\":{\"imaginary\":-0.5,\"real\":0}}}],[{\"complex\":{\"_0\":{\"imaginary\":-0.5,\"real\":0}}},{\"complex\":{\"_0\":{\"imaginary\":0,\"real\":0.5}}}]]}}}}",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "exact": false,
+              "text": "matrix([[0.5, -0.5i], [-0.5i, 0.5]])",
+              "value": {
+                "matrix": {
+                  "_0": {
+                    "values": [
+                      [
+                        {
+                          "complex": {
+                            "_0": {
+                              "imaginary": 0,
+                              "real": 0.5
+                            }
+                          }
+                        },
+                        {
+                          "complex": {
+                            "_0": {
+                              "imaginary": -0.5,
+                              "real": 0
+                            }
+                          }
+                        }
+                      ],
+                      [
+                        {
+                          "complex": {
+                            "_0": {
+                              "imaginary": -0.5,
+                              "real": 0
+                            }
+                          }
+                        },
+                        {
+                          "complex": {
+                            "_0": {
+                              "imaginary": 0,
+                              "real": 0.5
+                            }
+                          }
+                        }
+                      ]
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "independentInverse": [
+        [
+          [
+            "1/2",
+            "0"
+          ],
+          [
+            "0",
+            "-1/2"
+          ]
+        ],
+        [
+          [
+            "0",
+            "-1/2"
+          ],
+          [
+            "1/2",
+            "0"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "singular-complex-matrix",
+      "requirements": [
+        "MAT-008"
+      ],
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "inverse(matrix([[1,i],[i,-1]]))"
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "code": "domain_error"
+      },
+      "reference": "The determinant is -1-i*i=0, so this complex matrix has no inverse.",
+      "CLI": {
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "error": {
+            "code": "domain_error",
+            "message": "A singular matrix has no inverse"
+          },
+          "ok": false
+        }
+      },
+      "MCP": {
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "id": "singular-complex-matrix",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"code\":\"domain_error\",\"message\":\"A singular matrix has no inverse\"}",
+                "type": "text"
+              }
+            ],
+            "isError": true,
+            "structuredContent": {
+              "error": {
+                "code": "domain_error",
+                "message": "A singular matrix has no inverse"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "rectangular-complex-matrix",
+      "requirements": [
+        "MAT-008"
+      ],
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "inverse(matrix([[1,i,0],[0,1,i]]))"
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "code": "dimension_mismatch"
+      },
+      "reference": "A rectangular matrix has no two-sided inverse.",
+      "CLI": {
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "error": {
+            "code": "dimension_mismatch",
+            "message": "Matrix inversion requires a square matrix"
+          },
+          "ok": false
+        }
+      },
+      "MCP": {
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "id": "rectangular-complex-matrix",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"code\":\"dimension_mismatch\",\"message\":\"Matrix inversion requires a square matrix\"}",
+                "type": "text"
+              }
+            ],
+            "isError": true,
+            "structuredContent": {
+              "error": {
+                "code": "dimension_mismatch",
+                "message": "Matrix inversion requires a square matrix"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "nonzero-result-overflows",
+      "requirements": [
+        "MAT-008"
+      ],
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "inverse(matrix([[complex(0,1e-320)]]))"
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "code": "unsupported_operation",
+        "messageContains": "binary64"
+      },
+      "reference": "The reciprocal imaginary component exceeds finite binary64 range.",
+      "CLI": {
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "error": {
+            "code": "unsupported_operation",
+            "message": "A nonzero complex matrix inverse component is outside finite nonzero binary64 range"
+          },
+          "ok": false
+        }
+      },
+      "MCP": {
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "id": "nonzero-result-overflows",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"code\":\"unsupported_operation\",\"message\":\"A nonzero complex matrix inverse component is outside finite nonzero binary64 range\"}",
+                "type": "text"
+              }
+            ],
+            "isError": true,
+            "structuredContent": {
+              "error": {
+                "code": "unsupported_operation",
+                "message": "A nonzero complex matrix inverse component is outside finite nonzero binary64 range"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "nonzero-component-underflows",
+      "requirements": [
+        "MAT-008"
+      ],
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "inverse(matrix([[complex(1e308,1)]]))"
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "code": "unsupported_operation",
+        "messageContains": "binary64"
+      },
+      "reference": "The nonzero imaginary inverse component is below the least binary64 subnormal; it must not be reported as an exact zero.",
+      "CLI": {
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "error": {
+            "code": "unsupported_operation",
+            "message": "A nonzero complex matrix inverse component is outside finite nonzero binary64 range"
+          },
+          "ok": false
+        }
+      },
+      "MCP": {
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "id": "nonzero-component-underflows",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"code\":\"unsupported_operation\",\"message\":\"A nonzero complex matrix inverse component is outside finite nonzero binary64 range\"}",
+                "type": "text"
+              }
+            ],
+            "isError": true,
+            "structuredContent": {
+              "error": {
+                "code": "unsupported_operation",
+                "message": "A nonzero complex matrix inverse component is outside finite nonzero binary64 range"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "retained-exact-real-inverse",
+      "requirements": [
+        "MAT-008"
+      ],
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "expression": "matrix([[2,1],[1,2]])",
+          "op": "inverse"
+        }
+      },
+      "reference": "Independent Gaussian-rational Laplace cofactors; both products with the original matrix are checked exactly.",
+      "sourceValues": [
+        [
+          [
+            "2",
+            "0"
+          ],
+          [
+            "1",
+            "0"
+          ]
+        ],
+        [
+          [
+            "1",
+            "0"
+          ],
+          [
+            "2",
+            "0"
+          ]
+        ]
+      ],
+      "sourceArithmetic": "exact-rational-components",
+      "expected": {
+        "kind": "inverse",
+        "exact": true,
+        "power": 1,
+        "maximumULPs": 0
+      },
+      "CLI": {
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "ok": true,
+          "result": {
+            "arithmetic": "exact-rational",
+            "exact": true,
+            "text": "matrix([[2/3, -1/3], [-1/3, 2/3]])",
+            "value": {
+              "matrix": {
+                "_0": {
+                  "values": [
+                    [
+                      {
+                        "exact": {
+                          "_0": {
+                            "denominator": "3",
+                            "numerator": "2"
+                          }
+                        }
+                      },
+                      {
+                        "exact": {
+                          "_0": {
+                            "denominator": "3",
+                            "numerator": "-1"
+                          }
+                        }
+                      }
+                    ],
+                    [
+                      {
+                        "exact": {
+                          "_0": {
+                            "denominator": "3",
+                            "numerator": "-1"
+                          }
+                        }
+                      },
+                      {
+                        "exact": {
+                          "_0": {
+                            "denominator": "3",
+                            "numerator": "2"
+                          }
+                        }
+                      }
+                    ]
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
+      "MCP": {
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "id": "retained-exact-real-inverse",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"arithmetic\":\"exact-rational\",\"exact\":true,\"text\":\"matrix([[2/3, -1/3], [-1/3, 2/3]])\",\"value\":{\"matrix\":{\"_0\":{\"values\":[[{\"exact\":{\"_0\":{\"denominator\":\"3\",\"numerator\":\"2\"}}},{\"exact\":{\"_0\":{\"denominator\":\"3\",\"numerator\":\"-1\"}}}],[{\"exact\":{\"_0\":{\"denominator\":\"3\",\"numerator\":\"-1\"}}},{\"exact\":{\"_0\":{\"denominator\":\"3\",\"numerator\":\"2\"}}}]]}}}}",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "arithmetic": "exact-rational",
+              "exact": true,
+              "text": "matrix([[2/3, -1/3], [-1/3, 2/3]])",
+              "value": {
+                "matrix": {
+                  "_0": {
+                    "values": [
+                      [
+                        {
+                          "exact": {
+                            "_0": {
+                              "denominator": "3",
+                              "numerator": "2"
+                            }
+                          }
+                        },
+                        {
+                          "exact": {
+                            "_0": {
+                              "denominator": "3",
+                              "numerator": "-1"
+                            }
+                          }
+                        }
+                      ],
+                      [
+                        {
+                          "exact": {
+                            "_0": {
+                              "denominator": "3",
+                              "numerator": "-1"
+                            }
+                          }
+                        },
+                        {
+                          "exact": {
+                            "_0": {
+                              "denominator": "3",
+                              "numerator": "2"
+                            }
+                          }
+                        }
+                      ]
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "independentInverse": [
+        [
+          [
+            "2/3",
+            "0"
+          ],
+          [
+            "-1/3",
+            "0"
+          ]
+        ],
+        [
+          [
+            "-1/3",
+            "0"
+          ],
+          [
+            "2/3",
+            "0"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "retained-real-binary64-inverse",
+      "requirements": [
+        "MAT-008"
+      ],
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "expression": "matrix([[v,0],[0,1]])",
+          "op": "inverse",
+          "variables": {
+            "v": 2
+          }
+        }
+      },
+      "reference": "Independent Gaussian-rational Laplace cofactors; both products with the original matrix are checked exactly.",
+      "sourceValues": [
+        [
+          [
+            2,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ]
+        ]
+      ],
+      "sourceArithmetic": "binary64-components",
+      "expected": {
+        "kind": "inverse",
+        "exact": false,
+        "power": 1,
+        "maximumULPs": 0
+      },
+      "CLI": {
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "ok": true,
+          "result": {
+            "arithmetic": "binary64-real-or-complex",
+            "exact": false,
+            "text": "matrix([[0.5, 0], [0, 1]])",
+            "value": {
+              "matrix": {
+                "_0": {
+                  "values": [
+                    [
+                      {
+                        "real": {
+                          "_0": 0.5
+                        }
+                      },
+                      {
+                        "real": {
+                          "_0": 0
+                        }
+                      }
+                    ],
+                    [
+                      {
+                        "real": {
+                          "_0": 0
+                        }
+                      },
+                      {
+                        "real": {
+                          "_0": 1
+                        }
+                      }
+                    ]
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
+      "MCP": {
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "id": "retained-real-binary64-inverse",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"arithmetic\":\"binary64-real-or-complex\",\"exact\":false,\"text\":\"matrix([[0.5, 0], [0, 1]])\",\"value\":{\"matrix\":{\"_0\":{\"values\":[[{\"real\":{\"_0\":0.5}},{\"real\":{\"_0\":0}}],[{\"real\":{\"_0\":0}},{\"real\":{\"_0\":1}}]]}}}}",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "arithmetic": "binary64-real-or-complex",
+              "exact": false,
+              "text": "matrix([[0.5, 0], [0, 1]])",
+              "value": {
+                "matrix": {
+                  "_0": {
+                    "values": [
+                      [
+                        {
+                          "real": {
+                            "_0": 0.5
+                          }
+                        },
+                        {
+                          "real": {
+                            "_0": 0
+                          }
+                        }
+                      ],
+                      [
+                        {
+                          "real": {
+                            "_0": 0
+                          }
+                        },
+                        {
+                          "real": {
+                            "_0": 1
+                          }
+                        }
+                      ]
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "independentInverse": [
+        [
+          [
+            "1/2",
+            "0"
+          ],
+          [
+            "0",
+            "0"
+          ]
+        ],
+        [
+          [
+            "0",
+            "0"
+          ],
+          [
+            "1",
+            "0"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "retained-zero-imaginary-input",
+      "requirements": [
+        "MAT-008"
+      ],
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "expression": "matrix([[complex(2,0)]])",
+          "op": "inverse"
+        }
+      },
+      "reference": "Independent Gaussian-rational Laplace cofactors; both products with the original matrix are checked exactly.",
+      "sourceValues": [
+        [
+          [
+            "2",
+            "0"
+          ]
+        ]
+      ],
+      "sourceArithmetic": "exact-rational-components",
+      "expected": {
+        "kind": "inverse",
+        "exact": false,
+        "power": 1,
+        "maximumULPs": 0
+      },
+      "CLI": {
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "ok": true,
+          "result": {
+            "arithmetic": "binary64-real-or-complex",
+            "exact": false,
+            "text": "matrix([[0.5]])",
+            "value": {
+              "matrix": {
+                "_0": {
+                  "values": [
+                    [
+                      {
+                        "real": {
+                          "_0": 0.5
+                        }
+                      }
+                    ]
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
+      "MCP": {
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "id": "retained-zero-imaginary-input",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"arithmetic\":\"binary64-real-or-complex\",\"exact\":false,\"text\":\"matrix([[0.5]])\",\"value\":{\"matrix\":{\"_0\":{\"values\":[[{\"real\":{\"_0\":0.5}}]]}}}}",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "arithmetic": "binary64-real-or-complex",
+              "exact": false,
+              "text": "matrix([[0.5]])",
+              "value": {
+                "matrix": {
+                  "_0": {
+                    "values": [
+                      [
+                        {
+                          "real": {
+                            "_0": 0.5
+                          }
+                        }
+                      ]
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "independentInverse": [
+        [
+          [
+            "1/2",
+            "0"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "invalid-zero-tolerance",
+      "requirements": [
+        "MAT-008"
+      ],
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "expression": "matrix([[1,i],[i,1]])",
+          "op": "inverse",
+          "tolerance": 0
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "code": "domain_error"
+      },
+      "reference": "The original positive-tolerance contract remains in force.",
+      "CLI": {
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "error": {
+            "code": "domain_error",
+            "message": "Matrix tolerance must be finite and positive"
+          },
+          "ok": false
+        }
+      },
+      "MCP": {
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "id": "invalid-zero-tolerance",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"code\":\"domain_error\",\"message\":\"Matrix tolerance must be finite and positive\"}",
+                "type": "text"
+              }
+            ],
+            "isError": true,
+            "structuredContent": {
+              "error": {
+                "code": "domain_error",
+                "message": "Matrix tolerance must be finite and positive"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "inverse-through-user-parameter",
+      "requirements": [
+        "MAT-008"
+      ],
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "f(matrix([[1,i],[i,1]]))",
+          "functions": [
+            {
+              "name": "f",
+              "parameters": [
+                "M"
+              ],
+              "expression": "inverse(M)"
+            }
+          ]
+        }
+      },
+      "reference": "Independent Gaussian-rational Laplace cofactors; both products with the original matrix are checked exactly.",
+      "sourceValues": [
+        [
+          [
+            "1",
+            "0"
+          ],
+          [
+            "0",
+            "1"
+          ]
+        ],
+        [
+          [
+            "0",
+            "1"
+          ],
+          [
+            "1",
+            "0"
+          ]
+        ]
+      ],
+      "sourceArithmetic": "exact-rational-components",
+      "expected": {
+        "kind": "inverse",
+        "exact": false,
+        "power": 1,
+        "maximumULPs": 0
+      },
+      "CLI": {
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "ok": true,
+          "result": {
+            "exact": false,
+            "text": "matrix([[0.5, -0.5i], [-0.5i, 0.5]])",
+            "value": {
+              "matrix": {
+                "_0": {
+                  "values": [
+                    [
+                      {
+                        "complex": {
+                          "_0": {
+                            "imaginary": 0,
+                            "real": 0.5
+                          }
+                        }
+                      },
+                      {
+                        "complex": {
+                          "_0": {
+                            "imaginary": -0.5,
+                            "real": 0
+                          }
+                        }
+                      }
+                    ],
+                    [
+                      {
+                        "complex": {
+                          "_0": {
+                            "imaginary": -0.5,
+                            "real": 0
+                          }
+                        }
+                      },
+                      {
+                        "complex": {
+                          "_0": {
+                            "imaginary": 0,
+                            "real": 0.5
+                          }
+                        }
+                      }
+                    ]
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
+      "MCP": {
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "id": "inverse-through-user-parameter",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"exact\":false,\"text\":\"matrix([[0.5, -0.5i], [-0.5i, 0.5]])\",\"value\":{\"matrix\":{\"_0\":{\"values\":[[{\"complex\":{\"_0\":{\"imaginary\":0,\"real\":0.5}}},{\"complex\":{\"_0\":{\"imaginary\":-0.5,\"real\":0}}}],[{\"complex\":{\"_0\":{\"imaginary\":-0.5,\"real\":0}}},{\"complex\":{\"_0\":{\"imaginary\":0,\"real\":0.5}}}]]}}}}",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "exact": false,
+              "text": "matrix([[0.5, -0.5i], [-0.5i, 0.5]])",
+              "value": {
+                "matrix": {
+                  "_0": {
+                    "values": [
+                      [
+                        {
+                          "complex": {
+                            "_0": {
+                              "imaginary": 0,
+                              "real": 0.5
+                            }
+                          }
+                        },
+                        {
+                          "complex": {
+                            "_0": {
+                              "imaginary": -0.5,
+                              "real": 0
+                            }
+                          }
+                        }
+                      ],
+                      [
+                        {
+                          "complex": {
+                            "_0": {
+                              "imaginary": -0.5,
+                              "real": 0
+                            }
+                          }
+                        },
+                        {
+                          "complex": {
+                            "_0": {
+                              "imaginary": 0,
+                              "real": 0.5
+                            }
+                          }
+                        }
+                      ]
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "independentInverse": [
+        [
+          [
+            "1/2",
+            "0"
+          ],
+          [
+            "0",
+            "-1/2"
+          ]
+        ],
+        [
+          [
+            "0",
+            "-1/2"
+          ],
+          [
+            "1/2",
+            "0"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "negative-second-power",
+      "requirements": [
+        "MAT-008"
+      ],
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "matrix([[1,i],[i,1]])^(-2)"
+        }
+      },
+      "reference": "Independent Gaussian-rational Laplace cofactors; both products with the original matrix are checked exactly.",
+      "sourceValues": [
+        [
+          [
+            "1",
+            "0"
+          ],
+          [
+            "0",
+            "1"
+          ]
+        ],
+        [
+          [
+            "0",
+            "1"
+          ],
+          [
+            "1",
+            "0"
+          ]
+        ]
+      ],
+      "sourceArithmetic": "exact-rational-components",
+      "expected": {
+        "kind": "inverse",
+        "exact": false,
+        "power": 2,
+        "maximumULPs": 0
+      },
+      "CLI": {
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "ok": true,
+          "result": {
+            "exact": false,
+            "text": "matrix([[0, -0.5i], [-0.5i, 0]])",
+            "value": {
+              "matrix": {
+                "_0": {
+                  "values": [
+                    [
+                      {
+                        "complex": {
+                          "_0": {
+                            "imaginary": 0,
+                            "real": 0
+                          }
+                        }
+                      },
+                      {
+                        "complex": {
+                          "_0": {
+                            "imaginary": -0.5,
+                            "real": 0
+                          }
+                        }
+                      }
+                    ],
+                    [
+                      {
+                        "complex": {
+                          "_0": {
+                            "imaginary": -0.5,
+                            "real": 0
+                          }
+                        }
+                      },
+                      {
+                        "complex": {
+                          "_0": {
+                            "imaginary": 0,
+                            "real": 0
+                          }
+                        }
+                      }
+                    ]
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
+      "MCP": {
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "id": "negative-second-power",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"exact\":false,\"text\":\"matrix([[0, -0.5i], [-0.5i, 0]])\",\"value\":{\"matrix\":{\"_0\":{\"values\":[[{\"complex\":{\"_0\":{\"imaginary\":0,\"real\":0}}},{\"complex\":{\"_0\":{\"imaginary\":-0.5,\"real\":0}}}],[{\"complex\":{\"_0\":{\"imaginary\":-0.5,\"real\":0}}},{\"complex\":{\"_0\":{\"imaginary\":0,\"real\":0}}}]]}}}}",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "exact": false,
+              "text": "matrix([[0, -0.5i], [-0.5i, 0]])",
+              "value": {
+                "matrix": {
+                  "_0": {
+                    "values": [
+                      [
+                        {
+                          "complex": {
+                            "_0": {
+                              "imaginary": 0,
+                              "real": 0
+                            }
+                          }
+                        },
+                        {
+                          "complex": {
+                            "_0": {
+                              "imaginary": -0.5,
+                              "real": 0
+                            }
+                          }
+                        }
+                      ],
+                      [
+                        {
+                          "complex": {
+                            "_0": {
+                              "imaginary": -0.5,
+                              "real": 0
+                            }
+                          }
+                        },
+                        {
+                          "complex": {
+                            "_0": {
+                              "imaginary": 0,
+                              "real": 0
+                            }
+                          }
+                        }
+                      ]
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "independentInverse": [
+        [
+          [
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "-1/2"
+          ]
+        ],
+        [
+          [
+            "0",
+            "-1/2"
+          ],
+          [
+            "0",
+            "0"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "unimplemented-complex-eigen-stays-explicit",
+      "requirements": [
+        "MAT-008"
+      ],
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "eigenvalues(matrix([[i,0],[0,1]]))"
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "code": "unsupported_operation"
+      },
+      "reference": "This inverse extension does not claim a complex eigensystem backend.",
+      "CLI": {
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "error": {
+            "code": "unsupported_operation",
+            "message": "This numerical matrix backend accepts real entries; complex matrix elimination and decomposition require a complex backend."
+          },
+          "ok": false
+        }
+      },
+      "MCP": {
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "id": "unimplemented-complex-eigen-stays-explicit",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"code\":\"unsupported_operation\",\"message\":\"This numerical matrix backend accepts real entries; complex matrix elimination and decomposition require a complex backend.\"}",
+                "type": "text"
+              }
+            ],
+            "isError": true,
+            "structuredContent": {
+              "error": {
+                "code": "unsupported_operation",
+                "message": "This numerical matrix backend accepts real entries; complex matrix elimination and decomposition require a complex backend."
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "negative-zero-real-scalar",
+      "requirements": [
+        "MAT-008"
+      ],
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "inverse(matrix([[complex(v,1)]]))",
+          "variables": {
+            "v": -0.0
+          }
+        }
+      },
+      "reference": "Independent Gaussian-rational Laplace cofactors; both products with the original matrix are checked exactly.",
+      "sourceValues": [
+        [
+          [
+            0,
+            1
+          ]
+        ]
+      ],
+      "sourceArithmetic": "binary64-components",
+      "expected": {
+        "kind": "inverse",
+        "exact": false,
+        "power": 1,
+        "maximumULPs": 0,
+        "zeroSigns": {
+          "0,0,real": -1
+        }
+      },
+      "CLI": {
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "ok": true,
+          "result": {
+            "exact": false,
+            "text": "matrix([[-1i]])",
+            "value": {
+              "matrix": {
+                "_0": {
+                  "values": [
+                    [
+                      {
+                        "complex": {
+                          "_0": {
+                            "imaginary": -1,
+                            "real": -0.0
+                          }
+                        }
+                      }
+                    ]
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
+      "MCP": {
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "id": "negative-zero-real-scalar",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"exact\":false,\"text\":\"matrix([[-1i]])\",\"value\":{\"matrix\":{\"_0\":{\"values\":[[{\"complex\":{\"_0\":{\"imaginary\":-1,\"real\":-0}}}]]}}}}",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "exact": false,
+              "text": "matrix([[-1i]])",
+              "value": {
+                "matrix": {
+                  "_0": {
+                    "values": [
+                      [
+                        {
+                          "complex": {
+                            "_0": {
+                              "imaginary": -1,
+                              "real": -0.0
+                            }
+                          }
+                        }
+                      ]
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "independentInverse": [
+        [
+          [
+            "0",
+            "-1"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "diagonal-source-zero-orientation",
+      "requirements": [
+        "MAT-008"
+      ],
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "inverse(matrix([[complex(1,0),0],[0,i]]))"
+        }
+      },
+      "reference": "Independent Gaussian-rational Laplace cofactors; both products with the original matrix are checked exactly.",
+      "sourceValues": [
+        [
+          [
+            "1",
+            "0"
+          ],
+          [
+            "0",
+            "0"
+          ]
+        ],
+        [
+          [
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "1"
+          ]
+        ]
+      ],
+      "sourceArithmetic": "exact-rational-components",
+      "expected": {
+        "kind": "inverse",
+        "exact": false,
+        "power": 1,
+        "maximumULPs": 0,
+        "zeroSigns": {
+          "0,0,imaginary": -1
+        }
+      },
+      "CLI": {
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "ok": true,
+          "result": {
+            "exact": false,
+            "text": "matrix([[1, 0], [0, -1i]])",
+            "value": {
+              "matrix": {
+                "_0": {
+                  "values": [
+                    [
+                      {
+                        "complex": {
+                          "_0": {
+                            "imaginary": -0.0,
+                            "real": 1
+                          }
+                        }
+                      },
+                      {
+                        "complex": {
+                          "_0": {
+                            "imaginary": 0,
+                            "real": 0
+                          }
+                        }
+                      }
+                    ],
+                    [
+                      {
+                        "complex": {
+                          "_0": {
+                            "imaginary": 0,
+                            "real": 0
+                          }
+                        }
+                      },
+                      {
+                        "complex": {
+                          "_0": {
+                            "imaginary": -1,
+                            "real": 0
+                          }
+                        }
+                      }
+                    ]
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
+      "MCP": {
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "id": "diagonal-source-zero-orientation",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"exact\":false,\"text\":\"matrix([[1, 0], [0, -1i]])\",\"value\":{\"matrix\":{\"_0\":{\"values\":[[{\"complex\":{\"_0\":{\"imaginary\":-0,\"real\":1}}},{\"complex\":{\"_0\":{\"imaginary\":0,\"real\":0}}}],[{\"complex\":{\"_0\":{\"imaginary\":0,\"real\":0}}},{\"complex\":{\"_0\":{\"imaginary\":-1,\"real\":0}}}]]}}}}",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "exact": false,
+              "text": "matrix([[1, 0], [0, -1i]])",
+              "value": {
+                "matrix": {
+                  "_0": {
+                    "values": [
+                      [
+                        {
+                          "complex": {
+                            "_0": {
+                              "imaginary": -0.0,
+                              "real": 1
+                            }
+                          }
+                        },
+                        {
+                          "complex": {
+                            "_0": {
+                              "imaginary": 0,
+                              "real": 0
+                            }
+                          }
+                        }
+                      ],
+                      [
+                        {
+                          "complex": {
+                            "_0": {
+                              "imaginary": 0,
+                              "real": 0
+                            }
+                          }
+                        },
+                        {
+                          "complex": {
+                            "_0": {
+                              "imaginary": -1,
+                              "real": 0
+                            }
+                          }
+                        }
+                      ]
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "independentInverse": [
+        [
+          [
+            "1",
+            "0"
+          ],
+          [
+            "0",
+            "0"
+          ]
+        ],
+        [
+          [
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "-1"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "ordinary-real-control-through-evaluator",
+      "requirements": [
+        "MAT-008"
+      ],
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "inverse(matrix([[2,1],[1,2]]))"
+        }
+      },
+      "reference": "Independent Gaussian-rational Laplace cofactors; both products with the original matrix are checked exactly.",
+      "sourceValues": [
+        [
+          [
+            "2",
+            "0"
+          ],
+          [
+            "1",
+            "0"
+          ]
+        ],
+        [
+          [
+            "1",
+            "0"
+          ],
+          [
+            "2",
+            "0"
+          ]
+        ]
+      ],
+      "sourceArithmetic": "exact-rational-components",
+      "expected": {
+        "kind": "inverse",
+        "exact": true,
+        "power": 1,
+        "maximumULPs": 0
+      },
+      "CLI": {
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "ok": true,
+          "result": {
+            "exact": true,
+            "text": "matrix([[2/3, -1/3], [-1/3, 2/3]])",
+            "value": {
+              "matrix": {
+                "_0": {
+                  "values": [
+                    [
+                      {
+                        "exact": {
+                          "_0": {
+                            "denominator": "3",
+                            "numerator": "2"
+                          }
+                        }
+                      },
+                      {
+                        "exact": {
+                          "_0": {
+                            "denominator": "3",
+                            "numerator": "-1"
+                          }
+                        }
+                      }
+                    ],
+                    [
+                      {
+                        "exact": {
+                          "_0": {
+                            "denominator": "3",
+                            "numerator": "-1"
+                          }
+                        }
+                      },
+                      {
+                        "exact": {
+                          "_0": {
+                            "denominator": "3",
+                            "numerator": "2"
+                          }
+                        }
+                      }
+                    ]
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
+      "MCP": {
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "id": "ordinary-real-control-through-evaluator",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"exact\":true,\"text\":\"matrix([[2/3, -1/3], [-1/3, 2/3]])\",\"value\":{\"matrix\":{\"_0\":{\"values\":[[{\"exact\":{\"_0\":{\"denominator\":\"3\",\"numerator\":\"2\"}}},{\"exact\":{\"_0\":{\"denominator\":\"3\",\"numerator\":\"-1\"}}}],[{\"exact\":{\"_0\":{\"denominator\":\"3\",\"numerator\":\"-1\"}}},{\"exact\":{\"_0\":{\"denominator\":\"3\",\"numerator\":\"2\"}}}]]}}}}",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "exact": true,
+              "text": "matrix([[2/3, -1/3], [-1/3, 2/3]])",
+              "value": {
+                "matrix": {
+                  "_0": {
+                    "values": [
+                      [
+                        {
+                          "exact": {
+                            "_0": {
+                              "denominator": "3",
+                              "numerator": "2"
+                            }
+                          }
+                        },
+                        {
+                          "exact": {
+                            "_0": {
+                              "denominator": "3",
+                              "numerator": "-1"
+                            }
+                          }
+                        }
+                      ],
+                      [
+                        {
+                          "exact": {
+                            "_0": {
+                              "denominator": "3",
+                              "numerator": "-1"
+                            }
+                          }
+                        },
+                        {
+                          "exact": {
+                            "_0": {
+                              "denominator": "3",
+                              "numerator": "2"
+                            }
+                          }
+                        }
+                      ]
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "independentInverse": [
+        [
+          [
+            "2/3",
+            "0"
+          ],
+          [
+            "-1/3",
+            "0"
+          ]
+        ],
+        [
+          [
+            "-1/3",
+            "0"
+          ],
+          [
+            "2/3",
+            "0"
+          ]
+        ]
+      ]
+    }
+  ],
+  "transcripts": {
+    "version": {
+      "command": [
+        "/__w/Axiom/Axiom/.build/x86_64-unknown-linux-gnu/debug/axiom",
+        "--version"
+      ],
+      "stdin": null,
+      "startedAt": "2026-12-31T13:42:06.533726+00:00",
+      "exitCode": 0,
+      "stdout": "{\"build\":\"68\",\"displayName\":\"Axiom 0.1.0 Beta 1\",\"version\":\"0.1.0-beta.1\"}\n",
+      "stderr": "",
+      "finishedAt": "2026-12-31T13:42:06.545699+00:00",
+      "elapsedMilliseconds": 11.971295000023474
+    },
+    "CLI": {
+      "command": [
+        "/__w/Axiom/Axiom/.build/x86_64-unknown-linux-gnu/debug/axiom",
+        "serve"
+      ],
+      "stdin": "{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"inverse(matrix([[i]]))\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"inverse(matrix([[1+i]]))\"}}\n{\"operation\": \"matrix\", \"arguments\": {\"expression\": \"matrix([[i,0],[0,1]])\", \"op\": \"inverse\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"inverse(matrix([[1,i],[i,1]]))\"}}\n{\"operation\": \"matrix\", \"arguments\": {\"expression\": \"matrix([[2,i],[-i,2]])\", \"op\": \"inverse\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"inverse(matrix([[0,i],[i,0]]))\"}}\n{\"operation\": \"matrix\", \"arguments\": {\"expression\": \"matrix([[1+i,2,0],[0,1-i,1],[i,0,2]])\", \"op\": \"inverse\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"inverse(matrix([[0,i,0],[0,0,2],[1-i,0,0]]))\"}}\n{\"operation\": \"matrix\", \"arguments\": {\"expression\": \"matrix([[1/3,i],[i,2/3]])\", \"op\": \"inverse\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"inverse(matrix([[complex(1e308,1e308)]]))\"}}\n{\"operation\": \"matrix\", \"arguments\": {\"expression\": \"matrix([[complex(1e-308,1e-308)]])\", \"op\": \"inverse\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"inverse(matrix([[complex(1,5e-324)]]))\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"inverse(matrix([[v,i],[i,1]]))\", \"variables\": {\"v\": 0.9999999999999999}}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"matrix([[1,i],[i,1]])^(-1)\"}}\n{\"operation\": \"matrix\", \"arguments\": {\"expression\": \"matrix([[1,i],[i,1]])\", \"op\": \"inverse\", \"functions\": [{\"name\": \"inverse\", \"parameters\": [\"M\"], \"expression\": \"99\"}]}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"inverse(matrix([[1,i],[i,1]]))\", \"functions\": [{\"name\": \"inverse\", \"parameters\": [\"M\"], \"expression\": \"99\"}]}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"builtin(inverse,matrix([[1,i],[i,1]]))\", \"functions\": [{\"name\": \"inverse\", \"parameters\": [\"M\"], \"expression\": \"99\"}]}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"if(1=1,inverse(matrix([[1,i],[i,1]])),inverse(matrix([[1,i],[i,-1]])))\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"inverse(matrix([[1,i],[i,-1]]))\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"inverse(matrix([[1,i,0],[0,1,i]]))\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"inverse(matrix([[complex(0,1e-320)]]))\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"inverse(matrix([[complex(1e308,1)]]))\"}}\n{\"operation\": \"matrix\", \"arguments\": {\"expression\": \"matrix([[2,1],[1,2]])\", \"op\": \"inverse\"}}\n{\"operation\": \"matrix\", \"arguments\": {\"expression\": \"matrix([[v,0],[0,1]])\", \"op\": \"inverse\", \"variables\": {\"v\": 2}}}\n{\"operation\": \"matrix\", \"arguments\": {\"expression\": \"matrix([[complex(2,0)]])\", \"op\": \"inverse\"}}\n{\"operation\": \"matrix\", \"arguments\": {\"expression\": \"matrix([[1,i],[i,1]])\", \"op\": \"inverse\", \"tolerance\": 0}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"f(matrix([[1,i],[i,1]]))\", \"functions\": [{\"name\": \"f\", \"parameters\": [\"M\"], \"expression\": \"inverse(M)\"}]}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"matrix([[1,i],[i,1]])^(-2)\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"eigenvalues(matrix([[i,0],[0,1]]))\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"inverse(matrix([[complex(v,1)]]))\", \"variables\": {\"v\": -0.0}}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"inverse(matrix([[complex(1,0),0],[0,i]]))\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"inverse(matrix([[2,1],[1,2]]))\"}}\n",
+      "startedAt": "2026-12-31T13:42:06.546123+00:00",
+      "exitCode": 0,
+      "stdout": "{\"ok\":true,\"result\":{\"exact\":false,\"text\":\"matrix([[-1i]])\",\"value\":{\"matrix\":{\"_0\":{\"values\":[[{\"complex\":{\"_0\":{\"imaginary\":-1,\"real\":0}}}]]}}}}}\n{\"ok\":true,\"result\":{\"exact\":false,\"text\":\"matrix([[0.5 - 0.5i]])\",\"value\":{\"matrix\":{\"_0\":{\"values\":[[{\"complex\":{\"_0\":{\"imaginary\":-0.5,\"real\":0.5}}}]]}}}}}\n{\"ok\":true,\"result\":{\"arithmetic\":\"binary64-real-or-complex\",\"exact\":false,\"text\":\"matrix([[-1i, 0], [0, 1]])\",\"value\":{\"matrix\":{\"_0\":{\"values\":[[{\"complex\":{\"_0\":{\"imaginary\":-1,\"real\":0}}},{\"complex\":{\"_0\":{\"imaginary\":0,\"real\":0}}}],[{\"complex\":{\"_0\":{\"imaginary\":0,\"real\":0}}},{\"complex\":{\"_0\":{\"imaginary\":0,\"real\":1}}}]]}}}}}\n{\"ok\":true,\"result\":{\"exact\":false,\"text\":\"matrix([[0.5, -0.5i], [-0.5i, 0.5]])\",\"value\":{\"matrix\":{\"_0\":{\"values\":[[{\"complex\":{\"_0\":{\"imaginary\":0,\"real\":0.5}}},{\"complex\":{\"_0\":{\"imaginary\":-0.5,\"real\":0}}}],[{\"complex\":{\"_0\":{\"imaginary\":-0.5,\"real\":0}}},{\"complex\":{\"_0\":{\"imaginary\":0,\"real\":0.5}}}]]}}}}}\n{\"ok\":true,\"result\":{\"arithmetic\":\"binary64-real-or-complex\",\"exact\":false,\"text\":\"matrix([[0.666666666666667, -0.333333333333333i], [0.333333333333333i, 0.666666666666667]])\",\"value\":{\"matrix\":{\"_0\":{\"values\":[[{\"complex\":{\"_0\":{\"imaginary\":0,\"real\":0.6666666666666666}}},{\"complex\":{\"_0\":{\"imaginary\":-0.3333333333333333,\"real\":0}}}],[{\"complex\":{\"_0\":{\"imaginary\":0.3333333333333333,\"real\":0}}},{\"complex\":{\"_0\":{\"imaginary\":0,\"real\":0.6666666666666666}}}]]}}}}}\n{\"ok\":true,\"result\":{\"exact\":false,\"text\":\"matrix([[0, -1i], [-1i, 0]])\",\"value\":{\"matrix\":{\"_0\":{\"values\":[[{\"complex\":{\"_0\":{\"imaginary\":0,\"real\":0}}},{\"complex\":{\"_0\":{\"imaginary\":-1,\"real\":0}}}],[{\"complex\":{\"_0\":{\"imaginary\":-1,\"real\":0}}},{\"complex\":{\"_0\":{\"imaginary\":0,\"real\":0}}}]]}}}}}\n{\"ok\":true,\"result\":{\"arithmetic\":\"binary64-real-or-complex\",\"exact\":false,\"text\":\"matrix([[0.2 - 0.6i, -0.8 + 0.4i, 0.4 - 0.2i], [0.1 + 0.2i, 0.6 + 0.2i, -0.3 - 0.1i], [-0.3 - 0.1i, 0.2 + 0.4i, 0.4 - 0.2i]])\",\"value\":{\"matrix\":{\"_0\":{\"values\":[[{\"complex\":{\"_0\":{\"imaginary\":-0.6,\"real\":0.2}}},{\"complex\":{\"_0\":{\"imaginary\":0.4,\"real\":-0.8}}},{\"complex\":{\"_0\":{\"imaginary\":-0.2,\"real\":0.4}}}],[{\"complex\":{\"_0\":{\"imaginary\":0.2,\"real\":0.1}}},{\"complex\":{\"_0\":{\"imaginary\":0.2,\"real\":0.6}}},{\"complex\":{\"_0\":{\"imaginary\":-0.1,\"real\":-0.3}}}],[{\"complex\":{\"_0\":{\"imaginary\":-0.1,\"real\":-0.3}}},{\"complex\":{\"_0\":{\"imaginary\":0.4,\"real\":0.2}}},{\"complex\":{\"_0\":{\"imaginary\":-0.2,\"real\":0.4}}}]]}}}}}\n{\"ok\":true,\"result\":{\"exact\":false,\"text\":\"matrix([[0, 0, 0.5 + 0.5i], [-1i, 0, 0], [0, 0.5, 0]])\",\"value\":{\"matrix\":{\"_0\":{\"values\":[[{\"complex\":{\"_0\":{\"imaginary\":0,\"real\":0}}},{\"complex\":{\"_0\":{\"imaginary\":0,\"real\":0}}},{\"complex\":{\"_0\":{\"imaginary\":0.5,\"real\":0.5}}}],[{\"complex\":{\"_0\":{\"imaginary\":-1,\"real\":0}}},{\"complex\":{\"_0\":{\"imaginary\":0,\"real\":0}}},{\"complex\":{\"_0\":{\"imaginary\":0,\"real\":0}}}],[{\"complex\":{\"_0\":{\"imaginary\":0,\"real\":0}}},{\"complex\":{\"_0\":{\"imaginary\":0,\"real\":0.5}}},{\"complex\":{\"_0\":{\"imaginary\":0,\"real\":0}}}]]}}}}}\n{\"ok\":true,\"result\":{\"arithmetic\":\"binary64-real-or-complex\",\"exact\":false,\"text\":\"matrix([[0.545454545454545, -0.818181818181818i], [-0.818181818181818i, 0.272727272727273]])\",\"value\":{\"matrix\":{\"_0\":{\"values\":[[{\"complex\":{\"_0\":{\"imaginary\":0,\"real\":0.5454545454545454}}},{\"complex\":{\"_0\":{\"imaginary\":-0.8181818181818182,\"real\":0}}}],[{\"complex\":{\"_0\":{\"imaginary\":-0.8181818181818182,\"real\":0}}},{\"complex\":{\"_0\":{\"imaginary\":0,\"real\":0.2727272727272727}}}]]}}}}}\n{\"ok\":true,\"result\":{\"exact\":false,\"text\":\"matrix([[5E-309 - 5E-309i]])\",\"value\":{\"matrix\":{\"_0\":{\"values\":[[{\"complex\":{\"_0\":{\"imaginary\":-5e-309,\"real\":5e-309}}}]]}}}}}\n{\"ok\":true,\"result\":{\"arithmetic\":\"binary64-real-or-complex\",\"exact\":false,\"text\":\"matrix([[5E+307 - 5E+307i]])\",\"value\":{\"matrix\":{\"_0\":{\"values\":[[{\"complex\":{\"_0\":{\"imaginary\":-5e+307,\"real\":5e+307}}}]]}}}}}\n{\"ok\":true,\"result\":{\"exact\":false,\"text\":\"matrix([[1 - 5E-324i]])\",\"value\":{\"matrix\":{\"_0\":{\"values\":[[{\"complex\":{\"_0\":{\"imaginary\":-5e-324,\"real\":1}}}]]}}}}}\n{\"ok\":true,\"result\":{\"exact\":false,\"text\":\"matrix([[0.5, -0.5i], [-0.5i, 0.5]])\",\"value\":{\"matrix\":{\"_0\":{\"values\":[[{\"complex\":{\"_0\":{\"imaginary\":0,\"real\":0.5}}},{\"complex\":{\"_0\":{\"imaginary\":-0.5,\"real\":0}}}],[{\"complex\":{\"_0\":{\"imaginary\":-0.5,\"real\":0}}},{\"complex\":{\"_0\":{\"imaginary\":0,\"real\":0.49999999999999994}}}]]}}}}}\n{\"ok\":true,\"result\":{\"exact\":false,\"text\":\"matrix([[0.5, -0.5i], [-0.5i, 0.5]])\",\"value\":{\"matrix\":{\"_0\":{\"values\":[[{\"complex\":{\"_0\":{\"imaginary\":0,\"real\":0.5}}},{\"complex\":{\"_0\":{\"imaginary\":-0.5,\"real\":0}}}],[{\"complex\":{\"_0\":{\"imaginary\":-0.5,\"real\":0}}},{\"complex\":{\"_0\":{\"imaginary\":0,\"real\":0.5}}}]]}}}}}\n{\"ok\":true,\"result\":{\"arithmetic\":\"binary64-real-or-complex\",\"exact\":false,\"text\":\"matrix([[0.5, -0.5i], [-0.5i, 0.5]])\",\"value\":{\"matrix\":{\"_0\":{\"values\":[[{\"complex\":{\"_0\":{\"imaginary\":0,\"real\":0.5}}},{\"complex\":{\"_0\":{\"imaginary\":-0.5,\"real\":0}}}],[{\"complex\":{\"_0\":{\"imaginary\":-0.5,\"real\":0}}},{\"complex\":{\"_0\":{\"imaginary\":0,\"real\":0.5}}}]]}}}}}\n{\"ok\":true,\"result\":{\"exact\":true,\"text\":\"99\",\"value\":{\"exact\":{\"_0\":{\"denominator\":\"1\",\"numerator\":\"99\"}}}}}\n{\"ok\":true,\"result\":{\"exact\":false,\"text\":\"matrix([[0.5, -0.5i], [-0.5i, 0.5]])\",\"value\":{\"matrix\":{\"_0\":{\"values\":[[{\"complex\":{\"_0\":{\"imaginary\":0,\"real\":0.5}}},{\"complex\":{\"_0\":{\"imaginary\":-0.5,\"real\":0}}}],[{\"complex\":{\"_0\":{\"imaginary\":-0.5,\"real\":0}}},{\"complex\":{\"_0\":{\"imaginary\":0,\"real\":0.5}}}]]}}}}}\n{\"ok\":true,\"result\":{\"exact\":false,\"text\":\"matrix([[0.5, -0.5i], [-0.5i, 0.5]])\",\"value\":{\"matrix\":{\"_0\":{\"values\":[[{\"complex\":{\"_0\":{\"imaginary\":0,\"real\":0.5}}},{\"complex\":{\"_0\":{\"imaginary\":-0.5,\"real\":0}}}],[{\"complex\":{\"_0\":{\"imaginary\":-0.5,\"real\":0}}},{\"complex\":{\"_0\":{\"imaginary\":0,\"real\":0.5}}}]]}}}}}\n{\"error\":{\"code\":\"domain_error\",\"message\":\"A singular matrix has no inverse\"},\"ok\":false}\n{\"error\":{\"code\":\"dimension_mismatch\",\"message\":\"Matrix inversion requires a square matrix\"},\"ok\":false}\n{\"error\":{\"code\":\"unsupported_operation\",\"message\":\"A nonzero complex matrix inverse component is outside finite nonzero binary64 range\"},\"ok\":false}\n{\"error\":{\"code\":\"unsupported_operation\",\"message\":\"A nonzero complex matrix inverse component is outside finite nonzero binary64 range\"},\"ok\":false}\n{\"ok\":true,\"result\":{\"arithmetic\":\"exact-rational\",\"exact\":true,\"text\":\"matrix([[2/3, -1/3], [-1/3, 2/3]])\",\"value\":{\"matrix\":{\"_0\":{\"values\":[[{\"exact\":{\"_0\":{\"denominator\":\"3\",\"numerator\":\"2\"}}},{\"exact\":{\"_0\":{\"denominator\":\"3\",\"numerator\":\"-1\"}}}],[{\"exact\":{\"_0\":{\"denominator\":\"3\",\"numerator\":\"-1\"}}},{\"exact\":{\"_0\":{\"denominator\":\"3\",\"numerator\":\"2\"}}}]]}}}}}\n{\"ok\":true,\"result\":{\"arithmetic\":\"binary64-real-or-complex\",\"exact\":false,\"text\":\"matrix([[0.5, 0], [0, 1]])\",\"value\":{\"matrix\":{\"_0\":{\"values\":[[{\"real\":{\"_0\":0.5}},{\"real\":{\"_0\":0}}],[{\"real\":{\"_0\":0}},{\"real\":{\"_0\":1}}]]}}}}}\n{\"ok\":true,\"result\":{\"arithmetic\":\"binary64-real-or-complex\",\"exact\":false,\"text\":\"matrix([[0.5]])\",\"value\":{\"matrix\":{\"_0\":{\"values\":[[{\"real\":{\"_0\":0.5}}]]}}}}}\n{\"error\":{\"code\":\"domain_error\",\"message\":\"Matrix tolerance must be finite and positive\"},\"ok\":false}\n{\"ok\":true,\"result\":{\"exact\":false,\"text\":\"matrix([[0.5, -0.5i], [-0.5i, 0.5]])\",\"value\":{\"matrix\":{\"_0\":{\"values\":[[{\"complex\":{\"_0\":{\"imaginary\":0,\"real\":0.5}}},{\"complex\":{\"_0\":{\"imaginary\":-0.5,\"real\":0}}}],[{\"complex\":{\"_0\":{\"imaginary\":-0.5,\"real\":0}}},{\"complex\":{\"_0\":{\"imaginary\":0,\"real\":0.5}}}]]}}}}}\n{\"ok\":true,\"result\":{\"exact\":false,\"text\":\"matrix([[0, -0.5i], [-0.5i, 0]])\",\"value\":{\"matrix\":{\"_0\":{\"values\":[[{\"complex\":{\"_0\":{\"imaginary\":0,\"real\":0}}},{\"complex\":{\"_0\":{\"imaginary\":-0.5,\"real\":0}}}],[{\"complex\":{\"_0\":{\"imaginary\":-0.5,\"real\":0}}},{\"complex\":{\"_0\":{\"imaginary\":0,\"real\":0}}}]]}}}}}\n{\"error\":{\"code\":\"unsupported_operation\",\"message\":\"This numerical matrix backend accepts real entries; complex matrix elimination and decomposition require a complex backend.\"},\"ok\":false}\n{\"ok\":true,\"result\":{\"exact\":false,\"text\":\"matrix([[-1i]])\",\"value\":{\"matrix\":{\"_0\":{\"values\":[[{\"complex\":{\"_0\":{\"imaginary\":-1,\"real\":-0}}}]]}}}}}\n{\"ok\":true,\"result\":{\"exact\":false,\"text\":\"matrix([[1, 0], [0, -1i]])\",\"value\":{\"matrix\":{\"_0\":{\"values\":[[{\"complex\":{\"_0\":{\"imaginary\":-0,\"real\":1}}},{\"complex\":{\"_0\":{\"imaginary\":0,\"real\":0}}}],[{\"complex\":{\"_0\":{\"imaginary\":0,\"real\":0}}},{\"complex\":{\"_0\":{\"imaginary\":-1,\"real\":0}}}]]}}}}}\n{\"ok\":true,\"result\":{\"exact\":true,\"text\":\"matrix([[2/3, -1/3], [-1/3, 2/3]])\",\"value\":{\"matrix\":{\"_0\":{\"values\":[[{\"exact\":{\"_0\":{\"denominator\":\"3\",\"numerator\":\"2\"}}},{\"exact\":{\"_0\":{\"denominator\":\"3\",\"numerator\":\"-1\"}}}],[{\"exact\":{\"_0\":{\"denominator\":\"3\",\"numerator\":\"-1\"}}},{\"exact\":{\"_0\":{\"denominator\":\"3\",\"numerator\":\"2\"}}}]]}}}}}\n",
+      "stderr": "",
+      "finishedAt": "2026-12-31T13:42:06.655225+00:00",
+      "elapsedMilliseconds": 109.11418099999537
+    },
+    "MCP": {
+      "command": [
+        "/__w/Axiom/Axiom/.build/x86_64-unknown-linux-gnu/debug/axiom-mcp"
+      ],
+      "stdin": "{\"jsonrpc\": \"2.0\", \"id\": \"initialize\", \"method\": \"initialize\", \"params\": {\"protocolVersion\": \"2025-11-25\", \"capabilities\": {}, \"clientInfo\": {\"name\": \"axiom-complex-matrix-reference\", \"version\": \"1\"}}}\n{\"jsonrpc\": \"2.0\", \"method\": \"notifications/initialized\"}\n{\"jsonrpc\": \"2.0\", \"id\": \"imaginary-unit-scalar\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"inverse(matrix([[i]]))\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"one-plus-i-scalar\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"inverse(matrix([[1+i]]))\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"imaginary-diagonal\", \"method\": \"tools/call\", \"params\": {\"name\": \"matrix\", \"arguments\": {\"expression\": \"matrix([[i,0],[0,1]])\", \"op\": \"inverse\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"symmetric-complex-two-by-two\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"inverse(matrix([[1,i],[i,1]]))\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"hermitian-complex-two-by-two\", \"method\": \"tools/call\", \"params\": {\"name\": \"matrix\", \"arguments\": {\"expression\": \"matrix([[2,i],[-i,2]])\", \"op\": \"inverse\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"zero-real-diagonal-exchange\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"inverse(matrix([[0,i],[i,0]]))\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"dense-complex-three-by-three\", \"method\": \"tools/call\", \"params\": {\"name\": \"matrix\", \"arguments\": {\"expression\": \"matrix([[1+i,2,0],[0,1-i,1],[i,0,2]])\", \"op\": \"inverse\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"complex-scaled-permutation\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"inverse(matrix([[0,i,0],[0,0,2],[1-i,0,0]]))\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"mixed-exact-rational-cells\", \"method\": \"tools/call\", \"params\": {\"name\": \"matrix\", \"arguments\": {\"expression\": \"matrix([[1/3,i],[i,2/3]])\", \"op\": \"inverse\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"large-components-avoid-norm-overflow\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"inverse(matrix([[complex(1e308,1e308)]]))\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"small-components-avoid-norm-underflow\", \"method\": \"tools/call\", \"params\": {\"name\": \"matrix\", \"arguments\": {\"expression\": \"matrix([[complex(1e-308,1e-308)]])\", \"op\": \"inverse\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"smallest-imaginary-component-survives\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"inverse(matrix([[complex(1,5e-324)]]))\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"stored-binary64-variable\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"inverse(matrix([[v,i],[i,1]]))\", \"variables\": {\"v\": 0.9999999999999999}}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"negative-first-power\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"matrix([[1,i],[i,1]])^(-1)\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"explicit-operation-keeps-standard-inverse\", \"method\": \"tools/call\", \"params\": {\"name\": \"matrix\", \"arguments\": {\"expression\": \"matrix([[1,i],[i,1]])\", \"op\": \"inverse\", \"functions\": [{\"name\": \"inverse\", \"parameters\": [\"M\"], \"expression\": \"99\"}]}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"direct-user-inverse-override\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"inverse(matrix([[1,i],[i,1]]))\", \"functions\": [{\"name\": \"inverse\", \"parameters\": [\"M\"], \"expression\": \"99\"}]}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"explicit-builtin-inverse-override\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"builtin(inverse,matrix([[1,i],[i,1]]))\", \"functions\": [{\"name\": \"inverse\", \"parameters\": [\"M\"], \"expression\": \"99\"}]}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"unselected-singular-inverse-stays-lazy\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"if(1=1,inverse(matrix([[1,i],[i,1]])),inverse(matrix([[1,i],[i,-1]])))\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"singular-complex-matrix\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"inverse(matrix([[1,i],[i,-1]]))\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"rectangular-complex-matrix\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"inverse(matrix([[1,i,0],[0,1,i]]))\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"nonzero-result-overflows\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"inverse(matrix([[complex(0,1e-320)]]))\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"nonzero-component-underflows\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"inverse(matrix([[complex(1e308,1)]]))\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"retained-exact-real-inverse\", \"method\": \"tools/call\", \"params\": {\"name\": \"matrix\", \"arguments\": {\"expression\": \"matrix([[2,1],[1,2]])\", \"op\": \"inverse\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"retained-real-binary64-inverse\", \"method\": \"tools/call\", \"params\": {\"name\": \"matrix\", \"arguments\": {\"expression\": \"matrix([[v,0],[0,1]])\", \"op\": \"inverse\", \"variables\": {\"v\": 2}}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"retained-zero-imaginary-input\", \"method\": \"tools/call\", \"params\": {\"name\": \"matrix\", \"arguments\": {\"expression\": \"matrix([[complex(2,0)]])\", \"op\": \"inverse\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"invalid-zero-tolerance\", \"method\": \"tools/call\", \"params\": {\"name\": \"matrix\", \"arguments\": {\"expression\": \"matrix([[1,i],[i,1]])\", \"op\": \"inverse\", \"tolerance\": 0}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"inverse-through-user-parameter\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"f(matrix([[1,i],[i,1]]))\", \"functions\": [{\"name\": \"f\", \"parameters\": [\"M\"], \"expression\": \"inverse(M)\"}]}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"negative-second-power\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"matrix([[1,i],[i,1]])^(-2)\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"unimplemented-complex-eigen-stays-explicit\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"eigenvalues(matrix([[i,0],[0,1]]))\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"negative-zero-real-scalar\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"inverse(matrix([[complex(v,1)]]))\", \"variables\": {\"v\": -0.0}}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"diagonal-source-zero-orientation\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"inverse(matrix([[complex(1,0),0],[0,i]]))\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"ordinary-real-control-through-evaluator\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"inverse(matrix([[2,1],[1,2]]))\"}}}\n",
+      "startedAt": "2026-12-31T13:42:06.655923+00:00",
+      "exitCode": 0,
+      "stdout": "{\"id\":\"initialize\",\"jsonrpc\":\"2.0\",\"result\":{\"capabilities\":{\"tools\":{\"listChanged\":false}},\"instructions\":\"Offline math and editable documents through Axiom's shared engine. Inspect convergence, residuals, domains and diagnostics. Rendered images are not editable documents. Existing file saves require revision preconditions. Recognition results require review before calculation.\",\"protocolVersion\":\"2025-11-25\",\"serverInfo\":{\"name\":\"axiom-mcp\",\"title\":\"Axiom\",\"version\":\"0.1.0-beta.1\"}}}\n{\"id\":\"imaginary-unit-scalar\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"exact\\\":false,\\\"text\\\":\\\"matrix([[-1i]])\\\",\\\"value\\\":{\\\"matrix\\\":{\\\"_0\\\":{\\\"values\\\":[[{\\\"complex\\\":{\\\"_0\\\":{\\\"imaginary\\\":-1,\\\"real\\\":0}}}]]}}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"exact\":false,\"text\":\"matrix([[-1i]])\",\"value\":{\"matrix\":{\"_0\":{\"values\":[[{\"complex\":{\"_0\":{\"imaginary\":-1,\"real\":0}}}]]}}}}}}\n{\"id\":\"imaginary-diagonal\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"arithmetic\\\":\\\"binary64-real-or-complex\\\",\\\"exact\\\":false,\\\"text\\\":\\\"matrix([[-1i, 0], [0, 1]])\\\",\\\"value\\\":{\\\"matrix\\\":{\\\"_0\\\":{\\\"values\\\":[[{\\\"complex\\\":{\\\"_0\\\":{\\\"imaginary\\\":-1,\\\"real\\\":0}}},{\\\"complex\\\":{\\\"_0\\\":{\\\"imaginary\\\":0,\\\"real\\\":0}}}],[{\\\"complex\\\":{\\\"_0\\\":{\\\"imaginary\\\":0,\\\"real\\\":0}}},{\\\"complex\\\":{\\\"_0\\\":{\\\"imaginary\\\":0,\\\"real\\\":1}}}]]}}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"arithmetic\":\"binary64-real-or-complex\",\"exact\":false,\"text\":\"matrix([[-1i, 0], [0, 1]])\",\"value\":{\"matrix\":{\"_0\":{\"values\":[[{\"complex\":{\"_0\":{\"imaginary\":-1,\"real\":0}}},{\"complex\":{\"_0\":{\"imaginary\":0,\"real\":0}}}],[{\"complex\":{\"_0\":{\"imaginary\":0,\"real\":0}}},{\"complex\":{\"_0\":{\"imaginary\":0,\"real\":1}}}]]}}}}}}\n{\"id\":\"one-plus-i-scalar\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"exact\\\":false,\\\"text\\\":\\\"matrix([[0.5 - 0.5i]])\\\",\\\"value\\\":{\\\"matrix\\\":{\\\"_0\\\":{\\\"values\\\":[[{\\\"complex\\\":{\\\"_0\\\":{\\\"imaginary\\\":-0.5,\\\"real\\\":0.5}}}]]}}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"exact\":false,\"text\":\"matrix([[0.5 - 0.5i]])\",\"value\":{\"matrix\":{\"_0\":{\"values\":[[{\"complex\":{\"_0\":{\"imaginary\":-0.5,\"real\":0.5}}}]]}}}}}}\n{\"id\":\"symmetric-complex-two-by-two\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"exact\\\":false,\\\"text\\\":\\\"matrix([[0.5, -0.5i], [-0.5i, 0.5]])\\\",\\\"value\\\":{\\\"matrix\\\":{\\\"_0\\\":{\\\"values\\\":[[{\\\"complex\\\":{\\\"_0\\\":{\\\"imaginary\\\":0,\\\"real\\\":0.5}}},{\\\"complex\\\":{\\\"_0\\\":{\\\"imaginary\\\":-0.5,\\\"real\\\":0}}}],[{\\\"complex\\\":{\\\"_0\\\":{\\\"imaginary\\\":-0.5,\\\"real\\\":0}}},{\\\"complex\\\":{\\\"_0\\\":{\\\"imaginary\\\":0,\\\"real\\\":0.5}}}]]}}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"exact\":false,\"text\":\"matrix([[0.5, -0.5i], [-0.5i, 0.5]])\",\"value\":{\"matrix\":{\"_0\":{\"values\":[[{\"complex\":{\"_0\":{\"imaginary\":0,\"real\":0.5}}},{\"complex\":{\"_0\":{\"imaginary\":-0.5,\"real\":0}}}],[{\"complex\":{\"_0\":{\"imaginary\":-0.5,\"real\":0}}},{\"complex\":{\"_0\":{\"imaginary\":0,\"real\":0.5}}}]]}}}}}}\n{\"id\":\"hermitian-complex-two-by-two\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"arithmetic\\\":\\\"binary64-real-or-complex\\\",\\\"exact\\\":false,\\\"text\\\":\\\"matrix([[0.666666666666667, -0.333333333333333i], [0.333333333333333i, 0.666666666666667]])\\\",\\\"value\\\":{\\\"matrix\\\":{\\\"_0\\\":{\\\"values\\\":[[{\\\"complex\\\":{\\\"_0\\\":{\\\"imaginary\\\":0,\\\"real\\\":0.6666666666666666}}},{\\\"complex\\\":{\\\"_0\\\":{\\\"imaginary\\\":-0.3333333333333333,\\\"real\\\":0}}}],[{\\\"complex\\\":{\\\"_0\\\":{\\\"imaginary\\\":0.3333333333333333,\\\"real\\\":0}}},{\\\"complex\\\":{\\\"_0\\\":{\\\"imaginary\\\":0,\\\"real\\\":0.6666666666666666}}}]]}}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"arithmetic\":\"binary64-real-or-complex\",\"exact\":false,\"text\":\"matrix([[0.666666666666667, -0.333333333333333i], [0.333333333333333i, 0.666666666666667]])\",\"value\":{\"matrix\":{\"_0\":{\"values\":[[{\"complex\":{\"_0\":{\"imaginary\":0,\"real\":0.6666666666666666}}},{\"complex\":{\"_0\":{\"imaginary\":-0.3333333333333333,\"real\":0}}}],[{\"complex\":{\"_0\":{\"imaginary\":0.3333333333333333,\"real\":0}}},{\"complex\":{\"_0\":{\"imaginary\":0,\"real\":0.6666666666666666}}}]]}}}}}}\n{\"id\":\"zero-real-diagonal-exchange\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"exact\\\":false,\\\"text\\\":\\\"matrix([[0, -1i], [-1i, 0]])\\\",\\\"value\\\":{\\\"matrix\\\":{\\\"_0\\\":{\\\"values\\\":[[{\\\"complex\\\":{\\\"_0\\\":{\\\"imaginary\\\":0,\\\"real\\\":0}}},{\\\"complex\\\":{\\\"_0\\\":{\\\"imaginary\\\":-1,\\\"real\\\":0}}}],[{\\\"complex\\\":{\\\"_0\\\":{\\\"imaginary\\\":-1,\\\"real\\\":0}}},{\\\"complex\\\":{\\\"_0\\\":{\\\"imaginary\\\":0,\\\"real\\\":0}}}]]}}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"exact\":false,\"text\":\"matrix([[0, -1i], [-1i, 0]])\",\"value\":{\"matrix\":{\"_0\":{\"values\":[[{\"complex\":{\"_0\":{\"imaginary\":0,\"real\":0}}},{\"complex\":{\"_0\":{\"imaginary\":-1,\"real\":0}}}],[{\"complex\":{\"_0\":{\"imaginary\":-1,\"real\":0}}},{\"complex\":{\"_0\":{\"imaginary\":0,\"real\":0}}}]]}}}}}}\n{\"id\":\"dense-complex-three-by-three\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"arithmetic\\\":\\\"binary64-real-or-complex\\\",\\\"exact\\\":false,\\\"text\\\":\\\"matrix([[0.2 - 0.6i, -0.8 + 0.4i, 0.4 - 0.2i], [0.1 + 0.2i, 0.6 + 0.2i, -0.3 - 0.1i], [-0.3 - 0.1i, 0.2 + 0.4i, 0.4 - 0.2i]])\\\",\\\"value\\\":{\\\"matrix\\\":{\\\"_0\\\":{\\\"values\\\":[[{\\\"complex\\\":{\\\"_0\\\":{\\\"imaginary\\\":-0.6,\\\"real\\\":0.2}}},{\\\"complex\\\":{\\\"_0\\\":{\\\"imaginary\\\":0.4,\\\"real\\\":-0.8}}},{\\\"complex\\\":{\\\"_0\\\":{\\\"imaginary\\\":-0.2,\\\"real\\\":0.4}}}],[{\\\"complex\\\":{\\\"_0\\\":{\\\"imaginary\\\":0.2,\\\"real\\\":0.1}}},{\\\"complex\\\":{\\\"_0\\\":{\\\"imaginary\\\":0.2,\\\"real\\\":0.6}}},{\\\"complex\\\":{\\\"_0\\\":{\\\"imaginary\\\":-0.1,\\\"real\\\":-0.3}}}],[{\\\"complex\\\":{\\\"_0\\\":{\\\"imaginary\\\":-0.1,\\\"real\\\":-0.3}}},{\\\"complex\\\":{\\\"_0\\\":{\\\"imaginary\\\":0.4,\\\"real\\\":0.2}}},{\\\"complex\\\":{\\\"_0\\\":{\\\"imaginary\\\":-0.2,\\\"real\\\":0.4}}}]]}}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"arithmetic\":\"binary64-real-or-complex\",\"exact\":false,\"text\":\"matrix([[0.2 - 0.6i, -0.8 + 0.4i, 0.4 - 0.2i], [0.1 + 0.2i, 0.6 + 0.2i, -0.3 - 0.1i], [-0.3 - 0.1i, 0.2 + 0.4i, 0.4 - 0.2i]])\",\"value\":{\"matrix\":{\"_0\":{\"values\":[[{\"complex\":{\"_0\":{\"imaginary\":-0.6,\"real\":0.2}}},{\"complex\":{\"_0\":{\"imaginary\":0.4,\"real\":-0.8}}},{\"complex\":{\"_0\":{\"imaginary\":-0.2,\"real\":0.4}}}],[{\"complex\":{\"_0\":{\"imaginary\":0.2,\"real\":0.1}}},{\"complex\":{\"_0\":{\"imaginary\":0.2,\"real\":0.6}}},{\"complex\":{\"_0\":{\"imaginary\":-0.1,\"real\":-0.3}}}],[{\"complex\":{\"_0\":{\"imaginary\":-0.1,\"real\":-0.3}}},{\"complex\":{\"_0\":{\"imaginary\":0.4,\"real\":0.2}}},{\"complex\":{\"_0\":{\"imaginary\":-0.2,\"real\":0.4}}}]]}}}}}}\n{\"id\":\"mixed-exact-rational-cells\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"arithmetic\\\":\\\"binary64-real-or-complex\\\",\\\"exact\\\":false,\\\"text\\\":\\\"matrix([[0.545454545454545, -0.818181818181818i], [-0.818181818181818i, 0.272727272727273]])\\\",\\\"value\\\":{\\\"matrix\\\":{\\\"_0\\\":{\\\"values\\\":[[{\\\"complex\\\":{\\\"_0\\\":{\\\"imaginary\\\":0,\\\"real\\\":0.5454545454545454}}},{\\\"complex\\\":{\\\"_0\\\":{\\\"imaginary\\\":-0.8181818181818182,\\\"real\\\":0}}}],[{\\\"complex\\\":{\\\"_0\\\":{\\\"imaginary\\\":-0.8181818181818182,\\\"real\\\":0}}},{\\\"complex\\\":{\\\"_0\\\":{\\\"imaginary\\\":0,\\\"real\\\":0.2727272727272727}}}]]}}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"arithmetic\":\"binary64-real-or-complex\",\"exact\":false,\"text\":\"matrix([[0.545454545454545, -0.818181818181818i], [-0.818181818181818i, 0.272727272727273]])\",\"value\":{\"matrix\":{\"_0\":{\"values\":[[{\"complex\":{\"_0\":{\"imaginary\":0,\"real\":0.5454545454545454}}},{\"complex\":{\"_0\":{\"imaginary\":-0.8181818181818182,\"real\":0}}}],[{\"complex\":{\"_0\":{\"imaginary\":-0.8181818181818182,\"real\":0}}},{\"complex\":{\"_0\":{\"imaginary\":0,\"real\":0.2727272727272727}}}]]}}}}}}\n{\"id\":\"large-components-avoid-norm-overflow\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"exact\\\":false,\\\"text\\\":\\\"matrix([[5E-309 - 5E-309i]])\\\",\\\"value\\\":{\\\"matrix\\\":{\\\"_0\\\":{\\\"values\\\":[[{\\\"complex\\\":{\\\"_0\\\":{\\\"imaginary\\\":-5e-309,\\\"real\\\":5e-309}}}]]}}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"exact\":false,\"text\":\"matrix([[5E-309 - 5E-309i]])\",\"value\":{\"matrix\":{\"_0\":{\"values\":[[{\"complex\":{\"_0\":{\"imaginary\":-5e-309,\"real\":5e-309}}}]]}}}}}}\n{\"id\":\"complex-scaled-permutation\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"exact\\\":false,\\\"text\\\":\\\"matrix([[0, 0, 0.5 + 0.5i], [-1i, 0, 0], [0, 0.5, 0]])\\\",\\\"value\\\":{\\\"matrix\\\":{\\\"_0\\\":{\\\"values\\\":[[{\\\"complex\\\":{\\\"_0\\\":{\\\"imaginary\\\":0,\\\"real\\\":0}}},{\\\"complex\\\":{\\\"_0\\\":{\\\"imaginary\\\":0,\\\"real\\\":0}}},{\\\"complex\\\":{\\\"_0\\\":{\\\"imaginary\\\":0.5,\\\"real\\\":0.5}}}],[{\\\"complex\\\":{\\\"_0\\\":{\\\"imaginary\\\":-1,\\\"real\\\":0}}},{\\\"complex\\\":{\\\"_0\\\":{\\\"imaginary\\\":0,\\\"real\\\":0}}},{\\\"complex\\\":{\\\"_0\\\":{\\\"imaginary\\\":0,\\\"real\\\":0}}}],[{\\\"complex\\\":{\\\"_0\\\":{\\\"imaginary\\\":0,\\\"real\\\":0}}},{\\\"complex\\\":{\\\"_0\\\":{\\\"imaginary\\\":0,\\\"real\\\":0.5}}},{\\\"complex\\\":{\\\"_0\\\":{\\\"imaginary\\\":0,\\\"real\\\":0}}}]]}}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"exact\":false,\"text\":\"matrix([[0, 0, 0.5 + 0.5i], [-1i, 0, 0], [0, 0.5, 0]])\",\"value\":{\"matrix\":{\"_0\":{\"values\":[[{\"complex\":{\"_0\":{\"imaginary\":0,\"real\":0}}},{\"complex\":{\"_0\":{\"imaginary\":0,\"real\":0}}},{\"complex\":{\"_0\":{\"imaginary\":0.5,\"real\":0.5}}}],[{\"complex\":{\"_0\":{\"imaginary\":-1,\"real\":0}}},{\"complex\":{\"_0\":{\"imaginary\":0,\"real\":0}}},{\"complex\":{\"_0\":{\"imaginary\":0,\"real\":0}}}],[{\"complex\":{\"_0\":{\"imaginary\":0,\"real\":0}}},{\"complex\":{\"_0\":{\"imaginary\":0,\"real\":0.5}}},{\"complex\":{\"_0\":{\"imaginary\":0,\"real\":0}}}]]}}}}}}\n{\"id\":\"small-components-avoid-norm-underflow\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"arithmetic\\\":\\\"binary64-real-or-complex\\\",\\\"exact\\\":false,\\\"text\\\":\\\"matrix([[5E+307 - 5E+307i]])\\\",\\\"value\\\":{\\\"matrix\\\":{\\\"_0\\\":{\\\"values\\\":[[{\\\"complex\\\":{\\\"_0\\\":{\\\"imaginary\\\":-5e+307,\\\"real\\\":5e+307}}}]]}}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"arithmetic\":\"binary64-real-or-complex\",\"exact\":false,\"text\":\"matrix([[5E+307 - 5E+307i]])\",\"value\":{\"matrix\":{\"_0\":{\"values\":[[{\"complex\":{\"_0\":{\"imaginary\":-5e+307,\"real\":5e+307}}}]]}}}}}}\n{\"id\":\"stored-binary64-variable\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"exact\\\":false,\\\"text\\\":\\\"matrix([[0.5, -0.5i], [-0.5i, 0.5]])\\\",\\\"value\\\":{\\\"matrix\\\":{\\\"_0\\\":{\\\"values\\\":[[{\\\"complex\\\":{\\\"_0\\\":{\\\"imaginary\\\":0,\\\"real\\\":0.5}}},{\\\"complex\\\":{\\\"_0\\\":{\\\"imaginary\\\":-0.5,\\\"real\\\":0}}}],[{\\\"complex\\\":{\\\"_0\\\":{\\\"imaginary\\\":-0.5,\\\"real\\\":0}}},{\\\"complex\\\":{\\\"_0\\\":{\\\"imaginary\\\":0,\\\"real\\\":0.49999999999999994}}}]]}}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"exact\":false,\"text\":\"matrix([[0.5, -0.5i], [-0.5i, 0.5]])\",\"value\":{\"matrix\":{\"_0\":{\"values\":[[{\"complex\":{\"_0\":{\"imaginary\":0,\"real\":0.5}}},{\"complex\":{\"_0\":{\"imaginary\":-0.5,\"real\":0}}}],[{\"complex\":{\"_0\":{\"imaginary\":-0.5,\"real\":0}}},{\"complex\":{\"_0\":{\"imaginary\":0,\"real\":0.49999999999999994}}}]]}}}}}}\n{\"id\":\"direct-user-inverse-override\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"exact\\\":true,\\\"text\\\":\\\"99\\\",\\\"value\\\":{\\\"exact\\\":{\\\"_0\\\":{\\\"denominator\\\":\\\"1\\\",\\\"numerator\\\":\\\"99\\\"}}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"exact\":true,\"text\":\"99\",\"value\":{\"exact\":{\"_0\":{\"denominator\":\"1\",\"numerator\":\"99\"}}}}}}\n{\"id\":\"smallest-imaginary-component-survives\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"exact\\\":false,\\\"text\\\":\\\"matrix([[1 - 5E-324i]])\\\",\\\"value\\\":{\\\"matrix\\\":{\\\"_0\\\":{\\\"values\\\":[[{\\\"complex\\\":{\\\"_0\\\":{\\\"imaginary\\\":-5e-324,\\\"real\\\":1}}}]]}}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"exact\":false,\"text\":\"matrix([[1 - 5E-324i]])\",\"value\":{\"matrix\":{\"_0\":{\"values\":[[{\"complex\":{\"_0\":{\"imaginary\":-5e-324,\"real\":1}}}]]}}}}}}\n{\"id\":\"explicit-operation-keeps-standard-inverse\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"arithmetic\\\":\\\"binary64-real-or-complex\\\",\\\"exact\\\":false,\\\"text\\\":\\\"matrix([[0.5, -0.5i], [-0.5i, 0.5]])\\\",\\\"value\\\":{\\\"matrix\\\":{\\\"_0\\\":{\\\"values\\\":[[{\\\"complex\\\":{\\\"_0\\\":{\\\"imaginary\\\":0,\\\"real\\\":0.5}}},{\\\"complex\\\":{\\\"_0\\\":{\\\"imaginary\\\":-0.5,\\\"real\\\":0}}}],[{\\\"complex\\\":{\\\"_0\\\":{\\\"imaginary\\\":-0.5,\\\"real\\\":0}}},{\\\"complex\\\":{\\\"_0\\\":{\\\"imaginary\\\":0,\\\"real\\\":0.5}}}]]}}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"arithmetic\":\"binary64-real-or-complex\",\"exact\":false,\"text\":\"matrix([[0.5, -0.5i], [-0.5i, 0.5]])\",\"value\":{\"matrix\":{\"_0\":{\"values\":[[{\"complex\":{\"_0\":{\"imaginary\":0,\"real\":0.5}}},{\"complex\":{\"_0\":{\"imaginary\":-0.5,\"real\":0}}}],[{\"complex\":{\"_0\":{\"imaginary\":-0.5,\"real\":0}}},{\"complex\":{\"_0\":{\"imaginary\":0,\"real\":0.5}}}]]}}}}}}\n{\"id\":\"negative-first-power\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"exact\\\":false,\\\"text\\\":\\\"matrix([[0.5, -0.5i], [-0.5i, 0.5]])\\\",\\\"value\\\":{\\\"matrix\\\":{\\\"_0\\\":{\\\"values\\\":[[{\\\"complex\\\":{\\\"_0\\\":{\\\"imaginary\\\":0,\\\"real\\\":0.5}}},{\\\"complex\\\":{\\\"_0\\\":{\\\"imaginary\\\":-0.5,\\\"real\\\":0}}}],[{\\\"complex\\\":{\\\"_0\\\":{\\\"imaginary\\\":-0.5,\\\"real\\\":0}}},{\\\"complex\\\":{\\\"_0\\\":{\\\"imaginary\\\":0,\\\"real\\\":0.5}}}]]}}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"exact\":false,\"text\":\"matrix([[0.5, -0.5i], [-0.5i, 0.5]])\",\"value\":{\"matrix\":{\"_0\":{\"values\":[[{\"complex\":{\"_0\":{\"imaginary\":0,\"real\":0.5}}},{\"complex\":{\"_0\":{\"imaginary\":-0.5,\"real\":0}}}],[{\"complex\":{\"_0\":{\"imaginary\":-0.5,\"real\":0}}},{\"complex\":{\"_0\":{\"imaginary\":0,\"real\":0.5}}}]]}}}}}}\n{\"id\":\"singular-complex-matrix\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"domain_error\\\",\\\"message\\\":\\\"A singular matrix has no inverse\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"domain_error\",\"message\":\"A singular matrix has no inverse\"}}}}\n{\"id\":\"explicit-builtin-inverse-override\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"exact\\\":false,\\\"text\\\":\\\"matrix([[0.5, -0.5i], [-0.5i, 0.5]])\\\",\\\"value\\\":{\\\"matrix\\\":{\\\"_0\\\":{\\\"values\\\":[[{\\\"complex\\\":{\\\"_0\\\":{\\\"imaginary\\\":0,\\\"real\\\":0.5}}},{\\\"complex\\\":{\\\"_0\\\":{\\\"imaginary\\\":-0.5,\\\"real\\\":0}}}],[{\\\"complex\\\":{\\\"_0\\\":{\\\"imaginary\\\":-0.5,\\\"real\\\":0}}},{\\\"complex\\\":{\\\"_0\\\":{\\\"imaginary\\\":0,\\\"real\\\":0.5}}}]]}}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"exact\":false,\"text\":\"matrix([[0.5, -0.5i], [-0.5i, 0.5]])\",\"value\":{\"matrix\":{\"_0\":{\"values\":[[{\"complex\":{\"_0\":{\"imaginary\":0,\"real\":0.5}}},{\"complex\":{\"_0\":{\"imaginary\":-0.5,\"real\":0}}}],[{\"complex\":{\"_0\":{\"imaginary\":-0.5,\"real\":0}}},{\"complex\":{\"_0\":{\"imaginary\":0,\"real\":0.5}}}]]}}}}}}\n{\"id\":\"unselected-singular-inverse-stays-lazy\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"exact\\\":false,\\\"text\\\":\\\"matrix([[0.5, -0.5i], [-0.5i, 0.5]])\\\",\\\"value\\\":{\\\"matrix\\\":{\\\"_0\\\":{\\\"values\\\":[[{\\\"complex\\\":{\\\"_0\\\":{\\\"imaginary\\\":0,\\\"real\\\":0.5}}},{\\\"complex\\\":{\\\"_0\\\":{\\\"imaginary\\\":-0.5,\\\"real\\\":0}}}],[{\\\"complex\\\":{\\\"_0\\\":{\\\"imaginary\\\":-0.5,\\\"real\\\":0}}},{\\\"complex\\\":{\\\"_0\\\":{\\\"imaginary\\\":0,\\\"real\\\":0.5}}}]]}}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"exact\":false,\"text\":\"matrix([[0.5, -0.5i], [-0.5i, 0.5]])\",\"value\":{\"matrix\":{\"_0\":{\"values\":[[{\"complex\":{\"_0\":{\"imaginary\":0,\"real\":0.5}}},{\"complex\":{\"_0\":{\"imaginary\":-0.5,\"real\":0}}}],[{\"complex\":{\"_0\":{\"imaginary\":-0.5,\"real\":0}}},{\"complex\":{\"_0\":{\"imaginary\":0,\"real\":0.5}}}]]}}}}}}\n{\"id\":\"rectangular-complex-matrix\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"dimension_mismatch\\\",\\\"message\\\":\\\"Matrix inversion requires a square matrix\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"dimension_mismatch\",\"message\":\"Matrix inversion requires a square matrix\"}}}}\n{\"id\":\"nonzero-component-underflows\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"unsupported_operation\\\",\\\"message\\\":\\\"A nonzero complex matrix inverse component is outside finite nonzero binary64 range\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"unsupported_operation\",\"message\":\"A nonzero complex matrix inverse component is outside finite nonzero binary64 range\"}}}}\n{\"id\":\"retained-exact-real-inverse\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"arithmetic\\\":\\\"exact-rational\\\",\\\"exact\\\":true,\\\"text\\\":\\\"matrix([[2/3, -1/3], [-1/3, 2/3]])\\\",\\\"value\\\":{\\\"matrix\\\":{\\\"_0\\\":{\\\"values\\\":[[{\\\"exact\\\":{\\\"_0\\\":{\\\"denominator\\\":\\\"3\\\",\\\"numerator\\\":\\\"2\\\"}}},{\\\"exact\\\":{\\\"_0\\\":{\\\"denominator\\\":\\\"3\\\",\\\"numerator\\\":\\\"-1\\\"}}}],[{\\\"exact\\\":{\\\"_0\\\":{\\\"denominator\\\":\\\"3\\\",\\\"numerator\\\":\\\"-1\\\"}}},{\\\"exact\\\":{\\\"_0\\\":{\\\"denominator\\\":\\\"3\\\",\\\"numerator\\\":\\\"2\\\"}}}]]}}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"arithmetic\":\"exact-rational\",\"exact\":true,\"text\":\"matrix([[2/3, -1/3], [-1/3, 2/3]])\",\"value\":{\"matrix\":{\"_0\":{\"values\":[[{\"exact\":{\"_0\":{\"denominator\":\"3\",\"numerator\":\"2\"}}},{\"exact\":{\"_0\":{\"denominator\":\"3\",\"numerator\":\"-1\"}}}],[{\"exact\":{\"_0\":{\"denominator\":\"3\",\"numerator\":\"-1\"}}},{\"exact\":{\"_0\":{\"denominator\":\"3\",\"numerator\":\"2\"}}}]]}}}}}}\n{\"id\":\"retained-real-binary64-inverse\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"arithmetic\\\":\\\"binary64-real-or-complex\\\",\\\"exact\\\":false,\\\"text\\\":\\\"matrix([[0.5, 0], [0, 1]])\\\",\\\"value\\\":{\\\"matrix\\\":{\\\"_0\\\":{\\\"values\\\":[[{\\\"real\\\":{\\\"_0\\\":0.5}},{\\\"real\\\":{\\\"_0\\\":0}}],[{\\\"real\\\":{\\\"_0\\\":0}},{\\\"real\\\":{\\\"_0\\\":1}}]]}}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"arithmetic\":\"binary64-real-or-complex\",\"exact\":false,\"text\":\"matrix([[0.5, 0], [0, 1]])\",\"value\":{\"matrix\":{\"_0\":{\"values\":[[{\"real\":{\"_0\":0.5}},{\"real\":{\"_0\":0}}],[{\"real\":{\"_0\":0}},{\"real\":{\"_0\":1}}]]}}}}}}\n{\"id\":\"nonzero-result-overflows\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"unsupported_operation\\\",\\\"message\\\":\\\"A nonzero complex matrix inverse component is outside finite nonzero binary64 range\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"unsupported_operation\",\"message\":\"A nonzero complex matrix inverse component is outside finite nonzero binary64 range\"}}}}\n{\"id\":\"retained-zero-imaginary-input\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"arithmetic\\\":\\\"binary64-real-or-complex\\\",\\\"exact\\\":false,\\\"text\\\":\\\"matrix([[0.5]])\\\",\\\"value\\\":{\\\"matrix\\\":{\\\"_0\\\":{\\\"values\\\":[[{\\\"real\\\":{\\\"_0\\\":0.5}}]]}}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"arithmetic\":\"binary64-real-or-complex\",\"exact\":false,\"text\":\"matrix([[0.5]])\",\"value\":{\"matrix\":{\"_0\":{\"values\":[[{\"real\":{\"_0\":0.5}}]]}}}}}}\n{\"id\":\"inverse-through-user-parameter\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"exact\\\":false,\\\"text\\\":\\\"matrix([[0.5, -0.5i], [-0.5i, 0.5]])\\\",\\\"value\\\":{\\\"matrix\\\":{\\\"_0\\\":{\\\"values\\\":[[{\\\"complex\\\":{\\\"_0\\\":{\\\"imaginary\\\":0,\\\"real\\\":0.5}}},{\\\"complex\\\":{\\\"_0\\\":{\\\"imaginary\\\":-0.5,\\\"real\\\":0}}}],[{\\\"complex\\\":{\\\"_0\\\":{\\\"imaginary\\\":-0.5,\\\"real\\\":0}}},{\\\"complex\\\":{\\\"_0\\\":{\\\"imaginary\\\":0,\\\"real\\\":0.5}}}]]}}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"exact\":false,\"text\":\"matrix([[0.5, -0.5i], [-0.5i, 0.5]])\",\"value\":{\"matrix\":{\"_0\":{\"values\":[[{\"complex\":{\"_0\":{\"imaginary\":0,\"real\":0.5}}},{\"complex\":{\"_0\":{\"imaginary\":-0.5,\"real\":0}}}],[{\"complex\":{\"_0\":{\"imaginary\":-0.5,\"real\":0}}},{\"complex\":{\"_0\":{\"imaginary\":0,\"real\":0.5}}}]]}}}}}}\n{\"id\":\"invalid-zero-tolerance\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"domain_error\\\",\\\"message\\\":\\\"Matrix tolerance must be finite and positive\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"domain_error\",\"message\":\"Matrix tolerance must be finite and positive\"}}}}\n{\"id\":\"negative-second-power\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"exact\\\":false,\\\"text\\\":\\\"matrix([[0, -0.5i], [-0.5i, 0]])\\\",\\\"value\\\":{\\\"matrix\\\":{\\\"_0\\\":{\\\"values\\\":[[{\\\"complex\\\":{\\\"_0\\\":{\\\"imaginary\\\":0,\\\"real\\\":0}}},{\\\"complex\\\":{\\\"_0\\\":{\\\"imaginary\\\":-0.5,\\\"real\\\":0}}}],[{\\\"complex\\\":{\\\"_0\\\":{\\\"imaginary\\\":-0.5,\\\"real\\\":0}}},{\\\"complex\\\":{\\\"_0\\\":{\\\"imaginary\\\":0,\\\"real\\\":0}}}]]}}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"exact\":false,\"text\":\"matrix([[0, -0.5i], [-0.5i, 0]])\",\"value\":{\"matrix\":{\"_0\":{\"values\":[[{\"complex\":{\"_0\":{\"imaginary\":0,\"real\":0}}},{\"complex\":{\"_0\":{\"imaginary\":-0.5,\"real\":0}}}],[{\"complex\":{\"_0\":{\"imaginary\":-0.5,\"real\":0}}},{\"complex\":{\"_0\":{\"imaginary\":0,\"real\":0}}}]]}}}}}}\n{\"id\":\"negative-zero-real-scalar\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"exact\\\":false,\\\"text\\\":\\\"matrix([[-1i]])\\\",\\\"value\\\":{\\\"matrix\\\":{\\\"_0\\\":{\\\"values\\\":[[{\\\"complex\\\":{\\\"_0\\\":{\\\"imaginary\\\":-1,\\\"real\\\":-0}}}]]}}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"exact\":false,\"text\":\"matrix([[-1i]])\",\"value\":{\"matrix\":{\"_0\":{\"values\":[[{\"complex\":{\"_0\":{\"imaginary\":-1,\"real\":-0}}}]]}}}}}}\n{\"id\":\"unimplemented-complex-eigen-stays-explicit\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"unsupported_operation\\\",\\\"message\\\":\\\"This numerical matrix backend accepts real entries; complex matrix elimination and decomposition require a complex backend.\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"unsupported_operation\",\"message\":\"This numerical matrix backend accepts real entries; complex matrix elimination and decomposition require a complex backend.\"}}}}\n{\"id\":\"diagonal-source-zero-orientation\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"exact\\\":false,\\\"text\\\":\\\"matrix([[1, 0], [0, -1i]])\\\",\\\"value\\\":{\\\"matrix\\\":{\\\"_0\\\":{\\\"values\\\":[[{\\\"complex\\\":{\\\"_0\\\":{\\\"imaginary\\\":-0,\\\"real\\\":1}}},{\\\"complex\\\":{\\\"_0\\\":{\\\"imaginary\\\":0,\\\"real\\\":0}}}],[{\\\"complex\\\":{\\\"_0\\\":{\\\"imaginary\\\":0,\\\"real\\\":0}}},{\\\"complex\\\":{\\\"_0\\\":{\\\"imaginary\\\":-1,\\\"real\\\":0}}}]]}}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"exact\":false,\"text\":\"matrix([[1, 0], [0, -1i]])\",\"value\":{\"matrix\":{\"_0\":{\"values\":[[{\"complex\":{\"_0\":{\"imaginary\":-0,\"real\":1}}},{\"complex\":{\"_0\":{\"imaginary\":0,\"real\":0}}}],[{\"complex\":{\"_0\":{\"imaginary\":0,\"real\":0}}},{\"complex\":{\"_0\":{\"imaginary\":-1,\"real\":0}}}]]}}}}}}\n{\"id\":\"ordinary-real-control-through-evaluator\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"exact\\\":true,\\\"text\\\":\\\"matrix([[2/3, -1/3], [-1/3, 2/3]])\\\",\\\"value\\\":{\\\"matrix\\\":{\\\"_0\\\":{\\\"values\\\":[[{\\\"exact\\\":{\\\"_0\\\":{\\\"denominator\\\":\\\"3\\\",\\\"numerator\\\":\\\"2\\\"}}},{\\\"exact\\\":{\\\"_0\\\":{\\\"denominator\\\":\\\"3\\\",\\\"numerator\\\":\\\"-1\\\"}}}],[{\\\"exact\\\":{\\\"_0\\\":{\\\"denominator\\\":\\\"3\\\",\\\"numerator\\\":\\\"-1\\\"}}},{\\\"exact\\\":{\\\"_0\\\":{\\\"denominator\\\":\\\"3\\\",\\\"numerator\\\":\\\"2\\\"}}}]]}}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"exact\":true,\"text\":\"matrix([[2/3, -1/3], [-1/3, 2/3]])\",\"value\":{\"matrix\":{\"_0\":{\"values\":[[{\"exact\":{\"_0\":{\"denominator\":\"3\",\"numerator\":\"2\"}}},{\"exact\":{\"_0\":{\"denominator\":\"3\",\"numerator\":\"-1\"}}}],[{\"exact\":{\"_0\":{\"denominator\":\"3\",\"numerator\":\"-1\"}}},{\"exact\":{\"_0\":{\"denominator\":\"3\",\"numerator\":\"2\"}}}]]}}}}}}\n",
+      "stderr": "",
+      "finishedAt": "2026-12-31T13:42:06.722398+00:00",
+      "elapsedMilliseconds": 66.48562300000549
+    }
+  },
+  "verificationIssues": [],
+  "nativeExecuted": false,
+  "scope": "Fixed complex inverse references; native UI and complete matrix acceptance remain pending.",
+  "referencePreflight": {
+    "caseCount": 32,
+    "reference": "exact Gaussian-rational Laplace adjugates and two-sided identities"
+  },
+  "binarySHA256": {
+    "axiom": "d24b2e743ca27c9e3d286cfac20d76b3a211dc525f90cd8235a29274a8a709ca",
+    "axiom-mcp": "79c4862489833ce3c5c66e938f32cd9faa1922c03a00d778b2487dc9f16859ec"
+  },
+  "adjacentResourceSHA256": {
+    "Axiom_AxiomDocument.resources/function-plugin.schema.json": "a72a2b298e8de0329c8be5a479232ad7c3ddf2e5e159c4a00813c6562c0d9b32",
+    "Axiom_AxiomDocument.resources/geometry.schema.json": "c2cf45e02d93dfedb2e75f195f3920d266a1c790f08ca8fc411d00fa0d5f6637",
+    "Axiom_AxiomDocument.resources/plot-series.schema.json": "6d275f22b0542fd0d5043240153ce7fbdf817ffd0baf8d3c68a27d77337f7f87",
+    "Axiom_AxiomDocument.resources/strokes.schema.json": "cea241c32454bcd975734b93ce1d9ecf42466382c6016609e05a3e881e21183f",
+    "Axiom_AxiomDocument.resources/workspace.schema.json": "7b5c97489c199456e41fe463f97b9c8d01767fd71649977c22aa4c2eb75a896d",
+    "Axiom_AxiomVersion.resources/Version.json": "95c16916f5d1e4df2a2af2300997b3ef9276acc40ca9b23bc56a83caba9063fb"
+  },
+  "version": {
+    "build": "68",
+    "displayName": "Axiom 0.1.0 Beta 1",
+    "version": "0.1.0-beta.1"
+  },
+  "sourceFingerprintAfter": "a3ba1b0670ddc6b50a7d49645874fd4779f00f6d28dd419a2fc6250456cf9330",
+  "cliPassed": 32,
+  "mcpPassed": 32,
+  "passed": true,
+  "finishedAt": "2026-12-31T13:42:06.892096+00:00"
+}
