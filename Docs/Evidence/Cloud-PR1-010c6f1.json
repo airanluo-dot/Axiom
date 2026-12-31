@@ -1,0 +1,466 @@
+{
+  "jobs": [
+    {
+      "id": 163786840035,
+      "name": "native",
+      "status": "completed",
+      "conclusion": "failure",
+      "run_id": 52904469752,
+      "logs_url": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Run actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Confirm native SDK and version metadata",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Verify native arithmetic ABI independently",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "Verify installed polynomial factor ABI independently",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6
+        },
+        {
+          "name": "Verify newly used FLINT functions",
+          "status": "completed",
+          "conclusion": "failure",
+          "number": 7
+        },
+        {
+          "name": "Verify exact real-root count ABI independently",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8
+        },
+        {
+          "name": "Verify normal tail and quantile ABI independently",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9
+        },
+        {
+          "name": "Save verified native dependencies",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 10
+        },
+        {
+          "name": "Run actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 11
+        },
+        {
+          "name": "Prepare verified offline formula model",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 12
+        },
+        {
+          "name": "Save verified formula sources",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 13
+        },
+        {
+          "name": "Build actual Apple Silicon distribution",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 14
+        },
+        {
+          "name": "Mathematical and document correctness",
+          "status": "completed",
+          "conclusion": "failure",
+          "number": 15
+        },
+        {
+          "name": "Isolate native pen conversion and rasterization",
+          "status": "completed",
+          "conclusion": "failure",
+          "number": 16
+        },
+        {
+          "name": "Preserve native process failure diagnostics",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 17
+        },
+        {
+          "name": "CLI and MCP interoperability",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 18
+        },
+        {
+          "name": "Verify relocated native helpers",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 19
+        },
+        {
+          "name": "Launch app process",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 20
+        },
+        {
+          "name": "Verify relocated offline formula recognition",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 21
+        },
+        {
+          "name": "Isolate packaged handwriting failures and retain stopped stacks",
+          "status": "completed",
+          "conclusion": "failure",
+          "number": 22
+        },
+        {
+          "name": "Preserve final native and helper process failure diagnostics",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 23
+        },
+        {
+          "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 24
+        },
+        {
+          "name": "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 48
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 49
+        }
+      ]
+    },
+    {
+      "id": 163786840641,
+      "name": "Shared engine and protocol portability",
+      "status": "completed",
+      "conclusion": "success",
+      "run_id": 52904469752,
+      "logs_url": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Initialize containers",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Install protocol test runtime",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Run actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "Build locked native arithmetic and run upstream checks",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6
+        },
+        {
+          "name": "Verify native arithmetic ABI independently",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7
+        },
+        {
+          "name": "Verify installed polynomial factor ABI independently",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8
+        },
+        {
+          "name": "Verify newly used FLINT functions",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9
+        },
+        {
+          "name": "Verify exact real-root count ABI independently",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10
+        },
+        {
+          "name": "Verify normal tail and quantile ABI independently",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11
+        },
+        {
+          "name": "Compile and exercise shared offline modules",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12
+        },
+        {
+          "name": "Exercise actual CLI and MCP binaries",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13
+        },
+        {
+          "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 14
+        },
+        {
+          "name": "Post Run actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 26
+        },
+        {
+          "name": "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 27
+        },
+        {
+          "name": "Stop containers",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 28
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 29
+        }
+      ]
+    }
+  ],
+  "selectedNativeJobLogLines": [
+    "2026-12-31T05:04:13.4658460Z macOS",
+    "2026-12-31T05:04:13.4658890Z 27.0.1",
+    "2026-12-31T05:04:29.7478380Z arm64",
+    "2026-12-31T05:04:29.9324980Z Xcode 27.1",
+    "2026-12-31T05:04:35.2002440Z Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)",
+    "2026-12-31T05:04:48.7997350Z {\"passed\": false, \"verificationIssues\": [\"ValueError: The upstream test build and installed FLINT library differ\"], \"result\": \"/Users/runner/work/Axiom/Axiom/artifacts/native-flint-functions/Results.json\"}",
+    "2026-12-31T05:21:45.8479310Z ✘ Test nativeFormulaDrawingUsesArchivedStrokesAndKeepsRawModelEvidence() recorded an issue at NativeFormulaDrawingRecognitionTests.swift:110:2: Caught error: Error Domain=NSCocoaErrorDomain Code=260 \"The file “handwriting-fraction.strokes.json” couldn’t be opened because there is no such file.\" UserInfo={NSFilePath=/Users/runner/work/Axiom/Axiom/artifacts/formula-model-probe/fixtures/handwriting-fraction.strokes.json, NSURL=file:///Users/runner/work/Axiom/Axiom/artifacts/formula-model-probe/fixtures/handwriting-fraction.strokes.json, NSUnderlyingError=0x74bad8c240 {Error Domain=NSPOSIXErrorDomain Code=2 \"No such file or directory\"}}",
+    "2026-12-31T05:21:45.8484360Z ✘ Test nativeFormulaResourcePackRetainsHashesAcrossPrivateTmpAlias() recorded an issue at NativeFormulaResourcePathTests.swift:8:2: Caught error: Error Domain=NSCocoaErrorDomain Code=260 \"The file “compiled” couldn’t be opened because there is no such file.\" UserInfo={NSFilePath=/Users/runner/work/Axiom/Axiom/artifacts/formula-model/compiled, NSURL=file:///Users/runner/work/Axiom/Axiom/artifacts/formula-model/compiled, NSUnderlyingError=0x74bad8c5d0 {Error Domain=NSPOSIXErrorDomain Code=2 \"No such file or directory\"}}",
+    "2026-12-31T05:21:45.8491540Z ✘ Test nativeHandwritingRasterizationRetainsSourceCoordinateOrientation() recorded an issue at NativeFormulaDrawingRecognitionTests.swift:92:2: Caught error: Error Domain=NSCocoaErrorDomain Code=260 \"The file “handwriting-fraction.strokes.json” couldn’t be opened because there is no such file.\" UserInfo={NSFilePath=/Users/runner/work/Axiom/Axiom/artifacts/formula-model-probe/fixtures/handwriting-fraction.strokes.json, NSURL=file:///Users/runner/work/Axiom/Axiom/artifacts/formula-model-probe/fixtures/handwriting-fraction.strokes.json, NSUnderlyingError=0x74bad8c5a0 {Error Domain=NSPOSIXErrorDomain Code=2 \"No such file or directory\"}}",
+    "2026-12-31T05:21:45.8496220Z ✘ Test nativeFormulaPreprocessingExplicitlyRejectsUnverifiedPhotoOrientations() recorded an issue at NativeFormulaImageRecognitionTests.swift:155:2: Caught error: Error Domain=NSCocoaErrorDomain Code=260 \"The file “compiled” couldn’t be opened because there is no such file.\" UserInfo={NSFilePath=/Users/runner/work/Axiom/Axiom/artifacts/formula-model/compiled, NSURL=file:///Users/runner/work/Axiom/Axiom/artifacts/formula-model/compiled, NSUnderlyingError=0x74bad8d6b0 {Error Domain=NSPOSIXErrorDomain Code=2 \"No such file or directory\"}}",
+    "2026-12-31T05:21:45.8522660Z ✘ Test nativeFormulaBackendRunsOriginalSixImagesAndPreservesReviewBoundaries() recorded an issue at NativeFormulaImageRecognitionTests.swift:37:2: Caught error: Error Domain=NSCocoaErrorDomain Code=260 \"The file “compiled” couldn’t be opened because there is no such file.\" UserInfo={NSFilePath=/Users/runner/work/Axiom/Axiom/artifacts/formula-model/compiled, NSURL=file:///Users/runner/work/Axiom/Axiom/artifacts/formula-model/compiled, NSUnderlyingError=0x74bad8edf0 {Error Domain=NSPOSIXErrorDomain Code=2 \"No such file or directory\"}}",
+    "2026-12-31T05:21:45.8554960Z ✘ Test nativeFormulaResourcesRejectActualSameSizeCorruption() recorded an issue at NativeFormulaImageRecognitionTests.swift:132:2: Caught error: Error Domain=NSCocoaErrorDomain Code=260 \"The file “compiled” couldn’t be opened because there is no such file.\" UserInfo={NSFilePath=/Users/runner/work/Axiom/Axiom/artifacts/formula-model/compiled, NSURL=file:///Users/runner/work/Axiom/Axiom/artifacts/formula-model/compiled, NSUnderlyingError=0x74bad8d200 {Error Domain=NSPOSIXErrorDomain Code=2 \"No such file or directory\"}}",
+    "2026-12-31T05:21:48.6096940Z ✘ Test nativeHandwrittenFractionRetainsRealStrokeEvidenceThroughExplicitCorrection() recorded an issue at NativeStrokeRecognitionTests.swift:54:25: Expectation failed: result.layoutCandidates?.first { $0.kind == \"fraction\" }",
+    "2026-12-31T05:21:57.9190080Z ✘ Test nativeHandwritingRasterizationRetainsSourceCoordinateOrientation() recorded an issue at NativeFormulaDrawingRecognitionTests.swift:92:2: Caught error: Error Domain=NSCocoaErrorDomain Code=260 \"The file “handwriting-fraction.strokes.json” couldn’t be opened because there is no such file.\" UserInfo={NSFilePath=/Users/runner/work/Axiom/Axiom/artifacts/formula-model-probe/fixtures/handwriting-fraction.strokes.json, NSURL=file:///Users/runner/work/Axiom/Axiom/artifacts/formula-model-probe/fixtures/handwriting-fraction.strokes.json, NSUnderlyingError=0x10282dff0 {Error Domain=NSPOSIXErrorDomain Code=2 \"No such file or directory\"}}",
+    "2026-12-31T05:23:55.9330720Z {\"status\": \"diagnostic-failures\", \"commands\": 9, \"failures\": [\"The isolated native raster PNG is unavailable\"], \"fullRecognitionAcceptance\": \"not-established\"}"
+  ],
+  "schemaVersion": 1,
+  "workflow": "https://github.com/airanluo-dot/Axiom/actions/runs/52904469752",
+  "conclusion": "failure",
+  "base": "1d0745ae81c70933db1561661dfa92bdc8ed5745",
+  "prHead": "e2b3112fe6181ff2296c256c200a914ddcd1ee17",
+  "testMerge": "010c6f1d5848c77eeee94d31a0dfeedf2f149509",
+  "tree": "635a25fcbab69e0146df2b22921ed593f028b4d4",
+  "sourceFingerprint": "4d31694119203cd88b317bdf07d5ffa5441779433339f458e9d6874ad6b3fedf",
+  "archives": {
+    "Native": {
+      "id": 18305823344,
+      "url": "https://github.com/airanluo-dot/Axiom/actions/runs/52904469752/artifacts/18305823344",
+      "sha256": "f528e542d07c29052a152a68f2331ee22553db3fae7df4803e8f96697166159e",
+      "path": "Docs/Evidence/Cloud-PR1-Native-010c6f1.zip",
+      "bytes": 2149639,
+      "XCTest": {
+        "count": 995,
+        "failures": [],
+        "errors": 0,
+        "skipped": 0
+      },
+      "SwiftTesting": {
+        "count": 113,
+        "failures": [
+          "nativeFormulaResourcesRejectActualSameSizeCorruption()",
+          "nativeFormulaBackendRunsOriginalSixImagesAndPreservesReviewBoundaries()",
+          "nativeFormulaPreprocessingExplicitlyRejectsUnverifiedPhotoOrientations()",
+          "nativeFormulaResourcePackRetainsHashesAcrossPrivateTmpAlias()",
+          "nativeFormulaDrawingUsesArchivedStrokesAndKeepsRawModelEvidence()",
+          "nativeHandwritingRasterizationRetainsSourceCoordinateOrientation()",
+          "nativeHandwrittenFractionRetainsRealStrokeEvidenceThroughExplicitCorrection()"
+        ],
+        "errors": 0,
+        "skipped": 0
+      },
+      "interfaces": {
+        "count": 24,
+        "passed": true
+      },
+      "installationCommand": [
+        "install_name_tool -id /Users/runner/work/Axiom/Axiom/.native-math/lib/libflint.24.0.dylib /Users/runner/work/Axiom/Axiom/.native-math/lib/libflint.dylib"
+      ],
+      "installedLibraries": {
+        "/Users/runner/work/Axiom/Axiom/.native-math/lib/libflint.24.0.dylib": "d40b77b1328179d07c3ebc5881ef44251bf7188a90061e14047ec44209ab03b5",
+        "/Users/runner/work/Axiom/Axiom/.native-math/lib/libmpfr.6.dylib": "0911de31e689e1bb71c10b7e8dc9806d4e2510060eb49beaee20b166adfc6aa8",
+        "/Users/runner/work/Axiom/Axiom/.native-math/lib/libgmp.10.dylib": "2d277f5c66d8adba277a31477f2dcffab640d8a1385f455c36e8ebe673596523"
+      },
+      "buildLibrary": {
+        "path": "/Users/runner/work/Axiom/Axiom/.native-math/build/flint/libflint.24.0.dylib",
+        "sha256": "0538d4e733beb3d24891c173449f3235d0c1577685645a7254326aac05ea6dda"
+      },
+      "flintFailure": [
+        "ValueError: The upstream test build and installed FLINT library differ"
+      ],
+      "flintCommands": [],
+      "diagnosticFailures": [
+        "The isolated native raster PNG is unavailable"
+      ],
+      "actualStrokeText": [
+        {
+          "protocol": "CLI",
+          "name": "stroke-text-cli",
+          "passed": true,
+          "observation": {
+            "source": "pencilkit-strokes",
+            "textReturned": false,
+            "candidateCount": 1,
+            "fractionCandidateCount": 1,
+            "formulaComplete": null,
+            "formulaTermination": null
+          },
+          "candidateID": "formula-drawing-cd9fd60b087c08c0a7268d535fd992236914e668d6838d38ca3de5af634c878f",
+          "candidateSource": "coreml-formula-drawing",
+          "recognizedExpression": "\\frac { 2 } { 3 }",
+          "simulatedUserEdit": "\\frac { 2 } { 4 }"
+        },
+        {
+          "protocol": "MCP",
+          "name": "stroke-text-mcp",
+          "passed": true,
+          "observation": {
+            "source": "pencilkit-strokes",
+            "textReturned": false,
+            "candidateCount": 1,
+            "fractionCandidateCount": 1,
+            "formulaComplete": null,
+            "formulaTermination": null
+          },
+          "candidateID": "formula-drawing-cd9fd60b087c08c0a7268d535fd992236914e668d6838d38ca3de5af634c878f",
+          "candidateSource": "coreml-formula-drawing",
+          "recognizedExpression": "\\frac { 2 } { 3 }",
+          "simulatedUserEdit": "\\frac { 2 } { 4 }"
+        }
+      ],
+      "strokeMath": {
+        "CLI": [
+          {
+            "stage": "recognized",
+            "value": "2/3",
+            "passed": true
+          },
+          {
+            "stage": "edited",
+            "value": "1/2",
+            "passed": true
+          }
+        ],
+        "MCP": [
+          {
+            "stage": "recognized",
+            "value": "2/3",
+            "passed": true
+          },
+          {
+            "stage": "edited",
+            "value": "1/2",
+            "passed": true
+          }
+        ]
+      },
+      "nativeFailure": {
+        "availableComputeDevices": [],
+        "code": 260,
+        "domain": "NSCocoaErrorDomain",
+        "engineVersion": "CoreML PP-FormulaNet_plus-L a994339cda5fe6ba90170981219395dfb025332b",
+        "message": "The file “compiled” couldn’t be opened because there is no such file.",
+        "osVersion": "Version 27.0.1 (Build 26A434)",
+        "rawError": "Error Domain=NSCocoaErrorDomain Code=260 \"The file “compiled” couldn’t be opened because there is no such file.\" UserInfo={NSFilePath=/Users/runner/work/Axiom/Axiom/artifacts/formula-model/compiled, NSURL=file:///Users/runner/work/Axiom/Axiom/artifacts/formula-model/compiled, NSUnderlyingError=0x74ba8feac0 {Error Domain=NSPOSIXErrorDomain Code=2 \"No such file or directory\"}}",
+        "stage": "formula.load-local-model",
+        "underlyingErrors": [
+          "NSPOSIXErrorDomain (2): The operation couldn’t be completed. No such file or directory"
+        ]
+      },
+      "relocatedFormula": "passed",
+      "relocatedHelpers": "passed",
+      "crashReports": 0
+    },
+    "Portable": {
+      "id": 18305980337,
+      "url": "https://github.com/airanluo-dot/Axiom/actions/runs/52904469752/artifacts/18305980337",
+      "sha256": "8a9059be0d786168328dd03865c8fe826998a0e3dd6ea4be880c4de7f1e8d9cd",
+      "path": "Docs/Evidence/Cloud-PR1-Portable-010c6f1.zip",
+      "bytes": 766773,
+      "XCTest": {
+        "count": 965,
+        "failures": [],
+        "errors": 0,
+        "skipped": 0
+      },
+      "SwiftTesting": {
+        "count": 62,
+        "failures": [],
+        "errors": 0,
+        "skipped": 0
+      },
+      "interfaces": {
+        "count": 24,
+        "passed": true
+      }
+    }
+  }
+}

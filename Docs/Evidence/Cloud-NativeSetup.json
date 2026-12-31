@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 1,
+  "recordedUTC": "2026-12-31T05:29:43.023057+00:00",
+  "version": {
+    "major": 0,
+    "minor": 1,
+    "patch": 0,
+    "prerelease": [
+      "beta",
+      "1"
+    ],
+    "build": 62,
+    "product": "Axiom",
+    "marketing": "0.1.0",
+    "semver": "0.1.0-beta.1",
+    "tag": "v0.1.0-beta.1",
+    "title": "Axiom 0.1.0 Beta 1",
+    "channel": "beta"
+  },
+  "branch": "codex/cloud-computation-20261231",
+  "parentCommit": "1511432ea5e732196f4e4547ea7b60d39300dd13",
+  "sourceFingerprint": "44e690c8e06d3845e3af6e1b5693521fd8f89d7de06fa197931f7c2572c81799",
+  "platform": "Linux x86_64",
+  "swift": "Swift version 6.2 (swift-6.2-RELEASE)\nTarget: x86_64-unknown-linux-gnu",
+  "commands": [
+    "GIT_TEST_ASSUME_DIFFERENT_OWNER=1 python3 script/test_native_flint_functions.py",
+    "python3 script/prepare_handwriting_formula_fixture.py --output artifacts/ci-controls/fixtures",
+    "bash -n script/build_and_run.sh",
+    "actionlint -config-file /workspace/scratch/tools/actionlint.yml .github/workflows/verify.yml"
+  ],
+  "summary": "On the PR test merge, both relocated helpers recovered a handwritten fraction with the original PencilKit nils intact. Each parsed the observed formula, evaluated it as 2/3 and evaluated the explicit denominator edit as 1/2. The job still failed. FLINT installation changed the dylib ID, and GitHub then skipped fixture preparation. All three upstream functions and eight setup controls passed on Linux after the workflow repair.",
+  "details": {
+    "priorJob": "Docs/Evidence/Cloud-PR1-010c6f1.json",
+    "sha256": "8c7e76a92121356551ff8fc0fb6e44d862c542a47c2891530201b888aba43302",
+    "testedDarwinInstallReplay": false,
+    "conditions": "The installed image must match an independent private replay of the locked install command on macOS. The original binary and installed receipt stay unchanged."
+  },
+  "nativeUIExecuted": false,
+  "releaseAcceptance": "pending",
+  "requirements": [
+    "INPUT-013",
+    "INPUT-014",
+    "NATIVE-002",
+    "RELEASE-016"
+  ],
+  "files": [
+    {
+      "path": "artifacts/native-flint-functions/Results.json",
+      "bytes": 5133,
+      "sha256": "dc706168b730b11a8d7d70546448363f8350777e67fe522e613d77d5f1fa4ce7"
+    },
+    {
+      "path": "artifacts/native-flint-functions/fmpz_poly.log",
+      "bytes": 331,
+      "sha256": "e27310055806c7f9e81cd9c470a5dcf47ae3a9505bc5eb2b2d5f654eb537ecae"
+    },
+    {
+      "path": "artifacts/native-flint-functions/arb_hypgeom.log",
+      "bytes": 221,
+      "sha256": "2cccfd145c4648900afde43822d7ed0be35fe0384ffb4443dee354d4f641426d"
+    },
+    {
+      "path": "logs/setup-controls.json",
+      "bytes": 925,
+      "sha256": "d347863afe314ecc41cad9a7cf04bdfe4f6d996a37d3f70cfd3d669443de37ec"
+    },
+    {
+      "path": "logs/strokes-preparation.json",
+      "bytes": 893,
+      "sha256": "208b66462caecde663e06441ca6084100c3b161b3acb49290d6c0809f052e4ea"
+    },
+    {
+      "path": "logs/verify-flint-guard.py",
+      "bytes": 2889,
+      "sha256": "636d5ee71d61acd9e68f3b7f3e639f3487b67107eb296ef0c51a17097aa0e977"
+    }
+  ],
+  "archive": {
+    "path": "Docs/Evidence/Cloud-NativeSetup.zip",
+    "sha256": "3d15e83572a5d19cd2eb2eff33ae8ef1f93a655a5e515eaef83b4efaf655c45c",
+    "bytes": 5033
+  }
+}

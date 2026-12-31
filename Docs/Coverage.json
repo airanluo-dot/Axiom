@@ -4794,6 +4794,12 @@
           "sourceFingerprint": "d0bc537c3071cc3117237b1787440c1f35fe94f82d345f6ca532368c94bb15cd",
           "record": "Docs/Evidence/Cloud-StudentUIIntegration.json",
           "scope": "Integrated the full parallel Build 61 history through 521791a. Both typed student document flows passed. The UI readback verifier also passed using a document created by the CLI as a control. This did not run XCUITest or OCR. Targeted checks passed 51 XCTest and 23 Swift Testing cases. The exact-source ABI passed 61 cases and each helper passed 45 projection cases."
+        },
+        {
+          "build": 62,
+          "sourceFingerprint": "44e690c8e06d3845e3af6e1b5693521fd8f89d7de06fa197931f7c2572c81799",
+          "record": "Docs/Evidence/Cloud-NativeSetup.json",
+          "scope": "On the PR test merge, both relocated helpers recovered a handwritten fraction with the original PencilKit nils intact. Each parsed the observed formula, evaluated it as 2/3 and evaluated the explicit denominator edit as 1/2. The job still failed. FLINT installation changed the dylib ID, and GitHub then skipped fixture preparation. All three upstream functions and eight setup controls passed on Linux after the workflow repair."
         }
       ]
     },
@@ -4836,6 +4842,12 @@
           "sourceFingerprint": "d0bc537c3071cc3117237b1787440c1f35fe94f82d345f6ca532368c94bb15cd",
           "record": "Docs/Evidence/Cloud-StudentUIIntegration.json",
           "scope": "Integrated the full parallel Build 61 history through 521791a. Both typed student document flows passed. The UI readback verifier also passed using a document created by the CLI as a control. This did not run XCUITest or OCR. Targeted checks passed 51 XCTest and 23 Swift Testing cases. The exact-source ABI passed 61 cases and each helper passed 45 projection cases."
+        },
+        {
+          "build": 62,
+          "sourceFingerprint": "44e690c8e06d3845e3af6e1b5693521fd8f89d7de06fa197931f7c2572c81799",
+          "record": "Docs/Evidence/Cloud-NativeSetup.json",
+          "scope": "On the PR test merge, both relocated helpers recovered a handwritten fraction with the original PencilKit nils intact. Each parsed the observed formula, evaluated it as 2/3 and evaluated the explicit denominator edit as 1/2. The job still failed. FLINT installation changed the dylib ID, and GitHub then skipped fixture preparation. All three upstream functions and eight setup controls passed on Linux after the workflow repair."
         }
       ]
     },
@@ -5054,6 +5066,12 @@
           "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52898681523",
           "referenceResults": "Docs/Evidence/Build58-NativeCIResults.json",
           "scope": "Build58 package and moved-bundle checks verify actual arm64-only app/helpers/native libraries and runtime library load paths. Native math/20 executable suites execute on Apple Silicon. Full workload and physical acceptance remain pending."
+        },
+        {
+          "build": 62,
+          "sourceFingerprint": "44e690c8e06d3845e3af6e1b5693521fd8f89d7de06fa197931f7c2572c81799",
+          "record": "Docs/Evidence/Cloud-NativeSetup.json",
+          "scope": "On the PR test merge, both relocated helpers recovered a handwritten fraction with the original PencilKit nils intact. Each parsed the observed formula, evaluated it as 2/3 and evaluated the explicit denominator edit as 1/2. The job still failed. FLINT installation changed the dylib ID, and GitHub then skipped fixture preparation. All three upstream functions and eight setup controls passed on Linux after the workflow repair."
         }
       ]
     },
@@ -6514,9 +6532,16 @@
       "module": "AxiomVersion",
       "source": "Docs/ProductRequirements.md",
       "implementation": "partial",
-      "automatedVerification": "not_run",
+      "automatedVerification": "partial_pass",
       "acceptance": "pending",
-      "evidence": []
+      "evidence": [
+        {
+          "build": 62,
+          "sourceFingerprint": "44e690c8e06d3845e3af6e1b5693521fd8f89d7de06fa197931f7c2572c81799",
+          "record": "Docs/Evidence/Cloud-NativeSetup.json",
+          "scope": "On the PR test merge, both relocated helpers recovered a handwritten fraction with the original PencilKit nils intact. Each parsed the observed formula, evaluated it as 2/3 and evaluated the explicit denominator edit as 1/2. The job still failed. FLINT installation changed the dylib ID, and GitHub then skipped fixture preparation. All three upstream functions and eight setup controls passed on Linux after the workflow repair."
+        }
+      ]
     },
     {
       "id": "RELEASE-017",
@@ -6554,19 +6579,19 @@
     "branch": "codex/cloud-computation-20261231",
     "restoredCommit": "1d0745ae81c70933db1561661dfa92bdc8ed5745",
     "continuation": "Docs/DevelopmentProgress.md",
-    "validation": "Implemented row space, column space and left null space. Matrix algorithms no longer invoke similarly named user functions for structured requests. Extreme units, cancellation, pivot selection, index bounds and negative powers have dedicated checks. 82 focused XCTest methods passed. Both helpers passed 97/97 matrix, 16/16 scaling and 20/20 small eigenvalue cases.",
+    "validation": "On the PR test merge, both relocated helpers recovered a handwritten fraction with the original PencilKit nils intact. Each parsed the observed formula, evaluated it as 2/3 and evaluated the explicit denominator edit as 1/2. The job still failed. FLINT installation changed the dylib ID, and GitHub then skipped fixture preparation. All three upstream functions and eight setup controls passed on Linux after the workflow repair.",
     "verificationRecord": "Docs/Verification-2026-12-31.md",
     "previousImplementationCommit": "1e97c96009098713cdb685c8a74220401dfb4e3d",
-    "implementationParent": "8b7444f7f87cbc8fb60d2d0b12d38214f6a0cd07",
+    "implementationParent": "1511432ea5e732196f4e4547ea7b60d39300dd13",
     "previousReferenceResults": "Docs/Evidence/Build60-ReferenceResults.json",
     "previousCI": "https://github.com/airanluo-dot/Axiom/actions/runs/52904469752",
-    "previousCIResults": "Docs/Evidence/Build58-PortableCIResults.json",
+    "previousCIResults": "Docs/Evidence/Cloud-PR1-010c6f1.json",
     "ciStatus": "This local source has no Mac or physical acceptance yet. Read the latest source-specific links in Docs/DevelopmentProgress.md.",
-    "sourceFingerprint": "fc24d4be3a51cec0d18b1994c2b7704a5b2e796b808b6fdb0d930907eb0e7174",
-    "previousNativeCIResults": "Docs/Evidence/Build58-NativeCIResults.json",
+    "sourceFingerprint": "44e690c8e06d3845e3af6e1b5693521fd8f89d7de06fa197931f7c2572c81799",
+    "previousNativeCIResults": "Docs/Evidence/Cloud-PR1-010c6f1.json",
     "lastCompleteSharedSourceFingerprint": "4d31694119203cd88b317bdf07d5ffa5441779433339f458e9d6874ad6b3fedf",
     "lastCompleteSharedReferenceResults": "Docs/Evidence/Cloud-handwriting61-Results.json",
-    "moduleReferenceResults": "Docs/Evidence/Cloud-MatrixOperations.json",
+    "moduleReferenceResults": "Docs/Evidence/Cloud-NativeSetup.json",
     "conicReferenceResults": "Docs/Evidence/Build60-Conic-Results.json",
     "normalReferenceResults": "Docs/Evidence/Build60-Normal-Results.json",
     "mergedSource": "521791a560ea8a755100ef4d803242a7c73d5253",

@@ -1,5 +1,31 @@
 # Axiom development continuation
 
+## NativeSetup on `codex/cloud-computation-20261231`, build 62
+
+Parent `1511432ea5e732196f4e4547ea7b60d39300dd13`. The source fingerprint is
+`44e690c8e06d3845e3af6e1b5693521fd8f89d7de06fa197931f7c2572c81799`. [Results and commands](Evidence/Cloud-NativeSetup.json)
+and [raw outputs](Evidence/Cloud-NativeSetup.zip) are from Linux before the push.
+
+On the PR test merge, both relocated helpers recovered a handwritten fraction with the original PencilKit nils intact. Each parsed the observed formula, evaluated it as 2/3 and evaluated the explicit denominator edit as 1/2. The job still failed. FLINT installation changed the dylib ID, and GitHub then skipped fixture preparation. All three upstream functions and eight setup controls passed on Linux after the workflow repair.
+
+[Original CI and artifacts](Evidence/Cloud-PR1-010c6f1.json) cover only
+[the earlier run](https://github.com/airanluo-dot/Axiom/actions/runs/52904469752).
+The tested GitHub merge `010c6f1` and PR head `e2b3112` have identical trees.
+The portable job passed 965 XCTest, 62 Swift Testing and 24 executable suites.
+On arm64 macOS 27.0.1, Xcode 27.1, 995 XCTest passed and 7 of 113 Swift Testing
+cases failed. The identified host recorded missing test fixtures or model
+resources. The installed app, drawing mode, relocated references and process
+launch succeeded independently. The isolated PNG was absent. Packaging uses
+its own installed resources. No new head inherits that result.
+
+The verifier now checks the actual installed receipt, the locked test sources,
+every named PASS, and a byte comparison after replaying FLINT's install ID
+operation on a private copy. The formula pack and pen fixture each run even
+after an unrelated test failure. The macOS workflow now also exercises
+`./script/build_and_run.sh --verify`. See [native setup](NativeCISetup.md).
+Rerun the new source on macOS and inspect every receipt before advancing
+the PR. Full product and physical acceptance remain blocked.
+
 ## MatrixOperations on `codex/cloud-computation-20261231`, build 62
 
 Parent `8b7444f7f87cbc8fb60d2d0b12d38214f6a0cd07`. The source fingerprint is

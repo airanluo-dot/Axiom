@@ -167,29 +167,45 @@ jobs:
         run: python3 script/test_rational_projection_native.py
       - name: Save verified native dependencies
         uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830 # v4, pinned
-        if: ${{ steps.native-cache.outputs.cache-hit != 'true' }}
+        if: ${{ !cancelled() && steps.native-environment.outcome == 'success' && steps.native-cache.outputs.cache-hit != 'true' }}
         continue-on-error: true
         with:
           path: .native-math
           key: ${{ steps.native-cache.outputs.cache-primary-key }}
       - uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4, pinned
         id: formula-cache
+        if: ${{ !cancelled() }}
         with:
           path: artifacts/formula-model-probe/model
           key: formula-model-${{ hashFiles('ThirdParty/formula-model-probe.lock.json') }}
+      - name: Stage the original pen fixture independently
+        if: ${{ !cancelled() }}
+        run: python3 script/prepare_handwriting_formula_fixture.py --output artifacts/formula-model-probe/fixtures
       - name: Prepare verified offline formula model
         id: formula-model
+        if: ${{ !cancelled() }}
         run: |
           python3 script/prepare_formula_model_probe.py
-          python3 script/prepare_handwriting_formula_fixture.py --output artifacts/formula-model-probe/fixtures
           python3 script/bundle_formula_model.py --model-cache artifacts/formula-model-probe/model --output artifacts/formula-model/compiled
       - name: Save verified formula sources
         uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830 # v4, pinned
-        if: ${{ steps.formula-model.outcome == 'success' && steps.formula-cache.outputs.cache-hit != 'true' }}
+        if: ${{ !cancelled() && steps.formula-model.outcome == 'success' && steps.formula-cache.outputs.cache-hit != 'true' }}
         continue-on-error: true
         with:
           path: artifacts/formula-model-probe/model
           key: ${{ steps.formula-cache.outputs.cache-primary-key }}
+      - name: Verify debug app build and launch on Apple Silicon
+        if: ${{ !cancelled() && steps.native-environment.outcome == 'success' }}
+        run: |
+          set -o pipefail
+          mkdir -p artifacts/debug-launch
+          ./script/build_and_run.sh --verify 2>&1 | tee artifacts/debug-launch/build-and-run.log
+          pgrep -x Axiom | tee artifacts/debug-launch/processes.txt
+          while read -r pid; do
+            if [[ "$(ps -p "$pid" -o comm=)" == "$PWD/dist/Axiom.app/Contents/MacOS/Axiom" ]]; then
+              kill -TERM "$pid"
+            fi
+          done < artifacts/debug-launch/processes.txt
       - name: Build actual Apple Silicon distribution
         id: distribution
         # Build before native tests so Launch Services can register the actual
@@ -255,6 +271,7 @@ jobs:
         with:
           name: Axiom-native-evidence-${{ github.sha }}
           path: |
+            artifacts/debug-launch/
             artifacts/native-swift-tests.log
             artifacts/native-test-host/
             artifacts/recognition-check/

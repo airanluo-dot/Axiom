@@ -4,7 +4,14 @@ ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT_DIR"
 MODE="${1:-run}"
 case "$MODE" in run|--debug|--logs|--telemetry|--verify) ;; *) echo "Usage: $0 [--debug|--logs|--telemetry|--verify]" >&2; exit 2;; esac
-pkill -x Axiom >/dev/null 2>&1 || true
+if [[ "$MODE" == --verify ]]; then
+  if pgrep -x Axiom >/dev/null; then
+    echo "An existing Axiom process would invalidate the launch check." >&2
+    exit 1
+  fi
+else
+  pkill -x Axiom >/dev/null 2>&1 || true
+fi
 ./script/package_app.sh debug
 APP_BUNDLE="$ROOT_DIR/dist/Axiom.app"
 if [[ "$MODE" == --debug ]]; then exec lldb -- "$APP_BUNDLE/Contents/MacOS/Axiom"; fi
