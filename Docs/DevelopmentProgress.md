@@ -1,5 +1,15 @@
 # Axiom development continuation
 
+## Icon67 on `codex/cloud-computation-20261231`, build 67
+
+Parent `db4044c159e662c54856c1144496ce0505728b48`. The source fingerprint is
+`acc8ecd4aa10abd8f22fcce198dd55263b64d6221c7e273c09111838c6f82a71`. [Results and commands](Evidence/Cloud-Icon67.json)
+and [raw outputs](Evidence/Cloud-Icon67.zip) are from Linux before the push.
+
+Added an original layered app icon for macOS. The parabola and secant form an A. Their right intersection marks the third layer. The About panel uses the system application icon. Both native configurations select the same Icon Composer source. Distribution inspection now compares compiled resources across the original app, DMG and ZIP and asks NSWorkspace for 32 and 256 pixel previews. Checked source layers, both project schemes, 19 installer controls in two Python modes, 22 XCTest and two Swift Testing cases on Linux. The flat design preview omits system-applied glass and is not evidence of a Mac build.
+
+Inspect artifacts/distribution/AppIcon-32.png and AppIcon-256.png and the actual Dock on the next full Apple build. The ongoing scoped run predates this artwork.
+
 ## ComponentHost67 on `codex/cloud-computation-20261231`, build 67
 
 Parent `030ddb285d09e333e943404fe2d9d9016b5f9a43`. The source fingerprint is

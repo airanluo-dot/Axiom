@@ -45,7 +45,7 @@ let package = Package(
         .target(name: "AxiomDocument", dependencies: ["AxiomResources"], resources: [.process("Resources")]),
         .target(name: "AxiomRecognition", dependencies: ["AxiomMath"]),
         .target(name: "AxiomAutomation", dependencies: ["AxiomMath", "AxiomNumerics", "AxiomPlot", "AxiomGeometry", "AxiomDocument", "AxiomRecognition", "AxiomVersion"]),
-        .executableTarget(name: "AxiomApp", dependencies: ["AxiomMath", "AxiomNumerics", "AxiomPlot", "AxiomGeometry", "AxiomDocument", "AxiomRecognition", "AxiomAutomation", "AxiomVersion", .product(name: "SwiftMath", package: "SwiftMath", condition: .when(platforms: [.macOS]))]),
+        .executableTarget(name: "AxiomApp", dependencies: ["AxiomMath", "AxiomNumerics", "AxiomPlot", "AxiomGeometry", "AxiomDocument", "AxiomRecognition", "AxiomAutomation", "AxiomVersion", .product(name: "SwiftMath", package: "SwiftMath", condition: .when(platforms: [.macOS]))], exclude: ["AppIcon.icon"]),
         .executableTarget(name: "AxiomCLI", dependencies: ["AxiomAutomation", "AxiomVersion"], linkerSettings: nativeToolIdentity("CLI")),
         .executableTarget(name: "AxiomMCP", dependencies: ["AxiomAutomation", "AxiomVersion"], linkerSettings: nativeToolIdentity("MCP")),
         .testTarget(name: "AxiomMathTests", dependencies: ["AxiomMath"]),

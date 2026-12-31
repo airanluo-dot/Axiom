@@ -1,4 +1,5 @@
 #if os(macOS)
+import AppKit
 import SwiftUI
 import AxiomVersion
 import AxiomMath
@@ -89,9 +90,10 @@ struct AboutAxiomView: View {
     @State private var showsNotices = false
     var body: some View {
         VStack(spacing: 12) {
-            Image(systemName: "function")
-                .font(.system(size: 52, weight: .medium, design: .serif))
-                .foregroundStyle(.tint)
+            Image(nsImage: NSApp.applicationIconImage)
+                .resizable()
+                .scaledToFit()
+                .frame(width: 88, height: 88)
                 .accessibilityHidden(true)
             Text("Axiom · 公理").font(.largeTitle.weight(.semibold))
             Text(ReleaseVersion.current.displayName).font(.headline)

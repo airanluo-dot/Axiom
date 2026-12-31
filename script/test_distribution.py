@@ -11,7 +11,7 @@ import unittest
 from unittest.mock import patch
 
 import release_gate
-
+from app_icon import check_installation
 from distribution import (CHECKSUMS, EXECUTABLES, MANIFEST, bundle_tree, checksum, checksum_text,
                           names, records, validate_source, verify_payload)
 from release_gate import (ACCEPTANCE_CATEGORIES, check_acceptance, check_distribution,
@@ -119,6 +119,29 @@ class DistributionControls(unittest.TestCase):
         self.manifest_file.write_text('{"build":1,' + original[1:])
         with self.assertRaisesRegex(ValueError, 'Duplicate JSON key'):
             self.check()
+
+    def test_installed_icon_requires_both_an_app_selection_and_nonempty_compiled_resources(self):
+        resources = self.tree / 'Contents/Resources'
+        resources.mkdir(parents=True)
+        info = {'CFBundleIconName': 'AppIcon'}
+        with self.assertRaisesRegex(ValueError, 'not compiled'):
+            check_installation(self.tree, info)
+        asset = resources / 'Assets.car'
+        asset.write_bytes(b'')
+        with self.assertRaisesRegex(ValueError, 'Empty icon'):
+            check_installation(self.tree, info)
+        asset.write_bytes(b'icon catalog metadata test')
+        with self.assertRaisesRegex(ValueError, 'does not select'):
+            check_installation(self.tree, {'CFBundleIconName': 'OtherIcon'})
+        first = check_installation(self.tree, info)
+        self.assertEqual(first['resources'], {'Assets.car': checksum(asset)})
+        asset.write_bytes(b'changed catalog metadata test')
+        self.assertNotEqual(first['resources'], check_installation(self.tree, info)['resources'])
+        asset.unlink()
+        legacy = resources / 'AppIcon.icns'
+        legacy.write_bytes(b'icon file metadata test')
+        record = check_installation(self.tree, {'CFBundleIconFile': 'AppIcon.icns'})
+        self.assertEqual(record['resources'], {'AppIcon.icns': checksum(legacy)})
 
     def test_stale_version_commit_tree_and_notarization_rejected(self):
         for key, value in {'schemaVersion': 1, 'release': '0.0.0', 'title': 'other', 'target': 'old',

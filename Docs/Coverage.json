@@ -7765,6 +7765,12 @@
           "sha256": "e35501093607a5e5122d2be4da9c349fecba219075a3a6b8e06ee22d802173e8",
           "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52933142628",
           "scope": "Both light and dark card surface rasters verified at scales 1 and 2. Full visual review pending."
+        },
+        {
+          "build": 67,
+          "sourceFingerprint": "acc8ecd4aa10abd8f22fcce198dd55263b64d6221c7e273c09111838c6f82a71",
+          "record": "Docs/Evidence/Cloud-Icon67.json",
+          "scope": "The new artwork has distinct light and dark backgrounds. Only source-level appearance checks and a flat design review have run so far."
         }
       ]
     },
@@ -9821,6 +9827,12 @@
           "build": 67,
           "record": "Docs/Evidence/Cloud-Native-167527a.json",
           "scope": "Read-only DMG mount and detach, ZIP extraction and installed application tree checks passed in the native job. No publication."
+        },
+        {
+          "build": 67,
+          "sourceFingerprint": "acc8ecd4aa10abd8f22fcce198dd55263b64d6221c7e273c09111838c6f82a71",
+          "record": "Docs/Evidence/Cloud-Icon67.json",
+          "scope": "Added verification of actual icon identity and resource bytes after unpacking. Native execution pending."
         }
       ]
     },
@@ -10033,10 +10045,10 @@
     "build": 67,
     "branch": "codex/cloud-computation-20261231",
     "restoredCommit": "1d0745ae81c70933db1561661dfa92bdc8ed5745",
-    "implementationParent": "030ddb285d09e333e943404fe2d9d9016b5f9a43",
+    "implementationParent": "db4044c159e662c54856c1144496ce0505728b48",
     "continuation": "Docs/DevelopmentProgress.md",
     "verificationRecord": "Docs/Build66Integration.json",
-    "validation": "Integrated the independent Xcode app-hosted target. It uses the same three coordinate methods as SwiftPM, binds observations to the actual executable and does not enable the previous lifecycle override. Linux checked both target configurations and five verifier controls with both regular and linked temporary roots.",
+    "validation": "Added an original layered app icon for macOS. The parabola and secant form an A. Their right intersection marks the third layer. The About panel uses the system application icon. Both native configurations select the same Icon Composer source. Distribution inspection now compares compiled resources across the original app, DMG and ZIP and asks NSWorkspace for 32 and 256 pixel previews. Checked source layers, both project schemes, 19 installer controls in two Python modes, 22 XCTest and two Swift Testing cases on Linux. The flat design preview omits system-applied glass and is not evidence of a Mac build.",
     "ciStatus": "This local source has no Mac or physical acceptance yet. Read the latest source-specific links in Docs/DevelopmentProgress.md.",
     "sourceIdentity": "Actual sourceCommit and sourceFingerprint are recorded by the executing CI tools; neither is invented before the integration commit.",
     "releaseStatus": "Blocked; all 358 original requirements remain pending final acceptance.",
@@ -10161,8 +10173,8 @@
       "geometryHistoricalRun": "https://github.com/airanluo-dot/Axiom/actions/runs/52938364155",
       "autosaveControlResults": "Docs/Evidence/Cloud-AutosaveControls65.json"
     },
-    "sourceFingerprint": "c8b068eedbeb0e22fa6f0135b274664c4717e6f3b8a4d3d577fa7e890e27aa9e",
-    "moduleReferenceResults": "Docs/Evidence/Cloud-ComponentHost67.json",
+    "sourceFingerprint": "acc8ecd4aa10abd8f22fcce198dd55263b64d6221c7e273c09111838c6f82a71",
+    "moduleReferenceResults": "Docs/Evidence/Cloud-Icon67.json",
     "previousCI": "https://github.com/airanluo-dot/Axiom/actions/runs/52951897364",
     "previousCIResults": "Docs/Evidence/Cloud-Native-d47f6f6.json",
     "parallelNativeStatistics": {
