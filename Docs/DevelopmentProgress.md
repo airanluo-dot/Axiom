@@ -1,5 +1,15 @@
 # Axiom development continuation
 
+## ParsingStack71 on `codex/cloud-rational-native-20261231`, build 71
+
+Parent `8c0f3145bb37a741d34f03bbc6dff908b4db3605`. The source fingerprint is
+`fcfe1474b3c5bad892f284399416abddbd0bb22c5a158b0f10646359a0661206`. [Results and commands](Evidence/Cloud-ParsingStack71.json)
+and [raw outputs](Evidence/Cloud-ParsingStack71.zip) are from Linux before the push.
+
+Both actual Darwin debug helpers stopped at ___chkstk_darwin in PrattParser.prefix during re-evaluation of a returned derivative. The isolated original release helpers passed 20/20 each. On Linux the same first unanswered CLI input failed at 512 KiB in parse alone. Evaluating an already parsed expression succeeded. The parser now stores pending grammar rules on an explicit stack. All 18 replays (three batches, two protocols, three stack sizes) completed, all 15 focused XCTest passed and 6,736 old/new CLI comparisons returned identical syntax trees or errors.
+
+The diagnostic source 8c0f314 differs from e287452 only in checkers/workflow, with the same product, tests and fixed mathematical cases. A failed adapter no longer hides the other adapter’s evidence. Both before measurements, including the failed debug and passing release configurations, are retained. The post-fix Mac execution must be read separately.
+
 ## Build 71 首次公开试用候选
 
 分支 `codex/cloud-computation-20261231`，父提交 `a8553d312a3edd1e4776d3670a4670234d3ea097`，源码指纹

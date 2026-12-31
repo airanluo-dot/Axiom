@@ -5492,6 +5492,12 @@
           "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52771129046",
           "testSource": "Tests/AxiomMathTests/MathEngineTests.swift",
           "scope": "Selected portable regression cases; not full functional or native acceptance"
+        },
+        {
+          "build": 71,
+          "sourceFingerprint": "fcfe1474b3c5bad892f284399416abddbd0bb22c5a158b0f10646359a0661206",
+          "record": "Docs/Evidence/Cloud-ParsingStack71.json",
+          "scope": "Small-stack derivative replay after symbolic integration; independent primitive and derivative controls kept."
         }
       ]
     },
@@ -5537,6 +5543,12 @@
           "record": "Docs/Evidence/RationalPartialFractions-After-Summary.json",
           "testSource": "Tests/AxiomMathTests/RationalPartialFractionIntegrationTests.swift; Tests/AxiomMathTests/RationalPartialFractionQuadraticTests.swift",
           "scope": "Actual Linux repair: all 41 selected XCTest methods pass, including the unchanged original 39 and two additional quadratic controls. Both helpers pass the unchanged 20 rational integration cases (303 real operations each, 104 primitive values, 104 derivatives, 39 component increments, 56 original-domain rejections); original 21 factor, 22 Sturm and 32 lazy cases pass. Frozen input/checker/original-test hashes match the permanently retained failed baseline. The finite FLINT/exact-RREF path verifies its coefficient identity; higher unsupported factors, Mac and complete CAS acceptance remain pending."
+        },
+        {
+          "build": 71,
+          "sourceFingerprint": "fcfe1474b3c5bad892f284399416abddbd0bb22c5a158b0f10646359a0661206",
+          "record": "Docs/Evidence/Cloud-ParsingStack71.json",
+          "scope": "Re-parsing the actual returned antiderivative and derivative, including the first lost response. 20/20 and 303 requests per helper on the repaired Linux source."
         }
       ]
     },
@@ -6860,6 +6872,12 @@
           "sourceFingerprint": "e2474282eba75ebeefe89d28a9b1ca03b89220e2e71c9fbaee1a6545c0e3656a",
           "record": "Docs/Evidence/Cloud-FormulaEdits66.json",
           "scope": "Power inserted beside a defined function name."
+        },
+        {
+          "build": 71,
+          "sourceFingerprint": "fcfe1474b3c5bad892f284399416abddbd0bb22c5a158b0f10646359a0661206",
+          "record": "Docs/Evidence/Cloud-ParsingStack71.json",
+          "scope": "Unary minus, right-associative powers and the original expression-depth limit remain tested."
         }
       ]
     },
@@ -7073,6 +7091,12 @@
           "sourceFingerprint": "77fa212e5cb1991e05fa07eba527468f2cf3ac9910e9a39b209ca37d7e2a06f3",
           "record": "Docs/Evidence/Cloud-NormalizedEdits66.json",
           "scope": "Ordinary Unicode single, double and triple primes no longer fuse with the neighboring root call."
+        },
+        {
+          "build": 71,
+          "sourceFingerprint": "fcfe1474b3c5bad892f284399416abddbd0bb22c5a158b0f10646359a0661206",
+          "record": "Docs/Evidence/Cloud-ParsingStack71.json",
+          "scope": "Checked original UTF-8 byte offsets in a malformed multi-byte point."
         }
       ]
     },
@@ -10720,12 +10744,12 @@
   ],
   "developmentCheckpoint": {
     "build": 71,
-    "branch": "codex/cloud-computation-20261231",
+    "branch": "codex/cloud-rational-native-20261231",
     "restoredCommit": "1d0745ae81c70933db1561661dfa92bdc8ed5745",
-    "implementationParent": "a8553d312a3edd1e4776d3670a4670234d3ea097",
+    "implementationParent": "8c0f3145bb37a741d34f03bbc6dff908b4db3605",
     "continuation": "Docs/DevelopmentProgress.md",
-    "validation": "Build 71 contains the signed-zero correction. Earlier runs do not count as new execution. See Docs/DevelopmentProgress.md for fresh evidence as it is collected.",
-    "ciStatus": "Separate local and hosted results pending for this source. The previous hosted run uses bd79740 without the signed-zero correction.",
+    "validation": "Both actual Darwin debug helpers stopped at ___chkstk_darwin in PrattParser.prefix during re-evaluation of a returned derivative. The isolated original release helpers passed 20/20 each. On Linux the same first unanswered CLI input failed at 512 KiB in parse alone. Evaluating an already parsed expression succeeded. The parser now stores pending grammar rules on an explicit stack. All 18 replays (three batches, two protocols, three stack sizes) completed, all 15 focused XCTest passed and 6,736 old/new CLI comparisons returned identical syntax trees or errors.",
+    "ciStatus": "This local source has no Mac or physical acceptance yet. Read the latest source-specific links in Docs/DevelopmentProgress.md.",
     "sourceIdentity": "Actual sourceCommit and sourceFingerprint are recorded by the executing CI tools; neither is invented before the integration commit.",
     "releaseStatus": "Blocked; all 358 original requirements remain pending final acceptance.",
     "latestActualNativeMultiwindow": {
@@ -10849,8 +10873,8 @@
       "geometryHistoricalRun": "https://github.com/airanluo-dot/Axiom/actions/runs/52938364155",
       "autosaveControlResults": "Docs/Evidence/Cloud-AutosaveControls65.json"
     },
-    "sourceFingerprint": "132f9b877ee90dbbfd6e4c724f07bd92d8d9b2f4022be3f25d19db764e783799",
-    "moduleReferenceResults": "Docs/Evidence/Cloud-SignedGeometry70.json",
+    "sourceFingerprint": "fcfe1474b3c5bad892f284399416abddbd0bb22c5a158b0f10646359a0661206",
+    "moduleReferenceResults": "Docs/Evidence/Cloud-ParsingStack71.json",
     "previousCI": "https://github.com/airanluo-dot/Axiom/actions/runs/52966194388",
     "previousCIResults": "Docs/Evidence/Cloud-Native-d47f6f6.json",
     "parallelNativeStatistics": {

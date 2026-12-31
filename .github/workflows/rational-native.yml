@@ -8,6 +8,7 @@ on:
       - 'script/test_rational_partial_fractions_reference.py'
       - 'script/test_polynomial_factor_reference.py'
       - 'Sources/**'
+      - 'Tests/AxiomMathTests/ParserStackTests.swift'
 permissions:
   contents: read
 jobs:
@@ -76,5 +77,19 @@ jobs:
         with:
           name: Axiom-rational-release-${{ github.sha }}
           path: artifacts/rational-native/release/
+          if-no-files-found: warn
+          retention-days: 14
+
+      - name: Run the unchanged rational tests and small-stack parser regressions
+        if: ${{ !cancelled() && steps.setup.outcome == 'success' }}
+        run: |
+          set -o pipefail
+          mkdir -p artifacts/rational-native/tests
+          swift test --parallel --filter 'ParserStackTests|RationalPartialFractionIntegrationTests|RationalPartialFractionQuadraticTests' --xunit-output artifacts/rational-native/tests/tests.xml 2>&1 | tee artifacts/rational-native/tests/test.log
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: Axiom-rational-tests-${{ github.sha }}
+          path: artifacts/rational-native/tests/
           if-no-files-found: warn
           retention-days: 14
