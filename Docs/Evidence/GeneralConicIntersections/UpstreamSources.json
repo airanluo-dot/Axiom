@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "library": "FLINT",
+  "version": "3.6.0",
+  "upstreamCommit": "8d5454b96761fafe4d5a9da76a369a602f500f49",
+  "tag": "v3.6.0",
+  "license": "LGPL-3.0-or-later",
+  "installedArchiveSHA256": "b95e2c7792f5eea4a1c8d2d42c4098434756832e57a094b295eb5dfdc9b4c36b",
+  "source": "Existing ThirdParty/native-math.lock.json; no new dependency or product runtime",
+  "files": [
+    {
+      "path": "src/qqbar.h",
+      "gitBlob": "7982876c07c0db427dcd4beb9251cdb9dd1e4d55",
+      "sha256": "adb4ffd2d50de4ada2069f248e32e9fb19ae8bba4953015621464d9ad30ab787",
+      "url": "https://github.com/flintlib/flint/blob/8d5454b96761fafe4d5a9da76a369a602f500f49/src/qqbar.h"
+    },
+    {
+      "path": "src/fmpq_mpoly.h",
+      "gitBlob": "05131c5b99a0d6054f894d9cb32bf61469a7c44f",
+      "sha256": "315686fd5cc7d4bb12fcda4b386085ffbf9991d692298b176266b215cbf35fd3",
+      "url": "https://github.com/flintlib/flint/blob/8d5454b96761fafe4d5a9da76a369a602f500f49/src/fmpq_mpoly.h"
+    },
+    {
+      "path": "doc/source/qqbar.rst",
+      "gitBlob": "45ecb00a2ed056d0541f84a5efd92531585491ac",
+      "sha256": "2fcf9149baad1e687150f24d695073063fd54022d8e4c295d75372348be1e5c2",
+      "url": "https://github.com/flintlib/flint/blob/8d5454b96761fafe4d5a9da76a369a602f500f49/doc/source/qqbar.rst"
+    },
+    {
+      "path": "src/qqbar/roots_fmpz_poly.c",
+      "gitBlob": "47edd3190d53759843117430f7560e8f242b9f4c",
+      "sha256": "ca0e09303c0db8f0199853480133ae6db74009998964810e6945d26cf8f8b57c",
+      "url": "https://github.com/flintlib/flint/blob/8d5454b96761fafe4d5a9da76a369a602f500f49/src/qqbar/roots_fmpz_poly.c"
+    },
+    {
+      "path": "src/qqbar/get_acb.c",
+      "gitBlob": "e3643269ebc1e70ecfcc6f1e4b382b45f665c89a",
+      "sha256": "fa8b1773d8ae55d33508518fb38db57629f8878080eeb20055714db8dd52903b",
+      "url": "https://github.com/flintlib/flint/blob/8d5454b96761fafe4d5a9da76a369a602f500f49/src/qqbar/get_acb.c"
+    }
+  ],
+  "observations": [
+    "qqbar_roots_fmpz_poly returns all roots with multiplicities and factors unless irreducible is explicitly proven.",
+    "qqbar_evaluate_fmpz_mpoly accepts degree/bit limits and returns failure if temporary algebraic operations exceed those limits.",
+    "fmpq_mpoly_resultant returns success/failure and exact rational multivariate coefficients.",
+    "qqbar_get_fmpq requires a prior rationality test; nonrational input aborts.",
+    "qqbar_get_arb supplies a real enclosure, not a binary64 rounding certificate by itself."
+  ],
+  "execution": "Read-only upstream API review; no invocation or product capability is asserted by these headers."
+}

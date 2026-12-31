@@ -1,0 +1,167 @@
+name: General conic exact intersections
+on:
+  push:
+    branches: [codex/general-conic-intersections-20261231]
+    paths:
+      - 'Sources/AxiomGeometry/ElementaryIntersections.swift'
+      - 'Sources/AxiomGeometry/ConicIntersections.swift'
+      - 'Sources/AxiomMath/NativeAlgebraicConicIntersections.swift'
+      - 'Sources/CNativeMath/AlgebraicConicIntersections.cpp'
+      - 'Sources/CNativeMath/include/AxiomAlgebraicConicIntersections.h'
+      - 'Sources/CNativeMath/include/module.modulemap'
+      - 'Tests/AxiomGeometryTests/GeneralConicIntersectionTests.swift'
+      - 'Tests/AxiomGeometryTests/FactoredConicIntersectionTests.swift'
+      - 'Docs/ValidationCases/GeneralConicIntersections.json'
+      - 'Docs/ValidationCases/FactoredConicIntersections.json'
+      - 'script/test_general_conic_reference.py'
+      - 'script/test_general_conic_native.py'
+      - '.github/workflows/general-conic-focused.yml'
+permissions:
+  contents: read
+jobs:
+  general-conic:
+    runs-on: ubuntu-24.04
+    container: swift:6.2-noble
+    timeout-minutes: 25
+    defaults:
+      run:
+        shell: bash
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 0
+      - name: Install build prerequisites
+        run: |
+          apt-get update -qq
+          apt-get install -y --no-install-recommends python3 build-essential m4 cmake curl xz-utils ca-certificates
+      - name: Identify the exact checkout and unchanged baseline
+        id: identity
+        run: |
+          set -euo pipefail
+          mkdir -p artifacts/general-conic
+          python3 script/version.py
+          python3 - <<'PY'
+          from datetime import datetime, timezone
+          import json, os, pathlib, platform, subprocess, sys
+          sys.path.insert(0, 'script')
+          from test_formula_context_reference import git_metadata
+          from release_gate import source_fingerprint
+          source = git_metadata('rev-parse', 'HEAD')
+          if not source or source != os.environ['GITHUB_SHA']:
+              raise SystemExit('The checkout SHA does not equal GITHUB_SHA')
+          base = '17686b24054d3799d23a1d11daf8c0e919aa5bb0'
+          phase = 'after' if pathlib.Path('Sources/CNativeMath/AlgebraicConicIntersections.cpp').is_file() else 'before'
+          sources = git_metadata('rev-parse', 'HEAD:Sources')
+          if phase == 'before' and sources != git_metadata('rev-parse', base + ':Sources'):
+              raise SystemExit('The baseline modified product Sources')
+          record = dict(schemaVersion=1, sourceCommit=source, sourceFingerprint=source_fingerprint(),
+              baseCommit=base, productSourcesTree=sources, phase=phase,
+              system=platform.platform(), swiftVersion=subprocess.check_output(['swift','--version'], text=True).strip(),
+              runURL=f"https://github.com/{os.environ['GITHUB_REPOSITORY']}/actions/runs/{os.environ['GITHUB_RUN_ID']}",
+              recordedAtUTC=datetime.now(timezone.utc).isoformat(), macOSExecution=False, releaseAcceptance='pending')
+          pathlib.Path('artifacts/general-conic/SourceIdentity.json').write_text(json.dumps(record,indent=2)+'\n')
+          print(json.dumps(record))
+          PY
+      - name: Verify independent fixed references before the build
+        id: references
+        if: ${{ !cancelled() && steps.identity.outcome == 'success' }}
+        run: |
+          set -euo pipefail
+          python3 script/test_general_conic_reference.py --self-test 2>&1 | tee artifacts/general-conic/reference-controls.log
+      - uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
+        id: native-cache
+        if: ${{ !cancelled() && steps.references.outcome == 'success' }}
+        with:
+          path: .native-math
+          key: native-math-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('ThirdParty/native-math.lock.json', 'script/build_native_math.py') }}
+      - name: Verify locked native math and SwiftMath
+        id: dependencies
+        if: ${{ !cancelled() && steps.references.outcome == 'success' }}
+        run: |
+          set -euo pipefail
+          python3 script/build_native_math.py --check 2>&1 | tee artifacts/general-conic/native-math-check.log
+          python3 script/verify_swiftmath.py 2>&1 | tee artifacts/general-conic/swiftmath-check.log
+      - uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
+        if: ${{ !cancelled() && steps.dependencies.outcome == 'success' && steps.native-cache.outputs.cache-hit != 'true' }}
+        with:
+          path: .native-math
+          key: ${{ steps.native-cache.outputs.cache-primary-key }}
+      - name: Run the frozen direct shared and document methods
+        id: swift
+        if: ${{ !cancelled() && steps.dependencies.outcome == 'success' }}
+        run: |
+          set -euo pipefail
+          selection='GeneralConicIntersectionTests'
+          if [[ -f Sources/CNativeMath/AlgebraicConicIntersections.cpp ]]; then
+            selection='GeneralConicIntersectionTests|FactoredConicIntersectionTests|ConicIntersectionTests'
+          fi
+          swift test --parallel --filter "$selection" --xunit-output artifacts/general-conic/tests.xml 2>&1 | tee artifacts/general-conic/swift-tests.log
+      - name: Build actual current CLI and MCP independently of test failures
+        id: helpers
+        if: ${{ !cancelled() && steps.dependencies.outcome == 'success' }}
+        run: |
+          set -euo pipefail
+          swift build --product axiom 2>&1 | tee artifacts/general-conic/cli-build.log
+          swift build --product axiom-mcp 2>&1 | tee artifacts/general-conic/mcp-build.log
+      - name: Run all twenty fixed requests through actual helpers
+        if: ${{ !cancelled() && steps.helpers.outcome == 'success' }}
+        run: |
+          set -euo pipefail
+          python3 script/test_general_conic_reference.py 2>&1 | tee artifacts/general-conic/reference.log
+      - name: Verify actual algebraic C ABI and linked images when implemented
+        if: ${{ !cancelled() && steps.dependencies.outcome == 'success' && hashFiles('script/test_general_conic_native.py') != '' }}
+        run: |
+          set -euo pipefail
+          python3 script/test_general_conic_native.py 2>&1 | tee artifacts/general-conic/native-reference.log
+      - name: Preserve existing exact conic reductions and arc membership controls
+        if: ${{ !cancelled() && steps.helpers.outcome == 'success' && hashFiles('Sources/CNativeMath/AlgebraicConicIntersections.cpp') != '' }}
+        run: |
+          python3 - <<'PY'
+          import json, pathlib, subprocess, sys
+          root=pathlib.Path('artifacts/general-conic')
+          results=[]
+          for command, output in [
+              ('test_factored_conic_reference.py','FactoredConicResults.json'),
+              ('test_conic_precision_reference.py','ConicPrecisionResults.json'),
+              ('test_arc_intersections_reference.py','ArcResults.json')]:
+              args=[sys.executable,'script/'+command,'--output',str(root/output)]
+              result=subprocess.run(args,stdout=subprocess.PIPE,stderr=subprocess.STDOUT)
+              (root/(command+'.log')).write_bytes(result.stdout)
+              sys.stdout.buffer.write(result.stdout)
+              results.append(dict(command=args,exitCode=result.returncode,output=output))
+          (root/'ExistingControls.json').write_text(json.dumps(results,indent=2)+'\n')
+          raise SystemExit(0 if all(item['exitCode']==0 for item in results) else 1)
+          PY
+      - name: Preserve every original result and failure without changing test status
+        if: always()
+        run: |
+          python3 - <<'PY'
+          import json, pathlib, sys
+          sys.path.insert(0, 'script')
+          from emit_native_test_evidence import capture, emit_file, source_identity, write_receipt
+          root=pathlib.Path('artifacts/general-conic')
+          identity=source_identity()
+          summary=dict(schemaVersion=1,**identity,macOSExecution=False,files=[])
+          for name in ['SourceIdentity.json','ReferenceControls.json','tests.xml','ReferenceResults.json',
+                       'NativeResults.json','ExistingControls.json','FactoredConicResults.json',
+                       'ConicPrecisionResults.json','ArcResults.json','reference-controls.log',
+                       'reference.log','native-reference.log','native-math-check.log','swiftmath-check.log']:
+              entry,raw=capture(root/name)
+              entry['path']=name
+              entry['logEnvelope']=emit_file(entry,raw,identity)
+              summary['files'].append(entry)
+          write_receipt(root/'RunSummary.json',summary)
+          print(json.dumps(dict(sourceCommit=identity['sourceCommit'],
+              files=[{key:row[key] for key in ('path','status','bytes','sha256')} for row in summary['files']])))
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: General-conic-${{ github.sha }}
+          path: |
+            artifacts/general-conic/
+            .native-math/BuildReceipt.json
+          if-no-files-found: warn
+          retention-days: 14
