@@ -70,6 +70,7 @@ SUITES = (
     'test_workspace_radians.py',
     'test_format_roundtrip_reference.py',
     'test_tone_reference.py',
+    'test_natural_precision_reference.py',
     'test_student_workflow.py',
 )
 

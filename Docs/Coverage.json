@@ -274,6 +274,12 @@
           "sourceFingerprint": "02b7b2db6a8007871bf9f260edd95ccea236bf36aa8441064f7b1a57e6181c91",
           "record": "Docs/Evidence/Cloud-ExactDiscrete.json",
           "scope": "Typed discrete source round trips, precise mass and jump comparisons, numeric and exact regressions. See original requests and outcomes."
+        },
+        {
+          "build": 65,
+          "sourceFingerprint": "b5564b7eb55a7b7ef80cf383d6d91dc64465009f8ced7d845d6fc200c6138f27",
+          "record": "Docs/Evidence/Cloud-NaturalContext65.json",
+          "scope": "Deferred decimal definitions and a true 50-place decimal control."
         }
       ]
     },
@@ -6119,9 +6125,16 @@
       "module": "AxiomApp",
       "source": "Docs/ProductRequirements.md",
       "implementation": "partial",
-      "automatedVerification": "not_run",
+      "automatedVerification": "partial_pass",
       "acceptance": "pending",
-      "evidence": []
+      "evidence": [
+        {
+          "build": 65,
+          "sourceFingerprint": "b5564b7eb55a7b7ef80cf383d6d91dc64465009f8ced7d845d6fc200c6138f27",
+          "record": "Docs/Evidence/Cloud-NaturalContext65.json",
+          "scope": "Bilingual previews and execution, explicit variables and document functions. No unrestricted language understanding claim."
+        }
+      ]
     },
     {
       "id": "INPUT-012",
@@ -6631,9 +6644,16 @@
       "module": "AxiomApp",
       "source": "Docs/ProductRequirements.md",
       "implementation": "partial",
-      "automatedVerification": "not_run",
+      "automatedVerification": "partial_pass",
       "acceptance": "pending",
-      "evidence": []
+      "evidence": [
+        {
+          "build": 65,
+          "sourceFingerprint": "b5564b7eb55a7b7ef80cf383d6d91dc64465009f8ced7d845d6fc200c6138f27",
+          "record": "Docs/Evidence/Cloud-NaturalContext65.json",
+          "scope": "Professional workspace digits reach scalar calculation and leave nondecimal operations in their real context."
+        }
+      ]
     },
     {
       "id": "LEARN-008",
@@ -6696,9 +6716,16 @@
       "module": "AxiomApp",
       "source": "Docs/ProductRequirements.md",
       "implementation": "partial",
-      "automatedVerification": "not_run",
+      "automatedVerification": "partial_pass",
       "acceptance": "pending",
-      "evidence": []
+      "evidence": [
+        {
+          "build": 65,
+          "sourceFingerprint": "b5564b7eb55a7b7ef80cf383d6d91dc64465009f8ced7d845d6fc200c6138f27",
+          "record": "Docs/Evidence/Cloud-NaturalContext65.json",
+          "scope": "Invalid digit counts rejected on preview or execution. Exact and approximate result types stay separate."
+        }
+      ]
     },
     {
       "id": "LEARN-013",
@@ -8286,6 +8313,12 @@
           "sourceFingerprint": "004ab41f049dcec8bcafce764eedff295a4c89b5ec9c9011525f2ae4e0c163d2",
           "record": "Docs/Evidence/Cloud-StudentGraphs.json",
           "scope": "The two Unicode functions produced the exact crossings (−2, 0) and (4, 6) using only the workspace and a selected block ID. Both CLI and MCP created a document, reopened it with fresh processes and cross-read the other file. Every 65-point curve and the individual SVG bytes survived reopening. A focused Linux run passed 21 XCTest and two Swift Testing methods. Correction provenance was tested independently of live recognition."
+        },
+        {
+          "build": 65,
+          "sourceFingerprint": "b5564b7eb55a7b7ef80cf383d6d91dc64465009f8ced7d845d6fc200c6138f27",
+          "record": "Docs/Evidence/Cloud-NaturalContext65.json",
+          "scope": "Preview, direct dispatch and natural execution use the same definition and bound inputs."
         }
       ]
     },
@@ -8721,19 +8754,19 @@
     "branch": "codex/cloud-computation-20261231",
     "restoredCommit": "1d0745ae81c70933db1561661dfa92bdc8ed5745",
     "continuation": "Docs/DevelopmentProgress.md",
-    "validation": "Integrated a341ac5. Two new failed consent tests reproduced inherited playback on added items and automatic reactivation when a number became a tone. Explicit per-window authorization now applies only to selected active items. The last removed or stopped signal mutes the session. Linux passed 118 XCTest, five Swift Testing cases, 39 tone references, 32 list controls and both angle document directions. Actual Apple rendering remains pending.",
+    "validation": "Fixed natural-command integration and equation solving with a professional precision preference. Document bindings resolve for ordinary operations. Only scalar decimal evaluation defers its source definitions. Preview preserves the requested digits. Linux passed 185 XCTest and two Swift Testing cases. Both actual interfaces improved from 7/9 to all nine fixed cases and retained high-precision, context, polynomial and lazy-angle results.",
     "verificationRecord": "Docs/OfflineContinuation-2026-12-31.md",
     "previousImplementationCommit": "1e97c96009098713cdb685c8a74220401dfb4e3d",
-    "implementationParent": "906d8ecc6a15c648d74238da1ad5853e9199c41a",
+    "implementationParent": "fc76c4fc33af21a9a10b9ab6585b6baf78641554",
     "previousReferenceResults": "Docs/Evidence/Build60-ReferenceResults.json",
     "previousCI": "https://github.com/airanluo-dot/Axiom/actions/runs/52914142268",
     "previousCIResults": "Docs/Evidence/Cloud-Build64-Native.json",
     "ciStatus": "This local source has no Mac or physical acceptance yet. Read the latest source-specific links in Docs/DevelopmentProgress.md.",
-    "sourceFingerprint": "9e09402f3164c7c45ffa2a5e329f3a5dc2bb3bfe2c2ecb8b8cc4dda98ba24ec1",
+    "sourceFingerprint": "b5564b7eb55a7b7ef80cf383d6d91dc64465009f8ced7d845d6fc200c6138f27",
     "previousNativeCIResults": "Docs/Evidence/Cloud-Build64-Native.json",
     "lastCompleteSharedSourceFingerprint": "3c3be67526a7afe257021f790b0a1daadfc85eea998a93c502ce55f39af0476d",
     "lastCompleteSharedReferenceResults": "Docs/Evidence/Cloud-build64-Results.json",
-    "moduleReferenceResults": "Docs/Evidence/Cloud-ToneSessions65.json",
+    "moduleReferenceResults": "Docs/Evidence/Cloud-NaturalContext65.json",
     "conicReferenceResults": "Docs/Evidence/Build60-Conic-Results.json",
     "normalReferenceResults": "Docs/Evidence/Build60-Normal-Results.json",
     "mergedSource": "7fc342f9dfa52d29f13a1a15938791c10098ab0d",

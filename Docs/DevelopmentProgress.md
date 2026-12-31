@@ -1,5 +1,18 @@
 # Axiom development continuation
 
+## NaturalContext65 on `codex/cloud-computation-20261231`, build 65
+
+Parent `fc76c4fc33af21a9a10b9ab6585b6baf78641554`. The source fingerprint is
+`b5564b7eb55a7b7ef80cf383d6d91dc64465009f8ced7d845d6fc200c6138f27`. [Results and commands](Evidence/Cloud-NaturalContext65.json)
+and [raw outputs](Evidence/Cloud-NaturalContext65.zip) are from Linux before the push.
+
+Fixed natural-command integration and equation solving with a professional precision preference. Document bindings resolve for ordinary operations. Only scalar decimal evaluation defers its source definitions. Preview preserves the requested digits. Linux passed 185 XCTest and two Swift Testing cases. Both actual interfaces improved from 7/9 to all nine fixed cases and retained high-precision, context, polynomial and lazy-angle results.
+
+See [the natural syntax and precision contract](NaturalPrecisionContext.md).
+Next check 3ba6933 and its original linear projection inputs, and review the
+[Mac two-window job](https://github.com/airanluo-dot/Axiom/actions/runs/52933142628).
+All original requirements remain pending final acceptance.
+
 ## ToneSessions65 on `codex/cloud-computation-20261231`, build 65
 
 Parent `906d8ecc6a15c648d74238da1ad5853e9199c41a`. The source fingerprint is

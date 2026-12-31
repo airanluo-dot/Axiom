@@ -83,9 +83,13 @@ public struct AutomationService: Sendable {
                 "arithmetic": .string("GMP arbitrary-size exact rationals and typed rational matrices; MPFR elementary functions under the existing adaptive 1...256-place decimal context; SymEngine exact rational polynomial powers; IEEE 754 binary64 numerical algorithms")
             ])
         case "evaluate":
-            let engine = try engine(a); let source = try a.string("expression")
-            if a["digits"] != nil {
-                let digits = try a.integer("digits", range: 1...256)
+            // Only the high-precision evaluator consumes definitions as
+            // source. Previews also carry digits to other operations whose
+            // ordinary engines must still have the document's actual values.
+            let digits = try a["digits"] == nil ? nil : a.integer("digits", range: 1...256)
+            let engine = try engine(a, deferScalarDefinitions: digits != nil)
+            let source = try a.string("expression")
+            if let digits {
                 let bindings = a["decimalBindings"]?.objectValue ?? [:]
                 let decimals = try bindings.mapValues { item -> String in
                     guard let value = item.stringValue else { throw AutomationError.invalidArgument("decimalBindings values must be decimal strings") }; return value
@@ -175,9 +179,9 @@ public struct AutomationService: Sendable {
         case "import": return try importOperation(a)
         case "export": return try exportOperation(a)
         case "natural", "natural.interpret":
+            if a["digits"] != nil { _ = try a.integer("digits", range: 1...256) }
             var interpreted = try NaturalLanguageInterpreter.interpret(a.string("text"), evaluateScalar: { source in
-                var context = a; context.removeValue(forKey: "digits")
-                return try engine(context).evaluateReal(source)
+                try engine(a).evaluateReal(source)
             })
             // Natural-language input changes the operation and its explicit
             // expression, never the document or calculation context. Parsed
@@ -198,9 +202,9 @@ public struct AutomationService: Sendable {
         default: throw AutomationError.unknownOperation(request.operation)
         }
     }
-    func engine(_ args: [String: JSONValue]) throws -> MathEngine {
+    func engine(_ args: [String: JSONValue], deferScalarDefinitions: Bool = false) throws -> MathEngine {
         var engine: MathEngine
-        if let document = args["document"] { engine = try WorkspaceEvaluator.makeEngine(document.decode(WorkspaceDocument.self).validated(), mathModules: mathModules, deferScalarDefinitions: args["digits"] != nil).0 }
+        if let document = args["document"] { engine = try WorkspaceEvaluator.makeEngine(document.decode(WorkspaceDocument.self).validated(), mathModules: mathModules, deferScalarDefinitions: deferScalarDefinitions).0 }
         else {
             let angle = try args.string("angleMode", default: "radians")
             guard ["radians", "degrees"].contains(angle) else { throw AutomationError.invalidArgument("angleMode must be radians or degrees") }

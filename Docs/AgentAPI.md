@@ -917,3 +917,17 @@ or a summary containing count, mean and sd. Supply a separate population
 deviation only with the corresponding raw z-test group. Only the independent
 two-sample t test takes the Boolean `equalVariances`. Pearson tests are
 right-tailed and do not take a scalar null value or confidence interval.
+
+### Natural instructions and professional precision
+
+Use `natural.interpret` to preview the selected operation, the parsed operands
+and the original workspace. Use `natural` with the same input to execute it.
+A `digits` value must be an integer from 1 through 256. It controls decimal
+places for scalar evaluation. Other operations keep their declared numerical
+methods, error estimates, intervals and completeness fields.
+
+For a document with `a=2`, the command `integrate a*x from 0 to 1` gives 1,
+and `解方程 x=a 关于 x` gives the exact root 2. A precision preference of 50
+remains in the preview and leaves both definitions accessible to the operation.
+`计算 a/3` with that setting requests 50 decimal places. Explicit variable
+overrides also apply to integral endpoints. See [regression inputs and commands](NaturalPrecisionContext.md).
