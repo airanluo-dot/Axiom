@@ -114,6 +114,7 @@ jobs:
           python3 script/test_native_student_artifact_replay.py
           python3 script/test_native_finder_ui.py --check-configuration
           python3 script/test_native_finder_evidence.py
+          python3 script/test_native_ui_process.py
           python3 script/test_student_canvas_archive.py
           python3 script/test_native_offline.py
           python3 script/test_native_format_roundtrip.py --self-test

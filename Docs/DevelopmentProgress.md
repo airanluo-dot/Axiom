@@ -1,5 +1,15 @@
 # Axiom development continuation
 
+## UIProcess68 on `codex/cloud-computation-20261231`, build 68
+
+Parent `993739f1e8f21866604f021d60e7e06e34254f3f`. The source fingerprint is
+`d826e28be9bce4e0cb0278d1202a42f6a451bf7f72fc50f0bae5f4eb66676d93`. [Results and commands](Evidence/Cloud-UIProcess68.json)
+and [raw outputs](Evidence/Cloud-UIProcess68.zip) are from Linux before the push.
+
+The original curves and statistics XCTest methods share one serial xcodebuild process. The combined timeout now provides 30 minutes per method. Only the owned xcodebuild child may receive an interrupt on timeout, with up to 45 seconds to finalize its xcresult before forcible cleanup. The original exit status and timeout flag are retained and a timed-out step always fails, including a zero exit during cleanup. Both UI drivers share the wait logic.
+
+Four actual subprocess tests covered normal nonzero exit, a zero exit with flushed data after interruption, ignored interruption and ordinary command cleanup. The two configuration checks, 37 Finder controls, 12 student checks, 19 statistics checks, 16 attachment controls and prior artifact replay passed. The current a69bcfd Mac run still uses its original timeout. No result is inferred for Xcode finalization on macOS.
+
 ## FinderIntegration68 on `codex/cloud-computation-20261231`, build 68
 
 Parent `f35cf32d00bcf1e2cf4cd289961893e1dac8a50b`. The source fingerprint is

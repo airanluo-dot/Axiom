@@ -17,6 +17,8 @@ import sys
 import time
 import xml.etree.ElementTree as ET
 
+from native_ui_process import wait_for_command
+
 from student_attachments import export_evidence
 from statistical_attachments import export_evidence as export_statistical_evidence, TEST_IDENTIFIER as STATISTICAL_TEST_IDENTIFIER
 from extract_native_student_evidence import TEST_IDENTIFIER as STUDENT_TEST_IDENTIFIER
@@ -130,17 +132,17 @@ def main():
             process = subprocess.Popen(command['argv'], cwd=ROOT, stdin=subprocess.DEVNULL,
                                        stdout=stream, stderr=subprocess.STDOUT)
             command['processID'] = process.pid
-            try:
-                code = process.wait(timeout=timeout)
-            except subprocess.TimeoutExpired:
-                process.kill(); code = process.wait()
-                command['timedOut'] = True
+            code = wait_for_command(process, command, timeout,
+                                    xcresult=name in {'build-for-testing', 'test-without-building'})
+        if command.get('timedOut'):
+            # Even a graceful zero exit after interruption is a timeout.
+            receipt['verificationIssues'].append(f'{name} exceeded {timeout} seconds')
         command.update(exitCode=code, elapsedSeconds=time.monotonic()-start)
         receipt['lastCommand'] = name
         result_path.write_text(json.dumps(receipt, ensure_ascii=False, indent=2)+'\n')
         if required:
-            require(code == 0, name+' failed; see '+str(logfile))
-        return code, logfile.read_text(errors='replace')
+            require(code == 0 and not command.get('timedOut'), name+' failed; see '+str(logfile))
+        return (124 if command.get('timedOut') else code), logfile.read_text(errors='replace')
 
     try:
         initial_source = source_metadata(ROOT)
@@ -190,7 +192,9 @@ def main():
         test_result = output/'StudentUI.xcresult'
         code, _ = run('test-without-building', ['xcodebuild', 'test-without-building', '-xctestrun', prepared,
             '-destination', 'platform=macOS,arch=arm64', '-parallel-testing-enabled', 'NO',
-            '-resultBundlePath', test_result], timeout=1800, required=False)
+            '-resultBundlePath', test_result],
+            # Both UI methods run serially in the same xcodebuild invocation.
+            timeout=1800 * len(EXPECTED_UI_TESTS), required=False)
         receipt['uiTestExecution'] = 'passed' if code == 0 else 'failed'
         if code != 0:
             receipt['verificationIssues'].append('Actual XCUITest execution failed')

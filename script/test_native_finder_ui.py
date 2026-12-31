@@ -17,6 +17,8 @@ import sys
 import time
 import xml.etree.ElementTree as ET
 
+from native_ui_process import wait_for_command
+
 from test_native_student_ui import check_configuration as check_original_student_configuration
 from verify_native_student_document import source_metadata, digest, require
 from verify_native_finder_evidence import (
@@ -139,18 +141,17 @@ def main():
             process = subprocess.Popen(command['argv'], cwd=ROOT, stdin=subprocess.DEVNULL,
                                        stdout=stream, stderr=subprocess.STDOUT)
             command['processID'] = process.pid
-            try:
-                code = process.wait(timeout=timeout)
-            except subprocess.TimeoutExpired:
-                process.kill()
-                code = process.wait()
-                command['timedOut'] = True
+            code = wait_for_command(process, command, timeout,
+                                    xcresult=name in {'build-for-testing', 'test-without-building'})
+        if command.get('timedOut'):
+            # Even a graceful zero exit after interruption is a timeout.
+            receipt['verificationIssues'].append(f'{name} exceeded {timeout} seconds')
         command.update(exitCode=code, elapsedSeconds=time.monotonic() - started)
         receipt['lastCommand'] = name
         retain()
         if required:
-            require(code == 0, name + ' failed; retain ' + str(logfile))
-        return code, logfile.read_text(errors='replace')
+            require(code == 0 and not command.get('timedOut'), name + ' failed; retain ' + str(logfile))
+        return (124 if command.get('timedOut') else code), logfile.read_text(errors='replace')
 
     try:
         initial_source = source_metadata(ROOT)
