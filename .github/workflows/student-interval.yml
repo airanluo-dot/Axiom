@@ -19,7 +19,7 @@ jobs:
     container: swift:6.2.0-noble@sha256:ff6b4a90306fb98099c55f0e89cb913a705924e8f51a322758122f113be02e4c
     timeout-minutes: 30
     env:
-      AXIOM_STUDENT_INTERVAL_PHASE: before
+      AXIOM_STUDENT_INTERVAL_PHASE: after
       AXIOM_STUDENT_INTERVAL_BASE: 2806df84f4e310ca1812f36e0b350550067ad2f0
     defaults:
       run:
@@ -69,7 +69,7 @@ jobs:
           python3 script/build_native_math.py --check 2>&1 | tee artifacts/student-interval/native-math-check.log
           python3 script/verify_swiftmath.py 2>&1 | tee artifacts/student-interval/swiftmath-check.log
           python3 script/version.py
-          python3 -m py_compile script/test_student_interval_reference.py script/collect_student_interval_evidence.py
+          python3 -m py_compile script/test_student_interval_reference.py script/collect_student_interval_evidence.py script/test_student_interval_native.py
           python3 script/test_student_interval_reference.py --check-reference 2>&1 | tee artifacts/student-interval/independent-reference.log
       - name: Preserve verified native dependencies
         if: ${{ !cancelled() && steps.dependencies.outcome == 'success' && steps.native-cache.outputs.cache-hit != 'true' }}
@@ -84,6 +84,12 @@ jobs:
           set -o pipefail
           swift build --jobs 2 --product axiom 2>&1 | tee artifacts/student-interval/cli-build.log
           swift build --jobs 2 --product axiom-mcp 2>&1 | tee artifacts/student-interval/mcp-build.log
+      - name: Exercise actual bounded Student interval native ABI
+        id: native
+        if: ${{ !cancelled() && steps.helpers.outcome == 'success' }}
+        run: |
+          set -o pipefail
+          python3 script/test_student_interval_native.py 2>&1 | tee artifacts/student-interval/native.log
       - name: Run interval and all retained tail XCTest methods
         id: tests
         if: ${{ !cancelled() && steps.helpers.outcome == 'success' }}
@@ -114,6 +120,7 @@ jobs:
           STUDENT_INTERVAL_IDENTITY: ${{ steps.identity.outcome }}
           STUDENT_INTERVAL_DEPENDENCIES: ${{ steps.dependencies.outcome }}
           STUDENT_INTERVAL_HELPERS: ${{ steps.helpers.outcome }}
+          STUDENT_INTERVAL_NATIVE: ${{ steps.native.outcome }}
           STUDENT_INTERVAL_TESTS: ${{ steps.tests.outcome }}
           STUDENT_INTERVAL_REFERENCE: ${{ steps.reference.outcome }}
           STUDENT_INTERVAL_INFERENCE: ${{ steps.inference.outcome }}

@@ -6,7 +6,8 @@
     "method": "Independent integer-degree closed antiderivative using x=sqrt(nu)*tan(theta), finite cosine-power recurrence; Decimal atan and pi reuse the established test-only elementary primitive reference.",
     "decimalDigits": 1200,
     "projectionCheckDigits": 1600,
-    "rounding": "Compare two independently refined Decimal evaluations after one nearest binary64 projection; zero ULP tolerance. No reference answer is supplied to the product."
+    "rounding": "Compare two independently refined Decimal evaluations after one nearest binary64 projection; zero ULP tolerance. No reference answer is supplied to the product.",
+    "errorCodeCorrection": "The original d4baacc8 expectation for reversed-endpoints/expression was operation_error. Actual unchanged StatisticalExpressions ordering validation returns domain_error. Only that erroneous error-code expectation is corrected; all numerical expectations and inputs are unchanged."
   },
   "cases": [
     {
@@ -306,7 +307,7 @@
       "scale": "0x1p+0",
       "expectedErrors": {
         "structured": "operation_error",
-        "expression": "operation_error"
+        "expression": "domain_error"
       }
     },
     {

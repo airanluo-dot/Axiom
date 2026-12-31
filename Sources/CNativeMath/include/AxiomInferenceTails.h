@@ -31,6 +31,20 @@ AxiomNativeStatus axiom_inference_quantile_order(int32_t family, double probabil
     double degrees, double location, double scale, double first, double second,
     int32_t *order, uint32_t *working_precision) AXIOM_NATIVE_NOEXCEPT;
 
+
+/* Student t finite interval probability with location and positive scale.
+ * Every finite positive degree is accepted. Original binary64 endpoints,
+ * location and scale are carried through Arb before one final projection;
+ * neither endpoint probability is rounded first. Infinities belong to the
+ * caller's existing endpoint policy. Empty intervals return +0 after validation.
+ * At most six precision stages (128..4096 bits), using the installed FLINT/Arb
+ * regularized beta function. Only identical nearest binary64 bounds succeed;
+ * an unresolved enclosure reports INDETERMINATE, with the last working precision.
+ * All failures clear output; no process-wide MPFR settings are changed. */
+AxiomNativeStatus axiom_student_interval_binary64(double lower, double upper,
+    double degrees, double location, double scale,
+    double *output, uint32_t *working_precision) AXIOM_NATIVE_NOEXCEPT;
+
 #ifdef __cplusplus
 }
 #endif

@@ -51,3 +51,17 @@ Focused Linux 工作流使用现有固定 Swift 6.2.0 镜像、依赖锁和检�
 原件在 `Docs/Evidence/StudentInterval-Before/`：完整分阶段协议/源码/二进制收据、原 XML、构建和测试日志在原 `Evidence.zip` 内，原 decoded job log 以 `Job.log.gz` 保存。逐帧和全部 16 个 ZIP member 的 bytes/SHA256 已独立核验。外层 upload-artifact ZIP 只保存官方 metadata，未下载，不能将内部 collector ZIP 的校验称为外层包校验。
 
 这些是修复前的实际失败，不是修复结果。下一步保持数学期望/普通远尾/空与无穷端点语义，增加既有 FLINT/Arb 的完整区间有界计算，在最终概率上一次投影。
+
+## 有界区间候选（尚未运行）
+
+新增 `axiom_student_interval_binary64` / `NativeInferenceTails.studentIntervalProbability`，并只从 `Distribution.probability` 的两种 Student t 枚举调用。原单点 CDF、survival、inference probability 与 quantile 的函数体不变。
+
+- 端点、location 和 scale 先作为精确 binary64 输入放入 Arb，再完成仿射变换；中间量不回写 Double。
+- 通过现有 FLINT 3.6.0 `arb_hypgeom_beta_lower` 正规化不完全 beta 球求值，近中心保留中心质量，同侧远端使用尾质量差，跨零则相加。最终仅在 outward MPFR 两端投影成同一个 binary64 时成功。
+- 复用 beta 积分上界时，极小单尾保留为带半径的球，不设为数学 0。若这个上界不足以决定整个区间的最终舍入，则重算真实 beta 球。最终概率下溢由最终区间证明，正零输出不丢失可表示的非零值。
+- 工作精度为 128、256、512、1024、2048、4096 位；全部阶段仍不收敛则返回明确错误与最后位数，不增加无限循环。已有 MPFR flags 的保存/恢复沿用原 RAII，不改变全局默认精度或指数范围。
+- 空区间、参数无效、反向区间与非有限端点的原 Swift 入口处理仍保留。原 39 组数学输入不变；仅纠正首轮已证实的逆序表达式错误码夹具。
+
+成熟库的一手来源是固定 [FLINT 3.6.0 beta API 文档](https://github.com/flintlib/flint/blob/v3.6.0/doc/source/arb_hypgeom.rst)、[实数包装](https://github.com/flintlib/flint/blob/v3.6.0/src/arb_hypgeom/wrappers.c) 与[底层不完全 beta](https://github.com/flintlib/flint/blob/v3.6.0/src/acb_hypgeom/beta_lower.c)。本任务只调用已有固定依赖，没有新增库或替换共享缓存；原已运行的 FLINT 多项式模块测试不算作 Arb 模块测试。
+
+候选 focused 流程额外运行 `python3 script/test_student_interval_native.py`：在 artifacts 中编译真实产品 C++ 源，检查动态加载的 FLINT/MPFR 实际路径和 SHA256，使用相同 36 个有限正常输入、17 个 C ABI 边界控制及 36 次并发调用，并核对 MPFR 环境不变。没有向 `.native-math` 写测试产物。此处是验证计划，实际结果须以候选 run 和原件为准。

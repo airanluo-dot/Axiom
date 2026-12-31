@@ -98,7 +98,7 @@ def main() -> int:
                 "Source identity changed between building and collection")
         report["stepOutcomes"] = {name: os.environ.get("STUDENT_INTERVAL_" + name)
                                  for name in ("IDENTITY", "DEPENDENCIES", "HELPERS", "TESTS",
-                                              "REFERENCE", "INFERENCE", "NORMAL")}
+                                              "REFERENCE", "INFERENCE", "NORMAL", "NATIVE")}
         for name in ("IDENTITY", "DEPENDENCIES", "HELPERS"):
             require(report["stepOutcomes"][name] == "success", name + " did not complete successfully")
         binary = (ROOT / ".build/debug").resolve()
@@ -153,6 +153,20 @@ def main() -> int:
             report["references"][name] = {"sha256": digest(path), "cases": original.get("caseCount"),
                 "cliPassed": original.get("cliPassed"), "mcpPassed": original.get("mcpPassed"),
                 "passed": original.get("passed"), "verificationIssues": original.get("verificationIssues")}
+        native_path = OUT / "NativeResults.json"
+        native = json.loads(native_path.read_text())
+        require(native.get("sourceCommit") == source and native.get("sourceFingerprint") == fingerprint,
+                "Native interval source identity differs")
+        require(native.get("passed") is True and native.get("verificationIssues") == [],
+                "Native interval ABI checks did not pass")
+        for key, count in (("results", 36), ("boundaries", 17), ("concurrent", 36)):
+            require(len(native.get(key, [])) == count and
+                    all(row.get("passed") is True for row in native[key]),
+                    "Native interval ABI group did not completely pass: " + key)
+        report["nativeABI"] = {"sha256": digest(native_path), "librarySHA256": native.get("librarySHA256"),
+                              "loadedImages": native.get("loadedImages"),
+                              **{key: sum(row.get("passed") is True for row in native.get(key, []))
+                                 for key in ("results", "boundaries", "concurrent")}}
         for name, outcome in report["stepOutcomes"].items():
             require(outcome == "success", name + " step did not succeed: " + str(outcome))
     except Exception as error:
