@@ -62,8 +62,7 @@ struct FormulaModelResources {
 
     static func locate(explicit: URL?) throws -> URL {
         if let explicit {
-            guard explicit.isFileURL else { throw FormulaRecognitionEngineError("Formula models must be local files; remote URLs are not supported.") }
-            return explicit.standardizedFileURL.resolvingSymlinksInPath()
+            return try FormulaResourceDirectory.canonicalFileURL(explicit)
         }
         var candidates: [URL] = []
         if let resources = Bundle.main.resourceURL { candidates.append(resources.appendingPathComponent("FormulaRecognition", isDirectory: true)) }
@@ -75,19 +74,20 @@ struct FormulaModelResources {
         }
         for candidate in candidates {
             if FileManager.default.fileExists(atPath: candidate.appendingPathComponent("Manifest.json").path) {
-                return candidate.standardizedFileURL.resolvingSymlinksInPath()
+                return try FormulaResourceDirectory.canonicalFileURL(candidate)
             }
         }
         throw FormulaRecognitionEngineError("The offline formula model is missing. Use the complete Axiom.app installation or provide a verified local FormulaRecognition resource directory. No model will be downloaded.")
     }
 
-    init(directory: URL) throws {
+    init(directory originalDirectory: URL) throws {
+        let paths = try FormulaResourceDirectory(originalDirectory)
+        let directory = paths.directory
         self.directory = directory
         func smallFile(_ name: String, maximum: Int) throws -> Data {
-            let url = directory.appendingPathComponent(name)
+            let url = try paths.regularFile(name)
             let attributes = try FileManager.default.attributesOfItem(atPath: url.path)
-            guard let size = attributes[.size] as? NSNumber, size.intValue <= maximum,
-                  url.resolvingSymlinksInPath() == url.standardizedFileURL else {
+            guard let size = attributes[.size] as? NSNumber, size.intValue <= maximum else {
                 throw FormulaRecognitionEngineError("Invalid formula resource metadata: \(name).")
             }
             return try Data(contentsOf: url)
@@ -119,10 +119,7 @@ struct FormulaModelResources {
             }
             total += file.bytes
             guard total <= 1_073_741_824 else { throw FormulaRecognitionEngineError("Formula resources exceed the pinned pack budget.") }
-            let path = directory.appendingPathComponent(file.path)
-            guard path.resolvingSymlinksInPath() == path.standardizedFileURL else {
-                throw FormulaRecognitionEngineError("Formula resource symlinks are not accepted.")
-            }
+            let path = try paths.regularFile(file.path)
             let attributes = try FileManager.default.attributesOfItem(atPath: path.path)
             guard (attributes[.size] as? NSNumber)?.intValue == file.bytes,
                   (attributes[.type] as? FileAttributeType) == FileAttributeType.typeRegular else {
@@ -143,23 +140,7 @@ struct FormulaModelResources {
             }
         }
         // Do not accept a valid manifest alongside unrecorded model payloads.
-        guard let enumerator = FileManager.default.enumerator(at: directory, includingPropertiesForKeys: [.isRegularFileKey, .isSymbolicLinkKey]) else {
-            throw FormulaRecognitionEngineError("Cannot enumerate the offline formula resources.")
-        }
-        var observed: Set<String> = []
-        let prefix = directory.path.hasSuffix("/") ? directory.path : directory.path + "/"
-        for case let path as URL in enumerator {
-            try Task.checkCancellation()
-            let values = try path.resourceValues(forKeys: [.isRegularFileKey, .isSymbolicLinkKey])
-            guard values.isSymbolicLink != true else { throw FormulaRecognitionEngineError("Formula resource symlinks are not accepted.") }
-            if values.isRegularFile == true {
-                guard path.path.hasPrefix(prefix) else { throw FormulaRecognitionEngineError("Formula resource escaped its local directory.") }
-                observed.insert(String(path.path.dropFirst(prefix.count)))
-            }
-        }
-        guard observed == names.union(["Manifest.json", "Model.lock.json"]) else {
-            throw FormulaRecognitionEngineError("The formula resource directory contains unlisted or missing files.")
-        }
+        try paths.validateInventory(expected: names.union(["Manifest.json", "Model.lock.json"]))
         configuration = try JSONDecoder().decode(FormulaModelConfiguration.self, from: smallFile("config.json", maximum: 4096))
         guard configuration.format == 2, configuration.model == FormulaModelIdentity.name,
               configuration.computeUnits == "cpuOnly", configuration.picture.size == 768,

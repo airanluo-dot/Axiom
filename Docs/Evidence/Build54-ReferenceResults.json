@@ -1,0 +1,168 @@
+{
+  "schemaVersion": 1,
+  "build": 54,
+  "target": "v0.1.0-beta.1",
+  "sourceParent": "6c86021437c9f284e7a9325db5b89a54bce06384",
+  "sourceFingerprint": "31793101a1b0fb0bd48fc3330532266143686bcc8aa37cc54b0e967465b6e2c5",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "XCTest": {
+    "tests": 839,
+    "failures": 0,
+    "errors": 0
+  },
+  "SwiftTesting": {
+    "tests": 58,
+    "failures": 0,
+    "errors": 0
+  },
+  "testCommand": {
+    "command": [
+      "swift",
+      "test",
+      "--parallel",
+      "--jobs",
+      "2",
+      "--xunit-output",
+      "artifacts/build54/shared-tests.xml"
+    ],
+    "sourceFingerprintBefore": "31793101a1b0fb0bd48fc3330532266143686bcc8aa37cc54b0e967465b6e2c5",
+    "sourceCommit": "6c86021437c9f284e7a9325db5b89a54bce06384",
+    "version": {
+      "major": 0,
+      "minor": 1,
+      "patch": 0,
+      "prerelease": [
+        "beta",
+        "1"
+      ],
+      "build": 54,
+      "product": "Axiom"
+    },
+    "exitCode": 0,
+    "elapsedSeconds": 27.08166987000004,
+    "sourceFingerprintAfter": "31793101a1b0fb0bd48fc3330532266143686bcc8aa37cc54b0e967465b6e2c5"
+  },
+  "references": {
+    "sourceFingerprintBefore": "31793101a1b0fb0bd48fc3330532266143686bcc8aa37cc54b0e967465b6e2c5",
+    "sourceFingerprintAfter": "31793101a1b0fb0bd48fc3330532266143686bcc8aa37cc54b0e967465b6e2c5",
+    "commands": [
+      {
+        "name": "interfaces",
+        "command": [
+          "python3",
+          "script/test_interfaces.py"
+        ],
+        "exitCode": 0,
+        "elapsedSeconds": 8.7998595770041
+      },
+      {
+        "name": "complex",
+        "command": [
+          "python3",
+          "script/test_complex_hyperbolic_reference.py"
+        ],
+        "exitCode": 0,
+        "elapsedSeconds": 0.5220646499947179
+      },
+      {
+        "name": "coverage",
+        "command": [
+          "python3",
+          "script/test_coverage_gate.py"
+        ],
+        "exitCode": 0,
+        "elapsedSeconds": 0.41421207199891796
+      }
+    ]
+  },
+  "protocol": {
+    "binarySHA256": {
+      "axiom": "2837583659d7aac6403f513db1b726e1e52f7fd2790df51be2f8c03331d7fced",
+      "axiom-mcp": "53c9a9d5463a8f8f80268d94284ef09ff3a9fa44038e8ef39c12687941857da3"
+    },
+    "version": {
+      "build": "54",
+      "displayName": "Axiom 0.1.0 Beta 1",
+      "version": "0.1.0-beta.1"
+    },
+    "solverCaseCount": 8,
+    "learningCaseCount": 7,
+    "otherProtocolChecksPassed": true
+  },
+  "complex": {
+    "nativeBackend": "glibc libm C99 complex",
+    "nativeCaseCount": 77,
+    "nativeControlCount": 11,
+    "nativePassed": 77,
+    "nativeControlsPassed": 11,
+    "machineCaseCount": 74,
+    "cliPassed": 74,
+    "mcpPassed": 74,
+    "cliBinarySHA256": "2837583659d7aac6403f513db1b726e1e52f7fd2790df51be2f8c03331d7fced",
+    "mcpBinarySHA256": "53c9a9d5463a8f8f80268d94284ef09ff3a9fa44038e8ef39c12687941857da3",
+    "passed": true
+  },
+  "coverage": {
+    "caseCount": 16,
+    "passed": 16,
+    "originalRequirementCount": 358,
+    "actualIncompleteRequirementCount": 358
+  },
+  "validationArchive": {
+    "path": "Docs/Evidence/Build54-Validation.zip",
+    "bytes": 80558,
+    "sha256": "ca7024ec883b703439f1ca3965a66ce0109d7b5ae3f76d8d2aadac6030a37247",
+    "members": 12,
+    "entries": [
+      {
+        "path": "artifacts/build54/complex.log",
+        "sha256": "f4ebe73cf5f76c2d8589076031920a2c8bf6b1cf52f9e7854af946122ffd2ee5"
+      },
+      {
+        "path": "artifacts/build54/coverage.log",
+        "sha256": "28ee8a52b07617029358332fc8247c1b2e555fbe1e841aa8be0ad57df99f7b4a"
+      },
+      {
+        "path": "artifacts/build54/interfaces.log",
+        "sha256": "d57d3750c7716287dbc80a4365d52b814d73fd11b25b4c12f57d3a4b2f84cb52"
+      },
+      {
+        "path": "artifacts/build54/reference-commands.json",
+        "sha256": "8b12ba4cf5ea0e02489e033b16823899894d7c6c5c57c536e8112b5e1df7ceb4"
+      },
+      {
+        "path": "artifacts/build54/resource-import.json",
+        "sha256": "8e554eed7b5bf472fc98b703913b64dee16d0d9653d1ba3e5624e37b570010f4"
+      },
+      {
+        "path": "artifacts/build54/shared-tests-swift-testing.xml",
+        "sha256": "a58ada10b97ffcf07227aeda4dd76c092c3999a458b40e2850b93debb59bcccc"
+      },
+      {
+        "path": "artifacts/build54/shared-tests.xml",
+        "sha256": "257cafec690e505aa4ca9c8467433f49be2a595297fc8fced7f950d1b5a17b47"
+      },
+      {
+        "path": "artifacts/build54/swift-test.log",
+        "sha256": "93f11032b2f77c42abab8eb686dd373504099b225b2157d93762ddb2af8f2ab6"
+      },
+      {
+        "path": "artifacts/build54/test-command.json",
+        "sha256": "d54ef729bc32fa93797989336b8cc0f2f3a99c0b7b64ecee811f0c63df31c2e3"
+      },
+      {
+        "path": "artifacts/protocol/InterfaceResults.json",
+        "sha256": "c74e34ff9e877cb1a4145ac7495196fc96e5011cbaf8a3da907fddd391d39be4"
+      },
+      {
+        "path": "artifacts/complex/ComplexHyperbolicResults.json",
+        "sha256": "8827010f92465509df540130981b6801dbcf40199050931fd97866d213bcc82c"
+      },
+      {
+        "path": "artifacts/coverage/CoverageGateResults.json",
+        "sha256": "a8bae13e54e1b90975b18ee1c5033a2fbcb98b1e8ce130e86526c9c85be50424"
+      }
+    ]
+  },
+  "scope": "Actual Linux/shared verification only. Six portable filesystem regressions passed. Original Mac /private/tmp alias, complete compiled-model-pack checks, unchanged relocated inference harness, separate signal5 and original PencilKit fraction remain pending/failed native evidence. No signing/notarization/physical acceptance or release is inferred. Existing mathematical reference suites were fully run at Build53 and are retained there, not claimed newly rerun here."
+}

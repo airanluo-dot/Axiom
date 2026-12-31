@@ -1,5 +1,15 @@
 # Changelog
 
+## Internal Build 54 — same unreleased Beta 1 target
+
+- Repaired formula model-pack root/inventory alias handling using canonical path
+  components while preserving original size/hash, inventory and symlink checks.
+- Passed839 XCTest/58 Swift Testing and actual CLI/MCP protocol/reference checks.
+  Added unchanged-fixture Darwin alias and real compiled-pack checks for Mac CI.
+- Retained Build53 successful portable CI and both queued native job snapshots.
+  Original recognition signal5/PencilKit failures and physical acceptance remain
+  open; no installer, tag or release is published.
+
 ## Internal Build 53 — same unreleased Beta 1 target
 
 - Added native C99 complex hyperbolic/inverse/reciprocal evaluation with branch,

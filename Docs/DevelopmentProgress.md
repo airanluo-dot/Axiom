@@ -3,36 +3,48 @@
 ## Current source checkpoint
 
 - Single goal: **Axiom 0.1.0 Beta 1**, `v0.1.0-beta.1`; **unreleased**.
-- Existing branch: `main`; numeric build: **53**, exclusively sourced from
+- Existing branch: `main`; numeric build: **54**, exclusively sourced from
   `Sources/AxiomVersion/Resources/Version.json`.
 - Restored base: `a13a8a105b863f65ab48b220f55c552b7e15feb4` (Build 39).
-- Current working implementation: **Build 53, shared verification passed**.
-  Parent on main: `aada3a11a8d4b3ab8a1e73c16d1982a1b11d318a` (Build52 CI handoff).
-  This checkpoint's own SHA/CI identifiers must be recorded after its push;
-  the verified source fingerprint is
-  `78e71e9a5f26a820d89bef396ba8fa7908d363e97dcab2ee484b9e19502536b2`.
-  **833 XCTest +58 Swift Testing passed** with zero failures/errors. The actual
-  C99 bridge passed77 fixed mathematical references and11 ABI controls; rebuilt
-  CLI and MCP each passed74 complex hyperbolic expressions. The prior95 precision,
-  16matrix,30moment,10function-context,68scope+12guards+14imported-evaluation,
-  21exact-geometry and recognized-LaTeX/interface/coverage checks also passed.
-  `Evidence/Build53-ReferenceResults.json` indexes all original logs/XML,
-  before-fix transcripts, binary hashes and `Build53-Validation.zip`.
-  C99 platform calls now handle12 complex hyperbolic/inverse/reciprocal operations
-  plus existing aliases. A thin bounded adapter preserves subnormal reciprocals
-  and principal branches; ordinary real domains and MPFR contracts are unchanged.
-  Explicit C module headers make the Swift ABI visible in incremental builds.
-  Developer mpmath1.3.0 references have pinned archives/hashes and retained license;
-  they introduce no product Python/process/network dependency.
-  Initial compile and test-harness failures are retained: missing new C symbols,
-  then expected MathError throws recorded by XCTUnwrap. The module map and the
-  test's evaluation boundary were corrected; no mathematical expectation changed.
-  CI now retains both XCTest and Swift Testing XML plus actual native crash reports
-  if available, to diagnose the observed Build52 signal5 without guessing its cause.
-  **Build53 has no native/physical result yet and is not a release.** All358 original
-  requirements remain. Next: commit/push this checkpoint; then integrate and verify
-  the isolated resource-path, list-control and arc modules, preserve native outcomes,
-  and rerun the original recognition fixtures before any acceptance claim.
+- Current working implementation: **Build 54, shared verification passed**.
+  Parent on main: `6c86021437c9f284e7a9325db5b89a54bce06384` (Build53).
+  Source fingerprint `31793101a1b0fb0bd48fc3330532266143686bcc8aa37cc54b0e967465b6e2c5`.
+  **839 XCTest +58 Swift Testing passed**, zero failures/errors; actual CLI/MCP
+  interface checks and all74 complex references per protocol also passed.
+  `Evidence/Build54-ReferenceResults.json` indexes original logs/XML/receipts.
+  The formula resource loader now canonicalizes both roots and inventory entries
+  and compares complete path components. Legitimate parent aliases are allowed;
+  internal symlinks, traversal, unknown/missing files and all original pinned
+  size/hash checks remain enforced. Six real portable filesystem tests passed.
+  The Darwin /private/tmp versus /tmp test and actual compiled model-pack alias
+  test await Mac execution; the original relocated inference harness is unchanged.
+  See `FormulaResourcePaths.md`. This repair does not claim to resolve the separate
+  native recognition signal5 or the original PencilKit fraction failure.
+  **No Build54 native/physical result or release exists yet.** All358 original
+  requirements remain pending full acceptance. Next: push this checkpoint and
+  record its actual SHA/CI, integrate the frozen list-control module, then arc
+  geometry after independent review; run original native fixtures and inspect
+  captured crash reports before changing recognition behavior.
+- Previous committed implementation: **Build 53**,
+  `6c86021437c9f284e7a9325db5b89a54bce06384` on `main`.
+  [CI52875629953](https://github.com/airanluo-dot/Axiom/actions/runs/52875629953)
+  portable job163691583304 passed **833 XCTest +58 Swift Testing**, the native C99
+  bridge77 references/11 ABI controls, CLI/MCP74 complex cases each, and all
+  existing precision, matrix, moments, scope, geometry and protocol references.
+  The original17-member artifact is retained as `Evidence/Build53-Portable-CI.zip`;
+  exact metadata is in `Evidence/Build53-CIResults.json`. Native job163691582476
+  and focused recognition job163691582275 were queued with no assigned runner or
+  steps at that snapshot. No native result is inferred from those queued jobs.
+  Local shared evidence fingerprint
+  `78e71e9a5f26a820d89bef396ba8fa7908d363e97dcab2ee484b9e19502536b2`
+  and all raw before/after evidence remain in `Evidence/Build53-ReferenceResults.json`
+  and `Build53-Validation.zip`. Native C99 handles12 complex hyperbolic/inverse/
+  reciprocal functions plus aliases, with signed-zero/principal-branch and bounded
+  subnormal handling. Ordinary real/MPFR contracts are unchanged. Initial C module
+  import and XCTUnwrap test-harness failures were corrected without changing math
+  assertions and retained in the archive. Developer mpmath1.3.0 is pinned/licensed,
+  not a product runtime dependency. CI now retains actual DiagnosticReports when
+  available, without attributing the Build52 signal5 to an unproven cause.
 - Previous implementation: **Build 52, shared verification passed**, based on
   committed Build51 below; implementation commit
   `a90901d7b712b1b3b7fb3938f50460946772ffd8` on `main`.
