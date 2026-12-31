@@ -1,8 +1,8 @@
-name: Read actual native multiwindow and appearance evidence
+name: Read actual point UI failure and native rendering evidence
 on:
   push:
     branches: [codex/numerical-reproduction-20261231]
-    paths: ['.github/workflows/ci-evidence-readback.yml', 'script/read_native_multiwindow_ci_evidence.py']
+    paths: ['.github/workflows/ci-evidence-readback.yml', 'script/read_native_point_ci_evidence.py']
 permissions:
   contents: read
   actions: read
@@ -15,11 +15,11 @@ jobs:
       - name: Read completed source-run artifacts and verify their original bytes
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: python3 script/read_native_multiwindow_ci_evidence.py
+        run: python3 script/read_native_point_ci_evidence.py
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
-          name: Axiom-native-multiwindow-evidence-readback-${{ github.sha }}
-          path: artifacts/native-multiwindow-evidence-readback/
+          name: Axiom-native-point-evidence-readback-${{ github.sha }}
+          path: artifacts/native-point-evidence-readback/
           if-no-files-found: warn
           retention-days: 14

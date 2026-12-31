@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "sourceCommit": "92d1709695eb16faadb61fb6d9ad1d68a7c61653",
+  "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52936835735",
+  "job": "https://github.com/airanluo-dot/Axiom/actions/runs/52936835735/job/163892972843",
+  "conclusion": "failure",
+  "firstReportedUIFailure": "Pointer tracing did not report the actual original point",
+  "nativeComponentSteps": "completed/success",
+  "nativeToneStep": "completed/success; exact original XML to be independently read",
+  "nativeFormatLog": {
+    "caseCount": 12,
+    "passedCases": 12,
+    "failedCases": [],
+    "verificationIssues": [],
+    "nativeRenderingExecuted": true,
+    "passed": true
+  },
+  "newAutosaveIncluded": false,
+  "sourceSpecific": true,
+  "artifacts": [
+    {
+      "id": 18319072576,
+      "name": "Axiom-student-xcresults-92d1709695eb16faadb61fb6d9ad1d68a7c61653",
+      "bytes": 169096209,
+      "digest": "sha256:969ffa85ef8bcfd86f498fa6b785bec437933525abe3eccd739e25cf772988c9",
+      "expired": false
+    },
+    {
+      "id": 18318688246,
+      "name": "Axiom-format-evidence-92d1709695eb16faadb61fb6d9ad1d68a7c61653",
+      "bytes": 7474414,
+      "digest": "sha256:c0af4f29ace1867897b9d580e6662633bde6adc92818313fdbf2f129fc86a6fd",
+      "expired": false
+    },
+    {
+      "id": 18318623336,
+      "name": "Axiom-student-evidence-92d1709695eb16faadb61fb6d9ad1d68a7c61653",
+      "bytes": 11301944,
+      "digest": "sha256:cd5ce91601750d735a8f60422680edec5453b57b2bd6b29ac6cecb9f44bd77c8",
+      "expired": false
+    }
+  ],
+  "originalArchivesIndependentlyRead": false,
+  "fullDecodedJobLog": "Docs/Evidence/NativePoint-92d1709-Job.log",
+  "logCharacterCount": 773542,
+  "rootCause": "Not yet established. Read actual screenshot, AX tree and event log before changing product or test assertions.",
+  "currentBuild66": "2348378d5bdaed515b33d1fdec5d2e32c2c08617",
+  "currentBuild66Run": "https://github.com/airanluo-dot/Axiom/actions/runs/52940573415",
+  "scope": "Earlier source UI failure retained separately. No release, physical acceptance or current Build66 result is claimed."
+}
