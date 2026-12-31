@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "sourceCommit": "4db801168baa949c0b747b573d430ed90d16fd3e",
+  "sourceFingerprint": "e3074c576c6b72d981ef955e46547dcd9a8b3f28876b450c82fba0a687a699a6",
+  "runID": 52979712996,
+  "jobID": 164035603312,
+  "conclusion": "failure",
+  "compilerAndMathTestsExecuted": 0,
+  "observedToolchain": "Swift version 6.2.4 (swift-6.2.4-RELEASE)\nTarget: x86_64-unknown-linux-gnu",
+  "originalImage": "swift:6.2-noble",
+  "originalGate": "Requires swift-6.2-RELEASE",
+  "gateWeakened": false,
+  "log": {
+    "path": "job.log",
+    "bytes": 70366,
+    "sha256": "9068b4735fbfde9f8b3e67f9505f5d7b25715ddbfb8745eeea5b137b6f928ffe"
+  },
+  "rawResults": {
+    "path": "Results.json",
+    "bytes": 1049,
+    "sha256": "e717575e1888b54d2d71973fb53b3d2a8e6b34c4cd219141fab65d7bc799b7e2"
+  },
+  "nextImage": "swift:6.2.0-noble@sha256:ff6b4a90306fb98099c55f0e89cb913a705924e8f51a322758122f113be02e4c",
+  "officialSources": {
+    "tagDeclaration": "https://github.com/docker-library/official-images/blob/7c271fc25570acca0e9609a5a4e40afe4bdd4931/library/swift",
+    "imageManifest": "https://github.com/docker-library/repo-info/blob/9aedd7a873e59d856fd6f9545ce4839dcce684d1/repos/swift/remote/6.2.0-noble.md",
+    "dockerfile": "https://github.com/swiftlang/swift-docker/blob/a2edace54d7f529917ec0c67a226655da7147586/6.2/ubuntu/24.04/Dockerfile"
+  },
+  "scope": "Toolchain identity/setup failure, not a repeated optimizer crash or mathematical failure. No product build or testcase ran."
+}
