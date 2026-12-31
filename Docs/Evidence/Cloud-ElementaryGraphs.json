@@ -1,0 +1,122 @@
+{
+  "schemaVersion": 1,
+  "recordedUTC": "2026-12-31T06:47:45.760153+00:00",
+  "version": {
+    "major": 0,
+    "minor": 1,
+    "patch": 0,
+    "prerelease": [
+      "beta",
+      "1"
+    ],
+    "build": 64,
+    "product": "Axiom",
+    "marketing": "0.1.0",
+    "semver": "0.1.0-beta.1",
+    "tag": "v0.1.0-beta.1",
+    "title": "Axiom 0.1.0 Beta 1",
+    "channel": "beta"
+  },
+  "branch": "codex/cloud-computation-20261231",
+  "parentCommit": "d5449b742acfb1978ccf52115c8a36a862aa8496",
+  "sourceFingerprint": "682023ecbfd12da57df786166c72138ae36cebacb840231e159cca4070a76e5b",
+  "platform": "Linux x86_64",
+  "swift": "Swift version 6.2 (swift-6.2-RELEASE)\nTarget: x86_64-unknown-linux-gnu",
+  "commands": [
+    "swiftc -frontend -parse -target arm64-apple-macosx27.0 Sources/AxiomApp/Views/NativeFunctionFeatureView.swift",
+    "swift test --parallel --filter 'ElementaryGraphTests|ReciprocalDomain|ExpressionDomainAnalysis|GraphContact|FunctionFeature|FeatureSelection|RationalGraph|NumericalLimits|StudentPlotWorkflow|RadianFormTests' --xunit-output artifacts/elementary-graph.xml",
+    "swift build --product axiom",
+    "swift build --product axiom-mcp",
+    "python3 script/test_elementary_graph_reference.py",
+    "python3 script/test_graph_contact_reference.py",
+    "python3 script/test_reciprocal_domain_reference.py",
+    "python3 script/test_scope_boundary_reference.py",
+    "python3 script/test_radian_reference.py",
+    "python3 script/test_student_workflow.py --output artifacts/student-workflow/elementary-graphs-verified"
+  ],
+  "summary": "Affine elementary graph reports retain exact quarter-turn locations, finite endpoints and oriented limits. The real helpers passed 77/77 new cases each. Earlier helpers had no elementary report field. A separate large-shift test initially failed. Constant powers now retain the scalar range without increasing the degree limit for variable powers. All 66 focused Linux XCTest passed with the original large shifts. Domain, radian, rational graph, scope and student cross-read regressions passed.",
+  "details": {
+    "negativeBaseline": {
+      "path": "/workspace/scratch/verified-domains",
+      "head": "0bcf788b2ad625e854feec8a1694d25b35445a31",
+      "status": [],
+      "limit": "The inspected checkout is separate from the verifier source; executable hashes/resources identify the actual programs."
+    },
+    "earlierContractMissing": true,
+    "largeShiftFailureRetained": true
+  },
+  "nativeUIExecuted": false,
+  "releaseAcceptance": "pending",
+  "requirements": {
+    "PLOT2-008": "Affine standard functions only. See exact zero sets, one-sided limits, endpoints, domain and extrema in the returned reports.",
+    "PLOT2-009": "Affine standard functions only. See exact zero sets, one-sided limits, endpoints, domain and extrema in the returned reports.",
+    "PLOT2-010": "Affine standard functions only. See exact zero sets, one-sided limits, endpoints, domain and extrema in the returned reports.",
+    "LEARN-002": "Affine standard functions only. See exact zero sets, one-sided limits, endpoints, domain and extrema in the returned reports.",
+    "LEARN-003": "Affine standard functions only. See exact zero sets, one-sided limits, endpoints, domain and extrema in the returned reports.",
+    "LEARN-005": "Affine standard functions only. See exact zero sets, one-sided limits, endpoints, domain and extrema in the returned reports.",
+    "SCI-009": "Affine standard functions only. See exact zero sets, one-sided limits, endpoints, domain and extrema in the returned reports.",
+    "SCI-010": "Affine standard functions only. See exact zero sets, one-sided limits, endpoints, domain and extrema in the returned reports."
+  },
+  "files": [
+    {
+      "path": "artifacts/elementary-graphs/ReferenceResults.json",
+      "bytes": 2457285,
+      "sha256": "0b0c3d05be0563df38d44968955086dd6b9369bf529b59fe84b7a89f256c0323"
+    },
+    {
+      "path": "artifacts/graph-contacts/ReferenceResults.json",
+      "bytes": 2384518,
+      "sha256": "400566b03b22ba03d5b6c056b8d1e550f30d3f125e3109f22ffe9707ed58c003"
+    },
+    {
+      "path": "artifacts/reciprocal-domain/ReferenceResults.json",
+      "bytes": 582832,
+      "sha256": "f3b13d6d4a9cd2ed759bf9cc2357c349cc1cfb533dd3c629213e662e11f56bc3"
+    },
+    {
+      "path": "artifacts/scope-boundaries/ReferenceResults.json",
+      "bytes": 339499,
+      "sha256": "c267c8eabb69e035949a1d1b631cb0dbd41a9f3e43787ae74e07932f9854c27e"
+    },
+    {
+      "path": "artifacts/radians/ReferenceResults.json",
+      "bytes": 323309,
+      "sha256": "4e01d41958de70522d3a1f2211ec335adaf366a973ac64e45555b3175dd9e091"
+    },
+    {
+      "path": "artifacts/student-workflow/elementary-graphs-verified/Results.json",
+      "bytes": 589839,
+      "sha256": "2100b80616f408aa00cec3f866f3849ddac4c927708712656a5c5193e19ce530"
+    },
+    {
+      "path": "artifacts/elementary-graph.xml",
+      "bytes": 10872,
+      "sha256": "e5e868dd8090b29ffefffdc8d7ddd8a1e2a462fd9278c19fe586eece2f941301"
+    },
+    {
+      "path": "logs/elementary-graph-first.log",
+      "bytes": 9333,
+      "sha256": "44751af2c0ff4507117fb556b2888c24cec7a67944a1523d9610e0ee7508b51e"
+    },
+    {
+      "path": "logs/elem-graph-before.json",
+      "bytes": 2144562,
+      "sha256": "89373903add878fa9463cccc300aa807e8d3d0095c40f0ec48eb1d258df4078a"
+    },
+    {
+      "path": "logs/elementary-graph-large-shift-failure.log",
+      "bytes": 58863,
+      "sha256": "30c2c58d051c1172cf1c6c8feb69213ea4db935db1582138a971ca2e23132133"
+    },
+    {
+      "path": "logs/elementary-graph-large-shift-failure.xml.orig",
+      "bytes": 10908,
+      "sha256": "ec2e1762c77416d7b9978c197f371b037d6422030a9291e4b7c2d101b2723cd1"
+    }
+  ],
+  "archive": {
+    "path": "Docs/Evidence/Cloud-ElementaryGraphs.zip",
+    "sha256": "6a85f23c623c85493903a8f81bd62022f8e0677579ebf48a3cb7e76b9c9de7a8",
+    "bytes": 362106
+  }
+}

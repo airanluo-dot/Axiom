@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "sourceCommit": "6f93de0c1ddeaf421770cfc5f58c721a0b36fb3e",
+  "runId": 52919816061,
+  "jobId": 163836993674,
+  "runURL": "https://github.com/airanluo-dot/Axiom/actions/runs/52919816061",
+  "system": "Linux x86_64",
+  "nativeUIExecuted": false,
+  "releaseAcceptance": "pending",
+  "compiled": true,
+  "xctestMethods": 75,
+  "passedMethods": 74,
+  "failedMethods": 1,
+  "assertionFailures": 3,
+  "unexpectedFailures": 0,
+  "failedMethod": "RadianPropagationTests.testSourceCaptureDoesNotRepeatConditionsOrNativeCalls",
+  "failureMeaning": "Creating a component plan executed a registered native Boolean callback before the sample. The subsequent two absolute counter assertions also failed because of that extra call.",
+  "assertions": [
+    "2026-12-31T07:07:19.9321999Z /__w/Axiom/Axiom/Tests/AxiomMathTests/RadianPropagationTests.swift:149: error: RadianPropagationTests.testSourceCaptureDoesNotRepeatConditionsOrNativeCalls : XCTAssertEqual failed: (\"2\") is not equal to (\"1\") - ",
+    "2026-12-31T07:07:19.9324750Z /__w/Axiom/Axiom/Tests/AxiomMathTests/RadianPropagationTests.swift:151: error: RadianPropagationTests.testSourceCaptureDoesNotRepeatConditionsOrNativeCalls : XCTAssertEqual failed: (\"3\") is not equal to (\"2\") - ",
+    "2026-12-31T07:07:19.9327730Z /__w/Axiom/Axiom/Tests/AxiomMathTests/RadianPropagationTests.swift:156: error: RadianPropagationTests.testSourceCaptureDoesNotRepeatConditionsOrNativeCalls : XCTAssertEqual failed: (\"4\") is not equal to (\"3\") - "
+  ],
+  "independentChecks": {
+    "listControl": {
+      "CLI": 32,
+      "MCP": 32,
+      "caseCount": 32
+    },
+    "radians": {
+      "CLI": 138,
+      "MCP": 138,
+      "caseCount": 138,
+      "verificationIssues": []
+    }
+  },
+  "artifact": {
+    "id": 18311602131,
+    "sizeInBytes": 63271,
+    "sha256": "f7d237b0f3092eb2f09d74adfbe7d07d1016d6104c74a2f36f3b761f59914dfc"
+  },
+  "rawLogFile": "Docs/Evidence/RadianPropagation-FirstRepair-6f93de0.log",
+  "rawLogCharacters": 202218,
+  "status": "Retained experimental implementation; the subsequent merge adopts cloud 02008d53 product Sources and preserves these tests and evidence."
+}

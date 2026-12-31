@@ -155,6 +155,54 @@ final class RadianPropagationTests: XCTestCase {
                        accuracy: 2 * sin(Double.pi).ulp)
         XCTAssertEqual(calls.count, 3)
     }
+
+    func testPercentArithmeticRetainsTheSameSelectedSourceInBothEvaluators() throws {
+        let engine = MathEngine()
+        let zero = "sin((100*pi)%)"
+        XCTAssertEqual(try engine.evaluate(zero), .real(0))
+        let zeroPlan = try engine.componentPlan(zero, independentVariables: []).makeSession()
+        XCTAssertEqual(try zeroPlan.evaluate(path: .init()), .real(0))
+
+        let pole = "tan((50*pi)%)"
+        XCTAssertThrowsError(try engine.evaluate(pole)) {
+            XCTAssertEqual(($0 as? MathError)?.code, "domain_error")
+        }
+        let polePlan = try engine.componentPlan(pole, independentVariables: []).makeSession()
+        XCTAssertThrowsError(try polePlan.evaluate(path: .init())) {
+            XCTAssertEqual(($0 as? MathError)?.code, "domain_error")
+        }
+    }
+
+    func testCachedSourceSurvivesAnUnsupportedStructuralProduct() throws {
+        let engine = MathEngine()
+        let variables: [String: Double] = ["a": 1e16, "b": 1]
+        // The ordinary binary64 subexpression produces zero. The successful
+        // execution therefore leaves pi as the outer argument; a structural
+        // attempt that cannot represent its product must retain that source.
+        let expression = "sin((pi*((a+b)-a)+1)*pi)"
+        XCTAssertEqual(try engine.evaluateReal(expression, variables: variables), 0)
+        let plan = try engine.componentPlan(expression, independentVariables: ["a", "b"]).makeSession()
+        XCTAssertEqual(try plan.evaluate(path: .init(), variables: variables).requireReal(), 0)
+    }
+
+    func testSequenceReducersRetainTheSourcesTheyActuallyCombine() throws {
+        let engine = MathEngine()
+        for expression in ["sin(sum(pi,k,1,1))", "sin(product(pi,k,1,1))"] {
+            XCTAssertEqual(try engine.evaluate(expression), .real(0))
+            let plan = try engine.componentPlan(expression, independentVariables: []).makeSession()
+            XCTAssertEqual(try plan.evaluate(path: .init()), .real(0))
+        }
+    }
+
+    func testDerivativeListArgumentsRetainPerLeafSources() throws {
+        var engine = MathEngine()
+        try engine.define(name: "quadratic", parameters: ["u"], expression: "u^2/2")
+        let expression = "sin(quadratic'([pi/2,pi]))"
+        XCTAssertEqual(try engine.evaluate(expression), .list([.real(1), .real(0)]))
+        let plan = try engine.componentPlan(expression, independentVariables: []).makeSession()
+        XCTAssertEqual(try plan.evaluate(path: .init(indices: [1])), .real(1))
+        XCTAssertEqual(try plan.evaluate(path: .init(indices: [2])), .real(0))
+    }
 }
 
 private final class RadianPropagationCounter: @unchecked Sendable {

@@ -315,6 +315,12 @@
           "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52771129046",
           "testSource": "Tests/AxiomMathTests/MathEngineTests.swift",
           "scope": "Selected portable regression cases; not full functional or native acceptance"
+        },
+        {
+          "build": 64,
+          "sourceFingerprint": "682023ecbfd12da57df786166c72138ae36cebacb840231e159cca4070a76e5b",
+          "record": "Docs/Evidence/Cloud-ElementaryGraphs.json",
+          "scope": "Affine standard functions only. See exact zero sets, one-sided limits, endpoints, domain and extrema in the returned reports."
         }
       ]
     },
@@ -338,6 +344,18 @@
           "sourceFingerprint": "07c25d98dbc6acf29cd6e527c63ba86ff738492c14d953290cfff55d99bc9d2b",
           "record": "Docs/Evidence/Cloud-RadianArithmetic.json",
           "scope": "Real radians and explicit symbolic turns, domains, 138 native, CLI and MCP checks."
+        },
+        {
+          "build": 64,
+          "sourceFingerprint": "682023ecbfd12da57df786166c72138ae36cebacb840231e159cca4070a76e5b",
+          "record": "Docs/Evidence/Cloud-ElementaryGraphs.json",
+          "scope": "Affine standard functions only. See exact zero sets, one-sided limits, endpoints, domain and extrema in the returned reports."
+        },
+        {
+          "build": 64,
+          "sourceFingerprint": "7a65f1eff1c07c8a229488d3799dbb96c4f64750f92475a017ab14266d22635e",
+          "record": "Docs/Evidence/Cloud-SelectedRadians.json",
+          "scope": "Call results, scalar conditions, lazy and nested lists, unmodified binary64 controls and exact large offsets through both machine interfaces."
         }
       ]
     },
@@ -381,6 +399,12 @@
           "sourceFingerprint": "07c25d98dbc6acf29cd6e527c63ba86ff738492c14d953290cfff55d99bc9d2b",
           "record": "Docs/Evidence/Cloud-RadianArithmetic.json",
           "scope": "Function argument, shadowing and integral binding tests in RadianFormTests."
+        },
+        {
+          "build": 64,
+          "sourceFingerprint": "7a65f1eff1c07c8a229488d3799dbb96c4f64750f92475a017ab14266d22635e",
+          "record": "Docs/Evidence/Cloud-SelectedRadians.json",
+          "scope": "Call results, scalar conditions, lazy and nested lists, unmodified binary64 controls and exact large offsets through both machine interfaces."
         }
       ]
     },
@@ -442,6 +466,12 @@
           "sourceFingerprint": "07c25d98dbc6acf29cd6e527c63ba86ff738492c14d953290cfff55d99bc9d2b",
           "record": "Docs/Evidence/Cloud-RadianArithmetic.json",
           "scope": "Numeric and symbolic list axes preserve selection and avoid discarded branches."
+        },
+        {
+          "build": 64,
+          "sourceFingerprint": "7a65f1eff1c07c8a229488d3799dbb96c4f64750f92475a017ab14266d22635e",
+          "record": "Docs/Evidence/Cloud-SelectedRadians.json",
+          "scope": "Call results, scalar conditions, lazy and nested lists, unmodified binary64 controls and exact large offsets through both machine interfaces."
         }
       ]
     },
@@ -546,6 +576,12 @@
           "sourceFingerprint": "07c25d98dbc6acf29cd6e527c63ba86ff738492c14d953290cfff55d99bc9d2b",
           "record": "Docs/Evidence/Cloud-RadianArithmetic.json",
           "scope": "23 real-input, symbolic-turn and domain checks at the C, CLI and MCP interfaces."
+        },
+        {
+          "build": 64,
+          "sourceFingerprint": "7a65f1eff1c07c8a229488d3799dbb96c4f64750f92475a017ab14266d22635e",
+          "record": "Docs/Evidence/Cloud-SelectedRadians.json",
+          "scope": "Call results, scalar conditions, lazy and nested lists, unmodified binary64 controls and exact large offsets through both machine interfaces."
         }
       ]
     },
@@ -592,6 +628,12 @@
           "sourceFingerprint": "07c25d98dbc6acf29cd6e527c63ba86ff738492c14d953290cfff55d99bc9d2b",
           "record": "Docs/Evidence/Cloud-RadianArithmetic.json",
           "scope": "23 real-input, symbolic-turn and domain checks at the C, CLI and MCP interfaces."
+        },
+        {
+          "build": 64,
+          "sourceFingerprint": "7a65f1eff1c07c8a229488d3799dbb96c4f64750f92475a017ab14266d22635e",
+          "record": "Docs/Evidence/Cloud-SelectedRadians.json",
+          "scope": "Call results, scalar conditions, lazy and nested lists, unmodified binary64 controls and exact large offsets through both machine interfaces."
         }
       ]
     },
@@ -729,6 +771,12 @@
           "sourceFingerprint": "ffb5e447d530b56a4af659f36c7614fb576a444b19877b652cd79ae6de7b9661",
           "record": "Docs/Evidence/Cloud-ScientificFunctions.json",
           "scope": "Each real CLI and MCP passed all 3 fixed FN-010 cases on Linux. The per-case requests and independent references are in scientific-functions/ReferenceResults.json. Broader functional and native acceptance remain open."
+        },
+        {
+          "build": 64,
+          "sourceFingerprint": "311f0b0420e0b063dd40c6169d95c09ab3e91bd28b9621eb6947fb12ff52894d",
+          "record": "Docs/Evidence/Cloud-ReciprocalDomains.json",
+          "scope": "Real domain truth table and guarded source replay through the CLI and MCP. See the actual returned expressions and evaluations."
         }
       ]
     },
@@ -746,6 +794,12 @@
           "sourceFingerprint": "ffb5e447d530b56a4af659f36c7614fb576a444b19877b652cd79ae6de7b9661",
           "record": "Docs/Evidence/Cloud-ScientificFunctions.json",
           "scope": "Each real CLI and MCP passed all 4 fixed FN-011 cases on Linux. The per-case requests and independent references are in scientific-functions/ReferenceResults.json. Broader functional and native acceptance remain open."
+        },
+        {
+          "build": 64,
+          "sourceFingerprint": "311f0b0420e0b063dd40c6169d95c09ab3e91bd28b9621eb6947fb12ff52894d",
+          "record": "Docs/Evidence/Cloud-ReciprocalDomains.json",
+          "scope": "Real domain truth table and guarded source replay through the CLI and MCP. See the actual returned expressions and evaluations."
         }
       ]
     },
@@ -869,6 +923,12 @@
           "sourceFingerprint": "ffb5e447d530b56a4af659f36c7614fb576a444b19877b652cd79ae6de7b9661",
           "record": "Docs/Evidence/Cloud-ScientificFunctions.json",
           "scope": "Each real CLI and MCP passed all 4 fixed FN-016 cases on Linux. The per-case requests and independent references are in scientific-functions/ReferenceResults.json. Broader functional and native acceptance remain open."
+        },
+        {
+          "build": 64,
+          "sourceFingerprint": "311f0b0420e0b063dd40c6169d95c09ab3e91bd28b9621eb6947fb12ff52894d",
+          "record": "Docs/Evidence/Cloud-ReciprocalDomains.json",
+          "scope": "Real domain truth table and guarded source replay through the CLI and MCP. See the actual returned expressions and evaluations."
         }
       ]
     },
@@ -919,6 +979,12 @@
           "sourceFingerprint": "ffb5e447d530b56a4af659f36c7614fb576a444b19877b652cd79ae6de7b9661",
           "record": "Docs/Evidence/Cloud-ScientificFunctions.json",
           "scope": "Each real CLI and MCP passed all 2 fixed FN-018 cases on Linux. The per-case requests and independent references are in scientific-functions/ReferenceResults.json. Broader functional and native acceptance remain open."
+        },
+        {
+          "build": 64,
+          "sourceFingerprint": "311f0b0420e0b063dd40c6169d95c09ab3e91bd28b9621eb6947fb12ff52894d",
+          "record": "Docs/Evidence/Cloud-ReciprocalDomains.json",
+          "scope": "Real domain truth table and guarded source replay through the CLI and MCP. See the actual returned expressions and evaluations."
         }
       ]
     },
@@ -1218,6 +1284,12 @@
           "sourceFingerprint": "ffb5e447d530b56a4af659f36c7614fb576a444b19877b652cd79ae6de7b9661",
           "record": "Docs/Evidence/Cloud-ScientificFunctions.json",
           "scope": "Each real CLI and MCP passed all 13 fixed FN-035 cases on Linux. The per-case requests and independent references are in scientific-functions/ReferenceResults.json. Broader functional and native acceptance remain open."
+        },
+        {
+          "build": 64,
+          "sourceFingerprint": "311f0b0420e0b063dd40c6169d95c09ab3e91bd28b9621eb6947fb12ff52894d",
+          "record": "Docs/Evidence/Cloud-ReciprocalDomains.json",
+          "scope": "Real domain truth table and guarded source replay through the CLI and MCP. See the actual returned expressions and evaluations."
         }
       ]
     },
@@ -2605,6 +2677,12 @@
           "sourceFingerprint": "8e262dbbf175079ae3e1b9a938c965103a139b08f75eb30879b4a0e95f6d2fb7",
           "record": "Docs/Evidence/Cloud-PolynomialExclusions.json",
           "scope": "Close or identically displayed roots are now separated algebraically. Original rational bounds, exact quadratic exclusions, scoped variables, unselected branches and incomplete higher-degree branches have distinct checks. A clean rebuild passed all 87 focused XCTest methods and both real helpers passed 39 exclusion cases and all 17 earlier native solver cases."
+        },
+        {
+          "build": 64,
+          "sourceFingerprint": "311f0b0420e0b063dd40c6169d95c09ab3e91bd28b9621eb6947fb12ff52894d",
+          "record": "Docs/Evidence/Cloud-ReciprocalDomains.json",
+          "scope": "Real domain truth table and guarded source replay through the CLI and MCP. See the actual returned expressions and evaluations."
         }
       ]
     },
@@ -2614,9 +2692,22 @@
       "module": "AxiomPlot",
       "source": "Docs/ProductRequirements.md",
       "implementation": "partial",
-      "automatedVerification": "not_run",
+      "automatedVerification": "partial_pass",
       "acceptance": "pending",
-      "evidence": []
+      "evidence": [
+        {
+          "build": 64,
+          "sourceFingerprint": "0ed29adff71333cc533fbaf85821544f31a9390f2739a1abcfb1daa059d38011",
+          "record": "Docs/Evidence/Cloud-GraphContacts.json",
+          "scope": "Exact one-sided pole limits, signs, orders and end behavior for the tested rational expressions."
+        },
+        {
+          "build": 64,
+          "sourceFingerprint": "682023ecbfd12da57df786166c72138ae36cebacb840231e159cca4070a76e5b",
+          "record": "Docs/Evidence/Cloud-ElementaryGraphs.json",
+          "scope": "Affine standard functions only. See exact zero sets, one-sided limits, endpoints, domain and extrema in the returned reports."
+        }
+      ]
     },
     {
       "id": "PLOT2-009",
@@ -2632,6 +2723,12 @@
           "sourceFingerprint": "13e8ce8dc752d889cb1fbfc9a4e02649cdb6afcd01b901b4ef513f8de111b9ea",
           "record": "Docs/Evidence/Cloud-QuadraticProjection.json",
           "scope": "Reject out-of-interval algebraic conjugates before projection. Enclose the retained roots at higher precision and keep the original residual check. Graph analysis also retains different mathematical roots that round to the same coordinate. 94 targeted XCTest methods passed. Compared with 7/27 on the archived Build 61, both helpers now pass 27/27 quadratic, 39/39 exclusion and 17/17 original factored solver cases."
+        },
+        {
+          "build": 64,
+          "sourceFingerprint": "682023ecbfd12da57df786166c72138ae36cebacb840231e159cca4070a76e5b",
+          "record": "Docs/Evidence/Cloud-ElementaryGraphs.json",
+          "scope": "Affine standard functions only. See exact zero sets, one-sided limits, endpoints, domain and extrema in the returned reports."
         }
       ]
     },
@@ -2641,9 +2738,22 @@
       "module": "AxiomPlot",
       "source": "Docs/ProductRequirements.md",
       "implementation": "partial",
-      "automatedVerification": "not_run",
+      "automatedVerification": "partial_pass",
       "acceptance": "pending",
-      "evidence": []
+      "evidence": [
+        {
+          "build": 64,
+          "sourceFingerprint": "0ed29adff71333cc533fbaf85821544f31a9390f2739a1abcfb1daa059d38011",
+          "record": "Docs/Evidence/Cloud-GraphContacts.json",
+          "scope": "Proved local minima, maxima and flat inflections at rational and quadratic roots."
+        },
+        {
+          "build": 64,
+          "sourceFingerprint": "682023ecbfd12da57df786166c72138ae36cebacb840231e159cca4070a76e5b",
+          "record": "Docs/Evidence/Cloud-ElementaryGraphs.json",
+          "scope": "Affine standard functions only. See exact zero sets, one-sided limits, endpoints, domain and extrema in the returned reports."
+        }
+      ]
     },
     {
       "id": "PLOT2-011",
@@ -4604,6 +4714,12 @@
           "sourceFingerprint": "ea0cb7eea5d3e5960374ba2ea11cf809f24dd23d6eb625b50e0e136ae8abe800",
           "record": "Docs/Evidence/Cloud-MatrixRange.json",
           "scope": "30 inverse matrices with exact products in both orders."
+        },
+        {
+          "build": 64,
+          "sourceFingerprint": "3dc62768e545a1440c7773fb66319c77770fa137675c8cb7142df07f81003579",
+          "record": "Docs/Evidence/Cloud-MatrixBoundary.json",
+          "scope": "Inverse checks retained, plus scale-boundary controls."
         }
       ]
     },
@@ -4835,6 +4951,32 @@
           "sourceFingerprint": "ea0cb7eea5d3e5960374ba2ea11cf809f24dd23d6eb625b50e0e136ae8abe800",
           "record": "Docs/Evidence/Cloud-MatrixRange.json",
           "scope": "30 solution checks, plus rank, nullspace and consistency tests."
+        },
+        {
+          "build": 64,
+          "sourceFingerprint": "3dc62768e545a1440c7773fb66319c77770fa137675c8cb7142df07f81003579",
+          "record": "Docs/Evidence/Cloud-MatrixBoundary.json",
+          "scope": "Consistency before projection and subnormal solution coordinates."
+        },
+        {
+          "build": 64,
+          "sourceFingerprint": "1bf3c1e8ceac5b0633bc83014018271c1d76e48f7b62bdedc083cc55e3f5228d",
+          "record": "Docs/Evidence/Cloud-NativeRasterGate.json",
+          "scope": "Both helpers passed the four projection-boundary and 120 earlier matrix references."
+        },
+        {
+          "build": 64,
+          "sourceCommit": "47d098ee4939fb6a572f14f07de98b5fac100c19",
+          "sourceFingerprint": "f3b6fb86eed84f564301a0c3f9253df8cfbed36d022709b92bd365eea2b2b6ac",
+          "record": "Docs/Evidence/Cloud-MatrixBoundary-47d098e.zip",
+          "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52918193192",
+          "scope": "All six matrix replay XCTest and 124 reference cases per interface."
+        },
+        {
+          "build": 64,
+          "sourceFingerprint": "2032bb599583ba9c9737e70e77345f8a343be52361778cbfa84471d9abae8124",
+          "record": "Docs/Evidence/Cloud-ScopedVerification.json",
+          "scope": "Validated checkout-scoped Git metadata and retained actual CI 47d098e."
         }
       ]
     },
@@ -5606,6 +5748,26 @@
           "sourceFingerprint": "3c3be67526a7afe257021f790b0a1daadfc85eea998a93c502ce55f39af0476d",
           "record": "Docs/Evidence/Cloud-Native64.json",
           "scope": "Archived candidate and edited math verified only. Retain the prior native failure until real validation succeeds."
+        },
+        {
+          "build": 64,
+          "sourceFingerprint": "1bf3c1e8ceac5b0633bc83014018271c1d76e48f7b62bdedc083cc55e3f5228d",
+          "record": "Docs/Evidence/Cloud-NativeRasterGate.json",
+          "scope": "XML controls and replay of one previously observed case. The native status remains failed until the affected tests actually run again."
+        },
+        {
+          "build": 64,
+          "sourceCommit": "bb3dc585614c22c0341169167431c915c8ed932b",
+          "sourceFingerprint": "a666080615ae28187768faa22128c2a1eb9aa9ae06474d7ccd12b35c4043d0c2",
+          "record": "Docs/Evidence/NativeRaster-bb3dc585-Results.json",
+          "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52917415544",
+          "scope": "Identified native host, one completed raster case and 27 registered original samples. Whole recognition and UI remain separate."
+        },
+        {
+          "build": 64,
+          "sourceFingerprint": "2032bb599583ba9c9737e70e77345f8a343be52361778cbfa84471d9abae8124",
+          "record": "Docs/Evidence/Cloud-ScopedVerification.json",
+          "scope": "Offline archive verification. See the separate bb3dc58 source-specific Mac receipt."
         }
       ]
     },
@@ -5677,9 +5839,16 @@
       "module": "AxiomApp",
       "source": "Docs/ProductRequirements.md",
       "implementation": "partial",
-      "automatedVerification": "not_run",
+      "automatedVerification": "partial_pass",
       "acceptance": "pending",
-      "evidence": []
+      "evidence": [
+        {
+          "build": 64,
+          "sourceFingerprint": "0ed29adff71333cc533fbaf85821544f31a9390f2739a1abcfb1daa059d38011",
+          "record": "Docs/Evidence/Cloud-GraphContacts.json",
+          "scope": "Distinguishes missing parameters from constants and functions when symbol scope is inspectable."
+        }
+      ]
     },
     {
       "id": "LEARN-002",
@@ -5687,9 +5856,28 @@
       "module": "AxiomApp",
       "source": "Docs/ProductRequirements.md",
       "implementation": "partial",
-      "automatedVerification": "not_run",
+      "automatedVerification": "partial_pass",
       "acceptance": "pending",
-      "evidence": []
+      "evidence": [
+        {
+          "build": 64,
+          "sourceFingerprint": "0ed29adff71333cc533fbaf85821544f31a9390f2739a1abcfb1daa059d38011",
+          "record": "Docs/Evidence/Cloud-GraphContacts.json",
+          "scope": "Original rational exclusions survive simplification. Global counts remain separate from viewport locations."
+        },
+        {
+          "build": 64,
+          "sourceFingerprint": "311f0b0420e0b063dd40c6169d95c09ab3e91bd28b9621eb6947fb12ff52894d",
+          "record": "Docs/Evidence/Cloud-ReciprocalDomains.json",
+          "scope": "Real domain truth table and guarded source replay through the CLI and MCP. See the actual returned expressions and evaluations."
+        },
+        {
+          "build": 64,
+          "sourceFingerprint": "682023ecbfd12da57df786166c72138ae36cebacb840231e159cca4070a76e5b",
+          "record": "Docs/Evidence/Cloud-ElementaryGraphs.json",
+          "scope": "Affine standard functions only. See exact zero sets, one-sided limits, endpoints, domain and extrema in the returned reports."
+        }
+      ]
     },
     {
       "id": "LEARN-003",
@@ -5706,6 +5894,12 @@
           "result": "Docs/Evidence/Build46-ReferenceResults.json",
           "testSource": "Tests/AxiomMathTests/LearningPolynomialSolveTests.swift; Tests/AxiomMathTests/SquareFreeSolverTests.swift; Tests/AxiomAppTests/NativeLearningSolveTests.swift; script/test_interfaces.py",
           "scope": "682 XCTest +49 Swift Testing passed locally; 8 actual CLI/MCP solver cases and 7 actual shared derivations agree. Repeated-factor zero-set reduction and original-domain/interval checks passed. Unsupported derivations remain typed errors; only the native adapter adds a transparent result fallback. Native panel and complete solving acceptance remain pending."
+        },
+        {
+          "build": 64,
+          "sourceFingerprint": "682023ecbfd12da57df786166c72138ae36cebacb840231e159cca4070a76e5b",
+          "record": "Docs/Evidence/Cloud-ElementaryGraphs.json",
+          "scope": "Affine standard functions only. See exact zero sets, one-sided limits, endpoints, domain and extrema in the returned reports."
         }
       ]
     },
@@ -5744,9 +5938,22 @@
       "module": "AxiomApp",
       "source": "Docs/ProductRequirements.md",
       "implementation": "partial",
-      "automatedVerification": "not_run",
+      "automatedVerification": "partial_pass",
       "acceptance": "pending",
-      "evidence": []
+      "evidence": [
+        {
+          "build": 64,
+          "sourceFingerprint": "0ed29adff71333cc533fbaf85821544f31a9390f2739a1abcfb1daa059d38011",
+          "record": "Docs/Evidence/Cloud-GraphContacts.json",
+          "scope": "The analyzer returns the exact first nonzero derivative order and proof basis. Native display pending."
+        },
+        {
+          "build": 64,
+          "sourceFingerprint": "682023ecbfd12da57df786166c72138ae36cebacb840231e159cca4070a76e5b",
+          "record": "Docs/Evidence/Cloud-ElementaryGraphs.json",
+          "scope": "Affine standard functions only. See exact zero sets, one-sided limits, endpoints, domain and extrema in the returned reports."
+        }
+      ]
     },
     {
       "id": "LEARN-006",
@@ -7436,19 +7643,19 @@
     "branch": "codex/cloud-computation-20261231",
     "restoredCommit": "1d0745ae81c70933db1561661dfa92bdc8ed5745",
     "continuation": "Docs/DevelopmentProgress.md",
-    "validation": "Removed the rounded-π remainder test that turned numeric inputs into false zeros and poles. Direct symbolic turns retain their rational offsets through the native Arb calculation. The CLI and MCP improved from 67/138 each to 138/138. The ABI passed all 138 radian, 94 existing scientific, 18 boundary and 94 concurrent checks. Linux passed 1113 XCTest, 70 Swift Testing and 41 executable suites.",
+    "validation": "The ordinary evaluator, delayed lists and planned components now preserve the angle returned by an actual call or selected branch. The original four 5762528 regressions first failed locally and now pass. Each helper improved from 21/57 to 57/57 on symbolic, numeric, list and large-offset probes. All 89 focused XCTest, one Swift Testing, 138 original radian and 32 plus 19 list checks passed.",
     "verificationRecord": "Docs/OfflineContinuation-2026-12-31.md",
     "previousImplementationCommit": "1e97c96009098713cdb685c8a74220401dfb4e3d",
-    "implementationParent": "3e569da64e28916365fac703b844c4c2f2bc3aef",
+    "implementationParent": "aa4305a717642c81d3d5b98f5d42832560b51459",
     "previousReferenceResults": "Docs/Evidence/Build60-ReferenceResults.json",
     "previousCI": "https://github.com/airanluo-dot/Axiom/actions/runs/52914142268",
     "previousCIResults": "Docs/Evidence/Cloud-build64-Results.json",
     "ciStatus": "This local source has no Mac or physical acceptance yet. Read the latest source-specific links in Docs/DevelopmentProgress.md.",
-    "sourceFingerprint": "07c25d98dbc6acf29cd6e527c63ba86ff738492c14d953290cfff55d99bc9d2b",
+    "sourceFingerprint": "7a65f1eff1c07c8a229488d3799dbb96c4f64750f92475a017ab14266d22635e",
     "previousNativeCIResults": "Docs/Evidence/Cloud-PR2-bb99ec8.json",
     "lastCompleteSharedSourceFingerprint": "3c3be67526a7afe257021f790b0a1daadfc85eea998a93c502ce55f39af0476d",
     "lastCompleteSharedReferenceResults": "Docs/Evidence/Cloud-build64-Results.json",
-    "moduleReferenceResults": "Docs/Evidence/Cloud-RadianArithmetic.json",
+    "moduleReferenceResults": "Docs/Evidence/Cloud-SelectedRadians.json",
     "conicReferenceResults": "Docs/Evidence/Build60-Conic-Results.json",
     "normalReferenceResults": "Docs/Evidence/Build60-Normal-Results.json",
     "mergedSource": "96335ec31ce591e10ecea9202fe3fff6de7fe828",

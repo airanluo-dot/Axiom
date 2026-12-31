@@ -66,6 +66,7 @@ jobs:
           python3 script/version.py
           python3 script/check_repository.py
           python3 script/test_coverage_gate.py
+          python3 script/check_native_raster_xunit.py --self-test
           swift --version
           mkdir -p artifacts
           set -o pipefail
@@ -95,6 +96,10 @@ jobs:
             artifacts/normal-interval/ReferenceResults.json
             artifacts/inference/
             artifacts/descriptive/ReferenceResults.json
+            artifacts/radian-propagation/ReferenceResults.json
+            artifacts/elementary-graphs/ReferenceResults.json
+            artifacts/reciprocal-domain/ReferenceResults.json
+            artifacts/graph-contacts/ReferenceResults.json
             artifacts/radians/ReferenceResults.json
             artifacts/matrix-range/ReferenceResults.json
             artifacts/inference-quantiles/
@@ -259,7 +264,8 @@ jobs:
         run: |
           mkdir -p artifacts/recognition-check
           set -o pipefail
-          python3 script/native_swift_test.py --skip-build --filter nativeHandwritingRasterizationRetainsSourceCoordinateOrientation --xunit-output artifacts/recognition-check/raster-tests.xml 2>&1 | tee artifacts/recognition-check/raster-tests.log
+          python3 script/native_swift_test.py --test-product AxiomRecognitionTests --filter nativeHandwritingRasterizationRetainsSourceCoordinateOrientation --xunit-output artifacts/recognition-check/raster-tests.xml 2>&1 | tee artifacts/recognition-check/raster-tests.log
+          python3 script/check_native_raster_xunit.py artifacts/recognition-check/raster-tests-swift-testing.xml | tee artifacts/recognition-check/RasterXUnitGate.json
       - name: Preserve native process failure diagnostics
         if: ${{ always() && steps.native-environment.outcome == 'success' }}
         run: python3 script/collect_native_crash_reports.py --since artifacts/native-crashes/job-start
@@ -355,6 +361,10 @@ jobs:
             artifacts/normal-interval/ReferenceResults.json
             artifacts/inference/
             artifacts/descriptive/ReferenceResults.json
+            artifacts/radian-propagation/ReferenceResults.json
+            artifacts/elementary-graphs/ReferenceResults.json
+            artifacts/reciprocal-domain/ReferenceResults.json
+            artifacts/graph-contacts/ReferenceResults.json
             artifacts/radians/ReferenceResults.json
             artifacts/matrix-range/ReferenceResults.json
             artifacts/inference-quantiles/

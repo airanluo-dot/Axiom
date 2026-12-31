@@ -1,0 +1,2078 @@
+{
+  "schemaVersion": 1,
+  "basis": "Closed angular identities, isolated numeric libc controls, and independently stable 170/220-digit projections of unit shifts at 10^100.",
+  "cases": [
+    {
+      "id": "zero-call",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "sin(pass(pi))",
+          "functions": [
+            {
+              "name": "pass",
+              "parameters": [
+                "u"
+              ],
+              "expression": "u"
+            },
+            {
+              "name": "wave",
+              "parameters": [
+                "u"
+              ],
+              "expression": "sin(u)"
+            },
+            {
+              "name": "shift",
+              "parameters": [
+                "t"
+              ],
+              "expression": "pass(t+1e-30)"
+            }
+          ]
+        }
+      },
+      "expected": {
+        "bits": "0x0.0p+0"
+      }
+    },
+    {
+      "id": "zero-left",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "sin(if(true,pi,1/0))",
+          "functions": [
+            {
+              "name": "pass",
+              "parameters": [
+                "u"
+              ],
+              "expression": "u"
+            },
+            {
+              "name": "wave",
+              "parameters": [
+                "u"
+              ],
+              "expression": "sin(u)"
+            },
+            {
+              "name": "shift",
+              "parameters": [
+                "t"
+              ],
+              "expression": "pass(t+1e-30)"
+            }
+          ]
+        }
+      },
+      "expected": {
+        "bits": "0x0.0p+0"
+      }
+    },
+    {
+      "id": "zero-right",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "sin(if(false,1/0,pi))",
+          "functions": [
+            {
+              "name": "pass",
+              "parameters": [
+                "u"
+              ],
+              "expression": "u"
+            },
+            {
+              "name": "wave",
+              "parameters": [
+                "u"
+              ],
+              "expression": "sin(u)"
+            },
+            {
+              "name": "shift",
+              "parameters": [
+                "t"
+              ],
+              "expression": "pass(t+1e-30)"
+            }
+          ]
+        }
+      },
+      "expected": {
+        "bits": "0x0.0p+0"
+      }
+    },
+    {
+      "id": "zero-piece",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "sin({true:pi,1/0})",
+          "functions": [
+            {
+              "name": "pass",
+              "parameters": [
+                "u"
+              ],
+              "expression": "u"
+            },
+            {
+              "name": "wave",
+              "parameters": [
+                "u"
+              ],
+              "expression": "sin(u)"
+            },
+            {
+              "name": "shift",
+              "parameters": [
+                "t"
+              ],
+              "expression": "pass(t+1e-30)"
+            }
+          ]
+        }
+      },
+      "expected": {
+        "bits": "0x0.0p+0"
+      }
+    },
+    {
+      "id": "zero-alias",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "sin(with(a,a,pi))",
+          "functions": [
+            {
+              "name": "pass",
+              "parameters": [
+                "u"
+              ],
+              "expression": "u"
+            },
+            {
+              "name": "wave",
+              "parameters": [
+                "u"
+              ],
+              "expression": "sin(u)"
+            },
+            {
+              "name": "shift",
+              "parameters": [
+                "t"
+              ],
+              "expression": "pass(t+1e-30)"
+            }
+          ]
+        }
+      },
+      "expected": {
+        "bits": "0x0.0p+0"
+      }
+    },
+    {
+      "id": "zero-nested",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "sin(pass(if(true,pi,1/0)))",
+          "functions": [
+            {
+              "name": "pass",
+              "parameters": [
+                "u"
+              ],
+              "expression": "u"
+            },
+            {
+              "name": "wave",
+              "parameters": [
+                "u"
+              ],
+              "expression": "sin(u)"
+            },
+            {
+              "name": "shift",
+              "parameters": [
+                "t"
+              ],
+              "expression": "pass(t+1e-30)"
+            }
+          ]
+        }
+      },
+      "expected": {
+        "bits": "0x0.0p+0"
+      }
+    },
+    {
+      "id": "positive-call",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "sin(pass(pi/2))",
+          "functions": [
+            {
+              "name": "pass",
+              "parameters": [
+                "u"
+              ],
+              "expression": "u"
+            },
+            {
+              "name": "wave",
+              "parameters": [
+                "u"
+              ],
+              "expression": "sin(u)"
+            },
+            {
+              "name": "shift",
+              "parameters": [
+                "t"
+              ],
+              "expression": "pass(t+1e-30)"
+            }
+          ]
+        }
+      },
+      "expected": {
+        "bits": "0x1.0000000000000p+0"
+      }
+    },
+    {
+      "id": "positive-left",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "sin(if(true,pi/2,1/0))",
+          "functions": [
+            {
+              "name": "pass",
+              "parameters": [
+                "u"
+              ],
+              "expression": "u"
+            },
+            {
+              "name": "wave",
+              "parameters": [
+                "u"
+              ],
+              "expression": "sin(u)"
+            },
+            {
+              "name": "shift",
+              "parameters": [
+                "t"
+              ],
+              "expression": "pass(t+1e-30)"
+            }
+          ]
+        }
+      },
+      "expected": {
+        "bits": "0x1.0000000000000p+0"
+      }
+    },
+    {
+      "id": "positive-right",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "sin(if(false,1/0,pi/2))",
+          "functions": [
+            {
+              "name": "pass",
+              "parameters": [
+                "u"
+              ],
+              "expression": "u"
+            },
+            {
+              "name": "wave",
+              "parameters": [
+                "u"
+              ],
+              "expression": "sin(u)"
+            },
+            {
+              "name": "shift",
+              "parameters": [
+                "t"
+              ],
+              "expression": "pass(t+1e-30)"
+            }
+          ]
+        }
+      },
+      "expected": {
+        "bits": "0x1.0000000000000p+0"
+      }
+    },
+    {
+      "id": "positive-piece",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "sin({true:pi/2,1/0})",
+          "functions": [
+            {
+              "name": "pass",
+              "parameters": [
+                "u"
+              ],
+              "expression": "u"
+            },
+            {
+              "name": "wave",
+              "parameters": [
+                "u"
+              ],
+              "expression": "sin(u)"
+            },
+            {
+              "name": "shift",
+              "parameters": [
+                "t"
+              ],
+              "expression": "pass(t+1e-30)"
+            }
+          ]
+        }
+      },
+      "expected": {
+        "bits": "0x1.0000000000000p+0"
+      }
+    },
+    {
+      "id": "positive-alias",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "sin(with(a,a,pi/2))",
+          "functions": [
+            {
+              "name": "pass",
+              "parameters": [
+                "u"
+              ],
+              "expression": "u"
+            },
+            {
+              "name": "wave",
+              "parameters": [
+                "u"
+              ],
+              "expression": "sin(u)"
+            },
+            {
+              "name": "shift",
+              "parameters": [
+                "t"
+              ],
+              "expression": "pass(t+1e-30)"
+            }
+          ]
+        }
+      },
+      "expected": {
+        "bits": "0x1.0000000000000p+0"
+      }
+    },
+    {
+      "id": "positive-nested",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "sin(pass(if(true,pi/2,1/0)))",
+          "functions": [
+            {
+              "name": "pass",
+              "parameters": [
+                "u"
+              ],
+              "expression": "u"
+            },
+            {
+              "name": "wave",
+              "parameters": [
+                "u"
+              ],
+              "expression": "sin(u)"
+            },
+            {
+              "name": "shift",
+              "parameters": [
+                "t"
+              ],
+              "expression": "pass(t+1e-30)"
+            }
+          ]
+        }
+      },
+      "expected": {
+        "bits": "0x1.0000000000000p+0"
+      }
+    },
+    {
+      "id": "negative-call",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "sin(pass(-pi/2))",
+          "functions": [
+            {
+              "name": "pass",
+              "parameters": [
+                "u"
+              ],
+              "expression": "u"
+            },
+            {
+              "name": "wave",
+              "parameters": [
+                "u"
+              ],
+              "expression": "sin(u)"
+            },
+            {
+              "name": "shift",
+              "parameters": [
+                "t"
+              ],
+              "expression": "pass(t+1e-30)"
+            }
+          ]
+        }
+      },
+      "expected": {
+        "bits": "-0x1.0000000000000p+0"
+      }
+    },
+    {
+      "id": "negative-left",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "sin(if(true,-pi/2,1/0))",
+          "functions": [
+            {
+              "name": "pass",
+              "parameters": [
+                "u"
+              ],
+              "expression": "u"
+            },
+            {
+              "name": "wave",
+              "parameters": [
+                "u"
+              ],
+              "expression": "sin(u)"
+            },
+            {
+              "name": "shift",
+              "parameters": [
+                "t"
+              ],
+              "expression": "pass(t+1e-30)"
+            }
+          ]
+        }
+      },
+      "expected": {
+        "bits": "-0x1.0000000000000p+0"
+      }
+    },
+    {
+      "id": "negative-right",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "sin(if(false,1/0,-pi/2))",
+          "functions": [
+            {
+              "name": "pass",
+              "parameters": [
+                "u"
+              ],
+              "expression": "u"
+            },
+            {
+              "name": "wave",
+              "parameters": [
+                "u"
+              ],
+              "expression": "sin(u)"
+            },
+            {
+              "name": "shift",
+              "parameters": [
+                "t"
+              ],
+              "expression": "pass(t+1e-30)"
+            }
+          ]
+        }
+      },
+      "expected": {
+        "bits": "-0x1.0000000000000p+0"
+      }
+    },
+    {
+      "id": "negative-piece",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "sin({true:-pi/2,1/0})",
+          "functions": [
+            {
+              "name": "pass",
+              "parameters": [
+                "u"
+              ],
+              "expression": "u"
+            },
+            {
+              "name": "wave",
+              "parameters": [
+                "u"
+              ],
+              "expression": "sin(u)"
+            },
+            {
+              "name": "shift",
+              "parameters": [
+                "t"
+              ],
+              "expression": "pass(t+1e-30)"
+            }
+          ]
+        }
+      },
+      "expected": {
+        "bits": "-0x1.0000000000000p+0"
+      }
+    },
+    {
+      "id": "negative-alias",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "sin(with(a,a,-pi/2))",
+          "functions": [
+            {
+              "name": "pass",
+              "parameters": [
+                "u"
+              ],
+              "expression": "u"
+            },
+            {
+              "name": "wave",
+              "parameters": [
+                "u"
+              ],
+              "expression": "sin(u)"
+            },
+            {
+              "name": "shift",
+              "parameters": [
+                "t"
+              ],
+              "expression": "pass(t+1e-30)"
+            }
+          ]
+        }
+      },
+      "expected": {
+        "bits": "-0x1.0000000000000p+0"
+      }
+    },
+    {
+      "id": "negative-nested",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "sin(pass(if(true,-pi/2,1/0)))",
+          "functions": [
+            {
+              "name": "pass",
+              "parameters": [
+                "u"
+              ],
+              "expression": "u"
+            },
+            {
+              "name": "wave",
+              "parameters": [
+                "u"
+              ],
+              "expression": "sin(u)"
+            },
+            {
+              "name": "shift",
+              "parameters": [
+                "t"
+              ],
+              "expression": "pass(t+1e-30)"
+            }
+          ]
+        }
+      },
+      "expected": {
+        "bits": "-0x1.0000000000000p+0"
+      }
+    },
+    {
+      "id": "fraction-call",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "sin(pass(tau/12))",
+          "functions": [
+            {
+              "name": "pass",
+              "parameters": [
+                "u"
+              ],
+              "expression": "u"
+            },
+            {
+              "name": "wave",
+              "parameters": [
+                "u"
+              ],
+              "expression": "sin(u)"
+            },
+            {
+              "name": "shift",
+              "parameters": [
+                "t"
+              ],
+              "expression": "pass(t+1e-30)"
+            }
+          ]
+        }
+      },
+      "expected": {
+        "bits": "0x1.0000000000000p-1"
+      }
+    },
+    {
+      "id": "fraction-left",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "sin(if(true,tau/12,1/0))",
+          "functions": [
+            {
+              "name": "pass",
+              "parameters": [
+                "u"
+              ],
+              "expression": "u"
+            },
+            {
+              "name": "wave",
+              "parameters": [
+                "u"
+              ],
+              "expression": "sin(u)"
+            },
+            {
+              "name": "shift",
+              "parameters": [
+                "t"
+              ],
+              "expression": "pass(t+1e-30)"
+            }
+          ]
+        }
+      },
+      "expected": {
+        "bits": "0x1.0000000000000p-1"
+      }
+    },
+    {
+      "id": "fraction-right",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "sin(if(false,1/0,tau/12))",
+          "functions": [
+            {
+              "name": "pass",
+              "parameters": [
+                "u"
+              ],
+              "expression": "u"
+            },
+            {
+              "name": "wave",
+              "parameters": [
+                "u"
+              ],
+              "expression": "sin(u)"
+            },
+            {
+              "name": "shift",
+              "parameters": [
+                "t"
+              ],
+              "expression": "pass(t+1e-30)"
+            }
+          ]
+        }
+      },
+      "expected": {
+        "bits": "0x1.0000000000000p-1"
+      }
+    },
+    {
+      "id": "fraction-piece",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "sin({true:tau/12,1/0})",
+          "functions": [
+            {
+              "name": "pass",
+              "parameters": [
+                "u"
+              ],
+              "expression": "u"
+            },
+            {
+              "name": "wave",
+              "parameters": [
+                "u"
+              ],
+              "expression": "sin(u)"
+            },
+            {
+              "name": "shift",
+              "parameters": [
+                "t"
+              ],
+              "expression": "pass(t+1e-30)"
+            }
+          ]
+        }
+      },
+      "expected": {
+        "bits": "0x1.0000000000000p-1"
+      }
+    },
+    {
+      "id": "fraction-alias",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "sin(with(a,a,tau/12))",
+          "functions": [
+            {
+              "name": "pass",
+              "parameters": [
+                "u"
+              ],
+              "expression": "u"
+            },
+            {
+              "name": "wave",
+              "parameters": [
+                "u"
+              ],
+              "expression": "sin(u)"
+            },
+            {
+              "name": "shift",
+              "parameters": [
+                "t"
+              ],
+              "expression": "pass(t+1e-30)"
+            }
+          ]
+        }
+      },
+      "expected": {
+        "bits": "0x1.0000000000000p-1"
+      }
+    },
+    {
+      "id": "fraction-nested",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "sin(pass(if(true,tau/12,1/0)))",
+          "functions": [
+            {
+              "name": "pass",
+              "parameters": [
+                "u"
+              ],
+              "expression": "u"
+            },
+            {
+              "name": "wave",
+              "parameters": [
+                "u"
+              ],
+              "expression": "sin(u)"
+            },
+            {
+              "name": "shift",
+              "parameters": [
+                "t"
+              ],
+              "expression": "pass(t+1e-30)"
+            }
+          ]
+        }
+      },
+      "expected": {
+        "bits": "0x1.0000000000000p-1"
+      }
+    },
+    {
+      "id": "offset-call",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "sin(pass(pi+1e-30))",
+          "functions": [
+            {
+              "name": "pass",
+              "parameters": [
+                "u"
+              ],
+              "expression": "u"
+            },
+            {
+              "name": "wave",
+              "parameters": [
+                "u"
+              ],
+              "expression": "sin(u)"
+            },
+            {
+              "name": "shift",
+              "parameters": [
+                "t"
+              ],
+              "expression": "pass(t+1e-30)"
+            }
+          ]
+        }
+      },
+      "expected": {
+        "bits": "-0x1.4484bfeebc2a0p-100"
+      }
+    },
+    {
+      "id": "offset-left",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "sin(if(true,pi+1e-30,1/0))",
+          "functions": [
+            {
+              "name": "pass",
+              "parameters": [
+                "u"
+              ],
+              "expression": "u"
+            },
+            {
+              "name": "wave",
+              "parameters": [
+                "u"
+              ],
+              "expression": "sin(u)"
+            },
+            {
+              "name": "shift",
+              "parameters": [
+                "t"
+              ],
+              "expression": "pass(t+1e-30)"
+            }
+          ]
+        }
+      },
+      "expected": {
+        "bits": "-0x1.4484bfeebc2a0p-100"
+      }
+    },
+    {
+      "id": "offset-right",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "sin(if(false,1/0,pi+1e-30))",
+          "functions": [
+            {
+              "name": "pass",
+              "parameters": [
+                "u"
+              ],
+              "expression": "u"
+            },
+            {
+              "name": "wave",
+              "parameters": [
+                "u"
+              ],
+              "expression": "sin(u)"
+            },
+            {
+              "name": "shift",
+              "parameters": [
+                "t"
+              ],
+              "expression": "pass(t+1e-30)"
+            }
+          ]
+        }
+      },
+      "expected": {
+        "bits": "-0x1.4484bfeebc2a0p-100"
+      }
+    },
+    {
+      "id": "offset-piece",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "sin({true:pi+1e-30,1/0})",
+          "functions": [
+            {
+              "name": "pass",
+              "parameters": [
+                "u"
+              ],
+              "expression": "u"
+            },
+            {
+              "name": "wave",
+              "parameters": [
+                "u"
+              ],
+              "expression": "sin(u)"
+            },
+            {
+              "name": "shift",
+              "parameters": [
+                "t"
+              ],
+              "expression": "pass(t+1e-30)"
+            }
+          ]
+        }
+      },
+      "expected": {
+        "bits": "-0x1.4484bfeebc2a0p-100"
+      }
+    },
+    {
+      "id": "offset-alias",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "sin(with(a,a,pi+1e-30))",
+          "functions": [
+            {
+              "name": "pass",
+              "parameters": [
+                "u"
+              ],
+              "expression": "u"
+            },
+            {
+              "name": "wave",
+              "parameters": [
+                "u"
+              ],
+              "expression": "sin(u)"
+            },
+            {
+              "name": "shift",
+              "parameters": [
+                "t"
+              ],
+              "expression": "pass(t+1e-30)"
+            }
+          ]
+        }
+      },
+      "expected": {
+        "bits": "-0x1.4484bfeebc2a0p-100"
+      }
+    },
+    {
+      "id": "offset-nested",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "sin(pass(if(true,pi+1e-30,1/0)))",
+          "functions": [
+            {
+              "name": "pass",
+              "parameters": [
+                "u"
+              ],
+              "expression": "u"
+            },
+            {
+              "name": "wave",
+              "parameters": [
+                "u"
+              ],
+              "expression": "sin(u)"
+            },
+            {
+              "name": "shift",
+              "parameters": [
+                "t"
+              ],
+              "expression": "pass(t+1e-30)"
+            }
+          ]
+        }
+      },
+      "expected": {
+        "bits": "-0x1.4484bfeebc2a0p-100"
+      }
+    },
+    {
+      "id": "pole-0",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "tan(pass(pi/2))",
+          "functions": [
+            {
+              "name": "pass",
+              "parameters": [
+                "u"
+              ],
+              "expression": "u"
+            },
+            {
+              "name": "wave",
+              "parameters": [
+                "u"
+              ],
+              "expression": "sin(u)"
+            },
+            {
+              "name": "shift",
+              "parameters": [
+                "t"
+              ],
+              "expression": "pass(t+1e-30)"
+            }
+          ]
+        }
+      },
+      "expected": {
+        "error": "domain_error"
+      }
+    },
+    {
+      "id": "pole-1",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "tan(if(false,1/0,pi/2))",
+          "functions": [
+            {
+              "name": "pass",
+              "parameters": [
+                "u"
+              ],
+              "expression": "u"
+            },
+            {
+              "name": "wave",
+              "parameters": [
+                "u"
+              ],
+              "expression": "sin(u)"
+            },
+            {
+              "name": "shift",
+              "parameters": [
+                "t"
+              ],
+              "expression": "pass(t+1e-30)"
+            }
+          ]
+        }
+      },
+      "expected": {
+        "error": "domain_error"
+      }
+    },
+    {
+      "id": "pole-2",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "tan(pass(if(true,pi/2,1/0)))",
+          "functions": [
+            {
+              "name": "pass",
+              "parameters": [
+                "u"
+              ],
+              "expression": "u"
+            },
+            {
+              "name": "wave",
+              "parameters": [
+                "u"
+              ],
+              "expression": "sin(u)"
+            },
+            {
+              "name": "shift",
+              "parameters": [
+                "t"
+              ],
+              "expression": "pass(t+1e-30)"
+            }
+          ]
+        }
+      },
+      "expected": {
+        "error": "domain_error"
+      }
+    },
+    {
+      "id": "pole-3",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "tan(with(v,v,builtin(pi)/2))",
+          "functions": [
+            {
+              "name": "pass",
+              "parameters": [
+                "u"
+              ],
+              "expression": "u"
+            },
+            {
+              "name": "wave",
+              "parameters": [
+                "u"
+              ],
+              "expression": "sin(u)"
+            },
+            {
+              "name": "shift",
+              "parameters": [
+                "t"
+              ],
+              "expression": "pass(t+1e-30)"
+            }
+          ]
+        }
+      },
+      "expected": {
+        "error": "domain_error"
+      }
+    },
+    {
+      "id": "numeric-0",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "sin(pass(if(1<2,x,1/0)))",
+          "functions": [
+            {
+              "name": "pass",
+              "parameters": [
+                "u"
+              ],
+              "expression": "u"
+            },
+            {
+              "name": "wave",
+              "parameters": [
+                "u"
+              ],
+              "expression": "sin(u)"
+            },
+            {
+              "name": "shift",
+              "parameters": [
+                "t"
+              ],
+              "expression": "pass(t+1e-30)"
+            }
+          ],
+          "variables": {
+            "x": 3.141592653589793
+          }
+        }
+      },
+      "expected": {
+        "bits": "0x1.1a62633145c07p-53",
+        "ulps": 2
+      }
+    },
+    {
+      "id": "numeric-pole-0",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "tan(pass(x))",
+          "functions": [
+            {
+              "name": "pass",
+              "parameters": [
+                "u"
+              ],
+              "expression": "u"
+            },
+            {
+              "name": "wave",
+              "parameters": [
+                "u"
+              ],
+              "expression": "sin(u)"
+            },
+            {
+              "name": "shift",
+              "parameters": [
+                "t"
+              ],
+              "expression": "pass(t+1e-30)"
+            }
+          ],
+          "variables": {
+            "x": 3.141592653589793
+          }
+        }
+      },
+      "expected": {
+        "bits": "-0x1.1a62633145c07p-53",
+        "ulps": 2
+      }
+    },
+    {
+      "id": "numeric-1",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "sin(pass(if(1<2,x,1/0)))",
+          "functions": [
+            {
+              "name": "pass",
+              "parameters": [
+                "u"
+              ],
+              "expression": "u"
+            },
+            {
+              "name": "wave",
+              "parameters": [
+                "u"
+              ],
+              "expression": "sin(u)"
+            },
+            {
+              "name": "shift",
+              "parameters": [
+                "t"
+              ],
+              "expression": "pass(t+1e-30)"
+            }
+          ],
+          "variables": {
+            "x": 1.5707963267948966
+          }
+        }
+      },
+      "expected": {
+        "bits": "0x1.0000000000000p+0",
+        "ulps": 2
+      }
+    },
+    {
+      "id": "numeric-pole-1",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "tan(pass(x))",
+          "functions": [
+            {
+              "name": "pass",
+              "parameters": [
+                "u"
+              ],
+              "expression": "u"
+            },
+            {
+              "name": "wave",
+              "parameters": [
+                "u"
+              ],
+              "expression": "sin(u)"
+            },
+            {
+              "name": "shift",
+              "parameters": [
+                "t"
+              ],
+              "expression": "pass(t+1e-30)"
+            }
+          ],
+          "variables": {
+            "x": 1.5707963267948966
+          }
+        }
+      },
+      "expected": {
+        "bits": "0x1.d02967c31cdb5p+53",
+        "ulps": 2
+      }
+    },
+    {
+      "id": "numeric-2",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "sin(pass(if(1<2,x,1/0)))",
+          "functions": [
+            {
+              "name": "pass",
+              "parameters": [
+                "u"
+              ],
+              "expression": "u"
+            },
+            {
+              "name": "wave",
+              "parameters": [
+                "u"
+              ],
+              "expression": "sin(u)"
+            },
+            {
+              "name": "shift",
+              "parameters": [
+                "t"
+              ],
+              "expression": "pass(t+1e-30)"
+            }
+          ],
+          "variables": {
+            "x": 3537118876014220.0
+          }
+        }
+      },
+      "expected": {
+        "bits": "-0x1.197d8b5f1b887p-3",
+        "ulps": 2
+      }
+    },
+    {
+      "id": "numeric-pole-2",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "tan(pass(x))",
+          "functions": [
+            {
+              "name": "pass",
+              "parameters": [
+                "u"
+              ],
+              "expression": "u"
+            },
+            {
+              "name": "wave",
+              "parameters": [
+                "u"
+              ],
+              "expression": "sin(u)"
+            },
+            {
+              "name": "shift",
+              "parameters": [
+                "t"
+              ],
+              "expression": "pass(t+1e-30)"
+            }
+          ],
+          "variables": {
+            "x": 3537118876014220.0
+          }
+        }
+      },
+      "expected": {
+        "bits": "-0x1.1c30050dfdf16p-3",
+        "ulps": 2
+      }
+    },
+    {
+      "id": "numeric-3",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "sin(pass(if(1<2,x,1/0)))",
+          "functions": [
+            {
+              "name": "pass",
+              "parameters": [
+                "u"
+              ],
+              "expression": "u"
+            },
+            {
+              "name": "wave",
+              "parameters": [
+                "u"
+              ],
+              "expression": "sin(u)"
+            },
+            {
+              "name": "shift",
+              "parameters": [
+                "t"
+              ],
+              "expression": "pass(t+1e-30)"
+            }
+          ],
+          "variables": {
+            "x": 1.5707963267948968
+          }
+        }
+      },
+      "expected": {
+        "bits": "0x1.0000000000000p+0",
+        "ulps": 2
+      }
+    },
+    {
+      "id": "numeric-pole-3",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "tan(pass(x))",
+          "functions": [
+            {
+              "name": "pass",
+              "parameters": [
+                "u"
+              ],
+              "expression": "u"
+            },
+            {
+              "name": "wave",
+              "parameters": [
+                "u"
+              ],
+              "expression": "sin(u)"
+            },
+            {
+              "name": "shift",
+              "parameters": [
+                "t"
+              ],
+              "expression": "pass(t+1e-30)"
+            }
+          ],
+          "variables": {
+            "x": 1.5707963267948968
+          }
+        }
+      },
+      "expected": {
+        "bits": "-0x1.617a15494767ap+52",
+        "ulps": 2
+      }
+    },
+    {
+      "id": "members-0",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "wave([pi,pi/2])",
+          "functions": [
+            {
+              "name": "pass",
+              "parameters": [
+                "u"
+              ],
+              "expression": "u"
+            },
+            {
+              "name": "wave",
+              "parameters": [
+                "u"
+              ],
+              "expression": "sin(u)"
+            },
+            {
+              "name": "shift",
+              "parameters": [
+                "t"
+              ],
+              "expression": "pass(t+1e-30)"
+            }
+          ]
+        }
+      },
+      "expected": {
+        "values": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "id": "members-1",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "wave(if([true,false],[pi,1/0],[1/0,pi/2]))",
+          "functions": [
+            {
+              "name": "pass",
+              "parameters": [
+                "u"
+              ],
+              "expression": "u"
+            },
+            {
+              "name": "wave",
+              "parameters": [
+                "u"
+              ],
+              "expression": "sin(u)"
+            },
+            {
+              "name": "shift",
+              "parameters": [
+                "t"
+              ],
+              "expression": "pass(t+1e-30)"
+            }
+          ]
+        }
+      },
+      "expected": {
+        "values": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "id": "members-2",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "sin(if([true,false],[pi,1/0],[1/0,pi/2]))",
+          "functions": [
+            {
+              "name": "pass",
+              "parameters": [
+                "u"
+              ],
+              "expression": "u"
+            },
+            {
+              "name": "wave",
+              "parameters": [
+                "u"
+              ],
+              "expression": "sin(u)"
+            },
+            {
+              "name": "shift",
+              "parameters": [
+                "t"
+              ],
+              "expression": "pass(t+1e-30)"
+            }
+          ]
+        }
+      },
+      "expected": {
+        "values": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "id": "members-3",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "sin(pass([pi,pi/2]))",
+          "functions": [
+            {
+              "name": "pass",
+              "parameters": [
+                "u"
+              ],
+              "expression": "u"
+            },
+            {
+              "name": "wave",
+              "parameters": [
+                "u"
+              ],
+              "expression": "sin(u)"
+            },
+            {
+              "name": "shift",
+              "parameters": [
+                "t"
+              ],
+              "expression": "pass(t+1e-30)"
+            }
+          ]
+        }
+      },
+      "expected": {
+        "values": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "id": "members-4",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "sin([pi*u/2 for u=[2,1]])",
+          "functions": [
+            {
+              "name": "pass",
+              "parameters": [
+                "u"
+              ],
+              "expression": "u"
+            },
+            {
+              "name": "wave",
+              "parameters": [
+                "u"
+              ],
+              "expression": "sin(u)"
+            },
+            {
+              "name": "shift",
+              "parameters": [
+                "t"
+              ],
+              "expression": "pass(t+1e-30)"
+            }
+          ]
+        }
+      },
+      "expected": {
+        "values": [
+          [
+            0,
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "id": "comprehension",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "sin(pi*u/2 for u=[2,1])",
+          "functions": [
+            {
+              "name": "pass",
+              "parameters": [
+                "u"
+              ],
+              "expression": "u"
+            },
+            {
+              "name": "wave",
+              "parameters": [
+                "u"
+              ],
+              "expression": "sin(u)"
+            },
+            {
+              "name": "shift",
+              "parameters": [
+                "t"
+              ],
+              "expression": "pass(t+1e-30)"
+            }
+          ]
+        }
+      },
+      "expected": {
+        "values": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "id": "sequence",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "sin(sequence(pi*u/2,u,2,1,-1))",
+          "functions": [
+            {
+              "name": "pass",
+              "parameters": [
+                "u"
+              ],
+              "expression": "u"
+            },
+            {
+              "name": "wave",
+              "parameters": [
+                "u"
+              ],
+              "expression": "sin(u)"
+            },
+            {
+              "name": "shift",
+              "parameters": [
+                "t"
+              ],
+              "expression": "pass(t+1e-30)"
+            }
+          ]
+        }
+      },
+      "expected": {
+        "values": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "id": "large-offset-0",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "sin(x+10^100)",
+          "functions": [
+            {
+              "name": "pass",
+              "parameters": [
+                "u"
+              ],
+              "expression": "u"
+            },
+            {
+              "name": "wave",
+              "parameters": [
+                "u"
+              ],
+              "expression": "sin(u)"
+            },
+            {
+              "name": "shift",
+              "parameters": [
+                "t"
+              ],
+              "expression": "pass(t+1e-30)"
+            }
+          ],
+          "variables": {
+            "x": -3
+          }
+        }
+      },
+      "expected": {
+        "bits": "0x1.ff9c83cd11d18p-2"
+      }
+    },
+    {
+      "id": "large-offset-1",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "sin(x+10^100)",
+          "functions": [
+            {
+              "name": "pass",
+              "parameters": [
+                "u"
+              ],
+              "expression": "u"
+            },
+            {
+              "name": "wave",
+              "parameters": [
+                "u"
+              ],
+              "expression": "sin(u)"
+            },
+            {
+              "name": "shift",
+              "parameters": [
+                "t"
+              ],
+              "expression": "pass(t+1e-30)"
+            }
+          ],
+          "variables": {
+            "x": -1
+          }
+        }
+      },
+      "expected": {
+        "bits": "0x1.28d61500e1c85p-1"
+      }
+    },
+    {
+      "id": "large-offset-2",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "sin(x+10^100)",
+          "functions": [
+            {
+              "name": "pass",
+              "parameters": [
+                "u"
+              ],
+              "expression": "u"
+            },
+            {
+              "name": "wave",
+              "parameters": [
+                "u"
+              ],
+              "expression": "sin(u)"
+            },
+            {
+              "name": "shift",
+              "parameters": [
+                "t"
+              ],
+              "expression": "pass(t+1e-30)"
+            }
+          ],
+          "variables": {
+            "x": 0
+          }
+        }
+      },
+      "expected": {
+        "bits": "-0x1.7d502aa3bee8ep-2"
+      }
+    },
+    {
+      "id": "large-offset-3",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "sin(x+10^100)",
+          "functions": [
+            {
+              "name": "pass",
+              "parameters": [
+                "u"
+              ],
+              "expression": "u"
+            },
+            {
+              "name": "wave",
+              "parameters": [
+                "u"
+              ],
+              "expression": "sin(u)"
+            },
+            {
+              "name": "shift",
+              "parameters": [
+                "t"
+              ],
+              "expression": "pass(t+1e-30)"
+            }
+          ],
+          "variables": {
+            "x": 1
+          }
+        }
+      },
+      "expected": {
+        "bits": "-0x1.f6dc5269d9d9ap-1"
+      }
+    },
+    {
+      "id": "large-offset-4",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "sin(x+10^100)",
+          "functions": [
+            {
+              "name": "pass",
+              "parameters": [
+                "u"
+              ],
+              "expression": "u"
+            },
+            {
+              "name": "wave",
+              "parameters": [
+                "u"
+              ],
+              "expression": "sin(u)"
+            },
+            {
+              "name": "shift",
+              "parameters": [
+                "t"
+              ],
+              "expression": "pass(t+1e-30)"
+            }
+          ],
+          "variables": {
+            "x": 3
+          }
+        }
+      },
+      "expected": {
+        "bits": "0x1.e6c40f60fd013p-3"
+      }
+    },
+    {
+      "id": "offset-chain",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "sin(shift(pi))",
+          "functions": [
+            {
+              "name": "pass",
+              "parameters": [
+                "u"
+              ],
+              "expression": "u"
+            },
+            {
+              "name": "wave",
+              "parameters": [
+                "u"
+              ],
+              "expression": "sin(u)"
+            },
+            {
+              "name": "shift",
+              "parameters": [
+                "t"
+              ],
+              "expression": "pass(t+1e-30)"
+            }
+          ]
+        }
+      },
+      "expected": {
+        "bits": "-0x1.4484bfeebc2a0p-100"
+      }
+    },
+    {
+      "id": "raw-through-override",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "sin(pass(pi))",
+          "functions": [
+            {
+              "name": "pass",
+              "parameters": [
+                "u"
+              ],
+              "expression": "u"
+            },
+            {
+              "name": "wave",
+              "parameters": [
+                "u"
+              ],
+              "expression": "sin(u)"
+            },
+            {
+              "name": "shift",
+              "parameters": [
+                "t"
+              ],
+              "expression": "pass(t+1e-30)"
+            }
+          ],
+          "variables": {
+            "pi": 3.141592653589793
+          }
+        }
+      },
+      "expected": {
+        "bits": "0x1.1a62633145c07p-53",
+        "ulps": 2
+      }
+    },
+    {
+      "id": "explicit-standard",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "sin(pass(builtin(pi)))",
+          "functions": [
+            {
+              "name": "pass",
+              "parameters": [
+                "u"
+              ],
+              "expression": "u"
+            },
+            {
+              "name": "wave",
+              "parameters": [
+                "u"
+              ],
+              "expression": "sin(u)"
+            },
+            {
+              "name": "shift",
+              "parameters": [
+                "t"
+              ],
+              "expression": "pass(t+1e-30)"
+            }
+          ],
+          "variables": {
+            "pi": 1
+          }
+        }
+      },
+      "expected": {
+        "bits": "0x0.0p+0"
+      }
+    }
+  ]
+}
