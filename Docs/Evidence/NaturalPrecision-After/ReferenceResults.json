@@ -1,0 +1,3710 @@
+{
+  "schemaVersion": 1,
+  "recordedAt": "2026-12-31T09:03:41.454001+00:00",
+  "sourceCommit": "ecc0a4c984815a09ba599d9271582ea5a94cbbac",
+  "system": "Linux",
+  "architecture": "x86_64",
+  "verificationIssues": [],
+  "results": [
+    {
+      "id": "integral-document-digits50",
+      "operation": "natural",
+      "arguments": {
+        "text": "integrate a*x from 0 to 1",
+        "digits": 50
+      },
+      "expected": {
+        "kind": "integral",
+        "value": 1
+      },
+      "basis": "For the document definition a=2, integral from 0 to 1 of 2x is 1.",
+      "CLI": {
+        "request": {
+          "operation": "natural",
+          "arguments": {
+            "text": "integrate a*x from 0 to 1",
+            "digits": 50,
+            "document": {
+              "schemaVersion": 1,
+              "id": "0662F55F-2BEA-4FD9-8DBB-0E970A4BAFE0",
+              "revision": "7DC59766-78DB-4FAA-8BC5-A0F2F0464967",
+              "title": "Natural-language precision context",
+              "mode": "professional",
+              "blocks": [
+                {
+                  "id": "35D306E6-E87E-4D6D-849D-54C434316EF1",
+                  "kind": "expression",
+                  "title": "Definition",
+                  "source": "a=2",
+                  "enabled": true,
+                  "style": {
+                    "color": "#3264C8",
+                    "lineWidth": 2,
+                    "opacity": 1
+                  }
+                },
+                {
+                  "id": "9B421DF7-8C0B-47BA-8568-0D1DDC697390",
+                  "kind": "expression",
+                  "title": "Function",
+                  "source": "f(t)=a*t",
+                  "enabled": true,
+                  "style": {
+                    "color": "#3264C8",
+                    "lineWidth": 2,
+                    "opacity": 1
+                  }
+                }
+              ],
+              "variables": {},
+              "settings": {
+                "angleMode": "radians",
+                "precision": 50,
+                "xMin": -10,
+                "xMax": 10,
+                "yMin": -10,
+                "yMax": 10,
+                "zMin": -10,
+                "zMax": 10,
+                "showGrid": true
+              }
+            }
+          }
+        },
+        "rawResponse": {
+          "ok": true,
+          "result": {
+            "components": [
+              {
+                "converged": true,
+                "diagnostics": [
+                  "Finite quadrature error is an estimator; unobserved singularities or narrow features are not excluded."
+                ],
+                "estimatedError": 5.551115123125782e-18,
+                "evaluations": 167,
+                "lower": {
+                  "kind": "finite",
+                  "value": 0
+                },
+                "method": "shared finite adaptive Simpson with independent initial grids",
+                "refinements": [
+                  {
+                    "cutoff": 1,
+                    "estimatedError": 5.551115123125782e-18,
+                    "iteration": 0,
+                    "partialValue": 1,
+                    "tailEstimate": 0
+                  }
+                ],
+                "status": "converged",
+                "upper": {
+                  "kind": "finite",
+                  "value": 1
+                },
+                "value": 1
+              }
+            ],
+            "converged": true,
+            "diagnostics": [
+              "Error and tail values are numerical estimates, not rigorous global bounds or a proof of convergence.",
+              "Undetected remote mass, narrow features or oscillations can invalidate finite-sampling estimates; supply known interior breakpoints.",
+              "All one-sided components must converge independently. Opposite divergent parts are never canceled to report a Cauchy principal value."
+            ],
+            "estimatedError": 5.551115123125782e-18,
+            "evaluations": 167,
+            "isProven": false,
+            "lower": {
+              "kind": "finite",
+              "value": 0
+            },
+            "method": "independent component quadrature with finite-domain transformations and explicit tail estimates",
+            "status": "converged",
+            "upper": {
+              "kind": "finite",
+              "value": 1
+            },
+            "value": 1
+          }
+        },
+        "value": {
+          "components": [
+            {
+              "converged": true,
+              "diagnostics": [
+                "Finite quadrature error is an estimator; unobserved singularities or narrow features are not excluded."
+              ],
+              "estimatedError": 5.551115123125782e-18,
+              "evaluations": 167,
+              "lower": {
+                "kind": "finite",
+                "value": 0
+              },
+              "method": "shared finite adaptive Simpson with independent initial grids",
+              "refinements": [
+                {
+                  "cutoff": 1,
+                  "estimatedError": 5.551115123125782e-18,
+                  "iteration": 0,
+                  "partialValue": 1,
+                  "tailEstimate": 0
+                }
+              ],
+              "status": "converged",
+              "upper": {
+                "kind": "finite",
+                "value": 1
+              },
+              "value": 1
+            }
+          ],
+          "converged": true,
+          "diagnostics": [
+            "Error and tail values are numerical estimates, not rigorous global bounds or a proof of convergence.",
+            "Undetected remote mass, narrow features or oscillations can invalidate finite-sampling estimates; supply known interior breakpoints.",
+            "All one-sided components must converge independently. Opposite divergent parts are never canceled to report a Cauchy principal value."
+          ],
+          "estimatedError": 5.551115123125782e-18,
+          "evaluations": 167,
+          "isProven": false,
+          "lower": {
+            "kind": "finite",
+            "value": 0
+          },
+          "method": "independent component quadrature with finite-domain transformations and explicit tail estimates",
+          "status": "converged",
+          "upper": {
+            "kind": "finite",
+            "value": 1
+          },
+          "value": 1
+        },
+        "issues": []
+      },
+      "MCP": {
+        "request": {
+          "operation": "natural",
+          "arguments": {
+            "text": "integrate a*x from 0 to 1",
+            "digits": 50,
+            "document": {
+              "schemaVersion": 1,
+              "id": "0662F55F-2BEA-4FD9-8DBB-0E970A4BAFE0",
+              "revision": "7DC59766-78DB-4FAA-8BC5-A0F2F0464967",
+              "title": "Natural-language precision context",
+              "mode": "professional",
+              "blocks": [
+                {
+                  "id": "35D306E6-E87E-4D6D-849D-54C434316EF1",
+                  "kind": "expression",
+                  "title": "Definition",
+                  "source": "a=2",
+                  "enabled": true,
+                  "style": {
+                    "color": "#3264C8",
+                    "lineWidth": 2,
+                    "opacity": 1
+                  }
+                },
+                {
+                  "id": "9B421DF7-8C0B-47BA-8568-0D1DDC697390",
+                  "kind": "expression",
+                  "title": "Function",
+                  "source": "f(t)=a*t",
+                  "enabled": true,
+                  "style": {
+                    "color": "#3264C8",
+                    "lineWidth": 2,
+                    "opacity": 1
+                  }
+                }
+              ],
+              "variables": {},
+              "settings": {
+                "angleMode": "radians",
+                "precision": 50,
+                "xMin": -10,
+                "xMax": 10,
+                "yMin": -10,
+                "yMax": 10,
+                "zMin": -10,
+                "zMax": 10,
+                "showGrid": true
+              }
+            }
+          }
+        },
+        "rawResponse": {
+          "id": "integral-document-digits50",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"components\":[{\"converged\":true,\"diagnostics\":[\"Finite quadrature error is an estimator; unobserved singularities or narrow features are not excluded.\"],\"estimatedError\":5.551115123125782e-18,\"evaluations\":167,\"lower\":{\"kind\":\"finite\",\"value\":0},\"method\":\"shared finite adaptive Simpson with independent initial grids\",\"refinements\":[{\"cutoff\":1,\"estimatedError\":5.551115123125782e-18,\"iteration\":0,\"partialValue\":1,\"tailEstimate\":0}],\"status\":\"converged\",\"upper\":{\"kind\":\"finite\",\"value\":1},\"value\":1}],\"converged\":true,\"diagnostics\":[\"Error and tail values are numerical estimates, not rigorous global bounds or a proof of convergence.\",\"Undetected remote mass, narrow features or oscillations can invalidate finite-sampling estimates; supply known interior breakpoints.\",\"All one-sided components must converge independently. Opposite divergent parts are never canceled to report a Cauchy principal value.\"],\"estimatedError\":5.551115123125782e-18,\"evaluations\":167,\"isProven\":false,\"lower\":{\"kind\":\"finite\",\"value\":0},\"method\":\"independent component quadrature with finite-domain transformations and explicit tail estimates\",\"status\":\"converged\",\"upper\":{\"kind\":\"finite\",\"value\":1},\"value\":1}",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "components": [
+                {
+                  "converged": true,
+                  "diagnostics": [
+                    "Finite quadrature error is an estimator; unobserved singularities or narrow features are not excluded."
+                  ],
+                  "estimatedError": 5.551115123125782e-18,
+                  "evaluations": 167,
+                  "lower": {
+                    "kind": "finite",
+                    "value": 0
+                  },
+                  "method": "shared finite adaptive Simpson with independent initial grids",
+                  "refinements": [
+                    {
+                      "cutoff": 1,
+                      "estimatedError": 5.551115123125782e-18,
+                      "iteration": 0,
+                      "partialValue": 1,
+                      "tailEstimate": 0
+                    }
+                  ],
+                  "status": "converged",
+                  "upper": {
+                    "kind": "finite",
+                    "value": 1
+                  },
+                  "value": 1
+                }
+              ],
+              "converged": true,
+              "diagnostics": [
+                "Error and tail values are numerical estimates, not rigorous global bounds or a proof of convergence.",
+                "Undetected remote mass, narrow features or oscillations can invalidate finite-sampling estimates; supply known interior breakpoints.",
+                "All one-sided components must converge independently. Opposite divergent parts are never canceled to report a Cauchy principal value."
+              ],
+              "estimatedError": 5.551115123125782e-18,
+              "evaluations": 167,
+              "isProven": false,
+              "lower": {
+                "kind": "finite",
+                "value": 0
+              },
+              "method": "independent component quadrature with finite-domain transformations and explicit tail estimates",
+              "status": "converged",
+              "upper": {
+                "kind": "finite",
+                "value": 1
+              },
+              "value": 1
+            }
+          }
+        },
+        "value": {
+          "components": [
+            {
+              "converged": true,
+              "diagnostics": [
+                "Finite quadrature error is an estimator; unobserved singularities or narrow features are not excluded."
+              ],
+              "estimatedError": 5.551115123125782e-18,
+              "evaluations": 167,
+              "lower": {
+                "kind": "finite",
+                "value": 0
+              },
+              "method": "shared finite adaptive Simpson with independent initial grids",
+              "refinements": [
+                {
+                  "cutoff": 1,
+                  "estimatedError": 5.551115123125782e-18,
+                  "iteration": 0,
+                  "partialValue": 1,
+                  "tailEstimate": 0
+                }
+              ],
+              "status": "converged",
+              "upper": {
+                "kind": "finite",
+                "value": 1
+              },
+              "value": 1
+            }
+          ],
+          "converged": true,
+          "diagnostics": [
+            "Error and tail values are numerical estimates, not rigorous global bounds or a proof of convergence.",
+            "Undetected remote mass, narrow features or oscillations can invalidate finite-sampling estimates; supply known interior breakpoints.",
+            "All one-sided components must converge independently. Opposite divergent parts are never canceled to report a Cauchy principal value."
+          ],
+          "estimatedError": 5.551115123125782e-18,
+          "evaluations": 167,
+          "isProven": false,
+          "lower": {
+            "kind": "finite",
+            "value": 0
+          },
+          "method": "independent component quadrature with finite-domain transformations and explicit tail estimates",
+          "status": "converged",
+          "upper": {
+            "kind": "finite",
+            "value": 1
+          },
+          "value": 1
+        },
+        "issues": []
+      },
+      "agreementIssues": [],
+      "cliPassed": true,
+      "mcpPassed": true
+    },
+    {
+      "id": "solve-document-digits50",
+      "operation": "natural",
+      "arguments": {
+        "text": "solve x=a for x in [0, 4]",
+        "digits": 50
+      },
+      "expected": {
+        "kind": "solve",
+        "roots": [
+          2
+        ],
+        "exactRoots": [
+          "2"
+        ],
+        "isComplete": true,
+        "status": "finite"
+      },
+      "basis": "The unique solution to x=2 in [0,4] is exactly 2.",
+      "CLI": {
+        "request": {
+          "operation": "natural",
+          "arguments": {
+            "text": "solve x=a for x in [0, 4]",
+            "digits": 50,
+            "document": {
+              "schemaVersion": 1,
+              "id": "0662F55F-2BEA-4FD9-8DBB-0E970A4BAFE0",
+              "revision": "7DC59766-78DB-4FAA-8BC5-A0F2F0464967",
+              "title": "Natural-language precision context",
+              "mode": "professional",
+              "blocks": [
+                {
+                  "id": "35D306E6-E87E-4D6D-849D-54C434316EF1",
+                  "kind": "expression",
+                  "title": "Definition",
+                  "source": "a=2",
+                  "enabled": true,
+                  "style": {
+                    "color": "#3264C8",
+                    "lineWidth": 2,
+                    "opacity": 1
+                  }
+                },
+                {
+                  "id": "9B421DF7-8C0B-47BA-8568-0D1DDC697390",
+                  "kind": "expression",
+                  "title": "Function",
+                  "source": "f(t)=a*t",
+                  "enabled": true,
+                  "style": {
+                    "color": "#3264C8",
+                    "lineWidth": 2,
+                    "opacity": 1
+                  }
+                }
+              ],
+              "variables": {},
+              "settings": {
+                "angleMode": "radians",
+                "precision": 50,
+                "xMin": -10,
+                "xMax": 10,
+                "yMin": -10,
+                "yMax": 10,
+                "zMin": -10,
+                "zMax": 10,
+                "showGrid": true
+              }
+            }
+          }
+        },
+        "rawResponse": {
+          "ok": true,
+          "result": {
+            "exactExcludedPoints": [],
+            "exactRoots": [
+              "2"
+            ],
+            "excludedPoints": [],
+            "exclusionsAreComplete": true,
+            "isComplete": true,
+            "method": "rational polynomial isolation with original-domain validation",
+            "notes": [
+              "Real solutions within [0.0, 4.0].",
+              "Common factors at original denominator zeros are excluded algebraically, including irrational zeros.",
+              "Exact rational roots are verified by exact substitution in the original equation. roots contains binary64 display coordinates; distinct exact roots can share a coordinate, and evaluating a rounded coordinate near a pole may be unstable."
+            ],
+            "roots": [
+              2
+            ],
+            "status": "finite"
+          }
+        },
+        "value": {
+          "exactExcludedPoints": [],
+          "exactRoots": [
+            "2"
+          ],
+          "excludedPoints": [],
+          "exclusionsAreComplete": true,
+          "isComplete": true,
+          "method": "rational polynomial isolation with original-domain validation",
+          "notes": [
+            "Real solutions within [0.0, 4.0].",
+            "Common factors at original denominator zeros are excluded algebraically, including irrational zeros.",
+            "Exact rational roots are verified by exact substitution in the original equation. roots contains binary64 display coordinates; distinct exact roots can share a coordinate, and evaluating a rounded coordinate near a pole may be unstable."
+          ],
+          "roots": [
+            2
+          ],
+          "status": "finite"
+        },
+        "issues": []
+      },
+      "MCP": {
+        "request": {
+          "operation": "natural",
+          "arguments": {
+            "text": "solve x=a for x in [0, 4]",
+            "digits": 50,
+            "document": {
+              "schemaVersion": 1,
+              "id": "0662F55F-2BEA-4FD9-8DBB-0E970A4BAFE0",
+              "revision": "7DC59766-78DB-4FAA-8BC5-A0F2F0464967",
+              "title": "Natural-language precision context",
+              "mode": "professional",
+              "blocks": [
+                {
+                  "id": "35D306E6-E87E-4D6D-849D-54C434316EF1",
+                  "kind": "expression",
+                  "title": "Definition",
+                  "source": "a=2",
+                  "enabled": true,
+                  "style": {
+                    "color": "#3264C8",
+                    "lineWidth": 2,
+                    "opacity": 1
+                  }
+                },
+                {
+                  "id": "9B421DF7-8C0B-47BA-8568-0D1DDC697390",
+                  "kind": "expression",
+                  "title": "Function",
+                  "source": "f(t)=a*t",
+                  "enabled": true,
+                  "style": {
+                    "color": "#3264C8",
+                    "lineWidth": 2,
+                    "opacity": 1
+                  }
+                }
+              ],
+              "variables": {},
+              "settings": {
+                "angleMode": "radians",
+                "precision": 50,
+                "xMin": -10,
+                "xMax": 10,
+                "yMin": -10,
+                "yMax": 10,
+                "zMin": -10,
+                "zMax": 10,
+                "showGrid": true
+              }
+            }
+          }
+        },
+        "rawResponse": {
+          "id": "solve-document-digits50",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"exactExcludedPoints\":[],\"exactRoots\":[\"2\"],\"excludedPoints\":[],\"exclusionsAreComplete\":true,\"isComplete\":true,\"method\":\"rational polynomial isolation with original-domain validation\",\"notes\":[\"Real solutions within [0.0, 4.0].\",\"Common factors at original denominator zeros are excluded algebraically, including irrational zeros.\",\"Exact rational roots are verified by exact substitution in the original equation. roots contains binary64 display coordinates; distinct exact roots can share a coordinate, and evaluating a rounded coordinate near a pole may be unstable.\"],\"roots\":[2],\"status\":\"finite\"}",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "exactExcludedPoints": [],
+              "exactRoots": [
+                "2"
+              ],
+              "excludedPoints": [],
+              "exclusionsAreComplete": true,
+              "isComplete": true,
+              "method": "rational polynomial isolation with original-domain validation",
+              "notes": [
+                "Real solutions within [0.0, 4.0].",
+                "Common factors at original denominator zeros are excluded algebraically, including irrational zeros.",
+                "Exact rational roots are verified by exact substitution in the original equation. roots contains binary64 display coordinates; distinct exact roots can share a coordinate, and evaluating a rounded coordinate near a pole may be unstable."
+              ],
+              "roots": [
+                2
+              ],
+              "status": "finite"
+            }
+          }
+        },
+        "value": {
+          "exactExcludedPoints": [],
+          "exactRoots": [
+            "2"
+          ],
+          "excludedPoints": [],
+          "exclusionsAreComplete": true,
+          "isComplete": true,
+          "method": "rational polynomial isolation with original-domain validation",
+          "notes": [
+            "Real solutions within [0.0, 4.0].",
+            "Common factors at original denominator zeros are excluded algebraically, including irrational zeros.",
+            "Exact rational roots are verified by exact substitution in the original equation. roots contains binary64 display coordinates; distinct exact roots can share a coordinate, and evaluating a rounded coordinate near a pole may be unstable."
+          ],
+          "roots": [
+            2
+          ],
+          "status": "finite"
+        },
+        "issues": []
+      },
+      "agreementIssues": [],
+      "cliPassed": true,
+      "mcpPassed": true
+    },
+    {
+      "id": "integral-document-default",
+      "operation": "natural",
+      "arguments": {
+        "text": "integrate a*x from 0 to 1"
+      },
+      "expected": {
+        "kind": "integral",
+        "value": 1
+      },
+      "basis": "Same exact integral with the natural interface default precision policy.",
+      "CLI": {
+        "request": {
+          "operation": "natural",
+          "arguments": {
+            "text": "integrate a*x from 0 to 1",
+            "document": {
+              "schemaVersion": 1,
+              "id": "0662F55F-2BEA-4FD9-8DBB-0E970A4BAFE0",
+              "revision": "7DC59766-78DB-4FAA-8BC5-A0F2F0464967",
+              "title": "Natural-language precision context",
+              "mode": "professional",
+              "blocks": [
+                {
+                  "id": "35D306E6-E87E-4D6D-849D-54C434316EF1",
+                  "kind": "expression",
+                  "title": "Definition",
+                  "source": "a=2",
+                  "enabled": true,
+                  "style": {
+                    "color": "#3264C8",
+                    "lineWidth": 2,
+                    "opacity": 1
+                  }
+                },
+                {
+                  "id": "9B421DF7-8C0B-47BA-8568-0D1DDC697390",
+                  "kind": "expression",
+                  "title": "Function",
+                  "source": "f(t)=a*t",
+                  "enabled": true,
+                  "style": {
+                    "color": "#3264C8",
+                    "lineWidth": 2,
+                    "opacity": 1
+                  }
+                }
+              ],
+              "variables": {},
+              "settings": {
+                "angleMode": "radians",
+                "precision": 50,
+                "xMin": -10,
+                "xMax": 10,
+                "yMin": -10,
+                "yMax": 10,
+                "zMin": -10,
+                "zMax": 10,
+                "showGrid": true
+              }
+            }
+          }
+        },
+        "rawResponse": {
+          "ok": true,
+          "result": {
+            "components": [
+              {
+                "converged": true,
+                "diagnostics": [
+                  "Finite quadrature error is an estimator; unobserved singularities or narrow features are not excluded."
+                ],
+                "estimatedError": 5.551115123125782e-18,
+                "evaluations": 167,
+                "lower": {
+                  "kind": "finite",
+                  "value": 0
+                },
+                "method": "shared finite adaptive Simpson with independent initial grids",
+                "refinements": [
+                  {
+                    "cutoff": 1,
+                    "estimatedError": 5.551115123125782e-18,
+                    "iteration": 0,
+                    "partialValue": 1,
+                    "tailEstimate": 0
+                  }
+                ],
+                "status": "converged",
+                "upper": {
+                  "kind": "finite",
+                  "value": 1
+                },
+                "value": 1
+              }
+            ],
+            "converged": true,
+            "diagnostics": [
+              "Error and tail values are numerical estimates, not rigorous global bounds or a proof of convergence.",
+              "Undetected remote mass, narrow features or oscillations can invalidate finite-sampling estimates; supply known interior breakpoints.",
+              "All one-sided components must converge independently. Opposite divergent parts are never canceled to report a Cauchy principal value."
+            ],
+            "estimatedError": 5.551115123125782e-18,
+            "evaluations": 167,
+            "isProven": false,
+            "lower": {
+              "kind": "finite",
+              "value": 0
+            },
+            "method": "independent component quadrature with finite-domain transformations and explicit tail estimates",
+            "status": "converged",
+            "upper": {
+              "kind": "finite",
+              "value": 1
+            },
+            "value": 1
+          }
+        },
+        "value": {
+          "components": [
+            {
+              "converged": true,
+              "diagnostics": [
+                "Finite quadrature error is an estimator; unobserved singularities or narrow features are not excluded."
+              ],
+              "estimatedError": 5.551115123125782e-18,
+              "evaluations": 167,
+              "lower": {
+                "kind": "finite",
+                "value": 0
+              },
+              "method": "shared finite adaptive Simpson with independent initial grids",
+              "refinements": [
+                {
+                  "cutoff": 1,
+                  "estimatedError": 5.551115123125782e-18,
+                  "iteration": 0,
+                  "partialValue": 1,
+                  "tailEstimate": 0
+                }
+              ],
+              "status": "converged",
+              "upper": {
+                "kind": "finite",
+                "value": 1
+              },
+              "value": 1
+            }
+          ],
+          "converged": true,
+          "diagnostics": [
+            "Error and tail values are numerical estimates, not rigorous global bounds or a proof of convergence.",
+            "Undetected remote mass, narrow features or oscillations can invalidate finite-sampling estimates; supply known interior breakpoints.",
+            "All one-sided components must converge independently. Opposite divergent parts are never canceled to report a Cauchy principal value."
+          ],
+          "estimatedError": 5.551115123125782e-18,
+          "evaluations": 167,
+          "isProven": false,
+          "lower": {
+            "kind": "finite",
+            "value": 0
+          },
+          "method": "independent component quadrature with finite-domain transformations and explicit tail estimates",
+          "status": "converged",
+          "upper": {
+            "kind": "finite",
+            "value": 1
+          },
+          "value": 1
+        },
+        "issues": []
+      },
+      "MCP": {
+        "request": {
+          "operation": "natural",
+          "arguments": {
+            "text": "integrate a*x from 0 to 1",
+            "document": {
+              "schemaVersion": 1,
+              "id": "0662F55F-2BEA-4FD9-8DBB-0E970A4BAFE0",
+              "revision": "7DC59766-78DB-4FAA-8BC5-A0F2F0464967",
+              "title": "Natural-language precision context",
+              "mode": "professional",
+              "blocks": [
+                {
+                  "id": "35D306E6-E87E-4D6D-849D-54C434316EF1",
+                  "kind": "expression",
+                  "title": "Definition",
+                  "source": "a=2",
+                  "enabled": true,
+                  "style": {
+                    "color": "#3264C8",
+                    "lineWidth": 2,
+                    "opacity": 1
+                  }
+                },
+                {
+                  "id": "9B421DF7-8C0B-47BA-8568-0D1DDC697390",
+                  "kind": "expression",
+                  "title": "Function",
+                  "source": "f(t)=a*t",
+                  "enabled": true,
+                  "style": {
+                    "color": "#3264C8",
+                    "lineWidth": 2,
+                    "opacity": 1
+                  }
+                }
+              ],
+              "variables": {},
+              "settings": {
+                "angleMode": "radians",
+                "precision": 50,
+                "xMin": -10,
+                "xMax": 10,
+                "yMin": -10,
+                "yMax": 10,
+                "zMin": -10,
+                "zMax": 10,
+                "showGrid": true
+              }
+            }
+          }
+        },
+        "rawResponse": {
+          "id": "integral-document-default",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"components\":[{\"converged\":true,\"diagnostics\":[\"Finite quadrature error is an estimator; unobserved singularities or narrow features are not excluded.\"],\"estimatedError\":5.551115123125782e-18,\"evaluations\":167,\"lower\":{\"kind\":\"finite\",\"value\":0},\"method\":\"shared finite adaptive Simpson with independent initial grids\",\"refinements\":[{\"cutoff\":1,\"estimatedError\":5.551115123125782e-18,\"iteration\":0,\"partialValue\":1,\"tailEstimate\":0}],\"status\":\"converged\",\"upper\":{\"kind\":\"finite\",\"value\":1},\"value\":1}],\"converged\":true,\"diagnostics\":[\"Error and tail values are numerical estimates, not rigorous global bounds or a proof of convergence.\",\"Undetected remote mass, narrow features or oscillations can invalidate finite-sampling estimates; supply known interior breakpoints.\",\"All one-sided components must converge independently. Opposite divergent parts are never canceled to report a Cauchy principal value.\"],\"estimatedError\":5.551115123125782e-18,\"evaluations\":167,\"isProven\":false,\"lower\":{\"kind\":\"finite\",\"value\":0},\"method\":\"independent component quadrature with finite-domain transformations and explicit tail estimates\",\"status\":\"converged\",\"upper\":{\"kind\":\"finite\",\"value\":1},\"value\":1}",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "components": [
+                {
+                  "converged": true,
+                  "diagnostics": [
+                    "Finite quadrature error is an estimator; unobserved singularities or narrow features are not excluded."
+                  ],
+                  "estimatedError": 5.551115123125782e-18,
+                  "evaluations": 167,
+                  "lower": {
+                    "kind": "finite",
+                    "value": 0
+                  },
+                  "method": "shared finite adaptive Simpson with independent initial grids",
+                  "refinements": [
+                    {
+                      "cutoff": 1,
+                      "estimatedError": 5.551115123125782e-18,
+                      "iteration": 0,
+                      "partialValue": 1,
+                      "tailEstimate": 0
+                    }
+                  ],
+                  "status": "converged",
+                  "upper": {
+                    "kind": "finite",
+                    "value": 1
+                  },
+                  "value": 1
+                }
+              ],
+              "converged": true,
+              "diagnostics": [
+                "Error and tail values are numerical estimates, not rigorous global bounds or a proof of convergence.",
+                "Undetected remote mass, narrow features or oscillations can invalidate finite-sampling estimates; supply known interior breakpoints.",
+                "All one-sided components must converge independently. Opposite divergent parts are never canceled to report a Cauchy principal value."
+              ],
+              "estimatedError": 5.551115123125782e-18,
+              "evaluations": 167,
+              "isProven": false,
+              "lower": {
+                "kind": "finite",
+                "value": 0
+              },
+              "method": "independent component quadrature with finite-domain transformations and explicit tail estimates",
+              "status": "converged",
+              "upper": {
+                "kind": "finite",
+                "value": 1
+              },
+              "value": 1
+            }
+          }
+        },
+        "value": {
+          "components": [
+            {
+              "converged": true,
+              "diagnostics": [
+                "Finite quadrature error is an estimator; unobserved singularities or narrow features are not excluded."
+              ],
+              "estimatedError": 5.551115123125782e-18,
+              "evaluations": 167,
+              "lower": {
+                "kind": "finite",
+                "value": 0
+              },
+              "method": "shared finite adaptive Simpson with independent initial grids",
+              "refinements": [
+                {
+                  "cutoff": 1,
+                  "estimatedError": 5.551115123125782e-18,
+                  "iteration": 0,
+                  "partialValue": 1,
+                  "tailEstimate": 0
+                }
+              ],
+              "status": "converged",
+              "upper": {
+                "kind": "finite",
+                "value": 1
+              },
+              "value": 1
+            }
+          ],
+          "converged": true,
+          "diagnostics": [
+            "Error and tail values are numerical estimates, not rigorous global bounds or a proof of convergence.",
+            "Undetected remote mass, narrow features or oscillations can invalidate finite-sampling estimates; supply known interior breakpoints.",
+            "All one-sided components must converge independently. Opposite divergent parts are never canceled to report a Cauchy principal value."
+          ],
+          "estimatedError": 5.551115123125782e-18,
+          "evaluations": 167,
+          "isProven": false,
+          "lower": {
+            "kind": "finite",
+            "value": 0
+          },
+          "method": "independent component quadrature with finite-domain transformations and explicit tail estimates",
+          "status": "converged",
+          "upper": {
+            "kind": "finite",
+            "value": 1
+          },
+          "value": 1
+        },
+        "issues": []
+      },
+      "agreementIssues": [],
+      "cliPassed": true,
+      "mcpPassed": true
+    },
+    {
+      "id": "solve-document-default",
+      "operation": "natural",
+      "arguments": {
+        "text": "solve x=a for x in [0, 4]"
+      },
+      "expected": {
+        "kind": "solve",
+        "roots": [
+          2
+        ],
+        "exactRoots": [
+          "2"
+        ],
+        "isComplete": true,
+        "status": "finite"
+      },
+      "basis": "Same original-domain linear equation with no precision override.",
+      "CLI": {
+        "request": {
+          "operation": "natural",
+          "arguments": {
+            "text": "solve x=a for x in [0, 4]",
+            "document": {
+              "schemaVersion": 1,
+              "id": "0662F55F-2BEA-4FD9-8DBB-0E970A4BAFE0",
+              "revision": "7DC59766-78DB-4FAA-8BC5-A0F2F0464967",
+              "title": "Natural-language precision context",
+              "mode": "professional",
+              "blocks": [
+                {
+                  "id": "35D306E6-E87E-4D6D-849D-54C434316EF1",
+                  "kind": "expression",
+                  "title": "Definition",
+                  "source": "a=2",
+                  "enabled": true,
+                  "style": {
+                    "color": "#3264C8",
+                    "lineWidth": 2,
+                    "opacity": 1
+                  }
+                },
+                {
+                  "id": "9B421DF7-8C0B-47BA-8568-0D1DDC697390",
+                  "kind": "expression",
+                  "title": "Function",
+                  "source": "f(t)=a*t",
+                  "enabled": true,
+                  "style": {
+                    "color": "#3264C8",
+                    "lineWidth": 2,
+                    "opacity": 1
+                  }
+                }
+              ],
+              "variables": {},
+              "settings": {
+                "angleMode": "radians",
+                "precision": 50,
+                "xMin": -10,
+                "xMax": 10,
+                "yMin": -10,
+                "yMax": 10,
+                "zMin": -10,
+                "zMax": 10,
+                "showGrid": true
+              }
+            }
+          }
+        },
+        "rawResponse": {
+          "ok": true,
+          "result": {
+            "exactExcludedPoints": [],
+            "exactRoots": [
+              "2"
+            ],
+            "excludedPoints": [],
+            "exclusionsAreComplete": true,
+            "isComplete": true,
+            "method": "rational polynomial isolation with original-domain validation",
+            "notes": [
+              "Real solutions within [0.0, 4.0].",
+              "Common factors at original denominator zeros are excluded algebraically, including irrational zeros.",
+              "Exact rational roots are verified by exact substitution in the original equation. roots contains binary64 display coordinates; distinct exact roots can share a coordinate, and evaluating a rounded coordinate near a pole may be unstable."
+            ],
+            "roots": [
+              2
+            ],
+            "status": "finite"
+          }
+        },
+        "value": {
+          "exactExcludedPoints": [],
+          "exactRoots": [
+            "2"
+          ],
+          "excludedPoints": [],
+          "exclusionsAreComplete": true,
+          "isComplete": true,
+          "method": "rational polynomial isolation with original-domain validation",
+          "notes": [
+            "Real solutions within [0.0, 4.0].",
+            "Common factors at original denominator zeros are excluded algebraically, including irrational zeros.",
+            "Exact rational roots are verified by exact substitution in the original equation. roots contains binary64 display coordinates; distinct exact roots can share a coordinate, and evaluating a rounded coordinate near a pole may be unstable."
+          ],
+          "roots": [
+            2
+          ],
+          "status": "finite"
+        },
+        "issues": []
+      },
+      "MCP": {
+        "request": {
+          "operation": "natural",
+          "arguments": {
+            "text": "solve x=a for x in [0, 4]",
+            "document": {
+              "schemaVersion": 1,
+              "id": "0662F55F-2BEA-4FD9-8DBB-0E970A4BAFE0",
+              "revision": "7DC59766-78DB-4FAA-8BC5-A0F2F0464967",
+              "title": "Natural-language precision context",
+              "mode": "professional",
+              "blocks": [
+                {
+                  "id": "35D306E6-E87E-4D6D-849D-54C434316EF1",
+                  "kind": "expression",
+                  "title": "Definition",
+                  "source": "a=2",
+                  "enabled": true,
+                  "style": {
+                    "color": "#3264C8",
+                    "lineWidth": 2,
+                    "opacity": 1
+                  }
+                },
+                {
+                  "id": "9B421DF7-8C0B-47BA-8568-0D1DDC697390",
+                  "kind": "expression",
+                  "title": "Function",
+                  "source": "f(t)=a*t",
+                  "enabled": true,
+                  "style": {
+                    "color": "#3264C8",
+                    "lineWidth": 2,
+                    "opacity": 1
+                  }
+                }
+              ],
+              "variables": {},
+              "settings": {
+                "angleMode": "radians",
+                "precision": 50,
+                "xMin": -10,
+                "xMax": 10,
+                "yMin": -10,
+                "yMax": 10,
+                "zMin": -10,
+                "zMax": 10,
+                "showGrid": true
+              }
+            }
+          }
+        },
+        "rawResponse": {
+          "id": "solve-document-default",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"exactExcludedPoints\":[],\"exactRoots\":[\"2\"],\"excludedPoints\":[],\"exclusionsAreComplete\":true,\"isComplete\":true,\"method\":\"rational polynomial isolation with original-domain validation\",\"notes\":[\"Real solutions within [0.0, 4.0].\",\"Common factors at original denominator zeros are excluded algebraically, including irrational zeros.\",\"Exact rational roots are verified by exact substitution in the original equation. roots contains binary64 display coordinates; distinct exact roots can share a coordinate, and evaluating a rounded coordinate near a pole may be unstable.\"],\"roots\":[2],\"status\":\"finite\"}",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "exactExcludedPoints": [],
+              "exactRoots": [
+                "2"
+              ],
+              "excludedPoints": [],
+              "exclusionsAreComplete": true,
+              "isComplete": true,
+              "method": "rational polynomial isolation with original-domain validation",
+              "notes": [
+                "Real solutions within [0.0, 4.0].",
+                "Common factors at original denominator zeros are excluded algebraically, including irrational zeros.",
+                "Exact rational roots are verified by exact substitution in the original equation. roots contains binary64 display coordinates; distinct exact roots can share a coordinate, and evaluating a rounded coordinate near a pole may be unstable."
+              ],
+              "roots": [
+                2
+              ],
+              "status": "finite"
+            }
+          }
+        },
+        "value": {
+          "exactExcludedPoints": [],
+          "exactRoots": [
+            "2"
+          ],
+          "excludedPoints": [],
+          "exclusionsAreComplete": true,
+          "isComplete": true,
+          "method": "rational polynomial isolation with original-domain validation",
+          "notes": [
+            "Real solutions within [0.0, 4.0].",
+            "Common factors at original denominator zeros are excluded algebraically, including irrational zeros.",
+            "Exact rational roots are verified by exact substitution in the original equation. roots contains binary64 display coordinates; distinct exact roots can share a coordinate, and evaluating a rounded coordinate near a pole may be unstable."
+          ],
+          "roots": [
+            2
+          ],
+          "status": "finite"
+        },
+        "issues": []
+      },
+      "agreementIssues": [],
+      "cliPassed": true,
+      "mcpPassed": true
+    },
+    {
+      "id": "integral-direct-control",
+      "operation": "integrate.improper",
+      "arguments": {
+        "expression": "a*x",
+        "variable": "x",
+        "lower": 0,
+        "upper": 1
+      },
+      "expected": {
+        "kind": "integral",
+        "value": 1
+      },
+      "basis": "Direct shared-operation control uses the same inline document.",
+      "CLI": {
+        "request": {
+          "operation": "integrate.improper",
+          "arguments": {
+            "expression": "a*x",
+            "variable": "x",
+            "lower": 0,
+            "upper": 1,
+            "document": {
+              "schemaVersion": 1,
+              "id": "0662F55F-2BEA-4FD9-8DBB-0E970A4BAFE0",
+              "revision": "7DC59766-78DB-4FAA-8BC5-A0F2F0464967",
+              "title": "Natural-language precision context",
+              "mode": "professional",
+              "blocks": [
+                {
+                  "id": "35D306E6-E87E-4D6D-849D-54C434316EF1",
+                  "kind": "expression",
+                  "title": "Definition",
+                  "source": "a=2",
+                  "enabled": true,
+                  "style": {
+                    "color": "#3264C8",
+                    "lineWidth": 2,
+                    "opacity": 1
+                  }
+                },
+                {
+                  "id": "9B421DF7-8C0B-47BA-8568-0D1DDC697390",
+                  "kind": "expression",
+                  "title": "Function",
+                  "source": "f(t)=a*t",
+                  "enabled": true,
+                  "style": {
+                    "color": "#3264C8",
+                    "lineWidth": 2,
+                    "opacity": 1
+                  }
+                }
+              ],
+              "variables": {},
+              "settings": {
+                "angleMode": "radians",
+                "precision": 50,
+                "xMin": -10,
+                "xMax": 10,
+                "yMin": -10,
+                "yMax": 10,
+                "zMin": -10,
+                "zMax": 10,
+                "showGrid": true
+              }
+            }
+          }
+        },
+        "rawResponse": {
+          "ok": true,
+          "result": {
+            "components": [
+              {
+                "converged": true,
+                "diagnostics": [
+                  "Finite quadrature error is an estimator; unobserved singularities or narrow features are not excluded."
+                ],
+                "estimatedError": 5.551115123125782e-18,
+                "evaluations": 167,
+                "lower": {
+                  "kind": "finite",
+                  "value": 0
+                },
+                "method": "shared finite adaptive Simpson with independent initial grids",
+                "refinements": [
+                  {
+                    "cutoff": 1,
+                    "estimatedError": 5.551115123125782e-18,
+                    "iteration": 0,
+                    "partialValue": 1,
+                    "tailEstimate": 0
+                  }
+                ],
+                "status": "converged",
+                "upper": {
+                  "kind": "finite",
+                  "value": 1
+                },
+                "value": 1
+              }
+            ],
+            "converged": true,
+            "diagnostics": [
+              "Error and tail values are numerical estimates, not rigorous global bounds or a proof of convergence.",
+              "Undetected remote mass, narrow features or oscillations can invalidate finite-sampling estimates; supply known interior breakpoints.",
+              "All one-sided components must converge independently. Opposite divergent parts are never canceled to report a Cauchy principal value."
+            ],
+            "estimatedError": 5.551115123125782e-18,
+            "evaluations": 167,
+            "isProven": false,
+            "lower": {
+              "kind": "finite",
+              "value": 0
+            },
+            "method": "independent component quadrature with finite-domain transformations and explicit tail estimates",
+            "status": "converged",
+            "upper": {
+              "kind": "finite",
+              "value": 1
+            },
+            "value": 1
+          }
+        },
+        "value": {
+          "components": [
+            {
+              "converged": true,
+              "diagnostics": [
+                "Finite quadrature error is an estimator; unobserved singularities or narrow features are not excluded."
+              ],
+              "estimatedError": 5.551115123125782e-18,
+              "evaluations": 167,
+              "lower": {
+                "kind": "finite",
+                "value": 0
+              },
+              "method": "shared finite adaptive Simpson with independent initial grids",
+              "refinements": [
+                {
+                  "cutoff": 1,
+                  "estimatedError": 5.551115123125782e-18,
+                  "iteration": 0,
+                  "partialValue": 1,
+                  "tailEstimate": 0
+                }
+              ],
+              "status": "converged",
+              "upper": {
+                "kind": "finite",
+                "value": 1
+              },
+              "value": 1
+            }
+          ],
+          "converged": true,
+          "diagnostics": [
+            "Error and tail values are numerical estimates, not rigorous global bounds or a proof of convergence.",
+            "Undetected remote mass, narrow features or oscillations can invalidate finite-sampling estimates; supply known interior breakpoints.",
+            "All one-sided components must converge independently. Opposite divergent parts are never canceled to report a Cauchy principal value."
+          ],
+          "estimatedError": 5.551115123125782e-18,
+          "evaluations": 167,
+          "isProven": false,
+          "lower": {
+            "kind": "finite",
+            "value": 0
+          },
+          "method": "independent component quadrature with finite-domain transformations and explicit tail estimates",
+          "status": "converged",
+          "upper": {
+            "kind": "finite",
+            "value": 1
+          },
+          "value": 1
+        },
+        "issues": []
+      },
+      "MCP": {
+        "request": {
+          "operation": "integrate.improper",
+          "arguments": {
+            "expression": "a*x",
+            "variable": "x",
+            "lower": 0,
+            "upper": 1,
+            "document": {
+              "schemaVersion": 1,
+              "id": "0662F55F-2BEA-4FD9-8DBB-0E970A4BAFE0",
+              "revision": "7DC59766-78DB-4FAA-8BC5-A0F2F0464967",
+              "title": "Natural-language precision context",
+              "mode": "professional",
+              "blocks": [
+                {
+                  "id": "35D306E6-E87E-4D6D-849D-54C434316EF1",
+                  "kind": "expression",
+                  "title": "Definition",
+                  "source": "a=2",
+                  "enabled": true,
+                  "style": {
+                    "color": "#3264C8",
+                    "lineWidth": 2,
+                    "opacity": 1
+                  }
+                },
+                {
+                  "id": "9B421DF7-8C0B-47BA-8568-0D1DDC697390",
+                  "kind": "expression",
+                  "title": "Function",
+                  "source": "f(t)=a*t",
+                  "enabled": true,
+                  "style": {
+                    "color": "#3264C8",
+                    "lineWidth": 2,
+                    "opacity": 1
+                  }
+                }
+              ],
+              "variables": {},
+              "settings": {
+                "angleMode": "radians",
+                "precision": 50,
+                "xMin": -10,
+                "xMax": 10,
+                "yMin": -10,
+                "yMax": 10,
+                "zMin": -10,
+                "zMax": 10,
+                "showGrid": true
+              }
+            }
+          }
+        },
+        "rawResponse": {
+          "id": "integral-direct-control",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"components\":[{\"converged\":true,\"diagnostics\":[\"Finite quadrature error is an estimator; unobserved singularities or narrow features are not excluded.\"],\"estimatedError\":5.551115123125782e-18,\"evaluations\":167,\"lower\":{\"kind\":\"finite\",\"value\":0},\"method\":\"shared finite adaptive Simpson with independent initial grids\",\"refinements\":[{\"cutoff\":1,\"estimatedError\":5.551115123125782e-18,\"iteration\":0,\"partialValue\":1,\"tailEstimate\":0}],\"status\":\"converged\",\"upper\":{\"kind\":\"finite\",\"value\":1},\"value\":1}],\"converged\":true,\"diagnostics\":[\"Error and tail values are numerical estimates, not rigorous global bounds or a proof of convergence.\",\"Undetected remote mass, narrow features or oscillations can invalidate finite-sampling estimates; supply known interior breakpoints.\",\"All one-sided components must converge independently. Opposite divergent parts are never canceled to report a Cauchy principal value.\"],\"estimatedError\":5.551115123125782e-18,\"evaluations\":167,\"isProven\":false,\"lower\":{\"kind\":\"finite\",\"value\":0},\"method\":\"independent component quadrature with finite-domain transformations and explicit tail estimates\",\"status\":\"converged\",\"upper\":{\"kind\":\"finite\",\"value\":1},\"value\":1}",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "components": [
+                {
+                  "converged": true,
+                  "diagnostics": [
+                    "Finite quadrature error is an estimator; unobserved singularities or narrow features are not excluded."
+                  ],
+                  "estimatedError": 5.551115123125782e-18,
+                  "evaluations": 167,
+                  "lower": {
+                    "kind": "finite",
+                    "value": 0
+                  },
+                  "method": "shared finite adaptive Simpson with independent initial grids",
+                  "refinements": [
+                    {
+                      "cutoff": 1,
+                      "estimatedError": 5.551115123125782e-18,
+                      "iteration": 0,
+                      "partialValue": 1,
+                      "tailEstimate": 0
+                    }
+                  ],
+                  "status": "converged",
+                  "upper": {
+                    "kind": "finite",
+                    "value": 1
+                  },
+                  "value": 1
+                }
+              ],
+              "converged": true,
+              "diagnostics": [
+                "Error and tail values are numerical estimates, not rigorous global bounds or a proof of convergence.",
+                "Undetected remote mass, narrow features or oscillations can invalidate finite-sampling estimates; supply known interior breakpoints.",
+                "All one-sided components must converge independently. Opposite divergent parts are never canceled to report a Cauchy principal value."
+              ],
+              "estimatedError": 5.551115123125782e-18,
+              "evaluations": 167,
+              "isProven": false,
+              "lower": {
+                "kind": "finite",
+                "value": 0
+              },
+              "method": "independent component quadrature with finite-domain transformations and explicit tail estimates",
+              "status": "converged",
+              "upper": {
+                "kind": "finite",
+                "value": 1
+              },
+              "value": 1
+            }
+          }
+        },
+        "value": {
+          "components": [
+            {
+              "converged": true,
+              "diagnostics": [
+                "Finite quadrature error is an estimator; unobserved singularities or narrow features are not excluded."
+              ],
+              "estimatedError": 5.551115123125782e-18,
+              "evaluations": 167,
+              "lower": {
+                "kind": "finite",
+                "value": 0
+              },
+              "method": "shared finite adaptive Simpson with independent initial grids",
+              "refinements": [
+                {
+                  "cutoff": 1,
+                  "estimatedError": 5.551115123125782e-18,
+                  "iteration": 0,
+                  "partialValue": 1,
+                  "tailEstimate": 0
+                }
+              ],
+              "status": "converged",
+              "upper": {
+                "kind": "finite",
+                "value": 1
+              },
+              "value": 1
+            }
+          ],
+          "converged": true,
+          "diagnostics": [
+            "Error and tail values are numerical estimates, not rigorous global bounds or a proof of convergence.",
+            "Undetected remote mass, narrow features or oscillations can invalidate finite-sampling estimates; supply known interior breakpoints.",
+            "All one-sided components must converge independently. Opposite divergent parts are never canceled to report a Cauchy principal value."
+          ],
+          "estimatedError": 5.551115123125782e-18,
+          "evaluations": 167,
+          "isProven": false,
+          "lower": {
+            "kind": "finite",
+            "value": 0
+          },
+          "method": "independent component quadrature with finite-domain transformations and explicit tail estimates",
+          "status": "converged",
+          "upper": {
+            "kind": "finite",
+            "value": 1
+          },
+          "value": 1
+        },
+        "issues": []
+      },
+      "agreementIssues": [],
+      "cliPassed": true,
+      "mcpPassed": true
+    },
+    {
+      "id": "solve-direct-control",
+      "operation": "solve",
+      "arguments": {
+        "expression": "x=a",
+        "variable": "x",
+        "lower": 0,
+        "upper": 4
+      },
+      "expected": {
+        "kind": "solve",
+        "roots": [
+          2
+        ],
+        "exactRoots": [
+          "2"
+        ],
+        "isComplete": true,
+        "status": "finite"
+      },
+      "basis": "Direct shared-operation control uses the same inline document.",
+      "CLI": {
+        "request": {
+          "operation": "solve",
+          "arguments": {
+            "expression": "x=a",
+            "variable": "x",
+            "lower": 0,
+            "upper": 4,
+            "document": {
+              "schemaVersion": 1,
+              "id": "0662F55F-2BEA-4FD9-8DBB-0E970A4BAFE0",
+              "revision": "7DC59766-78DB-4FAA-8BC5-A0F2F0464967",
+              "title": "Natural-language precision context",
+              "mode": "professional",
+              "blocks": [
+                {
+                  "id": "35D306E6-E87E-4D6D-849D-54C434316EF1",
+                  "kind": "expression",
+                  "title": "Definition",
+                  "source": "a=2",
+                  "enabled": true,
+                  "style": {
+                    "color": "#3264C8",
+                    "lineWidth": 2,
+                    "opacity": 1
+                  }
+                },
+                {
+                  "id": "9B421DF7-8C0B-47BA-8568-0D1DDC697390",
+                  "kind": "expression",
+                  "title": "Function",
+                  "source": "f(t)=a*t",
+                  "enabled": true,
+                  "style": {
+                    "color": "#3264C8",
+                    "lineWidth": 2,
+                    "opacity": 1
+                  }
+                }
+              ],
+              "variables": {},
+              "settings": {
+                "angleMode": "radians",
+                "precision": 50,
+                "xMin": -10,
+                "xMax": 10,
+                "yMin": -10,
+                "yMax": 10,
+                "zMin": -10,
+                "zMax": 10,
+                "showGrid": true
+              }
+            }
+          }
+        },
+        "rawResponse": {
+          "ok": true,
+          "result": {
+            "exactExcludedPoints": [],
+            "exactRoots": [
+              "2"
+            ],
+            "excludedPoints": [],
+            "exclusionsAreComplete": true,
+            "isComplete": true,
+            "method": "rational polynomial isolation with original-domain validation",
+            "notes": [
+              "Real solutions within [0.0, 4.0].",
+              "Common factors at original denominator zeros are excluded algebraically, including irrational zeros.",
+              "Exact rational roots are verified by exact substitution in the original equation. roots contains binary64 display coordinates; distinct exact roots can share a coordinate, and evaluating a rounded coordinate near a pole may be unstable."
+            ],
+            "roots": [
+              2
+            ],
+            "status": "finite"
+          }
+        },
+        "value": {
+          "exactExcludedPoints": [],
+          "exactRoots": [
+            "2"
+          ],
+          "excludedPoints": [],
+          "exclusionsAreComplete": true,
+          "isComplete": true,
+          "method": "rational polynomial isolation with original-domain validation",
+          "notes": [
+            "Real solutions within [0.0, 4.0].",
+            "Common factors at original denominator zeros are excluded algebraically, including irrational zeros.",
+            "Exact rational roots are verified by exact substitution in the original equation. roots contains binary64 display coordinates; distinct exact roots can share a coordinate, and evaluating a rounded coordinate near a pole may be unstable."
+          ],
+          "roots": [
+            2
+          ],
+          "status": "finite"
+        },
+        "issues": []
+      },
+      "MCP": {
+        "request": {
+          "operation": "solve",
+          "arguments": {
+            "expression": "x=a",
+            "variable": "x",
+            "lower": 0,
+            "upper": 4,
+            "document": {
+              "schemaVersion": 1,
+              "id": "0662F55F-2BEA-4FD9-8DBB-0E970A4BAFE0",
+              "revision": "7DC59766-78DB-4FAA-8BC5-A0F2F0464967",
+              "title": "Natural-language precision context",
+              "mode": "professional",
+              "blocks": [
+                {
+                  "id": "35D306E6-E87E-4D6D-849D-54C434316EF1",
+                  "kind": "expression",
+                  "title": "Definition",
+                  "source": "a=2",
+                  "enabled": true,
+                  "style": {
+                    "color": "#3264C8",
+                    "lineWidth": 2,
+                    "opacity": 1
+                  }
+                },
+                {
+                  "id": "9B421DF7-8C0B-47BA-8568-0D1DDC697390",
+                  "kind": "expression",
+                  "title": "Function",
+                  "source": "f(t)=a*t",
+                  "enabled": true,
+                  "style": {
+                    "color": "#3264C8",
+                    "lineWidth": 2,
+                    "opacity": 1
+                  }
+                }
+              ],
+              "variables": {},
+              "settings": {
+                "angleMode": "radians",
+                "precision": 50,
+                "xMin": -10,
+                "xMax": 10,
+                "yMin": -10,
+                "yMax": 10,
+                "zMin": -10,
+                "zMax": 10,
+                "showGrid": true
+              }
+            }
+          }
+        },
+        "rawResponse": {
+          "id": "solve-direct-control",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"exactExcludedPoints\":[],\"exactRoots\":[\"2\"],\"excludedPoints\":[],\"exclusionsAreComplete\":true,\"isComplete\":true,\"method\":\"rational polynomial isolation with original-domain validation\",\"notes\":[\"Real solutions within [0.0, 4.0].\",\"Common factors at original denominator zeros are excluded algebraically, including irrational zeros.\",\"Exact rational roots are verified by exact substitution in the original equation. roots contains binary64 display coordinates; distinct exact roots can share a coordinate, and evaluating a rounded coordinate near a pole may be unstable.\"],\"roots\":[2],\"status\":\"finite\"}",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "exactExcludedPoints": [],
+              "exactRoots": [
+                "2"
+              ],
+              "excludedPoints": [],
+              "exclusionsAreComplete": true,
+              "isComplete": true,
+              "method": "rational polynomial isolation with original-domain validation",
+              "notes": [
+                "Real solutions within [0.0, 4.0].",
+                "Common factors at original denominator zeros are excluded algebraically, including irrational zeros.",
+                "Exact rational roots are verified by exact substitution in the original equation. roots contains binary64 display coordinates; distinct exact roots can share a coordinate, and evaluating a rounded coordinate near a pole may be unstable."
+              ],
+              "roots": [
+                2
+              ],
+              "status": "finite"
+            }
+          }
+        },
+        "value": {
+          "exactExcludedPoints": [],
+          "exactRoots": [
+            "2"
+          ],
+          "excludedPoints": [],
+          "exclusionsAreComplete": true,
+          "isComplete": true,
+          "method": "rational polynomial isolation with original-domain validation",
+          "notes": [
+            "Real solutions within [0.0, 4.0].",
+            "Common factors at original denominator zeros are excluded algebraically, including irrational zeros.",
+            "Exact rational roots are verified by exact substitution in the original equation. roots contains binary64 display coordinates; distinct exact roots can share a coordinate, and evaluating a rounded coordinate near a pole may be unstable."
+          ],
+          "roots": [
+            2
+          ],
+          "status": "finite"
+        },
+        "issues": []
+      },
+      "agreementIssues": [],
+      "cliPassed": true,
+      "mcpPassed": true
+    },
+    {
+      "id": "calculate-document-digits50",
+      "operation": "natural",
+      "arguments": {
+        "text": "calculate a/3",
+        "digits": 50
+      },
+      "expected": {
+        "kind": "decimal",
+        "numerator": 2,
+        "denominator": 3,
+        "digits": 50
+      },
+      "basis": "Independent Decimal quantization of the exact rational 2/3 with nearest-even rounding at 50 fractional digits.",
+      "CLI": {
+        "request": {
+          "operation": "natural",
+          "arguments": {
+            "text": "calculate a/3",
+            "digits": 50,
+            "document": {
+              "schemaVersion": 1,
+              "id": "0662F55F-2BEA-4FD9-8DBB-0E970A4BAFE0",
+              "revision": "7DC59766-78DB-4FAA-8BC5-A0F2F0464967",
+              "title": "Natural-language precision context",
+              "mode": "professional",
+              "blocks": [
+                {
+                  "id": "35D306E6-E87E-4D6D-849D-54C434316EF1",
+                  "kind": "expression",
+                  "title": "Definition",
+                  "source": "a=2",
+                  "enabled": true,
+                  "style": {
+                    "color": "#3264C8",
+                    "lineWidth": 2,
+                    "opacity": 1
+                  }
+                },
+                {
+                  "id": "9B421DF7-8C0B-47BA-8568-0D1DDC697390",
+                  "kind": "expression",
+                  "title": "Function",
+                  "source": "f(t)=a*t",
+                  "enabled": true,
+                  "style": {
+                    "color": "#3264C8",
+                    "lineWidth": 2,
+                    "opacity": 1
+                  }
+                }
+              ],
+              "variables": {},
+              "settings": {
+                "angleMode": "radians",
+                "precision": 50,
+                "xMin": -10,
+                "xMax": 10,
+                "yMin": -10,
+                "yMax": 10,
+                "zMin": -10,
+                "zMax": 10,
+                "showGrid": true
+              }
+            }
+          }
+        },
+        "rawResponse": {
+          "ok": true,
+          "result": {
+            "decimal": "0.66666666666666666666666666666666666666666666666667",
+            "digits": 50,
+            "method": "adaptive GMP rational intervals with MPFR outward-rounded elementary functions",
+            "notes": [
+              "The propagated real enclosure has one rounded value at every requested decimal place. Comparisons and domain decisions must be resolved before a result is returned. This certifies rounding for the represented inputs; it does not add precision to the supplied data."
+            ],
+            "workingDigits": 82
+          }
+        },
+        "value": {
+          "decimal": "0.66666666666666666666666666666666666666666666666667",
+          "digits": 50,
+          "method": "adaptive GMP rational intervals with MPFR outward-rounded elementary functions",
+          "notes": [
+            "The propagated real enclosure has one rounded value at every requested decimal place. Comparisons and domain decisions must be resolved before a result is returned. This certifies rounding for the represented inputs; it does not add precision to the supplied data."
+          ],
+          "workingDigits": 82
+        },
+        "issues": []
+      },
+      "MCP": {
+        "request": {
+          "operation": "natural",
+          "arguments": {
+            "text": "calculate a/3",
+            "digits": 50,
+            "document": {
+              "schemaVersion": 1,
+              "id": "0662F55F-2BEA-4FD9-8DBB-0E970A4BAFE0",
+              "revision": "7DC59766-78DB-4FAA-8BC5-A0F2F0464967",
+              "title": "Natural-language precision context",
+              "mode": "professional",
+              "blocks": [
+                {
+                  "id": "35D306E6-E87E-4D6D-849D-54C434316EF1",
+                  "kind": "expression",
+                  "title": "Definition",
+                  "source": "a=2",
+                  "enabled": true,
+                  "style": {
+                    "color": "#3264C8",
+                    "lineWidth": 2,
+                    "opacity": 1
+                  }
+                },
+                {
+                  "id": "9B421DF7-8C0B-47BA-8568-0D1DDC697390",
+                  "kind": "expression",
+                  "title": "Function",
+                  "source": "f(t)=a*t",
+                  "enabled": true,
+                  "style": {
+                    "color": "#3264C8",
+                    "lineWidth": 2,
+                    "opacity": 1
+                  }
+                }
+              ],
+              "variables": {},
+              "settings": {
+                "angleMode": "radians",
+                "precision": 50,
+                "xMin": -10,
+                "xMax": 10,
+                "yMin": -10,
+                "yMax": 10,
+                "zMin": -10,
+                "zMax": 10,
+                "showGrid": true
+              }
+            }
+          }
+        },
+        "rawResponse": {
+          "id": "calculate-document-digits50",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"decimal\":\"0.66666666666666666666666666666666666666666666666667\",\"digits\":50,\"method\":\"adaptive GMP rational intervals with MPFR outward-rounded elementary functions\",\"notes\":[\"The propagated real enclosure has one rounded value at every requested decimal place. Comparisons and domain decisions must be resolved before a result is returned. This certifies rounding for the represented inputs; it does not add precision to the supplied data.\"],\"workingDigits\":82}",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "decimal": "0.66666666666666666666666666666666666666666666666667",
+              "digits": 50,
+              "method": "adaptive GMP rational intervals with MPFR outward-rounded elementary functions",
+              "notes": [
+                "The propagated real enclosure has one rounded value at every requested decimal place. Comparisons and domain decisions must be resolved before a result is returned. This certifies rounding for the represented inputs; it does not add precision to the supplied data."
+              ],
+              "workingDigits": 82
+            }
+          }
+        },
+        "value": {
+          "decimal": "0.66666666666666666666666666666666666666666666666667",
+          "digits": 50,
+          "method": "adaptive GMP rational intervals with MPFR outward-rounded elementary functions",
+          "notes": [
+            "The propagated real enclosure has one rounded value at every requested decimal place. Comparisons and domain decisions must be resolved before a result is returned. This certifies rounding for the represented inputs; it does not add precision to the supplied data."
+          ],
+          "workingDigits": 82
+        },
+        "issues": []
+      },
+      "agreementIssues": [],
+      "cliPassed": true,
+      "mcpPassed": true
+    },
+    {
+      "id": "preview-integral-document-digits50",
+      "operation": "natural.interpret",
+      "arguments": {
+        "text": "integrate a*x from 0 to 1",
+        "digits": 50
+      },
+      "expected": {
+        "kind": "preview",
+        "operation": "integrate.improper",
+        "arguments": {
+          "expression": "a*x",
+          "lower": 0,
+          "upper": 1,
+          "digits": 50
+        }
+      },
+      "basis": "Preview retains the supplied document and requested precision without running the integral.",
+      "CLI": {
+        "request": {
+          "operation": "natural.interpret",
+          "arguments": {
+            "text": "integrate a*x from 0 to 1",
+            "digits": 50,
+            "document": {
+              "schemaVersion": 1,
+              "id": "0662F55F-2BEA-4FD9-8DBB-0E970A4BAFE0",
+              "revision": "7DC59766-78DB-4FAA-8BC5-A0F2F0464967",
+              "title": "Natural-language precision context",
+              "mode": "professional",
+              "blocks": [
+                {
+                  "id": "35D306E6-E87E-4D6D-849D-54C434316EF1",
+                  "kind": "expression",
+                  "title": "Definition",
+                  "source": "a=2",
+                  "enabled": true,
+                  "style": {
+                    "color": "#3264C8",
+                    "lineWidth": 2,
+                    "opacity": 1
+                  }
+                },
+                {
+                  "id": "9B421DF7-8C0B-47BA-8568-0D1DDC697390",
+                  "kind": "expression",
+                  "title": "Function",
+                  "source": "f(t)=a*t",
+                  "enabled": true,
+                  "style": {
+                    "color": "#3264C8",
+                    "lineWidth": 2,
+                    "opacity": 1
+                  }
+                }
+              ],
+              "variables": {},
+              "settings": {
+                "angleMode": "radians",
+                "precision": 50,
+                "xMin": -10,
+                "xMax": 10,
+                "yMin": -10,
+                "yMax": 10,
+                "zMin": -10,
+                "zMax": 10,
+                "showGrid": true
+              }
+            }
+          }
+        },
+        "rawResponse": {
+          "ok": true,
+          "result": {
+            "arguments": {
+              "digits": 50,
+              "document": {
+                "blocks": [
+                  {
+                    "enabled": true,
+                    "id": "35D306E6-E87E-4D6D-849D-54C434316EF1",
+                    "kind": "expression",
+                    "source": "a=2",
+                    "style": {
+                      "color": "#3264C8",
+                      "lineWidth": 2,
+                      "opacity": 1
+                    },
+                    "title": "Definition"
+                  },
+                  {
+                    "enabled": true,
+                    "id": "9B421DF7-8C0B-47BA-8568-0D1DDC697390",
+                    "kind": "expression",
+                    "source": "f(t)=a*t",
+                    "style": {
+                      "color": "#3264C8",
+                      "lineWidth": 2,
+                      "opacity": 1
+                    },
+                    "title": "Function"
+                  }
+                ],
+                "id": "0662F55F-2BEA-4FD9-8DBB-0E970A4BAFE0",
+                "mode": "professional",
+                "revision": "7DC59766-78DB-4FAA-8BC5-A0F2F0464967",
+                "schemaVersion": 1,
+                "settings": {
+                  "angleMode": "radians",
+                  "precision": 50,
+                  "showGrid": true,
+                  "xMax": 10,
+                  "xMin": -10,
+                  "yMax": 10,
+                  "yMin": -10,
+                  "zMax": 10,
+                  "zMin": -10
+                },
+                "title": "Natural-language precision context",
+                "variables": {}
+              },
+              "expression": "a*x",
+              "lower": 0,
+              "upper": 1
+            },
+            "operation": "integrate.improper"
+          }
+        },
+        "value": {
+          "arguments": {
+            "digits": 50,
+            "document": {
+              "blocks": [
+                {
+                  "enabled": true,
+                  "id": "35D306E6-E87E-4D6D-849D-54C434316EF1",
+                  "kind": "expression",
+                  "source": "a=2",
+                  "style": {
+                    "color": "#3264C8",
+                    "lineWidth": 2,
+                    "opacity": 1
+                  },
+                  "title": "Definition"
+                },
+                {
+                  "enabled": true,
+                  "id": "9B421DF7-8C0B-47BA-8568-0D1DDC697390",
+                  "kind": "expression",
+                  "source": "f(t)=a*t",
+                  "style": {
+                    "color": "#3264C8",
+                    "lineWidth": 2,
+                    "opacity": 1
+                  },
+                  "title": "Function"
+                }
+              ],
+              "id": "0662F55F-2BEA-4FD9-8DBB-0E970A4BAFE0",
+              "mode": "professional",
+              "revision": "7DC59766-78DB-4FAA-8BC5-A0F2F0464967",
+              "schemaVersion": 1,
+              "settings": {
+                "angleMode": "radians",
+                "precision": 50,
+                "showGrid": true,
+                "xMax": 10,
+                "xMin": -10,
+                "yMax": 10,
+                "yMin": -10,
+                "zMax": 10,
+                "zMin": -10
+              },
+              "title": "Natural-language precision context",
+              "variables": {}
+            },
+            "expression": "a*x",
+            "lower": 0,
+            "upper": 1
+          },
+          "operation": "integrate.improper"
+        },
+        "issues": []
+      },
+      "MCP": {
+        "request": {
+          "operation": "natural.interpret",
+          "arguments": {
+            "text": "integrate a*x from 0 to 1",
+            "digits": 50,
+            "document": {
+              "schemaVersion": 1,
+              "id": "0662F55F-2BEA-4FD9-8DBB-0E970A4BAFE0",
+              "revision": "7DC59766-78DB-4FAA-8BC5-A0F2F0464967",
+              "title": "Natural-language precision context",
+              "mode": "professional",
+              "blocks": [
+                {
+                  "id": "35D306E6-E87E-4D6D-849D-54C434316EF1",
+                  "kind": "expression",
+                  "title": "Definition",
+                  "source": "a=2",
+                  "enabled": true,
+                  "style": {
+                    "color": "#3264C8",
+                    "lineWidth": 2,
+                    "opacity": 1
+                  }
+                },
+                {
+                  "id": "9B421DF7-8C0B-47BA-8568-0D1DDC697390",
+                  "kind": "expression",
+                  "title": "Function",
+                  "source": "f(t)=a*t",
+                  "enabled": true,
+                  "style": {
+                    "color": "#3264C8",
+                    "lineWidth": 2,
+                    "opacity": 1
+                  }
+                }
+              ],
+              "variables": {},
+              "settings": {
+                "angleMode": "radians",
+                "precision": 50,
+                "xMin": -10,
+                "xMax": 10,
+                "yMin": -10,
+                "yMax": 10,
+                "zMin": -10,
+                "zMax": 10,
+                "showGrid": true
+              }
+            }
+          }
+        },
+        "rawResponse": {
+          "id": "preview-integral-document-digits50",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"arguments\":{\"digits\":50,\"document\":{\"blocks\":[{\"enabled\":true,\"id\":\"35D306E6-E87E-4D6D-849D-54C434316EF1\",\"kind\":\"expression\",\"source\":\"a=2\",\"style\":{\"color\":\"#3264C8\",\"lineWidth\":2,\"opacity\":1},\"title\":\"Definition\"},{\"enabled\":true,\"id\":\"9B421DF7-8C0B-47BA-8568-0D1DDC697390\",\"kind\":\"expression\",\"source\":\"f(t)=a*t\",\"style\":{\"color\":\"#3264C8\",\"lineWidth\":2,\"opacity\":1},\"title\":\"Function\"}],\"id\":\"0662F55F-2BEA-4FD9-8DBB-0E970A4BAFE0\",\"mode\":\"professional\",\"revision\":\"7DC59766-78DB-4FAA-8BC5-A0F2F0464967\",\"schemaVersion\":1,\"settings\":{\"angleMode\":\"radians\",\"precision\":50,\"showGrid\":true,\"xMax\":10,\"xMin\":-10,\"yMax\":10,\"yMin\":-10,\"zMax\":10,\"zMin\":-10},\"title\":\"Natural-language precision context\",\"variables\":{}},\"expression\":\"a*x\",\"lower\":0,\"upper\":1},\"operation\":\"integrate.improper\"}",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "arguments": {
+                "digits": 50,
+                "document": {
+                  "blocks": [
+                    {
+                      "enabled": true,
+                      "id": "35D306E6-E87E-4D6D-849D-54C434316EF1",
+                      "kind": "expression",
+                      "source": "a=2",
+                      "style": {
+                        "color": "#3264C8",
+                        "lineWidth": 2,
+                        "opacity": 1
+                      },
+                      "title": "Definition"
+                    },
+                    {
+                      "enabled": true,
+                      "id": "9B421DF7-8C0B-47BA-8568-0D1DDC697390",
+                      "kind": "expression",
+                      "source": "f(t)=a*t",
+                      "style": {
+                        "color": "#3264C8",
+                        "lineWidth": 2,
+                        "opacity": 1
+                      },
+                      "title": "Function"
+                    }
+                  ],
+                  "id": "0662F55F-2BEA-4FD9-8DBB-0E970A4BAFE0",
+                  "mode": "professional",
+                  "revision": "7DC59766-78DB-4FAA-8BC5-A0F2F0464967",
+                  "schemaVersion": 1,
+                  "settings": {
+                    "angleMode": "radians",
+                    "precision": 50,
+                    "showGrid": true,
+                    "xMax": 10,
+                    "xMin": -10,
+                    "yMax": 10,
+                    "yMin": -10,
+                    "zMax": 10,
+                    "zMin": -10
+                  },
+                  "title": "Natural-language precision context",
+                  "variables": {}
+                },
+                "expression": "a*x",
+                "lower": 0,
+                "upper": 1
+              },
+              "operation": "integrate.improper"
+            }
+          }
+        },
+        "value": {
+          "arguments": {
+            "digits": 50,
+            "document": {
+              "blocks": [
+                {
+                  "enabled": true,
+                  "id": "35D306E6-E87E-4D6D-849D-54C434316EF1",
+                  "kind": "expression",
+                  "source": "a=2",
+                  "style": {
+                    "color": "#3264C8",
+                    "lineWidth": 2,
+                    "opacity": 1
+                  },
+                  "title": "Definition"
+                },
+                {
+                  "enabled": true,
+                  "id": "9B421DF7-8C0B-47BA-8568-0D1DDC697390",
+                  "kind": "expression",
+                  "source": "f(t)=a*t",
+                  "style": {
+                    "color": "#3264C8",
+                    "lineWidth": 2,
+                    "opacity": 1
+                  },
+                  "title": "Function"
+                }
+              ],
+              "id": "0662F55F-2BEA-4FD9-8DBB-0E970A4BAFE0",
+              "mode": "professional",
+              "revision": "7DC59766-78DB-4FAA-8BC5-A0F2F0464967",
+              "schemaVersion": 1,
+              "settings": {
+                "angleMode": "radians",
+                "precision": 50,
+                "showGrid": true,
+                "xMax": 10,
+                "xMin": -10,
+                "yMax": 10,
+                "yMin": -10,
+                "zMax": 10,
+                "zMin": -10
+              },
+              "title": "Natural-language precision context",
+              "variables": {}
+            },
+            "expression": "a*x",
+            "lower": 0,
+            "upper": 1
+          },
+          "operation": "integrate.improper"
+        },
+        "issues": []
+      },
+      "agreementIssues": [],
+      "cliPassed": true,
+      "mcpPassed": true
+    },
+    {
+      "id": "preview-solve-document-digits50",
+      "operation": "natural.interpret",
+      "arguments": {
+        "text": "solve x=a for x in [0, 4]",
+        "digits": 50
+      },
+      "expected": {
+        "kind": "preview",
+        "operation": "solve",
+        "arguments": {
+          "expression": "x=a",
+          "variable": "x",
+          "lower": 0,
+          "upper": 4,
+          "digits": 50
+        }
+      },
+      "basis": "Preview retains the supplied document, explicit interval, variable and requested precision without solving.",
+      "CLI": {
+        "request": {
+          "operation": "natural.interpret",
+          "arguments": {
+            "text": "solve x=a for x in [0, 4]",
+            "digits": 50,
+            "document": {
+              "schemaVersion": 1,
+              "id": "0662F55F-2BEA-4FD9-8DBB-0E970A4BAFE0",
+              "revision": "7DC59766-78DB-4FAA-8BC5-A0F2F0464967",
+              "title": "Natural-language precision context",
+              "mode": "professional",
+              "blocks": [
+                {
+                  "id": "35D306E6-E87E-4D6D-849D-54C434316EF1",
+                  "kind": "expression",
+                  "title": "Definition",
+                  "source": "a=2",
+                  "enabled": true,
+                  "style": {
+                    "color": "#3264C8",
+                    "lineWidth": 2,
+                    "opacity": 1
+                  }
+                },
+                {
+                  "id": "9B421DF7-8C0B-47BA-8568-0D1DDC697390",
+                  "kind": "expression",
+                  "title": "Function",
+                  "source": "f(t)=a*t",
+                  "enabled": true,
+                  "style": {
+                    "color": "#3264C8",
+                    "lineWidth": 2,
+                    "opacity": 1
+                  }
+                }
+              ],
+              "variables": {},
+              "settings": {
+                "angleMode": "radians",
+                "precision": 50,
+                "xMin": -10,
+                "xMax": 10,
+                "yMin": -10,
+                "yMax": 10,
+                "zMin": -10,
+                "zMax": 10,
+                "showGrid": true
+              }
+            }
+          }
+        },
+        "rawResponse": {
+          "ok": true,
+          "result": {
+            "arguments": {
+              "digits": 50,
+              "document": {
+                "blocks": [
+                  {
+                    "enabled": true,
+                    "id": "35D306E6-E87E-4D6D-849D-54C434316EF1",
+                    "kind": "expression",
+                    "source": "a=2",
+                    "style": {
+                      "color": "#3264C8",
+                      "lineWidth": 2,
+                      "opacity": 1
+                    },
+                    "title": "Definition"
+                  },
+                  {
+                    "enabled": true,
+                    "id": "9B421DF7-8C0B-47BA-8568-0D1DDC697390",
+                    "kind": "expression",
+                    "source": "f(t)=a*t",
+                    "style": {
+                      "color": "#3264C8",
+                      "lineWidth": 2,
+                      "opacity": 1
+                    },
+                    "title": "Function"
+                  }
+                ],
+                "id": "0662F55F-2BEA-4FD9-8DBB-0E970A4BAFE0",
+                "mode": "professional",
+                "revision": "7DC59766-78DB-4FAA-8BC5-A0F2F0464967",
+                "schemaVersion": 1,
+                "settings": {
+                  "angleMode": "radians",
+                  "precision": 50,
+                  "showGrid": true,
+                  "xMax": 10,
+                  "xMin": -10,
+                  "yMax": 10,
+                  "yMin": -10,
+                  "zMax": 10,
+                  "zMin": -10
+                },
+                "title": "Natural-language precision context",
+                "variables": {}
+              },
+              "expression": "x=a",
+              "lower": 0,
+              "upper": 4,
+              "variable": "x"
+            },
+            "operation": "solve"
+          }
+        },
+        "value": {
+          "arguments": {
+            "digits": 50,
+            "document": {
+              "blocks": [
+                {
+                  "enabled": true,
+                  "id": "35D306E6-E87E-4D6D-849D-54C434316EF1",
+                  "kind": "expression",
+                  "source": "a=2",
+                  "style": {
+                    "color": "#3264C8",
+                    "lineWidth": 2,
+                    "opacity": 1
+                  },
+                  "title": "Definition"
+                },
+                {
+                  "enabled": true,
+                  "id": "9B421DF7-8C0B-47BA-8568-0D1DDC697390",
+                  "kind": "expression",
+                  "source": "f(t)=a*t",
+                  "style": {
+                    "color": "#3264C8",
+                    "lineWidth": 2,
+                    "opacity": 1
+                  },
+                  "title": "Function"
+                }
+              ],
+              "id": "0662F55F-2BEA-4FD9-8DBB-0E970A4BAFE0",
+              "mode": "professional",
+              "revision": "7DC59766-78DB-4FAA-8BC5-A0F2F0464967",
+              "schemaVersion": 1,
+              "settings": {
+                "angleMode": "radians",
+                "precision": 50,
+                "showGrid": true,
+                "xMax": 10,
+                "xMin": -10,
+                "yMax": 10,
+                "yMin": -10,
+                "zMax": 10,
+                "zMin": -10
+              },
+              "title": "Natural-language precision context",
+              "variables": {}
+            },
+            "expression": "x=a",
+            "lower": 0,
+            "upper": 4,
+            "variable": "x"
+          },
+          "operation": "solve"
+        },
+        "issues": []
+      },
+      "MCP": {
+        "request": {
+          "operation": "natural.interpret",
+          "arguments": {
+            "text": "solve x=a for x in [0, 4]",
+            "digits": 50,
+            "document": {
+              "schemaVersion": 1,
+              "id": "0662F55F-2BEA-4FD9-8DBB-0E970A4BAFE0",
+              "revision": "7DC59766-78DB-4FAA-8BC5-A0F2F0464967",
+              "title": "Natural-language precision context",
+              "mode": "professional",
+              "blocks": [
+                {
+                  "id": "35D306E6-E87E-4D6D-849D-54C434316EF1",
+                  "kind": "expression",
+                  "title": "Definition",
+                  "source": "a=2",
+                  "enabled": true,
+                  "style": {
+                    "color": "#3264C8",
+                    "lineWidth": 2,
+                    "opacity": 1
+                  }
+                },
+                {
+                  "id": "9B421DF7-8C0B-47BA-8568-0D1DDC697390",
+                  "kind": "expression",
+                  "title": "Function",
+                  "source": "f(t)=a*t",
+                  "enabled": true,
+                  "style": {
+                    "color": "#3264C8",
+                    "lineWidth": 2,
+                    "opacity": 1
+                  }
+                }
+              ],
+              "variables": {},
+              "settings": {
+                "angleMode": "radians",
+                "precision": 50,
+                "xMin": -10,
+                "xMax": 10,
+                "yMin": -10,
+                "yMax": 10,
+                "zMin": -10,
+                "zMax": 10,
+                "showGrid": true
+              }
+            }
+          }
+        },
+        "rawResponse": {
+          "id": "preview-solve-document-digits50",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"arguments\":{\"digits\":50,\"document\":{\"blocks\":[{\"enabled\":true,\"id\":\"35D306E6-E87E-4D6D-849D-54C434316EF1\",\"kind\":\"expression\",\"source\":\"a=2\",\"style\":{\"color\":\"#3264C8\",\"lineWidth\":2,\"opacity\":1},\"title\":\"Definition\"},{\"enabled\":true,\"id\":\"9B421DF7-8C0B-47BA-8568-0D1DDC697390\",\"kind\":\"expression\",\"source\":\"f(t)=a*t\",\"style\":{\"color\":\"#3264C8\",\"lineWidth\":2,\"opacity\":1},\"title\":\"Function\"}],\"id\":\"0662F55F-2BEA-4FD9-8DBB-0E970A4BAFE0\",\"mode\":\"professional\",\"revision\":\"7DC59766-78DB-4FAA-8BC5-A0F2F0464967\",\"schemaVersion\":1,\"settings\":{\"angleMode\":\"radians\",\"precision\":50,\"showGrid\":true,\"xMax\":10,\"xMin\":-10,\"yMax\":10,\"yMin\":-10,\"zMax\":10,\"zMin\":-10},\"title\":\"Natural-language precision context\",\"variables\":{}},\"expression\":\"x=a\",\"lower\":0,\"upper\":4,\"variable\":\"x\"},\"operation\":\"solve\"}",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "arguments": {
+                "digits": 50,
+                "document": {
+                  "blocks": [
+                    {
+                      "enabled": true,
+                      "id": "35D306E6-E87E-4D6D-849D-54C434316EF1",
+                      "kind": "expression",
+                      "source": "a=2",
+                      "style": {
+                        "color": "#3264C8",
+                        "lineWidth": 2,
+                        "opacity": 1
+                      },
+                      "title": "Definition"
+                    },
+                    {
+                      "enabled": true,
+                      "id": "9B421DF7-8C0B-47BA-8568-0D1DDC697390",
+                      "kind": "expression",
+                      "source": "f(t)=a*t",
+                      "style": {
+                        "color": "#3264C8",
+                        "lineWidth": 2,
+                        "opacity": 1
+                      },
+                      "title": "Function"
+                    }
+                  ],
+                  "id": "0662F55F-2BEA-4FD9-8DBB-0E970A4BAFE0",
+                  "mode": "professional",
+                  "revision": "7DC59766-78DB-4FAA-8BC5-A0F2F0464967",
+                  "schemaVersion": 1,
+                  "settings": {
+                    "angleMode": "radians",
+                    "precision": 50,
+                    "showGrid": true,
+                    "xMax": 10,
+                    "xMin": -10,
+                    "yMax": 10,
+                    "yMin": -10,
+                    "zMax": 10,
+                    "zMin": -10
+                  },
+                  "title": "Natural-language precision context",
+                  "variables": {}
+                },
+                "expression": "x=a",
+                "lower": 0,
+                "upper": 4,
+                "variable": "x"
+              },
+              "operation": "solve"
+            }
+          }
+        },
+        "value": {
+          "arguments": {
+            "digits": 50,
+            "document": {
+              "blocks": [
+                {
+                  "enabled": true,
+                  "id": "35D306E6-E87E-4D6D-849D-54C434316EF1",
+                  "kind": "expression",
+                  "source": "a=2",
+                  "style": {
+                    "color": "#3264C8",
+                    "lineWidth": 2,
+                    "opacity": 1
+                  },
+                  "title": "Definition"
+                },
+                {
+                  "enabled": true,
+                  "id": "9B421DF7-8C0B-47BA-8568-0D1DDC697390",
+                  "kind": "expression",
+                  "source": "f(t)=a*t",
+                  "style": {
+                    "color": "#3264C8",
+                    "lineWidth": 2,
+                    "opacity": 1
+                  },
+                  "title": "Function"
+                }
+              ],
+              "id": "0662F55F-2BEA-4FD9-8DBB-0E970A4BAFE0",
+              "mode": "professional",
+              "revision": "7DC59766-78DB-4FAA-8BC5-A0F2F0464967",
+              "schemaVersion": 1,
+              "settings": {
+                "angleMode": "radians",
+                "precision": 50,
+                "showGrid": true,
+                "xMax": 10,
+                "xMin": -10,
+                "yMax": 10,
+                "yMin": -10,
+                "zMax": 10,
+                "zMin": -10
+              },
+              "title": "Natural-language precision context",
+              "variables": {}
+            },
+            "expression": "x=a",
+            "lower": 0,
+            "upper": 4,
+            "variable": "x"
+          },
+          "operation": "solve"
+        },
+        "issues": []
+      },
+      "agreementIssues": [],
+      "cliPassed": true,
+      "mcpPassed": true
+    }
+  ],
+  "rawTranscripts": {
+    "CLI": [
+      {
+        "requests": [
+          {
+            "operation": "natural",
+            "arguments": {
+              "text": "integrate a*x from 0 to 1",
+              "digits": 50,
+              "document": {
+                "schemaVersion": 1,
+                "id": "0662F55F-2BEA-4FD9-8DBB-0E970A4BAFE0",
+                "revision": "7DC59766-78DB-4FAA-8BC5-A0F2F0464967",
+                "title": "Natural-language precision context",
+                "mode": "professional",
+                "blocks": [
+                  {
+                    "id": "35D306E6-E87E-4D6D-849D-54C434316EF1",
+                    "kind": "expression",
+                    "title": "Definition",
+                    "source": "a=2",
+                    "enabled": true,
+                    "style": {
+                      "color": "#3264C8",
+                      "lineWidth": 2,
+                      "opacity": 1
+                    }
+                  },
+                  {
+                    "id": "9B421DF7-8C0B-47BA-8568-0D1DDC697390",
+                    "kind": "expression",
+                    "title": "Function",
+                    "source": "f(t)=a*t",
+                    "enabled": true,
+                    "style": {
+                      "color": "#3264C8",
+                      "lineWidth": 2,
+                      "opacity": 1
+                    }
+                  }
+                ],
+                "variables": {},
+                "settings": {
+                  "angleMode": "radians",
+                  "precision": 50,
+                  "xMin": -10,
+                  "xMax": 10,
+                  "yMin": -10,
+                  "yMax": 10,
+                  "zMin": -10,
+                  "zMax": 10,
+                  "showGrid": true
+                }
+              }
+            }
+          },
+          {
+            "operation": "natural",
+            "arguments": {
+              "text": "solve x=a for x in [0, 4]",
+              "digits": 50,
+              "document": {
+                "schemaVersion": 1,
+                "id": "0662F55F-2BEA-4FD9-8DBB-0E970A4BAFE0",
+                "revision": "7DC59766-78DB-4FAA-8BC5-A0F2F0464967",
+                "title": "Natural-language precision context",
+                "mode": "professional",
+                "blocks": [
+                  {
+                    "id": "35D306E6-E87E-4D6D-849D-54C434316EF1",
+                    "kind": "expression",
+                    "title": "Definition",
+                    "source": "a=2",
+                    "enabled": true,
+                    "style": {
+                      "color": "#3264C8",
+                      "lineWidth": 2,
+                      "opacity": 1
+                    }
+                  },
+                  {
+                    "id": "9B421DF7-8C0B-47BA-8568-0D1DDC697390",
+                    "kind": "expression",
+                    "title": "Function",
+                    "source": "f(t)=a*t",
+                    "enabled": true,
+                    "style": {
+                      "color": "#3264C8",
+                      "lineWidth": 2,
+                      "opacity": 1
+                    }
+                  }
+                ],
+                "variables": {},
+                "settings": {
+                  "angleMode": "radians",
+                  "precision": 50,
+                  "xMin": -10,
+                  "xMax": 10,
+                  "yMin": -10,
+                  "yMax": 10,
+                  "zMin": -10,
+                  "zMax": 10,
+                  "showGrid": true
+                }
+              }
+            }
+          },
+          {
+            "operation": "natural",
+            "arguments": {
+              "text": "integrate a*x from 0 to 1",
+              "document": {
+                "schemaVersion": 1,
+                "id": "0662F55F-2BEA-4FD9-8DBB-0E970A4BAFE0",
+                "revision": "7DC59766-78DB-4FAA-8BC5-A0F2F0464967",
+                "title": "Natural-language precision context",
+                "mode": "professional",
+                "blocks": [
+                  {
+                    "id": "35D306E6-E87E-4D6D-849D-54C434316EF1",
+                    "kind": "expression",
+                    "title": "Definition",
+                    "source": "a=2",
+                    "enabled": true,
+                    "style": {
+                      "color": "#3264C8",
+                      "lineWidth": 2,
+                      "opacity": 1
+                    }
+                  },
+                  {
+                    "id": "9B421DF7-8C0B-47BA-8568-0D1DDC697390",
+                    "kind": "expression",
+                    "title": "Function",
+                    "source": "f(t)=a*t",
+                    "enabled": true,
+                    "style": {
+                      "color": "#3264C8",
+                      "lineWidth": 2,
+                      "opacity": 1
+                    }
+                  }
+                ],
+                "variables": {},
+                "settings": {
+                  "angleMode": "radians",
+                  "precision": 50,
+                  "xMin": -10,
+                  "xMax": 10,
+                  "yMin": -10,
+                  "yMax": 10,
+                  "zMin": -10,
+                  "zMax": 10,
+                  "showGrid": true
+                }
+              }
+            }
+          },
+          {
+            "operation": "natural",
+            "arguments": {
+              "text": "solve x=a for x in [0, 4]",
+              "document": {
+                "schemaVersion": 1,
+                "id": "0662F55F-2BEA-4FD9-8DBB-0E970A4BAFE0",
+                "revision": "7DC59766-78DB-4FAA-8BC5-A0F2F0464967",
+                "title": "Natural-language precision context",
+                "mode": "professional",
+                "blocks": [
+                  {
+                    "id": "35D306E6-E87E-4D6D-849D-54C434316EF1",
+                    "kind": "expression",
+                    "title": "Definition",
+                    "source": "a=2",
+                    "enabled": true,
+                    "style": {
+                      "color": "#3264C8",
+                      "lineWidth": 2,
+                      "opacity": 1
+                    }
+                  },
+                  {
+                    "id": "9B421DF7-8C0B-47BA-8568-0D1DDC697390",
+                    "kind": "expression",
+                    "title": "Function",
+                    "source": "f(t)=a*t",
+                    "enabled": true,
+                    "style": {
+                      "color": "#3264C8",
+                      "lineWidth": 2,
+                      "opacity": 1
+                    }
+                  }
+                ],
+                "variables": {},
+                "settings": {
+                  "angleMode": "radians",
+                  "precision": 50,
+                  "xMin": -10,
+                  "xMax": 10,
+                  "yMin": -10,
+                  "yMax": 10,
+                  "zMin": -10,
+                  "zMax": 10,
+                  "showGrid": true
+                }
+              }
+            }
+          },
+          {
+            "operation": "integrate.improper",
+            "arguments": {
+              "expression": "a*x",
+              "variable": "x",
+              "lower": 0,
+              "upper": 1,
+              "document": {
+                "schemaVersion": 1,
+                "id": "0662F55F-2BEA-4FD9-8DBB-0E970A4BAFE0",
+                "revision": "7DC59766-78DB-4FAA-8BC5-A0F2F0464967",
+                "title": "Natural-language precision context",
+                "mode": "professional",
+                "blocks": [
+                  {
+                    "id": "35D306E6-E87E-4D6D-849D-54C434316EF1",
+                    "kind": "expression",
+                    "title": "Definition",
+                    "source": "a=2",
+                    "enabled": true,
+                    "style": {
+                      "color": "#3264C8",
+                      "lineWidth": 2,
+                      "opacity": 1
+                    }
+                  },
+                  {
+                    "id": "9B421DF7-8C0B-47BA-8568-0D1DDC697390",
+                    "kind": "expression",
+                    "title": "Function",
+                    "source": "f(t)=a*t",
+                    "enabled": true,
+                    "style": {
+                      "color": "#3264C8",
+                      "lineWidth": 2,
+                      "opacity": 1
+                    }
+                  }
+                ],
+                "variables": {},
+                "settings": {
+                  "angleMode": "radians",
+                  "precision": 50,
+                  "xMin": -10,
+                  "xMax": 10,
+                  "yMin": -10,
+                  "yMax": 10,
+                  "zMin": -10,
+                  "zMax": 10,
+                  "showGrid": true
+                }
+              }
+            }
+          },
+          {
+            "operation": "solve",
+            "arguments": {
+              "expression": "x=a",
+              "variable": "x",
+              "lower": 0,
+              "upper": 4,
+              "document": {
+                "schemaVersion": 1,
+                "id": "0662F55F-2BEA-4FD9-8DBB-0E970A4BAFE0",
+                "revision": "7DC59766-78DB-4FAA-8BC5-A0F2F0464967",
+                "title": "Natural-language precision context",
+                "mode": "professional",
+                "blocks": [
+                  {
+                    "id": "35D306E6-E87E-4D6D-849D-54C434316EF1",
+                    "kind": "expression",
+                    "title": "Definition",
+                    "source": "a=2",
+                    "enabled": true,
+                    "style": {
+                      "color": "#3264C8",
+                      "lineWidth": 2,
+                      "opacity": 1
+                    }
+                  },
+                  {
+                    "id": "9B421DF7-8C0B-47BA-8568-0D1DDC697390",
+                    "kind": "expression",
+                    "title": "Function",
+                    "source": "f(t)=a*t",
+                    "enabled": true,
+                    "style": {
+                      "color": "#3264C8",
+                      "lineWidth": 2,
+                      "opacity": 1
+                    }
+                  }
+                ],
+                "variables": {},
+                "settings": {
+                  "angleMode": "radians",
+                  "precision": 50,
+                  "xMin": -10,
+                  "xMax": 10,
+                  "yMin": -10,
+                  "yMax": 10,
+                  "zMin": -10,
+                  "zMax": 10,
+                  "showGrid": true
+                }
+              }
+            }
+          },
+          {
+            "operation": "natural",
+            "arguments": {
+              "text": "calculate a/3",
+              "digits": 50,
+              "document": {
+                "schemaVersion": 1,
+                "id": "0662F55F-2BEA-4FD9-8DBB-0E970A4BAFE0",
+                "revision": "7DC59766-78DB-4FAA-8BC5-A0F2F0464967",
+                "title": "Natural-language precision context",
+                "mode": "professional",
+                "blocks": [
+                  {
+                    "id": "35D306E6-E87E-4D6D-849D-54C434316EF1",
+                    "kind": "expression",
+                    "title": "Definition",
+                    "source": "a=2",
+                    "enabled": true,
+                    "style": {
+                      "color": "#3264C8",
+                      "lineWidth": 2,
+                      "opacity": 1
+                    }
+                  },
+                  {
+                    "id": "9B421DF7-8C0B-47BA-8568-0D1DDC697390",
+                    "kind": "expression",
+                    "title": "Function",
+                    "source": "f(t)=a*t",
+                    "enabled": true,
+                    "style": {
+                      "color": "#3264C8",
+                      "lineWidth": 2,
+                      "opacity": 1
+                    }
+                  }
+                ],
+                "variables": {},
+                "settings": {
+                  "angleMode": "radians",
+                  "precision": 50,
+                  "xMin": -10,
+                  "xMax": 10,
+                  "yMin": -10,
+                  "yMax": 10,
+                  "zMin": -10,
+                  "zMax": 10,
+                  "showGrid": true
+                }
+              }
+            }
+          },
+          {
+            "operation": "natural.interpret",
+            "arguments": {
+              "text": "integrate a*x from 0 to 1",
+              "digits": 50,
+              "document": {
+                "schemaVersion": 1,
+                "id": "0662F55F-2BEA-4FD9-8DBB-0E970A4BAFE0",
+                "revision": "7DC59766-78DB-4FAA-8BC5-A0F2F0464967",
+                "title": "Natural-language precision context",
+                "mode": "professional",
+                "blocks": [
+                  {
+                    "id": "35D306E6-E87E-4D6D-849D-54C434316EF1",
+                    "kind": "expression",
+                    "title": "Definition",
+                    "source": "a=2",
+                    "enabled": true,
+                    "style": {
+                      "color": "#3264C8",
+                      "lineWidth": 2,
+                      "opacity": 1
+                    }
+                  },
+                  {
+                    "id": "9B421DF7-8C0B-47BA-8568-0D1DDC697390",
+                    "kind": "expression",
+                    "title": "Function",
+                    "source": "f(t)=a*t",
+                    "enabled": true,
+                    "style": {
+                      "color": "#3264C8",
+                      "lineWidth": 2,
+                      "opacity": 1
+                    }
+                  }
+                ],
+                "variables": {},
+                "settings": {
+                  "angleMode": "radians",
+                  "precision": 50,
+                  "xMin": -10,
+                  "xMax": 10,
+                  "yMin": -10,
+                  "yMax": 10,
+                  "zMin": -10,
+                  "zMax": 10,
+                  "showGrid": true
+                }
+              }
+            }
+          },
+          {
+            "operation": "natural.interpret",
+            "arguments": {
+              "text": "solve x=a for x in [0, 4]",
+              "digits": 50,
+              "document": {
+                "schemaVersion": 1,
+                "id": "0662F55F-2BEA-4FD9-8DBB-0E970A4BAFE0",
+                "revision": "7DC59766-78DB-4FAA-8BC5-A0F2F0464967",
+                "title": "Natural-language precision context",
+                "mode": "professional",
+                "blocks": [
+                  {
+                    "id": "35D306E6-E87E-4D6D-849D-54C434316EF1",
+                    "kind": "expression",
+                    "title": "Definition",
+                    "source": "a=2",
+                    "enabled": true,
+                    "style": {
+                      "color": "#3264C8",
+                      "lineWidth": 2,
+                      "opacity": 1
+                    }
+                  },
+                  {
+                    "id": "9B421DF7-8C0B-47BA-8568-0D1DDC697390",
+                    "kind": "expression",
+                    "title": "Function",
+                    "source": "f(t)=a*t",
+                    "enabled": true,
+                    "style": {
+                      "color": "#3264C8",
+                      "lineWidth": 2,
+                      "opacity": 1
+                    }
+                  }
+                ],
+                "variables": {},
+                "settings": {
+                  "angleMode": "radians",
+                  "precision": 50,
+                  "xMin": -10,
+                  "xMax": 10,
+                  "yMin": -10,
+                  "yMax": 10,
+                  "zMin": -10,
+                  "zMax": 10,
+                  "showGrid": true
+                }
+              }
+            }
+          }
+        ],
+        "exitCode": 0,
+        "stdout": "{\"ok\":true,\"result\":{\"components\":[{\"converged\":true,\"diagnostics\":[\"Finite quadrature error is an estimator; unobserved singularities or narrow features are not excluded.\"],\"estimatedError\":5.551115123125782e-18,\"evaluations\":167,\"lower\":{\"kind\":\"finite\",\"value\":0},\"method\":\"shared finite adaptive Simpson with independent initial grids\",\"refinements\":[{\"cutoff\":1,\"estimatedError\":5.551115123125782e-18,\"iteration\":0,\"partialValue\":1,\"tailEstimate\":0}],\"status\":\"converged\",\"upper\":{\"kind\":\"finite\",\"value\":1},\"value\":1}],\"converged\":true,\"diagnostics\":[\"Error and tail values are numerical estimates, not rigorous global bounds or a proof of convergence.\",\"Undetected remote mass, narrow features or oscillations can invalidate finite-sampling estimates; supply known interior breakpoints.\",\"All one-sided components must converge independently. Opposite divergent parts are never canceled to report a Cauchy principal value.\"],\"estimatedError\":5.551115123125782e-18,\"evaluations\":167,\"isProven\":false,\"lower\":{\"kind\":\"finite\",\"value\":0},\"method\":\"independent component quadrature with finite-domain transformations and explicit tail estimates\",\"status\":\"converged\",\"upper\":{\"kind\":\"finite\",\"value\":1},\"value\":1}}\n{\"ok\":true,\"result\":{\"exactExcludedPoints\":[],\"exactRoots\":[\"2\"],\"excludedPoints\":[],\"exclusionsAreComplete\":true,\"isComplete\":true,\"method\":\"rational polynomial isolation with original-domain validation\",\"notes\":[\"Real solutions within [0.0, 4.0].\",\"Common factors at original denominator zeros are excluded algebraically, including irrational zeros.\",\"Exact rational roots are verified by exact substitution in the original equation. roots contains binary64 display coordinates; distinct exact roots can share a coordinate, and evaluating a rounded coordinate near a pole may be unstable.\"],\"roots\":[2],\"status\":\"finite\"}}\n{\"ok\":true,\"result\":{\"components\":[{\"converged\":true,\"diagnostics\":[\"Finite quadrature error is an estimator; unobserved singularities or narrow features are not excluded.\"],\"estimatedError\":5.551115123125782e-18,\"evaluations\":167,\"lower\":{\"kind\":\"finite\",\"value\":0},\"method\":\"shared finite adaptive Simpson with independent initial grids\",\"refinements\":[{\"cutoff\":1,\"estimatedError\":5.551115123125782e-18,\"iteration\":0,\"partialValue\":1,\"tailEstimate\":0}],\"status\":\"converged\",\"upper\":{\"kind\":\"finite\",\"value\":1},\"value\":1}],\"converged\":true,\"diagnostics\":[\"Error and tail values are numerical estimates, not rigorous global bounds or a proof of convergence.\",\"Undetected remote mass, narrow features or oscillations can invalidate finite-sampling estimates; supply known interior breakpoints.\",\"All one-sided components must converge independently. Opposite divergent parts are never canceled to report a Cauchy principal value.\"],\"estimatedError\":5.551115123125782e-18,\"evaluations\":167,\"isProven\":false,\"lower\":{\"kind\":\"finite\",\"value\":0},\"method\":\"independent component quadrature with finite-domain transformations and explicit tail estimates\",\"status\":\"converged\",\"upper\":{\"kind\":\"finite\",\"value\":1},\"value\":1}}\n{\"ok\":true,\"result\":{\"exactExcludedPoints\":[],\"exactRoots\":[\"2\"],\"excludedPoints\":[],\"exclusionsAreComplete\":true,\"isComplete\":true,\"method\":\"rational polynomial isolation with original-domain validation\",\"notes\":[\"Real solutions within [0.0, 4.0].\",\"Common factors at original denominator zeros are excluded algebraically, including irrational zeros.\",\"Exact rational roots are verified by exact substitution in the original equation. roots contains binary64 display coordinates; distinct exact roots can share a coordinate, and evaluating a rounded coordinate near a pole may be unstable.\"],\"roots\":[2],\"status\":\"finite\"}}\n{\"ok\":true,\"result\":{\"components\":[{\"converged\":true,\"diagnostics\":[\"Finite quadrature error is an estimator; unobserved singularities or narrow features are not excluded.\"],\"estimatedError\":5.551115123125782e-18,\"evaluations\":167,\"lower\":{\"kind\":\"finite\",\"value\":0},\"method\":\"shared finite adaptive Simpson with independent initial grids\",\"refinements\":[{\"cutoff\":1,\"estimatedError\":5.551115123125782e-18,\"iteration\":0,\"partialValue\":1,\"tailEstimate\":0}],\"status\":\"converged\",\"upper\":{\"kind\":\"finite\",\"value\":1},\"value\":1}],\"converged\":true,\"diagnostics\":[\"Error and tail values are numerical estimates, not rigorous global bounds or a proof of convergence.\",\"Undetected remote mass, narrow features or oscillations can invalidate finite-sampling estimates; supply known interior breakpoints.\",\"All one-sided components must converge independently. Opposite divergent parts are never canceled to report a Cauchy principal value.\"],\"estimatedError\":5.551115123125782e-18,\"evaluations\":167,\"isProven\":false,\"lower\":{\"kind\":\"finite\",\"value\":0},\"method\":\"independent component quadrature with finite-domain transformations and explicit tail estimates\",\"status\":\"converged\",\"upper\":{\"kind\":\"finite\",\"value\":1},\"value\":1}}\n{\"ok\":true,\"result\":{\"exactExcludedPoints\":[],\"exactRoots\":[\"2\"],\"excludedPoints\":[],\"exclusionsAreComplete\":true,\"isComplete\":true,\"method\":\"rational polynomial isolation with original-domain validation\",\"notes\":[\"Real solutions within [0.0, 4.0].\",\"Common factors at original denominator zeros are excluded algebraically, including irrational zeros.\",\"Exact rational roots are verified by exact substitution in the original equation. roots contains binary64 display coordinates; distinct exact roots can share a coordinate, and evaluating a rounded coordinate near a pole may be unstable.\"],\"roots\":[2],\"status\":\"finite\"}}\n{\"ok\":true,\"result\":{\"decimal\":\"0.66666666666666666666666666666666666666666666666667\",\"digits\":50,\"method\":\"adaptive GMP rational intervals with MPFR outward-rounded elementary functions\",\"notes\":[\"The propagated real enclosure has one rounded value at every requested decimal place. Comparisons and domain decisions must be resolved before a result is returned. This certifies rounding for the represented inputs; it does not add precision to the supplied data.\"],\"workingDigits\":82}}\n{\"ok\":true,\"result\":{\"arguments\":{\"digits\":50,\"document\":{\"blocks\":[{\"enabled\":true,\"id\":\"35D306E6-E87E-4D6D-849D-54C434316EF1\",\"kind\":\"expression\",\"source\":\"a=2\",\"style\":{\"color\":\"#3264C8\",\"lineWidth\":2,\"opacity\":1},\"title\":\"Definition\"},{\"enabled\":true,\"id\":\"9B421DF7-8C0B-47BA-8568-0D1DDC697390\",\"kind\":\"expression\",\"source\":\"f(t)=a*t\",\"style\":{\"color\":\"#3264C8\",\"lineWidth\":2,\"opacity\":1},\"title\":\"Function\"}],\"id\":\"0662F55F-2BEA-4FD9-8DBB-0E970A4BAFE0\",\"mode\":\"professional\",\"revision\":\"7DC59766-78DB-4FAA-8BC5-A0F2F0464967\",\"schemaVersion\":1,\"settings\":{\"angleMode\":\"radians\",\"precision\":50,\"showGrid\":true,\"xMax\":10,\"xMin\":-10,\"yMax\":10,\"yMin\":-10,\"zMax\":10,\"zMin\":-10},\"title\":\"Natural-language precision context\",\"variables\":{}},\"expression\":\"a*x\",\"lower\":0,\"upper\":1},\"operation\":\"integrate.improper\"}}\n{\"ok\":true,\"result\":{\"arguments\":{\"digits\":50,\"document\":{\"blocks\":[{\"enabled\":true,\"id\":\"35D306E6-E87E-4D6D-849D-54C434316EF1\",\"kind\":\"expression\",\"source\":\"a=2\",\"style\":{\"color\":\"#3264C8\",\"lineWidth\":2,\"opacity\":1},\"title\":\"Definition\"},{\"enabled\":true,\"id\":\"9B421DF7-8C0B-47BA-8568-0D1DDC697390\",\"kind\":\"expression\",\"source\":\"f(t)=a*t\",\"style\":{\"color\":\"#3264C8\",\"lineWidth\":2,\"opacity\":1},\"title\":\"Function\"}],\"id\":\"0662F55F-2BEA-4FD9-8DBB-0E970A4BAFE0\",\"mode\":\"professional\",\"revision\":\"7DC59766-78DB-4FAA-8BC5-A0F2F0464967\",\"schemaVersion\":1,\"settings\":{\"angleMode\":\"radians\",\"precision\":50,\"showGrid\":true,\"xMax\":10,\"xMin\":-10,\"yMax\":10,\"yMin\":-10,\"zMax\":10,\"zMin\":-10},\"title\":\"Natural-language precision context\",\"variables\":{}},\"expression\":\"x=a\",\"lower\":0,\"upper\":4,\"variable\":\"x\"},\"operation\":\"solve\"}}\n",
+        "stderr": ""
+      }
+    ],
+    "MCP": [
+      {
+        "requests": [
+          {
+            "jsonrpc": "2.0",
+            "id": "initialize",
+            "method": "initialize",
+            "params": {
+              "protocolVersion": "2025-11-25",
+              "capabilities": {},
+              "clientInfo": {
+                "name": "axiom-formula-context-reference",
+                "version": "1"
+              }
+            }
+          },
+          {
+            "jsonrpc": "2.0",
+            "method": "notifications/initialized"
+          },
+          {
+            "jsonrpc": "2.0",
+            "id": "integral-document-digits50",
+            "method": "tools/call",
+            "params": {
+              "name": "natural",
+              "arguments": {
+                "text": "integrate a*x from 0 to 1",
+                "digits": 50,
+                "document": {
+                  "schemaVersion": 1,
+                  "id": "0662F55F-2BEA-4FD9-8DBB-0E970A4BAFE0",
+                  "revision": "7DC59766-78DB-4FAA-8BC5-A0F2F0464967",
+                  "title": "Natural-language precision context",
+                  "mode": "professional",
+                  "blocks": [
+                    {
+                      "id": "35D306E6-E87E-4D6D-849D-54C434316EF1",
+                      "kind": "expression",
+                      "title": "Definition",
+                      "source": "a=2",
+                      "enabled": true,
+                      "style": {
+                        "color": "#3264C8",
+                        "lineWidth": 2,
+                        "opacity": 1
+                      }
+                    },
+                    {
+                      "id": "9B421DF7-8C0B-47BA-8568-0D1DDC697390",
+                      "kind": "expression",
+                      "title": "Function",
+                      "source": "f(t)=a*t",
+                      "enabled": true,
+                      "style": {
+                        "color": "#3264C8",
+                        "lineWidth": 2,
+                        "opacity": 1
+                      }
+                    }
+                  ],
+                  "variables": {},
+                  "settings": {
+                    "angleMode": "radians",
+                    "precision": 50,
+                    "xMin": -10,
+                    "xMax": 10,
+                    "yMin": -10,
+                    "yMax": 10,
+                    "zMin": -10,
+                    "zMax": 10,
+                    "showGrid": true
+                  }
+                }
+              }
+            }
+          },
+          {
+            "jsonrpc": "2.0",
+            "id": "solve-document-digits50",
+            "method": "tools/call",
+            "params": {
+              "name": "natural",
+              "arguments": {
+                "text": "solve x=a for x in [0, 4]",
+                "digits": 50,
+                "document": {
+                  "schemaVersion": 1,
+                  "id": "0662F55F-2BEA-4FD9-8DBB-0E970A4BAFE0",
+                  "revision": "7DC59766-78DB-4FAA-8BC5-A0F2F0464967",
+                  "title": "Natural-language precision context",
+                  "mode": "professional",
+                  "blocks": [
+                    {
+                      "id": "35D306E6-E87E-4D6D-849D-54C434316EF1",
+                      "kind": "expression",
+                      "title": "Definition",
+                      "source": "a=2",
+                      "enabled": true,
+                      "style": {
+                        "color": "#3264C8",
+                        "lineWidth": 2,
+                        "opacity": 1
+                      }
+                    },
+                    {
+                      "id": "9B421DF7-8C0B-47BA-8568-0D1DDC697390",
+                      "kind": "expression",
+                      "title": "Function",
+                      "source": "f(t)=a*t",
+                      "enabled": true,
+                      "style": {
+                        "color": "#3264C8",
+                        "lineWidth": 2,
+                        "opacity": 1
+                      }
+                    }
+                  ],
+                  "variables": {},
+                  "settings": {
+                    "angleMode": "radians",
+                    "precision": 50,
+                    "xMin": -10,
+                    "xMax": 10,
+                    "yMin": -10,
+                    "yMax": 10,
+                    "zMin": -10,
+                    "zMax": 10,
+                    "showGrid": true
+                  }
+                }
+              }
+            }
+          },
+          {
+            "jsonrpc": "2.0",
+            "id": "integral-document-default",
+            "method": "tools/call",
+            "params": {
+              "name": "natural",
+              "arguments": {
+                "text": "integrate a*x from 0 to 1",
+                "document": {
+                  "schemaVersion": 1,
+                  "id": "0662F55F-2BEA-4FD9-8DBB-0E970A4BAFE0",
+                  "revision": "7DC59766-78DB-4FAA-8BC5-A0F2F0464967",
+                  "title": "Natural-language precision context",
+                  "mode": "professional",
+                  "blocks": [
+                    {
+                      "id": "35D306E6-E87E-4D6D-849D-54C434316EF1",
+                      "kind": "expression",
+                      "title": "Definition",
+                      "source": "a=2",
+                      "enabled": true,
+                      "style": {
+                        "color": "#3264C8",
+                        "lineWidth": 2,
+                        "opacity": 1
+                      }
+                    },
+                    {
+                      "id": "9B421DF7-8C0B-47BA-8568-0D1DDC697390",
+                      "kind": "expression",
+                      "title": "Function",
+                      "source": "f(t)=a*t",
+                      "enabled": true,
+                      "style": {
+                        "color": "#3264C8",
+                        "lineWidth": 2,
+                        "opacity": 1
+                      }
+                    }
+                  ],
+                  "variables": {},
+                  "settings": {
+                    "angleMode": "radians",
+                    "precision": 50,
+                    "xMin": -10,
+                    "xMax": 10,
+                    "yMin": -10,
+                    "yMax": 10,
+                    "zMin": -10,
+                    "zMax": 10,
+                    "showGrid": true
+                  }
+                }
+              }
+            }
+          },
+          {
+            "jsonrpc": "2.0",
+            "id": "solve-document-default",
+            "method": "tools/call",
+            "params": {
+              "name": "natural",
+              "arguments": {
+                "text": "solve x=a for x in [0, 4]",
+                "document": {
+                  "schemaVersion": 1,
+                  "id": "0662F55F-2BEA-4FD9-8DBB-0E970A4BAFE0",
+                  "revision": "7DC59766-78DB-4FAA-8BC5-A0F2F0464967",
+                  "title": "Natural-language precision context",
+                  "mode": "professional",
+                  "blocks": [
+                    {
+                      "id": "35D306E6-E87E-4D6D-849D-54C434316EF1",
+                      "kind": "expression",
+                      "title": "Definition",
+                      "source": "a=2",
+                      "enabled": true,
+                      "style": {
+                        "color": "#3264C8",
+                        "lineWidth": 2,
+                        "opacity": 1
+                      }
+                    },
+                    {
+                      "id": "9B421DF7-8C0B-47BA-8568-0D1DDC697390",
+                      "kind": "expression",
+                      "title": "Function",
+                      "source": "f(t)=a*t",
+                      "enabled": true,
+                      "style": {
+                        "color": "#3264C8",
+                        "lineWidth": 2,
+                        "opacity": 1
+                      }
+                    }
+                  ],
+                  "variables": {},
+                  "settings": {
+                    "angleMode": "radians",
+                    "precision": 50,
+                    "xMin": -10,
+                    "xMax": 10,
+                    "yMin": -10,
+                    "yMax": 10,
+                    "zMin": -10,
+                    "zMax": 10,
+                    "showGrid": true
+                  }
+                }
+              }
+            }
+          },
+          {
+            "jsonrpc": "2.0",
+            "id": "integral-direct-control",
+            "method": "tools/call",
+            "params": {
+              "name": "integrate.improper",
+              "arguments": {
+                "expression": "a*x",
+                "variable": "x",
+                "lower": 0,
+                "upper": 1,
+                "document": {
+                  "schemaVersion": 1,
+                  "id": "0662F55F-2BEA-4FD9-8DBB-0E970A4BAFE0",
+                  "revision": "7DC59766-78DB-4FAA-8BC5-A0F2F0464967",
+                  "title": "Natural-language precision context",
+                  "mode": "professional",
+                  "blocks": [
+                    {
+                      "id": "35D306E6-E87E-4D6D-849D-54C434316EF1",
+                      "kind": "expression",
+                      "title": "Definition",
+                      "source": "a=2",
+                      "enabled": true,
+                      "style": {
+                        "color": "#3264C8",
+                        "lineWidth": 2,
+                        "opacity": 1
+                      }
+                    },
+                    {
+                      "id": "9B421DF7-8C0B-47BA-8568-0D1DDC697390",
+                      "kind": "expression",
+                      "title": "Function",
+                      "source": "f(t)=a*t",
+                      "enabled": true,
+                      "style": {
+                        "color": "#3264C8",
+                        "lineWidth": 2,
+                        "opacity": 1
+                      }
+                    }
+                  ],
+                  "variables": {},
+                  "settings": {
+                    "angleMode": "radians",
+                    "precision": 50,
+                    "xMin": -10,
+                    "xMax": 10,
+                    "yMin": -10,
+                    "yMax": 10,
+                    "zMin": -10,
+                    "zMax": 10,
+                    "showGrid": true
+                  }
+                }
+              }
+            }
+          },
+          {
+            "jsonrpc": "2.0",
+            "id": "solve-direct-control",
+            "method": "tools/call",
+            "params": {
+              "name": "solve",
+              "arguments": {
+                "expression": "x=a",
+                "variable": "x",
+                "lower": 0,
+                "upper": 4,
+                "document": {
+                  "schemaVersion": 1,
+                  "id": "0662F55F-2BEA-4FD9-8DBB-0E970A4BAFE0",
+                  "revision": "7DC59766-78DB-4FAA-8BC5-A0F2F0464967",
+                  "title": "Natural-language precision context",
+                  "mode": "professional",
+                  "blocks": [
+                    {
+                      "id": "35D306E6-E87E-4D6D-849D-54C434316EF1",
+                      "kind": "expression",
+                      "title": "Definition",
+                      "source": "a=2",
+                      "enabled": true,
+                      "style": {
+                        "color": "#3264C8",
+                        "lineWidth": 2,
+                        "opacity": 1
+                      }
+                    },
+                    {
+                      "id": "9B421DF7-8C0B-47BA-8568-0D1DDC697390",
+                      "kind": "expression",
+                      "title": "Function",
+                      "source": "f(t)=a*t",
+                      "enabled": true,
+                      "style": {
+                        "color": "#3264C8",
+                        "lineWidth": 2,
+                        "opacity": 1
+                      }
+                    }
+                  ],
+                  "variables": {},
+                  "settings": {
+                    "angleMode": "radians",
+                    "precision": 50,
+                    "xMin": -10,
+                    "xMax": 10,
+                    "yMin": -10,
+                    "yMax": 10,
+                    "zMin": -10,
+                    "zMax": 10,
+                    "showGrid": true
+                  }
+                }
+              }
+            }
+          },
+          {
+            "jsonrpc": "2.0",
+            "id": "calculate-document-digits50",
+            "method": "tools/call",
+            "params": {
+              "name": "natural",
+              "arguments": {
+                "text": "calculate a/3",
+                "digits": 50,
+                "document": {
+                  "schemaVersion": 1,
+                  "id": "0662F55F-2BEA-4FD9-8DBB-0E970A4BAFE0",
+                  "revision": "7DC59766-78DB-4FAA-8BC5-A0F2F0464967",
+                  "title": "Natural-language precision context",
+                  "mode": "professional",
+                  "blocks": [
+                    {
+                      "id": "35D306E6-E87E-4D6D-849D-54C434316EF1",
+                      "kind": "expression",
+                      "title": "Definition",
+                      "source": "a=2",
+                      "enabled": true,
+                      "style": {
+                        "color": "#3264C8",
+                        "lineWidth": 2,
+                        "opacity": 1
+                      }
+                    },
+                    {
+                      "id": "9B421DF7-8C0B-47BA-8568-0D1DDC697390",
+                      "kind": "expression",
+                      "title": "Function",
+                      "source": "f(t)=a*t",
+                      "enabled": true,
+                      "style": {
+                        "color": "#3264C8",
+                        "lineWidth": 2,
+                        "opacity": 1
+                      }
+                    }
+                  ],
+                  "variables": {},
+                  "settings": {
+                    "angleMode": "radians",
+                    "precision": 50,
+                    "xMin": -10,
+                    "xMax": 10,
+                    "yMin": -10,
+                    "yMax": 10,
+                    "zMin": -10,
+                    "zMax": 10,
+                    "showGrid": true
+                  }
+                }
+              }
+            }
+          },
+          {
+            "jsonrpc": "2.0",
+            "id": "preview-integral-document-digits50",
+            "method": "tools/call",
+            "params": {
+              "name": "natural.interpret",
+              "arguments": {
+                "text": "integrate a*x from 0 to 1",
+                "digits": 50,
+                "document": {
+                  "schemaVersion": 1,
+                  "id": "0662F55F-2BEA-4FD9-8DBB-0E970A4BAFE0",
+                  "revision": "7DC59766-78DB-4FAA-8BC5-A0F2F0464967",
+                  "title": "Natural-language precision context",
+                  "mode": "professional",
+                  "blocks": [
+                    {
+                      "id": "35D306E6-E87E-4D6D-849D-54C434316EF1",
+                      "kind": "expression",
+                      "title": "Definition",
+                      "source": "a=2",
+                      "enabled": true,
+                      "style": {
+                        "color": "#3264C8",
+                        "lineWidth": 2,
+                        "opacity": 1
+                      }
+                    },
+                    {
+                      "id": "9B421DF7-8C0B-47BA-8568-0D1DDC697390",
+                      "kind": "expression",
+                      "title": "Function",
+                      "source": "f(t)=a*t",
+                      "enabled": true,
+                      "style": {
+                        "color": "#3264C8",
+                        "lineWidth": 2,
+                        "opacity": 1
+                      }
+                    }
+                  ],
+                  "variables": {},
+                  "settings": {
+                    "angleMode": "radians",
+                    "precision": 50,
+                    "xMin": -10,
+                    "xMax": 10,
+                    "yMin": -10,
+                    "yMax": 10,
+                    "zMin": -10,
+                    "zMax": 10,
+                    "showGrid": true
+                  }
+                }
+              }
+            }
+          },
+          {
+            "jsonrpc": "2.0",
+            "id": "preview-solve-document-digits50",
+            "method": "tools/call",
+            "params": {
+              "name": "natural.interpret",
+              "arguments": {
+                "text": "solve x=a for x in [0, 4]",
+                "digits": 50,
+                "document": {
+                  "schemaVersion": 1,
+                  "id": "0662F55F-2BEA-4FD9-8DBB-0E970A4BAFE0",
+                  "revision": "7DC59766-78DB-4FAA-8BC5-A0F2F0464967",
+                  "title": "Natural-language precision context",
+                  "mode": "professional",
+                  "blocks": [
+                    {
+                      "id": "35D306E6-E87E-4D6D-849D-54C434316EF1",
+                      "kind": "expression",
+                      "title": "Definition",
+                      "source": "a=2",
+                      "enabled": true,
+                      "style": {
+                        "color": "#3264C8",
+                        "lineWidth": 2,
+                        "opacity": 1
+                      }
+                    },
+                    {
+                      "id": "9B421DF7-8C0B-47BA-8568-0D1DDC697390",
+                      "kind": "expression",
+                      "title": "Function",
+                      "source": "f(t)=a*t",
+                      "enabled": true,
+                      "style": {
+                        "color": "#3264C8",
+                        "lineWidth": 2,
+                        "opacity": 1
+                      }
+                    }
+                  ],
+                  "variables": {},
+                  "settings": {
+                    "angleMode": "radians",
+                    "precision": 50,
+                    "xMin": -10,
+                    "xMax": 10,
+                    "yMin": -10,
+                    "yMax": 10,
+                    "zMin": -10,
+                    "zMax": 10,
+                    "showGrid": true
+                  }
+                }
+              }
+            }
+          }
+        ],
+        "exitCode": 0,
+        "stdout": "{\"id\":\"initialize\",\"jsonrpc\":\"2.0\",\"result\":{\"capabilities\":{\"tools\":{\"listChanged\":false}},\"instructions\":\"Offline math and editable documents through Axiom's shared engine. Inspect convergence, residuals, domains and diagnostics. Rendered images are not editable documents. Existing file saves require revision preconditions. Recognition results require review before calculation.\",\"protocolVersion\":\"2025-11-25\",\"serverInfo\":{\"name\":\"axiom-mcp\",\"title\":\"Axiom\",\"version\":\"0.1.0-beta.1\"}}}\n{\"id\":\"solve-document-default\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"exactExcludedPoints\\\":[],\\\"exactRoots\\\":[\\\"2\\\"],\\\"excludedPoints\\\":[],\\\"exclusionsAreComplete\\\":true,\\\"isComplete\\\":true,\\\"method\\\":\\\"rational polynomial isolation with original-domain validation\\\",\\\"notes\\\":[\\\"Real solutions within [0.0, 4.0].\\\",\\\"Common factors at original denominator zeros are excluded algebraically, including irrational zeros.\\\",\\\"Exact rational roots are verified by exact substitution in the original equation. roots contains binary64 display coordinates; distinct exact roots can share a coordinate, and evaluating a rounded coordinate near a pole may be unstable.\\\"],\\\"roots\\\":[2],\\\"status\\\":\\\"finite\\\"}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"exactExcludedPoints\":[],\"exactRoots\":[\"2\"],\"excludedPoints\":[],\"exclusionsAreComplete\":true,\"isComplete\":true,\"method\":\"rational polynomial isolation with original-domain validation\",\"notes\":[\"Real solutions within [0.0, 4.0].\",\"Common factors at original denominator zeros are excluded algebraically, including irrational zeros.\",\"Exact rational roots are verified by exact substitution in the original equation. roots contains binary64 display coordinates; distinct exact roots can share a coordinate, and evaluating a rounded coordinate near a pole may be unstable.\"],\"roots\":[2],\"status\":\"finite\"}}}\n{\"id\":\"solve-document-digits50\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"exactExcludedPoints\\\":[],\\\"exactRoots\\\":[\\\"2\\\"],\\\"excludedPoints\\\":[],\\\"exclusionsAreComplete\\\":true,\\\"isComplete\\\":true,\\\"method\\\":\\\"rational polynomial isolation with original-domain validation\\\",\\\"notes\\\":[\\\"Real solutions within [0.0, 4.0].\\\",\\\"Common factors at original denominator zeros are excluded algebraically, including irrational zeros.\\\",\\\"Exact rational roots are verified by exact substitution in the original equation. roots contains binary64 display coordinates; distinct exact roots can share a coordinate, and evaluating a rounded coordinate near a pole may be unstable.\\\"],\\\"roots\\\":[2],\\\"status\\\":\\\"finite\\\"}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"exactExcludedPoints\":[],\"exactRoots\":[\"2\"],\"excludedPoints\":[],\"exclusionsAreComplete\":true,\"isComplete\":true,\"method\":\"rational polynomial isolation with original-domain validation\",\"notes\":[\"Real solutions within [0.0, 4.0].\",\"Common factors at original denominator zeros are excluded algebraically, including irrational zeros.\",\"Exact rational roots are verified by exact substitution in the original equation. roots contains binary64 display coordinates; distinct exact roots can share a coordinate, and evaluating a rounded coordinate near a pole may be unstable.\"],\"roots\":[2],\"status\":\"finite\"}}}\n{\"id\":\"integral-document-default\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"components\\\":[{\\\"converged\\\":true,\\\"diagnostics\\\":[\\\"Finite quadrature error is an estimator; unobserved singularities or narrow features are not excluded.\\\"],\\\"estimatedError\\\":5.551115123125782e-18,\\\"evaluations\\\":167,\\\"lower\\\":{\\\"kind\\\":\\\"finite\\\",\\\"value\\\":0},\\\"method\\\":\\\"shared finite adaptive Simpson with independent initial grids\\\",\\\"refinements\\\":[{\\\"cutoff\\\":1,\\\"estimatedError\\\":5.551115123125782e-18,\\\"iteration\\\":0,\\\"partialValue\\\":1,\\\"tailEstimate\\\":0}],\\\"status\\\":\\\"converged\\\",\\\"upper\\\":{\\\"kind\\\":\\\"finite\\\",\\\"value\\\":1},\\\"value\\\":1}],\\\"converged\\\":true,\\\"diagnostics\\\":[\\\"Error and tail values are numerical estimates, not rigorous global bounds or a proof of convergence.\\\",\\\"Undetected remote mass, narrow features or oscillations can invalidate finite-sampling estimates; supply known interior breakpoints.\\\",\\\"All one-sided components must converge independently. Opposite divergent parts are never canceled to report a Cauchy principal value.\\\"],\\\"estimatedError\\\":5.551115123125782e-18,\\\"evaluations\\\":167,\\\"isProven\\\":false,\\\"lower\\\":{\\\"kind\\\":\\\"finite\\\",\\\"value\\\":0},\\\"method\\\":\\\"independent component quadrature with finite-domain transformations and explicit tail estimates\\\",\\\"status\\\":\\\"converged\\\",\\\"upper\\\":{\\\"kind\\\":\\\"finite\\\",\\\"value\\\":1},\\\"value\\\":1}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"components\":[{\"converged\":true,\"diagnostics\":[\"Finite quadrature error is an estimator; unobserved singularities or narrow features are not excluded.\"],\"estimatedError\":5.551115123125782e-18,\"evaluations\":167,\"lower\":{\"kind\":\"finite\",\"value\":0},\"method\":\"shared finite adaptive Simpson with independent initial grids\",\"refinements\":[{\"cutoff\":1,\"estimatedError\":5.551115123125782e-18,\"iteration\":0,\"partialValue\":1,\"tailEstimate\":0}],\"status\":\"converged\",\"upper\":{\"kind\":\"finite\",\"value\":1},\"value\":1}],\"converged\":true,\"diagnostics\":[\"Error and tail values are numerical estimates, not rigorous global bounds or a proof of convergence.\",\"Undetected remote mass, narrow features or oscillations can invalidate finite-sampling estimates; supply known interior breakpoints.\",\"All one-sided components must converge independently. Opposite divergent parts are never canceled to report a Cauchy principal value.\"],\"estimatedError\":5.551115123125782e-18,\"evaluations\":167,\"isProven\":false,\"lower\":{\"kind\":\"finite\",\"value\":0},\"method\":\"independent component quadrature with finite-domain transformations and explicit tail estimates\",\"status\":\"converged\",\"upper\":{\"kind\":\"finite\",\"value\":1},\"value\":1}}}\n{\"id\":\"integral-document-digits50\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"components\\\":[{\\\"converged\\\":true,\\\"diagnostics\\\":[\\\"Finite quadrature error is an estimator; unobserved singularities or narrow features are not excluded.\\\"],\\\"estimatedError\\\":5.551115123125782e-18,\\\"evaluations\\\":167,\\\"lower\\\":{\\\"kind\\\":\\\"finite\\\",\\\"value\\\":0},\\\"method\\\":\\\"shared finite adaptive Simpson with independent initial grids\\\",\\\"refinements\\\":[{\\\"cutoff\\\":1,\\\"estimatedError\\\":5.551115123125782e-18,\\\"iteration\\\":0,\\\"partialValue\\\":1,\\\"tailEstimate\\\":0}],\\\"status\\\":\\\"converged\\\",\\\"upper\\\":{\\\"kind\\\":\\\"finite\\\",\\\"value\\\":1},\\\"value\\\":1}],\\\"converged\\\":true,\\\"diagnostics\\\":[\\\"Error and tail values are numerical estimates, not rigorous global bounds or a proof of convergence.\\\",\\\"Undetected remote mass, narrow features or oscillations can invalidate finite-sampling estimates; supply known interior breakpoints.\\\",\\\"All one-sided components must converge independently. Opposite divergent parts are never canceled to report a Cauchy principal value.\\\"],\\\"estimatedError\\\":5.551115123125782e-18,\\\"evaluations\\\":167,\\\"isProven\\\":false,\\\"lower\\\":{\\\"kind\\\":\\\"finite\\\",\\\"value\\\":0},\\\"method\\\":\\\"independent component quadrature with finite-domain transformations and explicit tail estimates\\\",\\\"status\\\":\\\"converged\\\",\\\"upper\\\":{\\\"kind\\\":\\\"finite\\\",\\\"value\\\":1},\\\"value\\\":1}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"components\":[{\"converged\":true,\"diagnostics\":[\"Finite quadrature error is an estimator; unobserved singularities or narrow features are not excluded.\"],\"estimatedError\":5.551115123125782e-18,\"evaluations\":167,\"lower\":{\"kind\":\"finite\",\"value\":0},\"method\":\"shared finite adaptive Simpson with independent initial grids\",\"refinements\":[{\"cutoff\":1,\"estimatedError\":5.551115123125782e-18,\"iteration\":0,\"partialValue\":1,\"tailEstimate\":0}],\"status\":\"converged\",\"upper\":{\"kind\":\"finite\",\"value\":1},\"value\":1}],\"converged\":true,\"diagnostics\":[\"Error and tail values are numerical estimates, not rigorous global bounds or a proof of convergence.\",\"Undetected remote mass, narrow features or oscillations can invalidate finite-sampling estimates; supply known interior breakpoints.\",\"All one-sided components must converge independently. Opposite divergent parts are never canceled to report a Cauchy principal value.\"],\"estimatedError\":5.551115123125782e-18,\"evaluations\":167,\"isProven\":false,\"lower\":{\"kind\":\"finite\",\"value\":0},\"method\":\"independent component quadrature with finite-domain transformations and explicit tail estimates\",\"status\":\"converged\",\"upper\":{\"kind\":\"finite\",\"value\":1},\"value\":1}}}\n{\"id\":\"solve-direct-control\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"exactExcludedPoints\\\":[],\\\"exactRoots\\\":[\\\"2\\\"],\\\"excludedPoints\\\":[],\\\"exclusionsAreComplete\\\":true,\\\"isComplete\\\":true,\\\"method\\\":\\\"rational polynomial isolation with original-domain validation\\\",\\\"notes\\\":[\\\"Real solutions within [0.0, 4.0].\\\",\\\"Common factors at original denominator zeros are excluded algebraically, including irrational zeros.\\\",\\\"Exact rational roots are verified by exact substitution in the original equation. roots contains binary64 display coordinates; distinct exact roots can share a coordinate, and evaluating a rounded coordinate near a pole may be unstable.\\\"],\\\"roots\\\":[2],\\\"status\\\":\\\"finite\\\"}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"exactExcludedPoints\":[],\"exactRoots\":[\"2\"],\"excludedPoints\":[],\"exclusionsAreComplete\":true,\"isComplete\":true,\"method\":\"rational polynomial isolation with original-domain validation\",\"notes\":[\"Real solutions within [0.0, 4.0].\",\"Common factors at original denominator zeros are excluded algebraically, including irrational zeros.\",\"Exact rational roots are verified by exact substitution in the original equation. roots contains binary64 display coordinates; distinct exact roots can share a coordinate, and evaluating a rounded coordinate near a pole may be unstable.\"],\"roots\":[2],\"status\":\"finite\"}}}\n{\"id\":\"integral-direct-control\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"components\\\":[{\\\"converged\\\":true,\\\"diagnostics\\\":[\\\"Finite quadrature error is an estimator; unobserved singularities or narrow features are not excluded.\\\"],\\\"estimatedError\\\":5.551115123125782e-18,\\\"evaluations\\\":167,\\\"lower\\\":{\\\"kind\\\":\\\"finite\\\",\\\"value\\\":0},\\\"method\\\":\\\"shared finite adaptive Simpson with independent initial grids\\\",\\\"refinements\\\":[{\\\"cutoff\\\":1,\\\"estimatedError\\\":5.551115123125782e-18,\\\"iteration\\\":0,\\\"partialValue\\\":1,\\\"tailEstimate\\\":0}],\\\"status\\\":\\\"converged\\\",\\\"upper\\\":{\\\"kind\\\":\\\"finite\\\",\\\"value\\\":1},\\\"value\\\":1}],\\\"converged\\\":true,\\\"diagnostics\\\":[\\\"Error and tail values are numerical estimates, not rigorous global bounds or a proof of convergence.\\\",\\\"Undetected remote mass, narrow features or oscillations can invalidate finite-sampling estimates; supply known interior breakpoints.\\\",\\\"All one-sided components must converge independently. Opposite divergent parts are never canceled to report a Cauchy principal value.\\\"],\\\"estimatedError\\\":5.551115123125782e-18,\\\"evaluations\\\":167,\\\"isProven\\\":false,\\\"lower\\\":{\\\"kind\\\":\\\"finite\\\",\\\"value\\\":0},\\\"method\\\":\\\"independent component quadrature with finite-domain transformations and explicit tail estimates\\\",\\\"status\\\":\\\"converged\\\",\\\"upper\\\":{\\\"kind\\\":\\\"finite\\\",\\\"value\\\":1},\\\"value\\\":1}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"components\":[{\"converged\":true,\"diagnostics\":[\"Finite quadrature error is an estimator; unobserved singularities or narrow features are not excluded.\"],\"estimatedError\":5.551115123125782e-18,\"evaluations\":167,\"lower\":{\"kind\":\"finite\",\"value\":0},\"method\":\"shared finite adaptive Simpson with independent initial grids\",\"refinements\":[{\"cutoff\":1,\"estimatedError\":5.551115123125782e-18,\"iteration\":0,\"partialValue\":1,\"tailEstimate\":0}],\"status\":\"converged\",\"upper\":{\"kind\":\"finite\",\"value\":1},\"value\":1}],\"converged\":true,\"diagnostics\":[\"Error and tail values are numerical estimates, not rigorous global bounds or a proof of convergence.\",\"Undetected remote mass, narrow features or oscillations can invalidate finite-sampling estimates; supply known interior breakpoints.\",\"All one-sided components must converge independently. Opposite divergent parts are never canceled to report a Cauchy principal value.\"],\"estimatedError\":5.551115123125782e-18,\"evaluations\":167,\"isProven\":false,\"lower\":{\"kind\":\"finite\",\"value\":0},\"method\":\"independent component quadrature with finite-domain transformations and explicit tail estimates\",\"status\":\"converged\",\"upper\":{\"kind\":\"finite\",\"value\":1},\"value\":1}}}\n{\"id\":\"calculate-document-digits50\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"decimal\\\":\\\"0.66666666666666666666666666666666666666666666666667\\\",\\\"digits\\\":50,\\\"method\\\":\\\"adaptive GMP rational intervals with MPFR outward-rounded elementary functions\\\",\\\"notes\\\":[\\\"The propagated real enclosure has one rounded value at every requested decimal place. Comparisons and domain decisions must be resolved before a result is returned. This certifies rounding for the represented inputs; it does not add precision to the supplied data.\\\"],\\\"workingDigits\\\":82}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"decimal\":\"0.66666666666666666666666666666666666666666666666667\",\"digits\":50,\"method\":\"adaptive GMP rational intervals with MPFR outward-rounded elementary functions\",\"notes\":[\"The propagated real enclosure has one rounded value at every requested decimal place. Comparisons and domain decisions must be resolved before a result is returned. This certifies rounding for the represented inputs; it does not add precision to the supplied data.\"],\"workingDigits\":82}}}\n{\"id\":\"preview-integral-document-digits50\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"arguments\\\":{\\\"digits\\\":50,\\\"document\\\":{\\\"blocks\\\":[{\\\"enabled\\\":true,\\\"id\\\":\\\"35D306E6-E87E-4D6D-849D-54C434316EF1\\\",\\\"kind\\\":\\\"expression\\\",\\\"source\\\":\\\"a=2\\\",\\\"style\\\":{\\\"color\\\":\\\"#3264C8\\\",\\\"lineWidth\\\":2,\\\"opacity\\\":1},\\\"title\\\":\\\"Definition\\\"},{\\\"enabled\\\":true,\\\"id\\\":\\\"9B421DF7-8C0B-47BA-8568-0D1DDC697390\\\",\\\"kind\\\":\\\"expression\\\",\\\"source\\\":\\\"f(t)=a*t\\\",\\\"style\\\":{\\\"color\\\":\\\"#3264C8\\\",\\\"lineWidth\\\":2,\\\"opacity\\\":1},\\\"title\\\":\\\"Function\\\"}],\\\"id\\\":\\\"0662F55F-2BEA-4FD9-8DBB-0E970A4BAFE0\\\",\\\"mode\\\":\\\"professional\\\",\\\"revision\\\":\\\"7DC59766-78DB-4FAA-8BC5-A0F2F0464967\\\",\\\"schemaVersion\\\":1,\\\"settings\\\":{\\\"angleMode\\\":\\\"radians\\\",\\\"precision\\\":50,\\\"showGrid\\\":true,\\\"xMax\\\":10,\\\"xMin\\\":-10,\\\"yMax\\\":10,\\\"yMin\\\":-10,\\\"zMax\\\":10,\\\"zMin\\\":-10},\\\"title\\\":\\\"Natural-language precision context\\\",\\\"variables\\\":{}},\\\"expression\\\":\\\"a*x\\\",\\\"lower\\\":0,\\\"upper\\\":1},\\\"operation\\\":\\\"integrate.improper\\\"}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"arguments\":{\"digits\":50,\"document\":{\"blocks\":[{\"enabled\":true,\"id\":\"35D306E6-E87E-4D6D-849D-54C434316EF1\",\"kind\":\"expression\",\"source\":\"a=2\",\"style\":{\"color\":\"#3264C8\",\"lineWidth\":2,\"opacity\":1},\"title\":\"Definition\"},{\"enabled\":true,\"id\":\"9B421DF7-8C0B-47BA-8568-0D1DDC697390\",\"kind\":\"expression\",\"source\":\"f(t)=a*t\",\"style\":{\"color\":\"#3264C8\",\"lineWidth\":2,\"opacity\":1},\"title\":\"Function\"}],\"id\":\"0662F55F-2BEA-4FD9-8DBB-0E970A4BAFE0\",\"mode\":\"professional\",\"revision\":\"7DC59766-78DB-4FAA-8BC5-A0F2F0464967\",\"schemaVersion\":1,\"settings\":{\"angleMode\":\"radians\",\"precision\":50,\"showGrid\":true,\"xMax\":10,\"xMin\":-10,\"yMax\":10,\"yMin\":-10,\"zMax\":10,\"zMin\":-10},\"title\":\"Natural-language precision context\",\"variables\":{}},\"expression\":\"a*x\",\"lower\":0,\"upper\":1},\"operation\":\"integrate.improper\"}}}\n{\"id\":\"preview-solve-document-digits50\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"arguments\\\":{\\\"digits\\\":50,\\\"document\\\":{\\\"blocks\\\":[{\\\"enabled\\\":true,\\\"id\\\":\\\"35D306E6-E87E-4D6D-849D-54C434316EF1\\\",\\\"kind\\\":\\\"expression\\\",\\\"source\\\":\\\"a=2\\\",\\\"style\\\":{\\\"color\\\":\\\"#3264C8\\\",\\\"lineWidth\\\":2,\\\"opacity\\\":1},\\\"title\\\":\\\"Definition\\\"},{\\\"enabled\\\":true,\\\"id\\\":\\\"9B421DF7-8C0B-47BA-8568-0D1DDC697390\\\",\\\"kind\\\":\\\"expression\\\",\\\"source\\\":\\\"f(t)=a*t\\\",\\\"style\\\":{\\\"color\\\":\\\"#3264C8\\\",\\\"lineWidth\\\":2,\\\"opacity\\\":1},\\\"title\\\":\\\"Function\\\"}],\\\"id\\\":\\\"0662F55F-2BEA-4FD9-8DBB-0E970A4BAFE0\\\",\\\"mode\\\":\\\"professional\\\",\\\"revision\\\":\\\"7DC59766-78DB-4FAA-8BC5-A0F2F0464967\\\",\\\"schemaVersion\\\":1,\\\"settings\\\":{\\\"angleMode\\\":\\\"radians\\\",\\\"precision\\\":50,\\\"showGrid\\\":true,\\\"xMax\\\":10,\\\"xMin\\\":-10,\\\"yMax\\\":10,\\\"yMin\\\":-10,\\\"zMax\\\":10,\\\"zMin\\\":-10},\\\"title\\\":\\\"Natural-language precision context\\\",\\\"variables\\\":{}},\\\"expression\\\":\\\"x=a\\\",\\\"lower\\\":0,\\\"upper\\\":4,\\\"variable\\\":\\\"x\\\"},\\\"operation\\\":\\\"solve\\\"}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"arguments\":{\"digits\":50,\"document\":{\"blocks\":[{\"enabled\":true,\"id\":\"35D306E6-E87E-4D6D-849D-54C434316EF1\",\"kind\":\"expression\",\"source\":\"a=2\",\"style\":{\"color\":\"#3264C8\",\"lineWidth\":2,\"opacity\":1},\"title\":\"Definition\"},{\"enabled\":true,\"id\":\"9B421DF7-8C0B-47BA-8568-0D1DDC697390\",\"kind\":\"expression\",\"source\":\"f(t)=a*t\",\"style\":{\"color\":\"#3264C8\",\"lineWidth\":2,\"opacity\":1},\"title\":\"Function\"}],\"id\":\"0662F55F-2BEA-4FD9-8DBB-0E970A4BAFE0\",\"mode\":\"professional\",\"revision\":\"7DC59766-78DB-4FAA-8BC5-A0F2F0464967\",\"schemaVersion\":1,\"settings\":{\"angleMode\":\"radians\",\"precision\":50,\"showGrid\":true,\"xMax\":10,\"xMin\":-10,\"yMax\":10,\"yMin\":-10,\"zMax\":10,\"zMin\":-10},\"title\":\"Natural-language precision context\",\"variables\":{}},\"expression\":\"x=a\",\"lower\":0,\"upper\":4,\"variable\":\"x\"},\"operation\":\"solve\"}}}\n",
+        "stderr": ""
+      }
+    ]
+  },
+  "passed": true,
+  "nativeUIExecuted": false,
+  "releaseAcceptance": "pending",
+  "sourceFingerprint": "7cca58a997376a7d9dedb8d2967f689f47d005e8172e815a6f41dbd085f0706f",
+  "worktreeChanges": [],
+  "fixtureSHA256": "8a3094d2765c95695be42be6e3146eb32cff78072c04c29a40631e678ea6efff",
+  "scriptSHA256": "d938dc7e3a1cf0808c7bd51edd4c6733fa47ef15861a504d060b678d56ce7a3f",
+  "binarySHA256": {
+    "axiom": "ca2959d7c98601018f515d3cbf2a102899d28bb3b7a95c1a54077137fa114e71",
+    "axiom-mcp": "3308348b87dc49af6e24b1582379b909627178a9ff2ce9d14b196f502e8e68d9"
+  },
+  "adjacentResourceSHA256": {
+    "Axiom_AxiomDocument.resources/function-plugin.schema.json": "a72a2b298e8de0329c8be5a479232ad7c3ddf2e5e159c4a00813c6562c0d9b32",
+    "Axiom_AxiomDocument.resources/geometry.schema.json": "c2cf45e02d93dfedb2e75f195f3920d266a1c790f08ca8fc411d00fa0d5f6637",
+    "Axiom_AxiomDocument.resources/plot-series.schema.json": "5040c8f84a85dd6364a9231196b16bd4b7f4ae5d0926d39718cf5d80e0d3da0e",
+    "Axiom_AxiomDocument.resources/strokes.schema.json": "cea241c32454bcd975734b93ce1d9ecf42466382c6016609e05a3e881e21183f",
+    "Axiom_AxiomDocument.resources/workspace.schema.json": "0d081bb1ff3485c8fb3bf0e1c4a66ea18067a9e0a24504a2c6e85f8112d7f73d",
+    "Axiom_AxiomVersion.resources/Version.json": "33cb96cd353a100ab870cea335e33f34e1e0cd910731a5473dda8f2801d5ce5d"
+  },
+  "reference": "Ordinary linear equation and polynomial integral, with independent rational Decimal rounding. No native UI acceptance is implied.",
+  "versionTranscript": {
+    "exitCode": 0,
+    "stdout": "{\"build\":\"65\",\"displayName\":\"Axiom 0.1.0 Beta 1\",\"version\":\"0.1.0-beta.1\"}\n",
+    "stderr": ""
+  },
+  "version": {
+    "build": "65",
+    "displayName": "Axiom 0.1.0 Beta 1",
+    "version": "0.1.0-beta.1"
+  },
+  "caseCount": 9,
+  "cliPassed": 9,
+  "mcpPassed": 9,
+  "failedCases": []
+}

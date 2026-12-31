@@ -116,6 +116,37 @@ hash, all listed artifact bytes, the unchanged before/after inputs and the
 actual saved 185 XCTest + 2 Swift Testing XML cases. Those archive checks are
 historical evidence readback, distinct from the focused execution.
 
-At this integration commit the new focused CI has not completed. Its result
-will be recorded with its actual source commit, fingerprint and helper hashes.
-No macOS UI run is claimed for this precision change.
+The post-commit focused run
+[52935391649](https://github.com/airanluo-dot/Axiom/actions/runs/52935391649)
+completed successfully on source
+`ecc0a4c984815a09ba599d9271582ea5a94cbbac`. Both locked-dependency checks and
+both actual helper builds passed. The strict XML gate counted **14 passed
+XCTest methods**, and the unchanged fixed cases passed **9/9 through CLI and
+9/9 through MCP**. There were no verification issues or worktree changes.
+The actual source fingerprint is
+`7cca58a997376a7d9dedb8d2967f689f47d005e8172e815a6f41dbd085f0706f`.
+
+The two original failures now produce:
+
+- Integral: value 1, `converged=true`, estimated error approximately
+  `5.551115123125782e-18`, with the original `isProven=false` and numerical
+  caveats retained. This does not claim 50-place quadrature accuracy.
+- Equation: exact root `2`, `status=finite`, `isComplete=true` for the requested
+  interval, with original-domain validation and the distinction between exact
+  roots and binary64 display coordinates retained.
+
+The genuine 50-place scalar control still agrees with independently rounded
+Decimal 2/3. Both previews preserve the document and requested digits unchanged.
+The native professional-mode caption and machine-readable tool descriptions
+explain that the decimal-place preference applies to scalar decimal evaluation;
+other operations keep their own exact or numerical methods.
+
+The complete [new responses](Evidence/NaturalPrecision-After/ReferenceResults.json),
+[decoded job log](Evidence/NaturalPrecision-After/Job.log),
+[source/artifact identity](Evidence/NaturalPrecision-After/SourceIdentity.json) and
+[historical archive readback](Evidence/NaturalPrecision-After/CloudEvidenceReadback.json)
+are retained separately from the original failed baseline. GitHub artifact
+`18316573659` is 39,559 bytes with reported SHA-256
+`069f9b6b499230bc078b932554b5e8d9fc223b6b63c43da7fbba533d871a0f1c`.
+No macOS UI run is claimed for this precision change; physical interaction and
+all 358 original requirements remain pending final acceptance.
