@@ -8,6 +8,7 @@ import sys
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
 from version import ROOT, version
 from coverage_validation import CoverageValidationError, validate_coverage
+from release_history import ReleaseHistoryError, inspect_repository_history, validate_notes
 
 def source_fingerprint():
     digest = hashlib.sha256()
@@ -21,7 +22,7 @@ def source_fingerprint():
     return digest.hexdigest()
 
 def main():
-    p=argparse.ArgumentParser();p.add_argument('--fingerprint',action='store_true');args=p.parse_args()
+    p=argparse.ArgumentParser();p.add_argument('--fingerprint',action='store_true');p.add_argument('--release-history',type=pathlib.Path);args=p.parse_args()
     if args.fingerprint: print(source_fingerprint()); return
     v=version(); coverage=json.loads((ROOT/'Docs/Coverage.json').read_text())
     try:
@@ -46,6 +47,15 @@ def main():
     notes=ROOT/'Docs/ReleaseNotes'/f"{v['tag']}.md"
     assert notes.is_file() and len(notes.read_text().strip())>100, 'Missing accurate release notes'
     assert 'UNRELEASED' not in notes.read_text(), 'Release notes remain a draft'
+    try:
+        history=inspect_repository_history(args.release_history or ROOT/'artifacts/release-history.json',candidate=v)
+        validate_notes(notes.read_text(),history)
+    except (ReleaseHistoryError,OSError,ValueError) as error:
+        raise SystemExit('Release blocked: invalid version history or note baseline: '+str(error))
+    history.update(fullReleaseGatePassed=True,releaseNotes=str(notes.relative_to(ROOT)),
+                   scope='Full existing release gates plus history and note-baseline checks; native/physical execution remains in its separate source-bound evidence.')
+    (ROOT/'artifacts').mkdir(exist_ok=True)
+    (ROOT/'artifacts/ReleaseHistoryValidation.json').write_text(json.dumps(history,indent=2)+'\n')
     print('Full acceptance and artifact gate passed for '+v['tag'])
 
 if __name__=='__main__':main()

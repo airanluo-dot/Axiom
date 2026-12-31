@@ -8215,6 +8215,12 @@
           "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52771129046",
           "testSource": "Tests/AxiomVersionTests/VersionTests.swift",
           "scope": "Selected portable regression cases; not full functional or native acceptance"
+        },
+        {
+          "build": 65,
+          "sourceFingerprint": "c7eccd542f4398ea3c52faf5bf44565f504f0cd8270c00d25076f5e894936752",
+          "record": "Docs/Evidence/Cloud-VersionHistory65.json",
+          "scope": "Current and historical canonical sources have common explicit validation under normal and optimized interpreters."
         }
       ]
     },
@@ -8241,9 +8247,27 @@
       "module": "AxiomVersion",
       "source": "Docs/ProductRequirements.md",
       "implementation": "partial",
-      "automatedVerification": "not_run",
+      "automatedVerification": "partial_pass",
       "acceptance": "pending",
-      "evidence": []
+      "evidence": [
+        {
+          "implementationParent": "f49593a6f4a2c9f8cbcf74b17d94b10d074f08bc",
+          "record": "Docs/ReleaseValidation.md",
+          "scope": "Version history/build/Beta sequence and actual same-channel note baseline checks implemented. Explicit synthetic/Git controls pending execution. No release created."
+        },
+        {
+          "sourceCommit": "0548082297f5d431a37cab2ce987130e7121727b",
+          "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52928309897",
+          "record": "Docs/Evidence/ReleaseHistory-0548082.json",
+          "scope": "Fourteen actual Python/Git policy controls passed. Read-only current public history has zero releases and initial same-channel baseline. No tag or release was created; product/native/physical and actual published-note acceptance remain pending."
+        },
+        {
+          "build": 65,
+          "sourceFingerprint": "c7eccd542f4398ea3c52faf5bf44565f504f0cd8270c00d25076f5e894936752",
+          "record": "Docs/Evidence/Cloud-VersionHistory65.json",
+          "scope": "Read-only tag and release snapshots plus synthetic published-build comparisons."
+        }
+      ]
     },
     {
       "id": "RELEASE-004",
@@ -8259,6 +8283,12 @@
           "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52771129046",
           "testSource": "Tests/AxiomVersionTests/VersionTests.swift",
           "scope": "Selected portable regression cases; not full functional or native acceptance"
+        },
+        {
+          "build": 65,
+          "sourceFingerprint": "c7eccd542f4398ea3c52faf5bf44565f504f0cd8270c00d25076f5e894936752",
+          "record": "Docs/Evidence/Cloud-VersionHistory65.json",
+          "scope": "SemVer numeric ordering through long identifiers."
         }
       ]
     },
@@ -8268,9 +8298,27 @@
       "module": "AxiomVersion",
       "source": "Docs/ProductRequirements.md",
       "implementation": "partial",
-      "automatedVerification": "not_run",
+      "automatedVerification": "partial_pass",
       "acceptance": "pending",
-      "evidence": []
+      "evidence": [
+        {
+          "implementationParent": "f49593a6f4a2c9f8cbcf74b17d94b10d074f08bc",
+          "record": "Docs/ReleaseValidation.md",
+          "scope": "Version history/build/Beta sequence and actual same-channel note baseline checks implemented. Explicit synthetic/Git controls pending execution. No release created."
+        },
+        {
+          "sourceCommit": "0548082297f5d431a37cab2ce987130e7121727b",
+          "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52928309897",
+          "record": "Docs/Evidence/ReleaseHistory-0548082.json",
+          "scope": "Fourteen actual Python/Git policy controls passed. Read-only current public history has zero releases and initial same-channel baseline. No tag or release was created; product/native/physical and actual published-note acceptance remain pending."
+        },
+        {
+          "build": 65,
+          "sourceFingerprint": "c7eccd542f4398ea3c52faf5bf44565f504f0cd8270c00d25076f5e894936752",
+          "record": "Docs/Evidence/Cloud-VersionHistory65.json",
+          "scope": "Numeric Beta continuity and new-version reset controls."
+        }
+      ]
     },
     {
       "id": "RELEASE-006",
@@ -8303,6 +8351,12 @@
           "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52771129046",
           "testSource": "Tests/AxiomVersionTests/VersionTests.swift",
           "scope": "Selected portable regression cases; not full functional or native acceptance"
+        },
+        {
+          "build": 65,
+          "sourceFingerprint": "c7eccd542f4398ea3c52faf5bf44565f504f0cd8270c00d25076f5e894936752",
+          "record": "Docs/Evidence/Cloud-VersionHistory65.json",
+          "scope": "Older and equal versions are not offered in either channel."
         }
       ]
     },
@@ -8320,6 +8374,12 @@
           "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52771129046",
           "testSource": "Tests/AxiomVersionTests/VersionTests.swift",
           "scope": "Selected portable regression cases; not full functional or native acceptance"
+        },
+        {
+          "build": 65,
+          "sourceFingerprint": "c7eccd542f4398ea3c52faf5bf44565f504f0cd8270c00d25076f5e894936752",
+          "record": "Docs/Evidence/Cloud-VersionHistory65.json",
+          "scope": "Beta filters invalid Beta tags, Alpha and RC entries."
         }
       ]
     },
@@ -8337,6 +8397,12 @@
           "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52771129046",
           "testSource": "Tests/AxiomVersionTests/VersionTests.swift",
           "scope": "Selected portable regression cases; not full functional or native acceptance"
+        },
+        {
+          "build": 65,
+          "sourceFingerprint": "c7eccd542f4398ea3c52faf5bf44565f504f0cd8270c00d25076f5e894936752",
+          "record": "Docs/Evidence/Cloud-VersionHistory65.json",
+          "scope": "Stable filters prereleases independently of list order."
         }
       ]
     },
@@ -8346,9 +8412,27 @@
       "module": "AxiomVersion",
       "source": "Docs/ProductRequirements.md",
       "implementation": "partial",
-      "automatedVerification": "not_run",
+      "automatedVerification": "partial_pass",
       "acceptance": "pending",
-      "evidence": []
+      "evidence": [
+        {
+          "implementationParent": "f49593a6f4a2c9f8cbcf74b17d94b10d074f08bc",
+          "record": "Docs/ReleaseValidation.md",
+          "scope": "Version history/build/Beta sequence and actual same-channel note baseline checks implemented. Explicit synthetic/Git controls pending execution. No release created."
+        },
+        {
+          "sourceCommit": "0548082297f5d431a37cab2ce987130e7121727b",
+          "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52928309897",
+          "record": "Docs/Evidence/ReleaseHistory-0548082.json",
+          "scope": "Fourteen actual Python/Git policy controls passed. Read-only current public history has zero releases and initial same-channel baseline. No tag or release was created; product/native/physical and actual published-note acceptance remain pending."
+        },
+        {
+          "build": 65,
+          "sourceFingerprint": "c7eccd542f4398ea3c52faf5bf44565f504f0cd8270c00d25076f5e894936752",
+          "record": "Docs/Evidence/Cloud-VersionHistory65.json",
+          "scope": "Same-channel comparisons and initial release history. Actual release notes not yet approved."
+        }
+      ]
     },
     {
       "id": "RELEASE-011",
@@ -8376,9 +8460,16 @@
       "module": "AxiomVersion",
       "source": "Docs/ProductRequirements.md",
       "implementation": "partial",
-      "automatedVerification": "not_run",
+      "automatedVerification": "partial_pass",
       "acceptance": "pending",
-      "evidence": []
+      "evidence": [
+        {
+          "build": 65,
+          "sourceFingerprint": "c7eccd542f4398ea3c52faf5bf44565f504f0cd8270c00d25076f5e894936752",
+          "record": "Docs/Evidence/Cloud-VersionHistory65.json",
+          "scope": "Read-only Git and API conflict checks reject existing targets, including drafts. No project tags created."
+        }
+      ]
     },
     {
       "id": "RELEASE-014",
@@ -8453,22 +8544,22 @@
     "branch": "codex/cloud-computation-20261231",
     "restoredCommit": "1d0745ae81c70933db1561661dfa92bdc8ed5745",
     "continuation": "Docs/DevelopmentProgress.md",
-    "validation": "Integrated cea46e9 without replacing the source-bound attachment checks. The narrower layout retains the strict pre/post canvas size comparison and checks for overlap with diagnostics. Linux passed the ARM64 syntax parse, project controls, 88 XCTest, 21 Swift Testing cases, both student file exchange directions and a separate read of the original Mac document. Layout execution still requires macOS.",
+    "validation": "Rechecked the real release and tag lists. Neither contains entries, so the first Beta comparison is initial. Linux passed 16 history methods, 11 targeted XCTest cases, interface checks and all 16 coverage controls. The older GitHub CLI rejected --slurp. The revised reader handles consecutive pages, rejects malformed inputs and requires a successful API process. Python -O previously accepted all five invalid version controls. It now rejects all five. The updater no longer offers arbitrary prereleases on the Beta channel.",
     "verificationRecord": "Docs/OfflineContinuation-2026-12-31.md",
     "previousImplementationCommit": "1e97c96009098713cdb685c8a74220401dfb4e3d",
-    "implementationParent": "7ebbfcc0ada3ba1ebec6e3c4a7c5e1e834284644",
+    "implementationParent": "cc0ff3d9bea66551ced6d7538384d0a7cb4b48f2",
     "previousReferenceResults": "Docs/Evidence/Build60-ReferenceResults.json",
     "previousCI": "https://github.com/airanluo-dot/Axiom/actions/runs/52914142268",
     "previousCIResults": "Docs/Evidence/Cloud-Build64-Native.json",
     "ciStatus": "This local source has no Mac or physical acceptance yet. Read the latest source-specific links in Docs/DevelopmentProgress.md.",
-    "sourceFingerprint": "fda4923e2881b36453d23435d95eb25552e6c9d3e5df3ec4dbfaf938f3e20c96",
+    "sourceFingerprint": "c7eccd542f4398ea3c52faf5bf44565f504f0cd8270c00d25076f5e894936752",
     "previousNativeCIResults": "Docs/Evidence/Cloud-Build64-Native.json",
     "lastCompleteSharedSourceFingerprint": "3c3be67526a7afe257021f790b0a1daadfc85eea998a93c502ce55f39af0476d",
     "lastCompleteSharedReferenceResults": "Docs/Evidence/Cloud-build64-Results.json",
-    "moduleReferenceResults": "Docs/Evidence/Cloud-StudentLayout65.json",
+    "moduleReferenceResults": "Docs/Evidence/Cloud-VersionHistory65.json",
     "conicReferenceResults": "Docs/Evidence/Build60-Conic-Results.json",
     "normalReferenceResults": "Docs/Evidence/Build60-Normal-Results.json",
-    "mergedSource": "cea46e9ae39b9e5369bbc7612ece83d8583f817b",
+    "mergedSource": "8eecb43bbc4a9b5d5d5e307323ad5410836c63a3",
     "targetedReferenceResults": "Docs/Evidence/Build61-TargetedResults.json",
     "referenceResults": "Docs/Evidence/Build61-ReferenceResults.json",
     "implementationCommit": "9dd848b025e423ded1b71be4bfacc33161df60ba",
@@ -8520,6 +8611,13 @@
     "latestNativeSourceCommit": "820f5017f4d733ffaac30b8b8242f7b7f1a4ab10",
     "latestNativeSourceFingerprint": "da1f191546598b0bb22bd444721c8d2806c6b1c91fc9870adc480559bea3f8d2",
     "latestNativeResults": "Docs/Evidence/NativeUI-820f5017-Summary.json",
-    "attachmentReplayResults": "Docs/Evidence/NativeUI-9dd848b-AttachmentReplay.json"
+    "attachmentReplayResults": "Docs/Evidence/NativeUI-9dd848b-AttachmentReplay.json",
+    "releaseHistoryBaseSourceFingerprint": "6a60d255c862995bbfb1f91ceb4e649c348a928b3cc7814e44380554da7e82a8",
+    "priorImplementationMetadata": {
+      "implementationCommit": "3e569da64e28916365fac703b844c4c2f2bc3aef",
+      "remoteImplementationCommit": "3e569da64e28916365fac703b844c4c2f2bc3aef"
+    },
+    "releaseHistoryValidation": "Docs/ReleaseValidation.md",
+    "releaseHistoryResults": "Docs/Evidence/ReleaseHistory-0548082.json"
   }
 }

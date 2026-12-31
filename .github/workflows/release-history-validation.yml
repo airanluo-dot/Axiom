@@ -1,0 +1,45 @@
+name: Verify release history rules without publishing
+on:
+  push:
+    branches: [codex/release-history-20261231]
+    paths:
+      - '.github/workflows/release-history-validation.yml'
+      - '.github/workflows/release.yml'
+      - 'script/release_history.py'
+      - 'script/test_release_history.py'
+      - 'script/release_gate.py'
+permissions:
+  contents: read
+jobs:
+  release-history:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 0
+      - name: Exercise sequence, build, channel and comparison rules
+        run: |
+          set -euo pipefail
+          mkdir -p artifacts/release-history-controls
+          python3 script/test_release_history.py 2>&1 | tee artifacts/release-history-controls/Tests.log
+      - name: Check canonical metadata and the unchanged complete scope
+        if: ${{ !cancelled() }}
+        run: |
+          python3 script/version.py
+          python3 script/check_repository.py
+          python3 script/test_coverage_gate.py
+      - name: Read the actual public release history without publishing
+        if: ${{ !cancelled() }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python3 script/release_history.py --capture-from "$GITHUB_REPOSITORY" --releases artifacts/release-history-controls/PublishedReleases.json --output artifacts/release-history-controls/ActualHistory.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: Axiom-release-history-controls-${{ github.sha }}
+          path: artifacts/release-history-controls/
+          if-no-files-found: warn
+          retention-days: 14

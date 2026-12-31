@@ -29,7 +29,10 @@ try:
 except CoverageValidationError as error:
     raise SystemExit('Invalid coverage: ' + str(error))
 ids = [item['id'] for item in coverage['requirements']]
-assert coverage['target'] == v['tag']
-assert coverage['developmentCheckpoint']['build'] == v['build'], 'Continuation coverage build differs from the canonical version'
+if coverage.get('target') != v['tag']:
+    raise SystemExit('Coverage target differs from the canonical version')
+build = coverage.get('developmentCheckpoint', {}).get('build')
+if type(build) is not int or build != v['build']:
+    raise SystemExit('Continuation coverage build differs from the canonical version')
 print(f"Repository metadata valid; {len(ids)} requirements recorded for {v['tag']}. This is not functional acceptance.")
 

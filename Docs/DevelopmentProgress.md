@@ -1,5 +1,19 @@
 # Axiom development continuation
 
+## VersionHistory65 on `codex/cloud-computation-20261231`, build 65
+
+Parent `cc0ff3d9bea66551ced6d7538384d0a7cb4b48f2`. The source fingerprint is
+`c7eccd542f4398ea3c52faf5bf44565f504f0cd8270c00d25076f5e894936752`. [Results and commands](Evidence/Cloud-VersionHistory65.json)
+and [raw outputs](Evidence/Cloud-VersionHistory65.zip) are from Linux before the push.
+
+Rechecked the real release and tag lists. Neither contains entries, so the first Beta comparison is initial. Linux passed 16 history methods, 11 targeted XCTest cases, interface checks and all 16 coverage controls. The older GitHub CLI rejected --slurp. The revised reader handles consecutive pages, rejects malformed inputs and requires a successful API process. Python -O previously accepted all five invalid version controls. It now rejects all five. The updater no longer offers arbitrary prereleases on the Beta channel.
+
+[Version policy and exact commands](ReleaseValidation.md) distinguish read-only
+history checks from publication. [Earlier history CI](https://github.com/airanluo-dot/Axiom/actions/runs/52928309897)
+was for 0548082. Next remove reliance on assertions in the final artifact checks,
+verify both delivered archives and their checksums, and continue the native UI.
+No release objects were created.
+
 ## StudentLayout65 on `codex/cloud-computation-20261231`, build 65
 
 Parent `7ebbfcc0ada3ba1ebec6e3c4a7c5e1e834284644`. The source fingerprint is
@@ -67,6 +81,26 @@ limits and explicit raw bindings. Reproduce both file directions with
 Next integrate a81101d, reproduce the independent file exchange failures and
 check original bytes in both directions. Native source testing, actual human
 acceptance and release remain separate.
+
+## 发布历史核对的实际 CI 已通过
+
+`0548082297f5d431a37cab2ce987130e7121727b` 的 [实际 job](https://github.com/airanluo-dot/Axiom/actions/runs/52928309897/job/163864684716)
+通过 14 项发布规则/Git 控制、16 项既有覆盖门禁及 358 项原始需求一致性检查。
+只读获取的真实 GitHub 历史仍为零个 Release，目标为 `v0.1.0-beta.1`，说明比较基线为 initial。
+[原始结果汇总](Evidence/ReleaseHistory-0548082.json) 与完整 job 日志已保存。检查输出明确 `fullReleaseGatePassed: false`；
+没有发布或创建标签，也没有修改唯一版本源。三个相关要求仅更新为部分自动验证，全部最终验收仍 pending。
+下一步与最新数学、文档及原生 UI 源码合并后执行完整验证；本次历史规则通过不能代替那次运行。
+
+## 发布前版本历史核对已实现，待实际规则验证
+
+分支 `codex/release-history-20261231` 从 `f49593a6f4a2c9f8cbcf74b17d94b10d074f08bc` 接续。
+原发布工作流只检查目标标签/Release 冲突；本次增加对完整已发布历史、标签内唯一版本源、构建号递增、Beta 连号及说明比较对象的核验。
+[规则和命令](ReleaseValidation.md) 区分只读历史检查与完整发布门禁。Beta 仍为 1，Version.json 没有修改。
+
+新的独立 Python 控制使用合成历史和临时 Git 标签，不构建或发布应用；现尚未执行。
+完整 portable 验证也登记这些控制，原 16 项覆盖门禁继续保留。发布工作流只读获取历史后，将其交给原完整 release_gate；358 项最终验收、源指纹、实机、资产和草稿检查不变。
+下一步读取该分支实际 CI、记录规则控制和当前空 Release 历史的结果，再与最新数学/UI修复整合。
+没有创建发布标签、Release 或新 Beta 序号。
 
 ## GeometryDisplay on `codex/cloud-computation-20261231`, build 64
 

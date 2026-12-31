@@ -31,8 +31,15 @@ jobs:
       - run: python3 script/run_reference_checks.py
       - run: python3 script/test_native_bundle.py dist/Axiom.app --output artifacts/native-bundle/RelocationResults.json
       - run: python3 script/test_formula_recognition_bundle.py dist/Axiom.app --output artifacts/formula-recognition-bundle/Results.json
+      - name: Read published version history without changing tags or releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p artifacts
+          git fetch --tags --no-recurse-submodules origin
+          python3 script/release_history.py --capture-from "$GITHUB_REPOSITORY" --releases artifacts/release-history.json
       - name: Full scope and evidence gate
-        run: python3 script/release_gate.py
+        run: python3 script/release_gate.py --release-history artifacts/release-history.json
       - name: Publish new version and real assets
         env:
           GH_TOKEN: ${{ github.token }}
