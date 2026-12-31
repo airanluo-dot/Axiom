@@ -43,7 +43,7 @@ jobs:
       cancel-in-progress: true
     runs-on: ubuntu-24.04
     container: swift:6.2-noble
-    timeout-minutes: 20
+    timeout-minutes: 35
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4, pinned
       - name: Install protocol test runtime
@@ -126,6 +126,18 @@ jobs:
         if: ${{ !cancelled() && steps.portable-dependencies.outcome == 'success' }}
         run: |
           python3 script/run_reference_checks.py
+      - name: Compile both helpers with production optimizations and verify their actual results
+        if: ${{ !cancelled() && steps.portable-dependencies.outcome == 'success' }}
+        run: |
+          set -euo pipefail
+          mkdir -p artifacts/optimized
+          swift build -c release --product axiom 2>&1 | tee artifacts/optimized/cli-build.log
+          swift build -c release --product axiom-mcp 2>&1 | tee artifacts/optimized/mcp-build.log
+          bin="$(swift build -c release --show-bin-path)"
+          python3 script/test_precision_reference.py --binary-dir "$bin" --output artifacts/optimized/PrecisionResults.json
+          python3 script/test_linear_algebra_reference.py --binary-dir "$bin" --output artifacts/optimized/LinearAlgebraResults.json
+          python3 script/test_list_control_reference.py --binary-dir "$bin" --output artifacts/optimized/ListResults.json
+          python3 script/test_collection_control_shapes.py --binary-dir "$bin" --output artifacts/optimized/CollectionResults.json
       - name: Preserve original portable test XML and reference-suite receipts
         if: ${{ always() }}
         run: python3 script/emit_native_test_evidence.py --profile portable --test-step-outcome '${{ steps.portable-tests.outcome }}'
@@ -135,6 +147,7 @@ jobs:
           name: Axiom-core-evidence-${{ github.sha }}
           path: |
             artifacts/portable-swift-tests.log
+            artifacts/optimized/
             artifacts/portable-tests.xml
             artifacts/portable-tests-swift-testing.xml
             artifacts/NativeTestEvidence.json

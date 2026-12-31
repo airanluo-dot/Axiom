@@ -1,5 +1,15 @@
 # Axiom development continuation
 
+## OptimizedComponents69 on `codex/cloud-computation-20261231`, build 69
+
+Parent `07d169a8f49057e110d89b4586ef40f71326b92d`. The source fingerprint is
+`fb1ebf20047eadae362564d977ba35a89fc79abd2f02d8205c4062809fdfb69e`. [Results and commands](Evidence/Cloud-OptimizedComponents69.json)
+and [raw outputs](Evidence/Cloud-OptimizedComponents69.zip) are from Linux before the push.
+
+Linux Swift 6.2 aborted during CopyPropagation on the nested allSatisfy and optional map in the variable collection reducer. A direct pattern match rejects the same non-scalar and nested inputs. Unchanged production compiler flags now build both helpers. Passed 61 focused XCTest. Independently checked both debug and release helpers on the original 32 lazy-control cases, 7 conditional, 6 nested and 19 collection shape cases, 95 precision, 16 linear algebra, 97 matrix, 94 complex hyperbolic, 36 arithmetic, 27 determinant and 32 inverse cases per interface. Both student file exchange directions and all 108 extra matrix requests passed in each configuration.
+
+Both precision and linear-algebra references can now verify a specified binary directory and retain separate receipts. CI also builds optimized Linux helpers. The [preceding GitHub Linux result](Evidence/Cloud-Portable-6804f15.json) and [original artifact](Evidence/Cloud-Portable-6804f15.zip) belong to 6804f15, before this change. The Mac workflow and installer publication are separate.
+
 ## Build 69 干净构建与优化编译差异
 
 [91436f0](https://github.com/airanluo-dot/Axiom/commit/91436f020721b4501ebf97203dd367407fec47cb) 和
