@@ -1,0 +1,63 @@
+# Linear geometry projection range
+
+This focused work resumes `1d6740d5e54e9373abd79550e0d99942327dfb6c`. Its existing
+PlanarLength constraint implementation, local endpoint scales, power-of-two
+normal-equation scaling and fused trial-coordinate range checks are preserved.
+
+## Completed preceding residual correction
+
+[Run 52932522075](https://github.com/airanluo-dot/Axiom/actions/runs/52932522075)
+tested `8a1b2fb4d75f9e3524c425817424ed272f37a9a6` on Linux x86_64 / Swift
+6.2.4: 102/102 selected XCTest methods passed. Actual CLI and MCP each passed
+20/20 measurement-range, 17/17 independent constraint-residual and 152/152
+planar references. Its product Sources tree was
+`a3dfe57250fbefca891913f3e3953914891fa391`. Original job log, XML, source identity
+and complete protocol replies are retained under
+`Docs/Evidence/GeometryResidual-Passed/`. The earlier genuine 3/17 and 16/17
+failures remain separately preserved. These results belong to that source,
+not to this new baseline or to macOS UI acceptance.
+
+## Additional reference audit
+
+The independent norm-difference checker now forms its squared-distance
+difference as an exact Python Fraction over each actual binary64 input.
+Decimal evaluates only the positive square-root denominator and final ratio.
+This prevents the reference itself from cancelling an extremely small
+squared-distance difference before comparing it to the product. Four
+reference controls cover a height of the smallest binary64 subnormal at unit
+length, the reversed sign, a true Pythagorean zero and equal individually
+overflowing lengths. Original 17 requests, 2-ULP bounds and expected error
+codes are unchanged. This test-only Python is not a runtime dependency.
+
+## New unchanged-product baseline
+
+Nine additional XCTest methods cover native segment interpolation, document
+encode/reopen, dragging across very large and tiny scales, opposite finite
+endpoints, clamping, degeneracy, constant signed-zero axes, nonfinite inputs,
+and point-on-line multiplication/addition range. Fourteen real CLI/MCP
+requests include the already shared typed-interpolation path as a control;
+the reference separately derives interpolation and drag parameters with
+Fraction and line residuals from independently projected coefficients.
+
+The baseline changes no product Sources. Its actual result is pending until
+the focused workflow completes. No suspected defect is recorded as confirmed
+solely from source inspection.
+
+```sh
+python3 script/build_native_math.py --check
+python3 script/verify_swiftmath.py
+python3 script/version.py
+swift test --parallel --filter 'GeometryMeasurementRangeTests|GeometryTests' --xunit-output artifacts/geometry-measurement/tests.xml
+swift build --product axiom
+swift build --product axiom-mcp
+python3 script/test_geometry_measurement_reference.py
+python3 script/test_geometry_constraint_residual_reference.py
+python3 script/test_geometry_linear_projection_reference.py
+python3 script/test_planar_geometry_reference.py --output artifacts/geometry-measurement/PlanarReferenceResults.json
+```
+
+The existing 20-case and 17-case scripts are registered in
+`script/run_reference_checks.py`. Register the new 14-case linear script there
+with its verified correction so that both complete Linux and Mac validation
+execute the original cases. GEO-018/019/020/021/025/036 remain partial and
+pending final acceptance; no full Mac rerun or release is claimed here.
