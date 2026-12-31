@@ -11,6 +11,7 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+  actions: read
 concurrency:
   group: axiom-tone-${{ github.ref }}
   cancel-in-progress: false
@@ -67,6 +68,13 @@ jobs:
           pathlib.Path('artifacts/tone/SourceIdentity.json').write_text(json.dumps(result, indent=2)+'\n')
           print(json.dumps(result))
           PY
+      - name: Inspect the exact original failure and shared-result receipts
+        if: ${{ !cancelled() && steps.identity.outcome == 'success' }}
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -o pipefail
+          python3 script/read_tone_history.py 2>&1 | tee artifacts/tone/history-read.log
       - name: Check the fixed-reference validator controls
         if: ${{ !cancelled() && steps.identity.outcome == 'success' }}
         run: |
@@ -79,13 +87,18 @@ jobs:
           set -o pipefail
           swift build --product axiom 2>&1 | tee artifacts/tone/cli-build.log
           swift build --product axiom-mcp 2>&1 | tee artifacts/tone/mcp-build.log
+      - name: Parse native Swift syntax without claiming SDK compilation
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        run: |
+          set -o pipefail
+          swiftc -frontend -parse -target arm64-apple-macosx27.0 Sources/AxiomApp/Services/NativeTonePlayer.swift Sources/AxiomApp/Services/NativeToneSession.swift Sources/AxiomApp/Views/WorkspaceView.swift Sources/AxiomApp/Views/WorkspaceBlockCard.swift Tests/AxiomAppTests/NativeToneTests.swift 2>&1 | tee artifacts/tone/native-syntax-only.log
       - name: Run selected shared API regressions when present
         id: tests
         if: ${{ !cancelled() && steps.build.outcome == 'success' }}
         run: |
           set -o pipefail
           if test -f Tests/AxiomMathTests/ToneTests.swift; then
-            swift test --parallel --filter 'ToneTests|WorkspaceToneTests|WorkspaceRadian(Source|Action)Tests|LazyListControlTests|LazyListComponentTests' --xunit-output artifacts/tone/tests.xml 2>&1 | tee artifacts/tone/swift-tests.log
+            swift test --parallel --filter 'ToneTests|WorkspaceToneTests|WorkspaceTonePlaybackTests|WorkspaceRadian(Source|Action)Tests|LazyListControlTests|LazyListComponentTests' --xunit-output artifacts/tone/tests.xml 2>&1 | tee artifacts/tone/swift-tests.log
           else
             echo 'Baseline source has no ToneTests. No XCTest pass is claimed.' | tee artifacts/tone/swift-tests.log
           fi

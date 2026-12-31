@@ -8706,6 +8706,12 @@
           "sourceFingerprint": "a1ab42ef4e762c8b63cdaa6e4ee0fba91da63d5931d5081297af65cd2fde25d9",
           "record": "Docs/Evidence/Cloud-SharedTone65.json",
           "scope": "Exact source, validated gain and frequency, saved formula descriptors and nonplaying CLI and MCP. Audio playback and physical output remain open."
+        },
+        {
+          "build": 65,
+          "sourceFingerprint": "9e09402f3164c7c45ffa2a5e329f3a5dc2bb3bfe2c2ecb8b8cc4dda98ba24ec1",
+          "record": "Docs/Evidence/Cloud-ToneSessions65.json",
+          "scope": "Document playback selection, removal, reopen, update, limits and muted state. No physical sound result from Linux."
         }
       ]
     }
@@ -8715,19 +8721,19 @@
     "branch": "codex/cloud-computation-20261231",
     "restoredCommit": "1d0745ae81c70933db1561661dfa92bdc8ed5745",
     "continuation": "Docs/DevelopmentProgress.md",
-    "validation": "Added the bounded tone descriptor and exact gain rules from 497c670. The earlier executable passed 2/39 cases per interface. The merged CLI and MCP each passed 39/39. The original Linux compile error at WorkspaceToneTests.swift:61 was reproduced. Formula preparation now runs on both platforms, with the actual width and height assertions in the native Core Text test. All 88 selected Linux XCTest, four verifier controls, both 14-case document flows and the 32-case lazy list suite passed.",
+    "validation": "Integrated a341ac5. Two new failed consent tests reproduced inherited playback on added items and automatic reactivation when a number became a tone. Explicit per-window authorization now applies only to selected active items. The last removed or stopped signal mutes the session. Linux passed 118 XCTest, five Swift Testing cases, 39 tone references, 32 list controls and both angle document directions. Actual Apple rendering remains pending.",
     "verificationRecord": "Docs/OfflineContinuation-2026-12-31.md",
     "previousImplementationCommit": "1e97c96009098713cdb685c8a74220401dfb4e3d",
-    "implementationParent": "1d6740d5e54e9373abd79550e0d99942327dfb6c",
+    "implementationParent": "906d8ecc6a15c648d74238da1ad5853e9199c41a",
     "previousReferenceResults": "Docs/Evidence/Build60-ReferenceResults.json",
     "previousCI": "https://github.com/airanluo-dot/Axiom/actions/runs/52914142268",
     "previousCIResults": "Docs/Evidence/Cloud-Build64-Native.json",
     "ciStatus": "This local source has no Mac or physical acceptance yet. Read the latest source-specific links in Docs/DevelopmentProgress.md.",
-    "sourceFingerprint": "a1ab42ef4e762c8b63cdaa6e4ee0fba91da63d5931d5081297af65cd2fde25d9",
+    "sourceFingerprint": "9e09402f3164c7c45ffa2a5e329f3a5dc2bb3bfe2c2ecb8b8cc4dda98ba24ec1",
     "previousNativeCIResults": "Docs/Evidence/Cloud-Build64-Native.json",
     "lastCompleteSharedSourceFingerprint": "3c3be67526a7afe257021f790b0a1daadfc85eea998a93c502ce55f39af0476d",
     "lastCompleteSharedReferenceResults": "Docs/Evidence/Cloud-build64-Results.json",
-    "moduleReferenceResults": "Docs/Evidence/Cloud-SharedTone65.json",
+    "moduleReferenceResults": "Docs/Evidence/Cloud-ToneSessions65.json",
     "conicReferenceResults": "Docs/Evidence/Build60-Conic-Results.json",
     "normalReferenceResults": "Docs/Evidence/Build60-Normal-Results.json",
     "mergedSource": "7fc342f9dfa52d29f13a1a15938791c10098ab0d",

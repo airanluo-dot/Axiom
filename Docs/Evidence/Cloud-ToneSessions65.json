@@ -1,0 +1,104 @@
+{
+  "schemaVersion": 1,
+  "recordedUTC": "2026-12-31T08:51:21.207989+00:00",
+  "version": {
+    "major": 0,
+    "minor": 1,
+    "patch": 0,
+    "prerelease": [
+      "beta",
+      "1"
+    ],
+    "build": 65,
+    "product": "Axiom",
+    "marketing": "0.1.0",
+    "semver": "0.1.0-beta.1",
+    "tag": "v0.1.0-beta.1",
+    "title": "Axiom 0.1.0 Beta 1",
+    "channel": "beta"
+  },
+  "branch": "codex/cloud-computation-20261231",
+  "parentCommit": "906d8ecc6a15c648d74238da1ad5853e9199c41a",
+  "sourceFingerprint": "9e09402f3164c7c45ffa2a5e329f3a5dc2bb3bfe2c2ecb8b8cc4dda98ba24ec1",
+  "platform": "Linux x86_64",
+  "swift": "Swift version 6.2 (swift-6.2-RELEASE)\nTarget: x86_64-unknown-linux-gnu",
+  "commands": [
+    "swiftc -frontend -parse -target arm64-apple-macosx27.0 Sources/AxiomApp/Services/NativeTone*.swift Sources/AxiomApp/Views/WorkspaceView.swift Sources/AxiomApp/Views/WorkspaceBlockCard.swift Tests/AxiomAppTests/NativeToneTests.swift",
+    "swift test --parallel --filter 'Tone|WorkspaceRadian|TypedAction|ComponentEvalua|LazyList|Simulation|WorkspaceSession|NativePlot|WorkspaceSlider' --xunit-output artifacts/tone-playback.xml",
+    "swift build --product axiom",
+    "swift build --product axiom-mcp",
+    "python3 script/test_tone_reference_checker.py",
+    "python3 script/test_tone_reference.py",
+    "python3 script/test_workspace_radians.py",
+    "python3 script/test_list_control_reference.py",
+    "python3 script/test_interfaces.py"
+  ],
+  "summary": "Integrated a341ac5. Two new failed consent tests reproduced inherited playback on added items and automatic reactivation when a number became a tone. Explicit per-window authorization now applies only to selected active items. The last removed or stopped signal mutes the session. Linux passed 118 XCTest, five Swift Testing cases, 39 tone references, 32 list controls and both angle document directions. Actual Apple rendering remains pending.",
+  "details": {
+    "merged": "a341ac561dfeb7bb659f573e545b29d439d014ef",
+    "firstFailureCount": 2,
+    "nativeAudioRendered": false
+  },
+  "nativeUIExecuted": false,
+  "releaseAcceptance": "pending",
+  "requirements": {
+    "AUDIO-001": "Document playback selection, removal, reopen, update, limits and muted state. No physical sound result from Linux."
+  },
+  "files": [
+    {
+      "path": "artifacts/tone-playback.xml",
+      "bytes": 19164,
+      "sha256": "d2fa6eda642b44450173afe75b23fb7fd4abf99c75dba6cfcc9305f6a8cd6a4d"
+    },
+    {
+      "path": "artifacts/tone-playback-swift-testing.xml",
+      "bytes": 865,
+      "sha256": "3a6ee9a50603e2a039be198e99c2686bffd31cdd5fa01878278113d5608c2ece"
+    },
+    {
+      "path": "artifacts/tone/ReferenceResults.json",
+      "bytes": 117276,
+      "sha256": "ab834bcd8e79bb304357f03e79ac2039ee8378e30d25fcdd74911b6282c9edff"
+    },
+    {
+      "path": "artifacts/workspace-radians/ReferenceResults.json",
+      "bytes": 224567,
+      "sha256": "ddb2b89c663ce90065390a284f88979e5f2b261a29bd2e4bd8d10eebc9e0df3f"
+    },
+    {
+      "path": "artifacts/list-control-reference/ReferenceResults.json",
+      "bytes": 142182,
+      "sha256": "30a3b234cbabc06b9f321df2fca3322cb74741e321d2ff451f0dc75e354d3529"
+    },
+    {
+      "path": "artifacts/protocol/InterfaceResults.json",
+      "bytes": 130056,
+      "sha256": "8fcd8e40c38c69b0c79507a11f34ac7a082e294c692d1032bdd768add20867dc"
+    },
+    {
+      "path": "logs/tone-play-before.log",
+      "bytes": 57474,
+      "sha256": "ed3c4df726f16c71c54cd9e694e1ff10cf6316d8ca744c524d2f86f68fdbd43d"
+    },
+    {
+      "path": "logs/tone-play-before.xml.orig",
+      "bytes": 1868,
+      "sha256": "cc5be02e8fae1dff66c3db20239add9864413a94f7f2766b7eb2ff3d5aa9904a"
+    },
+    {
+      "path": "logs/tone-playback-first.log",
+      "bytes": 15639,
+      "sha256": "98d744c3d1cd25d0959e48fb629e2a3a13c7cce1f8e6fe35d6be11d0720f4a81"
+    },
+    {
+      "path": "Docs/Evidence/Tone-InitialCI.json",
+      "bytes": 3328,
+      "sha256": "475d44ac0da6b84d70e6ac77cafd17786cc851d6888c8562aee508ca3e5db279"
+    }
+  ],
+  "archive": {
+    "path": "Docs/Evidence/Cloud-ToneSessions65.zip",
+    "sha256": "fdc9ba164491a814f1e8d5e648ff2ba0ba41eed106d99d550ca536916007456a",
+    "bytes": 57178
+  }
+}

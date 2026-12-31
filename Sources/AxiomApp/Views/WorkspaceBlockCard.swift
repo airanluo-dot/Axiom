@@ -37,6 +37,10 @@ struct WorkspaceBlockCard: View {
     var showTools: () -> Void
     var duplicate: () -> Void
     var remove: () -> Void
+    var toneCount: Int = 0
+    var toneMuted: Bool = true
+    var toneGloballyMuted: Bool = true
+    var toggleTone: () -> Void = {}
     @State private var explanation: String?
     @State private var explaining = false
     @State private var explanationTask: Task<Void, Never>?
@@ -89,6 +93,20 @@ struct WorkspaceBlockCard: View {
                 ForEach(Array(result.notes.enumerated()), id: \.offset) { _, note in
                     Text(note).font(.caption).foregroundStyle(.secondary).textSelection(.enabled)
                 }
+            }
+            if toneCount > 0 {
+                HStack {
+                    Button(toneMuted ? "播放此项" : "静音此项",
+                           systemImage: toneMuted ? "speaker.wave.2" : "speaker.slash", action: toggleTone)
+                        .disabled(!block.enabled)
+                        .accessibilityIdentifier("workspace.tone.item")
+                    Text(toneCount == 1 ? "正弦音" : "\(toneCount) 个正弦音")
+                        .font(.caption).foregroundStyle(.secondary)
+                    if toneGloballyMuted {
+                        Text("文档静音").font(.caption).foregroundStyle(.secondary)
+                    }
+                }
+                .help("频率和增益来自当前已计算的结果；播放不会再次执行公式。多个音使用共同余量归一化。")
             }
             if workspace.mode == .learning, block.kind == .expression, localAIEnabled, let result, result.error == nil {
                 HStack {

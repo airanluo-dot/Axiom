@@ -53,7 +53,7 @@ final class WorkspaceToneTests: XCTestCase {
         XCTAssertThrowsError(try WorkspaceEvaluator.performAction("f->tone(400)", in: slider))
     }
 
-    func testCapabilitiesAndTypesettingExposeTheSamePureValue() throws {
+    func testCapabilitiesExposeTheSamePureValue() throws {
         let service = AutomationService()
         let capabilities = try service.execute(.init(operation: "capabilities"))
         XCTAssertTrue(capabilities["mathFunctions"].arrayValue?.contains(.string("tone")) == true)

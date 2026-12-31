@@ -1,5 +1,18 @@
 # Axiom development continuation
 
+## ToneSessions65 on `codex/cloud-computation-20261231`, build 65
+
+Parent `906d8ecc6a15c648d74238da1ad5853e9199c41a`. The source fingerprint is
+`9e09402f3164c7c45ffa2a5e329f3a5dc2bb3bfe2c2ecb8b8cc4dda98ba24ec1`. [Results and commands](Evidence/Cloud-ToneSessions65.json)
+and [raw outputs](Evidence/Cloud-ToneSessions65.zip) are from Linux before the push.
+
+Integrated a341ac5. Two new failed consent tests reproduced inherited playback on added items and automatic reactivation when a number became a tone. Explicit per-window authorization now applies only to selected active items. The last removed or stopped signal mutes the session. Linux passed 118 XCTest, five Swift Testing cases, 39 tone references, 32 list controls and both angle document directions. Actual Apple rendering remains pending.
+
+[Playback and degrees of verification](Tone.md). Check the native offline audio
+renderer and active formula layout in the combined Mac suite. Next resolve
+coordinate tracing and the independently reported natural input and linear geometry
+failures. Do not infer audible output, physical acceptance or publication.
+
 ## SharedTone65 on `codex/cloud-computation-20261231`, build 65
 
 Parent `1d6740d5e54e9373abd79550e0d99942327dfb6c`. The source fingerprint is

@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "requirement": "AUDIO-001",
+  "baseline": {
+    "sourceCommit": "7e074dc5e31e1b023dc884fcd1393f77586fafe1",
+    "sourceFingerprint": "38b9ce7ae40ad88027c5d34a9a3720fd7d47e87d67c2853daf1f2b7d8fb3189b",
+    "runID": 52931639568,
+    "jobID": 163875704950,
+    "conclusion": "failure",
+    "actualHelpersBuilt": true,
+    "xctestExecuted": false,
+    "caseCount": 39,
+    "cliPassed": 0,
+    "mcpPassed": 0,
+    "verificationIssues": [],
+    "artifact": {
+      "id": 18316177437,
+      "name": "Tone-7e074dc5e31e1b023dc884fcd1393f77586fafe1",
+      "size_in_bytes": 10851,
+      "url": "https://api.github.com/repos/airanluo-dot/Axiom/actions/artifacts/18316177437",
+      "archive_download_url": "https://api.github.com/repos/airanluo-dot/Axiom/actions/artifacts/18316177437/zip",
+      "expired": false,
+      "created_at": "2026-12-31T08:35:01Z",
+      "expires_at": "2027-01-14T08:35:00Z",
+      "updated_at": "2026-12-31T08:35:01Z",
+      "digest": "sha256:aa4c5b4e630492785b4ec49dc3934ef3f7572b67c0352f76c3999644f6383668",
+      "workflow_run": {
+        "id": 52931639568,
+        "repository_id": 1518101032,
+        "head_repository_id": 1518101032,
+        "head_branch": "codex/tone-20261231",
+        "head_sha": "7e074dc5e31e1b023dc884fcd1393f77586fafe1"
+      }
+    },
+    "rawJobLog": "Docs/Evidence/Tone-Before-7e074dc.log",
+    "limitations": [
+      "Two ordinary exact-scalar controls used the verifier's wrong Rational decoding. The aggregate 0/39 must not be called 39 product failures.",
+      "Full raw requests/responses are in the original artifact; the read-only history step verifies its SHA and source before copying the unmodified receipt."
+    ]
+  },
+  "shared": {
+    "sourceCommit": "497c6702ec2ed8fc04e3ecda60a2075189ab935b",
+    "runID": 52932430677,
+    "jobID": 163878280798,
+    "conclusion": "failure",
+    "actualHelpersBuilt": true,
+    "validatorControls": 4,
+    "validatorControlsPassed": 4,
+    "caseCount": 39,
+    "cliPassed": 39,
+    "mcpPassed": 39,
+    "verificationIssues": [],
+    "xctestExecuted": false,
+    "compileFailure": "WorkspaceToneTests.swift:61: MathTypesetting is compiled only on macOS. Move that platform-specific assertion to NativeToneTests, retain all shared tone assertions.",
+    "artifact": {
+      "id": 18315623405,
+      "name": "Tone-497c6702ec2ed8fc04e3ecda60a2075189ab935b",
+      "size_in_bytes": 18861,
+      "url": "https://api.github.com/repos/airanluo-dot/Axiom/actions/artifacts/18315623405",
+      "archive_download_url": "https://api.github.com/repos/airanluo-dot/Axiom/actions/artifacts/18315623405/zip",
+      "expired": false,
+      "created_at": "2026-12-31T08:41:15Z",
+      "expires_at": "2027-01-14T08:41:15Z",
+      "updated_at": "2026-12-31T08:41:15Z",
+      "digest": "sha256:02af0bac417752913cfdfe3143fedcb321b3b7a10dfc2e09cdb4f33d6d0fc538",
+      "workflow_run": {
+        "id": 52932430677,
+        "repository_id": 1518101032,
+        "head_repository_id": 1518101032,
+        "head_branch": "codex/tone-20261231",
+        "head_sha": "497c6702ec2ed8fc04e3ecda60a2075189ab935b"
+      }
+    },
+    "rawJobLog": "Docs/Evidence/Tone-Shared-497c670.log"
+  },
+  "scope": "Linux shared descriptor and machine interfaces. No speaker, offline AVAudioEngine, native UI or full AUDIO-001 acceptance is claimed."
+}
