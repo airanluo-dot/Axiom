@@ -1,0 +1,147 @@
+{
+  "schemaVersion": 1,
+  "kind": "independent-parsed-review-of-original-native-evidence",
+  "sourceCommit": "92d1709695eb16faadb61fb6d9ad1d68a7c61653",
+  "sourceFingerprint": "c541ce3cca455825175c4c080ea1cd8dac783b8a90ff9b2ca75981607c5718b0",
+  "sourceRun": 52936835735,
+  "sourceJob": 163892972843,
+  "sourceRunConclusion": "failure",
+  "readerRun": 52943315668,
+  "readerJob": 163914647740,
+  "readerSource": "f0d24f0abc7cdecb6488f2d720df3cfe4819c98e",
+  "readerConclusion": "success",
+  "readerExecutedProductTests": false,
+  "archives": [
+    {
+      "path": "Docs/Evidence/Cloud-Student-92d1709.zip",
+      "bytes": 11301944,
+      "SHA256": "cd5ce91601750d735a8f60422680edec5453b57b2bd6b29ac6cecb9f44bd77c8"
+    },
+    {
+      "path": "Docs/Evidence/Cloud-NativeFormat-92d1709.zip",
+      "bytes": 7474414,
+      "SHA256": "c0af4f29ace1867897b9d580e6662633bde6adc92818313fdbf2f129fc86a6fd"
+    }
+  ],
+  "originalUI": {
+    "status": "failed",
+    "studentFlowStatus": "passed",
+    "independentWindowStatus": "passed",
+    "error": "WorkflowFailure(message: \"Pointer tracing did not report the actual original point\")",
+    "actualXCUITestCount": 1,
+    "actualXCUITestFailures": 1,
+    "pointDragExecuted": false,
+    "autosaveIncluded": false,
+    "savedDocumentSHA256": "bd863a56d516b3c23041ed92a8f9a797e4bad90b3cb58fcf3a674f153bf0f145",
+    "reopenedDocumentSHA256": "bd863a56d516b3c23041ed92a8f9a797e4bad90b3cb58fcf3a674f153bf0f145",
+    "canvasPNGHashesEqual": false
+  },
+  "actualReadback": {
+    "passed": true,
+    "sourceCommit": "92d1709695eb16faadb61fb6d9ad1d68a7c61653",
+    "sourceFingerprint": "c541ce3cca455825175c4c080ea1cd8dac783b8a90ff9b2ca75981607c5718b0",
+    "verificationIssues": []
+  },
+  "observation": {
+    "originalImage": "Docs/Evidence/NativePoint-92d1709-Failure.png",
+    "imageSHA256": "ba6feefd54d6b105e5084f877619bf793526b919d7b4b9872a2f2c0dc6cd706b",
+    "imageBytes": 170373,
+    "visuallyReviewed": true,
+    "actualVisibleCoordinate": "交互点 (1, 2)",
+    "actualCanvasAXLine": "                Other, 0x77eb8657c0, {{212.0, 315.0}, {532.0, 393.0}}, identifier: 'workspace.plot2d.canvas', label: '二维数学图像，1 个图形分量'",
+    "actualCoordinateText": [
+      "                StaticText, 0x77eb867c00, {{222.0, 292.0}, {74.0, 15.0}}, value: 交互点  (1, 2), Disabled",
+      "                  StaticText, 0x77eb867ac0, {{222.0, 291.5}, {74.0, 15.0}}, value: 交互点  (1, 2)"
+    ],
+    "conclusion": "The actual point and hover coordinate were visible. The native Canvas AX group had its label but no string value; the unchanged coordinate-value assertion therefore failed before dragging. This evidence does not establish a hover-render timing failure."
+  },
+  "nativeXUnit": [
+    {
+      "path": "artifacts/native-source/tests-swift-testing.xml",
+      "SHA256": "cfa6d54f799afcacf7305d0ae28e80f209acc9049fc975777620bd1e291f5c7a",
+      "caseCount": 3,
+      "failures": [],
+      "skipped": 0,
+      "cases": [
+        {
+          "classname": "AxiomAppTests",
+          "name": "sceneCameraAdjustsInertiaWithoutChangingTheDocumentPoseOrDisablingControls()",
+          "time": "1.834160875"
+        },
+        {
+          "classname": "AxiomAppTests",
+          "name": "documentCardRendersOpaqueAtBothScalesWithReducedTransparency()",
+          "time": "0.94357025"
+        },
+        {
+          "classname": "AxiomAppTests",
+          "name": "sourceTextRetainsCaretAcrossRepaintDuringTypingAndAppliesActualRevisions()",
+          "time": "1.5330515"
+        }
+      ]
+    },
+    {
+      "path": "artifacts/native-tone/tests-swift-testing.xml",
+      "SHA256": "8040a98913f80b2bc131cc34635f42d457169c69cb6cc2a33b84fd88814b0db8",
+      "caseCount": 0,
+      "failures": [],
+      "skipped": 0,
+      "cases": []
+    },
+    {
+      "path": "artifacts/native-tone/tests.xml",
+      "SHA256": "ab0888705b79b4eb094c80149275ade9bab4d35cf736805d31018984f40bd6b9",
+      "caseCount": 5,
+      "failures": [],
+      "skipped": 0,
+      "cases": [
+        {
+          "classname": "AxiomAppTests.NativeToneTests",
+          "name": "testActualMixerRetainsIndependentRelativeGains",
+          "time": "1.422281208"
+        },
+        {
+          "classname": "AxiomAppTests.NativeToneTests",
+          "name": "testActualRendererLimitsHeadroomAndRejectsExcessVoices",
+          "time": "1.422540458"
+        },
+        {
+          "classname": "AxiomAppTests.NativeToneTests",
+          "name": "testActualRendererPreservesFrequencyGainAndStereoAtBothRangeEnds",
+          "time": "1.423595375"
+        },
+        {
+          "classname": "AxiomAppTests.NativeToneTests",
+          "name": "testToneLayoutUsesTheNativeTypesetterAndRejectsWrongAudioFormats",
+          "time": "0.826077709"
+        },
+        {
+          "classname": "AxiomAppTests.NativeToneTests",
+          "name": "testActualRendererUpdatesControlsAndProducesZeroAfterMute",
+          "time": "0.826597"
+        }
+      ]
+    }
+  ],
+  "nativeFormat": {
+    "publishedArchiveSHA256": "c0af4f29ace1867897b9d580e6662633bde6adc92818313fdbf2f129fc86a6fd",
+    "archiveIndependentlyVerified": true,
+    "rawAggregateBytes": 61646484,
+    "aggregateParsing": "Not performed in this reader because the exact aggregate exceeds its selected-file byte limit. The source job reports 12/12 success; the separate existing Cloud-NativeRun-92d1709 record retains its 18 inspector summary."
+  },
+  "physicalMacAcceptance": "pending",
+  "correction": {
+    "source": "506b355e1633a115a0a245347672065078fb8020",
+    "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52941743467",
+    "job": "https://github.com/airanluo-dot/Axiom/actions/runs/52941743467/job/163909401405",
+    "conclusion": "success",
+    "actualDriverSummary": {
+      "passed": true,
+      "uiTestExecution": "passed",
+      "verificationIssues": []
+    },
+    "originalAssertionRetained": true,
+    "detailedArchiveReview": "Not yet independently parsed by this receipt; job log and artifact identities are preserved separately.",
+    "physicalMacAcceptance": "pending"
+  }
+}
