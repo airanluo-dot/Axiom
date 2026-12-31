@@ -1,0 +1,168 @@
+{
+  "schemaVersion": 1,
+  "sourceCommit": "b5c2bdc2a3fac19e43369ba02bb654921e04076f",
+  "sourceFingerprint": "15ac4a0493f38e94e3877874f633756d685071275b0fa39a306fe48f064afc11",
+  "productSourcesTree": "dad5c26054ce13c707f31cfe2e28f8f1d143deb4",
+  "runURL": "https://github.com/airanluo-dot/Axiom/actions/runs/52938364155",
+  "scope": "Only the listed original requirement IDs and explicitly identified passing case records. No feature acceptance, native UI execution, exhaustive shape coverage or completion percentage is inferred.",
+  "requirements": [
+    {
+      "id": "GEO-018",
+      "implementation": "partial",
+      "automatedVerification": "partial_pass",
+      "acceptance": "pending",
+      "planarCaseIDs": [
+        "segment-length",
+        "zero-length",
+        "vector-length",
+        "rational-length",
+        "perimeter-tiny",
+        "perimeter-rational",
+        "length-circumference",
+        "circumference-underflow",
+        "circumference-overflow",
+        "perimeter-two",
+        "perimeter-two-exact",
+        "perimeter-three",
+        "perimeter-three-sharp",
+        "perimeter-deep",
+        "perimeter-diamond",
+        "perimeter-exact",
+        "ray-direction-tiny",
+        "ray-direction-huge",
+        "ray-direction-outside",
+        "ray-direction-microscopic",
+        "ray-distance",
+        "ray-origin"
+      ],
+      "additionalResidualCaseIDs": [],
+      "additionalLinearCaseIDs": []
+    },
+    {
+      "id": "GEO-019",
+      "implementation": "partial",
+      "automatedVerification": "partial_pass",
+      "acceptance": "pending",
+      "planarCaseIDs": [
+        "point-distance",
+        "distance-reversed",
+        "distance-tiny",
+        "distance-translated",
+        "distance-scaled",
+        "distance-dimension"
+      ],
+      "additionalResidualCaseIDs": [],
+      "additionalLinearCaseIDs": []
+    },
+    {
+      "id": "GEO-020",
+      "implementation": "partial",
+      "automatedVerification": "partial_pass",
+      "acceptance": "pending",
+      "planarCaseIDs": [
+        "area-tiny",
+        "area-ellipse-tiny",
+        "area-ellipse-mixed",
+        "area-circle-rational",
+        "area-zero",
+        "area-underflow",
+        "area-overflow",
+        "crossed-polygon-area",
+        "crossed-oriented-area",
+        "positive-area",
+        "negative-area",
+        "translated-area"
+      ],
+      "additionalResidualCaseIDs": [],
+      "additionalLinearCaseIDs": []
+    },
+    {
+      "id": "GEO-021",
+      "implementation": "partial",
+      "automatedVerification": "partial_pass",
+      "acceptance": "pending",
+      "planarCaseIDs": [
+        "perimeter-tiny",
+        "perimeter-rational",
+        "length-circumference",
+        "circumference-underflow",
+        "circumference-overflow",
+        "perimeter-underflow",
+        "perimeter-overflow",
+        "perimeter-two",
+        "perimeter-two-exact",
+        "perimeter-three",
+        "perimeter-three-sharp",
+        "perimeter-deep",
+        "perimeter-diamond",
+        "perimeter-exact"
+      ],
+      "additionalResidualCaseIDs": [],
+      "additionalLinearCaseIDs": []
+    },
+    {
+      "id": "GEO-025",
+      "implementation": "partial",
+      "automatedVerification": "partial_pass",
+      "acceptance": "pending",
+      "planarCaseIDs": [
+        "segment-single",
+        "segment-first",
+        "segment-mid",
+        "segment-last",
+        "segment-count"
+      ],
+      "additionalResidualCaseIDs": [],
+      "additionalLinearCaseIDs": []
+    },
+    {
+      "id": "GEO-036",
+      "implementation": "partial",
+      "automatedVerification": "partial_pass",
+      "acceptance": "pending",
+      "planarCaseIDs": [
+        "constraint-large-coordinate",
+        "constraint-tiny-coordinate",
+        "constraint-large-target",
+        "constraint-same-scale-error",
+        "constraint-normal-coordinate",
+        "constraint-max-coordinate",
+        "constraint-tiny-angle",
+        "constraint-huge-angle",
+        "constraint-different-angle",
+        "constraint-cw-negative",
+        "constraint-cw-negative-tiny",
+        "constraint-cw-coterminal",
+        "constraint-simultaneous",
+        "constraint-inconsistent",
+        "constraint-iteration-budget",
+        "constraint-empty",
+        "constraint-incidence"
+      ],
+      "additionalResidualCaseIDs": [
+        "distance-huge",
+        "circle-huge",
+        "equal-length-huge",
+        "distance-ordinary",
+        "circle-ordinary",
+        "equal-length-ordinary",
+        "distance-tiny",
+        "circle-tiny",
+        "equal-length-tiny",
+        "distance-subnormal-residual",
+        "circle-subnormal-residual",
+        "equal-length-subnormal-residual",
+        "equal-length-overflowing-norms",
+        "nonzero-residual-below-binary64",
+        "exact-pythagorean-900",
+        "exact-pythagorean-0",
+        "exact-pythagorean--1000"
+      ],
+      "additionalLinearCaseIDs": [
+        "line-finite-cancellation",
+        "line-nonzero-below-binary64",
+        "line-exact-zero"
+      ]
+    }
+  ]
+}
