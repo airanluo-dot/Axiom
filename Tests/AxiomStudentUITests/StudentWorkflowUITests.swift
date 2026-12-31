@@ -306,7 +306,10 @@ final class StudentWorkflowUITests: XCTestCase {
                     "The renderer's actual diagnostics differ from the two fixed sampling limitations")
         try require(!element("workspace.plot2d.interaction-error", app).exists, "The plot interaction reported an error")
         try require(canvas.frame.width >= 180 && canvas.frame.height >= 350,
-                    "The visible Canvas is too small to inspect both curves above its retained diagnostic overlay")
+                    "The visible Canvas is too small to inspect both curves with diagnostics present")
+        let region = element("workspace.plot2d.errors", app)
+        try require(region.exists && !canvas.frame.intersects(region.frame),
+                    "The diagnostic area overlaps the interactive plot")
         let screenshot = canvas.screenshot()
         let bytes = screenshot.pngRepresentation
         output.files[name + ".png"] = bytes
@@ -344,7 +347,12 @@ final class StudentWorkflowUITests: XCTestCase {
                 try require(blue == expectBlue && orange == expectOrange, "Canvas pixel probe failed for \(kind) at (\(x), \(y)); inspect retained PNG")
             }
         }
-        return ["png": name + ".png", "pngSHA256": digest(bytes), "pixelWidth": bitmap.pixelsWide,
+        func frame(_ rectangle: CGRect) -> [Double] {
+            [Double(rectangle.minX), Double(rectangle.minY), Double(rectangle.width), Double(rectangle.height)]
+        }
+        return ["windowFrame": frame(app.windows.firstMatch.frame), "canvasFrame": frame(canvas.frame),
+                "diagnosticFrame": frame(region.frame),
+                "png": name + ".png", "pngSHA256": digest(bytes), "pixelWidth": bitmap.pixelsWide,
                 "pixelHeight": bitmap.pixelsHigh, "probes": probes, "viewport": [-10, 10, -10, 10], "diagnostics": diagnostics,
                 "reference": "independent equations y=(x*x-4)/2 and y=x+2; default #0A84FF parabola and #FF9500 line"]
     }

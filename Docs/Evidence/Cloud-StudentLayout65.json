@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "recordedUTC": "2026-12-31T08:14:11.975763+00:00",
+  "version": {
+    "major": 0,
+    "minor": 1,
+    "patch": 0,
+    "prerelease": [
+      "beta",
+      "1"
+    ],
+    "build": 65,
+    "product": "Axiom",
+    "marketing": "0.1.0",
+    "semver": "0.1.0-beta.1",
+    "tag": "v0.1.0-beta.1",
+    "title": "Axiom 0.1.0 Beta 1",
+    "channel": "beta"
+  },
+  "branch": "codex/cloud-computation-20261231",
+  "parentCommit": "7ebbfcc0ada3ba1ebec6e3c4a7c5e1e834284644",
+  "sourceFingerprint": "fda4923e2881b36453d23435d95eb25552e6c9d3e5df3ec4dbfaf938f3e20c96",
+  "platform": "Linux x86_64",
+  "swift": "Swift version 6.2 (swift-6.2-RELEASE)\nTarget: x86_64-unknown-linux-gnu",
+  "commands": [
+    "swiftc -frontend -parse -target arm64-apple-macosx27.0 Sources/AxiomApp/App/AxiomApp.swift Sources/AxiomApp/Views/Plot2DView.swift Sources/AxiomApp/Views/WorkspaceView.swift Tests/AxiomStudentUITests/StudentWorkflowUITests.swift",
+    "python3 script/test_native_student_ui.py --check-configuration",
+    "swift test --parallel --filter 'Student|NativePlot|GraphContact|NativeGraph|WorkspaceRadian|FeatureSelection|Formula|Editor' --xunit-output artifacts/layout-65.xml",
+    "swift build --product axiom",
+    "swift build --product axiom-mcp",
+    "python3 script/test_student_workflow.py --output artifacts/student-workflow/layout-65",
+    "python3 script/verify_native_student_document.py /workspace/scratch/student_5cc/artifacts/native-student-ui/Documents/StudentWorkflow.axiom --binary-dir .build/debug --output artifacts/student-stored/Layout65ReadbackResults.json"
+  ],
+  "summary": "Integrated cea46e9 without replacing the source-bound attachment checks. The narrower layout retains the strict pre/post canvas size comparison and checks for overlap with diagnostics. Linux passed the ARM64 syntax parse, project controls, 88 XCTest, 21 Swift Testing cases, both student file exchange directions and a separate read of the original Mac document. Layout execution still requires macOS.",
+  "details": {
+    "macSource": "5cc1db4687dae7cf10e1cdfbe8a7aef23f544643",
+    "macArchive": "Docs/Evidence/Cloud-Student-5cc1db4.zip",
+    "macSHA256": "309f64b0a72ce974b3d0ec98f8f540403f25b7a8bd3f9b43ecad199cbda19c29",
+    "macUIStatus": "failed"
+  },
+  "nativeUIExecuted": false,
+  "releaseAcceptance": "pending",
+  "requirements": {
+    "PLOT2-011": "The original and reopened cross-interface calculations preserve both intersections. Native frame verification remains separate.",
+    "NATIVE-006": "The UI-saved input was read by the combined helpers. An actual keyboard repeat uses a separate Mac source."
+  },
+  "files": [
+    {
+      "path": "artifacts/layout-65.xml",
+      "bytes": 14613,
+      "sha256": "fddbe76403e06b2abe707a0e42bd09f3a19c068de904261ee3f2aaef74f16a85"
+    },
+    {
+      "path": "artifacts/layout-65-swift-testing.xml",
+      "bytes": 3114,
+      "sha256": "72f937c09920fb4afa02154e150c5e429b5027beecc0e6551e28f97526d516b6"
+    },
+    {
+      "path": "artifacts/student-workflow/layout-65/Results.json",
+      "bytes": 586486,
+      "sha256": "790ccd277da4159f932ad829fb00eefd01d454048433accbee4c339c3669f43f"
+    },
+    {
+      "path": "artifacts/student-stored/Layout65ReadbackResults.json",
+      "bytes": 139829,
+      "sha256": "86669ae4e1089f1637d56cdbc9a836cb3e9f4b5b3dbdce279cd4b142c1ecdadb"
+    },
+    {
+      "path": "logs/layout-65-first.log",
+      "bytes": 15167,
+      "sha256": "e0422aec30628ec72f79b998fdd43bafe42f16038f46c3d224900d934dca4281"
+    }
+  ],
+  "archive": {
+    "path": "Docs/Evidence/Cloud-StudentLayout65.zip",
+    "sha256": "eb037a63d449c09052313b3c9fde6056ad52b1b425fadfbff1f79a3ae80c6535",
+    "bytes": 58639
+  }
+}

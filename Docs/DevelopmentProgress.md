@@ -1,5 +1,18 @@
 # Axiom development continuation
 
+## StudentLayout65 on `codex/cloud-computation-20261231`, build 65
+
+Parent `7ebbfcc0ada3ba1ebec6e3c4a7c5e1e834284644`. The source fingerprint is
+`fda4923e2881b36453d23435d95eb25552e6c9d3e5df3ec4dbfaf938f3e20c96`. [Results and commands](Evidence/Cloud-StudentLayout65.json)
+and [raw outputs](Evidence/Cloud-StudentLayout65.zip) are from Linux before the push.
+
+Integrated cea46e9 without replacing the source-bound attachment checks. The narrower layout retains the strict pre/post canvas size comparison and checks for overlap with diagnostics. Linux passed the ARM64 syntax parse, project controls, 88 XCTest, 21 Swift Testing cases, both student file exchange directions and a separate read of the original Mac document. Layout execution still requires macOS.
+
+The [failed original Mac evidence](Evidence/Cloud-Student-5cc1db4.zip)
+preserves the 490 and 487 pixel widths. The [focused layout job](https://github.com/airanluo-dot/Axiom/actions/runs/52928668157)
+uses cea46e9. Next integrate 8eecb43 and test release validation with no publication.
+No native claim is made for this combined tree.
+
 ## StudentTransport65 on `codex/cloud-computation-20261231`, build 65
 
 Parent `dda195efc438647d2e3d05ab2b5119ccffdd7281`. The source fingerprint is
@@ -260,6 +273,22 @@ for that case and replays a mixed large offset once unit resolution is lost.
 Next reconcile the parallel typed result work 6f93de0 and its four additional
 tests, especially raw rebinding inside delayed scopes. The [UI run](https://github.com/airanluo-dot/Axiom/actions/runs/52920392637)
 checks 82ec37b separately.
+
+## Actual Mac save, reopen and independent reads, canvas width mismatch on `codex/cloud-student-20261231`
+
+Parent `5cc1db4687dae7cf10e1cdfbe8a7aef23f544643`. Pre-push fingerprint `016322939bc48d004efa7dda278a90a6fe9966e1603d530e77b2dbf556b2643f`.
+[Mac run for 5cc1db4](https://github.com/airanluo-dot/Axiom/actions/runs/52925381794) and [original evidence](Evidence/Cloud-Student-5cc1db4.zip)
+have archive SHA256 `309f64b0a72ce974b3d0ec98f8f540403f25b7a8bd3f9b43ecad199cbda19c29`.
+
+The macOS 27.0.1 ARM64 debug app typed both formulas and saved the original document via NSSavePanel. It closed and reopened the document via NSOpenPanel, then showed both original sources, both proved intersections and all 19/19 color and background checks on each canvas. Packaged CLI and MCP read the file independently, agreed and preserved SHA256 2fb2742fa87e2af48d90af921cc5f24bb8e01e3cc773dbdc9d92b84293187e90. The UI test failed because the canvas changed from 490 × 363 to 487 × 363. Accessibility reports show window widths 1030 and 1067 and inspector widths 280 and 320 on a 1024-wide display. The later explicit save/byte comparison did not run.
+
+Apply display-aware default placement, remove excess segmented-control padding, and use a compact initial sidebar and inspector while retaining resizable panes. Move all diagnostics into a scrollable region below the plot. Keep the strict canvas dimensions, labels and all pixel probes. In addition, reject overlap with the diagnostics and capture the window and canvas frames for comparison.
+
+Swift ARM64 syntax parsing, the Xcode project configuration checks, twelve attachment controls and actionlint passed in Linux. The changed application still needs a new Mac run.
+Run `./script/package_app.sh debug`, then
+`python3 script/test_native_student_ui.py --app dist/Axiom.app --output artifacts/native-student-ui`
+on an authorized Apple Silicon Mac. Full physical and release acceptance remain pending.
+
 ## System save panel and ordered native input on `codex/cloud-student-20261231`
 
 Parent `d6e714eaa8f24fd885739676983462035d8bfae5`. Pre-push fingerprint `58344ae69e79cc9026c49b2818365635ea96c7d3dc309ebbdfc86766ca3527b6`.
