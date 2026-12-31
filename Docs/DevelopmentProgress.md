@@ -136,6 +136,42 @@ The owner revised the publication criteria on 2026-12-31. Keep the original prod
 
 The prior Linux run stopped at incomplete acceptance. With the new policy the same tree without native output reaches the missing BuildManifest.json error. All 18 distribution controls passed in both Python modes, 16 history cases, 16 metadata cases and 9 installed guide cases passed. These are packaging controls only. The [focused native run](https://github.com/airanluo-dot/Axiom/actions/runs/52960488643) tests db1851c before this policy change. Keep the full PR and main regression workflows. The main-only release workflow checks actual DMG and ZIP contents, packaged helpers, calculation, save and reopen, network-denied relocation and formula recognition, immutable history and accurate notes. Check the anonymous downloads after publication. No tag or release has been created at this checkpoint.
 
+## Exact zero-root solver: actual portable repair verified
+
+Product source `08124f397c705a93a4d2507beec6f4d5f101cd93` on
+`codex/sturm-zero-root-solve-20261231` passed
+[run 52964121499](https://github.com/airanluo-dot/Axiom/actions/runs/52964121499),
+job 163983902034. Fingerprint:
+`c7bef9439c5f2f002c6849ef2cdbc3d8f651c9e14fdb7d7d17dc742329b9895f`.
+
+The actual XML contains 51 passing XCTest methods, zero failures and zero
+skips: the original 44 selected methods plus all seven fixed new methods.
+Both real helpers pass all 22 fixed cases and the unchanged 17 factor-solver,
+39 exclusion and 27 quadratic-projection cases. The existing C Sturm adapter
+passes all 28 checks, including actual loaded FLINT/GMP/MPFR identities.
+Native dependency, SwiftMath, version and coverage-gate checks pass.
+The original new fixture, checker, XCTest source and all three retained fixtures
+have exactly the same hashes as the permanent failed baseline.
+
+`Evidence/SturmZeroRootSolve-After-*` and the complete after job log preserve
+actual requests/responses, binaries/resources, XML and linked-library evidence.
+CAS-001/CAS-015 now record this limited `partial_pass`; all 358 requirement
+identities and all final acceptance states are retained. The before failures
+remain permanently recorded below. No Mac, general root isolation, complex
+nonexistence or complete feature acceptance is inferred.
+
+Parallel commit `66e45c99b8c2a46fb0c1a7f6e1917a03f243d1ef` independently
+implements the same zero-count decision with an explicit per-factor proof
+payload and adds the bilingual rule catalog. Both implementations were combined with the existing proof provenance.
+The current Beta 1 publication policy is recorded in Docs/ReleaseValidation.md.
+This run validates only the exact source above, not a future merged source.
+
+Next: the independent CAS-010 partial-fraction integration checkpoint will first
+retain actual helper failures. Reuse the existing FLINT rational factors and
+exact matrix elimination; preserve existing primitive rules and original domains.
+The full reference runner preserves all original 67 registered scripts and adds
+the same fixed 22-case Sturm checker, making 68.
+
 ## Exact zero-root solver: actual failing portable baseline
 
 Source `24ad5d493bf14480c0a7e850ffb7939fd6371743` on

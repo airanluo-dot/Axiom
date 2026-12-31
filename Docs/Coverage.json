@@ -5115,6 +5115,14 @@
           "sourceFingerprint": "1cb9a0418ea0c0e2a89fc9e4e259601935d4ecf3aa37b3dc9ba899cdcf8b0cc7",
           "record": "Docs/Evidence/Cloud-SturmCombined67.json",
           "scope": "Multiple positive quartics mixed with one rational and two irrational roots. Fixture and original methods unchanged."
+        },
+        {
+          "sourceCommit": "08124f397c705a93a4d2507beec6f4d5f101cd93",
+          "sourceFingerprint": "c7bef9439c5f2f002c6849ef2cdbc3d8f651c9e14fdb7d7d17dc742329b9895f",
+          "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52964121499",
+          "testSource": "Tests/AxiomMathTests/SturmZeroRootSolveTests.swift",
+          "record": "Docs/Evidence/SturmZeroRootSolve-After-Summary.json",
+          "scope": "Actual Linux after run: all 51 selected XCTest methods (44 existing plus the original seven), fixed 22 CLI and 22 MCP cases, original 17/39/27 cases per helper, and 28 existing C ABI checks passed. All frozen fixtures/checker/assertions match the permanent failed before run. Only eligible exact zero-real-root factor proofs become complete; positive counts and unsupported higher degrees remain unresolved. Mac and full requirement acceptance remain pending."
         }
       ]
     },
@@ -5508,6 +5516,14 @@
           "sourceFingerprint": "1cb9a0418ea0c0e2a89fc9e4e259601935d4ecf3aa37b3dc9ba899cdcf8b0cc7",
           "record": "Docs/Evidence/Cloud-SturmCombined67.json",
           "scope": "The derivation keeps surviving factors and excludes only the real zeros of the proven-empty branch. Original restriction cancellation generates no new numerator proof."
+        },
+        {
+          "sourceCommit": "08124f397c705a93a4d2507beec6f4d5f101cd93",
+          "sourceFingerprint": "c7bef9439c5f2f002c6849ef2cdbc3d8f651c9e14fdb7d7d17dc742329b9895f",
+          "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52964121499",
+          "testSource": "Tests/AxiomMathTests/SturmZeroRootSolveTests.swift",
+          "record": "Docs/Evidence/SturmZeroRootSolve-After-Summary.json",
+          "scope": "Actual Linux after run: all 51 selected XCTest methods (44 existing plus the original seven), fixed 22 CLI and 22 MCP cases, original 17/39/27 cases per helper, and 28 existing C ABI checks passed. All frozen fixtures/checker/assertions match the permanent failed before run. Only eligible exact zero-real-root factor proofs become complete; positive counts and unsupported higher degrees remain unresolved. Mac and full requirement acceptance remain pending."
         }
       ]
     },
@@ -10174,10 +10190,10 @@
     "build": 67,
     "branch": "codex/cloud-computation-20261231",
     "restoredCommit": "1d0745ae81c70933db1561661dfa92bdc8ed5745",
-    "implementationParent": "fb5791f995577e034ca9b532e136e4cf5e90255e",
+    "implementationParent": "15dd39baeabaf5cbe8fde2f2eae1f951bbecc84a",
     "continuation": "Docs/DevelopmentProgress.md",
     "verificationRecord": "Docs/Build66Integration.json",
-    "validation": "The coordinate probe traverses actual AppKit object arrays without requiring each proxy to declare a Swift protocol. Existing count, value, role, signed zero, precision and selection assertions remain unchanged. Each native editor keystroke still commits immediately. Cancellable recalculation and plot drawing wait 110 ms during formula input. The long-source UI driver uses bounded keyboard events and verifies every prefix. Added an independent single-character AppKit editor test for all three long statistical inputs. Linux passed 102 XCTest, 22 Swift Testing, 17 statistical persistence, 27 expression and 18 formula insertion cases per helper plus the two student workflows. Native results for this change are pending.",
+    "validation": "Integrated source. See source-specific module receipts in the continuation. Awaiting full verification of this exact tree.",
     "ciStatus": "This local source has no Mac or physical acceptance yet. Read the latest source-specific links in Docs/DevelopmentProgress.md.",
     "sourceIdentity": "Actual sourceCommit and sourceFingerprint are recorded by the executing CI tools; neither is invented before the integration commit.",
     "releaseStatus": "Blocked; all 358 original requirements remain pending final acceptance.",
@@ -10331,7 +10347,7 @@
     "mergeCommit": "167527a95b0ff98939e7d5c4b440c1e97d31e1d1",
     "pullRequest": "https://github.com/airanluo-dot/Axiom/pull/1",
     "prCI": "https://github.com/airanluo-dot/Axiom/actions/runs/52951897364",
-    "mergedSource": "5c0451fff70f0d0f31215655588405b26c191fa5",
+    "mergedSource": "1947e0dc5538adb2fbfee28e7e272b1dc23a6edc",
     "publicationPolicy": "beta-trial",
     "fullAcceptanceRequiredForTrial": false
   }
