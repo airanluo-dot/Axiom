@@ -271,22 +271,33 @@ enum ElementaryIntersections {
         func translated(by q: Rational) -> Self { var result = self; result.constant = result.constant + q; return result }
         func compared(to other: Self) throws -> Int {
             if self == other { return 0 }
-            if trigonometric == nil && other.trigonometric == nil,
-               coefficient.isZero || other.coefficient.isZero || radicand == other.radicand {
-                let d = coefficient.isZero ? other.radicand : radicand
-                return Self(constant: constant - other.constant, coefficient: coefficient - other.coefficient, radicand: d).quadraticSign()
+            if let (a, b) = try Self.commonField(self, other) {
+                return Self(constant: a.constant - b.constant, coefficient: a.coefficient - b.coefficient, radicand: a.radicand).quadraticSign()
             }
             var formula = PrecisionFormula()
             let lhs = formula.scalar(self), rhs = formula.scalar(other)
             return try formula.sign("(\(lhs))-(\(rhs))")
         }
         func compared(to value: Rational) throws -> Int { try compared(to: .rational(value)) }
-        static func product(_ a: Self, _ b: Self) -> Self? {
-            guard a.trigonometric == nil, b.trigonometric == nil,
-                  a.coefficient.isZero || b.coefficient.isZero || a.radicand == b.radicand else { return nil }
-            let d = a.coefficient.isZero ? b.radicand : a.radicand
+        static func product(_ first: Self, _ second: Self) throws -> Self? {
+            guard let (a, b) = try commonField(first, second) else { return nil }
+            let d = a.radicand
             return Self(constant: a.constant * b.constant + a.coefficient * b.coefficient * d,
                         coefficient: a.constant * b.coefficient + a.coefficient * b.constant, radicand: d)
+        }
+        /// Two positive nonsquare radicands generate the same quadratic field
+        /// exactly when their ratio is a rational square. GMP square roots
+        /// decide that condition without factoring an integer or rounding.
+        static func commonField(_ first: Self, _ second: Self) throws -> (Self, Self)? {
+            guard first.trigonometric == nil, second.trigonometric == nil else { return nil }
+            var a = first, b = second
+            if a.coefficient.isZero { a.radicand = b.radicand; return (a, b) }
+            if b.coefficient.isZero { b.radicand = a.radicand; return (a, b) }
+            if a.radicand == b.radicand { return (a, b) }
+            guard let scale = try ElementaryIntersections.rationalSquareRoot(b.radicand.divided(by: a.radicand)) else { return nil }
+            b.coefficient = b.coefficient * scale
+            b.radicand = a.radicand
+            return (a, b)
         }
         private func quadraticSign() -> Int {
             let a = constant
@@ -414,7 +425,7 @@ enum ElementaryIntersections {
         }
         let firstHalf = try half(a), secondHalf = try half(b)
         if firstHalf != secondHalf { return firstHalf < secondHalf ? -1 : 1 }
-        if let first = QuadraticScalar.product(a.x, b.y), let second = QuadraticScalar.product(a.y, b.x) {
+        if let first = try QuadraticScalar.product(a.x, b.y), let second = try QuadraticScalar.product(a.y, b.x) {
             return -(try first.compared(to: second))
         }
         var formula = PrecisionFormula()
@@ -472,14 +483,20 @@ enum ElementaryIntersections {
         try Task.checkCancellation()
         if radicand < 0 { return [] }
         if radicand.isZero { return [.rational(constant)] }
-        let n = try radicand.numerator.squareRoot(), d = try radicand.denominator.squareRoot()
-        try Task.checkCancellation()
-        if n.remainder.isZero && d.remainder.isZero {
-            let offset = try coefficient * Rational(n.root, d.root)
+        if let root = try rationalSquareRoot(radicand) {
+            let offset = coefficient * root
             return [.rational(constant - offset), .rational(constant + offset)]
         }
         return [QuadraticScalar(constant: constant, coefficient: -coefficient, radicand: radicand),
                 QuadraticScalar(constant: constant, coefficient: coefficient, radicand: radicand)]
+    }
+
+    private static func rationalSquareRoot(_ value: Rational) throws -> Rational? {
+        guard value >= 0 else { return nil }
+        let n = try value.numerator.squareRoot(), d = try value.denominator.squareRoot()
+        try Task.checkCancellation()
+        guard n.remainder.isZero, d.remainder.isZero else { return nil }
+        return try Rational(n.root, d.root)
     }
 
     private static func linearIntersections(_ first: LinearPath, _ second: LinearPath) throws -> [QuadraticPoint] {
@@ -532,8 +549,8 @@ enum ElementaryIntersections {
         return try roots.filter { try line.interval.contains($0) }.map { QuadraticPoint.along(line, parameter: $0) }
     }
 
-    /// Exact quadratic reductions precede any coordinate projection. A nil
-    /// result leaves a genuinely general quartic to the numerical backend.
+    /// Exact reductions and native factorable resultants precede coordinate
+    /// projection. A nil result retains the numerical backend's stated limits.
     private static func conicIntersections(_ first: RationalConicPolynomial, _ second: RationalConicPolynomial) throws -> [QuadraticPoint]? {
         try Task.checkCancellation()
         let a = first.coefficients, b = second.coefficients
@@ -568,7 +585,86 @@ enum ElementaryIntersections {
                 return xs.flatMap { x in ys.map { y in QuadraticPoint(x: x, y: y) } }
             }
         }
-        return nil
+        return try factoredResultantIntersections(first, second)
+    }
+
+    /// Every finite intersection projects to a root of each nonzero resultant.
+    /// FLINT supplies all rational factors and verifies their product. If each
+    /// factor with real roots has degree at most two, those roots are exhaustive
+    /// here; exact Sturm counts may exclude higher factors with no real roots.
+    /// Cartesian pairing plus exact original incidence
+    /// removes leading-coefficient artifacts and unrelated coordinate roots.
+    private static func factoredResultantIntersections(_ first: RationalConicPolynomial, _ second: RationalConicPolynomial) throws -> [QuadraticPoint]? {
+        let xResultant = try RationalConicPolynomial.resultant(first, second)
+        let yResultant = try RationalConicPolynomial.resultant(first.swappingAxes(), second.swappingAxes())
+        if xResultant.allSatisfy(\.isZero) || yResultant.allSatisfy(\.isZero) {
+            // Finite empty/singleton loci and proportional polynomials have
+            // already been classified before entering this path.
+            throw GeometryError.nonUniqueIntersection
+        }
+        let xs: [QuadraticScalar]?, ys: [QuadraticScalar]?
+        do {
+            xs = try rootsOfQuadraticFactors(xResultant)
+            ys = try rootsOfQuadraticFactors(yResultant)
+        } catch MathError.resourceLimit {
+            // This optional exact path must not tighten the established
+            // numerical backend's coefficient/projection resource boundary.
+            return nil
+        }
+        if xs?.isEmpty == true || ys?.isEmpty == true { return [] }
+        guard let xs, let ys else { return nil }
+        var result: [QuadraticPoint] = []
+        for x in xs { for y in ys {
+            try Task.checkCancellation()
+            let point = QuadraticPoint(x: x, y: y)
+            if try liesOnConic(point, first), try liesOnConic(point, second) { result.append(point) }
+        } }
+        guard result.count <= 4 else { throw MathError.nonConvergence("Exact conic incidence exceeded the finite quadratic intersection bound.") }
+        return result
+    }
+
+    private static func rootsOfQuadraticFactors(_ coefficients: [Rational]) throws -> [QuadraticScalar]? {
+        let result = try RationalPolynomialFactorization.factor(coefficients)
+        var roots: [QuadraticScalar] = []
+        for factor in result.factors {
+            let c = factor.coefficients
+            if c.count > 3 {
+                // A mature exact Sturm count may prove that an irreducible
+                // higher factor has no real root. A positive count still
+                // requires root isolation that this path does not implement.
+                guard try factor.realRootCount() == 0 else { return nil }
+                continue
+            }
+            // Multiplicity affects algebraic tangency, not point cardinality.
+            // Distinct irreducible factors cannot share a coordinate root.
+            if c.count == 2 { roots.append(try .rational((-c[0]).divided(by: c[1]))) }
+            else {
+                roots += try rootPair(constant: (-c[1]).divided(by: 2*c[2]), coefficient: Rational(1).divided(by: 2*c[2]), radicand: c[1]*c[1] - 4*c[2]*c[0])
+            }
+        }
+        return roots
+    }
+
+    /// Exact zero in Q(sqrt(d),sqrt(f)), with at most four rational basis
+    /// coefficients. The root constructor has already reduced rational square
+    /// roots. A shared quadratic field is collapsed before testing zero; in
+    /// distinct fields {1,sqrt(d),sqrt(f),sqrt(d*f)} is linearly independent.
+    private static func liesOnConic(_ point: QuadraticPoint, _ conic: RationalConicPolynomial) throws -> Bool {
+        let c = conic.coefficients
+        var x = point.x, y = point.y
+        let shared = try QuadraticScalar.commonField(x, y)
+        if let (a, b) = shared { x = a; y = b }
+        let rational = c[0]*(x.constant*x.constant + x.coefficient*x.coefficient*x.radicand)
+            + c[1]*x.constant*y.constant
+            + c[2]*(y.constant*y.constant + y.coefficient*y.coefficient*y.radicand)
+            + c[3]*x.constant + c[4]*y.constant + c[5]
+        let xRadical = x.coefficient * (2*c[0]*x.constant + c[1]*y.constant + c[3])
+        let yRadical = y.coefficient * (c[1]*x.constant + 2*c[2]*y.constant + c[4])
+        let productRadical = c[1]*x.coefficient*y.coefficient
+        if shared != nil {
+            return (rational + productRadical*x.radicand).isZero && (xRadical + yRadical).isZero
+        }
+        return rational.isZero && xRadical.isZero && yRadical.isZero && productRadical.isZero
     }
 
     private static func circleIntersections(_ first: ExactCircle, _ second: ExactCircle) throws -> [QuadraticPoint] {

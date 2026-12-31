@@ -845,13 +845,62 @@
         }
       },
       "expected": {
-        "kind": "error",
-        "code": "non_convergence",
-        "messageContains": [
-          "coefficient ratios"
-        ]
+        "kind": "evaluation",
+        "value": {
+          "list": [
+            {
+              "point": [
+                {
+                  "numeric": "-0.707106781186547524400844362104849039284835937688474036588339868995366239231053519425193767163820786367506923115456148512462418027925368606322060748550",
+                  "maxULPs": 1,
+                  "scalarType": "real"
+                },
+                {
+                  "numeric": "0.707106781186547524400844362104849039284835937688474036588339868995366239231053519425193767163820786367506923115456148512462418027925368606322060748550",
+                  "maxULPs": 1,
+                  "scalarType": "real"
+                }
+              ]
+            },
+            {
+              "point": [
+                {
+                  "exact": "0"
+                },
+                {
+                  "exact": "-1"
+                }
+              ]
+            },
+            {
+              "point": [
+                {
+                  "exact": "0"
+                },
+                {
+                  "exact": "1"
+                }
+              ]
+            },
+            {
+              "point": [
+                {
+                  "numeric": "0.707106781186547524400844362104849039284835937688474036588339868995366239231053519425193767163820786367506923115456148512462418027925368606322060748550",
+                  "maxULPs": 1,
+                  "scalarType": "real"
+                },
+                {
+                  "numeric": "-0.707106781186547524400844362104849039284835937688474036588339868995366239231053519425193767163820786367506923115456148512462418027925368606322060748550",
+                  "maxULPs": 1,
+                  "scalarType": "real"
+                }
+              ]
+            }
+          ]
+        },
+        "exact": false
       },
-      "analyticReference": "This non-axis-aligned quadratic cannot retain all exact coefficient ratios in the general binary64 solver. The product must report unresolved precision rather than infer coincidence or a point set from altered coefficients."
+      "analyticReference": "The preserved original input subtracts the unit circle to give 10^-30*x*(x+y)=0. Hence (0,±1) and ±(1/√2,-1/√2) are all four intersections. Build58 rejected coefficient projection; the new native-factor exact path solves this input before that unchanged projection boundary."
     },
     {
       "id": "direct-rounded-proportionality",
