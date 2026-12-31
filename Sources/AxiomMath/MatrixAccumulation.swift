@@ -57,7 +57,7 @@ package enum MatrixAccumulation {
         return .real(try project(sum))
     }
 
-    private static func project(_ sum: Rational) throws -> Double {
+    package static func project(_ sum: Rational) throws -> Double {
         if sum.isZero { return 0 }
         let value = try sum.binary64()
         guard value.isFinite, value != 0 else {

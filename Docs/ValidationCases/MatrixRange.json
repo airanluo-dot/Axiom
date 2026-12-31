@@ -1,0 +1,3636 @@
+{
+  "schemaVersion": 1,
+  "reference": "Exact cofactors and both ordered identity products. Solutions checked in the original equations.",
+  "cases": [
+    {
+      "id": "0-inverse",
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "inverse",
+          "values": [
+            [
+              2.2250738585072014e-308,
+              8.98846567431158e+307
+            ],
+            [
+              2.2250738585072014e-308,
+              0
+            ]
+          ]
+        }
+      },
+      "numericScalar": false,
+      "expected": {
+        "matrix": [
+          [
+            0.0,
+            4.49423283715579e+307
+          ],
+          [
+            1.1125369292536007e-308,
+            -1.1125369292536007e-308
+          ]
+        ]
+      }
+    },
+    {
+      "id": "0-solve",
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "solve",
+          "values": [
+            [
+              2.2250738585072014e-308,
+              8.98846567431158e+307
+            ],
+            [
+              2.2250738585072014e-308,
+              0
+            ]
+          ],
+          "rhs": [
+            0,
+            1
+          ]
+        }
+      },
+      "numericScalar": false,
+      "expected": {
+        "answer": [
+          4.49423283715579e+307,
+          -1.1125369292536007e-308
+        ]
+      }
+    },
+    {
+      "id": "0-determinant",
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "determinant",
+          "values": [
+            [
+              2.2250738585072014e-308,
+              8.98846567431158e+307
+            ],
+            [
+              2.2250738585072014e-308,
+              0
+            ]
+          ]
+        }
+      },
+      "numericScalar": true,
+      "expected": {
+        "determinant": -2.0
+      }
+    },
+    {
+      "id": "0-rref",
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "rref",
+          "values": [
+            [
+              2.2250738585072014e-308,
+              8.98846567431158e+307
+            ],
+            [
+              2.2250738585072014e-308,
+              0
+            ]
+          ]
+        }
+      },
+      "numericScalar": false,
+      "expected": {
+        "matrix": [
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "pivots": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "id": "0-swap-inverse",
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "inverse",
+          "values": [
+            [
+              2.2250738585072014e-308,
+              0
+            ],
+            [
+              2.2250738585072014e-308,
+              8.98846567431158e+307
+            ]
+          ]
+        }
+      },
+      "numericScalar": false,
+      "expected": {
+        "matrix": [
+          [
+            4.49423283715579e+307,
+            0.0
+          ],
+          [
+            -1.1125369292536007e-308,
+            1.1125369292536007e-308
+          ]
+        ]
+      }
+    },
+    {
+      "id": "0-swap-solve",
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "solve",
+          "values": [
+            [
+              2.2250738585072014e-308,
+              0
+            ],
+            [
+              2.2250738585072014e-308,
+              8.98846567431158e+307
+            ]
+          ],
+          "rhs": [
+            -1,
+            0
+          ]
+        }
+      },
+      "numericScalar": false,
+      "expected": {
+        "answer": [
+          -4.49423283715579e+307,
+          1.1125369292536007e-308
+        ]
+      }
+    },
+    {
+      "id": "0-swap-determinant",
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "determinant",
+          "values": [
+            [
+              2.2250738585072014e-308,
+              0
+            ],
+            [
+              2.2250738585072014e-308,
+              8.98846567431158e+307
+            ]
+          ]
+        }
+      },
+      "numericScalar": true,
+      "expected": {
+        "determinant": 2.0
+      }
+    },
+    {
+      "id": "0-swap-rref",
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "rref",
+          "values": [
+            [
+              2.2250738585072014e-308,
+              0
+            ],
+            [
+              2.2250738585072014e-308,
+              8.98846567431158e+307
+            ]
+          ]
+        }
+      },
+      "numericScalar": false,
+      "expected": {
+        "matrix": [
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "pivots": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "id": "0-transpose-inverse",
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "inverse",
+          "values": [
+            [
+              2.2250738585072014e-308,
+              2.2250738585072014e-308
+            ],
+            [
+              8.98846567431158e+307,
+              0
+            ]
+          ]
+        }
+      },
+      "numericScalar": false,
+      "expected": {
+        "matrix": [
+          [
+            0.0,
+            1.1125369292536007e-308
+          ],
+          [
+            4.49423283715579e+307,
+            -1.1125369292536007e-308
+          ]
+        ]
+      }
+    },
+    {
+      "id": "0-transpose-solve",
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "solve",
+          "values": [
+            [
+              2.2250738585072014e-308,
+              2.2250738585072014e-308
+            ],
+            [
+              8.98846567431158e+307,
+              0
+            ]
+          ],
+          "rhs": [
+            0,
+            1
+          ]
+        }
+      },
+      "numericScalar": false,
+      "expected": {
+        "answer": [
+          1.1125369292536007e-308,
+          -1.1125369292536007e-308
+        ]
+      }
+    },
+    {
+      "id": "0-transpose-determinant",
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "determinant",
+          "values": [
+            [
+              2.2250738585072014e-308,
+              2.2250738585072014e-308
+            ],
+            [
+              8.98846567431158e+307,
+              0
+            ]
+          ]
+        }
+      },
+      "numericScalar": true,
+      "expected": {
+        "determinant": -2.0
+      }
+    },
+    {
+      "id": "0-transpose-rref",
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "rref",
+          "values": [
+            [
+              2.2250738585072014e-308,
+              2.2250738585072014e-308
+            ],
+            [
+              8.98846567431158e+307,
+              0
+            ]
+          ]
+        }
+      },
+      "numericScalar": false,
+      "expected": {
+        "matrix": [
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "pivots": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "id": "1-inverse",
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "inverse",
+          "values": [
+            [
+              -2.2250738585072014e-308,
+              4.49423283715579e+307
+            ],
+            [
+              -2.2250738585072014e-308,
+              0
+            ]
+          ]
+        }
+      },
+      "numericScalar": false,
+      "expected": {
+        "matrix": [
+          [
+            0.0,
+            -4.49423283715579e+307
+          ],
+          [
+            2.2250738585072014e-308,
+            -2.2250738585072014e-308
+          ]
+        ]
+      }
+    },
+    {
+      "id": "1-solve",
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "solve",
+          "values": [
+            [
+              -2.2250738585072014e-308,
+              4.49423283715579e+307
+            ],
+            [
+              -2.2250738585072014e-308,
+              0
+            ]
+          ],
+          "rhs": [
+            0,
+            1
+          ]
+        }
+      },
+      "numericScalar": false,
+      "expected": {
+        "answer": [
+          -4.49423283715579e+307,
+          -2.2250738585072014e-308
+        ]
+      }
+    },
+    {
+      "id": "1-determinant",
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "determinant",
+          "values": [
+            [
+              -2.2250738585072014e-308,
+              4.49423283715579e+307
+            ],
+            [
+              -2.2250738585072014e-308,
+              0
+            ]
+          ]
+        }
+      },
+      "numericScalar": true,
+      "expected": {
+        "determinant": 1.0
+      }
+    },
+    {
+      "id": "1-rref",
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "rref",
+          "values": [
+            [
+              -2.2250738585072014e-308,
+              4.49423283715579e+307
+            ],
+            [
+              -2.2250738585072014e-308,
+              0
+            ]
+          ]
+        }
+      },
+      "numericScalar": false,
+      "expected": {
+        "matrix": [
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "pivots": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "id": "1-swap-inverse",
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "inverse",
+          "values": [
+            [
+              -2.2250738585072014e-308,
+              0
+            ],
+            [
+              -2.2250738585072014e-308,
+              4.49423283715579e+307
+            ]
+          ]
+        }
+      },
+      "numericScalar": false,
+      "expected": {
+        "matrix": [
+          [
+            -4.49423283715579e+307,
+            0.0
+          ],
+          [
+            -2.2250738585072014e-308,
+            2.2250738585072014e-308
+          ]
+        ]
+      }
+    },
+    {
+      "id": "1-swap-solve",
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "solve",
+          "values": [
+            [
+              -2.2250738585072014e-308,
+              0
+            ],
+            [
+              -2.2250738585072014e-308,
+              4.49423283715579e+307
+            ]
+          ],
+          "rhs": [
+            -1,
+            0
+          ]
+        }
+      },
+      "numericScalar": false,
+      "expected": {
+        "answer": [
+          4.49423283715579e+307,
+          2.2250738585072014e-308
+        ]
+      }
+    },
+    {
+      "id": "1-swap-determinant",
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "determinant",
+          "values": [
+            [
+              -2.2250738585072014e-308,
+              0
+            ],
+            [
+              -2.2250738585072014e-308,
+              4.49423283715579e+307
+            ]
+          ]
+        }
+      },
+      "numericScalar": true,
+      "expected": {
+        "determinant": -1.0
+      }
+    },
+    {
+      "id": "1-swap-rref",
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "rref",
+          "values": [
+            [
+              -2.2250738585072014e-308,
+              0
+            ],
+            [
+              -2.2250738585072014e-308,
+              4.49423283715579e+307
+            ]
+          ]
+        }
+      },
+      "numericScalar": false,
+      "expected": {
+        "matrix": [
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "pivots": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "id": "1-transpose-inverse",
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "inverse",
+          "values": [
+            [
+              -2.2250738585072014e-308,
+              -2.2250738585072014e-308
+            ],
+            [
+              4.49423283715579e+307,
+              0
+            ]
+          ]
+        }
+      },
+      "numericScalar": false,
+      "expected": {
+        "matrix": [
+          [
+            0.0,
+            2.2250738585072014e-308
+          ],
+          [
+            -4.49423283715579e+307,
+            -2.2250738585072014e-308
+          ]
+        ]
+      }
+    },
+    {
+      "id": "1-transpose-solve",
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "solve",
+          "values": [
+            [
+              -2.2250738585072014e-308,
+              -2.2250738585072014e-308
+            ],
+            [
+              4.49423283715579e+307,
+              0
+            ]
+          ],
+          "rhs": [
+            0,
+            1
+          ]
+        }
+      },
+      "numericScalar": false,
+      "expected": {
+        "answer": [
+          2.2250738585072014e-308,
+          -2.2250738585072014e-308
+        ]
+      }
+    },
+    {
+      "id": "1-transpose-determinant",
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "determinant",
+          "values": [
+            [
+              -2.2250738585072014e-308,
+              -2.2250738585072014e-308
+            ],
+            [
+              4.49423283715579e+307,
+              0
+            ]
+          ]
+        }
+      },
+      "numericScalar": true,
+      "expected": {
+        "determinant": 1.0
+      }
+    },
+    {
+      "id": "1-transpose-rref",
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "rref",
+          "values": [
+            [
+              -2.2250738585072014e-308,
+              -2.2250738585072014e-308
+            ],
+            [
+              4.49423283715579e+307,
+              0
+            ]
+          ]
+        }
+      },
+      "numericScalar": false,
+      "expected": {
+        "matrix": [
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "pivots": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "id": "2-inverse",
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "inverse",
+          "values": [
+            [
+              1.252605225005608e-293,
+              -1.0972248137587377e+304
+            ],
+            [
+              3.13151306251402e-294,
+              0
+            ]
+          ]
+        }
+      },
+      "numericScalar": false,
+      "expected": {
+        "matrix": [
+          [
+            0.0,
+            3.193344495255552e+293
+          ],
+          [
+            -9.113902524445497e-305,
+            3.645561009778199e-304
+          ]
+        ]
+      }
+    },
+    {
+      "id": "2-solve",
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "solve",
+          "values": [
+            [
+              1.252605225005608e-293,
+              -1.0972248137587377e+304
+            ],
+            [
+              3.13151306251402e-294,
+              0
+            ]
+          ],
+          "rhs": [
+            0,
+            1
+          ]
+        }
+      },
+      "numericScalar": false,
+      "expected": {
+        "answer": [
+          3.193344495255552e+293,
+          3.645561009778199e-304
+        ]
+      }
+    },
+    {
+      "id": "2-determinant",
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "determinant",
+          "values": [
+            [
+              1.252605225005608e-293,
+              -1.0972248137587377e+304
+            ],
+            [
+              3.13151306251402e-294,
+              0
+            ]
+          ]
+        }
+      },
+      "numericScalar": true,
+      "expected": {
+        "determinant": 34359738368.0
+      }
+    },
+    {
+      "id": "2-rref",
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "rref",
+          "values": [
+            [
+              1.252605225005608e-293,
+              -1.0972248137587377e+304
+            ],
+            [
+              3.13151306251402e-294,
+              0
+            ]
+          ]
+        }
+      },
+      "numericScalar": false,
+      "expected": {
+        "matrix": [
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "pivots": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "id": "2-swap-inverse",
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "inverse",
+          "values": [
+            [
+              3.13151306251402e-294,
+              0
+            ],
+            [
+              1.252605225005608e-293,
+              -1.0972248137587377e+304
+            ]
+          ]
+        }
+      },
+      "numericScalar": false,
+      "expected": {
+        "matrix": [
+          [
+            3.193344495255552e+293,
+            0.0
+          ],
+          [
+            3.645561009778199e-304,
+            -9.113902524445497e-305
+          ]
+        ]
+      }
+    },
+    {
+      "id": "2-swap-solve",
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "solve",
+          "values": [
+            [
+              3.13151306251402e-294,
+              0
+            ],
+            [
+              1.252605225005608e-293,
+              -1.0972248137587377e+304
+            ]
+          ],
+          "rhs": [
+            -1,
+            0
+          ]
+        }
+      },
+      "numericScalar": false,
+      "expected": {
+        "answer": [
+          -3.193344495255552e+293,
+          -3.645561009778199e-304
+        ]
+      }
+    },
+    {
+      "id": "2-swap-determinant",
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "determinant",
+          "values": [
+            [
+              3.13151306251402e-294,
+              0
+            ],
+            [
+              1.252605225005608e-293,
+              -1.0972248137587377e+304
+            ]
+          ]
+        }
+      },
+      "numericScalar": true,
+      "expected": {
+        "determinant": -34359738368.0
+      }
+    },
+    {
+      "id": "2-swap-rref",
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "rref",
+          "values": [
+            [
+              3.13151306251402e-294,
+              0
+            ],
+            [
+              1.252605225005608e-293,
+              -1.0972248137587377e+304
+            ]
+          ]
+        }
+      },
+      "numericScalar": false,
+      "expected": {
+        "matrix": [
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "pivots": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "id": "2-transpose-inverse",
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "inverse",
+          "values": [
+            [
+              1.252605225005608e-293,
+              3.13151306251402e-294
+            ],
+            [
+              -1.0972248137587377e+304,
+              0
+            ]
+          ]
+        }
+      },
+      "numericScalar": false,
+      "expected": {
+        "matrix": [
+          [
+            0.0,
+            -9.113902524445497e-305
+          ],
+          [
+            3.193344495255552e+293,
+            3.645561009778199e-304
+          ]
+        ]
+      }
+    },
+    {
+      "id": "2-transpose-solve",
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "solve",
+          "values": [
+            [
+              1.252605225005608e-293,
+              3.13151306251402e-294
+            ],
+            [
+              -1.0972248137587377e+304,
+              0
+            ]
+          ],
+          "rhs": [
+            0,
+            1
+          ]
+        }
+      },
+      "numericScalar": false,
+      "expected": {
+        "answer": [
+          -9.113902524445497e-305,
+          3.645561009778199e-304
+        ]
+      }
+    },
+    {
+      "id": "2-transpose-determinant",
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "determinant",
+          "values": [
+            [
+              1.252605225005608e-293,
+              3.13151306251402e-294
+            ],
+            [
+              -1.0972248137587377e+304,
+              0
+            ]
+          ]
+        }
+      },
+      "numericScalar": true,
+      "expected": {
+        "determinant": 34359738368.0
+      }
+    },
+    {
+      "id": "2-transpose-rref",
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "rref",
+          "values": [
+            [
+              1.252605225005608e-293,
+              3.13151306251402e-294
+            ],
+            [
+              -1.0972248137587377e+304,
+              0
+            ]
+          ]
+        }
+      },
+      "numericScalar": false,
+      "expected": {
+        "matrix": [
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "pivots": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "id": "3-inverse",
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "inverse",
+          "values": [
+            [
+              1.499696813895631e-241,
+              6.668014432879854e+240
+            ],
+            [
+              -5.858190679279809e-244,
+              0
+            ]
+          ]
+        }
+      },
+      "numericScalar": false,
+      "expected": {
+        "matrix": [
+          [
+            0.0,
+            -1.7070116948172427e+243
+          ],
+          [
+            1.499696813895631e-241,
+            3.8392238435728152e-239
+          ]
+        ]
+      }
+    },
+    {
+      "id": "3-solve",
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "solve",
+          "values": [
+            [
+              1.499696813895631e-241,
+              6.668014432879854e+240
+            ],
+            [
+              -5.858190679279809e-244,
+              0
+            ]
+          ],
+          "rhs": [
+            0,
+            1
+          ]
+        }
+      },
+      "numericScalar": false,
+      "expected": {
+        "answer": [
+          -1.7070116948172427e+243,
+          3.8392238435728152e-239
+        ]
+      }
+    },
+    {
+      "id": "3-determinant",
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "determinant",
+          "values": [
+            [
+              1.499696813895631e-241,
+              6.668014432879854e+240
+            ],
+            [
+              -5.858190679279809e-244,
+              0
+            ]
+          ]
+        }
+      },
+      "numericScalar": true,
+      "expected": {
+        "determinant": 0.00390625
+      }
+    },
+    {
+      "id": "3-rref",
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "rref",
+          "values": [
+            [
+              1.499696813895631e-241,
+              6.668014432879854e+240
+            ],
+            [
+              -5.858190679279809e-244,
+              0
+            ]
+          ]
+        }
+      },
+      "numericScalar": false,
+      "expected": {
+        "matrix": [
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "pivots": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "id": "3-swap-inverse",
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "inverse",
+          "values": [
+            [
+              -5.858190679279809e-244,
+              0
+            ],
+            [
+              1.499696813895631e-241,
+              6.668014432879854e+240
+            ]
+          ]
+        }
+      },
+      "numericScalar": false,
+      "expected": {
+        "matrix": [
+          [
+            -1.7070116948172427e+243,
+            0.0
+          ],
+          [
+            3.8392238435728152e-239,
+            1.499696813895631e-241
+          ]
+        ]
+      }
+    },
+    {
+      "id": "3-swap-solve",
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "solve",
+          "values": [
+            [
+              -5.858190679279809e-244,
+              0
+            ],
+            [
+              1.499696813895631e-241,
+              6.668014432879854e+240
+            ]
+          ],
+          "rhs": [
+            -1,
+            0
+          ]
+        }
+      },
+      "numericScalar": false,
+      "expected": {
+        "answer": [
+          1.7070116948172427e+243,
+          -3.8392238435728152e-239
+        ]
+      }
+    },
+    {
+      "id": "3-swap-determinant",
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "determinant",
+          "values": [
+            [
+              -5.858190679279809e-244,
+              0
+            ],
+            [
+              1.499696813895631e-241,
+              6.668014432879854e+240
+            ]
+          ]
+        }
+      },
+      "numericScalar": true,
+      "expected": {
+        "determinant": -0.00390625
+      }
+    },
+    {
+      "id": "3-swap-rref",
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "rref",
+          "values": [
+            [
+              -5.858190679279809e-244,
+              0
+            ],
+            [
+              1.499696813895631e-241,
+              6.668014432879854e+240
+            ]
+          ]
+        }
+      },
+      "numericScalar": false,
+      "expected": {
+        "matrix": [
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "pivots": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "id": "3-transpose-inverse",
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "inverse",
+          "values": [
+            [
+              1.499696813895631e-241,
+              -5.858190679279809e-244
+            ],
+            [
+              6.668014432879854e+240,
+              0
+            ]
+          ]
+        }
+      },
+      "numericScalar": false,
+      "expected": {
+        "matrix": [
+          [
+            0.0,
+            1.499696813895631e-241
+          ],
+          [
+            -1.7070116948172427e+243,
+            3.8392238435728152e-239
+          ]
+        ]
+      }
+    },
+    {
+      "id": "3-transpose-solve",
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "solve",
+          "values": [
+            [
+              1.499696813895631e-241,
+              -5.858190679279809e-244
+            ],
+            [
+              6.668014432879854e+240,
+              0
+            ]
+          ],
+          "rhs": [
+            0,
+            1
+          ]
+        }
+      },
+      "numericScalar": false,
+      "expected": {
+        "answer": [
+          1.499696813895631e-241,
+          3.8392238435728152e-239
+        ]
+      }
+    },
+    {
+      "id": "3-transpose-determinant",
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "determinant",
+          "values": [
+            [
+              1.499696813895631e-241,
+              -5.858190679279809e-244
+            ],
+            [
+              6.668014432879854e+240,
+              0
+            ]
+          ]
+        }
+      },
+      "numericScalar": true,
+      "expected": {
+        "determinant": 0.00390625
+      }
+    },
+    {
+      "id": "3-transpose-rref",
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "rref",
+          "values": [
+            [
+              1.499696813895631e-241,
+              -5.858190679279809e-244
+            ],
+            [
+              6.668014432879854e+240,
+              0
+            ]
+          ]
+        }
+      },
+      "numericScalar": false,
+      "expected": {
+        "matrix": [
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "pivots": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "id": "4-inverse",
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "inverse",
+          "values": [
+            [
+              -2.3534373682645353e-184,
+              1.0983676256208976e+158
+            ],
+            [
+              2.3534373682645353e-184,
+              0
+            ]
+          ]
+        }
+      },
+      "numericScalar": false,
+      "expected": {
+        "matrix": [
+          [
+            0.0,
+            4.249103942534137e+183
+          ],
+          [
+            9.104419837890877e-159,
+            9.104419837890877e-159
+          ]
+        ]
+      }
+    },
+    {
+      "id": "4-solve",
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "solve",
+          "values": [
+            [
+              -2.3534373682645353e-184,
+              1.0983676256208976e+158
+            ],
+            [
+              2.3534373682645353e-184,
+              0
+            ]
+          ],
+          "rhs": [
+            0,
+            1
+          ]
+        }
+      },
+      "numericScalar": false,
+      "expected": {
+        "answer": [
+          4.249103942534137e+183,
+          9.104419837890877e-159
+        ]
+      }
+    },
+    {
+      "id": "4-determinant",
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "determinant",
+          "values": [
+            [
+              -2.3534373682645353e-184,
+              1.0983676256208976e+158
+            ],
+            [
+              2.3534373682645353e-184,
+              0
+            ]
+          ]
+        }
+      },
+      "numericScalar": true,
+      "expected": {
+        "determinant": -2.5849394142282115e-26
+      }
+    },
+    {
+      "id": "4-rref",
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "rref",
+          "values": [
+            [
+              -2.3534373682645353e-184,
+              1.0983676256208976e+158
+            ],
+            [
+              2.3534373682645353e-184,
+              0
+            ]
+          ]
+        }
+      },
+      "numericScalar": false,
+      "expected": {
+        "matrix": [
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "pivots": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "id": "4-swap-inverse",
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "inverse",
+          "values": [
+            [
+              2.3534373682645353e-184,
+              0
+            ],
+            [
+              -2.3534373682645353e-184,
+              1.0983676256208976e+158
+            ]
+          ]
+        }
+      },
+      "numericScalar": false,
+      "expected": {
+        "matrix": [
+          [
+            4.249103942534137e+183,
+            0.0
+          ],
+          [
+            9.104419837890877e-159,
+            9.104419837890877e-159
+          ]
+        ]
+      }
+    },
+    {
+      "id": "4-swap-solve",
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "solve",
+          "values": [
+            [
+              2.3534373682645353e-184,
+              0
+            ],
+            [
+              -2.3534373682645353e-184,
+              1.0983676256208976e+158
+            ]
+          ],
+          "rhs": [
+            -1,
+            0
+          ]
+        }
+      },
+      "numericScalar": false,
+      "expected": {
+        "answer": [
+          -4.249103942534137e+183,
+          -9.104419837890877e-159
+        ]
+      }
+    },
+    {
+      "id": "4-swap-determinant",
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "determinant",
+          "values": [
+            [
+              2.3534373682645353e-184,
+              0
+            ],
+            [
+              -2.3534373682645353e-184,
+              1.0983676256208976e+158
+            ]
+          ]
+        }
+      },
+      "numericScalar": true,
+      "expected": {
+        "determinant": 2.5849394142282115e-26
+      }
+    },
+    {
+      "id": "4-swap-rref",
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "rref",
+          "values": [
+            [
+              2.3534373682645353e-184,
+              0
+            ],
+            [
+              -2.3534373682645353e-184,
+              1.0983676256208976e+158
+            ]
+          ]
+        }
+      },
+      "numericScalar": false,
+      "expected": {
+        "matrix": [
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "pivots": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "id": "4-transpose-inverse",
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "inverse",
+          "values": [
+            [
+              -2.3534373682645353e-184,
+              2.3534373682645353e-184
+            ],
+            [
+              1.0983676256208976e+158,
+              0
+            ]
+          ]
+        }
+      },
+      "numericScalar": false,
+      "expected": {
+        "matrix": [
+          [
+            0.0,
+            9.104419837890877e-159
+          ],
+          [
+            4.249103942534137e+183,
+            9.104419837890877e-159
+          ]
+        ]
+      }
+    },
+    {
+      "id": "4-transpose-solve",
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "solve",
+          "values": [
+            [
+              -2.3534373682645353e-184,
+              2.3534373682645353e-184
+            ],
+            [
+              1.0983676256208976e+158,
+              0
+            ]
+          ],
+          "rhs": [
+            0,
+            1
+          ]
+        }
+      },
+      "numericScalar": false,
+      "expected": {
+        "answer": [
+          9.104419837890877e-159,
+          9.104419837890877e-159
+        ]
+      }
+    },
+    {
+      "id": "4-transpose-determinant",
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "determinant",
+          "values": [
+            [
+              -2.3534373682645353e-184,
+              2.3534373682645353e-184
+            ],
+            [
+              1.0983676256208976e+158,
+              0
+            ]
+          ]
+        }
+      },
+      "numericScalar": true,
+      "expected": {
+        "determinant": -2.5849394142282115e-26
+      }
+    },
+    {
+      "id": "4-transpose-rref",
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "rref",
+          "values": [
+            [
+              -2.3534373682645353e-184,
+              2.3534373682645353e-184
+            ],
+            [
+              1.0983676256208976e+158,
+              0
+            ]
+          ]
+        }
+      },
+      "numericScalar": false,
+      "expected": {
+        "matrix": [
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "pivots": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "id": "5-inverse",
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "inverse",
+          "values": [
+            [
+              9.556619453472961e-299,
+              -8.98846567431158e+307
+            ],
+            [
+              -1.0759796952395615e-283,
+              0
+            ]
+          ]
+        }
+      },
+      "numericScalar": false,
+      "expected": {
+        "matrix": [
+          [
+            0.0,
+            -9.293855677986144e+282
+          ],
+          [
+            -1.1125369292536007e-308,
+            -1e-323
+          ]
+        ]
+      }
+    },
+    {
+      "id": "5-solve",
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "solve",
+          "values": [
+            [
+              9.556619453472961e-299,
+              -8.98846567431158e+307
+            ],
+            [
+              -1.0759796952395615e-283,
+              0
+            ]
+          ],
+          "rhs": [
+            0,
+            1
+          ]
+        }
+      },
+      "numericScalar": false,
+      "expected": {
+        "answer": [
+          -9.293855677986144e+282,
+          -1e-323
+        ]
+      }
+    },
+    {
+      "id": "5-determinant",
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "determinant",
+          "values": [
+            [
+              9.556619453472961e-299,
+              -8.98846567431158e+307
+            ],
+            [
+              -1.0759796952395615e-283,
+              0
+            ]
+          ]
+        }
+      },
+      "numericScalar": true,
+      "expected": {
+        "determinant": -9.671406556917033e+24
+      }
+    },
+    {
+      "id": "5-rref",
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "rref",
+          "values": [
+            [
+              9.556619453472961e-299,
+              -8.98846567431158e+307
+            ],
+            [
+              -1.0759796952395615e-283,
+              0
+            ]
+          ]
+        }
+      },
+      "numericScalar": false,
+      "expected": {
+        "matrix": [
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "pivots": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "id": "5-swap-inverse",
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "inverse",
+          "values": [
+            [
+              -1.0759796952395615e-283,
+              0
+            ],
+            [
+              9.556619453472961e-299,
+              -8.98846567431158e+307
+            ]
+          ]
+        }
+      },
+      "numericScalar": false,
+      "expected": {
+        "matrix": [
+          [
+            -9.293855677986144e+282,
+            0.0
+          ],
+          [
+            -1e-323,
+            -1.1125369292536007e-308
+          ]
+        ]
+      }
+    },
+    {
+      "id": "5-swap-solve",
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "solve",
+          "values": [
+            [
+              -1.0759796952395615e-283,
+              0
+            ],
+            [
+              9.556619453472961e-299,
+              -8.98846567431158e+307
+            ]
+          ],
+          "rhs": [
+            -1,
+            0
+          ]
+        }
+      },
+      "numericScalar": false,
+      "expected": {
+        "answer": [
+          9.293855677986144e+282,
+          1e-323
+        ]
+      }
+    },
+    {
+      "id": "5-swap-determinant",
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "determinant",
+          "values": [
+            [
+              -1.0759796952395615e-283,
+              0
+            ],
+            [
+              9.556619453472961e-299,
+              -8.98846567431158e+307
+            ]
+          ]
+        }
+      },
+      "numericScalar": true,
+      "expected": {
+        "determinant": 9.671406556917033e+24
+      }
+    },
+    {
+      "id": "5-swap-rref",
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "rref",
+          "values": [
+            [
+              -1.0759796952395615e-283,
+              0
+            ],
+            [
+              9.556619453472961e-299,
+              -8.98846567431158e+307
+            ]
+          ]
+        }
+      },
+      "numericScalar": false,
+      "expected": {
+        "matrix": [
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "pivots": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "id": "5-transpose-inverse",
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "inverse",
+          "values": [
+            [
+              9.556619453472961e-299,
+              -1.0759796952395615e-283
+            ],
+            [
+              -8.98846567431158e+307,
+              0
+            ]
+          ]
+        }
+      },
+      "numericScalar": false,
+      "expected": {
+        "matrix": [
+          [
+            0.0,
+            -1.1125369292536007e-308
+          ],
+          [
+            -9.293855677986144e+282,
+            -1e-323
+          ]
+        ]
+      }
+    },
+    {
+      "id": "5-transpose-solve",
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "solve",
+          "values": [
+            [
+              9.556619453472961e-299,
+              -1.0759796952395615e-283
+            ],
+            [
+              -8.98846567431158e+307,
+              0
+            ]
+          ],
+          "rhs": [
+            0,
+            1
+          ]
+        }
+      },
+      "numericScalar": false,
+      "expected": {
+        "answer": [
+          -1.1125369292536007e-308,
+          -1e-323
+        ]
+      }
+    },
+    {
+      "id": "5-transpose-determinant",
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "determinant",
+          "values": [
+            [
+              9.556619453472961e-299,
+              -1.0759796952395615e-283
+            ],
+            [
+              -8.98846567431158e+307,
+              0
+            ]
+          ]
+        }
+      },
+      "numericScalar": true,
+      "expected": {
+        "determinant": -9.671406556917033e+24
+      }
+    },
+    {
+      "id": "5-transpose-rref",
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "rref",
+          "values": [
+            [
+              9.556619453472961e-299,
+              -1.0759796952395615e-283
+            ],
+            [
+              -8.98846567431158e+307,
+              0
+            ]
+          ]
+        }
+      },
+      "numericScalar": false,
+      "expected": {
+        "matrix": [
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "pivots": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "id": "6-inverse",
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "inverse",
+          "values": [
+            [
+              9.104419837890877e-159,
+              3.6855101804897865e+165
+            ],
+            [
+              2.7133285516175262e-166,
+              0
+            ]
+          ]
+        }
+      },
+      "numericScalar": false,
+      "expected": {
+        "matrix": [
+          [
+            0.0,
+            3.6855101804897865e+165
+          ],
+          [
+            2.7133285516175262e-166,
+            -9.104419837890877e-159
+          ]
+        ]
+      }
+    },
+    {
+      "id": "6-solve",
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "solve",
+          "values": [
+            [
+              9.104419837890877e-159,
+              3.6855101804897865e+165
+            ],
+            [
+              2.7133285516175262e-166,
+              0
+            ]
+          ],
+          "rhs": [
+            0,
+            1
+          ]
+        }
+      },
+      "numericScalar": false,
+      "expected": {
+        "answer": [
+          3.6855101804897865e+165,
+          -9.104419837890877e-159
+        ]
+      }
+    },
+    {
+      "id": "6-determinant",
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "determinant",
+          "values": [
+            [
+              9.104419837890877e-159,
+              3.6855101804897865e+165
+            ],
+            [
+              2.7133285516175262e-166,
+              0
+            ]
+          ]
+        }
+      },
+      "numericScalar": true,
+      "expected": {
+        "determinant": -1.0
+      }
+    },
+    {
+      "id": "6-rref",
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "rref",
+          "values": [
+            [
+              9.104419837890877e-159,
+              3.6855101804897865e+165
+            ],
+            [
+              2.7133285516175262e-166,
+              0
+            ]
+          ]
+        }
+      },
+      "numericScalar": false,
+      "expected": {
+        "matrix": [
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "pivots": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "id": "6-swap-inverse",
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "inverse",
+          "values": [
+            [
+              2.7133285516175262e-166,
+              0
+            ],
+            [
+              9.104419837890877e-159,
+              3.6855101804897865e+165
+            ]
+          ]
+        }
+      },
+      "numericScalar": false,
+      "expected": {
+        "matrix": [
+          [
+            3.6855101804897865e+165,
+            0.0
+          ],
+          [
+            -9.104419837890877e-159,
+            2.7133285516175262e-166
+          ]
+        ]
+      }
+    },
+    {
+      "id": "6-swap-solve",
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "solve",
+          "values": [
+            [
+              2.7133285516175262e-166,
+              0
+            ],
+            [
+              9.104419837890877e-159,
+              3.6855101804897865e+165
+            ]
+          ],
+          "rhs": [
+            -1,
+            0
+          ]
+        }
+      },
+      "numericScalar": false,
+      "expected": {
+        "answer": [
+          -3.6855101804897865e+165,
+          9.104419837890877e-159
+        ]
+      }
+    },
+    {
+      "id": "6-swap-determinant",
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "determinant",
+          "values": [
+            [
+              2.7133285516175262e-166,
+              0
+            ],
+            [
+              9.104419837890877e-159,
+              3.6855101804897865e+165
+            ]
+          ]
+        }
+      },
+      "numericScalar": true,
+      "expected": {
+        "determinant": 1.0
+      }
+    },
+    {
+      "id": "6-swap-rref",
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "rref",
+          "values": [
+            [
+              2.7133285516175262e-166,
+              0
+            ],
+            [
+              9.104419837890877e-159,
+              3.6855101804897865e+165
+            ]
+          ]
+        }
+      },
+      "numericScalar": false,
+      "expected": {
+        "matrix": [
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "pivots": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "id": "6-transpose-inverse",
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "inverse",
+          "values": [
+            [
+              9.104419837890877e-159,
+              2.7133285516175262e-166
+            ],
+            [
+              3.6855101804897865e+165,
+              0
+            ]
+          ]
+        }
+      },
+      "numericScalar": false,
+      "expected": {
+        "matrix": [
+          [
+            0.0,
+            2.7133285516175262e-166
+          ],
+          [
+            3.6855101804897865e+165,
+            -9.104419837890877e-159
+          ]
+        ]
+      }
+    },
+    {
+      "id": "6-transpose-solve",
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "solve",
+          "values": [
+            [
+              9.104419837890877e-159,
+              2.7133285516175262e-166
+            ],
+            [
+              3.6855101804897865e+165,
+              0
+            ]
+          ],
+          "rhs": [
+            0,
+            1
+          ]
+        }
+      },
+      "numericScalar": false,
+      "expected": {
+        "answer": [
+          2.7133285516175262e-166,
+          -9.104419837890877e-159
+        ]
+      }
+    },
+    {
+      "id": "6-transpose-determinant",
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "determinant",
+          "values": [
+            [
+              9.104419837890877e-159,
+              2.7133285516175262e-166
+            ],
+            [
+              3.6855101804897865e+165,
+              0
+            ]
+          ]
+        }
+      },
+      "numericScalar": true,
+      "expected": {
+        "determinant": -1.0
+      }
+    },
+    {
+      "id": "6-transpose-rref",
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "rref",
+          "values": [
+            [
+              9.104419837890877e-159,
+              2.7133285516175262e-166
+            ],
+            [
+              3.6855101804897865e+165,
+              0
+            ]
+          ]
+        }
+      },
+      "numericScalar": false,
+      "expected": {
+        "matrix": [
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "pivots": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "id": "7-inverse",
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "inverse",
+          "values": [
+            [
+              -7.458340731200207e-155,
+              2.6815615859885194e+154
+            ],
+            [
+              -7.458340731200207e-155,
+              0
+            ]
+          ]
+        }
+      },
+      "numericScalar": false,
+      "expected": {
+        "matrix": [
+          [
+            0.0,
+            -1.3407807929942597e+154
+          ],
+          [
+            3.7291703656001034e-155,
+            -3.7291703656001034e-155
+          ]
+        ]
+      }
+    },
+    {
+      "id": "7-solve",
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "solve",
+          "values": [
+            [
+              -7.458340731200207e-155,
+              2.6815615859885194e+154
+            ],
+            [
+              -7.458340731200207e-155,
+              0
+            ]
+          ],
+          "rhs": [
+            0,
+            1
+          ]
+        }
+      },
+      "numericScalar": false,
+      "expected": {
+        "answer": [
+          -1.3407807929942597e+154,
+          -3.7291703656001034e-155
+        ]
+      }
+    },
+    {
+      "id": "7-determinant",
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "determinant",
+          "values": [
+            [
+              -7.458340731200207e-155,
+              2.6815615859885194e+154
+            ],
+            [
+              -7.458340731200207e-155,
+              0
+            ]
+          ]
+        }
+      },
+      "numericScalar": true,
+      "expected": {
+        "determinant": 2.0
+      }
+    },
+    {
+      "id": "7-rref",
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "rref",
+          "values": [
+            [
+              -7.458340731200207e-155,
+              2.6815615859885194e+154
+            ],
+            [
+              -7.458340731200207e-155,
+              0
+            ]
+          ]
+        }
+      },
+      "numericScalar": false,
+      "expected": {
+        "matrix": [
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "pivots": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "id": "7-swap-inverse",
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "inverse",
+          "values": [
+            [
+              -7.458340731200207e-155,
+              0
+            ],
+            [
+              -7.458340731200207e-155,
+              2.6815615859885194e+154
+            ]
+          ]
+        }
+      },
+      "numericScalar": false,
+      "expected": {
+        "matrix": [
+          [
+            -1.3407807929942597e+154,
+            0.0
+          ],
+          [
+            -3.7291703656001034e-155,
+            3.7291703656001034e-155
+          ]
+        ]
+      }
+    },
+    {
+      "id": "7-swap-solve",
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "solve",
+          "values": [
+            [
+              -7.458340731200207e-155,
+              0
+            ],
+            [
+              -7.458340731200207e-155,
+              2.6815615859885194e+154
+            ]
+          ],
+          "rhs": [
+            -1,
+            0
+          ]
+        }
+      },
+      "numericScalar": false,
+      "expected": {
+        "answer": [
+          1.3407807929942597e+154,
+          3.7291703656001034e-155
+        ]
+      }
+    },
+    {
+      "id": "7-swap-determinant",
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "determinant",
+          "values": [
+            [
+              -7.458340731200207e-155,
+              0
+            ],
+            [
+              -7.458340731200207e-155,
+              2.6815615859885194e+154
+            ]
+          ]
+        }
+      },
+      "numericScalar": true,
+      "expected": {
+        "determinant": -2.0
+      }
+    },
+    {
+      "id": "7-swap-rref",
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "rref",
+          "values": [
+            [
+              -7.458340731200207e-155,
+              0
+            ],
+            [
+              -7.458340731200207e-155,
+              2.6815615859885194e+154
+            ]
+          ]
+        }
+      },
+      "numericScalar": false,
+      "expected": {
+        "matrix": [
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "pivots": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "id": "7-transpose-inverse",
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "inverse",
+          "values": [
+            [
+              -7.458340731200207e-155,
+              -7.458340731200207e-155
+            ],
+            [
+              2.6815615859885194e+154,
+              0
+            ]
+          ]
+        }
+      },
+      "numericScalar": false,
+      "expected": {
+        "matrix": [
+          [
+            0.0,
+            3.7291703656001034e-155
+          ],
+          [
+            -1.3407807929942597e+154,
+            -3.7291703656001034e-155
+          ]
+        ]
+      }
+    },
+    {
+      "id": "7-transpose-solve",
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "solve",
+          "values": [
+            [
+              -7.458340731200207e-155,
+              -7.458340731200207e-155
+            ],
+            [
+              2.6815615859885194e+154,
+              0
+            ]
+          ],
+          "rhs": [
+            0,
+            1
+          ]
+        }
+      },
+      "numericScalar": false,
+      "expected": {
+        "answer": [
+          3.7291703656001034e-155,
+          -3.7291703656001034e-155
+        ]
+      }
+    },
+    {
+      "id": "7-transpose-determinant",
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "determinant",
+          "values": [
+            [
+              -7.458340731200207e-155,
+              -7.458340731200207e-155
+            ],
+            [
+              2.6815615859885194e+154,
+              0
+            ]
+          ]
+        }
+      },
+      "numericScalar": true,
+      "expected": {
+        "determinant": 2.0
+      }
+    },
+    {
+      "id": "7-transpose-rref",
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "rref",
+          "values": [
+            [
+              -7.458340731200207e-155,
+              -7.458340731200207e-155
+            ],
+            [
+              2.6815615859885194e+154,
+              0
+            ]
+          ]
+        }
+      },
+      "numericScalar": false,
+      "expected": {
+        "matrix": [
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "pivots": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "id": "8-inverse",
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "inverse",
+          "values": [
+            [
+              1.727233711018889e-77,
+              -2.5822498780869086e+120
+            ],
+            [
+              1.6472184286297693e-83,
+              0
+            ]
+          ]
+        }
+      },
+      "numericScalar": false,
+      "expected": {
+        "matrix": [
+          [
+            0.0,
+            6.070840288205404e+82
+          ],
+          [
+            -3.8725919148493183e-121,
+            4.060706939705039e-115
+          ]
+        ]
+      }
+    },
+    {
+      "id": "8-solve",
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "solve",
+          "values": [
+            [
+              1.727233711018889e-77,
+              -2.5822498780869086e+120
+            ],
+            [
+              1.6472184286297693e-83,
+              0
+            ]
+          ],
+          "rhs": [
+            0,
+            1
+          ]
+        }
+      },
+      "numericScalar": false,
+      "expected": {
+        "answer": [
+          6.070840288205404e+82,
+          4.060706939705039e-115
+        ]
+      }
+    },
+    {
+      "id": "8-determinant",
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "determinant",
+          "values": [
+            [
+              1.727233711018889e-77,
+              -2.5822498780869086e+120
+            ],
+            [
+              1.6472184286297693e-83,
+              0
+            ]
+          ]
+        }
+      },
+      "numericScalar": true,
+      "expected": {
+        "determinant": 4.253529586511731e+37
+      }
+    },
+    {
+      "id": "8-rref",
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "rref",
+          "values": [
+            [
+              1.727233711018889e-77,
+              -2.5822498780869086e+120
+            ],
+            [
+              1.6472184286297693e-83,
+              0
+            ]
+          ]
+        }
+      },
+      "numericScalar": false,
+      "expected": {
+        "matrix": [
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "pivots": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "id": "8-swap-inverse",
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "inverse",
+          "values": [
+            [
+              1.6472184286297693e-83,
+              0
+            ],
+            [
+              1.727233711018889e-77,
+              -2.5822498780869086e+120
+            ]
+          ]
+        }
+      },
+      "numericScalar": false,
+      "expected": {
+        "matrix": [
+          [
+            6.070840288205404e+82,
+            0.0
+          ],
+          [
+            4.060706939705039e-115,
+            -3.8725919148493183e-121
+          ]
+        ]
+      }
+    },
+    {
+      "id": "8-swap-solve",
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "solve",
+          "values": [
+            [
+              1.6472184286297693e-83,
+              0
+            ],
+            [
+              1.727233711018889e-77,
+              -2.5822498780869086e+120
+            ]
+          ],
+          "rhs": [
+            -1,
+            0
+          ]
+        }
+      },
+      "numericScalar": false,
+      "expected": {
+        "answer": [
+          -6.070840288205404e+82,
+          -4.060706939705039e-115
+        ]
+      }
+    },
+    {
+      "id": "8-swap-determinant",
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "determinant",
+          "values": [
+            [
+              1.6472184286297693e-83,
+              0
+            ],
+            [
+              1.727233711018889e-77,
+              -2.5822498780869086e+120
+            ]
+          ]
+        }
+      },
+      "numericScalar": true,
+      "expected": {
+        "determinant": -4.253529586511731e+37
+      }
+    },
+    {
+      "id": "8-swap-rref",
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "rref",
+          "values": [
+            [
+              1.6472184286297693e-83,
+              0
+            ],
+            [
+              1.727233711018889e-77,
+              -2.5822498780869086e+120
+            ]
+          ]
+        }
+      },
+      "numericScalar": false,
+      "expected": {
+        "matrix": [
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "pivots": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "id": "8-transpose-inverse",
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "inverse",
+          "values": [
+            [
+              1.727233711018889e-77,
+              1.6472184286297693e-83
+            ],
+            [
+              -2.5822498780869086e+120,
+              0
+            ]
+          ]
+        }
+      },
+      "numericScalar": false,
+      "expected": {
+        "matrix": [
+          [
+            0.0,
+            -3.8725919148493183e-121
+          ],
+          [
+            6.070840288205404e+82,
+            4.060706939705039e-115
+          ]
+        ]
+      }
+    },
+    {
+      "id": "8-transpose-solve",
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "solve",
+          "values": [
+            [
+              1.727233711018889e-77,
+              1.6472184286297693e-83
+            ],
+            [
+              -2.5822498780869086e+120,
+              0
+            ]
+          ],
+          "rhs": [
+            0,
+            1
+          ]
+        }
+      },
+      "numericScalar": false,
+      "expected": {
+        "answer": [
+          -3.8725919148493183e-121,
+          4.060706939705039e-115
+        ]
+      }
+    },
+    {
+      "id": "8-transpose-determinant",
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "determinant",
+          "values": [
+            [
+              1.727233711018889e-77,
+              1.6472184286297693e-83
+            ],
+            [
+              -2.5822498780869086e+120,
+              0
+            ]
+          ]
+        }
+      },
+      "numericScalar": true,
+      "expected": {
+        "determinant": 4.253529586511731e+37
+      }
+    },
+    {
+      "id": "8-transpose-rref",
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "rref",
+          "values": [
+            [
+              1.727233711018889e-77,
+              1.6472184286297693e-83
+            ],
+            [
+              -2.5822498780869086e+120,
+              0
+            ]
+          ]
+        }
+      },
+      "numericScalar": false,
+      "expected": {
+        "matrix": [
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "pivots": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "id": "9-inverse",
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "inverse",
+          "values": [
+            [
+              4.450147717014403e-308,
+              8.98846567431158e+307
+            ],
+            [
+              -2.2250738585072014e-308,
+              0
+            ]
+          ]
+        }
+      },
+      "numericScalar": false,
+      "expected": {
+        "matrix": [
+          [
+            0.0,
+            -4.49423283715579e+307
+          ],
+          [
+            1.1125369292536007e-308,
+            2.2250738585072014e-308
+          ]
+        ]
+      }
+    },
+    {
+      "id": "9-solve",
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "solve",
+          "values": [
+            [
+              4.450147717014403e-308,
+              8.98846567431158e+307
+            ],
+            [
+              -2.2250738585072014e-308,
+              0
+            ]
+          ],
+          "rhs": [
+            0,
+            1
+          ]
+        }
+      },
+      "numericScalar": false,
+      "expected": {
+        "answer": [
+          -4.49423283715579e+307,
+          2.2250738585072014e-308
+        ]
+      }
+    },
+    {
+      "id": "9-determinant",
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "determinant",
+          "values": [
+            [
+              4.450147717014403e-308,
+              8.98846567431158e+307
+            ],
+            [
+              -2.2250738585072014e-308,
+              0
+            ]
+          ]
+        }
+      },
+      "numericScalar": true,
+      "expected": {
+        "determinant": 2.0
+      }
+    },
+    {
+      "id": "9-rref",
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "rref",
+          "values": [
+            [
+              4.450147717014403e-308,
+              8.98846567431158e+307
+            ],
+            [
+              -2.2250738585072014e-308,
+              0
+            ]
+          ]
+        }
+      },
+      "numericScalar": false,
+      "expected": {
+        "matrix": [
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "pivots": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "id": "9-swap-inverse",
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "inverse",
+          "values": [
+            [
+              -2.2250738585072014e-308,
+              0
+            ],
+            [
+              4.450147717014403e-308,
+              8.98846567431158e+307
+            ]
+          ]
+        }
+      },
+      "numericScalar": false,
+      "expected": {
+        "matrix": [
+          [
+            -4.49423283715579e+307,
+            0.0
+          ],
+          [
+            2.2250738585072014e-308,
+            1.1125369292536007e-308
+          ]
+        ]
+      }
+    },
+    {
+      "id": "9-swap-solve",
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "solve",
+          "values": [
+            [
+              -2.2250738585072014e-308,
+              0
+            ],
+            [
+              4.450147717014403e-308,
+              8.98846567431158e+307
+            ]
+          ],
+          "rhs": [
+            -1,
+            0
+          ]
+        }
+      },
+      "numericScalar": false,
+      "expected": {
+        "answer": [
+          4.49423283715579e+307,
+          -2.2250738585072014e-308
+        ]
+      }
+    },
+    {
+      "id": "9-swap-determinant",
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "determinant",
+          "values": [
+            [
+              -2.2250738585072014e-308,
+              0
+            ],
+            [
+              4.450147717014403e-308,
+              8.98846567431158e+307
+            ]
+          ]
+        }
+      },
+      "numericScalar": true,
+      "expected": {
+        "determinant": -2.0
+      }
+    },
+    {
+      "id": "9-swap-rref",
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "rref",
+          "values": [
+            [
+              -2.2250738585072014e-308,
+              0
+            ],
+            [
+              4.450147717014403e-308,
+              8.98846567431158e+307
+            ]
+          ]
+        }
+      },
+      "numericScalar": false,
+      "expected": {
+        "matrix": [
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "pivots": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "id": "9-transpose-inverse",
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "inverse",
+          "values": [
+            [
+              4.450147717014403e-308,
+              -2.2250738585072014e-308
+            ],
+            [
+              8.98846567431158e+307,
+              0
+            ]
+          ]
+        }
+      },
+      "numericScalar": false,
+      "expected": {
+        "matrix": [
+          [
+            0.0,
+            1.1125369292536007e-308
+          ],
+          [
+            -4.49423283715579e+307,
+            2.2250738585072014e-308
+          ]
+        ]
+      }
+    },
+    {
+      "id": "9-transpose-solve",
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "solve",
+          "values": [
+            [
+              4.450147717014403e-308,
+              -2.2250738585072014e-308
+            ],
+            [
+              8.98846567431158e+307,
+              0
+            ]
+          ],
+          "rhs": [
+            0,
+            1
+          ]
+        }
+      },
+      "numericScalar": false,
+      "expected": {
+        "answer": [
+          1.1125369292536007e-308,
+          2.2250738585072014e-308
+        ]
+      }
+    },
+    {
+      "id": "9-transpose-determinant",
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "determinant",
+          "values": [
+            [
+              4.450147717014403e-308,
+              -2.2250738585072014e-308
+            ],
+            [
+              8.98846567431158e+307,
+              0
+            ]
+          ]
+        }
+      },
+      "numericScalar": true,
+      "expected": {
+        "determinant": 2.0
+      }
+    },
+    {
+      "id": "9-transpose-rref",
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "rref",
+          "values": [
+            [
+              4.450147717014403e-308,
+              -2.2250738585072014e-308
+            ],
+            [
+              8.98846567431158e+307,
+              0
+            ]
+          ]
+        }
+      },
+      "numericScalar": false,
+      "expected": {
+        "matrix": [
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "pivots": [
+          0,
+          1
+        ]
+      }
+    }
+  ]
+}

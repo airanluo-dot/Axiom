@@ -4499,6 +4499,12 @@
           "sourceFingerprint": "fc24d4be3a51cec0d18b1994c2b7704a5b2e796b808b6fdb0d930907eb0e7174",
           "record": "Docs/Evidence/Cloud-MatrixOperations.json",
           "scope": "7 checks for MAT-007 passed on each Linux endpoint. See matrix-operations/ReferenceResults.json for exact case IDs and results. Mac and broader acceptance remain pending."
+        },
+        {
+          "build": 63,
+          "sourceFingerprint": "ea0cb7eea5d3e5960374ba2ea11cf809f24dd23d6eb625b50e0e136ae8abe800",
+          "record": "Docs/Evidence/Cloud-MatrixRange.json",
+          "scope": "30 extreme-unit signed determinants and the tolerance-bound rank tests."
         }
       ]
     },
@@ -4516,6 +4522,12 @@
           "sourceFingerprint": "fc24d4be3a51cec0d18b1994c2b7704a5b2e796b808b6fdb0d930907eb0e7174",
           "record": "Docs/Evidence/Cloud-MatrixOperations.json",
           "scope": "7 checks for MAT-008 passed on each Linux endpoint. See matrix-operations/ReferenceResults.json for exact case IDs and results. Mac and broader acceptance remain pending."
+        },
+        {
+          "build": 63,
+          "sourceFingerprint": "ea0cb7eea5d3e5960374ba2ea11cf809f24dd23d6eb625b50e0e136ae8abe800",
+          "record": "Docs/Evidence/Cloud-MatrixRange.json",
+          "scope": "30 inverse matrices with exact products in both orders."
         }
       ]
     },
@@ -4550,6 +4562,12 @@
           "sourceFingerprint": "fc24d4be3a51cec0d18b1994c2b7704a5b2e796b808b6fdb0d930907eb0e7174",
           "record": "Docs/Evidence/Cloud-MatrixOperations.json",
           "scope": "13 checks for MAT-010 passed on each Linux endpoint. See matrix-operations/ReferenceResults.json for exact case IDs and results. Mac and broader acceptance remain pending."
+        },
+        {
+          "build": 63,
+          "sourceFingerprint": "ea0cb7eea5d3e5960374ba2ea11cf809f24dd23d6eb625b50e0e136ae8abe800",
+          "record": "Docs/Evidence/Cloud-MatrixRange.json",
+          "scope": "30 exact reduced forms and pivot lists."
         }
       ]
     },
@@ -4735,6 +4753,12 @@
           "sourceFingerprint": "fc24d4be3a51cec0d18b1994c2b7704a5b2e796b808b6fdb0d930907eb0e7174",
           "record": "Docs/Evidence/Cloud-MatrixOperations.json",
           "scope": "24 checks for MAT-017 passed on each Linux endpoint. See matrix-operations/ReferenceResults.json for exact case IDs and results. Mac and broader acceptance remain pending."
+        },
+        {
+          "build": 63,
+          "sourceFingerprint": "ea0cb7eea5d3e5960374ba2ea11cf809f24dd23d6eb625b50e0e136ae8abe800",
+          "record": "Docs/Evidence/Cloud-MatrixRange.json",
+          "scope": "30 solution checks, plus rank, nullspace and consistency tests."
         }
       ]
     },
@@ -7276,19 +7300,19 @@
     "branch": "codex/cloud-computation-20261231",
     "restoredCommit": "1d0745ae81c70933db1561661dfa92bdc8ed5745",
     "continuation": "Docs/DevelopmentProgress.md",
-    "validation": "The t and chi-squared quantiles compare enclosures before rounding, including at adjacent tail probabilities. Each helper passed 82/82 strict checks, up from 9/82 on 7e947ee. Some original misses were one rounding step. Direct ABI checks passed 67 references, 15 boundaries and 67 concurrent calls. Linux also passed 48 focused XCTest plus all earlier inference, moments, density and normal probability regressions.",
+    "validation": "Recover underflowed row multipliers using the exact input bits, while keeping the requested numerical rank tolerance. CLI and MCP each improved from 88/120 to 120/120. Both ordered inverse products and all solution residuals agree exactly. The focused Linux run passed 47 XCTest and all earlier matrix, linear algebra, polynomial and geometry checks.",
     "verificationRecord": "Docs/OfflineContinuation-2026-12-31.md",
     "previousImplementationCommit": "1e97c96009098713cdb685c8a74220401dfb4e3d",
-    "implementationParent": "280312120778bf8faffed1f6fb0e36e71fdd11a5",
+    "implementationParent": "4f210db926355328d63b01fe747af00dd3ef4a72",
     "previousReferenceResults": "Docs/Evidence/Build60-ReferenceResults.json",
     "previousCI": "https://github.com/airanluo-dot/Axiom/actions/runs/52908944907",
     "previousCIResults": "Docs/Evidence/CloudPR52904469752-NativeReadback.json",
     "ciStatus": "This local source has no Mac or physical acceptance yet. Read the latest source-specific links in Docs/DevelopmentProgress.md.",
-    "sourceFingerprint": "8c9c04f3ee8917ccde3917e04f5b150d75f88477c15c5c28ead7504a720973e7",
+    "sourceFingerprint": "ea0cb7eea5d3e5960374ba2ea11cf809f24dd23d6eb625b50e0e136ae8abe800",
     "previousNativeCIResults": "Docs/Evidence/Cloud-PR1-010c6f1.json",
     "lastCompleteSharedSourceFingerprint": "44e690c8e06d3845e3af6e1b5693521fd8f89d7de06fa197931f7c2572c81799",
     "lastCompleteSharedReferenceResults": "Docs/Evidence/Cloud-f126-Results.json",
-    "moduleReferenceResults": "Docs/Evidence/Cloud-InferenceQuantiles.json",
+    "moduleReferenceResults": "Docs/Evidence/Cloud-MatrixRange.json",
     "conicReferenceResults": "Docs/Evidence/Build60-Conic-Results.json",
     "normalReferenceResults": "Docs/Evidence/Build60-Normal-Results.json",
     "mergedSource": "96335ec31ce591e10ecea9202fe3fff6de7fe828",

@@ -87,6 +87,15 @@ public struct Matrix: Codable, Equatable, Sendable {
     public func determinant(tolerance: Double = 1e-12) throws -> Double {
         try validateTolerance(tolerance)
         guard isSquare else { throw NumericsError.dimensionMismatch("A determinant requires a square matrix.") }
+        do { return try numericalDeterminant(tolerance: tolerance) }
+        catch MatrixRangeReplay.required {
+            let result = try replayElimination(augment: nil, tolerance: tolerance, restoreRows: false, determinantOnly: true)
+            guard let determinant = result.determinant else { throw NumericsError.nonFiniteResult }
+            return determinant
+        }
+    }
+
+    private func numericalDeterminant(tolerance: Double) throws -> Double {
         var a = values, sign = 1.0
         let scales = try eliminationScales(&a), threshold = log(tolerance)
         var rowScales = scales.rows
@@ -97,12 +106,12 @@ public struct Matrix: Codable, Equatable, Sendable {
             if pivot != k { a.swapAt(pivot, k); rowScales.swapAt(pivot, k); sign = -sign }
             if k + 1 < rowCount {
                 for i in (k + 1)..<rowCount {
-                    let multiplier = a[i][k] / a[k][k]
-                    for j in (k + 1)..<columnCount { a[i][j] -= multiplier * a[k][j] }
+                    let multiplier = try MatrixRangeReplay.quotient(a[i][k], a[k][k])
+                    for j in (k + 1)..<columnCount { a[i][j] -= try MatrixRangeReplay.product(multiplier, a[k][j]) }
                     a[i][k] = 0
                 }
             }
-            guard a.joined().allSatisfy(\.isFinite) else { throw NumericsError.nonFiniteResult }
+            guard a.joined().allSatisfy(\.isFinite) else { throw MatrixRangeReplay.required }
         }
         var significand = 1.0, exponent = scales.determinantExponent
         for i in 0..<rowCount {
@@ -142,7 +151,7 @@ public struct Matrix: Codable, Equatable, Sendable {
     public func solve(_ rightHandSide: [Double], tolerance: Double = 1e-12) throws -> LinearSolution {
         guard rightHandSide.count == rowCount, rightHandSide.allSatisfy(\.isFinite) else { throw NumericsError.dimensionMismatch("The right-hand side must contain one finite value per row.") }
         let reduced = try elimination(augment: rightHandSide.map { [$0] }, tolerance: tolerance)
-        for i in reduced.pivots.count..<rowCount where abs(reduced.rows[i][columnCount]) > tolerance * reduced.augmentationScales[i] {
+        if reduced.inconsistent {
             return LinearSolution(kind: .none, particular: nil, nullspaceBasis: [], rank: reduced.pivots.count, maximumResidual: nil)
         }
         var particular = Array(repeating: 0.0, count: columnCount)
@@ -347,8 +356,18 @@ public struct Matrix: Codable, Equatable, Sendable {
         value == 0 ? -Double.infinity : log(abs(value)) - rowScale - columnScale
     }
 
-    private func elimination(augment: [[Double]]?, tolerance: Double, restoreRows: Bool = true) throws -> (rows: [[Double]], pivots: [Int], augmentationScales: [Double]) {
+    private func elimination(augment: [[Double]]?, tolerance: Double, restoreRows: Bool = true) throws
+        -> (rows: [[Double]], pivots: [Int], inconsistent: Bool) {
         try validateTolerance(tolerance)
+        do { return try numericalElimination(augment: augment, tolerance: tolerance, restoreRows: restoreRows) }
+        catch MatrixRangeReplay.required {
+            let replay = try replayElimination(augment: augment, tolerance: tolerance, restoreRows: restoreRows)
+            return (replay.rows, replay.pivots, replay.inconsistent)
+        }
+    }
+
+    private func numericalElimination(augment: [[Double]]?, tolerance: Double, restoreRows: Bool) throws
+        -> (rows: [[Double]], pivots: [Int], inconsistent: Bool) {
         var a = values.enumerated().map { index, row in row + (augment?[index] ?? []) }
         let width = a[0].count
         let scales = try eliminationScales(&a), threshold = log(tolerance)
@@ -373,20 +392,26 @@ public struct Matrix: Codable, Equatable, Sendable {
             // Matching pivot entries then cancel equal right-hand sides
             // exactly, even if 1/divisor cannot be represented exactly.
             for i in 0..<rowCount where i != pivotRow && a[i][column] != 0 {
-                let factor = a[i][column] / divisor
-                for j in (column + 1)..<width { a[i][j] -= factor * a[pivotRow][j] }
-                augmentationScales[i] += abs(factor) * augmentationScales[pivotRow]
+                let factor = try MatrixRangeReplay.quotient(a[i][column], divisor)
+                for j in (column + 1)..<width { a[i][j] -= try MatrixRangeReplay.product(factor, a[pivotRow][j]) }
+                augmentationScales[i] += try MatrixRangeReplay.product(abs(factor), augmentationScales[pivotRow])
                 a[i][column] = 0
             }
-            for j in (column + 1)..<width { a[pivotRow][j] /= divisor }
-            augmentationScales[pivotRow] /= abs(divisor)
+            for j in (column + 1)..<width { a[pivotRow][j] = try MatrixRangeReplay.quotient(a[pivotRow][j], divisor) }
+            augmentationScales[pivotRow] = try MatrixRangeReplay.quotient(augmentationScales[pivotRow], abs(divisor))
             a[pivotRow][column] = 1
-            guard a.joined().allSatisfy(\.isFinite), augmentationScales.allSatisfy(\.isFinite) else { throw NumericsError.nonFiniteResult }
+            guard a.joined().allSatisfy(\.isFinite), augmentationScales.allSatisfy(\.isFinite) else { throw MatrixRangeReplay.required }
             pivots.append(column); pivotRow += 1
         }
-        guard a.joined().allSatisfy(\.isFinite) else { throw NumericsError.nonFiniteResult }
+        guard a.joined().allSatisfy(\.isFinite) else { throw MatrixRangeReplay.required }
+        if width == columnCount + 1 {
+            for i in pivots.count..<rowCount {
+                let bound = try MatrixRangeReplay.product(tolerance, augmentationScales[i])
+                if abs(a[i][columnCount]) > bound { return ([], pivots, true) }
+            }
+        }
         if restoreRows { try scales.restore(&a, pivots: pivots) }
-        return (a, pivots, augmentationScales)
+        return (a, pivots, false)
     }
 }
 

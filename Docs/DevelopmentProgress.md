@@ -1,5 +1,21 @@
 # Axiom development continuation
 
+## MatrixRange on `codex/cloud-computation-20261231`, build 63
+
+Parent `4f210db926355328d63b01fe747af00dd3ef4a72`. The source fingerprint is
+`ea0cb7eea5d3e5960374ba2ea11cf809f24dd23d6eb625b50e0e136ae8abe800`. [Results and commands](Evidence/Cloud-MatrixRange.json)
+and [raw outputs](Evidence/Cloud-MatrixRange.zip) are from Linux before the push.
+
+Recover underflowed row multipliers using the exact input bits, while keeping the requested numerical rank tolerance. CLI and MCP each improved from 88/120 to 120/120. Both ordered inverse products and all solution residuals agree exactly. The focused Linux run passed 47 XCTest and all earlier matrix, linear algebra, polynomial and geometry checks.
+
+[Range replay](MatrixDynamicRange.md) describes the denominator and
+scaled-pivot policy. [Build 63 native logs](https://github.com/airanluo-dot/Axiom/actions/runs/52910621638/job/163806929825)
+show a Swift Testing macro compilation failure in NativeGraphAnalysisIntentTests,
+which prevented test-bundle loading and the raster PNG. The independent
+XCUITest also failed. Next fix the compile error, read the UI test result
+and verify the scalar large-radian probe. Native and physical acceptance
+remain pending.
+
 ## InferenceQuantiles on `codex/cloud-computation-20261231`, build 63
 
 Parent `280312120778bf8faffed1f6fb0e36e71fdd11a5`. The source fingerprint is

@@ -141,7 +141,8 @@ def invoke(binary, protocol, requests):
     replies, issues = decoded_lines(record, protocol); by_id = {reply.get('id'): reply for reply in replies}
     if len(by_id) != len(requests) + 1 or len(replies) != len(by_id): raise ValueError('Incomplete or duplicate MCP replies')
     if by_id['initialize'].get('result', {}).get('protocolVersion') != PROTOCOL: raise ValueError('MCP protocol mismatch')
-    return {item['id']: (by_id[item['id']], *unpack_mcp(by_id[item['id']])) for item in requests}, record, issues
+    return {item['id']: (by_id[item['id']], *unpack_mcp(by_id[item['id']], numeric_scalar=item.get('numericScalar') is True))
+            for item in requests}, record, issues
 
 
 def main():

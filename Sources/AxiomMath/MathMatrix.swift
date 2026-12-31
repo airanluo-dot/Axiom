@@ -281,9 +281,10 @@ func matrixArithmetic(_ operation: String, _ left: MathValue, _ right: MathValue
     throw MathError.domain("A matrix operand is required")
 }
 
-private struct MatrixWorkBudget {
-    var remaining = 5_000_000
-    mutating func check(_ value: Rational) throws -> Rational {
+package struct MatrixWorkBudget {
+    private var remaining = 5_000_000
+    package init() {}
+    package mutating func check(_ value: Rational) throws -> Rational {
         if remaining & 255 == 0 { try Task.checkCancellation() }
         remaining -= 1
         guard remaining >= 0 else { throw MathError.resourceLimit("Exact matrix elimination exceeded its scalar operation budget") }
