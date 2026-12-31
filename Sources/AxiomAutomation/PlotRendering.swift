@@ -206,10 +206,13 @@ public enum PlotRendering {
         // independently and must never be reconstructed from these fractions.
         return try .init(start: start, end: end, startFraction: rounded(enter), endFraction: rounded(exit))
     }
-    public static func svg(expression: String, document: WorkspaceDocument, bounds: PlotBounds2D, width: Int = 1200, height: Int = 900, style: BlockStyle = .init(), mathModules: [any MathFunctionModule] = [], primitiveMode: Bool = false) throws -> String {
-        let primitive = primitiveMode ? true : try WorkspacePrimitivePlotter.matches(source: expression, document: document, mathModules: mathModules)
-        if primitive || !(style.colorExpression ?? "").trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
-            return try ColorPlotRendering.svg(expression: expression, document: document, bounds: bounds, width: width, height: height, style: style, mathModules: mathModules, primitiveMode: primitive)
+    public static func svg(expression: String, document: WorkspaceDocument, bounds: PlotBounds2D, width: Int = 1200, height: Int = 900, style: BlockStyle = .init(), mathModules: [any MathFunctionModule] = [], primitiveMode: Bool = false, statisticalConfiguration: StatisticalPlotConfiguration? = nil) throws -> String {
+        try bounds.validate()
+        let prepared = try WorkspaceStatisticalPlotter.prepare(source: expression, document: document, mathModules: mathModules)
+        let primitive = prepared.statisticalPlan != nil ? false : primitiveMode ? true :
+            try WorkspacePrimitivePlotter.matches(source: expression, document: document, mathModules: mathModules, preparedEngine: prepared.engine)
+        if prepared.statisticalPlan != nil || primitive || !(style.colorExpression ?? "").trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
+            return try ColorPlotRendering.svg(expression: expression, document: document, bounds: bounds, width: width, height: height, style: style, mathModules: mathModules, primitiveMode: primitive, statisticalConfiguration: statisticalConfiguration, prepared: prepared)
         }
         try bounds.validate()
         guard (100...16_384).contains(width), (100...16_384).contains(height) else { throw AutomationError.invalidArgument("Export dimensions must be 100...16384 pixels") }
@@ -232,7 +235,7 @@ public enum PlotRendering {
         }
         var curves: [Curve2D] = [], diagnostics: [String] = []
         if inequality {
-            let family = try WorkspacePlotter.regionSeries2D(source: expression, document: document, bounds: bounds, mathModules: mathModules)
+            let family = try WorkspacePlotter.regionSeries2D(source: expression, document: document, bounds: bounds, mathModules: mathModules, preparedEngine: prepared.engine)
             diagnostics += family.diagnostics
             for member in family.members {
                 diagnostics += member.diagnostics
@@ -242,7 +245,7 @@ public enum PlotRendering {
                 for polygon in region.polygons { content += "<polygon points=\"" + (try polygon.map(point)).joined(separator: " ") + "\" fill=\"\(color.hex)\" fill-opacity=\"\(0.18 * color.alpha)\"/>" }
             }
         } else {
-            let family = try WorkspacePlotter.curveSeries2D(source: expression, document: document, bounds: bounds, samples: 1024, mathModules: mathModules)
+            let family = try WorkspacePlotter.curveSeries2D(source: expression, document: document, bounds: bounds, samples: 1024, mathModules: mathModules, preparedEngine: prepared.engine)
             diagnostics += family.diagnostics
             for member in family.members {
                 diagnostics += member.diagnostics
@@ -289,7 +292,7 @@ public enum PlotRendering {
             try layout.formula(expression, mathematics: mathematics, size: 22)
             let style = selected?.style ?? document.blocks.first(where: { $0.source == expression && [.expression, .plot2D].contains($0.kind) })?.style ?? .init()
             let frame = try layout.frame(height: 600)
-            try drawGraph(expression, document: document, bounds: bounds, style: style, context: context, frame: frame, mathModules: mathModules, primitiveMode: selected?.plotKind == "primitive")
+            try drawGraph(expression, document: document, bounds: bounds, style: style, context: context, frame: frame, mathModules: mathModules, primitiveMode: selected?.plotKind == "primitive", statisticalConfiguration: selected?.statisticalPlot)
         } else {
             for block in selected.map({ [$0] }) ?? document.blocks {
                 try Task.checkCancellation()
@@ -316,7 +319,7 @@ public enum PlotRendering {
                 case .plot2D:
                     try layout.formula(block.source, mathematics: mathematics, size: 20)
                     let frame = try layout.frame(height: 430)
-                    try drawGraph(block.source, document: document, bounds: bounds, style: block.style, context: context, frame: frame, mathModules: mathModules, primitiveMode: block.plotKind == "primitive")
+                    try drawGraph(block.source, document: document, bounds: bounds, style: block.style, context: context, frame: frame, mathModules: mathModules, primitiveMode: block.plotKind == "primitive", statisticalConfiguration: block.statisticalPlot)
                 case .plot3D:
                     try layout.formula(block.source, mathematics: mathematics, size: 20)
                     try layout.text("[default isometric view]", size: 12)
@@ -671,10 +674,10 @@ public enum PlotRendering {
             } else { context.addLines(between: try segment.map(map)); context.strokePath() }
         }
     }
-    private static func drawGraph(_ expression: String, document: WorkspaceDocument, bounds: PlotBounds2D, style: BlockStyle, context: CGContext, frame: CGRect, mathModules: [any MathFunctionModule], primitiveMode: Bool = false) throws {
+    private static func drawGraph(_ expression: String, document: WorkspaceDocument, bounds: PlotBounds2D, style: BlockStyle, context: CGContext, frame: CGRect, mathModules: [any MathFunctionModule], primitiveMode: Bool = false, statisticalConfiguration: StatisticalPlotConfiguration? = nil) throws {
         context.saveGState(); defer { context.restoreGState() }; context.clip(to: frame)
         try drawAxes(bounds: bounds, context: context, frame: frame)
-        try ColorPlotRendering.draw2D(expression: expression, document: document, bounds: bounds, style: style, context: context, frame: frame, mathModules: mathModules, primitiveMode: primitiveMode)
+        try ColorPlotRendering.draw2D(expression: expression, document: document, bounds: bounds, style: style, context: context, frame: frame, mathModules: mathModules, primitiveMode: primitiveMode, statisticalConfiguration: statisticalConfiguration)
     }
 
     private static func drawAsset(_ asset: DocumentAsset, layout: PageLayout) throws {

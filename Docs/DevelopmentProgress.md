@@ -1,5 +1,20 @@
 # Axiom development continuation
 
+## Statistical configuration and export candidate saved before verification
+
+The product candidate follows `db9e540cb902ae8e7ae37ba210a61a56c48f70c9`.
+MathBlock.statisticalPlot, shared document/schema decoding, explicit block-ID
+plot selection, native settings and SVG/PNG/PDF routing now use common options.
+Original data and bin widths stay in the mathematical source. Statistical
+zero-length whiskers are not rendered as extra observations; original geometry
+and color positions remain unchanged.
+
+[Contract and verification commands](StatisticalPlotPersistence.md).
+The preceding baseline job identifies its unchanged e4f8128 product source;
+this new implementation has not executed yet. It is saved for peer review and
+targeted real tests, not counted as a pass. No original requirement is removed
+or marked accepted, no version/release is published.
+
 ## Reproduce statistical export and saved-options gaps before changing product source
 
 Branch `codex/statistical-persistence-20261231`, parent

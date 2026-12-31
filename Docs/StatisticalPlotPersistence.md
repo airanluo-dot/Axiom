@@ -1,0 +1,54 @@
+# Statistical graph options and interchange
+
+Single target: Axiom 0.1.0 Beta 1. This is a development candidate, not acceptance.
+
+## Persisted data
+
+MathBlock.statisticalPlot stores alignment, vertical scale, dot placement,
+outlier display and box offset/height. It never copies observations or bin width
+out of the original source expression. An omitted object preserves the original
+defaults. The shared schema is mirrored into installed resources; incomplete
+objects use documented defaults, invalid enumerations or unresolvable box
+dimensions are reported.
+
+The native inspector edits these values, and the canvas and statistical details
+read the same configuration. Existing document edits provide the ordinary undo
+and autosave path. These native controls require actual macOS validation.
+
+## Shared interfaces and exports
+
+plot2d accepts exactly one expression or blockID. A block ID must select a plot2D
+block in the supplied document. It uses that block's statistical configuration
+and document viewport unless explicit bounds are supplied. Explicit
+statisticalOptions replace the entire stored option object for this request;
+missing fields in that explicit object use API defaults. No request mutates the
+supplied document.
+
+SVG and native PNG/PDF use the same original statistical geometry and colors.
+Color evaluation retains original vertices before clipping. A zero-length
+whisker does not become a new observation dot; its original vertices remain
+available for stable color assignment. Editable JSON, Markdown, LaTeX and
+MathML preserve the complete source and options.
+
+## Evidence and next commands
+
+The actual pre-implementation baseline is source
+db9e540cb902ae8e7ae37ba210a61a56c48f70c9, run
+https://github.com/airanluo-dot/Axiom/actions/runs/52949535331.
+Its product source is identical to e4f812839ca9a34f00fc790f8b9c47670eb5d920.
+The fixed 17-case-per-helper suite checks real SVG coordinates and saved/reopened
+documents; no user data or expected rendering is injected into the product.
+
+This candidate is saved before its tests have run. The root local execution
+service is unavailable. Actual baseline receipts, targeted XCTest and protocol
+results must be preserved separately, then the combined native app/exports/UI
+must run on the authorized Apple Silicon environment. Physical acceptance and
+all 358 original final requirement states remain pending.
+
+Commands after checking the locked native dependencies and SwiftMath:
+- swift build --product axiom
+- swift build --product axiom-mcp
+- python3 script/test_statistical_plot_persistence_reference.py
+- python3 script/test_statistical_plot_expressions_reference.py
+- python3 script/test_statistical_bin_edges_reference.py
+- python3 script/test_format_roundtrip_reference.py

@@ -47,9 +47,28 @@ extension AutomationService {
         return PlotBounds3D(xMin: try b.number("xMin", default: -5), xMax: try b.number("xMax", default: 5), yMin: try b.number("yMin", default: -5), yMax: try b.number("yMax", default: 5), zMin: try b.number("zMin", default: -5), zMax: try b.number("zMax", default: 5))
     }
     func plot2DOperation(_ a: [String: JSONValue]) throws -> JSONValue {
-        let document = try workspace(a), expression = try a.string("expression"), bounds = try bounds2D(a)
+        let document = try workspace(a)
+        let selected: MathBlock?
+        let expression: String
+        if let identifier = a["blockID"] {
+            guard a["expression"] == nil else {
+                throw AutomationError.invalidArgument("Choose exactly one plot source: expression or blockID")
+            }
+            guard a["document"] != nil, let text = identifier.stringValue, let id = UUID(uuidString: text),
+                  let block = document.blocks.first(where: { $0.id == id }), block.kind == .plot2D else {
+                throw AutomationError.invalidArgument("blockID must identify a plot2D block in the supplied document")
+            }
+            selected = block; expression = block.source
+        } else {
+            selected = nil; expression = try a.string("expression")
+        }
+        let explicitBounds = a["bounds"] != nil || ["xMin", "xMax", "yMin", "yMax"].contains { a[$0] != nil }
+        let bounds = selected != nil && !explicitBounds
+            ? PlotBounds2D(xMin: document.settings.xMin, xMax: document.settings.xMax,
+                           yMin: document.settings.yMin, yMax: document.settings.yMax)
+            : try bounds2D(a)
         try bounds.validate()
-        let kind = try a.string("kind", default: "auto")
+        let kind = try a.string("kind", default: selected?.plotKind == "primitive" ? "primitive" : "auto")
         guard ["auto", "primitive", "statistical"].contains(kind) else { throw AutomationError.invalidArgument("2D plot kind must be auto, primitive or statistical") }
         let prepared = try WorkspaceStatisticalPlotter.prepare(source: expression, document: document, mathModules: mathModules,
             maximumComponents: a.integer("maximumComponents", default: 1024, range: 1...1024))
@@ -57,7 +76,8 @@ extension AutomationService {
             guard let plan = kind == "statistical" ? prepared.componentPlan : prepared.statisticalPlan else {
                 throw AutomationError.invalidArgument("A statistical plot requires a bound descriptor expression")
             }
-            let options = try a["statisticalOptions"]?.decode(StatisticalPlotOptions.self) ?? .init()
+            let options = try a["statisticalOptions"]?.decode(StatisticalPlotOptions.self)
+                ?? StatisticalPlotOptions(configuration: selected?.statisticalPlot)
             let series = try WorkspaceStatisticalPlotter.series2D(plan: plan, options: options,
                 maximumEvaluations: a.integer("maximumEvaluations", default: 1_000_000, range: 1...100_000_000),
                 maximumVertices: a.integer("maximumVertices", default: 1_000_000, range: 1...10_000_000))
