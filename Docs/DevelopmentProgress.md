@@ -1,5 +1,11 @@
 # Axiom development continuation
 
+## Finder 验证整合
+
+合入同仓库 0db7e9f 的证据和测试配置。保留一份实际运行命令，独立归档 Finder 的
+测试配置、日志、AX 文字与附件。原生学生工作流失败时仍检查是否存在符合来源要求的文档，
+没有合格文档就记录未执行。FILES-005 要求保持原样。应用源码与 d57ab1b 相同。
+
 ## OptimizedComponents69 on `codex/cloud-computation-20261231`, build 69
 
 Parent `07d169a8f49057e110d89b4586ef40f71326b92d`. The source fingerprint is

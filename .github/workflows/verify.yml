@@ -446,6 +446,7 @@ jobs:
           --artifacts artifacts/native-student-ui
           --test-step-outcome '${{ steps.native-student-ui.outcome }}'
       - name: Check Finder selection and double-click the original student document
+        id: native-finder-ui
         if: ${{ !cancelled() && steps.distribution.outcome == 'success' }}
         run: >-
           python3 script/test_native_finder_ui.py --app dist/Axiom.app
@@ -457,6 +458,7 @@ jobs:
           name: Axiom-native-finder-${{ github.sha }}
           path: |
             artifacts/native-finder-ui/*.json
+            artifacts/native-finder-ui/DerivedData/Build/Products/*.xctestrun
             artifacts/native-finder-ui/*.png
             artifacts/native-finder-ui/*-accessibility.txt
             artifacts/native-finder-ui/Logs/
