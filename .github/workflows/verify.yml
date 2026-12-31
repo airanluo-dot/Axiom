@@ -82,6 +82,9 @@ jobs:
       - name: Verify conic area before final projection through the installed ABI
         if: ${{ !cancelled() && steps.portable-dependencies.outcome == 'success' }}
         run: python3 script/test_conic_area_native.py
+      - name: Verify complete ellipse perimeter through the installed ABI
+        if: ${{ !cancelled() && steps.portable-dependencies.outcome == 'success' }}
+        run: python3 script/test_conic_perimeter_native.py
       - name: Verify newly used FLINT functions
         if: ${{ !cancelled() && steps.portable-dependencies.outcome == 'success' }}
         run: python3 script/test_native_flint_functions.py
@@ -107,6 +110,7 @@ jobs:
           python3 script/test_conic_transform_reference.py --self-test
           python3 script/test_centered_affine_reference.py --self-test
           python3 script/test_conic_area_reference.py --self-test
+          python3 script/test_conic_perimeter_reference.py --self-test
           python3 script/test_partial_fraction_transport.py
           swiftc -frontend -parse Tests/AxiomStudentUITests/StudentWorkflowUITests.swift Tests/AxiomFinderUITests/FinderWorkflowUITests.swift Sources/AxiomApp/Views/Plot2DView.swift Sources/AxiomApp/Views/WorkspaceWindowSizing.swift
           python3 script/test_release_history.py
@@ -186,6 +190,16 @@ jobs:
         run: >-
           python3 script/test_conic_area_reference.py --binary-dir .build/release
           --output artifacts/optimized/ConicAreaResults.json
+      - name: Verify optimized complex matrix spaces through the actual helpers
+        if: ${{ !cancelled() && steps.optimized-cli.outcome == 'success' && steps.optimized-mcp.outcome == 'success' }}
+        run: >-
+          python3 script/test_complex_matrix_spaces_reference.py --binary-dir .build/release
+          --output artifacts/optimized/ComplexSpacesResults.json
+      - name: Verify optimized complete conic perimeters through the actual helpers
+        if: ${{ !cancelled() && steps.optimized-cli.outcome == 'success' && steps.optimized-mcp.outcome == 'success' }}
+        run: >-
+          python3 script/test_conic_perimeter_reference.py --binary-dir .build/release
+          --output artifacts/optimized/ConicPerimeterResults.json
       - name: Preserve original portable test XML and reference-suite receipts
         if: ${{ always() }}
         run: python3 script/emit_native_test_evidence.py --profile portable --test-step-outcome '${{ steps.portable-tests.outcome }}'
@@ -228,6 +242,7 @@ jobs:
             artifacts/conic-transform/
             artifacts/centered-affine/
             artifacts/conic-area/
+            artifacts/conic-perimeter/
             artifacts/offline-library/ReferenceResults.json
             artifacts/statistical-plot-fences/
             artifacts/statistical-plot-expressions/*.json
@@ -262,6 +277,7 @@ jobs:
             artifacts/complex-matrix-determinant/
             artifacts/complex-matrix-inverse/
             artifacts/complex-matrix-rref/
+            artifacts/complex-matrix-spaces/
             artifacts/complex-matrix-unified/
             artifacts/matrix-input/ReferenceResults.json
             artifacts/protocol/InterfaceResults.json
@@ -344,6 +360,9 @@ jobs:
       - name: Verify conic area before final projection through the installed ABI
         if: ${{ !cancelled() && steps.native-environment.outcome == 'success' }}
         run: python3 script/test_conic_area_native.py
+      - name: Verify complete ellipse perimeter through the installed ABI
+        if: ${{ !cancelled() && steps.native-environment.outcome == 'success' }}
+        run: python3 script/test_conic_perimeter_native.py
       - name: Verify newly used FLINT functions
         if: ${{ !cancelled() && steps.native-environment.outcome == 'success' }}
         run: python3 script/test_native_flint_functions.py
@@ -592,6 +611,7 @@ jobs:
             artifacts/complex-matrix-determinant/
             artifacts/complex-matrix-inverse/
             artifacts/complex-matrix-rref/
+            artifacts/complex-matrix-spaces/
             artifacts/complex-matrix-unified/
             artifacts/matrix-input/ReferenceResults.json
             artifacts/protocol/InterfaceResults.json
@@ -643,6 +663,7 @@ jobs:
             artifacts/conic-transform/
             artifacts/centered-affine/
             artifacts/conic-area/
+            artifacts/conic-perimeter/
             artifacts/offline-library/ReferenceResults.json
             artifacts/statistical-plot-fences/
             artifacts/statistical-plot-expressions/*.json

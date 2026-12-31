@@ -1,0 +1,217 @@
+{
+  "schemaVersion": 1,
+  "sourceCommit": "93ffc8163b549b7149dc53ca7fd0c680e4d9605a",
+  "sourceTree": "d6d3db6c35d7081b5ddcec8a862ca6b28553f55f",
+  "sourcesTree": "a6fa779735b313292110e57e80d7b9c90b603315",
+  "sourceFingerprint": "b886182ddc60dbe4b7ae0cfc18ea9706c26167dfdd955a2e9966e7acffde7c99",
+  "baseCommit": "7e5d5de170e7d8e96d9f226b215a5476473f23cb",
+  "beforeSourceCommit": "2d2184f1245f4afbbcf2cfc82aa48ac51d5ec45c",
+  "beforeEvidenceCommit": "eb4e5aba99174c1ab390b5b1129f7e8020c58767",
+  "runURL": "https://github.com/airanluo-dot/Axiom/actions/runs/52995632703",
+  "runID": 52995632703,
+  "jobID": 164088886758,
+  "jobConclusion": "success",
+  "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+  "swiftVersion": "Swift version 6.2.4 (swift-6.2.4-RELEASE)\nTarget: x86_64-unknown-linux-gnu",
+  "recordedAtUTC": "2026-12-31T16:02:51.422877+00:00",
+  "log": {
+    "path": "job.log",
+    "bytes": 2650031,
+    "sha256": "838288ea807538f9a55eb41ff9474f1e67a5a0a9eb13fb9428610ff9a287e686",
+    "transport": "Complete GitHub job log UTF-8 content; embedded files reconstructed from complete BEGIN/DATA/END base64 frames and independently checked against recorded byte count and SHA256."
+  },
+  "originalFiles": [
+    {
+      "path": "tests.xml",
+      "status": "present",
+      "bytes": 6381,
+      "sha256": "db259b27151c96bd2ce012ff7742a33a9a75ad3ce34e0312936d02a2f9066fd6"
+    },
+    {
+      "path": "SourceIdentity.json",
+      "status": "present",
+      "bytes": 733,
+      "sha256": "8e2f0adc1a217beebe84ebd00a4495e19cd5c476338ceeaf4509d0fc99988e2b"
+    },
+    {
+      "path": "ReferenceResults.json",
+      "status": "present",
+      "bytes": 95453,
+      "sha256": "3727332fe3bafec90a8c029025da177517002d907b56f003cf013881d2811b51"
+    },
+    {
+      "path": "AreaReferenceResults.json",
+      "status": "present",
+      "bytes": 100983,
+      "sha256": "8edc963679975eb936b3f3c82b7644fba4cd779181ac43541e9d6745904144fc"
+    },
+    {
+      "path": "PlanarReferenceResults.json",
+      "status": "present",
+      "bytes": 622847,
+      "sha256": "bf645f6409adedb1da76d95a20694f2cad81dab421f2e9485598bc49b9b09b4a"
+    },
+    {
+      "path": "ArcReferenceResults.json",
+      "status": "present",
+      "bytes": 308334,
+      "sha256": "eab1395b0ac6ce07097fe89a4c77ddec74562803014defa69d5bda0256edc739"
+    },
+    {
+      "path": "ReferenceControls.json",
+      "status": "present",
+      "bytes": 1361,
+      "sha256": "0a587193072058f6334cfc127dfc2eb1cb583aeb5938488fc05f17271965bef3"
+    },
+    {
+      "path": "AreaNativeResults.json",
+      "status": "present",
+      "bytes": 9158,
+      "sha256": "42c7d1c3eee848deeac9b7bd2b40d5bbb62ff4793c418bbbf2063694b4aeb5ff"
+    },
+    {
+      "path": "NativeResults.json",
+      "status": "present",
+      "bytes": 20740,
+      "sha256": "c6b0fcb8c1054dd8b748cb9ba8876b991ba325c364f69b31f8266beeadeb71c3"
+    }
+  ],
+  "artifactMetadata": {
+    "id": 18342229267,
+    "name": "Conic-perimeter-93ffc8163b549b7149dc53ca7fd0c680e4d9605a",
+    "size_in_bytes": 214802,
+    "url": "https://api.github.com/repos/airanluo-dot/Axiom/actions/artifacts/18342229267",
+    "archive_download_url": "https://api.github.com/repos/airanluo-dot/Axiom/actions/artifacts/18342229267/zip",
+    "expired": false,
+    "created_at": "2026-12-31T16:04:43Z",
+    "expires_at": "2027-01-14T16:04:42Z",
+    "updated_at": "2026-12-31T16:04:43Z",
+    "digest": "sha256:bec4c0068865a3fe5ec032e4eff15484072a6e6174b68131d3af6291b58f010b",
+    "workflow_run": {
+      "id": 52995632703,
+      "repository_id": 1518101032,
+      "head_repository_id": 1518101032,
+      "head_branch": "codex/conic-perimeter-20261231",
+      "head_sha": "93ffc8163b549b7149dc53ca7fd0c680e4d9605a"
+    },
+    "verification": "Metadata returned by GitHub Actions API; this record does not claim a separate downloaded ZIP digest check. Selected original members are independently recovered and verified from the job log envelopes."
+  },
+  "xctest": {
+    "testCases": 41,
+    "unique": 41,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0,
+    "beforeUnique": 41,
+    "missing": [],
+    "extra": [],
+    "newPerimeterMethods": 16,
+    "unchangedAreaAndScientificMethods": 25,
+    "unchangedIdentitiesFromBefore": true
+  },
+  "checks": {
+    "ReferenceResults.json": {
+      "caseCount": 34,
+      "cliPassed": 34,
+      "mcpPassed": 34,
+      "passed": true,
+      "verificationIssues": []
+    },
+    "AreaReferenceResults.json": {
+      "caseCount": 36,
+      "cliPassed": 36,
+      "mcpPassed": 36,
+      "passed": true,
+      "verificationIssues": []
+    },
+    "PlanarReferenceResults.json": {
+      "caseCount": 152,
+      "cliPassed": 152,
+      "mcpPassed": 152,
+      "passed": true,
+      "verificationIssues": []
+    },
+    "ArcReferenceResults.json": {
+      "caseCount": 24,
+      "cliPassed": 24,
+      "mcpPassed": 24,
+      "roundTripCount": 14,
+      "roundTripCliPassed": 14,
+      "roundTripMcpPassed": 14,
+      "passed": true,
+      "verificationIssues": []
+    },
+    "AreaNativeResults.json": {
+      "caseCount": 15,
+      "passedCount": 15,
+      "passed": true,
+      "loadedImages": {
+        "arb_sqrt": {
+          "path": "/__w/Axiom/Axiom/.native-math/lib/libflint.so.24.0.0",
+          "sha256": "8d82afa5e7fc99762145ea785a4ed4a139f0c8de102f70be24f94b0f26741240"
+        },
+        "arb_const_pi": {
+          "path": "/__w/Axiom/Axiom/.native-math/lib/libflint.so.24.0.0",
+          "sha256": "8d82afa5e7fc99762145ea785a4ed4a139f0c8de102f70be24f94b0f26741240"
+        },
+        "arb_get_interval_mpfr": {
+          "path": "/__w/Axiom/Axiom/.native-math/lib/libflint.so.24.0.0",
+          "sha256": "8d82afa5e7fc99762145ea785a4ed4a139f0c8de102f70be24f94b0f26741240"
+        },
+        "mpfr_get_d": {
+          "path": "/__w/Axiom/Axiom/.native-math/lib/libmpfr.so.6.2.2",
+          "sha256": "d5cf228be8142fd4039527b8b699127614aa15ae83d27bafa5a1ca2f131c00eb"
+        },
+        "__gmpq_canonicalize": {
+          "path": "/__w/Axiom/Axiom/.native-math/lib/libgmp.so.10.5.0",
+          "sha256": "871b108ada718502c95bd5dacada8922cfc09354297ad4dc6958772e3a260bdf"
+        }
+      },
+      "verificationIssues": []
+    },
+    "NativeResults.json": {
+      "caseCount": 23,
+      "passedCount": 23,
+      "passed": true,
+      "loadedImages": {
+        "acb_elliptic_rg": {
+          "path": "/__w/Axiom/Axiom/.native-math/lib/libflint.so.24.0.0",
+          "sha256": "8d82afa5e7fc99762145ea785a4ed4a139f0c8de102f70be24f94b0f26741240"
+        },
+        "arb_sqrt": {
+          "path": "/__w/Axiom/Axiom/.native-math/lib/libflint.so.24.0.0",
+          "sha256": "8d82afa5e7fc99762145ea785a4ed4a139f0c8de102f70be24f94b0f26741240"
+        },
+        "arb_get_interval_mpfr": {
+          "path": "/__w/Axiom/Axiom/.native-math/lib/libflint.so.24.0.0",
+          "sha256": "8d82afa5e7fc99762145ea785a4ed4a139f0c8de102f70be24f94b0f26741240"
+        },
+        "mpfr_get_d": {
+          "path": "/__w/Axiom/Axiom/.native-math/lib/libmpfr.so.6.2.2",
+          "sha256": "d5cf228be8142fd4039527b8b699127614aa15ae83d27bafa5a1ca2f131c00eb"
+        },
+        "__gmpq_canonicalize": {
+          "path": "/__w/Axiom/Axiom/.native-math/lib/libgmp.so.10.5.0",
+          "sha256": "871b108ada718502c95bd5dacada8922cfc09354297ad4dc6958772e3a260bdf"
+        }
+      },
+      "verificationIssues": []
+    },
+    "ReferenceControls.json": {
+      "passed": true,
+      "referenceControlCount": 29
+    }
+  },
+  "dependencyCache": {
+    "actualHit": true,
+    "key": "native-math-Linux-X64-a3f795c3e91860583b3e050e517304f001ba7742c7d2b080f912d502bf4ce495",
+    "nativeCheckPassed": true,
+    "swiftMathCheckPassed": true
+  },
+  "sourceScope": "SourceScope.json",
+  "nativeUIExecuted": false,
+  "macOSExecuted": false,
+  "releaseAcceptance": "pending",
+  "parallelIntegrationBoundary": "This execution uses 7e5d5de's GeometryDocument projection. It does not execute e295924/feaca9's separate ratio-preserving conic transform. Perimeter requests explicitly check stored coefficient types/bits and avoid assuming the scale of a -3 transformed conic. All previous area receipts are retained unchanged.",
+  "scope": "Focused Linux execution of the same original failing perimeter cases plus relevant controls. Neither full geometry, physical Mac, UI nor original 358-requirement acceptance is established."
+}

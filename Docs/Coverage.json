@@ -4727,6 +4727,13 @@
           "record": "Docs/Evidence/GeometryLinear-Passed/Summary.json",
           "caseMapping": "Docs/Evidence/GeometryLinear-Passed/ScopeAudit.json",
           "scope": "Source-specific Linux result: 154 selected XCTest, measurement20/residual17/linear22/planar152 per actual CLI and MCP. The linked mapping distinguishes this requirement's checks. No complete requirement or current integrated/native acceptance is claimed."
+        },
+        {
+          "sourceCommit": "93ffc8163b549b7149dc53ca7fd0c680e4d9605a",
+          "sourceFingerprint": "b886182ddc60dbe4b7ae0cfc18ea9706c26167dfdd955a2e9966e7acffde7c99",
+          "record": "Docs/Evidence/ConicPerimeter/After/Summary.json",
+          "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52995632703",
+          "scope": "Source-specific Linux bounded ellipse perimeter: 41 selected XCTest, 34 cases per helper and 23 native ABI controls. Current 38-case area combination and native UI remain unverified."
         }
       ]
     },
@@ -6157,6 +6164,13 @@
           "sourceFingerprint": "2032bb599583ba9c9737e70e77345f8a343be52361778cbfa84471d9abae8124",
           "record": "Docs/Evidence/Cloud-ScopedVerification.json",
           "scope": "Validated checkout-scoped Git metadata and retained actual CI 47d098e."
+        },
+        {
+          "sourceCommit": "2db91f66e83f9e2dff4db6bac652095da089e939",
+          "sourceFingerprint": "8fc2573c7c49a600a6497dea80f4cf351a9fcc0c5f05df729f7cd9fde8833e29",
+          "record": "Docs/Evidence/ComplexMatrixSpaces-After-2db91f.json",
+          "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52996333964",
+          "scope": "Source-specific Linux exact QQ(i) rank and four vector-space operations: 78 selected XCTest and 48 fixed cases per helper. No current combined/native or full vector-space acceptance."
         }
       ]
     },
@@ -10419,15 +10433,15 @@
     }
   ],
   "developmentCheckpoint": {
-    "build": 75,
+    "build": 76,
     "branch": "codex/full-scope-continuation-20261231",
     "restoredCommit": "a500c36399d3317f949e3eb70e35623646c2ba52",
     "implementationParent": "2806df84f4e310ca1812f36e0b350550067ad2f0",
     "continuation": "Docs/DevelopmentProgress.md",
-    "verificationRecord": "Docs/Strict-Build75-Integration.md",
-    "validation": "This exact combined source has not run. Source-specific native Parser, Linux RREF/area and evidence controls are retained separately. The window and Finder Swift changes require actual native compilation and UI execution.",
-    "ciStatus": "This strict Build 75 main continuation has not yet executed. The closed PR 1 did not trigger a new run; a normal main fast-forward will start actual validation.",
-    "sourceIdentity": "New strict combined checkout and fingerprint will be recorded by the actual workflow. No earlier run is attributed to this source.",
+    "verificationRecord": "Docs/Strict-Build76-Integration.md",
+    "validation": "Source-specific Linux vector-space and ellipse-perimeter results have been verified; this exact Build 76 combined source has not executed. All 358 requirements remain pending final acceptance.",
+    "ciStatus": "Saved on the isolated strict continuation branch. The previous main Build 75 is executing run 52997986447; its portable interface step has failed, diagnostics continue, full result pending.",
+    "sourceIdentity": "The exact Build 76 checkout and fingerprint must be produced by its future full workflow. Earlier source-specific results are not attributed to this combination.",
     "releaseStatus": "Blocked; all 358 original requirements remain pending final acceptance; Finder has an actual unresolved native automation failure.",
     "latestActualNativeMultiwindow": {
       "sourceCommit": "7fc342f9dfa52d29f13a1a15938791c10098ab0d",
@@ -10795,7 +10809,7 @@
         "expectedCheckout": "a9ec8d0e41e5ac36bc374acd9987d6a0e6af19bb",
         "verifiedSameTree": "147bbd47ccae710444bd6538d516884aa2913f73",
         "actualCheckoutConfirmed": true,
-        "finalConclusion": null,
+        "finalConclusion": "failure",
         "jobs": [
           {
             "id": 164057117575,
@@ -10806,8 +10820,8 @@
           {
             "id": 164057117809,
             "name": "native",
-            "status": "in_progress",
-            "conclusion": null
+            "status": "completed",
+            "conclusion": "failure"
           }
         ],
         "portable": {
@@ -10854,10 +10868,10 @@
           }
         },
         "native": {
-          "status": "in_progress",
+          "status": "completed",
           "jobID": 164057117809,
-          "conclusion": null,
-          "notFinal": true
+          "conclusion": "failure",
+          "record": "Docs/Evidence/NativeBuild72-a9ec8d0/Readback.json"
         },
         "actualCheckout": "a9ec8d0e41e5ac36bc374acd9987d6a0e6af19bb",
         "actualSourceFingerprint": "7992c024eb6a154b8064598b7e8d97acc8bcd1a4dfe020c513c6c65ab03fd63d"
@@ -10906,16 +10920,20 @@
       "mergeCommit": "a9ec8d0e41e5ac36bc374acd9987d6a0e6af19bb",
       "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52986161482",
       "sourceIdentity": "Actual portable checkout a9ec8d0e41e5ac36bc374acd9987d6a0e6af19bb; fingerprint 7992c024eb6a154b8064598b7e8d97acc8bcd1a4dfe020c513c6c65ab03fd63d; worktreeChanges [].",
-      "validation": "The actual strict Build 72 portable job completed successfully: original 1531 XCTest and 75 Swift Testing identities, all 73 exact registered suites; actual source and raw files retained. Native and full acceptance remain pending."
+      "validation": "Build 72 completed: portable passed, native XCTest/Swift Testing/student UI passed; native protocol and Finder double-click steps failed. Exact original receipts are retained separately."
     },
     "latestCompletedNative": {
-      "record": "Docs/Evidence/NativeBuild71-3bb243/Readback.json",
-      "run": 52983806686,
-      "checkout": "3bb243b29ed136afb6765a593c193b0092afe809",
+      "record": "Docs/Evidence/NativeBuild72-a9ec8d0/Readback.json",
+      "run": 52986161482,
+      "checkout": "a9ec8d0e41e5ac36bc374acd9987d6a0e6af19bb",
       "passedXCTest": 1578,
       "passedSwiftTesting": 137,
       "studentMethods": 2,
       "conclusion": "failure",
+      "failures": [
+        "CLI and MCP interoperability",
+        "Verify Finder selection and real double-click of the UI-saved document"
+      ],
       "physicalAcceptance": "pending",
       "currentSourceValidated": false
     },
@@ -10929,16 +10947,37 @@
       "inspector": "a26700745dc343e45c50dba2e67613e882e22c2b",
       "combinedVerification": "not_run"
     },
-    "integrationParent": "b06792611ccaa9913ed26e3c6d0492dbb51c7392",
+    "integrationParent": "8b6f40954c2ed392ef7839be9ec05658e3d81823",
     "publicationPolicyRestoration": {
       "fromMain": "a500c36399d3317f949e3eb70e35623646c2ba52",
       "unacceptedOriginalRequirements": 358,
       "unacceptedDispatchedRun": 52995052748,
       "cancelGuardRun": 52997148961,
       "cancelRequestHTTP": 202,
-      "cancelTerminalStatus": "pending verification",
+      "cancelTerminalStatus": "completed/cancelled at attempt 2; read directly from run API",
       "scope": "Restore all original full-scope and physical acceptance requirements; preserve valid Build 74 source changes.",
-      "record": "Docs/PublicationPolicyRestoration.md"
+      "record": "Docs/PublicationPolicyRestoration.md",
+      "cancelGuardRerun": {
+        "sourceCommit": "d531b81a0df1a5750b39950e33098c11710c5bcf",
+        "run": 52998550239,
+        "job": 164098659645,
+        "record": "Docs/Evidence/PublicationGuard-52995052748/Attempt2Terminal.json"
+      }
+    },
+    "currentBuild75": {
+      "sourceCommit": "8b6f40954c2ed392ef7839be9ec05658e3d81823",
+      "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52997986447",
+      "status": "in_progress",
+      "portableInterfaceStep": "failure",
+      "native": "in_progress",
+      "fullAcceptance": "pending"
+    },
+    "nextIntegration76": {
+      "independentReferenceSuites": 77,
+      "spaces": "686d383ebda154125afd70ac647bea0d0edb3d0b",
+      "perimeter": "b876914c86c660ca8de1d42cdf5841586f78210b",
+      "readback": "Docs/Evidence/StrictBuild76/SourceSelection.json",
+      "combinedVerification": "not_run"
     }
   }
 }

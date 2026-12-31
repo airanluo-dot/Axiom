@@ -1,0 +1,152 @@
+{
+  "schemaVersion": 1,
+  "sourceCommit": "240b644b5df4e241af3e14e2ace2e79c1766f1a1",
+  "sourceFingerprint": "86b205ec89c0d89dc141e25386810701b23a09edb404dd37cbd9c56e878cd5a0",
+  "productBase": "8f95e2a11662d4fe896e1cf02ca85c9e9dd54c8e",
+  "runID": 52993825461,
+  "jobID": 164082837019,
+  "runURL": "https://github.com/airanluo-dot/Axiom/actions/runs/52993825461",
+  "environment": {
+    "sourceCommit": "240b644b5df4e241af3e14e2ace2e79c1766f1a1",
+    "baseSource": "8f95e2a11662d4fe896e1cf02ca85c9e9dd54c8e",
+    "sourceFingerprint": "86b205ec89c0d89dc141e25386810701b23a09edb404dd37cbd9c56e878cd5a0",
+    "phase": "before",
+    "productDifferencesFromBase": [],
+    "worktreeChanges": [],
+    "system": "Linux",
+    "architecture": "x86_64",
+    "swiftVersion": "Swift version 6.2.4 (swift-6.2.4-RELEASE)\nTarget: x86_64-unknown-linux-gnu",
+    "nativeExecuted": false
+  },
+  "xctest": {
+    "count": 78,
+    "passed": 64,
+    "failed": 14,
+    "skipped": 0,
+    "retained62Passed": true,
+    "newPassed": 2,
+    "newFailed": 14
+  },
+  "newReference": {
+    "caseCount": 48,
+    "cliPassed": 4,
+    "mcpPassed": 4,
+    "verificationIssues": []
+  },
+  "oldReferences": [
+    {
+      "path": "artifacts/complex-matrix-inverse/ReferenceResults.json",
+      "count": 32,
+      "cli": 32,
+      "mcp": 32,
+      "passed": true
+    },
+    {
+      "path": "artifacts/complex-matrix-unified/ReferenceResults.json",
+      "count": 7,
+      "cli": 7,
+      "mcp": 7,
+      "passed": true
+    },
+    {
+      "path": "artifacts/complex-matrix-determinant/ReferenceResults.json",
+      "count": 27,
+      "cli": 27,
+      "mcp": 27,
+      "passed": true
+    },
+    {
+      "path": "artifacts/matrix-operations/ReferenceResults.json",
+      "count": 97,
+      "cli": 97,
+      "mcp": 97,
+      "passed": true
+    },
+    {
+      "path": "artifacts/matrix-range/ReferenceResults.json",
+      "count": 124,
+      "cli": 124,
+      "mcp": 124,
+      "passed": true
+    },
+    {
+      "path": "artifacts/small-eigen/ReferenceResults.json",
+      "count": 20,
+      "cli": 20,
+      "mcp": 20,
+      "passed": true
+    },
+    {
+      "path": "artifacts/list-control-reference/ReferenceResults.json",
+      "count": 32,
+      "cli": 32,
+      "mcp": 32,
+      "passed": true
+    },
+    {
+      "path": "artifacts/complex-matrix-rref/ReferenceResults.json",
+      "count": 31,
+      "cli": 31,
+      "mcp": 31,
+      "passed": true
+    }
+  ],
+  "nativeABI": {
+    "rref": 26,
+    "rationalInverse": 42,
+    "gaussianDeterminant": 20,
+    "gaussianInverse": 10,
+    "allPassed": true
+  },
+  "artifact": {
+    "id": 18341844015,
+    "name": "ComplexMatrixSpaces-240b644b5df4e241af3e14e2ace2e79c1766f1a1",
+    "size_in_bytes": 1701886,
+    "url": "https://api.github.com/repos/airanluo-dot/Axiom/actions/artifacts/18341844015",
+    "archive_download_url": "https://api.github.com/repos/airanluo-dot/Axiom/actions/artifacts/18341844015/zip",
+    "expired": false,
+    "created_at": "2026-12-31T15:56:25Z",
+    "expires_at": "2027-01-14T15:56:24Z",
+    "updated_at": "2026-12-31T15:56:25Z",
+    "digest": "sha256:d0500f3a0baf0aaf04654f79b953a9dd4422bef16c27c71d06ad41fd5ba9e202",
+    "workflow_run": {
+      "id": 52993825461,
+      "repository_id": 1518101032,
+      "head_repository_id": 1518101032,
+      "head_branch": "codex/complex-matrix-spaces-20261231",
+      "head_sha": "240b644b5df4e241af3e14e2ace2e79c1766f1a1"
+    }
+  },
+  "files": {
+    "Docs/Evidence/ComplexMatrixSpaces-Before-240b64-Job.log": {
+      "sha256": "8ba691db0b33addcf72b11232733524df80bffcc6fce7b1698f1c9beb2c88684",
+      "bytes": 1858598
+    },
+    "Docs/Evidence/ComplexMatrixSpaces-Before-240b64-Validation.json": {
+      "sha256": "8b86cb3ff19f85a52d67c98c43b9e01c18eb74acc3271e044f136be56ef8f712",
+      "bytes": 1129091
+    },
+    "Docs/Evidence/ComplexMatrixSpaces-Before-240b64-Reference.json": {
+      "sha256": "d81cd8346c28375de3200dce8ed198c45dec5426377105963548b3fde1753d14",
+      "bytes": 419398
+    },
+    "Docs/Evidence/ComplexMatrixSpaces-Before-240b64-Tests.xml": {
+      "sha256": "f0285329d39970c5e2a27a35de3f1a0c7c98edb8a7e9b93f8902839c38a75853",
+      "bytes": 13106
+    },
+    "Docs/Evidence/ComplexMatrixSpaces-Before-240b64-OriginalRREF.json": {
+      "sha256": "5eacc64fc1fd98ac929291e13a37173655b8492fcecc3196c636f274cf0cd3e5",
+      "bytes": 49467
+    },
+    "Docs/Evidence/ComplexMatrixSpaces-Before-240b64-OriginalRREFTests.swift.txt": {
+      "sha256": "5b25b8696a4e1b11c8ffe16e11c2df5149a41d7836a2893ec2d3af67962f9472",
+      "bytes": 8782
+    }
+  },
+  "evidenceValid": true,
+  "passed": false,
+  "verificationIssues": [],
+  "nativeExecuted": false,
+  "fullFeatureAcceptance": false,
+  "scope": "Real missing nonreal rank/vector-space capabilities. Product sources match the verified RREF base. All original failures and original rank-refusal bytes are preserved before the explicit capability upgrade."
+}

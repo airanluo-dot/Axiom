@@ -1,12 +1,30 @@
 # Axiom development continuation
 
-## 最新 main 接续与完整发布门槛恢复
+## 当前独立保存点：Build 76，复数向量空间与椭圆周长
+
+基准为正常提交到 main 的 `8b6f40954c2ed392ef7839be9ec05658e3d81823`（严格 Build 75）。本次在 `codex/full-scope-continuation-20261231` 保存可恢复代码，不中断正在执行的 [Build 75 / 52997986447](https://github.com/airanluo-dot/Axiom/actions/runs/52997986447)。本提交本地无法运行；组合源码和原生结果尚未产生。版本仅改 canonical Version.json 为 Build 76，生成字段仍由实际 CI 执行 `python3 script/version.py`。详情和明确范围见 [Strict-Build76-Integration.md](Strict-Build76-Integration.md)。
+
+- 复数矩阵 rank、columnspace、rowspace、nullspace、leftnullspace 复用已验证的 exact QQ(i) RREF。源 `2db91f66` 的真实 Linux 78 个 XCTest、CLI/MCP 各 48 固定用例通过，原 RREF/逆矩阵/行列式及 C ABI 控制保留。原“非实 rank 不支持”用例仅把同一输入的预期升级为精确秩 1，原件永久保留，未删除旧方法。
+- 椭圆及有界圆锥曲线周长使用已固定 FLINT 的椭圆积分，在球运算内保留精确轴不变量后仅最终投影。源 `93ffc816` 的真实 Linux 41 个 XCTest、两接口各 34 例、23 个实际 C ABI 和 29 个独立参考控制通过。该分支的旧 36 项面积成绩不作为当前 38 项组合成绩。保留 main 的精确比例 GeometryDocument 和新增 rounded-coefficient 控制。
+- 完整参考登记由 75 增为 77；新增周长原生 ABI、两个优化后 helper 检查与移动/离线实际 helper 检查。旧 suite、原始失败、容差、原 358 项 ID/要求均保留，最终验收仍 358 项 pending。
+
+### 已更新的真实运行状态
+
+Build 72 的 [native job 164057117809](https://github.com/airanluo-dot/Axiom/actions/runs/52986161482/job/164057117809) 已完成 failure。实际干净 checkout `a9ec8d0` 的 1,578 个 XCTest、137 个 Swift Testing、两个学生 UI 方法和读回/自动保存通过；CLI/MCP interoperability 与 Finder 实际双击步骤失败。原14个结果/日志分片及完整 job 日志已逐一核对字节数和 SHA256，保存为 [NativeBuild72 原件与回读](Evidence/NativeBuild72-a9ec8d0/Readback.json)。这是历史源的结果，不是 Build 75 或 76 的成绩。
+
+旧 main `a500c363` 提前发布 run `52995052748` 曾被他方重试到 attempt 2。第二次精确取消 [guard 52998550239](https://github.com/airanluo-dot/Axiom/actions/runs/52998550239) 已成功，run API 已确认 **completed/cancelled**，当时 Release 列表为空；原请求、终态和完整日志保留于 `Docs/Evidence/PublicationGuard-52995052748/`。严格发布规则已在 `8b6f409` 恢复。不存在本次用户授权的 Beta trial 或实体机豁免。
+
+当前 Build 75 的共享接口步骤实际 failure，优化 helper 和独立 Mac 诊断仍在运行；原 job 日志尚不可读，未臆测失败原因。下一步先回读这次原始失败，修复定位到的首处问题，再将本保存点与严格发布工作流的最小改进合并并进行对应完整验证。并行 Student t 窄区间已在原源码实际复现，原失败正先保存再修复。实体机、Finder、完整 358 项最终验收和 release_gate 仍阻止发布，未打 tag 或发布安装包。
+
+## 此前保存点（以下状态均以各自当时源码为准）
+
+## 历史保存点：main 接续与完整发布门槛恢复
 
 检测到原 PR #1 已合并、main 前进至 `a500c363`（Build 74）。该源码带有与本次用户命令冲突的 Beta trial 发布例外，并启动了未完成验收的发布 run。精确取消请求已被 GitHub 以 202 接受，终态待核；没有把请求当作取消完成。详见 [PublicationPolicyRestoration.md](PublicationPolicyRestoration.md)。
 
 此保存点把最新 main 历史与严格 `b0679261` 合并，保留有效产品代码并恢复完整 358 项和实体机发布要求，Build 75 的实际完整 CI 将从 main 的新正常快进启动。此前关闭 PR 的分支更新没有触发新 CI；下面的源提交记录均按当时状态保留，不将它们冒充当前运行结果。
 
-## 当前严格组合：Build 75，源码已整合，完整执行待启动
+## 历史保存点：Build 75 刚完成组合，尚未启动验证
 
 最新 main 已再次核对为 `1d0745ae`；并行 `689b6c5a` 为 Build 74。此保存点从 `2806df84` 整合已验证的 Parser、复数 RREF、圆锥曲线面积与比例保真增量，原生窗口与 Finder 诊断候选。保留原 358 项要求、已验证带符号零来源、ComponentPlanner 及严格发布政策。仅 canonical Version.json 的构建号递增为 75；实际生成和验证由工作流完成。
 

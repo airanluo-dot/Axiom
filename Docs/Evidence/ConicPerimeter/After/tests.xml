@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<testsuites>
+<testsuite name="TestResults" errors="0" tests="41" failures="0" time="1.845649376">
+<testcase classname="AxiomAutomationTests.ConicAreaOperationTests" name="testOrdinaryDilationReturnsTheDeclaredStoredDoubleCoefficients" time="0.063702767">
+</testcase>
+<testcase classname="AxiomAutomationTests.ConicAreaOperationTests" name="testOriginalZeroRotationAndExistingEllipseHaveEqualArea" time="0.063695246">
+</testcase>
+<testcase classname="AxiomAutomationTests.ConicAreaOperationTests" name="testIndependentTransformCompositionsRetainAreaScaling" time="0.064059206">
+</testcase>
+<testcase classname="AxiomAutomationTests.ConicAreaOperationTests" name="testSharedWorkspacePropertySurvivesSavedGeometryRoundTrip" time="0.064228588">
+</testcase>
+<testcase classname="AxiomGeometryTests.ConicAreaDocumentTests" name="testDirectEmptyPointAndUnboundedCurvesRemainRejected" time="0.031295694">
+</testcase>
+<testcase classname="AxiomAutomationTests.ConicPerimeterOperationTests" name="testWorkspaceGeometryPropertySurvivesDocumentReopen" time="0.055995255">
+</testcase>
+<testcase classname="AxiomAutomationTests.ConicPerimeterOperationTests" name="testGeometryMeasureReturnsTheActualScalar" time="0.058311756">
+</testcase>
+<testcase classname="AxiomAutomationTests.ConicPerimeterOperationTests" name="testActualAutomationIdentityRotationAndMemberProperty" time="0.058856836">
+</testcase>
+<testcase classname="AxiomGeometryTests.ConicAreaDocumentTests" name="testDirectStoredDoubleCrossTermAndAnisotropyShareTheAreaKernel" time="0.030004623">
+</testcase>
+<testcase classname="AxiomGeometryTests.ConicPerimeterDocumentTests" name="testDirectNativeEllipseAndQuadraticUseTheSameMeasurement" time="0.037328146">
+</testcase>
+<testcase classname="AxiomGeometryTests.ConicAreaDocumentTests" name="testOriginalIdentityRotationRetainsItsAreaInDirectDocumentAPI" time="0.041340715">
+</testcase>
+<testcase classname="AxiomGeometryTests.ConicAreaDocumentTests" name="testFinalDirectAreaOverflowRemainsAnExplicitRangeError" time="0.041874458">
+</testcase>
+<testcase classname="AxiomGeometryTests.ConicAreaDocumentTests" name="testDirectTransformedDocumentReopensWithSameCoefficientsAndArea" time="0.052684596">
+</testcase>
+<testcase classname="AxiomGeometryTests.ConicPerimeterDocumentTests" name="testNativePointEmptyAndUnboundedConicsStayRejected" time="0.048012632">
+</testcase>
+<testcase classname="AxiomGeometryTests.ConicPerimeterDocumentTests" name="testOriginalIdentityRotationRetainsPerimeterAfterDocumentReopen" time="0.049078995">
+</testcase>
+<testcase classname="AxiomGeometryTests.ConicPerimeterDocumentTests" name="testStoredThinAndSubnormalNativeAxesAreNotCollapsed" time="0.039978324">
+</testcase>
+<testcase classname="AxiomGeometryTests.ConicPerimeterDocumentTests" name="testNativeFinalOverflowIsAnExplicitRangeError" time="0.050718067">
+</testcase>
+<testcase classname="AxiomMathTests.ConicAreaTests" name="testGeneralConicMatchesAnAxisEllipse" time="0.035330311">
+</testcase>
+<testcase classname="AxiomMathTests.ConicAreaTests" name="testExistingDirectCircleEllipseAndPolygonContractsRemain" time="0.040559472">
+</testcase>
+<testcase classname="AxiomMathTests.ConicAreaTests" name="testCrossTermAndEquationSignRetainEnclosedArea" time="0.044203991">
+</testcase>
+<testcase classname="AxiomMathTests.ConicAreaTests" name="testExactScaleAndNearRankCancellationPrecedeProjection" time="0.043282107">
+</testcase>
+<testcase classname="AxiomMathTests.ConicAreaTests" name="testNonfiniteCoefficientsRemainRejectedAtConstruction" time="0.035775322">
+</testcase>
+<testcase classname="AxiomMathTests.ConicAreaTests" name="testStoredBinary64CoefficientsDoNotAcquireExactProvenance" time="0.035725448">
+</testcase>
+<testcase classname="AxiomMathTests.ConicAreaTests" name="testOnlyCompleteAreaIsProjectedToBinary64" time="0.042683694">
+</testcase>
+<testcase classname="AxiomMathTests.ConicAreaTests" name="testPointEmptyAndUnboundedLociRemainDomainErrors" time="0.040568044">
+</testcase>
+<testcase classname="AxiomMathTests.ConicPerimeterTests" name="testDirectEllipseAliasesAndAxisOrderAgree" time="0.042331401">
+</testcase>
+<testcase classname="AxiomMathTests.ConicPerimeterTests" name="testEmptyPointAndUnboundedLociRemainRejected" time="0.04102329">
+</testcase>
+<testcase classname="AxiomMathTests.ConicPerimeterTests" name="testExactCommonScalesDoNotChangeTheLocus" time="0.040020001">
+</testcase>
+<testcase classname="AxiomMathTests.ConicPerimeterTests" name="testExistingCircleAndPolygonPerimetersStayUnchanged" time="0.040011699">
+</testcase>
+<testcase classname="AxiomMathTests.ConicPerimeterTests" name="testGeneralConicSignCrossTermAndTranslationHaveSameBoundary" time="0.041681833">
+</testcase>
+<testcase classname="AxiomMathTests.ConicPerimeterTests" name="testNearCircleAndThinPositiveAxesKeepTheirDomains" time="0.037483883">
+</testcase>
+<testcase classname="AxiomMathTests.ConicPerimeterTests" name="testStoredDoubleCoefficientsRoundTripWithoutExactRelabel" time="0.037270795">
+</testcase>
+<testcase classname="AxiomMathTests.ConicPerimeterTests" name="testOnlyCompletePerimeterIsProjected" time="0.037390785">
+</testcase>
+<testcase classname="AxiomMathTests.ScientificFunctionTests" name="testBinaryRoundingAndFactorialKeepInputProvenance" time="0.043350012">
+</testcase>
+<testcase classname="AxiomMathTests.ScientificFunctionTests" name="testFunctionBindingsAndLazyBranchesRemainAuthoritative" time="0.039911524">
+</testcase>
+<testcase classname="AxiomMathTests.ScientificFunctionTests" name="testExactDegreesReduceBeforeRoundingToAnAxis" time="0.044267955">
+</testcase>
+<testcase classname="AxiomMathTests.ScientificFunctionTests" name="testExactInputsDecideInverseDomains" time="0.044343758">
+</testcase>
+<testcase classname="AxiomMathTests.ScientificFunctionTests" name="testTinyRealDenominatorsAreNotPoles" time="0.039456685">
+</testcase>
+<testcase classname="AxiomMathTests.ScientificFunctionTests" name="testReciprocalHyperbolicTailsSurviveIntermediateOverflow" time="0.046890698">
+</testcase>
+<testcase classname="AxiomMathTests.ScientificFunctionTests" name="testLogChangeOfBaseDoesNotProjectEitherLogFirst" time="0.050858435">
+</testcase>
+<testcase classname="AxiomMathTests.ScientificFunctionTests" name="testPerfectAndNonperfectRationalRootsAtExtremeScales" time="0.050062329">
+</testcase>
+</testsuite>
+</testsuites>

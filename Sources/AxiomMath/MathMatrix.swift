@@ -241,11 +241,16 @@ func performMatrixOperation(_ operation: MatrixOperation, matrix: MathMatrix, to
         default: break
         }
     }
-    if operation == .determinant || operation == .inverse || operation == .rref, matrix.values.contains(where: { $0.contains(where: { !$0.isRealScalar }) }) {
-        guard tolerance < 1 else { throw MathError.domain("Matrix tolerance must be less than one") }
-        if operation == .inverse { return .matrix(try matrix.complexInverse(tolerance: tolerance)) }
-        if operation == .rref { return .matrix(try matrix.complexReducedRowEchelon(tolerance: tolerance)) }
-        return .complex(try matrix.complexDeterminant())
+    if matrix.values.contains(where: { $0.contains(where: { !$0.isRealScalar }) }) {
+        switch operation {
+        case .determinant, .inverse, .rref, .rank, .nullspace, .leftnullspace, .rowspace, .columnspace:
+            guard tolerance < 1 else { throw MathError.domain("Matrix tolerance must be less than one") }
+            if operation == .determinant { return .complex(try matrix.complexDeterminant()) }
+            if operation == .inverse { return .matrix(try matrix.complexInverse(tolerance: tolerance)) }
+            if operation == .rref { return .matrix(try matrix.complexReducedRowEchelon(tolerance: tolerance)) }
+            return try matrix.complexVectorSpace(operation, tolerance: tolerance)
+        default: break
+        }
     }
     guard let backend else { throw MathError.unsupported("\(operation.rawValue) for these matrix entries requires a numerical matrix backend") }
     return try checked(backend(operation, matrix, tolerance))

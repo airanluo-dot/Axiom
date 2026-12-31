@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<testsuites>
+<testsuite name="TestResults" errors="0" tests="41" failures="13" time="2.0428576809999996">
+<testcase classname="AxiomMathTests.ConicAreaTests" name="testCrossTermAndEquationSignRetainEnclosedArea" time="0.048074157">
+</testcase>
+<testcase classname="AxiomMathTests.ConicAreaTests" name="testExactScaleAndNearRankCancellationPrecedeProjection" time="0.048165886">
+</testcase>
+<testcase classname="AxiomMathTests.ConicAreaTests" name="testGeneralConicMatchesAnAxisEllipse" time="0.048159781">
+</testcase>
+<testcase classname="AxiomMathTests.ConicAreaTests" name="testExistingDirectCircleEllipseAndPolygonContractsRemain" time="0.048388541">
+</testcase>
+<testcase classname="AxiomMathTests.ConicAreaTests" name="testStoredBinary64CoefficientsDoNotAcquireExactProvenance" time="0.04458235">
+</testcase>
+<testcase classname="AxiomMathTests.ConicAreaTests" name="testNonfiniteCoefficientsRemainRejectedAtConstruction" time="0.044855214">
+</testcase>
+<testcase classname="AxiomMathTests.ConicAreaTests" name="testOnlyCompleteAreaIsProjectedToBinary64" time="0.051400456">
+</testcase>
+<testcase classname="AxiomMathTests.ConicAreaTests" name="testPointEmptyAndUnboundedLociRemainDomainErrors" time="0.051388786">
+</testcase>
+<testcase classname="AxiomMathTests.ConicPerimeterTests" name="testExistingCircleAndPolygonPerimetersStayUnchanged" time="0.041649457">
+</testcase>
+<testcase classname="AxiomMathTests.ConicPerimeterTests" name="testDirectEllipseAliasesAndAxisOrderAgree" time="0.048638481">
+<failure message="failure"></failure>
+</testcase>
+<testcase classname="AxiomMathTests.ConicPerimeterTests" name="testEmptyPointAndUnboundedLociRemainRejected" time="0.05104098">
+</testcase>
+<testcase classname="AxiomMathTests.ConicPerimeterTests" name="testExactCommonScalesDoNotChangeTheLocus" time="0.044455874">
+<failure message="failure"></failure>
+</testcase>
+<testcase classname="AxiomMathTests.ConicPerimeterTests" name="testNearCircleAndThinPositiveAxesKeepTheirDomains" time="0.046832721">
+<failure message="failure"></failure>
+</testcase>
+<testcase classname="AxiomMathTests.ConicPerimeterTests" name="testGeneralConicSignCrossTermAndTranslationHaveSameBoundary" time="0.046845723">
+<failure message="failure"></failure>
+</testcase>
+<testcase classname="AxiomMathTests.ConicPerimeterTests" name="testStoredDoubleCoefficientsRoundTripWithoutExactRelabel" time="0.048024181">
+<failure message="failure"></failure>
+</testcase>
+<testcase classname="AxiomMathTests.ConicPerimeterTests" name="testOnlyCompletePerimeterIsProjected" time="0.048024512">
+<failure message="failure"></failure>
+</testcase>
+<testcase classname="AxiomMathTests.ScientificFunctionTests" name="testFunctionBindingsAndLazyBranchesRemainAuthoritative" time="0.048742407">
+</testcase>
+<testcase classname="AxiomMathTests.ScientificFunctionTests" name="testExactInputsDecideInverseDomains" time="0.051932142">
+</testcase>
+<testcase classname="AxiomMathTests.ScientificFunctionTests" name="testBinaryRoundingAndFactorialKeepInputProvenance" time="0.057683837">
+</testcase>
+<testcase classname="AxiomMathTests.ScientificFunctionTests" name="testExactDegreesReduceBeforeRoundingToAnAxis" time="0.057516623">
+</testcase>
+<testcase classname="AxiomMathTests.ScientificFunctionTests" name="testLogChangeOfBaseDoesNotProjectEitherLogFirst" time="0.056962062">
+</testcase>
+<testcase classname="AxiomMathTests.ScientificFunctionTests" name="testTinyRealDenominatorsAreNotPoles" time="0.058091352">
+</testcase>
+<testcase classname="AxiomMathTests.ScientificFunctionTests" name="testReciprocalHyperbolicTailsSurviveIntermediateOverflow" time="0.060448343">
+</testcase>
+<testcase classname="AxiomMathTests.ScientificFunctionTests" name="testPerfectAndNonperfectRationalRootsAtExtremeScales" time="0.066007459">
+</testcase>
+<testcase classname="AxiomGeometryTests.ConicAreaDocumentTests" name="testDirectEmptyPointAndUnboundedCurvesRemainRejected" time="0.032725903">
+</testcase>
+<testcase classname="AxiomGeometryTests.ConicAreaDocumentTests" name="testDirectStoredDoubleCrossTermAndAnisotropyShareTheAreaKernel" time="0.035212241">
+</testcase>
+<testcase classname="AxiomGeometryTests.ConicAreaDocumentTests" name="testFinalDirectAreaOverflowRemainsAnExplicitRangeError" time="0.034481538">
+</testcase>
+<testcase classname="AxiomGeometryTests.ConicAreaDocumentTests" name="testDirectTransformedDocumentReopensWithSameCoefficientsAndArea" time="0.047973257">
+</testcase>
+<testcase classname="AxiomGeometryTests.ConicAreaDocumentTests" name="testOriginalIdentityRotationRetainsItsAreaInDirectDocumentAPI" time="0.041255131">
+</testcase>
+<testcase classname="AxiomGeometryTests.ConicPerimeterDocumentTests" name="testDirectNativeEllipseAndQuadraticUseTheSameMeasurement" time="0.033059724">
+<failure message="failure"></failure>
+</testcase>
+<testcase classname="AxiomGeometryTests.ConicPerimeterDocumentTests" name="testNativeFinalOverflowIsAnExplicitRangeError" time="0.032756978">
+<failure message="failure"></failure>
+</testcase>
+<testcase classname="AxiomGeometryTests.ConicPerimeterDocumentTests" name="testNativePointEmptyAndUnboundedConicsStayRejected" time="0.033950574">
+</testcase>
+<testcase classname="AxiomGeometryTests.ConicPerimeterDocumentTests" name="testStoredThinAndSubnormalNativeAxesAreNotCollapsed" time="0.036697719">
+<failure message="failure"></failure>
+</testcase>
+<testcase classname="AxiomGeometryTests.ConicPerimeterDocumentTests" name="testOriginalIdentityRotationRetainsPerimeterAfterDocumentReopen" time="0.047283033">
+<failure message="failure"></failure>
+</testcase>
+<testcase classname="AxiomAutomationTests.ConicAreaOperationTests" name="testOrdinaryDilationReturnsTheDeclaredStoredDoubleCoefficients" time="0.049012222">
+</testcase>
+<testcase classname="AxiomAutomationTests.ConicAreaOperationTests" name="testIndependentTransformCompositionsRetainAreaScaling" time="0.072332337">
+</testcase>
+<testcase classname="AxiomAutomationTests.ConicAreaOperationTests" name="testOriginalZeroRotationAndExistingEllipseHaveEqualArea" time="0.065205721">
+</testcase>
+<testcase classname="AxiomAutomationTests.ConicPerimeterOperationTests" name="testActualAutomationIdentityRotationAndMemberProperty" time="0.045872899">
+<failure message="failure"></failure>
+</testcase>
+<testcase classname="AxiomAutomationTests.ConicPerimeterOperationTests" name="testGeometryMeasureReturnsTheActualScalar" time="0.054334614">
+<failure message="failure"></failure>
+</testcase>
+<testcase classname="AxiomAutomationTests.ConicAreaOperationTests" name="testSharedWorkspacePropertySurvivesSavedGeometryRoundTrip" time="0.10136356">
+</testcase>
+<testcase classname="AxiomAutomationTests.ConicPerimeterOperationTests" name="testWorkspaceGeometryPropertySurvivesDocumentReopen" time="0.061428905">
+<failure message="failure"></failure>
+</testcase>
+</testsuite>
+</testsuites>
