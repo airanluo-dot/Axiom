@@ -1,5 +1,9 @@
 # Axiom development continuation
 
+## Historical document compatibility baseline
+
+Branch `codex/document-compatibility-20261231`, parent `016a33a5b71317aa28164c41b10bc862611753a9`. Saved an actual original schema-1 document by its existing Git blob and 18 fixed real-helper compatibility cases before changing product decoding. Future/invalid headers are explicitly synthetic diagnostic inputs. Source is unchanged at this checkpoint; actual baseline outcomes are pending. See [scope and exact historical provenance](DocumentCompatibility.md). Original 358 requirements remain mandatory and unaccepted.
+
 ## BinEdges66 on `codex/cloud-computation-20261231`, build 66
 
 Parent `b825cce4474fd9bc76b4e5e6d26b5653f04aaf3e`. The source fingerprint is
