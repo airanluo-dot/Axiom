@@ -113,6 +113,53 @@ unchanged.
 Four additional portable native-adapter regressions require the initial
 definition result for both sample and object scopes, covering all four 2D
 routes. The original failed export method and its expectations are unchanged.
-Compilation and execution of this correction are pending. Native windows,
-settings interaction, PNG/PDF pixels and the remaining complete Beta 1
-acceptance still require the main thread's combined authorized Mac run.
+The actual correction results are recorded below. Native windows, settings
+interaction, PNG/PDF pixels and the remaining complete Beta 1 acceptance still
+require the main thread's combined authorized Mac run.
+
+## Actual corrected Linux result
+
+Product source `260cbb6c9dbf2834ff64cf5a79cf059d7d69ab13` completed successfully:
+https://github.com/airanluo-dot/Axiom/actions/runs/52953764671,
+job `163949512048`. Locked native dependencies, SwiftMath/version metadata,
+actual CLI/MCP builds and every selected check succeeded.
+
+- **169 XCTest methods passed, zero failures and zero skips.** This retains all
+  149 methods from the failed context run, adds four 2D native-adapter context
+  controls and four existing primitive-color controls, and preserves the
+  latest cloud's 12 document-file operation tests.
+- Both the unchanged original checker and the newer strict error-envelope
+  checker passed the same **17/17 fixed cases in CLI and MCP**, in separate
+  complete receipts. Neither the fixed fixture nor any mathematical tolerance
+  changed.
+- The original 27 statistical-expression, 36 binary64-bin edge, 48 projection,
+  32 lazy-control and 39 exact-fence cases passed, as did 60 format controls.
+- Source fingerprint:
+  `700a59422f3a6bed92761a48fe271f86d8a6a86264384c08ebc0682d4a1ee739`.
+  The runner reported no source worktree changes.
+- CLI SHA256:
+  `ddb470e188873e5a39089e4e2865b649f182f6981da8332be97a28fd6b950e93`.
+  MCP SHA256:
+  `cd1aeff71f1b88ba70c9502458ba3b04226fe6807ee9820e1a25957f8bcaffa7`.
+
+Permanent corrected artifacts are `StatisticalPlotPersistence-Context-After.json`,
+`StatisticalPlotPersistence-Context-OriginalChecker-After.json`, the complete
+`StatisticalPlotPersistence-Context-After.log` and its summary in
+`Docs/Evidence/`. The GitHub artifact is `18325098697`, digest
+`d9285b6a1ee645408553b4ed1ad5f82c2eac635de65bdfffe08778261f65252e`;
+the stored log is 1894591 UTF-8 bytes.
+
+The existing `script/run_reference_checks.py` already registers
+`test_statistical_plot_persistence_reference.py` (17 per helper), along with
+the expression, bin, fence, lazy and format suites. For an explicit executable
+pair use:
+
+```sh
+python3 script/test_statistical_plot_persistence_reference.py --cli /absolute/path/axiom --mcp /absolute/path/axiom-mcp --output artifacts/statistical-persistence/ReferenceResults.json
+```
+
+The settings summary identifiers remain `workspace.analysis.statistical.*`.
+Portable adapter results do not substitute for actual native settings
+interaction, accessibility or PNG/PDF pixel verification. Three-dimensional
+workspace/color preparation is a separate follow-up and is not claimed by
+this 2D result.
