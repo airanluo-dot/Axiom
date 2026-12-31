@@ -1,0 +1,33 @@
+#include <windows.h>
+#include "Version.h"
+101 ICON "Assets\\Axiom.ico"
+VS_VERSION_INFO VERSIONINFO
+ FILEVERSION AXIOM_NUMERIC_VERSION
+ PRODUCTVERSION AXIOM_NUMERIC_VERSION
+ FILEFLAGSMASK VS_FFI_FILEFLAGSMASK
+#if AXIOM_PRERELEASE
+ FILEFLAGS VS_FF_PRERELEASE
+#else
+ FILEFLAGS 0L
+#endif
+ FILEOS VOS_NT_WINDOWS32
+ FILETYPE VFT_APP
+BEGIN
+ BLOCK "StringFileInfo"
+ BEGIN
+  BLOCK "040904b0"
+  BEGIN
+   VALUE "CompanyName", "Axiom contributors"
+   VALUE "FileDescription", AXIOM_DISPLAY_VERSION
+   VALUE "FileVersion", AXIOM_FILE_VERSION
+   VALUE "InternalName", "Axiom"
+   VALUE "OriginalFilename", "Axiom.exe"
+   VALUE "ProductName", "Axiom"
+   VALUE "ProductVersion", AXIOM_VERSION
+  END
+ END
+ BLOCK "VarFileInfo"
+ BEGIN
+  VALUE "Translation", 0x409, 1200
+ END
+END

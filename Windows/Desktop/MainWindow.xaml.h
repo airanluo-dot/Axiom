@@ -1,0 +1,85 @@
+#pragma once
+#include "MainWindow.g.h"
+#include "Drawing.h"
+
+namespace winrt::Axiom::implementation {
+namespace ux = winrt::Microsoft::UI::Xaml;
+namespace ui = winrt::Microsoft::UI::Xaml::Controls;
+namespace input = winrt::Microsoft::UI::Xaml::Input;
+using studio::Json;
+using studio::Path;
+
+struct MainWindow : MainWindowT<MainWindow> {
+    MainWindow();
+
+private:
+    std::unique_ptr<studio::Engine> engine;
+    studio::Reply last;
+    studio::Graph graph;
+    HWND hwnd = nullptr;
+    enum class Page { Calculate, Plane, Space, Geometry, Statistics };
+    Page page = Page::Plane;
+    std::vector<ui::Primitives::ToggleButton> modes;
+    std::vector<std::pair<std::string,std::wstring>> kinds;
+    std::string editing, initialKind;
+    std::wstring initialSource;
+    uint64_t editSerial = 0;
+    int outstanding = 0;
+    bool updating = false, drafting = false, ime = false, acceptingClose = false;
+    bool dragging = false, narrow = false, active = true;
+    studio::Point anchor{};
+    studio::Bounds anchored{};
+    std::optional<studio::Hit> captured;
+    ux::DispatcherTimer previewTimer{nullptr}, playTimer{nullptr}, resizeTimer{nullptr};
+    Json const& state() const;
+    Json const& selected() const;
+    float raster() const;
+    studio::Theme theme() const;
+    void initialize();
+    void controls();
+    void menus();
+    void keys();
+    void gestures();
+    void layout();
+    void show(Page value);
+    void tool(std::string name);
+    void render();
+    void display();
+    void editor(Json const& row);
+    void load(Json const& state, bool replaceEditor);
+    void add(std::string kind);
+    void insert(std::wstring const& fragment, int back, int count = 0);
+    void apply(bool next = false, std::function<void()> done = {});
+    void request(Json request,bool replaceEditor=true,std::function<void(Json const&)> done={});
+    void launch(Path const& path = {}, bool example=false);
+    void example(std::wstring const& name);
+    void open(bool append=false);
+    void save(bool as=false,bool close=false);
+    void exportAs(std::wstring extension);
+    void error(std::wstring const& message);
+    void info(std::wstring const& title,std::wstring const& detail);
+    void settings(bool bounds);
+    void search();
+    void zoom(float x,float y,double factor);
+    void history(bool redo);
+    void select(std::string const& id);
+    void refreshPreview();
+    void details();
+    void status(std::wstring const& message);
+    void setTitle();
+    void setTheme(ux::ElementTheme value);
+    void safe(std::function<void()> const& action);
+    bool discard();
+    Path choose(bool save,std::wstring extension=L"axiom",std::wstring name=L"");
+    ui::MenuFlyout context(std::string const& id);
+    ui::MenuFlyoutItem item(std::wstring const& title, std::function<void()> action, std::wstring const& key=L"");
+    void addMenu(ui::MenuBarItem const& menu,std::wstring const& title,std::function<void()> action,std::wstring const& key=L"");
+    void shortcut(Windows::System::VirtualKey key, Windows::System::VirtualKeyModifiers mods,std::function<void()> action);
+    void showToolResult(std::string const& tool,Json const& result);
+    winrt::fire_and_forget dialog(std::wstring title, std::vector<std::pair<std::wstring,std::wstring>> fields,
+                std::function<void(std::vector<std::wstring> const&)> action);
+};
+}
+namespace winrt::Axiom::factory_implementation {
+struct MainWindow : MainWindowT<MainWindow,implementation::MainWindow> {};
+}

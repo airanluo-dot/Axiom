@@ -1,0 +1,219 @@
+<Window x:Class="Axiom.MainWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="Axiom">
+    <Window.SystemBackdrop><MicaBackdrop /></Window.SystemBackdrop>
+    <Grid x:Name="Root" AllowDrop="True">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="42"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        <Grid x:Name="TitleDrag" Background="Transparent" Padding="16,0,150,0" ColumnSpacing="10">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            <Image Source="ms-appx:///Assets/Axiom.png" Width="22" Height="22"/>
+            <TextBlock Grid.Column="1" Text="Axiom" VerticalAlignment="Center" FontWeight="SemiBold"/>
+            <TextBlock Grid.Column="2" x:Name="Caption" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"
+                       Foreground="{ThemeResource TextFillColorSecondaryBrush}" Margin="7,0,0,0" FontSize="13"/>
+        </Grid>
+        <Grid Grid.Row="1" Margin="8,0,10,8" ColumnSpacing="6">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            <MenuBar x:Name="TopMenu">
+                <MenuBarItem x:Name="Files" Title="文件" />
+                <MenuBarItem x:Name="Edits" Title="编辑" />
+                <MenuBarItem x:Name="Insert" Title="插入" />
+                <MenuBarItem x:Name="Tools" Title="工具" />
+                <MenuBarItem x:Name="ViewMenu" Title="视图" />
+                <MenuBarItem x:Name="HelpMenu" Title="帮助" />
+            </MenuBar>
+            <StackPanel x:Name="Quick" Grid.Column="1" Orientation="Horizontal" Spacing="2" VerticalAlignment="Center">
+                <Border Width="1" Background="{ThemeResource DividerStrokeColorDefaultBrush}" Margin="1,7,6,7"/>
+                <Button x:Name="OpenFile" Style="{StaticResource QuietButton}" ToolTipService.ToolTip="打开文档 (Ctrl+O)" AutomationProperties.Name="打开文档">
+                    <FontIcon Glyph="&#xE8E5;" FontSize="16"/>
+                </Button>
+                <Button x:Name="SaveFile" Style="{StaticResource QuietButton}" ToolTipService.ToolTip="保存 (Ctrl+S)" AutomationProperties.Name="保存">
+                    <FontIcon Glyph="&#xE74E;" FontSize="16"/>
+                </Button>
+                <Button x:Name="Undo" Style="{StaticResource QuietButton}" ToolTipService.ToolTip="撤销 (Ctrl+Z)" AutomationProperties.Name="撤销">
+                    <FontIcon Glyph="&#xE7A7;" FontSize="16"/>
+                </Button>
+                <Button x:Name="Redo" Style="{StaticResource QuietButton}" ToolTipService.ToolTip="重做 (Ctrl+Y)" AutomationProperties.Name="重做">
+                    <FontIcon Glyph="&#xE7A6;" FontSize="16"/>
+                </Button>
+            </StackPanel>
+            <StackPanel Grid.Column="3" Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
+                <ToggleButton x:Name="Degrees" Content="RAD" FontSize="12" MinWidth="54" AutomationProperties.Name="角度单位" ToolTipService.ToolTip="弧度或角度"/>
+                <ComboBox x:Name="Mode" SelectedIndex="0" Width="113" AutomationProperties.Name="工作模式">
+                    <ComboBoxItem Content="学习模式"/>
+                    <ComboBoxItem Content="专业模式"/>
+                </ComboBox>
+                <Button x:Name="Preferences" Style="{StaticResource QuietButton}" ToolTipService.ToolTip="设置" AutomationProperties.Name="设置">
+                    <FontIcon Glyph="&#xE713;" FontSize="17"/>
+                </Button>
+            </StackPanel>
+        </Grid>
+        <Grid x:Name="Body" Grid.Row="2" Margin="6,0,12,0" ColumnSpacing="9" RowSpacing="8">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition x:Name="RailColumn" Width="52"/>
+                <ColumnDefinition x:Name="SheetColumn" Width="322"/>
+                <ColumnDefinition x:Name="GraphColumn" Width="*"/>
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+                <RowDefinition x:Name="MainRow" Height="*"/>
+                <RowDefinition x:Name="ExtraRow" Height="0"/>
+            </Grid.RowDefinitions>
+            <ScrollViewer x:Name="RailScroll" VerticalScrollBarVisibility="Hidden" Grid.RowSpan="2">
+                <StackPanel x:Name="Rail" Spacing="5" Margin="0,3,0,0"/>
+            </ScrollViewer>
+            <Border Grid.Column="1" x:Name="Sheet" Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                    BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1" CornerRadius="9">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+                    <Grid Margin="14,10,10,9" ColumnSpacing="6">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBlock x:Name="SheetTitle" Text="工作表" FontSize="17" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                        <Button x:Name="FindBlock" Grid.Column="1" Style="{StaticResource QuietButton}" AutomationProperties.Name="搜索工作表" ToolTipService.ToolTip="搜索工作表 (Ctrl+F)">
+                            <FontIcon Glyph="&#xE721;" FontSize="15"/>
+                        </Button>
+                        <DropDownButton x:Name="AddMenu" Grid.Column="2" Padding="9,5" AutomationProperties.Name="插入内容">
+                            <StackPanel Orientation="Horizontal" Spacing="5">
+                                <FontIcon Glyph="&#xE710;" FontSize="14"/>
+                                <TextBlock Text="插入"/>
+                            </StackPanel>
+                        </DropDownButton>
+                    </Grid>
+                    <ListView x:Name="Rows" Grid.Row="1" SelectionMode="Single" Padding="5,0,5,5"
+                              ScrollViewer.HorizontalScrollBarVisibility="Disabled" AutomationProperties.Name="文档内容">
+                        <ListView.ItemContainerStyle>
+                            <Style TargetType="ListViewItem">
+                                <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+                                <Setter Property="Padding" Value="9,5"/>
+                                <Setter Property="MinHeight" Value="54"/>
+                                <Setter Property="Margin" Value="0,2"/>
+                                <Setter Property="CornerRadius" Value="6"/>
+                            </Style>
+                        </ListView.ItemContainerStyle>
+                    </ListView>
+                    <Border Grid.Row="2" Padding="11,10,11,12" BorderThickness="0,1,0,0" BorderBrush="{ThemeResource DividerStrokeColorDefaultBrush}">
+                        <StackPanel Spacing="7">
+                            <Grid ColumnSpacing="5">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+                                <ComboBox x:Name="Kind" HorizontalAlignment="Stretch" AutomationProperties.Name="输入类型"/>
+                                <Button Grid.Column="1" x:Name="AddNext" Style="{StaticResource QuietButton}" ToolTipService.ToolTip="新建一行 (Ctrl+Enter)" AutomationProperties.Name="新建一行">
+                                    <StackPanel Orientation="Horizontal" Spacing="6">
+                                        <FontIcon Glyph="&#xE710;" FontSize="14"/>
+                                        <TextBlock Text="新行"/>
+                                    </StackPanel>
+                                </Button>
+                            </Grid>
+                            <ScrollViewer x:Name="FormScroll" HorizontalScrollMode="Enabled" HorizontalScrollBarVisibility="Hidden"
+                                          VerticalScrollBarVisibility="Disabled">
+                                <StackPanel x:Name="Symbols" Orientation="Horizontal" Spacing="3"/>
+                            </ScrollViewer>
+                            <ScrollViewer x:Name="PreviewScroll" Visibility="Collapsed" MaxHeight="78" HorizontalScrollMode="Enabled" HorizontalScrollBarVisibility="Auto">
+                                <Image x:Name="Preview" Stretch="Fill" HorizontalAlignment="Left" AutomationProperties.Name="公式预览"/>
+                            </ScrollViewer>
+                            <TextBox x:Name="Source" FontFamily="Cambria Math, Microsoft YaHei UI" FontSize="18" MinHeight="44" MaxHeight="148"
+                                     TextWrapping="Wrap" IsSpellCheckEnabled="False" IsTextPredictionEnabled="False"
+                                     PlaceholderText="输入算式或公式" AutomationProperties.Name="公式输入" AutomationProperties.AutomationId="MathInput"/>
+                            <Grid ColumnSpacing="6">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+                                <TextBlock x:Name="EditorHint" Text="Enter 应用" VerticalAlignment="Center" FontSize="12"
+                                           Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextTrimming="CharacterEllipsis"/>
+                                <Button Grid.Column="1" x:Name="Apply" Content="应用" MinWidth="74" Style="{StaticResource AccentButtonStyle}" AutomationProperties.AutomationId="ApplyFormula"/>
+                            </Grid>
+                        </StackPanel>
+                    </Border>
+                </Grid>
+            </Border>
+            <Border Grid.Column="2" x:Name="Board" Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                    BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1" CornerRadius="9">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+                    <Grid Margin="13,8,9,8" ColumnSpacing="4">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBlock x:Name="BoardTitle" Text="二维图形" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" FontSize="17" FontWeight="SemiBold"/>
+                        <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="2" x:Name="PlotButtons">
+                            <Button x:Name="ZoomOut" Style="{StaticResource QuietButton}" ToolTipService.ToolTip="缩小" AutomationProperties.Name="缩小">
+                                <FontIcon Glyph="&#xE738;" FontSize="15"/>
+                            </Button>
+                            <Button x:Name="ZoomIn" Style="{StaticResource QuietButton}" ToolTipService.ToolTip="放大" AutomationProperties.Name="放大">
+                                <FontIcon Glyph="&#xE710;" FontSize="15"/>
+                            </Button>
+                            <Button x:Name="HomeView" Style="{StaticResource QuietButton}" ToolTipService.ToolTip="还原视图" AutomationProperties.Name="还原视图">
+                                <FontIcon Glyph="&#xE80F;" FontSize="16"/>
+                            </Button>
+                            <Button x:Name="Range" Style="{StaticResource QuietButton}" ToolTipService.ToolTip="坐标范围与网格" AutomationProperties.Name="坐标范围与网格">
+                                <FontIcon Glyph="&#xE9E9;" FontSize="17"/>
+                            </Button>
+                            <Button x:Name="Export" Style="{StaticResource QuietButton}" ToolTipService.ToolTip="导出" AutomationProperties.Name="导出">
+                                <FontIcon Glyph="&#xE792;" FontSize="16"/>
+                            </Button>
+                        </StackPanel>
+                    </Grid>
+                    <Grid x:Name="Viewport" Grid.Row="1" Background="{ThemeResource SolidBackgroundFillColorBaseBrush}">
+                        <Image x:Name="CanvasImage" Stretch="Fill" HorizontalAlignment="Stretch" VerticalAlignment="Stretch"
+                               AutomationProperties.Name="数学画布" AutomationProperties.AutomationId="MathGraph"/>
+                        <ScrollViewer x:Name="DetailScroll" Visibility="Collapsed" Background="{ThemeResource LayerFillColorDefaultBrush}" Padding="18,10,18,14">
+                            <StackPanel x:Name="Detail" Spacing="12"/>
+                        </ScrollViewer>
+                    </Grid>
+                    <Grid Grid.Row="2" x:Name="Inspector" Margin="13,10,9,10" ColumnSpacing="8">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <StackPanel VerticalAlignment="Center" Spacing="3">
+                            <TextBlock Text="关键点" x:Name="AnalysisHeading" FontWeight="SemiBold" FontSize="13"/>
+                            <ScrollViewer HorizontalScrollBarVisibility="Auto" HorizontalScrollMode="Enabled" VerticalScrollBarVisibility="Disabled">
+                                <TextBlock x:Name="Readout" FontSize="15" FontFamily="Segoe UI" IsTextSelectionEnabled="True"
+                                           AutomationProperties.AutomationId="MathReadout" AutomationProperties.LiveSetting="Polite" />
+                            </ScrollViewer>
+                        </StackPanel>
+                        <Button x:Name="Inspect" Grid.Column="1" Content="详情" VerticalAlignment="Center"/>
+                    </Grid>
+                </Grid>
+            </Border>
+        </Grid>
+        <Grid Grid.Row="3" Margin="15,0,15,6" ColumnSpacing="10" MinHeight="22">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            <TextBlock x:Name="Status" FontSize="12" Text="正在连接本地引擎…" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"
+                       Foreground="{ThemeResource TextFillColorSecondaryBrush}" AutomationProperties.LiveSetting="Polite"/>
+            <TextBlock x:Name="Coordinates" Grid.Column="1" FontSize="12" MaxWidth="220" TextTrimming="CharacterEllipsis"
+                       VerticalAlignment="Center" Foreground="{ThemeResource TextFillColorSecondaryBrush}"/>
+        </Grid>
+        <ProgressBar x:Name="Busy" Grid.Row="1" Height="2" IsIndeterminate="True" VerticalAlignment="Bottom"/>
+    </Grid>
+</Window>

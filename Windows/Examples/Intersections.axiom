@@ -1,0 +1,49 @@
+{
+  "blocks" : [
+    {
+      "column" : 0,
+      "enabled" : true,
+      "id" : "70DD5853-DE3A-4115-942F-C93DE07B4466",
+      "kind" : "plot2D",
+      "source" : "y=(x²−4)/2",
+      "style" : {
+        "color" : "#0072C5",
+        "lineWidth" : 2.75,
+        "opacity" : 1
+      },
+      "title" : "学生抛物线"
+    },
+    {
+      "column" : 0,
+      "enabled" : true,
+      "id" : "8A486D68-E17A-491F-AE9B-3F8C2F1DEE6C",
+      "kind" : "plot2D",
+      "source" : "y=x+2",
+      "style" : {
+        "color" : "#DC532F",
+        "lineWidth" : 2.75,
+        "opacity" : 1
+      },
+      "title" : "学生直线"
+    }
+  ],
+  "id" : "5A88FA48-5A50-4C0B-88B6-913F93A27F94",
+  "mode" : "learning",
+  "revision" : "61B4E8FF-F62D-45FA-9EF9-64AE67F12402",
+  "schemaVersion" : 1,
+  "settings" : {
+    "angleMode" : "radians",
+    "precision" : 15,
+    "showGrid" : true,
+    "xMax" : 8,
+    "xMin" : -6,
+    "yMax" : 8,
+    "yMin" : -4,
+    "zMax" : 10,
+    "zMin" : -10
+  },
+  "title" : "抛物线与直线",
+  "variables" : {
+
+  }
+}

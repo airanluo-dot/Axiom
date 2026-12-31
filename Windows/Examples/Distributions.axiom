@@ -1,0 +1,86 @@
+{
+  "blocks" : [
+    {
+      "column" : 0,
+      "enabled" : true,
+      "id" : "395AB55F-C556-4DE2-BC85-0ED3852406CC",
+      "kind" : "plot2D",
+      "source" : "histogram([-7,-7,-7,-6,-6,-5],1/2)",
+      "statisticalPlot" : {
+        "alignment" : "left",
+        "boxHeight" : 1,
+        "excludeOutliers" : true,
+        "position" : "exact",
+        "scale" : "density",
+        "verticalOffset" : 1
+      },
+      "style" : {
+        "color" : "#0072C5",
+        "lineWidth" : 2.75,
+        "opacity" : 1
+      },
+      "title" : "统计直方图"
+    },
+    {
+      "column" : 0,
+      "enabled" : true,
+      "id" : "CEB9BFCD-C70F-46BC-8343-D050A0A90C6A",
+      "kind" : "plot2D",
+      "source" : "dotplot([0,0,1,1,1,2],1/2)",
+      "statisticalPlot" : {
+        "alignment" : "left",
+        "boxHeight" : 1,
+        "excludeOutliers" : true,
+        "position" : "binned",
+        "scale" : "count",
+        "verticalOffset" : 1
+      },
+      "style" : {
+        "color" : "#DC532F",
+        "lineWidth" : 2.75,
+        "opacity" : 1
+      },
+      "title" : "统计点图"
+    },
+    {
+      "column" : 0,
+      "enabled" : true,
+      "id" : "8A617763-A288-4B00-9CAD-E08F3AB8E082",
+      "kind" : "plot2D",
+      "source" : "boxplot([7/2,4,4,4,5,5,5,6,6,13/2,19/2])",
+      "statisticalPlot" : {
+        "alignment" : "center",
+        "boxHeight" : 2,
+        "excludeOutliers" : false,
+        "position" : "exact",
+        "scale" : "count",
+        "verticalOffset" : -3
+      },
+      "style" : {
+        "color" : "#00876C",
+        "lineWidth" : 2.75,
+        "opacity" : 1
+      },
+      "title" : "统计箱线图"
+    }
+  ],
+  "id" : "415AAF36-BBBB-4801-9F3C-051C4B862D4A",
+  "mode" : "learning",
+  "revision" : "57263275-EA5D-45E7-B31D-08434AED2C0E",
+  "schemaVersion" : 1,
+  "settings" : {
+    "angleMode" : "radians",
+    "precision" : 15,
+    "showGrid" : true,
+    "xMax" : 11,
+    "xMin" : -10,
+    "yMax" : 5,
+    "yMin" : -1,
+    "zMax" : 10,
+    "zMin" : -10
+  },
+  "title" : "分布与离群值",
+  "variables" : {
+
+  }
+}

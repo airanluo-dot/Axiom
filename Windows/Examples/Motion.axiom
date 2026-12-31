@@ -1,0 +1,67 @@
+{
+  "blocks" : [
+    {
+      "enabled" : true,
+      "id" : "742F4616-C1AB-4B41-BDB1-FCC7E777380C",
+      "kind" : "slider",
+      "slider" : {
+        "maximum" : 3,
+        "minimum" : -3,
+        "period" : 4,
+        "step" : 0.1,
+        "value" : 2,
+        "variable" : "a"
+      },
+      "source" : "",
+      "style" : {
+        "color" : "#0078D4",
+        "lineWidth" : 2.6,
+        "opacity" : 1
+      },
+      "title" : ""
+    },
+    {
+      "enabled" : true,
+      "id" : "8940D18A-34DC-4D06-A92F-D49FB70C31CD",
+      "kind" : "plot2D",
+      "source" : "y=a*sin(x)",
+      "style" : {
+        "color" : "#D34A2C",
+        "lineWidth" : 2.6,
+        "opacity" : 1
+      },
+      "title" : ""
+    },
+    {
+      "enabled" : true,
+      "id" : "AA89588C-04A8-4F44-9B16-4786B7E0CA0D",
+      "kind" : "plot2D",
+      "source" : "y=cos(x)",
+      "style" : {
+        "color" : "#00866E",
+        "lineWidth" : 2.6,
+        "opacity" : 1
+      },
+      "title" : ""
+    }
+  ],
+  "id" : "07B3C25E-E083-49A0-B22F-301CD0AEF71D",
+  "mode" : "learning",
+  "revision" : "671B2764-FBE9-423F-BF32-E8DDF96259E9",
+  "schemaVersion" : 1,
+  "settings" : {
+    "angleMode" : "radians",
+    "precision" : 15,
+    "showGrid" : true,
+    "xMax" : 8,
+    "xMin" : -8,
+    "yMax" : 4,
+    "yMin" : -4,
+    "zMax" : 10,
+    "zMin" : -10
+  },
+  "title" : "参数与振幅",
+  "variables" : {
+
+  }
+}

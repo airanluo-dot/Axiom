@@ -83,6 +83,16 @@ jobs:
         with:
           path: .windows/downloads/Swift-6.4.4-x64.exe
           key: swift-x64-6.4.4
+      - name: Compile C++/WinRT XAML and self-contained WinUI desktop
+        if: always() && !cancelled()
+        shell: pwsh
+        run: ./Windows/Build/Desktop.ps1
+      - name: Assemble the actual Windows window and offline engine
+        shell: pwsh
+        run: ./Windows/Build/Assemble.ps1
+      - name: Launch in the interactive Windows session and capture the window
+        shell: pwsh
+        run: ./Windows/Tests/Window.ps1
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:

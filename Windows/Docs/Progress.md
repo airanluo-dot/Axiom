@@ -63,3 +63,17 @@ Build 83 的窗口通过私有 stdin/stdout 启动同包的 bin/axiom.exe studio
 新窗口会话已在 Linux Debug 通过 50 次往返，涵盖外部并发修改、表格、点拖动、动态圆和三维曲面相机。
 运行 python3 Windows/Tests/studio.py --bin .build/debug --out .windows/reports 可重现。
 下一次在 Windows Release 产物上重复，再验证原生窗口与此通道的交互。
+
+## Release 引擎与首次窗口编译
+
+[Windows x64 Release 53056772552](https://github.com/airanluo-dot/Axiom/actions/runs/53056772552)
+对应 [9ff20dd](https://github.com/airanluo-dot/Axiom/commit/9ff20dd41f32c1fc04f7b748a75942d699703501)。
+[原件](Evidence/Port1/studio83.zip) 中 EngineResults、StudioResults 的 passed 都为 true。
+StudioResults 记录 50 次请求，包括预期被拒的操作。三维曲面生成 1331.70 ms，相机旋转 8.14 ms，
+保存 13.62 ms。这些数据来自一轮 Windows 运行器上的进程通道，不含渲染，不能作为用户电脑的性能承诺。
+
+Windows/Desktop 在 Visual Studio MSBuild 下编译 WinUI 3 C++/WinRT 项目，Windows App SDK 以
+[自包含](https://learn.microsoft.com/en-us/windows/apps/package-and-deploy/self-contained-deploy/deploy-self-contained-apps)
+方式部署。Windows/Build/Desktop.ps1 校验依赖和 PE 版本，Assemble.ps1 将两个 Swift 工具放入 bin，
+Windows/Tests/Window.ps1 从真实桌面捕获窗口。初次窗口提交前仅验证了 XAML、项目 XML、CI 定义和
+Windows/Examples/prepare.py 生成的 5 份可编辑示例。窗口是否通过以对应 Windows 构建、截图和操作为准。
