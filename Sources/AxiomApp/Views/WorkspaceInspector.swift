@@ -242,25 +242,25 @@ struct WorkspaceInspector: View {
                         Text(NativePlotMemberID.componentLabel(member.path)).font(.caption).foregroundStyle(.secondary)
                     }
                     if let geometry = member.geometry {
-                        LabeledContent("类型", value: NativePlotWorkflow.statisticalTitle(geometry.source.kind, bilingual: bilingual))
-                        LabeledContent("观测值", value: String(geometry.source.data.count))
+                        statisticRow("类型", value: NativePlotWorkflow.statisticalTitle(geometry.source.kind, bilingual: bilingual), id: "kind")
+                        statisticRow("观测值", value: String(geometry.source.data.count), id: "count")
                         if let histogram = geometry.chart.histogram {
-                            LabeledContent("分组数", value: String(histogram.bins.count))
-                            LabeledContent("组距", value: statisticNumber(histogram.binWidth))
-                            LabeledContent("纵轴", value: histogram.scale == .count ? "频数" :
-                                histogram.scale == .relative ? "相对频率" : "概率密度")
+                            statisticRow("分组数", value: String(histogram.bins.count), id: "binCount")
+                            statisticRow("组距", value: statisticNumber(histogram.binWidth), id: "binWidth")
+                            statisticRow("纵轴", value: histogram.scale == .count ? "频数" :
+                                histogram.scale == .relative ? "相对频率" : "概率密度", id: "scale")
                         }
                         if let dots = geometry.chart.dotplot {
-                            LabeledContent("组距", value: statisticNumber(dots.binWidth))
-                            LabeledContent("横坐标", value: dots.position == .exact ? "原始观测值" : "分组中心")
+                            statisticRow("组距", value: statisticNumber(dots.binWidth), id: "binWidth")
+                            statisticRow("横坐标", value: dots.position == .exact ? "原始观测值" : "分组中心", id: "position")
                         }
                         if let box = geometry.chart.boxplot {
-                            LabeledContent("第一四分位数", value: statisticNumber(box.firstQuartile))
-                            LabeledContent("中位数", value: statisticNumber(box.median))
-                            LabeledContent("第三四分位数", value: statisticNumber(box.thirdQuartile))
-                            LabeledContent("下须", value: statisticNumber(box.lowerWhisker))
-                            LabeledContent("上须", value: statisticNumber(box.upperWhisker))
-                            LabeledContent("离群值", value: String(box.identifiedOutlierCount))
+                            statisticRow("第一四分位数", value: statisticNumber(box.firstQuartile), id: "q1")
+                            statisticRow("中位数", value: statisticNumber(box.median), id: "median")
+                            statisticRow("第三四分位数", value: statisticNumber(box.thirdQuartile), id: "q3")
+                            statisticRow("下须", value: statisticNumber(box.lowerWhisker), id: "lowerWhisker")
+                            statisticRow("上须", value: statisticNumber(box.upperWhisker), id: "upperWhisker")
+                            statisticRow("离群值", value: String(box.identifiedOutlierCount), id: "outlierCount")
                         }
                     } else if let error = member.componentError {
                         Text(error.message).font(.caption).foregroundStyle(.secondary).textSelection(.enabled)
@@ -278,6 +278,14 @@ struct WorkspaceInspector: View {
             ForEach(Array(series.diagnostics.enumerated()), id: \.offset) { _, message in
                 Text(message).font(.caption).foregroundStyle(.secondary).textSelection(.enabled)
             }
+        }
+    }
+
+    private func statisticRow(_ title: String, value: String, id: String) -> some View {
+        LabeledContent {
+            Text(value).accessibilityIdentifier("workspace.analysis.statistical." + id)
+        } label: {
+            Text(title)
         }
     }
 

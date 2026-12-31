@@ -43,7 +43,7 @@ jobs:
           python3 script/build_native_math.py --check 2>&1 | tee artifacts/statistical-persistence/native-math-check.log
           python3 script/verify_swiftmath.py 2>&1 | tee artifacts/statistical-persistence/swiftmath-check.log
           python3 script/version.py
-          python3 -m py_compile script/test_statistical_plot_persistence_reference.py
+          python3 -m py_compile script/test_statistical_plot_persistence_reference.py script/test_statistical_plot_expressions_reference.py script/test_statistical_bin_edges_reference.py
           python3 script/sync_schemas.py
       - name: Preserve verified dependencies even if a mathematical assertion fails
         if: ${{ !cancelled() && steps.dependencies.outcome == 'success' && steps.native-cache.outputs.cache-hit != 'true' }}
@@ -55,7 +55,7 @@ jobs:
         id: identity
         if: ${{ !cancelled() && steps.dependencies.outcome == 'success' }}
         run: |
-          python3 - <<'PY'
+          python3 -u - <<'PY'
           import json, os, pathlib, platform, sys
           sys.path.insert(0, 'script')
           from test_formula_context_reference import git_metadata
@@ -70,6 +70,11 @@ jobs:
           pathlib.Path('artifacts/statistical-persistence/SourceIdentity.json').write_text(json.dumps(record, indent=2)+'\n')
           print(json.dumps(record))
           PY
+      - name: Parse selected macOS views without claiming SDK compilation
+        if: ${{ !cancelled() && steps.identity.outcome == 'success' }}
+        run: |
+          set -o pipefail
+          swiftc -frontend -parse -target arm64-apple-macosx27.0 Sources/AxiomApp/Views/StatisticalPlotSettingsView.swift Sources/AxiomApp/Views/WorkspaceInspector.swift Sources/AxiomApp/Views/Plot2DView.swift 2>&1 | tee artifacts/statistical-persistence/macos-syntax.log
       - name: Build actual CLI and MCP helpers
         id: helpers
         if: ${{ !cancelled() && steps.identity.outcome == 'success' }}
@@ -82,11 +87,66 @@ jobs:
         run: |
           set -o pipefail
           python3 script/test_statistical_plot_persistence_reference.py --output artifacts/statistical-persistence/ReferenceResults.json 2>&1 | tee artifacts/statistical-persistence/reference.log
+      - name: Replay the unchanged original 17-case checker from its recorded commit
+        if: ${{ !cancelled() && steps.helpers.outcome == 'success' }}
+        run: |
+          set -o pipefail
+          python3 -u - <<'PY' 2>&1 | tee artifacts/statistical-persistence/original-reference.log
+          import hashlib, os, pathlib, subprocess, sys
+          sys.path.insert(0, 'script')
+          from version import ROOT
+          source = subprocess.check_output(['git', '-c', 'safe.directory='+str(ROOT), '-C', str(ROOT),
+              'show', 'db9e540cb902ae8e7ae37ba210a61a56c48f70c9:script/test_statistical_plot_persistence_reference.py'])
+          expected = '7c0c77f30f8d0835e1e6213036f0eef7030e81a1b3ae2e3ee134d46d479dbfef'
+          if hashlib.sha256(source).hexdigest() != expected:
+              raise SystemExit('Original checker bytes differ from the retained failed baseline')
+          script = ROOT/'artifacts/statistical-persistence/original_reference.py'
+          script.write_bytes(source)
+          environment = dict(os.environ, PYTHONPATH=str(ROOT/'script'))
+          result = subprocess.run([sys.executable, str(script), '--binary-dir', str(ROOT/'.build/debug'),
+              '--output', str(script.with_name('OriginalReferenceResults.json'))], cwd=ROOT, env=environment)
+          raise SystemExit(result.returncode)
+          PY
+      - name: Exercise saved options, shared colors and retained native adapters
+        if: ${{ !cancelled() && steps.helpers.outcome == 'success' }}
+        run: |
+          set -o pipefail
+          swift test --parallel --jobs 2 --filter 'StatisticalPlotConfigurationTests|StatisticalPlotPersistenceContractTests|StatisticalPlotPersistenceTests|NativeStatisticalSettingsTests|DocumentTests|StatisticalPlotTests|BoxPlotFencePrecisionTests|StatisticalBinEdgeTests|BinProjectionTests|StatisticalChartRenderingTests|StatisticalFenceRenderingTests|StatisticalPlotWorkspaceTests|TableChartTests|StatisticalPlotExpressionTests|NativeStatisticalPlotTests|NativePlotSeriesTests|NativeStudentPlotWorkflowTests|PlotColorTests|PlotParameterColorTests|FormatPreservationTests' --xunit-output artifacts/statistical-persistence/tests.xml 2>&1 | tee artifacts/statistical-persistence/swift-tests.log
+      - name: Preserve 27 original statistical expression cases
+        if: ${{ !cancelled() && steps.helpers.outcome == 'success' }}
+        run: |
+          set -o pipefail
+          python3 script/test_statistical_plot_expressions_reference.py --binary-dir .build/debug --output artifacts/statistical-persistence/ExpressionResults.json 2>&1 | tee artifacts/statistical-persistence/expressions.log
+      - name: Preserve 36 original binary64 bin-edge cases
+        if: ${{ !cancelled() && steps.helpers.outcome == 'success' }}
+        run: |
+          set -o pipefail
+          python3 script/test_statistical_bin_edges_reference.py --binary-dir .build/debug --output artifacts/statistical-persistence/BinEdgeResults.json 2>&1 | tee artifacts/statistical-persistence/bin-edges.log
+      - name: Preserve 48 independent bin projection controls
+        if: ${{ !cancelled() && steps.helpers.outcome == 'success' }}
+        run: |
+          set -o pipefail
+          python3 script/test_statistical_bin_projection_reference.py --output artifacts/statistical-persistence/ProjectionResults.json 2>&1 | tee artifacts/statistical-persistence/projection.log
+      - name: Preserve the original lazy-control suite
+        if: ${{ !cancelled() && steps.helpers.outcome == 'success' }}
+        run: |
+          set -o pipefail
+          python3 script/test_list_control_reference.py --binary-dir .build/debug --output artifacts/statistical-persistence/ListControlResults.json 2>&1 | tee artifacts/statistical-persistence/list-control.log
+      - name: Preserve the original box-fence suite
+        if: ${{ !cancelled() && steps.helpers.outcome == 'success' }}
+        run: |
+          set -o pipefail
+          python3 script/test_statistical_plot_fences_reference.py --binary-dir .build/debug --output artifacts/statistical-persistence/FenceResults.json 2>&1 | tee artifacts/statistical-persistence/fences.log
+      - name: Preserve editable-format and graph-export controls
+        if: ${{ !cancelled() && steps.helpers.outcome == 'success' }}
+        run: |
+          set -o pipefail
+          python3 script/test_format_roundtrip_reference.py --binary-dir .build/debug --output artifacts/statistical-persistence/FormatResults.json 2>&1 | tee artifacts/statistical-persistence/formats.log
       - name: Preserve actual responses independently of case success
         if: ${{ !cancelled() && steps.helpers.outcome == 'success' }}
         run: |
-          python3 - <<'PY'
-          import base64, json, pathlib
+          python3 -u - <<'PY'
+          import base64, json, pathlib, xml.etree.ElementTree as ET
           path = pathlib.Path('artifacts/statistical-persistence/ReferenceResults.json')
           raw = path.read_bytes()
           receipt = json.loads(raw)
@@ -97,6 +157,37 @@ jobs:
           for offset in range(0, len(encoded), 120):
               print(encoded[offset:offset+120])
           print('AXIOM_STAT_PERSIST_RECEIPT_END')
+          original = path.with_name('OriginalReferenceResults.json').read_bytes()
+          print('AXIOM_STAT_PERSIST_ORIGINAL_METADATA '+json.dumps({key: json.loads(original)[key] for key in (
+              'sourceCommit','caseCount','cliPassed','mcpPassed','verificationIssues','passed','scriptSHA256')}))
+          encoded = base64.b64encode(original).decode('ascii')
+          print('AXIOM_STAT_PERSIST_ORIGINAL_RECEIPT_BEGIN')
+          for offset in range(0, len(encoded), 120):
+              print(encoded[offset:offset+120])
+          print('AXIOM_STAT_PERSIST_ORIGINAL_RECEIPT_END')
+          for filename in ('ExpressionResults.json', 'BinEdgeResults.json', 'ProjectionResults.json',
+                           'ListControlResults.json', 'FenceResults.json', 'FormatResults.json'):
+              old = json.loads(path.with_name(filename).read_text())
+              summary = {key: old.get(key) for key in ('sourceCommit', 'caseCount', 'cliPassed',
+                  'mcpPassed', 'passedCases', 'passed', 'verificationIssues')}
+              if isinstance(old.get('protocols'), dict):
+                  summary['protocolPassedCases'] = {key: value.get('passedCases') for key, value in old['protocols'].items()}
+              print('AXIOM_STAT_PERSIST_CONTROL '+json.dumps(dict(file=filename, result=summary)))
+          xml = path.with_name('tests.xml')
+          if not xml.exists():
+              print('AXIOM_STAT_PERSIST_XCTEST_MISSING')
+              raise SystemExit(1)
+          cases = ET.parse(xml).getroot().findall('.//testcase')
+          groups = {}
+          for case in cases:
+              name = case.get('classname')
+              groups[name] = groups.get(name, 0) + 1
+          failures = [case.attrib for case in cases if any(case.find(tag) is not None for tag in ('failure','error','skipped'))]
+          print('AXIOM_STAT_PERSIST_XCTEST '+json.dumps(dict(count=len(cases), groups=groups, failedOrSkipped=failures)))
+          expected = {"AxiomDocumentTests.StatisticalPlotConfigurationTests":6,"AxiomAppTests.NativeStatisticalSettingsTests":4,"AxiomDocumentTests.DocumentTests":4,"AxiomNumericsTests.StatisticalPlotTests":8,"AxiomNumericsTests.BoxPlotFencePrecisionTests":8,"AxiomNumericsTests.StatisticalBinEdgeTests":4,"AxiomNumericsTests.BinProjectionTests":3,"AxiomAutomationTests.StatisticalChartRenderingTests":5,"AxiomAutomationTests.StatisticalFenceRenderingTests":2,"AxiomAutomationTests.StatisticalPlotWorkspaceTests":10,"AxiomAutomationTests.TableChartTests":3,"AxiomMathTests.StatisticalPlotExpressionTests":10,"AxiomAppTests.NativeStatisticalPlotTests":6,"AxiomAppTests.NativePlotSeriesTests":7,"AxiomAppTests.NativeStudentPlotWorkflowTests":7,"AxiomAutomationTests.PlotColorTests":6,"AxiomAutomationTests.PlotParameterColorTests":7,"AxiomAutomationTests.FormatPreservationTests":8,"AxiomAutomationTests.StatisticalPlotPersistenceContractTests":8,"AxiomAutomationTests.StatisticalPlotPersistenceTests":4}
+          if any(groups.get(name, 0) < count for name, count in expected.items()) or failures:
+              print('AXIOM_STAT_PERSIST_XCTEST_GATE_FAILED')
+              raise SystemExit(1)
           PY
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()

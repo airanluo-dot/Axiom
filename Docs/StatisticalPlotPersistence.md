@@ -46,6 +46,7 @@ must run on the authorized Apple Silicon environment. Physical acceptance and
 all 358 original final requirement states remain pending.
 
 Commands after checking the locked native dependencies and SwiftMath:
+
 - swift build --product axiom
 - swift build --product axiom-mcp
 - python3 script/test_statistical_plot_persistence_reference.py
@@ -65,3 +66,17 @@ stored viewports. The [combined results](Evidence/Cloud-StatisticalFiles66.json)
 include 17/17 checks in each helper, 12 generated SVGs and eight editable
 exports as well as the untouched failed inputs. The native settings still
 require window interaction on Mac.
+
+## Independent focused integration
+
+The original `db9e540` run completed with **0/17 per helper** and no verification-identity issue. The full 248743-byte receipt and 503276-byte job log are permanently saved as `StatisticalPlotPersistence-Before.*` at commit `3e6cd469b41a36874f7e144a948a474fb4888e5d`. That baseline contained real empty/default SVG failures and rejected the unknown saved option field; it was not a test setup failure.
+
+The current focused candidate inherits the complete `7eb6bee628b1bf4382f511b72743296cc3e4f353` cloud tree, including the original configuration/export implementation, the exact bin corrections, document-list registration, primitive block-ID forwarding, structured selection diagnostics and native point readout. It preserves the existing four persistence XCTest methods and adds six document, eight independent automation-contract and four native-adapter methods. Actual compilation and execution of this integration are pending.
+
+The cloud checker strengthened the ambiguous-source error case: it now checks CLI/MCP envelopes and the two exact conflicting field names. It did not change the 17 fixture entries or mathematical/SVG references. The focused job retains that stronger checker and separately replays the original checker bytes from `db9e540`, requiring SHA256 `7c0c77f30f8d0835e1e6213036f0eef7030e81a1b3ae2e3ee134d46d479dbfef`. Both receipts are preserved independently.
+
+New contract controls include omitted/partial defaults, unknown nested fields, exact source and option roundtrips, undo/redo, failed-save/export atomicity, selected block identity, replacement rather than merging of explicit request options, collapsed whisker palette order, lazy unselected data and cancellation. A callback counter also checks that color evaluation uses the already evaluated data definitions instead of creating a second workspace engine.
+
+Statistical summary values use ordinary system Text controls with identifiers under `workspace.analysis.statistical.`: `kind`, `count`, `binCount`, `binWidth`, `scale`, `position`, `q1`, `median`, `q3`, `lowerWhisker`, `upperWhisker`, `outlierCount`. No custom accessibility label or selectable-text modifier is attached to these values; the separate native point readout remains unchanged.
+
+The Linux job parses the macOS-only view source but does not type-check Apple SDK APIs, produce native PNG/PDF evidence or exercise a window. Those gates and real settings interaction remain pending for the main thread's combined Mac validation.
