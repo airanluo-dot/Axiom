@@ -10,9 +10,8 @@ The isolated branch is `codex/sturm-zero-root-solve-20261231`.
 The initial product source is `db1851c0ef4a4b7776a695a1b85d880fada6e07c`.
 The initial checkpoint adds seven XCTest methods, 22 fixed CLI/MCP cases,
 a test-only independent checker and a branch-limited Linux workflow.
-It does not change product source. No execution result is claimed at this
-checkpoint; the actual before run and complete original failures will be saved
-before any product repair.
+It does not change product source. The actual failing before run and complete
+original failures have now been retained below, before any product repair.
 
 ## Defect and existing implementation boundary
 
@@ -77,3 +76,27 @@ The dedicated receipt retains actual source/fingerprint, raw requests and
 responses, binary/resource SHA256, XCTest XML and fixed-file hashes. All
 independent failures remain failures. Linux evidence does not establish Darwin,
 native UI, all algebraic completeness or complete feature acceptance.
+
+
+## Actual before result
+
+The original product was executed in
+[run 52961776745](https://github.com/airanluo-dot/Axiom/actions/runs/52961776745),
+job 163976097863, source `24ad5d493bf14480c0a7e850ffb7939fd6371743`.
+The actual source identity records no product difference from db1851c0 and no
+worktree changes. Fingerprint:
+`ae1a457de31bd5a678a0b9fdfc456e9735521750dc3ba76572d23445c7406799`.
+
+The run failed: actual XML records 51 XCTest methods, 47 passed, four failed,
+zero skipped. The new seven account for three passes and four failures.
+CLI/MCP each pass 5/22, with no transport/verifier issue. The original 17/39/27
+references and all 44 selected old XCTest methods pass. In particular, the
+original positive quartic returns `undetermined`, `isComplete=false`;
+the actual higher-degree and positive-real-root controls retain their intended
+incomplete semantics.
+
+Permanent evidence: `Evidence/SturmZeroRootSolve-Before-Reference.json`,
+`Evidence/SturmZeroRootSolve-Before-Validation.json`,
+`Evidence/SturmZeroRootSolve-Before-Tests.xml`,
+`Evidence/SturmZeroRootSolve-Before-Summary.json` and the complete `SturmZeroRootSolve-Before.log`.
+This is a failing baseline, not a product repair or native result.

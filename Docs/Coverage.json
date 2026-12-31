@@ -4989,7 +4989,7 @@
       "module": "AxiomMath",
       "source": "Docs/ProductRequirements.md",
       "implementation": "partial",
-      "automatedVerification": "partial_pass",
+      "automatedVerification": "failed",
       "acceptance": "pending",
       "evidence": [
         {
@@ -5043,6 +5043,14 @@
           "build": 66,
           "record": "Docs/Evidence/Cloud-Native-d47f6f6.json",
           "scope": "Darwin 17 native polynomial solves per helper including the two original exact-root cases."
+        },
+        {
+          "sourceCommit": "24ad5d493bf14480c0a7e850ffb7939fd6371743",
+          "sourceFingerprint": "ae1a457de31bd5a678a0b9fdfc456e9735521750dc3ba76572d23445c7406799",
+          "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52961776745",
+          "testSource": "Tests/AxiomMathTests/SturmZeroRootSolveTests.swift",
+          "record": "Docs/Evidence/SturmZeroRootSolve-Before-Summary.json",
+          "scope": "Actual Linux unchanged-product baseline: 17 of the 22 new fixed cases fail through both helpers (5/22 pass); 4 of the 7 new XCTest methods fail. Original 44 selected XCTest and 17/39/27 CLI/MCP references pass. The existing solver cannot establish the newly tested zero-real-root factor proofs. This failed baseline is retained; native/full acceptance remains pending."
         }
       ]
     },
@@ -5395,7 +5403,7 @@
       "module": "AxiomMath",
       "source": "Docs/ProductRequirements.md",
       "implementation": "partial",
-      "automatedVerification": "partial_pass",
+      "automatedVerification": "failed",
       "acceptance": "pending",
       "evidence": [
         {
@@ -5416,6 +5424,14 @@
           "sourceFingerprint": "8e262dbbf175079ae3e1b9a938c965103a139b08f75eb30879b4a0e95f6d2fb7",
           "record": "Docs/Evidence/Cloud-PolynomialExclusions.json",
           "scope": "Close or identically displayed roots are now separated algebraically. Original rational bounds, exact quadratic exclusions, scoped variables, unselected branches and incomplete higher-degree branches have distinct checks. A clean rebuild passed all 87 focused XCTest methods and both real helpers passed 39 exclusion cases and all 17 earlier native solver cases."
+        },
+        {
+          "sourceCommit": "24ad5d493bf14480c0a7e850ffb7939fd6371743",
+          "sourceFingerprint": "ae1a457de31bd5a678a0b9fdfc456e9735521750dc3ba76572d23445c7406799",
+          "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52961776745",
+          "testSource": "Tests/AxiomMathTests/SturmZeroRootSolveTests.swift",
+          "record": "Docs/Evidence/SturmZeroRootSolve-Before-Summary.json",
+          "scope": "Actual Linux unchanged-product baseline: 17 of the 22 new fixed cases fail through both helpers (5/22 pass); 4 of the 7 new XCTest methods fail. Original 44 selected XCTest and 17/39/27 CLI/MCP references pass. The existing solver cannot establish the newly tested zero-real-root factor proofs. This failed baseline is retained; native/full acceptance remains pending."
         }
       ]
     },
