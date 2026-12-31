@@ -114,4 +114,33 @@ final class WorkspaceWindowSizingTests: XCTestCase {
             previous = size.height
         }
     }
+
+    func testCompactFormulaEditorSharesSpaceWithTheGraphAndItsDiagnostics() {
+        // Build 80 AX, in points. The content started at y=117, the
+        // plot surface at 349 and the window ended at 674. The graph
+        // toolbar plus divider took 32 and the sampling notice took 26.
+        let contentHeight = CGFloat(674 - 117)
+        let remaining = contentHeight - WorkspaceWindowSizing.formulaEditorHeight(in: contentHeight) - 32 - 26
+        XCTAssertGreaterThanOrEqual(remaining, 310)
+        let start = WorkspaceWindowSizing.initialDocumentSize(in: CGSize(width: 1024, height: 674))
+        let proposedContent = start.height - 52
+        let editor = WorkspaceWindowSizing.formulaEditorHeight(in: proposedContent)
+        XCTAssertGreaterThanOrEqual(proposedContent - editor - 32 - 26, 310)
+        XCTAssertGreaterThanOrEqual(editor, 180)
+    }
+
+    func testFormulaEditorAdaptsContinuouslyWithinItsCompactAndDesktopLimits() {
+        var previous: CGFloat = 0
+        for h in stride(from: CGFloat(480), through: 900, by: 1) {
+            let editor = WorkspaceWindowSizing.formulaEditorHeight(in: h)
+            XCTAssertGreaterThanOrEqual(editor, 180)
+            XCTAssertLessThanOrEqual(editor, 200)
+            XCTAssertGreaterThanOrEqual(editor, previous)
+            if previous > 0 { XCTAssertLessThanOrEqual(editor - previous, 1) }
+            previous = editor
+        }
+        XCTAssertLessThan(WorkspaceWindowSizing.formulaEditorHeight(in: 540),
+                          WorkspaceWindowSizing.formulaEditorHeight(in: 680))
+        XCTAssertEqual(WorkspaceWindowSizing.formulaEditorHeight(in: 820), 200)
+    }
 }

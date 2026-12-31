@@ -1,5 +1,19 @@
 # Axiom development continuation
 
+## Build 81 · 在紧凑窗口内保留图形与编辑空间
+
+分支 `codex/mac-canvas-space-20270101`，基于 Build 80 发布后开发源码 `9fed820`，
+含 [Build 80 的原始失败](Evidence/MacWindow80/Integrated/PR6/CanvasFailure.json)。
+调整绘图页公式卡片间距与两维、三维画布上方编辑器的可用高度。保留滑块、提示条、源输入、
+检查器以及所有原生用例。工作区的文档、求值和绘图算法不变。
+
+[本地原件](Evidence/MacWindow81/LocalChecks.json)中，原高度规则未通过两项新增检查。
+修改后 62 项重点 XCTest、5 项重点 Swift Testing 通过，全部 1,626 项 XCTest 和 75 项 Swift Testing 通过。
+学生文档双向互读、每端 17 项统计持久化验证通过。用 `swift test --parallel --filter WorkspaceWindowSizingTests`
+复核尺寸计算。保留同源 Mac 的独立屏幕、画布和 Finder 结果，未用本地布局计算代替实际 UI。
+
+Build 81 只用于验证修复。[公开 Beta 1](Evidence/Release-0.1.0-beta.1/README.md)仍为 Build 79。
+
 ## Build 80 · 原生画布回归
 
 [PR 6 的原始记录](Evidence/MacWindow80/Integrated/PR6/CanvasFailure.json)

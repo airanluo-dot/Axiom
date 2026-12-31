@@ -4,9 +4,15 @@ enum WorkspaceWindowSizing {
     /// Leave room for the title bar and desktop on compact screens. The
     /// initial SwiftUI content proposal precedes final AppKit window layout.
     static func initialDocumentSize(in available: CGSize) -> CGSize {
-        let clearance = min(72, available.height * 0.1)
+        let clearance = min(56, available.height * 0.1)
         return CGSize(width: min(1280, available.width),
                       height: min(820, (available.height - clearance).rounded(.down)))
+    }
+
+    /// On shorter displays, let the editor use about one third of the plot
+    /// column. The formula card scrolls independently of the graph.
+    static func formulaEditorHeight(in availableHeight: CGFloat) -> CGFloat {
+        min(200, max(180, (availableHeight / 3).rounded(.down)))
     }
 
     /// Restore only oversized dimensions. Manually placed or multi-display

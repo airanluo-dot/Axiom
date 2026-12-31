@@ -266,11 +266,7 @@ struct WorkspaceView: View {
         } else {
             switch activePresentation {
             case "2d":
-                VStack(spacing: 0) {
-                    if let block = selectedBlock, [.expression, .plot2D, .slider, .action].contains(block.kind) {
-                        compactEditor(block)
-                        Divider()
-                    }
+                graphPane(editable: [.expression, .plot2D, .slider, .action]) {
                     Plot2DView(workspace: workspace, setBounds: setBounds,
                         beginInteraction: { name in
                             stopActionTimer(); stopSliderAnimation()
@@ -286,11 +282,7 @@ struct WorkspaceView: View {
                         })
                 }
             case "3d":
-                VStack(spacing: 0) {
-                    if let block = selectedBlock, [.expression, .plot3D, .slider].contains(block.kind) {
-                        compactEditor(block)
-                        Divider()
-                    }
+                graphPane(editable: [.expression, .plot3D, .slider]) {
                     Plot3DView(workspace: workspace,
                         beginInteraction: { name in
                             stopActionTimer(); stopSliderAnimation()
@@ -454,7 +446,7 @@ struct WorkspaceView: View {
         }
     }
 
-    private func card(_ block: MathBlock) -> some View {
+    private func card(_ block: MathBlock, compact: Bool = false) -> some View {
         WorkspaceBlockCard(block: blockBinding(block.id), workspace: workspace, result: evaluation?.results[block.id],
                            showGraph: { presentation = $0; selectedID = block.id },
                            convertToPlot: { convertToPlot(block.id) }, runAction: performAction,
@@ -467,14 +459,28 @@ struct WorkspaceView: View {
                            toneCount: toneSession.selection.count(for: block.id),
                            toneMuted: toneSession.selection.isItemMuted(block.id),
                            toneGloballyMuted: toneSession.selection.isMuted,
-                           toggleTone: { toneSession.toggleItem(block.id) })
+                           toggleTone: { toneSession.toggleItem(block.id) }, compactLayout: compact)
     }
 
-    private func compactEditor(_ block: MathBlock) -> some View {
-        // Each selected block owns its editor, composition and undo state.
-        // Keep a useful graph area on short laptop and split-view windows.
-        ScrollView { card(block).padding(.horizontal, 12).padding(.vertical, 6).id(block.id) }
-            .frame(maxHeight: block.kind == .slider ? 340 : 200)
+    private func graphPane<Graph: View>(editable: [BlockKind], @ViewBuilder plot: () -> Graph) -> some View {
+        let graph = plot()
+        return GeometryReader { column in
+            VStack(spacing: 0) {
+                if let block = selectedBlock, editable.contains(block.kind) {
+                    let height = WorkspaceWindowSizing.formulaEditorHeight(in: column.size.height)
+                    // The selected block keeps its own composition and undo state.
+                    ScrollView {
+                        card(block, compact: block.kind != .slider)
+                            .padding(.horizontal, 12)
+                            .padding(.vertical, block.kind == .slider ? 6 : 4)
+                            .id(block.id)
+                    }
+                    .frame(maxHeight: block.kind == .slider ? 340 : height)
+                    Divider()
+                }
+                graph
+            }
+        }
     }
 
     private func blockBinding(_ id: UUID) -> Binding<MathBlock> {

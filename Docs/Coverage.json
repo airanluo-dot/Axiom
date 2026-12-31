@@ -11397,30 +11397,27 @@
     }
   ],
   "developmentCheckpoint": {
-    "build": 80,
-    "branch": "main",
-    "implementationParent": "6f99a8b582b44e4882aaff1cc8179e46ddf423d8",
-    "sourceFingerprint": "1e0b58fcd5cc9673cca77b4ecc8c19a46bb2b63adb53f85f7347a13468a70182",
-    "verificationRecord": "Docs/Evidence/MacWindow80/LocalChecks.json",
-    "validation": "Linux worktree: 1624 XCTest, 75 Swift Testing, student readback both directions, statistical persistence 17/17 per helper inside the required workspace. Before/after and out-of-root refusal preserved.",
-    "ciStatus": "Both Mac packaging, protocol and math checks passed. PR 6 failed at a 299-point-high canvas. No genuine UI document was saved in that test and the subsequent Finder test could not run.",
-    "releaseStatus": "Beta 1 remains the immutable Build 79 prerelease. Build 80 is a later unreleased workspace fix. No tag or installer update.",
+    "build": 81,
+    "branch": "codex/mac-canvas-space-20270101",
+    "implementationParent": "3967398653f4b74f589ca7d15760370cb694834c",
+    "sourceFingerprint": "060b4764d6f23a61aa9ea9907af12864d28cd856eeaa3d3d60cf4477b8b65078",
+    "verificationRecord": "Docs/Evidence/MacWindow81/LocalChecks.json",
+    "validation": "Linux before commit: two new sizing tests failed with the old cap. 62 focused XCTest and 5 Swift Testing checks then passed, followed by 1626 XCTest and 75 Swift Testing and live student and statistical checks.",
+    "ciStatus": "The actual Mac canvas frame and inspector still need the new hosted workflow. Existing UI assertions are unchanged.",
+    "releaseStatus": "The public beta is Build 79. Build 81 is a later unreleased workspace correction, with no change to the release or tag.",
     "previousSource": {
-      "releaseCommit": "8b0f7b661115c3edeaa414a35258e39d5206b66d",
-      "releaseTag": "v0.1.0-beta.1",
-      "sourceTree": "51bfe393db263fc0eed93e79193fed69d1d0c1af",
-      "sourceFingerprint": "be041290479d6000b82636229ce659f5bf7f413ac369b8de4057e25b4faf0b4b",
-      "releasePublishedAt": "2026-12-31T18:15:55Z",
-      "mainCI": "https://github.com/airanluo-dot/Axiom/actions/runs/53010824772",
-      "prCI": "https://github.com/airanluo-dot/Axiom/actions/runs/53009236364",
-      "ciStatus": "The official workflow succeeded. Both hosted integration runs failed the first histogram inspector containment check by 3 points. Both independently passed Finder double-click and the student save/reopen checks. No physical Mac acceptance claimed.",
-      "validation": "Linux 61 local commands, 1622 XCTest, 75 Swift Testing, 78 protocol suites, 24 optimized groups. Actual helper copies also passed 560 requests per adapter and configuration.",
-      "localReceipt": "Docs/Evidence/Cloud-Verification79/Cloud-clean79-Results.json",
-      "verificationRecord": "Docs/Evidence/Release-0.1.0-beta.1/README.md",
+      "implementationCommit": "ae44107f60e14a139e5fc8095d6b86904bcb4c93",
+      "sourceFingerprint": "1e0b58fcd5cc9673cca77b4ecc8c19a46bb2b63adb53f85f7347a13468a70182",
+      "mergedSource": "9fed82058d1fa98ced718ecdcdc037392633087e",
+      "sourceTree": "91523fcfe8f65234f7943396ee0fbde884c61c75",
+      "ciStatus": "Both Mac packaging, protocol and math checks passed. PR 6 failed at a 299-point-high canvas. No genuine UI document was saved in that test and the subsequent Finder test could not run.",
       "nativeRecords": [
-        "Docs/Evidence/Cloud-Verification79/NativeUISelection.json",
-        "Docs/Evidence/Main-8b0f7b6/NativeUISelection.json"
-      ]
+        "Docs/Evidence/MacWindow80/Integrated/PR6/SourceIndex.json",
+        "Docs/Evidence/MacWindow80/Integrated/Main/SourceIndex.json"
+      ],
+      "prCI": "https://github.com/airanluo-dot/Axiom/actions/runs/53019964997",
+      "mainCI": "https://github.com/airanluo-dot/Axiom/actions/runs/53022948448",
+      "localReceipt": "Docs/Evidence/MacWindow80/Integrated/Cloud-verified80-Results.json"
     },
     "continuation": "Docs/DevelopmentProgress.md",
     "publicationPolicy": "beta-trial",
@@ -11466,7 +11463,7 @@
     },
     "priorFinderRouting": "Docs/Evidence/Cloud-Verification74/MainLayoutAndRouting.json",
     "featureAndPhysicalAcceptanceRequired": false,
-    "localReceipt": "Docs/Evidence/MacWindow80/Integrated/Cloud-verified80-Results.json",
+    "localReceipt": "Docs/Evidence/MacWindow81/LocalChecks.json",
     "previousHostedPackage": "Docs/Evidence/Cloud-Verification77/HostedVerification.json",
     "releaseCommit": "8b0f7b661115c3edeaa414a35258e39d5206b66d",
     "releaseID": 505694341,
@@ -11475,18 +11472,6 @@
     "releasePublishedAt": "2026-12-31T18:15:55Z",
     "releaseWorkflow": "https://github.com/airanluo-dot/Axiom/actions/runs/53012295730",
     "publicEvidence": "Docs/Evidence/Release-0.1.0-beta.1/Readback.json",
-    "verificationBranch": "codex/mac-window-evidence-20270101",
-    "independentRecognition": "https://github.com/airanluo-dot/Axiom/actions/runs/53010824778",
-    "mergedSource": "9fed82058d1fa98ced718ecdcdc037392633087e",
-    "implementationCommit": "ae44107f60e14a139e5fc8095d6b86904bcb4c93",
-    "sourceTree": "91523fcfe8f65234f7943396ee0fbde884c61c75",
-    "pullRequest": "https://github.com/airanluo-dot/Axiom/pull/6",
-    "prMerge": "3effe6e32eb9f82dff0cad13c9a8546aee8b44e0",
-    "prCI": "https://github.com/airanluo-dot/Axiom/actions/runs/53019964997",
-    "mainCI": "https://github.com/airanluo-dot/Axiom/actions/runs/53022948448",
-    "nativeRecords": [
-      "Docs/Evidence/MacWindow80/Integrated/PR6/SourceIndex.json",
-      "Docs/Evidence/MacWindow80/Integrated/Main/SourceIndex.json"
-    ]
+    "independentRecognition": "https://github.com/airanluo-dot/Axiom/actions/runs/53010824778"
   }
 }

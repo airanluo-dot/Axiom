@@ -41,6 +41,7 @@ struct WorkspaceBlockCard: View {
     var toneMuted: Bool = true
     var toneGloballyMuted: Bool = true
     var toggleTone: () -> Void = {}
+    var compactLayout: Bool = false
     private enum ExplanationOutcome {
         case suggestion(String)
         case failure(String)
@@ -59,7 +60,7 @@ struct WorkspaceBlockCard: View {
     }
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 12) {
+        VStack(alignment: .leading, spacing: compactLayout ? 6 : 12) {
             HStack {
                 Image(systemName: block.kind.symbol).foregroundStyle(Color(axiomHex: block.style.color))
                 // Some keyboards commit canonically equivalent CJK forms
@@ -143,7 +144,8 @@ struct WorkspaceBlockCard: View {
                 }
             }
         }
-        .padding(16)
+        .padding(.horizontal, 16)
+        .padding(.vertical, compactLayout ? 8 : 16)
         .frame(maxWidth: .infinity, alignment: .leading)
         .background {
             WorkspaceCardBackground(reduceTransparency: reduceTransparency, increasedContrast: contrast == .increased)
