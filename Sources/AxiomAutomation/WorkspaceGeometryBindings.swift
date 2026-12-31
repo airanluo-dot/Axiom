@@ -170,7 +170,11 @@ enum WorkspaceGeometryBindings {
         func call(_ name: String, _ arguments: [String]) -> String { "builtin(" + name.lowercased() + (arguments.isEmpty ? "" : "," + arguments.joined(separator: ",")) + ")" }
         func number(_ value: Double) throws -> String {
             guard value.isFinite else { throw AutomationError.invalidArgument("Stored geometry coordinates/parameters must be finite") }
-            return call("real", [String(value)])
+            // real(exact) intentionally preserves a rational. Stored document
+            // doubles need the explicit binary64 boundary already used by
+            // WorkspaceActions.literal, including the sign of zero.
+            let positive = call("real", [call("complex", [String(abs(value)), "0"])])
+            return value.sign == .minus ? "-(" + positive + ")" : positive
         }
         func parameter(_ key: String, _ value: Double, radians: Bool = false) throws -> String {
             used.insert(key)

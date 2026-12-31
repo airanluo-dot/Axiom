@@ -97,7 +97,22 @@ public struct GeometryLine: Codable, Equatable, Sendable {
         let c = try ((x - u)*(x + u) + (y - v)*(y + v)).divided(by: 2)
         return try Self(normalX: u - x, normalY: v - y, constant: c)
     }
-    public func signedDistance(to point: GeometryPoint) -> Double { a * point.x + b * point.y + c }
+    /// Throwing measurement for consumers that must distinguish an
+    /// unrepresentable nonzero distance from an exactly satisfied line.
+    public func checkedSignedDistance(to point: GeometryPoint) throws -> Double {
+        guard point.isFinite else { throw GeometryError.invalid("A line distance requires a finite point.") }
+        let exact = try Rational(exactBinary64: a) * Rational(exactBinary64: point.x)
+            + Rational(exactBinary64: b) * Rational(exactBinary64: point.y)
+            + Rational(exactBinary64: c)
+        let value = try exact.roundedBinary64()
+        guard value.isFinite, value != 0 || exact.isZero else {
+            throw MathError.resourceLimit("The nonzero line distance is outside binary64 range")
+        }
+        return value
+    }
+    public func signedDistance(to point: GeometryPoint) -> Double {
+        (try? checkedSignedDistance(to: point)) ?? .nan
+    }
     public func projection(of point: GeometryPoint) -> GeometryPoint { point - GeometryPoint(x: a, y: b) * signedDistance(to: point) }
     public var origin: GeometryPoint { GeometryPoint(x: -a * c, y: -b * c) }
     public var direction: GeometryPoint { GeometryPoint(x: -b, y: a) }
@@ -107,7 +122,28 @@ public struct GeometrySegment: Codable, Equatable, Sendable {
     public var end: GeometryPoint
     public init(start: GeometryPoint, end: GeometryPoint) { self.start = start; self.end = end }
     public var length: Double { start.distance(to: end) }
-    public func point(at parameter: Double) -> GeometryPoint { start * (1 - parameter) + end * parameter }
+    public func interpolated(at parameter: Double) throws -> GeometryPoint {
+        guard start.isFinite, end.isFinite, parameter.isFinite else {
+            throw GeometryError.invalid("Segment interpolation requires finite coordinates and parameter.")
+        }
+        // Preserve endpoint and constant-axis signed zeros while the shared
+        // kernel performs the actual coordinate arithmetic and range checks.
+        if parameter == 0 { return start }
+        if parameter == 1 { return end }
+        let segment = try MathSegment(start: start.mathPoint, end: end.mathPoint)
+        var value = try GeometryPoint(projecting: segment.interpolated(at: .real(parameter)))
+        if start.x == 0, start.x.bitPattern == end.x.bitPattern { value.x = start.x }
+        if start.y == 0, start.y.bitPattern == end.y.bitPattern { value.y = start.y }
+        return value
+    }
+    public func point(at parameter: Double) -> GeometryPoint {
+        (try? interpolated(at: parameter)) ?? GeometryPoint(x: .nan, y: .nan)
+    }
+    public func closestParameter(to point: GeometryPoint) throws -> Double {
+        guard start != end else { throw GeometryError.invalid("Cannot drag a glider on a zero-length segment.") }
+        return try MathSegment(start: start.mathPoint, end: end.mathPoint)
+            .closestParameter(to: point.mathPoint).requireReal()
+    }
 }
 public struct GeometryRay: Codable, Equatable, Sendable {
     public let origin: GeometryPoint

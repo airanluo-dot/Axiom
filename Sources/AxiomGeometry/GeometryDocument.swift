@@ -160,7 +160,7 @@ public struct GeometryDocument: Codable, Equatable, Sendable {
             case .pointOnSegment(let source, let parameter):
                 guard case .segment(let s) = try resolve(source) else { throw GeometryError.wrongType(source) }
                 guard parameter.isFinite, parameter >= 0, parameter <= 1 else { throw GeometryError.invalid("A segment glider parameter must be between zero and one.") }
-                value = .point(s.point(at: parameter))
+                value = .point(try s.interpolated(at: parameter))
             case .pointOnCircle(let source, let angle):
                 guard angle.isFinite else { throw GeometryError.invalid("A glider angle must be finite.") }; value = .point(try circle(source).point(at: angle))
             case .pointOnConic(let source, let parameter, let branch):
@@ -210,10 +210,8 @@ public struct GeometryDocument: Codable, Equatable, Sendable {
             updated.nodes[index].construction = .pointOnLine(line: source, parameter: (newPosition - line.origin).dot(line.direction))
         case .pointOnSegment(let source, _):
             guard case .segment(let segment)? = values[source] else { throw GeometryError.wrongType(source) }
-            let direction = segment.end - segment.start
-            guard direction.length > 0 else { throw GeometryError.invalid("Cannot drag a glider on a zero-length segment.") }
-            let parameter = (newPosition - segment.start).dot(direction) / direction.dot(direction)
-            updated.nodes[index].construction = .pointOnSegment(segment: source, parameter: min(1, max(0, parameter)))
+            let parameter = try segment.closestParameter(to: newPosition)
+            updated.nodes[index].construction = .pointOnSegment(segment: source, parameter: parameter)
         case .pointOnCircle(let source, _):
             guard case .circle(let circle)? = values[source] else { throw GeometryError.wrongType(source) }
             updated.nodes[index].construction = .pointOnCircle(circle: source, angle: atan2(newPosition.y - circle.center.y, newPosition.x - circle.center.x))
@@ -311,7 +309,7 @@ public struct GeometryDocument: Codable, Equatable, Sendable {
                 try lengthDifference(point(a), point(b), origin, .init(x: value, y: 0))
             case .horizontal(let a, let b): residuals.append(try point(a).y - point(b).y)
             case .vertical(let a, let b): residuals.append(try point(a).x - point(b).x)
-            case .pointOnLine(let id, let source): residuals.append(try line(source).signedDistance(to: point(id)))
+            case .pointOnLine(let id, let source): residuals.append(try line(source).checkedSignedDistance(to: point(id)))
             case .pointOnCircle(let id, let source):
                 guard case .circle(let circle)? = scene[source] else { throw GeometryError.wrongType(source) }
                 guard circle.radius.isFinite, circle.radius >= 0 else {

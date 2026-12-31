@@ -133,9 +133,7 @@ enum GeometryFunctions {
                 guard a.count == 2 else { throw MathError.functionArity(name, expected: "two arguments for a segment", actual: a.count) }
                 let t = try SpatialMath.rational(a[1])
                 guard t >= 0, t <= 1 else { throw MathError.domain("A segment glider parameter must be in [0,1]") }
-                let delta = try SpatialMath.differences(segment.end, segment.start)
-                let start = try segment.start.coordinates.map(SpatialMath.rational)
-                return .point(try SpatialMath.point(zip(start, delta).map { $0 + $1 * t }, exact: segment.isExact && a[1].isExact))
+                return .point(try segment.interpolated(at: a[1]))
             }
             if let ray = a[0].geometryValue, ray.kind == .ray {
                 guard a.count == 2 else { throw MathError.functionArity(name, expected: "two arguments for a ray", actual: a.count) }

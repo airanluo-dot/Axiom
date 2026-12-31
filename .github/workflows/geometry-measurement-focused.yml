@@ -5,8 +5,11 @@ on:
     paths:
       - 'Sources/**'
       - 'Tests/AxiomGeometryTests/**'
+      - 'Tests/AxiomAutomationTests/GeometryBinary64BridgeTests.swift'
       - 'script/test_geometry_measurement_reference.py'
       - 'script/test_geometry_constraint_residual_reference.py'
+      - 'script/test_geometry_linear_projection_reference.py'
+      - 'Docs/ValidationCases/GeometryLinearProjectionRange.json'
       - 'Docs/ValidationCases/GeometryConstraintResiduals.json'
       - 'Docs/ValidationCases/GeometryMeasurementRange.json'
       - 'ThirdParty/**'
@@ -66,7 +69,7 @@ jobs:
           source = git_metadata("rev-parse", "HEAD")
           if not source or source != os.environ["GITHUB_SHA"]:
               raise SystemExit("Nonempty checkout SHA must match the workflow SHA")
-          base = "8f1bf0e810a7b8a49cba20dcc3123cb4a40ad3c5"
+          base = "1d6740d5e54e9373abd79550e0d99942327dfb6c"
           receipt = {
               "schemaVersion": 1,
               "recordedAtUTC": datetime.datetime.now(datetime.timezone.utc).isoformat(),
@@ -87,7 +90,7 @@ jobs:
         if: ${{ !cancelled() && steps.dependencies.outcome == 'success' && steps.identity.outcome == 'success' }}
         run: |
           set -o pipefail
-          swift test --parallel --filter 'GeometryMeasurementRangeTests|GeometryTests' --xunit-output artifacts/geometry-measurement/tests.xml 2>&1 | tee artifacts/geometry-measurement/swift-tests.log
+          swift test --parallel --filter 'GeometryMeasurementRangeTests|GeometryTests|GeometryBindingTests|GeometryBinary64BridgeTests|GeometryProjectionOperationTests|ElementaryGeometryOperationTests|ArcGeometryOperationTests' --xunit-output artifacts/geometry-measurement/tests.xml 2>&1 | tee artifacts/geometry-measurement/swift-tests.log
       - name: Build actual CLI and MCP independently of test failures
         id: helpers
         if: ${{ !cancelled() && steps.dependencies.outcome == 'success' && steps.identity.outcome == 'success' }}
@@ -105,6 +108,11 @@ jobs:
         run: |
           set -o pipefail
           python3 script/test_geometry_constraint_residual_reference.py 2>&1 | tee artifacts/geometry-measurement/residual-reference.log
+      - name: Verify actual segment and line projection ranges
+        if: ${{ !cancelled() && steps.helpers.outcome == 'success' }}
+        run: |
+          set -o pipefail
+          python3 script/test_geometry_linear_projection_reference.py 2>&1 | tee artifacts/geometry-measurement/linear-reference.log
       - name: Verify existing planar geometry references independently
         if: ${{ !cancelled() && steps.helpers.outcome == 'success' }}
         run: |
@@ -128,7 +136,7 @@ jobs:
               print("END_GEOMETRY_XUNIT")
           else:
               summary["missingXCTestResults"] = True
-          for name in ["SourceIdentity.json", "ReferenceResults.json", "ResidualReferenceResults.json", "PlanarReferenceResults.json"]:
+          for name in ["SourceIdentity.json", "ReferenceResults.json", "ResidualReferenceResults.json", "LinearReferenceResults.json", "PlanarReferenceResults.json"]:
               path = root / name
               if path.exists():
                   payload = json.loads(path.read_text())

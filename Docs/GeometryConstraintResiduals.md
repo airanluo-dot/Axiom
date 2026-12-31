@@ -42,7 +42,7 @@ complete requirement acceptance.
 
 ## New original inputs
 
-The native constraint adapter currently computes a binary64 distance and then
+The original baseline native constraint adapter computed a binary64 distance and then
 subtracts its target/radius/other distance. For
 `(0,0)` and `(s,s*2^-30)`, the mathematical difference from length `s` is
 `s*(sqrt(1+2^-60)-1)`, which rounds to `s*2^-61` for the fixed cases.
@@ -54,7 +54,9 @@ Seven new XCTest methods retain those inputs at enormous, ordinary, small and
 subnormal-residual scales, both residual signs, encode/reopen, truly satisfied
 Pythagorean controls and an explicitly unrepresentable nonzero residual.
 Seventeen actual CLI/MCP requests recompute residuals from the returned
-document using independent 256-digit Decimal roots. They verify the original
+document using an independent reference. The original baseline used 256-digit
+Decimal roots; the later reference audit retains an exact Fraction numerator
+before evaluating the positive denominator, as recorded below. They verify the original
 tolerance and actual convergence, never substitute expected coordinates into
 the request or accept the product's own residual vector as a reference.
 
@@ -76,7 +78,7 @@ The three genuinely satisfied Pythagorean controls passed. Full original
 logs, source identity, XML and protocol replies remain under
 `Docs/Evidence/GeometryResidual-Baseline/`.
 
-## Targeted correction awaiting its own CI result
+## First targeted correction (historical source)
 
 `GeometryDocument.constraintResiduals` now forms displacement components and
 squared lengths from the exact binary64 input values with the existing GMP
@@ -168,3 +170,25 @@ residual comparisons (separate from the original 61 projection cases).
 The independent oracle forms rational squares and subtracts 1800-digit
 Decimal roots directly. No Mac, global nonlinear convergence or physical
 geometry claim follows from these fixtures.
+
+## Recorded passing follow-up and later integration
+
+[Run 52932522075](https://github.com/airanluo-dot/Axiom/actions/runs/52932522075)
+tested `8a1b2fb4d75f9e3524c425817424ed272f37a9a6`: 102/102 XCTest,
+20/20 range, 17/17 residual and 152/152 planar checks passed through each
+actual helper. Full logs and replies are saved in
+`Docs/Evidence/GeometryResidual-Passed/`.
+
+The cloud subsequently integrated the original-input PlanarLength boundary,
+local incident-edge scales, power-of-two residual scaling, and fused final
+trial-coordinate checks. These later additions are preserved in
+`3ba69337c3cac32e75a36e0bdb72b4ede0ddecd0`. Its
+[focused run 52934153851](https://github.com/airanluo-dot/Axiom/actions/runs/52934153851)
+still passed all 17 residual checks and four exact-numerator reference
+controls, while independently failing seven newly introduced linear-range
+checks. The new reference forms its square-difference numerator exactly with
+Python Fraction; positive Decimal roots only supply the denominator.
+Original tolerances and original 17 requests remain unchanged.
+See [linear projection evidence](GeometryLinearProjectionRange.md) for the
+remaining failure and correction. All original coverage IDs remain partial
+and pending full native acceptance.

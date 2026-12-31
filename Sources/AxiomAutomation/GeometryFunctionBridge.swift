@@ -45,7 +45,7 @@ public enum GeometryFunctionBridge {
                     result = ray.origin + ray.direction * parameter
                 case .segment(let segment), .vector(let segment):
                     guard (0...1).contains(parameter) else { throw GeometryError.invalid("A segment/vector glider parameter must be in [0,1]") }
-                    result = segment.point(at: parameter)
+                    result = try segment.interpolated(at: parameter)
                 case .circle(let circle): result = circle.point(at: parameter)
                 case .arc(let arc):
                     guard (0...1).contains(parameter) else { throw GeometryError.invalid("An arc glider parameter must be in [0,1]") }
@@ -57,7 +57,7 @@ public enum GeometryFunctionBridge {
                     guard (0...1).contains(parameter) else { throw GeometryError.invalid("A polygon glider parameter must be in [0,1]") }
                     let position = parameter * Double(edgeCount)
                     let index = min(edgeCount - 1, Int(position)), fraction = position - Double(index)
-                    result = GeometrySegment(start: vertices[index], end: vertices[(index + 1) % vertices.count]).point(at: fraction)
+                    result = try GeometrySegment(start: vertices[index], end: vertices[(index + 1) % vertices.count]).interpolated(at: fraction)
                 case .point(let point): result = point
                 case .angle: throw GeometryError.unsupported("An angle object is not a glider path; use its rays or an arc")
                 }
