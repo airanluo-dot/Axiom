@@ -25,3 +25,18 @@ Windows 仅使用现有仓库分支 `codex/windows-11-x64-20270101`，不改写 
 先在真实 Windows x64 作业上探测宿主、Swift 共享模块编译、原生库链接和 64 位整数边界。
 在 Linux 检查了 SwiftPM 清单、锁定包摘要、DLL 导入关系和 CI YAML。此处不声称 Windows 编译或界面已通过。
 运行入口为 `.github/workflows/windows.yml`。查看各作业的 `Axiom-win-*-<SHA>` 原件。
+
+## Windows 端首次真实执行
+
+[运行 53054278817](https://github.com/airanluo-dot/Axiom/actions/runs/53054278817) 对应
+`0dbab3662afd30aa0746b6a253e365c5bf1b0d0a`。
+[宿主](Evidence/Port1/host.json)是带交互式桌面的 Windows Server 2025 x64，系统版本 10.0.26100，
+Visual Studio 18.13.12503.80，屏幕 1024 × 768。没有声称在用户的 Windows 11 笔记本上运行。
+
+- Windows 原生桥接已构建，实际加载 50 个 C ABI 符号并完成 4 个有符号整数边界往返，见
+  [真实 DLL 摘要与符号](Evidence/Port1/math.json)及[原始构建记录](Evidence/Port1/native.zip)。
+- Swift 6.4.4 实际编译 AxiomAutomation 及其依赖，首次链接时由于两个作业为不同运行器，
+  找不到 `AxiomNative.lib`。[原始编译与链接记录](Evidence/Port1/swift.zip)已保留。
+  已合并构建目录并显式传递导入库路径。下一次重跑两种程序，复核文件移动后的 DLL 和 Mac 文档。
+- 共享 Linux 上 1,628 项 XCTest、75 项 Swift Testing 通过，首次 Windows 程序冒烟脚本也用 Linux 版本独立检查。
+  不把此结果作为 Windows 运行成绩。

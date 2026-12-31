@@ -13,7 +13,7 @@ on:
 permissions:
   contents: read
 jobs:
-  swift:
+  engine:
     runs-on: windows-2025
     timeout-minutes: 45
     steps:
@@ -21,26 +21,6 @@ jobs:
       - name: Inspect real x64 Windows and desktop
         shell: pwsh
         run: ./Windows/Build/Probe.ps1
-      - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830
-        with:
-          path: .windows/downloads/Swift-6.4.4-x64.exe
-          key: swift-x64-6.4.4
-      - name: Compile shared modules with official Windows Swift
-        shell: pwsh
-        run: ./Windows/Build/Compile.ps1
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
-        if: always()
-        with:
-          name: Axiom-win-swift-${{ github.sha }}
-          path: .windows/reports/
-          include-hidden-files: true
-          retention-days: 14
-
-  native:
-    runs-on: windows-2025
-    timeout-minutes: 45
-    steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
       - uses: msys2/setup-msys2@44f5200f40cc9c28b5d3fdc83540783f92d61f5e
         with:
           msystem: UCRT64
@@ -62,10 +42,27 @@ jobs:
           . ./Windows/Build/Host.ps1
           python -u Windows/Build/native.py 2>&1 | Tee-Object .windows/reports/native.log
           if ($LASTEXITCODE) { throw 'Windows native math build failed' }
+      - uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
+        id: swift
+        with:
+          path: .windows/downloads/Swift-6.4.4-x64.exe
+          key: swift-x64-6.4.4
+      - name: Link CLI and MCP against the verified import library
+        shell: pwsh
+        run: |
+          ./Windows/Build/Compile.ps1 -Configuration debug
+      - name: Check genuine CLI, MCP and the five Mac documents after relocation
+        shell: pwsh
+        run: python -u Windows/Tests/engine.py 2>&1 | Tee-Object .windows/reports/check.log
+      - uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
+        if: always() && steps.swift.outputs.cache-hit != 'true' && hashFiles('.windows/downloads/Swift-6.4.4-x64.exe') != ''
+        with:
+          path: .windows/downloads/Swift-6.4.4-x64.exe
+          key: swift-x64-6.4.4
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
-          name: Axiom-win-native-${{ github.sha }}
+          name: Axiom-win-engine-${{ github.sha }}
           path: .windows/reports/
           include-hidden-files: true
           retention-days: 14
