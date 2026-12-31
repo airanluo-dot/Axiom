@@ -1,5 +1,15 @@
 # Axiom development continuation
 
+## RestoredWidth73 on `codex/cloud-student-20261231`, build 73
+
+Parent `6991494bae9436f19ec3521953e1084077b88843`. The source fingerprint is
+`6cb94224a98a545a868fd64f251d5f5e0f86dcd0d8070439818e441dee2453e4`. [Results and commands](Evidence/Cloud-RestoredWidth73.json)
+and [raw outputs](Evidence/Cloud-RestoredWidth73.zip) are from Linux before the push.
+
+Earlier Mac recordings show an inspector-expanded document at width 1178 on a 1024-point display. A point document had grown to 1143. The later 70 run passed both original methods at width 1024. A document-local observer now constrains automatic oversized width, excluding live or user resizing, sheets, full screen and multi-display frames. Added four Linux frame tests. A first test found that CGRect.infinite uses finite sentinel components. Explicit infinite-rectangle rejection now passes the original controls.
+
+The [AppKit frame constraint](https://developer.apple.com/documentation/appkit/nswindow/constrainframerect(_:to:)) does not adjust width. Both original Finder cases selected the saved file, then failed to observe the packaged app in front. The independent test now records the default handler, expected registration, foreground category and Axiom process counts before and after the same double-click. It does not change associations. The 37 evidence controls passed. Actual Mac behavior is pending the combined native run.
+
 ## ComplexRREF73 on `codex/cloud-computation-20261231`, build 73
 
 Parent `e295924ce906c6a009cf00039463c8396dc9bf62`. The source fingerprint is

@@ -1,0 +1,205 @@
+{
+  "schemaVersion": 1,
+  "recordedUTC": "2026-12-31T15:39:07.480887+00:00",
+  "version": {
+    "major": 0,
+    "minor": 1,
+    "patch": 0,
+    "prerelease": [
+      "beta",
+      "1"
+    ],
+    "build": 73,
+    "product": "Axiom",
+    "marketing": "0.1.0",
+    "semver": "0.1.0-beta.1",
+    "tag": "v0.1.0-beta.1",
+    "title": "Axiom 0.1.0 Beta 1",
+    "channel": "beta"
+  },
+  "branch": "codex/cloud-student-20261231",
+  "parentCommit": "6991494bae9436f19ec3521953e1084077b88843",
+  "sourceFingerprint": "6cb94224a98a545a868fd64f251d5f5e0f86dcd0d8070439818e441dee2453e4",
+  "platform": "Linux x86_64",
+  "swift": "Swift version 6.2 (swift-6.2-RELEASE)\nTarget: x86_64-unknown-linux-gnu",
+  "commands": [
+    "swift test --parallel --jobs 2 --filter WorkspaceWindowSizingTests",
+    "swiftc -frontend -parse Tests/AxiomFinderUITests/FinderWorkflowUITests.swift Sources/AxiomApp/Views/WorkspaceWindowSizing.swift Sources/AxiomApp/Views/WorkspaceView.swift",
+    "python3 script/test_native_finder_ui.py --check-configuration",
+    "python3 script/test_native_finder_evidence.py",
+    "python3 script/test_native_student_ui.py --check-configuration"
+  ],
+  "summary": "Earlier Mac recordings show an inspector-expanded document at width 1178 on a 1024-point display. A point document had grown to 1143. The later 70 run passed both original methods at width 1024. A document-local observer now constrains automatic oversized width, excluding live or user resizing, sheets, full screen and multi-display frames. Added four Linux frame tests. A first test found that CGRect.infinite uses finite sentinel components. Explicit infinite-rectangle rejection now passes the original controls.",
+  "details": {
+    "69": {
+      "evidence": {
+        "commit": "6804f15a51350796324e3038c6eebcad0b6dd9a5",
+        "id": 18339897347,
+        "sha256": "276ee90f44ce397125da4548f7b55fa02f8ae9ac3725b0ea057fc1c44f694d27"
+      },
+      "nativeCases": {
+        "totalTestCount": 2,
+        "passedTests": 1,
+        "failedTests": 1
+      },
+      "windowSizes": {
+        "00-empty-workspace": [
+          1024.0,
+          677.0
+        ],
+        "05-reopened-curves-and-intersections": [
+          1024.0,
+          677.0
+        ],
+        "15-point-after-reopen": [
+          1143.0,
+          677.0
+        ],
+        "stat01-input-1": [
+          1024.0,
+          677.0
+        ],
+        "stat99-final-ui-state": [
+          1178.0,
+          677.0
+        ]
+      },
+      "binCount": [
+        "StaticText, 0x783576d680, {{964.0, 162.0}, {195.0, 18.0}}, identifier: 'workspace.analysis.statistical.binCount', label: '分组数', value: 5"
+      ],
+      "finder": {
+        "commit": "6804f15a51350796324e3038c6eebcad0b6dd9a5",
+        "id": 18340720634,
+        "sha256": "529f24ce09e041b6b44e86029b5de2ed8913d3310346882f413d347ad2fe046c",
+        "error": "Failure(message: \"Finder double-click did not activate the configured Axiom application\")",
+        "observedClick": {
+          "finderForeground": true,
+          "issuedUptime": 3486.258573166667,
+          "method": "doubleClick",
+          "target": {
+            "frame": [
+              599,
+              158,
+              64,
+              64
+            ],
+            "hittable": true,
+            "identifier": "StudentWorkflow.axiom",
+            "label": "StudentWorkflow.axiom",
+            "selected": true,
+            "title": "StudentWorkflow.axiom"
+          }
+        },
+        "applicationStateAtFailure": "XCUIApplicationState(rawValue: 3)"
+      }
+    },
+    "70": {
+      "evidence": {
+        "commit": "cde98ecb453e29a3ab4c62e6c4ac1a24d56a7ce8",
+        "id": 18340112629,
+        "sha256": "6798b17c1ff5e1f7782dfa04ba1bc4aecd8bd04e15778933aea672eff7c13958"
+      },
+      "nativeCases": {
+        "totalTestCount": 2,
+        "passedTests": 2,
+        "failedTests": 0
+      },
+      "windowSizes": {
+        "00-empty-workspace": [
+          1024.0,
+          677.0
+        ],
+        "05-reopened-curves-and-intersections": [
+          1024.0,
+          677.0
+        ],
+        "15-point-after-reopen": [
+          1024.0,
+          677.0
+        ],
+        "stat01-input-1": [
+          1024.0,
+          677.0
+        ],
+        "stat05-reopened-1": [
+          1024.0,
+          677.0
+        ],
+        "settings15-reopened-1": [
+          1024.0,
+          677.0
+        ]
+      },
+      "finder": {
+        "commit": "cde98ecb453e29a3ab4c62e6c4ac1a24d56a7ce8",
+        "id": 18340915714,
+        "sha256": "5dd55124e2727bfffd1f4cfe6640d6940ac5386e9a1c90ebf5a7a4c944447d7d",
+        "error": "Failure(message: \"Finder double-click did not activate the configured Axiom application\")",
+        "observedClick": {
+          "finderForeground": true,
+          "issuedUptime": 4175.227667375,
+          "method": "doubleClick",
+          "target": {
+            "frame": [
+              711,
+              158,
+              64,
+              64
+            ],
+            "hittable": true,
+            "identifier": "StudentWorkflow.axiom",
+            "label": "StudentWorkflow.axiom",
+            "selected": true,
+            "title": "StudentWorkflow.axiom"
+          }
+        },
+        "applicationStateAtFailure": "XCUIApplicationState(rawValue: 3)"
+      }
+    }
+  },
+  "nativeUIExecuted": false,
+  "releaseAcceptance": "pending",
+  "requirements": {},
+  "files": [
+    {
+      "path": "logs/first.xml.orig",
+      "bytes": 826,
+      "sha256": "442a44183ec68ccf9c32aea63a1e273e4ddf8e13f32ec5f78ce22d189371898c"
+    },
+    {
+      "path": "logs/window.xml",
+      "bytes": 789,
+      "sha256": "e9ad362cbf5d33a5f3ac89299e254514e5f6cc2de5674b0f49132ce2e6850192"
+    },
+    {
+      "path": "logs/window.log",
+      "bytes": 976,
+      "sha256": "d1ff24a204201f18e5bdf81b7249593e26aeb9da017a0d06f84305c23a84bd30"
+    },
+    {
+      "path": "logs/finder-checks.log",
+      "bytes": 10222,
+      "sha256": "585e85ce68e3c9d85e1921378a7b5a196407052dfb64415c554f3fcacb7aee4c"
+    },
+    {
+      "path": "logs/student.log",
+      "bytes": 308,
+      "sha256": "441065b27e9193ba7e08c03dc6360efe0a35205881c6b059b446c9692f3baeae"
+    },
+    {
+      "path": "logs/finder-configuration.log",
+      "bytes": 693,
+      "sha256": "70baf16cbfb6ecfae7d25645dce1785aee34be289248c475e646edbd6eb8e7ea"
+    },
+    {
+      "path": "logs/stat-failure-69.png",
+      "bytes": 168002,
+      "sha256": "0765c9b645a2d1fa0ba3361fce48199082cc2f551bd1b1b5cc91715c3373ac9d"
+    }
+  ],
+  "archive": {
+    "path": "Docs/Evidence/Cloud-RestoredWidth73.zip",
+    "sha256": "8f775a65df1ffb1d5366eec0eca78f393cb7c371c09772b039b80ec3b83f456e",
+    "bytes": 163039
+  }
+}

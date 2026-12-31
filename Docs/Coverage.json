@@ -8495,6 +8495,12 @@
           "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52971447946",
           "record": "Docs/Evidence/NativeStatisticalUI-a69bcfd/Readback.json",
           "scope": "The original statistical failure was repaired: native readouts now expose the expected localized labels and actual values, with enabled/hittable fields, across default/configured/reopened scenes. Both original native UI methods passed. This is partial AX evidence, not physical VoiceOver acceptance. The strict integration and physical acceptance remain pending; all prior failures are retained."
+        },
+        {
+          "build": 73,
+          "record": "Docs/Evidence/Cloud-RestoredWidth73.json",
+          "sourceCommit": "63ea8c1846d6166ca7ee1ff7f36235a33936563f",
+          "scope": "Recorded two oversized frames after reopen. Width controls passed on Linux. Real Finder selection was observed in earlier Mac runs but double-click failed to activate the expected app. New routing observations pending."
         }
       ]
     },
@@ -8804,6 +8810,12 @@
           "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52975186707",
           "record": "Docs/Evidence/FinderControls-3a32d82/Metadata.json",
           "scope": "Independent Finder target and window/file selection binding implemented. Linux configuration, 37 verifier controls and 16 unchanged full-scope metadata checks passed. Earlier configuration failure retained. No Xcode build or Finder UI execution occurred; final/native/physical acceptance remains pending."
+        },
+        {
+          "build": 73,
+          "record": "Docs/Evidence/Cloud-RestoredWidth73.json",
+          "sourceCommit": "63ea8c1846d6166ca7ee1ff7f36235a33936563f",
+          "scope": "Recorded two oversized frames after reopen. Width controls passed on Linux. Real Finder selection was observed in earlier Mac runs but double-click failed to activate the expected app. New routing observations pending."
         }
       ]
     },
@@ -10838,9 +10850,9 @@
     "build": 73,
     "branch": "codex/cloud-computation-20261231",
     "restoredCommit": "1d0745ae81c70933db1561661dfa92bdc8ed5745",
-    "implementationParent": "e295924ce906c6a009cf00039463c8396dc9bf62",
+    "implementationParent": "b1cfd0a65ebc04dc8714eca972a8365e8e7f64b1",
     "continuation": "Docs/DevelopmentProgress.md",
-    "validation": "The combined calculation engine now reduces nonreal rectangular matrices through FLINT Gaussian elimination, checks exact pivots and reconstruction and verifies projection tolerance. The 31 fixed requests improved from 6/31 to 31/31 through each helper. All 62 selected XCTest including the 15 new RREF methods, 26 direct RREF ABI checks, 42 rational inverse ABI checks and all previous determinant and inverse requests passed.",
+    "validation": "Combined the restored-width observer and Finder routing diagnostics with the math changes. Native verification is separate.",
     "ciStatus": "This local source has no Mac or physical acceptance yet. Read the latest source-specific links in Docs/DevelopmentProgress.md.",
     "sourceIdentity": "Actual sourceCommit and sourceFingerprint are recorded by the executing CI tools; neither is invented before the integration commit.",
     "releaseStatus": "Blocked; all 358 original requirements remain pending final acceptance.",
@@ -10965,7 +10977,7 @@
       "geometryHistoricalRun": "https://github.com/airanluo-dot/Axiom/actions/runs/52938364155",
       "autosaveControlResults": "Docs/Evidence/Cloud-AutosaveControls65.json"
     },
-    "sourceFingerprint": "72bd42e85f0cdaebe77feea247d52f6e7848ce9d252ad015b636631a8101a3d6",
+    "sourceFingerprint": "6528d473c227402db0c52c7d7d491e93f99728997d046332e836246d5ed6a222",
     "moduleReferenceResults": "Docs/Evidence/Cloud-ComplexRREF73.json",
     "previousCI": "https://github.com/airanluo-dot/Axiom/actions/runs/52966194388",
     "previousCIResults": "Docs/Evidence/Cloud-Native-d47f6f6.json",
