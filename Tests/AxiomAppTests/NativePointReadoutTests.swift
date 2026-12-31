@@ -250,7 +250,14 @@ private final class NativePointReadoutProbe {
 
     func record(_ value: [String: Any], marker: String) {
         do {
-            let data = try JSONSerialization.data(withJSONObject: value, options: [.sortedKeys])
+            var observed = value
+            observed["recordKind"] = marker
+            observed["processID"] = ProcessInfo.processInfo.processIdentifier
+            observed["processName"] = ProcessInfo.processInfo.processName
+            observed["bundleIdentifier"] = Bundle.main.bundleIdentifier ?? ""
+            observed["bundlePath"] = Bundle.main.bundleURL.path
+            observed["executablePath"] = Bundle.main.executableURL?.path ?? ""
+            let data = try JSONSerialization.data(withJSONObject: observed, options: [.sortedKeys])
             print(marker + " " + String(decoding: data, as: UTF8.self))
             if let directory = ProcessInfo.processInfo.environment["AXIOM_POINT_PROBE_LOG_DIRECTORY"] {
                 let root = URL(fileURLWithPath: directory, isDirectory: true)
