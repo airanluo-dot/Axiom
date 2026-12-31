@@ -1,5 +1,15 @@
 # Axiom development continuation
 
+## a69bcfd 原生组件专项
+
+[Mac 作业](https://github.com/airanluo-dot/Axiom/actions/runs/52971447946/job/164008168893)
+的[独立组件记录](Evidence/Cloud-Early-a69bcfd.json)与[原始归档](Evidence/Cloud-Early-a69bcfd.zip)
+已按 GitHub 摘要和各文件字节校验。31 项文件与目录、6 项声音追踪、
+3 项原生坐标读数 XCTest 和 8 项输入、统计字段与外观 Swift Testing 通过。
+32 次辅助功能树查询各找到一个或两个读数，修复前为 0 次。
+CLI、MCP 各通过 36 项文件操作和 14 项列表检查。临时移入废纸篓的两个样本均已恢复。
+这些结果限定在 Build 68 的 a69bcfd 与其独立测试进程，应用内的端到端工作流另行记录。
+
 ## UIProcess68 on `codex/cloud-computation-20261231`, build 68
 
 Parent `993739f1e8f21866604f021d60e7e06e34254f3f`. The source fingerprint is
