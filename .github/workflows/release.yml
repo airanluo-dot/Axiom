@@ -17,6 +17,7 @@ jobs:
       - run: python3 script/check_repository.py
       - run: python3 script/build_native_math.py --check
       - run: python3 script/test_native_math.py
+      - run: python3 script/test_polynomial_factor_candidate.py --installed
       - run: python3 script/prepare_formula_model_probe.py
       - run: python3 script/prepare_handwriting_formula_fixture.py --output artifacts/formula-model-probe/fixtures
       - run: python3 script/bundle_formula_model.py --model-cache artifacts/formula-model-probe/model --output artifacts/formula-model/compiled

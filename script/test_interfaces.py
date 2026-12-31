@@ -28,6 +28,7 @@ assert native_math['integerLibrary'] == 'GMP' and native_math['integerVersion'] 
 assert native_math['elementaryLibrary'] == 'MPFR' and native_math['elementaryVersion'] == locked_versions['mpfr']
 assert native_math['elementaryThreadLocalState'] is True
 assert native_math['polynomialLibrary'] == 'SymEngine' and native_math['polynomialVersion'] == locked_versions['symengine']
+assert native_math['polynomialFactorLibrary'] == 'FLINT' and native_math['polynomialFactorVersion'] == locked_versions['flint']
 assert call('evaluate', {'expression':'1/3+1/6'})['text'] == '1/2'
 assert call('solve.system', {'equations':['x+y=3','x-y=1'],'unknowns':['x','y']})['status'] == 'unique'
 # Exercise exact factor reuse through each real executable. The last case

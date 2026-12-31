@@ -35,7 +35,7 @@ let package = Package(
         .target(name: "CNativeMath", publicHeadersPath: "include",
                 cxxSettings: [.unsafeFlags(["-I" + nativeMathPrefix + "/include"])],
                 linkerSettings: [.unsafeFlags(["-L" + nativeMathPrefix + "/lib", "-Xlinker", "-rpath", "-Xlinker", nativeMathPrefix + "/lib"]),
-                                 .linkedLibrary("symengine"), .linkedLibrary("mpfr"), .linkedLibrary("gmp")]),
+                                 .linkedLibrary("symengine"), .linkedLibrary("flint"), .linkedLibrary("mpfr"), .linkedLibrary("gmp")]),
         .target(name: "AxiomResources"),
         .target(name: "AxiomVersion", dependencies: ["AxiomResources"], resources: [.process("Resources")]),
         .target(name: "AxiomMath", dependencies: ["CNativeMath"]),

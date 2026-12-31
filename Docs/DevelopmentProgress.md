@@ -1,6 +1,107 @@
 # Axiom development continuation
 
-## Current checkpoint — Build57 shared validation, native result pending
+## Current checkpoint — Build58 shared verification, native SDK repair pending
+
+- Single target: **Axiom 0.1.0 Beta 1**, `v0.1.0-beta.1`; **unreleased**.
+  All358 original requirements remain pending final acceptance; no scope or
+  Beta-number change and no release/tag/accepted installer.
+- Base main is Build57 `fd2805d2b010f13cc7d7849fccb18acd0f93b6fc`.
+  New work is isolated on `codex/build58-20261231`, canonical build58. The
+  previous local and remote trees were checked identical before branching.
+- Source fingerprint: `9fd44a8aa7817d43f5826e749b760906cfeb98e23df8dd398f22439124452971`. Actual local Linux Swift6.2 results:
+  **937 XCTest +58 Swift Testing**, zero failures/errors;
+  **20 independent executable suites passed**. `Evidence/Build58-ReferenceResults.json`
+  and `Build58-Validation.zip` retain raw requests/responses, XML, logs and hashes.
+- The first final metadata checks caught the still-Build57 continuation row
+  after canonical version58. Only the coverage checkpoint metadata was corrected;
+  the two failing gates were rerun successfully, preserving both original failed
+  logs/receipt. A later real Mac result exposed the SDK selection problem below;
+  after that repair, this final full shared sequence ran again on the new source.
+  Release gate still fails for the original unaccepted scope.
+
+## Actual changes in Build58
+
+- Added locked, in-process FLINT3.6.0 for ordinary rational-polynomial factoring.
+  The original `x^4+4` and `x^4+5*x^2+4` omissions are preserved. Typed rational
+  coefficients enter the mature library, whose content/factors/multiplicities
+  are multiplied back exactly. Original domains, variable binding, constants,
+  solver behavior and existing learning steps remain; missing backend teaching
+  steps are explicitly described instead of fabricated.
+- Unified library build and upstream checks passed. Product installed ABI:
+  18/18 fixed factorizations,12/12 boundaries,54/54 actual concurrent calls.
+  Actual loaded FLINT/GMP/MPFR paths and versions are recorded. Swift targeted
+  factor/learning/native tests26/26 and actual CLI/MCP21/21 each passed; old
+  Build55 helpers passed10/21. Existing GMP/MPFR/SymEngine references pass.
+- Added the FLINT shared image, exact source archive and licenses to the
+  lock-driven distribution path; the moved-bundle verifier now requires actual
+  factor computation, matching runtime versions and relocated libraries. Mac
+  execution of this new packaging requirement remains pending.
+- Nested list-controlled if/piecewise expressions now retain syntactically
+  provable stable result axes. No branch or condition is evaluated to infer
+  shape.66 targeted tests and six new CLI/MCP plot references pass; original
+  32 lazy controls and7 shape fixtures remain unchanged and passing. True variable
+  lengths, opaque native ranks and conflicting scalar/list shapes remain open.
+- The native test host now explicitly queries the selected macOS SDK path and
+  version through xcrun and passes that real sysroot to Clang. This repairs the
+  concrete header-search omission observed in the Build57 focused retry; its
+  actual Darwin build and runtime still require the new CI.
+- Independent ABI failures no longer prevent the other portable/native tests
+  or native app/recognition diagnostics from collecting evidence. An actual
+  failed step still fails the complete workflow; nothing is marked optional.
+
+## Source-specific CI and next work
+
+Build57 [full CI52895040763](https://github.com/airanluo-dot/Axiom/actions/runs/52895040763)
+portable job163756055130 completed **success**,925 XCTest +58 Swift Testing and
+18/18 reference suites, with the same source fingerprint as local Build57.
+`Evidence/Build57-PortableCIResults.json` preserves its original artifact/logs.
+The subsequent original-attempt metadata shows full native job163756054757 and
+focused [recognition52895040774](https://github.com/airanluo-dot/Axiom/actions/runs/52895040774)
+job163756055535 **cancelled before any runner steps**; both workflows concluded
+failure. `Evidence/Build57-NativeQueueResults.json` preserves this separately
+from the earlier queued snapshot. The original GitHub pages report that a
+hosted runner did not acquire the jobs after multiple attempts, together with
+an internal server error. These are dispatch failures before test execution.
+The same-source focused retry did acquire a real ARM64/macOS27.0.1/Xcode27.1
+runner: job163763021092. Its environment/dependency preparation passed, but
+both host compile commands failed to find `CoreFoundation/CoreFoundation.h`
+before SwiftPM or PencilKit began. `Evidence/Build57-FocusedAttempt2Results.json`
+preserves the original commands, complete logs and artifact. It is a test-host
+preparation failure, not a new recognition test or fixed-crash result. Build58
+adds the actual SDK sysroot; that correction awaits its own Mac execution.
+
+1. Save the Build58 branch with matching remote trees and safely advance main
+   only after checking its actual head. Both original Build57 attempts have now
+   ended; run new full/focused Mac verification for this exact Build58 source.
+   Native host identity, source-to-PNG orientation, PencilKit fraction,
+   model prediction and packaged CLI/MCP remain separate verification questions.
+2. When main is advanced safely, run its source-specific full Mac suite including
+   installed FLINT references and moved helper factor calls. All full358-row,
+   physical, accessibility, offline and release gates remain mandatory.
+3. A separate solver follow-up has actually reproduced missed/incomplete exact
+   roots in `NumericalCalculus.swift`; it is not included in this frozen Build58.
+   Reuse the verified native rational-polynomial factors with existing exact
+   linear/quadratic interval/domain checks, retaining unresolved higher factors.
+4. Continue remaining conics, graph shape limits, symbolic/numerical scope,
+   native editor/rendering, documents, Shortcuts and real use. The student typed
+   workflow still verifies(-2,0)/(4,6) and both saved/reopened curves through
+   CLI/MCP; that is not handwriting or physical UI acceptance.
+5. Required commands: `python3 script/build_native_math.py --check`,
+   `python3 script/verify_swiftmath.py`, `swift test --parallel`,
+   `python3 script/test_native_math.py`,
+   `python3 script/test_polynomial_factor_candidate.py --installed`, and
+   `python3 script/run_reference_checks.py`. On authorized Apple Silicon/macOS27/
+   Xcode27 follow `Docs/FormulaImageRecognition.md`, use the identified native
+   test host and actual build/distribution/relocated-bundle/formula checks.
+
+## Previous evidence
+
+The archived sections below retain earlier pre-push statements and command
+receipts. The source-specific current checkpoint above supersedes their
+then-pending plans without changing their original results.
+
+
+## Archived Build57 pre-push checkpoint
 
 - Single goal: **Axiom 0.1.0 Beta 1**, `v0.1.0-beta.1`; **unreleased**.
   All358 original requirements remain pending final acceptance. Internal build

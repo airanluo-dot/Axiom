@@ -11,6 +11,7 @@ mark the complete product or a physical Mac acceptance as finished.
 | GMP | 6.3.0; selected LGPL-3.0-or-later alternative | `BigInteger` immutable C handles call `mpz_add/sub/mul/tdiv_qr/gcd/pow_ui/sqrtrem`; exact rational normalization and arithmetic use these native integers | Axiom's public rational representation, decimal serialization, user-language semantics and resource diagnostics stay compatible |
 | MPFR | 4.2.2; LGPL-3.0-or-later | High-precision expression evaluation calls `mpfr_sqrt/exp/log/atan/asin/acos/sin/cos/sinh/cosh/tanh/asinh/acosh/atanh/const_pi` with explicit per-value precision and directed rounding; hand-written elementary-function series were removed | Outward interval arithmetic, exact provenance, domain checking, lexical user-function scope, original definition sources, decimal tie-away rounding and adaptive precision stay in Axiom |
 | SymEngine | 0.16.1; MIT plus upstream BSD notices | `Polynomial.power` passes typed scalar rational coefficients to `URatPoly::from_vec` and `pow_upoly`, then returns exact normalized coefficients | Axiom's original expression parser, function binding, equation classifications, denominator restrictions and extraneous-root checks remain authoritative |
+| FLINT | 3.6.0; LGPL-3.0-or-later | The factor bridge supplies rational polynomial coefficients to `fmpq_poly`, calls `fmpz_poly_factor` on the canonical numerator, and returns exact content, primitive factors and multiplicities after exact multiplication back | Original variable selection, bindings, expression parsing and domain guards remain in Axiom; this QQ[x] backend does not supply all symbolic algebra |
 | Apple Accelerate / LAPACK | macOS system framework selected by the actual SDK | Existing `DGEEV` general eigenpairs and `DGESVD` SVD/pseudoinverse integration is retained; default symmetric eigenpairs call `DSYEV`, and full-rank QR calls `DGEQRF`/`DORMQR`/`DTRTRS` | Portable Linux paths deliberately have narrower capabilities; a Linux test is not a LAPACK-on-macOS verification |
 
 The source URLs, exact SHA256 values and selected licenses are in
@@ -18,6 +19,16 @@ The source URLs, exact SHA256 values and selected licenses are in
 `NativeMathBackendInfo.current` reports the versions reached by the running
 engine. The independent C ABI test calls the libraries and verifies results;
 merely having headers or a downloaded archive does not satisfy that test.
+
+The Build58 FLINT integration continues the isolated, source-verified candidate
+documented in [PolynomialFactorBackend.md](PolynomialFactorBackend.md). Its
+product Swift, executable and relocated ARM64 checks must be recorded separately
+from the candidate C ABI results. The source lock and ordinary build now include
+FLINT; the existing SymEngine power path is retained. Its shared library and
+exact corresponding archive/licenses are collected by the same lock-driven
+bundle script. `test_native_bundle.py` requires the FLINT version actually called,
+its relocated load path and the known nontrivial factor structure through both
+helpers; simply finding the dylib is insufficient.
 
 ### Why these boundaries
 

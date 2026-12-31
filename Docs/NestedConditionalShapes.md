@@ -74,10 +74,12 @@ python3 script/test_conditional_component_shapes.py --binary-dir .build/debug
 python3 script/test_list_control_reference.py --binary-dir .build/debug
 ```
 
-At this source checkpoint, the raw Build 57 baseline has been run and saved;
-the coordinated post-fix Swift and CLI/MCP runs are pending. No Swift build was
-started in this isolated worktree. Darwin/native plotting and UI acceptance
-remain separate pending evidence.
+The coordinated root run passed66 targeted list/component/plot XCTest methods.
+All six new actual CLI/MCP plot cases pass, with no verifier issues; the original
+32 lazy-control and seven conditional-shape references also pass unchanged.
+The final Build58 same-source full test and20-suite run preserves these outcomes
+in `Evidence/Build58-ReferenceResults.json`. Darwin/native plotting and physical
+UI acceptance remain separate pending evidence.
 
 This change does not infer list lengths from sample coordinates. Opaque native
 returns, recursive returned ranks, scalar/list conflicts and genuinely varying

@@ -1,6 +1,6 @@
 # Native math libraries in Axiom
 
-GMP 6.3.0 and MPFR 4.2.2 are distributed as separately replaceable dynamic
+GMP 6.3.0, MPFR 4.2.2 and FLINT 3.6.0 are distributed as separately replaceable dynamic
 libraries under LGPL version 3 or later. SymEngine 0.16.1 is statically linked
 under its MIT license and included BSD notices. The complete upstream license
 texts are in `Licenses/`. Exact corresponding source archives, including their
@@ -22,13 +22,16 @@ To reproduce the unmodified dependencies from the source repository:
 
 ```bash
 python3 script/build_native_math.py --source-cache /path/to/ThirdParty/Sources --check
-swift test --parallel
+python3 script/native_swift_test.py --parallel
 ./script/package_app.sh release
 ```
 
 Use Xcode 27 and an Apple Silicon Mac for the macOS build. Linux builds are
 portable engine verification only. `BuildReceipt.json` records source checksums,
 architecture, deployment target and compiled library/header checksums.
+With `--check`, GMP and MPFR run their upstream checks; FLINT runs the two
+ordinary polynomial modules used by the factor bridge, `fmpq_poly` and
+`fmpz_poly_factor`. This is not a claim that the full FLINT test suite ran.
 `BundledMathReceipt.json` records the relocated libraries and actual linked
 dependencies in this application. The Python and shell programs are build tools;
 the installed mathematical engine does not invoke them or any external process.

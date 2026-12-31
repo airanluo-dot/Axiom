@@ -328,6 +328,12 @@
           "sourceFingerprint": "a0d48ecf65085203f63bacab7985dae17e0b4ca226d3fcb7611b868c342b6bc0",
           "referenceResults": "Docs/Evidence/Build56-ReferenceResults.json",
           "scope": "Original32/32 lazy list controls remain passing per CLI/MCP. Seven additional conditional plot structures now pass through both interfaces versus Build55 zero/seven; fixed Boolean binding proof preserves shadowing and unselected-branch laziness. Unknown/dynamic ranks remain incomplete."
+        },
+        {
+          "build": 58,
+          "sourceFingerprint": "9fd44a8aa7817d43f5826e749b760906cfeb98e23df8dd398f22439124452971",
+          "referenceResults": "Docs/Evidence/Build58-ReferenceResults.json",
+          "scope": "Six additional nested dynamic-control plot cases pass per CLI/MCP versus Build57 0/6. Pure structural shape planning retains stable axes without executing branches; original32 lazy controls and7 plot references unchanged and passing. Opaque/differing/dynamic lengths and native UI remain pending."
         }
       ]
     },
@@ -1646,6 +1652,12 @@
           "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52791205764",
           "testSource": "Tests/AxiomPlotTests/PlotDomainCorrectnessTests.swift; Tests/AxiomAutomationTests/PlotClippingTests.swift",
           "scope": "Selected pole, finite jump, zero-field, small component, large-coordinate and exact clipping regressions passed; finite sampling remains non-exhaustive and physical rendering is pending."
+        },
+        {
+          "build": 58,
+          "sourceFingerprint": "9fd44a8aa7817d43f5826e749b760906cfeb98e23df8dd398f22439124452971",
+          "referenceResults": "Docs/Evidence/Build58-ReferenceResults.json",
+          "scope": "Six additional nested dynamic-control plot cases pass per CLI/MCP versus Build57 0/6. Pure structural shape planning retains stable axes without executing branches; original32 lazy controls and7 plot references unchanged and passing. Opaque/differing/dynamic lengths and native UI remain pending."
         }
       ]
     },
@@ -1724,9 +1736,16 @@
       "module": "AxiomPlot",
       "source": "Docs/ProductRequirements.md",
       "implementation": "partial",
-      "automatedVerification": "not_run",
+      "automatedVerification": "partial_pass",
       "acceptance": "pending",
-      "evidence": []
+      "evidence": [
+        {
+          "build": 58,
+          "sourceFingerprint": "9fd44a8aa7817d43f5826e749b760906cfeb98e23df8dd398f22439124452971",
+          "referenceResults": "Docs/Evidence/Build58-ReferenceResults.json",
+          "scope": "Six additional nested dynamic-control plot cases pass per CLI/MCP versus Build57 0/6. Pure structural shape planning retains stable axes without executing branches; original32 lazy controls and7 plot references unchanged and passing. Opaque/differing/dynamic lengths and native UI remain pending."
+        }
+      ]
     },
     {
       "id": "PLOT2-006",
@@ -2915,6 +2934,12 @@
           "referenceResults": "Docs/Evidence/Build57-ReferenceResults.json",
           "previousCIResults": "Docs/Evidence/Build56-CIResults.json",
           "scope": "Audit preserves factor(x^4+4) and factor(x^4+5*x^2+4) failures in MathBackendScopeAudit-Build55.json. Current SymEngine integration actually covers URatPoly.power, not general factorization. Independent FLINT candidate work is not part of this product tree or acceptance."
+        },
+        {
+          "build": 58,
+          "sourceFingerprint": "9fd44a8aa7817d43f5826e749b760906cfeb98e23df8dd398f22439124452971",
+          "referenceResults": "Docs/Evidence/Build58-ReferenceResults.json",
+          "scope": "Installed FLINT3.6.0 ordinary rational-polynomial backend actually linked/called;18 factor+12 ABI+54 concurrent native checks and CLI/MCP21/21 pass versus Build55 10/21. Exact coefficient products, multiplicities, variables, domains and text roundtrip retained. Mac bundle linkage and full symbolic factorization acceptance remain pending."
         }
       ]
     },
@@ -5739,19 +5764,20 @@
     }
   ],
   "developmentCheckpoint": {
-    "build": 57,
-    "branch": "codex/build57-20261231",
-    "restoredCommit": "cb6aa41dd78ba3aa6b6e76cfe67863780896952b",
+    "build": 58,
+    "branch": "codex/build58-20261231",
+    "restoredCommit": "fd2805d2b010f13cc7d7849fccb18acd0f93b6fc",
     "continuation": "Docs/DevelopmentProgress.md",
-    "validation": "Build57 final Linux/shared verification: 925 XCTest + 58 Swift Testing, 18 independent executable suites, locked native dependencies and 16 coverage metadata controls passed. All358 final requirements remain pending.",
+    "validation": "Build58 same-source Linux verification passed937 XCTest +58 Swift Testing and20 independent executable suites. Installed FLINT ABI18+12+54 checks and native dependency/metadata checks passed. Original358 final requirements remain pending.",
     "verificationRecord": "Docs/Verification-2026-12-31.md",
-    "previousImplementationCommit": "cb6aa41dd78ba3aa6b6e76cfe67863780896952b",
-    "implementationParent": "cb6aa41dd78ba3aa6b6e76cfe67863780896952b",
-    "previousReferenceResults": "Docs/Evidence/Build56-ReferenceResults.json",
-    "previousCI": "https://github.com/airanluo-dot/Axiom/actions/runs/52890728145",
-    "previousCIResults": "Docs/Evidence/Build56-CIResults.json",
-    "ciStatus": "Pre-push Build57 record. Build56 completed native failure is archived: original hyperbolic defects fixed, three near-unit logarithms and PencilKit processes failed. Build57 actual Darwin host/recognition and numerical results remain pending.",
-    "sourceFingerprint": "4522173c47202e716749bf3b34f2da041854d5afcac6a12cc1198624d2bfc0dd",
-    "referenceResults": "Docs/Evidence/Build57-ReferenceResults.json"
+    "previousImplementationCommit": "fd2805d2b010f13cc7d7849fccb18acd0f93b6fc",
+    "implementationParent": "fd2805d2b010f13cc7d7849fccb18acd0f93b6fc",
+    "previousReferenceResults": "Docs/Evidence/Build57-ReferenceResults.json",
+    "previousCI": "https://github.com/airanluo-dot/Axiom/actions/runs/52895040763",
+    "previousCIResults": "Docs/Evidence/Build57-PortableCIResults.json",
+    "ciStatus": "Pre-push Build58 record. Build57 portable completed success; Build57 initial Mac jobs could not acquire hosted runners. Its focused retry reached the Mac but failed native test-host compilation because CoreFoundation headers were outside the selected search path. Build58 explicitly selects the SDK sysroot; new native verification is pending.",
+    "sourceFingerprint": "9fd44a8aa7817d43f5826e749b760906cfeb98e23df8dd398f22439124452971",
+    "referenceResults": "Docs/Evidence/Build58-ReferenceResults.json",
+    "previousNativeCIResults": "Docs/Evidence/Build57-FocusedAttempt2Results.json"
   }
 }

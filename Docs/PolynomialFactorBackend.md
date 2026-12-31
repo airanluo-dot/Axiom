@@ -253,3 +253,35 @@ python3 script/test_polynomial_factor_reference.py
 
 These do not replace `build_native_math.py --check`, `verify_swiftmath.py`, the
 required complete shared test/interface suite, or actual ARM64 bundle checks.
+
+## Coordinated Build58 product validation
+
+The root integration now includes FLINT in the ordinary fixed native lock,
+shared-library build, Package linker settings and LGPL source distribution.
+GMP/MPFR versions and the proven SymEngine power path are unchanged. The
+ordinary dependency build actually passed GMP and MPFR upstream tests and the
+two selected FLINT polynomial modules. All library/header/source hashes and
+complete build logs are retained in `Evidence/Build58-Validation.zip`.
+
+The integrated Swift factor and existing learning/native tests passed26/26.
+Actual Build58 CLI/MCP each pass21/21, with no verifier issues. The final
+same-source run includes937 XCTest, 58 Swift Testing
+and all20 independent executable suites. `--installed` separately passes18/18
+fixed factors,12/12 ABI boundaries and54/54 concurrent calls; `dladdr` confirms
+the called FLINT/GMP/MPFR images are the verified unified installation. This is
+new product-installation evidence, distinct from the earlier candidate receipt.
+
+`Evidence/Build58-ReferenceResults.json` indexes the actual source fingerprint,
+transcripts, returned factor ASTs, version, native load paths and binary hashes.
+The first metadata check correctly rejected the still-Build57 continuation row;
+only `Docs/Coverage.json` was corrected to58 and those two gates were rerun.
+Those original failed commands/logs are retained under `build58-before-sdk`.
+A later real Mac attempt exposed the separate native-host SDK compilation
+blocker. After that script repair, the entire shared test/reference sequence
+was rerun against the new unchanged-before/after source fingerprint.
+
+The relocated Mac verifier now requires the actual FLINT runtime version,
+packaged load path and nontrivial factor structure through both installed
+helpers. That Darwin verification has not yet run for Build58. The numerical
+solver still has separate exact-factor reuse work; successful factor requests
+do not establish complete equation solving or general CAS acceptance.

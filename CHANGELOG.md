@@ -1,5 +1,22 @@
 # Changelog
 
+## Internal Build 58 — same unreleased Beta 1 target
+
+- Integrated fixed FLINT 3.6.0 ordinary rational-polynomial factorization through
+  the existing shared engine. Exact products, domain exclusions, variables and
+  learning-step boundaries are retained. Actual CLI/MCP references pass 21/21;
+  the installed native ABI passes 18 factors, 12 boundaries and 54 concurrent calls.
+- Retained stable axes in nested list-controlled if/piecewise plots without
+  evaluating unselected branches. Six new CLI/MCP plot references pass, alongside
+  all original 32 list controls and seven shape cases.
+- Passed 937 XCTest, 58 Swift Testing and all 20 independent executable suites
+  on Linux. Fixed the stale continuation build metadata that its gate rejected;
+  the original failure and subsequent source-specific reruns remain archived.
+- Preserved the two different Build 57 native outcomes: hosted-runner dispatch
+  failure before execution, then a focused retry's missing CoreFoundation SDK
+  headers before tests. The host now explicitly selects the macOS SDK sysroot;
+  Build 58 actual Mac validation and all final product acceptance remain pending.
+
 ## Internal Build 57 — same unreleased Beta 1 target
 
 - Preserved near-unit complex logarithm components with compensated native

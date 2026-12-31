@@ -78,8 +78,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--source-cache", type=pathlib.Path, help="Directory containing the exact locked source archives")
     parser.add_argument("--jobs", type=int, default=min(os.cpu_count() or 2, 8))
-    parser.add_argument("--check", action="store_true", help="Run upstream GMP/MPFR tests after building")
-    parser.add_argument("--without-symengine", action="store_true", help="Build only GMP/MPFR for low-level bridge development")
+    parser.add_argument("--check", action="store_true", help="Run upstream GMP/MPFR and the used FLINT polynomial-module tests")
+    parser.add_argument("--without-symengine", action="store_true", help="Skip SymEngine for low-level bridge development")
     options = parser.parse_args()
     if platform.system() not in ("Darwin", "Linux"):
         raise SystemExit("Native library build supports macOS and Linux.")
@@ -88,6 +88,7 @@ def main():
     libraries = json.loads(LOCK.read_text())["libraries"]
     if options.without_symengine:
         libraries = [library for library in libraries if library["name"] != "symengine"]
+    checked_libraries = [library["name"] for library in libraries if library["name"] in ("gmp", "mpfr", "flint")]
     for name in ("cache", "src", "build", "logs", "lib", "include", "licenses"):
         (PREFIX / name).mkdir(parents=True, exist_ok=True)
     identity = {
@@ -107,7 +108,7 @@ def main():
             (PREFIX / item["path"]).is_file() and digest(PREFIX / item["path"]) == item["sha256"]
             for item in receipt.get("artifacts", [])
         ) and receipt.get("artifacts") and (not options.check or all(
-            receipt.get("upstreamTests", {}).get(name) == "passed" for name in ("gmp", "mpfr")
+            receipt.get("upstreamTests", {}).get(name) == "passed" for name in checked_libraries
         )):
             print("Locked native math dependencies already built and verified.")
             return
@@ -123,7 +124,9 @@ def main():
         environment["CFLAGS"] = "-O2 -fPIC"
         environment["CXXFLAGS"] = "-O2 -fPIC"
     environment["CPPFLAGS"] = "-I" + str(PREFIX / "include")
-    environment["LDFLAGS"] = environment.get("LDFLAGS", "") + " -L" + str(PREFIX / "lib")
+    environment["LDFLAGS"] = environment.get("LDFLAGS", "") + " -L" + str(PREFIX / "lib") + " -Wl,-rpath," + str(PREFIX / "lib")
+    loader_variable = "DYLD_LIBRARY_PATH" if platform.system() == "Darwin" else "LD_LIBRARY_PATH"
+    environment[loader_variable] = str(PREFIX / "lib") + (":" + environment[loader_variable] if environment.get(loader_variable) else "")
     # A changed compiler/SDK or restored cache from another checkout must not
     # leave CMake's first-configure compiler choice or absolute install names.
     # These are generated dependency directories, never user source files.
@@ -168,7 +171,20 @@ def main():
             for candidate in ("COPYING", "COPYING.LESSER", "COPYING.LESSERv3", "COPYINGv2", "COPYINGv3"):
                 if (source / candidate).is_file():
                     shutil.copyfile(source / candidate, PREFIX / "licenses" / (name + "-" + candidate + ".txt"))
-        else:
+        elif name == "flint":
+            arguments = [source / "configure", "--prefix=" + str(PREFIX),
+                         "--with-gmp=" + str(PREFIX), "--with-mpfr=" + str(PREFIX),
+                         "--enable-shared", "--disable-static", "--enable-thread-safe",
+                         "--enable-reentrant", "--disable-gmp-internals", "--disable-debug"]
+            run(arguments, cwd=build, env=environment, log=log)
+            run(["make", "-j", options.jobs], cwd=build, env=environment, log=log)
+            if options.check:
+                run(["make", "-j", options.jobs, "check", "MOD=fmpq_poly fmpz_poly_factor"],
+                    cwd=build, env=environment, log=log)
+            run(["make", "install"], cwd=build, env=environment, log=log)
+            for candidate in ("COPYING", "COPYING.LESSER"):
+                shutil.copyfile(source / candidate, PREFIX / "licenses" / (name + "-" + candidate + ".txt"))
+        elif name == "symengine":
             arguments = ["cmake", "-S", source, "-B", build,
                          "-DCMAKE_INSTALL_PREFIX=" + str(PREFIX), "-DCMAKE_PREFIX_PATH=" + str(PREFIX),
                          "-DCMAKE_BUILD_TYPE=Release", "-DBUILD_SHARED_LIBS=OFF", "-DCMAKE_POSITION_INDEPENDENT_CODE=ON",
@@ -181,6 +197,8 @@ def main():
             run(["cmake", "--build", build, "--parallel", options.jobs], env=environment, log=log)
             run(["cmake", "--install", build], env=environment, log=log)
             shutil.copyfile(source / "LICENSE", PREFIX / "licenses" / "symengine-LICENSE.txt")
+        else:
+            raise SystemExit("No native build recipe for locked library: " + name)
     artifacts = []
     for folder in ("lib", "include"):
         for path in sorted((PREFIX / folder).rglob("*")):
@@ -188,6 +206,8 @@ def main():
                 artifacts.append({"path": str(path.relative_to(PREFIX)), "sha256": digest(path)})
     receipt = {"identity": identity, "prefix": str(PREFIX), "sources": libraries, "sourceAcquisition": acquisitions,
                "upstreamTests": {library["name"]: ("not-run (BUILD_TESTS=OFF)" if library["name"] == "symengine" else "passed" if options.check else "not-run") for library in libraries},
+               "upstreamTestScopes": {"gmp": "upstream make check", "mpfr": "upstream make check",
+                                      "flint": "only fmpq_poly and fmpz_poly_factor modules", "symengine": "BUILD_TESTS=OFF; Axiom uses independent ABI references"},
                "artifacts": artifacts}
     receipt_path.write_text(json.dumps(receipt, indent=2) + "\n")
     print("Native math dependencies built; receipt: " + str(receipt_path))

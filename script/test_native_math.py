@@ -27,7 +27,7 @@ def main():
     command = compiler + ["-std=c++17", "-O2", "-fPIC", "-dynamiclib" if platform.system() == "Darwin" else "-shared",
                           "-I" + str(ROOT / "Sources/CNativeMath/include"), "-I" + str(PREFIX / "include")]
     command += [str(path) for path in sorted((ROOT / "Sources/CNativeMath").glob("*.cpp"))]
-    command += ["-L" + str(PREFIX / "lib"), "-Wl,-rpath," + str(PREFIX / "lib"), "-lsymengine", "-lmpfr", "-lgmp", "-o", str(library_path)]
+    command += ["-L" + str(PREFIX / "lib"), "-Wl,-rpath," + str(PREFIX / "lib"), "-lsymengine", "-lflint", "-lmpfr", "-lgmp", "-o", str(library_path)]
     subprocess.run(command, check=True)
     library = ctypes.CDLL(str(library_path))
     pointer = ctypes.c_void_p
@@ -49,11 +49,11 @@ def main():
     library.axiom_rational_binary64.argtypes = [ctypes.c_char_p, size, ctypes.c_char_p, size, ctypes.c_int32, ctypes.POINTER(ctypes.c_double)]
     library.axiom_polynomial_power.argtypes = [ctypes.c_char_p, size, ctypes.c_uint32, pointer_to_pointer, ctypes.POINTER(size)]
     versions = {}
-    for kind in ("bigint", "decimal", "polynomial"):
+    for kind in ("bigint", "decimal", "polynomial", "polynomial_factor"):
         function = getattr(library, "axiom_" + kind + "_backend_version")
         function.restype = ctypes.c_char_p
         versions[kind] = function().decode()
-    assert versions == {"bigint": "6.3.0", "decimal": "4.2.2", "polynomial": "0.16.1"}, versions
+    assert versions == {"bigint": "6.3.0", "decimal": "4.2.2", "polynomial": "0.16.1", "polynomial_factor": "3.6.0"}, versions
     assert library.axiom_decimal_backend_thread_safe() == 1
 
     def create(number):

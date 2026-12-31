@@ -30,11 +30,17 @@ jobs:
         with:
           path: .native-math
           key: native-math-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('ThirdParty/native-math.lock.json', 'script/build_native_math.py') }}
-      - name: Build and independently verify locked native arithmetic
-        run: |
-          python3 script/build_native_math.py --check
-          python3 script/test_native_math.py
+      - name: Build locked native arithmetic and run upstream checks
+        id: portable-dependencies
+        run: python3 script/build_native_math.py --check
+      - name: Verify native arithmetic ABI independently
+        if: ${{ !cancelled() && steps.portable-dependencies.outcome == 'success' }}
+        run: python3 script/test_native_math.py
+      - name: Verify installed polynomial factor ABI independently
+        if: ${{ !cancelled() && steps.portable-dependencies.outcome == 'success' }}
+        run: python3 script/test_polynomial_factor_candidate.py --installed
       - name: Compile and exercise shared offline modules
+        if: ${{ !cancelled() && steps.portable-dependencies.outcome == 'success' }}
         run: |
           python3 script/check_repository.py
           python3 script/test_coverage_gate.py
@@ -43,6 +49,7 @@ jobs:
           set -o pipefail
           swift test --parallel --xunit-output artifacts/portable-tests.xml 2>&1 | tee artifacts/portable-swift-tests.log
       - name: Exercise actual CLI and MCP binaries
+        if: ${{ !cancelled() && steps.portable-dependencies.outcome == 'success' }}
         run: |
           python3 script/run_reference_checks.py
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4, pinned
@@ -55,6 +62,8 @@ jobs:
             artifacts/portable-tests-swift-testing.xml
             artifacts/coverage/CoverageGateResults.json
             artifacts/native-math/IndependentReferenceResults.json
+            artifacts/polynomial-factor-native/NativeResults.json
+            artifacts/polynomial-factor/ReferenceResults.json
             artifacts/precision/BoundaryReferenceResults.json
             artifacts/linear-algebra/ScalingReferenceResults.json
             artifacts/protocol/InterfaceResults.json
@@ -65,6 +74,7 @@ jobs:
             artifacts/small-eigen/ReferenceResults.json
             artifacts/distribution-density/ReferenceResults.json
             artifacts/list-control-shape/ReferenceResults.json
+            artifacts/nested-control-shape/ReferenceResults.json
             artifacts/distribution-moments/MomentReferenceResults.json
             artifacts/formula-context/FunctionContextReferenceResults.json
             artifacts/recognized-latex/ReferenceResults.json
@@ -105,7 +115,12 @@ jobs:
           python3 script/version.py
           python3 script/check_repository.py
           python3 script/build_native_math.py --check
-          python3 script/test_native_math.py
+      - name: Verify native arithmetic ABI independently
+        if: ${{ !cancelled() && steps.native-environment.outcome == 'success' }}
+        run: python3 script/test_native_math.py
+      - name: Verify installed polynomial factor ABI independently
+        if: ${{ !cancelled() && steps.native-environment.outcome == 'success' }}
+        run: python3 script/test_polynomial_factor_candidate.py --installed
       - name: Save verified native dependencies
         uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830 # v4, pinned
         if: ${{ steps.native-cache.outputs.cache-hit != 'true' }}
@@ -218,6 +233,7 @@ jobs:
             artifacts/small-eigen/ReferenceResults.json
             artifacts/distribution-density/ReferenceResults.json
             artifacts/list-control-shape/ReferenceResults.json
+            artifacts/nested-control-shape/ReferenceResults.json
             artifacts/distribution-moments/MomentReferenceResults.json
             artifacts/formula-context/FunctionContextReferenceResults.json
             artifacts/recognized-latex/ReferenceResults.json
@@ -229,6 +245,8 @@ jobs:
             artifacts/student-workflow/
             artifacts/list-control-reference/ReferenceResults.json
             artifacts/native-math/IndependentReferenceResults.json
+            artifacts/polynomial-factor-native/NativeResults.json
+            artifacts/polynomial-factor/ReferenceResults.json
             .native-math/BuildReceipt.json
             .native-math/logs/
           if-no-files-found: warn

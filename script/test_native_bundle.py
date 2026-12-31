@@ -14,6 +14,8 @@ import sys
 import tempfile
 import time
 
+from test_polynomial_factor_reference import cases as factor_reference_cases, check as check_factor_reference
+
 ROOT = Path(__file__).resolve().parents[1]
 SYSTEM_PREFIXES = ('/usr/lib/', '/System/Library/', '/System/Cryptexes/OS/')
 
@@ -119,7 +121,8 @@ def main():
                     matches = [p for p in libraries if p.name.startswith('lib' + library['name'] + '.')]
                     require(len(matches) == 1, 'Expected one bundled dynamic image for ' + library['name'])
                     expected_math[library['name']] = matches[0]
-            require({'gmp', 'mpfr'} <= expected_math.keys(), 'GMP and MPFR must be bundled dynamic libraries.')
+            require({'gmp', 'mpfr', 'flint'} <= expected_math.keys(), 'GMP, MPFR and FLINT must be bundled dynamic libraries.')
+            math_image_prefixes = tuple('lib' + name + '.' for name in expected_math)
 
             # Inspect all shipped entry points and dylibs. In this bundle layout,
             # MacOS and Helpers have the same parent relative to Frameworks.
@@ -164,17 +167,18 @@ def main():
                     if actual is not None:
                         require(actual.is_relative_to(copied) or str(actual).startswith(SYSTEM_PREFIXES),
                                 'A dependency resolves outside the copied bundle: ' + str(actual))
-                    if Path(dependency).name.startswith(('libgmp.', 'libmpfr.')):
+                    if Path(dependency).name.startswith(math_image_prefixes):
                         require(actual in expected_math.values(), 'Math dependency does not resolve to copied Frameworks.')
                         math_dependencies.add(actual)
                     resolved.append({'installName': dependency, 'resolvedPath': str(actual) if actual else system,
                                      'evidence': 'load-command-resolution'})
                 if path in entries:
                     require(set(expected_math.values()) <= math_dependencies,
-                            'An entry point does not load both packaged native math libraries: ' + str(path))
+                            'An entry point does not load every packaged native math library: ' + str(path))
                 receipt['nativeImages'].append({'path': str(path.relative_to(copied)), 'sha256': sha256(path),
                     'architectures': architectures, 'otoolLibraries': listing, 'rpaths': rpaths, 'dependencies': resolved})
 
+            factor_case = next(case for case in factor_reference_cases() if case['id'] == 'original-x4-plus4')
             requests = [
                 ('version', {'operation': 'version', 'arguments': {}}),
                 ('schema', {'operation': 'schema', 'arguments': {'name': 'workspace'}}),
@@ -182,6 +186,7 @@ def main():
                 ('gmp', {'operation': 'evaluate', 'arguments': {'expression': '9999999999999999999999999999999999999999^2'}}),
                 ('mpfr', {'operation': 'evaluate', 'arguments': {'expression': 'sqrt(2)', 'digits': 80}}),
                 ('symengine', {'operation': 'solve', 'arguments': {'expression': '(3*x+1)^2=0'}}),
+                ('flint', factor_case['request']),
             ]
             version = json.loads(run([cli, '--version'], work, trace=True).stdout)
             require(version.get('version') == semver and version.get('build') == str(canonical['build']),
@@ -224,6 +229,7 @@ def main():
             require(native['integerLibrary'] == 'GMP' and native['integerVersion'] == versions['gmp'] and
                     native['elementaryLibrary'] == 'MPFR' and native['elementaryVersion'] == versions['mpfr'] and
                     native['polynomialLibrary'] == 'SymEngine' and native['polynomialVersion'] == versions['symengine'] and
+                    native['polynomialFactorLibrary'] == 'FLINT' and native['polynomialFactorVersion'] == versions['flint'] and
                     native['elementaryThreadLocalState'] is True, 'Actual native backend version mismatch.')
             require(cli_results['capabilities']['offline'] is True and cli_results['capabilities']['version'] == semver,
                     'Relocated capabilities mismatch.')
@@ -235,10 +241,15 @@ def main():
                     'MPFR 80-place result mismatch.')
             require(cli_results['symengine'].get('exactRoots') == ['-1/3'] and
                     cli_results['symengine'].get('isComplete') is True, 'SymEngine polynomial-power solve mismatch.')
+            factor_issues, factor_observed = check_factor_reference(factor_case, cli_results['flint'], None)
+            require(not factor_issues, 'FLINT exact factorization after relocation failed: ' + '; '.join(factor_issues))
+            receipt['factorizationCheck'] = {'fixtureID': factor_case['id'],
+                'expectedContent': factor_case['content'], 'expectedFactors': factor_case['factors'],
+                'observed': factor_observed, 'independentExactProductVerified': True}
             receipt['nativeMath'] = native
             receipt['mathChecks'] = [{'id': name, 'request': request, 'cli': cli_results[name],
                 'mcpStructured': by_id[name]['result']['structuredContent'], 'passed': True}
-                for name, request in requests if name in ('gmp', 'mpfr', 'symengine')]
+                for name, request in requests if name in ('gmp', 'mpfr', 'symengine', 'flint')]
 
             observed = set()
             for command in receipt['commands']:
@@ -246,7 +257,7 @@ def main():
                     command['observedMathImages'] = []
                     for line in command.get('stderr', '').splitlines():
                         match = re.search(r'(/[^\n]*?\.dylib)(?:\s|$)', line) if line.startswith('dyld') else None
-                        if match and Path(match.group(1)).name.startswith(('libgmp.', 'libmpfr.')):
+                        if match and Path(match.group(1)).name.startswith(math_image_prefixes):
                             path = Path(match.group(1)).resolve()
                             require(path in expected_math.values(), 'dyld loaded math outside the relocated bundle: ' + str(path))
                             observed.add(str(path))
