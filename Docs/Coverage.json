@@ -9641,14 +9641,14 @@
     }
   ],
   "developmentCheckpoint": {
-    "build": 66,
+    "build": 67,
     "branch": "codex/cloud-computation-20261231",
     "restoredCommit": "1d0745ae81c70933db1561661dfa92bdc8ed5745",
-    "implementationParent": "eda792ee9e8874491864f4450351883c5a95fe71",
+    "implementationParent": "4ba9aefa899a3237bdfbdabafef455492beb2ca1",
     "continuation": "Docs/DevelopmentProgress.md",
     "verificationRecord": "Docs/Build66Integration.json",
-    "validation": "The original 17 statistical persistence operations all failed. The initial configuration integration restored 16/17 per helper. A structured source selection error and forwarding the original expression for block-selected primitives finished the paired checks. Each adapter passed all 17, with six real SVG files and four editable files per writer. A separate primitive check exercised polygon, line and function selections. All 62 selected XCTest methods, 60 format cases, 27 chart expressions, 36 bin edges, 48 projections, 11 guide operations and interface tests passed.",
-    "ciStatus": "This local source has no Mac or physical acceptance yet. Read the latest source-specific links in Docs/DevelopmentProgress.md.",
+    "validation": "Build 67 selected for clean full verification. Earlier evidence is bound to its individual source. No combined test outcome until the matching receipts exist.",
+    "ciStatus": "Await clean Linux tests followed by full GitHub PR 1 jobs. Focused 0c9b558 is a different inspector implementation.",
     "sourceIdentity": "Actual sourceCommit and sourceFingerprint are recorded by the executing CI tools; neither is invented before the integration commit.",
     "releaseStatus": "Blocked; all 358 original requirements remain pending final acceptance.",
     "latestActualNativeMultiwindow": {
@@ -9772,9 +9772,9 @@
       "geometryHistoricalRun": "https://github.com/airanluo-dot/Axiom/actions/runs/52938364155",
       "autosaveControlResults": "Docs/Evidence/Cloud-AutosaveControls65.json"
     },
-    "sourceFingerprint": "a87441e63e0463177b13fccd97c4d33de4c08c724a3e51600b449064d2a654fa",
+    "sourceFingerprint": "f2b2b3e7f0f71b0a791c0d9545622d268e8f30559d60d92a74d9730e803bf94b",
     "moduleReferenceResults": "Docs/Evidence/Cloud-StatisticalFiles66.json",
-    "previousCI": "https://github.com/airanluo-dot/Axiom/actions/runs/52940573415",
+    "previousCI": "https://github.com/airanluo-dot/Axiom/actions/runs/52945996033",
     "previousCIResults": "Docs/Evidence/Cloud-Native-d47f6f6.json",
     "parallelNativeStatistics": {
       "branch": "codex/native-statistical-presentation-20261231",
@@ -9795,7 +9795,6 @@
         "physicalAcceptance": "pending"
       }
     },
-    "previousNativeCIResults": "Docs/Evidence/Cloud-Native-d47f6f6.json",
-    "mergedSource": "0c9b558d3188534fd474ccd7361c0dadfaafab4d"
+    "previousNativeCIResults": "Docs/Evidence/Cloud-AXCrash-0b8c184.json"
   }
 }

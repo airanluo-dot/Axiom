@@ -1,5 +1,31 @@
 # Axiom development continuation
 
+## Build 67 实际集成与复验入口
+
+当前分支 `codex/cloud-computation-20261231`，代码父提交 `4ba9aefa899a3237bdfbdabafef455492beb2ca1`。
+双平台复验输入指纹 `f2b2b3e7f0f71b0a791c0d9545622d268e8f30559d60d92a74d9730e803bf94b`。主分支仍为 `1d0745ae81c70933db1561661dfa92bdc8ed5745`。
+本次只在唯一版本源增加构建号，发行目标仍为 Axiom 0.1.0 Beta 1。未创建发布标签或发行版。
+358 项原始要求全部保留且待最终验收。下面是本次推送前的记录，不预填全量测试或实机结论。
+
+- 原始 Build 66 在 [PR 2](https://github.com/airanluo-dot/Axiom/actions/runs/52940573415) 的 Mac 学生测试失败。
+  [点交互通过的独立运行](Evidence/Cloud-NativeRun-506b355.json) 与
+  [新版检查器的实际崩溃](Evidence/Cloud-AXCrash-0b8c184.json) 分属不同源码。
+  [单标签实验](https://github.com/airanluo-dot/Axiom/actions/runs/52950191678) 单独核对。
+  当前合并采用原生 NSTextField 显示点坐标，要求朗读标签、实际值、可选择复制、更新及手势均通过。
+- 保留 [圆锥变换](Evidence/Cloud-ConicRange66.json)、[下标和撇号](Evidence/Cloud-NormalizedEdits66.json)、
+  [精确分箱与密度](Evidence/Cloud-BinEdges66.json)、[选项存储与图形交换](Evidence/Cloud-StatisticalFiles66.json)、
+  [目录范围](Evidence/Cloud-ScopedLists66.json) 与 [安装包验证控制](Evidence/Cloud-DistributionControls66.json) 的原始检查。
+- 取回 `origin/codex/file-management-20261231` 的缺失文件操作诊断后，继续实作和验证移动、复制、
+  系统废纸篓与目录管理。另需跟踪模型加载的磁盘写入、文档迁移、本地解释和实际性能。
+  状态按每条证据范围记录。没有账户或网络回退。
+
+从本提交执行 `python3 script/build_native_math.py --check`，`python3 script/verify_swiftmath.py`，
+`python3 script/test_polynomial_factor_candidate.py --installed`，`python3 script/check_repository.py`，
+`python3 script/test_coverage_gate.py`，`swift test --parallel`，构建 axiom、axiom-mcp 后执行
+`python3 script/run_reference_checks.py`。用 `.github/workflows/verify.yml` 在真实 macOS 27 ARM64 环境
+执行原生构建、移动、DMG 和 ZIP 检查、识别、断网与 UI。实体机人工检查见 [Acceptance.md](Acceptance.md)。
+实际全量结果将另行绑定源码提交、树和指纹。
+
 ## StatisticalFiles66 on `codex/cloud-computation-20261231`, build 66
 
 Parent `eda792ee9e8874491864f4450351883c5a95fe71`. The source fingerprint is
