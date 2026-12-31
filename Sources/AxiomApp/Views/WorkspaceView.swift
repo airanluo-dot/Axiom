@@ -17,6 +17,7 @@ struct WorkspaceView: View {
     @State private var searchText = ""
     @State private var evaluation: WorkspaceEvaluation?
     @State private var evaluationToken = UUID()
+    @State private var toneSession = NativeToneSession()
     @State private var toolsVisible = false
     @State private var recognitionVisible = false
     @State private var exportVisible = false
@@ -98,7 +99,11 @@ struct WorkspaceView: View {
             if let timerToken, timerToken != token { stopActionTimer() }
             if let sliderToken, sliderToken != token { stopSliderAnimation() }
         }
+        .onChange(of: workspace.id) { _, _ in toneSession.close() }
+        .onChange(of: document.configuration.fileURL) { _, _ in toneSession.mute() }
+        .onChange(of: document.externalChange != nil) { _, changed in if changed { toneSession.mute() } }
         .onDisappear {
+            toneSession.close()
             stopActionTimer(); stopSliderAnimation()
             if !openingImportedDocument { cancelImports() }
         }
@@ -352,6 +357,27 @@ struct WorkspaceView: View {
                 }
             } label: { Label("插入", systemImage: "plus") }
             .accessibilityIdentifier("workspace.insert")
+            if toneSession.selection.hasTones || toneSession.lastError != nil {
+                Menu {
+                    Button(toneSession.selection.isMuted ? "播放音频" : "全部静音",
+                           systemImage: toneSession.selection.isMuted ? "speaker.wave.2" : "speaker.slash") {
+                        toneSession.toggleGlobal()
+                    }
+                    .keyboardShortcut("m", modifiers: [.option])
+                    .disabled(!toneSession.selection.hasTones)
+                    Button("切换当前项静音") {
+                        if let selectedID { toneSession.toggleItem(selectedID) }
+                    }
+                    .keyboardShortcut("h", modifiers: [.option, .shift])
+                    .disabled(selectedID.map { toneSession.selection.count(for: $0) == 0 } ?? true)
+                    if let error = toneSession.lastError { Text(error) }
+                    Text("打开文档时静音；仅此窗口的显式播放操作启用声音。")
+                } label: {
+                    Label(toneSession.selection.isMuted ? "音频已静音" : "音频已启用",
+                          systemImage: toneSession.selection.isMuted ? "speaker.slash" : "speaker.wave.2")
+                }
+                .accessibilityIdentifier("workspace.tone.menu")
+            }
             Button("数学工具", systemImage: "function") { toolsVisible = true }
             Button("识别公式", systemImage: "text.viewfinder") { recognitionVisible = true }
             Button("导出", systemImage: "square.and.arrow.up") { exportVisible = true }
@@ -368,7 +394,11 @@ struct WorkspaceView: View {
                            sliderRunning: sliderBlockID == block.id && sliderToken == document.transientChangeID,
                            toggleSliderAnimation: { toggleSliderAnimation(block.id) },
                            chooseImage: { chooseImage(for: block.id) }, showTools: { selectedID = block.id; toolsVisible = true },
-                           duplicate: { duplicate(block.id) }, remove: { remove(block.id) })
+                           duplicate: { duplicate(block.id) }, remove: { remove(block.id) },
+                           toneCount: toneSession.selection.count(for: block.id),
+                           toneMuted: toneSession.selection.isItemMuted(block.id),
+                           toneGloballyMuted: toneSession.selection.isMuted,
+                           toggleTone: { toneSession.toggleItem(block.id) })
     }
 
     private func compactEditor(_ block: MathBlock) -> some View {
@@ -606,7 +636,10 @@ struct WorkspaceView: View {
         let snapshot = document.workspace
         let worker = Task.detached(priority: .userInitiated) { WorkspaceEvaluator.evaluate(snapshot) }
         let result = await withTaskCancellationHandler { await worker.value } onCancel: { worker.cancel() }
-        if !Task.isCancelled, document.workspace.revision == snapshot.revision { evaluation = result }
+        if !Task.isCancelled, document.workspace.revision == snapshot.revision {
+            evaluation = result
+            toneSession.update(document: snapshot, evaluation: result)
+        }
     }
 
     private func chooseImportFiles() {

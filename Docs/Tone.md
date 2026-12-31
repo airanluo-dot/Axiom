@@ -57,3 +57,36 @@ swift test --parallel --filter 'ToneTests|WorkspaceToneTests'
 原生 AVAudioEngine、初始静音/单项控制、关闭及错误停止、离线渲染和实机交互仍需本模块
 后续代码与统一 macOS 验证；不把共享描述单独标成 AUDIO-001 验收。
 原始 358 项整体范围、原生 UI 与完整 Beta 发行验收仍未完成。
+
+
+## 首轮真实共享结果及原生后续
+
+共享源码 497c6702ec2ed8fc04e3ecda60a2075189ab935b 的
+[run 52932430677](https://github.com/airanluo-dot/Axiom/actions/runs/52932430677)
+实际编译了两个助手，39/39 固定参考各自在 CLI、MCP 通过，4 个验证器控制通过。
+选定 XCTest 尚未执行：测试误引用仅 macOS 可用的 MathTypesetting，编译失败；
+将该排版断言移至 NativeToneTests，保留全部共享断言，不能把该轮说成单测通过。
+[原始收据索引](Evidence/Tone-InitialCI.json) 与两个完整 job 日志保留此区别。
+
+原生增量使用 [AVAudioSourceNode](https://developer.apple.com/documentation/avfaudio/avaudiosourcenode)
+和 [AVAudioEngine](https://developer.apple.com/documentation/avfaudio/avaudioengine)；
+不依赖网络、文件音轨或外部进程。64 个声部的控制发布用 Swift
+[Synchronization.Atomic](https://developer.apple.com/documentation/synchronization/atomic)，
+每个回调只尝试读取一次完整发布，不等待锁、不自旋或分配。相位和工作缓冲由单一
+渲染回调拥有。音频格式为 48000 Hz、双声道非交错 Float32；系统引擎负责设备格式转换。
+连续变量更新沿用正在运行的源节点。增益平滑用最长五毫秒的斜坡，共同余量归一化
+保持声部相对增益并把混合峰值限制在 0.1；单声部 gain=1 的标称峰值为 0.01。
+这不是声压、设备响度或听力保护的实机测量。
+
+WorkspaceTonePlayback 只读已经返回的 typed value，不再次求值公式。每个窗口单独
+保存瞬时授权，初始/重开为全局静音，播放许可不进入 Codable、自动保存或动作记录。
+点击单项播放会只启用该项；全局与单项静音分别控制。正在播放的表达式报错后停止并撤销
+授权，修好公式不会自行恢复。关闭窗口、切换文件或出现外部修改冲突时停止。禁用或删除
+项目移除对应声部。选择超过 64 个同时声部时明确报资源错误，不丢掉多余声部假装播放完整列表。
+
+原生测试只使用固定非音乐正弦信号，通过 Apple 的
+[offline manual rendering](https://developer.apple.com/documentation/avfaudio/avaudioengine/enablemanualrenderingmode(_:format:maximumframecount:))
+实际渲染，独立测量双声道、RMS、目标频率相关幅度、混合相对增益、更新和静音后的零样本。
+排版断言也在该原生组。该组尚未在 macOS 编译或运行，供下一次统一 Apple Silicon /
+macOS 27 / Xcode 27 验证，不另行重复整套 Mac 构建。真实扬声器、设备切换和用户手动
+播放/静音交互仍需实机验收；既有音频图形探索也仍按其自身证据验收。
