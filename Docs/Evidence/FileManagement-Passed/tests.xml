@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<testsuites>
+<testsuite name="TestResults" errors="0" tests="37" failures="0" time="1.3811294570000001">
+<testcase classname="AxiomAutomationTests.AutomationTests" name="testAsyncMCPUsesTheSameProtocolValidationAndEngine" time="0.030998657">
+</testcase>
+<testcase classname="AxiomAutomationTests.AutomationTests" name="testFileAccessScope" time="0.030970104">
+</testcase>
+<testcase classname="AxiomAutomationTests.AutomationTests" name="testForwardDefinitionsAndCycleDiagnostics" time="0.030980319">
+</testcase>
+<testcase classname="AxiomAutomationTests.AutomationTests" name="testActionsUsePreviousSnapshot" time="0.031042864">
+</testcase>
+<testcase classname="AxiomAutomationTests.AutomationTests" name="testJSONIntegerConversionRejectsOutOfRangeWithoutTrapping" time="0.026413195">
+</testcase>
+<testcase classname="AxiomAutomationTests.AutomationTests" name="testMCPHandshakeAndMathErrors" time="0.026409346">
+</testcase>
+<testcase classname="AxiomAutomationTests.AutomationTests" name="testForwardFunctionsUseSameParserInWorkspaceAndAPI" time="0.026413494">
+</testcase>
+<testcase classname="AxiomAutomationTests.AutomationTests" name="testMathMLStructuralRoundtrip" time="0.028162245">
+</testcase>
+<testcase classname="AxiomAutomationTests.AutomationTests" name="testUnitsRejectDimensionMismatch" time="0.019614439">
+</testcase>
+<testcase classname="AxiomAutomationTests.DocumentListScopeTests" name="testCancellationPreventsEnumeration" time="0.026163971">
+</testcase>
+<testcase classname="AxiomAutomationTests.AutomationTests" name="testSharedExactEvaluationAndTypedFailure" time="0.028840399">
+</testcase>
+<testcase classname="AxiomAutomationTests.DocumentListScopeTests" name="testOnlyUsableAliasesAreReturnedAndDepthIsExplicit" time="0.034058596">
+</testcase>
+<testcase classname="AxiomAutomationTests.FileOperationsTests" name="testFileToolsPublishActualRequiredFieldsAndResultSchemas" time="0.019938448">
+</testcase>
+<testcase classname="AxiomAutomationTests.FileOperationsTests" name="testAsyncBatchUsesSharedFileOperationsAndKeepsIndependentFailures" time="0.032272137">
+</testcase>
+<testcase classname="AxiomAutomationTests.FileOperationsTests" name="testSharedFileOperationsResolveBothPathsInsideTheConfiguredRoot" time="0.025472704">
+</testcase>
+<testcase classname="AxiomDocumentTests.DocumentFileOperationsTests" name="testCancelledDirectoryListingDoesNotReturnPartialResults" time="0.02184971">
+</testcase>
+<testcase classname="AxiomDocumentTests.DocumentFileOperationsTests" name="testCopyAndSaveShareDestinationExclusion" time="0.028417395">
+</testcase>
+<testcase classname="AxiomDocumentTests.DocumentFileOperationsTests" name="testCopyPreservesOriginalBytesIdentityAndRevision" time="0.02584775">
+</testcase>
+<testcase classname="AxiomDocumentTests.DocumentFileOperationsTests" name="testDirectoryCreationAndFileTypeFailuresRetainExistingItems" time="0.027185481">
+</testcase>
+<testcase classname="AxiomDocumentTests.DocumentFileOperationsTests" name="testExistingDestinationsAreNeverOverwritten" time="0.02740632">
+</testcase>
+<testcase classname="AxiomDocumentTests.DocumentFileOperationsTests" name="testRenameAndMovePreserveOriginalBytesAndReopen" time="0.026221593">
+</testcase>
+<testcase classname="AxiomDocumentTests.DocumentFileOperationsTests" name="testSamePathOperationsAreRejectedWithoutChangingDocument" time="0.025038368">
+</testcase>
+<testcase classname="AxiomDocumentTests.DocumentFileOperationsTests" name="testSourceAliasesUseExistingPathResolution" time="0.02593773">
+</testcase>
+<testcase classname="AxiomDocumentTests.DocumentFileOperationsTests" name="testStaleCopyAndMoveDoNotCreateDestinationOrChangeSource" time="0.028810067">
+</testcase>
+<testcase classname="AxiomDocumentTests.DocumentListingTests" name="testEmptyDirectoryReturnsEmptyInBothModes" time="0.017250639">
+</testcase>
+<testcase classname="AxiomDocumentTests.DocumentFileOperationsTests" name="testTrashUsesNativeServiceOrExplicitUnsupportedError" time="0.024658495">
+</testcase>
+<testcase classname="AxiomDocumentTests.DocumentFileOperationsTests" name="testTypedListingsPreserveHiddenAndLinkSemantics" time="0.032136402">
+</testcase>
+<testcase classname="AxiomDocumentTests.DocumentListingTests" name="testFileSymlinkRetainsItsNameWithoutFollowingDirectoryLinks" time="0.023416102">
+</testcase>
+<testcase classname="AxiomDocumentTests.DocumentListingTests" name="testListingDoesNotDecodeAnInProgressRegularDocument" time="0.022119066">
+</testcase>
+<testcase classname="AxiomDocumentTests.DocumentListingTests" name="testHiddenFilesAndDirectoriesKeepExistingEnumerationSemantics" time="0.026319">
+</testcase>
+<testcase classname="AxiomDocumentTests.DocumentListingTests" name="testMissingDirectoryStillThrowsInNonrecursiveMode" time="0.020419861">
+</testcase>
+<testcase classname="AxiomDocumentTests.DocumentTests" name="testHistoryAndSearchPreserveIdentity" time="0.017041058">
+</testcase>
+<testcase classname="AxiomDocumentTests.DocumentListingTests" name="testNonrecursiveReturnsFilesWithoutDirectoriesNamedAxiom" time="0.030532133">
+</testcase>
+<testcase classname="AxiomDocumentTests.DocumentTests" name="testOpenDocumentRoundtripAndFutureSchema" time="0.023206489">
+</testcase>
+<testcase classname="AxiomDocumentTests.DocumentListingTests" name="testRecursiveReturnsDescendantsWithoutDocumentNamedDirectories" time="0.032177975">
+</testcase>
+<testcase classname="AxiomDocumentTests.DocumentTests" name="testQuotedCSVAndTSVRoundtrip" time="0.016032278">
+</testcase>
+<testcase classname="AxiomDocumentTests.DocumentTests" name="testRevisionPreventsLostExternalEdits" time="0.441354627">
+</testcase>
+</testsuite>
+</testsuites>
+

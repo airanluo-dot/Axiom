@@ -153,3 +153,60 @@ This checkpoint is **not a test success claim**. Its source must run the origina
 parallel scoped-link queries, and the combined shared tests. Actual Mac Trash,
 coordinator/presenter behavior, native UI and App Intents remain for the root's
 unified native batch. No version or original coverage ID is modified.
+
+## Actual successful Linux result
+
+[Run 52951890939](https://github.com/airanluo-dot/Axiom/actions/runs/52951890939)
+completed successfully for product source
+`846bccc54b91521402d7b5e6a746bdad00cb0829`. The real XML contains **37/37 passing
+XCTest cases**. The actual CLI and MCP each pass **36/36** original file-operation
+requests, with fixture and checker SHA-256 identical to the original failed run.
+The prior document-list fixture remains **14/14 per executable**, and the two
+additional scoped alias queries in each executable pass as well. Both native
+dependency checks passed and the actual cache log reports a matching hit.
+
+The source identity records Linux x86_64, Swift 6.2.4, Sources tree
+`c66f2ec568deb010dab0b71564568edc8dc2e8de`, and source fingerprint
+`2e402bf6d0fd1c139fe61fa669c9131f151b3c71c5123521756893b2f985b088`.
+The independent source snapshot includes the parallel `016a33a5` history before
+the five operation implementations. It is not evidence for later cloud commits.
+
+Actual requests verified two raw-byte copy modes, same-directory rename and
+relocation, unchanged document identity/revision on copies and moves, rereadable
+outputs, protected destinations, stale/malformed/missing preconditions, workspace
+boundaries, typed depth/hidden/link behavior, complete bounded listings and invalid
+input errors. Shared XCTest also ran the save-versus-copy destination race,
+cancellation and asynchronous batch behavior.
+
+**Native Trash did not execute.** On this Linux run, the valid/stale Trash requests
+verified explicit platform rejection and unchanged original bytes. The receipt
+records `nativeTrashExecuted: false`; neither those checks nor the conditional
+macOS source are a macOS acceptance result. Native coordination/presenters,
+real Trash paths and cleanup, system File menu actions, Finder and App Intents
+still require the unified actual Mac run and relevant usage acceptance.
+
+Permanent [manifest](Evidence/FileManagement-Passed/Manifest.json),
+[raw job log](Evidence/FileManagement-Passed/Job.log),
+[XCTest XML](Evidence/FileManagement-Passed/tests.xml),
+[source identity](Evidence/FileManagement-Passed/SourceIdentity.json),
+[all file-operation requests/replies/inventories](Evidence/FileManagement-Passed/ReferenceResults.json),
+[all listing and scoped-alias controls](Evidence/FileManagement-Passed/DocumentListReferenceResults.json),
+[run summary](Evidence/FileManagement-Passed/RunSummary.json) and
+[bounded source-only review](Evidence/FileManagement-Passed/SourceScopeReview.json)
+are retained. GitHub's artifact digest is recorded as metadata, not represented
+as an independently downloaded archive checksum.
+
+The writer locks preserve the existing caller-path naming for direct
+`DocumentStore.save` calls. Public automation resolves paths before dispatch;
+the copy-versus-save race uses the same resolved destination. A lower-level caller
+saving through a distinct unresolved alias has not been established to share the
+canonical target's lock. This old direct-store boundary was not expanded or
+reported as verified by the source review.
+
+Register `python3 script/test_document_file_reference.py` in the shared reference
+runner. Its fixed count is 36 operation requests per actual executable and its
+receipt is `artifacts/file-management/ReferenceResults.json`. The evidence-only
+follow-up preserves the tested product Sources and does not trigger another build.
+Version/coverage and the unified native batch remain owned by root integration.
+No original requirement ID, Beta number, release tag or acceptance status changes
+because of this bounded Linux result.
