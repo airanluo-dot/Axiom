@@ -14,8 +14,25 @@ extension MathSegment {
         let t = try SpatialMath.rational(parameter)
         let delta = try SpatialMath.differences(end, start)
         let origin = try start.coordinates.map(SpatialMath.rational)
-        return try SpatialMath.point(zip(origin, delta).map { $0 + $1 * t },
-                                     exact: isExact && parameter.isExact)
+        let projected = try SpatialMath.point(zip(origin, delta).map { $0 + $1 * t },
+                                              exact: isExact && parameter.isExact)
+        var coordinates = projected.coordinates
+        for index in coordinates.indices {
+            guard case .real(let rounded) = coordinates[index], rounded == 0 else { continue }
+            // Rational zero has no sign. Restore only the supplied binary64
+            // endpoint bits or an unchanged, identically signed real zero axis.
+            // Projection still determines types and rejects nonzero underflow.
+            if t.isZero, case .real(let first) = start.coordinates[index], first == 0 {
+                coordinates[index] = .real(first)
+            } else if t == 1, case .real(let last) = end.coordinates[index], last == 0 {
+                coordinates[index] = .real(last)
+            } else if case .real(let first) = start.coordinates[index],
+                      case .real(let last) = end.coordinates[index],
+                      first == 0, first.bitPattern == last.bitPattern {
+                coordinates[index] = .real(first)
+            }
+        }
+        return try MathPoint(coordinates)
     }
 
     /// Closest parameter on the closed segment. The dot products and ratio

@@ -207,3 +207,53 @@ is rescaled before rounding, preserving the corresponding three-unit offset.
 Projection and closest-parameter calculations use the stored normal's actual
 squared norm. The unrounded line residual also decides equality at a tolerance
 boundary. See [combined evidence](Evidence/Cloud-LinearSupport65.json).
+
+## Passing 18-case result and independent signed-zero review
+
+[Run 52936712208](https://github.com/airanluo-dot/Axiom/actions/runs/52936712208)
+tested `8efd8888d9070ac758c5c95f110a4ac17b3746a4`: 150/150 selected XCTest,
+20/20 range, 17/17 residual, 18/18 linear and 152/152 planar checks passed
+through both actual helpers. Its Sources tree is
+`7882b335805c8180bf60aac4c0b07c0eb986296a`.
+Complete passing evidence remains under `Docs/Evidence/GeometryLinear-18Passed/`.
+
+A separate read-only review then identified a missing derived-value check:
+native GeometrySegment restores unchanged negative-zero axes, while shared
+MathSegment interpolation converts zeros through unsigned Rational zero.
+The prior tests covered native interpolation and stored workspace points,
+not derived workspace gliders. This is not included in the 18-case pass.
+
+The next unchanged-product baseline adds two Swift methods for shared
+endpoint/interior/extrapolated zero bits, equal/opposite zero signs, exact
+Rational zero, and derived gliders after save/reopen. Four actual CLI/MCP
+requests check the branch of arg(complex(-1, gliderCoordinate)): a retained
+negative-zero component selects -pi. This avoids depending on a JSON
+renderer spelling negative zero. The original 18 requests stay unchanged;
+the linear suite now contains 22 cases. No native acceptance or full
+requirement completion is claimed.
+
+## Actual shared-glider zero baseline and merged correction
+
+[Run 52937682076](https://github.com/airanluo-dot/Axiom/actions/runs/52937682076)
+tested `a5a6f74d2f75bc123b8eca5f9262e73ce4aa18e7` with product Sources
+unchanged from 8efd8888. Exactly the two new signed-zero methods failed
+among 152 XCTest methods. Actual CLI/MCP each passed 18/22 linear requests;
+all four new argument-branch requests returned +pi instead of -pi.
+The existing 20/17/152 checks passed on each helper. Full original evidence
+is retained under `Docs/Evidence/GeometryGliderZero-Baseline/`.
+
+The product correction builds on current cloud
+`8a414ba48964fc77aeb4e322e8bfae75d593cf0a`, retaining its typed
+resource_limit propagation, subnormal determinant scaling, line glider,
+normal-norm and unrounded residual-tolerance improvements. Its stronger
+original error-code assertion and added determinant test are preserved.
+
+Shared MathSegment interpolation still calculates and projects all values
+through the same exact kernel. Only an already projected real zero can then
+recover the selected original real endpoint's zero bits, or an identically
+signed real-zero axis shared by both endpoints. Rational zero remains
+unsigned; output exactness, mixed inputs, nonzero range errors and
+extrapolation semantics are unchanged. Native GeometrySegment now delegates
+completely to that shared path and has no separate endpoint/axis fixup.
+The original failing signed-zero tests and four requests remain unchanged.
+The integrated source requires its own focused and macOS validation.
