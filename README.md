@@ -13,9 +13,28 @@ the artifact and signing policy. Use a copy of important work during testing.
 在 [GitHub Releases](https://github.com/airanluo-dot/Axiom/releases) 查看可用的下载和校验文件。
 试用时请使用重要文档的副本。
 
-新建空白工作区，点击「试试抛物线与直线」。选中图线，在右侧查看两个交点。
-把 `y=x+2` 改为 `y=x+3` 观察变化，按 ⌘Z 撤销，再按 ⌘S 保存。
-[入门手册](Docs/OfflineGuide.md)也随应用一起安装。
+新建空白工作区，点击「试试抛物线与直线」。选中图线，右侧会列出交点
+**(−2, 0)** 和 **(4, 6)**。把 `y=x+2` 改为 `y=x+3` 观察变化，
+按 ⌘Z 撤销，再按 ⌘S 保存。重开文档后仍可编辑两条曲线。
+[示例文档](Examples/ParabolaAndLine.axiom)和[入门手册](Docs/OfflineGuide.md)都随应用安装。
+
+下图来自 [Build 68 的原生界面测试](https://github.com/airanluo-dot/Axiom/actions/runs/52971447946/job/164008168893)，
+展示重开已保存的学生文档后，图形和交点如何同时显示。
+
+![公理中的抛物线和直线，右侧检查器列出两个已证明的交点](Docs/Evidence/Cloud-UI-a69bcfd-05-reopened-curves-and-intersections.png)
+
+<details>
+<summary>查看同一次运行的空白工作区和统计图</summary>
+
+可以直接输入公式，也可以载入示例。
+
+![空白文档中的新建表达式、绘制图像、导入和示例入口](Docs/Evidence/Cloud-UI-a69bcfd-00-empty-workspace.png)
+
+对同一组数据改变分组对齐方式或纵轴，再把图形设置和数据一起保存。
+
+![重开的统计工作区中同时显示直方图、点图和箱线图](Docs/Evidence/Cloud-UI-a69bcfd-settings15-reopened-1.png)
+
+</details>
 
 ## Build and run
 
