@@ -83,7 +83,7 @@ public enum FunctionFeatureAnalyzer {
                 for root in exact {
                     let value = try engine.evaluate(expression, bindings: [variable: .exact(root)])
                     guard case .exact(let result) = value, result.isZero else { continue }
-                    verifiedExactProjections.insert(root.doubleValue)
+                    verifiedExactProjections.insert(try root.binary64())
                     if let point = try exactPoint(root, value: result, kind: .zero,
                         method: "Exact substitution verifies the original expression; the displayed binary64 coordinate may differ from this exact input.") { try append(point) }
                 }
@@ -152,7 +152,7 @@ public enum FunctionFeatureAnalyzer {
                     let first = try engine.evaluate(expression, bindings: [variable: .exact(root)])
                     let second = try engine.evaluate(otherAST, bindings: [variable: .exact(root)])
                     guard case .exact(let value) = first, case .exact(let otherValue) = second, value == otherValue else { continue }
-                    verifiedExactProjections.insert(root.doubleValue)
+                    verifiedExactProjections.insert(try root.binary64())
                     if let point = try exactPoint(root, value: value, kind: .intersection,
                         method: "Exact substitution into both original functions proves this intersection; the numeric coordinates are display projections.") { found.append(point) }
                 }
@@ -194,7 +194,7 @@ public enum FunctionFeatureAnalyzer {
     }
 
     private static func exactPoint(_ x: Rational, value y: Rational, kind: FunctionFeaturePoint.Kind, method: String) throws -> FunctionFeaturePoint? {
-        let px = x.doubleValue, py = y.doubleValue
+        let px = try x.binary64(), py = try y.binary64()
         guard px.isFinite, py.isFinite, px != 0 || x.isZero, py != 0 || y.isZero else { return nil }
         let projectedX = try Rational(exactBinary64: px), projectedY = try Rational(exactBinary64: py)
         return .init(x: px, y: py, kind: kind, isProven: true, method: method, exactX: x.description, exactY: y.description,

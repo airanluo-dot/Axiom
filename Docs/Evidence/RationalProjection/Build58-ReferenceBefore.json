@@ -1,0 +1,2750 @@
+{
+  "schemaVersion": 1,
+  "startedAt": "2026-12-31T04:56:31.211760+00:00",
+  "sourceCommit": "1c11c1ac725f411d684bbcfc5585e3163fb285d7",
+  "sourceFingerprint": "29f23b49c4ed0f50eb35b7ee507cc79f346cc0b0cf629f1d3df7c4fa32d9bb9b",
+  "worktreeChanges": [
+    "M Sources/AxiomApp/Support/NativeStatisticalForms.swift",
+    " M Sources/AxiomAutomation/FunctionFeatureAnalysis.swift",
+    " M Sources/AxiomAutomation/GeometryFunctionBridge.swift",
+    " M Sources/AxiomAutomation/PlotRendering.swift",
+    " M Sources/AxiomAutomation/WorkspacePlotInteractions.swift",
+    " M Sources/AxiomMath/ArcSource.swift",
+    " M Sources/AxiomMath/BigInteger.swift",
+    " M Sources/AxiomMath/BuiltinFunctions.swift",
+    " M Sources/AxiomMath/GeometryArithmetic.swift",
+    " M Sources/AxiomMath/MathEngine.swift",
+    " M Sources/AxiomMath/MathTypes.swift",
+    " M Sources/AxiomMath/NumericalCalculus.swift",
+    " M Sources/AxiomMath/NumericalLimits.swift",
+    " M Sources/AxiomMath/Polynomial.swift",
+    " M Sources/AxiomMath/RationalGraphAnalysis.swift",
+    " M Sources/AxiomMath/RegressionExpressions.swift",
+    " M Sources/AxiomMath/SeriesAnalysis.swift",
+    " M Sources/AxiomMath/SpatialTransforms.swift",
+    " M Sources/AxiomMath/StatisticalExpressions.swift",
+    " M Sources/AxiomNumerics/Distributions.swift",
+    " M Tests/Fixtures/rational-projection-reference.json",
+    " M script/generate_rational_projection_reference.py",
+    "?? script/test_rational_projection_reference.py"
+  ],
+  "sourceVersion": {
+    "major": 0,
+    "minor": 1,
+    "patch": 0,
+    "prerelease": [
+      "beta",
+      "1"
+    ],
+    "build": 60,
+    "product": "Axiom",
+    "marketing": "0.1.0",
+    "semver": "0.1.0-beta.1",
+    "tag": "v0.1.0-beta.1",
+    "title": "Axiom 0.1.0 Beta 1",
+    "channel": "beta"
+  },
+  "baselineOnly": true,
+  "declaredBinarySourceCommit": "1d0745ae81c70933db1561661dfa92bdc8ed5745",
+  "system": "Linux",
+  "architecture": "x86_64",
+  "binaryDirectory": "/workspace/scratch/043efd7648fb/evidence-conic-intersections-build58-baseline",
+  "fixture": "Tests/Fixtures/rational-projection-reference.json",
+  "fixtureSHA256": "b6fc66a1d5bf53b2693b622acc8b8ed15e98619edf7c47aea3526bc536a4ef48",
+  "binarySHA256": {
+    "axiom": "9db51992d67da3ed0a62f9d057fa1dbb3c4591f823d31aa2690c03647d73d7ac",
+    "axiom-mcp": "cb5420e464d4f89b742b821fd4e220cebe6154300f11997ca0a176083527a92b"
+  },
+  "adjacentResourceSHA256": {
+    "Axiom_AxiomDocument.resources/function-plugin.schema.json": "a72a2b298e8de0329c8be5a479232ad7c3ddf2e5e159c4a00813c6562c0d9b32",
+    "Axiom_AxiomDocument.resources/geometry.schema.json": "c2cf45e02d93dfedb2e75f195f3920d266a1c790f08ca8fc411d00fa0d5f6637",
+    "Axiom_AxiomDocument.resources/plot-series.schema.json": "5040c8f84a85dd6364a9231196b16bd4b7f4ae5d0926d39718cf5d80e0d3da0e",
+    "Axiom_AxiomDocument.resources/strokes.schema.json": "cea241c32454bcd975734b93ce1d9ecf42466382c6016609e05a3e881e21183f",
+    "Axiom_AxiomDocument.resources/workspace.schema.json": "0d081bb1ff3485c8fb3bf0e1c4a66ea18067a9e0a24504a2c6e85f8112d7f73d",
+    "Axiom_AxiomVersion.resources/Version.json": "7426c43e0a3103962fb17f15d6f99b528bf8e7a9cfb1a2603969aa543b1d2733"
+  },
+  "transcripts": {
+    "version": {
+      "command": [
+        "/workspace/scratch/043efd7648fb/evidence-conic-intersections-build58-baseline/axiom",
+        "--version"
+      ],
+      "stdin": null,
+      "startedAt": "2026-12-31T04:56:31.567405+00:00",
+      "exitCode": 0,
+      "stdout": "{\"build\":\"58\",\"displayName\":\"Axiom 0.1.0 Beta 1\",\"version\":\"0.1.0-beta.1\"}\n",
+      "stderr": "",
+      "finishedAt": "2026-12-31T04:56:31.584031+00:00",
+      "elapsedMilliseconds": 16.62184098677244
+    },
+    "rational-projection": {
+      "cli": {
+        "command": [
+          "/workspace/scratch/043efd7648fb/evidence-conic-intersections-build58-baseline/axiom",
+          "serve"
+        ],
+        "stdin": "{\"operation\": \"version\", \"arguments\": {}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"complex(0.9999999999999999,0)\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"0.9999999999999999-cos(0)\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"0.9999999999999999+complex(0,-sin(0))\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"ln(complex(-1,-sin(0)))\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"complex(1e1000/(9e691+1),0)\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"complex((9e691+1)/1e1015,0)\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"complex((10^5000+1)/(10^5000+3),0)\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"complex((10^99999+1)/(10^99999+3),0)\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"ln(0.9999999999999999)\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"log2(0.9999999999999999)\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"log10(0.9999999999999999)\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"acos(0.9999999999999999)\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"asin(0.9999999999999999)\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"atanh(0.9999999999999999)\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"acos(0.9999999999999999)\", \"angleMode\": \"degrees\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"atanh(1-1e-30)\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"acos(1-1e-30)\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"acosh(1+1e-30)\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"ln(1e1000)\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"ln(1e-1000)\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"ln(1+1e-300)\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"ln(-0.9999999999999999)\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"sqrt(9007199254740993/9007199254740994)\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"sqrt(4/9)\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"0.9999999999999999+1e-16\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"0.9999999999999999<cos(0)\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"at([10,20],1)\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"at([10,20],1+1e-30)\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"at([10,20],0.9999999999999999)\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"ncr(2+1e-30,1)\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"factorial(0.9999999999999999)\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"acos(1+1e-30)\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"atanh(1)\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"acosh(1-1e-30)\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"complex(1e-400,0)\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"complex(1e400,0)\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"ln(1+1e-400)\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"log(10,0.9999999999999999)\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"nthroot(-8,3+1e-30)\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"binomialdist(1,0.9999999999999999).pmf(0)\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"uniformdist(0.9999999999999999,1).cdf(0.9999999999999999)\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"binomialdist(1,1+1e-30)\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"binomialdist(1,1-1e-30)\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"uniformdist(1-1e-30,1)\"}}\n{\"operation\": \"solve\", \"arguments\": {\"expression\": \"x=0.9999999999999999\", \"lower\": 0, \"upper\": 2}}\n",
+        "startedAt": "2026-12-31T04:56:31.584308+00:00",
+        "exitCode": 0,
+        "stdout": "{\"ok\":true,\"result\":{\"build\":58,\"major\":0,\"minor\":1,\"patch\":0,\"prerelease\":[\"beta\",\"1\"],\"product\":\"Axiom\"}}\n{\"ok\":true,\"result\":{\"exact\":false,\"text\":\"1\",\"value\":{\"complex\":{\"_0\":{\"imaginary\":0,\"real\":1}}}}}\n{\"ok\":true,\"result\":{\"exact\":false,\"text\":\"0\",\"value\":{\"real\":{\"_0\":0}}}}\n{\"ok\":true,\"result\":{\"exact\":false,\"text\":\"1\",\"value\":{\"complex\":{\"_0\":{\"imaginary\":-0,\"real\":1}}}}}\n{\"ok\":true,\"result\":{\"exact\":false,\"text\":\"-3.14159265358979i\",\"value\":{\"complex\":{\"_0\":{\"imaginary\":-3.141592653589793,\"real\":0}}}}}\n{\"error\":{\"code\":\"non_real_result\",\"message\":\"A finite real number is required, received 10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000/90000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001\"},\"ok\":false}\n{\"error\":{\"code\":\"resource_limit\",\"message\":\"A nonzero exact value is below binary64 range; use high-precision arithmetic\"},\"ok\":false}\n{\"ok\":true,\"result\":{\"exact\":false,\"text\":\"1\",\"value\":{\"complex\":{\"_0\":{\"imaginary\":0,\"real\":1}}}}}\n{\"ok\":true,\"result\":{\"exact\":false,\"text\":\"1\",\"value\":{\"complex\":{\"_0\":{\"imaginary\":0,\"real\":1}}}}}\n{\"ok\":true,\"result\":{\"exact\":false,\"text\":\"0\",\"value\":{\"real\":{\"_0\":0}}}}\n{\"ok\":true,\"result\":{\"exact\":false,\"text\":\"0\",\"value\":{\"real\":{\"_0\":0}}}}\n{\"ok\":true,\"result\":{\"exact\":false,\"text\":\"0\",\"value\":{\"real\":{\"_0\":0}}}}\n{\"ok\":true,\"result\":{\"exact\":false,\"text\":\"0\",\"value\":{\"real\":{\"_0\":0}}}}\n{\"ok\":true,\"result\":{\"exact\":false,\"text\":\"1.5707963267949\",\"value\":{\"real\":{\"_0\":1.5707963267948966}}}}\n{\"error\":{\"code\":\"domain_error\",\"message\":\"Result is undefined or exceeds binary64 range\"},\"ok\":false}\n{\"ok\":true,\"result\":{\"exact\":false,\"text\":\"0\",\"value\":{\"real\":{\"_0\":0}}}}\n{\"error\":{\"code\":\"domain_error\",\"message\":\"Result is undefined or exceeds binary64 range\"},\"ok\":false}\n{\"ok\":true,\"result\":{\"exact\":false,\"text\":\"0\",\"value\":{\"real\":{\"_0\":0}}}}\n{\"ok\":true,\"result\":{\"exact\":false,\"text\":\"0\",\"value\":{\"real\":{\"_0\":0}}}}\n{\"ok\":true,\"result\":{\"exact\":false,\"text\":\"2302.58509299405\",\"value\":{\"real\":{\"_0\":2302.5850929940457}}}}\n{\"ok\":true,\"result\":{\"exact\":false,\"text\":\"-2302.58509299405\",\"value\":{\"real\":{\"_0\":-2302.5850929940457}}}}\n{\"ok\":true,\"result\":{\"exact\":false,\"text\":\"0\",\"value\":{\"real\":{\"_0\":0}}}}\n{\"ok\":true,\"result\":{\"exact\":false,\"text\":\"3.14159265358979i\",\"value\":{\"complex\":{\"_0\":{\"imaginary\":3.141592653589793,\"real\":0}}}}}\n{\"ok\":true,\"result\":{\"exact\":false,\"text\":\"1\",\"value\":{\"real\":{\"_0\":0.9999999999999999}}}}\n{\"ok\":true,\"result\":{\"exact\":true,\"text\":\"2/3\",\"value\":{\"exact\":{\"_0\":{\"denominator\":\"3\",\"numerator\":\"2\"}}}}}\n{\"ok\":true,\"result\":{\"exact\":true,\"text\":\"1\",\"value\":{\"exact\":{\"_0\":{\"denominator\":\"1\",\"numerator\":\"1\"}}}}}\n{\"ok\":true,\"result\":{\"exact\":false,\"text\":\"true\",\"value\":{\"boolean\":{\"_0\":true}}}}\n{\"ok\":true,\"result\":{\"exact\":true,\"text\":\"10\",\"value\":{\"exact\":{\"_0\":{\"denominator\":\"1\",\"numerator\":\"10\"}}}}}\n{\"ok\":true,\"result\":{\"exact\":true,\"text\":\"10\",\"value\":{\"exact\":{\"_0\":{\"denominator\":\"1\",\"numerator\":\"10\"}}}}}\n{\"ok\":true,\"result\":{\"exact\":true,\"text\":\"10\",\"value\":{\"exact\":{\"_0\":{\"denominator\":\"1\",\"numerator\":\"10\"}}}}}\n{\"ok\":true,\"result\":{\"exact\":true,\"text\":\"2\",\"value\":{\"exact\":{\"_0\":{\"denominator\":\"1\",\"numerator\":\"2\"}}}}}\n{\"ok\":true,\"result\":{\"exact\":true,\"text\":\"1\",\"value\":{\"exact\":{\"_0\":{\"denominator\":\"1\",\"numerator\":\"1\"}}}}}\n{\"ok\":true,\"result\":{\"exact\":false,\"text\":\"0\",\"value\":{\"real\":{\"_0\":0}}}}\n{\"error\":{\"code\":\"domain_error\",\"message\":\"Result is undefined or exceeds binary64 range\"},\"ok\":false}\n{\"ok\":true,\"result\":{\"exact\":false,\"text\":\"0\",\"value\":{\"real\":{\"_0\":0}}}}\n{\"error\":{\"code\":\"resource_limit\",\"message\":\"A nonzero exact value is below binary64 range; use high-precision arithmetic\"},\"ok\":false}\n{\"error\":{\"code\":\"non_real_result\",\"message\":\"A finite real number is required, received 10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000\"},\"ok\":false}\n{\"ok\":true,\"result\":{\"exact\":false,\"text\":\"0\",\"value\":{\"real\":{\"_0\":0}}}}\n{\"error\":{\"code\":\"domain_error\",\"message\":\"Logarithm base must be positive and unequal to 1\"},\"ok\":false}\n{\"ok\":true,\"result\":{\"exact\":false,\"text\":\"1 + 1.73205080756888i\",\"value\":{\"complex\":{\"_0\":{\"imaginary\":1.7320508075688774,\"real\":0.9999999999999998}}}}}\n{\"ok\":true,\"result\":{\"exact\":false,\"text\":\"0\",\"value\":{\"real\":{\"_0\":0}}}}\n{\"error\":{\"code\":\"domain_error\",\"message\":\"Invalid uniform distribution parameters\"},\"ok\":false}\n{\"ok\":true,\"result\":{\"exact\":false,\"text\":\"binomialdist(1.0, 1.0)\",\"value\":{\"distribution\":{\"_0\":{\"family\":\"binomial\",\"parameters\":[1,1],\"values\":[],\"weights\":[]}}}}}\n{\"ok\":true,\"result\":{\"exact\":false,\"text\":\"binomialdist(1.0, 1.0)\",\"value\":{\"distribution\":{\"_0\":{\"family\":\"binomial\",\"parameters\":[1,1],\"values\":[],\"weights\":[]}}}}}\n{\"error\":{\"code\":\"domain_error\",\"message\":\"Invalid uniform distribution parameters\"},\"ok\":false}\n{\"ok\":true,\"result\":{\"exactRoots\":[\"9999999999999999/10000000000000000\"],\"excludedPoints\":[],\"isComplete\":true,\"method\":\"rational polynomial isolation with original-domain validation\",\"notes\":[\"Real solutions within [0.0, 2.0].\",\"Common factors at original denominator zeros are excluded algebraically, including irrational zeros.\",\"Exact rational roots are verified by exact substitution in the original equation. roots contains binary64 display coordinates; distinct exact roots can share a coordinate, and evaluating a rounded coordinate near a pole may be unstable.\"],\"roots\":[1],\"status\":\"finite\"}}\n",
+        "stderr": "",
+        "finishedAt": "2026-12-31T04:56:31.756883+00:00",
+        "elapsedMilliseconds": 172.6198510004906
+      },
+      "mcp": {
+        "command": [
+          "/workspace/scratch/043efd7648fb/evidence-conic-intersections-build58-baseline/axiom-mcp"
+        ],
+        "stdin": "{\"jsonrpc\": \"2.0\", \"id\": \"initialize\", \"method\": \"initialize\", \"params\": {\"protocolVersion\": \"2025-11-25\", \"capabilities\": {}, \"clientInfo\": {\"name\": \"axiom-arc-reference\", \"version\": \"1\"}}}\n{\"jsonrpc\": \"2.0\", \"method\": \"notifications/initialized\"}\n{\"jsonrpc\": \"2.0\", \"id\": \"version\", \"method\": \"tools/call\", \"params\": {\"name\": \"version\", \"arguments\": {}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"near-one-complex-constructor\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"complex(0.9999999999999999,0)\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"mixed-real-subtraction\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"0.9999999999999999-cos(0)\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"mixed-complex-signed-zero\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"0.9999999999999999+complex(0,-sin(0))\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"explicit-principal-cut\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"ln(complex(-1,-sin(0)))\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"large-finite-constructor\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"complex(1e1000/(9e691+1),0)\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"subnormal-constructor\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"complex((9e691+1)/1e1015,0)\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"old-5000-digit-ratio\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"complex((10^5000+1)/(10^5000+3),0)\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"ordinary-max-digit-ratio\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"complex((10^99999+1)/(10^99999+3),0)\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"near-one-ln\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"ln(0.9999999999999999)\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"near-one-log2\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"log2(0.9999999999999999)\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"near-one-log10\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"log10(0.9999999999999999)\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"near-one-acos\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"acos(0.9999999999999999)\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"near-one-asin\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"asin(0.9999999999999999)\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"near-one-atanh\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"atanh(0.9999999999999999)\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"acos-degrees\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"acos(0.9999999999999999)\", \"angleMode\": \"degrees\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"atanh-tiny-gap\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"atanh(1-1e-30)\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"acos-tiny-gap\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"acos(1-1e-30)\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"acosh-tiny-gap\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"acosh(1+1e-30)\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"log-large\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"ln(1e1000)\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"log-small\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"ln(1e-1000)\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"log-tiny-gap\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"ln(1+1e-300)\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"negative-exact-log-principal\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"ln(-0.9999999999999999)\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"whole-sqrt-rounding\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"sqrt(9007199254740993/9007199254740994)\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"exact-perfect-square\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"sqrt(4/9)\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"exact-arithmetic-retained\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"0.9999999999999999+1e-16\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"exact-comparison-retained\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"0.9999999999999999<cos(0)\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"valid-integer-index\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"at([10,20],1)\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"noninteger-index\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"at([10,20],1+1e-30)\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"near-one-index\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"at([10,20],0.9999999999999999)\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"invalid-combination-count\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"ncr(2+1e-30,1)\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"factorial-not-exact-integer\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"factorial(0.9999999999999999)\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"acos-exact-outside-domain\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"acos(1+1e-30)\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"atanh-exact-endpoint\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"atanh(1)\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"acosh-exact-outside-domain\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"acosh(1-1e-30)\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"genuine-input-underflow\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"complex(1e-400,0)\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"genuine-input-overflow\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"complex(1e400,0)\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"genuine-log-underflow\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"ln(1+1e-400)\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"near-one-log-base\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"log(10,0.9999999999999999)\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"noninteger-root-degree-principal\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"nthroot(-8,3+1e-30)\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"binomial-interior-probability\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"binomialdist(1,0.9999999999999999).pmf(0)\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"uniform-separate-endpoints\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"uniformdist(0.9999999999999999,1).cdf(0.9999999999999999)\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"binomial-exact-outside-domain\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"binomialdist(1,1+1e-30)\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"binomial-unrepresentable-interior\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"binomialdist(1,1-1e-30)\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"uniform-unseparated-exact-endpoints\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"uniformdist(1-1e-30,1)\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"linear-solver-display-projection\", \"method\": \"tools/call\", \"params\": {\"name\": \"solve\", \"arguments\": {\"expression\": \"x=0.9999999999999999\", \"lower\": 0, \"upper\": 2}}}\n",
+        "startedAt": "2026-12-31T04:56:31.757186+00:00",
+        "exitCode": 0,
+        "stdout": "{\"id\":\"initialize\",\"jsonrpc\":\"2.0\",\"result\":{\"capabilities\":{\"tools\":{\"listChanged\":false}},\"instructions\":\"Offline math and editable documents through Axiom's shared engine. Inspect convergence, residuals, domains and diagnostics. Rendered images are not editable documents. Existing file saves require revision preconditions. Recognition results require review before calculation.\",\"protocolVersion\":\"2025-11-25\",\"serverInfo\":{\"name\":\"axiom-mcp\",\"title\":\"Axiom\",\"version\":\"0.1.0-beta.1\"}}}\n{\"id\":\"version\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"build\\\":58,\\\"major\\\":0,\\\"minor\\\":1,\\\"patch\\\":0,\\\"prerelease\\\":[\\\"beta\\\",\\\"1\\\"],\\\"product\\\":\\\"Axiom\\\"}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"build\":58,\"major\":0,\"minor\":1,\"patch\":0,\"prerelease\":[\"beta\",\"1\"],\"product\":\"Axiom\"}}}\n{\"id\":\"large-finite-constructor\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"non_real_result\\\",\\\"message\\\":\\\"A finite real number is required, received 10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000/90000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"non_real_result\",\"message\":\"A finite real number is required, received 10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000/90000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001\"}}}}\n{\"id\":\"subnormal-constructor\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"resource_limit\\\",\\\"message\\\":\\\"A nonzero exact value is below binary64 range; use high-precision arithmetic\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"resource_limit\",\"message\":\"A nonzero exact value is below binary64 range; use high-precision arithmetic\"}}}}\n{\"id\":\"explicit-principal-cut\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"exact\\\":false,\\\"text\\\":\\\"-3.14159265358979i\\\",\\\"value\\\":{\\\"complex\\\":{\\\"_0\\\":{\\\"imaginary\\\":-3.141592653589793,\\\"real\\\":0}}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"exact\":false,\"text\":\"-3.14159265358979i\",\"value\":{\"complex\":{\"_0\":{\"imaginary\":-3.141592653589793,\"real\":0}}}}}}\n{\"id\":\"near-one-complex-constructor\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"exact\\\":false,\\\"text\\\":\\\"1\\\",\\\"value\\\":{\\\"complex\\\":{\\\"_0\\\":{\\\"imaginary\\\":0,\\\"real\\\":1}}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"exact\":false,\"text\":\"1\",\"value\":{\"complex\":{\"_0\":{\"imaginary\":0,\"real\":1}}}}}}\n{\"id\":\"old-5000-digit-ratio\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"exact\\\":false,\\\"text\\\":\\\"1\\\",\\\"value\\\":{\\\"complex\\\":{\\\"_0\\\":{\\\"imaginary\\\":0,\\\"real\\\":1}}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"exact\":false,\"text\":\"1\",\"value\":{\"complex\":{\"_0\":{\"imaginary\":0,\"real\":1}}}}}}\n{\"id\":\"near-one-ln\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"exact\\\":false,\\\"text\\\":\\\"0\\\",\\\"value\\\":{\\\"real\\\":{\\\"_0\\\":0}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"exact\":false,\"text\":\"0\",\"value\":{\"real\":{\"_0\":0}}}}}\n{\"id\":\"mixed-real-subtraction\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"exact\\\":false,\\\"text\\\":\\\"0\\\",\\\"value\\\":{\\\"real\\\":{\\\"_0\\\":0}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"exact\":false,\"text\":\"0\",\"value\":{\"real\":{\"_0\":0}}}}}\n{\"id\":\"near-one-log2\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"exact\\\":false,\\\"text\\\":\\\"0\\\",\\\"value\\\":{\\\"real\\\":{\\\"_0\\\":0}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"exact\":false,\"text\":\"0\",\"value\":{\"real\":{\"_0\":0}}}}}\n{\"id\":\"near-one-log10\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"exact\\\":false,\\\"text\\\":\\\"0\\\",\\\"value\\\":{\\\"real\\\":{\\\"_0\\\":0}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"exact\":false,\"text\":\"0\",\"value\":{\"real\":{\"_0\":0}}}}}\n{\"id\":\"near-one-acos\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"exact\\\":false,\\\"text\\\":\\\"0\\\",\\\"value\\\":{\\\"real\\\":{\\\"_0\\\":0}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"exact\":false,\"text\":\"0\",\"value\":{\"real\":{\"_0\":0}}}}}\n{\"id\":\"near-one-atanh\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"domain_error\\\",\\\"message\\\":\\\"Result is undefined or exceeds binary64 range\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"domain_error\",\"message\":\"Result is undefined or exceeds binary64 range\"}}}}\n{\"id\":\"mixed-complex-signed-zero\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"exact\\\":false,\\\"text\\\":\\\"1\\\",\\\"value\\\":{\\\"complex\\\":{\\\"_0\\\":{\\\"imaginary\\\":-0,\\\"real\\\":1}}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"exact\":false,\"text\":\"1\",\"value\":{\"complex\":{\"_0\":{\"imaginary\":-0,\"real\":1}}}}}}\n{\"id\":\"near-one-asin\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"exact\\\":false,\\\"text\\\":\\\"1.5707963267949\\\",\\\"value\\\":{\\\"real\\\":{\\\"_0\\\":1.5707963267948966}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"exact\":false,\"text\":\"1.5707963267949\",\"value\":{\"real\":{\"_0\":1.5707963267948966}}}}}\n{\"id\":\"acos-degrees\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"exact\\\":false,\\\"text\\\":\\\"0\\\",\\\"value\\\":{\\\"real\\\":{\\\"_0\\\":0}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"exact\":false,\"text\":\"0\",\"value\":{\"real\":{\"_0\":0}}}}}\n{\"id\":\"acos-tiny-gap\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"exact\\\":false,\\\"text\\\":\\\"0\\\",\\\"value\\\":{\\\"real\\\":{\\\"_0\\\":0}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"exact\":false,\"text\":\"0\",\"value\":{\"real\":{\"_0\":0}}}}}\n{\"id\":\"acosh-tiny-gap\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"exact\\\":false,\\\"text\\\":\\\"0\\\",\\\"value\\\":{\\\"real\\\":{\\\"_0\\\":0}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"exact\":false,\"text\":\"0\",\"value\":{\"real\":{\"_0\":0}}}}}\n{\"id\":\"atanh-tiny-gap\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"domain_error\\\",\\\"message\\\":\\\"Result is undefined or exceeds binary64 range\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"domain_error\",\"message\":\"Result is undefined or exceeds binary64 range\"}}}}\n{\"id\":\"log-large\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"exact\\\":false,\\\"text\\\":\\\"2302.58509299405\\\",\\\"value\\\":{\\\"real\\\":{\\\"_0\\\":2302.5850929940457}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"exact\":false,\"text\":\"2302.58509299405\",\"value\":{\"real\":{\"_0\":2302.5850929940457}}}}}\n{\"id\":\"log-small\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"exact\\\":false,\\\"text\\\":\\\"-2302.58509299405\\\",\\\"value\\\":{\\\"real\\\":{\\\"_0\\\":-2302.5850929940457}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"exact\":false,\"text\":\"-2302.58509299405\",\"value\":{\"real\":{\"_0\":-2302.5850929940457}}}}}\n{\"id\":\"whole-sqrt-rounding\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"exact\\\":false,\\\"text\\\":\\\"1\\\",\\\"value\\\":{\\\"real\\\":{\\\"_0\\\":0.9999999999999999}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"exact\":false,\"text\":\"1\",\"value\":{\"real\":{\"_0\":0.9999999999999999}}}}}\n{\"id\":\"log-tiny-gap\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"exact\\\":false,\\\"text\\\":\\\"0\\\",\\\"value\\\":{\\\"real\\\":{\\\"_0\\\":0}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"exact\":false,\"text\":\"0\",\"value\":{\"real\":{\"_0\":0}}}}}\n{\"id\":\"exact-arithmetic-retained\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"exact\\\":true,\\\"text\\\":\\\"1\\\",\\\"value\\\":{\\\"exact\\\":{\\\"_0\\\":{\\\"denominator\\\":\\\"1\\\",\\\"numerator\\\":\\\"1\\\"}}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"exact\":true,\"text\":\"1\",\"value\":{\"exact\":{\"_0\":{\"denominator\":\"1\",\"numerator\":\"1\"}}}}}}\n{\"id\":\"valid-integer-index\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"exact\\\":true,\\\"text\\\":\\\"10\\\",\\\"value\\\":{\\\"exact\\\":{\\\"_0\\\":{\\\"denominator\\\":\\\"1\\\",\\\"numerator\\\":\\\"10\\\"}}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"exact\":true,\"text\":\"10\",\"value\":{\"exact\":{\"_0\":{\"denominator\":\"1\",\"numerator\":\"10\"}}}}}}\n{\"id\":\"exact-perfect-square\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"exact\\\":true,\\\"text\\\":\\\"2/3\\\",\\\"value\\\":{\\\"exact\\\":{\\\"_0\\\":{\\\"denominator\\\":\\\"3\\\",\\\"numerator\\\":\\\"2\\\"}}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"exact\":true,\"text\":\"2/3\",\"value\":{\"exact\":{\"_0\":{\"denominator\":\"3\",\"numerator\":\"2\"}}}}}}\n{\"id\":\"negative-exact-log-principal\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"exact\\\":false,\\\"text\\\":\\\"3.14159265358979i\\\",\\\"value\\\":{\\\"complex\\\":{\\\"_0\\\":{\\\"imaginary\\\":3.141592653589793,\\\"real\\\":0}}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"exact\":false,\"text\":\"3.14159265358979i\",\"value\":{\"complex\":{\"_0\":{\"imaginary\":3.141592653589793,\"real\":0}}}}}}\n{\"id\":\"exact-comparison-retained\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"exact\\\":false,\\\"text\\\":\\\"true\\\",\\\"value\\\":{\\\"boolean\\\":{\\\"_0\\\":true}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"exact\":false,\"text\":\"true\",\"value\":{\"boolean\":{\"_0\":true}}}}}\n{\"id\":\"near-one-index\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"exact\\\":true,\\\"text\\\":\\\"10\\\",\\\"value\\\":{\\\"exact\\\":{\\\"_0\\\":{\\\"denominator\\\":\\\"1\\\",\\\"numerator\\\":\\\"10\\\"}}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"exact\":true,\"text\":\"10\",\"value\":{\"exact\":{\"_0\":{\"denominator\":\"1\",\"numerator\":\"10\"}}}}}}\n{\"id\":\"noninteger-index\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"exact\\\":true,\\\"text\\\":\\\"10\\\",\\\"value\\\":{\\\"exact\\\":{\\\"_0\\\":{\\\"denominator\\\":\\\"1\\\",\\\"numerator\\\":\\\"10\\\"}}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"exact\":true,\"text\":\"10\",\"value\":{\"exact\":{\"_0\":{\"denominator\":\"1\",\"numerator\":\"10\"}}}}}}\n{\"id\":\"acos-exact-outside-domain\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"exact\\\":false,\\\"text\\\":\\\"0\\\",\\\"value\\\":{\\\"real\\\":{\\\"_0\\\":0}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"exact\":false,\"text\":\"0\",\"value\":{\"real\":{\"_0\":0}}}}}\n{\"id\":\"factorial-not-exact-integer\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"exact\\\":true,\\\"text\\\":\\\"1\\\",\\\"value\\\":{\\\"exact\\\":{\\\"_0\\\":{\\\"denominator\\\":\\\"1\\\",\\\"numerator\\\":\\\"1\\\"}}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"exact\":true,\"text\":\"1\",\"value\":{\"exact\":{\"_0\":{\"denominator\":\"1\",\"numerator\":\"1\"}}}}}}\n{\"id\":\"atanh-exact-endpoint\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"domain_error\\\",\\\"message\\\":\\\"Result is undefined or exceeds binary64 range\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"domain_error\",\"message\":\"Result is undefined or exceeds binary64 range\"}}}}\n{\"id\":\"genuine-input-overflow\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"non_real_result\\\",\\\"message\\\":\\\"A finite real number is required, received 10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"non_real_result\",\"message\":\"A finite real number is required, received 10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000\"}}}}\n{\"id\":\"genuine-log-underflow\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"exact\\\":false,\\\"text\\\":\\\"0\\\",\\\"value\\\":{\\\"real\\\":{\\\"_0\\\":0}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"exact\":false,\"text\":\"0\",\"value\":{\"real\":{\"_0\":0}}}}}\n{\"id\":\"acosh-exact-outside-domain\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"exact\\\":false,\\\"text\\\":\\\"0\\\",\\\"value\\\":{\\\"real\\\":{\\\"_0\\\":0}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"exact\":false,\"text\":\"0\",\"value\":{\"real\":{\"_0\":0}}}}}\n{\"id\":\"invalid-combination-count\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"exact\\\":true,\\\"text\\\":\\\"2\\\",\\\"value\\\":{\\\"exact\\\":{\\\"_0\\\":{\\\"denominator\\\":\\\"1\\\",\\\"numerator\\\":\\\"2\\\"}}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"exact\":true,\"text\":\"2\",\"value\":{\"exact\":{\"_0\":{\"denominator\":\"1\",\"numerator\":\"2\"}}}}}}\n{\"id\":\"genuine-input-underflow\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"resource_limit\\\",\\\"message\\\":\\\"A nonzero exact value is below binary64 range; use high-precision arithmetic\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"resource_limit\",\"message\":\"A nonzero exact value is below binary64 range; use high-precision arithmetic\"}}}}\n{\"id\":\"near-one-log-base\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"domain_error\\\",\\\"message\\\":\\\"Logarithm base must be positive and unequal to 1\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"domain_error\",\"message\":\"Logarithm base must be positive and unequal to 1\"}}}}\n{\"id\":\"binomial-interior-probability\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"exact\\\":false,\\\"text\\\":\\\"0\\\",\\\"value\\\":{\\\"real\\\":{\\\"_0\\\":0}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"exact\":false,\"text\":\"0\",\"value\":{\"real\":{\"_0\":0}}}}}\n{\"id\":\"noninteger-root-degree-principal\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"exact\\\":false,\\\"text\\\":\\\"1 + 1.73205080756888i\\\",\\\"value\\\":{\\\"complex\\\":{\\\"_0\\\":{\\\"imaginary\\\":1.7320508075688774,\\\"real\\\":0.9999999999999998}}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"exact\":false,\"text\":\"1 + 1.73205080756888i\",\"value\":{\"complex\":{\"_0\":{\"imaginary\":1.7320508075688774,\"real\":0.9999999999999998}}}}}}\n{\"id\":\"binomial-exact-outside-domain\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"exact\\\":false,\\\"text\\\":\\\"binomialdist(1.0, 1.0)\\\",\\\"value\\\":{\\\"distribution\\\":{\\\"_0\\\":{\\\"family\\\":\\\"binomial\\\",\\\"parameters\\\":[1,1],\\\"values\\\":[],\\\"weights\\\":[]}}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"exact\":false,\"text\":\"binomialdist(1.0, 1.0)\",\"value\":{\"distribution\":{\"_0\":{\"family\":\"binomial\",\"parameters\":[1,1],\"values\":[],\"weights\":[]}}}}}}\n{\"id\":\"uniform-separate-endpoints\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"domain_error\\\",\\\"message\\\":\\\"Invalid uniform distribution parameters\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"domain_error\",\"message\":\"Invalid uniform distribution parameters\"}}}}\n{\"id\":\"binomial-unrepresentable-interior\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"exact\\\":false,\\\"text\\\":\\\"binomialdist(1.0, 1.0)\\\",\\\"value\\\":{\\\"distribution\\\":{\\\"_0\\\":{\\\"family\\\":\\\"binomial\\\",\\\"parameters\\\":[1,1],\\\"values\\\":[],\\\"weights\\\":[]}}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"exact\":false,\"text\":\"binomialdist(1.0, 1.0)\",\"value\":{\"distribution\":{\"_0\":{\"family\":\"binomial\",\"parameters\":[1,1],\"values\":[],\"weights\":[]}}}}}}\n{\"id\":\"uniform-unseparated-exact-endpoints\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"domain_error\\\",\\\"message\\\":\\\"Invalid uniform distribution parameters\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"domain_error\",\"message\":\"Invalid uniform distribution parameters\"}}}}\n{\"id\":\"linear-solver-display-projection\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"exactRoots\\\":[\\\"9999999999999999/10000000000000000\\\"],\\\"excludedPoints\\\":[],\\\"isComplete\\\":true,\\\"method\\\":\\\"rational polynomial isolation with original-domain validation\\\",\\\"notes\\\":[\\\"Real solutions within [0.0, 2.0].\\\",\\\"Common factors at original denominator zeros are excluded algebraically, including irrational zeros.\\\",\\\"Exact rational roots are verified by exact substitution in the original equation. roots contains binary64 display coordinates; distinct exact roots can share a coordinate, and evaluating a rounded coordinate near a pole may be unstable.\\\"],\\\"roots\\\":[1],\\\"status\\\":\\\"finite\\\"}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"exactRoots\":[\"9999999999999999/10000000000000000\"],\"excludedPoints\":[],\"isComplete\":true,\"method\":\"rational polynomial isolation with original-domain validation\",\"notes\":[\"Real solutions within [0.0, 2.0].\",\"Common factors at original denominator zeros are excluded algebraically, including irrational zeros.\",\"Exact rational roots are verified by exact substitution in the original equation. roots contains binary64 display coordinates; distinct exact roots can share a coordinate, and evaluating a rounded coordinate near a pole may be unstable.\"],\"roots\":[1],\"status\":\"finite\"}}}\n{\"id\":\"ordinary-max-digit-ratio\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"exact\\\":false,\\\"text\\\":\\\"1\\\",\\\"value\\\":{\\\"complex\\\":{\\\"_0\\\":{\\\"imaginary\\\":0,\\\"real\\\":1}}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"exact\":false,\"text\":\"1\",\"value\":{\"complex\":{\"_0\":{\"imaginary\":0,\"real\":1}}}}}}\n",
+        "stderr": "",
+        "finishedAt": "2026-12-31T04:56:31.822301+00:00",
+        "elapsedMilliseconds": 65.1285519998055
+      }
+    }
+  },
+  "results": [
+    {
+      "id": "near-one-complex-constructor",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "complex(0.9999999999999999,0)"
+        }
+      },
+      "expected": {
+        "kind": "complex",
+        "realHex": "0x1.fffffffffffffp-1",
+        "imaginaryHex": "0x0.0p+0",
+        "maxULPs": 0
+      },
+      "cli": {
+        "ok": true,
+        "result": {
+          "exact": false,
+          "text": "1",
+          "value": {
+            "complex": {
+              "_0": {
+                "imaginary": 0,
+                "real": 1
+              }
+            }
+          }
+        }
+      },
+      "mcp": {
+        "id": "near-one-complex-constructor",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"exact\":false,\"text\":\"1\",\"value\":{\"complex\":{\"_0\":{\"imaginary\":0,\"real\":1}}}}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "exact": false,
+            "text": "1",
+            "value": {
+              "complex": {
+                "_0": {
+                  "imaginary": 0,
+                  "real": 1
+                }
+              }
+            }
+          }
+        }
+      },
+      "cliPassed": false,
+      "mcpPassed": false,
+      "cliIssues": [
+        "real: Independent reference differs: actual 0x1.0000000000000p+0, expected 0x1.fffffffffffffp-1, maximum 0 ULP"
+      ],
+      "mcpIssues": [
+        "real: Independent reference differs: actual 0x1.0000000000000p+0, expected 0x1.fffffffffffffp-1, maximum 0 ULP"
+      ]
+    },
+    {
+      "id": "mixed-real-subtraction",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "0.9999999999999999-cos(0)"
+        }
+      },
+      "expected": {
+        "kind": "real",
+        "hex": "-0x1.0000000000000p-53",
+        "maxULPs": 0
+      },
+      "cli": {
+        "ok": true,
+        "result": {
+          "exact": false,
+          "text": "0",
+          "value": {
+            "real": {
+              "_0": 0
+            }
+          }
+        }
+      },
+      "mcp": {
+        "id": "mixed-real-subtraction",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"exact\":false,\"text\":\"0\",\"value\":{\"real\":{\"_0\":0}}}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "exact": false,
+            "text": "0",
+            "value": {
+              "real": {
+                "_0": 0
+              }
+            }
+          }
+        }
+      },
+      "cliPassed": false,
+      "mcpPassed": false,
+      "cliIssues": [
+        "Independent reference differs: actual 0x0.0p+0, expected -0x1.0000000000000p-53, maximum 0 ULP"
+      ],
+      "mcpIssues": [
+        "Independent reference differs: actual 0x0.0p+0, expected -0x1.0000000000000p-53, maximum 0 ULP"
+      ]
+    },
+    {
+      "id": "mixed-complex-signed-zero",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "0.9999999999999999+complex(0,-sin(0))"
+        }
+      },
+      "expected": {
+        "kind": "complex",
+        "realHex": "0x1.fffffffffffffp-1",
+        "imaginaryHex": "-0x0.0p+0",
+        "maxULPs": 0
+      },
+      "cli": {
+        "ok": true,
+        "result": {
+          "exact": false,
+          "text": "1",
+          "value": {
+            "complex": {
+              "_0": {
+                "imaginary": -0.0,
+                "real": 1
+              }
+            }
+          }
+        }
+      },
+      "mcp": {
+        "id": "mixed-complex-signed-zero",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"exact\":false,\"text\":\"1\",\"value\":{\"complex\":{\"_0\":{\"imaginary\":-0,\"real\":1}}}}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "exact": false,
+            "text": "1",
+            "value": {
+              "complex": {
+                "_0": {
+                  "imaginary": -0.0,
+                  "real": 1
+                }
+              }
+            }
+          }
+        }
+      },
+      "cliPassed": false,
+      "mcpPassed": false,
+      "cliIssues": [
+        "real: Independent reference differs: actual 0x1.0000000000000p+0, expected 0x1.fffffffffffffp-1, maximum 0 ULP"
+      ],
+      "mcpIssues": [
+        "real: Independent reference differs: actual 0x1.0000000000000p+0, expected 0x1.fffffffffffffp-1, maximum 0 ULP"
+      ]
+    },
+    {
+      "id": "explicit-principal-cut",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "ln(complex(-1,-sin(0)))"
+        }
+      },
+      "expected": {
+        "kind": "complex",
+        "realHex": "0x0.0p+0",
+        "imaginaryHex": "-0x1.921fb54442d18p+1",
+        "maxULPs": 0
+      },
+      "cli": {
+        "ok": true,
+        "result": {
+          "exact": false,
+          "text": "-3.14159265358979i",
+          "value": {
+            "complex": {
+              "_0": {
+                "imaginary": -3.141592653589793,
+                "real": 0
+              }
+            }
+          }
+        }
+      },
+      "mcp": {
+        "id": "explicit-principal-cut",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"exact\":false,\"text\":\"-3.14159265358979i\",\"value\":{\"complex\":{\"_0\":{\"imaginary\":-3.141592653589793,\"real\":0}}}}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "exact": false,
+            "text": "-3.14159265358979i",
+            "value": {
+              "complex": {
+                "_0": {
+                  "imaginary": -3.141592653589793,
+                  "real": 0
+                }
+              }
+            }
+          }
+        }
+      },
+      "cliPassed": true,
+      "mcpPassed": true,
+      "cliIssues": [],
+      "mcpIssues": []
+    },
+    {
+      "id": "large-finite-constructor",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "complex(1e1000/(9e691+1),0)"
+        }
+      },
+      "expected": {
+        "kind": "complex",
+        "realHex": "0x1.3c747785b50b2p+1023",
+        "imaginaryHex": "0x0.0p+0",
+        "maxULPs": 0
+      },
+      "cli": {
+        "error": {
+          "code": "non_real_result",
+          "message": "A finite real number is required, received 10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000/90000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001"
+        },
+        "ok": false
+      },
+      "mcp": {
+        "id": "large-finite-constructor",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"code\":\"non_real_result\",\"message\":\"A finite real number is required, received 10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000/90000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001\"}",
+              "type": "text"
+            }
+          ],
+          "isError": true,
+          "structuredContent": {
+            "error": {
+              "code": "non_real_result",
+              "message": "A finite real number is required, received 10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000/90000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001"
+            }
+          }
+        }
+      },
+      "cliPassed": false,
+      "mcpPassed": false,
+      "cliIssues": [
+        "Unexpected operation error or missing result: {'code': 'non_real_result', 'message': 'A finite real number is required, received 10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000/90000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001'}"
+      ],
+      "mcpIssues": [
+        "Unexpected operation error or missing result: {'code': 'non_real_result', 'message': 'A finite real number is required, received 10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000/90000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001'}"
+      ]
+    },
+    {
+      "id": "subnormal-constructor",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "complex((9e691+1)/1e1015,0)"
+        }
+      },
+      "expected": {
+        "kind": "complex",
+        "realHex": "0x0.0000000000002p-1022",
+        "imaginaryHex": "0x0.0p+0",
+        "maxULPs": 0
+      },
+      "cli": {
+        "error": {
+          "code": "resource_limit",
+          "message": "A nonzero exact value is below binary64 range; use high-precision arithmetic"
+        },
+        "ok": false
+      },
+      "mcp": {
+        "id": "subnormal-constructor",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"code\":\"resource_limit\",\"message\":\"A nonzero exact value is below binary64 range; use high-precision arithmetic\"}",
+              "type": "text"
+            }
+          ],
+          "isError": true,
+          "structuredContent": {
+            "error": {
+              "code": "resource_limit",
+              "message": "A nonzero exact value is below binary64 range; use high-precision arithmetic"
+            }
+          }
+        }
+      },
+      "cliPassed": false,
+      "mcpPassed": false,
+      "cliIssues": [
+        "Unexpected operation error or missing result: {'code': 'resource_limit', 'message': 'A nonzero exact value is below binary64 range; use high-precision arithmetic'}"
+      ],
+      "mcpIssues": [
+        "Unexpected operation error or missing result: {'code': 'resource_limit', 'message': 'A nonzero exact value is below binary64 range; use high-precision arithmetic'}"
+      ]
+    },
+    {
+      "id": "old-5000-digit-ratio",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "complex((10^5000+1)/(10^5000+3),0)"
+        }
+      },
+      "expected": {
+        "kind": "complex",
+        "realHex": "0x1.0000000000000p+0",
+        "imaginaryHex": "0x0.0p+0",
+        "maxULPs": 0
+      },
+      "cli": {
+        "ok": true,
+        "result": {
+          "exact": false,
+          "text": "1",
+          "value": {
+            "complex": {
+              "_0": {
+                "imaginary": 0,
+                "real": 1
+              }
+            }
+          }
+        }
+      },
+      "mcp": {
+        "id": "old-5000-digit-ratio",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"exact\":false,\"text\":\"1\",\"value\":{\"complex\":{\"_0\":{\"imaginary\":0,\"real\":1}}}}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "exact": false,
+            "text": "1",
+            "value": {
+              "complex": {
+                "_0": {
+                  "imaginary": 0,
+                  "real": 1
+                }
+              }
+            }
+          }
+        }
+      },
+      "cliPassed": true,
+      "mcpPassed": true,
+      "cliIssues": [],
+      "mcpIssues": []
+    },
+    {
+      "id": "ordinary-max-digit-ratio",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "complex((10^99999+1)/(10^99999+3),0)"
+        }
+      },
+      "expected": {
+        "kind": "complex",
+        "realHex": "0x1.0000000000000p+0",
+        "imaginaryHex": "0x0.0p+0",
+        "maxULPs": 0
+      },
+      "cli": {
+        "ok": true,
+        "result": {
+          "exact": false,
+          "text": "1",
+          "value": {
+            "complex": {
+              "_0": {
+                "imaginary": 0,
+                "real": 1
+              }
+            }
+          }
+        }
+      },
+      "mcp": {
+        "id": "ordinary-max-digit-ratio",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"exact\":false,\"text\":\"1\",\"value\":{\"complex\":{\"_0\":{\"imaginary\":0,\"real\":1}}}}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "exact": false,
+            "text": "1",
+            "value": {
+              "complex": {
+                "_0": {
+                  "imaginary": 0,
+                  "real": 1
+                }
+              }
+            }
+          }
+        }
+      },
+      "cliPassed": true,
+      "mcpPassed": true,
+      "cliIssues": [],
+      "mcpIssues": []
+    },
+    {
+      "id": "near-one-ln",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "ln(0.9999999999999999)"
+        }
+      },
+      "expected": {
+        "kind": "real",
+        "hex": "-0x1.cd2b297d889bdp-54",
+        "maxULPs": 0
+      },
+      "cli": {
+        "ok": true,
+        "result": {
+          "exact": false,
+          "text": "0",
+          "value": {
+            "real": {
+              "_0": 0
+            }
+          }
+        }
+      },
+      "mcp": {
+        "id": "near-one-ln",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"exact\":false,\"text\":\"0\",\"value\":{\"real\":{\"_0\":0}}}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "exact": false,
+            "text": "0",
+            "value": {
+              "real": {
+                "_0": 0
+              }
+            }
+          }
+        }
+      },
+      "cliPassed": false,
+      "mcpPassed": false,
+      "cliIssues": [
+        "Independent reference differs: actual 0x0.0p+0, expected -0x1.cd2b297d889bdp-54, maximum 0 ULP"
+      ],
+      "mcpIssues": [
+        "Independent reference differs: actual 0x0.0p+0, expected -0x1.cd2b297d889bdp-54, maximum 0 ULP"
+      ]
+    },
+    {
+      "id": "near-one-log2",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "log2(0.9999999999999999)"
+        }
+      },
+      "expected": {
+        "kind": "real",
+        "hex": "-0x1.4ca9af0f3becep-53",
+        "maxULPs": 0
+      },
+      "cli": {
+        "ok": true,
+        "result": {
+          "exact": false,
+          "text": "0",
+          "value": {
+            "real": {
+              "_0": 0
+            }
+          }
+        }
+      },
+      "mcp": {
+        "id": "near-one-log2",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"exact\":false,\"text\":\"0\",\"value\":{\"real\":{\"_0\":0}}}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "exact": false,
+            "text": "0",
+            "value": {
+              "real": {
+                "_0": 0
+              }
+            }
+          }
+        }
+      },
+      "cliPassed": false,
+      "mcpPassed": false,
+      "cliIssues": [
+        "Independent reference differs: actual 0x0.0p+0, expected -0x1.4ca9af0f3becep-53, maximum 0 ULP"
+      ],
+      "mcpIssues": [
+        "Independent reference differs: actual 0x0.0p+0, expected -0x1.4ca9af0f3becep-53, maximum 0 ULP"
+      ]
+    },
+    {
+      "id": "near-one-log10",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "log10(0.9999999999999999)"
+        }
+      },
+      "expected": {
+        "kind": "real",
+        "hex": "-0x1.9090e29fdbf42p-55",
+        "maxULPs": 0
+      },
+      "cli": {
+        "ok": true,
+        "result": {
+          "exact": false,
+          "text": "0",
+          "value": {
+            "real": {
+              "_0": 0
+            }
+          }
+        }
+      },
+      "mcp": {
+        "id": "near-one-log10",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"exact\":false,\"text\":\"0\",\"value\":{\"real\":{\"_0\":0}}}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "exact": false,
+            "text": "0",
+            "value": {
+              "real": {
+                "_0": 0
+              }
+            }
+          }
+        }
+      },
+      "cliPassed": false,
+      "mcpPassed": false,
+      "cliIssues": [
+        "Independent reference differs: actual 0x0.0p+0, expected -0x1.9090e29fdbf42p-55, maximum 0 ULP"
+      ],
+      "mcpIssues": [
+        "Independent reference differs: actual 0x0.0p+0, expected -0x1.9090e29fdbf42p-55, maximum 0 ULP"
+      ]
+    },
+    {
+      "id": "near-one-acos",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "acos(0.9999999999999999)"
+        }
+      },
+      "expected": {
+        "kind": "real",
+        "hex": "0x1.e5eb8a5cd53ecp-27",
+        "maxULPs": 0
+      },
+      "cli": {
+        "ok": true,
+        "result": {
+          "exact": false,
+          "text": "0",
+          "value": {
+            "real": {
+              "_0": 0
+            }
+          }
+        }
+      },
+      "mcp": {
+        "id": "near-one-acos",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"exact\":false,\"text\":\"0\",\"value\":{\"real\":{\"_0\":0}}}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "exact": false,
+            "text": "0",
+            "value": {
+              "real": {
+                "_0": 0
+              }
+            }
+          }
+        }
+      },
+      "cliPassed": false,
+      "mcpPassed": false,
+      "cliIssues": [
+        "Independent reference differs: actual 0x0.0p+0, expected 0x1.e5eb8a5cd53ecp-27, maximum 0 ULP"
+      ],
+      "mcpIssues": [
+        "Independent reference differs: actual 0x0.0p+0, expected 0x1.e5eb8a5cd53ecp-27, maximum 0 ULP"
+      ]
+    },
+    {
+      "id": "near-one-asin",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "asin(0.9999999999999999)"
+        }
+      },
+      "expected": {
+        "kind": "real",
+        "hex": "0x1.921fb50785604p+0",
+        "maxULPs": 0
+      },
+      "cli": {
+        "ok": true,
+        "result": {
+          "exact": false,
+          "text": "1.5707963267949",
+          "value": {
+            "real": {
+              "_0": 1.5707963267948966
+            }
+          }
+        }
+      },
+      "mcp": {
+        "id": "near-one-asin",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"exact\":false,\"text\":\"1.5707963267949\",\"value\":{\"real\":{\"_0\":1.5707963267948966}}}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "exact": false,
+            "text": "1.5707963267949",
+            "value": {
+              "real": {
+                "_0": 1.5707963267948966
+              }
+            }
+          }
+        }
+      },
+      "cliPassed": false,
+      "mcpPassed": false,
+      "cliIssues": [
+        "Independent reference differs: actual 0x1.921fb54442d18p+0, expected 0x1.921fb50785604p+0, maximum 0 ULP"
+      ],
+      "mcpIssues": [
+        "Independent reference differs: actual 0x1.921fb54442d18p+0, expected 0x1.921fb50785604p+0, maximum 0 ULP"
+      ]
+    },
+    {
+      "id": "near-one-atanh",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "atanh(0.9999999999999999)"
+        }
+      },
+      "expected": {
+        "kind": "real",
+        "hex": "0x1.2c46ac7b13dfdp+4",
+        "maxULPs": 0
+      },
+      "cli": {
+        "error": {
+          "code": "domain_error",
+          "message": "Result is undefined or exceeds binary64 range"
+        },
+        "ok": false
+      },
+      "mcp": {
+        "id": "near-one-atanh",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"code\":\"domain_error\",\"message\":\"Result is undefined or exceeds binary64 range\"}",
+              "type": "text"
+            }
+          ],
+          "isError": true,
+          "structuredContent": {
+            "error": {
+              "code": "domain_error",
+              "message": "Result is undefined or exceeds binary64 range"
+            }
+          }
+        }
+      },
+      "cliPassed": false,
+      "mcpPassed": false,
+      "cliIssues": [
+        "Unexpected operation error or missing result: {'code': 'domain_error', 'message': 'Result is undefined or exceeds binary64 range'}"
+      ],
+      "mcpIssues": [
+        "Unexpected operation error or missing result: {'code': 'domain_error', 'message': 'Result is undefined or exceeds binary64 range'}"
+      ]
+    },
+    {
+      "id": "acos-degrees",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "acos(0.9999999999999999)",
+          "angleMode": "degrees"
+        }
+      },
+      "expected": {
+        "kind": "real",
+        "hex": "0x1.b304add6bab33p-21",
+        "maxULPs": 0
+      },
+      "cli": {
+        "ok": true,
+        "result": {
+          "exact": false,
+          "text": "0",
+          "value": {
+            "real": {
+              "_0": 0
+            }
+          }
+        }
+      },
+      "mcp": {
+        "id": "acos-degrees",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"exact\":false,\"text\":\"0\",\"value\":{\"real\":{\"_0\":0}}}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "exact": false,
+            "text": "0",
+            "value": {
+              "real": {
+                "_0": 0
+              }
+            }
+          }
+        }
+      },
+      "cliPassed": false,
+      "mcpPassed": false,
+      "cliIssues": [
+        "Independent reference differs: actual 0x0.0p+0, expected 0x1.b304add6bab33p-21, maximum 0 ULP"
+      ],
+      "mcpIssues": [
+        "Independent reference differs: actual 0x0.0p+0, expected 0x1.b304add6bab33p-21, maximum 0 ULP"
+      ]
+    },
+    {
+      "id": "atanh-tiny-gap",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "atanh(1-1e-30)"
+        }
+      },
+      "expected": {
+        "kind": "real",
+        "hex": "0x1.1715325f7f438p+5",
+        "maxULPs": 0
+      },
+      "cli": {
+        "error": {
+          "code": "domain_error",
+          "message": "Result is undefined or exceeds binary64 range"
+        },
+        "ok": false
+      },
+      "mcp": {
+        "id": "atanh-tiny-gap",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"code\":\"domain_error\",\"message\":\"Result is undefined or exceeds binary64 range\"}",
+              "type": "text"
+            }
+          ],
+          "isError": true,
+          "structuredContent": {
+            "error": {
+              "code": "domain_error",
+              "message": "Result is undefined or exceeds binary64 range"
+            }
+          }
+        }
+      },
+      "cliPassed": false,
+      "mcpPassed": false,
+      "cliIssues": [
+        "Unexpected operation error or missing result: {'code': 'domain_error', 'message': 'Result is undefined or exceeds binary64 range'}"
+      ],
+      "mcpIssues": [
+        "Unexpected operation error or missing result: {'code': 'domain_error', 'message': 'Result is undefined or exceeds binary64 range'}"
+      ]
+    },
+    {
+      "id": "acos-tiny-gap",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "acos(1-1e-30)"
+        }
+      },
+      "expected": {
+        "kind": "real",
+        "hex": "0x1.979e8ae802112p-50",
+        "maxULPs": 0
+      },
+      "cli": {
+        "ok": true,
+        "result": {
+          "exact": false,
+          "text": "0",
+          "value": {
+            "real": {
+              "_0": 0
+            }
+          }
+        }
+      },
+      "mcp": {
+        "id": "acos-tiny-gap",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"exact\":false,\"text\":\"0\",\"value\":{\"real\":{\"_0\":0}}}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "exact": false,
+            "text": "0",
+            "value": {
+              "real": {
+                "_0": 0
+              }
+            }
+          }
+        }
+      },
+      "cliPassed": false,
+      "mcpPassed": false,
+      "cliIssues": [
+        "Independent reference differs: actual 0x0.0p+0, expected 0x1.979e8ae802112p-50, maximum 0 ULP"
+      ],
+      "mcpIssues": [
+        "Independent reference differs: actual 0x0.0p+0, expected 0x1.979e8ae802112p-50, maximum 0 ULP"
+      ]
+    },
+    {
+      "id": "acosh-tiny-gap",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "acosh(1+1e-30)"
+        }
+      },
+      "expected": {
+        "kind": "real",
+        "hex": "0x1.979e8ae802112p-50",
+        "maxULPs": 0
+      },
+      "cli": {
+        "ok": true,
+        "result": {
+          "exact": false,
+          "text": "0",
+          "value": {
+            "real": {
+              "_0": 0
+            }
+          }
+        }
+      },
+      "mcp": {
+        "id": "acosh-tiny-gap",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"exact\":false,\"text\":\"0\",\"value\":{\"real\":{\"_0\":0}}}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "exact": false,
+            "text": "0",
+            "value": {
+              "real": {
+                "_0": 0
+              }
+            }
+          }
+        }
+      },
+      "cliPassed": false,
+      "mcpPassed": false,
+      "cliIssues": [
+        "Independent reference differs: actual 0x0.0p+0, expected 0x1.979e8ae802112p-50, maximum 0 ULP"
+      ],
+      "mcpIssues": [
+        "Independent reference differs: actual 0x0.0p+0, expected 0x1.979e8ae802112p-50, maximum 0 ULP"
+      ]
+    },
+    {
+      "id": "log-large",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "ln(1e1000)"
+        }
+      },
+      "expected": {
+        "kind": "real",
+        "hex": "0x1.1fd2b914f1517p+11",
+        "maxULPs": 0
+      },
+      "cli": {
+        "ok": true,
+        "result": {
+          "exact": false,
+          "text": "2302.58509299405",
+          "value": {
+            "real": {
+              "_0": 2302.5850929940457
+            }
+          }
+        }
+      },
+      "mcp": {
+        "id": "log-large",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"exact\":false,\"text\":\"2302.58509299405\",\"value\":{\"real\":{\"_0\":2302.5850929940457}}}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "exact": false,
+            "text": "2302.58509299405",
+            "value": {
+              "real": {
+                "_0": 2302.5850929940457
+              }
+            }
+          }
+        }
+      },
+      "cliPassed": true,
+      "mcpPassed": true,
+      "cliIssues": [],
+      "mcpIssues": []
+    },
+    {
+      "id": "log-small",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "ln(1e-1000)"
+        }
+      },
+      "expected": {
+        "kind": "real",
+        "hex": "-0x1.1fd2b914f1517p+11",
+        "maxULPs": 0
+      },
+      "cli": {
+        "ok": true,
+        "result": {
+          "exact": false,
+          "text": "-2302.58509299405",
+          "value": {
+            "real": {
+              "_0": -2302.5850929940457
+            }
+          }
+        }
+      },
+      "mcp": {
+        "id": "log-small",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"exact\":false,\"text\":\"-2302.58509299405\",\"value\":{\"real\":{\"_0\":-2302.5850929940457}}}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "exact": false,
+            "text": "-2302.58509299405",
+            "value": {
+              "real": {
+                "_0": -2302.5850929940457
+              }
+            }
+          }
+        }
+      },
+      "cliPassed": true,
+      "mcpPassed": true,
+      "cliIssues": [],
+      "mcpIssues": []
+    },
+    {
+      "id": "log-tiny-gap",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "ln(1+1e-300)"
+        }
+      },
+      "expected": {
+        "kind": "real",
+        "hex": "0x1.56e1fc2f8f359p-997",
+        "maxULPs": 0
+      },
+      "cli": {
+        "ok": true,
+        "result": {
+          "exact": false,
+          "text": "0",
+          "value": {
+            "real": {
+              "_0": 0
+            }
+          }
+        }
+      },
+      "mcp": {
+        "id": "log-tiny-gap",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"exact\":false,\"text\":\"0\",\"value\":{\"real\":{\"_0\":0}}}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "exact": false,
+            "text": "0",
+            "value": {
+              "real": {
+                "_0": 0
+              }
+            }
+          }
+        }
+      },
+      "cliPassed": false,
+      "mcpPassed": false,
+      "cliIssues": [
+        "Independent reference differs: actual 0x0.0p+0, expected 0x1.56e1fc2f8f359p-997, maximum 0 ULP"
+      ],
+      "mcpIssues": [
+        "Independent reference differs: actual 0x0.0p+0, expected 0x1.56e1fc2f8f359p-997, maximum 0 ULP"
+      ]
+    },
+    {
+      "id": "negative-exact-log-principal",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "ln(-0.9999999999999999)"
+        }
+      },
+      "expected": {
+        "kind": "complex",
+        "realHex": "-0x1.cd2b297d889bdp-54",
+        "imaginaryHex": "0x1.921fb54442d18p+1",
+        "maxULPs": 0
+      },
+      "cli": {
+        "ok": true,
+        "result": {
+          "exact": false,
+          "text": "3.14159265358979i",
+          "value": {
+            "complex": {
+              "_0": {
+                "imaginary": 3.141592653589793,
+                "real": 0
+              }
+            }
+          }
+        }
+      },
+      "mcp": {
+        "id": "negative-exact-log-principal",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"exact\":false,\"text\":\"3.14159265358979i\",\"value\":{\"complex\":{\"_0\":{\"imaginary\":3.141592653589793,\"real\":0}}}}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "exact": false,
+            "text": "3.14159265358979i",
+            "value": {
+              "complex": {
+                "_0": {
+                  "imaginary": 3.141592653589793,
+                  "real": 0
+                }
+              }
+            }
+          }
+        }
+      },
+      "cliPassed": false,
+      "mcpPassed": false,
+      "cliIssues": [
+        "real: Independent reference differs: actual 0x0.0p+0, expected -0x1.cd2b297d889bdp-54, maximum 0 ULP"
+      ],
+      "mcpIssues": [
+        "real: Independent reference differs: actual 0x0.0p+0, expected -0x1.cd2b297d889bdp-54, maximum 0 ULP"
+      ]
+    },
+    {
+      "id": "whole-sqrt-rounding",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "sqrt(9007199254740993/9007199254740994)"
+        }
+      },
+      "expected": {
+        "kind": "real",
+        "hex": "0x1.0000000000000p+0",
+        "maxULPs": 0
+      },
+      "cli": {
+        "ok": true,
+        "result": {
+          "exact": false,
+          "text": "1",
+          "value": {
+            "real": {
+              "_0": 0.9999999999999999
+            }
+          }
+        }
+      },
+      "mcp": {
+        "id": "whole-sqrt-rounding",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"exact\":false,\"text\":\"1\",\"value\":{\"real\":{\"_0\":0.9999999999999999}}}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "exact": false,
+            "text": "1",
+            "value": {
+              "real": {
+                "_0": 0.9999999999999999
+              }
+            }
+          }
+        }
+      },
+      "cliPassed": false,
+      "mcpPassed": false,
+      "cliIssues": [
+        "Independent reference differs: actual 0x1.fffffffffffffp-1, expected 0x1.0000000000000p+0, maximum 0 ULP"
+      ],
+      "mcpIssues": [
+        "Independent reference differs: actual 0x1.fffffffffffffp-1, expected 0x1.0000000000000p+0, maximum 0 ULP"
+      ]
+    },
+    {
+      "id": "exact-perfect-square",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "sqrt(4/9)"
+        }
+      },
+      "expected": {
+        "kind": "exact",
+        "value": "2/3"
+      },
+      "cli": {
+        "ok": true,
+        "result": {
+          "exact": true,
+          "text": "2/3",
+          "value": {
+            "exact": {
+              "_0": {
+                "denominator": "3",
+                "numerator": "2"
+              }
+            }
+          }
+        }
+      },
+      "mcp": {
+        "id": "exact-perfect-square",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"exact\":true,\"text\":\"2/3\",\"value\":{\"exact\":{\"_0\":{\"denominator\":\"3\",\"numerator\":\"2\"}}}}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "exact": true,
+            "text": "2/3",
+            "value": {
+              "exact": {
+                "_0": {
+                  "denominator": "3",
+                  "numerator": "2"
+                }
+              }
+            }
+          }
+        }
+      },
+      "cliPassed": true,
+      "mcpPassed": true,
+      "cliIssues": [],
+      "mcpIssues": []
+    },
+    {
+      "id": "exact-arithmetic-retained",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "0.9999999999999999+1e-16"
+        }
+      },
+      "expected": {
+        "kind": "exact",
+        "value": "1"
+      },
+      "cli": {
+        "ok": true,
+        "result": {
+          "exact": true,
+          "text": "1",
+          "value": {
+            "exact": {
+              "_0": {
+                "denominator": "1",
+                "numerator": "1"
+              }
+            }
+          }
+        }
+      },
+      "mcp": {
+        "id": "exact-arithmetic-retained",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"exact\":true,\"text\":\"1\",\"value\":{\"exact\":{\"_0\":{\"denominator\":\"1\",\"numerator\":\"1\"}}}}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "exact": true,
+            "text": "1",
+            "value": {
+              "exact": {
+                "_0": {
+                  "denominator": "1",
+                  "numerator": "1"
+                }
+              }
+            }
+          }
+        }
+      },
+      "cliPassed": true,
+      "mcpPassed": true,
+      "cliIssues": [],
+      "mcpIssues": []
+    },
+    {
+      "id": "exact-comparison-retained",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "0.9999999999999999<cos(0)"
+        }
+      },
+      "expected": {
+        "kind": "boolean",
+        "value": true
+      },
+      "cli": {
+        "ok": true,
+        "result": {
+          "exact": false,
+          "text": "true",
+          "value": {
+            "boolean": {
+              "_0": true
+            }
+          }
+        }
+      },
+      "mcp": {
+        "id": "exact-comparison-retained",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"exact\":false,\"text\":\"true\",\"value\":{\"boolean\":{\"_0\":true}}}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "exact": false,
+            "text": "true",
+            "value": {
+              "boolean": {
+                "_0": true
+              }
+            }
+          }
+        }
+      },
+      "cliPassed": true,
+      "mcpPassed": true,
+      "cliIssues": [],
+      "mcpIssues": []
+    },
+    {
+      "id": "valid-integer-index",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "at([10,20],1)"
+        }
+      },
+      "expected": {
+        "kind": "exact",
+        "value": "10"
+      },
+      "cli": {
+        "ok": true,
+        "result": {
+          "exact": true,
+          "text": "10",
+          "value": {
+            "exact": {
+              "_0": {
+                "denominator": "1",
+                "numerator": "10"
+              }
+            }
+          }
+        }
+      },
+      "mcp": {
+        "id": "valid-integer-index",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"exact\":true,\"text\":\"10\",\"value\":{\"exact\":{\"_0\":{\"denominator\":\"1\",\"numerator\":\"10\"}}}}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "exact": true,
+            "text": "10",
+            "value": {
+              "exact": {
+                "_0": {
+                  "denominator": "1",
+                  "numerator": "10"
+                }
+              }
+            }
+          }
+        }
+      },
+      "cliPassed": true,
+      "mcpPassed": true,
+      "cliIssues": [],
+      "mcpIssues": []
+    },
+    {
+      "id": "noninteger-index",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "at([10,20],1+1e-30)"
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "code": "domain_error",
+        "messageContains": "integer"
+      },
+      "cli": {
+        "ok": true,
+        "result": {
+          "exact": true,
+          "text": "10",
+          "value": {
+            "exact": {
+              "_0": {
+                "denominator": "1",
+                "numerator": "10"
+              }
+            }
+          }
+        }
+      },
+      "mcp": {
+        "id": "noninteger-index",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"exact\":true,\"text\":\"10\",\"value\":{\"exact\":{\"_0\":{\"denominator\":\"1\",\"numerator\":\"10\"}}}}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "exact": true,
+            "text": "10",
+            "value": {
+              "exact": {
+                "_0": {
+                  "denominator": "1",
+                  "numerator": "10"
+                }
+              }
+            }
+          }
+        }
+      },
+      "cliPassed": false,
+      "mcpPassed": false,
+      "cliIssues": [
+        "Expected structured error domain_error, got None"
+      ],
+      "mcpIssues": [
+        "Expected structured error domain_error, got None"
+      ]
+    },
+    {
+      "id": "near-one-index",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "at([10,20],0.9999999999999999)"
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "code": "domain_error",
+        "messageContains": "integer"
+      },
+      "cli": {
+        "ok": true,
+        "result": {
+          "exact": true,
+          "text": "10",
+          "value": {
+            "exact": {
+              "_0": {
+                "denominator": "1",
+                "numerator": "10"
+              }
+            }
+          }
+        }
+      },
+      "mcp": {
+        "id": "near-one-index",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"exact\":true,\"text\":\"10\",\"value\":{\"exact\":{\"_0\":{\"denominator\":\"1\",\"numerator\":\"10\"}}}}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "exact": true,
+            "text": "10",
+            "value": {
+              "exact": {
+                "_0": {
+                  "denominator": "1",
+                  "numerator": "10"
+                }
+              }
+            }
+          }
+        }
+      },
+      "cliPassed": false,
+      "mcpPassed": false,
+      "cliIssues": [
+        "Expected structured error domain_error, got None"
+      ],
+      "mcpIssues": [
+        "Expected structured error domain_error, got None"
+      ]
+    },
+    {
+      "id": "invalid-combination-count",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "ncr(2+1e-30,1)"
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "code": "domain_error",
+        "messageContains": "integer"
+      },
+      "cli": {
+        "ok": true,
+        "result": {
+          "exact": true,
+          "text": "2",
+          "value": {
+            "exact": {
+              "_0": {
+                "denominator": "1",
+                "numerator": "2"
+              }
+            }
+          }
+        }
+      },
+      "mcp": {
+        "id": "invalid-combination-count",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"exact\":true,\"text\":\"2\",\"value\":{\"exact\":{\"_0\":{\"denominator\":\"1\",\"numerator\":\"2\"}}}}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "exact": true,
+            "text": "2",
+            "value": {
+              "exact": {
+                "_0": {
+                  "denominator": "1",
+                  "numerator": "2"
+                }
+              }
+            }
+          }
+        }
+      },
+      "cliPassed": false,
+      "mcpPassed": false,
+      "cliIssues": [
+        "Expected structured error domain_error, got None"
+      ],
+      "mcpIssues": [
+        "Expected structured error domain_error, got None"
+      ]
+    },
+    {
+      "id": "factorial-not-exact-integer",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "factorial(0.9999999999999999)"
+        }
+      },
+      "expected": {
+        "kind": "real",
+        "hex": "0x1.0000000000000p+0",
+        "maxULPs": 1
+      },
+      "cli": {
+        "ok": true,
+        "result": {
+          "exact": true,
+          "text": "1",
+          "value": {
+            "exact": {
+              "_0": {
+                "denominator": "1",
+                "numerator": "1"
+              }
+            }
+          }
+        }
+      },
+      "mcp": {
+        "id": "factorial-not-exact-integer",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"exact\":true,\"text\":\"1\",\"value\":{\"exact\":{\"_0\":{\"denominator\":\"1\",\"numerator\":\"1\"}}}}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "exact": true,
+            "text": "1",
+            "value": {
+              "exact": {
+                "_0": {
+                  "denominator": "1",
+                  "numerator": "1"
+                }
+              }
+            }
+          }
+        }
+      },
+      "cliPassed": false,
+      "mcpPassed": false,
+      "cliIssues": [
+        "The retained result type differs from real"
+      ],
+      "mcpIssues": [
+        "The retained result type differs from real"
+      ]
+    },
+    {
+      "id": "acos-exact-outside-domain",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "acos(1+1e-30)"
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "code": "domain_error",
+        "messageContains": "[-1,1]"
+      },
+      "cli": {
+        "ok": true,
+        "result": {
+          "exact": false,
+          "text": "0",
+          "value": {
+            "real": {
+              "_0": 0
+            }
+          }
+        }
+      },
+      "mcp": {
+        "id": "acos-exact-outside-domain",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"exact\":false,\"text\":\"0\",\"value\":{\"real\":{\"_0\":0}}}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "exact": false,
+            "text": "0",
+            "value": {
+              "real": {
+                "_0": 0
+              }
+            }
+          }
+        }
+      },
+      "cliPassed": false,
+      "mcpPassed": false,
+      "cliIssues": [
+        "Expected structured error domain_error, got None"
+      ],
+      "mcpIssues": [
+        "Expected structured error domain_error, got None"
+      ]
+    },
+    {
+      "id": "atanh-exact-endpoint",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "atanh(1)"
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "code": "domain_error",
+        "messageContains": "strictly"
+      },
+      "cli": {
+        "error": {
+          "code": "domain_error",
+          "message": "Result is undefined or exceeds binary64 range"
+        },
+        "ok": false
+      },
+      "mcp": {
+        "id": "atanh-exact-endpoint",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"code\":\"domain_error\",\"message\":\"Result is undefined or exceeds binary64 range\"}",
+              "type": "text"
+            }
+          ],
+          "isError": true,
+          "structuredContent": {
+            "error": {
+              "code": "domain_error",
+              "message": "Result is undefined or exceeds binary64 range"
+            }
+          }
+        }
+      },
+      "cliPassed": false,
+      "mcpPassed": false,
+      "cliIssues": [
+        "Missing required diagnostic distinction"
+      ],
+      "mcpIssues": [
+        "Missing required diagnostic distinction"
+      ]
+    },
+    {
+      "id": "acosh-exact-outside-domain",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "acosh(1-1e-30)"
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "code": "domain_error",
+        "messageContains": "at least 1"
+      },
+      "cli": {
+        "ok": true,
+        "result": {
+          "exact": false,
+          "text": "0",
+          "value": {
+            "real": {
+              "_0": 0
+            }
+          }
+        }
+      },
+      "mcp": {
+        "id": "acosh-exact-outside-domain",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"exact\":false,\"text\":\"0\",\"value\":{\"real\":{\"_0\":0}}}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "exact": false,
+            "text": "0",
+            "value": {
+              "real": {
+                "_0": 0
+              }
+            }
+          }
+        }
+      },
+      "cliPassed": false,
+      "mcpPassed": false,
+      "cliIssues": [
+        "Expected structured error domain_error, got None"
+      ],
+      "mcpIssues": [
+        "Expected structured error domain_error, got None"
+      ]
+    },
+    {
+      "id": "genuine-input-underflow",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "complex(1e-400,0)"
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "code": "resource_limit",
+        "messageContains": "below binary64"
+      },
+      "cli": {
+        "error": {
+          "code": "resource_limit",
+          "message": "A nonzero exact value is below binary64 range; use high-precision arithmetic"
+        },
+        "ok": false
+      },
+      "mcp": {
+        "id": "genuine-input-underflow",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"code\":\"resource_limit\",\"message\":\"A nonzero exact value is below binary64 range; use high-precision arithmetic\"}",
+              "type": "text"
+            }
+          ],
+          "isError": true,
+          "structuredContent": {
+            "error": {
+              "code": "resource_limit",
+              "message": "A nonzero exact value is below binary64 range; use high-precision arithmetic"
+            }
+          }
+        }
+      },
+      "cliPassed": true,
+      "mcpPassed": true,
+      "cliIssues": [],
+      "mcpIssues": []
+    },
+    {
+      "id": "genuine-input-overflow",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "complex(1e400,0)"
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "code": "non_real_result",
+        "messageContains": "finite real"
+      },
+      "cli": {
+        "error": {
+          "code": "non_real_result",
+          "message": "A finite real number is required, received 10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+        },
+        "ok": false
+      },
+      "mcp": {
+        "id": "genuine-input-overflow",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"code\":\"non_real_result\",\"message\":\"A finite real number is required, received 10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000\"}",
+              "type": "text"
+            }
+          ],
+          "isError": true,
+          "structuredContent": {
+            "error": {
+              "code": "non_real_result",
+              "message": "A finite real number is required, received 10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+            }
+          }
+        }
+      },
+      "cliPassed": true,
+      "mcpPassed": true,
+      "cliIssues": [],
+      "mcpIssues": []
+    },
+    {
+      "id": "genuine-log-underflow",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "ln(1+1e-400)"
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "code": "resource_limit",
+        "messageContains": "nonzero exact logarithm"
+      },
+      "cli": {
+        "ok": true,
+        "result": {
+          "exact": false,
+          "text": "0",
+          "value": {
+            "real": {
+              "_0": 0
+            }
+          }
+        }
+      },
+      "mcp": {
+        "id": "genuine-log-underflow",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"exact\":false,\"text\":\"0\",\"value\":{\"real\":{\"_0\":0}}}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "exact": false,
+            "text": "0",
+            "value": {
+              "real": {
+                "_0": 0
+              }
+            }
+          }
+        }
+      },
+      "cliPassed": false,
+      "mcpPassed": false,
+      "cliIssues": [
+        "Expected structured error resource_limit, got None"
+      ],
+      "mcpIssues": [
+        "Expected structured error resource_limit, got None"
+      ]
+    },
+    {
+      "id": "near-one-log-base",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "log(10,0.9999999999999999)"
+        }
+      },
+      "expected": {
+        "kind": "real",
+        "hex": "-0x1.47378ec5521fap+54",
+        "maxULPs": 1
+      },
+      "cli": {
+        "error": {
+          "code": "domain_error",
+          "message": "Logarithm base must be positive and unequal to 1"
+        },
+        "ok": false
+      },
+      "mcp": {
+        "id": "near-one-log-base",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"code\":\"domain_error\",\"message\":\"Logarithm base must be positive and unequal to 1\"}",
+              "type": "text"
+            }
+          ],
+          "isError": true,
+          "structuredContent": {
+            "error": {
+              "code": "domain_error",
+              "message": "Logarithm base must be positive and unequal to 1"
+            }
+          }
+        }
+      },
+      "cliPassed": false,
+      "mcpPassed": false,
+      "cliIssues": [
+        "Unexpected operation error or missing result: {'code': 'domain_error', 'message': 'Logarithm base must be positive and unequal to 1'}"
+      ],
+      "mcpIssues": [
+        "Unexpected operation error or missing result: {'code': 'domain_error', 'message': 'Logarithm base must be positive and unequal to 1'}"
+      ]
+    },
+    {
+      "id": "noninteger-root-degree-principal",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "nthroot(-8,3+1e-30)"
+        }
+      },
+      "expected": {
+        "kind": "complex",
+        "realHex": "0x1.0000000000000p+0",
+        "imaginaryHex": "0x1.bb67ae8584caap+0",
+        "maxULPs": 1
+      },
+      "cli": {
+        "ok": true,
+        "result": {
+          "exact": false,
+          "text": "1 + 1.73205080756888i",
+          "value": {
+            "complex": {
+              "_0": {
+                "imaginary": 1.7320508075688774,
+                "real": 0.9999999999999998
+              }
+            }
+          }
+        }
+      },
+      "mcp": {
+        "id": "noninteger-root-degree-principal",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"exact\":false,\"text\":\"1 + 1.73205080756888i\",\"value\":{\"complex\":{\"_0\":{\"imaginary\":1.7320508075688774,\"real\":0.9999999999999998}}}}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "exact": false,
+            "text": "1 + 1.73205080756888i",
+            "value": {
+              "complex": {
+                "_0": {
+                  "imaginary": 1.7320508075688774,
+                  "real": 0.9999999999999998
+                }
+              }
+            }
+          }
+        }
+      },
+      "cliPassed": true,
+      "mcpPassed": true,
+      "cliIssues": [],
+      "mcpIssues": []
+    },
+    {
+      "id": "binomial-interior-probability",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "binomialdist(1,0.9999999999999999).pmf(0)"
+        }
+      },
+      "expected": {
+        "kind": "real",
+        "hex": "0x1.0000000000000p-53",
+        "maxULPs": 1
+      },
+      "cli": {
+        "ok": true,
+        "result": {
+          "exact": false,
+          "text": "0",
+          "value": {
+            "real": {
+              "_0": 0
+            }
+          }
+        }
+      },
+      "mcp": {
+        "id": "binomial-interior-probability",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"exact\":false,\"text\":\"0\",\"value\":{\"real\":{\"_0\":0}}}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "exact": false,
+            "text": "0",
+            "value": {
+              "real": {
+                "_0": 0
+              }
+            }
+          }
+        }
+      },
+      "cliPassed": false,
+      "mcpPassed": false,
+      "cliIssues": [
+        "Independent reference differs: actual 0x0.0p+0, expected 0x1.0000000000000p-53, maximum 1 ULP"
+      ],
+      "mcpIssues": [
+        "Independent reference differs: actual 0x0.0p+0, expected 0x1.0000000000000p-53, maximum 1 ULP"
+      ]
+    },
+    {
+      "id": "uniform-separate-endpoints",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "uniformdist(0.9999999999999999,1).cdf(0.9999999999999999)"
+        }
+      },
+      "expected": {
+        "kind": "real",
+        "hex": "0x0.0p+0",
+        "maxULPs": 0
+      },
+      "cli": {
+        "error": {
+          "code": "domain_error",
+          "message": "Invalid uniform distribution parameters"
+        },
+        "ok": false
+      },
+      "mcp": {
+        "id": "uniform-separate-endpoints",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"code\":\"domain_error\",\"message\":\"Invalid uniform distribution parameters\"}",
+              "type": "text"
+            }
+          ],
+          "isError": true,
+          "structuredContent": {
+            "error": {
+              "code": "domain_error",
+              "message": "Invalid uniform distribution parameters"
+            }
+          }
+        }
+      },
+      "cliPassed": false,
+      "mcpPassed": false,
+      "cliIssues": [
+        "Unexpected operation error or missing result: {'code': 'domain_error', 'message': 'Invalid uniform distribution parameters'}"
+      ],
+      "mcpIssues": [
+        "Unexpected operation error or missing result: {'code': 'domain_error', 'message': 'Invalid uniform distribution parameters'}"
+      ]
+    },
+    {
+      "id": "binomial-exact-outside-domain",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "binomialdist(1,1+1e-30)"
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "code": "domain_error",
+        "messageContains": "exact distribution probability"
+      },
+      "cli": {
+        "ok": true,
+        "result": {
+          "exact": false,
+          "text": "binomialdist(1.0, 1.0)",
+          "value": {
+            "distribution": {
+              "_0": {
+                "family": "binomial",
+                "parameters": [
+                  1,
+                  1
+                ],
+                "values": [],
+                "weights": []
+              }
+            }
+          }
+        }
+      },
+      "mcp": {
+        "id": "binomial-exact-outside-domain",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"exact\":false,\"text\":\"binomialdist(1.0, 1.0)\",\"value\":{\"distribution\":{\"_0\":{\"family\":\"binomial\",\"parameters\":[1,1],\"values\":[],\"weights\":[]}}}}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "exact": false,
+            "text": "binomialdist(1.0, 1.0)",
+            "value": {
+              "distribution": {
+                "_0": {
+                  "family": "binomial",
+                  "parameters": [
+                    1,
+                    1
+                  ],
+                  "values": [],
+                  "weights": []
+                }
+              }
+            }
+          }
+        }
+      },
+      "cliPassed": false,
+      "mcpPassed": false,
+      "cliIssues": [
+        "Expected structured error domain_error, got None"
+      ],
+      "mcpIssues": [
+        "Expected structured error domain_error, got None"
+      ]
+    },
+    {
+      "id": "binomial-unrepresentable-interior",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "binomialdist(1,1-1e-30)"
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "code": "resource_limit",
+        "messageContains": "interior exact probability"
+      },
+      "cli": {
+        "ok": true,
+        "result": {
+          "exact": false,
+          "text": "binomialdist(1.0, 1.0)",
+          "value": {
+            "distribution": {
+              "_0": {
+                "family": "binomial",
+                "parameters": [
+                  1,
+                  1
+                ],
+                "values": [],
+                "weights": []
+              }
+            }
+          }
+        }
+      },
+      "mcp": {
+        "id": "binomial-unrepresentable-interior",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"exact\":false,\"text\":\"binomialdist(1.0, 1.0)\",\"value\":{\"distribution\":{\"_0\":{\"family\":\"binomial\",\"parameters\":[1,1],\"values\":[],\"weights\":[]}}}}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "exact": false,
+            "text": "binomialdist(1.0, 1.0)",
+            "value": {
+              "distribution": {
+                "_0": {
+                  "family": "binomial",
+                  "parameters": [
+                    1,
+                    1
+                  ],
+                  "values": [],
+                  "weights": []
+                }
+              }
+            }
+          }
+        }
+      },
+      "cliPassed": false,
+      "mcpPassed": false,
+      "cliIssues": [
+        "Expected structured error resource_limit, got None"
+      ],
+      "mcpIssues": [
+        "Expected structured error resource_limit, got None"
+      ]
+    },
+    {
+      "id": "uniform-unseparated-exact-endpoints",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "uniformdist(1-1e-30,1)"
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "code": "resource_limit",
+        "messageContains": "Distinct exact uniform"
+      },
+      "cli": {
+        "error": {
+          "code": "domain_error",
+          "message": "Invalid uniform distribution parameters"
+        },
+        "ok": false
+      },
+      "mcp": {
+        "id": "uniform-unseparated-exact-endpoints",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"code\":\"domain_error\",\"message\":\"Invalid uniform distribution parameters\"}",
+              "type": "text"
+            }
+          ],
+          "isError": true,
+          "structuredContent": {
+            "error": {
+              "code": "domain_error",
+              "message": "Invalid uniform distribution parameters"
+            }
+          }
+        }
+      },
+      "cliPassed": false,
+      "mcpPassed": false,
+      "cliIssues": [
+        "Expected structured error resource_limit, got {'code': 'domain_error', 'message': 'Invalid uniform distribution parameters'}"
+      ],
+      "mcpIssues": [
+        "Expected structured error resource_limit, got {'code': 'domain_error', 'message': 'Invalid uniform distribution parameters'}"
+      ]
+    },
+    {
+      "id": "linear-solver-display-projection",
+      "request": {
+        "operation": "solve",
+        "arguments": {
+          "expression": "x=0.9999999999999999",
+          "lower": 0,
+          "upper": 2
+        }
+      },
+      "expected": {
+        "kind": "solution",
+        "exactRoots": [
+          "9999999999999999/10000000000000000"
+        ],
+        "rootsHex": [
+          "0x1.fffffffffffffp-1"
+        ],
+        "isComplete": true,
+        "status": "finite"
+      },
+      "cli": {
+        "ok": true,
+        "result": {
+          "exactRoots": [
+            "9999999999999999/10000000000000000"
+          ],
+          "excludedPoints": [],
+          "isComplete": true,
+          "method": "rational polynomial isolation with original-domain validation",
+          "notes": [
+            "Real solutions within [0.0, 2.0].",
+            "Common factors at original denominator zeros are excluded algebraically, including irrational zeros.",
+            "Exact rational roots are verified by exact substitution in the original equation. roots contains binary64 display coordinates; distinct exact roots can share a coordinate, and evaluating a rounded coordinate near a pole may be unstable."
+          ],
+          "roots": [
+            1
+          ],
+          "status": "finite"
+        }
+      },
+      "mcp": {
+        "id": "linear-solver-display-projection",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"exactRoots\":[\"9999999999999999/10000000000000000\"],\"excludedPoints\":[],\"isComplete\":true,\"method\":\"rational polynomial isolation with original-domain validation\",\"notes\":[\"Real solutions within [0.0, 2.0].\",\"Common factors at original denominator zeros are excluded algebraically, including irrational zeros.\",\"Exact rational roots are verified by exact substitution in the original equation. roots contains binary64 display coordinates; distinct exact roots can share a coordinate, and evaluating a rounded coordinate near a pole may be unstable.\"],\"roots\":[1],\"status\":\"finite\"}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "exactRoots": [
+              "9999999999999999/10000000000000000"
+            ],
+            "excludedPoints": [],
+            "isComplete": true,
+            "method": "rational polynomial isolation with original-domain validation",
+            "notes": [
+              "Real solutions within [0.0, 2.0].",
+              "Common factors at original denominator zeros are excluded algebraically, including irrational zeros.",
+              "Exact rational roots are verified by exact substitution in the original equation. roots contains binary64 display coordinates; distinct exact roots can share a coordinate, and evaluating a rounded coordinate near a pole may be unstable."
+            ],
+            "roots": [
+              1
+            ],
+            "status": "finite"
+          }
+        }
+      },
+      "cliPassed": false,
+      "mcpPassed": false,
+      "cliIssues": [
+        "root[0]: Independent reference differs: actual 0x1.0000000000000p+0, expected 0x1.fffffffffffffp-1, maximum 0 ULP"
+      ],
+      "mcpIssues": [
+        "root[0]: Independent reference differs: actual 0x1.0000000000000p+0, expected 0x1.fffffffffffffp-1, maximum 0 ULP"
+      ]
+    }
+  ],
+  "verificationIssues": [],
+  "swiftWasRun": false,
+  "scope": "Fixed exact-source projection, whole-function rounding, domains, shapes, types and budgets. No general transcendental, native UI or complete Beta acceptance is inferred.",
+  "caseCount": 45,
+  "version": {
+    "build": "58",
+    "displayName": "Axiom 0.1.0 Beta 1",
+    "version": "0.1.0-beta.1"
+  },
+  "versionResponses": {
+    "cli": {
+      "ok": true,
+      "result": {
+        "build": 58,
+        "major": 0,
+        "minor": 1,
+        "patch": 0,
+        "prerelease": [
+          "beta",
+          "1"
+        ],
+        "product": "Axiom"
+      }
+    },
+    "mcp": {
+      "id": "version",
+      "jsonrpc": "2.0",
+      "result": {
+        "content": [
+          {
+            "text": "{\"build\":58,\"major\":0,\"minor\":1,\"patch\":0,\"prerelease\":[\"beta\",\"1\"],\"product\":\"Axiom\"}",
+            "type": "text"
+          }
+        ],
+        "isError": false,
+        "structuredContent": {
+          "build": 58,
+          "major": 0,
+          "minor": 1,
+          "patch": 0,
+          "prerelease": [
+            "beta",
+            "1"
+          ],
+          "product": "Axiom"
+        }
+      }
+    }
+  },
+  "sourceFingerprintAfter": "29f23b49c4ed0f50eb35b7ee507cc79f346cc0b0cf629f1d3df7c4fa32d9bb9b",
+  "fixtureSHA256After": "b6fc66a1d5bf53b2693b622acc8b8ed15e98619edf7c47aea3526bc536a4ef48",
+  "binarySHA256After": {
+    "axiom": "9db51992d67da3ed0a62f9d057fa1dbb3c4591f823d31aa2690c03647d73d7ac",
+    "axiom-mcp": "cb5420e464d4f89b742b821fd4e220cebe6154300f11997ca0a176083527a92b"
+  },
+  "adjacentResourceSHA256After": {
+    "Axiom_AxiomDocument.resources/function-plugin.schema.json": "a72a2b298e8de0329c8be5a479232ad7c3ddf2e5e159c4a00813c6562c0d9b32",
+    "Axiom_AxiomDocument.resources/geometry.schema.json": "c2cf45e02d93dfedb2e75f195f3920d266a1c790f08ca8fc411d00fa0d5f6637",
+    "Axiom_AxiomDocument.resources/plot-series.schema.json": "5040c8f84a85dd6364a9231196b16bd4b7f4ae5d0926d39718cf5d80e0d3da0e",
+    "Axiom_AxiomDocument.resources/strokes.schema.json": "cea241c32454bcd975734b93ce1d9ecf42466382c6016609e05a3e881e21183f",
+    "Axiom_AxiomDocument.resources/workspace.schema.json": "0d081bb1ff3485c8fb3bf0e1c4a66ea18067a9e0a24504a2c6e85f8112d7f73d",
+    "Axiom_AxiomVersion.resources/Version.json": "7426c43e0a3103962fb17f15d6f99b528bf8e7a9cfb1a2603969aa543b1d2733"
+  },
+  "cliPassed": 12,
+  "mcpPassed": 12,
+  "failedCases": [
+    "near-one-complex-constructor",
+    "mixed-real-subtraction",
+    "mixed-complex-signed-zero",
+    "large-finite-constructor",
+    "subnormal-constructor",
+    "near-one-ln",
+    "near-one-log2",
+    "near-one-log10",
+    "near-one-acos",
+    "near-one-asin",
+    "near-one-atanh",
+    "acos-degrees",
+    "atanh-tiny-gap",
+    "acos-tiny-gap",
+    "acosh-tiny-gap",
+    "log-tiny-gap",
+    "negative-exact-log-principal",
+    "whole-sqrt-rounding",
+    "noninteger-index",
+    "near-one-index",
+    "invalid-combination-count",
+    "factorial-not-exact-integer",
+    "acos-exact-outside-domain",
+    "atanh-exact-endpoint",
+    "acosh-exact-outside-domain",
+    "genuine-log-underflow",
+    "near-one-log-base",
+    "binomial-interior-probability",
+    "uniform-separate-endpoints",
+    "binomial-exact-outside-domain",
+    "binomial-unrepresentable-interior",
+    "uniform-unseparated-exact-endpoints",
+    "linear-solver-display-projection"
+  ],
+  "passed": false,
+  "finishedAt": "2026-12-31T04:56:31.901433+00:00"
+}

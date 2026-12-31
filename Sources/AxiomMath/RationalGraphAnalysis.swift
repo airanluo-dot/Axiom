@@ -106,7 +106,7 @@ extension MathEngine {
         var locations: [(x: Double, exact: Rational?)] = []
         for source in holeLocations?.exactRoots ?? [] {
             if let root = try exactConstantRational(parse(source), variable: variable), removable.value(at: root).isZero {
-                let projected = root.doubleValue
+                let projected = try root.binary64()
                 if projected.isFinite, projected != 0 || root.isZero { locations.append((projected, root)) }
                 else { notes.append("The exact removable input \(root) has no finite non-underflowing binary64 coordinate; it is retained in holeLocations.exactRoots.") }
             }
@@ -125,7 +125,7 @@ extension MathEngine {
             } else { exactLimit = nil }
             let finite: Double?
             if let exactLimit {
-                let projected = exactLimit.doubleValue
+                let projected = try exactLimit.binary64()
                 finite = projected.isFinite && (projected != 0 || exactLimit.isZero) ? projected : nil
             } else {
                 do {

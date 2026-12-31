@@ -76,9 +76,9 @@ def main():
         if options: arguments.update(options)
         machine.append({'id':identifier, 'request':{'operation':'evaluate','arguments':arguments},
                         'expected':expected})
-    def real(value): return {'kind':'real','hex':float(value).hex(),'maxULPs':1}
-    def complex_value(real, imaginary):
-        return {'kind':'complex','realHex':float(real).hex(),'imaginaryHex':float(imaginary).hex(),'maxULPs':1}
+    def real(value, max_ulps=0): return {'kind':'real','hex':float(value).hex(),'maxULPs':max_ulps}
+    def complex_value(real, imaginary, max_ulps=0):
+        return {'kind':'complex','realHex':float(real).hex(),'imaginaryHex':float(imaginary).hex(),'maxULPs':max_ulps}
     def error(code, message): return {'kind':'error','code':code,'messageContains':message}
     add('near-one-complex-constructor','complex(0.9999999999999999,0)',complex_value(near,0))
     add('mixed-real-subtraction','0.9999999999999999-cos(0)',real(near-1))
@@ -107,7 +107,7 @@ def main():
     add('noninteger-index','at([10,20],1+1e-30)',error('domain_error','integer'))
     add('near-one-index','at([10,20],0.9999999999999999)',error('domain_error','integer'))
     add('invalid-combination-count','ncr(2+1e-30,1)',error('domain_error','integer'))
-    add('factorial-not-exact-integer','factorial(0.9999999999999999)',real(1))
+    add('factorial-not-exact-integer','factorial(0.9999999999999999)',real(1,1))
     add('acos-exact-outside-domain','acos(1+1e-30)',error('domain_error','[-1,1]'))
     add('atanh-exact-endpoint','atanh(1)',error('domain_error','strictly'))
     add('acosh-exact-outside-domain','acosh(1-1e-30)',error('domain_error','at least 1'))
@@ -116,9 +116,9 @@ def main():
     add('genuine-log-underflow','ln(1+1e-400)',error('resource_limit','nonzero exact logarithm'))
     with mp.workdps(650):
         log_base_q=float(mp.log(10)/mp.log(mp.mpf(q.numerator)/q.denominator))
-    add('near-one-log-base','log(10,0.9999999999999999)',real(log_base_q))
-    add('noninteger-root-degree-principal','nthroot(-8,3+1e-30)',complex_value(1,math.sqrt(3)))
-    add('binomial-interior-probability','binomialdist(1,0.9999999999999999).pmf(0)',real(1-near))
+    add('near-one-log-base','log(10,0.9999999999999999)',real(log_base_q,1))
+    add('noninteger-root-degree-principal','nthroot(-8,3+1e-30)',complex_value(1,math.sqrt(3),1))
+    add('binomial-interior-probability','binomialdist(1,0.9999999999999999).pmf(0)',real(1-near,1))
     add('uniform-separate-endpoints','uniformdist(0.9999999999999999,1).cdf(0.9999999999999999)',real(0))
     add('binomial-exact-outside-domain','binomialdist(1,1+1e-30)',error('domain_error','exact distribution probability'))
     add('binomial-unrepresentable-interior','binomialdist(1,1-1e-30)',error('resource_limit','interior exact probability'))

@@ -146,12 +146,12 @@ public struct MathArcDescriptor: Sendable {
             if !ccw && (cross > 0 || cross.isZero && dot < 0) { angle -= 2 * Double.pi }
             sweepAngle = angle
         case .radians(let start, let sweep, _, let m):
-            let cs = cos(start.doubleValue), sn = sin(start.doubleValue)
+            let projectedStart = try start.binary64(), cs = cos(projectedStart), sn = sin(projectedStart)
             let scale = m.flatMap { $0 }.map { $0 < 0 ? -$0 : $0 }.max() ?? 1
-            let a = try m[0][0].divided(by: scale).doubleValue, b = try m[0][1].divided(by: scale).doubleValue
-            let c = try m[1][0].divided(by: scale).doubleValue, d = try m[1][1].divided(by: scale).doubleValue
+            let a = try m[0][0].divided(by: scale).binary64(), b = try m[0][1].divided(by: scale).binary64()
+            let c = try m[1][0].divided(by: scale).binary64(), d = try m[1][1].divided(by: scale).binary64()
             startAngle = atan2(c * cs + d * sn, a * cs + b * sn)
-            sweepAngle = sweep.doubleValue * (m[0][0] * m[1][1] - m[0][1] * m[1][0] < 0 ? -1 : 1)
+            sweepAngle = try sweep.binary64() * (m[0][0] * m[1][1] - m[0][1] * m[1][0] < 0 ? -1 : 1)
         }
         guard startAngle.isFinite, sweepAngle.isFinite else { throw MathError.resourceLimit("The arc's display angles exceed binary64 range") }
         return Presentation(center: try SpatialMath.point(center, exact: exact), radius: radius, start: startAngle, sweep: sweepAngle)
@@ -161,7 +161,7 @@ public struct MathArcDescriptor: Sendable {
     private static func displayDirection(_ v: [Rational]) throws -> Double {
         let scale = v.map { $0 < 0 ? -$0 : $0 }.max() ?? 0
         if scale.isZero { return 0 }
-        return try atan2(v[1].divided(by: scale).doubleValue, v[0].divided(by: scale).doubleValue)
+        return try atan2(v[1].divided(by: scale).binary64(), v[0].divided(by: scale).binary64())
     }
 
     /// Original closed endpoints are returned directly. Interior positions

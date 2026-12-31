@@ -460,8 +460,8 @@ func checked(_ value: MathValue) throws -> MathValue {
 private func exactRealComparisonOperands(_ a: MathValue, _ b: MathValue) throws -> (Rational, Rational)? {
     switch (a, b) {
     case (.exact, .exact): break
-    case (.exact, _): guard b.realValue != nil else { return nil }
-    case (_, .exact): guard a.realValue != nil else { return nil }
+    case (.exact, _): guard b.isRealScalar else { return nil }
+    case (_, .exact): guard a.isRealScalar else { return nil }
     default: return nil
     }
     let values = try ListStatistics.exactValues([a, b])
@@ -493,9 +493,10 @@ func arithmetic(_ operation: String, _ a: MathValue, _ b: MathValue, matrixBacke
             }
         }
         if operation == "=" || operation == "!=" {
-            if a.binary64Underflows || b.binary64Underflows { return .boolean(operation == "!=") }
+            let left = try a.projectedComplex(), right = try b.projectedComplex()
+            if a.binary64Underflows(projected: left?.real) || b.binary64Underflows(projected: right?.real) { return .boolean(operation == "!=") }
             let equal: Bool
-            if let left = a.complexValue, let right = b.complexValue { equal = left == right } else { equal = a == b }
+            if let left, let right { equal = left == right } else { equal = a == b }
             return .boolean(operation == "=" ? equal : !equal)
         }
         let left = try a.requireReal(), right = try b.requireReal()
@@ -514,12 +515,18 @@ func arithmetic(_ operation: String, _ a: MathValue, _ b: MathValue, matrixBacke
         default: break
         }
     }
-    if a.binary64Underflows || b.binary64Underflows { throw MathError.resourceLimit("A nonzero exact operand is below binary64 range; use high-precision arithmetic") }
+    let projectedLeft = try a.projectedComplex(), projectedRight = try b.projectedComplex()
+    if a.binary64Underflows(projected: projectedLeft?.real) || b.binary64Underflows(projected: projectedRight?.real) { throw MathError.resourceLimit("A nonzero exact operand is below binary64 range; use high-precision arithmetic") }
+    if operation == "^", let left = projectedLeft, left.real < 0, left.imaginary == 0,
+       case .exact(let exponent) = b, !exponent.isInteger,
+       let right = projectedRight, right.real.isFinite, right.imaginary == 0, right.real.rounded() == right.real {
+        throw MathError.resourceLimit("A noninteger exact exponent becomes an integer in binary64; preserving the principal complex branch requires greater precision")
+    }
     let leftIsComplex: Bool, rightIsComplex: Bool
     if case .complex = a { leftIsComplex = true } else { leftIsComplex = false }
     if case .complex = b { rightIsComplex = true } else { rightIsComplex = false }
     let hasExplicitComplex = leftIsComplex || rightIsComplex
-    if !hasExplicitComplex, let left = a.realValue, let right = b.realValue, operation != "^" || left >= 0 || right.rounded() == right {
+    if !hasExplicitComplex, let left = projectedLeft?.real, let right = projectedRight?.real, operation != "^" || left >= 0 || right.rounded() == right {
         let result: Double
         switch operation {
         case "+": result = left + right
@@ -531,7 +538,7 @@ func arithmetic(_ operation: String, _ a: MathValue, _ b: MathValue, matrixBacke
         }
         return try checked(.real(result))
     }
-    guard let left = a.complexValue, let right = b.complexValue else { throw MathError.domain("Arithmetic requires numeric values") }
+    guard let left = projectedLeft, let right = projectedRight else { throw MathError.domain("Arithmetic requires numeric values") }
     let result: ComplexNumber
     switch operation {
     case "+":

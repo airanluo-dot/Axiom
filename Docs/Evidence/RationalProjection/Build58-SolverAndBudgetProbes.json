@@ -1,0 +1,145 @@
+{
+  "baselineManifest": "Build58-RawProbes.json/baselineManifest",
+  "requests": {
+    "linear-root-projection": {
+      "operation": "solve",
+      "arguments": {
+        "expression": "x=0.9999999999999999",
+        "lower": 0,
+        "upper": 2
+      }
+    },
+    "oversized-near-unit-source": {
+      "operation": "evaluate",
+      "arguments": {
+        "expression": "complex((10^5000+1)/(10^5000+3),0)"
+      }
+    }
+  },
+  "transcripts": {
+    "projection-consumer-and-budget-audit": {
+      "cli": {
+        "command": [
+          "/workspace/scratch/043efd7648fb/evidence-conic-intersections-build58-baseline/axiom",
+          "serve"
+        ],
+        "stdin": "{\"operation\": \"solve\", \"arguments\": {\"expression\": \"x=0.9999999999999999\", \"lower\": 0, \"upper\": 2}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"complex((10^5000+1)/(10^5000+3),0)\"}}\n",
+        "startedAt": "2026-12-31T04:30:12.507365+00:00",
+        "exitCode": 0,
+        "stdout": "{\"ok\":true,\"result\":{\"exactRoots\":[\"9999999999999999/10000000000000000\"],\"excludedPoints\":[],\"isComplete\":true,\"method\":\"rational polynomial isolation with original-domain validation\",\"notes\":[\"Real solutions within [0.0, 2.0].\",\"Common factors at original denominator zeros are excluded algebraically, including irrational zeros.\",\"Exact rational roots are verified by exact substitution in the original equation. roots contains binary64 display coordinates; distinct exact roots can share a coordinate, and evaluating a rounded coordinate near a pole may be unstable.\"],\"roots\":[1],\"status\":\"finite\"}}\n{\"ok\":true,\"result\":{\"exact\":false,\"text\":\"1\",\"value\":{\"complex\":{\"_0\":{\"imaginary\":0,\"real\":1}}}}}\n",
+        "stderr": "",
+        "finishedAt": "2026-12-31T04:30:12.531309+00:00",
+        "elapsedMilliseconds": 23.942914995132014
+      },
+      "mcp": {
+        "command": [
+          "/workspace/scratch/043efd7648fb/evidence-conic-intersections-build58-baseline/axiom-mcp"
+        ],
+        "stdin": "{\"jsonrpc\": \"2.0\", \"id\": \"initialize\", \"method\": \"initialize\", \"params\": {\"protocolVersion\": \"2025-11-25\", \"capabilities\": {}, \"clientInfo\": {\"name\": \"axiom-arc-reference\", \"version\": \"1\"}}}\n{\"jsonrpc\": \"2.0\", \"method\": \"notifications/initialized\"}\n{\"jsonrpc\": \"2.0\", \"id\": \"linear-root-projection\", \"method\": \"tools/call\", \"params\": {\"name\": \"solve\", \"arguments\": {\"expression\": \"x=0.9999999999999999\", \"lower\": 0, \"upper\": 2}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"oversized-near-unit-source\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"complex((10^5000+1)/(10^5000+3),0)\"}}}\n",
+        "startedAt": "2026-12-31T04:30:12.531392+00:00",
+        "exitCode": 0,
+        "stdout": "{\"id\":\"initialize\",\"jsonrpc\":\"2.0\",\"result\":{\"capabilities\":{\"tools\":{\"listChanged\":false}},\"instructions\":\"Offline math and editable documents through Axiom's shared engine. Inspect convergence, residuals, domains and diagnostics. Rendered images are not editable documents. Existing file saves require revision preconditions. Recognition results require review before calculation.\",\"protocolVersion\":\"2025-11-25\",\"serverInfo\":{\"name\":\"axiom-mcp\",\"title\":\"Axiom\",\"version\":\"0.1.0-beta.1\"}}}\n{\"id\":\"linear-root-projection\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"exactRoots\\\":[\\\"9999999999999999/10000000000000000\\\"],\\\"excludedPoints\\\":[],\\\"isComplete\\\":true,\\\"method\\\":\\\"rational polynomial isolation with original-domain validation\\\",\\\"notes\\\":[\\\"Real solutions within [0.0, 2.0].\\\",\\\"Common factors at original denominator zeros are excluded algebraically, including irrational zeros.\\\",\\\"Exact rational roots are verified by exact substitution in the original equation. roots contains binary64 display coordinates; distinct exact roots can share a coordinate, and evaluating a rounded coordinate near a pole may be unstable.\\\"],\\\"roots\\\":[1],\\\"status\\\":\\\"finite\\\"}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"exactRoots\":[\"9999999999999999/10000000000000000\"],\"excludedPoints\":[],\"isComplete\":true,\"method\":\"rational polynomial isolation with original-domain validation\",\"notes\":[\"Real solutions within [0.0, 2.0].\",\"Common factors at original denominator zeros are excluded algebraically, including irrational zeros.\",\"Exact rational roots are verified by exact substitution in the original equation. roots contains binary64 display coordinates; distinct exact roots can share a coordinate, and evaluating a rounded coordinate near a pole may be unstable.\"],\"roots\":[1],\"status\":\"finite\"}}}\n{\"id\":\"oversized-near-unit-source\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"exact\\\":false,\\\"text\\\":\\\"1\\\",\\\"value\\\":{\\\"complex\\\":{\\\"_0\\\":{\\\"imaginary\\\":0,\\\"real\\\":1}}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"exact\":false,\"text\":\"1\",\"value\":{\"complex\":{\"_0\":{\"imaginary\":0,\"real\":1}}}}}}\n",
+        "stderr": "",
+        "finishedAt": "2026-12-31T04:30:12.553546+00:00",
+        "elapsedMilliseconds": 22.16111599409487
+      }
+    }
+  },
+  "verificationIssues": [],
+  "responses": {
+    "linear-root-projection": [
+      {
+        "ok": true,
+        "result": {
+          "exactRoots": [
+            "9999999999999999/10000000000000000"
+          ],
+          "excludedPoints": [],
+          "isComplete": true,
+          "method": "rational polynomial isolation with original-domain validation",
+          "notes": [
+            "Real solutions within [0.0, 2.0].",
+            "Common factors at original denominator zeros are excluded algebraically, including irrational zeros.",
+            "Exact rational roots are verified by exact substitution in the original equation. roots contains binary64 display coordinates; distinct exact roots can share a coordinate, and evaluating a rounded coordinate near a pole may be unstable."
+          ],
+          "roots": [
+            1
+          ],
+          "status": "finite"
+        }
+      },
+      {
+        "id": "linear-root-projection",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"exactRoots\":[\"9999999999999999/10000000000000000\"],\"excludedPoints\":[],\"isComplete\":true,\"method\":\"rational polynomial isolation with original-domain validation\",\"notes\":[\"Real solutions within [0.0, 2.0].\",\"Common factors at original denominator zeros are excluded algebraically, including irrational zeros.\",\"Exact rational roots are verified by exact substitution in the original equation. roots contains binary64 display coordinates; distinct exact roots can share a coordinate, and evaluating a rounded coordinate near a pole may be unstable.\"],\"roots\":[1],\"status\":\"finite\"}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "exactRoots": [
+              "9999999999999999/10000000000000000"
+            ],
+            "excludedPoints": [],
+            "isComplete": true,
+            "method": "rational polynomial isolation with original-domain validation",
+            "notes": [
+              "Real solutions within [0.0, 2.0].",
+              "Common factors at original denominator zeros are excluded algebraically, including irrational zeros.",
+              "Exact rational roots are verified by exact substitution in the original equation. roots contains binary64 display coordinates; distinct exact roots can share a coordinate, and evaluating a rounded coordinate near a pole may be unstable."
+            ],
+            "roots": [
+              1
+            ],
+            "status": "finite"
+          }
+        }
+      }
+    ],
+    "oversized-near-unit-source": [
+      {
+        "ok": true,
+        "result": {
+          "exact": false,
+          "text": "1",
+          "value": {
+            "complex": {
+              "_0": {
+                "imaginary": 0,
+                "real": 1
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "oversized-near-unit-source",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"exact\":false,\"text\":\"1\",\"value\":{\"complex\":{\"_0\":{\"imaginary\":0,\"real\":1}}}}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "exact": false,
+            "text": "1",
+            "value": {
+              "complex": {
+                "_0": {
+                  "imaginary": 0,
+                  "real": 1
+                }
+              }
+            }
+          }
+        }
+      }
+    ]
+  }
+}

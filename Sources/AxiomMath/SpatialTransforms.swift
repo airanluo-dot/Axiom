@@ -99,7 +99,7 @@ extension SpatialMath {
                 let sine: [Int64] = [0, 1, 0, -1], cosine: [Int64] = [1, 0, -1, 0]
                 return (.integer(sine[index]), .integer(cosine[index]))
             }
-            let radians = reduced.doubleValue * (.pi / 180)
+            let radians = try reduced.binary64() * (.pi / 180)
             guard radians.isFinite, radians != 0 || reduced.isZero else { throw MathError.resourceLimit("Rotation angle is below binary64 resolution") }
             return (.real(sin(radians)), .real(cos(radians)))
         }

@@ -514,7 +514,7 @@ extension MathEngine {
             }
             return roots.sorted()
         }
-        let coefficients = polynomial.coefficients.map(\.doubleValue)
+        let coefficients = try polynomial.coefficients.map { try $0.binary64() }
         guard coefficients.allSatisfy(\.isFinite), zip(coefficients, polynomial.coefficients).allSatisfy({ $0.0 != 0 || $0.1.isZero }) else { throw MathError.resourceLimit("Polynomial coefficients cannot be represented reliably in binary64") }
         let repeated = try Polynomial.gcd(polynomial, polynomial.derivative)
         if repeated.degree > 0 {
@@ -527,7 +527,7 @@ extension MathEngine {
         // are clipped and deduplicated; this does not establish root membership.
         let samples = critical.map { min(interval.upperBound, max(interval.lowerBound, $0)) }
         let bounds = Array(Set([interval.lowerBound] + samples + [interval.upperBound])).sorted()
-        func f(_ x: Double) -> Double? { let value = polynomial.value(at: x); return value.isFinite ? value : nil }
+        func f(_ x: Double) -> Double? { let value = coefficients.reversed().reduce(0.0) { $0*x + $1 }; return value.isFinite ? value : nil }
         var roots: [Double] = []
         for x in bounds {
             let exactX = try Rational(decimal: String(x))
@@ -559,7 +559,7 @@ private func uniqueRoots(_ values: [Double], tolerance: Double) -> [Double] {
 }
 
 private func representableRoot(_ value: Rational) throws -> Double {
-    let root = value.doubleValue
+    let root = try value.binary64()
     guard root.isFinite, root != 0 || value.isZero else { throw MathError.resourceLimit("A real root is outside binary64 range; retain the exact equation or use decimal arithmetic") }
     return root
 }
@@ -597,7 +597,7 @@ private func quadraticRootValues(a: Rational, b: Rational, c: Rational) throws -
     let normalizedA = try a.divided(by: magnitude), normalizedB = try b.divided(by: magnitude), normalizedC = try c.divided(by: magnitude)
     let normalizedDiscriminant = normalizedB * normalizedB - Rational(4) * normalizedA * normalizedC
     let radical = try normalizedDiscriminant.squareRootApproximation()
-    let q = -0.5 * normalizedB.doubleValue - 0.5 * (b.numerator.isNegative ? -radical : radical)
+    let q = try -0.5 * normalizedB.binary64() - 0.5 * (b.numerator.isNegative ? -radical : radical)
     guard q.isFinite, q != 0 else { throw MathError.resourceLimit("Quadratic roots exceed the supported binary64 representation") }
     let exactQ = try Rational(decimal: String(q))
     let first = try representableRoot(exactQ.divided(by: normalizedA))

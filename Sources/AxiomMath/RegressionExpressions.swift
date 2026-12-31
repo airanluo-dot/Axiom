@@ -109,7 +109,7 @@ extension MathEngine {
         guard !names.isEmpty else { throw MathError.domain("The regression has no free parameters; explicitly select parameters or remove their fixed definitions") }
         guard Set(names).count == names.count, names.count <= 64 else { throw MathError.domain("Regression parameters must be unique, with at most 64 names") }
         for name in names {
-            if let value = snapshot.constants[name], value.realValue == nil { throw MathError.domain("A regression parameter cannot overwrite a structured data value: \(name)") }
+            if let value = snapshot.constants[name], !value.isRealScalar { throw MathError.domain("A regression parameter cannot overwrite a structured data value: \(name)") }
         }
         guard try snapshot.regressionReferencedSymbols(observation).isDisjoint(with: names) else {
             throw MathError.domain("Observed data must be independent of the parameters being fitted")

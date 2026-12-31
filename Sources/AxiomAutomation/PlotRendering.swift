@@ -60,7 +60,7 @@ public enum PlotRendering {
                 let lower = min(otherA, otherB), upper = max(otherA, otherB)
                 let exactA = try Rational(exactBinary64: otherA), exactB = try Rational(exactBinary64: otherB)
                 let exact = exactA + (exactB - exactA) * fraction
-                let approximate = exact.doubleValue
+                let approximate = try exact.binary64()
                 guard approximate.isFinite, approximate != 0 || exact.isZero else { throw PlotError.invalidArgument("Polygon intersection is outside the numerical rendering range") }
                 // Convex interpolation is provably between these endpoints;
                 // range clamping only removes conversion roundoff at an endpoint.

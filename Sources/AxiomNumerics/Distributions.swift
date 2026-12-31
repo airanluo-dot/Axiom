@@ -82,6 +82,10 @@ public enum Distribution: Codable, Sendable, Equatable {
         case .uniform(let a, let b): return x >= a && x <= b ? 1 / (b - a) : 0
         case .binomial(let n, let p):
             guard x >= 0, x <= Double(n), x.rounded(.down) == x else { return 0 }
+            // These exact degree-zero/one forms avoid logGamma cancellation
+            // and the log/exp round trip at a Bernoulli endpoint.
+            if n == 0 { return 1 }
+            if n == 1 { return x == 0 ? 1 - p : p }
             if p == 0 { return x == 0 ? 1 : 0 }; if p == 1 { return x == Double(n) ? 1 : 0 }
             return exp(SpecialFunctions.logGamma(Double(n) + 1) - SpecialFunctions.logGamma(x + 1) - SpecialFunctions.logGamma(Double(n) - x + 1) + x * log(p) + (Double(n) - x) * log1p(-p))
         case .poisson(let lambda):

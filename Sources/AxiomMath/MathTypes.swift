@@ -145,6 +145,8 @@ public indirect enum MathValue: Codable, Equatable, Sendable, CustomStringConver
     case inferenceTest(MathInferenceTest)
     case confidenceInterval(MathConfidenceInterval)
 
+    /// Legacy approximate convenience view. Computations use projectedReal()
+    /// or requireReal() so exact conversion errors and cancellation propagate.
     public var realValue: Double? {
         switch self {
         case .exact(let value): return value.doubleValue
@@ -156,6 +158,14 @@ public indirect enum MathValue: Codable, Equatable, Sendable, CustomStringConver
         }
     }
     public var doubleValue: Double? { realValue }
+    var isRealScalar: Bool {
+        switch self {
+        case .exact, .real, .regressionParameter: return true
+        case .complex(let value): return value.imaginary == 0
+        case .geometry(let value): return value.isAngle
+        default: return false
+        }
+    }
     public var listValue: [MathValue]? { if case .list(let value) = self { return value }; return nil }
     public var matrixValue: MathMatrix? { if case .matrix(let value) = self { return value }; return nil }
     public var pointValue: MathPoint? { if case .point(let value) = self { return value }; return nil }
@@ -192,6 +202,21 @@ public indirect enum MathValue: Codable, Equatable, Sendable, CustomStringConver
         default: return nil
         }
     }
+    /// One correctly rounded projection of an exact source. Non-exact values
+    /// retain their representation, including signed zero and scalar metadata.
+    /// IEEE overflow/underflow remain visible to the consuming operation.
+    public func projectedReal() throws -> Double? {
+        if case .exact(let value) = self { return try value.binary64() }
+        if case .geometry(let value) = self {
+            return value.isAngle ? try GeometryMath.angleMeasure(value) : nil
+        }
+        return realValue
+    }
+    public func projectedComplex() throws -> ComplexNumber? {
+        if case .exact(let value) = self { return try ComplexNumber(real: value.binary64()) }
+        if case .geometry = self { return try projectedReal().map { ComplexNumber(real: $0) } }
+        return complexValue
+    }
     public var description: String {
         switch self {
         case .exact(let value): return value.description
@@ -213,12 +238,12 @@ public indirect enum MathValue: Codable, Equatable, Sendable, CustomStringConver
     }
     public static func integer(_ value: Int64) -> MathValue { .exact(Rational(value)) }
     public func requireReal() throws -> Double {
-        guard let value = realValue, value.isFinite else { throw MathError.notReal("A finite real number is required, received \(description)") }
-        if binary64Underflows { throw MathError.resourceLimit("A nonzero exact value is below binary64 range; use high-precision arithmetic") }
+        guard let value = try projectedReal(), value.isFinite else { throw MathError.notReal("A finite real number is required, received \(description)") }
+        if binary64Underflows(projected: value) { throw MathError.resourceLimit("A nonzero exact value is below binary64 range; use high-precision arithmetic") }
         return value
     }
-    var binary64Underflows: Bool {
-        if case .exact(let value) = self { return !value.isZero && value.doubleValue == 0 }
+    func binary64Underflows(projected: Double?) -> Bool {
+        if case .exact(let value) = self { return !value.isZero && projected == 0 }
         return false
     }
     public func requireList() throws -> [MathValue] {
