@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "sourceCommit": "41fbf4c3f783eceb44174a5d3b291762f3527023",
+  "baseCommit": "e4c96458d692b2eab46fbf87054f5ddba0d09819",
+  "runURL": "https://github.com/airanluo-dot/Axiom/actions/runs/52941103359",
+  "jobID": 163907260316,
+  "conclusion": "failure",
+  "nativeUIExecuted": false,
+  "acceptance": "pending",
+  "artifacts": [
+    {
+      "id": 18320606864,
+      "name": "Conic-transform-41fbf4c3f783eceb44174a5d3b291762f3527023",
+      "size_in_bytes": 118382,
+      "url": "https://api.github.com/repos/airanluo-dot/Axiom/actions/artifacts/18320606864",
+      "archive_download_url": "https://api.github.com/repos/airanluo-dot/Axiom/actions/artifacts/18320606864/zip",
+      "expired": false,
+      "created_at": "2026-12-31T09:45:52Z",
+      "expires_at": "2027-01-14T09:45:51Z",
+      "updated_at": "2026-12-31T09:45:52Z",
+      "digest": "sha256:f1d700bbc500fd28e3d46ff9af7485230c3f440c5b8a826de58c47c6d943d1cc",
+      "workflow_run": {
+        "id": 52941103359,
+        "repository_id": 1518101032,
+        "head_repository_id": 1518101032,
+        "head_branch": "codex/conic-transform-range-20261231",
+        "head_sha": "41fbf4c3f783eceb44174a5d3b291762f3527023"
+      }
+    }
+  ],
+  "productSourcesUnchangedFromBase": true,
+  "cache": "miss explicitly reported by runner",
+  "hypothesisCorrection": "The original GeometryValue comparison compiled; no test compilation failure occurred. The actual first run executed 156 selected XCTest methods and reported nine conic mathematical failures.",
+  "extraction": "Job.log is the original decoded GitHub job log. JSON/XML files are exact printed bodies after removing log transport timestamp/ANSI/BOM prefixes. The complete unchanged control receipts remain in Job.log."
+}

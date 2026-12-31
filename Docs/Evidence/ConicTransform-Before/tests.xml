@@ -1,0 +1,328 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<testsuites>
+<testsuite name="TestResults" errors="0" tests="156" failures="9" time="6.277788906999999">
+<testcase classname="AxiomAutomationTests.ArcGeometryOperationTests" name="testSharedWorkspaceGeometryKeepsArcEndpointsAfterReopening" time="0.095780274">
+</testcase>
+<testcase classname="AxiomAutomationTests.ArcGeometryOperationTests" name="testArcLiteralAndDocumentActionRetainBuiltinConstructionUnderOverrides" time="0.096019293">
+</testcase>
+<testcase classname="AxiomAutomationTests.ArcGeometryOperationTests" name="testActualBinary64TauAndNextUpHaveDifferentCoverage" time="0.096047494">
+</testcase>
+<testcase classname="AxiomAutomationTests.ArcGeometryOperationTests" name="testRationalUnitCircleTinyGapAndTinyOverlapAreNotAngularTolerances" time="0.096213629">
+</testcase>
+<testcase classname="AxiomAutomationTests.ArcGeometryOperationTests" name="testTypedArcPointAndExactSquaredRadiusAuditRegressions" time="0.048071713">
+</testcase>
+<testcase classname="AxiomAutomationTests.ArcGeometryOperationTests" name="testUnequalApproximateEndpointsAndOriginalDomainFailuresAreExplicit" time="0.030979417">
+</testcase>
+<testcase classname="AxiomAutomationTests.ArcGeometryOperationTests" name="testTypedArcCoordinatesStayDistinctAcrossOneDisplayCoordinate" time="0.092597936">
+</testcase>
+<testcase classname="AxiomAutomationTests.ArcGeometryOperationTests" name="testTypedArcGliderLengthTransformsAndLiteralRoundTrip" time="0.094228986">
+</testcase>
+<testcase classname="AxiomAutomationTests.ArcGeometryOperationTests" name="testSourceMidpointProvesZeroCoordinatesBeforeTrigonometricProjection" time="0.094438161">
+</testcase>
+<testcase classname="AxiomAutomationTests.ConicPrecisionOperationTests" name="testArcConicIntersectionsKeepActualEndpointsAndExcludeSupportingCirclePoints" time="0.043943547">
+</testcase>
+<testcase classname="AxiomAutomationTests.ConicPrecisionOperationTests" name="testLineConicIncidenceAndClosedPathBoundsUseExactCoefficients" time="0.052593885">
+</testcase>
+<testcase classname="AxiomAutomationTests.ConicPrecisionOperationTests" name="testGeneralProjectionPreservesRatiosOrReportsUnresolvedPrecision" time="0.052602945">
+</testcase>
+<testcase classname="AxiomAutomationTests.ConicPrecisionOperationTests" name="testDistinctConcentricConicsDoNotBecomeCoincidentDuringProjection" time="0.076857192">
+</testcase>
+<testcase classname="AxiomAutomationTests.ConicPrecisionOperationTests" name="testQuadraticPartEliminationAndTrueCommonLociRemainDistinct" time="0.045966617">
+</testcase>
+<testcase classname="AxiomAutomationTests.GeometryBinary64BridgeTests" name="testDependentMidpointRejectsUnrepresentableBinary64ResultAfterReopening" time="0.070598815">
+</testcase>
+<testcase classname="AxiomAutomationTests.ConicPrecisionOperationTests" name="testTinyAnisotropyRetainsTwoOrFourActualIntersections" time="0.07095116">
+</testcase>
+<testcase classname="AxiomAutomationTests.GeometryBinary64BridgeTests" name="testExplicitExactExpressionsAndUserRealFunctionsKeepTheirOwnSemantics" time="0.054440165">
+</testcase>
+<testcase classname="AxiomAutomationTests.GeometryBinary64BridgeTests" name="testSharedSegmentInterpolationPreservesRealZeroBitsWithoutChangingExactness" time="0.02397387">
+</testcase>
+<testcase classname="AxiomAutomationTests.GeometryBinary64BridgeTests" name="testDerivedSegmentGliderKeepsNegativeZeroAfterDocumentReopening" time="0.072349387">
+</testcase>
+<testcase classname="AxiomAutomationTests.GeometryBinary64BridgeTests" name="testStoredBinary64CoordinatesKeepTheirTypeBitsAndSignedZeroAfterReopening" time="0.059049937">
+</testcase>
+<testcase classname="AxiomAutomationTests.GeometryBinary64BridgeTests" name="testInlineGeometryFailureKeepsStableContextAcrossRequests" time="0.067509899">
+</testcase>
+<testcase classname="AxiomAutomationTests.GeometryBinary64BridgeTests" name="testStoredHugeOffsetLineNormalizesBeforeProjection" time="0.050156239">
+</testcase>
+<testcase classname="AxiomAutomationTests.GeometryBinary64BridgeTests" name="testStoredOppositeEndpointsNormalizeBeforeProjection" time="0.050403259">
+</testcase>
+<testcase classname="AxiomAutomationTests.SpatialPrimitiveGeometryTests" name="testCancelledMeshBuildDoesNotStartSampling" time="0.026262772">
+</testcase>
+<testcase classname="AxiomAutomationTests.GeometryBinary64BridgeTests" name="testStoredTinyOffsetLineNormalizesBeforeProjection" time="0.045653549">
+</testcase>
+<testcase classname="AxiomAutomationTests.GeometryBinary64BridgeTests" name="testStoredOrdinaryLineRemainsApproximateAfterReopening" time="0.049994494">
+</testcase>
+<testcase classname="AxiomAutomationTests.GeometryBinary64BridgeTests" name="testSubnormalDeterminantIsRescaledBeforeItsLastBitIsRounded" time="0.046328881">
+</testcase>
+<testcase classname="AxiomAutomationTests.SpatialPrimitiveGeometryTests" name="testDegeneratePrimitivesExposePointsOrBoundariesWithoutFalseFaces" time="0.037152205">
+</testcase>
+<testcase classname="AxiomAutomationTests.SpatialPrimitiveGeometryTests" name="testPartialOptionsJSONUsesThePublicDefaultsAndValidatesValues" time="0.029661205">
+</testcase>
+<testcase classname="AxiomAutomationTests.SpatialPrimitiveGeometryTests" name="testSpatialTriangleHasOrientedFaceAndActualVertices" time="0.034040417">
+</testcase>
+<testcase classname="AxiomAutomationTests.SpatialPrimitiveGeometryTests" name="testSphereMeshIsClosedOutwardAndMatchesItsMathematicalSurface" time="0.031047238">
+</testcase>
+<testcase classname="AxiomAutomationTests.SpatialPrimitiveGeometryTests" name="testTwoDimensionalTriangleIncludesTrueFillAndClosedBoundary" time="0.030110008">
+</testcase>
+<testcase classname="AxiomGeometryTests.ArcIntersectionTests" name="testArcCancellationIsNotConvertedToEmptyOrFullSupport" time="0.020649867">
+</testcase>
+<testcase classname="AxiomAutomationTests.SpatialPrimitiveGeometryTests" name="testUnrepresentableGeometryFailsInsteadOfBecomingAnotherShape" time="0.038909126">
+</testcase>
+<testcase classname="AxiomAutomationTests.SpatialPrimitiveGeometryTests" name="testVectorArrowheadsAreIndependentSegmentsAtTheTrueAnchor" time="0.034852211">
+</testcase>
+<testcase classname="AxiomGeometryTests.ArcIntersectionTests" name="testArcTopologySurvivesSmallLargeAndSubnormalRadii" time="0.030432584">
+</testcase>
+<testcase classname="AxiomGeometryTests.ArcIntersectionTests" name="testCoincidentSupportDistinguishesEmptyOneAndTwoEndpointsFromOverlap" time="0.034204479">
+</testcase>
+<testcase classname="AxiomGeometryTests.ArcIntersectionTests" name="testNativeArcCodableAndReflectionPreserveOriginalEndpoints" time="0.026857041">
+</testcase>
+<testcase classname="AxiomGeometryTests.ArcIntersectionTests" name="testDifferentCircleSupportFiltersTheLowerRootAndKeepsTangency" time="0.030334259">
+</testcase>
+<testcase classname="AxiomGeometryTests.ArcIntersectionTests" name="testNativeDocumentArcAndDiagonalReflectionConsumeTheirConstruction" time="0.033070413">
+</testcase>
+<testcase classname="AxiomGeometryTests.ArcIntersectionTests" name="testPointLineSegmentAndRayUseOriginalClosedEndpoints" time="0.02829379">
+</testcase>
+<testcase classname="AxiomGeometryTests.ArcIntersectionTests" name="testNativeArcSimilarityIsValidatedBeforeOverflowingDoubleProducts" time="0.040999402">
+</testcase>
+<testcase classname="AxiomGeometryTests.ArcIntersectionTests" name="testRawRadianArcsShareActualEndpointsAndReturnSingletonCoordinates" time="0.131138152">
+</testcase>
+<testcase classname="AxiomGeometryTests.ArcIntersectionTests" name="testZeroSweepAndZeroRadiusKeepTheirPointDimension" time="0.148699415">
+</testcase>
+<testcase classname="AxiomGeometryTests.ArcIntersectionTests" name="testRawRadianBoundsNeverSnapToSymbolicPi" time="0.148800534">
+</testcase>
+<testcase classname="AxiomGeometryTests.CenteredRankOneIntersectionTests" name="testClosedArcFiltersBeforeAnyCoordinateCollapse" time="0.14858126">
+</testcase>
+<testcase classname="AxiomGeometryTests.CenteredRankOneIntersectionTests" name="testDirectConicToleranceCannotMergeExactSecants" time="0.084408748">
+</testcase>
+<testcase classname="AxiomGeometryTests.CenteredRankOneIntersectionTests" name="testTranslatedObliqueDirectionsAndNegativeCrossCoefficient" time="0.06273662">
+</testcase>
+<testcase classname="AxiomGeometryTests.CenteredRankOneIntersectionTests" name="testIndependentLineOffsetsRetainFourClosePointsRegardlessOfScale" time="0.124524408">
+</testcase>
+<testcase classname="AxiomGeometryTests.CenteredRankOneIntersectionTests" name="testOnlyRankOneQuadraticsWithTheRequiredCenterUseThisPath" time="0.124485466">
+</testcase>
+<testcase classname="AxiomGeometryTests.CenteredRankOneIntersectionTests" name="testRankOneTangentsRepeatedLineAndNoRealIntersections" time="0.124442607">
+</testcase>
+<testcase classname="AxiomGeometryTests.ConicIntersectionTests" name="testCircleEllipseFourIntersectionsAndOriginalResiduals" time="0.026918076">
+</testcase>
+<testcase classname="AxiomGeometryTests.ConicIntersectionTests" name="testRotatedTranslatedConicsPreserveAllFourIntersections" time="0.022059536">
+</testcase>
+<testcase classname="AxiomGeometryTests.ConicIntersectionTests" name="testPointConicsAndSharedLineDegeneracies" time="0.028639264">
+</testcase>
+<testcase classname="AxiomGeometryTests.ConicIntersectionTests" name="testNoIntersectionAndEmptyRealConicAreEmpty" time="0.028936088">
+</testcase>
+<testcase classname="AxiomGeometryTests.ConicIntersectionTests" name="testHyperbolasUseAllValidatedRealBranches" time="0.029048979">
+</testcase>
+<testcase classname="AxiomGeometryTests.ConicIntersectionTests" name="testTangencyDoesNotDisappearOrProduceTwoBranches" time="0.023380824">
+</testcase>
+<testcase classname="AxiomGeometryTests.ConicIntersectionTests" name="testSharedObliqueLineAndScaledCoincidentConicsAreInfinite" time="0.025880277">
+</testcase>
+<testcase classname="AxiomGeometryTests.ConicIntersectionTests" name="testVerticalLinePairsAndParabolas" time="0.023447763">
+</testcase>
+<testcase classname="AxiomGeometryTests.ConicPredicateTests" name="testExactDiscriminantDistinguishesIndefiniteFromEmptyRankOneLocus" time="0.023376998">
+</testcase>
+<testcase classname="AxiomGeometryTests.ConicTransformRangeTests" name="testIdentityOfLargeEllipseDoesNotSquareItsAxesInDouble" time="0.023635139">
+<failure message="failure"></failure>
+</testcase>
+<testcase classname="AxiomGeometryTests.ConicPredicateTests" name="testRoundedProportionalityCannotEstablishInfiniteIntersections" time="0.023981971">
+</testcase>
+<testcase classname="AxiomGeometryTests.ConicTransformRangeTests" name="testNegativeLargeDilationRetainsTheSameLocus" time="0.02737779">
+<failure message="failure"></failure>
+</testcase>
+<testcase classname="AxiomGeometryTests.ConicPredicateTests" name="testSingletonIncidenceDoesNotUseResidualTolerance" time="0.027660328">
+</testcase>
+<testcase classname="AxiomGeometryTests.ConicTransformRangeTests" name="testOrdinaryCombinedSimilarityKeepsItsExactDyadicLocus" time="0.023947366">
+</testcase>
+<testcase classname="AxiomGeometryTests.ConicTransformRangeTests" name="testOriginalLargeDilationRetainsTheRepresentableQuadratic" time="0.023673777">
+<failure message="failure"></failure>
+</testcase>
+<testcase classname="AxiomGeometryTests.ConicTransformRangeTests" name="testSingularAndNonfiniteTransformsRemainRejected" time="0.020007208">
+</testcase>
+<testcase classname="AxiomGeometryTests.ConicTransformRangeTests" name="testSavedConstructionGraphReopensWithTheSameValidImage" time="0.025842051">
+<failure message="failure"></failure>
+</testcase>
+<testcase classname="AxiomGeometryTests.ConicTransformRangeTests" name="testUnderflowingDeterminantDoesNotMakeTheInverseInfinite" time="0.023083083">
+<failure message="failure"></failure>
+</testcase>
+<testcase classname="AxiomGeometryTests.ConicTransformRangeTests" name="testTranslationCancelsBeforeAnExpandedConstantIsProjected" time="0.025312458">
+<failure message="failure"></failure>
+</testcase>
+<testcase classname="AxiomGeometryTests.ConicTransformRangeTests" name="testSubnormalDeterminantDoesNotOverflowInverseProducts" time="0.025328532">
+<failure message="failure"></failure>
+</testcase>
+<testcase classname="AxiomGeometryTests.ConicTransformRangeTests" name="testUnrepresentableRatiosProduceAnExplicitRangeError" time="0.024769256">
+<failure message="failure"></failure>
+</testcase>
+<testcase classname="AxiomGeometryTests.ConicTransformRangeTests" name="testWideButRepresentableHomogeneousCoefficientsRemainNonzero" time="0.025583168">
+<failure message="failure"></failure>
+</testcase>
+<testcase classname="AxiomGeometryTests.ElementaryIntersectionTests" name="testCancelledIntersectionDoesNotReturnAComputedCandidate" time="0.023375636">
+</testcase>
+<testcase classname="AxiomGeometryTests.ElementaryIntersectionTests" name="testCollinearSegmentsAndOppositeRaysDistinguishGapTouchAndOverlap" time="0.023377664">
+</testcase>
+<testcase classname="AxiomGeometryTests.ElementaryIntersectionTests" name="testConcentricAndZeroRadiusCirclesRetainTheirActualDimensions" time="0.020415461">
+</testcase>
+<testcase classname="AxiomGeometryTests.ElementaryIntersectionTests" name="testNearParallelSegmentsHaveOneExactCrossingInsteadOfInfinitePoints" time="0.022337561">
+</testcase>
+<testcase classname="AxiomGeometryTests.ElementaryIntersectionTests" name="testIrrationalCircleRootUsesExactSegmentBoundsBeforeCoordinateRounding" time="0.024565914">
+</testcase>
+<testcase classname="AxiomGeometryTests.ElementaryIntersectionTests" name="testDiameterIntersectionsRetainBothPointsAcrossBinary64Scales" time="0.026230876">
+</testcase>
+<testcase classname="AxiomGeometryTests.ElementaryIntersectionTests" name="testUnrepresentableOrMergedCoordinatesDoNotBecomeAnEmptyOrSingleResult" time="0.022817051">
+</testcase>
+<testcase classname="AxiomGeometryTests.ElementaryIntersectionTests" name="testOneULPInsideOutsideAndExactTangencyHaveDifferentTopology" time="0.027091427">
+</testcase>
+<testcase classname="AxiomGeometryTests.ElementaryIntersectionTests" name="testTwoCirclesUseTheThreeFourFiveIdentityAtSmallAndLargeScales" time="0.027003618">
+</testcase>
+<testcase classname="AxiomGeometryTests.ElementaryIntersectionTests" name="testFormerlyUnsupportedArcLineCaseNowUsesItsActualRadianBounds" time="0.066545114">
+</testcase>
+<testcase classname="AxiomGeometryTests.FactoredConicIntersectionTests" name="testCoordinateCollapseReportsFailureInsteadOfMerging" time="0.039849312">
+</testcase>
+<testcase classname="AxiomGeometryTests.FactoredConicIntersectionTests" name="testDifferentQuadraticFieldsRetainAllIndependentSigns" time="0.042500269">
+</testcase>
+<testcase classname="AxiomGeometryTests.FactoredConicIntersectionTests" name="testDirectToleranceDoesNotMergeExactlyClassifiedTangencies" time="0.029088437">
+</testcase>
+<testcase classname="AxiomGeometryTests.FactoredConicIntersectionTests" name="testArcFiltersSupportingCircleAndRetainsClosedEndpoints" time="0.055362107">
+</testcase>
+<testcase classname="AxiomGeometryTests.FactoredConicIntersectionTests" name="testExactHigherFactorCountCanProveEmptyIntersection" time="0.028297319">
+</testcase>
+<testcase classname="AxiomGeometryTests.FactoredConicIntersectionTests" name="testEquivalentRadicandsShareAnExactQuadraticField" time="0.033313592">
+</testcase>
+<testcase classname="AxiomGeometryTests.FactoredConicIntersectionTests" name="testRationalCardinalCoordinatesRemainExact" time="0.033807593">
+</testcase>
+<testcase classname="AxiomGeometryTests.FactoredConicIntersectionTests" name="testRealIrreducibleQuarticStillRequiresAnotherBackend" time="0.031489691">
+</testcase>
+<testcase classname="AxiomGeometryTests.FactoredConicIntersectionTests" name="testNearTangentRotatedEllipseRetainsFourSeparatePoints" time="0.061170526">
+</testcase>
+<testcase classname="AxiomGeometryTests.FactoredConicIntersectionTests" name="testObliqueTranslatedConicsReuseExactCoordinateFactors" time="0.064079935">
+</testcase>
+<testcase classname="AxiomGeometryTests.GeometryClaimTests" name="testCircleAndIntersectionIncidencesHaveTraceableRules" time="0.02788514">
+</testcase>
+<testcase classname="AxiomGeometryTests.FactoredConicIntersectionTests" name="testResultantLeadingCoefficientArtifactsFailOriginalIncidence" time="0.033844867">
+</testcase>
+<testcase classname="AxiomGeometryTests.FactoredConicIntersectionTests" name="testRepeatedTangentFactorsDoNotDuplicatePoints" time="0.034206042">
+</testcase>
+<testcase classname="AxiomGeometryTests.GeometryClaimTests" name="testClaimPersistenceIsBackwardCompatibleAndValidatesMetadata" time="0.030094606">
+</testcase>
+<testcase classname="AxiomGeometryTests.GeometryClaimTests" name="testConcyclicNumericsDetectCounterexamplesAndIllConditioning" time="0.026057694">
+</testcase>
+<testcase classname="AxiomGeometryTests.GeometryClaimTests" name="testCurrentAgreementAndConstraintMetadataNeverBecomeAUniversalProof" time="0.022745666">
+</testcase>
+<testcase classname="AxiomGeometryTests.GeometryClaimTests" name="testDirectionChainsAndIncidenceDoNotCertifyAnUnrelatedPoint" time="0.02870337">
+</testcase>
+<testcase classname="AxiomGeometryTests.GeometryClaimTests" name="testMidpointCertificatesFollowTheActualDAGAndInvalidateOldSnapshots" time="0.027893076">
+</testcase>
+<testcase classname="AxiomGeometryTests.GeometryClaimTests" name="testUndefinedAndDegenerateClaimsDoNotHideOtherIndependentClaims" time="0.022056847">
+</testcase>
+<testcase classname="AxiomGeometryTests.GeometryClaimTests" name="testNormalizationUsesLocalGeometryAndNeverEmitsNonfiniteJSON" time="0.025791746">
+</testcase>
+<testcase classname="AxiomGeometryTests.GeometryConstraintResidualRangeTests" name="testAResolvableNonzeroResidualCannotClaimImmediateConvergence" time="0.027854014">
+</testcase>
+<testcase classname="AxiomGeometryTests.GeometryConstraintResidualRangeTests" name="testCircleResidualProjectsAfterSubtractingTheRadius" time="0.03037845">
+</testcase>
+<testcase classname="AxiomGeometryTests.GeometryConstraintResidualRangeTests" name="testDistanceResidualProjectsAfterSubtractingTheTarget" time="0.028608509">
+</testcase>
+<testcase classname="AxiomGeometryTests.GeometryConstraintResidualRangeTests" name="testEqualLengthResidualRetainsTheDifferenceAndItsSign" time="0.027523341">
+</testcase>
+<testcase classname="AxiomGeometryTests.GeometryConstraintResidualRangeTests" name="testEqualLengthsCanCancelBeforeTheirIndividualNormsOverflow" time="0.027977777">
+</testcase>
+<testcase classname="AxiomGeometryTests.GeometryConstraintResidualRangeTests" name="testNonzeroUnrepresentableResidualCannotBecomeZero" time="0.026413986">
+</testcase>
+<testcase classname="AxiomGeometryTests.GeometryConstraintResidualRangeTests" name="testSatisfiedPythagoreanConstraintsRemainStationary" time="0.02293215">
+</testcase>
+<testcase classname="AxiomGeometryTests.GeometryConstraintResidualRangeTests" name="testSubnormalEqualLengthsUseRepresentableLocalProbes" time="0.026636059">
+</testcase>
+<testcase classname="AxiomGeometryTests.GeometryLinearProjectionRangeTests" name="testDraggingClampsAndRejectsDegenerateSegments" time="0.024171852">
+</testcase>
+<testcase classname="AxiomGeometryTests.GeometryLinearProjectionRangeTests" name="testLineDistanceCancelsBeforeProjection" time="0.021424803">
+</testcase>
+<testcase classname="AxiomGeometryTests.GeometryLinearProjectionRangeTests" name="testDraggingUsesTheUnroundedProjectionRatio" time="0.031135003">
+</testcase>
+<testcase classname="AxiomGeometryTests.GeometryLinearProjectionRangeTests" name="testNativeDocumentSegmentInterpolationSurvivesReopening" time="0.029517808">
+</testcase>
+<testcase classname="AxiomGeometryTests.GeometryLinearProjectionRangeTests" name="testNonzeroPointOnLineResidualCannotUnderflowIntoZero" time="0.028775066">
+</testcase>
+<testcase classname="AxiomGeometryTests.GeometryLinearProjectionRangeTests" name="testNonzeroUnrepresentableGliderCoordinateIsAnError" time="0.023035272">
+</testcase>
+<testcase classname="AxiomGeometryTests.GeometryLinearProjectionRangeTests" name="testPointOnLineResidualCancelsBeforeProjectionAndReopens" time="0.026069677">
+</testcase>
+<testcase classname="AxiomGeometryTests.GeometryLinearProjectionRangeTests" name="testSegmentEndpointsAndConstantSignedZeroAxesArePreserved" time="0.026054591">
+</testcase>
+<testcase classname="AxiomGeometryTests.GeometryLinearProjectionRangeTests" name="testSegmentInterpolationRoundsTheFinalCoordinateOnce" time="0.021766718">
+</testcase>
+<testcase classname="AxiomGeometryTests.GeometryLinearProjectionRangeTests" name="testSharedSegmentOperationsRetainExactValuesAndDimensionChecks" time="0.027408114">
+</testcase>
+<testcase classname="AxiomGeometryTests.GeometryLinearProjectionRangeTests" name="testUnrepresentableDragParameterLeavesTheDocumentUnchanged" time="0.021361148">
+</testcase>
+<testcase classname="AxiomGeometryTests.GeometryMeasurementDisplayTests" name="testNativeDisplayTypedMeasureAndMeasurementAgreeAtEveryScale" time="0.024902983">
+</testcase>
+<testcase classname="AxiomGeometryTests.GeometryMeasurementRangeTests" name="testAngleRejectsNonfiniteOrZeroRays" time="0.026949036">
+</testcase>
+<testcase classname="AxiomGeometryTests.GeometryMeasurementDisplayTests" name="testFiniteAngleEndpointsDoNotRequireFiniteDisplacements" time="0.039650296">
+</testcase>
+<testcase classname="AxiomGeometryTests.GeometryMeasurementRangeTests" name="testConstraintResidualsAgreeAfterDocumentEncoding" time="0.028959283">
+</testcase>
+<testcase classname="AxiomGeometryTests.GeometryMeasurementRangeTests" name="testDirectedAngleRetainsItsOriginalWrappedConvention" time="0.02870357">
+</testcase>
+<testcase classname="AxiomGeometryTests.GeometryMeasurementRangeTests" name="testNonzeroRayCoordinateCannotBeSilentlyProjectedToZero" time="0.02332088">
+</testcase>
+<testcase classname="AxiomGeometryTests.GeometryMeasurementRangeTests" name="testInvalidRaysRemainErrors" time="0.034781632">
+</testcase>
+<testcase classname="AxiomGeometryTests.GeometryMeasurementRangeTests" name="testFiniteRayDirectionsSurviveOverflowingAndSubnormalNorms" time="0.043971343">
+</testcase>
+<testcase classname="AxiomGeometryTests.GeometryMeasurementRangeTests" name="testRayConstructionKeepsFiniteEndpointsWhoseDifferenceOverflows" time="0.037744921">
+</testcase>
+<testcase classname="AxiomGeometryTests.GeometryMeasurementRangeTests" name="testRaySignedZeroAndCodingRoundTripArePreserved" time="0.031317823">
+</testcase>
+<testcase classname="AxiomGeometryTests.GeometryMeasurementRangeTests" name="testUnsignedAngleRetainsTheSameSlopeAcrossBinary64Scales" time="0.035800378">
+</testcase>
+<testcase classname="AxiomGeometryTests.GeometryTests" name="testCircleLineIntersectionsAndTangent" time="0.030187223">
+</testcase>
+<testcase classname="AxiomGeometryTests.GeometryTests" name="testCircumcircleAnglesAndPolygonMeasurements" time="0.027135352">
+</testcase>
+<testcase classname="AxiomGeometryTests.GeometryTests" name="testArcAndReflectionOrientation" time="0.045239772">
+</testcase>
+<testcase classname="AxiomGeometryTests.GeometryTests" name="testCollinearSegmentsClassifyDisjointTouchingAndOverlapping" time="0.023304241">
+</testcase>
+<testcase classname="AxiomGeometryTests.GeometryTests" name="testConicParameterizationAndTransform" time="0.023732383">
+</testcase>
+<testcase classname="AxiomGeometryTests.GeometryTests" name="testConstructionOrderAndDynamicMovement" time="0.025905919">
+</testcase>
+<testcase classname="AxiomGeometryTests.GeometryTests" name="testCyclesMissingIDsAndDegenerateLineAreErrors" time="0.024742701">
+</testcase>
+<testcase classname="AxiomGeometryTests.GeometryTests" name="testGliderProjectionPreservesConstraint" time="0.023640176">
+</testcase>
+<testcase classname="AxiomGeometryTests.LengthConstraintBoundaryTests" name="testInvalidExternalCircleCannotBecomeAValidLengthBySquaring" time="0.025594776">
+</testcase>
+<testcase classname="AxiomGeometryTests.LengthConstraintBoundaryTests" name="testCircleThroughPointAndExplicitRoundedRadiusAreDifferentConstraints" time="0.025854539">
+</testcase>
+<testcase classname="AxiomGeometryTests.LengthConstraintBoundaryTests" name="testLengthDifferenceCanBeSubnormalWhenTheLongerSegmentDoesNotFit" time="0.023992432">
+</testcase>
+<testcase classname="AxiomGeometryTests.GeometryTests" name="testSimultaneousConstraintsAndInconsistentConstraints" time="0.039937992">
+</testcase>
+<testcase classname="AxiomGeometryTests.LengthConstraintBoundaryTests" name="testTrueDistanceJustAboveTheToleranceMustMoveEvenIfProjectionEqualsIt" time="0.026385919">
+</testcase>
+<testcase classname="AxiomGeometryTests.LengthConstraintBoundaryTests" name="testLineDistanceSlightlyAboveAToleranceCannotClaimConvergence" time="0.027518578">
+</testcase>
+<testcase classname="AxiomGeometryTests.LengthConstraintBoundaryTests" name="testUnrelatedLargePointDoesNotSetTheProbeSizeForTinySharedSegments" time="0.026530303">
+</testcase>
+<testcase classname="AxiomGeometryTests.RangeGeometryConstructionTests" name="testConstraintUpdatesCompareActualResidualsAcrossRange" time="0.022287788">
+</testcase>
+<testcase classname="AxiomGeometryTests.RangeGeometryConstructionTests" name="testLargeOffsetPreservesTransformedLineAndRayDirections" time="0.024009812">
+</testcase>
+<testcase classname="AxiomGeometryTests.RangeGeometryConstructionTests" name="testNarrowDisplayAngleUsesOriginalCrossProduct" time="0.023620498">
+</testcase>
+<testcase classname="AxiomGeometryTests.RangeGeometryConstructionTests" name="testRoundedCenterDoesNotChangeRadiusOrOrientedArea" time="0.024145965">
+</testcase>
+<testcase classname="AxiomGeometryTests.RangeGeometryConstructionTests" name="testDocumentBisectorsAndMidpointSurviveOverflowingCoordinates" time="0.03058481">
+</testcase>
+<testcase classname="AxiomGeometryTests.RangeGeometryConstructionTests" name="testSimilarityValidationAtExtremeScaleRejectsNonorthogonalColumns" time="0.020282986">
+</testcase>
+<testcase classname="AxiomGeometryTests.RangeGeometryConstructionTests" name="testUntrustedDirectionsAndLineNormalsMustBeUnitLength" time="0.020114906">
+</testcase>
+<testcase classname="AxiomGeometryTests.RangeGeometryConstructionTests" name="testUnitEquationsAndPerpendicularBisectorsRetainOrientation" time="0.021560293">
+</testcase>
+</testsuite>
+</testsuites>
+
