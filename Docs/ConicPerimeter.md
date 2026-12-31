@@ -7,9 +7,9 @@ which preserves the completed conic-area implementation and all its original
 failed and successful records. This change addresses the existing GEO-006 conics
 and GEO-021 perimeter requirements; it does not mark either accepted.
 
-Before changing product code, this checkpoint freezes 34 actual CLI/MCP requests
-and 16 shared/document/automation XCTest methods. The first actual result is
-pending. The original 36 conic-area requests, 152 planar geometry requests,
+Before changing product code, commit `2d2184f` froze 34 actual CLI/MCP requests
+and 16 shared/document/automation XCTest methods. The original failure and
+successful repair are both preserved below. The original 36 conic-area requests, 152 planar geometry requests,
 24 arc requests with 14 document round trips, 25 area/scientific XCTest methods
 and 15 area C ABI controls run independently. A failure does not prevent the
 other diagnostics or original-byte capture.
@@ -21,8 +21,8 @@ Zero rotation exercises a second representation:
 `GeometryMeasurements.length`, saved/reopened GeometryDocument, the workspace
 property and numeric measure operation exercise their actual shared adapters.
 
-The current source routes ellipse/general-conic perimeter to the polygon check;
-this is a source finding until the baseline runner records its real failure.
+The pre-repair source routed ellipse/general-conic perimeter to the polygon check;
+the original baseline below records that real failure.
 Desmos's current public Supported Functions page lists perimeter for polygons,
 not ellipses. This extension is therefore described as Axiom's own original
 conic/measurement scope, not as a fabricated public Desmos ellipse contract.
@@ -54,16 +54,16 @@ it does not merge parallel release policies or reinterpret any previous area
 receipt. The new perimeter inputs avoid the changing ordinary-scale assumption.
 Missing exact conic-source provenance remains separate from these measurements.
 
-## Mature native implementation candidate
+## Mature native implementation selection
 
 The locked FLINT 3.6.0 `acb_elliptic.h` actually declares
 `acb_elliptic_rg`, the Carlson symmetric integral of the second kind.
 For positive semiaxes, the whole perimeter is `8*RG(0,b*b,a*a)`.
-A native implementation can keep the squared axes in Arb without first
+The implementation keeps the squared axes in Arb without first
 projecting a semiaxis or `1-b*b/(a*a)` to binary64. This avoids a premature
 zero complement or overflow/underflow. The existing native scalar ABI's
-128..32768-bit enclosure and MPFR final-projection contract can be reused.
-This checkpoint does not yet change product code.
+128..32768-bit enclosure and MPFR final-projection contract is reused.
+The failing baseline was committed before any product implementation.
 
 Sources read:
 
@@ -109,7 +109,7 @@ has been changed to obtain this baseline.
 
 ## Targeted shared implementation
 
-The candidate adds `GeometryMath.ellipsePerimeter` and routes only explicit
+The repair adds `GeometryMath.ellipsePerimeter` and routes only explicit
 ellipses and general quadratics from the existing perimeter/length property
 and native GeometryMeasurements.length adapter. Existing circle, arc, polygon,
 segment and vector behavior stays on its original path.
@@ -147,9 +147,9 @@ All five existing product files changed here had exactly the same blobs as the
 7e5d5de baseline, and no ConicPerimeter.swift existed there. The separate new
 GeometryDocument common-ratio transform is not overwritten by this branch.
 
-The product candidate has not yet produced after-test results at this checkpoint.
-Mac, UI, complete conic construction/intersection and all release acceptance
-remain pending.
+The product source `93ffc8163b549b7149dc53ca7fd0c680e4d9605a` passed the
+focused Linux checks documented below. Mac, UI, complete conic
+construction/intersection and all release acceptance remain pending.
 
 Reproduction:
 
@@ -166,3 +166,84 @@ python3 script/test_conic_area_reference.py
 python3 script/test_planar_geometry_reference.py
 python3 script/test_arc_intersections_reference.py
 ```
+
+## Actual repair verification: 93ffc816
+
+[Run 52995632703](https://github.com/airanluo-dot/Axiom/actions/runs/52995632703),
+job `164088886758`, completed successfully on Linux x86_64 / Swift 6.2.4.
+The actual product Sources tree is
+`a6fa779735b313292110e57e80d7b9c90b603315`; its recorded fingerprint is
+`b886182ddc60dbe4b7ae0cfc18ea9706c26167dfdd955a2e9966e7acffde7c99`.
+The dependency cache actually hit its exact locked key and the native dependency
+and SwiftMath checks passed. Cache-save was skipped because the restore hit;
+this is not a skipped mathematical test.
+
+| Actual check | Result |
+| --- | --- |
+| Original 41 unique XCTest identities | 41 passed, 0 failures/errors/skips; 16 perimeter plus 25 existing area/scientific methods |
+| Frozen perimeter CLI / MCP requests | 34/34 each |
+| Independent Fraction/Decimal reference controls | 29/29 |
+| Actual Scientific.cpp perimeter ABI / input bounds / MPFR state | 23/23 |
+| Existing area ABI | 15/15 |
+| Unchanged area CLI / MCP requests | 36/36 each |
+| Existing planar geometry CLI / MCP requests | 152/152 each |
+| Existing arc requests | 24/24 each interface |
+| Existing arc returned-document round trips | 14/14 each interface |
+
+No test method was removed or renamed between the original failure and this
+success. The three new test files, 34-request fixture and independent reference
+checker are byte-for-byte identical to the failing checkpoint. All 318 preexisting
+test files are unchanged; this statement concerns source preservation, not a claim
+that all 318 files were executed in the focused run. The 17 protected source,
+requirement, coverage, version, dependency and release/full-CI files listed in
+[After/SourceScope.json](Evidence/ConicPerimeter/After/SourceScope.json) are unchanged.
+
+The original direct ellipse now returns approximate binary64
+`0x1.3607c49007bbbp+3` (9.688448220547675), the independently rounded value.
+The direct C ABI's thin positive ellipse, extreme anisotropy, finite-large and
+rescued-subnormal cases all match their independent reference bits. Genuine
+nonzero underflow and overflow return resource status 3; the zero output storage
+of that failed C call is never exposed as a successful zero perimeter.
+Existing MPFR flags were 16 before and 16 after the actual successful call.
+Loaded symbols resolve to the locked native prefix: `acb_elliptic_rg`,
+`arb_sqrt`, and `arb_get_interval_mpfr` to FLINT, `mpfr_get_d` to MPFR,
+and `__gmpq_canonicalize` to GMP. Original image paths and hashes are in
+[After/NativeResults.json](Evidence/ConicPerimeter/After/NativeResults.json).
+
+[After/Summary.json](Evidence/ConicPerimeter/After/Summary.json) records the
+complete original job log (2,650,031 bytes, SHA256
+`838288ea807538f9a55eb41ff9474f1e67a5a0a9eb13fb9428610ff9a287e686`),
+the raw after-test XML (6,381 bytes, SHA256
+`db259b27151c96bd2ce012ff7742a33a9a75ad3ce34e0312936d02a2f9066fd6`),
+every original JSON member's byte count/hash, and API artifact metadata.
+All available result bytes were recovered from complete numbered base64
+envelopes and verified before this evidence commit. Artifact 18342229267 has
+API-reported size 214,802 bytes and digest
+`bec4c0068865a3fe5ec032e4eff15484072a6e6174b68131d3af6291b58f010b`;
+a second ZIP download was not needed and is not claimed.
+
+The independent integration still needs the separate `e295924` transformed-conic
+projection change exercised in the combined source. This branch does not overwrite
+GeometryDocument or revise earlier area results. A second agent read the native
+formula and the fixed FLINT 3.6.0 implementation without reporting a concrete
+blocker; that read-only review is not counted as execution.
+
+## Unified batch registration
+
+The main integrator owns the public reference registry and full verification
+workflow. Add `test_conic_perimeter_reference.py` to
+`script/run_reference_checks.py`'s suite list. Its normal invocation uses actual
+built CLI/MCP helpers and the fixed **34 requests per interface**, writing
+`artifacts/conic-perimeter/ReferenceResults.json`.
+`python3 script/test_conic_perimeter_reference.py --self-test` runs the separate
+**29 independent reference controls**, with no product execution.
+
+Run `python3 script/test_conic_perimeter_native.py` in both the existing Linux and
+native Mac batches after locked native dependencies are prepared. It writes
+`artifacts/conic-perimeter/NativeResults.json` for **23 actual ABI/input/state
+checks** and records its real compiled library and linked images. Keep the original
+area native checker and all unrelated reference suites. The full Swift test job
+will discover the 16 added XCTest methods normally.
+
+No new Mac run, release tag, installable release, scope reduction or acceptance
+claim was made for this focused repair.
