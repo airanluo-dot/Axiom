@@ -1,0 +1,384 @@
+{
+  "schemaVersion": 1,
+  "scope": "Finite binary64 geometry adapter ranges, exact shared direction/angle reuse, and unchanged CLI/MCP controls. Neither full geometry nor native UI acceptance.",
+  "cases": [
+    {
+      "id": "maximal-diagonal",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "glider(rayDirection((0,0),(1.7976931348623157e308,1.7976931348623157e308)),1)",
+          "angleMode": "radians"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "point": [
+            {
+              "numeric": "0.70710678118654752440084436210484903928483593768847",
+              "maxULPs": 2,
+              "scalarType": "real"
+            },
+            {
+              "numeric": "0.70710678118654752440084436210484903928483593768847",
+              "maxULPs": 2,
+              "scalarType": "real"
+            }
+          ]
+        },
+        "exact": false
+      },
+      "analyticReference": "Equal positive coordinates have unit direction (1/sqrt(2),1/sqrt(2)), even when their binary64 norm overflows."
+    },
+    {
+      "id": "maximal-negative-diagonal",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "glider(rayDirection((0,0),(-1.7976931348623157e308,-1.7976931348623157e308)),1)",
+          "angleMode": "radians"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "point": [
+            {
+              "numeric": "-0.70710678118654752440084436210484903928483593768847",
+              "maxULPs": 2,
+              "scalarType": "real"
+            },
+            {
+              "numeric": "-0.70710678118654752440084436210484903928483593768847",
+              "maxULPs": 2,
+              "scalarType": "real"
+            }
+          ]
+        },
+        "exact": false
+      },
+      "analyticReference": "Simultaneously negating the direction negates both unit coordinates."
+    },
+    {
+      "id": "maximal-mixed-diagonal",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "glider(rayDirection((0,0),(1.7976931348623157e308,-1.7976931348623157e308)),1)",
+          "angleMode": "radians"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "point": [
+            {
+              "numeric": "0.70710678118654752440084436210484903928483593768847",
+              "maxULPs": 2,
+              "scalarType": "real"
+            },
+            {
+              "numeric": "-0.70710678118654752440084436210484903928483593768847",
+              "maxULPs": 2,
+              "scalarType": "real"
+            }
+          ]
+        },
+        "exact": false
+      },
+      "analyticReference": "Reflection in the x axis retains magnitude and reverses the second sign."
+    },
+    {
+      "id": "minimal-diagonal",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "glider(rayDirection((0,0),(2^(-1074),2^(-1074))),1)",
+          "angleMode": "radians"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "point": [
+            {
+              "numeric": "0.70710678118654752440084436210484903928483593768847",
+              "maxULPs": 2,
+              "scalarType": "real"
+            },
+            {
+              "numeric": "0.70710678118654752440084436210484903928483593768847",
+              "maxULPs": 2,
+              "scalarType": "real"
+            }
+          ]
+        },
+        "exact": false
+      },
+      "analyticReference": "Both nonzero input coordinates are the smallest binary64 subnormal."
+    },
+    {
+      "id": "minimal-x-axis",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "glider(rayDirection((0,0),(2^(-1074),0)),1)",
+          "angleMode": "radians"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "point": [
+            {
+              "numeric": "1",
+              "maxULPs": 2,
+              "scalarType": "real"
+            },
+            {
+              "numeric": "0",
+              "maxULPs": 2,
+              "scalarType": "real"
+            }
+          ]
+        },
+        "exact": false
+      },
+      "analyticReference": "A positive axial ray has the exact mathematical unit direction (1,0)."
+    },
+    {
+      "id": "minimal-negative-y-axis",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "glider(rayDirection((0,0),(0,-2^(-1074))),1)",
+          "angleMode": "radians"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "point": [
+            {
+              "numeric": "0",
+              "maxULPs": 2,
+              "scalarType": "real"
+            },
+            {
+              "numeric": "-1",
+              "maxULPs": 2,
+              "scalarType": "real"
+            }
+          ]
+        },
+        "exact": false
+      },
+      "analyticReference": "A negative axial ray has the exact mathematical unit direction (0,-1)."
+    },
+    {
+      "id": "minimal-negative-diagonal",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "glider(rayDirection((0,0),(-2^(-1074),-2^(-1074))),1)",
+          "angleMode": "radians"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "point": [
+            {
+              "numeric": "-0.70710678118654752440084436210484903928483593768847",
+              "maxULPs": 2,
+              "scalarType": "real"
+            },
+            {
+              "numeric": "-0.70710678118654752440084436210484903928483593768847",
+              "maxULPs": 2,
+              "scalarType": "real"
+            }
+          ]
+        },
+        "exact": false
+      },
+      "analyticReference": "Subnormal scale does not change the unit diagonal."
+    },
+    {
+      "id": "minimal-pythagorean",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "glider(rayDirection((0,0),(3*2^(-1074),4*2^(-1074))),1)",
+          "angleMode": "radians"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "point": [
+            {
+              "numeric": "0.6",
+              "maxULPs": 2,
+              "scalarType": "real"
+            },
+            {
+              "numeric": "0.8",
+              "maxULPs": 2,
+              "scalarType": "real"
+            }
+          ]
+        },
+        "exact": false
+      },
+      "analyticReference": "The 3-4-5 norm ratio is unchanged when all coordinates are subnormal."
+    },
+    {
+      "id": "ordinary-pythagorean",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "glider(rayDirection((0,0),(3,4)),1)",
+          "angleMode": "radians"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "point": [
+            {
+              "numeric": "0.6",
+              "maxULPs": 2,
+              "scalarType": "real"
+            },
+            {
+              "numeric": "0.8",
+              "maxULPs": 2,
+              "scalarType": "real"
+            }
+          ]
+        },
+        "exact": false
+      },
+      "analyticReference": "Ordinary 3-4-5 control."
+    },
+    {
+      "id": "translated-parameter",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "glider(rayDirection((2,-3),(3,4)),5)",
+          "angleMode": "radians"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "point": [
+            {
+              "numeric": "5",
+              "maxULPs": 2,
+              "scalarType": "real"
+            },
+            {
+              "numeric": "1",
+              "maxULPs": 2,
+              "scalarType": "real"
+            }
+          ]
+        },
+        "exact": false
+      },
+      "analyticReference": "A length-five traversal adds the original displacement (3,4) to (2,-3)."
+    },
+    {
+      "id": "nonzero-coordinate-outside-drawing-range",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "glider(rayDirection((0,0),(1.7976931348623157e308,2^(-1074))),1)"
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "code": "resource_limit"
+      },
+      "analyticReference": "The y component of the unit direction is nonzero but smaller than the least subnormal; reject rather than return a zero coordinate."
+    },
+    {
+      "id": "zero-direction-remains-invalid",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "glider(rayDirection((0,0),(0,0)),1)"
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "code": "domain_error"
+      },
+      "analyticReference": "A zero direction does not define a ray."
+    },
+    {
+      "id": "typed-angle-control-huge",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "measure(angle((2^1023,0),(0,0),(2^1023,(2^1023)/4)))",
+          "angleMode": "radians"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "numeric": "0.244978663126864154172082481211275810914144098381184",
+          "maxULPs": 2,
+          "scalarType": "real"
+        },
+        "exact": false
+      },
+      "analyticReference": "atan(1/4), independently evaluable by the convergent alternating arctangent series; exact common rescaling leaves the slope unchanged."
+    },
+    {
+      "id": "typed-angle-control-small",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "measure(angle((2^(-1022),0),(0,0),(2^(-1022),(2^(-1022))/4)))",
+          "angleMode": "radians"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "numeric": "0.244978663126864154172082481211275810914144098381184",
+          "maxULPs": 2,
+          "scalarType": "real"
+        },
+        "exact": false
+      },
+      "analyticReference": "atan(1/4), independently evaluable by the convergent alternating arctangent series; exact common rescaling leaves the slope unchanged."
+    },
+    {
+      "id": "typed-angle-control-subnormal",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "measure(angle((4*2^(-1074),0),(0,0),(4*2^(-1074),(4*2^(-1074))/4)))",
+          "angleMode": "radians"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "numeric": "0.244978663126864154172082481211275810914144098381184",
+          "maxULPs": 2,
+          "scalarType": "real"
+        },
+        "exact": false
+      },
+      "analyticReference": "atan(1/4), independently evaluable by the convergent alternating arctangent series; exact common rescaling leaves the slope unchanged."
+    }
+  ]
+}

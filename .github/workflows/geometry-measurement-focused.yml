@@ -1,0 +1,148 @@
+name: Geometry measurement range focused checks
+on:
+  push:
+    branches: [codex/geometry-measurement-20261231]
+    paths:
+      - 'Sources/**'
+      - 'Tests/AxiomGeometryTests/**'
+      - 'script/test_geometry_measurement_reference.py'
+      - 'Docs/ValidationCases/GeometryMeasurementRange.json'
+      - 'ThirdParty/**'
+      - 'Package.swift'
+      - 'Package.resolved'
+      - '.github/workflows/geometry-measurement-focused.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: axiom-geometry-measurement-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  geometry-measurement:
+    name: Real finite-range native geometry regressions
+    runs-on: ubuntu-24.04
+    container: swift:6.2-noble
+    timeout-minutes: 20
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 0
+      - name: Install native build prerequisites
+        run: |
+          apt-get update -qq
+          apt-get install -y --no-install-recommends python3 build-essential m4 cmake curl xz-utils ca-certificates
+      - uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
+        id: native-cache
+        with:
+          path: .native-math
+          key: native-math-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('ThirdParty/native-math.lock.json', 'script/build_native_math.py') }}
+      - name: Check native dependencies and formula component
+        id: dependencies
+        run: |
+          mkdir -p artifacts/geometry-measurement
+          set -o pipefail
+          python3 script/build_native_math.py --check 2>&1 | tee artifacts/geometry-measurement/native-math-check.log
+          python3 script/verify_swiftmath.py 2>&1 | tee artifacts/geometry-measurement/swiftmath-check.log
+          python3 script/version.py
+      - uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
+        if: ${{ !cancelled() && steps.dependencies.outcome == 'success' && steps.native-cache.outputs.cache-hit != 'true' }}
+        with:
+          path: .native-math
+          key: ${{ steps.native-cache.outputs.cache-primary-key }}
+      - name: Require exact source identity
+        id: identity
+        if: ${{ !cancelled() && steps.dependencies.outcome == 'success' }}
+        run: |
+          python3 - <<'PY'
+          import datetime, json, os, pathlib, platform, subprocess, sys
+          sys.path.insert(0, "script")
+          from release_gate import source_fingerprint
+          from test_formula_context_reference import git_metadata
+          source = git_metadata("rev-parse", "HEAD")
+          if not source or source != os.environ["GITHUB_SHA"]:
+              raise SystemExit("Nonempty checkout SHA must match the workflow SHA")
+          base = "74f65a51bf6b5b139c6eef54b017708114c7caad"
+          receipt = {
+              "schemaVersion": 1,
+              "recordedAtUTC": datetime.datetime.now(datetime.timezone.utc).isoformat(),
+              "sourceCommit": source, "baseCommit": base,
+              "productSourcesTree": git_metadata("rev-parse", "HEAD:Sources"),
+              "baseProductSourcesTree": git_metadata("rev-parse", base + ":Sources"),
+              "sourceFingerprint": source_fingerprint(),
+              "platform": platform.platform(),
+              "swiftVersion": subprocess.check_output(["swift", "--version"], text=True).strip(),
+              "runURL": os.environ["GITHUB_SERVER_URL"] + "/" + os.environ["GITHUB_REPOSITORY"] + "/actions/runs/" + os.environ["GITHUB_RUN_ID"],
+              "nativeUIExecuted": False, "releaseAcceptance": "pending"
+          }
+          pathlib.Path("artifacts/geometry-measurement/SourceIdentity.json").write_text(
+              json.dumps(receipt, indent=2, ensure_ascii=False) + "\n")
+          print(json.dumps(receipt, sort_keys=True))
+          PY
+      - name: Run the unchanged baseline regression inputs
+        if: ${{ !cancelled() && steps.dependencies.outcome == 'success' && steps.identity.outcome == 'success' }}
+        run: |
+          set -o pipefail
+          swift test --parallel --filter 'GeometryMeasurementRangeTests|GeometryTests' --xunit-output artifacts/geometry-measurement/tests.xml 2>&1 | tee artifacts/geometry-measurement/swift-tests.log
+      - name: Build actual CLI and MCP independently of test failures
+        id: helpers
+        if: ${{ !cancelled() && steps.dependencies.outcome == 'success' && steps.identity.outcome == 'success' }}
+        run: |
+          set -o pipefail
+          swift build --product axiom 2>&1 | tee artifacts/geometry-measurement/cli-build.log
+          swift build --product axiom-mcp 2>&1 | tee artifacts/geometry-measurement/mcp-build.log
+      - name: Verify the actual machine interfaces
+        if: ${{ !cancelled() && steps.helpers.outcome == 'success' }}
+        run: |
+          set -o pipefail
+          python3 script/test_geometry_measurement_reference.py 2>&1 | tee artifacts/geometry-measurement/reference.log
+      - name: Verify existing planar geometry references independently
+        if: ${{ !cancelled() && steps.helpers.outcome == 'success' }}
+        run: |
+          set -o pipefail
+          python3 script/test_planar_geometry_reference.py --output artifacts/geometry-measurement/PlanarReferenceResults.json 2>&1 | tee artifacts/geometry-measurement/planar-reference.log
+      - name: Record actual test results including failures
+        if: always()
+        run: |
+          python3 - <<'PY'
+          import json, pathlib, xml.etree.ElementTree as ET
+          root = pathlib.Path("artifacts/geometry-measurement")
+          summary = {"schemaVersion": 1, "nativeUIExecuted": False}
+          xml = root / "tests.xml"
+          if xml.exists():
+              tests = ET.parse(xml).getroot().findall(".//testcase")
+              failed = [case.get("classname", "") + "." + case.get("name", "") for case in tests
+                        if case.find("failure") is not None or case.find("error") is not None]
+              summary.update(xctestCount=len(tests), failedTests=failed)
+              print("BEGIN_GEOMETRY_XUNIT")
+              print(xml.read_text())
+              print("END_GEOMETRY_XUNIT")
+          else:
+              summary["missingXCTestResults"] = True
+          for name in ["SourceIdentity.json", "ReferenceResults.json", "PlanarReferenceResults.json"]:
+              path = root / name
+              if path.exists():
+                  payload = json.loads(path.read_text())
+                  summary[name] = {key: payload.get(key) for key in ["sourceCommit", "caseCount", "cliPassed", "mcpPassed", "passed", "verificationIssues"] if key in payload}
+                  print("BEGIN_GEOMETRY_" + name)
+                  print(path.read_text())
+                  print("END_GEOMETRY_" + name)
+              else:
+                  summary[name] = {"missing": True}
+          root.mkdir(parents=True, exist_ok=True)
+          (root / "RunSummary.json").write_text(json.dumps(summary, indent=2) + "\n")
+          print(json.dumps(summary, sort_keys=True))
+          if not summary.get("xctestCount"):
+              raise SystemExit("No actual XCTest cases were recorded")
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: Geometry-measurement-${{ github.sha }}
+          path: |
+            artifacts/geometry-measurement/
+            .native-math/BuildReceipt.json
+          if-no-files-found: warn
+          retention-days: 14
