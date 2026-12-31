@@ -55,12 +55,28 @@ The corrected baseline also retains three focused XCTest methods and two additio
 - This run explicitly restored the matching native cache. Locked dependency and SwiftMath checks still executed and passed.
 - `Docs/Evidence/ConicTransform-BoundaryBefore/` retains the raw job log, original test XML, source identity, complete 14 request/response records and summary. Artifact 18321000303 has SHA256 `b3feca1f656c77be6c3d8996b05fbcc5ae3779014dbb7a29bb91048e92ece3f4`.
 
-## Implemented repair, awaiting its own execution
+## Implemented repair
 
 Only two product files change. `GeometryDocument.swift` now represents native binary64 inputs as their exact dyadic Rational values, reuses `RationalConicPolynomial` for the source and the existing `MathMatrix.invertedExactly()` / exact multiplication kernel for the full homogeneous quadratic image. Finite cancellation occurs before MPFR binary64 projection. Ordinary finite coefficient scale and approximate result types remain; a necessary homogeneous rescale uses the existing ratio-preserving polynomial projection. A ratio beyond greatest-finite/minimum-subnormal range raises an explicit conic binary64 resource error rather than producing a zero coefficient.
 
 `RationalConicPolynomial.swift` retains its integer-content reduction, exact-ratio equality check and original diagnostic. Decimal digit count now supplies only an initial shift estimate; exact GMP comparisons against the greatest finite binary64 integer determine the smallest sufficient power-of-two denominator. This prevents an unnecessarily large shift from erasing a representable smallest coefficient.
 
-No original request, expectation, tolerance, arc behavior, version field or original coverage row was changed. Primitives and Spatial source files remain untouched. The unchanged focused workflow will run this implementation; the baseline failures above are not results for the repaired source. Native/macOS and complete feature acceptance remain pending.
+No original request, expectation, tolerance, arc behavior, version field or original coverage row was changed. Primitives and Spatial source files remain untouched. The unchanged focused workflow subsequently ran this implementation and passed as recorded below. The baseline failures above belong to their original source commits. Native/macOS and complete feature acceptance remain pending.
 
 Aggregate reference entry for root integration: `python3 script/test_conic_transform_reference.py` (14 fixed requests per actual helper). The separate `--self-test` command exercises 8 independent Fraction controls and does not count as product execution.
+
+## Actual repaired-source result
+
+- Product commit: `0e11b50cfde03146a749c96ba341c1600ec218be`.
+- Focused Linux run [52942928551](https://github.com/airanluo-dot/Axiom/actions/runs/52942928551), job 163913365118: **success**.
+- 159/159 selected XCTest methods passed. The same 14 new requests passed 14/14 through both actual CLI and MCP, compared with 1/14 on the unchanged boundary baseline. All eight Fraction controls passed.
+- Unchanged controls passed: CLI/MCP 152/152 planar, 29/29 conic and 22/22 linear; 24/24 arc cases and all 14 returned-document checks. No test, original input, coefficient-ratio assertion or tolerance was relaxed.
+- The original large dilation now returns the nonzero coefficients `[2^-1040,0,2^-1042,0,0,-1]`. The last representable power-of-two span retains `leastNonzeroMagnitude`; the immediately wider case returns `resource_limit` with the conic binary64 range diagnostic.
+- All five independent interface receipts identify the same source commit/fingerprint and executable hashes. Fixture SHA256 remained `cbfd945be73c94ee41c66d3bce0c7917520f808b395359e942ea6e382cab248e` between before/after runs.
+- Product Sources tree: `88b33a8465ce4142d472a7277f9e6cfe92748f92`.
+- Verified source fingerprint: `200dc3127a465bd335e107485d93ec51f5858ef9164a3ba66402394739701cbe`.
+- The runner explicitly hit the matching native dependency cache and passed the native checks and SwiftMath verification. Environment remained Linux x86_64 / Swift 6.2.4, not macOS.
+- Permanent evidence: `Docs/Evidence/ConicTransform-Passed/` contains the original job log, test XML, source identity, all 14 original requests and responses, reference controls, summary and source-scope audit. The raw log also retains complete unchanged control receipts.
+- Original Actions artifact: 18319284399; GitHub-reported SHA256 `8f1d5f946b1913f1a878ced736c32e100c64993dc21184e5131fd37b4d883f61`.
+
+This evidence follow-up changes documentation only. The successful product source has exactly two changed files relative to the recorded base; version, Primitives and Spatial files are unchanged. It establishes this bounded conic range repair, not full GEO-006/GEO-032 acceptance, complete conic intersection support, native UI, physical use or Beta release readiness. No release tag, package or additional Mac job was created.
