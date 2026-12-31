@@ -148,12 +148,12 @@ final class LazyListComponentTests: XCTestCase {
         }
     }
 
-    func testUnplannedResultRanksAreExplicitAndDoNotEraseOtherComponents() throws {
+    func testFormerExtraLiteralRankIsPlannedWithoutChangingSessionBudgets() throws {
         let plan = try MathEngine().componentPlan("if([true,false],[[1,2],[3,4]],0)", independentVariables: [])
+        XCTAssertEqual(plan.components.map(\.path.indices), [[1, 1], [1, 2], [2]])
         let session = try plan.makeSession()
-        XCTAssertThrowsError(try value(session, [1])) { error in
-            XCTAssertEqual((error as? MathError)?.code, "unsupported_operation")
-        }
+        XCTAssertEqual(try value(session, [1, 1]), .integer(1))
+        XCTAssertEqual(try value(session, [1, 2]), .integer(2))
         XCTAssertEqual(try value(session, [2]), .integer(0))
         let budget = try MathEngine().componentPlan("if([true],1+2+3+4,0)", independentVariables: []).makeSession(maximumSteps: 3)
         XCTAssertThrowsError(try value(budget, [1])) { error in

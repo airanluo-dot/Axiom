@@ -310,6 +310,209 @@ private final class ComponentPlanner {
         return values.allSatisfy({ nodes[$0].kind == kind }) ? kind : .unknown
     }
 
+    /// A shape proof reads syntax and already captured bindings only. Unknown
+    /// leaves retain their runtime checks; no callback or mathematical branch
+    /// is executed merely to discover an extra list axis.
+    indirect enum ControlShape {
+        case atom(MathComponentValueKind), list([ControlShape]), unknown
+        var children: [ControlShape]? { if case .list(let values) = self { return values }; return nil }
+    }
+    struct ShapeEnvironment {
+        var local: [String: ControlShape] = [:]
+        var global: [String: ControlShape] = [:]
+    }
+    func controlShape(_ tree: ComponentTree) -> ControlShape {
+        if let values = tree.list { return .list(values.map(controlShape)) }
+        let kind = tree.leaf.map { nodes[$0].kind } ?? .unknown
+        return kind == .unknown ? .unknown : .atom(kind)
+    }
+    func controlShape(_ value: MathValue) -> ControlShape {
+        if let values = value.listValue { return .list(values.map(controlShape)) }
+        return .atom(ComponentShape.kind(value))
+    }
+    func mergedShape(_ shapes: [ControlShape]) -> ControlShape {
+        guard let first = shapes.first else { return .unknown }
+        switch first {
+        case .list(let children):
+            guard shapes.allSatisfy({ $0.children?.count == children.count }) else { return .unknown }
+            return .list(children.indices.map { index in mergedShape(shapes.map { $0.children![index] }) })
+        case .atom(let kind):
+            var sameKind = true
+            for shape in shapes {
+                guard case .atom(let next) = shape else { return .unknown }
+                sameKind = sameKind && next == kind
+            }
+            return .atom(sameKind ? kind : .unknown)
+        case .unknown: return .unknown
+        }
+    }
+    func broadcastShape(_ shapes: [ControlShape], eligible: Set<Int>, result: ControlShape,
+                        atom: (([ControlShape]) -> ControlShape)? = nil) -> ControlShape {
+        let axes = shapes.enumerated().filter { eligible.contains($0.offset) }
+        if axes.contains(where: { if case .unknown = $0.element { return true }; return false }) { return .unknown }
+        let lists = axes.compactMap { $0.element.children }
+        guard let first = lists.first else { return atom?(shapes) ?? result }
+        // Computing a broadcast can validate arguments even when its output
+        // is empty. Keep such a leaf for the runtime instead of losing guards.
+        guard !first.isEmpty else { return .unknown }
+        guard lists.allSatisfy({ $0.count == first.count }) else { return .unknown }
+        return .list(first.indices.map { index in
+            let items = shapes.enumerated().map { eligible.contains($0.offset) ? ($0.element.children?[index] ?? $0.element) : $0.element }
+            return broadcastShape(items, eligible: eligible, result: result, atom: atom)
+        })
+    }
+    /// Branch axes are zipped only while the condition itself has an axis.
+    /// A scalar branch broadcasts over that axis; its selected child may then
+    /// contain additional list dimensions which must keep their own paths.
+    func selectedShape(_ shape: ControlShape, path: [Int], condition: ComponentTree) -> ControlShape {
+        var selected = shape, control = condition
+        for index in path {
+            guard let controls = control.list, index >= 1, index <= controls.count else { return .unknown }
+            if let children = selected.children {
+                guard children.count == controls.count else { return .unknown }
+                selected = children[index - 1]
+            }
+            control = controls[index - 1]
+        }
+        return selected
+    }
+    /// A required guard or an eager call still has to run if its mathematical
+    /// output is empty. An opaque leaf keeps that runtime contract observable.
+    func retainingEmptyGuards(_ shape: ControlShape) -> ControlShape {
+        if let children = shape.children {
+            return children.isEmpty ? .unknown : .list(children.map(retainingEmptyGuards))
+        }
+        return shape
+    }
+    func syntacticTruth(_ expression: MathExpression, environment: ShapeEnvironment) -> Bool? {
+        if case .symbol(let raw) = expression {
+            let name = MathEngine.canonicalIdentifier(raw)
+            guard environment.local[name] == nil, environment.global[name] == nil, constants[name] == nil else { return nil }
+            if name == "true" { return true }
+            if name == "false" { return false }
+        }
+        if case .unary("not", let child) = expression { return syntacticTruth(child, environment: environment).map { !$0 } }
+        return nil
+    }
+    func expressionShape(_ expression: MathExpression, environment: ShapeEnvironment,
+                         depth: Int = 0, functions: Set<String> = []) throws -> ControlShape {
+        try Task.checkCancellation()
+        guard depth <= engine.options.maximumRecursionDepth else { return .unknown }
+        staticSteps += 1
+        guard staticSteps <= min(engine.options.maximumSteps, 1_000_000) else {
+            throw MathError.resourceLimit("Structural component preparation exhausted its step budget")
+        }
+        func infer(_ source: MathExpression, _ scope: ShapeEnvironment? = nil) throws -> ControlShape {
+            try expressionShape(source, environment: scope ?? environment, depth: depth + 1, functions: functions)
+        }
+        switch expression {
+        case .number, .real: return .atom(.scalar)
+        case .symbol(let raw):
+            let name = MathEngine.canonicalIdentifier(raw)
+            if let shape = environment.local[name] ?? environment.global[name] { return shape }
+            if let tree = globalTrees[name] { return controlShape(tree) }
+            if let value = constants[name] { return controlShape(value) }
+            return independentVariables.contains(name) || MathEngine.builtinConstantNames.contains(name) ? .atom(.scalar) : .unknown
+        case .list(let values): return .list(try values.map { try infer($0) })
+        case .unary(_, let child): return try infer(child)
+        case .binary(let operation, let a, let b):
+            let left = try infer(a), right = try infer(b)
+            if operation == "and" || operation == "or" {
+                if let known = syntacticTruth(a, environment: environment) {
+                    if operation == "and" && !known || operation == "or" && known { return .atom(.scalar) }
+                    return right
+                }
+                // A scalar short circuit can return either a Boolean or the
+                // RHS tree. Do not pretend that those different ranks agree.
+                if left.children == nil { return mergedShape([.atom(.scalar), right]) }
+                return .unknown
+            }
+            return broadcastShape([left, right], eligible: [0, 1], result: .atom(.unknown)) { values in
+                let kinds = values.map { value -> MathComponentValueKind in
+                    if case .atom(let kind) = value { return kind == .angle2D ? .scalar : kind }
+                    return .unknown
+                }
+                if ["=", "!=", "<", "<=", ">", ">="].contains(operation) || kinds.allSatisfy({ $0 == .scalar }) { return .atom(.scalar) }
+                if let point = kinds.first(where: { $0 == .point2D || $0 == .point3D }), kinds.allSatisfy({ $0 == point || $0 == .scalar }) { return .atom(point) }
+                return .atom(.unknown)
+            }
+        case .piecewise(let branches, let otherwise):
+            var shapes: [ControlShape] = []
+            for branch in branches {
+                if let known = syntacticTruth(branch.condition, environment: environment) {
+                    if !known { continue }
+                    let selected = try infer(branch.value)
+                    return shapes.isEmpty ? selected : retainingEmptyGuards(mergedShape(shapes + [selected]))
+                }
+                // Nested list conditions need their own zipped shape proof;
+                // retain the runtime limit when that structure is not proven.
+                if try infer(branch.condition).children != nil { return .unknown }
+                shapes.append(try infer(branch.value))
+            }
+            if let otherwise { shapes.append(try infer(otherwise)) }
+            return retainingEmptyGuards(mergedShape(shapes))
+        case .call(let rawName, let arguments):
+            var name = MathEngine.canonicalIdentifier(rawName), inputs = arguments
+            var builtinOnly = name == "point"
+            if name == "if" {
+                guard inputs.count == 2 || inputs.count == 3 else { return .unknown }
+                if let known = syntacticTruth(inputs[0], environment: environment) {
+                    if known { return try infer(inputs[1]) }
+                    return inputs.count == 3 ? try infer(inputs[2]) : .unknown
+                }
+                if try infer(inputs[0]).children != nil { return .unknown }
+                return try retainingEmptyGuards(mergedShape(inputs.dropFirst().map { try infer($0) }))
+            }
+            if name == "onDomain" { return inputs.count == 2 ? try retainingEmptyGuards(infer(inputs[1])) : .unknown }
+            if name == "with" {
+                guard inputs.count >= 3, inputs.count % 2 == 1 else { return .unknown }
+                var scope = environment
+                for index in stride(from: 1, to: inputs.count, by: 2) {
+                    guard case .symbol(let variable) = inputs[index] else { return .unknown }
+                    let value = try infer(inputs[index + 1]), key = MathEngine.canonicalIdentifier(variable)
+                    scope.local[key] = value; scope.global[key] = value
+                }
+                return try retainingEmptyGuards(infer(inputs[0], scope))
+            }
+            if name == "builtin" {
+                guard let first = inputs.first, case .symbol(let standard) = first else { return .unknown }
+                name = MathEngine.canonicalIdentifier(standard); inputs = Array(inputs.dropFirst()); builtinOnly = true
+            }
+            let shapes = try inputs.map { try infer($0) }
+            let native = !builtinOnly && engine.nativeFunctions[name] != nil
+            if !builtinOnly, !native, let function = engine.userFunctions[name] {
+                guard shapes.count == function.parameters.count, !functions.contains(name) else { return .unknown }
+                var scope = ShapeEnvironment(global: environment.global)
+                for (parameter, shape) in zip(function.parameters, shapes) { scope.local[parameter] = shape }
+                return try retainingEmptyGuards(expressionShape(function.expression, environment: scope, depth: depth + 1, functions: functions.union([name])))
+            }
+            let mode = native ? engine.nativeBroadcasts[name] ?? .none : BuiltinFunctions.broadcastMode(name)
+            let eligible = eligibleArguments(mode, count: shapes.count)
+            if native { return broadcastShape(shapes, eligible: eligible, result: .unknown) }
+            let standard = name.lowercased()
+            if let arity = listControlScalarArity(standard), !arity.contains(inputs.count) { return .unknown }
+            if ["sum", "total", "product", "mean"].contains(standard), inputs.count != 4 && inputs.count != 5 {
+                let values = shapes.flatMap { $0.children ?? [$0] }
+                return broadcastShape(values, eligible: Set(values.indices), result: .atom(.scalar))
+            }
+            if standard == "reverse", let children = shapes.first?.children { return retainingEmptyGuards(.list(Array(children.reversed()))) }
+            if standard == "sort", let children = shapes.first?.children {
+                let common = mergedShape(children)
+                return retainingEmptyGuards(.list(children.map { _ in common }))
+            }
+            if standard == "join" {
+                guard shapes.allSatisfy({ $0.children != nil }) else { return .unknown }
+                return retainingEmptyGuards(.list(shapes.flatMap { $0.children! }))
+            }
+            let atom: ControlShape
+            if standard == "point", inputs.count == 2 || inputs.count == 3 { atom = .atom(inputs.count == 2 ? .point2D : .point3D) }
+            else if BuiltinFunctions.scalarUnaryNames.contains(standard) || BuiltinFunctions.scalarBinaryNames.contains(standard)
+                || ["round", "log", "clamp", "min", "max", "count", "length", "variance", "var", "varp", "stdev", "stdevp", "quantile", "median"].contains(standard) { atom = .atom(.scalar) }
+            else { atom = .unknown }
+            return broadcastShape(shapes, eligible: eligible, result: atom)
+        }
+    }
+
     /// The control shape is known without evaluating either branch. Each leaf
     /// requests one path from a shared runtime tree in the same component frame.
     /// In particular, preparing a graph never calls an unreachable native body
@@ -346,39 +549,43 @@ private final class ComponentPlanner {
         let root = try node(.listControl(operation), symbols: dependencies)
         let logical: Bool
         if case .logical = kind { logical = true } else { logical = false }
+        let shapeEnvironment = ShapeEnvironment(local: environment.local.mapValues(controlShape), global: environment.global.mapValues(controlShape))
+        var inferred: [Int: ControlShape] = [:]
+        func branchShape(_ index: Int, at path: [Int]) throws -> ControlShape {
+            if inferred[index] == nil { inferred[index] = try expressionShape(expressions[index], environment: shapeEnvironment) }
+            return selectedShape(inferred[index]!, path: path, condition: condition)
+        }
+        func project(_ shape: ControlShape, path: [Int]) throws -> ComponentTree {
+            if let children = shape.children {
+                return try list(children.enumerated().map { try project($0.element, path: path + [$0.offset + 1]) }, extraSymbols: dependencies)
+            }
+            let valueKind: MathComponentValueKind
+            if logical { valueKind = .scalar }
+            else if case .atom(let kind) = shape { valueKind = kind }
+            else { valueKind = .unknown }
+            return try leaf(node(.listControlProjection(root, path: path), symbols: dependencies, kind: valueKind, boolean: logical))
+        }
         func result(_ shape: ComponentTree, path: [Int]) throws -> ComponentTree {
             if let children = shape.list {
                 return try list(children.enumerated().map { try result($0.element, path: path + [$0.offset + 1]) }, extraSymbols: dependencies)
             }
-            let kinds = expressions.map { conditionalKind($0, path: path, environment: environment) }
-            let valueKind = logical ? MathComponentValueKind.scalar : (kinds.first.flatMap { first in kinds.allSatisfy { $0 == first } ? first : nil } ?? .unknown)
-            return try leaf(node(.listControlProjection(root, path: path), symbols: dependencies, kind: valueKind, boolean: logical))
+            let known = try shape.leaf.flatMap { try knownTruth($0) }
+            let selected: ControlShape
+            switch kind {
+            case .conditional:
+                if let known {
+                    selected = known ? try branchShape(0, at: path) : (expressions.count == 2 ? try branchShape(1, at: path) : .unknown)
+                } else {
+                    selected = try retainingEmptyGuards(mergedShape(expressions.indices.map { try branchShape($0, at: path) }))
+                }
+            case .logical(let name, _):
+                if let known {
+                    selected = name == "and" && !known || name == "or" && known ? .atom(.scalar) : try branchShape(0, at: path)
+                } else { selected = try mergedShape([.atom(.scalar), branchShape(0, at: path)]) }
+            }
+            return try project(selected, path: path)
         }
         return try result(condition, path: [])
-    }
-
-    /// A conservative type hint only; runtime still rejects an unplanned list
-    /// rank. Unknown callbacks are never executed to discover a rendering kind.
-    func conditionalKind(_ expression: MathExpression, path: [Int], environment: Environment) -> MathComponentValueKind {
-        switch expression {
-        case .number, .real: return .scalar
-        case .symbol(let name):
-            let tree = environment.local[name] ?? environment.global[name] ?? globalTrees[name]
-            guard let tree else { return independentVariables.contains(name) || MathEngine.builtinConstantNames.contains(name) ? .scalar : .unknown }
-            if let id = (tree.isList ? tree.at(path) : tree)?.leaf { return nodes[id].kind }
-            return .unknown
-        case .list(let children):
-            guard let first = path.first, first > 0, first <= children.count else { return .unknown }
-            return conditionalKind(children[first - 1], path: Array(path.dropFirst()), environment: environment)
-        case .unary(_, let child): return conditionalKind(child, path: path, environment: environment) == .scalar ? .scalar : .unknown
-        case .binary(let operation, let a, let b):
-            if ["and", "or", "=", "!=", "<", ">", "<=", ">="].contains(operation) { return .scalar }
-            return conditionalKind(a, path: path, environment: environment) == .scalar && conditionalKind(b, path: path, environment: environment) == .scalar ? .scalar : .unknown
-        case .piecewise(let branches, let otherwise):
-            let kinds = (branches.map(\.value) + (otherwise.map { [$0] } ?? [])).map { conditionalKind($0, path: path, environment: environment) }
-            return kinds.first.flatMap { first in kinds.allSatisfy { $0 == first } ? first : nil } ?? .unknown
-        case .call: return .unknown
-        }
     }
 
     func call(_ name: String, _ arguments: [MathExpression], environment: Environment, depth: Int) throws -> ComponentTree {

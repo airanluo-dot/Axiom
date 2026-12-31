@@ -85,8 +85,10 @@ call is reached; this module does not centralize all constructor arity metadata.
 
 ## Component planning and limits still present
 
-The planner captures a fixed control shape and returns one projection per
-control leaf. Only the requested projection is materialized. It does not
+The planner captures a fixed control shape and uses source syntax and captured
+binding shapes to retain additional proven result axes. An immutable control
+selects its branch shape; a varying control needs compatible branch shapes.
+Only the requested projection is materialized. It does not
 sample an independent coordinate, execute a native callback, or evaluate a
 new control merely to discover a shape. Existing selective component semantics
 for user parameters remain: used list members can be selected structurally,
@@ -99,12 +101,15 @@ complete list plotting support:
 - A scalar short-circuit condition depending on an independent coordinate and
   a list RHS can change result rank. Such a component plan is unsupported;
   ordinary evaluation still produces the correct scalar or list result.
-- This control-planning path currently promises the control's own list shape.
-  If a selected leaf returns an additional list dimension, the component
-  session reports an unplanned shape. This also applies to a known literal
-  extra dimension, such as `if([true,false],[[1,2],[3,4]],0)`: ordinary evaluation
-  returns `[[1,2],0]`, but the current component path `[1]` cannot be presented
-  as a scalar. No fabricated flattening or coordinate sampling is used.
+- Known extra dimensions are now retained by source structure. For example,
+  `if([true,false],[[1,2],[3,4]],0)` has paths `[1,1]`, `[1,2]`, and `[2]`.
+  A varying list condition can select between branches with the same known
+  additional axes. The shared runtime still performs every mathematical call.
+  Unknown callback results and branches that change scalar/list rank keep their
+  explicit unplanned-shape error. Empty computed results which might require
+  argument/condition validation retain a runtime leaf rather than dropping that
+  validation. Pure literal empty dimensions can be omitted safely.
+  See `ConditionalComponentShapes.md` for the current verification status.
 - Opaque functions are evaluated using their real eager call contract once
   demanded. This implementation does not promise elementwise laziness within
   every function that happens to return a list.

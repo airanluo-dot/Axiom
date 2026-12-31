@@ -17,6 +17,18 @@ indirect enum ListControlBinding: Sendable {
     }
 }
 
+/// Shared metadata for delayed execution and shape-only planning. Consulting
+/// it never evaluates a selected or unselected argument.
+func listControlScalarArity(_ rawName: String) -> ClosedRange<Int>? {
+    let name = rawName.lowercased()
+    if BuiltinFunctions.scalarUnaryNames.contains(name) { return 1...1 }
+    if BuiltinFunctions.scalarBinaryNames.contains(name) { return 2...2 }
+    if name == "round" || name == "log" { return 1...2 }
+    if name == "clamp" { return 3...3 }
+    if name.hasPrefix("log_"), Double(name.dropFirst(4)) != nil { return 1...1 }
+    return nil
+}
+
 struct ListControlOperation: Sendable {
     enum Kind: Sendable {
         case logical(String, right: MathExpression)
@@ -379,14 +391,7 @@ private final class ListControlBuilder {
     }
 
     private func validateScalarBuiltinArity(_ rawName: String, count: Int) throws {
-        let name = rawName.lowercased()
-        let expected: ClosedRange<Int>
-        if BuiltinFunctions.scalarUnaryNames.contains(name) { expected = 1...1 }
-        else if BuiltinFunctions.scalarBinaryNames.contains(name) { expected = 2...2 }
-        else if name == "round" || name == "log" { expected = 1...2 }
-        else if name == "clamp" { expected = 3...3 }
-        else if name.hasPrefix("log_"), Double(name.dropFirst(4)) != nil { expected = 1...1 }
-        else { return }
+        guard let expected = listControlScalarArity(rawName) else { return }
         guard expected.contains(count) else {
             let description = expected.lowerBound == expected.upperBound ? String(expected.lowerBound) : "\(expected.lowerBound)...\(expected.upperBound)"
             throw MathError.functionArity(rawName, expected: description, actual: count)
