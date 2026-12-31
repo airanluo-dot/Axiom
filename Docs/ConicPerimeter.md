@@ -1,0 +1,78 @@
+# Ellipse and bounded-conic perimeter
+
+## Scope and immutable baseline
+
+The isolated branch starts from `7e5d5de170e7d8e96d9f226b215a5476473f23cb`,
+which preserves the completed conic-area implementation and all its original
+failed and successful records. This change addresses the existing GEO-006 conics
+and GEO-021 perimeter requirements; it does not mark either accepted.
+
+Before changing product code, this checkpoint freezes 34 actual CLI/MCP requests
+and 16 shared/document/automation XCTest methods. The first actual result is
+pending. The original 36 conic-area requests, 152 planar geometry requests,
+24 arc requests with 14 document round trips, 25 area/scientific XCTest methods
+and 15 area C ABI controls run independently. A failure does not prevent the
+other diagnostics or original-byte capture.
+
+The specific original input is `perimeter(ellipse((0,0),2,1))`, with independent
+perimeter 9.688448220547676198428503196391829... before binary64 projection.
+Zero rotation exercises a second representation:
+`perimeter(rotate(ellipse((0,0),2,1),(0,0),0))`. Direct
+`GeometryMeasurements.length`, saved/reopened GeometryDocument, the workspace
+property and numeric measure operation exercise their actual shared adapters.
+
+The current source routes ellipse/general-conic perimeter to the polygon check;
+this is a source finding until the baseline runner records its real failure.
+Desmos's current public Supported Functions page lists perimeter for polygons,
+not ellipses. This extension is therefore described as Axiom's own original
+conic/measurement scope, not as a fabricated public Desmos ellipse contract.
+
+## Independent reference
+
+The reference keeps rational input and stored binary64 coefficient ratios
+explicit. It solves the exact 2x2 center equations, obtains the positive
+normalized quadratic's inverse trace and determinant, and uses the standard
+AGM formula for complete elliptic E at 220 and 300 decimal digits.
+Both final binary64 projections must agree. Every product success has a
+zero-ULP comparison and remains approximate; no product result supplies a
+reference value. Three moderate ratios independently cross-check the AGM
+against the complete-E binomial series. Empty, point, hyperbolic, parabolic
+and line loci are distinct from a nonzero finite perimeter's range failure.
+
+The actual `.real` coefficient contract is explicit: a separate request constructs
+all six conic coefficients through the existing binary64 constructor path, checks
+their exact IEEE bits/types, then measures that polynomial. It does not infer a
+coefficient from the measured length or assume a scale for a transformed conic.
+
+Parallel commit `e295924ce906c6a009cf00039463c8396dc9bf62` changes only the
+native transform's ordinary projection to try a common exact ratio scale before
+falling back to arbitrary finite coefficients. Its exact -3 dilation can return
+[1,0,4,0,0,-36]; those ratios differ from explicitly rounded [1/36,0,1/9,0,0,-1].
+That change and `feaca9d7f7974adc7a34dd9bb7379c6d89f31378` were read before
+freezing this suite. This branch still uses the immutable 7e5d5de product baseline;
+it does not merge parallel release policies or reinterpret any previous area
+receipt. The new perimeter inputs avoid the changing ordinary-scale assumption.
+Missing exact conic-source provenance remains separate from these measurements.
+
+## Mature native implementation candidate
+
+The locked FLINT 3.6.0 `acb_elliptic.h` actually declares
+`acb_elliptic_rg`, the Carlson symmetric integral of the second kind.
+For positive semiaxes, the whole perimeter is `8*RG(0,b*b,a*a)`.
+A native implementation can keep the squared axes in Arb without first
+projecting a semiaxis or `1-b*b/(a*a)` to binary64. This avoids a premature
+zero complement or overflow/underflow. The existing native scalar ABI's
+128..32768-bit enclosure and MPFR final-projection contract can be reused.
+This checkpoint does not yet change product code.
+
+Sources read:
+
+- https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions
+- https://github.com/flintlib/flint/blob/v3.6.0/src/acb_elliptic.h
+- https://github.com/flintlib/flint/blob/v3.6.0/src/acb_elliptic/rg.c
+- https://github.com/flintlib/flint/blob/v3.6.0/doc/source/acb_elliptic.rst
+- https://dlmf.nist.gov/19.8#E6
+- https://dlmf.nist.gov/19.25#E1
+
+No extra dependency, Python product runtime, new Mac job, version, public
+registry, coverage acceptance, or release-policy change is included.
