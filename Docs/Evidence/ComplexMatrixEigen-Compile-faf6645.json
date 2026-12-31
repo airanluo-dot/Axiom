@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "sourceCommit": "faf664564d8b0cdc4d21b0c57b86eb784a17f77c",
+  "sourceFingerprint": "e91d45ac16392ec86bb2a13e4d48e60d8671d12b3caef7f571f3d0aa4ceb6e5d",
+  "runURL": "https://github.com/airanluo-dot/Axiom/actions/runs/53003731022",
+  "jobURL": "https://github.com/airanluo-dot/Axiom/actions/runs/53003731022/job/164116088314",
+  "stage": "Product C++ compilation",
+  "mathematicalExecution": {
+    "eigenABI": 0,
+    "xctest": 0,
+    "CLI": 0,
+    "MCP": 0
+  },
+  "reason": "The source included GMP/MPFR after FLINT headers, hiding conditional fmpq_set_mpq and arb_get_interval_mpfr declarations. Both GCC and Clang rejected the new translation unit.",
+  "correction": "Move gmp.h and mpfr.h before FLINT headers. Keep algorithms, all 56 fixed cases and 18 new XCTest assertions unchanged.",
+  "rawSHA256": {
+    "job": "f1bf01559e7ffbffcaf8cc41654e0613d2a4790cada27e5abafdb6692a01d9ea",
+    "receipt": "7a7de5ebbe1f65b00692615903f882d49df72ed187d97270780287e61f4ad266",
+    "eigenABI": "19546253bcd1f9d33c7b7aa41f4e4fe8f7b4ff20ebd5fb7f08b7615f2a1deed7"
+  },
+  "artifact": {
+    "id": 18345588948,
+    "name": "ComplexMatrixEigen-faf664564d8b0cdc4d21b0c57b86eb784a17f77c",
+    "size_in_bytes": 96969,
+    "url": "https://api.github.com/repos/airanluo-dot/Axiom/actions/artifacts/18345588948",
+    "archive_download_url": "https://api.github.com/repos/airanluo-dot/Axiom/actions/artifacts/18345588948/zip",
+    "expired": false,
+    "created_at": "2026-12-31T16:57:40Z",
+    "expires_at": "2027-01-14T16:57:40Z",
+    "updated_at": "2026-12-31T16:57:40Z",
+    "digest": "sha256:98827b76565db51cc0142bda7f2f00c447d525e2f1355f2eac15598332724cdd",
+    "workflow_run": {
+      "id": 53003731022,
+      "repository_id": 1518101032,
+      "head_repository_id": 1518101032,
+      "head_branch": "codex/complex-matrix-eigen-20261231",
+      "head_sha": "faf664564d8b0cdc4d21b0c57b86eb784a17f77c"
+    }
+  },
+  "passed": false,
+  "nativeAppExecuted": false
+}

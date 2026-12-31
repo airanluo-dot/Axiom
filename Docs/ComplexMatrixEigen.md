@@ -49,3 +49,7 @@ swift test --parallel --filter ComplexMatrixEigenTests
 - 非对角输入最大4阶、编码4 MiB、每整数100000十进制位且约分后分子/分母分别不超过131072 bit；FLINT context 的代数次数64、系数高度262144 bit；最终投影精度128…32768 bit。受此有限预算限制的一般不可约谱可能明确 resource_limit 或 non_convergence，不宣称所有四阶谱都可完成。对角路径保留原100000位 Swift 有理数预算。所有同步库调用前后检查 Swift 取消；库内部没有协作取消回调，不承诺未测的取消延迟。
 - 新直接 C ABI 验证脚本 `python3 script/test_complex_matrix_eigen_native.py` 固定64项，核对实际加载 FLINT/GMP/MPFR 的路径/版本/SHA256、并发首次初始化、精确谱/投影、调用者 MPFR flags 与失败指针/长度所有权。原生输出仅成功时发布。该脚本不构成原生 App 或用户界面验收。
 - 原 RREF/Spaces 各一个 diag(i,1) 拒绝例，以及两个 XCTest 拒绝断言，保留 ID、输入和原始字节；候选明确升级为原对角谱 `(i,1)`、0 ULP。checker 仅增加这类结果的严格解码分支，原其余数值断言不变。完整 replacement 原文逐项记录于 collector；不允许 unsupported 与成功二选一通过。
+
+## 首次候选的真实编译失败
+
+`faf664564d8b0cdc4d21b0c57b86eb784a17f77c` / [run 53003731022](https://github.com/airanluo-dot/Axiom/actions/runs/53003731022) 已失败。新 C++ 文件将 GMP/MPFR 头放在 FLINT 之后，导致 FLINT 固定头中条件声明的 fmpq_set_mpq / arb_get_interval_mpfr 不可见。GCC 原生校验与 Clang helper 构建均真实拒绝；本轮新 ABI、XCTest、协议请求均为 0 个执行，不能称数学失败或通过。原件保存在 `Docs/Evidence/ComplexMatrixEigen-Compile-faf6645*`。修正仅将两头移到 FLINT 之前，原56参考和18方法不变。

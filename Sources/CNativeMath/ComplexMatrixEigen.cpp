@@ -1,5 +1,7 @@
 #include "AxiomComplexMatrixEigen.h"
 #include "AxiomRationalProjection.h"
+#include <gmp.h>
+#include <mpfr.h>
 #include <flint/flint.h>
 #include <flint/fmpq.h>
 #include <flint/fmpz_vec.h>
@@ -9,8 +11,6 @@
 #include <flint/gr_vec.h>
 #include <flint/qqbar.h>
 #include <flint/acb.h>
-#include <gmp.h>
-#include <mpfr.h>
 #include <algorithm>
 #include <cmath>
 #include <cstdlib>

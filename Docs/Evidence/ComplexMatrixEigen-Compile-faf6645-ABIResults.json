@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 1,
+  "startedAt": "2026-12-31T16:57:09.388850+00:00",
+  "sourceCommit": "faf664564d8b0cdc4d21b0c57b86eb784a17f77c",
+  "sourceFingerprint": "e91d45ac16392ec86bb2a13e4d48e60d8671d12b3caef7f571f3d0aa4ceb6e5d",
+  "worktreeChanges": [],
+  "system": "Linux",
+  "architecture": "x86_64",
+  "sources": {
+    "Sources/CNativeMath/ComplexMatrixEigen.cpp": "adeb10cadab666f52806f3fdd305c66e3d6507ad277c6672f292d24027117c0f",
+    "Sources/CNativeMath/RationalProjection.cpp": "172b477f0bb47a0e604a6dc9cc9aab9bec223f5e2a80fb6242fd9deaeb97632e",
+    "Sources/CNativeMath/NativeStatus.cpp": "afc45f27e10c906420efd2f8e2eae31b78b90cb83a1f5daaab92c4e96d979216",
+    "Sources/CNativeMath/include/AxiomComplexMatrixEigen.h": "2cb79fdadd3e1e7f77aa525cbd68ca41a0fe093c38de54e6af50b4056d32129d",
+    "Sources/CNativeMath/include/AxiomRationalProjection.h": "a2c5b8c563b37473048c7054455b1c93daed14fe2f96b2369ca69ce1a4f8f014",
+    "Sources/CNativeMath/include/AxiomNativeStatus.h": "07922bcdec3fa943157a94c6ce7c1a9ac4e16985299af35f2de56b71b198dd55"
+  },
+  "nativePrefix": "/__w/Axiom/Axiom/.native-math",
+  "nativeLibrarySHA256": {
+    "/__w/Axiom/Axiom/.native-math/lib/libflint.so.24.0.0": "31ab69647558d7471df09860ff952421391318054e00d3a4283ebbc33d6cec3b",
+    "/__w/Axiom/Axiom/.native-math/lib/libgmp.so.10.5.0": "cd8f1748994bb1e85b612c6ddc6f3235fe3f31fb6bc26e596956919f124d06b7",
+    "/__w/Axiom/Axiom/.native-math/lib/libmpfr.so.6.2.2": "d5cf228be8142fd4039527b8b699127614aa15ae83d27bafa5a1ca2f131c00eb"
+  },
+  "results": [],
+  "verificationIssues": [
+    "ValueError: The actual complex algebraic bridge failed to compile"
+  ],
+  "symbols": [
+    "gr_mat_eigenvalues",
+    "gr_mat_nullspace",
+    "gr_mat_rank",
+    "qqbar_get_acb"
+  ],
+  "scope": "Actual product FLINT complex algebraic C ABI, independent fixed characteristic identities, final projection, loaded symbols and failure ownership. No UI/native-app acceptance claim.",
+  "referencePreflight": {
+    "caseCount": 56,
+    "characteristicCertificates": 48,
+    "reference": "Independent rational characteristic identities, algebraic multiplicities, original-bits paired residuals and rounded geometric rank"
+  },
+  "fixtureSHA256": "ba9c5437f20e3f6c4c62b7f1b588bb64fee12e18429797a66540065090862de5",
+  "compiler": {
+    "argv": [
+      "/usr/bin/c++",
+      "-std=c++17",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-O2",
+      "-fPIC",
+      "-shared",
+      "/__w/Axiom/Axiom/Sources/CNativeMath/ComplexMatrixEigen.cpp",
+      "/__w/Axiom/Axiom/Sources/CNativeMath/RationalProjection.cpp",
+      "/__w/Axiom/Axiom/Sources/CNativeMath/NativeStatus.cpp",
+      "-I/__w/Axiom/Axiom/Sources/CNativeMath/include",
+      "-I/__w/Axiom/Axiom/.native-math/include",
+      "-L/__w/Axiom/Axiom/.native-math/lib",
+      "-Wl,-rpath,/__w/Axiom/Axiom/.native-math/lib",
+      "-lflint",
+      "-lmpfr",
+      "-lgmp",
+      "-o",
+      "/__w/Axiom/Axiom/artifacts/complex-matrix-eigen-native/libAxiomComplexMatrixEigen.so"
+    ],
+    "exitCode": 1,
+    "stdout": "",
+    "stderr": "/__w/Axiom/Axiom/Sources/CNativeMath/ComplexMatrixEigen.cpp: In function ‘void {anonymous}::parse(const char*, size_t, fmpq*)’:\n/__w/Axiom/Axiom/Sources/CNativeMath/ComplexMatrixEigen.cpp:128:5: error: ‘fmpq_set_mpq’ was not declared in this scope; did you mean ‘fmpq_set_fmpz’?\n  128 |     fmpq_set_mpq(output, temporary.value);\n      |     ^~~~~~~~~~~~\n      |     fmpq_set_fmpz\n/__w/Axiom/Axiom/Sources/CNativeMath/ComplexMatrixEigen.cpp: In function ‘void {anonymous}::set_double_pair(qqbar_struct*, double, double, gr_ctx_struct*)’:\n/__w/Axiom/Axiom/Sources/CNativeMath/ComplexMatrixEigen.cpp:140:39: error: ‘fmpq_set_mpq’ was not declared in this scope; did you mean ‘fmpq_set_fmpz’?\n  140 |     mpq_set_d(temporary.value, real); fmpq_set_mpq(a.value, temporary.value);\n      |                                       ^~~~~~~~~~~~\n      |                                       fmpq_set_fmpz\n/__w/Axiom/Axiom/Sources/CNativeMath/ComplexMatrixEigen.cpp: In function ‘double {anonymous}::project_real(const qqbar_struct*, uint32_t&)’:\n/__w/Axiom/Axiom/Sources/CNativeMath/ComplexMatrixEigen.cpp:179:13: error: ‘arb_get_interval_mpfr’ was not declared in this scope; did you mean ‘arb_get_interval_arf’?\n  179 |             arb_get_interval_mpfr(enclosure.low, enclosure.high, acb_realref(enclosure.value));\n      |             ^~~~~~~~~~~~~~~~~~~~~\n      |             arb_get_interval_arf\n"
+  },
+  "sourcesAfter": {
+    "Sources/CNativeMath/ComplexMatrixEigen.cpp": "adeb10cadab666f52806f3fdd305c66e3d6507ad277c6672f292d24027117c0f",
+    "Sources/CNativeMath/RationalProjection.cpp": "172b477f0bb47a0e604a6dc9cc9aab9bec223f5e2a80fb6242fd9deaeb97632e",
+    "Sources/CNativeMath/NativeStatus.cpp": "afc45f27e10c906420efd2f8e2eae31b78b90cb83a1f5daaab92c4e96d979216",
+    "Sources/CNativeMath/include/AxiomComplexMatrixEigen.h": "2cb79fdadd3e1e7f77aa525cbd68ca41a0fe093c38de54e6af50b4056d32129d",
+    "Sources/CNativeMath/include/AxiomRationalProjection.h": "a2c5b8c563b37473048c7054455b1c93daed14fe2f96b2369ca69ce1a4f8f014",
+    "Sources/CNativeMath/include/AxiomNativeStatus.h": "07922bcdec3fa943157a94c6ce7c1a9ac4e16985299af35f2de56b71b198dd55"
+  },
+  "nativeLibrarySHA256After": {
+    "/__w/Axiom/Axiom/.native-math/lib/libflint.so.24.0.0": "31ab69647558d7471df09860ff952421391318054e00d3a4283ebbc33d6cec3b",
+    "/__w/Axiom/Axiom/.native-math/lib/libgmp.so.10.5.0": "cd8f1748994bb1e85b612c6ddc6f3235fe3f31fb6bc26e596956919f124d06b7",
+    "/__w/Axiom/Axiom/.native-math/lib/libmpfr.so.6.2.2": "d5cf228be8142fd4039527b8b699127614aa15ae83d27bafa5a1ca2f131c00eb"
+  },
+  "sourceFingerprintAfter": "e91d45ac16392ec86bb2a13e4d48e60d8671d12b3caef7f571f3d0aa4ceb6e5d",
+  "caseCount": 0,
+  "passedCount": 0,
+  "passed": false,
+  "finishedAt": "2026-12-31T16:57:10.243852+00:00"
+}
