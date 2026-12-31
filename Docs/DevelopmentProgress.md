@@ -39,14 +39,15 @@ was for 0548082. Next remove reliance on assertions in the final artifact checks
 verify both delivered archives and their checksums, and continue the native UI.
 No release objects were created.
 
-## Respect Reduce Motion for notebook selection
+## Respect system motion and transparency preferences
 
 Branch `codex/native-motion-20261231`, parent `cc0ff3d9bea66551ced6d7538384d0a7cb4b48f2`, Build 65.
 The only explicit notebook scroll animation now follows the system Reduce Motion
-preference. Source inspection covered all 63 AxiomApp Swift files; it is not a
+preference. Notebook cards use an opaque native text background when Reduce
+Transparency is enabled, without changing mathematical style opacity. Source inspection covered all 63 AxiomApp Swift files; it is not a
 native test result. See [native motion verification](NativeMotion.md).
-Next merge the small WorkspaceView change into the combined source, retain the
-latest window/layout fixes, and run the existing full native checks. Physical
+The equivalent card changes are integrated in e7c24b8 with higher-contrast
+borders. Native tests remain part of the next combined Mac run. Physical
 preference switching remains to be verified. All 358 final acceptances remain
 pending; no tag or release was created.
 
