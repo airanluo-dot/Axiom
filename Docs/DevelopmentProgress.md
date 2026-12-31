@@ -1,5 +1,24 @@
 # Axiom development continuation
 
+## ScopedVerification on `codex/cloud-computation-20261231`, build 64
+
+Parent `638888410f9fc092b22719a55946e8e8c5cf2129`. The source fingerprint is
+`2032bb599583ba9c9737e70e77345f8a343be52361778cbfa84471d9abae8124`. [Results and commands](Evidence/Cloud-ScopedVerification.json)
+and [raw outputs](Evidence/Cloud-ScopedVerification.zip) are from Linux before the push.
+
+The matrix-specific checkout failure was reproduced with foreign ownership and corrected using command-local trust for only the actual checkout. The original Mac raster ZIP is now archived and validated offline, including all four hashes, the identified host and the 27 input point IDs, indices and coordinates. No extra native execution is attributed to this replay.
+
+The [new focused Linux job](https://github.com/airanluo-dot/Axiom/actions/runs/52918193192/job/163831710043)
+passed all six matrix XCTest and 124 CLI and MCP cases each. Its source is
+47d098e. The [isolated Mac run](https://github.com/airanluo-dot/Axiom/actions/runs/52917415544/job/163829189023)
+used bb3dc58. [Original archive](Evidence/NativeRaster-bb3dc585.zip).
+[PR 1 on 3e569da](https://github.com/airanluo-dot/Axiom/actions/runs/52914142268/job/163818420291)
+passed test compilation, native math and documents, raster, real helper suites,
+relocation, packaged recognition and independent handwriting diagnostics. Its
+student XCUITest is running. Verify final receipts before changing native
+coverage. Next retest the selected and returned radian values in 5762528
+and the discrete distributions in 3749dfc.
+
 ## ElementaryGraphs on `codex/cloud-computation-20261231`, build 64
 
 Parent `d5449b742acfb1978ccf52115c8a36a862aa8496`. The source fingerprint is
@@ -75,11 +94,23 @@ uses 3e569da. Next integrate fcd7c08 with its four additional matrix
 boundaries, then handle elementary domain boundaries including trigonometric
 poles. No physical acceptance or release.
 
+## Recorded native isolation result and focused setup failure
+
+Source `bb3dc585614c22c0341169167431c915c8ed932b` passed the real ARM64/macOS 27.0.1 isolated raster job [52917415544 / 163829189023](https://github.com/airanluo-dot/Axiom/actions/runs/52917415544/job/163829189023). Exactly one completed case and all 27 original pen points were checked. The PNG hash remains `cd9fd60b087c08c0a7268d535fd992236914e668d6838d38ca3de5af634c878f`. See [results](Evidence/NativeRaster-bb3dc585-Results.json) and [original log](Evidence/NativeRaster-bb3dc585.log). This is only pen conversion/rasterization, not model inference or UI acceptance.
+
+The matrix focus at `a6e9daae000de9909dd763c98edd435a557947da` completed dependency and metadata checks but failed at Git baseline identification with exit 129 before any Swift test or protocol request. Its [original failure record](Evidence/MatrixBoundary-FirstSetupFailure.json) and [complete log](Evidence/MatrixBoundary-FirstSetupFailure.log) are retained. The next run explicitly identifies and trusts only this authorized checkout, checks the exact GitHub SHA before building, and retains the full baseline comparison. It does not relax a mathematical check.
+
+
 ## Parallel native isolation at a6e9daa, prior to integration
 
 Branch `codex/native-diagnostics-20261231` merges the current cloud radian work
 `ceb1e0d21d454c42c8258e245cca245c59621ca6` with boundary-check commit
 `fcd7c0898d46b99d2286c3922c1d7644c1a03c62`. No product source is replaced.
+
+A dedicated native focus workflow runs the changed command on the existing
+`xcode-27` runner, copies the byte-verified original pen samples, and retains
+PNG, native drawing, pixel registration, xUnit and host receipts. It does not
+prepare or run a formula model. Its result is pending at this commit.
 
 The independent native raster command now selects and builds only
 `AxiomRecognitionTests`. Its new XML gate requires the one actual completed

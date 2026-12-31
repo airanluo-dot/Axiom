@@ -1,0 +1,441 @@
+﻿2026-12-31T06:39:44.7151180Z Current runner version: '2.338.2'
+2026-12-31T06:39:44.7165380Z ##[group]Runner Image Provisioner
+2026-12-31T06:39:44.7165890Z Hosted Compute Agent
+2026-12-31T06:39:44.7166250Z Version: 20261207.648
+2026-12-31T06:39:44.7166660Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+2026-12-31T06:39:44.7167120Z Build Date: 2026-12-07T12:11:09Z
+2026-12-31T06:39:44.7167570Z Worker ID: {e49e50a0-1ece-4b29-8c29-78d6a0c4aa26}
+2026-12-31T06:39:44.7168030Z Region: westus
+2026-12-31T06:39:44.7168400Z Cloud: MacCloud
+2026-12-31T06:39:44.7168760Z ##[endgroup]
+2026-12-31T06:39:44.7169630Z ##[group]Operating System
+2026-12-31T06:39:44.7170020Z macOS
+2026-12-31T06:39:44.7170360Z 27.0.1
+2026-12-31T06:39:44.7170680Z 26A434
+2026-12-31T06:39:44.7171020Z ##[endgroup]
+2026-12-31T06:39:44.7171570Z ##[group]Runner Image
+2026-12-31T06:39:44.7172030Z Image: xcode-27-arm64
+2026-12-31T06:39:44.7172490Z Version: 20261216.0451.1
+2026-12-31T06:39:44.7173380Z Included Software: https://github.com/actions/runner-images/blob/xcode-27-arm64/20261216.0451/images/macos/xcode-27-arm64-Readme.md
+2026-12-31T06:39:44.7174500Z Image Release: https://github.com/actions/runner-images/releases/tag/xcode-27-arm64%2F20261216.0451
+2026-12-31T06:39:44.7175150Z ##[endgroup]
+2026-12-31T06:39:44.7175890Z ##[group]GITHUB_TOKEN Permissions
+2026-12-31T06:39:44.7176930Z Contents: read
+2026-12-31T06:39:44.7177310Z Metadata: read
+2026-12-31T06:39:44.7177680Z ##[endgroup]
+2026-12-31T06:39:44.7178990Z Secret source: Actions
+2026-12-31T06:39:44.7179570Z Cache mode: write
+2026-12-31T06:39:44.7180010Z Prepare workflow directory
+2026-12-31T06:39:44.7446140Z Prepare all required actions
+2026-12-31T06:39:44.7495350Z Getting action download info
+2026-12-31T06:39:45.1356480Z Download action repository 'actions/checkout@11d5960a326750d5838078e36cf38b85af677262' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-31T06:39:45.3532240Z Download action repository 'actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830' (SHA:0057852bfaa89a56745cba8c7296529d2fc39830)
+2026-12-31T06:39:45.4572920Z Download action repository 'actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-31T06:39:45.6313140Z Complete job name: raster
+2026-12-31T06:39:45.6813610Z ##[group]Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+2026-12-31T06:39:45.6814260Z with:
+2026-12-31T06:39:45.6814580Z   repository: airanluo-dot/Axiom
+2026-12-31T06:39:45.6817100Z   token: ***
+2026-12-31T06:39:45.6817410Z   ssh-strict: true
+2026-12-31T06:39:45.6817720Z   ssh-user: git
+2026-12-31T06:39:45.6818040Z   persist-credentials: true
+2026-12-31T06:39:45.6818440Z   clean: true
+2026-12-31T06:39:45.6818760Z   sparse-checkout-cone-mode: true
+2026-12-31T06:39:45.6819130Z   fetch-depth: 1
+2026-12-31T06:39:45.6819430Z   fetch-tags: false
+2026-12-31T06:39:45.6819750Z   show-progress: true
+2026-12-31T06:39:45.6820070Z   lfs: false
+2026-12-31T06:39:45.6820360Z   submodules: false
+2026-12-31T06:39:45.6820680Z   set-safe-directory: true
+2026-12-31T06:39:45.6821040Z   allow-unsafe-pr-checkout: false
+2026-12-31T06:39:45.6821560Z env:
+2026-12-31T06:39:45.6821860Z   AXIOM_RECOGNITION_DIAGNOSTICS: 1
+2026-12-31T06:39:45.6822380Z   AXIOM_FORMULA_FIXTURE_DIRECTORY: artifacts/native-raster-focus/fixtures
+2026-12-31T06:39:45.6822990Z   AXIOM_FORMULA_RESULT_OUTPUT: artifacts/native-raster-focus/output
+2026-12-31T06:39:45.6823470Z ##[endgroup]
+2026-12-31T06:39:45.8943850Z Syncing repository: airanluo-dot/Axiom
+2026-12-31T06:39:45.8945620Z ##[group]Getting Git version info
+2026-12-31T06:39:45.8946370Z Working directory is '/Users/runner/work/Axiom/Axiom'
+2026-12-31T06:39:45.8947420Z [command]/opt/homebrew/bin/git version
+2026-12-31T06:39:45.9467570Z git version 2.56.1
+2026-12-31T06:39:45.9478840Z ##[endgroup]
+2026-12-31T06:39:45.9485510Z Copying '/Users/runner/.gitconfig' to '/Users/runner/work/_temp/522d34a6-c052-4351-9fc6-a9a9b6b60e1b/.gitconfig'
+2026-12-31T06:39:45.9494160Z Temporarily overriding HOME='/Users/runner/work/_temp/522d34a6-c052-4351-9fc6-a9a9b6b60e1b' before making global git config changes
+2026-12-31T06:39:45.9495910Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-31T06:39:45.9497290Z [command]/opt/homebrew/bin/git config --global --add safe.directory /Users/runner/work/Axiom/Axiom
+2026-12-31T06:39:45.9607380Z Deleting the contents of '/Users/runner/work/Axiom/Axiom'
+2026-12-31T06:39:45.9610850Z ##[group]Initializing the repository
+2026-12-31T06:39:45.9614700Z [command]/opt/homebrew/bin/git init /Users/runner/work/Axiom/Axiom
+2026-12-31T06:39:45.9815680Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-31T06:39:45.9816460Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-31T06:39:45.9817160Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-31T06:39:45.9817790Z hint: call:
+2026-12-31T06:39:45.9818150Z hint:
+2026-12-31T06:39:45.9818680Z hint: 	git config --global init.defaultBranch <name>
+2026-12-31T06:39:45.9820180Z hint:
+2026-12-31T06:39:45.9820710Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-31T06:39:45.9821720Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-31T06:39:45.9822300Z hint:
+2026-12-31T06:39:45.9822710Z hint: 	git branch -m <name>
+2026-12-31T06:39:45.9823150Z hint:
+2026-12-31T06:39:45.9823670Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-31T06:39:45.9824730Z Initialized empty Git repository in /Users/runner/work/Axiom/Axiom/.git/
+2026-12-31T06:39:45.9832800Z [command]/opt/homebrew/bin/git remote add origin https://github.com/airanluo-dot/Axiom
+2026-12-31T06:39:45.9909730Z ##[endgroup]
+2026-12-31T06:39:45.9910330Z ##[group]Disabling automatic garbage collection
+2026-12-31T06:39:45.9912680Z [command]/opt/homebrew/bin/git config --local gc.auto 0
+2026-12-31T06:39:45.9986670Z ##[endgroup]
+2026-12-31T06:39:45.9988180Z ##[group]Setting up auth
+2026-12-31T06:39:45.9990880Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-31T06:39:46.0056030Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-31T06:39:46.0965020Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-31T06:39:46.1038580Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-31T06:39:46.1873370Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-31T06:39:46.1938510Z [command]/opt/homebrew/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-31T06:39:46.2765670Z [command]/opt/homebrew/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-31T06:39:46.2835170Z ##[endgroup]
+2026-12-31T06:39:46.2835890Z ##[group]Fetching the repository
+2026-12-31T06:39:46.2840910Z [command]/opt/homebrew/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +bb3dc585614c22c0341169167431c915c8ed932b:refs/remotes/origin/codex/native-diagnostics-20261231
+2026-12-31T06:39:49.0378750Z From https://github.com/airanluo-dot/Axiom
+2026-12-31T06:39:49.0380050Z  * [new ref]         bb3dc585614c22c0341169167431c915c8ed932b -> origin/codex/native-diagnostics-20261231
+2026-12-31T06:39:49.0382770Z ##[endgroup]
+2026-12-31T06:39:49.0383550Z ##[group]Determining the checkout info
+2026-12-31T06:39:49.0384470Z ##[endgroup]
+2026-12-31T06:39:49.0386520Z [command]/opt/homebrew/bin/git sparse-checkout disable
+2026-12-31T06:39:49.0461460Z [command]/opt/homebrew/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-31T06:39:49.0529760Z ##[group]Checking out the ref
+2026-12-31T06:39:49.0532700Z [command]/opt/homebrew/bin/git checkout --progress --force -B codex/native-diagnostics-20261231 refs/remotes/origin/codex/native-diagnostics-20261231
+2026-12-31T06:39:49.2825720Z Switched to a new branch 'codex/native-diagnostics-20261231'
+2026-12-31T06:39:49.2830180Z branch 'codex/native-diagnostics-20261231' set up to track 'origin/codex/native-diagnostics-20261231'.
+2026-12-31T06:39:49.2841330Z ##[endgroup]
+2026-12-31T06:39:49.2992690Z [command]/opt/homebrew/bin/git log -1 --format=%H
+2026-12-31T06:39:49.3091270Z bb3dc585614c22c0341169167431c915c8ed932b
+2026-12-31T06:39:49.4447320Z ##[group]Run actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
+2026-12-31T06:39:49.4449240Z with:
+2026-12-31T06:39:49.4450000Z   path: .native-math
+2026-12-31T06:39:49.4451570Z   key: native-math-macOS-ARM64-a3f795c3e91860583b3e050e517304f001ba7742c7d2b080f912d502bf4ce495
+2026-12-31T06:39:49.4453380Z   enableCrossOsArchive: false
+2026-12-31T06:39:49.4454290Z   fail-on-cache-miss: false
+2026-12-31T06:39:49.4455230Z   lookup-only: false
+2026-12-31T06:39:49.4455980Z env:
+2026-12-31T06:39:49.4456670Z   AXIOM_RECOGNITION_DIAGNOSTICS: 1
+2026-12-31T06:39:49.4457810Z   AXIOM_FORMULA_FIXTURE_DIRECTORY: artifacts/native-raster-focus/fixtures
+2026-12-31T06:39:49.4459300Z   AXIOM_FORMULA_RESULT_OUTPUT: artifacts/native-raster-focus/output
+2026-12-31T06:39:49.4460470Z ##[endgroup]
+2026-12-31T06:39:49.5558610Z (node:1200) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-31T06:39:49.5561350Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-31T06:39:49.7155560Z Cache hit for: native-math-macOS-ARM64-a3f795c3e91860583b3e050e517304f001ba7742c7d2b080f912d502bf4ce495
+2026-12-31T06:39:49.7216980Z (node:1200) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-31T06:39:50.8769250Z Received 64053427 of 64053427 (100.0%), 60.3 MBs/sec
+2026-12-31T06:39:50.8779500Z Cache Size: ~61 MB (64053427 B)
+2026-12-31T06:39:50.8853730Z [command]/opt/homebrew/bin/gtar -xf /Users/runner/work/_temp/cb886c00-f4c2-4e94-bf45-48c31bed1f4c/cache.tzst -P -C /Users/runner/work/Axiom/Axiom --delay-directory-restore --use-compress-program unzstd
+2026-12-31T06:39:56.4640220Z Cache restored successfully
+2026-12-31T06:39:56.4769770Z Cache restored from key: native-math-macOS-ARM64-a3f795c3e91860583b3e050e517304f001ba7742c7d2b080f912d502bf4ce495
+2026-12-31T06:39:56.4950080Z ##[group]Run mkdir -p artifacts/native-raster-focus/fixtures artifacts/native-raster-focus/output artifacts/native-crashes
+2026-12-31T06:39:56.4951160Z [36;1mmkdir -p artifacts/native-raster-focus/fixtures artifacts/native-raster-focus/output artifacts/native-crashes[0m
+2026-12-31T06:39:56.4951730Z [36;1mtouch artifacts/native-crashes/job-start[0m
+2026-12-31T06:39:56.4952030Z [36;1muname -m[0m
+2026-12-31T06:39:56.4952270Z [36;1msw_vers[0m
+2026-12-31T06:39:56.4952600Z [36;1mxcodebuild -version[0m
+2026-12-31T06:39:56.4952940Z [36;1mxcrun --sdk macosx --show-sdk-version[0m
+2026-12-31T06:39:56.4953260Z [36;1mswift --version[0m
+2026-12-31T06:39:56.4953640Z [36;1mpython3 script/build_native_math.py --check[0m
+2026-12-31T06:39:56.4954000Z [36;1mpython3 script/verify_swiftmath.py[0m
+2026-12-31T06:39:56.4954360Z [36;1mpython3 script/version.py[0m
+2026-12-31T06:39:56.4954660Z [36;1mpython3 script/check_repository.py[0m
+2026-12-31T06:39:56.4955250Z [36;1mpython3 - <<'PY'[0m
+2026-12-31T06:39:56.4955580Z [36;1mfrom pathlib import Path[0m
+2026-12-31T06:39:56.4955860Z [36;1mimport hashlib[0m
+2026-12-31T06:39:56.4956370Z [36;1mdata = Path("Docs/ValidationCases/HandwritingFraction.strokes.json").read_bytes()[0m
+2026-12-31T06:39:56.4957120Z [36;1mif hashlib.sha256(data).hexdigest() != "1d6d0394b290b6b5e860cea7f7425f8660e895dbd5059a88e54a4dd6ccfbeebf":[0m
+2026-12-31T06:39:56.4958080Z [36;1m    raise RuntimeError("Original pen sample bytes changed")[0m
+2026-12-31T06:39:56.4958690Z [36;1mPath("artifacts/native-raster-focus/fixtures/handwriting-fraction.strokes.json").write_bytes(data)[0m
+2026-12-31T06:39:56.4959160Z [36;1mPY[0m
+2026-12-31T06:39:56.5014490Z shell: /bin/bash -e {0}
+2026-12-31T06:39:56.5014880Z env:
+2026-12-31T06:39:56.5015200Z   AXIOM_RECOGNITION_DIAGNOSTICS: 1
+2026-12-31T06:39:56.5015650Z   AXIOM_FORMULA_FIXTURE_DIRECTORY: artifacts/native-raster-focus/fixtures
+2026-12-31T06:39:56.5016260Z   AXIOM_FORMULA_RESULT_OUTPUT: artifacts/native-raster-focus/output
+2026-12-31T06:39:56.5016710Z ##[endgroup]
+2026-12-31T06:39:56.5456870Z arm64
+2026-12-31T06:39:56.5546330Z ProductName:		macOS
+2026-12-31T06:39:56.5547520Z ProductVersion:		27.0.1
+2026-12-31T06:39:56.5547760Z BuildVersion:		26A434
+2026-12-31T06:39:56.6412730Z Xcode 27.1
+2026-12-31T06:39:56.6413160Z Build version 27A9275
+2026-12-31T06:39:58.5587450Z 27.0
+2026-12-31T06:40:00.0665040Z Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)
+2026-12-31T06:40:00.0665480Z Target: arm64-apple-macosx27.0.0
+2026-12-31T06:40:02.5049190Z Locked native math dependencies already built and verified.
+2026-12-31T06:40:02.6813890Z SwiftMath 1.8.1: verified 42 pinned source/resource files, 2 reversible local patches and original source hashes
+2026-12-31T06:40:02.7429960Z {"major": 0, "minor": 1, "patch": 0, "prerelease": ["beta", "1"], "build": 64, "product": "Axiom", "marketing": "0.1.0", "semver": "0.1.0-beta.1", "tag": "v0.1.0-beta.1", "title": "Axiom 0.1.0 Beta 1", "channel": "beta"}
+2026-12-31T06:40:02.9089640Z SwiftMath 1.8.1: verified 42 pinned source/resource files, 2 reversible local patches and original source hashes
+2026-12-31T06:40:02.9091330Z Repository metadata valid; 358 requirements recorded for v0.1.0-beta.1. This is not functional acceptance.
+2026-12-31T06:40:02.9416720Z swift-driver version: 1.168.6 
+2026-12-31T06:40:02.9483610Z ##[group]Run set -o pipefail
+2026-12-31T06:40:02.9483850Z [36;1mset -o pipefail[0m
+2026-12-31T06:40:02.9484960Z [36;1mpython3 script/native_swift_test.py --test-product AxiomRecognitionTests --filter nativeHandwritingRasterizationRetainsSourceCoordinateOrientation --xunit-output artifacts/native-raster-focus/raster-tests.xml 2>&1 | tee artifacts/native-raster-focus/raster-tests.log[0m
+2026-12-31T06:40:02.9520470Z shell: /bin/bash -e {0}
+2026-12-31T06:40:02.9520660Z env:
+2026-12-31T06:40:02.9520840Z   AXIOM_RECOGNITION_DIAGNOSTICS: 1
+2026-12-31T06:40:02.9521200Z   AXIOM_FORMULA_FIXTURE_DIRECTORY: artifacts/native-raster-focus/fixtures
+2026-12-31T06:40:02.9521590Z   AXIOM_FORMULA_RESULT_OUTPUT: artifacts/native-raster-focus/output
+2026-12-31T06:40:02.9521870Z ##[endgroup]
+2026-12-31T06:40:04.5544990Z Native Swift test host evidence: /Users/runner/work/Axiom/Axiom/artifacts/native-test-host/20261231T064003.020415Z
+2026-12-31T06:40:41.4979930Z Building for debugging...
+2026-12-31T06:40:41.4982240Z [Constructing description]
+2026-12-31T06:40:41.6084620Z [Planning 1 / 124]
+2026-12-31T06:40:41.9500710Z [Planning deferred tasks]
+2026-12-31T06:40:51.8717820Z [36 / 80]
+2026-12-31T06:40:53.4289220Z [40 / 81] CNativeMath
+2026-12-31T06:40:53.5963510Z [41 / 120]
+2026-12-31T06:40:53.7463170Z [43 / 120]
+2026-12-31T06:40:53.8749040Z [47 / 120]
+2026-12-31T06:40:53.9955330Z [51 / 120] CNativeMath
+2026-12-31T06:40:54.3778700Z [53 / 120] CNativeMath
+2026-12-31T06:40:54.5048790Z [54 / 120]
+2026-12-31T06:40:54.6479410Z [55 / 120]
+2026-12-31T06:40:54.7746100Z [57 / 120]
+2026-12-31T06:40:54.9122440Z [60 / 120]
+2026-12-31T06:40:55.0270000Z [64 / 120] CNativeMath
+2026-12-31T06:40:55.1473280Z [66 / 120]
+2026-12-31T06:40:55.5654770Z [67 / 120] CNativeMath
+2026-12-31T06:40:55.8313340Z [68 / 120] CNativeMath
+2026-12-31T06:40:56.0425390Z [70 / 120]
+2026-12-31T06:40:56.1529740Z [75 / 127]
+2026-12-31T06:40:56.2843600Z [80 / 127]
+2026-12-31T06:40:56.4059360Z [84 / 127] CNativeMath
+2026-12-31T06:40:56.5438170Z [86 / 127]
+2026-12-31T06:40:56.6898040Z [89 / 127]
+2026-12-31T06:40:57.2522110Z [91 / 127]
+2026-12-31T06:40:57.6944650Z [92 / 127]
+2026-12-31T06:40:59.1124160Z [96 / 127] AxiomMath
+2026-12-31T06:41:07.9622390Z [97 / 127] AxiomMath
+2026-12-31T06:41:08.0918240Z [98 / 127] AxiomMath
+2026-12-31T06:41:09.4227740Z [103 / 128] AxiomMath
+2026-12-31T06:41:09.5207270Z [104 / 128] AxiomMath
+2026-12-31T06:41:09.6246390Z [105 / 128] AxiomMath
+2026-12-31T06:41:09.9263040Z [105 / 128] AxiomRecognition
+2026-12-31T06:41:10.1283070Z [109 / 185]
+2026-12-31T06:41:10.2982150Z [113 / 185]
+2026-12-31T06:41:10.4500470Z [117 / 185]
+2026-12-31T06:41:10.6420220Z [122 / 185]
+2026-12-31T06:41:10.7663340Z [125 / 185]
+2026-12-31T06:41:10.8765960Z [129 / 185]
+2026-12-31T06:41:11.0310490Z [131 / 185]
+2026-12-31T06:41:11.2354470Z [133 / 185]
+2026-12-31T06:41:11.3516200Z [136 / 185]
+2026-12-31T06:41:11.5665580Z [138 / 185]
+2026-12-31T06:41:11.6706050Z [141 / 185]
+2026-12-31T06:41:11.7810060Z [143 / 185]
+2026-12-31T06:41:11.9407020Z [145 / 185]
+2026-12-31T06:41:12.1811380Z [148 / 185]
+2026-12-31T06:41:12.3254380Z [150 / 185]
+2026-12-31T06:41:12.4387100Z [152 / 185]
+2026-12-31T06:41:13.3897420Z [153 / 185]
+2026-12-31T06:41:13.5763030Z [155 / 185]
+2026-12-31T06:41:14.7170940Z [156 / 185]
+2026-12-31T06:41:17.4227260Z [157 / 185]
+2026-12-31T06:41:17.7848760Z [158 / 185]
+2026-12-31T06:41:18.4836270Z [162 / 185] AxiomRecognition
+2026-12-31T06:41:22.1106930Z [163 / 185] AxiomRecognition
+2026-12-31T06:41:22.2156620Z [170 / 185] AxiomRecognitionTests-product
+2026-12-31T06:41:22.4934870Z [170 / 185] AxiomRecognition
+2026-12-31T06:41:22.7330570Z [175 / 186] AxiomRecognitionTests-product
+2026-12-31T06:41:23.8109220Z [177 / 197]
+2026-12-31T06:41:23.9277120Z [179 / 197]
+2026-12-31T06:41:24.0692420Z [180 / 197]
+2026-12-31T06:41:24.1892580Z [182 / 197]
+2026-12-31T06:41:25.0316310Z [186 / 197] AxiomRecognitionTests-product
+2026-12-31T06:41:32.4919200Z [187 / 197] AxiomRecognitionTests-product
+2026-12-31T06:41:32.6172610Z [188 / 197] AxiomRecognitionTests-product
+2026-12-31T06:41:32.6870930Z [191 / 197] AxiomRecognitionTests-product
+2026-12-31T06:41:38.0996150Z [193 / 197] AxiomRecognitionTests-product
+2026-12-31T06:41:38.2676600Z [195 / 197] AxiomRecognitionTests-product
+2026-12-31T06:41:38.4182510Z Build complete! (57.32 sec)
+2026-12-31T06:41:40.6946790Z AXIOM_NATIVE_TEST_HOST bundleIdentifier=io.github.airanluo-dot.Axiom.native-test-host processID=3355
+2026-12-31T06:41:40.6950230Z ◇ Test run started.
+2026-12-31T06:41:40.6951240Z ↳ Testing Library Version: 2084
+2026-12-31T06:41:40.6951650Z ↳ Target Platform: arm64e-apple-macos14.0
+2026-12-31T06:41:40.6952440Z ◇ Test nativeHandwritingRasterizationRetainsSourceCoordinateOrientation() started.
+2026-12-31T06:41:40.6953810Z AXIOM_RECOGNITION_TRACE {"processID":3355,"details":{},"state":"begin","mainThread":true,"uptimeSeconds":177.55808045833334,"mainBundleIdentifier":"io.github.airanluo-dot.Axiom.native-test-host","stage":"drawing.native"}
+2026-12-31T06:41:40.6955950Z AXIOM_RECOGNITION_TRACE {"processID":3355,"details":{"bundleIdentifier":"io.github.airanluo-dot.Axiom.native-test-host"},"state":"observed","mainBundleIdentifier":"io.github.airanluo-dot.Axiom.native-test-host","uptimeSeconds":177.55940620833334,"mainThread":true,"stage":"pencilkit.host"}
+2026-12-31T06:41:40.6958750Z AXIOM_RECOGNITION_TRACE {"processID":3355,"details":{},"state":"begin","mainThread":true,"uptimeSeconds":177.55947350000002,"mainBundleIdentifier":"io.github.airanluo-dot.Axiom.native-test-host","stage":"pencilkit.ink"}
+2026-12-31T06:41:40.6962760Z AXIOM_RECOGNITION_TRACE {"processID":3355,"mainThread":true,"mainBundleIdentifier":"io.github.airanluo-dot.Axiom.native-test-host","state":"end","details":{},"uptimeSeconds":177.57758354166668,"stage":"pencilkit.ink"}
+2026-12-31T06:41:40.6966480Z AXIOM_RECOGNITION_TRACE {"state":"begin","uptimeSeconds":177.57783108333334,"mainThread":true,"details":{"points":"12"},"processID":3355,"stage":"pencilkit.path","mainBundleIdentifier":"io.github.airanluo-dot.Axiom.native-test-host"}
+2026-12-31T06:41:40.6974340Z AXIOM_RECOGNITION_TRACE {"state":"end","uptimeSeconds":177.578868875,"mainThread":true,"details":{},"processID":3355,"stage":"pencilkit.path","mainBundleIdentifier":"io.github.airanluo-dot.Axiom.native-test-host"}
+2026-12-31T06:41:40.6982630Z AXIOM_RECOGNITION_TRACE {"state":"begin","uptimeSeconds":177.57889791666668,"mainThread":true,"details":{},"processID":3355,"stage":"pencilkit.stroke","mainBundleIdentifier":"io.github.airanluo-dot.Axiom.native-test-host"}
+2026-12-31T06:41:40.6986210Z AXIOM_RECOGNITION_TRACE {"state":"end","mainThread":true,"processID":3355,"stage":"pencilkit.stroke","uptimeSeconds":177.57901316666667,"details":{},"mainBundleIdentifier":"io.github.airanluo-dot.Axiom.native-test-host"}
+2026-12-31T06:41:40.6990440Z AXIOM_RECOGNITION_TRACE {"state":"begin","mainThread":true,"processID":3355,"stage":"pencilkit.path","uptimeSeconds":177.57903875000002,"details":{"points":"2"},"mainBundleIdentifier":"io.github.airanluo-dot.Axiom.native-test-host"}
+2026-12-31T06:41:40.6995390Z AXIOM_RECOGNITION_TRACE {"state":"end","mainThread":true,"processID":3355,"stage":"pencilkit.path","uptimeSeconds":177.57907495833334,"details":{},"mainBundleIdentifier":"io.github.airanluo-dot.Axiom.native-test-host"}
+2026-12-31T06:41:40.6999350Z AXIOM_RECOGNITION_TRACE {"state":"begin","mainThread":true,"processID":3355,"stage":"pencilkit.stroke","uptimeSeconds":177.5790905416667,"details":{},"mainBundleIdentifier":"io.github.airanluo-dot.Axiom.native-test-host"}
+2026-12-31T06:41:40.7003440Z AXIOM_RECOGNITION_TRACE {"state":"end","mainThread":true,"processID":3355,"stage":"pencilkit.stroke","uptimeSeconds":177.57910916666668,"details":{},"mainBundleIdentifier":"io.github.airanluo-dot.Axiom.native-test-host"}
+2026-12-31T06:41:40.7006890Z AXIOM_RECOGNITION_TRACE {"state":"begin","mainThread":true,"processID":3355,"stage":"pencilkit.path","uptimeSeconds":177.5791245416667,"details":{"points":"13"},"mainBundleIdentifier":"io.github.airanluo-dot.Axiom.native-test-host"}
+2026-12-31T06:41:40.7012140Z AXIOM_RECOGNITION_TRACE {"state":"end","mainThread":true,"processID":3355,"stage":"pencilkit.path","uptimeSeconds":177.57917170833335,"details":{},"mainBundleIdentifier":"io.github.airanluo-dot.Axiom.native-test-host"}
+2026-12-31T06:41:40.7013700Z AXIOM_RECOGNITION_TRACE {"state":"begin","mainThread":true,"processID":3355,"stage":"pencilkit.stroke","uptimeSeconds":177.579185875,"details":{},"mainBundleIdentifier":"io.github.airanluo-dot.Axiom.native-test-host"}
+2026-12-31T06:41:40.7015260Z AXIOM_RECOGNITION_TRACE {"state":"end","mainThread":true,"processID":3355,"stage":"pencilkit.stroke","uptimeSeconds":177.57921054166667,"details":{},"mainBundleIdentifier":"io.github.airanluo-dot.Axiom.native-test-host"}
+2026-12-31T06:41:40.7016820Z AXIOM_RECOGNITION_TRACE {"state":"end","mainThread":true,"processID":3355,"stage":"drawing.native","uptimeSeconds":177.5804681666667,"details":{},"mainBundleIdentifier":"io.github.airanluo-dot.Axiom.native-test-host"}
+2026-12-31T06:41:40.7018150Z AXIOM_RECOGNITION_TRACE {"state":"begin","mainThread":true,"processID":3355,"stage":"drawing.archive","uptimeSeconds":177.5804909166667,"details":{},"mainBundleIdentifier":"io.github.airanluo-dot.Axiom.native-test-host"}
+2026-12-31T06:41:40.7019470Z AXIOM_RECOGNITION_TRACE {"state":"end","mainThread":true,"processID":3355,"stage":"drawing.archive","uptimeSeconds":177.582555375,"details":{"bytes":"1698"},"mainBundleIdentifier":"io.github.airanluo-dot.Axiom.native-test-host"}
+2026-12-31T06:41:40.7020930Z AXIOM_RECOGNITION_TRACE {"state":"begin","mainThread":true,"processID":3355,"stage":"drawing.bounds","uptimeSeconds":177.58259791666669,"details":{},"mainBundleIdentifier":"io.github.airanluo-dot.Axiom.native-test-host"}
+2026-12-31T06:41:40.7022390Z AXIOM_RECOGNITION_TRACE {"state":"end","mainThread":true,"processID":3355,"stage":"drawing.bounds","uptimeSeconds":177.582636,"details":{},"mainBundleIdentifier":"io.github.airanluo-dot.Axiom.native-test-host"}
+2026-12-31T06:41:40.7023920Z AXIOM_RECOGNITION_TRACE {"state":"begin","mainThread":true,"processID":3355,"stage":"drawing.bitmap","uptimeSeconds":177.58272195833334,"details":{"width":"304","height":"452"},"mainBundleIdentifier":"io.github.airanluo-dot.Axiom.native-test-host"}
+2026-12-31T06:41:40.7026110Z AXIOM_RECOGNITION_TRACE {"state":"end","mainThread":true,"processID":3355,"stage":"drawing.bitmap","uptimeSeconds":177.58283745833333,"details":{},"mainBundleIdentifier":"io.github.airanluo-dot.Axiom.native-test-host"}
+2026-12-31T06:41:40.7027500Z AXIOM_RECOGNITION_TRACE {"state":"begin","mainThread":true,"processID":3355,"stage":"drawing.render","uptimeSeconds":177.58301350000002,"details":{},"mainBundleIdentifier":"io.github.airanluo-dot.Axiom.native-test-host"}
+2026-12-31T06:41:40.7028880Z AXIOM_RECOGNITION_TRACE {"state":"end","mainThread":true,"processID":3355,"stage":"drawing.render","uptimeSeconds":178.290517375,"details":{},"mainBundleIdentifier":"io.github.airanluo-dot.Axiom.native-test-host"}
+2026-12-31T06:41:40.7030230Z AXIOM_RECOGNITION_TRACE {"state":"begin","mainThread":true,"processID":3355,"stage":"drawing.png","uptimeSeconds":178.29081429166666,"details":{},"mainBundleIdentifier":"io.github.airanluo-dot.Axiom.native-test-host"}
+2026-12-31T06:41:40.7031870Z AXIOM_RECOGNITION_TRACE {"state":"end","mainThread":true,"processID":3355,"stage":"drawing.png","uptimeSeconds":178.29654466666668,"details":{"bytes":"8945"},"mainBundleIdentifier":"io.github.airanluo-dot.Axiom.native-test-host"}
+2026-12-31T06:41:40.7036830Z AXIOM_RECOGNITION_TRACE {"state":"begin","mainThread":true,"processID":3355,"stage":"drawing.canonical-source","uptimeSeconds":178.29662079166667,"details":{},"mainBundleIdentifier":"io.github.airanluo-dot.Axiom.native-test-host"}
+2026-12-31T06:41:40.7040530Z AXIOM_RECOGNITION_TRACE {"state":"end","mainThread":true,"processID":3355,"stage":"drawing.canonical-source","uptimeSeconds":178.29687354166668,"details":{},"mainBundleIdentifier":"io.github.airanluo-dot.Axiom.native-test-host"}
+2026-12-31T06:41:40.7045680Z AXIOM_RECOGNITION_TRACE {"state":"begin","mainThread":false,"processID":3355,"stage":"test.drawing-pixel-readback","uptimeSeconds":178.30027650000002,"details":{},"mainBundleIdentifier":"io.github.airanluo-dot.Axiom.native-test-host"}
+2026-12-31T06:41:40.7049570Z AXIOM_RECOGNITION_TRACE {"state":"end","mainThread":false,"processID":3355,"stage":"test.drawing-pixel-readback","uptimeSeconds":178.3324501666667,"details":{},"mainBundleIdentifier":"io.github.airanluo-dot.Axiom.native-test-host"}
+2026-12-31T06:41:40.7053030Z ✔ Test nativeHandwritingRasterizationRetainsSourceCoordinateOrientation() passed after 0.778 seconds.
+2026-12-31T06:41:40.7054840Z ✔ Test run with 1 test in 0 suites passed after 0.778 seconds.
+2026-12-31T06:41:40.7561960Z ##[group]Run set -o pipefail
+2026-12-31T06:41:40.7562510Z [36;1mset -o pipefail[0m
+2026-12-31T06:41:40.7563350Z [36;1mpython3 script/check_native_raster_xunit.py artifacts/native-raster-focus/raster-tests-swift-testing.xml | tee artifacts/native-raster-focus/RasterXUnitGate.json[0m
+2026-12-31T06:41:40.7564130Z [36;1mpython3 - <<'PY'[0m
+2026-12-31T06:41:40.7564640Z [36;1mfrom pathlib import Path[0m
+2026-12-31T06:41:40.7565100Z [36;1mimport hashlib, json, platform, subprocess, sys[0m
+2026-12-31T06:41:40.7565770Z [36;1msys.path.insert(0, "script")[0m
+2026-12-31T06:41:40.7566230Z [36;1mfrom release_gate import source_fingerprint[0m
+2026-12-31T06:41:40.7566570Z [36;1mfrom version import version[0m
+2026-12-31T06:41:40.7567060Z [36;1moutput = Path("artifacts/native-raster-focus/output")[0m
+2026-12-31T06:41:40.7568890Z [36;1mevidence = json.loads((output/"handwriting-raster-isolated.json").read_text())[0m
+2026-12-31T06:41:40.7569710Z [36;1mpoints = json.loads((output/"handwriting-raster-isolated.pixel-registration.json").read_text())[0m
+2026-12-31T06:41:40.7570830Z [36;1mfiles = ["handwriting-raster-isolated.png", "handwriting-raster-isolated.pkdrawing", "handwriting-raster-isolated.json", "handwriting-raster-isolated.pixel-registration.json"][0m
+2026-12-31T06:41:40.7571690Z [36;1mhashes = {name: hashlib.sha256((output/name).read_bytes()).hexdigest() for name in files}[0m
+2026-12-31T06:41:40.7572300Z [36;1mif hashes["handwriting-raster-isolated.png"] != evidence["pngSHA256"]:[0m
+2026-12-31T06:41:40.7573380Z [36;1m    raise RuntimeError("PNG bytes do not match the real rasterization record")[0m
+2026-12-31T06:41:40.7573960Z [36;1mif hashes["handwriting-raster-isolated.pkdrawing"] != evidence["nativeDrawingSHA256"]:[0m
+2026-12-31T06:41:40.7574980Z [36;1m    raise RuntimeError("Native drawing bytes do not match the real rasterization record")[0m
+2026-12-31T06:41:40.7575980Z [36;1mif len(points) != 27 or not all(point["originalLocationHasInk"] for point in points):[0m
+2026-12-31T06:41:40.7576610Z [36;1m    raise RuntimeError("The 27 original pen samples are not all registered in the raster")[0m
+2026-12-31T06:41:40.7577490Z [36;1mreceipt = {"schemaVersion": 1, "sourceCommit": subprocess.check_output(["git","rev-parse","HEAD"],text=True).strip(),[0m
+2026-12-31T06:41:40.7578430Z [36;1m    "sourceFingerprint": source_fingerprint(), "version": version(), "system": platform.system(),[0m
+2026-12-31T06:41:40.7579130Z [36;1m    "osVersion": platform.mac_ver()[0], "architecture": platform.machine(),[0m
+2026-12-31T06:41:40.7579800Z [36;1m    "actualRasterTestCases": 1, "registeredOriginalPoints": len(points), "filesSHA256": hashes,[0m
+2026-12-31T06:41:40.7580810Z [36;1m    "passed": True, "scope": "Isolated native PencilKit stroke conversion and rasterization only. No model inference, full handwriting recognition, student UI, or physical Mac acceptance."}[0m
+2026-12-31T06:41:40.7581850Z [36;1mPath("artifacts/native-raster-focus/Results.json").write_text(json.dumps(receipt,indent=2)+"\n")[0m
+2026-12-31T06:41:40.7582430Z [36;1mprint(json.dumps(receipt,indent=2))[0m
+2026-12-31T06:41:40.7582880Z [36;1mPY[0m
+2026-12-31T06:41:40.9506010Z shell: /bin/bash -e {0}
+2026-12-31T06:41:40.9506260Z env:
+2026-12-31T06:41:40.9506530Z   AXIOM_RECOGNITION_DIAGNOSTICS: 1
+2026-12-31T06:41:40.9506880Z   AXIOM_FORMULA_FIXTURE_DIRECTORY: artifacts/native-raster-focus/fixtures
+2026-12-31T06:41:40.9507400Z   AXIOM_FORMULA_RESULT_OUTPUT: artifacts/native-raster-focus/output
+2026-12-31T06:41:40.9507800Z ##[endgroup]
+2026-12-31T06:41:41.2636280Z {
+2026-12-31T06:41:41.2637310Z   "schemaVersion": 1,
+2026-12-31T06:41:41.2638100Z   "kind": "native-raster-xunit",
+2026-12-31T06:41:41.2642510Z   "xmlPath": "artifacts/native-raster-focus/raster-tests-swift-testing.xml",
+2026-12-31T06:41:41.2643280Z   "sha256": "203771a71178baf875a6be21c7b46ddd50257318e282427f8d16b371286ce2b8",
+2026-12-31T06:41:41.2643760Z   "expectedCase": {
+2026-12-31T06:41:41.2644080Z     "classname": "AxiomRecognitionTests",
+2026-12-31T06:41:41.2645620Z     "name": "nativeHandwritingRasterizationRetainsSourceCoordinateOrientation()"
+2026-12-31T06:41:41.2646280Z   },
+2026-12-31T06:41:41.2646590Z   "actualCaseCount": 1,
+2026-12-31T06:41:41.2646870Z   "cases": [
+2026-12-31T06:41:41.2647170Z     {
+2026-12-31T06:41:41.2647420Z       "classname": "AxiomRecognitionTests",
+2026-12-31T06:41:41.2647910Z       "name": "nativeHandwritingRasterizationRetainsSourceCoordinateOrientation()",
+2026-12-31T06:41:41.2648400Z       "time": "0.778208625"
+2026-12-31T06:41:41.2648670Z     }
+2026-12-31T06:41:41.2648910Z   ],
+2026-12-31T06:41:41.2649100Z   "issues": [],
+2026-12-31T06:41:41.2649530Z   "passed": true
+2026-12-31T06:41:41.2649900Z }
+2026-12-31T06:41:41.8386870Z {
+2026-12-31T06:41:41.8420410Z   "schemaVersion": 1,
+2026-12-31T06:41:41.8447540Z   "sourceCommit": "bb3dc585614c22c0341169167431c915c8ed932b",
+2026-12-31T06:41:41.8448280Z   "sourceFingerprint": "a666080615ae28187768faa22128c2a1eb9aa9ae06474d7ccd12b35c4043d0c2",
+2026-12-31T06:41:41.8449030Z   "version": {
+2026-12-31T06:41:41.8449460Z     "major": 0,
+2026-12-31T06:41:41.8449880Z     "minor": 1,
+2026-12-31T06:41:41.8450340Z     "patch": 0,
+2026-12-31T06:41:41.8450740Z     "prerelease": [
+2026-12-31T06:41:41.8451150Z       "beta",
+2026-12-31T06:41:41.8451470Z       "1"
+2026-12-31T06:41:41.8454060Z     ],
+2026-12-31T06:41:41.8454940Z     "build": 64,
+2026-12-31T06:41:41.8456270Z     "product": "Axiom",
+2026-12-31T06:41:41.8456790Z     "marketing": "0.1.0",
+2026-12-31T06:41:41.8457140Z     "semver": "0.1.0-beta.1",
+2026-12-31T06:41:41.8458260Z     "tag": "v0.1.0-beta.1",
+2026-12-31T06:41:41.8458690Z     "title": "Axiom 0.1.0 Beta 1",
+2026-12-31T06:41:41.8459030Z     "channel": "beta"
+2026-12-31T06:41:41.8461140Z   },
+2026-12-31T06:41:41.8461600Z   "system": "Darwin",
+2026-12-31T06:41:41.8488300Z   "osVersion": "27.0.1",
+2026-12-31T06:41:41.8491800Z   "architecture": "arm64",
+2026-12-31T06:41:41.8498930Z   "actualRasterTestCases": 1,
+2026-12-31T06:41:41.8499960Z   "registeredOriginalPoints": 27,
+2026-12-31T06:41:41.8501210Z   "filesSHA256": {
+2026-12-31T06:41:41.8502550Z     "handwriting-raster-isolated.png": "cd9fd60b087c08c0a7268d535fd992236914e668d6838d38ca3de5af634c878f",
+2026-12-31T06:41:41.8504580Z     "handwriting-raster-isolated.pkdrawing": "57f2966eaf3ded9c33fa04734bf5a867df881b7ad68947951474a7488e1d176d",
+2026-12-31T06:41:41.8506880Z     "handwriting-raster-isolated.json": "9f0a7204b4e9713b55afb49005690bf230886e12c992be0dbc6825fc48082aed",
+2026-12-31T06:41:41.8508930Z     "handwriting-raster-isolated.pixel-registration.json": "62855f9d6f8ea093e4d41ddcd8a320b6985151a253b164038e24e505c99b38c0"
+2026-12-31T06:41:41.8510400Z   },
+2026-12-31T06:41:41.8511170Z   "passed": true,
+2026-12-31T06:41:41.8512970Z   "scope": "Isolated native PencilKit stroke conversion and rasterization only. No model inference, full handwriting recognition, student UI, or physical Mac acceptance."
+2026-12-31T06:41:41.8514930Z }
+2026-12-31T06:41:41.8599900Z ##[group]Run python3 script/collect_native_crash_reports.py --since artifacts/native-crashes/job-start
+2026-12-31T06:41:41.8600560Z [36;1mpython3 script/collect_native_crash_reports.py --since artifacts/native-crashes/job-start[0m
+2026-12-31T06:41:41.8673240Z shell: /bin/bash -e {0}
+2026-12-31T06:41:41.8673840Z env:
+2026-12-31T06:41:41.8674350Z   AXIOM_RECOGNITION_DIAGNOSTICS: 1
+2026-12-31T06:41:41.8675180Z   AXIOM_FORMULA_FIXTURE_DIRECTORY: artifacts/native-raster-focus/fixtures
+2026-12-31T06:41:41.8676220Z   AXIOM_FORMULA_RESULT_OUTPUT: artifacts/native-raster-focus/output
+2026-12-31T06:41:41.8677080Z ##[endgroup]
+2026-12-31T06:41:42.0080320Z Native crash reports preserved: 0 ; collection errors: 0
+2026-12-31T06:41:42.0278790Z ##[group]Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+2026-12-31T06:41:42.0279830Z with:
+2026-12-31T06:41:42.0281150Z   name: Axiom-isolated-native-raster-bb3dc585614c22c0341169167431c915c8ed932b
+2026-12-31T06:41:42.0282880Z   path: artifacts/native-raster-focus/
+artifacts/native-test-host/
+artifacts/native-crashes/
+.native-math/BuildReceipt.json
+
+2026-12-31T06:41:42.0284510Z   include-hidden-files: true
+2026-12-31T06:41:42.0285280Z   if-no-files-found: warn
+2026-12-31T06:41:42.0285940Z   retention-days: 14
+2026-12-31T06:41:42.0286720Z   compression-level: 6
+2026-12-31T06:41:42.0287530Z   overwrite: false
+2026-12-31T06:41:42.0288130Z env:
+2026-12-31T06:41:42.0288830Z   AXIOM_RECOGNITION_DIAGNOSTICS: 1
+2026-12-31T06:41:42.0289650Z   AXIOM_FORMULA_FIXTURE_DIRECTORY: artifacts/native-raster-focus/fixtures
+2026-12-31T06:41:42.0290980Z   AXIOM_FORMULA_RESULT_OUTPUT: artifacts/native-raster-focus/output
+2026-12-31T06:41:42.0295970Z ##[endgroup]
+2026-12-31T06:41:42.5212020Z (node:3432) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-31T06:41:42.5213540Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-31T06:41:42.5371860Z Multiple search paths detected. Calculating the least common ancestor of all paths
+2026-12-31T06:41:42.5374630Z The least common ancestor is /Users/runner/work/Axiom/Axiom. This will be the root directory of the artifact
+2026-12-31T06:41:42.5375940Z With the provided path, there will be 14 files uploaded
+2026-12-31T06:41:42.5376940Z Artifact name is valid!
+2026-12-31T06:41:42.5377500Z Root directory input is valid!
+2026-12-31T06:41:42.8302790Z Beginning upload of artifact content to blob storage
+2026-12-31T06:41:42.8608290Z (node:3432) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-31T06:41:43.0220160Z Uploaded bytes 33651
+2026-12-31T06:41:43.0637380Z Finished uploading artifact content to blob storage!
+2026-12-31T06:41:43.0646660Z SHA256 digest of uploaded artifact zip is 2a8abd186672ded8875e8623d70d9debe9d4a7b8dd5b3b540639a068ffe231b2
+2026-12-31T06:41:43.0647260Z Finalizing artifact upload
+2026-12-31T06:41:43.4406940Z Artifact Axiom-isolated-native-raster-bb3dc585614c22c0341169167431c915c8ed932b.zip successfully finalized. Artifact ID 18309832266
+2026-12-31T06:41:43.4409390Z Artifact Axiom-isolated-native-raster-bb3dc585614c22c0341169167431c915c8ed932b has been successfully uploaded! Final size is 33651 bytes. Artifact ID is 18309832266
+2026-12-31T06:41:43.4420750Z Artifact download URL: https://github.com/airanluo-dot/Axiom/actions/runs/52917415544/artifacts/18309832266
+2026-12-31T06:41:43.4655630Z Post job cleanup.
+2026-12-31T06:41:43.5757090Z [command]/opt/homebrew/bin/git version
+2026-12-31T06:41:43.5865210Z git version 2.56.1
+2026-12-31T06:41:43.5902310Z Copying '/Users/runner/.gitconfig' to '/Users/runner/work/_temp/57f8f569-c0f0-48fb-a02d-9cdbe7fa0d33/.gitconfig'
+2026-12-31T06:41:43.5917470Z Temporarily overriding HOME='/Users/runner/work/_temp/57f8f569-c0f0-48fb-a02d-9cdbe7fa0d33' before making global git config changes
+2026-12-31T06:41:43.5919570Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-31T06:41:43.5925930Z [command]/opt/homebrew/bin/git config --global --add safe.directory /Users/runner/work/Axiom/Axiom
+2026-12-31T06:41:43.6099920Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-31T06:41:43.6180510Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-31T06:41:43.7700440Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-31T06:41:43.7737420Z http.https://github.com/.extraheader
+2026-12-31T06:41:43.7753640Z [command]/opt/homebrew/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-31T06:41:43.7853560Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-31T06:41:43.8917790Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-31T06:41:43.8990950Z [command]/opt/homebrew/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-31T06:41:44.0489070Z Cleaning up orphan processes
+2026-12-31T06:41:45.4245320Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830, actions/checkout@11d5960a326750d5838078e36cf38b85af677262, actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

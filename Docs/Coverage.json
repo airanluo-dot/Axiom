@@ -4933,6 +4933,20 @@
           "sourceFingerprint": "1bf3c1e8ceac5b0633bc83014018271c1d76e48f7b62bdedc083cc55e3f5228d",
           "record": "Docs/Evidence/Cloud-NativeRasterGate.json",
           "scope": "Both helpers passed the four projection-boundary and 120 earlier matrix references."
+        },
+        {
+          "build": 64,
+          "sourceCommit": "47d098ee4939fb6a572f14f07de98b5fac100c19",
+          "sourceFingerprint": "f3b6fb86eed84f564301a0c3f9253df8cfbed36d022709b92bd365eea2b2b6ac",
+          "record": "Docs/Evidence/Cloud-MatrixBoundary-47d098e.zip",
+          "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52918193192",
+          "scope": "All six matrix replay XCTest and 124 reference cases per interface."
+        },
+        {
+          "build": 64,
+          "sourceFingerprint": "2032bb599583ba9c9737e70e77345f8a343be52361778cbfa84471d9abae8124",
+          "record": "Docs/Evidence/Cloud-ScopedVerification.json",
+          "scope": "Validated checkout-scoped Git metadata and retained actual CI 47d098e."
         }
       ]
     },
@@ -5710,6 +5724,20 @@
           "sourceFingerprint": "1bf3c1e8ceac5b0633bc83014018271c1d76e48f7b62bdedc083cc55e3f5228d",
           "record": "Docs/Evidence/Cloud-NativeRasterGate.json",
           "scope": "XML controls and replay of one previously observed case. The native status remains failed until the affected tests actually run again."
+        },
+        {
+          "build": 64,
+          "sourceCommit": "bb3dc585614c22c0341169167431c915c8ed932b",
+          "sourceFingerprint": "a666080615ae28187768faa22128c2a1eb9aa9ae06474d7ccd12b35c4043d0c2",
+          "record": "Docs/Evidence/NativeRaster-bb3dc585-Results.json",
+          "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52917415544",
+          "scope": "Identified native host, one completed raster case and 27 registered original samples. Whole recognition and UI remain separate."
+        },
+        {
+          "build": 64,
+          "sourceFingerprint": "2032bb599583ba9c9737e70e77345f8a343be52361778cbfa84471d9abae8124",
+          "record": "Docs/Evidence/Cloud-ScopedVerification.json",
+          "scope": "Offline archive verification. See the separate bb3dc58 source-specific Mac receipt."
         }
       ]
     },
@@ -7585,19 +7613,19 @@
     "branch": "codex/cloud-computation-20261231",
     "restoredCommit": "1d0745ae81c70933db1561661dfa92bdc8ed5745",
     "continuation": "Docs/DevelopmentProgress.md",
-    "validation": "Affine elementary graph reports retain exact quarter-turn locations, finite endpoints and oriented limits. The real helpers passed 77/77 new cases each. Earlier helpers had no elementary report field. A separate large-shift test initially failed. Constant powers now retain the scalar range without increasing the degree limit for variable powers. All 66 focused Linux XCTest passed with the original large shifts. Domain, radian, rational graph, scope and student cross-read regressions passed.",
+    "validation": "The matrix-specific checkout failure was reproduced with foreign ownership and corrected using command-local trust for only the actual checkout. The original Mac raster ZIP is now archived and validated offline, including all four hashes, the identified host and the 27 input point IDs, indices and coordinates. No extra native execution is attributed to this replay.",
     "verificationRecord": "Docs/OfflineContinuation-2026-12-31.md",
     "previousImplementationCommit": "1e97c96009098713cdb685c8a74220401dfb4e3d",
-    "implementationParent": "d5449b742acfb1978ccf52115c8a36a862aa8496",
+    "implementationParent": "638888410f9fc092b22719a55946e8e8c5cf2129",
     "previousReferenceResults": "Docs/Evidence/Build60-ReferenceResults.json",
     "previousCI": "https://github.com/airanluo-dot/Axiom/actions/runs/52914142268",
     "previousCIResults": "Docs/Evidence/Cloud-build64-Results.json",
     "ciStatus": "This local source has no Mac or physical acceptance yet. Read the latest source-specific links in Docs/DevelopmentProgress.md.",
-    "sourceFingerprint": "682023ecbfd12da57df786166c72138ae36cebacb840231e159cca4070a76e5b",
+    "sourceFingerprint": "2032bb599583ba9c9737e70e77345f8a343be52361778cbfa84471d9abae8124",
     "previousNativeCIResults": "Docs/Evidence/Cloud-PR2-bb99ec8.json",
     "lastCompleteSharedSourceFingerprint": "3c3be67526a7afe257021f790b0a1daadfc85eea998a93c502ce55f39af0476d",
     "lastCompleteSharedReferenceResults": "Docs/Evidence/Cloud-build64-Results.json",
-    "moduleReferenceResults": "Docs/Evidence/Cloud-ElementaryGraphs.json",
+    "moduleReferenceResults": "Docs/Evidence/Cloud-ScopedVerification.json",
     "conicReferenceResults": "Docs/Evidence/Build60-Conic-Results.json",
     "normalReferenceResults": "Docs/Evidence/Build60-Normal-Results.json",
     "mergedSource": "96335ec31ce591e10ecea9202fe3fff6de7fe828",

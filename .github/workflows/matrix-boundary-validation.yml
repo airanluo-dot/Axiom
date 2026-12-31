@@ -1,7 +1,7 @@
 name: Verify matrix projection boundaries and native execution evidence
 on:
   push:
-    branches: [codex/native-diagnostics-20261231]
+    branches: [codex/native-diagnostics-20261231, codex/cloud-matrix-20261231]
     paths:
       - .github/workflows/matrix-boundary-validation.yml
       - script/check_native_raster_xunit.py
@@ -26,6 +26,17 @@ jobs:
         run: |
           apt-get update -qq
           apt-get install -y --no-install-recommends python3 build-essential m4 cmake curl xz-utils ca-certificates
+      - name: Identify the exact checkout before building dependencies
+        run: |
+          python3 - <<'PY'
+          import json, os
+          from pathlib import Path
+          workspace = Path(os.environ["GITHUB_WORKSPACE"])
+          print(json.dumps({"workingDirectory": str(Path.cwd()), "workspace": str(workspace), "gitMetadataExists": (workspace/".git").exists()}))
+          PY
+          git -c safe.directory="$GITHUB_WORKSPACE" -C "$GITHUB_WORKSPACE" rev-parse --is-inside-work-tree
+          test "$(git -c safe.directory="$GITHUB_WORKSPACE" -C "$GITHUB_WORKSPACE" rev-parse HEAD)" = "$GITHUB_SHA"
+          git -c safe.directory="$GITHUB_WORKSPACE" -C "$GITHUB_WORKSPACE" diff --exit-code ceb1e0d21d454c42c8258e245cca245c59621ca6 -- Sources Package.swift Package.resolved ThirdParty
       - uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
         id: native-cache
         with:
@@ -39,7 +50,8 @@ jobs:
           python3 script/version.py
           python3 script/check_repository.py
           python3 script/test_coverage_gate.py
-          git diff --exit-code ceb1e0d21d454c42c8258e245cca245c59621ca6 -- Sources Package.swift Package.resolved ThirdParty
+          git -c safe.directory="$GITHUB_WORKSPACE" diff --exit-code ceb1e0d21d454c42c8258e245cca245c59621ca6 -- Sources Package.swift Package.resolved ThirdParty
+          test "$(git -c safe.directory="$GITHUB_WORKSPACE" -C "$GITHUB_WORKSPACE" rev-parse HEAD)" = "$GITHUB_SHA"
       - name: Save verified dependencies independently of test outcomes
         uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
         if: ${{ !cancelled() && steps.dependencies.outcome == 'success' && steps.native-cache.outputs.cache-hit != 'true' }}
@@ -85,10 +97,11 @@ jobs:
         run: |
           python3 - <<'PY'
           from pathlib import Path
-          import json, platform, subprocess, sys
+          import json, platform, sys
           import xml.etree.ElementTree as ET
           sys.path.insert(0, "script")
           from release_gate import source_fingerprint
+          from test_formula_context_reference import git_metadata
           from version import version
           root = ET.parse("artifacts/matrix-boundary/MatrixRangeReplay.xml").getroot()
           cases = list(root.iter("testcase"))
@@ -105,7 +118,7 @@ jobs:
               issues.append("Both real helper suites must pass all 124 unchanged-plus-appended references")
           if gate.get("failures") or gate.get("checks") != gate.get("passed"):
               issues.append("XML evidence gate controls failed")
-          receipt = {"schemaVersion": 1, "sourceCommit": subprocess.check_output(["git","rev-parse","HEAD"],text=True).strip(),
+          receipt = {"schemaVersion": 1, "sourceCommit": git_metadata("rev-parse", "HEAD"),
               "sourceFingerprint": source_fingerprint(), "version": version(), "system": platform.system(),
               "architecture": platform.machine(), "actualXCTestCount": len(cases), "actualXCTestNames": sorted(observed),
               "cliPassed": references.get("cliPassed"), "mcpPassed": references.get("mcpPassed"),
@@ -115,6 +128,9 @@ jobs:
           print(json.dumps(receipt, indent=2))
           raise SystemExit(1 if issues else 0)
           PY
+      - name: Preserve the completed native raster archive with byte identity
+        if: ${{ !cancelled() }}
+        run: python3 script/preserve_native_raster_artifact.py
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
