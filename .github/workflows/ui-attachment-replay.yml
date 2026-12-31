@@ -1,0 +1,49 @@
+name: Verify native UI attachment export against original CI bytes
+on:
+  push:
+    branches: [codex/native-ui-attachment-20261231]
+    paths:
+      - '.github/workflows/ui-attachment-replay.yml'
+      - 'script/extract_native_student_evidence.py'
+      - 'script/test_native_student_evidence.py'
+      - 'script/test_native_student_artifact_replay.py'
+      - 'script/read_student_editor_ci_evidence.py'
+      - 'Docs/Evidence/NativeUI-820f5017-Original.zip'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  original-evidence:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - name: Test the observed Xcode filename and existing binding controls
+        run: |
+          set -euo pipefail
+          mkdir -p artifacts/attachment-controls
+          python3 script/test_native_student_evidence.py 2>&1 | tee artifacts/attachment-controls/Tests.log
+      - name: Replay the original failed Mac artifact without changing its UI result
+        if: ${{ !cancelled() }}
+        run: python3 script/test_native_student_artifact_replay.py
+      - name: Preserve the completed parallel editor run as independent evidence
+        if: ${{ !cancelled() }}
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 script/read_student_editor_ci_evidence.py
+      - name: Check canonical version and unchanged requirement identities
+        if: ${{ !cancelled() }}
+        run: |
+          python3 script/version.py
+          python3 script/check_repository.py
+          python3 script/test_coverage_gate.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: Axiom-original-ui-attachment-replay-${{ github.sha }}
+          path: |
+            artifacts/attachment-controls/
+            artifacts/native-student-artifact-replay/
+            artifacts/student-editor-evidence-readback/
+          if-no-files-found: warn
+          retention-days: 14

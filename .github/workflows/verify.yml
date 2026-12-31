@@ -67,6 +67,9 @@ jobs:
           python3 script/check_repository.py
           python3 script/test_coverage_gate.py
           python3 script/check_native_raster_xunit.py --self-test
+          python3 script/test_student_attachments.py
+          python3 script/test_native_student_evidence.py
+          python3 script/test_native_student_artifact_replay.py
           swift --version
           mkdir -p artifacts
           set -o pipefail
@@ -96,6 +99,7 @@ jobs:
             artifacts/normal-interval/ReferenceResults.json
             artifacts/inference/
             artifacts/descriptive/ReferenceResults.json
+            artifacts/native-student-artifact-replay/
             artifacts/format-roundtrip/
             artifacts/workspace-radians/ReferenceResults.json
             artifacts/geometry-measurement/ReferenceResults.json
@@ -316,8 +320,8 @@ jobs:
             artifacts/native-student-ui/*-accessibility.txt
             artifacts/native-student-ui/Logs/
             artifacts/native-student-ui/Documents/
+            artifacts/native-student-ui/Attachments/*.json
             artifacts/native-student-ui/Attachments/*.txt
-            artifacts/native-student-ui/Attachments/manifest.json
             artifacts/native-tests.xml
             artifacts/native-tests-swift-testing.xml
             artifacts/native-crashes/

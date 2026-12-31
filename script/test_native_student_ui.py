@@ -196,8 +196,8 @@ def main():
             receipt['verificationIssues'].append('Unable to export xcresult attachments; original xcresult remains available')
         else:
             try:
-                receipt['attachmentLedger'] = export_evidence(output)
-            except (OSError, ValueError, KeyError, TypeError, AttributeError) as exc:
+                receipt['attachmentLedger'] = export_evidence(output, expected_app=app)
+            except (OSError, ValueError, KeyError, TypeError, AttributeError, RuntimeError) as exc:
                 receipt['verificationIssues'].append('Unable to verify the student test attachment: '+str(exc))
         ui_path = output/'UIResults.json'
         if ui_path.is_file():

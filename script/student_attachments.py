@@ -1,10 +1,14 @@
 """Export the actual XCUITest attachment without granting the runner repository write access."""
 import base64
 import hashlib
-import json
 from pathlib import Path
 
-TEST = 'StudentWorkflowUITests/testTypedCurvesIntersectionsSaveAndReopen()'
+from extract_native_student_evidence import (
+    TEST_IDENTIFIER, TEST_NAME, MAX_FILE_BYTES, MAX_TOTAL_BYTES,
+    parse_json, read_attachment,
+)
+
+TEST = TEST_IDENTIFIER
 FORMAT = 'io.github.airanluo-dot.Axiom.student-evidence'
 STEPS = {'00-empty-workspace', '01-entered-curves-and-intersections', '02-canvas-before-save',
          '03-location', '04-location', '03-system-save-panel', '04-system-open-panel', '05-reopened-curves-and-intersections',
@@ -20,43 +24,67 @@ def check(condition, message):
 
 
 def read_envelope(directory):
-    manifest = json.loads((directory/'manifest.json').read_text())
-    selected = [a for case in manifest if case.get('testIdentifier') == TEST
-                for a in case.get('attachments', [])
-                if a.get('suggestedHumanReadableName', '').startswith('AxiomStudentEvidence')]
-    check(len(selected) == 1, 'Expected exactly one attachment for the executed student test')
-    filename = selected[0]['exportedFileName']
-    check(Path(filename).name == filename, 'Invalid exported attachment path')
-    location = directory/filename
-    check(not location.is_symlink() and location.is_file() and 0 < location.stat().st_size <= MAX_BYTES,
-          'Missing or oversized student attachment')
-    raw = location.read_bytes()
-    packet = json.loads(raw)
-    check(packet.get('format') == FORMAT and packet.get('version') == 1,
+    try:
+        manifest, filename, raw = read_attachment(directory, 'AxiomStudentEvidence', MAX_BYTES)
+        packet = parse_json(raw)
+    except RuntimeError as exc:
+        raise ValueError(str(exc)) from exc
+    check(isinstance(packet, dict) and packet.get('format') == FORMAT
+          and type(packet.get('version')) is int and packet['version'] == 1,
           'Unexpected student evidence format')
     entries = packet.get('files')
     check(isinstance(entries, list) and 1 <= len(entries) <= len(ALLOWED), 'Unexpected file count')
     files = {}
+    total = 0
     for item in entries:
+        check(isinstance(item, dict) and set(item) == {'name', 'base64', 'sha256'}
+              and all(isinstance(value, str) for value in item.values()), 'Malformed evidence record')
         name = item['name']
         check(name in ALLOWED and name not in files, 'Unexpected or duplicate student evidence path')
+        check(len(item['base64']) <= ((MAX_FILE_BYTES + 2) // 3) * 4, 'Oversized encoded file')
         data = base64.b64decode(item['base64'], validate=True)
+        total += len(data)
+        check(len(data) <= MAX_FILE_BYTES and total <= MAX_TOTAL_BYTES, 'Oversized UI evidence')
         check(data and hashlib.sha256(data).hexdigest() == item['sha256'], 'Attachment digest mismatch')
         if name.endswith('.png'):
             check(data.startswith(b'\x89PNG\r\n\x1a\n'), 'Invalid screenshot signature')
         elif name.endswith('.txt'):
             data.decode('utf-8')
         else:
-            check(json.loads(data).get('test') == TEST.split('/')[1].removesuffix('()'), 'Wrong test in receipt')
+            try:
+                ui = parse_json(data)
+            except RuntimeError as exc:
+                raise ValueError(str(exc)) from exc
+            check(isinstance(ui, dict) and ui.get('test') == TEST_NAME, 'Wrong test in receipt')
         files[name] = data
     check('UIResults.json' in files, 'Missing UI receipt')
-    return files, {'filename':filename, 'sha256':hashlib.sha256(raw).hexdigest(),
+    return files, {'manifestSHA256':hashlib.sha256(manifest).hexdigest(), 'filename':filename, 'sha256':hashlib.sha256(raw).hexdigest(),
                    'files':{k:hashlib.sha256(v).hexdigest() for k,v in files.items()}}
 
 
-def export_evidence(output):
+def export_evidence(output, expected_app=None):
     """Only diagnostic files are permitted. Never create or replace a workspace."""
     files, ledger = read_envelope(output/'Attachments')
+    if expected_app is not None:
+        ui = parse_json(files['UIResults.json'])
+        check(ui.get('schemaVersion') == 1 and ui.get('status') in ('running', 'failed', 'passed')
+              and type(ui.get('nativeUIExecuted')) is bool, 'Malformed original UI receipt')
+        check(ui.get('appPath') == str(Path(expected_app).resolve()), 'Receipt belongs to a different app')
+        document = output.resolve()/'Documents/StudentWorkflow.axiom'
+        check(ui.get('documentPath') == str(document), 'Receipt belongs to a different document path')
+        # Only the app can save this file. The attachment contains diagnostics.
+        if ui['status'] == 'passed':
+            check(document.is_file() and not document.is_symlink(), 'Missing UI-saved workspace')
+            actual = hashlib.sha256(document.read_bytes()).hexdigest()
+            check(ui['nativeUIExecuted'] and ui.get('savedDocumentSHA256') == actual
+                  and ui.get('reopenedDocumentSHA256') == actual, 'Saved/reopened document differs')
+        for key in ('beforeSaveCanvas', 'afterReopenCanvas'):
+            if key in ui or ui['status'] == 'passed':
+                canvas = ui.get(key)
+                check(isinstance(canvas, dict) and canvas.get('png') in files
+                      and canvas['png'].endswith('.png')
+                      and ledger['files'][canvas['png']] == canvas.get('pngSHA256'),
+                      'Canvas bytes differ from ' + key)
     for name in files:
         target = output/name
         check(not target.exists() and not target.is_symlink(), 'Prior evidence must be preserved')

@@ -1,0 +1,268 @@
+{
+  "schemaVersion": 1,
+  "startedUTC": "2026-12-31T06:52:56.493850+00:00",
+  "scope": "native typed student workflow; not full 358-requirement acceptance",
+  "appPath": "/Users/runner/work/Axiom/Axiom/dist/Axiom.app",
+  "environment": {
+    "system": "Darwin",
+    "machine": "arm64",
+    "platform": "macOS-27.0.1-arm64-arm-64bit-Mach-O",
+    "macos": "27.0.1",
+    "xcode": "Xcode 27.1\nBuild version 27A9275",
+    "sdk": "27.0",
+    "hw.model": "VirtualMac2,1",
+    "hw.memsize": "7516192768"
+  },
+  "commands": [
+    {
+      "argv": [
+        "sw_vers",
+        "-productVersion"
+      ],
+      "log": "Logs/macos-version.log",
+      "processID": 65186,
+      "exitCode": 0,
+      "elapsedSeconds": 0.018622542000002795
+    },
+    {
+      "argv": [
+        "xcodebuild",
+        "-version"
+      ],
+      "log": "Logs/xcode-version.log",
+      "processID": 65187,
+      "exitCode": 0,
+      "elapsedSeconds": 0.34219916699998976
+    },
+    {
+      "argv": [
+        "xcrun",
+        "--sdk",
+        "macosx",
+        "--show-sdk-version"
+      ],
+      "log": "Logs/sdk-version.log",
+      "processID": 65188,
+      "exitCode": 0,
+      "elapsedSeconds": 0.012222750000091764
+    },
+    {
+      "argv": [
+        "sysctl",
+        "-n",
+        "hw.model"
+      ],
+      "log": "Logs/hw-model.log",
+      "processID": 65189,
+      "exitCode": 0,
+      "elapsedSeconds": 0.0070934170000782615
+    },
+    {
+      "argv": [
+        "sysctl",
+        "-n",
+        "hw.memsize"
+      ],
+      "log": "Logs/hw-memsize.log",
+      "processID": 65190,
+      "exitCode": 0,
+      "elapsedSeconds": 0.0045919579999917914
+    },
+    {
+      "argv": [
+        "pgrep",
+        "-x",
+        "Axiom"
+      ],
+      "log": "Logs/existing-app-processes.log",
+      "processID": 65191,
+      "exitCode": 1,
+      "elapsedSeconds": 0.042284374999780994
+    },
+    {
+      "argv": [
+        "codesign",
+        "--verify",
+        "--deep",
+        "--strict",
+        "/Users/runner/work/Axiom/Axiom/dist/Axiom.app"
+      ],
+      "log": "Logs/app-signature-verification.log",
+      "processID": 65192,
+      "exitCode": 0,
+      "elapsedSeconds": 0.29361037500007114
+    },
+    {
+      "argv": [
+        "xcodebuild",
+        "-project",
+        "/Users/runner/work/Axiom/Axiom/Axiom.xcodeproj",
+        "-scheme",
+        "AxiomStudentUITests",
+        "-configuration",
+        "Debug",
+        "-destination",
+        "platform=macOS,arch=arm64",
+        "-derivedDataPath",
+        "/Users/runner/work/Axiom/Axiom/artifacts/native-student-ui/DerivedData",
+        "-resultBundlePath",
+        "/Users/runner/work/Axiom/Axiom/artifacts/native-student-ui/Build.xcresult",
+        "build-for-testing"
+      ],
+      "log": "Logs/build-for-testing.log",
+      "processID": 65194,
+      "exitCode": 0,
+      "elapsedSeconds": 258.735313958
+    },
+    {
+      "argv": [
+        "xcodebuild",
+        "test-without-building",
+        "-xctestrun",
+        "/Users/runner/work/Axiom/Axiom/artifacts/native-student-ui/DerivedData/Build/Products/AxiomStudentUI-Configured.xctestrun",
+        "-destination",
+        "platform=macOS,arch=arm64",
+        "-parallel-testing-enabled",
+        "NO",
+        "-resultBundlePath",
+        "/Users/runner/work/Axiom/Axiom/artifacts/native-student-ui/StudentUI.xcresult"
+      ],
+      "log": "Logs/test-without-building.log",
+      "processID": 75328,
+      "exitCode": 65,
+      "elapsedSeconds": 23.59333149999975
+    },
+    {
+      "argv": [
+        "xcrun",
+        "xcresulttool",
+        "get",
+        "test-results",
+        "summary",
+        "--path",
+        "/Users/runner/work/Axiom/Axiom/artifacts/native-student-ui/StudentUI.xcresult"
+      ],
+      "log": "Logs/xcresult-summary.log",
+      "processID": 76205,
+      "exitCode": 0,
+      "elapsedSeconds": 1.9705675420000262
+    },
+    {
+      "argv": [
+        "xcrun",
+        "xcresulttool",
+        "export",
+        "attachments",
+        "--path",
+        "/Users/runner/work/Axiom/Axiom/artifacts/native-student-ui/StudentUI.xcresult",
+        "--output-path",
+        "/Users/runner/work/Axiom/Axiom/artifacts/native-student-ui/Attachments"
+      ],
+      "log": "Logs/xcresult-attachments.log",
+      "processID": 76211,
+      "exitCode": 0,
+      "elapsedSeconds": 0.06906691699987277
+    }
+  ],
+  "verificationIssues": [
+    "Actual XCUITest execution failed",
+    "No UI test receipt; an empty/aborted test run is not a pass",
+    "No UI-saved document; helpers were not allowed to create one"
+  ],
+  "uiTestExecution": "failed",
+  "physicalMacAcceptance": "pending",
+  "fullVisualReview": "pending",
+  "passed": false,
+  "sourceRoot": "/Users/runner/work/Axiom/Axiom",
+  "sourceCommit": "790fca7740c26a916111827048d41b98ee658b31",
+  "sourceWorktreeChanges": [],
+  "sourceFingerprint": "3c3be67526a7afe257021f790b0a1daadfc85eea998a93c502ce55f39af0476d",
+  "configurationChecks": {
+    "passed": true,
+    "checks": [
+      "unique-PBX-object-identifiers",
+      "UI-product-and-source-group",
+      "shared-serial-active-scheme",
+      "Xcode-only-test-target"
+    ],
+    "xcodeProjectParse": "not-run",
+    "macOSCompile": "not-run",
+    "nativeUI": "not-run"
+  },
+  "lastCommand": "xcresult-attachments",
+  "appInfo": {
+    "CFBundleIdentifier": "io.github.airanluo-dot.Axiom",
+    "CFBundleVersion": "64",
+    "CFBundleShortVersionString": "0.1.0",
+    "AxiomReleaseVersion": "0.1.0-beta.1",
+    "AxiomReleaseChannel": "beta"
+  },
+  "configuredVersion": {
+    "major": 0,
+    "minor": 1,
+    "patch": 0,
+    "prerelease": [
+      "beta",
+      "1"
+    ],
+    "build": 64,
+    "product": "Axiom"
+  },
+  "binarySHA256": {
+    "Axiom": "5eecc5beb619301138384c2f0149ba027359e03b3c2ba1cb3174ec76b08ee648",
+    "axiom": "ab7394f64a8c17002bcef9ec15d7de3d96932c0dc40ffc356e4977025faddcd1",
+    "axiom-mcp": "2a034c6f45b5b5845a576c4e6fb6eba3f5e2692a56481b60e5af76dab2f20611"
+  },
+  "generatedTestRun": {
+    "path": "DerivedData/Build/Products/AxiomStudentUI-Configured.xctestrun",
+    "sha256": "9834298c04cde0fea8ba29927a50dabc57e4dc82babbaa56b6239f074ff7d6c9"
+  },
+  "xcresultPath": "StudentUI.xcresult",
+  "xcresultSummary": {
+    "devicesAndConfigurations": [
+      {
+        "device": {
+          "architecture": "arm64",
+          "deviceId": "f6f7db8af78ec4a41f0299ca47f5e2d833adf252",
+          "deviceName": "My Mac",
+          "modelName": "Virtual Machine",
+          "osBuildNumber": "26A434",
+          "osVersion": "27.0.1",
+          "platform": "macOS"
+        },
+        "expectedFailures": 0,
+        "failedTests": 1,
+        "passedTests": 0,
+        "skippedTests": 0,
+        "testPlanConfiguration": {
+          "configurationId": "1",
+          "configurationName": "Test Scheme Action"
+        }
+      }
+    ],
+    "environmentDescription": "AxiomStudentUITests · Built with macOS 27.0.1",
+    "expectedFailures": 0,
+    "failedTests": 1,
+    "finishTime": 1798700257.746,
+    "passedTests": 0,
+    "result": "Failed",
+    "runtimeWarnings": [],
+    "skippedTests": 0,
+    "startTime": 1798700239.069,
+    "statistics": [],
+    "testFailures": [
+      {
+        "failureText": "failed: caught error: \"Error Domain=NSCocoaErrorDomain Code=513 \"You don’t have permission to save the file “UIResults.json” in the folder “native-student-ui”.\" UserInfo={NSFilePath=/Users/runner/work/Axiom/Axiom/artifacts/native-student-ui/UIResults.json, NSURL=file:///Users/runner/work/Axiom/Axiom/artifacts/native-student-ui/UIResults.json, NSUnderlyingError=0x7bef448bd0 {Error Domain=NSPOSIXErrorDomain Code=1 \"Operation not permitted\"}}\"",
+        "targetName": "AxiomStudentUITests",
+        "testIdentifier": 1,
+        "testIdentifierString": "StudentWorkflowUITests/testTypedCurvesIntersectionsSaveAndReopen()",
+        "testIdentifierURL": "test://com.apple.xcode/Axiom/AxiomStudentUITests/StudentWorkflowUITests/testTypedCurvesIntersectionsSaveAndReopen",
+        "testName": "testTypedCurvesIntersectionsSaveAndReopen()"
+      }
+    ],
+    "title": "Test - AxiomStudentUITests",
+    "topInsights": [],
+    "totalTestCount": 1
+  },
+  "finishedUTC": "2026-12-31T06:57:42.943592+00:00"
+}

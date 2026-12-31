@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "sourceCommit": "2007351dc4d78e2e4f5afdd05cdbb7a63171becd",
+  "run": 52921765086,
+  "job": 163843330866,
+  "system": "Linux",
+  "stage": "script/check_repository.py:33",
+  "canonicalBuild": 65,
+  "recordedCheckpointBuild": 64,
+  "error": "Continuation coverage build differs from the canonical version",
+  "transportTestsExecuted": 0,
+  "macExecutionByThisJob": false,
+  "scope": "Actual metadata failure before any synthetic transport control; not a product/UI/math result.",
+  "originalLog": "Docs/Evidence/UITransport-2007351-MetadataFailure.log",
+  "correction": "Align the existing checkpoint with canonical Build65 and retain prior source-specific proof separately; preserve the strict gate and all 358 original IDs and requirements."
+}

@@ -78,6 +78,8 @@ final class StudentWorkflowUITests: XCTestCase {
             "physicalMacAcceptance": "pending", "fullVisualReview": "pending"
         ]
         do {
+            receipt["currentStep"] = "launch"
+            try write(receipt, to: output)
             app.launch()
             try require(app.wait(for: .runningForeground, timeout: 30), "Packaged app did not become foreground")
             receipt["nativeUIExecuted"] = true

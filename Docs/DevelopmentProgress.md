@@ -1,5 +1,18 @@
 # Axiom development continuation
 
+## StudentTransport65 on `codex/cloud-computation-20261231`, build 65
+
+Parent `dda195efc438647d2e3d05ab2b5119ccffdd7281`. The source fingerprint is
+`b356659928261fa519fb9a5ad0809d0eaaa2d7acba3ae648eec3d7d6cd17aebd`. [Results and commands](Evidence/Cloud-StudentTransport65.json)
+and [raw outputs](Evidence/Cloud-StudentTransport65.zip) are from Linux before the push.
+
+Merged 459f31d including Build 65 metadata and retained the failed historical Mac run. The current XCUITest keeps diagnostics in memory and still requires NSSavePanel to create the actual file. Current and historical parsers share strict identity checks. Linux passed 16 current controls, 12 historical methods, the unchanged seven-file failed archive replay, 116 XCTest and 22 Swift Testing cases. Both Build 65 helpers also read the actual UI-saved file with unchanged bytes and passed the two cross-protocol student workflows.
+
+[Native student run details](NativeStudentUI.md) distinguish the exact
+sources. The [separate focused layout check](https://github.com/airanluo-dot/Axiom/actions/runs/52928668157)
+uses cea46e9. Next integrate that work and the release-history checks before a
+fresh PR build. The version remains Beta 1. No final acceptance or publication.
+
 ## StudentPanel on `codex/cloud-computation-20261231`, build 64
 
 Parent `a54d38fc02998907726be07201b61141913302d4`. The source fingerprint is
@@ -153,6 +166,83 @@ the two earlier implementations from this source. Next merge the UI evidence
 branch and inspect [82ec37b on Mac](https://github.com/airanluo-dot/Axiom/actions/runs/52920392637/job/163838811337).
 Complete the remaining exact discrete support comparisons and rerun the full
 Apple workflow for the combined tree. No tag or release.
+
+## 附件解析修正已通过原始产物回放
+
+`9dd848b025e423ded1b71be4bfacc33161df60ba` 的 [实际 CI](https://github.com/airanluo-dot/Axiom/actions/runs/52925749662)
+通过 12 项合成控制、16 项覆盖门禁控制及原始 358 项要求检查。固定 Build 65 原始 ZIP 的 7 个文件完整读回，
+原始 Unicode 输入失败与未保存文档保持不变。[记录](Evidence/NativeUI-9dd848b-AttachmentReplay.json) 明确区分回放与原生执行。
+
+同一只读工作还独立下载并核对 `d6e714e` 的 [实际 Mac 产物](Evidence/Cloud-Student-d6e714e.zip)。
+该源码的原生输入/组合文本回归执行一项并通过；实际 UI 保留了两公式、两个交点，19 项颜色/背景探针均匹配。
+[原始截图](Evidence/NativeStudent-d6e714e-Curves.png) 已查看。完整 UI 仍在 NSSavePanel 文件名字段定位失败，没有保存或辅助程序读回。
+`5cc1db4` 的保存面板修正正在 [独立 Mac run](https://github.com/airanluo-dot/Axiom/actions/runs/52925381794) 验证。
+本分支未覆盖另一分支的编辑器实现；下一步从最新 cloud 合并已证实修复，再验证完整应用。没有发布标签或安装包。
+
+## Build 65 原始 Mac 失败已定位，附件解析修正待验证
+
+[实际 Mac job](https://github.com/airanluo-dot/Axiom/actions/runs/52922162200/job/163844622048) 测试 `820f5017`；
+release ARM64 应用构建和移动后辅助程序检查通过。学生 XCUITest 执行一项、失败一项，
+源编辑器实际 AXValue 为 `=(x²−4)/2y`，输入为 `y=(x²−4)/2`。没有保存文档，CLI/MCP 没有补建。
+[汇总](Evidence/NativeUI-820f5017-Summary.json)、完整 job 日志及 [原始 ZIP](Evidence/NativeUI-820f5017-Original.zip) 均已保留。
+ZIP 由只读 [回读 job](https://github.com/airanluo-dot/Axiom/actions/runs/52924794605) 独立核对字节数和发布 SHA256。
+
+XCTest 已产生唯一证据附件，显示名为 `AxiomStudentUIEvidence_0_2DA54A41-0F16-4084-ABEE-6AF34134E465.json`。
+旧导出器只接受原名称，因而漏读。本次补上实际序号/UUID 命名形式，保留测试归属、唯一性、原字节/哈希和文档绑定检查。
+新增固定原始 ZIP 回放，明确保留历史失败，不制造 UI 保存文档。本次源码尚未执行；小型 Linux workflow 将执行控制和回放，不重建 Mac。
+另一个 `d6e714e` Mac run 的原生编辑器回归通过，但学生 UI 仍失败；将独立读回后定位下一处阻塞。
+358 项原始 ID、requirement 与最终 pending 状态全部保留；INPUT-010、NATIVE-006 记录此次实际输入失败。
+
+## Build 65 证据传输控制已在实际 CI 通过
+
+源码 `820f5017f4d733ffaac30b8b8242f7b7f1a4ab10` 的 [Linux job](https://github.com/airanluo-dot/Axiom/actions/runs/52922162200/job/163844622473)
+实际通过 10 个合成传输控制、16 个覆盖门禁控制、358 项原始要求及版本一致性检查。
+[原始记录](Evidence/NativeUI-TransportControls-820f5017.json)与完整日志已提交。
+这些控制没有运行原生 UI，也不是数学或产品验收。
+
+同一运行的 [Mac job](https://github.com/airanluo-dot/Axiom/actions/runs/52922162200/job/163844622048)
+已完成真实 release ARM64 应用构建和移动后辅助程序检查，学生 XCUITest 正在执行；尚无最终 UI 结果。
+并行 `cloud-student` 分支的 `d6e714e` 已针对 SwiftUI 回显导致 AppKit 光标移动增加版本标识，
+[独立 Mac run](https://github.com/airanluo-dot/Axiom/actions/runs/52922781618)的原生编辑器回归通过，学生 UI 仍在执行。
+下一步核对两份实际结果，并从最新 cloud 整合有效的编辑器修复与数学增量。全部 358 项最终验收仍待完成。
+本次仅保存上述已执行控制的证据，不改变产品源码、不重复启动构建。后续各节保留其记录时的历史状态。
+
+## Build 65 前置元数据失败已保存，校正后重跑
+
+[第一次专用 Linux job](https://github.com/airanluo-dot/Axiom/actions/runs/52921765086/job/163843330866)在版本一致性门禁停止：唯一版本源已是 65，覆盖 checkpoint 顶层仍为 64。没有执行运输控制，也没有由该 job 执行产品或 UI。
+[原始失败](Evidence/UITransport-2007351-MetadataFailure.json)和完整日志已保存。现同步 checkpoint 的构建号及待验证出处，保留严格门禁与全部 358 项要求。合成运输控制、覆盖门禁和工程结构检查分为独立步骤，某一步失败时仍保存其余可独立执行的诊断。没有修改任何数学/图像断言。
+
+## 原生 UI 证据路径修复，Build 65 待验证
+
+本分支从当前云端提交 `02008d53b6c35e49a18d64df8f3e91e9c5f39e12` 接续，保留其全部数学与图形增量，并保留原生诊断分支的已提交历史。
+根执行环境仍离线；本次源码尚未执行，不将旧 CI 成绩归给新提交。
+
+已核对 [Build 64 的最终 CI](https://github.com/airanluo-dot/Axiom/actions/runs/52914142268)：
+实际测试合并提交为 `790fca7740c26a916111827048d41b98ee658b31`，源码指纹
+`3c3be67526a7afe257021f790b0a1daadfc85eea998a93c502ce55f39af0476d`。
+Linux 为 1,108 项 XCTest 与 70 项 Swift Testing；Mac 为 1,138 项 XCTest 与 124 项 Swift Testing；
+两端各 40 个实际 helper 验证脚本通过。独立栅格化另执行一项通过。
+原生打包、迁移、六个印刷图样及原始笔画的识别/纠错检查通过，通用手写识别和实机验收仍未建立。
+[原始 CI 汇总](Evidence/Build64-ActualCIResults.json)区分每个执行环境与来源。
+
+学生 XCUITest 实际执行一项、失败一项。应用已进入前台，首次写入项目目录的
+`UIResults.json` 时得到 NSCocoaErrorDomain 513 / EPERM，尚未选择新建或输入公式；
+这次不能验证前一次面板选择修复是否有效。
+[原始 UI 结果](Evidence/Build64-StudentUIOriginal.json)、
+[原始测试日志](Evidence/Build64-StudentUITestOriginal.log)和完整 native job 日志均保留。
+未将此失败归因为数学错误，也未臆测具体权限机制。
+
+本次 Swift 测试将自身数据放到 `FileManager.default.temporaryDirectory` 的独立子目录，
+并在 XCTest teardown 中通过一个 keepAlways 的 JSON 附件保留原始结果、PNG、辅助功能树及
+仅在真实系统保存面板生成后才存在的文档字节。其应用操作、公式、交点、颜色、像素、
+保存重开和文件不变断言保持完整。Python 导出端已从 `57d8b6c6dd3114217536f9f22db40eb7165644ae` 整合：只接受该测试组的一份原始附件，核对每个文件的大小、SHA256、路径和唯一性，保留 UI receipt 原始字节。实际 CLI/MCP 读回会重新读取原始 manifest 和附件来绑定导出副本；原文件路径不会被重写。新的 Linux 合成控制和 Mac 真实执行正在提交，尚无本次通过结论。
+下次使用同一已有 xcode-27 环境重建真实 ARM64 包并执行原生流程，先跑传输校验器的合成控制。
+
+矩阵边界的 [c6f21a7 实际复测](https://github.com/airanluo-dot/Axiom/actions/runs/52918451045)
+已通过六项 XCTest、CLI/MCP 各 124 项参考；[原始结果](Evidence/MatrixBoundary-c6f21a7-Results.json)
+和日志已保存。它是 Linux 有界验证，不能代替 Mac 或 358 项最终验收。
+版本只更新唯一 Version.json 的 build 至 65；CI 仍用 script/version.py 生成全部派生字段。
+目标仍是 Axiom 0.1.0 Beta 1，没有创建发布标签或发布安装包。
 
 ## SelectedRadians on `codex/cloud-computation-20261231`, build 64
 
