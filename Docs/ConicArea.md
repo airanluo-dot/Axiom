@@ -134,3 +134,48 @@ geometry.measure 单项启用已有 numericScalar=true 声明。复用原严格�
 声称嵌套 conic 变换已完整精确。728 的原始理想参考失败与包装误判原件保持不变。
 
 本次修正不修改任何产品 Sources。实际验证仍须来自后续专属 run。
+
+## 实际最终复测：1f931083
+
+[run 52991532382](https://github.com/airanluo-dot/Axiom/actions/runs/52991532382)、
+job 164075063154 已 **success**。实际环境为 Linux x86_64、Swift 6.2.4。
+原日志明确命中同一依赖缓存，原生依赖检查与 SwiftMath 校验仍实际运行并通过。
+
+| 检查 | 实际结果 |
+| --- | --- |
+| XCTest 唯一方法 | 191/191；0 failure、0 error、0 skip |
+| 面积及实际系数 CLI / MCP | 各 36/36 |
+| 专属实际 C ABI | 15/15 |
+| 独立 Fraction/Machin 与包装控制 | 40/40 |
+| 原 centered affine / conic transform | 两接口各 14/14、14/14 |
+| 原平面几何 | 两接口各 152/152 |
+| 原圆弧 | 两接口各 24/24；14 个往返检查全部通过 |
+
+191 个方法由原 166 个几何控制、17 个面积方法和 8 个既有科学函数控制构成。
+原 35 个请求保留；新增请求实际返回的 conic 参数是
+`[0.027777777777777776,0,0.1111111111111111,0,0,-1]`，
+全部为 real，exact=false，严格匹配独立的 IEEE 期望。
+恒等旋转反例现在返回 real 6.283185307179586，保存重开与共享属性读取一致。
+
+产品 Sources tree 为
+`f8e2050429f8ecdd5a8f79397fa9a85d408cdca0`，
+与首次修复 728f8123 相同；最终源码指纹为
+`c1d9196586ff73d0d67969cf8fdf7a9d2110efa94ff1a466ec5d9c289e0a5886`。
+本证据追加仅为文档，不重新触发测试。
+
+[After/Summary.json](Evidence/ConicArea/After/Summary.json) 汇总实际结果；
+同目录保存 2,787,806 字节完整原日志、31,040 字节原 XML、
+所有两接口 receipt、NativeResults、SourceIdentity 和 SourceScope。
+XML SHA256 为
+`c825d24c2a7aa91be530cd5da6d9576628661252c788693d82a9125ebad2bebd`。
+[ReferenceRevision.patch](Evidence/ConicArea/ReferenceRevision.patch) 保留原 GitHub 差异内容；
+[ReferenceRevisionBlobs.json](Evidence/ConicArea/ReferenceRevisionBlobs.json) 给出对应前后 Git blob、
+原文件 SHA256 与 patch SHA256。不能把修订后的 36/36 写成原验证器原样 35/35。
+
+主线程聚合时加入 `test_conic_area_reference.py`，
+默认产物为 `artifacts/conic-area/ReferenceResults.json`；
+两平台另运行 `python3 script/test_conic_area_native.py`，
+默认产物为 `artifacts/conic-area/NativeResults.json`。
+独立参考控制使用 `python3 script/test_conic_area_reference.py --self-test`。
+本分支未修改公共 registry、Version、原覆盖矩阵或门槛。
+macOS、原生 UI、实体使用和完整 GEO/358 项验收仍待统一批次。
