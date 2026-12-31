@@ -1,0 +1,65 @@
+name: Stop the unaccepted Build 74 publication
+on:
+  push:
+    branches: [codex/stop-unaccepted-release-20261231]
+    paths: [.github/workflows/stop-unaccepted-release.yml]
+permissions:
+  contents: read
+  actions: write
+concurrency:
+  group: axiom-stop-unaccepted-release-52995052748
+  cancel-in-progress: false
+jobs:
+  stop-known-publication:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - name: Verify the exact run and original unaccepted scope before cancelling
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'PY'
+          import base64, hashlib, json, os, urllib.error, urllib.request
+          repo = "airanluo-dot/Axiom"
+          run_id = 52995052748
+          expected_head = "a500c36399d3317f949e3eb70e35623646c2ba52"
+          assert os.environ["GITHUB_REPOSITORY"] == repo
+          headers = {"Authorization": "Bearer " + os.environ["GH_TOKEN"],
+                     "Accept": "application/vnd.github+json",
+                     "X-GitHub-Api-Version": "2022-11-28",
+                     "User-Agent": "Axiom-full-scope-publication-guard"}
+          def request(path, method="GET"):
+              body = b"" if method == "POST" else None
+              req = urllib.request.Request("https://api.github.com/repos/" + repo + path,
+                                           data=body, headers=headers, method=method)
+              with urllib.request.urlopen(req, timeout=25) as response:
+                  raw = response.read()
+                  return response.status, json.loads(raw) if raw else None
+          _, run = request("/actions/runs/" + str(run_id))
+          assert run["id"] == run_id and run["head_sha"] == expected_head
+          assert run["path"] == ".github/workflows/release.yml"
+          assert run["event"] == "workflow_dispatch"
+          _, file = request("/contents/Docs/Coverage.json?ref=" + expected_head)
+          coverage = json.loads(base64.b64decode(file["content"], validate=False))
+          pairs = sorted(({"id": x["id"], "requirement": x["requirement"]}
+                          for x in coverage["requirements"]), key=lambda x: x["id"])
+          digest = hashlib.sha256(json.dumps(pairs, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
+          assert len(pairs) == 358 and digest == "781f662944d43901a613b226b0fd7031283da763b501fbdda01a01a9d0326bb1"
+          pending = [x["id"] for x in coverage["requirements"] if x.get("acceptance") != "passed"]
+          assert pending, "All original requirements have acceptance; cancellation is not authorized by this guard."
+          receipt = {"schemaVersion": 1, "targetRun": run_id, "head": expected_head,
+                     "originalRequirements": len(pairs), "notAccepted": len(pending),
+                     "statusBefore": run["status"], "conclusionBefore": run["conclusion"],
+                     "scope": "Cancel only this prematurely dispatched publication; do not change files, tags, releases or other workflows."}
+          if run["status"] in ("queued", "in_progress", "waiting", "pending", "requested"):
+              status, _ = request("/actions/runs/" + str(run_id) + "/cancel", "POST")
+              receipt["cancelHTTPStatus"] = status
+              receipt["cancelRequested"] = True
+          else:
+              receipt["cancelRequested"] = False
+          _, after = request("/actions/runs/" + str(run_id))
+          receipt["statusAfterRequest"] = after["status"]
+          receipt["conclusionAfterRequest"] = after["conclusion"]
+          print("AXIOM_PUBLICATION_GUARD " + json.dumps(receipt, sort_keys=True))
+          
+          PY
