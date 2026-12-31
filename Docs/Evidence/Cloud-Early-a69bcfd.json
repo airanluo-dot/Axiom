@@ -1,0 +1,110 @@
+{
+  "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52971447946",
+  "job": 164008168893,
+  "sourceCommit": "a69bcfdc99dcaf49ec16880004b7a2e6daa4f4a3",
+  "sourceFingerprint": "68cade03f302efd115a49a379a32b1e2ba73f1253ad02ef01f855c5744a7377c",
+  "build": 68,
+  "artifact": {
+    "id": 18332798442,
+    "name": "Axiom-native-components-a69bcfdc99dcaf49ec16880004b7a2e6daa4f4a3",
+    "bytes": 138261,
+    "sha256": "6721693313598a4d86fba6f5c77baa5e4efd4d60be8c968f7f30e77002157f79"
+  },
+  "copy": "Docs/Evidence/Cloud-Early-a69bcfd.zip",
+  "nativeFileTests": {
+    "path": "tests.xml",
+    "sha256": "1e7bd7af8ae5b108caaec5e38ef26258b0d683ee282ab1cfab02d3ac01bf0a76",
+    "executed": 31,
+    "requiredMethods": {
+      "AxiomDocumentTests.CoordinatedPathTests": [
+        "testResultsKeepEquivalentParentSpellingsButFollowSourceFiles",
+        "testMissingParentHasAStableDomainErrorAndIsNotCreated",
+        "testCoordinatedMoveNotifiesTheRegisteredPresenterOfTheActualNewFile"
+      ],
+      "AxiomDocumentTests.DocumentListingTests": [
+        "testHiddenFilesAndDirectoriesKeepExistingEnumerationSemantics",
+        "testFileSymlinkRetainsItsNameWithoutFollowingDirectoryLinks",
+        "testListingDoesNotDecodeAnInProgressRegularDocument",
+        "testNonrecursiveReturnsFilesWithoutDirectoriesNamedAxiom",
+        "testRecursiveReturnsDescendantsWithoutDocumentNamedDirectories"
+      ],
+      "AxiomAutomationTests.DocumentListScopeTests": [
+        "testOnlyUsableAliasesAreReturnedAndDepthIsExplicit"
+      ],
+      "AxiomAutomationTests.ListedPathSpellingTests": [
+        "testDirectReaderKeepsTheRequestedParentAndTheAliasName",
+        "testScopedReaderDoesNotRewriteAbsoluteOrRelativeDirectoryNames",
+        "testDirectoryEntriesKeepTheSelectedNameAndReportLinkTypes",
+        "testRetargetedRootDoesNotPublishPathsOutsideTheOriginalAuthorization"
+      ],
+      "AxiomDocumentTests.DocumentFileOperationsTests": [
+        "testTrashUsesNativeServiceOrExplicitUnsupportedError",
+        "testCopyPreservesOriginalBytesIdentityAndRevision",
+        "testTypedListingsPreserveHiddenAndLinkSemantics"
+      ]
+    }
+  },
+  "nativeAudioTests": {
+    "path": "tests.xml",
+    "sha256": "07524751e0e736abcce4280719a5706515ce5bb807decaaa9b99f6e919b952ef",
+    "executed": 6,
+    "requiredMethods": {
+      "AxiomAppTests.NativeToneTests": [
+        "testActualRendererPreservesFrequencyGainAndStereoAtBothRangeEnds",
+        "testActualRendererUpdatesControlsAndProducesZeroAfterMute",
+        "testActualMixerRetainsIndependentRelativeGains",
+        "testActualRendererLimitsHeadroomAndRejectsExcessVoices",
+        "testCoordinateCueRendersTheSelectedStereoSideOffline",
+        "testToneLayoutUsesTheNativeTypesetterAndRejectsWrongAudioFormats"
+      ]
+    }
+  },
+  "nativeEditorAndAppearance": {
+    "path": "tests-swift-testing.xml",
+    "sha256": "9185dca419e83a2667cef71e019b82152b3d1026482603eee9bfef6291ca7679",
+    "executed": 8,
+    "requiredMethods": {
+      "AxiomAppTests": [
+        "longStatisticalSourcePreservesEveryCommitDuringRapidInput()",
+        "nativeStatisticNameAndSelectableValueUpdateIndependently()"
+      ]
+    }
+  },
+  "helpers": {
+    "fileCasesPerHelper": 36,
+    "listingCasesPerHelper": 14,
+    "noStderrFromActualCalls": true,
+    "nativeTrash": true,
+    "restoredTemporaryFixtures": 2
+  },
+  "appIcon": {
+    "source": {
+      "Parabola.svg": "5401644b9005032cdbbd98befe947e0e4cccb28271db5e612d7494ddb60c88f0",
+      "Secant.svg": "1ec5a0aecd9133f8763da09465f4cef03bcf457e25f5483cf51524c2fd10b42e",
+      "Intersection.svg": "0a917eafbced8c2db5741f6e5e2d1ec2e4ff88f5bd9b7806dd2685f59a4bb2e0"
+    },
+    "packaged": {
+      "name": "AppIcon",
+      "file": "AppIcon",
+      "resources": {
+        "Assets.car": "0b0928cde20769f9e21c0464ab5d5dd623551b3fae1adc6b36983709010a064f",
+        "AppIcon.icns": "f38c98b0419884160fadd0062ddad24f8d09d912f815928261e08f47441dfcd7"
+      }
+    }
+  },
+  "pointReadout": {
+    "result": "passed",
+    "methods": [
+      "testHostedPointReadoutPreservesUpdatedNamesSignedZeroAndFullPrecision",
+      "testHostedPointReadoutCopiesAdvertisedNativeSelectionTypes",
+      "testHostedPointReadoutHasNativeAXLabelValueAndSelectableCoordinates"
+    ],
+    "host": "com.apple.dt.xctest.tool",
+    "observations": 42,
+    "traversals": 32,
+    "singleMatches": 16,
+    "doubleMatches": 16,
+    "arrayTrapReproduced": false
+  },
+  "scope": "Early Apple Silicon run archive, excluding later UI and format checks. It exercises actual native components inside Xcode testing processes. Physical Mac behavior and the conclusions of the other steps remain separate."
+}

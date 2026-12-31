@@ -111,6 +111,7 @@ jobs:
           python3 script/test_native_statistical_ui_controls.py
           python3 script/test_native_statistical_settings_controls.py
           python3 script/test_native_student_artifact_replay.py
+          python3 script/test_native_ui_process.py
           python3 script/test_student_canvas_archive.py
           python3 script/test_native_offline.py
           python3 script/test_native_format_roundtrip.py --self-test
@@ -224,7 +225,7 @@ jobs:
     # job immediately; both jobs remain required evidence for acceptance.
     runs-on: xcode-27
     # The actual student XCUITest also compiles a separate debug test bundle.
-    timeout-minutes: 85
+    timeout-minutes: 110
     env:
       AXIOM_RECOGNITION_DIAGNOSTICS: '1'
     steps:
@@ -393,10 +394,17 @@ jobs:
       - name: Launch app process
         if: ${{ !cancelled() && steps.relocation.outcome == 'success' }}
         run: |
+          set -euo pipefail
+          if pgrep -x Axiom >/dev/null; then
+            echo "Another Axiom process is running, leaving it untouched." >&2
+            exit 1
+          fi
           open -n dist/Axiom.app
           sleep 3
-          pgrep -x Axiom
-          pkill -x Axiom
+          pid="$(pgrep -x Axiom)"
+          [[ "$pid" =~ ^[0-9]+$ ]]
+          [[ "$(ps -p "$pid" -o comm=)" == "$PWD/dist/Axiom.app/Contents/MacOS/Axiom" ]]
+          kill -TERM "$pid"
       - name: Verify relocated offline formula recognition
         if: ${{ !cancelled() && steps.distribution.outcome == 'success' }}
         run: python3 script/test_formula_recognition_bundle.py dist/Axiom.app --output artifacts/formula-recognition-bundle/Results.json

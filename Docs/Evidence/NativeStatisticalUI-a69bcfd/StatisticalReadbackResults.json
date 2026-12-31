@@ -1,0 +1,3669 @@
+{
+  "schemaVersion": 1,
+  "createdUTC": "2026-12-31T13:53:50.479830+00:00",
+  "environment": {
+    "system": "Darwin",
+    "machine": "arm64",
+    "platform": "macOS-27.0.1-arm64-arm-64bit-Mach-O"
+  },
+  "documentPath": "/Users/runner/work/Axiom/Axiom/artifacts/native-student-ui/Documents/StatisticalWorkflow.axiom",
+  "documentSHA256Before": "71dd8ee53fb7e7b72aa228a375152ea7bcde6bde0a217f6eb3753249544aeb9a",
+  "documentMutationOperations": [],
+  "commands": [
+    {
+      "argv": [
+        "/Users/runner/work/Axiom/Axiom/dist/Axiom.app/Contents/Helpers/axiom",
+        "--version"
+      ],
+      "stdin": null,
+      "cwd": "/Users/runner/work/Axiom/Axiom/artifacts/native-student-ui/Documents",
+      "processID": 89005,
+      "stdout": "{\"build\":\"68\",\"displayName\":\"Axiom 0.1.0 Beta 1\",\"version\":\"0.1.0-beta.1\"}\n",
+      "stderr": "",
+      "exitCode": 0,
+      "elapsedSeconds": 0.022497915999792895
+    },
+    {
+      "argv": [
+        "/Users/runner/work/Axiom/Axiom/dist/Axiom.app/Contents/Helpers/axiom",
+        "--root",
+        "/Users/runner/work/Axiom/Axiom/artifacts/native-student-ui/Documents",
+        "request",
+        "-"
+      ],
+      "stdin": "{\"operation\": \"document.open\", \"arguments\": {\"path\": \"/Users/runner/work/Axiom/Axiom/artifacts/native-student-ui/Documents/StatisticalWorkflow.axiom\"}}",
+      "cwd": "/Users/runner/work/Axiom/Axiom/artifacts/native-student-ui/Documents",
+      "processID": 89006,
+      "stdout": "{\"blocks\":[{\"column\":0,\"enabled\":true,\"id\":\"D75A854B-A3C6-4750-B568-EC4A431966C9\",\"kind\":\"plot2D\",\"source\":\"histogram([-7,-7,-7,-6,-6,-5],1/2)\",\"style\":{\"color\":\"#0A84FF\",\"lineWidth\":2,\"opacity\":1},\"title\":\"统计直方图\"},{\"column\":0,\"enabled\":true,\"id\":\"1E959FDB-120F-4907-AD5D-74F200502CDE\",\"kind\":\"plot2D\",\"source\":\"dotplot([0,0,1,1,1,2],1/2)\",\"style\":{\"color\":\"#FF9500\",\"lineWidth\":2,\"opacity\":1},\"title\":\"统计点图\"},{\"column\":0,\"enabled\":true,\"id\":\"0C53700A-5DF9-4EC1-ACF3-2E86CEFD524E\",\"kind\":\"plot2D\",\"source\":\"boxplot([7/2,4,4,4,5,5,5,6,6,13/2,19/2])\",\"style\":{\"color\":\"#AF52DE\",\"lineWidth\":2,\"opacity\":1},\"title\":\"统计箱线图\"}],\"id\":\"9D3CB776-D657-4105-A515-45416FED947F\",\"mode\":\"learning\",\"revision\":\"6D7EE8F7-4D7F-4040-8FDB-AED2F23ADD8F\",\"schemaVersion\":1,\"settings\":{\"angleMode\":\"radians\",\"precision\":15,\"showGrid\":true,\"xMax\":10,\"xMin\":-10,\"yMax\":10,\"yMin\":-10,\"zMax\":10,\"zMin\":-10},\"title\":\"Untitled\",\"variables\":{}}\n",
+      "stderr": "",
+      "exitCode": 0,
+      "elapsedSeconds": 0.02804450000030556
+    },
+    {
+      "argv": [
+        "/Users/runner/work/Axiom/Axiom/dist/Axiom.app/Contents/Helpers/axiom",
+        "--root",
+        "/Users/runner/work/Axiom/Axiom/artifacts/native-student-ui/Documents",
+        "request",
+        "-"
+      ],
+      "stdin": "{\"operation\": \"plot2d\", \"arguments\": {\"document\": {\"blocks\": [{\"column\": 0, \"enabled\": true, \"id\": \"D75A854B-A3C6-4750-B568-EC4A431966C9\", \"kind\": \"plot2D\", \"source\": \"histogram([-7,-7,-7,-6,-6,-5],1/2)\", \"style\": {\"color\": \"#0A84FF\", \"lineWidth\": 2, \"opacity\": 1}, \"title\": \"统计直方图\"}, {\"column\": 0, \"enabled\": true, \"id\": \"1E959FDB-120F-4907-AD5D-74F200502CDE\", \"kind\": \"plot2D\", \"source\": \"dotplot([0,0,1,1,1,2],1/2)\", \"style\": {\"color\": \"#FF9500\", \"lineWidth\": 2, \"opacity\": 1}, \"title\": \"统计点图\"}, {\"column\": 0, \"enabled\": true, \"id\": \"0C53700A-5DF9-4EC1-ACF3-2E86CEFD524E\", \"kind\": \"plot2D\", \"source\": \"boxplot([7/2,4,4,4,5,5,5,6,6,13/2,19/2])\", \"style\": {\"color\": \"#AF52DE\", \"lineWidth\": 2, \"opacity\": 1}, \"title\": \"统计箱线图\"}], \"id\": \"9D3CB776-D657-4105-A515-45416FED947F\", \"mode\": \"learning\", \"revision\": \"6D7EE8F7-4D7F-4040-8FDB-AED2F23ADD8F\", \"schemaVersion\": 1, \"settings\": {\"angleMode\": \"radians\", \"precision\": 15, \"showGrid\": true, \"xMax\": 10, \"xMin\": -10, \"yMax\": 10, \"yMin\": -10, \"zMax\": 10, \"zMin\": -10}, \"title\": \"Untitled\", \"variables\": {}}, \"blockID\": \"D75A854B-A3C6-4750-B568-EC4A431966C9\"}}",
+      "cwd": "/Users/runner/work/Axiom/Axiom/artifacts/native-student-ui/Documents",
+      "processID": 89007,
+      "stdout": "{\"bounds\":{\"xMax\":10,\"xMin\":-10,\"yMax\":10,\"yMin\":-10},\"kind\":\"statistical\",\"statistical\":{\"chart\":{\"columnName\":\"data\",\"configuration\":{\"alignment\":\"center\",\"binWidth\":0.5,\"boxHeight\":1,\"column\":0,\"excludeOutliers\":true,\"kind\":\"histogram\",\"position\":\"exact\",\"scale\":\"count\",\"verticalOffset\":1},\"histogram\":{\"alignment\":\"center\",\"binWidth\":0.5,\"bins\":[{\"center\":-7,\"count\":3,\"density\":1,\"height\":3,\"lower\":-7.25,\"relativeFrequency\":0.5,\"upper\":-6.75},{\"center\":-6.5,\"count\":0,\"density\":0,\"height\":0,\"lower\":-6.75,\"relativeFrequency\":0,\"upper\":-6.25},{\"center\":-6,\"count\":2,\"density\":0.6666666666666666,\"height\":2,\"lower\":-6.25,\"relativeFrequency\":0.3333333333333333,\"upper\":-5.75},{\"center\":-5.5,\"count\":0,\"density\":0,\"height\":0,\"lower\":-5.75,\"relativeFrequency\":0,\"upper\":-5.25},{\"center\":-5,\"count\":1,\"density\":0.3333333333333333,\"height\":1,\"lower\":-5.25,\"relativeFrequency\":0.16666666666666666,\"upper\":-4.75}],\"boundaryRule\":\"[lower, upper) on the unrounded source grid; a value on an exact shared edge belongs to the bin on the right; displayed coordinates are binary64 projections\",\"sampleCount\":6,\"scale\":\"count\"}},\"region\":{\"boundary\":{\"evaluationCount\":0,\"segments\":[[{\"x\":-7.25,\"y\":0},{\"x\":-6.75,\"y\":0},{\"x\":-6.75,\"y\":3},{\"x\":-7.25,\"y\":3},{\"x\":-7.25,\"y\":0}],[{\"x\":-6.25,\"y\":0},{\"x\":-5.75,\"y\":0},{\"x\":-5.75,\"y\":2},{\"x\":-6.25,\"y\":2},{\"x\":-6.25,\"y\":0}],[{\"x\":-5.25,\"y\":0},{\"x\":-4.75,\"y\":0},{\"x\":-4.75,\"y\":1},{\"x\":-5.25,\"y\":1},{\"x\":-5.25,\"y\":0}]],\"warnings\":[]},\"evaluationCount\":0,\"polygons\":[[{\"x\":-7.25,\"y\":0},{\"x\":-6.75,\"y\":0},{\"x\":-6.75,\"y\":3},{\"x\":-7.25,\"y\":3}],[{\"x\":-6.25,\"y\":0},{\"x\":-5.75,\"y\":0},{\"x\":-5.75,\"y\":2},{\"x\":-6.25,\"y\":2}],[{\"x\":-5.25,\"y\":0},{\"x\":-4.75,\"y\":0},{\"x\":-4.75,\"y\":1},{\"x\":-5.25,\"y\":1}]],\"warnings\":[]},\"source\":{\"binWidth\":{\"exact\":{\"_0\":{\"denominator\":\"2\",\"numerator\":\"1\"}}},\"data\":[{\"exact\":{\"_0\":{\"denominator\":\"1\",\"numerator\":\"-7\"}}},{\"exact\":{\"_0\":{\"denominator\":\"1\",\"numerator\":\"-7\"}}},{\"exact\":{\"_0\":{\"denominator\":\"1\",\"numerator\":\"-7\"}}},{\"exact\":{\"_0\":{\"denominator\":\"1\",\"numerator\":\"-6\"}}},{\"exact\":{\"_0\":{\"denominator\":\"1\",\"numerator\":\"-6\"}}},{\"exact\":{\"_0\":{\"denominator\":\"1\",\"numerator\":\"-5\"}}}],\"kind\":\"histogram\"}}}\n",
+      "stderr": "",
+      "exitCode": 0,
+      "elapsedSeconds": 0.026999125000202184
+    },
+    {
+      "argv": [
+        "/Users/runner/work/Axiom/Axiom/dist/Axiom.app/Contents/Helpers/axiom",
+        "--root",
+        "/Users/runner/work/Axiom/Axiom/artifacts/native-student-ui/Documents",
+        "request",
+        "-"
+      ],
+      "stdin": "{\"operation\": \"plot2d\", \"arguments\": {\"document\": {\"blocks\": [{\"column\": 0, \"enabled\": true, \"id\": \"D75A854B-A3C6-4750-B568-EC4A431966C9\", \"kind\": \"plot2D\", \"source\": \"histogram([-7,-7,-7,-6,-6,-5],1/2)\", \"style\": {\"color\": \"#0A84FF\", \"lineWidth\": 2, \"opacity\": 1}, \"title\": \"统计直方图\"}, {\"column\": 0, \"enabled\": true, \"id\": \"1E959FDB-120F-4907-AD5D-74F200502CDE\", \"kind\": \"plot2D\", \"source\": \"dotplot([0,0,1,1,1,2],1/2)\", \"style\": {\"color\": \"#FF9500\", \"lineWidth\": 2, \"opacity\": 1}, \"title\": \"统计点图\"}, {\"column\": 0, \"enabled\": true, \"id\": \"0C53700A-5DF9-4EC1-ACF3-2E86CEFD524E\", \"kind\": \"plot2D\", \"source\": \"boxplot([7/2,4,4,4,5,5,5,6,6,13/2,19/2])\", \"style\": {\"color\": \"#AF52DE\", \"lineWidth\": 2, \"opacity\": 1}, \"title\": \"统计箱线图\"}], \"id\": \"9D3CB776-D657-4105-A515-45416FED947F\", \"mode\": \"learning\", \"revision\": \"6D7EE8F7-4D7F-4040-8FDB-AED2F23ADD8F\", \"schemaVersion\": 1, \"settings\": {\"angleMode\": \"radians\", \"precision\": 15, \"showGrid\": true, \"xMax\": 10, \"xMin\": -10, \"yMax\": 10, \"yMin\": -10, \"zMax\": 10, \"zMin\": -10}, \"title\": \"Untitled\", \"variables\": {}}, \"blockID\": \"1E959FDB-120F-4907-AD5D-74F200502CDE\"}}",
+      "cwd": "/Users/runner/work/Axiom/Axiom/artifacts/native-student-ui/Documents",
+      "processID": 89008,
+      "stdout": "{\"bounds\":{\"xMax\":10,\"xMin\":-10,\"yMax\":10,\"yMin\":-10},\"kind\":\"statistical\",\"statistical\":{\"chart\":{\"columnName\":\"data\",\"configuration\":{\"alignment\":\"center\",\"binWidth\":0.5,\"boxHeight\":1,\"column\":0,\"excludeOutliers\":true,\"kind\":\"dotplot\",\"position\":\"exact\",\"scale\":\"count\",\"verticalOffset\":1},\"dotplot\":{\"alignment\":\"center\",\"binWidth\":0.5,\"boundaryRule\":\"[lower, upper) on the unrounded source grid; a value on an exact shared edge belongs to the bin on the right; displayed coordinates are binary64 projections\",\"points\":[{\"binIndex\":0,\"sourceIndex\":0,\"stack\":1,\"value\":0,\"x\":0},{\"binIndex\":0,\"sourceIndex\":1,\"stack\":2,\"value\":0,\"x\":0},{\"binIndex\":2,\"sourceIndex\":2,\"stack\":1,\"value\":1,\"x\":1},{\"binIndex\":2,\"sourceIndex\":3,\"stack\":2,\"value\":1,\"x\":1},{\"binIndex\":2,\"sourceIndex\":4,\"stack\":3,\"value\":1,\"x\":1},{\"binIndex\":4,\"sourceIndex\":5,\"stack\":1,\"value\":2,\"x\":2}],\"position\":\"exact\",\"sampleCount\":6,\"stackOrder\":\"ascending value within each bin; equal values retain input order\"}},\"region\":{\"boundary\":{\"evaluationCount\":0,\"segments\":[[{\"x\":0,\"y\":1}],[{\"x\":0,\"y\":2}],[{\"x\":1,\"y\":1}],[{\"x\":1,\"y\":2}],[{\"x\":1,\"y\":3}],[{\"x\":2,\"y\":1}]],\"warnings\":[]},\"evaluationCount\":0,\"polygons\":[],\"warnings\":[]},\"source\":{\"binWidth\":{\"exact\":{\"_0\":{\"denominator\":\"2\",\"numerator\":\"1\"}}},\"data\":[{\"exact\":{\"_0\":{\"denominator\":\"1\",\"numerator\":\"0\"}}},{\"exact\":{\"_0\":{\"denominator\":\"1\",\"numerator\":\"0\"}}},{\"exact\":{\"_0\":{\"denominator\":\"1\",\"numerator\":\"1\"}}},{\"exact\":{\"_0\":{\"denominator\":\"1\",\"numerator\":\"1\"}}},{\"exact\":{\"_0\":{\"denominator\":\"1\",\"numerator\":\"1\"}}},{\"exact\":{\"_0\":{\"denominator\":\"1\",\"numerator\":\"2\"}}}],\"kind\":\"dotplot\"}}}\n",
+      "stderr": "",
+      "exitCode": 0,
+      "elapsedSeconds": 0.03893758300000627
+    },
+    {
+      "argv": [
+        "/Users/runner/work/Axiom/Axiom/dist/Axiom.app/Contents/Helpers/axiom",
+        "--root",
+        "/Users/runner/work/Axiom/Axiom/artifacts/native-student-ui/Documents",
+        "request",
+        "-"
+      ],
+      "stdin": "{\"operation\": \"plot2d\", \"arguments\": {\"document\": {\"blocks\": [{\"column\": 0, \"enabled\": true, \"id\": \"D75A854B-A3C6-4750-B568-EC4A431966C9\", \"kind\": \"plot2D\", \"source\": \"histogram([-7,-7,-7,-6,-6,-5],1/2)\", \"style\": {\"color\": \"#0A84FF\", \"lineWidth\": 2, \"opacity\": 1}, \"title\": \"统计直方图\"}, {\"column\": 0, \"enabled\": true, \"id\": \"1E959FDB-120F-4907-AD5D-74F200502CDE\", \"kind\": \"plot2D\", \"source\": \"dotplot([0,0,1,1,1,2],1/2)\", \"style\": {\"color\": \"#FF9500\", \"lineWidth\": 2, \"opacity\": 1}, \"title\": \"统计点图\"}, {\"column\": 0, \"enabled\": true, \"id\": \"0C53700A-5DF9-4EC1-ACF3-2E86CEFD524E\", \"kind\": \"plot2D\", \"source\": \"boxplot([7/2,4,4,4,5,5,5,6,6,13/2,19/2])\", \"style\": {\"color\": \"#AF52DE\", \"lineWidth\": 2, \"opacity\": 1}, \"title\": \"统计箱线图\"}], \"id\": \"9D3CB776-D657-4105-A515-45416FED947F\", \"mode\": \"learning\", \"revision\": \"6D7EE8F7-4D7F-4040-8FDB-AED2F23ADD8F\", \"schemaVersion\": 1, \"settings\": {\"angleMode\": \"radians\", \"precision\": 15, \"showGrid\": true, \"xMax\": 10, \"xMin\": -10, \"yMax\": 10, \"yMin\": -10, \"zMax\": 10, \"zMin\": -10}, \"title\": \"Untitled\", \"variables\": {}}, \"blockID\": \"0C53700A-5DF9-4EC1-ACF3-2E86CEFD524E\"}}",
+      "cwd": "/Users/runner/work/Axiom/Axiom/artifacts/native-student-ui/Documents",
+      "processID": 89009,
+      "stdout": "{\"bounds\":{\"xMax\":10,\"xMin\":-10,\"yMax\":10,\"yMin\":-10},\"kind\":\"statistical\",\"statistical\":{\"chart\":{\"boxplot\":{\"boxHeight\":1,\"excludeOutliers\":true,\"firstQuartile\":4,\"identifiedOutlierCount\":1,\"lowerWhisker\":3.5,\"maximum\":9.5,\"median\":5,\"minimum\":3.5,\"outliers\":[9.5],\"quartileMethod\":\"Moore–McCabe; medians of halves, excluding an odd-length sample's median\",\"sampleCount\":11,\"thirdQuartile\":6,\"upperWhisker\":6.5,\"verticalOffset\":1},\"columnName\":\"data\",\"configuration\":{\"alignment\":\"center\",\"binWidth\":1,\"boxHeight\":1,\"column\":0,\"excludeOutliers\":true,\"kind\":\"boxplot\",\"position\":\"exact\",\"scale\":\"count\",\"verticalOffset\":1}},\"region\":{\"boundary\":{\"evaluationCount\":0,\"segments\":[[{\"x\":4,\"y\":0.5},{\"x\":6,\"y\":0.5},{\"x\":6,\"y\":1.5},{\"x\":4,\"y\":1.5},{\"x\":4,\"y\":0.5}],[{\"x\":3.5,\"y\":1},{\"x\":4,\"y\":1}],[{\"x\":6,\"y\":1},{\"x\":6.5,\"y\":1}],[{\"x\":3.5,\"y\":0.75},{\"x\":3.5,\"y\":1.25}],[{\"x\":6.5,\"y\":0.75},{\"x\":6.5,\"y\":1.25}],[{\"x\":5,\"y\":0.5},{\"x\":5,\"y\":1.5}],[{\"x\":9.5,\"y\":1}]],\"warnings\":[]},\"evaluationCount\":0,\"polygons\":[[{\"x\":4,\"y\":0.5},{\"x\":6,\"y\":0.5},{\"x\":6,\"y\":1.5},{\"x\":4,\"y\":1.5}]],\"warnings\":[]},\"source\":{\"binWidth\":{\"exact\":{\"_0\":{\"denominator\":\"1\",\"numerator\":\"1\"}}},\"data\":[{\"exact\":{\"_0\":{\"denominator\":\"2\",\"numerator\":\"7\"}}},{\"exact\":{\"_0\":{\"denominator\":\"1\",\"numerator\":\"4\"}}},{\"exact\":{\"_0\":{\"denominator\":\"1\",\"numerator\":\"4\"}}},{\"exact\":{\"_0\":{\"denominator\":\"1\",\"numerator\":\"4\"}}},{\"exact\":{\"_0\":{\"denominator\":\"1\",\"numerator\":\"5\"}}},{\"exact\":{\"_0\":{\"denominator\":\"1\",\"numerator\":\"5\"}}},{\"exact\":{\"_0\":{\"denominator\":\"1\",\"numerator\":\"5\"}}},{\"exact\":{\"_0\":{\"denominator\":\"1\",\"numerator\":\"6\"}}},{\"exact\":{\"_0\":{\"denominator\":\"1\",\"numerator\":\"6\"}}},{\"exact\":{\"_0\":{\"denominator\":\"2\",\"numerator\":\"13\"}}},{\"exact\":{\"_0\":{\"denominator\":\"2\",\"numerator\":\"19\"}}}],\"kind\":\"boxplot\"}}}\n",
+      "stderr": "",
+      "exitCode": 0,
+      "elapsedSeconds": 0.03771599999981845
+    },
+    {
+      "argv": [
+        "/Users/runner/work/Axiom/Axiom/dist/Axiom.app/Contents/Helpers/axiom-mcp",
+        "--root",
+        "/Users/runner/work/Axiom/Axiom/artifacts/native-student-ui/Documents"
+      ],
+      "stdin": "{\"jsonrpc\": \"2.0\", \"id\": \"initialize\", \"method\": \"initialize\", \"params\": {\"protocolVersion\": \"2025-11-25\", \"capabilities\": {}, \"clientInfo\": {\"name\": \"axiom-native-statistical-readback\", \"version\": \"1\"}}}\n{\"jsonrpc\": \"2.0\", \"method\": \"notifications/initialized\"}\n{\"jsonrpc\": \"2.0\", \"id\": \"readback\", \"method\": \"tools/call\", \"params\": {\"name\": \"document.open\", \"arguments\": {\"path\": \"/Users/runner/work/Axiom/Axiom/artifacts/native-student-ui/Documents/StatisticalWorkflow.axiom\"}}}\n",
+      "cwd": "/Users/runner/work/Axiom/Axiom/artifacts/native-student-ui/Documents",
+      "processID": 89010,
+      "stdout": "{\"id\":\"initialize\",\"jsonrpc\":\"2.0\",\"result\":{\"capabilities\":{\"tools\":{\"listChanged\":false}},\"instructions\":\"Offline math and editable documents through Axiom's shared engine. Inspect convergence, residuals, domains and diagnostics. Rendered images are not editable documents. Existing file saves require revision preconditions. Recognition results require review before calculation.\",\"protocolVersion\":\"2025-11-25\",\"serverInfo\":{\"name\":\"axiom-mcp\",\"title\":\"Axiom\",\"version\":\"0.1.0-beta.1\"}}}\n{\"id\":\"readback\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"blocks\\\":[{\\\"column\\\":0,\\\"enabled\\\":true,\\\"id\\\":\\\"D75A854B-A3C6-4750-B568-EC4A431966C9\\\",\\\"kind\\\":\\\"plot2D\\\",\\\"source\\\":\\\"histogram([-7,-7,-7,-6,-6,-5],1/2)\\\",\\\"style\\\":{\\\"color\\\":\\\"#0A84FF\\\",\\\"lineWidth\\\":2,\\\"opacity\\\":1},\\\"title\\\":\\\"统计直方图\\\"},{\\\"column\\\":0,\\\"enabled\\\":true,\\\"id\\\":\\\"1E959FDB-120F-4907-AD5D-74F200502CDE\\\",\\\"kind\\\":\\\"plot2D\\\",\\\"source\\\":\\\"dotplot([0,0,1,1,1,2],1/2)\\\",\\\"style\\\":{\\\"color\\\":\\\"#FF9500\\\",\\\"lineWidth\\\":2,\\\"opacity\\\":1},\\\"title\\\":\\\"统计点图\\\"},{\\\"column\\\":0,\\\"enabled\\\":true,\\\"id\\\":\\\"0C53700A-5DF9-4EC1-ACF3-2E86CEFD524E\\\",\\\"kind\\\":\\\"plot2D\\\",\\\"source\\\":\\\"boxplot([7/2,4,4,4,5,5,5,6,6,13/2,19/2])\\\",\\\"style\\\":{\\\"color\\\":\\\"#AF52DE\\\",\\\"lineWidth\\\":2,\\\"opacity\\\":1},\\\"title\\\":\\\"统计箱线图\\\"}],\\\"id\\\":\\\"9D3CB776-D657-4105-A515-45416FED947F\\\",\\\"mode\\\":\\\"learning\\\",\\\"revision\\\":\\\"6D7EE8F7-4D7F-4040-8FDB-AED2F23ADD8F\\\",\\\"schemaVersion\\\":1,\\\"settings\\\":{\\\"angleMode\\\":\\\"radians\\\",\\\"precision\\\":15,\\\"showGrid\\\":true,\\\"xMax\\\":10,\\\"xMin\\\":-10,\\\"yMax\\\":10,\\\"yMin\\\":-10,\\\"zMax\\\":10,\\\"zMin\\\":-10},\\\"title\\\":\\\"Untitled\\\",\\\"variables\\\":{}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"blocks\":[{\"column\":0,\"enabled\":true,\"id\":\"D75A854B-A3C6-4750-B568-EC4A431966C9\",\"kind\":\"plot2D\",\"source\":\"histogram([-7,-7,-7,-6,-6,-5],1/2)\",\"style\":{\"color\":\"#0A84FF\",\"lineWidth\":2,\"opacity\":1},\"title\":\"统计直方图\"},{\"column\":0,\"enabled\":true,\"id\":\"1E959FDB-120F-4907-AD5D-74F200502CDE\",\"kind\":\"plot2D\",\"source\":\"dotplot([0,0,1,1,1,2],1/2)\",\"style\":{\"color\":\"#FF9500\",\"lineWidth\":2,\"opacity\":1},\"title\":\"统计点图\"},{\"column\":0,\"enabled\":true,\"id\":\"0C53700A-5DF9-4EC1-ACF3-2E86CEFD524E\",\"kind\":\"plot2D\",\"source\":\"boxplot([7/2,4,4,4,5,5,5,6,6,13/2,19/2])\",\"style\":{\"color\":\"#AF52DE\",\"lineWidth\":2,\"opacity\":1},\"title\":\"统计箱线图\"}],\"id\":\"9D3CB776-D657-4105-A515-45416FED947F\",\"mode\":\"learning\",\"revision\":\"6D7EE8F7-4D7F-4040-8FDB-AED2F23ADD8F\",\"schemaVersion\":1,\"settings\":{\"angleMode\":\"radians\",\"precision\":15,\"showGrid\":true,\"xMax\":10,\"xMin\":-10,\"yMax\":10,\"yMin\":-10,\"zMax\":10,\"zMin\":-10},\"title\":\"Untitled\",\"variables\":{}}}}\n",
+      "stderr": "",
+      "exitCode": 0,
+      "elapsedSeconds": 0.031693041999915295
+    },
+    {
+      "argv": [
+        "/Users/runner/work/Axiom/Axiom/dist/Axiom.app/Contents/Helpers/axiom-mcp",
+        "--root",
+        "/Users/runner/work/Axiom/Axiom/artifacts/native-student-ui/Documents"
+      ],
+      "stdin": "{\"jsonrpc\": \"2.0\", \"id\": \"initialize\", \"method\": \"initialize\", \"params\": {\"protocolVersion\": \"2025-11-25\", \"capabilities\": {}, \"clientInfo\": {\"name\": \"axiom-native-statistical-readback\", \"version\": \"1\"}}}\n{\"jsonrpc\": \"2.0\", \"method\": \"notifications/initialized\"}\n{\"jsonrpc\": \"2.0\", \"id\": \"readback\", \"method\": \"tools/call\", \"params\": {\"name\": \"plot2d\", \"arguments\": {\"document\": {\"blocks\": [{\"column\": 0, \"enabled\": true, \"id\": \"D75A854B-A3C6-4750-B568-EC4A431966C9\", \"kind\": \"plot2D\", \"source\": \"histogram([-7,-7,-7,-6,-6,-5],1/2)\", \"style\": {\"color\": \"#0A84FF\", \"lineWidth\": 2, \"opacity\": 1}, \"title\": \"统计直方图\"}, {\"column\": 0, \"enabled\": true, \"id\": \"1E959FDB-120F-4907-AD5D-74F200502CDE\", \"kind\": \"plot2D\", \"source\": \"dotplot([0,0,1,1,1,2],1/2)\", \"style\": {\"color\": \"#FF9500\", \"lineWidth\": 2, \"opacity\": 1}, \"title\": \"统计点图\"}, {\"column\": 0, \"enabled\": true, \"id\": \"0C53700A-5DF9-4EC1-ACF3-2E86CEFD524E\", \"kind\": \"plot2D\", \"source\": \"boxplot([7/2,4,4,4,5,5,5,6,6,13/2,19/2])\", \"style\": {\"color\": \"#AF52DE\", \"lineWidth\": 2, \"opacity\": 1}, \"title\": \"统计箱线图\"}], \"id\": \"9D3CB776-D657-4105-A515-45416FED947F\", \"mode\": \"learning\", \"revision\": \"6D7EE8F7-4D7F-4040-8FDB-AED2F23ADD8F\", \"schemaVersion\": 1, \"settings\": {\"angleMode\": \"radians\", \"precision\": 15, \"showGrid\": true, \"xMax\": 10, \"xMin\": -10, \"yMax\": 10, \"yMin\": -10, \"zMax\": 10, \"zMin\": -10}, \"title\": \"Untitled\", \"variables\": {}}, \"blockID\": \"D75A854B-A3C6-4750-B568-EC4A431966C9\"}}}\n",
+      "cwd": "/Users/runner/work/Axiom/Axiom/artifacts/native-student-ui/Documents",
+      "processID": 89011,
+      "stdout": "{\"id\":\"initialize\",\"jsonrpc\":\"2.0\",\"result\":{\"capabilities\":{\"tools\":{\"listChanged\":false}},\"instructions\":\"Offline math and editable documents through Axiom's shared engine. Inspect convergence, residuals, domains and diagnostics. Rendered images are not editable documents. Existing file saves require revision preconditions. Recognition results require review before calculation.\",\"protocolVersion\":\"2025-11-25\",\"serverInfo\":{\"name\":\"axiom-mcp\",\"title\":\"Axiom\",\"version\":\"0.1.0-beta.1\"}}}\n{\"id\":\"readback\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"bounds\\\":{\\\"xMax\\\":10,\\\"xMin\\\":-10,\\\"yMax\\\":10,\\\"yMin\\\":-10},\\\"kind\\\":\\\"statistical\\\",\\\"statistical\\\":{\\\"chart\\\":{\\\"columnName\\\":\\\"data\\\",\\\"configuration\\\":{\\\"alignment\\\":\\\"center\\\",\\\"binWidth\\\":0.5,\\\"boxHeight\\\":1,\\\"column\\\":0,\\\"excludeOutliers\\\":true,\\\"kind\\\":\\\"histogram\\\",\\\"position\\\":\\\"exact\\\",\\\"scale\\\":\\\"count\\\",\\\"verticalOffset\\\":1},\\\"histogram\\\":{\\\"alignment\\\":\\\"center\\\",\\\"binWidth\\\":0.5,\\\"bins\\\":[{\\\"center\\\":-7,\\\"count\\\":3,\\\"density\\\":1,\\\"height\\\":3,\\\"lower\\\":-7.25,\\\"relativeFrequency\\\":0.5,\\\"upper\\\":-6.75},{\\\"center\\\":-6.5,\\\"count\\\":0,\\\"density\\\":0,\\\"height\\\":0,\\\"lower\\\":-6.75,\\\"relativeFrequency\\\":0,\\\"upper\\\":-6.25},{\\\"center\\\":-6,\\\"count\\\":2,\\\"density\\\":0.6666666666666666,\\\"height\\\":2,\\\"lower\\\":-6.25,\\\"relativeFrequency\\\":0.3333333333333333,\\\"upper\\\":-5.75},{\\\"center\\\":-5.5,\\\"count\\\":0,\\\"density\\\":0,\\\"height\\\":0,\\\"lower\\\":-5.75,\\\"relativeFrequency\\\":0,\\\"upper\\\":-5.25},{\\\"center\\\":-5,\\\"count\\\":1,\\\"density\\\":0.3333333333333333,\\\"height\\\":1,\\\"lower\\\":-5.25,\\\"relativeFrequency\\\":0.16666666666666666,\\\"upper\\\":-4.75}],\\\"boundaryRule\\\":\\\"[lower, upper) on the unrounded source grid; a value on an exact shared edge belongs to the bin on the right; displayed coordinates are binary64 projections\\\",\\\"sampleCount\\\":6,\\\"scale\\\":\\\"count\\\"}},\\\"region\\\":{\\\"boundary\\\":{\\\"evaluationCount\\\":0,\\\"segments\\\":[[{\\\"x\\\":-7.25,\\\"y\\\":0},{\\\"x\\\":-6.75,\\\"y\\\":0},{\\\"x\\\":-6.75,\\\"y\\\":3},{\\\"x\\\":-7.25,\\\"y\\\":3},{\\\"x\\\":-7.25,\\\"y\\\":0}],[{\\\"x\\\":-6.25,\\\"y\\\":0},{\\\"x\\\":-5.75,\\\"y\\\":0},{\\\"x\\\":-5.75,\\\"y\\\":2},{\\\"x\\\":-6.25,\\\"y\\\":2},{\\\"x\\\":-6.25,\\\"y\\\":0}],[{\\\"x\\\":-5.25,\\\"y\\\":0},{\\\"x\\\":-4.75,\\\"y\\\":0},{\\\"x\\\":-4.75,\\\"y\\\":1},{\\\"x\\\":-5.25,\\\"y\\\":1},{\\\"x\\\":-5.25,\\\"y\\\":0}]],\\\"warnings\\\":[]},\\\"evaluationCount\\\":0,\\\"polygons\\\":[[{\\\"x\\\":-7.25,\\\"y\\\":0},{\\\"x\\\":-6.75,\\\"y\\\":0},{\\\"x\\\":-6.75,\\\"y\\\":3},{\\\"x\\\":-7.25,\\\"y\\\":3}],[{\\\"x\\\":-6.25,\\\"y\\\":0},{\\\"x\\\":-5.75,\\\"y\\\":0},{\\\"x\\\":-5.75,\\\"y\\\":2},{\\\"x\\\":-6.25,\\\"y\\\":2}],[{\\\"x\\\":-5.25,\\\"y\\\":0},{\\\"x\\\":-4.75,\\\"y\\\":0},{\\\"x\\\":-4.75,\\\"y\\\":1},{\\\"x\\\":-5.25,\\\"y\\\":1}]],\\\"warnings\\\":[]},\\\"source\\\":{\\\"binWidth\\\":{\\\"exact\\\":{\\\"_0\\\":{\\\"denominator\\\":\\\"2\\\",\\\"numerator\\\":\\\"1\\\"}}},\\\"data\\\":[{\\\"exact\\\":{\\\"_0\\\":{\\\"denominator\\\":\\\"1\\\",\\\"numerator\\\":\\\"-7\\\"}}},{\\\"exact\\\":{\\\"_0\\\":{\\\"denominator\\\":\\\"1\\\",\\\"numerator\\\":\\\"-7\\\"}}},{\\\"exact\\\":{\\\"_0\\\":{\\\"denominator\\\":\\\"1\\\",\\\"numerator\\\":\\\"-7\\\"}}},{\\\"exact\\\":{\\\"_0\\\":{\\\"denominator\\\":\\\"1\\\",\\\"numerator\\\":\\\"-6\\\"}}},{\\\"exact\\\":{\\\"_0\\\":{\\\"denominator\\\":\\\"1\\\",\\\"numerator\\\":\\\"-6\\\"}}},{\\\"exact\\\":{\\\"_0\\\":{\\\"denominator\\\":\\\"1\\\",\\\"numerator\\\":\\\"-5\\\"}}}],\\\"kind\\\":\\\"histogram\\\"}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"bounds\":{\"xMax\":10,\"xMin\":-10,\"yMax\":10,\"yMin\":-10},\"kind\":\"statistical\",\"statistical\":{\"chart\":{\"columnName\":\"data\",\"configuration\":{\"alignment\":\"center\",\"binWidth\":0.5,\"boxHeight\":1,\"column\":0,\"excludeOutliers\":true,\"kind\":\"histogram\",\"position\":\"exact\",\"scale\":\"count\",\"verticalOffset\":1},\"histogram\":{\"alignment\":\"center\",\"binWidth\":0.5,\"bins\":[{\"center\":-7,\"count\":3,\"density\":1,\"height\":3,\"lower\":-7.25,\"relativeFrequency\":0.5,\"upper\":-6.75},{\"center\":-6.5,\"count\":0,\"density\":0,\"height\":0,\"lower\":-6.75,\"relativeFrequency\":0,\"upper\":-6.25},{\"center\":-6,\"count\":2,\"density\":0.6666666666666666,\"height\":2,\"lower\":-6.25,\"relativeFrequency\":0.3333333333333333,\"upper\":-5.75},{\"center\":-5.5,\"count\":0,\"density\":0,\"height\":0,\"lower\":-5.75,\"relativeFrequency\":0,\"upper\":-5.25},{\"center\":-5,\"count\":1,\"density\":0.3333333333333333,\"height\":1,\"lower\":-5.25,\"relativeFrequency\":0.16666666666666666,\"upper\":-4.75}],\"boundaryRule\":\"[lower, upper) on the unrounded source grid; a value on an exact shared edge belongs to the bin on the right; displayed coordinates are binary64 projections\",\"sampleCount\":6,\"scale\":\"count\"}},\"region\":{\"boundary\":{\"evaluationCount\":0,\"segments\":[[{\"x\":-7.25,\"y\":0},{\"x\":-6.75,\"y\":0},{\"x\":-6.75,\"y\":3},{\"x\":-7.25,\"y\":3},{\"x\":-7.25,\"y\":0}],[{\"x\":-6.25,\"y\":0},{\"x\":-5.75,\"y\":0},{\"x\":-5.75,\"y\":2},{\"x\":-6.25,\"y\":2},{\"x\":-6.25,\"y\":0}],[{\"x\":-5.25,\"y\":0},{\"x\":-4.75,\"y\":0},{\"x\":-4.75,\"y\":1},{\"x\":-5.25,\"y\":1},{\"x\":-5.25,\"y\":0}]],\"warnings\":[]},\"evaluationCount\":0,\"polygons\":[[{\"x\":-7.25,\"y\":0},{\"x\":-6.75,\"y\":0},{\"x\":-6.75,\"y\":3},{\"x\":-7.25,\"y\":3}],[{\"x\":-6.25,\"y\":0},{\"x\":-5.75,\"y\":0},{\"x\":-5.75,\"y\":2},{\"x\":-6.25,\"y\":2}],[{\"x\":-5.25,\"y\":0},{\"x\":-4.75,\"y\":0},{\"x\":-4.75,\"y\":1},{\"x\":-5.25,\"y\":1}]],\"warnings\":[]},\"source\":{\"binWidth\":{\"exact\":{\"_0\":{\"denominator\":\"2\",\"numerator\":\"1\"}}},\"data\":[{\"exact\":{\"_0\":{\"denominator\":\"1\",\"numerator\":\"-7\"}}},{\"exact\":{\"_0\":{\"denominator\":\"1\",\"numerator\":\"-7\"}}},{\"exact\":{\"_0\":{\"denominator\":\"1\",\"numerator\":\"-7\"}}},{\"exact\":{\"_0\":{\"denominator\":\"1\",\"numerator\":\"-6\"}}},{\"exact\":{\"_0\":{\"denominator\":\"1\",\"numerator\":\"-6\"}}},{\"exact\":{\"_0\":{\"denominator\":\"1\",\"numerator\":\"-5\"}}}],\"kind\":\"histogram\"}}}}}\n",
+      "stderr": "",
+      "exitCode": 0,
+      "elapsedSeconds": 0.04612474999976257
+    },
+    {
+      "argv": [
+        "/Users/runner/work/Axiom/Axiom/dist/Axiom.app/Contents/Helpers/axiom-mcp",
+        "--root",
+        "/Users/runner/work/Axiom/Axiom/artifacts/native-student-ui/Documents"
+      ],
+      "stdin": "{\"jsonrpc\": \"2.0\", \"id\": \"initialize\", \"method\": \"initialize\", \"params\": {\"protocolVersion\": \"2025-11-25\", \"capabilities\": {}, \"clientInfo\": {\"name\": \"axiom-native-statistical-readback\", \"version\": \"1\"}}}\n{\"jsonrpc\": \"2.0\", \"method\": \"notifications/initialized\"}\n{\"jsonrpc\": \"2.0\", \"id\": \"readback\", \"method\": \"tools/call\", \"params\": {\"name\": \"plot2d\", \"arguments\": {\"document\": {\"blocks\": [{\"column\": 0, \"enabled\": true, \"id\": \"D75A854B-A3C6-4750-B568-EC4A431966C9\", \"kind\": \"plot2D\", \"source\": \"histogram([-7,-7,-7,-6,-6,-5],1/2)\", \"style\": {\"color\": \"#0A84FF\", \"lineWidth\": 2, \"opacity\": 1}, \"title\": \"统计直方图\"}, {\"column\": 0, \"enabled\": true, \"id\": \"1E959FDB-120F-4907-AD5D-74F200502CDE\", \"kind\": \"plot2D\", \"source\": \"dotplot([0,0,1,1,1,2],1/2)\", \"style\": {\"color\": \"#FF9500\", \"lineWidth\": 2, \"opacity\": 1}, \"title\": \"统计点图\"}, {\"column\": 0, \"enabled\": true, \"id\": \"0C53700A-5DF9-4EC1-ACF3-2E86CEFD524E\", \"kind\": \"plot2D\", \"source\": \"boxplot([7/2,4,4,4,5,5,5,6,6,13/2,19/2])\", \"style\": {\"color\": \"#AF52DE\", \"lineWidth\": 2, \"opacity\": 1}, \"title\": \"统计箱线图\"}], \"id\": \"9D3CB776-D657-4105-A515-45416FED947F\", \"mode\": \"learning\", \"revision\": \"6D7EE8F7-4D7F-4040-8FDB-AED2F23ADD8F\", \"schemaVersion\": 1, \"settings\": {\"angleMode\": \"radians\", \"precision\": 15, \"showGrid\": true, \"xMax\": 10, \"xMin\": -10, \"yMax\": 10, \"yMin\": -10, \"zMax\": 10, \"zMin\": -10}, \"title\": \"Untitled\", \"variables\": {}}, \"blockID\": \"1E959FDB-120F-4907-AD5D-74F200502CDE\"}}}\n",
+      "cwd": "/Users/runner/work/Axiom/Axiom/artifacts/native-student-ui/Documents",
+      "processID": 89014,
+      "stdout": "{\"id\":\"initialize\",\"jsonrpc\":\"2.0\",\"result\":{\"capabilities\":{\"tools\":{\"listChanged\":false}},\"instructions\":\"Offline math and editable documents through Axiom's shared engine. Inspect convergence, residuals, domains and diagnostics. Rendered images are not editable documents. Existing file saves require revision preconditions. Recognition results require review before calculation.\",\"protocolVersion\":\"2025-11-25\",\"serverInfo\":{\"name\":\"axiom-mcp\",\"title\":\"Axiom\",\"version\":\"0.1.0-beta.1\"}}}\n{\"id\":\"readback\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"bounds\\\":{\\\"xMax\\\":10,\\\"xMin\\\":-10,\\\"yMax\\\":10,\\\"yMin\\\":-10},\\\"kind\\\":\\\"statistical\\\",\\\"statistical\\\":{\\\"chart\\\":{\\\"columnName\\\":\\\"data\\\",\\\"configuration\\\":{\\\"alignment\\\":\\\"center\\\",\\\"binWidth\\\":0.5,\\\"boxHeight\\\":1,\\\"column\\\":0,\\\"excludeOutliers\\\":true,\\\"kind\\\":\\\"dotplot\\\",\\\"position\\\":\\\"exact\\\",\\\"scale\\\":\\\"count\\\",\\\"verticalOffset\\\":1},\\\"dotplot\\\":{\\\"alignment\\\":\\\"center\\\",\\\"binWidth\\\":0.5,\\\"boundaryRule\\\":\\\"[lower, upper) on the unrounded source grid; a value on an exact shared edge belongs to the bin on the right; displayed coordinates are binary64 projections\\\",\\\"points\\\":[{\\\"binIndex\\\":0,\\\"sourceIndex\\\":0,\\\"stack\\\":1,\\\"value\\\":0,\\\"x\\\":0},{\\\"binIndex\\\":0,\\\"sourceIndex\\\":1,\\\"stack\\\":2,\\\"value\\\":0,\\\"x\\\":0},{\\\"binIndex\\\":2,\\\"sourceIndex\\\":2,\\\"stack\\\":1,\\\"value\\\":1,\\\"x\\\":1},{\\\"binIndex\\\":2,\\\"sourceIndex\\\":3,\\\"stack\\\":2,\\\"value\\\":1,\\\"x\\\":1},{\\\"binIndex\\\":2,\\\"sourceIndex\\\":4,\\\"stack\\\":3,\\\"value\\\":1,\\\"x\\\":1},{\\\"binIndex\\\":4,\\\"sourceIndex\\\":5,\\\"stack\\\":1,\\\"value\\\":2,\\\"x\\\":2}],\\\"position\\\":\\\"exact\\\",\\\"sampleCount\\\":6,\\\"stackOrder\\\":\\\"ascending value within each bin; equal values retain input order\\\"}},\\\"region\\\":{\\\"boundary\\\":{\\\"evaluationCount\\\":0,\\\"segments\\\":[[{\\\"x\\\":0,\\\"y\\\":1}],[{\\\"x\\\":0,\\\"y\\\":2}],[{\\\"x\\\":1,\\\"y\\\":1}],[{\\\"x\\\":1,\\\"y\\\":2}],[{\\\"x\\\":1,\\\"y\\\":3}],[{\\\"x\\\":2,\\\"y\\\":1}]],\\\"warnings\\\":[]},\\\"evaluationCount\\\":0,\\\"polygons\\\":[],\\\"warnings\\\":[]},\\\"source\\\":{\\\"binWidth\\\":{\\\"exact\\\":{\\\"_0\\\":{\\\"denominator\\\":\\\"2\\\",\\\"numerator\\\":\\\"1\\\"}}},\\\"data\\\":[{\\\"exact\\\":{\\\"_0\\\":{\\\"denominator\\\":\\\"1\\\",\\\"numerator\\\":\\\"0\\\"}}},{\\\"exact\\\":{\\\"_0\\\":{\\\"denominator\\\":\\\"1\\\",\\\"numerator\\\":\\\"0\\\"}}},{\\\"exact\\\":{\\\"_0\\\":{\\\"denominator\\\":\\\"1\\\",\\\"numerator\\\":\\\"1\\\"}}},{\\\"exact\\\":{\\\"_0\\\":{\\\"denominator\\\":\\\"1\\\",\\\"numerator\\\":\\\"1\\\"}}},{\\\"exact\\\":{\\\"_0\\\":{\\\"denominator\\\":\\\"1\\\",\\\"numerator\\\":\\\"1\\\"}}},{\\\"exact\\\":{\\\"_0\\\":{\\\"denominator\\\":\\\"1\\\",\\\"numerator\\\":\\\"2\\\"}}}],\\\"kind\\\":\\\"dotplot\\\"}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"bounds\":{\"xMax\":10,\"xMin\":-10,\"yMax\":10,\"yMin\":-10},\"kind\":\"statistical\",\"statistical\":{\"chart\":{\"columnName\":\"data\",\"configuration\":{\"alignment\":\"center\",\"binWidth\":0.5,\"boxHeight\":1,\"column\":0,\"excludeOutliers\":true,\"kind\":\"dotplot\",\"position\":\"exact\",\"scale\":\"count\",\"verticalOffset\":1},\"dotplot\":{\"alignment\":\"center\",\"binWidth\":0.5,\"boundaryRule\":\"[lower, upper) on the unrounded source grid; a value on an exact shared edge belongs to the bin on the right; displayed coordinates are binary64 projections\",\"points\":[{\"binIndex\":0,\"sourceIndex\":0,\"stack\":1,\"value\":0,\"x\":0},{\"binIndex\":0,\"sourceIndex\":1,\"stack\":2,\"value\":0,\"x\":0},{\"binIndex\":2,\"sourceIndex\":2,\"stack\":1,\"value\":1,\"x\":1},{\"binIndex\":2,\"sourceIndex\":3,\"stack\":2,\"value\":1,\"x\":1},{\"binIndex\":2,\"sourceIndex\":4,\"stack\":3,\"value\":1,\"x\":1},{\"binIndex\":4,\"sourceIndex\":5,\"stack\":1,\"value\":2,\"x\":2}],\"position\":\"exact\",\"sampleCount\":6,\"stackOrder\":\"ascending value within each bin; equal values retain input order\"}},\"region\":{\"boundary\":{\"evaluationCount\":0,\"segments\":[[{\"x\":0,\"y\":1}],[{\"x\":0,\"y\":2}],[{\"x\":1,\"y\":1}],[{\"x\":1,\"y\":2}],[{\"x\":1,\"y\":3}],[{\"x\":2,\"y\":1}]],\"warnings\":[]},\"evaluationCount\":0,\"polygons\":[],\"warnings\":[]},\"source\":{\"binWidth\":{\"exact\":{\"_0\":{\"denominator\":\"2\",\"numerator\":\"1\"}}},\"data\":[{\"exact\":{\"_0\":{\"denominator\":\"1\",\"numerator\":\"0\"}}},{\"exact\":{\"_0\":{\"denominator\":\"1\",\"numerator\":\"0\"}}},{\"exact\":{\"_0\":{\"denominator\":\"1\",\"numerator\":\"1\"}}},{\"exact\":{\"_0\":{\"denominator\":\"1\",\"numerator\":\"1\"}}},{\"exact\":{\"_0\":{\"denominator\":\"1\",\"numerator\":\"1\"}}},{\"exact\":{\"_0\":{\"denominator\":\"1\",\"numerator\":\"2\"}}}],\"kind\":\"dotplot\"}}}}}\n",
+      "stderr": "",
+      "exitCode": 0,
+      "elapsedSeconds": 0.04622445799986963
+    },
+    {
+      "argv": [
+        "/Users/runner/work/Axiom/Axiom/dist/Axiom.app/Contents/Helpers/axiom-mcp",
+        "--root",
+        "/Users/runner/work/Axiom/Axiom/artifacts/native-student-ui/Documents"
+      ],
+      "stdin": "{\"jsonrpc\": \"2.0\", \"id\": \"initialize\", \"method\": \"initialize\", \"params\": {\"protocolVersion\": \"2025-11-25\", \"capabilities\": {}, \"clientInfo\": {\"name\": \"axiom-native-statistical-readback\", \"version\": \"1\"}}}\n{\"jsonrpc\": \"2.0\", \"method\": \"notifications/initialized\"}\n{\"jsonrpc\": \"2.0\", \"id\": \"readback\", \"method\": \"tools/call\", \"params\": {\"name\": \"plot2d\", \"arguments\": {\"document\": {\"blocks\": [{\"column\": 0, \"enabled\": true, \"id\": \"D75A854B-A3C6-4750-B568-EC4A431966C9\", \"kind\": \"plot2D\", \"source\": \"histogram([-7,-7,-7,-6,-6,-5],1/2)\", \"style\": {\"color\": \"#0A84FF\", \"lineWidth\": 2, \"opacity\": 1}, \"title\": \"统计直方图\"}, {\"column\": 0, \"enabled\": true, \"id\": \"1E959FDB-120F-4907-AD5D-74F200502CDE\", \"kind\": \"plot2D\", \"source\": \"dotplot([0,0,1,1,1,2],1/2)\", \"style\": {\"color\": \"#FF9500\", \"lineWidth\": 2, \"opacity\": 1}, \"title\": \"统计点图\"}, {\"column\": 0, \"enabled\": true, \"id\": \"0C53700A-5DF9-4EC1-ACF3-2E86CEFD524E\", \"kind\": \"plot2D\", \"source\": \"boxplot([7/2,4,4,4,5,5,5,6,6,13/2,19/2])\", \"style\": {\"color\": \"#AF52DE\", \"lineWidth\": 2, \"opacity\": 1}, \"title\": \"统计箱线图\"}], \"id\": \"9D3CB776-D657-4105-A515-45416FED947F\", \"mode\": \"learning\", \"revision\": \"6D7EE8F7-4D7F-4040-8FDB-AED2F23ADD8F\", \"schemaVersion\": 1, \"settings\": {\"angleMode\": \"radians\", \"precision\": 15, \"showGrid\": true, \"xMax\": 10, \"xMin\": -10, \"yMax\": 10, \"yMin\": -10, \"zMax\": 10, \"zMin\": -10}, \"title\": \"Untitled\", \"variables\": {}}, \"blockID\": \"0C53700A-5DF9-4EC1-ACF3-2E86CEFD524E\"}}}\n",
+      "cwd": "/Users/runner/work/Axiom/Axiom/artifacts/native-student-ui/Documents",
+      "processID": 89017,
+      "stdout": "{\"id\":\"initialize\",\"jsonrpc\":\"2.0\",\"result\":{\"capabilities\":{\"tools\":{\"listChanged\":false}},\"instructions\":\"Offline math and editable documents through Axiom's shared engine. Inspect convergence, residuals, domains and diagnostics. Rendered images are not editable documents. Existing file saves require revision preconditions. Recognition results require review before calculation.\",\"protocolVersion\":\"2025-11-25\",\"serverInfo\":{\"name\":\"axiom-mcp\",\"title\":\"Axiom\",\"version\":\"0.1.0-beta.1\"}}}\n{\"id\":\"readback\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"bounds\\\":{\\\"xMax\\\":10,\\\"xMin\\\":-10,\\\"yMax\\\":10,\\\"yMin\\\":-10},\\\"kind\\\":\\\"statistical\\\",\\\"statistical\\\":{\\\"chart\\\":{\\\"boxplot\\\":{\\\"boxHeight\\\":1,\\\"excludeOutliers\\\":true,\\\"firstQuartile\\\":4,\\\"identifiedOutlierCount\\\":1,\\\"lowerWhisker\\\":3.5,\\\"maximum\\\":9.5,\\\"median\\\":5,\\\"minimum\\\":3.5,\\\"outliers\\\":[9.5],\\\"quartileMethod\\\":\\\"Moore–McCabe; medians of halves, excluding an odd-length sample's median\\\",\\\"sampleCount\\\":11,\\\"thirdQuartile\\\":6,\\\"upperWhisker\\\":6.5,\\\"verticalOffset\\\":1},\\\"columnName\\\":\\\"data\\\",\\\"configuration\\\":{\\\"alignment\\\":\\\"center\\\",\\\"binWidth\\\":1,\\\"boxHeight\\\":1,\\\"column\\\":0,\\\"excludeOutliers\\\":true,\\\"kind\\\":\\\"boxplot\\\",\\\"position\\\":\\\"exact\\\",\\\"scale\\\":\\\"count\\\",\\\"verticalOffset\\\":1}},\\\"region\\\":{\\\"boundary\\\":{\\\"evaluationCount\\\":0,\\\"segments\\\":[[{\\\"x\\\":4,\\\"y\\\":0.5},{\\\"x\\\":6,\\\"y\\\":0.5},{\\\"x\\\":6,\\\"y\\\":1.5},{\\\"x\\\":4,\\\"y\\\":1.5},{\\\"x\\\":4,\\\"y\\\":0.5}],[{\\\"x\\\":3.5,\\\"y\\\":1},{\\\"x\\\":4,\\\"y\\\":1}],[{\\\"x\\\":6,\\\"y\\\":1},{\\\"x\\\":6.5,\\\"y\\\":1}],[{\\\"x\\\":3.5,\\\"y\\\":0.75},{\\\"x\\\":3.5,\\\"y\\\":1.25}],[{\\\"x\\\":6.5,\\\"y\\\":0.75},{\\\"x\\\":6.5,\\\"y\\\":1.25}],[{\\\"x\\\":5,\\\"y\\\":0.5},{\\\"x\\\":5,\\\"y\\\":1.5}],[{\\\"x\\\":9.5,\\\"y\\\":1}]],\\\"warnings\\\":[]},\\\"evaluationCount\\\":0,\\\"polygons\\\":[[{\\\"x\\\":4,\\\"y\\\":0.5},{\\\"x\\\":6,\\\"y\\\":0.5},{\\\"x\\\":6,\\\"y\\\":1.5},{\\\"x\\\":4,\\\"y\\\":1.5}]],\\\"warnings\\\":[]},\\\"source\\\":{\\\"binWidth\\\":{\\\"exact\\\":{\\\"_0\\\":{\\\"denominator\\\":\\\"1\\\",\\\"numerator\\\":\\\"1\\\"}}},\\\"data\\\":[{\\\"exact\\\":{\\\"_0\\\":{\\\"denominator\\\":\\\"2\\\",\\\"numerator\\\":\\\"7\\\"}}},{\\\"exact\\\":{\\\"_0\\\":{\\\"denominator\\\":\\\"1\\\",\\\"numerator\\\":\\\"4\\\"}}},{\\\"exact\\\":{\\\"_0\\\":{\\\"denominator\\\":\\\"1\\\",\\\"numerator\\\":\\\"4\\\"}}},{\\\"exact\\\":{\\\"_0\\\":{\\\"denominator\\\":\\\"1\\\",\\\"numerator\\\":\\\"4\\\"}}},{\\\"exact\\\":{\\\"_0\\\":{\\\"denominator\\\":\\\"1\\\",\\\"numerator\\\":\\\"5\\\"}}},{\\\"exact\\\":{\\\"_0\\\":{\\\"denominator\\\":\\\"1\\\",\\\"numerator\\\":\\\"5\\\"}}},{\\\"exact\\\":{\\\"_0\\\":{\\\"denominator\\\":\\\"1\\\",\\\"numerator\\\":\\\"5\\\"}}},{\\\"exact\\\":{\\\"_0\\\":{\\\"denominator\\\":\\\"1\\\",\\\"numerator\\\":\\\"6\\\"}}},{\\\"exact\\\":{\\\"_0\\\":{\\\"denominator\\\":\\\"1\\\",\\\"numerator\\\":\\\"6\\\"}}},{\\\"exact\\\":{\\\"_0\\\":{\\\"denominator\\\":\\\"2\\\",\\\"numerator\\\":\\\"13\\\"}}},{\\\"exact\\\":{\\\"_0\\\":{\\\"denominator\\\":\\\"2\\\",\\\"numerator\\\":\\\"19\\\"}}}],\\\"kind\\\":\\\"boxplot\\\"}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"bounds\":{\"xMax\":10,\"xMin\":-10,\"yMax\":10,\"yMin\":-10},\"kind\":\"statistical\",\"statistical\":{\"chart\":{\"boxplot\":{\"boxHeight\":1,\"excludeOutliers\":true,\"firstQuartile\":4,\"identifiedOutlierCount\":1,\"lowerWhisker\":3.5,\"maximum\":9.5,\"median\":5,\"minimum\":3.5,\"outliers\":[9.5],\"quartileMethod\":\"Moore–McCabe; medians of halves, excluding an odd-length sample's median\",\"sampleCount\":11,\"thirdQuartile\":6,\"upperWhisker\":6.5,\"verticalOffset\":1},\"columnName\":\"data\",\"configuration\":{\"alignment\":\"center\",\"binWidth\":1,\"boxHeight\":1,\"column\":0,\"excludeOutliers\":true,\"kind\":\"boxplot\",\"position\":\"exact\",\"scale\":\"count\",\"verticalOffset\":1}},\"region\":{\"boundary\":{\"evaluationCount\":0,\"segments\":[[{\"x\":4,\"y\":0.5},{\"x\":6,\"y\":0.5},{\"x\":6,\"y\":1.5},{\"x\":4,\"y\":1.5},{\"x\":4,\"y\":0.5}],[{\"x\":3.5,\"y\":1},{\"x\":4,\"y\":1}],[{\"x\":6,\"y\":1},{\"x\":6.5,\"y\":1}],[{\"x\":3.5,\"y\":0.75},{\"x\":3.5,\"y\":1.25}],[{\"x\":6.5,\"y\":0.75},{\"x\":6.5,\"y\":1.25}],[{\"x\":5,\"y\":0.5},{\"x\":5,\"y\":1.5}],[{\"x\":9.5,\"y\":1}]],\"warnings\":[]},\"evaluationCount\":0,\"polygons\":[[{\"x\":4,\"y\":0.5},{\"x\":6,\"y\":0.5},{\"x\":6,\"y\":1.5},{\"x\":4,\"y\":1.5}]],\"warnings\":[]},\"source\":{\"binWidth\":{\"exact\":{\"_0\":{\"denominator\":\"1\",\"numerator\":\"1\"}}},\"data\":[{\"exact\":{\"_0\":{\"denominator\":\"2\",\"numerator\":\"7\"}}},{\"exact\":{\"_0\":{\"denominator\":\"1\",\"numerator\":\"4\"}}},{\"exact\":{\"_0\":{\"denominator\":\"1\",\"numerator\":\"4\"}}},{\"exact\":{\"_0\":{\"denominator\":\"1\",\"numerator\":\"4\"}}},{\"exact\":{\"_0\":{\"denominator\":\"1\",\"numerator\":\"5\"}}},{\"exact\":{\"_0\":{\"denominator\":\"1\",\"numerator\":\"5\"}}},{\"exact\":{\"_0\":{\"denominator\":\"1\",\"numerator\":\"5\"}}},{\"exact\":{\"_0\":{\"denominator\":\"1\",\"numerator\":\"6\"}}},{\"exact\":{\"_0\":{\"denominator\":\"1\",\"numerator\":\"6\"}}},{\"exact\":{\"_0\":{\"denominator\":\"2\",\"numerator\":\"13\"}}},{\"exact\":{\"_0\":{\"denominator\":\"2\",\"numerator\":\"19\"}}}],\"kind\":\"boxplot\"}}}}}\n",
+      "stderr": "",
+      "exitCode": 0,
+      "elapsedSeconds": 0.0281155409998064
+    },
+    {
+      "argv": [
+        "/Users/runner/work/Axiom/Axiom/dist/Axiom.app/Contents/Helpers/axiom",
+        "--root",
+        "/Users/runner/work/Axiom/Axiom/artifacts/native-student-ui/Documents",
+        "request",
+        "-"
+      ],
+      "stdin": "{\"operation\": \"document.open\", \"arguments\": {\"path\": \"/Users/runner/work/Axiom/Axiom/artifacts/native-student-ui/Documents/ConfiguredStatisticalWorkflow.axiom\"}}",
+      "cwd": "/Users/runner/work/Axiom/Axiom/artifacts/native-student-ui/Documents",
+      "processID": 89018,
+      "stdout": "{\"blocks\":[{\"column\":0,\"enabled\":true,\"id\":\"D75A854B-A3C6-4750-B568-EC4A431966C9\",\"kind\":\"plot2D\",\"source\":\"histogram([-7,-7,-7,-6,-6,-5],1/2)\",\"statisticalPlot\":{\"alignment\":\"left\",\"boxHeight\":1,\"excludeOutliers\":true,\"position\":\"exact\",\"scale\":\"density\",\"verticalOffset\":1},\"style\":{\"color\":\"#0A84FF\",\"lineWidth\":2,\"opacity\":1},\"title\":\"统计直方图\"},{\"column\":0,\"enabled\":true,\"id\":\"1E959FDB-120F-4907-AD5D-74F200502CDE\",\"kind\":\"plot2D\",\"source\":\"dotplot([0,0,1,1,1,2],1/2)\",\"statisticalPlot\":{\"alignment\":\"left\",\"boxHeight\":1,\"excludeOutliers\":true,\"position\":\"binned\",\"scale\":\"count\",\"verticalOffset\":1},\"style\":{\"color\":\"#FF9500\",\"lineWidth\":2,\"opacity\":1},\"title\":\"统计点图\"},{\"column\":0,\"enabled\":true,\"id\":\"0C53700A-5DF9-4EC1-ACF3-2E86CEFD524E\",\"kind\":\"plot2D\",\"source\":\"boxplot([7/2,4,4,4,5,5,5,6,6,13/2,19/2])\",\"statisticalPlot\":{\"alignment\":\"center\",\"boxHeight\":2,\"excludeOutliers\":false,\"position\":\"exact\",\"scale\":\"count\",\"verticalOffset\":-3},\"style\":{\"color\":\"#AF52DE\",\"lineWidth\":2,\"opacity\":1},\"title\":\"统计箱线图\"}],\"id\":\"9D3CB776-D657-4105-A515-45416FED947F\",\"mode\":\"learning\",\"revision\":\"B17E4803-9BFF-4E55-8B04-4AE051E17587\",\"schemaVersion\":1,\"settings\":{\"angleMode\":\"radians\",\"precision\":15,\"showGrid\":true,\"xMax\":10,\"xMin\":-10,\"yMax\":10,\"yMin\":-10,\"zMax\":10,\"zMin\":-10},\"title\":\"Untitled\",\"variables\":{}}\n",
+      "stderr": "",
+      "exitCode": 0,
+      "elapsedSeconds": 0.02346420899993973
+    },
+    {
+      "argv": [
+        "/Users/runner/work/Axiom/Axiom/dist/Axiom.app/Contents/Helpers/axiom",
+        "--root",
+        "/Users/runner/work/Axiom/Axiom/artifacts/native-student-ui/Documents",
+        "request",
+        "-"
+      ],
+      "stdin": "{\"operation\": \"plot2d\", \"arguments\": {\"document\": {\"blocks\": [{\"column\": 0, \"enabled\": true, \"id\": \"D75A854B-A3C6-4750-B568-EC4A431966C9\", \"kind\": \"plot2D\", \"source\": \"histogram([-7,-7,-7,-6,-6,-5],1/2)\", \"statisticalPlot\": {\"alignment\": \"left\", \"boxHeight\": 1, \"excludeOutliers\": true, \"position\": \"exact\", \"scale\": \"density\", \"verticalOffset\": 1}, \"style\": {\"color\": \"#0A84FF\", \"lineWidth\": 2, \"opacity\": 1}, \"title\": \"统计直方图\"}, {\"column\": 0, \"enabled\": true, \"id\": \"1E959FDB-120F-4907-AD5D-74F200502CDE\", \"kind\": \"plot2D\", \"source\": \"dotplot([0,0,1,1,1,2],1/2)\", \"statisticalPlot\": {\"alignment\": \"left\", \"boxHeight\": 1, \"excludeOutliers\": true, \"position\": \"binned\", \"scale\": \"count\", \"verticalOffset\": 1}, \"style\": {\"color\": \"#FF9500\", \"lineWidth\": 2, \"opacity\": 1}, \"title\": \"统计点图\"}, {\"column\": 0, \"enabled\": true, \"id\": \"0C53700A-5DF9-4EC1-ACF3-2E86CEFD524E\", \"kind\": \"plot2D\", \"source\": \"boxplot([7/2,4,4,4,5,5,5,6,6,13/2,19/2])\", \"statisticalPlot\": {\"alignment\": \"center\", \"boxHeight\": 2, \"excludeOutliers\": false, \"position\": \"exact\", \"scale\": \"count\", \"verticalOffset\": -3}, \"style\": {\"color\": \"#AF52DE\", \"lineWidth\": 2, \"opacity\": 1}, \"title\": \"统计箱线图\"}], \"id\": \"9D3CB776-D657-4105-A515-45416FED947F\", \"mode\": \"learning\", \"revision\": \"B17E4803-9BFF-4E55-8B04-4AE051E17587\", \"schemaVersion\": 1, \"settings\": {\"angleMode\": \"radians\", \"precision\": 15, \"showGrid\": true, \"xMax\": 10, \"xMin\": -10, \"yMax\": 10, \"yMin\": -10, \"zMax\": 10, \"zMin\": -10}, \"title\": \"Untitled\", \"variables\": {}}, \"blockID\": \"D75A854B-A3C6-4750-B568-EC4A431966C9\"}}",
+      "cwd": "/Users/runner/work/Axiom/Axiom/artifacts/native-student-ui/Documents",
+      "processID": 89019,
+      "stdout": "{\"bounds\":{\"xMax\":10,\"xMin\":-10,\"yMax\":10,\"yMin\":-10},\"kind\":\"statistical\",\"statistical\":{\"chart\":{\"columnName\":\"data\",\"configuration\":{\"alignment\":\"left\",\"binWidth\":0.5,\"boxHeight\":1,\"column\":0,\"excludeOutliers\":true,\"kind\":\"histogram\",\"position\":\"exact\",\"scale\":\"density\",\"verticalOffset\":1},\"histogram\":{\"alignment\":\"left\",\"binWidth\":0.5,\"bins\":[{\"center\":-6.75,\"count\":3,\"density\":1,\"height\":1,\"lower\":-7,\"relativeFrequency\":0.5,\"upper\":-6.5},{\"center\":-6.25,\"count\":0,\"density\":0,\"height\":0,\"lower\":-6.5,\"relativeFrequency\":0,\"upper\":-6},{\"center\":-5.75,\"count\":2,\"density\":0.6666666666666666,\"height\":0.6666666666666666,\"lower\":-6,\"relativeFrequency\":0.3333333333333333,\"upper\":-5.5},{\"center\":-5.25,\"count\":0,\"density\":0,\"height\":0,\"lower\":-5.5,\"relativeFrequency\":0,\"upper\":-5},{\"center\":-4.75,\"count\":1,\"density\":0.3333333333333333,\"height\":0.3333333333333333,\"lower\":-5,\"relativeFrequency\":0.16666666666666666,\"upper\":-4.5}],\"boundaryRule\":\"[lower, upper) on the unrounded source grid; a value on an exact shared edge belongs to the bin on the right; displayed coordinates are binary64 projections\",\"sampleCount\":6,\"scale\":\"density\"}},\"region\":{\"boundary\":{\"evaluationCount\":0,\"segments\":[[{\"x\":-7,\"y\":0},{\"x\":-6.5,\"y\":0},{\"x\":-6.5,\"y\":1},{\"x\":-7,\"y\":1},{\"x\":-7,\"y\":0}],[{\"x\":-6,\"y\":0},{\"x\":-5.5,\"y\":0},{\"x\":-5.5,\"y\":0.6666666666666666},{\"x\":-6,\"y\":0.6666666666666666},{\"x\":-6,\"y\":0}],[{\"x\":-5,\"y\":0},{\"x\":-4.5,\"y\":0},{\"x\":-4.5,\"y\":0.3333333333333333},{\"x\":-5,\"y\":0.3333333333333333},{\"x\":-5,\"y\":0}]],\"warnings\":[]},\"evaluationCount\":0,\"polygons\":[[{\"x\":-7,\"y\":0},{\"x\":-6.5,\"y\":0},{\"x\":-6.5,\"y\":1},{\"x\":-7,\"y\":1}],[{\"x\":-6,\"y\":0},{\"x\":-5.5,\"y\":0},{\"x\":-5.5,\"y\":0.6666666666666666},{\"x\":-6,\"y\":0.6666666666666666}],[{\"x\":-5,\"y\":0},{\"x\":-4.5,\"y\":0},{\"x\":-4.5,\"y\":0.3333333333333333},{\"x\":-5,\"y\":0.3333333333333333}]],\"warnings\":[]},\"source\":{\"binWidth\":{\"exact\":{\"_0\":{\"denominator\":\"2\",\"numerator\":\"1\"}}},\"data\":[{\"exact\":{\"_0\":{\"denominator\":\"1\",\"numerator\":\"-7\"}}},{\"exact\":{\"_0\":{\"denominator\":\"1\",\"numerator\":\"-7\"}}},{\"exact\":{\"_0\":{\"denominator\":\"1\",\"numerator\":\"-7\"}}},{\"exact\":{\"_0\":{\"denominator\":\"1\",\"numerator\":\"-6\"}}},{\"exact\":{\"_0\":{\"denominator\":\"1\",\"numerator\":\"-6\"}}},{\"exact\":{\"_0\":{\"denominator\":\"1\",\"numerator\":\"-5\"}}}],\"kind\":\"histogram\"}}}\n",
+      "stderr": "",
+      "exitCode": 0,
+      "elapsedSeconds": 0.03196304199991573
+    },
+    {
+      "argv": [
+        "/Users/runner/work/Axiom/Axiom/dist/Axiom.app/Contents/Helpers/axiom",
+        "--root",
+        "/Users/runner/work/Axiom/Axiom/artifacts/native-student-ui/Documents",
+        "request",
+        "-"
+      ],
+      "stdin": "{\"operation\": \"plot2d\", \"arguments\": {\"document\": {\"blocks\": [{\"column\": 0, \"enabled\": true, \"id\": \"D75A854B-A3C6-4750-B568-EC4A431966C9\", \"kind\": \"plot2D\", \"source\": \"histogram([-7,-7,-7,-6,-6,-5],1/2)\", \"statisticalPlot\": {\"alignment\": \"left\", \"boxHeight\": 1, \"excludeOutliers\": true, \"position\": \"exact\", \"scale\": \"density\", \"verticalOffset\": 1}, \"style\": {\"color\": \"#0A84FF\", \"lineWidth\": 2, \"opacity\": 1}, \"title\": \"统计直方图\"}, {\"column\": 0, \"enabled\": true, \"id\": \"1E959FDB-120F-4907-AD5D-74F200502CDE\", \"kind\": \"plot2D\", \"source\": \"dotplot([0,0,1,1,1,2],1/2)\", \"statisticalPlot\": {\"alignment\": \"left\", \"boxHeight\": 1, \"excludeOutliers\": true, \"position\": \"binned\", \"scale\": \"count\", \"verticalOffset\": 1}, \"style\": {\"color\": \"#FF9500\", \"lineWidth\": 2, \"opacity\": 1}, \"title\": \"统计点图\"}, {\"column\": 0, \"enabled\": true, \"id\": \"0C53700A-5DF9-4EC1-ACF3-2E86CEFD524E\", \"kind\": \"plot2D\", \"source\": \"boxplot([7/2,4,4,4,5,5,5,6,6,13/2,19/2])\", \"statisticalPlot\": {\"alignment\": \"center\", \"boxHeight\": 2, \"excludeOutliers\": false, \"position\": \"exact\", \"scale\": \"count\", \"verticalOffset\": -3}, \"style\": {\"color\": \"#AF52DE\", \"lineWidth\": 2, \"opacity\": 1}, \"title\": \"统计箱线图\"}], \"id\": \"9D3CB776-D657-4105-A515-45416FED947F\", \"mode\": \"learning\", \"revision\": \"B17E4803-9BFF-4E55-8B04-4AE051E17587\", \"schemaVersion\": 1, \"settings\": {\"angleMode\": \"radians\", \"precision\": 15, \"showGrid\": true, \"xMax\": 10, \"xMin\": -10, \"yMax\": 10, \"yMin\": -10, \"zMax\": 10, \"zMin\": -10}, \"title\": \"Untitled\", \"variables\": {}}, \"blockID\": \"1E959FDB-120F-4907-AD5D-74F200502CDE\"}}",
+      "cwd": "/Users/runner/work/Axiom/Axiom/artifacts/native-student-ui/Documents",
+      "processID": 89020,
+      "stdout": "{\"bounds\":{\"xMax\":10,\"xMin\":-10,\"yMax\":10,\"yMin\":-10},\"kind\":\"statistical\",\"statistical\":{\"chart\":{\"columnName\":\"data\",\"configuration\":{\"alignment\":\"left\",\"binWidth\":0.5,\"boxHeight\":1,\"column\":0,\"excludeOutliers\":true,\"kind\":\"dotplot\",\"position\":\"binned\",\"scale\":\"count\",\"verticalOffset\":1},\"dotplot\":{\"alignment\":\"left\",\"binWidth\":0.5,\"boundaryRule\":\"[lower, upper) on the unrounded source grid; a value on an exact shared edge belongs to the bin on the right; displayed coordinates are binary64 projections\",\"points\":[{\"binIndex\":0,\"sourceIndex\":0,\"stack\":1,\"value\":0,\"x\":0.25},{\"binIndex\":0,\"sourceIndex\":1,\"stack\":2,\"value\":0,\"x\":0.25},{\"binIndex\":2,\"sourceIndex\":2,\"stack\":1,\"value\":1,\"x\":1.25},{\"binIndex\":2,\"sourceIndex\":3,\"stack\":2,\"value\":1,\"x\":1.25},{\"binIndex\":2,\"sourceIndex\":4,\"stack\":3,\"value\":1,\"x\":1.25},{\"binIndex\":4,\"sourceIndex\":5,\"stack\":1,\"value\":2,\"x\":2.25}],\"position\":\"binned\",\"sampleCount\":6,\"stackOrder\":\"ascending value within each bin; equal values retain input order\"}},\"region\":{\"boundary\":{\"evaluationCount\":0,\"segments\":[[{\"x\":0.25,\"y\":1}],[{\"x\":0.25,\"y\":2}],[{\"x\":1.25,\"y\":1}],[{\"x\":1.25,\"y\":2}],[{\"x\":1.25,\"y\":3}],[{\"x\":2.25,\"y\":1}]],\"warnings\":[]},\"evaluationCount\":0,\"polygons\":[],\"warnings\":[]},\"source\":{\"binWidth\":{\"exact\":{\"_0\":{\"denominator\":\"2\",\"numerator\":\"1\"}}},\"data\":[{\"exact\":{\"_0\":{\"denominator\":\"1\",\"numerator\":\"0\"}}},{\"exact\":{\"_0\":{\"denominator\":\"1\",\"numerator\":\"0\"}}},{\"exact\":{\"_0\":{\"denominator\":\"1\",\"numerator\":\"1\"}}},{\"exact\":{\"_0\":{\"denominator\":\"1\",\"numerator\":\"1\"}}},{\"exact\":{\"_0\":{\"denominator\":\"1\",\"numerator\":\"1\"}}},{\"exact\":{\"_0\":{\"denominator\":\"1\",\"numerator\":\"2\"}}}],\"kind\":\"dotplot\"}}}\n",
+      "stderr": "",
+      "exitCode": 0,
+      "elapsedSeconds": 0.029977417000282003
+    },
+    {
+      "argv": [
+        "/Users/runner/work/Axiom/Axiom/dist/Axiom.app/Contents/Helpers/axiom",
+        "--root",
+        "/Users/runner/work/Axiom/Axiom/artifacts/native-student-ui/Documents",
+        "request",
+        "-"
+      ],
+      "stdin": "{\"operation\": \"plot2d\", \"arguments\": {\"document\": {\"blocks\": [{\"column\": 0, \"enabled\": true, \"id\": \"D75A854B-A3C6-4750-B568-EC4A431966C9\", \"kind\": \"plot2D\", \"source\": \"histogram([-7,-7,-7,-6,-6,-5],1/2)\", \"statisticalPlot\": {\"alignment\": \"left\", \"boxHeight\": 1, \"excludeOutliers\": true, \"position\": \"exact\", \"scale\": \"density\", \"verticalOffset\": 1}, \"style\": {\"color\": \"#0A84FF\", \"lineWidth\": 2, \"opacity\": 1}, \"title\": \"统计直方图\"}, {\"column\": 0, \"enabled\": true, \"id\": \"1E959FDB-120F-4907-AD5D-74F200502CDE\", \"kind\": \"plot2D\", \"source\": \"dotplot([0,0,1,1,1,2],1/2)\", \"statisticalPlot\": {\"alignment\": \"left\", \"boxHeight\": 1, \"excludeOutliers\": true, \"position\": \"binned\", \"scale\": \"count\", \"verticalOffset\": 1}, \"style\": {\"color\": \"#FF9500\", \"lineWidth\": 2, \"opacity\": 1}, \"title\": \"统计点图\"}, {\"column\": 0, \"enabled\": true, \"id\": \"0C53700A-5DF9-4EC1-ACF3-2E86CEFD524E\", \"kind\": \"plot2D\", \"source\": \"boxplot([7/2,4,4,4,5,5,5,6,6,13/2,19/2])\", \"statisticalPlot\": {\"alignment\": \"center\", \"boxHeight\": 2, \"excludeOutliers\": false, \"position\": \"exact\", \"scale\": \"count\", \"verticalOffset\": -3}, \"style\": {\"color\": \"#AF52DE\", \"lineWidth\": 2, \"opacity\": 1}, \"title\": \"统计箱线图\"}], \"id\": \"9D3CB776-D657-4105-A515-45416FED947F\", \"mode\": \"learning\", \"revision\": \"B17E4803-9BFF-4E55-8B04-4AE051E17587\", \"schemaVersion\": 1, \"settings\": {\"angleMode\": \"radians\", \"precision\": 15, \"showGrid\": true, \"xMax\": 10, \"xMin\": -10, \"yMax\": 10, \"yMin\": -10, \"zMax\": 10, \"zMin\": -10}, \"title\": \"Untitled\", \"variables\": {}}, \"blockID\": \"0C53700A-5DF9-4EC1-ACF3-2E86CEFD524E\"}}",
+      "cwd": "/Users/runner/work/Axiom/Axiom/artifacts/native-student-ui/Documents",
+      "processID": 89021,
+      "stdout": "{\"bounds\":{\"xMax\":10,\"xMin\":-10,\"yMax\":10,\"yMin\":-10},\"kind\":\"statistical\",\"statistical\":{\"chart\":{\"boxplot\":{\"boxHeight\":2,\"excludeOutliers\":false,\"firstQuartile\":4,\"identifiedOutlierCount\":1,\"lowerWhisker\":3.5,\"maximum\":9.5,\"median\":5,\"minimum\":3.5,\"outliers\":[],\"quartileMethod\":\"Moore–McCabe; medians of halves, excluding an odd-length sample's median\",\"sampleCount\":11,\"thirdQuartile\":6,\"upperWhisker\":9.5,\"verticalOffset\":-3},\"columnName\":\"data\",\"configuration\":{\"alignment\":\"center\",\"binWidth\":1,\"boxHeight\":2,\"column\":0,\"excludeOutliers\":false,\"kind\":\"boxplot\",\"position\":\"exact\",\"scale\":\"count\",\"verticalOffset\":-3}},\"region\":{\"boundary\":{\"evaluationCount\":0,\"segments\":[[{\"x\":4,\"y\":-4},{\"x\":6,\"y\":-4},{\"x\":6,\"y\":-2},{\"x\":4,\"y\":-2},{\"x\":4,\"y\":-4}],[{\"x\":3.5,\"y\":-3},{\"x\":4,\"y\":-3}],[{\"x\":6,\"y\":-3},{\"x\":9.5,\"y\":-3}],[{\"x\":3.5,\"y\":-3.5},{\"x\":3.5,\"y\":-2.5}],[{\"x\":9.5,\"y\":-3.5},{\"x\":9.5,\"y\":-2.5}],[{\"x\":5,\"y\":-4},{\"x\":5,\"y\":-2}]],\"warnings\":[]},\"evaluationCount\":0,\"polygons\":[[{\"x\":4,\"y\":-4},{\"x\":6,\"y\":-4},{\"x\":6,\"y\":-2},{\"x\":4,\"y\":-2}]],\"warnings\":[]},\"source\":{\"binWidth\":{\"exact\":{\"_0\":{\"denominator\":\"1\",\"numerator\":\"1\"}}},\"data\":[{\"exact\":{\"_0\":{\"denominator\":\"2\",\"numerator\":\"7\"}}},{\"exact\":{\"_0\":{\"denominator\":\"1\",\"numerator\":\"4\"}}},{\"exact\":{\"_0\":{\"denominator\":\"1\",\"numerator\":\"4\"}}},{\"exact\":{\"_0\":{\"denominator\":\"1\",\"numerator\":\"4\"}}},{\"exact\":{\"_0\":{\"denominator\":\"1\",\"numerator\":\"5\"}}},{\"exact\":{\"_0\":{\"denominator\":\"1\",\"numerator\":\"5\"}}},{\"exact\":{\"_0\":{\"denominator\":\"1\",\"numerator\":\"5\"}}},{\"exact\":{\"_0\":{\"denominator\":\"1\",\"numerator\":\"6\"}}},{\"exact\":{\"_0\":{\"denominator\":\"1\",\"numerator\":\"6\"}}},{\"exact\":{\"_0\":{\"denominator\":\"2\",\"numerator\":\"13\"}}},{\"exact\":{\"_0\":{\"denominator\":\"2\",\"numerator\":\"19\"}}}],\"kind\":\"boxplot\"}}}\n",
+      "stderr": "",
+      "exitCode": 0,
+      "elapsedSeconds": 0.02814608299968313
+    },
+    {
+      "argv": [
+        "/Users/runner/work/Axiom/Axiom/dist/Axiom.app/Contents/Helpers/axiom-mcp",
+        "--root",
+        "/Users/runner/work/Axiom/Axiom/artifacts/native-student-ui/Documents"
+      ],
+      "stdin": "{\"jsonrpc\": \"2.0\", \"id\": \"initialize\", \"method\": \"initialize\", \"params\": {\"protocolVersion\": \"2025-11-25\", \"capabilities\": {}, \"clientInfo\": {\"name\": \"axiom-native-statistical-readback\", \"version\": \"1\"}}}\n{\"jsonrpc\": \"2.0\", \"method\": \"notifications/initialized\"}\n{\"jsonrpc\": \"2.0\", \"id\": \"readback\", \"method\": \"tools/call\", \"params\": {\"name\": \"document.open\", \"arguments\": {\"path\": \"/Users/runner/work/Axiom/Axiom/artifacts/native-student-ui/Documents/ConfiguredStatisticalWorkflow.axiom\"}}}\n",
+      "cwd": "/Users/runner/work/Axiom/Axiom/artifacts/native-student-ui/Documents",
+      "processID": 89022,
+      "stdout": "{\"id\":\"initialize\",\"jsonrpc\":\"2.0\",\"result\":{\"capabilities\":{\"tools\":{\"listChanged\":false}},\"instructions\":\"Offline math and editable documents through Axiom's shared engine. Inspect convergence, residuals, domains and diagnostics. Rendered images are not editable documents. Existing file saves require revision preconditions. Recognition results require review before calculation.\",\"protocolVersion\":\"2025-11-25\",\"serverInfo\":{\"name\":\"axiom-mcp\",\"title\":\"Axiom\",\"version\":\"0.1.0-beta.1\"}}}\n{\"id\":\"readback\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"blocks\\\":[{\\\"column\\\":0,\\\"enabled\\\":true,\\\"id\\\":\\\"D75A854B-A3C6-4750-B568-EC4A431966C9\\\",\\\"kind\\\":\\\"plot2D\\\",\\\"source\\\":\\\"histogram([-7,-7,-7,-6,-6,-5],1/2)\\\",\\\"statisticalPlot\\\":{\\\"alignment\\\":\\\"left\\\",\\\"boxHeight\\\":1,\\\"excludeOutliers\\\":true,\\\"position\\\":\\\"exact\\\",\\\"scale\\\":\\\"density\\\",\\\"verticalOffset\\\":1},\\\"style\\\":{\\\"color\\\":\\\"#0A84FF\\\",\\\"lineWidth\\\":2,\\\"opacity\\\":1},\\\"title\\\":\\\"统计直方图\\\"},{\\\"column\\\":0,\\\"enabled\\\":true,\\\"id\\\":\\\"1E959FDB-120F-4907-AD5D-74F200502CDE\\\",\\\"kind\\\":\\\"plot2D\\\",\\\"source\\\":\\\"dotplot([0,0,1,1,1,2],1/2)\\\",\\\"statisticalPlot\\\":{\\\"alignment\\\":\\\"left\\\",\\\"boxHeight\\\":1,\\\"excludeOutliers\\\":true,\\\"position\\\":\\\"binned\\\",\\\"scale\\\":\\\"count\\\",\\\"verticalOffset\\\":1},\\\"style\\\":{\\\"color\\\":\\\"#FF9500\\\",\\\"lineWidth\\\":2,\\\"opacity\\\":1},\\\"title\\\":\\\"统计点图\\\"},{\\\"column\\\":0,\\\"enabled\\\":true,\\\"id\\\":\\\"0C53700A-5DF9-4EC1-ACF3-2E86CEFD524E\\\",\\\"kind\\\":\\\"plot2D\\\",\\\"source\\\":\\\"boxplot([7/2,4,4,4,5,5,5,6,6,13/2,19/2])\\\",\\\"statisticalPlot\\\":{\\\"alignment\\\":\\\"center\\\",\\\"boxHeight\\\":2,\\\"excludeOutliers\\\":false,\\\"position\\\":\\\"exact\\\",\\\"scale\\\":\\\"count\\\",\\\"verticalOffset\\\":-3},\\\"style\\\":{\\\"color\\\":\\\"#AF52DE\\\",\\\"lineWidth\\\":2,\\\"opacity\\\":1},\\\"title\\\":\\\"统计箱线图\\\"}],\\\"id\\\":\\\"9D3CB776-D657-4105-A515-45416FED947F\\\",\\\"mode\\\":\\\"learning\\\",\\\"revision\\\":\\\"B17E4803-9BFF-4E55-8B04-4AE051E17587\\\",\\\"schemaVersion\\\":1,\\\"settings\\\":{\\\"angleMode\\\":\\\"radians\\\",\\\"precision\\\":15,\\\"showGrid\\\":true,\\\"xMax\\\":10,\\\"xMin\\\":-10,\\\"yMax\\\":10,\\\"yMin\\\":-10,\\\"zMax\\\":10,\\\"zMin\\\":-10},\\\"title\\\":\\\"Untitled\\\",\\\"variables\\\":{}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"blocks\":[{\"column\":0,\"enabled\":true,\"id\":\"D75A854B-A3C6-4750-B568-EC4A431966C9\",\"kind\":\"plot2D\",\"source\":\"histogram([-7,-7,-7,-6,-6,-5],1/2)\",\"statisticalPlot\":{\"alignment\":\"left\",\"boxHeight\":1,\"excludeOutliers\":true,\"position\":\"exact\",\"scale\":\"density\",\"verticalOffset\":1},\"style\":{\"color\":\"#0A84FF\",\"lineWidth\":2,\"opacity\":1},\"title\":\"统计直方图\"},{\"column\":0,\"enabled\":true,\"id\":\"1E959FDB-120F-4907-AD5D-74F200502CDE\",\"kind\":\"plot2D\",\"source\":\"dotplot([0,0,1,1,1,2],1/2)\",\"statisticalPlot\":{\"alignment\":\"left\",\"boxHeight\":1,\"excludeOutliers\":true,\"position\":\"binned\",\"scale\":\"count\",\"verticalOffset\":1},\"style\":{\"color\":\"#FF9500\",\"lineWidth\":2,\"opacity\":1},\"title\":\"统计点图\"},{\"column\":0,\"enabled\":true,\"id\":\"0C53700A-5DF9-4EC1-ACF3-2E86CEFD524E\",\"kind\":\"plot2D\",\"source\":\"boxplot([7/2,4,4,4,5,5,5,6,6,13/2,19/2])\",\"statisticalPlot\":{\"alignment\":\"center\",\"boxHeight\":2,\"excludeOutliers\":false,\"position\":\"exact\",\"scale\":\"count\",\"verticalOffset\":-3},\"style\":{\"color\":\"#AF52DE\",\"lineWidth\":2,\"opacity\":1},\"title\":\"统计箱线图\"}],\"id\":\"9D3CB776-D657-4105-A515-45416FED947F\",\"mode\":\"learning\",\"revision\":\"B17E4803-9BFF-4E55-8B04-4AE051E17587\",\"schemaVersion\":1,\"settings\":{\"angleMode\":\"radians\",\"precision\":15,\"showGrid\":true,\"xMax\":10,\"xMin\":-10,\"yMax\":10,\"yMin\":-10,\"zMax\":10,\"zMin\":-10},\"title\":\"Untitled\",\"variables\":{}}}}\n",
+      "stderr": "",
+      "exitCode": 0,
+      "elapsedSeconds": 0.09254312500024753
+    },
+    {
+      "argv": [
+        "/Users/runner/work/Axiom/Axiom/dist/Axiom.app/Contents/Helpers/axiom-mcp",
+        "--root",
+        "/Users/runner/work/Axiom/Axiom/artifacts/native-student-ui/Documents"
+      ],
+      "stdin": "{\"jsonrpc\": \"2.0\", \"id\": \"initialize\", \"method\": \"initialize\", \"params\": {\"protocolVersion\": \"2025-11-25\", \"capabilities\": {}, \"clientInfo\": {\"name\": \"axiom-native-statistical-readback\", \"version\": \"1\"}}}\n{\"jsonrpc\": \"2.0\", \"method\": \"notifications/initialized\"}\n{\"jsonrpc\": \"2.0\", \"id\": \"readback\", \"method\": \"tools/call\", \"params\": {\"name\": \"plot2d\", \"arguments\": {\"document\": {\"blocks\": [{\"column\": 0, \"enabled\": true, \"id\": \"D75A854B-A3C6-4750-B568-EC4A431966C9\", \"kind\": \"plot2D\", \"source\": \"histogram([-7,-7,-7,-6,-6,-5],1/2)\", \"statisticalPlot\": {\"alignment\": \"left\", \"boxHeight\": 1, \"excludeOutliers\": true, \"position\": \"exact\", \"scale\": \"density\", \"verticalOffset\": 1}, \"style\": {\"color\": \"#0A84FF\", \"lineWidth\": 2, \"opacity\": 1}, \"title\": \"统计直方图\"}, {\"column\": 0, \"enabled\": true, \"id\": \"1E959FDB-120F-4907-AD5D-74F200502CDE\", \"kind\": \"plot2D\", \"source\": \"dotplot([0,0,1,1,1,2],1/2)\", \"statisticalPlot\": {\"alignment\": \"left\", \"boxHeight\": 1, \"excludeOutliers\": true, \"position\": \"binned\", \"scale\": \"count\", \"verticalOffset\": 1}, \"style\": {\"color\": \"#FF9500\", \"lineWidth\": 2, \"opacity\": 1}, \"title\": \"统计点图\"}, {\"column\": 0, \"enabled\": true, \"id\": \"0C53700A-5DF9-4EC1-ACF3-2E86CEFD524E\", \"kind\": \"plot2D\", \"source\": \"boxplot([7/2,4,4,4,5,5,5,6,6,13/2,19/2])\", \"statisticalPlot\": {\"alignment\": \"center\", \"boxHeight\": 2, \"excludeOutliers\": false, \"position\": \"exact\", \"scale\": \"count\", \"verticalOffset\": -3}, \"style\": {\"color\": \"#AF52DE\", \"lineWidth\": 2, \"opacity\": 1}, \"title\": \"统计箱线图\"}], \"id\": \"9D3CB776-D657-4105-A515-45416FED947F\", \"mode\": \"learning\", \"revision\": \"B17E4803-9BFF-4E55-8B04-4AE051E17587\", \"schemaVersion\": 1, \"settings\": {\"angleMode\": \"radians\", \"precision\": 15, \"showGrid\": true, \"xMax\": 10, \"xMin\": -10, \"yMax\": 10, \"yMin\": -10, \"zMax\": 10, \"zMin\": -10}, \"title\": \"Untitled\", \"variables\": {}}, \"blockID\": \"D75A854B-A3C6-4750-B568-EC4A431966C9\"}}}\n",
+      "cwd": "/Users/runner/work/Axiom/Axiom/artifacts/native-student-ui/Documents",
+      "processID": 89027,
+      "stdout": "{\"id\":\"initialize\",\"jsonrpc\":\"2.0\",\"result\":{\"capabilities\":{\"tools\":{\"listChanged\":false}},\"instructions\":\"Offline math and editable documents through Axiom's shared engine. Inspect convergence, residuals, domains and diagnostics. Rendered images are not editable documents. Existing file saves require revision preconditions. Recognition results require review before calculation.\",\"protocolVersion\":\"2025-11-25\",\"serverInfo\":{\"name\":\"axiom-mcp\",\"title\":\"Axiom\",\"version\":\"0.1.0-beta.1\"}}}\n{\"id\":\"readback\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"bounds\\\":{\\\"xMax\\\":10,\\\"xMin\\\":-10,\\\"yMax\\\":10,\\\"yMin\\\":-10},\\\"kind\\\":\\\"statistical\\\",\\\"statistical\\\":{\\\"chart\\\":{\\\"columnName\\\":\\\"data\\\",\\\"configuration\\\":{\\\"alignment\\\":\\\"left\\\",\\\"binWidth\\\":0.5,\\\"boxHeight\\\":1,\\\"column\\\":0,\\\"excludeOutliers\\\":true,\\\"kind\\\":\\\"histogram\\\",\\\"position\\\":\\\"exact\\\",\\\"scale\\\":\\\"density\\\",\\\"verticalOffset\\\":1},\\\"histogram\\\":{\\\"alignment\\\":\\\"left\\\",\\\"binWidth\\\":0.5,\\\"bins\\\":[{\\\"center\\\":-6.75,\\\"count\\\":3,\\\"density\\\":1,\\\"height\\\":1,\\\"lower\\\":-7,\\\"relativeFrequency\\\":0.5,\\\"upper\\\":-6.5},{\\\"center\\\":-6.25,\\\"count\\\":0,\\\"density\\\":0,\\\"height\\\":0,\\\"lower\\\":-6.5,\\\"relativeFrequency\\\":0,\\\"upper\\\":-6},{\\\"center\\\":-5.75,\\\"count\\\":2,\\\"density\\\":0.6666666666666666,\\\"height\\\":0.6666666666666666,\\\"lower\\\":-6,\\\"relativeFrequency\\\":0.3333333333333333,\\\"upper\\\":-5.5},{\\\"center\\\":-5.25,\\\"count\\\":0,\\\"density\\\":0,\\\"height\\\":0,\\\"lower\\\":-5.5,\\\"relativeFrequency\\\":0,\\\"upper\\\":-5},{\\\"center\\\":-4.75,\\\"count\\\":1,\\\"density\\\":0.3333333333333333,\\\"height\\\":0.3333333333333333,\\\"lower\\\":-5,\\\"relativeFrequency\\\":0.16666666666666666,\\\"upper\\\":-4.5}],\\\"boundaryRule\\\":\\\"[lower, upper) on the unrounded source grid; a value on an exact shared edge belongs to the bin on the right; displayed coordinates are binary64 projections\\\",\\\"sampleCount\\\":6,\\\"scale\\\":\\\"density\\\"}},\\\"region\\\":{\\\"boundary\\\":{\\\"evaluationCount\\\":0,\\\"segments\\\":[[{\\\"x\\\":-7,\\\"y\\\":0},{\\\"x\\\":-6.5,\\\"y\\\":0},{\\\"x\\\":-6.5,\\\"y\\\":1},{\\\"x\\\":-7,\\\"y\\\":1},{\\\"x\\\":-7,\\\"y\\\":0}],[{\\\"x\\\":-6,\\\"y\\\":0},{\\\"x\\\":-5.5,\\\"y\\\":0},{\\\"x\\\":-5.5,\\\"y\\\":0.6666666666666666},{\\\"x\\\":-6,\\\"y\\\":0.6666666666666666},{\\\"x\\\":-6,\\\"y\\\":0}],[{\\\"x\\\":-5,\\\"y\\\":0},{\\\"x\\\":-4.5,\\\"y\\\":0},{\\\"x\\\":-4.5,\\\"y\\\":0.3333333333333333},{\\\"x\\\":-5,\\\"y\\\":0.3333333333333333},{\\\"x\\\":-5,\\\"y\\\":0}]],\\\"warnings\\\":[]},\\\"evaluationCount\\\":0,\\\"polygons\\\":[[{\\\"x\\\":-7,\\\"y\\\":0},{\\\"x\\\":-6.5,\\\"y\\\":0},{\\\"x\\\":-6.5,\\\"y\\\":1},{\\\"x\\\":-7,\\\"y\\\":1}],[{\\\"x\\\":-6,\\\"y\\\":0},{\\\"x\\\":-5.5,\\\"y\\\":0},{\\\"x\\\":-5.5,\\\"y\\\":0.6666666666666666},{\\\"x\\\":-6,\\\"y\\\":0.6666666666666666}],[{\\\"x\\\":-5,\\\"y\\\":0},{\\\"x\\\":-4.5,\\\"y\\\":0},{\\\"x\\\":-4.5,\\\"y\\\":0.3333333333333333},{\\\"x\\\":-5,\\\"y\\\":0.3333333333333333}]],\\\"warnings\\\":[]},\\\"source\\\":{\\\"binWidth\\\":{\\\"exact\\\":{\\\"_0\\\":{\\\"denominator\\\":\\\"2\\\",\\\"numerator\\\":\\\"1\\\"}}},\\\"data\\\":[{\\\"exact\\\":{\\\"_0\\\":{\\\"denominator\\\":\\\"1\\\",\\\"numerator\\\":\\\"-7\\\"}}},{\\\"exact\\\":{\\\"_0\\\":{\\\"denominator\\\":\\\"1\\\",\\\"numerator\\\":\\\"-7\\\"}}},{\\\"exact\\\":{\\\"_0\\\":{\\\"denominator\\\":\\\"1\\\",\\\"numerator\\\":\\\"-7\\\"}}},{\\\"exact\\\":{\\\"_0\\\":{\\\"denominator\\\":\\\"1\\\",\\\"numerator\\\":\\\"-6\\\"}}},{\\\"exact\\\":{\\\"_0\\\":{\\\"denominator\\\":\\\"1\\\",\\\"numerator\\\":\\\"-6\\\"}}},{\\\"exact\\\":{\\\"_0\\\":{\\\"denominator\\\":\\\"1\\\",\\\"numerator\\\":\\\"-5\\\"}}}],\\\"kind\\\":\\\"histogram\\\"}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"bounds\":{\"xMax\":10,\"xMin\":-10,\"yMax\":10,\"yMin\":-10},\"kind\":\"statistical\",\"statistical\":{\"chart\":{\"columnName\":\"data\",\"configuration\":{\"alignment\":\"left\",\"binWidth\":0.5,\"boxHeight\":1,\"column\":0,\"excludeOutliers\":true,\"kind\":\"histogram\",\"position\":\"exact\",\"scale\":\"density\",\"verticalOffset\":1},\"histogram\":{\"alignment\":\"left\",\"binWidth\":0.5,\"bins\":[{\"center\":-6.75,\"count\":3,\"density\":1,\"height\":1,\"lower\":-7,\"relativeFrequency\":0.5,\"upper\":-6.5},{\"center\":-6.25,\"count\":0,\"density\":0,\"height\":0,\"lower\":-6.5,\"relativeFrequency\":0,\"upper\":-6},{\"center\":-5.75,\"count\":2,\"density\":0.6666666666666666,\"height\":0.6666666666666666,\"lower\":-6,\"relativeFrequency\":0.3333333333333333,\"upper\":-5.5},{\"center\":-5.25,\"count\":0,\"density\":0,\"height\":0,\"lower\":-5.5,\"relativeFrequency\":0,\"upper\":-5},{\"center\":-4.75,\"count\":1,\"density\":0.3333333333333333,\"height\":0.3333333333333333,\"lower\":-5,\"relativeFrequency\":0.16666666666666666,\"upper\":-4.5}],\"boundaryRule\":\"[lower, upper) on the unrounded source grid; a value on an exact shared edge belongs to the bin on the right; displayed coordinates are binary64 projections\",\"sampleCount\":6,\"scale\":\"density\"}},\"region\":{\"boundary\":{\"evaluationCount\":0,\"segments\":[[{\"x\":-7,\"y\":0},{\"x\":-6.5,\"y\":0},{\"x\":-6.5,\"y\":1},{\"x\":-7,\"y\":1},{\"x\":-7,\"y\":0}],[{\"x\":-6,\"y\":0},{\"x\":-5.5,\"y\":0},{\"x\":-5.5,\"y\":0.6666666666666666},{\"x\":-6,\"y\":0.6666666666666666},{\"x\":-6,\"y\":0}],[{\"x\":-5,\"y\":0},{\"x\":-4.5,\"y\":0},{\"x\":-4.5,\"y\":0.3333333333333333},{\"x\":-5,\"y\":0.3333333333333333},{\"x\":-5,\"y\":0}]],\"warnings\":[]},\"evaluationCount\":0,\"polygons\":[[{\"x\":-7,\"y\":0},{\"x\":-6.5,\"y\":0},{\"x\":-6.5,\"y\":1},{\"x\":-7,\"y\":1}],[{\"x\":-6,\"y\":0},{\"x\":-5.5,\"y\":0},{\"x\":-5.5,\"y\":0.6666666666666666},{\"x\":-6,\"y\":0.6666666666666666}],[{\"x\":-5,\"y\":0},{\"x\":-4.5,\"y\":0},{\"x\":-4.5,\"y\":0.3333333333333333},{\"x\":-5,\"y\":0.3333333333333333}]],\"warnings\":[]},\"source\":{\"binWidth\":{\"exact\":{\"_0\":{\"denominator\":\"2\",\"numerator\":\"1\"}}},\"data\":[{\"exact\":{\"_0\":{\"denominator\":\"1\",\"numerator\":\"-7\"}}},{\"exact\":{\"_0\":{\"denominator\":\"1\",\"numerator\":\"-7\"}}},{\"exact\":{\"_0\":{\"denominator\":\"1\",\"numerator\":\"-7\"}}},{\"exact\":{\"_0\":{\"denominator\":\"1\",\"numerator\":\"-6\"}}},{\"exact\":{\"_0\":{\"denominator\":\"1\",\"numerator\":\"-6\"}}},{\"exact\":{\"_0\":{\"denominator\":\"1\",\"numerator\":\"-5\"}}}],\"kind\":\"histogram\"}}}}}\n",
+      "stderr": "",
+      "exitCode": 0,
+      "elapsedSeconds": 0.03312000000005355
+    },
+    {
+      "argv": [
+        "/Users/runner/work/Axiom/Axiom/dist/Axiom.app/Contents/Helpers/axiom-mcp",
+        "--root",
+        "/Users/runner/work/Axiom/Axiom/artifacts/native-student-ui/Documents"
+      ],
+      "stdin": "{\"jsonrpc\": \"2.0\", \"id\": \"initialize\", \"method\": \"initialize\", \"params\": {\"protocolVersion\": \"2025-11-25\", \"capabilities\": {}, \"clientInfo\": {\"name\": \"axiom-native-statistical-readback\", \"version\": \"1\"}}}\n{\"jsonrpc\": \"2.0\", \"method\": \"notifications/initialized\"}\n{\"jsonrpc\": \"2.0\", \"id\": \"readback\", \"method\": \"tools/call\", \"params\": {\"name\": \"plot2d\", \"arguments\": {\"document\": {\"blocks\": [{\"column\": 0, \"enabled\": true, \"id\": \"D75A854B-A3C6-4750-B568-EC4A431966C9\", \"kind\": \"plot2D\", \"source\": \"histogram([-7,-7,-7,-6,-6,-5],1/2)\", \"statisticalPlot\": {\"alignment\": \"left\", \"boxHeight\": 1, \"excludeOutliers\": true, \"position\": \"exact\", \"scale\": \"density\", \"verticalOffset\": 1}, \"style\": {\"color\": \"#0A84FF\", \"lineWidth\": 2, \"opacity\": 1}, \"title\": \"统计直方图\"}, {\"column\": 0, \"enabled\": true, \"id\": \"1E959FDB-120F-4907-AD5D-74F200502CDE\", \"kind\": \"plot2D\", \"source\": \"dotplot([0,0,1,1,1,2],1/2)\", \"statisticalPlot\": {\"alignment\": \"left\", \"boxHeight\": 1, \"excludeOutliers\": true, \"position\": \"binned\", \"scale\": \"count\", \"verticalOffset\": 1}, \"style\": {\"color\": \"#FF9500\", \"lineWidth\": 2, \"opacity\": 1}, \"title\": \"统计点图\"}, {\"column\": 0, \"enabled\": true, \"id\": \"0C53700A-5DF9-4EC1-ACF3-2E86CEFD524E\", \"kind\": \"plot2D\", \"source\": \"boxplot([7/2,4,4,4,5,5,5,6,6,13/2,19/2])\", \"statisticalPlot\": {\"alignment\": \"center\", \"boxHeight\": 2, \"excludeOutliers\": false, \"position\": \"exact\", \"scale\": \"count\", \"verticalOffset\": -3}, \"style\": {\"color\": \"#AF52DE\", \"lineWidth\": 2, \"opacity\": 1}, \"title\": \"统计箱线图\"}], \"id\": \"9D3CB776-D657-4105-A515-45416FED947F\", \"mode\": \"learning\", \"revision\": \"B17E4803-9BFF-4E55-8B04-4AE051E17587\", \"schemaVersion\": 1, \"settings\": {\"angleMode\": \"radians\", \"precision\": 15, \"showGrid\": true, \"xMax\": 10, \"xMin\": -10, \"yMax\": 10, \"yMin\": -10, \"zMax\": 10, \"zMin\": -10}, \"title\": \"Untitled\", \"variables\": {}}, \"blockID\": \"1E959FDB-120F-4907-AD5D-74F200502CDE\"}}}\n",
+      "cwd": "/Users/runner/work/Axiom/Axiom/artifacts/native-student-ui/Documents",
+      "processID": 89028,
+      "stdout": "{\"id\":\"initialize\",\"jsonrpc\":\"2.0\",\"result\":{\"capabilities\":{\"tools\":{\"listChanged\":false}},\"instructions\":\"Offline math and editable documents through Axiom's shared engine. Inspect convergence, residuals, domains and diagnostics. Rendered images are not editable documents. Existing file saves require revision preconditions. Recognition results require review before calculation.\",\"protocolVersion\":\"2025-11-25\",\"serverInfo\":{\"name\":\"axiom-mcp\",\"title\":\"Axiom\",\"version\":\"0.1.0-beta.1\"}}}\n{\"id\":\"readback\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"bounds\\\":{\\\"xMax\\\":10,\\\"xMin\\\":-10,\\\"yMax\\\":10,\\\"yMin\\\":-10},\\\"kind\\\":\\\"statistical\\\",\\\"statistical\\\":{\\\"chart\\\":{\\\"columnName\\\":\\\"data\\\",\\\"configuration\\\":{\\\"alignment\\\":\\\"left\\\",\\\"binWidth\\\":0.5,\\\"boxHeight\\\":1,\\\"column\\\":0,\\\"excludeOutliers\\\":true,\\\"kind\\\":\\\"dotplot\\\",\\\"position\\\":\\\"binned\\\",\\\"scale\\\":\\\"count\\\",\\\"verticalOffset\\\":1},\\\"dotplot\\\":{\\\"alignment\\\":\\\"left\\\",\\\"binWidth\\\":0.5,\\\"boundaryRule\\\":\\\"[lower, upper) on the unrounded source grid; a value on an exact shared edge belongs to the bin on the right; displayed coordinates are binary64 projections\\\",\\\"points\\\":[{\\\"binIndex\\\":0,\\\"sourceIndex\\\":0,\\\"stack\\\":1,\\\"value\\\":0,\\\"x\\\":0.25},{\\\"binIndex\\\":0,\\\"sourceIndex\\\":1,\\\"stack\\\":2,\\\"value\\\":0,\\\"x\\\":0.25},{\\\"binIndex\\\":2,\\\"sourceIndex\\\":2,\\\"stack\\\":1,\\\"value\\\":1,\\\"x\\\":1.25},{\\\"binIndex\\\":2,\\\"sourceIndex\\\":3,\\\"stack\\\":2,\\\"value\\\":1,\\\"x\\\":1.25},{\\\"binIndex\\\":2,\\\"sourceIndex\\\":4,\\\"stack\\\":3,\\\"value\\\":1,\\\"x\\\":1.25},{\\\"binIndex\\\":4,\\\"sourceIndex\\\":5,\\\"stack\\\":1,\\\"value\\\":2,\\\"x\\\":2.25}],\\\"position\\\":\\\"binned\\\",\\\"sampleCount\\\":6,\\\"stackOrder\\\":\\\"ascending value within each bin; equal values retain input order\\\"}},\\\"region\\\":{\\\"boundary\\\":{\\\"evaluationCount\\\":0,\\\"segments\\\":[[{\\\"x\\\":0.25,\\\"y\\\":1}],[{\\\"x\\\":0.25,\\\"y\\\":2}],[{\\\"x\\\":1.25,\\\"y\\\":1}],[{\\\"x\\\":1.25,\\\"y\\\":2}],[{\\\"x\\\":1.25,\\\"y\\\":3}],[{\\\"x\\\":2.25,\\\"y\\\":1}]],\\\"warnings\\\":[]},\\\"evaluationCount\\\":0,\\\"polygons\\\":[],\\\"warnings\\\":[]},\\\"source\\\":{\\\"binWidth\\\":{\\\"exact\\\":{\\\"_0\\\":{\\\"denominator\\\":\\\"2\\\",\\\"numerator\\\":\\\"1\\\"}}},\\\"data\\\":[{\\\"exact\\\":{\\\"_0\\\":{\\\"denominator\\\":\\\"1\\\",\\\"numerator\\\":\\\"0\\\"}}},{\\\"exact\\\":{\\\"_0\\\":{\\\"denominator\\\":\\\"1\\\",\\\"numerator\\\":\\\"0\\\"}}},{\\\"exact\\\":{\\\"_0\\\":{\\\"denominator\\\":\\\"1\\\",\\\"numerator\\\":\\\"1\\\"}}},{\\\"exact\\\":{\\\"_0\\\":{\\\"denominator\\\":\\\"1\\\",\\\"numerator\\\":\\\"1\\\"}}},{\\\"exact\\\":{\\\"_0\\\":{\\\"denominator\\\":\\\"1\\\",\\\"numerator\\\":\\\"1\\\"}}},{\\\"exact\\\":{\\\"_0\\\":{\\\"denominator\\\":\\\"1\\\",\\\"numerator\\\":\\\"2\\\"}}}],\\\"kind\\\":\\\"dotplot\\\"}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"bounds\":{\"xMax\":10,\"xMin\":-10,\"yMax\":10,\"yMin\":-10},\"kind\":\"statistical\",\"statistical\":{\"chart\":{\"columnName\":\"data\",\"configuration\":{\"alignment\":\"left\",\"binWidth\":0.5,\"boxHeight\":1,\"column\":0,\"excludeOutliers\":true,\"kind\":\"dotplot\",\"position\":\"binned\",\"scale\":\"count\",\"verticalOffset\":1},\"dotplot\":{\"alignment\":\"left\",\"binWidth\":0.5,\"boundaryRule\":\"[lower, upper) on the unrounded source grid; a value on an exact shared edge belongs to the bin on the right; displayed coordinates are binary64 projections\",\"points\":[{\"binIndex\":0,\"sourceIndex\":0,\"stack\":1,\"value\":0,\"x\":0.25},{\"binIndex\":0,\"sourceIndex\":1,\"stack\":2,\"value\":0,\"x\":0.25},{\"binIndex\":2,\"sourceIndex\":2,\"stack\":1,\"value\":1,\"x\":1.25},{\"binIndex\":2,\"sourceIndex\":3,\"stack\":2,\"value\":1,\"x\":1.25},{\"binIndex\":2,\"sourceIndex\":4,\"stack\":3,\"value\":1,\"x\":1.25},{\"binIndex\":4,\"sourceIndex\":5,\"stack\":1,\"value\":2,\"x\":2.25}],\"position\":\"binned\",\"sampleCount\":6,\"stackOrder\":\"ascending value within each bin; equal values retain input order\"}},\"region\":{\"boundary\":{\"evaluationCount\":0,\"segments\":[[{\"x\":0.25,\"y\":1}],[{\"x\":0.25,\"y\":2}],[{\"x\":1.25,\"y\":1}],[{\"x\":1.25,\"y\":2}],[{\"x\":1.25,\"y\":3}],[{\"x\":2.25,\"y\":1}]],\"warnings\":[]},\"evaluationCount\":0,\"polygons\":[],\"warnings\":[]},\"source\":{\"binWidth\":{\"exact\":{\"_0\":{\"denominator\":\"2\",\"numerator\":\"1\"}}},\"data\":[{\"exact\":{\"_0\":{\"denominator\":\"1\",\"numerator\":\"0\"}}},{\"exact\":{\"_0\":{\"denominator\":\"1\",\"numerator\":\"0\"}}},{\"exact\":{\"_0\":{\"denominator\":\"1\",\"numerator\":\"1\"}}},{\"exact\":{\"_0\":{\"denominator\":\"1\",\"numerator\":\"1\"}}},{\"exact\":{\"_0\":{\"denominator\":\"1\",\"numerator\":\"1\"}}},{\"exact\":{\"_0\":{\"denominator\":\"1\",\"numerator\":\"2\"}}}],\"kind\":\"dotplot\"}}}}}\n",
+      "stderr": "",
+      "exitCode": 0,
+      "elapsedSeconds": 0.030740249999780644
+    },
+    {
+      "argv": [
+        "/Users/runner/work/Axiom/Axiom/dist/Axiom.app/Contents/Helpers/axiom-mcp",
+        "--root",
+        "/Users/runner/work/Axiom/Axiom/artifacts/native-student-ui/Documents"
+      ],
+      "stdin": "{\"jsonrpc\": \"2.0\", \"id\": \"initialize\", \"method\": \"initialize\", \"params\": {\"protocolVersion\": \"2025-11-25\", \"capabilities\": {}, \"clientInfo\": {\"name\": \"axiom-native-statistical-readback\", \"version\": \"1\"}}}\n{\"jsonrpc\": \"2.0\", \"method\": \"notifications/initialized\"}\n{\"jsonrpc\": \"2.0\", \"id\": \"readback\", \"method\": \"tools/call\", \"params\": {\"name\": \"plot2d\", \"arguments\": {\"document\": {\"blocks\": [{\"column\": 0, \"enabled\": true, \"id\": \"D75A854B-A3C6-4750-B568-EC4A431966C9\", \"kind\": \"plot2D\", \"source\": \"histogram([-7,-7,-7,-6,-6,-5],1/2)\", \"statisticalPlot\": {\"alignment\": \"left\", \"boxHeight\": 1, \"excludeOutliers\": true, \"position\": \"exact\", \"scale\": \"density\", \"verticalOffset\": 1}, \"style\": {\"color\": \"#0A84FF\", \"lineWidth\": 2, \"opacity\": 1}, \"title\": \"统计直方图\"}, {\"column\": 0, \"enabled\": true, \"id\": \"1E959FDB-120F-4907-AD5D-74F200502CDE\", \"kind\": \"plot2D\", \"source\": \"dotplot([0,0,1,1,1,2],1/2)\", \"statisticalPlot\": {\"alignment\": \"left\", \"boxHeight\": 1, \"excludeOutliers\": true, \"position\": \"binned\", \"scale\": \"count\", \"verticalOffset\": 1}, \"style\": {\"color\": \"#FF9500\", \"lineWidth\": 2, \"opacity\": 1}, \"title\": \"统计点图\"}, {\"column\": 0, \"enabled\": true, \"id\": \"0C53700A-5DF9-4EC1-ACF3-2E86CEFD524E\", \"kind\": \"plot2D\", \"source\": \"boxplot([7/2,4,4,4,5,5,5,6,6,13/2,19/2])\", \"statisticalPlot\": {\"alignment\": \"center\", \"boxHeight\": 2, \"excludeOutliers\": false, \"position\": \"exact\", \"scale\": \"count\", \"verticalOffset\": -3}, \"style\": {\"color\": \"#AF52DE\", \"lineWidth\": 2, \"opacity\": 1}, \"title\": \"统计箱线图\"}], \"id\": \"9D3CB776-D657-4105-A515-45416FED947F\", \"mode\": \"learning\", \"revision\": \"B17E4803-9BFF-4E55-8B04-4AE051E17587\", \"schemaVersion\": 1, \"settings\": {\"angleMode\": \"radians\", \"precision\": 15, \"showGrid\": true, \"xMax\": 10, \"xMin\": -10, \"yMax\": 10, \"yMin\": -10, \"zMax\": 10, \"zMin\": -10}, \"title\": \"Untitled\", \"variables\": {}}, \"blockID\": \"0C53700A-5DF9-4EC1-ACF3-2E86CEFD524E\"}}}\n",
+      "cwd": "/Users/runner/work/Axiom/Axiom/artifacts/native-student-ui/Documents",
+      "processID": 89029,
+      "stdout": "{\"id\":\"initialize\",\"jsonrpc\":\"2.0\",\"result\":{\"capabilities\":{\"tools\":{\"listChanged\":false}},\"instructions\":\"Offline math and editable documents through Axiom's shared engine. Inspect convergence, residuals, domains and diagnostics. Rendered images are not editable documents. Existing file saves require revision preconditions. Recognition results require review before calculation.\",\"protocolVersion\":\"2025-11-25\",\"serverInfo\":{\"name\":\"axiom-mcp\",\"title\":\"Axiom\",\"version\":\"0.1.0-beta.1\"}}}\n{\"id\":\"readback\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"bounds\\\":{\\\"xMax\\\":10,\\\"xMin\\\":-10,\\\"yMax\\\":10,\\\"yMin\\\":-10},\\\"kind\\\":\\\"statistical\\\",\\\"statistical\\\":{\\\"chart\\\":{\\\"boxplot\\\":{\\\"boxHeight\\\":2,\\\"excludeOutliers\\\":false,\\\"firstQuartile\\\":4,\\\"identifiedOutlierCount\\\":1,\\\"lowerWhisker\\\":3.5,\\\"maximum\\\":9.5,\\\"median\\\":5,\\\"minimum\\\":3.5,\\\"outliers\\\":[],\\\"quartileMethod\\\":\\\"Moore–McCabe; medians of halves, excluding an odd-length sample's median\\\",\\\"sampleCount\\\":11,\\\"thirdQuartile\\\":6,\\\"upperWhisker\\\":9.5,\\\"verticalOffset\\\":-3},\\\"columnName\\\":\\\"data\\\",\\\"configuration\\\":{\\\"alignment\\\":\\\"center\\\",\\\"binWidth\\\":1,\\\"boxHeight\\\":2,\\\"column\\\":0,\\\"excludeOutliers\\\":false,\\\"kind\\\":\\\"boxplot\\\",\\\"position\\\":\\\"exact\\\",\\\"scale\\\":\\\"count\\\",\\\"verticalOffset\\\":-3}},\\\"region\\\":{\\\"boundary\\\":{\\\"evaluationCount\\\":0,\\\"segments\\\":[[{\\\"x\\\":4,\\\"y\\\":-4},{\\\"x\\\":6,\\\"y\\\":-4},{\\\"x\\\":6,\\\"y\\\":-2},{\\\"x\\\":4,\\\"y\\\":-2},{\\\"x\\\":4,\\\"y\\\":-4}],[{\\\"x\\\":3.5,\\\"y\\\":-3},{\\\"x\\\":4,\\\"y\\\":-3}],[{\\\"x\\\":6,\\\"y\\\":-3},{\\\"x\\\":9.5,\\\"y\\\":-3}],[{\\\"x\\\":3.5,\\\"y\\\":-3.5},{\\\"x\\\":3.5,\\\"y\\\":-2.5}],[{\\\"x\\\":9.5,\\\"y\\\":-3.5},{\\\"x\\\":9.5,\\\"y\\\":-2.5}],[{\\\"x\\\":5,\\\"y\\\":-4},{\\\"x\\\":5,\\\"y\\\":-2}]],\\\"warnings\\\":[]},\\\"evaluationCount\\\":0,\\\"polygons\\\":[[{\\\"x\\\":4,\\\"y\\\":-4},{\\\"x\\\":6,\\\"y\\\":-4},{\\\"x\\\":6,\\\"y\\\":-2},{\\\"x\\\":4,\\\"y\\\":-2}]],\\\"warnings\\\":[]},\\\"source\\\":{\\\"binWidth\\\":{\\\"exact\\\":{\\\"_0\\\":{\\\"denominator\\\":\\\"1\\\",\\\"numerator\\\":\\\"1\\\"}}},\\\"data\\\":[{\\\"exact\\\":{\\\"_0\\\":{\\\"denominator\\\":\\\"2\\\",\\\"numerator\\\":\\\"7\\\"}}},{\\\"exact\\\":{\\\"_0\\\":{\\\"denominator\\\":\\\"1\\\",\\\"numerator\\\":\\\"4\\\"}}},{\\\"exact\\\":{\\\"_0\\\":{\\\"denominator\\\":\\\"1\\\",\\\"numerator\\\":\\\"4\\\"}}},{\\\"exact\\\":{\\\"_0\\\":{\\\"denominator\\\":\\\"1\\\",\\\"numerator\\\":\\\"4\\\"}}},{\\\"exact\\\":{\\\"_0\\\":{\\\"denominator\\\":\\\"1\\\",\\\"numerator\\\":\\\"5\\\"}}},{\\\"exact\\\":{\\\"_0\\\":{\\\"denominator\\\":\\\"1\\\",\\\"numerator\\\":\\\"5\\\"}}},{\\\"exact\\\":{\\\"_0\\\":{\\\"denominator\\\":\\\"1\\\",\\\"numerator\\\":\\\"5\\\"}}},{\\\"exact\\\":{\\\"_0\\\":{\\\"denominator\\\":\\\"1\\\",\\\"numerator\\\":\\\"6\\\"}}},{\\\"exact\\\":{\\\"_0\\\":{\\\"denominator\\\":\\\"1\\\",\\\"numerator\\\":\\\"6\\\"}}},{\\\"exact\\\":{\\\"_0\\\":{\\\"denominator\\\":\\\"2\\\",\\\"numerator\\\":\\\"13\\\"}}},{\\\"exact\\\":{\\\"_0\\\":{\\\"denominator\\\":\\\"2\\\",\\\"numerator\\\":\\\"19\\\"}}}],\\\"kind\\\":\\\"boxplot\\\"}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"bounds\":{\"xMax\":10,\"xMin\":-10,\"yMax\":10,\"yMin\":-10},\"kind\":\"statistical\",\"statistical\":{\"chart\":{\"boxplot\":{\"boxHeight\":2,\"excludeOutliers\":false,\"firstQuartile\":4,\"identifiedOutlierCount\":1,\"lowerWhisker\":3.5,\"maximum\":9.5,\"median\":5,\"minimum\":3.5,\"outliers\":[],\"quartileMethod\":\"Moore–McCabe; medians of halves, excluding an odd-length sample's median\",\"sampleCount\":11,\"thirdQuartile\":6,\"upperWhisker\":9.5,\"verticalOffset\":-3},\"columnName\":\"data\",\"configuration\":{\"alignment\":\"center\",\"binWidth\":1,\"boxHeight\":2,\"column\":0,\"excludeOutliers\":false,\"kind\":\"boxplot\",\"position\":\"exact\",\"scale\":\"count\",\"verticalOffset\":-3}},\"region\":{\"boundary\":{\"evaluationCount\":0,\"segments\":[[{\"x\":4,\"y\":-4},{\"x\":6,\"y\":-4},{\"x\":6,\"y\":-2},{\"x\":4,\"y\":-2},{\"x\":4,\"y\":-4}],[{\"x\":3.5,\"y\":-3},{\"x\":4,\"y\":-3}],[{\"x\":6,\"y\":-3},{\"x\":9.5,\"y\":-3}],[{\"x\":3.5,\"y\":-3.5},{\"x\":3.5,\"y\":-2.5}],[{\"x\":9.5,\"y\":-3.5},{\"x\":9.5,\"y\":-2.5}],[{\"x\":5,\"y\":-4},{\"x\":5,\"y\":-2}]],\"warnings\":[]},\"evaluationCount\":0,\"polygons\":[[{\"x\":4,\"y\":-4},{\"x\":6,\"y\":-4},{\"x\":6,\"y\":-2},{\"x\":4,\"y\":-2}]],\"warnings\":[]},\"source\":{\"binWidth\":{\"exact\":{\"_0\":{\"denominator\":\"1\",\"numerator\":\"1\"}}},\"data\":[{\"exact\":{\"_0\":{\"denominator\":\"2\",\"numerator\":\"7\"}}},{\"exact\":{\"_0\":{\"denominator\":\"1\",\"numerator\":\"4\"}}},{\"exact\":{\"_0\":{\"denominator\":\"1\",\"numerator\":\"4\"}}},{\"exact\":{\"_0\":{\"denominator\":\"1\",\"numerator\":\"4\"}}},{\"exact\":{\"_0\":{\"denominator\":\"1\",\"numerator\":\"5\"}}},{\"exact\":{\"_0\":{\"denominator\":\"1\",\"numerator\":\"5\"}}},{\"exact\":{\"_0\":{\"denominator\":\"1\",\"numerator\":\"5\"}}},{\"exact\":{\"_0\":{\"denominator\":\"1\",\"numerator\":\"6\"}}},{\"exact\":{\"_0\":{\"denominator\":\"1\",\"numerator\":\"6\"}}},{\"exact\":{\"_0\":{\"denominator\":\"2\",\"numerator\":\"13\"}}},{\"exact\":{\"_0\":{\"denominator\":\"2\",\"numerator\":\"19\"}}}],\"kind\":\"boxplot\"}}}}}\n",
+      "stderr": "",
+      "exitCode": 0,
+      "elapsedSeconds": 0.028472583000166196
+    }
+  ],
+  "protocols": {
+    "CLI": {
+      "status": "passed",
+      "graphs": [
+        {
+          "blockID": "D75A854B-A3C6-4750-B568-EC4A431966C9",
+          "source": "histogram([-7,-7,-7,-6,-6,-5],1/2)",
+          "status": "passed",
+          "result": {
+            "bounds": {
+              "xMax": 10,
+              "xMin": -10,
+              "yMax": 10,
+              "yMin": -10
+            },
+            "kind": "statistical",
+            "statistical": {
+              "chart": {
+                "columnName": "data",
+                "configuration": {
+                  "alignment": "center",
+                  "binWidth": 0.5,
+                  "boxHeight": 1,
+                  "column": 0,
+                  "excludeOutliers": true,
+                  "kind": "histogram",
+                  "position": "exact",
+                  "scale": "count",
+                  "verticalOffset": 1
+                },
+                "histogram": {
+                  "alignment": "center",
+                  "binWidth": 0.5,
+                  "bins": [
+                    {
+                      "center": -7,
+                      "count": 3,
+                      "density": 1,
+                      "height": 3,
+                      "lower": -7.25,
+                      "relativeFrequency": 0.5,
+                      "upper": -6.75
+                    },
+                    {
+                      "center": -6.5,
+                      "count": 0,
+                      "density": 0,
+                      "height": 0,
+                      "lower": -6.75,
+                      "relativeFrequency": 0,
+                      "upper": -6.25
+                    },
+                    {
+                      "center": -6,
+                      "count": 2,
+                      "density": 0.6666666666666666,
+                      "height": 2,
+                      "lower": -6.25,
+                      "relativeFrequency": 0.3333333333333333,
+                      "upper": -5.75
+                    },
+                    {
+                      "center": -5.5,
+                      "count": 0,
+                      "density": 0,
+                      "height": 0,
+                      "lower": -5.75,
+                      "relativeFrequency": 0,
+                      "upper": -5.25
+                    },
+                    {
+                      "center": -5,
+                      "count": 1,
+                      "density": 0.3333333333333333,
+                      "height": 1,
+                      "lower": -5.25,
+                      "relativeFrequency": 0.16666666666666666,
+                      "upper": -4.75
+                    }
+                  ],
+                  "boundaryRule": "[lower, upper) on the unrounded source grid; a value on an exact shared edge belongs to the bin on the right; displayed coordinates are binary64 projections",
+                  "sampleCount": 6,
+                  "scale": "count"
+                }
+              },
+              "region": {
+                "boundary": {
+                  "evaluationCount": 0,
+                  "segments": [
+                    [
+                      {
+                        "x": -7.25,
+                        "y": 0
+                      },
+                      {
+                        "x": -6.75,
+                        "y": 0
+                      },
+                      {
+                        "x": -6.75,
+                        "y": 3
+                      },
+                      {
+                        "x": -7.25,
+                        "y": 3
+                      },
+                      {
+                        "x": -7.25,
+                        "y": 0
+                      }
+                    ],
+                    [
+                      {
+                        "x": -6.25,
+                        "y": 0
+                      },
+                      {
+                        "x": -5.75,
+                        "y": 0
+                      },
+                      {
+                        "x": -5.75,
+                        "y": 2
+                      },
+                      {
+                        "x": -6.25,
+                        "y": 2
+                      },
+                      {
+                        "x": -6.25,
+                        "y": 0
+                      }
+                    ],
+                    [
+                      {
+                        "x": -5.25,
+                        "y": 0
+                      },
+                      {
+                        "x": -4.75,
+                        "y": 0
+                      },
+                      {
+                        "x": -4.75,
+                        "y": 1
+                      },
+                      {
+                        "x": -5.25,
+                        "y": 1
+                      },
+                      {
+                        "x": -5.25,
+                        "y": 0
+                      }
+                    ]
+                  ],
+                  "warnings": []
+                },
+                "evaluationCount": 0,
+                "polygons": [
+                  [
+                    {
+                      "x": -7.25,
+                      "y": 0
+                    },
+                    {
+                      "x": -6.75,
+                      "y": 0
+                    },
+                    {
+                      "x": -6.75,
+                      "y": 3
+                    },
+                    {
+                      "x": -7.25,
+                      "y": 3
+                    }
+                  ],
+                  [
+                    {
+                      "x": -6.25,
+                      "y": 0
+                    },
+                    {
+                      "x": -5.75,
+                      "y": 0
+                    },
+                    {
+                      "x": -5.75,
+                      "y": 2
+                    },
+                    {
+                      "x": -6.25,
+                      "y": 2
+                    }
+                  ],
+                  [
+                    {
+                      "x": -5.25,
+                      "y": 0
+                    },
+                    {
+                      "x": -4.75,
+                      "y": 0
+                    },
+                    {
+                      "x": -4.75,
+                      "y": 1
+                    },
+                    {
+                      "x": -5.25,
+                      "y": 1
+                    }
+                  ]
+                ],
+                "warnings": []
+              },
+              "source": {
+                "binWidth": {
+                  "exact": {
+                    "_0": {
+                      "denominator": "2",
+                      "numerator": "1"
+                    }
+                  }
+                },
+                "data": [
+                  {
+                    "exact": {
+                      "_0": {
+                        "denominator": "1",
+                        "numerator": "-7"
+                      }
+                    }
+                  },
+                  {
+                    "exact": {
+                      "_0": {
+                        "denominator": "1",
+                        "numerator": "-7"
+                      }
+                    }
+                  },
+                  {
+                    "exact": {
+                      "_0": {
+                        "denominator": "1",
+                        "numerator": "-7"
+                      }
+                    }
+                  },
+                  {
+                    "exact": {
+                      "_0": {
+                        "denominator": "1",
+                        "numerator": "-6"
+                      }
+                    }
+                  },
+                  {
+                    "exact": {
+                      "_0": {
+                        "denominator": "1",
+                        "numerator": "-6"
+                      }
+                    }
+                  },
+                  {
+                    "exact": {
+                      "_0": {
+                        "denominator": "1",
+                        "numerator": "-5"
+                      }
+                    }
+                  }
+                ],
+                "kind": "histogram"
+              }
+            }
+          },
+          "check": {
+            "kind": "histogram",
+            "sourceCount": 6,
+            "polygonCount": 3,
+            "segmentCount": 3,
+            "comparison": "independent exact Fraction bins, half-sample quartiles and complete world geometry"
+          }
+        },
+        {
+          "blockID": "1E959FDB-120F-4907-AD5D-74F200502CDE",
+          "source": "dotplot([0,0,1,1,1,2],1/2)",
+          "status": "passed",
+          "result": {
+            "bounds": {
+              "xMax": 10,
+              "xMin": -10,
+              "yMax": 10,
+              "yMin": -10
+            },
+            "kind": "statistical",
+            "statistical": {
+              "chart": {
+                "columnName": "data",
+                "configuration": {
+                  "alignment": "center",
+                  "binWidth": 0.5,
+                  "boxHeight": 1,
+                  "column": 0,
+                  "excludeOutliers": true,
+                  "kind": "dotplot",
+                  "position": "exact",
+                  "scale": "count",
+                  "verticalOffset": 1
+                },
+                "dotplot": {
+                  "alignment": "center",
+                  "binWidth": 0.5,
+                  "boundaryRule": "[lower, upper) on the unrounded source grid; a value on an exact shared edge belongs to the bin on the right; displayed coordinates are binary64 projections",
+                  "points": [
+                    {
+                      "binIndex": 0,
+                      "sourceIndex": 0,
+                      "stack": 1,
+                      "value": 0,
+                      "x": 0
+                    },
+                    {
+                      "binIndex": 0,
+                      "sourceIndex": 1,
+                      "stack": 2,
+                      "value": 0,
+                      "x": 0
+                    },
+                    {
+                      "binIndex": 2,
+                      "sourceIndex": 2,
+                      "stack": 1,
+                      "value": 1,
+                      "x": 1
+                    },
+                    {
+                      "binIndex": 2,
+                      "sourceIndex": 3,
+                      "stack": 2,
+                      "value": 1,
+                      "x": 1
+                    },
+                    {
+                      "binIndex": 2,
+                      "sourceIndex": 4,
+                      "stack": 3,
+                      "value": 1,
+                      "x": 1
+                    },
+                    {
+                      "binIndex": 4,
+                      "sourceIndex": 5,
+                      "stack": 1,
+                      "value": 2,
+                      "x": 2
+                    }
+                  ],
+                  "position": "exact",
+                  "sampleCount": 6,
+                  "stackOrder": "ascending value within each bin; equal values retain input order"
+                }
+              },
+              "region": {
+                "boundary": {
+                  "evaluationCount": 0,
+                  "segments": [
+                    [
+                      {
+                        "x": 0,
+                        "y": 1
+                      }
+                    ],
+                    [
+                      {
+                        "x": 0,
+                        "y": 2
+                      }
+                    ],
+                    [
+                      {
+                        "x": 1,
+                        "y": 1
+                      }
+                    ],
+                    [
+                      {
+                        "x": 1,
+                        "y": 2
+                      }
+                    ],
+                    [
+                      {
+                        "x": 1,
+                        "y": 3
+                      }
+                    ],
+                    [
+                      {
+                        "x": 2,
+                        "y": 1
+                      }
+                    ]
+                  ],
+                  "warnings": []
+                },
+                "evaluationCount": 0,
+                "polygons": [],
+                "warnings": []
+              },
+              "source": {
+                "binWidth": {
+                  "exact": {
+                    "_0": {
+                      "denominator": "2",
+                      "numerator": "1"
+                    }
+                  }
+                },
+                "data": [
+                  {
+                    "exact": {
+                      "_0": {
+                        "denominator": "1",
+                        "numerator": "0"
+                      }
+                    }
+                  },
+                  {
+                    "exact": {
+                      "_0": {
+                        "denominator": "1",
+                        "numerator": "0"
+                      }
+                    }
+                  },
+                  {
+                    "exact": {
+                      "_0": {
+                        "denominator": "1",
+                        "numerator": "1"
+                      }
+                    }
+                  },
+                  {
+                    "exact": {
+                      "_0": {
+                        "denominator": "1",
+                        "numerator": "1"
+                      }
+                    }
+                  },
+                  {
+                    "exact": {
+                      "_0": {
+                        "denominator": "1",
+                        "numerator": "1"
+                      }
+                    }
+                  },
+                  {
+                    "exact": {
+                      "_0": {
+                        "denominator": "1",
+                        "numerator": "2"
+                      }
+                    }
+                  }
+                ],
+                "kind": "dotplot"
+              }
+            }
+          },
+          "check": {
+            "kind": "dotplot",
+            "sourceCount": 6,
+            "polygonCount": 0,
+            "segmentCount": 6,
+            "comparison": "independent exact Fraction bins, half-sample quartiles and complete world geometry"
+          }
+        },
+        {
+          "blockID": "0C53700A-5DF9-4EC1-ACF3-2E86CEFD524E",
+          "source": "boxplot([7/2,4,4,4,5,5,5,6,6,13/2,19/2])",
+          "status": "passed",
+          "result": {
+            "bounds": {
+              "xMax": 10,
+              "xMin": -10,
+              "yMax": 10,
+              "yMin": -10
+            },
+            "kind": "statistical",
+            "statistical": {
+              "chart": {
+                "boxplot": {
+                  "boxHeight": 1,
+                  "excludeOutliers": true,
+                  "firstQuartile": 4,
+                  "identifiedOutlierCount": 1,
+                  "lowerWhisker": 3.5,
+                  "maximum": 9.5,
+                  "median": 5,
+                  "minimum": 3.5,
+                  "outliers": [
+                    9.5
+                  ],
+                  "quartileMethod": "Moore–McCabe; medians of halves, excluding an odd-length sample's median",
+                  "sampleCount": 11,
+                  "thirdQuartile": 6,
+                  "upperWhisker": 6.5,
+                  "verticalOffset": 1
+                },
+                "columnName": "data",
+                "configuration": {
+                  "alignment": "center",
+                  "binWidth": 1,
+                  "boxHeight": 1,
+                  "column": 0,
+                  "excludeOutliers": true,
+                  "kind": "boxplot",
+                  "position": "exact",
+                  "scale": "count",
+                  "verticalOffset": 1
+                }
+              },
+              "region": {
+                "boundary": {
+                  "evaluationCount": 0,
+                  "segments": [
+                    [
+                      {
+                        "x": 4,
+                        "y": 0.5
+                      },
+                      {
+                        "x": 6,
+                        "y": 0.5
+                      },
+                      {
+                        "x": 6,
+                        "y": 1.5
+                      },
+                      {
+                        "x": 4,
+                        "y": 1.5
+                      },
+                      {
+                        "x": 4,
+                        "y": 0.5
+                      }
+                    ],
+                    [
+                      {
+                        "x": 3.5,
+                        "y": 1
+                      },
+                      {
+                        "x": 4,
+                        "y": 1
+                      }
+                    ],
+                    [
+                      {
+                        "x": 6,
+                        "y": 1
+                      },
+                      {
+                        "x": 6.5,
+                        "y": 1
+                      }
+                    ],
+                    [
+                      {
+                        "x": 3.5,
+                        "y": 0.75
+                      },
+                      {
+                        "x": 3.5,
+                        "y": 1.25
+                      }
+                    ],
+                    [
+                      {
+                        "x": 6.5,
+                        "y": 0.75
+                      },
+                      {
+                        "x": 6.5,
+                        "y": 1.25
+                      }
+                    ],
+                    [
+                      {
+                        "x": 5,
+                        "y": 0.5
+                      },
+                      {
+                        "x": 5,
+                        "y": 1.5
+                      }
+                    ],
+                    [
+                      {
+                        "x": 9.5,
+                        "y": 1
+                      }
+                    ]
+                  ],
+                  "warnings": []
+                },
+                "evaluationCount": 0,
+                "polygons": [
+                  [
+                    {
+                      "x": 4,
+                      "y": 0.5
+                    },
+                    {
+                      "x": 6,
+                      "y": 0.5
+                    },
+                    {
+                      "x": 6,
+                      "y": 1.5
+                    },
+                    {
+                      "x": 4,
+                      "y": 1.5
+                    }
+                  ]
+                ],
+                "warnings": []
+              },
+              "source": {
+                "binWidth": {
+                  "exact": {
+                    "_0": {
+                      "denominator": "1",
+                      "numerator": "1"
+                    }
+                  }
+                },
+                "data": [
+                  {
+                    "exact": {
+                      "_0": {
+                        "denominator": "2",
+                        "numerator": "7"
+                      }
+                    }
+                  },
+                  {
+                    "exact": {
+                      "_0": {
+                        "denominator": "1",
+                        "numerator": "4"
+                      }
+                    }
+                  },
+                  {
+                    "exact": {
+                      "_0": {
+                        "denominator": "1",
+                        "numerator": "4"
+                      }
+                    }
+                  },
+                  {
+                    "exact": {
+                      "_0": {
+                        "denominator": "1",
+                        "numerator": "4"
+                      }
+                    }
+                  },
+                  {
+                    "exact": {
+                      "_0": {
+                        "denominator": "1",
+                        "numerator": "5"
+                      }
+                    }
+                  },
+                  {
+                    "exact": {
+                      "_0": {
+                        "denominator": "1",
+                        "numerator": "5"
+                      }
+                    }
+                  },
+                  {
+                    "exact": {
+                      "_0": {
+                        "denominator": "1",
+                        "numerator": "5"
+                      }
+                    }
+                  },
+                  {
+                    "exact": {
+                      "_0": {
+                        "denominator": "1",
+                        "numerator": "6"
+                      }
+                    }
+                  },
+                  {
+                    "exact": {
+                      "_0": {
+                        "denominator": "1",
+                        "numerator": "6"
+                      }
+                    }
+                  },
+                  {
+                    "exact": {
+                      "_0": {
+                        "denominator": "2",
+                        "numerator": "13"
+                      }
+                    }
+                  },
+                  {
+                    "exact": {
+                      "_0": {
+                        "denominator": "2",
+                        "numerator": "19"
+                      }
+                    }
+                  }
+                ],
+                "kind": "boxplot"
+              }
+            }
+          },
+          "check": {
+            "kind": "boxplot",
+            "sourceCount": 11,
+            "polygonCount": 1,
+            "segmentCount": 7,
+            "comparison": "independent exact Fraction bins, half-sample quartiles and complete world geometry"
+          }
+        }
+      ],
+      "document": {
+        "blocks": [
+          {
+            "column": 0,
+            "enabled": true,
+            "id": "D75A854B-A3C6-4750-B568-EC4A431966C9",
+            "kind": "plot2D",
+            "source": "histogram([-7,-7,-7,-6,-6,-5],1/2)",
+            "style": {
+              "color": "#0A84FF",
+              "lineWidth": 2,
+              "opacity": 1
+            },
+            "title": "统计直方图"
+          },
+          {
+            "column": 0,
+            "enabled": true,
+            "id": "1E959FDB-120F-4907-AD5D-74F200502CDE",
+            "kind": "plot2D",
+            "source": "dotplot([0,0,1,1,1,2],1/2)",
+            "style": {
+              "color": "#FF9500",
+              "lineWidth": 2,
+              "opacity": 1
+            },
+            "title": "统计点图"
+          },
+          {
+            "column": 0,
+            "enabled": true,
+            "id": "0C53700A-5DF9-4EC1-ACF3-2E86CEFD524E",
+            "kind": "plot2D",
+            "source": "boxplot([7/2,4,4,4,5,5,5,6,6,13/2,19/2])",
+            "style": {
+              "color": "#AF52DE",
+              "lineWidth": 2,
+              "opacity": 1
+            },
+            "title": "统计箱线图"
+          }
+        ],
+        "id": "9D3CB776-D657-4105-A515-45416FED947F",
+        "mode": "learning",
+        "revision": "6D7EE8F7-4D7F-4040-8FDB-AED2F23ADD8F",
+        "schemaVersion": 1,
+        "settings": {
+          "angleMode": "radians",
+          "precision": 15,
+          "showGrid": true,
+          "xMax": 10,
+          "xMin": -10,
+          "yMax": 10,
+          "yMin": -10,
+          "zMax": 10,
+          "zMin": -10
+        },
+        "title": "Untitled",
+        "variables": {}
+      }
+    },
+    "MCP": {
+      "status": "passed",
+      "graphs": [
+        {
+          "blockID": "D75A854B-A3C6-4750-B568-EC4A431966C9",
+          "source": "histogram([-7,-7,-7,-6,-6,-5],1/2)",
+          "status": "passed",
+          "result": {
+            "bounds": {
+              "xMax": 10,
+              "xMin": -10,
+              "yMax": 10,
+              "yMin": -10
+            },
+            "kind": "statistical",
+            "statistical": {
+              "chart": {
+                "columnName": "data",
+                "configuration": {
+                  "alignment": "center",
+                  "binWidth": 0.5,
+                  "boxHeight": 1,
+                  "column": 0,
+                  "excludeOutliers": true,
+                  "kind": "histogram",
+                  "position": "exact",
+                  "scale": "count",
+                  "verticalOffset": 1
+                },
+                "histogram": {
+                  "alignment": "center",
+                  "binWidth": 0.5,
+                  "bins": [
+                    {
+                      "center": -7,
+                      "count": 3,
+                      "density": 1,
+                      "height": 3,
+                      "lower": -7.25,
+                      "relativeFrequency": 0.5,
+                      "upper": -6.75
+                    },
+                    {
+                      "center": -6.5,
+                      "count": 0,
+                      "density": 0,
+                      "height": 0,
+                      "lower": -6.75,
+                      "relativeFrequency": 0,
+                      "upper": -6.25
+                    },
+                    {
+                      "center": -6,
+                      "count": 2,
+                      "density": 0.6666666666666666,
+                      "height": 2,
+                      "lower": -6.25,
+                      "relativeFrequency": 0.3333333333333333,
+                      "upper": -5.75
+                    },
+                    {
+                      "center": -5.5,
+                      "count": 0,
+                      "density": 0,
+                      "height": 0,
+                      "lower": -5.75,
+                      "relativeFrequency": 0,
+                      "upper": -5.25
+                    },
+                    {
+                      "center": -5,
+                      "count": 1,
+                      "density": 0.3333333333333333,
+                      "height": 1,
+                      "lower": -5.25,
+                      "relativeFrequency": 0.16666666666666666,
+                      "upper": -4.75
+                    }
+                  ],
+                  "boundaryRule": "[lower, upper) on the unrounded source grid; a value on an exact shared edge belongs to the bin on the right; displayed coordinates are binary64 projections",
+                  "sampleCount": 6,
+                  "scale": "count"
+                }
+              },
+              "region": {
+                "boundary": {
+                  "evaluationCount": 0,
+                  "segments": [
+                    [
+                      {
+                        "x": -7.25,
+                        "y": 0
+                      },
+                      {
+                        "x": -6.75,
+                        "y": 0
+                      },
+                      {
+                        "x": -6.75,
+                        "y": 3
+                      },
+                      {
+                        "x": -7.25,
+                        "y": 3
+                      },
+                      {
+                        "x": -7.25,
+                        "y": 0
+                      }
+                    ],
+                    [
+                      {
+                        "x": -6.25,
+                        "y": 0
+                      },
+                      {
+                        "x": -5.75,
+                        "y": 0
+                      },
+                      {
+                        "x": -5.75,
+                        "y": 2
+                      },
+                      {
+                        "x": -6.25,
+                        "y": 2
+                      },
+                      {
+                        "x": -6.25,
+                        "y": 0
+                      }
+                    ],
+                    [
+                      {
+                        "x": -5.25,
+                        "y": 0
+                      },
+                      {
+                        "x": -4.75,
+                        "y": 0
+                      },
+                      {
+                        "x": -4.75,
+                        "y": 1
+                      },
+                      {
+                        "x": -5.25,
+                        "y": 1
+                      },
+                      {
+                        "x": -5.25,
+                        "y": 0
+                      }
+                    ]
+                  ],
+                  "warnings": []
+                },
+                "evaluationCount": 0,
+                "polygons": [
+                  [
+                    {
+                      "x": -7.25,
+                      "y": 0
+                    },
+                    {
+                      "x": -6.75,
+                      "y": 0
+                    },
+                    {
+                      "x": -6.75,
+                      "y": 3
+                    },
+                    {
+                      "x": -7.25,
+                      "y": 3
+                    }
+                  ],
+                  [
+                    {
+                      "x": -6.25,
+                      "y": 0
+                    },
+                    {
+                      "x": -5.75,
+                      "y": 0
+                    },
+                    {
+                      "x": -5.75,
+                      "y": 2
+                    },
+                    {
+                      "x": -6.25,
+                      "y": 2
+                    }
+                  ],
+                  [
+                    {
+                      "x": -5.25,
+                      "y": 0
+                    },
+                    {
+                      "x": -4.75,
+                      "y": 0
+                    },
+                    {
+                      "x": -4.75,
+                      "y": 1
+                    },
+                    {
+                      "x": -5.25,
+                      "y": 1
+                    }
+                  ]
+                ],
+                "warnings": []
+              },
+              "source": {
+                "binWidth": {
+                  "exact": {
+                    "_0": {
+                      "denominator": "2",
+                      "numerator": "1"
+                    }
+                  }
+                },
+                "data": [
+                  {
+                    "exact": {
+                      "_0": {
+                        "denominator": "1",
+                        "numerator": "-7"
+                      }
+                    }
+                  },
+                  {
+                    "exact": {
+                      "_0": {
+                        "denominator": "1",
+                        "numerator": "-7"
+                      }
+                    }
+                  },
+                  {
+                    "exact": {
+                      "_0": {
+                        "denominator": "1",
+                        "numerator": "-7"
+                      }
+                    }
+                  },
+                  {
+                    "exact": {
+                      "_0": {
+                        "denominator": "1",
+                        "numerator": "-6"
+                      }
+                    }
+                  },
+                  {
+                    "exact": {
+                      "_0": {
+                        "denominator": "1",
+                        "numerator": "-6"
+                      }
+                    }
+                  },
+                  {
+                    "exact": {
+                      "_0": {
+                        "denominator": "1",
+                        "numerator": "-5"
+                      }
+                    }
+                  }
+                ],
+                "kind": "histogram"
+              }
+            }
+          },
+          "check": {
+            "kind": "histogram",
+            "sourceCount": 6,
+            "polygonCount": 3,
+            "segmentCount": 3,
+            "comparison": "independent exact Fraction bins, half-sample quartiles and complete world geometry"
+          }
+        },
+        {
+          "blockID": "1E959FDB-120F-4907-AD5D-74F200502CDE",
+          "source": "dotplot([0,0,1,1,1,2],1/2)",
+          "status": "passed",
+          "result": {
+            "bounds": {
+              "xMax": 10,
+              "xMin": -10,
+              "yMax": 10,
+              "yMin": -10
+            },
+            "kind": "statistical",
+            "statistical": {
+              "chart": {
+                "columnName": "data",
+                "configuration": {
+                  "alignment": "center",
+                  "binWidth": 0.5,
+                  "boxHeight": 1,
+                  "column": 0,
+                  "excludeOutliers": true,
+                  "kind": "dotplot",
+                  "position": "exact",
+                  "scale": "count",
+                  "verticalOffset": 1
+                },
+                "dotplot": {
+                  "alignment": "center",
+                  "binWidth": 0.5,
+                  "boundaryRule": "[lower, upper) on the unrounded source grid; a value on an exact shared edge belongs to the bin on the right; displayed coordinates are binary64 projections",
+                  "points": [
+                    {
+                      "binIndex": 0,
+                      "sourceIndex": 0,
+                      "stack": 1,
+                      "value": 0,
+                      "x": 0
+                    },
+                    {
+                      "binIndex": 0,
+                      "sourceIndex": 1,
+                      "stack": 2,
+                      "value": 0,
+                      "x": 0
+                    },
+                    {
+                      "binIndex": 2,
+                      "sourceIndex": 2,
+                      "stack": 1,
+                      "value": 1,
+                      "x": 1
+                    },
+                    {
+                      "binIndex": 2,
+                      "sourceIndex": 3,
+                      "stack": 2,
+                      "value": 1,
+                      "x": 1
+                    },
+                    {
+                      "binIndex": 2,
+                      "sourceIndex": 4,
+                      "stack": 3,
+                      "value": 1,
+                      "x": 1
+                    },
+                    {
+                      "binIndex": 4,
+                      "sourceIndex": 5,
+                      "stack": 1,
+                      "value": 2,
+                      "x": 2
+                    }
+                  ],
+                  "position": "exact",
+                  "sampleCount": 6,
+                  "stackOrder": "ascending value within each bin; equal values retain input order"
+                }
+              },
+              "region": {
+                "boundary": {
+                  "evaluationCount": 0,
+                  "segments": [
+                    [
+                      {
+                        "x": 0,
+                        "y": 1
+                      }
+                    ],
+                    [
+                      {
+                        "x": 0,
+                        "y": 2
+                      }
+                    ],
+                    [
+                      {
+                        "x": 1,
+                        "y": 1
+                      }
+                    ],
+                    [
+                      {
+                        "x": 1,
+                        "y": 2
+                      }
+                    ],
+                    [
+                      {
+                        "x": 1,
+                        "y": 3
+                      }
+                    ],
+                    [
+                      {
+                        "x": 2,
+                        "y": 1
+                      }
+                    ]
+                  ],
+                  "warnings": []
+                },
+                "evaluationCount": 0,
+                "polygons": [],
+                "warnings": []
+              },
+              "source": {
+                "binWidth": {
+                  "exact": {
+                    "_0": {
+                      "denominator": "2",
+                      "numerator": "1"
+                    }
+                  }
+                },
+                "data": [
+                  {
+                    "exact": {
+                      "_0": {
+                        "denominator": "1",
+                        "numerator": "0"
+                      }
+                    }
+                  },
+                  {
+                    "exact": {
+                      "_0": {
+                        "denominator": "1",
+                        "numerator": "0"
+                      }
+                    }
+                  },
+                  {
+                    "exact": {
+                      "_0": {
+                        "denominator": "1",
+                        "numerator": "1"
+                      }
+                    }
+                  },
+                  {
+                    "exact": {
+                      "_0": {
+                        "denominator": "1",
+                        "numerator": "1"
+                      }
+                    }
+                  },
+                  {
+                    "exact": {
+                      "_0": {
+                        "denominator": "1",
+                        "numerator": "1"
+                      }
+                    }
+                  },
+                  {
+                    "exact": {
+                      "_0": {
+                        "denominator": "1",
+                        "numerator": "2"
+                      }
+                    }
+                  }
+                ],
+                "kind": "dotplot"
+              }
+            }
+          },
+          "check": {
+            "kind": "dotplot",
+            "sourceCount": 6,
+            "polygonCount": 0,
+            "segmentCount": 6,
+            "comparison": "independent exact Fraction bins, half-sample quartiles and complete world geometry"
+          }
+        },
+        {
+          "blockID": "0C53700A-5DF9-4EC1-ACF3-2E86CEFD524E",
+          "source": "boxplot([7/2,4,4,4,5,5,5,6,6,13/2,19/2])",
+          "status": "passed",
+          "result": {
+            "bounds": {
+              "xMax": 10,
+              "xMin": -10,
+              "yMax": 10,
+              "yMin": -10
+            },
+            "kind": "statistical",
+            "statistical": {
+              "chart": {
+                "boxplot": {
+                  "boxHeight": 1,
+                  "excludeOutliers": true,
+                  "firstQuartile": 4,
+                  "identifiedOutlierCount": 1,
+                  "lowerWhisker": 3.5,
+                  "maximum": 9.5,
+                  "median": 5,
+                  "minimum": 3.5,
+                  "outliers": [
+                    9.5
+                  ],
+                  "quartileMethod": "Moore–McCabe; medians of halves, excluding an odd-length sample's median",
+                  "sampleCount": 11,
+                  "thirdQuartile": 6,
+                  "upperWhisker": 6.5,
+                  "verticalOffset": 1
+                },
+                "columnName": "data",
+                "configuration": {
+                  "alignment": "center",
+                  "binWidth": 1,
+                  "boxHeight": 1,
+                  "column": 0,
+                  "excludeOutliers": true,
+                  "kind": "boxplot",
+                  "position": "exact",
+                  "scale": "count",
+                  "verticalOffset": 1
+                }
+              },
+              "region": {
+                "boundary": {
+                  "evaluationCount": 0,
+                  "segments": [
+                    [
+                      {
+                        "x": 4,
+                        "y": 0.5
+                      },
+                      {
+                        "x": 6,
+                        "y": 0.5
+                      },
+                      {
+                        "x": 6,
+                        "y": 1.5
+                      },
+                      {
+                        "x": 4,
+                        "y": 1.5
+                      },
+                      {
+                        "x": 4,
+                        "y": 0.5
+                      }
+                    ],
+                    [
+                      {
+                        "x": 3.5,
+                        "y": 1
+                      },
+                      {
+                        "x": 4,
+                        "y": 1
+                      }
+                    ],
+                    [
+                      {
+                        "x": 6,
+                        "y": 1
+                      },
+                      {
+                        "x": 6.5,
+                        "y": 1
+                      }
+                    ],
+                    [
+                      {
+                        "x": 3.5,
+                        "y": 0.75
+                      },
+                      {
+                        "x": 3.5,
+                        "y": 1.25
+                      }
+                    ],
+                    [
+                      {
+                        "x": 6.5,
+                        "y": 0.75
+                      },
+                      {
+                        "x": 6.5,
+                        "y": 1.25
+                      }
+                    ],
+                    [
+                      {
+                        "x": 5,
+                        "y": 0.5
+                      },
+                      {
+                        "x": 5,
+                        "y": 1.5
+                      }
+                    ],
+                    [
+                      {
+                        "x": 9.5,
+                        "y": 1
+                      }
+                    ]
+                  ],
+                  "warnings": []
+                },
+                "evaluationCount": 0,
+                "polygons": [
+                  [
+                    {
+                      "x": 4,
+                      "y": 0.5
+                    },
+                    {
+                      "x": 6,
+                      "y": 0.5
+                    },
+                    {
+                      "x": 6,
+                      "y": 1.5
+                    },
+                    {
+                      "x": 4,
+                      "y": 1.5
+                    }
+                  ]
+                ],
+                "warnings": []
+              },
+              "source": {
+                "binWidth": {
+                  "exact": {
+                    "_0": {
+                      "denominator": "1",
+                      "numerator": "1"
+                    }
+                  }
+                },
+                "data": [
+                  {
+                    "exact": {
+                      "_0": {
+                        "denominator": "2",
+                        "numerator": "7"
+                      }
+                    }
+                  },
+                  {
+                    "exact": {
+                      "_0": {
+                        "denominator": "1",
+                        "numerator": "4"
+                      }
+                    }
+                  },
+                  {
+                    "exact": {
+                      "_0": {
+                        "denominator": "1",
+                        "numerator": "4"
+                      }
+                    }
+                  },
+                  {
+                    "exact": {
+                      "_0": {
+                        "denominator": "1",
+                        "numerator": "4"
+                      }
+                    }
+                  },
+                  {
+                    "exact": {
+                      "_0": {
+                        "denominator": "1",
+                        "numerator": "5"
+                      }
+                    }
+                  },
+                  {
+                    "exact": {
+                      "_0": {
+                        "denominator": "1",
+                        "numerator": "5"
+                      }
+                    }
+                  },
+                  {
+                    "exact": {
+                      "_0": {
+                        "denominator": "1",
+                        "numerator": "5"
+                      }
+                    }
+                  },
+                  {
+                    "exact": {
+                      "_0": {
+                        "denominator": "1",
+                        "numerator": "6"
+                      }
+                    }
+                  },
+                  {
+                    "exact": {
+                      "_0": {
+                        "denominator": "1",
+                        "numerator": "6"
+                      }
+                    }
+                  },
+                  {
+                    "exact": {
+                      "_0": {
+                        "denominator": "2",
+                        "numerator": "13"
+                      }
+                    }
+                  },
+                  {
+                    "exact": {
+                      "_0": {
+                        "denominator": "2",
+                        "numerator": "19"
+                      }
+                    }
+                  }
+                ],
+                "kind": "boxplot"
+              }
+            }
+          },
+          "check": {
+            "kind": "boxplot",
+            "sourceCount": 11,
+            "polygonCount": 1,
+            "segmentCount": 7,
+            "comparison": "independent exact Fraction bins, half-sample quartiles and complete world geometry"
+          }
+        }
+      ],
+      "document": {
+        "blocks": [
+          {
+            "column": 0,
+            "enabled": true,
+            "id": "D75A854B-A3C6-4750-B568-EC4A431966C9",
+            "kind": "plot2D",
+            "source": "histogram([-7,-7,-7,-6,-6,-5],1/2)",
+            "style": {
+              "color": "#0A84FF",
+              "lineWidth": 2,
+              "opacity": 1
+            },
+            "title": "统计直方图"
+          },
+          {
+            "column": 0,
+            "enabled": true,
+            "id": "1E959FDB-120F-4907-AD5D-74F200502CDE",
+            "kind": "plot2D",
+            "source": "dotplot([0,0,1,1,1,2],1/2)",
+            "style": {
+              "color": "#FF9500",
+              "lineWidth": 2,
+              "opacity": 1
+            },
+            "title": "统计点图"
+          },
+          {
+            "column": 0,
+            "enabled": true,
+            "id": "0C53700A-5DF9-4EC1-ACF3-2E86CEFD524E",
+            "kind": "plot2D",
+            "source": "boxplot([7/2,4,4,4,5,5,5,6,6,13/2,19/2])",
+            "style": {
+              "color": "#AF52DE",
+              "lineWidth": 2,
+              "opacity": 1
+            },
+            "title": "统计箱线图"
+          }
+        ],
+        "id": "9D3CB776-D657-4105-A515-45416FED947F",
+        "mode": "learning",
+        "revision": "6D7EE8F7-4D7F-4040-8FDB-AED2F23ADD8F",
+        "schemaVersion": 1,
+        "settings": {
+          "angleMode": "radians",
+          "precision": 15,
+          "showGrid": true,
+          "xMax": 10,
+          "xMin": -10,
+          "yMax": 10,
+          "yMin": -10,
+          "zMax": 10,
+          "zMin": -10
+        },
+        "title": "Untitled",
+        "variables": {}
+      }
+    }
+  },
+  "verificationIssues": [],
+  "nativeUIAcceptance": "reported-by-matching-ui-receipt; xcresult-required-by-runner",
+  "physicalMacAcceptance": "pending",
+  "settingsRequired": true,
+  "sourceRoot": "/Users/runner/work/Axiom/Axiom",
+  "sourceCommit": "a69bcfdc99dcaf49ec16880004b7a2e6daa4f4a3",
+  "sourceWorktreeChanges": [],
+  "sourceFingerprint": "68cade03f302efd115a49a379a32b1e2ba73f1253ad02ef01f855c5744a7377c",
+  "referenceSHA256": "2c64be25a8b62892bd680e976b2e1b74dd9154c1ecf9ddfddd374c4496a35217",
+  "binaryDirectory": "/Users/runner/work/Axiom/Axiom/dist/Axiom.app/Contents/Helpers",
+  "binarySHA256": {
+    "axiom": "3590c913e47cba0771e01c2236a98752257dee7570e0a39cbb4eee9fbf5d2165",
+    "axiom-mcp": "69779a587df1f263b4054751030cd1a8595f471d725c32142b325b348fa8c2a9"
+  },
+  "actualVersion": {
+    "build": "68",
+    "displayName": "Axiom 0.1.0 Beta 1",
+    "version": "0.1.0-beta.1"
+  },
+  "configuredVersion": {
+    "major": 0,
+    "minor": 1,
+    "patch": 0,
+    "prerelease": [
+      "beta",
+      "1"
+    ],
+    "build": 68,
+    "product": "Axiom"
+  },
+  "nativeUIReceipt": {
+    "path": "/Users/runner/work/Axiom/Axiom/artifacts/native-student-ui/StatisticalUIResults.json",
+    "sha256": "aeb5232079f2b1d09f3826f9f652e65228fb78df371667c93ad05e44f74d72ed",
+    "status": "passed"
+  },
+  "nativeFileEvidence": {
+    "canvases": [
+      {
+        "name": "stat02-canvas-before-save.png",
+        "sha256": "0990ccca20dffbba900d0597b2e1fd0f3304d1d4b69519b7308a59088b11532b",
+        "width": 532,
+        "height": 393,
+        "actualNativePixelProbes": 41,
+        "pngPixelsReexecutedByThisPythonVerifier": false
+      },
+      {
+        "name": "stat06-canvas-after-reopen.png",
+        "sha256": "0990ccca20dffbba900d0597b2e1fd0f3304d1d4b69519b7308a59088b11532b",
+        "width": 532,
+        "height": 393,
+        "actualNativePixelProbes": 41,
+        "pngPixelsReexecutedByThisPythonVerifier": false
+      }
+    ],
+    "inspectorStages": 2,
+    "inspectorGraphsPerStage": 3,
+    "documentSHA256": "71dd8ee53fb7e7b72aa228a375152ea7bcde6bde0a217f6eb3753249544aeb9a",
+    "actualNativePixelProbes": 82,
+    "finderSelectionVerification": "not-run"
+  },
+  "settingsDocumentPath": "/Users/runner/work/Axiom/Axiom/artifacts/native-student-ui/Documents/ConfiguredStatisticalWorkflow.axiom",
+  "settingsDocumentSHA256Before": "58a12db95fd410e69e11d66cc32294885f039dccdf5516f789f76b97e21c68b9",
+  "settingsReferenceSHA256": "98d0a7afae6aa0af799cbcbe7d7a76eeaab6fe15d8ecd371f4f8ea44b367bc9b",
+  "settingsUIReceipt": {
+    "path": "/Users/runner/work/Axiom/Axiom/artifacts/native-student-ui/StatisticalSettingsUIResults.json",
+    "sha256": "d847f90f59089f7828da6365c1e403f73132aa6772d108355e863baf6f7c33af",
+    "status": "passed"
+  },
+  "settingsFileEvidence": {
+    "documentSHA256": "58a12db95fd410e69e11d66cc32294885f039dccdf5516f789f76b97e21c68b9",
+    "originalDocumentSHA256": "71dd8ee53fb7e7b72aa228a375152ea7bcde6bde0a217f6eb3753249544aeb9a",
+    "snapshotStages": [
+      "save-as-default",
+      "applied",
+      "undo",
+      "redo",
+      "reopened"
+    ],
+    "actualVisibleControlActions": 8,
+    "nativeSaveAs": "command-shift-option-s",
+    "actualNativePixelProbes": 164,
+    "canvases": [
+      {
+        "name": "settings11-canvas-applied.png",
+        "sha256": "fb6eb4363608c67c16413d5c06011086d57dad0b34791e9df2d71629f57d9c58",
+        "width": 532,
+        "height": 393,
+        "actualNativePixelProbes": 41,
+        "pngPixelsReexecutedByThisPythonVerifier": false
+      },
+      {
+        "name": "settings12-canvas-undo.png",
+        "sha256": "fba9e7ee26b95fd2234bdbfccc97c394cb632ab281e564593203360722f06d4a",
+        "width": 532,
+        "height": 393,
+        "actualNativePixelProbes": 41,
+        "pngPixelsReexecutedByThisPythonVerifier": false
+      },
+      {
+        "name": "settings13-canvas-redo.png",
+        "sha256": "4b2b4fde0f74cf6d00ca0b8bd743e906dd68a7cc3370f0e7f0801fca81343447",
+        "width": 532,
+        "height": 393,
+        "actualNativePixelProbes": 41,
+        "pngPixelsReexecutedByThisPythonVerifier": false
+      },
+      {
+        "name": "settings15-canvas-reopened.png",
+        "sha256": "fb6eb4363608c67c16413d5c06011086d57dad0b34791e9df2d71629f57d9c58",
+        "width": 532,
+        "height": 393,
+        "actualNativePixelProbes": 41,
+        "pngPixelsReexecutedByThisPythonVerifier": false
+      }
+    ],
+    "finderSelectionVerification": "not-run",
+    "pngPixelsReexecutedByThisPythonVerifier": false
+  },
+  "crossProtocolResultsEqual": true,
+  "settingsProtocols": {
+    "CLI": {
+      "status": "passed",
+      "graphs": [
+        {
+          "blockID": "D75A854B-A3C6-4750-B568-EC4A431966C9",
+          "source": "histogram([-7,-7,-7,-6,-6,-5],1/2)",
+          "status": "passed",
+          "result": {
+            "bounds": {
+              "xMax": 10,
+              "xMin": -10,
+              "yMax": 10,
+              "yMin": -10
+            },
+            "kind": "statistical",
+            "statistical": {
+              "chart": {
+                "columnName": "data",
+                "configuration": {
+                  "alignment": "left",
+                  "binWidth": 0.5,
+                  "boxHeight": 1,
+                  "column": 0,
+                  "excludeOutliers": true,
+                  "kind": "histogram",
+                  "position": "exact",
+                  "scale": "density",
+                  "verticalOffset": 1
+                },
+                "histogram": {
+                  "alignment": "left",
+                  "binWidth": 0.5,
+                  "bins": [
+                    {
+                      "center": -6.75,
+                      "count": 3,
+                      "density": 1,
+                      "height": 1,
+                      "lower": -7,
+                      "relativeFrequency": 0.5,
+                      "upper": -6.5
+                    },
+                    {
+                      "center": -6.25,
+                      "count": 0,
+                      "density": 0,
+                      "height": 0,
+                      "lower": -6.5,
+                      "relativeFrequency": 0,
+                      "upper": -6
+                    },
+                    {
+                      "center": -5.75,
+                      "count": 2,
+                      "density": 0.6666666666666666,
+                      "height": 0.6666666666666666,
+                      "lower": -6,
+                      "relativeFrequency": 0.3333333333333333,
+                      "upper": -5.5
+                    },
+                    {
+                      "center": -5.25,
+                      "count": 0,
+                      "density": 0,
+                      "height": 0,
+                      "lower": -5.5,
+                      "relativeFrequency": 0,
+                      "upper": -5
+                    },
+                    {
+                      "center": -4.75,
+                      "count": 1,
+                      "density": 0.3333333333333333,
+                      "height": 0.3333333333333333,
+                      "lower": -5,
+                      "relativeFrequency": 0.16666666666666666,
+                      "upper": -4.5
+                    }
+                  ],
+                  "boundaryRule": "[lower, upper) on the unrounded source grid; a value on an exact shared edge belongs to the bin on the right; displayed coordinates are binary64 projections",
+                  "sampleCount": 6,
+                  "scale": "density"
+                }
+              },
+              "region": {
+                "boundary": {
+                  "evaluationCount": 0,
+                  "segments": [
+                    [
+                      {
+                        "x": -7,
+                        "y": 0
+                      },
+                      {
+                        "x": -6.5,
+                        "y": 0
+                      },
+                      {
+                        "x": -6.5,
+                        "y": 1
+                      },
+                      {
+                        "x": -7,
+                        "y": 1
+                      },
+                      {
+                        "x": -7,
+                        "y": 0
+                      }
+                    ],
+                    [
+                      {
+                        "x": -6,
+                        "y": 0
+                      },
+                      {
+                        "x": -5.5,
+                        "y": 0
+                      },
+                      {
+                        "x": -5.5,
+                        "y": 0.6666666666666666
+                      },
+                      {
+                        "x": -6,
+                        "y": 0.6666666666666666
+                      },
+                      {
+                        "x": -6,
+                        "y": 0
+                      }
+                    ],
+                    [
+                      {
+                        "x": -5,
+                        "y": 0
+                      },
+                      {
+                        "x": -4.5,
+                        "y": 0
+                      },
+                      {
+                        "x": -4.5,
+                        "y": 0.3333333333333333
+                      },
+                      {
+                        "x": -5,
+                        "y": 0.3333333333333333
+                      },
+                      {
+                        "x": -5,
+                        "y": 0
+                      }
+                    ]
+                  ],
+                  "warnings": []
+                },
+                "evaluationCount": 0,
+                "polygons": [
+                  [
+                    {
+                      "x": -7,
+                      "y": 0
+                    },
+                    {
+                      "x": -6.5,
+                      "y": 0
+                    },
+                    {
+                      "x": -6.5,
+                      "y": 1
+                    },
+                    {
+                      "x": -7,
+                      "y": 1
+                    }
+                  ],
+                  [
+                    {
+                      "x": -6,
+                      "y": 0
+                    },
+                    {
+                      "x": -5.5,
+                      "y": 0
+                    },
+                    {
+                      "x": -5.5,
+                      "y": 0.6666666666666666
+                    },
+                    {
+                      "x": -6,
+                      "y": 0.6666666666666666
+                    }
+                  ],
+                  [
+                    {
+                      "x": -5,
+                      "y": 0
+                    },
+                    {
+                      "x": -4.5,
+                      "y": 0
+                    },
+                    {
+                      "x": -4.5,
+                      "y": 0.3333333333333333
+                    },
+                    {
+                      "x": -5,
+                      "y": 0.3333333333333333
+                    }
+                  ]
+                ],
+                "warnings": []
+              },
+              "source": {
+                "binWidth": {
+                  "exact": {
+                    "_0": {
+                      "denominator": "2",
+                      "numerator": "1"
+                    }
+                  }
+                },
+                "data": [
+                  {
+                    "exact": {
+                      "_0": {
+                        "denominator": "1",
+                        "numerator": "-7"
+                      }
+                    }
+                  },
+                  {
+                    "exact": {
+                      "_0": {
+                        "denominator": "1",
+                        "numerator": "-7"
+                      }
+                    }
+                  },
+                  {
+                    "exact": {
+                      "_0": {
+                        "denominator": "1",
+                        "numerator": "-7"
+                      }
+                    }
+                  },
+                  {
+                    "exact": {
+                      "_0": {
+                        "denominator": "1",
+                        "numerator": "-6"
+                      }
+                    }
+                  },
+                  {
+                    "exact": {
+                      "_0": {
+                        "denominator": "1",
+                        "numerator": "-6"
+                      }
+                    }
+                  },
+                  {
+                    "exact": {
+                      "_0": {
+                        "denominator": "1",
+                        "numerator": "-5"
+                      }
+                    }
+                  }
+                ],
+                "kind": "histogram"
+              }
+            }
+          },
+          "check": {
+            "kind": "histogram",
+            "sourceCount": 6,
+            "polygonCount": 3,
+            "segmentCount": 3,
+            "comparison": "exact Fraction settings reference and complete world geometry"
+          }
+        },
+        {
+          "blockID": "1E959FDB-120F-4907-AD5D-74F200502CDE",
+          "source": "dotplot([0,0,1,1,1,2],1/2)",
+          "status": "passed",
+          "result": {
+            "bounds": {
+              "xMax": 10,
+              "xMin": -10,
+              "yMax": 10,
+              "yMin": -10
+            },
+            "kind": "statistical",
+            "statistical": {
+              "chart": {
+                "columnName": "data",
+                "configuration": {
+                  "alignment": "left",
+                  "binWidth": 0.5,
+                  "boxHeight": 1,
+                  "column": 0,
+                  "excludeOutliers": true,
+                  "kind": "dotplot",
+                  "position": "binned",
+                  "scale": "count",
+                  "verticalOffset": 1
+                },
+                "dotplot": {
+                  "alignment": "left",
+                  "binWidth": 0.5,
+                  "boundaryRule": "[lower, upper) on the unrounded source grid; a value on an exact shared edge belongs to the bin on the right; displayed coordinates are binary64 projections",
+                  "points": [
+                    {
+                      "binIndex": 0,
+                      "sourceIndex": 0,
+                      "stack": 1,
+                      "value": 0,
+                      "x": 0.25
+                    },
+                    {
+                      "binIndex": 0,
+                      "sourceIndex": 1,
+                      "stack": 2,
+                      "value": 0,
+                      "x": 0.25
+                    },
+                    {
+                      "binIndex": 2,
+                      "sourceIndex": 2,
+                      "stack": 1,
+                      "value": 1,
+                      "x": 1.25
+                    },
+                    {
+                      "binIndex": 2,
+                      "sourceIndex": 3,
+                      "stack": 2,
+                      "value": 1,
+                      "x": 1.25
+                    },
+                    {
+                      "binIndex": 2,
+                      "sourceIndex": 4,
+                      "stack": 3,
+                      "value": 1,
+                      "x": 1.25
+                    },
+                    {
+                      "binIndex": 4,
+                      "sourceIndex": 5,
+                      "stack": 1,
+                      "value": 2,
+                      "x": 2.25
+                    }
+                  ],
+                  "position": "binned",
+                  "sampleCount": 6,
+                  "stackOrder": "ascending value within each bin; equal values retain input order"
+                }
+              },
+              "region": {
+                "boundary": {
+                  "evaluationCount": 0,
+                  "segments": [
+                    [
+                      {
+                        "x": 0.25,
+                        "y": 1
+                      }
+                    ],
+                    [
+                      {
+                        "x": 0.25,
+                        "y": 2
+                      }
+                    ],
+                    [
+                      {
+                        "x": 1.25,
+                        "y": 1
+                      }
+                    ],
+                    [
+                      {
+                        "x": 1.25,
+                        "y": 2
+                      }
+                    ],
+                    [
+                      {
+                        "x": 1.25,
+                        "y": 3
+                      }
+                    ],
+                    [
+                      {
+                        "x": 2.25,
+                        "y": 1
+                      }
+                    ]
+                  ],
+                  "warnings": []
+                },
+                "evaluationCount": 0,
+                "polygons": [],
+                "warnings": []
+              },
+              "source": {
+                "binWidth": {
+                  "exact": {
+                    "_0": {
+                      "denominator": "2",
+                      "numerator": "1"
+                    }
+                  }
+                },
+                "data": [
+                  {
+                    "exact": {
+                      "_0": {
+                        "denominator": "1",
+                        "numerator": "0"
+                      }
+                    }
+                  },
+                  {
+                    "exact": {
+                      "_0": {
+                        "denominator": "1",
+                        "numerator": "0"
+                      }
+                    }
+                  },
+                  {
+                    "exact": {
+                      "_0": {
+                        "denominator": "1",
+                        "numerator": "1"
+                      }
+                    }
+                  },
+                  {
+                    "exact": {
+                      "_0": {
+                        "denominator": "1",
+                        "numerator": "1"
+                      }
+                    }
+                  },
+                  {
+                    "exact": {
+                      "_0": {
+                        "denominator": "1",
+                        "numerator": "1"
+                      }
+                    }
+                  },
+                  {
+                    "exact": {
+                      "_0": {
+                        "denominator": "1",
+                        "numerator": "2"
+                      }
+                    }
+                  }
+                ],
+                "kind": "dotplot"
+              }
+            }
+          },
+          "check": {
+            "kind": "dotplot",
+            "sourceCount": 6,
+            "polygonCount": 0,
+            "segmentCount": 6,
+            "comparison": "exact Fraction settings reference and complete world geometry"
+          }
+        },
+        {
+          "blockID": "0C53700A-5DF9-4EC1-ACF3-2E86CEFD524E",
+          "source": "boxplot([7/2,4,4,4,5,5,5,6,6,13/2,19/2])",
+          "status": "passed",
+          "result": {
+            "bounds": {
+              "xMax": 10,
+              "xMin": -10,
+              "yMax": 10,
+              "yMin": -10
+            },
+            "kind": "statistical",
+            "statistical": {
+              "chart": {
+                "boxplot": {
+                  "boxHeight": 2,
+                  "excludeOutliers": false,
+                  "firstQuartile": 4,
+                  "identifiedOutlierCount": 1,
+                  "lowerWhisker": 3.5,
+                  "maximum": 9.5,
+                  "median": 5,
+                  "minimum": 3.5,
+                  "outliers": [],
+                  "quartileMethod": "Moore–McCabe; medians of halves, excluding an odd-length sample's median",
+                  "sampleCount": 11,
+                  "thirdQuartile": 6,
+                  "upperWhisker": 9.5,
+                  "verticalOffset": -3
+                },
+                "columnName": "data",
+                "configuration": {
+                  "alignment": "center",
+                  "binWidth": 1,
+                  "boxHeight": 2,
+                  "column": 0,
+                  "excludeOutliers": false,
+                  "kind": "boxplot",
+                  "position": "exact",
+                  "scale": "count",
+                  "verticalOffset": -3
+                }
+              },
+              "region": {
+                "boundary": {
+                  "evaluationCount": 0,
+                  "segments": [
+                    [
+                      {
+                        "x": 4,
+                        "y": -4
+                      },
+                      {
+                        "x": 6,
+                        "y": -4
+                      },
+                      {
+                        "x": 6,
+                        "y": -2
+                      },
+                      {
+                        "x": 4,
+                        "y": -2
+                      },
+                      {
+                        "x": 4,
+                        "y": -4
+                      }
+                    ],
+                    [
+                      {
+                        "x": 3.5,
+                        "y": -3
+                      },
+                      {
+                        "x": 4,
+                        "y": -3
+                      }
+                    ],
+                    [
+                      {
+                        "x": 6,
+                        "y": -3
+                      },
+                      {
+                        "x": 9.5,
+                        "y": -3
+                      }
+                    ],
+                    [
+                      {
+                        "x": 3.5,
+                        "y": -3.5
+                      },
+                      {
+                        "x": 3.5,
+                        "y": -2.5
+                      }
+                    ],
+                    [
+                      {
+                        "x": 9.5,
+                        "y": -3.5
+                      },
+                      {
+                        "x": 9.5,
+                        "y": -2.5
+                      }
+                    ],
+                    [
+                      {
+                        "x": 5,
+                        "y": -4
+                      },
+                      {
+                        "x": 5,
+                        "y": -2
+                      }
+                    ]
+                  ],
+                  "warnings": []
+                },
+                "evaluationCount": 0,
+                "polygons": [
+                  [
+                    {
+                      "x": 4,
+                      "y": -4
+                    },
+                    {
+                      "x": 6,
+                      "y": -4
+                    },
+                    {
+                      "x": 6,
+                      "y": -2
+                    },
+                    {
+                      "x": 4,
+                      "y": -2
+                    }
+                  ]
+                ],
+                "warnings": []
+              },
+              "source": {
+                "binWidth": {
+                  "exact": {
+                    "_0": {
+                      "denominator": "1",
+                      "numerator": "1"
+                    }
+                  }
+                },
+                "data": [
+                  {
+                    "exact": {
+                      "_0": {
+                        "denominator": "2",
+                        "numerator": "7"
+                      }
+                    }
+                  },
+                  {
+                    "exact": {
+                      "_0": {
+                        "denominator": "1",
+                        "numerator": "4"
+                      }
+                    }
+                  },
+                  {
+                    "exact": {
+                      "_0": {
+                        "denominator": "1",
+                        "numerator": "4"
+                      }
+                    }
+                  },
+                  {
+                    "exact": {
+                      "_0": {
+                        "denominator": "1",
+                        "numerator": "4"
+                      }
+                    }
+                  },
+                  {
+                    "exact": {
+                      "_0": {
+                        "denominator": "1",
+                        "numerator": "5"
+                      }
+                    }
+                  },
+                  {
+                    "exact": {
+                      "_0": {
+                        "denominator": "1",
+                        "numerator": "5"
+                      }
+                    }
+                  },
+                  {
+                    "exact": {
+                      "_0": {
+                        "denominator": "1",
+                        "numerator": "5"
+                      }
+                    }
+                  },
+                  {
+                    "exact": {
+                      "_0": {
+                        "denominator": "1",
+                        "numerator": "6"
+                      }
+                    }
+                  },
+                  {
+                    "exact": {
+                      "_0": {
+                        "denominator": "1",
+                        "numerator": "6"
+                      }
+                    }
+                  },
+                  {
+                    "exact": {
+                      "_0": {
+                        "denominator": "2",
+                        "numerator": "13"
+                      }
+                    }
+                  },
+                  {
+                    "exact": {
+                      "_0": {
+                        "denominator": "2",
+                        "numerator": "19"
+                      }
+                    }
+                  }
+                ],
+                "kind": "boxplot"
+              }
+            }
+          },
+          "check": {
+            "kind": "boxplot",
+            "sourceCount": 11,
+            "polygonCount": 1,
+            "segmentCount": 6,
+            "comparison": "exact Fraction settings reference and complete world geometry"
+          }
+        }
+      ],
+      "document": {
+        "blocks": [
+          {
+            "column": 0,
+            "enabled": true,
+            "id": "D75A854B-A3C6-4750-B568-EC4A431966C9",
+            "kind": "plot2D",
+            "source": "histogram([-7,-7,-7,-6,-6,-5],1/2)",
+            "statisticalPlot": {
+              "alignment": "left",
+              "boxHeight": 1,
+              "excludeOutliers": true,
+              "position": "exact",
+              "scale": "density",
+              "verticalOffset": 1
+            },
+            "style": {
+              "color": "#0A84FF",
+              "lineWidth": 2,
+              "opacity": 1
+            },
+            "title": "统计直方图"
+          },
+          {
+            "column": 0,
+            "enabled": true,
+            "id": "1E959FDB-120F-4907-AD5D-74F200502CDE",
+            "kind": "plot2D",
+            "source": "dotplot([0,0,1,1,1,2],1/2)",
+            "statisticalPlot": {
+              "alignment": "left",
+              "boxHeight": 1,
+              "excludeOutliers": true,
+              "position": "binned",
+              "scale": "count",
+              "verticalOffset": 1
+            },
+            "style": {
+              "color": "#FF9500",
+              "lineWidth": 2,
+              "opacity": 1
+            },
+            "title": "统计点图"
+          },
+          {
+            "column": 0,
+            "enabled": true,
+            "id": "0C53700A-5DF9-4EC1-ACF3-2E86CEFD524E",
+            "kind": "plot2D",
+            "source": "boxplot([7/2,4,4,4,5,5,5,6,6,13/2,19/2])",
+            "statisticalPlot": {
+              "alignment": "center",
+              "boxHeight": 2,
+              "excludeOutliers": false,
+              "position": "exact",
+              "scale": "count",
+              "verticalOffset": -3
+            },
+            "style": {
+              "color": "#AF52DE",
+              "lineWidth": 2,
+              "opacity": 1
+            },
+            "title": "统计箱线图"
+          }
+        ],
+        "id": "9D3CB776-D657-4105-A515-45416FED947F",
+        "mode": "learning",
+        "revision": "B17E4803-9BFF-4E55-8B04-4AE051E17587",
+        "schemaVersion": 1,
+        "settings": {
+          "angleMode": "radians",
+          "precision": 15,
+          "showGrid": true,
+          "xMax": 10,
+          "xMin": -10,
+          "yMax": 10,
+          "yMin": -10,
+          "zMax": 10,
+          "zMin": -10
+        },
+        "title": "Untitled",
+        "variables": {}
+      }
+    },
+    "MCP": {
+      "status": "passed",
+      "graphs": [
+        {
+          "blockID": "D75A854B-A3C6-4750-B568-EC4A431966C9",
+          "source": "histogram([-7,-7,-7,-6,-6,-5],1/2)",
+          "status": "passed",
+          "result": {
+            "bounds": {
+              "xMax": 10,
+              "xMin": -10,
+              "yMax": 10,
+              "yMin": -10
+            },
+            "kind": "statistical",
+            "statistical": {
+              "chart": {
+                "columnName": "data",
+                "configuration": {
+                  "alignment": "left",
+                  "binWidth": 0.5,
+                  "boxHeight": 1,
+                  "column": 0,
+                  "excludeOutliers": true,
+                  "kind": "histogram",
+                  "position": "exact",
+                  "scale": "density",
+                  "verticalOffset": 1
+                },
+                "histogram": {
+                  "alignment": "left",
+                  "binWidth": 0.5,
+                  "bins": [
+                    {
+                      "center": -6.75,
+                      "count": 3,
+                      "density": 1,
+                      "height": 1,
+                      "lower": -7,
+                      "relativeFrequency": 0.5,
+                      "upper": -6.5
+                    },
+                    {
+                      "center": -6.25,
+                      "count": 0,
+                      "density": 0,
+                      "height": 0,
+                      "lower": -6.5,
+                      "relativeFrequency": 0,
+                      "upper": -6
+                    },
+                    {
+                      "center": -5.75,
+                      "count": 2,
+                      "density": 0.6666666666666666,
+                      "height": 0.6666666666666666,
+                      "lower": -6,
+                      "relativeFrequency": 0.3333333333333333,
+                      "upper": -5.5
+                    },
+                    {
+                      "center": -5.25,
+                      "count": 0,
+                      "density": 0,
+                      "height": 0,
+                      "lower": -5.5,
+                      "relativeFrequency": 0,
+                      "upper": -5
+                    },
+                    {
+                      "center": -4.75,
+                      "count": 1,
+                      "density": 0.3333333333333333,
+                      "height": 0.3333333333333333,
+                      "lower": -5,
+                      "relativeFrequency": 0.16666666666666666,
+                      "upper": -4.5
+                    }
+                  ],
+                  "boundaryRule": "[lower, upper) on the unrounded source grid; a value on an exact shared edge belongs to the bin on the right; displayed coordinates are binary64 projections",
+                  "sampleCount": 6,
+                  "scale": "density"
+                }
+              },
+              "region": {
+                "boundary": {
+                  "evaluationCount": 0,
+                  "segments": [
+                    [
+                      {
+                        "x": -7,
+                        "y": 0
+                      },
+                      {
+                        "x": -6.5,
+                        "y": 0
+                      },
+                      {
+                        "x": -6.5,
+                        "y": 1
+                      },
+                      {
+                        "x": -7,
+                        "y": 1
+                      },
+                      {
+                        "x": -7,
+                        "y": 0
+                      }
+                    ],
+                    [
+                      {
+                        "x": -6,
+                        "y": 0
+                      },
+                      {
+                        "x": -5.5,
+                        "y": 0
+                      },
+                      {
+                        "x": -5.5,
+                        "y": 0.6666666666666666
+                      },
+                      {
+                        "x": -6,
+                        "y": 0.6666666666666666
+                      },
+                      {
+                        "x": -6,
+                        "y": 0
+                      }
+                    ],
+                    [
+                      {
+                        "x": -5,
+                        "y": 0
+                      },
+                      {
+                        "x": -4.5,
+                        "y": 0
+                      },
+                      {
+                        "x": -4.5,
+                        "y": 0.3333333333333333
+                      },
+                      {
+                        "x": -5,
+                        "y": 0.3333333333333333
+                      },
+                      {
+                        "x": -5,
+                        "y": 0
+                      }
+                    ]
+                  ],
+                  "warnings": []
+                },
+                "evaluationCount": 0,
+                "polygons": [
+                  [
+                    {
+                      "x": -7,
+                      "y": 0
+                    },
+                    {
+                      "x": -6.5,
+                      "y": 0
+                    },
+                    {
+                      "x": -6.5,
+                      "y": 1
+                    },
+                    {
+                      "x": -7,
+                      "y": 1
+                    }
+                  ],
+                  [
+                    {
+                      "x": -6,
+                      "y": 0
+                    },
+                    {
+                      "x": -5.5,
+                      "y": 0
+                    },
+                    {
+                      "x": -5.5,
+                      "y": 0.6666666666666666
+                    },
+                    {
+                      "x": -6,
+                      "y": 0.6666666666666666
+                    }
+                  ],
+                  [
+                    {
+                      "x": -5,
+                      "y": 0
+                    },
+                    {
+                      "x": -4.5,
+                      "y": 0
+                    },
+                    {
+                      "x": -4.5,
+                      "y": 0.3333333333333333
+                    },
+                    {
+                      "x": -5,
+                      "y": 0.3333333333333333
+                    }
+                  ]
+                ],
+                "warnings": []
+              },
+              "source": {
+                "binWidth": {
+                  "exact": {
+                    "_0": {
+                      "denominator": "2",
+                      "numerator": "1"
+                    }
+                  }
+                },
+                "data": [
+                  {
+                    "exact": {
+                      "_0": {
+                        "denominator": "1",
+                        "numerator": "-7"
+                      }
+                    }
+                  },
+                  {
+                    "exact": {
+                      "_0": {
+                        "denominator": "1",
+                        "numerator": "-7"
+                      }
+                    }
+                  },
+                  {
+                    "exact": {
+                      "_0": {
+                        "denominator": "1",
+                        "numerator": "-7"
+                      }
+                    }
+                  },
+                  {
+                    "exact": {
+                      "_0": {
+                        "denominator": "1",
+                        "numerator": "-6"
+                      }
+                    }
+                  },
+                  {
+                    "exact": {
+                      "_0": {
+                        "denominator": "1",
+                        "numerator": "-6"
+                      }
+                    }
+                  },
+                  {
+                    "exact": {
+                      "_0": {
+                        "denominator": "1",
+                        "numerator": "-5"
+                      }
+                    }
+                  }
+                ],
+                "kind": "histogram"
+              }
+            }
+          },
+          "check": {
+            "kind": "histogram",
+            "sourceCount": 6,
+            "polygonCount": 3,
+            "segmentCount": 3,
+            "comparison": "exact Fraction settings reference and complete world geometry"
+          }
+        },
+        {
+          "blockID": "1E959FDB-120F-4907-AD5D-74F200502CDE",
+          "source": "dotplot([0,0,1,1,1,2],1/2)",
+          "status": "passed",
+          "result": {
+            "bounds": {
+              "xMax": 10,
+              "xMin": -10,
+              "yMax": 10,
+              "yMin": -10
+            },
+            "kind": "statistical",
+            "statistical": {
+              "chart": {
+                "columnName": "data",
+                "configuration": {
+                  "alignment": "left",
+                  "binWidth": 0.5,
+                  "boxHeight": 1,
+                  "column": 0,
+                  "excludeOutliers": true,
+                  "kind": "dotplot",
+                  "position": "binned",
+                  "scale": "count",
+                  "verticalOffset": 1
+                },
+                "dotplot": {
+                  "alignment": "left",
+                  "binWidth": 0.5,
+                  "boundaryRule": "[lower, upper) on the unrounded source grid; a value on an exact shared edge belongs to the bin on the right; displayed coordinates are binary64 projections",
+                  "points": [
+                    {
+                      "binIndex": 0,
+                      "sourceIndex": 0,
+                      "stack": 1,
+                      "value": 0,
+                      "x": 0.25
+                    },
+                    {
+                      "binIndex": 0,
+                      "sourceIndex": 1,
+                      "stack": 2,
+                      "value": 0,
+                      "x": 0.25
+                    },
+                    {
+                      "binIndex": 2,
+                      "sourceIndex": 2,
+                      "stack": 1,
+                      "value": 1,
+                      "x": 1.25
+                    },
+                    {
+                      "binIndex": 2,
+                      "sourceIndex": 3,
+                      "stack": 2,
+                      "value": 1,
+                      "x": 1.25
+                    },
+                    {
+                      "binIndex": 2,
+                      "sourceIndex": 4,
+                      "stack": 3,
+                      "value": 1,
+                      "x": 1.25
+                    },
+                    {
+                      "binIndex": 4,
+                      "sourceIndex": 5,
+                      "stack": 1,
+                      "value": 2,
+                      "x": 2.25
+                    }
+                  ],
+                  "position": "binned",
+                  "sampleCount": 6,
+                  "stackOrder": "ascending value within each bin; equal values retain input order"
+                }
+              },
+              "region": {
+                "boundary": {
+                  "evaluationCount": 0,
+                  "segments": [
+                    [
+                      {
+                        "x": 0.25,
+                        "y": 1
+                      }
+                    ],
+                    [
+                      {
+                        "x": 0.25,
+                        "y": 2
+                      }
+                    ],
+                    [
+                      {
+                        "x": 1.25,
+                        "y": 1
+                      }
+                    ],
+                    [
+                      {
+                        "x": 1.25,
+                        "y": 2
+                      }
+                    ],
+                    [
+                      {
+                        "x": 1.25,
+                        "y": 3
+                      }
+                    ],
+                    [
+                      {
+                        "x": 2.25,
+                        "y": 1
+                      }
+                    ]
+                  ],
+                  "warnings": []
+                },
+                "evaluationCount": 0,
+                "polygons": [],
+                "warnings": []
+              },
+              "source": {
+                "binWidth": {
+                  "exact": {
+                    "_0": {
+                      "denominator": "2",
+                      "numerator": "1"
+                    }
+                  }
+                },
+                "data": [
+                  {
+                    "exact": {
+                      "_0": {
+                        "denominator": "1",
+                        "numerator": "0"
+                      }
+                    }
+                  },
+                  {
+                    "exact": {
+                      "_0": {
+                        "denominator": "1",
+                        "numerator": "0"
+                      }
+                    }
+                  },
+                  {
+                    "exact": {
+                      "_0": {
+                        "denominator": "1",
+                        "numerator": "1"
+                      }
+                    }
+                  },
+                  {
+                    "exact": {
+                      "_0": {
+                        "denominator": "1",
+                        "numerator": "1"
+                      }
+                    }
+                  },
+                  {
+                    "exact": {
+                      "_0": {
+                        "denominator": "1",
+                        "numerator": "1"
+                      }
+                    }
+                  },
+                  {
+                    "exact": {
+                      "_0": {
+                        "denominator": "1",
+                        "numerator": "2"
+                      }
+                    }
+                  }
+                ],
+                "kind": "dotplot"
+              }
+            }
+          },
+          "check": {
+            "kind": "dotplot",
+            "sourceCount": 6,
+            "polygonCount": 0,
+            "segmentCount": 6,
+            "comparison": "exact Fraction settings reference and complete world geometry"
+          }
+        },
+        {
+          "blockID": "0C53700A-5DF9-4EC1-ACF3-2E86CEFD524E",
+          "source": "boxplot([7/2,4,4,4,5,5,5,6,6,13/2,19/2])",
+          "status": "passed",
+          "result": {
+            "bounds": {
+              "xMax": 10,
+              "xMin": -10,
+              "yMax": 10,
+              "yMin": -10
+            },
+            "kind": "statistical",
+            "statistical": {
+              "chart": {
+                "boxplot": {
+                  "boxHeight": 2,
+                  "excludeOutliers": false,
+                  "firstQuartile": 4,
+                  "identifiedOutlierCount": 1,
+                  "lowerWhisker": 3.5,
+                  "maximum": 9.5,
+                  "median": 5,
+                  "minimum": 3.5,
+                  "outliers": [],
+                  "quartileMethod": "Moore–McCabe; medians of halves, excluding an odd-length sample's median",
+                  "sampleCount": 11,
+                  "thirdQuartile": 6,
+                  "upperWhisker": 9.5,
+                  "verticalOffset": -3
+                },
+                "columnName": "data",
+                "configuration": {
+                  "alignment": "center",
+                  "binWidth": 1,
+                  "boxHeight": 2,
+                  "column": 0,
+                  "excludeOutliers": false,
+                  "kind": "boxplot",
+                  "position": "exact",
+                  "scale": "count",
+                  "verticalOffset": -3
+                }
+              },
+              "region": {
+                "boundary": {
+                  "evaluationCount": 0,
+                  "segments": [
+                    [
+                      {
+                        "x": 4,
+                        "y": -4
+                      },
+                      {
+                        "x": 6,
+                        "y": -4
+                      },
+                      {
+                        "x": 6,
+                        "y": -2
+                      },
+                      {
+                        "x": 4,
+                        "y": -2
+                      },
+                      {
+                        "x": 4,
+                        "y": -4
+                      }
+                    ],
+                    [
+                      {
+                        "x": 3.5,
+                        "y": -3
+                      },
+                      {
+                        "x": 4,
+                        "y": -3
+                      }
+                    ],
+                    [
+                      {
+                        "x": 6,
+                        "y": -3
+                      },
+                      {
+                        "x": 9.5,
+                        "y": -3
+                      }
+                    ],
+                    [
+                      {
+                        "x": 3.5,
+                        "y": -3.5
+                      },
+                      {
+                        "x": 3.5,
+                        "y": -2.5
+                      }
+                    ],
+                    [
+                      {
+                        "x": 9.5,
+                        "y": -3.5
+                      },
+                      {
+                        "x": 9.5,
+                        "y": -2.5
+                      }
+                    ],
+                    [
+                      {
+                        "x": 5,
+                        "y": -4
+                      },
+                      {
+                        "x": 5,
+                        "y": -2
+                      }
+                    ]
+                  ],
+                  "warnings": []
+                },
+                "evaluationCount": 0,
+                "polygons": [
+                  [
+                    {
+                      "x": 4,
+                      "y": -4
+                    },
+                    {
+                      "x": 6,
+                      "y": -4
+                    },
+                    {
+                      "x": 6,
+                      "y": -2
+                    },
+                    {
+                      "x": 4,
+                      "y": -2
+                    }
+                  ]
+                ],
+                "warnings": []
+              },
+              "source": {
+                "binWidth": {
+                  "exact": {
+                    "_0": {
+                      "denominator": "1",
+                      "numerator": "1"
+                    }
+                  }
+                },
+                "data": [
+                  {
+                    "exact": {
+                      "_0": {
+                        "denominator": "2",
+                        "numerator": "7"
+                      }
+                    }
+                  },
+                  {
+                    "exact": {
+                      "_0": {
+                        "denominator": "1",
+                        "numerator": "4"
+                      }
+                    }
+                  },
+                  {
+                    "exact": {
+                      "_0": {
+                        "denominator": "1",
+                        "numerator": "4"
+                      }
+                    }
+                  },
+                  {
+                    "exact": {
+                      "_0": {
+                        "denominator": "1",
+                        "numerator": "4"
+                      }
+                    }
+                  },
+                  {
+                    "exact": {
+                      "_0": {
+                        "denominator": "1",
+                        "numerator": "5"
+                      }
+                    }
+                  },
+                  {
+                    "exact": {
+                      "_0": {
+                        "denominator": "1",
+                        "numerator": "5"
+                      }
+                    }
+                  },
+                  {
+                    "exact": {
+                      "_0": {
+                        "denominator": "1",
+                        "numerator": "5"
+                      }
+                    }
+                  },
+                  {
+                    "exact": {
+                      "_0": {
+                        "denominator": "1",
+                        "numerator": "6"
+                      }
+                    }
+                  },
+                  {
+                    "exact": {
+                      "_0": {
+                        "denominator": "1",
+                        "numerator": "6"
+                      }
+                    }
+                  },
+                  {
+                    "exact": {
+                      "_0": {
+                        "denominator": "2",
+                        "numerator": "13"
+                      }
+                    }
+                  },
+                  {
+                    "exact": {
+                      "_0": {
+                        "denominator": "2",
+                        "numerator": "19"
+                      }
+                    }
+                  }
+                ],
+                "kind": "boxplot"
+              }
+            }
+          },
+          "check": {
+            "kind": "boxplot",
+            "sourceCount": 11,
+            "polygonCount": 1,
+            "segmentCount": 6,
+            "comparison": "exact Fraction settings reference and complete world geometry"
+          }
+        }
+      ],
+      "document": {
+        "blocks": [
+          {
+            "column": 0,
+            "enabled": true,
+            "id": "D75A854B-A3C6-4750-B568-EC4A431966C9",
+            "kind": "plot2D",
+            "source": "histogram([-7,-7,-7,-6,-6,-5],1/2)",
+            "statisticalPlot": {
+              "alignment": "left",
+              "boxHeight": 1,
+              "excludeOutliers": true,
+              "position": "exact",
+              "scale": "density",
+              "verticalOffset": 1
+            },
+            "style": {
+              "color": "#0A84FF",
+              "lineWidth": 2,
+              "opacity": 1
+            },
+            "title": "统计直方图"
+          },
+          {
+            "column": 0,
+            "enabled": true,
+            "id": "1E959FDB-120F-4907-AD5D-74F200502CDE",
+            "kind": "plot2D",
+            "source": "dotplot([0,0,1,1,1,2],1/2)",
+            "statisticalPlot": {
+              "alignment": "left",
+              "boxHeight": 1,
+              "excludeOutliers": true,
+              "position": "binned",
+              "scale": "count",
+              "verticalOffset": 1
+            },
+            "style": {
+              "color": "#FF9500",
+              "lineWidth": 2,
+              "opacity": 1
+            },
+            "title": "统计点图"
+          },
+          {
+            "column": 0,
+            "enabled": true,
+            "id": "0C53700A-5DF9-4EC1-ACF3-2E86CEFD524E",
+            "kind": "plot2D",
+            "source": "boxplot([7/2,4,4,4,5,5,5,6,6,13/2,19/2])",
+            "statisticalPlot": {
+              "alignment": "center",
+              "boxHeight": 2,
+              "excludeOutliers": false,
+              "position": "exact",
+              "scale": "count",
+              "verticalOffset": -3
+            },
+            "style": {
+              "color": "#AF52DE",
+              "lineWidth": 2,
+              "opacity": 1
+            },
+            "title": "统计箱线图"
+          }
+        ],
+        "id": "9D3CB776-D657-4105-A515-45416FED947F",
+        "mode": "learning",
+        "revision": "B17E4803-9BFF-4E55-8B04-4AE051E17587",
+        "schemaVersion": 1,
+        "settings": {
+          "angleMode": "radians",
+          "precision": 15,
+          "showGrid": true,
+          "xMax": 10,
+          "xMin": -10,
+          "yMax": 10,
+          "yMin": -10,
+          "zMax": 10,
+          "zMin": -10
+        },
+        "title": "Untitled",
+        "variables": {}
+      }
+    }
+  },
+  "crossSettingsProtocolResultsEqual": true,
+  "documentSHA256After": "71dd8ee53fb7e7b72aa228a375152ea7bcde6bde0a217f6eb3753249544aeb9a",
+  "settingsDocumentSHA256After": "58a12db95fd410e69e11d66cc32294885f039dccdf5516f789f76b97e21c68b9",
+  "mathematicalReadbackPassed": true,
+  "settingsMathematicalReadbackPassed": true,
+  "settingsUIEvidencePassed": true,
+  "passed": true
+}

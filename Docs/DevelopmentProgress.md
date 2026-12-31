@@ -1,5 +1,34 @@
 # Axiom development continuation
 
+## 当前严格检查点：原生学生与统计闭环已取得实际证据
+
+从严格分支 `0db7e9fb33459536316d4bfac8832db8e9a983ea` 接续；本次仍是开发保存点，版本配置保持 0.1.0 Beta 1 / Build 68。并行 PR 已到 Build 69，下一次统一可执行验证必须使用新的单调构建号并重新生成版本配置。main、发布标签和 Release 未更改。
+
+### 实际完成及来源
+
+- [a69 原生运行 52971447946](https://github.com/airanluo-dot/Axiom/actions/runs/52971447946)已完成。原两条学生 XCTest 都通过，无失败或跳过；工作区指纹 `68cade03f302efd115a49a379a32b1e2ba73f1253ad02ef01f855c5744a7377c`、工作区改动为空。原学生曲线、交点、坐标复制、自动保存、多窗口和重开流程继续保留。
+- 默认统计与设置统计都执行完毕。直方图、点图、箱线图的原输入和数学期望未变；默认保存/重开共 82 个原生 Canvas 探针，设置应用/Undo/Redo/重开共 164 个，8 个可见控件动作，CLI/MCP 各自对两套真实保存文件读取全部三图。完整来源、字节、哈希、原日志和五个磁盘快照见 [NativeStatisticalA69Readback.md](NativeStatisticalA69Readback.md)。独立回收核对不冒充重新执行原图像测试。
+- 同一 a69 的原文件管理产物为 31 个独立 XCTest、CLI/MCP 各 36 个文件操作和 14 个列表用例全部通过；两次真实系统 Trash 操作的临时文件均已恢复。见 [NativeFileManagementA69Readback.md](NativeFileManagementA69Readback.md)。旧 798/15dd 失败原件保留。
+- 因上述实际修复证据，NATIVE-011 的辅助功能结构和 AGENT-012 的文件管理自动状态从旧失败更正为 `partial_pass`。这两个条目的原要求及全部 358 项最终 `pending` 不变；没有声称实体 VoiceOver 或 Finder 已验收。
+
+### 本次选择的验证运行修复
+
+采用 `53380bb` 的有归属子进程等待器：超时仅中断本 runner 启动的 xcodebuild，允许它完成 xcresult 写出，再按需终止该子进程。即使中断后退出 0，超时标记仍使验证失败。两个串行学生方法各保留 30 分钟上限；完整原生作业上限调为 110 分钟以容纳独立 Finder 场景，没有删除任何断言。启动检查只在无既有 Axiom 进程时创建测试 App，并核对实际 PID 与可执行路径后结束该进程；不再按名称结束所有 Axiom 进程。
+
+原 Linux 4 项实际子进程控制及相关原件在 `Docs/Evidence/Cloud-UIProcess68.json/.zip`，实际身份是 `993739f` 工作区、指纹 `d826e28be9bce4e0cb0278d1202a42f6a451bf7f72fc50f0bae5f4eb66676d93`。本检查点尚未执行统一 CI，不能把这些局部成绩写成当前严格集成的结果。
+
+### 仍待完成
+
+严格集成分支保留独立 Finder 目标和原学生文件身份验证，但尚无 Finder 原生执行结果。a69 环境是 Apple Silicon VirtualMac2,1 / macOS 27.0.1 / Xcode 27.1；实体 Mac、触控板、VoiceOver 和全部目标最终验收仍待完成。
+
+并行 `91436f0` 的矩阵统一入口及原 32 例、42 ABI、Gaussian 行列式等证据单独保存；最新来源核验见 [InverseResidual68Readback.md](InverseResidual68Readback.md)。当前正在独立验证裸 MathEngine、85 阶、1024 置换及精确长比例的组合边界，尚未把该数学候选叠加到本检查点。另有待实际复现的圆心变换中间范围问题；`07d169a` 已保留 Swift 6.2 Release 优化器在 ComponentPlanner 嵌套 Optional.map 上的真实崩溃，等价源码修复和优化构建在独立分支接续。下一统一候选合入真实通过的修复，更新唯一 Version.json 并运行完整 Linux/Mac 验证。
+
+未修改原始覆盖基线，未采用并行 trial 发布豁免；`release_gate.py` 仍要求全部原始目标与实际验收。未发布安装包、标签或 Release。
+
+## 历史检查点记录
+
+以下各节保留当时的源码、运行和观察；其中“正在运行”“尚待验证”等描述只对应各节当时的检查点，当前状态以上节与最新原件为准。
+
 ## 独立 Finder 验证与原件复核已保存（尚未原生执行）
 
 此检查点从严格 `3c00c605519bc8ced99619e7f9b34dcfe47fc4b3` 接续，保留其统计字段修复、完整目标及发布门禁。合入 `d75e759a4be6e0b18ede72d363a6a3ebfd0e38e7` 的独立 Finder 目标和 `a522eb20ae3c8c9dbdbe37ed04a0de48a25c0357` 的原件核验。版本仍为 0.1.0 Beta 1 / Build 68；没有改动生成版本配置或发布任何安装包。

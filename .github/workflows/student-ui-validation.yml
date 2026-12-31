@@ -8,6 +8,7 @@ on:
       - 'Tests/AxiomAppTests/**'
       - 'Sources/AxiomApp/**'
       - 'script/test_native_student_ui.py'
+      - 'script/native_ui_process.py'
       - 'script/student_attachments.py'
       - 'script/extract_native_student_evidence.py'
       - 'script/verify_native_student_document.py'
@@ -23,7 +24,7 @@ permissions:
 jobs:
   student:
     runs-on: xcode-27
-    timeout-minutes: 65
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
       - uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
