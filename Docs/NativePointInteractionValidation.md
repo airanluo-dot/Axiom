@@ -45,3 +45,7 @@ Apple API references:
 - https://developer.apple.com/documentation/xcuiautomation/xcuicoordinate
 - https://developer.apple.com/documentation/xcuiautomation/xcuicoordinate/click(forduration:thendragto:)
 - https://developer.apple.com/documentation/xcuiautomation/xcuielement/typekey(_:modifierflags:)
+
+## Portable driver check
+
+Source `2d85afd0a9c4e9d0fa4e3492d8d882f2b0409a4b` passed the existing 16 transport and 12 attachment-binding controls, Python compilation, project/scheme configuration and 358-ID repository check on Ubuntu in [run 52935568785](https://github.com/airanluo-dot/Axiom/actions/runs/52935568785). The complete original log and scope receipt are in `Docs/Evidence/NativePointUIControls-2d85afd.*`. The native point interactions have not yet run.
