@@ -1,5 +1,15 @@
 # Axiom development continuation
 
+## CoordinateQueries67 on `codex/cloud-computation-20261231`, build 67
+
+Parent `46c54e9e5cdd55d93d3ca2196dcc6258060a375f`. The source fingerprint is
+`3380b56aba236220e8e42e29acebe218b7f6390d5db510003f60f3f0504cba7e`. [Results and commands](Evidence/Cloud-CoordinateQueries67.json)
+and [raw outputs](Evidence/Cloud-CoordinateQueries67.zip) are from Linux before the push.
+
+The separate be268ee Xcode host activated a real application and its clipboard check succeeded. All 32 AX walks reached six objects and returned no matching readouts. The revised probe retains the original traversals and adds public screen-coordinate accessibility hit tests and actual AX parent queries. It never inserts fields into the result based on the view hierarchy. Source guards confirmed all three test bodies were byte-identical. Seven verifier controls passed with both regular and symlinked temporary roots.
+
+Run the new host check on codex/cloud-components-20261231. An earlier [unassigned Mac job](https://github.com/airanluo-dot/Axiom/actions/runs/52964452563/job/163985119054) never ran and cannot be counted as a component result. The [student workflow](https://github.com/airanluo-dot/Axiom/actions/runs/52966194388) tests the preceding probe, without the new position-based query.
+
 ## StartWithGraphs67 on `codex/cloud-computation-20261231`, build 67
 
 Parent `fa3c6aea1a44c5aab3de34456046767cf8e8d857`. The source fingerprint is

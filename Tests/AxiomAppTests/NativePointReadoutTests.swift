@@ -121,6 +121,7 @@ private final class NativePointReadoutProbe {
 
     let host: NSHostingView<AnyView>
     let window: NSWindow
+    private var coordinateFields: [NSTextField] = []
 
     init(_ coordinates: [Coordinates]) {
         let application = NSApplication.shared
@@ -182,6 +183,9 @@ private final class NativePointReadoutProbe {
                 pending.append(contentsOf: view.subviews)
             }
             if found.count == expected.count && Set(found.map(\.stringValue)) == Set(expected) {
+                coordinateFields = found
+                window.displayIfNeeded()
+                NSApplication.shared.updateWindows()
                 for field in found { logRuntime(stage: "field-ready", field: field) }
                 return found
             }
@@ -211,6 +215,25 @@ private final class NativePointReadoutProbe {
         // Start from its real window so AppKit can expose unignored children.
         // Never substitute NSView.subviews for an accessibility observation.
         var pending: [Any] = [window, host]
+        // SwiftUI can expose accessibility elements by screen position even
+        // when the hosting view reports no directly enumerable children.
+        // Use the views only for geometry. Every additional node must be
+        // returned by a public accessibility API, never by NSView.hitTest.
+        var locations: [[String: String]] = []
+        for field in coordinateFields where field.window === window && !field.isHiddenOrHasHiddenAncestor {
+            let rect = window.convertToScreen(field.convert(field.bounds, to: nil))
+            guard rect.width > 0, rect.height > 0 else { continue }
+            let point = NSPoint(x: rect.midX, y: rect.midY)
+            let hit = host.accessibilityHitTest(point)
+            let parent = field.accessibilityParent()
+            locations.append(["frame": NSStringFromRect(rect),
+                              "hit": hit.map { String(describing: type(of: $0)) } ?? "",
+                              "parent": parent.map { String(describing: type(of: $0)) } ?? ""])
+            if let hit { pending.append(hit) }
+            // The immediate AX parent can be a SwiftUI group rather than
+            // the hosting view. It must expose its own children for a match.
+            if let parent, (parent as AnyObject) !== field { pending.append(parent) }
+        }
         var nodes: [[String: String]] = []
         var visited: Set<ObjectIdentifier> = []
         var matches: [[String: String]] = []
@@ -239,7 +262,8 @@ private final class NativePointReadoutProbe {
             pending.append(contentsOf: children("accessibilityChildren", of: element))
             pending.append(contentsOf: children("accessibilityChildrenInNavigationOrder", of: element))
         }
-        record(["stage": stage, "visited": visited.count, "nodes": nodes, "readouts": matches],
+        record(["stage": stage, "visited": visited.count, "nodes": nodes,
+                "screenQueries": locations, "readouts": matches],
                marker: "AXIOM_NATIVE_POINT_READOUT_AX")
         return matches
     }

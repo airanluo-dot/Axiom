@@ -39,14 +39,20 @@ jobs:
           meta = source_metadata(root)
           if not meta.get('sourceCommit') or meta['sourceCommit'] != os.environ['GITHUB_SHA']:
               raise RuntimeError('The real checkout does not match the requested source commit')
-          base = '50ac19197cc99cf5ab628b0ed73f27b8c03950e8'
-          for path in ('Tests/AxiomAppTests/NativePointReadoutTests.swift',
-                       'Sources/AxiomApp/Views/NativePlotTraceAccessibility.swift',
+          base = '46c54e9e5cdd55d93d3ca2196dcc6258060a375f'
+          def source(path):
+              return subprocess.check_output(['git','-c','safe.directory='+str(root),'-C',str(root),
+                                              'show',base+':'+path])
+          for path in ('Sources/AxiomApp/Views/NativePlotTraceAccessibility.swift',
                        'Tests/AxiomStudentUITests/StudentWorkflowUITests.swift', 'Package.swift'):
-              original = subprocess.check_output(['git','-c','safe.directory='+str(root),'-C',str(root),
-                                                  'show',base+':'+path])
-              if (root/path).read_bytes() != original:
+              if (root/path).read_bytes() != source(path):
                   raise RuntimeError('The hosted target changed the preserved source: '+path)
+          test_path = 'Tests/AxiomAppTests/NativePointReadoutTests.swift'
+          marker = b'@MainActor\nprivate final class NativePointReadoutProbe'
+          original, current = source(test_path), (root/test_path).read_bytes()
+          if (original.count(marker) != 1 or current.count(marker) != 1
+                  or original.split(marker)[0] != current.split(marker)[0]):
+              raise RuntimeError('Every hosted method and original assertion must remain unchanged')
           ast.parse((root/'script/test_native_component_host.py').read_text())
           record = dict(meta, inputBase=base, productAndAssertionsUnchanged=True,
                         nativeExecution=False, swiftCompile='not-run')

@@ -90,7 +90,7 @@ def check_configuration(root=ROOT):
             'Debug/Release test bundle settings are not associated with the actual Axiom app')
     entries = scheme.findall('./BuildAction/BuildActionEntries/BuildActionEntry')
     require(len(entries) == 2 and all(e.get('buildForTesting') == e.get('buildForRunning') == 'YES' for e in entries)
-            and {e.find('BuildableReference').get('BlueprintIdentifier') for e in entries} == {HOST_ID, TARGET_ID},
+            and [e.find('BuildableReference').get('BlueprintIdentifier') for e in entries] == [HOST_ID, TARGET_ID],
             'The scheme needs both the runnable app and component test buildables')
     launch = scheme.find('./LaunchAction/BuildableProductRunnable/BuildableReference')
     require(launch is not None and launch.get('BlueprintIdentifier') == HOST_ID,
@@ -206,7 +206,9 @@ def check_build_settings(items, derived):
     require(isinstance(items, list), 'Xcode did not return structured build settings')
     app_items = [v for v in items if isinstance(v, dict) and v.get('target') == 'AxiomMac']
     test_items = [v for v in items if isinstance(v, dict) and v.get('target') == TARGET]
-    require(len(app_items) == len(test_items) == 1, 'Actual build settings omit or duplicate the app/test target')
+    require(len(app_items) == len(test_items) == 1,
+            'Actual build settings omit or duplicate the app/test target; observed: '
+            + repr([value.get('target') for value in items if isinstance(value, dict)]))
     host, test = app_items[0]['buildSettings'], test_items[0]['buildSettings']
     app = (Path(host['TARGET_BUILD_DIR']) / host['FULL_PRODUCT_NAME']).resolve()
     executable = (Path(host['TARGET_BUILD_DIR']) / host['EXECUTABLE_PATH']).resolve()
@@ -399,6 +401,12 @@ def main():
         except Exception as error:
             receipt['actualBuildSettingsVerified'] = False
             receipt['verificationIssues'].append('Application and test build settings: ' + str(error))
+            command = receipt['commands'][-1]
+            if command.get('exitCode') == 0:
+                command['verificationFailureLogs'] = {
+                    channel: emit_command_log(command['name'], channel, output / command[channel])
+                    for channel in ('stdout', 'stderr') if (output / command[channel]).is_file()
+                }
         info = plistlib.loads((app / 'Contents/Info.plist').read_bytes())
         configured = parse_json((ROOT / 'Sources/AxiomVersion/Resources/Version.json').read_bytes())
         require(info.get('CFBundleIdentifier') == APP_IDENTIFIER and info.get('CFBundleExecutable') == 'Axiom'
@@ -461,6 +469,15 @@ def main():
             # Raw per-process files are preserved even when their assertions fail.
     except Exception as error:
         receipt['verificationIssues'].append(str(error))
+        # A command may exit zero but return a configuration that fails a later
+        # strict check. Keep that command's original output readable as well.
+        if receipt['commands']:
+            command = receipt['commands'][-1]
+            if 'nonzeroLogs' not in command:
+                command['verificationFailureLogs'] = {
+                    channel: emit_command_log(command['name'], channel, output / command[channel])
+                    for channel in ('stdout', 'stderr') if (output / command[channel]).is_file()
+                }
     finally:
         try:
             if initial_source is not None:
@@ -493,6 +510,12 @@ class GateControls(unittest.TestCase):
             for invalid in ([app], [tests], [app, tests, tests], [app, app, tests]):
                 with self.assertRaises(RuntimeError):
                     check_build_settings(invalid, derived)
+            for key, value in [('PRODUCT_MODULE_NAME', 'UnrelatedModule'), ('ENABLE_TESTABILITY', 'NO'),
+                               ('PRODUCT_BUNDLE_IDENTIFIER', 'org.example.other')]:
+                altered = deepcopy(app)
+                altered['buildSettings'][key] = value
+                with self.assertRaises(RuntimeError):
+                    check_build_settings([altered, tests], derived)
             for key in ('BUNDLE_LOADER', 'TEST_HOST'):
                 altered = deepcopy(tests)
                 altered['buildSettings'][key] = str(products / 'Other.app/Contents/MacOS/Other')

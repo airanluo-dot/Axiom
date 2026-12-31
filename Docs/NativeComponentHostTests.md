@@ -1,6 +1,6 @@
 # 真正 App 宿主中的原生点坐标组件测试
 
-本候选以 `db1851c0ef4a4b7776a695a1b85d880fada6e07c` 为基准，只增加 Xcode 宿主接入和验证工具。它不改变当前产品、三条组件测试、学生 UI、Package.swift、版本、358 项覆盖、发布门禁或 SwiftPM 的原测试入口。
+初始宿主提交 `1da3cf9` 以 `db1851c0ef4a4b7776a695a1b85d880fada6e07c` 为基准，增加 Xcode 宿主接入和验证工具。后续针对真实失败的改动分别记录在下文：产品、三条方法主体与全部断言、学生 UI、Package.swift、版本、358 项覆盖、发布门禁和 SwiftPM 原测试入口均保留；只对探针中的冗余有序 AX 数组遍历做精确修正。
 
 ## 原始失败与接续边界
 
@@ -94,3 +94,38 @@ AxiomMac。设置查询使用 `build-for-testing` 动作，保留 ARM64 目的�
 设置查询改为显式 `build-for-testing -showBuildSettings -json`，保留相同 scheme、Debug、独立 DerivedData、Mac ARM64 destination 和原严格设置核对。该测试专用 scheme、当前产品和三条组件方法不变；首次编译成功也不能代替后续三方法执行。
 
 构建成功即复制原生成的 xctestrun，避免后续设置诊断失败时丢失这一原件。每个非零命令在原 stdout/stderr 文件不变的同时，将各自最后最多 65536 字节按完整原文件字节数/SHA256、明确起止字节和 4096 字符 Base64 分帧写入实际 CI 日志，并另外打印转义后的可读文本。小日志完整保留，超限时明确标为后缀，`required` 的失败检查和非零返回不变。新增一个便携控制方法实际检查空日志、非法 UTF-8 和超限后缀的无损帧还原；此前五个门禁保持原样。保存候选时该新增控制和修复后的真实 App 执行仍待下一次同源 CI，不能写成已通过。
+
+
+### 第二次实际 Mac：设置命令已成功，严格宿主设置校验仍阻塞
+
+源码 `8bbbd78e5ab37efe64cc16b3f6ae1f2eb71777c8` 的 [Ubuntu job 163985153732](https://github.com/airanluo-dot/Axiom/actions/runs/52964497114/job/163985153732) 实际通过原五项加新增日志控制，共 6 方法、零失败/错误/跳过；产品、三方法测试、学生 UI 和 Package 字节核对通过。原件为 [NativeComponentHost-Gates-8bbbd78.log](Evidence/NativeComponentHost-Gates-8bbbd78.log) 和 [结构摘要](Evidence/NativeComponentHost-Gates-8bbbd78.json)。源码指纹为 `b4b246ad81f47fad4db6abec4576377df1818387ac5e061d28474698e055b5c4`，工作区干净。
+
+同一 [Mac job 163985254019](https://github.com/airanluo-dot/Axiom/actions/runs/52964497114/job/163985254019) 构建实际退出 0（164.07 秒），设置查询也退出 0（5.39 秒），因此首次 destination 阻塞已被实际修复。下一检查仍失败：`Actual build settings omit or duplicate the app/test target`。三条组件方法仍实际执行 **0 次**，不关联同一时期其他 SwiftPM 进程的崩溃或断言结果。
+
+[只读 reader 52965217576 / job 163987533334](https://github.com/airanluo-dot/Axiom/actions/runs/52965217576/job/163987533334) 已核验原 ZIP 的 189886 字节及 SHA256 `63b928b236a3e22ce16b2eb33394371c20a1dbf648632c89fc5878c7bc2e3223`。完整原件为 [NativeComponentHost-Mac-8bbbd78.zip](Evidence/NativeComponentHost-Mac-8bbbd78.zip)、[Mac 原日志](Evidence/NativeComponentHost-Mac-8bbbd78.log)、[结构摘要](Evidence/NativeComponentHost-Mac-8bbbd78.json)、[reader 原日志](Evidence/NativeComponentHost-ArtifactReadback-8bbbd78.log) 和 [逐文件字节清单](Evidence/NativeComponentHost-ArtifactReadback-8bbbd78.json)。
+
+实际 `BuildSettings.json` 只有 `AxiomNativeComponentTests` 一项。其 `TEST_HOST` 和 `BUNDLE_LOADER` 都指向本次 DerivedData 内真实 `Axiom.app/Contents/MacOS/Axiom`。提前保存的原 `Generated.xctestrun` 明确为 `IsAppHostedTestBundle=true`，`TestHostPath=__TESTROOT__/Debug/Axiom.app`，测试 bundle 位于该 App 的 `Contents/PlugIns`，没有方法过滤。原完整 JSON 和 plist 都在 ZIP；摘要中的关键字段摘录不代替这些原件。
+
+下一候选在测试专用 scheme 的 BuildAction 显式列入现有 AxiomMac 宿主，并保持 app 和 bundle 都仅 `buildForTesting=YES`、`buildForRunning=NO`。这使设置查询可以列出两项实际 target，不删除或放宽严格身份核对，也不修改三条原测试。
+
+
+### 第三次专项候选：声明现有宿主，并修正已实际触发的 AX 探针桥接
+
+scheme 的 BuildAction 现在明确包含现有 AxiomMac 和 AxiomNativeComponentTests，两项均为测试构建，原 App 依赖、TEST_HOST/BUNDLE_LOADER、Debug、ARM64 和三条 Testable 身份不变。设置校验仍要求恰好一项宿主和一项测试 target，错误信息保留实际返回的 target 名；新增一个便携控制覆盖缺少任意 target、重复 target、错误模块和错误 loader。加上原六项，共七项控制，提交时尚未获得本候选实际运行结果。
+
+另一个现有 [SwiftPM native run 52961519887 / job 163975243256](https://github.com/airanluo-dot/Axiom/actions/runs/52961519887/job/163975243256) 的源码 `798d558`，使用与 db185 字节完全相同的 NativePointReadoutTests 文件。原日志两处实际报告 NSArray 元素类型不匹配，预期 NSAccessibilityElement、实际 NSAccessibilityReparentingCellProxy，分别发生于两个 AX 方法；这是另一个实际失败来源，不能记作前两次尚未执行方法的 App-host 结果。保留带时间戳的 [原始截取](Evidence/NativeComponentHost-AXProbe-798d558-excerpt.log) 与 [准确范围及来源](Evidence/NativeComponentHost-AXProbe-798d558.json)，明确该截取不是完整 job 日志。
+
+Apple 的 [accessibilityChildren](https://developer.apple.com/documentation/appkit/nsaccessibilityprotocol/accessibilitychildren%28%29) 返回公开的异构 `[Any]` 子节点；[navigation-order 文档](https://developer.apple.com/documentation/appkit/nsaccessibility-c.protocol/accessibilitychildreninnavigationorder?language=objc) 说明有序数组应为同一组孩子的重排。本探针既有的真实 `accessibilityChildren()` 遍历已覆盖该子树；候选只移除随后重复加入的 typed navigation 数组。仍从真实 window 和 host 出发，读取所有原 identifier/label/title/value/role、保留 4096 节点预算、16 次初始及 16 次更新观察，以及原三方法、复制、负零和 120 位坐标断言。没有使用 NSView 树替代 AX 结果，也没有删除 readout 或预期值。
+
+独立 Ubuntu 源保护对整个测试文件作精确比较：只允许 db185 的这三行有序遍历替换为说明注释，其余字节完全不变。原产品、学生 UI、Package 仍与基准逐字节核对。runner 还在命令本身退出 0、后续数据校验失败时，按同样的完整原 SHA/字节范围规则打印最后命令原 stdout/stderr；原 required 与结果失败语义不变。是否能在真正 App 宿主中完成全部三方法、以及是否还存在其他生命周期或 AX 问题，必须由下一次真实结果判定，不能据此提前迁移或移除 SwiftPM 门禁。
+
+## 实际屏幕坐标和辅助功能父节点
+
+前一份 [be268ee 真实宿主结果](https://github.com/airanluo-dot/Axiom/actions/runs/52966177405/job/163990819475)
+的 32 次查询都只访问到 6 个对象。已激活窗口中的坐标字段能提供正确的标签和值，
+但从 NSHostingView 读取的直接子节点数为零。新的检查保留窗口和宿主的原始入口，
+并对每个可见字段的中心执行 [NSHostingView.accessibilityHitTest](https://developer.apple.com/documentation/swiftui/nshostingview/accessibilityhittest(_:))。
+还会读取 [accessibilityParent](https://developer.apple.com/documentation/appkit/nsaccessibilityprotocol/accessibilityparent())
+提供的实际父节点。通过公开的辅助功能对象属性访问子节点及导航顺序，避免把代理强制转换为 Swift 中的具体元素类型。
+普通视图只提供屏幕位置，不能充当检查结果。各次命中、父节点、访问计数和结果均单独保存。
+工作流逐字节保护三条 XCTest 方法和断言，允许单独修正检查工具。新的系统结果仍须实际运行。
