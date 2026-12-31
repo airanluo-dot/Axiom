@@ -258,6 +258,7 @@ def main():
             # dependency of those helpers or of the installed application.
             for name, script, count in (
                 ('normal-tail', 'test_normal_tail_reference.py', 50),
+                ('normal-interval', 'test_normal_interval_reference.py', 35),
                 ('factored-conic', 'test_factored_conic_reference.py', 25),
             ):
                 result_path = args.output.resolve().parent / (name + '-RelocatedResults.json')
@@ -286,7 +287,7 @@ def main():
                 except (OSError, ValueError, subprocess.TimeoutExpired) as error:
                     check['failure'] = type(error).__name__ + ': ' + str(error)
             require(all(check['passed'] for check in receipt['relocatedReferenceSuites']),
-                    'A relocated normal-tail or exact-conic reference suite failed; both outcomes are retained.')
+                    'A relocated normal or exact-conic reference suite failed. See individual outcomes.')
 
             observed = set()
             for command in receipt['commands']:

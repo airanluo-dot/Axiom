@@ -22,6 +22,16 @@ AxiomNativeStatus axiom_normal_probability_binary64(double x, double mean,
     double standard_deviation, int32_t upper_tail, uint32_t multiplier,
     double *output, uint32_t *working_precision) AXIOM_NATIVE_NOEXCEPT;
 
+/* Normal mass between finite binary64 bounds. Reject nonfinite inputs and
+ * nonpositive deviation with INVALID_ARGUMENT, reversed bounds with DOMAIN.
+ * Equal bounds return positive zero with working_precision = 0. Otherwise,
+ * subtract directed MPFR probability bounds BEFORE projecting to binary64,
+ * using 128...4096 bits. Unresolved rounding returns INDETERMINATE. The same
+ * output clearing and MPFR flag preservation as the scalar CDF apply. */
+AxiomNativeStatus axiom_normal_interval_binary64(double lower, double upper,
+    double mean, double standard_deviation, double *output,
+    uint32_t *working_precision) AXIOM_NATIVE_NOEXCEPT;
+
 /* Normal quantile for 0 < probability < 1 and finite mean/positive deviation.
  * Uses the existing FLINT/Arb erfcinv ball function on the small probability
  * side; no rounded CDF is inverted and no new inverse-function approximation

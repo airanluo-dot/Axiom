@@ -1,5 +1,23 @@
 # Axiom development continuation
 
+## Normal interval probabilities on `codex/cloud-computation-20261231`, build 62
+
+Parent `e2b3112fe6181ff2296c256c200a914ddcd1ee17`. The source fingerprint is
+`87e47bd896e024a70ba120e85e4486f1b71e9f6dc6c268278ddcbfcb09028226`. [Results and commands](Evidence/Cloud-NormalIntervals.json)
+and [raw outputs](Evidence/Cloud-NormalIntervals.zip) are from Linux before the push.
+
+The first receipt expected XCTest XML from a serial filtered run and left the coverage build stale. The parallel run produced XML for all 35 methods and the metadata was regenerated. The 35 fixed normal-interval cases improved from 15 to 35 passes per real CLI and MCP endpoint. All 50 existing tail and quantile cases per endpoint and 35 targeted XCTest methods passed. The direct ABI additionally passed 26 interval results, 15 boundary or environment checks and 26 concurrent calls.
+
+[PR 1](https://github.com/airanluo-dot/Axiom/pull/1) tests the earlier
+`e2b3112` handwriting change. Its [Linux recheck](Evidence/Cloud-handwriting61-Results.json)
+passed 965 XCTest, 62 Swift Testing and 24 executable suites on a clean tree.
+[CI 52904469752](https://github.com/airanluo-dot/Axiom/actions/runs/52904469752)
+is separate and has yet to finish. New commits are isolated while that run
+retains its original head. Continue with the student plot and correction
+workflow, then verify `script/test_normal_interval_reference.py` on the
+integrated source and both relocated Mac helpers. All 358 requirements still
+need full acceptance. No tag or release has been created.
+
 ## Cloud integration on `codex/cloud-integration-20261231`
 
 The single unreleased target remains **0.1.0 Beta 1**. All 358 original rows

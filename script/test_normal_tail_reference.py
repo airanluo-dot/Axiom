@@ -67,22 +67,26 @@ def check(case, output, error):
         return [str(failure)]
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
+def main(*, fixture_path=FIXTURE, default_output=ROOT / 'artifacts/normal-tail/ReferenceResults.json',
+         checker=Path(__file__), suite='normal-tail', scope=__doc__):
+    parser = argparse.ArgumentParser(description=scope)
     parser.add_argument('--binary-dir', type=Path, default=ROOT / '.build/debug')
-    parser.add_argument('--output', type=Path, default=ROOT / 'artifacts/normal-tail/ReferenceResults.json')
+    parser.add_argument('--output', type=Path, default=default_output)
     parser.add_argument('--baseline', action='store_true')
     parser.add_argument('--binary-source-root', type=Path)
     args = parser.parse_args(); binary = args.binary_dir.resolve()
-    cases = json.loads(FIXTURE.read_text())['cases']
+    cases = json.loads(fixture_path.read_text())['cases']
+    if not cases or len({case['id'] for case in cases}) != len(cases):
+        raise ValueError('Empty reference suite or duplicate case IDs')
     receipt = {'schemaVersion': 1, 'startedAt': datetime.now(timezone.utc).isoformat(),
         'sourceCommit': git_metadata('rev-parse', 'HEAD'), 'sourceFingerprint': release_gate.source_fingerprint(),
         'worktreeChanges': git_metadata('status', '--porcelain').splitlines(),
         'system': platform.system(), 'architecture': platform.machine(), 'baselineOnly': args.baseline,
         'binarySHA256': {name: digest(binary / name) for name in ('axiom', 'axiom-mcp')},
-        'adjacentResourceSHA256': adjacent_resources(binary), 'fixtureSHA256': digest(FIXTURE),
+        'adjacentResourceSHA256': adjacent_resources(binary), 'fixtureSHA256': digest(fixture_path),
+        'fixture': str(fixture_path.relative_to(ROOT)), 'entryPointSHA256': digest(checker),
         'scriptSHA256': digest(Path(__file__)), 'caseCount': len(cases), 'results': [], 'transcripts': {}, 'verificationIssues': [],
-        'scope': 'Fixed normal probabilities, quantiles and z-test tails through real interfaces; not full statistics/native acceptance.'}
+        'scope': scope + ' These checks do not establish full statistics or native acceptance.'}
     if args.binary_source_root: receipt['separatelyInspectedBinarySource'] = inspect_source(args.binary_source_root)
     try:
         vr = run([binary / 'axiom', '--version']); receipt['transcripts']['version'] = vr
@@ -94,7 +98,7 @@ def main():
         cr = run([binary / 'axiom', 'serve'], ''.join(json.dumps(row['request']) + '\n' for row in cases))
         receipt['transcripts']['CLI'] = cr; cli, issues = decoded_lines(cr, 'CLI'); receipt['verificationIssues'] += issues
         messages = [{'jsonrpc': '2.0', 'id': 'initialize', 'method': 'initialize', 'params':
-            {'protocolVersion': PROTOCOL, 'capabilities': {}, 'clientInfo': {'name': 'axiom-normal-tail-reference', 'version': '1'}}},
+            {'protocolVersion': PROTOCOL, 'capabilities': {}, 'clientInfo': {'name': 'axiom-' + suite + '-reference', 'version': '1'}}},
             {'jsonrpc': '2.0', 'method': 'notifications/initialized'}]
         messages += [{'jsonrpc': '2.0', 'id': row['id'], 'method': 'tools/call', 'params':
             {'name': row['request']['operation'], 'arguments': row['request']['arguments']}} for row in cases]
@@ -124,7 +128,8 @@ def main():
     if {name: digest(binary / name) for name in ('axiom', 'axiom-mcp')} != receipt['binarySHA256']:
         receipt['verificationIssues'].append('An executable changed during verification')
     if adjacent_resources(binary) != receipt['adjacentResourceSHA256']: receipt['verificationIssues'].append('Executable resources changed during verification')
-    if digest(FIXTURE) != receipt['fixtureSHA256'] or digest(Path(__file__)) != receipt['scriptSHA256']:
+    if (digest(fixture_path) != receipt['fixtureSHA256'] or digest(Path(__file__)) != receipt['scriptSHA256']
+            or digest(checker) != receipt['entryPointSHA256']):
         receipt['verificationIssues'].append('Fixed references or checker changed during verification')
     receipt['cliPassed'] = sum(row['CLI']['passed'] for row in receipt['results'])
     receipt['mcpPassed'] = sum(row['MCP']['passed'] for row in receipt['results'])

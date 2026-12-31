@@ -86,7 +86,16 @@ extension MathEngine {
                     operation = .pmf
                 case "cdf":
                     if args.count == 2 {
-                        guard try args[0].requireReal() <= args[1].requireReal() else { throw MathError.domain("CDF interval bounds must be ordered from lower to upper") }
+                        // Check the original order before projecting adjacent exact
+                        // normal bounds. Preserve the typed arguments for the backend.
+                        let ordered: Bool
+                        if distribution.family == .normal {
+                            let bounds = try ListStatistics.exactValues(args)
+                            ordered = bounds[0] <= bounds[1]
+                        } else {
+                            ordered = try args[0].requireReal() <= args[1].requireReal()
+                        }
+                        guard ordered else { throw MathError.domain("CDF interval bounds must be ordered from lower to upper") }
                     }
                     operation = .cdf
                 case "inversecdf", "quantile": operation = .inverseCDF

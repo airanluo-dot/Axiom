@@ -95,6 +95,46 @@ AxiomNativeStatus axiom_normal_probability_binary64(double x, double mean,
     catch (...) { return AXIOM_NATIVE_INTERNAL_FAILURE; }
 }
 
+AxiomNativeStatus axiom_normal_interval_binary64(double lower, double upper,
+    double mean, double standard_deviation, double *output,
+    uint32_t *working_precision) noexcept
+{
+    if (output) *output = 0;
+    if (working_precision) *working_precision = 0;
+    if (!output || !working_precision || !std::isfinite(lower) || !std::isfinite(upper)
+        || !std::isfinite(mean) || !std::isfinite(standard_deviation) || standard_deviation <= 0)
+        return AXIOM_NATIVE_INVALID_ARGUMENT;
+    if (lower > upper) return AXIOM_NATIVE_DOMAIN;
+    if (lower == upper) return AXIOM_NATIVE_SUCCESS;
+    try {
+        SavedFlags flags;
+        // For a right-side interval use SF(lower) - SF(upper). Otherwise
+        // use CDF(upper) - CDF(lower). This avoids subtracting two near-ones.
+        const bool upper_tail = lower >= mean;
+        const double first = upper_tail ? lower : upper;
+        const double second = upper_tail ? upper : lower;
+        for (mpfr_prec_t precision = 128; precision <= 4096; precision *= 2) {
+            *working_precision = static_cast<uint32_t>(precision);
+            Real lo(precision), hi(precision), other_lo(precision), other_hi(precision);
+            probability_bounds(lo.value, hi.value, first, mean, standard_deviation,
+                               upper_tail, 1, precision);
+            probability_bounds(other_lo.value, other_hi.value, second, mean, standard_deviation,
+                               upper_tail, 1, precision);
+            // Each erfc enclosure stays at working precision through subtraction.
+            // Intersect with [0,1] before rounding. The mathematical mass is
+            // nonnegative even when overlapping enclosures give a negative
+            // lower bound, or directed subtraction produces negative zero.
+            mpfr_sub(lo.value, lo.value, other_hi.value, MPFR_RNDD);
+            mpfr_sub(hi.value, hi.value, other_lo.value, MPFR_RNDU);
+            if (mpfr_sgn(lo.value) <= 0) mpfr_set_zero(lo.value, 1);
+            if (mpfr_cmp_ui(hi.value, 1) > 0) mpfr_set_ui(hi.value, 1, MPFR_RNDU);
+            if (same_projection(lo.value, hi.value, output)) return AXIOM_NATIVE_SUCCESS;
+        }
+        return AXIOM_NATIVE_INDETERMINATE;
+    } catch (const std::bad_alloc &) { return AXIOM_NATIVE_ALLOCATION_FAILURE; }
+    catch (...) { return AXIOM_NATIVE_INTERNAL_FAILURE; }
+}
+
 AxiomNativeStatus axiom_normal_quantile_binary64(double probability, double mean,
     double standard_deviation, double *output, uint32_t *working_precision) noexcept
 {

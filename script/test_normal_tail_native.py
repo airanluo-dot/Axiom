@@ -18,6 +18,7 @@ from test_polynomial_factor_candidate import installed_inputs
 from version import ROOT
 
 FIXTURE = ROOT / 'Docs/ValidationCases/NormalTailAccuracy.json'
+INTERVAL_FIXTURE = ROOT / 'Docs/ValidationCases/NormalIntervalAccuracy.json'
 SOURCE = ROOT / 'Sources/CNativeMath/Normal.cpp'
 HEADER = ROOT / 'Sources/CNativeMath/include/AxiomNormal.h'
 
@@ -45,7 +46,10 @@ def bind(library):
     quantile = library.axiom_normal_quantile_binary64
     quantile.argtypes = [ctypes.c_double] * 3 + [ctypes.POINTER(ctypes.c_double), ctypes.POINTER(ctypes.c_uint32)]
     quantile.restype = ctypes.c_int
-    return probability, quantile
+    interval = library.axiom_normal_interval_binary64
+    interval.argtypes = [ctypes.c_double] * 4 + [ctypes.POINTER(ctypes.c_double), ctypes.POINTER(ctypes.c_uint32)]
+    interval.restype = ctypes.c_int
+    return probability, quantile, interval
 
 
 def evaluate(function, values, expected, identifier):
@@ -55,7 +59,8 @@ def evaluate(function, values, expected, identifier):
     if status != 0: issues.append('Native call did not succeed: ' + str(status))
     if output.value.hex() != expected: issues.append('Final binary64 bits differ from independent reference')
     exact_median = function.__name__ == 'axiom_normal_quantile_binary64' and values[0] == 0.5
-    allowed = (0,) if exact_median else (128, 256, 512, 1024, 2048, 4096)
+    equal_bounds = function.__name__ == 'axiom_normal_interval_binary64' and values[0] == values[1]
+    allowed = (0,) if exact_median or equal_bounds else (128, 256, 512, 1024, 2048, 4096)
     if precision.value not in allowed: issues.append('Invalid or unbounded working-precision report')
     return {'id': identifier, 'arguments': values, 'status': status, 'actualHex': output.value.hex(),
             'expectedHex': expected, 'workingPrecision': precision.value, 'passed': not issues, 'issues': issues}
@@ -72,12 +77,16 @@ def main():
         if any(path == protected or protected in path.parents for path in (output, library_path)):
             parser.error('Verification output and compiled test library must stay outside dependency prefixes')
     cases = json.loads(FIXTURE.read_text())
+    intervals = [case for case in json.loads(INTERVAL_FIXTURE.read_text())['cases']
+                 if case['request']['operation'] == 'distribution' and 'expectedError' not in case]
     receipt = {'schemaVersion': 1, 'startedAt': datetime.now(timezone.utc).isoformat(),
         'sourceCommit': git_metadata('rev-parse', 'HEAD'), 'sourceFingerprint': source_fingerprint(),
         'worktreeChanges': git_metadata('status', '--porcelain').splitlines(),
         'system': system, 'architecture': platform.machine(), 'swiftWasRun': False, 'nativePrefix': str(native),
         'fixtureSHA256': digest(FIXTURE), 'sourceSHA256': {str(path.relative_to(ROOT)): digest(path)
             for path in (SOURCE, HEADER, Path(__file__), ROOT / 'script/test_polynomial_factor_candidate.py')},
+        'intervalFixtureSHA256': digest(INTERVAL_FIXTURE), 'intervalResults': [], 'intervalBoundaries': [],
+        'concurrentIntervals': [],
         'probabilityResults': [], 'quantileResults': [], 'boundaries': [], 'concurrentResults': [], 'verificationIssues': [],
         'scope': 'Direct normal C ABI only; not a Swift/application/Darwin acceptance result. Existing FLINT polynomial upstream checks do not establish Arb test coverage.'}
     output.parent.mkdir(parents=True, exist_ok=True)
@@ -99,7 +108,7 @@ def main():
         receipt['compile'] = {'command': command, 'returncode': compiled.returncode, 'stdout': compiled.stdout, 'stderr': compiled.stderr}
         if compiled.returncode: raise ValueError('The actual dedicated C ABI compilation failed')
         receipt['testLibrarySHA256'] = digest(library_path)
-        library = ctypes.CDLL(str(library_path)); probability, quantile = bind(library)
+        library = ctypes.CDLL(str(library_path)); probability, quantile, interval = bind(library)
         for name in ('axiom_normal_probability_backend_version', 'axiom_normal_quantile_backend_version'):
             getattr(library, name).restype = ctypes.c_char_p
         receipt['runtimeVersions'] = {'mpfr': library.axiom_normal_probability_backend_version().decode(),
@@ -120,6 +129,13 @@ def main():
             values = [row['p'], row['mean'], row['sd']]
             receipt['quantileResults'].append(evaluate(quantile, values, row['binary64Hex'], row['id']))
             jobs.append((quantile, values, row['binary64Hex'], row['id']))
+        interval_jobs = []
+        for case in intervals:
+            args = case['request']['arguments']
+            values = [args[field] for field in ('lower', 'upper', 'mean', 'sd')]
+            job = (interval, values, case['binary64Hex'], case['id'])
+            receipt['intervalResults'].append(evaluate(*job))
+            interval_jobs.append(job)
         invalid = [('probability-nan-x', probability, [math.nan, 0, 1, 0, 1], 1),
                    ('probability-infinite-x', probability, [math.inf, 0, 1, 0, 1], 1),
                    ('probability-nan-mean', probability, [0, math.nan, 1, 0, 1], 1),
@@ -134,17 +150,29 @@ def main():
                    ('quantile-infinite-mean', quantile, [.5, math.inf, 1], 1),
                    ('quantile-zero-sd', quantile, [.5, 0, 0], 1), ('quantile-negative-sd', quantile, [.5, 0, -1], 1),
                    ('quantile-nan-sd', quantile, [.5, 0, math.nan], 1)]
-        for name, function, values, expected in invalid:
+        interval_invalid = [
+            ('interval-nan-lower', interval, [math.nan, 1, 0, 1], 1),
+            ('interval-nan-upper', interval, [0, math.nan, 0, 1], 1),
+            ('interval-infinite-lower', interval, [-math.inf, 1, 0, 1], 1),
+            ('interval-infinite-upper', interval, [0, math.inf, 0, 1], 1),
+            ('interval-nonfinite-mean', interval, [0, 1, math.inf, 1], 1),
+            ('interval-zero-sd-at-equal-bounds', interval, [1, 1, 0, 0], 1),
+            ('interval-negative-sd', interval, [0, 1, 0, -1], 1),
+            ('interval-infinite-sd', interval, [0, 1, 0, math.inf], 1),
+            ('interval-reversed', interval, [1, 0, 0, 1], 2)]
+        for name, function, values, expected in invalid + interval_invalid:
             value, precision = ctypes.c_double(123), ctypes.c_uint32(999)
             status = function(*values, ctypes.byref(value), ctypes.byref(precision))
-            receipt['boundaries'].append({'id': name, 'arguments': list(map(repr, values)), 'status': status,
+            records = receipt['intervalBoundaries' if function is interval else 'boundaries']
+            records.append({'id': name, 'arguments': list(map(repr, values)), 'status': status,
                 'expectedStatus': expected, 'actualHex': value.value.hex(), 'workingPrecision': precision.value,
                 'passed': status == expected and value.value == 0 and precision.value == 0})
-        for function, values in [(probability, [0, 0, 1, 0, 1]), (quantile, [.25, 0, 1])]:
+        for function, values in [(probability, [0, 0, 1, 0, 1]), (quantile, [.25, 0, 1]), (interval, [0, 1, 0, 1])]:
             precision, value = ctypes.c_uint32(999), ctypes.c_double(123)
             a = function(*values, None, ctypes.byref(precision))
             b = function(*values, ctypes.byref(value), None)
-            receipt['boundaries'].append({'id': function.__name__ + '-null-outputs', 'statuses': [a, b],
+            records = receipt['intervalBoundaries' if function is interval else 'boundaries']
+            records.append({'id': function.__name__ + '-null-outputs', 'statuses': [a, b],
                 'workingPrecision': precision.value, 'actualHex': value.value.hex(),
                 'passed': a == b == 1 and precision.value == 0 and value.value == 0})
         # Exercise saved thread-local flags without changing process precision,
@@ -166,6 +194,10 @@ def main():
                 after = library.mpfr_flags_save()
                 receipt['boundaries'].append({'id': 'flags-' + str(flags), 'before': flags, 'after': after,
                     'passed': a['passed'] and b['passed'] and after == flags})
+                c = evaluate(interval, [38.46, 38.48, 0, 1], math.ulp(0.0).hex(), 'flags-interval')
+                after = library.mpfr_flags_save()
+                receipt['intervalBoundaries'].append({'id': 'interval-flags-' + str(flags), 'before': flags,
+                    'after': after, 'passed': c['passed'] and after == flags})
         finally:
             library.mpfr_flags_clear(63); library.mpfr_flags_set(saved)
         receipt['mpfrEnvironmentBefore'] = before
@@ -175,12 +207,17 @@ def main():
         if library.mpfr_buildopt_tls_p() != 1: raise ValueError('The actual MPFR build lacks thread-local flags')
         with ThreadPoolExecutor(max_workers=4) as executor:
             receipt['concurrentResults'] = list(executor.map(lambda job: evaluate(*job), jobs))
+            receipt['concurrentIntervals'] = list(executor.map(lambda job: evaluate(*job), interval_jobs))
     except (OSError, KeyError, TypeError, ValueError, RuntimeError, subprocess.SubprocessError) as failure:
         receipt['verificationIssues'].append(type(failure).__name__ + ': ' + str(failure))
     if source_fingerprint() != receipt['sourceFingerprint']: receipt['verificationIssues'].append('Source changed during native verification')
     for path, expected in dependencies.items():
         if digest(Path(path)) != expected: receipt['verificationIssues'].append('Installed native input changed: ' + path)
     if digest(FIXTURE) != receipt['fixtureSHA256']: receipt['verificationIssues'].append('Fixed references changed during native verification')
+    if digest(INTERVAL_FIXTURE) != receipt['intervalFixtureSHA256']: receipt['verificationIssues'].append('Interval references changed during native verification')
+    receipt['intervalsPassed'] = sum(row['passed'] for row in receipt['intervalResults'])
+    receipt['intervalBoundariesPassed'] = sum(row['passed'] for row in receipt['intervalBoundaries'])
+    receipt['concurrentIntervalsPassed'] = sum(row['passed'] for row in receipt['concurrentIntervals'])
     receipt['probabilitiesPassed'] = sum(row['passed'] for row in receipt['probabilityResults'])
     receipt['quantilesPassed'] = sum(row['passed'] for row in receipt['quantileResults'])
     receipt['boundariesPassed'] = sum(row['passed'] for row in receipt['boundaries'])
@@ -188,9 +225,11 @@ def main():
     receipt['passed'] = not receipt['verificationIssues'] and receipt['probabilitiesPassed'] == len(cases['nativeProbabilityCases']) \
         and receipt['quantilesPassed'] == len(cases['nativeQuantileCases']) and receipt['boundariesPassed'] == 25 \
         and receipt['concurrentPassed'] == len(cases['nativeProbabilityCases']) + len(cases['nativeQuantileCases'])
+    receipt['passed'] = (receipt['passed'] and receipt['intervalBoundariesPassed'] == 15
+        and receipt['intervalsPassed'] == receipt['concurrentIntervalsPassed'] == len(intervals) > 0)
     receipt['finishedAt'] = datetime.now(timezone.utc).isoformat()
     output.write_text(json.dumps(receipt, indent=2, allow_nan=False) + '\n')
-    print(json.dumps({key: receipt[key] for key in ('probabilitiesPassed', 'quantilesPassed', 'boundariesPassed', 'concurrentPassed', 'verificationIssues', 'passed')}))
+    print(json.dumps({key: receipt[key] for key in ('probabilitiesPassed', 'quantilesPassed', 'boundariesPassed', 'concurrentPassed', 'intervalsPassed', 'intervalBoundariesPassed', 'concurrentIntervalsPassed', 'verificationIssues', 'passed')}))
     return 0 if receipt['passed'] else 1
 
 

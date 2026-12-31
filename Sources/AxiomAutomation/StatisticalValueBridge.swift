@@ -49,6 +49,25 @@ public enum StatisticalValueBridge {
         case .cdf:
             if arguments.count == 1 { return .real(try d.cdf(arguments[0].requireReal())) }
             try arity(2)
+            if case .normal = d, arguments.contains(where: \.isExact) {
+                // Independent numerator and denominator approximations can
+                // collapse even the last representable interval before one.
+                let original = try arguments.map { argument -> Rational in
+                    if case .exact(let value) = argument { return value }
+                    return try Rational(exactBinary64: argument.requireReal())
+                }
+                guard original[0] <= original[1] else { throw MathError.domain("CDF interval bounds must be ordered from lower to upper") }
+                let bounds = try original.map { value -> Double in
+                    let bound = try value.roundedBinary64()
+                    guard bound.isFinite else { throw MathError.notReal("A finite normal interval bound is required") }
+                    guard bound != 0 || value.isZero else { throw MathError.resourceLimit("A nonzero normal interval bound is below binary64 range") }
+                    return bound
+                }
+                guard bounds[0] != bounds[1] || original[0] == original[1] else {
+                    throw MathError.unsupported("Distinct normal interval bounds coincide in binary64. Use a higher input precision or change units.")
+                }
+                return .real(try d.probability(from: bounds[0], through: bounds[1]))
+            }
             return .real(try d.probability(from: arguments[0].requireReal(), through: arguments[1].requireReal()))
         case .inverseCDF:
             try arity(1)

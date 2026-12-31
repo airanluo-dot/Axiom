@@ -16,6 +16,18 @@ public enum NativeNormal {
         return result
     }
 
+    /// Finite interval mass. The endpoint probabilities are subtracted in
+    /// directed MPFR precision, with one final rounding to binary64.
+    public static func intervalProbability(from lower: Double, through upper: Double,
+                                           mean: Double, standardDeviation: Double) throws -> Double {
+        try Task.checkCancellation()
+        var result = 0.0, precision: UInt32 = 0
+        let status = axiom_normal_interval_binary64(lower, upper, mean, standardDeviation, &result, &precision)
+        try Task.checkCancellation()
+        try check(status, operation: "normal interval probability", precision: precision)
+        return result
+    }
+
     /// Quantile and affine location/scale are enclosed together before the
     /// final projection. The caller handles a correctly rounded infinity.
     public static func quantile(_ probability: Double, mean: Double, standardDeviation: Double) throws -> Double {

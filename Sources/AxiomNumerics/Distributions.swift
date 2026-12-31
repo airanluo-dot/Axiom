@@ -274,14 +274,12 @@ public enum Distribution: Codable, Sendable, Equatable {
             return exp(-rate * first) * -expm1(-rate * (upper - first))
         case .normal(let mean, let deviation):
             if lower == upper { return 0 }
-            let a = standardized(lower, location: mean, scale: deviation), b = standardized(upper, location: mean, scale: deviation)
-            let midpoint = a / 2 + b / 2
-            let rawWidth = upper - lower
-            let width = rawWidth.isFinite ? rawWidth / deviation : b - a
-            if midpoint.isFinite, width > 0, width <= 0.01 / max(1, abs(midpoint)) {
-                return normalShortInterval(midpoint: midpoint, width: width)
-            }
-            return try intervalDifference(lower: lower, upper: upper)
+            if lower == -.infinity { return try cdf(upper) }
+            if upper == .infinity { return try survival(lower) }
+            // Separately rounding endpoint tails can both erase a positive
+            // interval and introduce a spurious subnormal mass.
+            return try NativeNormal.intervalProbability(from: lower, through: upper,
+                                                        mean: mean, standardDeviation: deviation)
         default:
             if lower == upper { return 0 }
             return try intervalDifference(lower: lower, upper: upper)
@@ -303,23 +301,6 @@ public enum Distribution: Codable, Sendable, Equatable {
         else { result = try cdf(upper) - lowerCDF }
         guard result.isFinite, result >= 0 else { throw NumericsError.notConverged("The interval probability could not be resolved at binary64 precision.") }
         return min(1, result)
-    }
-
-    /// Eight-point Gaussian quadrature is used only on a short standardized
-    /// interval: |midpoint|*width <= 0.01 and width <= 0.01. Scaling out the
-    /// midpoint density prevents narrow central intervals from subtracting
-    /// two indistinguishable CDFs, and preserves small representable masses.
-    private func normalShortInterval(midpoint: Double, width: Double) -> Double {
-        let nodes = [0.1834346424956498, 0.5255324099163290, 0.7966664774136267, 0.9602898564975363]
-        let weights = [0.3626837833783620, 0.3137066458778873, 0.2223810344533745, 0.1012285362903763]
-        var average = 0.0
-        for index in nodes.indices {
-            let offset = width / 2 * nodes[index]
-            let first = exp(-midpoint * offset - 0.5 * offset * offset)
-            let second = exp(midpoint * offset - 0.5 * offset * offset)
-            average += weights[index] * (first + second) / 2
-        }
-        return exp(-0.5 * midpoint * midpoint - 0.5 * log(2 * .pi) + log(width)) * average
     }
 
     private func studentTail(_ magnitude: Double, degrees: Double) throws -> Double {

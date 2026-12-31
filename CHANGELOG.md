@@ -2,6 +2,8 @@
 
 ## 0.1.0 Beta 1 development — cloud integration (unreleased)
 
+- Use MPFR enclosures to subtract normal probabilities before rounding. Preserve
+  representable interval masses and reject collapsed exact endpoints.
 - Keep original PencilKit observations when recognition returns no text. Offer a
   separately sourced local formula suggestion for stacked handwritten fractions
   and let the user inspect, select and correct it.
