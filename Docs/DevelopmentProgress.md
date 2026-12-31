@@ -1,5 +1,11 @@
 # Axiom development continuation
 
+## 根线程独立原件复核：506学生流程成功，完整Build66仍失败
+
+原源码506b355e的ZIP已通过只读运行[52945302821](https://github.com/airanluo-dot/Axiom/actions/runs/52945302821)独立核对，1项XCUITest、5项原生组件、5项音频及12项格式交换实际通过；57个Canvas探针匹配，点拖动/键盘/Undo/Redo/系统重开和打开文档的自动保存都有原始文件与真实CLI/MCP读回。见[完整复核](NativePointSuccessReview.md)，包括原截图、摘要和仍然存在的AX Disabled、长分数及点导数提示问题。物理验收未完成。
+
+Build66完整运行[52940573415](https://github.com/airanluo-dot/Axiom/actions/runs/52940573415)现已结束：Linux XML为1286 XCTest及73 SwiftTesting全过、无跳过；Mac的54个独立参考脚本全过，最后学生UI仍在旧的点追踪断言失败。实际checkout d47f6f6与PR头2348378整棵树相同；不能把506专项成功记为该完整运行成功。[完整Mac日志与结论](Evidence/Build66-Native-Summary.json)已保存。下一次完整整合必须包含506之后的修复并实际重跑。
+
 ## Verified original Mac point workflow and independent Build 66 portable run
 
 Branch `codex/cloud-computation-20261231` at `a60b69cb858e6746556f6011207fae4815be1aac`. Results here are bound to
