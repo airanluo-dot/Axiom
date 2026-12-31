@@ -1,5 +1,21 @@
 # Axiom development continuation
 
+## Build 78 · 同源 Linux 验证
+
+[提交 8e368e2](https://github.com/airanluo-dot/Axiom/commit/8e368e2f7bf914c292c30f2f424485433f94f33a)
+在 Linux x86_64 的[干净目录](Evidence/Cloud-Verification78/Cloud-clean78-Results.json)
+执行 59 条命令，1,617 项 XCTest、75 项 Swift Testing、78 套参考通过，无跳过。
+[独立优化构建](Evidence/Cloud-Verification78/Cloud-Optimized78.json)的 24 组验证通过。
+
+- [两种配置](Evidence/Cloud-Verification78/AdditionalChecks.json)回放 Build 77 的相同请求。
+  CLI 和 MCP 每端均通过 80 项椭圆周长和 255 项复矩阵检查。
+  含中文和空格的临时路径中，已验证复制的两个程序实际加载复制的 3 个数学库，
+  在两种配置下每端各完成 11 套、560 项参考。此处没有执行 macOS 或断网隔离。
+- [试用步骤](Evidence/Cloud-Verification78/Cloud-Trial78.json)、
+  [旧文档](Evidence/Cloud-Verification78/Cloud-Compatibility78.json)和
+  [受限栈回放](Evidence/Cloud-Verification78/Cloud-StackReplay78.json)均通过。
+- 这是本地证据。Build 75 原生统计与 Finder 问题的后续修复由下一份源码记录。
+
 ## Build 78 · 保留旋转椭圆的半轴与滑动点
 
 从 `dbf4ea6` 继续，包含 `6a2ecef` 的数学修复与 `8851dc9` 的并行证据。
