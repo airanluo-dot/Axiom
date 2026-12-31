@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "sourceCommit": "d3363e641673b2ecdb38bfa0796e3ae7c7aa7bba",
+  "productSourcesTree": "79884546be983172d3faba8e7c4c5875e01ee087",
+  "baseCommit": "c49e3e10305a6f07063ef75579e7ea7fa8917815",
+  "productSourcesUnchangedFromBase": true,
+  "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52945585938",
+  "job": "https://github.com/airanluo-dot/Axiom/actions/runs/52945585938/job/163922244816",
+  "conclusion": "failure",
+  "environment": {
+    "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+    "swiftVersion": "Swift version 6.2.4 (swift-6.2.4-RELEASE)\nTarget: x86_64-unknown-linux-gnu"
+  },
+  "xctest": {
+    "count": 21,
+    "passed": 19,
+    "failedTests": [
+      "AxiomDocumentTests.DocumentListingTests.testRecursiveReturnsDescendantsWithoutDocumentNamedDirectories",
+      "AxiomDocumentTests.DocumentListingTests.testNonrecursiveReturnsFilesWithoutDirectoriesNamedAxiom"
+    ]
+  },
+  "interfaces": {
+    "caseCount": 14,
+    "cliPassed": 13,
+    "mcpPassed": 0,
+    "classification": {
+      "CLI": "Product file-type defect: list-root includes two directories with .axiom suffix.",
+      "MCP": "Verifier setup error: no --root for the dedicated temporary fixtures; all paths correctly rejected outside the default workspace. This is not a reproduction of the file-type defect."
+    }
+  },
+  "fixtureSHA256": "8cfe4a13337bb84cfce700519f51393d5875af0acd76f18181101815b7efc977",
+  "verifierSHA256": "c7755bdcce903f6560dd534e33a64db444e394f79a405ea819882dc329a4be1a",
+  "artifact": {
+    "id": 18321832904,
+    "name": "Document-list-d3363e641673b2ecdb38bfa0796e3ae7c7aa7bba",
+    "digest": "sha256:6b1da6a9b8fbea834b0e9f9b426be0251408f78a32a4eb9fed35c23e272548e2",
+    "url": "https://github.com/airanluo-dot/Axiom/actions/runs/52945585938/artifacts/18321832904",
+    "archiveDownloadedAndIndependentlyChecked": false
+  },
+  "files": [
+    "Job.log",
+    "tests.xml",
+    "SourceIdentity.json",
+    "ReferenceResults.json",
+    "RunSummary.json"
+  ],
+  "extraction": "Job.log is the raw decoded GitHub log. Other files are the exact JSON/XML bodies printed by the workflow; timestamp/ANSI log framing was removed, content was not rewritten.",
+  "nativeUIExecuted": false,
+  "releaseAcceptance": "pending"
+}

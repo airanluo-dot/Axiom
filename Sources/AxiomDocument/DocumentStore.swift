@@ -75,7 +75,13 @@ public struct DocumentStore: Sendable {
             guard let enumerator = FileManager.default.enumerator(at: directory, includingPropertiesForKeys: [.isRegularFileKey], options: [.skipsHiddenFiles]) else { throw DocumentError.missing(directory.path) }
             values = enumerator.compactMap { $0 as? URL }
         } else { values = try FileManager.default.contentsOfDirectory(at: directory, includingPropertiesForKeys: nil, options: [.skipsHiddenFiles]) }
-        return values.filter { $0.pathExtension.lowercased() == "axiom" }.sorted { $0.path < $1.path }
+        return try values.filter { url in
+            guard url.pathExtension.lowercased() == "axiom" else { return false }
+            // Keep a file symlink's listed name, while checking its actual target.
+            // A document-named directory must not appear as a document itself.
+            return try url.resolvingSymlinksInPath()
+                .resourceValues(forKeys: [.isRegularFileKey]).isRegularFile == true
+        }.sorted { $0.path < $1.path }
     }
 }
 

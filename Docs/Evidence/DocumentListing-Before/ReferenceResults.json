@@ -1,0 +1,1638 @@
+{
+  "schemaVersion": 1,
+  "recordedAtUTC": "2026-12-31T10:18:26.952439+00:00",
+  "sourceCommit": "d3363e641673b2ecdb38bfa0796e3ae7c7aa7bba",
+  "sourceFingerprint": "d2ad9430ccab2e643596c7e8bc27cad2201f883b8068127fc29df3760897dd7a",
+  "version": {
+    "major": 0,
+    "minor": 1,
+    "patch": 0,
+    "prerelease": [
+      "beta",
+      "1"
+    ],
+    "build": 66,
+    "product": "Axiom",
+    "marketing": "0.1.0",
+    "semver": "0.1.0-beta.1",
+    "tag": "v0.1.0-beta.1",
+    "title": "Axiom 0.1.0 Beta 1",
+    "channel": "beta"
+  },
+  "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+  "swiftVersion": "Swift version 6.2.4 (swift-6.2.4-RELEASE)\nTarget: x86_64-unknown-linux-gnu",
+  "fixtureSHA256": "8cfe4a13337bb84cfce700519f51393d5875af0acd76f18181101815b7efc977",
+  "verifierSHA256": "c7755bdcce903f6560dd534e33a64db444e394f79a405ea819882dc329a4be1a",
+  "binarySHA256": {
+    "axiom": "afe87977152fca840c6a206e4dbb7798c57f02da39b29e4f21e7bb28a5267830",
+    "axiom-mcp": "f5e0e5aff47ef8a268adfb8ed049562b04d81b719bfe58a6d8cd4bda252c0f40"
+  },
+  "adjacentResources": {
+    "Axiom_AxiomDocument.resources/function-plugin.schema.json": "a72a2b298e8de0329c8be5a479232ad7c3ddf2e5e159c4a00813c6562c0d9b32",
+    "Axiom_AxiomDocument.resources/geometry.schema.json": "c2cf45e02d93dfedb2e75f195f3920d266a1c790f08ca8fc411d00fa0d5f6637",
+    "Axiom_AxiomDocument.resources/plot-series.schema.json": "5040c8f84a85dd6364a9231196b16bd4b7f4ae5d0926d39718cf5d80e0d3da0e",
+    "Axiom_AxiomDocument.resources/strokes.schema.json": "cea241c32454bcd975734b93ce1d9ecf42466382c6016609e05a3e881e21183f",
+    "Axiom_AxiomDocument.resources/workspace.schema.json": "0d081bb1ff3485c8fb3bf0e1c4a66ea18067a9e0a24504a2c6e85f8112d7f73d",
+    "Axiom_AxiomVersion.resources/Version.json": "828949348aab96e98cec5d68b306205b91d3a11aad9be4227abefe16e3aaada8"
+  },
+  "caseCount": 14,
+  "scope": "Actual document.create/open/list through both executables. This fixture does not claim native App Intents or complete file-management acceptance.",
+  "nativeUIExecuted": false,
+  "results": [
+    {
+      "protocol": "CLI",
+      "caseCount": 14,
+      "passedCount": 13,
+      "passed": false,
+      "verificationIssues": [],
+      "cases": [
+        {
+          "id": "create-study",
+          "request": {
+            "operation": "document.create",
+            "arguments": {
+              "path": "/tmp/axiom-document-list-cli-fyvdqait/study.axiom",
+              "title": "Study"
+            }
+          },
+          "rawReply": {
+            "ok": true,
+            "result": {
+              "blocks": [],
+              "id": "F06FB5EE-8F3E-444A-8290-FD0B78C318A1",
+              "mode": "learning",
+              "revision": "B57515C8-434E-4AE0-8402-FAFFB8F815F4",
+              "schemaVersion": 1,
+              "settings": {
+                "angleMode": "radians",
+                "precision": 15,
+                "showGrid": true,
+                "xMax": 10,
+                "xMin": -10,
+                "yMax": 10,
+                "yMin": -10,
+                "zMax": 10,
+                "zMin": -10
+              },
+              "title": "Study",
+              "variables": {}
+            }
+          },
+          "output": {
+            "blocks": [],
+            "id": "F06FB5EE-8F3E-444A-8290-FD0B78C318A1",
+            "mode": "learning",
+            "revision": "B57515C8-434E-4AE0-8402-FAFFB8F815F4",
+            "schemaVersion": 1,
+            "settings": {
+              "angleMode": "radians",
+              "precision": 15,
+              "showGrid": true,
+              "xMax": 10,
+              "xMin": -10,
+              "yMax": 10,
+              "yMin": -10,
+              "zMax": 10,
+              "zMin": -10
+            },
+            "title": "Study",
+            "variables": {}
+          },
+          "error": null,
+          "passed": true,
+          "issues": []
+        },
+        {
+          "id": "create-uppercase",
+          "request": {
+            "operation": "document.create",
+            "arguments": {
+              "path": "/tmp/axiom-document-list-cli-fyvdqait/Upper.AXIOM",
+              "title": "Uppercase extension"
+            }
+          },
+          "rawReply": {
+            "ok": true,
+            "result": {
+              "blocks": [],
+              "id": "9617A552-7F28-49E6-B578-4E4A793A4B13",
+              "mode": "learning",
+              "revision": "0397A08E-9139-4FA5-95FB-F91C98FBEAD3",
+              "schemaVersion": 1,
+              "settings": {
+                "angleMode": "radians",
+                "precision": 15,
+                "showGrid": true,
+                "xMax": 10,
+                "xMin": -10,
+                "yMax": 10,
+                "yMin": -10,
+                "zMax": 10,
+                "zMin": -10
+              },
+              "title": "Uppercase extension",
+              "variables": {}
+            }
+          },
+          "output": {
+            "blocks": [],
+            "id": "9617A552-7F28-49E6-B578-4E4A793A4B13",
+            "mode": "learning",
+            "revision": "0397A08E-9139-4FA5-95FB-F91C98FBEAD3",
+            "schemaVersion": 1,
+            "settings": {
+              "angleMode": "radians",
+              "precision": 15,
+              "showGrid": true,
+              "xMax": 10,
+              "xMin": -10,
+              "yMax": 10,
+              "yMin": -10,
+              "zMax": 10,
+              "zMin": -10
+            },
+            "title": "Uppercase extension",
+            "variables": {}
+          },
+          "error": null,
+          "passed": true,
+          "issues": []
+        },
+        {
+          "id": "create-nested",
+          "request": {
+            "operation": "document.create",
+            "arguments": {
+              "path": "/tmp/axiom-document-list-cli-fyvdqait/nested/lesson.axiom",
+              "title": "Nested lesson"
+            }
+          },
+          "rawReply": {
+            "ok": true,
+            "result": {
+              "blocks": [],
+              "id": "44525B40-AD14-4C32-BA63-69497179E328",
+              "mode": "learning",
+              "revision": "FBE29CC6-CEBC-46C5-A479-7EC3597645F3",
+              "schemaVersion": 1,
+              "settings": {
+                "angleMode": "radians",
+                "precision": 15,
+                "showGrid": true,
+                "xMax": 10,
+                "xMin": -10,
+                "yMax": 10,
+                "yMin": -10,
+                "zMax": 10,
+                "zMin": -10
+              },
+              "title": "Nested lesson",
+              "variables": {}
+            }
+          },
+          "output": {
+            "blocks": [],
+            "id": "44525B40-AD14-4C32-BA63-69497179E328",
+            "mode": "learning",
+            "revision": "FBE29CC6-CEBC-46C5-A479-7EC3597645F3",
+            "schemaVersion": 1,
+            "settings": {
+              "angleMode": "radians",
+              "precision": 15,
+              "showGrid": true,
+              "xMax": 10,
+              "xMin": -10,
+              "yMax": 10,
+              "yMin": -10,
+              "zMax": 10,
+              "zMin": -10
+            },
+            "title": "Nested lesson",
+            "variables": {}
+          },
+          "error": null,
+          "passed": true,
+          "issues": []
+        },
+        {
+          "id": "create-inside-document-directory",
+          "request": {
+            "operation": "document.create",
+            "arguments": {
+              "path": "/tmp/axiom-document-list-cli-fyvdqait/folder.axiom/inside.axiom",
+              "title": "Inside a directory named .axiom"
+            }
+          },
+          "rawReply": {
+            "ok": true,
+            "result": {
+              "blocks": [],
+              "id": "9A485A8A-B742-4F5A-A8EC-D1C376D5C5E0",
+              "mode": "learning",
+              "revision": "5720AE3A-B040-4C85-AE6C-F128172F785F",
+              "schemaVersion": 1,
+              "settings": {
+                "angleMode": "radians",
+                "precision": 15,
+                "showGrid": true,
+                "xMax": 10,
+                "xMin": -10,
+                "yMax": 10,
+                "yMin": -10,
+                "zMax": 10,
+                "zMin": -10
+              },
+              "title": "Inside a directory named .axiom",
+              "variables": {}
+            }
+          },
+          "output": {
+            "blocks": [],
+            "id": "9A485A8A-B742-4F5A-A8EC-D1C376D5C5E0",
+            "mode": "learning",
+            "revision": "5720AE3A-B040-4C85-AE6C-F128172F785F",
+            "schemaVersion": 1,
+            "settings": {
+              "angleMode": "radians",
+              "precision": 15,
+              "showGrid": true,
+              "xMax": 10,
+              "xMin": -10,
+              "yMax": 10,
+              "yMin": -10,
+              "zMax": 10,
+              "zMin": -10
+            },
+            "title": "Inside a directory named .axiom",
+            "variables": {}
+          },
+          "error": null,
+          "passed": true,
+          "issues": []
+        },
+        {
+          "id": "create-hidden-file",
+          "request": {
+            "operation": "document.create",
+            "arguments": {
+              "path": "/tmp/axiom-document-list-cli-fyvdqait/.hidden.axiom",
+              "title": "Hidden file"
+            }
+          },
+          "rawReply": {
+            "ok": true,
+            "result": {
+              "blocks": [],
+              "id": "119A8122-5AFD-4458-85AF-63E7517958D7",
+              "mode": "learning",
+              "revision": "E8A84BBF-21E3-4A3B-95F0-024214F2A213",
+              "schemaVersion": 1,
+              "settings": {
+                "angleMode": "radians",
+                "precision": 15,
+                "showGrid": true,
+                "xMax": 10,
+                "xMin": -10,
+                "yMax": 10,
+                "yMin": -10,
+                "zMax": 10,
+                "zMin": -10
+              },
+              "title": "Hidden file",
+              "variables": {}
+            }
+          },
+          "output": {
+            "blocks": [],
+            "id": "119A8122-5AFD-4458-85AF-63E7517958D7",
+            "mode": "learning",
+            "revision": "E8A84BBF-21E3-4A3B-95F0-024214F2A213",
+            "schemaVersion": 1,
+            "settings": {
+              "angleMode": "radians",
+              "precision": 15,
+              "showGrid": true,
+              "xMax": 10,
+              "xMin": -10,
+              "yMax": 10,
+              "yMin": -10,
+              "zMax": 10,
+              "zMin": -10
+            },
+            "title": "Hidden file",
+            "variables": {}
+          },
+          "error": null,
+          "passed": true,
+          "issues": []
+        },
+        {
+          "id": "create-hidden-directory-child",
+          "request": {
+            "operation": "document.create",
+            "arguments": {
+              "path": "/tmp/axiom-document-list-cli-fyvdqait/.hidden/hidden-child.axiom",
+              "title": "Hidden directory child"
+            }
+          },
+          "rawReply": {
+            "ok": true,
+            "result": {
+              "blocks": [],
+              "id": "BC93779C-906E-4078-AF1F-7799794A81F4",
+              "mode": "learning",
+              "revision": "436AF29F-8C87-4169-B457-4C24D6CCF5A4",
+              "schemaVersion": 1,
+              "settings": {
+                "angleMode": "radians",
+                "precision": 15,
+                "showGrid": true,
+                "xMax": 10,
+                "xMin": -10,
+                "yMax": 10,
+                "yMin": -10,
+                "zMax": 10,
+                "zMin": -10
+              },
+              "title": "Hidden directory child",
+              "variables": {}
+            }
+          },
+          "output": {
+            "blocks": [],
+            "id": "BC93779C-906E-4078-AF1F-7799794A81F4",
+            "mode": "learning",
+            "revision": "436AF29F-8C87-4169-B457-4C24D6CCF5A4",
+            "schemaVersion": 1,
+            "settings": {
+              "angleMode": "radians",
+              "precision": 15,
+              "showGrid": true,
+              "xMax": 10,
+              "xMin": -10,
+              "yMax": 10,
+              "yMin": -10,
+              "zMax": 10,
+              "zMin": -10
+            },
+            "title": "Hidden directory child",
+            "variables": {}
+          },
+          "error": null,
+          "passed": true,
+          "issues": []
+        },
+        {
+          "id": "create-nested-hidden-file",
+          "request": {
+            "operation": "document.create",
+            "arguments": {
+              "path": "/tmp/axiom-document-list-cli-fyvdqait/nested/.hidden.axiom",
+              "title": "Nested hidden file"
+            }
+          },
+          "rawReply": {
+            "ok": true,
+            "result": {
+              "blocks": [],
+              "id": "2B700135-80DE-495A-9CF7-245461D8C6DE",
+              "mode": "learning",
+              "revision": "7C88BFD4-203E-478A-8F5F-F28797234275",
+              "schemaVersion": 1,
+              "settings": {
+                "angleMode": "radians",
+                "precision": 15,
+                "showGrid": true,
+                "xMax": 10,
+                "xMin": -10,
+                "yMax": 10,
+                "yMin": -10,
+                "zMax": 10,
+                "zMin": -10
+              },
+              "title": "Nested hidden file",
+              "variables": {}
+            }
+          },
+          "output": {
+            "blocks": [],
+            "id": "2B700135-80DE-495A-9CF7-245461D8C6DE",
+            "mode": "learning",
+            "revision": "7C88BFD4-203E-478A-8F5F-F28797234275",
+            "schemaVersion": 1,
+            "settings": {
+              "angleMode": "radians",
+              "precision": 15,
+              "showGrid": true,
+              "xMax": 10,
+              "xMin": -10,
+              "yMax": 10,
+              "yMin": -10,
+              "zMax": 10,
+              "zMin": -10
+            },
+            "title": "Nested hidden file",
+            "variables": {}
+          },
+          "error": null,
+          "passed": true,
+          "issues": []
+        },
+        {
+          "id": "open-study",
+          "request": {
+            "operation": "document.open",
+            "arguments": {
+              "path": "/tmp/axiom-document-list-cli-fyvdqait/study.axiom"
+            }
+          },
+          "expected": {
+            "blocks": [],
+            "id": "F06FB5EE-8F3E-444A-8290-FD0B78C318A1",
+            "mode": "learning",
+            "revision": "B57515C8-434E-4AE0-8402-FAFFB8F815F4",
+            "schemaVersion": 1,
+            "settings": {
+              "angleMode": "radians",
+              "precision": 15,
+              "showGrid": true,
+              "xMax": 10,
+              "xMin": -10,
+              "yMax": 10,
+              "yMin": -10,
+              "zMax": 10,
+              "zMin": -10
+            },
+            "title": "Study",
+            "variables": {}
+          },
+          "rawReply": {
+            "ok": true,
+            "result": {
+              "blocks": [],
+              "id": "F06FB5EE-8F3E-444A-8290-FD0B78C318A1",
+              "mode": "learning",
+              "revision": "B57515C8-434E-4AE0-8402-FAFFB8F815F4",
+              "schemaVersion": 1,
+              "settings": {
+                "angleMode": "radians",
+                "precision": 15,
+                "showGrid": true,
+                "xMax": 10,
+                "xMin": -10,
+                "yMax": 10,
+                "yMin": -10,
+                "zMax": 10,
+                "zMin": -10
+              },
+              "title": "Study",
+              "variables": {}
+            }
+          },
+          "output": {
+            "blocks": [],
+            "id": "F06FB5EE-8F3E-444A-8290-FD0B78C318A1",
+            "mode": "learning",
+            "revision": "B57515C8-434E-4AE0-8402-FAFFB8F815F4",
+            "schemaVersion": 1,
+            "settings": {
+              "angleMode": "radians",
+              "precision": 15,
+              "showGrid": true,
+              "xMax": 10,
+              "xMin": -10,
+              "yMax": 10,
+              "yMin": -10,
+              "zMax": 10,
+              "zMin": -10
+            },
+            "title": "Study",
+            "variables": {}
+          },
+          "error": null,
+          "passed": true,
+          "issues": []
+        },
+        {
+          "id": "open-inside-document-directory",
+          "request": {
+            "operation": "document.open",
+            "arguments": {
+              "path": "/tmp/axiom-document-list-cli-fyvdqait/folder.axiom/inside.axiom"
+            }
+          },
+          "expected": {
+            "blocks": [],
+            "id": "9A485A8A-B742-4F5A-A8EC-D1C376D5C5E0",
+            "mode": "learning",
+            "revision": "5720AE3A-B040-4C85-AE6C-F128172F785F",
+            "schemaVersion": 1,
+            "settings": {
+              "angleMode": "radians",
+              "precision": 15,
+              "showGrid": true,
+              "xMax": 10,
+              "xMin": -10,
+              "yMax": 10,
+              "yMin": -10,
+              "zMax": 10,
+              "zMin": -10
+            },
+            "title": "Inside a directory named .axiom",
+            "variables": {}
+          },
+          "rawReply": {
+            "ok": true,
+            "result": {
+              "blocks": [],
+              "id": "9A485A8A-B742-4F5A-A8EC-D1C376D5C5E0",
+              "mode": "learning",
+              "revision": "5720AE3A-B040-4C85-AE6C-F128172F785F",
+              "schemaVersion": 1,
+              "settings": {
+                "angleMode": "radians",
+                "precision": 15,
+                "showGrid": true,
+                "xMax": 10,
+                "xMin": -10,
+                "yMax": 10,
+                "yMin": -10,
+                "zMax": 10,
+                "zMin": -10
+              },
+              "title": "Inside a directory named .axiom",
+              "variables": {}
+            }
+          },
+          "output": {
+            "blocks": [],
+            "id": "9A485A8A-B742-4F5A-A8EC-D1C376D5C5E0",
+            "mode": "learning",
+            "revision": "5720AE3A-B040-4C85-AE6C-F128172F785F",
+            "schemaVersion": 1,
+            "settings": {
+              "angleMode": "radians",
+              "precision": 15,
+              "showGrid": true,
+              "xMax": 10,
+              "xMin": -10,
+              "yMax": 10,
+              "yMin": -10,
+              "zMax": 10,
+              "zMin": -10
+            },
+            "title": "Inside a directory named .axiom",
+            "variables": {}
+          },
+          "error": null,
+          "passed": true,
+          "issues": []
+        },
+        {
+          "id": "open-file-symlink",
+          "request": {
+            "operation": "document.open",
+            "arguments": {
+              "path": "/tmp/axiom-document-list-cli-fyvdqait/alias.axiom"
+            }
+          },
+          "expected": {
+            "blocks": [],
+            "id": "F06FB5EE-8F3E-444A-8290-FD0B78C318A1",
+            "mode": "learning",
+            "revision": "B57515C8-434E-4AE0-8402-FAFFB8F815F4",
+            "schemaVersion": 1,
+            "settings": {
+              "angleMode": "radians",
+              "precision": 15,
+              "showGrid": true,
+              "xMax": 10,
+              "xMin": -10,
+              "yMax": 10,
+              "yMin": -10,
+              "zMax": 10,
+              "zMin": -10
+            },
+            "title": "Study",
+            "variables": {}
+          },
+          "rawReply": {
+            "ok": true,
+            "result": {
+              "blocks": [],
+              "id": "F06FB5EE-8F3E-444A-8290-FD0B78C318A1",
+              "mode": "learning",
+              "revision": "B57515C8-434E-4AE0-8402-FAFFB8F815F4",
+              "schemaVersion": 1,
+              "settings": {
+                "angleMode": "radians",
+                "precision": 15,
+                "showGrid": true,
+                "xMax": 10,
+                "xMin": -10,
+                "yMax": 10,
+                "yMin": -10,
+                "zMax": 10,
+                "zMin": -10
+              },
+              "title": "Study",
+              "variables": {}
+            }
+          },
+          "output": {
+            "blocks": [],
+            "id": "F06FB5EE-8F3E-444A-8290-FD0B78C318A1",
+            "mode": "learning",
+            "revision": "B57515C8-434E-4AE0-8402-FAFFB8F815F4",
+            "schemaVersion": 1,
+            "settings": {
+              "angleMode": "radians",
+              "precision": 15,
+              "showGrid": true,
+              "xMax": 10,
+              "xMin": -10,
+              "yMax": 10,
+              "yMin": -10,
+              "zMax": 10,
+              "zMin": -10
+            },
+            "title": "Study",
+            "variables": {}
+          },
+          "error": null,
+          "passed": true,
+          "issues": []
+        },
+        {
+          "id": "list-root",
+          "request": {
+            "operation": "document.list",
+            "arguments": {
+              "path": "/tmp/axiom-document-list-cli-fyvdqait"
+            }
+          },
+          "expected": [
+            "/tmp/axiom-document-list-cli-fyvdqait/Upper.AXIOM",
+            "/tmp/axiom-document-list-cli-fyvdqait/alias.axiom",
+            "/tmp/axiom-document-list-cli-fyvdqait/folder.axiom/inside.axiom",
+            "/tmp/axiom-document-list-cli-fyvdqait/nested/lesson.axiom",
+            "/tmp/axiom-document-list-cli-fyvdqait/study.axiom"
+          ],
+          "rawReply": {
+            "ok": true,
+            "result": [
+              "/tmp/axiom-document-list-cli-fyvdqait/Upper.AXIOM",
+              "/tmp/axiom-document-list-cli-fyvdqait/alias.axiom",
+              "/tmp/axiom-document-list-cli-fyvdqait/empty.axiom",
+              "/tmp/axiom-document-list-cli-fyvdqait/folder.axiom",
+              "/tmp/axiom-document-list-cli-fyvdqait/folder.axiom/inside.axiom",
+              "/tmp/axiom-document-list-cli-fyvdqait/nested/lesson.axiom",
+              "/tmp/axiom-document-list-cli-fyvdqait/study.axiom"
+            ]
+          },
+          "output": [
+            "/tmp/axiom-document-list-cli-fyvdqait/Upper.AXIOM",
+            "/tmp/axiom-document-list-cli-fyvdqait/alias.axiom",
+            "/tmp/axiom-document-list-cli-fyvdqait/empty.axiom",
+            "/tmp/axiom-document-list-cli-fyvdqait/folder.axiom",
+            "/tmp/axiom-document-list-cli-fyvdqait/folder.axiom/inside.axiom",
+            "/tmp/axiom-document-list-cli-fyvdqait/nested/lesson.axiom",
+            "/tmp/axiom-document-list-cli-fyvdqait/study.axiom"
+          ],
+          "error": null,
+          "passed": false,
+          "issues": [
+            "Actual result differs from the fixed file list or original saved document"
+          ]
+        },
+        {
+          "id": "list-document-directory",
+          "request": {
+            "operation": "document.list",
+            "arguments": {
+              "path": "/tmp/axiom-document-list-cli-fyvdqait/folder.axiom"
+            }
+          },
+          "expected": [
+            "/tmp/axiom-document-list-cli-fyvdqait/folder.axiom/inside.axiom"
+          ],
+          "rawReply": {
+            "ok": true,
+            "result": [
+              "/tmp/axiom-document-list-cli-fyvdqait/folder.axiom/inside.axiom"
+            ]
+          },
+          "output": [
+            "/tmp/axiom-document-list-cli-fyvdqait/folder.axiom/inside.axiom"
+          ],
+          "error": null,
+          "passed": true,
+          "issues": []
+        },
+        {
+          "id": "list-empty-directory",
+          "request": {
+            "operation": "document.list",
+            "arguments": {
+              "path": "/tmp/axiom-document-list-cli-fyvdqait/empty"
+            }
+          },
+          "expected": [],
+          "rawReply": {
+            "ok": true,
+            "result": []
+          },
+          "output": [],
+          "error": null,
+          "passed": true,
+          "issues": []
+        },
+        {
+          "id": "list-explicit-hidden-directory",
+          "request": {
+            "operation": "document.list",
+            "arguments": {
+              "path": "/tmp/axiom-document-list-cli-fyvdqait/.hidden"
+            }
+          },
+          "expected": [
+            "/tmp/axiom-document-list-cli-fyvdqait/.hidden/hidden-child.axiom"
+          ],
+          "rawReply": {
+            "ok": true,
+            "result": [
+              "/tmp/axiom-document-list-cli-fyvdqait/.hidden/hidden-child.axiom"
+            ]
+          },
+          "output": [
+            "/tmp/axiom-document-list-cli-fyvdqait/.hidden/hidden-child.axiom"
+          ],
+          "error": null,
+          "passed": true,
+          "issues": []
+        }
+      ],
+      "executions": [
+        {
+          "command": [
+            "/__w/Axiom/Axiom/.build/x86_64-unknown-linux-gnu/debug/axiom",
+            "serve"
+          ],
+          "stdin": "{\"operation\": \"document.create\", \"arguments\": {\"path\": \"/tmp/axiom-document-list-cli-fyvdqait/study.axiom\", \"title\": \"Study\"}}\n{\"operation\": \"document.create\", \"arguments\": {\"path\": \"/tmp/axiom-document-list-cli-fyvdqait/Upper.AXIOM\", \"title\": \"Uppercase extension\"}}\n{\"operation\": \"document.create\", \"arguments\": {\"path\": \"/tmp/axiom-document-list-cli-fyvdqait/nested/lesson.axiom\", \"title\": \"Nested lesson\"}}\n{\"operation\": \"document.create\", \"arguments\": {\"path\": \"/tmp/axiom-document-list-cli-fyvdqait/folder.axiom/inside.axiom\", \"title\": \"Inside a directory named .axiom\"}}\n{\"operation\": \"document.create\", \"arguments\": {\"path\": \"/tmp/axiom-document-list-cli-fyvdqait/.hidden.axiom\", \"title\": \"Hidden file\"}}\n{\"operation\": \"document.create\", \"arguments\": {\"path\": \"/tmp/axiom-document-list-cli-fyvdqait/.hidden/hidden-child.axiom\", \"title\": \"Hidden directory child\"}}\n{\"operation\": \"document.create\", \"arguments\": {\"path\": \"/tmp/axiom-document-list-cli-fyvdqait/nested/.hidden.axiom\", \"title\": \"Nested hidden file\"}}\n",
+          "startedAt": "2026-12-31T10:18:27.182455+00:00",
+          "exitCode": 0,
+          "stdout": "{\"ok\":true,\"result\":{\"blocks\":[],\"id\":\"F06FB5EE-8F3E-444A-8290-FD0B78C318A1\",\"mode\":\"learning\",\"revision\":\"B57515C8-434E-4AE0-8402-FAFFB8F815F4\",\"schemaVersion\":1,\"settings\":{\"angleMode\":\"radians\",\"precision\":15,\"showGrid\":true,\"xMax\":10,\"xMin\":-10,\"yMax\":10,\"yMin\":-10,\"zMax\":10,\"zMin\":-10},\"title\":\"Study\",\"variables\":{}}}\n{\"ok\":true,\"result\":{\"blocks\":[],\"id\":\"9617A552-7F28-49E6-B578-4E4A793A4B13\",\"mode\":\"learning\",\"revision\":\"0397A08E-9139-4FA5-95FB-F91C98FBEAD3\",\"schemaVersion\":1,\"settings\":{\"angleMode\":\"radians\",\"precision\":15,\"showGrid\":true,\"xMax\":10,\"xMin\":-10,\"yMax\":10,\"yMin\":-10,\"zMax\":10,\"zMin\":-10},\"title\":\"Uppercase extension\",\"variables\":{}}}\n{\"ok\":true,\"result\":{\"blocks\":[],\"id\":\"44525B40-AD14-4C32-BA63-69497179E328\",\"mode\":\"learning\",\"revision\":\"FBE29CC6-CEBC-46C5-A479-7EC3597645F3\",\"schemaVersion\":1,\"settings\":{\"angleMode\":\"radians\",\"precision\":15,\"showGrid\":true,\"xMax\":10,\"xMin\":-10,\"yMax\":10,\"yMin\":-10,\"zMax\":10,\"zMin\":-10},\"title\":\"Nested lesson\",\"variables\":{}}}\n{\"ok\":true,\"result\":{\"blocks\":[],\"id\":\"9A485A8A-B742-4F5A-A8EC-D1C376D5C5E0\",\"mode\":\"learning\",\"revision\":\"5720AE3A-B040-4C85-AE6C-F128172F785F\",\"schemaVersion\":1,\"settings\":{\"angleMode\":\"radians\",\"precision\":15,\"showGrid\":true,\"xMax\":10,\"xMin\":-10,\"yMax\":10,\"yMin\":-10,\"zMax\":10,\"zMin\":-10},\"title\":\"Inside a directory named .axiom\",\"variables\":{}}}\n{\"ok\":true,\"result\":{\"blocks\":[],\"id\":\"119A8122-5AFD-4458-85AF-63E7517958D7\",\"mode\":\"learning\",\"revision\":\"E8A84BBF-21E3-4A3B-95F0-024214F2A213\",\"schemaVersion\":1,\"settings\":{\"angleMode\":\"radians\",\"precision\":15,\"showGrid\":true,\"xMax\":10,\"xMin\":-10,\"yMax\":10,\"yMin\":-10,\"zMax\":10,\"zMin\":-10},\"title\":\"Hidden file\",\"variables\":{}}}\n{\"ok\":true,\"result\":{\"blocks\":[],\"id\":\"BC93779C-906E-4078-AF1F-7799794A81F4\",\"mode\":\"learning\",\"revision\":\"436AF29F-8C87-4169-B457-4C24D6CCF5A4\",\"schemaVersion\":1,\"settings\":{\"angleMode\":\"radians\",\"precision\":15,\"showGrid\":true,\"xMax\":10,\"xMin\":-10,\"yMax\":10,\"yMin\":-10,\"zMax\":10,\"zMin\":-10},\"title\":\"Hidden directory child\",\"variables\":{}}}\n{\"ok\":true,\"result\":{\"blocks\":[],\"id\":\"2B700135-80DE-495A-9CF7-245461D8C6DE\",\"mode\":\"learning\",\"revision\":\"7C88BFD4-203E-478A-8F5F-F28797234275\",\"schemaVersion\":1,\"settings\":{\"angleMode\":\"radians\",\"precision\":15,\"showGrid\":true,\"xMax\":10,\"xMin\":-10,\"yMax\":10,\"yMin\":-10,\"zMax\":10,\"zMin\":-10},\"title\":\"Nested hidden file\",\"variables\":{}}}\n",
+          "stderr": "",
+          "finishedAt": "2026-12-31T10:18:27.201696+00:00",
+          "elapsedMilliseconds": 19.240218000049936
+        },
+        {
+          "command": [
+            "/__w/Axiom/Axiom/.build/x86_64-unknown-linux-gnu/debug/axiom",
+            "serve"
+          ],
+          "stdin": "{\"operation\": \"document.open\", \"arguments\": {\"path\": \"/tmp/axiom-document-list-cli-fyvdqait/study.axiom\"}}\n{\"operation\": \"document.open\", \"arguments\": {\"path\": \"/tmp/axiom-document-list-cli-fyvdqait/folder.axiom/inside.axiom\"}}\n{\"operation\": \"document.open\", \"arguments\": {\"path\": \"/tmp/axiom-document-list-cli-fyvdqait/alias.axiom\"}}\n{\"operation\": \"document.list\", \"arguments\": {\"path\": \"/tmp/axiom-document-list-cli-fyvdqait\"}}\n{\"operation\": \"document.list\", \"arguments\": {\"path\": \"/tmp/axiom-document-list-cli-fyvdqait/folder.axiom\"}}\n{\"operation\": \"document.list\", \"arguments\": {\"path\": \"/tmp/axiom-document-list-cli-fyvdqait/empty\"}}\n{\"operation\": \"document.list\", \"arguments\": {\"path\": \"/tmp/axiom-document-list-cli-fyvdqait/.hidden\"}}\n",
+          "startedAt": "2026-12-31T10:18:27.203996+00:00",
+          "exitCode": 0,
+          "stdout": "{\"ok\":true,\"result\":{\"blocks\":[],\"id\":\"F06FB5EE-8F3E-444A-8290-FD0B78C318A1\",\"mode\":\"learning\",\"revision\":\"B57515C8-434E-4AE0-8402-FAFFB8F815F4\",\"schemaVersion\":1,\"settings\":{\"angleMode\":\"radians\",\"precision\":15,\"showGrid\":true,\"xMax\":10,\"xMin\":-10,\"yMax\":10,\"yMin\":-10,\"zMax\":10,\"zMin\":-10},\"title\":\"Study\",\"variables\":{}}}\n{\"ok\":true,\"result\":{\"blocks\":[],\"id\":\"9A485A8A-B742-4F5A-A8EC-D1C376D5C5E0\",\"mode\":\"learning\",\"revision\":\"5720AE3A-B040-4C85-AE6C-F128172F785F\",\"schemaVersion\":1,\"settings\":{\"angleMode\":\"radians\",\"precision\":15,\"showGrid\":true,\"xMax\":10,\"xMin\":-10,\"yMax\":10,\"yMin\":-10,\"zMax\":10,\"zMin\":-10},\"title\":\"Inside a directory named .axiom\",\"variables\":{}}}\n{\"ok\":true,\"result\":{\"blocks\":[],\"id\":\"F06FB5EE-8F3E-444A-8290-FD0B78C318A1\",\"mode\":\"learning\",\"revision\":\"B57515C8-434E-4AE0-8402-FAFFB8F815F4\",\"schemaVersion\":1,\"settings\":{\"angleMode\":\"radians\",\"precision\":15,\"showGrid\":true,\"xMax\":10,\"xMin\":-10,\"yMax\":10,\"yMin\":-10,\"zMax\":10,\"zMin\":-10},\"title\":\"Study\",\"variables\":{}}}\n{\"ok\":true,\"result\":[\"/tmp/axiom-document-list-cli-fyvdqait/Upper.AXIOM\",\"/tmp/axiom-document-list-cli-fyvdqait/alias.axiom\",\"/tmp/axiom-document-list-cli-fyvdqait/empty.axiom\",\"/tmp/axiom-document-list-cli-fyvdqait/folder.axiom\",\"/tmp/axiom-document-list-cli-fyvdqait/folder.axiom/inside.axiom\",\"/tmp/axiom-document-list-cli-fyvdqait/nested/lesson.axiom\",\"/tmp/axiom-document-list-cli-fyvdqait/study.axiom\"]}\n{\"ok\":true,\"result\":[\"/tmp/axiom-document-list-cli-fyvdqait/folder.axiom/inside.axiom\"]}\n{\"ok\":true,\"result\":[]}\n{\"ok\":true,\"result\":[\"/tmp/axiom-document-list-cli-fyvdqait/.hidden/hidden-child.axiom\"]}\n",
+          "stderr": "",
+          "finishedAt": "2026-12-31T10:18:27.221642+00:00",
+          "elapsedMilliseconds": 17.6548649999404
+        }
+      ],
+      "fixtureRoot": "/tmp/axiom-document-list-cli-fyvdqait",
+      "filesystemBeforeReads": {
+        ".hidden": {
+          "kind": "directory"
+        },
+        ".hidden/hidden-child.axiom": {
+          "kind": "file",
+          "bytes": 435,
+          "sha256": "5023f9fe7cb47399ddfd510d039d3495dcc77f513a8783ba56d0d3bd160867a7"
+        },
+        ".hidden/hidden-child.axiom.lock": {
+          "kind": "file",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        ".hidden.axiom": {
+          "kind": "file",
+          "bytes": 424,
+          "sha256": "8e8f2c62d52a2659acbe72b69129f38b4ac045fd1e6dedbd6bcf723567a6de53"
+        },
+        ".hidden.axiom.lock": {
+          "kind": "file",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "Upper.AXIOM": {
+          "kind": "file",
+          "bytes": 432,
+          "sha256": "39fe6d69425aefecd7337a642c326ace7d9e3afdc94d88ec0ebdaa29ab177961"
+        },
+        "Upper.AXIOM.lock": {
+          "kind": "file",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "alias.axiom": {
+          "kind": "link",
+          "destination": "/tmp/axiom-document-list-cli-fyvdqait/study.axiom"
+        },
+        "empty": {
+          "kind": "directory"
+        },
+        "empty.axiom": {
+          "kind": "directory"
+        },
+        "folder.axiom": {
+          "kind": "directory"
+        },
+        "folder.axiom/inside.axiom": {
+          "kind": "file",
+          "bytes": 444,
+          "sha256": "fcde09247fda81372cc873b3f04de864e2291b6799a68e7360ee1386aadd0fd0"
+        },
+        "folder.axiom/inside.axiom.lock": {
+          "kind": "file",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "linked-folder": {
+          "kind": "link",
+          "destination": "/tmp/axiom-document-list-cli-fyvdqait/nested"
+        },
+        "nested": {
+          "kind": "directory"
+        },
+        "nested/.hidden.axiom": {
+          "kind": "file",
+          "bytes": 431,
+          "sha256": "9488a18347026ff60497ef80a81be0ac2f550c7047f2c20cd18cf902b3dbca01"
+        },
+        "nested/.hidden.axiom.lock": {
+          "kind": "file",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "nested/lesson.axiom": {
+          "kind": "file",
+          "bytes": 426,
+          "sha256": "c8ef314f9a9886955f951edbbda7da601be79bceb515cbf17a4b7faa4f179301"
+        },
+        "nested/lesson.axiom.lock": {
+          "kind": "file",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "notes.txt": {
+          "kind": "file",
+          "bytes": 40,
+          "sha256": "a3edd0cae2eb5aa8f4943a93cca06082fbf5bfd2d369a07b39e08a337313ce48"
+        },
+        "study.axiom": {
+          "kind": "file",
+          "bytes": 418,
+          "sha256": "bee776f7ceaca81a5c470123119378d50f7f0e8f697983701972803f01a879c0"
+        },
+        "study.axiom.lock": {
+          "kind": "file",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "filesystemAfterReads": {
+        ".hidden": {
+          "kind": "directory"
+        },
+        ".hidden/hidden-child.axiom": {
+          "kind": "file",
+          "bytes": 435,
+          "sha256": "5023f9fe7cb47399ddfd510d039d3495dcc77f513a8783ba56d0d3bd160867a7"
+        },
+        ".hidden/hidden-child.axiom.lock": {
+          "kind": "file",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        ".hidden.axiom": {
+          "kind": "file",
+          "bytes": 424,
+          "sha256": "8e8f2c62d52a2659acbe72b69129f38b4ac045fd1e6dedbd6bcf723567a6de53"
+        },
+        ".hidden.axiom.lock": {
+          "kind": "file",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "Upper.AXIOM": {
+          "kind": "file",
+          "bytes": 432,
+          "sha256": "39fe6d69425aefecd7337a642c326ace7d9e3afdc94d88ec0ebdaa29ab177961"
+        },
+        "Upper.AXIOM.lock": {
+          "kind": "file",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "alias.axiom": {
+          "kind": "link",
+          "destination": "/tmp/axiom-document-list-cli-fyvdqait/study.axiom"
+        },
+        "empty": {
+          "kind": "directory"
+        },
+        "empty.axiom": {
+          "kind": "directory"
+        },
+        "folder.axiom": {
+          "kind": "directory"
+        },
+        "folder.axiom/inside.axiom": {
+          "kind": "file",
+          "bytes": 444,
+          "sha256": "fcde09247fda81372cc873b3f04de864e2291b6799a68e7360ee1386aadd0fd0"
+        },
+        "folder.axiom/inside.axiom.lock": {
+          "kind": "file",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "linked-folder": {
+          "kind": "link",
+          "destination": "/tmp/axiom-document-list-cli-fyvdqait/nested"
+        },
+        "nested": {
+          "kind": "directory"
+        },
+        "nested/.hidden.axiom": {
+          "kind": "file",
+          "bytes": 431,
+          "sha256": "9488a18347026ff60497ef80a81be0ac2f550c7047f2c20cd18cf902b3dbca01"
+        },
+        "nested/.hidden.axiom.lock": {
+          "kind": "file",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "nested/lesson.axiom": {
+          "kind": "file",
+          "bytes": 426,
+          "sha256": "c8ef314f9a9886955f951edbbda7da601be79bceb515cbf17a4b7faa4f179301"
+        },
+        "nested/lesson.axiom.lock": {
+          "kind": "file",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "notes.txt": {
+          "kind": "file",
+          "bytes": 40,
+          "sha256": "a3edd0cae2eb5aa8f4943a93cca06082fbf5bfd2d369a07b39e08a337313ce48"
+        },
+        "study.axiom": {
+          "kind": "file",
+          "bytes": 418,
+          "sha256": "bee776f7ceaca81a5c470123119378d50f7f0e8f697983701972803f01a879c0"
+        },
+        "study.axiom.lock": {
+          "kind": "file",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    },
+    {
+      "protocol": "MCP",
+      "caseCount": 14,
+      "passedCount": 0,
+      "passed": false,
+      "verificationIssues": [],
+      "cases": [
+        {
+          "id": "create-study",
+          "request": {
+            "operation": "document.create",
+            "arguments": {
+              "path": "/tmp/axiom-document-list-mcp-tmoarzni/study.axiom",
+              "title": "Study"
+            }
+          },
+          "rawReply": {
+            "id": "create-study",
+            "jsonrpc": "2.0",
+            "result": {
+              "content": [
+                {
+                  "text": "{\"code\":\"operation_error\",\"message\":\"Path is outside the configured workspace root: /tmp/axiom-document-list-mcp-tmoarzni/study.axiom\"}",
+                  "type": "text"
+                }
+              ],
+              "isError": true,
+              "structuredContent": {
+                "error": {
+                  "code": "operation_error",
+                  "message": "Path is outside the configured workspace root: /tmp/axiom-document-list-mcp-tmoarzni/study.axiom"
+                }
+              }
+            }
+          },
+          "output": null,
+          "error": {
+            "code": "operation_error",
+            "message": "Path is outside the configured workspace root: /tmp/axiom-document-list-mcp-tmoarzni/study.axiom"
+          },
+          "passed": false,
+          "issues": [
+            "Unexpected create error: {'code': 'operation_error', 'message': 'Path is outside the configured workspace root: /tmp/axiom-document-list-mcp-tmoarzni/study.axiom'}"
+          ]
+        },
+        {
+          "id": "create-uppercase",
+          "request": {
+            "operation": "document.create",
+            "arguments": {
+              "path": "/tmp/axiom-document-list-mcp-tmoarzni/Upper.AXIOM",
+              "title": "Uppercase extension"
+            }
+          },
+          "rawReply": {
+            "id": "create-uppercase",
+            "jsonrpc": "2.0",
+            "result": {
+              "content": [
+                {
+                  "text": "{\"code\":\"operation_error\",\"message\":\"Path is outside the configured workspace root: /tmp/axiom-document-list-mcp-tmoarzni/Upper.AXIOM\"}",
+                  "type": "text"
+                }
+              ],
+              "isError": true,
+              "structuredContent": {
+                "error": {
+                  "code": "operation_error",
+                  "message": "Path is outside the configured workspace root: /tmp/axiom-document-list-mcp-tmoarzni/Upper.AXIOM"
+                }
+              }
+            }
+          },
+          "output": null,
+          "error": {
+            "code": "operation_error",
+            "message": "Path is outside the configured workspace root: /tmp/axiom-document-list-mcp-tmoarzni/Upper.AXIOM"
+          },
+          "passed": false,
+          "issues": [
+            "Unexpected create error: {'code': 'operation_error', 'message': 'Path is outside the configured workspace root: /tmp/axiom-document-list-mcp-tmoarzni/Upper.AXIOM'}"
+          ]
+        },
+        {
+          "id": "create-nested",
+          "request": {
+            "operation": "document.create",
+            "arguments": {
+              "path": "/tmp/axiom-document-list-mcp-tmoarzni/nested/lesson.axiom",
+              "title": "Nested lesson"
+            }
+          },
+          "rawReply": {
+            "id": "create-nested",
+            "jsonrpc": "2.0",
+            "result": {
+              "content": [
+                {
+                  "text": "{\"code\":\"operation_error\",\"message\":\"Path is outside the configured workspace root: /tmp/axiom-document-list-mcp-tmoarzni/nested/lesson.axiom\"}",
+                  "type": "text"
+                }
+              ],
+              "isError": true,
+              "structuredContent": {
+                "error": {
+                  "code": "operation_error",
+                  "message": "Path is outside the configured workspace root: /tmp/axiom-document-list-mcp-tmoarzni/nested/lesson.axiom"
+                }
+              }
+            }
+          },
+          "output": null,
+          "error": {
+            "code": "operation_error",
+            "message": "Path is outside the configured workspace root: /tmp/axiom-document-list-mcp-tmoarzni/nested/lesson.axiom"
+          },
+          "passed": false,
+          "issues": [
+            "Unexpected create error: {'code': 'operation_error', 'message': 'Path is outside the configured workspace root: /tmp/axiom-document-list-mcp-tmoarzni/nested/lesson.axiom'}"
+          ]
+        },
+        {
+          "id": "create-inside-document-directory",
+          "request": {
+            "operation": "document.create",
+            "arguments": {
+              "path": "/tmp/axiom-document-list-mcp-tmoarzni/folder.axiom/inside.axiom",
+              "title": "Inside a directory named .axiom"
+            }
+          },
+          "rawReply": {
+            "id": "create-inside-document-directory",
+            "jsonrpc": "2.0",
+            "result": {
+              "content": [
+                {
+                  "text": "{\"code\":\"operation_error\",\"message\":\"Path is outside the configured workspace root: /tmp/axiom-document-list-mcp-tmoarzni/folder.axiom/inside.axiom\"}",
+                  "type": "text"
+                }
+              ],
+              "isError": true,
+              "structuredContent": {
+                "error": {
+                  "code": "operation_error",
+                  "message": "Path is outside the configured workspace root: /tmp/axiom-document-list-mcp-tmoarzni/folder.axiom/inside.axiom"
+                }
+              }
+            }
+          },
+          "output": null,
+          "error": {
+            "code": "operation_error",
+            "message": "Path is outside the configured workspace root: /tmp/axiom-document-list-mcp-tmoarzni/folder.axiom/inside.axiom"
+          },
+          "passed": false,
+          "issues": [
+            "Unexpected create error: {'code': 'operation_error', 'message': 'Path is outside the configured workspace root: /tmp/axiom-document-list-mcp-tmoarzni/folder.axiom/inside.axiom'}"
+          ]
+        },
+        {
+          "id": "create-hidden-file",
+          "request": {
+            "operation": "document.create",
+            "arguments": {
+              "path": "/tmp/axiom-document-list-mcp-tmoarzni/.hidden.axiom",
+              "title": "Hidden file"
+            }
+          },
+          "rawReply": {
+            "id": "create-hidden-file",
+            "jsonrpc": "2.0",
+            "result": {
+              "content": [
+                {
+                  "text": "{\"code\":\"operation_error\",\"message\":\"Path is outside the configured workspace root: /tmp/axiom-document-list-mcp-tmoarzni/.hidden.axiom\"}",
+                  "type": "text"
+                }
+              ],
+              "isError": true,
+              "structuredContent": {
+                "error": {
+                  "code": "operation_error",
+                  "message": "Path is outside the configured workspace root: /tmp/axiom-document-list-mcp-tmoarzni/.hidden.axiom"
+                }
+              }
+            }
+          },
+          "output": null,
+          "error": {
+            "code": "operation_error",
+            "message": "Path is outside the configured workspace root: /tmp/axiom-document-list-mcp-tmoarzni/.hidden.axiom"
+          },
+          "passed": false,
+          "issues": [
+            "Unexpected create error: {'code': 'operation_error', 'message': 'Path is outside the configured workspace root: /tmp/axiom-document-list-mcp-tmoarzni/.hidden.axiom'}"
+          ]
+        },
+        {
+          "id": "create-hidden-directory-child",
+          "request": {
+            "operation": "document.create",
+            "arguments": {
+              "path": "/tmp/axiom-document-list-mcp-tmoarzni/.hidden/hidden-child.axiom",
+              "title": "Hidden directory child"
+            }
+          },
+          "rawReply": {
+            "id": "create-hidden-directory-child",
+            "jsonrpc": "2.0",
+            "result": {
+              "content": [
+                {
+                  "text": "{\"code\":\"operation_error\",\"message\":\"Path is outside the configured workspace root: /tmp/axiom-document-list-mcp-tmoarzni/.hidden/hidden-child.axiom\"}",
+                  "type": "text"
+                }
+              ],
+              "isError": true,
+              "structuredContent": {
+                "error": {
+                  "code": "operation_error",
+                  "message": "Path is outside the configured workspace root: /tmp/axiom-document-list-mcp-tmoarzni/.hidden/hidden-child.axiom"
+                }
+              }
+            }
+          },
+          "output": null,
+          "error": {
+            "code": "operation_error",
+            "message": "Path is outside the configured workspace root: /tmp/axiom-document-list-mcp-tmoarzni/.hidden/hidden-child.axiom"
+          },
+          "passed": false,
+          "issues": [
+            "Unexpected create error: {'code': 'operation_error', 'message': 'Path is outside the configured workspace root: /tmp/axiom-document-list-mcp-tmoarzni/.hidden/hidden-child.axiom'}"
+          ]
+        },
+        {
+          "id": "create-nested-hidden-file",
+          "request": {
+            "operation": "document.create",
+            "arguments": {
+              "path": "/tmp/axiom-document-list-mcp-tmoarzni/nested/.hidden.axiom",
+              "title": "Nested hidden file"
+            }
+          },
+          "rawReply": {
+            "id": "create-nested-hidden-file",
+            "jsonrpc": "2.0",
+            "result": {
+              "content": [
+                {
+                  "text": "{\"code\":\"operation_error\",\"message\":\"Path is outside the configured workspace root: /tmp/axiom-document-list-mcp-tmoarzni/nested/.hidden.axiom\"}",
+                  "type": "text"
+                }
+              ],
+              "isError": true,
+              "structuredContent": {
+                "error": {
+                  "code": "operation_error",
+                  "message": "Path is outside the configured workspace root: /tmp/axiom-document-list-mcp-tmoarzni/nested/.hidden.axiom"
+                }
+              }
+            }
+          },
+          "output": null,
+          "error": {
+            "code": "operation_error",
+            "message": "Path is outside the configured workspace root: /tmp/axiom-document-list-mcp-tmoarzni/nested/.hidden.axiom"
+          },
+          "passed": false,
+          "issues": [
+            "Unexpected create error: {'code': 'operation_error', 'message': 'Path is outside the configured workspace root: /tmp/axiom-document-list-mcp-tmoarzni/nested/.hidden.axiom'}"
+          ]
+        },
+        {
+          "id": "open-study",
+          "request": {
+            "operation": "document.open",
+            "arguments": {
+              "path": "/tmp/axiom-document-list-mcp-tmoarzni/study.axiom"
+            }
+          },
+          "expected": null,
+          "rawReply": {
+            "id": "open-study",
+            "jsonrpc": "2.0",
+            "result": {
+              "content": [
+                {
+                  "text": "{\"code\":\"operation_error\",\"message\":\"Path is outside the configured workspace root: /tmp/axiom-document-list-mcp-tmoarzni/study.axiom\"}",
+                  "type": "text"
+                }
+              ],
+              "isError": true,
+              "structuredContent": {
+                "error": {
+                  "code": "operation_error",
+                  "message": "Path is outside the configured workspace root: /tmp/axiom-document-list-mcp-tmoarzni/study.axiom"
+                }
+              }
+            }
+          },
+          "output": null,
+          "error": {
+            "code": "operation_error",
+            "message": "Path is outside the configured workspace root: /tmp/axiom-document-list-mcp-tmoarzni/study.axiom"
+          },
+          "passed": false,
+          "issues": [
+            "Unexpected read-only operation error: {'code': 'operation_error', 'message': 'Path is outside the configured workspace root: /tmp/axiom-document-list-mcp-tmoarzni/study.axiom'}",
+            "Actual result differs from the fixed file list or original saved document"
+          ]
+        },
+        {
+          "id": "open-inside-document-directory",
+          "request": {
+            "operation": "document.open",
+            "arguments": {
+              "path": "/tmp/axiom-document-list-mcp-tmoarzni/folder.axiom/inside.axiom"
+            }
+          },
+          "expected": null,
+          "rawReply": {
+            "id": "open-inside-document-directory",
+            "jsonrpc": "2.0",
+            "result": {
+              "content": [
+                {
+                  "text": "{\"code\":\"operation_error\",\"message\":\"Path is outside the configured workspace root: /tmp/axiom-document-list-mcp-tmoarzni/folder.axiom/inside.axiom\"}",
+                  "type": "text"
+                }
+              ],
+              "isError": true,
+              "structuredContent": {
+                "error": {
+                  "code": "operation_error",
+                  "message": "Path is outside the configured workspace root: /tmp/axiom-document-list-mcp-tmoarzni/folder.axiom/inside.axiom"
+                }
+              }
+            }
+          },
+          "output": null,
+          "error": {
+            "code": "operation_error",
+            "message": "Path is outside the configured workspace root: /tmp/axiom-document-list-mcp-tmoarzni/folder.axiom/inside.axiom"
+          },
+          "passed": false,
+          "issues": [
+            "Unexpected read-only operation error: {'code': 'operation_error', 'message': 'Path is outside the configured workspace root: /tmp/axiom-document-list-mcp-tmoarzni/folder.axiom/inside.axiom'}",
+            "Actual result differs from the fixed file list or original saved document"
+          ]
+        },
+        {
+          "id": "open-file-symlink",
+          "request": {
+            "operation": "document.open",
+            "arguments": {
+              "path": "/tmp/axiom-document-list-mcp-tmoarzni/alias.axiom"
+            }
+          },
+          "expected": null,
+          "rawReply": {
+            "id": "open-file-symlink",
+            "jsonrpc": "2.0",
+            "result": {
+              "content": [
+                {
+                  "text": "{\"code\":\"operation_error\",\"message\":\"Path is outside the configured workspace root: /tmp/axiom-document-list-mcp-tmoarzni/alias.axiom\"}",
+                  "type": "text"
+                }
+              ],
+              "isError": true,
+              "structuredContent": {
+                "error": {
+                  "code": "operation_error",
+                  "message": "Path is outside the configured workspace root: /tmp/axiom-document-list-mcp-tmoarzni/alias.axiom"
+                }
+              }
+            }
+          },
+          "output": null,
+          "error": {
+            "code": "operation_error",
+            "message": "Path is outside the configured workspace root: /tmp/axiom-document-list-mcp-tmoarzni/alias.axiom"
+          },
+          "passed": false,
+          "issues": [
+            "Unexpected read-only operation error: {'code': 'operation_error', 'message': 'Path is outside the configured workspace root: /tmp/axiom-document-list-mcp-tmoarzni/alias.axiom'}",
+            "Actual result differs from the fixed file list or original saved document"
+          ]
+        },
+        {
+          "id": "list-root",
+          "request": {
+            "operation": "document.list",
+            "arguments": {
+              "path": "/tmp/axiom-document-list-mcp-tmoarzni"
+            }
+          },
+          "expected": [
+            "/tmp/axiom-document-list-mcp-tmoarzni/Upper.AXIOM",
+            "/tmp/axiom-document-list-mcp-tmoarzni/alias.axiom",
+            "/tmp/axiom-document-list-mcp-tmoarzni/folder.axiom/inside.axiom",
+            "/tmp/axiom-document-list-mcp-tmoarzni/nested/lesson.axiom",
+            "/tmp/axiom-document-list-mcp-tmoarzni/study.axiom"
+          ],
+          "rawReply": {
+            "id": "list-root",
+            "jsonrpc": "2.0",
+            "result": {
+              "content": [
+                {
+                  "text": "{\"code\":\"operation_error\",\"message\":\"Path is outside the configured workspace root: /tmp/axiom-document-list-mcp-tmoarzni\"}",
+                  "type": "text"
+                }
+              ],
+              "isError": true,
+              "structuredContent": {
+                "error": {
+                  "code": "operation_error",
+                  "message": "Path is outside the configured workspace root: /tmp/axiom-document-list-mcp-tmoarzni"
+                }
+              }
+            }
+          },
+          "output": null,
+          "error": {
+            "code": "operation_error",
+            "message": "Path is outside the configured workspace root: /tmp/axiom-document-list-mcp-tmoarzni"
+          },
+          "passed": false,
+          "issues": [
+            "Unexpected read-only operation error: {'code': 'operation_error', 'message': 'Path is outside the configured workspace root: /tmp/axiom-document-list-mcp-tmoarzni'}",
+            "Actual result differs from the fixed file list or original saved document"
+          ]
+        },
+        {
+          "id": "list-document-directory",
+          "request": {
+            "operation": "document.list",
+            "arguments": {
+              "path": "/tmp/axiom-document-list-mcp-tmoarzni/folder.axiom"
+            }
+          },
+          "expected": [
+            "/tmp/axiom-document-list-mcp-tmoarzni/folder.axiom/inside.axiom"
+          ],
+          "rawReply": {
+            "id": "list-document-directory",
+            "jsonrpc": "2.0",
+            "result": {
+              "content": [
+                {
+                  "text": "{\"code\":\"operation_error\",\"message\":\"Path is outside the configured workspace root: /tmp/axiom-document-list-mcp-tmoarzni/folder.axiom\"}",
+                  "type": "text"
+                }
+              ],
+              "isError": true,
+              "structuredContent": {
+                "error": {
+                  "code": "operation_error",
+                  "message": "Path is outside the configured workspace root: /tmp/axiom-document-list-mcp-tmoarzni/folder.axiom"
+                }
+              }
+            }
+          },
+          "output": null,
+          "error": {
+            "code": "operation_error",
+            "message": "Path is outside the configured workspace root: /tmp/axiom-document-list-mcp-tmoarzni/folder.axiom"
+          },
+          "passed": false,
+          "issues": [
+            "Unexpected read-only operation error: {'code': 'operation_error', 'message': 'Path is outside the configured workspace root: /tmp/axiom-document-list-mcp-tmoarzni/folder.axiom'}",
+            "Actual result differs from the fixed file list or original saved document"
+          ]
+        },
+        {
+          "id": "list-empty-directory",
+          "request": {
+            "operation": "document.list",
+            "arguments": {
+              "path": "/tmp/axiom-document-list-mcp-tmoarzni/empty"
+            }
+          },
+          "expected": [],
+          "rawReply": {
+            "id": "list-empty-directory",
+            "jsonrpc": "2.0",
+            "result": {
+              "content": [
+                {
+                  "text": "{\"code\":\"operation_error\",\"message\":\"Path is outside the configured workspace root: /tmp/axiom-document-list-mcp-tmoarzni/empty\"}",
+                  "type": "text"
+                }
+              ],
+              "isError": true,
+              "structuredContent": {
+                "error": {
+                  "code": "operation_error",
+                  "message": "Path is outside the configured workspace root: /tmp/axiom-document-list-mcp-tmoarzni/empty"
+                }
+              }
+            }
+          },
+          "output": null,
+          "error": {
+            "code": "operation_error",
+            "message": "Path is outside the configured workspace root: /tmp/axiom-document-list-mcp-tmoarzni/empty"
+          },
+          "passed": false,
+          "issues": [
+            "Unexpected read-only operation error: {'code': 'operation_error', 'message': 'Path is outside the configured workspace root: /tmp/axiom-document-list-mcp-tmoarzni/empty'}",
+            "Actual result differs from the fixed file list or original saved document"
+          ]
+        },
+        {
+          "id": "list-explicit-hidden-directory",
+          "request": {
+            "operation": "document.list",
+            "arguments": {
+              "path": "/tmp/axiom-document-list-mcp-tmoarzni/.hidden"
+            }
+          },
+          "expected": [
+            "/tmp/axiom-document-list-mcp-tmoarzni/.hidden/hidden-child.axiom"
+          ],
+          "rawReply": {
+            "id": "list-explicit-hidden-directory",
+            "jsonrpc": "2.0",
+            "result": {
+              "content": [
+                {
+                  "text": "{\"code\":\"operation_error\",\"message\":\"Path is outside the configured workspace root: /tmp/axiom-document-list-mcp-tmoarzni/.hidden\"}",
+                  "type": "text"
+                }
+              ],
+              "isError": true,
+              "structuredContent": {
+                "error": {
+                  "code": "operation_error",
+                  "message": "Path is outside the configured workspace root: /tmp/axiom-document-list-mcp-tmoarzni/.hidden"
+                }
+              }
+            }
+          },
+          "output": null,
+          "error": {
+            "code": "operation_error",
+            "message": "Path is outside the configured workspace root: /tmp/axiom-document-list-mcp-tmoarzni/.hidden"
+          },
+          "passed": false,
+          "issues": [
+            "Unexpected read-only operation error: {'code': 'operation_error', 'message': 'Path is outside the configured workspace root: /tmp/axiom-document-list-mcp-tmoarzni/.hidden'}",
+            "Actual result differs from the fixed file list or original saved document"
+          ]
+        }
+      ],
+      "executions": [
+        {
+          "command": [
+            "/__w/Axiom/Axiom/.build/x86_64-unknown-linux-gnu/debug/axiom-mcp"
+          ],
+          "stdin": "{\"jsonrpc\": \"2.0\", \"id\": \"initialize\", \"method\": \"initialize\", \"params\": {\"protocolVersion\": \"2025-11-25\", \"capabilities\": {}, \"clientInfo\": {\"name\": \"axiom-document-list-reference\", \"version\": \"1\"}}}\n{\"jsonrpc\": \"2.0\", \"method\": \"notifications/initialized\"}\n{\"jsonrpc\": \"2.0\", \"id\": \"create-study\", \"method\": \"tools/call\", \"params\": {\"name\": \"document.create\", \"arguments\": {\"path\": \"/tmp/axiom-document-list-mcp-tmoarzni/study.axiom\", \"title\": \"Study\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"create-uppercase\", \"method\": \"tools/call\", \"params\": {\"name\": \"document.create\", \"arguments\": {\"path\": \"/tmp/axiom-document-list-mcp-tmoarzni/Upper.AXIOM\", \"title\": \"Uppercase extension\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"create-nested\", \"method\": \"tools/call\", \"params\": {\"name\": \"document.create\", \"arguments\": {\"path\": \"/tmp/axiom-document-list-mcp-tmoarzni/nested/lesson.axiom\", \"title\": \"Nested lesson\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"create-inside-document-directory\", \"method\": \"tools/call\", \"params\": {\"name\": \"document.create\", \"arguments\": {\"path\": \"/tmp/axiom-document-list-mcp-tmoarzni/folder.axiom/inside.axiom\", \"title\": \"Inside a directory named .axiom\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"create-hidden-file\", \"method\": \"tools/call\", \"params\": {\"name\": \"document.create\", \"arguments\": {\"path\": \"/tmp/axiom-document-list-mcp-tmoarzni/.hidden.axiom\", \"title\": \"Hidden file\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"create-hidden-directory-child\", \"method\": \"tools/call\", \"params\": {\"name\": \"document.create\", \"arguments\": {\"path\": \"/tmp/axiom-document-list-mcp-tmoarzni/.hidden/hidden-child.axiom\", \"title\": \"Hidden directory child\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"create-nested-hidden-file\", \"method\": \"tools/call\", \"params\": {\"name\": \"document.create\", \"arguments\": {\"path\": \"/tmp/axiom-document-list-mcp-tmoarzni/nested/.hidden.axiom\", \"title\": \"Nested hidden file\"}}}\n",
+          "startedAt": "2026-12-31T10:18:27.225368+00:00",
+          "exitCode": 0,
+          "stdout": "{\"id\":\"initialize\",\"jsonrpc\":\"2.0\",\"result\":{\"capabilities\":{\"tools\":{\"listChanged\":false}},\"instructions\":\"Offline math and editable documents through Axiom's shared engine. Inspect convergence, residuals, domains and diagnostics. Rendered images are not editable documents. Existing file saves require revision preconditions. Recognition results require review before calculation.\",\"protocolVersion\":\"2025-11-25\",\"serverInfo\":{\"name\":\"axiom-mcp\",\"title\":\"Axiom\",\"version\":\"0.1.0-beta.1\"}}}\n{\"id\":\"create-study\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"operation_error\\\",\\\"message\\\":\\\"Path is outside the configured workspace root: /tmp/axiom-document-list-mcp-tmoarzni/study.axiom\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"operation_error\",\"message\":\"Path is outside the configured workspace root: /tmp/axiom-document-list-mcp-tmoarzni/study.axiom\"}}}}\n{\"id\":\"create-uppercase\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"operation_error\\\",\\\"message\\\":\\\"Path is outside the configured workspace root: /tmp/axiom-document-list-mcp-tmoarzni/Upper.AXIOM\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"operation_error\",\"message\":\"Path is outside the configured workspace root: /tmp/axiom-document-list-mcp-tmoarzni/Upper.AXIOM\"}}}}\n{\"id\":\"create-nested\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"operation_error\\\",\\\"message\\\":\\\"Path is outside the configured workspace root: /tmp/axiom-document-list-mcp-tmoarzni/nested/lesson.axiom\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"operation_error\",\"message\":\"Path is outside the configured workspace root: /tmp/axiom-document-list-mcp-tmoarzni/nested/lesson.axiom\"}}}}\n{\"id\":\"create-inside-document-directory\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"operation_error\\\",\\\"message\\\":\\\"Path is outside the configured workspace root: /tmp/axiom-document-list-mcp-tmoarzni/folder.axiom/inside.axiom\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"operation_error\",\"message\":\"Path is outside the configured workspace root: /tmp/axiom-document-list-mcp-tmoarzni/folder.axiom/inside.axiom\"}}}}\n{\"id\":\"create-hidden-file\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"operation_error\\\",\\\"message\\\":\\\"Path is outside the configured workspace root: /tmp/axiom-document-list-mcp-tmoarzni/.hidden.axiom\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"operation_error\",\"message\":\"Path is outside the configured workspace root: /tmp/axiom-document-list-mcp-tmoarzni/.hidden.axiom\"}}}}\n{\"id\":\"create-hidden-directory-child\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"operation_error\\\",\\\"message\\\":\\\"Path is outside the configured workspace root: /tmp/axiom-document-list-mcp-tmoarzni/.hidden/hidden-child.axiom\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"operation_error\",\"message\":\"Path is outside the configured workspace root: /tmp/axiom-document-list-mcp-tmoarzni/.hidden/hidden-child.axiom\"}}}}\n{\"id\":\"create-nested-hidden-file\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"operation_error\\\",\\\"message\\\":\\\"Path is outside the configured workspace root: /tmp/axiom-document-list-mcp-tmoarzni/nested/.hidden.axiom\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"operation_error\",\"message\":\"Path is outside the configured workspace root: /tmp/axiom-document-list-mcp-tmoarzni/nested/.hidden.axiom\"}}}}\n",
+          "stderr": "",
+          "finishedAt": "2026-12-31T10:18:27.241318+00:00",
+          "elapsedMilliseconds": 15.959885999905055
+        },
+        {
+          "command": [
+            "/__w/Axiom/Axiom/.build/x86_64-unknown-linux-gnu/debug/axiom-mcp"
+          ],
+          "stdin": "{\"jsonrpc\": \"2.0\", \"id\": \"initialize\", \"method\": \"initialize\", \"params\": {\"protocolVersion\": \"2025-11-25\", \"capabilities\": {}, \"clientInfo\": {\"name\": \"axiom-document-list-reference\", \"version\": \"1\"}}}\n{\"jsonrpc\": \"2.0\", \"method\": \"notifications/initialized\"}\n{\"jsonrpc\": \"2.0\", \"id\": \"open-study\", \"method\": \"tools/call\", \"params\": {\"name\": \"document.open\", \"arguments\": {\"path\": \"/tmp/axiom-document-list-mcp-tmoarzni/study.axiom\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"open-inside-document-directory\", \"method\": \"tools/call\", \"params\": {\"name\": \"document.open\", \"arguments\": {\"path\": \"/tmp/axiom-document-list-mcp-tmoarzni/folder.axiom/inside.axiom\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"open-file-symlink\", \"method\": \"tools/call\", \"params\": {\"name\": \"document.open\", \"arguments\": {\"path\": \"/tmp/axiom-document-list-mcp-tmoarzni/alias.axiom\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"list-root\", \"method\": \"tools/call\", \"params\": {\"name\": \"document.list\", \"arguments\": {\"path\": \"/tmp/axiom-document-list-mcp-tmoarzni\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"list-document-directory\", \"method\": \"tools/call\", \"params\": {\"name\": \"document.list\", \"arguments\": {\"path\": \"/tmp/axiom-document-list-mcp-tmoarzni/folder.axiom\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"list-empty-directory\", \"method\": \"tools/call\", \"params\": {\"name\": \"document.list\", \"arguments\": {\"path\": \"/tmp/axiom-document-list-mcp-tmoarzni/empty\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"list-explicit-hidden-directory\", \"method\": \"tools/call\", \"params\": {\"name\": \"document.list\", \"arguments\": {\"path\": \"/tmp/axiom-document-list-mcp-tmoarzni/.hidden\"}}}\n",
+          "startedAt": "2026-12-31T10:18:27.242363+00:00",
+          "exitCode": 0,
+          "stdout": "{\"id\":\"initialize\",\"jsonrpc\":\"2.0\",\"result\":{\"capabilities\":{\"tools\":{\"listChanged\":false}},\"instructions\":\"Offline math and editable documents through Axiom's shared engine. Inspect convergence, residuals, domains and diagnostics. Rendered images are not editable documents. Existing file saves require revision preconditions. Recognition results require review before calculation.\",\"protocolVersion\":\"2025-11-25\",\"serverInfo\":{\"name\":\"axiom-mcp\",\"title\":\"Axiom\",\"version\":\"0.1.0-beta.1\"}}}\n{\"id\":\"open-study\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"operation_error\\\",\\\"message\\\":\\\"Path is outside the configured workspace root: /tmp/axiom-document-list-mcp-tmoarzni/study.axiom\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"operation_error\",\"message\":\"Path is outside the configured workspace root: /tmp/axiom-document-list-mcp-tmoarzni/study.axiom\"}}}}\n{\"id\":\"open-inside-document-directory\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"operation_error\\\",\\\"message\\\":\\\"Path is outside the configured workspace root: /tmp/axiom-document-list-mcp-tmoarzni/folder.axiom/inside.axiom\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"operation_error\",\"message\":\"Path is outside the configured workspace root: /tmp/axiom-document-list-mcp-tmoarzni/folder.axiom/inside.axiom\"}}}}\n{\"id\":\"open-file-symlink\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"operation_error\\\",\\\"message\\\":\\\"Path is outside the configured workspace root: /tmp/axiom-document-list-mcp-tmoarzni/alias.axiom\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"operation_error\",\"message\":\"Path is outside the configured workspace root: /tmp/axiom-document-list-mcp-tmoarzni/alias.axiom\"}}}}\n{\"id\":\"list-root\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"operation_error\\\",\\\"message\\\":\\\"Path is outside the configured workspace root: /tmp/axiom-document-list-mcp-tmoarzni\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"operation_error\",\"message\":\"Path is outside the configured workspace root: /tmp/axiom-document-list-mcp-tmoarzni\"}}}}\n{\"id\":\"list-document-directory\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"operation_error\\\",\\\"message\\\":\\\"Path is outside the configured workspace root: /tmp/axiom-document-list-mcp-tmoarzni/folder.axiom\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"operation_error\",\"message\":\"Path is outside the configured workspace root: /tmp/axiom-document-list-mcp-tmoarzni/folder.axiom\"}}}}\n{\"id\":\"list-empty-directory\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"operation_error\\\",\\\"message\\\":\\\"Path is outside the configured workspace root: /tmp/axiom-document-list-mcp-tmoarzni/empty\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"operation_error\",\"message\":\"Path is outside the configured workspace root: /tmp/axiom-document-list-mcp-tmoarzni/empty\"}}}}\n{\"id\":\"list-explicit-hidden-directory\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"operation_error\\\",\\\"message\\\":\\\"Path is outside the configured workspace root: /tmp/axiom-document-list-mcp-tmoarzni/.hidden\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"operation_error\",\"message\":\"Path is outside the configured workspace root: /tmp/axiom-document-list-mcp-tmoarzni/.hidden\"}}}}\n",
+          "stderr": "",
+          "finishedAt": "2026-12-31T10:18:27.257736+00:00",
+          "elapsedMilliseconds": 15.381746999992174
+        }
+      ],
+      "fixtureRoot": "/tmp/axiom-document-list-mcp-tmoarzni",
+      "filesystemBeforeReads": {
+        "alias.axiom": {
+          "kind": "link",
+          "destination": "/tmp/axiom-document-list-mcp-tmoarzni/study.axiom"
+        },
+        "empty": {
+          "kind": "directory"
+        },
+        "empty.axiom": {
+          "kind": "directory"
+        },
+        "linked-folder": {
+          "kind": "link",
+          "destination": "/tmp/axiom-document-list-mcp-tmoarzni/nested"
+        },
+        "notes.txt": {
+          "kind": "file",
+          "bytes": 40,
+          "sha256": "a3edd0cae2eb5aa8f4943a93cca06082fbf5bfd2d369a07b39e08a337313ce48"
+        }
+      },
+      "filesystemAfterReads": {
+        "alias.axiom": {
+          "kind": "link",
+          "destination": "/tmp/axiom-document-list-mcp-tmoarzni/study.axiom"
+        },
+        "empty": {
+          "kind": "directory"
+        },
+        "empty.axiom": {
+          "kind": "directory"
+        },
+        "linked-folder": {
+          "kind": "link",
+          "destination": "/tmp/axiom-document-list-mcp-tmoarzni/nested"
+        },
+        "notes.txt": {
+          "kind": "file",
+          "bytes": 40,
+          "sha256": "a3edd0cae2eb5aa8f4943a93cca06082fbf5bfd2d369a07b39e08a337313ce48"
+        }
+      }
+    }
+  ],
+  "cliPassed": 13,
+  "mcpPassed": 0,
+  "passed": false,
+  "verificationIssues": []
+}
+
