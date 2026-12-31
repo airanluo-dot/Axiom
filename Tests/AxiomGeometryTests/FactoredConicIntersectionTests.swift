@@ -6,7 +6,8 @@ import AxiomMath
 final class FactoredConicIntersectionTests: XCTestCase {
     private func intersections(_ first: String, _ second: String) throws -> [MathPoint] {
         let engine = MathEngine()
-        return try XCTUnwrap(GeometryOperations.elementaryIntersections(engine.evaluate(first), engine.evaluate(second)))
+        let result = try GeometryOperations.elementaryIntersections(engine.evaluate(first), engine.evaluate(second))
+        return try XCTUnwrap(result)
     }
 
     private func assertCoordinates(_ points: [MathPoint], _ expected: [(Double, Double)], file: StaticString = #filePath, line: UInt = #line) throws {

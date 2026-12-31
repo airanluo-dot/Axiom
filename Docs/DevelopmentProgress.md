@@ -21,6 +21,11 @@
   and54 concurrent calls even while Git's ownership rejection is simulated.
   See `Evidence/NativeFactor-GitOwnership-Results.json`; no global trust or
   result substitution was introduced. This does not turn old CI into a pass.
+- The integrated conic path passed70 targeted XCTest,25/25 new CLI/MCP cases,
+  the29/29 existing conic cases,24 arc cases+14 document checks,21 exact geometry
+  cases and28 native Sturm ABI checks. Original failures and the XCTest helper
+  correction are retained in `Evidence/Build60-Conic-Results.json`. This is
+  module evidence; complete Build60 verification still has not run.
 - Next: retain running Build58 native tests, diagnose their actual first failure,
   integrate independently verified conic intersections and normal-tail/quantile
   work from separate branches, then run the full new-source sequence and safely

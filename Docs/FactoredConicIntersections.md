@@ -173,3 +173,9 @@ fixed reference explicitly retains the unresolved-precision diagnostic for that
 case. General algebraic coordinates, arbitrary rotated parameterizations that
 need transcendental coefficients, numerical completeness and native geometry
 interaction remain unfinished parts of the original full goal.
+
+## Coordinating integration result
+
+The coordinating branch integrated this implementation at `1f5a551df6899da101f733fd5c32c40804cdddb0`. Actual Linux verification passed **70 targeted XCTest methods**, **CLI/MCP 25/25 new conic cases**, the existing **29/29 conic cases**, **24 arc cases and 14 returned-document checks**, **21 exact geometry cases**, and **28/28 native Sturm ABI checks**. See `Evidence/Build60-Conic-Results.json` and its unchanged raw archive.
+
+The first targeted run recorded one XCTest helper failure: the required collision error was thrown inside `XCTUnwrap` before the outer `XCTAssertThrowsError` could inspect it. Moving the same product evaluation before the unwrap preserved the input and required error assertion; the subsequent actual 70-test run passed. The initial result is retained. Full integrated Build60, Darwin, native UI and physical acceptance remain pending.
