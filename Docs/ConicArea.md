@@ -154,3 +154,12 @@ CLI 返回 `6.283185307179586`，MCP 的文本与单一 `structuredContent.resul
 产品计算、近似来源、binary64 投影与零 ULP 比较均不改变。
 完整来源和新旧原件回放见 [ConicAreaMCPContract.md](ConicAreaMCPContract.md)。
 新的 Linux 实测结果将按其实际源码追加，不能用原回放充作新 Release 或 Mac 运行。
+
+The scalar-contract repair was actually checked at 9b4b14db4c01f5a5df641aa35b8a1a812b25f432 in
+[focused run 53001396428](https://github.com/airanluo-dot/Axiom/actions/runs/53001396428).
+Original Debug/Release response replays preserve the old 38 CLI / 37 MCP outcomes
+and pass 38/38 with the restored declaration; fresh Debug helpers pass 38/38 per
+interface, and all 44 reference controls pass. See the linked contract record
+for original bytes, hashes and the strict undeclared-wrapper negative control.
+The 38 mathematical requests and expectations, product Sources and all original
+acceptance requirements remain unchanged. No new Mac result is implied.

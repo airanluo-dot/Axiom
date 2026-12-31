@@ -1,0 +1,86 @@
+{
+  "schemaVersion": 1,
+  "baseCommit": "bc94dd2013424ae94f8200f064adf064f7ef2458",
+  "sourceCommit": "9b4b14db4c01f5a5df641aa35b8a1a812b25f432",
+  "changedFiles": [
+    ".github/workflows/conic-area-mcp-contract.yml",
+    "Docs/ConicArea.md",
+    "Docs/ConicAreaMCPContract.md",
+    "Docs/Evidence/ConicAreaMCPContract/Before/Checker.py",
+    "Docs/Evidence/ConicAreaMCPContract/Before/Fixture.json",
+    "Docs/Evidence/ConicAreaMCPContract/Before/Source.json",
+    "Docs/ValidationCases/ConicArea.json",
+    "script/replay_conic_area_mcp_contract.py",
+    "script/test_conic_area_reference.py"
+  ],
+  "protectedPaths": [
+    {
+      "path": "Sources",
+      "before": "fa70b4463447e82d9d86b47fdab7e109c256f712",
+      "after": "fa70b4463447e82d9d86b47fdab7e109c256f712",
+      "unchanged": true
+    },
+    {
+      "path": "Tests",
+      "before": "05c72241aebfbe2dd2da4c3a5785edb4195bc6a2",
+      "after": "05c72241aebfbe2dd2da4c3a5785edb4195bc6a2",
+      "unchanged": true
+    },
+    {
+      "path": "Docs/Coverage.json",
+      "before": "6c8fbd54ef40a022769afd8f00793733a5831bb7",
+      "after": "6c8fbd54ef40a022769afd8f00793733a5831bb7",
+      "unchanged": true
+    },
+    {
+      "path": "Docs/CoverageBaseline.json",
+      "before": "ddb9ff0b06239aaf7e7dcec1ebf5607123276d8f",
+      "after": "ddb9ff0b06239aaf7e7dcec1ebf5607123276d8f",
+      "unchanged": true
+    },
+    {
+      "path": "Sources/AxiomVersion/Resources/Version.json",
+      "before": "9aae59d01d99ae3ba401fc9b7339ca23cf35f7dc",
+      "after": "9aae59d01d99ae3ba401fc9b7339ca23cf35f7dc",
+      "unchanged": true
+    },
+    {
+      "path": "script/release_gate.py",
+      "before": "91204e06eb7fb8f5fc08a54a5c10eb4de10f7d3a",
+      "after": "91204e06eb7fb8f5fc08a54a5c10eb4de10f7d3a",
+      "unchanged": true
+    },
+    {
+      "path": "script/test_coverage_gate.py",
+      "before": "40df89b62b09724016136e1dd8e34cdec705eae7",
+      "after": "40df89b62b09724016136e1dd8e34cdec705eae7",
+      "unchanged": true
+    },
+    {
+      "path": ".github/workflows/verify.yml",
+      "before": "df0ce0c04f8959c06f73bbdacb2f1a7d0909557e",
+      "after": "df0ce0c04f8959c06f73bbdacb2f1a7d0909557e",
+      "unchanged": true
+    },
+    {
+      "path": ".github/workflows/release.yml",
+      "before": "1458ce4ffb549401f96e11ac4f4744adfef1e075",
+      "after": "1458ce4ffb549401f96e11ac4f4744adfef1e075",
+      "unchanged": true
+    }
+  ],
+  "fixture": {
+    "caseCount": 38,
+    "requestsAndExpectationsUnchanged": true,
+    "soleChange": {
+      "id": "stored-document-measure",
+      "field": "numericScalar",
+      "before": "absent",
+      "after": true
+    }
+  },
+  "mathematicalCheckFunctionUnchanged": true,
+  "sharedMCPDecoderUnchanged": true,
+  "noNewSwiftTests": true,
+  "noNewMacOSExecution": true
+}

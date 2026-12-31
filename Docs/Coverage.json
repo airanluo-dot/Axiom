@@ -2118,6 +2118,15 @@
           "sourceCommit": "04d8fe101c8e794c5b58f42edc93883d7dc923e1",
           "record": "Docs/Evidence/StudentInterval76/Readback.json",
           "scope": "Linux trial helpers completed 78 requests per interface with 58 mismatches each on the unchanged narrow-interval references. Both optimized and debug failures retained."
+        },
+        {
+          "sourceCommit": "c6b647da7c874e363a241bd8b4f80d0afe310198",
+          "evidenceCommit": "fc8cf9b8e6a5e901f47ccad6e374c5a90974f927",
+          "sourceFingerprint": "f6bea9600f21fbf7f2c7055c30e9fe4d7650f27da507ee62925e1d6bc8d0f2fd",
+          "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52999959451",
+          "record": "Docs/Evidence/StudentInterval-After-C6/Readback.json",
+          "nativeABIRecord": "Docs/Evidence/StudentInterval-Native-E73/Readback.json",
+          "scope": "Finite Student t interval mass retains complete endpoints and Arb bounds before one binary64 projection. Actual source-specific Linux 21 XCTest and CLI/MCP 78 fixed interval, 104 retained inference and 35 retained normal cases passed. The shared job failed before its ABI probe because of a wrong receipt filename; original failure is retained. A separate source-identical C++ ABI run e73f389 passed 36 numeric, 17 boundary/environment and 36 concurrent calls without rerunning Swift/helpers. Root verified both original archives. General positive real degrees, current combined Build 76, Darwin, UI and physical acceptance remain pending."
         }
       ]
     },
@@ -2327,6 +2336,15 @@
           "sourceCommit": "04d8fe101c8e794c5b58f42edc93883d7dc923e1",
           "record": "Docs/Evidence/StudentInterval76/Readback.json",
           "scope": "Linux trial helpers completed 78 requests per interface with 58 mismatches each on the unchanged narrow-interval references. Both optimized and debug failures retained."
+        },
+        {
+          "sourceCommit": "c6b647da7c874e363a241bd8b4f80d0afe310198",
+          "evidenceCommit": "fc8cf9b8e6a5e901f47ccad6e374c5a90974f927",
+          "sourceFingerprint": "f6bea9600f21fbf7f2c7055c30e9fe4d7650f27da507ee62925e1d6bc8d0f2fd",
+          "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52999959451",
+          "record": "Docs/Evidence/StudentInterval-After-C6/Readback.json",
+          "nativeABIRecord": "Docs/Evidence/StudentInterval-Native-E73/Readback.json",
+          "scope": "Finite Student t interval mass retains complete endpoints and Arb bounds before one binary64 projection. Actual source-specific Linux 21 XCTest and CLI/MCP 78 fixed interval, 104 retained inference and 35 retained normal cases passed. The shared job failed before its ABI probe because of a wrong receipt filename; original failure is retained. A separate source-identical C++ ABI run e73f389 passed 36 numeric, 17 boundary/environment and 36 concurrent calls without rerunning Swift/helpers. Root verified both original archives. General positive real degrees, current combined Build 76, Darwin, UI and physical acceptance remain pending."
         }
       ]
     },
@@ -4368,6 +4386,14 @@
           "record": "Docs/Evidence/ConicTransport75/Comparison.json",
           "sourceCommit": "8b6f40954c2ed392ef7839be9ec05658e3d81823",
           "scope": "The original Linux job found a verifier regression in MCP scalar decoding. A local replay on the same executables with unchanged replies passed all 38 fixed cases on both interfaces after correcting the checker."
+        },
+        {
+          "sourceCommit": "9b4b14db4c01f5a5df641aa35b8a1a812b25f432",
+          "evidenceCommit": "66220f18f1644ca297049ac234727253954919c7",
+          "sourceFingerprint": "c8b3136c280f7302ae88247e3cf87c2d53d41c15b4017f2bcb48fe779eebeeda",
+          "run": "https://github.com/airanluo-dot/Axiom/actions/runs/53001396428",
+          "record": "Docs/Evidence/ConicAreaMCPContract/After/Summary.json",
+          "scope": "Restored numericScalar:true on the existing stored-document-measure case; no product arithmetic or tolerance changed. Original Build 75 Debug and Release replies reproduce CLI38/MCP37 and all three original checker issues under the old fixture. Restored contract replays 38/38 per interface, rejects a missing declaration, and passes 44 independent controls. Fresh source-specific Linux Debug helpers pass CLI/MCP38/38. Release replay is not a fresh optimized execution, and current Build 76/native acceptance remains pending."
         }
       ]
     },
@@ -4870,6 +4896,14 @@
           "record": "Docs/Evidence/ConicTransport75/Comparison.json",
           "sourceCommit": "8b6f40954c2ed392ef7839be9ec05658e3d81823",
           "scope": "The original Linux job found a verifier regression in MCP scalar decoding. A local replay on the same executables with unchanged replies passed all 38 fixed cases on both interfaces after correcting the checker."
+        },
+        {
+          "sourceCommit": "9b4b14db4c01f5a5df641aa35b8a1a812b25f432",
+          "evidenceCommit": "66220f18f1644ca297049ac234727253954919c7",
+          "sourceFingerprint": "c8b3136c280f7302ae88247e3cf87c2d53d41c15b4017f2bcb48fe779eebeeda",
+          "run": "https://github.com/airanluo-dot/Axiom/actions/runs/53001396428",
+          "record": "Docs/Evidence/ConicAreaMCPContract/After/Summary.json",
+          "scope": "Restored numericScalar:true on the existing stored-document-measure case; no product arithmetic or tolerance changed. Original Build 75 Debug and Release replies reproduce CLI38/MCP37 and all three original checker issues under the old fixture. Restored contract replays 38/38 per interface, rejects a missing declaration, and passes 44 independent controls. Fresh source-specific Linux Debug helpers pass CLI/MCP38/38. Release replay is not a fresh optimized execution, and current Build 76/native acceptance remains pending."
         }
       ]
     },
@@ -5231,6 +5265,14 @@
           "sourceFingerprint": "c439bd405a4c1f177a14fbc396dbc27cb253a6c1fd5c81ca184a06499be43db9",
           "record": "Docs/Evidence/Cloud-Optimized74.json",
           "scope": "Checks against actual Linux Release helpers. Direct expression smoke requests are in Docs/Evidence/Cloud-Examples74.zip."
+        },
+        {
+          "sourceCommit": "9b4b14db4c01f5a5df641aa35b8a1a812b25f432",
+          "evidenceCommit": "66220f18f1644ca297049ac234727253954919c7",
+          "sourceFingerprint": "c8b3136c280f7302ae88247e3cf87c2d53d41c15b4017f2bcb48fe779eebeeda",
+          "run": "https://github.com/airanluo-dot/Axiom/actions/runs/53001396428",
+          "record": "Docs/Evidence/ConicAreaMCPContract/After/Summary.json",
+          "scope": "Restored numericScalar:true on the existing stored-document-measure case; no product arithmetic or tolerance changed. Original Build 75 Debug and Release replies reproduce CLI38/MCP37 and all three original checker issues under the old fixture. Restored contract replays 38/38 per interface, rejects a missing declaration, and passes 44 independent controls. Fresh source-specific Linux Debug helpers pass CLI/MCP38/38. Release replay is not a fresh optimized execution, and current Build 76/native acceptance remains pending."
         }
       ]
     },
@@ -11263,6 +11305,7 @@
     "priorBuild76CI": "https://github.com/airanluo-dot/Axiom/actions/runs/53000090320",
     "priorFinderRouting": "Docs/Evidence/Cloud-Verification74/MainLayoutAndRouting.json",
     "evidenceParent": "fd434ca0919d97d047538827b05be3835f0adabb",
-    "featureAndPhysicalAcceptanceRequired": false
+    "featureAndPhysicalAcceptanceRequired": false,
+    "priorMathEvidenceCommit": "8851dc9631795d21bbebf8e8b843bd64ac0d8911"
   }
 }

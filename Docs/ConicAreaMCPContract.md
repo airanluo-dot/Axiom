@@ -65,8 +65,9 @@ mathematical requests. Original receipts and source fingerprints are retained
 separately for the replay and fresh product execution.
 
 No extra Mac job, full repeated reference batch, Version/Coverage change or
-publication is included. Actual replay and fresh-helper results are pending at
-this source checkpoint. The full target and physical acceptance remain pending.
+publication is included. Actual results for source
+`9b4b14db4c01f5a5df641aa35b8a1a812b25f432` are recorded below.
+The full target and physical acceptance remain pending.
 
 Commands:
 
@@ -79,3 +80,51 @@ swift build --product axiom
 swift build --product axiom-mcp
 python3 script/test_conic_area_reference.py --output artifacts/conic-area-mcp-contract/ReferenceResults.json
 ```
+
+## Actual verification result
+
+[Focused Linux run 53001396428](https://github.com/airanluo-dot/Axiom/actions/runs/53001396428)
+and job 164108247411 completed successfully on the exact source above. The
+checkout used Swift 6.2.4 in the Swift 6.2 Noble container on x86_64 Linux.
+
+| Verification | Actual result |
+| --- | --- |
+| Replay original Build 75 Debug responses with original fixture | CLI 38/38; MCP 37/38, only stored-document-measure fails |
+| Replay original Build 75 Release responses with original fixture | CLI 38/38; MCP 37/38, same original three issues |
+| Replay those same original responses with restored declaration | Both configurations: CLI 38/38; MCP 38/38 |
+| Remove the scalar declaration again | Wrapper remains rejected in both replay configurations |
+| Independent reference and strict-wrapper self-checks | 44/44 |
+| Newly built current Debug helpers | CLI 38/38; MCP 38/38; verificationIssues empty |
+
+The actual locked native-dependency cache hit was
+`native-math-Linux-X64-a3f795c3e91860583b3e050e517304f001ba7742c7d2b080f912d502bf4ce495`.
+Both `build_native_math.py --check` and `verify_swiftmath.py` passed before the
+actual helper builds and requests. No new XCTest or Release build was requested;
+the Release evidence above is explicitly an offline replay of the original
+Build 75 Release replies.
+
+The [source scope](Evidence/ConicAreaMCPContract/After/SourceScope.json)
+checks the exact source and Tests tree identities against bc94, preserves
+Version/Coverage/strict gates and verify.yml, and confirms that the mathematical
+check function and shared MCP decoder are unchanged. The only fixture change
+is the declared scalar field; all 38 requests and mathematical expectations
+remain identical.
+
+[Summary.json](Evidence/ConicAreaMCPContract/After/Summary.json) links the
+[full original job log](Evidence/ConicAreaMCPContract/After/Job.log), every original
+receipt, their byte counts and SHA256 values.
+The fresh [ReferenceResults.json](Evidence/ConicAreaMCPContract/After/ReferenceResults.json)
+has SHA256 `4e7f11fd42e7f9c40a17c4c8fe6e34c50086a28c30cfb71b18fda41d623c216a`;
+the [ReplayResults.json](Evidence/ConicAreaMCPContract/After/ReplayResults.json)
+has SHA256 `f1f26d8c0ebc16f6c2c5ef0f8b9bff4be282b231a05b11eefff23e9e5c916191`.
+All nine emitted originals were recovered only after complete BEGIN/DATA/END
+frame, byte-count and SHA256 validation. Artifact 18343604928 is also identified
+by the API-reported archive digest in the summary; the complete archive was
+not separately downloaded for this repair.
+
+The full workflow source fingerprint was
+`c8b3136c280f7302ae88247e3cf87c2d53d41c15b4017f2bcb48fe779eebeeda`.
+The fresh helpers returned the existing display version 0.1.0 Beta 1, Build 76.
+No version was changed by this repair. Native macOS execution, the current
+full native batch, the 358 final requirement acceptances and physical acceptance
+remain separate and are not inferred from these Linux results.
