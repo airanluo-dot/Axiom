@@ -33,7 +33,8 @@ public struct FormulaDrawingRasterization: Codable, Equatable, Sendable {
 public extension AxiomRecognitionEngine {
     /// Explicit handwriting-to-formula proposals: original strokes -> native
     /// PencilKit rasterization -> the same local Core ML image backend.
-    /// recognizeStrokes(_:languages:) remains the separate native text API.
+    /// recognizeStrokes keeps its native text evidence and can reuse this path
+    /// for a separately sourced supplementary mathematical candidate.
     /// Formula options bound model inference; rasterization time is recorded
     /// separately. No expected formula, OCR transcript, or network is involved.
     static func recognizeFormulaDrawing(_ drawing: StrokeDrawing,
