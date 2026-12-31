@@ -1,0 +1,104 @@
+{
+  "schemaVersion": 1,
+  "selectedSource": "14d86be7ee8f677a071106665881c7dc239b7566",
+  "strictProductBase": "0b2982df582207385ac7de4a5a5e7892cd1fbda2",
+  "testedRationalInverseSource": "9306d64a8191e8dbd9fb091a83b5218b861ad94f",
+  "unchangedProductBaseline": "dced80795f3bbf2ba897a2986172ccd7cf856bb4",
+  "selectedBlobs": [
+    {
+      "path": "Sources/AxiomMath/GaussianMatrix.swift",
+      "sha": "9b56e69fc3b75d0dff5e64af92227d502eabc635",
+      "sourceCommit": "14d86be7ee8f677a071106665881c7dc239b7566"
+    },
+    {
+      "path": "Sources/AxiomMath/MathMatrix.swift",
+      "sha": "98994bb4ddcf2a7357b0406b1048d04c54552621",
+      "sourceCommit": "14d86be7ee8f677a071106665881c7dc239b7566"
+    },
+    {
+      "path": "Sources/AxiomMath/NativeComplexMatrixInverse.swift",
+      "sha": "7331c83dac970068dbd2d2f361a5b31bf764ecb0",
+      "sourceCommit": "14d86be7ee8f677a071106665881c7dc239b7566"
+    },
+    {
+      "path": "Sources/AxiomAutomation/NumericalFunctionBridge.swift",
+      "sha": "dce4ec7c5d980d83117864d0f6f1067dd4fa3d1c",
+      "sourceCommit": "14d86be7ee8f677a071106665881c7dc239b7566"
+    },
+    {
+      "path": "Sources/CNativeMath/GaussianMatrix.cpp",
+      "sha": "ad291374a665e636ba519ac7bbce284273846605",
+      "sourceCommit": "14d86be7ee8f677a071106665881c7dc239b7566"
+    },
+    {
+      "path": "Sources/CNativeMath/include/AxiomGaussianMatrix.h",
+      "sha": "684c8301637fb017bedcf197f834a9bbc25fbdff",
+      "sourceCommit": "14d86be7ee8f677a071106665881c7dc239b7566"
+    },
+    {
+      "path": "Sources/CNativeMath/include/module.modulemap",
+      "sha": "23b14148e3b60efa64ad96c1bb3f6ed923560c05",
+      "sourceCommit": "14d86be7ee8f677a071106665881c7dc239b7566"
+    },
+    {
+      "path": "Tests/AxiomMathTests/GaussianDeterminantTests.swift",
+      "sha": "3497ff3ad0e1b204ed1b3cc79ad94476ade92869",
+      "sourceCommit": "14d86be7ee8f677a071106665881c7dc239b7566"
+    },
+    {
+      "path": "Tests/AxiomMathTests/ComplexInverseToleranceTests.swift",
+      "sha": "218867a76068e6e50f5efbfa3d5345a2d1c71879",
+      "sourceCommit": "14d86be7ee8f677a071106665881c7dc239b7566"
+    },
+    {
+      "path": "script/test_native_math.py",
+      "sha": "7cc205ec98d60c4836b0108f05d7327217919f0a",
+      "sourceCommit": "14d86be7ee8f677a071106665881c7dc239b7566"
+    },
+    {
+      "path": "script/test_complex_determinant_reference.py",
+      "sha": "75e793425c45521dcd9dd02214ee07b5dd0d3d6b",
+      "sourceCommit": "14d86be7ee8f677a071106665881c7dc239b7566"
+    }
+  ],
+  "preservedEvidenceBlobs": [
+    {
+      "path": "Docs/Evidence/Cloud-GaussianDeterminant68.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "61fa8a97d6785e10dd7403637f877e959e63d23f"
+    },
+    {
+      "path": "Docs/Evidence/Cloud-GaussianDeterminant68.zip",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f88d1ab1d4469328ca103f9be56de6f25eba0353"
+    },
+    {
+      "path": "Docs/Evidence/Cloud-GaussianInverse68.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "405ce17b73be004c830ba8443140bc1b3f8ed016"
+    },
+    {
+      "path": "Docs/Evidence/Cloud-GaussianInverse68.zip",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "30b538642d6906dd2487a03148b89dca92f89590"
+    },
+    {
+      "path": "Docs/Evidence/Cloud-InverseResidual68.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9a76a2364b3c59410141bc1c82704fb1ef987c3a"
+    },
+    {
+      "path": "Docs/Evidence/Cloud-InverseResidual68.zip",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c2e243a7538b0959f1e9ab2be99645c02de09dd7"
+    }
+  ],
+  "note": "Only selected math implementation/test blobs and preserved original evidence are imported. Trial-release policy, version, shared coverage/progress and full workflow are not adopted. Historical cloud receipts describe their recorded worktree fingerprints; they are not results for this new isolated checkout.",
+  "newVerificationPending": true
+}

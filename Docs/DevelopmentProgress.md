@@ -1,5 +1,15 @@
 # Axiom development continuation
 
+## UnifiedInverseControls69 on `codex/cloud-computation-20261231`, build 69
+
+Parent `718e398e5e481bf38c82c9fb43d50fdd4fc671d8`. The source fingerprint is
+`446c349507db215185f6439f5a851e41fbf2de33b8e6c0fd544d417e77fcff07`. [Results and commands](Evidence/Cloud-UnifiedInverseControls69.json)
+and [raw outputs](Evidence/Cloud-UnifiedInverseControls69.zip) are from Linux before the push.
+
+The added regressions required no changes in product code. The original dced807 run recorded seven XCTest failures out of 39 and 6/7 passes per helper. On the combined source 47/47 selected tests passed, including orders 85 and 1024, both public engine entry points and the 5001-digit ratio. Both debug and optimized binaries pass all seven new CLI and MCP cases. The original 32 inverse and 27 determinant comparisons also pass.
+
+The seven protocol cases are registered in both shared verification lanes. Optimized helper results use the binary hashes built for the identical product source at d57ab1b. See [source-specific details](ComplexMatrixInverseUnification.md).
+
 ## UnifiedInverse69 on `codex/cloud-computation-20261231`, build 69
 
 Parent `9b4a3b722a0cc322fbddb61fa5983e853b365bd3`. The source fingerprint is

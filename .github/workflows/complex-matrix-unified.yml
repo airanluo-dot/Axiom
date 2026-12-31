@@ -82,9 +82,11 @@ jobs:
         run: |
           set -o pipefail
           python3 script/test_complex_matrix_inverse_native.py 2>&1 | tee artifacts/complex-matrix-unified/native-abi.log
-      - name: Exercise the linked Gaussian determinant and inverse
-        if: ${{ !cancelled() && steps.dependencies.outcome == 'success' }}
-        run: python3 script/test_native_math.py
+      - name: Preserve the actual Gaussian determinant and inverse C ABI controls
+        if: ${{ !cancelled() && steps.dependencies.outcome == 'success' && steps.identity.outcome == 'success' }}
+        run: |
+          set -o pipefail
+          python3 script/test_native_math.py 2>&1 | tee artifacts/complex-matrix-unified/gaussian-native-abi.log
       - name: Build both actual helpers
         id: helpers
         if: ${{ !cancelled() && steps.dependencies.outcome == 'success' && steps.identity.outcome == 'success' }}
@@ -96,7 +98,7 @@ jobs:
         if: ${{ !cancelled() && steps.helpers.outcome == 'success' }}
         run: |
           set -o pipefail
-          swift test --parallel --jobs 2 --filter 'ComplexMatrixInverseTests|ComplexMatrixInverseBoundaryTests|MatrixBridgeTests|MatrixExpressionTests|MatrixRangeReplayTests|SmallEigenTests|GaussianInverseScalingTests|UnifiedComplexMatrixInverseTests|GaussianDeterminantTests' --xunit-output artifacts/complex-matrix-unified/Tests.xml 2>&1 | tee artifacts/complex-matrix-unified/tests.log
+          swift test --parallel --jobs 2 --filter 'ComplexMatrixInverseTests|ComplexMatrixInverseBoundaryTests|MatrixBridgeTests|MatrixExpressionTests|MatrixRangeReplayTests|SmallEigenTests|GaussianInverseScalingTests|UnifiedComplexMatrixInverseTests|GaussianDeterminantTests|ComplexInverseToleranceTests' --xunit-output artifacts/complex-matrix-unified/Tests.xml 2>&1 | tee artifacts/complex-matrix-unified/tests.log
       - name: Exercise all 32 fixed inverse cases through actual CLI and MCP
         if: ${{ !cancelled() && steps.helpers.outcome == 'success' }}
         run: |
@@ -107,6 +109,11 @@ jobs:
         run: |
           set -o pipefail
           python3 script/test_complex_matrix_inverse_unified_reference.py 2>&1 | tee artifacts/complex-matrix-unified/unified-reference.log
+      - name: Retain all 27 independent Gaussian determinant cases
+        if: ${{ !cancelled() && steps.helpers.outcome == 'success' }}
+        run: |
+          set -o pipefail
+          python3 script/test_complex_determinant_reference.py 2>&1 | tee artifacts/complex-matrix-unified/gaussian-determinant-reference.log
       - name: Retain all original 97 typed matrix operation cases
         if: ${{ !cancelled() && steps.helpers.outcome == 'success' }}
         run: |
@@ -127,9 +134,6 @@ jobs:
         run: |
           set -o pipefail
           python3 script/test_list_control_reference.py 2>&1 | tee artifacts/complex-matrix-unified/list-control-reference.log
-      - name: Compare the 27 retained determinants through both helpers
-        if: ${{ !cancelled() && steps.helpers.outcome == 'success' }}
-        run: python3 script/test_complex_determinant_reference.py
       - name: Preserve raw source-bound evidence and enforce the original assertions
         if: ${{ !cancelled() }}
         run: python3 -u script/collect_complex_matrix_unified_evidence.py
@@ -139,10 +143,10 @@ jobs:
           name: ComplexMatrixUnified-${{ github.sha }}
           path: |
             artifacts/complex-matrix-unified
-            artifacts/complex-matrix-determinant/ReferenceResults.json
-            artifacts/native-math/IndependentReferenceResults.json
             artifacts/complex-matrix-inverse
             artifacts/complex-matrix-inverse-native
+            artifacts/complex-matrix-determinant
+            artifacts/native-math
             artifacts/matrix-operations
             artifacts/matrix-range
             artifacts/small-eigen

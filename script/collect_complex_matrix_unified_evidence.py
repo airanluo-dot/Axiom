@@ -66,8 +66,8 @@ def main():
         observed = result['xctest']['methods']
         if len(observed) != len(METHODS) or set(observed) != METHODS:
             result['verificationIssues'].append('The eleven fixed complex inverse XCTest methods did not all execute')
-        if result['xctest']['count'] != (44 if result['phase'] == 'after' else 39):
-            result['verificationIssues'].append('The original 32, three retained scaling and four unification methods must execute; after also retains five determinant methods')
+        if result['xctest']['count'] != (47 if result['phase'] == 'after' else 39):
+            result['verificationIssues'].append('The original 32, three retained scaling and four unification methods must execute; after also retains five determinant and three tolerance methods')
     else:
         result['verificationIssues'].append('Actual XCTest XML is missing')
     if result['phase'] in ('before', 'after'):
@@ -154,6 +154,12 @@ def main():
                 'testBareEngineRetainsWideExactRationalComponents',
             },
         }
+        if result['phase'] == 'after':
+            required['AxiomMathTests.ComplexInverseToleranceTests'] = {
+                'testRoundedUnitFractionHonorsBothSidesOfItsResidual',
+                'testInconclusiveEntryBoundUsesActualTwoSidedResidual',
+                'testExactlyRepresentedSubnormalSurvivesStrictTolerance',
+            }
         for group, expected in required.items():
             observed = observed_groups.get(group, [])
             if len(observed) != len(expected) or set(observed) != expected:
@@ -168,6 +174,13 @@ def main():
         if native_math.is_file():
             result['nativeMathRawJSONBase64'] = base64.b64encode(native_math.read_bytes()).decode()
             result['nativeMathSHA256'] = digest(native_math)
+            native = json.loads(native_math.read_text())
+            gaussian = native.get('gaussianDeterminant', {})
+            if (native.get('result') != 'passed' or len(gaussian.get('checks', [])) != 20
+                    or len(gaussian.get('inverseChecks', [])) != 10
+                    or gaussian.get('symbol') != 'gr_mat_det_fflu'
+                    or gaussian.get('inverseSymbol') != 'gr_mat_nonsingular_solve_den_fflu'):
+                result['verificationIssues'].append('All 20 determinant and 10 inverse actual Gaussian ABI controls must pass')
         else:
             result['verificationIssues'].append('Retained native math and Gaussian ABI receipt is missing')
     result['fixedSHA256'] = {str(path.relative_to(ROOT)): digest(path) for path in [
