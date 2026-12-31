@@ -1,0 +1,214 @@
+name: Read immutable interface evidence
+on:
+  push:
+    branches: [codex/native-interface-artifact-reader-20261231]
+    paths: [.github/workflows/native-interface-artifact-reader.yml]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  read-original:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          sparse-checkout: .github/workflows/native-interface-artifact-reader.yml
+          sparse-checkout-cone-mode: false
+      - name: Read actual immutable archives without running product code
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'PY'
+          import base64, hashlib, io, json, os, re, subprocess, zipfile
+          from pathlib import Path, PurePosixPath
+          from urllib.error import HTTPError
+          from urllib.request import Request, build_opener, HTTPRedirectHandler, urlopen
+
+          root = Path.cwd().resolve()
+          reader_source = subprocess.check_output(
+              ['git', '-c', f'safe.directory={root}', '-C', str(root), 'rev-parse', 'HEAD'],
+              text=True).strip()
+          if re.fullmatch(r'[0-9a-f]{40}', reader_source) is None or reader_source != os.environ['GITHUB_SHA']:
+              raise RuntimeError('The actual reader checkout does not match its workflow source')
+          directory = root / 'artifacts/immutable-interface-readback'
+          directory.mkdir(parents=True, exist_ok=False)
+          headers = {'Authorization': 'Bearer ' + os.environ['GH_TOKEN'],
+                     'Accept': 'application/vnd.github+json',
+                     'X-GitHub-Api-Version': '2022-11-28',
+                     'User-Agent': 'Axiom-immutable-interface-reader'}
+          repository = 'https://api.github.com/repos/airanluo-dot/Axiom'
+          def require(condition, message):
+              if not condition:
+                  raise RuntimeError(message)
+          def fetch_json(path):
+              with urlopen(Request(repository + path, headers=headers), timeout=60) as response:
+                  raw = response.read()
+              return json.loads(raw), raw
+          class NoRedirect(HTTPRedirectHandler):
+              def redirect_request(self, request, fp, code, message, response_headers, newurl):
+                  return None
+          def fetch_archive(artifact_id, expected_bytes, expected_sha):
+              opener = build_opener(NoRedirect())
+              try:
+                  response = opener.open(Request(repository + f'/actions/artifacts/{artifact_id}/zip',
+                                                 headers=headers), timeout=60)
+              except HTTPError as error:
+                  if error.code != 302:
+                      raise
+                  location = error.headers['Location']
+                  require(location.startswith('https://'), 'The artifact redirect is not HTTPS')
+                  response = urlopen(location, timeout=90)
+              with response:
+                  raw = response.read(expected_bytes + 1)
+              require(len(raw) == expected_bytes, 'The actual original ZIP byte length differs')
+              require(hashlib.sha256(raw).hexdigest() == expected_sha, 'The actual original ZIP SHA256 differs')
+              return raw
+          def emit(path, raw):
+              payload = base64.b64encode(raw).decode('ascii')
+              record = {'path': path, 'bytes': len(raw), 'sha256': hashlib.sha256(raw).hexdigest(),
+                        'base64Characters': len(payload), 'chunks': (len(payload) + 4095) // 4096}
+              print('AXIOM_INTERFACE_ORIGINAL_BEGIN ' + json.dumps(record), flush=True)
+              for index in range(0, len(payload), 4096):
+                  print('AXIOM_INTERFACE_ORIGINAL_DATA ' + json.dumps(
+                      {'path': path, 'index': index // 4096, 'data': payload[index:index + 4096]}), flush=True)
+              print('AXIOM_INTERFACE_ORIGINAL_END ' + json.dumps(record), flush=True)
+
+          def read_one(spec):
+              metadata, metadata_raw = fetch_json(f"/actions/artifacts/{spec['id']}")
+              require(metadata['id'] == spec['id'] and not metadata['expired'], 'Wrong or expired original artifact')
+              require(metadata['workflow_run']['id'] == spec['run'], 'Original workflow run differs')
+              require(metadata['workflow_run']['head_sha'] == spec['head'], 'Original workflow head differs')
+              require(metadata['name'] == spec['name'], 'Original artifact name differs')
+              require(metadata['size_in_bytes'] == spec['bytes'], 'Official original ZIP size differs')
+              require(metadata['digest'] == 'sha256:' + spec['sha256'], 'Official original ZIP SHA256 differs')
+              raw = fetch_archive(spec['id'], spec['bytes'], spec['sha256'])
+              selected, members, manifest = {}, {}, []
+              with zipfile.ZipFile(io.BytesIO(raw)) as archive:
+                  entries = archive.infolist()
+                  require(len({entry.filename for entry in entries}) == len(entries), 'Duplicate ZIP entries')
+                  for entry in entries:
+                      if entry.is_dir():
+                          continue
+                      canonical = entry.filename.removeprefix('artifacts/')
+                      require(not PurePosixPath(canonical).is_absolute() and '..' not in PurePosixPath(canonical).parts,
+                              'Unsafe archive member path')
+                      require(canonical not in members, 'Ambiguous normalized archive member')
+                      members[canonical] = entry
+                  receipt_path = 'protocol/ReferenceSuiteResults.json'
+                  require(receipt_path in members, 'The actual original reference-suite receipt is absent')
+                  receipt_raw = archive.read(members[receipt_path])
+                  reference = json.loads(receipt_raw)
+                  require(reference['sourceCommit'] == spec['checkout'], 'Actual reference source checkout differs')
+                  require(re.fullmatch(r'[0-9a-f]{64}', reference['sourceFingerprint']) is not None,
+                          'Missing actual reference source fingerprint')
+                  results = reference['results']
+                  require(isinstance(results, list) and len(results) > 0, 'No actual reference-suite results')
+                  require(len({item['script'] for item in results}) == len(results), 'Duplicate reference suites')
+                  failed = [item for item in results if item['exitCode'] != 0]
+                  wanted = {receipt_path}
+                  for item in results:
+                      path = item['log'].removeprefix('artifacts/')
+                      require(path in members, 'An actual reference log is missing: ' + path)
+                      content = archive.read(members[path])
+                      require(hashlib.sha256(content).hexdigest() == item['logSHA256'],
+                              'An actual reference log SHA256 differs: ' + path)
+                      wanted.add(path)
+                  if spec['kind'] == 'portable':
+                      wanted.update({'portable-tests.xml', 'portable-tests-swift-testing.xml',
+                                     'NativeTestEvidence.json', 'coverage/CoverageGateResults.json',
+                                     'optimized/PrecisionResults.json', 'optimized/LinearAlgebraResults.json',
+                                     'optimized/ListControlResults.json', 'optimized/CollectionResults.json',
+                                     'optimized/cli-build.log', 'optimized/mcp-build.log'})
+                  else:
+                      for path in members:
+                          if path.endswith('.json') and (path.startswith(('complex/', 'complex-matrix-inverse/',
+                                  'complex-matrix-determinant/', 'complex-matrix-unified/', 'centered-affine/'))
+                                  or path == 'NativeMethods.json'):
+                              wanted.add(path)
+                  total = 0
+                  missing = []
+                  for path in sorted(wanted):
+                      if path not in members:
+                          missing.append(path)
+                          continue
+                      entry = members[path]
+                      require(entry.file_size <= 24 * 1024 * 1024, 'Original member exceeds bounded diagnostic size')
+                      content = archive.read(entry)
+                      total += len(content)
+                      require(total <= 96 * 1024 * 1024, 'Selected original bytes exceed diagnostic budget')
+                      require(len(content) == entry.file_size, 'Original member byte length differs')
+                      selected[path] = content
+                      manifest.append({'path': path, 'originalPath': entry.filename, 'bytes': len(content),
+                                       'sha256': hashlib.sha256(content).hexdigest(), 'crc32': entry.CRC})
+                  fail_details = []
+                  for item in failed:
+                      path = item['log'].removeprefix('artifacts/')
+                      original_log = selected[path].decode('utf-8', errors='replace')
+                      fail_details.append({'script': item['script'], 'exitCode': item['exitCode'],
+                                           'log': path, 'logSHA256': item['logSHA256'],
+                                           'lastLines': original_log.splitlines()[-50:]})
+              readback = {'schemaVersion': 1, 'readerSourceCommit': reader_source,
+                          'readerRunID': os.environ['GITHUB_RUN_ID'], 'readerRunAttempt': os.environ['GITHUB_RUN_ATTEMPT'],
+                          'originalRunID': spec['run'], 'originalJobID': spec['job'],
+                          'originalHeadCommit': spec['head'], 'originalCheckout': reference['sourceCommit'],
+                          'originalFingerprint': reference['sourceFingerprint'], 'originalVersion': reference['version'],
+                          'originalArtifact': metadata, 'zipBytesVerified': len(raw),
+                          'zipSHA256Verified': hashlib.sha256(raw).hexdigest(), 'allArchiveMembers': sorted(members),
+                          'selectedOriginalMembers': manifest, 'missingSelectedMembers': missing,
+                          'referenceSuiteCount': len(results), 'failedSuites': fail_details,
+                          'originalReferencePassed': reference['passed'],
+                          'productExecuted': False, 'nativeTestsExecuted': False, 'swiftExecuted': False,
+                          'scope': 'Verified original ZIP bytes and selected unchanged members only. Reader success is not product success.'}
+              selected['ArtifactMetadata.json'] = metadata_raw
+              selected['Readback.json'] = (json.dumps(readback, indent=2) + '\n').encode()
+              buffer = io.BytesIO()
+              with zipfile.ZipFile(buffer, 'w', compression=zipfile.ZIP_DEFLATED, compresslevel=9) as extracted:
+                  for path, content in sorted(selected.items()):
+                      info = zipfile.ZipInfo(path, date_time=(2026, 12, 31, 0, 0, 0))
+                      info.compress_type = zipfile.ZIP_DEFLATED
+                      extracted.writestr(info, content)
+              selected_raw = buffer.getvalue()
+              archive_name = spec['label'] + '-SelectedOriginals.zip'
+              (directory / archive_name).write_bytes(selected_raw)
+              (directory / (spec['label'] + '-Readback.json')).write_bytes(selected['Readback.json'])
+              print('AXIOM_INTERFACE_ORIGINAL_FAILURES ' + json.dumps({
+                  'label': spec['label'], 'sourceCommit': reference['sourceCommit'],
+                  'sourceFingerprint': reference['sourceFingerprint'], 'version': reference['version'],
+                  'suiteCount': len(results), 'failedSuites': fail_details,
+                  'missingSelectedMembers': missing}), flush=True)
+              emit(archive_name, selected_raw)
+
+          read_one({'label': 'Mac70-cde98ec', 'kind': 'native', 'id': 18338112555,
+                    'run': 52980778444, 'job': 164039131648,
+                    'head': 'bd797400dd33ce756c5b2dca201dcac3add3d883',
+                    'checkout': 'cde98ecb453e29a3ab4c62e6c4ac1a24d56a7ce8',
+                    'name': 'Axiom-native-package-reports-cde98ecb453e29a3ab4c62e6c4ac1a24d56a7ce8',
+                    'bytes': 7228398, 'sha256': 'b1faf012a91fec9b8397719b53a7ab5a3a1287bfbd90a2c9ea7f9364561d7ad1'})
+          linux, _ = fetch_json('/actions/runs/52986161482/artifacts?per_page=100')
+          available = [item for item in linux['artifacts']
+                       if item['name'] == 'Axiom-core-evidence-a9ec8d0e41e5ac36bc374acd9987d6a0e6af19bb']
+          require(len(available) <= 1, 'Ambiguous portable source artifact')
+          if available:
+              item = available[0]
+              require(item['digest'].startswith('sha256:'), 'Portable official digest is absent')
+              read_one({'label': 'Linux72-a9ec8d0', 'kind': 'portable', 'id': item['id'],
+                        'run': 52986161482, 'job': 164057117575,
+                        'head': 'fe7709d2ad4109e2a352e4ed43984d54a2a7686e',
+                        'checkout': 'a9ec8d0e41e5ac36bc374acd9987d6a0e6af19bb',
+                        'name': item['name'], 'bytes': item['size_in_bytes'],
+                        'sha256': item['digest'].removeprefix('sha256:')})
+          else:
+              print('AXIOM_INTERFACE_ORIGINAL_NOT_AVAILABLE ' + json.dumps(
+                  {'runID': 52986161482, 'reason': 'The exact source portable artifact was not yet uploaded; no product rerun or polling.'}),
+                  flush=True)
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: ${{ always() }}
+        with:
+          name: Axiom-immutable-interface-readback-${{ github.sha }}
+          path: artifacts/immutable-interface-readback/
+          if-no-files-found: error
+          retention-days: 14
