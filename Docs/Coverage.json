@@ -729,6 +729,12 @@
           "sourceFingerprint": "ffb5e447d530b56a4af659f36c7614fb576a444b19877b652cd79ae6de7b9661",
           "record": "Docs/Evidence/Cloud-ScientificFunctions.json",
           "scope": "Each real CLI and MCP passed all 3 fixed FN-010 cases on Linux. The per-case requests and independent references are in scientific-functions/ReferenceResults.json. Broader functional and native acceptance remain open."
+        },
+        {
+          "build": 64,
+          "sourceFingerprint": "311f0b0420e0b063dd40c6169d95c09ab3e91bd28b9621eb6947fb12ff52894d",
+          "record": "Docs/Evidence/Cloud-ReciprocalDomains.json",
+          "scope": "Real domain truth table and guarded source replay through the CLI and MCP. See the actual returned expressions and evaluations."
         }
       ]
     },
@@ -746,6 +752,12 @@
           "sourceFingerprint": "ffb5e447d530b56a4af659f36c7614fb576a444b19877b652cd79ae6de7b9661",
           "record": "Docs/Evidence/Cloud-ScientificFunctions.json",
           "scope": "Each real CLI and MCP passed all 4 fixed FN-011 cases on Linux. The per-case requests and independent references are in scientific-functions/ReferenceResults.json. Broader functional and native acceptance remain open."
+        },
+        {
+          "build": 64,
+          "sourceFingerprint": "311f0b0420e0b063dd40c6169d95c09ab3e91bd28b9621eb6947fb12ff52894d",
+          "record": "Docs/Evidence/Cloud-ReciprocalDomains.json",
+          "scope": "Real domain truth table and guarded source replay through the CLI and MCP. See the actual returned expressions and evaluations."
         }
       ]
     },
@@ -869,6 +881,12 @@
           "sourceFingerprint": "ffb5e447d530b56a4af659f36c7614fb576a444b19877b652cd79ae6de7b9661",
           "record": "Docs/Evidence/Cloud-ScientificFunctions.json",
           "scope": "Each real CLI and MCP passed all 4 fixed FN-016 cases on Linux. The per-case requests and independent references are in scientific-functions/ReferenceResults.json. Broader functional and native acceptance remain open."
+        },
+        {
+          "build": 64,
+          "sourceFingerprint": "311f0b0420e0b063dd40c6169d95c09ab3e91bd28b9621eb6947fb12ff52894d",
+          "record": "Docs/Evidence/Cloud-ReciprocalDomains.json",
+          "scope": "Real domain truth table and guarded source replay through the CLI and MCP. See the actual returned expressions and evaluations."
         }
       ]
     },
@@ -919,6 +937,12 @@
           "sourceFingerprint": "ffb5e447d530b56a4af659f36c7614fb576a444b19877b652cd79ae6de7b9661",
           "record": "Docs/Evidence/Cloud-ScientificFunctions.json",
           "scope": "Each real CLI and MCP passed all 2 fixed FN-018 cases on Linux. The per-case requests and independent references are in scientific-functions/ReferenceResults.json. Broader functional and native acceptance remain open."
+        },
+        {
+          "build": 64,
+          "sourceFingerprint": "311f0b0420e0b063dd40c6169d95c09ab3e91bd28b9621eb6947fb12ff52894d",
+          "record": "Docs/Evidence/Cloud-ReciprocalDomains.json",
+          "scope": "Real domain truth table and guarded source replay through the CLI and MCP. See the actual returned expressions and evaluations."
         }
       ]
     },
@@ -1218,6 +1242,12 @@
           "sourceFingerprint": "ffb5e447d530b56a4af659f36c7614fb576a444b19877b652cd79ae6de7b9661",
           "record": "Docs/Evidence/Cloud-ScientificFunctions.json",
           "scope": "Each real CLI and MCP passed all 13 fixed FN-035 cases on Linux. The per-case requests and independent references are in scientific-functions/ReferenceResults.json. Broader functional and native acceptance remain open."
+        },
+        {
+          "build": 64,
+          "sourceFingerprint": "311f0b0420e0b063dd40c6169d95c09ab3e91bd28b9621eb6947fb12ff52894d",
+          "record": "Docs/Evidence/Cloud-ReciprocalDomains.json",
+          "scope": "Real domain truth table and guarded source replay through the CLI and MCP. See the actual returned expressions and evaluations."
         }
       ]
     },
@@ -2605,6 +2635,12 @@
           "sourceFingerprint": "8e262dbbf175079ae3e1b9a938c965103a139b08f75eb30879b4a0e95f6d2fb7",
           "record": "Docs/Evidence/Cloud-PolynomialExclusions.json",
           "scope": "Close or identically displayed roots are now separated algebraically. Original rational bounds, exact quadratic exclusions, scoped variables, unselected branches and incomplete higher-degree branches have distinct checks. A clean rebuild passed all 87 focused XCTest methods and both real helpers passed 39 exclusion cases and all 17 earlier native solver cases."
+        },
+        {
+          "build": 64,
+          "sourceFingerprint": "311f0b0420e0b063dd40c6169d95c09ab3e91bd28b9621eb6947fb12ff52894d",
+          "record": "Docs/Evidence/Cloud-ReciprocalDomains.json",
+          "scope": "Real domain truth table and guarded source replay through the CLI and MCP. See the actual returned expressions and evaluations."
         }
       ]
     },
@@ -5728,6 +5764,12 @@
           "sourceFingerprint": "0ed29adff71333cc533fbaf85821544f31a9390f2739a1abcfb1daa059d38011",
           "record": "Docs/Evidence/Cloud-GraphContacts.json",
           "scope": "Original rational exclusions survive simplification. Global counts remain separate from viewport locations."
+        },
+        {
+          "build": 64,
+          "sourceFingerprint": "311f0b0420e0b063dd40c6169d95c09ab3e91bd28b9621eb6947fb12ff52894d",
+          "record": "Docs/Evidence/Cloud-ReciprocalDomains.json",
+          "scope": "Real domain truth table and guarded source replay through the CLI and MCP. See the actual returned expressions and evaluations."
         }
       ]
     },
@@ -7483,19 +7525,19 @@
     "branch": "codex/cloud-computation-20261231",
     "restoredCommit": "1d0745ae81c70933db1561661dfa92bdc8ed5745",
     "continuation": "Docs/DevelopmentProgress.md",
-    "validation": "Integrated fcd7c08 from the parallel native-diagnostics branch and added reproducible generation for every new boundary. Both rebuilt helpers passed all 124 matrix range, 97 matrix operation and 16 linear algebra cases. The focused Linux XCTest run passed 27/27. The smallest subnormal solution was preserved, impossible projections returned explicit range errors and an inconsistent system was classified before projection.",
+    "validation": "The structural real-domain inspector retains the two branches of reciprocal inverse trig functions, hyperbolic restrictions and the parity and sign of integer root indices. CLI and MCP each re-evaluated the returned predicates at 15 points for 17 sources. Results improved from 155/255 to 255/255. All 14 focused Linux XCTest, 63 graph contacts, 68 scope cases and 26 scope round trips passed.",
     "verificationRecord": "Docs/OfflineContinuation-2026-12-31.md",
     "previousImplementationCommit": "1e97c96009098713cdb685c8a74220401dfb4e3d",
-    "implementationParent": "25c7e1941378c9cb940e695106303ca8ba433614",
+    "implementationParent": "80aa6074a5709193339d6898ff1d50968d40ec8e",
     "previousReferenceResults": "Docs/Evidence/Build60-ReferenceResults.json",
     "previousCI": "https://github.com/airanluo-dot/Axiom/actions/runs/52914142268",
     "previousCIResults": "Docs/Evidence/Cloud-build64-Results.json",
     "ciStatus": "This local source has no Mac or physical acceptance yet. Read the latest source-specific links in Docs/DevelopmentProgress.md.",
-    "sourceFingerprint": "3dc62768e545a1440c7773fb66319c77770fa137675c8cb7142df07f81003579",
+    "sourceFingerprint": "311f0b0420e0b063dd40c6169d95c09ab3e91bd28b9621eb6947fb12ff52894d",
     "previousNativeCIResults": "Docs/Evidence/Cloud-PR2-bb99ec8.json",
     "lastCompleteSharedSourceFingerprint": "3c3be67526a7afe257021f790b0a1daadfc85eea998a93c502ce55f39af0476d",
     "lastCompleteSharedReferenceResults": "Docs/Evidence/Cloud-build64-Results.json",
-    "moduleReferenceResults": "Docs/Evidence/Cloud-MatrixBoundary.json",
+    "moduleReferenceResults": "Docs/Evidence/Cloud-ReciprocalDomains.json",
     "conicReferenceResults": "Docs/Evidence/Build60-Conic-Results.json",
     "normalReferenceResults": "Docs/Evidence/Build60-Normal-Results.json",
     "mergedSource": "96335ec31ce591e10ecea9202fe3fff6de7fe828",

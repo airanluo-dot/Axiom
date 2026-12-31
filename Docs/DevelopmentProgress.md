@@ -1,5 +1,21 @@
 # Axiom development continuation
 
+## ReciprocalDomains on `codex/cloud-computation-20261231`, build 64
+
+Parent `80aa6074a5709193339d6898ff1d50968d40ec8e`. The source fingerprint is
+`311f0b0420e0b063dd40c6169d95c09ab3e91bd28b9621eb6947fb12ff52894d`. [Results and commands](Evidence/Cloud-ReciprocalDomains.json)
+and [raw outputs](Evidence/Cloud-ReciprocalDomains.zip) are from Linux before the push.
+
+The structural real-domain inspector retains the two branches of reciprocal inverse trig functions, hyperbolic restrictions and the parity and sign of integer root indices. CLI and MCP each re-evaluated the returned predicates at 15 points for 17 sources. Results improved from 155/255 to 255/255. All 14 focused Linux XCTest, 63 graph contacts, 68 scope cases and 26 scope round trips passed.
+
+Use the [truth-table verifier](../script/test_reciprocal_domain_reference.py)
+for reproduction. Dynamic and noninteger root branches remain subject to
+the actual evaluator. The full domain of an expression with complex
+intermediates is not inferred from real-operation conditions. Next derive
+one-sided limits and extrema for supported affine elementary arguments.
+The independent [Mac run](https://github.com/airanluo-dot/Axiom/actions/runs/52914142268/job/163818420291)
+still covers the earlier 3e569da tree only.
+
 ## MatrixBoundary on `codex/cloud-computation-20261231`, build 64
 
 Parent `25c7e1941378c9cb940e695106303ca8ba433614`. The source fingerprint is
