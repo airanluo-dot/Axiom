@@ -1,0 +1,80 @@
+name: Native rational integration diagnostics
+on:
+  push:
+    branches: [codex/cloud-rational-native-20261231]
+    paths:
+      - '.github/workflows/rational-native.yml'
+      - 'script/diagnose_rational_integration.py'
+      - 'script/test_rational_partial_fractions_reference.py'
+      - 'script/test_polynomial_factor_reference.py'
+      - 'Sources/**'
+permissions:
+  contents: read
+jobs:
+  actual-helpers:
+    runs-on: xcode-27
+    timeout-minutes: 55
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: .native-math
+          key: native-math-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('ThirdParty/native-math.lock.json', 'script/build_native_math.py') }}
+      - name: Identify original tools and unchanged mathematical references
+        id: setup
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(uname -m)" = arm64
+          mkdir -p artifacts/rational-native
+          uname -a
+          swift --version
+          ulimit -s
+          python3 script/version.py
+          python3 script/build_native_math.py --check
+          python3 script/verify_swiftmath.py
+          python3 script/test_rational_partial_fractions_reference.py --check-reference
+      - name: Build both debug helpers
+        id: build-debug
+        if: ${{ !cancelled() && steps.setup.outcome == 'success' }}
+        run: |
+          set -euo pipefail
+          swift build -c debug --product axiom
+          swift build -c debug --product axiom-mcp
+      - name: Check both real debug protocols
+        if: ${{ !cancelled() && steps.build-debug.outcome == 'success' }}
+        run: |
+          python3 script/test_rational_partial_fractions_reference.py --binary-dir .build/debug --output artifacts/rational-native/debug/ReferenceResults.json
+      - name: Locate incomplete debug replies and retain any stopped stacks
+        if: ${{ !cancelled() && steps.build-debug.outcome == 'success' }}
+        run: |
+          python3 script/diagnose_rational_integration.py --binary-dir .build/debug --receipt artifacts/rational-native/debug/ReferenceResults.json --output artifacts/rational-native/debug/diagnostic
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: Axiom-rational-debug-${{ github.sha }}
+          path: artifacts/rational-native/debug/
+          if-no-files-found: warn
+          retention-days: 14
+      - name: Build both release helpers
+        id: build-release
+        if: ${{ !cancelled() && steps.setup.outcome == 'success' }}
+        run: |
+          set -euo pipefail
+          swift build -c release --product axiom
+          swift build -c release --product axiom-mcp
+      - name: Check both real release protocols
+        if: ${{ !cancelled() && steps.build-release.outcome == 'success' }}
+        run: |
+          python3 script/test_rational_partial_fractions_reference.py --binary-dir .build/release --output artifacts/rational-native/release/ReferenceResults.json
+      - name: Locate incomplete release replies and retain any stopped stacks
+        if: ${{ !cancelled() && steps.build-release.outcome == 'success' }}
+        run: |
+          python3 script/diagnose_rational_integration.py --binary-dir .build/release --receipt artifacts/rational-native/release/ReferenceResults.json --output artifacts/rational-native/release/diagnostic
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: Axiom-rational-release-${{ github.sha }}
+          path: artifacts/rational-native/release/
+          if-no-files-found: warn
+          retention-days: 14

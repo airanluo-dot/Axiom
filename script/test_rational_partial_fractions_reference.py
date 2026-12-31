@@ -148,11 +148,18 @@ def real_decimal(output):
     raise ValueError('The actual evaluator did not return a real scalar')
 
 
-def protocol_check(binary, protocol, document):
+def protocol_check(binary, protocol, document, transcripts):
+    # Capture the wire bytes before parsing or validating their count.
+    # A crash, partial line or malformed reply must survive a raised error.
+    def batch(stage, jobs):
+        def retain(record):
+            transcripts[stage] = dict(record, requestIDs=[item['id'] for item in jobs])
+        replies, _, issues = invoke(binary, protocol, jobs, observe=retain)
+        return replies, issues
+
     cases, reference = document['cases'], document['reference']
     initial = [{'id': case['id'], 'request': request(case, 'integrate', case['source'])} for case in cases]
-    replies, transcript, transport = invoke(binary, protocol, initial)
-    transcripts = {'integrate': transcript}
+    replies, transport = batch('integrate', initial)
     records, derivatives = {}, []
     for case in cases:
         raw, output, error, issues = replies[case['id']]
@@ -178,8 +185,7 @@ def protocol_check(binary, protocol, document):
         derivatives.append({'id': case['id'] + '/differentiate', 'caseID': case['id'],
                             'request': request(case, 'differentiate', source)})
     if derivatives:
-        replies, transcript, issues = invoke(binary, protocol, derivatives)
-        transcripts['differentiateReturnedPrimitive'] = transcript
+        replies, issues = batch('differentiateReturnedPrimitive', derivatives)
         transport += issues
         for item in derivatives:
             raw, output, error, issues = replies[item['id']]
@@ -210,8 +216,7 @@ def protocol_check(binary, protocol, document):
                     'kind': kind, 'point': point, 'excluded': True,
                     'request': request(case, 'evaluate', source, point=point)})
     if evaluations:
-        replies, transcript, issues = invoke(binary, protocol, evaluations)
-        transcripts['evaluateReturnedExpressions'] = transcript
+        replies, issues = batch('evaluateReturnedExpressions', evaluations)
         transport += issues
         by_id = {case['id']: case for case in cases}
         for item in evaluations:
@@ -255,7 +260,7 @@ def protocol_check(binary, protocol, document):
                 if not correct:
                     entry['issues'].append('Actual primitive increment differs from the independent component integral')
         entry['passed'] = not entry['issues']
-    return records, transcripts, transport, len(initial) + len(derivatives) + len(evaluations)
+    return records, transport, len(initial) + len(derivatives) + len(evaluations)
 
 
 def main():
@@ -296,14 +301,25 @@ def main():
             raise ValueError('The actual helper does not report the locked mature rational polynomial backend')
         protocols = {}
         for protocol in ('CLI', 'MCP'):
-            records, transcripts, issues, count = protocol_check(binary, protocol, document)
-            protocols[protocol] = records
-            receipt['transcripts'][protocol] = transcripts
-            receipt['verificationIssues'] += issues
-            receipt['requestCounts'][protocol] = count
+            transcripts = receipt['transcripts'][protocol] = {}
+            try:
+                records, issues, count = protocol_check(binary, protocol, document, transcripts)
+                protocols[protocol] = records
+                receipt['verificationIssues'] += issues
+                receipt['requestCounts'][protocol] = count
+            except (ValueError, KeyError, IndexError, TypeError, ArithmeticError, OSError) as failure:
+                stage = next(reversed(transcripts), 'before-first-batch')
+                last = transcripts.get(stage, {})
+                problem = f"{protocol} {stage} exited {last.get('exitCode')}: {failure}"
+                receipt['verificationIssues'].append(problem)
+                receipt['requestCounts'][protocol] = sum(len(x['requestIDs']) for x in transcripts.values())
+                protocols[protocol] = {
+                    case['id']: {'passed': False, 'status': 'unverified', 'issues': [problem], 'observed': {}}
+                    for case in document['cases']
+                }
         for case in document['cases']:
             a, b = protocols['CLI'][case['id']], protocols['MCP'][case['id']]
-            if a['observed'] != b['observed']:
+            if a.get('status') != 'unverified' and b.get('status') != 'unverified' and a['observed'] != b['observed']:
                 b['issues'].append('CLI and MCP returned different mathematical observations')
                 b['passed'] = False
             receipt['results'].append({'id': case['id'], 'reference': case, 'CLI': a, 'MCP': b})
