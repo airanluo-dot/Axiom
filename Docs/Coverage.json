@@ -6265,6 +6265,12 @@
           "sourceFingerprint": "b5564b7eb55a7b7ef80cf383d6d91dc64465009f8ced7d845d6fc200c6138f27",
           "record": "Docs/Evidence/Cloud-NaturalContext65.json",
           "scope": "Bilingual previews and execution, explicit variables and document functions. No unrestricted language understanding claim."
+        },
+        {
+          "build": 65,
+          "sourceFingerprint": "d34029136562764619e714be79cb6f01b3fc95bc964791df4061380c9fd3d2c8",
+          "record": "Docs/Evidence/Cloud-NaturalHistory65.json",
+          "scope": "Both CLI and MCP and two independent source snapshots, with unchanged fixture hash."
         }
       ]
     },
@@ -8967,19 +8973,19 @@
     "branch": "codex/cloud-computation-20261231",
     "restoredCommit": "1d0745ae81c70933db1561661dfa92bdc8ed5745",
     "continuation": "Docs/DevelopmentProgress.md",
-    "validation": "The four added complex branch checks initially returned positive pi when the selected coordinate was negative zero. Shared segment interpolation now keeps endpoint and constant-axis signs without relabeling exact coordinates. Both interfaces passed 22/22 linear, 17/17 constraint, 20/20 range, 152/152 planar, 99/99 spatial and all arc checks. Linux passed 269 XCTest and four Swift Testing methods. The separate complex elementary set retained 140/140 through the ABI and both helpers.",
+    "validation": "Verified identical fixed natural inputs on both independent CI sources. The original two failures in 78cabcc reached 9/9 on ecc0a4c and this combined Linux checkout, per interface. The retained CI reports are separate from local evidence.",
     "verificationRecord": "Docs/OfflineContinuation-2026-12-31.md",
     "previousImplementationCommit": "1e97c96009098713cdb685c8a74220401dfb4e3d",
-    "implementationParent": "8a414ba48964fc77aeb4e322e8bfae75d593cf0a",
+    "implementationParent": "6f48bda038c554bf85d50863301400a28de3a7c6",
     "previousReferenceResults": "Docs/Evidence/Build60-ReferenceResults.json",
     "previousCI": "https://github.com/airanluo-dot/Axiom/actions/runs/52914142268",
     "previousCIResults": "Docs/Evidence/Cloud-Build64-Native.json",
     "ciStatus": "This local source has no Mac or physical acceptance yet. Read the latest source-specific links in Docs/DevelopmentProgress.md.",
-    "sourceFingerprint": "4d4beedfb1f540ed4d3ac960ec0f1d4ab7627094906e4f8aa60757bb6918e985",
+    "sourceFingerprint": "d34029136562764619e714be79cb6f01b3fc95bc964791df4061380c9fd3d2c8",
     "previousNativeCIResults": "Docs/Evidence/Cloud-Build64-Native.json",
     "lastCompleteSharedSourceFingerprint": "3c3be67526a7afe257021f790b0a1daadfc85eea998a93c502ce55f39af0476d",
     "lastCompleteSharedReferenceResults": "Docs/Evidence/Cloud-build64-Results.json",
-    "moduleReferenceResults": "Docs/Evidence/Cloud-GliderZeroSigns65.json",
+    "moduleReferenceResults": "Docs/Evidence/Cloud-NaturalHistory65.json",
     "conicReferenceResults": "Docs/Evidence/Build60-Conic-Results.json",
     "normalReferenceResults": "Docs/Evidence/Build60-Normal-Results.json",
     "mergedSource": "92d1709695eb16faadb61fb6d9ad1d68a7c61653",

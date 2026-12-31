@@ -1,5 +1,15 @@
 # Axiom development continuation
 
+## NaturalHistory65 on `codex/cloud-computation-20261231`, build 65
+
+Parent `6f48bda038c554bf85d50863301400a28de3a7c6`. The source fingerprint is
+`d34029136562764619e714be79cb6f01b3fc95bc964791df4061380c9fd3d2c8`. [Results and commands](Evidence/Cloud-NaturalHistory65.json)
+and [raw outputs](Evidence/Cloud-NaturalHistory65.zip) are from Linux before the push.
+
+Verified identical fixed natural inputs on both independent CI sources. The original two failures in 78cabcc reached 9/9 on ecc0a4c and this combined Linux checkout, per interface. The retained CI reports are separate from local evidence.
+
+See [the original and current evidence](NaturalPrecisionContext.md). Next preserve the remaining focused checks and integrate native SVG rendering.
+
 ## GliderZeroSigns65 on `codex/cloud-computation-20261231`, build 65
 
 Parent `8a414ba48964fc77aeb4e322e8bfae75d593cf0a`. The source fingerprint is

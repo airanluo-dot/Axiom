@@ -41,6 +41,63 @@ jobs:
         with:
           path: .native-math
           key: native-math-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('ThirdParty/native-math.lock.json', 'script/build_native_math.py') }}
+      - name: Verify the retained cloud result against its original archive
+        run: |
+          python3 - <<'PY'
+          import hashlib, json, zipfile, xml.etree.ElementTree as ET
+          from pathlib import Path
+          base = Path('Docs/Evidence')
+          evidence = json.loads((base/'Cloud-NaturalContext65.json').read_text())
+          archive_path = Path(evidence['archive']['path'])
+          data = archive_path.read_bytes()
+          if len(data) != evidence['archive']['bytes'] or hashlib.sha256(data).hexdigest() != evidence['archive']['sha256']:
+              raise SystemExit('Historical native-context archive identity changed')
+          with zipfile.ZipFile(archive_path) as archive:
+              names = archive.namelist()
+              if len(names) != len(set(names)):
+                  raise SystemExit('Historical archive repeats a file name')
+              for item in evidence['files']:
+                  raw = archive.read(item['path'])
+                  if len(raw) != item['bytes'] or hashlib.sha256(raw).hexdigest() != item['sha256']:
+                      raise SystemExit('Historical artifact bytes differ: '+item['path'])
+              before = json.loads(archive.read('logs/natural-before.json'))
+              after = json.loads(archive.read('artifacts/natural-precision/ReferenceResults.json'))
+              fixture = json.loads(Path('Docs/ValidationCases/NaturalPrecisionContext.json').read_text())
+              cases = fixture['cases']
+              ids = [case['id'] for case in cases]
+              for receipt, count, passed in [(before,7,False),(after,9,True)]:
+                  if receipt['caseCount'] != 9 or receipt['cliPassed'] != count or receipt['mcpPassed'] != count or receipt['passed'] is not passed:
+                      raise SystemExit('Historical natural reference totals differ')
+                  if [row['id'] for row in receipt['results']] != ids:
+                      raise SystemExit('The original nine inputs were replaced')
+                  for row, case in zip(receipt['results'],cases):
+                      if any(row.get(key) != case.get(key) for key in ('id','operation','arguments','expected')):
+                          raise SystemExit('A historical fixed input or expectation changed')
+                  if receipt['nativeUIExecuted'] is not False or receipt['verificationIssues']:
+                      raise SystemExit('Historical receipt has invalid provenance')
+              if after['sourceFingerprint'] != evidence['sourceFingerprint']:
+                  raise SystemExit('Historical successful source fingerprint differs')
+              expected_failed = ['integral-document-digits50','solve-document-digits50']
+              if before['failedCases'] != expected_failed or after['failedCases']:
+                  raise SystemExit('Historical failure identities differ')
+              counts = {}
+              for path, expected in [('artifacts/natural-final.xml',185),('artifacts/natural-final-swift-testing.xml',2)]:
+                  xml = ET.fromstring(archive.read(path))
+                  tests = xml.findall('.//testcase')
+                  if len(tests) != expected or any(case.find(tag) is not None for case in tests for tag in ('failure','error','skipped')):
+                      raise SystemExit('Historical actual test cases differ: '+path)
+                  counts[path] = len(tests)
+          record = {'archive':evidence['archive'], 'verifiedFiles':len(evidence['files']),
+                    'before':{'cliPassed':before['cliPassed'],'mcpPassed':before['mcpPassed'],'caseCount':9},
+                    'after':{'cliPassed':after['cliPassed'],'mcpPassed':after['mcpPassed'],'caseCount':9},
+                    'sourceFingerprint':after['sourceFingerprint'],'xmlCases':counts,
+                    'nativeUIExecuted':False,
+                    'scope':'Readback of saved pre-push evidence only; not a new execution of its 185 and 2 tests'}
+          output = Path('artifacts/natural-precision/CloudEvidenceReadback.json')
+          output.parent.mkdir(parents=True,exist_ok=True)
+          output.write_text(json.dumps(record,indent=2)+'\n')
+          print('AXIOM_NATURAL_ARCHIVE_READBACK '+json.dumps(record,separators=(',',':')))
+          PY
       - name: Check the reference script syntax
         run: python3 -m py_compile script/test_natural_precision_reference.py
       - name: Check the existing locked arithmetic and formula dependencies
@@ -69,6 +126,7 @@ jobs:
           original = {
               'AxiomAutomationTests.NaturalContextTests': 3,
               'AxiomAutomationTests.NaturalGrammarTests': 6,
+              'AxiomAutomationTests.NaturalPrecisionContextTests': 5,
           }
           for name, expected in original.items():
               selected = [case for case in cases if case.get('classname') == name]
