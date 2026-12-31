@@ -1,0 +1,184 @@
+{
+  "schemaVersion": 1,
+  "sourceCommit": "be268eed08f0fd230670f5ff0f08ca8164519e47",
+  "sourceFingerprint": "602598873270c5cbf6849edc34c91e9843c0dd5d94f339576952cc278c23b9cb",
+  "sourceWorktreeChanges": [],
+  "runID": 52966177405,
+  "macJobID": 163990819475,
+  "gateJobID": 163990702810,
+  "origin": "https://github.com/airanluo-dot/Axiom/actions/runs/52966177405/job/163990819475",
+  "nativeExecution": true,
+  "passed": false,
+  "physicalMacAcceptance": "not-run",
+  "requirementAcceptance": "pending for all original 358 IDs",
+  "platform": {
+    "system": "Darwin",
+    "machine": "arm64",
+    "platform": "macOS-27.0.1-arm64-arm-64bit-Mach-O",
+    "macos": "27.0.1",
+    "xcode": "Xcode 27.1\nBuild version 27A9275",
+    "sdk": "27.0"
+  },
+  "actualTestMethods": [
+    {
+      "testIdentifier": "NativePointReadoutTests/testHostedPointReadoutCopiesAdvertisedNativeSelectionTypes()",
+      "status": "Passed",
+      "seconds": 0.21
+    },
+    {
+      "testIdentifier": "NativePointReadoutTests/testHostedPointReadoutHasNativeAXLabelValueAndSelectableCoordinates()",
+      "status": "Failed",
+      "seconds": 0.561
+    },
+    {
+      "testIdentifier": "NativePointReadoutTests/testHostedPointReadoutPreservesUpdatedNamesSignedZeroAndFullPrecision()",
+      "status": "Failed",
+      "seconds": 0.146
+    }
+  ],
+  "testMethodsRun": 3,
+  "testMethodsPassed": 1,
+  "testMethodsFailed": 2,
+  "assertionFailures": 96,
+  "unexpectedFailures": 0,
+  "sourceOfMethodCounts": "Original Test Case lines and Executed 3 tests summary in complete original decoded job log; raw xcresult summary remains in original artifact.",
+  "observations": {
+    "records": 42,
+    "processIDs": [
+      7557
+    ],
+    "bundleIDs": [
+      "io.github.airanluo-dot.Axiom"
+    ],
+    "bundlePaths": [
+      "/Users/runner/work/Axiom/Axiom/artifacts/native-component-host/DerivedData/Build/Products/Debug/Axiom.app"
+    ],
+    "runtimeCount": 9,
+    "windowCreated": 3,
+    "runtimeValues": {
+      "applicationRunning": [
+        true
+      ],
+      "applicationActive": [
+        true
+      ],
+      "windowKey": [
+        true
+      ],
+      "windowVisible": [
+        true
+      ],
+      "windowOcclusionVisible": [
+        false
+      ],
+      "hostAXChildren": [
+        0
+      ],
+      "windowAXChildren": [
+        5
+      ]
+    },
+    "axCount": 32,
+    "axStages": [
+      "initial-0",
+      "initial-1",
+      "initial-10",
+      "initial-11",
+      "initial-12",
+      "initial-13",
+      "initial-14",
+      "initial-15",
+      "initial-2",
+      "initial-3",
+      "initial-4",
+      "initial-5",
+      "initial-6",
+      "initial-7",
+      "initial-8",
+      "initial-9",
+      "updated-0",
+      "updated-1",
+      "updated-10",
+      "updated-11",
+      "updated-12",
+      "updated-13",
+      "updated-14",
+      "updated-15",
+      "updated-2",
+      "updated-3",
+      "updated-4",
+      "updated-5",
+      "updated-6",
+      "updated-7",
+      "updated-8",
+      "updated-9"
+    ],
+    "readoutCounts": [
+      0
+    ],
+    "visitedCounts": [
+      6
+    ],
+    "selection": [
+      {
+        "stage": "advertised-native-selection",
+        "writeSucceeded": true,
+        "standardString": "(1, 2)",
+        "stringObjects": [
+          "(1, 2)"
+        ],
+        "advertisedTypes": [
+          "NSStringPboardType"
+        ]
+      }
+    ]
+  },
+  "verificationIssues": [
+    "Actual app-hosted XCTest execution failed",
+    "Actual xcresult summary: Hosted XCTest summary did not pass",
+    "Actual xcresult tests: An actual hosted test identity or result differs: NativePointReadoutTests/testHostedPointReadoutHasNativeAXLabelValueAndSelectableCoordinates()",
+    "Actual app-hosted observations: The real hosted AX tree did not retain all coordinate readouts"
+  ],
+  "evidence": {
+    "jobLog": {
+      "path": "Docs/Evidence/NativeComponentHost-Mac-be268ee.log",
+      "characters": 431666,
+      "utf8Bytes": 432640,
+      "provenance": "Complete decoded original GitHub job log as returned by GitHub connector; no lines filtered."
+    },
+    "results": {
+      "path": "Docs/Evidence/NativeComponentHost-Results-be268ee.json",
+      "bytes": 19071,
+      "provenance": "Original Results.json text recovered from timestamp-stripped, delimited CI log output; not independently re-downloaded from artifact."
+    },
+    "probes": {
+      "path": "Docs/Evidence/NativeComponentHost-Probes-be268ee.json",
+      "bytes": 61325,
+      "provenance": "Original ProbeObservations.json text recovered from timestamp-stripped, delimited CI log output, with per-original-file bytes and hashes; raw per-process files have not yet been re-downloaded."
+    },
+    "artifacts": [
+      {
+        "id": 18330631153,
+        "name": "Axiom-native-component-gates-be268eed08f0fd230670f5ff0f08ca8164519e47",
+        "sizeBytes": 1542,
+        "publishedDigest": "sha256:d8c153877c9021efdbeda1329af0dffcf09446cb53b1fa22e8773389323027d2",
+        "independentlyDownloadedAndVerified": false,
+        "originalSourceCommit": "be268eed08f0fd230670f5ff0f08ca8164519e47"
+      },
+      {
+        "id": 18330433558,
+        "name": "Axiom-native-component-host-be268eed08f0fd230670f5ff0f08ca8164519e47",
+        "sizeBytes": 115196636,
+        "publishedDigest": "sha256:2e22a81c078bc97d15d0fb0e0ab760fbd33a7ea26edbc6628acefbbb77416c02",
+        "independentlyDownloadedAndVerified": false,
+        "originalSourceCommit": "be268eed08f0fd230670f5ff0f08ca8164519e47"
+      }
+    ]
+  },
+  "limits": [
+    "The true app host and clipboard execution do not satisfy the two failed accessibility-tree methods.",
+    "The original SwiftPM component gates and every original XCTest method/assertion remain enabled.",
+    "No private accessibility flags, synthetic readouts, or NSView-subtree substitution were used.",
+    "The 115196636-byte original xcresult ZIP has not been independently downloaded or verified; its published digest is metadata only."
+  ]
+}
