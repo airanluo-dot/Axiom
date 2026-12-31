@@ -1,5 +1,15 @@
 # Axiom development continuation
 
+## GaussianDeterminant68 on `codex/cloud-computation-20261231`, build 68
+
+Parent `5cbb7d3a7f6a510e6425cba36ab3851478cffd45`. The source fingerprint is
+`c47079a9bddb1361d88c4a6e7cb0f39ffff0d5b5cc0d31501f2f9f11d606b424`. [Results and commands](Evidence/Cloud-GaussianDeterminant68.json)
+and [raw outputs](Evidence/Cloud-GaussianDeterminant68.zip) are from Linux before the push.
+
+The determinant of a dense complex matrix now uses FLINT fraction-free elimination over Gaussian integers after clearing denominators row by row. Real fractions and stored component bits are retained until the final projection. Triangular input takes an exact diagonal product. The 27 cases improved from 3/27 to 27/27 per interface. Passed 31 focused XCTest, 20 direct native checks including failure/size controls and 97 matrix operations, 124 matrix range, 20 small eigen and 36 scalar complex cases per helper. Inverse is a separate failing baseline at this commit.
+
+Original inputs and tolerances are unchanged. Keep the real matrix paths and the existing rejection of unsupported complex eigensystems. Next verify the fixed 32 inverse cases and the existing 19 matrix regressions, then run the combined source on the Mac.
+
 ## PortableArchive68 on `codex/cloud-computation-20261231`, build 68
 
 Parent `a69bcfdc99dcaf49ec16880004b7a2e6daa4f4a3`. The source fingerprint is

@@ -1,0 +1,147 @@
+{
+  "schemaVersion": 1,
+  "recordedUTC": "2026-12-31T13:31:52.064958+00:00",
+  "version": {
+    "major": 0,
+    "minor": 1,
+    "patch": 0,
+    "prerelease": [
+      "beta",
+      "1"
+    ],
+    "build": 68,
+    "product": "Axiom",
+    "marketing": "0.1.0",
+    "semver": "0.1.0-beta.1",
+    "tag": "v0.1.0-beta.1",
+    "title": "Axiom 0.1.0 Beta 1",
+    "channel": "beta"
+  },
+  "branch": "codex/cloud-computation-20261231",
+  "parentCommit": "5cbb7d3a7f6a510e6425cba36ab3851478cffd45",
+  "sourceFingerprint": "c47079a9bddb1361d88c4a6e7cb0f39ffff0d5b5cc0d31501f2f9f11d606b424",
+  "platform": "Linux x86_64",
+  "swift": "Swift version 6.2 (swift-6.2-RELEASE)\nTarget: x86_64-unknown-linux-gnu",
+  "commands": [
+    "swift test --parallel --filter 'GaussianDeterminantTests|MatrixBridgeTests|MatrixExpressionTests|MatrixRangeReplayTests|SmallEigenTests|MathMatrixTests|MatrixInputTests|MatrixExpressionOperationTests' --xunit-output artifacts/gaussian68.xml",
+    "swift build --product axiom",
+    "swift build --product axiom-mcp",
+    "python3 script/test_native_math.py",
+    "python3 script/test_complex_determinant_reference.py",
+    "python3 script/test_matrix_operations_reference.py",
+    "python3 script/test_matrix_range_reference.py",
+    "python3 script/test_small_eigen_reference.py",
+    "python3 script/test_complex_arithmetic_reference.py",
+    "python3 script/test_interfaces.py",
+    "clang++ and g++ -std=c++17 -Wall -Wextra -Werror -fsyntax-only on the bridge",
+    "python3 script/test_complex_matrix_inverse_reference.py --check-reference",
+    "python3 script/test_complex_matrix_inverse_reference.py --output <baseline>"
+  ],
+  "summary": "The determinant of a dense complex matrix now uses FLINT fraction-free elimination over Gaussian integers after clearing denominators row by row. Real fractions and stored component bits are retained until the final projection. Triangular input takes an exact diagonal product. The 27 cases improved from 3/27 to 27/27 per interface. Passed 31 focused XCTest, 20 direct native checks including failure/size controls and 97 matrix operations, 124 matrix range, 20 small eigen and 36 scalar complex cases per helper. Inverse is a separate failing baseline at this commit.",
+  "details": {
+    "backend": "gr_mat_det_fflu",
+    "loadedLibrarySHA256": "093869a383d58da930454b2172841ac3501fbe5abc16c1637fce753577e333ec",
+    "testCorrections": [
+      "The first hand calculation on a new three-by-three example missed its first row cofactors. Independent expansion gives -i - i - 2i = -4i. The original failure is retained.",
+      "The first size probe used 10^2466 which has exactly 8192 bits. Both 2^8192-1 and 2^8192 now explicitly check the two sides of the original bound."
+    ]
+  },
+  "nativeUIExecuted": false,
+  "releaseAcceptance": "pending",
+  "requirements": {
+    "MAT-007": "Dense and triangular determinants, including complex singularity, signed scalar zero, mixed rational cells, concurrent calls, size limits and cancellation of intermediate values larger than binary64.",
+    "MAT-008": "Reproduced 10 failures among 30 methods and 7/32 CLI and MCP inverse cases before implementing a separate inverse path."
+  },
+  "files": [
+    {
+      "path": "logs/before-det.json",
+      "bytes": 122176,
+      "sha256": "3fd102da2752e09a33ae0f55bd4b482f16a85ec394ea75088913b200e4c82e83"
+    },
+    {
+      "path": "logs/before-tests.log",
+      "bytes": 16229,
+      "sha256": "3fbcfd828313e74c078c395eef98b17dca5e1daa0d2e03fde718c9621edc1e23"
+    },
+    {
+      "path": "logs/before-inverse.json",
+      "bytes": 133314,
+      "sha256": "a14d3e0646ec4f4cea58959934973ea24a6c4c71117f73793ab7e79f447e211a"
+    },
+    {
+      "path": "logs/before.xml.orig",
+      "bytes": 5339,
+      "sha256": "cc103a406f673e6a9a849f6b8a394af8840cf41ed3723aefe82f7d17e9d33a32"
+    },
+    {
+      "path": "logs/gaussian-pre.log",
+      "bytes": 29212,
+      "sha256": "ef53e5bcba59dc1c0afa1af4ba09cd4e53d351eb9bb1138f3cf7031d7f3d2ec2"
+    },
+    {
+      "path": "logs/gaussian-pre.xml.orig",
+      "bytes": 2048,
+      "sha256": "ef7733320e728b2169496555496ec84ce9cf79db0f248b4008d520693682ead8"
+    },
+    {
+      "path": "logs/first-size-control.log",
+      "bytes": 3142,
+      "sha256": "d02473b689999199af765e3c57addd04ae4e26335b531073a8228beb525a77c1"
+    },
+    {
+      "path": "logs/native-gauss.log",
+      "bytes": 5764,
+      "sha256": "9c72ef9b8163ff6a7f301999635145f0f9f26e12fb75447e71336d78affc4bcc"
+    },
+    {
+      "path": "logs/gaussian68-first.log",
+      "bytes": 3815,
+      "sha256": "1c2b78536ad6aa9c62a75e9992322d75f34d6090d361e053029033b7b03a310a"
+    },
+    {
+      "path": "artifacts/gaussian68.xml",
+      "bytes": 5052,
+      "sha256": "042d5b2f4b2aedb08031c0b0d7ce53950817d4ac0f911d42d193feb6034c05f0"
+    },
+    {
+      "path": "artifacts/native-math/IndependentReferenceResults.json",
+      "bytes": 5764,
+      "sha256": "9c72ef9b8163ff6a7f301999635145f0f9f26e12fb75447e71336d78affc4bcc"
+    },
+    {
+      "path": "artifacts/complex-matrix-determinant/ReferenceResults.json",
+      "bytes": 109125,
+      "sha256": "c7af54c053069d8b2aa56fa2749dfb7e2e148ac9d4eb6ec1fa7ded005a5ac069"
+    },
+    {
+      "path": "artifacts/matrix-operations/ReferenceResults.json",
+      "bytes": 519448,
+      "sha256": "2bdb33b5dd86ff5b994ed3edb417ba30d176f18ee55259e33e9b96e4cf873515"
+    },
+    {
+      "path": "artifacts/matrix-range/ReferenceResults.json",
+      "bytes": 313716,
+      "sha256": "58c49df1e10ae8357e5ced6bf9a0cc266399f79feb3e667054cb3b0896460b8c"
+    },
+    {
+      "path": "artifacts/small-eigen/ReferenceResults.json",
+      "bytes": 185404,
+      "sha256": "fbcf74f3a27719eebf28b1fb1400d950c2922872c1c5582a29edd1edcdbf90ce"
+    },
+    {
+      "path": "artifacts/complex/ComplexArithmeticResults.json",
+      "bytes": 75479,
+      "sha256": "3a9668e2b4f94c05eba4aadf11aef86799acc13fbc80afc21dd116cb2e0da16f"
+    },
+    {
+      "path": "artifacts/protocol/InterfaceResults.json",
+      "bytes": 240607,
+      "sha256": "4acde1269597bd23282caaa478d053fba4785805e245c8aa0893fa81801ebb37"
+    }
+  ],
+  "archive": {
+    "path": "Docs/Evidence/Cloud-GaussianDeterminant68.zip",
+    "sha256": "f9efd6e73e5e4699712923f6a7ba1895d54d91c1e3eb1bf56296d93c0a37687c",
+    "bytes": 112985
+  }
+}

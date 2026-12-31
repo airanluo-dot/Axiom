@@ -5761,6 +5761,12 @@
           "sourceFingerprint": "ea0cb7eea5d3e5960374ba2ea11cf809f24dd23d6eb625b50e0e136ae8abe800",
           "record": "Docs/Evidence/Cloud-MatrixRange.json",
           "scope": "30 extreme-unit signed determinants and the tolerance-bound rank tests."
+        },
+        {
+          "build": 68,
+          "sourceFingerprint": "c47079a9bddb1361d88c4a6e7cb0f39ffff0d5b5cc0d31501f2f9f11d606b424",
+          "record": "Docs/Evidence/Cloud-GaussianDeterminant68.json",
+          "scope": "Dense and triangular determinants, including complex singularity, signed scalar zero, mixed rational cells, concurrent calls, size limits and cancellation of intermediate values larger than binary64."
         }
       ]
     },
@@ -5770,7 +5776,7 @@
       "module": "AxiomNumerics",
       "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
       "implementation": "partial",
-      "automatedVerification": "partial_pass",
+      "automatedVerification": "failed",
       "acceptance": "pending",
       "evidence": [
         {
@@ -5790,6 +5796,12 @@
           "sourceFingerprint": "3dc62768e545a1440c7773fb66319c77770fa137675c8cb7142df07f81003579",
           "record": "Docs/Evidence/Cloud-MatrixBoundary.json",
           "scope": "Inverse checks retained, plus scale-boundary controls."
+        },
+        {
+          "build": 68,
+          "sourceFingerprint": "c47079a9bddb1361d88c4a6e7cb0f39ffff0d5b5cc0d31501f2f9f11d606b424",
+          "record": "Docs/Evidence/Cloud-GaussianDeterminant68.json",
+          "scope": "Reproduced 10 failures among 30 methods and 7/32 CLI and MCP inverse cases before implementing a separate inverse path."
         }
       ]
     },
@@ -10382,10 +10394,10 @@
     "build": 68,
     "branch": "codex/cloud-computation-20261231",
     "restoredCommit": "1d0745ae81c70933db1561661dfa92bdc8ed5745",
-    "implementationParent": "a69bcfdc99dcaf49ec16880004b7a2e6daa4f4a3",
+    "implementationParent": "5cbb7d3a7f6a510e6425cba36ab3851478cffd45",
     "continuation": "Docs/DevelopmentProgress.md",
     "verificationRecord": "Docs/Evidence/Cloud-clean68-Results.json",
-    "validation": "Integrated the independent portable evidence profile and actual Xcode component test step. Native builds retain the original app-hosted tests in addition to SwiftPM and user interaction. Long-running native jobs are not superseded automatically. Verified restoration of all three portable records from the real dfcf04b archive, with matching bytes and hashes. Seven source/host verifier controls, 17 temporary cleanup cases, 19 distribution checks and the reference metadata checks passed. The release workflow, trial profile, public notes and all earlier evidence remain unchanged.",
+    "validation": "The determinant of a dense complex matrix now uses FLINT fraction-free elimination over Gaussian integers after clearing denominators row by row. Real fractions and stored component bits are retained until the final projection. Triangular input takes an exact diagonal product. The 27 cases improved from 3/27 to 27/27 per interface. Passed 31 focused XCTest, 20 direct native checks including failure/size controls and 97 matrix operations, 124 matrix range, 20 small eigen and 36 scalar complex cases per helper. Inverse is a separate failing baseline at this commit.",
     "ciStatus": "This local source has no Mac or physical acceptance yet. Read the latest source-specific links in Docs/DevelopmentProgress.md.",
     "sourceIdentity": "Actual sourceCommit and sourceFingerprint are recorded by the executing CI tools; neither is invented before the integration commit.",
     "releaseStatus": "Blocked; all 358 original requirements remain pending final acceptance.",
@@ -10510,8 +10522,8 @@
       "geometryHistoricalRun": "https://github.com/airanluo-dot/Axiom/actions/runs/52938364155",
       "autosaveControlResults": "Docs/Evidence/Cloud-AutosaveControls65.json"
     },
-    "sourceFingerprint": "c91297a066d14c57ede689cd59162a76c13457ad9dd3607815701ca5d7e84905",
-    "moduleReferenceResults": "Docs/Evidence/Cloud-PortableArchive68.json",
+    "sourceFingerprint": "c47079a9bddb1361d88c4a6e7cb0f39ffff0d5b5cc0d31501f2f9f11d606b424",
+    "moduleReferenceResults": "Docs/Evidence/Cloud-GaussianDeterminant68.json",
     "previousCI": "https://github.com/airanluo-dot/Axiom/actions/runs/52966194388",
     "previousCIResults": "Docs/Evidence/Cloud-Native-d47f6f6.json",
     "parallelNativeStatistics": {

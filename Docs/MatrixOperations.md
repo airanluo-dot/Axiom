@@ -105,3 +105,24 @@ They are outside this arithmetic change. Complex elimination, general
 floating-point conditioning, native UI and complete acceptance remain open.
 
 For dimension literals, row and column comprehensions, and editable grid shortcuts, see [matrix input](MatrixInput.md).
+
+## Determinants of complex matrices
+
+`det(matrix([[1,i],[i,1]]))` returns 2. A matrix with a nonreal entry uses
+an exact calculation on the supplied components. Rational real entries stay
+rational. Each finite binary64 component denotes its stored value. The two
+components of the final result are rounded once and the result is marked
+approximate. An unrepresentable nonzero component reports a range error.
+All-rational input still takes the existing exact rational route.
+
+For dense matrices the engine clears denominators separately in each row,
+computes a Gaussian-integer determinant with FLINT 3.6.0
+[`gr_mat_det_fflu`](https://flintlib.org/doc/gr_mat.html#c.gr_mat_det_fflu),
+and restores the product of the row scales before rounding. The dense path
+accepts orders through 128, at most 4 MiB of encoded integer pairs, and at
+most 8,192 bits per cleared component. It limits the sum of row bit heights
+to 131,072 and the product of that sum with the square of the order to
+134,217,728. Larger triangular matrices use the exact diagonal product with
+the existing matrix work limit. Resource failures are reported separately
+from singularity. Use the typed matrix operation for a structured complex
+input or an expression such as `det(matrix([[1/3,i],[i,2/3]]))`.
