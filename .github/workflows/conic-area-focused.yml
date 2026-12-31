@@ -11,6 +11,7 @@ on:
       - 'Tests/AxiomAutomationTests/GeometryBinary64BridgeTests.swift'
       - 'script/test_conic_transform_reference.py'
       - 'script/test_conic_area_reference.py'
+      - 'script/test_conic_area_native.py'
       - 'Docs/ValidationCases/ConicArea.json'
       - 'Docs/ValidationCases/CenteredAffineRange.json'
       - 'script/test_geometry_constraint_residual_reference.py'
@@ -95,11 +96,16 @@ jobs:
       - name: Verify the independent Fraction reference controls
         if: ${{ !cancelled() && steps.dependencies.outcome == 'success' && steps.identity.outcome == 'success' }}
         run: python3 script/test_conic_area_reference.py --self-test
+      - name: Verify the real conic area native ABI and linked images
+        if: ${{ !cancelled() && steps.dependencies.outcome == 'success' && steps.identity.outcome == 'success' }}
+        run: |
+          set -o pipefail
+          python3 script/test_conic_area_native.py 2>&1 | tee artifacts/conic-area/native-reference.log
       - name: Run the unchanged baseline regression inputs
         if: ${{ !cancelled() && steps.dependencies.outcome == 'success' && steps.identity.outcome == 'success' }}
         run: |
           set -o pipefail
-          swift test --parallel --filter 'ConicAreaTests|ConicAreaDocumentTests|ConicAreaOperationTests|CenteredDilationRangeTests|CenteredDilationDocumentRangeTests|CenteredConicRangeTests|AffineZeroOrientationTests|AffineFinalProjectionTests|ConicTransformRangeTests|GeometryTests|ArcGeometryOperationTests' --xunit-output artifacts/conic-area/tests.xml 2>&1 | tee artifacts/conic-area/swift-tests.log
+          swift test --parallel --filter 'ConicAreaTests|ConicAreaDocumentTests|ConicAreaOperationTests|ScientificFunctionTests|CenteredDilationRangeTests|CenteredDilationDocumentRangeTests|CenteredConicRangeTests|AffineZeroOrientationTests|AffineFinalProjectionTests|ConicTransformRangeTests|GeometryTests|ArcGeometryOperationTests' --xunit-output artifacts/conic-area/tests.xml 2>&1 | tee artifacts/conic-area/swift-tests.log
       - name: Build actual CLI and MCP independently of test failures
         id: helpers
         if: ${{ !cancelled() && steps.dependencies.outcome == 'success' && steps.identity.outcome == 'success' }}
@@ -144,7 +150,7 @@ jobs:
           summary = {"schemaVersion": 1, **identity, "nativeUIExecuted": False, "files": []}
           for name in ["tests.xml", "SourceIdentity.json", "ReferenceResults.json",
                        "ConicReferenceResults.json", "PlanarReferenceResults.json",
-                       "ArcReferenceResults.json", "ReferenceControls.json", "CenteredReferenceResults.json"]:
+                       "ArcReferenceResults.json", "ReferenceControls.json", "CenteredReferenceResults.json", "NativeResults.json"]:
               entry, raw = capture(root / name)
               entry["path"] = name
               entry["logEnvelope"] = emit_file(entry, raw, identity)

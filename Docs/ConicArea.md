@@ -62,3 +62,30 @@ planar geometry 152、arc 24 请求及 14 个文档往返在两接口均通过�
 [Before/Summary.json](Evidence/ConicArea/Before/Summary.json) 给出精确方法计数、
 原件 SHA256 与产物元数据；同目录保留完整原日志、XML、源码身份和两接口原始 receipt。
 这些都是本次未修复源码的成绩，不作为后续提交或 Mac 的结果。
+
+## 针对性实现与复测范围
+
+`ConicArea.swift` 使用已有 Rational/GMP 路径精确计算二次型判别式、
+中心和中心处常数。只有正定或负定、非空且非点退化的实椭圆进入面积计算。
+给方程乘任意非零有理比例不改变面积。近似系数按其实际 IEEE 值参与精确累积；
+最终面积仍是近似 real，不把输入或结果改标成精确值。
+
+`GeometryFunctions` 的一般 conic 面积和
+`GeometryMeasurements.area` 的 quadratic 适配器委托同一内核。
+现有 circle、显式 ellipse、多边形、圆弧、相交与变换实现保持原路径。
+
+现有 `axiom_scientific_binary64` 内部新增 pi_sqrt 操作，调用锁定 FLINT/Arb 的
+`arb_sqrt` / `arb_const_pi` / `arb_mul`，把 π√q 整体交给原有两端 MPFR
+nearest-even 投影判据；没有新增 ABI 符号或依赖。库版本与来源仍由
+[原依赖锁](../ThirdParty/native-math.lock.json) 固定。
+中间半轴或平方根不先转换为 binary64；非零最终面积不能表示时明确返回 resource_limit。
+
+资源限制沿用共享精确运算的分子/分母各 100000 位边界，以及既有标量 ABI 的
+200002 字节输入、128 至 32768 位 Arb 工作精度。未获得一致的投影仍报告未收敛，
+不提高容差或返回零。空集、点退化和无界曲线不冒充普通椭圆；
+显式零半径 circle 的既有零面积语义保留。
+
+`script/test_conic_area_native.py` 单独编译实际 Scientific.cpp，执行 15 条
+直接 C ABI/范围/输入控制并核对已加载 GMP、MPFR、FLINT 的真实路径及 SHA256。
+专属 after 还执行原 182 方法及 8 个既有科学函数方法；35 个接口请求和独立参考未改动。
+产品修复提交时复测尚未产生，成功或失败原件将按对应源码另行记录。

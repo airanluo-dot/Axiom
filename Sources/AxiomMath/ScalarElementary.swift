@@ -29,6 +29,12 @@ enum ScalarElementary {
         }
     }
 
+    /// Project the complete geometric area factor without rounding sqrt(q)
+    /// or pi separately. This is internal; it adds no user expression function.
+    static func piTimesSquareRoot(_ square: Rational) throws -> MathValue {
+        .real(try enclosed("pi_sqrt", square))
+    }
+
     /// Two valid logarithms can each underflow before their quotient is formed.
     /// Unary natural, common and binary logs keep the shared MPFR projection.
     static func logarithm(_ value: Rational, base: Rational) throws -> MathValue {

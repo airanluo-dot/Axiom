@@ -114,7 +114,12 @@ AxiomNativeStatus evaluate(arb_t out, std::string_view op, const fmpq_t x,
     }
 
     arb_set_fmpq(a.value, x, bits);
-    if (op == "root") {
+    if (op == "pi_sqrt") {
+        if (sign < 0) return AXIOM_NATIVE_DOMAIN;
+        arb_sqrt(a.value, a.value, bits);
+        arb_const_pi(b.value, bits);
+        arb_mul(out, a.value, b.value, bits);
+    } else if (op == "root") {
         if (!fmpz_is_one(fmpq_denref(parameter)) || fmpq_is_zero(parameter)) return AXIOM_NATIVE_DOMAIN;
         if (fmpq_cmp_si(parameter, -100000) < 0 || fmpq_cmp_si(parameter, 100000) > 0)
             return AXIOM_NATIVE_RESOURCE_LIMIT;
