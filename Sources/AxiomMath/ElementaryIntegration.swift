@@ -196,7 +196,8 @@ private struct IntegrationKernel {
     let primitive: MathExpression
 }
 
-private func integratedPolynomial(_ polynomial: Polynomial, variable: String) throws -> MathExpression {
+// Shared by the elementary rules and the finite partial-fraction fallback.
+func integratedPolynomial(_ polynomial: Polynomial, variable: String) throws -> MathExpression {
     var coefficients = [Rational(0)]
     for (degree, coefficient) in polynomial.coefficients.enumerated() {
         coefficients.append(try coefficient.divided(by: Rational(Int64(degree + 1))))

@@ -64,10 +64,23 @@ def main():
         observed = result['xctest']['methods']
         if len(observed) != len(METHODS) or set(observed) != METHODS:
             result['verificationIssues'].append('The nine fixed integration XCTest methods did not all execute')
-        if result['xctest']['count'] != 39:
-            result['verificationIssues'].append('All 30 retained and nine new selected XCTest methods must execute')
+        if result['xctest']['count'] != (41 if result['phase'] == 'after' else 39):
+            result['verificationIssues'].append('All 30 retained, nine original new and any after-only quadratic control methods must execute')
     else:
         result['verificationIssues'].append('Actual XCTest XML is missing')
+    if result['phase'] == 'after':
+        extra = ROOT / 'Tests/AxiomMathTests/RationalPartialFractionQuadraticTests.swift'
+        if not extra.is_file():
+            result['verificationIssues'].append('Additional fixed quadratic-control source is missing')
+        else:
+            result['additionalTestSHA256'] = {str(extra.relative_to(ROOT)): digest(extra)}
+        if xml.is_file():
+            expected = {'testRepeatedRealQuadraticsOnAllThreeComponents',
+                        'testShiftedNonmonicRepeatedQuadraticWithLinearNumerator'}
+            observed = [case.get('name', '') for case in ET.parse(xml).getroot().iter('testcase')
+                        if case.get('classname') == 'AxiomMathTests.RationalPartialFractionQuadraticTests']
+            if len(observed) != 2 or set(observed) != expected:
+                result['verificationIssues'].append('Both additional discriminant/translation controls must execute')
     result['referenceChecks'] = []
     for relative, count in [
         ('artifacts/rational-partial-fractions/ReferenceResults.json', 20),
