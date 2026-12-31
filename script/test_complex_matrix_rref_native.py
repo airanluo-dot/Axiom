@@ -124,7 +124,9 @@ def main():
             result['loadedNativeSymbols'][name] = dict(path=str(actual), sha256=digest(actual))
             if actual != libraries[dependency]:
                 raise RuntimeError('A loaded mathematical symbol escaped the locked installation: ' + name)
-        result['backendVersion'] = ctypes.c_char_p.in_dll(native, 'flint_version').value.decode()
+        # FLINT 3.6.0 declares extern char flint_version[], not a char pointer.
+        version_address = ctypes.addressof(ctypes.c_char.in_dll(native, 'flint_version'))
+        result['backendVersion'] = ctypes.string_at(version_address).decode()
         lock = json.loads((ROOT / 'ThirdParty/native-math.lock.json').read_text())
         expected_version = next(x['version'] for x in lock['libraries'] if x['name'] == 'flint')
         if result['backendVersion'] != expected_version:
