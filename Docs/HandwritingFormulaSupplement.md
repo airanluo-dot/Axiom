@@ -71,6 +71,14 @@ context. Serializing a default AST could change `a(x)` into multiplication or
 change explicit `\sqrt{x}` into an overridable `sqrt(x)` call. No expression is
 evaluated during recognition. Every candidate keeps `requiresCorrection:true`.
 
+The recorded existing CLI counterexample is retained in
+[Build58-FormulaSourceContext.json](Evidence/Build58-FormulaSourceContext.json):
+with a user definition `sqrt(x)=x+10`, the original `\sqrt{4}` evaluates to exact
+2 while the rewritten `sqrt(4)` evaluates to exact 14. The record identifies the
+retained binary by checksum and distinguishes its declared Build 58 source
+from the source checkout under review. It is parser/context evidence only;
+native recognition was not run by that read-only check.
+
 The model supplies no character rectangles. Its candidate therefore has empty
 `sourceTokenIDs` and `sourceObservationIndices`, retains the original drawing's
 stroke IDs, and highlights the whole native ink bounds in the existing layout
@@ -126,3 +134,9 @@ reference mathematics after inference, never in recognition arguments.
 The process-isolation diagnostic also records supplementary status/source and
 PencilKit's actual whole/group text fields separately. A process exit of zero
 remains process-completion evidence, not handwriting accuracy.
+
+The bundle verifier captures image-exchange, per-image validation and printed
+mathematics errors independently. A failing image or protocol no longer stops
+the other protocol or the explicit/default handwriting modes. The final gate
+still requires all original 12 image checks, 20 mathematical checks, two bounded
+incomplete checks, and the two separately counted handwriting paths to pass.

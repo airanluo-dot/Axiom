@@ -316,6 +316,7 @@ def main():
     receipt = {'schemaVersion': 3, 'status': 'not-run', 'startedAt': datetime.now(timezone.utc).isoformat(),
                'system': platform.system(), 'osVersion': platform.mac_ver()[0], 'architecture': platform.machine(),
                'commands': [], 'recognitionChecks': [], 'mathematicalChecks': [],
+               'imageProtocolFailures': [],
                'incompleteChecks': [], 'drawingRecognitionChecks': [], 'drawingMathematicalChecks': [],
                'sharedStrokeRecognitionChecks': [], 'sharedStrokeMathematicalChecks': [], 'sharedStrokeCorrectionChecks': [],
                'sourceBundle': str(args.app.resolve()),
@@ -465,14 +466,24 @@ def main():
                 'path': str(image_paths[budget_case['id']]), 'imageMode': 'formula', 'maxSteps': 1, 'timeoutSeconds': 120}}))
             all_outputs = {}
             for protocol, executable in [('CLI', cli), ('MCP', mcp)]:
-                all_outputs[protocol] = exchange(executable, protocol, recognition_requests, work, expected_version['semver'])
-            for protocol, executable in [('CLI', cli), ('MCP', mcp)]:
-                outputs = all_outputs[protocol]
+                try:
+                    outputs = exchange(executable, protocol, recognition_requests, work, expected_version['semver'])
+                    all_outputs[protocol] = outputs
+                except Exception as error:
+                    receipt['imageProtocolFailures'].append({'protocol': protocol, 'stage': 'image-recognition-exchange',
+                        'error': {'type': type(error).__name__, 'message': str(error), 'traceback': traceback.format_exc()}})
+                    continue
                 mathematical_requests, mathematical_expected = [], {}
                 for case in cases:
                     output = outputs[case['id']]
-                    check = validate_recognition(output, case, lock, lock_hash, vocabulary, configuration)
-                    receipt['recognitionChecks'].append(dict(check, protocol=protocol, caseID=case['id'], result=output))
+                    record = {'protocol': protocol, 'caseID': case['id'], 'result': output, 'passed': False}
+                    receipt['recognitionChecks'].append(record)
+                    try:
+                        check = validate_recognition(output, case, lock, lock_hash, vocabulary, configuration)
+                        record.update(check)
+                    except Exception as error:
+                        record['error'] = {'type': type(error).__name__, 'message': str(error), 'traceback': traceback.format_exc()}
+                        continue
                     if case['reference']['kind'] != 'single-formula':
                         continue
                     raw = output['formula']['rawLaTeX']
@@ -485,22 +496,32 @@ def main():
                         mathematical_requests.append((key, {'operation': 'evaluate', 'arguments': {'expression': raw, 'variables': variables}}))
                         mathematical_expected[key] = ('evaluate', value)
                 partial = outputs['maximum-one-step']
-                partial_check = validate_recognition(partial, budget_case, lock, lock_hash, vocabulary, configuration, incomplete=True)
-                receipt['incompleteChecks'].append(dict(partial_check, protocol=protocol, result=partial,
-                                                       mathematicalEvaluationAttempted=False))
-                results = exchange(executable, protocol, mathematical_requests, work, expected_version['semver'])
-                for key, request in mathematical_requests:
-                    operation, target = mathematical_expected[key]
-                    issues = ([] if results[key] == target else ['Independent printed structure differs']) if operation == 'parse' else check_evaluation(results[key], target)
-                    receipt['mathematicalChecks'].append({'protocol': protocol, 'id': key, 'request': request,
-                        'expected': target, 'result': results[key], 'issues': issues, 'passed': not issues})
-                require(all(item['passed'] for item in receipt['mathematicalChecks']), 'A printed single-formula AST/value check failed')
-            receipt['rawOutputComparison'] = {case['id']: {
-                'rawTextEqualBetweenProtocols': all_outputs['CLI'][case['id']]['formula']['rawLaTeX'] == all_outputs['MCP'][case['id']]['formula']['rawLaTeX'],
-                'tokenIDsEqualBetweenProtocols': all_outputs['CLI'][case['id']]['formula']['tokenIDs'] == all_outputs['MCP'][case['id']]['formula']['tokenIDs']
-            } for case in cases}
-            require(len(receipt['recognitionChecks']) == 12 and len(receipt['incompleteChecks']) == 2 and
-                    len(receipt['mathematicalChecks']) == 20, 'A required packaged recognition or mathematical check was omitted')
+                partial_record = {'protocol': protocol, 'result': partial, 'passed': False, 'mathematicalEvaluationAttempted': False}
+                receipt['incompleteChecks'].append(partial_record)
+                try:
+                    partial_check = validate_recognition(partial, budget_case, lock, lock_hash, vocabulary, configuration, incomplete=True)
+                    partial_record.update(partial_check)
+                except Exception as error:
+                    partial_record['error'] = {'type': type(error).__name__, 'message': str(error), 'traceback': traceback.format_exc()}
+                if mathematical_requests:
+                    try:
+                        results = exchange(executable, protocol, mathematical_requests, work, expected_version['semver'])
+                        for key, request in mathematical_requests:
+                            operation, target = mathematical_expected[key]
+                            issues = ([] if results[key] == target else ['Independent printed structure differs']) if operation == 'parse' else check_evaluation(results[key], target)
+                            receipt['mathematicalChecks'].append({'protocol': protocol, 'id': key, 'request': request,
+                                'expected': target, 'result': results[key], 'issues': issues, 'passed': not issues})
+                    except Exception as error:
+                        receipt['imageProtocolFailures'].append({'protocol': protocol, 'stage': 'image-mathematics-exchange',
+                            'error': {'type': type(error).__name__, 'message': str(error), 'traceback': traceback.format_exc()}})
+            if set(all_outputs) == {'CLI', 'MCP'}:
+                receipt['rawOutputComparison'] = {case['id']: {
+                    'rawTextEqualBetweenProtocols': all_outputs['CLI'][case['id']]['formula']['rawLaTeX'] == all_outputs['MCP'][case['id']]['formula']['rawLaTeX'],
+                    'tokenIDsEqualBetweenProtocols': all_outputs['CLI'][case['id']]['formula']['tokenIDs'] == all_outputs['MCP'][case['id']]['formula']['tokenIDs']
+                } for case in cases if all(isinstance(all_outputs[protocol][case['id']], dict) and
+                        isinstance(all_outputs[protocol][case['id']].get('formula'), dict) and
+                        isinstance(all_outputs[protocol][case['id']]['formula'].get('rawLaTeX'), str) and
+                        isinstance(all_outputs[protocol][case['id']]['formula'].get('tokenIDs'), list) for protocol in ('CLI', 'MCP'))}
             # Preserve the six original image checks above. This is a separate
             # actual drawing operation, with only original pen samples and
             # inference budgets in its input. No expected formula enters it.
@@ -604,6 +625,14 @@ def main():
                     record['passed'] = False
                     record['error'] = {'type': type(error).__name__, 'message': str(error),
                                        'traceback': traceback.format_exc()}
+            # All independent protocols and drawing modes have now run. An
+            # earlier printed-image failure still fails this unchanged gate;
+            # it no longer discards later native handwriting diagnostics.
+            require(not receipt['imageProtocolFailures'] and len(receipt['recognitionChecks']) == 12 and
+                    all(item['passed'] for item in receipt['recognitionChecks']) and
+                    len(receipt['incompleteChecks']) == 2 and all(item['passed'] for item in receipt['incompleteChecks']) and
+                    len(receipt['mathematicalChecks']) == 20 and all(item['passed'] for item in receipt['mathematicalChecks']),
+                    'A required original packaged image recognition/incomplete/mathematical check failed or was omitted')
             require(len(receipt['drawingRecognitionChecks']) == 2 and
                     all(item['passed'] for item in receipt['drawingRecognitionChecks']) and
                     len(receipt['drawingMathematicalChecks']) == 4 and
