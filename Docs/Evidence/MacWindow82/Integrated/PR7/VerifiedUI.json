@@ -1,0 +1,448 @@
+{
+  "selection": {
+    "originalSHA256": "74f78d41487fa552f2eef9ca97489e2225a5e08dfe1fb864f2066c4e0dd234d6",
+    "originalSize": 33901259,
+    "originalID": 18360293670,
+    "selectionRun": 53042354826,
+    "selectionArtifact": 18361217607,
+    "selectionSHA256": "1b87b0d870531c3e8443cec24541e853954f1de311a5de59bba12d1355c28089",
+    "sourceSubsetSHA256": "634845f539f506ac494c0b07c7a8b045c2fb1f4e8a8c05e1677d690da74dac02",
+    "verifiedOriginalMembers": 145,
+    "originalPackets": [
+      {
+        "kind": "student",
+        "key": "attachmentLedger",
+        "sha256": "ab47e3559d69c829fdf3e22541317c0a29fdbe1cbcdc33a5ac1adabd9fa1b3e0",
+        "members": 55
+      },
+      {
+        "kind": "student",
+        "key": "statisticalAttachmentLedger",
+        "sha256": "deb0c5fcfcbbbbb4443df9889997ac37020ef42033830108b6eda617b49b67a6",
+        "members": 59
+      },
+      {
+        "kind": "finder",
+        "key": "attachmentLedger",
+        "sha256": "73dffee0915c57d95d3971f6e66f52b85fadfe6a256ca82ecf609d3872d3445b",
+        "members": 15
+      }
+    ],
+    "scope": "The read-only GitHub task used the original archive digest and verified all three actual XCTest attachment packets. The local check independently verified selected bytes, not the unselected original data."
+  },
+  "commit": "e504850736ed01f393d14f38b209519a9e0d337e",
+  "head": "34d13b0be2ed769d8be80cd60d111564c839e440",
+  "runID": 53033503537,
+  "original": {
+    "id": 18360293670,
+    "name": "Axiom-native-evidence-e504850736ed01f393d14f38b209519a9e0d337e",
+    "size_in_bytes": 33901259,
+    "digest": "sha256:74f78d41487fa552f2eef9ca97489e2225a5e08dfe1fb864f2066c4e0dd234d6"
+  },
+  "sourceFingerprint": "e109cf0bd3328bf1feffdb210577f3794fcec50249b795ea66714cb97b882482",
+  "platform": {
+    "system": "Darwin",
+    "machine": "arm64",
+    "platform": "macOS-27.0.1-arm64-arm-64bit-Mach-O",
+    "macos": "27.0.1",
+    "xcode": "Xcode 27.1\nBuild version 27A9275",
+    "sdk": "27.0",
+    "hw.model": "VirtualMac2,1",
+    "hw.memsize": "7516192768"
+  },
+  "originalCaseCounts": {
+    "passedTests": 2,
+    "failedTests": 0,
+    "expectedFailures": 0,
+    "totalTestCount": 2,
+    "skippedTests": 0
+  },
+  "overallNativeUISuccess": true,
+  "reportedIssues": [],
+  "binarySHA256": {
+    "Axiom": "8b3c22b32a989bc1db30c092d80606836a6579b8ec676da86c34dec1d0c77ef0",
+    "axiom": "3375606b78ce668d6e1d084e1d6b3514256d76f4d4d2b014cd4b2952a415a4c3",
+    "axiom-mcp": "9de9872dd2a97436183c241b9304b49dd148ef474aef8c275a5138c2a22f6f51"
+  },
+  "files": {
+    "IndependentWorkspace.axiom": "60bb0e82e0650e00e08b33744fe1f9342e6c54c95c148fe6d8dcb3f6e2f90a80",
+    "StatisticalWorkflow.axiom": "139a80d398f87a282cbd0aa5c91ab857691b385e0f94a9d4d3487dafa76f22a6",
+    "StudentWorkflow.axiom": "981619e74607236c433178ef15a12581a0c36f2a8b69af1aab980e4282ea2c5e",
+    "DraggedPoint.axiom": "69f5cd6ff5c63f6981e750cd84d26e4dde7351dcae07d84a05ca44c778ba73d2",
+    "ConfiguredStatisticalWorkflow.axiom": "55c7de68c576fb8003556d0cf62010e1594dd05a1772c9cb75ec55422ebbde22"
+  },
+  "verifiedStudentAttachmentFiles": 55,
+  "verifiedStatisticsAttachmentFiles": 59,
+  "studentSourceSHA256": "ab47e3559d69c829fdf3e22541317c0a29fdbe1cbcdc33a5ac1adabd9fa1b3e0",
+  "statisticsSourceSHA256": "deb0c5fcfcbbbbb4443df9889997ac37020ef42033830108b6eda617b49b67a6",
+  "studentWorkflow": "passed",
+  "statisticsWorkflow": "passed",
+  "statisticsStep": "complete",
+  "studentInput": [
+    "y=(x²−4)/2",
+    "y=x+2"
+  ],
+  "intersections": [
+    "交点，横坐标 -2，纵坐标 0，已证明",
+    "交点，横坐标 4，纵坐标 6，已证明"
+  ],
+  "studentCanvasChecks": 57,
+  "copy": "(1, 2)",
+  "savedPoint": [
+    3.199999541,
+    4.000000311
+  ],
+  "verifiedStudentProtocols": [
+    "CLI",
+    "MCP"
+  ],
+  "statisticalInputs": [
+    {
+      "source": "histogram([-7,-7,-7,-6,-6,-5],1/2)",
+      "title": "统计直方图"
+    },
+    {
+      "source": "dotplot([0,0,1,1,1,2],1/2)",
+      "title": "统计点图"
+    },
+    {
+      "source": "boxplot([7/2,4,4,4,5,5,5,6,6,13/2,19/2])",
+      "title": "统计箱线图"
+    }
+  ],
+  "verifiedStatisticalProtocols": [
+    "CLI",
+    "MCP"
+  ],
+  "statisticsCanvasChecks": 246,
+  "settingsControlMatch": true,
+  "frames": {
+    "00-empty-workspace-accessibility.txt": [
+      1024.0,
+      661.0
+    ],
+    "01-entered-curves-and-intersections-accessibility.txt": [
+      1024.0,
+      661.0
+    ],
+    "05-reopened-curves-and-intersections-accessibility.txt": [
+      1024.0,
+      661.0
+    ],
+    "07-independent-window-after-redo-accessibility.txt": [
+      1024.0,
+      661.0
+    ],
+    "07-new-window-accessibility.txt": [
+      1024.0,
+      661.0
+    ],
+    "09-point-before-drag-accessibility.txt": [
+      1024.0,
+      661.0
+    ],
+    "09-point-coordinate-selection-accessibility.txt": [
+      1024.0,
+      661.0
+    ],
+    "10-point-after-drag-accessibility.txt": [
+      1024.0,
+      661.0
+    ],
+    "11-point-after-keyboard-accessibility.txt": [
+      1024.0,
+      661.0
+    ],
+    "12-point-after-redo-accessibility.txt": [
+      1024.0,
+      661.0
+    ],
+    "13-autosave-disabled-accessibility.txt": [
+      1024.0,
+      661.0
+    ],
+    "13-autosave-initial-accessibility.txt": [
+      1024.0,
+      661.0
+    ],
+    "13-autosave-restored-accessibility.txt": [
+      1024.0,
+      661.0
+    ],
+    "15-point-after-reopen-accessibility.txt": [
+      1024.0,
+      661.0
+    ],
+    "settings07-save-as-menu-accessibility.txt": [
+      1024.0,
+      661.0
+    ],
+    "settings08-histogram-accessibility.txt": [
+      1024.0,
+      661.0
+    ],
+    "settings09-dotplot-accessibility.txt": [
+      1024.0,
+      661.0
+    ],
+    "settings10-box-drafts-accessibility.txt": [
+      1024.0,
+      661.0
+    ],
+    "settings11-applied-accessibility.txt": [
+      1024.0,
+      661.0
+    ],
+    "settings12-undo-accessibility.txt": [
+      1024.0,
+      661.0
+    ],
+    "settings13-redo-accessibility.txt": [
+      1024.0,
+      661.0
+    ],
+    "settings15-reopened-1-accessibility.txt": [
+      1024.0,
+      661.0
+    ],
+    "settings15-reopened-2-accessibility.txt": [
+      1024.0,
+      661.0
+    ],
+    "settings15-reopened-3-accessibility.txt": [
+      1024.0,
+      661.0
+    ],
+    "stat00-empty-workspace-accessibility.txt": [
+      1024.0,
+      661.0
+    ],
+    "stat01-input-1-accessibility.txt": [
+      1024.0,
+      661.0
+    ],
+    "stat01-input-2-accessibility.txt": [
+      1024.0,
+      661.0
+    ],
+    "stat01-input-3-accessibility.txt": [
+      1024.0,
+      661.0
+    ],
+    "stat05-reopened-1-accessibility.txt": [
+      1024.0,
+      661.0
+    ],
+    "stat05-reopened-2-accessibility.txt": [
+      1024.0,
+      661.0
+    ],
+    "stat05-reopened-3-accessibility.txt": [
+      1024.0,
+      661.0
+    ]
+  },
+  "screenPixels": {
+    "00-empty-workspace.png": [
+      1024,
+      768
+    ],
+    "01-entered-curves-and-intersections.png": [
+      1024,
+      768
+    ],
+    "03-location.png": [
+      1024,
+      768
+    ],
+    "03-system-save-panel.png": [
+      1024,
+      768
+    ],
+    "04-location.png": [
+      1024,
+      768
+    ],
+    "04-system-open-panel.png": [
+      1024,
+      768
+    ],
+    "05-reopened-curves-and-intersections.png": [
+      1024,
+      768
+    ],
+    "07-independent-window-after-redo.png": [
+      1024,
+      768
+    ],
+    "07-location.png": [
+      1024,
+      768
+    ],
+    "07-new-window.png": [
+      1024,
+      768
+    ],
+    "07-system-save-panel.png": [
+      1024,
+      768
+    ],
+    "08-original-after-independent-window.png": [
+      532,
+      367
+    ],
+    "09-point-before-drag.png": [
+      1024,
+      768
+    ],
+    "09-point-coordinate-selection.png": [
+      1024,
+      768
+    ],
+    "10-point-after-drag.png": [
+      1024,
+      768
+    ],
+    "11-point-after-keyboard.png": [
+      1024,
+      768
+    ],
+    "12-point-after-redo.png": [
+      1024,
+      768
+    ],
+    "13-autosave-disabled.png": [
+      1024,
+      768
+    ],
+    "13-autosave-initial.png": [
+      1024,
+      768
+    ],
+    "13-autosave-restored.png": [
+      1024,
+      768
+    ],
+    "13-location.png": [
+      1024,
+      768
+    ],
+    "13-system-save-panel.png": [
+      1024,
+      768
+    ],
+    "14-location.png": [
+      1024,
+      768
+    ],
+    "14-system-open-panel.png": [
+      1024,
+      768
+    ],
+    "15-point-after-reopen.png": [
+      1024,
+      768
+    ],
+    "settings07-location.png": [
+      1024,
+      768
+    ],
+    "settings07-save-as-menu.png": [
+      1024,
+      768
+    ],
+    "settings07-system-save-panel.png": [
+      1024,
+      768
+    ],
+    "settings08-histogram.png": [
+      1024,
+      768
+    ],
+    "settings09-dotplot.png": [
+      1024,
+      768
+    ],
+    "settings10-box-drafts.png": [
+      1024,
+      768
+    ],
+    "settings11-applied.png": [
+      1024,
+      768
+    ],
+    "settings12-undo.png": [
+      1024,
+      768
+    ],
+    "settings13-redo.png": [
+      1024,
+      768
+    ],
+    "settings14-location.png": [
+      1024,
+      768
+    ],
+    "settings14-system-open-panel.png": [
+      1024,
+      768
+    ],
+    "settings15-reopened-1.png": [
+      1024,
+      768
+    ],
+    "settings15-reopened-2.png": [
+      1024,
+      768
+    ],
+    "settings15-reopened-3.png": [
+      1024,
+      768
+    ],
+    "stat00-empty-workspace.png": [
+      1024,
+      768
+    ],
+    "stat01-input-1.png": [
+      1024,
+      768
+    ],
+    "stat01-input-2.png": [
+      1024,
+      768
+    ],
+    "stat01-input-3.png": [
+      1024,
+      768
+    ],
+    "stat03-location.png": [
+      1024,
+      768
+    ],
+    "stat03-system-save-panel.png": [
+      1024,
+      768
+    ],
+    "stat04-location.png": [
+      1024,
+      768
+    ],
+    "stat04-system-open-panel.png": [
+      1024,
+      768
+    ],
+    "stat05-reopened-1.png": [
+      1024,
+      768
+    ],
+    "stat05-reopened-2.png": [
+      1024,
+      768
+    ],
+    "stat05-reopened-3.png": [
+      1024,
+      768
+    ]
+  },
+  "scope": "Readback of actual hosted Mac UI evidence, original attachment digests and subsequent file readbacks. The native run may have independent failures. Finder and statistical results are recorded separately. Physical hardware and assistive technology review are not claimed."
+}

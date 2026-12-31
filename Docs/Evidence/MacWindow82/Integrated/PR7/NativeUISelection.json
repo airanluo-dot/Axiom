@@ -1,0 +1,64 @@
+{
+  "sourceCommit": "e504850736ed01f393d14f38b209519a9e0d337e",
+  "sourceFingerprint": "e109cf0bd3328bf1feffdb210577f3794fcec50249b795ea66714cb97b882482",
+  "runID": 53033503537,
+  "artifactID": 18360293670,
+  "url": "https://github.com/airanluo-dot/Axiom/actions/runs/53033503537/artifacts/18360293670",
+  "fullArtifactSHA256": "74f78d41487fa552f2eef9ca97489e2225a5e08dfe1fb864f2066c4e0dd234d6",
+  "selectionReceipt": {
+    "originalSHA256": "74f78d41487fa552f2eef9ca97489e2225a5e08dfe1fb864f2066c4e0dd234d6",
+    "originalSize": 33901259,
+    "originalID": 18360293670,
+    "selectionRun": 53042354826,
+    "selectionArtifact": 18361217607,
+    "selectionSHA256": "1b87b0d870531c3e8443cec24541e853954f1de311a5de59bba12d1355c28089",
+    "sourceSubsetSHA256": "634845f539f506ac494c0b07c7a8b045c2fb1f4e8a8c05e1677d690da74dac02",
+    "verifiedOriginalMembers": 145,
+    "originalPackets": [
+      {
+        "kind": "student",
+        "key": "attachmentLedger",
+        "sha256": "ab47e3559d69c829fdf3e22541317c0a29fdbe1cbcdc33a5ac1adabd9fa1b3e0",
+        "members": 55
+      },
+      {
+        "kind": "student",
+        "key": "statisticalAttachmentLedger",
+        "sha256": "deb0c5fcfcbbbbb4443df9889997ac37020ef42033830108b6eda617b49b67a6",
+        "members": 59
+      },
+      {
+        "kind": "finder",
+        "key": "attachmentLedger",
+        "sha256": "73dffee0915c57d95d3971f6e66f52b85fadfe6a256ca82ecf609d3872d3445b",
+        "members": 15
+      }
+    ],
+    "scope": "The read-only GitHub task used the original archive digest and verified all three actual XCTest attachment packets. The local check independently verified selected bytes, not the unselected original data."
+  },
+  "selectedArchive": "NativeUISelection.zip",
+  "selectedArchiveSHA256": "8f0803270176888c6cf80fb083de4d4f39ef5e91decb8a2a0e7ddb87a35b501c",
+  "selectedOriginalMembers": {
+    "05-reopened-axiom.png": "b9b70c05875abe2368d593262b9a5b0b9327bff6fc0f0a02eb0bd1164120a2eb",
+    "FinderUIResults.json": "55e37831dbebe19074b8362357426dbc951838ff84a7b065ae365d90e1e89f48",
+    "NativeFinderUIResults.json": "2424ce79e87599f738163628f665bcb0c96e91e07a5f5a79d788378e90f1c149",
+    "05-reopened-curves-and-intersections.png": "be9c93f954048526d76a2e2d6f2ad05b0646f6486bbc357a13a0cdd2737d1fc3",
+    "ConfiguredStatisticalWorkflow.axiom": "55c7de68c576fb8003556d0cf62010e1594dd05a1772c9cb75ec55422ebbde22",
+    "DraggedPoint.axiom": "69f5cd6ff5c63f6981e750cd84d26e4dde7351dcae07d84a05ca44c778ba73d2",
+    "IndependentWorkspace.axiom": "60bb0e82e0650e00e08b33744fe1f9342e6c54c95c148fe6d8dcb3f6e2f90a80",
+    "StatisticalWorkflow.axiom": "139a80d398f87a282cbd0aa5c91ab857691b385e0f94a9d4d3487dafa76f22a6",
+    "StudentWorkflow.axiom": "981619e74607236c433178ef15a12581a0c36f2a8b69af1aab980e4282ea2c5e",
+    "NativeStudentUIResults.json": "2f2e40dcd65cf98bb04de173532d46f7996df2800a39b56f986f7e5a974a1858",
+    "ReadbackResults.json": "d33b0a84e6bb1925804c471c9544075e2ed04cbca79a52993eeb5ebd0036f31c",
+    "StatisticalReadbackResults.json": "c157e4c78fc7f94b67e80e0d91dbe71f8914b4607a73e0b19a6384a3369f6a4b",
+    "StatisticalSettingsUIResults.json": "70c18f7c88a84936fbf2118b7d960c8906281038309b61c46af0f722aa2077e0",
+    "StatisticalUIResults.json": "a45fc01742697a232c2a96404ad8d577e084cbf5c8a253e722a21b1efb829f9c",
+    "UIResults.json": "8f1f642189538a7617f6cbc75920a7b95560db7b441ded791b13d4db3381ba05",
+    "stat05-reopened-1.png": "c3498ac5fc624b0db902c9c65e7094bea5cff20681d2c4c11c0a445511b3dc13"
+  },
+  "student": "passed",
+  "statistics": "passed",
+  "inspectorFramesRecorded": 12,
+  "finder": true,
+  "scope": "Selected original files from the authenticated Mac check. The full artifact hash and excerpt hash are distinct. Test attachments, original document and run identity were verified before selecting files. No physical-user signoff."
+}

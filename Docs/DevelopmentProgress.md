@@ -1,5 +1,26 @@
 # Axiom development continuation
 
+## Build 82 · 发布后修复已合入 main
+
+[321c309](https://github.com/airanluo-dot/Axiom/commit/321c309bc895759cabbdd3b633520c6f2760d5fe)
+与 [PR 7 已通过的候选](https://github.com/airanluo-dot/Axiom/actions/runs/53033503537)
+文件树一致。详见[验证索引](Evidence/MacWindow82/Integrated/README.md)。
+`v0.1.0-beta.1` 及两个公开安装包仍对应 Build 79。
+未重新打包发布、修改标签或更改用户默认程序。
+
+- 原生 1,675 项 XCTest、137 项 Swift Testing 均无失败、错误或跳过。
+  1,628 项 Linux XCTest、75 项 Swift Testing 和 78 套接口参考也已通过。
+- 原始学生文档实际保存和重开成功，画布 532 × 367。统计图画布为 532 × 393，
+  12 次检查器测量全部在可见区域。真实双击在正确的 Axiom 打开同一文档。
+- 已从原始附件复核设置、样本、截图、文件身份和辅助程序。
+  合并后 CLI 和 MCP 各读回 5 份真实 Mac 文件并重算 10 项，文件摘要保持不变。
+  [合并后独立作业](https://github.com/airanluo-dot/Axiom/actions/runs/53042135230)同样完整通过。
+  [第二组原始读数](Evidence/MacWindow82/Integrated/Main/Outcome.json)对应 `321c309`。
+  初次排队没有获得运行器，补跑没有改变源码或测试。两次 Finder 都真正打开了正确的应用。
+  复查公开下载请使用 [Build 79 发行记录](Evidence/Release-0.1.0-beta.1/README.md)，
+  Build 80 至 82 均为发布后的开发源码。
+  仅报告已执行的托管验证，完整 358 项和人工设备验收不从发布状态推断。
+
 ## Build 82 · 同时验证画布和检查器
 
 分支 `codex/mac-canvas-space-20270101`，延续 [PR 7](https://github.com/airanluo-dot/Axiom/pull/7)。

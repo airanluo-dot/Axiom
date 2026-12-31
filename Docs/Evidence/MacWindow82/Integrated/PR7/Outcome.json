@@ -1,0 +1,119 @@
+{
+  "commit": "e504850736ed01f393d14f38b209519a9e0d337e",
+  "sourceFingerprint": "e109cf0bd3328bf1feffdb210577f3794fcec50249b795ea66714cb97b882482",
+  "tree": "03f11cc6a07414fb175982d533df81d812cbab76",
+  "jobRun": 53033503537,
+  "originalArtifact": 18360293670,
+  "originalSHA256": "sha256:74f78d41487fa552f2eef9ca97489e2225a5e08dfe1fb864f2066c4e0dd234d6",
+  "studentPoints": [
+    "交点，横坐标 -2，纵坐标 0，已证明",
+    "交点，横坐标 4，纵坐标 6，已证明"
+  ],
+  "studentProbes": 57,
+  "statisticalProbes": 246,
+  "statisticalReadings": 12,
+  "statisticalFramesContained": true,
+  "finderDoubleClickPassed": true,
+  "defaultApplication": "/Users/runner/work/Axiom/Axiom/dist/Axiom.app",
+  "foregroundApplication": "/Users/runner/work/Axiom/Axiom/dist/Axiom.app",
+  "documentHashes": {
+    "IndependentWorkspace.axiom": "60bb0e82e0650e00e08b33744fe1f9342e6c54c95c148fe6d8dcb3f6e2f90a80",
+    "StatisticalWorkflow.axiom": "139a80d398f87a282cbd0aa5c91ab857691b385e0f94a9d4d3487dafa76f22a6",
+    "StudentWorkflow.axiom": "981619e74607236c433178ef15a12581a0c36f2a8b69af1aab980e4282ea2c5e",
+    "DraggedPoint.axiom": "69f5cd6ff5c63f6981e750cd84d26e4dde7351dcae07d84a05ca44c778ba73d2",
+    "ConfiguredStatisticalWorkflow.axiom": "55c7de68c576fb8003556d0cf62010e1594dd05a1772c9cb75ec55422ebbde22"
+  },
+  "sizingTests": [
+    "testActualStudentCanvasAndInspectorBothFitWithSamplingDisclosure",
+    "testBothDimensionsOfAnOversizeRestoredFrameAreFittedTogether",
+    "testCompactFormulaEditorSharesSpaceWithTheGraphAndItsDiagnostics",
+    "testDockChangeClipsOnlyTheLastThreePointsOfTheInspector",
+    "testDockOffsetsAndDisplaysLeftOfTheOriginKeepTheirOwnCoordinates",
+    "testFittingAndIntentionallySpannedWindowsAreUntouched",
+    "testFormulaEditorAdaptsContinuouslyWithinItsCompactAndDesktopLimits",
+    "testInitialDocumentKeepsTheDesktopCapAndAdaptsToScreenHeight",
+    "testInitialDocumentLeavesVerticalSpaceOnCompactDisplays",
+    "testInsufficientUsableAreaLeavesTheWholeWindowAloneAndFittingIsStable",
+    "testInvalidOrUnrelatedFramesDoNotRequestLayout",
+    "testNarrowWindowPreservesItsXCoordinateWhenOnlyHeightExceedsTheDisplay",
+    "testObservedRestorationExpansionsFitTheSameDisplay",
+    "testStudentCanvasRetainsSpaceForSmallChangesInWindowChrome",
+    "testVerticallySpannedAndInvalidWindowsAreUntouched"
+  ],
+  "scope": "CI on a hosted Apple Silicon Mac. The UI tests did not move the window or change display settings. Internal Build 82 only. No replacement of the published Build 79 packages.",
+  "canvasDimensions": {
+    "student": [
+      [
+        532,
+        367
+      ],
+      [
+        532,
+        367
+      ]
+    ],
+    "statistics": [
+      [
+        532,
+        393
+      ],
+      [
+        532,
+        393
+      ]
+    ],
+    "settings": [
+      [
+        532,
+        393
+      ],
+      [
+        532,
+        393
+      ],
+      [
+        532,
+        393
+      ],
+      [
+        532,
+        393
+      ]
+    ]
+  },
+  "screenshots": {
+    "StudentReopened.png": {
+      "source": "artifacts/native-student-ui/05-reopened-curves-and-intersections.png",
+      "bytes": 198098,
+      "sha256": "be9c93f954048526d76a2e2d6f2ad05b0646f6486bbc357a13a0cdd2737d1fc3"
+    },
+    "StatisticalReopened.png": {
+      "source": "artifacts/native-student-ui/stat05-reopened-1.png",
+      "bytes": 181699,
+      "sha256": "c3498ac5fc624b0db902c9c65e7094bea5cff20681d2c4c11c0a445511b3dc13"
+    },
+    "ConfiguredStatistics.png": {
+      "source": "artifacts/native-student-ui/settings15-reopened-1.png",
+      "bytes": 183936,
+      "sha256": "19f20eb69a757417c557571bb2b891857954969836e555653cac048921afd37b"
+    },
+    "PointReopened.png": {
+      "source": "artifacts/native-student-ui/15-point-after-reopen.png",
+      "bytes": 172179,
+      "sha256": "4c2ec4dfdee4223c64cb3e7f01f04716136925bc7b1b2a4ff0f7fe4021908298"
+    },
+    "FinderReopened.png": {
+      "source": "artifacts/native-finder-ui/05-reopened-axiom.png",
+      "bytes": 134913,
+      "sha256": "b9b70c05875abe2368d593262b9a5b0b9327bff6fc0f0a02eb0bd1164120a2eb"
+    }
+  },
+  "independentReadback": {
+    "readerCommit": "321c309bc895759cabbdd3b633520c6f2760d5fe",
+    "host": "Linux",
+    "documentsPerProtocol": 5,
+    "recomputedPerProtocol": 10,
+    "crossProtocolEqual": true,
+    "fileBytesUnchanged": true
+  }
+}

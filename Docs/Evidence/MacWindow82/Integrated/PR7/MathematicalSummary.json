@@ -1,0 +1,105 @@
+{
+  "commit": "e504850736ed01f393d14f38b209519a9e0d337e",
+  "tree": "03f11cc6a07414fb175982d533df81d812cbab76",
+  "head": "34d13b0be2ed769d8be80cd60d111564c839e440",
+  "localComparisonSource": "34d13b0be2ed769d8be80cd60d111564c839e440",
+  "sourceFingerprint": "e109cf0bd3328bf1feffdb210577f3794fcec50249b795ea66714cb97b882482",
+  "run": "53033503537",
+  "job": "164215483926",
+  "url": "https://github.com/airanluo-dot/Axiom/actions/runs/53033503537/job/164215483926",
+  "host": {
+    "system": "Darwin",
+    "architecture": "arm64",
+    "hostCompiler": "Apple clang version 21.0.0 (clang-2100.3.34.2)\nTarget: arm64-apple-darwin27.0.0\nThread model: posix\nInstalledDir: /Applications/Xcode_27.1.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin\n",
+    "sdk": {
+      "name": "macosx",
+      "path": "/Applications/Xcode_27.1.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk",
+      "version": "27.0"
+    },
+    "observedProcesses": 9
+  },
+  "artifact": {
+    "id": 18359186928,
+    "bytes": 136761,
+    "sha256": "401ff0228449e95661109bcc5e5a9bf974e053331c3283851f9a9a141a838cb2"
+  },
+  "svg": {
+    "measurements": {
+      "decoder": "AppKit NSImage(data:), also used by WorkspaceBlockCard",
+      "nativeUIImportExecuted": false,
+      "physicalMacAcceptance": false,
+      "results": [
+        {
+          "height": 240,
+          "interiorSamples": 36,
+          "maximumChannelDifference": 0,
+          "scale": 1,
+          "width": 320
+        },
+        {
+          "height": 480,
+          "interiorSamples": 36,
+          "maximumChannelDifference": 0,
+          "scale": 2,
+          "width": 640
+        }
+      ],
+      "schemaVersion": 1,
+      "scope": "Actual AppKit SVG decoding and raster comparison against an independently encoded original input PNG",
+      "source": "Docs/ValidationCases/FormatRoundtrip.json assets.svg",
+      "sourceSHA256": "3baee9cab462089ac30165a431b06d3bfc307edde2182fd93189055d7e7a6cc7"
+    },
+    "pngSHA256": {
+      "native-svg-decoded-1x.png": "3336b88b919c18704a154d70d3d6b6fb4cc16e23526d33e0f11101fd428776b9",
+      "native-svg-reference-input-1x.png": "5f3bea8fada18e39189ce80e2aad3a29c65d81ba328b9649e0c1c3b2dcea14fd",
+      "native-svg-decoded-2x.png": "deaefedf654bbce69612a08be5968998612efb03f204db4dc4c7421afcd2065d",
+      "native-svg-reference-input-2x.png": "baafa6ae6a22840fab1e2c1dccd08b91483cc4b042af7e6717123d25f3989f98"
+    }
+  },
+  "physicalAcceptance": "pending",
+  "XCTest": {
+    "count": 1675,
+    "sha256": "744734ecb7220841dbf2feddbbdd2f488699db0a3711c31ea27930dba87044d1",
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "selected": {
+      "NativePointReadoutTests": 3,
+      "DocumentListingTests": 7,
+      "DocumentListScopeTests": 2,
+      "AffineFinalProjectionTests": 4,
+      "CenteredConicRangeTests": 3,
+      "AffineZeroOrientationTests": 3,
+      "UnifiedComplexMatrixInverseTests": 4,
+      "AxiomRecognitionTests": 0,
+      "StudentIntervalProbabilityTests": 7,
+      "ComplexMatrixSpaceTests": 16,
+      "ConicPerimeterTests": 8,
+      "ConicPerimeterDocumentTests": 5,
+      "ConicPerimeterOperationTests": 3
+    }
+  },
+  "SwiftTesting": {
+    "count": 137,
+    "sha256": "1844821e6d6a9bbe3a97b8b72e6dfc368c59115456993c0d9b83617d051e67d1",
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "selected": {
+      "NativePointReadoutTests": 0,
+      "DocumentListingTests": 0,
+      "DocumentListScopeTests": 0,
+      "AffineFinalProjectionTests": 0,
+      "CenteredConicRangeTests": 0,
+      "AffineZeroOrientationTests": 0,
+      "UnifiedComplexMatrixInverseTests": 0,
+      "AxiomRecognitionTests": 54,
+      "StudentIntervalProbabilityTests": 0,
+      "ComplexMatrixSpaceTests": 0,
+      "ConicPerimeterTests": 0,
+      "ConicPerimeterDocumentTests": 0,
+      "ConicPerimeterOperationTests": 0
+    }
+  },
+  "summary": "Actual Mac math and document tests, host and required-method receipt. UI workflows, installer evidence and real-device experience are separate."
+}

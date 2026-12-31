@@ -1,0 +1,22 @@
+{
+  "job": {
+    "completed_at": "2026-12-31T21:50:56Z",
+    "conclusion": "cancelled",
+    "created_at": "2026-12-31T21:35:55Z",
+    "head_sha": "321c309bc895759cabbdd3b633520c6f2760d5fe",
+    "id": 164243863202,
+    "run_attempt": 1,
+    "run_id": 53042135230,
+    "runner_group_name": "",
+    "status": "completed",
+    "steps": []
+  },
+  "annotations": [
+    {
+      "annotation_level": "failure",
+      "message": "The job was not acquired by Runner of type hosted even after multiple attempts"
+    }
+  ],
+  "retryJob": 164250242490,
+  "finishedWorkflowRun": 53042135230
+}

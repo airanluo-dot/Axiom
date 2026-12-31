@@ -1,0 +1,534 @@
+{
+  "selection": {
+    "originalSHA256": "fe6832c1cbf916c5074e9b8865e541057210f0e7972dea1391e5ddc3d3145267",
+    "originalSize": 33835219,
+    "originalID": 18365542397,
+    "selectionRun": 53052977825,
+    "selectionArtifact": 18365592787,
+    "selectionSHA256": "2a24e4f0c5114f8e5b75372263c643ba4990704ca07612bfe83389b3c7b939b6",
+    "sourceSubsetSHA256": "5f74d9a086302ac35d971c517486be2e3a3a83f891af9854202da5257d769095",
+    "verifiedOriginalMembers": 144,
+    "originalPackets": [
+      {
+        "kind": "student",
+        "key": "attachmentLedger",
+        "sha256": "0b6d3218ed1cc3b6a440d91bf51bae79c6cc84d5d2d9cec5905d44eedafc7e8a",
+        "members": 55
+      },
+      {
+        "kind": "student",
+        "key": "statisticalAttachmentLedger",
+        "sha256": "e1f52b42461467d7afa8eb18113365d6f5db7aae1ae9ec33c7d0902bb8cedf14",
+        "members": 58
+      },
+      {
+        "kind": "finder",
+        "key": "attachmentLedger",
+        "sha256": "9e4c616b84d6dad23e86992ad278fafed51376e4b231c7dd2b27b2a029e0f2ad",
+        "members": 15
+      }
+    ],
+    "scope": "The read-only GitHub task used the original archive digest and verified all three actual XCTest attachment packets. The local check independently verified selected bytes, not the unselected original data."
+  },
+  "sourceCommit": "321c309bc895759cabbdd3b633520c6f2760d5fe",
+  "sourceFingerprint": "e109cf0bd3328bf1feffdb210577f3794fcec50249b795ea66714cb97b882482",
+  "run": 53042135230,
+  "artifact": 18365542397,
+  "digest": "sha256:fe6832c1cbf916c5074e9b8865e541057210f0e7972dea1391e5ddc3d3145267",
+  "studentWorkflow": "passed",
+  "studentCanvasChecks": 57,
+  "statisticsWorkflow": "passed",
+  "uiSuccess": true,
+  "statisticsError": null,
+  "finderOriginalAttachments": 15,
+  "finderPacketSHA256": "9e4c616b84d6dad23e86992ad278fafed51376e4b231c7dd2b27b2a029e0f2ad",
+  "finder": {
+    "status": "passed",
+    "currentStep": "complete",
+    "error": null,
+    "doubleClick": {
+      "finderForeground": true,
+      "issuedUptime": 4412.180976875,
+      "method": "doubleClick",
+      "target": {
+        "frame": [
+          711,
+          158,
+          64,
+          64
+        ],
+        "hittable": true,
+        "identifier": "StudentWorkflow.axiom",
+        "label": "StudentWorkflow.axiom",
+        "selected": true,
+        "title": "StudentWorkflow.axiom"
+      }
+    },
+    "defaultAssociationModified": false,
+    "testWroteDocument": false,
+    "foregroundWait": {
+      "completed": true,
+      "state": "runningForeground",
+      "timeoutSeconds": 30
+    },
+    "applicationStateAtFailure": null,
+    "nativePassed": true,
+    "observation": {
+      "handlersBeforeClick": {
+        "contentType": "io.github.airanluo-dot.axiom.workspace",
+        "foreground": "Finder",
+        "packagedAppPIDs": [
+          62367
+        ],
+        "runningAxiomCount": 1,
+        "hasDefaultHandler": true,
+        "defaultIsAxiom": true,
+        "defaultIsPackagedApp": true,
+        "packagedAppIsAvailable": true,
+        "expectedApplication": {
+          "bundleIdentifier": "io.github.airanluo-dot.Axiom",
+          "buildVersion": "82",
+          "resolvedBundlePath": "/Users/runner/work/Axiom/Axiom/dist/Axiom.app",
+          "matchesPackagedApp": true
+        },
+        "defaultApplication": {
+          "bundleIdentifier": "io.github.airanluo-dot.Axiom",
+          "buildVersion": "82",
+          "resolvedBundlePath": "/Users/runner/work/Axiom/Axiom/dist/Axiom.app",
+          "matchesPackagedApp": true
+        },
+        "frontmostApplication": {
+          "bundleIdentifier": "com.apple.finder",
+          "buildVersion": "1865",
+          "resolvedBundlePath": "/System/Library/CoreServices/Finder.app",
+          "matchesPackagedApp": false
+        },
+        "registeredPaths": [
+          "/Users/runner/work/Axiom/Axiom/.build/Xcode/Build/Products/Debug/Axiom.app",
+          "/Users/runner/work/Axiom/Axiom/.build/Xcode/Build/Products/Release/Axiom.app",
+          "/Users/runner/work/Axiom/Axiom/artifacts/native-component-host/DerivedData/Build/Products/Debug/Axiom.app",
+          "/Users/runner/work/Axiom/Axiom/artifacts/native-finder-ui/DerivedData/Build/Products/Debug/Axiom.app",
+          "/Users/runner/work/Axiom/Axiom/artifacts/native-student-ui/DerivedData/Build/Products/Debug/Axiom.app",
+          "/Users/runner/work/Axiom/Axiom/dist/Axiom.app"
+        ]
+      },
+      "handlersImmediatelyAfterClick": {
+        "contentType": "io.github.airanluo-dot.axiom.workspace",
+        "foreground": "Finder",
+        "packagedAppPIDs": [
+          62367
+        ],
+        "runningAxiomCount": 1,
+        "hasDefaultHandler": true,
+        "defaultIsAxiom": true,
+        "defaultIsPackagedApp": true,
+        "packagedAppIsAvailable": true,
+        "expectedApplication": {
+          "bundleIdentifier": "io.github.airanluo-dot.Axiom",
+          "buildVersion": "82",
+          "resolvedBundlePath": "/Users/runner/work/Axiom/Axiom/dist/Axiom.app",
+          "matchesPackagedApp": true
+        },
+        "defaultApplication": {
+          "bundleIdentifier": "io.github.airanluo-dot.Axiom",
+          "buildVersion": "82",
+          "resolvedBundlePath": "/Users/runner/work/Axiom/Axiom/dist/Axiom.app",
+          "matchesPackagedApp": true
+        },
+        "frontmostApplication": {
+          "bundleIdentifier": "com.apple.finder",
+          "buildVersion": "1865",
+          "resolvedBundlePath": "/System/Library/CoreServices/Finder.app",
+          "matchesPackagedApp": false
+        },
+        "registeredPaths": [
+          "/Users/runner/work/Axiom/Axiom/.build/Xcode/Build/Products/Debug/Axiom.app",
+          "/Users/runner/work/Axiom/Axiom/.build/Xcode/Build/Products/Release/Axiom.app",
+          "/Users/runner/work/Axiom/Axiom/artifacts/native-component-host/DerivedData/Build/Products/Debug/Axiom.app",
+          "/Users/runner/work/Axiom/Axiom/artifacts/native-finder-ui/DerivedData/Build/Products/Debug/Axiom.app",
+          "/Users/runner/work/Axiom/Axiom/artifacts/native-student-ui/DerivedData/Build/Products/Debug/Axiom.app",
+          "/Users/runner/work/Axiom/Axiom/dist/Axiom.app"
+        ]
+      },
+      "handlersAfterClick": {
+        "contentType": "io.github.airanluo-dot.axiom.workspace",
+        "foreground": "packaged-Axiom",
+        "packagedAppPIDs": [
+          62367
+        ],
+        "runningAxiomCount": 1,
+        "hasDefaultHandler": true,
+        "defaultIsAxiom": true,
+        "defaultIsPackagedApp": true,
+        "packagedAppIsAvailable": true,
+        "expectedApplication": {
+          "bundleIdentifier": "io.github.airanluo-dot.Axiom",
+          "buildVersion": "82",
+          "resolvedBundlePath": "/Users/runner/work/Axiom/Axiom/dist/Axiom.app",
+          "matchesPackagedApp": true
+        },
+        "defaultApplication": {
+          "bundleIdentifier": "io.github.airanluo-dot.Axiom",
+          "buildVersion": "82",
+          "resolvedBundlePath": "/Users/runner/work/Axiom/Axiom/dist/Axiom.app",
+          "matchesPackagedApp": true
+        },
+        "frontmostApplication": {
+          "bundleIdentifier": "io.github.airanluo-dot.Axiom",
+          "buildVersion": "82",
+          "resolvedBundlePath": "/Users/runner/work/Axiom/Axiom/dist/Axiom.app",
+          "matchesPackagedApp": true
+        },
+        "registeredPaths": [
+          "/Users/runner/work/Axiom/Axiom/.build/Xcode/Build/Products/Debug/Axiom.app",
+          "/Users/runner/work/Axiom/Axiom/.build/Xcode/Build/Products/Release/Axiom.app",
+          "/Users/runner/work/Axiom/Axiom/artifacts/native-component-host/DerivedData/Build/Products/Debug/Axiom.app",
+          "/Users/runner/work/Axiom/Axiom/artifacts/native-finder-ui/DerivedData/Build/Products/Debug/Axiom.app",
+          "/Users/runner/work/Axiom/Axiom/artifacts/native-student-ui/DerivedData/Build/Products/Debug/Axiom.app",
+          "/Users/runner/work/Axiom/Axiom/dist/Axiom.app"
+        ]
+      }
+    }
+  },
+  "studentOriginalAttachments": 58,
+  "studentPacketSHA256": "e1f52b42461467d7afa8eb18113365d6f5db7aae1ae9ec33c7d0902bb8cedf14",
+  "verifiedLayouts": [
+    {
+      "inspectorFrame": [
+        744,
+        91,
+        280,
+        597
+      ],
+      "schemaVersion": 1,
+      "testChangedDisplay": false,
+      "testMovedOrResizedWindow": false,
+      "visibleDisplayFrames": [
+        [
+          0,
+          31,
+          1024,
+          674
+        ]
+      ],
+      "windowFrames": [
+        [
+          0,
+          39,
+          1024,
+          661
+        ]
+      ],
+      "withinVisibleDisplay": true
+    },
+    {
+      "inspectorFrame": [
+        744,
+        91,
+        280,
+        597
+      ],
+      "schemaVersion": 1,
+      "testChangedDisplay": false,
+      "testMovedOrResizedWindow": false,
+      "visibleDisplayFrames": [
+        [
+          0,
+          31,
+          1024,
+          674
+        ]
+      ],
+      "windowFrames": [
+        [
+          0,
+          39,
+          1024,
+          661
+        ]
+      ],
+      "withinVisibleDisplay": true
+    },
+    {
+      "inspectorFrame": [
+        744,
+        91,
+        280,
+        597
+      ],
+      "schemaVersion": 1,
+      "testChangedDisplay": false,
+      "testMovedOrResizedWindow": false,
+      "visibleDisplayFrames": [
+        [
+          0,
+          31,
+          1024,
+          674
+        ]
+      ],
+      "windowFrames": [
+        [
+          0,
+          39,
+          1024,
+          661
+        ]
+      ],
+      "withinVisibleDisplay": true
+    },
+    {
+      "inspectorFrame": [
+        744,
+        91,
+        280,
+        597
+      ],
+      "schemaVersion": 1,
+      "testChangedDisplay": false,
+      "testMovedOrResizedWindow": false,
+      "visibleDisplayFrames": [
+        [
+          0,
+          31,
+          1024,
+          674
+        ]
+      ],
+      "windowFrames": [
+        [
+          0,
+          39,
+          1024,
+          661
+        ]
+      ],
+      "withinVisibleDisplay": true
+    },
+    {
+      "inspectorFrame": [
+        744,
+        91,
+        280,
+        597
+      ],
+      "schemaVersion": 1,
+      "testChangedDisplay": false,
+      "testMovedOrResizedWindow": false,
+      "visibleDisplayFrames": [
+        [
+          0,
+          31,
+          1024,
+          674
+        ]
+      ],
+      "windowFrames": [
+        [
+          0,
+          39,
+          1024,
+          661
+        ]
+      ],
+      "withinVisibleDisplay": true
+    },
+    {
+      "inspectorFrame": [
+        744,
+        91,
+        280,
+        597
+      ],
+      "schemaVersion": 1,
+      "testChangedDisplay": false,
+      "testMovedOrResizedWindow": false,
+      "visibleDisplayFrames": [
+        [
+          0,
+          31,
+          1024,
+          674
+        ]
+      ],
+      "windowFrames": [
+        [
+          0,
+          39,
+          1024,
+          661
+        ]
+      ],
+      "withinVisibleDisplay": true
+    },
+    {
+      "inspectorFrame": [
+        744,
+        91,
+        280,
+        597
+      ],
+      "schemaVersion": 1,
+      "testChangedDisplay": false,
+      "testMovedOrResizedWindow": false,
+      "visibleDisplayFrames": [
+        [
+          0,
+          31,
+          1024,
+          674
+        ]
+      ],
+      "windowFrames": [
+        [
+          0,
+          39,
+          1024,
+          661
+        ]
+      ],
+      "withinVisibleDisplay": true
+    },
+    {
+      "inspectorFrame": [
+        744,
+        91,
+        280,
+        597
+      ],
+      "schemaVersion": 1,
+      "testChangedDisplay": false,
+      "testMovedOrResizedWindow": false,
+      "visibleDisplayFrames": [
+        [
+          0,
+          31,
+          1024,
+          674
+        ]
+      ],
+      "windowFrames": [
+        [
+          0,
+          39,
+          1024,
+          661
+        ]
+      ],
+      "withinVisibleDisplay": true
+    },
+    {
+      "inspectorFrame": [
+        744,
+        91,
+        280,
+        597
+      ],
+      "schemaVersion": 1,
+      "testChangedDisplay": false,
+      "testMovedOrResizedWindow": false,
+      "visibleDisplayFrames": [
+        [
+          0,
+          31,
+          1024,
+          674
+        ]
+      ],
+      "windowFrames": [
+        [
+          0,
+          39,
+          1024,
+          661
+        ]
+      ],
+      "withinVisibleDisplay": true
+    },
+    {
+      "inspectorFrame": [
+        744,
+        91,
+        280,
+        597
+      ],
+      "schemaVersion": 1,
+      "testChangedDisplay": false,
+      "testMovedOrResizedWindow": false,
+      "visibleDisplayFrames": [
+        [
+          0,
+          31,
+          1024,
+          674
+        ]
+      ],
+      "windowFrames": [
+        [
+          0,
+          39,
+          1024,
+          661
+        ]
+      ],
+      "withinVisibleDisplay": true
+    },
+    {
+      "inspectorFrame": [
+        744,
+        91,
+        280,
+        597
+      ],
+      "schemaVersion": 1,
+      "testChangedDisplay": false,
+      "testMovedOrResizedWindow": false,
+      "visibleDisplayFrames": [
+        [
+          0,
+          31,
+          1024,
+          674
+        ]
+      ],
+      "windowFrames": [
+        [
+          0,
+          39,
+          1024,
+          661
+        ]
+      ],
+      "withinVisibleDisplay": true
+    },
+    {
+      "inspectorFrame": [
+        744,
+        91,
+        280,
+        597
+      ],
+      "schemaVersion": 1,
+      "testChangedDisplay": false,
+      "testMovedOrResizedWindow": false,
+      "visibleDisplayFrames": [
+        [
+          0,
+          31,
+          1024,
+          674
+        ]
+      ],
+      "windowFrames": [
+        [
+          0,
+          39,
+          1024,
+          661
+        ]
+      ],
+      "withinVisibleDisplay": true
+    }
+  ],
+  "scope": "Read-only hosted Mac evidence. Neither the statistical inspector nor Finder is credited when its original independent check failed. No physical acceptance or modification of system defaults."
+}
