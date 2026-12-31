@@ -1,0 +1,857 @@
+{
+  "schemaVersion": 1,
+  "title": "Exact conic incidence and common-component references",
+  "scope": "Fixed exact topology, closed path membership, coefficient preservation, and limited algebraic reductions. General quartic numerical completeness and full Geometry acceptance remain separate.",
+  "referencePolicy": "Elementary elimination, exact rational signs and fixed 100-digit Python Decimal square roots; expected values are not sent to Axiom.",
+  "cases": [
+    {
+      "id": "distinct-concentric-scaled-0",
+      "coverageIDs": [
+        "GEO-006",
+        "GEO-009"
+      ],
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "intersections(circle((0,0),1),conic(1,0,1,0,0,-(1)*(1+1e-30)))"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "list": []
+        },
+        "exact": true
+      },
+      "analyticReference": "Clearing the nonzero scale leaves squared radii 1 and 1+10^-30 at the same center. Their loci are disjoint."
+    },
+    {
+      "id": "distinct-concentric-scaled-1",
+      "coverageIDs": [
+        "GEO-006",
+        "GEO-009"
+      ],
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "intersections(circle((0,0),1),conic(-3,0,-3,0,0,-(-3)*(1+1e-30)))"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "list": []
+        },
+        "exact": true
+      },
+      "analyticReference": "Clearing the nonzero scale leaves squared radii 1 and 1+10^-30 at the same center. Their loci are disjoint."
+    },
+    {
+      "id": "distinct-concentric-scaled-2",
+      "coverageIDs": [
+        "GEO-006",
+        "GEO-009"
+      ],
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "intersections(circle((0,0),1),conic(1e-200,0,1e-200,0,0,-(1e-200)*(1+1e-30)))"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "list": []
+        },
+        "exact": true
+      },
+      "analyticReference": "Clearing the nonzero scale leaves squared radii 1 and 1+10^-30 at the same center. Their loci are disjoint."
+    },
+    {
+      "id": "distinct-concentric-scaled-3",
+      "coverageIDs": [
+        "GEO-006",
+        "GEO-009"
+      ],
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "intersections(circle((0,0),1),conic(1e200,0,1e200,0,0,-(1e200)*(1+1e-30)))"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "list": []
+        },
+        "exact": true
+      },
+      "analyticReference": "Clearing the nonzero scale leaves squared radii 1 and 1+10^-30 at the same center. Their loci are disjoint."
+    },
+    {
+      "id": "distinct-concentric-reversed",
+      "coverageIDs": [
+        "GEO-006",
+        "GEO-009"
+      ],
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "intersections(conic(1,0,1,0,0,-(1-1e-30)),circle((0,0),1))"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "list": []
+        },
+        "exact": true
+      },
+      "analyticReference": "The squared radii are exactly 1-10^-30 and 1, with the same center."
+    },
+    {
+      "id": "anisotropy-x-two-points",
+      "coverageIDs": [
+        "GEO-006",
+        "GEO-009"
+      ],
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "intersections(circle((0,0),1),conic(1+1e-30,0,1,0,0,-1))"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "list": [
+            {
+              "point": [
+                {
+                  "exact": "0"
+                },
+                {
+                  "exact": "-1"
+                }
+              ]
+            },
+            {
+              "point": [
+                {
+                  "exact": "0"
+                },
+                {
+                  "exact": "1"
+                }
+              ]
+            }
+          ]
+        },
+        "exact": true
+      },
+      "analyticReference": "Subtract the unit circle equation. 10^-30*x^2=0, so x=0 and y=+-1."
+    },
+    {
+      "id": "anisotropy-y-two-points",
+      "coverageIDs": [
+        "GEO-006",
+        "GEO-009"
+      ],
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "intersections(circle((0,0),1),conic(1,0,1+1e-30,0,0,-1))"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "list": [
+            {
+              "point": [
+                {
+                  "exact": "-1"
+                },
+                {
+                  "exact": "0"
+                }
+              ]
+            },
+            {
+              "point": [
+                {
+                  "exact": "1"
+                },
+                {
+                  "exact": "0"
+                }
+              ]
+            }
+          ]
+        },
+        "exact": true
+      },
+      "analyticReference": "Subtract the unit circle equation. 10^-30*y^2=0, so y=0 and x=+-1."
+    },
+    {
+      "id": "anisotropy-four-points",
+      "coverageIDs": [
+        "GEO-006",
+        "GEO-009"
+      ],
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "intersections(circle((0,0),1),conic(1+1e-30,0,1-1e-30,0,0,-1))"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "list": [
+            {
+              "point": [
+                {
+                  "numeric": "-0.7071067811865476",
+                  "maxULPs": 0,
+                  "scalarType": "real"
+                },
+                {
+                  "numeric": "-0.7071067811865476",
+                  "maxULPs": 0,
+                  "scalarType": "real"
+                }
+              ]
+            },
+            {
+              "point": [
+                {
+                  "numeric": "-0.7071067811865476",
+                  "maxULPs": 0,
+                  "scalarType": "real"
+                },
+                {
+                  "numeric": "0.7071067811865476",
+                  "maxULPs": 0,
+                  "scalarType": "real"
+                }
+              ]
+            },
+            {
+              "point": [
+                {
+                  "numeric": "0.7071067811865476",
+                  "maxULPs": 0,
+                  "scalarType": "real"
+                },
+                {
+                  "numeric": "-0.7071067811865476",
+                  "maxULPs": 0,
+                  "scalarType": "real"
+                }
+              ]
+            },
+            {
+              "point": [
+                {
+                  "numeric": "0.7071067811865476",
+                  "maxULPs": 0,
+                  "scalarType": "real"
+                },
+                {
+                  "numeric": "0.7071067811865476",
+                  "maxULPs": 0,
+                  "scalarType": "real"
+                }
+              ]
+            }
+          ]
+        },
+        "exact": false
+      },
+      "analyticReference": "Subtract the equations: 10^-30*(x^2-y^2)=0; hence x^2=y^2=1/2. The stored binary64 references are rounded from independent 100-digit Decimal square roots."
+    },
+    {
+      "id": "anisotropy-four-mixed-coordinates",
+      "coverageIDs": [
+        "GEO-006",
+        "GEO-009"
+      ],
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "intersections(circle((0,0),1),conic(1+1e-30,0,1,0,0,-(1+1e-30/4)))"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "list": [
+            {
+              "point": [
+                {
+                  "exact": "-1/2"
+                },
+                {
+                  "numeric": "-0.8660254037844386",
+                  "maxULPs": 0,
+                  "scalarType": "real"
+                }
+              ]
+            },
+            {
+              "point": [
+                {
+                  "exact": "-1/2"
+                },
+                {
+                  "numeric": "0.8660254037844386",
+                  "maxULPs": 0,
+                  "scalarType": "real"
+                }
+              ]
+            },
+            {
+              "point": [
+                {
+                  "exact": "1/2"
+                },
+                {
+                  "numeric": "-0.8660254037844386",
+                  "maxULPs": 0,
+                  "scalarType": "real"
+                }
+              ]
+            },
+            {
+              "point": [
+                {
+                  "exact": "1/2"
+                },
+                {
+                  "numeric": "0.8660254037844386",
+                  "maxULPs": 0,
+                  "scalarType": "real"
+                }
+              ]
+            }
+          ]
+        },
+        "exact": false
+      },
+      "analyticReference": "Subtract to obtain x^2=1/4, then y^2=3/4. The x coordinates remain exact rationals; y uses an independent 100-digit Decimal square root."
+    },
+    {
+      "id": "imaginary-conic-after-large-translation",
+      "coverageIDs": [
+        "GEO-006",
+        "GEO-009"
+      ],
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "intersections(conic(1,0,1,-2e100,0,1e200+1),circle((0,0),1))"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "list": []
+        },
+        "exact": true
+      },
+      "analyticReference": "Complete the square: (x-10^100)^2+y^2+1=0 has no real points. The +1 must survive the coefficient comparison."
+    },
+    {
+      "id": "singleton-after-large-translation",
+      "coverageIDs": [
+        "GEO-006",
+        "GEO-009"
+      ],
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "intersections(conic(1,0,1,-2e100,0,1e200),line((0,0),(1,0)))"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "list": [
+            {
+              "point": [
+                {
+                  "exact": "10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+                },
+                {
+                  "exact": "0"
+                }
+              ]
+            }
+          ]
+        },
+        "exact": true
+      },
+      "analyticReference": "Complete the square: (x-10^100)^2+y^2=0 is exactly the singleton (10^100,0), on the x axis."
+    },
+    {
+      "id": "line-conic-tangent",
+      "coverageIDs": [
+        "GEO-006",
+        "GEO-009"
+      ],
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "intersections(line((1,0),(1,1)),conic(1,0,4,0,0,-1))"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "list": [
+            {
+              "point": [
+                {
+                  "exact": "1"
+                },
+                {
+                  "exact": "0"
+                }
+              ]
+            }
+          ]
+        },
+        "exact": true
+      },
+      "analyticReference": "At x=1 the ellipse equation reduces to 4*y^2=0."
+    },
+    {
+      "id": "line-conic-just-outside",
+      "coverageIDs": [
+        "GEO-006",
+        "GEO-009"
+      ],
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "intersections(line((1+1e-30,0),(1+1e-30,1)),conic(1,0,4,0,0,-1))"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "list": []
+        },
+        "exact": true
+      },
+      "analyticReference": "At x=1+10^-30, 4*y^2=1-(1+10^-30)^2 is negative."
+    },
+    {
+      "id": "closed-segment-conic-endpoint",
+      "coverageIDs": [
+        "GEO-006",
+        "GEO-009"
+      ],
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "intersections(segment((-1,0),(0,0)),conic(1,0,4,0,0,-1))"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "list": [
+            {
+              "point": [
+                {
+                  "exact": "-1"
+                },
+                {
+                  "exact": "0"
+                }
+              ]
+            }
+          ]
+        },
+        "exact": true
+      },
+      "analyticReference": "The supporting line meets the ellipse at +-1. Only -1 belongs to the closed segment [-1,0]."
+    },
+    {
+      "id": "ray-conic-membership",
+      "coverageIDs": [
+        "GEO-006",
+        "GEO-009"
+      ],
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "intersections(ray((0,0),(-1,0)),conic(1,0,4,0,0,-1))"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "list": [
+            {
+              "point": [
+                {
+                  "exact": "-1"
+                },
+                {
+                  "exact": "0"
+                }
+              ]
+            }
+          ]
+        },
+        "exact": true
+      },
+      "analyticReference": "The ray contains only the negative x-axis intersection."
+    },
+    {
+      "id": "parabola-line-two-points",
+      "coverageIDs": [
+        "GEO-006",
+        "GEO-009"
+      ],
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "intersections(line((1,0),(1,1)),parabola((0,0),1))"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "list": [
+            {
+              "point": [
+                {
+                  "exact": "1"
+                },
+                {
+                  "exact": "-2"
+                }
+              ]
+            },
+            {
+              "point": [
+                {
+                  "exact": "1"
+                },
+                {
+                  "exact": "2"
+                }
+              ]
+            }
+          ]
+        },
+        "exact": true
+      },
+      "analyticReference": "The native parabola convention is y^2=4*p*x. At p=x=1 its two y coordinates are exactly +-2."
+    },
+    {
+      "id": "arc-conic-closed-start",
+      "coverageIDs": [
+        "GEO-006",
+        "GEO-009"
+      ],
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "intersections(arcCenter((0,0),(1,0),(0,1),true),conic(1,0,4,0,0,-1))"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "list": [
+            {
+              "point": [
+                {
+                  "exact": "1"
+                },
+                {
+                  "exact": "0"
+                }
+              ]
+            }
+          ]
+        },
+        "exact": true
+      },
+      "analyticReference": "Subtract from the unit circle: 3*y^2=0. Of (-1,0),(1,0), the closed first-quadrant arc contains only its start (1,0)."
+    },
+    {
+      "id": "arc-conic-closed-end",
+      "coverageIDs": [
+        "GEO-006",
+        "GEO-009"
+      ],
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "intersections(conic(4,0,1,0,0,-1),arcCenter((0,0),(1,0),(0,1),true))"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "list": [
+            {
+              "point": [
+                {
+                  "exact": "0"
+                },
+                {
+                  "exact": "1"
+                }
+              ]
+            }
+          ]
+        },
+        "exact": true
+      },
+      "analyticReference": "Subtract from the unit circle: 3*x^2=0. Of (0,-1),(0,1), the closed first-quadrant arc contains only its end (0,1)."
+    },
+    {
+      "id": "arc-parametric-ellipse-end",
+      "coverageIDs": [
+        "GEO-006",
+        "GEO-009"
+      ],
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "intersections(arcCenter((0,0),(1,0),(0,1),true),ellipse((0,0),2,1))"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "list": [
+            {
+              "point": [
+                {
+                  "exact": "0"
+                },
+                {
+                  "exact": "1"
+                }
+              ]
+            }
+          ]
+        },
+        "exact": true
+      },
+      "analyticReference": "The ellipse x^2/4+y^2=1 and unit circle give x=0,y=+-1. Only the positive endpoint belongs to the original arc."
+    },
+    {
+      "id": "quadratic-part-elimination",
+      "coverageIDs": [
+        "GEO-006",
+        "GEO-009"
+      ],
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "intersections(conic(1,0,0,0,-1,0),conic(1,0,0,0,1,-2))"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "list": [
+            {
+              "point": [
+                {
+                  "exact": "-1"
+                },
+                {
+                  "exact": "1"
+                }
+              ]
+            },
+            {
+              "point": [
+                {
+                  "exact": "1"
+                },
+                {
+                  "exact": "1"
+                }
+              ]
+            }
+          ]
+        },
+        "exact": true
+      },
+      "analyticReference": "Subtract x^2-y=0 from x^2+y-2=0 to obtain y=1, hence x=+-1."
+    },
+    {
+      "id": "imaginary-proportional-loci",
+      "coverageIDs": [
+        "GEO-006",
+        "GEO-009"
+      ],
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "intersections(conic(1,0,1,0,0,1),conic(3,0,3,0,0,3))"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "list": []
+        },
+        "exact": true
+      },
+      "analyticReference": "Both real loci are empty even though the quadratic coefficient vectors are proportional."
+    },
+    {
+      "id": "singleton-proportional-loci",
+      "coverageIDs": [
+        "GEO-006",
+        "GEO-009"
+      ],
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "intersections(conic(1,0,1,0,0,0),conic(-3,0,-3,0,0,0))"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "list": [
+            {
+              "point": [
+                {
+                  "exact": "0"
+                },
+                {
+                  "exact": "0"
+                }
+              ]
+            }
+          ]
+        },
+        "exact": true
+      },
+      "analyticReference": "Both real loci are the same singleton, not infinitely many points."
+    },
+    {
+      "id": "true-general-conic-coincidence",
+      "coverageIDs": [
+        "GEO-006",
+        "GEO-009"
+      ],
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "intersections(conic(1,1,1,0,0,-1),conic(3,3,3,0,0,-3))"
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "code": "operation_error",
+        "messageContains": [
+          "infinitely many"
+        ]
+      },
+      "analyticReference": "The second polynomial is exactly three times the first, whose positive-definite quadratic equation equals one and has an ellipse as its real locus."
+    },
+    {
+      "id": "true-common-oblique-line",
+      "coverageIDs": [
+        "GEO-006",
+        "GEO-009"
+      ],
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "intersections(conic(1,0,-1,1,3,-2),conic(2,5,3,-1,-2,-1))"
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "code": "operation_error",
+        "messageContains": [
+          "infinitely many"
+        ]
+      },
+      "analyticReference": "The polynomials factor as (x+y-1)*(x-y+2) and (x+y-1)*(2x+3y+1). They share the entire real line x+y-1=0."
+    },
+    {
+      "id": "irrational-radius-general-circle",
+      "coverageIDs": [
+        "GEO-006",
+        "GEO-009"
+      ],
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "intersections(line((0,0),(1,0)),conic(1,0,1,0,0,-2))"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "list": [
+            {
+              "point": [
+                {
+                  "numeric": "-1.4142135623730951",
+                  "maxULPs": 0,
+                  "scalarType": "real"
+                },
+                {
+                  "exact": "0"
+                }
+              ]
+            },
+            {
+              "point": [
+                {
+                  "numeric": "1.4142135623730951",
+                  "maxULPs": 0,
+                  "scalarType": "real"
+                },
+                {
+                  "exact": "0"
+                }
+              ]
+            }
+          ]
+        },
+        "exact": false
+      },
+      "analyticReference": "At y=0, x^2=2. The irrational x coordinates are independently rounded with 100-digit Decimal; the y coordinates stay exact zeros."
+    },
+    {
+      "id": "unresolved-general-coefficient-projection",
+      "coverageIDs": [
+        "GEO-006",
+        "GEO-009"
+      ],
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "intersections(circle((0,0),1),conic(1+1e-30,1e-30,1,0,0,-1))"
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "code": "non_convergence",
+        "messageContains": [
+          "coefficient ratios"
+        ]
+      },
+      "analyticReference": "This non-axis-aligned quadratic cannot retain all exact coefficient ratios in the general binary64 solver. The product must report unresolved precision rather than infer coincidence or a point set from altered coefficients."
+    }
+  ]
+}
