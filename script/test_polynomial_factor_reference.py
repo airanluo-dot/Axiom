@@ -146,7 +146,14 @@ def invoke(binary, protocol, requests, *, observe=None):
     replies, issues = decoded_lines(record, protocol); by_id = {reply.get('id'): reply for reply in replies}
     if len(by_id) != len(requests) + 1 or len(replies) != len(by_id): raise ValueError('Incomplete or duplicate MCP replies')
     if by_id['initialize'].get('result', {}).get('protocolVersion') != PROTOCOL: raise ValueError('MCP protocol mismatch')
-    return {item['id']: (by_id[item['id']], *unpack_mcp(by_id[item['id']], numeric_scalar=item.get('numericScalar') is True))
+    def scalar_result(item):
+        # The fixed conic suite declares the bare measurement type in
+        # expected.outputKind. Never infer a return type from the reply.
+        declared = item.get('expected')
+        return item.get('numericScalar') is True or (
+            isinstance(declared, dict) and declared.get('outputKind') == 'number')
+
+    return {item['id']: (by_id[item['id']], *unpack_mcp(by_id[item['id']], numeric_scalar=scalar_result(item)))
             for item in requests}, record, issues
 
 

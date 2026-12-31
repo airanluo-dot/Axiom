@@ -1,5 +1,15 @@
 # Axiom development continuation
 
+## EllipseArea73 on `codex/cloud-computation-20261231`, build 73
+
+Parent `6991494bae9436f19ec3521953e1084077b88843`. The source fingerprint is
+`ffd60de87e5698dfc2b1df831fbb895e825531f672f646440a6f983177291245`. [Results and commands](Evidence/Cloud-EllipseArea73.json)
+and [raw outputs](Evidence/Cloud-EllipseArea73.zip) are from Linux before the push.
+
+Integrated exact ellipse area on a general quadratic. The original source had 10/35 successes per interface. The first imported candidate gave 34/35 CLI and 33/35 MCP. After exact common-scale recovery and scalar envelope checking, both pass all 35 original cases. All 190 selected XCTest, 15 native pi-times-square-root checks, 156 scientific cases per helper and the retained geometry suites passed on Linux.
+
+The original suite inputs and tolerances remain unchanged. The [details](ConicArea.md) describe the one-ULP regression, the exact common-scale fallback and the independent native ABI test. Mac results are separate.
+
 ## Build 73 并行分支整合与解析器修复
 
 本分支 `codex/cloud-computation-20261231`。输入为解析修复 `c215854b9d8c836cfa8c5af4889bb52398f31cb8`

@@ -694,8 +694,23 @@ private extension GeometryConic {
         let raw = try polynomial.coefficients.map { try $0.roundedBinary64() }
         let coefficients: [Double]
         if zip(raw, polynomial.coefficients).allSatisfy({ $0.0.isFinite && ($0.0 != 0 || $0.1.isZero) }) {
-            // Preserve ordinary native coefficient scale and approximate type.
-            coefficients = raw
+            // Preserve the usual scale if it also preserves the locus.
+            // For instance, projecting x²/36 + y²/9 − 1 coefficient by
+            // coefficient perturbs the area, while [1, 4, −36] is exact.
+            let original = polynomial.coefficients
+            let lifted = try raw.map(q)
+            if let pivot = original.firstIndex(where: { !$0.isZero }),
+               original.indices.contains(where: { lifted[$0] * original[pivot] != original[$0] * lifted[pivot] }) {
+                do {
+                    coefficients = try polynomial.binary64CoefficientsPreservingRatios()
+                } catch MathError.nonConvergence {
+                    // A general rounded rotation can have no exact binary64
+                    // ratio representation. Keep its existing finite projection.
+                    coefficients = raw
+                }
+            } else {
+                coefficients = raw
+            }
         } else {
             let magnitudes = polynomial.coefficients.filter { !$0.isZero }.map { $0 < 0 ? -$0 : $0 }
             guard let largest = magnitudes.max(), let smallest = magnitudes.min() else {

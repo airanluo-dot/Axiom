@@ -75,6 +75,9 @@ jobs:
       - name: Verify exact complex inverse and projected residuals
         if: ${{ !cancelled() && steps.portable-dependencies.outcome == 'success' }}
         run: python3 script/test_complex_matrix_inverse_native.py
+      - name: Check the conic area interval projection on the native ABI
+        if: ${{ !cancelled() && steps.portable-dependencies.outcome == 'success' }}
+        run: python3 script/test_conic_area_native.py
       - name: Verify newly used FLINT functions
         if: ${{ !cancelled() && steps.portable-dependencies.outcome == 'success' }}
         run: python3 script/test_native_flint_functions.py
@@ -195,6 +198,8 @@ jobs:
             artifacts/normal-interval/ReferenceResults.json
             artifacts/inference/
             artifacts/descriptive/ReferenceResults.json
+            artifacts/conic-area/ReferenceResults.json
+            artifacts/conic-area/NativeResults.json
             artifacts/centered-affine/ReferenceResults.json
             artifacts/complex-matrix-unified/ReferenceResults.json
             artifacts/complex-matrix-inverse/ReferenceResults.json
@@ -313,6 +318,9 @@ jobs:
       - name: Verify exact complex inverse and projected residuals
         if: ${{ !cancelled() && steps.native-environment.outcome == 'success' }}
         run: python3 script/test_complex_matrix_inverse_native.py
+      - name: Check the conic area interval projection on the native ABI
+        if: ${{ !cancelled() && steps.native-environment.outcome == 'success' }}
+        run: python3 script/test_conic_area_native.py
       - name: Verify newly used FLINT functions
         if: ${{ !cancelled() && steps.native-environment.outcome == 'success' }}
         run: python3 script/test_native_flint_functions.py
@@ -616,6 +624,8 @@ jobs:
             artifacts/normal-interval/ReferenceResults.json
             artifacts/inference/
             artifacts/descriptive/ReferenceResults.json
+            artifacts/conic-area/ReferenceResults.json
+            artifacts/conic-area/NativeResults.json
             artifacts/centered-affine/ReferenceResults.json
             artifacts/complex-matrix-unified/ReferenceResults.json
             artifacts/complex-matrix-inverse/ReferenceResults.json

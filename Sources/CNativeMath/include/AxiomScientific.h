@@ -12,6 +12,8 @@ extern "C" {
  * a required rational multiple q for pi:sin, pi:cos, pi:tan, pi:sec, pi:csc,
  * pi:cot with argument q*pi + input in radians, and absent otherwise.
  * degrees selects degrees for unprefixed circular functions only.
+ * Internal geometric pi_sqrt evaluates pi*sqrt(input) for nonnegative input
+ * as one ball; no intermediate square root or pi is rounded to binary64.
  *
  * FLINT/Arb balls are projected through two directed MPFR bounds. A result
  * is returned only on one finite nearest-even projection, at 128..32768 bits.

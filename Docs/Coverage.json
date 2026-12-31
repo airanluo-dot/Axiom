@@ -4290,6 +4290,12 @@
           "sourceFingerprint": "049ecc7a2a9c0714b28ee5563f63731068d7d05890783a38574c88c34b9cdd14",
           "record": "Docs/Evidence/Cloud-ConicRange66.json",
           "scope": "Exact dyadic homogeneous transformation and diagnostic when finite coefficient ratios cannot be retained."
+        },
+        {
+          "build": 73,
+          "sourceFingerprint": "ffd60de87e5698dfc2b1df831fbb895e825531f672f646440a6f983177291245",
+          "record": "Docs/Evidence/Cloud-EllipseArea73.json",
+          "scope": "Exact positive determinant and nonempty shifted-level conditions distinguish real ellipses from unbounded or degenerate conics."
         }
       ]
     },
@@ -4756,6 +4762,12 @@
           "record": "Docs/Evidence/GeometryLinear-Passed/Summary.json",
           "caseMapping": "Docs/Evidence/GeometryLinear-Passed/ScopeAudit.json",
           "scope": "Source-specific Linux result: 154 selected XCTest, measurement20/residual17/linear22/planar152 per actual CLI and MCP. The linked mapping distinguishes this requirement's checks. No complete requirement or current integrated/native acceptance is claimed."
+        },
+        {
+          "build": 73,
+          "sourceFingerprint": "ffd60de87e5698dfc2b1df831fbb895e825531f672f646440a6f983177291245",
+          "record": "Docs/Evidence/Cloud-EllipseArea73.json",
+          "scope": "Rotated, dilated, reflected, translated and stored conic areas with a checked final projection."
         }
       ]
     },
@@ -5097,6 +5109,12 @@
           "sourceFingerprint": "abdebbd7f4c7f77478c0f2aa44bece963ccf487dbcb9c8c01d8a58ccbb573082",
           "record": "Docs/Evidence/Cloud-GeometryMeasurements.json",
           "scope": "8 fixed planar reference cases through CLI and MCP. See each analytic basis and raw responses in the named fixture and archive."
+        },
+        {
+          "build": 73,
+          "sourceFingerprint": "ffd60de87e5698dfc2b1df831fbb895e825531f672f646440a6f983177291245",
+          "record": "Docs/Evidence/Cloud-EllipseArea73.json",
+          "scope": "The transformed locus keeps exact coefficient ratios when a finite homogeneous representation is available."
         }
       ]
     },
@@ -10802,10 +10820,10 @@
     "build": 73,
     "branch": "codex/cloud-computation-20261231",
     "restoredCommit": "1d0745ae81c70933db1561661dfa92bdc8ed5745",
-    "implementationParent": "c215854b9d8c836cfa8c5af4889bb52398f31cb8",
+    "implementationParent": "6991494bae9436f19ec3521953e1084077b88843",
     "continuation": "Docs/DevelopmentProgress.md",
-    "validation": "Build 73 integrates the explicit parser stack on the 71 line with the parallel 72 verification evidence. All earlier results remain scoped to their tested sources.",
-    "ciStatus": "A separate native focused run on c215854 is independent of final integrated evidence.",
+    "validation": "Integrated exact ellipse area on a general quadratic. The original source had 10/35 successes per interface. The first imported candidate gave 34/35 CLI and 33/35 MCP. After exact common-scale recovery and scalar envelope checking, both pass all 35 original cases. All 190 selected XCTest, 15 native pi-times-square-root checks, 156 scientific cases per helper and the retained geometry suites passed on Linux.",
+    "ciStatus": "This local source has no Mac or physical acceptance yet. Read the latest source-specific links in Docs/DevelopmentProgress.md.",
     "sourceIdentity": "Actual sourceCommit and sourceFingerprint are recorded by the executing CI tools; neither is invented before the integration commit.",
     "releaseStatus": "Blocked; all 358 original requirements remain pending final acceptance.",
     "latestActualNativeMultiwindow": {
@@ -10929,8 +10947,8 @@
       "geometryHistoricalRun": "https://github.com/airanluo-dot/Axiom/actions/runs/52938364155",
       "autosaveControlResults": "Docs/Evidence/Cloud-AutosaveControls65.json"
     },
-    "sourceFingerprint": "ec17f794597e3acbe5696cbf5019fef78244e374ecb3f27fa116b6a796b4973e",
-    "moduleReferenceResults": "Docs/Evidence/Cloud-ParsingStack71.json",
+    "sourceFingerprint": "ffd60de87e5698dfc2b1df831fbb895e825531f672f646440a6f983177291245",
+    "moduleReferenceResults": "Docs/Evidence/Cloud-EllipseArea73.json",
     "previousCI": "https://github.com/airanluo-dot/Axiom/actions/runs/52966194388",
     "previousCIResults": "Docs/Evidence/Cloud-Native-d47f6f6.json",
     "parallelNativeStatistics": {
