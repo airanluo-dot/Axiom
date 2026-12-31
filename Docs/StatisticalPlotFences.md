@@ -71,7 +71,7 @@ upperWhisker=2.500000000000001；独立参考要求数量 1、upperWhisker=1.000
 为 84,940 字节，SHA256 为 `edaf2e75794ab6b6a702be6cd68d72367dbaac7d126a9fcdec9f373c3751063b`。
 源码指纹为 `a3d7d9508048fa5171a75ac08d4b055f5666a85abeb75b3653f434e6ad375b23`。
 
-## 本次源码与待执行验证
+## 本次源码与已执行验证
 
 写入前再次核对 cloud 的 e4c96458d692b2eab46fbf87054f5ddba0d09819；统计图算法
 自 8a414ba 未变化。本分支保留该最新并行历史以及原失败提交。产品只修改
@@ -84,7 +84,24 @@ StatisticalPlots.boxplot 的分类：从原始有限 binary64 观察值建立 GM
 新套件已登记到 script/run_reference_checks.py，每次完整 CLI/MCP 参考执行均包含它。
 依赖验证成功后单独保存缓存，数学失败仍会失败并保留所有原始结果。
 
-当前此提交的产品与检查器修正尚待独立 Linux CI 实际编译和原用例复测。
-不能把基线通过部分或静态审查计为修复后结果。
+产品源码 [0ebb98d2233a213f21507d24cd467618fc8ef9fe](https://github.com/airanluo-dot/Axiom/commit/0ebb98d2233a213f21507d24cd467618fc8ef9fe)
+已由[实际运行 52940637840](https://github.com/airanluo-dot/Axiom/actions/runs/52940637840)
+在 Linux x86_64 / Swift 6.2 编译真实 CLI/MCP，并完成原 24 个 XCTest，全部通过且无跳过。
+固定 13 组样本的 statistics、statistics.chart、真实 SVG 三路径各 13/13，
+合计 CLI、MCP 各 39/39。verificationIssues 和工作区变化均为空。
+此前 7 个有效数值失败与 6 个真实 SVG 失败已在原输入上通过；表格路径的 13 项
+现在使用正确 API 执行通过，不把基线中错误 API 名的拒绝记为数学修复。
+
+原 fixture SHA256 前后均为
+`a0fce81871b8a7faf5faf41d332d9197ef7cfabb0c39aff96b1544e71437ffaf`；
+实际源码指纹为 `adc567e6da4c404f35518935318d29bddc4b4572ce65dad77d3dc43206d4694a`。
+完整 [After.json](Evidence/StatisticalPlotFences-After.json)、
+[原始日志](Evidence/StatisticalPlotFences-After.log) 和
+[独立结果摘要](Evidence/StatisticalPlotFences-After-Summary.json) 保留实际助手校验值、
+相邻资源、版本、原始协议响应和两个接口导出的全部 SVG。
+[产物 18319353318](https://github.com/airanluo-dot/Axiom/actions/runs/52940637840/artifacts/18319353318)
+为 86,426 字节，SHA256 为
+`0de6b18a3881eced3b25dddadeabfe86a9c800ba0f3e97daae9868f5ad4dd758`。
+这里记录的是 0ebb98d2 的实际运行；后续保存证据的文档提交没有重新构建产品。
 新增 Core Graphics 位图测试只由下一次统一 Mac 运行；语法解析不等于 SDK 编译、
 原生像素执行或实际 UI 验收。本专项不代表三类统计图或完整 358 项目标已通过。
