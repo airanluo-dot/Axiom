@@ -1,4 +1,5 @@
 import XCTest
+import AxiomMath
 @testable import AxiomNumerics
 
 final class MatrixRangeReplayTests: XCTestCase {
@@ -51,4 +52,38 @@ final class MatrixRangeReplayTests: XCTestCase {
         do { try await task.value; XCTFail("Unexpected completion") }
         catch is CancellationError {}
     }
+
+    func testRestoredSmallestCoordinateSurvivesAndUnrepresentableCoordinatesFail() throws {
+        let a = try Matrix([[0x1p-1022, 0x1p1023], [0x1p-1022, 0]])
+        let result = try a.solve([0, 0x1p-51])
+        XCTAssertEqual(result.kind, .unique)
+        XCTAssertEqual(result.particular, [0x1p971, -Double.leastNonzeroMagnitude])
+        XCTAssertEqual(result.maximumResidual, 0)
+        XCTAssertEqual(try a.multiplied(by: XCTUnwrap(result.particular)), [0, 0x1p-51])
+
+        // These exact solutions contain -2^-1075 and 2^1024 respectively.
+        // Neither may be serialized as a successful zero or infinity.
+        for rhs in [0x1p-52, 4.0] {
+            XCTAssertThrowsError(try a.solve([0, rhs])) { error in
+                XCTAssertEqual((error as? MathError)?.code, "unsupported_operation")
+            }
+        }
+    }
+
+    func testInconsistencyIsDecidedBeforeProjectingUnrepresentableCoordinates() throws {
+        let t = 0x1p-1022, h = 0x1p1023
+        let a = try Matrix([[t, h], [t, 0], [t, 0]])
+        let consistent = try a.solve([0, 1, 1])
+        XCTAssertEqual(consistent.kind, .unique)
+        XCTAssertEqual(consistent.particular, [0x1p1022, -0x1p-1023])
+        XCTAssertEqual(consistent.maximumResidual, 0)
+
+        // The last two left sides are identical but the right sides differ.
+        // Attempting to project a partial solution first would overflow.
+        let inconsistent = try a.solve([0, h, 1])
+        XCTAssertEqual(inconsistent.kind, .none)
+        XCTAssertEqual(inconsistent.rank, 2)
+        XCTAssertNil(inconsistent.particular)
+    }
+
 }

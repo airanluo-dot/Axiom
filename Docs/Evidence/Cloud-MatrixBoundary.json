@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "recordedUTC": "2026-12-31T06:32:41.377072+00:00",
+  "version": {
+    "major": 0,
+    "minor": 1,
+    "patch": 0,
+    "prerelease": [
+      "beta",
+      "1"
+    ],
+    "build": 64,
+    "product": "Axiom",
+    "marketing": "0.1.0",
+    "semver": "0.1.0-beta.1",
+    "tag": "v0.1.0-beta.1",
+    "title": "Axiom 0.1.0 Beta 1",
+    "channel": "beta"
+  },
+  "branch": "codex/cloud-computation-20261231",
+  "parentCommit": "25c7e1941378c9cb940e695106303ca8ba433614",
+  "sourceFingerprint": "3dc62768e545a1440c7773fb66319c77770fa137675c8cb7142df07f81003579",
+  "platform": "Linux x86_64",
+  "swift": "Swift version 6.2 (swift-6.2-RELEASE)\nTarget: x86_64-unknown-linux-gnu",
+  "commands": [
+    "python3 script/generate_matrix_range_reference.py",
+    "git diff --exit-code -- Docs/ValidationCases/MatrixRange.json",
+    "swift test --parallel --filter 'MatrixRangeReplay|MatrixElimination|LinearAlgebraStability|MatrixOperation|MatrixBinding|NumericalBoundary' --xunit-output artifacts/matrix-boundary.xml",
+    "swift build --product axiom",
+    "swift build --product axiom-mcp",
+    "python3 script/test_matrix_range_reference.py",
+    "python3 script/test_matrix_operations_reference.py",
+    "python3 script/test_linear_algebra_reference.py"
+  ],
+  "summary": "Integrated fcd7c08 from the parallel native-diagnostics branch and added reproducible generation for every new boundary. Both rebuilt helpers passed all 124 matrix range, 97 matrix operation and 16 linear algebra cases. The focused Linux XCTest run passed 27/27. The smallest subnormal solution was preserved, impossible projections returned explicit range errors and an inconsistent system was classified before projection.",
+  "details": {
+    "mergedParent": "fcd7c0898d46b99d2286c3922c1d7644c1a03c62",
+    "referenceRegeneration": "byte-identical to fcd7c08"
+  },
+  "nativeUIExecuted": false,
+  "releaseAcceptance": "pending",
+  "requirements": {
+    "MAT-017": "Consistency before projection and subnormal solution coordinates.",
+    "MAT-008": "Inverse checks retained, plus scale-boundary controls."
+  },
+  "files": [
+    {
+      "path": "artifacts/matrix-range/ReferenceResults.json",
+      "bytes": 313475,
+      "sha256": "e5866982dccccb42e5a7d993e68a7644528677aafcb8568b51c7b5115c77d521"
+    },
+    {
+      "path": "artifacts/matrix-operations/ReferenceResults.json",
+      "bytes": 519206,
+      "sha256": "bf66ad2040e8e3a40206e1dadfe5a057ccd77e2e98a369ddf57b7ac84405e00e"
+    },
+    {
+      "path": "artifacts/linear-algebra/ScalingReferenceResults.json",
+      "bytes": 23517,
+      "sha256": "c8d63772687c86cca383031b0a85e9936c670b2a5becbd821232fc7e75e0b44f"
+    },
+    {
+      "path": "artifacts/matrix-boundary.xml",
+      "bytes": 4604,
+      "sha256": "3da84f43296560d019a2039d3cdddcfe1fdd49db427ac7b1a337b18e0a56e182"
+    },
+    {
+      "path": "logs/matrix-boundary-first.log",
+      "bytes": 21354,
+      "sha256": "9b21f733b9e0ad7da513c155d6003c83f73abaf33526b6381234e9585528abdb"
+    }
+  ],
+  "archive": {
+    "path": "Docs/Evidence/Cloud-MatrixBoundary.zip",
+    "sha256": "47220085bbc768cdd3c078c91e8aa65febd674d62fd0a73969f8b6dedb251e55",
+    "bytes": 48554
+  }
+}

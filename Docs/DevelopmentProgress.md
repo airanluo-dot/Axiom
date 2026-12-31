@@ -1,5 +1,19 @@
 # Axiom development continuation
 
+## MatrixBoundary on `codex/cloud-computation-20261231`, build 64
+
+Parent `25c7e1941378c9cb940e695106303ca8ba433614`. The source fingerprint is
+`3dc62768e545a1440c7773fb66319c77770fa137675c8cb7142df07f81003579`. [Results and commands](Evidence/Cloud-MatrixBoundary.json)
+and [raw outputs](Evidence/Cloud-MatrixBoundary.zip) are from Linux before the push.
+
+Integrated fcd7c08 from the parallel native-diagnostics branch and added reproducible generation for every new boundary. Both rebuilt helpers passed all 124 matrix range, 97 matrix operation and 16 linear algebra cases. The focused Linux XCTest run passed 27/27. The smallest subnormal solution was preserved, impossible projections returned explicit range errors and an inconsistent system was classified before projection.
+
+[Boundary references](MatrixRangeBoundaryValidation.md) include both the
+initial state and this validation. The [Mac run](https://github.com/airanluo-dot/Axiom/actions/runs/52914142268/job/163818420291)
+has launched the debug build and is building its distribution from 3e569da.
+The newer work is still pending Apple verification. Next address elementary
+domains and asymptotes, discrete measures and the remaining geometry probes.
+
 ## GraphContacts on `codex/cloud-computation-20261231`, build 64
 
 Parent `ceb1e0d21d454c42c8258e245cca245c59621ca6`. The source fingerprint is
@@ -31,6 +45,10 @@ with an identical tree, 1108 XCTest, 70 Swift Testing and 40 suites. The
 is now running that earlier tree. These radian changes need separate Darwin
 verification. Next audit rational graph contacts and asymptotes using
 FunctionFeatureAnalysis.swift and the original denominator exclusions.
+
+## Initial boundary and native diagnostics on the parallel branch
+
+Branch `codex/native-diagnostics-20261231`, parent `3e569da64e28916365fac703b844c4c2f2bc3aef` (Build 64). Added two matrix projection-boundary XCTest methods and four CLI/MCP references while preserving the existing 120 cases and the proven replay implementation. These changes are saved before execution because the root execution environment is offline; no test pass is claimed. See [exact references and commands](MatrixRangeBoundaryValidation.md). The independent Build 64 CI does not include these additions. All original 358 requirements remain pending.
 
 ## Native64 on `codex/cloud-computation-20261231`, build 64
 
