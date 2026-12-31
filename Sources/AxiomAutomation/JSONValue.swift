@@ -48,10 +48,12 @@ public indirect enum JSONValue: Codable, Equatable, Sendable {
 }
 
 public enum AutomationError: Error, LocalizedError, Sendable {
+    case exclusiveArguments([String])
     case invalidArgument(String), unknownOperation(String), pathOutsideRoot(String), notSupported(String)
     public var errorDescription: String? {
         switch self {
         case .invalidArgument(let s), .notSupported(let s): return s
+        case .exclusiveArguments(let names): return "Supply exactly one of " + names.joined(separator: ", ")
         case .unknownOperation(let s): return "Unknown operation: \(s). Run capabilities for supported operations."
         case .pathOutsideRoot(let s): return "Path is outside the configured workspace root: \(s)"
         }

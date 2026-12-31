@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "sourceCommit": "846bccc54b91521402d7b5e6a746bdad00cb0829",
+  "integrationBase": "53451b8b08bc3e12261d22890ce8124ba11fc5b1",
+  "parallelCloudCommit": "016a33a5b71317aa28164c41b10bc862611753a9",
+  "originalBaselineCommit": "3286cbe34a75864b187b99763f8191cfd21a6286",
+  "productSourcesTree": "c66f2ec568deb010dab0b71564568edc8dc2e8de",
+  "sourceFingerprint": "2e402bf6d0fd1c139fe61fa669c9131f151b3c71c5123521756893b2f985b088",
+  "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52951890939",
+  "job": "https://github.com/airanluo-dot/Axiom/actions/runs/52951890939/job/163943320804",
+  "conclusion": "success",
+  "environment": {
+    "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+    "swiftVersion": "Swift version 6.2.4 (swift-6.2.4-RELEASE)\nTarget: x86_64-unknown-linux-gnu"
+  },
+  "xctest": {
+    "count": 37,
+    "failedTests": []
+  },
+  "fileOrganization": {
+    "caseCount": 36,
+    "cliPassed": 36,
+    "mcpPassed": 36,
+    "passed": true,
+    "nativeTrashExecuted": false,
+    "verificationIssues": []
+  },
+  "existingDocumentListing": {
+    "originalCaseCount": 14,
+    "cliPassed": 14,
+    "mcpPassed": 14,
+    "passed": true,
+    "additionalScopedAliasQueriesPerProtocol": 2,
+    "scopedAliases": {
+      "CLI": {
+        "passed": true,
+        "verificationIssues": []
+      },
+      "MCP": {
+        "passed": true,
+        "verificationIssues": []
+      }
+    }
+  },
+  "fixtureSHA256": "71776a1c54bd896fcd3c3ae9ab73d79b00cf50ca62161ae84a090e5bafc7d887",
+  "verifierSHA256": "82450c5effaa39ad64637037b31f175b61dcdace69ff4c4600e6db956d9f727d",
+  "fixtureUnchangedFromOriginalBaseline": true,
+  "verifierUnchangedFromOriginalBaseline": true,
+  "artifact": {
+    "id": 18324422110,
+    "name": "File-management-846bccc54b91521402d7b5e6a746bdad00cb0829",
+    "digest": "sha256:c7212e9dbd427e3919e5094f7b22a1ff041f75ca4549250890e945172de11385",
+    "url": "https://github.com/airanluo-dot/Axiom/actions/runs/52951890939/artifacts/18324422110",
+    "archiveDownloadedAndIndependentlyChecked": false
+  },
+  "files": [
+    "Job.log",
+    "tests.xml",
+    "SourceIdentity.json",
+    "ReferenceResults.json",
+    "DocumentListReferenceResults.json",
+    "RunSummary.json",
+    "SourceScopeReview.json"
+  ],
+  "extraction": "Job.log is the raw decoded GitHub log. Other workflow files are exact JSON/XML payloads with only log framing removed. SourceScopeReview is explicitly a separate non-runtime review.",
+  "aggregateCommand": "python3 script/test_document_file_reference.py",
+  "aggregateArtifact": "artifacts/file-management/ReferenceResults.json",
+  "originalRequirementIDs": [
+    "AGENT-012"
+  ],
+  "nativeTrashExecuted": false,
+  "nativeUIExecuted": false,
+  "releaseAcceptance": "pending"
+}

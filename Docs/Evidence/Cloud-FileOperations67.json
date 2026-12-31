@@ -1,0 +1,119 @@
+{
+  "schemaVersion": 1,
+  "recordedUTC": "2026-12-31T11:04:38.840882+00:00",
+  "version": {
+    "major": 0,
+    "minor": 1,
+    "patch": 0,
+    "prerelease": [
+      "beta",
+      "1"
+    ],
+    "build": 67,
+    "product": "Axiom",
+    "marketing": "0.1.0",
+    "semver": "0.1.0-beta.1",
+    "tag": "v0.1.0-beta.1",
+    "title": "Axiom 0.1.0 Beta 1",
+    "channel": "beta"
+  },
+  "branch": "codex/cloud-computation-20261231",
+  "parentCommit": "049ab94f9c2950781a22c0abbc5633a1ec13fa77",
+  "sourceFingerprint": "67391bc59fd080fa5789fe0ad7b7bc92d3fdaa8c7b2f6e254705ee1a2f59b563",
+  "platform": "Linux x86_64",
+  "swift": "Swift version 6.2 (swift-6.2-RELEASE)\nTarget: x86_64-unknown-linux-gnu",
+  "commands": [
+    "swift test --parallel --filter 'DocumentListingTests|DocumentTests|DocumentFileOperationsTests|AutomationTests.FileOperationsTests|DocumentListScopeTests|WorkspaceSessionTests|AutomationTests.AutomationTests' --xunit-output artifacts/fileManagement67.xml",
+    "swift build --product axiom",
+    "swift build --product axiom-mcp",
+    "python3 script/test_document_file_reference.py",
+    "python3 script/test_document_list_reference.py",
+    "python3 script/test_installed_examples_reference.py",
+    "python3 script/test_interfaces.py",
+    "python3 /workspace/scratch/alias-check67.py after"
+  ],
+  "summary": "Integrated the revision-checked file organization branch. Results advanced from 6/36 to 36/36 per helper. Additional negative cases found that creating a directory, moving and copying each followed a dangling destination. All three now reject the existing name, with unchanged directory contents verified separately per helper. Source aliases and root checks remain in force. Completed 63 XCTest, one Swift Testing, file listing, offline guide and protocol checks on Linux. Trash was explicitly unavailable and no source was removed.",
+  "details": {
+    "incomingSource": "846bccc54b91521402d7b5e6a746bdad00cb0829",
+    "nativeTrashExecuted": false,
+    "precedingPRPortableRun": {
+      "archive": "Docs/Evidence/Cloud-Portable-167527a.zip",
+      "sha256": "e1e032eab4d962801a46762beeb8d240f3e2f0c2ded3a51d472c65f2fe19d7db",
+      "commit": "167527a95b0ff98939e7d5c4b440c1e97d31e1d1",
+      "sourceFingerprint": "f2b2b3e7f0f71b0a791c0d9545622d268e8f30559d60d92a74d9730e803bf94b",
+      "verifiedReferenceLogs": 64,
+      "XCTest": 1371,
+      "SwiftTesting": 75,
+      "includesSubsequentFileOperations": false
+    }
+  },
+  "nativeUIExecuted": false,
+  "releaseAcceptance": "pending",
+  "requirements": {
+    "AGENT-012": "Real temporary files, noncanonical JSON bytes, Unicode moves, stale revisions and existing destinations in both adapters. Actual macOS Trash still requires a Mac run.",
+    "FILES-001": "Local operations share file coordination and ordered writer locks across saves, moves and copies. Scope tested on Linux.",
+    "AGENT-018": "Tool registry exposes required fields, output schemas and side-effect flags. Offline guide documents the operations."
+  },
+  "files": [
+    {
+      "path": "logs/file67-before.json",
+      "bytes": 539471,
+      "sha256": "663a9b8469376d714a1baf3bb12027579308d32cde9b7e83503f25b452f8b173"
+    },
+    {
+      "path": "logs/file67-branch.json",
+      "bytes": 866603,
+      "sha256": "ba901863c99dd8901b4a84fa2199e7b7a1b63c67b2c38ac2a38fbf2a5b8ab7ca"
+    },
+    {
+      "path": "logs/file-alias67-before.json",
+      "bytes": 14744,
+      "sha256": "2248be8b9e25be991e09b27f053dc2e3388525f3623652b2633b64c7fbd3176b"
+    },
+    {
+      "path": "logs/file-alias67-after.json",
+      "bytes": 5135,
+      "sha256": "550bb6097626ff3c502142c7dd9c4f267420ba2c4392351a4879947c86c54162"
+    },
+    {
+      "path": "logs/fileManagement67-first.log",
+      "bytes": 34672,
+      "sha256": "4732a218aff86202838b1d6b42fab824962167ad13302e2d7ed15c22d642ca90"
+    },
+    {
+      "path": "artifacts/fileManagement67.xml",
+      "bytes": 9852,
+      "sha256": "35c9356caa7718c1187588b99abdf61919e04f2e8a13b22b657b88bb67f958a0"
+    },
+    {
+      "path": "artifacts/fileManagement67-swift-testing.xml",
+      "bytes": 309,
+      "sha256": "f07a6f01755245364402045a49968492ea9feee63de4728fb8c6dc5ab9c27597"
+    },
+    {
+      "path": "artifacts/file-management/ReferenceResults.json",
+      "bytes": 875206,
+      "sha256": "76939888a43fd67cc47f423817e1a154d13f09a5f89f46e9dfe9f3db1c37e578"
+    },
+    {
+      "path": "artifacts/document-list/ReferenceResults.json",
+      "bytes": 111028,
+      "sha256": "41d2727536ec5ceb72660da0778281080f07b859034d84bbc019aa34117c85bf"
+    },
+    {
+      "path": "artifacts/offline-library/ReferenceResults.json",
+      "bytes": 950996,
+      "sha256": "1c13ae029c6d0d65a6510b89f2c43acc9a5c55eb42e1f8526317c4ebaad9dcd0"
+    },
+    {
+      "path": "artifacts/protocol/InterfaceResults.json",
+      "bytes": 240607,
+      "sha256": "eeaf609d3fd499fcd19ea37c3be20c318d093757d7f0d31fe86ca5f0dc13c88b"
+    }
+  ],
+  "archive": {
+    "path": "Docs/Evidence/Cloud-FileOperations67.zip",
+    "sha256": "739ee13886d3eb380f41cae617d801e23d84074a08a9ee501591558450056821",
+    "bytes": 183868
+  }
+}

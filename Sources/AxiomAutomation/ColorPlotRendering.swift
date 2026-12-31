@@ -45,15 +45,32 @@ struct ColoredPlotScene2D: Sendable {
 
 enum ColorPlotRendering {
     static func scene(expression: String, document: WorkspaceDocument, bounds: PlotBounds2D, style: BlockStyle,
-                      mathModules: [any MathFunctionModule], primitiveMode: Bool = false) throws -> ColoredPlotScene2D {
+                      mathModules: [any MathFunctionModule], primitiveMode: Bool = false,
+                      statisticalConfiguration: StatisticalPlotConfiguration? = nil,
+                      prepared: WorkspacePlotPreparation? = nil) throws -> ColoredPlotScene2D {
         try bounds.validate()
+        let preparation = try prepared ?? WorkspaceStatisticalPlotter.prepare(source: expression, document: document, mathModules: mathModules)
         let relation = WorkspacePlotter.relation(expression)
         let inequality = relation.map { ["<", "<=", ">", ">="].contains($0.op) } ?? false
         var inputs: [(Curve2D, [[Point2D]], ResolvedPlotSeriesMemberColors, Double)] = []
         var diagnostics: [String] = []
-        let primitive = primitiveMode ? true : try WorkspacePrimitivePlotter.matches(source: expression, document: document, mathModules: mathModules)
-        if primitive {
-            let result = try WorkspacePrimitivePlotter.evaluate(source: expression, document: document, dimension: 2, bounds2D: bounds, mathModules: mathModules)
+        let primitive = preparation.statisticalPlan != nil ? false : primitiveMode ? true :
+            try WorkspacePrimitivePlotter.matches(source: expression, document: document, mathModules: mathModules, preparedEngine: preparation.engine)
+        if let plan = preparation.statisticalPlan {
+            let options = try StatisticalPlotOptions(configuration: statisticalConfiguration)
+            let family = WorkspaceStatisticalPlotter.regionSeries(try WorkspaceStatisticalPlotter.series2D(plan: plan, options: options))
+            let mapping = try PlotSeriesColorResolver.resolve(series: family, style: style, document: document, mathModules: mathModules)
+            diagnostics += family.diagnostics + mapping.diagnostics
+            for (member, palette) in zip(family.members, mapping.members) {
+                diagnostics += member.diagnostics + palette.diagnostics
+                if let error = member.componentError { diagnostics.append("Component \(member.path): " + error.message) }
+                if let region = member.geometry, !palette.hiddenByColor {
+                    diagnostics += region.warnings
+                    inputs.append((region.boundary, region.polygons, palette, 1))
+                }
+            }
+        } else if primitive {
+            let result = try WorkspacePrimitivePlotter.evaluate(source: expression, document: document, dimension: 2, bounds2D: bounds, mathModules: mathModules, preparedEngine: preparation.engine)
             let mapping = try PlotSeriesColorResolver.resolve(series: result.series, style: style, document: document, mathModules: mathModules)
             diagnostics += result.series.diagnostics + mapping.diagnostics
             for (member, palette) in zip(result.series.members, mapping.members) {
@@ -66,7 +83,7 @@ enum ColorPlotRendering {
                 }
             }
         } else if inequality {
-            let family = try WorkspacePlotter.regionSeries2D(source: expression, document: document, bounds: bounds, mathModules: mathModules)
+            let family = try WorkspacePlotter.regionSeries2D(source: expression, document: document, bounds: bounds, mathModules: mathModules, preparedEngine: preparation.engine)
             let mapping = try PlotSeriesColorResolver.resolve(series: family, style: style, document: document, mathModules: mathModules)
             diagnostics += family.diagnostics + mapping.diagnostics
             for (member, palette) in zip(family.members, mapping.members) {
@@ -78,7 +95,7 @@ enum ColorPlotRendering {
                 }
             }
         } else {
-            let family = try WorkspacePlotter.curveSeries2D(source: expression, document: document, bounds: bounds, samples: 256, mathModules: mathModules)
+            let family = try WorkspacePlotter.curveSeries2D(source: expression, document: document, bounds: bounds, samples: 256, mathModules: mathModules, preparedEngine: preparation.engine)
             let mapping = try PlotSeriesColorResolver.resolve(series: family, style: style, document: document, mathModules: mathModules)
             diagnostics += family.diagnostics + mapping.diagnostics
             for (member, palette) in zip(family.members, mapping.members) {
@@ -102,6 +119,9 @@ enum ColorPlotRendering {
                 defer { cursor += segment.count }
                 guard let first = segment.first else { continue }
                 if segment.allSatisfy({ $0 == first }) {
+                    // A collapsed whisker stays a line in the mathematical
+                    // geometry; only original single-vertex marks are dots.
+                    if preparation.statisticalPlan != nil && segment.count > 1 { continue }
                     if (bounds.xMin...bounds.xMax).contains(first.x), (bounds.yMin...bounds.yMax).contains(first.y) {
                         for index in segment.indices { dots.append(.init(point: first, color: colors[cursor + index])) }
                     }
@@ -127,9 +147,11 @@ enum ColorPlotRendering {
     }
 
     static func svg(expression: String, document: WorkspaceDocument, bounds: PlotBounds2D,
-                    width: Int, height: Int, style: BlockStyle, mathModules: [any MathFunctionModule], primitiveMode: Bool = false) throws -> String {
+                    width: Int, height: Int, style: BlockStyle, mathModules: [any MathFunctionModule], primitiveMode: Bool = false,
+                    statisticalConfiguration: StatisticalPlotConfiguration? = nil,
+                    prepared: WorkspacePlotPreparation? = nil) throws -> String {
         guard (100...16_384).contains(width), (100...16_384).contains(height) else { throw AutomationError.invalidArgument("Export dimensions must be 100...16384 pixels") }
-        let scene = try scene(expression: expression, document: document, bounds: bounds, style: style, mathModules: mathModules, primitiveMode: primitiveMode)
+        let scene = try scene(expression: expression, document: document, bounds: bounds, style: style, mathModules: mathModules, primitiveMode: primitiveMode, statisticalConfiguration: statisticalConfiguration, prepared: prepared)
         let w = Double(width), h = Double(height)
         func mapped(_ point: Point2D) throws -> Point2D {
             let n = try PlotRendering.normalized(point, bounds: bounds)
@@ -171,8 +193,9 @@ enum ColorPlotRendering {
 
     #if os(macOS)
     static func draw2D(expression: String, document: WorkspaceDocument, bounds: PlotBounds2D, style: BlockStyle,
-                       context: CGContext, frame: CGRect, mathModules: [any MathFunctionModule], primitiveMode: Bool = false) throws {
-        let scene = try scene(expression: expression, document: document, bounds: bounds, style: style, mathModules: mathModules, primitiveMode: primitiveMode)
+                       context: CGContext, frame: CGRect, mathModules: [any MathFunctionModule], primitiveMode: Bool = false,
+                       statisticalConfiguration: StatisticalPlotConfiguration? = nil) throws {
+        let scene = try scene(expression: expression, document: document, bounds: bounds, style: style, mathModules: mathModules, primitiveMode: primitiveMode, statisticalConfiguration: statisticalConfiguration)
         func mapped(_ point: Point2D) throws -> CGPoint {
             let n = try PlotRendering.normalized(point, bounds: bounds)
             return CGPoint(x: frame.minX + n.x * frame.width, y: frame.minY + n.y * frame.height)

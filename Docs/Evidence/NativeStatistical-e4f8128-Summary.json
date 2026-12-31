@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 1,
+  "sourceCommit": "e4f812839ca9a34f00fc790f8b9c47670eb5d920",
+  "sourceFingerprint": "cdb51f0cb7faa8a9e66252b911c0999fdedc02d8a83bba6fd0d678d195cc5539",
+  "branch": "codex/native-statistical-presentation-20261231",
+  "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52948206794",
+  "job": "https://github.com/airanluo-dot/Axiom/actions/runs/52948206794/job/163931032184",
+  "environment": {
+    "system": "Linux",
+    "architecture": "x86_64"
+  },
+  "worktreeChanges": [],
+  "xctest": {
+    "count": 66,
+    "groups": {
+      "AxiomNumericsTests.BoxPlotFencePrecisionTests": 8,
+      "AxiomNumericsTests.StatisticalPlotTests": 8,
+      "AxiomAppTests.NativePlotSeriesTests": 7,
+      "AxiomAppTests.NativeStatisticalPlotTests": 6,
+      "AxiomAppTests.NativeStudentPlotWorkflowTests": 7,
+      "AxiomMathTests.StatisticalPlotExpressionTests": 10,
+      "AxiomAutomationTests.StatisticalChartRenderingTests": 5,
+      "AxiomAutomationTests.StatisticalFenceRenderingTests": 2,
+      "AxiomAutomationTests.StatisticalPlotWorkspaceTests": 10,
+      "AxiomAutomationTests.TableChartTests": 3
+    },
+    "failedOrSkipped": []
+  },
+  "statisticalExpressionCases": {
+    "caseCount": 27,
+    "cliPassed": 27,
+    "mcpPassed": 27,
+    "verificationIssues": []
+  },
+  "retainedControls": [
+    {
+      "file": "ListControlResults.json",
+      "result": {
+        "sourceCommit": "e4f812839ca9a34f00fc790f8b9c47670eb5d920",
+        "caseCount": 32,
+        "cliPassed": null,
+        "mcpPassed": null,
+        "passed": true,
+        "verificationIssues": []
+      }
+    },
+    {
+      "file": "FenceResults.json",
+      "result": {
+        "sourceCommit": "e4f812839ca9a34f00fc790f8b9c47670eb5d920",
+        "caseCount": 39,
+        "cliPassed": 39,
+        "mcpPassed": 39,
+        "passed": true,
+        "verificationIssues": []
+      }
+    }
+  ],
+  "artifact": {
+    "id": 18322198926,
+    "name": "NativeStatisticalPresentation-e4f812839ca9a34f00fc790f8b9c47670eb5d920",
+    "size_in_bytes": 127551,
+    "url": "https://api.github.com/repos/airanluo-dot/Axiom/actions/artifacts/18322198926",
+    "archive_download_url": "https://api.github.com/repos/airanluo-dot/Axiom/actions/artifacts/18322198926/zip",
+    "expired": false,
+    "created_at": "2026-12-31T10:36:51Z",
+    "expires_at": "2027-01-14T10:36:49Z",
+    "updated_at": "2026-12-31T10:36:51Z",
+    "digest": "sha256:0b7e5d0c6572683d20014ebd4b02f33de823b36b88c31b4e0822295cd7f14f41",
+    "workflow_run": {
+      "id": 52948206794,
+      "repository_id": 1518101032,
+      "head_repository_id": 1518101032,
+      "head_branch": "codex/native-statistical-presentation-20261231",
+      "head_sha": "e4f812839ca9a34f00fc790f8b9c47670eb5d920"
+    }
+  },
+  "macOSSourceParse": "passed with Linux Swift frontend arm64-apple-macosx27.0; syntax-only",
+  "nativeUIExecuted": false,
+  "nativePixelsInspected": false,
+  "physicalAcceptance": "pending",
+  "full358RequirementAcceptance": "pending",
+  "limitations": [
+    "Shared adapters, geometry and protocol assertions are not macOS SwiftUI compilation or visible pixel acceptance.",
+    "The separate 0b8c184 Mac run52945996033 failed: The visible formula source toggle is missing. Its exact currentStep/AX evidence remains under diagnosis; no pass is attributed to this candidate.",
+    "Actual statistical expression SVG and persisted configuration remain separate reproduced work on codex/statistical-persistence-20261231."
+  ]
+}

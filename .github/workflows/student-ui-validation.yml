@@ -34,6 +34,8 @@ jobs:
         run: |
           set -euo pipefail
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          mkdir -p artifacts/native-crashes
+          touch artifacts/native-crashes/job-start
           python3 script/version.py
           python3 script/build_native_math.py --check
           python3 script/verify_swiftmath.py
@@ -121,6 +123,9 @@ jobs:
       - name: Use visible controls, save and reopen, then read the actual file through both helpers
         if: ${{ !cancelled() && steps.package.outcome == 'success' }}
         run: python3 script/test_native_student_ui.py --app dist/Axiom.app --output artifacts/native-student-ui
+      - name: Retain matching application reports even after a failed UI assertion
+        if: always()
+        run: python3 script/collect_native_crash_reports.py --since artifacts/native-crashes/job-start
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
@@ -133,6 +138,9 @@ jobs:
             artifacts/native-student-ui/Documents/
             artifacts/native-student-ui/Attachments/*.json
             artifacts/native-student-ui/Attachments/*.txt
+            artifacts/native-student-ui/Attachments/*.ips
+            artifacts/native-student-ui/Attachments/*.crash
+            artifacts/native-crashes/
             artifacts/student-application-build.log
             artifacts/native-source/
             artifacts/rendering/

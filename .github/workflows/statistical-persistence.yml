@@ -1,0 +1,109 @@
+name: Statistical plot persistence checks
+on:
+  push:
+    branches: [codex/statistical-persistence-20261231]
+    paths:
+      - 'Sources/**'
+      - 'Tests/**'
+      - 'script/**'
+      - 'Docs/ValidationCases/StatisticalPlotPersistence.json'
+      - '.github/workflows/statistical-persistence.yml'
+permissions:
+  contents: read
+concurrency:
+  group: axiom-statistical-persistence-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  statistical-persistence:
+    runs-on: ubuntu-24.04
+    container: swift:6.2-noble
+    timeout-minutes: 25
+    defaults:
+      run:
+        shell: bash
+        working-directory: ${{ github.workspace }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 0
+      - name: Install locked build prerequisites
+        run: |
+          apt-get update -qq
+          apt-get install -y --no-install-recommends python3 build-essential m4 cmake curl xz-utils ca-certificates
+      - uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
+        id: native-cache
+        with:
+          path: .native-math
+          key: native-math-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('ThirdParty/native-math.lock.json', 'script/build_native_math.py') }}
+      - name: Check actual native arithmetic, formula sources and version
+        id: dependencies
+        run: |
+          mkdir -p artifacts/statistical-persistence
+          set -o pipefail
+          python3 script/build_native_math.py --check 2>&1 | tee artifacts/statistical-persistence/native-math-check.log
+          python3 script/verify_swiftmath.py 2>&1 | tee artifacts/statistical-persistence/swiftmath-check.log
+          python3 script/version.py
+          python3 -m py_compile script/test_statistical_plot_persistence_reference.py
+          python3 script/sync_schemas.py
+      - name: Preserve verified dependencies even if a mathematical assertion fails
+        if: ${{ !cancelled() && steps.dependencies.outcome == 'success' && steps.native-cache.outputs.cache-hit != 'true' }}
+        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: .native-math
+          key: ${{ steps.native-cache.outputs.cache-primary-key }}
+      - name: Identify the actual checkout
+        id: identity
+        if: ${{ !cancelled() && steps.dependencies.outcome == 'success' }}
+        run: |
+          python3 - <<'PY'
+          import json, os, pathlib, platform, sys
+          sys.path.insert(0, 'script')
+          from test_formula_context_reference import git_metadata
+          from release_gate import source_fingerprint
+          source = git_metadata('rev-parse', 'HEAD')
+          if not source or source != os.environ['GITHUB_SHA']:
+              raise SystemExit('Actual source differs from the triggering commit')
+          record = dict(sourceCommit=source, sourceFingerprint=source_fingerprint(),
+                        worktreeChanges=git_metadata('status', '--porcelain').splitlines(),
+                        system=platform.system(), architecture=platform.machine(),
+                        nativeUIExecuted=False, nativePixelsInspected=False)
+          pathlib.Path('artifacts/statistical-persistence/SourceIdentity.json').write_text(json.dumps(record, indent=2)+'\n')
+          print(json.dumps(record))
+          PY
+      - name: Build actual CLI and MCP helpers
+        id: helpers
+        if: ${{ !cancelled() && steps.identity.outcome == 'success' }}
+        run: |
+          set -o pipefail
+          swift build --jobs 2 --product axiom 2>&1 | tee artifacts/statistical-persistence/cli-build.log
+          swift build --jobs 2 --product axiom-mcp 2>&1 | tee artifacts/statistical-persistence/mcp-build.log
+      - name: Exercise the fixed statistical save, reopen and actual SVG cases
+        if: ${{ !cancelled() && steps.helpers.outcome == 'success' }}
+        run: |
+          set -o pipefail
+          python3 script/test_statistical_plot_persistence_reference.py --output artifacts/statistical-persistence/ReferenceResults.json 2>&1 | tee artifacts/statistical-persistence/reference.log
+      - name: Preserve actual responses independently of case success
+        if: ${{ !cancelled() && steps.helpers.outcome == 'success' }}
+        run: |
+          python3 - <<'PY'
+          import base64, json, pathlib
+          path = pathlib.Path('artifacts/statistical-persistence/ReferenceResults.json')
+          raw = path.read_bytes()
+          receipt = json.loads(raw)
+          print('AXIOM_STAT_PERSIST_METADATA '+json.dumps({key: receipt[key] for key in (
+              'sourceCommit','caseCount','cliPassed','mcpPassed','verificationIssues','passed')}))
+          encoded = base64.b64encode(raw).decode('ascii')
+          print('AXIOM_STAT_PERSIST_RECEIPT_BEGIN')
+          for offset in range(0, len(encoded), 120):
+              print(encoded[offset:offset+120])
+          print('AXIOM_STAT_PERSIST_RECEIPT_END')
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: StatisticalPlotPersistence-${{ github.sha }}
+          path: |
+            artifacts/statistical-persistence/
+            .native-math/BuildReceipt.json
+          if-no-files-found: error
+          retention-days: 14

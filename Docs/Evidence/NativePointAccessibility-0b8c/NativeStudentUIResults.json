@@ -1,0 +1,331 @@
+{
+  "schemaVersion": 1,
+  "startedUTC": "2026-12-31T10:27:13.291382+00:00",
+  "scope": "native typed student workflow; not full 358-requirement acceptance",
+  "appPath": "/Users/runner/work/Axiom/Axiom/dist/Axiom.app",
+  "environment": {
+    "system": "Darwin",
+    "machine": "arm64",
+    "platform": "macOS-27.0.1-arm64-arm-64bit-Mach-O",
+    "macos": "27.0.1",
+    "xcode": "Xcode 27.1\nBuild version 27A9275",
+    "sdk": "27.0",
+    "hw.model": "VirtualMac2,1",
+    "hw.memsize": "7516192768"
+  },
+  "commands": [
+    {
+      "argv": [
+        "sw_vers",
+        "-productVersion"
+      ],
+      "log": "Logs/macos-version.log",
+      "processID": 17196,
+      "exitCode": 0,
+      "elapsedSeconds": 0.034889667000015834
+    },
+    {
+      "argv": [
+        "xcodebuild",
+        "-version"
+      ],
+      "log": "Logs/xcode-version.log",
+      "processID": 17197,
+      "exitCode": 0,
+      "elapsedSeconds": 0.5934124159999783
+    },
+    {
+      "argv": [
+        "xcrun",
+        "--sdk",
+        "macosx",
+        "--show-sdk-version"
+      ],
+      "log": "Logs/sdk-version.log",
+      "processID": 17200,
+      "exitCode": 0,
+      "elapsedSeconds": 0.01615170799993848
+    },
+    {
+      "argv": [
+        "sysctl",
+        "-n",
+        "hw.model"
+      ],
+      "log": "Logs/hw-model.log",
+      "processID": 17201,
+      "exitCode": 0,
+      "elapsedSeconds": 0.010684500000024855
+    },
+    {
+      "argv": [
+        "sysctl",
+        "-n",
+        "hw.memsize"
+      ],
+      "log": "Logs/hw-memsize.log",
+      "processID": 17202,
+      "exitCode": 0,
+      "elapsedSeconds": 0.008523665999973673
+    },
+    {
+      "argv": [
+        "pgrep",
+        "-x",
+        "Axiom"
+      ],
+      "log": "Logs/existing-app-processes.log",
+      "processID": 17203,
+      "exitCode": 1,
+      "elapsedSeconds": 0.06828258300004109
+    },
+    {
+      "argv": [
+        "codesign",
+        "--verify",
+        "--deep",
+        "--strict",
+        "/Users/runner/work/Axiom/Axiom/dist/Axiom.app"
+      ],
+      "log": "Logs/app-signature-verification.log",
+      "processID": 17204,
+      "exitCode": 0,
+      "elapsedSeconds": 0.42824495800005025
+    },
+    {
+      "argv": [
+        "xcodebuild",
+        "-project",
+        "/Users/runner/work/Axiom/Axiom/Axiom.xcodeproj",
+        "-scheme",
+        "AxiomStudentUITests",
+        "-configuration",
+        "Debug",
+        "-destination",
+        "platform=macOS,arch=arm64",
+        "-derivedDataPath",
+        "/Users/runner/work/Axiom/Axiom/artifacts/native-student-ui/DerivedData",
+        "-resultBundlePath",
+        "/Users/runner/work/Axiom/Axiom/artifacts/native-student-ui/Build.xcresult",
+        "build-for-testing"
+      ],
+      "log": "Logs/build-for-testing.log",
+      "processID": 17205,
+      "exitCode": 0,
+      "elapsedSeconds": 211.75649862500006
+    },
+    {
+      "argv": [
+        "xcodebuild",
+        "test-without-building",
+        "-xctestrun",
+        "/Users/runner/work/Axiom/Axiom/artifacts/native-student-ui/DerivedData/Build/Products/AxiomStudentUI-Configured.xctestrun",
+        "-destination",
+        "platform=macOS,arch=arm64",
+        "-parallel-testing-enabled",
+        "NO",
+        "-resultBundlePath",
+        "/Users/runner/work/Axiom/Axiom/artifacts/native-student-ui/StudentUI.xcresult"
+      ],
+      "log": "Logs/test-without-building.log",
+      "processID": 25499,
+      "exitCode": 65,
+      "elapsedSeconds": 362.20037487499997
+    },
+    {
+      "argv": [
+        "xcrun",
+        "xcresulttool",
+        "get",
+        "test-results",
+        "summary",
+        "--path",
+        "/Users/runner/work/Axiom/Axiom/artifacts/native-student-ui/StudentUI.xcresult"
+      ],
+      "log": "Logs/xcresult-summary.log",
+      "processID": 39874,
+      "exitCode": 0,
+      "elapsedSeconds": 2.9145527910000055
+    },
+    {
+      "argv": [
+        "xcrun",
+        "xcresulttool",
+        "export",
+        "attachments",
+        "--path",
+        "/Users/runner/work/Axiom/Axiom/artifacts/native-student-ui/StudentUI.xcresult",
+        "--output-path",
+        "/Users/runner/work/Axiom/Axiom/artifacts/native-student-ui/Attachments"
+      ],
+      "log": "Logs/xcresult-attachments.log",
+      "processID": 40270,
+      "exitCode": 0,
+      "elapsedSeconds": 0.36908316699987154
+    },
+    {
+      "argv": [
+        "/opt/homebrew/opt/python@3.15/bin/python3.15",
+        "/Users/runner/work/Axiom/Axiom/script/verify_native_student_document.py",
+        "/Users/runner/work/Axiom/Axiom/artifacts/native-student-ui/Documents/StudentWorkflow.axiom",
+        "--binary-dir",
+        "/Users/runner/work/Axiom/Axiom/dist/Axiom.app/Contents/Helpers",
+        "--source-root",
+        "/Users/runner/work/Axiom/Axiom",
+        "--output",
+        "/Users/runner/work/Axiom/Axiom/artifacts/native-student-ui/ReadbackResults.json",
+        "--require-autosave",
+        "--ui-receipt",
+        "/Users/runner/work/Axiom/Axiom/artifacts/native-student-ui/UIResults.json"
+      ],
+      "log": "Logs/read-only-cli-mcp.log",
+      "processID": 40285,
+      "exitCode": 1,
+      "elapsedSeconds": 0.9898593749999236
+    }
+  ],
+  "verificationIssues": [
+    "Actual XCUITest execution failed",
+    "Expected exactly one completed student UI test without skips or expected failures",
+    "The UI test did not complete the full typed/save/reopen workflow",
+    "The actual point drag, coordinate trace and native undo/redo workflow did not complete",
+    "The actual open-document edit and Undo autosave workflow did not complete",
+    "CLI/MCP readback of the UI-saved document failed"
+  ],
+  "uiTestExecution": "failed",
+  "physicalMacAcceptance": "pending",
+  "fullVisualReview": "pending",
+  "passed": false,
+  "sourceRoot": "/Users/runner/work/Axiom/Axiom",
+  "sourceCommit": "0b8c18459b12e37c28440a25a05f319bf01ce05e",
+  "sourceWorktreeChanges": [],
+  "sourceFingerprint": "6510640fd22964b22793ae51a934d19957f193c062b1cded983666832f3cee48",
+  "configurationChecks": {
+    "passed": true,
+    "checks": [
+      "unique-PBX-object-identifiers",
+      "UI-product-and-source-group",
+      "shared-serial-active-scheme",
+      "Xcode-only-test-target"
+    ],
+    "xcodeProjectParse": "not-run",
+    "macOSCompile": "not-run",
+    "nativeUI": "not-run"
+  },
+  "lastCommand": "read-only-cli-mcp",
+  "appInfo": {
+    "CFBundleIdentifier": "io.github.airanluo-dot.Axiom",
+    "CFBundleVersion": "66",
+    "CFBundleShortVersionString": "0.1.0",
+    "AxiomReleaseVersion": "0.1.0-beta.1",
+    "AxiomReleaseChannel": "beta"
+  },
+  "configuredVersion": {
+    "major": 0,
+    "minor": 1,
+    "patch": 0,
+    "prerelease": [
+      "beta",
+      "1"
+    ],
+    "build": 66,
+    "product": "Axiom"
+  },
+  "binarySHA256": {
+    "Axiom": "791972cd29e4c95e09a7309b913c978942d92ad8f732fcd03147a0682bcd6610",
+    "axiom": "df2c3574d9781466b0395e89ae1bb7eaa161336d1eb5d4e876e531b807841089",
+    "axiom-mcp": "c120c485bb5237e0c9062151c7915fa56a845cab5217e99706007045bf5a5038"
+  },
+  "generatedTestRun": {
+    "path": "DerivedData/Build/Products/AxiomStudentUI-Configured.xctestrun",
+    "sha256": "9834298c04cde0fea8ba29927a50dabc57e4dc82babbaa56b6239f074ff7d6c9"
+  },
+  "xcresultPath": "StudentUI.xcresult",
+  "xcresultSummary": {
+    "devicesAndConfigurations": [
+      {
+        "device": {
+          "architecture": "arm64",
+          "deviceId": "afd43ed8c526b72406da83adf5e80cfc71b268b1",
+          "deviceName": "My Mac",
+          "modelName": "Virtual Machine",
+          "osBuildNumber": "26A434",
+          "osVersion": "27.0.1",
+          "platform": "macOS"
+        },
+        "expectedFailures": 0,
+        "failedTests": 1,
+        "passedTests": 0,
+        "skippedTests": 0,
+        "testPlanConfiguration": {
+          "configurationId": "1",
+          "configurationName": "Test Scheme Action"
+        }
+      }
+    ],
+    "environmentDescription": "AxiomStudentUITests · Built with macOS 27.0.1",
+    "expectedFailures": 0,
+    "failedTests": 1,
+    "finishTime": 1798713406.782,
+    "passedTests": 0,
+    "result": "Failed",
+    "runtimeWarnings": [],
+    "skippedTests": 0,
+    "startTime": 1798713049.754,
+    "statistics": [],
+    "testFailures": [
+      {
+        "failureText": "failed: caught error: \"WorkflowFailure(message: \"The visible formula source toggle is missing\")\"",
+        "targetName": "AxiomStudentUITests",
+        "testIdentifier": 1,
+        "testIdentifierString": "StudentWorkflowUITests/testTypedCurvesIntersectionsSaveAndReopen()",
+        "testIdentifierURL": "test://com.apple.xcode/Axiom/AxiomStudentUITests/StudentWorkflowUITests/testTypedCurvesIntersectionsSaveAndReopen",
+        "testName": "testTypedCurvesIntersectionsSaveAndReopen()"
+      }
+    ],
+    "title": "Test - AxiomStudentUITests",
+    "topInsights": [],
+    "totalTestCount": 1
+  },
+  "attachmentLedger": {
+    "manifestSHA256": "e6cbde61e058a90cc838fecb97beb9d26ec34ea9d85045001f2d826c85b7f061",
+    "filename": "B660DFDD-EC8C-4B30-80DD-0EDC4F695073.json",
+    "sha256": "f56e697193095daeb0b0d61b359dfbb41aeada1151947d8297c9018ab9aacef7",
+    "files": {
+      "00-empty-workspace-accessibility.txt": "1cd4ad8fbc65ca091ba62cc9f3065168193801ca0e662c065ce3ae5ac0629f31",
+      "00-empty-workspace.png": "18ae0e08cf3d0a7438750b3ee3937a903b65d88a1254b54901149a92d9e458f1",
+      "00-open-panel-accessibility.txt": "ac8f3693ae17f53ef1178095bdbc0fee205115da68dacdf8d4e6100aa4f3307b",
+      "01-entered-curves-and-intersections-accessibility.txt": "e946d31b65c4a61e4e30c98eee9b6546784169837d3a44ec1f92129fc7bbefea",
+      "01-entered-curves-and-intersections.png": "891c97ba3f47d3d638aedc86ec13bbb569e6633230873112accf2ff333eb35ec",
+      "02-canvas-before-save.png": "ec5c3278beca20f77daaa40ad5dbc3f2cfdc5cff24d361d2bf7ddef8f5ac9e31",
+      "03-location-accessibility.txt": "3a32f417c835ed9f3f8a3455d94c25e831e48b691e596537acc082253ca7ccb6",
+      "03-location.png": "dffa8563b5077b31627ef187786cecefaadff70c88dc2006aaf73779eabc103a",
+      "03-system-save-panel-accessibility.txt": "c3ed640434893cf85c99c29e2cf6fd7bda16ed81d04d7a3baf8121a14230333d",
+      "03-system-save-panel.png": "e742ad8ab95da9b14d13cbdff221cd2104dd7fb710a99fae4528130b5b8070d7",
+      "04-location-accessibility.txt": "7bf44aa3cea444465c7e64c3474b3658be797bdcf83d6d692aba69853146a99c",
+      "04-location.png": "ff5565bafd6c84913ba53be4d8f66b893fcf9713d7be6372600d9c9451ee2b8e",
+      "04-system-open-panel-accessibility.txt": "bec5ccd182d6cb10cb8e395008bf33f4b7673b433b28dcb3d72636f101876cc7",
+      "04-system-open-panel.png": "4e3118f74faf61881313a566e6ab447f15d34183990b2833815b8d4e4e0dd7bd",
+      "05-reopened-curves-and-intersections-accessibility.txt": "bc7506ad910618cfe562ad483d02d7e20941bda23078007a78efdf12c8185766",
+      "05-reopened-curves-and-intersections.png": "c21f4526aed976a867f3ed8043672f881b4da291ce67991f783daf3638b74591",
+      "06-canvas-after-reopen.png": "ec5c3278beca20f77daaa40ad5dbc3f2cfdc5cff24d361d2bf7ddef8f5ac9e31",
+      "07-independent-window-after-redo-accessibility.txt": "4231512dfbd160bf1515456c629ddd45f341983ce6468bb17e85314f08ff9218",
+      "07-independent-window-after-redo.png": "7c2b1e45715cd570bd4cc418e639c4984baa370b6f595242c0fa7dcdb06266b3",
+      "07-location-accessibility.txt": "5ff5e2ae4e0e778a4a7b5702267e0283af246b7b2b2811f82e6aa090621b7d4a",
+      "07-location.png": "a883107038681bca79664461dbd1b84fe4b78aa18434a9dad65ef19845bb429e",
+      "07-new-window-accessibility.txt": "b39589f25a94db575e0291aa631b74918a3dff1e35e5d38f83a4869937b8ef1e",
+      "07-new-window.png": "a3fdb5d26141deddb87bc277e248f2d935e8f8ee7b83031e8d8bc70dadf868f9",
+      "07-system-save-panel-accessibility.txt": "2d77900e62baaad18af2f999124492c1ed71568b8ff9ce24e014bdc4a6ee556d",
+      "07-system-save-panel.png": "dd4929940269006435997e3478160b334081a0ba575aebe0f8db5626b5c143c4",
+      "08-original-after-independent-window.png": "fc5d12bf3da9686e3585f8dd6ab30cfb82a51e7a5983ad6bc735559c5b560cbf",
+      "UIResults.json": "6bc9b24ea31236bc44b1a906d58768ed4c7e5d80bc0f0d2b08598fcb3b52da7e"
+    }
+  },
+  "uiReceipt": {
+    "path": "UIResults.json",
+    "sha256": "6bc9b24ea31236bc44b1a906d58768ed4c7e5d80bc0f0d2b08598fcb3b52da7e",
+    "status": "failed"
+  },
+  "readbackPath": "ReadbackResults.json",
+  "finishedUTC": "2026-12-31T10:36:53.369273+00:00"
+}

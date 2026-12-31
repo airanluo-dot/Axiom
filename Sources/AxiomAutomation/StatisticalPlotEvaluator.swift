@@ -19,6 +19,18 @@ public struct StatisticalPlotOptions: Codable, Sendable, Equatable {
         self.excludeOutliers = excludeOutliers; self.verticalOffset = verticalOffset; self.boxHeight = boxHeight
     }
 
+    public init(configuration: StatisticalPlotConfiguration?) throws {
+        let value = try (configuration ?? .init()).validated()
+        guard let alignment = StatisticalBinAlignment(rawValue: value.alignment),
+              let scale = HistogramScale(rawValue: value.scale),
+              let position = DotPlotPosition(rawValue: value.position) else {
+            throw AutomationError.invalidArgument("Statistical document options do not match the shared plot types")
+        }
+        self.init(alignment: alignment, scale: scale, position: position,
+                  excludeOutliers: value.excludeOutliers,
+                  verticalOffset: value.verticalOffset, boxHeight: value.boxHeight)
+    }
+
     private enum CodingKeys: String, CodingKey { case alignment, scale, position, excludeOutliers, verticalOffset, boxHeight }
     public init(from decoder: Decoder) throws {
         let c = try decoder.container(keyedBy: CodingKeys.self)

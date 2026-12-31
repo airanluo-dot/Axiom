@@ -76,7 +76,7 @@ jobs:
         if: ${{ !cancelled() && steps.identity.outcome == 'success' }}
         run: |
           set -o pipefail
-          swift test --jobs 2 --filter 'DocumentTests|WorkspaceFieldValidationTests|WorkspaceFieldEntryPointTests|DocumentVersionCompatibilityTests' --xunit-output artifacts/document-compatibility/tests.xml 2>&1 | tee artifacts/document-compatibility/swift-tests.log
+          swift test --jobs 2 --filter 'DocumentTests|WorkspaceFieldValidationTests|WorkspaceFieldEntryPointTests|DocumentVersionCompatibilityTests|FileOperationsTests' --xunit-output artifacts/document-compatibility/tests.xml 2>&1 | tee artifacts/document-compatibility/swift-tests.log
       - name: Build actual CLI and MCP helpers
         id: helpers
         if: ${{ !cancelled() && steps.identity.outcome == 'success' }}
@@ -89,6 +89,11 @@ jobs:
         run: |
           set -o pipefail
           python3 script/test_document_compatibility_reference.py --output artifacts/document-compatibility/ReferenceResults.json 2>&1 | tee artifacts/document-compatibility/reference.log
+      - name: Verify file organization still preserves revision and original bytes
+        if: ${{ !cancelled() && steps.helpers.outcome == 'success' }}
+        run: |
+          set -o pipefail
+          python3 script/test_document_file_reference.py --output artifacts/document-compatibility/FileOperationsResults.json 2>&1 | tee artifacts/document-compatibility/file-operations.log
       - name: Preserve actual responses independently of case success
         if: ${{ !cancelled() && steps.helpers.outcome == 'success' }}
         run: |
@@ -104,6 +109,18 @@ jobs:
           for offset in range(0, len(encoded), 120):
               print(encoded[offset:offset+120])
           print('AXIOM_DOCUMENT_COMPAT_RECEIPT_END')
+          import hashlib, xml.etree.ElementTree as ET
+          xml_path = pathlib.Path('artifacts/document-compatibility/tests.xml')
+          if xml_path.is_file():
+              cases = list(ET.parse(xml_path).getroot().iter('testcase'))
+              entries = [dict(classname=c.get('classname'), name=c.get('name'),
+                              failed=c.find('failure') is not None, error=c.find('error') is not None,
+                              skipped=c.find('skipped') is not None) for c in cases]
+              summary = dict(testCount=len(entries), failures=sum(c['failed'] for c in entries),
+                             errors=sum(c['error'] for c in entries), skipped=sum(c['skipped'] for c in entries),
+                             xmlSHA256=hashlib.sha256(xml_path.read_bytes()).hexdigest(), methods=entries)
+              pathlib.Path('artifacts/document-compatibility/TestMethods.json').write_text(json.dumps(summary, indent=2)+'\n')
+              print('AXIOM_DOCUMENT_COMPAT_XUNIT '+json.dumps(summary))
           PY
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()

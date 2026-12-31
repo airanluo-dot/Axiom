@@ -1,0 +1,163 @@
+{
+  "schemaVersion": 1,
+  "caseCount": 17,
+  "defaults": {
+    "alignment": "center",
+    "scale": "count",
+    "position": "exact",
+    "excludeOutliers": true,
+    "verticalOffset": 1,
+    "boxHeight": 1
+  },
+  "plots": {
+    "histogram": {
+      "kind": "histogram",
+      "source": "histogram([0,0,1,3],2)",
+      "data": [
+        "0",
+        "0",
+        "1",
+        "3"
+      ],
+      "width": "2",
+      "options": {
+        "alignment": "left",
+        "scale": "density",
+        "position": "exact",
+        "excludeOutliers": true,
+        "verticalOffset": 1,
+        "boxHeight": 1
+      }
+    },
+    "dotplot": {
+      "kind": "dotplot",
+      "source": "dotplot([0.2,0.2,1.2])",
+      "data": [
+        "1/5",
+        "1/5",
+        "6/5"
+      ],
+      "width": "1",
+      "options": {
+        "alignment": "center",
+        "scale": "count",
+        "position": "binned",
+        "excludeOutliers": true,
+        "verticalOffset": 1,
+        "boxHeight": 1
+      }
+    },
+    "boxplot": {
+      "kind": "boxplot",
+      "source": "boxplot([0,0,0,0,1,1,3])",
+      "data": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "1",
+        "1",
+        "3"
+      ],
+      "width": "1",
+      "options": {
+        "alignment": "center",
+        "scale": "count",
+        "position": "exact",
+        "excludeOutliers": false,
+        "verticalOffset": 4,
+        "boxHeight": 2
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "default-histogram-svg",
+      "category": "svg",
+      "plot": "histogram",
+      "stored": false
+    },
+    {
+      "id": "default-dotplot-svg",
+      "category": "svg",
+      "plot": "dotplot",
+      "stored": false
+    },
+    {
+      "id": "default-boxplot-svg",
+      "category": "svg",
+      "plot": "boxplot",
+      "stored": false
+    },
+    {
+      "id": "configured-histogram-svg",
+      "category": "svg",
+      "plot": "histogram",
+      "stored": true
+    },
+    {
+      "id": "configured-dotplot-svg",
+      "category": "svg",
+      "plot": "dotplot",
+      "stored": true
+    },
+    {
+      "id": "configured-boxplot-svg",
+      "category": "svg",
+      "plot": "boxplot",
+      "stored": true
+    },
+    {
+      "id": "saved-options-json",
+      "category": "roundtrip",
+      "format": "json"
+    },
+    {
+      "id": "saved-options-md",
+      "category": "roundtrip",
+      "format": "md"
+    },
+    {
+      "id": "saved-options-latex",
+      "category": "roundtrip",
+      "format": "latex"
+    },
+    {
+      "id": "saved-options-mathml",
+      "category": "roundtrip",
+      "format": "mathml"
+    },
+    {
+      "id": "selected-histogram",
+      "category": "selection",
+      "plot": "histogram"
+    },
+    {
+      "id": "selected-dotplot",
+      "category": "selection",
+      "plot": "dotplot"
+    },
+    {
+      "id": "selected-boxplot",
+      "category": "selection",
+      "plot": "boxplot"
+    },
+    {
+      "id": "identical-source-selected-by-id",
+      "category": "duplicate"
+    },
+    {
+      "id": "explicit-options-override",
+      "category": "override"
+    },
+    {
+      "id": "invalid-box-dimensions-no-output",
+      "category": "invalid"
+    },
+    {
+      "id": "expression-and-block-id-are-ambiguous",
+      "category": "ambiguous"
+    }
+  ],
+  "reference": "Independent rational bin/quantile references, actual XML polygon/dot coordinates, and complete editable document equality. No generated native pixels or local AI output."
+}

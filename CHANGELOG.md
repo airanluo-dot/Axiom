@@ -1,5 +1,16 @@
 # Changelog
 
+## Axiom 0.1.0 Beta 1 development (unreleased)
+
+- Keep inserted radicals distinct from custom function names, including
+  subscripts and Unicode primes. Preserve exact coordinates across graph edits.
+- Support statistical graph expressions, saved display options, SVG export,
+  exact bin membership and box-plot fences. Retain conics under extreme scales.
+- Add searchable local guidance and editable examples. Keep directory results
+  inside the selected workspace and support revealing a saved file in Finder.
+- Inspect the actual mounted DMG and extracted ZIP before publication. A
+  development build or automated check does not constitute a release.
+
 ## 0.1.0 Beta 1 development — Build 63 candidate (unreleased, verification pending)
 
 - Preserve both parallel histories, including the existing native setup,

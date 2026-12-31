@@ -11,3 +11,11 @@ Run the locked dependency checks, build both helpers, then `python3 script/test_
 ## Actual original baseline
 
 [Run 52952220961](https://github.com/airanluo-dot/Axiom/actions/runs/52952220961), source `c27ac2abd5624a391b06a76fbe9fcb4b0920bfcb`, Linux x86_64, source fingerprint `7e4c8ee93d6e2f367ef54618bb2298c45f72af74195eb0675f0d297ef783a58f`: 35 selected XCTest methods passed; CLI and MCP each passed 10/18 fixed cases. All four historical-document checks passed. Eight unsupported-version inputs per helper instead returned missing-data/current-format type errors. Rejected files stayed byte-identical. The real first failure is recorded in [the original receipt](Evidence/DocumentCompatibility-Before.json), [complete job output](Evidence/DocumentCompatibility-Before.log) and [source/artifact summary](Evidence/DocumentCompatibility-Before-Summary.json). No future-schema conversion has been attempted.
+
+## Saved targeted correction, awaiting execution
+
+`DocumentCodec` now reads the integer schema header before decoding the current body. Unsupported versions return `DocumentError.unsupportedVersion` even if all schema-1 body fields are absent or their representation has changed. Schema 1 still uses the same complete Codable/value/unknown-field validation. Invalid or missing headers are not coerced; lower unsupported values are no longer described as newer. There is no guessed migration and no rewrite-on-open.
+
+The app reader, imported files and inline machine workspaces already share this codec. Four new XCTest methods check typed error precedence, header types and the actual original schema-1 bytes. The original 18-case fixture and checker are unchanged. The candidate preserves source and file-organization corrections from `6f5ea70c63a34dd51fd46c1065042375c881d0fa`, including the later occupied-link destination checks; the existing 36 file operations also run as a control.
+
+This checkpoint is saved before the post-fix run. The original failed `FILES-011` status remains until actual results are available. Native UI, arbitrary historical formats, cross-schema conversion and final acceptance are not established.

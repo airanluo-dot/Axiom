@@ -134,6 +134,9 @@ jobs:
             artifacts/normal-interval/ReferenceResults.json
             artifacts/inference/
             artifacts/descriptive/ReferenceResults.json
+            artifacts/file-management/ReferenceResults.json
+            artifacts/document-compatibility/
+            artifacts/statistical-persistence/
             artifacts/document-list/ReferenceResults.json
             artifacts/drag-source/ReferenceResults.json
             artifacts/formula-insertion-boundary/
@@ -386,6 +389,8 @@ jobs:
             artifacts/native-student-ui/Documents/
             artifacts/native-student-ui/Attachments/*.json
             artifacts/native-student-ui/Attachments/*.txt
+            artifacts/native-student-ui/Attachments/*.ips
+            artifacts/native-student-ui/Attachments/*.crash
             artifacts/NativeMethods.json
             artifacts/native-tests.xml
             artifacts/native-tests-swift-testing.xml
@@ -438,6 +443,9 @@ jobs:
             artifacts/normal-interval/ReferenceResults.json
             artifacts/inference/
             artifacts/descriptive/ReferenceResults.json
+            artifacts/file-management/ReferenceResults.json
+            artifacts/document-compatibility/
+            artifacts/statistical-persistence/
             artifacts/document-list/ReferenceResults.json
             artifacts/drag-source/ReferenceResults.json
             artifacts/formula-insertion-boundary/

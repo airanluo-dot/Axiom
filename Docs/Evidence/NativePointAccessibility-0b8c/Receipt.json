@@ -1,0 +1,124 @@
+{
+  "schemaVersion": 1,
+  "sourceCommit": "0b8c18459b12e37c28440a25a05f319bf01ce05e",
+  "sourceFingerprint": "6510640fd22964b22793ae51a934d19957f193c062b1cded983666832f3cee48",
+  "build": 66,
+  "nativeRun": 52945996033,
+  "nativeJob": 163923598129,
+  "nativeTestStatus": "failed",
+  "physicalMacAcceptance": "pending",
+  "originalArtifacts": [
+    {
+      "id": 18322693083,
+      "bytes": 10485794,
+      "SHA256": "4956f1b57334471bb515a0121375542a04daefc3dab89c87a789dbdea7399c18"
+    },
+    {
+      "id": 18323297691,
+      "bytes": 162427669,
+      "SHA256": "1c59532c13343096f9fde7a4fd698ddb4fdac9fbe7dcffa5d579723005636953"
+    }
+  ],
+  "readers": [
+    {
+      "sourceCommit": "7982b0a9c5a573904c5d2fe162710ac97419403a",
+      "run": 52949851922,
+      "job": 163936530293,
+      "scope": "Original student artifact and retained receipts",
+      "status": "success"
+    },
+    {
+      "sourceCommit": "3c29f8ce5d8adb1cb970d443431719172b377a69",
+      "run": 52950101839,
+      "job": 163937366541,
+      "scope": "Original xcresult artifact, crash and accessibility attachments",
+      "status": "success"
+    },
+    {
+      "sourceCommit": "17de45ff9e19b8a27413066433e7493f90e84102",
+      "run": 52950370191,
+      "job": 163938264768,
+      "scope": "Byte-preserved original UTF-8 UI receipts",
+      "status": "success"
+    }
+  ],
+  "readersExecuteProduct": false,
+  "currentStep": "point-drag-trace-undo",
+  "completedSubflows": [
+    "original typed curves, intersections, system save/reopen and unchanged document bytes",
+    "independent document window with computed 2+3, insertion, Undo/Redo and separate saved identities"
+  ],
+  "unfinishedSubflows": [
+    "point drag and keyboard trace",
+    "point Undo/Redo and save/reopen",
+    "open-document autosave and Undo autosave"
+  ],
+  "crash": {
+    "filename": "Axiom-2026-12-31-103637.ips",
+    "attachment": "Attachments/26C42C10-0C21-44C0-9DB4-E4D483544E5A.ips",
+    "bytes": 37081,
+    "SHA256": "d134a4916fe3630b0f48aef0b691a84a75700c6c39a56bc6346af3d21c703e87",
+    "pid": 25722,
+    "exception": {
+      "codes": "0x0000000000000002, 0x000000016e673fc0",
+      "message": "Could not determine thread index for stack guard region",
+      "rawCodes": [
+        2,
+        6147227584
+      ],
+      "type": "EXC_BAD_ACCESS",
+      "signal": "SIGSEGV",
+      "subtype": "KERN_PROTECTION_FAILURE at 0x000000016e673fc0"
+    },
+    "termination": {
+      "flags": 0,
+      "code": 11,
+      "namespace": "SIGNAL",
+      "indicator": "Segmentation fault: 11",
+      "byProc": "exc handler",
+      "byPid": 25722
+    },
+    "originalFrameCount": 67368,
+    "reportedRecursionDepth": 5611,
+    "stage": "XCT accessibility identifier/title query after visible point source entry",
+    "rootCause": "not yet isolated to one control"
+  },
+  "missingFailureScreenshot": {
+    "recorded": false,
+    "reason": "The app had exited before catch/teardown capture; no failure.png or 99-final-ui-state.png in the original attachment ledger"
+  },
+  "originalFiles": [
+    {
+      "path": "NativeStudentUIResults.json",
+      "bytes": 12260,
+      "SHA256": "45160371ae639c293401e55994011e4466e1e7e443a5bc73b3e3d7604d810dc2"
+    },
+    {
+      "path": "ReadbackResults.json",
+      "bytes": 140065,
+      "SHA256": "77dda4d0fd0666f0fdb38a90a7c4b13308910aa9855860ce665ae16df2f58a04"
+    },
+    {
+      "path": "UIResults.json",
+      "bytes": 23273,
+      "SHA256": "6bc9b24ea31236bc44b1a906d58768ed4c7e5d80bc0f0d2b08598fcb3b52da7e"
+    },
+    {
+      "path": "Axiom-2026-12-31-103637.ips",
+      "bytes": 37081,
+      "SHA256": "d134a4916fe3630b0f48aef0b691a84a75700c6c39a56bc6346af3d21c703e87"
+    },
+    {
+      "path": "test-without-building.log",
+      "bytes": 96860,
+      "SHA256": "a6e2863f370c7548603ed246d642482fdda149067d2595d3dbedf9f244338a82"
+    },
+    {
+      "path": "pre-point-insertion-accessibility.txt",
+      "bytes": 52081,
+      "SHA256": "80b83efe17c8abb453eb4677b15ca54a372ce166237c9b78d7398ae1363ae6a3"
+    }
+  ],
+  "modifiedProductFiles": [],
+  "all358RequirementsAcceptance": "pending"
+}
