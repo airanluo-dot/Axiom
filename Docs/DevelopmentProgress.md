@@ -1,5 +1,15 @@
 # Axiom development continuation
 
+## OrderedBatch67 on `codex/cloud-computation-20261231`, build 67
+
+Parent `5be65bb5b2920efcd4afedfd32dc26da020752b9`. The source fingerprint is
+`31d2bdd3fd4370c9864088b8c0bdd8d66fbe8d37e73d78ed6db70c459f71abed`. [Results and commands](Evidence/Cloud-OrderedBatch67.json)
+and [raw outputs](Evidence/Cloud-OrderedBatch67.zip) are from Linux before the push.
+
+A malformed item could discard the reported results of earlier writes and abort later operations. Both helpers went from 4/9 to 9/9 mixed sequences. The real temporary workspaces before and after each rejected item were compared. The same input and error semantics apply in sync and async execution, with one-based error positions, preserved math source ranges, cancellation propagation and preflight rejection at 1,001 items. Thirty-four selected XCTest methods plus file, listing, guide and protocol checks passed.
+
+Run python3 script/test_batch_reference.py and test_document_file_reference.py after rebuilding both helpers. The earlier PR 1 SHA predates these changes. Recheck Shortcuts and cancelled operations on Mac independently.
+
 ## StatisticalUIControls67 on `codex/cloud-computation-20261231`, build 67
 
 Parent `65036f35f1704e8c089574ddc1eeb394a22c832c`. The source fingerprint is
