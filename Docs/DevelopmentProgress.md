@@ -1,5 +1,19 @@
 # Axiom development continuation
 
+## Build 79 · 打包副本与 Finder 路由
+
+在 [窗口修复](https://github.com/airanluo-dot/Axiom/commit/2cf09eb5f40c9342b8c9471ad969efe968828578)
+基础上合并了 [Build 78 复测](Evidence/Cloud-Verification78/AdditionalChecks.json)。
+Xcode 中间产物与最终应用使用相同版本、类型和角色。
+[文档优先级](FinderWorkflow.md)在独立副本签名前设置，保持原来的系统关联与真实双击测试。
+[本地声明检查](Evidence/HostedWindow75/HandlerChecks.json)在普通和优化 Python 下各 6 项通过，
+51 项 Finder 证据控制、19 项发行文件控制和 16 项版本历史控制通过。
+这些是本地验证。请核对实际 CI 的 `Inspection.json`、`RelocationResults.json` 和
+`FinderUIResults.json`，不能据此宣布原生路由成功。
+
+[当前发布政策](ContinuationAuthority-2026-12-31.md)只把首个 Beta 的逐项验收与实体机签核改为参考。
+新制品、版本、离线和公开下载验证继续执行。
+
 ## Build 79 · 小屏幕统计检查器
 
 分支 `codex/cloud-finder-window-20261231`，父提交 `8e368e2`。
@@ -11,6 +25,21 @@
 Build 75 的[离线测量回放](Evidence/HostedWindow75/MacOfflineAreaReplay.json)
 仍保留实际移动失败。使用显式的标量声明重新检查了原始 38 条回复，两端回放均通过。
 [当时的数学与文档测试](Evidence/HostedWindow75/MathematicalSummary.json)与 UI 独立。
+## Build 78 · 同源 Linux 验证
+
+[提交 8e368e2](https://github.com/airanluo-dot/Axiom/commit/8e368e2f7bf914c292c30f2f424485433f94f33a)
+在 Linux x86_64 的[干净目录](Evidence/Cloud-Verification78/Cloud-clean78-Results.json)
+执行 59 条命令，1,617 项 XCTest、75 项 Swift Testing、78 套参考通过，无跳过。
+[独立优化构建](Evidence/Cloud-Verification78/Cloud-Optimized78.json)的 24 组验证通过。
+
+- [两种配置](Evidence/Cloud-Verification78/AdditionalChecks.json)回放 Build 77 的相同请求。
+  CLI 和 MCP 每端均通过 80 项椭圆周长和 255 项复矩阵检查。
+  含中文和空格的临时路径中，已验证复制的两个程序实际加载复制的 3 个数学库，
+  在两种配置下每端各完成 11 套、560 项参考。此处没有执行 macOS 或断网隔离。
+- [试用步骤](Evidence/Cloud-Verification78/Cloud-Trial78.json)、
+  [旧文档](Evidence/Cloud-Verification78/Cloud-Compatibility78.json)和
+  [受限栈回放](Evidence/Cloud-Verification78/Cloud-StackReplay78.json)均通过。
+- 这是本地证据。Build 75 原生统计与 Finder 问题的后续修复由下一份源码记录。
 
 ## Build 78 · 保留旋转椭圆的半轴与滑动点
 

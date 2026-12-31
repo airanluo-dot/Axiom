@@ -14,6 +14,7 @@ import sys
 import tempfile
 import time
 
+from document_handlers import validate_handlers
 from installed_docs import verify as verify_offline_guides
 from test_polynomial_factor_reference import cases as factor_reference_cases, check as check_factor_reference
 
@@ -108,6 +109,7 @@ def main():
             info = plistlib.loads((contents / 'Info.plist').read_bytes())
             require(str(info.get('CFBundleVersion')) == str(canonical['build']) and
                     info.get('CFBundleShortVersionString') == marketing, 'App Info.plist version mismatch.')
+            receipt['documentHandlerRanks'] = validate_handlers(info)
             receipt['bundleInfo'] = {k: info.get(k) for k in
                 ('CFBundleIdentifier', 'CFBundleVersion', 'CFBundleShortVersionString')}
             signature = run(['/usr/bin/codesign', '-d', '--verbose=4', copied], work, checked=False)

@@ -1,6 +1,27 @@
 # 独立 Finder 文档验证
 
-## 范围与当前状态
+## Build 79 的文档声明
+
+[原始进程记录](Evidence/HostedWindow75/HostedUI.json)显示，
+Build 75 的默认应用和双击后前台应用都位于
+`.build/Xcode/Build/Products/Debug/Axiom.app`。当时 `dist/Axiom.app`
+仍在后台。两者标识符、构建号相同。Xcode 的原始日志包含中间应用的
+`RegisterWithLaunchServices` 操作，见[原始文件](Evidence/HostedWindow75/SourceObservations.zip)。
+
+[Swift Build 的注册步骤](https://github.com/swiftlang/swift-build/blob/main/Sources/SWBTaskConstruction/TaskProducers/OtherTaskProducers/ProductPostprocessingTaskProducer.swift)
+说明了构建产物登记的时机。[Apple 对 LSHandlerRank 的定义](https://developer.apple.com/library/archive/documentation/General/Reference/InfoPlistKeyReference/Articles/CoreFoundationKeys.html)
+允许声明某份应用不参与自动打开。两种 Xcode 配置改用自动生成的
+`Generated-Xcode-Info.plist`，保留可编辑文档类型及 UTI，两类文件的优先级均为 `None`。
+
+`script/package_app.sh` 在签名前只对独立暂存副本恢复文档优先级。
+`.axiom` 为 `Owner`，普通 JSON 为 `Alternate`。保留 Xcode 生成的图标和 SDK 字段。
+不删除其他应用，不修改用户偏好，不指定测试文件的打开程序。
+安装包和移动测试都检查实际声明。仍使用原来的 Finder 双击和进程身份断言。
+
+[本地控制](Evidence/HostedWindow75/HandlerChecks.json)可通过
+`python3 -O script/test_document_handlers.py` 重现。实际系统路由的证据来自新的 Finder UI 工作流。
+
+## 早期检查范围与背景
 
 对应原 `FILES-005` 的独立原生场景。产品已有“在 Finder 中显示”入口及 `.axiom` 类型声明；本工作复用这些入口，不重新实现文件菜单。新的 `AxiomFinderUITests` 是单独的 Xcode D 目标及 scheme；原 `AxiomStudentUITests` 两个方法、原 scheme、原 runner 和原断言保持不变。
 

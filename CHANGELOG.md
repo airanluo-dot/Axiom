@@ -2,7 +2,12 @@
 
 ## Axiom 0.1.0 Beta 1
 
-First public trial for Apple Silicon and macOS 27. The initial baseline includes
+First public trial for Apple Silicon and macOS 27. The workspace keeps oversized
+restored windows inside the visible display. Xcode intermediates no longer
+claim automatic document opening. The packaged app declares its workspace
+type and remains an alternate editor for ordinary JSON files.
+
+The initial baseline includes
 offline exact and numerical mathematics, structured formula editing, 2D and
 3D graphing, geometric constructions, statistical plots, local document
 management, printed and handwritten formula suggestions with correction, and

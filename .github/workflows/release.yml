@@ -28,6 +28,7 @@ jobs:
           python3 script/sync_schemas.py --check
           python3 script/verify_swiftmath.py
           python3 script/test_installed_docs.py
+          python3 -O script/test_document_handlers.py
       - name: Check the reference ledger for versions requiring full sign-off
         if: steps.candidate.outputs.policy == 'full-acceptance'
         run: |
