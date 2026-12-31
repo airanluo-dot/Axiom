@@ -1,5 +1,16 @@
 # Axiom development continuation
 
+## Native SVG decoder evidence still required
+
+Branch `codex/native-svg-20261231`, parent `c66511c0c6957e033a28cb459f63a80633290e7e`, Build 65.
+Added one native-only test for the AppKit decoder actually used by image blocks:
+the unchanged original SVG must match an independently encoded original PNG at
+72 interior pixel observations across 1x and 2x. It has not executed on macOS.
+[Exact scope and command](NativeSVGDisplayValidation.md). Preserve any real decode
+or rendering failure; byte roundtrips do not stand in for native SVG display.
+Next include this test in the same combined native run; no additional focused
+Mac build is triggered by this checkpoint.
+
 ## ConstraintProbeMerge on `codex/cloud-computation-20261231`, build 65
 
 Parent `e11db395e10ea14b0a99fdf471ecd0bd8081f86f`. The source fingerprint is
