@@ -443,8 +443,13 @@ public enum GeometryMeasurements {
         case .circle(let circle):
             try MathGeometryObject(kind: .circle, points: [circle.center.mathPoint], parameters: [.real(circle.radius)]).planarMeasurement("perimeter")
         case .arc(let arc): arc.length
+        case .conic(.ellipse(let center, let a, let b, let angle)):
+            try MathGeometryObject(kind: .ellipse, points: [center.mathPoint],
+                                   parameters: [.real(a), .real(b), .real(angle)]).planarMeasurement("perimeter")
+        case .conic(.quadratic(let a, let b, let c, let d, let e, let f)):
+            try MathGeometryObject(kind: .conic, parameters: [a, b, c, d, e, f].map { .real($0) }).planarMeasurement("perimeter")
         case .polygon(let points): try perimeter(points)
-        default: throw GeometryError.unsupported("This operation requires a segment, vector, circle, arc or polygon.")
+        default: throw GeometryError.unsupported("This operation requires a segment, vector, circle, arc, bounded ellipse or polygon.")
         }
     }
 }

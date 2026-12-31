@@ -106,3 +106,63 @@ identity and the original artifact metadata. The absent new NativeResults.json
 is recorded as missing: no perimeter native implementation was run yet.
 No existing reference, tolerance, requirement, product version or native result
 has been changed to obtain this baseline.
+
+## Targeted shared implementation
+
+The candidate adds `GeometryMath.ellipsePerimeter` and routes only explicit
+ellipses and general quadratics from the existing perimeter/length property
+and native GeometryMeasurements.length adapter. Existing circle, arc, polygon,
+segment and vector behavior stays on its original path.
+
+For a general quadratic, GMP-backed Rational arithmetic proves delta=4AC-B²>0
+and the nonempty, nonpoint definite locus from H=delta*F+BDE-AE²-CD².
+With s=H/delta, the sum and product of squared semiaxes are
+T=-4s(A+C)/delta and P=4s²/delta. A common nonzero equation scale does not change
+either invariant. Stored .real coefficients are lifted to their actual rational
+IEEE values; the returned perimeter remains .real.
+
+The existing `axiom_scientific_binary64` ABI accepts an internal
+`ellipse_perimeter` operation with rational T and P. It computes the exact
+discriminant T²-4P, then Arb values L=(T+sqrt(T²-4P))/2 and S=P/L. This avoids
+subtracting nearly equal roots. Locked FLINT 3.6.0 evaluates 8*RG(0,S,L);
+the unchanged two-directed-MPFR-bound rule projects only the whole perimeter.
+It never forms a binary64 semiaxis or an elliptic parameter prematurely rounded
+to one. The input domain is positive real, so no complex branch choice is made.
+
+The prior conic-area implementation and its 36-request fixture are byte-for-byte
+unchanged. The 34 perimeter requests, 16 XCTest methods and 29 independent
+reference controls are unchanged from the real failing checkpoint. A dedicated
+native checker adds 23 actual calls/input/MPFR-state controls and records the
+loaded acb_elliptic_rg/Arb/MPFR/GMP image paths and hashes. The existing area ABI
+15 checks still run independently.
+
+Resource bounds remain the existing 100000-digit exact scalar guard, 200002-byte
+C rational inputs and 128..32768-bit enclosure precision. Genuine underflow of a
+nonzero final perimeter and overflow are resource errors; insufficient enclosure
+is nonconvergence, not a guessed finite number. Empty, point and unbounded conics
+are domain errors; zero-radius circle keeps its existing zero-length semantics.
+
+The pre-submit parallel cloud head was 689b6c5afc13f5f33b0f8ce58c082cc0ab438e44.
+All five existing product files changed here had exactly the same blobs as the
+7e5d5de baseline, and no ConicPerimeter.swift existed there. The separate new
+GeometryDocument common-ratio transform is not overwritten by this branch.
+
+The product candidate has not yet produced after-test results at this checkpoint.
+Mac, UI, complete conic construction/intersection and all release acceptance
+remain pending.
+
+Reproduction:
+
+```sh
+python3 script/build_native_math.py --check
+python3 script/verify_swiftmath.py
+python3 script/test_conic_perimeter_reference.py --self-test
+python3 script/test_conic_perimeter_native.py
+swift test --parallel --filter 'ConicPerimeterTests|ConicPerimeterDocumentTests|ConicPerimeterOperationTests|ConicAreaTests|ConicAreaDocumentTests|ConicAreaOperationTests|ScientificFunctionTests'
+swift build --product axiom
+swift build --product axiom-mcp
+python3 script/test_conic_perimeter_reference.py
+python3 script/test_conic_area_reference.py
+python3 script/test_planar_geometry_reference.py
+python3 script/test_arc_intersections_reference.py
+```

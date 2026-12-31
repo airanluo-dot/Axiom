@@ -101,6 +101,11 @@ jobs:
         run: |
           set -o pipefail
           python3 script/test_conic_area_native.py --output artifacts/conic-perimeter/AreaNativeResults.json 2>&1 | tee artifacts/conic-perimeter/area-native-reference.log
+      - name: Verify the actual elliptic perimeter ABI and linked images
+        if: ${{ !cancelled() && steps.dependencies.outcome == 'success' && steps.identity.outcome == 'success' }}
+        run: |
+          set -o pipefail
+          python3 script/test_conic_perimeter_native.py 2>&1 | tee artifacts/conic-perimeter/native-reference.log
       - name: Run the unchanged baseline regression inputs
         if: ${{ !cancelled() && steps.dependencies.outcome == 'success' && steps.identity.outcome == 'success' }}
         run: |
