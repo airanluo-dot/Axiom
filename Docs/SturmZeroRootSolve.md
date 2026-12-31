@@ -89,3 +89,32 @@ Permanent evidence: `Evidence/SturmZeroRootSolve-Before-Reference.json`,
 `Evidence/SturmZeroRootSolve-Before-Tests.xml`,
 `Evidence/SturmZeroRootSolve-Before-Summary.json` and the complete `SturmZeroRootSolve-Before.log`.
 This is a failing baseline, not a product repair or native result.
+
+
+## Integration with the independent solver branch
+
+Both histories contain the original seven methods and 22 immutable checks.
+The merged code keeps the exact root-count result on the verified factor
+when recording the corresponding remainder. The derivation consumes this
+record directly, without a second coefficient search or a second root count.
+The result notes include the number of discarded factors. A cubic is already
+known to have a real root and needs no native test for an empty real zero set.
+
+No original test, fixture, tolerance, C ABI, library lock or version is modified.
+The 22 cases and seven new methods also remain byte-identical to their failed
+before run. The after workflow additionally executes the existing 28-case C ABI
+script, which checks real loaded FLINT/GMP/MPFR symbol paths and library hashes,
+and the coverage gate controls.
+
+`script/run_reference_checks.py` now includes
+`test_sturm_zero_root_solve_reference.py` immediately after the original
+native factor-solver suite. The source baseline actually had 67 registered
+scripts; all 67 remain, making 68 with this addition. The default command uses
+the real `.build/debug/axiom` and `axiom-mcp`, with 22 fixed cases per
+interface. Full Linux/Mac integration will therefore run the same checks.
+
+The scope remains real equation solving. A zero real-root count does not claim
+absence of complex roots. Exact native counting is documented by the
+[FLINT API](https://flintlib.org/doc/fmpz_poly/_fmpz_poly_num_real_roots_sturm.html);
+the repository's unchanged native lock remains FLINT 3.6.0 with its existing
+verified archive and LGPL shared linkage. No new dependency is introduced.

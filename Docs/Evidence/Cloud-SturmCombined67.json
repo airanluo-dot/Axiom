@@ -1,0 +1,119 @@
+{
+  "schemaVersion": 1,
+  "recordedUTC": "2026-12-31T12:28:57.206905+00:00",
+  "version": {
+    "major": 0,
+    "minor": 1,
+    "patch": 0,
+    "prerelease": [
+      "beta",
+      "1"
+    ],
+    "build": 67,
+    "product": "Axiom",
+    "marketing": "0.1.0",
+    "semver": "0.1.0-beta.1",
+    "tag": "v0.1.0-beta.1",
+    "title": "Axiom 0.1.0 Beta 1",
+    "channel": "beta"
+  },
+  "branch": "codex/cloud-computation-20261231",
+  "parentCommit": "2740aa00718dd8d2304589932701aed78244a3cc",
+  "sourceFingerprint": "1cb9a0418ea0c0e2a89fc9e4e259601935d4ecf3aa37b3dc9ba899cdcf8b0cc7",
+  "platform": "Linux x86_64",
+  "swift": "Swift version 6.2 (swift-6.2-RELEASE)\nTarget: x86_64-unknown-linux-gnu",
+  "commands": [
+    "swift test --parallel --filter 'RetainedSturmProofTests|SturmZeroRootSolveTests|NativePolynomialSolveTests|LearningPolynomialSolveTests|RationalFactorSolverTests|SolverDomainPrecisionTests|SquareFreeSolverTests|PolynomialExclusionTests|RationalGraphFeature|LearningReferenceTests|GraphAnalysis|EquationDerivation|AlgebraicDomain' --xunit-output artifacts/sturmCombined67.xml",
+    "swift build --product axiom",
+    "swift build --product axiom-mcp",
+    "python3 script/test_sturm_zero_root_solve_reference.py",
+    "python3 script/test_native_polynomial_solve_reference.py",
+    "python3 script/test_polynomial_exclusions_reference.py",
+    "python3 script/test_polynomial_real_root_count.py",
+    "python3 script/test_polynomial_factor_candidate.py --installed",
+    "python3 script/test_interfaces.py",
+    "python3 script/test_quadratic_projection_reference.py",
+    "AXIOM_STURM_PHASE=after python3 script/collect_sturm_zero_root_solve_evidence.py"
+  ],
+  "summary": "The two equation solver branches now use a single exact count per eligible quartic. Each proof stays attached to its own verified factor. The result includes the number of discarded real branches. Added regressions for two empty factors on either side of retained real roots and for a cancelled quartic that must not generate a spurious numerator proof. All 72 selected XCTest, 28 native ABI checks, 22 fixed helper cases, 17 solver, 39 exclusion and 27 quadratic cases per interface passed after integration.",
+  "details": {
+    "otherSource": "08124f397c705a93a4d2507beec6f4d5f101cd93",
+    "registeredDistinctSuites": 68,
+    "unmodifiedInputSHA256": {
+      "Docs/ValidationCases/SturmZeroRootSolve.json": "11f23b1b07ee94f03bb1c573595f4c0aae4d473dc6a0a0c27331240ec6ff6cd4",
+      "script/test_sturm_zero_root_solve_reference.py": "776b886055d014816ddf3945aff2594ebe1b4c91828d0ee7be7f5cf6565aeedc",
+      "Tests/AxiomMathTests/SturmZeroRootSolveTests.swift": "90c7cac7c428cb4cf0c9b13954df24586b3329d7c63d17dc9cf52d46c9c31dcb",
+      "Docs/ValidationCases/NativePolynomialSolve.json": "77a77756f05677930acdced24cae185209e5a0c057e890f61796fbe50cf00d07",
+      "Docs/ValidationCases/PolynomialExclusions.json": "1fb6e2960b8dde1f86e084c1d3d0c2ccebd94aab523825779e71422341d17e08",
+      "Docs/ValidationCases/QuadraticProjection.json": "2535471f5021ee6df08dd7ed238cbd43878686f9d6401129b7a49d7c834b385a"
+    }
+  },
+  "nativeUIExecuted": false,
+  "releaseAcceptance": "pending",
+  "requirements": {
+    "CAS-001": "Multiple positive quartics mixed with one rational and two irrational roots. Fixture and original methods unchanged.",
+    "CAS-015": "The derivation keeps surviving factors and excludes only the real zeros of the proven-empty branch. Original restriction cancellation generates no new numerator proof."
+  },
+  "files": [
+    {
+      "path": "logs/sturmCombined67-first.log",
+      "bytes": 13567,
+      "sha256": "021b30ad83ad1d48a9d47c8d3404e31ff29b94109a73eb3931882ac24ea7dce9"
+    },
+    {
+      "path": "artifacts/sturmCombined67.xml",
+      "bytes": 11902,
+      "sha256": "ae37d20c2f2bbabcad00bbd2acfa4b9c5d6f1626bb5fdfd88d403cdcf670ab4a"
+    },
+    {
+      "path": "artifacts/polynomial-real-root-count/Results.json",
+      "bytes": 62285,
+      "sha256": "d266db0bbcdade83723200624b996f9016b4914a088ffe3d9b588a601d5b8e0a"
+    },
+    {
+      "path": "artifacts/polynomial-factor-native/NativeResults.json",
+      "bytes": 121216,
+      "sha256": "8c3bb93fe2de458166ac0859a2b84b0b262598e9a596c9371ad68309075bc656"
+    },
+    {
+      "path": "artifacts/protocol/InterfaceResults.json",
+      "bytes": 240607,
+      "sha256": "6dc36e24a31e09805fc033376e27b79cf6c81548f1dfddcacc152348811e39ee"
+    },
+    {
+      "path": "artifacts/sturm-zero-root-solve/SourceIdentity.json",
+      "bytes": 1503,
+      "sha256": "ca09a5c00fd0c32da2cb594777e8092ff3057fe431f1f3c0caae2dea9f2a3adf"
+    },
+    {
+      "path": "artifacts/sturm-zero-root-solve/ValidationResults.json",
+      "bytes": 517415,
+      "sha256": "ae2b3b4a423ea3347d54a6a27035300b08fe94d9548aaeee812b057eadcf7dee"
+    },
+    {
+      "path": "artifacts/sturm-zero-root-solve/ReferenceResults.json",
+      "bytes": 323604,
+      "sha256": "b699f1277cf9ab778055e2d87c3050a2851ce801d951eff281d4b436cd2549fb"
+    },
+    {
+      "path": "artifacts/native-polynomial-solve/ReferenceResults.json",
+      "bytes": 159144,
+      "sha256": "2a76c1f9dbcfc9e867ea46a90bc6e8eef2f9bd9eb9fd83c93d9ffe15b11faee5"
+    },
+    {
+      "path": "artifacts/polynomial-exclusions/ReferenceResults.json",
+      "bytes": 238758,
+      "sha256": "c0fab3f171a3c0f20e12f680cc24aed8f9091d80486f5e2bdf5c332e08e258a6"
+    },
+    {
+      "path": "artifacts/quadratic-projection/ReferenceResults.json",
+      "bytes": 350076,
+      "sha256": "54c6083e8ee8591c6e34d02c67f90acd228eaca4eaf2a1187d749fb39fe95c49"
+    }
+  ],
+  "archive": {
+    "path": "Docs/Evidence/Cloud-SturmCombined67.zip",
+    "sha256": "8f5c566ec5ebbd071fd77283cc83e151932dda1b3a2eb999a92e0774b19fc821",
+    "bytes": 190493
+  }
+}

@@ -5101,6 +5101,12 @@
           "sourceFingerprint": "0f28ed53659574ad217bb282dcc8ac60f1dbc78f62aec5e59eff405b38467504",
           "record": "Docs/Evidence/Cloud-Sturm67.json",
           "scope": "Exact zero counts remove empty quartic branches after original-domain exclusion. Repeated factors, closed endpoints, large inputs and cancellation tested."
+        },
+        {
+          "build": 67,
+          "sourceFingerprint": "1cb9a0418ea0c0e2a89fc9e4e259601935d4ecf3aa37b3dc9ba899cdcf8b0cc7",
+          "record": "Docs/Evidence/Cloud-SturmCombined67.json",
+          "scope": "Multiple positive quartics mixed with one rational and two irrational roots. Fixture and original methods unchanged."
         }
       ]
     },
@@ -5488,6 +5494,12 @@
           "sourceFingerprint": "0f28ed53659574ad217bb282dcc8ac60f1dbc78f62aec5e59eff405b38467504",
           "record": "Docs/Evidence/Cloud-Sturm67.json",
           "scope": "A dedicated learning event retains unresolved sibling factors and original candidates. No numeric sample is used as an absence proof."
+        },
+        {
+          "build": 67,
+          "sourceFingerprint": "1cb9a0418ea0c0e2a89fc9e4e259601935d4ecf3aa37b3dc9ba899cdcf8b0cc7",
+          "record": "Docs/Evidence/Cloud-SturmCombined67.json",
+          "scope": "The derivation keeps surviving factors and excludes only the real zeros of the proven-empty branch. Original restriction cancellation generates no new numerator proof."
         }
       ]
     },
@@ -10098,10 +10110,10 @@
     "build": 67,
     "branch": "codex/cloud-computation-20261231",
     "restoredCommit": "1d0745ae81c70933db1561661dfa92bdc8ed5745",
-    "implementationParent": "50ac19197cc99cf5ab628b0ed73f27b8c03950e8",
+    "implementationParent": "2740aa00718dd8d2304589932701aed78244a3cc",
     "continuation": "Docs/DevelopmentProgress.md",
     "verificationRecord": "Docs/Build66Integration.json",
-    "validation": "The first Xcode build-for-testing completed, then the settings query exited 64 with no supported run destination. The scheme now exposes the actual AxiomMac host and its test target and queries settings for the test action. The generated xctestrun is retained first. A settings failure still fails the job while independently checked products can produce component diagnostics. The same workflow inspects Mac icon output separately. Six Linux verifier controls passed on both ordinary and symlinked temporary roots. The four product and test files guarded by the workflow are unchanged from 50ac191.",
+    "validation": "The two equation solver branches now use a single exact count per eligible quartic. Each proof stays attached to its own verified factor. The result includes the number of discarded real branches. Added regressions for two empty factors on either side of retained real roots and for a cancelled quartic that must not generate a spurious numerator proof. All 72 selected XCTest, 28 native ABI checks, 22 fixed helper cases, 17 solver, 39 exclusion and 27 quadratic cases per interface passed after integration.",
     "ciStatus": "This local source has no Mac or physical acceptance yet. Read the latest source-specific links in Docs/DevelopmentProgress.md.",
     "sourceIdentity": "Actual sourceCommit and sourceFingerprint are recorded by the executing CI tools; neither is invented before the integration commit.",
     "releaseStatus": "Blocked; all 358 original requirements remain pending final acceptance.",
@@ -10226,8 +10238,8 @@
       "geometryHistoricalRun": "https://github.com/airanluo-dot/Axiom/actions/runs/52938364155",
       "autosaveControlResults": "Docs/Evidence/Cloud-AutosaveControls65.json"
     },
-    "sourceFingerprint": "06cc16c3daa3ef3a5ef60a496b65cfb00011e421fd84097eb156c29fe769c1c3",
-    "moduleReferenceResults": "Docs/Evidence/Cloud-HostDestination67.json",
+    "sourceFingerprint": "1cb9a0418ea0c0e2a89fc9e4e259601935d4ecf3aa37b3dc9ba899cdcf8b0cc7",
+    "moduleReferenceResults": "Docs/Evidence/Cloud-SturmCombined67.json",
     "previousCI": "https://github.com/airanluo-dot/Axiom/actions/runs/52951897364",
     "previousCIResults": "Docs/Evidence/Cloud-Native-d47f6f6.json",
     "parallelNativeStatistics": {

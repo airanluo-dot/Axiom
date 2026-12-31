@@ -346,7 +346,8 @@ extension MathEngine {
                     // Linear and quadratic branches have exact formulas. Odd
                     // degrees have a real zero. Of the remaining factors only
                     // a quartic is within the verified native Sturm interface.
-                    let empty = try factor.coefficients.count == 5 && factor.realRootCount() == 0
+                    let empty = try factor.coefficients.count == 5
+                        && factor.coefficients.allSatisfy(\.isInteger) && factor.realRootCount() == 0
                     return PolynomialSolveFactor(polynomial: Polynomial(factor.coefficients),
                                                  multiplicity: factor.multiplicity, provenEmpty: empty)
                 }
@@ -416,8 +417,9 @@ extension MathEngine {
             if nativeFactorCount > 0 {
                 notes.append("The native exact rational-polynomial backend produced \(nativeFactorCount) distinct factor branches after the existing rational-root and repeated-factor steps. Its complete product was verified exactly; each branch retains the original-domain and interval checks.")
             }
-            if remainingFactors.contains(where: { $0.provenEmpty }) {
-                notes.append("An exact FLINT Sturm count established zero real roots for each discarded quartic factor. Other factors are checked independently.")
+            let emptyCount = remainingFactors.count(where: { $0.provenEmpty })
+            if emptyCount > 0 {
+                notes.append("Number of distinct quartic factors with zero real roots proven by exact FLINT Sturm counts: \(emptyCount). This does not exclude complex roots. Other branches are checked independently.")
             }
             if unresolved {
                 notes.append("A higher-degree factor branch remains unresolved by the implemented algebraic root methods. Its roots are numerical approximations unless separately verified exactly; completeness is not established for the whole equation.")

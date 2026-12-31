@@ -1,5 +1,15 @@
 # Axiom development continuation
 
+## SturmCombined67 on `codex/cloud-computation-20261231`, build 67
+
+Parent `2740aa00718dd8d2304589932701aed78244a3cc`. The source fingerprint is
+`1cb9a0418ea0c0e2a89fc9e4e259601935d4ecf3aa37b3dc9ba899cdcf8b0cc7`. [Results and commands](Evidence/Cloud-SturmCombined67.json)
+and [raw outputs](Evidence/Cloud-SturmCombined67.zip) are from Linux before the push.
+
+The two equation solver branches now use a single exact count per eligible quartic. Each proof stays attached to its own verified factor. The result includes the number of discarded real branches. Added regressions for two empty factors on either side of retained real roots and for a cancelled quartic that must not generate a spurious numerator proof. All 72 selected XCTest, 28 native ABI checks, 22 fixed helper cases, 17 solver, 39 exclusion and 27 quadratic cases per interface passed after integration.
+
+The targeted collector compared the exact tests, helper receipts and native ABI checks against one checkout. Repeat this combined tree on the Mac during PR 1 validation. Publication follows the current Beta 1 trial policy.
+
 ## HostDestination67 on `codex/cloud-computation-20261231`, build 67
 
 Parent `50ac19197cc99cf5ab628b0ed73f27b8c03950e8`. The source fingerprint is

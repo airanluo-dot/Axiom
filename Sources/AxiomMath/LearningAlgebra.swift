@@ -112,8 +112,8 @@ extension MathEngine {
             let standard = polynomial.expression(variable: variable).description + " = 0"
             if branch.provenEmpty {
                 step(branches(standard), branches(nil), "native-sturm-no-real-roots",
-                     "FLINT counted zero real roots of this square-free integer factor by Sturm's theorem. This excludes only this factor, over every real interval. Other branches and all original domain restrictions remain.",
-                     "FLINT 用斯图姆定理精确判定该无重根整系数因式的实根数为零。在任意实区间内都可以排除此分支，其他分支和原式的定义域限制仍须保留。")
+                     "FLINT counted zero real roots of this square-free integer factor by Sturm's theorem. This excludes only this factor, over every real interval. Other branches and all original domain restrictions remain. The count makes no claim about complex roots.",
+                     "FLINT 用斯图姆定理精确判定该无重根整系数因式的实根数为零。在任意实区间内都可以排除此分支，其他分支和原式的定义域限制仍须保留。此计数只针对实根。")
             } else if polynomial.degree == 0 {
                 if polynomial.coefficients[0].isZero {
                     step(branches(standard), "0 = 0", "identity",
