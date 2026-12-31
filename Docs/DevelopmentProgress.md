@@ -26,6 +26,11 @@
   cases and28 native Sturm ABI checks. Original failures and the XCTest helper
   correction are retained in `Evidence/Build60-Conic-Results.json`. This is
   module evidence; complete Build60 verification still has not run.
+- Normal tails and quantiles now pass26 targeted XCTest and50/50 CLI/MCP
+  fixed cases (old Build59:21/50 per protocol). Its actual native ABI passes
+  37 probabilities,23 quantiles,25 boundaries and60 concurrent calls. Three
+  named upstream FLINT/Arb test functions also pass; see
+  `Evidence/Build60-Normal-Results.json`. Complete new-source tests remain pending.
 - Next: retain running Build58 native tests, diagnose their actual first failure,
   integrate independently verified conic intersections and normal-tail/quantile
   work from separate branches, then run the full new-source sequence and safely

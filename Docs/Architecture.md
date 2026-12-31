@@ -42,6 +42,13 @@ the whole answer incomplete. Learning output records the verified factor identit
 without inventing the backend's internal derivation. These libraries are actually linked and their
 running versions are available in `capabilities.nativeMath`. They do not replace
 the parser, lexical function scopes, domain restrictions or extraneous-root checks.
+The exact conic path reuses those rational factors and an existing FLINT Sturm
+count for excluding irreducible factors with no real roots. It constructs only
+resolved linear/quadratic roots and checks both original equations exactly;
+unisolated higher-degree real roots are not reported as a complete point set.
+Normal quantiles use the integrated Arb `erfcinv` call with interval location
+and scale transformation before final binary64 projection. Subnormal normal
+tails use MPFR `erfc` without discarding a nonzero tail before scaling.
 High precision resolves original source definitions using outward-rounded real
 intervals. GMP preserves rational bounds; MPFR supplies directed elementary
 function bounds. Working precision increases until both endpoints round to the

@@ -9,9 +9,9 @@ mark the complete product or a physical Mac acceptance as finished.
 | Library | Locked version / license | Actual Axiom use | What remains outside it |
 |---|---|---|---|
 | GMP | 6.3.0; selected LGPL-3.0-or-later alternative | `BigInteger` immutable C handles call `mpz_add/sub/mul/tdiv_qr/gcd/pow_ui/sqrtrem`; exact rational normalization and arithmetic use these native integers | Axiom's public rational representation, decimal serialization, user-language semantics and resource diagnostics stay compatible |
-| MPFR | 4.2.2; LGPL-3.0-or-later | High-precision expression evaluation calls `mpfr_sqrt/exp/log/atan/asin/acos/sin/cos/sinh/cosh/tanh/asinh/acosh/atanh/const_pi` with explicit per-value precision and directed rounding; hand-written elementary-function series were removed | Outward interval arithmetic, exact provenance, domain checking, lexical user-function scope, original definition sources, decimal tie-away rounding and adaptive precision stay in Axiom |
+| MPFR | 4.2.2; LGPL-3.0-or-later | High-precision expression evaluation calls `mpfr_sqrt/exp/log/atan/asin/acos/sin/cos/sinh/cosh/tanh/asinh/acosh/atanh/const_pi`; subnormal normal tails also use directed `mpfr_erfc` with explicit per-value precision and directed rounding; hand-written elementary-function series were removed | Outward interval arithmetic, exact provenance, domain checking, lexical user-function scope, original definition sources, decimal tie-away rounding and adaptive precision stay in Axiom |
 | SymEngine | 0.16.1; MIT plus upstream BSD notices | `Polynomial.power` passes typed scalar rational coefficients to `URatPoly::from_vec` and `pow_upoly`, then returns exact normalized coefficients | Axiom's original expression parser, function binding, equation classifications, denominator restrictions and extraneous-root checks remain authoritative |
-| FLINT | 3.6.0; LGPL-3.0-or-later | The factor bridge supplies rational polynomial coefficients to `fmpq_poly`, calls `fmpz_poly_factor` on the canonical numerator, and returns exact content, primitive factors and multiplicities after exact multiplication back | Original variable selection, bindings, expression parsing and domain guards remain in Axiom; this QQ[x] backend does not supply all symbolic algebra |
+| FLINT | 3.6.0; LGPL-3.0-or-later | The factor bridge supplies rational polynomial coefficients to `fmpq_poly`, calls `fmpz_poly_factor` on the canonical numerator, and returns exact content, primitive factors and multiplicities after exact multiplication back; the conic bridge calls exact squarefree/Sturm predicates, and the normal quantile bridge uses integrated Arb `arb_hypgeom_erfcinv` with outward final projection | Original variable selection, bindings, expression parsing and domain guards remain in Axiom; this QQ[x] backend does not supply all symbolic algebra |
 | Apple Accelerate / LAPACK | macOS system framework selected by the actual SDK | Existing `DGEEV` general eigenpairs and `DGESVD` SVD/pseudoinverse integration is retained; default symmetric eigenpairs call `DSYEV`, and full-rank QR calls `DGEQRF`/`DORMQR`/`DTRTRS` | Portable Linux paths deliberately have narrower capabilities; a Linux test is not a LAPACK-on-macOS verification |
 
 The source URLs, exact SHA256 values and selected licenses are in
@@ -140,20 +140,14 @@ and physical performance acceptance remain separate.
 `DistributionMomentsAndInverseHyperbolic.md`,
 `Evidence/NativeMathExtensions-ABI.json` and
 `Evidence/Build47-ReferenceResults.json` preserve the new call boundaries and
-actual reference results. None expands SymEngine's integration beyond the
-validated polynomial bridge or claims FLINT/Arb has been linked.
+actual reference results at that earlier checkpoint. They do not expand SymEngine's integration beyond the validated polynomial bridge. FLINT was subsequently
+linked at Build58; the narrow integrated-Arb quantile calls are added at Build60.
 
 ## Evaluated additional libraries
 
-FLINT's current documented 3.6 release and its integrated Arb components provide
-exact polynomial/matrix algorithms and real/complex ball arithmetic. Arb was
-merged into FLINT 3 rather than remaining an independently maintained current
-dependency. FLINT is LGPL-3.0-or-later. These are candidates for a subsequent
-internal implementation step within the same first-Beta scope: complex ball
-arithmetic and broader exact polynomial algorithms require result models that
-retain their bounds and independent validation. The implemented real scalar
-MPFR enclosures do not imply integration of FLINT/Arb. They are **not
-currently linked**, and no existing coverage row should claim otherwise.
+The locked FLINT3.6.0 shared library is linked and supplies the verified rational-polynomial factor bridge. Build60 adds its existing squarefree/Sturm predicates for bounded exact conic resultants and the integrated Arb `erfcinv` function for normal quantiles. Per-call bounds must agree on one final binary64 rounding. See [FactoredConicIntersections.md](FactoredConicIntersections.md) and [NormalTailAccuracy.md](NormalTailAccuracy.md) for actual ABI/Swift/CLI/MCP receipts and remaining native acceptance.
+
+These narrow calls do not integrate arbitrary complex ball arithmetic, all polynomial root isolation, a general CAS or FLINT matrix algorithms. Those remain separate implementation and acceptance work within this same first-Beta scope. The existing `build_native_math.py --check` receipt still names its two polynomial modules accurately. `test_native_flint_functions.py` separately runs the three newly used upstream test functions; neither receipt claims the entire FLINT/Arb suite.
 
 SymEngine is not assumed to be a drop-in implementation of all requested
 integration, inequality solving, differential equations, assumptions and

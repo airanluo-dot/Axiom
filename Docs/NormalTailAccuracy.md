@@ -193,3 +193,11 @@ same real C ABI and actual-helper checks on that source. Packaging and full
 product acceptance remain separate requirements. This bounded increment informs
 `DIST-001`, `DIST-010`, `DIST-011`, `INFER-001` and the relevant p-value requirements;
 it marks none accepted and does not change the original 358-item scope.
+
+## Coordinating integration verification
+
+Actual Linux verification at source `68abc1225b387a9d13805b3c46ac63ed0c1fb338` passed **26 targeted XCTest methods**, **CLI 50/50 and MCP 50/50**, and the independent C ABI's **37 probability cases, 23 quantile cases, 25 boundary/environment checks and 60 concurrent calls**. Binary and library hashes, raw outputs and exact source association are retained in `Evidence/Build60-Normal-Results.json` and `Build60-Normal-Validation.zip`. This improves the unchanged fixed suite from the preserved Build59 result of21/50 per protocol.
+
+The supplementary `script/test_native_flint_functions.py` actually compiled the locked upstream test drivers and ran `arb_hypgeom_erfinv`, which exercises `arb_hypgeom_erfcinv`, plus the exact squarefree/Sturm functions used by conic intersections. The selected test functions passed; this is not the complete Arb/FLINT test suite. Installed library hashes were unchanged, and the installed and upstream-build FLINT images matched. The original dependency build receipt still accurately names only its earlier polynomial-module checks.
+
+The complete integrated Build60 sequence, Darwin compilation, moved app helpers and physical/native UI acceptance remain separate and pending at this module checkpoint.

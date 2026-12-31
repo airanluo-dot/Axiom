@@ -50,7 +50,7 @@ def main():
         libraries = [(prefix / 'lib' / ('lib' + name + suffix)).resolve() for name in ['flint', 'gmp', 'mpfr']]
         result['nativeLibrarySHA256'] = {str(p): digest(p) for p in libraries}
         command = [shutil.which('c++') or 'c++', '-std=c++17', '-Wall', '-Wextra', '-Werror',
-                   '-O2', '-fPIC', '-shared', str(sources[0]), '-I' + str(ROOT / 'Sources/CNativeMath/include'),
+                   '-O2', '-fPIC', '-dynamiclib' if platform.system() == 'Darwin' else '-shared', str(sources[0]), '-I' + str(ROOT / 'Sources/CNativeMath/include'),
                    '-I' + str(prefix / 'include'), '-L' + str(prefix / 'lib'),
                    '-Wl,-rpath,' + str(prefix / 'lib'), '-lflint', '-lgmp', '-lmpfr', '-o', str(library)]
         if platform.system() == 'Darwin':

@@ -39,6 +39,15 @@ jobs:
       - name: Verify installed polynomial factor ABI independently
         if: ${{ !cancelled() && steps.portable-dependencies.outcome == 'success' }}
         run: python3 script/test_polynomial_factor_candidate.py --installed
+      - name: Verify newly used FLINT functions
+        if: ${{ !cancelled() && steps.portable-dependencies.outcome == 'success' }}
+        run: python3 script/test_native_flint_functions.py
+      - name: Verify exact real-root count ABI independently
+        if: ${{ !cancelled() && steps.portable-dependencies.outcome == 'success' }}
+        run: python3 script/test_polynomial_real_root_count.py
+      - name: Verify normal tail and quantile ABI independently
+        if: ${{ !cancelled() && steps.portable-dependencies.outcome == 'success' }}
+        run: python3 script/test_normal_tail_native.py
       - name: Compile and exercise shared offline modules
         if: ${{ !cancelled() && steps.portable-dependencies.outcome == 'success' }}
         run: |
@@ -63,6 +72,11 @@ jobs:
             artifacts/coverage/CoverageGateResults.json
             artifacts/native-math/IndependentReferenceResults.json
             artifacts/polynomial-factor-native/NativeResults.json
+            artifacts/polynomial-real-root-count/Results.json
+            artifacts/native-flint-functions/
+            artifacts/normal-tail-native/
+            artifacts/normal-tail/ReferenceResults.json
+            artifacts/factored-conic-intersections/ReferenceResults.json
             artifacts/polynomial-factor/ReferenceResults.json
             artifacts/native-polynomial-solve/ReferenceResults.json
             artifacts/precision/BoundaryReferenceResults.json
@@ -122,6 +136,15 @@ jobs:
       - name: Verify installed polynomial factor ABI independently
         if: ${{ !cancelled() && steps.native-environment.outcome == 'success' }}
         run: python3 script/test_polynomial_factor_candidate.py --installed
+      - name: Verify newly used FLINT functions
+        if: ${{ !cancelled() && steps.native-environment.outcome == 'success' }}
+        run: python3 script/test_native_flint_functions.py
+      - name: Verify exact real-root count ABI independently
+        if: ${{ !cancelled() && steps.native-environment.outcome == 'success' }}
+        run: python3 script/test_polynomial_real_root_count.py
+      - name: Verify normal tail and quantile ABI independently
+        if: ${{ !cancelled() && steps.native-environment.outcome == 'success' }}
+        run: python3 script/test_normal_tail_native.py
       - name: Save verified native dependencies
         uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830 # v4, pinned
         if: ${{ steps.native-cache.outputs.cache-hit != 'true' }}
@@ -247,6 +270,11 @@ jobs:
             artifacts/list-control-reference/ReferenceResults.json
             artifacts/native-math/IndependentReferenceResults.json
             artifacts/polynomial-factor-native/NativeResults.json
+            artifacts/polynomial-real-root-count/Results.json
+            artifacts/native-flint-functions/
+            artifacts/normal-tail-native/
+            artifacts/normal-tail/ReferenceResults.json
+            artifacts/factored-conic-intersections/ReferenceResults.json
             artifacts/polynomial-factor/ReferenceResults.json
             artifacts/native-polynomial-solve/ReferenceResults.json
             .native-math/BuildReceipt.json
