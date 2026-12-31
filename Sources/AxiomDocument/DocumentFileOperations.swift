@@ -2,6 +2,8 @@ import Foundation
 #if canImport(Darwin)
 import Darwin
 import Security
+#elseif os(Windows)
+import CWindowsFiles
 #else
 import Glibc
 #endif
@@ -31,6 +33,24 @@ public struct DocumentDirectoryEntry: Codable, Equatable, Sendable {
 /// Multiple paths are acquired in stable order, so opposing moves cannot deadlock.
 enum DocumentWriterLocks {
     static func withLocks<Value>(at urls: [URL], _ body: () throws -> Value) throws -> Value {
+        #if os(Windows)
+        // Use one cooperating lock per Windows path, even for a case-only move.
+        let names = urls.map { $0.appendingPathExtension("lock").standardizedFileURL.path }
+        let byKey = Dictionary(grouping: names) { $0.replacingOccurrences(of: "/", with: "\\").lowercased() }
+        var handles: [UnsafeMutableRawPointer] = []
+        defer { for handle in handles.reversed() { axiom_win_unlock(handle) } }
+        for key in byKey.keys.sorted() {
+            try Task.checkCancellation()
+            guard let path = byKey[key]?.first, !path.utf16.contains(0) else {
+                throw DocumentError.invalid("Invalid workspace lock path")
+            }
+            let name = Array(path.utf16) + [0]
+            guard let handle = name.withUnsafeBufferPointer({ axiom_win_lock($0.baseAddress) }) else {
+                throw DocumentError.invalid("Cannot acquire the Windows workspace lock")
+            }
+            handles.append(handle)
+        }
+        #else
         let paths = Set(urls.map { $0.appendingPathExtension("lock").standardizedFileURL.path }).sorted()
         var descriptors: [Int32] = []
         defer {
@@ -49,6 +69,7 @@ enum DocumentWriterLocks {
             }
             descriptors.append(descriptor)
         }
+        #endif
         try Task.checkCancellation()
         return try body()
     }

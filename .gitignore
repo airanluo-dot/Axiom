@@ -13,3 +13,12 @@ artifacts/
 __pycache__/
 
 .native-math/
+
+# Windows native desktop, shared-engine staging, and local build reports
+.windows/
+Windows/**/bin/
+Windows/**/obj/
+Windows/**/.vs/
+Windows/**/x64/
+Windows/**/packages/
+*.vcxproj.user

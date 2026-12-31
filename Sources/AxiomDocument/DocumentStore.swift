@@ -1,9 +1,4 @@
 import Foundation
-#if canImport(Darwin)
-import Darwin
-#else
-import Glibc
-#endif
 
 /// The same JSON codec and version validation are used by the app, CLI and MCP.
 public enum DocumentCodec {

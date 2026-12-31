@@ -14,6 +14,19 @@ func nativeToolIdentity(_ name: String) -> [LinkerSetting] {
         "-Xlinker", "__info_plist", "-Xlinker", info], .when(platforms: [.macOS]))]
 }
 
+#if os(Windows)
+// The same native bridge is compiled under UCRT and exported as a small C ABI.
+// Swift on Windows uses MSVC linkage. No C++ types cross the module boundary.
+let nativeMathTarget: Target = .systemLibrary(name: "CNativeMath", path: "Sources/CNativeMath/include")
+let nativeMathLinkage: [LinkerSetting] = [.linkedLibrary("AxiomNative")]
+#else
+let nativeMathTarget: Target = .target(name: "CNativeMath", publicHeadersPath: "include",
+                cxxSettings: [.unsafeFlags(["-I" + nativeMathPrefix + "/include"])],
+                linkerSettings: [.unsafeFlags(["-L" + nativeMathPrefix + "/lib", "-Xlinker", "-rpath", "-Xlinker", nativeMathPrefix + "/lib"]),
+                                 .linkedLibrary("symengine"), .linkedLibrary("flint"), .linkedLibrary("mpfr"), .linkedLibrary("gmp")])
+let nativeMathLinkage: [LinkerSetting] = []
+#endif
+
 let package = Package(
     name: "Axiom",
     platforms: [.macOS("27.0")],
@@ -32,17 +45,15 @@ let package = Package(
     ],
     dependencies: [.package(path: "Vendor/SwiftMath")],
     targets: [
-        .target(name: "CNativeMath", publicHeadersPath: "include",
-                cxxSettings: [.unsafeFlags(["-I" + nativeMathPrefix + "/include"])],
-                linkerSettings: [.unsafeFlags(["-L" + nativeMathPrefix + "/lib", "-Xlinker", "-rpath", "-Xlinker", nativeMathPrefix + "/lib"]),
-                                 .linkedLibrary("symengine"), .linkedLibrary("flint"), .linkedLibrary("mpfr"), .linkedLibrary("gmp")]),
+        nativeMathTarget,
+        .target(name: "CWindowsFiles", path: "Windows/Bridge/FileSystem", publicHeadersPath: "include"),
         .target(name: "AxiomResources"),
         .target(name: "AxiomVersion", dependencies: ["AxiomResources"], resources: [.process("Resources")]),
-        .target(name: "AxiomMath", dependencies: ["CNativeMath"]),
+        .target(name: "AxiomMath", dependencies: ["CNativeMath"], linkerSettings: nativeMathLinkage),
         .target(name: "AxiomNumerics", dependencies: ["AxiomMath"]),
         .target(name: "AxiomPlot"),
         .target(name: "AxiomGeometry", dependencies: ["AxiomMath", "AxiomNumerics"]),
-        .target(name: "AxiomDocument", dependencies: ["AxiomResources"], resources: [.process("Resources")]),
+        .target(name: "AxiomDocument", dependencies: ["AxiomResources", .target(name: "CWindowsFiles", condition: .when(platforms: [.windows]))], resources: [.process("Resources")]),
         .target(name: "AxiomRecognition", dependencies: ["AxiomMath"]),
         .target(name: "AxiomAutomation", dependencies: ["AxiomMath", "AxiomNumerics", "AxiomPlot", "AxiomGeometry", "AxiomDocument", "AxiomRecognition", "AxiomVersion"]),
         .executableTarget(name: "AxiomApp", dependencies: ["AxiomMath", "AxiomNumerics", "AxiomPlot", "AxiomGeometry", "AxiomDocument", "AxiomRecognition", "AxiomAutomation", "AxiomVersion", .product(name: "SwiftMath", package: "SwiftMath", condition: .when(platforms: [.macOS]))], exclude: ["AppIcon.icon"]),

@@ -1,0 +1,71 @@
+name: Axiom Windows x64
+on:
+  push:
+    branches: [codex/windows-11-x64-20270101]
+    paths:
+      - 'Windows/**'
+      - 'Sources/**'
+      - 'Tests/**'
+      - 'Package.swift'
+      - '.github/workflows/windows.yml'
+      - 'ThirdParty/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  swift:
+    runs-on: windows-2025
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - name: Inspect real x64 Windows and desktop
+        shell: pwsh
+        run: ./Windows/Build/Probe.ps1
+      - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: .windows/downloads/Swift-6.4.4-x64.exe
+          key: swift-x64-6.4.4
+      - name: Compile shared modules with official Windows Swift
+        shell: pwsh
+        run: ./Windows/Build/Compile.ps1
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: Axiom-win-swift-${{ github.sha }}
+          path: .windows/reports/
+          include-hidden-files: true
+          retention-days: 14
+
+  native:
+    runs-on: windows-2025
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: msys2/setup-msys2@44f5200f40cc9c28b5d3fdc83540783f92d61f5e
+        with:
+          msystem: UCRT64
+          update: false
+          install: mingw-w64-ucrt-x86_64-gcc zstd
+      - shell: msys2 {0}
+        run: |
+          echo "AXIOM_GCC_BIN=$(cygpath -w /ucrt64/bin)" >> "$GITHUB_ENV"
+          echo "AXIOM_ZSTD=$(cygpath -w /usr/bin/zstd.exe)" >> "$GITHUB_ENV"
+      - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: |
+            .windows/downloads/math
+            .windows/ucrt
+          key: math-x64-v1-${{ hashFiles('Windows/Build/Native.lock.json', 'ThirdParty/native-math.lock.json') }}
+      - name: Build and exercise the real C math ABI
+        shell: pwsh
+        run: |
+          . ./Windows/Build/Host.ps1
+          python -u Windows/Build/native.py 2>&1 | Tee-Object .windows/reports/native.log
+          if ($LASTEXITCODE) { throw 'Windows native math build failed' }
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: Axiom-win-native-${{ github.sha }}
+          path: .windows/reports/
+          include-hidden-files: true
+          retention-days: 14

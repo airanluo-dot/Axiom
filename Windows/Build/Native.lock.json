@@ -1,0 +1,84 @@
+{
+  "architecture": "x64",
+  "target": "x86_64-w64-mingw32",
+  "crt": "UCRT",
+  "packages": [
+    {
+      "name": "mingw-w64-ucrt-x86_64-gmp",
+      "version": "6.3.0-3",
+      "license": "spdx:LGPL-3.0-or-later AND GPL-2.0-or-later",
+      "url": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-gmp-6.3.0-3-any.pkg.tar.zst",
+      "sha256": "c9b9a57e997e450ce420adc8878aac8a5625b918f40eba399a38b0d2cbc5aa91"
+    },
+    {
+      "name": "mingw-w64-ucrt-x86_64-mpfr",
+      "version": "4.2.2-5",
+      "license": "spdx:LGPL-3.0-or-later",
+      "url": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-mpfr-4.2.2-5-any.pkg.tar.zst",
+      "sha256": "54a8730cade5b615ad4c8dd8eb7eb3e064d69ad830b047f6b31c5e8c7d7b30ff"
+    },
+    {
+      "name": "mingw-w64-ucrt-x86_64-flint",
+      "version": "3.6.0-3",
+      "license": "spdx:LGPL-3.0-or-later",
+      "url": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-flint-3.6.0-3-any.pkg.tar.zst",
+      "sha256": "f0d9ee145432bf393db5a3b20d93df0bfd97be123d50e1db653c9183ac0e59af"
+    },
+    {
+      "name": "mingw-w64-ucrt-x86_64-openblas",
+      "version": "0.3.34-1",
+      "license": "spdx:BSD-3-Clause",
+      "url": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-openblas-0.3.34-1-any.pkg.tar.zst",
+      "sha256": "d9e14c9440d9aa70b6d09cdf0b8117995d181ced9c3d233ad7b62a907982add5"
+    },
+    {
+      "name": "mingw-w64-ucrt-x86_64-libgcc",
+      "version": "16.2.0-9",
+      "license": "spdx:GPL-3.0-or-later WITH GCC-exception-3.1 AND GFDL-1.3-or-later",
+      "url": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-libgcc-16.2.0-9-any.pkg.tar.zst",
+      "sha256": "26166b44c58f27b1425f58ef7d774dde170716cf1b2e4efd37e827a96e6fe8c7"
+    },
+    {
+      "name": "mingw-w64-ucrt-x86_64-libgfortran",
+      "version": "16.2.0-9",
+      "license": "spdx:GPL-3.0-or-later WITH GCC-exception-3.1 AND GFDL-1.3-or-later",
+      "url": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-libgfortran-16.2.0-9-any.pkg.tar.zst",
+      "sha256": "9b42b96a5d11797d26d1cb137f30168078c47da67a8cdaf6f925a5dbd90e072c"
+    },
+    {
+      "name": "mingw-w64-ucrt-x86_64-libgomp",
+      "version": "16.2.0-9",
+      "license": "spdx:GPL-3.0-or-later WITH GCC-exception-3.1 AND GFDL-1.3-or-later",
+      "url": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-libgomp-16.2.0-9-any.pkg.tar.zst",
+      "sha256": "39bbd5f3894f7556cd6aefe9a4e7cd1f7c41b8f754a3bf7b5e6106cc29df4603"
+    },
+    {
+      "name": "mingw-w64-ucrt-x86_64-libquadmath",
+      "version": "16.2.0-9",
+      "license": "spdx:LGPL-2.1-or-later AND GFDL-1.2-or-later",
+      "url": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-libquadmath-16.2.0-9-any.pkg.tar.zst",
+      "sha256": "43039a0731041250410d643e546def6451283a63e56bf0020148ff7798b8ff50"
+    },
+    {
+      "name": "mingw-w64-ucrt-x86_64-libstdc++",
+      "version": "16.2.0-9",
+      "license": "spdx:GPL-3.0-or-later WITH GCC-exception-3.1 AND GFDL-1.3-or-later",
+      "url": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-libstdc%2B%2B-16.2.0-9-any.pkg.tar.zst",
+      "sha256": "a5f84e7ef4c3509d92ece3600c8bea4330a4d49ca85050391e51d24205c21005"
+    },
+    {
+      "name": "mingw-w64-ucrt-x86_64-libwinpthread-git",
+      "version": "12.0.0.r747.g1a99f8514-1",
+      "license": "spdx:MIT AND BSD-3-Clause-Clear",
+      "url": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-libwinpthread-git-12.0.0.r747.g1a99f8514-1-any.pkg.tar.zst",
+      "sha256": "6884e4ee2b7ea8ae7864290255658d5706945006477a7ba94a928fdf6770992a"
+    }
+  ],
+  "swift": {
+    "version": "6.4.4",
+    "arch": "x64",
+    "url": "https://download.swift.org/swift-6.4.4-release/windows10/swift-6.4.4-RELEASE/swift-6.4.4-RELEASE-windows10.exe",
+    "sha256": "ead2fd8269437d2fbb993f076f05d04824a93b685f0d290d0cedf4c35a51a525",
+    "source": "https://github.com/microsoft/winget-pkgs/tree/master/manifests/s/Swift/Toolchain/6.4.4"
+  }
+}

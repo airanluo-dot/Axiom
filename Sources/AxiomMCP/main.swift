@@ -3,6 +3,8 @@ import AxiomAutomation
 import AxiomVersion
 #if canImport(Darwin)
 import Darwin
+#elseif os(Windows)
+import ucrt
 #else
 import Glibc
 #endif
