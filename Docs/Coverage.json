@@ -1,7 +1,7 @@
 {
   "target": "v0.1.0-beta.1",
   "referenceDate": "2026-12-31",
-  "scopePolicy": "All rows remain mandatory for the same complete first Beta. Source presence is not acceptance.",
+  "scopePolicy": "The original 358 capabilities remain the product goals and a reference for Beta 1. Individual feature acceptance and testing on a physical Mac are not publication prerequisites for v0.1.0-beta.1. No acceptance status is inferred from publication.",
   "requirements": [
     {
       "id": "SCI-001",
@@ -9672,6 +9672,12 @@
           "sourceFingerprint": "c7eccd542f4398ea3c52faf5bf44565f504f0cd8270c00d25076f5e894936752",
           "record": "Docs/Evidence/Cloud-VersionHistory65.json",
           "scope": "Same-channel comparisons and initial release history. Actual release notes not yet approved."
+        },
+        {
+          "build": 67,
+          "sourceFingerprint": "e4afe3005a4a8009c9164881acae690b9952e6448c5d2132c4ad48ecb7ff3e25",
+          "record": "Docs/Evidence/Cloud-TrialPolicy67.json",
+          "scope": "Actual release API and Git history had no previous release. The initial comparison marker is required."
         }
       ]
     },
@@ -9722,6 +9728,12 @@
           "sourceFingerprint": "faa87c297cc5e80d2b1c2003dcfcb2af9934bf6324c091e81f23298c01a9b29a",
           "record": "Docs/Evidence/Cloud-DistributionControls66.json",
           "scope": "Existing history and tag protection preserved. Publication workflow rechecks remote main, tag and release identities."
+        },
+        {
+          "build": 67,
+          "sourceFingerprint": "e4afe3005a4a8009c9164881acae690b9952e6448c5d2132c4ad48ecb7ff3e25",
+          "record": "Docs/Evidence/Cloud-TrialPolicy67.json",
+          "scope": "The last main SHA, duplicate-tag, draft and previous-release guards remain in the publishing workflow."
         }
       ]
     },
@@ -9739,6 +9751,12 @@
           "sourceFingerprint": "faa87c297cc5e80d2b1c2003dcfcb2af9934bf6324c091e81f23298c01a9b29a",
           "record": "Docs/Evidence/Cloud-DistributionControls66.json",
           "scope": "Signature metadata inconsistencies and mismatched per-package inspection records rejected on synthetic inputs. Real codesign pending."
+        },
+        {
+          "build": 67,
+          "sourceFingerprint": "e4afe3005a4a8009c9164881acae690b9952e6448c5d2132c4ad48ecb7ff3e25",
+          "record": "Docs/Evidence/Cloud-TrialPolicy67.json",
+          "scope": "Temporary controls reject missing signing disclosures and stale installation metadata. No new signature is claimed."
         }
       ]
     },
@@ -9756,6 +9774,12 @@
           "sourceFingerprint": "faa87c297cc5e80d2b1c2003dcfcb2af9934bf6324c091e81f23298c01a9b29a",
           "record": "Docs/Evidence/Cloud-DistributionControls66.json",
           "scope": "No-verified-staple and verified ticket consistency controls. No notarization performed."
+        },
+        {
+          "build": 67,
+          "sourceFingerprint": "e4afe3005a4a8009c9164881acae690b9952e6448c5d2132c4ad48ecb7ff3e25",
+          "record": "Docs/Evidence/Cloud-TrialPolicy67.json",
+          "scope": "Temporary controls reject inconsistent ticket data and notes. No public notarization is claimed."
         }
       ]
     },
@@ -9800,6 +9824,12 @@
           "sourceFingerprint": "faa87c297cc5e80d2b1c2003dcfcb2af9934bf6324c091e81f23298c01a9b29a",
           "record": "Docs/Evidence/Cloud-DistributionControls66.json",
           "scope": "Actual gate remains blocked. Optimization cannot remove required acceptance, notes or asset checks."
+        },
+        {
+          "build": 67,
+          "sourceFingerprint": "e4afe3005a4a8009c9164881acae690b9952e6448c5d2132c4ad48ecb7ff3e25",
+          "record": "Docs/Evidence/Cloud-TrialPolicy67.json",
+          "scope": "The checklist remains advisory for Beta 1. All 358 original IDs, meanings and acceptance values were compared before this report. The publication profile does not certify product completeness."
         }
       ]
     },
@@ -9854,10 +9884,10 @@
     "build": 67,
     "branch": "codex/cloud-computation-20261231",
     "restoredCommit": "1d0745ae81c70933db1561661dfa92bdc8ed5745",
-    "implementationParent": "dda7a8c05a17fc76a855a89bc2685fe6d30338a4",
+    "implementationParent": "db1851c0ef4a4b7776a695a1b85d880fada6e07c",
     "continuation": "Docs/DevelopmentProgress.md",
     "verificationRecord": "Docs/Build66Integration.json",
-    "validation": "An explicit enabled static text role on the selectable point field, AX traversal from the real window and a request for native advertised selection types address the previous host observations. Statistical relaunch waits for an empty window and permits closing only a known point fixture matched by its original block UUID. Added independent Undo, clipboard and configured-chart verification from the parallel history. macOS-target parsing, workflow lint, evidence transport, autosave rejection, historical replay and 7 + 10 statistical verifier controls passed on Linux. Native execution is pending.",
+    "validation": "The owner revised the publication criteria on 2026-12-31. Keep the original product goals and all 358 feature records for reference. For v0.1.0-beta.1 only, readiness for trial is assessed from the product and relevant test results. Neither per-item sign-off nor a physical Mac run blocks publication. Prior instructions and parallel handoffs requiring both for Beta 1 are superseded. No acceptance state has been promoted.",
     "ciStatus": "This local source has no Mac or physical acceptance yet. Read the latest source-specific links in Docs/DevelopmentProgress.md.",
     "sourceIdentity": "Actual sourceCommit and sourceFingerprint are recorded by the executing CI tools; neither is invented before the integration commit.",
     "releaseStatus": "Blocked; all 358 original requirements remain pending final acceptance.",
@@ -9982,8 +10012,8 @@
       "geometryHistoricalRun": "https://github.com/airanluo-dot/Axiom/actions/runs/52938364155",
       "autosaveControlResults": "Docs/Evidence/Cloud-AutosaveControls65.json"
     },
-    "sourceFingerprint": "8329d1b53f72ccc3ccbdf36d3d3d3efccb5dc42e4828319289315ad37933a117",
-    "moduleReferenceResults": "Docs/Evidence/Cloud-ReadoutRelaunch67.json",
+    "sourceFingerprint": "e4afe3005a4a8009c9164881acae690b9952e6448c5d2132c4ad48ecb7ff3e25",
+    "moduleReferenceResults": "Docs/Evidence/Cloud-TrialPolicy67.json",
     "previousCI": "https://github.com/airanluo-dot/Axiom/actions/runs/52945996033",
     "previousCIResults": "Docs/Evidence/Cloud-Native-d47f6f6.json",
     "parallelNativeStatistics": {
@@ -10011,6 +10041,8 @@
     "mergeCommit": "167527a95b0ff98939e7d5c4b440c1e97d31e1d1",
     "pullRequest": "https://github.com/airanluo-dot/Axiom/pull/1",
     "prCI": "https://github.com/airanluo-dot/Axiom/actions/runs/52951897364",
-    "mergedSource": "771db9866e4c41db475335d48fbfef42f3684460"
+    "mergedSource": "771db9866e4c41db475335d48fbfef42f3684460",
+    "publicationPolicy": "beta-trial",
+    "fullAcceptanceRequiredForTrial": false
   }
 }

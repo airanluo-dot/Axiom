@@ -1,10 +1,10 @@
 # Axiom · 公理
 
 A native macOS 27 mathematical computing, graphing and Agent workspace for Apple
-Silicon. The single full-scope delivery target is **Axiom 0.1.0 Beta 1**
-(`v0.1.0-beta.1`). This tree is **unreleased development source**. No complete
-Desmos replacement, validated installer or physical Mac acceptance is claimed
-until the coverage and release gates pass.
+Silicon. **Axiom 0.1.0 Beta 1** (`v0.1.0-beta.1`) is intended for early
+testing. See [GitHub Releases](https://github.com/airanluo-dot/Axiom/releases)
+for published binaries and [release checks](Docs/ReleaseValidation.md) for
+the artifact and signing policy. Use a copy of important work during testing.
 
 ## Build and run
 
@@ -76,11 +76,10 @@ release metadata. No Desmos API, account requirement or embedded browser is used
 - [Open document schema](Schema/workspace.schema.json)
 - [Contributor/Agent instructions](AGENTS.md)
 
-The coverage ledger retains every requirement for the same complete first Beta.
-It distinguishes partial/source implementation from automated verification and
-acceptance. Generic OCR is not claimed to recognize arbitrary 2D handwritten
+The 358 reference entries track the full product goals, implemented portions,
+automated checks and actual acceptance separately. Individual sign-off and
+physical Mac testing are optional for this trial. Generic OCR is not claimed to recognize arbitrary 2D handwritten
 math. Numerical candidates are not advertised as global symbolic proofs.
-Release automation refuses incomplete scope or missing native/physical evidence.
 
 ## Versions
 
@@ -89,4 +88,4 @@ Generated Xcode/bundle versions remain numeric, while Beta metadata is separate.
 SemVer comparison is numeric, Stable follows same-version Betas, and update
 selection never downgrades. Beta accepts Beta/Stable; Stable defaults to Stable.
 Published tags are immutable. Releases need real DMG/ZIP files, SHA256 checksums,
-complete acceptance and accurate release notes.
+a source-bound manifest and accurate release notes.

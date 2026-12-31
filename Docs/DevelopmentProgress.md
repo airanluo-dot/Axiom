@@ -1,5 +1,15 @@
 # Axiom development continuation
 
+## TrialPolicy67 on `codex/cloud-computation-20261231`, build 67
+
+Parent `db1851c0ef4a4b7776a695a1b85d880fada6e07c`. The source fingerprint is
+`e4afe3005a4a8009c9164881acae690b9952e6448c5d2132c4ad48ecb7ff3e25`. [Results and commands](Evidence/Cloud-TrialPolicy67.json)
+and [raw outputs](Evidence/Cloud-TrialPolicy67.zip) are from Linux before the push.
+
+The owner revised the publication criteria on 2026-12-31. Keep the original product goals and all 358 feature records for reference. For v0.1.0-beta.1 only, readiness for trial is assessed from the product and relevant test results. Neither per-item sign-off nor a physical Mac run blocks publication. Prior instructions and parallel handoffs requiring both for Beta 1 are superseded. No acceptance state has been promoted.
+
+The prior Linux run stopped at incomplete acceptance. With the new policy the same tree without native output reaches the missing BuildManifest.json error. All 18 distribution controls passed in both Python modes, 16 history cases, 16 metadata cases and 9 installed guide cases passed. These are packaging controls only. The [focused native run](https://github.com/airanluo-dot/Axiom/actions/runs/52960488643) tests db1851c before this policy change. Keep the full PR and main regression workflows. The main-only release workflow checks actual DMG and ZIP contents, packaged helpers, calculation, save and reopen, network-denied relocation and formula recognition, immutable history and accurate notes. Check the anonymous downloads after publication. No tag or release has been created at this checkpoint.
+
 ## ReadoutRelaunch67 on `codex/cloud-computation-20261231`, build 67
 
 Parent `dda7a8c05a17fc76a855a89bc2685fe6d30338a4`. The source fingerprint is

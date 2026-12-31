@@ -1,8 +1,16 @@
-# Acceptance for the complete 0.1.0 Beta 1 target
+# Axiom verification and Beta 1 trial readiness
 
-`Coverage.json` is the machine-readable scope ledger. Implementation, tests and
-acceptance are different facts. Pending or partial rows block a release. The
-initial source checkpoint does not count as a completed Beta.
+The owner revised the publication criteria on 2026-12-31. For
+`v0.1.0-beta.1` only, assess whether the product is useful to try from
+actual results, risks and the known limitations. The 358 entries in
+`Coverage.json` remain a development reference. The release does not
+require every item to pass or a physical Mac sign-off. Keep open issues
+visible and never translate a prerelease into an acceptance result.
+
+The release workflow verifies the source, real native installers, offline
+packaged helpers, the typed student document round trip, immutable version
+history and the notes. It then checks anonymous downloads. See
+[ReleaseValidation.md](ReleaseValidation.md) for the exact publication checks.
 
 ## Automated evidence
 
@@ -24,7 +32,7 @@ residuals, regression, distributions, constraints and high-precision fixtures.
 Transport checks execute the actual CLI and MCP binaries and exercise file
 revisions; they do not merely call the same method twice in a unit test.
 
-## Actual Mac acceptance to record
+## Recommended physical Mac checks
 
 Use an Apple Silicon Mac running macOS 27. Record model, RAM, OS, Xcode, display
 scale/refresh, build number, source fingerprint, date, exact actions and evidence.
@@ -58,12 +66,11 @@ Use examples and synthetic data; no private classroom files are needed.
     Record actual workloads and results; do not claim a frame rate from CPU-only
     sampling or CI timing.
 
-The release gate additionally requires accurate release notes, immutable tags,
-complete per-feature evidence, native artifacts and matching hashes. Optional
-Developer ID credentials are not fabricated; ad-hoc artifacts must be labeled
-as such. No release is created while any full-scope requirement is missing.
+## Full acceptance records for releases using the full policy
 
-## Final acceptance records
+These records document complete feature and device acceptance. They are
+optional for the first public trial. Developer ID and notarization status
+always come from the inspected app. Identify ad-hoc builds explicitly.
 
 A partial test run remains useful historical evidence. For the final decision each
 accepted row also needs an object in its existing `evidence` array with

@@ -301,7 +301,7 @@ jobs:
         id: distribution
         # Build before native tests so Launch Services can register the actual
         # exported document type. Only test/build evidence is uploaded.
-        # Installer publication belongs to the fully accepted release workflow.
+        # The release workflow separately verifies and publishes its own installer bytes.
         if: ${{ !cancelled() && steps.native-environment.outcome == 'success' }}
         run: ./script/make_distribution.sh
       - name: Mount the DMG read-only and inspect the actual ZIP, app and helpers
