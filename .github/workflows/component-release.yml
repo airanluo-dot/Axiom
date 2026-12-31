@@ -1,0 +1,177 @@
+name: Component Release optimizer checks
+on:
+  push:
+    branches: [codex/component-release-20261231]
+    paths:
+      - 'Sources/AxiomMath/ComponentPlanner.swift'
+      - 'script/collect_component_release_evidence.py'
+      - '.github/workflows/component-release.yml'
+permissions:
+  contents: read
+concurrency:
+  group: axiom-component-release-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  component-release:
+    runs-on: ubuntu-24.04
+    container: swift:6.2-noble
+    timeout-minutes: 45
+    env:
+      AXIOM_COMPONENT_RELEASE_BASE: 0db7e9fb33459536316d4bfac8832db8e9a983ea
+    defaults:
+      run:
+        shell: bash
+        working-directory: ${{ github.workspace }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 0
+      - name: Install existing build prerequisites
+        run: |
+          apt-get update -qq
+          apt-get install -y --no-install-recommends python3 build-essential m4 cmake curl xz-utils ca-certificates
+      - name: Identify the exact source, toolchain and unchanged tests
+        id: identity
+        run: |
+          mkdir -p artifacts/component-release
+          python3 -u - <<'PY'
+          import hashlib, json, os, pathlib, platform, subprocess, sys
+          sys.path.insert(0, 'script')
+          from test_formula_context_reference import git_metadata
+          from release_gate import source_fingerprint
+          from collect_component_release_evidence import TEST_FILES, SUITES
+          base = os.environ['AXIOM_COMPONENT_RELEASE_BASE']
+          source = git_metadata('rev-parse', 'HEAD')
+          if not source or source != os.environ['GITHUB_SHA']:
+              raise SystemExit('Actual checkout differs from the triggering source')
+          paths = git_metadata('diff', '--name-only', base, '--', 'Sources', 'Tests', 'Package.swift',
+                               'Package.resolved', 'Schema', 'ThirdParty', 'Docs/ValidationCases').splitlines()
+          if paths != ['Sources/AxiomMath/ComponentPlanner.swift']:
+              raise SystemExit('Unexpected product/test/fixture changes: ' + repr(paths))
+          retained = TEST_FILES + [item[0] for item in SUITES.values()] + [
+              'script/test_list_control_reference.py', 'script/test_conditional_component_shapes.py',
+              'script/test_nested_control_shapes.py', 'script/test_collection_control_shapes.py']
+          inputs = {}
+          for path in retained:
+              old = git_metadata('rev-parse', base + ':' + path)
+              current = git_metadata('rev-parse', 'HEAD:' + path)
+              if old != current:
+                  raise SystemExit('Original fixed input changed: ' + path)
+              inputs[path] = {'gitBlob': current, 'sha256': hashlib.sha256(pathlib.Path(path).read_bytes()).hexdigest()}
+          swift = subprocess.run(['swift', '--version'], check=True, text=True, capture_output=True).stdout
+          if 'swift-6.2-RELEASE' not in swift:
+              raise SystemExit('Expected the original Swift 6.2 Release toolchain: ' + swift)
+          record = dict(sourceCommit=source, baseSource=base, sourceFingerprint=source_fingerprint(),
+                        productDifferencesFromBase=paths, retainedInputs=inputs,
+                        worktreeChanges=git_metadata('status', '--porcelain').splitlines(),
+                        system=platform.system(), architecture=platform.machine(), swift=swift,
+                        buildConfiguration='release', nativeExecuted=False)
+          pathlib.Path('artifacts/component-release/SourceIdentity.json').write_text(json.dumps(record, indent=2)+'\n')
+          print(json.dumps(record))
+          if record['worktreeChanges']:
+              raise SystemExit('Actual source worktree is not clean')
+          PY
+      - uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
+        id: native-cache
+        with:
+          path: .native-math
+          key: native-math-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('ThirdParty/native-math.lock.json', 'script/build_native_math.py') }}
+      - name: Verify actual locked native math and vendored formula sources
+        id: dependencies
+        run: |
+          set -o pipefail
+          python3 script/build_native_math.py --check 2>&1 | tee artifacts/component-release/native-math-check.log
+          python3 script/verify_swiftmath.py 2>&1 | tee artifacts/component-release/swiftmath-check.log
+          python3 script/version.py
+          python3 -m py_compile script/collect_component_release_evidence.py
+      - name: Preserve independently checked native dependencies
+        if: ${{ !cancelled() && steps.dependencies.outcome == 'success' && steps.native-cache.outputs.cache-hit != 'true' }}
+        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: .native-math
+          key: ${{ steps.native-cache.outputs.cache-primary-key }}
+      - name: Build the actual optimized CLI
+        id: cli
+        if: ${{ !cancelled() && steps.dependencies.outcome == 'success' && steps.identity.outcome == 'success' }}
+        run: |
+          set -o pipefail
+          swift build -c release --jobs 2 --product axiom 2>&1 | tee artifacts/component-release/cli-build.log
+      - name: Build the actual optimized MCP
+        id: mcp
+        if: ${{ !cancelled() && steps.dependencies.outcome == 'success' && steps.identity.outcome == 'success' }}
+        run: |
+          set -o pipefail
+          swift build -c release --jobs 2 --product axiom-mcp 2>&1 | tee artifacts/component-release/mcp-build.log
+      - name: Run the original 61 component, conditional and lazy XCTest methods in Release
+        id: tests
+        if: ${{ !cancelled() && steps.cli.outcome == 'success' && steps.mcp.outcome == 'success' }}
+        run: |
+          set -o pipefail
+          swift test -c release --parallel --jobs 2 --filter 'ComponentEvaluationTests|ComponentCancellationTests|ConditionalComponentShapeTests|NestedConditionalComponentShapeTests|LazyListComponentTests|LazyListControlTests|CollectionShapeTests' --xunit-output artifacts/component-release/Tests.xml 2>&1 | tee artifacts/component-release/tests.log
+      - name: Bind the built Release helpers to their actual source and bytes
+        id: provenance
+        if: ${{ !cancelled() && steps.cli.outcome == 'success' && steps.mcp.outcome == 'success' }}
+        run: |
+          python3 -u - <<'PY'
+          from datetime import datetime, timezone
+          import hashlib, json, pathlib, sys
+          sys.path.insert(0, 'script')
+          from test_formula_context_reference import git_metadata
+          from release_gate import source_fingerprint
+          binaries = pathlib.Path('.build/release').resolve()
+          record = dict(sourceCommit=git_metadata('rev-parse', 'HEAD'), sourceFingerprint=source_fingerprint(),
+                        recordedAt=datetime.now(timezone.utc).isoformat(), buildConfiguration='release',
+                        binaryDirectory=str(binaries),
+                        binarySHA256={name: hashlib.sha256((binaries/name).read_bytes()).hexdigest()
+                                      for name in ['axiom', 'axiom-mcp']},
+                        commands=['swift build -c release --jobs 2 --product axiom',
+                                  'swift build -c release --jobs 2 --product axiom-mcp'],
+                        nativeExecuted=False)
+          pathlib.Path('artifacts/component-release/BuildProvenance.json').write_text(json.dumps(record, indent=2)+'\n')
+          print(json.dumps(record))
+          PY
+      - name: Retain all original 32 list-control cases through the Release helpers
+        id: list
+        if: ${{ !cancelled() && steps.provenance.outcome == 'success' }}
+        run: |
+          set -o pipefail
+          python3 script/test_list_control_reference.py --binary-dir .build/release --binary-provenance artifacts/component-release/BuildProvenance.json --output artifacts/component-release/ListControl.json 2>&1 | tee artifacts/component-release/list-control.log
+      - name: Retain all original 7 conditional shape cases through the Release helpers
+        id: conditional
+        if: ${{ !cancelled() && steps.provenance.outcome == 'success' }}
+        run: |
+          set -o pipefail
+          python3 script/test_conditional_component_shapes.py --binary-dir .build/release --binary-provenance artifacts/component-release/BuildProvenance.json --output artifacts/component-release/ConditionalShapes.json 2>&1 | tee artifacts/component-release/conditional-shapes.log
+      - name: Retain all original 6 nested shape cases through the Release helpers
+        id: nested
+        if: ${{ !cancelled() && steps.provenance.outcome == 'success' }}
+        run: |
+          set -o pipefail
+          python3 script/test_nested_control_shapes.py --binary-dir .build/release --binary-provenance artifacts/component-release/BuildProvenance.json --output artifacts/component-release/NestedShapes.json 2>&1 | tee artifacts/component-release/nested-shapes.log
+      - name: Retain all original 19 collection shape cases through the Release helpers
+        id: collection
+        if: ${{ !cancelled() && steps.provenance.outcome == 'success' }}
+        run: |
+          set -o pipefail
+          python3 script/test_collection_control_shapes.py --binary-dir .build/release --binary-provenance artifacts/component-release/BuildProvenance.json --output artifacts/component-release/CollectionShapes.json 2>&1 | tee artifacts/component-release/collection-shapes.log
+      - name: Preserve raw evidence and enforce every original result
+        if: ${{ !cancelled() }}
+        env:
+          COMPONENT_RELEASE_IDENTITY: ${{ steps.identity.outcome }}
+          COMPONENT_RELEASE_DEPENDENCIES: ${{ steps.dependencies.outcome }}
+          COMPONENT_RELEASE_CLI: ${{ steps.cli.outcome }}
+          COMPONENT_RELEASE_MCP: ${{ steps.mcp.outcome }}
+          COMPONENT_RELEASE_PROVENANCE: ${{ steps.provenance.outcome }}
+          COMPONENT_RELEASE_TESTS: ${{ steps.tests.outcome }}
+          COMPONENT_RELEASE_LIST: ${{ steps.list.outcome }}
+          COMPONENT_RELEASE_CONDITIONAL: ${{ steps.conditional.outcome }}
+          COMPONENT_RELEASE_NESTED: ${{ steps.nested.outcome }}
+          COMPONENT_RELEASE_COLLECTION: ${{ steps.collection.outcome }}
+        run: python3 -u script/collect_component_release_evidence.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: ${{ always() }}
+        with:
+          name: ComponentRelease-${{ github.sha }}
+          path: artifacts/component-release
+          retention-days: 14
+          if-no-files-found: error
