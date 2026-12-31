@@ -29,6 +29,7 @@ jobs:
           AXIOM_FORMULA_FIXTURE_DIRECTORY: artifacts/formula-model-probe/fixtures
           AXIOM_FORMULA_RESULT_OUTPUT: artifacts/formula-recognition
       - run: python3 script/run_reference_checks.py
+      - run: python3 script/test_native_format_roundtrip.py --app dist/Axiom.app
       - run: python3 script/test_native_bundle.py dist/Axiom.app --output artifacts/native-bundle/RelocationResults.json
       - run: python3 script/test_formula_recognition_bundle.py dist/Axiom.app --output artifacts/formula-recognition-bundle/Results.json
       - name: Verify both real helper interfaces under calibrated network denial

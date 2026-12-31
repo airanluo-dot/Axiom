@@ -7711,6 +7711,12 @@
           "sourceFingerprint": "b54d2658ab6994dd2ca59b0fb0d9b2cb6de7faf4e1c6ae75345157e35a338bcc",
           "record": "Docs/Evidence/Cloud-FileRoundtrips.json",
           "scope": "File responses identify the complete editable document, single editable table, opaque assets and rendered graph separately."
+        },
+        {
+          "build": 65,
+          "sourceFingerprint": "18d17874bfeca088d960a23bba1c94a7f8c9a1ed55b1b640a92e188dcc736ecf",
+          "record": "Docs/Evidence/Cloud-NativeFormatChecks65.json",
+          "scope": "All 60 portable exchanges still preserve the declared editable or rendered scope. Native graphics are independently guarded."
         }
       ]
     },
@@ -8696,19 +8702,19 @@
     "branch": "codex/cloud-computation-20261231",
     "restoredCommit": "1d0745ae81c70933db1561661dfa92bdc8ed5745",
     "continuation": "Docs/DevelopmentProgress.md",
-    "validation": "Integrated the independent denial wrapper. The ordinary Mac helper and image checks stay separate from two network-denied repetitions, so a missing isolation service does not suppress other diagnostics. Linux passed seven control methods, including a live loopback exchange, and explicitly refused the Mac-only execution. No offline product result is claimed.",
+    "validation": "Integrated 95be0a2, retained both prior verifier receipts and registered the native PNG/PDF flows on the PR and release jobs. The packaged verifier checks the actual resource location. Linux passed all 15 verifier-only controls and all 60 portable file exchanges with real helpers. Normal native mode was correctly rejected before executing rendering on Linux.",
     "verificationRecord": "Docs/OfflineContinuation-2026-12-31.md",
     "previousImplementationCommit": "1e97c96009098713cdb685c8a74220401dfb4e3d",
-    "implementationParent": "81a0b9634c5eb1dde7f3098a0bb65195ff818057",
+    "implementationParent": "e5394ce1a45a95c8b2e9e2ca2ad1643b5a2bcde6",
     "previousReferenceResults": "Docs/Evidence/Build60-ReferenceResults.json",
     "previousCI": "https://github.com/airanluo-dot/Axiom/actions/runs/52914142268",
     "previousCIResults": "Docs/Evidence/Cloud-Build64-Native.json",
     "ciStatus": "This local source has no Mac or physical acceptance yet. Read the latest source-specific links in Docs/DevelopmentProgress.md.",
-    "sourceFingerprint": "ae0cba359709ca85504071c4e71c244de9000819ae610bd2ed19488dd5ba36ed",
+    "sourceFingerprint": "18d17874bfeca088d960a23bba1c94a7f8c9a1ed55b1b640a92e188dcc736ecf",
     "previousNativeCIResults": "Docs/Evidence/Cloud-Build64-Native.json",
     "lastCompleteSharedSourceFingerprint": "3c3be67526a7afe257021f790b0a1daadfc85eea998a93c502ce55f39af0476d",
     "lastCompleteSharedReferenceResults": "Docs/Evidence/Cloud-build64-Results.json",
-    "moduleReferenceResults": "Docs/Evidence/Cloud-OfflineChecks65.json",
+    "moduleReferenceResults": "Docs/Evidence/Cloud-NativeFormatChecks65.json",
     "conicReferenceResults": "Docs/Evidence/Build60-Conic-Results.json",
     "normalReferenceResults": "Docs/Evidence/Build60-Normal-Results.json",
     "mergedSource": "7fc342f9dfa52d29f13a1a15938791c10098ab0d",
@@ -8774,6 +8780,7 @@
     "mergedAppearanceBranch": "9e8e74229a0885a62d0c88a4f1a987f903b00064",
     "studentUIRun": "https://github.com/airanluo-dot/Axiom/actions/runs/52928668157",
     "studentUIRecord": "Docs/Evidence/Cloud-Student-cea46e9.json",
-    "networkControlResults": "Docs/Evidence/Cloud-OfflineChecks65.json"
+    "networkControlResults": "Docs/Evidence/Cloud-OfflineChecks65.json",
+    "nativeFormatControlResults": "Docs/Evidence/Cloud-NativeFormatChecks65.json"
   }
 }

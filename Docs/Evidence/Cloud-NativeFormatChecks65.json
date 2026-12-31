@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "recordedUTC": "2026-12-31T08:44:46.767431+00:00",
+  "version": {
+    "major": 0,
+    "minor": 1,
+    "patch": 0,
+    "prerelease": [
+      "beta",
+      "1"
+    ],
+    "build": 65,
+    "product": "Axiom",
+    "marketing": "0.1.0",
+    "semver": "0.1.0-beta.1",
+    "tag": "v0.1.0-beta.1",
+    "title": "Axiom 0.1.0 Beta 1",
+    "channel": "beta"
+  },
+  "branch": "codex/cloud-computation-20261231",
+  "parentCommit": "e5394ce1a45a95c8b2e9e2ca2ad1643b5a2bcde6",
+  "sourceFingerprint": "18d17874bfeca088d960a23bba1c94a7f8c9a1ed55b1b640a92e188dcc736ecf",
+  "platform": "Linux x86_64",
+  "swift": "Swift version 6.2 (swift-6.2-RELEASE)\nTarget: x86_64-unknown-linux-gnu",
+  "commands": [
+    "swiftc -frontend -parse -target arm64-apple-macosx27.0 script/NativeFormatInspector.swift",
+    "python3 script/test_native_format_roundtrip.py --self-test",
+    "python3 script/test_native_format_roundtrip.py --app dist/Axiom.app --output artifacts/native-format-controls/Linux.json",
+    "python3 script/test_format_roundtrip_reference.py"
+  ],
+  "summary": "Integrated 95be0a2, retained both prior verifier receipts and registered the native PNG/PDF flows on the PR and release jobs. The packaged verifier checks the actual resource location. Linux passed all 15 verifier-only controls and all 60 portable file exchanges with real helpers. Normal native mode was correctly rejected before executing rendering on Linux.",
+  "details": {
+    "merged": "95be0a2fc0620e6c933ea8b158150368a86a1375",
+    "expectedFailure": "Platform check refused non-Apple rendering as required."
+  },
+  "nativeUIExecuted": false,
+  "releaseAcceptance": "pending",
+  "requirements": {
+    "FILES-030": "All 60 portable exchanges still preserve the declared editable or rendered scope. Native graphics are independently guarded."
+  },
+  "files": [
+    {
+      "path": "artifacts/native-format-controls/Linux.json",
+      "bytes": 1315,
+      "sha256": "3c79418d5d668fc1dd1a234ba2cfadaef804a7a6083eaa30778f40c303872e28"
+    },
+    {
+      "path": "artifacts/format-roundtrip/ReferenceResults.json",
+      "bytes": 2426506,
+      "sha256": "8901730b8d4883e556bd44af60274d9903b62dbb5627f67344725d927a8e2fbb"
+    },
+    {
+      "path": "logs/formats-native-65.log",
+      "bytes": 177,
+      "sha256": "36e761a4034ca86a3b5abe086be7f1008187d8ddfe46912931ca2ee1e47a7f9c"
+    }
+  ],
+  "archive": {
+    "path": "Docs/Evidence/Cloud-NativeFormatChecks65.zip",
+    "sha256": "27ae6aa74a928f8f6ddd8bd9b83d6d88783ea846caf548dfc897d8001b296dd5",
+    "bytes": 211302
+  }
+}

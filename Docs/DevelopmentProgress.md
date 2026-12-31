@@ -1,5 +1,18 @@
 # Axiom development continuation
 
+## NativeFormatChecks65 on `codex/cloud-computation-20261231`, build 65
+
+Parent `e5394ce1a45a95c8b2e9e2ca2ad1643b5a2bcde6`. The source fingerprint is
+`18d17874bfeca088d960a23bba1c94a7f8c9a1ed55b1b640a92e188dcc736ecf`. [Results and commands](Evidence/Cloud-NativeFormatChecks65.json)
+and [raw outputs](Evidence/Cloud-NativeFormatChecks65.zip) are from Linux before the push.
+
+Integrated 95be0a2, retained both prior verifier receipts and registered the native PNG/PDF flows on the PR and release jobs. The packaged verifier checks the actual resource location. Linux passed all 15 verifier-only controls and all 60 portable file exchanges with real helpers. Normal native mode was correctly rejected before executing rendering on Linux.
+
+See [native PNG and PDF checks](NativeFormatValidation.md). The next combined
+Mac build must run `python3 script/test_native_format_roundtrip.py --app dist/Axiom.app`.
+The fixed 12 flows and 18 inspections have no new native result at this checkpoint.
+Next integrate the pure-tone descriptor and check actual offline packaging.
+
 ## OfflineChecks65 on `codex/cloud-computation-20261231`, build 65
 
 Parent `81a0b9634c5eb1dde7f3098a0bb65195ff818057`. The source fingerprint is
