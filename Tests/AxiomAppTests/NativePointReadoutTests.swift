@@ -2,7 +2,11 @@
 import AppKit
 import SwiftUI
 import XCTest
+#if canImport(AxiomMac)
+@testable import AxiomMac
+#else
 @testable import AxiomApp
+#endif
 
 @MainActor
 final class NativePointReadoutTests: XCTestCase {
@@ -27,11 +31,45 @@ final class NativePointReadoutTests: XCTestCase {
 
         field.selectText(nil)
         let editor = try XCTUnwrap(field.currentEditor() as? NSTextView)
+        probe.logRuntime(stage: "selected", field: field, editor: editor)
         XCTAssertEqual(editor.selectedRange(), NSRange(location: 0, length: "(1, 2)".utf16.count))
         let pasteboard = NSPasteboard.withUniqueName()
         defer { pasteboard.releaseGlobally() }
         XCTAssertTrue(editor.writeSelection(to: pasteboard, types: [.string]))
         XCTAssertEqual(pasteboard.string(forType: .string), "(1, 2)")
+        XCTAssertEqual(field.stringValue, "(1, 2)")
+    }
+
+    func testHostedPointReadoutCopiesAdvertisedNativeSelectionTypes() throws {
+        let probe = NativePointReadoutProbe([.init(name: "", x: "1", y: "2")])
+        defer { probe.close() }
+        let field = try XCTUnwrap(probe.waitForFields(["(1, 2)"]).first)
+        field.selectText(nil)
+        let editor = try XCTUnwrap(field.currentEditor() as? NSTextView)
+        XCTAssertEqual(editor.selectedRange(), NSRange(location: 0, length: "(1, 2)".utf16.count))
+        let writableTypes = editor.writablePasteboardTypes
+        XCTAssertFalse(writableTypes.isEmpty)
+        let pasteboard = NSPasteboard.withUniqueName()
+        defer { pasteboard.releaseGlobally() }
+        let written = editor.writeSelection(to: pasteboard, types: writableTypes)
+        let standardString = pasteboard.string(forType: .string)
+        let legacyString = pasteboard.string(forType: .init("NSStringPboardType"))
+        let objects = pasteboard.readObjects(forClasses: [NSString.self], options: nil) as? [String]
+        probe.record([
+            "stage": "advertised-native-selection",
+            "processID": ProcessInfo.processInfo.processIdentifier,
+            "editorString": editor.string,
+            "selection": NSStringFromRange(editor.selectedRange()),
+            "advertisedTypes": writableTypes.map(\.rawValue),
+            "pasteboardTypes": pasteboard.types?.map(\.rawValue) ?? [],
+            "writeSucceeded": written,
+            "standardString": standardString as Any? ?? NSNull(),
+            "legacyString": legacyString as Any? ?? NSNull(),
+            "stringObjects": objects as Any? ?? NSNull()
+        ], marker: "AXIOM_NATIVE_POINT_SELECTION")
+        XCTAssertTrue(written)
+        XCTAssertEqual(standardString, "(1, 2)")
+        XCTAssertEqual(objects, ["(1, 2)"])
         XCTAssertEqual(field.stringValue, "(1, 2)")
     }
 
@@ -78,13 +116,35 @@ private final class NativePointReadoutProbe {
     let window: NSWindow
 
     init(_ coordinates: [Coordinates]) {
-        _ = NSApplication.shared
+        let application = NSApplication.shared
+        // A diagnostic-only launch comparison. This flag changes the probe's
+        // ordinary AppKit lifecycle, never product code or expected assertions.
+        if ProcessInfo.processInfo.environment["AXIOM_POINT_PROBE_COMPLETE_APP_LAUNCH"] == "1" {
+            application.setActivationPolicy(.regular)
+            application.finishLaunching()
+            application.activate()
+        }
         host = NSHostingView(rootView: Self.content(coordinates))
         window = NSWindow(contentRect: .init(x: 80, y: 80, width: 380, height: 320),
                           styleMask: [.titled, .closable], backing: .buffered, defer: false)
         window.isReleasedWhenClosed = false
         window.contentView = host
         window.makeKeyAndOrderFront(nil)
+        if ProcessInfo.processInfo.environment["AXIOM_POINT_PROBE_COMPLETE_APP_LAUNCH"] == "1" {
+            // AppKit normally does this in NSApplication.run. Let the real
+            // window/layout events finish; do not manufacture AX children.
+            let deadline = Date().addingTimeInterval(0.25)
+            repeat {
+                while let event = application.nextEvent(matching: .any, until: Date(),
+                                                        inMode: .default, dequeue: true) {
+                    application.sendEvent(event)
+                }
+                application.updateWindows()
+                host.layoutSubtreeIfNeeded()
+                RunLoop.main.run(until: Date().addingTimeInterval(0.01))
+            } while Date() < deadline
+        }
+        logRuntime(stage: "window-created")
     }
 
     private static func content(_ coordinates: [Coordinates]) -> AnyView {
@@ -115,6 +175,7 @@ private final class NativePointReadoutProbe {
                 pending.append(contentsOf: view.subviews)
             }
             if found.count == expected.count && Set(found.map(\.stringValue)) == Set(expected) {
+                for field in found { logRuntime(stage: "field-ready", field: field) }
                 return found
             }
             RunLoop.main.run(until: Date().addingTimeInterval(0.01))
@@ -147,10 +208,60 @@ private final class NativePointReadoutProbe {
             }
             pending.append(contentsOf: element.accessibilityChildren() ?? [])
         }
-        let bytes = try JSONSerialization.data(withJSONObject: ["stage": stage, "visited": visited.count,
-                                                                "readouts": matches], options: [.sortedKeys])
-        print("AXIOM_NATIVE_POINT_READOUT_AX " + String(decoding: bytes, as: UTF8.self))
+        record(["stage": stage, "visited": visited.count, "readouts": matches],
+               marker: "AXIOM_NATIVE_POINT_READOUT_AX")
         return matches
+    }
+
+    func logRuntime(stage: String, field: NSTextField? = nil, editor: NSTextView? = nil) {
+        let pasteboard = NSPasteboard.withUniqueName()
+        let control = "Axiom native point pasteboard control"
+        pasteboard.declareTypes([.string], owner: nil)
+        let controlWrite = pasteboard.setString(control, forType: .string)
+        let record: [String: Any] = [
+            "stage": stage,
+            "processID": ProcessInfo.processInfo.processIdentifier,
+            "applicationRunning": NSApplication.shared.isRunning,
+            "applicationActive": NSApplication.shared.isActive,
+            "activationPolicy": NSApplication.shared.activationPolicy().rawValue,
+            "completedLaunchRequested": ProcessInfo.processInfo.environment["AXIOM_POINT_PROBE_COMPLETE_APP_LAUNCH"] == "1",
+            "windowVisible": window.isVisible,
+            "windowKey": window.isKeyWindow,
+            "windowOcclusionVisible": window.occlusionState.contains(.visible),
+            "hostFrame": NSStringFromRect(host.frame),
+            "hostAXChildren": host.accessibilityChildren()?.count ?? -1,
+            "windowAXChildren": window.accessibilityChildren()?.count ?? -1,
+            "fieldFrame": field.map { NSStringFromRect($0.frame) } ?? "",
+            "fieldHidden": field?.isHiddenOrHasHiddenAncestor ?? false,
+            "fieldAXElement": field?.isAccessibilityElement() ?? false,
+            "fieldAXRole": field?.accessibilityRole()?.rawValue ?? "",
+            "fieldAXLabel": field?.accessibilityLabel() ?? "",
+            "fieldAXValue": field?.accessibilityValue() as? String ?? "",
+            "fieldString": field?.stringValue ?? "",
+            "editorString": editor?.string ?? "",
+            "editorSelection": editor.map { NSStringFromRange($0.selectedRange()) } ?? "",
+            "editorTypes": editor?.writablePasteboardTypes.map(\.rawValue) ?? [],
+            "pasteboardDirectWrite": controlWrite,
+            "pasteboardDirectRead": pasteboard.string(forType: .string) ?? ""
+        ]
+        self.record(record, marker: "AXIOM_NATIVE_POINT_HOST")
+        pasteboard.releaseGlobally()
+    }
+
+    func record(_ value: [String: Any], marker: String) {
+        do {
+            let data = try JSONSerialization.data(withJSONObject: value, options: [.sortedKeys])
+            print(marker + " " + String(decoding: data, as: UTF8.self))
+            if let directory = ProcessInfo.processInfo.environment["AXIOM_POINT_PROBE_LOG_DIRECTORY"] {
+                let root = URL(fileURLWithPath: directory, isDirectory: true)
+                try FileManager.default.createDirectory(at: root, withIntermediateDirectories: true)
+                let file = root.appendingPathComponent(
+                    "\(ProcessInfo.processInfo.processIdentifier)-\(UUID().uuidString).json")
+                try data.write(to: file, options: .atomic)
+            }
+        } catch {
+            XCTFail("The actual native point observation could not be retained: \(error)")
+        }
     }
 
     func close() {

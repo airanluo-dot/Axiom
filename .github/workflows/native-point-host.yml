@@ -1,0 +1,116 @@
+name: Diagnose native point readout host lifecycle
+on:
+  push:
+    branches: [codex/native-point-host-20261231]
+    paths:
+      - 'Tests/AxiomAppTests/NativePointReadoutTests.swift'
+      - '.github/workflows/native-point-host.yml'
+permissions:
+  contents: read
+concurrency:
+  group: axiom-native-point-host-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  point-host:
+    runs-on: xcode-27
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
+        id: native-cache
+        with:
+          path: .native-math
+          key: native-math-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('ThirdParty/native-math.lock.json', 'script/build_native_math.py') }}
+      - name: Verify the real Apple Silicon test environment
+        id: dependencies
+        run: |
+          mkdir -p artifacts/native-point-host
+          uname -m
+          sw_vers
+          xcodebuild -version
+          swift --version
+          python3 script/build_native_math.py --check
+          python3 script/verify_swiftmath.py
+          python3 script/version.py
+          python3 - <<'PY'
+          import hashlib, json, platform, subprocess, sys
+          from pathlib import Path
+          sys.path.insert(0, "script")
+          from release_gate import source_fingerprint
+          from version import version
+          test = Path("Tests/AxiomAppTests/NativePointReadoutTests.swift")
+          source = Path("Sources/AxiomApp/Views/NativePlotTraceAccessibility.swift")
+          if platform.system() != "Darwin" or platform.machine() != "arm64":
+              raise SystemExit("An actual Apple Silicon Mac is required")
+          record = {"schemaVersion": 1,
+                    "sourceCommit": subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip(),
+                    "sourceFingerprint": source_fingerprint(), "version": version(),
+                    "system": platform.system(), "osVersion": platform.mac_ver()[0],
+                    "architecture": platform.machine(),
+                    "worktree": subprocess.check_output(["git", "status", "--porcelain"], text=True).splitlines(),
+                    "testSHA256": hashlib.sha256(test.read_bytes()).hexdigest(),
+                    "productReadoutSHA256": hashlib.sha256(source.read_bytes()).hexdigest(),
+                    "scope": "Two unchanged component assertion sets, original probe lifecycle versus public NSApplication finishLaunching and event dispatch; no release or physical-device acceptance."}
+          Path("artifacts/native-point-host/SourceIdentity.json").write_text(json.dumps(record, indent=2)+"\n")
+          print(json.dumps(record, indent=2))
+          PY
+      - name: Original probe lifecycle and unchanged assertions
+        id: original
+        if: ${{ !cancelled() && steps.dependencies.outcome == 'success' }}
+        run: |
+          set -o pipefail
+          python3 script/native_swift_test.py --parallel --test-product AxiomAppTests --filter NativePointReadoutTests --xunit-output artifacts/native-point-host/original.xml 2>&1 | tee artifacts/native-point-host/original.log
+      - name: Same assertions after ordinary public AppKit launch and event dispatch
+        id: launched
+        if: ${{ !cancelled() && steps.dependencies.outcome == 'success' }}
+        env:
+          AXIOM_POINT_PROBE_COMPLETE_APP_LAUNCH: '1'
+        run: |
+          set -o pipefail
+          python3 script/native_swift_test.py --parallel --test-product AxiomAppTests --filter NativePointReadoutTests --xunit-output artifacts/native-point-host/launched.xml 2>&1 | tee artifacts/native-point-host/launched.log
+      - name: Preserve actual XML, observations, source identity and outcomes
+        if: always()
+        run: |
+          python3 - <<'PY'
+          import base64, hashlib, json, os, re, xml.etree.ElementTree as ET
+          from pathlib import Path
+          root = Path("artifacts/native-point-host")
+          record = {"schemaVersion": 1, "scope": "Diagnostic comparison only; each original failed assertion remains a failure", "runs": {}}
+          for phase in ("original", "launched"):
+              xml = root/(phase+".xml")
+              log = root/(phase+".log")
+              entry = {"xmlExists": xml.is_file(), "logExists": log.is_file(), "cases": [], "observations": []}
+              if xml.is_file():
+                  tree = ET.parse(xml)
+                  for case in tree.iter("testcase"):
+                      entry["cases"].append({"name": case.attrib.get("name"), "classname": case.attrib.get("classname"),
+                                            "failures": [dict(node.attrib, text=node.text or "") for node in case if node.tag in ("failure", "error")],
+                                            "skipped": len(case.findall("skipped"))})
+              if log.is_file():
+                  for line in log.read_text(errors="replace").splitlines():
+                      for marker in ("AXIOM_NATIVE_POINT_HOST ", "AXIOM_NATIVE_POINT_READOUT_AX "):
+                          if marker in line:
+                              entry["observations"].append({"marker": marker.strip(), "observed": json.loads(line.split(marker,1)[1])})
+                  entry["logSHA256"] = hashlib.sha256(log.read_bytes()).hexdigest()
+              record["runs"][phase] = entry
+          record["files"] = {path.name: {"bytes": path.stat().st_size, "sha256": hashlib.sha256(path.read_bytes()).hexdigest()}
+                             for path in root.iterdir() if path.is_file()}
+          (root/"DiagnosticResults.json").write_text(json.dumps(record, indent=2)+"\n")
+          data = (root/"DiagnosticResults.json").read_bytes()
+          print("AXIOM_POINT_HOST_DIAGNOSTIC_BASE64_BEGIN")
+          encoded = base64.b64encode(data).decode("ascii")
+          for index in range(0, len(encoded), 120): print(encoded[index:index+120])
+          print("AXIOM_POINT_HOST_DIAGNOSTIC_BASE64_END")
+          print(json.dumps({"scope": record["scope"], "runs": {name: {"xmlExists": value["xmlExists"], "actualCases": len(value["cases"]), "failedCases": sum(bool(case["failures"]) for case in value["cases"]), "skippedCases": sum(bool(case["skipped"]) for case in value["cases"]), "observations": len(value["observations"])} for name,value in record["runs"].items()}}, indent=2))
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: Axiom-native-point-host-${{ github.sha }}
+          path: |
+            artifacts/native-point-host/
+            artifacts/native-test-host/
+            .native-math/BuildReceipt.json
+          include-hidden-files: true
+          if-no-files-found: warn
+          retention-days: 14
