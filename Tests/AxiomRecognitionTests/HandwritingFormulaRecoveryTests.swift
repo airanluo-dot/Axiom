@@ -107,6 +107,12 @@ private func archivedHandwritingResults() throws -> (primary: RecognitionResult,
     controls.append(regions)
     var deadline = fixture.proposal; deadline.formula?.withinTimeBudget = false
     controls.append(deadline)
+    var missingEncoder = fixture.proposal; missingEncoder.formula?.encoderCallCompleted = false
+    controls.append(missingEncoder)
+    var missingToken = fixture.proposal; missingToken.formula?.rawTokenStrings.removeLast()
+    controls.append(missingToken)
+    var inconsistentCalls = fixture.proposal; inconsistentCalls.formula?.decoderCallsAttempted = 0
+    controls.append(inconsistentCalls)
     for control in controls {
         let result = try await HandwritingFormulaRecovery.supplement(fixture.primary, drawing: fixture.drawing) { _ in control }
         #expect(result.layoutCandidates == fixture.primary.layoutCandidates && result.text.isEmpty)

@@ -36,3 +36,43 @@ import Testing
         #expect(result.formula == nil && result.requiresCorrection)
     }
 }
+
+@Test func selectionRejectsDetachedCandidateAndKeepsTheSameArchivedInkOnCorrection() async throws {
+    let folder = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent()
+        .appendingPathComponent("Fixtures/StrokeFormula")
+    func read(_ name: String) throws -> RecognitionResult {
+        let url = folder.appendingPathComponent("handwriting-fraction." + name + ".json")
+        return try JSONDecoder().decode(RecognitionResult.self, from: Data(contentsOf: url))
+    }
+    let primary = try read("result"), proposal = try read("formula-result")
+    let drawing = try #require(primary.sourceDrawing)
+    let result = try await HandwritingFormulaRecovery.supplement(primary, drawing: drawing) { _ in proposal }
+    let candidate = try #require(result.layoutCandidates?.first)
+    let selection = NativeRecognitionProposal.layoutCandidate(id: candidate.id)
+    #expect(selection.text(in: result) == proposal.formula?.rawLaTeX)
+    #expect(NativeRecognitionReview.initialExpression(result) == primary.text)
+    let correction = try #require(NativeRecognitionCorrection(recognition: result, proposal: selection,
+        correctedSource: "2/4", destination: .expression))
+    let reopened = try JSONDecoder().decode(NativeRecognitionCorrection.self, from: JSONEncoder().encode(correction))
+    #expect(reopened.proposalText == proposal.text && reopened.correctedSource == "2/4")
+    #expect(reopened.recognition.sourceDrawing == drawing && reopened.recognition.text == primary.text)
+    #expect(reopened.recognition.strokeLayout == primary.strokeLayout)
+
+    var altered = result
+    altered.layoutCandidates?[0].source = nil
+    #expect(selection.text(in: altered) == nil)
+    altered = result
+    altered.handwritingFormula?.rasterization?.pngSHA256 = "mismatch"
+    #expect(selection.text(in: altered) == nil)
+    altered = result
+    altered.layoutCandidates?[0].expression = "9/10"
+    #expect(selection.text(in: altered) == nil)
+    altered = result
+    altered.sourceDrawing?.strokes[0].id = UUID()
+    #expect(selection.text(in: altered) == nil)
+    altered = result
+    altered.handwritingFormula?.status = .reviewRequired
+    #expect(selection.text(in: altered) == nil)
+    #expect(NativeRecognitionCorrection(recognition: altered, proposal: selection,
+        correctedSource: "2/4", destination: .expression) == nil)
+}

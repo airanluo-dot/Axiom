@@ -1,0 +1,101 @@
+{
+  "schemaVersion": 1,
+  "recordedUTC": "2026-12-31T05:46:53.072079+00:00",
+  "version": {
+    "major": 0,
+    "minor": 1,
+    "patch": 0,
+    "prerelease": [
+      "beta",
+      "1"
+    ],
+    "build": 63,
+    "product": "Axiom",
+    "marketing": "0.1.0",
+    "semver": "0.1.0-beta.1",
+    "tag": "v0.1.0-beta.1",
+    "title": "Axiom 0.1.0 Beta 1",
+    "channel": "beta"
+  },
+  "branch": "codex/cloud-computation-20261231",
+  "parentCommit": "a9f455ea7458ba9b36ae9195deb11126240af932",
+  "sourceFingerprint": "5178caa81acdbe048f18f6b413f5d66d230c90b0ffba4545cd308b3e07ace722",
+  "platform": "Linux x86_64",
+  "swift": "Swift version 6.2 (swift-6.2-RELEASE)\nTarget: x86_64-unknown-linux-gnu",
+  "commands": [
+    "swift test --parallel --filter 'NormalInterval|NormalTail|RationalProjection|Handwriting|StrokeFormula|NativeStudentPlot|MatrixShortcut|SpatialEntity|SpatialCoordinate|NativeRecognitionReview' --xunit-output artifacts/parallel-63-plus.xml",
+    "swift build --product axiom",
+    "swift build --product axiom-mcp",
+    "python3 script/test_normal_interval_reference.py",
+    "python3 script/test_normal_tail_reference.py",
+    "python3 script/test_spatial_entities_reference.py",
+    "python3 script/test_matrix_input_reference.py",
+    "python3 script/test_handwriting_diagnostics.py --binary-dir .build/debug"
+  ],
+  "summary": "Merged the 96335ec candidate with the matrix entry and spatial changes. Selection now rejects missing or inconsistent model provenance and mismatched pen IDs, while manual corrections retain the original observation. Verified long exact normal bounds, archived recognition, matrix input and spatial results. 49 XCTest and 14 Swift Testing passed. Both helpers passed 35 interval, 50 normal tail, 45 matrix input and 99 spatial cases.",
+  "details": {
+    "mergedSource": "96335ec31ce591e10ecea9202fe3fff6de7fe828",
+    "rawLog": "Docs/Evidence/CloudPR52904469752-NativeJob.log",
+    "logPolicy": "Raw historical bytes retained including original whitespace.",
+    "earlierSpatialGrid": "Docs/Evidence/Cloud-SpatialGrid.zip",
+    "spatialGridSHA256": "fee2fa4dbc364c8732149012f7e4122db4b4e05bca7daf9c6eabe13e34551552"
+  },
+  "nativeUIExecuted": false,
+  "releaseAcceptance": "pending",
+  "requirements": [
+    "DIST-001",
+    "DIST-010",
+    "DIST-011",
+    "INPUT-013",
+    "INPUT-014",
+    "MAT-013",
+    "PLOT3-010"
+  ],
+  "files": [
+    {
+      "path": "artifacts/parallel-63-plus.xml",
+      "bytes": 8261,
+      "sha256": "0fc7f60dcda57d630e08c59388c4108440cebc555f3bc8412ee7a191a8ba7905"
+    },
+    {
+      "path": "artifacts/parallel-63-plus-swift-testing.xml",
+      "bytes": 2141,
+      "sha256": "5e9fc1f4f19433c1f087fb1d3549e8d4b2e969a872fdfa0d011c6bcd211a6fb0"
+    },
+    {
+      "path": "logs/parallel-63-plus.log",
+      "bytes": 10115,
+      "sha256": "3bb99e92e5832dd724fd5bed724b5a2e4586017bf36c44347a11ee5cef22710b"
+    },
+    {
+      "path": "logs/parallel63-plus-replay.json",
+      "bytes": 10192,
+      "sha256": "ace8d015c3e8e073e91fd15091b1a679c4658f4263cef4e989457a594d9d84cd"
+    },
+    {
+      "path": "artifacts/normal-interval/ReferenceResults.json",
+      "bytes": 81015,
+      "sha256": "bf5ae8664063e7596412947295f63c42afcf2bfcd4333487a7902e16f02833ff"
+    },
+    {
+      "path": "artifacts/normal-tail/ReferenceResults.json",
+      "bytes": 130114,
+      "sha256": "2278fbbed04d7a8b41d94124fa93eac3bc182f2910e1a104920cadd76c0a84a0"
+    },
+    {
+      "path": "artifacts/spatial-entities/ReferenceResults.json",
+      "bytes": 2495221,
+      "sha256": "c271e1148b0be081df5f8ab3fb4903292b43ce1b5e60932766fc1273c9f6d3a4"
+    },
+    {
+      "path": "artifacts/matrix-input/ReferenceResults.json",
+      "bytes": 238972,
+      "sha256": "411d32a72cf629cf992e008affdb4218550f0d44cd350c0395a7c62f24fb15e4"
+    }
+  ],
+  "archive": {
+    "path": "Docs/Evidence/Cloud-Parallel63.zip",
+    "sha256": "c604c7d721d8277f5d1c18f0107f0797cb234fbdd43e6e1ead7aee4e2623f067",
+    "bytes": 208147
+  }
+}

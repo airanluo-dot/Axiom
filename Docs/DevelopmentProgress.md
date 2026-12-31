@@ -1,5 +1,27 @@
 # Axiom development continuation
 
+## Parallel63 on `codex/cloud-computation-20261231`, build 63
+
+Parent `a9f455ea7458ba9b36ae9195deb11126240af932`. The source fingerprint is
+`5178caa81acdbe048f18f6b413f5d66d230c90b0ffba4545cd308b3e07ace722`. [Results and commands](Evidence/Cloud-Parallel63.json)
+and [raw outputs](Evidence/Cloud-Parallel63.zip) are from Linux before the push.
+
+Merged the 96335ec candidate with the matrix entry and spatial changes. Selection now rejects missing or inconsistent model provenance and mismatched pen IDs, while manual corrections retain the original observation. Verified long exact normal bounds, archived recognition, matrix input and spatial results. 49 XCTest and 14 Swift Testing passed. Both helpers passed 35 interval, 50 normal tail, 45 matrix input and 99 spatial cases.
+
+[PR 1 run 52908944907](https://github.com/airanluo-dot/Axiom/actions/runs/52908944907)
+verified the earlier head `f126449` in the portable job. Its native job was
+cancelled with no steps. [PR 2 run 52910621638](https://github.com/airanluo-dot/Axiom/actions/runs/52910621638)
+tests `96335ec` via `bb99ec8`, which has the same tree. It has passed FLINT
+verification and independent pen and model preparation on an actual Mac.
+Packaging, native tests, UI and full job conclusions await final receipts.
+These PR runs do not include the later cloud merge.
+
+[Independent grid](Evidence/Cloud-SpatialGrid.zip) records 1022 checks per
+protocol on the earlier `a9f455e` helper bytes. The first run misclassified
+one real zero as an exact zero in its verifier. Both runs are retained.
+Next run inference references and recheck PR outcomes before advancing main.
+All original acceptance states remain pending.
+
 ## SpatialEntities on `codex/cloud-computation-20261231`, build 62
 
 Parent `690f17048f46ab03e5709bca1a78111aa12d84e8`. The source fingerprint is
@@ -27,6 +49,34 @@ Tab navigation, selection, marked text and VoiceOver still need real native
 testing. The original fraction evidence and other Mac results remain tied
 to their specific commits. Continue with the pending inference, 3D and
 matrix quadrature changes before fresh full validation.
+
+## Parallel Build 63 candidate on `codex/build63-20261231` — verification pending
+
+This checkpoint preserves the current parallel history through
+`5a6cfb4bdbc826f8834a3a02da75b820722fb3dd`, including the complete root
+Build 61 at `521791a`. Main was last read at Build 58 `1d0745a`.
+Only the independent candidate branch is being updated. No release is published.
+
+The two normal-distribution exact inputs now use the general rational projection
+budget, with 5000-digit valid-ratio and original-domain controls. Native adoption
+of a Core ML handwriting candidate checks its source observation and raster.
+Three synthetic incomplete-execution controls supplement the preserved real
+Build 58 outputs. The portable job runs the canonical version generator and
+FLINT's installation identity result is printed in the job log.
+
+The latest parallel FLINT install-copy verifier, independent pen/model setup,
+scientific and matrix operations, collection shapes and centered-conic changes
+are retained. No older file replaces those commits. This integrated source has
+**not** been locally compiled or run: the executor disconnected during the
+local merge. New portable/native CI results remain pending and must be tied to
+their own checkout and source fingerprint. All 358 original requirements retain
+pending final acceptance.
+
+See [the recoverable state and exact next steps](OfflineContinuation-2026-12-31.md).
+The preceding root Linux results remain [Build 61 evidence](Evidence/Build61-ReferenceResults.json);
+they do not certify this source. The old PR native job has completed with failure,
+as recorded in [its readback](Evidence/CloudPR52904469752-NativeReadback.json).
+The sections below are historical source-specific records.
 
 ## CenteredConics on `codex/cloud-computation-20261231`, build 62
 
