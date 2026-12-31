@@ -62,7 +62,7 @@ jobs:
           if not source or source != os.environ["GITHUB_SHA"]:
               raise SystemExit("Nonempty checkout SHA must match the workflow SHA")
           base = "c49e3e10305a6f07063ef75579e7ea7fa8917815"
-          phase = "baseline"
+          phase = "correction"
           actual_tree = git_metadata("rev-parse", "HEAD:Sources")
           base_tree = git_metadata("rev-parse", base + ":Sources")
           if phase == "baseline" and actual_tree != base_tree:
@@ -99,7 +99,7 @@ jobs:
         if: ${{ !cancelled() && steps.helpers.outcome == 'success' }}
         run: |
           set -o pipefail
-          python3 script/test_formula_insertion_boundary_reference.py 2>&1 | tee artifacts/formula-insertion-boundary/reference.log
+          python3 script/test_formula_insertion_boundary_reference.py --exercise-editor 2>&1 | tee artifacts/formula-insertion-boundary/reference.log
       - name: Preserve existing registered-function and interchange checks
         if: ${{ !cancelled() && steps.helpers.outcome == 'success' }}
         run: |
@@ -108,7 +108,7 @@ jobs:
       - name: Retain complete original results including failures
         if: always()
         run: |
-          python3 - <<'PY'
+          python3 - <<'PY' 2>&1
           import json, pathlib, xml.etree.ElementTree as ET
           root = pathlib.Path("artifacts/formula-insertion-boundary")
           root.mkdir(parents=True, exist_ok=True)

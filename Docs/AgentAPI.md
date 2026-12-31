@@ -953,3 +953,20 @@ For this request the concept explains that a zero derivative need not give
 an extremum. The rule heading is `乘积法则 / Product rule`. The native
 learning inspector uses the same index. The language preference switches
 the headings and English explanation without changing a document.
+
+## Listing local workspaces
+
+`document.list` returns a sorted array of paths to visible, regular `.axiom`
+files under the selected directory. Extension matching ignores case.
+`recursive` defaults to true. Use false to inspect only immediate children.
+
+```json
+{"operation":"document.list","arguments":{"path":".","recursive":false}}
+```
+
+A directory whose name ends in `.axiom` is still a directory. Recursive
+enumeration finds real workspaces inside it. A usable file link keeps its
+listed name. Directory links, dangling links and links rejected by the
+configured workspace root are omitted. The reader does not decode each
+document or change its contents. Use `document.open` to check an individual
+file and retrieve its current revision before editing.

@@ -1,0 +1,135 @@
+{
+  "schemaVersion": 1,
+  "recordedUTC": "2026-12-31T10:45:34.523734+00:00",
+  "version": {
+    "major": 0,
+    "minor": 1,
+    "patch": 0,
+    "prerelease": [
+      "beta",
+      "1"
+    ],
+    "build": 66,
+    "product": "Axiom",
+    "marketing": "0.1.0",
+    "semver": "0.1.0-beta.1",
+    "tag": "v0.1.0-beta.1",
+    "title": "Axiom 0.1.0 Beta 1",
+    "channel": "beta"
+  },
+  "branch": "codex/cloud-computation-20261231",
+  "parentCommit": "b825cce4474fd9bc76b4e5e6d26b5653f04aaf3e",
+  "sourceFingerprint": "64cce841578714929d10e1f533326fc7ca338dc026a2f7aa04ff66c3c34e70cc",
+  "platform": "Linux x86_64",
+  "swift": "Swift version 6.2 (swift-6.2-RELEASE)\nTarget: x86_64-unknown-linux-gnu",
+  "commands": [
+    "swift test --parallel --filter 'StatisticalBinEdgeTests|StatisticalPlotTests|TableChartTests|StatisticalChartRenderingTests|BoxPlotFencePrecisionTests|StatisticalFenceRenderingTests|StatisticalPlotExpressionTests|StatisticalPlotWorkspaceTests|NativeStatisticalPlotTests|BinProjectionTests' --xunit-output artifacts/binEdgeCombined66.xml",
+    "swift build --product axiom",
+    "swift build --product axiom-mcp",
+    "python3 script/test_statistical_bin_edges_reference.py",
+    "python3 script/test_statistical_bin_projection_reference.py",
+    "python3 script/test_statistical_plot_expressions_reference.py",
+    "python3 script/test_statistical_plot_fences_reference.py",
+    "python3 script/test_list_control_reference.py",
+    "python3 /workspace/scratch/bin-bench.py combined"
+  ],
+  "summary": "The direct and table routes first passed 28/36 across the original grid cases. Independent projection and density checks passed 22/48 per adapter. Three numerical methods failed. Combined exact grid and fused residual checks now pass 36/36 and 48/48. Each executable also passed 27 statistical expression, 39 fence and 32 lazy list cases. All 59 selected XCTest methods passed.",
+  "details": {
+    "inputCount": 100000,
+    "binCount": 1001,
+    "medianWallSecondsForThreeDebugCLIProcesses": {
+      "fusedBeforeMerge": 0.526843379,
+      "incoming4ead153": 1.659287707,
+      "combined": 0.510073496
+    },
+    "comparison": "Used the 4ead153 numerator/grid source files with the same locally built application and JSON input. Numeric JSON fields were identical. Timings include fresh processes and JSON costs and do not measure rendering."
+  },
+  "nativeUIExecuted": false,
+  "releaseAcceptance": "pending",
+  "requirements": {
+    "PLOT2-017": "True half-open binary64 boundary, exact and real width distinctions, density and projected center checks.",
+    "PLOT2-018": "Original indices, equal-value ordering, dot stacks and projected positions across adjacent binary64 samples."
+  },
+  "files": [
+    {
+      "path": "logs/bin66-before.log",
+      "bytes": 6003,
+      "sha256": "9253e13bd7fa079e417189dbe6eb6ec4338b454fce26ba4e5c01b42982f9ccdb"
+    },
+    {
+      "path": "logs/bin66-before.xml.orig",
+      "bytes": 906,
+      "sha256": "09b9b786ce3b12d56cf343b080c16bb80b70bfecae08e754aa9616c15b4c4391"
+    },
+    {
+      "path": "logs/bin66-before.json",
+      "bytes": 339977,
+      "sha256": "69f3fd636601c7c05ece7bd00508d123fd0ecfec635f85787befef16e68fda3e"
+    },
+    {
+      "path": "logs/edgeProjection66-before.json",
+      "bytes": 1043357,
+      "sha256": "5e04b7264b8b25c04df61c52a5b289f53f1e0fdbc9fdd926018c441838cc854a"
+    },
+    {
+      "path": "logs/bin-bench-fast.json",
+      "bytes": 425,
+      "sha256": "a7d7d4e52ce36243f5d8f86ca22ad6bca5fafa7507544705d25a4b877bf4436f"
+    },
+    {
+      "path": "logs/bin-bench-incoming.json",
+      "bytes": 425,
+      "sha256": "7bf8f3702d79de1361538558cbc736c918ec9303e1f7b2cebab28746e68c9c65"
+    },
+    {
+      "path": "logs/bin-bench-combined.json",
+      "bytes": 424,
+      "sha256": "ad2e6cc767dca648b30d87a6a2be39637f036b1b9f09c21eb842c396479099de"
+    },
+    {
+      "path": "logs/binEdgeCombined66-first.log",
+      "bytes": 8720,
+      "sha256": "3b9890ba7932c0fdee5d74f1b5ca308814a9e367230b7091a014dedbf922d92a"
+    },
+    {
+      "path": "logs/bin-bench.py",
+      "bytes": 1278,
+      "sha256": "5113930f8c8d3aed35124532a85604b5fc793d8960df965d215a498b13f91421"
+    },
+    {
+      "path": "artifacts/binEdgeCombined66.xml",
+      "bytes": 9725,
+      "sha256": "31594ca3f2a48ad3358c8fe19d6f77ca83dcc0483c03ecd7924ed589526fd1ea"
+    },
+    {
+      "path": "artifacts/statistical-plot-expressions/ProjectionResults.json",
+      "bytes": 978995,
+      "sha256": "8f0c284937148c8f4d39e66817ab85afcf5cc442ea9d79c70a39b4d94db634d9"
+    },
+    {
+      "path": "artifacts/statistical-plot-expressions/BinEdgeResults.json",
+      "bytes": 352215,
+      "sha256": "f780df6d59ff25def18530392c0973e7b86da91423a92034652af9fd6464e8fc"
+    },
+    {
+      "path": "artifacts/statistical-plot-expressions/ReferenceResults.json",
+      "bytes": 396820,
+      "sha256": "1ac0df1fde623fae3a0bc922cfd484b23a4a8c7c89c04736aca783d2f030cb0e"
+    },
+    {
+      "path": "artifacts/statistical-plot-fences/ReferenceResults.json",
+      "bytes": 596153,
+      "sha256": "e9cd119d400b9abf76ed37a58a99be3442cecca9cc48eff63df5b79af8a2db57"
+    },
+    {
+      "path": "artifacts/list-control-reference/ReferenceResults.json",
+      "bytes": 141788,
+      "sha256": "4d409aaed6601cbba8d8354612422bb9c3d4033fa1289839fa750dcdb8d8a36d"
+    }
+  ],
+  "archive": {
+    "path": "Docs/Evidence/Cloud-BinEdges66.zip",
+    "sha256": "6141bb28f7732b000231c9393686443d90b43ace1ccfbb60884740f97ec7467c",
+    "bytes": 222664
+  }
+}

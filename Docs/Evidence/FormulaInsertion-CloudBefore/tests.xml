@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<testsuites>
+<testsuite name="TestResults" errors="0" tests="23" failures="1" time="1.221559451">
+<testcase classname="AxiomAppTests.FormulaFunctionContextTests" name="testClipboardDistinguishesLiteralRootsFromNamedUserFunctions" time="0.040029774">
+</testcase>
+<testcase classname="AxiomAppTests.FormulaFunctionContextTests" name="testContextChangesAndDisabledDeclarationsHaveDistinctPresentationScopes" time="0.064020194">
+</testcase>
+<testcase classname="AxiomAppTests.FormulaFunctionContextTests" name="testInsertedRadicalAndMatrixTemplatesUseStandardOperationsUnderOverrides" time="0.066043267">
+</testcase>
+<testcase classname="AxiomAppTests.FormulaFunctionContextTests" name="testExplicitBuiltinStructureSurvivesArgumentEditingAndCopy" time="0.066074505">
+</testcase>
+<testcase classname="AxiomAppTests.FormulaFunctionContextTests" name="testUserCallsDoNotAcquireBuiltinGlyphsWithTheSameFunctionName" time="0.039965116">
+</testcase>
+<testcase classname="AxiomAppTests.FormulaOperandBoundaryTests" name="testNestedInsertionEdgeRemainsEditableWithoutRetargetingCalls" time="0.029905056">
+</testcase>
+<testcase classname="AxiomAppTests.FormulaNormalizedBoundaryTests" name="testSubscriptAndUnicodePrimeSuffixesKeepTheNewRootSeparate" time="0.071946234">
+<failure message="failure"></failure>
+</testcase>
+<testcase classname="AxiomAppTests.FormulaNormalizedBoundaryTests" name="testStandaloneSubscriptsAndFollowingGroupedOperandsRetainTheirMeaning" time="0.071953134">
+</testcase>
+<testcase classname="AxiomAppTests.FormulaOperandBoundaryTests" name="testParenthesizedStructuralOperandsDoNotCaptureAUserCall" time="0.039148924">
+</testcase>
+<testcase classname="AxiomAppTests.FormulaStructuralEditingTests" name="testClipboardPasteInsertsAWholeEditableMatrixAtTheCaret" time="0.029869713">
+</testcase>
+<testcase classname="AxiomAppTests.FormulaStructuralEditingTests" name="testGridDeletionAndOtherwiseAreAtomicAndValid" time="0.028411181">
+</testcase>
+<testcase classname="AxiomAppTests.FormulaOperandBoundaryTests" name="testWordOperatorsAndPlainNameEditsKeepTheirTokenBoundaries" time="0.042549646">
+</testcase>
+<testcase classname="AxiomAppTests.FormulaStructuralEditingTests" name="testGridEditsUseFocusedCellAndRetainUnchangedIdentities" time="0.028948202">
+</testcase>
+<testcase classname="AxiomAppTests.FormulaStructuralEditingTests" name="testMathMLPasteAndCopyUseRegisteredFunctionsAndPreserveExactRationals" time="0.033283514">
+</testcase>
+<testcase classname="AxiomAppTests.FormulaStructuralEditingTests" name="testSelectionAndInsertionEdgesRespectStructures" time="0.0280065">
+</testcase>
+<testcase classname="AxiomAppTests.FormulaStructuralEditingTests" name="testTemplateInsertionUsesOnlyTheActualUTF16Selection" time="0.023898903">
+</testcase>
+<testcase classname="AxiomAppTests.FormulaStructuralEditingTests" name="testUnicodeEditsRefuseSplitSurrogatesAndComposedCharacters" time="0.017172462">
+</testcase>
+<testcase classname="AxiomAppTests.FormulaStructuralEditingTests" name="testTypedMatrixAndPiecewiseLaTeXBecomeEditableStructures" time="0.037066523">
+</testcase>
+<testcase classname="AxiomAppTests.MatrixShortcutEditingTests" name="testExplicitMatrixCommandExpandsOnlyTheRequestedTextAndFocusesFirstCell" time="0.026961084">
+</testcase>
+<testcase classname="AxiomAppTests.MatrixShortcutEditingTests" name="testSelectedShortcutKeepsSiblingOperandsAndGridNavigation" time="0.030076905">
+</testcase>
+<testcase classname="AxiomAppTests.FormulaInsertionBoundaryTests" name="testActualStructuralEditsPreserveTheIndependentExpressionAndBindings" time="0.233813706">
+</testcase>
+<testcase classname="AxiomAppTests.MatrixShortcutEditingTests" name="testShortcutRenderingPreservesMeaningAndNeverFillsUnfinishedGrids" time="0.024943629">
+</testcase>
+<testcase classname="AxiomAppTests.FormulaStructuralEditingTests" name="testMixedNotationPreservesTheSharedParserAST" time="0.147471279">
+</testcase>
+</testsuite>
+</testsuites>
+

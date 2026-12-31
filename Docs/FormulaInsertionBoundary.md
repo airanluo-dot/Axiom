@@ -1,5 +1,7 @@
 # 结构插入边界与用户函数语义
 
+当前专项结果：采用 cloud ab55eba 的实现，1477341 的独立 Linux CI 已通过 23 项专项 XCTest、原 18 项及尾部生成/重开 8 次每接口校验。原生界面与全部 358 项最终验收仍 pending。下文保留各次真实失败和准备纠正历史。
+
 ## 原始缺口与固定基线
 
 只读审查发现：在原子字段 `a` 末尾插入平方根、填入 `9` 后，
@@ -191,6 +193,20 @@ Linux 先在未修改的编辑器上独立生成了 18 条输入。原始 12 条
 类及 normalized 类，校验两项新增方法实际执行，同时保留原 helper/旧上下文诊断。
 合并源码的这次运行尚未执行完；不能把旧 002 的通过结果称作本次 cloud 源码结果。
 
+### 最新 cloud 基线的测试准备失败
+
+`2e3f09541bd62fdcd7846d5ecd8af6356b903b77` /
+[run 52946057921](https://github.com/airanluo-dot/Axiom/actions/runs/52946057921)
+实际测试编译失败：新增控制方法用 `Rational(value: Int)`，现有类型没有此重载。
+这不是产品数学失败：XCTest 0 次，18 个新接口请求 0 次；独立原 context 脚本仍各 10/10。
+原始失败步骤、来源、缺生成文件结果及有效 RunSummary 保存至
+`Docs/Evidence/FormulaInsertion-CloudSetup/`。
+
+下一基线仅将三个原期望 9、3、9 明确标注为 `MathValue.exact`，不改变数值、输入或断言。
+四条规范化尾部固定用例完全不变，产品 Sources 仍须与 c49e3e1 相同。
+摘要步骤另把 stdout/stderr 合入同一管道，保留失败退出状态，防止长 JSON 的日志块间
+插入后续 gate 错误信息；原始此轮日志不改写，不伪造缺失的数学执行。
+
 ## 合并后的下标和撇号复测
 
 新传入的控制在 Swift 6.2 上把 Int 传给了只接收 Int64 或 BigInteger 的 Rational。
@@ -203,3 +219,58 @@ Linux 先在未修改的编辑器上独立生成了 18 条输入。原始 12 条
 执行 `python3 script/test_formula_insertion_boundary_reference.py --exercise-editor`
 会在新目录生成两种源文，并要求三个指定的 XCTest 方法全部实际执行、没有跳过。
 [本地原始与修复后收据](Evidence/Cloud-NormalizedEdits66.json) 单独列出测试配置、计算与重开结果。
+
+最新合并保留上述两次编译诊断与实测记录。测试最终直接携带类型明确的 MathValue.exact 期望值，避免重复转换。
+
+### 最新 cloud 产品的真实尾部失败
+
+更正测试类型后的 `66a19da5ff9e95d6d07b7c827d89e2aa614cfa53` /
+[run 52946889229/job163926589966](https://github.com/airanluo-dot/Axiom/actions/runs/52946889229/job/163926589966)
+实际完成 23 个 XCTest，22 个通过，仅原四条规范化尾部样本所在方法失败。
+四条仍都生成拼接函数调用、返回 100，应为 6；独立 subscript、已有括号/分数/用户调用
+及外部追加的词运算符/operand 保护都通过。实际 helpers 为 Build 66，原 18 接口检查
+各 18/18、旧 10 上下文检查各 10/10；`worktreeChanges=[]`。
+产品 Sources tree 与 c49e3e1 完全相同，指纹 `6c0d844229eaab4003b6fbcc8d97df6bd437b4b88857e0c70bec4e79617a5c33`。
+完整四条输出、失败步骤、xunit、来源与接口原件在
+`Docs/Evidence/FormulaInsertion-CloudBefore/`，没有把准备失败算作数学失败。
+
+准备最小修复时再次检查最新 cloud，`ab55eba10caff9192146db7fb9794b39568b4af3`
+已修复这些尾部，并把实际生成/重新载入源串共 8 次接口调用接入原 `--exercise-editor`。
+后续直接复用该实现、Int64 测试类型修正和更强的 xunit/接口检查，不重复实现或覆盖。
+专项 workflow 的 phase 需由 baseline 改为 correction，随后验证真实组合；此处尚未声称该组合通过。
+
+## 最终采用的专项实现：复用 ab55eba
+
+此候选的产品 Sources 和测试源完整采用 cloud `ab55eba10caff9192146db7fb9794b39568b4af3`，
+没有再写另一份边界算法。四条原固定输入与对应方法的全部 AST/值/重开断言经逐字核对未变；
+原 18 条 JSON 夹具也未改变。专项 workflow 仅把已过时的 baseline phase 改为 correction，
+并调用现有 `--exercise-editor` 强化入口，实际检查 3 个指定方法以及四条生成/重开源串
+共 8 次每接口请求。原 23 项专项 XCTest、18 条接口固定样本和旧 10 项上下文检查继续运行。
+
+保留之前两轮真实数学失败及测试准备失败，来源和结果均独立标明。此候选尚未有自己的 CI
+结果；不以其他窗口的本地收据替代它。无额外 Mac/PR/main/版本/发行操作，358 项最终验收仍 pending。
+
+## 独立 CI 已通过，原生验收仍待执行
+
+最终候选 `1477341b943269d37f49e7c14d5dc86f0d56e37c` 的
+[run 52948148339/job163930828136](https://github.com/airanluo-dot/Axiom/actions/runs/52948148339/job/163930828136)
+已成功。实际 Swift 6.2.4 / Linux x86_64，helpers 自报 Build 66，源码指纹
+`1fc43b91d6827d82d94f7fcf480a4ae86137081cbc3344d9ada33e64c005a91d`，`worktreeChanges=[]`。已单独核对实际 Sources tree
+`50f9a8365f1be51eb1dc2fab1dfc4294e5839845` 与 ab55eba 完全相同，没有用较旧实现替代。
+
+23 个专项 XCTest 全部通过、无跳过；四个下标/Unicode-prime 样本的 AST、值以及重新载入
+后的根式结构全部通过。`--exercise-editor` 在新目录另实际执行严格指定的三个方法，再读
+它们本次生成的源串：原 18 项 CLI/MCP 各 18/18；四条尾部输入各读取生成与重开源串，
+共 8 次每接口校验均通过。8 次不是 8 条不同原输入，三个重跑方法也不另算新的功能项。
+旧函数上下文及互操作仍各 10/10，全部 verificationIssues/verificationErrors 为空。
+
+原 18 条夹具哈希与最初数学失败基线保持 `cc2c8c5f6e2414812066472ab1067e79bc77a3b93b2584e2b444be931972f7b9`。
+随后采用的外部检查器增加了真实编辑重跑、源指纹、严格 xunit 和额外 8 次接口检查，
+没有降低原输入的数学期望。原始生成结果、完整 CLI/MCP JSON、xunit、来源及产物元数据已永久保存
+`Docs/Evidence/FormulaInsertion-NormalizedAfter/`。产物
+[18321958712](https://github.com/airanluo-dot/Axiom/actions/runs/52948148339/artifacts/18321958712)
+服务端 SHA/大小见收据；本离线环境未独立下载归档重算 SHA。
+
+现有 `script/run_reference_checks.py` 已登记 `--exercise-editor`，无需另加公共工作流入口。
+后续统一 Mac 应运行其现有原生宿主和完整套件，继续核对真实编辑界面、键盘/输入法、VoiceOver、
+排版、文档交互及全部 358 项。此次 Linux 通过只验证共享模型和接口，未声称原生 UI 或最终需求验收通过。

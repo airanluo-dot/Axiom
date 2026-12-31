@@ -50,12 +50,25 @@ extension AutomationService {
         let document = try workspace(a), expression = try a.string("expression"), bounds = try bounds2D(a)
         try bounds.validate()
         let kind = try a.string("kind", default: "auto")
-        guard ["auto", "primitive"].contains(kind) else { throw AutomationError.invalidArgument("2D plot kind must be auto or primitive") }
-        let primitive = kind == "primitive" ? true : try WorkspacePrimitivePlotter.matches(source: expression, document: document, mathModules: mathModules)
+        guard ["auto", "primitive", "statistical"].contains(kind) else { throw AutomationError.invalidArgument("2D plot kind must be auto, primitive or statistical") }
+        let prepared = try WorkspaceStatisticalPlotter.prepare(source: expression, document: document, mathModules: mathModules,
+            maximumComponents: a.integer("maximumComponents", default: 1024, range: 1...1024))
+        if kind == "statistical" || (kind == "auto" && prepared.statisticalPlan != nil) {
+            guard let plan = kind == "statistical" ? prepared.componentPlan : prepared.statisticalPlan else {
+                throw AutomationError.invalidArgument("A statistical plot requires a bound descriptor expression")
+            }
+            let options = try a["statisticalOptions"]?.decode(StatisticalPlotOptions.self) ?? .init()
+            let series = try WorkspaceStatisticalPlotter.series2D(plan: plan, options: options,
+                maximumEvaluations: a.integer("maximumEvaluations", default: 1_000_000, range: 1...100_000_000),
+                maximumVertices: a.integer("maximumVertices", default: 1_000_000, range: 1...10_000_000))
+            return try plotSeriesResult(series, kind: "statistical", field: "statistical", dimension: 2,
+                extra: ["bounds": .from(bounds)])
+        }
+        let primitive = kind == "primitive" ? true : try WorkspacePrimitivePlotter.matches(source: expression, document: document, mathModules: mathModules, preparedEngine: prepared.engine)
         if primitive {
             var arguments = a; arguments["dimension"] = .number(2)
             arguments["bounds"] = try .from(bounds)
-            return .object(["kind": .string("primitiveSeries"), "dimension": .number(2), "primitive": try primitivePlotOperation(arguments), "bounds": try .from(bounds)])
+            return .object(["kind": .string("primitiveSeries"), "dimension": .number(2), "primitive": try primitivePlotOperation(arguments, preparedEngine: prepared.engine), "bounds": try .from(bounds)])
         }
         let relation = WorkspacePlotter.relation(expression)
         let isInequality = relation.map { ["<", "<=", ">", ">="].contains($0.op) } ?? false
@@ -63,14 +76,14 @@ extension AutomationService {
             let series = try WorkspacePlotter.regionSeries2D(source: expression, document: document, bounds: bounds,
                 resolution: a.integer("resolution", default: 96, range: 8...512), mathModules: mathModules,
                 maximumEvaluations: a.integer("maximumEvaluations", default: 1_000_000, range: 1...100_000_000),
-                maximumComponents: a.integer("maximumComponents", default: 1024, range: 1...1024))
+                maximumComponents: a.integer("maximumComponents", default: 1024, range: 1...1024), preparedEngine: prepared.engine)
             return try plotSeriesResult(series, kind: "region", field: "region", dimension: 2,
                 extra: ["strict": .bool(relation?.op == "<" || relation?.op == ">"), "bounds": .from(bounds)])
         }
         let series = try WorkspacePlotter.curveSeries2D(source: expression, document: document, bounds: bounds,
             samples: a.integer("samples", default: 256, range: 16...8192), mathModules: mathModules,
             maximumEvaluations: a.integer("maximumEvaluations", default: 1_000_000, range: 1...100_000_000),
-            maximumComponents: a.integer("maximumComponents", default: 1024, range: 1...1024))
+            maximumComponents: a.integer("maximumComponents", default: 1024, range: 1...1024), preparedEngine: prepared.engine)
         return try plotSeriesResult(series, kind: "curve", field: "curve", dimension: 2, extra: ["bounds": .from(bounds)])
     }
     func plot3DOperation(_ a: [String: JSONValue]) throws -> JSONValue {

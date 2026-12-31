@@ -25,6 +25,7 @@ enum NativePlotWorkflow {
     enum Inspection: Sendable {
         case function(FunctionFeatureAnalysis)
         case points(PlotInteractionDescription)
+        case statistics(PlotSeries<StatisticalPlotGeometry>)
     }
 
     /// A fixed point is a location, not a scalar function. Ask the same
@@ -32,13 +33,25 @@ enum NativePlotWorkflow {
     /// helpers, preserving list paths, inferred targets and locked axes.
     static func inspect(_ block: MathBlock, in document: WorkspaceDocument) throws -> Inspection {
         if block.kind == .plot2D, WorkspacePlotter.relation(block.source) == nil {
-            let details = try? WorkspacePlotInteractions.describe(blockID: block.id, in: document)
+            let prepared = try WorkspaceStatisticalPlotter.prepare(source: block.source, document: document)
+            if let plan = prepared.statisticalPlan {
+                return .statistics(try WorkspaceStatisticalPlotter.series2D(plan: plan))
+            }
+            let details = try? WorkspacePlotInteractions.describe(blockID: block.id, in: document, preparedEngine: prepared.engine)
             try Task.checkCancellation()
             if let details, !details.members.isEmpty, details.members.allSatisfy({ $0.point != nil }) {
                 return .points(details)
             }
         }
         return .function(try analysis(for: block.id, in: document))
+    }
+
+    static func statisticalTitle(_ kind: MathStatisticalPlot.Kind, bilingual: Bool) -> String {
+        switch kind {
+        case .histogram: return bilingual ? "直方图 / Histogram" : "直方图"
+        case .dotplot: return bilingual ? "点图 / Dot plot" : "点图"
+        case .boxplot: return bilingual ? "箱线图 / Box plot" : "箱线图"
+        }
     }
 
     /// A one-axis keyboard gesture must not reproject either coordinate
@@ -119,6 +132,10 @@ enum NativePlotWorkflow {
                                "yMin": .number(settings.yMin), "yMax": .number(settings.yMax)]),
             "samples": .number(64), "resolution": .number(32), "maximumEvaluations": .number(50_000)
         ]))
+        if result["kind"].stringValue == "statistical" {
+            let geometry = try result["statistical"].decode(StatisticalPlotGeometry.self)
+            return "已读取 \(geometry.source.data.count) 个观测值，生成\(statisticalTitle(geometry.source.kind, bilingual: false))。请对照原稿核对数据。"
+        }
         if let segments = result["curve"]["segments"].arrayValue {
             let count = segments.reduce(0) { $0 + ($1.arrayValue?.count ?? 0) }
             return count == 0 ? "当前范围内未得到曲线采样点。" : "当前范围内已采样 \(count) 个点。请对照原稿核对公式。"

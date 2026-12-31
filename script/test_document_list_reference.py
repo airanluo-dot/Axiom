@@ -165,6 +165,38 @@ def verify_protocol(binary, protocol, fixture):
                 'fixtureRoot': str(root), 'filesystemBeforeReads': before, 'filesystemAfterReads': after}
 
 
+def check_scoped_aliases(binary, protocol):
+    """Real links in a private temporary tree, never a user's directory."""
+    with tempfile.TemporaryDirectory(prefix='axiom-scope-') as folder:
+        parent = Path(folder).resolve()
+        root = parent / 'Workspace'
+        child = root / 'Unit'
+        child.mkdir(parents=True)
+        for path in [parent/'outside.axiom', root/'inline.axiom', child/'lesson.axiom']:
+            path.write_bytes((ROOT/'Examples/PreCalculus.axiom').read_bytes())
+        (root/'inside.axiom').symlink_to('Unit/lesson.axiom')
+        (root/'alias.axiom').symlink_to('inside.axiom')
+        (root/'broken.axiom').symlink_to('missing.axiom')
+        (root/'external.axiom').symlink_to('../outside.axiom')
+        (root/'directory.axiom').symlink_to('Unit', target_is_directory=True)
+        before = inventory(parent)
+        top = [root/'alias.axiom', root/'inline.axiom', root/'inside.axiom']
+        expected = {'recursive': sorted(str(p) for p in top + [child/'lesson.axiom']),
+                    'direct': sorted(str(p) for p in top)}
+        queries = [{'id': name, 'request': {'operation': 'document.list', 'arguments': {
+            'path': '.', 'recursive': name == 'recursive'}}} for name in expected]
+        rows, execution, issues = invoke(binary, protocol, queries, root)
+        after = inventory(parent)
+        if after != before:
+            issues.append('Listing changed a document or link')
+        for key, target in expected.items():
+            _, value, error, details = rows[key]
+            if error is not None or details or value != target:
+                issues.append('Unexpected scoped file listing: ' + key)
+        return {'passed': not issues, 'verificationIssues': issues, 'expected': expected,
+                'responses': rows, 'before': before, 'after': after, 'execution': execution}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--binary-dir', type=Path, default=ROOT / '.build/debug')
@@ -189,10 +221,14 @@ def main():
         receipt['results'].append(verify_protocol(binary, protocol, fixture))
     receipt['cliPassed'] = receipt['results'][0]['passedCount']
     receipt['mcpPassed'] = receipt['results'][1]['passedCount']
-    receipt['passed'] = all(result['passed'] for result in receipt['results'])
+    receipt['scopedAliases'] = {name: check_scoped_aliases(binary, name) for name in ('CLI', 'MCP')}
+    receipt['passed'] = (all(result['passed'] for result in receipt['results']) and
+                         all(result['passed'] for result in receipt['scopedAliases'].values()))
     receipt['verificationIssues'] = [
         protocol['protocol'] + ': ' + issue
         for protocol in receipt['results'] for issue in protocol['verificationIssues']]
+    receipt['verificationIssues'].extend(name + ': ' + item for name, group in receipt['scopedAliases'].items()
+                                         for item in group['verificationIssues'])
     arguments.output.parent.mkdir(parents=True, exist_ok=True)
     arguments.output.write_text(json.dumps(receipt, indent=2, ensure_ascii=False) + '\n')
     print(json.dumps({key: receipt[key] for key in (
