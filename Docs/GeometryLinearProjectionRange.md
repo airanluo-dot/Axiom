@@ -190,3 +190,27 @@ their existing path. A final nonzero coefficient that remains
 unrepresentable still throws; no tolerance or geometry input is altered.
 All eighteen fixed requests are unchanged from f8398f54. The following
 focused run must verify this correction before any native acceptance claim.
+
+## Passing 18-case result and independent signed-zero review
+
+[Run 52936712208](https://github.com/airanluo-dot/Axiom/actions/runs/52936712208)
+tested `8efd8888d9070ac758c5c95f110a4ac17b3746a4`: 150/150 selected XCTest,
+20/20 range, 17/17 residual, 18/18 linear and 152/152 planar checks passed
+through both actual helpers. Its Sources tree is
+`7882b335805c8180bf60aac4c0b07c0eb986296a`.
+Complete passing evidence remains under `Docs/Evidence/GeometryLinear-18Passed/`.
+
+A separate read-only review then identified a missing derived-value check:
+native GeometrySegment restores unchanged negative-zero axes, while shared
+MathSegment interpolation converts zeros through unsigned Rational zero.
+The prior tests covered native interpolation and stored workspace points,
+not derived workspace gliders. This is not included in the 18-case pass.
+
+The next unchanged-product baseline adds two Swift methods for shared
+endpoint/interior/extrapolated zero bits, equal/opposite zero signs, exact
+Rational zero, and derived gliders after save/reopen. Four actual CLI/MCP
+requests check the branch of arg(complex(-1, gliderCoordinate)): a retained
+negative-zero component selects -pi. This avoids depending on a JSON
+renderer spelling negative zero. The original 18 requests stay unchanged;
+the linear suite now contains 22 cases. No native acceptance or full
+requirement completion is claimed.

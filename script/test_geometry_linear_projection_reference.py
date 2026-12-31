@@ -6,6 +6,7 @@ import math
 from pathlib import Path
 
 from test_exact_geometry_reference import check as check_error
+from test_arc_intersections_reference import check as check_evaluation
 from test_native_polynomial_solve_reference import main
 from version import ROOT
 
@@ -70,6 +71,8 @@ def line_residual(document):
 
 
 def check(case, output, error):
+    if case['expected']['kind'] == 'evaluation':
+        return check_evaluation(case, output, error)
     if case['expected']['kind'] == 'error':
         return check_error(case, output, error)
     if error is not None or not isinstance(output, dict):
