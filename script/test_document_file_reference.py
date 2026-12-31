@@ -81,6 +81,66 @@ def require_error(error, output, tokens):
         raise ValueError('Error did not identify the fixed failure condition: ' + str(error))
 
 
+def verified_synthetic_trash_state(target, original_bytes):
+    """Read only the returned regular file; never follow a replacement leaf link."""
+    if not target.is_absolute():
+        raise ValueError('Returned real Trash destination must be an absolute path')
+    descriptor = os.open(target, os.O_RDONLY | os.O_NONBLOCK | os.O_NOFOLLOW)
+    try:
+        opened = os.fstat(descriptor)
+        if not stat.S_ISREG(opened.st_mode):
+            raise ValueError('Returned real Trash destination is not a regular file')
+        with os.fdopen(descriptor, 'rb', closefd=False) as stream:
+            data = stream.read(len(original_bytes) + 1)
+    finally:
+        os.close(descriptor)
+    current = target.lstat()
+    identity = (opened.st_dev, opened.st_ino)
+    if not stat.S_ISREG(current.st_mode) or identity != (current.st_dev, current.st_ino):
+        raise ValueError('Returned real Trash destination changed while verifying the fixture')
+    if data != original_bytes or opened.st_size != len(original_bytes) or current.st_size != len(original_bytes):
+        raise ValueError('Returned real Trash destination does not preserve original bytes')
+    return {'device': opened.st_dev, 'inode': opened.st_ino, 'bytes': len(data),
+            'sha256': hashlib.sha256(data).hexdigest()}
+
+
+def register_synthetic_trash_fixture(output, source, original_bytes, cleanup):
+    """Register our verified returned file before later receipt assertions can fail."""
+    if os.path.lexists(source):
+        raise ValueError('Native Trash did not remove the original path')
+    target = Path(output['path'])
+    verified = verified_synthetic_trash_state(target, original_bytes)
+    cleanup.append({'target': target, 'source': source, 'originalBytes': original_bytes,
+                    'verified': verified})
+    return target, verified
+
+
+def restore_synthetic_trash_fixtures(cleanup):
+    """Restore only registered original bytes; changed files remain untouched."""
+    records, issues = [], []
+    for fixture in cleanup:
+        target, source = fixture['target'], fixture['source']
+        detail = {'from': str(target), 'to': str(source), 'restored': False,
+                  'purpose': 'Restore only this synthetic Trash fixture for temporary-directory cleanup.',
+                  'verifiedDestination': fixture['verified']}
+        try:
+            if os.path.lexists(source):
+                raise ValueError('Refusing to overwrite a path during fixture cleanup')
+            current = verified_synthetic_trash_state(target, fixture['originalBytes'])
+            if current != fixture['verified']:
+                raise ValueError('Refusing to restore a replaced synthetic Trash fixture')
+            shutil.move(str(target), str(source))
+            restored = verified_synthetic_trash_state(source, fixture['originalBytes'])
+            if os.path.lexists(target) or restored['sha256'] != fixture['verified']['sha256']:
+                raise ValueError('Synthetic Trash cleanup did not preserve bytes')
+            detail['restored'] = True
+        except (OSError, ValueError) as failure:
+            detail['error'] = str(failure)
+            issues.append('Synthetic Trash fixture cleanup: ' + str(failure))
+        records.append(detail)
+    return records, issues
+
+
 def check(case, output, error, root, outside, documents, original, before, cleanup):
     expected = case['expect']
     kind = expected['kind']
@@ -114,15 +174,12 @@ def check(case, output, error, root, outside, documents, original, before, clean
             return observed
         if error is not None or not isinstance(output, dict) or output.get('trashed') is not True:
             raise ValueError('Native Trash did not report actual success: ' + str(error))
-        if source.exists() or output.get('source') != str(source):
+        target, verified = register_synthetic_trash_fixture(output, source, original['trash'], cleanup)
+        if output.get('source') != str(source):
             raise ValueError('Native Trash did not remove the original path')
-        target = Path(output['path'])
-        if not target.is_file() or target.read_bytes() != original['trash']:
-            raise ValueError('Returned real Trash destination does not preserve original bytes')
         if output.get('document') != documents['trash']:
             raise ValueError('Native Trash changed document identity or revision')
-        cleanup.append((target, source))
-        return {'nativeTrashExecuted': True, 'resultingItemURL': str(target), 'sha256': digest(target)}
+        return {'nativeTrashExecuted': True, 'resultingItemURL': str(target), 'sha256': verified['sha256']}
     if error is not None:
         raise ValueError('Unexpected operation error: ' + str(error))
     if kind == 'create':
@@ -218,19 +275,8 @@ def verify_protocol(binary, protocol, fixture):
         except (OSError, ValueError, TypeError, KeyError) as failure:
             issues.append('Required actual fixture creation/setup failed: ' + str(failure))
         finally:
-            cleanup_records = []
-            for target, source in cleanup:
-                detail = {'from': str(target), 'to': str(source), 'purpose': 'Restore only this synthetic Trash fixture for temporary-directory cleanup.'}
-                try:
-                    if os.path.lexists(source):
-                        raise ValueError('Refusing to overwrite a path during fixture cleanup')
-                    shutil.move(str(target), str(source))
-                    detail['restored'] = source.read_bytes() == original['trash'] and not target.exists()
-                    if not detail['restored']:
-                        raise ValueError('Synthetic Trash cleanup did not preserve bytes')
-                except (OSError, ValueError) as failure:
-                    detail['error'] = str(failure); issues.append(str(failure))
-                cleanup_records.append(detail)
+            cleanup_records, cleanup_issues = restore_synthetic_trash_fixtures(cleanup)
+            issues.extend(cleanup_issues)
         if len(records) != fixture['caseCount']:
             issues.append('Not all original operation requests executed')
         return {'protocol': protocol, 'expectedCaseCount': fixture['caseCount'], 'caseCount': len(records),

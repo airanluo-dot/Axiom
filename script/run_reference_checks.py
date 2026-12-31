@@ -49,6 +49,7 @@ SUITES = (
     'test_polynomial_factor_reference.py',
     'test_native_polynomial_solve_reference.py',
     'test_sturm_zero_root_solve_reference.py',
+    'test_rational_partial_fractions_reference.py',
     'test_polynomial_exclusions_reference.py',
     'test_quadratic_projection_reference.py',
     'test_list_control_reference.py',

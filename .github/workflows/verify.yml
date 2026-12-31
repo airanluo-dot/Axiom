@@ -85,6 +85,7 @@ jobs:
         if: ${{ !cancelled() && steps.portable-dependencies.outcome == 'success' }}
         run: python3 script/test_rational_projection_native.py
       - name: Compile and exercise shared offline modules
+        id: portable-tests
         if: ${{ !cancelled() && steps.portable-dependencies.outcome == 'success' }}
         run: |
           python3 script/version.py
@@ -102,6 +103,9 @@ jobs:
           python3 script/test_student_attachments.py
           python3 script/verify_native_student_document.py --self-test-autosave
           python3 script/test_native_student_evidence.py
+          python3 script/test_native_component_host.py --check-configuration
+          python3 script/test_native_component_host.py --self-test
+          python3 script/test_document_file_cleanup.py --output artifacts/document-file-cleanup/Results.json
           python3 script/test_native_statistical_ui_controls.py
           python3 script/test_native_statistical_settings_controls.py
           python3 script/test_native_student_artifact_replay.py
@@ -116,6 +120,9 @@ jobs:
         if: ${{ !cancelled() && steps.portable-dependencies.outcome == 'success' }}
         run: |
           python3 script/run_reference_checks.py
+      - name: Preserve original portable test XML and reference-suite receipts
+        if: ${{ always() }}
+        run: python3 script/emit_native_test_evidence.py --profile portable --test-step-outcome '${{ steps.portable-tests.outcome }}'
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4, pinned
         if: always()
         with:
@@ -124,6 +131,7 @@ jobs:
             artifacts/portable-swift-tests.log
             artifacts/portable-tests.xml
             artifacts/portable-tests-swift-testing.xml
+            artifacts/NativeTestEvidence.json
             artifacts/coverage/CoverageGateResults.json
             artifacts/native-math/IndependentReferenceResults.json
             artifacts/polynomial-factor-native/NativeResults.json
@@ -138,9 +146,11 @@ jobs:
             artifacts/inference/
             artifacts/descriptive/ReferenceResults.json
             artifacts/sturm-zero-root-solve/ReferenceResults.json
+            artifacts/rational-partial-fractions/ReferenceResults.json
             artifacts/batch/ReferenceResults.json
             artifacts/file-management/ReferenceResults.json
             artifacts/document-compatibility/
+            artifacts/document-file-cleanup/
             artifacts/statistical-persistence/
             artifacts/document-list/ReferenceResults.json
             artifacts/drag-source/ReferenceResults.json
@@ -204,6 +214,9 @@ jobs:
           if-no-files-found: warn
           retention-days: 14
   native:
+    concurrency:
+      group: axiom-native-${{ github.ref }}
+      cancel-in-progress: true
     # Independent platform checks share no portable job outputs. Queue the Mac
     # job immediately; both jobs remain required evidence for acceptance.
     runs-on: xcode-27
@@ -287,6 +300,10 @@ jobs:
         with:
           path: artifacts/formula-model-probe/model
           key: ${{ steps.formula-cache.outputs.cache-primary-key }}
+      - name: Exercise the original coordinate methods inside the actual native App host
+        id: native-component-host
+        if: ${{ !cancelled() && steps.native-environment.outcome == 'success' }}
+        run: python3 script/test_native_component_host.py --output artifacts/native-component-host
       - name: Verify debug app build and launch on Apple Silicon
         if: ${{ !cancelled() && steps.native-environment.outcome == 'success' }}
         run: |
@@ -412,6 +429,10 @@ jobs:
             artifacts/recognition-check/
             artifacts/handwriting-diagnostics/
             artifacts/native-student-ui/*.json
+            artifacts/native-component-host/*.json
+            artifacts/native-component-host/*.xctestrun
+            artifacts/native-component-host/Logs/
+            artifacts/native-component-host/Probes/
             artifacts/native-student-ui/*.png
             artifacts/native-student-ui/*-accessibility.txt
             artifacts/native-student-ui/Logs/
@@ -474,9 +495,11 @@ jobs:
             artifacts/inference/
             artifacts/descriptive/ReferenceResults.json
             artifacts/sturm-zero-root-solve/ReferenceResults.json
+            artifacts/rational-partial-fractions/ReferenceResults.json
             artifacts/batch/ReferenceResults.json
             artifacts/file-management/ReferenceResults.json
             artifacts/document-compatibility/
+            artifacts/document-file-cleanup/
             artifacts/statistical-persistence/
             artifacts/document-list/ReferenceResults.json
             artifacts/drag-source/ReferenceResults.json
@@ -532,5 +555,7 @@ jobs:
             artifacts/native-student-ui/Attachments/
             artifacts/native-student-ui/Build.xcresult/
             artifacts/native-student-ui/StudentUI.xcresult/
+            artifacts/native-component-host/*.xcresult/
+            artifacts/native-component-host/Attachments/
           if-no-files-found: warn
           retention-days: 14

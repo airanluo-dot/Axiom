@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Preserve existing native test evidence in recoverable workflow log frames.
+"""Preserve existing test evidence in recoverable workflow log frames.
 
 This is a read-only observer of the configured existing input files. Its exit status describes
 emission, never whether native tests passed. Missing or malformed results remain
@@ -19,6 +19,8 @@ import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[1]
 INPUTS = ('native-tests.xml', 'native-tests-swift-testing.xml', 'NativeMethods.json')
+PORTABLE_INPUTS = ('portable-tests.xml', 'portable-tests-swift-testing.xml',
+                   'protocol/ReferenceSuiteResults.json')
 STUDENT_INPUTS = (
     'NativeStudentUIResults.json', 'UIResults.json', 'StatisticalUIResults.json',
     'StatisticalSettingsUIResults.json', 'PointCoordinateCopy.json',
@@ -147,7 +149,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--artifacts', type=Path, default=ROOT / 'artifacts')
     parser.add_argument('--test-step-outcome', default='unknown')
-    parser.add_argument('--profile', choices=('mathematical', 'student-ui'), default='mathematical')
+    parser.add_argument('--profile', choices=('mathematical', 'student-ui', 'portable'), default='mathematical')
     options = parser.parse_args()
     identity = source_identity()
     receipt = {
@@ -158,7 +160,8 @@ def main():
                  'Missing files, parsing errors and native failures are not converted into passes.',
         'testExecution': False,
     }
-    inputs = INPUTS if options.profile == 'mathematical' else STUDENT_INPUTS
+    inputs = {'mathematical': INPUTS, 'student-ui': STUDENT_INPUTS,
+              'portable': PORTABLE_INPUTS}[options.profile]
     for name in inputs:
         entry, raw = capture(options.artifacts / name)
         entry['path'] = name

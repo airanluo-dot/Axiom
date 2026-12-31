@@ -1,5 +1,15 @@
 # Axiom development continuation
 
+## Build 68 严格合并检查点（尚无本检查点完整成绩）
+
+已选择并保存 `a59a85d` 部分分式源码及前后原件、`cac0978` 测试 Trash 恢复修复及 17 项实际控制、`c9a4c96` 真 App-host 三方法/32 次 AX 遍历的原生通过原件。原失败全部保留，358 项仍待最终验收。详细来源、源码边界、完整命令与待办见 [Strict-Build68-Integration.md](Strict-Build68-Integration.md)。
+
+并行 PR #1 已从旧头变为 `861d4dd51c7971f2a048a3c1a595f844d291171a`，Build 68，触发 [52969460666](https://github.com/airanluo-dot/Axiom/actions/runs/52969460666)。此次通过合并父提交保留其历史，并选择全部有效产品变化；不采用其跳过逐项及 physical 验收的发布政策、相关放宽测试或公开试用说明。main 仍为 `1d0745a`。
+
+本严格分支只修改唯一 Version.json 为 Build 68，生成配置由后续实际 `python3 script/version.py` 产生。完整 workflow 已接入69套参考、独立真实 App-host、17项清理控制及三个原件日志 profile。完整 SwiftPM/Mac 和原有学生/统计断言没有删减。
+
+旧 861 的 native 作业没有并发取消设置，更新 PR 并不能保证取消它。当前先保存严格分支，继续读取该实际运行；没有另外重跑整套 Mac，也没有把其结果归给本检查点。后续合入真实 Finder 验证及具体新修复后，再统一更新 PR 并执行新源码完整验证。未合并 main，未发标签或 Release。
+
 ## 严格接续检查点：保留实际失败，整合可复核修复
 
 本检查点以同仓库独立分支 `codex/full-scope-continuation-20261231` 的 `a50ff4eb43bde1a8863a969299beaee299ea9113` 为基础。它是尚待统一验证的集成保存点，仍为 0.1.0 Beta 1、Build 67；没有修改版本号、发布标签或安装包发布状态。原始 358 项 ID、要求与最终验收状态不变，全部仍待最终验收。严格的 AGENTS、产品要求、Acceptance、release gate、coverage gate 和发布工作流没有采用并行分支的 Beta 豁免。

@@ -46,3 +46,7 @@ XML 观察值分别记录 testcase、failure、error、skipped 元素的确切�
 该 profile 只观察明确列出的现有学生、统计设置、点坐标复制、只读读回和自动保存 JSON，以及 `Logs/test-without-building.log`、`Logs/xcresult-summary.log`、`Logs/read-only-cli-mcp.log`。嵌套相对路径完整保留；不存在的成员明确记为 missing。文本日志按原字节导出，标记 raw-log，不将其解析成 JSON 或推断测试结果。诊断文件位于该输出目录下的 `NativeTestEvidence.json`，原来的数学 profile 及三份输入保持不变。
 
 新增 profile 尚未执行 Python 或 Mac；下一次实际统一验证才能提供执行结果。已有 V8 控制只证明共享分块载荷规格，不能冒充这项执行。
+
+## 完整 Linux 运行的原件
+
+统一 Build 68 工作流另用 `--profile portable` 观察已有 `portable-tests.xml`、`portable-tests-swift-testing.xml` 与 `protocol/ReferenceSuiteResults.json`。它在原实际测试及接口步骤后独立运行，避免只能下载整个归档后才能复核原 XML。三份原件沿用同一完整字节框架、SHA256、Git 身份及缺失/解析错误规则；不产生新的测试结果，也不把运行导出器的成功视为测试通过。首次 Python 执行仍以本轮统一 CI 的实际日志为准。

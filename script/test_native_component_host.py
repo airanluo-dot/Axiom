@@ -481,7 +481,7 @@ def main():
 class GateControls(unittest.TestCase):
     def test_actual_settings_require_both_unique_targets_and_the_same_host_binary(self):
         with TemporaryDirectory() as directory:
-            derived = Path(directory)
+            derived = Path(directory).resolve()
             products = derived / 'Build/Products/Debug'
             executable = products / 'Axiom.app/Contents/MacOS/Axiom'
             host = {'target': 'AxiomMac', 'buildSettings': {

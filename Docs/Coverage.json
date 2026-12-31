@@ -5367,6 +5367,22 @@
           "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52777591556",
           "testSource": "Tests/AxiomMathTests/ElementaryIntegrationTests.swift",
           "scope": "Selected portable regression cases passed; complete feature/native acceptance remains pending"
+        },
+        {
+          "sourceCommit": "bb17c35dc7367c69aa93f9bcf34b36310f23a95c",
+          "sourceFingerprint": "38613830aaccc03a8cd473ed59e4249f14c3706360282826a5cf24fddac54675",
+          "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52965745302",
+          "record": "Docs/Evidence/RationalPartialFractions-Before-Summary.json",
+          "testSource": "Tests/AxiomMathTests/RationalPartialFractionIntegrationTests.swift",
+          "scope": "Actual Linux unchanged-product integration baseline: new fixed CLI/MCP cases pass 4/20 each with no verifier or transport issue; 7 of 9 new XCTest methods fail, all 30 retained methods pass. Original 21 factor, 22 Sturm and 32 lazy-control cases pass in both helpers. The missing finite partial-fraction path and its native budget control remain failed until a source-bound repair; complete/native acceptance is pending."
+        },
+        {
+          "sourceCommit": "e37e012f20ab30522e6207707535005c9cfc5e38",
+          "sourceFingerprint": "fb05fc0e73f4b27327d51c5abf435c6714ccf96cfa960b1f0d4b1c8b7500c312",
+          "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52967515673",
+          "record": "Docs/Evidence/RationalPartialFractions-After-Summary.json",
+          "testSource": "Tests/AxiomMathTests/RationalPartialFractionIntegrationTests.swift; Tests/AxiomMathTests/RationalPartialFractionQuadraticTests.swift",
+          "scope": "Actual Linux repair: all 41 selected XCTest methods pass, including the unchanged original 39 and two additional quadratic controls. Both helpers pass the unchanged 20 rational integration cases (303 real operations each, 104 primitive values, 104 derivatives, 39 component increments, 56 original-domain rejections); original 21 factor, 22 Sturm and 32 lazy cases pass. Frozen input/checker/original-test hashes match the permanently retained failed baseline. The finite FLINT/exact-RREF path verifies its coefficient identity; higher unsupported factors, Mac and complete CAS acceptance remain pending."
         }
       ]
     },
@@ -7747,6 +7763,11 @@
           "sourceFingerprint": "a0d06149f64d2fb350318773ad6d9f09224887e3bb31746698dd422c7f80ce01",
           "record": "Docs/Evidence/Cloud-SourceInput67.json",
           "scope": "Long sources are typed through the visible editor. Every eight-character prefix is checked. A separate native method checks all individual commits and carets."
+        },
+        {
+          "sourceCommit": "15dd39baeabaf5cbe8fde2f2eae1f951bbecc84a",
+          "record": "Docs/Evidence/Cloud-Early-15dd39b.json",
+          "scope": "Seven actual native source/appearance methods include per-character commitment and caret preservation for all three long statistical formulas. Complete native statistical window typing/save/settings verification remains separate."
         }
       ]
     },
@@ -7979,6 +8000,11 @@
           "sourceFingerprint": "a0d06149f64d2fb350318773ad6d9f09224887e3bb31746698dd422c7f80ce01",
           "record": "Docs/Evidence/Cloud-SourceInput67.json",
           "scope": "Guarded public getter access across AX proxies in the test process. The original two signal 5 failures remain recorded."
+        },
+        {
+          "sourceCommit": "ab1f004c76f3dc3dc6ee1de7f998fcb53c9fc061",
+          "record": "Docs/Evidence/Cloud-AppHost-ab1f004.json",
+          "scope": "Actual Xcode App-host ran all three unchanged coordinate methods, 32 real AX traversals and native selection copy. Public AX parent traversal exposed the real fields while host direct children stayed empty. Physical VoiceOver and this integrated source are unverified; earlier failures remain recorded."
         }
       ]
     },
@@ -7996,6 +8022,11 @@
           "sourceFingerprint": "8481773da0af2438ef88ef2b1cb74d5889e8395d551fe2af021080e35f94ffc7",
           "record": "Docs/Evidence/Cloud-TraceCue67.json",
           "scope": "Actual numerical signal at 48 kHz measured at the edges, center and fractional horizontal positions. Invalid coordinates rejected. Native buffer and audible playback checks remain separate."
+        },
+        {
+          "sourceCommit": "15dd39baeabaf5cbe8fde2f2eae1f951bbecc84a",
+          "record": "Docs/Evidence/Cloud-Early-15dd39b.json",
+          "scope": "Six actual native audio/typesetting methods, including selected stereo-side coordinate-cue rendering. No physical listening, accessibility user session or current integrated result is claimed."
         }
       ]
     },
@@ -9422,6 +9453,11 @@
           "sourceFingerprint": "20952d710b26396a0456ac77e08a8821c4414616abec26cd4c524e6495d6cd06",
           "record": "Docs/Evidence/Cloud-CoordinatedPaths67.json",
           "scope": "The earlier Darwin listing passed, file operations reached 29/36 per executable. Linux is now 36/36 per helper. Await Darwin for the corrected receipts, error details, stderr and byte-preserving Trash round trip."
+        },
+        {
+          "sourceCommit": "15dd39baeabaf5cbe8fde2f2eae1f951bbecc84a",
+          "record": "Docs/Evidence/Cloud-Early-15dd39b.json",
+          "scope": "Source-specific early Darwin record reports all 36 file-operation and 14 listing cases per real helper, no stderr, two successful actual Trash operations and restored synthetic files, plus 31 native file methods. This is not this Build 68 integration or the later UI result."
         }
       ]
     },
@@ -10175,14 +10211,14 @@
     }
   ],
   "developmentCheckpoint": {
-    "build": 67,
+    "build": 68,
     "branch": "codex/full-scope-continuation-20261231",
     "restoredCommit": "1d0745ae81c70933db1561661dfa92bdc8ed5745",
-    "implementationParent": "a50ff4eb43bde1a8863a969299beaee299ea9113",
+    "implementationParent": "f126b0a0944ac5890d1b0664be2aa16ff6b10b69",
     "continuation": "Docs/DevelopmentProgress.md",
-    "verificationRecord": "Docs/Build66Integration.json",
-    "validation": "The strict integration preserves all 358 requirements and full release gates. It combines source-specific verified Sturm fixes, graph warning and coordinate-cue changes, native coordinator path fixes, the real App-host target and original native records. The selected combined solver implementation differs from the independently tested 08124 checkpoint; the next complete pipeline must validate this exact integrated source. Native UI and physical acceptance remain open. Candidate typing coalescing and editable offline graph examples are included. Their reported focused Linux results are source-specific; the integrated native typing workflow has not passed.",
-    "ciStatus": "No complete Linux/Mac result exists for this exact integration. Actual 52961519887 failed file operations, AX probes and statistical keyboard input. The true App-host run 52966177405 executed all three original methods and failed both AX methods (96 assertions); copying passed. No tests or assertions are removed.",
+    "verificationRecord": "Docs/Strict-Build68-Integration.md",
+    "validation": "Build 68 integrates the exact finite rational integration repair, synthetic Trash restoration fix, public AX probe, coalesced native source editing, and prior strict source. All 358 original requirement identities and final pending statuses remain. No complete source-specific Linux/Mac result exists yet.",
+    "ciStatus": "The parallel PR #1 candidate 861d4dd has an active source-specific full run 52969460666. This strict integration is saved without starting a second full native run. Read actual checkout identity and results before reporting; this checkpoint has no complete same-source result.",
     "sourceIdentity": "The next executing pipeline must record its actual sourceCommit and sourceFingerprint; older fingerprints only describe their original runs.",
     "releaseStatus": "Blocked; all 358 original requirements remain pending final acceptance.",
     "latestActualNativeMultiwindow": {
@@ -10358,7 +10394,8 @@
         "script": "script/emit_native_test_evidence.py",
         "profiles": [
           "mathematical",
-          "student-ui"
+          "student-ui",
+          "portable"
         ],
         "pythonExecuted": false,
         "productTestsExecuted": false
@@ -10385,7 +10422,42 @@
       },
       "nativeComponentProofCommit": "bc20454f7548c8bb57babafd6a9fa84e2cfee090",
       "expandedStudentProofCommit": "54da82b36b3b3433fa2f8591595ac053ce5aac73",
-      "nativeComponentParallelRun": "https://github.com/airanluo-dot/Axiom/actions/runs/52967414218"
+      "nativeComponentParallelRun": "https://github.com/airanluo-dot/Axiom/actions/runs/52967414218",
+      "rationalIntegration": {
+        "beforeSource": "bb17c35dc7367c69aa93f9bcf34b36310f23a95c",
+        "testedSource": "e37e012f20ab30522e6207707535005c9cfc5e38",
+        "proofCommit": "a59a85d91e4823e55dedf9f62fbec29587c3c9f8",
+        "record": "Docs/Evidence/RationalPartialFractions-After-Summary.json",
+        "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52967515673",
+        "integratedVerification": "not-run"
+      },
+      "trashCleanup": {
+        "testedSource": "30ced2f9126457afc46cc83564306078190e785d",
+        "proofCommit": "cac0978791e1907080cbf38cb76c727479b4f733",
+        "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52968748774",
+        "temporaryDirectoryControls": 17,
+        "nativeTrashExecuted": false
+      },
+      "appHostLatestActual": {
+        "sourceCommit": "ab1f004c76f3dc3dc6ee1de7f998fcb53c9fc061",
+        "sourceFingerprint": "3380b56aba236220e8e42e29acebe218b7f6390d5db510003f60f3f0504cba7e",
+        "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52967414218",
+        "record": "Docs/Evidence/Cloud-AppHost-ab1f004.json",
+        "originalMethodsPassed": 3,
+        "AXTraversals": 32,
+        "originalProbeFiles": 42,
+        "fullIntegrationVerification": "not-run",
+        "physicalAcceptance": "pending",
+        "proofCommit": "c9a4c96f9f7eb8d080501e3c9e8efc900b8f2d94"
+      }
+    },
+    "parallelPRHead": "861d4dd51c7971f2a048a3c1a595f844d291171a",
+    "parallelFullRun": {
+      "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52969460666",
+      "requestedHead": "861d4dd51c7971f2a048a3c1a595f844d291171a",
+      "expectedMergeCommit": "dfcf04b3da8732e7de907b6d02b6f6e48f7bea7c",
+      "actualCheckoutCommit": null,
+      "currentStrictSourceVerified": false
     }
   }
 }

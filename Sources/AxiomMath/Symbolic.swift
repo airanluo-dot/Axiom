@@ -366,6 +366,8 @@ extension MathEngine {
             }
         default: break
         }
+        // Preserve every established rule before entering the bounded native factor fallback.
+        if let result = try partialFractionAntiderivative(expression, variable: variable, remaining: &remaining) { return result }
         throw MathError.unsupported("No verified symbolic antiderivative rule for \(expression). Use a definite numerical integral when applicable.")
     }
     private func linearSlope(_ expression: MathExpression, variable: String) throws -> MathExpression? {
