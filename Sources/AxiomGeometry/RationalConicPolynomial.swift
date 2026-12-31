@@ -152,7 +152,25 @@ struct RationalConicPolynomial {
         integers = try integers.map { try $0.quotientAndRemainder(dividingBy: content).quotient }
         let digits = integers.map(\.decimalDigitCount).max() ?? 1
         guard digits <= 4096 else { throw MathError.resourceLimit("Canonical conic coefficients exceed the exact projection work limit.") }
-        let shift = max(0, Int(ceil(Double(digits) * log2(10.0))) - 1022)
+        // Decimal digits only provide a bounded initial estimate. Decide the
+        // final shift with exact GMP integers: an extra shift can erase a
+        // smallest coefficient even when the full binary64 span represents it.
+        var shift = max(0, Int(ceil(Double(digits) * log2(10.0))) - 1022)
+        let largest = integers.map(\.magnitude).max() ?? .zero
+        let greatestInteger = try BigInteger(2).power(1024) - BigInteger(2).power(971)
+        var limit = try greatestInteger * BigInteger(2).power(shift)
+        while shift > 0 {
+            try Task.checkCancellation()
+            let half = try limit.quotientAndRemainder(dividingBy: 2).quotient
+            guard largest <= half else { break }
+            limit = half
+            shift -= 1
+        }
+        while largest > limit {
+            try Task.checkCancellation()
+            limit = limit * 2
+            shift += 1
+        }
         let scale = try BigInteger(2).power(shift)
         return try integers.map { integer in
             let original = try Rational(integer, scale), projected = try original.roundedBinary64()
