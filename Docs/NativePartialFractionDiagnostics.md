@@ -57,7 +57,16 @@ Every original exception still fails the required reference step. Its always-run
 observer retains the raw receipts, stage transcripts, dependency/build logs and
 source metadata in `artifacts/native-partial-fractions/`, with a bounded ZIP
 and complete recoverable log frames. Collector success never changes the test
-outcome. This checkpoint has not yet executed in the native runner; the first
-actual result will be attached to its exact source.
+outcome. The diagnostic source is `8afa81fd7ce75a7e6f72168a9f76b1aefac0fa9f`.
+Its run `52988935905` ended with workflow conclusion `failure`; the only job
+`164066312556` ended `cancelled`, with `steps=[]` and `runner_id=0` in the
+original API response. No product/test execution was observed and this is not a
+mathematical reproduction or a passing diagnostic control. No retry was requested.
 
 All 358 final requirements and release conditions remain pending.
+
+## 已核对的 Parser 修复与严格接续
+
+原故障已由独立 clean 8c 的真实 Debug 输入和 LLDB 栈定位为 Parser 调用栈失败；同源旧 Release 通过结果独立保留。随后 clean c215 在真实 Darwin arm64 的 Debug、Release 均完成原 20/20、每接口 303 请求，15 个聚焦 XCTest 无失败或跳过。完整官方归档、逐条请求与回复核对、工作区来源区别及审查见 [NativeParserStack.md](NativeParserStack.md) 和 `Evidence/NativeParserStack-c215/Audit.json`。
+
+此严格分支仅选择 c215 的 `Parser.swift`（blob `1eea947efe439214701ec725163208a800890875`）和原 `ParserStackTests.swift`（blob `f848b4a612da1b3f77e8dc6b719b46ea9456c587`）。本分支的逐阶段提前落盘和独立 MCP 诊断保持不变。其五项 synthetic 控制尚未实际执行；应纳入下一次现有轻量控制或完整验证，不把外部检查器成绩移作本诊断器成绩。此次保存不触发新的 focused Mac，组合源码继续由严格完整 CI 验证。

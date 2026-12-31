@@ -47,7 +47,7 @@ Parser 以显式 `Context` / `Resume` 保存等待子表达式的语法状态，
 
 首个严格诊断提交 `8afa81fd7ce75a7e6f72168a9f76b1aefac0fa9f` 仅改诊断工具：在解码或回复完整性报错前立即保存每批 stdin/stdout/stderr/exit/timeout、请求身份、源码和二进制 hash；CLI 异常后仍独立执行 MCP。未完成协议使用 incomplete 和 null 通过数，不写成数学 0/20。原 20 fixture、数学断言和 180 秒进程预算不变。五个 synthetic 控制只验证诊断运输，不冒充数学或原生验收。
 
-严格基线 [run 52988935905](https://github.com/airanluo-dot/Axiom/actions/runs/52988935905) 保存时仍 queued；没有执行结果。此次选择 Parser 后不重复触发同一 after Mac，下一严格完整候选运行原 full Swift tests、原 20/303 接口及其余全部门禁。组合源码尚未完整验证，实体 UI、全部 358 项最终验收和发布门槛仍待完成。
+严格基线 [run 52988935905](https://github.com/airanluo-dot/Axiom/actions/runs/52988935905) 在原证据检查点保存时为 queued，后续真实终态是 workflow failure、唯一 job 164066312556 cancelled；原 API 明确 steps=[]、runner_id=0。未分配 runner，没有产品执行或数学复现成绩；终态原件另存，未重试。此次选择 Parser 后不重复触发同一 after Mac，下一严格完整候选运行原 full Swift tests、原 20/303 接口及其余全部门禁。组合源码尚未完整验证，实体 UI、全部 358 项最终验收和发布门槛仍待完成。
 
 重现命令保留：
 

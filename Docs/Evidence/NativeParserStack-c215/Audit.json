@@ -7,9 +7,14 @@
   "diagnosticRun": {
     "runID": 52988935905,
     "jobID": 164066312556,
-    "status": "queued",
-    "conclusion": null,
-    "scope": "独立严格基线尚未执行；不能使用外部c215成绩替代。"
+    "sourceCommit": "8afa81fd7ce75a7e6f72168a9f76b1aefac0fa9f",
+    "previousObservation": "queued",
+    "status": "completed",
+    "workflowConclusion": "failure",
+    "jobConclusion": "cancelled",
+    "runnerID": 0,
+    "steps": [],
+    "scope": "未分配runner、无执行步骤；不称数学失败/复现或修复通过。未重试。"
   },
   "fixedInputs": {
     "caseCount": 20,
