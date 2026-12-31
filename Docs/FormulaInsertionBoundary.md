@@ -71,3 +71,20 @@ Unicode 原输入、18 个 case ID、操作和数学期望。另根据已存在
 root 返回 numeric，并不承诺 exact 类型；第 4 项从“必须 exact 4”纠正为
 “数值必须等于 binary64 4，maxULPs=0”。输入、独立表达式和数值 4 未改，
 没有放宽任何数值误差，也不为此修改产品求根实现。修复前后必须使用这版同一夹具。
+
+## 首轮真实结果：准备失败，未进入目标编辑
+
+[52941396958/job163908253439](https://github.com/airanluo-dot/Axiom/actions/runs/52941396958/job/163908253439)
+现已结束失败。两项依赖检查和 Sources tree 一致性通过，18 个 XCTest 中原 17 个通过；
+新方法在 defineAll 拒绝重复规范化名称时退出，目标结构编辑 0 次，没有生成源串。
+CLI/MCP 边界脚本准确报告缺少 GeneratedCases.json，未伪造任何请求或结果。
+另外，原函数上下文脚本实际只接受 --skip-build；新 workflow 错误传入 --output，
+因此该独立步骤也在参数解析时退出。它不是旧互操作产品回归。
+
+原始完整 job log、xunit、来源及失败结果永久保存在
+`Docs/Evidence/FormulaInsertion-Setup/`。
+夹具纠正 `9330dc6a982c0766b01bcf38e0cd6e1e4e9937b6` 的
+[52942293421](https://github.com/airanluo-dot/Axiom/actions/runs/52942293421)
+正在执行仍未修改的产品。这一运行仍保留已发现的独立 --output 参数错误，
+目标 18 个编辑/双接口诊断不依赖该参数。后续候选会调用 --skip-build 并保留
+该原脚本实际默认 artifacts/formula-context 目录，不改动其现有检查。
