@@ -11,6 +11,8 @@
 - Main Build58 [full CI52898681523](https://github.com/airanluo-dot/Axiom/actions/runs/52898681523) remains a separate run. Its actual native full-test step failed at12:41:32 Beijing time; the subsequent independent raster step succeeded. Later CLI/MCP, relocation, formula and stopped-stack diagnostics are still running in this snapshot; their final receipts are not yet available. A successful step does not establish general recognition acceptance.
 - The separate Build58 focused job never acquired a runner and has zero executed steps; `Evidence/Build58-FocusedQueueResults.json` preserves that outcome. It has not been retried while the complete native job runs. Build57's actual SDK-header failure and earlier real process/candidate failures are also retained.
 
+- The completed Build60 checkpoint is saved at remote `437573a67b0f74ffc5447e9f47a624e85883eb3b`, tree `86f7fc31581312eec3b88a88ebb79851e350b846`, verified equal to the local tree after a fresh fetch. The tested implementation `d82c75e...` maps to remote `0489f74e88410fa521866412c67fd53e39fbc659` with the same file tree. `Evidence/Continuation-RemoteCommitMap.json` preserves all local/remote commit associations for this continuation.
+
 ### Next concrete work and source association
 
 1. Save this verified checkpoint to the existing remote branch and compare its exact Git tree. Before advancing main, read its actual head and integrate any other writer without rewriting history. Keep the running Build58 native job alive.
