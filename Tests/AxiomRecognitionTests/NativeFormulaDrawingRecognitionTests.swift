@@ -19,6 +19,7 @@ private func saveDrawingFormulaEvidence<T: Encodable>(_ value: T, at url: URL) t
 
 private func checkOpaqueHandwritingPixels(_ data: Data, width: Int, height: Int,
     drawing: StrokeDrawing, raster: FormulaDrawingRasterization, output: URL) throws {
+    RecognitionTrace.emit("test.drawing-pixel-readback", "begin")
     let source = try #require(CGImageSourceCreateWithData(data as CFData, nil))
     let image = try #require(CGImageSourceCreateImageAtIndex(source, 0, nil))
     #expect(image.width == width && image.height == height)
@@ -82,6 +83,7 @@ private func checkOpaqueHandwritingPixels(_ data: Data, width: Int, height: Int,
     try saveDrawingFormulaEvidence(samples, at: output)
     #expect(samples.allSatisfy { $0.originalLocationHasInk })
     #expect(raster.contextTransform == [1, 0, 0, 1, 0, 0])
+    RecognitionTrace.emit("test.drawing-pixel-readback", "end")
 }
 
 
@@ -134,7 +136,9 @@ private func checkOpaqueHandwritingPixels(_ data: Data, width: Int, height: Int,
         "scope": "Real native rendering of archived pen samples. Derived PNG is not an original archived screenshot. Native PKStrokeRecognizer results are not replaced."
     ], at: output.appendingPathComponent("handwriting-fraction.source.json"))
 
+    RecognitionTrace.emit("test.drawing-archive-replay", "begin")
     let native = try PKDrawing(data: raster.nativeDrawingData)
+    RecognitionTrace.emit("test.drawing-archive-replay", "end")
     #expect(native.strokes.map(\.id) == expectedIDs)
     #expect(raster.evidence.nativeDrawingByteCount == raster.nativeDrawingData.count)
     #expect(raster.evidence.nativeDrawingSHA256 == formulaDigest(raster.nativeDrawingData))
