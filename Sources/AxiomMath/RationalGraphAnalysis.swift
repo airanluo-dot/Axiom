@@ -75,7 +75,7 @@ extension MathEngine {
         }
         try inspect(original)
         conditions = Array(Set(conditions)).sorted()
-        var notes = [
+        let notes = [
             "Domain conditions retain the original eager arithmetic expression, including cancelled denominators and zero-base powers.",
             "Polynomial equations describe exact excluded sets. Numeric root coordinates are approximations unless exactX is supplied; the shared solver reports search completeness."
         ]
@@ -103,17 +103,19 @@ extension MathEngine {
         }
         let holeEquation = removable.degree > 0 ? equation(removable) : nil
         let holeLocations = try holeEquation.map { try solve($0, variable: variable, interval: interval, tolerance: tolerance) }
-        var locations: [(x: Double, exact: Rational?)] = []
+        // Consume one exact rational per matching display coordinate. Other
+        // algebraic holes may round to exactly that same Double, or to one
+        // another. Filtering by coordinate equality would erase them.
+        var rationalLocations: [Double: [Rational]] = [:]
         for source in holeLocations?.exactRoots ?? [] {
             if let root = try exactConstantRational(parse(source), variable: variable), removable.value(at: root).isZero {
-                let projected = root.doubleValue
-                if projected.isFinite, projected != 0 || root.isZero { locations.append((projected, root)) }
-                else { notes.append("The exact removable input \(root) has no finite non-underflowing binary64 coordinate; it is retained in holeLocations.exactRoots.") }
+                let projected = try representableRoot(root)
+                rationalLocations[projected, default: []].append(root)
             }
         }
-        for x in holeLocations?.roots ?? [] where !locations.contains(where: { $0.x == x }) {
-            let represented = try Rational(exactBinary64: x)
-            locations.append((x, removable.value(at: represented).isZero ? represented : nil))
+        var locations: [(x: Double, exact: Rational?)] = []
+        for x in holeLocations?.roots ?? [] {
+            locations.append((x, rationalLocations[x]?.popLast()))
         }
         var holes: [RationalGraphHole] = []
         for location in locations {

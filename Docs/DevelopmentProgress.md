@@ -1,5 +1,24 @@
 # Axiom development continuation
 
+## PolynomialExclusions on `codex/cloud-computation-20261231`, build 62
+
+Parent `b1c9aa6967812d84f92d0678d3546331a721a556`. The source fingerprint is
+`8e262dbbf175079ae3e1b9a938c965103a139b08f75eb30879b4a0e95f6d2fb7`. [Results and commands](Evidence/Cloud-PolynomialExclusions.json)
+and [raw outputs](Evidence/Cloud-PolynomialExclusions.zip) are from Linux before the push.
+
+Close or identically displayed roots are now separated algebraically. Original rational bounds, exact quadratic exclusions, scoped variables, unselected branches and incomplete higher-degree branches have distinct checks. A clean rebuild passed all 87 focused XCTest methods and both real helpers passed 39 exclusion cases and all 17 earlier native solver cases.
+
+[Original attempts](Evidence/Cloud-ExclusionAttempts.zip) include a test-only
+numeric literal syntax error, then signals 11 and 4 and incorrect array reads
+in incremental automation tests after the EquationSolution layout changed.
+The affected test object files predated their rebuilt dependencies. The same
+source fingerprint passed all cases from an empty Swift build directory.
+Preserve this distinction if reproducing. See [domain details](PolynomialExclusions.md).
+Next check projections of quadratic roots against exact interval boundaries and
+preserve separate plotted points at equal machine coordinates. The PR Mac job
+has started and its FLINT upstream step failed. Its native evidence is pending.
+No native or physical acceptance is inferred from these shared results.
+
 ## ProjectionMerge on `codex/cloud-computation-20261231`, build 62
 
 Parent `2745e3d46725f9ff734ae7bd535517362eba8860`. The source fingerprint is

@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "recordedUTC": "2026-12-31T05:09:00.566611+00:00",
+  "version": {
+    "major": 0,
+    "minor": 1,
+    "patch": 0,
+    "prerelease": [
+      "beta",
+      "1"
+    ],
+    "build": 62,
+    "product": "Axiom",
+    "marketing": "0.1.0",
+    "semver": "0.1.0-beta.1",
+    "tag": "v0.1.0-beta.1",
+    "title": "Axiom 0.1.0 Beta 1",
+    "channel": "beta"
+  },
+  "branch": "codex/cloud-computation-20261231",
+  "parentCommit": "b1c9aa6967812d84f92d0678d3546331a721a556",
+  "sourceFingerprint": "8e262dbbf175079ae3e1b9a938c965103a139b08f75eb30879b4a0e95f6d2fb7",
+  "platform": "Linux x86_64",
+  "swift": "Swift version 6.2 (swift-6.2-RELEASE)\nTarget: x86_64-unknown-linux-gnu",
+  "commands": [
+    "swift test --parallel --filter 'PolynomialExclusion|RationalGraph|Solver|LearningPolynomial|NativePolynomialSolve|FunctionFeatureAnalysisTests|NativeStudentPlotWorkflowTests|WorkspaceFeatureSelectionTests' --xunit-output artifacts/exclusions.xml",
+    "swift build --product axiom",
+    "swift build --product axiom-mcp",
+    "python3 script/test_polynomial_exclusions_reference.py",
+    "python3 script/test_native_polynomial_solve_reference.py"
+  ],
+  "summary": "Close or identically displayed roots are now separated algebraically. Original rational bounds, exact quadratic exclusions, scoped variables, unselected branches and incomplete higher-degree branches have distinct checks. A clean rebuild passed all 87 focused XCTest methods and both real helpers passed 39 exclusion cases and all 17 earlier native solver cases.",
+  "details": {
+    "originalNegativeBaseline": "Docs/Evidence/PolynomialExclusions-Build61-Before.zip",
+    "integrationAttempts": "Docs/Evidence/Cloud-ExclusionAttempts.zip",
+    "attemptSHA256": "bee6d1a5de786fd504266ec30051da96d1b46325845d6e25905d8b155ec18558"
+  },
+  "nativeUIExecuted": false,
+  "releaseAcceptance": "pending",
+  "requirements": [
+    "CAS-001",
+    "CAS-006",
+    "CAS-014",
+    "CAS-015",
+    "CAS-016",
+    "CAS-017",
+    "PLOT2-007"
+  ],
+  "files": [
+    {
+      "path": "artifacts/exclusions.xml",
+      "bytes": 14516,
+      "sha256": "51e213f51309f26c518cafa50feb58d47780038bc1757ce6c479734aa3ae36ad"
+    },
+    {
+      "path": "artifacts/native-polynomial-solve/ReferenceResults.json",
+      "bytes": 159268,
+      "sha256": "6e0dceb7c79bbd4403a7549261631d098532cb36deee9943f685041e58bceada"
+    },
+    {
+      "path": "artifacts/polynomial-exclusions/ReferenceResults.json",
+      "bytes": 238918,
+      "sha256": "0ef4d2fadc3a764efef4fad3e250ceeb1345a37f8ed22c078dbe042789548e9e"
+    },
+    {
+      "path": "logs/exclusions-clean.log",
+      "bytes": 86073,
+      "sha256": "a267ac7d3cf0197089bc3c8d71c18f979b1189e24f4ea947ea641a7545b7d037"
+    }
+  ],
+  "archive": {
+    "path": "Docs/Evidence/Cloud-PolynomialExclusions.zip",
+    "sha256": "1e1055a61d05a5ab232e230dd58a8f76baf956131fd67619b46157780f2b636b",
+    "bytes": 36727
+  }
+}

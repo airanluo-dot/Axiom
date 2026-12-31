@@ -838,3 +838,13 @@ the one-based index of an active 2D graph, then returns the same report. The
 [editable example](../Examples/ParabolaAndLine.axiom) and
 [student workflow](StudentPlotWorkflow.md) cover the typed inputs. Shortcuts
 discovery and physical interaction require separate Mac checks.
+
+### Exclusions in equation reports
+
+`solve` and `explain.solve` now include `exactExcludedPoints` when exact
+rational or quadratic excluded inputs can be listed. `excludedPoints` holds
+their display coordinates and any bracketed numerical estimates. Distinct
+inputs can project to the same coordinate. `exclusionsAreComplete` describes
+the original domain enumeration separately from `isComplete` for the solution
+set. Older reports may omit both fields. See
+[PolynomialExclusions.md](PolynomialExclusions.md).

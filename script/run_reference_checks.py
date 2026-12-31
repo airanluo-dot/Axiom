@@ -36,6 +36,7 @@ SUITES = (
     'test_complex_arithmetic_reference.py',
     'test_polynomial_factor_reference.py',
     'test_native_polynomial_solve_reference.py',
+    'test_polynomial_exclusions_reference.py',
     'test_list_control_reference.py',
     'test_conditional_component_shapes.py',
     'test_nested_control_shapes.py',

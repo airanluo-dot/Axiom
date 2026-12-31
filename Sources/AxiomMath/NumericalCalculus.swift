@@ -17,6 +17,12 @@ public struct EquationSolution: Codable, Sendable, Equatable {
     public var roots: [Double]
     public var exactRoots: [String]
     public var excludedPoints: [Double]
+    /// The exact subset of excludedPoints. Distinct values can share a
+    /// display coordinate. Nil when decoding reports from older versions.
+    public var exactExcludedPoints: [String]?
+    /// Whether all original rational-domain exclusions in this interval were
+    /// resolved. Separate from completeness of the accepted solution set.
+    public var exclusionsAreComplete: Bool?
     public var method: String
     public var notes: [String]
     /// True only when the implemented algebraic method establishes all real solutions in the requested interval.
@@ -251,28 +257,30 @@ extension MathEngine {
             return abs(a - b) / max(1, abs(a), abs(b)) <= tolerance * 10
         }
 
-        var excluded = try excludedRoots(lhs, variable: variable, interval: interval, tolerance: tolerance)
-            + excludedRoots(rhs, variable: variable, interval: interval, tolerance: tolerance)
-        excluded = uniqueRoots(excluded, tolerance: tolerance)
-        var algebraicForm = try rationalPolynomial(residual, variable: variable)
+        let originalForm = try rationalPolynomial(residual, variable: variable)
+        var algebraicForm = originalForm
         if algebraicForm == nil, let simplified = try solverAttempt({ try simplify(residual) }) {
             algebraicForm = try rationalPolynomial(simplified, variable: variable)
         }
+        var domainPolynomials = try denominatorPolynomials(lhs, variable: variable)
+            + denominatorPolynomials(rhs, variable: variable)
+        if let form = algebraicForm { domainPolynomials.append(form.denominator) }
+        let exclusions = try polynomialExclusions(domainPolynomials, variable: variable, interval: interval,
+            tolerance: tolerance, originalFormKnown: originalForm != nil)
         if let form = algebraicForm {
             if form.denominator.isZero {
                 record?(.emptyOriginalDomain)
-                return EquationSolution(status: .none, roots: [], excludedPoints: excluded, method: "exact rational polynomial",
+                return EquationSolution(status: .none, roots: [], method: "exact rational polynomial",
                     notes: ["The equation is undefined for every value of the variable."], isComplete: true)
             }
-            excluded = uniqueRoots(excluded + (try polynomialRoots(form.denominator, interval: interval, tolerance: tolerance)), tolerance: tolerance)
             record?(.rationalForm(numerator: form.numerator, denominator: form.denominator))
             if form.numerator.isZero {
                 record?(.remainder(form.numerator))
-                return EquationSolution(status: .identity, roots: [], excludedPoints: excluded, method: "exact rational polynomial identity",
-                    notes: ["Every value in the requested interval where the original equation is defined is a solution.", "Excluded points are retained from the original denominators."], isComplete: true)
+                return exclusions.attaching(to: EquationSolution(status: .identity, roots: [], method: "exact rational polynomial identity",
+                    notes: ["Every value in the requested interval where the original equation is defined is a solution."],
+                    isComplete: exclusions.complete))
             }
             var allowedNumerator = form.numerator
-            let domainPolynomials = try denominatorPolynomials(lhs, variable: variable) + denominatorPolynomials(rhs, variable: variable) + [form.denominator]
             if domainPolynomials.allSatisfy({ $0.degree == 0 && !$0.isZero }),
                try polynomial(lhs, variable: variable) != nil,
                try polynomial(rhs, variable: variable) != nil {
@@ -411,8 +419,8 @@ extension MathEngine {
                 notes.append("A higher-degree factor branch remains unresolved by the implemented algebraic root methods. Its roots are numerical approximations unless separately verified exactly; completeness is not established for the whole equation.")
             }
             if unverifiedCandidate { notes.append("Some algebraic candidates could not be verified at the available numerical precision. This is not a proof that those roots do not exist, and completeness is not claimed.") }
-            return EquationSolution(status: status, roots: roots, exactRoots: exact, excludedPoints: excluded,
-                method: "rational polynomial isolation with original-domain validation", notes: notes, isComplete: complete)
+            return exclusions.attaching(to: EquationSolution(status: status, roots: roots, exactRoots: exact,
+                method: "rational polynomial isolation with original-domain validation", notes: notes, isComplete: complete))
         }
         if polynomialOnly {
             throw MathError.unsupported("Equation derivations require a recognized exact rational-polynomial equation; no verified algebraic trace is available for this form")
@@ -436,47 +444,36 @@ extension MathEngine {
             beforePrevious = previous; previous = (x, y)
         }
         if unresolvedZeroRegion {
-            return EquationSolution(status: .undetermined, roots: [], excludedPoints: excluded, method: "numerical zero-region detection",
-                notes: ["The residual vanishes at neighboring sample points. This may indicate a continuum of solutions, an identity, or numerical cancellation; a finite solution list is not established."], isComplete: false)
+            return exclusions.attaching(to: EquationSolution(status: .undetermined, roots: [], method: "numerical zero-region detection",
+                notes: ["The residual vanishes at neighboring sample points. This may indicate a continuum of solutions, an identity, or numerical cancellation; a finite solution list is not established."], isComplete: false))
         }
         roots = uniqueRoots(try roots.filter { try valid($0) }, tolerance: tolerance)
-        return EquationSolution(status: roots.isEmpty ? .undetermined : .finite, roots: roots, excludedPoints: excluded,
+        return exclusions.attaching(to: EquationSolution(status: roots.isEmpty ? .undetermined : .finite, roots: roots,
             method: "sampled brackets and safeguarded Newton with original-domain validation",
-            notes: ["The search is limited to the requested interval; completeness is not established.", roots.isEmpty ? "No root was confirmed. This does not prove that no solution exists." : "Every returned root was checked in the original equation."], isComplete: false)
+            notes: ["The search is limited to the requested interval; completeness is not established.", roots.isEmpty ? "No root was confirmed. This does not prove that no solution exists." : "Every returned root was checked in the original equation."], isComplete: false))
     }
 
-    private func excludedRoots(_ expression: MathExpression, variable: String, interval: ClosedRange<Double>, tolerance: Double) throws -> [Double] {
-        try Task.checkCancellation()
-        switch expression {
-        case .binary(let operation, let a, let b):
-            var roots = try excludedRoots(a, variable: variable, interval: interval, tolerance: tolerance) + excludedRoots(b, variable: variable, interval: interval, tolerance: tolerance)
-            let denominator: MathExpression?
-            if operation == "/" { denominator = b }
-            else if operation == "^", let power = try exactConstantRational(b, variable: variable), power <= 0 { denominator = a }
-            else { denominator = nil }
-            if let denominator, let form = try rationalPolynomial(denominator, variable: variable) { roots += try polynomialRoots(form.numerator, interval: interval, tolerance: tolerance) }
-            return roots
-        case .unary(_, let value): return try excludedRoots(value, variable: variable, interval: interval, tolerance: tolerance)
-        case .call(_, let arguments), .list(let arguments): return try arguments.flatMap { try excludedRoots($0, variable: variable, interval: interval, tolerance: tolerance) }
-        default: return []
+    /// Higher irreducible factors have no rational roots. A change in exact
+    /// sign at two dyadic sample coordinates witnesses a real exclusion
+    /// strictly between them. Approximate critical points only partition the
+    /// search. They cannot establish the completeness of the excluded set.
+    func bracketedExclusionCoordinates(_ polynomial: Polynomial, interval: ClosedRange<Double>, tolerance: Double) throws -> [Double] {
+        let critical = try polynomialRoots(polynomial.derivative, interval: interval, tolerance: tolerance)
+        let bounds = Array(Set([interval.lowerBound, interval.upperBound] + critical.filter { interval.contains($0) })).sorted()
+        func sign(_ x: Double) throws -> Double? {
+            try Task.checkCancellation()
+            let value = try polynomial.value(at: Rational(exactBinary64: x))
+            return value.isZero ? 0 : value < 0 ? -1 : 1
         }
-    }
-    private func denominatorPolynomials(_ expression: MathExpression, variable: String) throws -> [Polynomial] {
-        try Task.checkCancellation()
-        switch expression {
-        case .binary(let operation, let a, let b):
-            var conditions = try denominatorPolynomials(a, variable: variable) + denominatorPolynomials(b, variable: variable)
-            let excluded: MathExpression?
-            if operation == "/" { excluded = b }
-            else if operation == "^", let power = try exactConstantRational(b, variable: variable), power <= 0 { excluded = a }
-            else { excluded = nil }
-            if let excluded, let form = try rationalPolynomial(excluded, variable: variable) { conditions.append(form.numerator) }
-            return conditions
-        case .unary(_, let child): return try denominatorPolynomials(child, variable: variable)
-        case .call(_, let arguments), .list(let arguments): return try arguments.flatMap { try denominatorPolynomials($0, variable: variable) }
-        default: return []
+        var results: [Double] = []
+        for (a, b) in zip(bounds, bounds.dropFirst()) {
+            if let root = try bisect(lower: a, upper: b, tolerance: min(tolerance, Double.ulpOfOne), function: sign), root != 0 {
+                results.append(root)
+            }
         }
+        return results
     }
+
     private func polynomialRoots(_ polynomial: Polynomial, interval: ClosedRange<Double>, tolerance: Double) throws -> [Double] {
         try Task.checkCancellation()
         if polynomial.degree == 0 { return [] }
@@ -530,7 +527,7 @@ extension MathEngine {
         func f(_ x: Double) -> Double? { let value = polynomial.value(at: x); return value.isFinite ? value : nil }
         var roots: [Double] = []
         for x in bounds {
-            let exactX = try Rational(decimal: String(x))
+            let exactX = try Rational(exactBinary64: x)
             if polynomial.value(at: exactX).isZero { roots.append(x) }
         }
         for index in 0..<(bounds.count - 1) {
@@ -558,8 +555,8 @@ private func uniqueRoots(_ values: [Double], tolerance: Double) -> [Double] {
     return result
 }
 
-private func representableRoot(_ value: Rational) throws -> Double {
-    let root = value.doubleValue
+func representableRoot(_ value: Rational) throws -> Double {
+    let root = try value.binary64()
     guard root.isFinite, root != 0 || value.isZero else { throw MathError.resourceLimit("A real root is outside binary64 range; retain the exact equation or use decimal arithmetic") }
     return root
 }
@@ -568,7 +565,7 @@ private func representableRoot(_ value: Rational) throws -> Double {
 /// rational endpoint. Callers provide a nonzero a, positive discriminant and
 /// radicalSign of ±1. Sign classification happens before squaring, so no
 /// inequality is lost when the radical term or the denominator is negative.
-private func compareQuadraticRoot(a: Rational, b: Rational, discriminant: Rational,
+func compareQuadraticRoot(a: Rational, b: Rational, discriminant: Rational,
                                   radicalSign: Int, to endpoint: Rational) throws -> Int {
     try Task.checkCancellation()
     let shiftedEndpoint = Rational(2) * a * endpoint + b

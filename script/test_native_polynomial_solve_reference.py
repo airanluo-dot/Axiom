@@ -113,21 +113,25 @@ def check(case, output, error):
     return issues
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
+def main(*, fixture_path=FIXTURE, default_output=ROOT / 'artifacts/native-polynomial-solve/ReferenceResults.json',
+         check_case=check, entry_point=Path(__file__), scope=__doc__):
+    parser = argparse.ArgumentParser(description=scope)
     parser.add_argument('--binary-dir', type=Path, default=ROOT / '.build/debug')
-    parser.add_argument('--output', type=Path, default=ROOT / 'artifacts/native-polynomial-solve/ReferenceResults.json')
+    parser.add_argument('--output', type=Path, default=default_output)
     parser.add_argument('--baseline', action='store_true')
     parser.add_argument('--binary-source-root', type=Path)
     args = parser.parse_args(); binary = args.binary_dir.resolve()
-    cases = json.loads(FIXTURE.read_text())['cases']
+    cases = json.loads(fixture_path.read_text())['cases']
+    if not cases or len({case['id'] for case in cases}) != len(cases):
+        raise ValueError('Empty reference suite or duplicate case IDs')
     receipt = {'schemaVersion': 1, 'startedAt': datetime.now(timezone.utc).isoformat(), 'sourceCommit': git_metadata('rev-parse', 'HEAD'),
                'sourceFingerprint': source_fingerprint(), 'worktreeChanges': git_metadata('status', '--porcelain').splitlines(),
                'system': platform.system(), 'architecture': platform.machine(), 'baselineOnly': args.baseline, 'swiftWasRun': False,
-               'fixtureSHA256': digest(FIXTURE), 'scriptSHA256': digest(Path(__file__)), 'caseCount': len(cases),
+               'fixture': str(fixture_path.relative_to(ROOT)), 'entryPointSHA256': digest(entry_point),
+               'fixtureSHA256': digest(fixture_path), 'scriptSHA256': digest(Path(__file__)), 'caseCount': len(cases),
                'binarySHA256': {name: digest(binary / name) for name in ('axiom', 'axiom-mcp')},
                'adjacentResourceSHA256': adjacent_resources(binary), 'transcripts': {}, 'results': [], 'verificationIssues': [],
-               'scope': 'Actual fixed real-polynomial solve results, exact rational/surd identities and conservative completeness; not full algebra/UI acceptance.'}
+               'scope': scope + ' Neither full algebra nor UI acceptance is established.'}
     if args.binary_source_root:
         source = args.binary_source_root.resolve()
         receipt['separatelyInspectedBinarySource'] = {'path': str(source),
@@ -147,7 +151,7 @@ def main():
             context.prec = 140
             for case in cases:
                 cr, co, ce, ci = cli[case['id']]; mr, mo, me, mi = mcp[case['id']]
-                ci += check(case, co, ce); mi += check(case, mo, me)
+                ci += check_case(case, co, ce); mi += check_case(case, mo, me)
                 if co != mo or ce != me: mi.append('CLI/MCP results differ')
                 receipt['results'].append({'id': case['id'], 'request': case['request'], 'expected': case['expected'],
                                            'CLI': {'passed': not ci, 'issues': ci, 'reply': cr},
@@ -156,7 +160,8 @@ def main():
         receipt['verificationIssues'].append(str(failure))
     receipt['sourceFingerprintAfter'] = source_fingerprint()
     if receipt['sourceFingerprintAfter'] != receipt['sourceFingerprint']: receipt['verificationIssues'].append('Source changed during verification')
-    if digest(FIXTURE) != receipt['fixtureSHA256'] or digest(Path(__file__)) != receipt['scriptSHA256']:
+    if (digest(fixture_path) != receipt['fixtureSHA256'] or digest(Path(__file__)) != receipt['scriptSHA256']
+            or digest(entry_point) != receipt['entryPointSHA256']):
         receipt['verificationIssues'].append('Fixed references or checker changed during verification')
     if {name: digest(binary / name) for name in ('axiom', 'axiom-mcp')} != receipt['binarySHA256']:
         receipt['verificationIssues'].append('An actual executable changed during verification')
