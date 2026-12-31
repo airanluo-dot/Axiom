@@ -1,0 +1,113 @@
+{
+  "schemaVersion": 1,
+  "caseCount": 18,
+  "historical": {
+    "sourceCommit": "cf7055b9a7508e4525a9e67a3d2898412623a8be",
+    "sourcePath": "Examples/PreCalculus.axiom",
+    "gitBlob": "a725918150873df355af819fdec49de243fafa1d",
+    "bytes": 1864,
+    "fixturePath": "Docs/ValidationCases/DocumentCompatibility/PreCalculus-cf7055b.axiom"
+  },
+  "reference": "Original committed schema-1 document bytes and declared version identity. Future/invalid headers are new diagnostic controls, not claimed historical formats or invented migrations.",
+  "cases": [
+    {
+      "id": "historical-open",
+      "kind": "legacy-open"
+    },
+    {
+      "id": "historical-save-copy",
+      "kind": "legacy-save"
+    },
+    {
+      "id": "historical-json-roundtrip",
+      "kind": "legacy-roundtrip",
+      "format": "json"
+    },
+    {
+      "id": "historical-markdown-roundtrip",
+      "kind": "legacy-roundtrip",
+      "format": "markdown"
+    },
+    {
+      "id": "future-minimal-open",
+      "kind": "unsupported",
+      "version": 2,
+      "route": "open"
+    },
+    {
+      "id": "future-minimal-inline",
+      "kind": "unsupported",
+      "version": 2,
+      "route": "inline"
+    },
+    {
+      "id": "future-minimal-import",
+      "kind": "unsupported",
+      "version": 2,
+      "route": "import"
+    },
+    {
+      "id": "future-minimal-save-new",
+      "kind": "unsupported",
+      "version": 2,
+      "route": "save-new"
+    },
+    {
+      "id": "future-existing-destination",
+      "kind": "unsupported",
+      "version": 2,
+      "route": "save-existing"
+    },
+    {
+      "id": "future-changed-block-shape",
+      "kind": "unsupported",
+      "version": 99,
+      "route": "changed-shape"
+    },
+    {
+      "id": "unsupported-zero-version",
+      "kind": "unsupported",
+      "version": 0,
+      "route": "open"
+    },
+    {
+      "id": "unsupported-negative-version",
+      "kind": "unsupported",
+      "version": -1,
+      "route": "open"
+    },
+    {
+      "id": "missing-schema-version",
+      "kind": "invalid-header",
+      "missing": true
+    },
+    {
+      "id": "string-schema-version",
+      "kind": "invalid-header",
+      "value": "2"
+    },
+    {
+      "id": "fractional-schema-version",
+      "kind": "invalid-header",
+      "value": 1.5
+    },
+    {
+      "id": "boolean-schema-version",
+      "kind": "invalid-header",
+      "value": true
+    },
+    {
+      "id": "null-schema-version",
+      "kind": "invalid-header",
+      "value": null
+    },
+    {
+      "id": "current-schema-unknown-field",
+      "kind": "unknown-field"
+    }
+  ],
+  "limitations": [
+    "No schema other than the actually implemented schema 1 is converted.",
+    "Native document open panels, Finder and physical acceptance remain independent."
+  ]
+}

@@ -83,6 +83,7 @@ SUITES = (
     'test_document_list_reference.py',
     'test_statistical_plot_persistence_reference.py',
     'test_document_file_reference.py',
+    'test_document_compatibility_reference.py',
     'test_student_workflow.py',
 )
 

@@ -7,12 +7,36 @@ import Glibc
 
 /// The same JSON codec and version validation are used by the app, CLI and MCP.
 public enum DocumentCodec {
+    // Inspect the header on the original decoder, before requiring any
+    // version-specific fields. An unknown schema may change the entire body.
+    private struct VersionedWorkspace: Decodable {
+        private enum Header: String, CodingKey { case schemaVersion }
+        let document: WorkspaceDocument
+
+        init(from decoder: Decoder) throws {
+            try Task.checkCancellation()
+            let header = try decoder.container(keyedBy: Header.self)
+            let version: Int
+            do { version = try header.decode(Int.self, forKey: .schemaVersion) }
+            catch is CancellationError { throw CancellationError() }
+            // Foundation can report a nonintegral JSON number with its
+            // internal conversion error before creating a DecodingError.
+            // Confine this mapping to the Int header read, never the body.
+            catch { throw DocumentError.invalidVersionHeader }
+            guard version == WorkspaceDocument.currentSchemaVersion else {
+                throw DocumentError.unsupportedVersion(version)
+            }
+            document = try WorkspaceDocument(from: decoder)
+        }
+    }
+
     public static func encode(_ document: WorkspaceDocument) throws -> Data {
         let encoder = JSONEncoder(); encoder.outputFormatting = [.prettyPrinted, .sortedKeys, .withoutEscapingSlashes]
         return try encoder.encode(document.validated())
     }
     public static func decode(_ data: Data) throws -> WorkspaceDocument {
-        let document = try JSONDecoder().decode(WorkspaceDocument.self, from: data).validated()
+        try Task.checkCancellation()
+        let document = try JSONDecoder().decode(VersionedWorkspace.self, from: data).document.validated()
         // Inspect original keys after the existing type/version/value checks;
         // re-encoding the decoded value would already have discarded them.
         try WorkspaceDocumentFields.check(data)

@@ -85,6 +85,8 @@ public struct WorkspaceSettings: Codable, Equatable, Sendable {
     }
 }
 public struct WorkspaceDocument: Codable, Identifiable, Equatable, Sendable {
+    /// Independent of the application build and marketing version.
+    public static let currentSchemaVersion = 1
     public var schemaVersion: Int
     public var id: UUID
     public var title: String
@@ -94,12 +96,12 @@ public struct WorkspaceDocument: Codable, Identifiable, Equatable, Sendable {
     public var variables: [String: Double]
     public var settings: WorkspaceSettings
     public var actionState: ActionExecutionState?
-    public init(schemaVersion: Int = 1, id: UUID = UUID(), title: String = "Untitled", revision: UUID = UUID(), mode: WorkspaceMode = .learning, blocks: [MathBlock] = [], variables: [String: Double] = [:], settings: WorkspaceSettings = .init(), actionState: ActionExecutionState? = nil) {
+    public init(schemaVersion: Int = WorkspaceDocument.currentSchemaVersion, id: UUID = UUID(), title: String = "Untitled", revision: UUID = UUID(), mode: WorkspaceMode = .learning, blocks: [MathBlock] = [], variables: [String: Double] = [:], settings: WorkspaceSettings = .init(), actionState: ActionExecutionState? = nil) {
         self.schemaVersion = schemaVersion; self.id = id; self.title = title; self.revision = revision; self.mode = mode; self.blocks = blocks; self.variables = variables; self.settings = settings
         self.actionState = actionState
     }
     public func validated() throws -> Self {
-        guard schemaVersion == 1 else { throw DocumentError.unsupportedVersion(schemaVersion) }
+        guard schemaVersion == Self.currentSchemaVersion else { throw DocumentError.unsupportedVersion(schemaVersion) }
         _ = try actionState?.validated()
         _ = try settings.camera3D?.validated()
         guard Set(blocks.map(\.id)).count == blocks.count else { throw DocumentError.invalid("Block identifiers must be unique") }
@@ -140,11 +142,17 @@ public struct WorkspaceDocument: Codable, Identifiable, Equatable, Sendable {
     }
 }
 public enum DocumentError: Error, LocalizedError, Sendable {
+    case invalidVersionHeader
     case invalid(String), unsupportedVersion(Int), conflict(expected: UUID, actual: UUID), exists(String), missing(String)
     public var errorDescription: String? {
         switch self {
         case .invalid(let message): return message
-        case .unsupportedVersion(let version): return "Document schema \(version) is newer than this reader supports"
+        case .invalidVersionHeader: return "A workspace must declare an integer schemaVersion."
+        case .unsupportedVersion(let version):
+            if version > WorkspaceDocument.currentSchemaVersion {
+                return "Document schema \(version) is newer than this reader supports"
+            }
+            return "Document schema \(version) is unsupported. The first Axiom workspace schema is 1."
         case .conflict(let expected, let actual): return "External changes detected; expected revision \(expected), found \(actual). Reload before saving."
         case .exists(let path): return "A file already exists at \(path)"
         case .missing(let path): return "No document exists at \(path)"

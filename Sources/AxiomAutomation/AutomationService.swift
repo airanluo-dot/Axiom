@@ -77,7 +77,7 @@ public struct AutomationService: Sendable {
             let importerDetails: [JSONValue] = importers.values.sorted { $0.identifier < $1.identifier }.map { .object(["identifier": .string($0.identifier), "extensions": .array($0.supportedExtensions.sorted().map(JSONValue.string))]) }
             return .object([
                 "version": .string(ReleaseVersion.current.semver),
-                "documentSchema": .number(1), "offline": .bool(true),
+                "documentSchema": .number(Double(WorkspaceDocument.currentSchemaVersion)), "offline": .bool(true),
                 "tools": try .from(toolDescriptors), "importers": .array(importerDetails),
                 "mathFunctions": try .from(engine([:]).functionNames.sorted()),
                 "nativeMath": try .from(NativeMathBackendInfo.current),
@@ -279,6 +279,19 @@ public struct AutomationService: Sendable {
         return result
     }
     public static func errorValue(_ error: Error) -> JSONValue {
+        if let failure = error as? DocumentError {
+            switch failure {
+            case .unsupportedVersion(let actual):
+                return .object(["code": .string("unsupported_document_version"),
+                                "message": .string(failure.localizedDescription),
+                                "foundVersion": .string(String(actual)),
+                                "supportedVersion": .number(Double(WorkspaceDocument.currentSchemaVersion))])
+            case .invalidVersionHeader:
+                return .object(["code": .string("invalid_document_version"),
+                                "message": .string(failure.localizedDescription), "field": .string("schemaVersion")])
+            default: break
+            }
+        }
         if let failure = error as? AutomationError, case .exclusiveArguments(let names) = failure {
             return .object(["code": .string("invalid_argument"), "message": .string(failure.localizedDescription),
                             "arguments": .array(names.map(JSONValue.string))])
