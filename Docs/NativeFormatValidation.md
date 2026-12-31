@@ -66,7 +66,9 @@ The self-test has 13 synthetic verifier controls: three valid observations and t
 
 The same focused job reads the existing Cloud-FileRoundtrips archive, validates its fixed SHA256/size and every manifest entry, and recomputes its recorded before/after counts. This replays saved evidence; it does not rerun the Swift tests or upgrade the historical source result into a current-source result.
 
-At creation of this checkpoint, the new inspector has not been compiled or executed on macOS. Swift SDK compatibility, native color conversion/orientation, real PDF selectable-text preservation, all 12 product flows, and physical acceptance remain pending. Actual focused verifier/reader CI results must be recorded separately after the job runs.
+The actual focused Ubuntu run [52931992318](https://github.com/airanluo-dot/Axiom/actions/runs/52931992318), job 163876853932, succeeded for source **221f2703d953f3af3c7be5cf8fc3d37f0642f422**. Python syntax compilation and all **13 verifier controls** passed. Normal mode on actual Linux exited **1**, recorded zero product cases, and explicitly required macOS. The separate archive readback checked all **186 manifest entries**, the 38/60 failing and 60/60 passing case inventories, the saved 82 + 1 xUnit cases and byte-identical original input/checker. These are newly executed checker and historical-evidence-readback results; no product Swift tests were rerun by this job. The [parsed actual stdout](Evidence/NativeFormatVerifier-221f2703.json) and [complete original job log](Evidence/NativeFormatVerifier-221f2703.log) are preserved. Artifact 18316640018 is 2678 bytes, SHA256 `0e8e85cc875951a9487e42285a907727b43e6b57c199fd25d202ae3ac2fc950f`.
+
+The new inspector has still not been compiled or executed on macOS. Swift SDK compatibility, native color conversion/orientation, real PDF selectable-text preservation, all 12 product flows, and physical acceptance remain pending.
 
 ## Integration by the coordinating thread
 
