@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<testsuites>
+<testsuite name="TestResults" errors="0" tests="10" failures="6" time="0.480585438">
+<testcase classname="AxiomGeometryTests.GeneralConicIntersectionTests" name="testCubicCoordinatesKeepTheExactRationalIntersection" time="0.046098593">
+<failure message="failure"></failure>
+</testcase>
+<testcase classname="AxiomGeometryTests.GeneralConicIntersectionTests" name="testDirectStoredBinary64CoefficientsRetainTheSameFourPoints" time="0.046074088">
+</testcase>
+<testcase classname="AxiomGeometryTests.GeneralConicIntersectionTests" name="testCancellationPrecedesTheNewAlgebraicBackend" time="0.046103372">
+</testcase>
+<testcase classname="AxiomGeometryTests.GeneralConicIntersectionTests" name="testDistinctIrrationalPointsCannotCollapseIntoOneProjectedPoint" time="0.046014376">
+<failure message="failure"></failure>
+</testcase>
+<testcase classname="AxiomGeometryTests.GeneralConicIntersectionTests" name="testLooseDisplayToleranceCannotMergeExactAlgebraicIntersections" time="0.054489708">
+<failure message="failure"></failure>
+</testcase>
+<testcase classname="AxiomGeometryTests.GeneralConicIntersectionTests" name="testRepeatedTangenciesAndTheEmptyLocusRemainDistinct" time="0.05453725">
+</testcase>
+<testcase classname="AxiomGeometryTests.GeneralConicIntersectionTests" name="testOriginalNonconcentricEllipsesRetainFourPointsAndTinyTransverseCoordinates" time="0.054483583">
+<failure message="failure"></failure>
+</testcase>
+<testcase classname="AxiomGeometryTests.GeneralConicIntersectionTests" name="testRequiredNonzeroCoordinateCannotBeSilentlyProjectedToZero" time="0.054457602">
+<failure message="failure"></failure>
+</testcase>
+<testcase classname="AxiomGeometryTests.GeneralConicIntersectionTests" name="testTwoNoncircularCrossTermConicsRetainTheirFourOriginalIntersections" time="0.035692571">
+<failure message="failure"></failure>
+</testcase>
+<testcase classname="AxiomGeometryTests.GeneralConicIntersectionTests" name="testStoredDocumentReopensBeforeUsingTheSharedIntersectionKernel" time="0.042634295">
+</testcase>
+</testsuite>
+</testsuites>

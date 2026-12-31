@@ -1,0 +1,1851 @@
+{
+  "schemaVersion": 1,
+  "startedAt": "2026-12-31T17:04:54.152541+00:00",
+  "sourceCommit": "b3d639516ac01bfeafb55cb58d39a910de2c4a2f",
+  "sourceFingerprint": "b7071d78675b8b7edd194e25513c0bac981cc808e736f2f59d6ac027887ac339",
+  "worktreeChanges": [],
+  "system": "Linux",
+  "architecture": "x86_64",
+  "baselineOnly": false,
+  "swiftWasRun": false,
+  "fixture": "Docs/ValidationCases/GeneralConicIntersections.json",
+  "entryPointSHA256": "8fa688b26c67f3ec0f0dd9f45bae7b0a590a6eb181ff1a340e5a1a5fda55682e",
+  "fixtureSHA256": "e967cb63b824a965746b7031716ad3efa36f1b1c3cdc34fb147c30061106ad9c",
+  "scriptSHA256": "388437fafbf26e068e2a4e22a5b91fb093792fe0b4795053e3ab1969b36ceee9",
+  "caseCount": 20,
+  "binarySHA256": {
+    "axiom": "54e9103e8a5795f51fc1b4e3f4c5f02026aab7691c5a3bcad93595a1bf665c83",
+    "axiom-mcp": "f1f075fdb388fb90b596f032d7c6fe81ffdd99ff638f1ee9d82840b7d6d2cebb"
+  },
+  "adjacentResourceSHA256": {
+    "Axiom_AxiomDocument.resources/function-plugin.schema.json": "a72a2b298e8de0329c8be5a479232ad7c3ddf2e5e159c4a00813c6562c0d9b32",
+    "Axiom_AxiomDocument.resources/geometry.schema.json": "c2cf45e02d93dfedb2e75f195f3920d266a1c790f08ca8fc411d00fa0d5f6637",
+    "Axiom_AxiomDocument.resources/plot-series.schema.json": "6d275f22b0542fd0d5043240153ce7fbdf817ffd0baf8d3c68a27d77337f7f87",
+    "Axiom_AxiomDocument.resources/strokes.schema.json": "cea241c32454bcd975734b93ce1d9ecf42466382c6016609e05a3e881e21183f",
+    "Axiom_AxiomDocument.resources/workspace.schema.json": "7b5c97489c199456e41fe463f97b9c8d01767fd71649977c22aa4c2eb75a896d",
+    "Axiom_AxiomVersion.resources/Version.json": "ac2a662306b3e3a48f6ab57e41a8bebac86d5b36c96aa7fbcc378b98c9c5f306"
+  },
+  "transcripts": {
+    "version": {
+      "command": [
+        "/__w/Axiom/Axiom/.build/x86_64-unknown-linux-gnu/debug/axiom",
+        "--version"
+      ],
+      "stdin": null,
+      "startedAt": "2026-12-31T17:04:55.367529+00:00",
+      "exitCode": 0,
+      "stdout": "{\"build\":\"76\",\"displayName\":\"Axiom 0.1.0 Beta 1\",\"version\":\"0.1.0-beta.1\"}\n",
+      "stderr": "",
+      "finishedAt": "2026-12-31T17:04:55.379796+00:00",
+      "elapsedMilliseconds": 12.2612879999906
+    },
+    "CLI": {
+      "command": [
+        "/__w/Axiom/Axiom/.build/x86_64-unknown-linux-gnu/debug/axiom",
+        "serve"
+      ],
+      "stdin": "{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"intersections(circle((0,0),1),conic(1,0,2,1/2,0,-3/2-1e-40))\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"intersections(conic(1,0,2,1/2,0,-3/2-1e-40),circle((0,0),1))\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"intersections(circle((0,0),1),conic(1,0,2,1/2,0,-3/2-(-1e-40)))\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"intersections(circle((0,0),1),conic(1,0,2,1/2,0,-3/2))\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"intersections(circle((0,0),1),conic(1,0,2,1/2,0,-33/16))\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"intersections(circle((0,0),1),conic(1,0,2,1/2,0,-17/8))\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"intersections(circle((0,0),1),conic(1,0,2,1/2,0,-13/8))\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"intersections(conic(1,0,1,0,0,-1),conic(41/25,-24/25,34/25,3/10,2/5,-150000000000000000001/100000000000000000000))\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"intersections(conic(1,-2,2,0,0,-1),conic(1,-2,3,1/2,-1/2,-15000000000000000000000000000000000000001/10000000000000000000000000000000000000000))\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"intersections(conic(1,-2,3,1/2,-1/2,-15000000000000000000000000000000000000001/10000000000000000000000000000000000000000),conic(1,-2,2,0,0,-1))\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"intersections(conic(-2,0,-2,0,0,2),conic(-287/25,168/25,-238/25,-21/10,-14/5,1050000000000000000007/100000000000000000000))\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"intersections(conic(1,0,1,-6,4,12),conic(1,0,2,-11/2,8,1399999999999999999999/100000000000000000000))\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"intersections(circle((0,0),1),conic(1,1,2,1,1,-2))\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"intersections(conic(1,1,2,1,1,-2),circle((0,0),1))\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"intersections(conic(1,0,1,0,0,-1),conic(41/25,-24/25,34/25,3/10,2/5,-15000000000000000000000000000000000000001/10000000000000000000000000000000000000000))\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"intersections(circle((0,0),1),conic(1,0,2,1/2,0,-150000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001/100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000))\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"intersections(conic(1/129268024285244029202859506754679807841776410678861936128521381710098620555471563572788805646091653854754871843687592077976478236601963684380352609545793132482523509469203984367000791001558608427184230553536270273107168874570479024647352377353904681882326583408145220171550303566164263234430209596495721542087657333558673369682739899146258277979424704141305288232311222637324104770833841256601034371456708466903774414873847429430393404609206583617614790452933148924908502738843280838900628406907725293878714170322626791740183989073411994552862100665557749342174408541732918418581273914419808592774223414444238384922624,0,1,0,0,-1),conic(1/129268024285244029202859506754679807841776410678861936128521381710098620555471563572788805646091653854754871843687592077976478236601963684380352609545793132482523509469203984367000791001558608427184230553536270273107168874570479024647352377353904681882326583408145220171550303566164263234430209596495721542087657333558673369682739899146258277979424704141305288232311222637324104770833841256601034371456708466903774414873847429430393404609206583617614790452933148924908502738843280838900628406907725293878714170322626791740183989073411994552862100665557749342174408541732918418581273914419808592774223414444238384922624,0,2,1/719077253944926363091722076315609893447190791576922629093720324630930703222003852530833909289630144084480455519485573430635159075257666489971389722557896497511071573699461941105208878404984376477812331808340023075352602729369851525895652442163308948653402042738345192959788983753918865219341425318496896548864,0,-13/8))\"}}\n{\"operation\": \"geometry\", \"arguments\": {\"op\": \"conicIntersections\", \"first\": {\"quadratic\": {\"a\": 1, \"b\": 0, \"c\": 1, \"d\": 0, \"e\": 0, \"f\": -1}}, \"second\": {\"quadratic\": {\"a\": 1, \"b\": 0, \"c\": 2, \"d\": 0.5, \"e\": 0, \"f\": -1.5000000000009095}}, \"tolerance\": 1e-10}}\n{\"operation\": \"geometry\", \"arguments\": {\"op\": \"conicIntersections\", \"first\": {\"quadratic\": {\"a\": 1, \"b\": 0, \"c\": 1, \"d\": 0, \"e\": 0, \"f\": -1}}, \"second\": {\"quadratic\": {\"a\": 1, \"b\": 0, \"c\": 2, \"d\": 0.5, \"e\": 0, \"f\": -1.5000000000009095}}, \"tolerance\": 0.1}}\n{\"operation\": \"geometry\", \"arguments\": {\"op\": \"typedIntersections\", \"geometry\": {\"nodes\": [{\"id\": \"first\", \"construction\": {\"conic\": {\"_0\": {\"quadratic\": {\"a\": 1, \"b\": 0, \"c\": 1, \"d\": 0, \"e\": 0, \"f\": -1}}}}}, {\"id\": \"second\", \"construction\": {\"conic\": {\"_0\": {\"quadratic\": {\"a\": 1, \"b\": 0, \"c\": 2, \"d\": 0.5, \"e\": 0, \"f\": -1.5000000000009095}}}}}], \"constraints\": []}, \"firstID\": \"first\", \"secondID\": \"second\"}}\n",
+      "startedAt": "2026-12-31T17:04:55.380160+00:00",
+      "exitCode": 0,
+      "stdout": "{\"error\":{\"code\":\"non_convergence\",\"message\":\"The general conic's exact coefficient ratios cannot be represented by the numerical intersection backend; no coincident, empty, or finite result was inferred from rounded coefficients.\"},\"ok\":false}\n{\"error\":{\"code\":\"non_convergence\",\"message\":\"The general conic's exact coefficient ratios cannot be represented by the numerical intersection backend; no coincident, empty, or finite result was inferred from rounded coefficients.\"},\"ok\":false}\n{\"error\":{\"code\":\"non_convergence\",\"message\":\"The general conic's exact coefficient ratios cannot be represented by the numerical intersection backend; no coincident, empty, or finite result was inferred from rounded coefficients.\"},\"ok\":false}\n{\"ok\":true,\"result\":{\"exact\":false,\"text\":\"[(-1/2, -0.866025403784439), (-1/2, 0.866025403784439), (1, 0)]\",\"value\":{\"list\":{\"_0\":[{\"point\":{\"_0\":{\"coordinates\":[{\"exact\":{\"_0\":{\"denominator\":\"2\",\"numerator\":\"-1\"}}},{\"real\":{\"_0\":-0.8660254037844386}}]}}},{\"point\":{\"_0\":{\"coordinates\":[{\"exact\":{\"_0\":{\"denominator\":\"2\",\"numerator\":\"-1\"}}},{\"real\":{\"_0\":0.8660254037844386}}]}}},{\"point\":{\"_0\":{\"coordinates\":[{\"exact\":{\"_0\":{\"denominator\":\"1\",\"numerator\":\"1\"}}},{\"exact\":{\"_0\":{\"denominator\":\"1\",\"numerator\":\"0\"}}}]}}}]}}}}\n{\"ok\":true,\"result\":{\"exact\":false,\"text\":\"[(1/4, -0.968245836551854), (1/4, 0.968245836551854)]\",\"value\":{\"list\":{\"_0\":[{\"point\":{\"_0\":{\"coordinates\":[{\"exact\":{\"_0\":{\"denominator\":\"4\",\"numerator\":\"1\"}}},{\"real\":{\"_0\":-0.9682458365518543}}]}}},{\"point\":{\"_0\":{\"coordinates\":[{\"exact\":{\"_0\":{\"denominator\":\"4\",\"numerator\":\"1\"}}},{\"real\":{\"_0\":0.9682458365518543}}]}}}]}}}}\n{\"ok\":true,\"result\":{\"exact\":true,\"text\":\"[]\",\"value\":{\"list\":{\"_0\":[]}}}}\n{\"ok\":true,\"result\":{\"exact\":false,\"text\":\"[(-0.411437827766148, -0.911437827766148), (-0.411437827766148, 0.911437827766148), (0.911437827766148, -0.411437827766148), (0.911437827766148, 0.411437827766148)]\",\"value\":{\"list\":{\"_0\":[{\"point\":{\"_0\":{\"coordinates\":[{\"real\":{\"_0\":-0.4114378277661476}},{\"real\":{\"_0\":-0.9114378277661477}}]}}},{\"point\":{\"_0\":{\"coordinates\":[{\"real\":{\"_0\":-0.4114378277661476}},{\"real\":{\"_0\":0.9114378277661477}}]}}},{\"point\":{\"_0\":{\"coordinates\":[{\"real\":{\"_0\":0.9114378277661477}},{\"real\":{\"_0\":-0.4114378277661476}}]}}},{\"point\":{\"_0\":{\"coordinates\":[{\"real\":{\"_0\":0.9114378277661477}},{\"real\":{\"_0\":0.4114378277661476}}]}}}]}}}}\n{\"error\":{\"code\":\"non_convergence\",\"message\":\"The general conic's exact coefficient ratios cannot be represented by the numerical intersection backend; no coincident, empty, or finite result was inferred from rounded coefficients.\"},\"ok\":false}\n{\"error\":{\"code\":\"non_convergence\",\"message\":\"The general conic's exact coefficient ratios cannot be represented by the numerical intersection backend; no coincident, empty, or finite result was inferred from rounded coefficients.\"},\"ok\":false}\n{\"error\":{\"code\":\"non_convergence\",\"message\":\"The general conic's exact coefficient ratios cannot be represented by the numerical intersection backend; no coincident, empty, or finite result was inferred from rounded coefficients.\"},\"ok\":false}\n{\"error\":{\"code\":\"non_convergence\",\"message\":\"The general conic's exact coefficient ratios cannot be represented by the numerical intersection backend; no coincident, empty, or finite result was inferred from rounded coefficients.\"},\"ok\":false}\n{\"error\":{\"code\":\"non_convergence\",\"message\":\"The general conic's exact coefficient ratios cannot be represented by the numerical intersection backend; no coincident, empty, or finite result was inferred from rounded coefficients.\"},\"ok\":false}\n{\"ok\":true,\"result\":{\"exact\":false,\"text\":\"[(-0.396608252736092, 0.91798795954066), (1, -5.86912513484433E-28)]\",\"value\":{\"list\":{\"_0\":[{\"point\":{\"_0\":{\"coordinates\":[{\"real\":{\"_0\":-0.39660825273609224}},{\"real\":{\"_0\":0.9179879595406597}}]}}},{\"point\":{\"_0\":{\"coordinates\":[{\"real\":{\"_0\":1}},{\"real\":{\"_0\":-5.869125134844328e-28}}]}}}]}}}}\n{\"ok\":true,\"result\":{\"exact\":false,\"text\":\"[(-0.396608252736092, 0.91798795954066), (1, -5.86912513484433E-28)]\",\"value\":{\"list\":{\"_0\":[{\"point\":{\"_0\":{\"coordinates\":[{\"real\":{\"_0\":-0.39660825273609224}},{\"real\":{\"_0\":0.9179879595406597}}]}}},{\"point\":{\"_0\":{\"coordinates\":[{\"real\":{\"_0\":1}},{\"real\":{\"_0\":-5.869125134844328e-28}}]}}}]}}}}\n{\"error\":{\"code\":\"non_convergence\",\"message\":\"The general conic's exact coefficient ratios cannot be represented by the numerical intersection backend; no coincident, empty, or finite result was inferred from rounded coefficients.\"},\"ok\":false}\n{\"error\":{\"code\":\"non_convergence\",\"message\":\"The general conic's exact coefficient ratios cannot be represented by the numerical intersection backend; no coincident, empty, or finite result was inferred from rounded coefficients.\"},\"ok\":false}\n{\"error\":{\"code\":\"resource_limit\",\"message\":\"The real result overflows binary64\"},\"ok\":false}\n{\"ok\":true,\"result\":{\"maximumNormalizedResidual\":0,\"method\":\"Two coordinate resultants, derivative-isolated real roots, back-substitution and Newton refinement\",\"notes\":[\"Float64 numerical candidates validated against both conics; points closer than the requested tolerance may be unresolved. No symbolic completeness certificate is claimed.\"],\"points\":[{\"x\":-0.49999999999939365,\"y\":-0.8660254037847888},{\"x\":-0.49999999999939365,\"y\":0.8660254037847888},{\"x\":0.9999999999993936,\"y\":-1.1012587123220613e-06},{\"x\":0.9999999999993936,\"y\":1.1012587123220613e-06}],\"tolerance\":1e-10}}\n{\"ok\":true,\"result\":{\"maximumNormalizedResidual\":0,\"method\":\"Two coordinate resultants, derivative-isolated real roots, back-substitution and Newton refinement\",\"notes\":[\"Float64 numerical candidates validated against both conics; points closer than the requested tolerance may be unresolved. No symbolic completeness certificate is claimed.\"],\"points\":[{\"x\":-0.49999999999939365,\"y\":-0.8660254037847888},{\"x\":-0.49999999999939365,\"y\":0.8660254037847888},{\"x\":0.9999999999993936,\"y\":-1.1012587123220613e-06}],\"tolerance\":0.1}}\n{\"error\":{\"code\":\"operation_error\",\"message\":\"The operation could not be completed. The data is missing.\"},\"ok\":false}\n",
+      "stderr": "",
+      "finishedAt": "2026-12-31T17:04:55.514964+00:00",
+      "elapsedMilliseconds": 134.81226499993682
+    },
+    "MCP": {
+      "command": [
+        "/__w/Axiom/Axiom/.build/x86_64-unknown-linux-gnu/debug/axiom-mcp"
+      ],
+      "stdin": "{\"jsonrpc\": \"2.0\", \"id\": \"initialize\", \"method\": \"initialize\", \"params\": {\"protocolVersion\": \"2025-11-25\", \"capabilities\": {}, \"clientInfo\": {\"name\": \"axiom-factor-reference\", \"version\": \"1\"}}}\n{\"jsonrpc\": \"2.0\", \"method\": \"notifications/initialized\"}\n{\"jsonrpc\": \"2.0\", \"id\": \"nonconcentric-four-original\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"intersections(circle((0,0),1),conic(1,0,2,1/2,0,-3/2-1e-40))\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"nonconcentric-four-reversed\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"intersections(conic(1,0,2,1/2,0,-3/2-1e-40),circle((0,0),1))\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"nonconcentric-past-tangency-two\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"intersections(circle((0,0),1),conic(1,0,2,1/2,0,-3/2-(-1e-40)))\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"one-tangency-plus-two-transverse\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"intersections(circle((0,0),1),conic(1,0,2,1/2,0,-3/2))\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"two-tangencies\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"intersections(circle((0,0),1),conic(1,0,2,1/2,0,-33/16))\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"disjoint-nondegenerate-ellipses\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"intersections(circle((0,0),1),conic(1,0,2,1/2,0,-17/8))\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"ordinary-irreducible-quartic\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"intersections(circle((0,0),1),conic(1,0,2,1/2,0,-13/8))\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"rotated-cross-term-four\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"intersections(conic(1,0,1,0,0,-1),conic(41/25,-24/25,34/25,3/10,2/5,-150000000000000000001/100000000000000000000))\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"sheared-noncircular-pair-four\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"intersections(conic(1,-2,2,0,0,-1),conic(1,-2,3,1/2,-1/2,-15000000000000000000000000000000000000001/10000000000000000000000000000000000000000))\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"sheared-noncircular-pair-reversed\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"intersections(conic(1,-2,3,1/2,-1/2,-15000000000000000000000000000000000000001/10000000000000000000000000000000000000000),conic(1,-2,2,0,0,-1))\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"negative-equation-scales\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"intersections(conic(-2,0,-2,0,0,2),conic(-287/25,168/25,-238/25,-21/10,-14/5,1050000000000000000007/100000000000000000000))\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"translated-nonconcentric-four\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"intersections(conic(1,0,1,-6,4,12),conic(1,0,2,-11/2,8,1399999999999999999999/100000000000000000000))\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"mixed-rational-cubic\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"intersections(circle((0,0),1),conic(1,1,2,1,1,-2))\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"mixed-rational-cubic-reversed\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"intersections(conic(1,1,2,1,1,-2),circle((0,0),1))\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"distinct-points-projection-collision\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"intersections(conic(1,0,1,0,0,-1),conic(41/25,-24/25,34/25,3/10,2/5,-15000000000000000000000000000000000000001/10000000000000000000000000000000000000000))\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"nonzero-coordinate-underflow\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"intersections(circle((0,0),1),conic(1,0,2,1/2,0,-150000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001/100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000))\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"nonzero-coordinate-overflow\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"intersections(conic(1/129268024285244029202859506754679807841776410678861936128521381710098620555471563572788805646091653854754871843687592077976478236601963684380352609545793132482523509469203984367000791001558608427184230553536270273107168874570479024647352377353904681882326583408145220171550303566164263234430209596495721542087657333558673369682739899146258277979424704141305288232311222637324104770833841256601034371456708466903774414873847429430393404609206583617614790452933148924908502738843280838900628406907725293878714170322626791740183989073411994552862100665557749342174408541732918418581273914419808592774223414444238384922624,0,1,0,0,-1),conic(1/129268024285244029202859506754679807841776410678861936128521381710098620555471563572788805646091653854754871843687592077976478236601963684380352609545793132482523509469203984367000791001558608427184230553536270273107168874570479024647352377353904681882326583408145220171550303566164263234430209596495721542087657333558673369682739899146258277979424704141305288232311222637324104770833841256601034371456708466903774414873847429430393404609206583617614790452933148924908502738843280838900628406907725293878714170322626791740183989073411994552862100665557749342174408541732918418581273914419808592774223414444238384922624,0,2,1/719077253944926363091722076315609893447190791576922629093720324630930703222003852530833909289630144084480455519485573430635159075257666489971389722557896497511071573699461941105208878404984376477812331808340023075352602729369851525895652442163308948653402042738345192959788983753918865219341425318496896548864,0,-13/8))\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"direct-stored-binary64\", \"method\": \"tools/call\", \"params\": {\"name\": \"geometry\", \"arguments\": {\"op\": \"conicIntersections\", \"first\": {\"quadratic\": {\"a\": 1, \"b\": 0, \"c\": 1, \"d\": 0, \"e\": 0, \"f\": -1}}, \"second\": {\"quadratic\": {\"a\": 1, \"b\": 0, \"c\": 2, \"d\": 0.5, \"e\": 0, \"f\": -1.5000000000009095}}, \"tolerance\": 1e-10}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"direct-stored-binary64-loose-tolerance\", \"method\": \"tools/call\", \"params\": {\"name\": \"geometry\", \"arguments\": {\"op\": \"conicIntersections\", \"first\": {\"quadratic\": {\"a\": 1, \"b\": 0, \"c\": 1, \"d\": 0, \"e\": 0, \"f\": -1}}, \"second\": {\"quadratic\": {\"a\": 1, \"b\": 0, \"c\": 2, \"d\": 0.5, \"e\": 0, \"f\": -1.5000000000009095}}, \"tolerance\": 0.1}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"stored-document-typed-intersections\", \"method\": \"tools/call\", \"params\": {\"name\": \"geometry\", \"arguments\": {\"op\": \"typedIntersections\", \"geometry\": {\"nodes\": [{\"id\": \"first\", \"construction\": {\"conic\": {\"_0\": {\"quadratic\": {\"a\": 1, \"b\": 0, \"c\": 1, \"d\": 0, \"e\": 0, \"f\": -1}}}}}, {\"id\": \"second\", \"construction\": {\"conic\": {\"_0\": {\"quadratic\": {\"a\": 1, \"b\": 0, \"c\": 2, \"d\": 0.5, \"e\": 0, \"f\": -1.5000000000009095}}}}}], \"constraints\": []}, \"firstID\": \"first\", \"secondID\": \"second\"}}}\n",
+      "startedAt": "2026-12-31T17:04:55.515305+00:00",
+      "exitCode": 0,
+      "stdout": "{\"id\":\"initialize\",\"jsonrpc\":\"2.0\",\"result\":{\"capabilities\":{\"tools\":{\"listChanged\":false}},\"instructions\":\"Offline math and editable documents through Axiom's shared engine. Inspect convergence, residuals, domains and diagnostics. Rendered images are not editable documents. Existing file saves require revision preconditions. Recognition results require review before calculation.\",\"protocolVersion\":\"2025-11-25\",\"serverInfo\":{\"name\":\"axiom-mcp\",\"title\":\"Axiom\",\"version\":\"0.1.0-beta.1\"}}}\n{\"id\":\"nonconcentric-past-tangency-two\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"non_convergence\\\",\\\"message\\\":\\\"The general conic's exact coefficient ratios cannot be represented by the numerical intersection backend; no coincident, empty, or finite result was inferred from rounded coefficients.\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"non_convergence\",\"message\":\"The general conic's exact coefficient ratios cannot be represented by the numerical intersection backend; no coincident, empty, or finite result was inferred from rounded coefficients.\"}}}}\n{\"id\":\"nonconcentric-four-reversed\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"non_convergence\\\",\\\"message\\\":\\\"The general conic's exact coefficient ratios cannot be represented by the numerical intersection backend; no coincident, empty, or finite result was inferred from rounded coefficients.\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"non_convergence\",\"message\":\"The general conic's exact coefficient ratios cannot be represented by the numerical intersection backend; no coincident, empty, or finite result was inferred from rounded coefficients.\"}}}}\n{\"id\":\"nonconcentric-four-original\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"non_convergence\\\",\\\"message\\\":\\\"The general conic's exact coefficient ratios cannot be represented by the numerical intersection backend; no coincident, empty, or finite result was inferred from rounded coefficients.\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"non_convergence\",\"message\":\"The general conic's exact coefficient ratios cannot be represented by the numerical intersection backend; no coincident, empty, or finite result was inferred from rounded coefficients.\"}}}}\n{\"id\":\"one-tangency-plus-two-transverse\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"exact\\\":false,\\\"text\\\":\\\"[(-1/2, -0.866025403784439), (-1/2, 0.866025403784439), (1, 0)]\\\",\\\"value\\\":{\\\"list\\\":{\\\"_0\\\":[{\\\"point\\\":{\\\"_0\\\":{\\\"coordinates\\\":[{\\\"exact\\\":{\\\"_0\\\":{\\\"denominator\\\":\\\"2\\\",\\\"numerator\\\":\\\"-1\\\"}}},{\\\"real\\\":{\\\"_0\\\":-0.8660254037844386}}]}}},{\\\"point\\\":{\\\"_0\\\":{\\\"coordinates\\\":[{\\\"exact\\\":{\\\"_0\\\":{\\\"denominator\\\":\\\"2\\\",\\\"numerator\\\":\\\"-1\\\"}}},{\\\"real\\\":{\\\"_0\\\":0.8660254037844386}}]}}},{\\\"point\\\":{\\\"_0\\\":{\\\"coordinates\\\":[{\\\"exact\\\":{\\\"_0\\\":{\\\"denominator\\\":\\\"1\\\",\\\"numerator\\\":\\\"1\\\"}}},{\\\"exact\\\":{\\\"_0\\\":{\\\"denominator\\\":\\\"1\\\",\\\"numerator\\\":\\\"0\\\"}}}]}}}]}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"exact\":false,\"text\":\"[(-1/2, -0.866025403784439), (-1/2, 0.866025403784439), (1, 0)]\",\"value\":{\"list\":{\"_0\":[{\"point\":{\"_0\":{\"coordinates\":[{\"exact\":{\"_0\":{\"denominator\":\"2\",\"numerator\":\"-1\"}}},{\"real\":{\"_0\":-0.8660254037844386}}]}}},{\"point\":{\"_0\":{\"coordinates\":[{\"exact\":{\"_0\":{\"denominator\":\"2\",\"numerator\":\"-1\"}}},{\"real\":{\"_0\":0.8660254037844386}}]}}},{\"point\":{\"_0\":{\"coordinates\":[{\"exact\":{\"_0\":{\"denominator\":\"1\",\"numerator\":\"1\"}}},{\"exact\":{\"_0\":{\"denominator\":\"1\",\"numerator\":\"0\"}}}]}}}]}}}}}\n{\"id\":\"disjoint-nondegenerate-ellipses\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"exact\\\":true,\\\"text\\\":\\\"[]\\\",\\\"value\\\":{\\\"list\\\":{\\\"_0\\\":[]}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"exact\":true,\"text\":\"[]\",\"value\":{\"list\":{\"_0\":[]}}}}}\n{\"id\":\"two-tangencies\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"exact\\\":false,\\\"text\\\":\\\"[(1/4, -0.968245836551854), (1/4, 0.968245836551854)]\\\",\\\"value\\\":{\\\"list\\\":{\\\"_0\\\":[{\\\"point\\\":{\\\"_0\\\":{\\\"coordinates\\\":[{\\\"exact\\\":{\\\"_0\\\":{\\\"denominator\\\":\\\"4\\\",\\\"numerator\\\":\\\"1\\\"}}},{\\\"real\\\":{\\\"_0\\\":-0.9682458365518543}}]}}},{\\\"point\\\":{\\\"_0\\\":{\\\"coordinates\\\":[{\\\"exact\\\":{\\\"_0\\\":{\\\"denominator\\\":\\\"4\\\",\\\"numerator\\\":\\\"1\\\"}}},{\\\"real\\\":{\\\"_0\\\":0.9682458365518543}}]}}}]}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"exact\":false,\"text\":\"[(1/4, -0.968245836551854), (1/4, 0.968245836551854)]\",\"value\":{\"list\":{\"_0\":[{\"point\":{\"_0\":{\"coordinates\":[{\"exact\":{\"_0\":{\"denominator\":\"4\",\"numerator\":\"1\"}}},{\"real\":{\"_0\":-0.9682458365518543}}]}}},{\"point\":{\"_0\":{\"coordinates\":[{\"exact\":{\"_0\":{\"denominator\":\"4\",\"numerator\":\"1\"}}},{\"real\":{\"_0\":0.9682458365518543}}]}}}]}}}}}\n{\"id\":\"rotated-cross-term-four\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"non_convergence\\\",\\\"message\\\":\\\"The general conic's exact coefficient ratios cannot be represented by the numerical intersection backend; no coincident, empty, or finite result was inferred from rounded coefficients.\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"non_convergence\",\"message\":\"The general conic's exact coefficient ratios cannot be represented by the numerical intersection backend; no coincident, empty, or finite result was inferred from rounded coefficients.\"}}}}\n{\"id\":\"sheared-noncircular-pair-four\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"non_convergence\\\",\\\"message\\\":\\\"The general conic's exact coefficient ratios cannot be represented by the numerical intersection backend; no coincident, empty, or finite result was inferred from rounded coefficients.\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"non_convergence\",\"message\":\"The general conic's exact coefficient ratios cannot be represented by the numerical intersection backend; no coincident, empty, or finite result was inferred from rounded coefficients.\"}}}}\n{\"id\":\"sheared-noncircular-pair-reversed\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"non_convergence\\\",\\\"message\\\":\\\"The general conic's exact coefficient ratios cannot be represented by the numerical intersection backend; no coincident, empty, or finite result was inferred from rounded coefficients.\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"non_convergence\",\"message\":\"The general conic's exact coefficient ratios cannot be represented by the numerical intersection backend; no coincident, empty, or finite result was inferred from rounded coefficients.\"}}}}\n{\"id\":\"negative-equation-scales\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"non_convergence\\\",\\\"message\\\":\\\"The general conic's exact coefficient ratios cannot be represented by the numerical intersection backend; no coincident, empty, or finite result was inferred from rounded coefficients.\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"non_convergence\",\"message\":\"The general conic's exact coefficient ratios cannot be represented by the numerical intersection backend; no coincident, empty, or finite result was inferred from rounded coefficients.\"}}}}\n{\"id\":\"translated-nonconcentric-four\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"non_convergence\\\",\\\"message\\\":\\\"The general conic's exact coefficient ratios cannot be represented by the numerical intersection backend; no coincident, empty, or finite result was inferred from rounded coefficients.\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"non_convergence\",\"message\":\"The general conic's exact coefficient ratios cannot be represented by the numerical intersection backend; no coincident, empty, or finite result was inferred from rounded coefficients.\"}}}}\n{\"id\":\"ordinary-irreducible-quartic\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"exact\\\":false,\\\"text\\\":\\\"[(-0.411437827766148, -0.911437827766148), (-0.411437827766148, 0.911437827766148), (0.911437827766148, -0.411437827766148), (0.911437827766148, 0.411437827766148)]\\\",\\\"value\\\":{\\\"list\\\":{\\\"_0\\\":[{\\\"point\\\":{\\\"_0\\\":{\\\"coordinates\\\":[{\\\"real\\\":{\\\"_0\\\":-0.4114378277661476}},{\\\"real\\\":{\\\"_0\\\":-0.9114378277661477}}]}}},{\\\"point\\\":{\\\"_0\\\":{\\\"coordinates\\\":[{\\\"real\\\":{\\\"_0\\\":-0.4114378277661476}},{\\\"real\\\":{\\\"_0\\\":0.9114378277661477}}]}}},{\\\"point\\\":{\\\"_0\\\":{\\\"coordinates\\\":[{\\\"real\\\":{\\\"_0\\\":0.9114378277661477}},{\\\"real\\\":{\\\"_0\\\":-0.4114378277661476}}]}}},{\\\"point\\\":{\\\"_0\\\":{\\\"coordinates\\\":[{\\\"real\\\":{\\\"_0\\\":0.9114378277661477}},{\\\"real\\\":{\\\"_0\\\":0.4114378277661476}}]}}}]}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"exact\":false,\"text\":\"[(-0.411437827766148, -0.911437827766148), (-0.411437827766148, 0.911437827766148), (0.911437827766148, -0.411437827766148), (0.911437827766148, 0.411437827766148)]\",\"value\":{\"list\":{\"_0\":[{\"point\":{\"_0\":{\"coordinates\":[{\"real\":{\"_0\":-0.4114378277661476}},{\"real\":{\"_0\":-0.9114378277661477}}]}}},{\"point\":{\"_0\":{\"coordinates\":[{\"real\":{\"_0\":-0.4114378277661476}},{\"real\":{\"_0\":0.9114378277661477}}]}}},{\"point\":{\"_0\":{\"coordinates\":[{\"real\":{\"_0\":0.9114378277661477}},{\"real\":{\"_0\":-0.4114378277661476}}]}}},{\"point\":{\"_0\":{\"coordinates\":[{\"real\":{\"_0\":0.9114378277661477}},{\"real\":{\"_0\":0.4114378277661476}}]}}}]}}}}}\n{\"id\":\"distinct-points-projection-collision\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"non_convergence\\\",\\\"message\\\":\\\"The general conic's exact coefficient ratios cannot be represented by the numerical intersection backend; no coincident, empty, or finite result was inferred from rounded coefficients.\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"non_convergence\",\"message\":\"The general conic's exact coefficient ratios cannot be represented by the numerical intersection backend; no coincident, empty, or finite result was inferred from rounded coefficients.\"}}}}\n{\"id\":\"mixed-rational-cubic\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"exact\\\":false,\\\"text\\\":\\\"[(-0.396608252736092, 0.91798795954066), (1, -5.86912513484433E-28)]\\\",\\\"value\\\":{\\\"list\\\":{\\\"_0\\\":[{\\\"point\\\":{\\\"_0\\\":{\\\"coordinates\\\":[{\\\"real\\\":{\\\"_0\\\":-0.39660825273609224}},{\\\"real\\\":{\\\"_0\\\":0.9179879595406597}}]}}},{\\\"point\\\":{\\\"_0\\\":{\\\"coordinates\\\":[{\\\"real\\\":{\\\"_0\\\":1}},{\\\"real\\\":{\\\"_0\\\":-5.869125134844328e-28}}]}}}]}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"exact\":false,\"text\":\"[(-0.396608252736092, 0.91798795954066), (1, -5.86912513484433E-28)]\",\"value\":{\"list\":{\"_0\":[{\"point\":{\"_0\":{\"coordinates\":[{\"real\":{\"_0\":-0.39660825273609224}},{\"real\":{\"_0\":0.9179879595406597}}]}}},{\"point\":{\"_0\":{\"coordinates\":[{\"real\":{\"_0\":1}},{\"real\":{\"_0\":-5.869125134844328e-28}}]}}}]}}}}}\n{\"id\":\"mixed-rational-cubic-reversed\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"exact\\\":false,\\\"text\\\":\\\"[(-0.396608252736092, 0.91798795954066), (1, -5.86912513484433E-28)]\\\",\\\"value\\\":{\\\"list\\\":{\\\"_0\\\":[{\\\"point\\\":{\\\"_0\\\":{\\\"coordinates\\\":[{\\\"real\\\":{\\\"_0\\\":-0.39660825273609224}},{\\\"real\\\":{\\\"_0\\\":0.9179879595406597}}]}}},{\\\"point\\\":{\\\"_0\\\":{\\\"coordinates\\\":[{\\\"real\\\":{\\\"_0\\\":1}},{\\\"real\\\":{\\\"_0\\\":-5.869125134844328e-28}}]}}}]}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"exact\":false,\"text\":\"[(-0.396608252736092, 0.91798795954066), (1, -5.86912513484433E-28)]\",\"value\":{\"list\":{\"_0\":[{\"point\":{\"_0\":{\"coordinates\":[{\"real\":{\"_0\":-0.39660825273609224}},{\"real\":{\"_0\":0.9179879595406597}}]}}},{\"point\":{\"_0\":{\"coordinates\":[{\"real\":{\"_0\":1}},{\"real\":{\"_0\":-5.869125134844328e-28}}]}}}]}}}}}\n{\"id\":\"nonzero-coordinate-underflow\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"non_convergence\\\",\\\"message\\\":\\\"The general conic's exact coefficient ratios cannot be represented by the numerical intersection backend; no coincident, empty, or finite result was inferred from rounded coefficients.\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"non_convergence\",\"message\":\"The general conic's exact coefficient ratios cannot be represented by the numerical intersection backend; no coincident, empty, or finite result was inferred from rounded coefficients.\"}}}}\n{\"id\":\"stored-document-typed-intersections\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"operation_error\\\",\\\"message\\\":\\\"The operation could not be completed. The data is missing.\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"operation_error\",\"message\":\"The operation could not be completed. The data is missing.\"}}}}\n{\"id\":\"direct-stored-binary64\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"maximumNormalizedResidual\\\":0,\\\"method\\\":\\\"Two coordinate resultants, derivative-isolated real roots, back-substitution and Newton refinement\\\",\\\"notes\\\":[\\\"Float64 numerical candidates validated against both conics; points closer than the requested tolerance may be unresolved. No symbolic completeness certificate is claimed.\\\"],\\\"points\\\":[{\\\"x\\\":-0.49999999999939365,\\\"y\\\":-0.8660254037847888},{\\\"x\\\":-0.49999999999939365,\\\"y\\\":0.8660254037847888},{\\\"x\\\":0.9999999999993936,\\\"y\\\":-1.1012587123220613e-06},{\\\"x\\\":0.9999999999993936,\\\"y\\\":1.1012587123220613e-06}],\\\"tolerance\\\":1e-10}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"maximumNormalizedResidual\":0,\"method\":\"Two coordinate resultants, derivative-isolated real roots, back-substitution and Newton refinement\",\"notes\":[\"Float64 numerical candidates validated against both conics; points closer than the requested tolerance may be unresolved. No symbolic completeness certificate is claimed.\"],\"points\":[{\"x\":-0.49999999999939365,\"y\":-0.8660254037847888},{\"x\":-0.49999999999939365,\"y\":0.8660254037847888},{\"x\":0.9999999999993936,\"y\":-1.1012587123220613e-06},{\"x\":0.9999999999993936,\"y\":1.1012587123220613e-06}],\"tolerance\":1e-10}}}\n{\"id\":\"direct-stored-binary64-loose-tolerance\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"maximumNormalizedResidual\\\":0,\\\"method\\\":\\\"Two coordinate resultants, derivative-isolated real roots, back-substitution and Newton refinement\\\",\\\"notes\\\":[\\\"Float64 numerical candidates validated against both conics; points closer than the requested tolerance may be unresolved. No symbolic completeness certificate is claimed.\\\"],\\\"points\\\":[{\\\"x\\\":-0.49999999999939365,\\\"y\\\":-0.8660254037847888},{\\\"x\\\":-0.49999999999939365,\\\"y\\\":0.8660254037847888},{\\\"x\\\":0.9999999999993936,\\\"y\\\":-1.1012587123220613e-06}],\\\"tolerance\\\":0.1}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"maximumNormalizedResidual\":0,\"method\":\"Two coordinate resultants, derivative-isolated real roots, back-substitution and Newton refinement\",\"notes\":[\"Float64 numerical candidates validated against both conics; points closer than the requested tolerance may be unresolved. No symbolic completeness certificate is claimed.\"],\"points\":[{\"x\":-0.49999999999939365,\"y\":-0.8660254037847888},{\"x\":-0.49999999999939365,\"y\":0.8660254037847888},{\"x\":0.9999999999993936,\"y\":-1.1012587123220613e-06}],\"tolerance\":0.1}}}\n{\"id\":\"nonzero-coordinate-overflow\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"resource_limit\\\",\\\"message\\\":\\\"The real result overflows binary64\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"resource_limit\",\"message\":\"The real result overflows binary64\"}}}}\n",
+      "stderr": "",
+      "finishedAt": "2026-12-31T17:04:55.594337+00:00",
+      "elapsedMilliseconds": 79.03738100003466
+    }
+  },
+  "results": [
+    {
+      "id": "nonconcentric-four-original",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "intersections(circle((0,0),1),conic(1,0,2,1/2,0,-3/2-1e-40))"
+        }
+      },
+      "expected": {
+        "kind": "points",
+        "count": 4,
+        "maximumULPs": 0,
+        "sourceExact": true
+      },
+      "CLI": {
+        "passed": false,
+        "issues": [
+          "Unexpected original-conic error: {'code': 'non_convergence', 'message': \"The general conic's exact coefficient ratios cannot be represented by the numerical intersection backend; no coincident, empty, or finite result was inferred from rounded coefficients.\"}"
+        ],
+        "reply": {
+          "error": {
+            "code": "non_convergence",
+            "message": "The general conic's exact coefficient ratios cannot be represented by the numerical intersection backend; no coincident, empty, or finite result was inferred from rounded coefficients."
+          },
+          "ok": false
+        }
+      },
+      "MCP": {
+        "passed": false,
+        "issues": [
+          "Unexpected original-conic error: {'code': 'non_convergence', 'message': \"The general conic's exact coefficient ratios cannot be represented by the numerical intersection backend; no coincident, empty, or finite result was inferred from rounded coefficients.\"}"
+        ],
+        "reply": {
+          "id": "nonconcentric-four-original",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"code\":\"non_convergence\",\"message\":\"The general conic's exact coefficient ratios cannot be represented by the numerical intersection backend; no coincident, empty, or finite result was inferred from rounded coefficients.\"}",
+                "type": "text"
+              }
+            ],
+            "isError": true,
+            "structuredContent": {
+              "error": {
+                "code": "non_convergence",
+                "message": "The general conic's exact coefficient ratios cannot be represented by the numerical intersection backend; no coincident, empty, or finite result was inferred from rounded coefficients."
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "nonconcentric-four-reversed",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "intersections(conic(1,0,2,1/2,0,-3/2-1e-40),circle((0,0),1))"
+        }
+      },
+      "expected": {
+        "kind": "points",
+        "count": 4,
+        "maximumULPs": 0,
+        "sourceExact": true
+      },
+      "CLI": {
+        "passed": false,
+        "issues": [
+          "Unexpected original-conic error: {'code': 'non_convergence', 'message': \"The general conic's exact coefficient ratios cannot be represented by the numerical intersection backend; no coincident, empty, or finite result was inferred from rounded coefficients.\"}"
+        ],
+        "reply": {
+          "error": {
+            "code": "non_convergence",
+            "message": "The general conic's exact coefficient ratios cannot be represented by the numerical intersection backend; no coincident, empty, or finite result was inferred from rounded coefficients."
+          },
+          "ok": false
+        }
+      },
+      "MCP": {
+        "passed": false,
+        "issues": [
+          "Unexpected original-conic error: {'code': 'non_convergence', 'message': \"The general conic's exact coefficient ratios cannot be represented by the numerical intersection backend; no coincident, empty, or finite result was inferred from rounded coefficients.\"}"
+        ],
+        "reply": {
+          "id": "nonconcentric-four-reversed",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"code\":\"non_convergence\",\"message\":\"The general conic's exact coefficient ratios cannot be represented by the numerical intersection backend; no coincident, empty, or finite result was inferred from rounded coefficients.\"}",
+                "type": "text"
+              }
+            ],
+            "isError": true,
+            "structuredContent": {
+              "error": {
+                "code": "non_convergence",
+                "message": "The general conic's exact coefficient ratios cannot be represented by the numerical intersection backend; no coincident, empty, or finite result was inferred from rounded coefficients."
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "nonconcentric-past-tangency-two",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "intersections(circle((0,0),1),conic(1,0,2,1/2,0,-3/2-(-1e-40)))"
+        }
+      },
+      "expected": {
+        "kind": "points",
+        "count": 2,
+        "maximumULPs": 0,
+        "sourceExact": true
+      },
+      "CLI": {
+        "passed": false,
+        "issues": [
+          "Unexpected original-conic error: {'code': 'non_convergence', 'message': \"The general conic's exact coefficient ratios cannot be represented by the numerical intersection backend; no coincident, empty, or finite result was inferred from rounded coefficients.\"}"
+        ],
+        "reply": {
+          "error": {
+            "code": "non_convergence",
+            "message": "The general conic's exact coefficient ratios cannot be represented by the numerical intersection backend; no coincident, empty, or finite result was inferred from rounded coefficients."
+          },
+          "ok": false
+        }
+      },
+      "MCP": {
+        "passed": false,
+        "issues": [
+          "Unexpected original-conic error: {'code': 'non_convergence', 'message': \"The general conic's exact coefficient ratios cannot be represented by the numerical intersection backend; no coincident, empty, or finite result was inferred from rounded coefficients.\"}"
+        ],
+        "reply": {
+          "id": "nonconcentric-past-tangency-two",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"code\":\"non_convergence\",\"message\":\"The general conic's exact coefficient ratios cannot be represented by the numerical intersection backend; no coincident, empty, or finite result was inferred from rounded coefficients.\"}",
+                "type": "text"
+              }
+            ],
+            "isError": true,
+            "structuredContent": {
+              "error": {
+                "code": "non_convergence",
+                "message": "The general conic's exact coefficient ratios cannot be represented by the numerical intersection backend; no coincident, empty, or finite result was inferred from rounded coefficients."
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "one-tangency-plus-two-transverse",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "intersections(circle((0,0),1),conic(1,0,2,1/2,0,-3/2))"
+        }
+      },
+      "expected": {
+        "kind": "points",
+        "count": 3,
+        "maximumULPs": 0,
+        "sourceExact": true
+      },
+      "CLI": {
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "ok": true,
+          "result": {
+            "exact": false,
+            "text": "[(-1/2, -0.866025403784439), (-1/2, 0.866025403784439), (1, 0)]",
+            "value": {
+              "list": {
+                "_0": [
+                  {
+                    "point": {
+                      "_0": {
+                        "coordinates": [
+                          {
+                            "exact": {
+                              "_0": {
+                                "denominator": "2",
+                                "numerator": "-1"
+                              }
+                            }
+                          },
+                          {
+                            "real": {
+                              "_0": -0.8660254037844386
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  {
+                    "point": {
+                      "_0": {
+                        "coordinates": [
+                          {
+                            "exact": {
+                              "_0": {
+                                "denominator": "2",
+                                "numerator": "-1"
+                              }
+                            }
+                          },
+                          {
+                            "real": {
+                              "_0": 0.8660254037844386
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  {
+                    "point": {
+                      "_0": {
+                        "coordinates": [
+                          {
+                            "exact": {
+                              "_0": {
+                                "denominator": "1",
+                                "numerator": "1"
+                              }
+                            }
+                          },
+                          {
+                            "exact": {
+                              "_0": {
+                                "denominator": "1",
+                                "numerator": "0"
+                              }
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        }
+      },
+      "MCP": {
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "id": "one-tangency-plus-two-transverse",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"exact\":false,\"text\":\"[(-1/2, -0.866025403784439), (-1/2, 0.866025403784439), (1, 0)]\",\"value\":{\"list\":{\"_0\":[{\"point\":{\"_0\":{\"coordinates\":[{\"exact\":{\"_0\":{\"denominator\":\"2\",\"numerator\":\"-1\"}}},{\"real\":{\"_0\":-0.8660254037844386}}]}}},{\"point\":{\"_0\":{\"coordinates\":[{\"exact\":{\"_0\":{\"denominator\":\"2\",\"numerator\":\"-1\"}}},{\"real\":{\"_0\":0.8660254037844386}}]}}},{\"point\":{\"_0\":{\"coordinates\":[{\"exact\":{\"_0\":{\"denominator\":\"1\",\"numerator\":\"1\"}}},{\"exact\":{\"_0\":{\"denominator\":\"1\",\"numerator\":\"0\"}}}]}}}]}}}",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "exact": false,
+              "text": "[(-1/2, -0.866025403784439), (-1/2, 0.866025403784439), (1, 0)]",
+              "value": {
+                "list": {
+                  "_0": [
+                    {
+                      "point": {
+                        "_0": {
+                          "coordinates": [
+                            {
+                              "exact": {
+                                "_0": {
+                                  "denominator": "2",
+                                  "numerator": "-1"
+                                }
+                              }
+                            },
+                            {
+                              "real": {
+                                "_0": -0.8660254037844386
+                              }
+                            }
+                          ]
+                        }
+                      }
+                    },
+                    {
+                      "point": {
+                        "_0": {
+                          "coordinates": [
+                            {
+                              "exact": {
+                                "_0": {
+                                  "denominator": "2",
+                                  "numerator": "-1"
+                                }
+                              }
+                            },
+                            {
+                              "real": {
+                                "_0": 0.8660254037844386
+                              }
+                            }
+                          ]
+                        }
+                      }
+                    },
+                    {
+                      "point": {
+                        "_0": {
+                          "coordinates": [
+                            {
+                              "exact": {
+                                "_0": {
+                                  "denominator": "1",
+                                  "numerator": "1"
+                                }
+                              }
+                            },
+                            {
+                              "exact": {
+                                "_0": {
+                                  "denominator": "1",
+                                  "numerator": "0"
+                                }
+                              }
+                            }
+                          ]
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "two-tangencies",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "intersections(circle((0,0),1),conic(1,0,2,1/2,0,-33/16))"
+        }
+      },
+      "expected": {
+        "kind": "points",
+        "count": 2,
+        "maximumULPs": 0,
+        "sourceExact": true
+      },
+      "CLI": {
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "ok": true,
+          "result": {
+            "exact": false,
+            "text": "[(1/4, -0.968245836551854), (1/4, 0.968245836551854)]",
+            "value": {
+              "list": {
+                "_0": [
+                  {
+                    "point": {
+                      "_0": {
+                        "coordinates": [
+                          {
+                            "exact": {
+                              "_0": {
+                                "denominator": "4",
+                                "numerator": "1"
+                              }
+                            }
+                          },
+                          {
+                            "real": {
+                              "_0": -0.9682458365518543
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  {
+                    "point": {
+                      "_0": {
+                        "coordinates": [
+                          {
+                            "exact": {
+                              "_0": {
+                                "denominator": "4",
+                                "numerator": "1"
+                              }
+                            }
+                          },
+                          {
+                            "real": {
+                              "_0": 0.9682458365518543
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        }
+      },
+      "MCP": {
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "id": "two-tangencies",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"exact\":false,\"text\":\"[(1/4, -0.968245836551854), (1/4, 0.968245836551854)]\",\"value\":{\"list\":{\"_0\":[{\"point\":{\"_0\":{\"coordinates\":[{\"exact\":{\"_0\":{\"denominator\":\"4\",\"numerator\":\"1\"}}},{\"real\":{\"_0\":-0.9682458365518543}}]}}},{\"point\":{\"_0\":{\"coordinates\":[{\"exact\":{\"_0\":{\"denominator\":\"4\",\"numerator\":\"1\"}}},{\"real\":{\"_0\":0.9682458365518543}}]}}}]}}}",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "exact": false,
+              "text": "[(1/4, -0.968245836551854), (1/4, 0.968245836551854)]",
+              "value": {
+                "list": {
+                  "_0": [
+                    {
+                      "point": {
+                        "_0": {
+                          "coordinates": [
+                            {
+                              "exact": {
+                                "_0": {
+                                  "denominator": "4",
+                                  "numerator": "1"
+                                }
+                              }
+                            },
+                            {
+                              "real": {
+                                "_0": -0.9682458365518543
+                              }
+                            }
+                          ]
+                        }
+                      }
+                    },
+                    {
+                      "point": {
+                        "_0": {
+                          "coordinates": [
+                            {
+                              "exact": {
+                                "_0": {
+                                  "denominator": "4",
+                                  "numerator": "1"
+                                }
+                              }
+                            },
+                            {
+                              "real": {
+                                "_0": 0.9682458365518543
+                              }
+                            }
+                          ]
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "disjoint-nondegenerate-ellipses",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "intersections(circle((0,0),1),conic(1,0,2,1/2,0,-17/8))"
+        }
+      },
+      "expected": {
+        "kind": "points",
+        "count": 0,
+        "maximumULPs": 0,
+        "sourceExact": true
+      },
+      "CLI": {
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "ok": true,
+          "result": {
+            "exact": true,
+            "text": "[]",
+            "value": {
+              "list": {
+                "_0": []
+              }
+            }
+          }
+        }
+      },
+      "MCP": {
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "id": "disjoint-nondegenerate-ellipses",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"exact\":true,\"text\":\"[]\",\"value\":{\"list\":{\"_0\":[]}}}",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "exact": true,
+              "text": "[]",
+              "value": {
+                "list": {
+                  "_0": []
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "ordinary-irreducible-quartic",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "intersections(circle((0,0),1),conic(1,0,2,1/2,0,-13/8))"
+        }
+      },
+      "expected": {
+        "kind": "points",
+        "count": 4,
+        "maximumULPs": 0,
+        "sourceExact": true
+      },
+      "CLI": {
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "ok": true,
+          "result": {
+            "exact": false,
+            "text": "[(-0.411437827766148, -0.911437827766148), (-0.411437827766148, 0.911437827766148), (0.911437827766148, -0.411437827766148), (0.911437827766148, 0.411437827766148)]",
+            "value": {
+              "list": {
+                "_0": [
+                  {
+                    "point": {
+                      "_0": {
+                        "coordinates": [
+                          {
+                            "real": {
+                              "_0": -0.4114378277661476
+                            }
+                          },
+                          {
+                            "real": {
+                              "_0": -0.9114378277661477
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  {
+                    "point": {
+                      "_0": {
+                        "coordinates": [
+                          {
+                            "real": {
+                              "_0": -0.4114378277661476
+                            }
+                          },
+                          {
+                            "real": {
+                              "_0": 0.9114378277661477
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  {
+                    "point": {
+                      "_0": {
+                        "coordinates": [
+                          {
+                            "real": {
+                              "_0": 0.9114378277661477
+                            }
+                          },
+                          {
+                            "real": {
+                              "_0": -0.4114378277661476
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  {
+                    "point": {
+                      "_0": {
+                        "coordinates": [
+                          {
+                            "real": {
+                              "_0": 0.9114378277661477
+                            }
+                          },
+                          {
+                            "real": {
+                              "_0": 0.4114378277661476
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        }
+      },
+      "MCP": {
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "id": "ordinary-irreducible-quartic",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"exact\":false,\"text\":\"[(-0.411437827766148, -0.911437827766148), (-0.411437827766148, 0.911437827766148), (0.911437827766148, -0.411437827766148), (0.911437827766148, 0.411437827766148)]\",\"value\":{\"list\":{\"_0\":[{\"point\":{\"_0\":{\"coordinates\":[{\"real\":{\"_0\":-0.4114378277661476}},{\"real\":{\"_0\":-0.9114378277661477}}]}}},{\"point\":{\"_0\":{\"coordinates\":[{\"real\":{\"_0\":-0.4114378277661476}},{\"real\":{\"_0\":0.9114378277661477}}]}}},{\"point\":{\"_0\":{\"coordinates\":[{\"real\":{\"_0\":0.9114378277661477}},{\"real\":{\"_0\":-0.4114378277661476}}]}}},{\"point\":{\"_0\":{\"coordinates\":[{\"real\":{\"_0\":0.9114378277661477}},{\"real\":{\"_0\":0.4114378277661476}}]}}}]}}}",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "exact": false,
+              "text": "[(-0.411437827766148, -0.911437827766148), (-0.411437827766148, 0.911437827766148), (0.911437827766148, -0.411437827766148), (0.911437827766148, 0.411437827766148)]",
+              "value": {
+                "list": {
+                  "_0": [
+                    {
+                      "point": {
+                        "_0": {
+                          "coordinates": [
+                            {
+                              "real": {
+                                "_0": -0.4114378277661476
+                              }
+                            },
+                            {
+                              "real": {
+                                "_0": -0.9114378277661477
+                              }
+                            }
+                          ]
+                        }
+                      }
+                    },
+                    {
+                      "point": {
+                        "_0": {
+                          "coordinates": [
+                            {
+                              "real": {
+                                "_0": -0.4114378277661476
+                              }
+                            },
+                            {
+                              "real": {
+                                "_0": 0.9114378277661477
+                              }
+                            }
+                          ]
+                        }
+                      }
+                    },
+                    {
+                      "point": {
+                        "_0": {
+                          "coordinates": [
+                            {
+                              "real": {
+                                "_0": 0.9114378277661477
+                              }
+                            },
+                            {
+                              "real": {
+                                "_0": -0.4114378277661476
+                              }
+                            }
+                          ]
+                        }
+                      }
+                    },
+                    {
+                      "point": {
+                        "_0": {
+                          "coordinates": [
+                            {
+                              "real": {
+                                "_0": 0.9114378277661477
+                              }
+                            },
+                            {
+                              "real": {
+                                "_0": 0.4114378277661476
+                              }
+                            }
+                          ]
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "rotated-cross-term-four",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "intersections(conic(1,0,1,0,0,-1),conic(41/25,-24/25,34/25,3/10,2/5,-150000000000000000001/100000000000000000000))"
+        }
+      },
+      "expected": {
+        "kind": "points",
+        "count": 4,
+        "maximumULPs": 0,
+        "sourceExact": true
+      },
+      "CLI": {
+        "passed": false,
+        "issues": [
+          "Unexpected original-conic error: {'code': 'non_convergence', 'message': \"The general conic's exact coefficient ratios cannot be represented by the numerical intersection backend; no coincident, empty, or finite result was inferred from rounded coefficients.\"}"
+        ],
+        "reply": {
+          "error": {
+            "code": "non_convergence",
+            "message": "The general conic's exact coefficient ratios cannot be represented by the numerical intersection backend; no coincident, empty, or finite result was inferred from rounded coefficients."
+          },
+          "ok": false
+        }
+      },
+      "MCP": {
+        "passed": false,
+        "issues": [
+          "Unexpected original-conic error: {'code': 'non_convergence', 'message': \"The general conic's exact coefficient ratios cannot be represented by the numerical intersection backend; no coincident, empty, or finite result was inferred from rounded coefficients.\"}"
+        ],
+        "reply": {
+          "id": "rotated-cross-term-four",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"code\":\"non_convergence\",\"message\":\"The general conic's exact coefficient ratios cannot be represented by the numerical intersection backend; no coincident, empty, or finite result was inferred from rounded coefficients.\"}",
+                "type": "text"
+              }
+            ],
+            "isError": true,
+            "structuredContent": {
+              "error": {
+                "code": "non_convergence",
+                "message": "The general conic's exact coefficient ratios cannot be represented by the numerical intersection backend; no coincident, empty, or finite result was inferred from rounded coefficients."
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "sheared-noncircular-pair-four",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "intersections(conic(1,-2,2,0,0,-1),conic(1,-2,3,1/2,-1/2,-15000000000000000000000000000000000000001/10000000000000000000000000000000000000000))"
+        }
+      },
+      "expected": {
+        "kind": "points",
+        "count": 4,
+        "maximumULPs": 0,
+        "sourceExact": true
+      },
+      "CLI": {
+        "passed": false,
+        "issues": [
+          "Unexpected original-conic error: {'code': 'non_convergence', 'message': \"The general conic's exact coefficient ratios cannot be represented by the numerical intersection backend; no coincident, empty, or finite result was inferred from rounded coefficients.\"}"
+        ],
+        "reply": {
+          "error": {
+            "code": "non_convergence",
+            "message": "The general conic's exact coefficient ratios cannot be represented by the numerical intersection backend; no coincident, empty, or finite result was inferred from rounded coefficients."
+          },
+          "ok": false
+        }
+      },
+      "MCP": {
+        "passed": false,
+        "issues": [
+          "Unexpected original-conic error: {'code': 'non_convergence', 'message': \"The general conic's exact coefficient ratios cannot be represented by the numerical intersection backend; no coincident, empty, or finite result was inferred from rounded coefficients.\"}"
+        ],
+        "reply": {
+          "id": "sheared-noncircular-pair-four",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"code\":\"non_convergence\",\"message\":\"The general conic's exact coefficient ratios cannot be represented by the numerical intersection backend; no coincident, empty, or finite result was inferred from rounded coefficients.\"}",
+                "type": "text"
+              }
+            ],
+            "isError": true,
+            "structuredContent": {
+              "error": {
+                "code": "non_convergence",
+                "message": "The general conic's exact coefficient ratios cannot be represented by the numerical intersection backend; no coincident, empty, or finite result was inferred from rounded coefficients."
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "sheared-noncircular-pair-reversed",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "intersections(conic(1,-2,3,1/2,-1/2,-15000000000000000000000000000000000000001/10000000000000000000000000000000000000000),conic(1,-2,2,0,0,-1))"
+        }
+      },
+      "expected": {
+        "kind": "points",
+        "count": 4,
+        "maximumULPs": 0,
+        "sourceExact": true
+      },
+      "CLI": {
+        "passed": false,
+        "issues": [
+          "Unexpected original-conic error: {'code': 'non_convergence', 'message': \"The general conic's exact coefficient ratios cannot be represented by the numerical intersection backend; no coincident, empty, or finite result was inferred from rounded coefficients.\"}"
+        ],
+        "reply": {
+          "error": {
+            "code": "non_convergence",
+            "message": "The general conic's exact coefficient ratios cannot be represented by the numerical intersection backend; no coincident, empty, or finite result was inferred from rounded coefficients."
+          },
+          "ok": false
+        }
+      },
+      "MCP": {
+        "passed": false,
+        "issues": [
+          "Unexpected original-conic error: {'code': 'non_convergence', 'message': \"The general conic's exact coefficient ratios cannot be represented by the numerical intersection backend; no coincident, empty, or finite result was inferred from rounded coefficients.\"}"
+        ],
+        "reply": {
+          "id": "sheared-noncircular-pair-reversed",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"code\":\"non_convergence\",\"message\":\"The general conic's exact coefficient ratios cannot be represented by the numerical intersection backend; no coincident, empty, or finite result was inferred from rounded coefficients.\"}",
+                "type": "text"
+              }
+            ],
+            "isError": true,
+            "structuredContent": {
+              "error": {
+                "code": "non_convergence",
+                "message": "The general conic's exact coefficient ratios cannot be represented by the numerical intersection backend; no coincident, empty, or finite result was inferred from rounded coefficients."
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "negative-equation-scales",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "intersections(conic(-2,0,-2,0,0,2),conic(-287/25,168/25,-238/25,-21/10,-14/5,1050000000000000000007/100000000000000000000))"
+        }
+      },
+      "expected": {
+        "kind": "points",
+        "count": 4,
+        "maximumULPs": 0,
+        "sourceExact": true
+      },
+      "CLI": {
+        "passed": false,
+        "issues": [
+          "Unexpected original-conic error: {'code': 'non_convergence', 'message': \"The general conic's exact coefficient ratios cannot be represented by the numerical intersection backend; no coincident, empty, or finite result was inferred from rounded coefficients.\"}"
+        ],
+        "reply": {
+          "error": {
+            "code": "non_convergence",
+            "message": "The general conic's exact coefficient ratios cannot be represented by the numerical intersection backend; no coincident, empty, or finite result was inferred from rounded coefficients."
+          },
+          "ok": false
+        }
+      },
+      "MCP": {
+        "passed": false,
+        "issues": [
+          "Unexpected original-conic error: {'code': 'non_convergence', 'message': \"The general conic's exact coefficient ratios cannot be represented by the numerical intersection backend; no coincident, empty, or finite result was inferred from rounded coefficients.\"}"
+        ],
+        "reply": {
+          "id": "negative-equation-scales",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"code\":\"non_convergence\",\"message\":\"The general conic's exact coefficient ratios cannot be represented by the numerical intersection backend; no coincident, empty, or finite result was inferred from rounded coefficients.\"}",
+                "type": "text"
+              }
+            ],
+            "isError": true,
+            "structuredContent": {
+              "error": {
+                "code": "non_convergence",
+                "message": "The general conic's exact coefficient ratios cannot be represented by the numerical intersection backend; no coincident, empty, or finite result was inferred from rounded coefficients."
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "translated-nonconcentric-four",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "intersections(conic(1,0,1,-6,4,12),conic(1,0,2,-11/2,8,1399999999999999999999/100000000000000000000))"
+        }
+      },
+      "expected": {
+        "kind": "points",
+        "count": 4,
+        "maximumULPs": 0,
+        "sourceExact": true
+      },
+      "CLI": {
+        "passed": false,
+        "issues": [
+          "Unexpected original-conic error: {'code': 'non_convergence', 'message': \"The general conic's exact coefficient ratios cannot be represented by the numerical intersection backend; no coincident, empty, or finite result was inferred from rounded coefficients.\"}"
+        ],
+        "reply": {
+          "error": {
+            "code": "non_convergence",
+            "message": "The general conic's exact coefficient ratios cannot be represented by the numerical intersection backend; no coincident, empty, or finite result was inferred from rounded coefficients."
+          },
+          "ok": false
+        }
+      },
+      "MCP": {
+        "passed": false,
+        "issues": [
+          "Unexpected original-conic error: {'code': 'non_convergence', 'message': \"The general conic's exact coefficient ratios cannot be represented by the numerical intersection backend; no coincident, empty, or finite result was inferred from rounded coefficients.\"}"
+        ],
+        "reply": {
+          "id": "translated-nonconcentric-four",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"code\":\"non_convergence\",\"message\":\"The general conic's exact coefficient ratios cannot be represented by the numerical intersection backend; no coincident, empty, or finite result was inferred from rounded coefficients.\"}",
+                "type": "text"
+              }
+            ],
+            "isError": true,
+            "structuredContent": {
+              "error": {
+                "code": "non_convergence",
+                "message": "The general conic's exact coefficient ratios cannot be represented by the numerical intersection backend; no coincident, empty, or finite result was inferred from rounded coefficients."
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "mixed-rational-cubic",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "intersections(circle((0,0),1),conic(1,1,2,1,1,-2))"
+        }
+      },
+      "expected": {
+        "kind": "points",
+        "count": 2,
+        "maximumULPs": 0,
+        "sourceExact": true
+      },
+      "CLI": {
+        "passed": false,
+        "issues": [
+          "Point 0 coordinate 0 differs from independent zero-ULP projection"
+        ],
+        "reply": {
+          "ok": true,
+          "result": {
+            "exact": false,
+            "text": "[(-0.396608252736092, 0.91798795954066), (1, -5.86912513484433E-28)]",
+            "value": {
+              "list": {
+                "_0": [
+                  {
+                    "point": {
+                      "_0": {
+                        "coordinates": [
+                          {
+                            "real": {
+                              "_0": -0.39660825273609224
+                            }
+                          },
+                          {
+                            "real": {
+                              "_0": 0.9179879595406597
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  {
+                    "point": {
+                      "_0": {
+                        "coordinates": [
+                          {
+                            "real": {
+                              "_0": 1
+                            }
+                          },
+                          {
+                            "real": {
+                              "_0": -5.869125134844328e-28
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        }
+      },
+      "MCP": {
+        "passed": false,
+        "issues": [
+          "Point 0 coordinate 0 differs from independent zero-ULP projection"
+        ],
+        "reply": {
+          "id": "mixed-rational-cubic",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"exact\":false,\"text\":\"[(-0.396608252736092, 0.91798795954066), (1, -5.86912513484433E-28)]\",\"value\":{\"list\":{\"_0\":[{\"point\":{\"_0\":{\"coordinates\":[{\"real\":{\"_0\":-0.39660825273609224}},{\"real\":{\"_0\":0.9179879595406597}}]}}},{\"point\":{\"_0\":{\"coordinates\":[{\"real\":{\"_0\":1}},{\"real\":{\"_0\":-5.869125134844328e-28}}]}}}]}}}",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "exact": false,
+              "text": "[(-0.396608252736092, 0.91798795954066), (1, -5.86912513484433E-28)]",
+              "value": {
+                "list": {
+                  "_0": [
+                    {
+                      "point": {
+                        "_0": {
+                          "coordinates": [
+                            {
+                              "real": {
+                                "_0": -0.39660825273609224
+                              }
+                            },
+                            {
+                              "real": {
+                                "_0": 0.9179879595406597
+                              }
+                            }
+                          ]
+                        }
+                      }
+                    },
+                    {
+                      "point": {
+                        "_0": {
+                          "coordinates": [
+                            {
+                              "real": {
+                                "_0": 1
+                              }
+                            },
+                            {
+                              "real": {
+                                "_0": -5.869125134844328e-28
+                              }
+                            }
+                          ]
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "mixed-rational-cubic-reversed",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "intersections(conic(1,1,2,1,1,-2),circle((0,0),1))"
+        }
+      },
+      "expected": {
+        "kind": "points",
+        "count": 2,
+        "maximumULPs": 0,
+        "sourceExact": true
+      },
+      "CLI": {
+        "passed": false,
+        "issues": [
+          "Point 0 coordinate 0 differs from independent zero-ULP projection"
+        ],
+        "reply": {
+          "ok": true,
+          "result": {
+            "exact": false,
+            "text": "[(-0.396608252736092, 0.91798795954066), (1, -5.86912513484433E-28)]",
+            "value": {
+              "list": {
+                "_0": [
+                  {
+                    "point": {
+                      "_0": {
+                        "coordinates": [
+                          {
+                            "real": {
+                              "_0": -0.39660825273609224
+                            }
+                          },
+                          {
+                            "real": {
+                              "_0": 0.9179879595406597
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  {
+                    "point": {
+                      "_0": {
+                        "coordinates": [
+                          {
+                            "real": {
+                              "_0": 1
+                            }
+                          },
+                          {
+                            "real": {
+                              "_0": -5.869125134844328e-28
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        }
+      },
+      "MCP": {
+        "passed": false,
+        "issues": [
+          "Point 0 coordinate 0 differs from independent zero-ULP projection"
+        ],
+        "reply": {
+          "id": "mixed-rational-cubic-reversed",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"exact\":false,\"text\":\"[(-0.396608252736092, 0.91798795954066), (1, -5.86912513484433E-28)]\",\"value\":{\"list\":{\"_0\":[{\"point\":{\"_0\":{\"coordinates\":[{\"real\":{\"_0\":-0.39660825273609224}},{\"real\":{\"_0\":0.9179879595406597}}]}}},{\"point\":{\"_0\":{\"coordinates\":[{\"real\":{\"_0\":1}},{\"real\":{\"_0\":-5.869125134844328e-28}}]}}}]}}}",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "exact": false,
+              "text": "[(-0.396608252736092, 0.91798795954066), (1, -5.86912513484433E-28)]",
+              "value": {
+                "list": {
+                  "_0": [
+                    {
+                      "point": {
+                        "_0": {
+                          "coordinates": [
+                            {
+                              "real": {
+                                "_0": -0.39660825273609224
+                              }
+                            },
+                            {
+                              "real": {
+                                "_0": 0.9179879595406597
+                              }
+                            }
+                          ]
+                        }
+                      }
+                    },
+                    {
+                      "point": {
+                        "_0": {
+                          "coordinates": [
+                            {
+                              "real": {
+                                "_0": 1
+                              }
+                            },
+                            {
+                              "real": {
+                                "_0": -5.869125134844328e-28
+                              }
+                            }
+                          ]
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "distinct-points-projection-collision",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "intersections(conic(1,0,1,0,0,-1),conic(41/25,-24/25,34/25,3/10,2/5,-15000000000000000000000000000000000000001/10000000000000000000000000000000000000000))"
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "code": "operation_error",
+        "messageContains": [
+          "Distinct intersections"
+        ],
+        "referenceProof": "collision"
+      },
+      "CLI": {
+        "passed": false,
+        "issues": [
+          "Expected operation_error, received {'code': 'non_convergence', 'message': \"The general conic's exact coefficient ratios cannot be represented by the numerical intersection backend; no coincident, empty, or finite result was inferred from rounded coefficients.\"}"
+        ],
+        "reply": {
+          "error": {
+            "code": "non_convergence",
+            "message": "The general conic's exact coefficient ratios cannot be represented by the numerical intersection backend; no coincident, empty, or finite result was inferred from rounded coefficients."
+          },
+          "ok": false
+        }
+      },
+      "MCP": {
+        "passed": false,
+        "issues": [
+          "Expected operation_error, received {'code': 'non_convergence', 'message': \"The general conic's exact coefficient ratios cannot be represented by the numerical intersection backend; no coincident, empty, or finite result was inferred from rounded coefficients.\"}"
+        ],
+        "reply": {
+          "id": "distinct-points-projection-collision",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"code\":\"non_convergence\",\"message\":\"The general conic's exact coefficient ratios cannot be represented by the numerical intersection backend; no coincident, empty, or finite result was inferred from rounded coefficients.\"}",
+                "type": "text"
+              }
+            ],
+            "isError": true,
+            "structuredContent": {
+              "error": {
+                "code": "non_convergence",
+                "message": "The general conic's exact coefficient ratios cannot be represented by the numerical intersection backend; no coincident, empty, or finite result was inferred from rounded coefficients."
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "nonzero-coordinate-underflow",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "intersections(circle((0,0),1),conic(1,0,2,1/2,0,-150000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001/100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000))"
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "code": "resource_limit",
+        "messageContains": [
+          "binary64"
+        ],
+        "referenceProof": "underflow"
+      },
+      "CLI": {
+        "passed": false,
+        "issues": [
+          "Expected resource_limit, received {'code': 'non_convergence', 'message': \"The general conic's exact coefficient ratios cannot be represented by the numerical intersection backend; no coincident, empty, or finite result was inferred from rounded coefficients.\"}"
+        ],
+        "reply": {
+          "error": {
+            "code": "non_convergence",
+            "message": "The general conic's exact coefficient ratios cannot be represented by the numerical intersection backend; no coincident, empty, or finite result was inferred from rounded coefficients."
+          },
+          "ok": false
+        }
+      },
+      "MCP": {
+        "passed": false,
+        "issues": [
+          "Expected resource_limit, received {'code': 'non_convergence', 'message': \"The general conic's exact coefficient ratios cannot be represented by the numerical intersection backend; no coincident, empty, or finite result was inferred from rounded coefficients.\"}"
+        ],
+        "reply": {
+          "id": "nonzero-coordinate-underflow",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"code\":\"non_convergence\",\"message\":\"The general conic's exact coefficient ratios cannot be represented by the numerical intersection backend; no coincident, empty, or finite result was inferred from rounded coefficients.\"}",
+                "type": "text"
+              }
+            ],
+            "isError": true,
+            "structuredContent": {
+              "error": {
+                "code": "non_convergence",
+                "message": "The general conic's exact coefficient ratios cannot be represented by the numerical intersection backend; no coincident, empty, or finite result was inferred from rounded coefficients."
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "nonzero-coordinate-overflow",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "intersections(conic(1/129268024285244029202859506754679807841776410678861936128521381710098620555471563572788805646091653854754871843687592077976478236601963684380352609545793132482523509469203984367000791001558608427184230553536270273107168874570479024647352377353904681882326583408145220171550303566164263234430209596495721542087657333558673369682739899146258277979424704141305288232311222637324104770833841256601034371456708466903774414873847429430393404609206583617614790452933148924908502738843280838900628406907725293878714170322626791740183989073411994552862100665557749342174408541732918418581273914419808592774223414444238384922624,0,1,0,0,-1),conic(1/129268024285244029202859506754679807841776410678861936128521381710098620555471563572788805646091653854754871843687592077976478236601963684380352609545793132482523509469203984367000791001558608427184230553536270273107168874570479024647352377353904681882326583408145220171550303566164263234430209596495721542087657333558673369682739899146258277979424704141305288232311222637324104770833841256601034371456708466903774414873847429430393404609206583617614790452933148924908502738843280838900628406907725293878714170322626791740183989073411994552862100665557749342174408541732918418581273914419808592774223414444238384922624,0,2,1/719077253944926363091722076315609893447190791576922629093720324630930703222003852530833909289630144084480455519485573430635159075257666489971389722557896497511071573699461941105208878404984376477812331808340023075352602729369851525895652442163308948653402042738345192959788983753918865219341425318496896548864,0,-13/8))"
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "code": "resource_limit",
+        "messageContains": [
+          "binary64"
+        ],
+        "referenceProof": "overflow"
+      },
+      "CLI": {
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "error": {
+            "code": "resource_limit",
+            "message": "The real result overflows binary64"
+          },
+          "ok": false
+        }
+      },
+      "MCP": {
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "id": "nonzero-coordinate-overflow",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"code\":\"resource_limit\",\"message\":\"The real result overflows binary64\"}",
+                "type": "text"
+              }
+            ],
+            "isError": true,
+            "structuredContent": {
+              "error": {
+                "code": "resource_limit",
+                "message": "The real result overflows binary64"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "direct-stored-binary64",
+      "request": {
+        "operation": "geometry",
+        "arguments": {
+          "op": "conicIntersections",
+          "first": {
+            "quadratic": {
+              "a": 1,
+              "b": 0,
+              "c": 1,
+              "d": 0,
+              "e": 0,
+              "f": -1
+            }
+          },
+          "second": {
+            "quadratic": {
+              "a": 1,
+              "b": 0,
+              "c": 2,
+              "d": 0.5,
+              "e": 0,
+              "f": -1.5000000000009095
+            }
+          },
+          "tolerance": 1e-10
+        }
+      },
+      "expected": {
+        "kind": "conic-result",
+        "count": 4,
+        "maximumULPs": 0,
+        "tolerance": 1e-10,
+        "maximumResidual": 1e-10
+      },
+      "CLI": {
+        "passed": false,
+        "issues": [
+          "Direct point 2 x differs from the independent zero-ULP coordinate"
+        ],
+        "reply": {
+          "ok": true,
+          "result": {
+            "maximumNormalizedResidual": 0,
+            "method": "Two coordinate resultants, derivative-isolated real roots, back-substitution and Newton refinement",
+            "notes": [
+              "Float64 numerical candidates validated against both conics; points closer than the requested tolerance may be unresolved. No symbolic completeness certificate is claimed."
+            ],
+            "points": [
+              {
+                "x": -0.49999999999939365,
+                "y": -0.8660254037847888
+              },
+              {
+                "x": -0.49999999999939365,
+                "y": 0.8660254037847888
+              },
+              {
+                "x": 0.9999999999993936,
+                "y": -1.1012587123220613e-06
+              },
+              {
+                "x": 0.9999999999993936,
+                "y": 1.1012587123220613e-06
+              }
+            ],
+            "tolerance": 1e-10
+          }
+        }
+      },
+      "MCP": {
+        "passed": false,
+        "issues": [
+          "Direct point 2 x differs from the independent zero-ULP coordinate"
+        ],
+        "reply": {
+          "id": "direct-stored-binary64",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"maximumNormalizedResidual\":0,\"method\":\"Two coordinate resultants, derivative-isolated real roots, back-substitution and Newton refinement\",\"notes\":[\"Float64 numerical candidates validated against both conics; points closer than the requested tolerance may be unresolved. No symbolic completeness certificate is claimed.\"],\"points\":[{\"x\":-0.49999999999939365,\"y\":-0.8660254037847888},{\"x\":-0.49999999999939365,\"y\":0.8660254037847888},{\"x\":0.9999999999993936,\"y\":-1.1012587123220613e-06},{\"x\":0.9999999999993936,\"y\":1.1012587123220613e-06}],\"tolerance\":1e-10}",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "maximumNormalizedResidual": 0,
+              "method": "Two coordinate resultants, derivative-isolated real roots, back-substitution and Newton refinement",
+              "notes": [
+                "Float64 numerical candidates validated against both conics; points closer than the requested tolerance may be unresolved. No symbolic completeness certificate is claimed."
+              ],
+              "points": [
+                {
+                  "x": -0.49999999999939365,
+                  "y": -0.8660254037847888
+                },
+                {
+                  "x": -0.49999999999939365,
+                  "y": 0.8660254037847888
+                },
+                {
+                  "x": 0.9999999999993936,
+                  "y": -1.1012587123220613e-06
+                },
+                {
+                  "x": 0.9999999999993936,
+                  "y": 1.1012587123220613e-06
+                }
+              ],
+              "tolerance": 1e-10
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "direct-stored-binary64-loose-tolerance",
+      "request": {
+        "operation": "geometry",
+        "arguments": {
+          "op": "conicIntersections",
+          "first": {
+            "quadratic": {
+              "a": 1,
+              "b": 0,
+              "c": 1,
+              "d": 0,
+              "e": 0,
+              "f": -1
+            }
+          },
+          "second": {
+            "quadratic": {
+              "a": 1,
+              "b": 0,
+              "c": 2,
+              "d": 0.5,
+              "e": 0,
+              "f": -1.5000000000009095
+            }
+          },
+          "tolerance": 0.1
+        }
+      },
+      "expected": {
+        "kind": "conic-result",
+        "count": 4,
+        "maximumULPs": 0,
+        "tolerance": 0.1,
+        "maximumResidual": 1e-10
+      },
+      "CLI": {
+        "passed": false,
+        "issues": [
+          "Direct conic cardinality differs from exact elimination"
+        ],
+        "reply": {
+          "ok": true,
+          "result": {
+            "maximumNormalizedResidual": 0,
+            "method": "Two coordinate resultants, derivative-isolated real roots, back-substitution and Newton refinement",
+            "notes": [
+              "Float64 numerical candidates validated against both conics; points closer than the requested tolerance may be unresolved. No symbolic completeness certificate is claimed."
+            ],
+            "points": [
+              {
+                "x": -0.49999999999939365,
+                "y": -0.8660254037847888
+              },
+              {
+                "x": -0.49999999999939365,
+                "y": 0.8660254037847888
+              },
+              {
+                "x": 0.9999999999993936,
+                "y": -1.1012587123220613e-06
+              }
+            ],
+            "tolerance": 0.1
+          }
+        }
+      },
+      "MCP": {
+        "passed": false,
+        "issues": [
+          "Direct conic cardinality differs from exact elimination"
+        ],
+        "reply": {
+          "id": "direct-stored-binary64-loose-tolerance",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"maximumNormalizedResidual\":0,\"method\":\"Two coordinate resultants, derivative-isolated real roots, back-substitution and Newton refinement\",\"notes\":[\"Float64 numerical candidates validated against both conics; points closer than the requested tolerance may be unresolved. No symbolic completeness certificate is claimed.\"],\"points\":[{\"x\":-0.49999999999939365,\"y\":-0.8660254037847888},{\"x\":-0.49999999999939365,\"y\":0.8660254037847888},{\"x\":0.9999999999993936,\"y\":-1.1012587123220613e-06}],\"tolerance\":0.1}",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "maximumNormalizedResidual": 0,
+              "method": "Two coordinate resultants, derivative-isolated real roots, back-substitution and Newton refinement",
+              "notes": [
+                "Float64 numerical candidates validated against both conics; points closer than the requested tolerance may be unresolved. No symbolic completeness certificate is claimed."
+              ],
+              "points": [
+                {
+                  "x": -0.49999999999939365,
+                  "y": -0.8660254037847888
+                },
+                {
+                  "x": -0.49999999999939365,
+                  "y": 0.8660254037847888
+                },
+                {
+                  "x": 0.9999999999993936,
+                  "y": -1.1012587123220613e-06
+                }
+              ],
+              "tolerance": 0.1
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "stored-document-typed-intersections",
+      "request": {
+        "operation": "geometry",
+        "arguments": {
+          "op": "typedIntersections",
+          "geometry": {
+            "nodes": [
+              {
+                "id": "first",
+                "construction": {
+                  "conic": {
+                    "_0": {
+                      "quadratic": {
+                        "a": 1,
+                        "b": 0,
+                        "c": 1,
+                        "d": 0,
+                        "e": 0,
+                        "f": -1
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "id": "second",
+                "construction": {
+                  "conic": {
+                    "_0": {
+                      "quadratic": {
+                        "a": 1,
+                        "b": 0,
+                        "c": 2,
+                        "d": 0.5,
+                        "e": 0,
+                        "f": -1.5000000000009095
+                      }
+                    }
+                  }
+                }
+              }
+            ],
+            "constraints": []
+          },
+          "firstID": "first",
+          "secondID": "second"
+        }
+      },
+      "expected": {
+        "kind": "typed-points",
+        "count": 4,
+        "maximumULPs": 0,
+        "sourceExact": false
+      },
+      "CLI": {
+        "passed": false,
+        "issues": [
+          "Unexpected original-conic error: {'code': 'operation_error', 'message': 'The operation could not be completed. The data is missing.'}"
+        ],
+        "reply": {
+          "error": {
+            "code": "operation_error",
+            "message": "The operation could not be completed. The data is missing."
+          },
+          "ok": false
+        }
+      },
+      "MCP": {
+        "passed": false,
+        "issues": [
+          "Unexpected original-conic error: {'code': 'operation_error', 'message': 'The operation could not be completed. The data is missing.'}"
+        ],
+        "reply": {
+          "id": "stored-document-typed-intersections",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"code\":\"operation_error\",\"message\":\"The operation could not be completed. The data is missing.\"}",
+                "type": "text"
+              }
+            ],
+            "isError": true,
+            "structuredContent": {
+              "error": {
+                "code": "operation_error",
+                "message": "The operation could not be completed. The data is missing."
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "verificationIssues": [],
+  "scope": "General nondegenerate conic references with exact independent incidence identities. Neither full algebra nor UI acceptance is established.",
+  "version": {
+    "build": "76",
+    "displayName": "Axiom 0.1.0 Beta 1",
+    "version": "0.1.0-beta.1"
+  },
+  "sourceFingerprintAfter": "b7071d78675b8b7edd194e25513c0bac981cc808e736f2f59d6ac027887ac339",
+  "cliPassed": 5,
+  "mcpPassed": 5,
+  "passed": false,
+  "finishedAt": "2026-12-31T17:04:55.802201+00:00"
+}

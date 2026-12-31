@@ -165,6 +165,9 @@ def preflight(cases):
             if arguments['op'] == 'conicIntersections':
                 actual = [arguments['first']['quadratic'], arguments['second']['quadratic']]
             else:
+                require(all(isinstance(node.get('label'), str)
+                            for node in arguments['geometry']['nodes']),
+                        'Stored GeometryNode JSON needs its required label field')
                 actual = [node['construction']['conic']['_0']['quadratic']
                           for node in arguments['geometry']['nodes']]
             stored = [[Q.from_float(float(row[key])) for key in ('a','b','c','d','e','f')]

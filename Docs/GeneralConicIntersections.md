@@ -101,3 +101,34 @@ release condition is changed by this baseline.
 A missing/limited result remains explicit; no partial intersection list is
 accepted as complete. Native macOS, packaged helpers, UI, physical acceptance
 and final acceptance of every original requirement remain separate.
+
+## Actual original baseline and isolated fixture correction
+
+Commit `b3d639516ac01bfeafb55cb58d39a910de2c4a2f` ran as
+[53004581751](https://github.com/airanluo-dot/Axiom/actions/runs/53004581751),
+[job 164118933108](https://github.com/airanluo-dot/Axiom/actions/runs/53004581751/job/164118933108).
+It **failed**: 10 XCTest methods, 4 passed and 6 failed (7 original assertion
+failures), with no error or skip; CLI and MCP each passed 5/20. The 15 independent
+reference controls and both locked-dependency checks passed. The run actually
+restored its exact native-math cache key; it executed Swift 6.2.4 on Linux x86_64.
+It is not a Darwin or native-app result.
+
+[Before/Summary.json](Evidence/GeneralConicIntersections/Before/Summary.json)
+records the immutable source/fingerprint, original request/reply results,
+XML, dependency logs and complete original job log. All eight present framed
+members were reconstructed and their original byte counts and SHA-256 hashes
+verified. Missing native ABI and prior-control receipts remain explicitly
+missing; those commands were not scheduled in this baseline. The artifact API
+metadata is retained separately from member verification; its ZIP was not
+independently downloaded in this recovery.
+
+The 15 unsuccessful requests include **14 mathematical/capability-contract
+failures and one fixture-schema failure**. The stored-document JSON omitted
+`GeometryNode.label` on both original nodes. Codable requires this field even
+though the Swift initializer supplies a default. Both helpers returned the
+original missing-data error before intersection evaluation. The correction adds
+only `label: ""` on those two nodes plus a preflight check. The original fixture
+and checker remain saved verbatim under Before. All 20 IDs, original conic bits,
+reference mathematics, counts, range/collision expectations and 0-ULP bounds
+remain unchanged. A corrected baseline is still required against unchanged
+product Sources; this documentation does not claim that baseline has passed.

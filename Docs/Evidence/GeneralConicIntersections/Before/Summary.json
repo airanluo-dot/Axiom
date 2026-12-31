@@ -1,0 +1,388 @@
+{
+  "schemaVersion": 1,
+  "phase": "original-before",
+  "sourceCommit": "b3d639516ac01bfeafb55cb58d39a910de2c4a2f",
+  "sourceFingerprint": "b7071d78675b8b7edd194e25513c0bac981cc808e736f2f59d6ac027887ac339",
+  "productSourcesTree": "fa70b4463447e82d9d86b47fdab7e109c256f712",
+  "baselineCommit": "17686b24054d3799d23a1d11daf8c0e919aa5bb0",
+  "sourceChanges": false,
+  "runURL": "https://github.com/airanluo-dot/Axiom/actions/runs/53004581751",
+  "jobURL": "https://github.com/airanluo-dot/Axiom/actions/runs/53004581751/job/164118933108",
+  "conclusion": "failure",
+  "macOSExecution": false,
+  "releaseAcceptance": "pending",
+  "artifact": {
+    "id": 18346715888,
+    "name": "General-conic-b3d639516ac01bfeafb55cb58d39a910de2c4a2f",
+    "size_in_bytes": 101888,
+    "url": "https://api.github.com/repos/airanluo-dot/Axiom/actions/artifacts/18346715888",
+    "archive_download_url": "https://api.github.com/repos/airanluo-dot/Axiom/actions/artifacts/18346715888/zip",
+    "expired": false,
+    "created_at": "2026-12-31T17:04:59Z",
+    "expires_at": "2027-01-14T17:04:59Z",
+    "updated_at": "2026-12-31T17:04:59Z",
+    "digest": "sha256:10a628eb3731270daa14b82df64fe399f5f1eaf1f31bb38587d27e8f092c7c8c",
+    "workflow_run": {
+      "id": 53004581751,
+      "repository_id": 1518101032,
+      "head_repository_id": 1518101032,
+      "head_branch": "codex/general-conic-intersections-20261231",
+      "head_sha": "b3d639516ac01bfeafb55cb58d39a910de2c4a2f"
+    }
+  },
+  "archiveIndependentlyDownloaded": false,
+  "originalRecovery": "Complete decoded GitHub job log; every present selected member reconstructed from ordered original BEGIN/DATA/END frames, then byte length and SHA-256 verified before writing. Archive API digest is metadata, not a locally verified archive.",
+  "jobLog": {
+    "bytes": 620690,
+    "sha256": "64445501a1b8e0b3927897d01c8c8214154add863656d396a1fc5deca6c88df4"
+  },
+  "files": [
+    {
+      "schemaVersion": 1,
+      "path": "SourceIdentity.json",
+      "status": "present",
+      "bytes": 678,
+      "sha256": "eb578c09363b61321f1065731b5373b4903f981233ba0553c7ccf8ba9c1666d9",
+      "encoding": "base64",
+      "base64Characters": 904,
+      "chunks": 1,
+      "sourceCommit": "b3d639516ac01bfeafb55cb58d39a910de2c4a2f",
+      "sourceFingerprint": "b7071d78675b8b7edd194e25513c0bac981cc808e736f2f59d6ac027887ac339"
+    },
+    {
+      "schemaVersion": 1,
+      "path": "ReferenceControls.json",
+      "status": "present",
+      "bytes": 141876,
+      "sha256": "6fa16dec56e0400933338857fb94577019f0950a49257375ed684b07744ea38a",
+      "encoding": "base64",
+      "base64Characters": 189168,
+      "chunks": 47,
+      "sourceCommit": "b3d639516ac01bfeafb55cb58d39a910de2c4a2f",
+      "sourceFingerprint": "b7071d78675b8b7edd194e25513c0bac981cc808e736f2f59d6ac027887ac339"
+    },
+    {
+      "schemaVersion": 1,
+      "path": "tests.xml",
+      "status": "present",
+      "bytes": 2106,
+      "sha256": "dad505b458e79306c5e0d896f4dca83f0f61c1d4b58b651da6259d1d7b419277",
+      "encoding": "base64",
+      "base64Characters": 2808,
+      "chunks": 1,
+      "sourceCommit": "b3d639516ac01bfeafb55cb58d39a910de2c4a2f",
+      "sourceFingerprint": "b7071d78675b8b7edd194e25513c0bac981cc808e736f2f59d6ac027887ac339"
+    },
+    {
+      "schemaVersion": 1,
+      "path": "ReferenceResults.json",
+      "status": "present",
+      "bytes": 108786,
+      "sha256": "abefcaabfabbaeedacab8960c604ac933a0c40be7a76d33a459051d4f651743f",
+      "encoding": "base64",
+      "base64Characters": 145048,
+      "chunks": 36,
+      "sourceCommit": "b3d639516ac01bfeafb55cb58d39a910de2c4a2f",
+      "sourceFingerprint": "b7071d78675b8b7edd194e25513c0bac981cc808e736f2f59d6ac027887ac339"
+    },
+    {
+      "schemaVersion": 1,
+      "path": "NativeResults.json",
+      "status": "missing",
+      "bytes": null,
+      "sha256": null,
+      "encoding": "base64",
+      "base64Characters": 0,
+      "chunks": 0,
+      "sourceCommit": "b3d639516ac01bfeafb55cb58d39a910de2c4a2f",
+      "sourceFingerprint": "b7071d78675b8b7edd194e25513c0bac981cc808e736f2f59d6ac027887ac339"
+    },
+    {
+      "schemaVersion": 1,
+      "path": "ExistingControls.json",
+      "status": "missing",
+      "bytes": null,
+      "sha256": null,
+      "encoding": "base64",
+      "base64Characters": 0,
+      "chunks": 0,
+      "sourceCommit": "b3d639516ac01bfeafb55cb58d39a910de2c4a2f",
+      "sourceFingerprint": "b7071d78675b8b7edd194e25513c0bac981cc808e736f2f59d6ac027887ac339"
+    },
+    {
+      "schemaVersion": 1,
+      "path": "FactoredConicResults.json",
+      "status": "missing",
+      "bytes": null,
+      "sha256": null,
+      "encoding": "base64",
+      "base64Characters": 0,
+      "chunks": 0,
+      "sourceCommit": "b3d639516ac01bfeafb55cb58d39a910de2c4a2f",
+      "sourceFingerprint": "b7071d78675b8b7edd194e25513c0bac981cc808e736f2f59d6ac027887ac339"
+    },
+    {
+      "schemaVersion": 1,
+      "path": "ConicPrecisionResults.json",
+      "status": "missing",
+      "bytes": null,
+      "sha256": null,
+      "encoding": "base64",
+      "base64Characters": 0,
+      "chunks": 0,
+      "sourceCommit": "b3d639516ac01bfeafb55cb58d39a910de2c4a2f",
+      "sourceFingerprint": "b7071d78675b8b7edd194e25513c0bac981cc808e736f2f59d6ac027887ac339"
+    },
+    {
+      "schemaVersion": 1,
+      "path": "ArcResults.json",
+      "status": "missing",
+      "bytes": null,
+      "sha256": null,
+      "encoding": "base64",
+      "base64Characters": 0,
+      "chunks": 0,
+      "sourceCommit": "b3d639516ac01bfeafb55cb58d39a910de2c4a2f",
+      "sourceFingerprint": "b7071d78675b8b7edd194e25513c0bac981cc808e736f2f59d6ac027887ac339"
+    },
+    {
+      "schemaVersion": 1,
+      "path": "reference-controls.log",
+      "status": "present",
+      "bytes": 63,
+      "sha256": "73926b5fef6d5ace3e3fffec13964382843cc1c3230b7ed9b6906f4aed501869",
+      "encoding": "base64",
+      "base64Characters": 84,
+      "chunks": 1,
+      "sourceCommit": "b3d639516ac01bfeafb55cb58d39a910de2c4a2f",
+      "sourceFingerprint": "b7071d78675b8b7edd194e25513c0bac981cc808e736f2f59d6ac027887ac339"
+    },
+    {
+      "schemaVersion": 1,
+      "path": "reference.log",
+      "status": "present",
+      "bytes": 93,
+      "sha256": "a3483c8bdfc0499ed6ee4349e6d9b8330eff06202f2105ea7bc5114a58b2c024",
+      "encoding": "base64",
+      "base64Characters": 124,
+      "chunks": 1,
+      "sourceCommit": "b3d639516ac01bfeafb55cb58d39a910de2c4a2f",
+      "sourceFingerprint": "b7071d78675b8b7edd194e25513c0bac981cc808e736f2f59d6ac027887ac339"
+    },
+    {
+      "schemaVersion": 1,
+      "path": "native-reference.log",
+      "status": "missing",
+      "bytes": null,
+      "sha256": null,
+      "encoding": "base64",
+      "base64Characters": 0,
+      "chunks": 0,
+      "sourceCommit": "b3d639516ac01bfeafb55cb58d39a910de2c4a2f",
+      "sourceFingerprint": "b7071d78675b8b7edd194e25513c0bac981cc808e736f2f59d6ac027887ac339"
+    },
+    {
+      "schemaVersion": 1,
+      "path": "native-math-check.log",
+      "status": "present",
+      "bytes": 60,
+      "sha256": "9e6cd21ccd7f85da9060e16740c22db76f5170d26515b54a3deda9ab648e28ff",
+      "encoding": "base64",
+      "base64Characters": 80,
+      "chunks": 1,
+      "sourceCommit": "b3d639516ac01bfeafb55cb58d39a910de2c4a2f",
+      "sourceFingerprint": "b7071d78675b8b7edd194e25513c0bac981cc808e736f2f59d6ac027887ac339"
+    },
+    {
+      "schemaVersion": 1,
+      "path": "swiftmath-check.log",
+      "status": "present",
+      "bytes": 113,
+      "sha256": "5531e79bd1c1d0cc1324ce685d19a4ac4948208e7611c0ad3a77406a8c078b94",
+      "encoding": "base64",
+      "base64Characters": 152,
+      "chunks": 1,
+      "sourceCommit": "b3d639516ac01bfeafb55cb58d39a910de2c4a2f",
+      "sourceFingerprint": "b7071d78675b8b7edd194e25513c0bac981cc808e736f2f59d6ac027887ac339"
+    }
+  ],
+  "xctest": {
+    "testcases": 10,
+    "passed": 4,
+    "failed": 6,
+    "errors": 0,
+    "skipped": 0,
+    "rawAssertionFailures": 7
+  },
+  "references": {
+    "caseCount": 20,
+    "CLI": {
+      "passed": 5,
+      "failed": 15
+    },
+    "MCP": {
+      "passed": 5,
+      "failed": 15
+    },
+    "verificationIssues": [],
+    "independentControlsPassed": 15,
+    "failedCases": [
+      {
+        "id": "nonconcentric-four-original",
+        "category": "mathematical-or-capability-contract-failure",
+        "CLI": [
+          "Unexpected original-conic error: {'code': 'non_convergence', 'message': \"The general conic's exact coefficient ratios cannot be represented by the numerical intersection backend; no coincident, empty, or finite result was inferred from rounded coefficients.\"}"
+        ],
+        "MCP": [
+          "Unexpected original-conic error: {'code': 'non_convergence', 'message': \"The general conic's exact coefficient ratios cannot be represented by the numerical intersection backend; no coincident, empty, or finite result was inferred from rounded coefficients.\"}"
+        ]
+      },
+      {
+        "id": "nonconcentric-four-reversed",
+        "category": "mathematical-or-capability-contract-failure",
+        "CLI": [
+          "Unexpected original-conic error: {'code': 'non_convergence', 'message': \"The general conic's exact coefficient ratios cannot be represented by the numerical intersection backend; no coincident, empty, or finite result was inferred from rounded coefficients.\"}"
+        ],
+        "MCP": [
+          "Unexpected original-conic error: {'code': 'non_convergence', 'message': \"The general conic's exact coefficient ratios cannot be represented by the numerical intersection backend; no coincident, empty, or finite result was inferred from rounded coefficients.\"}"
+        ]
+      },
+      {
+        "id": "nonconcentric-past-tangency-two",
+        "category": "mathematical-or-capability-contract-failure",
+        "CLI": [
+          "Unexpected original-conic error: {'code': 'non_convergence', 'message': \"The general conic's exact coefficient ratios cannot be represented by the numerical intersection backend; no coincident, empty, or finite result was inferred from rounded coefficients.\"}"
+        ],
+        "MCP": [
+          "Unexpected original-conic error: {'code': 'non_convergence', 'message': \"The general conic's exact coefficient ratios cannot be represented by the numerical intersection backend; no coincident, empty, or finite result was inferred from rounded coefficients.\"}"
+        ]
+      },
+      {
+        "id": "rotated-cross-term-four",
+        "category": "mathematical-or-capability-contract-failure",
+        "CLI": [
+          "Unexpected original-conic error: {'code': 'non_convergence', 'message': \"The general conic's exact coefficient ratios cannot be represented by the numerical intersection backend; no coincident, empty, or finite result was inferred from rounded coefficients.\"}"
+        ],
+        "MCP": [
+          "Unexpected original-conic error: {'code': 'non_convergence', 'message': \"The general conic's exact coefficient ratios cannot be represented by the numerical intersection backend; no coincident, empty, or finite result was inferred from rounded coefficients.\"}"
+        ]
+      },
+      {
+        "id": "sheared-noncircular-pair-four",
+        "category": "mathematical-or-capability-contract-failure",
+        "CLI": [
+          "Unexpected original-conic error: {'code': 'non_convergence', 'message': \"The general conic's exact coefficient ratios cannot be represented by the numerical intersection backend; no coincident, empty, or finite result was inferred from rounded coefficients.\"}"
+        ],
+        "MCP": [
+          "Unexpected original-conic error: {'code': 'non_convergence', 'message': \"The general conic's exact coefficient ratios cannot be represented by the numerical intersection backend; no coincident, empty, or finite result was inferred from rounded coefficients.\"}"
+        ]
+      },
+      {
+        "id": "sheared-noncircular-pair-reversed",
+        "category": "mathematical-or-capability-contract-failure",
+        "CLI": [
+          "Unexpected original-conic error: {'code': 'non_convergence', 'message': \"The general conic's exact coefficient ratios cannot be represented by the numerical intersection backend; no coincident, empty, or finite result was inferred from rounded coefficients.\"}"
+        ],
+        "MCP": [
+          "Unexpected original-conic error: {'code': 'non_convergence', 'message': \"The general conic's exact coefficient ratios cannot be represented by the numerical intersection backend; no coincident, empty, or finite result was inferred from rounded coefficients.\"}"
+        ]
+      },
+      {
+        "id": "negative-equation-scales",
+        "category": "mathematical-or-capability-contract-failure",
+        "CLI": [
+          "Unexpected original-conic error: {'code': 'non_convergence', 'message': \"The general conic's exact coefficient ratios cannot be represented by the numerical intersection backend; no coincident, empty, or finite result was inferred from rounded coefficients.\"}"
+        ],
+        "MCP": [
+          "Unexpected original-conic error: {'code': 'non_convergence', 'message': \"The general conic's exact coefficient ratios cannot be represented by the numerical intersection backend; no coincident, empty, or finite result was inferred from rounded coefficients.\"}"
+        ]
+      },
+      {
+        "id": "translated-nonconcentric-four",
+        "category": "mathematical-or-capability-contract-failure",
+        "CLI": [
+          "Unexpected original-conic error: {'code': 'non_convergence', 'message': \"The general conic's exact coefficient ratios cannot be represented by the numerical intersection backend; no coincident, empty, or finite result was inferred from rounded coefficients.\"}"
+        ],
+        "MCP": [
+          "Unexpected original-conic error: {'code': 'non_convergence', 'message': \"The general conic's exact coefficient ratios cannot be represented by the numerical intersection backend; no coincident, empty, or finite result was inferred from rounded coefficients.\"}"
+        ]
+      },
+      {
+        "id": "mixed-rational-cubic",
+        "category": "mathematical-or-capability-contract-failure",
+        "CLI": [
+          "Point 0 coordinate 0 differs from independent zero-ULP projection"
+        ],
+        "MCP": [
+          "Point 0 coordinate 0 differs from independent zero-ULP projection"
+        ]
+      },
+      {
+        "id": "mixed-rational-cubic-reversed",
+        "category": "mathematical-or-capability-contract-failure",
+        "CLI": [
+          "Point 0 coordinate 0 differs from independent zero-ULP projection"
+        ],
+        "MCP": [
+          "Point 0 coordinate 0 differs from independent zero-ULP projection"
+        ]
+      },
+      {
+        "id": "distinct-points-projection-collision",
+        "category": "mathematical-or-capability-contract-failure",
+        "CLI": [
+          "Expected operation_error, received {'code': 'non_convergence', 'message': \"The general conic's exact coefficient ratios cannot be represented by the numerical intersection backend; no coincident, empty, or finite result was inferred from rounded coefficients.\"}"
+        ],
+        "MCP": [
+          "Expected operation_error, received {'code': 'non_convergence', 'message': \"The general conic's exact coefficient ratios cannot be represented by the numerical intersection backend; no coincident, empty, or finite result was inferred from rounded coefficients.\"}"
+        ]
+      },
+      {
+        "id": "nonzero-coordinate-underflow",
+        "category": "mathematical-or-capability-contract-failure",
+        "CLI": [
+          "Expected resource_limit, received {'code': 'non_convergence', 'message': \"The general conic's exact coefficient ratios cannot be represented by the numerical intersection backend; no coincident, empty, or finite result was inferred from rounded coefficients.\"}"
+        ],
+        "MCP": [
+          "Expected resource_limit, received {'code': 'non_convergence', 'message': \"The general conic's exact coefficient ratios cannot be represented by the numerical intersection backend; no coincident, empty, or finite result was inferred from rounded coefficients.\"}"
+        ]
+      },
+      {
+        "id": "direct-stored-binary64",
+        "category": "mathematical-or-capability-contract-failure",
+        "CLI": [
+          "Direct point 2 x differs from the independent zero-ULP coordinate"
+        ],
+        "MCP": [
+          "Direct point 2 x differs from the independent zero-ULP coordinate"
+        ]
+      },
+      {
+        "id": "direct-stored-binary64-loose-tolerance",
+        "category": "mathematical-or-capability-contract-failure",
+        "CLI": [
+          "Direct conic cardinality differs from exact elimination"
+        ],
+        "MCP": [
+          "Direct conic cardinality differs from exact elimination"
+        ]
+      },
+      {
+        "id": "stored-document-typed-intersections",
+        "category": "fixture-schema-error",
+        "CLI": [
+          "Unexpected original-conic error: {'code': 'operation_error', 'message': 'The operation could not be completed. The data is missing.'}"
+        ],
+        "MCP": [
+          "Unexpected original-conic error: {'code': 'operation_error', 'message': 'The operation could not be completed. The data is missing.'}"
+        ]
+      }
+    ]
+  },
+  "correction": {
+    "caseID": "stored-document-typed-intersections",
+    "reason": "GeometryNode Codable requires label even though its Swift initializer has a default. The original two JSON nodes omitted it, and both helpers returned operation_error: The data is missing. This is not an intersection-kernel result.",
+    "changes": "Add only label:\"\" to the two existing nodes and require label to be a string in fixture preflight. Preserve all 20 IDs, coefficients, operations, expected counts, errors and 0-ULP comparisons.",
+    "next": "Run the corrected harness against the identical product Sources tree before implementing the kernel."
+  }
+}
