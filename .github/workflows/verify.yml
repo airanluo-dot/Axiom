@@ -48,6 +48,9 @@ jobs:
       - name: Verify normal tail and quantile ABI independently
         if: ${{ !cancelled() && steps.portable-dependencies.outcome == 'success' }}
         run: python3 script/test_normal_tail_native.py
+      - name: Verify exact-source rational projection ABI independently
+        if: ${{ !cancelled() && steps.portable-dependencies.outcome == 'success' }}
+        run: python3 script/test_rational_projection_native.py
       - name: Compile and exercise shared offline modules
         if: ${{ !cancelled() && steps.portable-dependencies.outcome == 'success' }}
         run: |
@@ -75,6 +78,8 @@ jobs:
             artifacts/polynomial-real-root-count/Results.json
             artifacts/native-flint-functions/
             artifacts/normal-tail-native/
+            artifacts/rational-projection-native/
+            artifacts/rational-projection/ReferenceResults.json
             artifacts/normal-tail/ReferenceResults.json
             artifacts/normal-interval/ReferenceResults.json
             artifacts/factored-conic-intersections/ReferenceResults.json
@@ -111,7 +116,8 @@ jobs:
     # Independent platform checks share no portable job outputs. Queue the Mac
     # job immediately; both jobs remain required evidence for acceptance.
     runs-on: xcode-27
-    timeout-minutes: 40
+    # The actual student XCUITest also compiles a separate debug test bundle.
+    timeout-minutes: 55
     env:
       AXIOM_RECOGNITION_DIAGNOSTICS: '1'
     steps:
@@ -148,6 +154,9 @@ jobs:
       - name: Verify normal tail and quantile ABI independently
         if: ${{ !cancelled() && steps.native-environment.outcome == 'success' }}
         run: python3 script/test_normal_tail_native.py
+      - name: Verify exact-source rational projection ABI independently
+        if: ${{ !cancelled() && steps.native-environment.outcome == 'success' }}
+        run: python3 script/test_rational_projection_native.py
       - name: Save verified native dependencies
         uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830 # v4, pinned
         if: ${{ steps.native-cache.outputs.cache-hit != 'true' }}
@@ -227,6 +236,9 @@ jobs:
       - name: Isolate packaged handwriting failures and retain stopped stacks
         if: ${{ !cancelled() && steps.distribution.outcome == 'success' }}
         run: python3 script/diagnose_native_handwriting.py dist/Axiom.app --output artifacts/handwriting-diagnostics
+      - name: Exercise the native student save and reopen workflow
+        if: ${{ !cancelled() && steps.distribution.outcome == 'success' }}
+        run: python3 script/test_native_student_ui.py --app dist/Axiom.app --output artifacts/native-student-ui
       - name: Preserve final native and helper process failure diagnostics
         if: ${{ always() && steps.native-environment.outcome == 'success' }}
         run: python3 script/collect_native_crash_reports.py --since artifacts/native-crashes/job-start
@@ -239,6 +251,14 @@ jobs:
             artifacts/native-test-host/
             artifacts/recognition-check/
             artifacts/handwriting-diagnostics/
+            artifacts/native-student-ui/*.json
+            artifacts/native-student-ui/*.png
+            artifacts/native-student-ui/*-accessibility.txt
+            artifacts/native-student-ui/Logs/
+            artifacts/native-student-ui/Documents/
+            artifacts/native-student-ui/Attachments/
+            artifacts/native-student-ui/Build.xcresult/
+            artifacts/native-student-ui/StudentUI.xcresult/
             artifacts/native-tests.xml
             artifacts/native-tests-swift-testing.xml
             artifacts/native-crashes/
@@ -276,6 +296,8 @@ jobs:
             artifacts/polynomial-real-root-count/Results.json
             artifacts/native-flint-functions/
             artifacts/normal-tail-native/
+            artifacts/rational-projection-native/
+            artifacts/rational-projection/ReferenceResults.json
             artifacts/normal-tail/ReferenceResults.json
             artifacts/normal-interval/ReferenceResults.json
             artifacts/factored-conic-intersections/ReferenceResults.json

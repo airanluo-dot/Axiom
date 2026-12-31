@@ -1,6 +1,22 @@
 # Axiom development continuation
 
-## CombinedRecognition on `codex/cloud-computation-20261231`, build 62
+## StudentUIIntegration on `codex/cloud-computation-20261231`, build 62
+
+Parent `8e197686feac64e9fc3d74523163e97cfe5902cf`. The source fingerprint is
+`d0bc537c3071cc3117237b1787440c1f35fe94f82d345f6ca532368c94bb15cd`. [Results and commands](Evidence/Cloud-StudentUIIntegration.json)
+and [raw outputs](Evidence/Cloud-StudentUIIntegration.zip) are from Linux before the push.
+
+Integrated the full parallel Build 61 history through 521791a. Both typed student document flows passed. The UI readback verifier also passed using a document created by the CLI as a control. This did not run XCUITest or OCR. Targeted checks passed 51 XCTest and 23 Swift Testing cases. The exact-source ABI passed 61 cases and each helper passed 45 projection cases.
+
+The native UI test retains the 19 original curve and background probes.
+It now tests each of two distinguishable colors at each location. The file
+reader checks both stored colors, selected graph identity and automatic
+comparison against explicit analysis. See [native UI](NativeStudentUI.md).
+PR 1 currently tests the earlier handwriting head. Preserve that job's
+independent outcomes and investigate its FLINT upstream failure. The updated
+Xcode target requires a new native run. The release gate remains closed.
+
+## Combined handwriting recognition on `codex/cloud-computation-20261231`, build 62
 
 Parent `986acd3a4b73ebabf40b55814bbf213c1c6005c0`. The source fingerprint is
 `b977f6d3792ec869c392ba5f8744d49077ed633260588bef93c7ce28b3586c34`. [Results and commands](Evidence/Cloud-CombinedRecognition.json)
@@ -17,7 +33,7 @@ Next incorporate the parallel UI notices, workflow and checkpoint, reconcile
 the two-curve default colors with the screen and file assertions, then run
 fresh tests. The existing PR Mac job is for the earlier source.
 
-## QuadraticProjection on `codex/cloud-computation-20261231`, build 62
+## Quadratic projection on `codex/cloud-computation-20261231`, build 62
 
 Parent `8b72d51a6b691cd8f1cc1c64a9916885b2baf0ca`. The source fingerprint is
 `13e8ce8dc752d889cb1fbfc9a4e02649cdb6afcd01b901b4ef513f8de111b9ea`. [Results and commands](Evidence/Cloud-QuadraticProjection.json)
@@ -31,7 +47,7 @@ neighbors. The current Apple Silicon job tests the earlier PR head. Integrate
 the new parallel UI, exact projection and handwriting commits next. Rerun all
 native and shared checks on the final tree. Full acceptance remains open.
 
-## PolynomialExclusions on `codex/cloud-computation-20261231`, build 62
+## Polynomial domain exclusions on `codex/cloud-computation-20261231`, build 62
 
 Parent `b1c9aa6967812d84f92d0678d3546331a721a556`. The source fingerprint is
 `8e262dbbf175079ae3e1b9a938c965103a139b08f75eb30879b4a0e95f6d2fb7`. [Results and commands](Evidence/Cloud-PolynomialExclusions.json)
@@ -50,7 +66,7 @@ preserve separate plotted points at equal machine coordinates. The PR Mac job
 has started and its FLINT upstream step failed. Its native evidence is pending.
 No native or physical acceptance is inferred from these shared results.
 
-## ProjectionMerge on `codex/cloud-computation-20261231`, build 62
+## Rational projection integration on `codex/cloud-computation-20261231`, build 62
 
 Parent `2745e3d46725f9ff734ae7bd535517362eba8860`. The source fingerprint is
 `7a34e4bfeed246dd491f73d9b762ae39e131a75010e6a2d38331ceb3c1a40d0f`. [Results and commands](Evidence/Cloud-ProjectionMerge.json)
@@ -141,14 +157,23 @@ merging. No released installer or physical acceptance has been established.
   preserving other writers' overlapping changes. No release until full
   coverage, native tests, physical use and `script/release_gate.py` pass.
 
-## Prior Build 61 integration branch snapshot
+## Parallel Build 61 shared verification
 
-- The complete unreleased goal remains0.1.0 Beta1, `v0.1.0-beta.1`; all358 original requirements remain mandatory and pending final acceptance.
-- Current isolated branch is `codex/build61-20261231`, based on the verified remote Build60 checkpoint `1e97c96009098713cdb685c8a74220401dfb4e3d`, tree `b4a23ef82f89c0e572e4439fc4595e109b0ef020`. Main remains Build58 `1d0745ae81c70933db1561661dfa92bdc8ed5745`; no newer main writer was found at the last read. Earlier branches, dirty worktrees and exact local/remote mappings remain preserved.
-- New-source complete Build61 verification has not run. The archived Build60 result of965 XCTest+58 Swift Testing and23 executable reference suites applies only to its recorded fingerprint.
-- Actual Build58 native evidence is now available:967 XCTest passed;109 Swift Testing methods ran,108 passed and the original handwriting fraction candidate assertion failed. Independent rasterization succeeded; the actual drawing PNG reached CoreML and returned a fraction. PencilKit text candidate generation still returned nil. The original207-member native artifact and5-member raw-log/metadata archive are retained in `Evidence/Build58-Native-CI.zip` and `Build58-Native-CI-Logs.zip`, indexed by `Build58-NativeCIResults.json`. The source-specific candidate repair is in progress.
-- Next: integrate the actual native CI evidence and the candidate-path repair, shared exact rational projection fixes, and the real native student UI target from isolated branches. Run their targeted checks before a new complete shared sequence. Preserve the original fraction assertion, raw strokes and candidate origins; do not claim recognition/UI acceptance from the earlier numeric results.
+- The only goal remains **Axiom 0.1.0 Beta 1**, `v0.1.0-beta.1`, unreleased. All **358** original IDs and requirements remain mandatory and pending final acceptance.
+- Isolated branch `codex/build61-20261231` descends from saved Build60 `1e97c96009098713cdb685c8a74220401dfb4e3d`. Main was freshly read at Build58 `1d0745ae81c70933db1561661dfa92bdc8ed5745`; no history or dirty worktree was replaced.
+- Actual clean local source **`4d43219f1fb40c28121b6be009de2cb322ba2bc9`**, identical implementation tree to remote **`c42e6c5a22e276947599c12fa30ebf33bd7a2f78`**, passed **977 XCTest**, **65 Swift Testing**, **24 independent executable reference suites** and all **12 command groups**. Source fingerprint before/after is **`8e2f602b8349658ad68cd7ed6cf3159dc4273ce1ebb1bb17dcaf2359667fabb2`**. See `Evidence/Build61-ReferenceResults.json` and its complete raw archive. These are Linux/shared results, not native/UI acceptance.
+- Exact-source rational operations now use the existing GMP/MPFR over the whole rational or whole supported function before final rounding. New references pass **45/45 per actual CLI/MCP** versus old Build58 **12/45**; native C checks pass **61/61**. Original complex range/log/arithmetic, normal50, conic25, arcs24+14 document checks and all previous suites pass. Resource bounds and exact-domain rejections remain explicit.
+- Shared handwriting retains the actual PencilKit text/nil groups and original strokes while adding separately sourced CoreML candidates only when needed. The model's raw LaTeX is preserved for the adopting workspace's function context. The **7 portable composition checks** use archived actual outputs and explicitly synthetic policy controls; they do not establish new model accuracy. The original Mac fraction assertion remains unchanged and pending a new run.
+- Native candidate UI now shows actual per-candidate source, raw model output and diagnostics; no automatic adoption. Machine descriptions document the optional supplementary result. Independent image, drawing and default-stroke diagnostics continue after failures and still fail overall when any required check fails.
+- The actual Build58 Mac evidence remains separate:967 XCTest passed;108/109 Swift Testing passed;20 machine suites passed. Original candidate absence failed, while the actual one3-stroke/27-point drawing reached CoreML and passed2/2 relocated formula checks+4/4 math checks. Original207-member native and5-member raw-log archives are retained. Earlier process traps did not recur in that identified-host run; no broader recognition acceptance is inferred.
+- Added real Xcode student UI execution to the existing native job, along with independent rational C and relocated50 normal/25 conic/45 rational references. XCUITest must type formulas, inspect actual curve pixels and exact intersections, save/reopen through native panels, then have CLI/MCP read that UI-written file. Only structural configuration and synthetic verifier checks have run locally; Mac compilation and actual UI execution remain pending.
 
+### Next concrete work and source association
+
+1. Save this full shared evidence checkpoint to the same remote branch, verify its exact Git tree, freshly compare main and fast-forward only from the observed ancestor. Preserve any concurrent writer. The implementation is already saved at remote c42e6c5; this document's later evidence commit is not claimed saved until its returned SHA is verified.
+2. Inspect the new exact main SHA's full native CI and focused handwriting run. Keep original fraction/source/correction assertions and all raw outputs. Read each independent test/ABI/reference/relocation/recognition/UI result, not just the workflow badge. Never substitute the earlier Build58 native or Build60 shared result.
+3. Continue the isolated exact conic algebraic-root work and the rest of the358-requirement ledger; complete local native/physical accessibility, input, offline and performance acceptance. `script/release_gate.py` remains blocked, and no tag/Release/installer publication is permitted.
+4. Reproduce shared verification with locked dependency and SwiftMath checks, `swift test --parallel`, native arithmetic/factor/Sturm/normal/rational/selected upstream references, `script/run_reference_checks.py`, repository and coverage checks. Native work adds actual packaging, identified-host Swift tests, moved helpers, formula/default-stroke diagnostics and `script/test_native_student_ui.py`.
 
 ## Archived Build60 same-source shared verification
 

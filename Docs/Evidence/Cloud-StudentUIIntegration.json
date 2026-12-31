@@ -1,0 +1,104 @@
+{
+  "schemaVersion": 1,
+  "recordedUTC": "2026-12-31T05:18:18.892551+00:00",
+  "version": {
+    "major": 0,
+    "minor": 1,
+    "patch": 0,
+    "prerelease": [
+      "beta",
+      "1"
+    ],
+    "build": 62,
+    "product": "Axiom",
+    "marketing": "0.1.0",
+    "semver": "0.1.0-beta.1",
+    "tag": "v0.1.0-beta.1",
+    "title": "Axiom 0.1.0 Beta 1",
+    "channel": "beta"
+  },
+  "branch": "codex/cloud-computation-20261231",
+  "parentCommit": "8e197686feac64e9fc3d74523163e97cfe5902cf",
+  "sourceFingerprint": "d0bc537c3071cc3117237b1787440c1f35fe94f82d345f6ca532368c94bb15cd",
+  "platform": "Linux x86_64",
+  "swift": "Swift version 6.2 (swift-6.2-RELEASE)\nTarget: x86_64-unknown-linux-gnu",
+  "commands": [
+    "python3 script/test_native_student_ui.py --check-configuration",
+    "swift test --parallel --filter 'handwriting|Handwriting|Stroke|FormulaRecognition|NativeStudentPlotWorkflowTests|WorkspaceFeatureSelection|RationalProjection|QuadraticProjection|PolynomialExclusion|NativePolynomialSolve' --xunit-output artifacts/ui-integration.xml",
+    "swift build --product axiom",
+    "swift build --product axiom-mcp",
+    "python3 script/test_rational_projection_native.py",
+    "python3 script/test_rational_projection_reference.py",
+    "python3 script/test_student_workflow.py --output artifacts/student-check-merge/typed",
+    "python3 script/verify_native_student_document.py artifacts/student-check-merge/ReadbackControl.axiom --binary-dir .build/debug --output artifacts/student-check-merge/Readback.json"
+  ],
+  "summary": "Integrated the full parallel Build 61 history through 521791a. Both typed student document flows passed. The UI readback verifier also passed using a document created by the CLI as a control. This did not run XCUITest or OCR. Targeted checks passed 51 XCTest and 23 Swift Testing cases. The exact-source ABI passed 61 cases and each helper passed 45 projection cases.",
+  "details": {
+    "mergedSource": "521791a560ea8a755100ef4d803242a7c73d5253",
+    "nativeUIExecuted": false,
+    "controlWrittenBy": "CLI",
+    "nativeSyntaxOnly": "swiftc -frontend -parse -target arm64-apple-macosx27.0 ..."
+  },
+  "nativeUIExecuted": false,
+  "releaseAcceptance": "pending",
+  "requirements": [
+    "INPUT-013",
+    "INPUT-014",
+    "PLOT2-011",
+    "LEARN-004",
+    "AGENT-004",
+    "SCI-002"
+  ],
+  "files": [
+    {
+      "path": "artifacts/ui-integration.xml",
+      "bytes": 8589,
+      "sha256": "1efc54801b22c870a225a9c0abac5695468574f3035e6fa40d1c661b442ebc9c"
+    },
+    {
+      "path": "artifacts/ui-integration-swift-testing.xml",
+      "bytes": 3383,
+      "sha256": "f7624142366b188fd72962bca391929c52da12e854960ce4f4736663c42bcbbe"
+    },
+    {
+      "path": "logs/ui-integration.log",
+      "bytes": 12798,
+      "sha256": "c33a606be8985d6f8280c578cf070d21aa87f1c2f703f4d8a8c949f84b2c2f25"
+    },
+    {
+      "path": "artifacts/student-check-merge/Configuration.json",
+      "bytes": 264,
+      "sha256": "707c345e559319fedeb1a0ac5ed140244c1f098c481a392b3bdf8e7be71cd832"
+    },
+    {
+      "path": "artifacts/student-check-merge/Readback.json",
+      "bytes": 137611,
+      "sha256": "d6bb2ac0aa595547ce4d74b262f49dd7d1b1e9285134f6d550da6c2f2d4f697f"
+    },
+    {
+      "path": "artifacts/student-check-merge/ReadbackControl.axiom",
+      "bytes": 1001,
+      "sha256": "2c0ea108a570fcbe6a1b9422b4cffb5139e9c349641955d8f7825635e3db6ec1"
+    },
+    {
+      "path": "artifacts/student-check-merge/typed/Results.json",
+      "bytes": 577087,
+      "sha256": "50f030f4ba3bf4fde6d1a626837a66aa0c9d6d6a3de19590e949b08c2abdc6ae"
+    },
+    {
+      "path": "artifacts/rational-projection-native/Results.json",
+      "bytes": 49224,
+      "sha256": "405765d7eb7ba9fa2985e79a3647febc84885f93ff8eba089b66da2e7fddd99a"
+    },
+    {
+      "path": "artifacts/rational-projection/ReferenceResults.json",
+      "bytes": 107656,
+      "sha256": "1efb0299e2e7b687af644d464dd45d4b476ad1b769341ac4fe24c13d14bcd403"
+    }
+  ],
+  "archive": {
+    "path": "Docs/Evidence/Cloud-StudentUIIntegration.zip",
+    "sha256": "3730d43eed0833cbf29d0444e006182c86ba5f45d27103de1ed88d3866adc777",
+    "bytes": 72802
+  }
+}

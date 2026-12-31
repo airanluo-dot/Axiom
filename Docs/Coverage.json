@@ -56,6 +56,12 @@
           "sourceFingerprint": "b977f6d3792ec869c392ba5f8744d49077ed633260588bef93c7ce28b3586c34",
           "record": "Docs/Evidence/Cloud-CombinedRecognition.json",
           "scope": "The parallel 3140a19 work and the cloud branch now share a single supplementary model invocation. The original nils, actual model evidence, shared parse, raw source, correction and caller context are preserved. The Linux integration run passed 1007 XCTest and 69 Swift Testing cases. The 27-suite executable run passed and the additional exact-source projection suite passed 45/45 per helper. Direct projection ABI passed 61/61."
+        },
+        {
+          "build": 62,
+          "sourceFingerprint": "d0bc537c3071cc3117237b1787440c1f35fe94f82d345f6ca532368c94bb15cd",
+          "record": "Docs/Evidence/Cloud-StudentUIIntegration.json",
+          "scope": "Integrated the full parallel Build 61 history through 521791a. Both typed student document flows passed. The UI readback verifier also passed using a document created by the CLI as a control. This did not run XCUITest or OCR. Targeted checks passed 51 XCTest and 23 Swift Testing cases. The exact-source ABI passed 61 cases and each helper passed 45 projection cases."
         }
       ]
     },
@@ -174,6 +180,13 @@
           "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52898681523",
           "referenceResults": "Docs/Evidence/Build58-NativeCIResults.json",
           "scope": "Build58 Darwin independently passes98/98 complex-hyperbolic native references+11 ABI controls and CLI/MCP94/94; elementary functions140/140+11 controls and CLI/MCP140/140; basic complex arithmetic36/36 per protocol. Original Mac lost-component and near-unit-log failures are preserved. Separate reproduced exact-rational projection gaps remain under repair; this does not establish complete complex-number acceptance."
+        },
+        {
+          "build": 61,
+          "sourceCommit": "4d43219f1fb40c28121b6be009de2cb322ba2bc9",
+          "sourceFingerprint": "8e2f602b8349658ad68cd7ed6cf3159dc4273ce1ebb1bb17dcaf2359667fabb2",
+          "referenceResults": "Docs/Evidence/Build61-ReferenceResults.json",
+          "scope": "Original exact-source complex conversion and rounding failures repaired using bounded GMP/MPFR;12 targeted XCTest,45/45 CLI/MCP references and existing complex arithmetic/hyperbolic/elementary suites pass within the977+65 shared run. Build58 separately verifies the earlier Darwin range/log fixes. Current-source Mac and complete complex/high-precision scope remain pending."
         }
       ]
     },
@@ -1932,6 +1945,12 @@
           "sourceFingerprint": "13e8ce8dc752d889cb1fbfc9a4e02649cdb6afcd01b901b4ef513f8de111b9ea",
           "record": "Docs/Evidence/Cloud-QuadraticProjection.json",
           "scope": "Reject out-of-interval algebraic conjugates before projection. Enclose the retained roots at higher precision and keep the original residual check. Graph analysis also retains different mathematical roots that round to the same coordinate. 94 targeted XCTest methods passed. Compared with 7/27 on the archived Build 61, both helpers now pass 27/27 quadratic, 39/39 exclusion and 17/17 original factored solver cases."
+        },
+        {
+          "build": 62,
+          "sourceFingerprint": "d0bc537c3071cc3117237b1787440c1f35fe94f82d345f6ca532368c94bb15cd",
+          "record": "Docs/Evidence/Cloud-StudentUIIntegration.json",
+          "scope": "Integrated the full parallel Build 61 history through 521791a. Both typed student document flows passed. The UI readback verifier also passed using a document created by the CLI as a control. This did not run XCUITest or OCR. Targeted checks passed 51 XCTest and 23 Swift Testing cases. The exact-source ABI passed 61 cases and each helper passed 45 projection cases."
         }
       ]
     },
@@ -4377,6 +4396,19 @@
           "sourceFingerprint": "b977f6d3792ec869c392ba5f8744d49077ed633260588bef93c7ce28b3586c34",
           "record": "Docs/Evidence/Cloud-CombinedRecognition.json",
           "scope": "The parallel 3140a19 work and the cloud branch now share a single supplementary model invocation. The original nils, actual model evidence, shared parse, raw source, correction and caller context are preserved. The Linux integration run passed 1007 XCTest and 69 Swift Testing cases. The 27-suite executable run passed and the additional exact-source projection suite passed 45/45 per helper. Direct projection ABI passed 61/61."
+        },
+        {
+          "build": 61,
+          "sourceCommit": "4d43219f1fb40c28121b6be009de2cb322ba2bc9",
+          "sourceFingerprint": "8e2f602b8349658ad68cd7ed6cf3159dc4273ce1ebb1bb17dcaf2359667fabb2",
+          "referenceResults": "Docs/Evidence/Build61-ReferenceResults.json",
+          "scope": "Seven portable composition tests pass for the new independently sourced CoreML supplement, archived actual Build58 output, synthetic context/rejection/cancellation controls and explicit correction contracts. No new native inference is claimed; original native fraction-candidate failure remains failed/pending until this source executes on Mac."
+        },
+        {
+          "build": 62,
+          "sourceFingerprint": "d0bc537c3071cc3117237b1787440c1f35fe94f82d345f6ca532368c94bb15cd",
+          "record": "Docs/Evidence/Cloud-StudentUIIntegration.json",
+          "scope": "Integrated the full parallel Build 61 history through 521791a. Both typed student document flows passed. The UI readback verifier also passed using a document created by the CLI as a control. This did not run XCUITest or OCR. Targeted checks passed 51 XCTest and 23 Swift Testing cases. The exact-source ABI passed 61 cases and each helper passed 45 projection cases."
         }
       ]
     },
@@ -4413,6 +4445,12 @@
           "sourceFingerprint": "b977f6d3792ec869c392ba5f8744d49077ed633260588bef93c7ce28b3586c34",
           "record": "Docs/Evidence/Cloud-CombinedRecognition.json",
           "scope": "The parallel 3140a19 work and the cloud branch now share a single supplementary model invocation. The original nils, actual model evidence, shared parse, raw source, correction and caller context are preserved. The Linux integration run passed 1007 XCTest and 69 Swift Testing cases. The 27-suite executable run passed and the additional exact-source projection suite passed 45/45 per helper. Direct projection ABI passed 61/61."
+        },
+        {
+          "build": 62,
+          "sourceFingerprint": "d0bc537c3071cc3117237b1787440c1f35fe94f82d345f6ca532368c94bb15cd",
+          "record": "Docs/Evidence/Cloud-StudentUIIntegration.json",
+          "scope": "Integrated the full parallel Build 61 history through 521791a. Both typed student document flows passed. The UI readback verifier also passed using a document created by the CLI as a control. This did not run XCUITest or OCR. Targeted checks passed 51 XCTest and 23 Swift Testing cases. The exact-source ABI passed 61 cases and each helper passed 45 projection cases."
         }
       ]
     },
@@ -4474,6 +4512,12 @@
           "sourceFingerprint": "13e8ce8dc752d889cb1fbfc9a4e02649cdb6afcd01b901b4ef513f8de111b9ea",
           "record": "Docs/Evidence/Cloud-QuadraticProjection.json",
           "scope": "Reject out-of-interval algebraic conjugates before projection. Enclose the retained roots at higher precision and keep the original residual check. Graph analysis also retains different mathematical roots that round to the same coordinate. 94 targeted XCTest methods passed. Compared with 7/27 on the archived Build 61, both helpers now pass 27/27 quadratic, 39/39 exclusion and 17/17 original factored solver cases."
+        },
+        {
+          "build": 62,
+          "sourceFingerprint": "d0bc537c3071cc3117237b1787440c1f35fe94f82d345f6ca532368c94bb15cd",
+          "record": "Docs/Evidence/Cloud-StudentUIIntegration.json",
+          "scope": "Integrated the full parallel Build 61 history through 521791a. Both typed student document flows passed. The UI readback verifier also passed using a document created by the CLI as a control. This did not run XCUITest or OCR. Targeted checks passed 51 XCTest and 23 Swift Testing cases. The exact-source ABI passed 61 cases and each helper passed 45 projection cases."
         }
       ]
     },
@@ -5561,6 +5605,12 @@
           "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52871509460/job/163677845487",
           "result": "Docs/Evidence/Build52-CIResults.json",
           "scope": "Actual Xcode App/metadata build, runtime exported-UTI conformance and both formula-drawing AppIntent dispatcher/error-boundary tests passed. Strict ad-hoc bundle verification, relocated helpers and process launch passed. Physical Shortcuts discovery/execution remains unperformed."
+        },
+        {
+          "build": 62,
+          "sourceFingerprint": "d0bc537c3071cc3117237b1787440c1f35fe94f82d345f6ca532368c94bb15cd",
+          "record": "Docs/Evidence/Cloud-StudentUIIntegration.json",
+          "scope": "Integrated the full parallel Build 61 history through 521791a. Both typed student document flows passed. The UI readback verifier also passed using a document created by the CLI as a control. This did not run XCUITest or OCR. Targeted checks passed 51 XCTest and 23 Swift Testing cases. The exact-source ABI passed 61 cases and each helper passed 45 projection cases."
         }
       ]
     },
@@ -6119,21 +6169,25 @@
     "branch": "codex/cloud-computation-20261231",
     "restoredCommit": "1d0745ae81c70933db1561661dfa92bdc8ed5745",
     "continuation": "Docs/DevelopmentProgress.md",
-    "validation": "The parallel 3140a19 work and the cloud branch now share a single supplementary model invocation. The original nils, actual model evidence, shared parse, raw source, correction and caller context are preserved. The Linux integration run passed 1007 XCTest and 69 Swift Testing cases. The 27-suite executable run passed and the additional exact-source projection suite passed 45/45 per helper. Direct projection ABI passed 61/61.",
+    "validation": "Integrated the full parallel Build 61 history through 521791a. Both typed student document flows passed. The UI readback verifier also passed using a document created by the CLI as a control. This did not run XCUITest or OCR. Targeted checks passed 51 XCTest and 23 Swift Testing cases. The exact-source ABI passed 61 cases and each helper passed 45 projection cases.",
     "verificationRecord": "Docs/Verification-2026-12-31.md",
     "previousImplementationCommit": "1e97c96009098713cdb685c8a74220401dfb4e3d",
-    "implementationParent": "986acd3a4b73ebabf40b55814bbf213c1c6005c0",
+    "implementationParent": "8e197686feac64e9fc3d74523163e97cfe5902cf",
     "previousReferenceResults": "Docs/Evidence/Build60-ReferenceResults.json",
     "previousCI": "https://github.com/airanluo-dot/Axiom/actions/runs/52904469752",
     "previousCIResults": "Docs/Evidence/Build58-PortableCIResults.json",
     "ciStatus": "This local source has no Mac or physical acceptance yet. Read the latest source-specific links in Docs/DevelopmentProgress.md.",
-    "sourceFingerprint": "b977f6d3792ec869c392ba5f8744d49077ed633260588bef93c7ce28b3586c34",
+    "sourceFingerprint": "d0bc537c3071cc3117237b1787440c1f35fe94f82d345f6ca532368c94bb15cd",
     "previousNativeCIResults": "Docs/Evidence/Build58-NativeCIResults.json",
     "lastCompleteSharedSourceFingerprint": "4d31694119203cd88b317bdf07d5ffa5441779433339f458e9d6874ad6b3fedf",
     "lastCompleteSharedReferenceResults": "Docs/Evidence/Cloud-handwriting61-Results.json",
-    "moduleReferenceResults": "Docs/Evidence/Cloud-CombinedRecognition.json",
+    "moduleReferenceResults": "Docs/Evidence/Cloud-StudentUIIntegration.json",
     "conicReferenceResults": "Docs/Evidence/Build60-Conic-Results.json",
     "normalReferenceResults": "Docs/Evidence/Build60-Normal-Results.json",
-    "mergedSource": "41c16aaf2c8912ee013212cf0944ab52f9117815"
+    "mergedSource": "521791a560ea8a755100ef4d803242a7c73d5253",
+    "targetedReferenceResults": "Docs/Evidence/Build61-TargetedResults.json",
+    "referenceResults": "Docs/Evidence/Build61-ReferenceResults.json",
+    "implementationCommit": "4d43219f1fb40c28121b6be009de2cb322ba2bc9",
+    "remoteImplementationCommit": "c42e6c5a22e276947599c12fa30ebf33bd7a2f78"
   }
 }

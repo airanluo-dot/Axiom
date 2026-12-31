@@ -595,3 +595,17 @@ only for the modules that actually ran there.
 Source `d82c75e45ccd6cf960161f88afd803dd7b28cc7c`, fingerprint `ee2411cc2437a2fbdc9421588ad637ae8e7ee1e28c79a1efed4686cbc0c61364`, passed965 XCTest,58 Swift Testing and23 independent executable reference suites on Linux x86_64. The eleven command groups include actual native C ABI and selected upstream calls. `Evidence/Build60-ReferenceResults.json` records exact commands, binary/resources and raw archive hashes. The complete sequence began and ended at the same fingerprint.
 
 Original358 requirements are retained; all remain pending final acceptance. Build58 native full-test failure, independent raster success and still-running subsequent diagnostics belong to that earlier source. No native UI, physical acceptance, release-gate pass, tag or published installer is inferred from this shared run.
+
+
+## Build61 same-source shared verification
+
+Clean local source `4d43219f1fb40c28121b6be009de2cb322ba2bc9` maps to the exact same Git tree
+as remote `c42e6c5a22e276947599c12fa30ebf33bd7a2f78`. Fingerprint `8e2f602b8349658ad68cd7ed6cf3159dc4273ce1ebb1bb17dcaf2359667fabb2`
+was unchanged across all12 command groups:977 XCTest,65 Swift Testing,24 actual
+executable reference suites and native dependency/ABI/upstream checks passed.
+`Evidence/Build61-ReferenceResults.json` preserves the raw archive, commands,
+binary hashes and scope. The new rational cases pass45/45 per CLI/MCP and61/61
+at the direct C ABI; the seven handwriting composition tests do not invoke a
+new native model. Original native handwriting absence remains failed/pending.
+All358 original requirements remain pending final acceptance; the release gate
+still blocks publication. New-source Mac/UI/physical results have not run.

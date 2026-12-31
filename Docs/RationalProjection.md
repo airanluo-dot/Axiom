@@ -19,7 +19,8 @@ Build 58 的实际 CLI/MCP 把精确 `0.9999999999999999` 转成了 `1`。
 ## 新桥和既有成熟依赖
 
 `Sources/CNativeMath/RationalProjection.cpp` 使用工程已经固定的 GMP/MPFR，
-无新依赖、运行时进程或网络。GMP `mpq_set_str`/`mpq_canonicalize` 保存整个
+无新依赖、运行时进程或网络。GMP `mpz_set_str` 分别读取分子和分母，
+再由 `mpq_canonicalize` 保存整个
 有理数；MPFR `mpfr_set_q` 的向下/向上舍入形成包含精确源的区间。
 `sqrt`、`log`、`log2`、`log10`、`asin`、`acos`、`acosh` 和 `atanh` 直接对该区间
 使用对应 MPFR 函数。递减的 `acos` 交换两端；度数转换在区间内完成，包含
@@ -111,3 +112,20 @@ swift test --filter 'RationalProjectionTests|RationalProjectionCancellationTests
 
 `script/generate_rational_projection_reference.py` 仅是开发参考生成器。生产引擎
 不导入 Python/mpmath；固定期望值只存在于测试，绝不传给产品计算接口。
+
+
+## Root integration checkpoint
+
+The first integrated Linux Swift run now passes all12 targeted XCTest methods;
+the actual current CLI/MCP each pass45/45 fixed cases. Two array-literal syntax
+errors in tests were corrected to `Double(1).nextDown`, preserving the expected
+value and original compiler logs. `Docs/Evidence/Build61-TargetedResults.json`
+records these exact source associations. Full shared regression, Darwin and
+relocated product checks remain pending at this checkpoint. The native ABI
+verifier uses Darwin `-dynamiclib` and Linux `-shared` explicitly.
+
+
+The complete integrated Linux sequence now also passes977 XCTest,65 Swift
+Testing and24 executable reference suites at the fingerprint recorded in
+`Docs/Evidence/Build61-ReferenceResults.json`. Native Mac/UI and full-scope
+acceptance are still pending; the prior module-only caveats remain applicable.

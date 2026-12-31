@@ -268,26 +268,30 @@ final class StudentWorkflowUITests: XCTestCase {
         let parabola = [-3.5, -3.0, -1.5, -0.5, 0.5, 1.5, 2.5, 3.5].map { ($0, ($0 * $0 - 4) / 2) }
         let line = [-4.0, -3.0, 0.5, 2.0, 4.5, 6.0, 7.0].map { ($0, $0 + 2) }
         let empty = [(-8.0, 8.0), (-6.0, 6.0), (7.0, 3.0), (6.0, 0.0)]
-        for (kind, locations, expected) in [("parabola", parabola, true), ("line", line, true), ("background-control", empty, false)] {
+        for (kind, locations) in [("parabola", parabola), ("line", line), ("background-control", empty)] {
             for (x, y) in locations {
                 let px = Int(((x + 10) / 20 * Double(bitmap.pixelsWide)).rounded())
                 let py = Int(((10 - y) / 20 * Double(bitmap.pixelsHigh)).rounded())
-                var found = false
+                let expectBlue = kind == "parabola", expectOrange = kind == "line"
+                var blue = false, orange = false
                 for ix in max(0, px - radius)...min(bitmap.pixelsWide - 1, px + radius) {
                     for iy in max(0, py - radius)...min(bitmap.pixelsHigh - 1, py + radius) {
-                        if let color = bitmap.colorAt(x: ix, y: iy)?.usingColorSpace(.sRGB),
-                           color.blueComponent - color.redComponent > 0.2,
-                           color.blueComponent - color.greenComponent > 0.1 { found = true }
+                        guard let color = bitmap.colorAt(x: ix, y: iy)?.usingColorSpace(.sRGB) else { continue }
+                        if color.blueComponent - color.redComponent > 0.2,
+                           color.blueComponent - color.greenComponent > 0.1 { blue = true }
+                        if color.redComponent - color.greenComponent > 0.2,
+                           color.greenComponent - color.blueComponent > 0.1 { orange = true }
                     }
                 }
                 probes.append(["curve": kind, "x": x, "y": y, "pixelX": px, "pixelY": py,
-                               "radiusPixels": radius, "expectedBlueStroke": expected, "observedBlueStroke": found])
-                try require(found == expected, "Canvas pixel probe failed for \(kind) at (\(x), \(y)); inspect retained PNG")
+                               "radiusPixels": radius, "expectedBlueStroke": expectBlue, "observedBlueStroke": blue,
+                               "expectedOrangeStroke": expectOrange, "observedOrangeStroke": orange])
+                try require(blue == expectBlue && orange == expectOrange, "Canvas pixel probe failed for \(kind) at (\(x), \(y)); inspect retained PNG")
             }
         }
         return ["png": name + ".png", "pngSHA256": digest(bytes), "pixelWidth": bitmap.pixelsWide,
                 "pixelHeight": bitmap.pixelsHigh, "probes": probes, "viewport": [-10, 10, -10, 10], "diagnostics": diagnostics,
-                "reference": "independent equations y=(x*x-4)/2 and y=x+2; default #0A84FF strokes"]
+                "reference": "independent equations y=(x*x-4)/2 and y=x+2; default #0A84FF parabola and #FF9500 line"]
     }
 
     @MainActor

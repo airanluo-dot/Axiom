@@ -28,4 +28,15 @@ enum NativeRecognitionReview {
         }
         return "已生成公式 LaTeX 候选。请核对根指数、上下标、分数及行列，再插入表达式。"
     }
+
+    static func handwritingFormulaNotice(_ supplement: HandwritingFormulaSupplement) -> String {
+        switch supplement.status {
+        case .candidate:
+            return "已保留原笔画和文字识别结果，并补充本机公式识别候选。请选择候选并校正后插入。"
+        case .reviewRequired:
+            return "公式模型返回了需要人工整理的结果，原始笔迹已保留。请查看模型原文和诊断，在下方校正所需公式。"
+        case .failed:
+            return "公式补充识别未能完成，原始笔迹和文字识别结果仍保留。可查看实际诊断，重新书写或手动输入。"
+        }
+    }
 }

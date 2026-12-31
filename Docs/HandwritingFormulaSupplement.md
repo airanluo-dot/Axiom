@@ -140,3 +140,20 @@ mathematics errors independently. A failing image or protocol no longer stops
 the other protocol or the explicit/default handwriting modes. The final gate
 still requires all original 12 image checks, 20 mathematical checks, two bounded
 incomplete checks, and the two separately counted handwriting paths to pass.
+
+
+## Integrated shared composition verification
+
+Root Build61 ran all seven portable composition checks successfully, including
+archived actual Build58 outputs, source-preserving custom-function semantics,
+precedence, incomplete output, provenance rejection, real error identity and
+cancellation. The explicitly synthetic controls are not model performance
+claims. `Docs/Evidence/Build61-TargetedResults.json` preserves the actual source
+fingerprint and logs. The original native fraction assertion, packaged default
+strokes and new candidate UI still require the new source's Mac run.
+
+
+The complete integrated Linux sequence now also passes977 XCTest,65 Swift
+Testing and24 executable reference suites at the fingerprint recorded in
+`Docs/Evidence/Build61-ReferenceResults.json`. Native Mac/UI and full-scope
+acceptance are still pending; the prior module-only caveats remain applicable.

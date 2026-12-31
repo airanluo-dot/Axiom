@@ -228,14 +228,15 @@ drawing mode independently recognized a fraction and evaluated correctly from
 the same strokes. The [original archive](Evidence/Build58-Native-CI.zip)
 preserves these separate outcomes and raw model tokens.
 
-The text path now offers an additional local formula proposal for isolated
-stacked ink with missing group text. It sends only the original drawing through
-the installed drawing renderer and Core ML pack. The result retains the original
-PencilKit text, queried groups and token inventory. A proposed fraction requires
-a matching drawing, stroke IDs, image hash, a complete single-region prediction
-and a single LaTeX fraction with two nonempty arguments. Model evidence stays
-attached to the candidate. The raw prediction is presented for user selection.
-The shared editor performs any correction and mathematical validation.
+When the primary transcript and layout contain no parseable mathematics,
+the shared stroke path calls the installed drawing renderer and Core ML
+pack once. [The supplementary result](HandwritingFormulaSupplement.md)
+keeps all PencilKit groups and raw model tokens. A complete single-region
+prediction must match the original drawing, identifiers, image hash and
+native decoder counts. The shared parser classifies its raw LaTeX without
+evaluating it. A measured horizontal stroke between upper and lower groups
+provides additional evidence for a fraction. Neither geometry nor a fixture
+can supply the predicted characters. The user can select and edit the proposal.
 
 The two files in `Tests/Fixtures/StrokeFormula` are unmodified Build 58
 observations, checked against the ZIP by `script/test_handwriting_diagnostics.py`.

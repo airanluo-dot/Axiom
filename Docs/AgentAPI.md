@@ -239,6 +239,33 @@ a formula. Handwriting uses `Schema/strokes.schema.json`, retains the original
 samples and does not invent per-character confidence. See the accuracy and
 two-dimensional layout acceptance requirements before treating OCR as complete.
 
+### Original strokes and supplementary formula candidates
+
+Default stroke recognition first preserves the actual PencilKit result. If
+neither its text nor an existing layout candidate parses as mathematics, the
+same validated drawing can be rasterized and passed to the installed local
+formula model. The original `source`, `text`, `lines`, `sourceDrawing`,
+`strokeLayout`, nil recognition groups and native failures remain unchanged.
+
+An optional `handwritingFormula` records the supplementary `source`,
+`engineVersion`, trigger, status (`candidate`, `review-required`, or `failed`),
+actual `formula` output, `rasterization`, candidate IDs, failure, parsing error
+and notes. A complete, single-region, parseable result can add a
+`layoutCandidates` entry with `source:"coreml-formula-drawing"` and its actual
+`engineVersion`. Its `expression` and `latex` preserve the model's raw LaTeX;
+parsing only validates syntax and suggests the candidate kind. It does not
+rewrite the expression using a default function context or evaluate it.
+
+The candidate identifies the original stroke IDs and entire drawing bounds;
+empty token/observation arrays do not invent per-character PencilKit positions.
+Incomplete, multi-region, mismatched-provenance or unparseable results retain
+their evidence without adding a mathematical candidate. Missing model
+resources retain the actual failure and still permit manual correction.
+Cancellation propagates. The user or agent must explicitly select and correct
+the candidate before inserting it into a workspace. See
+`Docs/HandwritingFormulaSupplement.md` for the evidence and remaining native
+verification. Images in default text mode still use Vision only.
+
 ### Explicit formula image and drawing recognition
 
 `recognize` accepts exactly one of `path`, `imageBase64`, or `drawing`.
@@ -246,15 +273,12 @@ two-dimensional layout acceptance requirements before treating OCR as complete.
 drawings continue to use PencilKit. `languages` retains its existing array of
 language identifiers; an empty array selects automatic text/stroke recognition.
 
-When queried groups lack usable text in an isolated stack with a horizontal
-rule, the drawing text route can request one local whole-drawing observation.
-The PencilKit transcript, nil group values, language settings and token ranges
-stay intact. A complete single fraction may appear in `layoutCandidates` with
-`formulaEvidence.formula` and `formulaEvidence.raster`. Its stroke IDs cover the
-original drawing. Its PencilKit token and observation arrays are empty. Use the
-candidate only after review. Incomplete or out-of-scope observations are retained
-in `unadoptedStrokeFormula`. Failures remain in `nativeFailures`. The primary
-`text` can be empty even when there is a usable correction candidate.
+Each whole-drawing model candidate also carries self-contained
+`formulaEvidence.formula` and `formulaEvidence.raster` from that same invocation.
+Candidate IDs link back to `handwritingFormula`. A partial or unsuitable
+observation with matching drawing and PNG metadata remains available in
+`unadoptedStrokeFormula`. A failed request is recorded in
+`handwritingFormula.failure`. No model result overwrites the primary text.
 
 For a formula image or formula drawing, explicitly set `imageMode:"formula"`.
 The existing parameter name also applies to the `drawing` source. Images call
@@ -312,8 +336,8 @@ native preprocessing, timings and any recorded native failure. Incomplete
 decoding retains its actual partial text and tokens. Ordinary text/stroke
 responses retain their existing fields and omit `formula`.
 
-Neither the shared recognition operation nor CLI/MCP parses or executes this
-LaTeX. A completed token stream is not a correctness guarantee. Explicit
+Explicit formula mode returns this LaTeX without parsing or executing it.
+A completed token stream is not a correctness guarantee. Explicit
 separators such as top-level `\\quad` or a multi-line formula environment require
 selecting or correcting a single region; separate formulas are never joined
 into a product or silently evaluated together. Retain the raw result, review

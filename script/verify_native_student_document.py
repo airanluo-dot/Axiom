@@ -58,8 +58,9 @@ def check_document(document):
     require(len({block.get('id') for block in blocks}) == 2, 'Distinct UI blocks lost their identities')
     require({key: document.get('settings', {}).get(key) for key in BOUNDS} == BOUNDS,
             'Saved viewport differs from the Canvas pixel-reference viewport')
-    require(all(block.get('style', {}).get('color') == '#0A84FF' and
-                block.get('style', {}).get('lineWidth') == 2 and
+    require([block.get('style', {}).get('color') for block in blocks] == ['#0A84FF', '#FF9500'],
+            'The two curve colors differ from the per-curve Canvas references')
+    require(all(block.get('style', {}).get('lineWidth') == 2 and
                 block.get('style', {}).get('opacity') == 1 and
                 not block.get('style', {}).get('colorExpression') for block in blocks),
             'Saved stroke settings differ from the actual Canvas pixel-reference settings')
@@ -191,8 +192,15 @@ def main():
                     canvas = ui[key]
                     require(digest(ui_path.parent/canvas['png']) == canvas['pngSHA256'], 'Retained Canvas PNG differs from UI receipt')
                     probes = canvas.get('probes', [])
-                    require(len(probes) == 19 and all(probe['expectedBlueStroke'] == probe['observedBlueStroke'] for probe in probes),
-                            'Actual Canvas probe evidence is missing or failed')
+                    required = [('parabola', x, (x*x-4)/2) for x in [-3.5, -3, -1.5, -0.5, 0.5, 1.5, 2.5, 3.5]]
+                    required += [('line', x, x+2) for x in [-4, -3, 0.5, 2, 4.5, 6, 7]]
+                    required += [('background-control', x, y) for x, y in [(-8, 8), (-6, 6), (7, 3), (6, 0)]]
+                    require([(p['curve'], p['x'], p['y']) for p in probes] == required,
+                            'The Canvas probes must cover all coordinates on each original curve and background')
+                    for probe in probes:
+                        require(probe['expectedBlueStroke'] is probe['observedBlueStroke'] is (probe['curve'] == 'parabola')
+                                and probe['expectedOrangeStroke'] is probe['observedOrangeStroke'] is (probe['curve'] == 'line'),
+                                'The two independent Canvas color observations disagree with the selected curve')
                 receipt['nativeUIAcceptance'] = 'reported-by-matching-ui-receipt; xcresult-required-by-runner'
         for protocol in ('CLI', 'MCP'):
             current = {'status': 'running'}
@@ -206,6 +214,14 @@ def main():
                 current['analysis'] = call(protocol, 'analyze', {'document': reopened, 'expression': EXPRESSIONS[0],
                     'compareExpressions': [EXPRESSIONS[1]], 'lower': BOUNDS['xMin'], 'upper': BOUNDS['xMax']})
                 current['intersectionCheck'] = check_intersections(current['analysis'])
+                automatic = call(protocol, 'analyze', {'path': str(document_path), 'blockID': reopened['blocks'][0]['id']})
+                current['automatic'] = automatic
+                check_intersections(automatic)
+                require(automatic['selection'] == {'revision': reopened['revision'], 'blockID': reopened['blocks'][0]['id'],
+                        'comparisonIDs': [reopened['blocks'][1]['id']], 'omittedComparisonCount': 0},
+                        'The selected UI graph did not discover the other active graph')
+                require({k: v for k, v in automatic.items() if k != 'selection'} == current['analysis'],
+                        'Automatic and explicit analysis of the UI document disagree')
                 current['graphs'] = []
                 for index, block in enumerate(reopened['blocks']):
                     graph = {'blockID': block['id'], 'source': block['source']}
