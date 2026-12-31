@@ -1,5 +1,31 @@
 # Axiom development continuation
 
+## Build 67 Apple readback on codex/cloud-computation-20261231
+
+The [original PR 1 Mac job](https://github.com/airanluo-dot/Axiom/actions/runs/52951897364/job/163943342003) tested
+`167527a95b0ff98939e7d5c4b440c1e97d31e1d1`, with the same tree as `7eb6bee628b1bf4382f511b72743296cc3e4f353`.
+[Checked records](Evidence/Cloud-Native-167527a.json) and
+[retained bytes](Evidence/Cloud-Native-167527a.zip) preserve the failed run.
+8 of 1,410 XCTest methods failed, with 99 messages in the two hosted readout
+methods and 11 in the six directory methods. 135 Swift Testing checks passed.
+All 64 executable reference log hashes matched. Actual native installers
+matched the 132-entry app tree, signed ad-hoc without a verified staple.
+No installer was published. The axiom-mcp disk-write diagnostic reports
+8,589.93 MB over 1,431 seconds with no action taken. The samples include the
+Core ML loader. This does not attribute those writes to one user action.
+
+The student workflow passed, including the exact intersections, 57 image
+probes, trace, drag and keyboard movement, independent window, Undo, autosave
+and cross-protocol readback. The later [focused run](https://github.com/airanluo-dot/Axiom/actions/runs/52955728301/job/163956111173)
+on `5be65bb5b2920efcd4afedfd32dc26da020752b9` repeated that pass but failed on the second
+window launch and the same two hosted methods. [Results](Evidence/Cloud-Native-5be65bb.json)
+and [retained bytes](Evidence/Cloud-Native-5be65bb.zip) preserve those failures.
+Each student attachment had 52 matching files. Neither record describes a physical Mac.
+
+Parent `798d558a7d150c069d8f28fb519886bc4e921160`. Follow [the new run](https://github.com/airanluo-dot/Axiom/actions/runs/52961519887)
+on `798d558` before changing the directory or hosted readout status.
+The first trial uses the revised [publication policy](ReleaseValidation.md).
+
 ## StatisticalEvidencePath67 on `codex/cloud-computation-20261231`, build 67
 
 Parent `2ef05a8c94181fc124da6bea6a1576fa123762a3`. The source fingerprint is
