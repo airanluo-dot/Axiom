@@ -1,0 +1,159 @@
+{
+  "schemaVersion": 1,
+  "sourceCommit": "61bb89a4d7b3d8595e354f68e8e2ea33fa4ad9d4",
+  "sourceFingerprint": "2549e3ac8c59265ba0f9eff0943452dabebe1f085890c680d8a9789b021e3498",
+  "runID": 52989938693,
+  "jobID": 164069701899,
+  "runURL": "https://github.com/airanluo-dot/Axiom/actions/runs/52989938693",
+  "environment": {
+    "sourceCommit": "61bb89a4d7b3d8595e354f68e8e2ea33fa4ad9d4",
+    "baseSource": "fe34a1235084d2561246bd92a8b2df8abe010177",
+    "sourceFingerprint": "2549e3ac8c59265ba0f9eff0943452dabebe1f085890c680d8a9789b021e3498",
+    "phase": "after",
+    "productDifferencesFromBase": [
+      "Sources/AxiomMath/GaussianMatrix.swift",
+      "Sources/AxiomMath/MathMatrix.swift",
+      "Sources/CNativeMath/GaussianMatrix.cpp",
+      "Sources/CNativeMath/include/AxiomGaussianMatrix.h"
+    ],
+    "worktreeChanges": [],
+    "system": "Linux",
+    "architecture": "x86_64",
+    "swiftVersion": "Swift version 6.2.4 (swift-6.2.4-RELEASE)\nTarget: x86_64-unknown-linux-gnu",
+    "nativeExecuted": false
+  },
+  "xctest": {
+    "count": 62,
+    "passedMethodCount": 62,
+    "failedMethodCount": 0,
+    "skipped": 0
+  },
+  "referenceChecks": [
+    {
+      "path": "artifacts/complex-matrix-inverse/ReferenceResults.json",
+      "caseCount": 32,
+      "cliPassed": 32,
+      "mcpPassed": 32,
+      "passed": true,
+      "verificationIssues": []
+    },
+    {
+      "path": "artifacts/complex-matrix-unified/ReferenceResults.json",
+      "caseCount": 7,
+      "cliPassed": 7,
+      "mcpPassed": 7,
+      "passed": true,
+      "verificationIssues": []
+    },
+    {
+      "path": "artifacts/complex-matrix-determinant/ReferenceResults.json",
+      "caseCount": 27,
+      "cliPassed": 27,
+      "mcpPassed": 27,
+      "passed": true,
+      "verificationIssues": []
+    },
+    {
+      "path": "artifacts/matrix-operations/ReferenceResults.json",
+      "caseCount": 97,
+      "cliPassed": 97,
+      "mcpPassed": 97,
+      "passed": true,
+      "verificationIssues": []
+    },
+    {
+      "path": "artifacts/matrix-range/ReferenceResults.json",
+      "caseCount": 124,
+      "cliPassed": 124,
+      "mcpPassed": 124,
+      "passed": true,
+      "verificationIssues": []
+    },
+    {
+      "path": "artifacts/small-eigen/ReferenceResults.json",
+      "caseCount": 20,
+      "cliPassed": 20,
+      "mcpPassed": 20,
+      "passed": true,
+      "verificationIssues": []
+    },
+    {
+      "path": "artifacts/list-control-reference/ReferenceResults.json",
+      "caseCount": 32,
+      "cliPassed": 32,
+      "mcpPassed": 32,
+      "passed": true,
+      "verificationIssues": []
+    },
+    {
+      "path": "artifacts/complex-matrix-rref/ReferenceResults.json",
+      "caseCount": 31,
+      "cliPassed": 31,
+      "mcpPassed": 31,
+      "passed": true,
+      "verificationIssues": []
+    }
+  ],
+  "rrefABI": {
+    "completed": false,
+    "caseCount": null,
+    "status": "The verifier process terminated with a segmentation fault; no Results.json was written. The run cannot claim the 26 ABI cases executed."
+  },
+  "staticVerifierCorrection": {
+    "source": "https://github.com/flintlib/flint/blob/v3.6.0/src/flint.h.in",
+    "declaration": "FLINT_DLL extern char flint_version[];",
+    "previousCandidate": "61bb89a4d7b3d8595e354f68e8e2ea33fa4ad9d4",
+    "reason": "The native verification script must read the address of the exported char array, not interpret its characters as a pointer.",
+    "productChanged": false
+  },
+  "correctionCommit": "88bc23c40908e6e3b7d797db02e2517d6140d964",
+  "correctedRun": {
+    "id": 52990236413,
+    "job": 164071345138,
+    "status": "in_progress at the time this record was saved; no conclusion claimed"
+  },
+  "artifact": {
+    "id": 18340500980,
+    "name": "ComplexMatrixRREF-61bb89a4d7b3d8595e354f68e8e2ea33fa4ad9d4",
+    "size_in_bytes": 1668582,
+    "url": "https://api.github.com/repos/airanluo-dot/Axiom/actions/artifacts/18340500980",
+    "archive_download_url": "https://api.github.com/repos/airanluo-dot/Axiom/actions/artifacts/18340500980/zip",
+    "expired": false,
+    "created_at": "2026-12-31T15:26:24Z",
+    "expires_at": "2027-01-14T15:26:23Z",
+    "updated_at": "2026-12-31T15:26:24Z",
+    "digest": "sha256:bf650e4068015a2ba9210bc392d86a1191f0e02cd58954743e91f4a3a16d2b5c",
+    "workflow_run": {
+      "id": 52989938693,
+      "repository_id": 1518101032,
+      "head_repository_id": 1518101032,
+      "head_branch": "codex/complex-matrix-rref-20261231",
+      "head_sha": "61bb89a4d7b3d8595e354f68e8e2ea33fa4ad9d4"
+    }
+  },
+  "savedFiles": {
+    "Docs/Evidence/ComplexMatrixRREF-InitialAfter-61bb89-Job.log": {
+      "sha256": "7ae17834e52ae7cc78212827e0f7c6ccaade40098ba96c406c109d71b3b74739",
+      "utf8Bytes": 1034334
+    },
+    "Docs/Evidence/ComplexMatrixRREF-InitialAfter-61bb89-Validation.json": {
+      "sha256": "f1c9380fb23ad8d17799d30cce6e188d776f5d2459641bd4f11134945f90da3e",
+      "utf8Bytes": 534413
+    },
+    "Docs/Evidence/ComplexMatrixRREF-InitialAfter-61bb89-Reference.json": {
+      "sha256": "303681d11c2908bfec434de981b4e67c48ed7b265c64f67b08a6ffcf3cc96def",
+      "utf8Bytes": 236916
+    },
+    "Docs/Evidence/ComplexMatrixRREF-InitialAfter-61bb89-Tests.xml": {
+      "sha256": "6401b5443e7ff281233b92a8232bdfdaf70bd5f848a38bf1b482f037f0af32e1",
+      "utf8Bytes": 10024
+    }
+  },
+  "evidenceValid": false,
+  "passed": false,
+  "verificationIssues": [
+    "Actual nonreal RREF ABI receipt is missing"
+  ],
+  "nativeExecuted": false,
+  "fullFeatureAcceptance": false
+}
