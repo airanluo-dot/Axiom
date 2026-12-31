@@ -131,7 +131,13 @@ public struct AutomationService: Sendable {
         case "integrate":
             let e = try engine(a), expression = try a.string("expression"), variable = try a.string("variable", default: "x")
             if a["lower"] != nil || a["upper"] != nil {
-                return try .from(e.integrateNumerically(expression, variable: variable, lower: a.number("lower"), upper: a.number("upper"), tolerance: a.number("tolerance", default: 1e-9)))
+                let result = try e.integrateFinite(expression, variable: variable, lower: a.number("lower"), upper: a.number("upper"),
+                    tolerance: a.number("tolerance", default: 1e-9),
+                    maximumEvaluations: a.integer("maximumEvaluations", default: 500_000, range: 1...500_000))
+                switch result {
+                case .scalar(let scalar): return try .from(scalar)
+                case .matrix(let matrix): return try .from(matrix)
+                }
             }
             var result = try symbolic(e.integrateSymbolically(expression, variable: variable)).objectValue ?? [:]
             result["integrationConstant"] = .string("C"); return .object(result)

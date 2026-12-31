@@ -1,0 +1,1934 @@
+{
+  "schemaVersion": 1,
+  "cases": [
+    {
+      "id": "scaled-formula",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "integral(t*matrix([[1,2],[3,4]]),t,0,1)"
+        }
+      },
+      "expected": {
+        "kind": "matrix",
+        "values": [
+          [
+            "1/2",
+            "1"
+          ],
+          [
+            "3/2",
+            "2"
+          ]
+        ],
+        "absoluteTolerance": "2e-10",
+        "reference": "Integral of t from 0 to 1 is 1/2. Apply that scalar to every entry.",
+        "requirements": [
+          "CAS-011",
+          "FN-025",
+          "MAT-013",
+          "MAT-004"
+        ]
+      }
+    },
+    {
+      "id": "scaled-structured",
+      "request": {
+        "operation": "integrate",
+        "arguments": {
+          "expression": "t*matrix([[1,2],[3,4]])",
+          "variable": "t",
+          "lower": 0,
+          "upper": 1
+        }
+      },
+      "expected": {
+        "kind": "matrix",
+        "values": [
+          [
+            "1/2",
+            "1"
+          ],
+          [
+            "3/2",
+            "2"
+          ]
+        ],
+        "absoluteTolerance": "2e-10",
+        "reference": "Integral of t from 0 to 1 is 1/2. Apply that scalar to every entry.",
+        "requirements": [
+          "CAS-011",
+          "FN-025",
+          "MAT-013",
+          "MAT-004"
+        ]
+      }
+    },
+    {
+      "id": "workspace-formula",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "integral(t*A,t,0,1)",
+          "document": {
+            "schemaVersion": 1,
+            "id": "B1574E53-C008-49F4-B417-6DBAA6B07A21",
+            "revision": "539D8742-E2F7-4245-AB80-834F5026B69D",
+            "mode": "learning",
+            "title": "matrix integration",
+            "blocks": [
+              {
+                "id": "0AD25994-BC81-48BE-B42A-3E6DEE0805B1",
+                "kind": "expression",
+                "title": "A",
+                "source": "A=matrix([[1/3,-2],[3,4]])",
+                "enabled": true,
+                "style": {
+                  "color": "#0A84FF",
+                  "lineWidth": 2,
+                  "opacity": 1
+                }
+              }
+            ],
+            "variables": {},
+            "settings": {
+              "angleMode": "radians",
+              "precision": 15,
+              "xMin": -10,
+              "xMax": 10,
+              "yMin": -10,
+              "yMax": 10,
+              "zMin": -10,
+              "zMax": 10,
+              "showGrid": true
+            }
+          }
+        }
+      },
+      "expected": {
+        "kind": "matrix",
+        "values": [
+          [
+            "1/6",
+            "-1"
+          ],
+          [
+            "3/2",
+            "2"
+          ]
+        ],
+        "absoluteTolerance": "2e-10",
+        "reference": "A is the original exact rational block. Its coefficients are halved.",
+        "requirements": [
+          "CAS-011",
+          "FN-025",
+          "MAT-013",
+          "MAT-004"
+        ]
+      }
+    },
+    {
+      "id": "workspace-structured",
+      "request": {
+        "operation": "integrate",
+        "arguments": {
+          "expression": "t*A",
+          "variable": "t",
+          "lower": 0,
+          "upper": 1,
+          "document": {
+            "schemaVersion": 1,
+            "id": "B1574E53-C008-49F4-B417-6DBAA6B07A21",
+            "revision": "539D8742-E2F7-4245-AB80-834F5026B69D",
+            "mode": "learning",
+            "title": "matrix integration",
+            "blocks": [
+              {
+                "id": "0AD25994-BC81-48BE-B42A-3E6DEE0805B1",
+                "kind": "expression",
+                "title": "A",
+                "source": "A=matrix([[1/3,-2],[3,4]])",
+                "enabled": true,
+                "style": {
+                  "color": "#0A84FF",
+                  "lineWidth": 2,
+                  "opacity": 1
+                }
+              }
+            ],
+            "variables": {},
+            "settings": {
+              "angleMode": "radians",
+              "precision": 15,
+              "xMin": -10,
+              "xMax": 10,
+              "yMin": -10,
+              "yMax": 10,
+              "zMin": -10,
+              "zMax": 10,
+              "showGrid": true
+            }
+          }
+        }
+      },
+      "expected": {
+        "kind": "matrix",
+        "values": [
+          [
+            "1/6",
+            "-1"
+          ],
+          [
+            "3/2",
+            "2"
+          ]
+        ],
+        "absoluteTolerance": "2e-10",
+        "reference": "A is the original exact rational block. Its coefficients are halved.",
+        "requirements": [
+          "CAS-011",
+          "FN-025",
+          "MAT-013",
+          "MAT-004"
+        ]
+      }
+    },
+    {
+      "id": "reverse-formula",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "integral(matrix([[t,t^2,t^3],[1,0,-1]]),t,2,0)"
+        }
+      },
+      "expected": {
+        "kind": "matrix",
+        "values": [
+          [
+            "-2",
+            "-8/3",
+            "-4"
+          ],
+          [
+            "-2",
+            "0",
+            "2"
+          ]
+        ],
+        "absoluteTolerance": "2e-10",
+        "reference": "Reverse the signs of the power-rule values on [0,2].",
+        "requirements": [
+          "CAS-011",
+          "FN-025",
+          "MAT-013"
+        ]
+      }
+    },
+    {
+      "id": "reverse-structured",
+      "request": {
+        "operation": "integrate",
+        "arguments": {
+          "expression": "matrix([[t,t^2,t^3],[1,0,-1]])",
+          "variable": "t",
+          "lower": 2,
+          "upper": 0
+        }
+      },
+      "expected": {
+        "kind": "matrix",
+        "values": [
+          [
+            "-2",
+            "-8/3",
+            "-4"
+          ],
+          [
+            "-2",
+            "0",
+            "2"
+          ]
+        ],
+        "absoluteTolerance": "2e-10",
+        "reference": "Reverse the signs of the power-rule values on [0,2].",
+        "requirements": [
+          "CAS-011",
+          "FN-025",
+          "MAT-013"
+        ]
+      }
+    },
+    {
+      "id": "shifted-formula",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "integral(matrix([[t^3+2*t,-t^2],[5/6,1-t]]),t,-1,2)"
+        }
+      },
+      "expected": {
+        "kind": "matrix",
+        "values": [
+          [
+            "27/4",
+            "-3"
+          ],
+          [
+            "5/2",
+            "3/2"
+          ]
+        ],
+        "absoluteTolerance": "2e-10",
+        "reference": "Use x^4/4+x², -x³/3, 5x/6 and x-x²/2 at endpoints -1 and 2.",
+        "requirements": [
+          "CAS-011",
+          "FN-025",
+          "MAT-013"
+        ]
+      }
+    },
+    {
+      "id": "shifted-structured",
+      "request": {
+        "operation": "integrate",
+        "arguments": {
+          "expression": "matrix([[t^3+2*t,-t^2],[5/6,1-t]])",
+          "variable": "t",
+          "lower": -1,
+          "upper": 2
+        }
+      },
+      "expected": {
+        "kind": "matrix",
+        "values": [
+          [
+            "27/4",
+            "-3"
+          ],
+          [
+            "5/2",
+            "3/2"
+          ]
+        ],
+        "absoluteTolerance": "2e-10",
+        "reference": "Use x^4/4+x², -x³/3, 5x/6 and x-x²/2 at endpoints -1 and 2.",
+        "requirements": [
+          "CAS-011",
+          "FN-025",
+          "MAT-013"
+        ]
+      }
+    },
+    {
+      "id": "constant-matrix-formula",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "integral(matrix([[1/7],[2/3],[-1/2]]),t,-1,2)"
+        }
+      },
+      "expected": {
+        "kind": "matrix",
+        "values": [
+          [
+            "3/7"
+          ],
+          [
+            "2"
+          ],
+          [
+            "-3/2"
+          ]
+        ],
+        "absoluteTolerance": "2e-10",
+        "reference": "Constant column multiplied by interval width three.",
+        "requirements": [
+          "CAS-011",
+          "FN-025",
+          "MAT-013"
+        ]
+      }
+    },
+    {
+      "id": "constant-matrix-structured",
+      "request": {
+        "operation": "integrate",
+        "arguments": {
+          "expression": "matrix([[1/7],[2/3],[-1/2]])",
+          "variable": "t",
+          "lower": -1,
+          "upper": 2
+        }
+      },
+      "expected": {
+        "kind": "matrix",
+        "values": [
+          [
+            "3/7"
+          ],
+          [
+            "2"
+          ],
+          [
+            "-3/2"
+          ]
+        ],
+        "absoluteTolerance": "2e-10",
+        "reference": "Constant column multiplied by interval width three.",
+        "requirements": [
+          "CAS-011",
+          "FN-025",
+          "MAT-013"
+        ]
+      }
+    },
+    {
+      "id": "zero-width-formula",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "integral(matrix([[1/t,t]]),t,0,0)"
+        }
+      },
+      "expected": {
+        "kind": "matrix",
+        "values": [
+          [
+            "0",
+            "0"
+          ]
+        ],
+        "absoluteTolerance": "2e-10",
+        "reference": "A statically rectangular integrand has a zero integral of the same shape without evaluating 1/0.",
+        "requirements": [
+          "CAS-011",
+          "FN-025",
+          "MAT-013"
+        ]
+      }
+    },
+    {
+      "id": "zero-width-structured",
+      "request": {
+        "operation": "integrate",
+        "arguments": {
+          "expression": "matrix([[1/t,t]])",
+          "variable": "t",
+          "lower": 0,
+          "upper": 0
+        }
+      },
+      "expected": {
+        "kind": "matrix",
+        "values": [
+          [
+            "0",
+            "0"
+          ]
+        ],
+        "absoluteTolerance": "2e-10",
+        "reference": "A statically rectangular integrand has a zero integral of the same shape without evaluating 1/0.",
+        "requirements": [
+          "CAS-011",
+          "FN-025",
+          "MAT-013"
+        ]
+      }
+    },
+    {
+      "id": "zero-workspace-formula",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "integral(t*A,t,2,2)",
+          "document": {
+            "schemaVersion": 1,
+            "id": "B1574E53-C008-49F4-B417-6DBAA6B07A21",
+            "revision": "539D8742-E2F7-4245-AB80-834F5026B69D",
+            "mode": "learning",
+            "title": "matrix integration",
+            "blocks": [
+              {
+                "id": "0AD25994-BC81-48BE-B42A-3E6DEE0805B1",
+                "kind": "expression",
+                "title": "A",
+                "source": "A=matrix([[1/3,-2],[3,4]])",
+                "enabled": true,
+                "style": {
+                  "color": "#0A84FF",
+                  "lineWidth": 2,
+                  "opacity": 1
+                }
+              }
+            ],
+            "variables": {},
+            "settings": {
+              "angleMode": "radians",
+              "precision": 15,
+              "xMin": -10,
+              "xMax": 10,
+              "yMin": -10,
+              "yMax": 10,
+              "zMin": -10,
+              "zMax": 10,
+              "showGrid": true
+            }
+          }
+        }
+      },
+      "expected": {
+        "kind": "matrix",
+        "values": [
+          [
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0"
+          ]
+        ],
+        "absoluteTolerance": "2e-10",
+        "reference": "The captured matrix gives the shape without any numerical sample.",
+        "requirements": [
+          "CAS-011",
+          "FN-025",
+          "MAT-013",
+          "MAT-004"
+        ]
+      }
+    },
+    {
+      "id": "zero-workspace-structured",
+      "request": {
+        "operation": "integrate",
+        "arguments": {
+          "expression": "t*A",
+          "variable": "t",
+          "lower": 2,
+          "upper": 2,
+          "document": {
+            "schemaVersion": 1,
+            "id": "B1574E53-C008-49F4-B417-6DBAA6B07A21",
+            "revision": "539D8742-E2F7-4245-AB80-834F5026B69D",
+            "mode": "learning",
+            "title": "matrix integration",
+            "blocks": [
+              {
+                "id": "0AD25994-BC81-48BE-B42A-3E6DEE0805B1",
+                "kind": "expression",
+                "title": "A",
+                "source": "A=matrix([[1/3,-2],[3,4]])",
+                "enabled": true,
+                "style": {
+                  "color": "#0A84FF",
+                  "lineWidth": 2,
+                  "opacity": 1
+                }
+              }
+            ],
+            "variables": {},
+            "settings": {
+              "angleMode": "radians",
+              "precision": 15,
+              "xMin": -10,
+              "xMax": 10,
+              "yMin": -10,
+              "yMax": 10,
+              "zMin": -10,
+              "zMax": 10,
+              "showGrid": true
+            }
+          }
+        }
+      },
+      "expected": {
+        "kind": "matrix",
+        "values": [
+          [
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0"
+          ]
+        ],
+        "absoluteTolerance": "2e-10",
+        "reference": "The captured matrix gives the shape without any numerical sample.",
+        "requirements": [
+          "CAS-011",
+          "FN-025",
+          "MAT-013",
+          "MAT-004"
+        ]
+      }
+    },
+    {
+      "id": "repeated-integral-formula",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "integral(integral(matrix([[u,t]]),u,0,1),t,0,1)"
+        }
+      },
+      "expected": {
+        "kind": "matrix",
+        "values": [
+          [
+            "1/2",
+            "1/2"
+          ]
+        ],
+        "absoluteTolerance": "2e-10",
+        "reference": "An independent inner integral returns [1/2,t]. Integrating again gives [1/2,1/2].",
+        "requirements": [
+          "CAS-011",
+          "FN-025",
+          "MAT-013"
+        ]
+      }
+    },
+    {
+      "id": "repeated-integral-structured",
+      "request": {
+        "operation": "integrate",
+        "arguments": {
+          "expression": "integral(matrix([[u,t]]),u,0,1)",
+          "variable": "t",
+          "lower": 0,
+          "upper": 1
+        }
+      },
+      "expected": {
+        "kind": "matrix",
+        "values": [
+          [
+            "1/2",
+            "1/2"
+          ]
+        ],
+        "absoluteTolerance": "2e-10",
+        "reference": "An independent inner integral returns [1/2,t]. Integrating again gives [1/2,1/2].",
+        "requirements": [
+          "CAS-011",
+          "FN-025",
+          "MAT-013"
+        ]
+      }
+    },
+    {
+      "id": "custom-shadow-formula",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "integral(g(t),t,0,1)",
+          "variables": {
+            "t": 10
+          },
+          "functions": [
+            {
+              "name": "g",
+              "parameters": [
+                "s"
+              ],
+              "expression": "matrix([[t+s]])"
+            }
+          ]
+        }
+      },
+      "expected": {
+        "kind": "matrix",
+        "values": [
+          [
+            "21/2"
+          ]
+        ],
+        "absoluteTolerance": "2e-10",
+        "reference": "The parameter s is local to g. Its free t retains the explicit global 10.",
+        "requirements": [
+          "CAS-011",
+          "FN-025",
+          "MAT-013",
+          "SCI-011"
+        ]
+      }
+    },
+    {
+      "id": "custom-shadow-structured",
+      "request": {
+        "operation": "integrate",
+        "arguments": {
+          "expression": "g(t)",
+          "variable": "t",
+          "lower": 0,
+          "upper": 1,
+          "variables": {
+            "t": 10
+          },
+          "functions": [
+            {
+              "name": "g",
+              "parameters": [
+                "s"
+              ],
+              "expression": "matrix([[t+s]])"
+            }
+          ]
+        }
+      },
+      "expected": {
+        "kind": "matrix",
+        "values": [
+          [
+            "21/2"
+          ]
+        ],
+        "absoluteTolerance": "2e-10",
+        "reference": "The parameter s is local to g. Its free t retains the explicit global 10.",
+        "requirements": [
+          "CAS-011",
+          "FN-025",
+          "MAT-013",
+          "SCI-011"
+        ]
+      }
+    },
+    {
+      "id": "shadow-standard-formula",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "integral(builtin(matrix,[[t,t^2]]),t,0,1)",
+          "functions": [
+            {
+              "name": "matrix",
+              "parameters": [
+                "s"
+              ],
+              "expression": "99"
+            }
+          ]
+        }
+      },
+      "expected": {
+        "kind": "matrix",
+        "values": [
+          [
+            "1/2",
+            "1/3"
+          ]
+        ],
+        "absoluteTolerance": "2e-10",
+        "reference": "The explicit standard constructor bypasses matrix(s)=99.",
+        "requirements": [
+          "CAS-011",
+          "FN-025",
+          "MAT-013",
+          "SCI-011"
+        ]
+      }
+    },
+    {
+      "id": "shadow-standard-structured",
+      "request": {
+        "operation": "integrate",
+        "arguments": {
+          "expression": "builtin(matrix,[[t,t^2]])",
+          "variable": "t",
+          "lower": 0,
+          "upper": 1,
+          "functions": [
+            {
+              "name": "matrix",
+              "parameters": [
+                "s"
+              ],
+              "expression": "99"
+            }
+          ]
+        }
+      },
+      "expected": {
+        "kind": "matrix",
+        "values": [
+          [
+            "1/2",
+            "1/3"
+          ]
+        ],
+        "absoluteTolerance": "2e-10",
+        "reference": "The explicit standard constructor bypasses matrix(s)=99.",
+        "requirements": [
+          "CAS-011",
+          "FN-025",
+          "MAT-013",
+          "SCI-011"
+        ]
+      }
+    },
+    {
+      "id": "rectangular-transpose-formula",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "integral(transpose(matrix([[t,2*t,3*t]])),t,0,1)"
+        }
+      },
+      "expected": {
+        "kind": "matrix",
+        "values": [
+          [
+            "1/2"
+          ],
+          [
+            "1"
+          ],
+          [
+            "3/2"
+          ]
+        ],
+        "absoluteTolerance": "2e-10",
+        "reference": "Transpose the linear row to a three-entry column before integrating.",
+        "requirements": [
+          "CAS-011",
+          "FN-025",
+          "MAT-013"
+        ]
+      }
+    },
+    {
+      "id": "rectangular-transpose-structured",
+      "request": {
+        "operation": "integrate",
+        "arguments": {
+          "expression": "transpose(matrix([[t,2*t,3*t]]))",
+          "variable": "t",
+          "lower": 0,
+          "upper": 1
+        }
+      },
+      "expected": {
+        "kind": "matrix",
+        "values": [
+          [
+            "1/2"
+          ],
+          [
+            "1"
+          ],
+          [
+            "3/2"
+          ]
+        ],
+        "absoluteTolerance": "2e-10",
+        "reference": "Transpose the linear row to a three-entry column before integrating.",
+        "requirements": [
+          "CAS-011",
+          "FN-025",
+          "MAT-013"
+        ]
+      }
+    },
+    {
+      "id": "masked-formula",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "integral(matrix([[if(t=0,0,t^2/t),if(true,2,1/0)]]),t,0,1)"
+        }
+      },
+      "expected": {
+        "kind": "matrix",
+        "values": [
+          [
+            "1/2",
+            "2"
+          ]
+        ],
+        "absoluteTolerance": "2e-10",
+        "reference": "The selected piecewise integrand is [t,2]. Both undefined unselected expressions remain unevaluated.",
+        "requirements": [
+          "CAS-011",
+          "FN-025",
+          "MAT-013"
+        ]
+      }
+    },
+    {
+      "id": "masked-structured",
+      "request": {
+        "operation": "integrate",
+        "arguments": {
+          "expression": "matrix([[if(t=0,0,t^2/t),if(true,2,1/0)]])",
+          "variable": "t",
+          "lower": 0,
+          "upper": 1
+        }
+      },
+      "expected": {
+        "kind": "matrix",
+        "values": [
+          [
+            "1/2",
+            "2"
+          ]
+        ],
+        "absoluteTolerance": "2e-10",
+        "reference": "The selected piecewise integrand is [t,2]. Both undefined unselected expressions remain unevaluated.",
+        "requirements": [
+          "CAS-011",
+          "FN-025",
+          "MAT-013"
+        ]
+      }
+    },
+    {
+      "id": "adaptive-formula",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "integral(matrix([[1,t^4],[exp(t),1/(1+t)]]),t,0,1)"
+        }
+      },
+      "expected": {
+        "kind": "matrix",
+        "values": [
+          [
+            "1",
+            "1/5"
+          ],
+          [
+            "1.7182818284590452353602874713526624977572470936999595749669676277240766303535476",
+            "0.69314718055994530941723212145817656807550013436025525412068000949339362196969472"
+          ]
+        ],
+        "absoluteTolerance": "2e-10",
+        "reference": "Use the power rule, exp(1)-1 and ln(2). The transcendental references are Decimal80 values.",
+        "requirements": [
+          "CAS-011",
+          "FN-025",
+          "MAT-013"
+        ]
+      }
+    },
+    {
+      "id": "adaptive-structured",
+      "request": {
+        "operation": "integrate",
+        "arguments": {
+          "expression": "matrix([[1,t^4],[exp(t),1/(1+t)]])",
+          "variable": "t",
+          "lower": 0,
+          "upper": 1
+        }
+      },
+      "expected": {
+        "kind": "matrix",
+        "values": [
+          [
+            "1",
+            "1/5"
+          ],
+          [
+            "1.7182818284590452353602874713526624977572470936999595749669676277240766303535476",
+            "0.69314718055994530941723212145817656807550013436025525412068000949339362196969472"
+          ]
+        ],
+        "absoluteTolerance": "2e-10",
+        "reference": "Use the power rule, exp(1)-1 and ln(2). The transcendental references are Decimal80 values.",
+        "requirements": [
+          "CAS-011",
+          "FN-025",
+          "MAT-013"
+        ]
+      }
+    },
+    {
+      "id": "trigonometric-formula",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "integral(matrix([[sin(t),cos(t)]]),t,0,3.141592653589793)"
+        }
+      },
+      "expected": {
+        "kind": "matrix",
+        "values": [
+          [
+            "2",
+            "0"
+          ]
+        ],
+        "absoluteTolerance": "2e-10",
+        "reference": "Over [0,pi], sine has area two and cosine cancels.",
+        "requirements": [
+          "CAS-011",
+          "FN-025",
+          "MAT-013"
+        ]
+      }
+    },
+    {
+      "id": "trigonometric-structured",
+      "request": {
+        "operation": "integrate",
+        "arguments": {
+          "expression": "matrix([[sin(t),cos(t)]])",
+          "variable": "t",
+          "lower": 0,
+          "upper": 3.141592653589793
+        }
+      },
+      "expected": {
+        "kind": "matrix",
+        "values": [
+          [
+            "2",
+            "0"
+          ]
+        ],
+        "absoluteTolerance": "2e-10",
+        "reference": "Over [0,pi], sine has area two and cosine cancels.",
+        "requirements": [
+          "CAS-011",
+          "FN-025",
+          "MAT-013"
+        ]
+      }
+    },
+    {
+      "id": "alias-guard-formula",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "integral(matrix([[t,sin(128*pi*t)^2]]),t,0,1)"
+        }
+      },
+      "expected": {
+        "kind": "matrix",
+        "values": [
+          [
+            "1/2",
+            "1/2"
+          ]
+        ],
+        "absoluteTolerance": "2e-10",
+        "reference": "The second column averages exactly 1/2, although every first-grid dyadic sample is near a zero.",
+        "requirements": [
+          "CAS-011",
+          "FN-025",
+          "MAT-013"
+        ]
+      }
+    },
+    {
+      "id": "alias-guard-structured",
+      "request": {
+        "operation": "integrate",
+        "arguments": {
+          "expression": "matrix([[t,sin(128*pi*t)^2]])",
+          "variable": "t",
+          "lower": 0,
+          "upper": 1
+        }
+      },
+      "expected": {
+        "kind": "matrix",
+        "values": [
+          [
+            "1/2",
+            "1/2"
+          ]
+        ],
+        "absoluteTolerance": "2e-10",
+        "reference": "The second column averages exactly 1/2, although every first-grid dyadic sample is near a zero.",
+        "requirements": [
+          "CAS-011",
+          "FN-025",
+          "MAT-013"
+        ]
+      }
+    },
+    {
+      "id": "subnormal-formula",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "integral(matrix([[5e-324,-5e-324]]),t,0,1)"
+        }
+      },
+      "expected": {
+        "kind": "matrix",
+        "values": [
+          [
+            "5e-324",
+            "-5e-324"
+          ]
+        ],
+        "absoluteTolerance": "0",
+        "reference": "Both entries project to the least nonzero signed binary64 value. The interval has unit length.",
+        "requirements": [
+          "CAS-011",
+          "FN-025",
+          "MAT-013"
+        ],
+        "requireLeastSubnormal": true
+      }
+    },
+    {
+      "id": "subnormal-structured",
+      "request": {
+        "operation": "integrate",
+        "arguments": {
+          "expression": "matrix([[5e-324,-5e-324]])",
+          "variable": "t",
+          "lower": 0,
+          "upper": 1
+        }
+      },
+      "expected": {
+        "kind": "matrix",
+        "values": [
+          [
+            "5e-324",
+            "-5e-324"
+          ]
+        ],
+        "absoluteTolerance": "0",
+        "reference": "Both entries project to the least nonzero signed binary64 value. The interval has unit length.",
+        "requirements": [
+          "CAS-011",
+          "FN-025",
+          "MAT-013"
+        ],
+        "requireLeastSubnormal": true
+      }
+    },
+    {
+      "id": "lexical-evaluate-bound",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "integral(f(t),t,0,1)",
+          "functions": [
+            {
+              "name": "f",
+              "parameters": [
+                "s"
+              ],
+              "expression": "t+s"
+            }
+          ],
+          "variables": {
+            "t": 10
+          }
+        }
+      },
+      "expected": {
+        "kind": "scalar",
+        "value": "21/2",
+        "absoluteTolerance": "1e-12",
+        "reference": "Explicit global t=10 remains captured. Without that binding keep the previous formula-local and direct coordinate conventions.",
+        "requirements": [
+          "CAS-011",
+          "FN-025",
+          "SCI-011"
+        ]
+      }
+    },
+    {
+      "id": "lexical-evaluate-free",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "integral(f(t),t,0,1)",
+          "functions": [
+            {
+              "name": "f",
+              "parameters": [
+                "s"
+              ],
+              "expression": "t+s"
+            }
+          ]
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "code": "undefined_symbol",
+        "reference": "Explicit global t=10 remains captured. Without that binding keep the previous formula-local and direct coordinate conventions.",
+        "requirements": [
+          "CAS-011",
+          "FN-025",
+          "SCI-011"
+        ]
+      }
+    },
+    {
+      "id": "lexical-integrate-bound",
+      "request": {
+        "operation": "integrate",
+        "arguments": {
+          "expression": "f(t)",
+          "functions": [
+            {
+              "name": "f",
+              "parameters": [
+                "s"
+              ],
+              "expression": "t+s"
+            }
+          ],
+          "variables": {
+            "t": 10
+          },
+          "lower": 0,
+          "upper": 1,
+          "variable": "t"
+        }
+      },
+      "expected": {
+        "kind": "scalar",
+        "value": "21/2",
+        "absoluteTolerance": "1e-12",
+        "reference": "Explicit global t=10 remains captured. Without that binding keep the previous formula-local and direct coordinate conventions.",
+        "requirements": [
+          "CAS-011",
+          "FN-025",
+          "SCI-011"
+        ]
+      }
+    },
+    {
+      "id": "lexical-integrate-free",
+      "request": {
+        "operation": "integrate",
+        "arguments": {
+          "expression": "f(t)",
+          "functions": [
+            {
+              "name": "f",
+              "parameters": [
+                "s"
+              ],
+              "expression": "t+s"
+            }
+          ],
+          "lower": 0,
+          "upper": 1,
+          "variable": "t"
+        }
+      },
+      "expected": {
+        "kind": "scalar",
+        "value": "1",
+        "absoluteTolerance": "1e-12",
+        "reference": "Explicit global t=10 remains captured. Without that binding keep the previous formula-local and direct coordinate conventions.",
+        "requirements": [
+          "CAS-011",
+          "FN-025",
+          "SCI-011"
+        ]
+      }
+    },
+    {
+      "id": "lexical-integrate.improper-bound",
+      "request": {
+        "operation": "integrate.improper",
+        "arguments": {
+          "expression": "f(t)",
+          "functions": [
+            {
+              "name": "f",
+              "parameters": [
+                "s"
+              ],
+              "expression": "t+s"
+            }
+          ],
+          "variables": {
+            "t": 10
+          },
+          "lower": 0,
+          "upper": 1,
+          "variable": "t"
+        }
+      },
+      "expected": {
+        "kind": "scalar",
+        "value": "21/2",
+        "absoluteTolerance": "1e-12",
+        "reference": "Explicit global t=10 remains captured. Without that binding keep the previous formula-local and direct coordinate conventions.",
+        "requirements": [
+          "CAS-011",
+          "FN-025",
+          "SCI-011"
+        ]
+      }
+    },
+    {
+      "id": "lexical-integrate.improper-free",
+      "request": {
+        "operation": "integrate.improper",
+        "arguments": {
+          "expression": "f(t)",
+          "functions": [
+            {
+              "name": "f",
+              "parameters": [
+                "s"
+              ],
+              "expression": "t+s"
+            }
+          ],
+          "lower": 0,
+          "upper": 1,
+          "variable": "t"
+        }
+      },
+      "expected": {
+        "kind": "scalar",
+        "value": "1",
+        "absoluteTolerance": "1e-12",
+        "reference": "Explicit global t=10 remains captured. Without that binding keep the previous formula-local and direct coordinate conventions.",
+        "requirements": [
+          "CAS-011",
+          "FN-025",
+          "SCI-011"
+        ]
+      }
+    },
+    {
+      "id": "legacy-scalar",
+      "request": {
+        "operation": "integrate",
+        "arguments": {
+          "expression": "t^2",
+          "variable": "t",
+          "lower": 0,
+          "upper": 1
+        }
+      },
+      "expected": {
+        "kind": "scalar",
+        "value": "1/3",
+        "absoluteTolerance": "2e-10",
+        "reference": "Closed-form scalar endpoint or exact contraction of the per-entry reference.",
+        "requirements": [
+          "CAS-011",
+          "FN-025"
+        ]
+      }
+    },
+    {
+      "id": "legacy-scalar-zero",
+      "request": {
+        "operation": "integrate",
+        "arguments": {
+          "expression": "1/t",
+          "variable": "t",
+          "lower": 0,
+          "upper": 0
+        }
+      },
+      "expected": {
+        "kind": "scalar",
+        "value": "0",
+        "absoluteTolerance": "2e-10",
+        "reference": "Closed-form scalar endpoint or exact contraction of the per-entry reference.",
+        "requirements": [
+          "CAS-011",
+          "FN-025"
+        ]
+      }
+    },
+    {
+      "id": "legacy-improper",
+      "request": {
+        "operation": "integrate.improper",
+        "arguments": {
+          "expression": "1/sqrt(t)",
+          "variable": "t",
+          "lower": 0,
+          "upper": 1
+        }
+      },
+      "expected": {
+        "kind": "scalar",
+        "value": "2",
+        "absoluteTolerance": "2e-10",
+        "reference": "Closed-form scalar endpoint or exact contraction of the per-entry reference.",
+        "requirements": [
+          "CAS-011",
+          "FN-025"
+        ]
+      }
+    },
+    {
+      "id": "legacy-matrix-trace",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "trace(integral(t*matrix([[2,3],[5,6]]),t,0,1))"
+        }
+      },
+      "expected": {
+        "kind": "scalar",
+        "value": "4",
+        "absoluteTolerance": "2e-10",
+        "reference": "Closed-form scalar endpoint or exact contraction of the per-entry reference.",
+        "requirements": [
+          "CAS-011",
+          "FN-025",
+          "MAT-013",
+          "MAT-006"
+        ]
+      }
+    },
+    {
+      "id": "scalar-user-matrix",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "integral(matrix(t),t,0,1)",
+          "functions": [
+            {
+              "name": "matrix",
+              "parameters": [
+                "u"
+              ],
+              "expression": "u+1"
+            }
+          ]
+        }
+      },
+      "expected": {
+        "kind": "scalar",
+        "value": "3/2",
+        "absoluteTolerance": "2e-10",
+        "reference": "Closed-form scalar endpoint or exact contraction of the per-entry reference.",
+        "requirements": [
+          "CAS-011",
+          "FN-025",
+          "MAT-013",
+          "SCI-011"
+        ]
+      }
+    },
+    {
+      "id": "nested-lexical",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "q(4)",
+          "functions": [
+            {
+              "name": "q",
+              "parameters": [
+                "a"
+              ],
+              "expression": "integral(matrix([[a*t+t]]),t,0,1)[1;1]"
+            }
+          ]
+        }
+      },
+      "expected": {
+        "kind": "scalar",
+        "value": "5/2",
+        "absoluteTolerance": "2e-10",
+        "reference": "Closed-form scalar endpoint or exact contraction of the per-entry reference.",
+        "requirements": [
+          "CAS-011",
+          "FN-025",
+          "MAT-013",
+          "MAT-014",
+          "SCI-011"
+        ]
+      }
+    },
+    {
+      "id": "index",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "integral(matrix([[t,t^2],[t^3,1]]),t,0,1)[2;1]"
+        }
+      },
+      "expected": {
+        "kind": "scalar",
+        "value": "1/4",
+        "absoluteTolerance": "2e-10",
+        "reference": "Closed-form scalar endpoint or exact contraction of the per-entry reference.",
+        "requirements": [
+          "CAS-011",
+          "FN-025",
+          "MAT-013",
+          "MAT-014"
+        ]
+      }
+    },
+    {
+      "id": "singular-evaluate",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "integral(matrix([[1/(t-0.5),t]]),t,0,1)"
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "code": "division_by_zero",
+        "reference": "One interior cell has a true pole at 1/2. No other entry can mask that failure.",
+        "requirements": [
+          "CAS-011",
+          "FN-025",
+          "MAT-013",
+          "CAS-017"
+        ]
+      }
+    },
+    {
+      "id": "singular-integrate",
+      "request": {
+        "operation": "integrate",
+        "arguments": {
+          "expression": "matrix([[1/(t-0.5),t]])",
+          "variable": "t",
+          "lower": 0,
+          "upper": 1
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "code": "division_by_zero",
+        "reference": "One interior cell has a true pole at 1/2. No other entry can mask that failure.",
+        "requirements": [
+          "CAS-011",
+          "FN-025",
+          "MAT-013",
+          "CAS-017"
+        ]
+      }
+    },
+    {
+      "id": "endpoint-evaluate",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "integral(matrix([[1/t]]),t,0,1)"
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "code": "division_by_zero",
+        "reference": "An undefined lower endpoint must not be skipped in ordinary finite quadrature.",
+        "requirements": [
+          "CAS-011",
+          "FN-025",
+          "MAT-013",
+          "CAS-017"
+        ]
+      }
+    },
+    {
+      "id": "endpoint-integrate",
+      "request": {
+        "operation": "integrate",
+        "arguments": {
+          "expression": "matrix([[1/t]])",
+          "variable": "t",
+          "lower": 0,
+          "upper": 1
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "code": "division_by_zero",
+        "reference": "An undefined lower endpoint must not be skipped in ordinary finite quadrature.",
+        "requirements": [
+          "CAS-011",
+          "FN-025",
+          "MAT-013",
+          "CAS-017"
+        ]
+      }
+    },
+    {
+      "id": "moving-shape-evaluate",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "integral(if(t<0.5,matrix([[1,2]]),matrix([[1],[2]])),t,0,1)"
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "code": "dimension_mismatch",
+        "reference": "Equal cell counts do not make 1x2 and 2x1 values conformable.",
+        "requirements": [
+          "CAS-011",
+          "FN-025",
+          "MAT-013"
+        ]
+      }
+    },
+    {
+      "id": "moving-shape-integrate",
+      "request": {
+        "operation": "integrate",
+        "arguments": {
+          "expression": "if(t<0.5,matrix([[1,2]]),matrix([[1],[2]]))",
+          "variable": "t",
+          "lower": 0,
+          "upper": 1
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "code": "dimension_mismatch",
+        "reference": "Equal cell counts do not make 1x2 and 2x1 values conformable.",
+        "requirements": [
+          "CAS-011",
+          "FN-025",
+          "MAT-013"
+        ]
+      }
+    },
+    {
+      "id": "scalar-change-evaluate",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "integral(if(t<0.5,matrix([[1]]),2),t,0,1)"
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "code": "dimension_mismatch",
+        "reference": "A scalar is distinct from a 1x1 matrix.",
+        "requirements": [
+          "CAS-011",
+          "FN-025",
+          "MAT-013"
+        ]
+      }
+    },
+    {
+      "id": "scalar-change-integrate",
+      "request": {
+        "operation": "integrate",
+        "arguments": {
+          "expression": "if(t<0.5,matrix([[1]]),2)",
+          "variable": "t",
+          "lower": 0,
+          "upper": 1
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "code": "dimension_mismatch",
+        "reference": "A scalar is distinct from a 1x1 matrix.",
+        "requirements": [
+          "CAS-011",
+          "FN-025",
+          "MAT-013"
+        ]
+      }
+    },
+    {
+      "id": "matrix-change-evaluate",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "integral(if(t<0.5,2,matrix([[1]])),t,0,1)"
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "code": "dimension_mismatch",
+        "reference": "A scalar-first integrand must reject a later matrix sample.",
+        "requirements": [
+          "CAS-011",
+          "FN-025",
+          "MAT-013"
+        ]
+      }
+    },
+    {
+      "id": "matrix-change-integrate",
+      "request": {
+        "operation": "integrate",
+        "arguments": {
+          "expression": "if(t<0.5,2,matrix([[1]]))",
+          "variable": "t",
+          "lower": 0,
+          "upper": 1
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "code": "dimension_mismatch",
+        "reference": "A scalar-first integrand must reject a later matrix sample.",
+        "requirements": [
+          "CAS-011",
+          "FN-025",
+          "MAT-013"
+        ]
+      }
+    },
+    {
+      "id": "complex-evaluate",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "integral(matrix([[t,i]]),t,0,1)"
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "code": "non_real_result",
+        "reference": "No imaginary part may be discarded.",
+        "requirements": [
+          "CAS-011",
+          "FN-025",
+          "MAT-013"
+        ]
+      }
+    },
+    {
+      "id": "complex-integrate",
+      "request": {
+        "operation": "integrate",
+        "arguments": {
+          "expression": "matrix([[t,i]])",
+          "variable": "t",
+          "lower": 0,
+          "upper": 1
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "code": "non_real_result",
+        "reference": "No imaginary part may be discarded.",
+        "requirements": [
+          "CAS-011",
+          "FN-025",
+          "MAT-013"
+        ]
+      }
+    },
+    {
+      "id": "ragged-evaluate",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "integral(matrix([[1,2],[3]]),t,0,1)"
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "code": "dimension_mismatch",
+        "reference": "An invalid matrix cannot enter quadrature.",
+        "requirements": [
+          "CAS-011",
+          "FN-025",
+          "MAT-013"
+        ]
+      }
+    },
+    {
+      "id": "ragged-integrate",
+      "request": {
+        "operation": "integrate",
+        "arguments": {
+          "expression": "matrix([[1,2],[3]])",
+          "variable": "t",
+          "lower": 0,
+          "upper": 1
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "code": "dimension_mismatch",
+        "reference": "An invalid matrix cannot enter quadrature.",
+        "requirements": [
+          "CAS-011",
+          "FN-025",
+          "MAT-013"
+        ]
+      }
+    },
+    {
+      "id": "nested-lists-evaluate",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "integral([[t,2*t]],t,0,1)"
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "code": "non_real_result",
+        "reference": "Nested lists do not silently become typed matrices.",
+        "requirements": [
+          "CAS-011",
+          "FN-025",
+          "MAT-013"
+        ]
+      }
+    },
+    {
+      "id": "nested-lists-integrate",
+      "request": {
+        "operation": "integrate",
+        "arguments": {
+          "expression": "[[t,2*t]]",
+          "variable": "t",
+          "lower": 0,
+          "upper": 1
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "code": "non_real_result",
+        "reference": "Nested lists do not silently become typed matrices.",
+        "requirements": [
+          "CAS-011",
+          "FN-025",
+          "MAT-013"
+        ]
+      }
+    },
+    {
+      "id": "shape-unresolved-zero",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "integral(if(t>0,matrix([[1]]),matrix([[1,2]])),t,0,0)"
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "code": "unsupported_operation",
+        "reference": "A zero-length integral cannot select one of two incompatible dimensions by probing an endpoint.",
+        "requirements": [
+          "CAS-011",
+          "FN-025",
+          "MAT-013"
+        ]
+      }
+    },
+    {
+      "id": "bounded-matrix",
+      "request": {
+        "operation": "integrate",
+        "arguments": {
+          "expression": "matrix([[t,t^2],[1,t^4]])",
+          "variable": "t",
+          "lower": 0,
+          "upper": 1,
+          "maximumEvaluations": 4
+        }
+      },
+      "expected": {
+        "kind": "matrixStop",
+        "status": "evaluationBudgetExhausted",
+        "evaluations": 4,
+        "reference": "The shared four-sample budget is smaller than the first Simpson panel. No value or completed error estimate is available.",
+        "requirements": [
+          "CAS-011",
+          "FN-025",
+          "MAT-013"
+        ]
+      }
+    },
+    {
+      "id": "bounded-scalar",
+      "request": {
+        "operation": "integrate",
+        "arguments": {
+          "expression": "t^2",
+          "variable": "t",
+          "lower": 0,
+          "upper": 1,
+          "maximumEvaluations": 4
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "code": "non_convergence",
+        "reference": "The explicit budget ends before one scalar panel.",
+        "requirements": [
+          "CAS-011",
+          "FN-025"
+        ]
+      }
+    },
+    {
+      "id": "bad-budget",
+      "request": {
+        "operation": "integrate",
+        "arguments": {
+          "expression": "matrix([[t]])",
+          "variable": "t",
+          "lower": 0,
+          "upper": 1,
+          "maximumEvaluations": 0
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "code": "operation_error",
+        "reference": "Zero samples is an invalid budget.",
+        "requirements": [
+          "CAS-011",
+          "FN-025",
+          "MAT-013"
+        ]
+      }
+    },
+    {
+      "id": "non-convergent",
+      "request": {
+        "operation": "integrate",
+        "arguments": {
+          "expression": "matrix([[1,if(t<0.314159265,0,1)]])",
+          "variable": "t",
+          "lower": 0,
+          "upper": 1,
+          "tolerance": 1e-12
+        }
+      },
+      "expected": {
+        "kind": "matrixStop",
+        "status": "nonConvergence",
+        "reference": "The unresolved interior step in a single entry exhausts bounded adaptive refinement.",
+        "requirements": [
+          "CAS-011",
+          "FN-025",
+          "MAT-013"
+        ]
+      }
+    },
+    {
+      "id": "non-convergent-formula",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "integral(matrix([[1,if(t<0.314159265,0,1)]]),t,0,1)"
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "code": "non_convergence",
+        "reference": "No partial matrix can enter an arithmetic expression after the unresolved step.",
+        "requirements": [
+          "CAS-011",
+          "FN-025",
+          "MAT-013"
+        ]
+      }
+    }
+  ]
+}

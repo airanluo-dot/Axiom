@@ -824,7 +824,7 @@ private final class ComponentPlanner {
             let slot = nextSlot; nextSlot += 1
             var local = environment; local.local[MathEngine.canonicalIdentifier(variable)] = try leaf(node(.slot(slot), kind: .scalar))
             let integrand = try materialize(compile(arguments[0], environment: local, depth: depth))
-            return try leaf(node(.integral(integrand: integrand, slot: slot, lower: lower, upper: upper), symbols: symbols([integrand, lower, upper]), kind: .scalar))
+            return try leaf(node(.integral(integrand: integrand, slot: slot, lower: lower, upper: upper), symbols: symbols([integrand, lower, upper]), kind: nodes[integrand].kind == .scalar ? .scalar : .unknown))
         }
         if name == "member" { return try member(arguments, environment: environment, depth: depth) }
         var actualName = name, actualArguments = arguments, builtinOnly = name == "point"

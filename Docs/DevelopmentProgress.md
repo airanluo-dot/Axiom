@@ -1,5 +1,20 @@
 # Axiom development continuation
 
+## MatrixQuadrature on `codex/cloud-computation-20261231`, build 63
+
+Parent `8709a6ce991d2e4276b2945f5df0bdbbdc96ed00`. The source fingerprint is
+`bec5509ee6ea3957d52ac58fda00dc6c53879220e78bde7cc787f536bf19f4b8`. [Results and commands](Evidence/Cloud-MatrixQuadrature.json)
+and [raw outputs](Evidence/Cloud-MatrixQuadrature.zip) are from Linux before the push.
+
+Finite real matrix integrals share adaptive panels, preserve shape at equal bounds when known, retain the global scope of user functions and report per-entry estimates. The CLI and MCP each passed 67/67 cases, up from 16/67 on f126449. Linux passed 87 focused XCTest, 45 matrix input, 97 matrix operation and 19 lazy component cases. Scope checks also passed 68 references, 12 persisted guards and 14 imported evaluations.
+
+[Implementation, limits and preserved failures](MatrixQuadrature.md)
+distinguish estimated error from proof. Complex and improper matrix integrals
+remain open. The separate [Build 63 job](https://github.com/airanluo-dot/Axiom/actions/runs/52910621638/job/163806929825)
+has built a distribution from its own earlier source. It is running native
+tests. This integration next needs the t and chi-squared quantile checks
+and a clean shared build.
+
 ## PlanarConstructions on `codex/cloud-computation-20261231`, build 63
 
 Parent `33f8ed1320395dbd1350044f566d51b507a8650c`. The source fingerprint is

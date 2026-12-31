@@ -365,11 +365,13 @@ final class ExpressionEvaluator {
                 let a = try evaluate(arguments[2], variables: variables, depth: depth + 1).requireReal()
                 let b = try evaluate(arguments[3], variables: variables, depth: depth + 1).requireReal()
                 let globals = globalBindings, key = MathEngine.canonicalIdentifier(variable)
-                return .real(try NumericalQuadrature.integrate(lower: a, upper: b, tolerance: 1e-9) { x in
+                return try NumericalQuadrature.typed(lower: a, upper: b, tolerance: 1e-9, emptyShape: {
+                    try self.emptyIntegralShape(arguments[0], variable: key, variables: variables)
+                }) { x in
                     var local = variables; local[key] = .real(x)
                     let integrand = ExpressionEvaluator(engine: self.engine, globalBindings: globals, componentSelection: self.componentSelection)
-                    return try integrand.evaluate(arguments[0], variables: local, depth: depth + 1).requireReal()
-                }.value)
+                    return try integrand.evaluate(arguments[0], variables: local, depth: depth + 1)
+                }.resolvedValue()
             }
             let values = try arguments.map { try evaluate($0, variables: variables, depth: depth + 1) }
             return try applyCall(name, values: values, variables: variables, depth: depth)

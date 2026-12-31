@@ -64,9 +64,8 @@ extension MathEngine {
     }
     public func integrateNumerically(_ expression: MathExpression, variable rawVariable: String = "x", lower: Double, upper: Double, tolerance: Double = 1e-9) throws -> NumericalResult {
         let variable = Self.canonicalIdentifier(rawVariable)
-        return try NumericalQuadrature.integrate(lower: lower, upper: upper, tolerance: tolerance) { x in
-            try evaluateReal(expression, variables: [variable: x])
-        }
+        let sample = integrationSampler(expression, variable: variable)
+        return try NumericalQuadrature.integrate(lower: lower, upper: upper, tolerance: tolerance) { try sample($0).requireReal() }
     }
 
     public enum LimitSide: String, Codable, Sendable { case left, right, both }
@@ -641,63 +640,135 @@ private func newton(initial: Double, interval: ClosedRange<Double>, tolerance: D
     return nil
 }
 
-/// One quadrature implementation shared by direct calculus and expression calls.
-/// The closure preserves lexical scope when integration occurs inside a function.
+/// Finite integrals share the same adaptive Simpson rule, panel order and
+/// independent grids. A matrix step is accepted only when every entry meets
+/// the local error budget.
 enum NumericalQuadrature {
-    static func integrate(lower: Double, upper: Double, tolerance: Double, function: (Double) throws -> Double) throws -> NumericalResult {
-        guard lower.isFinite, upper.isFinite, (upper - lower).isFinite, tolerance.isFinite, tolerance > 0 else { throw MathError.domain("Integration needs finite bounds and positive tolerance") }
-        if lower == upper { return NumericalResult(value: 0, estimatedError: 0, evaluations: 0, method: "adaptive Simpson") }
+    struct BudgetExhausted: Error { let limit: Int }
+
+    static func integrate(lower: Double, upper: Double, tolerance: Double, maximumEvaluations: Int = 500_000,
+                          function: (Double) throws -> Double) throws -> NumericalResult {
+        do {
+            let result = try adaptive(lower: lower, upper: upper, tolerance: tolerance,
+                                      maximumEvaluations: maximumEvaluations, zero: 0.0,
+                                      acceptable: { $0 <= $1 }, function: function)
+            return NumericalResult(value: result.value, estimatedError: result.error, evaluations: result.evaluations,
+                method: lower == upper ? "adaptive Simpson" : "adaptive Simpson with agreement on independent initial grids")
+        } catch let stop as BudgetExhausted {
+            throw MathError.nonConvergence("Quadrature exceeded \(stop.limit) evaluations")
+        }
+    }
+
+    static func validate(lower: Double, upper: Double, tolerance: Double, maximumEvaluations: Int) throws {
+        try Task.checkCancellation()
+        guard lower.isFinite, upper.isFinite, (upper - lower).isFinite, tolerance.isFinite, tolerance > 0 else {
+            throw MathError.domain("Integration needs finite bounds and positive tolerance")
+        }
+        guard (1...500_000).contains(maximumEvaluations) else {
+            throw MathError.domain("Quadrature requires an evaluation budget between 1 and 500000")
+        }
+    }
+
+    static func adaptive<Value: QuadratureValue>(lower: Double, upper: Double, tolerance: Double, maximumEvaluations: Int,
+                                                  zero: Value, coordinateMap: ((Double) -> Double)? = nil,
+                                                  acceptable: (Value, Double) -> Bool,
+                                                  function: (Double) throws -> Value) throws
+        -> (value: Value, error: Value, evaluations: Int, reductionDepth: Int) {
+        try validate(lower: lower, upper: upper, tolerance: tolerance, maximumEvaluations: maximumEvaluations)
+        if lower == upper { return (zero, zero, 0, 0) }
         let a = min(lower, upper), b = max(lower, upper), sign = lower < upper ? 1.0 : -1.0
-        var count = 0
-        func f(_ x: Double) throws -> Double {
-            count += 1; guard count <= 500_000 else { throw MathError.nonConvergence("Quadrature exceeded 500000 evaluations") }
+        let recursionLimit = 22
+        var count = 0, subdivisions = 0
+        func f(_ position: Double) throws -> Value {
+            guard count < maximumEvaluations else { throw BudgetExhausted(limit: maximumEvaluations) }
+            count += 1
             if count & 255 == 0 { try Task.checkCancellation() }
+            let x = coordinateMap?(position) ?? position
+            guard x.isFinite else { throw MathError.nonConvergence("Quadrature produced a nonfinite coordinate") }
             let value = try function(x)
-            guard value.isFinite else { throw MathError.domain("Integrand is undefined or nonfinite") }
+            guard value.quadratureFinite else { throw MathError.domain("Integrand is undefined or nonfinite") }
             return value
         }
-        func recurse(_ a: Double, _ b: Double, _ fa: Double, _ fm: Double, _ fb: Double, _ estimate: Double, _ budget: Double, _ depth: Int) throws -> (Double, Double) {
+        func simpson(_ width: Double, _ left: Value, _ middle: Value, _ right: Value) throws -> Value {
+            try Value.combine(left, middle, right) { width / 6 * ($0 + 4 * $1 + $2) }
+        }
+        func add(_ lhs: Value, _ rhs: Value) throws -> Value {
+            try Value.combine(lhs, rhs, zero) { a, b, _ in a + b }
+        }
+        func recurse(_ a: Double, _ b: Double, _ fa: Value, _ fm: Value, _ fb: Value, _ estimate: Value,
+                     _ budget: Double, _ depth: Int) throws -> (Value, Value) {
+            subdivisions = max(subdivisions, recursionLimit - depth)
             let middle = a + (b - a) / 2
             let lm = a + (middle - a) / 2, rm = middle + (b - middle) / 2
             guard lm != a && rm != b else { throw MathError.nonConvergence("Quadrature reached binary64 resolution before tolerance") }
+            if let map = coordinateMap {
+                guard map(a) < map(lm), map(lm) < map(middle), map(middle) < map(rm), map(rm) < map(b) else {
+                    throw MathError.nonConvergence("Mapped quadrature points reached the original coordinate resolution")
+                }
+            }
             let fl = try f(lm), fr = try f(rm)
-            let left = (middle - a) / 6 * (fa + 4 * fl + fm)
-            let right = (b - middle) / 6 * (fm + 4 * fr + fb)
-            let error = abs(left + right - estimate) / 15
-            if error <= budget { return (left + right + (left + right - estimate) / 15, error) }
+            let left = try simpson(middle - a, fa, fl, fm)
+            let right = try simpson(b - middle, fm, fr, fb)
+            let error = try Value.combine(left, right, estimate) { abs($0 + $1 - $2) / 15 }
+            if acceptable(error, budget) {
+                return (try Value.combine(left, right, estimate) { $0 + $1 + ($0 + $1 - $2) / 15 }, error)
+            }
             guard depth > 0 else { throw MathError.nonConvergence("Adaptive quadrature did not converge; split the interval at known discontinuities") }
             let l = try recurse(a, middle, fa, fl, fm, left, budget / 2, depth - 1)
             let r = try recurse(middle, b, fm, fr, fb, right, budget / 2, depth - 1)
-            return (l.0 + r.0, l.1 + r.1)
+            return try (add(l.0, r.0), add(l.1, r.1))
         }
-        func integrateGrid(panels: Int) throws -> (value: Double, error: Double) {
-            var result = 0.0, error = 0.0
+        func integrateGrid(panels: Int) throws -> (value: Value, error: Value) {
+            var result = zero, error = zero
+            func coordinate(_ index: Int) -> Double {
+                // a + (b - a) can lose the endpoint b under cancellation.
+                if index == 0 { return a }
+                if index == panels { return b }
+                let product = (b - a) * Double(index)
+                return a + (product.isFinite ? product / Double(panels) : (b - a) * (Double(index) / Double(panels)))
+            }
             for panel in 0..<panels {
-                let left = a + (b - a) * Double(panel) / Double(panels)
-                let right = a + (b - a) * Double(panel + 1) / Double(panels)
+                let left = coordinate(panel), right = coordinate(panel + 1)
                 let middle = left + (right - left) / 2
                 let fa = try f(left), fm = try f(middle), fb = try f(right)
-                let initial = (right - left) / 6 * (fa + 4 * fm + fb)
-                let part = try recurse(left, right, fa, fm, fb, initial, tolerance / (4 * Double(panels)), 22)
-                result += part.0; error += part.1
+                let initial = try simpson(right - left, fa, fm, fb)
+                let part = try recurse(left, right, fa, fm, fb, initial, tolerance / (4 * Double(panels)), recursionLimit)
+                result = try add(result, part.0)
+                error = try add(error, part.1)
             }
-            guard result.isFinite else { throw MathError.nonConvergence("Quadrature result is not finite") }
+            guard result.quadratureFinite, error.quadratureFinite else { throw MathError.nonConvergence("Quadrature result is not finite") }
             return (result, error)
         }
         // Dyadic nodes alone can all coincide with zeros of a periodic
         // integrand. Require agreement on two nonnested initial grids.
-        var previous: (value: Double, error: Double)?
+        var previous: (value: Value, error: Value)?
         for panels in [16, 17, 31, 47] {
             let current = try integrateGrid(panels: panels)
             if let previous {
-                let discrepancy = abs(current.value - previous.value)
-                let error = max(current.error, previous.error, discrepancy)
-                if error <= tolerance {
-                    return NumericalResult(value: sign * current.value, estimatedError: error, evaluations: count, method: "adaptive Simpson with agreement on independent initial grids")
+                let discrepancy = try Value.combine(current.value, previous.value, zero) { x, y, _ in abs(x - y) }
+                let error = try Value.combine(current.error, previous.error, discrepancy) { max($0, $1, $2) }
+                if acceptable(error, tolerance) {
+                    try Task.checkCancellation()
+                    let value = try Value.combine(current.value, zero, zero) { result, _, _ in sign * result }
+                    // Each leaf contributes through a single recursive path
+                    // and the panel accumulator. Grids are compared, never summed.
+                    return (value, error, count, subdivisions + panels)
                 }
             }
             previous = current
         }
         throw MathError.nonConvergence("Independent quadrature grids disagree; subdivide at known discontinuities or oscillations")
+    }
+}
+
+protocol QuadratureValue {
+    var quadratureFinite: Bool { get }
+    static func combine(_ a: Self, _ b: Self, _ c: Self, _ body: (Double, Double, Double) -> Double) throws -> Self
+}
+
+extension Double: QuadratureValue {
+    var quadratureFinite: Bool { isFinite }
+    static func combine(_ a: Double, _ b: Double, _ c: Double, _ body: (Double, Double, Double) -> Double) -> Double {
+        body(a, b, c)
     }
 }

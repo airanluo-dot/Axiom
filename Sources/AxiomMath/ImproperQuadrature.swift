@@ -345,8 +345,9 @@ extension MathEngine {
     public func integrateImproperly(_ source: String, variable rawVariable: String = "x", lower: CalculusEndpoint, upper: CalculusEndpoint,
                                    breakpoints: [Double] = [], options: ImproperIntegralOptions = .init()) throws -> ImproperIntegralResult {
         let variable = Self.canonicalIdentifier(rawVariable), expression = try parse(source)
+        let sample = integrationSampler(expression, variable: variable)
         return try ImproperQuadrature.integrate(lower: lower, upper: upper, breakpoints: breakpoints, options: options) { x in
-            try evaluateReal(expression, variables: [variable: x])
+            try sample(x).requireReal()
         }
     }
 }

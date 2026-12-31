@@ -355,6 +355,12 @@
           "referenceResults": "Docs/Evidence/Build52-ReferenceResults.json",
           "sourceFingerprint": "d866597f98b300131bd1f17e297737d7f63631b2447ba4cad3282844d1316cf0",
           "scope": "Foreign function declarations and builtin notation preserve scope, literal Markdown code and original cross-line note tests pass. Actual returned imported documents were recomputed in 14 requests per protocol; ten existing editable binding/interchange cases still pass. Not complete syntax/native file or editing acceptance."
+        },
+        {
+          "build": 63,
+          "sourceFingerprint": "bec5509ee6ea3957d52ac58fda00dc6c53879220e78bde7cc787f536bf19f4b8",
+          "record": "Docs/Evidence/Cloud-MatrixQuadrature.json",
+          "scope": "Both helpers passed 12 finite integration checks including custom-shadow-formula."
         }
       ]
     },
@@ -974,6 +980,12 @@
           "sourceFingerprint": "ffb5e447d530b56a4af659f36c7614fb576a444b19877b652cd79ae6de7b9661",
           "record": "Docs/Evidence/Cloud-ScientificFunctions.json",
           "scope": "Each real CLI and MCP passed all 2 fixed FN-025 cases on Linux. The per-case requests and independent references are in scientific-functions/ReferenceResults.json. Broader functional and native acceptance remain open."
+        },
+        {
+          "build": 63,
+          "sourceFingerprint": "bec5509ee6ea3957d52ac58fda00dc6c53879220e78bde7cc787f536bf19f4b8",
+          "record": "Docs/Evidence/Cloud-MatrixQuadrature.json",
+          "scope": "Both helpers passed 67 finite integration checks including scaled-formula."
         }
       ]
     },
@@ -4167,6 +4179,12 @@
           "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52799486580",
           "testSource": "Tests/AxiomMathTests/ImproperQuadratureTests.swift",
           "scope": "Independent improper-integral components, analytic fixtures, budgets and cancellation; not a certified general quadrature algorithm"
+        },
+        {
+          "build": 63,
+          "sourceFingerprint": "bec5509ee6ea3957d52ac58fda00dc6c53879220e78bde7cc787f536bf19f4b8",
+          "record": "Docs/Evidence/Cloud-MatrixQuadrature.json",
+          "scope": "Both helpers passed 67 finite integration checks including scaled-formula."
         }
       ]
     },
@@ -4326,6 +4344,12 @@
           "sourceFingerprint": "8e262dbbf175079ae3e1b9a938c965103a139b08f75eb30879b4a0e95f6d2fb7",
           "record": "Docs/Evidence/Cloud-PolynomialExclusions.json",
           "scope": "Close or identically displayed roots are now separated algebraically. Original rational bounds, exact quadratic exclusions, scoped variables, unselected branches and incomplete higher-degree branches have distinct checks. A clean rebuild passed all 87 focused XCTest methods and both real helpers passed 39 exclusion cases and all 17 earlier native solver cases."
+        },
+        {
+          "build": 63,
+          "sourceFingerprint": "bec5509ee6ea3957d52ac58fda00dc6c53879220e78bde7cc787f536bf19f4b8",
+          "record": "Docs/Evidence/Cloud-MatrixQuadrature.json",
+          "scope": "Both helpers passed 4 finite integration checks including singular-evaluate."
         }
       ]
     },
@@ -4394,6 +4418,12 @@
           "sourceFingerprint": "fc24d4be3a51cec0d18b1994c2b7704a5b2e796b808b6fdb0d930907eb0e7174",
           "record": "Docs/Evidence/Cloud-MatrixOperations.json",
           "scope": "5 checks for MAT-004 passed on each Linux endpoint. See matrix-operations/ReferenceResults.json for exact case IDs and results. Mac and broader acceptance remain pending."
+        },
+        {
+          "build": 63,
+          "sourceFingerprint": "bec5509ee6ea3957d52ac58fda00dc6c53879220e78bde7cc787f536bf19f4b8",
+          "record": "Docs/Evidence/Cloud-MatrixQuadrature.json",
+          "scope": "Both helpers passed 6 finite integration checks including scaled-formula."
         }
       ]
     },
@@ -4428,6 +4458,12 @@
           "sourceFingerprint": "fc24d4be3a51cec0d18b1994c2b7704a5b2e796b808b6fdb0d930907eb0e7174",
           "record": "Docs/Evidence/Cloud-MatrixOperations.json",
           "scope": "6 checks for MAT-006 passed on each Linux endpoint. See matrix-operations/ReferenceResults.json for exact case IDs and results. Mac and broader acceptance remain pending."
+        },
+        {
+          "build": 63,
+          "sourceFingerprint": "bec5509ee6ea3957d52ac58fda00dc6c53879220e78bde7cc787f536bf19f4b8",
+          "record": "Docs/Evidence/Cloud-MatrixQuadrature.json",
+          "scope": "Both helpers passed 1 finite integration checks including legacy-matrix-trace."
         }
       ]
     },
@@ -4559,6 +4595,12 @@
           "sourceFingerprint": "5178caa81acdbe048f18f6b413f5d66d230c90b0ffba4545cd308b3e07ace722",
           "record": "Docs/Evidence/Cloud-Parallel63.json",
           "scope": "Merged the 96335ec candidate with the matrix entry and spatial changes. Selection now rejects missing or inconsistent model provenance and mismatched pen IDs, while manual corrections retain the original observation. Verified long exact normal bounds, archived recognition, matrix input and spatial results. 49 XCTest and 14 Swift Testing passed. Both helpers passed 35 interval, 50 normal tail, 45 matrix input and 99 spatial cases."
+        },
+        {
+          "build": 63,
+          "sourceFingerprint": "bec5509ee6ea3957d52ac58fda00dc6c53879220e78bde7cc787f536bf19f4b8",
+          "record": "Docs/Evidence/Cloud-MatrixQuadrature.json",
+          "scope": "Both helpers passed 57 finite integration checks including scaled-formula."
         }
       ]
     },
@@ -4582,6 +4624,12 @@
           "sourceFingerprint": "86f458fadb8ffa7024d8aa69830c08e543234113cbbbf0cb5d6d459b69c55ee5",
           "record": "Docs/Evidence/Cloud-MatrixInput.json",
           "scope": "Implemented editable dimension shortcuts, matrix comprehensions with separate row and column bindings, and unambiguous bracket operations. Both helpers passed 45/45 input cases, previously 10/45, and 97/97 matrix operations. 72 targeted XCTest methods passed along with 19 collection shape, 10 formula context and 32 lazy control cases per interface."
+        },
+        {
+          "build": 63,
+          "sourceFingerprint": "bec5509ee6ea3957d52ac58fda00dc6c53879220e78bde7cc787f536bf19f4b8",
+          "record": "Docs/Evidence/Cloud-MatrixQuadrature.json",
+          "scope": "Both helpers passed 2 finite integration checks including nested-lexical."
         }
       ]
     },
@@ -7210,19 +7258,19 @@
     "branch": "codex/cloud-computation-20261231",
     "restoredCommit": "1d0745ae81c70933db1561661dfa92bdc8ed5745",
     "continuation": "Docs/DevelopmentProgress.md",
-    "validation": "Fixed right-angle bisector incidence, supplement orientation and straight-angle reflections. Matrix images preserve each source direction, and collapse to a point only when the image direction is zero. The two helpers improved from 28/68 to 68/68 on the fixed construction cases. Linux passed 62 focused XCTest, 24 arc cases plus 14 document checks, 21 geometry, 45 centered conic and 99 spatial cases.",
+    "validation": "Finite real matrix integrals share adaptive panels, preserve shape at equal bounds when known, retain the global scope of user functions and report per-entry estimates. The CLI and MCP each passed 67/67 cases, up from 16/67 on f126449. Linux passed 87 focused XCTest, 45 matrix input, 97 matrix operation and 19 lazy component cases. Scope checks also passed 68 references, 12 persisted guards and 14 imported evaluations.",
     "verificationRecord": "Docs/OfflineContinuation-2026-12-31.md",
     "previousImplementationCommit": "1e97c96009098713cdb685c8a74220401dfb4e3d",
-    "implementationParent": "33f8ed1320395dbd1350044f566d51b507a8650c",
+    "implementationParent": "8709a6ce991d2e4276b2945f5df0bdbbdc96ed00",
     "previousReferenceResults": "Docs/Evidence/Build60-ReferenceResults.json",
     "previousCI": "https://github.com/airanluo-dot/Axiom/actions/runs/52908944907",
     "previousCIResults": "Docs/Evidence/CloudPR52904469752-NativeReadback.json",
     "ciStatus": "This local source has no Mac or physical acceptance yet. Read the latest source-specific links in Docs/DevelopmentProgress.md.",
-    "sourceFingerprint": "396035ada7e456edb1b82ddf40695f2822fbc004e1717d39c76680d86f752892",
+    "sourceFingerprint": "bec5509ee6ea3957d52ac58fda00dc6c53879220e78bde7cc787f536bf19f4b8",
     "previousNativeCIResults": "Docs/Evidence/Cloud-PR1-010c6f1.json",
     "lastCompleteSharedSourceFingerprint": "44e690c8e06d3845e3af6e1b5693521fd8f89d7de06fa197931f7c2572c81799",
     "lastCompleteSharedReferenceResults": "Docs/Evidence/Cloud-f126-Results.json",
-    "moduleReferenceResults": "Docs/Evidence/Cloud-PlanarConstructions.json",
+    "moduleReferenceResults": "Docs/Evidence/Cloud-MatrixQuadrature.json",
     "conicReferenceResults": "Docs/Evidence/Build60-Conic-Results.json",
     "normalReferenceResults": "Docs/Evidence/Build60-Normal-Results.json",
     "mergedSource": "96335ec31ce591e10ecea9202fe3fff6de7fe828",

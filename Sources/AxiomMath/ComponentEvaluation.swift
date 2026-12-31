@@ -286,14 +286,15 @@ final class ComponentEvaluationFrame {
             result = .list(values)
         case .integral(let integrand, let slot, let lower, let upper):
             let a = try child(lower).requireReal(), b = try child(upper).requireReal()
-            let value = try NumericalQuadrature.integrate(lower: a, upper: b, tolerance: 1e-9) { coordinate in
+            result = try NumericalQuadrature.typed(lower: a, upper: b, tolerance: 1e-9, emptyShape: {
+                try self.emptyIntegralShape(integrand)
+            }) { coordinate in
                 var local = self.slots; local[slot] = .real(coordinate)
                 // A fresh cache is essential: these nodes now see a different
                 // bound variable, while all probes retain the shared counter.
                 let frame = ComponentEvaluationFrame(nodes: self.nodes, evaluator: self.evaluator, bindings: self.bindings, slots: local)
-                return try frame.evaluate(integrand, depth: depth + 1).requireReal()
-            }.value
-            result = .real(value)
+                return try frame.evaluate(integrand, depth: depth + 1)
+            }.resolvedValue()
         }
         let value = try checked(result)
         cache[index] = value
