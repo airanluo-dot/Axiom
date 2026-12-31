@@ -750,43 +750,8 @@ public enum PlotRendering {
         func projected(_ p: Point3D) -> CGPoint { CGPoint(x: frame.midX + (p.x - p.y) * sqrt(0.5) * scale, y: frame.midY + (p.z * sqrt(2.0 / 3) - (p.x + p.y) / sqrt(6)) * scale) }
         func depth(_ p: Point3D) -> Double { p.x + p.y + p.z }
         context.saveGState(); defer { context.restoreGState() }; context.clip(to: frame)
-        var curves: [(curve: Curve3D, palette: ResolvedPlotSeriesMemberColors)] = []
-        var surfaces: [(mesh: Mesh3D, interior: [Point3D], palette: ResolvedPlotSeriesMemberColors)] = []
-        let primitive = block.plotKind == "primitive" ? true : try WorkspacePrimitivePlotter.matches(source: block.source, document: document, mathModules: mathModules)
-        if primitive {
-            let result = try WorkspacePrimitivePlotter.evaluate(source: block.source, document: document, dimension: 3, mathModules: mathModules)
-            let colors = try PlotSeriesColorResolver.resolve(series: result.series, style: block.style, document: document, mathModules: mathModules)
-            for (member, palette) in zip(result.series.members, colors.members) {
-                guard let geometry = member.geometry, !palette.hiddenByColor else { continue }
-                let layout = try PrimitivePlotLayout(geometry)
-                let curveCount = layout.curve3D?.segments.reduce(0, { $0 + $1.count }) ?? 0
-                let meshCount = layout.mesh3D?.vertices.count ?? 0
-                guard palette.colors.count == curveCount + meshCount, palette.opacities.count == curveCount + meshCount else { throw AutomationError.invalidArgument("Primitive colors do not match retained geometry") }
-                func part(_ range: Range<Int>) -> ResolvedPlotSeriesMemberColors {
-                    .init(path: member.path, colors: Array(palette.colors[range]), opacities: Array(palette.opacities[range]), hiddenByColor: false, diagnostics: palette.diagnostics)
-                }
-                if let curve = layout.curve3D { curves.append((curve, part(0..<curveCount))) }
-                if let mesh = layout.mesh3D { surfaces.append((mesh, [], part(curveCount..<(curveCount + meshCount)))) }
-            }
-        } else if block.plotKind == "curve" {
-            let family = try WorkspacePlotter.curveSeries3D(source: block.source, document: document, range: bounds.xMin...bounds.xMax, mathModules: mathModules)
-            let colors = try PlotSeriesColorResolver.resolve(series: family, style: block.style, document: document, mathModules: mathModules)
-            for (member, palette) in zip(family.members, colors.members) {
-                if let curve = member.geometry, !palette.hiddenByColor { curves.append((curve, palette)) }
-            }
-        } else if let relation = WorkspacePlotter.relation(block.source), ["<","<=",">",">="].contains(relation.op) {
-            let family = try WorkspacePlotter.regionSeries3D(source: block.source, document: document, bounds: bounds, resolution: 24, mathModules: mathModules)
-            let colors = try PlotSeriesColorResolver.resolve(series: family, style: block.style, document: document, mathModules: mathModules)
-            for (member, palette) in zip(family.members, colors.members) {
-                if let region = member.geometry, !palette.hiddenByColor { surfaces.append((region.boundary, region.interiorSamples, palette)) }
-            }
-        } else {
-            let family = try WorkspacePlotter.meshSeries3D(source: block.source, document: document, bounds: bounds, resolution: 40, mathModules: mathModules)
-            let colors = try PlotSeriesColorResolver.resolve(series: family, style: block.style, document: document, mathModules: mathModules)
-            for (member, palette) in zip(family.members, colors.members) {
-                if let mesh = member.geometry, !palette.hiddenByColor { surfaces.append((mesh, [], palette)) }
-            }
-        }
+        let scene = try SpatialPlotRendering.scene(block, document: document, bounds: bounds, mathModules: mathModules)
+        let curves = scene.curves, surfaces = scene.surfaces
         // Keep each member's indexed topology. Sorting finished triangles for
         // the isometric projection never joins unrelated surfaces.
         struct Face {
