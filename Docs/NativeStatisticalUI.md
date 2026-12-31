@@ -33,6 +33,17 @@
 
 Python 读回校验器核对的是原生测试产生的像素观测、完整坐标清单、PNG 字节哈希与尺寸；它不声称再次执行过 PNG 像素分析。实际像素判定在 XCTest 内执行。固定探针也不等于整幅图像的所有像素或全部统计图能力已验收。
 
+## 已执行的便携验证
+
+实际源码 899eacb866f2d6fb8f5306ad279d2f3ef7cf39f5 在 [run 52954538300 / job 163952100800](https://github.com/airanluo-dot/Axiom/actions/runs/52954538300/job/163952100800) 成功完成。fingerprint 为 `bbc15fdea62ede8eb3e1ba5e014c710bac8974fa12fff344d7fd930e626bca9b`，执行前后工作区均无改动，真实 Git SHA 与 GITHUB_SHA 相同。
+
+- 新统计验证器 7 个 Python 测试方法通过，失败、错误、跳过均为 0；其中覆盖真实数量门禁、跨测试附件、文档路径与样式、缺失/重定位/错色探针、摘要与文件绑定等拒绝条件。
+- 既有 16 个附件传输控制、12 个旧证据测试方法和 21 个自动保存记录控制均通过。
+- 2 个不可变旧 Mac 档案回放测试通过，只复核旧原件，不重新声明旧 UI 在新源码上通过。
+- CI 实际核对原学生方法与全部旧 helper 源码未变，并解析新增/修改 Python 源码。
+
+原始带时间戳日志与结构化摘要保存在 [Evidence/NativeStatisticalUI-Controls-899eacb.log](Evidence/NativeStatisticalUI-Controls-899eacb.log) 和 [Evidence/NativeStatisticalUI-Controls-899eacb.json](Evidence/NativeStatisticalUI-Controls-899eacb.json)。原 artifact 18325109122 为 3184 字节，GitHub 发布的 SHA256 为 `499b4ecc99029f585e8f45185dbaed22d70c3404430e200e8a4c33c275da7090`；本代理未另下载 ZIP，因此不把发布摘要说成独立下载校验。没有在本作业启动 Swift、产品 helper 或 App。
+
 ## 两条 XCTest 的严格门禁
 
 `script/test_native_student_ui.py` 继续仅执行一次 build-for-testing 和一次 test-without-building，要求真实 xcresult 总数恰好 2、通过恰好 2、失败/跳过/预期失败均为 0。两份附件还必须分别绑定原学生方法和新增统计方法的精确 `testIdentifier`，零条或漏跑一条均失败。
