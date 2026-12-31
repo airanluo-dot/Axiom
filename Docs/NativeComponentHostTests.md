@@ -121,3 +121,12 @@ Apple 的 [accessibilityChildren](https://developer.apple.com/documentation/appk
 保留 [完整原 Mac job 日志](Evidence/NativeComponentHost-Mac-be268ee.log)、[实际 Results](Evidence/NativeComponentHost-Results-be268ee.json)、[42 份原观察 ledger](Evidence/NativeComponentHost-Probes-be268ee.json)、[来源与结构摘要](Evidence/NativeComponentHost-Mac-be268ee.json)、[Ubuntu 原日志](Evidence/NativeComponentHost-Gates-be268ee.log) 和 [控制结果](Evidence/NativeComponentHost-Gates-be268ee.json)。Results 与 ledger 从实际 CI 分隔符内原输出恢复，保留每个原观察文件的 bytes/SHA；没有把重建 JSON 当成原 `.xcresult`。
 
 原 [artifact 18330433558](https://github.com/airanluo-dot/Axiom/actions/runs/52966177405/artifacts/18330433558) 的发布元数据为 115196636 字节、SHA256 `2e22a81c078bc97d15d0fb0e0ab760fbd33a7ea26edbc6628acefbbb77416c02`；截至本记录尚未独立下载或复核 ZIP。新的 AX 查询候选必须另获同源原生结果，不能借本轮通过的复制方法或更早学生 UI 结果宣布通过。
+
+
+### 后续最小候选：沿用公开 AX getter 与实际屏幕命中入口
+
+并行 `ab1f004c76f3dc3dc6ee1de7f998fcb53c9fc061` 提供了探针修正。这里只选择其 `NativePointReadoutProbe` 增量；不合并该分支的发布政策、scheme、runner 容错、版本或公共覆盖文件。当前严格宿主、两个 target 的必需身份核对和 be268 的三方法结果门禁保留。三个 XCTest 方法、全部期待、16 次初始和 16 次更新循环与 db185/be268 逐字相同，Ubuntu 预检明确比较整个测试类前缀。
+
+AX getter 经公开 `responds(to:)` / `perform` 获取对象返回值，`NSArray` 逐元素读取，避免将真实代理数组强制桥接成具体 AX 类型。新增查询使用字段真实可见屏幕中心调用 `NSHostingView.accessibilityHitTest`，并读取字段真实 `accessibilityParent()`；只把这些公开 API 返回的对象作为入口，仍读取其实际 identifier/label/value 和 children。字段的 NSView 只提供位置和可见性，不能直接作为 AX 查询结果，也不添加期待字符串或伪造节点。遍历继续保留 4096 对象预算、重复对象去重、真实查询位置记录和原失败检查。
+
+Apple 一手接口依据：[NSHostingView.accessibilityHitTest](https://developer.apple.com/documentation/swiftui/nshostingview/accessibilityhittest%28_%3A%29)、[屏幕坐标命中规则](https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/Accessibility/cocoaAXUItesting/cocoaAXUItesting.html)、[NSObjectProtocol.perform](https://developer.apple.com/documentation/objectivec/nsobjectprotocol/perform%28_%3A%29)。静态审查没有证明本候选会通过；此前宿主真实失败保持不变。同期间外部候选 [run 52967414218](https://github.com/airanluo-dot/Axiom/actions/runs/52967414218) 已排队，保存本严格候选时未重复启动 Mac。

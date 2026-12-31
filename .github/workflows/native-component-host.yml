@@ -46,19 +46,14 @@ jobs:
           test_path = 'Tests/AxiomAppTests/NativePointReadoutTests.swift'
           original_test = subprocess.check_output(['git','-c','safe.directory='+str(root),'-C',str(root),
                                                   'show',base+':'+test_path]).decode()
-          ordered = (
-              '            if let ordered = element.accessibilityChildrenInNavigationOrder() {\n'
-              '                for child in ordered { pending.append(child) }\n'
-              '            }\n')
-          replacement = (
-              '            // Navigation-order children are the same AX children reordered.\n'
-              '            // The typed navigation array traps on real AppKit cell proxies;\n'
-              '            // retain the public heterogeneous AX hierarchy above instead.\n')
-          if original_test.count(ordered) != 1 or (root/test_path).read_text() != original_test.replace(ordered, replacement):
-              raise RuntimeError('The probe change must preserve every original test body and assertion exactly')
+          current_test = (root/test_path).read_text()
+          marker = '@MainActor\nprivate final class NativePointReadoutProbe'
+          if (original_test.count(marker) != 1 or current_test.count(marker) != 1
+                  or original_test.split(marker)[0] != current_test.split(marker)[0]):
+              raise RuntimeError('Every original component test method and assertion must remain unchanged')
           ast.parse((root/'script/test_native_component_host.py').read_text())
           record = dict(meta, currentDB185ProductAndAssertionsUnchanged=True,
-                        onlyProbeTraversalUsesPublicUntypedAXChildren=True,
+                        probeInputs='public AX getter, screen hit test, and actual AX parent',
                         nativeExecution=False, swiftCompile='not-run')
           (root/'artifacts/native-component-gates/Source.json').write_text(json.dumps(record,indent=2)+'\n')
           print(json.dumps(record,ensure_ascii=False))

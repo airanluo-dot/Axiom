@@ -121,6 +121,7 @@ private final class NativePointReadoutProbe {
 
     let host: NSHostingView<AnyView>
     let window: NSWindow
+    private var coordinateFields: [NSTextField] = []
 
     init(_ coordinates: [Coordinates]) {
         let application = NSApplication.shared
@@ -182,6 +183,9 @@ private final class NativePointReadoutProbe {
                 pending.append(contentsOf: view.subviews)
             }
             if found.count == expected.count && Set(found.map(\.stringValue)) == Set(expected) {
+                coordinateFields = found
+                window.displayIfNeeded()
+                NSApplication.shared.updateWindows()
                 for field in found { logRuntime(stage: "field-ready", field: field) }
                 return found
             }
@@ -191,16 +195,50 @@ private final class NativePointReadoutProbe {
                       userInfo: [NSLocalizedDescriptionKey: "The hosted product readouts did not retain their actual coordinate strings"])
     }
 
+    // AppKit can place forwarding proxies in its AX arrays. Swift typed
+    // iteration traps when a proxy does not declare the expected protocol.
+    // Request only public, object-valued AX getters. Read NSArray entries
+    // individually so forwarding objects remain part of the actual tree.
+    private func property(_ name: String, of object: any NSObjectProtocol) -> AnyObject? {
+        let getter = NSSelectorFromString(name)
+        guard object.responds(to: getter) else { return nil }
+        return object.perform(getter)?.takeUnretainedValue()
+    }
+
+    private func children(_ name: String, of object: any NSObjectProtocol) -> [Any] {
+        guard let items = property(name, of: object) as? NSArray else { return [] }
+        return (0..<items.count).map { items.object(at: $0) }
+    }
+
     func accessibilityReadouts(stage: String) throws -> [[String: String]] {
         // NSHostingView can be ignored in the accessibility hierarchy.
         // Start from its real window so AppKit can expose unignored children.
         // Never substitute NSView.subviews for an accessibility observation.
         var pending: [Any] = [window, host]
+        // SwiftUI can expose accessibility elements by screen position even
+        // when the hosting view reports no directly enumerable children.
+        // Use the views only for geometry. Every additional node must be
+        // returned by a public accessibility API, never by NSView.hitTest.
+        var locations: [[String: String]] = []
+        for field in coordinateFields where field.window === window && !field.isHiddenOrHasHiddenAncestor {
+            let rect = window.convertToScreen(field.convert(field.bounds, to: nil))
+            guard rect.width > 0, rect.height > 0 else { continue }
+            let point = NSPoint(x: rect.midX, y: rect.midY)
+            let hit = host.accessibilityHitTest(point)
+            let parent = field.accessibilityParent()
+            locations.append(["frame": NSStringFromRect(rect),
+                              "hit": hit.map { String(describing: type(of: $0)) } ?? "",
+                              "parent": parent.map { String(describing: type(of: $0)) } ?? ""])
+            if let hit { pending.append(hit) }
+            // The immediate AX parent can be a SwiftUI group rather than
+            // the hosting view. It must expose its own children for a match.
+            if let parent, (parent as AnyObject) !== field { pending.append(parent) }
+        }
         var nodes: [[String: String]] = []
         var visited: Set<ObjectIdentifier> = []
         var matches: [[String: String]] = []
         while let object = pending.popLast() {
-            guard let element = object as? any NSAccessibilityProtocol else { continue }
+            guard let element = object as? any NSObjectProtocol else { continue }
             guard visited.insert(ObjectIdentifier(element)).inserted else { continue }
             guard visited.count <= 4096 else {
                 throw NSError(domain: "NativePointReadoutTests", code: 2,
@@ -208,25 +246,24 @@ private final class NativePointReadoutProbe {
             }
             // Read all properties that XCTest's identity/title query can ask
             // for, including ordinary surrounding Form nodes.
-            let identifier = element.accessibilityIdentifier()
-            let label = element.accessibilityLabel()
-            let title = element.accessibilityTitle()
-            let value = element.accessibilityValue() as? String
-            let role = element.accessibilityRole()
+            let identifier = property("accessibilityIdentifier", of: element) as? String
+            let label = property("accessibilityLabel", of: element) as? String
+            let title = property("accessibilityTitle", of: element) as? String
+            let value = property("accessibilityValue", of: element) as? String
+            let role = property("accessibilityRole", of: element) as? String
             if nodes.count < 64 {
                 nodes.append(["class": String(describing: type(of: element)),
-                              "role": role?.rawValue ?? "", "identifier": identifier ?? ""])
+                              "role": role ?? "", "identifier": identifier ?? ""])
             }
             if identifier == "workspace.analysis.point" {
                 matches.append(["identifier": identifier ?? "", "label": label ?? "",
                                 "title": title ?? "", "value": value ?? ""])
             }
-            pending.append(contentsOf: element.accessibilityChildren() ?? [])
-            // Navigation-order children are the same AX children reordered.
-            // The typed navigation array traps on real AppKit cell proxies;
-            // retain the public heterogeneous AX hierarchy above instead.
+            pending.append(contentsOf: children("accessibilityChildren", of: element))
+            pending.append(contentsOf: children("accessibilityChildrenInNavigationOrder", of: element))
         }
-        record(["stage": stage, "visited": visited.count, "nodes": nodes, "readouts": matches],
+        record(["stage": stage, "visited": visited.count, "nodes": nodes,
+                "screenQueries": locations, "readouts": matches],
                marker: "AXIOM_NATIVE_POINT_READOUT_AX")
         return matches
     }
@@ -247,8 +284,8 @@ private final class NativePointReadoutProbe {
             "windowKey": window.isKeyWindow,
             "windowOcclusionVisible": window.occlusionState.contains(.visible),
             "hostFrame": NSStringFromRect(host.frame),
-            "hostAXChildren": host.accessibilityChildren()?.count ?? -1,
-            "windowAXChildren": window.accessibilityChildren()?.count ?? -1,
+            "hostAXChildren": children("accessibilityChildren", of: host).count,
+            "windowAXChildren": children("accessibilityChildren", of: window).count,
             "fieldFrame": field.map { NSStringFromRect($0.frame) } ?? "",
             "fieldHidden": field?.isHiddenOrHasHiddenAncestor ?? false,
             "fieldAXElement": field?.isAccessibilityElement() ?? false,
