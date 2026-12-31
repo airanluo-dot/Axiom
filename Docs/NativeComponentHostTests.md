@@ -53,3 +53,11 @@ python3 script/test_native_component_host.py --self-test
 这两个入口只检查 project/scheme/source 及合成 xctestrun/result/probe 控制；不执行 App、Swift 或原生组件。独立分支 `codex/native-component-host-20261231` 的 Ubuntu gate 还核对当前 db185 的产品、原测试、学生 UI 和 Package.swift 未变，通过后才触发同一 workflow 的一个专用 Mac job。
 
 提交时尚未获得本新宿主的实际 Xcode 编译或运行结果，后续单独保存真实 CI 源码身份、完整日志、通过与失败。原 SwiftPM 组件门禁仍在；新的宿主测试不授权删除它、不代替学生 UI / VoiceOver / 物理体验或全部 358 项最终验收。未发布，不能据此创建 Beta tag、安装包或放宽 release gate。
+
+## 已取得的便携门禁原件
+
+源码 `1da3cf909747611912a78050d5c009908da65801` 在 [run 52961802044 / Ubuntu job 163976184439](https://github.com/airanluo-dot/Axiom/actions/runs/52961802044/job/163976184439) 实际通过 5 项门禁控制，零失败、错误和跳过；当前 db185 产品/三方法/学生 UI/Package 原字节核对也通过。实际 sourceFingerprint 为 `a0092e33d55b277ef891b360c52021be17c51cce1e52be7f333ef51660bf5850`，工作区干净。
+
+完整带时间戳日志及结构摘要分别为 [NativeComponentHost-Gates-1da3cf9.log](Evidence/NativeComponentHost-Gates-1da3cf9.log) 与 [NativeComponentHost-Gates-1da3cf9.json](Evidence/NativeComponentHost-Gates-1da3cf9.json)。摘要保留实际 artifact 元数据，未声称单独下载校验 zip。
+
+保存该检查点时，专用 [Mac job 163976328908](https://github.com/airanluo-dot/Axiom/actions/runs/52961802044/job/163976328908) 仍 queued，没有 App 构建或三条测试执行结果。此文档提交不触发第二次 Mac，原任务继续使用固定代码 SHA；其实际后续结果须另记。
