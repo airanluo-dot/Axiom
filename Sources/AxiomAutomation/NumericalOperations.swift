@@ -14,9 +14,14 @@ extension AutomationService {
         case "inverse": return try .from(m.inverse(tolerance: tolerance))
         case "transpose": return try .from(m.transposed())
         case "rref": return try .from(m.rref(tolerance: tolerance))
-        case "rank": return .number(Double(try m.rref(tolerance: tolerance).pivotColumns.count))
+        case "rank": return .number(Double(try m.rank(tolerance: tolerance)))
         case "solve": return try .from(m.solve(a.numbers("rhs"), tolerance: tolerance))
         case "nullspace": return try .from(m.nullspace(tolerance: tolerance))
+        case "leftnullspace": return try .from(m.transposed().nullspace(tolerance: tolerance))
+        case "rowspace": return try .from(m.rowSpace(tolerance: tolerance))
+        case "columnspace": return try .from(m.columnSpace(tolerance: tolerance))
+        case "rows": return try .from(m.values.map { try Matrix([$0]) })
+        case "columns": return try .from(m.transposed().values.map { try Matrix($0.map { [$0] }) })
         case "eigen": return try .from(m.eigendecomposition(tolerance: tolerance))
         case "eigenSymmetric":
             let iterations = a["maxIterations"] == nil ? nil : try a.integer("maxIterations", range: 1...100_000)
@@ -35,9 +40,7 @@ extension AutomationService {
             var result = try Matrix.identity(m.rowCount); n = abs(n)
             while n > 0 { if n % 2 == 1 { result = try result.multiplied(by: base) }; n /= 2; if n > 0 { base = try base.multiplied(by: base) } }
             return try .from(result)
-        case "trace":
-            guard m.isSquare else { throw AutomationError.invalidArgument("Trace requires a square matrix") }
-            return .number((0..<m.rowCount).reduce(0) { $0 + m[$1, $1] })
+        case "trace": return .number(try m.trace())
         default: throw AutomationError.invalidArgument("Unknown matrix op: \(op)")
         }
     }

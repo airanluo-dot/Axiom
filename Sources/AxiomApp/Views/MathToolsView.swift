@@ -210,7 +210,9 @@ struct MathToolsView: View {
         [("rref", "简化行阶梯形"), ("rank", "秩"), ("determinant", "行列式"), ("inverse", "逆矩阵"), ("transpose", "转置"),
          ("trace", "迹"), ("eigen", "一般矩阵特征分解"), ("eigenSymmetric", "对称矩阵特征分解"),
          ("svd", "奇异值分解"), ("pseudoinverse", "Moore–Penrose 伪逆"),
-         ("nullspace", "零空间"), ("solve", "线性方程组"),
+         ("rows", "提取各行"), ("columns", "提取各列"),
+         ("rowspace", "行空间基"), ("columnspace", "列空间基"),
+         ("nullspace", "零空间基"), ("leftnullspace", "左零空间基"), ("solve", "线性方程组"),
          ("leastSquares", "最小二乘"), ("add", "加法"), ("subtract", "减法"), ("multiply", "乘法"),
          ("scale", "数乘"), ("power", "矩阵幂")]
     }

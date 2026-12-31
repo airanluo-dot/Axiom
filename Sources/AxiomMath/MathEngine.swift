@@ -37,7 +37,7 @@ public struct MathEngine: Sendable {
         "sqrt", "root", "nthroot", "cbrt", "exp", "ln", "log", "log10", "log2", "abs", "sign", "sgn", "floor", "ceil", "round", "trunc", "mod", "remainder", "factorial", "nCr", "nPr", "ncr", "npr", "gcd", "lcm",
         "real", "imag", "imaginary", "conj", "arg", "complex", "polar", "degrees", "radians", "min", "max", "sum", "total", "product", "mean", "median", "count", "length", "join", "sort", "reverse", "unique", "repeat", "range", "sequence", "at", "quantile", "quartile", "variance", "var", "varp", "stdev", "stdevp", "mad", "cov", "covp", "corr",
         "if", "with", "for", "rangePattern", "slice", "derivative", "integral", "onDomain", "builtin", "erf", "gamma", "lgamma", "hypot", "clamp",
-        "matrix", "identity", "zeros", "matmul", "matadd", "matsub", "transpose", "trace", "det", "determinant", "inverse", "rref", "rank", "rows", "columns", "eigenvalues", "eigenvectors", "nullspace", "pseudoinverse", "singularvalues", "matrixAt", "matrixRows", "matrixColumns", "matrixSlice",
+        "matrix", "identity", "zeros", "matmul", "matadd", "matsub", "transpose", "trace", "det", "determinant", "inverse", "rref", "rank", "rows", "columns", "eigenvalues", "eigenvectors", "nullspace", "leftnullspace", "rowspace", "columnspace", "pseudoinverse", "singularvalues", "matrixAt", "matrixRows", "matrixColumns", "matrixSlice",
         "normaldist", "tdist", "chisqdist", "uniformdist", "binomialdist", "poissondist", "geodist", "discretedist", "exponentialdist", "gammadist", "betadist", "fdist",
         "ztest", "ttest", "pairedttest", "slopetest", "zproptest", "chisqtest", "chisqgof", "member", "random", "shuffle",
         "point", "rgb", "hsv", "okhsv", "oklab", "oklch"

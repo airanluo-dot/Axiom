@@ -872,3 +872,11 @@ inputs can project to the same coordinate. `exclusionsAreComplete` describes
 the original domain enumeration separately from `isComplete` for the solution
 set. Older reports may omit both fields. See
 [PolynomialExclusions.md](PolynomialExclusions.md).
+
+### Matrix bases
+
+The `matrix` operation and formula names `rowspace`, `columnspace`,
+`nullspace` and `leftnullspace` share the basis calculations. Columns come
+from the original matrix and rows from its reduced form. Read
+[MatrixOperations.md](MatrixOperations.md) for exact inputs, result shapes,
+tolerance semantics and worked requests.

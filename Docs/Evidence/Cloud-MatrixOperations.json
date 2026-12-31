@@ -1,0 +1,94 @@
+{
+  "schemaVersion": 1,
+  "recordedUTC": "2026-12-31T05:25:39.846608+00:00",
+  "version": {
+    "major": 0,
+    "minor": 1,
+    "patch": 0,
+    "prerelease": [
+      "beta",
+      "1"
+    ],
+    "build": 62,
+    "product": "Axiom",
+    "marketing": "0.1.0",
+    "semver": "0.1.0-beta.1",
+    "tag": "v0.1.0-beta.1",
+    "title": "Axiom 0.1.0 Beta 1",
+    "channel": "beta"
+  },
+  "branch": "codex/cloud-computation-20261231",
+  "parentCommit": "8b7444f7f87cbc8fb60d2d0b12d38214f6a0cd07",
+  "sourceFingerprint": "fc24d4be3a51cec0d18b1994c2b7704a5b2e796b808b6fdb0d930907eb0e7174",
+  "platform": "Linux x86_64",
+  "swift": "Swift version 6.2 (swift-6.2-RELEASE)\nTarget: x86_64-unknown-linux-gnu",
+  "commands": [
+    "swift test --parallel --filter 'Matrix|LinearAlgebra|LeastSquares|Eigen|RegressionTests|NumericalBoundaryTests' --xunit-output artifacts/matrix.xml",
+    "swift build --product axiom",
+    "swift build --product axiom-mcp",
+    "python3 script/test_matrix_operations_reference.py",
+    "python3 script/test_linear_algebra_reference.py",
+    "python3 script/test_small_eigen_reference.py"
+  ],
+  "summary": "Implemented row space, column space and left null space. Matrix algorithms no longer invoke similarly named user functions for structured requests. Extreme units, cancellation, pivot selection, index bounds and negative powers have dedicated checks. 82 focused XCTest methods passed. Both helpers passed 97/97 matrix, 16/16 scaling and 20/20 small eigenvalue cases.",
+  "details": {
+    "oldBinaryResult": "61/97 on the frozen Build 61 and 67/97 on pre-relink Build 62. The second transcript records the changed harness worktree separately from the old binary hashes.",
+    "baseline": "Docs/Evidence/MatrixOperations-Build61-Before.json.gz"
+  },
+  "nativeUIExecuted": false,
+  "releaseAcceptance": "pending",
+  "requirements": {
+    "MAT-001": "4 checks for MAT-001 passed on each Linux endpoint. See matrix-operations/ReferenceResults.json for exact case IDs and results. Mac and broader acceptance remain pending.",
+    "MAT-002": "3 checks for MAT-002 passed on each Linux endpoint. See matrix-operations/ReferenceResults.json for exact case IDs and results. Mac and broader acceptance remain pending.",
+    "MAT-003": "12 checks for MAT-003 passed on each Linux endpoint. See matrix-operations/ReferenceResults.json for exact case IDs and results. Mac and broader acceptance remain pending.",
+    "MAT-004": "5 checks for MAT-004 passed on each Linux endpoint. See matrix-operations/ReferenceResults.json for exact case IDs and results. Mac and broader acceptance remain pending.",
+    "MAT-005": "9 checks for MAT-005 passed on each Linux endpoint. See matrix-operations/ReferenceResults.json for exact case IDs and results. Mac and broader acceptance remain pending.",
+    "MAT-006": "6 checks for MAT-006 passed on each Linux endpoint. See matrix-operations/ReferenceResults.json for exact case IDs and results. Mac and broader acceptance remain pending.",
+    "MAT-007": "7 checks for MAT-007 passed on each Linux endpoint. See matrix-operations/ReferenceResults.json for exact case IDs and results. Mac and broader acceptance remain pending.",
+    "MAT-008": "7 checks for MAT-008 passed on each Linux endpoint. See matrix-operations/ReferenceResults.json for exact case IDs and results. Mac and broader acceptance remain pending.",
+    "MAT-009": "4 checks for MAT-009 passed on each Linux endpoint. See matrix-operations/ReferenceResults.json for exact case IDs and results. Mac and broader acceptance remain pending.",
+    "MAT-010": "13 checks for MAT-010 passed on each Linux endpoint. See matrix-operations/ReferenceResults.json for exact case IDs and results. Mac and broader acceptance remain pending.",
+    "MAT-011": "2 checks for MAT-011 passed on each Linux endpoint. See matrix-operations/ReferenceResults.json for exact case IDs and results. Mac and broader acceptance remain pending.",
+    "MAT-012": "2 checks for MAT-012 passed on each Linux endpoint. See matrix-operations/ReferenceResults.json for exact case IDs and results. Mac and broader acceptance remain pending.",
+    "MAT-013": "11 checks for MAT-013 passed on each Linux endpoint. See matrix-operations/ReferenceResults.json for exact case IDs and results. Mac and broader acceptance remain pending.",
+    "MAT-014": "12 checks for MAT-014 passed on each Linux endpoint. See matrix-operations/ReferenceResults.json for exact case IDs and results. Mac and broader acceptance remain pending.",
+    "MAT-017": "24 checks for MAT-017 passed on each Linux endpoint. See matrix-operations/ReferenceResults.json for exact case IDs and results. Mac and broader acceptance remain pending."
+  },
+  "files": [
+    {
+      "path": "artifacts/matrix.xml",
+      "bytes": 13162,
+      "sha256": "9e1a1705c2f443292c253f77f9a9b206ab945a9a7bade226885415edecedb0b3"
+    },
+    {
+      "path": "artifacts/matrix-operations/ReferenceResults.json",
+      "bytes": 520100,
+      "sha256": "23e5f929e1995125c03f131f2b4ac35be4ff9a79fffa846cd70621ff8793e0dd"
+    },
+    {
+      "path": "artifacts/linear-algebra/ScalingReferenceResults.json",
+      "bytes": 24414,
+      "sha256": "c8aa62ea18f2a228974120aa7d7dc3a58fceaa85076e01ec27478c35d116ccfe"
+    },
+    {
+      "path": "artifacts/small-eigen/ReferenceResults.json",
+      "bytes": 186058,
+      "sha256": "4fd58924512bda63068c5a58c094ff1f248818adfd8c8320731b3270dbbf7767"
+    },
+    {
+      "path": "logs/matrix-previous.json",
+      "bytes": 481516,
+      "sha256": "cc21dc402cd9d3be0d942ec46099c312012f18c9b763539b72048872e6de5143"
+    },
+    {
+      "path": "logs/matrix-first.log",
+      "bytes": 78383,
+      "sha256": "f5ce949a3ffd9a546f04e0874f8ef7e8a3350016be4aeaea62ceb76f0f0a9d7d"
+    }
+  ],
+  "archive": {
+    "path": "Docs/Evidence/Cloud-MatrixOperations.zip",
+    "sha256": "fac9a4f184e52a50e305682c1d6918ec6c2acd76f593f9e7e248227145b5af27",
+    "bytes": 83608
+  }
+}

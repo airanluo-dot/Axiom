@@ -41,7 +41,7 @@ public enum NumericalFunctionBridge {
         case .rref:
             return try value(matrix.rref(tolerance: tolerance).matrix)
         case .rank:
-            return .integer(Int64(try matrix.rref(tolerance: tolerance).rank))
+            return .integer(Int64(try matrix.rank(tolerance: tolerance)))
         case .eigenvalues:
             let decomposition = try matrix.eigendecomposition(tolerance: tolerance)
             return .list(decomposition.eigenvalues.map { value($0) })
@@ -53,8 +53,14 @@ public enum NumericalFunctionBridge {
                 columns.append(.matrix(try MathMatrix(rows)))
             }
             return .list(columns)
-        case .nullspace:
-            let basis = try matrix.nullspace(tolerance: tolerance)
+        case .rowspace:
+            let basis = try matrix.rowSpace(tolerance: tolerance)
+            return .list(try basis.map { .matrix(try MathMatrix([$0.map(MathValue.real)])) })
+        case .nullspace, .leftnullspace, .columnspace:
+            let basis: [[Double]]
+            if operation == .columnspace { basis = try matrix.columnSpace(tolerance: tolerance) }
+            else if operation == .leftnullspace { basis = try matrix.transposed().nullspace(tolerance: tolerance) }
+            else { basis = try matrix.nullspace(tolerance: tolerance) }
             var columns: [MathValue] = []
             for vector in basis {
                 let rows: [[MathValue]] = vector.map { [.real($0)] }

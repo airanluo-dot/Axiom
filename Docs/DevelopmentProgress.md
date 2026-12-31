@@ -1,5 +1,20 @@
 # Axiom development continuation
 
+## MatrixOperations on `codex/cloud-computation-20261231`, build 62
+
+Parent `8b7444f7f87cbc8fb60d2d0b12d38214f6a0cd07`. The source fingerprint is
+`fc24d4be3a51cec0d18b1994c2b7704a5b2e796b808b6fdb0d930907eb0e7174`. [Results and commands](Evidence/Cloud-MatrixOperations.json)
+and [raw outputs](Evidence/Cloud-MatrixOperations.zip) are from Linux before the push.
+
+Implemented row space, column space and left null space. Matrix algorithms no longer invoke similarly named user functions for structured requests. Extreme units, cancellation, pivot selection, index bounds and negative powers have dedicated checks. 82 focused XCTest methods passed. Both helpers passed 97/97 matrix, 16/16 scaling and 20/20 small eigenvalue cases.
+
+See [matrix operations](MatrixOperations.md). The current source still
+needs all remaining input and native tests. The original PR 1 Mac job has
+finished with a FLINT install-identity mismatch and skipped fixture preparation.
+The moved helpers each produced and evaluated a real handwritten fraction,
+but the missing isolated PNG left the overall job failed. Preserve the
+original evidence and rerun after correcting verification and dependencies.
+
 ## ScientificFunctions on `codex/cloud-computation-20261231`, build 62
 
 Parent `7e947ee76a4c3438fe83a342f73c906e24399b3c`. The source fingerprint is

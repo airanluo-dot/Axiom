@@ -1,0 +1,105 @@
+# Matrix operations and vector spaces
+
+## Interfaces
+
+Use a typed matrix such as `matrix([[1/3,2],[3,4]])`. Arithmetic on ordinary
+nested lists still follows list semantics. The explicit `matrix` operation also
+accepts nested scalar rows and compatible matrix blocks. The scope of a
+formula remains intact when supplying `otherExpression`, `scalarExpression`
+or `rhsExpression`. Structured commands call the requested matrix algorithm
+directly. A formula such as `trace(A)` still honors a user-defined `trace`.
+
+For example, these requests exercise the same algorithms used by the Mac
+matrix tool, local CLI and MCP.
+
+```sh
+axiom matrix '{"op":"columnspace","expression":"[[0,1,2,-1],[0,2,4,-2],[1,0,3,5]]"}'
+axiom matrix '{"op":"rowspace","expression":"matrix([[1,2,3],[2,4,6]])"}'
+axiom matrix '{"op":"leftnullspace","values":[[1,2,3],[2,4,6]]}'
+axiom request '{"operation":"evaluate","arguments":{"expression":"matrix([[1,2,3],[4,5,6]])[2,1;3,1]"}}'
+```
+
+| Formula or matrix op | Typed result for an m by n matrix of rank r |
+|---|---|
+| `rows` | The m individual rows as 1 by n matrices |
+| `columns` | The n individual columns as m by 1 matrices |
+| `rowspace` | The r nonzero reduced rows as 1 by n matrices |
+| `columnspace` | The r original pivot columns as m by 1 matrices |
+| `nullspace` | n−r basis columns satisfying A v = 0 |
+| `leftnullspace` | m−r basis columns satisfying transpose(A) v = 0 |
+
+Each formula returns a list. A trivial space has an empty basis. The legacy
+binary64 `values` interface returns basis vectors as arrays of coordinates.
+For that interface `rows` and `columns` return arrays of individual matrix
+objects. Source indices are one-based. Output pivot and free-column offsets
+are zero-based. Repeated row and column selectors retain their order and form
+the Cartesian submatrix. Both dimensions are bounded before materialization.
+
+## Arithmetic
+
+Exact row operations retain GMP-backed rationals. A negative power now uses
+the same supplied tolerance as an explicit inverse. The ordinary numerical
+default remains 1e-12. A pivot skipped at that relative tolerance clears the
+active portion of its column. Existing pivot rows keep their free entries.
+
+For extreme units, the numerical workspace applies integer powers of two
+to rows and columns before elimination. For B[i,j] = A[i,j] 2^(-r[i]-c[j]),
+divide each original row weight by 2^r[i] and each row-relative column weight
+by 2^c[j]. This leaves the scaled pivot test invariant. When the pivot in
+row i is at p, restore a reduced entry in column j by multiplying it by
+2^(c[j]-c[p]). Appended columns follow the same rule. An inconsistent row
+is compared against its own right-hand-side scale in working units.
+Determinants restore the sum of all coefficient row and column exponents.
+Rank and original-column selection can remain available when an RREF
+coordinate itself would exceed binary64 range.
+
+Ordinary real matrix products and traces use compensated summation with
+the fused multiply-add product residual. Severe cancellation or an unsafe
+intermediate causes a replay of the actual input bits using GMP rationals
+and the existing MPFR projection. Mixed typed real/rational contractions
+retain the rational entries until this final projection. A real result
+that cannot be projected to finite nonzero binary64 receives a diagnostic.
+This boundary retains the existing complex arithmetic and Accelerate
+decomposition paths. It adds no product dependency.
+
+## Evidence and outstanding checks
+
+The frozen Linux helpers supplied for this check reported Build 61.
+Their accompanying checkout was `e2b3112fe6181ff2296c256c200a914ddcd1ee17`,
+fingerprint `4d31694119203cd88b317bdf07d5ffa5441779433339f458e9d6874ad6b3fedf`.
+The [initial 45-request probe](Evidence/MatrixOperations-Build61-Probe.json.gz)
+retains original requests and replies. The [fixed negative baseline](Evidence/MatrixOperations-Build61-Before.json.gz)
+passed 61/97 cases on each of CLI and MCP with zero harness issues.
+Among the failures were a trace of 99 instead of 7 under a same-named function,
+a dot product of 0 instead of 3 after cancellation, missing basis operations
+and an exact noninteger index that rounded to 1. The index, dimension and
+exponent checks depend on the shared exact integer conversion.
+
+[The fixed cases](ValidationCases/MatrixOperations.json) map to MAT-001 through
+MAT-014 and MAT-017. Independent checks use closed forms, Python Fraction
+arithmetic over the represented bits, minor determinants for rank,
+subspace membership and exact original-equation residuals. Each case keeps
+its original expected result and numeric budget.
+
+[Isolated Swift 6.2 checks](Evidence/MatrixOperations-Build61-Isolated.zip)
+ran 26 Linux XCTest methods directly against the local math and numerics
+sources and 741 independent power-of-two scaling cases. The archive preserves
+the initial failed wide solve and the later successful run. It identifies
+the source files and early standalone runner errors. Check the integrated
+source separately. After the repository dependency checks, run the following.
+
+```sh
+swift test --filter 'MatrixBasisTests|MatrixEliminationTests|MatrixOperationBindingTests|ExactMatrixTests|MatrixBridgeTests|MatrixScalingTests|LinearAlgebraStabilityTests'
+swift build --product axiom
+swift build --product axiom-mcp
+python3 script/test_matrix_operations_reference.py
+python3 script/test_linear_algebra_reference.py --skip-build
+```
+
+Repeat with the identified test host and actual executables on macOS.
+The numerical references do not cover the native editor. The initial probe
+also records gaps in bare `matrix` and `#24` input, semicolon-separated
+matrix comprehensions and matrix-valued integration from the
+[public matrix requirements](https://help.desmos.com/hc/en-us/articles/49219289186317-Matrices).
+They are outside this arithmetic change. Complex elimination, general
+floating-point conditioning, native UI and complete acceptance remain open.

@@ -24,6 +24,7 @@ SUITES = (
     'test_rational_projection_reference.py',
     'test_scientific_functions_reference.py',
     'test_linear_algebra_reference.py',
+    'test_matrix_operations_reference.py',
     'test_distribution_moments_reference.py',
     'test_distribution_density_reference.py',
     'test_normal_tail_reference.py',

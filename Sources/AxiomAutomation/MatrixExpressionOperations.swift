@@ -6,12 +6,15 @@ extension AutomationService {
     /// Source expressions reach the typed engine before any optional numerical
     /// decomposition. This is also the native matrix tool's entry point.
     func matrixExpressionOperation(_ a: [String: JSONValue]) throws -> JSONValue {
-        var evaluator = try engine(a)
+        let evaluator = try engine(a)
         let operation = try a.string("op", default: "rref")
         let tolerance = try a.number("tolerance", default: 1e-12)
-        let left = try matrixValue(evaluator.evaluate(a.string("expression")))
+        let left = try MathMatrix(matrixInput: evaluator.evaluate(a.string("expression")))
         var exactInputs = left.isExact
-        evaluator.setVariable(name: "__axiom_matrix_left", value: .matrix(left))
+        // Evaluate all supplied operands in the user's unmodified environment.
+        // Structured operations choose the typed algorithm directly. Re-parsing
+        // a generated helper expression could shadow a user's variable or
+        // accidentally dispatch to a same-named custom function.
         let value: MathValue
         switch operation {
         case "determinant", "det": value = try evaluator.matrixOperation(.determinant, matrix: left, tolerance: tolerance)
@@ -19,23 +22,28 @@ extension AutomationService {
         case "rref": value = try evaluator.matrixOperation(.rref, matrix: left, tolerance: tolerance)
         case "rank": value = try evaluator.matrixOperation(.rank, matrix: left, tolerance: tolerance)
         case "nullspace": value = try evaluator.matrixOperation(.nullspace, matrix: left, tolerance: tolerance)
-        case "transpose", "trace": value = try evaluator.evaluate(operation + "(__axiom_matrix_left)")
+        case "leftnullspace": value = try evaluator.matrixOperation(.leftnullspace, matrix: left, tolerance: tolerance)
+        case "rowspace": value = try evaluator.matrixOperation(.rowspace, matrix: left, tolerance: tolerance)
+        case "columnspace": value = try evaluator.matrixOperation(.columnspace, matrix: left, tolerance: tolerance)
+        case "rows": value = .list(try left.rows().map(MathValue.matrix))
+        case "columns": value = .list(try left.columns().map(MathValue.matrix))
+        case "transpose": value = .matrix(try left.transposed())
+        case "trace": value = try left.trace()
         case "add", "subtract", "multiply":
             let right: MathMatrix
-            if a["otherExpression"] != nil { right = try matrixValue(evaluator.evaluate(a.string("otherExpression"))) }
+            if a["otherExpression"] != nil { right = try MathMatrix(matrixInput: evaluator.evaluate(a.string("otherExpression"))) }
             else { right = try MathMatrix(a.matrix("other").map { $0.map(MathValue.real) }) }
             exactInputs = exactInputs && right.isExact
-            evaluator.setVariable(name: "__axiom_matrix_right", value: .matrix(right))
-            let symbol = operation == "add" ? "+" : operation == "subtract" ? "-" : "*"
-            value = try evaluator.evaluate("__axiom_matrix_left" + symbol + "__axiom_matrix_right")
+            if operation == "add" { value = .matrix(try left.adding(right)) }
+            else if operation == "subtract" { value = .matrix(try left.subtracting(right)) }
+            else { value = .matrix(try left.multiplied(by: right)) }
         case "scale":
             let scalar = try a["scalarExpression"] == nil ? MathValue.real(a.number("scalar")) : evaluator.evaluate(a.string("scalarExpression"))
             exactInputs = exactInputs && Self.isExactValue(scalar)
-            evaluator.setVariable(name: "__axiom_matrix_scalar", value: scalar)
-            value = try evaluator.evaluate("__axiom_matrix_left*__axiom_matrix_scalar")
+            value = .matrix(try left.scaled(by: scalar))
         case "power":
             let exponent = try a.integer("exponent", range: -1000...1000)
-            value = try evaluator.evaluate("__axiom_matrix_left^(\(exponent))")
+            value = .matrix(try evaluator.matrixPower(left, exponent: exponent, tolerance: tolerance))
         case "solve":
             let rhs = try matrixRightHandSide(a, engine: evaluator)
             guard rhs.count == left.rowCount else { throw AutomationError.invalidArgument("Right-hand side length must equal the matrix row count") }
@@ -52,10 +60,6 @@ extension AutomationService {
         return .object(["value": try .from(value), "text": .string(WorkspaceEvaluator.display(value)), "exact": .bool(exact), "arithmetic": .string(exact ? "exact-rational" : "binary64-real-or-complex")])
     }
 
-    private func matrixValue(_ value: MathValue) throws -> MathMatrix {
-        if let matrix = value.matrixValue { return matrix }
-        return try MathMatrix(value.requireList().map { try $0.requireList() })
-    }
     private func matrixRightHandSide(_ a: [String: JSONValue], engine: MathEngine) throws -> [MathValue] {
         if a["rhsExpression"] != nil { return try engine.evaluate(a.string("rhsExpression")).requireList() }
         return try a.numbers("rhs").map(MathValue.real)

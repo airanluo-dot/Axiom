@@ -11,16 +11,17 @@ public struct MathMatrix: Codable, Sendable, Equatable, CustomStringConvertible 
 
     public init(_ values: [[MathValue]]) throws {
         try Task.checkCancellation()
-        let values = try values.map { row in
-            try row.map { value -> MathValue in
-                if let angle = value.geometryValue, angle.isAngle { return try angle.measure }
-                return value
-            }
-        }
         guard let first = values.first, !first.isEmpty, values.allSatisfy({ $0.count == first.count }) else {
             throw MathError.dimensionMismatch("A matrix requires nonempty rows of equal length")
         }
         guard values.count <= 1024, first.count <= 1024 else { throw MathError.resourceLimit("Matrix dimensions must not exceed 1024") }
+        let values = try values.map { row in
+            try Task.checkCancellation()
+            return try row.map { value -> MathValue in
+                if let angle = value.geometryValue, angle.isAngle { return try angle.measure }
+                return value
+            }
+        }
         for (index, row) in values.enumerated() {
             if index & 63 == 0 { try Task.checkCancellation() }
             for value in row {
@@ -31,6 +32,12 @@ public struct MathMatrix: Codable, Sendable, Equatable, CustomStringConvertible 
             }
         }
         self.values = values
+    }
+
+    /// Explicit matrix inputs accept the same scalar and block rows as the
+    /// matrix constructor. Ordinary nested lists retain list semantics.
+    public init(matrixInput value: MathValue) throws {
+        self = try MatrixBuiltins.matrix(value)
     }
 
     enum CodingKeys: String, CodingKey { case values }
@@ -56,6 +63,12 @@ public struct MathMatrix: Codable, Sendable, Equatable, CustomStringConvertible 
             if column & 63 == 0 { try Task.checkCancellation() }
             return values.map { $0[column] }
         })
+    }
+    public func rows() throws -> [MathMatrix] {
+        try values.map { try MathMatrix([$0]) }
+    }
+    public func columns() throws -> [MathMatrix] {
+        try (0..<columnCount).map { column in try MathMatrix(values.map { [$0[column]] }) }
     }
     public func adding(_ other: MathMatrix) throws -> MathMatrix { try combining(other, operation: "+") }
     public func subtracting(_ other: MathMatrix) throws -> MathMatrix { try combining(other, operation: "-") }
@@ -86,25 +99,19 @@ public struct MathMatrix: Codable, Sendable, Equatable, CustomStringConvertible 
         guard columnCount == other.rowCount else { throw MathError.dimensionMismatch("Matrix multiplication requires matching inner dimensions") }
         guard rowCount * columnCount * other.columnCount <= 5_000_000 else { throw MathError.resourceLimit("Matrix multiplication exceeds 5000000 scalar products") }
         var result = Array(repeating: Array(repeating: MathValue.integer(0), count: other.columnCount), count: rowCount)
-        var operations = 0
         for row in 0..<rowCount {
             for column in 0..<other.columnCount {
-                var sum = MathValue.integer(0)
-                for inner in 0..<columnCount {
-                    operations += 1
-                    if operations & 1023 == 0 { try Task.checkCancellation() }
-                    sum = try arithmetic("+", sum, arithmetic("*", values[row][inner], other.values[inner][column]))
+                result[row][column] = try MatrixAccumulation.typedDot(count: columnCount) { inner in
+                    (values[row][inner], other.values[inner][column])
                 }
-                result[row][column] = sum
             }
         }
         return try MathMatrix(result)
     }
     public func trace() throws -> MathValue {
         guard isSquare else { throw MathError.dimensionMismatch("Trace requires a square matrix") }
-        var result = MathValue.integer(0)
-        for index in 0..<rowCount { result = try arithmetic("+", result, values[index][index]) }
-        return result
+        let unit = MathValue.integer(1)
+        return try MatrixAccumulation.typedDot(count: rowCount) { (values[$0][$0], unit) }
     }
 
     /// Exact elimination uses rational zero tests, never a floating tolerance.
@@ -132,6 +139,16 @@ public struct MathMatrix: Codable, Sendable, Equatable, CustomStringConvertible 
     public func reducedRowEchelonExactly() throws -> ExactMatrixReduction {
         let reduced = try reduceExactRows(exactValues(), pivotColumnLimit: columnCount)
         return ExactMatrixReduction(matrix: try MathMatrix(reduced.rows.map { $0.map(MathValue.exact) }), pivotColumns: reduced.pivots)
+    }
+    /// The nonzero reduced rows span the row space. Pivot columns must
+    /// instead come from the original matrix, before the row operations.
+    public func rowSpaceExactly() throws -> [MathMatrix] {
+        let reduced = try reducedRowEchelonExactly()
+        return try reduced.matrix.values.prefix(reduced.rank).map { try MathMatrix([$0]) }
+    }
+    public func columnSpaceExactly() throws -> [MathMatrix] {
+        let reduced = try reducedRowEchelonExactly()
+        return try reduced.pivotColumns.map { column in try MathMatrix(values.map { [$0[column]] }) }
     }
     public func invertedExactly() throws -> MathMatrix {
         guard isSquare else { throw MathError.dimensionMismatch("Matrix inversion requires a square matrix") }
@@ -171,7 +188,8 @@ public struct ExactMatrixReduction: Codable, Sendable, Equatable {
 }
 
 public enum MatrixOperation: String, Codable, Sendable {
-    case determinant, inverse, rref, rank, eigenvalues, eigenvectors, nullspace, pseudoinverse, singularvalues
+    case determinant, inverse, rref, rank, eigenvalues, eigenvectors, nullspace, leftnullspace, rowspace, columnspace
+    case pseudoinverse, singularvalues
 }
 /// Installed by the composition layer; AxiomMath never imports AxiomNumerics.
 /// The tolerance applies to numerical algorithms only.
@@ -181,6 +199,29 @@ extension MathEngine {
     public mutating func registerMatrixBackend(_ backend: @escaping MatrixBackend) { matrixBackend = backend }
     public func matrixOperation(_ operation: MatrixOperation, matrix: MathMatrix, tolerance: Double = 1e-12) throws -> MathValue {
         try performMatrixOperation(operation, matrix: matrix, tolerance: tolerance, backend: matrixBackend)
+    }
+    public func matrixPower(_ matrix: MathMatrix, exponent: Int, tolerance: Double = 1e-12) throws -> MathMatrix {
+        try matrix.raised(to: exponent, tolerance: tolerance, backend: matrixBackend)
+    }
+}
+
+extension MathMatrix {
+    fileprivate func raised(to exponent: Int, tolerance: Double = 1e-12, backend: MatrixBackend?) throws -> MathMatrix {
+        try Task.checkCancellation()
+        guard (-100_000...100_000).contains(exponent) else { throw MathError.resourceLimit("Matrix exponent must be in -100000...100000") }
+        guard isSquare else { throw MathError.dimensionMismatch("Matrix powers require a square matrix") }
+        guard exponent != 0 else { return try MathMatrix.identity(rowCount) }
+        var base = exponent < 0
+            ? try performMatrixOperation(.inverse, matrix: self, tolerance: tolerance, backend: backend).requireMatrix()
+            : self
+        var result: MathMatrix?
+        var power = abs(exponent)
+        while power > 0 {
+            if power % 2 == 1 { result = try result?.multiplied(by: base) ?? base }
+            power /= 2
+            if power > 0 { base = try base.multiplied(by: base) }
+        }
+        return result ?? base
     }
 }
 
@@ -194,6 +235,9 @@ func performMatrixOperation(_ operation: MatrixOperation, matrix: MathMatrix, to
         case .rref: return .matrix(try matrix.reducedRowEchelonExactly().matrix)
         case .rank: return .integer(Int64(try matrix.reducedRowEchelonExactly().rank))
         case .nullspace: return .list(try matrix.nullspaceExactly().map(MathValue.matrix))
+        case .leftnullspace: return .list(try matrix.transposed().nullspaceExactly().map(MathValue.matrix))
+        case .rowspace: return .list(try matrix.rowSpaceExactly().map(MathValue.matrix))
+        case .columnspace: return .list(try matrix.columnSpaceExactly().map(MathValue.matrix))
         default: break
         }
     }
@@ -224,17 +268,7 @@ func matrixArithmetic(_ operation: String, _ left: MathValue, _ right: MathValue
         case "*": return .matrix(try matrix.scaled(by: right))
         case "/": return .matrix(try matrix.divided(by: right))
         case "^":
-            let exponent = try BuiltinFunctions.integer(right)
-            guard (-100_000...100_000).contains(exponent) else { throw MathError.resourceLimit("Matrix exponent must be in -100000...100000") }
-            guard matrix.isSquare else { throw MathError.dimensionMismatch("Matrix powers require a square matrix") }
-            var base = exponent < 0 ? try performMatrixOperation(.inverse, matrix: matrix, backend: backend).requireMatrix() : matrix
-            var result = try MathMatrix.identity(matrix.rowCount), power = abs(exponent)
-            while power > 0 {
-                if power % 2 == 1 { result = try result.multiplied(by: base) }
-                power /= 2
-                if power > 0 { base = try base.multiplied(by: base) }
-            }
-            return .matrix(result)
+            return .matrix(try matrix.raised(to: BuiltinFunctions.integer(right), backend: backend))
         case "=", "!=": return .boolean(operation == "!=")
         default: throw MathError.domain("A scalar cannot be added to or subtracted from a matrix")
         }
