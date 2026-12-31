@@ -3154,9 +3154,18 @@
       "module": "AxiomPlot",
       "source": "Docs/ProductRequirements.md",
       "implementation": "partial",
-      "automatedVerification": "not_run",
+      "automatedVerification": "partial_pass",
       "acceptance": "pending",
-      "evidence": []
+      "evidence": [
+        {
+          "build": 66,
+          "sourceCommit": "e4f812839ca9a34f00fc790f8b9c47670eb5d920",
+          "sourceFingerprint": "cdb51f0cb7faa8a9e66252b911c0999fdedc02d8a83bba6fd0d678d195cc5539",
+          "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52948206794",
+          "record": "Docs/Evidence/NativeStatistical-e4f8128-Summary.json",
+          "scope": "66 actual portable XCTest include six native presentation adapters. CLI/MCP 27 descriptor/geometry cases plus retained 32 list controls and 39 exact fences passed. Native SwiftUI rendering, statistical option persistence/export and physical acceptance remain pending."
+        }
+      ]
     },
     {
       "id": "PLOT2-018",
@@ -3164,9 +3173,18 @@
       "module": "AxiomPlot",
       "source": "Docs/ProductRequirements.md",
       "implementation": "partial",
-      "automatedVerification": "not_run",
+      "automatedVerification": "partial_pass",
       "acceptance": "pending",
-      "evidence": []
+      "evidence": [
+        {
+          "build": 66,
+          "sourceCommit": "e4f812839ca9a34f00fc790f8b9c47670eb5d920",
+          "sourceFingerprint": "cdb51f0cb7faa8a9e66252b911c0999fdedc02d8a83bba6fd0d678d195cc5539",
+          "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52948206794",
+          "record": "Docs/Evidence/NativeStatistical-e4f8128-Summary.json",
+          "scope": "66 actual portable XCTest include six native presentation adapters. CLI/MCP 27 descriptor/geometry cases plus retained 32 list controls and 39 exact fences passed. Native SwiftUI rendering, statistical option persistence/export and physical acceptance remain pending."
+        }
+      ]
     },
     {
       "id": "PLOT2-019",
@@ -3182,6 +3200,14 @@
           "sourceFingerprint": "03fab0f7b9d72df03e4fc59cf7275ee0c9f23353b1f13190dd2e0abc8102a6f8",
           "record": "Docs/Evidence/Cloud-BoxFences66.json",
           "scope": "Box-plot computations and actual statistics.chart and SVG export for the 13 exact-source datasets. No native chart or list-expression acceptance."
+        },
+        {
+          "build": 66,
+          "sourceCommit": "e4f812839ca9a34f00fc790f8b9c47670eb5d920",
+          "sourceFingerprint": "cdb51f0cb7faa8a9e66252b911c0999fdedc02d8a83bba6fd0d678d195cc5539",
+          "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52948206794",
+          "record": "Docs/Evidence/NativeStatistical-e4f8128-Summary.json",
+          "scope": "66 actual portable XCTest include six native presentation adapters. CLI/MCP 27 descriptor/geometry cases plus retained 32 list controls and 39 exact fences passed. Native SwiftUI rendering, statistical option persistence/export and physical acceptance remain pending."
         }
       ]
     },
@@ -9601,9 +9627,19 @@
       "sharedParent": "c3e869fbb89e352a970df1769db75d69f0cd6642",
       "cloudParent": "ab55eba10caff9192146db7fb9794b39568b4af3",
       "record": "Docs/NativeStatisticalPresentation.md",
-      "automatedVerification": "pending for this candidate; actual source identity will be recorded by CI",
+      "automatedVerification": "Source-specific portable checks passed; actual evidence linked. No native acceptance.",
       "nativeAcceptance": "pending",
-      "physicalAcceptance": "pending"
+      "physicalAcceptance": "pending",
+      "actualVerification": {
+        "sourceCommit": "e4f812839ca9a34f00fc790f8b9c47670eb5d920",
+        "sourceFingerprint": "cdb51f0cb7faa8a9e66252b911c0999fdedc02d8a83bba6fd0d678d195cc5539",
+        "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52948206794",
+        "record": "Docs/Evidence/NativeStatistical-e4f8128-Summary.json",
+        "xctestCount": 66,
+        "failedOrSkipped": 0,
+        "nativeVisualExecution": "pending",
+        "physicalAcceptance": "pending"
+      }
     }
   }
 }

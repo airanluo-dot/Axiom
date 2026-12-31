@@ -23,6 +23,8 @@ a second evaluation of document definitions when choosing a plot kind.
 
 ## Verification status
 
+Actual source `e4f812839ca9a34f00fc790f8b9c47670eb5d920` passed [focused Linux CI](https://github.com/airanluo-dot/Axiom/actions/runs/52948206794): 66 XCTest, including six new adapter regressions, and actual CLI/MCP 27 expression, 32 list-control and 39 fence cases. [Original evidence](Evidence/NativeStatistical-e4f8128-Summary.json) identifies the exact source and artifacts. The statements below distinguish that portable result from still-pending native visual execution.
+
 The root execution service is unavailable. No local compile, macOS runtime,
 native screenshot or physical acceptance is claimed for this candidate.
 
