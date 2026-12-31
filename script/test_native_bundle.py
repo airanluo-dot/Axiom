@@ -252,13 +252,14 @@ def main():
                 'mcpStructured': by_id[name]['result']['structuredContent'], 'passed': True}
                 for name, request in requests if name in ('gmp', 'mpfr', 'symengine', 'flint')]
 
-            # The new Arb quantile and exact conic/Sturm paths must run in the
+            # The new exact-source projection, Arb quantile and conic paths run in the
             # relocated product too. Reuse their fixed independent references;
             # development-only Python orchestrates actual helpers and is not a
             # dependency of those helpers or of the installed application.
             for name, script, count in (
                 ('normal-tail', 'test_normal_tail_reference.py', 50),
                 ('factored-conic', 'test_factored_conic_reference.py', 25),
+                ('rational-projection', 'test_rational_projection_reference.py', 45),
             ):
                 result_path = args.output.resolve().parent / (name + '-RelocatedResults.json')
                 result_path.parent.mkdir(parents=True, exist_ok=True)
@@ -286,7 +287,7 @@ def main():
                 except (OSError, ValueError, subprocess.TimeoutExpired) as error:
                     check['failure'] = type(error).__name__ + ': ' + str(error)
             require(all(check['passed'] for check in receipt['relocatedReferenceSuites']),
-                    'A relocated normal-tail or exact-conic reference suite failed; both outcomes are retained.')
+                    'A relocated mathematical reference suite failed; all independent outcomes are retained.')
 
             observed = set()
             for command in receipt['commands']:

@@ -41,7 +41,8 @@ def main():
         libraries = [(prefix/'lib'/('lib'+name+suffix)).resolve() for name in ['gmp','mpfr']]
         result['nativeLibrarySHA256'] = {str(p):digest(p) for p in libraries}
         library = output/('libAxiomRationalProjection'+suffix)
-        command = [shutil.which('c++') or 'c++','-std=c++17','-O2','-fPIC','-shared','-Wall','-Wextra','-Werror',
+        shared_flag = '-dynamiclib' if platform.system() == 'Darwin' else '-shared'
+        command = [shutil.which('c++') or 'c++','-std=c++17','-O2','-fPIC',shared_flag,'-Wall','-Wextra','-Werror',
                    str(sources[0]),str(sources[1]),'-I'+str(ROOT/'Sources/CNativeMath/include'),'-I'+str(prefix/'include'),
                    '-L'+str(prefix/'lib'),'-Wl,-rpath,'+str(prefix/'lib'),'-lmpfr','-lgmp','-o',str(library)]
         if platform.system()=='Darwin':command[1:1]=['-arch','arm64','-mmacosx-version-min=27.0']

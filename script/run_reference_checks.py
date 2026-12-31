@@ -21,6 +21,7 @@ from version import ROOT, version
 SUITES = (
     'test_interfaces.py',
     'test_precision_reference.py',
+    'test_rational_projection_reference.py',
     'test_linear_algebra_reference.py',
     'test_distribution_moments_reference.py',
     'test_distribution_density_reference.py',

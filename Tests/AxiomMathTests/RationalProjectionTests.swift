@@ -131,7 +131,7 @@ final class RationalProjectionTests: XCTestCase {
         XCTAssertEqual(solution.status, .finite)
         XCTAssertTrue(solution.isComplete)
         XCTAssertEqual(solution.exactRoots, ["9999999999999999/10000000000000000"])
-        XCTAssertEqual(solution.roots, [1.0.nextDown])
+        XCTAssertEqual(solution.roots, [Double(1).nextDown])
     }
 
     func testPrecisionBudgetExhaustionRemainsAnError() throws {

@@ -116,6 +116,9 @@ struct RecognitionSheet: View {
                                 Text("识别耗时：\(formula.elapsedMilliseconds, format: .number.precision(.fractionLength(0))) 毫秒；\(formula.isComplete ? "输出完整" : "输出未完成")")
                                     .font(.caption).foregroundStyle(.secondary)
                             }
+                            if let supplement = result.handwritingFormula {
+                                HandwritingFormulaReview(supplement: supplement)
+                            }
                             if let configuration = result.requestConfiguration {
                                 Text(configuration.automaticallyDetectsLanguage ? "本次语言：自动检测" : "本次语言：" + configuration.recognitionLanguages.joined(separator: ", "))
                                     .font(.caption).foregroundStyle(.secondary).textSelection(.enabled)
@@ -345,6 +348,9 @@ struct RecognitionSheet: View {
                 if let formula = result.formula {
                     notice = NativeRecognitionReview.formulaNotice(formula)
                     recognitionFailure = formula.nativeFailure
+                } else if let supplement = result.handwritingFormula {
+                    notice = NativeRecognitionReview.handwritingFormulaNotice(supplement)
+                    recognitionFailure = supplement.failure
                 } else if result.text.isEmpty, result.layoutSource?.tokens.isEmpty == false {
                     notice = result.sourceDrawing != nil
                         ? "整段文字未返回，但有真实笔画分组结果。可查看二维候选或分组，手动校正后插入。"
@@ -408,6 +414,38 @@ private struct RecognitionImagePreview: View {
     }
 }
 
+private struct HandwritingFormulaReview: View {
+    var supplement: HandwritingFormulaSupplement
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            Text("本机公式模型的补充结果").font(.caption.bold())
+            Text("来自原始笔画生成的图片，独立于上方笔迹文字识别结果。请核对原笔迹后选择候选并校正。")
+                .font(.caption).foregroundStyle(.secondary)
+            if let formula = supplement.formula {
+                Text("模型原始 LaTeX").font(.caption.bold())
+                Text(formula.rawLaTeX).font(.system(.body, design: .monospaced)).textSelection(.enabled)
+                Text(formula.isComplete ? "模型输出完整；仍需人工核对。" : "模型输出未完成；原文保留供校正。")
+                    .font(.caption).foregroundStyle(.secondary)
+            }
+            if let raster = supplement.rasterization {
+                Text("原始笔画：\(raster.strokeCount)；采样点：\(raster.pointCount)")
+                    .font(.caption).foregroundStyle(.secondary)
+            }
+            DisclosureGroup("公式模型来源与诊断") {
+                VStack(alignment: .leading, spacing: 5) {
+                    Text(supplement.engineVersion).textSelection(.enabled)
+                    if let error = supplement.parsingError { Text(error).textSelection(.enabled) }
+                    if let failure = supplement.failure { Text(failure.summary).textSelection(.enabled) }
+                    ForEach(Array(supplement.notes.enumerated()), id: \.offset) { _, note in
+                        Text(note).textSelection(.enabled)
+                    }
+                }.font(.caption).foregroundStyle(.secondary)
+            }
+        }
+    }
+}
+
 private struct RecognitionLayoutReview: View {
     var source: RecognitionLayoutSource?
     var candidates: [RecognitionLayoutCandidate]
@@ -416,9 +454,7 @@ private struct RecognitionLayoutReview: View {
     @State private var expanded = true
     var body: some View {
         DisclosureGroup("二维布局候选（需校正）", isExpanded: $expanded) {
-            Text(source?.recognitionLevel == "stroke-subsets"
-                 ? "候选由真实笔画子集的识别文字和墨迹范围提出，只覆盖高亮笔画。分组可能有误，置信度不可用；不会自动替换整段原文。"
-                 : "候选只描述框选区域，可能只覆盖完整公式的一部分。字符布局来自独立的快速识别结果，不会自动替换上方原文。")
+            Text(contextNotice)
                 .font(.caption).foregroundStyle(.secondary)
             ScrollView {
                 LazyVStack(alignment: .leading, spacing: 12) {
@@ -430,9 +466,11 @@ private struct RecognitionLayoutReview: View {
                                 Button("查看区域") { selectedID = candidate.id }.controlSize(.small)
                                 Button("采用候选并校正") { selectedID = candidate.id; recognized = candidate.expression }.controlSize(.small)
                             }
+                            Text(sourceName(candidate)).font(.caption).foregroundStyle(.secondary)
                             Text(candidate.expression).font(.system(.body, design: .monospaced)).textSelection(.enabled)
-                            DisclosureGroup("推断依据与原始文字") {
+                            DisclosureGroup("来源与识别依据") {
                                 VStack(alignment: .leading, spacing: 5) {
+                                    if let version = candidate.engineVersion { Text(version).textSelection(.enabled) }
                                     ForEach(Array(candidate.evidence.enumerated()), id: \.offset) { _, item in Text(item) }
                                     ForEach(Array(candidate.limitations.enumerated()), id: \.offset) { _, item in Text(item).foregroundStyle(.secondary) }
                                     if let source {
@@ -450,8 +488,22 @@ private struct RecognitionLayoutReview: View {
             }.frame(maxHeight: 190)
         }
     }
+    private var contextNotice: String {
+        if candidates.contains(where: { $0.source == "coreml-formula-drawing" }) {
+            return "每项候选均注明识别来源。公式模型候选覆盖原始笔迹，请查看模型原文与高亮笔画后选择并校正；候选不会自动替换上方原文。"
+        }
+        return source?.recognitionLevel == "stroke-subsets"
+            ? "候选由真实笔画子集的识别文字和墨迹范围提出，只覆盖高亮笔画。分组可能有误，置信度不可用；不会自动替换整段原文。"
+            : "候选只描述框选区域，可能只覆盖完整公式的一部分。字符布局来自独立的快速识别结果，不会自动替换上方原文。"
+    }
+    private func sourceName(_ candidate: RecognitionLayoutCandidate) -> String {
+        if candidate.source == "coreml-formula-drawing" { return "来源：本机公式模型 · 原始手写笔迹" }
+        if let name = candidate.source { return "来源：" + name }
+        return source?.recognitionLevel == "stroke-subsets"
+            ? "来源：笔画分组文字与几何布局" : "来源：图片字符位置与几何布局"
+    }
     private func kindName(_ kind: String) -> String {
-        ["fraction": "可能的分数", "superscript": "可能的上标", "subscript": "可能的下标", "radical": "可能的根式", "matrix": "可能的矩阵", "piecewise": "可能的分段函数"][kind] ?? kind
+        ["fraction": "可能的分数", "superscript": "可能的上标", "subscript": "可能的下标", "radical": "可能的根式", "matrix": "可能的矩阵", "piecewise": "可能的分段函数", "formula": "可能的公式"][kind] ?? kind
     }
 }
 

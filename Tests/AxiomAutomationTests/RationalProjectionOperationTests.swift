@@ -8,7 +8,7 @@ final class RationalProjectionOperationTests: XCTestCase {
         let result = try AutomationService().execute(.init(operation: "solve", arguments: [
             "expression": .string("x=\(source)"), "lower": .number(0), "upper": .number(2)]))
         let solution = try result.decode(EquationSolution.self)
-        XCTAssertEqual(solution.roots, [1.0.nextDown])
+        XCTAssertEqual(solution.roots, [Double(1).nextDown])
         XCTAssertEqual(solution.exactRoots, ["9999999999999999/10000000000000000"])
         XCTAssertTrue(solution.isComplete)
         let analysis = try FunctionFeatureAnalyzer.analyze("x-\(source)", engine: MathEngine(), interval: 0...2)
