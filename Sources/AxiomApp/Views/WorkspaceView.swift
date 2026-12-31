@@ -10,6 +10,7 @@ struct WorkspaceView: View {
     @Bindable var document: NativeWorkspaceDocument
     @Environment(\.undoManager) private var undoManager
     @Environment(\.openDocument) private var openDocument
+    @Environment(\.openWindow) private var openWindow
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @SceneStorage("workspacePresentation") private var presentation = "automatic"
     @SceneStorage("workspaceInspectorVisible") private var inspectorVisible = true
@@ -18,6 +19,7 @@ struct WorkspaceView: View {
     @State private var calculation: WorkspaceCalculation?
     @State private var evaluationToken = UUID()
     @State private var toneSession = NativeToneSession()
+    @State private var exampleRequest: GraphExampleRequest?
     @State private var toolsVisible = false
     @State private var recognitionVisible = false
     @State private var exportVisible = false
@@ -98,6 +100,7 @@ struct WorkspaceView: View {
             Text("磁盘内容与当前未保存的编辑不同。选择要保留的版本；加载外部版本后仍可使用撤销恢复当前编辑。")
         }
         .dropDestination(for: URL.self) { urls, _ in importURLs(urls) }
+        .task(id: exampleRequest) { await openGraphExample() }
         .task(id: calculationInput) { await evaluate() }
         .task(id: timerToken) { await runActionTimer() }
         .task(id: sliderToken) { await runSliderAnimation() }
@@ -188,16 +191,68 @@ struct WorkspaceView: View {
         }
     }
 
+    private var availableExample: GraphExampleRequest? {
+        guard !importing, document.externalChange == nil else { return nil }
+        return GraphExampleRequest(workspace: workspace, fileURL: document.configuration.fileURL)
+    }
+
+    private var startActions: some View {
+        Group {
+            Button("新建表达式", systemImage: "plus") { insertBlock(.expression) }
+                .buttonStyle(.borderedProminent)
+            Button("绘制图像", systemImage: "chart.xyaxis.line") { insertBlock(.plot2D) }
+            Button("导入内容…", action: chooseImportFiles)
+        }
+    }
+
+    private func openGraphExample() async {
+        guard let request = exampleRequest else { return }
+        defer { if request == exampleRequest { exampleRequest = nil } }
+        do {
+            guard let resources = Bundle.main.resourceURL else { throw CocoaError(.fileNoSuchFile) }
+            let worker = Task.detached(priority: .userInitiated) { try request.load(from: resources) }
+            let graph = try await withTaskCancellationHandler {
+                try await worker.value
+            } onCancel: { worker.cancel() }
+            try Task.checkCancellation()
+            guard request == availableExample, request == exampleRequest else { return }
+            document.replace(with: graph, name: "打开图像示例", undoManager: undoManager)
+            searchText = ""
+            selectedID = NativePlotWorkflow.restoredSelection(nil, in: graph)
+            presentation = "2d"
+            inspectorVisible = true
+        } catch is CancellationError {
+            return
+        } catch {
+            message = AxiomMessage(title: "无法打开图像示例", detail: error.localizedDescription)
+        }
+    }
+
     @ViewBuilder private var detail: some View {
         if workspace.blocks.isEmpty {
             ContentUnavailableView {
                 Label("从一个想法开始", systemImage: "function")
             } description: {
-                Text("写下表达式、绘制图像、构造几何，或将课堂资料拖入工作区。")
+                Text("输入公式、绘制图像，或把表格和图片拖到这里。")
             } actions: {
-                HStack {
-                    Button("新建表达式", systemImage: "plus") { insertBlock(.expression) }.buttonStyle(.borderedProminent)
-                    Button("导入内容…", action: chooseImportFiles)
+                VStack(spacing: 14) {
+                    ViewThatFits(in: .horizontal) {
+                        HStack { startActions }.fixedSize()
+                        VStack { startActions }
+                    }
+                    if let request = availableExample {
+                        Button("试试抛物线与直线", systemImage: "point.topleft.down.to.point.bottomright.curvepath") {
+                            exampleRequest = request
+                        }
+                        .buttonStyle(.link)
+                        .accessibilityIdentifier("workspace.start.example")
+                        .accessibilityHint("在当前空白文档中打开两条可编辑曲线，在检查器查看交点。")
+                        .help("打开可编辑示例，修改直线，观察两个交点如何移动。")
+                        .disabled(exampleRequest != nil)
+                    }
+                    Button("使用手册", systemImage: "book") { openWindow(id: "offline-guide") }
+                        .buttonStyle(.link)
+                        .accessibilityIdentifier("workspace.start.guide")
                 }
             }
         } else {

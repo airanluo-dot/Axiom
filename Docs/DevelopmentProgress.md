@@ -1,5 +1,15 @@
 # Axiom development continuation
 
+## StartWithGraphs67 on `codex/cloud-computation-20261231`, build 67
+
+Parent `fa3c6aea1a44c5aab3de34456046767cf8e8d857`. The source fingerprint is
+`b37a0c02a6d0727ad4f90deb1de8e85293181afd3ab48c85a8771421ad658a7e`. [Results and commands](Evidence/Cloud-StartWithGraphs67.json)
+and [raw outputs](Evidence/Cloud-StartWithGraphs67.zip) are from Linux before the push.
+
+The blank workspace now offers direct entry to a two-dimensional plot, the installed guide and an editable parabola and line example. The example uses the actual offline resource. It retains the new document identity and the original block relationships. Saved files, changed settings, a changed revision or edits made while loading cannot be replaced by a late result. The local adapter tested two exact intersections, Undo and Redo, editing, saving to an independent file and original resource byte preservation. Linux passed 25 focused XCTest, two Swift Testing cases, installed guide and helper tests.
+
+During the next full Mac run the nativeHelpLoadsTheInstalledLibraryAndBothActualWorkspaces method must also open the example from the staged application bundle and compute both intersections. The typed UI workflow remains independent and receives no preloaded example.
+
 ## SourceInput67 on `codex/cloud-computation-20261231`, build 67
 
 Parent `fb5791f995577e034ca9b532e136e4cf5e90255e`. The source fingerprint is
