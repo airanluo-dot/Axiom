@@ -249,6 +249,9 @@ public struct AutomationService: Sendable {
     /// depends on link expansion order, so report its resolved location.
     func listingRoot(_ path: String) throws -> DirectoryListingRoot {
         let directory = try resolvedURL(path)
+        #if os(Windows)
+        return DirectoryListingRoot(directory: directory, requested: directory)
+        #else
         let components = (path as NSString).pathComponents
         if components.contains("..") {
             return DirectoryListingRoot(directory: directory, requested: directory)
@@ -268,9 +271,16 @@ public struct AutomationService: Sendable {
             throw AutomationError.invalidArgument("The selected directory changed during listing")
         }
         return DirectoryListingRoot(directory: directory, requested: requested)
+        #endif
     }
 
     func resolvedURL(_ path: String, preserveDestinationName: Bool = false) throws -> URL {
+        #if os(Windows)
+        guard let url = try WindowsWorkspacePath.resolve(path, root: rootURL, preserveName: preserveDestinationName) else {
+            throw AutomationError.pathOutsideRoot(path)
+        }
+        return url
+        #else
         let baseURL = try Self.resolveSymbolicComponents(rootURL ?? URL(fileURLWithPath: FileManager.default.currentDirectoryPath, isDirectory: true))
         let candidate = (path as NSString).isAbsolutePath ? URL(fileURLWithPath: path) : baseURL.appendingPathComponent(path)
         let url = try Self.resolveSymbolicComponents(candidate, preserveDestinationName: preserveDestinationName)
@@ -279,6 +289,7 @@ public struct AutomationService: Sendable {
             guard url.path == base || url.path.hasPrefix(base == "/" ? "/" : base + "/") else { throw AutomationError.pathOutsideRoot(path) }
         }
         return url
+        #endif
     }
 
     /// Resolve existing symlink components even when the final file does not

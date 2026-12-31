@@ -26,6 +26,8 @@ def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
 
 
 def main():
+    sys.stdout.reconfigure(encoding="utf-8")
+    sys.stderr.reconfigure(encoding="utf-8")
     p=argparse.ArgumentParser()
     p.add_argument('--bin',type=Path,default=ROOT/'.windows/engine')
     p.add_argument('--out',type=Path,default=ROOT/'.windows/reports')
@@ -111,6 +113,24 @@ def main():
             docs={Path(n).name:z.read(n)for n in z.namelist()if n.endswith('.axiom')}
         require(len(docs)==5,'Five genuine workspaces expected')
         for n,raw in docs.items():(folder/n).write_bytes(raw)
+        outside=tmp/'数学与图像2'
+        outside.mkdir()
+        source='StudentWorkflow.axiom'
+        (outside/source).write_bytes(docs[source])
+        excluded=[str(outside/source),str(Path('..')/outside.name/source)]
+        if os.name=='nt':
+            junction=folder/'链接'
+            subprocess.run(['cmd.exe','/d','/c','mklink','/J',str(junction),str(outside)],check=True,capture_output=True)
+            excluded.extend([str(junction/source),source+':data',r'\\.\NUL'])
+        def scoped(proto):
+            rows=batch(proto,[req('document.open',path=n) for n in [source,*excluded]])
+            require(rows[0].get('result')==json.loads(docs[source]),'Relative open failed: '+str(rows[0])[:350])
+            for n,row in zip(excluded,rows[1:]):
+                require(not row['ok'] and 'outside' in str(row).lower(),'Unsafe scope for '+n+' '+str(row)[:220])
+            if os.name=='nt':
+                denial=batch(proto,[req('document.save',document=json.loads(docs[source]),path=str(junction/'new.axiom'))])[0]
+                require(not denial['ok'] and not (outside/'new.axiom').exists(),'Escaped through a junction')
+        for proto in ['CLI','MCP']:check(proto+' scope',lambda:scoped(proto))
         def documents(proto):
             rows=batch(proto,[req('document.open',path=str(folder/n))for n in docs])
             for n,row in zip(docs,rows):

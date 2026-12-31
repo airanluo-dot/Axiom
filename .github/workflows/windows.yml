@@ -14,6 +14,9 @@ permissions:
   contents: read
 jobs:
   engine:
+    env:
+      PYTHONUTF8: 1
+      AXIOM_ENGINE_CONFIG: debug
     runs-on: windows-2025
     timeout-minutes: 45
     steps:
@@ -21,22 +24,32 @@ jobs:
       - name: Inspect real x64 Windows and desktop
         shell: pwsh
         run: ./Windows/Build/Probe.ps1
+      - name: Restore the engine only for identical build inputs
+        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
+        id: engine
+        with:
+          path: .windows/engine
+          key: engine-v1-x64-${{ env.AXIOM_ENGINE_CONFIG }}-${{ hashFiles('Sources/**', 'Windows/Bridge/**', 'Windows/Build/Host.ps1', 'Windows/Build/Compile.ps1', 'Windows/Build/Native.lock.json', 'Windows/Build/native.py', 'Windows/Build/stage.py', 'ThirdParty/native-math.lock.json', 'Package.swift', 'script/version.py') }}
       - uses: msys2/setup-msys2@44f5200f40cc9c28b5d3fdc83540783f92d61f5e
+        if: steps.engine.outputs.cache-hit != 'true'
         with:
           msystem: UCRT64
           update: false
           install: mingw-w64-ucrt-x86_64-gcc zstd
       - shell: msys2 {0}
+        if: steps.engine.outputs.cache-hit != 'true'
         run: |
           echo "AXIOM_GCC_BIN=$(cygpath -w /ucrt64/bin)" >> "$GITHUB_ENV"
           echo "AXIOM_ZSTD=$(cygpath -w /usr/bin/zstd.exe)" >> "$GITHUB_ENV"
       - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830
+        if: steps.engine.outputs.cache-hit != 'true'
         with:
           path: |
             .windows/downloads/math
             .windows/ucrt
           key: math-x64-v1-${{ hashFiles('Windows/Build/Native.lock.json', 'ThirdParty/native-math.lock.json') }}
       - name: Build and exercise the real C math ABI
+        if: steps.engine.outputs.cache-hit != 'true'
         shell: pwsh
         run: |
           . ./Windows/Build/Host.ps1
@@ -44,16 +57,23 @@ jobs:
           if ($LASTEXITCODE) { throw 'Windows native math build failed' }
       - uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
         id: swift
+        if: steps.engine.outputs.cache-hit != 'true'
         with:
           path: .windows/downloads/Swift-6.4.4-x64.exe
           key: swift-x64-6.4.4
       - name: Link CLI and MCP against the verified import library
+        if: steps.engine.outputs.cache-hit != 'true'
         shell: pwsh
         run: |
-          ./Windows/Build/Compile.ps1 -Configuration debug
+          ./Windows/Build/Compile.ps1 -Configuration $env:AXIOM_ENGINE_CONFIG
       - name: Check genuine CLI, MCP and the five Mac documents after relocation
         shell: pwsh
         run: python -u Windows/Tests/engine.py 2>&1 | Tee-Object .windows/reports/check.log
+      - uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
+        if: steps.engine.outputs.cache-hit != 'true'
+        with:
+          path: .windows/engine
+          key: ${{ steps.engine.outputs.cache-primary-key }}
       - uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
         if: always() && steps.swift.outputs.cache-hit != 'true' && hashFiles('.windows/downloads/Swift-6.4.4-x64.exe') != ''
         with:

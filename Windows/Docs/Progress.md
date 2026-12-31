@@ -40,3 +40,11 @@ Visual Studio 18.13.12503.80，屏幕 1024 × 768。没有声称在用户的 Win
   已合并构建目录并显式传递导入库路径。下一次重跑两种程序，复核文件移动后的 DLL 和 Mac 文档。
 - 共享 Linux 上 1,628 项 XCTest、75 项 Swift Testing 通过，首次 Windows 程序冒烟脚本也用 Linux 版本独立检查。
   不把此结果作为 Windows 运行成绩。
+
+## 盘符路径和联接点
+
+[第二次运行](https://github.com/airanluo-dot/Axiom/actions/runs/53055222208) 对应
+5489124f。两个程序链接、复制到中文路径后从精简 PATH 启动，版本和 CLI、MCP 计算都通过。
+文档被 POSIX 路径判断误拒，测试日志也遇到 CP1252 输出错误，见[原始检查](Evidence/Port1/relocation.zip)。
+改用 Win32 规范路径和文件句柄解析现存父目录，检查绝对和相对路径、同名目录前缀、上层目录、联接点、流名和设备路径。
+用 UTF-8 保留所有后续失败。下一步复查五份 Mac 保存的文档及 Windows 保存结果。
