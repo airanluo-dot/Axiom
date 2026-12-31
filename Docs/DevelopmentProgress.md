@@ -1,5 +1,28 @@
 # Axiom development continuation
 
+## Build 71 首次公开试用候选
+
+分支 `codex/cloud-computation-20261231`，父提交 `a8553d312a3edd1e4776d3670a4670234d3ea097`，源码指纹
+`132f9b877ee90dbbfd6e4c724f07bd92d8d9b2f4022be3f25d19db764e783799`。本次发行目标 **Axiom 0.1.0 Beta 1**，标签 `v0.1.0-beta.1`。
+保留全部 358 个功能标识，按[试用标准](ReleaseValidation.md)判断。
+[试用与安装说明](ReleaseNotes/v0.1.0-beta.1.md)区分本地签名与 Apple 公证。
+
+相对 Build 70 的原始 PR 代码，产品变更只有几何变换对零坐标和零半径的符号处理、
+单一版本来源中的构建号。另加入 6 项直接 Swift 回归测试与 2 个圆锥曲线请求。
+[审核补正的优化版结果](Evidence/Cloud-OptimizedSign70.json)覆盖 38 项 XCTest、
+CLI 和 MCP 各 14/14。主目录的[GMP 源码复核](Evidence/Cloud-GMPRecheck70.json)
+使用原始安装前缀，仅构建及检验，未重新安装。动态库 SHA256 相同。
+177 个上游用例通过，当前 CPU 没有对应专用实现的 t-addaddmul 由上游脚本跳过。
+[上次 Mac 作业](https://github.com/airanluo-dot/Axiom/actions/runs/52980778444/job/164039131648)
+和新的 Build 71 验证分别记录。
+
+复验先执行 `python3 script/build_native_math.py --check` 和 `python3 script/verify_swiftmath.py`，
+再执行 `swift test --parallel`、`swift build --product axiom`、`swift build --product axiom-mcp` 和
+`python3 script/run_reference_checks.py`。两套生产优化助手通过 `swift build -c release` 单独构建。
+[PR 1](https://github.com/airanluo-dot/Axiom/pull/1)集成后再次核对 main、标签及历史，
+由 release.yml 构建、检查和发布实际 ARM64 安装包，并通过公开链接重下校验。
+此处准备候选时还未发布。
+
 ## Build 70 两套 Linux 验证记录
 
 [bd79740](https://github.com/airanluo-dot/Axiom/commit/bd797400dd33ce756c5b2dca201dcac3add3d883) 与

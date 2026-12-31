@@ -567,6 +567,13 @@
           "sourceFingerprint": "d2394c47b9be60f3a181dcacb730bce389cb4b10e0c5db6b9e9f306353082656",
           "record": "Docs/Evidence/Cloud-Optimized70.json",
           "scope": "Separate optimized Linux helper compilation and original source-specific references. Excludes later negative-zero corrections."
+        },
+        {
+          "build": 70,
+          "sourceCommit": "0f91bca12e446854395b45e8649a53f3b65b5976",
+          "sourceFingerprint": "39fc5a588c37411b30ad7174cea9b33e807ca03f70da1147eda3bde85f2b2cf1",
+          "record": "Docs/Evidence/Cloud-OptimizedSign70.json",
+          "scope": "38 optimized Linux tests and all 14 centered affine requests per optimized helper on the additional zero-sign patch."
         }
       ]
     },
@@ -4211,6 +4218,13 @@
           "sourceFingerprint": "d2394c47b9be60f3a181dcacb730bce389cb4b10e0c5db6b9e9f306353082656",
           "record": "Docs/Evidence/Cloud-Optimized70.json",
           "scope": "Separate optimized Linux helper compilation and original source-specific references. Excludes later negative-zero corrections."
+        },
+        {
+          "build": 70,
+          "sourceCommit": "0f91bca12e446854395b45e8649a53f3b65b5976",
+          "sourceFingerprint": "39fc5a588c37411b30ad7174cea9b33e807ca03f70da1147eda3bde85f2b2cf1",
+          "record": "Docs/Evidence/Cloud-OptimizedSign70.json",
+          "scope": "38 optimized Linux tests and all 14 centered affine requests per optimized helper on the additional zero-sign patch."
         }
       ]
     },
@@ -5013,6 +5027,13 @@
           "sourceFingerprint": "d2394c47b9be60f3a181dcacb730bce389cb4b10e0c5db6b9e9f306353082656",
           "record": "Docs/Evidence/Cloud-Optimized70.json",
           "scope": "Separate optimized Linux helper compilation and original source-specific references. Excludes later negative-zero corrections."
+        },
+        {
+          "build": 70,
+          "sourceCommit": "0f91bca12e446854395b45e8649a53f3b65b5976",
+          "sourceFingerprint": "39fc5a588c37411b30ad7174cea9b33e807ca03f70da1147eda3bde85f2b2cf1",
+          "record": "Docs/Evidence/Cloud-OptimizedSign70.json",
+          "scope": "38 optimized Linux tests and all 14 centered affine requests per optimized helper on the additional zero-sign patch."
         }
       ]
     },
@@ -5980,6 +6001,13 @@
           "sourceFingerprint": "d2394c47b9be60f3a181dcacb730bce389cb4b10e0c5db6b9e9f306353082656",
           "record": "Docs/Evidence/Cloud-Optimized70.json",
           "scope": "Separate optimized Linux helper compilation and original source-specific references. Excludes later negative-zero corrections."
+        },
+        {
+          "build": 70,
+          "sourceCommit": "0f91bca12e446854395b45e8649a53f3b65b5976",
+          "sourceFingerprint": "39fc5a588c37411b30ad7174cea9b33e807ca03f70da1147eda3bde85f2b2cf1",
+          "record": "Docs/Evidence/Cloud-OptimizedSign70.json",
+          "scope": "38 optimized Linux tests and all 14 centered affine requests per optimized helper on the additional zero-sign patch."
         }
       ]
     },
@@ -10691,13 +10719,13 @@
     }
   ],
   "developmentCheckpoint": {
-    "build": 70,
-    "branch": "codex/cloud-affine-sign-20261231",
+    "build": 71,
+    "branch": "codex/cloud-computation-20261231",
     "restoredCommit": "1d0745ae81c70933db1561661dfa92bdc8ed5745",
-    "implementationParent": "bd797400dd33ce756c5b2dca201dcac3add3d883",
+    "implementationParent": "a8553d312a3edd1e4776d3670a4670234d3ea097",
     "continuation": "Docs/DevelopmentProgress.md",
-    "validation": "Both added conic range cases pass on bd79740. The supplementary direct API XCTest lost a negative center zero in the exact-rational conversion. Reproduced the failure against the compiled original geometry objects. Preserved signed-zero addition only for true zero products and a zero translation. The exact projection still governs nonzero terms, underflow and cancellation. A zero radius also retains its sign. All 166 original and additional selected XCTest methods passed, including the three added regressions from 102125e and three extra zero and cancellation controls. Both CLI and MCP pass all 14 centered cases.",
-    "ciStatus": "Build 70 on bd79740 passed hosted Linux on the matching cde98ec tree. The Mac job 164039131648 runs separately. This evidence predates the signed-zero patch in 0f91bca.",
+    "validation": "Build 71 contains the signed-zero correction. Earlier runs do not count as new execution. See Docs/DevelopmentProgress.md for fresh evidence as it is collected.",
+    "ciStatus": "Separate local and hosted results pending for this source. The previous hosted run uses bd79740 without the signed-zero correction.",
     "sourceIdentity": "Actual sourceCommit and sourceFingerprint are recorded by the executing CI tools; neither is invented before the integration commit.",
     "releaseStatus": "Blocked; all 358 original requirements remain pending final acceptance.",
     "latestActualNativeMultiwindow": {
@@ -10821,7 +10849,7 @@
       "geometryHistoricalRun": "https://github.com/airanluo-dot/Axiom/actions/runs/52938364155",
       "autosaveControlResults": "Docs/Evidence/Cloud-AutosaveControls65.json"
     },
-    "sourceFingerprint": "39fc5a588c37411b30ad7174cea9b33e807ca03f70da1147eda3bde85f2b2cf1",
+    "sourceFingerprint": "132f9b877ee90dbbfd6e4c724f07bd92d8d9b2f4022be3f25d19db764e783799",
     "moduleReferenceResults": "Docs/Evidence/Cloud-SignedGeometry70.json",
     "previousCI": "https://github.com/airanluo-dot/Axiom/actions/runs/52966194388",
     "previousCIResults": "Docs/Evidence/Cloud-Native-d47f6f6.json",
@@ -10903,9 +10931,7 @@
       "timeoutStillFails": true,
       "integratedVerification": "not-run"
     },
-    "priorPortableVerification": "Docs/Evidence/Cloud-clean69-Results.json",
-    "priorRun": "https://github.com/airanluo-dot/Axiom/actions/runs/52976879480",
-    "verificationRecord": "Docs/Evidence/Cloud-clean70-Results.json",
-    "currentRun": "https://github.com/airanluo-dot/Axiom/actions/runs/52980778444"
+    "priorPortableVerification": "Docs/Evidence/Cloud-clean70-Results.json",
+    "priorRun": "https://github.com/airanluo-dot/Axiom/actions/runs/52980778444"
   }
 }
