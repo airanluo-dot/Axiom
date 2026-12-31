@@ -52,7 +52,7 @@ struct RationalConicPolynomial {
             let x = try q(object.points[0].x), y = try q(object.points[0].y)
             let a = try q(object.parameters[0]), b = try q(object.parameters[1])
             try self.init(centerX: x, centerY: y, xSquared: Rational(1).divided(by: a * a),
-                          ySquared: Rational(object.kind == .ellipse ? 1 : -1).divided(by: b * b), constant: -1)
+                          ySquared: Rational(Int64(object.kind == .ellipse ? 1 : -1)).divided(by: b * b), constant: -1)
         case .parabola:
             guard try q(object.parameters[1]).isZero else { return nil }
             let x = try q(object.points[0].x), y = try q(object.points[0].y), p = try q(object.parameters[0])
