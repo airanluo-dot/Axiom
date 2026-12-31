@@ -2,14 +2,14 @@
 
 本模块接续 DIST-002 / DIST-010 的有限区间概率缺口。全部 358 项最终验收仍待完成，本分支不发布、不修改版本或原覆盖门槛。
 
-## 原始源码与待复现输入
+## 原始源码与最初待复现输入
 
 基准为严格分支 `2806df84f4e310ca1812f36e0b350550067ad2f0`。
 `Distributions.swift` 的 Git blob 为 `cd6fc0a29c9ea77d4885a70367f4850208184ff3`。
 现有 Student t 区间通过两次已投影的 CDF / survival 相减；中心窄区间可能丢失真实非零质量。
 例如 `tdist(1).cdf(0,2^-80)` 的独立闭式是 `atan(2^-80)/pi`。
 `tdist(2).cdf(0,2^-80)` 的独立闭式是 `2^-80/(2*sqrt(2+2^-160))`。
-两者都为正且可由 binary64 表示。这里的源码推断不是实际 helper 运行结果，真实失败须由本分支首轮 CI 保存。
+两者都为正且可由 binary64 表示。这些是最初的源码推断；后文分别保存首轮真实失败、修复后共享结果和独立 ABI 接续结果。
 
 ## 冻结输入和独立参考
 
@@ -35,7 +35,7 @@ python3 script/test_normal_interval_reference.py --output artifacts/student-inte
 
 Focused Linux 工作流使用现有固定 Swift 6.2.0 镜像、依赖锁和检查。每个 helper 批次在解析前保存实际 stdin/stdout/stderr/exit/timeout，CLI 失败后仍独立执行 MCP。超时或不完整批次明确为 incomplete；不把未执行项当数学失败。原 180 秒单批预算不变。
 
-原始 XCTest XML、完整协议回执、源码指纹、实际版本及二进制 SHA256、构建/测试日志均保留于 `artifacts/student-interval/`。收集器不覆盖失败状态，也不将基线失败改为通过。当前候选尚未执行，后续基线与修复结果须分别记载其真实源码和 run。
+原始 XCTest XML、完整协议回执、源码指纹、实际版本及二进制 SHA256、构建/测试日志均保留于 `artifacts/student-interval/`。收集器不覆盖失败状态，也不将基线失败改为通过。下文基线与修复结果分别记载其真实源码和 run，不用后续工具提交替代原产品结果。
 
 本地执行环境不可用；没有运行本地 Swift、没有启动 Mac。本模块原生编译/行为以及全库组合需由主线程后续统一验证。
 
@@ -52,7 +52,7 @@ Focused Linux 工作流使用现有固定 Swift 6.2.0 镜像、依赖锁和检�
 
 这些是修复前的实际失败，不是修复结果。下一步保持数学期望/普通远尾/空与无穷端点语义，增加既有 FLINT/Arb 的完整区间有界计算，在最终概率上一次投影。
 
-## 有界区间候选（尚未运行）
+## 有界区间实现
 
 新增 `axiom_student_interval_binary64` / `NativeInferenceTails.studentIntervalProbability`，并只从 `Distribution.probability` 的两种 Student t 枚举调用。原单点 CDF、survival、inference probability 与 quantile 的函数体不变。
 
@@ -64,7 +64,7 @@ Focused Linux 工作流使用现有固定 Swift 6.2.0 镜像、依赖锁和检�
 
 成熟库的一手来源是固定 [FLINT 3.6.0 beta API 文档](https://github.com/flintlib/flint/blob/v3.6.0/doc/source/arb_hypgeom.rst)、[实数包装](https://github.com/flintlib/flint/blob/v3.6.0/src/arb_hypgeom/wrappers.c) 与[底层不完全 beta](https://github.com/flintlib/flint/blob/v3.6.0/src/acb_hypgeom/beta_lower.c)。本任务只调用已有固定依赖，没有新增库或替换共享缓存；原已运行的 FLINT 多项式模块测试不算作 Arb 模块测试。
 
-候选 focused 流程额外运行 `python3 script/test_student_interval_native.py`：在 artifacts 中编译真实产品 C++ 源，检查动态加载的 FLINT/MPFR 实际路径和 SHA256，使用相同 36 个有限正常输入、17 个 C ABI 边界控制及 36 次并发调用，并核对 MPFR 环境不变。没有向 `.native-math` 写测试产物。此处是验证计划，实际结果须以候选 run 和原件为准。
+候选 focused 流程额外运行 `python3 script/test_student_interval_native.py`：在 artifacts 中编译真实产品 C++ 源，检查动态加载的 FLINT/MPFR 实际路径和 SHA256，使用相同 36 个有限正常输入、17 个 C ABI 边界控制及 36 次并发调用，并核对 MPFR 环境不变。没有向 `.native-math` 写测试产物。实际三阶段结果见下文，保留各自不同的源码、执行范围和结论。
 
 ## 实际修复后共享结果：c6b647da；独立 ABI 检查器阻塞
 
@@ -77,11 +77,11 @@ Focused Linux 工作流使用现有固定 Swift 6.2.0 镜像、依赖锁和检�
 
 后续仅修正检查器的确切收据路径，并对四个产品文件保持字节不变，独立运行尚未执行的 C ABI 检查，不因收集器错误重跑已通过的共享产品测试。下一份回执须明确它未执行 Swift/XCTest/CLI/MCP；不能把 c6 成绩改署新的工具源码 SHA。原生 Mac 及完整候选仍待主线程统一。
 
-## 收据修正后的独立 ABI 接续入口（待执行）
+## 收据修正后的独立 ABI 接续入口
 
 检查器已对照真实 builder 改用 `.native-math/BuildReceipt.json`，并在读取收据前先创建原始回执；加载的 FLINT/MPFR image hash 还须逐一匹配该收据的实际 installed artifact。不能以任意相似文件名静默 fallback。
 
-本分支下一次 focused job 只运行缺失的直接 C ABI 检查。它强制当前 Sources/Package/Schema/ThirdParty 与 `c6b647da` 一致，输出 `swiftTestsExecuted=false`、`cliMcpExecuted=false`，保留之前共享测试的真实来源；它不重新执行或代签 c6 的 21/78/104/35 成绩。
+此次 focused job 只运行此前缺失的直接 C ABI 检查。它强制当前 Sources/Package/Schema/ThirdParty 与 `c6b647da` 一致，输出 `swiftTestsExecuted=false`、`cliMcpExecuted=false`，保留之前共享测试的真实来源；它不重新执行或代签 c6 的 21/78/104/35 成绩。
 
 ```sh
 python3 script/build_native_math.py --check
@@ -90,3 +90,29 @@ python3 script/test_student_interval_native.py
 ```
 
 `script/collect_student_interval_evidence.py` 保留完整组件收集入口，`script/collect_student_interval_native_evidence.py` 只用于本次缺失 ABI 的接续证据。主线程的全库组合仍需重新构建并执行原完整门槛。
+
+## 独立 ABI 实际闭环：e73f3897
+
+[run53001132112](https://github.com/airanluo-dot/Axiom/actions/runs/53001132112)，job `164107332125`，结论 **success**。源码 `e73f389758efa830a141d106a7c824bb465fc5a2`，FP `0126e1b70e9d42bafeada975e1838b6dc7f98fcf4b93eae2e0df2f60fc00d016`。Sources tree 与 c6 均为 `dc1fa2668ebd0f3580dd9f03e209bc7991189f83`，Sources / Package / Schema / ThirdParty 差异为空。
+
+- 实际 g++ 13.3.0、`-O2` 编译产品 `InferenceTails.cpp`，在 artifacts 生成测试动态库；没有向共享原生依赖缓存写测试产物。
+- 36/36 正常数值、17/17 C ABI 边界、36/36 并发调用全部通过，数值与独立参考 binary64 完全相同。所有非空数值样例实际在 128 位投影确定，空区间无需提升精度。
+- `dladdr` 得到实际 FLINT / MPFR 库路径，其 SHA256 逐一匹配原 `BuildReceipt.json`。MPFR 默认精度、指数范围和 flags 前后相同。
+- 本轮 **没有运行 Swift、XCTest、CLI 或 MCP**。c6 的共享结果仍属于 c6 / run52999959451；c6 原整体 failure 和 ABI 编译前的收据路径错误继续保留。
+- 原件在 `Docs/Evidence/StudentInterval-Native-E73/`。collector ZIP 为 34,096 字节，SHA256 `55a6670dc27087af9f089a0be4f6cb5aab505fbace3a227fa5b9d9ee6d37eed9`；8 个成员逐项核验。decoded job log 的 UTF-8 字节为 147,104，SHA256 `011f31e54148fce1789d018b9313741b12c0ed259d0d7377266826b1f753749e`。
+- 官方外层 artifact `18343339016` 的 85,946 字节与 digest 是 API 元数据；未下载该外层 ZIP，不将内部 collector ZIP 校验冒称外层校验。
+
+上述只证明本次固定范围的 Linux 数学与接口路径。既有 FLINT upstream 收据只包含多项式模块，未声称已运行 Arb upstream 全测试；工作精度上限也不等于另有墙钟预算。Mac / ARM64、完整组合与全部 358 项最终验收仍待主线程统一执行。
+
+## 主线程最小整合清单
+
+`Docs/Evidence/StudentInterval-Native-E73/IntegrationManifest.json` 列出相对 strict2806 的四个产品 blob；原 CDF / survival / inference / quantile 路径没有重写。7 个新增 XCTest 方法和原 14 个控制分别计数；89 个直接 C 调用检查不算作 Swift 方法。
+
+在 `script/run_reference_checks.py` 中 `test_normal_interval_reference.py` 后只登记一次 `test_student_interval_reference.py`。默认输出是 `artifacts/student-interval/ReferenceResults.json`，39 输入 × 2 路径 = 78 请求/协议。新正常执行入口仍为：
+
+```sh
+python3 script/test_student_interval_reference.py --binary-dir .build/debug --output artifacts/student-interval/ReferenceResults.json
+python3 script/test_student_interval_native.py --output artifacts/student-interval/NativeResults.json
+```
+
+正式整合时两项须绑定实际完整源码和二进制重新执行；本分支 frozen focused workflow 与收集器保留历史范围，不能代替全库门槛。原 78 条中的唯一错误码夹具更正已明确记录，所有数值期望保持不变。

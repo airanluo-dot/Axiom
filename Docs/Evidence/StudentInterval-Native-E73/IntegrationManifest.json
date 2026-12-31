@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "baseSource": "2806df84f4e310ca1812f36e0b350550067ad2f0",
+  "productSource": "c6b647da7c874e363a241bd8b4f80d0afe310198",
+  "abiVerificationSource": "e73f389758efa830a141d106a7c824bb465fc5a2",
+  "productFiles": [
+    {
+      "path": "Sources/AxiomMath/NativeInferenceTails.swift",
+      "before": "d69abd09a2171b03efa4ffdb5e57ee8a11e48533",
+      "after": "ddb07090792c36db2aabce9c788bf8ef47438db0",
+      "addedLines": 23,
+      "removedLines": 0,
+      "change": "Add the dedicated interval wrapper and preserve existing status/cancellation handling."
+    },
+    {
+      "path": "Sources/AxiomNumerics/Distributions.swift",
+      "before": "cd6fc0a29c9ea77d4885a70367f4850208184ff3",
+      "after": "fe271facb8748911f52381a6de30ed0f21774dba",
+      "addedLines": 13,
+      "removedLines": 0,
+      "change": "Route the two Student-t interval cases; preserve existing endpoints and other distributions."
+    },
+    {
+      "path": "Sources/CNativeMath/InferenceTails.cpp",
+      "before": "9c9585efbf93303cb16b19b9e2a85e49ce1b42cd",
+      "after": "0ee4cec0731ad987a0bf61a9858efd2c819de530",
+      "addedLines": 143,
+      "removedLines": 0,
+      "change": "Bound the complete Student interval with installed Arb beta functions before final binary64 projection."
+    },
+    {
+      "path": "Sources/CNativeMath/include/AxiomInferenceTails.h",
+      "before": "cdbdaa36a3356e047c5fec0ac89489b0a169af90",
+      "after": "58fcd06e9e0f86f740cbfcbac2f198c217e7f69f",
+      "addedLines": 14,
+      "removedLines": 0,
+      "change": "Declare axiom_student_interval_binary64 with explicit status and work-precision outputs."
+    }
+  ],
+  "swiftMethodsAdded": 7,
+  "retainedControlMethods": 14,
+  "referenceRegistry": {
+    "path": "script/run_reference_checks.py",
+    "insertAfter": "test_normal_interval_reference.py",
+    "entry": "test_student_interval_reference.py",
+    "defaultOutput": "artifacts/student-interval/ReferenceResults.json",
+    "requestCountPerProtocol": 78,
+    "inputs": 39
+  },
+  "nativeABI": {
+    "script": "script/test_student_interval_native.py",
+    "defaultOutput": "artifacts/student-interval/NativeResults.json",
+    "numeric": 36,
+    "boundaries": 17,
+    "concurrent": 36
+  },
+  "sharedEvidenceDirectory": "Docs/Evidence/StudentInterval-After-C6",
+  "nativeEvidenceDirectory": "Docs/Evidence/StudentInterval-Native-E73",
+  "finalAcceptance": "pending"
+}

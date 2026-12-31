@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "phase": "native-only",
+  "issues": [],
+  "swiftTestsExecuted": false,
+  "cliMcpExecuted": false,
+  "nativeMacExecuted": false,
+  "priorSharedSource": "c6b647da7c874e363a241bd8b4f80d0afe310198",
+  "priorSharedRun": "https://github.com/airanluo-dot/Axiom/actions/runs/52999959451",
+  "scope": "Only direct C ABI checks after the receipt-path fix. Prior shared results retain their original source/run identity.",
+  "sourceCommit": "e73f389758efa830a141d106a7c824bb465fc5a2",
+  "sourceFingerprint": "0126e1b70e9d42bafeada975e1838b6dc7f98fcf4b93eae2e0df2f60fc00d016",
+  "productDifferencesFromSharedSource": [],
+  "productSourceTree": "dc1fa2668ebd0f3580dd9f03e209bc7991189f83",
+  "priorProductSourceTree": "dc1fa2668ebd0f3580dd9f03e209bc7991189f83",
+  "stepOutcomes": {
+    "IDENTITY": "success",
+    "DEPENDENCIES": "success",
+    "NATIVE": "success"
+  },
+  "nativeABI": {
+    "sha256": "b30a23eb338a03dc1c3a271d94a3491d24b079714b6cb52ef5fb2c00dc94ff77",
+    "librarySHA256": "80b637808db5ddb06c88c5f9fed5bd806b7222bfc99dabcc018d4af8b22ba8bc",
+    "loadedImages": {
+      "arb_hypgeom_beta_lower": {
+        "path": "/__w/Axiom/Axiom/.native-math/lib/libflint.so.24.0.0",
+        "sha256": "31ab69647558d7471df09860ff952421391318054e00d3a4283ebbc33d6cec3b"
+      },
+      "arb_hypgeom_gamma_lower": {
+        "path": "/__w/Axiom/Axiom/.native-math/lib/libflint.so.24.0.0",
+        "sha256": "31ab69647558d7471df09860ff952421391318054e00d3a4283ebbc33d6cec3b"
+      },
+      "arb_hypgeom_gamma_upper": {
+        "path": "/__w/Axiom/Axiom/.native-math/lib/libflint.so.24.0.0",
+        "sha256": "31ab69647558d7471df09860ff952421391318054e00d3a4283ebbc33d6cec3b"
+      },
+      "arb_get_interval_mpfr": {
+        "path": "/__w/Axiom/Axiom/.native-math/lib/libflint.so.24.0.0",
+        "sha256": "31ab69647558d7471df09860ff952421391318054e00d3a4283ebbc33d6cec3b"
+      },
+      "mpfr_get_d": {
+        "path": "/__w/Axiom/Axiom/.native-math/lib/libmpfr.so.6.2.2",
+        "sha256": "d5cf228be8142fd4039527b8b699127614aa15ae83d27bafa5a1ca2f131c00eb"
+      }
+    },
+    "results": 36,
+    "boundaries": 17,
+    "concurrent": 36
+  },
+  "passed": true
+}
