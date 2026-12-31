@@ -141,4 +141,18 @@ Apple 的 [accessibilityChildren](https://developer.apple.com/documentation/appk
 还会读取 [accessibilityParent](https://developer.apple.com/documentation/appkit/nsaccessibilityprotocol/accessibilityparent())
 提供的实际父节点。通过公开的辅助功能对象属性访问子节点及导航顺序，避免把代理强制转换为 Swift 中的具体元素类型。
 普通视图只提供屏幕位置，不能充当检查结果。各次命中、父节点、访问计数和结果均单独保存。
-工作流逐字节保护三条 XCTest 方法和断言，允许单独修正检查工具。新的系统结果仍须实际运行。
+工作流逐字节保护三条 XCTest 方法和断言，允许单独修正检查工具。
+
+### 已有并行 Mac 的真实结果：ab1 三方法与 32 次公开 AX 遍历通过
+
+已有 [run 52967414218 / Mac job 163994917289](https://github.com/airanluo-dot/Axiom/actions/runs/52967414218/job/163994917289) 实际完成，源码 `ab1f004c76f3dc3dc6ee1de7f998fcb53c9fc061`、指纹 `3380b56aba236220e8e42e29acebe218b7f6390d5db510003f60f3f0504cba7e`、工作区干净。环境为 ARM64 macOS 27.0.1、Xcode 27.1、SDK 27.0。实际构建 191.94 秒、两 target 设置核对 10.98 秒、执行三方法 12.98 秒；原 `.xcresult` 的三条准确方法身份全部 Passed，零失败、跳过、expected failure，`verificationIssues=[]`。同源 Ubuntu 7/7 控制也通过。
+
+真实 PID 6954、Bundle `io.github.airanluo-dot.Axiom` 和本次 Debug `Axiom.app` 产生 42 份记录：16 次初始遍历均返回一条真实坐标，16 次更新遍历均返回两条真实坐标，并保留中文标签、120 位小数、负零、小非零分量及旧值消失断言。原生 field editor 的真实选区复制写入成功，标准字符串和 NSString 对象读回均为 `(1, 2)`。应用生命周期和窗口焦点为真；原 `hostAXChildren=0`、`windowAXChildren=5`、occlusion visible=false 仍未变化。
+
+原 screenQueries 显示命中返回的是 `NSHostingView<AnyView>`，公开 AX parent 是 `HostingScrollView`；随后沿真实 parent 子树读到了字段。这个记录支持新增公开入口解决了探针的可发现性，但不应改写成原 hosting-view children 已发布、可见性发生变化、或只换宿主即消除问题。此前 be268 的 96 条断言失败及 798 数组桥接崩溃均继续保留。
+
+证据：[完整原 Mac 日志](Evidence/NativeComponentHost-Mac-ab1f004.log)、[原 Results 文本](Evidence/NativeComponentHost-Results-ab1f004.json)、[42 观察 ledger](Evidence/NativeComponentHost-Probes-ab1f004.json)、[来源与范围摘要](Evidence/NativeComponentHost-Mac-ab1f004.json)、[Ubuntu 原日志](Evidence/NativeComponentHost-Gates-ab1f004.log) 和 [控制回执](Evidence/NativeComponentHost-Gates-ab1f004.json)。Results/ledger 来自实际 CI 原分隔输出，未重新构造通过结果。
+
+并行提交 `060bce45c82bbb895c2b0dd64c36d2f49f9ad389` 已保存原 [351402 字节 ZIP](Evidence/Cloud-AppHost-ab1f004.zip) 和 [读取回执](Evidence/Cloud-AppHost-ab1f004.json)，其原 artifact 为 `18331552304`，发布 SHA256 为 `4740c2e288fc8b0f18886adc3b3d6d26eb5c5637cfc8679c74a5cf1eee76d2ae`。此处复用同一 Git blob `4a0091851accb8ca7533921243ba64fb30e4b661`；本线程核对从 GitHub 实际日志独立取得的结果、仓库 Base64 内容长度及来源，没有重复触发 Ubuntu reader，也没有声称再次独立计算该 ZIP 的 SHA256。
+
+严格候选 `d34a1a86bf88fabc0b30913a3029b14193e53d0e` 使用字节相同的三方法与探针，仍须在后续完整整合源码中验证其整体上下文，不能借用 ab1 的结果作为 Build68 成绩。本工作没有删除 SwiftPM 方法、降低原断言、获得物理 VoiceOver 验收或完成全部 358 需求；发布继续阻塞。
