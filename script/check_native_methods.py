@@ -14,6 +14,7 @@ XCTESTS = {
         'testNativePNGUsesOneCaptureAndNextExportReadsFreshDefinitions',
         'testNativePDFSharesOneCaptureAcrossTwoAndThreeDimensionalBlocks',
         'testTextOnlyNativeExportDoesNotCaptureUnusedGraphDefinitions',
+        'testInvalidSpatialSpanStopsBeforeCapturingDefinitions',
     ],
     'AxiomAutomationTests.SpatialExportCaptureTests': [
         'testActualMixedPDFAndSpatialPNGKeepOneMeasurementPerExport',

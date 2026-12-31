@@ -103,5 +103,25 @@ final class NativeSpatialExportContextTests: XCTestCase {
         XCTAssertEqual(observations.definitionCount, 0)
         XCTAssertTrue(observations.colorArguments.isEmpty)
     }
+
+    func testInvalidSpatialSpanStopsBeforeCapturingDefinitions() throws {
+        let observations = NativeExportObservations()
+        let module = NativeExportObservationModule(observations: observations)
+        let document = WorkspaceDocument(title: "Invalid spatial span", blocks: [
+            MathBlock(source: "h=exportHeight()"),
+            MathBlock(kind: .plot3D, source: "z=h")
+        ], settings: .init(zMin: -Double.greatestFiniteMagnitude, zMax: Double.greatestFiniteMagnitude))
+        // The document admits finite ordered bounds; the spatial sampler also
+        // requires a representable span. Keep that validation before callbacks.
+        _ = try document.validated()
+        XCTAssertThrowsError(try PlotRendering.rasterOrPDF(format: "png", document: document,
+            expression: nil, bounds: .init(), mathModules: [module])) { error in
+            guard case PlotError.invalidArgument = error else {
+                return XCTFail("Expected the original invalid spatial bounds error, got \(error)")
+            }
+        }
+        XCTAssertEqual(observations.definitionCount, 0)
+        XCTAssertTrue(observations.colorArguments.isEmpty)
+    }
 }
 #endif
