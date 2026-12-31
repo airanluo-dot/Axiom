@@ -225,4 +225,22 @@ The intended integration preserves the public-only zero-sign source of a8 and
 selects only the external circle-radius zero preservation. The package transform's
 explicit rational offset continues to replace its linear transform's tx and ty.
 No global version, coverage field, release policy or full native workflow is
-imported. Baseline and combined-source outcomes are pending their actual runs.
+imported.
+
+The unchanged-product baseline completed as `ff4f4b10ce45bc81469f640b64260b26bb36672f`,
+[run 52984061740](https://github.com/airanluo-dot/Axiom/actions/runs/52984061740).
+It executed three methods: the original radius -0 became +0 at
+`AffineZeroOrientationTests.swift:43`; the two coordinate/cancellation methods
+passed. XML records one failure, no errors and no skips. Helper workflow steps
+were intentionally skipped, distinct from the zero XCTest skip count. The raw
+members, missing-member records and full log are preserved in
+`Docs/Evidence/CenteredAffine-ZeroRadius/Before/`. The executed Sources tree
+is exactly `ea58db83081de00a62e340e096d7c0e785386005`, identical to a8.
+
+The product correction now retains the validated original radius when
+`c.radius == 0`; every nonzero radius retains the existing exact squared norm
+and checked MPFR projection. The entire a8 coordinate projection and its
+public-only `preservingZeroSignsOf` source remain unchanged. The original
+three external methods and all existing 163 methods are selected together,
+and the unchanged 14-request interface fixture and existing conic/planar/arc
+controls return. This combined source awaits its own actual result.
