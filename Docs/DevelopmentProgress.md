@@ -1,5 +1,15 @@
 # Axiom development continuation
 
+## HostAndLogs67 on `codex/cloud-computation-20261231`, build 67
+
+Parent `635ea24851ec784ee11c694b38f991632dfbc3df`. The source fingerprint is
+`ea6358a5bf82d5a53ba379cbfe2c07e2dade07463e769313d4427de0b4aa959c`. [Results and commands](Evidence/Cloud-HostAndLogs67.json)
+and [raw outputs](Evidence/Cloud-HostAndLogs67.zip) are from Linux before the push.
+
+Verified the original Xcode application-hosted result from ab1f004. All 3 methods ran without failures or skips, with 32 AX observations, real selection and 42 matched probe files. The earlier SwiftPM case on 15dd39b predates the screen and parent change. Integrated both native result-log profiles. Replayed 14 file slots from earlier archives through the log writer and checked each byte sequence, hash and explicit missing record. No old test count is credited to the upcoming build.
+
+The [Mac job](https://github.com/airanluo-dot/Axiom/actions/runs/52967414218/job/163994917289) passed. See its [rechecked result](Evidence/Cloud-AppHost-ab1f004.json) and [original archive](Evidence/Cloud-AppHost-ab1f004.zip). The log contains autoShortcut connection errors in the test process, so no Shortcuts discovery claim follows. The next full Apple run still needs the corresponding SwiftPM and independent packaged UI checks.
+
 ## 15dd39b 独立组件复测
 
 当前集成分支 `codex/cloud-computation-20261231`，父提交 `1c094c4911db7058372bc4cb56487be62d681683`。

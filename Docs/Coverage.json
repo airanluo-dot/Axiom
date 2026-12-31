@@ -7920,7 +7920,7 @@
       "module": "AxiomApp",
       "source": "Docs/ProductRequirements.md",
       "implementation": "partial",
-      "automatedVerification": "failed",
+      "automatedVerification": "partial_pass",
       "acceptance": "pending",
       "evidence": [
         {
@@ -8023,6 +8023,20 @@
           "build": 67,
           "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52966194388",
           "scope": "Two SwiftPM traversals failed with no matches, without the prior NSArray trap. Actual proxy nodes present. The advertised pasteboard test passed."
+        },
+        {
+          "build": 67,
+          "sourceCommit": "ab1f004c76f3dc3dc6ee1de7f998fcb53c9fc061",
+          "sourceFingerprint": "3380b56aba236220e8e42e29acebe218b7f6390d5db510003f60f3f0504cba7e",
+          "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52967414218/job/163994917289",
+          "record": "Docs/Evidence/Cloud-AppHost-ab1f004.json",
+          "scope": "Actual app host, 3/3 XCTest. 32 AX element traversals with full labels, signed zero and 120 digits, real selection and two pasteboard readings. VoiceOver on physical hardware remains unmeasured."
+        },
+        {
+          "build": 67,
+          "sourceFingerprint": "ea6358a5bf82d5a53ba379cbfe2c07e2dade07463e769313d4427de0b4aa959c",
+          "record": "Docs/Evidence/Cloud-HostAndLogs67.json",
+          "scope": "Verified real Mac Xcode receipt separately and checked recoverability of prior failed native test output. No physical result granted."
         }
       ]
     },
@@ -10288,11 +10302,11 @@
     "build": 67,
     "branch": "codex/cloud-computation-20261231",
     "restoredCommit": "1d0745ae81c70933db1561661dfa92bdc8ed5745",
-    "implementationParent": "1c094c4911db7058372bc4cb56487be62d681683",
+    "implementationParent": "635ea24851ec784ee11c694b38f991632dfbc3df",
     "continuation": "Docs/DevelopmentProgress.md",
     "verificationRecord": "Docs/Build66Integration.json",
-    "validation": "The unchanged integration baseline failed seven methods with 4/20 cases passing per helper. The combined code now verifies a coefficient identity after native factorization and exact elimination, then integrates repeated linear and quadratic terms. Original singular inputs, including cancelled holes, remain excluded. Both actual helpers passed 20/20 at 303 requests apiece, including derivative and increment checks against a 110-digit independent reference. All 67 focused methods passed. The strict 41-method evidence collector rejected the larger XML by design and passed on a dedicated run of precisely those 41 methods. No thresholds, fixtures or original methods changed.",
-    "ciStatus": "Early components verified at 15dd39b. Two point inspection methods failed. The separate host and final UI files must be reviewed independently.",
+    "validation": "Verified the original Xcode application-hosted result from ab1f004. All 3 methods ran without failures or skips, with 32 AX observations, real selection and 42 matched probe files. The earlier SwiftPM case on 15dd39b predates the screen and parent change. Integrated both native result-log profiles. Replayed 14 file slots from earlier archives through the log writer and checked each byte sequence, hash and explicit missing record. No old test count is credited to the upcoming build.",
+    "ciStatus": "This local source has no Mac or physical acceptance yet. Read the latest source-specific links in Docs/DevelopmentProgress.md.",
     "sourceIdentity": "Actual sourceCommit and sourceFingerprint are recorded by the executing CI tools; neither is invented before the integration commit.",
     "releaseStatus": "Blocked; all 358 original requirements remain pending final acceptance.",
     "latestActualNativeMultiwindow": {
@@ -10416,8 +10430,8 @@
       "geometryHistoricalRun": "https://github.com/airanluo-dot/Axiom/actions/runs/52938364155",
       "autosaveControlResults": "Docs/Evidence/Cloud-AutosaveControls65.json"
     },
-    "sourceFingerprint": "ef50760dcc1dad62c49ba8be078aeea05c271d9c5e65c3f4ea3fbfd39d963150",
-    "moduleReferenceResults": "Docs/Evidence/Cloud-RationalIntegrals67.json",
+    "sourceFingerprint": "ea6358a5bf82d5a53ba379cbfe2c07e2dade07463e769313d4427de0b4aa959c",
+    "moduleReferenceResults": "Docs/Evidence/Cloud-HostAndLogs67.json",
     "previousCI": "https://github.com/airanluo-dot/Axiom/actions/runs/52966194388",
     "previousCIResults": "Docs/Evidence/Cloud-Native-d47f6f6.json",
     "parallelNativeStatistics": {
@@ -10447,6 +10461,7 @@
     "prCI": "https://github.com/airanluo-dot/Axiom/actions/runs/52951897364",
     "mergedSource": "1947e0dc5538adb2fbfee28e7e272b1dc23a6edc",
     "publicationPolicy": "beta-trial",
-    "fullAcceptanceRequiredForTrial": false
+    "fullAcceptanceRequiredForTrial": false,
+    "previousHostCIResults": "Docs/Evidence/Cloud-AppHost-ab1f004.json"
   }
 }

@@ -153,3 +153,9 @@ Exact reproduction additions for this after run:
 python3 script/test_coverage_gate.py
 python3 script/test_polynomial_real_root_count.py
 ```
+
+## 严格集成中的最终求解分支
+
+后续严格接续分支选择并行提交 `46670831cfbf30dc16d9cce1daf0ae5f39db023a` 的三份求解源码及 `66e45c99b8c2a46fb0c1a7f6e1917a03f243d1ef` 的双语规则目录。精确零计数随同一次求解中的因子及 remainder 事件传递；仅对已验证的无重根整系数四次因子调用既有计数接口，每个因子调用一次。奇次因子不能获得全实轴零实根结论，仍保持未确定；实根证明明确不否定复根。几何的既有计数接口与实现未变。
+
+本文件上面的 `08124` 成绩仍只属于原 `08124` 源码，完整 before/after 原件保留。并行组合记录位于 [Cloud-SturmCombined67.json](Evidence/Cloud-SturmCombined67.json) 及 [原日志集合](Evidence/Cloud-SturmCombined67.zip)。它们也只描述其记录的提交/指纹。包含图形、文件操作和 App 宿主变更的最终严格集成还须运行完整验证，不能把这些子集成绩直接标成本集成或完整 Beta 通过。
