@@ -1,8 +1,16 @@
 # Axiom development continuation
 
-## 当前严格集成候选：Build 72，完整新源码验证已启动
+## 当前严格集成候选：Build 72，Linux 完整检查通过，Mac 仍待结果
 
 从严格分支 `3aff58a162ad33038d1bf8e1b1bd2b0687b15bf7` 接续，保留并行 `e287452320df694fd15e0ed5bc8f60d59e1027d0` 前的有效源码、测试及原始证据。只把唯一 Version.json 的 build 从 68 改为 72；当时并行最新可执行构建为 71。生成 Xcode/Bundle 字段由实际 CI 的 `python3 script/version.py` 完成。既有 PR #1 已普通快进到 `fe7709d2`，完整 [run 52986161482](https://github.com/airanluo-dot/Axiom/actions/runs/52986161482)已启动。PR 合并提交 `a9ec8d0` 与候选的完整树均为 `147bbd47ccae710444bd6538d516884aa2913f73`；实际 checkout/指纹和最终结果仍以该次原件为准。main、发布标签与 Release 未更改。
+
+### 当前实际 Linux 结果（对应原始源码，不替代 Mac）
+
+[run 52986161482 / portable job 164057117575](https://github.com/airanluo-dot/Axiom/actions/runs/52986161482/job/164057117575) 已实际成功。原 checkout 为 `a9ec8d0e41e5ac36bc374acd9987d6a0e6af19bb`，指纹 `7992c024eb6a154b8064598b7e8d97acc8bcd1a4dfe020c513c6c65ab03fd63d`，工作区改动为空。逐分片回读原始日志并核对长度、连续序号和 SHA256 后，原 XML 有 1,531 个唯一 XCTest、75 个唯一 Swift Testing 身份，均无失败、错误或跳过；原完整注册的 73 套接口参考均返回 0。
+
+两个实际 Release helper 构建及四个独立参考步骤也成功，原 stdout 分别报告每接口 95 个精度、16 个线性代数、32 个惰性列表和 19 个集合形状用例。此保存点尚未回读这四份原始 JSON，不把 stdout 当成二进制哈希核验。官方 Linux 原件为 artifact `18339965642`，3,874,499 字节，完整 ZIP SHA256 `f0a1eb304cbef2b0a9239994e13123f7b15a68fbe3b4b70dd391fec6bbe222af`；后续只读回收该原件，不重跑产品。
+
+原始 XML、73 套收据、完整 job 日志、分片元数据和独立回读结论保存于 `Docs/Evidence/PortableCore-a9ec8d0/`。严格 coverage gate 的实际 stdout 为 16 项检查通过，真实发布仍受完整验收阻止。Mac 同轮仍在执行，其结果单独核对。并行旧 Mac 70 的原件已经把缺口限定为部分分式参考检查的回复不完整，正在独立保留逐阶段诊断；不能把传输异常写成全部数学样例失败。
 
 ### 本次实际整合
 

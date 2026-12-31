@@ -10377,9 +10377,9 @@
     "implementationParent": "3aff58a162ad33038d1bf8e1b1bd2b0687b15bf7",
     "continuation": "Docs/DevelopmentProgress.md",
     "verificationRecord": "Docs/Strict-Build72-Integration.md",
-    "validation": "Integrate the independently exercised shared complex matrix entry and exact centered affine projection, plus the source-bound Swift 6.2.0 Release optimizer repair. Preserve all original failures, UI assertions and original 358 requirements. This saved strict integration has not executed the complete new-source CI.",
-    "ciStatus": "Full strict Build 72 run 52986161482 is in_progress; expected PR merge a9ec8d0e41e5ac36bc374acd9987d6a0e6af19bb and fe7709d have identical tree 147bbd47ccae710444bd6538d516884aa2913f73. Actual checkout/fingerprint and final results must come from this run's original outputs.",
-    "sourceIdentity": "The next executing pipeline must record its actual sourceCommit and sourceFingerprint; older fingerprints only describe their original runs.",
+    "validation": "The actual strict Build 72 portable job completed successfully: original 1531 XCTest and 75 Swift Testing identities, all 73 exact registered suites; actual source and raw files retained. Native and full acceptance remain pending.",
+    "ciStatus": "Run 52986161482 portable job 164057117575 succeeded. Native job 164057117809 remains in progress at this checkpoint; no native pass is inferred.",
+    "sourceIdentity": "Actual portable checkout a9ec8d0e41e5ac36bc374acd9987d6a0e6af19bb; fingerprint 7992c024eb6a154b8064598b7e8d97acc8bcd1a4dfe020c513c6c65ab03fd63d; worktreeChanges [].",
     "releaseStatus": "Blocked; all 358 original requirements remain pending final acceptance.",
     "latestActualNativeMultiwindow": {
       "sourceCommit": "7fc342f9dfa52d29f13a1a15938791c10098ab0d",
@@ -10538,7 +10538,7 @@
       "nativeComponentRun": "https://github.com/airanluo-dot/Axiom/actions/runs/52966177405",
       "expandedStudentRun": "https://github.com/airanluo-dot/Axiom/actions/runs/52961519887",
       "latestFullRun": "https://github.com/airanluo-dot/Axiom/actions/runs/52951897364",
-      "fullIntegrationVerification": "in-progress; no final result",
+      "fullIntegrationVerification": "Portable successful on original source; native still in progress; all original final acceptance pending.",
       "physicalAcceptance": "pending",
       "nativeEvidenceCommit": "04ccf7988004d423674f92ac451dc153912b1aa0",
       "nativeComponentCandidate": "d34a1a86bf88fabc0b30913a3029b14193e53d0e",
@@ -10749,14 +10749,14 @@
         "requestedHead": "fe7709d2ad4109e2a352e4ed43984d54a2a7686e",
         "expectedCheckout": "a9ec8d0e41e5ac36bc374acd9987d6a0e6af19bb",
         "verifiedSameTree": "147bbd47ccae710444bd6538d516884aa2913f73",
-        "actualCheckoutConfirmed": false,
+        "actualCheckoutConfirmed": true,
         "finalConclusion": null,
         "jobs": [
           {
             "id": 164057117575,
             "name": "Shared engine and protocol portability",
-            "status": "in_progress",
-            "conclusion": null
+            "status": "completed",
+            "conclusion": "success"
           },
           {
             "id": 164057117809,
@@ -10764,7 +10764,27 @@
             "status": "in_progress",
             "conclusion": null
           }
-        ]
+        ],
+        "portable": {
+          "status": "completed",
+          "conclusion": "success",
+          "jobID": 164057117575,
+          "sourceCommit": "a9ec8d0e41e5ac36bc374acd9987d6a0e6af19bb",
+          "sourceFingerprint": "7992c024eb6a154b8064598b7e8d97acc8bcd1a4dfe020c513c6c65ab03fd63d",
+          "worktreeChanges": [],
+          "xctest": 1531,
+          "swiftTesting": 75,
+          "referenceSuites": 73,
+          "record": "Docs/Evidence/PortableCore-a9ec8d0/Readback.json"
+        },
+        "native": {
+          "status": "in_progress",
+          "jobID": 164057117809,
+          "conclusion": null,
+          "notFinal": true
+        },
+        "actualCheckout": "a9ec8d0e41e5ac36bc374acd9987d6a0e6af19bb",
+        "actualSourceFingerprint": "7992c024eb6a154b8064598b7e8d97acc8bcd1a4dfe020c513c6c65ab03fd63d"
       }
     },
     "parallelPRHead": "e287452320df694fd15e0ed5bc8f60d59e1027d0",
