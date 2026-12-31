@@ -1,0 +1,330 @@
+{
+  "schemaVersion": 1,
+  "sourceCommit": "d4d34d76ebeef609e212dec3f8cba2ad9518711a",
+  "sourceFingerprint": "ea0989e4efcc150022a7ffdf7921800e12c8f68d0a7f2a5c62a8ff45baf0a56b",
+  "runURL": "https://github.com/airanluo-dot/Axiom/actions/runs/52956336661",
+  "jobURL": "https://github.com/airanluo-dot/Axiom/actions/runs/52956336661/job/163958151846",
+  "executionEnvironment": {
+    "system": "Linux",
+    "architecture": "x86_64"
+  },
+  "worktreeChanges": [],
+  "testSHA256": "5422812c7c427df435b4fd989daa43dc9e6b5a4941e9128be7d8c72d03a05deb",
+  "binarySHA256": {
+    "axiom": "5bbdcb6ffc43fcc0033d569dcd60b021417b320f4613128a86fc18bcedb84eb2",
+    "axiom-mcp": "c25994b713970519abe1f71819a2053e97e3b328684e87a27ba0bc9418fe2617"
+  },
+  "actualSerialXCTest": {
+    "count": 7,
+    "passed": 0,
+    "failed": 7,
+    "assertionFailures": 34,
+    "originalResultLines": [
+      "Test Case 'SpatialExportContextTests.testCurveExportCapturesOneDefinitionForGeometryAndColors' failed (0.024 seconds)",
+      "Test Case 'SpatialExportContextTests.testExplicitPrimitiveExportCapturesOneDefinitionForBothParts' failed (0.012 seconds)",
+      "Test Case 'SpatialExportContextTests.testExplicitSurfaceExportCapturesOneDefinitionForGeometryAndColors' failed (0.025 seconds)",
+      "Test Case 'SpatialExportContextTests.testImplicitSurfaceExportCapturesOneDefinitionForGeometryAndColors' failed (0.075 seconds)",
+      "Test Case 'SpatialExportContextTests.testParametricSurfaceExportCapturesOneDefinitionForGeometryAndColors' failed (0.037 seconds)",
+      "Test Case 'SpatialExportContextTests.testRecognizedPrimitiveExportCapturesOneDefinitionForBothParts' failed (0.021 seconds)",
+      "Test Case 'SpatialExportContextTests.testStrictRegionExportCapturesOneThresholdForGeometryAndColors' failed (0.082 seconds)"
+    ]
+  },
+  "collectorLimitation": "The serial SwiftPM execution did not create context-tests.xml. Its original failed receipt and verificationIssues are retained unchanged. Real seven-method execution is independently present in the unmodified console log and fourteen structured geometry/palette records; the missing XML is not used to infer zero product execution.",
+  "observations": [
+    {
+      "case": "curve",
+      "scope": "samples",
+      "definitionCalls": 3,
+      "colorCalls": 1,
+      "actualCoordinateValues": [
+        2
+      ],
+      "actualRGBRedComponents": [
+        90
+      ],
+      "expectedCoordinate": 1,
+      "expectedRGBRedComponent": 30
+    },
+    {
+      "case": "curve",
+      "scope": "objects",
+      "definitionCalls": 3,
+      "colorCalls": 1,
+      "actualCoordinateValues": [
+        2
+      ],
+      "actualRGBRedComponents": [
+        90
+      ],
+      "expectedCoordinate": 1,
+      "expectedRGBRedComponent": 30
+    },
+    {
+      "case": "explicit-primitive",
+      "scope": "samples",
+      "definitionCalls": 2,
+      "colorCalls": 1,
+      "actualCoordinateValues": [
+        1
+      ],
+      "actualRGBRedComponents": [
+        60
+      ],
+      "expectedCoordinate": 1,
+      "expectedRGBRedComponent": 30
+    },
+    {
+      "case": "explicit-primitive",
+      "scope": "objects",
+      "definitionCalls": 2,
+      "colorCalls": 1,
+      "actualCoordinateValues": [
+        1
+      ],
+      "actualRGBRedComponents": [
+        60
+      ],
+      "expectedCoordinate": 1,
+      "expectedRGBRedComponent": 30
+    },
+    {
+      "case": "explicit-surface",
+      "scope": "samples",
+      "definitionCalls": 2,
+      "colorCalls": 1,
+      "actualCoordinateValues": [
+        1
+      ],
+      "actualRGBRedComponents": [
+        60
+      ],
+      "expectedCoordinate": 1,
+      "expectedRGBRedComponent": 30
+    },
+    {
+      "case": "explicit-surface",
+      "scope": "objects",
+      "definitionCalls": 2,
+      "colorCalls": 1,
+      "actualCoordinateValues": [
+        1
+      ],
+      "actualRGBRedComponents": [
+        60
+      ],
+      "expectedCoordinate": 1,
+      "expectedRGBRedComponent": 30
+    },
+    {
+      "case": "implicit-surface",
+      "scope": "samples",
+      "definitionCalls": 2,
+      "colorCalls": 1,
+      "actualCoordinateValues": [
+        1
+      ],
+      "actualRGBRedComponents": [
+        60
+      ],
+      "expectedCoordinate": 1,
+      "expectedRGBRedComponent": 30
+    },
+    {
+      "case": "implicit-surface",
+      "scope": "objects",
+      "definitionCalls": 2,
+      "colorCalls": 1,
+      "actualCoordinateValues": [
+        1
+      ],
+      "actualRGBRedComponents": [
+        60
+      ],
+      "expectedCoordinate": 1,
+      "expectedRGBRedComponent": 30
+    },
+    {
+      "case": "parametric-surface",
+      "scope": "samples",
+      "definitionCalls": 3,
+      "colorCalls": 1,
+      "actualCoordinateValues": [
+        2
+      ],
+      "actualRGBRedComponents": [
+        90
+      ],
+      "expectedCoordinate": 1,
+      "expectedRGBRedComponent": 30
+    },
+    {
+      "case": "parametric-surface",
+      "scope": "objects",
+      "definitionCalls": 3,
+      "colorCalls": 1,
+      "actualCoordinateValues": [
+        2
+      ],
+      "actualRGBRedComponents": [
+        90
+      ],
+      "expectedCoordinate": 1,
+      "expectedRGBRedComponent": 30
+    },
+    {
+      "case": "recognized-primitive",
+      "scope": "samples",
+      "definitionCalls": 3,
+      "colorCalls": 1,
+      "actualCoordinateValues": [
+        2
+      ],
+      "actualRGBRedComponents": [
+        90
+      ],
+      "expectedCoordinate": 1,
+      "expectedRGBRedComponent": 30
+    },
+    {
+      "case": "recognized-primitive",
+      "scope": "objects",
+      "definitionCalls": 3,
+      "colorCalls": 1,
+      "actualCoordinateValues": [
+        2
+      ],
+      "actualRGBRedComponents": [
+        90
+      ],
+      "expectedCoordinate": 1,
+      "expectedRGBRedComponent": 30
+    },
+    {
+      "case": "strict-region",
+      "scope": "samples",
+      "definitionCalls": 2,
+      "colorCalls": 1,
+      "actualCoordinateValues": [
+        1
+      ],
+      "actualRGBRedComponents": [
+        60
+      ],
+      "expectedCoordinate": 1,
+      "expectedRGBRedComponent": 30
+    },
+    {
+      "case": "strict-region",
+      "scope": "objects",
+      "definitionCalls": 2,
+      "colorCalls": 1,
+      "actualCoordinateValues": [
+        1
+      ],
+      "actualRGBRedComponents": [
+        60
+      ],
+      "expectedCoordinate": 1,
+      "expectedRGBRedComponent": 30
+    }
+  ],
+  "retainedControlXCTest": {
+    "count": 81,
+    "groups": {
+      "AxiomAutomationTests.PlotColorTests": 6,
+      "AxiomAutomationTests.PlotInteractionTests": 13,
+      "AxiomAutomationTests.PlotParameterColorTests": 7,
+      "AxiomAutomationTests.PlotSeriesIntegrationTests": 11,
+      "AxiomAutomationTests.SpatialPlotDefinitionTests": 4,
+      "AxiomAutomationTests.SpatialPrimitiveGeometryTests": 8,
+      "AxiomAutomationTests.StatisticalPlotPersistenceContractTests": 8,
+      "AxiomAppTests.NativePlotSeriesTests": 7,
+      "AxiomAppTests.NativePrimitivePlotTests": 4,
+      "AxiomAppTests.NativeStatisticalSettingsTests": 8,
+      "AxiomAppTests.PointInspectionTests": 3,
+      "AxiomAppTests.SpatialColorContextTests": 2
+    },
+    "failuresOrSkips": []
+  },
+  "referenceChecks": [
+    {
+      "sourceCommit": "d4d34d76ebeef609e212dec3f8cba2ad9518711a",
+      "sourceFingerprint": "ea0989e4efcc150022a7ffdf7921800e12c8f68d0a7f2a5c62a8ff45baf0a56b",
+      "caseCount": 99,
+      "cliPassed": 99,
+      "mcpPassed": 99,
+      "passedCases": null,
+      "passed": true,
+      "verificationIssues": [],
+      "path": "artifacts/spatial-entities/ReferenceResults.json",
+      "sha256": "a8d6f5c4dd34538e251d429c1ff3393b2eb59c85edb83344c13187625f39ab73"
+    },
+    {
+      "sourceCommit": "d4d34d76ebeef609e212dec3f8cba2ad9518711a",
+      "sourceFingerprint": "ea0989e4efcc150022a7ffdf7921800e12c8f68d0a7f2a5c62a8ff45baf0a56b",
+      "caseCount": 17,
+      "cliPassed": 17,
+      "mcpPassed": 17,
+      "passedCases": null,
+      "passed": true,
+      "verificationIssues": [],
+      "path": "artifacts/statistical-persistence/ReferenceResults.json",
+      "sha256": "271a74998abd6dbc8956b79f5a9320972b42a3f1d84c8470e50519e0364f794b"
+    },
+    {
+      "sourceCommit": "d4d34d76ebeef609e212dec3f8cba2ad9518711a",
+      "sourceFingerprint": "ea0989e4efcc150022a7ffdf7921800e12c8f68d0a7f2a5c62a8ff45baf0a56b",
+      "caseCount": 32,
+      "cliPassed": null,
+      "mcpPassed": null,
+      "passedCases": 32,
+      "passed": true,
+      "verificationIssues": [],
+      "path": "artifacts/list-control-reference/ReferenceResults.json",
+      "sha256": "977f9c00e1f992941b3b13172960ce51e0c364d315e5290607387faf86497268"
+    },
+    {
+      "sourceCommit": "d4d34d76ebeef609e212dec3f8cba2ad9518711a",
+      "sourceFingerprint": "ea0989e4efcc150022a7ffdf7921800e12c8f68d0a7f2a5c62a8ff45baf0a56b",
+      "caseCount": 19,
+      "cliPassed": null,
+      "mcpPassed": null,
+      "passedCases": null,
+      "passed": true,
+      "verificationIssues": [],
+      "path": "artifacts/collection-control-shape/ReferenceResults.json",
+      "sha256": "9b61efacdf7960718727a026f10cbfc77a1cf2c1dad9da6f8e8609fc5f6f2c6a"
+    }
+  ],
+  "originalVerificationIssues": [
+    "Missing actual XCTest XML: context-tests.xml",
+    "The seven exact spatial export regression methods did not all execute"
+  ],
+  "originalGatePassed": false,
+  "logUTF8Bytes": 1306124,
+  "receiptUTF8Bytes": 632171,
+  "artifacts": [
+    {
+      "id": 18325968216,
+      "name": "SpatialExportContext-d4d34d76ebeef609e212dec3f8cba2ad9518711a",
+      "size_in_bytes": 315059,
+      "url": "https://api.github.com/repos/airanluo-dot/Axiom/actions/artifacts/18325968216",
+      "archive_download_url": "https://api.github.com/repos/airanluo-dot/Axiom/actions/artifacts/18325968216/zip",
+      "expired": false,
+      "created_at": "2026-12-31T11:35:00Z",
+      "expires_at": "2027-01-14T11:34:59Z",
+      "updated_at": "2026-12-31T11:35:00Z",
+      "digest": "sha256:cefd785a1108d2ac3861f499ff98c4efec010078880902dc5589f9651a518934",
+      "workflow_run": {
+        "id": 52956336661,
+        "repository_id": 1518101032,
+        "head_repository_id": 1518101032,
+        "head_branch": "codex/spatial-export-context-20261231",
+        "head_sha": "d4d34d76ebeef609e212dec3f8cba2ad9518711a"
+      }
+    }
+  ],
+  "nativeDrawingExecuted": false,
+  "nativeUIExecuted": false,
+  "nativePixelsInspected": false
+}

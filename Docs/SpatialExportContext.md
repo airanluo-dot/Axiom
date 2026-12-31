@@ -31,7 +31,30 @@ palette 准备段移到 `SpatialPlotRendering.scene`；原方法立即调用新�
 
 测试直接记录实际几何、palette、函数调用次数与原始 XCTest 失败。基线与
 后续修复使用相同测试文件，不将复制的 UI 测试代码冒充 native drawing。
-当前没有执行此新专项，真实源码 SHA、CI 日志和完整收据将在执行后记录。
+本基线已真实运行：
+- 源码 `d4d34d76ebeef609e212dec3f8cba2ad9518711a`；
+- [Linux run 52956336661](https://github.com/airanluo-dot/Axiom/actions/runs/52956336661)，
+  [job 163958151846](https://github.com/airanluo-dot/Axiom/actions/runs/52956336661/job/163958151846)；
+- 7 个方法全部失败，共 34 条断言失败。14 组原始观察全部产生；
+  curve / parametric-surface / recognized-primitive 各执行 3 次定义，几何取 h=2、
+  RGB 红分量取 90；其余 4 类执行 2 次，几何取 h=1、RGB 红分量取 60。
+  原期望仍为 h=1、RGB 红分量 30。两种颜色模式均保留；
+- 原 81 项独立 XCTest 全过；空间 99、统计持久化 17、惰性列表 32、
+  集合形状 19 项参考均通过，实际 CLI/MCP 的源码指纹一致；
+- 源码指纹 `ea0989e4efcc150022a7ffdf7921800e12c8f68d0a7f2a5c62a8ff45baf0a56b`，工作区无改动。
+
+串行 SwiftPM 没有写出此次 context-tests.xml，原收据明确记录这个证据缺口；
+不能把 XML 中的 0 视为未执行数学，也不能伪造 XML。完整 console 同时保存
+7 个实际失败方法、34 条失败断言及 14 份真实观察。后续复测将保留串行观察，
+并独立并行执行同一 7 项获得真实 XML；不改变原输入、断言、几何和颜色容差。
+
+永久原件：
+`Docs/Evidence/SpatialExportContext-Before.json`、
+`Docs/Evidence/SpatialExportContext-Before.log`、
+`Docs/Evidence/SpatialExportContext-Before-Summary.json`。
+原 GitHub artifact 为 18325968216（315059 bytes），其下载归档 SHA256 为
+`cefd785a1108d2ac3861f499ff98c4efec010078880902dc5589f9651a518934`。
+这些是共享生产准备的失败，不是 Mac 画面或安装包测试结果。
 
 ## 验证边界
 
