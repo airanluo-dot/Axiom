@@ -1,5 +1,29 @@
 # Axiom development continuation
 
+## Build 67 全新构建通过，本地与 GitHub 记录分开
+
+分支 `codex/cloud-computation-20261231` 已把 [7eb6bee](https://github.com/airanluo-dot/Axiom/commit/7eb6bee628b1bf4382f511b72743296cc3e4f353)
+快进到 [PR 1](https://github.com/airanluo-dot/Axiom/pull/1)。
+提交 `7eb6bee628b1bf4382f511b72743296cc3e4f353` 的源码树和 GitHub 临时合并提交
+`167527a95b0ff98939e7d5c4b440c1e97d31e1d1` 的树均为 `23085132393f66832729efee08b3b72f9c79e4a5`。
+基于 `1d0745ae81c70933db1561661dfa92bdc8ed5745` 的 main，已包含 PR 2 的 2348378。
+记录时尚未合并主分支，未打标签、未发布。
+
+独立移走旧 .build 和 artifacts 后，在 Linux x86_64、Swift 6.2 下重建。
+[完整命令与返回值](Evidence/Cloud-clean67-Results.json) 和
+[实际测试原件](Evidence/Cloud-clean67-Validation.zip) 覆盖 33 个命令、1,371 项 XCTest、
+75 项 Swift Testing，失败、错误、跳过均为零。重新构建两个可执行程序后，
+64 套参考脚本全部成功。原生数学缓存及 SwiftMath 固定来源、安装态 FLINT、独立数值
+对照、结构编辑实际生成与重开、学生双向读回、安装清单控制均已执行。
+运行前后工作区干净，输入指纹均为 `f2b2b3e7f0f71b0a791c0d9545622d268e8f30559d60d92a74d9730e803bf94b`。
+该记录没有执行 Apple SDK 或图形界面。
+
+[PR 1 的完整 CI](https://github.com/airanluo-dot/Axiom/actions/runs/52951897364)
+尚无整轮结论。单独的 [0c9b558 实验](https://github.com/airanluo-dot/Axiom/actions/runs/52950191678/job/163937662376)
+未获 Mac 运行机，0 步执行、0 产物，不是实验结果。实际集成用 5e436cd 的可选择 AppKit
+坐标文本框，需检查原生遍历、复制、刷新以及完整 XCUITest。下一步还需验证
+`script/verify_distribution.py` 的真实 DMG、ZIP，及真实硬件上的完整人工流程。
+
 ## Build 67 实际集成与复验入口
 
 当前分支 `codex/cloud-computation-20261231`，代码父提交 `4ba9aefa899a3237bdfbdabafef455492beb2ca1`。
