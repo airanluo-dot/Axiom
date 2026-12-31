@@ -1,0 +1,36 @@
+{
+  "sourceCommit": "f1c87b919cbf66756421bf8e1ea7726c571b7639",
+  "sourceFingerprint": "d6cfb9e0ebd453606f591d47decc8cd9a682efc60ea08f6501cb8d941377b6bb",
+  "worktreeChanges": [
+    "M Sources/AxiomNumerics/Distributions.swift",
+    "?? Docs/Evidence/DistributionDensity-Build55-Before.json",
+    "?? Docs/ValidationCases/DistributionDensityScaling.json",
+    "?? Tests/AxiomNumericsTests/DistributionDensityScalingTests.swift",
+    "?? script/generate_distribution_density_reference.py",
+    "?? script/test_distribution_density_reference.py"
+  ],
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "fixtureSHA256": "45e93600e75fe0abad6fb304031fbe7faee3e441220f178090089bb5ddc6a39c",
+  "binarySHA256": {
+    "axiom": "68b61dd7bd570f54b6f496d3474a2a33132d9de6e0b4887d30c604e1627cbdcc",
+    "axiom-mcp": "7fe900d746efa5b341b3edc6c14ac86a89c17007b9ac3ac1f0dc4ab664a5689d"
+  },
+  "version": {
+    "build": "57",
+    "displayName": "Axiom 0.1.0 Beta 1",
+    "version": "0.1.0-beta.1"
+  },
+  "caseCount": 35,
+  "entryPointsPerCase": 2,
+  "cliPassed": 70,
+  "mcpPassed": 70,
+  "verificationIssues": [],
+  "passed": true,
+  "targetedXCTest": 18,
+  "scope": "Actual local Linux checkpoint. The18 methods include existing tail/moment and separate small-eigen tests; final Build57 full/native verification pending.",
+  "archive": {
+    "path": "Docs/Evidence/DistributionDensity-Shared-Validation.zip",
+    "bytes": 12177,
+    "sha256": "ba29dbdd000fa9367c58cbece729c0ebfa807f3e8850a3d7f6f3e48b6f4256e4"
+  }
+}

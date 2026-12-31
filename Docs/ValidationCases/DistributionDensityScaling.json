@@ -1,0 +1,575 @@
+{
+  "schemaVersion": 1,
+  "reference": "mpmath1.3.0; closed-form PDFs at1000 and1200 decimal digits on exact binary64 inputs. Neither Axiom nor its outputs are read.",
+  "sources": [
+    "https://www.itl.nist.gov/div898/handbook/eda/section3/eda3661.htm",
+    "https://www.itl.nist.gov/div898/handbook/eda/section3/eda3664.htm",
+    "https://www.itl.nist.gov/div898/handbook/eda/section3/eda3667.htm"
+  ],
+  "cases": [
+    {
+      "id": "normal-scaled-tail",
+      "arguments": {
+        "name": "normal",
+        "op": "pdf",
+        "mean": 0,
+        "sd": 1e-300,
+        "x": 4e-299
+      },
+      "expression": "normaldist(0,1e-300).pdf(4e-299)",
+      "referenceDecimal": "1.46327025083838076840170669634560905248297033219279744320354751628879436411271499486919396980260030558740647139873755377e-48",
+      "expected": "1.4632702508383808e-48",
+      "expectedBinary64Hex": "0x1.11bcb913704b8p-159",
+      "relativeTolerance": 3e-12,
+      "subnormalULPTolerance": 2
+    },
+    {
+      "id": "normal-scaled-left-tail",
+      "arguments": {
+        "name": "normal",
+        "op": "pdf",
+        "mean": 0,
+        "sd": 1e-300,
+        "x": -4e-299
+      },
+      "expression": "normaldist(0,1e-300).pdf(-4e-299)",
+      "referenceDecimal": "1.46327025083838076840170669634560905248297033219279744320354751628879436411271499486919396980260030558740647139873755377e-48",
+      "expected": "1.4632702508383808e-48",
+      "expectedBinary64Hex": "0x1.11bcb913704b8p-159",
+      "relativeTolerance": 3e-12,
+      "subnormalULPTolerance": 2
+    },
+    {
+      "id": "normal-other-scale-tail",
+      "arguments": {
+        "name": "normal",
+        "op": "pdf",
+        "mean": 0,
+        "sd": 1e-200,
+        "x": 3.9e-199
+      },
+      "expression": "normaldist(0,1e-200).pdf(3.9e-199)",
+      "referenceDecimal": "2.08908724942913430432973173279907410152314945877100520365746669914431581498484627620222423010008226344133813716637411586e-131",
+      "expected": "2.0890872494291342e-131",
+      "expectedBinary64Hex": "0x1.da825c644b91ep-435",
+      "relativeTolerance": 3e-12,
+      "subnormalULPTolerance": 2
+    },
+    {
+      "id": "normal-wide-center",
+      "arguments": {
+        "name": "normal",
+        "op": "pdf",
+        "mean": 0,
+        "sd": 1e+300,
+        "x": 0
+      },
+      "expression": "normaldist(0,1e+300).pdf(0)",
+      "referenceDecimal": "3.98942280401432656993577271792623174322046195359904177875058974699222046132336516552145001944520573642887908520779656268e-301",
+      "expected": "3.9894228040143265e-301",
+      "expectedBinary64Hex": "0x1.1194b2f793d21p-998",
+      "relativeTolerance": 3e-12,
+      "subnormalULPTolerance": 2
+    },
+    {
+      "id": "normal-overflowing-difference",
+      "arguments": {
+        "name": "normal",
+        "op": "pdf",
+        "mean": -1e+308,
+        "sd": 1e+308,
+        "x": 1e+308
+      },
+      "expression": "normaldist(-1e+308,1e+308).pdf(1e+308)",
+      "referenceDecimal": "5.39909665131880513577939436474330845484135195523417383896045546242974472751052689166152570806493736440185263672455502612e-310",
+      "expected": "5.3990966513188e-310",
+      "expectedBinary64Hex": "0x0.063637bf8a5e0p-1022",
+      "relativeTolerance": 3e-12,
+      "subnormalULPTolerance": 2
+    },
+    {
+      "id": "normal-true-underflow",
+      "arguments": {
+        "name": "normal",
+        "op": "pdf",
+        "mean": 0,
+        "sd": 1,
+        "x": 40
+      },
+      "expression": "normaldist(0,1).pdf(40)",
+      "referenceDecimal": "1.46327025083830317873709720033828095487241114637745438166406793779357935979904106732011363827125919155682594479481679977e-348",
+      "expected": "0.0",
+      "expectedBinary64Hex": "0x0.0p+0",
+      "relativeTolerance": 3e-12,
+      "subnormalULPTolerance": 2
+    },
+    {
+      "id": "normal-standard-center",
+      "arguments": {
+        "name": "normal",
+        "op": "pdf",
+        "mean": 0,
+        "sd": 1,
+        "x": 0
+      },
+      "expression": "normaldist(0,1).pdf(0)",
+      "referenceDecimal": "0.398942280401432677939946059934381868475858631164934657665925829670657925899301838501252333907306936430302558862635182686",
+      "expected": "0.3989422804014327",
+      "expectedBinary64Hex": "0x1.9884533d43651p-2",
+      "relativeTolerance": 3e-12,
+      "subnormalULPTolerance": 2
+    },
+    {
+      "id": "normal-standard-point",
+      "arguments": {
+        "name": "normal",
+        "op": "pdf",
+        "mean": 0,
+        "sd": 1,
+        "x": 2
+      },
+      "expression": "normaldist(0,1).pdf(2)",
+      "referenceDecimal": "0.0539909665131880519505642004107135817398145404468583074681177433946512274260931942074979708868342574780681627864459357934",
+      "expected": "0.05399096651318805",
+      "expectedBinary64Hex": "0x1.ba4b436e83ad4p-5",
+      "relativeTolerance": 3e-12,
+      "subnormalULPTolerance": 2
+    },
+    {
+      "id": "normal-small-center",
+      "arguments": {
+        "name": "normal",
+        "op": "pdf",
+        "mean": 0,
+        "sd": 1e-300,
+        "x": 0
+      },
+      "expression": "normaldist(0,1e-300).pdf(0)",
+      "referenceDecimal": "3.98942280401432667942814818407276911860294416030188664430014073173748825400851473454958676602637216268987095265730880901e+299",
+      "expected": "3.9894228040143264e+299",
+      "expectedBinary64Hex": "0x1.3100cf657142dp+995",
+      "relativeTolerance": 3e-12,
+      "subnormalULPTolerance": 2
+    },
+    {
+      "id": "cauchy-scaled-tail",
+      "arguments": {
+        "name": "t",
+        "op": "pdf",
+        "df": 1,
+        "shift": 0,
+        "scale": 1e-300,
+        "x": 1e-100
+      },
+      "expression": "tdist(1,0,1e-300).pdf(1e-100)",
+      "referenceDecimal": "3.18309886183790666787085495150945028518354444767021557459590410691420824658996523626386519258001334708433289320449701923e-101",
+      "expected": "3.183098861837907e-101",
+      "expectedBinary64Hex": "0x1.1d2c540e361b9p-334",
+      "relativeTolerance": 3e-12,
+      "subnormalULPTolerance": 2
+    },
+    {
+      "id": "student-three-scaled-tail",
+      "arguments": {
+        "name": "t",
+        "op": "pdf",
+        "df": 3,
+        "shift": 0,
+        "scale": 1e-200,
+        "x": 1e-100
+      },
+      "expression": "tdist(3,0,1e-200).pdf(1e-100)",
+      "referenceDecimal": "3.30797337253075185490170405926011642378154235250273385883984434803954658042290701165842083232219936592439958661823741887e-200",
+      "expected": "3.307973372530752e-200",
+      "expectedBinary64Hex": "0x1.441b85d631347p-663",
+      "relativeTolerance": 3e-12,
+      "subnormalULPTolerance": 2
+    },
+    {
+      "id": "student-quarter-scaled-tail",
+      "arguments": {
+        "name": "t",
+        "op": "pdf",
+        "df": 0.25,
+        "shift": 0,
+        "scale": 1e-300,
+        "x": 1e+50
+      },
+      "expression": "tdist(0.25,0,1e-300).pdf(1e+50)",
+      "referenceDecimal": "2.85661409140012996504348693446658815222932649241230903634820911462174556993928998292058882448047300319612389747345661348e-139",
+      "expected": "2.85661409140013e-139",
+      "expectedBinary64Hex": "0x1.b36e62e02a976p-461",
+      "relativeTolerance": 3e-12,
+      "subnormalULPTolerance": 2
+    },
+    {
+      "id": "student-standardization-overflow",
+      "arguments": {
+        "name": "t",
+        "op": "pdf",
+        "df": 1e-06,
+        "shift": 0,
+        "scale": 5e-324,
+        "x": 1
+      },
+      "expression": "tdist(1e-06,0,5e-324).pdf(1)",
+      "referenceDecimal": "0.000000499624120868984383786734930283438958946560257614907553681155541231758788207177595685322569966213916223110827813284760704",
+      "expected": "4.996241208689844e-07",
+      "expectedBinary64Hex": "0x1.0c3bd0f924491p-21",
+      "relativeTolerance": 3e-12,
+      "subnormalULPTolerance": 2
+    },
+    {
+      "id": "student-subnormal-degree-center",
+      "arguments": {
+        "name": "t",
+        "op": "pdf",
+        "df": 5e-324,
+        "shift": 0,
+        "scale": 1,
+        "x": 0
+      },
+      "expression": "tdist(5e-324,0,1).pdf(0)",
+      "referenceDecimal": "1.11137937474253874172135670713528004845626228073245389674179529148433780447693441881778462088114437510989779282448233686e-162",
+      "expected": "1.1113793747425387e-162",
+      "expectedBinary64Hex": "0x1.0000000000000p-538",
+      "relativeTolerance": 3e-12,
+      "subnormalULPTolerance": 2
+    },
+    {
+      "id": "student-overflowing-difference",
+      "arguments": {
+        "name": "t",
+        "op": "pdf",
+        "df": 1,
+        "shift": -1e+308,
+        "scale": 1e+308,
+        "x": 1e+308
+      },
+      "expression": "tdist(1,-1e+308,1e+308).pdf(1e+308)",
+      "referenceDecimal": "6.36619772367581336086046064906483354849914852967205755262117533924562973191681879285046914269322287091527250418977384426e-310",
+      "expected": "6.36619772367583e-310",
+      "expectedBinary64Hex": "0x0.07530fdc503b2p-1022",
+      "relativeTolerance": 3e-12,
+      "subnormalULPTolerance": 2
+    },
+    {
+      "id": "student-cauchy-control",
+      "arguments": {
+        "name": "t",
+        "op": "pdf",
+        "df": 1,
+        "shift": 0,
+        "scale": 1,
+        "x": 1
+      },
+      "expression": "tdist(1,0,1).pdf(1)",
+      "referenceDecimal": "0.159154943091895335768883763372514362034459645740456448747667344058896797634226535090113802766253085956072842726757958037",
+      "expected": "0.15915494309189535",
+      "expectedBinary64Hex": "0x1.45f306dc9c883p-3",
+      "relativeTolerance": 3e-12,
+      "subnormalULPTolerance": 2
+    },
+    {
+      "id": "student-normalizer-boundary",
+      "arguments": {
+        "name": "t",
+        "op": "pdf",
+        "df": 128,
+        "shift": 0,
+        "scale": 1,
+        "x": 2
+      },
+      "expression": "tdist(128,0,1).pdf(2)",
+      "referenceDecimal": "0.0547124701336360652267373811334652054688682809704208522988463411555926335823109951487283115416692605260339267678235444465",
+      "expected": "0.05471247013363607",
+      "expectedBinary64Hex": "0x1.c0345dbd08f59p-5",
+      "relativeTolerance": 3e-12,
+      "subnormalULPTolerance": 2
+    },
+    {
+      "id": "student-large-degree",
+      "arguments": {
+        "name": "t",
+        "op": "pdf",
+        "df": 1e+308,
+        "shift": 0,
+        "scale": 1,
+        "x": 1
+      },
+      "expression": "tdist(1e+308,0,1).pdf(1)",
+      "referenceDecimal": "0.241970724519143349797830192935560654828671970737435025487555084281100063570083294508311294693942404729137192456151872204",
+      "expected": "0.24197072451914334",
+      "expectedBinary64Hex": "0x1.ef8e58e331737p-3",
+      "relativeTolerance": 3e-12,
+      "subnormalULPTolerance": 2
+    },
+    {
+      "id": "exponential-scaled-tail",
+      "arguments": {
+        "name": "exponential",
+        "op": "pdf",
+        "rate": 1e+300,
+        "x": 8e-298
+      },
+      "expression": "exponentialdist(1e+300).pdf(8e-298)",
+      "referenceDecimal": "3.66787458417779059706423474493987078122414486241267587831447151187386839862686094306025593837756535476034560163601902026e-48",
+      "expected": "3.6678745841777906e-48",
+      "expectedBinary64Hex": "0x1.571425c7617aap-158",
+      "relativeTolerance": 3e-12,
+      "subnormalULPTolerance": 2
+    },
+    {
+      "id": "exponential-large-boundary",
+      "arguments": {
+        "name": "exponential",
+        "op": "pdf",
+        "rate": 1e+300,
+        "x": 0
+      },
+      "expression": "exponentialdist(1e+300).pdf(0)",
+      "referenceDecimal": "1.00000000000000005250476025520442024870446858110815915491585411551180245798890819578637137508044786404370444383288387818e+300",
+      "expected": "1e+300",
+      "expectedBinary64Hex": "0x1.7e43c8800759cp+996",
+      "relativeTolerance": 3e-12,
+      "subnormalULPTolerance": 2
+    },
+    {
+      "id": "exponential-true-underflow",
+      "arguments": {
+        "name": "exponential",
+        "op": "pdf",
+        "rate": 1e-300,
+        "x": 8e+302
+      },
+      "expression": "exponentialdist(1e-300).pdf(8e+302)",
+      "referenceDecimal": "3.66787458417738989613219697996725517945778923005549697336948860954093572175188976225565573105448417778767371053373962739e-648",
+      "expected": "0.0",
+      "expectedBinary64Hex": "0x0.0p+0",
+      "relativeTolerance": 3e-12,
+      "subnormalULPTolerance": 2
+    },
+    {
+      "id": "exponential-small-boundary",
+      "arguments": {
+        "name": "exponential",
+        "op": "pdf",
+        "rate": 1e-300,
+        "x": 0
+      },
+      "expression": "exponentialdist(1e-300).pdf(0)",
+      "referenceDecimal": "1.00000000000000002505909183520875968569614680770370524992534231990046604318405148467630281218195010089496230627027825415e-300",
+      "expected": "1e-300",
+      "expectedBinary64Hex": "0x1.56e1fc2f8f359p-997",
+      "relativeTolerance": 3e-12,
+      "subnormalULPTolerance": 2
+    },
+    {
+      "id": "exponential-outside-support",
+      "arguments": {
+        "name": "exponential",
+        "op": "pdf",
+        "rate": 3,
+        "x": -1
+      },
+      "expression": "exponentialdist(3).pdf(-1)",
+      "referenceDecimal": "0.0",
+      "expected": "0.0",
+      "expectedBinary64Hex": "0x0.0p+0",
+      "relativeTolerance": 3e-12,
+      "subnormalULPTolerance": 2
+    },
+    {
+      "id": "gamma-underflowing-ratio",
+      "arguments": {
+        "name": "gamma",
+        "op": "pdf",
+        "shape": 0.5,
+        "scale": 1e+300,
+        "x": 1e-300
+      },
+      "expression": "gammadist(0.5,1e+300).pdf(1e-300)",
+      "referenceDecimal": "0.564189583547756265067720746935784533865414714109179485752221076803415730569808103455153038850923730333427552693047154876",
+      "expected": "0.5641895835477563",
+      "expectedBinary64Hex": "0x1.20dd750429b6dp-1",
+      "relativeTolerance": 3e-12,
+      "subnormalULPTolerance": 2
+    },
+    {
+      "id": "gamma-exponential-small-ratio",
+      "arguments": {
+        "name": "gamma",
+        "op": "pdf",
+        "shape": 1,
+        "scale": 1e+300,
+        "x": 1e-300
+      },
+      "expression": "gammadist(1,1e+300).pdf(1e-300)",
+      "referenceDecimal": "9.99999999999999947495239744795582508045380875385433426627198635022810357637430921213883170019883845107659584456803214051e-301",
+      "expected": "1e-300",
+      "expectedBinary64Hex": "0x1.56e1fc2f8f359p-997",
+      "relativeTolerance": 3e-12,
+      "subnormalULPTolerance": 2
+    },
+    {
+      "id": "gamma-wide-control",
+      "arguments": {
+        "name": "gamma",
+        "op": "pdf",
+        "shape": 2,
+        "scale": 1e+300,
+        "x": 1e+300
+      },
+      "expression": "gammadist(2,1e+300).pdf(1e+300)",
+      "referenceDecimal": "3.67879441171442302280101908636304426806293407223992052340843112787548783926455977422509187010488336677280589730227988325e-301",
+      "expected": "3.6787944117144232e-301",
+      "expectedBinary64Hex": "0x1.f88edd4ae42fdp-999",
+      "relativeTolerance": 3e-12,
+      "subnormalULPTolerance": 2
+    },
+    {
+      "id": "gamma-true-tail-underflow",
+      "arguments": {
+        "name": "gamma",
+        "op": "pdf",
+        "shape": 2,
+        "scale": 1e-300,
+        "x": 1e+300
+      },
+      "expression": "gammadist(2,1e-300).pdf(1e+300)",
+      "referenceDecimal": "1.73974299823655666797263177958778143755672635327809097833715774061283388988973821453591037655196564151014105727315008999e-434294481903251839570631265867060371534312109712049071995538087946879919587862909388581313254833934245999884130333213065473897182593103584152183437705180086334810492078324546520013706142259529742636670979398789744652687516798097938122895544674677169266330453790616954855181302156446376297034652169941585906336339771301496947767455464786326426087967078426087112285622677903800697944042518415031334322273642333890228421369235259224037274277411323031468346858215777544953690987119957992807559243259378388172161979659331993011143868812947949340834826640699400124584338123170369544704934761457644743694269",
+      "expected": "0.0",
+      "expectedBinary64Hex": "0x0.0p+0",
+      "relativeTolerance": 3e-12,
+      "subnormalULPTolerance": 2
+    },
+    {
+      "id": "gamma-half-control",
+      "arguments": {
+        "name": "gamma",
+        "op": "pdf",
+        "shape": 0.5,
+        "scale": 1,
+        "x": 1
+      },
+      "expression": "gammadist(0.5,1).pdf(1)",
+      "referenceDecimal": "0.207553748710297351670134124720668682684453514969634759265374348866085807932170789088746521402834521457093767270028702464",
+      "expected": "0.20755374871029736",
+      "expectedBinary64Hex": "0x1.a911f096fbc26p-3",
+      "relativeTolerance": 3e-12,
+      "subnormalULPTolerance": 2
+    },
+    {
+      "id": "gamma-exponential-boundary",
+      "arguments": {
+        "name": "gamma",
+        "op": "pdf",
+        "shape": 1,
+        "scale": 1,
+        "x": 0
+      },
+      "expression": "gammadist(1,1).pdf(0)",
+      "referenceDecimal": "1.0",
+      "expected": "1.0",
+      "expectedBinary64Hex": "0x1.0000000000000p+0",
+      "relativeTolerance": 3e-12,
+      "subnormalULPTolerance": 2
+    },
+    {
+      "id": "f-true-underflow",
+      "arguments": {
+        "name": "f",
+        "op": "pdf",
+        "df1": 2,
+        "df2": 2,
+        "x": 1e+200
+      },
+      "expression": "fdist(2,2).pdf(1e+200)",
+      "referenceDecimal": "1.00000000000000006053375557497927942930266645759105863783928269314538541068558970622955946766625050647481622216674760576e-400",
+      "expected": "0.0",
+      "expectedBinary64Hex": "0x0.0p+0",
+      "relativeTolerance": 3e-12,
+      "subnormalULPTolerance": 2
+    },
+    {
+      "id": "f-representable-tail",
+      "arguments": {
+        "name": "f",
+        "op": "pdf",
+        "df1": 1,
+        "df2": 1,
+        "x": 1e+200
+      },
+      "expression": "fdist(1,1).pdf(1e+200)",
+      "referenceDecimal": "3.18309886183790685989137162256822471218457699385801405723477959431390579197840886357600710879610585068859020278206690367e-301",
+      "expected": "3.183098861837907e-301",
+      "expectedBinary64Hex": "0x1.b49266db89b9ep-999",
+      "relativeTolerance": 3e-12,
+      "subnormalULPTolerance": 2
+    },
+    {
+      "id": "f-overflowing-ratio",
+      "arguments": {
+        "name": "f",
+        "op": "pdf",
+        "df1": 1e+300,
+        "df2": 1,
+        "x": 1e+100
+      },
+      "expression": "fdist(1e+300,1).pdf(1e+100)",
+      "referenceDecimal": "3.98942280401432668423442593479443872556430418810905621729751962319766295241422474234878778293009493850785352144036231369e-151",
+      "expected": "3.9894228040143264e-151",
+      "expectedBinary64Hex": "0x1.4e4f1043a39ecp-500",
+      "relativeTolerance": 3e-12,
+      "subnormalULPTolerance": 2
+    },
+    {
+      "id": "f-underflowing-ratio",
+      "arguments": {
+        "name": "f",
+        "op": "pdf",
+        "df1": 1,
+        "df2": 1e+300,
+        "x": 1e-100
+      },
+      "expression": "fdist(1,1e+300).pdf(1e-100)",
+      "referenceDecimal": "39894228040143267395213901153070882793729530137147.2365497152873970263431529488183590347955107007966804181672197954190042",
+      "expected": "3.989422804014327e+49",
+      "expectedBinary64Hex": "0x1.b4bf70e3d02e3p+164",
+      "relativeTolerance": 3e-12,
+      "subnormalULPTolerance": 2
+    },
+    {
+      "id": "f-control",
+      "arguments": {
+        "name": "f",
+        "op": "pdf",
+        "df1": 2,
+        "df2": 2,
+        "x": 1
+      },
+      "expression": "fdist(2,2).pdf(1)",
+      "referenceDecimal": "0.25",
+      "expected": "0.25",
+      "expectedBinary64Hex": "0x1.0000000000000p-2",
+      "relativeTolerance": 3e-12,
+      "subnormalULPTolerance": 2
+    },
+    {
+      "id": "f-outside-support",
+      "arguments": {
+        "name": "f",
+        "op": "pdf",
+        "df1": 3,
+        "df2": 7,
+        "x": -1
+      },
+      "expression": "fdist(3,7).pdf(-1)",
+      "referenceDecimal": "0.0",
+      "expected": "0.0",
+      "expectedBinary64Hex": "0x0.0p+0",
+      "relativeTolerance": 3e-12,
+      "subnormalULPTolerance": 2
+    }
+  ]
+}

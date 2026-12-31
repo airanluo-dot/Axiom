@@ -66,13 +66,13 @@ public enum Distribution: Codable, Sendable, Equatable {
         switch self {
         case .normal(let mean, let sd):
             let z = standardized(x, location: mean, scale: sd)
-            return exp(-0.5 * z * z) / sqrt(2 * .pi) / sd
+            return exp(-0.5 * z * z - 0.5 * log(2 * .pi) - log(sd))
         case .studentT(let nu):
-            let logarithm = x == 0 ? -Double.infinity : 2 * log(abs(x)) - log(nu)
-            let power = logarithm > 0 ? logarithm + log1p(exp(-logarithm)) : log1p(exp(logarithm))
-            let normalization = SpecialFunctions.studentTLogNormalizer(nu)
-            return exp(normalization - (nu / 2 + 0.5) * power)
-        case .studentTLocationScale(let degrees, let location, let scale): return try Distribution.studentT(degreesOfFreedom: degrees).pdf(standardized(x, location: location, scale: scale)) / scale
+            return exp(studentLogDensity(logMagnitude: x == 0 ? -.infinity : log(abs(x)), degrees: nu))
+        case .studentTLocationScale(let degrees, let location, let scale):
+            let logScale = log(scale)
+            let logMagnitude = absoluteDifferenceLog(x, location) - logScale
+            return exp(studentLogDensity(logMagnitude: logMagnitude, degrees: degrees) - logScale)
         case .chiSquared(let nu): return try Distribution.gamma(shape: nu / 2, scale: 2).pdf(x)
         case .uniform(let a, let b): return x >= a && x <= b ? 1 / (b - a) : 0
         case .binomial(let n, let p):
@@ -87,14 +87,19 @@ public enum Distribution: Codable, Sendable, Equatable {
             guard x >= 0, x.rounded(.down) == x else { return 0 }
             if p == 0 { return 0 }
             return p == 1 ? (x == 0 ? 1 : 0) : exp(log(p) + x * log1p(-p))
-        case .exponential(let rate): return x < 0 ? 0 : rate * exp(-rate * x)
+        case .exponential(let rate):
+            if x < 0 { return 0 }
+            if x == 0 { return rate }
+            return exp(log(rate) - rate * x)
         case .gamma(let shape, let scale):
             if x < 0 { return 0 }
             if x == 0 {
                 if shape < 1 { throw NumericsError.invalidArgument("This gamma density is unbounded at zero.") }
                 return shape == 1 ? 1 / scale : 0
             }
-            return exp((shape - 1) * log(x / scale) - x / scale - SpecialFunctions.logGamma(shape) - log(scale))
+            let scaled = x / scale
+            if scaled == .infinity { return 0 }
+            return exp((shape - 1) * (log(x) - log(scale)) - scaled - SpecialFunctions.logGamma(shape) - log(scale))
         case .beta(let a, let b):
             if x < 0 || x > 1 { return 0 }
             if x == 0 {
@@ -112,11 +117,40 @@ public enum Distribution: Codable, Sendable, Equatable {
                 if d1 < 2 { throw NumericsError.invalidArgument("This F density is unbounded at zero.") }
                 return d1 == 2 ? 1 : 0
             }
-            return exp(d1 / 2 * log(d1 / d2) + (d1 / 2 - 1) * log(x) - (d1 + d2) / 2 * log1p(d1 * x / d2) - SpecialFunctions.logBeta(d1 / 2, d2 / 2))
+            let logRatio = log(d1) + log(x) - log(d2)
+            // Rewrite the beta-density ratio before multiplying large shapes;
+            // neither d1*x/d2 nor cancellation of a*logRatio is required.
+            return exp(-weightedLogOnePlusExp(d1 / 2, -logRatio)
+                       - weightedLogOnePlusExp(d2 / 2, logRatio)
+                       - log(x) - SpecialFunctions.logBeta(d1 / 2, d2 / 2))
         case .discrete(let values, let weights):
             let total = weights.reduce(0, +)
             return zip(values, weights).filter { $0.0 == x }.reduce(0) { $0 + $1.1 } / total
         }
+    }
+
+    /// Log(abs(x-y)) without losing a finite logarithm when the subtraction
+    /// overflows. Inputs are validated finite before density evaluation.
+    private func absoluteDifferenceLog(_ x: Double, _ y: Double) -> Double {
+        let difference = x - y
+        if difference.isFinite { return difference == 0 ? -.infinity : log(abs(difference)) }
+        let scale = max(abs(x), abs(y))
+        return log(scale) + log(abs(x / scale - y / scale))
+    }
+
+    /// Compute weight*log(1+exp(t)) before any intermediate underflow. Below
+    /// the normal exponent range, replacing log1p(exp(t)) by exp(t) has a
+    /// relative correction smaller than the least normal binary64 value.
+    private func weightedLogOnePlusExp(_ weight: Double, _ t: Double) -> Double {
+        if t < log(Double.leastNormalMagnitude) { return exp(log(weight) + t) }
+        let power = t > 0 ? t + log1p(exp(-t)) : log1p(exp(t))
+        return weight * power
+    }
+
+    private func studentLogDensity(logMagnitude: Double, degrees: Double) -> Double {
+        let logarithm = 2 * logMagnitude - log(degrees)
+        return SpecialFunctions.studentTLogNormalizer(degrees)
+            - weightedLogOnePlusExp(degrees / 2 + 0.5, logarithm)
     }
 
     public func cdf(_ x: Double) throws -> Double {
@@ -558,6 +592,12 @@ public enum SpecialFunctions {
     }
     static func studentTLogNormalizer(_ degrees: Double) -> Double {
         if degrees >= 128 { return -0.5 * log(2 * .pi) - halfBetaCorrection(degrees / 2) }
+        if degrees < 1 {
+            // Gamma(z)=Gamma(1+z)/z keeps degrees/2 out of the denominator
+            // when the positive degree itself is a representable subnormal.
+            return logGamma(0.5 + degrees / 2) - logGamma(1 + degrees / 2)
+                + 0.5 * log(degrees) - log(2) - 0.5 * log(.pi)
+        }
         return -logBeta(degrees / 2, 0.5) - 0.5 * log(degrees)
     }
 

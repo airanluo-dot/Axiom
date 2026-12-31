@@ -1,0 +1,3216 @@
+{
+  "schemaVersion": 1,
+  "recordedAt": "2026-12-31T03:13:44.648291+00:00",
+  "sourceCommit": "f1c87b919cbf66756421bf8e1ea7726c571b7639",
+  "sourceFingerprint": "d6cfb9e0ebd453606f591d47decc8cd9a682efc60ea08f6501cb8d941377b6bb",
+  "worktreeChanges": [
+    "M Sources/AxiomNumerics/Distributions.swift",
+    "?? Docs/ValidationCases/DistributionDensityScaling.json",
+    "?? Tests/AxiomNumericsTests/DistributionDensityScalingTests.swift",
+    "?? script/generate_distribution_density_reference.py",
+    "?? script/test_distribution_density_reference.py"
+  ],
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "fixture": "Docs/ValidationCases/DistributionDensityScaling.json",
+  "fixtureSHA256": "45e93600e75fe0abad6fb304031fbe7faee3e441220f178090089bb5ddc6a39c",
+  "binaryDirectory": "/workspace/scratch/089b88c9dc40/Axiom/.build/x86_64-unknown-linux-gnu/debug",
+  "binarySHA256": {
+    "axiom": "89a467661aaa614e9e3883f238e89a47e3e087a740c48e87f854ba470298b144",
+    "axiom-mcp": "282ac360ec7a92d8cc20e72bef30c19001873c43942f38ab0be5ea68a96a91f8"
+  },
+  "baselineOnly": true,
+  "caseCount": 35,
+  "entryPointsPerCase": 2,
+  "results": [
+    {
+      "id": "normal-scaled-tail-structured",
+      "request": {
+        "operation": "distribution",
+        "arguments": {
+          "name": "normal",
+          "op": "pdf",
+          "mean": 0,
+          "sd": 1e-300,
+          "x": 4e-299
+        }
+      },
+      "expected": "1.4632702508383808e-48",
+      "cli": {
+        "ok": true,
+        "result": 0
+      },
+      "mcp": {
+        "id": "0",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "0",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "result": 0
+          }
+        }
+      },
+      "cliPassed": false,
+      "mcpPassed": false,
+      "cliIssues": [
+        "Representable positive density was lost"
+      ],
+      "mcpIssues": [
+        "Representable positive density was lost"
+      ]
+    },
+    {
+      "id": "normal-scaled-tail-expression",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "normaldist(0,1e-300).pdf(4e-299)"
+        }
+      },
+      "expected": "1.4632702508383808e-48",
+      "cli": {
+        "ok": true,
+        "result": {
+          "exact": false,
+          "text": "0",
+          "value": {
+            "real": {
+              "_0": 0
+            }
+          }
+        }
+      },
+      "mcp": {
+        "id": "1",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"exact\":false,\"text\":\"0\",\"value\":{\"real\":{\"_0\":0}}}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "exact": false,
+            "text": "0",
+            "value": {
+              "real": {
+                "_0": 0
+              }
+            }
+          }
+        }
+      },
+      "cliPassed": false,
+      "mcpPassed": false,
+      "cliIssues": [
+        "Representable positive density was lost"
+      ],
+      "mcpIssues": [
+        "Representable positive density was lost"
+      ]
+    },
+    {
+      "id": "normal-scaled-left-tail-structured",
+      "request": {
+        "operation": "distribution",
+        "arguments": {
+          "name": "normal",
+          "op": "pdf",
+          "mean": 0,
+          "sd": 1e-300,
+          "x": -4e-299
+        }
+      },
+      "expected": "1.4632702508383808e-48",
+      "cli": {
+        "ok": true,
+        "result": 0
+      },
+      "mcp": {
+        "id": "2",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "0",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "result": 0
+          }
+        }
+      },
+      "cliPassed": false,
+      "mcpPassed": false,
+      "cliIssues": [
+        "Representable positive density was lost"
+      ],
+      "mcpIssues": [
+        "Representable positive density was lost"
+      ]
+    },
+    {
+      "id": "normal-scaled-left-tail-expression",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "normaldist(0,1e-300).pdf(-4e-299)"
+        }
+      },
+      "expected": "1.4632702508383808e-48",
+      "cli": {
+        "ok": true,
+        "result": {
+          "exact": false,
+          "text": "0",
+          "value": {
+            "real": {
+              "_0": 0
+            }
+          }
+        }
+      },
+      "mcp": {
+        "id": "3",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"exact\":false,\"text\":\"0\",\"value\":{\"real\":{\"_0\":0}}}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "exact": false,
+            "text": "0",
+            "value": {
+              "real": {
+                "_0": 0
+              }
+            }
+          }
+        }
+      },
+      "cliPassed": false,
+      "mcpPassed": false,
+      "cliIssues": [
+        "Representable positive density was lost"
+      ],
+      "mcpIssues": [
+        "Representable positive density was lost"
+      ]
+    },
+    {
+      "id": "normal-other-scale-tail-structured",
+      "request": {
+        "operation": "distribution",
+        "arguments": {
+          "name": "normal",
+          "op": "pdf",
+          "mean": 0,
+          "sd": 1e-200,
+          "x": 3.9e-199
+        }
+      },
+      "expected": "2.0890872494291342e-131",
+      "cli": {
+        "ok": true,
+        "result": 0
+      },
+      "mcp": {
+        "id": "4",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "0",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "result": 0
+          }
+        }
+      },
+      "cliPassed": false,
+      "mcpPassed": false,
+      "cliIssues": [
+        "Representable positive density was lost"
+      ],
+      "mcpIssues": [
+        "Representable positive density was lost"
+      ]
+    },
+    {
+      "id": "normal-other-scale-tail-expression",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "normaldist(0,1e-200).pdf(3.9e-199)"
+        }
+      },
+      "expected": "2.0890872494291342e-131",
+      "cli": {
+        "ok": true,
+        "result": {
+          "exact": false,
+          "text": "0",
+          "value": {
+            "real": {
+              "_0": 0
+            }
+          }
+        }
+      },
+      "mcp": {
+        "id": "5",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"exact\":false,\"text\":\"0\",\"value\":{\"real\":{\"_0\":0}}}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "exact": false,
+            "text": "0",
+            "value": {
+              "real": {
+                "_0": 0
+              }
+            }
+          }
+        }
+      },
+      "cliPassed": false,
+      "mcpPassed": false,
+      "cliIssues": [
+        "Representable positive density was lost"
+      ],
+      "mcpIssues": [
+        "Representable positive density was lost"
+      ]
+    },
+    {
+      "id": "normal-wide-center-structured",
+      "request": {
+        "operation": "distribution",
+        "arguments": {
+          "name": "normal",
+          "op": "pdf",
+          "mean": 0,
+          "sd": 1e+300,
+          "x": 0
+        }
+      },
+      "expected": "3.9894228040143265e-301",
+      "cli": {
+        "ok": true,
+        "result": 3.9894228040143265e-301
+      },
+      "mcp": {
+        "id": "6",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "3.9894228040143265e-301",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "result": 3.9894228040143265e-301
+          }
+        }
+      },
+      "cliPassed": true,
+      "mcpPassed": true,
+      "cliIssues": [],
+      "mcpIssues": []
+    },
+    {
+      "id": "normal-wide-center-expression",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "normaldist(0,1e+300).pdf(0)"
+        }
+      },
+      "expected": "3.9894228040143265e-301",
+      "cli": {
+        "ok": true,
+        "result": {
+          "exact": false,
+          "text": "3.98942280401433E-301",
+          "value": {
+            "real": {
+              "_0": 3.9894228040143265e-301
+            }
+          }
+        }
+      },
+      "mcp": {
+        "id": "7",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"exact\":false,\"text\":\"3.98942280401433E-301\",\"value\":{\"real\":{\"_0\":3.9894228040143265e-301}}}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "exact": false,
+            "text": "3.98942280401433E-301",
+            "value": {
+              "real": {
+                "_0": 3.9894228040143265e-301
+              }
+            }
+          }
+        }
+      },
+      "cliPassed": true,
+      "mcpPassed": true,
+      "cliIssues": [],
+      "mcpIssues": []
+    },
+    {
+      "id": "normal-overflowing-difference-structured",
+      "request": {
+        "operation": "distribution",
+        "arguments": {
+          "name": "normal",
+          "op": "pdf",
+          "mean": -1e+308,
+          "sd": 1e+308,
+          "x": 1e+308
+        }
+      },
+      "expected": "5.3990966513188e-310",
+      "cli": {
+        "ok": true,
+        "result": 5.3990966513188e-310
+      },
+      "mcp": {
+        "id": "8",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "5.3990966513188e-310",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "result": 5.3990966513188e-310
+          }
+        }
+      },
+      "cliPassed": true,
+      "mcpPassed": true,
+      "cliIssues": [],
+      "mcpIssues": []
+    },
+    {
+      "id": "normal-overflowing-difference-expression",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "normaldist(-1e+308,1e+308).pdf(1e+308)"
+        }
+      },
+      "expected": "5.3990966513188e-310",
+      "cli": {
+        "ok": true,
+        "result": {
+          "exact": false,
+          "text": "5.3990966513188E-310",
+          "value": {
+            "real": {
+              "_0": 5.3990966513188e-310
+            }
+          }
+        }
+      },
+      "mcp": {
+        "id": "9",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"exact\":false,\"text\":\"5.3990966513188E-310\",\"value\":{\"real\":{\"_0\":5.3990966513188e-310}}}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "exact": false,
+            "text": "5.3990966513188E-310",
+            "value": {
+              "real": {
+                "_0": 5.3990966513188e-310
+              }
+            }
+          }
+        }
+      },
+      "cliPassed": true,
+      "mcpPassed": true,
+      "cliIssues": [],
+      "mcpIssues": []
+    },
+    {
+      "id": "normal-true-underflow-structured",
+      "request": {
+        "operation": "distribution",
+        "arguments": {
+          "name": "normal",
+          "op": "pdf",
+          "mean": 0,
+          "sd": 1,
+          "x": 40
+        }
+      },
+      "expected": "0.0",
+      "cli": {
+        "ok": true,
+        "result": 0
+      },
+      "mcp": {
+        "id": "10",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "0",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "result": 0
+          }
+        }
+      },
+      "cliPassed": true,
+      "mcpPassed": true,
+      "cliIssues": [],
+      "mcpIssues": []
+    },
+    {
+      "id": "normal-true-underflow-expression",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "normaldist(0,1).pdf(40)"
+        }
+      },
+      "expected": "0.0",
+      "cli": {
+        "ok": true,
+        "result": {
+          "exact": false,
+          "text": "0",
+          "value": {
+            "real": {
+              "_0": 0
+            }
+          }
+        }
+      },
+      "mcp": {
+        "id": "11",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"exact\":false,\"text\":\"0\",\"value\":{\"real\":{\"_0\":0}}}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "exact": false,
+            "text": "0",
+            "value": {
+              "real": {
+                "_0": 0
+              }
+            }
+          }
+        }
+      },
+      "cliPassed": true,
+      "mcpPassed": true,
+      "cliIssues": [],
+      "mcpIssues": []
+    },
+    {
+      "id": "normal-standard-center-structured",
+      "request": {
+        "operation": "distribution",
+        "arguments": {
+          "name": "normal",
+          "op": "pdf",
+          "mean": 0,
+          "sd": 1,
+          "x": 0
+        }
+      },
+      "expected": "0.3989422804014327",
+      "cli": {
+        "ok": true,
+        "result": 0.3989422804014327
+      },
+      "mcp": {
+        "id": "12",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "0.3989422804014327",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "result": 0.3989422804014327
+          }
+        }
+      },
+      "cliPassed": true,
+      "mcpPassed": true,
+      "cliIssues": [],
+      "mcpIssues": []
+    },
+    {
+      "id": "normal-standard-center-expression",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "normaldist(0,1).pdf(0)"
+        }
+      },
+      "expected": "0.3989422804014327",
+      "cli": {
+        "ok": true,
+        "result": {
+          "exact": false,
+          "text": "0.398942280401433",
+          "value": {
+            "real": {
+              "_0": 0.3989422804014327
+            }
+          }
+        }
+      },
+      "mcp": {
+        "id": "13",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"exact\":false,\"text\":\"0.398942280401433\",\"value\":{\"real\":{\"_0\":0.3989422804014327}}}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "exact": false,
+            "text": "0.398942280401433",
+            "value": {
+              "real": {
+                "_0": 0.3989422804014327
+              }
+            }
+          }
+        }
+      },
+      "cliPassed": true,
+      "mcpPassed": true,
+      "cliIssues": [],
+      "mcpIssues": []
+    },
+    {
+      "id": "normal-standard-point-structured",
+      "request": {
+        "operation": "distribution",
+        "arguments": {
+          "name": "normal",
+          "op": "pdf",
+          "mean": 0,
+          "sd": 1,
+          "x": 2
+        }
+      },
+      "expected": "0.05399096651318805",
+      "cli": {
+        "ok": true,
+        "result": 0.05399096651318806
+      },
+      "mcp": {
+        "id": "14",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "0.05399096651318806",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "result": 0.05399096651318806
+          }
+        }
+      },
+      "cliPassed": true,
+      "mcpPassed": true,
+      "cliIssues": [],
+      "mcpIssues": []
+    },
+    {
+      "id": "normal-standard-point-expression",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "normaldist(0,1).pdf(2)"
+        }
+      },
+      "expected": "0.05399096651318805",
+      "cli": {
+        "ok": true,
+        "result": {
+          "exact": false,
+          "text": "0.0539909665131881",
+          "value": {
+            "real": {
+              "_0": 0.05399096651318806
+            }
+          }
+        }
+      },
+      "mcp": {
+        "id": "15",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"exact\":false,\"text\":\"0.0539909665131881\",\"value\":{\"real\":{\"_0\":0.05399096651318806}}}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "exact": false,
+            "text": "0.0539909665131881",
+            "value": {
+              "real": {
+                "_0": 0.05399096651318806
+              }
+            }
+          }
+        }
+      },
+      "cliPassed": true,
+      "mcpPassed": true,
+      "cliIssues": [],
+      "mcpIssues": []
+    },
+    {
+      "id": "normal-small-center-structured",
+      "request": {
+        "operation": "distribution",
+        "arguments": {
+          "name": "normal",
+          "op": "pdf",
+          "mean": 0,
+          "sd": 1e-300,
+          "x": 0
+        }
+      },
+      "expected": "3.9894228040143264e+299",
+      "cli": {
+        "ok": true,
+        "result": 3.989422804014327e+299
+      },
+      "mcp": {
+        "id": "16",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "3.989422804014327e+299",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "result": 3.989422804014327e+299
+          }
+        }
+      },
+      "cliPassed": true,
+      "mcpPassed": true,
+      "cliIssues": [],
+      "mcpIssues": []
+    },
+    {
+      "id": "normal-small-center-expression",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "normaldist(0,1e-300).pdf(0)"
+        }
+      },
+      "expected": "3.9894228040143264e+299",
+      "cli": {
+        "ok": true,
+        "result": {
+          "exact": false,
+          "text": "3.98942280401433E+299",
+          "value": {
+            "real": {
+              "_0": 3.989422804014327e+299
+            }
+          }
+        }
+      },
+      "mcp": {
+        "id": "17",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"exact\":false,\"text\":\"3.98942280401433E+299\",\"value\":{\"real\":{\"_0\":3.989422804014327e+299}}}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "exact": false,
+            "text": "3.98942280401433E+299",
+            "value": {
+              "real": {
+                "_0": 3.989422804014327e+299
+              }
+            }
+          }
+        }
+      },
+      "cliPassed": true,
+      "mcpPassed": true,
+      "cliIssues": [],
+      "mcpIssues": []
+    },
+    {
+      "id": "cauchy-scaled-tail-structured",
+      "request": {
+        "operation": "distribution",
+        "arguments": {
+          "name": "t",
+          "op": "pdf",
+          "df": 1,
+          "shift": 0,
+          "scale": 1e-300,
+          "x": 1e-100
+        }
+      },
+      "expected": "3.183098861837907e-101",
+      "cli": {
+        "ok": true,
+        "result": 0
+      },
+      "mcp": {
+        "id": "18",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "0",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "result": 0
+          }
+        }
+      },
+      "cliPassed": false,
+      "mcpPassed": false,
+      "cliIssues": [
+        "Representable positive density was lost"
+      ],
+      "mcpIssues": [
+        "Representable positive density was lost"
+      ]
+    },
+    {
+      "id": "cauchy-scaled-tail-expression",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "tdist(1,0,1e-300).pdf(1e-100)"
+        }
+      },
+      "expected": "3.183098861837907e-101",
+      "cli": {
+        "ok": true,
+        "result": {
+          "exact": false,
+          "text": "0",
+          "value": {
+            "real": {
+              "_0": 0
+            }
+          }
+        }
+      },
+      "mcp": {
+        "id": "19",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"exact\":false,\"text\":\"0\",\"value\":{\"real\":{\"_0\":0}}}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "exact": false,
+            "text": "0",
+            "value": {
+              "real": {
+                "_0": 0
+              }
+            }
+          }
+        }
+      },
+      "cliPassed": false,
+      "mcpPassed": false,
+      "cliIssues": [
+        "Representable positive density was lost"
+      ],
+      "mcpIssues": [
+        "Representable positive density was lost"
+      ]
+    },
+    {
+      "id": "student-three-scaled-tail-structured",
+      "request": {
+        "operation": "distribution",
+        "arguments": {
+          "name": "t",
+          "op": "pdf",
+          "df": 3,
+          "shift": 0,
+          "scale": 1e-200,
+          "x": 1e-100
+        }
+      },
+      "expected": "3.307973372530752e-200",
+      "cli": {
+        "ok": true,
+        "result": 0
+      },
+      "mcp": {
+        "id": "20",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "0",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "result": 0
+          }
+        }
+      },
+      "cliPassed": false,
+      "mcpPassed": false,
+      "cliIssues": [
+        "Representable positive density was lost"
+      ],
+      "mcpIssues": [
+        "Representable positive density was lost"
+      ]
+    },
+    {
+      "id": "student-three-scaled-tail-expression",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "tdist(3,0,1e-200).pdf(1e-100)"
+        }
+      },
+      "expected": "3.307973372530752e-200",
+      "cli": {
+        "ok": true,
+        "result": {
+          "exact": false,
+          "text": "0",
+          "value": {
+            "real": {
+              "_0": 0
+            }
+          }
+        }
+      },
+      "mcp": {
+        "id": "21",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"exact\":false,\"text\":\"0\",\"value\":{\"real\":{\"_0\":0}}}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "exact": false,
+            "text": "0",
+            "value": {
+              "real": {
+                "_0": 0
+              }
+            }
+          }
+        }
+      },
+      "cliPassed": false,
+      "mcpPassed": false,
+      "cliIssues": [
+        "Representable positive density was lost"
+      ],
+      "mcpIssues": [
+        "Representable positive density was lost"
+      ]
+    },
+    {
+      "id": "student-quarter-scaled-tail-structured",
+      "request": {
+        "operation": "distribution",
+        "arguments": {
+          "name": "t",
+          "op": "pdf",
+          "df": 0.25,
+          "shift": 0,
+          "scale": 1e-300,
+          "x": 1e+50
+        }
+      },
+      "expected": "2.85661409140013e-139",
+      "cli": {
+        "ok": true,
+        "result": 0
+      },
+      "mcp": {
+        "id": "22",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "0",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "result": 0
+          }
+        }
+      },
+      "cliPassed": false,
+      "mcpPassed": false,
+      "cliIssues": [
+        "Representable positive density was lost"
+      ],
+      "mcpIssues": [
+        "Representable positive density was lost"
+      ]
+    },
+    {
+      "id": "student-quarter-scaled-tail-expression",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "tdist(0.25,0,1e-300).pdf(1e+50)"
+        }
+      },
+      "expected": "2.85661409140013e-139",
+      "cli": {
+        "ok": true,
+        "result": {
+          "exact": false,
+          "text": "0",
+          "value": {
+            "real": {
+              "_0": 0
+            }
+          }
+        }
+      },
+      "mcp": {
+        "id": "23",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"exact\":false,\"text\":\"0\",\"value\":{\"real\":{\"_0\":0}}}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "exact": false,
+            "text": "0",
+            "value": {
+              "real": {
+                "_0": 0
+              }
+            }
+          }
+        }
+      },
+      "cliPassed": false,
+      "mcpPassed": false,
+      "cliIssues": [
+        "Representable positive density was lost"
+      ],
+      "mcpIssues": [
+        "Representable positive density was lost"
+      ]
+    },
+    {
+      "id": "student-standardization-overflow-structured",
+      "request": {
+        "operation": "distribution",
+        "arguments": {
+          "name": "t",
+          "op": "pdf",
+          "df": 1e-06,
+          "shift": 0,
+          "scale": 5e-324,
+          "x": 1
+        }
+      },
+      "expected": "4.996241208689844e-07",
+      "cli": {
+        "ok": true,
+        "result": 0
+      },
+      "mcp": {
+        "id": "24",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "0",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "result": 0
+          }
+        }
+      },
+      "cliPassed": false,
+      "mcpPassed": false,
+      "cliIssues": [
+        "Representable positive density was lost"
+      ],
+      "mcpIssues": [
+        "Representable positive density was lost"
+      ]
+    },
+    {
+      "id": "student-standardization-overflow-expression",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "tdist(1e-06,0,5e-324).pdf(1)"
+        }
+      },
+      "expected": "4.996241208689844e-07",
+      "cli": {
+        "ok": true,
+        "result": {
+          "exact": false,
+          "text": "0",
+          "value": {
+            "real": {
+              "_0": 0
+            }
+          }
+        }
+      },
+      "mcp": {
+        "id": "25",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"exact\":false,\"text\":\"0\",\"value\":{\"real\":{\"_0\":0}}}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "exact": false,
+            "text": "0",
+            "value": {
+              "real": {
+                "_0": 0
+              }
+            }
+          }
+        }
+      },
+      "cliPassed": false,
+      "mcpPassed": false,
+      "cliIssues": [
+        "Representable positive density was lost"
+      ],
+      "mcpIssues": [
+        "Representable positive density was lost"
+      ]
+    },
+    {
+      "id": "student-subnormal-degree-center-structured",
+      "request": {
+        "operation": "distribution",
+        "arguments": {
+          "name": "t",
+          "op": "pdf",
+          "df": 5e-324,
+          "shift": 0,
+          "scale": 1,
+          "x": 0
+        }
+      },
+      "expected": "1.1113793747425387e-162",
+      "cli": {
+        "ok": true,
+        "result": 0
+      },
+      "mcp": {
+        "id": "26",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "0",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "result": 0
+          }
+        }
+      },
+      "cliPassed": false,
+      "mcpPassed": false,
+      "cliIssues": [
+        "Representable positive density was lost"
+      ],
+      "mcpIssues": [
+        "Representable positive density was lost"
+      ]
+    },
+    {
+      "id": "student-subnormal-degree-center-expression",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "tdist(5e-324,0,1).pdf(0)"
+        }
+      },
+      "expected": "1.1113793747425387e-162",
+      "cli": {
+        "ok": true,
+        "result": {
+          "exact": false,
+          "text": "0",
+          "value": {
+            "real": {
+              "_0": 0
+            }
+          }
+        }
+      },
+      "mcp": {
+        "id": "27",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"exact\":false,\"text\":\"0\",\"value\":{\"real\":{\"_0\":0}}}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "exact": false,
+            "text": "0",
+            "value": {
+              "real": {
+                "_0": 0
+              }
+            }
+          }
+        }
+      },
+      "cliPassed": false,
+      "mcpPassed": false,
+      "cliIssues": [
+        "Representable positive density was lost"
+      ],
+      "mcpIssues": [
+        "Representable positive density was lost"
+      ]
+    },
+    {
+      "id": "student-overflowing-difference-structured",
+      "request": {
+        "operation": "distribution",
+        "arguments": {
+          "name": "t",
+          "op": "pdf",
+          "df": 1,
+          "shift": -1e+308,
+          "scale": 1e+308,
+          "x": 1e+308
+        }
+      },
+      "expected": "6.36619772367583e-310",
+      "cli": {
+        "ok": true,
+        "result": 6.36619772367583e-310
+      },
+      "mcp": {
+        "id": "28",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "6.36619772367583e-310",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "result": 6.36619772367583e-310
+          }
+        }
+      },
+      "cliPassed": true,
+      "mcpPassed": true,
+      "cliIssues": [],
+      "mcpIssues": []
+    },
+    {
+      "id": "student-overflowing-difference-expression",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "tdist(1,-1e+308,1e+308).pdf(1e+308)"
+        }
+      },
+      "expected": "6.36619772367583e-310",
+      "cli": {
+        "ok": true,
+        "result": {
+          "exact": false,
+          "text": "6.36619772367583E-310",
+          "value": {
+            "real": {
+              "_0": 6.36619772367583e-310
+            }
+          }
+        }
+      },
+      "mcp": {
+        "id": "29",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"exact\":false,\"text\":\"6.36619772367583E-310\",\"value\":{\"real\":{\"_0\":6.36619772367583e-310}}}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "exact": false,
+            "text": "6.36619772367583E-310",
+            "value": {
+              "real": {
+                "_0": 6.36619772367583e-310
+              }
+            }
+          }
+        }
+      },
+      "cliPassed": true,
+      "mcpPassed": true,
+      "cliIssues": [],
+      "mcpIssues": []
+    },
+    {
+      "id": "student-cauchy-control-structured",
+      "request": {
+        "operation": "distribution",
+        "arguments": {
+          "name": "t",
+          "op": "pdf",
+          "df": 1,
+          "shift": 0,
+          "scale": 1,
+          "x": 1
+        }
+      },
+      "expected": "0.15915494309189535",
+      "cli": {
+        "ok": true,
+        "result": 0.15915494309189535
+      },
+      "mcp": {
+        "id": "30",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "0.15915494309189535",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "result": 0.15915494309189535
+          }
+        }
+      },
+      "cliPassed": true,
+      "mcpPassed": true,
+      "cliIssues": [],
+      "mcpIssues": []
+    },
+    {
+      "id": "student-cauchy-control-expression",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "tdist(1,0,1).pdf(1)"
+        }
+      },
+      "expected": "0.15915494309189535",
+      "cli": {
+        "ok": true,
+        "result": {
+          "exact": false,
+          "text": "0.159154943091895",
+          "value": {
+            "real": {
+              "_0": 0.15915494309189535
+            }
+          }
+        }
+      },
+      "mcp": {
+        "id": "31",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"exact\":false,\"text\":\"0.159154943091895\",\"value\":{\"real\":{\"_0\":0.15915494309189535}}}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "exact": false,
+            "text": "0.159154943091895",
+            "value": {
+              "real": {
+                "_0": 0.15915494309189535
+              }
+            }
+          }
+        }
+      },
+      "cliPassed": true,
+      "mcpPassed": true,
+      "cliIssues": [],
+      "mcpIssues": []
+    },
+    {
+      "id": "student-normalizer-boundary-structured",
+      "request": {
+        "operation": "distribution",
+        "arguments": {
+          "name": "t",
+          "op": "pdf",
+          "df": 128,
+          "shift": 0,
+          "scale": 1,
+          "x": 2
+        }
+      },
+      "expected": "0.05471247013363607",
+      "cli": {
+        "ok": true,
+        "result": 0.05471247013363601
+      },
+      "mcp": {
+        "id": "32",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "0.05471247013363601",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "result": 0.05471247013363601
+          }
+        }
+      },
+      "cliPassed": true,
+      "mcpPassed": true,
+      "cliIssues": [],
+      "mcpIssues": []
+    },
+    {
+      "id": "student-normalizer-boundary-expression",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "tdist(128,0,1).pdf(2)"
+        }
+      },
+      "expected": "0.05471247013363607",
+      "cli": {
+        "ok": true,
+        "result": {
+          "exact": false,
+          "text": "0.054712470133636",
+          "value": {
+            "real": {
+              "_0": 0.05471247013363601
+            }
+          }
+        }
+      },
+      "mcp": {
+        "id": "33",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"exact\":false,\"text\":\"0.054712470133636\",\"value\":{\"real\":{\"_0\":0.05471247013363601}}}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "exact": false,
+            "text": "0.054712470133636",
+            "value": {
+              "real": {
+                "_0": 0.05471247013363601
+              }
+            }
+          }
+        }
+      },
+      "cliPassed": true,
+      "mcpPassed": true,
+      "cliIssues": [],
+      "mcpIssues": []
+    },
+    {
+      "id": "student-large-degree-structured",
+      "request": {
+        "operation": "distribution",
+        "arguments": {
+          "name": "t",
+          "op": "pdf",
+          "df": 1e+308,
+          "shift": 0,
+          "scale": 1,
+          "x": 1
+        }
+      },
+      "expected": "0.24197072451914334",
+      "cli": {
+        "ok": true,
+        "result": 0.24197072451914498
+      },
+      "mcp": {
+        "id": "34",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "0.24197072451914498",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "result": 0.24197072451914498
+          }
+        }
+      },
+      "cliPassed": true,
+      "mcpPassed": true,
+      "cliIssues": [],
+      "mcpIssues": []
+    },
+    {
+      "id": "student-large-degree-expression",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "tdist(1e+308,0,1).pdf(1)"
+        }
+      },
+      "expected": "0.24197072451914334",
+      "cli": {
+        "ok": true,
+        "result": {
+          "exact": false,
+          "text": "0.241970724519145",
+          "value": {
+            "real": {
+              "_0": 0.24197072451914498
+            }
+          }
+        }
+      },
+      "mcp": {
+        "id": "35",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"exact\":false,\"text\":\"0.241970724519145\",\"value\":{\"real\":{\"_0\":0.24197072451914498}}}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "exact": false,
+            "text": "0.241970724519145",
+            "value": {
+              "real": {
+                "_0": 0.24197072451914498
+              }
+            }
+          }
+        }
+      },
+      "cliPassed": true,
+      "mcpPassed": true,
+      "cliIssues": [],
+      "mcpIssues": []
+    },
+    {
+      "id": "exponential-scaled-tail-structured",
+      "request": {
+        "operation": "distribution",
+        "arguments": {
+          "name": "exponential",
+          "op": "pdf",
+          "rate": 1e+300,
+          "x": 8e-298
+        }
+      },
+      "expected": "3.6678745841777906e-48",
+      "cli": {
+        "ok": true,
+        "result": 0
+      },
+      "mcp": {
+        "id": "36",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "0",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "result": 0
+          }
+        }
+      },
+      "cliPassed": false,
+      "mcpPassed": false,
+      "cliIssues": [
+        "Representable positive density was lost"
+      ],
+      "mcpIssues": [
+        "Representable positive density was lost"
+      ]
+    },
+    {
+      "id": "exponential-scaled-tail-expression",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "exponentialdist(1e+300).pdf(8e-298)"
+        }
+      },
+      "expected": "3.6678745841777906e-48",
+      "cli": {
+        "ok": true,
+        "result": {
+          "exact": false,
+          "text": "0",
+          "value": {
+            "real": {
+              "_0": 0
+            }
+          }
+        }
+      },
+      "mcp": {
+        "id": "37",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"exact\":false,\"text\":\"0\",\"value\":{\"real\":{\"_0\":0}}}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "exact": false,
+            "text": "0",
+            "value": {
+              "real": {
+                "_0": 0
+              }
+            }
+          }
+        }
+      },
+      "cliPassed": false,
+      "mcpPassed": false,
+      "cliIssues": [
+        "Representable positive density was lost"
+      ],
+      "mcpIssues": [
+        "Representable positive density was lost"
+      ]
+    },
+    {
+      "id": "exponential-large-boundary-structured",
+      "request": {
+        "operation": "distribution",
+        "arguments": {
+          "name": "exponential",
+          "op": "pdf",
+          "rate": 1e+300,
+          "x": 0
+        }
+      },
+      "expected": "1e+300",
+      "cli": {
+        "ok": true,
+        "result": 1e+300
+      },
+      "mcp": {
+        "id": "38",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "1e+300",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "result": 1e+300
+          }
+        }
+      },
+      "cliPassed": true,
+      "mcpPassed": true,
+      "cliIssues": [],
+      "mcpIssues": []
+    },
+    {
+      "id": "exponential-large-boundary-expression",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "exponentialdist(1e+300).pdf(0)"
+        }
+      },
+      "expected": "1e+300",
+      "cli": {
+        "ok": true,
+        "result": {
+          "exact": false,
+          "text": "1E+300",
+          "value": {
+            "real": {
+              "_0": 1e+300
+            }
+          }
+        }
+      },
+      "mcp": {
+        "id": "39",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"exact\":false,\"text\":\"1E+300\",\"value\":{\"real\":{\"_0\":1e+300}}}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "exact": false,
+            "text": "1E+300",
+            "value": {
+              "real": {
+                "_0": 1e+300
+              }
+            }
+          }
+        }
+      },
+      "cliPassed": true,
+      "mcpPassed": true,
+      "cliIssues": [],
+      "mcpIssues": []
+    },
+    {
+      "id": "exponential-true-underflow-structured",
+      "request": {
+        "operation": "distribution",
+        "arguments": {
+          "name": "exponential",
+          "op": "pdf",
+          "rate": 1e-300,
+          "x": 8e+302
+        }
+      },
+      "expected": "0.0",
+      "cli": {
+        "ok": true,
+        "result": 0
+      },
+      "mcp": {
+        "id": "40",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "0",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "result": 0
+          }
+        }
+      },
+      "cliPassed": true,
+      "mcpPassed": true,
+      "cliIssues": [],
+      "mcpIssues": []
+    },
+    {
+      "id": "exponential-true-underflow-expression",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "exponentialdist(1e-300).pdf(8e+302)"
+        }
+      },
+      "expected": "0.0",
+      "cli": {
+        "ok": true,
+        "result": {
+          "exact": false,
+          "text": "0",
+          "value": {
+            "real": {
+              "_0": 0
+            }
+          }
+        }
+      },
+      "mcp": {
+        "id": "41",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"exact\":false,\"text\":\"0\",\"value\":{\"real\":{\"_0\":0}}}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "exact": false,
+            "text": "0",
+            "value": {
+              "real": {
+                "_0": 0
+              }
+            }
+          }
+        }
+      },
+      "cliPassed": true,
+      "mcpPassed": true,
+      "cliIssues": [],
+      "mcpIssues": []
+    },
+    {
+      "id": "exponential-small-boundary-structured",
+      "request": {
+        "operation": "distribution",
+        "arguments": {
+          "name": "exponential",
+          "op": "pdf",
+          "rate": 1e-300,
+          "x": 0
+        }
+      },
+      "expected": "1e-300",
+      "cli": {
+        "ok": true,
+        "result": 1e-300
+      },
+      "mcp": {
+        "id": "42",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "1e-300",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "result": 1e-300
+          }
+        }
+      },
+      "cliPassed": true,
+      "mcpPassed": true,
+      "cliIssues": [],
+      "mcpIssues": []
+    },
+    {
+      "id": "exponential-small-boundary-expression",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "exponentialdist(1e-300).pdf(0)"
+        }
+      },
+      "expected": "1e-300",
+      "cli": {
+        "ok": true,
+        "result": {
+          "exact": false,
+          "text": "1E-300",
+          "value": {
+            "real": {
+              "_0": 1e-300
+            }
+          }
+        }
+      },
+      "mcp": {
+        "id": "43",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"exact\":false,\"text\":\"1E-300\",\"value\":{\"real\":{\"_0\":1e-300}}}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "exact": false,
+            "text": "1E-300",
+            "value": {
+              "real": {
+                "_0": 1e-300
+              }
+            }
+          }
+        }
+      },
+      "cliPassed": true,
+      "mcpPassed": true,
+      "cliIssues": [],
+      "mcpIssues": []
+    },
+    {
+      "id": "exponential-outside-support-structured",
+      "request": {
+        "operation": "distribution",
+        "arguments": {
+          "name": "exponential",
+          "op": "pdf",
+          "rate": 3,
+          "x": -1
+        }
+      },
+      "expected": "0.0",
+      "cli": {
+        "ok": true,
+        "result": 0
+      },
+      "mcp": {
+        "id": "44",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "0",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "result": 0
+          }
+        }
+      },
+      "cliPassed": true,
+      "mcpPassed": true,
+      "cliIssues": [],
+      "mcpIssues": []
+    },
+    {
+      "id": "exponential-outside-support-expression",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "exponentialdist(3).pdf(-1)"
+        }
+      },
+      "expected": "0.0",
+      "cli": {
+        "ok": true,
+        "result": {
+          "exact": false,
+          "text": "0",
+          "value": {
+            "real": {
+              "_0": 0
+            }
+          }
+        }
+      },
+      "mcp": {
+        "id": "45",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"exact\":false,\"text\":\"0\",\"value\":{\"real\":{\"_0\":0}}}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "exact": false,
+            "text": "0",
+            "value": {
+              "real": {
+                "_0": 0
+              }
+            }
+          }
+        }
+      },
+      "cliPassed": true,
+      "mcpPassed": true,
+      "cliIssues": [],
+      "mcpIssues": []
+    },
+    {
+      "id": "gamma-underflowing-ratio-structured",
+      "request": {
+        "operation": "distribution",
+        "arguments": {
+          "name": "gamma",
+          "op": "pdf",
+          "shape": 0.5,
+          "scale": 1e+300,
+          "x": 1e-300
+        }
+      },
+      "expected": "0.5641895835477563",
+      "cli": {
+        "error": {
+          "code": "operation_error",
+          "message": "The computation produced a non-finite result."
+        },
+        "ok": false
+      },
+      "mcp": {
+        "id": "46",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"code\":\"operation_error\",\"message\":\"The computation produced a non-finite result.\"}",
+              "type": "text"
+            }
+          ],
+          "isError": true,
+          "structuredContent": {
+            "error": {
+              "code": "operation_error",
+              "message": "The computation produced a non-finite result."
+            }
+          }
+        }
+      },
+      "cliPassed": false,
+      "mcpPassed": false,
+      "cliIssues": [
+        "Unexpected operation error: {'code': 'operation_error', 'message': 'The computation produced a non-finite result.'}"
+      ],
+      "mcpIssues": [
+        "Unexpected operation error: {'code': 'operation_error', 'message': 'The computation produced a non-finite result.'}"
+      ]
+    },
+    {
+      "id": "gamma-underflowing-ratio-expression",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "gammadist(0.5,1e+300).pdf(1e-300)"
+        }
+      },
+      "expected": "0.5641895835477563",
+      "cli": {
+        "error": {
+          "code": "operation_error",
+          "message": "The computation produced a non-finite result."
+        },
+        "ok": false
+      },
+      "mcp": {
+        "id": "47",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"code\":\"operation_error\",\"message\":\"The computation produced a non-finite result.\"}",
+              "type": "text"
+            }
+          ],
+          "isError": true,
+          "structuredContent": {
+            "error": {
+              "code": "operation_error",
+              "message": "The computation produced a non-finite result."
+            }
+          }
+        }
+      },
+      "cliPassed": false,
+      "mcpPassed": false,
+      "cliIssues": [
+        "Unexpected operation error: {'code': 'operation_error', 'message': 'The computation produced a non-finite result.'}"
+      ],
+      "mcpIssues": [
+        "Unexpected operation error: {'code': 'operation_error', 'message': 'The computation produced a non-finite result.'}"
+      ]
+    },
+    {
+      "id": "gamma-exponential-small-ratio-structured",
+      "request": {
+        "operation": "distribution",
+        "arguments": {
+          "name": "gamma",
+          "op": "pdf",
+          "shape": 1,
+          "scale": 1e+300,
+          "x": 1e-300
+        }
+      },
+      "expected": "1e-300",
+      "cli": {
+        "error": {
+          "code": "operation_error",
+          "message": "The computation produced a non-finite result."
+        },
+        "ok": false
+      },
+      "mcp": {
+        "id": "48",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"code\":\"operation_error\",\"message\":\"The computation produced a non-finite result.\"}",
+              "type": "text"
+            }
+          ],
+          "isError": true,
+          "structuredContent": {
+            "error": {
+              "code": "operation_error",
+              "message": "The computation produced a non-finite result."
+            }
+          }
+        }
+      },
+      "cliPassed": false,
+      "mcpPassed": false,
+      "cliIssues": [
+        "Unexpected operation error: {'code': 'operation_error', 'message': 'The computation produced a non-finite result.'}"
+      ],
+      "mcpIssues": [
+        "Unexpected operation error: {'code': 'operation_error', 'message': 'The computation produced a non-finite result.'}"
+      ]
+    },
+    {
+      "id": "gamma-exponential-small-ratio-expression",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "gammadist(1,1e+300).pdf(1e-300)"
+        }
+      },
+      "expected": "1e-300",
+      "cli": {
+        "error": {
+          "code": "operation_error",
+          "message": "The computation produced a non-finite result."
+        },
+        "ok": false
+      },
+      "mcp": {
+        "id": "49",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"code\":\"operation_error\",\"message\":\"The computation produced a non-finite result.\"}",
+              "type": "text"
+            }
+          ],
+          "isError": true,
+          "structuredContent": {
+            "error": {
+              "code": "operation_error",
+              "message": "The computation produced a non-finite result."
+            }
+          }
+        }
+      },
+      "cliPassed": false,
+      "mcpPassed": false,
+      "cliIssues": [
+        "Unexpected operation error: {'code': 'operation_error', 'message': 'The computation produced a non-finite result.'}"
+      ],
+      "mcpIssues": [
+        "Unexpected operation error: {'code': 'operation_error', 'message': 'The computation produced a non-finite result.'}"
+      ]
+    },
+    {
+      "id": "gamma-wide-control-structured",
+      "request": {
+        "operation": "distribution",
+        "arguments": {
+          "name": "gamma",
+          "op": "pdf",
+          "shape": 2,
+          "scale": 1e+300,
+          "x": 1e+300
+        }
+      },
+      "expected": "3.6787944117144232e-301",
+      "cli": {
+        "ok": true,
+        "result": 3.6787944117145103e-301
+      },
+      "mcp": {
+        "id": "50",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "3.6787944117145103e-301",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "result": 3.6787944117145103e-301
+          }
+        }
+      },
+      "cliPassed": true,
+      "mcpPassed": true,
+      "cliIssues": [],
+      "mcpIssues": []
+    },
+    {
+      "id": "gamma-wide-control-expression",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "gammadist(2,1e+300).pdf(1e+300)"
+        }
+      },
+      "expected": "3.6787944117144232e-301",
+      "cli": {
+        "ok": true,
+        "result": {
+          "exact": false,
+          "text": "3.67879441171451E-301",
+          "value": {
+            "real": {
+              "_0": 3.6787944117145103e-301
+            }
+          }
+        }
+      },
+      "mcp": {
+        "id": "51",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"exact\":false,\"text\":\"3.67879441171451E-301\",\"value\":{\"real\":{\"_0\":3.6787944117145103e-301}}}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "exact": false,
+            "text": "3.67879441171451E-301",
+            "value": {
+              "real": {
+                "_0": 3.6787944117145103e-301
+              }
+            }
+          }
+        }
+      },
+      "cliPassed": true,
+      "mcpPassed": true,
+      "cliIssues": [],
+      "mcpIssues": []
+    },
+    {
+      "id": "gamma-true-tail-underflow-structured",
+      "request": {
+        "operation": "distribution",
+        "arguments": {
+          "name": "gamma",
+          "op": "pdf",
+          "shape": 2,
+          "scale": 1e-300,
+          "x": 1e+300
+        }
+      },
+      "expected": "0.0",
+      "cli": {
+        "error": {
+          "code": "operation_error",
+          "message": "The computation produced a non-finite result."
+        },
+        "ok": false
+      },
+      "mcp": {
+        "id": "52",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"code\":\"operation_error\",\"message\":\"The computation produced a non-finite result.\"}",
+              "type": "text"
+            }
+          ],
+          "isError": true,
+          "structuredContent": {
+            "error": {
+              "code": "operation_error",
+              "message": "The computation produced a non-finite result."
+            }
+          }
+        }
+      },
+      "cliPassed": false,
+      "mcpPassed": false,
+      "cliIssues": [
+        "Unexpected operation error: {'code': 'operation_error', 'message': 'The computation produced a non-finite result.'}"
+      ],
+      "mcpIssues": [
+        "Unexpected operation error: {'code': 'operation_error', 'message': 'The computation produced a non-finite result.'}"
+      ]
+    },
+    {
+      "id": "gamma-true-tail-underflow-expression",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "gammadist(2,1e-300).pdf(1e+300)"
+        }
+      },
+      "expected": "0.0",
+      "cli": {
+        "error": {
+          "code": "operation_error",
+          "message": "The computation produced a non-finite result."
+        },
+        "ok": false
+      },
+      "mcp": {
+        "id": "53",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"code\":\"operation_error\",\"message\":\"The computation produced a non-finite result.\"}",
+              "type": "text"
+            }
+          ],
+          "isError": true,
+          "structuredContent": {
+            "error": {
+              "code": "operation_error",
+              "message": "The computation produced a non-finite result."
+            }
+          }
+        }
+      },
+      "cliPassed": false,
+      "mcpPassed": false,
+      "cliIssues": [
+        "Unexpected operation error: {'code': 'operation_error', 'message': 'The computation produced a non-finite result.'}"
+      ],
+      "mcpIssues": [
+        "Unexpected operation error: {'code': 'operation_error', 'message': 'The computation produced a non-finite result.'}"
+      ]
+    },
+    {
+      "id": "gamma-half-control-structured",
+      "request": {
+        "operation": "distribution",
+        "arguments": {
+          "name": "gamma",
+          "op": "pdf",
+          "shape": 0.5,
+          "scale": 1,
+          "x": 1
+        }
+      },
+      "expected": "0.20755374871029736",
+      "cli": {
+        "ok": true,
+        "result": 0.20755374871029747
+      },
+      "mcp": {
+        "id": "54",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "0.20755374871029747",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "result": 0.20755374871029747
+          }
+        }
+      },
+      "cliPassed": true,
+      "mcpPassed": true,
+      "cliIssues": [],
+      "mcpIssues": []
+    },
+    {
+      "id": "gamma-half-control-expression",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "gammadist(0.5,1).pdf(1)"
+        }
+      },
+      "expected": "0.20755374871029736",
+      "cli": {
+        "ok": true,
+        "result": {
+          "exact": false,
+          "text": "0.207553748710297",
+          "value": {
+            "real": {
+              "_0": 0.20755374871029747
+            }
+          }
+        }
+      },
+      "mcp": {
+        "id": "55",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"exact\":false,\"text\":\"0.207553748710297\",\"value\":{\"real\":{\"_0\":0.20755374871029747}}}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "exact": false,
+            "text": "0.207553748710297",
+            "value": {
+              "real": {
+                "_0": 0.20755374871029747
+              }
+            }
+          }
+        }
+      },
+      "cliPassed": true,
+      "mcpPassed": true,
+      "cliIssues": [],
+      "mcpIssues": []
+    },
+    {
+      "id": "gamma-exponential-boundary-structured",
+      "request": {
+        "operation": "distribution",
+        "arguments": {
+          "name": "gamma",
+          "op": "pdf",
+          "shape": 1,
+          "scale": 1,
+          "x": 0
+        }
+      },
+      "expected": "1.0",
+      "cli": {
+        "ok": true,
+        "result": 1
+      },
+      "mcp": {
+        "id": "56",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "1",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "result": 1
+          }
+        }
+      },
+      "cliPassed": true,
+      "mcpPassed": true,
+      "cliIssues": [],
+      "mcpIssues": []
+    },
+    {
+      "id": "gamma-exponential-boundary-expression",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "gammadist(1,1).pdf(0)"
+        }
+      },
+      "expected": "1.0",
+      "cli": {
+        "ok": true,
+        "result": {
+          "exact": false,
+          "text": "1",
+          "value": {
+            "real": {
+              "_0": 1
+            }
+          }
+        }
+      },
+      "mcp": {
+        "id": "57",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"exact\":false,\"text\":\"1\",\"value\":{\"real\":{\"_0\":1}}}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "exact": false,
+            "text": "1",
+            "value": {
+              "real": {
+                "_0": 1
+              }
+            }
+          }
+        }
+      },
+      "cliPassed": true,
+      "mcpPassed": true,
+      "cliIssues": [],
+      "mcpIssues": []
+    },
+    {
+      "id": "f-true-underflow-structured",
+      "request": {
+        "operation": "distribution",
+        "arguments": {
+          "name": "f",
+          "op": "pdf",
+          "df1": 2,
+          "df2": 2,
+          "x": 1e+200
+        }
+      },
+      "expected": "0.0",
+      "cli": {
+        "ok": true,
+        "result": 0
+      },
+      "mcp": {
+        "id": "58",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "0",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "result": 0
+          }
+        }
+      },
+      "cliPassed": true,
+      "mcpPassed": true,
+      "cliIssues": [],
+      "mcpIssues": []
+    },
+    {
+      "id": "f-true-underflow-expression",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "fdist(2,2).pdf(1e+200)"
+        }
+      },
+      "expected": "0.0",
+      "cli": {
+        "ok": true,
+        "result": {
+          "exact": false,
+          "text": "0",
+          "value": {
+            "real": {
+              "_0": 0
+            }
+          }
+        }
+      },
+      "mcp": {
+        "id": "59",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"exact\":false,\"text\":\"0\",\"value\":{\"real\":{\"_0\":0}}}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "exact": false,
+            "text": "0",
+            "value": {
+              "real": {
+                "_0": 0
+              }
+            }
+          }
+        }
+      },
+      "cliPassed": true,
+      "mcpPassed": true,
+      "cliIssues": [],
+      "mcpIssues": []
+    },
+    {
+      "id": "f-representable-tail-structured",
+      "request": {
+        "operation": "distribution",
+        "arguments": {
+          "name": "f",
+          "op": "pdf",
+          "df1": 1,
+          "df2": 1,
+          "x": 1e+200
+        }
+      },
+      "expected": "3.183098861837907e-301",
+      "cli": {
+        "ok": true,
+        "result": 3.183098861837573e-301
+      },
+      "mcp": {
+        "id": "60",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "3.183098861837573e-301",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "result": 3.183098861837573e-301
+          }
+        }
+      },
+      "cliPassed": true,
+      "mcpPassed": true,
+      "cliIssues": [],
+      "mcpIssues": []
+    },
+    {
+      "id": "f-representable-tail-expression",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "fdist(1,1).pdf(1e+200)"
+        }
+      },
+      "expected": "3.183098861837907e-301",
+      "cli": {
+        "ok": true,
+        "result": {
+          "exact": false,
+          "text": "3.18309886183757E-301",
+          "value": {
+            "real": {
+              "_0": 3.183098861837573e-301
+            }
+          }
+        }
+      },
+      "mcp": {
+        "id": "61",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"exact\":false,\"text\":\"3.18309886183757E-301\",\"value\":{\"real\":{\"_0\":3.183098861837573e-301}}}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "exact": false,
+            "text": "3.18309886183757E-301",
+            "value": {
+              "real": {
+                "_0": 3.183098861837573e-301
+              }
+            }
+          }
+        }
+      },
+      "cliPassed": true,
+      "mcpPassed": true,
+      "cliIssues": [],
+      "mcpIssues": []
+    },
+    {
+      "id": "f-overflowing-ratio-structured",
+      "request": {
+        "operation": "distribution",
+        "arguments": {
+          "name": "f",
+          "op": "pdf",
+          "df1": 1e+300,
+          "df2": 1,
+          "x": 1e+100
+        }
+      },
+      "expected": "3.9894228040143264e-151",
+      "cli": {
+        "ok": true,
+        "result": 0
+      },
+      "mcp": {
+        "id": "62",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "0",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "result": 0
+          }
+        }
+      },
+      "cliPassed": false,
+      "mcpPassed": false,
+      "cliIssues": [
+        "Representable positive density was lost"
+      ],
+      "mcpIssues": [
+        "Representable positive density was lost"
+      ]
+    },
+    {
+      "id": "f-overflowing-ratio-expression",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "fdist(1e+300,1).pdf(1e+100)"
+        }
+      },
+      "expected": "3.9894228040143264e-151",
+      "cli": {
+        "ok": true,
+        "result": {
+          "exact": false,
+          "text": "0",
+          "value": {
+            "real": {
+              "_0": 0
+            }
+          }
+        }
+      },
+      "mcp": {
+        "id": "63",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"exact\":false,\"text\":\"0\",\"value\":{\"real\":{\"_0\":0}}}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "exact": false,
+            "text": "0",
+            "value": {
+              "real": {
+                "_0": 0
+              }
+            }
+          }
+        }
+      },
+      "cliPassed": false,
+      "mcpPassed": false,
+      "cliIssues": [
+        "Representable positive density was lost"
+      ],
+      "mcpIssues": [
+        "Representable positive density was lost"
+      ]
+    },
+    {
+      "id": "f-underflowing-ratio-structured",
+      "request": {
+        "operation": "distribution",
+        "arguments": {
+          "name": "f",
+          "op": "pdf",
+          "df1": 1,
+          "df2": 1e+300,
+          "x": 1e-100
+        }
+      },
+      "expected": "3.989422804014327e+49",
+      "cli": {
+        "ok": true,
+        "result": 3.9894228040144286e+49
+      },
+      "mcp": {
+        "id": "64",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "3.9894228040144286e+49",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "result": 3.9894228040144286e+49
+          }
+        }
+      },
+      "cliPassed": true,
+      "mcpPassed": true,
+      "cliIssues": [],
+      "mcpIssues": []
+    },
+    {
+      "id": "f-underflowing-ratio-expression",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "fdist(1,1e+300).pdf(1e-100)"
+        }
+      },
+      "expected": "3.989422804014327e+49",
+      "cli": {
+        "ok": true,
+        "result": {
+          "exact": false,
+          "text": "3.98942280401443E+49",
+          "value": {
+            "real": {
+              "_0": 3.9894228040144286e+49
+            }
+          }
+        }
+      },
+      "mcp": {
+        "id": "65",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"exact\":false,\"text\":\"3.98942280401443E+49\",\"value\":{\"real\":{\"_0\":3.9894228040144286e+49}}}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "exact": false,
+            "text": "3.98942280401443E+49",
+            "value": {
+              "real": {
+                "_0": 3.9894228040144286e+49
+              }
+            }
+          }
+        }
+      },
+      "cliPassed": true,
+      "mcpPassed": true,
+      "cliIssues": [],
+      "mcpIssues": []
+    },
+    {
+      "id": "f-control-structured",
+      "request": {
+        "operation": "distribution",
+        "arguments": {
+          "name": "f",
+          "op": "pdf",
+          "df1": 2,
+          "df2": 2,
+          "x": 1
+        }
+      },
+      "expected": "0.25",
+      "cli": {
+        "ok": true,
+        "result": 0.25
+      },
+      "mcp": {
+        "id": "66",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "0.25",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "result": 0.25
+          }
+        }
+      },
+      "cliPassed": true,
+      "mcpPassed": true,
+      "cliIssues": [],
+      "mcpIssues": []
+    },
+    {
+      "id": "f-control-expression",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "fdist(2,2).pdf(1)"
+        }
+      },
+      "expected": "0.25",
+      "cli": {
+        "ok": true,
+        "result": {
+          "exact": false,
+          "text": "0.25",
+          "value": {
+            "real": {
+              "_0": 0.25
+            }
+          }
+        }
+      },
+      "mcp": {
+        "id": "67",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"exact\":false,\"text\":\"0.25\",\"value\":{\"real\":{\"_0\":0.25}}}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "exact": false,
+            "text": "0.25",
+            "value": {
+              "real": {
+                "_0": 0.25
+              }
+            }
+          }
+        }
+      },
+      "cliPassed": true,
+      "mcpPassed": true,
+      "cliIssues": [],
+      "mcpIssues": []
+    },
+    {
+      "id": "f-outside-support-structured",
+      "request": {
+        "operation": "distribution",
+        "arguments": {
+          "name": "f",
+          "op": "pdf",
+          "df1": 3,
+          "df2": 7,
+          "x": -1
+        }
+      },
+      "expected": "0.0",
+      "cli": {
+        "ok": true,
+        "result": 0
+      },
+      "mcp": {
+        "id": "68",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "0",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "result": 0
+          }
+        }
+      },
+      "cliPassed": true,
+      "mcpPassed": true,
+      "cliIssues": [],
+      "mcpIssues": []
+    },
+    {
+      "id": "f-outside-support-expression",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "fdist(3,7).pdf(-1)"
+        }
+      },
+      "expected": "0.0",
+      "cli": {
+        "ok": true,
+        "result": {
+          "exact": false,
+          "text": "0",
+          "value": {
+            "real": {
+              "_0": 0
+            }
+          }
+        }
+      },
+      "mcp": {
+        "id": "69",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"exact\":false,\"text\":\"0\",\"value\":{\"real\":{\"_0\":0}}}",
+              "type": "text"
+            }
+          ],
+          "isError": false,
+          "structuredContent": {
+            "exact": false,
+            "text": "0",
+            "value": {
+              "real": {
+                "_0": 0
+              }
+            }
+          }
+        }
+      },
+      "cliPassed": true,
+      "mcpPassed": true,
+      "cliIssues": [],
+      "mcpIssues": []
+    }
+  ],
+  "transcripts": {
+    "version": {
+      "command": [
+        "/workspace/scratch/089b88c9dc40/Axiom/.build/x86_64-unknown-linux-gnu/debug/axiom",
+        "--version"
+      ],
+      "stdin": null,
+      "startedAt": "2026-12-31T03:13:44.903584+00:00",
+      "exitCode": 0,
+      "stdout": "{\"build\":\"55\",\"displayName\":\"Axiom 0.1.0 Beta 1\",\"version\":\"0.1.0-beta.1\"}\n",
+      "stderr": "",
+      "finishedAt": "2026-12-31T03:13:44.913885+00:00",
+      "elapsedMilliseconds": 10.29101200401783
+    },
+    "CLI": {
+      "command": [
+        "/workspace/scratch/089b88c9dc40/Axiom/.build/x86_64-unknown-linux-gnu/debug/axiom",
+        "serve"
+      ],
+      "stdin": "{\"operation\": \"distribution\", \"arguments\": {\"name\": \"normal\", \"op\": \"pdf\", \"mean\": 0, \"sd\": 1e-300, \"x\": 4e-299}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"normaldist(0,1e-300).pdf(4e-299)\"}}\n{\"operation\": \"distribution\", \"arguments\": {\"name\": \"normal\", \"op\": \"pdf\", \"mean\": 0, \"sd\": 1e-300, \"x\": -4e-299}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"normaldist(0,1e-300).pdf(-4e-299)\"}}\n{\"operation\": \"distribution\", \"arguments\": {\"name\": \"normal\", \"op\": \"pdf\", \"mean\": 0, \"sd\": 1e-200, \"x\": 3.9e-199}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"normaldist(0,1e-200).pdf(3.9e-199)\"}}\n{\"operation\": \"distribution\", \"arguments\": {\"name\": \"normal\", \"op\": \"pdf\", \"mean\": 0, \"sd\": 1e+300, \"x\": 0}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"normaldist(0,1e+300).pdf(0)\"}}\n{\"operation\": \"distribution\", \"arguments\": {\"name\": \"normal\", \"op\": \"pdf\", \"mean\": -1e+308, \"sd\": 1e+308, \"x\": 1e+308}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"normaldist(-1e+308,1e+308).pdf(1e+308)\"}}\n{\"operation\": \"distribution\", \"arguments\": {\"name\": \"normal\", \"op\": \"pdf\", \"mean\": 0, \"sd\": 1, \"x\": 40}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"normaldist(0,1).pdf(40)\"}}\n{\"operation\": \"distribution\", \"arguments\": {\"name\": \"normal\", \"op\": \"pdf\", \"mean\": 0, \"sd\": 1, \"x\": 0}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"normaldist(0,1).pdf(0)\"}}\n{\"operation\": \"distribution\", \"arguments\": {\"name\": \"normal\", \"op\": \"pdf\", \"mean\": 0, \"sd\": 1, \"x\": 2}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"normaldist(0,1).pdf(2)\"}}\n{\"operation\": \"distribution\", \"arguments\": {\"name\": \"normal\", \"op\": \"pdf\", \"mean\": 0, \"sd\": 1e-300, \"x\": 0}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"normaldist(0,1e-300).pdf(0)\"}}\n{\"operation\": \"distribution\", \"arguments\": {\"name\": \"t\", \"op\": \"pdf\", \"df\": 1, \"shift\": 0, \"scale\": 1e-300, \"x\": 1e-100}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"tdist(1,0,1e-300).pdf(1e-100)\"}}\n{\"operation\": \"distribution\", \"arguments\": {\"name\": \"t\", \"op\": \"pdf\", \"df\": 3, \"shift\": 0, \"scale\": 1e-200, \"x\": 1e-100}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"tdist(3,0,1e-200).pdf(1e-100)\"}}\n{\"operation\": \"distribution\", \"arguments\": {\"name\": \"t\", \"op\": \"pdf\", \"df\": 0.25, \"shift\": 0, \"scale\": 1e-300, \"x\": 1e+50}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"tdist(0.25,0,1e-300).pdf(1e+50)\"}}\n{\"operation\": \"distribution\", \"arguments\": {\"name\": \"t\", \"op\": \"pdf\", \"df\": 1e-06, \"shift\": 0, \"scale\": 5e-324, \"x\": 1}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"tdist(1e-06,0,5e-324).pdf(1)\"}}\n{\"operation\": \"distribution\", \"arguments\": {\"name\": \"t\", \"op\": \"pdf\", \"df\": 5e-324, \"shift\": 0, \"scale\": 1, \"x\": 0}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"tdist(5e-324,0,1).pdf(0)\"}}\n{\"operation\": \"distribution\", \"arguments\": {\"name\": \"t\", \"op\": \"pdf\", \"df\": 1, \"shift\": -1e+308, \"scale\": 1e+308, \"x\": 1e+308}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"tdist(1,-1e+308,1e+308).pdf(1e+308)\"}}\n{\"operation\": \"distribution\", \"arguments\": {\"name\": \"t\", \"op\": \"pdf\", \"df\": 1, \"shift\": 0, \"scale\": 1, \"x\": 1}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"tdist(1,0,1).pdf(1)\"}}\n{\"operation\": \"distribution\", \"arguments\": {\"name\": \"t\", \"op\": \"pdf\", \"df\": 128, \"shift\": 0, \"scale\": 1, \"x\": 2}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"tdist(128,0,1).pdf(2)\"}}\n{\"operation\": \"distribution\", \"arguments\": {\"name\": \"t\", \"op\": \"pdf\", \"df\": 1e+308, \"shift\": 0, \"scale\": 1, \"x\": 1}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"tdist(1e+308,0,1).pdf(1)\"}}\n{\"operation\": \"distribution\", \"arguments\": {\"name\": \"exponential\", \"op\": \"pdf\", \"rate\": 1e+300, \"x\": 8e-298}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"exponentialdist(1e+300).pdf(8e-298)\"}}\n{\"operation\": \"distribution\", \"arguments\": {\"name\": \"exponential\", \"op\": \"pdf\", \"rate\": 1e+300, \"x\": 0}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"exponentialdist(1e+300).pdf(0)\"}}\n{\"operation\": \"distribution\", \"arguments\": {\"name\": \"exponential\", \"op\": \"pdf\", \"rate\": 1e-300, \"x\": 8e+302}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"exponentialdist(1e-300).pdf(8e+302)\"}}\n{\"operation\": \"distribution\", \"arguments\": {\"name\": \"exponential\", \"op\": \"pdf\", \"rate\": 1e-300, \"x\": 0}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"exponentialdist(1e-300).pdf(0)\"}}\n{\"operation\": \"distribution\", \"arguments\": {\"name\": \"exponential\", \"op\": \"pdf\", \"rate\": 3, \"x\": -1}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"exponentialdist(3).pdf(-1)\"}}\n{\"operation\": \"distribution\", \"arguments\": {\"name\": \"gamma\", \"op\": \"pdf\", \"shape\": 0.5, \"scale\": 1e+300, \"x\": 1e-300}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"gammadist(0.5,1e+300).pdf(1e-300)\"}}\n{\"operation\": \"distribution\", \"arguments\": {\"name\": \"gamma\", \"op\": \"pdf\", \"shape\": 1, \"scale\": 1e+300, \"x\": 1e-300}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"gammadist(1,1e+300).pdf(1e-300)\"}}\n{\"operation\": \"distribution\", \"arguments\": {\"name\": \"gamma\", \"op\": \"pdf\", \"shape\": 2, \"scale\": 1e+300, \"x\": 1e+300}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"gammadist(2,1e+300).pdf(1e+300)\"}}\n{\"operation\": \"distribution\", \"arguments\": {\"name\": \"gamma\", \"op\": \"pdf\", \"shape\": 2, \"scale\": 1e-300, \"x\": 1e+300}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"gammadist(2,1e-300).pdf(1e+300)\"}}\n{\"operation\": \"distribution\", \"arguments\": {\"name\": \"gamma\", \"op\": \"pdf\", \"shape\": 0.5, \"scale\": 1, \"x\": 1}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"gammadist(0.5,1).pdf(1)\"}}\n{\"operation\": \"distribution\", \"arguments\": {\"name\": \"gamma\", \"op\": \"pdf\", \"shape\": 1, \"scale\": 1, \"x\": 0}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"gammadist(1,1).pdf(0)\"}}\n{\"operation\": \"distribution\", \"arguments\": {\"name\": \"f\", \"op\": \"pdf\", \"df1\": 2, \"df2\": 2, \"x\": 1e+200}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"fdist(2,2).pdf(1e+200)\"}}\n{\"operation\": \"distribution\", \"arguments\": {\"name\": \"f\", \"op\": \"pdf\", \"df1\": 1, \"df2\": 1, \"x\": 1e+200}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"fdist(1,1).pdf(1e+200)\"}}\n{\"operation\": \"distribution\", \"arguments\": {\"name\": \"f\", \"op\": \"pdf\", \"df1\": 1e+300, \"df2\": 1, \"x\": 1e+100}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"fdist(1e+300,1).pdf(1e+100)\"}}\n{\"operation\": \"distribution\", \"arguments\": {\"name\": \"f\", \"op\": \"pdf\", \"df1\": 1, \"df2\": 1e+300, \"x\": 1e-100}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"fdist(1,1e+300).pdf(1e-100)\"}}\n{\"operation\": \"distribution\", \"arguments\": {\"name\": \"f\", \"op\": \"pdf\", \"df1\": 2, \"df2\": 2, \"x\": 1}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"fdist(2,2).pdf(1)\"}}\n{\"operation\": \"distribution\", \"arguments\": {\"name\": \"f\", \"op\": \"pdf\", \"df1\": 3, \"df2\": 7, \"x\": -1}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"fdist(3,7).pdf(-1)\"}}\n",
+      "startedAt": "2026-12-31T03:13:44.914359+00:00",
+      "exitCode": 0,
+      "stdout": "{\"ok\":true,\"result\":0}\n{\"ok\":true,\"result\":{\"exact\":false,\"text\":\"0\",\"value\":{\"real\":{\"_0\":0}}}}\n{\"ok\":true,\"result\":0}\n{\"ok\":true,\"result\":{\"exact\":false,\"text\":\"0\",\"value\":{\"real\":{\"_0\":0}}}}\n{\"ok\":true,\"result\":0}\n{\"ok\":true,\"result\":{\"exact\":false,\"text\":\"0\",\"value\":{\"real\":{\"_0\":0}}}}\n{\"ok\":true,\"result\":3.9894228040143265e-301}\n{\"ok\":true,\"result\":{\"exact\":false,\"text\":\"3.98942280401433E-301\",\"value\":{\"real\":{\"_0\":3.9894228040143265e-301}}}}\n{\"ok\":true,\"result\":5.3990966513188e-310}\n{\"ok\":true,\"result\":{\"exact\":false,\"text\":\"5.3990966513188E-310\",\"value\":{\"real\":{\"_0\":5.3990966513188e-310}}}}\n{\"ok\":true,\"result\":0}\n{\"ok\":true,\"result\":{\"exact\":false,\"text\":\"0\",\"value\":{\"real\":{\"_0\":0}}}}\n{\"ok\":true,\"result\":0.3989422804014327}\n{\"ok\":true,\"result\":{\"exact\":false,\"text\":\"0.398942280401433\",\"value\":{\"real\":{\"_0\":0.3989422804014327}}}}\n{\"ok\":true,\"result\":0.05399096651318806}\n{\"ok\":true,\"result\":{\"exact\":false,\"text\":\"0.0539909665131881\",\"value\":{\"real\":{\"_0\":0.05399096651318806}}}}\n{\"ok\":true,\"result\":3.989422804014327e+299}\n{\"ok\":true,\"result\":{\"exact\":false,\"text\":\"3.98942280401433E+299\",\"value\":{\"real\":{\"_0\":3.989422804014327e+299}}}}\n{\"ok\":true,\"result\":0}\n{\"ok\":true,\"result\":{\"exact\":false,\"text\":\"0\",\"value\":{\"real\":{\"_0\":0}}}}\n{\"ok\":true,\"result\":0}\n{\"ok\":true,\"result\":{\"exact\":false,\"text\":\"0\",\"value\":{\"real\":{\"_0\":0}}}}\n{\"ok\":true,\"result\":0}\n{\"ok\":true,\"result\":{\"exact\":false,\"text\":\"0\",\"value\":{\"real\":{\"_0\":0}}}}\n{\"ok\":true,\"result\":0}\n{\"ok\":true,\"result\":{\"exact\":false,\"text\":\"0\",\"value\":{\"real\":{\"_0\":0}}}}\n{\"ok\":true,\"result\":0}\n{\"ok\":true,\"result\":{\"exact\":false,\"text\":\"0\",\"value\":{\"real\":{\"_0\":0}}}}\n{\"ok\":true,\"result\":6.36619772367583e-310}\n{\"ok\":true,\"result\":{\"exact\":false,\"text\":\"6.36619772367583E-310\",\"value\":{\"real\":{\"_0\":6.36619772367583e-310}}}}\n{\"ok\":true,\"result\":0.15915494309189535}\n{\"ok\":true,\"result\":{\"exact\":false,\"text\":\"0.159154943091895\",\"value\":{\"real\":{\"_0\":0.15915494309189535}}}}\n{\"ok\":true,\"result\":0.05471247013363601}\n{\"ok\":true,\"result\":{\"exact\":false,\"text\":\"0.054712470133636\",\"value\":{\"real\":{\"_0\":0.05471247013363601}}}}\n{\"ok\":true,\"result\":0.24197072451914498}\n{\"ok\":true,\"result\":{\"exact\":false,\"text\":\"0.241970724519145\",\"value\":{\"real\":{\"_0\":0.24197072451914498}}}}\n{\"ok\":true,\"result\":0}\n{\"ok\":true,\"result\":{\"exact\":false,\"text\":\"0\",\"value\":{\"real\":{\"_0\":0}}}}\n{\"ok\":true,\"result\":1e+300}\n{\"ok\":true,\"result\":{\"exact\":false,\"text\":\"1E+300\",\"value\":{\"real\":{\"_0\":1e+300}}}}\n{\"ok\":true,\"result\":0}\n{\"ok\":true,\"result\":{\"exact\":false,\"text\":\"0\",\"value\":{\"real\":{\"_0\":0}}}}\n{\"ok\":true,\"result\":1e-300}\n{\"ok\":true,\"result\":{\"exact\":false,\"text\":\"1E-300\",\"value\":{\"real\":{\"_0\":1e-300}}}}\n{\"ok\":true,\"result\":0}\n{\"ok\":true,\"result\":{\"exact\":false,\"text\":\"0\",\"value\":{\"real\":{\"_0\":0}}}}\n{\"error\":{\"code\":\"operation_error\",\"message\":\"The computation produced a non-finite result.\"},\"ok\":false}\n{\"error\":{\"code\":\"operation_error\",\"message\":\"The computation produced a non-finite result.\"},\"ok\":false}\n{\"error\":{\"code\":\"operation_error\",\"message\":\"The computation produced a non-finite result.\"},\"ok\":false}\n{\"error\":{\"code\":\"operation_error\",\"message\":\"The computation produced a non-finite result.\"},\"ok\":false}\n{\"ok\":true,\"result\":3.6787944117145103e-301}\n{\"ok\":true,\"result\":{\"exact\":false,\"text\":\"3.67879441171451E-301\",\"value\":{\"real\":{\"_0\":3.6787944117145103e-301}}}}\n{\"error\":{\"code\":\"operation_error\",\"message\":\"The computation produced a non-finite result.\"},\"ok\":false}\n{\"error\":{\"code\":\"operation_error\",\"message\":\"The computation produced a non-finite result.\"},\"ok\":false}\n{\"ok\":true,\"result\":0.20755374871029747}\n{\"ok\":true,\"result\":{\"exact\":false,\"text\":\"0.207553748710297\",\"value\":{\"real\":{\"_0\":0.20755374871029747}}}}\n{\"ok\":true,\"result\":1}\n{\"ok\":true,\"result\":{\"exact\":false,\"text\":\"1\",\"value\":{\"real\":{\"_0\":1}}}}\n{\"ok\":true,\"result\":0}\n{\"ok\":true,\"result\":{\"exact\":false,\"text\":\"0\",\"value\":{\"real\":{\"_0\":0}}}}\n{\"ok\":true,\"result\":3.183098861837573e-301}\n{\"ok\":true,\"result\":{\"exact\":false,\"text\":\"3.18309886183757E-301\",\"value\":{\"real\":{\"_0\":3.183098861837573e-301}}}}\n{\"ok\":true,\"result\":0}\n{\"ok\":true,\"result\":{\"exact\":false,\"text\":\"0\",\"value\":{\"real\":{\"_0\":0}}}}\n{\"ok\":true,\"result\":3.9894228040144286e+49}\n{\"ok\":true,\"result\":{\"exact\":false,\"text\":\"3.98942280401443E+49\",\"value\":{\"real\":{\"_0\":3.9894228040144286e+49}}}}\n{\"ok\":true,\"result\":0.25}\n{\"ok\":true,\"result\":{\"exact\":false,\"text\":\"0.25\",\"value\":{\"real\":{\"_0\":0.25}}}}\n{\"ok\":true,\"result\":0}\n{\"ok\":true,\"result\":{\"exact\":false,\"text\":\"0\",\"value\":{\"real\":{\"_0\":0}}}}\n",
+      "stderr": "",
+      "finishedAt": "2026-12-31T03:13:45.014559+00:00",
+      "elapsedMilliseconds": 100.21315199992387
+    },
+    "MCP": {
+      "command": [
+        "/workspace/scratch/089b88c9dc40/Axiom/.build/x86_64-unknown-linux-gnu/debug/axiom-mcp"
+      ],
+      "stdin": "{\"jsonrpc\": \"2.0\", \"id\": \"initialize\", \"method\": \"initialize\", \"params\": {\"protocolVersion\": \"2025-11-25\", \"capabilities\": {}, \"clientInfo\": {\"name\": \"density-reference\", \"version\": \"1\"}}}\n{\"jsonrpc\": \"2.0\", \"method\": \"notifications/initialized\"}\n{\"jsonrpc\": \"2.0\", \"id\": \"0\", \"method\": \"tools/call\", \"params\": {\"name\": \"distribution\", \"arguments\": {\"name\": \"normal\", \"op\": \"pdf\", \"mean\": 0, \"sd\": 1e-300, \"x\": 4e-299}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"1\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"normaldist(0,1e-300).pdf(4e-299)\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"2\", \"method\": \"tools/call\", \"params\": {\"name\": \"distribution\", \"arguments\": {\"name\": \"normal\", \"op\": \"pdf\", \"mean\": 0, \"sd\": 1e-300, \"x\": -4e-299}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"3\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"normaldist(0,1e-300).pdf(-4e-299)\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"4\", \"method\": \"tools/call\", \"params\": {\"name\": \"distribution\", \"arguments\": {\"name\": \"normal\", \"op\": \"pdf\", \"mean\": 0, \"sd\": 1e-200, \"x\": 3.9e-199}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"5\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"normaldist(0,1e-200).pdf(3.9e-199)\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"6\", \"method\": \"tools/call\", \"params\": {\"name\": \"distribution\", \"arguments\": {\"name\": \"normal\", \"op\": \"pdf\", \"mean\": 0, \"sd\": 1e+300, \"x\": 0}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"7\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"normaldist(0,1e+300).pdf(0)\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"8\", \"method\": \"tools/call\", \"params\": {\"name\": \"distribution\", \"arguments\": {\"name\": \"normal\", \"op\": \"pdf\", \"mean\": -1e+308, \"sd\": 1e+308, \"x\": 1e+308}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"9\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"normaldist(-1e+308,1e+308).pdf(1e+308)\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"10\", \"method\": \"tools/call\", \"params\": {\"name\": \"distribution\", \"arguments\": {\"name\": \"normal\", \"op\": \"pdf\", \"mean\": 0, \"sd\": 1, \"x\": 40}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"11\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"normaldist(0,1).pdf(40)\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"12\", \"method\": \"tools/call\", \"params\": {\"name\": \"distribution\", \"arguments\": {\"name\": \"normal\", \"op\": \"pdf\", \"mean\": 0, \"sd\": 1, \"x\": 0}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"13\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"normaldist(0,1).pdf(0)\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"14\", \"method\": \"tools/call\", \"params\": {\"name\": \"distribution\", \"arguments\": {\"name\": \"normal\", \"op\": \"pdf\", \"mean\": 0, \"sd\": 1, \"x\": 2}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"15\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"normaldist(0,1).pdf(2)\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"16\", \"method\": \"tools/call\", \"params\": {\"name\": \"distribution\", \"arguments\": {\"name\": \"normal\", \"op\": \"pdf\", \"mean\": 0, \"sd\": 1e-300, \"x\": 0}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"17\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"normaldist(0,1e-300).pdf(0)\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"18\", \"method\": \"tools/call\", \"params\": {\"name\": \"distribution\", \"arguments\": {\"name\": \"t\", \"op\": \"pdf\", \"df\": 1, \"shift\": 0, \"scale\": 1e-300, \"x\": 1e-100}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"19\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"tdist(1,0,1e-300).pdf(1e-100)\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"20\", \"method\": \"tools/call\", \"params\": {\"name\": \"distribution\", \"arguments\": {\"name\": \"t\", \"op\": \"pdf\", \"df\": 3, \"shift\": 0, \"scale\": 1e-200, \"x\": 1e-100}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"21\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"tdist(3,0,1e-200).pdf(1e-100)\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"22\", \"method\": \"tools/call\", \"params\": {\"name\": \"distribution\", \"arguments\": {\"name\": \"t\", \"op\": \"pdf\", \"df\": 0.25, \"shift\": 0, \"scale\": 1e-300, \"x\": 1e+50}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"23\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"tdist(0.25,0,1e-300).pdf(1e+50)\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"24\", \"method\": \"tools/call\", \"params\": {\"name\": \"distribution\", \"arguments\": {\"name\": \"t\", \"op\": \"pdf\", \"df\": 1e-06, \"shift\": 0, \"scale\": 5e-324, \"x\": 1}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"25\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"tdist(1e-06,0,5e-324).pdf(1)\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"26\", \"method\": \"tools/call\", \"params\": {\"name\": \"distribution\", \"arguments\": {\"name\": \"t\", \"op\": \"pdf\", \"df\": 5e-324, \"shift\": 0, \"scale\": 1, \"x\": 0}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"27\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"tdist(5e-324,0,1).pdf(0)\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"28\", \"method\": \"tools/call\", \"params\": {\"name\": \"distribution\", \"arguments\": {\"name\": \"t\", \"op\": \"pdf\", \"df\": 1, \"shift\": -1e+308, \"scale\": 1e+308, \"x\": 1e+308}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"29\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"tdist(1,-1e+308,1e+308).pdf(1e+308)\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"30\", \"method\": \"tools/call\", \"params\": {\"name\": \"distribution\", \"arguments\": {\"name\": \"t\", \"op\": \"pdf\", \"df\": 1, \"shift\": 0, \"scale\": 1, \"x\": 1}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"31\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"tdist(1,0,1).pdf(1)\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"32\", \"method\": \"tools/call\", \"params\": {\"name\": \"distribution\", \"arguments\": {\"name\": \"t\", \"op\": \"pdf\", \"df\": 128, \"shift\": 0, \"scale\": 1, \"x\": 2}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"33\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"tdist(128,0,1).pdf(2)\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"34\", \"method\": \"tools/call\", \"params\": {\"name\": \"distribution\", \"arguments\": {\"name\": \"t\", \"op\": \"pdf\", \"df\": 1e+308, \"shift\": 0, \"scale\": 1, \"x\": 1}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"35\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"tdist(1e+308,0,1).pdf(1)\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"36\", \"method\": \"tools/call\", \"params\": {\"name\": \"distribution\", \"arguments\": {\"name\": \"exponential\", \"op\": \"pdf\", \"rate\": 1e+300, \"x\": 8e-298}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"37\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"exponentialdist(1e+300).pdf(8e-298)\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"38\", \"method\": \"tools/call\", \"params\": {\"name\": \"distribution\", \"arguments\": {\"name\": \"exponential\", \"op\": \"pdf\", \"rate\": 1e+300, \"x\": 0}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"39\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"exponentialdist(1e+300).pdf(0)\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"40\", \"method\": \"tools/call\", \"params\": {\"name\": \"distribution\", \"arguments\": {\"name\": \"exponential\", \"op\": \"pdf\", \"rate\": 1e-300, \"x\": 8e+302}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"41\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"exponentialdist(1e-300).pdf(8e+302)\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"42\", \"method\": \"tools/call\", \"params\": {\"name\": \"distribution\", \"arguments\": {\"name\": \"exponential\", \"op\": \"pdf\", \"rate\": 1e-300, \"x\": 0}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"43\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"exponentialdist(1e-300).pdf(0)\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"44\", \"method\": \"tools/call\", \"params\": {\"name\": \"distribution\", \"arguments\": {\"name\": \"exponential\", \"op\": \"pdf\", \"rate\": 3, \"x\": -1}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"45\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"exponentialdist(3).pdf(-1)\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"46\", \"method\": \"tools/call\", \"params\": {\"name\": \"distribution\", \"arguments\": {\"name\": \"gamma\", \"op\": \"pdf\", \"shape\": 0.5, \"scale\": 1e+300, \"x\": 1e-300}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"47\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"gammadist(0.5,1e+300).pdf(1e-300)\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"48\", \"method\": \"tools/call\", \"params\": {\"name\": \"distribution\", \"arguments\": {\"name\": \"gamma\", \"op\": \"pdf\", \"shape\": 1, \"scale\": 1e+300, \"x\": 1e-300}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"49\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"gammadist(1,1e+300).pdf(1e-300)\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"50\", \"method\": \"tools/call\", \"params\": {\"name\": \"distribution\", \"arguments\": {\"name\": \"gamma\", \"op\": \"pdf\", \"shape\": 2, \"scale\": 1e+300, \"x\": 1e+300}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"51\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"gammadist(2,1e+300).pdf(1e+300)\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"52\", \"method\": \"tools/call\", \"params\": {\"name\": \"distribution\", \"arguments\": {\"name\": \"gamma\", \"op\": \"pdf\", \"shape\": 2, \"scale\": 1e-300, \"x\": 1e+300}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"53\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"gammadist(2,1e-300).pdf(1e+300)\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"54\", \"method\": \"tools/call\", \"params\": {\"name\": \"distribution\", \"arguments\": {\"name\": \"gamma\", \"op\": \"pdf\", \"shape\": 0.5, \"scale\": 1, \"x\": 1}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"55\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"gammadist(0.5,1).pdf(1)\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"56\", \"method\": \"tools/call\", \"params\": {\"name\": \"distribution\", \"arguments\": {\"name\": \"gamma\", \"op\": \"pdf\", \"shape\": 1, \"scale\": 1, \"x\": 0}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"57\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"gammadist(1,1).pdf(0)\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"58\", \"method\": \"tools/call\", \"params\": {\"name\": \"distribution\", \"arguments\": {\"name\": \"f\", \"op\": \"pdf\", \"df1\": 2, \"df2\": 2, \"x\": 1e+200}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"59\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"fdist(2,2).pdf(1e+200)\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"60\", \"method\": \"tools/call\", \"params\": {\"name\": \"distribution\", \"arguments\": {\"name\": \"f\", \"op\": \"pdf\", \"df1\": 1, \"df2\": 1, \"x\": 1e+200}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"61\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"fdist(1,1).pdf(1e+200)\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"62\", \"method\": \"tools/call\", \"params\": {\"name\": \"distribution\", \"arguments\": {\"name\": \"f\", \"op\": \"pdf\", \"df1\": 1e+300, \"df2\": 1, \"x\": 1e+100}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"63\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"fdist(1e+300,1).pdf(1e+100)\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"64\", \"method\": \"tools/call\", \"params\": {\"name\": \"distribution\", \"arguments\": {\"name\": \"f\", \"op\": \"pdf\", \"df1\": 1, \"df2\": 1e+300, \"x\": 1e-100}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"65\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"fdist(1,1e+300).pdf(1e-100)\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"66\", \"method\": \"tools/call\", \"params\": {\"name\": \"distribution\", \"arguments\": {\"name\": \"f\", \"op\": \"pdf\", \"df1\": 2, \"df2\": 2, \"x\": 1}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"67\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"fdist(2,2).pdf(1)\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"68\", \"method\": \"tools/call\", \"params\": {\"name\": \"distribution\", \"arguments\": {\"name\": \"f\", \"op\": \"pdf\", \"df1\": 3, \"df2\": 7, \"x\": -1}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"69\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"fdist(3,7).pdf(-1)\"}}}\n",
+      "startedAt": "2026-12-31T03:13:45.015143+00:00",
+      "exitCode": 0,
+      "stdout": "{\"id\":\"initialize\",\"jsonrpc\":\"2.0\",\"result\":{\"capabilities\":{\"tools\":{\"listChanged\":false}},\"instructions\":\"Offline math and editable documents through Axiom's shared engine. Inspect convergence, residuals, domains and diagnostics. Rendered images are not editable documents. Existing file saves require revision preconditions. Recognition results require review before calculation.\",\"protocolVersion\":\"2025-11-25\",\"serverInfo\":{\"name\":\"axiom-mcp\",\"title\":\"Axiom\",\"version\":\"0.1.0-beta.1\"}}}\n{\"id\":\"0\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"0\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"result\":0}}}\n{\"id\":\"2\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"0\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"result\":0}}}\n{\"id\":\"4\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"0\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"result\":0}}}\n{\"id\":\"6\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"3.9894228040143265e-301\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"result\":3.9894228040143265e-301}}}\n{\"id\":\"8\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"5.3990966513188e-310\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"result\":5.3990966513188e-310}}}\n{\"id\":\"10\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"0\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"result\":0}}}\n{\"id\":\"12\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"0.3989422804014327\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"result\":0.3989422804014327}}}\n{\"id\":\"14\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"0.05399096651318806\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"result\":0.05399096651318806}}}\n{\"id\":\"16\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"3.989422804014327e+299\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"result\":3.989422804014327e+299}}}\n{\"id\":\"1\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"exact\\\":false,\\\"text\\\":\\\"0\\\",\\\"value\\\":{\\\"real\\\":{\\\"_0\\\":0}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"exact\":false,\"text\":\"0\",\"value\":{\"real\":{\"_0\":0}}}}}\n{\"id\":\"18\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"0\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"result\":0}}}\n{\"id\":\"7\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"exact\\\":false,\\\"text\\\":\\\"3.98942280401433E-301\\\",\\\"value\\\":{\\\"real\\\":{\\\"_0\\\":3.9894228040143265e-301}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"exact\":false,\"text\":\"3.98942280401433E-301\",\"value\":{\"real\":{\"_0\":3.9894228040143265e-301}}}}}\n{\"id\":\"20\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"0\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"result\":0}}}\n{\"id\":\"5\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"exact\\\":false,\\\"text\\\":\\\"0\\\",\\\"value\\\":{\\\"real\\\":{\\\"_0\\\":0}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"exact\":false,\"text\":\"0\",\"value\":{\"real\":{\"_0\":0}}}}}\n{\"id\":\"22\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"0\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"result\":0}}}\n{\"id\":\"13\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"exact\\\":false,\\\"text\\\":\\\"0.398942280401433\\\",\\\"value\\\":{\\\"real\\\":{\\\"_0\\\":0.3989422804014327}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"exact\":false,\"text\":\"0.398942280401433\",\"value\":{\"real\":{\"_0\":0.3989422804014327}}}}}\n{\"id\":\"24\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"0\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"result\":0}}}\n{\"id\":\"15\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"exact\\\":false,\\\"text\\\":\\\"0.0539909665131881\\\",\\\"value\\\":{\\\"real\\\":{\\\"_0\\\":0.05399096651318806}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"exact\":false,\"text\":\"0.0539909665131881\",\"value\":{\"real\":{\"_0\":0.05399096651318806}}}}}\n{\"id\":\"3\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"exact\\\":false,\\\"text\\\":\\\"0\\\",\\\"value\\\":{\\\"real\\\":{\\\"_0\\\":0}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"exact\":false,\"text\":\"0\",\"value\":{\"real\":{\"_0\":0}}}}}\n{\"id\":\"26\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"0\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"result\":0}}}\n{\"id\":\"28\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"6.36619772367583e-310\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"result\":6.36619772367583e-310}}}\n{\"id\":\"9\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"exact\\\":false,\\\"text\\\":\\\"5.3990966513188E-310\\\",\\\"value\\\":{\\\"real\\\":{\\\"_0\\\":5.3990966513188e-310}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"exact\":false,\"text\":\"5.3990966513188E-310\",\"value\":{\"real\":{\"_0\":5.3990966513188e-310}}}}}\n{\"id\":\"30\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"0.15915494309189535\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"result\":0.15915494309189535}}}\n{\"id\":\"17\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"exact\\\":false,\\\"text\\\":\\\"3.98942280401433E+299\\\",\\\"value\\\":{\\\"real\\\":{\\\"_0\\\":3.989422804014327e+299}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"exact\":false,\"text\":\"3.98942280401433E+299\",\"value\":{\"real\":{\"_0\":3.989422804014327e+299}}}}}\n{\"id\":\"32\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"0.05471247013363601\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"result\":0.05471247013363601}}}\n{\"id\":\"11\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"exact\\\":false,\\\"text\\\":\\\"0\\\",\\\"value\\\":{\\\"real\\\":{\\\"_0\\\":0}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"exact\":false,\"text\":\"0\",\"value\":{\"real\":{\"_0\":0}}}}}\n{\"id\":\"34\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"0.24197072451914498\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"result\":0.24197072451914498}}}\n{\"id\":\"21\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"exact\\\":false,\\\"text\\\":\\\"0\\\",\\\"value\\\":{\\\"real\\\":{\\\"_0\\\":0}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"exact\":false,\"text\":\"0\",\"value\":{\"real\":{\"_0\":0}}}}}\n{\"id\":\"36\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"0\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"result\":0}}}\n{\"id\":\"23\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"exact\\\":false,\\\"text\\\":\\\"0\\\",\\\"value\\\":{\\\"real\\\":{\\\"_0\\\":0}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"exact\":false,\"text\":\"0\",\"value\":{\"real\":{\"_0\":0}}}}}\n{\"id\":\"38\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"1e+300\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"result\":1e+300}}}\n{\"id\":\"19\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"exact\\\":false,\\\"text\\\":\\\"0\\\",\\\"value\\\":{\\\"real\\\":{\\\"_0\\\":0}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"exact\":false,\"text\":\"0\",\"value\":{\"real\":{\"_0\":0}}}}}\n{\"id\":\"40\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"0\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"result\":0}}}\n{\"id\":\"33\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"exact\\\":false,\\\"text\\\":\\\"0.054712470133636\\\",\\\"value\\\":{\\\"real\\\":{\\\"_0\\\":0.05471247013363601}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"exact\":false,\"text\":\"0.054712470133636\",\"value\":{\"real\":{\"_0\":0.05471247013363601}}}}}\n{\"id\":\"42\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"1e-300\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"result\":1e-300}}}\n{\"id\":\"27\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"exact\\\":false,\\\"text\\\":\\\"0\\\",\\\"value\\\":{\\\"real\\\":{\\\"_0\\\":0}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"exact\":false,\"text\":\"0\",\"value\":{\"real\":{\"_0\":0}}}}}\n{\"id\":\"44\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"0\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"result\":0}}}\n{\"id\":\"31\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"exact\\\":false,\\\"text\\\":\\\"0.159154943091895\\\",\\\"value\\\":{\\\"real\\\":{\\\"_0\\\":0.15915494309189535}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"exact\":false,\"text\":\"0.159154943091895\",\"value\":{\"real\":{\"_0\":0.15915494309189535}}}}}\n{\"id\":\"25\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"exact\\\":false,\\\"text\\\":\\\"0\\\",\\\"value\\\":{\\\"real\\\":{\\\"_0\\\":0}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"exact\":false,\"text\":\"0\",\"value\":{\"real\":{\"_0\":0}}}}}\n{\"id\":\"46\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"operation_error\\\",\\\"message\\\":\\\"The computation produced a non-finite result.\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"operation_error\",\"message\":\"The computation produced a non-finite result.\"}}}}\n{\"id\":\"48\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"operation_error\\\",\\\"message\\\":\\\"The computation produced a non-finite result.\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"operation_error\",\"message\":\"The computation produced a non-finite result.\"}}}}\n{\"id\":\"29\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"exact\\\":false,\\\"text\\\":\\\"6.36619772367583E-310\\\",\\\"value\\\":{\\\"real\\\":{\\\"_0\\\":6.36619772367583e-310}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"exact\":false,\"text\":\"6.36619772367583E-310\",\"value\":{\"real\":{\"_0\":6.36619772367583e-310}}}}}\n{\"id\":\"50\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"3.6787944117145103e-301\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"result\":3.6787944117145103e-301}}}\n{\"id\":\"35\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"exact\\\":false,\\\"text\\\":\\\"0.241970724519145\\\",\\\"value\\\":{\\\"real\\\":{\\\"_0\\\":0.24197072451914498}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"exact\":false,\"text\":\"0.241970724519145\",\"value\":{\"real\":{\"_0\":0.24197072451914498}}}}}\n{\"id\":\"52\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"operation_error\\\",\\\"message\\\":\\\"The computation produced a non-finite result.\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"operation_error\",\"message\":\"The computation produced a non-finite result.\"}}}}\n{\"id\":\"39\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"exact\\\":false,\\\"text\\\":\\\"1E+300\\\",\\\"value\\\":{\\\"real\\\":{\\\"_0\\\":1e+300}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"exact\":false,\"text\":\"1E+300\",\"value\":{\"real\":{\"_0\":1e+300}}}}}\n{\"id\":\"54\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"0.20755374871029747\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"result\":0.20755374871029747}}}\n{\"id\":\"37\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"exact\\\":false,\\\"text\\\":\\\"0\\\",\\\"value\\\":{\\\"real\\\":{\\\"_0\\\":0}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"exact\":false,\"text\":\"0\",\"value\":{\"real\":{\"_0\":0}}}}}\n{\"id\":\"56\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"1\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"result\":1}}}\n{\"id\":\"43\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"exact\\\":false,\\\"text\\\":\\\"1E-300\\\",\\\"value\\\":{\\\"real\\\":{\\\"_0\\\":1e-300}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"exact\":false,\"text\":\"1E-300\",\"value\":{\"real\":{\"_0\":1e-300}}}}}\n{\"id\":\"58\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"0\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"result\":0}}}\n{\"id\":\"45\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"exact\\\":false,\\\"text\\\":\\\"0\\\",\\\"value\\\":{\\\"real\\\":{\\\"_0\\\":0}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"exact\":false,\"text\":\"0\",\"value\":{\"real\":{\"_0\":0}}}}}\n{\"id\":\"60\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"3.183098861837573e-301\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"result\":3.183098861837573e-301}}}\n{\"id\":\"55\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"exact\\\":false,\\\"text\\\":\\\"0.207553748710297\\\",\\\"value\\\":{\\\"real\\\":{\\\"_0\\\":0.20755374871029747}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"exact\":false,\"text\":\"0.207553748710297\",\"value\":{\"real\":{\"_0\":0.20755374871029747}}}}}\n{\"id\":\"62\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"0\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"result\":0}}}\n{\"id\":\"57\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"exact\\\":false,\\\"text\\\":\\\"1\\\",\\\"value\\\":{\\\"real\\\":{\\\"_0\\\":1}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"exact\":false,\"text\":\"1\",\"value\":{\"real\":{\"_0\":1}}}}}\n{\"id\":\"64\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"3.9894228040144286e+49\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"result\":3.9894228040144286e+49}}}\n{\"id\":\"47\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"operation_error\\\",\\\"message\\\":\\\"The computation produced a non-finite result.\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"operation_error\",\"message\":\"The computation produced a non-finite result.\"}}}}\n{\"id\":\"66\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"0.25\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"result\":0.25}}}\n{\"id\":\"49\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"operation_error\\\",\\\"message\\\":\\\"The computation produced a non-finite result.\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"operation_error\",\"message\":\"The computation produced a non-finite result.\"}}}}\n{\"id\":\"68\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"0\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"result\":0}}}\n{\"id\":\"59\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"exact\\\":false,\\\"text\\\":\\\"0\\\",\\\"value\\\":{\\\"real\\\":{\\\"_0\\\":0}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"exact\":false,\"text\":\"0\",\"value\":{\"real\":{\"_0\":0}}}}}\n{\"id\":\"61\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"exact\\\":false,\\\"text\\\":\\\"3.18309886183757E-301\\\",\\\"value\\\":{\\\"real\\\":{\\\"_0\\\":3.183098861837573e-301}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"exact\":false,\"text\":\"3.18309886183757E-301\",\"value\":{\"real\":{\"_0\":3.183098861837573e-301}}}}}\n{\"id\":\"53\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"operation_error\\\",\\\"message\\\":\\\"The computation produced a non-finite result.\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"operation_error\",\"message\":\"The computation produced a non-finite result.\"}}}}\n{\"id\":\"41\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"exact\\\":false,\\\"text\\\":\\\"0\\\",\\\"value\\\":{\\\"real\\\":{\\\"_0\\\":0}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"exact\":false,\"text\":\"0\",\"value\":{\"real\":{\"_0\":0}}}}}\n{\"id\":\"63\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"exact\\\":false,\\\"text\\\":\\\"0\\\",\\\"value\\\":{\\\"real\\\":{\\\"_0\\\":0}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"exact\":false,\"text\":\"0\",\"value\":{\"real\":{\"_0\":0}}}}}\n{\"id\":\"51\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"exact\\\":false,\\\"text\\\":\\\"3.67879441171451E-301\\\",\\\"value\\\":{\\\"real\\\":{\\\"_0\\\":3.6787944117145103e-301}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"exact\":false,\"text\":\"3.67879441171451E-301\",\"value\":{\"real\":{\"_0\":3.6787944117145103e-301}}}}}\n{\"id\":\"65\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"exact\\\":false,\\\"text\\\":\\\"3.98942280401443E+49\\\",\\\"value\\\":{\\\"real\\\":{\\\"_0\\\":3.9894228040144286e+49}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"exact\":false,\"text\":\"3.98942280401443E+49\",\"value\":{\"real\":{\"_0\":3.9894228040144286e+49}}}}}\n{\"id\":\"67\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"exact\\\":false,\\\"text\\\":\\\"0.25\\\",\\\"value\\\":{\\\"real\\\":{\\\"_0\\\":0.25}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"exact\":false,\"text\":\"0.25\",\"value\":{\"real\":{\"_0\":0.25}}}}}\n{\"id\":\"69\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"exact\\\":false,\\\"text\\\":\\\"0\\\",\\\"value\\\":{\\\"real\\\":{\\\"_0\\\":0}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"exact\":false,\"text\":\"0\",\"value\":{\"real\":{\"_0\":0}}}}}\n",
+      "stderr": "",
+      "finishedAt": "2026-12-31T03:13:45.050925+00:00",
+      "elapsedMilliseconds": 35.7932209954015
+    }
+  },
+  "verificationIssues": [],
+  "scope": "Independent fixed density values only; not all distributions or full native product acceptance.",
+  "version": {
+    "build": "55",
+    "displayName": "Axiom 0.1.0 Beta 1",
+    "version": "0.1.0-beta.1"
+  },
+  "cliPassed": 44,
+  "mcpPassed": 44,
+  "failedCases": [
+    "normal-scaled-tail-structured",
+    "normal-scaled-tail-expression",
+    "normal-scaled-left-tail-structured",
+    "normal-scaled-left-tail-expression",
+    "normal-other-scale-tail-structured",
+    "normal-other-scale-tail-expression",
+    "cauchy-scaled-tail-structured",
+    "cauchy-scaled-tail-expression",
+    "student-three-scaled-tail-structured",
+    "student-three-scaled-tail-expression",
+    "student-quarter-scaled-tail-structured",
+    "student-quarter-scaled-tail-expression",
+    "student-standardization-overflow-structured",
+    "student-standardization-overflow-expression",
+    "student-subnormal-degree-center-structured",
+    "student-subnormal-degree-center-expression",
+    "exponential-scaled-tail-structured",
+    "exponential-scaled-tail-expression",
+    "gamma-underflowing-ratio-structured",
+    "gamma-underflowing-ratio-expression",
+    "gamma-exponential-small-ratio-structured",
+    "gamma-exponential-small-ratio-expression",
+    "gamma-true-tail-underflow-structured",
+    "gamma-true-tail-underflow-expression",
+    "f-overflowing-ratio-structured",
+    "f-overflowing-ratio-expression"
+  ],
+  "passed": false
+}
