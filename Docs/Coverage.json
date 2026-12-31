@@ -8042,6 +8042,12 @@
           "sourceFingerprint": "2ec8e4648aa6164f1dd4c99211d2ea8284244f4fbd98a6bf80b3139bbad98c8b",
           "record": "Docs/Evidence/Cloud-ListedPath67.json",
           "scope": "A selected root spelling is preserved for documents and typed entry responses. A directory link redirected after authorization is rejected."
+        },
+        {
+          "build": 67,
+          "sourceFingerprint": "20952d710b26396a0456ac77e08a8821c4414616abec26cd4c524e6495d6cd06",
+          "record": "Docs/Evidence/Cloud-CoordinatedPaths67.json",
+          "scope": "Input directory aliases and real file link targets remain distinct. Added a real AppKit file-presenter regression, pending on macOS."
         }
       ]
     },
@@ -9324,6 +9330,12 @@
           "build": 67,
           "record": "Docs/Evidence/Cloud-Native-167527a.json",
           "scope": "Six directory methods reported a different root spelling on Darwin. Needs confirmation after 829ca2c."
+        },
+        {
+          "build": 67,
+          "sourceFingerprint": "20952d710b26396a0456ac77e08a8821c4414616abec26cd4c524e6495d6cd06",
+          "record": "Docs/Evidence/Cloud-CoordinatedPaths67.json",
+          "scope": "The earlier Darwin listing passed, file operations reached 29/36 per executable. Linux is now 36/36 per helper. Await Darwin for the corrected receipts, error details, stderr and byte-preserving Trash round trip."
         }
       ]
     },
@@ -10110,10 +10122,10 @@
     "build": 67,
     "branch": "codex/cloud-computation-20261231",
     "restoredCommit": "1d0745ae81c70933db1561661dfa92bdc8ed5745",
-    "implementationParent": "2740aa00718dd8d2304589932701aed78244a3cc",
+    "implementationParent": "46670831cfbf30dc16d9cce1daf0ae5f39db023a",
     "continuation": "Docs/DevelopmentProgress.md",
     "verificationRecord": "Docs/Build66Integration.json",
-    "validation": "The two equation solver branches now use a single exact count per eligible quartic. Each proof stays attached to its own verified factor. The result includes the number of discarded real branches. Added regressions for two empty factors on either side of retained real roots and for a cancelled quartic that must not generate a spurious numerator proof. All 72 selected XCTest, 28 native ABI checks, 22 fixed helper cases, 17 solver, 39 exclusion and 27 quadratic cases per interface passed after integration.",
+    "validation": "The Darwin 798d558 scoped tests passed the 28 directory and coordinated writer methods but each packaged helper failed 7/36 file cases. Six receipts shortened the requested /private/var parent, two moves also emitted a sandbox extension diagnostic, and the missing parent error depended on localized Cocoa text. A real parent link and missing directory reproduced two failing methods on Linux. Receipts now report the requested equivalent parent while disk access still uses actual coordinated URLs. The app-sandbox extension request is conditional on the entitlement. Post-move presenter notification and the original system Trash URL remain intact. All 43 selected Linux XCTest passed, with 36 file and 14 listing cases per helper. Darwin checks remain open.",
     "ciStatus": "This local source has no Mac or physical acceptance yet. Read the latest source-specific links in Docs/DevelopmentProgress.md.",
     "sourceIdentity": "Actual sourceCommit and sourceFingerprint are recorded by the executing CI tools; neither is invented before the integration commit.",
     "releaseStatus": "Blocked; all 358 original requirements remain pending final acceptance.",
@@ -10238,8 +10250,8 @@
       "geometryHistoricalRun": "https://github.com/airanluo-dot/Axiom/actions/runs/52938364155",
       "autosaveControlResults": "Docs/Evidence/Cloud-AutosaveControls65.json"
     },
-    "sourceFingerprint": "1cb9a0418ea0c0e2a89fc9e4e259601935d4ecf3aa37b3dc9ba899cdcf8b0cc7",
-    "moduleReferenceResults": "Docs/Evidence/Cloud-SturmCombined67.json",
+    "sourceFingerprint": "20952d710b26396a0456ac77e08a8821c4414616abec26cd4c524e6495d6cd06",
+    "moduleReferenceResults": "Docs/Evidence/Cloud-CoordinatedPaths67.json",
     "previousCI": "https://github.com/airanluo-dot/Axiom/actions/runs/52951897364",
     "previousCIResults": "Docs/Evidence/Cloud-Native-d47f6f6.json",
     "parallelNativeStatistics": {

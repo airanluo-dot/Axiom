@@ -1,5 +1,15 @@
 # Axiom development continuation
 
+## CoordinatedPaths67 on `codex/cloud-computation-20261231`, build 67
+
+Parent `46670831cfbf30dc16d9cce1daf0ae5f39db023a`. The source fingerprint is
+`20952d710b26396a0456ac77e08a8821c4414616abec26cd4c524e6495d6cd06`. [Results and commands](Evidence/Cloud-CoordinatedPaths67.json)
+and [raw outputs](Evidence/Cloud-CoordinatedPaths67.zip) are from Linux before the push.
+
+The Darwin 798d558 scoped tests passed the 28 directory and coordinated writer methods but each packaged helper failed 7/36 file cases. Six receipts shortened the requested /private/var parent, two moves also emitted a sandbox extension diagnostic, and the missing parent error depended on localized Cocoa text. A real parent link and missing directory reproduced two failing methods on Linux. Receipts now report the requested equivalent parent while disk access still uses actual coordinated URLs. The app-sandbox extension request is conditional on the entitlement. Post-move presenter notification and the original system Trash URL remain intact. All 43 selected Linux XCTest passed, with 36 file and 14 listing cases per helper. Darwin checks remain open.
+
+See [earlier Mac diagnostics](https://github.com/airanluo-dot/Axiom/actions/runs/52961519887/job/163975243256). Repeat with the packaged binaries. Preserve stderr and require both 36/36 file suites, actual system Trash, restored fixture bytes, original directory checks and the registered presenter callback. No status promoted on the strength of the portable results.
+
 ## SturmCombined67 on `codex/cloud-computation-20261231`, build 67
 
 Parent `2740aa00718dd8d2304589932701aed78244a3cc`. The source fingerprint is

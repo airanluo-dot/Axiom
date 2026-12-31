@@ -10,6 +10,11 @@ import xml.etree.ElementTree as ET
 from version import ROOT
 
 LISTING_TESTS = {
+    'AxiomDocumentTests.CoordinatedPathTests': [
+        'testResultsKeepEquivalentParentSpellingsButFollowSourceFiles',
+        'testMissingParentHasAStableDomainErrorAndIsNotCreated',
+        'testCoordinatedMoveNotifiesTheRegisteredPresenterOfTheActualNewFile',
+    ],
     'AxiomDocumentTests.DocumentListingTests': [
         'testHiddenFilesAndDirectoriesKeepExistingEnumerationSemantics',
         'testFileSymlinkRetainsItsNameWithoutFollowingDirectoryLinks',

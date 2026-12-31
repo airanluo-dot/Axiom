@@ -116,7 +116,7 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p artifacts/native-list
-          python3 script/native_swift_test.py --parallel --filter 'DocumentListingTests|DocumentListScopeTests|ListedPathSpellingTests|DocumentFileOperationsTests|AutomationTests.FileOperationsTests' --xunit-output artifacts/native-list/tests.xml 2>&1 | tee artifacts/native-list/file-tests.log
+          python3 script/native_swift_test.py --parallel --filter 'CoordinatedPathTests|DocumentListingTests|DocumentListScopeTests|ListedPathSpellingTests|DocumentFileOperationsTests|AutomationTests.FileOperationsTests' --xunit-output artifacts/native-list/tests.xml 2>&1 | tee artifacts/native-list/file-tests.log
           PYTHONPATH=script python3 - <<'PY'
           from pathlib import Path
           from check_native_methods import check_cases, LISTING_TESTS

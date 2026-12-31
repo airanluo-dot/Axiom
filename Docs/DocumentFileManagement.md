@@ -37,8 +37,14 @@ path (or null if the system does not provide it). Directory creation returns
 `entries` of `path`, `name` and `kind`.
 
 On macOS, Foundation coordination uses the URLs actually passed to its accessor.
-Moves notify presenters before and after the move. The Trash destination must be
-taken from the system output, never constructed. Relevant primary documentation:
+Coordinated writes use the moving option and notify file presenters of the new
+location after success. The related-item extension request before a move is
+specific to hosts with the App Sandbox entitlement. It is unnecessary in the
+unsandboxed app and helpers. The Trash destination always comes from the system.
+When two paths refer to the same parent and name, receipts keep the authorized
+spelling of that parent. Source file links still identify their resolved targets.
+Missing parents produce a stable directory error before coordination and are
+checked again by the accessor. Relevant primary documentation:
 [coordinated writes](https://developer.apple.com/documentation/foundation/nsfilecoordinator/coordinate(writingitemat:options:writingitemat:options:error:byaccessor:)),
 [willMoveTo](https://developer.apple.com/documentation/foundation/nsfilecoordinator/item(at:willmoveto:)),
 [didMoveTo](https://developer.apple.com/documentation/foundation/nsfilecoordinator/item(at:didmoveto:))

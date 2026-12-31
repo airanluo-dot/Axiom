@@ -1,6 +1,7 @@
 import Foundation
 #if canImport(Darwin)
 import Darwin
+import Security
 #else
 import Glibc
 #endif
@@ -54,6 +55,25 @@ enum DocumentWriterLocks {
 }
 
 extension DocumentStore {
+    /// File coordination may spell the same parent differently, particularly
+    /// an alias of a system temporary directory. Keep a matching requested
+    /// parent in the receipt. Never substitute a different entry or a file
+    /// alias for the resolved target, and never use the receipt URL for I/O.
+    private func reportedLocation(_ actual: URL, requested: URL) -> URL {
+        guard actual.lastPathComponent == requested.lastPathComponent,
+              actual.deletingLastPathComponent().resolvingSymlinksInPath().path
+                == requested.deletingLastPathComponent().resolvingSymlinksInPath().path else { return actual }
+        return requested
+    }
+
+    #if os(macOS)
+    private static var usesAppSandbox: Bool {
+        guard let task = SecTaskCreateFromSelf(nil) else { return true }
+        let value = SecTaskCopyValueForEntitlement(task, "com.apple.security.app-sandbox" as CFString, nil)
+        return (value as? Bool) == true
+    }
+    #endif
+
     /// Copy the original file bytes, including its document ID and revision.
     /// This is not a clone with an independent document identity.
     public func copy(from source: URL, to destination: URL, expectedRevision: UUID? = nil) throws -> DocumentFileChange {
@@ -67,8 +87,15 @@ extension DocumentStore {
 
     private func changeFile(from source: URL, to destination: URL, expectedRevision: UUID?, copying: Bool) throws -> DocumentFileChange {
         try Task.checkCancellation()
+        let requestedSource = source, requestedDestination = destination
         let source = source.standardizedFileURL.resolvingSymlinksInPath()
         let destination = try creationURL(destination)
+        try requireDirectory(destination.deletingLastPathComponent())
+        func report(_ change: DocumentFileChange) -> DocumentFileChange {
+            DocumentFileChange(source: reportedLocation(change.source, requested: requestedSource),
+                               destination: reportedLocation(change.destination, requested: requestedDestination),
+                               document: change.document)
+        }
         guard source.path != destination.path else {
             throw DocumentError.invalid("Source and destination must be different paths")
         }
@@ -80,7 +107,13 @@ extension DocumentStore {
             result = Result {
                 try self.changeFileLocked(from: actualSource, to: actualDestination,
                                           expectedRevision: expectedRevision, copying: copying,
-                                          beforeMove: { coordinator.item(at: actualSource, willMoveTo: actualDestination) },
+                                          beforeMove: {
+                                              // willMoveTo requests a related-item sandbox extension.
+                                              // Only sandboxed processes require that permission handoff.
+                                              if Self.usesAppSandbox {
+                                                  coordinator.item(at: actualSource, willMoveTo: actualDestination)
+                                              }
+                                          },
                                           afterMove: { coordinator.item(at: actualSource, didMoveTo: actualDestination) })
             }
         }
@@ -91,11 +124,11 @@ extension DocumentStore {
             coordinator.coordinate(writingItemAt: source, options: .forMoving, writingItemAt: destination,
                                    options: [], error: &coordinationError, byAccessor: accessor)
         }
-        if let result { return try result.get() }
+        if let result { return report(try result.get()) }
         if let coordinationError { throw coordinationError }
         throw DocumentError.invalid("Document file operation was not coordinated")
         #else
-        return try changeFileLocked(from: source, to: destination, expectedRevision: expectedRevision, copying: copying)
+        return report(try changeFileLocked(from: source, to: destination, expectedRevision: expectedRevision, copying: copying))
         #endif
     }
 
@@ -124,6 +157,7 @@ extension DocumentStore {
     public func trash(at source: URL, expectedRevision: UUID) throws -> DocumentTrashResult {
         try Task.checkCancellation()
         #if os(macOS)
+        let requestedSource = source
         let source = source.standardizedFileURL.resolvingSymlinksInPath()
         // Reject invalid/stale requests before asking presenters to accommodate removal.
         guard try source.resourceValues(forKeys: [.isRegularFileKey]).isRegularFile == true else {
@@ -143,7 +177,8 @@ extension DocumentStore {
                     let document = try self.checkedFile(at: actualSource, expectedRevision: expectedRevision)
                     var resultingURL: NSURL?
                     try FileManager.default.trashItem(at: actualSource, resultingItemURL: &resultingURL)
-                    return DocumentTrashResult(source: actualSource, destination: resultingURL.map { $0 as URL }, document: document)
+                    return DocumentTrashResult(source: self.reportedLocation(actualSource, requested: requestedSource),
+                                               destination: resultingURL.map { $0 as URL }, document: document)
                 }
             }
         }
@@ -159,14 +194,16 @@ extension DocumentStore {
     @discardableResult
     public func createDirectory(at directory: URL) throws -> URL {
         try Task.checkCancellation()
+        let requested = directory
         let directory = try creationURL(directory)
+        try requireDirectory(directory.deletingLastPathComponent())
         let create: (URL) throws -> URL = { actualDirectory in
             try self.requireDirectory(actualDirectory.deletingLastPathComponent())
             return try DocumentWriterLocks.withLocks(at: [actualDirectory]) {
                 try Task.checkCancellation()
                 try self.requireAbsent(actualDirectory)
                 try FileManager.default.createDirectory(at: actualDirectory, withIntermediateDirectories: false)
-                return actualDirectory
+                return self.reportedLocation(actualDirectory, requested: requested)
             }
         }
         #if os(macOS)
@@ -224,8 +261,12 @@ extension DocumentStore {
     }
 
     private func requireDirectory(_ url: URL) throws {
-        guard try url.resourceValues(forKeys: [.isDirectoryKey]).isDirectory == true else {
-            throw DocumentError.invalid("Directory path must identify a directory")
+        do {
+            guard try url.resourceValues(forKeys: [.isDirectoryKey]).isDirectory == true else {
+                throw DocumentError.invalid("Directory path must identify a directory")
+            }
+        } catch let error as CocoaError where error.code == .fileNoSuchFile || error.code == .fileReadNoSuchFile {
+            throw DocumentError.invalid("Directory does not exist: " + url.path)
         }
     }
 
