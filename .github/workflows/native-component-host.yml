@@ -1,0 +1,124 @@
+name: Verify native components in the actual Axiom app host
+on:
+  push:
+    branches: [codex/native-component-host-20261231]
+    paths:
+      - '.github/workflows/native-component-host.yml'
+      - 'Axiom.xcodeproj/project.pbxproj'
+      - 'Axiom.xcodeproj/xcshareddata/xcschemes/AxiomNativeComponentTests.xcscheme'
+      - 'script/test_native_component_host.py'
+      - 'Tests/AxiomAppTests/NativePointReadoutTests.swift'
+      - 'Sources/AxiomApp/Views/NativePlotTraceAccessibility.swift'
+permissions:
+  contents: read
+concurrency:
+  group: axiom-native-component-host-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  evidence-gates:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 0
+      - name: Preserve actual source identity and unchanged current component expectations
+        run: |
+          set -euo pipefail
+          mkdir -p artifacts/native-component-gates
+          python3 - <<'PY'
+          import ast, json, os, pathlib, subprocess, sys
+          root = pathlib.Path(os.environ['GITHUB_WORKSPACE']).resolve()
+          sys.path.insert(0, str(root/'script'))
+          from verify_native_student_document import source_metadata
+          meta = source_metadata(root)
+          if not meta.get('sourceCommit') or meta['sourceCommit'] != os.environ['GITHUB_SHA']:
+              raise RuntimeError('The real checkout does not match the requested source commit')
+          base = 'db1851c0ef4a4b7776a695a1b85d880fada6e07c'
+          for path in ('Tests/AxiomAppTests/NativePointReadoutTests.swift',
+                       'Sources/AxiomApp/Views/NativePlotTraceAccessibility.swift',
+                       'Tests/AxiomStudentUITests/StudentWorkflowUITests.swift', 'Package.swift'):
+              original = subprocess.check_output(['git','-c','safe.directory='+str(root),'-C',str(root),
+                                                  'show',base+':'+path])
+              if (root/path).read_bytes() != original:
+                  raise RuntimeError('The hosted target changed the preserved source: '+path)
+          ast.parse((root/'script/test_native_component_host.py').read_text())
+          record = dict(meta, currentDB185ProductAndAssertionsUnchanged=True,
+                        nativeExecution=False, swiftCompile='not-run')
+          (root/'artifacts/native-component-gates/Source.json').write_text(json.dumps(record,indent=2)+'\n')
+          print(json.dumps(record,ensure_ascii=False))
+          PY
+      - name: Reject incomplete counts, wrong test hosts and altered actual observations
+        run: |
+          set -euo pipefail
+          python3 script/test_native_component_host.py --check-configuration 2>&1 | tee artifacts/native-component-gates/configuration.log
+          python3 script/test_native_component_host.py --self-test 2>&1 | tee artifacts/native-component-gates/gates.log
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: Axiom-native-component-gates-${{ github.sha }}
+          path: artifacts/native-component-gates/
+          if-no-files-found: error
+          retention-days: 14
+  app-host:
+    needs: evidence-gates
+    runs-on: xcode-27
+    timeout-minutes: 45
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 0
+      - uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: .native-math
+          key: native-math-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('ThirdParty/native-math.lock.json', 'script/build_native_math.py') }}
+      - name: Generate current version fields and run one actual app-hosted XCTest batch
+        run: |
+          set -euo pipefail
+          python3 script/version.py
+          python3 script/test_native_component_host.py --output artifacts/native-component-host
+      - name: Retain readable original results and actual process observations
+        if: always()
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          root = Path('artifacts/native-component-host')
+          for name, marker in (('Results.json','AXIOM_COMPONENT_HOST_RESULT'),
+                               ('ProbeObservations.json','AXIOM_COMPONENT_HOST_PROBES')):
+              path = root/name
+              if path.is_file():
+                  print(marker+'_BEGIN')
+                  print(path.read_text())
+                  print(marker+'_END')
+              else:
+                  print(marker+'_MISSING')
+          for name in ('build-for-testing','test-without-building'):
+              for channel in ('stdout','stderr'):
+                  path = root/'Logs'/(name+'.'+channel+'.log')
+                  if not path.is_file():
+                      continue
+                  lines = path.read_text(errors='replace').splitlines()
+                  matches = [line for line in lines if any(word in line.lower() for word in
+                      ('error:', 'failed', 'test case', 'test suite', 'testing started', 'testing failed', 'testing succeeded'))]
+                  print('AXIOM_COMPONENT_PHASE_DIAGNOSTIC '+name+' '+channel)
+                  for line in matches:
+                      print(line)
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: Axiom-native-component-host-${{ github.sha }}
+          path: |
+            artifacts/native-component-host/*.json
+            artifacts/native-component-host/*.xctestrun
+            artifacts/native-component-host/Logs/
+            artifacts/native-component-host/Probes/
+            artifacts/native-component-host/Attachments/
+            artifacts/native-component-host/*.xcresult/
+          if-no-files-found: error
+          retention-days: 14
