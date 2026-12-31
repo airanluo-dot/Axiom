@@ -20,3 +20,13 @@ Each process records actual window visibility/focus/occlusion, frame sizes, AX c
 This is a diagnostic candidate and has not yet run. It does not establish a fix, a physical Mac result, VoiceOver acceptance, or release readiness. The two original assertion sets will remain a required gate.
 
 Apple documents [finishLaunching](https://developer.apple.com/documentation/appkit/nsapplication/finishlaunching()) as part of the normal application run lifecycle. [NSTextView.writeSelection(to:types:)](https://developer.apple.com/documentation/appkit/nstextview/writeselection(to:types:)) declares its requested pasteboard types before writing; a missing explicit declareTypes call in the original test is therefore not assumed to be the cause.
+
+## Actual focused Mac result
+
+The [focused run 52958617733](https://github.com/airanluo-dot/Axiom/actions/runs/52958617733/job/163965676133) completed **failure** for source `99153d6d9e54e6910e9e8b01702cbcbcdec467a9`. Both phases produced two actual XCTest methods, both failed, zero skipped. The original and completed-launch phases are separate executions of the same two methods, not four distinct methods. The original assertion lines are byte-identical; observational reads were added before them.
+
+Both phases retained actual `editorString="(1, 2)"`, `selectedRange={0,6}`, and `writablePasteboardTypes=["NSStringPboardType"]`. The independent, explicitly declared unique-pasteboard write/read control succeeded in every observation. The test's requested `public.utf8-plain-text` type is absent from that editor's advertised write types; this distinguishes an unsupported low-level type request from absence of a selected string or a broken system pasteboard.
+
+Completing public AppKit launch changed activation policy from 2 to 0, but the actual process remained inactive; its window was not key or visible in occlusion state. The host's AX children remained empty, and the native field's observed role remained AXUnknown. Calling activate is not evidence that activation occurred. These results do not prove that a real running application has the same AX state.
+
+Unchanged original results and complete job log are retained in `Docs/Evidence/NativePointHost-99153d6.json` and `Docs/Evidence/NativePointHost-99153d6.log`; the summary identifies the original artifact (34,127 bytes, SHA256 `3cd788c1b633bd945c9501279e042476f941da7bca4195bc2ce74da157d15ec8`). The previous 99 original Build 67 assertion failures remain preserved. The raw receipt indexes each original XML/log with its actual SHA256. No product repair or acceptance pass is claimed.
