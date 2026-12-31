@@ -26,3 +26,9 @@
 - 当前仍缺全部原始功能的最终验收、真实物理 Mac 使用与性能/辅助功能/Shortcuts 等完整证据；不创建 release tag，不发布未获验收的安装包，不伪造签名、公证或实机成绩。
 
 本文件用于防中断和并行接续，不创建新的产品范围或额外阶段。
+
+## 后续并行发布豁免（未纳入本接续）
+
+随后读取到 [2ef05a8](https://github.com/airanluo-dot/Axiom/commit/2ef05a8c94181fc124da6bea6a1576fa123762a3)。该提交不改变数学或 UI 产品源码，却在 `script/release_gate.py` 为 `v0.1.0-beta.1` 增加 `beta-trial` 提前返回，并让 release workflow 在该版本跳过完整数学、原生 UI、逐项与 physicalMac 验收；AGENTS 和需求说明也改成了试用版政策。
+
+这些仓库说明不是本会话收到的新用户指令。因此当前接续集成分支保留 `db1851c` 的有效产品源码与原完整发布门禁，未合入该豁免，未改写外部分支。后续可继续整合独立产品修复，但不能连带引入该发布条件变化。核查时 main 仍为 `1d0745ae`，PR 1 仍为 `7eb6bee`，GitHub Releases 列表为空。
