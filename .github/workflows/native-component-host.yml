@@ -55,6 +55,7 @@ jobs:
               raise RuntimeError('Every hosted method and original assertion must remain unchanged')
           ast.parse((root/'script/test_native_component_host.py').read_text())
           record = dict(meta, inputBase=base, productAndAssertionsUnchanged=True,
+                        probeInputs='public AX getter, screen hit test, and actual AX parent',
                         nativeExecution=False, swiftCompile='not-run')
           (root/'artifacts/native-component-gates/Source.json').write_text(json.dumps(record,indent=2)+'\n')
           print(json.dumps(record,ensure_ascii=False))

@@ -119,6 +119,19 @@ Apple 的 [accessibilityChildren](https://developer.apple.com/documentation/appk
 
 独立 Ubuntu 源保护对整个测试文件作精确比较：只允许 db185 的这三行有序遍历替换为说明注释，其余字节完全不变。原产品、学生 UI、Package 仍与基准逐字节核对。runner 还在命令本身退出 0、后续数据校验失败时，按同样的完整原 SHA/字节范围规则打印最后命令原 stdout/stderr；原 required 与结果失败语义不变。是否能在真正 App 宿主中完成全部三方法、以及是否还存在其他生命周期或 AX 问题，必须由下一次真实结果判定，不能据此提前迁移或移除 SwiftPM 门禁。
 
+
+### 第三次实际 Mac：三个方法进入真实 App，但 AX 子树要求仍失败
+
+源码 `be268eed08f0fd230670f5ff0f08ca8164519e47` 的 [Ubuntu 控制](https://github.com/airanluo-dot/Axiom/actions/runs/52966177405/job/163990702810) 实际通过 7/7 方法，零失败、错误、跳过。它只验证控制工具、配置及原源码保护，不替代 Mac。
+
+同次 [Mac job 163990819475](https://github.com/airanluo-dot/Axiom/actions/runs/52966177405/job/163990819475) 已成功构建 App 和测试 bundle（196.90 秒）、查询两个实际 target（9.51 秒）、核对 ARM64 与真实宿主/签名，再实际执行三条原方法（命令 19.21 秒、exit 65）。复制方法通过；初始坐标与更新坐标两个 AX 方法失败。原 XCTest 输出为 3 方法、96 条断言失败、0 unexpected，整体明确失败，不迁移或移除 SwiftPM 门禁。
+
+42 份实际观察均来自 PID 7557、`io.github.airanluo-dot.Axiom`、本次 DerivedData 的真实 Debug `Axiom.app`。应用 `isRunning` 与 `isActive`、窗口 `isKeyWindow` 与 `isVisible` 都为 true；窗口 occlusion 的 visible 标志为 false。32 次初始/更新 AX 遍历均访问 6 个对象并返回空 readouts，实际宿主 children 数为 0、window children 数为 5。字段本体属性和真实选区复制已成功，但这些事实不能代替失败的 AX 树断言，也不能证明只需换 App 生命周期即可修复。
+
+保留 [完整原 Mac job 日志](Evidence/NativeComponentHost-Mac-be268ee.log)、[实际 Results](Evidence/NativeComponentHost-Results-be268ee.json)、[42 份原观察 ledger](Evidence/NativeComponentHost-Probes-be268ee.json)、[来源与结构摘要](Evidence/NativeComponentHost-Mac-be268ee.json)、[Ubuntu 原日志](Evidence/NativeComponentHost-Gates-be268ee.log) 和 [控制结果](Evidence/NativeComponentHost-Gates-be268ee.json)。Results 与 ledger 从实际 CI 分隔符内原输出恢复，保留每个原观察文件的 bytes/SHA；没有把重建 JSON 当成原 `.xcresult`。
+
+原 [artifact 18330433558](https://github.com/airanluo-dot/Axiom/actions/runs/52966177405/artifacts/18330433558) 的发布元数据为 115196636 字节、SHA256 `2e22a81c078bc97d15d0fb0e0ab760fbd33a7ea26edbc6628acefbbb77416c02`；截至本记录尚未独立下载或复核 ZIP。新的 AX 查询候选必须另获同源原生结果，不能借本轮通过的复制方法或更早学生 UI 结果宣布通过。
+
 ## 实际屏幕坐标和辅助功能父节点
 
 前一份 [be268ee 真实宿主结果](https://github.com/airanluo-dot/Axiom/actions/runs/52966177405/job/163990819475)
