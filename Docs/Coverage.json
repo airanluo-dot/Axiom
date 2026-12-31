@@ -5381,6 +5381,14 @@
           "sourceFingerprint": "bdbad4b3e01019b9f65016f2a52e48480b7bbc71acbf31b5fc7c6f10d13eb8e5",
           "record": "Docs/Evidence/Cloud-RationalIntegrals67.json",
           "scope": "Rational antiderivatives over supported linear and quadratic factors, including repeated factors of either discriminant sign. Retained exclusions, substitution priority, angle units, variable names and resource errors. Higher irreducible factors remain unsupported."
+        },
+        {
+          "sourceCommit": "e37e012f20ab30522e6207707535005c9cfc5e38",
+          "sourceFingerprint": "fb05fc0e73f4b27327d51c5abf435c6714ccf96cfa960b1f0d4b1c8b7500c312",
+          "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52967515673",
+          "record": "Docs/Evidence/RationalPartialFractions-After-Summary.json",
+          "testSource": "Tests/AxiomMathTests/RationalPartialFractionIntegrationTests.swift; Tests/AxiomMathTests/RationalPartialFractionQuadraticTests.swift",
+          "scope": "Actual Linux repair: all 41 selected XCTest methods pass, including the unchanged original 39 and two additional quadratic controls. Both helpers pass the unchanged 20 rational integration cases (303 real operations each, 104 primitive values, 104 derivatives, 39 component increments, 56 original-domain rejections); original 21 factor, 22 Sturm and 32 lazy cases pass. Frozen input/checker/original-test hashes match the permanently retained failed baseline. The finite FLINT/exact-RREF path verifies its coefficient identity; higher unsupported factors, Mac and complete CAS acceptance remain pending."
         }
       ]
     },
@@ -10308,10 +10316,10 @@
     "build": 67,
     "branch": "codex/cloud-computation-20261231",
     "restoredCommit": "1d0745ae81c70933db1561661dfa92bdc8ed5745",
-    "implementationParent": "060bce45c82bbb895c2b0dd64c36d2f49f9ad389",
+    "implementationParent": "f1c6f204f9ba80fcab34af7bcc04a8bde570f134",
     "continuation": "Docs/DevelopmentProgress.md",
     "verificationRecord": "Docs/Build66Integration.json",
-    "validation": "Register a returned temporary Trash item only after checking its full original bytes and regular-file identity. If a later result comparison fails, cleanup still runs. A replacement, a symbolic link or a newly occupied input path is refused. All 17 portable cleanup controls passed. Both Linux helpers passed the 36 file and 14 listing cases. No native Trash operation was performed by the controls.",
+    "validation": "Integrated source. See source-specific module receipts in the continuation. Awaiting full verification of this exact tree.",
     "ciStatus": "This local source has no Mac or physical acceptance yet. Read the latest source-specific links in Docs/DevelopmentProgress.md.",
     "sourceIdentity": "Actual sourceCommit and sourceFingerprint are recorded by the executing CI tools; neither is invented before the integration commit.",
     "releaseStatus": "Blocked; all 358 original requirements remain pending final acceptance.",
@@ -10465,7 +10473,7 @@
     "mergeCommit": "167527a95b0ff98939e7d5c4b440c1e97d31e1d1",
     "pullRequest": "https://github.com/airanluo-dot/Axiom/pull/1",
     "prCI": "https://github.com/airanluo-dot/Axiom/actions/runs/52951897364",
-    "mergedSource": "1947e0dc5538adb2fbfee28e7e272b1dc23a6edc",
+    "mergedSource": "a59a85d91e4823e55dedf9f62fbec29587c3c9f8",
     "publicationPolicy": "beta-trial",
     "fullAcceptanceRequiredForTrial": false,
     "previousHostCIResults": "Docs/Evidence/Cloud-AppHost-ab1f004.json"
