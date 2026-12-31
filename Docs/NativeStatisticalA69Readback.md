@@ -52,3 +52,7 @@
 CLI 和 MCP 只读取这些真实 UI 保存的文件，原记录 `documentMutationOperations=[]`。每个接口对默认三图与配置三图都核对完整世界几何、原始样本及独立 Fraction 参考；两组接口结果相等，所有 verificationIssues 为空。配置后的密度柱高为 1、2/3、1/3，点堆横坐标为 1/4、5/4、9/4，箱体纵向范围为 [-4,-2]，上须延伸到 19/2；这是实际共享引擎返回的完整记录，不是测试写回的答案。
 
 本次不声称 Finder 已验收，原 receipt 明确 `finderSelectionVerification=not-run`。全部 358 项要求、发布门禁、实体使用和剩余功能范围不变。
+
+## 后续原始截图补核
+
+并行归档提交 `07d169a8f49057e110d89b4586ef40f71326b92d` 已保存三幅原 PNG。本次直接读取三幅原字节，均同时匹配该归档报告和前述 UI 附件 ledger 的 SHA-256；另实际查看重开曲线与已配置统计窗口两幅图。可见曲线交点、密度柱、六个堆叠点和移至下方的箱线图与对应 receipt 一致。逐图身份见 [补充回执](Evidence/NativeStatisticalUI-a69bcfd/SelectedScreensReadback.json)。这补齐所选三幅原图的字节读取，未重新运行 246 个像素断言，也未下载完整官方 ZIP；完整视觉与实体体验仍 pending。
