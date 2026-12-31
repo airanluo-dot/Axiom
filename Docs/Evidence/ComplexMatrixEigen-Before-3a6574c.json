@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "sourceCommit": "3a6574c0d2bf6455b2d9bb2720cd784070df55e6",
+  "sourceFingerprint": "858a411ed4d4940b6d90e2c5675c7b75f222a6702ad087b2e6d0d1c72f5121d4",
+  "base": "acaf8c924bfc6cf1b72011f8dff3053c33201816",
+  "runURL": "https://github.com/airanluo-dot/Axiom/actions/runs/53002190651",
+  "jobURL": "https://github.com/airanluo-dot/Axiom/actions/runs/53002190651/job/164110889623",
+  "environment": {
+    "sourceCommit": "3a6574c0d2bf6455b2d9bb2720cd784070df55e6",
+    "baseSource": "acaf8c924bfc6cf1b72011f8dff3053c33201816",
+    "sourceFingerprint": "858a411ed4d4940b6d90e2c5675c7b75f222a6702ad087b2e6d0d1c72f5121d4",
+    "phase": "before",
+    "productDifferencesFromBase": [],
+    "worktreeChanges": [],
+    "system": "Linux",
+    "architecture": "x86_64",
+    "swiftVersion": "Swift version 6.2.4 (swift-6.2.4-RELEASE)\nTarget: x86_64-unknown-linux-gnu",
+    "nativeExecuted": false
+  },
+  "productChanged": false,
+  "summary": {
+    "xctest": 96,
+    "passed": 80,
+    "failed": 16,
+    "retainedPassed": 78,
+    "newProtocolCount": 56,
+    "cliPassed": 2,
+    "mcpPassed": 2,
+    "verificationIssues": []
+  },
+  "artifact": {
+    "id": 18345301601,
+    "name": "ComplexMatrixEigen-3a6574c0d2bf6455b2d9bb2720cd784070df55e6",
+    "size_in_bytes": 1745273,
+    "url": "https://api.github.com/repos/airanluo-dot/Axiom/actions/artifacts/18345301601",
+    "archive_download_url": "https://api.github.com/repos/airanluo-dot/Axiom/actions/artifacts/18345301601/zip",
+    "expired": false,
+    "created_at": "2026-12-31T16:49:47Z",
+    "expires_at": "2027-01-14T16:49:45Z",
+    "updated_at": "2026-12-31T16:49:47Z",
+    "digest": "sha256:0c2de288f8776422c7e1eddf7804881985a20c3f8471996f2a14de19e88064d2",
+    "workflow_run": {
+      "id": 53002190651,
+      "repository_id": 1518101032,
+      "head_repository_id": 1518101032,
+      "head_branch": "codex/complex-matrix-eigen-20261231",
+      "head_sha": "3a6574c0d2bf6455b2d9bb2720cd784070df55e6"
+    }
+  },
+  "rawHashes": {
+    "jobLog": "fc6429fa571340251c202a28d98b8bba73e3db001ff395fb4f61e2d4659806c2",
+    "collector": "ba6bc1cc6f4b5dec29ebdf0fe8085f5c47adfb3134af5cfa6d367f24ea0f4520",
+    "reference": "620570cd5d67bff733ca92e495316fe7b46f16d28f6e511aa91f88b41ae900e7",
+    "xml": "db0d11f41db10305aa55e236570b77182f81472ad1b8683964fdd1100e5236ef"
+  },
+  "nativeExecuted": false,
+  "fullFeatureAcceptance": false
+}

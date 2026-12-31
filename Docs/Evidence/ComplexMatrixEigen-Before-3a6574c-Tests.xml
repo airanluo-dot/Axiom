@@ -1,0 +1,214 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<testsuites>
+<testsuite name="TestResults" errors="0" tests="96" failures="16" time="10.477643760000001">
+<testcase classname="AxiomMathTests.ComplexInverseToleranceTests" name="testExactlyRepresentedSubnormalSurvivesStrictTolerance" time="0.041475811">
+</testcase>
+<testcase classname="AxiomMathTests.ComplexInverseToleranceTests" name="testRoundedUnitFractionHonorsBothSidesOfItsResidual" time="0.041493313">
+</testcase>
+<testcase classname="AxiomMathTests.GaussianDeterminantTests" name="testConcurrentIndependentDenseDeterminants" time="0.04139926">
+</testcase>
+<testcase classname="AxiomMathTests.ComplexInverseToleranceTests" name="testInconclusiveEntryBoundUsesActualTwoSidedResidual" time="0.041692655">
+</testcase>
+<testcase classname="AxiomMathTests.GaussianDeterminantTests" name="testScalarSignAndRepresentableSubnormalSurvive" time="0.043646699">
+</testcase>
+<testcase classname="AxiomMathTests.GaussianDeterminantTests" name="testRealFractionsSurviveUntilTheFinalProjection" time="0.043979831">
+</testcase>
+<testcase classname="AxiomMathTests.GaussianInverseScalingTests" name="testDenseInversePreservesDifferencesThatWouldDisappearInBinary64" time="0.037931244">
+</testcase>
+<testcase classname="AxiomMathTests.GaussianInverseScalingTests" name="testInverseRestoresDifferentRowScalesOnOutputColumns" time="0.038035038">
+</testcase>
+<testcase classname="AxiomMathTests.GaussianDeterminantTests" name="testTriangularMatrixAboveDenseLimitRetainsItsProduct" time="0.099751442">
+</testcase>
+<testcase classname="AxiomMathTests.GaussianDeterminantTests" name="testNonrepresentableIntermediatesCancelExactly" time="0.101136573">
+</testcase>
+<testcase classname="AxiomNumericsTests.MatrixRangeReplayTests" name="testCancellationReachesOriginalInputReplay" time="0.036321065">
+</testcase>
+<testcase classname="AxiomMathTests.GaussianInverseScalingTests" name="testPermutedScalarExactReciprocalKeepsSignedZero" time="0.036797693">
+</testcase>
+<testcase classname="AxiomNumericsTests.MatrixRangeReplayTests" name="testInconsistencyIsDecidedBeforeProjectingUnrepresentableCoordinates" time="0.040849871">
+</testcase>
+<testcase classname="AxiomNumericsTests.MatrixRangeReplayTests" name="testExactReplayKeepsRelativePivotAndConsistencyThresholds" time="0.046450853">
+</testcase>
+<testcase classname="AxiomNumericsTests.MatrixRangeReplayTests" name="testRestorationIsOnlyRequiredForRequestedCoordinates" time="0.039505927">
+</testcase>
+<testcase classname="AxiomNumericsTests.MatrixRangeReplayTests" name="testRestoredSmallestCoordinateSurvivesAndUnrepresentableCoordinatesFail" time="0.039497232">
+</testcase>
+<testcase classname="AxiomNumericsTests.MatrixRangeReplayTests" name="testRetainsOffDiagonalInformationBeforeRestoringUnits" time="0.050225185">
+</testcase>
+<testcase classname="AxiomNumericsTests.SmallEigenTests" name="testOriginalNonzeroDiagonalRootsAndStructuredCancellation" time="0.047980289">
+</testcase>
+<testcase classname="AxiomAutomationTests.ComplexMatrixEigenTests" name="testBareEngineReturnsPairedDefectiveSpectrumWithoutInventingBasis" time="0.047989336">
+<failure message="failure"></failure>
+</testcase>
+<testcase classname="AxiomAutomationTests.ComplexMatrixEigenTests" name="testCancellationIsNotReplacedByNumericalFailure" time="0.038435217">
+</testcase>
+<testcase classname="AxiomAutomationTests.ComplexMatrixEigenTests" name="testCubicAndQuarticSpectraUseAllAlgebraicMultiplicities" time="0.046394735">
+<failure message="failure"></failure>
+</testcase>
+<testcase classname="AxiomAutomationTests.ComplexMatrixEigenTests" name="testDistinctExactEigenvaluesCannotCollapseIntoFalseMultiplicity" time="0.04640296">
+<failure message="failure"></failure>
+</testcase>
+<testcase classname="AxiomAutomationTests.ComplexMatrixEigenTests" name="testHermitianQuadraticRootsAndComplexRightVectors" time="0.043246119">
+<failure message="failure"></failure>
+</testcase>
+<testcase classname="AxiomAutomationTests.ComplexMatrixEigenTests" name="testLargeCancellationRetainsTinyNonzeroRoot" time="0.043748759">
+<failure message="failure"></failure>
+</testcase>
+<testcase classname="AxiomAutomationTests.ComplexMatrixEigenTests" name="testInstalledEngineUsesTheSameExactAlgebraicSpectrum" time="0.045715025">
+<failure message="failure"></failure>
+</testcase>
+<testcase classname="AxiomNumericsTests.SmallEigenTests" name="testIndependentClosedFormEigenvaluesAndNormalizedVectors" time="0.152574121">
+</testcase>
+<testcase classname="AxiomAutomationTests.ComplexMatrixEigenTests" name="testNonsquareAndBoundedDenseWorkRemainDistinctErrors" time="0.045664189">
+<failure message="failure"></failure>
+</testcase>
+<testcase classname="AxiomAutomationTests.ComplexMatrixEigenTests" name="testNonzeroRootsNeverSilentlyUnderflowOrOverflow" time="0.045360985">
+<failure message="failure"></failure>
+</testcase>
+<testcase classname="AxiomAutomationTests.ComplexMatrixEigenTests" name="testRealEigenBackendAndExactMatrixArithmeticRemainUnchanged" time="0.038496703">
+</testcase>
+<testcase classname="AxiomAutomationTests.ComplexMatrixEigenTests" name="testRepeatedSemisimpleSpectrumKeepsIndependentDirections" time="0.040825714">
+<failure message="failure"></failure>
+</testcase>
+<testcase classname="AxiomAutomationTests.ComplexMatrixEigenTests" name="testRequestedToleranceDoesNotBecomeAFloatingPointFloor" time="0.039130286">
+<failure message="failure"></failure>
+</testcase>
+<testcase classname="AxiomAutomationTests.ComplexMatrixEigenTests" name="testSmallestRightVectorComponentSurvivesProjection" time="0.042017352">
+<failure message="failure"></failure>
+</testcase>
+<testcase classname="AxiomAutomationTests.ComplexMatrixEigenTests" name="testUnrequestedVectorUnderflowDoesNotHideRepresentableEigenvalues" time="0.044086267">
+<failure message="failure"></failure>
+</testcase>
+<testcase classname="AxiomAutomationTests.ComplexMatrixEigenTests" name="testUserFunctionBuiltinQualificationAndUnselectedBranches" time="0.050692189">
+<failure message="failure"></failure>
+</testcase>
+<testcase classname="AxiomAutomationTests.ComplexMatrixEigenTests" name="testWideExactDiagonalRatioAvoidsLegacyLocalABISizeLimit" time="0.052935411">
+<failure message="failure"></failure>
+</testcase>
+<testcase classname="AxiomAutomationTests.ComplexMatrixInverseBoundaryTests" name="testLargeExactRatiosDoNotInheritTheOld4096ByteProjectionLimit" time="0.042678937">
+</testcase>
+<testcase classname="AxiomAutomationTests.ComplexMatrixInverseBoundaryTests" name="testToleranceChecksRoundedResidualWithoutChangingExactRank" time="0.030103133">
+</testcase>
+<testcase classname="AxiomAutomationTests.ComplexMatrixInverseTests" name="testCancellationRemainsCancellation" time="0.035044689">
+</testcase>
+<testcase classname="AxiomAutomationTests.ComplexMatrixInverseTests" name="testExactRealCellsAreNotProjectedBeforeComplexInversion" time="0.028761213">
+</testcase>
+<testcase classname="AxiomAutomationTests.ComplexMatrixInverseTests" name="testExpandedDenseWorkBudgetIsReportedExplicitly" time="0.043565616">
+</testcase>
+<testcase classname="AxiomAutomationTests.ComplexMatrixInverseTests" name="testExtremeFiniteComponentsAndSmallestNonzeroComponent" time="0.044607844">
+</testcase>
+<testcase classname="AxiomAutomationTests.ComplexMatrixInverseTests" name="testNondiagonalAndDenseGaussianRationalInverses" time="0.041925052">
+</testcase>
+<testcase classname="AxiomAutomationTests.ComplexMatrixInverseTests" name="testScalarAndComplexDiagonalInverses" time="0.043981352">
+</testcase>
+<testcase classname="AxiomAutomationTests.ComplexMatrixInverseTests" name="testScalarZeroOrientationsAreRetainedWhereDefinedByTheInput" time="0.043252644">
+</testcase>
+<testcase classname="AxiomAutomationTests.ComplexMatrixInverseTests" name="testSingularDimensionsAndRepresentabilityHaveDistinctErrors" time="0.049073943">
+</testcase>
+<testcase classname="AxiomAutomationTests.ComplexMatrixInverseTests" name="testStructuredOperationPowersAndUserFunctionsShareTheInverse" time="0.060033349">
+</testcase>
+<testcase classname="AxiomAutomationTests.ComplexMatrixInverseTests" name="testUnselectedSingularBranchIsNotEvaluated" time="0.042322052">
+</testcase>
+<testcase classname="AxiomAutomationTests.ComplexMatrixEigenTests" name="testOriginalDiagonalSignedZeroIsRetained" time="0.587240578">
+<failure message="failure"></failure>
+</testcase>
+<testcase classname="AxiomAutomationTests.ComplexMatrixEigenTests" name="testPublicMaximumDimensionDoesNotAllocateUnrequestedVectors" time="0.586453602">
+<failure message="failure"></failure>
+</testcase>
+<testcase classname="AxiomAutomationTests.ComplexMatrixRREFTests" name="testBareEngineReducesOriginalRankDeficientRectangle" time="0.043559416">
+</testcase>
+<testcase classname="AxiomAutomationTests.ComplexMatrixRREFTests" name="testCancellationRemainsCancellation" time="0.038293254">
+</testcase>
+<testcase classname="AxiomAutomationTests.ComplexMatrixRREFTests" name="testDenseWorkLimitIsAResourceError" time="0.038787312">
+</testcase>
+<testcase classname="AxiomAutomationTests.ComplexMatrixRREFTests" name="testDifferentExactRowDenominatorsDisappearWithoutChangingRREF" time="0.045366773">
+</testcase>
+<testcase classname="AxiomAutomationTests.ComplexMatrixRREFTests" name="testInstalledEngineReducesOriginalRankDeficientRectangle" time="0.04342849">
+</testcase>
+<testcase classname="AxiomAutomationTests.ComplexMatrixRREFTests" name="testExactRankDoesNotDiscardTinyNonzeroComplexPivot" time="0.043938103">
+</testcase>
+<testcase classname="AxiomAutomationTests.ComplexMatrixRREFTests" name="testNonzeroProjectionOverflowAndUnderflowAreExplicit" time="0.046011218">
+</testcase>
+<testcase classname="AxiomAutomationTests.ComplexMatrixRREFTests" name="testOtherUnimplementedComplexOperationsRemainExplicit" time="0.089501797">
+</testcase>
+<testcase classname="AxiomAutomationTests.ComplexMatrixRREFTests" name="testPublicMaximumDimensionRemainsAvailableForThinMatrices" time="0.090102146">
+</testcase>
+<testcase classname="AxiomAutomationTests.ComplexMatrixRREFTests" name="testRealExactAndNumericalRREFSemanticsRemainUnchanged" time="0.04958068">
+</testcase>
+<testcase classname="AxiomAutomationTests.ComplexMatrixRREFTests" name="testSmallestNonzeroFinalComponentIsRetained" time="0.045907923">
+</testcase>
+<testcase classname="AxiomAutomationTests.ComplexMatrixRREFTests" name="testToleranceChecksRoundedReconstructionWithoutChangingRank" time="0.046949302">
+</testcase>
+<testcase classname="AxiomAutomationTests.ComplexMatrixRREFTests" name="testRowSwapsAndLeadingZeroColumnsKeepCanonicalPivots" time="0.053879546">
+</testcase>
+<testcase classname="AxiomAutomationTests.ComplexMatrixRREFTests" name="testUserOverrideBuiltinQualificationAndLazyBranches" time="0.056222396">
+</testcase>
+<testcase classname="AxiomAutomationTests.ComplexMatrixSpaceTests" name="testBareEngineSharesFiveOriginalSpaceOperations" time="0.048884699">
+</testcase>
+<testcase classname="AxiomAutomationTests.ComplexMatrixSpaceTests" name="testCancellationRemainsCancellation" time="0.037710515">
+</testcase>
+<testcase classname="AxiomAutomationTests.ComplexMatrixSpaceTests" name="testDenseWorkAndToleranceErrorsRemainDistinct" time="0.041436163">
+</testcase>
+<testcase classname="AxiomAutomationTests.ComplexMatrixRREFTests" name="testWideExactRatioRetainsAnOtherwiseLostPivot" time="0.096868715">
+</testcase>
+<testcase classname="AxiomAutomationTests.ComplexMatrixSpaceTests" name="testExactComplexRankDoesNotDiscardTinyNonzeroPivot" time="0.046870494">
+</testcase>
+<testcase classname="AxiomAutomationTests.ComplexMatrixSpaceTests" name="testFullRankSquareReturnsEmptyRightAndLeftBases" time="0.043302869">
+</testcase>
+<testcase classname="AxiomAutomationTests.ComplexMatrixSpaceTests" name="testIndependentTallBasisHasCanonicalRowsColumnsAndFreeCoordinates" time="0.056157382">
+</testcase>
+<testcase classname="AxiomAutomationTests.ComplexMatrixSpaceTests" name="testLeftNullspaceUsesTransposeWithoutConjugation" time="0.057882488">
+</testcase>
+<testcase classname="AxiomAutomationTests.ComplexMatrixSpaceTests" name="testInstalledEngineSharesFiveOriginalSpaceOperations" time="0.058008685">
+</testcase>
+<testcase classname="AxiomAutomationTests.ComplexMatrixSpaceTests" name="testNamedOverridesBuiltinsStructuredCallsAndLaziness" time="0.052723836">
+</testcase>
+<testcase classname="AxiomAutomationTests.ComplexMatrixSpaceTests" name="testRankAndOriginalColumnSelectionAvoidUnrequestedProjection" time="0.038383723">
+</testcase>
+<testcase classname="AxiomAutomationTests.ComplexMatrixSpaceTests" name="testRealExactAndApproximateSpaceSemanticsRemainUnchanged" time="0.041982557">
+</testcase>
+<testcase classname="AxiomAutomationTests.ComplexMatrixSpaceTests" name="testRequestedBasisRejectsNonzeroOverflowAndUnderflow" time="0.050319862">
+</testcase>
+<testcase classname="AxiomAutomationTests.ComplexMatrixSpaceTests" name="testOriginalColumnsRetainExactFractionsAndSignedZeros" time="0.179443009">
+</testcase>
+<testcase classname="AxiomAutomationTests.ComplexMatrixSpaceTests" name="testPublicMaximumThinShapesRemainAvailableForRequestedResults" time="0.181999629">
+</testcase>
+<testcase classname="AxiomAutomationTests.ComplexMatrixSpaceTests" name="testRoundedKernelAndRowBasisHonorRequestedTolerance" time="0.048412555">
+</testcase>
+<testcase classname="AxiomAutomationTests.MatrixBridgeTests" name="testApproximateNullspaceReturnsIndependentColumnBasis" time="0.04274715">
+</testcase>
+<testcase classname="AxiomAutomationTests.MatrixBridgeTests" name="testApproximateBackendKeepsScaledRowsAndTypedOutput" time="0.051608949">
+</testcase>
+<testcase classname="AxiomAutomationTests.ComplexMatrixSpaceTests" name="testWideExactRatiosDetermineRankAndStayInOriginalColumns" time="0.074690509">
+</testcase>
+<testcase classname="AxiomAutomationTests.MatrixBridgeTests" name="testComplexInverseKeepsImaginaryPartsAndUnimplementedEigenStillRejects" time="0.04753704">
+</testcase>
+<testcase classname="AxiomAutomationTests.MatrixBridgeTests" name="testComplexEigenvectorsAreTypedColumnsPairedWithEigenvalues" time="0.050230525">
+</testcase>
+<testcase classname="AxiomAutomationTests.MatrixBridgeTests" name="testNativeSVDAndPseudoinverseReturnTypedResults" time="0.040183163">
+</testcase>
+<testcase classname="AxiomAutomationTests.MatrixBridgeTests" name="testInstallingBackendPreservesExactDeterminantAndInverse" time="0.049609097">
+</testcase>
+<testcase classname="AxiomAutomationTests.MatrixBridgeTests" name="testDocumentAndAgentEvaluationShareTypedMatrixMultiplication" time="0.080230051">
+</testcase>
+<testcase classname="AxiomAutomationTests.MatrixExpressionTests" name="testMathMLAndLaTeXMatrixRoundtripKeepsMatrixSemantics" time="0.060083782">
+</testcase>
+<testcase classname="AxiomAutomationTests.MatrixExpressionTests" name="testExactLinearSystemsDistinguishUniqueInfiniteAndInconsistent" time="0.072149488">
+</testcase>
+<testcase classname="AxiomAutomationTests.UnifiedComplexMatrixInverseTests" name="testBareAndInstalledEnginesShareRoundedResidualValidation" time="0.038186418">
+</testcase>
+<testcase classname="AxiomAutomationTests.MatrixExpressionTests" name="testProfessionalPrecisionRetainsTypedMatricesAndLazyScalarDependencies" time="0.1178774">
+</testcase>
+<testcase classname="AxiomAutomationTests.MatrixExpressionTests" name="testSourceMatrixToolsPreserveFractionsAndTheirArithmeticLabel" time="0.062712938">
+</testcase>
+<testcase classname="AxiomAutomationTests.UnifiedComplexMatrixInverseTests" name="testBareEngineRetainsWideExactRationalComponents" time="0.045257419">
+</testcase>
+<testcase classname="AxiomAutomationTests.UnifiedComplexMatrixInverseTests" name="testDenseGaussianWorkRangeHasIndependentClosedForm" time="0.501258964">
+</testcase>
+<testcase classname="AxiomAutomationTests.ComplexMatrixInverseTests" name="testOriginalMaximumDimensionIsNotHalvedByInternalRealBlocks" time="2.211062428">
+</testcase>
+<testcase classname="AxiomAutomationTests.UnifiedComplexMatrixInverseTests" name="testPermutedMaximumDimensionRetainsReciprocalZeroOrientation" time="1.709373549">
+</testcase>
+</testsuite>
+</testsuites>

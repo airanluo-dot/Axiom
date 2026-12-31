@@ -30,3 +30,11 @@ swift test --parallel --filter ComplexMatrixEigenTests
 实施边界为非对角矩阵最多 4 阶；对角矩阵保持公开 1…1024 阶。精确实数元素必须保留原有理数，complex/real 元素保留原 binary64 位。零分量与真正极小非零区分，不能将不可表示非零分量归零；distinct 精确根若投影碰撞要明确未收敛。根与向量仅在请求时投影；缺陷谱返回合法配对向量并明确可线性相关，不假造完整基。tolerance 不决定精确代数重数，也不被提升为机器 epsilon。
 
 范围、资源上限和实际已执行结果会随可验证实现补充。当前文档不声称 FLINT 新路径已经由产品实际调用或已通过。
+
+## 已执行的原失败（2026-12-31）
+
+源码 `3a6574c0d2bf6455b2d9bb2720cd784070df55e6` 的 [Linux run 53002190651](https://github.com/airanluo-dot/Axiom/actions/runs/53002190651) 已结束失败。真实 Swift 6.2.4 / Linux x86_64；指纹 `858a411ed4d4940b6d90e2c5675c7b75f222a6702ad087b2e6d0d1c72f5121d4`；产品 Sources 与基准完全相同。
+
+96 个所选 XCTest 实际执行：80 通过、16 失败、0 skip；原 78 方法全部通过，新 18 方法中的实数保留与取消控制通过，16 个缺口/边界方法失败。56 个原始请求全部得到 CLI/MCP 回复，各 2/56 通过；原 97/124、32/7、27、31、48、20、32 协议参考全部通过；42/26/20/10 原 ABI 控制通过。collector verificationIssues=[]，证据有效且产品仍失败。
+
+原 `[[i,1],[1,-i]]` 的公式/builtin 请求实际返回 unsupported_operation，尚未给出任何谱；structured `matrix op:eigenvalues/eigenvectors, expression` 则更早返回 operation_error / Unknown matrix operation。两种首错分开保留：后者未进入数学引擎，前者与裸/安装引擎 XCTest 共同证实非实谱能力缺口。完整日志、原始 requests/replies、XML、源码/二进制/资源指纹永久保存在 `Docs/Evidence/ComplexMatrixEigen-Before-3a6574c*`。后续结果不得覆盖或改写这些原件。
