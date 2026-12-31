@@ -144,3 +144,21 @@ python3 script/test_collection_control_shapes.py
 继续沿已有注册执行。新增 XCTest 由现有完整 Swift 测试自动收集，原生 XCTest
 由主线程现有正确 test host 的完整 Mac 批次运行。当前 success 只证明共享数学
 准备及接口回归；没有实际执行原生绘图、设备 UI 或像素检查。
+
+## 待统一 Mac 的原验证顺序保护
+
+在上述共享 CI 完成后，另作只位于 `#if os(macOS)` 的 3 行改动：
+`draw3D` 接收非逃逸的 `graphEngine` 取值闭包，在原
+`PlotBounds3D.validate()` 成功后才调用。有限且有序的文档边界仍可能相减
+溢出，必须先保留原 3D 范围错误，再决定是否执行定义；不能在调用参数中
+提前执行普通定义。没有改变共享 scene、采样、颜色或 Linux 编译路径。
+
+对应新增第 4 个 `NativeSpatialExportContextTests`：
+使用有限 `±Double.greatestFiniteMagnitude` 的 z 范围，确认文档本身通过
+有限/有序检查，实际原生导出仍抛 `PlotError.invalidArgument`，
+且定义和颜色回调均未执行。该顺序风险来自静态调用次序核对，尚未作为
+实际 Mac 失败或通过报告。此前 3 个原生用例同样仍待统一 Mac SDK 编译和执行。
+
+本附加源码没有新的执行成绩；上一节 Linux 结果仍严格对应
+`59123c873ee7d9e093184cd8f5dc8762bc9efdef`。避免只为 macOS 条件代码
+重复整套 Linux 构建，附加提交不单独启动 Mac，也不将该源码标为原生通过。

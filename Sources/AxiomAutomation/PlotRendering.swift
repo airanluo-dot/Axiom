@@ -335,7 +335,7 @@ public enum PlotRendering {
                     try layout.formula(block.source, mathematics: mathematics, size: 20)
                     try layout.text("[default isometric view]", size: 12)
                     let frame = try layout.frame(height: 430)
-                    try draw3D(block, document: document, context: context, frame: frame, mathModules: mathModules, preparedEngine: graphEngine())
+                    try draw3D(block, document: document, context: context, frame: frame, mathModules: mathModules, preparedEngine: graphEngine)
                 case .geometry:
                     let geometry = try WorkspaceGeometryEvaluator.evaluate(blockID: block.id, in: document, mathModules: mathModules)
                     let frame = try layout.frame(height: 430)
@@ -746,7 +746,7 @@ public enum PlotRendering {
             }
         }
     }
-    private static func draw3D(_ block: MathBlock, document: WorkspaceDocument, context: CGContext, frame: CGRect, mathModules: [any MathFunctionModule], preparedEngine: MathEngine) throws {
+    private static func draw3D(_ block: MathBlock, document: WorkspaceDocument, context: CGContext, frame: CGRect, mathModules: [any MathFunctionModule], preparedEngine: () throws -> MathEngine) throws {
         let settings = document.settings
         let bounds = PlotBounds3D(xMin: settings.xMin, xMax: settings.xMax, yMin: settings.yMin, yMax: settings.yMax, zMin: settings.zMin, zMax: settings.zMax)
         try bounds.validate()
@@ -762,7 +762,7 @@ public enum PlotRendering {
         func projected(_ p: Point3D) -> CGPoint { CGPoint(x: frame.midX + (p.x - p.y) * sqrt(0.5) * scale, y: frame.midY + (p.z * sqrt(2.0 / 3) - (p.x + p.y) / sqrt(6)) * scale) }
         func depth(_ p: Point3D) -> Double { p.x + p.y + p.z }
         context.saveGState(); defer { context.restoreGState() }; context.clip(to: frame)
-        let scene = try SpatialPlotRendering.scene(block, document: document, bounds: bounds, mathModules: mathModules, preparedEngine: preparedEngine)
+        let scene = try SpatialPlotRendering.scene(block, document: document, bounds: bounds, mathModules: mathModules, preparedEngine: preparedEngine())
         let curves = scene.curves, surfaces = scene.surfaces
         // Keep each member's indexed topology. Sorting finished triangles for
         // the isometric projection never joins unrelated surfaces.
