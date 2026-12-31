@@ -17,7 +17,7 @@ DOCUMENT_PATH = 'Documents/StudentWorkflow.axiom'
 MAX_FILE_BYTES = 32 * 1024 * 1024
 MAX_TOTAL_BYTES = 64 * 1024 * 1024
 # The JSON includes base64 plus short metadata. This is not a decoded-file limit.
-MAX_ATTACHMENT_BYTES = 90 * 1024 * 1024
+MAX_ATTACHMENT_BYTES = 96 * 1024 * 1024
 STEMS = (
     '00-empty-workspace', '01-entered-curves-and-intersections',
     '02-canvas-before-save', '03-system-save-panel', '04-system-open-panel',
