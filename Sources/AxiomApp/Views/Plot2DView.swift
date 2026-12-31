@@ -22,6 +22,7 @@ private struct RenderedCurve: Sendable {
 private struct PlotSnapshot2D: Sendable {
     var curves: [RenderedCurve] = []
     var errors: [String] = []
+    var warnings = NativePlotMessages()
     var bounds: PlotBounds2D?
     var revision: UUID?
 }
@@ -35,6 +36,7 @@ struct Plot2DView: View {
     var commitInteraction: (WorkspaceDocument, String, UUID) -> Bool
     @State private var snapshot = PlotSnapshot2D()
     @State private var isRendering = false
+    @State private var showsSamplingDetails = false
     @FocusState private var canvasFocused: Bool
     @State private var trace: Point2D?
     @State private var traceLabel = ""
@@ -190,7 +192,8 @@ struct Plot2DView: View {
                     )
                 }
             }
-            if !snapshot.errors.isEmpty || interactionError != nil {
+            if !snapshot.errors.isEmpty || !snapshot.warnings.immediate.isEmpty
+                || !snapshot.warnings.samplingDetails.isEmpty || interactionError != nil {
                 Divider()
                 diagnostics
             }
@@ -212,24 +215,55 @@ struct Plot2DView: View {
     /// Reserve a compact, scrollable area outside the plot. No point,
     /// tick label or drag target should sit beneath a warning material.
     private var diagnostics: some View {
-        let count = snapshot.errors.count + (interactionError == nil ? 0 : 1)
-        return ScrollView {
-            VStack(alignment: .leading, spacing: 2) {
-                ForEach(snapshot.errors, id: \.self) { message in
-                    Text(message).accessibilityLabel(Text(message))
-                        .accessibilityIdentifier("workspace.plot2d.diagnostic")
+        let details = snapshot.warnings.samplingDetails
+        let messages = snapshot.errors + snapshot.warnings.immediate + (showsSamplingDetails ? details : [])
+        let count = messages.count + (interactionError == nil ? 0 : 1)
+        return VStack(alignment: .leading, spacing: 0) {
+            if !details.isEmpty {
+                Button {
+                    showsSamplingDetails.toggle()
+                } label: {
+                    HStack(spacing: 5) {
+                        Image(systemName: "info.circle")
+                        ViewThatFits(in: .horizontal) {
+                            Text("有限采样不能证明曲线连续，也可能遗漏局部细节。").fixedSize()
+                            Text("有限采样的局限")
+                        }
+                        Spacer(minLength: 0)
+                        Image(systemName: showsSamplingDetails ? "chevron.up" : "chevron.down")
+                    }
+                    .contentShape(Rectangle())
                 }
-                if let interactionError {
-                    Text(interactionError).foregroundStyle(.red)
-                        .accessibilityIdentifier("workspace.plot2d.interaction-error")
-                }
+                .buttonStyle(.plain)
+                .font(.callout)
+                .foregroundStyle(.secondary)
+                .padding(.horizontal, 10).padding(.vertical, 5)
+                .accessibilityIdentifier("workspace.plot2d.sampling")
+                .accessibilityLabel("有限采样不能证明曲线连续，也可能遗漏局部细节。")
+                .accessibilityValue(showsSamplingDetails ? "已展开" : "已收起")
+                .help("查看每条曲线的采样说明")
             }
-            .font(.caption).textSelection(.enabled)
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .padding(.horizontal, 10).padding(.vertical, 3)
+            if count > 0 {
+                ScrollView {
+                    VStack(alignment: .leading, spacing: 3) {
+                        if let interactionError {
+                            Text(interactionError).foregroundStyle(.red)
+                                .accessibilityIdentifier("workspace.plot2d.interaction-error")
+                        }
+                        ForEach(Array(messages.enumerated()), id: \.offset) { _, message in
+                            Text(verbatim: message)
+                                .accessibilityIdentifier("workspace.plot2d.diagnostic")
+                        }
+                    }
+                    .font(.caption).textSelection(.enabled)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .padding(.horizontal, 10).padding(.vertical, 3)
+                }
+                .scrollBounceBehavior(.basedOnSize)
+                .frame(height: CGFloat(min(4, count) * 30 + 6))
+            }
         }
-        .scrollBounceBehavior(.basedOnSize)
-        .frame(height: CGFloat(min(5, count) * 16 + 6))
+        .frame(maxWidth: .infinity, alignment: .leading)
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("workspace.plot2d.errors")
     }
@@ -371,8 +405,7 @@ struct Plot2DView: View {
                         warnings = presentation.diagnostics
                     }
                     for warning in warnings {
-                        let message = title + "：" + warning
-                        if !result.errors.contains(message) { result.errors.append(message) }
+                        result.warnings.append(warning, for: title)
                     }
                     for index in start..<result.curves.count {
                         let path = result.curves[index].path

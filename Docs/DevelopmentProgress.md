@@ -1,5 +1,15 @@
 # Axiom development continuation
 
+## CurveMessages67 on `codex/cloud-computation-20261231`, build 67
+
+Parent `8342ae7196e85473b8ede6614d98e3c2328395ce`. The source fingerprint is
+`5ca4181879081646a2f01442f455e299ab10e1324a3f4ff8df621da8c660e298`. [Results and commands](Evidence/Cloud-CurveMessages67.json)
+and [raw outputs](Evidence/Cloud-CurveMessages67.zip) are from Linux before the push.
+
+A shared sampling limitation is now visible once in Chinese below the plot. The disclosure shows the original notices and titles for each curve. A real 1/x plot keeps its detected splits and omitted samples visible even when the general text is collapsed. Scope, sample budgets and the machine-readable warning text are unchanged. Both helper directions passed the editable student graph workflow. Each passed all 77 elementary and 63 contact cases. 37 XCTest and 5 Swift Testing cases passed.
+
+The next full Mac validation must check the actual disclosure before and after save and after opening a second document. Both original diagnostic strings, 19 probes per capture and the non-overlap and minimum-size conditions remain required. The existing 798d558 Mac run predates this view change.
+
 ## Icon67 on `codex/cloud-computation-20261231`, build 67
 
 Parent `db4044c159e662c54856c1144496ce0505728b48`. The source fingerprint is

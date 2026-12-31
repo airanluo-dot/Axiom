@@ -56,6 +56,11 @@ jobs:
           close_wait = '            try wait(element("workspace.insert", app), predicate: "exists == false",\n                     message: "The final point document did not close before relaunch")\n            output.testDocumentIsOpen = false\n'
           if current.count(close_wait) != 1:
               raise RuntimeError('The last point window must close before a subsequent launch')
+          for state in ("true", "false"):
+              disclosure = f'        try toggleSamplingDetails(app, show: {state})\n'
+              if current.count(disclosure) != 1:
+                  raise RuntimeError('Missing or duplicated sampling disclosure interaction')
+              without_copy_additions = without_copy_additions.replace(disclosure, '')
           if body not in current.replace(close_wait, '') or not without_copy_additions.endswith(old[old.index(helpers):]):
               raise RuntimeError('An original student assertion or helper changed')
           baseline = '5afa2f0395a3f8f5a31dd3eb2d22696527f91e1d'
