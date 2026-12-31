@@ -1,5 +1,13 @@
 # Axiom development continuation
 
+### 面积测量接口的最终声明
+
+接入 [9b4b14d](https://github.com/airanluo-dot/Axiom/commit/9b4b14db4c01f5a5df641aa35b8a1a812b25f432)
+的显式数值声明和原始回放。Build 76 曾按已声明的数学输出类型识别数值。
+集成后只按明确的接口标志 `numericScalar` 解包，缺失、非布尔标记和普通对象继续拒绝。
+原始请求、数学期望值和误差限制不变。使用
+`python3 script/replay_conic_area_mcp_contract.py` 核验旧的两种配置，新的程序再独立执行。
+
 ## Build 77 · Student t 有限区间
 
 [Build 76 原始程序](Evidence/StudentInterval76/Readback.json)在 39 组固定参数的两条调用路径上，

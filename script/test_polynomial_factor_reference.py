@@ -127,11 +127,9 @@ def check(case, output, error):
 
 
 def scalar_result(item):
-    # The fixed conic suite declares the bare measurement type in
-    # expected.outputKind. Never infer a return type from the reply.
-    declared = item.get('expected')
-    return item.get('numericScalar') is True or (
-        isinstance(declared, dict) and declared.get('outputKind') == 'number')
+    # The transport contract is explicit. A mathematical output type alone
+    # cannot authorize unwrapping an otherwise structured response.
+    return item.get('numericScalar') is True
 
 
 def invoke(binary, protocol, requests, *, on_record=None):

@@ -1,0 +1,128 @@
+name: Conic area MCP scalar contract
+on:
+  push:
+    branches: [codex/conic-area-mcp-contract-20261231]
+    paths:
+      - 'Docs/ValidationCases/ConicArea.json'
+      - 'script/test_conic_area_reference.py'
+      - 'script/replay_conic_area_mcp_contract.py'
+      - '.github/workflows/conic-area-mcp-contract.yml'
+permissions:
+  contents: read
+jobs:
+  conic-area-contract:
+    runs-on: ubuntu-24.04
+    container: swift:6.2-noble
+    timeout-minutes: 20
+    defaults:
+      run:
+        shell: bash
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 0
+      - name: Prepare Python and native build prerequisites
+        run: |
+          apt-get update -qq
+          apt-get install -y --no-install-recommends python3 build-essential m4 cmake curl xz-utils ca-certificates
+      - name: Require unchanged product sources and the real checkout
+        id: identity
+        run: |
+          set -euo pipefail
+          mkdir -p artifacts/conic-area-mcp-contract
+          python3 script/version.py
+          python3 - <<'PY'
+          from datetime import datetime, timezone
+          import json, os, pathlib, platform, subprocess, sys
+          sys.path.insert(0, 'script')
+          from release_gate import source_fingerprint
+          from test_formula_context_reference import git_metadata
+          source = git_metadata('rev-parse', 'HEAD')
+          base = 'bc94dd2013424ae94f8200f064adf064f7ef2458'
+          if not source or source != os.environ['GITHUB_SHA']:
+              raise SystemExit('Checkout SHA does not match the workflow')
+          sources = git_metadata('rev-parse', 'HEAD:Sources')
+          if sources != git_metadata('rev-parse', base + ':Sources'):
+              raise SystemExit('This reference-contract repair changed product Sources')
+          record = dict(schemaVersion=1, sourceCommit=source, baseCommit=base,
+                        productSourcesTree=sources, sourceFingerprint=source_fingerprint(),
+                        platform=platform.platform(),
+                        swiftVersion=subprocess.check_output(['swift', '--version'], text=True).strip(),
+                        recordedAtUTC=datetime.now(timezone.utc).isoformat(),
+                        runURL=f"https://github.com/{os.environ['GITHUB_REPOSITORY']}/actions/runs/{os.environ['GITHUB_RUN_ID']}",
+                        nativeExecution=False, releaseAcceptance='pending')
+          pathlib.Path('artifacts/conic-area-mcp-contract/SourceIdentity.json').write_text(
+              json.dumps(record, indent=2) + '\n')
+          print(json.dumps(record))
+          PY
+      - name: Replay the original Debug and Release replies before building
+        id: replay
+        if: ${{ !cancelled() && steps.identity.outcome == 'success' }}
+        run: |
+          set -euo pipefail
+          python3 script/replay_conic_area_mcp_contract.py 2>&1 | tee artifacts/conic-area-mcp-contract/replay.log
+          python3 script/test_conic_area_reference.py --self-test 2>&1 | tee artifacts/conic-area-mcp-contract/reference-controls.log
+          cp artifacts/conic-area/ReferenceControls.json artifacts/conic-area-mcp-contract/ReferenceControls.json
+      - uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
+        id: native-cache
+        if: ${{ !cancelled() && steps.replay.outcome == 'success' }}
+        with:
+          path: .native-math
+          key: native-math-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('ThirdParty/native-math.lock.json', 'script/build_native_math.py') }}
+      - name: Verify locked native dependencies and formula component
+        id: dependencies
+        if: ${{ !cancelled() && steps.replay.outcome == 'success' }}
+        run: |
+          set -euo pipefail
+          python3 script/build_native_math.py --check 2>&1 | tee artifacts/conic-area-mcp-contract/native-math-check.log
+          python3 script/verify_swiftmath.py 2>&1 | tee artifacts/conic-area-mcp-contract/swiftmath-check.log
+      - uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
+        if: ${{ !cancelled() && steps.dependencies.outcome == 'success' && steps.native-cache.outputs.cache-hit != 'true' }}
+        with:
+          path: .native-math
+          key: ${{ steps.native-cache.outputs.cache-primary-key }}
+      - name: Build actual current CLI and MCP
+        id: helpers
+        if: ${{ !cancelled() && steps.dependencies.outcome == 'success' }}
+        run: |
+          set -euo pipefail
+          swift build --product axiom 2>&1 | tee artifacts/conic-area-mcp-contract/cli-build.log
+          swift build --product axiom-mcp 2>&1 | tee artifacts/conic-area-mcp-contract/mcp-build.log
+      - name: Run all unchanged thirty-eight mathematical requests through fresh helpers
+        if: ${{ !cancelled() && steps.helpers.outcome == 'success' }}
+        run: |
+          set -euo pipefail
+          python3 script/test_conic_area_reference.py --output artifacts/conic-area-mcp-contract/ReferenceResults.json 2>&1 | tee artifacts/conic-area-mcp-contract/reference.log
+      - name: Preserve all original result bytes including a failure
+        if: always()
+        run: |
+          python3 - <<'PY'
+          import json, pathlib, sys
+          sys.path.insert(0, 'script')
+          from emit_native_test_evidence import capture, emit_file, source_identity, write_receipt
+          root = pathlib.Path('artifacts/conic-area-mcp-contract')
+          identity = source_identity()
+          summary = dict(schemaVersion=1, **identity, nativeExecution=False, files=[])
+          for name in ['SourceIdentity.json', 'ReplayResults.json', 'ReferenceControls.json',
+                       'ReferenceResults.json', 'replay.log', 'reference-controls.log',
+                       'reference.log', 'native-math-check.log', 'swiftmath-check.log']:
+              entry, raw = capture(root/name)
+              entry['path'] = name
+              entry['logEnvelope'] = emit_file(entry, raw, identity)
+              summary['files'].append(entry)
+          write_receipt(root/'RunSummary.json', summary)
+          print(json.dumps(dict(sourceCommit=identity['sourceCommit'],
+                                files=[{key: row[key] for key in ('path', 'status', 'bytes', 'sha256')}
+                                       for row in summary['files']])))
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: Conic-area-MCP-contract-${{ github.sha }}
+          path: |
+            artifacts/conic-area-mcp-contract/
+            .native-math/BuildReceipt.json
+          if-no-files-found: warn
+          retention-days: 14

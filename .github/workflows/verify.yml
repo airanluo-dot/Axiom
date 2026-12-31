@@ -113,6 +113,7 @@ jobs:
           python3 script/test_conic_transform_reference.py --self-test
           python3 script/test_centered_affine_reference.py --self-test
           python3 script/test_conic_area_reference.py --self-test
+          python3 script/replay_conic_area_mcp_contract.py
           python3 script/test_conic_perimeter_reference.py --self-test
           python3 script/test_student_interval_reference.py --check-reference
           python3 script/test_partial_fraction_transport.py
@@ -254,6 +255,7 @@ jobs:
             artifacts/centered-affine/
             artifacts/conic-area/
             artifacts/conic-perimeter/
+            artifacts/conic-area-mcp-contract/ReplayResults.json
             artifacts/offline-library/ReferenceResults.json
             artifacts/statistical-plot-fences/
             artifacts/statistical-plot-expressions/*.json
