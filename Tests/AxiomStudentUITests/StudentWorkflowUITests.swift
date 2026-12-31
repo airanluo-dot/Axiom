@@ -19,11 +19,16 @@ final class StudentWorkflowUITests: XCTestCase {
     func testTypedCurvesIntersectionsSaveAndReopen() throws {
         continueAfterFailure = false
         let environment = ProcessInfo.processInfo.environment
-        let output = try directory(environment["AXIOM_UI_OUTPUT_PATH"], name: "AXIOM_UI_OUTPUT_PATH")
+        // XCTest writes only within its own standard temporary directory.
+        // The runner exports byte-preserving evidence through XCTAttachment.
+        let output = FileManager.default.temporaryDirectory
+            .appendingPathComponent("AxiomStudentUI-\(UUID().uuidString)", isDirectory: true)
+        try FileManager.default.createDirectory(at: output.appendingPathComponent("Documents", isDirectory: true),
+                                                withIntermediateDirectories: true)
         let appURL = try directory(environment["AXIOM_UI_APP_PATH"], name: "AXIOM_UI_APP_PATH")
         let document = output.appendingPathComponent("Documents/StudentWorkflow.axiom")
         try require(!FileManager.default.fileExists(atPath: document.path), "Refusing to replace an existing test document")
-        try require(FileManager.default.fileExists(atPath: document.deletingLastPathComponent().path), "The runner must prepare an empty Documents directory")
+        try require(FileManager.default.fileExists(atPath: document.deletingLastPathComponent().path), "The test-owned Documents directory is missing")
         let app = XCUIApplication(url: appURL)
         let evidence = EvidenceState()
         // Argument-domain preferences do not rewrite the user's defaults. The
@@ -33,6 +38,7 @@ final class StudentWorkflowUITests: XCTestCase {
         // XCTest also runs teardown after framework-level interaction failures
         // that do not arrive as a Swift Error in the catch below.
         let retainFinalState: @Sendable () async throws -> Void = { @MainActor [app, output, evidence] in
+            defer { if app.state != .notRunning { app.terminate() } }
             if app.state != .notRunning {
                 if evidence.testDocumentIsOpen && app.windows.count > 0 {
                     let screenshot = app.screenshot()
@@ -44,13 +50,14 @@ final class StudentWorkflowUITests: XCTestCase {
                         activity.add(attachment)
                     }
                 }
-                app.terminate()
             }
+            try Self.attachEvidence(from: output)
         }
         addTeardownBlock(retainFinalState)
         var receipt: [String: Any] = [
             "schemaVersion": 1, "test": "testTypedCurvesIntersectionsSaveAndReopen",
             "appPath": appURL.path, "documentPath": document.path,
+            "evidenceTransport": "XCTAttachment", "evidenceDirectory": output.path,
             "inputMethod": "visible native formula source editor; synthesized keyboard events",
             "expressions": ["y=(x²−4)/2", "y=x+2"],
             "nativeUIExecuted": false, "status": "running",
@@ -58,6 +65,8 @@ final class StudentWorkflowUITests: XCTestCase {
         ]
         let receiptURL = output.appendingPathComponent("UIResults.json")
         do {
+            receipt["currentStep"] = "launch"
+            try write(receipt, to: receiptURL)
             app.launch()
             try require(app.wait(for: .runningForeground, timeout: 30), "Packaged app did not become foreground")
             receipt["nativeUIExecuted"] = true
@@ -353,6 +362,56 @@ final class StudentWorkflowUITests: XCTestCase {
         try require(FileManager.default.fileExists(atPath: url.path, isDirectory: &isDirectory) && isDirectory.boolValue,
                     "Missing directory: \(url.path)")
         return url
+    }
+
+
+    /// Attach only files produced by this test. The surrounding Python runner
+    /// exports these original bytes using xcresulttool; it never makes a
+    /// replacement workspace or changes the UI receipt's original file path.
+    @MainActor
+    private static func attachEvidence(from output: URL) throws {
+        let manager = FileManager.default
+        let stems: Set<String> = [
+            "00-empty-workspace", "01-entered-curves-and-intersections",
+            "02-canvas-before-save", "03-system-save-panel", "04-system-open-panel",
+            "05-reopened-curves-and-intersections", "06-canvas-after-reopen",
+            "99-final-ui-state", "failure"
+        ]
+        var names: Set<String> = ["UIResults.json"]
+        for stem in stems {
+            names.insert(stem + ".png")
+            names.insert(stem + "-accessibility.txt")
+        }
+        var files: [[String: Any]] = []
+        var totalBytes = 0
+        for relative in (Array(names) + ["Documents/StudentWorkflow.axiom"]).sorted() {
+            let url = output.appendingPathComponent(relative)
+            guard manager.fileExists(atPath: url.path) else { continue }
+            let attributes = try url.resourceValues(forKeys: [.isRegularFileKey, .isSymbolicLinkKey])
+            guard attributes.isRegularFile == true, attributes.isSymbolicLink != true else {
+                throw WorkflowFailure(message: "UI evidence is not an original regular file: \(relative)")
+            }
+            let bytes = try Data(contentsOf: url)
+            totalBytes += bytes.count
+            guard bytes.count <= 32 * 1024 * 1024, totalBytes <= 64 * 1024 * 1024 else {
+                throw WorkflowFailure(message: "UI evidence exceeds its attachment budget")
+            }
+            files.append(["path": relative, "bytes": bytes.count,
+                          "sha256": SHA256.hash(data: bytes).map { String(format: "%02x", $0) }.joined(),
+                          "base64": bytes.base64EncodedString()])
+        }
+        let archive: [String: Any] = [
+            "schemaVersion": 1, "kind": "axiom-native-ui-evidence",
+            "testIdentifier": "StudentWorkflowUITests/testTypedCurvesIntersectionsSaveAndReopen()",
+            "evidenceDirectory": output.path, "files": files
+        ]
+        let bytes = try JSONSerialization.data(withJSONObject: archive, options: [.sortedKeys])
+        XCTContext.runActivity(named: "Retain original UI files through XCTest") { activity in
+            let attachment = XCTAttachment(data: bytes, uniformTypeIdentifier: "public.json")
+            attachment.name = "AxiomStudentUIEvidence"
+            attachment.lifetime = .keepAlways
+            activity.add(attachment)
+        }
     }
 
     private func digest(_ data: Data) -> String { SHA256.hash(data: data).map { String(format: "%02x", $0) }.joined() }

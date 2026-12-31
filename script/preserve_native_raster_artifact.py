@@ -1,57 +1,65 @@
 #!/usr/bin/env python3
-"""Preserve the completed native raster artifact; do not run product code."""
-import base64
+"""Verify the retained, unmodified macOS raster artifact offline and copy it to CI evidence."""
 import hashlib
 import json
-import os
 from pathlib import Path
-import urllib.error
-import urllib.request
+from tempfile import TemporaryDirectory
+from zipfile import ZipFile
 
-REPOSITORY = "airanluo-dot/Axiom"
+from check_native_raster_xunit import inspect
+
+ROOT = Path(__file__).resolve().parents[1]
 RUN = 52917415544
 ARTIFACT = 18309832266
 EXPECTED_SHA256 = "2a8abd186672ded8875e8623d70d9debe9d4a7b8dd5b3b540639a068ffe231b2"
-TOKEN = os.environ["GITHUB_TOKEN"]
+HEAD = "bb3dc585614c22c0341169167431c915c8ed932b"
+PREFIX = "artifacts/native-raster-focus/"
 
 
-class NoRedirect(urllib.request.HTTPRedirectHandler):
-    def redirect_request(self, request, fp, code, message, headers, newurl):
-        return None
-
-
-def request(path):
-    return urllib.request.Request("https://api.github.com/repos/" + REPOSITORY + "/" + path,
-        headers={"Authorization": "Bearer " + TOKEN, "Accept": "application/vnd.github+json",
-                 "User-Agent": "Axiom-native-raster-evidence", "X-GitHub-Api-Version": "2022-11-28"})
+def require(value, message):
+    if not value:
+        raise ValueError(message)
 
 
 def main():
-    run = json.loads(urllib.request.urlopen(request("actions/runs/" + str(RUN)), timeout=60).read())
-    metadata = json.loads(urllib.request.urlopen(request("actions/artifacts/" + str(ARTIFACT)), timeout=60).read())
-    if run["status"] != "completed" or run["conclusion"] != "success":
-        raise RuntimeError("The original native run did not complete successfully")
-    if metadata.get("expired") or metadata.get("workflow_run", {}).get("id") != RUN:
-        raise RuntimeError("Wrong or expired original native artifact")
-    try:
-        raw = urllib.request.build_opener(NoRedirect()).open(request("actions/artifacts/" + str(ARTIFACT) + "/zip"), timeout=60).read()
-    except urllib.error.HTTPError as error:
-        if error.code not in (301, 302, 303, 307, 308):
-            raise
-        # Storage receives only its signed URL, never the repository token.
-        raw = urllib.request.urlopen(error.headers["Location"], timeout=120).read()
+    source = ROOT/"Docs/Evidence/NativeRaster-bb3dc585.zip"
+    raw = source.read_bytes()
     checksum = hashlib.sha256(raw).hexdigest()
-    if len(raw) != 33651 or checksum != EXPECTED_SHA256 or metadata.get("digest") != "sha256:" + checksum:
-        raise RuntimeError("Original native archive bytes changed")
-    output = Path("artifacts/matrix-boundary/NativeRaster-bb3dc585.zip")
+    metadata = json.loads(source.with_name(source.stem+"-Results.json").read_text())
+    require(len(raw) == 33651 and checksum == EXPECTED_SHA256 and
+            metadata['artifact']['digest'] == 'sha256:'+checksum, "Original archive bytes changed")
+    require(metadata['run'] == RUN and metadata['artifact']['id'] == ARTIFACT and
+            metadata['conclusion'] == 'success' and metadata['artifact']['workflow_run']['head_sha'] == HEAD,
+            "Unexpected recorded run")
+    with ZipFile(source) as archive:
+        result = json.loads(archive.read(PREFIX+'Results.json'))
+        require(result == metadata['result'] and result['passed'] and result['sourceCommit'] == HEAD,
+                'The recorded result differs from the raw archive')
+        hosts = [json.loads(archive.read(path)) for path in archive.namelist()
+                 if path.startswith('artifacts/native-test-host/') and path.endswith('/Results.json')]
+        require(len(hosts) == 1 and hosts[0]['identifiedHostActuallyUsed'] and
+                hosts[0]['sourceCommit'] == HEAD and hosts[0]['exitCode'] == 0, 'No successful identified host')
+        with TemporaryDirectory() as work:
+            xml = Path(work)/'raster.xml'
+            xml.write_bytes(archive.read(PREFIX+'raster-tests-swift-testing.xml'))
+            gate = inspect(xml)
+        require(gate['passed'] and gate['sha256'] == metadata['completedCaseGate']['sha256'],
+                'Completed isolated test evidence changed')
+        require(len(result['filesSHA256']) == 4, 'Missing an original output')
+        for name, expected in result['filesSHA256'].items():
+            require(hashlib.sha256(archive.read(PREFIX+'output/'+name)).hexdigest() == expected,
+                    'Mismatched raster output '+name)
+        drawing = json.loads(archive.read(PREFIX+'fixtures/handwriting-fraction.strokes.json'))
+        samples = {(s['id'], i, p['x'], p['y']) for s in drawing['strokes'] for i,p in enumerate(s['points'])}
+        points = json.loads(archive.read(PREFIX+'output/handwriting-raster-isolated.pixel-registration.json'))
+        registered = {(p['strokeID'],p['pointIndex'],p['x'],p['y']) for p in points if p['originalLocationHasInk']}
+        require(len(points) == len(samples) == 27 and samples == registered, 'Original samples and raster registration differ')
+    output = ROOT/'artifacts/matrix-boundary'/source.name
     output.parent.mkdir(parents=True, exist_ok=True)
     output.write_bytes(raw)
-    print("AXIOM_NATIVE_RASTER_ARCHIVE " + json.dumps({
-        "sourceRun": RUN, "sourceCommit": run["head_sha"], "artifact": ARTIFACT,
-        "bytes": len(raw), "sha256": checksum, "base64": base64.b64encode(raw).decode("ascii"),
-        "scope": "Byte-preserved existing native evidence. No new product execution."
-    }), flush=True)
+    print(json.dumps({'sourceRun':RUN,'sourceCommit':HEAD,'artifact':ARTIFACT,'bytes':len(raw),
+        'sha256':checksum,'verifiedOriginalLocations':len(registered),'nativeExecutionNow':False,'passed':True}))
 
 
-if __name__ == "__main__":
+if __name__ == '__main__':
     main()

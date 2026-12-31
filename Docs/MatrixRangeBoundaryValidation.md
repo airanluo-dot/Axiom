@@ -46,3 +46,13 @@ The original wrong Build 63 responses are retained at
 `codex/numerical-reproduction-20261231:Docs/Evidence/NumericalRisk-Build63-Before.json`.
 Their actual run is https://github.com/airanluo-dot/Axiom/actions/runs/52912879255.
 All 358 original requirements remain pending final acceptance.
+
+## Integrated Linux verification
+
+[Original parallel commit](https://github.com/airanluo-dot/Axiom/commit/fcd7c0898d46b99d2286c3922c1d7644c1a03c62)
+was merged with the graph and radian work. The reference generator now
+recreates the four additions, with byte-identical output. Both rebuilt
+helpers returned −2⁻¹⁰⁷⁴ and zero residual on the smallest representable
+case, explicit range errors for −2⁻¹⁰⁷⁵ and 2¹⁰²⁴, and no solution on the
+inconsistent rectangular system. See [results](Evidence/Cloud-MatrixBoundary.json)
+and [raw responses](Evidence/Cloud-MatrixBoundary.zip). Darwin remains open.

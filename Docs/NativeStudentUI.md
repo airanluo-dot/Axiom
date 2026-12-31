@@ -1,5 +1,15 @@
 # 原生学生贯通 UI 验证
 
+## 当前接续：Build 64 真实失败与 Build 65 待复跑
+
+Build 64 的真实 XCUITest已执行一项，应用前台启动后，在写入首份 `UIResults.json` 时出现 NSCocoaErrorDomain 513 / EPERM；尚未到公式输入、系统保存和重开。参见[原始结果](Evidence/Build64-StudentUIOriginal.json)及[实际日志](Evidence/Build64-StudentUITestOriginal.log)。下文最初接入和 Build 60 的自测描述均为历史记录。
+
+Build 65 先把测试自身文件改到 `FileManager.default.temporaryDirectory` 的唯一子目录。teardown 通过公开的 `XCTAttachment(data:uniformTypeIdentifier:)` 保留原始 JSON、截图、辅助功能树及实际 UI 保存的文档。附件名为 `AxiomStudentUIEvidence`，使用 `public.json`。它只运输既有测试输出；文件路径、SHA256 和字节保持原样，不注入文档或期望答案。Python 导出与只读绑定尚在整合，本次改动未声称新原生执行通过。
+
+应用和测试的权限配置不因此修改。原图形、交点、像素、系统面板、保存重开以及文件一致性检查均保留。完整 358 项目标和人工实机验收仍待完成。
+
+公开 API 依据：[XCTAttachment 数据附件](https://developer.apple.com/documentation/xctest/xctattachment/init(data:uniformtypeidentifier:))、[标准临时目录](https://developer.apple.com/documentation/foundation/url/temporarydirectory)。实际行为须由新的 Mac 运行验证。
+
 本接入验证一个真实用户流程：在可见公式编辑器录入
 `y=(x²−4)/2` 和 `y=x+2`，查看同一 Canvas 中的两条曲线和检查器自动列出的
 交点 `(-2, 0)`、`(4, 6)`，通过系统面板保存、关闭、重开，再由打包的 CLI/MCP

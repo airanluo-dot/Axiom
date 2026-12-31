@@ -31,8 +31,8 @@ struct RadianForm {
     }
 
     func result(_ name: String) throws -> MathValue? {
-        guard usesPi else { return nil }
         let operation = name.lowercased()
+        if !usesPi { return try ScalarElementary.exactUnary(operation, offset, degrees: false) }
         let value = try ScalarElementary.circular(operation, piMultiple: multiple, offset: offset)
         if case .real(0) = value, offset.isZero, multiple < 0, ["sin", "tan", "cot"].contains(operation) {
             return .real(-0.0)
@@ -57,12 +57,6 @@ struct RadianForm {
         case "/" where other.multiple.isZero && !other.offset.isZero:
             q = try multiple.divided(by: other.offset)
             r = try offset.divided(by: other.offset)
-        case "^" where !usesPi && !other.usesPi && other.offset.isInteger:
-            guard let power = other.offset.numerator.int64Value, (-100_000...100_000).contains(power),
-                  !(power < 0 && offset.isZero),
-                  max(offset.numerator.decimalDigitCount, offset.denominator.decimalDigitCount) * abs(Int(power)) <= 100_000 else { return nil }
-            q = 0
-            r = try offset.power(Int(power))
         default: return nil
         }
         _ = try checked(.exact(q))
@@ -71,127 +65,93 @@ struct RadianForm {
     }
 }
 
-extension ExpressionEvaluator {
-    private func hasTurn(_ source: MathExpression, _ variables: [String: MathValue]) -> Bool {
-        switch source {
-        case .symbol(let key):
-            let key = MathEngine.canonicalIdentifier(key)
-            return localTurns[key] != nil || (variables[key] == nil && (key == "pi" || key == "tau"))
-        case .call("builtin", let args) where args.count == 1:
-            if case .symbol(let symbol) = args[0] {
-                return RadianForm.constant(MathEngine.canonicalIdentifier(symbol)) != nil
-            }
-            return false
-        case .unary(_, let a): return hasTurn(a, variables)
-        case .binary(let op, let a, let b) where ["+", "-", "*", "/"].contains(op):
-            return hasTurn(a, variables) || hasTurn(b, variables)
-        case .list(let items): return items.contains { hasTurn($0, variables) }
-        default: return false
+/// These values travel with the result of an actual evaluation. They are
+/// never looked up by numeric equality. A branch or parameter can therefore
+/// be symbolic on one call and an ordinary Double on the next.
+enum RadianSource {
+    case scalar(RadianForm)
+    case list([RadianSource?])
+
+    static func constant(_ key: String) -> Self? { RadianForm.constant(key).map(Self.scalar) }
+    static func members(_ children: [Self?]) -> Self? {
+        children.contains(where: { $0 != nil }) ? .list(children) : nil
+    }
+    func element(_ index: Int) -> Self? {
+        if case .list(let items) = self { return items.indices.contains(index) ? items[index] : nil }
+        return self
+    }
+    func unary(_ operation: String) -> Self? {
+        switch self {
+        case .scalar(let value): return value.unary(operation).map(Self.scalar)
+        case .list(let children): return .members(children.map { $0?.unary(operation) })
         }
     }
 
-    private func form(_ source: MathExpression, _ variables: [String: MathValue], _ path: ArraySlice<Int>) throws -> RadianForm? {
+    private static func form(_ source: Self?, _ value: MathValue) throws -> RadianForm? {
+        if case .scalar(let form) = source { return form }
+        return try RadianForm.numeric(value)
+    }
+
+    /// Reuse the shape that arithmetic just validated. Preserve a large
+    /// mixed-unit displacement when scalar addition rounded it away.
+    static func combine(_ operation: String, _ a: MathValue, _ b: MathValue,
+                        _ first: Self?, _ second: Self?, result: MathValue) throws -> Self? {
+        if first == nil && second == nil {
+            guard operation == "+" || operation == "-" else { return nil }
+            if case .real(let projected) = result {
+                // Ordinary binary64 calculations retain the established
+                // arithmetic rounding. At a spacing of one or more, an
+                // exact offset can erase a full graph coordinate.
+                guard projected.ulp >= 1, a.isExact || b.isExact else { return nil }
+            } else if result.listValue == nil { return nil }
+        }
         try Task.checkCancellation()
-        switch source {
-        case .number(let value): return try .numeric(.exact(value))
-        case .real(let value): return try .numeric(.real(value))
-        case .symbol(let key):
-            let key = MathEngine.canonicalIdentifier(key)
-            if let phase = localTurns[key] { return phase }
-            guard var value = variables[key] else { return .constant(key) }
-            for index in path {
-                guard let list = value.listValue else { break }
-                guard list.indices.contains(index) else { return nil }
-                value = list[index]
-            }
-            return try .numeric(value)
-        case .call("builtin", let args) where args.count == 1:
-            if case .symbol(let symbol) = args[0] { return .constant(MathEngine.canonicalIdentifier(symbol)) }
-            return nil
-        case .list(let items):
-            guard let i = path.first, items.indices.contains(i) else { return nil }
-            return try form(items[i], variables, path.dropFirst())
-        case .unary(let operation, let a): return try form(a, variables, path)?.unary(operation)
-        case .binary(let operation, let a, let b):
-            guard let left = try form(a, variables, path), let right = try form(b, variables, path) else { return nil }
-            return try left.combining(operation, with: right)
-        default: return nil
+        if case .list(let values) = result {
+            let left = a.listValue, right = b.listValue
+            guard (left?.count ?? values.count) == values.count, (right?.count ?? values.count) == values.count else { return nil }
+            return try .members(values.indices.map { i in
+                try combine(operation, left?[i] ?? a, right?[i] ?? b,
+                            first?.element(i), second?.element(i), result: values[i])
+            })
         }
+        guard case .real = result, ["+","-","*","/"].contains(operation),
+              let left = try form(first, a), let right = try form(second, b) else { return nil }
+        return try left.combining(operation, with: right).map(Self.scalar)
     }
 
-    /// Only scalar source arguments can be captured without re-running
-    /// evaluation. A value with the same bits as pi gets no special status.
-    func turnForBinding(_ source: MathExpression, value: MathValue,
-                        variables: [String: MathValue]) throws -> RadianForm? {
-        guard engine.options.angleUnit == .radians, case .real = value, hasTurn(source, variables),
-              let result = try form(source, variables, []), result.usesPi else { return nil }
-        return result
-    }
-
-    /// Original evaluation has already checked arity, domains and shape.
-    /// Look only at algebra over literals and values already in scope.
-    func circularSource(_ name: String, expression: MathExpression, argument: MathValue,
-                        variables: [String: MathValue], builtinOnly: Bool = false) throws -> MathValue? {
-        guard RadianForm.applies(name, engine: engine, builtinOnly: builtinOnly) else { return nil }
-        guard hasTurn(expression, variables) else { return nil }
-        func apply(_ value: MathValue, path: [Int]) throws -> MathValue {
-            if case .list(let list) = value {
-                return try .list(list.enumerated().map { try apply($1, path: path + [$0]) })
-            }
-            if case .real = value, let answer = try form(expression, variables, path[...])?.result(name) { return answer }
-            return try BuiltinFunctions.apply(name, [value], options: engine.options,
-                                               matrixBackend: engine.matrixBackend, geometryBackend: engine.geometryBackend)
+    func circular(_ name: String, value: MathValue, engine: MathEngine) throws -> MathValue {
+        try Task.checkCancellation()
+        if case .list(let entries) = value {
+            return try .list(entries.enumerated().map { index, member in
+                if let origin = element(index) { return try origin.circular(name, value: member, engine: engine) }
+                return try BuiltinFunctions.apply(name, [member], options: engine.options,
+                    matrixBackend: engine.matrixBackend, geometryBackend: engine.geometryBackend)
+            })
         }
-        return try checked(apply(argument, path: []))
+        if case .real = value, case .scalar(let form) = self, let result = try form.result(name) { return result }
+        return try BuiltinFunctions.apply(name, [value], options: engine.options,
+            matrixBackend: engine.matrixBackend, geometryBackend: engine.geometryBackend)
     }
 }
 
-extension ComponentEvaluationFrame {
-    /// A selected component may retain a formal pi even when inlined through
-    /// a user function. Inspect its already evaluated DAG. Never visit a
-    /// discarded alternative or rerun a function to recover a coefficient.
-    func circularSource(_ name: String, arguments: [Int], builtinOnly: Bool) throws -> MathValue? {
-        guard arguments.count == 1, case .real? = cache[arguments[0]],
-              RadianForm.applies(name, engine: evaluator.engine, builtinOnly: builtinOnly) else { return nil }
-        let root = arguments[0]
-        var turns = [Int: Bool]()
-        func hasTurn(_ id: Int) -> Bool {
-            if let found = turns[id] { return found }
-            guard cache[id] != nil else { return false }
-            let found: Bool
-            switch nodes[id].operation {
-            case .binding(let key, let path):
-                found = path.isEmpty && bindings[key] == nil && (key == "pi" || key == "tau")
-            case .call(let key, let args, true, _) where args.isEmpty: found = key == "pi" || key == "tau"
-            case .unary(_, let a), .required(_, let a): found = hasTurn(a)
-            case .binary(let op, let a, let b) where ["+", "-", "*", "/"].contains(op):
-                found = hasTurn(a) || hasTurn(b)
-            default: found = false
-            }
-            turns[id] = found
-            return found
+/// Per-call output only. No mutable state outlives the expression, is
+/// serialized to a document, or crosses a native callback boundary.
+final class RadianCapture {
+    var source: RadianSource?
+}
+
+extension ExpressionEvaluator {
+    func callArguments(_ inputs: [MathExpression], variables: [String: MathValue], depth: Int,
+                       preserving: Bool) throws -> ([MathValue], [RadianSource?]) {
+        guard preserving else {
+            return (try inputs.map { try evaluate($0, variables: variables, depth: depth + 1) }, [])
         }
-        guard hasTurn(root) else { return nil }
-        var known = [Int: RadianForm]()
-        func form(_ id: Int) throws -> RadianForm? {
-            if let item = known[id] { return item }
-            guard let value = cache[id] else { return nil }
-            try Task.checkCancellation()
-            let result: RadianForm?
-            switch nodes[id].operation {
-            case .binding(let key, let path) where path.isEmpty && bindings[key] == nil: result = .constant(key)
-            case .call(let key, let args, true, _) where args.isEmpty: result = .constant(key)
-            case .required(_, let a): result = try form(a)
-            case .unary(let op, let a): result = try form(a)?.unary(op)
-            case .binary(let op, let a, let b):
-                guard let lhs = try form(a), let rhs = try form(b) else { return nil }
-                result = try lhs.combining(op, with: rhs)
-            case .literal, .slot, .binding: result = try .numeric(value)
-            default: result = nil
-            }
-            known[id] = result
-            return result
+        var values = [MathValue](), sources = [RadianSource?]()
+        for input in inputs {
+            let capture = RadianCapture()
+            values.append(try evaluate(input, variables: variables, depth: depth + 1, capture: capture))
+            sources.append(capture.source)
         }
-        return try form(root)?.result(name)
+        return (values,sources)
     }
 }

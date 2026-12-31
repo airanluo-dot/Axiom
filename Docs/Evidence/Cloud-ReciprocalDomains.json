@@ -1,0 +1,90 @@
+{
+  "schemaVersion": 1,
+  "recordedUTC": "2026-12-31T06:37:08.801777+00:00",
+  "version": {
+    "major": 0,
+    "minor": 1,
+    "patch": 0,
+    "prerelease": [
+      "beta",
+      "1"
+    ],
+    "build": 64,
+    "product": "Axiom",
+    "marketing": "0.1.0",
+    "semver": "0.1.0-beta.1",
+    "tag": "v0.1.0-beta.1",
+    "title": "Axiom 0.1.0 Beta 1",
+    "channel": "beta"
+  },
+  "branch": "codex/cloud-computation-20261231",
+  "parentCommit": "80aa6074a5709193339d6898ff1d50968d40ec8e",
+  "sourceFingerprint": "311f0b0420e0b063dd40c6169d95c09ab3e91bd28b9621eb6947fb12ff52894d",
+  "platform": "Linux x86_64",
+  "swift": "Swift version 6.2 (swift-6.2-RELEASE)\nTarget: x86_64-unknown-linux-gnu",
+  "commands": [
+    "swift test --parallel --filter 'ReciprocalDomainTests|ExpressionDomainAnalysisTests' --xunit-output artifacts/domain-reciprocal.xml",
+    "swift build --product axiom",
+    "swift build --product axiom-mcp",
+    "python3 script/test_reciprocal_domain_reference.py",
+    "python3 script/test_scope_boundary_reference.py",
+    "python3 script/test_graph_contact_reference.py"
+  ],
+  "summary": "The structural real-domain inspector retains the two branches of reciprocal inverse trig functions, hyperbolic restrictions and the parity and sign of integer root indices. CLI and MCP each re-evaluated the returned predicates at 15 points for 17 sources. Results improved from 155/255 to 255/255. All 14 focused Linux XCTest, 63 graph contacts, 68 scope cases and 26 scope round trips passed.",
+  "details": {
+    "negativeBaseline": [
+      "80aa6074a5709193339d6898ff1d50968d40ec8e",
+      "3dc62768e545a1440c7773fb66319c77770fa137675c8cb7142df07f81003579"
+    ],
+    "formulaCount": 17,
+    "pointsPerExpression": 15
+  },
+  "nativeUIExecuted": false,
+  "releaseAcceptance": "pending",
+  "requirements": {
+    "FN-010": "Real domain truth table and guarded source replay through the CLI and MCP. See the actual returned expressions and evaluations.",
+    "FN-011": "Real domain truth table and guarded source replay through the CLI and MCP. See the actual returned expressions and evaluations.",
+    "FN-016": "Real domain truth table and guarded source replay through the CLI and MCP. See the actual returned expressions and evaluations.",
+    "FN-018": "Real domain truth table and guarded source replay through the CLI and MCP. See the actual returned expressions and evaluations.",
+    "FN-035": "Real domain truth table and guarded source replay through the CLI and MCP. See the actual returned expressions and evaluations.",
+    "PLOT2-007": "Real domain truth table and guarded source replay through the CLI and MCP. See the actual returned expressions and evaluations.",
+    "LEARN-002": "Real domain truth table and guarded source replay through the CLI and MCP. See the actual returned expressions and evaluations."
+  },
+  "files": [
+    {
+      "path": "artifacts/reciprocal-domain/ReferenceResults.json",
+      "bytes": 569734,
+      "sha256": "58dcf2250e8d2cf1b365a37ae2e54bd0cb217547c511f9b7cdb507b79f778cd3"
+    },
+    {
+      "path": "artifacts/scope-boundaries/ReferenceResults.json",
+      "bytes": 339160,
+      "sha256": "7dc678422004a9712201e9a00f183450b2413c432109dc96996d673fb34381a9"
+    },
+    {
+      "path": "artifacts/graph-contacts/ReferenceResults.json",
+      "bytes": 2384181,
+      "sha256": "f4f2a74946a3727ab52f32f4c15d87f1ea7f325e7cc38a9cbfed8996d8eda02a"
+    },
+    {
+      "path": "artifacts/domain-reciprocal.xml",
+      "bytes": 2430,
+      "sha256": "84aa7e2ce771dd8de0c1925d2107fd567cdea47359a0fdf785033c556071367a"
+    },
+    {
+      "path": "logs/elementary-domain-verified.log",
+      "bytes": 1936,
+      "sha256": "ced7ba2aca55367da8f0aab59754eec7c757c3ee6d81a9deffd2ff0cd069a1d6"
+    },
+    {
+      "path": "logs/domref-before.json",
+      "bytes": 515633,
+      "sha256": "9801be2346254d96f192f2b57921d9f8f716e50c70cea3d82d37a81edb8818d8"
+    }
+  ],
+  "archive": {
+    "path": "Docs/Evidence/Cloud-ReciprocalDomains.zip",
+    "sha256": "81790d3742bba210966a2f2f89be9f6e7420e9862dbed39030a14451d72ba24f",
+    "bytes": 132459
+  }
+}

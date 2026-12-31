@@ -35,6 +35,14 @@ public struct RationalGraphAnalysis: Codable, Sendable, Equatable {
     public let holes: [RationalGraphHole]
     public let asymptote: PolynomialAsymptote?
     public let diagnostics: [String]
+    /// Degrees of the reduced function. Its original domain is retained above.
+    public internal(set) var numeratorDegree: Int?
+    public internal(set) var denominatorDegree: Int?
+    /// Distinct real locations over the entire axis, when proved.
+    public internal(set) var realExclusionCount: Int?
+    public internal(set) var realPoleCount: Int?
+    /// In-interval subset with exact one-sided limits, not an enumeration claim.
+    public internal(set) var verticalAsymptotes: [GraphVerticalAsymptote]?
 }
 
 extension MathEngine {
@@ -149,9 +157,17 @@ extension MathEngine {
             asymptote = .init(kind: kind, expression: division.quotient.expression(variable: variable).description,
                 isProven: true, method: "Exact polynomial division leaves a proper rational remainder, which tends to zero as the variable tends to either infinity.")
         } else { asymptote = nil }
-        return .init(source: source, variable: variable, domainConditions: conditions, domainIsEmpty: false,
+        let poleSet = try GraphRootSet(denominator, interval: interval)
+        let holeSet = try GraphRootSet(removable, interval: interval)
+        var result = RationalGraphAnalysis(source: source, variable: variable, domainConditions: conditions, domainIsEmpty: false,
             reducedExpression: reducedSource, excludedEquation: excludedEquation, excludedPoints: excluded,
             poleEquation: poleEquation, poles: poles, holeEquation: holeEquation, holeLocations: holeLocations,
             holes: holes, asymptote: asymptote, diagnostics: notes)
+        result.numeratorDegree = numerator.degree
+        result.denominatorDegree = denominator.degree
+        result.realPoleCount = poleSet.realCount
+        if let p = poleSet.realCount, let h = holeSet.realCount { result.realExclusionCount = p + h }
+        result.verticalAsymptotes = try poleSet.verticalAsymptotes(numerator: numerator, denominator: denominator)
+        return result
     }
 }

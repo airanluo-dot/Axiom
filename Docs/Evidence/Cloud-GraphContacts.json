@@ -1,0 +1,120 @@
+{
+  "schemaVersion": 1,
+  "recordedUTC": "2026-12-31T06:31:16.975584+00:00",
+  "version": {
+    "major": 0,
+    "minor": 1,
+    "patch": 0,
+    "prerelease": [
+      "beta",
+      "1"
+    ],
+    "build": 64,
+    "product": "Axiom",
+    "marketing": "0.1.0",
+    "semver": "0.1.0-beta.1",
+    "tag": "v0.1.0-beta.1",
+    "title": "Axiom 0.1.0 Beta 1",
+    "channel": "beta"
+  },
+  "branch": "codex/cloud-computation-20261231",
+  "parentCommit": "ceb1e0d21d454c42c8258e245cca245c59621ca6",
+  "sourceFingerprint": "0ed29adff71333cc533fbaf85821544f31a9390f2739a1abcfb1daa059d38011",
+  "platform": "Linux x86_64",
+  "swift": "Swift version 6.2 (swift-6.2-RELEASE)\nTarget: x86_64-unknown-linux-gnu",
+  "commands": [
+    "swiftc -frontend -parse -target arm64-apple-macosx27.0 Sources/AxiomApp/Views/NativeFunctionFeatureView.swift",
+    "swift test --parallel --filter 'GraphContact|FunctionFeature|StudentPlotWorkflow|RationalGraph|PolynomialExclusion|QuadraticProjection|ExpressionDomain|FeatureSelection|NativeGraphAnalysis|RationalPolynomial|PlotAnalysis' --xunit-output artifacts/contact.xml",
+    "swift build --product axiom",
+    "swift build --product axiom-mcp",
+    "python3 script/test_graph_contact_reference.py",
+    "python3 script/test_polynomial_exclusions_reference.py",
+    "python3 script/test_quadratic_projection_reference.py",
+    "python3 script/test_native_polynomial_solve_reference.py",
+    "python3 script/test_scope_boundary_reference.py",
+    "python3 script/test_student_workflow.py --output artifacts/student-workflow/graph-contacts",
+    "python3 /workspace/scratch/contact_grid.py"
+  ],
+  "summary": "Removed spurious finite points at irrational poles and holes. Exact contact tests retain high orders and distinguish nearby extrema even at an identical display coordinate. CLI and MCP each passed 63/63 fixed cases, 144/144 independent SymPy comparisons and both student cross-read workflows. Earlier helpers passed 3/63 on the extended contract, partly because fields were absent. All 60 focused Linux XCTest passed.",
+  "details": {
+    "negativeBaseline": "ceb1e0d21d454c42c8258e245cca245c59621ca6",
+    "additionalSymbolicReferencesPerProtocol": 144,
+    "baselinePerProtocol": 3
+  },
+  "nativeUIExecuted": false,
+  "releaseAcceptance": "pending",
+  "requirements": {
+    "PLOT2-008": "Exact one-sided pole limits, signs, orders and end behavior for the tested rational expressions.",
+    "PLOT2-010": "Proved local minima, maxima and flat inflections at rational and quadratic roots.",
+    "LEARN-001": "Distinguishes missing parameters from constants and functions when symbol scope is inspectable.",
+    "LEARN-002": "Original rational exclusions survive simplification. Global counts remain separate from viewport locations.",
+    "LEARN-005": "The analyzer returns the exact first nonzero derivative order and proof basis. Native display pending."
+  },
+  "files": [
+    {
+      "path": "artifacts/graph-contacts/ReferenceResults.json",
+      "bytes": 2384638,
+      "sha256": "bd263cdf630e1a049a237e6c7016e6c62cc03557b79d1e6a6039e0226deec02d"
+    },
+    {
+      "path": "artifacts/polynomial-exclusions/ReferenceResults.json",
+      "bytes": 239045,
+      "sha256": "880837972884cb76be9987db8fd671b7265acd90de841cabc25d223e9a6ce1cf"
+    },
+    {
+      "path": "artifacts/quadratic-projection/ReferenceResults.json",
+      "bytes": 350363,
+      "sha256": "1defbf81f974bee171f97a0b690d97cb7316a7167a0ddb1b3f183181961daa50"
+    },
+    {
+      "path": "artifacts/native-polynomial-solve/ReferenceResults.json",
+      "bytes": 159431,
+      "sha256": "eda29ddebbf227a0c890833b20df6c99d5b76522d0bbfc240cd8bde70cf4dd70"
+    },
+    {
+      "path": "artifacts/scope-boundaries/ReferenceResults.json",
+      "bytes": 339617,
+      "sha256": "87c5670a9ed76ad961b0c829e453e5f232ccfd21e28a19ca2a7bf14e5139888d"
+    },
+    {
+      "path": "artifacts/student-workflow/graph-contacts/Results.json",
+      "bytes": 588041,
+      "sha256": "10fe12091b4c71f8ce6b089524b952a5cb410cc5e28a6c302d98b1e2fd5055e9"
+    },
+    {
+      "path": "artifacts/contact.xml",
+      "bytes": 10036,
+      "sha256": "956e5a6382f0d3b0a50e78d313245b892ec3e60b36a624593ed3c8914a884d76"
+    },
+    {
+      "path": "logs/contact-first.log",
+      "bytes": 57491,
+      "sha256": "62d4673f10ab96d4f72a590f6d48b4d142334c970dc001fd232343ba3f9b734a"
+    },
+    {
+      "path": "logs/graph-contacts-before.json",
+      "bytes": 2297183,
+      "sha256": "3e8809305eca94672294cc8f644d6d3478254510816989f651795c43923a2436"
+    },
+    {
+      "path": "logs/contact_grid.py",
+      "bytes": 2789,
+      "sha256": "4368a15a772dfa23a1e79f2b6a7f5d642c4d08167fa8425a80eda1ea39b48b3f"
+    },
+    {
+      "path": "logs/contact-grid.json",
+      "bytes": 3122376,
+      "sha256": "018ff1f83c4f7b6f3bdc4b21795ff4b56838b3b123bf521c6ef40f5a66af9dff"
+    },
+    {
+      "path": "logs/probe.py",
+      "bytes": 5018,
+      "sha256": "3c593b32f2e32a2e0a8f39a74c5bb7dcf9723d1e26d44b5f366a73248c34b4d3"
+    }
+  ],
+  "archive": {
+    "path": "Docs/Evidence/Cloud-GraphContacts.zip",
+    "sha256": "88538c46f0a5a1acc40e3f879218a07617641d303f00c72ccd8d323de35e7398",
+    "bytes": 337611
+  }
+}

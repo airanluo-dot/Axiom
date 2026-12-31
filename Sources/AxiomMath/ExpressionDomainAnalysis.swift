@@ -298,6 +298,23 @@ private struct RealDomainInspector {
             try record(try binary("and", lowerBound, upperBound), when: when, reason: "real inverse hyperbolic tangent")
             try boundary(try binary("-", first, .leaf(.number(1))), when: when, reason: "real inverse hyperbolic tangent")
             try boundary(try binary("+", first, .leaf(.number(1))), when: when, reason: "real inverse hyperbolic tangent")
+        case "asec", "arcsec", "acsc", "arccsc", "acoth":
+            let inclusive = lower != "acoth"
+            let below = try binary(inclusive ? "<=" : "<", first, .leaf(.number(-1)))
+            let above = try binary(inclusive ? ">=" : ">", first, .leaf(.number(1)))
+            let reason = inclusive ? "real inverse reciprocal trigonometric function" : "real inverse hyperbolic cotangent"
+            try record(try binary("or", below, above), when: when, reason: reason)
+            try boundary(try binary("-", first, .leaf(.number(1))), when: when, reason: reason)
+            try boundary(try binary("+", first, .leaf(.number(1))), when: when, reason: reason)
+        case "asech":
+            let positive = try binary(">", first, .leaf(.number(0)))
+            let atMostOne = try binary("<=", first, .leaf(.number(1)))
+            try record(try binary("and", positive, atMostOne), when: when, reason: "real inverse hyperbolic secant")
+            try boundary(first, when: when, reason: "real inverse hyperbolic secant")
+            try boundary(try binary("-", first, .leaf(.number(1))), when: when, reason: "real inverse hyperbolic secant")
+        case "csch", "coth", "acsch":
+            try record(try binary("!=", first, .leaf(.number(0))), when: when, reason: "hyperbolic reciprocal at zero")
+            try boundary(first, when: when, reason: "hyperbolic reciprocal at zero")
         case "tan", "sec", "csc", "cot":
             let function = lower == "tan" || lower == "sec" ? "cos" : "sin"
             let divisor = try capturedCall(function, values: [first], explicitlyBuiltin: true)
@@ -316,7 +333,17 @@ private struct RealDomainInspector {
                 try record(try binary("!=", values[1], .leaf(.number(0))), when: when, reason: "nonzero root index")
                 try boundary(values[1], when: when, reason: "nonzero root index")
             }
-            diagnostics.append("The real and complex branches of \(name) require its actual evaluator; only the nonzero index is structurally recorded.")
+            if values.count == 2, let index = try literalRational(values[1].expression), index.isInteger, !index.isZero {
+                let even = try index.numerator.quotientAndRemainder(dividingBy: 2).remainder.isZero
+                if even || index < 0 {
+                    let op = even ? (index < 0 ? ">" : ">=") : "!="
+                    let reason = index < 0 ? "negative integer root index" : "real even root"
+                    try record(try binary(op, first, .leaf(.number(0))), when: when, reason: reason)
+                    try boundary(first, when: when, reason: reason)
+                }
+            } else {
+                diagnostics.append("The real and complex branches of \(name) require its actual evaluator; only the nonzero index is structurally recorded.")
+            }
         default: break
         }
         return try capturedCall(name, values: values, explicitlyBuiltin: explicitlyBuiltin)

@@ -148,8 +148,8 @@ final class ExpressionEvaluator {
     var globalBindings: [String: MathValue]
     // Symbolic turns are scoped exactly like numeric arguments. Do not
     // attach expression provenance to serializable binary64 MathValues.
-    var localTurns: [String: RadianForm] = [:]
-    var globalTurns: [String: RadianForm] = [:]
+    var localTurns: [String: RadianSource] = [:]
+    var globalTurns: [String: RadianSource] = [:]
     var steps = 0
     var randomFrameSeed: UInt64
     var randomOrdinal: UInt64 = 0
@@ -194,14 +194,20 @@ final class ExpressionEvaluator {
             throw MathError.unsupported("Materialize seeded random/shuffled results as a document list before planning components; selected evaluation must not change random call order")
         }
     }
-    func evaluate(_ expression: MathExpression, variables: [String: MathValue], depth: Int) throws -> MathValue {
+    func evaluate(_ expression: MathExpression, variables: [String: MathValue], depth: Int,
+                  capture: RadianCapture? = nil) throws -> MathValue {
         try consumeStep(depth: depth)
+        capture?.source = nil
         switch expression {
         case .number(let value): return .exact(value)
         case .real(let value): return try checked(.real(value))
         case .symbol(let originalName):
             let name = MathEngine.canonicalIdentifier(originalName)
-            if let value = variables[name] { return try checked(value) }
+            if let value = variables[name] {
+                capture?.source = localTurns[name]
+                return try checked(value)
+            }
+            if engine.angleMode == .radians { capture?.source = .constant(name) }
             switch name {
             case "pi": return .real(.pi)
             case "tau": return .real(2 * .pi)
@@ -211,46 +217,58 @@ final class ExpressionEvaluator {
             case "false": return .boolean(false)
             default: throw MathError.undefinedSymbol(name)
             }
-        case .list(let values): return .list(try values.map { try evaluate($0, variables: variables, depth: depth + 1) })
+        case .list(let values):
+            let (items, sources) = try callArguments(values, variables: variables, depth: depth, preserving: capture != nil)
+            capture?.source = .members(sources)
+            return .list(items)
         case .piecewise(let branches, let otherwise):
             for (index, branch) in branches.enumerated() {
                 let condition = try evaluate(branch.condition, variables: variables, depth: depth + 1)
                 if condition.listValue != nil {
                     let remaining = Array(branches.dropFirst(index + 1))
                     let fallback: MathExpression? = remaining.isEmpty ? otherwise : .piecewise(remaining, otherwise: otherwise)
-                    return try evaluateListControl(.conditional(value: branch.value, otherwise: fallback), condition: condition, variables: variables, depth: depth)
+                    return try evaluateListControl(.conditional(value: branch.value, otherwise: fallback), condition: condition, variables: variables, depth: depth, capture: capture)
                 }
-                if try truth(condition) { return try evaluate(branch.value, variables: variables, depth: depth + 1) }
+                if try truth(condition) { return try evaluate(branch.value, variables: variables, depth: depth + 1, capture: capture) }
             }
-            if let otherwise { return try evaluate(otherwise, variables: variables, depth: depth + 1) }
+            if let otherwise { return try evaluate(otherwise, variables: variables, depth: depth + 1, capture: capture) }
             throw MathError.domain("No piecewise branch applies at this point")
         case .unary(let operation, let child):
-            return try applyUnary(operation, value: evaluate(child, variables: variables, depth: depth + 1))
+            let value = try evaluate(child, variables: variables, depth: depth + 1, capture: capture)
+            let result = try applyUnary(operation, value: value)
+            capture?.source = capture?.source?.unary(operation)
+            return result
         case .binary(let operation, let left, let right):
             if operation == "~" {
                 guard variables == globalBindings else { throw MathError.unsupported("A regression relation requires a standalone global scope; publish its coefficients before using them inside a function or comprehension") }
                 return .regression(try engine.regression(expression, bindings: variables))
             }
-            let a = try evaluate(left, variables: variables, depth: depth + 1)
+            let leftCapture = capture.map { _ in RadianCapture() }
+            let a = try evaluate(left, variables: variables, depth: depth + 1, capture: leftCapture)
             if operation == "^", case .symbol("T") = right, let matrix = a.matrixValue { return .matrix(try matrix.transposed()) }
             if (operation == "and" || operation == "or"), a.listValue != nil {
                 return try evaluateListControl(.logical(operation, right: right), condition: a, variables: variables, depth: depth)
             }
             if operation == "and", try !truth(a) { return .boolean(false) }
             if operation == "or", try truth(a) { return .boolean(true) }
-            let b = try evaluate(right, variables: variables, depth: depth + 1)
+            let rightCapture = capture.map { _ in RadianCapture() }
+            let b = try evaluate(right, variables: variables, depth: depth + 1, capture: rightCapture)
             if operation == "and" || operation == "or" {
                 return try broadcastArguments([b]) { .boolean(try truth($0[0])) }
             }
-            return try arithmetic(operation, a, b, matrixBackend: engine.matrixBackend)
+            let result = try arithmetic(operation, a, b, matrixBackend: engine.matrixBackend)
+            capture?.source = try RadianSource.combine(operation, a, b, leftCapture?.source, rightCapture?.source, result: result)
+            return result
         case .call(let originalName, let arguments):
             let name = MathEngine.canonicalIdentifier(originalName)
             let matrixBindings = try MatrixComprehension.bindings(name, arguments)
             if name == "builtin", matrixBindings == nil {
                 guard let first = arguments.first, case .symbol(let rawFunction) = first else { throw MathError.domain("builtin requires the name of a standard mathematical function followed by its arguments") }
                 let function = MathEngine.canonicalIdentifier(rawFunction)
-                let values = try arguments.dropFirst().map { try evaluate($0, variables: variables, depth: depth + 1) }
+                let (values, origins) = try callArguments(Array(arguments.dropFirst()), variables: variables, depth: depth,
+                    preserving: RadianForm.applies(function, engine: engine, builtinOnly: true))
                 if values.isEmpty {
+                    if engine.angleMode == .radians { capture?.source = .constant(function) }
                     switch function {
                     case "pi": return .real(.pi)
                     case "tau": return .real(2 * .pi)
@@ -259,14 +277,13 @@ final class ExpressionEvaluator {
                     default: break
                     }
                 }
-                if values.count == 1, let angle = try circularSource(function, expression: arguments[1],
-                        argument: values[0], variables: variables, builtinOnly: true) { return angle }
-                return try checked(BuiltinFunctions.apply(function, values, options: engine.options, matrixBackend: engine.matrixBackend, geometryBackend: engine.geometryBackend))
+                return try applyCall(function, values: values, variables: variables, depth: depth, builtinOnly: true,
+                                     sources: origins, capture: capture)
             }
             if name == "onDomain" {
                 guard arguments.count == 2 else { throw MathError.functionArity(name, expected: "source, value", actual: arguments.count) }
                 _ = try evaluate(arguments[0], variables: variables, depth: depth + 1)
-                return try evaluate(arguments[1], variables: variables, depth: depth + 1)
+                return try evaluate(arguments[1], variables: variables, depth: depth + 1, capture: capture)
             }
             if name == "member" {
                 guard arguments.count >= 2, case .symbol(let member) = arguments[1] else { throw MathError.domain("A member call requires a receiver and a property name") }
@@ -283,23 +300,26 @@ final class ExpressionEvaluator {
                 guard arguments.count == 2 || arguments.count == 3 else { throw MathError.functionArity(name, expected: "2 or 3", actual: arguments.count) }
                 let condition = try evaluate(arguments[0], variables: variables, depth: depth + 1)
                 if condition.listValue != nil {
-                    return try evaluateListControl(.conditional(value: arguments[1], otherwise: arguments.count == 3 ? arguments[2] : nil), condition: condition, variables: variables, depth: depth)
+                    return try evaluateListControl(.conditional(value: arguments[1], otherwise: arguments.count == 3 ? arguments[2] : nil), condition: condition, variables: variables, depth: depth, capture: capture)
                 }
-                if try truth(condition) { return try evaluate(arguments[1], variables: variables, depth: depth + 1) }
+                if try truth(condition) { return try evaluate(arguments[1], variables: variables, depth: depth + 1, capture: capture) }
                 guard arguments.count == 3 else { throw MathError.domain("Condition does not hold") }
-                return try evaluate(arguments[2], variables: variables, depth: depth + 1)
+                return try evaluate(arguments[2], variables: variables, depth: depth + 1, capture: capture)
             }
             if name == "for" || matrixBindings != nil {
                 let arguments = matrixBindings ?? arguments
                 guard arguments.count >= 3, arguments.count % 2 == 1 else { throw MathError.functionArity(name, expected: "expression, variable, list, ...", actual: arguments.count) }
                 guard arguments.count <= 129 else { throw MathError.resourceLimit("A comprehension supports at most 64 bound variables") }
                 var names: [String] = [], collections: [[MathValue]] = []
+                var axes: [RadianSource?] = [], origins: [RadianSource?] = []
                 for index in stride(from: 1, to: arguments.count, by: 2) {
                     guard case .symbol(let variable) = arguments[index] else { throw MathError.domain("A comprehension binder must be a variable name") }
                     let key = MathEngine.canonicalIdentifier(variable)
                     guard !names.contains(key) else { throw MathError.domain("A comprehension cannot bind the same variable twice") }
                     names.append(key)
-                    collections.append(try evaluate(arguments[index + 1], variables: variables, depth: depth + 1).requireList())
+                    let axis = RadianCapture()
+                    collections.append(try evaluate(arguments[index + 1], variables: variables, depth: depth + 1, capture: axis).requireList())
+                    axes.append(axis.source)
                 }
                 let matrix = try matrixBindings.map { _ in try MatrixComprehension(axes: collections) }
                 if collections.contains(where: \.isEmpty) { return .list([]) }
@@ -311,8 +331,14 @@ final class ExpressionEvaluator {
                 }
                 var result: [MathValue] = []; result.reserveCapacity(count)
                 func visit(_ index: Int, local: [String: MathValue]) throws {
-                    if index == names.count { result.append(try evaluate(arguments[0], variables: local, depth: depth + 1)); return }
-                    for value in collections[index] {
+                    if index == names.count {
+                        let item = capture.map { _ in RadianCapture() }
+                        result.append(try evaluate(arguments[0], variables: local, depth: depth + 1, capture: item))
+                        if let item { origins.append(item.source) }
+                        return
+                    }
+                    for (position, value) in collections[index].enumerated() {
+                        localTurns[names[index]] = axes[index]?.element(position)
                         var nested = local; nested[names[index]] = value
                         try visit(index + 1, local: nested)
                     }
@@ -325,6 +351,7 @@ final class ExpressionEvaluator {
                     let rows = try matrix.grouped(result).map(MathValue.list)
                     return .matrix(try MatrixBuiltins.matrix(.list(rows)))
                 }
+                capture?.source = .members(origins)
                 return .list(result)
             }
             if ["sum", "product", "sequence"].contains(name), arguments.count == 4 || arguments.count == 5 {
@@ -334,39 +361,46 @@ final class ExpressionEvaluator {
                 let stride = arguments.count == 5 ? try BuiltinFunctions.integer(evaluate(arguments[4], variables: variables, depth: depth + 1)) : 1
                 guard stride != 0 else { throw MathError.domain("Sequence step cannot be zero") }
                 var index = start; var result: MathValue?; var values: [MathValue] = []
+                var origins: [RadianSource?] = []
                 var local = variables
                 let savedTurns = localTurns
                 localTurns.removeValue(forKey: variable)
                 defer { localTurns = savedTurns }
                 while stride > 0 ? index <= end : index >= end {
                     local[variable] = .integer(Int64(index))
-                    let value = try evaluate(arguments[0], variables: local, depth: depth + 1)
-                    if name == "sequence" { values.append(value) }
+                    let item = capture.map { _ in RadianCapture() }
+                    let value = try evaluate(arguments[0], variables: local, depth: depth + 1, capture: item)
+                    if name == "sequence" {
+                        values.append(value)
+                        if let item { origins.append(item.source) }
+                    }
                     else if let previous = result { result = try arithmetic(name == "sum" ? "+" : "*", previous, value, matrixBackend: engine.matrixBackend) }
                     else { result = value }
                     let next = index.addingReportingOverflow(stride)
                     guard !next.overflow else { throw MathError.resourceLimit("Sequence index overflow") }
                     index = next.partialValue
                 }
+                if name == "sequence" { capture?.source = .members(origins) }
                 return name == "sequence" ? .list(values) : (result ?? .integer(name == "product" ? 1 : 0))
             }
             if name == "with" {
                 guard arguments.count >= 3, arguments.count % 2 == 1 else { throw MathError.functionArity(name, expected: "expression, variable, value, ...", actual: arguments.count) }
                 var local = variables
                 var overrides: [String: MathValue] = [:]
-                var turns: [String: RadianForm] = [:]
+                var turns: [String: RadianSource] = [:]
                 for index in stride(from: 1, to: arguments.count, by: 2) {
                     guard case .symbol(let variable) = arguments[index] else { throw MathError.domain("with requires variable names in odd argument positions") }
                     let key = MathEngine.canonicalIdentifier(variable)
-                    let value = try evaluate(arguments[index + 1], variables: variables, depth: depth + 1)
+                    let source = RadianCapture()
+                    let value = try evaluate(arguments[index + 1], variables: variables, depth: depth + 1, capture: source)
                     local[key] = value; overrides[key] = value
-                    turns[key] = try turnForBinding(arguments[index+1], value: value, variables: variables)
+                    turns[key] = source.source
                 }
                 let savedGlobals = globalBindings, savedGlobalTurns = globalTurns, savedLocalTurns = localTurns
                 globalBindings.merge(overrides) { _, new in new }
                 for key in overrides.keys { globalTurns[key] = turns[key]; localTurns[key] = turns[key] }
                 defer { globalBindings = savedGlobals; globalTurns = savedGlobalTurns; localTurns = savedLocalTurns }
-                return try evaluate(arguments[0], variables: local, depth: depth + 1)
+                return try evaluate(arguments[0], variables: local, depth: depth + 1, capture: capture)
             }
             if name == "derivative" {
                 guard arguments.count == 2 || arguments.count == 3, case .symbol(let variable) = arguments[1] else { throw MathError.functionArity(name, expected: "expression, variable, [point]", actual: arguments.count) }
@@ -374,12 +408,13 @@ final class ExpressionEvaluator {
                 let savedTurns = localTurns
                 defer { localTurns = savedTurns }
                 if arguments.count == 3 {
-                    let value = try evaluate(arguments[2], variables: variables, depth: depth + 1)
+                    let source = RadianCapture()
+                    let value = try evaluate(arguments[2], variables: variables, depth: depth + 1, capture: source)
                     local[variable] = value
-                    localTurns[variable] = try turnForBinding(arguments[2], value: value, variables: variables)
+                    localTurns[variable] = source.source
                 }
                 let derived = try engine.derivative(arguments[0], variable: variable)
-                return try evaluate(derived, variables: local, depth: depth + 1)
+                return try evaluate(derived, variables: local, depth: depth + 1, capture: capture)
             }
             if name == "integral" {
                 guard arguments.count == 4, case .symbol(let variable) = arguments[1] else { throw MathError.functionArity(name, expected: "expression, variable, lower, upper", actual: arguments.count) }
@@ -397,10 +432,10 @@ final class ExpressionEvaluator {
                     return try integrand.evaluate(arguments[0], variables: local, depth: depth + 1)
                 }.resolvedValue()
             }
-            let values = try arguments.map { try evaluate($0, variables: variables, depth: depth + 1) }
-            if values.count == 1, let angle = try circularSource(name, expression: arguments[0],
-                    argument: values[0], variables: variables) { return angle }
-            return try applyCall(name, values: values, variables: variables, depth: depth, sources: arguments)
+            let preserve = RadianForm.applies(name, engine: engine, builtinOnly: false)
+                || engine.userFunctions[name] != nil || engine.primeReference(name) != nil
+            let (values, origins) = try callArguments(arguments, variables: variables, depth: depth, preserving: preserve)
+            return try applyCall(name, values: values, variables: variables, depth: depth, sources: origins, capture: capture)
         }
     }
 
@@ -435,9 +470,14 @@ final class ExpressionEvaluator {
     /// The ordinary evaluator and selective list-component evaluator use this
     /// same dispatcher; a native override must never become a builtin guess.
     func applyCall(_ name: String, values: [MathValue], variables: [String: MathValue], depth: Int,
-                   builtinOnly: Bool = false, sources: [MathExpression]? = nil) throws -> MathValue {
+                   builtinOnly: Bool = false, sources: [RadianSource?] = [], capture: RadianCapture? = nil) throws -> MathValue {
         try Task.checkCancellation()
+        if values.count == 1, sources.count == 1, let origin = sources[0],
+           RadianForm.applies(name, engine: engine, builtinOnly: builtinOnly) {
+            return try checked(origin.circular(name, value: values[0], engine: engine))
+        }
         if builtinOnly, values.isEmpty {
+            if engine.angleMode == .radians { capture?.source = .constant(name) }
             if name == "pi" { return .real(.pi) }
             if name == "tau" { return .real(2 * .pi) }
         }
@@ -456,9 +496,7 @@ final class ExpressionEvaluator {
             for i in values.indices {
                 let parameter = function.parameters[i]
                 local[parameter] = values[i]
-                if let sources {
-                    turns[parameter] = try turnForBinding(sources[i], value: values[i], variables: variables)
-                } else { turns.removeValue(forKey: parameter) }
+                turns[parameter] = sources.indices.contains(i) ? sources[i] : nil
             }
             let savedTurns = localTurns
             localTurns = turns
@@ -467,7 +505,7 @@ final class ExpressionEvaluator {
             randomFrameSeed = SimulationSeed.derive(engine.randomSeed, components: ["function", name] + (try values.map(SimulationSeed.key)))
             randomOrdinal = 0
             defer { randomFrameSeed = savedSeed; randomOrdinal = savedOrdinal }
-            return try evaluate(function.expression, variables: local, depth: depth + 1)
+            return try evaluate(function.expression, variables: local, depth: depth + 1, capture: capture)
         }
         if name.lowercased() == "random" { return try random(receiver: nil, arguments: values) }
         if name.lowercased() == "shuffle" {
@@ -482,12 +520,10 @@ final class ExpressionEvaluator {
                 var local = globalBindings; local[function.parameter] = inputs[0]
                 let savedTurns = localTurns
                 var turns = globalTurns
-                if let argument = sources?.first {
-                    turns[function.parameter] = try turnForBinding(argument, value: inputs[0], variables: variables)
-                } else { turns.removeValue(forKey: function.parameter) }
+                turns[function.parameter] = values[0].listValue == nil && sources.count == 1 ? sources[0] : nil
                 localTurns = turns
                 defer { localTurns = savedTurns }
-                return try evaluate(function.expression, variables: local, depth: depth + 1)
+                return try evaluate(function.expression, variables: local, depth: depth + 1, capture: capture)
             }
         }
         return try checked(BuiltinFunctions.apply(name, values, options: engine.options, matrixBackend: engine.matrixBackend, geometryBackend: engine.geometryBackend))
