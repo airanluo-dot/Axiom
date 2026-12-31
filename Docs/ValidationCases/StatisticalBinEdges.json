@@ -1,0 +1,1344 @@
+{
+  "schemaVersion": 1,
+  "datasetCount": 6,
+  "caseCount": 36,
+  "reference": {
+    "arithmetic": "Python Fraction over the exact original binary64 bits; fixed independently derived bin indices, floor(value/width+1/2) for center or floor(value/width) for left, half-open exact edges.",
+    "centralProof": "binary64(0.2)=3602879701896397/2^54. Its 5/2 multiple is 1/2+2^-55. The representable sample 1/2 is strictly below this boundary and belongs to bin index 2.",
+    "scope": "Original Double statistics and persisted table charts are compared with the already validated typed expression route. Six datasets include negative and adjacent-representable controls. No tolerance is used for classification."
+  },
+  "cases": [
+    {
+      "id": "center-rounded-upper-edge-histogram-statistics",
+      "dataset": "center-rounded-upper-edge",
+      "request": {
+        "operation": "statistics",
+        "arguments": {
+          "op": "histogram",
+          "data": [
+            0.4,
+            0.5
+          ],
+          "binWidth": 0.2,
+          "alignment": "center",
+          "position": "binned",
+          "scale": "count"
+        }
+      },
+      "expected": {
+        "kind": "histogram",
+        "route": "statistics",
+        "hexData": [
+          "0x1.999999999999ap-2",
+          "0x1.0000000000000p-1"
+        ],
+        "hexWidth": "0x1.999999999999ap-3",
+        "alignment": "center",
+        "binIndices": [
+          2,
+          2
+        ]
+      }
+    },
+    {
+      "id": "center-rounded-upper-edge-histogram-table",
+      "dataset": "center-rounded-upper-edge",
+      "request": {
+        "operation": "statistics.chart",
+        "arguments": {
+          "table": {
+            "columns": [
+              "sample"
+            ],
+            "rows": [
+              [
+                "0.4"
+              ],
+              [
+                "0.5"
+              ]
+            ],
+            "chart": {
+              "kind": "histogram",
+              "column": 0,
+              "binWidth": 0.2,
+              "alignment": "center",
+              "position": "binned",
+              "scale": "count",
+              "excludeOutliers": true,
+              "verticalOffset": 1,
+              "boxHeight": 1
+            }
+          }
+        }
+      },
+      "expected": {
+        "kind": "histogram",
+        "route": "table",
+        "hexData": [
+          "0x1.999999999999ap-2",
+          "0x1.0000000000000p-1"
+        ],
+        "hexWidth": "0x1.999999999999ap-3",
+        "alignment": "center",
+        "binIndices": [
+          2,
+          2
+        ]
+      }
+    },
+    {
+      "id": "center-rounded-upper-edge-histogram-plot",
+      "dataset": "center-rounded-upper-edge",
+      "request": {
+        "operation": "plot2d",
+        "arguments": {
+          "expression": "histogram([builtin(real,builtin(complex,0.4,0)),builtin(real,builtin(complex,0.5,0))],w)",
+          "variables": {
+            "w": 0.2
+          },
+          "statisticalOptions": {
+            "alignment": "center",
+            "position": "binned",
+            "scale": "count"
+          }
+        }
+      },
+      "expected": {
+        "kind": "histogram",
+        "route": "plot",
+        "hexData": [
+          "0x1.999999999999ap-2",
+          "0x1.0000000000000p-1"
+        ],
+        "hexWidth": "0x1.999999999999ap-3",
+        "alignment": "center",
+        "binIndices": [
+          2,
+          2
+        ]
+      }
+    },
+    {
+      "id": "center-rounded-upper-edge-dotplot-statistics",
+      "dataset": "center-rounded-upper-edge",
+      "request": {
+        "operation": "statistics",
+        "arguments": {
+          "op": "dotplot",
+          "data": [
+            0.4,
+            0.5
+          ],
+          "binWidth": 0.2,
+          "alignment": "center",
+          "position": "binned",
+          "scale": "count"
+        }
+      },
+      "expected": {
+        "kind": "dotplot",
+        "route": "statistics",
+        "hexData": [
+          "0x1.999999999999ap-2",
+          "0x1.0000000000000p-1"
+        ],
+        "hexWidth": "0x1.999999999999ap-3",
+        "alignment": "center",
+        "binIndices": [
+          2,
+          2
+        ]
+      }
+    },
+    {
+      "id": "center-rounded-upper-edge-dotplot-table",
+      "dataset": "center-rounded-upper-edge",
+      "request": {
+        "operation": "statistics.chart",
+        "arguments": {
+          "table": {
+            "columns": [
+              "sample"
+            ],
+            "rows": [
+              [
+                "0.4"
+              ],
+              [
+                "0.5"
+              ]
+            ],
+            "chart": {
+              "kind": "dotplot",
+              "column": 0,
+              "binWidth": 0.2,
+              "alignment": "center",
+              "position": "binned",
+              "scale": "count",
+              "excludeOutliers": true,
+              "verticalOffset": 1,
+              "boxHeight": 1
+            }
+          }
+        }
+      },
+      "expected": {
+        "kind": "dotplot",
+        "route": "table",
+        "hexData": [
+          "0x1.999999999999ap-2",
+          "0x1.0000000000000p-1"
+        ],
+        "hexWidth": "0x1.999999999999ap-3",
+        "alignment": "center",
+        "binIndices": [
+          2,
+          2
+        ]
+      }
+    },
+    {
+      "id": "center-rounded-upper-edge-dotplot-plot",
+      "dataset": "center-rounded-upper-edge",
+      "request": {
+        "operation": "plot2d",
+        "arguments": {
+          "expression": "dotplot([builtin(real,builtin(complex,0.4,0)),builtin(real,builtin(complex,0.5,0))],w)",
+          "variables": {
+            "w": 0.2
+          },
+          "statisticalOptions": {
+            "alignment": "center",
+            "position": "binned",
+            "scale": "count"
+          }
+        }
+      },
+      "expected": {
+        "kind": "dotplot",
+        "route": "plot",
+        "hexData": [
+          "0x1.999999999999ap-2",
+          "0x1.0000000000000p-1"
+        ],
+        "hexWidth": "0x1.999999999999ap-3",
+        "alignment": "center",
+        "binIndices": [
+          2,
+          2
+        ]
+      }
+    },
+    {
+      "id": "center-negative-control-histogram-statistics",
+      "dataset": "center-negative-control",
+      "request": {
+        "operation": "statistics",
+        "arguments": {
+          "op": "histogram",
+          "data": [
+            -0.5,
+            -0.4
+          ],
+          "binWidth": 0.2,
+          "alignment": "center",
+          "position": "binned",
+          "scale": "count"
+        }
+      },
+      "expected": {
+        "kind": "histogram",
+        "route": "statistics",
+        "hexData": [
+          "-0x1.0000000000000p-1",
+          "-0x1.999999999999ap-2"
+        ],
+        "hexWidth": "0x1.999999999999ap-3",
+        "alignment": "center",
+        "binIndices": [
+          -2,
+          -2
+        ]
+      }
+    },
+    {
+      "id": "center-negative-control-histogram-table",
+      "dataset": "center-negative-control",
+      "request": {
+        "operation": "statistics.chart",
+        "arguments": {
+          "table": {
+            "columns": [
+              "sample"
+            ],
+            "rows": [
+              [
+                "-0.5"
+              ],
+              [
+                "-0.4"
+              ]
+            ],
+            "chart": {
+              "kind": "histogram",
+              "column": 0,
+              "binWidth": 0.2,
+              "alignment": "center",
+              "position": "binned",
+              "scale": "count",
+              "excludeOutliers": true,
+              "verticalOffset": 1,
+              "boxHeight": 1
+            }
+          }
+        }
+      },
+      "expected": {
+        "kind": "histogram",
+        "route": "table",
+        "hexData": [
+          "-0x1.0000000000000p-1",
+          "-0x1.999999999999ap-2"
+        ],
+        "hexWidth": "0x1.999999999999ap-3",
+        "alignment": "center",
+        "binIndices": [
+          -2,
+          -2
+        ]
+      }
+    },
+    {
+      "id": "center-negative-control-histogram-plot",
+      "dataset": "center-negative-control",
+      "request": {
+        "operation": "plot2d",
+        "arguments": {
+          "expression": "histogram([builtin(real,builtin(complex,-0.5,0)),builtin(real,builtin(complex,-0.4,0))],w)",
+          "variables": {
+            "w": 0.2
+          },
+          "statisticalOptions": {
+            "alignment": "center",
+            "position": "binned",
+            "scale": "count"
+          }
+        }
+      },
+      "expected": {
+        "kind": "histogram",
+        "route": "plot",
+        "hexData": [
+          "-0x1.0000000000000p-1",
+          "-0x1.999999999999ap-2"
+        ],
+        "hexWidth": "0x1.999999999999ap-3",
+        "alignment": "center",
+        "binIndices": [
+          -2,
+          -2
+        ]
+      }
+    },
+    {
+      "id": "center-negative-control-dotplot-statistics",
+      "dataset": "center-negative-control",
+      "request": {
+        "operation": "statistics",
+        "arguments": {
+          "op": "dotplot",
+          "data": [
+            -0.5,
+            -0.4
+          ],
+          "binWidth": 0.2,
+          "alignment": "center",
+          "position": "binned",
+          "scale": "count"
+        }
+      },
+      "expected": {
+        "kind": "dotplot",
+        "route": "statistics",
+        "hexData": [
+          "-0x1.0000000000000p-1",
+          "-0x1.999999999999ap-2"
+        ],
+        "hexWidth": "0x1.999999999999ap-3",
+        "alignment": "center",
+        "binIndices": [
+          -2,
+          -2
+        ]
+      }
+    },
+    {
+      "id": "center-negative-control-dotplot-table",
+      "dataset": "center-negative-control",
+      "request": {
+        "operation": "statistics.chart",
+        "arguments": {
+          "table": {
+            "columns": [
+              "sample"
+            ],
+            "rows": [
+              [
+                "-0.5"
+              ],
+              [
+                "-0.4"
+              ]
+            ],
+            "chart": {
+              "kind": "dotplot",
+              "column": 0,
+              "binWidth": 0.2,
+              "alignment": "center",
+              "position": "binned",
+              "scale": "count",
+              "excludeOutliers": true,
+              "verticalOffset": 1,
+              "boxHeight": 1
+            }
+          }
+        }
+      },
+      "expected": {
+        "kind": "dotplot",
+        "route": "table",
+        "hexData": [
+          "-0x1.0000000000000p-1",
+          "-0x1.999999999999ap-2"
+        ],
+        "hexWidth": "0x1.999999999999ap-3",
+        "alignment": "center",
+        "binIndices": [
+          -2,
+          -2
+        ]
+      }
+    },
+    {
+      "id": "center-negative-control-dotplot-plot",
+      "dataset": "center-negative-control",
+      "request": {
+        "operation": "plot2d",
+        "arguments": {
+          "expression": "dotplot([builtin(real,builtin(complex,-0.5,0)),builtin(real,builtin(complex,-0.4,0))],w)",
+          "variables": {
+            "w": 0.2
+          },
+          "statisticalOptions": {
+            "alignment": "center",
+            "position": "binned",
+            "scale": "count"
+          }
+        }
+      },
+      "expected": {
+        "kind": "dotplot",
+        "route": "plot",
+        "hexData": [
+          "-0x1.0000000000000p-1",
+          "-0x1.999999999999ap-2"
+        ],
+        "hexWidth": "0x1.999999999999ap-3",
+        "alignment": "center",
+        "binIndices": [
+          -2,
+          -2
+        ]
+      }
+    },
+    {
+      "id": "center-next-up-control-histogram-statistics",
+      "dataset": "center-next-up-control",
+      "request": {
+        "operation": "statistics",
+        "arguments": {
+          "op": "histogram",
+          "data": [
+            0.4,
+            0.5000000000000001
+          ],
+          "binWidth": 0.2,
+          "alignment": "center",
+          "position": "binned",
+          "scale": "count"
+        }
+      },
+      "expected": {
+        "kind": "histogram",
+        "route": "statistics",
+        "hexData": [
+          "0x1.999999999999ap-2",
+          "0x1.0000000000001p-1"
+        ],
+        "hexWidth": "0x1.999999999999ap-3",
+        "alignment": "center",
+        "binIndices": [
+          2,
+          3
+        ]
+      }
+    },
+    {
+      "id": "center-next-up-control-histogram-table",
+      "dataset": "center-next-up-control",
+      "request": {
+        "operation": "statistics.chart",
+        "arguments": {
+          "table": {
+            "columns": [
+              "sample"
+            ],
+            "rows": [
+              [
+                "0.4"
+              ],
+              [
+                "0.5000000000000001"
+              ]
+            ],
+            "chart": {
+              "kind": "histogram",
+              "column": 0,
+              "binWidth": 0.2,
+              "alignment": "center",
+              "position": "binned",
+              "scale": "count",
+              "excludeOutliers": true,
+              "verticalOffset": 1,
+              "boxHeight": 1
+            }
+          }
+        }
+      },
+      "expected": {
+        "kind": "histogram",
+        "route": "table",
+        "hexData": [
+          "0x1.999999999999ap-2",
+          "0x1.0000000000001p-1"
+        ],
+        "hexWidth": "0x1.999999999999ap-3",
+        "alignment": "center",
+        "binIndices": [
+          2,
+          3
+        ]
+      }
+    },
+    {
+      "id": "center-next-up-control-histogram-plot",
+      "dataset": "center-next-up-control",
+      "request": {
+        "operation": "plot2d",
+        "arguments": {
+          "expression": "histogram([builtin(real,builtin(complex,0.4,0)),builtin(real,builtin(complex,0.5000000000000001,0))],w)",
+          "variables": {
+            "w": 0.2
+          },
+          "statisticalOptions": {
+            "alignment": "center",
+            "position": "binned",
+            "scale": "count"
+          }
+        }
+      },
+      "expected": {
+        "kind": "histogram",
+        "route": "plot",
+        "hexData": [
+          "0x1.999999999999ap-2",
+          "0x1.0000000000001p-1"
+        ],
+        "hexWidth": "0x1.999999999999ap-3",
+        "alignment": "center",
+        "binIndices": [
+          2,
+          3
+        ]
+      }
+    },
+    {
+      "id": "center-next-up-control-dotplot-statistics",
+      "dataset": "center-next-up-control",
+      "request": {
+        "operation": "statistics",
+        "arguments": {
+          "op": "dotplot",
+          "data": [
+            0.4,
+            0.5000000000000001
+          ],
+          "binWidth": 0.2,
+          "alignment": "center",
+          "position": "binned",
+          "scale": "count"
+        }
+      },
+      "expected": {
+        "kind": "dotplot",
+        "route": "statistics",
+        "hexData": [
+          "0x1.999999999999ap-2",
+          "0x1.0000000000001p-1"
+        ],
+        "hexWidth": "0x1.999999999999ap-3",
+        "alignment": "center",
+        "binIndices": [
+          2,
+          3
+        ]
+      }
+    },
+    {
+      "id": "center-next-up-control-dotplot-table",
+      "dataset": "center-next-up-control",
+      "request": {
+        "operation": "statistics.chart",
+        "arguments": {
+          "table": {
+            "columns": [
+              "sample"
+            ],
+            "rows": [
+              [
+                "0.4"
+              ],
+              [
+                "0.5000000000000001"
+              ]
+            ],
+            "chart": {
+              "kind": "dotplot",
+              "column": 0,
+              "binWidth": 0.2,
+              "alignment": "center",
+              "position": "binned",
+              "scale": "count",
+              "excludeOutliers": true,
+              "verticalOffset": 1,
+              "boxHeight": 1
+            }
+          }
+        }
+      },
+      "expected": {
+        "kind": "dotplot",
+        "route": "table",
+        "hexData": [
+          "0x1.999999999999ap-2",
+          "0x1.0000000000001p-1"
+        ],
+        "hexWidth": "0x1.999999999999ap-3",
+        "alignment": "center",
+        "binIndices": [
+          2,
+          3
+        ]
+      }
+    },
+    {
+      "id": "center-next-up-control-dotplot-plot",
+      "dataset": "center-next-up-control",
+      "request": {
+        "operation": "plot2d",
+        "arguments": {
+          "expression": "dotplot([builtin(real,builtin(complex,0.4,0)),builtin(real,builtin(complex,0.5000000000000001,0))],w)",
+          "variables": {
+            "w": 0.2
+          },
+          "statisticalOptions": {
+            "alignment": "center",
+            "position": "binned",
+            "scale": "count"
+          }
+        }
+      },
+      "expected": {
+        "kind": "dotplot",
+        "route": "plot",
+        "hexData": [
+          "0x1.999999999999ap-2",
+          "0x1.0000000000001p-1"
+        ],
+        "hexWidth": "0x1.999999999999ap-3",
+        "alignment": "center",
+        "binIndices": [
+          2,
+          3
+        ]
+      }
+    },
+    {
+      "id": "left-rounded-upper-edge-histogram-statistics",
+      "dataset": "left-rounded-upper-edge",
+      "request": {
+        "operation": "statistics",
+        "arguments": {
+          "op": "histogram",
+          "data": [
+            0.4,
+            0.5
+          ],
+          "binWidth": 0.1,
+          "alignment": "left",
+          "position": "binned",
+          "scale": "count"
+        }
+      },
+      "expected": {
+        "kind": "histogram",
+        "route": "statistics",
+        "hexData": [
+          "0x1.999999999999ap-2",
+          "0x1.0000000000000p-1"
+        ],
+        "hexWidth": "0x1.999999999999ap-4",
+        "alignment": "left",
+        "binIndices": [
+          4,
+          4
+        ]
+      }
+    },
+    {
+      "id": "left-rounded-upper-edge-histogram-table",
+      "dataset": "left-rounded-upper-edge",
+      "request": {
+        "operation": "statistics.chart",
+        "arguments": {
+          "table": {
+            "columns": [
+              "sample"
+            ],
+            "rows": [
+              [
+                "0.4"
+              ],
+              [
+                "0.5"
+              ]
+            ],
+            "chart": {
+              "kind": "histogram",
+              "column": 0,
+              "binWidth": 0.1,
+              "alignment": "left",
+              "position": "binned",
+              "scale": "count",
+              "excludeOutliers": true,
+              "verticalOffset": 1,
+              "boxHeight": 1
+            }
+          }
+        }
+      },
+      "expected": {
+        "kind": "histogram",
+        "route": "table",
+        "hexData": [
+          "0x1.999999999999ap-2",
+          "0x1.0000000000000p-1"
+        ],
+        "hexWidth": "0x1.999999999999ap-4",
+        "alignment": "left",
+        "binIndices": [
+          4,
+          4
+        ]
+      }
+    },
+    {
+      "id": "left-rounded-upper-edge-histogram-plot",
+      "dataset": "left-rounded-upper-edge",
+      "request": {
+        "operation": "plot2d",
+        "arguments": {
+          "expression": "histogram([builtin(real,builtin(complex,0.4,0)),builtin(real,builtin(complex,0.5,0))],w)",
+          "variables": {
+            "w": 0.1
+          },
+          "statisticalOptions": {
+            "alignment": "left",
+            "position": "binned",
+            "scale": "count"
+          }
+        }
+      },
+      "expected": {
+        "kind": "histogram",
+        "route": "plot",
+        "hexData": [
+          "0x1.999999999999ap-2",
+          "0x1.0000000000000p-1"
+        ],
+        "hexWidth": "0x1.999999999999ap-4",
+        "alignment": "left",
+        "binIndices": [
+          4,
+          4
+        ]
+      }
+    },
+    {
+      "id": "left-rounded-upper-edge-dotplot-statistics",
+      "dataset": "left-rounded-upper-edge",
+      "request": {
+        "operation": "statistics",
+        "arguments": {
+          "op": "dotplot",
+          "data": [
+            0.4,
+            0.5
+          ],
+          "binWidth": 0.1,
+          "alignment": "left",
+          "position": "binned",
+          "scale": "count"
+        }
+      },
+      "expected": {
+        "kind": "dotplot",
+        "route": "statistics",
+        "hexData": [
+          "0x1.999999999999ap-2",
+          "0x1.0000000000000p-1"
+        ],
+        "hexWidth": "0x1.999999999999ap-4",
+        "alignment": "left",
+        "binIndices": [
+          4,
+          4
+        ]
+      }
+    },
+    {
+      "id": "left-rounded-upper-edge-dotplot-table",
+      "dataset": "left-rounded-upper-edge",
+      "request": {
+        "operation": "statistics.chart",
+        "arguments": {
+          "table": {
+            "columns": [
+              "sample"
+            ],
+            "rows": [
+              [
+                "0.4"
+              ],
+              [
+                "0.5"
+              ]
+            ],
+            "chart": {
+              "kind": "dotplot",
+              "column": 0,
+              "binWidth": 0.1,
+              "alignment": "left",
+              "position": "binned",
+              "scale": "count",
+              "excludeOutliers": true,
+              "verticalOffset": 1,
+              "boxHeight": 1
+            }
+          }
+        }
+      },
+      "expected": {
+        "kind": "dotplot",
+        "route": "table",
+        "hexData": [
+          "0x1.999999999999ap-2",
+          "0x1.0000000000000p-1"
+        ],
+        "hexWidth": "0x1.999999999999ap-4",
+        "alignment": "left",
+        "binIndices": [
+          4,
+          4
+        ]
+      }
+    },
+    {
+      "id": "left-rounded-upper-edge-dotplot-plot",
+      "dataset": "left-rounded-upper-edge",
+      "request": {
+        "operation": "plot2d",
+        "arguments": {
+          "expression": "dotplot([builtin(real,builtin(complex,0.4,0)),builtin(real,builtin(complex,0.5,0))],w)",
+          "variables": {
+            "w": 0.1
+          },
+          "statisticalOptions": {
+            "alignment": "left",
+            "position": "binned",
+            "scale": "count"
+          }
+        }
+      },
+      "expected": {
+        "kind": "dotplot",
+        "route": "plot",
+        "hexData": [
+          "0x1.999999999999ap-2",
+          "0x1.0000000000000p-1"
+        ],
+        "hexWidth": "0x1.999999999999ap-4",
+        "alignment": "left",
+        "binIndices": [
+          4,
+          4
+        ]
+      }
+    },
+    {
+      "id": "left-negative-control-histogram-statistics",
+      "dataset": "left-negative-control",
+      "request": {
+        "operation": "statistics",
+        "arguments": {
+          "op": "histogram",
+          "data": [
+            -0.5,
+            -0.4
+          ],
+          "binWidth": 0.1,
+          "alignment": "left",
+          "position": "binned",
+          "scale": "count"
+        }
+      },
+      "expected": {
+        "kind": "histogram",
+        "route": "statistics",
+        "hexData": [
+          "-0x1.0000000000000p-1",
+          "-0x1.999999999999ap-2"
+        ],
+        "hexWidth": "0x1.999999999999ap-4",
+        "alignment": "left",
+        "binIndices": [
+          -5,
+          -4
+        ]
+      }
+    },
+    {
+      "id": "left-negative-control-histogram-table",
+      "dataset": "left-negative-control",
+      "request": {
+        "operation": "statistics.chart",
+        "arguments": {
+          "table": {
+            "columns": [
+              "sample"
+            ],
+            "rows": [
+              [
+                "-0.5"
+              ],
+              [
+                "-0.4"
+              ]
+            ],
+            "chart": {
+              "kind": "histogram",
+              "column": 0,
+              "binWidth": 0.1,
+              "alignment": "left",
+              "position": "binned",
+              "scale": "count",
+              "excludeOutliers": true,
+              "verticalOffset": 1,
+              "boxHeight": 1
+            }
+          }
+        }
+      },
+      "expected": {
+        "kind": "histogram",
+        "route": "table",
+        "hexData": [
+          "-0x1.0000000000000p-1",
+          "-0x1.999999999999ap-2"
+        ],
+        "hexWidth": "0x1.999999999999ap-4",
+        "alignment": "left",
+        "binIndices": [
+          -5,
+          -4
+        ]
+      }
+    },
+    {
+      "id": "left-negative-control-histogram-plot",
+      "dataset": "left-negative-control",
+      "request": {
+        "operation": "plot2d",
+        "arguments": {
+          "expression": "histogram([builtin(real,builtin(complex,-0.5,0)),builtin(real,builtin(complex,-0.4,0))],w)",
+          "variables": {
+            "w": 0.1
+          },
+          "statisticalOptions": {
+            "alignment": "left",
+            "position": "binned",
+            "scale": "count"
+          }
+        }
+      },
+      "expected": {
+        "kind": "histogram",
+        "route": "plot",
+        "hexData": [
+          "-0x1.0000000000000p-1",
+          "-0x1.999999999999ap-2"
+        ],
+        "hexWidth": "0x1.999999999999ap-4",
+        "alignment": "left",
+        "binIndices": [
+          -5,
+          -4
+        ]
+      }
+    },
+    {
+      "id": "left-negative-control-dotplot-statistics",
+      "dataset": "left-negative-control",
+      "request": {
+        "operation": "statistics",
+        "arguments": {
+          "op": "dotplot",
+          "data": [
+            -0.5,
+            -0.4
+          ],
+          "binWidth": 0.1,
+          "alignment": "left",
+          "position": "binned",
+          "scale": "count"
+        }
+      },
+      "expected": {
+        "kind": "dotplot",
+        "route": "statistics",
+        "hexData": [
+          "-0x1.0000000000000p-1",
+          "-0x1.999999999999ap-2"
+        ],
+        "hexWidth": "0x1.999999999999ap-4",
+        "alignment": "left",
+        "binIndices": [
+          -5,
+          -4
+        ]
+      }
+    },
+    {
+      "id": "left-negative-control-dotplot-table",
+      "dataset": "left-negative-control",
+      "request": {
+        "operation": "statistics.chart",
+        "arguments": {
+          "table": {
+            "columns": [
+              "sample"
+            ],
+            "rows": [
+              [
+                "-0.5"
+              ],
+              [
+                "-0.4"
+              ]
+            ],
+            "chart": {
+              "kind": "dotplot",
+              "column": 0,
+              "binWidth": 0.1,
+              "alignment": "left",
+              "position": "binned",
+              "scale": "count",
+              "excludeOutliers": true,
+              "verticalOffset": 1,
+              "boxHeight": 1
+            }
+          }
+        }
+      },
+      "expected": {
+        "kind": "dotplot",
+        "route": "table",
+        "hexData": [
+          "-0x1.0000000000000p-1",
+          "-0x1.999999999999ap-2"
+        ],
+        "hexWidth": "0x1.999999999999ap-4",
+        "alignment": "left",
+        "binIndices": [
+          -5,
+          -4
+        ]
+      }
+    },
+    {
+      "id": "left-negative-control-dotplot-plot",
+      "dataset": "left-negative-control",
+      "request": {
+        "operation": "plot2d",
+        "arguments": {
+          "expression": "dotplot([builtin(real,builtin(complex,-0.5,0)),builtin(real,builtin(complex,-0.4,0))],w)",
+          "variables": {
+            "w": 0.1
+          },
+          "statisticalOptions": {
+            "alignment": "left",
+            "position": "binned",
+            "scale": "count"
+          }
+        }
+      },
+      "expected": {
+        "kind": "dotplot",
+        "route": "plot",
+        "hexData": [
+          "-0x1.0000000000000p-1",
+          "-0x1.999999999999ap-2"
+        ],
+        "hexWidth": "0x1.999999999999ap-4",
+        "alignment": "left",
+        "binIndices": [
+          -5,
+          -4
+        ]
+      }
+    },
+    {
+      "id": "left-next-up-control-histogram-statistics",
+      "dataset": "left-next-up-control",
+      "request": {
+        "operation": "statistics",
+        "arguments": {
+          "op": "histogram",
+          "data": [
+            0.4,
+            0.5000000000000001
+          ],
+          "binWidth": 0.1,
+          "alignment": "left",
+          "position": "binned",
+          "scale": "count"
+        }
+      },
+      "expected": {
+        "kind": "histogram",
+        "route": "statistics",
+        "hexData": [
+          "0x1.999999999999ap-2",
+          "0x1.0000000000001p-1"
+        ],
+        "hexWidth": "0x1.999999999999ap-4",
+        "alignment": "left",
+        "binIndices": [
+          4,
+          5
+        ]
+      }
+    },
+    {
+      "id": "left-next-up-control-histogram-table",
+      "dataset": "left-next-up-control",
+      "request": {
+        "operation": "statistics.chart",
+        "arguments": {
+          "table": {
+            "columns": [
+              "sample"
+            ],
+            "rows": [
+              [
+                "0.4"
+              ],
+              [
+                "0.5000000000000001"
+              ]
+            ],
+            "chart": {
+              "kind": "histogram",
+              "column": 0,
+              "binWidth": 0.1,
+              "alignment": "left",
+              "position": "binned",
+              "scale": "count",
+              "excludeOutliers": true,
+              "verticalOffset": 1,
+              "boxHeight": 1
+            }
+          }
+        }
+      },
+      "expected": {
+        "kind": "histogram",
+        "route": "table",
+        "hexData": [
+          "0x1.999999999999ap-2",
+          "0x1.0000000000001p-1"
+        ],
+        "hexWidth": "0x1.999999999999ap-4",
+        "alignment": "left",
+        "binIndices": [
+          4,
+          5
+        ]
+      }
+    },
+    {
+      "id": "left-next-up-control-histogram-plot",
+      "dataset": "left-next-up-control",
+      "request": {
+        "operation": "plot2d",
+        "arguments": {
+          "expression": "histogram([builtin(real,builtin(complex,0.4,0)),builtin(real,builtin(complex,0.5000000000000001,0))],w)",
+          "variables": {
+            "w": 0.1
+          },
+          "statisticalOptions": {
+            "alignment": "left",
+            "position": "binned",
+            "scale": "count"
+          }
+        }
+      },
+      "expected": {
+        "kind": "histogram",
+        "route": "plot",
+        "hexData": [
+          "0x1.999999999999ap-2",
+          "0x1.0000000000001p-1"
+        ],
+        "hexWidth": "0x1.999999999999ap-4",
+        "alignment": "left",
+        "binIndices": [
+          4,
+          5
+        ]
+      }
+    },
+    {
+      "id": "left-next-up-control-dotplot-statistics",
+      "dataset": "left-next-up-control",
+      "request": {
+        "operation": "statistics",
+        "arguments": {
+          "op": "dotplot",
+          "data": [
+            0.4,
+            0.5000000000000001
+          ],
+          "binWidth": 0.1,
+          "alignment": "left",
+          "position": "binned",
+          "scale": "count"
+        }
+      },
+      "expected": {
+        "kind": "dotplot",
+        "route": "statistics",
+        "hexData": [
+          "0x1.999999999999ap-2",
+          "0x1.0000000000001p-1"
+        ],
+        "hexWidth": "0x1.999999999999ap-4",
+        "alignment": "left",
+        "binIndices": [
+          4,
+          5
+        ]
+      }
+    },
+    {
+      "id": "left-next-up-control-dotplot-table",
+      "dataset": "left-next-up-control",
+      "request": {
+        "operation": "statistics.chart",
+        "arguments": {
+          "table": {
+            "columns": [
+              "sample"
+            ],
+            "rows": [
+              [
+                "0.4"
+              ],
+              [
+                "0.5000000000000001"
+              ]
+            ],
+            "chart": {
+              "kind": "dotplot",
+              "column": 0,
+              "binWidth": 0.1,
+              "alignment": "left",
+              "position": "binned",
+              "scale": "count",
+              "excludeOutliers": true,
+              "verticalOffset": 1,
+              "boxHeight": 1
+            }
+          }
+        }
+      },
+      "expected": {
+        "kind": "dotplot",
+        "route": "table",
+        "hexData": [
+          "0x1.999999999999ap-2",
+          "0x1.0000000000001p-1"
+        ],
+        "hexWidth": "0x1.999999999999ap-4",
+        "alignment": "left",
+        "binIndices": [
+          4,
+          5
+        ]
+      }
+    },
+    {
+      "id": "left-next-up-control-dotplot-plot",
+      "dataset": "left-next-up-control",
+      "request": {
+        "operation": "plot2d",
+        "arguments": {
+          "expression": "dotplot([builtin(real,builtin(complex,0.4,0)),builtin(real,builtin(complex,0.5000000000000001,0))],w)",
+          "variables": {
+            "w": 0.1
+          },
+          "statisticalOptions": {
+            "alignment": "left",
+            "position": "binned",
+            "scale": "count"
+          }
+        }
+      },
+      "expected": {
+        "kind": "dotplot",
+        "route": "plot",
+        "hexData": [
+          "0x1.999999999999ap-2",
+          "0x1.0000000000001p-1"
+        ],
+        "hexWidth": "0x1.999999999999ap-4",
+        "alignment": "left",
+        "binIndices": [
+          4,
+          5
+        ]
+      }
+    }
+  ]
+}
