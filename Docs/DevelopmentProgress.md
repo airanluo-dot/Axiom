@@ -1,5 +1,16 @@
 # Axiom development continuation
 
+## Respect Reduce Motion for notebook selection
+
+Branch `codex/native-motion-20261231`, parent `cc0ff3d9bea66551ced6d7538384d0a7cb4b48f2`, Build 65.
+The only explicit notebook scroll animation now follows the system Reduce Motion
+preference. Source inspection covered all 63 AxiomApp Swift files; it is not a
+native test result. See [native motion verification](NativeMotion.md).
+Next merge the small WorkspaceView change into the combined source, retain the
+latest window/layout fixes, and run the existing full native checks. Physical
+preference switching remains to be verified. All 358 final acceptances remain
+pending; no tag or release was created.
+
 ## StudentLayout65 on `codex/cloud-computation-20261231`, build 65
 
 Parent `7ebbfcc0ada3ba1ebec6e3c4a7c5e1e834284644`. The source fingerprint is
