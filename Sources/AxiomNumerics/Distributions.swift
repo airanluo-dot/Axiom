@@ -48,7 +48,7 @@ public enum Distribution: Codable, Sendable, Equatable {
         case .gamma(let shape, let scale): valid = positive(shape) && positive(scale)
         case .beta(let a, let b), .f(let a, let b): valid = positive(a) && positive(b)
         case .discrete(let values, let weights):
-            valid = !values.isEmpty && values.count == weights.count && values.allSatisfy(\.isFinite) && weights.allSatisfy({ $0.isFinite && $0 >= 0 }) && weights.reduce(0, +) > 0 && weights.reduce(0, +).isFinite
+            valid = !values.isEmpty && values.count == weights.count && values.allSatisfy(\.isFinite) && weights.allSatisfy({ $0.isFinite && $0 >= 0 }) && weights.contains(where: { $0 > 0 })
         }
         guard valid else { throw NumericsError.invalidArgument("Invalid probability distribution parameters.") }
     }
@@ -133,8 +133,7 @@ public enum Distribution: Codable, Sendable, Equatable {
                        - weightedLogOnePlusExp(d2 / 2, logRatio)
                        - log(x) - SpecialFunctions.logBeta(d1 / 2, d2 / 2))
         case .discrete(let values, let weights):
-            let total = weights.reduce(0, +)
-            return zip(values, weights).filter { $0.0 == x }.reduce(0) { $0 + $1.1 } / total
+            return try DiscreteMeasure(values: values, weights: weights).mass(at: x)
         }
     }
 
@@ -198,7 +197,7 @@ public enum Distribution: Codable, Sendable, Equatable {
             let logarithm = log(d1) + log(x) - log(d2)
             let ratio = logarithm >= 0 ? 1 / (1 + exp(-logarithm)) : exp(logarithm) / (1 + exp(logarithm))
             result = try SpecialFunctions.regularizedBeta(ratio, a: d1 / 2, b: d2 / 2)
-        case .discrete(let values, let weights): result = zip(values, weights).filter { $0.0 <= x }.reduce(0) { $0 + $1.1 } / weights.reduce(0, +)
+        case .discrete(let values, let weights): result = try DiscreteMeasure(values: values, weights: weights).cdf(x)
         }
         guard result.isFinite else { throw NumericsError.nonFiniteResult }
         return min(1, max(0, result))
@@ -246,7 +245,7 @@ public enum Distribution: Codable, Sendable, Equatable {
             let reciprocal = logarithm >= 0 ? exp(-logarithm) / (1 + exp(-logarithm)) : 1 / (1 + exp(logarithm))
             result = try SpecialFunctions.regularizedBeta(reciprocal, a: second / 2, b: first / 2)
         case .discrete(let values, let weights):
-            result = zip(values, weights).filter { $0.0 > x }.reduce(0) { $0 + $1.1 } / weights.reduce(0, +)
+            result = try DiscreteMeasure(values: values, weights: weights).survival(x)
         }
         guard result.isFinite else { throw NumericsError.nonFiniteResult }
         return min(1, max(0, result))
@@ -269,7 +268,7 @@ public enum Distribution: Codable, Sendable, Equatable {
             let logarithm = log1p(-probability), tail = exp(first * logarithm)
             return last == .infinity ? tail : tail * -expm1((last - first + 1) * logarithm)
         case .discrete(let values, let weights):
-            return zip(values, weights).filter { $0.0 >= lower && $0.0 <= upper }.reduce(0) { $0 + $1.1 } / weights.reduce(0, +)
+            return try DiscreteMeasure(values: values, weights: weights).probability(from: lower, through: upper)
         case .uniform(let a, let b): return max(0, min(b, upper) - max(a, lower)) / (b - a)
         case .exponential(let rate):
             if upper <= 0 { return 0 }
@@ -369,11 +368,7 @@ public enum Distribution: Codable, Sendable, Equatable {
         switch self {
         case .uniform(let a, let b): return a * (1 - p) + b * p
         case .discrete(let values, let weights):
-            let ordered = zip(values, weights).filter { $0.1 > 0 }.sorted { $0.0 < $1.0 }
-            let target = p * weights.reduce(0, +)
-            var cumulative = 0.0
-            for item in ordered { cumulative += item.1; if cumulative >= target { return item.0 } }
-            return ordered.last!.0
+            return try DiscreteMeasure(values: values, weights: weights).quantile(Rational(exactBinary64: p))
         case .binomial(let n, let probability):
             if probability == 0 { return 0 }; if probability == 1 { return Double(n) }
             if p == 0 { return 0 }; if p == 1 { return Double(n) }
@@ -462,6 +457,9 @@ public enum Distribution: Codable, Sendable, Equatable {
     public func sample(count: Int, seed: UInt64) throws -> [Double] {
         guard count >= 0, count <= 1_000_000 else { throw NumericsError.invalidArgument("Sample count must be between 0 and 1,000,000.") }
         try validate()
+        if case .discrete(let values, let weights) = self {
+            return try DiscreteMeasure(values: values, weights: weights).sample(count: count, seed: seed)
+        }
         var generator = SimulationRandom(seed: seed)
         return try (0..<count).map { _ in try Task.checkCancellation(); return try quantile(generator.uniform()) }
     }
@@ -529,14 +527,9 @@ public enum Distribution: Codable, Sendable, Equatable {
             if d2 <= 2 { notes.append("Mean is not finite for denominator degrees of freedom <= 2.") }
             if d2 <= 4 { notes.append("Variance is not finite for denominator degrees of freedom <= 4.") }
         case .discrete(let values, let weights):
-            // Arbitrary weighted data retain the existing accumulation path;
-            // this change is limited to bounded closed-form distribution moments.
-            let total = weights.reduce(0,+), center = zip(values, weights).reduce(0) { $0 + $1.0 * ($1.1 / total) }
-            let spread = zip(values, weights).reduce(0) { $0 + pow($1.0 - center, 2) * ($1.1 / total) }
-            let finiteMean = center.isFinite ? center : nil, finiteVariance = spread.isFinite ? spread : nil
-            if finiteMean == nil || finiteVariance == nil { notes.append("A moment overflowed binary64 and is omitted.") }
-            return DistributionSummary(mean: finiteMean, median: try summaryMedian(), variance: finiteVariance,
-                                       standardDeviation: finiteVariance.map(sqrt), notes: notes)
+            let moments = try DiscreteMeasure(values: values, weights: weights).moments()
+            mean = moments.mean
+            variance = moments.variance
         }
         let roundedMean = try roundedSummaryMoment(mean, name: "mean", notes: &notes)
         let roundedVariance = try roundedSummaryMoment(variance, name: "variance", notes: &notes)

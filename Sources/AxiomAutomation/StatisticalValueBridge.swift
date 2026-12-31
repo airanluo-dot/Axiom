@@ -71,6 +71,9 @@ public enum StatisticalValueBridge {
             return .real(try d.probability(from: arguments[0].requireReal(), through: arguments[1].requireReal()))
         case .inverseCDF:
             try arity(1)
+            if case .discrete = d, case .exact(let probability) = arguments[0] {
+                return .real(try d.quantile(exactDiscreteProbability: probability))
+            }
             // Validate the exact probability before using the shared rational
             // projection. A rounded interior value must not be mistaken for
             // an exact endpoint, and long valid ratios keep the general budget.

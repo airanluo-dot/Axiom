@@ -1,5 +1,20 @@
 # Axiom development continuation
 
+## DiscreteNormalization on `codex/cloud-computation-20261231`, build 64
+
+Parent `fc338518f926880131d7f7c99f058b691a8e70c4`. The source fingerprint is
+`9fcc23416cce0d5bf2b8d0fba01682a158bc6d0d715aee8206ee49cf00675507`. [Results and commands](Evidence/Cloud-DiscreteNormalization.json)
+and [raw outputs](Evidence/Cloud-DiscreteNormalization.zip) are from Linux before the push.
+
+Integrated 0c9f5cf. The numerical discrete distribution now keeps exact binary64 weights through normalization, jump comparisons, moments and samples. The original 46 cases passed. Four later sampling requests used an invalid operations field. Preserved their failed transcripts and added rejection controls. The corrected requests retain the same sampling inputs and targets. CLI and MCP passed 54/54 each, and Linux passed 61 focused XCTest plus the distribution, inference and descriptive regressions.
+
+[Background and numerics](DiscreteDistributionValidation.md) preserve
+the 33/46 original baseline. Check the 0d4bf2f sampling envelope before
+integrating full rational atoms and weights. Cross-check the UI branch
+[on Mac](https://github.com/airanluo-dot/Axiom/actions/runs/52922781618).
+Neither the new discrete code nor the current integrated source has full
+native or physical acceptance.
+
 ## ExecutedAngles on `codex/cloud-computation-20261231`, build 64
 
 Parent `02008d53b6c35e49a18d64df8f3e91e9c5f39e12`. The source fingerprint is

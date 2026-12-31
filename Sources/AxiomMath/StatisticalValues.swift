@@ -24,8 +24,7 @@ public struct MathDistribution: Codable, Sendable, Equatable, CustomStringConver
         case .geometric: valid = parameters.count == 1 && (0...1).contains(parameters[0])
         case .gamma, .beta, .f: valid = parameters.count == 2 && parameters[0] > 0 && parameters[1] > 0
         case .discrete:
-            let total = weights.reduce(0, +)
-            valid = parameters.isEmpty && !values.isEmpty && values.count <= 100_000 && values.count == weights.count && weights.allSatisfy({ $0 >= 0 }) && total > 0 && total.isFinite
+            valid = parameters.isEmpty && !values.isEmpty && values.count <= 100_000 && values.count == weights.count && weights.allSatisfy({ $0 >= 0 }) && weights.contains(where: { $0 > 0 })
         }
         guard valid, family == .discrete || values.isEmpty && weights.isEmpty else { throw MathError.domain("Invalid \(family.rawValue) distribution parameters") }
         self.family = family; self.parameters = parameters; self.values = values; self.weights = weights
