@@ -1,5 +1,18 @@
 # Axiom development continuation
 
+## GeometryDisplay on `codex/cloud-computation-20261231`, build 64
+
+Parent `7d9068770951edccc84eb6cc55778f918fa1a354`. The source fingerprint is
+`6a60d255c862995bbfb1f91ceb4e649c348a928b3cc7814e44380554da7e82a8`. [Results and commands](Evidence/Cloud-GeometryDisplay.json)
+and [raw outputs](Evidence/Cloud-GeometryDisplay.zip) are from Linux before the push.
+
+Merged eadc93c without reimplementing the geometry fixes. All 94 selected Linux XCTest cases passed including both display/measurement comparisons. CLI and MCP each passed all 20 range and 152 planar cases on this combined source.
+
+See [geometry range evidence](GeometryMeasurementRange.md). These are shared
+model results. Physical input and macOS rendering remain open. Next run
+`swift test --filter WorkspaceRadianSourceTests` on the incoming d53ae33 tests
+and retain the original failures before editing the workspace evaluator.
+
 ## GeometryMeasurements on `codex/cloud-computation-20261231`, build 64
 
 Parent `1f31929598a095a81a9f67bbf07326430d7232d2`. The source fingerprint is
