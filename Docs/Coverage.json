@@ -7837,6 +7837,12 @@
           "build": 67,
           "record": "Docs/Evidence/Cloud-Native-5be65bb.json",
           "scope": "First student flow passed including trace and autosave. Hosted AX and statistical launch failed separately."
+        },
+        {
+          "build": 67,
+          "sourceFingerprint": "c8b068eedbeb0e22fa6f0135b274664c4717e6f3b8a4d3d577fa7e890e27aa9e",
+          "record": "Docs/Evidence/Cloud-ComponentHost67.json",
+          "scope": "Five result-verifier controls and structural project checks. No new application execution or VoiceOver outcome inferred."
         }
       ]
     },
@@ -10027,11 +10033,11 @@
     "build": 67,
     "branch": "codex/cloud-computation-20261231",
     "restoredCommit": "1d0745ae81c70933db1561661dfa92bdc8ed5745",
-    "implementationParent": "798d558a7d150c069d8f28fb519886bc4e921160",
+    "implementationParent": "030ddb285d09e333e943404fe2d9d9016b5f9a43",
     "continuation": "Docs/DevelopmentProgress.md",
     "verificationRecord": "Docs/Build66Integration.json",
-    "validation": "Verified original native archive hashes and distribution metadata, 64 reference log hashes, two original XCUITest envelopes and actual app document readback.",
-    "ciStatus": "PR 1 Build 67 failed at eight XCTest methods. Focused run 52961519887 checks 798d558 including new listing and UI changes.",
+    "validation": "Integrated the independent Xcode app-hosted target. It uses the same three coordinate methods as SwiftPM, binds observations to the actual executable and does not enable the previous lifecycle override. Linux checked both target configurations and five verifier controls with both regular and linked temporary roots.",
+    "ciStatus": "This local source has no Mac or physical acceptance yet. Read the latest source-specific links in Docs/DevelopmentProgress.md.",
     "sourceIdentity": "Actual sourceCommit and sourceFingerprint are recorded by the executing CI tools; neither is invented before the integration commit.",
     "releaseStatus": "Blocked; all 358 original requirements remain pending final acceptance.",
     "latestActualNativeMultiwindow": {
@@ -10155,8 +10161,8 @@
       "geometryHistoricalRun": "https://github.com/airanluo-dot/Axiom/actions/runs/52938364155",
       "autosaveControlResults": "Docs/Evidence/Cloud-AutosaveControls65.json"
     },
-    "sourceFingerprint": "5f56ed1b7b0131fa42318b17e0629d24fecaa25278542a58eaf1608065664485",
-    "moduleReferenceResults": "Docs/Evidence/Cloud-StatisticalEvidencePath67.json",
+    "sourceFingerprint": "c8b068eedbeb0e22fa6f0135b274664c4717e6f3b8a4d3d577fa7e890e27aa9e",
+    "moduleReferenceResults": "Docs/Evidence/Cloud-ComponentHost67.json",
     "previousCI": "https://github.com/airanluo-dot/Axiom/actions/runs/52951897364",
     "previousCIResults": "Docs/Evidence/Cloud-Native-d47f6f6.json",
     "parallelNativeStatistics": {

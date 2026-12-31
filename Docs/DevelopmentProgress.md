@@ -1,5 +1,15 @@
 # Axiom development continuation
 
+## ComponentHost67 on `codex/cloud-computation-20261231`, build 67
+
+Parent `030ddb285d09e333e943404fe2d9d9016b5f9a43`. The source fingerprint is
+`c8b068eedbeb0e22fa6f0135b274664c4717e6f3b8a4d3d577fa7e890e27aa9e`. [Results and commands](Evidence/Cloud-ComponentHost67.json)
+and [raw outputs](Evidence/Cloud-ComponentHost67.zip) are from Linux before the push.
+
+Integrated the independent Xcode app-hosted target. It uses the same three coordinate methods as SwiftPM, binds observations to the actual executable and does not enable the previous lifecycle override. Linux checked both target configurations and five verifier controls with both regular and linked temporary roots.
+
+Inspect the [separate Mac host comparison](https://github.com/airanluo-dot/Axiom/actions/runs/52961802044) and the [packaged UI and isolated SwiftPM case](https://github.com/airanluo-dot/Axiom/actions/runs/52961519887) at their actual commits. The UI case covers user gestures. The component methods check the full text including signed zero, precision, AX and pasteboard readback.
+
 ## Build 67 Apple readback on codex/cloud-computation-20261231
 
 The [original PR 1 Mac job](https://github.com/airanluo-dot/Axiom/actions/runs/52951897364/job/163943342003) tested
