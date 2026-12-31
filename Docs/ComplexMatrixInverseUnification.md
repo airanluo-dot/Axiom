@@ -1,8 +1,8 @@
 # Complex inverse unification checkpoint
 
 This isolated branch starts from tested source 9306d64a8191e8dbd9fb091a83b5218b861ad94f
-and its permanent evidence 8bef48fff990885b43b0021dbfd897167a0cf354. The 358-item feature reference and the
-[trial publication policy](ReleaseValidation.md) are independent of this numerical test.
+and its permanent evidence 8bef48fff990885b43b0021dbfd897167a0cf354. It does not
+alter the strict release policy, version or complete 358-item scope.
 
 The parallel 3de04eb9b17ba9759d8042be435d6e48b6cb3c4c implementation adds a bare
 MathEngine route, row-denominator restoration, exact large-cell differences and
@@ -25,18 +25,15 @@ ratio, two strict residual failures and an exactly representable strict-toleranc
 control. Large dimensions are exercised by the public Swift API methods; they
 are not falsely counted as extra CLI/MCP cases.
 
-In the [original isolated run](https://github.com/airanluo-dot/Axiom/actions/runs/52977118992),
-the product sources were byte-identical to 9306d64. Seven of 39 methods failed
-and each helper passed six of the seven additional requests. These checks are
-now included in the shared regression suite. The [combined implementation](ComplexMatrixInverse.md)
-has been in the integration history since 14d86be. No parallel dispatch layer
-is needed in AxiomAutomation. Both earlier implementations and the failure
-records are retained with their original source identities.
+The before checkpoint changes only tests, fixtures, branch-only verification
+and this record. Product Sources remain byte-identical to 9306. The actual before
+result is recorded below. Both original implementation receipts remain preserved;
+neither is substituted for future combined-source verification.
 
 ## Focused commands
 
 python3 script/test_complex_matrix_inverse_unified_reference.py --check-reference
-swift test --parallel --jobs 2 --filter 'ComplexMatrixInverseTests|ComplexMatrixInverseBoundaryTests|MatrixBridgeTests|MatrixExpressionTests|MatrixRangeReplayTests|SmallEigenTests|GaussianInverseScalingTests|UnifiedComplexMatrixInverseTests|GaussianDeterminantTests|ComplexInverseToleranceTests' --xunit-output artifacts/complex-matrix-unified/Tests.xml
+swift test --parallel --jobs 2 --filter 'ComplexMatrixInverseTests|ComplexMatrixInverseBoundaryTests|MatrixBridgeTests|MatrixExpressionTests|MatrixRangeReplayTests|SmallEigenTests|GaussianInverseScalingTests|UnifiedComplexMatrixInverseTests|GaussianDeterminantTests' --xunit-output artifacts/complex-matrix-unified/Tests.xml
 python3 script/test_complex_matrix_inverse_reference.py --binary-dir .build/debug
 python3 script/test_complex_matrix_inverse_unified_reference.py --binary-dir .build/debug
 python3 script/test_complex_matrix_inverse_native.py
@@ -146,7 +143,7 @@ No Mac result or complete capability acceptance is inferred.
 
 Source `ffdd5d19e21d1b7154b3184a6d39bf45987725e6`, fingerprint `21af1890331df63568fc32c23e9330a8ed2440d62f8f20a1680acf1821eabc15`.
 Actual Linux x86_64 run [52978934475](https://github.com/airanluo-dot/Axiom/actions/runs/52978934475),
-job `164033026822`, Swift 6.2 / Build 68. The complete focused job succeeded.
+job `164033026822`, Swift 6.2 / Build 68. The complete focused job succeeded. Its Actions image was `swift:6.2-noble`, with recorded `SWIFT_VERSION=swift-6.2.4-RELEASE`; this is separate from earlier cloud-local Swift 6.2.0 runs.
 Its original XML records **47/47 methods, zero failures and zero skips**. These
 include the unchanged 32-method inverse/matrix group, the three original
 ScalingTests, four new public API methods, five original determinant methods

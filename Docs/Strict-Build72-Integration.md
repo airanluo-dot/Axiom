@@ -1,6 +1,3 @@
-> 历史分支记录。该分支的完整验收发布门槛已由项目所有者更新。
-> Beta 1 采用[当前试用发布规则](ReleaseValidation.md)。本记录保留当时的证据和待办。
-
 # Strict Build 72 integration checkpoint
 
 This is a source checkpoint for the single Axiom 0.1.0 Beta 1 goal. It is not a release or a declaration of final acceptance.

@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "sourceRun": 52986161482,
+  "sourceJob": 164057117575,
+  "sourceHead": "fe7709d2ad4109e2a352e4ed43984d54a2a7686e",
+  "sourceCheckout": "a9ec8d0e41e5ac36bc374acd9987d6a0e6af19bb",
+  "sourceTree": "147bbd47ccae710444bd6538d516884aa2913f73",
+  "sourceFingerprint": "7992c024eb6a154b8064598b7e8d97acc8bcd1a4dfe020c513c6c65ab03fd63d",
+  "artifact": {
+    "id": 18339965642,
+    "name": "Axiom-core-evidence-a9ec8d0e41e5ac36bc374acd9987d6a0e6af19bb",
+    "bytes": 3874499,
+    "SHA256": "f0a1eb304cbef2b0a9239994e13123f7b15a68fbe3b4b70dd391fec6bbe222af"
+  },
+  "requiredPaths": [
+    "portable-tests.xml",
+    "portable-tests-swift-testing.xml",
+    "protocol/ReferenceSuiteResults.json",
+    "optimized/PrecisionResults.json",
+    "optimized/LinearAlgebraResults.json",
+    "optimized/ListControlResults.json",
+    "optimized/CollectionResults.json",
+    "coverage/CoverageGateResults.json",
+    "NativeTestEvidence.json"
+  ],
+  "optionalPaths": [
+    "optimized/cli-build.log",
+    "optimized/mcp-build.log",
+    "portable-test-evidence/NativeTestEvidence.json"
+  ],
+  "knownSHA256": {
+    "portable-tests.xml": "8e13d3f73595fa8b57c8b297f5fb9607f99a8f464396be2280c0fc71ed0941a0",
+    "portable-tests-swift-testing.xml": "b45f3bf3a8d43c06fac19c230465dfa432b9b4375ef21dc7987b6b8801df42a4",
+    "protocol/ReferenceSuiteResults.json": "5251fa5bf98445a15e75ed01ff972c5e02161a5c01ee2bb13007f21398cb76ba"
+  },
+  "scope": "Only read completed portable job and original artifact. Full source run may still be executing native work. No product, helper, Swift or native test is executed by this reader."
+}

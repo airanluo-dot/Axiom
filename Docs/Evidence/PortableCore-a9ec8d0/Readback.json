@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "sourceCommit": "a9ec8d0e41e5ac36bc374acd9987d6a0e6af19bb",
+  "sourceFingerprint": "7992c024eb6a154b8064598b7e8d97acc8bcd1a4dfe020c513c6c65ab03fd63d",
+  "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52986161482",
+  "jobID": 164057117575,
+  "files": [
+    {
+      "path": "portable-tests.xml",
+      "bytes": 246734,
+      "sha256": "8e13d3f73595fa8b57c8b297f5fb9607f99a8f464396be2280c0fc71ed0941a0",
+      "cases": 1531,
+      "unique": 1531,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "invalidTime": 0
+    },
+    {
+      "path": "portable-tests-swift-testing.xml",
+      "bytes": 10493,
+      "sha256": "b45f3bf3a8d43c06fac19c230465dfa432b9b4375ef21dc7987b6b8801df42a4",
+      "cases": 75,
+      "unique": 75,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "invalidTime": 0
+    }
+  ],
+  "suites": 73,
+  "referenceFailures": 0,
+  "worktreeChanges": [],
+  "version": {
+    "major": 0,
+    "minor": 1,
+    "patch": 0,
+    "prerelease": [
+      "beta",
+      "1"
+    ],
+    "build": 72,
+    "product": "Axiom",
+    "marketing": "0.1.0",
+    "semver": "0.1.0-beta.1",
+    "tag": "v0.1.0-beta.1",
+    "title": "Axiom 0.1.0 Beta 1",
+    "channel": "beta"
+  },
+  "originalFramesVerified": true,
+  "sourceHead": "fe7709d2ad4109e2a352e4ed43984d54a2a7686e",
+  "sourceTree": "147bbd47ccae710444bd6538d516884aa2913f73",
+  "artifact": {
+    "id": 18339965642,
+    "name": "Axiom-core-evidence-a9ec8d0e41e5ac36bc374acd9987d6a0e6af19bb",
+    "bytes": 3874499,
+    "SHA256": "f0a1eb304cbef2b0a9239994e13123f7b15a68fbe3b4b70dd391fec6bbe222af"
+  },
+  "logEmissionSummary": "EmissionSummary.json",
+  "jobLog": "Job-164057117575.log",
+  "referenceOriginal": "5251fa5bf98445a15e75ed01ff972c5e02161a5c01ee2bb13007f21398cb76ba",
+  "scope": "Exact original log frames and source-bound results only. Native, UI, physical acceptance and full release not passed by this readback.",
+  "optimized": {
+    "actualBuildSteps": "Both succeeded",
+    "actualReferenceStepStdout": {
+      "precisionPerHelper": 95,
+      "linearAlgebraPerHelper": 16,
+      "listControlPerHelper": 32,
+      "collectionShapePerHelper": 19
+    },
+    "originalJSONReadback": "pending"
+  }
+}

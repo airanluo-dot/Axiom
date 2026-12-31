@@ -24,7 +24,7 @@
 
 这些控制实际读写 CI 自己的临时目录，使用平台分支替身检查 Python 逻辑，不调用 macOS Trash、NSFileCoordinator、CLI/MCP 或 Swift App。收据固定写 `nativeTrashExecuted:false`，不能当作原生 Trash 验收。候选提交之后的专用 Ubuntu workflow 已真实执行；该环境不能代替 Mac 验收。
 
-保留 36 项原始用例、系统废纸篓恢复、NSFilePresenter 的移动通知与标准错误输出检查。首次试用按[当前发布标准](ReleaseValidation.md)评估。
+原 36 项 helper 脚本、真实 Trash 恢复、注册 NSFilePresenter 的移动通知、原 stderr 条件仍须由下一统一 Mac 批次验证。完整 358 项与实体 Mac 发布门禁保持原状。
 
 ## 已执行的候选验证
 
@@ -34,4 +34,4 @@
 
 [完整 Job.log](Evidence/DarwinTrashCleanup-30ced2f/Job.log)、[实际完整 stdout JSON](Evidence/DarwinTrashCleanup-30ced2f/Results.stdout.json) 和 [Observed.json](Evidence/DarwinTrashCleanup-30ced2f/Observed.json) 均保存到仓库。stdout JSON 是实际日志中的完整一行，不冒充缩进格式的 artifact 成员原 bytes。artifact 18331506431 为 5,663 bytes，API 与上传日志摘要均为 `914ae5185204598c4865fe45e117f4ea560e0d3867d7237e911fd02d1bb394ac`；本记录没有额外下载 ZIP，也未重新运输或重跑产品。
 
-只读交叉审查未发现新 helper 的确定阻断；该审查未执行代码。[15dd39b 的独立 Mac 记录](Evidence/Cloud-Early-15dd39b.json)已验证实际移动通知和系统废纸篓往返，两套助手均从 29/36 恢复到 36/36。该机上运行早于这次清理改动，后续需用相同输入重新核对。
+只读交叉审查未发现新 helper 的确定阻断；该审查未执行代码。真实 Darwin Trash 和 presenter 语义仍等待统一 Build 68 批次，不能用上述 Python 成功改写原 29/36。

@@ -164,12 +164,9 @@ The Xcode project builds the real Apple Silicon app and App Intents metadata.
 CI checks the portable engine separately from the macOS 27 SDK and actual app
 bundle. A portable executable named Axiom is not accepted as a Mac app.
 
-The 358-row reference ledger tracks implementation, automated results and full
-acceptance independently. The first public trial permits publication before
-individual feature sign-off and physical Mac testing. Its release workflow
-verifies the actual ARM64 application and installation archives, packaged
-helper results, version, checksums, signature disclosures and public downloads.
-See [ReleaseValidation.md](ReleaseValidation.md) for the applicable policy.
+A complete release needs the 358-row scope ledger, actual native build and protocol
+results, real installation artifacts and physical Mac evidence. Neither source
+presence, CI process launch nor a desired frame rate counts as measured acceptance.
 
 ## Structural accessibility and recognition evidence
 

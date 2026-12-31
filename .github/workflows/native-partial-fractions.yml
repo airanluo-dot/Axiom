@@ -1,0 +1,97 @@
+name: Native partial-fraction diagnostics
+on:
+  push:
+    branches: [codex/native-partial-fractions-20261231]
+    paths:
+      - '.github/workflows/native-partial-fractions.yml'
+      - 'script/test_polynomial_factor_reference.py'
+      - 'script/test_rational_partial_fractions_reference.py'
+      - 'script/test_partial_fraction_transport.py'
+      - 'script/collect_partial_fraction_diagnostics.py'
+      - 'Sources/AxiomMath/RationalPartialFractionIntegration.swift'
+      - 'Sources/AxiomMath/Polynomial*.swift'
+      - 'Sources/CNativeMath/Polynomial*.cpp'
+permissions:
+  contents: read
+jobs:
+  native-partial-fractions:
+    runs-on: xcode-27
+    timeout-minutes: 30
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - name: Record the actual authorized native environment and source
+        id: identity
+        run: |
+          set -euo pipefail
+          mkdir -p artifacts/native-partial-fractions
+          python3 script/version.py
+          python3 - <<'PY'
+          import hashlib, json, platform, re, subprocess, sys
+          from pathlib import Path
+          sys.path.insert(0, 'script')
+          from release_gate import source_fingerprint
+          from test_formula_context_reference import git_metadata
+          from version import ROOT, version
+          def command(*args):
+              return subprocess.check_output(args, text=True).strip()
+          xcode = command('xcodebuild', '-version')
+          sdk = command('xcrun', '--sdk', 'macosx', '--show-sdk-version')
+          system = command('sw_vers', '-productVersion')
+          if platform.system() != 'Darwin' or platform.machine() != 'arm64':
+              raise SystemExit('The original native diagnostic requires Darwin Apple Silicon')
+          if int(system.split('.')[0]) != 27 or not re.search(r'^Xcode 27(?:\.|$)', xcode) or int(sdk.split('.')[0]) != 27:
+              raise SystemExit('The original native diagnostic requires macOS 27 and Xcode/SDK 27')
+          paths = ['Sources', 'Docs/ValidationCases/RationalPartialFractionIntegration.json',
+                   'script/test_exact_geometry_reference.py',
+                   'script/test_polynomial_factor_reference.py',
+                   'script/test_rational_partial_fractions_reference.py']
+          receipt = {'sourceCommit': git_metadata('rev-parse', 'HEAD'),
+                     'sourceFingerprint': source_fingerprint(),
+                     'worktreeChanges': git_metadata('status', '--porcelain').splitlines(),
+                     'sourceObjects': {path: git_metadata('rev-parse', 'HEAD:' + path) for path in paths},
+                     'version': version(), 'system': platform.system(), 'architecture': platform.machine(),
+                     'macOS': system, 'xcode': xcode, 'sdk': sdk, 'swift': command('swift', '--version'),
+                     'fixtureSHA256': hashlib.sha256((ROOT / paths[1]).read_bytes()).hexdigest(),
+                     'scope': 'Focused actual native helper diagnostics; no model, UI, physical-device or full acceptance claim.'}
+          (ROOT / 'artifacts/native-partial-fractions/SourceIdentity.json').write_text(json.dumps(receipt, indent=2) + '\n')
+          print(json.dumps(receipt))
+          PY
+          python3 -m py_compile script/test_polynomial_factor_reference.py script/test_rational_partial_fractions_reference.py script/test_partial_fraction_transport.py script/collect_partial_fraction_diagnostics.py
+          python3 script/test_partial_fraction_transport.py
+      - uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: .native-math
+          key: native-math-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('ThirdParty/native-math.lock.json', 'script/build_native_math.py') }}
+      - name: Verify the pinned native dependencies and formula typesetting source
+        id: dependencies
+        run: |
+          set -euo pipefail
+          python3 script/build_native_math.py --check 2>&1 | tee artifacts/native-partial-fractions/dependencies.log
+          python3 script/verify_swiftmath.py
+          cp .native-math/BuildReceipt.json artifacts/native-partial-fractions/NativeMathBuildReceipt.json
+      - name: Build both actual native debug helpers
+        id: helpers
+        if: ${{ !cancelled() && steps.identity.outcome == 'success' && steps.dependencies.outcome == 'success' }}
+        run: |
+          set -euo pipefail
+          swift build --product axiom 2>&1 | tee artifacts/native-partial-fractions/cli-build.log
+          swift build --product axiom-mcp 2>&1 | tee artifacts/native-partial-fractions/mcp-build.log
+      - name: Execute the original 20 cases and retain every actual command before parsing
+        id: reference
+        if: ${{ !cancelled() && steps.helpers.outcome == 'success' }}
+        run: |
+          set -euo pipefail
+          python3 script/test_rational_partial_fractions_reference.py --binary-dir .build/debug --output artifacts/native-partial-fractions/ReferenceResults.json 2>&1 | tee artifacts/native-partial-fractions/reference.log
+      - name: Preserve all available original observations even after a failure
+        if: ${{ always() }}
+        run: python3 script/collect_partial_fraction_diagnostics.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: ${{ always() }}
+        with:
+          name: Axiom-native-partial-fractions-${{ github.sha }}
+          path: artifacts/native-partial-fractions/
+          if-no-files-found: error
+          retention-days: 14

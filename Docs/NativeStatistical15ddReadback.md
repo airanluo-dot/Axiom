@@ -39,7 +39,7 @@ manifest 唯一绑定 `StudentWorkflowUITests/testTypedStatisticalPlotsSaveAndRe
 
 每条 case 均有有限非负 time，声明计数与实际元素计数相符。原 `ReferenceSuiteResults.json` 含 69 个不同脚本，全部 exitCode=0。原 XML 与接口汇总在 [证据目录](Evidence/PortableCore-dfcf04b/)。
 
-同一原运行的 native job 164001574598 经 GitHub API 确认为 completed/cancelled，steps=null；没有因此产生新原生结果。这些记录属于 dfcf/861，不能当作严格整合 `0b2982df582207385ac7de4a5a5e7892cd1fbda2` 的重新运行。Linux 结果仅适用于对应的可移植源码。Beta 1 使用[试用发布规则](ReleaseValidation.md)，保留原生运行情况，逐项签署和实体 Mac 体验作为后续验证记录。
+同一原运行的 native job 164001574598 经 GitHub API 确认为 completed/cancelled，steps=null；没有因此产生新原生结果。这些记录属于 dfcf/861，不能当作严格整合 `0b2982df582207385ac7de4a5a5e7892cd1fbda2` 的重新运行。861 的试用发布豁免不符合本会话要求；其绿色 Linux 结果不替代完整范围、实机、原生与严格 release gate 验收。
 
 ## 读取与复核方式
 

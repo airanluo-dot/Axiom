@@ -1,0 +1,102 @@
+{
+  "schemaVersion": 1,
+  "status": "not_run",
+  "baseline": "2806df84f4e310ca1812f36e0b350550067ad2f0",
+  "includedSources": {
+    "parser": "512ae8072b46cc3a9dc118d56d9711512e627b3b",
+    "rref": "8f95e2a11662d4fe896e1cf02ca85c9e9dd54c8e",
+    "areaOriginal": "7e5d5de170e7d8e96d9f226b215a5476473f23cb",
+    "ratioAndWindowReference": "689b6c5afc13f5f33b0f8ce58c082cc0ab438e44",
+    "inspectorCandidate": "a26700745dc343e45c50dba2e67613e882e22c2b",
+    "finder": "8ff9373cfcf466329f71a4a6dd03a1996572d3e1"
+  },
+  "archiveReadbacks": {
+    "ratio": {
+      "archiveSHA256": "6df27daf26c3864dccd0d00d02d0608bbf18ba118942629d75118b45c39cf106",
+      "archiveBytes": 37500,
+      "memberCount": 7,
+      "verifiedDeclaredFiles": [
+        "logs/tests.xml",
+        "logs/after.log",
+        "logs/oracle.log",
+        "artifacts/conic-area/ReferenceResults.json",
+        "artifacts/conic-area/ReferenceControls.json",
+        "artifacts/conic-area/NativeResults.json",
+        "artifacts/complex-matrix-rref/ReferenceResults.json"
+      ],
+      "xml": [
+        {
+          "path": "logs/tests.xml",
+          "total": 192,
+          "unique": 192,
+          "failure": 0,
+          "error": 0,
+          "skips": 0
+        }
+      ]
+    },
+    "window": {
+      "archiveSHA256": "8f775a65df1ffb1d5366eec0eca78f393cb7c371c09772b039b80ec3b83f456e",
+      "archiveBytes": 163039,
+      "memberCount": 7,
+      "verifiedDeclaredFiles": [
+        "logs/first.xml.orig",
+        "logs/window.xml",
+        "logs/window.log",
+        "logs/finder-checks.log",
+        "logs/student.log",
+        "logs/finder-configuration.log",
+        "logs/stat-failure-69.png"
+      ],
+      "xml": [
+        {
+          "path": "logs/window.xml",
+          "total": 4,
+          "unique": 4,
+          "failure": 0,
+          "error": 0,
+          "skips": 0
+        }
+      ]
+    }
+  },
+  "preservedStrictFiles": [
+    "AGENTS.md",
+    "README.md",
+    "Docs/ProductRequirements.md",
+    "Docs/CoverageBaseline.json",
+    "Docs/Acceptance.md",
+    "script/release_gate.py",
+    "script/test_coverage_gate.py",
+    "Package.swift",
+    "Sources/AxiomMath/ComponentPlanner.swift"
+  ],
+  "geometryMerge": "Only the proportional projection block from the parallel GeometryDocument is selected. The strict source's preservingZeroSignsOf behavior and exact offset provenance are preserved.",
+  "independentReferences": 75,
+  "relocatedNewSuites": [
+    {
+      "name": "rational-integration",
+      "cases": 20
+    },
+    {
+      "name": "complex-rref",
+      "cases": 31
+    },
+    {
+      "name": "conic-area",
+      "cases": 38
+    }
+  ],
+  "localExecutor": "Unavailable; no local test execution claimed.",
+  "productAcceptance": "pending",
+  "physicalMacAcceptance": "pending",
+  "releaseEligible": false,
+  "canonicalBuild": 75,
+  "native71Record": "Docs/Evidence/NativeBuild71-3bb243/Readback.json",
+  "staticReview": {
+    "inspectorArtifactContract": "Use existing statistical packet metadata; keep original attachment allowlist and test identity.",
+    "inspectorCoordinates": "Primary NSScreen top converted to XCTest global top-left points; no Retina rescaling or test window movement.",
+    "reviewedBy": "Independent scope agent",
+    "nativeExecution": "not_run"
+  }
+}

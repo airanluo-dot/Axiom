@@ -1,17 +1,14 @@
 #!/usr/bin/env python3
 """Temporary negative controls for release verification. No real signing, installer or release is created."""
-from contextlib import redirect_stdout
 from copy import deepcopy
-import io
 import json
 from pathlib import Path
 import shutil
 import tempfile
 import unittest
-from unittest.mock import patch
 
-import release_gate
 from app_icon import check_installation
+
 from distribution import (CHECKSUMS, EXECUTABLES, MANIFEST, bundle_tree, checksum, checksum_text,
                           names, records, validate_source, verify_payload)
 from release_gate import (ACCEPTANCE_CATEGORIES, check_acceptance, check_distribution,
@@ -27,10 +24,7 @@ class DistributionControls(unittest.TestCase):
         self.root = Path(scratch.name)
         self.directory = self.root / 'fixtures'
         self.directory.mkdir()
-        self.prepare(version())
-
-    def prepare(self, candidate):
-        self.v = candidate
+        self.v = version()
         self.commit = '1' * 40
         self.fingerprint = '2' * 64
         # Byte controls only. Neither file is a distributable installer.
@@ -41,7 +35,7 @@ class DistributionControls(unittest.TestCase):
         self.sums = self.directory / CHECKSUMS
         self.sums.write_text(checksum_text(rows))
         self.tree = self.root / 'file-tree'
-        (self.tree / 'directory').mkdir(parents=True, exist_ok=True)
+        (self.tree / 'directory').mkdir(parents=True)
         self.data = self.tree / 'directory/byte-control'
         self.data.write_bytes(b'a')
         identity = bundle_tree(self.tree)
@@ -221,62 +215,6 @@ class DistributionControls(unittest.TestCase):
         (folder / MANIFEST).write_bytes(b'{}')
         with self.assertRaisesRegex(ValueError, 'metadata'):
             verify()
-
-    def test_only_the_authorized_trial_can_publish_without_manual_sign_off(self):
-        beta = dict(self.v, major=0, minor=1, patch=0, prerelease=['beta', '1'],
-                    tag='v0.1.0-beta.1', semver='0.1.0-beta.1', channel='beta')
-        # This temporary directory has no coverage or physical evidence.
-        self.assertEqual(release_gate.check_scope(beta, self.fingerprint, self.root), 'beta-trial')
-        for patch_number, number in ((0, None), (0, '2'), (1, '1')):
-            semver = '0.1.' + str(patch_number) + ('-beta.' + number if number else '')
-            other = dict(beta, patch=patch_number, tag='v' + semver, semver=semver,
-                         prerelease=['beta', number] if number else [], channel='beta' if number else 'stable')
-            self.assertEqual(release_gate.release_policy(other), 'full-acceptance')
-            with self.assertRaises(FileNotFoundError):
-                release_gate.check_scope(other, self.fingerprint, self.root)
-        for key, value in [('tag', 'v0.1.0'), ('channel', 'stable'), ('prerelease', []), ('patch', 1)]:
-            with self.subTest(field=key), self.assertRaises(ValueError):
-                release_gate.release_policy(dict(beta, **{key: value}))
-
-    def test_trial_runs_the_real_installer_gate_even_with_no_acceptance_files(self):
-        # Keep the original Beta 1 policy regression active on later releases.
-        if release_gate.release_policy(self.v) != 'beta-trial':
-            self.directory = self.root / 'trial'
-            self.directory.mkdir()
-            self.prepare(dict(self.v, major=0, minor=1, patch=0, prerelease=['beta', '1'],
-                              tag='v0.1.0-beta.1', semver='0.1.0-beta.1', channel='beta',
-                              marketing='0.1.0', title='Axiom 0.1.0 Beta 1'))
-        self.directory.rename(self.root / 'dist')
-        inspection = self.root / 'artifacts/distribution/Inspection.json'
-        inspection.parent.mkdir(parents=True)
-        self.inspection.rename(inspection)
-        notes = self.root / 'Docs/ReleaseNotes' / (self.v['tag'] + '.md')
-        notes.parent.mkdir(parents=True)
-        body = ('# ' + self.v['title'] + '\n<!-- axiom-previous-release: initial -->\n'
-                'Temporary installation control data only. Test signature ad-hoc and ticket no-verified-staple.')
-        notes.write_text(body)
-        (self.root / 'CHANGELOG.md').write_text(self.v['title'])
-        history = dict(sourceCommit=self.commit, notesComparisonBase='initial', historyChecksPassed=True)
-        with patch.object(release_gate, 'ROOT', self.root), patch.object(release_gate, 'git_head', return_value=self.commit), \
-                patch.object(release_gate, 'source_fingerprint', return_value=self.fingerprint), \
-                patch.object(release_gate, 'inspect_repository_history', return_value=history), \
-                patch.object(release_gate, 'version', return_value=self.v), \
-                patch('sys.argv', ['release_gate.py']), redirect_stdout(io.StringIO()):
-            release_gate.main()
-            receipt = json.loads((self.root / 'artifacts/ReleaseHistoryValidation.json').read_text())
-            self.assertTrue(receipt['releaseGatePassed'])
-            self.assertFalse(receipt['fullReleaseGatePassed'])
-            self.assertFalse(receipt['featureAndPhysicalAcceptanceRequired'])
-            self.assertEqual(receipt['policy'], 'beta-trial')
-            for text in [body.replace('initial', 'v0.0.9'), body.replace('ad-hoc', 'developer-id'),
-                         body + ' UNRELEASED', body.replace('no-verified-staple', 'validated-staple')]:
-                notes.write_text(text)
-                with self.assertRaises(SystemExit):
-                    release_gate.main()
-            notes.write_text(body)
-            (self.root / 'dist' / self.zip.name).write_bytes(b'substituted')
-            with self.assertRaisesRegex(SystemExit, 'digests'):
-                release_gate.main()
 
     def test_no_empty_category_or_virtual_machine_counts_as_physical_acceptance(self):
         reference = {'record': 'file-tree/directory/byte-control', 'sha256': checksum(self.data)}

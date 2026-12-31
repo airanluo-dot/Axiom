@@ -79,16 +79,6 @@ python3 script/test_native_component_host.py --self-test
 原 [actual-build-settings.stderr.log](Evidence/NativeComponentHost-SettingsFailure-1da3cf9.log) 为 491 字节、SHA256 `969795b679de93dc2f2244a713cbbe9e10380e598a659006d7a17d10be3911f0`，与原 Results 记录一致。它报告当前 scheme 的 buildables supported platforms 为空，并且 show-build-settings 请求找不到 `{ platform:macOS, arch:arm64 }`。同 destination 的明确 `build-for-testing` 已成功；此测试专用 scheme 只有 `buildForTesting=YES`、`buildForRunning=NO`。下一修复应令查询明确选择测试构建动作，不能据此修改原点坐标组件或降低平台要求。
 
 
-## 合并后的目标配置
-
-`4235344` 将 AxiomMac 和测试包都列为方案的构建目标，启动目标明确指定
-AxiomMac。设置查询使用 `build-for-testing` 动作，保留 ARM64 目的地。
-先保存生成的 xctestrun，独立核对其中的应用、测试包和二进制。即使设置查询出现
-问题，也可以采集已核对身份的真实宿主测试结果。设置检查失败仍会让整个作业失败。
-
-`codex/cloud-components-20261231` 上的专项检查还会从同一份 Xcode 应用读取实际
-图标、资源摘要和两个尺寸的系统预览，便于与后续发布构建区分。该专项不发布软件。
-
 ### 针对首次真实阻塞的 runner 候选
 
 设置查询改为显式 `build-for-testing -showBuildSettings -json`，保留相同 scheme、Debug、独立 DerivedData、Mac ARM64 destination 和原严格设置核对。该测试专用 scheme、当前产品和三条组件方法不变；首次编译成功也不能代替后续三方法执行。
@@ -132,16 +122,15 @@ Apple 的 [accessibilityChildren](https://developer.apple.com/documentation/appk
 
 原 [artifact 18330433558](https://github.com/airanluo-dot/Axiom/actions/runs/52966177405/artifacts/18330433558) 的发布元数据为 115196636 字节、SHA256 `2e22a81c078bc97d15d0fb0e0ab760fbd33a7ea26edbc6628acefbbb77416c02`；截至本记录尚未独立下载或复核 ZIP。新的 AX 查询候选必须另获同源原生结果，不能借本轮通过的复制方法或更早学生 UI 结果宣布通过。
 
-## 实际屏幕坐标和辅助功能父节点
 
-前一份 [be268ee 真实宿主结果](https://github.com/airanluo-dot/Axiom/actions/runs/52966177405/job/163990819475)
-的 32 次查询都只访问到 6 个对象。已激活窗口中的坐标字段能提供正确的标签和值，
-但从 NSHostingView 读取的直接子节点数为零。新的检查保留窗口和宿主的原始入口，
-并对每个可见字段的中心执行 [NSHostingView.accessibilityHitTest](https://developer.apple.com/documentation/swiftui/nshostingview/accessibilityhittest(_:))。
-还会读取 [accessibilityParent](https://developer.apple.com/documentation/appkit/nsaccessibilityprotocol/accessibilityparent())
-提供的实际父节点。通过公开的辅助功能对象属性访问子节点及导航顺序，避免把代理强制转换为 Swift 中的具体元素类型。
-普通视图只提供屏幕位置，不能充当检查结果。各次命中、父节点、访问计数和结果均单独保存。
-工作流逐字节保护三条 XCTest 方法和断言，允许单独修正检查工具。
+### 后续最小候选：沿用公开 AX getter 与实际屏幕命中入口
+
+并行 `ab1f004c76f3dc3dc6ee1de7f998fcb53c9fc061` 提供了探针修正。这里只选择其 `NativePointReadoutProbe` 增量；不合并该分支的发布政策、scheme、runner 容错、版本或公共覆盖文件。当前严格宿主、两个 target 的必需身份核对和 be268 的三方法结果门禁保留。三个 XCTest 方法、全部期待、16 次初始和 16 次更新循环与 db185/be268 逐字相同，Ubuntu 预检明确比较整个测试类前缀。
+
+AX getter 经公开 `responds(to:)` / `perform` 获取对象返回值，`NSArray` 逐元素读取，避免将真实代理数组强制桥接成具体 AX 类型。新增查询使用字段真实可见屏幕中心调用 `NSHostingView.accessibilityHitTest`，并读取字段真实 `accessibilityParent()`；只把这些公开 API 返回的对象作为入口，仍读取其实际 identifier/label/value 和 children。字段的 NSView 只提供位置和可见性，不能直接作为 AX 查询结果，也不添加期待字符串或伪造节点。遍历继续保留 4096 对象预算、重复对象去重、真实查询位置记录和原失败检查。
+
+Apple 一手接口依据：[NSHostingView.accessibilityHitTest](https://developer.apple.com/documentation/swiftui/nshostingview/accessibilityhittest%28_%3A%29)、[屏幕坐标命中规则](https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/Accessibility/cocoaAXUItesting/cocoaAXUItesting.html)、[NSObjectProtocol.perform](https://developer.apple.com/documentation/objectivec/nsobjectprotocol/perform%28_%3A%29)。静态审查没有证明本候选会通过；此前宿主真实失败保持不变。同期间外部候选 [run 52967414218](https://github.com/airanluo-dot/Axiom/actions/runs/52967414218) 已排队，保存本严格候选时未重复启动 Mac。
+
 
 ### 已有并行 Mac 的真实结果：ab1 三方法与 32 次公开 AX 遍历通过
 
@@ -156,3 +145,7 @@ Apple 的 [accessibilityChildren](https://developer.apple.com/documentation/appk
 并行提交 `060bce45c82bbb895c2b0dd64c36d2f49f9ad389` 已保存原 [351402 字节 ZIP](Evidence/Cloud-AppHost-ab1f004.zip) 和 [读取回执](Evidence/Cloud-AppHost-ab1f004.json)，其原 artifact 为 `18331552304`，发布 SHA256 为 `4740c2e288fc8b0f18886adc3b3d6d26eb5c5637cfc8679c74a5cf1eee76d2ae`。此处复用同一 Git blob `4a0091851accb8ca7533921243ba64fb30e4b661`；本线程核对从 GitHub 实际日志独立取得的结果、仓库 Base64 内容长度及来源，没有重复触发 Ubuntu reader，也没有声称再次独立计算该 ZIP 的 SHA256。
 
 严格候选 `d34a1a86bf88fabc0b30913a3029b14193e53d0e` 使用字节相同的三方法与探针，仍须在后续完整整合源码中验证其整体上下文，不能借用 ab1 的结果作为 Build68 成绩。本工作没有删除 SwiftPM 方法、降低原断言、获得物理 VoiceOver 验收或完成全部 358 需求；发布继续阻塞。
+
+## 当前统一候选的宿主配置整合
+
+在原严格实现和原三条 XCTest 断言全部保留的基础上，选择已用于并行原生运行的显式 AxiomMac 启动目标。两个构建目标均参与 testing/running，LaunchAction 只指向真正的 Axiom.app；它没有启动 XCTest bundle 代替应用。先保存并核对 Xcode 生成的 xctestrun 和可执行文件，再独立读取 build-for-testing 的实际 build settings。设置读取失败仍记录 verificationIssues、actualBuildSettingsVerified=false，并使最终结果失败；其余已核对身份的独立原生诊断可继续。原严格 build-settings 控制方法和并行新增的设置控制方法一起保留。此次组合尚须完整 CI 执行，既有 ab1f/a69 结果不归给此新源码。

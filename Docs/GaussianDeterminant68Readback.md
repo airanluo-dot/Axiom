@@ -25,4 +25,4 @@ after 回执为 `5cbb7d3a7f6a510e6425cba36ab3851478cffd45` 上的工作区候选
 
 [Readback.json](Evidence/GaussianDeterminant68-Readback/Readback.json) 包含全部 17 成员清单、原来源、按 XML 元素统计的结果、ABI 列表、二进制身份、逐字夹具比较和工作区边界。关键原始日志、before/after JSON 与 XML 可直接在同目录读取；其余原件完整保留在原 ZIP 中。
 
-读取使用既有 MIT fflate 0.8.2、js-sha256 0.11.1、sax-js 1.4.1，在工具 V8 中解包、校验及严格解析。没有将这些读取工具接入产品，也没有重算完整已提交源码集的指纹。原生运行另行记录。358 项和实体 Mac 体验保留作参考，Beta 1 使用[试用发布规则](ReleaseValidation.md)。
+读取使用既有 MIT fflate 0.8.2、js-sha256 0.11.1、sax-js 1.4.1，在工具 V8 中解包、校验及严格解析。没有将这些读取工具接入产品，也没有重算完整已提交源码集的指纹。全部 358 项最终验收、实体 Mac、原生结果及严格发布门槛仍 pending。

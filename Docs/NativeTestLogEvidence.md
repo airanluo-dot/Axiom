@@ -4,7 +4,7 @@
 
 `script/emit_native_test_evidence.py` 默认 `mathematical` profile 只读取已有的 `artifacts/native-tests.xml`、`artifacts/native-tests-swift-testing.xml` 和 `artifacts/NativeMethods.json`。它不启动测试，不生成测试 XML，不筛除失败，不重写输入文件，也不修改原测试步骤的退出码。
 
-完整 Verify 工作流在「Mathematical and document correctness」之后、早期原件上传之前，用单独的 `always()` 步骤调用它。原数学测试命令、`pipefail`、`check_native_methods.py` 和上传的原 XML/日志保持不变；早期与最终 artifact 另加 `NativeTestEvidence.json`。该步骤只保留原始观察，不改变[发布策略](ReleaseValidation.md)。
+完整 Verify 工作流在「Mathematical and document correctness」之后、早期原件上传之前，用单独的 `always()` 步骤调用它。原数学测试命令、`pipefail`、`check_native_methods.py` 和上传的原 XML/日志保持不变；早期与最终 artifact 另加 `NativeTestEvidence.json`。修改基准为严格验收分支提交 `b651889655d0ca8c34f992bbf9abd34218410c48`，没有接入 Beta 范围或 physical Mac 豁免规则。
 
 ## 原始字节与边界
 
@@ -45,7 +45,7 @@ XML 观察值分别记录 testcase、failure、error、skipped 元素的确切�
 
 该 profile 只观察明确列出的现有学生、统计设置、点坐标复制、只读读回和自动保存 JSON，以及 `Logs/test-without-building.log`、`Logs/xcresult-summary.log`、`Logs/read-only-cli-mcp.log`。嵌套相对路径完整保留；不存在的成员明确记为 missing。文本日志按原字节导出，标记 raw-log，不将其解析成 JSON 或推断测试结果。诊断文件位于该输出目录下的 `NativeTestEvidence.json`，原来的数学 profile 及三份输入保持不变。
 
-早期实际 XML 和界面记录的分帧复核见 [HostAndLogs67](Evidence/Cloud-HostAndLogs67.json)。
+新增 profile 尚未执行 Python 或 Mac；下一次实际统一验证才能提供执行结果。已有 V8 控制只证明共享分块载荷规格，不能冒充这项执行。
 
 ## 完整 Linux 运行的原件
 

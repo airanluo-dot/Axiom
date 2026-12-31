@@ -116,17 +116,19 @@ final class MatrixBridgeTests: XCTestCase {
         XCTAssertEqual(try engine.evaluate("nullspace(identity(2))"), .list([]))
     }
 
-    func testComplexBackendInputIsRejectedWithoutDroppingImaginaryParts() throws {
+    func testComplexInverseKeepsImaginaryPartsAndUnimplementedEigenStillRejects() throws {
         let engine = engine()
-        let inverted = try engine.evaluate("inverse(matrix([[i,0],[0,1]]))").requireMatrix()
-        XCTAssertFalse(inverted.isExact)
-        XCTAssertEqual(inverted[0, 0].complexValue, ComplexNumber(real: 0, imaginary: -1))
-        XCTAssertEqual(inverted[1, 1].complexValue, ComplexNumber(real: 1))
-        XCTAssertEqual(inverted[0, 1].complexValue, ComplexNumber(real: 0))
-        XCTAssertEqual(inverted[1, 0].complexValue, ComplexNumber(real: 0))
-        for expression in ["eigenvalues(matrix([[i,0],[0,1]]))", "eigenvectors(matrix([[i,0],[0,1]]))"] {
-            XCTAssertThrowsError(try engine.evaluate(expression)) { error in
-                guard case MathError.unsupported = error else { return XCTFail("Expected an explicit complex-backend limitation, received \(error)") }
+        // Retain the original complex inverse input; the new implemented
+        // capability must return -i instead of the old unsupported error.
+        let inverse = try engine.evaluate("inverse(matrix([[i,0],[0,1]]))").requireMatrix()
+        let first = try XCTUnwrap(inverse[0, 0].complexValue)
+        XCTAssertEqual(first.real, 0)
+        XCTAssertEqual(first.imaginary, -1)
+        XCTAssertEqual(try inverse[1, 1].requireReal(), 1)
+        XCTAssertFalse(inverse.isExact)
+        XCTAssertThrowsError(try engine.evaluate("eigenvalues(matrix([[i,0],[0,1]]))")) { error in
+            guard case MathError.unsupported = error else {
+                return XCTFail("Expected the retained complex-eigen backend limitation, received \(error)")
             }
         }
         let real = try MathMatrix([[.real(1)]])

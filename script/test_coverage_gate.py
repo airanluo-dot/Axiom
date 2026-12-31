@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
 """Exercise scope/status regressions using in-memory copies; never grant acceptance."""
 import argparse
+from contextlib import redirect_stdout
 from copy import deepcopy
 from datetime import datetime, timezone
 import hashlib
+import io
 import json
 from pathlib import Path
 import subprocess
@@ -44,8 +46,8 @@ def main():
                   'observed': observed_error or 'valid_metadata', 'passed': True}
         if expected_error:
             result['diagnostic'] = message
-            # Invalid reference metadata must remain visible to repository
-            # validation and the full policy. Beta 1 does not consume it.
+            # Execute the actual release entry point with only its Coverage read
+            # replaced in memory. No evidence or workspace file is created.
             original_read = Path.read_text
 
             def read_fixture(path, *arguments, **keywords):
@@ -55,17 +57,18 @@ def main():
                     return json.dumps(selected_baseline)
                 return original_read(path, *arguments, **keywords)
 
-            stable = dict(version(), major=0, minor=1, patch=0, prerelease=[],
-                          semver='0.1.0', tag='v0.1.0', channel='stable')
-            with patch.object(Path, 'read_text', read_fixture):
+            with patch.object(Path, 'read_text', read_fixture), \
+                 patch.object(sys, 'argv', ['release_gate.py']), redirect_stdout(io.StringIO()):
                 try:
-                    release_gate.check_scope(stable, fingerprint, ROOT)
-                except ValueError as error:
-                    if str(error) != 'Invalid coverage: ' + message:
-                        raise AssertionError(identifier + ': unexpected full acceptance diagnostic') from error
-                    result['fullAcceptanceDiagnostic'] = str(error)
+                    release_gate.main()
+                except SystemExit as error:
+                    gate_message = str(error)
                 else:
-                    raise AssertionError(identifier + ': full acceptance accepted invalid metadata')
+                    raise AssertionError(identifier + ': release gate did not reject the invalid metadata')
+            expected_message = 'Release blocked: invalid coverage: ' + message
+            if gate_message != expected_message:
+                raise AssertionError(identifier + ': release gate rejected for an unexpected reason: ' + gate_message)
+            result['actualReleaseGateDiagnostic'] = gate_message
         results.append(result)
 
     check('all_original_requirements_retained', deepcopy(coverage))
@@ -122,19 +125,23 @@ def main():
     commands = []
     incomplete = [row['id'] for row in coverage['requirements']
                   if row['implementation'] != 'complete' or row['acceptance'] != 'passed' or not row['evidence']]
-    policy = release_gate.release_policy(version())
-    for command in [['script/check_repository.py'], ['script/release_gate.py', '--policy']]:
-        completed = subprocess.run([sys.executable, '-B', *command],
+    actual_scripts = [('check_repository.py', 0)]
+    # A future fully accepted checkout must not be forced back to incomplete.
+    # Its artifact/physical checks remain the real release workflow's job.
+    if incomplete:
+        actual_scripts.append(('release_gate.py', 1))
+    for script, expected_exit in actual_scripts:
+        completed = subprocess.run([sys.executable, '-B', str(ROOT/'script'/script)],
                                    cwd=ROOT, text=True, capture_output=True, timeout=60)
-        if completed.returncode != 0:
-            raise AssertionError(f'{command}: unexpected exit {completed.returncode}: {completed.stderr}')
-        if '--policy' in command and completed.stdout.strip() != policy:
-            raise AssertionError('Unexpected publication policy for the canonical version')
-        commands.append({'command': 'python3 -B ' + ' '.join(command),
+        if completed.returncode != expected_exit:
+            raise AssertionError(f'{script}: unexpected exit {completed.returncode}: {completed.stderr}')
+        if script == 'release_gate.py' and not completed.stderr.startswith(
+            'Release blocked: full scope lacks acceptance evidence: '
+        ):
+            raise AssertionError('The real repository was not blocked by its existing incomplete acceptance')
+        commands.append({'command': 'python3 -B script/' + script,
                          'exitCode': completed.returncode, 'stdout': completed.stdout,
                          'stderr': completed.stderr})
-    if policy == 'beta-trial' and release_gate.check_scope(version(), fingerprint, ROOT) != policy:
-        raise AssertionError('Trial unexpectedly requires individual or physical acceptance')
     if coverage_path.read_bytes() != original_bytes:
         raise RuntimeError('Coverage changed during the check; rerun against a stable checkpoint')
     if release_gate.source_fingerprint() != fingerprint:
@@ -149,7 +156,7 @@ def main():
         'baselineSHA256': hashlib.sha256(baseline_path.read_bytes()).hexdigest(),
         'coverageSHA256': hashlib.sha256(original_bytes).hexdigest(),
         'originalRequirementCount': len(baseline['requirements']),
-        'actualIncompleteRequirementCount': len(incomplete), 'releasePolicy': policy,
+        'actualIncompleteRequirementCount': len(incomplete),
         'caseCount': len(results), 'passed': len(results), 'results': results,
         'actualRepositoryCommands': commands,
         'scope': 'Metadata regression checks only. Synthetic mutations existed only in memory. '
@@ -158,7 +165,8 @@ def main():
     }
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(receipt, indent=2, ensure_ascii=False) + '\n')
-    print(f'{len(results)} metadata checks passed. Publication policy: {policy}. Installer checks run separately.')
+    result_summary = 'actual release still blocked' if incomplete else 'release artifact/physical checks remain separate'
+    print(f'{len(results)} focused scope/status checks passed; repository metadata valid; {result_summary}.')
     print('Receipt: ' + str(args.output))
     return 0
 

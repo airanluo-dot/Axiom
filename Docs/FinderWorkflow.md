@@ -38,7 +38,7 @@ python3 script/test_native_finder_ui.py \
 
 runner 检查 Apple Silicon、macOS 27、Xcode/SDK 27、实际 App 签名结构、版本、源码和二进制身份；如果已有其他 Axiom 进程，则停止而不终止无关工作。它保留 build/test xcresult、全部原日志、明确测试身份和原字节附件；即使测试失败也尝试导出诊断。
 
-需统一保留 `artifacts/native-finder-ui/`，尤其 `NativeFinderUIResults.json`、`FinderUIResults.json`、`InputBinding.json`、`Attachments/`、`Logs/` 与 `FinderUI.xcresult`。共享 `verify.yml` 在学生工作流结束后独立执行，原始收据和附件见 `Axiom-native-finder-<SHA>`，Xcode 结果包单独归档。Linux 运行配置检查和证据验证，均不计为 Finder 实际操作。
+需统一保留 `artifacts/native-finder-ui/`，尤其 `NativeFinderUIResults.json`、`FinderUIResults.json`、`InputBinding.json`、`Attachments/`、`Logs/` 与 `FinderUI.xcresult`。主线程负责把本步骤并入下一统一 Mac 工作流；本候选不修改共享 `verify.yml`。
 
 ## 证据合同
 
@@ -56,7 +56,7 @@ python3 script/test_coverage_gate.py
 
 37 个控制保留原 35 项并增加两个点击目标绑定控制；它们只使用内存诊断记录和临时 JSON envelope，检查拒绝错误 URI、同名不同目录、同字节不同 inode、旧源码/旧二进制、缺失或失败的原学生结果、过期剪贴板、测试写入、默认关联修改、错误 XCTest 身份、缺失原截图、改写原成员与文档载荷。它们不创建数学文档，不执行 Finder，不调用 App 或剪贴板，结果不会计为原生验收。
 
-目标引用检查明确不冒充 Xcode parser 或 macOS 编译。实际界面操作在共享 Mac 工作流中单独报告。358 项保留作参考，Beta 1 按[试用标准](ReleaseValidation.md)判断。
+目标引用检查明确不冒充 Xcode parser 或 macOS 编译。所有真实 GUI 行为仍须统一原生批次运行；原 358 项范围与完整发布门禁不变。
 
 ## 公开原生 API
 
@@ -68,7 +68,7 @@ python3 script/test_coverage_gate.py
 
 原提交 `017cbf410c563220b83c424a5fe9a5bb8c8c9413` 的 [run 52973104922](https://github.com/airanluo-dot/Axiom/actions/runs/52973104922) 整体失败。配置检查报 `Finder must have its own actual UI-test product and source phase`。原日志核对显示，检查器的目标正则没有行首限定，先匹配到了 `TargetAttributes` 内的同名 D700 键；真正的 D700 `PBXNativeTarget` 已包含独立 D600 source phase 和 UI-test product type。修正只增加对象行首边界，不修改项目目标或降低检查要求。
 
-该轮原 35 个 Python controls 全部通过，0 failure/error/skip；原 16 项 scope/status 检查也通过，该历史分支当时仍使用逐项验收规则。配置步骤失败与这些独立通过分别保留；这不是 Xcode 编译失败，也不是 Finder 运行结果。完整原日志、原 stdout JSON 与元数据在 [FinderControls-017cbf](Evidence/FinderControls-017cbf/Metadata.json)。
+该轮原 35 个 Python controls 全部通过，0 failure/error/skip；原 16 项 scope/status 检查也通过，实际发布仍被完整门禁阻止。配置步骤失败与这些独立通过分别保留；这不是 Xcode 编译失败，也不是 Finder 运行结果。完整原日志、原 stdout JSON 与元数据在 [FinderControls-017cbf](Evidence/FinderControls-017cbf/Metadata.json)。
 
 同次只读审查确认原 Student teardown 会终止 App，而统计场景已有处理 restored point 的真实分支。Finder 旧候选的全 App workspace 查询因此存在恢复窗口误选风险。本次将新窗口创建、保存文档的块 ID、所有读取及关闭等待都绑定到本场景窗口。该原生行为仍待统一 Mac 执行；Linux 配置和证据 controls 无法证明它已通过。
 
@@ -78,7 +78,7 @@ python3 script/test_coverage_gate.py
 
 - 配置检查通过，包括独立 D target、明确 App build、唯一串行 Finder 方法及原两个 Student 方法。
 - 原 35 个 controls 全部通过，0 failure/error/skip；测试文件 SHA256 `ff5d6543461bd75f8cc9fbe0349757f419c15ef736afe0d355d93b8b06afce18` 与验证器 SHA256 `e7b463c1d40c22d51636d1c28ff52d8bc795eaeec59f09c61d72e24e81c5caa3` 均与第一轮相同。
-- 原 16 项 scope/status gate 通过；该历史运行不负责发布。
+- 原 16 项 scope/status gate 通过；实际发布仍阻止。
 - 实际 checkout SHA 为上述 `37b49bc`，Sources tree 为 `1a4179900a44866544a92a886bcf6d79ff77a740`；本分支没有产品 Sources 改动。
 - 原 artifact ID `18333367254`，API 大小 6,642 bytes，digest `7023e6aed2fb061ee0afea4c63fabcb98df4008866ebde73d3b523b99f692ac6`。当前归档的是完整原 job-log 与其中原 stdout JSON；未声称下载或解开这个 ZIP。
 
@@ -94,7 +94,7 @@ python3 script/test_coverage_gate.py
 
 ## 点击绑定修正后的实际 Linux 结果
 
-最终代码 `3a32d82eea3cacac756150c7e1b5911eb3a7640e` 的 [run 52975186707](https://github.com/airanluo-dot/Axiom/actions/runs/52975186707) / [job 164020571901](https://github.com/airanluo-dot/Axiom/actions/runs/52975186707/job/164020571901) 已真实完成 success。原 35 个方法主体保留，新增 2 个点击归属控制，共 37/37 通过，0 failure/error/skip；配置及原 16 项 scope/status gate 通过，该分支当时仍使用已取消的逐项验收规则。
+最终代码 `3a32d82eea3cacac756150c7e1b5911eb3a7640e` 的 [run 52975186707](https://github.com/airanluo-dot/Axiom/actions/runs/52975186707) / [job 164020571901](https://github.com/airanluo-dot/Axiom/actions/runs/52975186707/job/164020571901) 已真实完成 success。原 35 个方法主体保留，新增 2 个点击归属控制，共 37/37 通过，0 failure/error/skip；配置及原 16 项 scope/status gate 通过，实际发布继续阻止。
 
 本轮实际 sourceFingerprint 为 `f67ad7ace59c6bce3609ae0bdfeab836fca860d999c5db518aab230691bed93b`，Sources tree 仍为 `1a4179900a44866544a92a886bcf6d79ff77a740`。完整原日志、原 stdout JSON、配置结果与 checkout 身份记录在 [FinderControls-3a32d82](Evidence/FinderControls-3a32d82/Metadata.json)。原日志 28,717 UTF-8 bytes，SHA256 `2003670835d80bf173cb26d0e2f6d1e4663dfe0f9e8b328f5dfb1a7b70d621f8`。产物 API 元数据记录 artifact `18334271277` / 6,738 bytes / SHA256 `802f7fc2ceb7f25cc33b2026ad80027cd92542ef5fab76d18783cb12cc5991f5`；未声称下载该 ZIP。
 

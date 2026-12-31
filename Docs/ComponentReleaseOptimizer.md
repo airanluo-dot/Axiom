@@ -1,5 +1,20 @@
 # Swift 6.2 Release component planner checkpoint
 
+## Actual optimized result and verified evidence correction
+
+Source `a77a6cb92fda44ef5cf4b080af5f65e0db201ff3` completed both actual
+Swift 6.2.0 Release helper builds, all **61 original XCTest methods**, and
+**64 fixed cases per interface** (32 list-control, 7 conditional, 6 nested,
+19 collection shapes). No original product assertion failed or was skipped.
+The original Actions job still has a **failure** conclusion: the new evidence
+collector misparsed two same-line `@MainActor` declarations. Its original
+failed report is retained; no successful overall run is claimed.
+
+The compiler/semantic evidence is complete in
+[ComponentReleaseOptimizer-After/Evidence.zip](Evidence/ComponentReleaseOptimizer-After/Evidence.zip),
+with source identity, original XML, failed aggregate report and independent
+readback under [Readback.json](Evidence/ComponentReleaseOptimizer-After/Readback.json).
+
 ## Preserved failure
 
 The original optimized compiler log is preserved byte-for-byte as
@@ -22,7 +37,7 @@ signal 6 in CopyPropagation for the nested `Optional.map` closure in
 Debug helpers are separate evidence and do not establish a successful Release
 build. The already recorded crash is not rerun.
 
-## Historical isolated candidate
+## Candidate
 
 Only the scalar-collection shape guard changes: a short-circuiting loop checks
 that each item has a leaf and that its node kind is scalar. It retains the
@@ -36,7 +51,7 @@ Build 68, as recorded by that base; this is not a release or a replacement of
 the archived Build 69 provenance. Public coverage, version and release policies
 are not changed.
 
-## Original isolated verification
+## Required actual verification
 
 `.github/workflows/component-release.yml` uses the original Swift 6.2.0 Ubuntu
 container pinned to its amd64 manifest digest, pinned Actions, native dependency lock and cache. Before Swift it
@@ -69,23 +84,12 @@ and helper hashes; independent checks continue after another check fails.
 Raw logs, XML and protocol transcripts are retained in
 `artifacts/component-release` and its source-bound artifact.
 
-## Integrated result
+**Initial pre-run record:** the first candidate was prepared before the new
+compiler/tests ran. The actual completed result is recorded above and below. This focused check does not execute macOS, physical
+acceptance or the complete release gate. All 358 original acceptance items
+remain subject to the full product requirements.
 
-[4db8011 ran in a separate workflow](https://github.com/airanluo-dot/Axiom/actions/runs/52979712996/job/164035603312).
-It stopped before compilation because the container supplied Swift 6.2.4
-while the script required exactly 6.2.0. No product result can be attributed
-to that run. Its workflow and collector are [archived](Evidence/ComponentRelease-4db8011/)
-with the original unchanged-source assumptions and historical commit.
-
-The combined branch already used the equivalent enum pattern match from
-[d57ab1b](https://github.com/airanluo-dot/Axiom/commit/d57ab1b2df1c984395716cb6538076c7f92b0072).
-The 6.2.0 optimized CLI and MCP builds succeeded and the separate debug
-filter passed 61 methods, including an additional dynamic-reducer control.
-[Receipts](Evidence/Cloud-OptimizedComponents69.json) link the actual helper
-hashes and retained tests. The main verification workflow directly exercises
-both optimized helpers, including precision, linear algebra and dynamic lists.
-The [trial policy](ReleaseValidation.md) remains unchanged.
-## Original isolated toolchain check
+## First CI attempt: mutable image tag rejected
 
 Run [52979712996](https://github.com/airanluo-dot/Axiom/actions/runs/52979712996),
 job [164035603312](https://github.com/airanluo-dot/Axiom/actions/runs/52979712996/job/164035603312),
@@ -108,17 +112,77 @@ claim the source fix. Source identity is now written before that check so
 a future mismatch still retains the observed toolchain. No product,
 test, fixture, tolerance or optimizer setting changed in this follow-up.
 
-## Independent Release evidence replay
+## Completed source-bound run
 
-The isolated branch archived its original inputs and the two actual Release
-helper builds. The new checker verifies the original XML identities and the
-64 original list and component requests against the retained transcripts.
-See [the archived outcome](Evidence/ComponentReleaseOptimizer-After/Readback.json)
-and [the corrected reader](Evidence/ComponentReleaseOptimizer-GateRepair/Readback.json).
-Use `python3 script/test_component_release_evidence.py` to verify the saved
-records. This replay does not compile or execute new product inputs.
+[Run 52980438537](https://github.com/airanluo-dot/Axiom/actions/runs/52980438537),
+[job 164038008469](https://github.com/airanluo-dot/Axiom/actions/runs/52980438537/job/164038008469),
+tested source `a77a6cb92fda44ef5cf4b080af5f65e0db201ff3` with fingerprint
+`0c832ba88f79290cce149ae88079d897eddebbf2e895270c496da8800509b605`
+and a clean checkout. The only product difference from strict base 0db is
+the planner guard (blob `6d4685b16549f5eced5e7e36156a6a5d730ccfe0`).
+Both dependency checks passed before Swift. Actual CLI and MCP Release builds
+completed in 235.14 and 1.84 seconds. The helpers report the unchanged Build 68.
 
-The archived 61-method XML is checked against the original six declarations
-stored in `Evidence/ComponentReleaseOptimizer-After/OriginalTests`. Both Git
-blob identity and SHA-256 must match the original recorded values. Current
-tests, including newer methods in CollectionShapeTests, run independently.
+The actual helper SHA256 values are:
+
+- CLI: `14ee04b0f2b570237f6bb380d567626c7736ba5adbb496c6b54de19b424a7ace`.
+- MCP: `24a1e712e47ee48b8227d3fadec75d16df8a52164fa12983837c6bbbcd568eee`.
+
+The original XCTest XML is 10,138 bytes, SHA256
+`52793d08a0491fc636ea21983fc7a317d65eda1a297e45fc048792a07db4b988`.
+An independent SAX read found exactly 61 distinct expected methods, finite
+nonnegative elapsed times, and no failure, error or skipped element. Both
+cancellation methods actually executed. The companion Swift Testing XML has
+zero cases and is not counted as an additional passing suite.
+
+All four original interface scripts ran with `--binary-dir .build/release`,
+verified the same source and helper bytes before/after, and reported no
+verification issues. Their complete raw replies, inputs and independent
+expectations remain in the unchanged inner ZIP. Its 18 members were checked
+against every original byte count and SHA256. The ZIP is 60,481 bytes, SHA256
+`35bf7e21cd2e6831711eb01fa17bf9a5a83aed73670d1f8df580692f6f556dcd`.
+The official outer Actions artifact is separately identified in Readback.json;
+it was not downloaded wholesale and is not conflated with this inner archive.
+
+The collection failure was caused by anchored Python patterns that missed
+`@MainActor final class ComponentCancellationTests` and
+`@MainActor func testCancellationDuringADemandedCallbackDoesNotReturnPartialResults`.
+The corrected collector searches declaration boundaries while retaining the
+exact original method set, required count, timing and zero-skip/failure gates.
+Its `--check-xunit PATH` mode validates saved XML without building or executing
+the product. The original false aggregate result is unchanged. The separate Python-only verification below has now passed.
+
+The later parallel commit
+`d57ab1b2df1c984395716cb6538076c7f92b0072` adds equivalent leaf-pattern spelling,
+extra dynamic-empty-list tests and precision/linear reference-script options.
+Those additions were not executed in this source checkpoint. Main-thread
+integration retains their effective tests/options while choosing one guard.
+This result does not establish Mac or physical acceptance, complete the 358
+requirements, or permit a Beta release.
+
+## Corrected collector: actual saved-evidence verification
+
+The corrected collector and replay checker were actually executed from
+`3e664d997a7ec6736294488abfe281a60719c66e` in
+[run 52984164885](https://github.com/airanluo-dot/Axiom/actions/runs/52984164885),
+[job 164050406278](https://github.com/airanluo-dot/Axiom/actions/runs/52984164885/job/164050406278).
+That job succeeded. Its original log, printed JSON and exact source boundary
+are retained in
+[ComponentReleaseOptimizer-GateRepair](Evidence/ComponentReleaseOptimizer-GateRepair/Readback.json).
+
+The real saved XML matched all 61 original methods, including the attributed
+class and method. Fourteen separate corrupted copies were rejected: missing,
+duplicate, foreign or renamed identities; skipped/failure/error elements;
+missing, NaN, infinite or negative times; no test cases; malformed XML; and
+a missing file. The original inner ZIP and all 18 members matched their
+original hashes. Each of the 32/7/6/19 saved CLI and MCP results was checked
+again with the unchanged original fixture and reference checker.
+
+This job ran **no Swift and no helper executable**. It validates evidence
+handling, not another set of product test executions. The original product
+job remains a recorded failure from its collector bug, while its original
+product builds, XCTest and interface checks retain their actual successful
+results. The saved-evidence checker intentionally binds the original a77
+test/checker blobs; it is not a general full-suite gate after new d57 tests
+are added. The isolated product workflow and the evidence replay can be
+inspected without changing the full native/release gates.

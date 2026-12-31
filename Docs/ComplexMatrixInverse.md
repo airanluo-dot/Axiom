@@ -1,4 +1,6 @@
-# Complex matrix inverse checkpoint
+# Historical first rational-backend inverse checkpoint
+
+This page records the first rational-block implementation at `9306d64a8191e8dbd9fb091a83b5218b861ad94f` and its original before/after evidence. Its Automation dispatch, diagonal signed-zero handling and expanded 2n work reservation describe that checkpoint only. The current shared MathMatrix entry, bounded Gaussian path, monomial handling and retained rational fallback are documented in [ComplexMatrixInverseUnification.md](ComplexMatrixInverseUnification.md), with actual combined-source verification at `ffdd5d19e21d1b7154b3184a6d39bf45987725e6`. The historical inputs, limits and raw results below remain unchanged.
 
 This extends the existing MAT-008 requirement. Complete matrix functionality,
 native macOS execution and final product acceptance remain separate.
@@ -12,8 +14,8 @@ this record. It does not change the shared matrix engine. Both actual before and
 after runs below are bound to their exact source, binary and adjacent-resource
 hashes; the after source is an isolated implementation checkpoint.
 
-Before the fix the matrix value accepted complex scalars, but
-`NumericalFunctionBridge.realMatrix` rejected a nonzero imaginary part before inverse
+The existing matrix value accepts complex scalars, but
+`NumericalFunctionBridge.realMatrix` rejects a nonzero imaginary part before inverse
 dispatch. The actual unchanged-product CLI/MCP baseline has now reproduced this limitation.
 Ordinary real exact and numerical paths already have independent references;
 general native eigenpairs and SVD already use Accelerate and are not replaced.
@@ -35,37 +37,7 @@ The eleven public API XCTest methods also retain the original 1024-dimensional
 input limit with a complex diagonal matrix, explicit expanded dense work
 limits and cancellation. Existing complex eigensystem rejection stays explicit.
 
-## Integrated implementation
-
-The integrated engine uses the existing FLINT 3.6.0 Gaussian-integer
-determinant bridge for fraction-free solves. The initial design considered a
-real block representation. Direct Gaussian elimination shares the determinant
-input and keeps the native matrix at its original order. Both exact products
-are checked before the one-time component projection. See
-[the algorithm and actual bounds](MatrixOperations.md) and
-[linked symbol verification](NativeMathLibraries.md).
-
-The previously unsupported inverse of diag(i,1) is now checked against
-diag(-i,1), including both zero entries. The old real-backend rejection for
-complex eigenvalues remains in the same regression, now also checking
-eigenvectors. All eleven independent inverse methods, 32 inputs, sign
-requirements, original error categories and zero-ULP comparisons remain.
-
-
-## Coefficient and projection boundaries
-
-The default path proves the rounding bound before returning. In the real
-block representation, if every rounded component B satisfies
-`|B − A⁻¹| ≤ t |B|` entrywise, submultiplicativity gives both residual bounds.
-For a normal component, correctly rounded binary64 has relative error at most
-2⁻⁵³ with respect to its rounded value. For tighter tolerances or subnormals,
-the check uses the actual exact difference. Signed diagonal and permuted
-reciprocals use independent two-dimensional scalar residuals.
-
-If the sufficient bound is inconclusive, a second bounded FLINT solve checks
-the actual residuals. A row whose cleared integers exceed the first path's
-coefficient limits also uses this rational path. Neither route retries a
-singular matrix or drops a nonzero component.
+## First rational-backend boundary at 9306d64
 
 The pinned dependency remains FLINT 3.6.0, with the existing repository lock,
 license, shared linkage and reproducible build. Its public
@@ -126,7 +98,6 @@ python3 script/test_complex_matrix_inverse_reference.py --check-reference
 swift build --jobs 2 --product axiom
 swift build --jobs 2 --product axiom-mcp
 swift test --parallel --jobs 2 --filter 'ComplexMatrixInverseTests|ComplexMatrixInverseBoundaryTests|MatrixBridgeTests|MatrixExpressionTests|MatrixRangeReplayTests|SmallEigenTests' --xunit-output artifacts/complex-matrix-inverse/Tests.xml
-python3 script/test_complex_matrix_inverse_native.py
 python3 script/test_complex_matrix_inverse_reference.py --binary-dir .build/debug
 python3 script/test_complex_matrix_inverse_native.py
 python3 script/test_matrix_operations_reference.py
@@ -173,10 +144,12 @@ The C ABI checker compiles these actual product translation units, verifies
 42 mathematical/negative controls and records the loaded `fmpq_mat_inv`,
 `fmpq_mat_mul`, GMP and MPFR symbol origins against the installed locked
 libraries. Its expected inverse comes from the independent fixed Laplace
-reference. Both the portable and Mac lanes run this ABI checker independently
-of the CLI and MCP reference suite. The original failure and separate
-pre-integration boundary failures remain archived with the source-specific
-reports. Results from different sources are not interchangeable.
+reference. The integrating thread owns `run_reference_checks.py` and the complete
+workflow. Register the 32-case public checker in that list, and run
+`python3 script/test_complex_matrix_inverse_native.py` as its own native ABI
+step on both Linux and Mac, preserving `artifacts/complex-matrix-inverse-native`.
+This isolated branch does not modify either shared gate. Actual isolated Linux
+results follow; native macOS execution remains pending.
 
 ## Actual isolated after result
 

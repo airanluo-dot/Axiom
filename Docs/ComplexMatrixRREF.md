@@ -246,11 +246,3 @@ This isolated branch did not modify the public reference registry, Version,
 Coverage, release workflow or strict acceptance gates. The full 358-item
 target remains pending. Nonreal rank, nullspace and space extraction are
 separate remaining product capabilities at this checkpoint.
-
-## Combined integration
-
-[The integrated Linux checks](Evidence/Cloud-ComplexRREF73.json) retained all
-15 RREF methods and the 31 protocol inputs, and covered the final 62-method
-matrix selection. The main verification workflow calls the direct RREF ABI
-test on both Linux and macOS. The reference registry now includes the fixed
-CLI/MCP checker. The first trial uses the [current policy](ReleaseValidation.md).

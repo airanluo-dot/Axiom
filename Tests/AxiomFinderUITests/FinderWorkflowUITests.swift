@@ -1,4 +1,5 @@
 import AppKit
+import CoreFoundation
 import CryptoKit
 import Foundation
 import UniformTypeIdentifiers
@@ -223,8 +224,22 @@ final class FinderWorkflowUITests: XCTestCase {
             try output.retain()
             target.item.doubleClick()
 
+            output.receipt["handlersImmediatelyAfterClick"] = handlerObservation(document, expected: appURL)
             let activated = app.wait(for: .runningForeground, timeout: 30)
             output.receipt["handlersAfterClick"] = handlerObservation(document, expected: appURL)
+            output.receipt["foregroundWait"] = ["state": "runningForeground", "timeoutSeconds": 30,
+                                                "completed": activated]
+            // Retain the same already-verified Finder window on a failed wait.
+            // Never activate another app or capture unrelated restored windows.
+            if !activated && NSWorkspace.shared.frontmostApplication?.bundleIdentifier == "com.apple.finder" &&
+                target.window.exists {
+                do {
+                    try captureWindow("98-after-double-click-finder", target.window, output)
+                } catch {
+                    output.receipt["postClickCaptureError"] = String(describing: error)
+                }
+            }
+            try output.retain()
             try require(activated, "Finder double-click did not activate the configured Axiom application")
             output.receipt["reopenedApp"] = try actualApp(appURL)
             let reopenedWindow = try originalStudentWindow(app, rowIDs)
@@ -288,6 +303,7 @@ final class FinderWorkflowUITests: XCTestCase {
             output.receipt["status"] = "failed"
             output.receipt["error"] = String(describing: error)
             output.receipt["applicationStateAtFailure"] = String(describing: app.state)
+            output.receipt["handlersAtFailure"] = handlerObservation(document, expected: appURL)
             try? output.retain()
             throw error
         }
@@ -379,11 +395,13 @@ final class FinderWorkflowUITests: XCTestCase {
                     "Finder selected another URI")
         let state = try fileObservation(url)
         try require(sameFile(state, beforeFile), "Finder selection has a different file identity or bytes")
+        let resolution = try copiedURLResolution(raw, expected: expected, beforeFile: beforeFile)
         try require(NSWorkspace.shared.frontmostApplication?.bundleIdentifier == "com.apple.finder",
                     "Another application became active during the Finder Copy observation")
         return ["stage": stage, "method": "finder-command-c-public.file-url",
                 "finderForeground": true, "fileURL": raw,
                 "standardizedFileURL": url.standardizedFileURL.absoluteString,
+                "nativeURLResolution": resolution,
                 "itemCount": items.count, "fileURLCount": values.count,
                 "pasteboardTypes": items[0].types.map(\.rawValue),
                 "pasteboardChangeCountBefore": before, "pasteboardChangeCountAfter": after,
@@ -391,6 +409,52 @@ final class FinderWorkflowUITests: XCTestCase {
                 "copiedURLStringBytes": Data(raw.utf8).count,
                 "copiedURLStringSHA256": digest(Data(raw.utf8)), "testWrotePasteboard": false,
                 "file": state]
+    }
+
+    /// Keep Finder's original URI bytes, while resolving a file-reference URL
+    /// through public Core Foundation APIs. The reference is a same-run
+    /// observation only, never a persistent locator or an invented inode URL.
+    private func copiedURLResolution(_ raw: String, expected: URL,
+                                     beforeFile: [String: Any]) throws -> [String: Any] {
+        guard let copied = CFURLCreateWithString(kCFAllocatorDefault, raw as CFString, nil) else {
+            throw Failure(message: "The copied file URL could not be represented by Core Foundation")
+        }
+        var pathError: Unmanaged<CFError>?
+        let pathResult = CFURLCreateFilePathURL(kCFAllocatorDefault, copied, &pathError)
+        let pathErrorText = pathError.map { String(describing: $0.takeRetainedValue()) }
+        guard let pathResult else {
+            throw Failure(message: "The copied file URL did not resolve to a reachable path: " +
+                          (pathErrorText ?? "no native error detail"))
+        }
+        let pathReference = pathResult.takeRetainedValue()
+        guard !CFURLIsFileReferenceURL(pathReference),
+              let resolved = URL(string: CFURLGetString(pathReference) as String), resolved.isFileURL else {
+            throw Failure(message: "Core Foundation returned no actual local file path")
+        }
+        let resolvedFile = try fileObservation(resolved)
+        try require(resolved.standardizedFileURL.absoluteString == expected.standardizedFileURL.absoluteString &&
+                    sameFile(resolvedFile, beforeFile),
+                    "The native file-reference resolution selected another path, identity or bytes")
+        let isReference = CFURLIsFileReferenceURL(copied)
+        var observation: [String: Any] = [
+            "method": "CFURLCreateFilePathURL", "isFileReference": isReference,
+            "resolvedFileURL": resolved.standardizedFileURL.absoluteString, "file": resolvedFile]
+        if isReference {
+            var referenceError: Unmanaged<CFError>?
+            let referenceResult = CFURLCreateFileReferenceURL(kCFAllocatorDefault, pathReference, &referenceError)
+            let referenceErrorText = referenceError.map { String(describing: $0.takeRetainedValue()) }
+            guard let referenceResult else {
+                throw Failure(message: "The resolved file could not produce its native reference: " +
+                              (referenceErrorText ?? "no native error detail"))
+            }
+            let roundTrip = referenceResult.takeRetainedValue()
+            let roundTripString = CFURLGetString(roundTrip) as String
+            try require(CFURLIsFileReferenceURL(roundTrip) && roundTripString == raw,
+                        "The copied reference does not match the native reference of the resolved file")
+            observation["roundTripMethod"] = "CFURLCreateFileReferenceURL"
+            observation["roundTripFileReferenceURL"] = roundTripString
+        }
+        return observation
     }
 
     @MainActor
@@ -512,11 +576,32 @@ final class FinderWorkflowUITests: XCTestCase {
         let workspace = NSWorkspace.shared
         let selected = workspace.urlForApplication(toOpen: document)
         let available = workspace.urlsForApplications(toOpen: document)
+        let registered = workspace.urlsForApplications(withBundleIdentifier: "io.github.airanluo-dot.Axiom")
         let active = workspace.frontmostApplication
         let running = NSRunningApplication.runningApplications(withBundleIdentifier: "io.github.airanluo-dot.Axiom")
         let expectedPath = expected.resolvingSymlinksInPath().standardizedFileURL.path
         func matches(_ url: URL?) -> Bool {
             url?.resolvingSymlinksInPath().standardizedFileURL.path == expectedPath
+        }
+        func application(_ url: URL) -> [String: Any] {
+            let bundle = Bundle(url: url)
+            return [
+                "bundleURL": url.absoluteString, "bundlePath": url.standardizedFileURL.path,
+                "resolvedBundlePath": url.resolvingSymlinksInPath().standardizedFileURL.path,
+                "bundleIdentifier": bundle?.bundleIdentifier ?? "",
+                "executablePath": bundle?.executableURL?.standardizedFileURL.path ?? "",
+                "marketingVersion": bundle?.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "",
+                "buildVersion": bundle?.object(forInfoDictionaryKey: "CFBundleVersion") as? String ?? "",
+                "matchesPackagedApp": matches(url), "bundleReadable": bundle != nil]
+        }
+        func process(_ value: NSRunningApplication) -> [String: Any] {
+            [
+                "processID": Int(value.processIdentifier), "bundleIdentifier": value.bundleIdentifier ?? "",
+                "bundle": value.bundleURL.map(application) ?? [:],
+                "executablePath": value.executableURL?.standardizedFileURL.path ?? "",
+                "active": value.isActive, "hidden": value.isHidden, "terminated": value.isTerminated,
+                "finishedLaunching": value.isFinishedLaunching,
+                "activationPolicy": value.activationPolicy.rawValue]
         }
         let type = try? document.resourceValues(forKeys: [.contentTypeKey])
         let category: String
@@ -535,7 +620,14 @@ final class FinderWorkflowUITests: XCTestCase {
             "packagedAppIsAvailable": available.contains { matches($0) },
             "runningAxiomCount": running.count,
             "packagedAppPIDs": running.filter { matches($0.bundleURL) }.map(\.processIdentifier),
-            "foreground": category
+            "foreground": category, "observedUptime": ProcessInfo.processInfo.systemUptime,
+            "documentPath": document.standardizedFileURL.path,
+            "expectedApplication": application(expected),
+            "defaultApplication": selected.map(application) ?? [:],
+            "availableApplications": available.map(application),
+            "registeredAxiomApplications": registered.map(application),
+            "runningAxiomApplications": running.map(process),
+            "frontmostApplication": active.map(process) ?? [:]
         ]
     }
 

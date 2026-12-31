@@ -1,27 +1,37 @@
 # Exact zero-real-root factor proofs in equation solving
 
-## Integrated result
+## Scope and current checkpoint
 
-[Solver change 66e45c9](https://github.com/airanluo-dot/Axiom/commit/66e45c99b8c2a46fb0c1a7f6e1917a03f243d1ef)
-used the same fixture and seven new tests as the retained failure below.
-The [Linux results](Evidence/Cloud-Sturm67.json) include 70 focused methods
-and 22/22 checks through each helper after the change. They do not establish
-a Darwin result. See also the [before and after archive](Evidence/Cloud-Sturm67.zip).
+This work remains part of the complete Axiom 0.1.0 Beta 1 target.
+CAS-001 and CAS-015 are not fully accepted. No version, release policy, native
+runtime or Mac workflow is changed.
 
-The exact factorization bridge verifies the coefficient product before
-returning square-free integer factors. Linear and quadratic factors use
-existing exact formulas. Every odd-degree polynomial has a real zero.
-For a quartic factor, `RationalPolynomialFactorization.Factor.realRootCount()`
-calls FLINT's Sturm count. A result of zero discharges this branch over
-the entire real line. A positive count supplies no root coordinates.
-The original interval and domain tests still apply to all candidates,
-and unlocated branches continue to prevent a completeness claim.
-The original degree limit, arithmetic budgets and cancellation checks apply.
+The isolated branch is `codex/sturm-zero-root-solve-20261231`.
+The initial product source is `db1851c0ef4a4b7776a695a1b85d880fada6e07c`.
+The initial checkpoint adds seven XCTest methods, 22 fixed CLI/MCP cases,
+a test-only independent checker and a branch-limited Linux workflow.
+It does not change product source. The actual failing before run and complete
+original failures have now been retained below, before any product repair.
 
-The event stream includes the proof alongside the corresponding factor.
-The bilingual `native-sturm-no-real-roots` step uses that observation from
-the same solve and preserves earlier candidates and pending branches.
-No individual Sturm sequence terms are inferred by the UI.
+## Defect and existing implementation boundary
+
+Before this repair, `NumericalCalculus.swift` marks every factor above degree two as
+unresolved, even when no real root exists. Numerical sampling appropriately
+cannot prove absence. The existing verified FLINT factorization already supplies
+integer, squarefree irreducible factors, and the existing
+`RationalPolynomialFactorization.Factor.realRootCount()` adapter calls FLINT's
+Sturm real-root count for degree at most four. It was not used by equation solving at the unchanged-product baseline.
+
+The candidate repair discards only a factor whose actual exact count is zero.
+A positive count does not isolate roots and must not promote numerical candidates
+to exact or complete results. Factors outside the narrow existing ABI retain the
+existing unresolved branch. Cancellation, native coefficient/working budgets,
+original exclusions, exact interval checks and every other factor branch remain
+part of the solve.
+
+The same execution records a zero-real-root observation for learning output.
+The explanation reports the verified count; it does not invent FLINT's internal
+Sturm sequence or run a second independent solve.
 
 ## Fixed independent references
 
@@ -91,14 +101,22 @@ Permanent evidence: `Evidence/SturmZeroRootSolve-Before-Reference.json`,
 This is a failing baseline, not a product repair or native result.
 
 
-## Integration with the independent solver branch
+## Verified targeted implementation
 
-Both histories contain the original seven methods and 22 immutable checks.
-The merged code keeps the exact root-count result on the verified factor
-when recording the corresponding remainder. The derivation consumes this
-record directly, without a second coefficient search or a second root count.
-The result notes include the number of discarded factors. A cubic is already
-known to have a real root and needs no native test for an empty real zero set.
+After retaining the failed before run in commit
+`5c0451fff70f0d0f31215655588405b26c191fa5`, the product changes are limited to:
+
+- `NumericalCalculus.swift`: use the existing exact root-count adapter only
+  for eligible squarefree integer factors of degree three or four. A zero count
+  resolves an empty real factor; all other higher-degree factors retain their
+  existing numerical/incomplete path. Overall completeness still requires every
+  branch to be resolved and every accepted candidate to pass original validation.
+- `LearningAlgebra.swift`: consume the actual recorded zero-count event,
+  preserving pending/completed siblings and the original domain. It neither
+  recounts roots nor invents the backend's internal sequence.
+- `RationalPolynomialFactorization.swift`: document the already existing
+  shared adapter's use by both geometry and equation solving. Its API, bounds,
+  statuses and implementation are unchanged.
 
 No original test, fixture, tolerance, C ABI, library lock or version is modified.
 The 22 cases and seven new methods also remain byte-identical to their failed

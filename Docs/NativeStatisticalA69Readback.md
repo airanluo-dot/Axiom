@@ -51,7 +51,7 @@
 
 CLI 和 MCP 只读取这些真实 UI 保存的文件，原记录 `documentMutationOperations=[]`。每个接口对默认三图与配置三图都核对完整世界几何、原始样本及独立 Fraction 参考；两组接口结果相等，所有 verificationIssues 为空。配置后的密度柱高为 1、2/3、1/3，点堆横坐标为 1/4、5/4、9/4，箱体纵向范围为 [-4,-2]，上须延伸到 19/2；这是实际共享引擎返回的完整记录，不是测试写回的答案。
 
-本次不声称 Finder 已验收，原 receipt 明确 `finderSelectionVerification=not-run`。本记录保留 358 项作为功能参考，Beta 1 遵循[试用标准](ReleaseValidation.md)，实体使用体验另行记录。
+本次不声称 Finder 已验收，原 receipt 明确 `finderSelectionVerification=not-run`。全部 358 项要求、发布门禁、实体使用和剩余功能范围不变。
 
 ## 后续原始截图补核
 

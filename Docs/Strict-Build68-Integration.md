@@ -1,7 +1,12 @@
-# Build 68 独立分支的证据汇总
+# Build 68 严格接续与验证边界
 
-本页保留并行分支在整合时复核的原始记录。[试用标准](ReleaseValidation.md)以
-当前版本配置为准。所有历史失败、来源和要求清单均保留。没有取消正在运行的 Mac 作业。
+## 源码与并行历史
+
+本检查点从严格分支 `f126b0a0944ac5890d1b0664be2aa16ff6b10b69` 接续，合入部分分式最终证据 `a59a85d91e4823e55dedf9f62fbec29587c3c9f8`、临时 Trash 恢复修复及证据 `cac0978791e1907080cbf38cb76c727479b4f733`、原生 AX 实际通过证据 `c9a4c96f9f7eb8d080501e3c9e8efc900b8f2d94`。PR #1 的并行新头 `861d4dd51c7971f2a048a3c1a595f844d291171a` 作为合并父提交保留历史；没有强推或回退 main。
+
+逐文件核对表明，861 相比 f126 的产品变化仅为三个部分分式文件和 Version.json 的 Build 68；这些变更均已选择。原固定 fixture、两个新增测试及 cleanup 三文件与独立修复提交相同。并行的 `2ef05a8`、`8f2961b` 发布放宽与“首个公开试用版”说明没有采用。358 项 ID、原要求、最终验收 pending 和严格 scopePolicy 保留；AGENTS、产品目标、Acceptance、release_gate、coverage gate、distribution 控制、发布工作流及发布说明合同以严格分支为准。
+
+唯一版本源仍是 `Sources/AxiomVersion/Resources/Version.json`，现为 0.1.0 Beta 1、Build 68，与并行候选相同。未手写任何生成配置；实际构建继续先运行 `python3 script/version.py` 生成被忽略的 xcconfig/Info.plist。没有新标签、Release 或安装包发布。
 
 ## 独立修复的真实结果
 
@@ -26,10 +31,14 @@ AX 修复通过真实 parent 子树找到字段。原宿主直接 children 仍�
 
 Linux 增加真实宿主配置与七项验证器控制、17 项临时目录清理控制。Mac 增加独立 App-host 步骤，放在任何 Axiom debug/UI 进程启动之前。它不替代 SwiftPM 全量测试，失败仍使作业失败，且不阻止其他独立诊断。原手写、模型、bundle、离线、导出及学生/统计流程继续执行。
 
-原件日志导出使用三个明确 profile：portable、mathematical、student-ui。完整原 XML、JSON 和指定命令日志按原字节导出，缺失和解析错误明确保留。本地会逐一比对导出文件与原始字节，在 CI 中另行保存执行证据。App-host JSON、日志、42 份观察和 xcresult 分别保留。
+原件日志导出使用三个明确 profile：portable、mathematical、student-ui。完整原 XML、JSON 和指定命令日志按原字节导出，缺失和解析错误明确保留。新 profile 尚无实际 Python 执行结果，后续统一 CI 才能提供证据。App-host JSON、日志、42 份观察和 xcresult 分别保留。
 
-## 合并后的校验
+新工作流为后续 native 作业增加按 ref 的并发组。它不会追溯取消旧工作流中没有并发组的 Mac 作业，不能因此声称旧任务已取消。
 
-[Build 68 合并树的 Linux 作业](https://github.com/airanluo-dot/Axiom/actions/runs/52969460666/job/164001574937)
-已通过，见[原始归档](Evidence/Cloud-Portable-dfcf04b.zip)。该次运行早于统计字段标题和数值分离。
-新一轮仍需单独验证，不能套用旧结果。
+## 当前完整运行与接续
+
+另一个窗口已在 861 候选触发 [完整运行 52969460666](https://github.com/airanluo-dot/Axiom/actions/runs/52969460666)。PR 临时合并提交 `dfcf04b3da8732e7de907b6d02b6f6e48f7bea7c` 与 861 的 Git tree 相同；实际 checkout SHA 仍须从运行原件核对。该运行保持自己的源码身份。没有将它的队列状态或局部成功记录为此严格检查点的完整通过。
+
+由于旧 native 作业没有并发取消规则，本次先保存严格分支，不另外触发重复的整套 Mac。后续完整候选在具体新增修复或真实 Finder 场景准备后统一更新 PR #1。届时必须记录新实际 SHA、指纹、全部通过/失败与工件，不能沿用旧成绩。
+
+仍待完成：完整集成双平台结果、真实统计输入/设置/保存重开、Finder 显示与双击重开场景、矩阵和其余范围的具体缺口核对、全部原 358 项最终验收，以及实体 Apple Silicon Mac 的 VoiceOver、触控板和原生使用验收。当前完整发布门禁仍应阻止发布。

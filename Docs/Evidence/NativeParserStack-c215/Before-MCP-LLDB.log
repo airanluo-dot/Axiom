@@ -1,0 +1,863 @@
+(lldb) target create "/Users/runner/work/Axiom/Axiom/.build/out/Products/Debug/axiom-mcp"
+Current executable set to '/Users/runner/work/Axiom/Axiom/.build/out/Products/Debug/axiom-mcp' (arm64).
+(lldb) settings set target.disable-aslr false
+(lldb) process launch -i /Users/runner/work/Axiom/Axiom/artifacts/rational-native/debug/diagnostic/MCP-evaluateReturnedExpressions/batch.jsonl -o /Users/runner/work/Axiom/Axiom/artifacts/rational-native/debug/diagnostic/MCP-evaluateReturnedExpressions/stdout -e /Users/runner/work/Axiom/Axiom/artifacts/rational-native/debug/diagnostic/MCP-evaluateReturnedExpressions/stderr
+Process 3889 launched: '/Users/runner/work/Axiom/Axiom/.build/out/Products/Debug/axiom-mcp' (arm64)
+Process 3889 stopped
+* thread #7, name = 'Task 93', queue = 'com.apple.root.default-qos.cooperative', stop reason = EXC_BAD_ACCESS (code=2, address=0x16d6fbff8)
+       frame #0: 0x000000018988cd2c libsystem_pthread.dylib`___chkstk_darwin + 60
+libsystem_pthread.dylib`___chkstk_darwin:
+->  0x18988cd2c <+60>: ldur   x11, [x11, #-0x8]
+    0x18988cd30 <+64>: mov    x10, sp
+    0x18988cd34 <+68>: cmp    x9, #0x1, lsl #12         ; =0x1000 
+    0x18988cd38 <+72>: b.lo   0x18988cd50               ; <+96>
+Target 0: (axiom-mcp) stopped.
+(lldb) thread backtrace all -c 120
+  thread #1, queue = 'com.apple.main-thread'
+       frame #0: 0x000000018984cc20 libsystem_kernel.dylib`mach_msg2_trap + 8
+       frame #1: 0x000000018985f8e0 libsystem_kernel.dylib`mach_msg2_internal + 76
+       frame #2: 0x0000000189855a28 libsystem_kernel.dylib`mach_msg_overwrite + 480
+       frame #3: 0x000000018984cfac libsystem_kernel.dylib`mach_msg + 24
+       frame #4: 0x0000000189952aec CoreFoundation`__CFRunLoopServiceMachPort + 160
+       frame #5: 0x0000000189951334 CoreFoundation`__CFRunLoopRun + 1172
+       frame #6: 0x0000000189a2b82c CoreFoundation`_CFRunLoopRunSpecificWithOptions + 536
+       frame #7: 0x00000001899c94c4 CoreFoundation`CFRunLoopRun + 64
+       frame #8: 0x00000002b61e33e8 libswift_Concurrency.dylib`CFMainExecutor.run() + 48
+       frame #9: 0x00000002b61e35ec libswift_Concurrency.dylib`protocol witness for RunLoopExecutor.run() in conformance DispatchMainExecutor + 40
+       frame #10: 0x00000002b61e3c18 libswift_Concurrency.dylib`swift_task_asyncMainDrainQueueImpl + 140
+       frame #11: 0x00000002b618dc98 libswift_Concurrency.dylib`swift_task_asyncMainDrainQueue + 92
+       frame #12: 0x0000000102821d44 axiom-mcp`main at main.swift:0
+       frame #13: 0x00000001894bbe80 dyld`start + 6688
+  thread #5, name = 'Task 94', queue = 'com.apple.root.default-qos.cooperative'
+       frame #0: 0x000000019e13fe84 libswiftCore.dylib`protocol witness for Swift.Collection.subscript.read : (τ_0_0.Index) -> τ_0_0.Element in conformance Swift.String.UTF8View : Swift.Collection in Swift + 12
+       frame #1: 0x000000019dfa4824 libswiftCore.dylib`protocol witness for IteratorProtocol.next() in conformance IndexingIterator<τ_0_0> + 460
+       frame #2: 0x000000019e0eb8c0 libswiftCore.dylib`Sequence.allSatisfy(_:) + 704
+       frame #3: 0x00000001029f4688 axiom-mcp`static MathEngine.canonicalIdentifier(source="tcdf") at MathEngine.swift:72:22
+    ﹍ frame #4: 0x0000000102ac4008 axiom-mcp`implicit closure #1 in MathParser.init() at Parser.swift:0
+    ﹉ frame #6: 0x0000000102ac3e98 axiom-mcp`MathParser.init(knownFunctions=255 values, customFunctions=29 values) at Parser.swift:320:50
+       frame #7: 0x00000001029f6810 axiom-mcp`MathEngine.defineAll(definitions=0 values) at MathEngine.swift:125:22
+       frame #8: 0x0000000102fd0d64 axiom-mcp`AutomationService.engine(args=1 key/value pair, deferScalarDefinitions=false) at AutomationService.swift:234:20
+       frame #9: 0x0000000102fc6e7c axiom-mcp`AutomationService.execute(request=AxiomAutomation.AutomationRequest @ 0x000000016d665c28) at AutomationService.swift:96:30
+       frame #10: 0x0000000102fc4384 axiom-mcp`AutomationService.executeAsync(request=AxiomAutomation.AutomationRequest @ 0x0000007864ca8a40) at AutomationService.swift:62:20
+       frame #11: 0x000000010309ba4c axiom-mcp`MCPConnection.executeTool(id=string, operation=AxiomAutomation.AutomationRequest @ 0x0000007864ca8950) at MCPConnection.swift:39:71
+    ﹍ frame #12: 0x000000010309e5a0 axiom-mcp`closure #1 in MCPServer.receive(connection=0x00000078650082a0, id=string, operation=AxiomAutomation.AutomationRequest @ 0x0000007864ca88a0, key="\"linear-numerator-squared-quadratic/derivative/2\"", token=68AFA22A-35A2-4D4D-9208-35CAEB05FFDC) at MCPServer.swift:44:45
+  thread #6, name = 'Task 92', queue = 'com.apple.root.default-qos.cooperative'
+       frame #0: 0x000000019de088d0 libswiftCore.dylib`_ContiguousArrayBuffer.init(_uninitializedCount:minimumCapacity:) + 112
+       frame #1: 0x000000019df46788 libswiftCore.dylib`static Array._allocateUninitialized(_:) + 48
+       frame #2: 0x000000019e24d9f4 libswiftCore.dylib`specialized Array.init(repeating:count:) + 60
+       frame #3: 0x000000019dfb2de8 libswiftCore.dylib`Array.init(repeating:count:) + 32
+       frame #4: 0x0000000102abd8b8 axiom-mcp`append #1 (text=" ", sourceSpan=(start = 416, end = 417), output="with((onDomain((((2 * x) + 3) / (((((x) ^ 2) + 1)) ^ 2)), {((((((x) ^ 2) + 1)) ^ 2) != 0): (-((-((((((x) ^ 2) + 1)) ^ -2)) * (2 * x))) + ((0 * (((2 * x) / (4 * (((x) ^ 2) + 1))) + ((1/2) * ((2 / builtin(sqrt, 4)) * builtin(atan, ((2 * x) / builtin(sqrt, 4))))))) + (3 * ((((2 * (4 * (((x) ^ 2) + 1))) - ((2 * x) * (4 * (2 * x)))) / (((4 * (((x) ^ 2) + 1))) ^ 2)) + ((0 * ((2 / builtin(sqrt, 4)) * builtin(atan, ((2 * ", mapping=416 values) in run #1 (_:_:depth:texGrouping:) in static MathInputNormalizer.normalize(_:customFunctions:) in run #1 (_:_:depth:texGrouping:) in static MathInputNormalizer.normalize(_:customFunctions:) at Parser.swift:29:96
+       frame #5: 0x0000000102abcf24 axiom-mcp`run #1 (lower=0, upper=784, depth=0, texGrouping=false, characters=784 values, offsets=785 values, shortcutCells=0, customFunctions=29 values, replacements=28 key/value pairs, superscript=12 key/value pairs, unicode=52 key/value pairs) in static MathInputNormalizer.normalize(_:customFunctions:) in static MathInputNormalizer.normalize(_:customFunctions:) at Parser.swift:308:24
+       frame #6: 0x0000000102ab5bf4 axiom-mcp`static MathInputNormalizer.normalize(source="with((onDomain((((2 * x) + 3) / (((((x) ^ 2) + 1)) ^ 2)), {((((((x) ^ 2) + 1)) ^ 2) != 0): (-((-((((((x) ^ 2) + 1)) ^ -2)) * (2 * x))) + ((0 * (((2 * x) / (4 * (((x) ^ 2) + 1))) + ((1/2) * ((2 / builtin(sqrt, 4)) * builtin(atan, ((2 * x) / builtin(sqrt, 4))))))) + (3 * ((((2 * (4 * (((x) ^ 2) + 1))) - ((2 * x) * (4 * (2 * x)))) / (((4 * (((x) ^ 2) + 1))) ^ 2)) + ((0 * ((2 / builtin(sqrt, 4)) * builtin(atan, ((2 * x) / builtin(sqrt, 4))))) + ((1/2) * (((((0 * builtin(sqrt, 4)) - (2 * ((1 / (2 * sqrt(4))) * 0))) / ((builtin(sqrt, 4)) ^ 2)) * builtin(atan, ((2 * x) / builtin(sqrt, 4)))) + ((2 / builtin(sqrt, 4)) * ((1 / (1 + ((((2 * x) / builtin(sqrt, 4))) ^ 2))) * (((2 * builtin(sqrt, 4)) - ((2 * x) * ((1 / (2 * sqrt(4))) * 0))) / ((builtin(sqrt, 4)) ^ 2)))))))))))})),x,(-2))", customFunctions=29 values) at Parser.swift:312:20
+       frame #7: 0x0000000102ac4158 axiom-mcp`MathParser.parse(source="with((onDomain((((2 * x) + 3) / (((((x) ^ 2) + 1)) ^ 2)), {((((((x) ^ 2) + 1)) ^ 2) != 0): (-((-((((((x) ^ 2) + 1)) ^ -2)) * (2 * x))) + ((0 * (((2 * x) / (4 * (((x) ^ 2) + 1))) + ((1/2) * ((2 / builtin(sqrt, 4)) * builtin(atan, ((2 * x) / builtin(sqrt, 4))))))) + (3 * ((((2 * (4 * (((x) ^ 2) + 1))) - ((2 * x) * (4 * (2 * x)))) / (((4 * (((x) ^ 2) + 1))) ^ 2)) + ((0 * ((2 / builtin(sqrt, 4)) * builtin(atan, ((2 * x) / builtin(sqrt, 4))))) + ((1/2) * (((((0 * builtin(sqrt, 4)) - (2 * ((1 / (2 * sqrt(4))) * 0))) / ((builtin(sqrt, 4)) ^ 2)) * builtin(atan, ((2 * x) / builtin(sqrt, 4)))) + ((2 / builtin(sqrt, 4)) * ((1 / (1 + ((((2 * x) / builtin(sqrt, 4))) ^ 2))) * (((2 * builtin(sqrt, 4)) - ((2 * x) * ((1 / (2 * sqrt(4))) * 0))) / ((builtin(sqrt, 4)) ^ 2)))))))))))})),x,(-2))") at Parser.swift:326:50
+       frame #8: 0x00000001029f7438 axiom-mcp`MathEngine.parse(source="with((onDomain((((2 * x) + 3) / (((((x) ^ 2) + 1)) ^ 2)), {((((((x) ^ 2) + 1)) ^ 2) != 0): (-((-((((((x) ^ 2) + 1)) ^ -2)) * (2 * x))) + ((0 * (((2 * x) / (4 * (((x) ^ 2) + 1))) + ((1/2) * ((2 / builtin(sqrt, 4)) * builtin(atan, ((2 * x) / builtin(sqrt, 4))))))) + (3 * ((((2 * (4 * (((x) ^ 2) + 1))) - ((2 * x) * (4 * (2 * x)))) / (((4 * (((x) ^ 2) + 1))) ^ 2)) + ((0 * ((2 / builtin(sqrt, 4)) * builtin(atan, ((2 * x) / builtin(sqrt, 4))))) + ((1/2) * (((((0 * builtin(sqrt, 4)) - (2 * ((1 / (2 * sqrt(4))) * 0))) / ((builtin(sqrt, 4)) ^ 2)) * builtin(atan, ((2 * x) / builtin(sqrt, 4)))) + ((2 / builtin(sqrt, 4)) * ((1 / (1 + ((((2 * x) / builtin(sqrt, 4))) ^ 2))) * (((2 * builtin(sqrt, 4)) - ((2 * x) * ((1 / (2 * sqrt(4))) * 0))) / ((builtin(sqrt, 4)) ^ 2)))))))))))})),x,(-2))") at MathEngine.swift:140:100
+       frame #9: 0x00000001029f750c axiom-mcp`MathEngine.evaluate(source="with((onDomain((((2 * x) + 3) / (((((x) ^ 2) + 1)) ^ 2)), {((((((x) ^ 2) + 1)) ^ 2) != 0): (-((-((((((x) ^ 2) + 1)) ^ -2)) * (2 * x))) + ((0 * (((2 * x) / (4 * (((x) ^ 2) + 1))) + ((1/2) * ((2 / builtin(sqrt, 4)) * builtin(atan, ((2 * x) / builtin(sqrt, 4))))))) + (3 * ((((2 * (4 * (((x) ^ 2) + 1))) - ((2 * x) * (4 * (2 * x)))) / (((4 * (((x) ^ 2) + 1))) ^ 2)) + ((0 * ((2 / builtin(sqrt, 4)) * builtin(atan, ((2 * x) / builtin(sqrt, 4))))) + ((1/2) * (((((0 * builtin(sqrt, 4)) - (2 * ((1 / (2 * sqrt(4))) * 0))) / ((builtin(sqrt, 4)) ^ 2)) * builtin(atan, ((2 * x) / builtin(sqrt, 4)))) + ((2 / builtin(sqrt, 4)) * ((1 / (1 + ((((2 * x) / builtin(sqrt, 4))) ^ 2))) * (((2 * builtin(sqrt, 4)) - ((2 * x) * ((1 / (2 * sqrt(4))) * 0))) / ((builtin(sqrt, 4)) ^ 2)))))))))))})),x,(-2))", variables=0 key/value pairs) at MathEngine.swift:143:22
+       frame #10: 0x0000000102fc8358 axiom-mcp`AutomationService.execute(request=AxiomAutomation.AutomationRequest @ 0x000000016d6f1c28) at AutomationService.swift:124:36
+       frame #11: 0x0000000102fc4384 axiom-mcp`AutomationService.executeAsync(request=AxiomAutomation.AutomationRequest @ 0x0000007864d5fe40) at AutomationService.swift:62:20
+       frame #12: 0x000000010309ba4c axiom-mcp`MCPConnection.executeTool(id=string, operation=AxiomAutomation.AutomationRequest @ 0x0000007864d5fd50) at MCPConnection.swift:39:71
+    ﹍ frame #13: 0x000000010309e5a0 axiom-mcp`closure #1 in MCPServer.receive(connection=0x00000078650082a0, id=string, operation=AxiomAutomation.AutomationRequest @ 0x0000007864d5fca0, key="\"linear-numerator-squared-quadratic/derivative/0\"", token=1E2320AC-1881-42CE-BA8F-3EEEB5F3F0A0) at MCPServer.swift:44:45
+* thread #7, name = 'Task 93', queue = 'com.apple.root.default-qos.cooperative', stop reason = EXC_BAD_ACCESS (code=2, address=0x16d6fbff8)
+   * frame #0: 0x000000018988cd2c libsystem_pthread.dylib`___chkstk_darwin + 60
+     frame #1: 0x0000000102ace3a0 axiom-mcp`PrattParser.prefix() at Parser.swift:558:46
+     frame #2: 0x0000000102ac899c axiom-mcp`PrattParser.expression(minimum=7, allowOpenRange=false) at Parser.swift:425:24
+     frame #3: 0x0000000102acc430 axiom-mcp`PrattParser.expression(minimum=0, allowOpenRange=false) at Parser.swift:519:29
+     frame #4: 0x0000000102acf4d4 axiom-mcp`PrattParser.prefix() at Parser.swift:579:29
+     frame #5: 0x0000000102ac899c axiom-mcp`PrattParser.expression(minimum=7, allowOpenRange=false) at Parser.swift:425:24
+     frame #6: 0x0000000102acc430 axiom-mcp`PrattParser.expression(minimum=0, allowOpenRange=false) at Parser.swift:519:29
+     frame #7: 0x0000000102acf4d4 axiom-mcp`PrattParser.prefix() at Parser.swift:579:29
+     frame #8: 0x0000000102ac899c axiom-mcp`PrattParser.expression(minimum=0, allowOpenRange=false) at Parser.swift:425:24
+     frame #9: 0x0000000102acf4d4 axiom-mcp`PrattParser.prefix() at Parser.swift:579:29
+     frame #10: 0x0000000102ac899c axiom-mcp`PrattParser.expression(minimum=7, allowOpenRange=false) at Parser.swift:425:24
+     frame #11: 0x0000000102acc430 axiom-mcp`PrattParser.expression(minimum=0, allowOpenRange=false) at Parser.swift:519:29
+     frame #12: 0x0000000102acf4d4 axiom-mcp`PrattParser.prefix() at Parser.swift:579:29
+     frame #13: 0x0000000102ac899c axiom-mcp`PrattParser.expression(minimum=6, allowOpenRange=false) at Parser.swift:425:24
+     frame #14: 0x0000000102acc430 axiom-mcp`PrattParser.expression(minimum=0, allowOpenRange=false) at Parser.swift:519:29
+     frame #15: 0x0000000102acf4d4 axiom-mcp`PrattParser.prefix() at Parser.swift:579:29
+     frame #16: 0x0000000102ac899c axiom-mcp`PrattParser.expression(minimum=0, allowOpenRange=false) at Parser.swift:425:24
+     frame #17: 0x0000000102acf4d4 axiom-mcp`PrattParser.prefix() at Parser.swift:579:29
+     frame #18: 0x0000000102ac899c axiom-mcp`PrattParser.expression(minimum=0, allowOpenRange=false) at Parser.swift:425:24
+     frame #19: 0x0000000102acf4d4 axiom-mcp`PrattParser.prefix() at Parser.swift:579:29
+     frame #20: 0x0000000102ac899c axiom-mcp`PrattParser.expression(minimum=0, allowOpenRange=false) at Parser.swift:425:24
+     frame #21: 0x0000000102acf4d4 axiom-mcp`PrattParser.prefix() at Parser.swift:579:29
+     frame #22: 0x0000000102ac899c axiom-mcp`PrattParser.expression(minimum=7, allowOpenRange=false) at Parser.swift:425:24
+     frame #23: 0x0000000102acc430 axiom-mcp`PrattParser.expression(minimum=0, allowOpenRange=false) at Parser.swift:519:29
+     frame #24: 0x0000000102acf4d4 axiom-mcp`PrattParser.prefix() at Parser.swift:579:29
+     frame #25: 0x0000000102ac899c axiom-mcp`PrattParser.expression(minimum=6, allowOpenRange=false) at Parser.swift:425:24
+     frame #26: 0x0000000102acc430 axiom-mcp`PrattParser.expression(minimum=0, allowOpenRange=false) at Parser.swift:519:29
+     frame #27: 0x0000000102acf4d4 axiom-mcp`PrattParser.prefix() at Parser.swift:579:29
+     frame #28: 0x0000000102ac899c axiom-mcp`PrattParser.expression(minimum=6, allowOpenRange=false) at Parser.swift:425:24
+     frame #29: 0x0000000102acc430 axiom-mcp`PrattParser.expression(minimum=0, allowOpenRange=false) at Parser.swift:519:29
+     frame #30: 0x0000000102acf4d4 axiom-mcp`PrattParser.prefix() at Parser.swift:579:29
+     frame #31: 0x0000000102ac899c axiom-mcp`PrattParser.expression(minimum=7, allowOpenRange=false) at Parser.swift:425:24
+     frame #32: 0x0000000102acc430 axiom-mcp`PrattParser.expression(minimum=0, allowOpenRange=false) at Parser.swift:519:29
+     frame #33: 0x0000000102acf4d4 axiom-mcp`PrattParser.prefix() at Parser.swift:579:29
+     frame #34: 0x0000000102ac899c axiom-mcp`PrattParser.expression(minimum=6, allowOpenRange=false) at Parser.swift:425:24
+     frame #35: 0x0000000102acc430 axiom-mcp`PrattParser.expression(minimum=0, allowOpenRange=false) at Parser.swift:519:29
+     frame #36: 0x0000000102acf4d4 axiom-mcp`PrattParser.prefix() at Parser.swift:579:29
+     frame #37: 0x0000000102ac899c axiom-mcp`PrattParser.expression(minimum=6, allowOpenRange=false) at Parser.swift:425:24
+     frame #38: 0x0000000102acc430 axiom-mcp`PrattParser.expression(minimum=0, allowOpenRange=false) at Parser.swift:519:29
+     frame #39: 0x0000000102acf4d4 axiom-mcp`PrattParser.prefix() at Parser.swift:579:29
+     frame #40: 0x0000000102ac899c axiom-mcp`PrattParser.expression(minimum=0, allowOpenRange=false) at Parser.swift:425:24
+     frame #41: 0x0000000102ad0d60 axiom-mcp`PrattParser.prefix() at Parser.swift:613:72
+     frame #42: 0x0000000102ac899c axiom-mcp`PrattParser.expression(minimum=0, allowOpenRange=false) at Parser.swift:425:24
+     frame #43: 0x0000000102ace3a0 axiom-mcp`PrattParser.prefix() at Parser.swift:558:46
+     frame #44: 0x0000000102ac899c axiom-mcp`PrattParser.expression(minimum=0, allowOpenRange=false) at Parser.swift:425:24
+     frame #45: 0x0000000102acf4d4 axiom-mcp`PrattParser.prefix() at Parser.swift:579:29
+     frame #46: 0x0000000102ac899c axiom-mcp`PrattParser.expression(minimum=0, allowOpenRange=false) at Parser.swift:425:24
+     frame #47: 0x0000000102aced44 axiom-mcp`PrattParser.prefix() at Parser.swift:571:47
+     frame #48: 0x0000000102ac899c axiom-mcp`PrattParser.expression(minimum=0, allowOpenRange=false) at Parser.swift:425:24
+     frame #49: 0x0000000102ac4560 axiom-mcp`PrattParser.parse() at Parser.swift:352:26
+     frame #50: 0x0000000102ac426c axiom-mcp`MathParser.parse(source="with((onDomain((((2 * x) + 3) / (((((x) ^ 2) + 1)) ^ 2)), {((((((x) ^ 2) + 1)) ^ 2) != 0): (-((-((((((x) ^ 2) + 1)) ^ -2)) * (2 * x))) + ((0 * (((2 * x) / (4 * (((x) ^ 2) + 1))) + ((1/2) * ((2 / builtin(sqrt, 4)) * builtin(atan, ((2 * x) / builtin(sqrt, 4))))))) + (3 * ((((2 * (4 * (((x) ^ 2) + 1))) - ((2 * x) * (4 * (2 * x)))) / (((4 * (((x) ^ 2) + 1))) ^ 2)) + ((0 * ((2 / builtin(sqrt, 4)) * builtin(atan, ((2 * x) / builtin(sqrt, 4))))) + ((1/2) * (((((0 * builtin(sqrt, 4)) - (2 * ((1 / (2 * sqrt(4))) * 0))) / ((builtin(sqrt, 4)) ^ 2)) * builtin(atan, ((2 * x) / builtin(sqrt, 4)))) + ((2 / builtin(sqrt, 4)) * ((1 / (1 + ((((2 * x) / builtin(sqrt, 4))) ^ 2))) * (((2 * builtin(sqrt, 4)) - ((2 * x) * ((1 / (2 * sqrt(4))) * 0))) / ((builtin(sqrt, 4)) ^ 2)))))))))))})),x,(-1))") at Parser.swift:328:27
+     frame #51: 0x00000001029f7438 axiom-mcp`MathEngine.parse(source="with((onDomain((((2 * x) + 3) / (((((x) ^ 2) + 1)) ^ 2)), {((((((x) ^ 2) + 1)) ^ 2) != 0): (-((-((((((x) ^ 2) + 1)) ^ -2)) * (2 * x))) + ((0 * (((2 * x) / (4 * (((x) ^ 2) + 1))) + ((1/2) * ((2 / builtin(sqrt, 4)) * builtin(atan, ((2 * x) / builtin(sqrt, 4))))))) + (3 * ((((2 * (4 * (((x) ^ 2) + 1))) - ((2 * x) * (4 * (2 * x)))) / (((4 * (((x) ^ 2) + 1))) ^ 2)) + ((0 * ((2 / builtin(sqrt, 4)) * builtin(atan, ((2 * x) / builtin(sqrt, 4))))) + ((1/2) * (((((0 * builtin(sqrt, 4)) - (2 * ((1 / (2 * sqrt(4))) * 0))) / ((builtin(sqrt, 4)) ^ 2)) * builtin(atan, ((2 * x) / builtin(sqrt, 4)))) + ((2 / builtin(sqrt, 4)) * ((1 / (1 + ((((2 * x) / builtin(sqrt, 4))) ^ 2))) * (((2 * builtin(sqrt, 4)) - ((2 * x) * ((1 / (2 * sqrt(4))) * 0))) / ((builtin(sqrt, 4)) ^ 2)))))))))))})),x,(-1))") at MathEngine.swift:140:100
+     frame #52: 0x00000001029f750c axiom-mcp`MathEngine.evaluate(source="with((onDomain((((2 * x) + 3) / (((((x) ^ 2) + 1)) ^ 2)), {((((((x) ^ 2) + 1)) ^ 2) != 0): (-((-((((((x) ^ 2) + 1)) ^ -2)) * (2 * x))) + ((0 * (((2 * x) / (4 * (((x) ^ 2) + 1))) + ((1/2) * ((2 / builtin(sqrt, 4)) * builtin(atan, ((2 * x) / builtin(sqrt, 4))))))) + (3 * ((((2 * (4 * (((x) ^ 2) + 1))) - ((2 * x) * (4 * (2 * x)))) / (((4 * (((x) ^ 2) + 1))) ^ 2)) + ((0 * ((2 / builtin(sqrt, 4)) * builtin(atan, ((2 * x) / builtin(sqrt, 4))))) + ((1/2) * (((((0 * builtin(sqrt, 4)) - (2 * ((1 / (2 * sqrt(4))) * 0))) / ((builtin(sqrt, 4)) ^ 2)) * builtin(atan, ((2 * x) / builtin(sqrt, 4)))) + ((2 / builtin(sqrt, 4)) * ((1 / (1 + ((((2 * x) / builtin(sqrt, 4))) ^ 2))) * (((2 * builtin(sqrt, 4)) - ((2 * x) * ((1 / (2 * sqrt(4))) * 0))) / ((builtin(sqrt, 4)) ^ 2)))))))))))})),x,(-1))", variables=0 key/value pairs) at MathEngine.swift:143:22
+     frame #53: 0x0000000102fc8358 axiom-mcp`AutomationService.execute(request=AxiomAutomation.AutomationRequest @ 0x000000016d77dc28) at AutomationService.swift:124:36
+     frame #54: 0x0000000102fc4384 axiom-mcp`AutomationService.executeAsync(request=AxiomAutomation.AutomationRequest @ 0x0000007864ca8240) at AutomationService.swift:62:20
+     frame #55: 0x000000010309ba4c axiom-mcp`MCPConnection.executeTool(id=string, operation=AxiomAutomation.AutomationRequest @ 0x0000007864ca8150) at MCPConnection.swift:39:71
+  ﹍ frame #56: 0x000000010309e5a0 axiom-mcp`closure #1 in MCPServer.receive(connection=0x00000078650082a0, id=string, operation=AxiomAutomation.AutomationRequest @ 0x0000007864ca80a0, key="\"linear-numerator-squared-quadratic/derivative/1\"", token=274B5E4B-AFC9-45E9-A041-7F0E4924769C) at MCPServer.swift:44:45
+(lldb) image list -o -f
+[  0] 0x0000000002820000 /Users/runner/work/Axiom/Axiom/.build/out/Products/Debug/axiom-mcp
+[  1] 0x0000000009004000 /usr/lib/dyld
+[  2] 0x0000000104ce8000 /Users/runner/work/Axiom/Axiom/.native-math/lib/libflint.24.0.dylib
+[  3] 0x00000001040d0000 /Users/runner/work/Axiom/Axiom/.native-math/lib/libmpfr.6.dylib
+[  4] 0x0000000104144000 /Users/runner/work/Axiom/Axiom/.native-math/lib/libgmp.10.dylib
+[  5] 0x0000000009004000 /usr/lib/libc++.1.dylib
+[  6] 0x0000000009004000 /usr/lib/libSystem.B.dylib
+[  7] 0x0000000009004000 /usr/lib/system/libcache.dylib
+[  8] 0x0000000009004000 /usr/lib/system/libcompiler_rt.dylib
+[  9] 0x0000000009004000 /usr/lib/system/libcommonCrypto.dylib
+[ 10] 0x0000000009004000 /usr/lib/system/libcopyfile.dylib
+[ 11] 0x0000000009004000 /usr/lib/system/libcorecrypto.dylib
+[ 12] 0x0000000009004000 /usr/lib/system/libdispatch.dylib
+[ 13] 0x0000000009004000 /usr/lib/system/libdyld.dylib
+[ 14] 0x0000000009004000 /usr/lib/system/libmacho.dylib
+[ 15] 0x0000000009004000 /usr/lib/system/libkeymgr.dylib
+[ 16] 0x0000000009004000 /usr/lib/system/libquarantine.dylib
+[ 17] 0x0000000009004000 /usr/lib/system/libremovefile.dylib
+[ 18] 0x0000000009004000 /usr/lib/system/libsystem_asl.dylib
+[ 19] 0x0000000009004000 /usr/lib/system/libsystem_blocks.dylib
+[ 20] 0x0000000009004000 /usr/lib/system/libsystem_c.dylib
+[ 21] 0x0000000009004000 /usr/lib/system/libsystem_collections.dylib
+[ 22] 0x0000000009004000 /usr/lib/system/libsystem_configuration.dylib
+[ 23] 0x0000000009004000 /usr/lib/system/libsystem_containermanager.dylib
+[ 24] 0x0000000009004000 /usr/lib/system/libsystem_coreservices.dylib
+[ 25] 0x0000000009004000 /usr/lib/system/libsystem_darwin.dylib
+[ 26] 0x0000000009004000 /usr/lib/system/libsystem_darwindirectory.dylib
+[ 27] 0x0000000009004000 /usr/lib/system/libsystem_dnssd.dylib
+[ 28] 0x0000000009004000 /usr/lib/system/libsystem_eligibility.dylib
+[ 29] 0x0000000009004000 /usr/lib/system/libsystem_featureflags.dylib
+[ 30] 0x0000000009004000 /usr/lib/system/libsystem_info.dylib
+[ 31] 0x0000000009004000 /usr/lib/system/libsystem_m.dylib
+[ 32] 0x0000000009004000 /usr/lib/system/libsystem_malloc.dylib
+[ 33] 0x0000000009004000 /usr/lib/system/libsystem_networkextension.dylib
+[ 34] 0x0000000009004000 /usr/lib/system/libsystem_notify.dylib
+[ 35] 0x0000000009004000 /usr/lib/system/libsystem_sandbox.dylib
+[ 36] 0x0000000009004000 /usr/lib/system/libsystem_sanitizers.dylib
+[ 37] 0x0000000009004000 /usr/lib/system/libsystem_secinit.dylib
+[ 38] 0x0000000009004000 /usr/lib/system/libsystem_kernel.dylib
+[ 39] 0x0000000009004000 /usr/lib/system/libsystem_platform.dylib
+[ 40] 0x0000000009004000 /usr/lib/system/libsystem_symptoms.dylib
+[ 41] 0x0000000009004000 /usr/lib/system/libsystem_trace.dylib
+[ 42] 0x0000000009004000 /usr/lib/system/libsystem_pthread.dylib
+[ 43] 0x0000000009004000 /usr/lib/system/libunwind.dylib
+[ 44] 0x0000000009004000 /usr/lib/system/libsystem_trial.dylib
+[ 45] 0x0000000009004000 /usr/lib/system/libxpc.dylib
+[ 46] 0x0000000009004000 /usr/lib/objc/libobjcMsgSend.dylib
+[ 47] 0x0000000009004000 /usr/lib/libobjc.A.dylib
+[ 48] 0xfffffffeed757000 /usr/lib/libRosetta.dylib
+[ 49] 0x0000000009004000 /System/Library/Frameworks/Foundation.framework/Versions/C/Foundation
+[ 50] 0x0000000009004000 /System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation
+[ 51] 0x0000000009004000 /System/Library/PrivateFrameworks/NSPredicateSecurityPolicy.framework/Versions/A/NSPredicateSecurityPolicy
+[ 52] 0x0000000009004000 /System/Library/Frameworks/SystemConfiguration.framework/Versions/A/SystemConfiguration
+[ 53] 0x0000000009004000 /usr/lib/libz.1.dylib
+[ 54] 0x0000000009004000 /System/Library/PrivateFrameworks/CoreAutoLayout.framework/Versions/A/CoreAutoLayout
+[ 55] 0x0000000009004000 /usr/lib/libfakelink.dylib
+[ 56] 0x0000000009004000 /usr/lib/libcompression.dylib
+[ 57] 0x0000000009004000 /System/Library/Frameworks/CFNetwork.framework/Versions/A/CFNetwork
+[ 58] 0x0000000009004000 /usr/lib/libarchive.2.dylib
+[ 59] 0x0000000009004000 /System/Library/Frameworks/DiskArbitration.framework/Versions/A/DiskArbitration
+[ 60] 0x0000000009004000 /usr/lib/libicucore.A.dylib
+[ 61] 0x0000000009004000 /usr/lib/libDiagnosticMessagesClient.dylib
+[ 62] 0x0000000009004000 /usr/lib/libxml2.2.dylib
+[ 63] 0x0000000009004000 /System/Library/Frameworks/CoreServices.framework/Versions/A/CoreServices
+[ 64] 0x0000000009004000 /usr/lib/liblangid.dylib
+[ 65] 0x0000000009004000 /System/Library/Frameworks/IOKit.framework/Versions/A/IOKit
+[ 66] 0x0000000009004000 /System/Library/PrivateFrameworks/CollectionsInternal.framework/Versions/A/CollectionsInternal
+[ 67] 0x0000000009004000 /System/Library/Frameworks/Combine.framework/Versions/A/Combine
+[ 68] 0x0000000009004000 /System/Library/PrivateFrameworks/ReflectionInternal.framework/Versions/A/ReflectionInternal
+[ 69] 0x0000000009004000 /System/Library/PrivateFrameworks/RuntimeInternal.framework/Versions/A/RuntimeInternal
+[ 70] 0x0000000009004000 /System/Library/PrivateFrameworks/SoftLinking.framework/Versions/A/SoftLinking
+[ 71] 0x0000000009004000 /usr/lib/libc++abi.dylib
+[ 72] 0x0000000009004000 /usr/lib/swift/libswiftDarwin.dylib
+[ 73] 0x0000000009004000 /usr/lib/swift/libswiftDispatch.dylib
+[ 74] 0x0000000009004000 /usr/lib/swift/libswiftIOKit.dylib
+[ 75] 0x0000000009004000 /usr/lib/swift/libswiftCoreFoundation.dylib
+[ 76] 0x0000000009004000 /usr/lib/swift/libswiftCore.dylib
+[ 77] 0x0000000009004000 /usr/lib/swift/libswiftObjectiveC.dylib
+[ 78] 0x0000000009004000 /usr/lib/swift/libswiftSynchronization.dylib
+[ 79] 0x0000000009004000 /usr/lib/swift/libswiftSystem.dylib
+[ 80] 0x0000000009004000 /usr/lib/swift/libswift_Builtin_float.dylib
+[ 81] 0x0000000009004000 /usr/lib/swift/libswiftObservation.dylib
+[ 82] 0x0000000009004000 /usr/lib/swift/libswift_DarwinFoundation1.dylib
+[ 83] 0x0000000009004000 /usr/lib/swift/libswift_Concurrency.dylib
+[ 84] 0x0000000009004000 /usr/lib/swift/libswiftos.dylib
+[ 85] 0x0000000009004000 /usr/lib/swift/libswift_StringProcessing.dylib
+[ 86] 0x0000000009004000 /System/Library/PrivateFrameworks/CoreServicesInternal.framework/Versions/A/CoreServicesInternal
+[ 87] 0x0000000009004000 /usr/lib/swift/libswiftXPC.dylib
+[ 88] 0x0000000009004000 /System/Library/Frameworks/NetFS.framework/Versions/A/NetFS
+[ 89] 0x0000000009004000 /System/Library/PrivateFrameworks/DiskImages.framework/Versions/A/DiskImages
+[ 90] 0x0000000009004000 /System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/FSEvents.framework/Versions/A/FSEvents
+[ 91] 0x0000000009004000 /System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/CarbonCore.framework/Versions/A/CarbonCore
+[ 92] 0x0000000009004000 /System/Library/Frameworks/Security.framework/Versions/A/Security
+[ 93] 0x0000000009004000 /System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/OSServices.framework/Versions/A/OSServices
+[ 94] 0x0000000009004000 /System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/SearchKit.framework/Versions/A/SearchKit
+[ 95] 0x0000000009004000 /System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/Metadata.framework/Versions/A/Metadata
+[ 96] 0x0000000009004000 /System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/LaunchServices.framework/Versions/A/LaunchServices
+[ 97] 0x0000000009004000 /System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/AE.framework/Versions/A/AE
+[ 98] 0x0000000009004000 /System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/DictionaryServices.framework/Versions/A/DictionaryServices
+[ 99] 0x0000000009004000 /usr/lib/libsqlite3.dylib
+[100] 0x0000000009004000 /usr/lib/libapple_nghttp2.dylib
+[101] 0x0000000009004000 /System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/SharedFileList.framework/Versions/A/SharedFileList
+[102] 0x0000000009004000 /usr/lib/libbsm.0.dylib
+[103] 0x0000000009004000 /usr/lib/libenergytrace.dylib
+[104] 0x0000000009004000 /usr/lib/system/libkxld.dylib
+[105] 0x0000000009004000 /usr/lib/libCoreEntitlements.dylib
+[106] 0x0000000009004000 /System/Library/PrivateFrameworks/AppleKeyStore.framework/Versions/A/AppleKeyStore
+[107] 0x0000000009004000 /System/Library/Frameworks/Network.framework/Versions/A/Network
+[108] 0x0000000009004000 /System/Library/PrivateFrameworks/ProtocolBuffer.framework/Versions/A/ProtocolBuffer
+[109] 0x0000000009004000 /System/Library/PrivateFrameworks/SymptomDiagnosticReporter.framework/Versions/A/SymptomDiagnosticReporter
+[110] 0x0000000009004000 /usr/lib/libTLE.dylib
+[111] 0x0000000009004000 /System/Library/PrivateFrameworks/CrashReporterSupport.framework/Versions/A/CrashReporterSupport
+[112] 0x0000000009004000 /System/Library/PrivateFrameworks/CoreTime.framework/Versions/A/CoreTime
+[113] 0x0000000009004000 /System/Library/PrivateFrameworks/MessageSecurity.framework/Versions/A/MessageSecurity
+[114] 0x0000000009004000 /System/Library/PrivateFrameworks/CoreAnalytics.framework/Versions/A/CoreAnalytics
+[115] 0x0000000009004000 /usr/lib/libcoretls.dylib
+[116] 0x0000000009004000 /System/Library/PrivateFrameworks/AppleFSCompression.framework/Versions/A/AppleFSCompression
+[117] 0x0000000009004000 /usr/lib/libpam.2.dylib
+[118] 0x0000000009004000 /usr/lib/libMobileGestalt.dylib
+[119] 0x0000000009004000 /usr/lib/libcoretls_cfhelpers.dylib
+[120] 0x0000000009004000 /System/Library/PrivateFrameworks/APFS.framework/Versions/A/APFS
+[121] 0x0000000009004000 /System/Library/PrivateFrameworks/SwiftASN1Internal.framework/Versions/A/SwiftASN1Internal
+[122] 0x0000000009004000 /usr/lib/libxar.1.dylib
+[123] 0x0000000009004000 /usr/lib/libutil.dylib
+[124] 0x0000000009004000 /usr/lib/libswiftPrespecialized.dylib
+[125] 0x0000000009004000 /System/Library/PrivateFrameworks/IOMobileFramebuffer.framework/Versions/A/IOMobileFramebuffer
+[126] 0x0000000009004000 /System/Library/PrivateFrameworks/AppleSystemInfo.framework/Versions/A/AppleSystemInfo
+[127] 0x0000000009004000 /System/Library/Frameworks/IOSurface.framework/Versions/A/IOSurface
+[128] 0x0000000009004000 /System/Library/Frameworks/SwiftData.framework/Versions/A/SwiftData
+[129] 0x0000000009004000 /System/Library/PrivateFrameworks/ConnectedMode.framework/Versions/A/ConnectedMode
+[130] 0x0000000009004000 /usr/lib/libboringssl.dylib
+[131] 0x0000000009004000 /usr/lib/libquic.dylib
+[132] 0x0000000009004000 /usr/lib/libdns_services.dylib
+[133] 0x0000000009004000 /System/Library/PrivateFrameworks/InternalSwiftProtobuf.framework/Versions/A/InternalSwiftProtobuf
+[134] 0x0000000009004000 /usr/lib/swift/libswiftDistributed.dylib
+[135] 0x0000000009004000 /System/Library/PrivateFrameworks/AtomicsInternal.framework/Versions/A/AtomicsInternal
+[136] 0x0000000009004000 /System/Library/Frameworks/CoreData.framework/Versions/A/CoreData
+[137] 0x0000000009004000 /usr/lib/libusrtcp.dylib
+[138] 0x0000000009004000 /usr/lib/swift/libswift_DarwinFoundation2.dylib
+[139] 0x0000000009004000 /usr/lib/swift/libswift_DarwinFoundation3.dylib
+[140] 0x0000000009004000 /usr/lib/liblzma.5.dylib
+[141] 0x0000000009004000 /usr/lib/swift/libswift_RegexParser.dylib
+[142] 0x0000000009004000 /System/Library/PrivateFrameworks/FeatureFlags.framework/Versions/A/FeatureFlags
+[143] 0x0000000009004000 /System/Library/PrivateFrameworks/AppleSauce.framework/Versions/A/AppleSauce
+[144] 0x0000000009004000 /usr/lib/libheimdal-asn1.dylib
+[145] 0x0000000009004000 /System/Library/PrivateFrameworks/OSAnalytics.framework/Versions/A/OSAnalytics
+[146] 0x0000000009004000 /System/Library/PrivateFrameworks/CoreSymbolication.framework/Versions/A/CoreSymbolication
+[147] 0x0000000009004000 /System/Library/PrivateFrameworks/DeviceRecovery.framework/Versions/A/DeviceRecovery
+[148] 0x0000000009004000 /System/Library/PrivateFrameworks/DebugSymbols.framework/Versions/A/DebugSymbols
+[149] 0x0000000009004000 /usr/lib/libAppleArchive.dylib
+[150] 0x0000000009004000 /usr/lib/libbz2.1.0.dylib
+[151] 0x0000000009004000 /usr/lib/libCheckFix.dylib
+[152] 0x0000000009004000 /System/Library/PrivateFrameworks/Symbolication.framework/Versions/A/Symbolication
+[153] 0x0000000009004000 /System/Library/PrivateFrameworks/MallocStackLogging.framework/Versions/A/MallocStackLogging
+[154] 0x0000000009004000 /System/Library/PrivateFrameworks/CoreNLP.framework/Versions/A/CoreNLP
+[155] 0x0000000009004000 /System/Library/Frameworks/Accelerate.framework/Versions/A/Accelerate
+[156] 0x0000000009004000 /usr/lib/libmecab.dylib
+[157] 0x0000000009004000 /System/Library/PrivateFrameworks/TCC.framework/Versions/A/TCC
+[158] 0x0000000009004000 /usr/lib/libCRFSuite.dylib
+[159] 0x0000000009004000 /usr/lib/libThaiTokenizer.dylib
+[160] 0x0000000009004000 /usr/lib/libgermantok.dylib
+[161] 0x0000000009004000 /System/Library/Frameworks/Accelerate.framework/Versions/A/Frameworks/vImage.framework/Versions/A/vImage
+[162] 0x0000000009004000 /System/Library/Frameworks/Accelerate.framework/Versions/A/Frameworks/vecLib.framework/Versions/A/vecLib
+[163] 0x0000000009004000 /System/Library/Frameworks/Accelerate.framework/Versions/A/Frameworks/vecLib.framework/Versions/A/libvMisc.dylib
+[164] 0x0000000009004000 /System/Library/Frameworks/ApplicationServices.framework/Versions/A/ApplicationServices
+[165] 0x0000000009004000 /System/Library/Frameworks/CoreVideo.framework/Versions/A/CoreVideo
+[166] 0x0000000009004000 /System/Library/Frameworks/Accelerate.framework/Versions/A/Frameworks/vecLib.framework/Versions/A/libBLAS.dylib
+[167] 0x0000000009004000 /System/Library/Frameworks/ColorSync.framework/Versions/A/ColorSync
+[168] 0x0000000009004000 /System/Library/PrivateFrameworks/MetadataUtilities.framework/Versions/A/MetadataUtilities
+[169] 0x0000000009004000 /System/Library/Frameworks/ImageIO.framework/Versions/A/ImageIO
+[170] 0x0000000009004000 /System/Library/Frameworks/CoreText.framework/Versions/A/CoreText
+[171] 0x0000000009004000 /System/Library/Frameworks/ApplicationServices.framework/Versions/A/Frameworks/HIServices.framework/Versions/A/HIServices
+[172] 0x0000000009004000 /System/Library/Frameworks/ApplicationServices.framework/Versions/A/Frameworks/ATS.framework/Versions/A/ATS
+[173] 0x0000000009004000 /System/Library/Frameworks/CoreGraphics.framework/Versions/A/CoreGraphics
+[174] 0x0000000009004000 /System/Library/Frameworks/ApplicationServices.framework/Versions/A/Frameworks/ColorSyncLegacy.framework/Versions/A/ColorSyncLegacy
+[175] 0x0000000009004000 /System/Library/Frameworks/ApplicationServices.framework/Versions/A/Frameworks/PrintCore.framework/Versions/A/PrintCore
+[176] 0x0000000009004000 /System/Library/PrivateFrameworks/SkyLight.framework/Versions/A/SkyLight
+[177] 0x0000000009004000 /System/Library/Frameworks/ApplicationServices.framework/Versions/A/Frameworks/SpeechSynthesis.framework/Versions/A/SpeechSynthesis
+[178] 0x0000000009004000 /System/Library/PrivateFrameworks/TextRecognition.framework/Versions/A/TextRecognition
+[179] 0x0000000009004000 /System/Library/PrivateFrameworks/FontServices.framework/libFontParser.dylib
+[180] 0x0000000009004000 /System/Library/Frameworks/ApplicationServices.framework/Versions/A/Frameworks/QD.framework/Versions/A/QD
+[181] 0x0000000009004000 /System/Library/PrivateFrameworks/BaseBoard.framework/Versions/A/BaseBoard
+[182] 0x0000000009004000 /System/Library/PrivateFrameworks/BackBoardServices.framework/Versions/A/BackBoardServices
+[183] 0x0000000009004000 /System/Library/PrivateFrameworks/BiomeLibrary.framework/Versions/A/BiomeLibrary
+[184] 0x0000000009004000 /System/Library/Frameworks/CoreDisplay.framework/Versions/A/CoreDisplay
+[185] 0x0000000009004000 /System/Library/PrivateFrameworks/BackBoardHIDEventFoundation.framework/Versions/A/BackBoardHIDEventFoundation
+[186] 0x0000000009004000 /System/Library/Frameworks/MetalPerformanceShaders.framework/Versions/A/MetalPerformanceShaders
+[187] 0x0000000009004000 /System/Library/PrivateFrameworks/BoardServices.framework/Versions/A/BoardServices
+[188] 0x0000000009004000 /System/Library/Frameworks/VideoToolbox.framework/Versions/A/VideoToolbox
+[189] 0x0000000009004000 /System/Library/PrivateFrameworks/ProDisplayLibrary.framework/Versions/A/ProDisplayLibrary
+[190] 0x0000000009004000 /System/Library/PrivateFrameworks/IOSurfaceAccelerator.framework/Versions/A/IOSurfaceAccelerator
+[191] 0x0000000009004000 /System/Library/PrivateFrameworks/RunningBoardServices.framework/Versions/A/RunningBoardServices
+[192] 0x0000000009004000 /System/Library/PrivateFrameworks/IOAccelerator.framework/Versions/A/IOAccelerator
+[193] 0x0000000009004000 /usr/lib/libSMC.dylib
+[194] 0x0000000009004000 /System/Library/Frameworks/CoreMedia.framework/Versions/A/CoreMedia
+[195] 0x0000000009004000 /System/Library/PrivateFrameworks/WatchdogClient.framework/Versions/A/WatchdogClient
+[196] 0x0000000009004000 /System/Library/Frameworks/QuartzCore.framework/Versions/A/QuartzCore
+[197] 0x0000000009004000 /System/Library/PrivateFrameworks/BackBoardHIDTouchEventProcessor.framework/Versions/A/BackBoardHIDTouchEventProcessor
+[198] 0x0000000009004000 /System/Library/PrivateFrameworks/MultitouchSupport.framework/Versions/A/MultitouchSupport
+[199] 0x0000000009004000 /usr/lib/swift/libswiftAccelerate.dylib
+[200] 0x0000000009004000 /System/Library/PrivateFrameworks/Gestures.framework/Versions/A/Gestures
+[201] 0x0000000009004000 /usr/lib/swift/libswiftMetal.dylib
+[202] 0x0000000009004000 /usr/lib/swift/libswiftOSLog.dylib
+[203] 0x0000000009004000 /usr/lib/swift/libswiftCoreAudio.dylib
+[204] 0x0000000009004000 /usr/lib/swift/libswiftQuartzCore.dylib
+[205] 0x0000000009004000 /usr/lib/swift/libswiftsimd.dylib
+[206] 0x0000000009004000 /System/Library/Frameworks/Metal.framework/Versions/A/Metal
+[207] 0x0000000009004000 /usr/lib/swift/libswiftUniformTypeIdentifiers.dylib
+[208] 0x0000000009004000 /System/Library/PrivateFrameworks/BiomeStreams.framework/Versions/A/BiomeStreams
+[209] 0x0000000009004000 /System/Library/PrivateFrameworks/IntelligencePlatformLibrary.framework/Versions/A/IntelligencePlatformLibrary
+[210] 0x0000000009004000 /System/Library/PrivateFrameworks/BiomeStorage.framework/Versions/A/BiomeStorage
+[211] 0x0000000009004000 /System/Library/PrivateFrameworks/BiomeFoundation.framework/Versions/A/BiomeFoundation
+[212] 0x0000000009004000 /System/Library/PrivateFrameworks/PoirotSchematizer.framework/Versions/A/PoirotSchematizer
+[213] 0x0000000009004000 /System/Library/PrivateFrameworks/BiomeDSL.framework/Versions/A/BiomeDSL
+[214] 0x0000000009004000 /System/Library/PrivateFrameworks/BiomeSync.framework/Versions/A/BiomeSync
+[215] 0x0000000009004000 /System/Library/PrivateFrameworks/BiomePubSub.framework/Versions/A/BiomePubSub
+[216] 0x0000000009004000 /System/Library/PrivateFrameworks/PoirotUDFs.framework/Versions/A/PoirotUDFs
+[217] 0x0000000009004000 /System/Library/PrivateFrameworks/ProactiveSupport.framework/Versions/A/ProactiveSupport
+[218] 0x0000000009004000 /System/Library/PrivateFrameworks/MobileKeyBag.framework/Versions/A/MobileKeyBag
+[219] 0x0000000009004000 /System/Library/PrivateFrameworks/LoggingSupport.framework/Versions/A/LoggingSupport
+[220] 0x0000000009004000 /System/Library/PrivateFrameworks/MobileAsset.framework/Versions/A/MobileAsset
+[221] 0x0000000009004000 /System/Library/PrivateFrameworks/InternationalTextSearch.framework/Versions/A/InternationalTextSearch
+[222] 0x0000000009004000 /System/Library/PrivateFrameworks/SoftwareUpdateCoreConnect.framework/Versions/A/SoftwareUpdateCoreConnect
+[223] 0x0000000009004000 /System/Library/PrivateFrameworks/SoftwareUpdateCoreSupport.framework/Versions/A/SoftwareUpdateCoreSupport
+[224] 0x0000000009004000 /System/Library/PrivateFrameworks/RemoteServiceDiscovery.framework/Versions/A/RemoteServiceDiscovery
+[225] 0x0000000009004000 /System/Library/PrivateFrameworks/StreamingZip.framework/Versions/A/StreamingZip
+[226] 0x0000000009004000 /System/Library/PrivateFrameworks/UserManagement.framework/Versions/A/UserManagement
+[227] 0x0000000009004000 /usr/lib/libbootpolicy.dylib
+[228] 0x0000000009004000 /System/Library/PrivateFrameworks/RemoteXPC.framework/Versions/A/RemoteXPC
+[229] 0x0000000009004000 /usr/lib/libpartition2_dynamic.dylib
+[230] 0x0000000009004000 /usr/lib/libamsupport.dylib
+[231] 0x0000000009004000 /usr/lib/libReverseProxyDevice.dylib
+[232] 0x0000000009004000 /System/Library/PrivateFrameworks/MSUDataAccessor.framework/Versions/A/MSUDataAccessor
+[233] 0x0000000009004000 /System/Library/PrivateFrameworks/AppleDeviceQuerySupport.framework/Versions/A/AppleDeviceQuerySupport
+[234] 0x0000000009004000 /System/Library/PrivateFrameworks/AggregateDictionary.framework/Versions/A/AggregateDictionary
+[235] 0x0000000009004000 /usr/lib/libFDR.dylib
+[236] 0x0000000009004000 /usr/lib/libiconv.2.dylib
+[237] 0x0000000009004000 /System/Library/PrivateFrameworks/CascadeSets.framework/Versions/A/CascadeSets
+[238] 0x0000000009004000 /System/Library/PrivateFrameworks/AppSupport.framework/Versions/A/AppSupport
+[239] 0x0000000009004000 /System/Library/PrivateFrameworks/CorePhoneNumbers.framework/Versions/A/CorePhoneNumbers
+[240] 0x0000000009004000 /System/Library/PrivateFrameworks/AppleJPEG.framework/Versions/A/AppleJPEG
+[241] 0x0000000009004000 /usr/lib/libexpat.1.dylib
+[242] 0x0000000009004000 /System/Library/Frameworks/ImageIO.framework/Versions/A/Resources/libPng.dylib
+[243] 0x0000000009004000 /System/Library/Frameworks/ImageIO.framework/Versions/A/Resources/libTIFF.dylib
+[244] 0x0000000009004000 /System/Library/Frameworks/ImageIO.framework/Versions/A/Resources/libGIF.dylib
+[245] 0x0000000009004000 /usr/lib/libcharset.1.dylib
+[246] 0x0000000009004000 /System/Library/Frameworks/ImageIO.framework/Versions/A/Resources/libJP2.dylib
+[247] 0x0000000009004000 /usr/lib/libate.dylib
+[248] 0x0000000009004000 /System/Library/Frameworks/ImageIO.framework/Versions/A/Resources/libJPEG.dylib
+[249] 0x0000000009004000 /usr/lib/swift/libswiftRegexBuilder.dylib
+[250] 0x0000000009004000 /System/Library/Frameworks/ImageIO.framework/Versions/A/Resources/libRadiance.dylib
+[251] 0x0000000009004000 /System/Library/PrivateFrameworks/PoirotSQLite.framework/Versions/A/PoirotSQLite
+[252] 0x0000000009004000 /System/Library/PrivateFrameworks/GPUCompiler.framework/Versions/32023/Libraries/libllvm-flatbuffers.dylib
+[253] 0x0000000009004000 /System/Library/PrivateFrameworks/GPUCompiler.framework/Versions/32023/Libraries/libGPUCompilerUtils.dylib
+[254] 0x0000000009004000 /System/Library/Frameworks/UniformTypeIdentifiers.framework/Versions/A/UniformTypeIdentifiers
+[255] 0x0000000009004000 /System/Library/Frameworks/OpenGL.framework/Versions/A/Libraries/libCoreFSCache.dylib
+[256] 0x0000000009004000 /System/Library/PrivateFrameworks/FramePacing.framework/Versions/A/FramePacing
+[257] 0x0000000009004000 /System/Library/PrivateFrameworks/AppServerSupport.framework/Versions/A/AppServerSupport
+[258] 0x0000000009004000 /System/Library/PrivateFrameworks/OSEligibility.framework/Versions/A/OSEligibility
+[259] 0x0000000009004000 /System/Library/Frameworks/LightweightCodeRequirements.framework/Versions/A/LightweightCodeRequirements
+[260] 0x0000000009004000 /System/Library/PrivateFrameworks/AssertionServices.framework/Versions/A/AssertionServices
+[261] 0x0000000009004000 /System/Library/Frameworks/ExtensionFoundation.framework/Versions/A/ExtensionFoundation
+[262] 0x0000000009004000 /System/Library/PrivateFrameworks/PlugInKit.framework/Versions/A/PlugInKit
+[263] 0x0000000009004000 /System/Library/Frameworks/OpenGL.framework/Versions/A/OpenGL
+[264] 0x0000000009004000 /System/Library/Frameworks/OpenGL.framework/Versions/A/Libraries/libGL.dylib
+[265] 0x0000000009004000 /System/Library/Frameworks/OpenGL.framework/Versions/A/Libraries/libGFXShared.dylib
+[266] 0x0000000009004000 /System/Library/Frameworks/OpenGL.framework/Versions/A/Libraries/libGLImage.dylib
+[267] 0x0000000009004000 /System/Library/Frameworks/OpenGL.framework/Versions/A/Libraries/libGLU.dylib
+[268] 0x0000000009004000 /System/Library/Frameworks/OpenGL.framework/Versions/A/Libraries/libCoreVMClient.dylib
+[269] 0x0000000009004000 /System/Library/Frameworks/OpenGL.framework/Versions/A/Libraries/libCVMSPluginSupport.dylib
+[270] 0x0000000009004000 /System/Library/PrivateFrameworks/ASEProcessing.framework/Versions/A/ASEProcessing
+[271] 0x0000000009004000 /System/Library/Frameworks/CoreImage.framework/Versions/A/CoreImage
+[272] 0x0000000009004000 /System/Library/PrivateFrameworks/TimeSync.framework/Versions/A/TimeSync
+[273] 0x0000000009004000 /System/Library/PrivateFrameworks/AppleMSG.framework/Versions/A/AppleMSG
+[274] 0x0000000009004000 /System/Library/PrivateFrameworks/SILManager.framework/Versions/A/SILManager
+[275] 0x0000000009004000 /System/Library/PrivateFrameworks/GraphVisualizer.framework/Versions/A/GraphVisualizer
+[276] 0x0000000009004000 /System/Library/PrivateFrameworks/FontServices.framework/Versions/A/FontServices
+[277] 0x0000000009004000 /System/Library/PrivateFrameworks/OTSVG.framework/Versions/A/OTSVG
+[278] 0x0000000009004000 /System/Library/Frameworks/ApplicationServices.framework/Versions/A/Frameworks/ATS.framework/Versions/A/Resources/libFontRegistry.dylib
+[279] 0x0000000009004000 /usr/lib/libhvf.dylib
+[280] 0x0000000009004000 /System/Library/PrivateFrameworks/ParsingInternal.framework/Versions/A/ParsingInternal
+[281] 0x0000000009004000 /System/Library/Frameworks/OSLog.framework/Versions/A/OSLog
+[282] 0x0000000009004000 /System/Library/PrivateFrameworks/FontServices.framework/libXTFontStaticRegistryData.dylib
+[283] 0x0000000009004000 /System/Library/PrivateFrameworks/PhotosensitivityProcessing.framework/Versions/A/PhotosensitivityProcessing
+[284] 0x0000000009004000 /System/Library/Frameworks/MetalPerformanceShaders.framework/Versions/A/Frameworks/MPSCore.framework/Versions/A/MPSCore
+[285] 0x0000000009004000 /System/Library/Frameworks/MetalPerformanceShaders.framework/Versions/A/Frameworks/MPSImage.framework/Versions/A/MPSImage
+[286] 0x0000000009004000 /System/Library/Frameworks/MetalPerformanceShaders.framework/Versions/A/Frameworks/MPSMatrix.framework/Versions/A/MPSMatrix
+[287] 0x0000000009004000 /System/Library/Frameworks/MetalPerformanceShaders.framework/Versions/A/Frameworks/MPSRayIntersector.framework/Versions/A/MPSRayIntersector
+[288] 0x0000000009004000 /System/Library/Frameworks/MetalPerformanceShaders.framework/Versions/A/Frameworks/MPSNeuralNetwork.framework/Versions/A/MPSNeuralNetwork
+[289] 0x0000000009004000 /System/Library/Frameworks/MetalPerformanceShaders.framework/Versions/A/Frameworks/MPSNDArray.framework/Versions/A/MPSNDArray
+[290] 0x0000000009004000 /System/Library/Frameworks/MetalPerformanceShaders.framework/Versions/A/Frameworks/MPSBenchmarkLoop.framework/Versions/A/MPSBenchmarkLoop
+[291] 0x0000000009004000 /System/Library/Frameworks/MetalPerformanceShaders.framework/Versions/A/Frameworks/MPSFunctions.framework/Versions/A/MPSFunctions
+[292] 0x0000000009004000 /System/Library/PrivateFrameworks/MTL3On4.framework/Versions/A/MTL3On4
+[293] 0x0000000009004000 /System/Library/PrivateFrameworks/MetalTools.framework/Versions/A/MetalTools
+[294] 0x0000000009004000 /System/Library/PrivateFrameworks/kperf.framework/Versions/A/kperf
+[295] 0x0000000009004000 /System/Library/Frameworks/MetalPerformanceShaders.framework/Versions/A/Frameworks/MPSHost.framework/Versions/A/MPSHost
+[296] 0x0000000009004000 /System/Library/PrivateFrameworks/GPURawCounter.framework/Versions/A/GPURawCounter
+[297] 0x0000000009004000 /System/Library/PrivateFrameworks/IOKitten.framework/Versions/A/IOKitten
+[298] 0x0000000009004000 /System/Library/PrivateFrameworks/IOAccelMemoryInfo.framework/Versions/A/IOAccelMemoryInfo
+[299] 0x0000000009004000 /usr/lib/swift/libswiftCompression.dylib
+[300] 0x0000000009004000 /System/Library/PrivateFrameworks/Tightbeam.framework/Versions/A/Tightbeam
+[301] 0x0000000009004000 /System/Library/PrivateFrameworks/GPUWrangler.framework/Versions/A/GPUWrangler
+[302] 0x0000000009004000 /System/Library/PrivateFrameworks/GraphicsServices.framework/Versions/A/GraphicsServices
+[303] 0x0000000009004000 /System/Library/PrivateFrameworks/AFKUser.framework/Versions/A/AFKUser
+[304] 0x0000000009004000 /System/Library/PrivateFrameworks/DSExternalDisplay.framework/Versions/A/DSExternalDisplay
+[305] 0x0000000009004000 /System/Library/PrivateFrameworks/IOPresentment.framework/Versions/A/IOPresentment
+[306] 0x0000000009004000 /System/Library/PrivateFrameworks/AppleVA.framework/Versions/A/AppleVA
+[307] 0x0000000009004000 /System/Library/PrivateFrameworks/VideoToolboxParavirtualizationSupport.framework/Versions/A/VideoToolboxParavirtualizationSupport
+[308] 0x0000000009004000 /System/Library/PrivateFrameworks/CMCaptureCore.framework/Versions/A/CMCaptureCore
+[309] 0x0000000009004000 /usr/lib/libspindump.dylib
+[310] 0x0000000009004000 /System/Library/PrivateFrameworks/PowerLog.framework/Versions/A/PowerLog
+[311] 0x0000000009004000 /System/Library/PrivateFrameworks/AudioToolboxCore.framework/Versions/A/AudioToolboxCore
+[312] 0x0000000009004000 /System/Library/Frameworks/CoreAudio.framework/Versions/A/CoreAudio
+[313] 0x0000000009004000 /usr/lib/libAudioStatistics.dylib
+[314] 0x0000000009004000 /System/Library/PrivateFrameworks/caulk.framework/Versions/A/caulk
+[315] 0x0000000009004000 /System/Library/PrivateFrameworks/SystemPolicy.framework/Versions/A/SystemPolicy
+[316] 0x0000000009004000 /usr/lib/swift/libswiftCoreMIDI.dylib
+[317] 0x0000000009004000 /usr/lib/libperfcheck.dylib
+[318] 0x0000000009004000 /System/Library/PrivateFrameworks/perfdata.framework/Versions/A/perfdata
+[319] 0x0000000009004000 /System/Library/Frameworks/CoreMIDI.framework/Versions/A/CoreMIDI
+[320] 0x0000000009004000 /System/Library/PrivateFrameworks/HIDDisplay.framework/Versions/A/HIDDisplay
+[321] 0x0000000009004000 /System/Library/PrivateFrameworks/AudioAnalytics.framework/Versions/A/AudioAnalytics
+[322] 0x0000000009004000 /System/Library/PrivateFrameworks/HID.framework/Versions/A/HID
+[323] 0x0000000009004000 /System/Library/PrivateFrameworks/TextInput.framework/Versions/A/TextInput
+[324] 0x0000000009004000 /System/Library/PrivateFrameworks/LanguageModeling.framework/Versions/A/LanguageModeling
+[325] 0x0000000009004000 /usr/lib/libmis.dylib
+[326] 0x0000000009004000 /System/Library/PrivateFrameworks/Futhark.framework/Versions/A/Futhark
+[327] 0x0000000009004000 /System/Library/PrivateFrameworks/CVNLP.framework/Versions/A/CVNLP
+[328] 0x0000000009004000 /System/Library/PrivateFrameworks/VisionCore.framework/Versions/A/VisionCore
+[329] 0x0000000009004000 /System/Library/PrivateFrameworks/LinguisticData.framework/Versions/A/LinguisticData
+[330] 0x0000000009004000 /System/Library/Frameworks/CoreML.framework/Versions/A/CoreML
+[331] 0x0000000009004000 /System/Library/PrivateFrameworks/DataDetectorsCore.framework/Versions/A/DataDetectorsCore
+[332] 0x0000000009004000 /System/Library/Frameworks/NaturalLanguage.framework/Versions/A/NaturalLanguage
+[333] 0x0000000009004000 /System/Library/PrivateFrameworks/Espresso.framework/Versions/A/Espresso
+[334] 0x0000000009004000 /System/Library/PrivateFrameworks/AppleNeuralEngine.framework/Versions/A/AppleNeuralEngine
+[335] 0x0000000009004000 /usr/lib/swift/libswiftCoreImage.dylib
+[336] 0x0000000009004000 /System/Library/Frameworks/DataDetection.framework/Versions/A/DataDetection
+[337] 0x0000000009004000 /usr/lib/swift/libswiftNaturalLanguage.dylib
+[338] 0x0000000009004000 /System/Library/PrivateFrameworks/Lexicon.framework/Versions/A/Lexicon
+[339] 0x0000000009004000 /System/Library/PrivateFrameworks/CMPhoto.framework/Versions/A/CMPhoto
+[340] 0x0000000009004000 /System/Library/Frameworks/MediaToolbox.framework/Versions/A/MediaToolbox
+[341] 0x0000000009004000 /usr/lib/swift/libswiftMLCompute.dylib
+[342] 0x0000000009004000 /System/Library/PrivateFrameworks/Montreal.framework/Versions/A/Montreal
+[343] 0x0000000009004000 /System/Library/PrivateFrameworks/InternationalSupport.framework/Versions/A/InternationalSupport
+[344] 0x0000000009004000 /System/Library/PrivateFrameworks/ByteMatrixVerification.framework/Versions/A/ByteMatrixVerification
+[345] 0x0000000009004000 /System/Library/Frameworks/CryptoKit.framework/Versions/A/CryptoKit
+[346] 0x0000000009004000 /System/Library/PrivateFrameworks/AppleJPEGXL.framework/Versions/A/AppleJPEGXL
+[347] 0x0000000009004000 /usr/lib/libFDRDecode.dylib
+[348] 0x0000000009004000 /System/Library/Frameworks/CryptoTokenKit.framework/Versions/A/CryptoTokenKit
+[349] 0x0000000009004000 /System/Library/PrivateFrameworks/CryptoKitCBridging.framework/Versions/A/CryptoKitCBridging
+[350] 0x0000000009004000 /System/Library/Frameworks/LocalAuthentication.framework/Versions/A/LocalAuthentication
+[351] 0x0000000009004000 /System/Library/Frameworks/OpenDirectory.framework/Versions/A/OpenDirectory
+[352] 0x0000000009004000 /System/Library/PrivateFrameworks/CryptoKitPrivate.framework/Versions/A/CryptoKitPrivate
+[353] 0x0000000009004000 /System/Library/PrivateFrameworks/LocalAuthenticationCore.framework/Versions/A/LocalAuthenticationCore
+[354] 0x0000000009004000 /System/Library/PrivateFrameworks/DFRFoundation.framework/Versions/A/DFRFoundation
+[355] 0x0000000009004000 /System/Library/PrivateFrameworks/LocalAuthenticationCredentialServices.framework/Versions/A/LocalAuthenticationCredentialServices
+[356] 0x0000000009004000 /System/Library/PrivateFrameworks/DiskManagement.framework/Versions/A/DiskManagement
+[357] 0x0000000009004000 /usr/lib/libCoreStorage.dylib
+[358] 0x0000000009004000 /System/Library/PrivateFrameworks/MediaKit.framework/Versions/A/MediaKit
+[359] 0x0000000009004000 /System/Library/Frameworks/DiscRecording.framework/Versions/A/DiscRecording
+[360] 0x0000000009004000 /usr/lib/libcsfde.dylib
+[361] 0x0000000009004000 /System/Library/PrivateFrameworks/EFILogin.framework/Versions/A/EFILogin
+[362] 0x0000000009004000 /System/Library/PrivateFrameworks/ProtectedCloudStorage.framework/Versions/A/ProtectedCloudStorage
+[363] 0x0000000009004000 /System/Library/PrivateFrameworks/AAAFoundation.framework/Versions/A/AAAFoundation
+[364] 0x0000000009004000 /System/Library/Frameworks/LocalAuthentication.framework/Support/SharedUtils.framework/Versions/A/SharedUtils
+[365] 0x0000000009004000 /System/Library/PrivateFrameworks/OctagonTrust.framework/Versions/A/OctagonTrust
+[366] 0x0000000009004000 /System/Library/PrivateFrameworks/CloudServices.framework/Versions/A/CloudServices
+[367] 0x0000000009004000 /System/Library/Frameworks/SecurityFoundation.framework/Versions/A/SecurityFoundation
+[368] 0x0000000009004000 /System/Library/PrivateFrameworks/AppleIDAuthSupport.framework/Versions/A/AppleIDAuthSupport
+[369] 0x0000000009004000 /System/Library/PrivateFrameworks/AuthKit.framework/Versions/A/AuthKit
+[370] 0x0000000009004000 /System/Library/Frameworks/Accounts.framework/Versions/A/Accounts
+[371] 0x0000000009004000 /System/Library/PrivateFrameworks/URLFormatting.framework/Versions/A/URLFormatting
+[372] 0x0000000009004000 /System/Library/PrivateFrameworks/MultiverseSupport.framework/Versions/A/MultiverseSupport
+[373] 0x0000000009004000 /System/Library/PrivateFrameworks/AudioSession.framework/Versions/A/AudioSession
+[374] 0x0000000009004000 /System/Library/PrivateFrameworks/MediaExperience.framework/Versions/A/MediaExperience
+[375] 0x0000000009004000 /System/Library/PrivateFrameworks/AudioSession.framework/libSessionUtility.dylib
+[376] 0x0000000009004000 /System/Library/Frameworks/CoreBluetooth.framework/Versions/A/CoreBluetooth
+[377] 0x0000000009004000 /System/Library/PrivateFrameworks/CoreUtils.framework/Versions/A/CoreUtils
+[378] 0x0000000009004000 /System/Library/PrivateFrameworks/KeychainCircle.framework/Versions/A/KeychainCircle
+[379] 0x0000000009004000 /System/Library/PrivateFrameworks/CoreUtilsExtras.framework/Versions/A/CoreUtilsExtras
+[380] 0x0000000009004000 /System/Library/PrivateFrameworks/IO80211.framework/Versions/A/IO80211
+[381] 0x0000000009004000 /System/Library/PrivateFrameworks/AutoUnlock.framework/Versions/A/AutoUnlock
+[382] 0x0000000009004000 /System/Library/PrivateFrameworks/IDSFoundation.framework/Versions/A/IDSFoundation
+[383] 0x0000000009004000 /System/Library/PrivateFrameworks/IconServices.framework/Versions/A/IconServices
+[384] 0x0000000009004000 /System/Library/PrivateFrameworks/Apple80211.framework/Versions/A/Apple80211
+[385] 0x0000000009004000 /System/Library/PrivateFrameworks/CoreWiFi.framework/Versions/A/CoreWiFi
+[386] 0x0000000009004000 /System/Library/Frameworks/CoreWLAN.framework/Versions/A/CoreWLAN
+[387] 0x0000000009004000 /System/Library/Frameworks/IOBluetooth.framework/Versions/A/IOBluetooth
+[388] 0x0000000009004000 /System/Library/PrivateFrameworks/SharingCore.framework/Versions/A/SharingCore
+[389] 0x0000000009004000 /System/Library/Frameworks/AudioToolbox.framework/Versions/A/AudioToolbox
+[390] 0x0000000009004000 /System/Library/PrivateFrameworks/Sharing.framework/Versions/A/Sharing
+[391] 0x0000000009004000 /usr/lib/swift/libswiftCoreLocation.dylib
+[392] 0x0000000009004000 /System/Library/PrivateFrameworks/IMFoundation.framework/Versions/A/IMFoundation
+[393] 0x0000000009004000 /System/Library/PrivateFrameworks/Marco.framework/Versions/A/Marco
+[394] 0x0000000009004000 /System/Library/PrivateFrameworks/BiometricKit.framework/Versions/A/BiometricKit
+[395] 0x0000000009004000 /System/Library/PrivateFrameworks/XPCDistributed.framework/Versions/A/XPCDistributed
+[396] 0x0000000009004000 /usr/lib/libtidy.A.dylib
+[397] 0x0000000009004000 /System/Library/PrivateFrameworks/CommonUtilities.framework/Versions/A/CommonUtilities
+[398] 0x0000000009004000 /System/Library/PrivateFrameworks/Bom.framework/Versions/A/Bom
+[399] 0x0000000009004000 /System/Library/PrivateFrameworks/Engram.framework/Versions/A/Engram
+[400] 0x0000000009004000 /System/Library/PrivateFrameworks/IconFoundation.framework/Versions/A/IconFoundation
+[401] 0x0000000009004000 /usr/lib/libParallelCompression.dylib
+[402] 0x0000000009004000 /System/Library/PrivateFrameworks/CoreUI.framework/Versions/A/CoreUI
+[403] 0x0000000009004000 /System/Library/PrivateFrameworks/IconRendering.framework/Versions/A/IconRendering
+[404] 0x0000000009004000 /System/Library/PrivateFrameworks/SFSymbols.framework/Versions/A/SFSymbols
+[405] 0x0000000009004000 /System/Library/Frameworks/DeveloperToolsSupport.framework/Versions/A/DeveloperToolsSupport
+[406] 0x0000000009004000 /System/Library/PrivateFrameworks/CoreSVG.framework/Versions/A/CoreSVG
+[407] 0x0000000009004000 /System/Library/PrivateFrameworks/TextureIO.framework/Versions/A/TextureIO
+[408] 0x0000000009004000 /System/Library/Frameworks/ApplicationServices.framework/Versions/A/Frameworks/ATSUI.framework/Versions/A/ATSUI
+[409] 0x0000000009004000 /System/Library/PrivateFrameworks/WallpaperServices.framework/Versions/A/WallpaperServices
+[410] 0x0000000009004000 /usr/lib/libIOReport.dylib
+[411] 0x0000000009004000 /System/Library/PrivateFrameworks/RenderBox.framework/Versions/A/RenderBox
+[412] 0x0000000009004000 /usr/lib/libmrc.dylib
+[413] 0x0000000009004000 /System/Library/PrivateFrameworks/IPConfiguration.framework/Versions/A/IPConfiguration
+[414] 0x0000000009004000 /System/Library/PrivateFrameworks/Centauri.framework/Versions/A/Centauri
+[415] 0x0000000009004000 /System/Library/PrivateFrameworks/Netrb.framework/Versions/A/Netrb
+[416] 0x0000000009004000 /System/Library/PrivateFrameworks/WiFiPeerToPeer.framework/Versions/A/WiFiPeerToPeer
+[417] 0x0000000009004000 /System/Library/PrivateFrameworks/FrontBoardServices.framework/Versions/A/FrontBoardServices
+[418] 0x0000000009004000 /System/Library/Frameworks/OpenDirectory.framework/Versions/A/Frameworks/CFOpenDirectory.framework/Versions/A/CFOpenDirectory
+[419] 0x0000000009004000 /System/Library/Frameworks/CoreLocation.framework/Versions/A/CoreLocation
+[420] 0x0000000009004000 /System/Library/Frameworks/UserNotifications.framework/Versions/A/UserNotifications
+[421] 0x0000000009004000 /System/Library/PrivateFrameworks/GeoServices.framework/Versions/A/GeoServices
+[422] 0x0000000009004000 /System/Library/Frameworks/_LocationEssentials.framework/Versions/A/_LocationEssentials
+[423] 0x0000000009004000 /System/Library/PrivateFrameworks/LocationSupport.framework/Versions/A/LocationSupport
+[424] 0x0000000009004000 /System/Library/Frameworks/AudioUnit.framework/Versions/A/AudioUnit
+[425] 0x0000000009004000 /System/Library/PrivateFrameworks/GeoServicesCore.framework/Versions/A/GeoServicesCore
+[426] 0x0000000009004000 /System/Library/PrivateFrameworks/CoreAVCHD.framework/Versions/A/CoreAVCHD
+[427] 0x0000000009004000 /System/Library/PrivateFrameworks/PhoneNumbers.framework/Versions/A/PhoneNumbers
+[428] 0x0000000009004000 /System/Library/PrivateFrameworks/LocationLogEncryption.framework/Versions/A/LocationLogEncryption
+[429] 0x0000000009004000 /System/Library/Frameworks/MediaAccessibility.framework/Versions/A/MediaAccessibility
+[430] 0x0000000009004000 /System/Library/Frameworks/CoreTelephony.framework/Versions/A/CoreTelephony
+[431] 0x0000000009004000 /System/Library/PrivateFrameworks/CoreAUC.framework/Versions/A/CoreAUC
+[432] 0x0000000009004000 /System/Library/PrivateFrameworks/Mangrove.framework/Versions/A/Mangrove
+[433] 0x0000000009004000 /usr/lib/libTelephonyUtilDynamic.dylib
+[434] 0x0000000009004000 /System/Library/PrivateFrameworks/CoreEmoji.framework/Versions/A/CoreEmoji
+[435] 0x0000000009004000 /System/Library/Frameworks/MetalPerformanceShadersGraph.framework/Versions/A/MetalPerformanceShadersGraph
+[436] 0x0000000009004000 /System/Library/PrivateFrameworks/ANECompiler.framework/Versions/A/ANECompiler
+[437] 0x0000000009004000 /System/Library/PrivateFrameworks/MIL.framework/Versions/A/MIL
+[438] 0x0000000009004000 /usr/lib/libncurses.5.4.dylib
+[439] 0x0000000009004000 /System/Library/PrivateFrameworks/MLCompilerServices.framework/Versions/A/MLCompilerServices
+[440] 0x0000000009004000 /usr/lib/libMatch.1.dylib
+[441] 0x0000000009004000 /System/Library/PrivateFrameworks/ANEServices.framework/Versions/A/ANEServices
+[442] 0x0000000009004000 /System/Library/SubFrameworks/CoreAICompiler.framework/Versions/A/CoreAICompiler
+[443] 0x0000000009004000 /usr/lib/libsandbox.1.dylib
+[444] 0x0000000009004000 /System/Library/SubFrameworks/CoreAIRuntime.framework/Versions/A/CoreAIRuntime
+[445] 0x0000000009004000 /System/Library/PrivateFrameworks/ODIE.framework/Versions/A/ODIE
+[446] 0x0000000009004000 /System/Library/SubFrameworks/CoreAICommon.framework/Versions/A/CoreAICommon
+[447] 0x0000000009004000 /System/Library/PrivateFrameworks/MLAssetIO.framework/Versions/A/MLAssetIO
+[448] 0x0000000009004000 /System/Library/PrivateFrameworks/MLCompilerRuntime.framework/Versions/A/MLCompilerRuntime
+[449] 0x0000000009004000 /System/Library/Frameworks/AVFoundation.framework/Versions/A/AVFoundation
+[450] 0x0000000009004000 /usr/lib/libcmph.dylib
+[451] 0x0000000009004000 /System/Library/Frameworks/AVFAudio.framework/Versions/A/AVFAudio
+[452] 0x0000000009004000 /System/Library/PrivateFrameworks/AVFCore.framework/Versions/A/AVFCore
+[453] 0x0000000009004000 /System/Library/Frameworks/AVRouting.framework/Versions/A/AVRouting
+[454] 0x0000000009004000 /System/Library/Frameworks/MLCompute.framework/Versions/A/MLCompute
+[455] 0x0000000009004000 /System/Library/PrivateFrameworks/IsolatedCoreAudioClient.framework/Versions/A/IsolatedCoreAudioClient
+[456] 0x0000000009004000 /usr/lib/libAccessibility.dylib
+[457] 0x0000000009004000 /System/Library/PrivateFrameworks/CoreAudioOrchestration.framework/Versions/A/CoreAudioOrchestration
+[458] 0x0000000009004000 /System/Library/PrivateFrameworks/CMCapture.framework/Versions/A/CMCapture
+[459] 0x0000000009004000 /System/Library/PrivateFrameworks/Quagga.framework/Versions/A/Quagga
+[460] 0x0000000009004000 /System/Library/Frameworks/CoreMediaIO.framework/Versions/A/CoreMediaIO
+[461] 0x0000000009004000 /System/Library/PrivateFrameworks/CMCaptureDevice.framework/Versions/A/CMCaptureDevice
+[462] 0x0000000009004000 /System/Library/PrivateFrameworks/CMImaging.framework/Versions/A/CMImaging
+[463] 0x0000000009004000 /System/Library/PrivateFrameworks/ModelManagerServices.framework/Versions/A/ModelManagerServices
+[464] 0x0000000009004000 /System/Library/Frameworks/CoreMotion.framework/Versions/A/CoreMotion
+[465] 0x0000000009004000 /System/Library/PrivateFrameworks/DistributedSensing.framework/Versions/A/DistributedSensing
+[466] 0x0000000009004000 /System/Library/PrivateFrameworks/MobileBluetooth.framework/Versions/A/MobileBluetooth
+[467] 0x0000000009004000 /System/Library/PrivateFrameworks/Rapport.framework/Versions/A/Rapport
+[468] 0x0000000009004000 /System/Library/PrivateFrameworks/AVFCapture.framework/Versions/A/AVFCapture
+[469] 0x0000000009004000 /System/Library/PrivateFrameworks/CinematicFraming.framework/Versions/A/CinematicFraming
+[470] 0x0000000009004000 /System/Library/PrivateFrameworks/AppleIntelligenceReporting.framework/Versions/A/AppleIntelligenceReporting
+[471] 0x0000000009004000 /System/Library/Frameworks/GSS.framework/Versions/A/GSS
+[472] 0x0000000009004000 /System/Library/Frameworks/Kerberos.framework/Versions/A/Kerberos
+[473] 0x0000000009004000 /usr/lib/libresolv.9.dylib
+[474] 0x0000000009004000 /System/Library/Frameworks/Kerberos.framework/Versions/A/Libraries/libHeimdalProxy.dylib
+[475] 0x0000000009004000 /usr/lib/libcups.2.dylib
+[476] 0x0000000009004000 /System/Library/PrivateFrameworks/CommonAuth.framework/Versions/A/CommonAuth
+[477] 0x0000000009004000 /usr/lib/libedit.3.dylib
+[478] 0x0000000009004000 /System/Library/PrivateFrameworks/Heimdal.framework/Versions/A/Heimdal
+[479] 0x0000000009004000 /System/Library/PrivateFrameworks/AttributeGraph.framework/Versions/A/AttributeGraph
+[480] 0x0000000009004000 /usr/lib/libAXSafeCategoryBundle.dylib
+[481] 0x0000000009004000 /System/Library/Frameworks/TabularData.framework/Versions/A/TabularData
+[482] 0x0000000009004000 /System/Library/PrivateFrameworks/AXCoreUtilities.framework/Versions/A/AXCoreUtilities
+[483] 0x0000000009004000 /System/Library/Frameworks/Accelerate.framework/Versions/A/Frameworks/vecLib.framework/Versions/A/libvDSP.dylib
+[484] 0x0000000009004000 /System/Library/Frameworks/Accelerate.framework/Versions/A/Frameworks/vecLib.framework/Versions/A/libLAPACK.dylib
+[485] 0x0000000009004000 /System/Library/Frameworks/Accelerate.framework/Versions/A/Frameworks/vecLib.framework/Versions/A/libLinearAlgebra.dylib
+[486] 0x0000000009004000 /System/Library/Frameworks/Accelerate.framework/Versions/A/Frameworks/vecLib.framework/Versions/A/libQuadrature.dylib
+[487] 0x0000000009004000 /System/Library/Frameworks/Accelerate.framework/Versions/A/Frameworks/vecLib.framework/Versions/A/libSparseBLAS.dylib
+[488] 0x0000000009004000 /System/Library/Frameworks/Accelerate.framework/Versions/A/Frameworks/vecLib.framework/Versions/A/libSparse.dylib
+[489] 0x0000000009004000 /usr/lib/libapp_launch_measurement.dylib
+[490] 0x0000000009004000 /System/Library/Frameworks/Accelerate.framework/Versions/A/Frameworks/vecLib.framework/Versions/A/libBNNS.dylib
+[491] 0x0000000009004000 /System/Library/PrivateFrameworks/InstalledContentLibrary.framework/Versions/A/InstalledContentLibrary
+[492] 0x0000000009004000 /System/Library/PrivateFrameworks/CoreServicesStore.framework/Versions/A/CoreServicesStore
+[493] 0x0000000009004000 /System/Library/PrivateFrameworks/ArgumentParserInternal.framework/Versions/A/ArgumentParserInternal
+[494] 0x0000000009004000 /System/Library/PrivateFrameworks/MobileSystemServices.framework/Versions/A/MobileSystemServices
+[495] 0x0000000009004000 /System/Library/PrivateFrameworks/AppleMobileFileIntegrity.framework/Versions/A/AppleMobileFileIntegrity
+[496] 0x0000000009004000 /usr/lib/libxslt.1.dylib
+[497] 0x0000000009004000 /usr/lib/libcurl.4.dylib
+[498] 0x0000000009004000 /System/Library/PrivateFrameworks/BackgroundTaskManagement.framework/Versions/A/BackgroundTaskManagement
+[499] 0x0000000009004000 /usr/lib/libssl.48.dylib
+[500] 0x0000000009004000 /usr/lib/libcrypto.46.dylib
+[501] 0x0000000009004000 /System/Library/PrivateFrameworks/ConfigProfileHelper.framework/Versions/A/ConfigProfileHelper
+[502] 0x0000000009004000 /usr/lib/libsasl2.2.dylib
+[503] 0x0000000009004000 /System/Library/Frameworks/LDAP.framework/Versions/A/LDAP
+[504] 0x0000000009004000 /System/Library/PrivateFrameworks/TrustEvaluationAgent.framework/Versions/A/TrustEvaluationAgent
+[505] 0x0000000009004000 /System/Library/PrivateFrameworks/login.framework/Versions/A/Frameworks/loginsupport.framework/Versions/A/loginsupport
+[506] 0x0000000009004000 /System/Library/Frameworks/AppKit.framework/Versions/C/AppKit
+[507] 0x0000000009004000 /System/Library/PrivateFrameworks/UIFoundation.framework/Versions/A/UIFoundation
+[508] 0x0000000009004000 /System/Library/PrivateFrameworks/CollectionViewCore.framework/Versions/A/CollectionViewCore
+[509] 0x0000000009004000 /System/Library/PrivateFrameworks/UserActivity.framework/Versions/A/UserActivity
+[510] 0x0000000009004000 /System/Library/PrivateFrameworks/XCTTargetBootstrap.framework/Versions/A/XCTTargetBootstrap
+[511] 0x0000000009004000 /System/Library/PrivateFrameworks/CampoServices.framework/Versions/A/CampoServices
+[512] 0x0000000009004000 /System/Library/PrivateFrameworks/FrontBoard.framework/Versions/A/FrontBoard
+[513] 0x0000000009004000 /System/Library/PrivateFrameworks/UIIntelligenceSupport.framework/Versions/A/UIIntelligenceSupport
+[514] 0x0000000009004000 /System/Library/Frameworks/SwiftUICore.framework/Versions/A/SwiftUICore
+[515] 0x0000000009004000 /System/Library/PrivateFrameworks/WritingTools.framework/Versions/A/WritingTools
+[516] 0x0000000009004000 /System/Library/SubFrameworks/FocusEngine.framework/Versions/A/FocusEngine
+[517] 0x0000000009004000 /System/Library/PrivateFrameworks/WindowManagement.framework/Versions/A/WindowManagement
+[518] 0x0000000009004000 /System/Library/PrivateFrameworks/DesignLibrary.framework/Versions/A/DesignLibrary
+[519] 0x0000000009004000 /System/Library/PrivateFrameworks/AnimationKit.framework/Versions/A/AnimationKit
+[520] 0x0000000009004000 /System/Library/SubFrameworks/UIUtilities.framework/Versions/A/UIUtilities
+[521] 0x0000000009004000 /System/Library/PrivateFrameworks/NetAuth.framework/Versions/A/NetAuth
+[522] 0x0000000009004000 /System/Library/PrivateFrameworks/UpdateCycle.framework/Versions/A/UpdateCycle
+[523] 0x0000000009004000 /System/Library/PrivateFrameworks/PerformanceAnalysis.framework/Versions/A/PerformanceAnalysis
+[524] 0x0000000009004000 /System/Library/Frameworks/Carbon.framework/Versions/A/Frameworks/HIToolbox.framework/Versions/A/HIToolbox
+[525] 0x0000000009004000 /System/Library/Frameworks/Carbon.framework/Versions/A/Frameworks/SpeechRecognition.framework/Versions/A/SpeechRecognition
+[526] 0x0000000009004000 /System/Library/Frameworks/CoreTransferable.framework/Versions/A/CoreTransferable
+[527] 0x0000000009004000 /System/Library/PrivateFrameworks/SceneHosting.framework/Versions/A/SceneHosting
+[528] 0x0000000009004000 /System/Library/Frameworks/Symbols.framework/Versions/A/Symbols
+[529] 0x0000000009004000 /usr/lib/swift/libswiftCoreGraphics.dylib
+[530] 0x0000000009004000 /System/Library/Frameworks/Accessibility.framework/Versions/A/Accessibility
+[531] 0x0000000009004000 /usr/lib/swift/libswiftFoundation.dylib
+[532] 0x0000000009004000 /usr/lib/swift/libswiftsys_time.dylib
+[533] 0x0000000009004000 /usr/lib/swift/libswiftSpatial.dylib
+[534] 0x0000000009004000 /System/Library/PrivateFrameworks/CoreMaterial.framework/Versions/A/CoreMaterial
+[535] 0x0000000009004000 /System/Library/PrivateFrameworks/PrototypeTools.framework/Versions/A/PrototypeTools
+[536] 0x0000000009004000 /System/Library/Frameworks/PencilKit.framework/Versions/A/PencilKit
+[537] 0x0000000009004000 /usr/lib/swift/libswiftSwiftOnoneSupport.dylib
+[538] 0x0000000009004000 /System/Library/Frameworks/MetalKit.framework/Versions/A/MetalKit
+[539] 0x0000000009004000 /System/Library/PrivateFrameworks/CoreHandwriting.framework/Versions/A/CoreHandwriting
+[540] 0x0000000009004000 /usr/lib/libmecabra.dylib
+[541] 0x0000000009004000 /System/Library/PrivateFrameworks/Calculate.framework/Versions/A/Calculate
+[542] 0x0000000009004000 /System/Library/PrivateFrameworks/ModelCatalog.framework/Versions/A/ModelCatalog
+[543] 0x0000000009004000 /usr/lib/libSpatial.dylib
+[544] 0x0000000009004000 /System/Library/PrivateFrameworks/ScreenReaderCore.framework/Versions/A/ScreenReaderCore
+[545] 0x0000000009004000 /usr/lib/libChineseTokenizer.dylib
+[546] 0x0000000009004000 /System/Library/PrivateFrameworks/StocksKit.framework/Versions/A/StocksKit
+[547] 0x0000000009004000 /System/Library/PrivateFrameworks/UnifiedAssetFramework.framework/Versions/A/UnifiedAssetFramework
+[548] 0x0000000009004000 /System/Library/PrivateFrameworks/OAuth.framework/Versions/A/OAuth
+[549] 0x0000000009004000 /System/Library/PrivateFrameworks/StocksCore.framework/Versions/A/StocksCore
+[550] 0x0000000009004000 /System/Library/PrivateFrameworks/NewsCore.framework/Versions/A/NewsCore
+[551] 0x0000000009004000 /usr/lib/swift/libswiftAVFoundation.dylib
+[552] 0x0000000009004000 /System/Library/PrivateFrameworks/TeaFoundation.framework/Versions/A/TeaFoundation
+[553] 0x0000000009004000 /System/Library/Frameworks/EventKit.framework/Versions/A/EventKit
+[554] 0x0000000009004000 /usr/lib/swift/libswiftIntents.dylib
+[555] 0x0000000009004000 /System/Library/PrivateFrameworks/RemoteConfiguration.framework/Versions/A/RemoteConfiguration
+[556] 0x0000000009004000 /System/Library/PrivateFrameworks/TeaSettings.framework/Versions/A/TeaSettings
+[557] 0x0000000009004000 /System/Library/Frameworks/CloudKit.framework/Versions/A/CloudKit
+[558] 0x0000000009004000 /System/Library/PrivateFrameworks/TeaDB.framework/Versions/A/TeaDB
+[559] 0x0000000009004000 /System/Library/PrivateFrameworks/AppPrivateData.framework/Versions/A/AppPrivateData
+[560] 0x0000000009004000 /System/Library/PrivateFrameworks/NewsTransport.framework/Versions/A/NewsTransport
+[561] 0x0000000009004000 /System/Library/PrivateFrameworks/CalendarDatabase.framework/Versions/A/CalendarDatabase
+[562] 0x0000000009004000 /System/Library/PrivateFrameworks/CalendarDaemon.framework/Versions/A/CalendarDaemon
+[563] 0x0000000009004000 /System/Library/Frameworks/AppIntents.framework/Versions/A/AppIntents
+[564] 0x0000000009004000 /System/Library/PrivateFrameworks/FamilyCircle.framework/Versions/A/FamilyCircle
+[565] 0x0000000009004000 /System/Library/PrivateFrameworks/CalendarFoundation.framework/Versions/A/CalendarFoundation
+[566] 0x0000000009004000 /System/Library/PrivateFrameworks/iCalendar.framework/Versions/A/iCalendar
+[567] 0x0000000009004000 /System/Library/Frameworks/Contacts.framework/Versions/A/Contacts
+[568] 0x0000000009004000 /System/Library/PrivateFrameworks/DataAccessExpress.framework/Versions/A/DataAccessExpress
+[569] 0x0000000009004000 /System/Library/Frameworks/Intents.framework/Versions/A/Intents
+[570] 0x0000000009004000 /System/Library/PrivateFrameworks/ContactsAutocomplete.framework/Versions/A/ContactsAutocomplete
+[571] 0x0000000009004000 /System/Library/PrivateFrameworks/PersistentConnection.framework/Versions/A/PersistentConnection
+[572] 0x0000000009004000 /System/Library/Frameworks/CoreSpotlight.framework/Versions/A/CoreSpotlight
+[573] 0x0000000009004000 /System/Library/PrivateFrameworks/AAAFoundationSwift.framework/Versions/A/AAAFoundationSwift
+[574] 0x0000000009004000 /System/Library/PrivateFrameworks/IDS.framework/Versions/A/IDS
+[575] 0x0000000009004000 /System/Library/PrivateFrameworks/CloudKitSharingManagement.framework/Versions/A/CloudKitSharingManagement
+[576] 0x0000000009004000 /System/Library/PrivateFrameworks/ApplePushService.framework/Versions/A/ApplePushService
+[577] 0x0000000009004000 /System/Library/PrivateFrameworks/AppleIDSSOAuthentication.framework/Versions/A/AppleIDSSOAuthentication
+[578] 0x0000000009004000 /System/Library/PrivateFrameworks/AppleAccount.framework/Versions/A/AppleAccount
+[579] 0x0000000009004000 /System/Library/PrivateFrameworks/BackgroundSystemTasks.framework/Versions/A/BackgroundSystemTasks
+[580] 0x0000000009004000 /System/Library/PrivateFrameworks/CoreFollowUp.framework/Versions/A/CoreFollowUp
+[581] 0x0000000009004000 /System/Library/PrivateFrameworks/StorageContainersPrivate.framework/Versions/A/StorageContainersPrivate
+[582] 0x0000000009004000 /System/Library/PrivateFrameworks/FTClientServices.framework/Versions/A/FTClientServices
+[583] 0x0000000009004000 /usr/lib/swift/libswiftCoreMediaIO.dylib
+[584] 0x0000000009004000 /System/Library/PrivateFrameworks/CacheDelete.framework/Versions/A/CacheDelete
+[585] 0x0000000009004000 /System/Library/PrivateFrameworks/CloudCoreInternal.framework/Versions/A/CloudCoreInternal
+[586] 0x0000000009004000 /System/Library/Frameworks/SharedWithYouCore.framework/Versions/A/SharedWithYouCore
+[587] 0x0000000009004000 /System/Library/PrivateFrameworks/CloudTelemetry.framework/Versions/A/CloudTelemetry
+[588] 0x0000000009004000 /System/Library/PrivateFrameworks/C2.framework/Versions/A/C2
+[589] 0x0000000009004000 /System/Library/Frameworks/PushKit.framework/Versions/A/PushKit
+[590] 0x0000000009004000 /System/Library/PrivateFrameworks/CloudAsset.framework/Versions/A/CloudAsset
+[591] 0x0000000009004000 /System/Library/Frameworks/FileProvider.framework/Versions/A/FileProvider
+[592] 0x0000000009004000 /System/Library/PrivateFrameworks/DesktopServicesPriv.framework/Versions/A/DesktopServicesPriv
+[593] 0x0000000009004000 /System/Library/PrivateFrameworks/CloudTelemetryShared.framework/Versions/A/CloudTelemetryShared
+[594] 0x0000000009004000 /System/Library/PrivateFrameworks/SetupKit.framework/Versions/A/SetupKit
+[595] 0x0000000009004000 /System/Library/PrivateFrameworks/AccountsDaemon.framework/Versions/A/AccountsDaemon
+[596] 0x0000000009004000 /System/Library/PrivateFrameworks/RTCReporting.framework/Versions/A/RTCReporting
+[597] 0x0000000009004000 /System/Library/PrivateFrameworks/CoreUtilsSwift.framework/Versions/A/CoreUtilsSwift
+[598] 0x0000000009004000 /System/Library/PrivateFrameworks/GenerationalStorage.framework/Versions/A/GenerationalStorage
+[599] 0x0000000009004000 /System/Library/PrivateFrameworks/FTServices.framework/Versions/A/FTServices
+[600] 0x0000000009004000 /System/Library/PrivateFrameworks/AsyncAlgorithmsInternal.framework/Versions/A/AsyncAlgorithmsInternal
+[601] 0x0000000009004000 /System/Library/PrivateFrameworks/FTAWD.framework/Versions/A/FTAWD
+[602] 0x0000000009004000 /System/Library/PrivateFrameworks/AppleLDAP.framework/Versions/A/AppleLDAP
+[603] 0x0000000009004000 /System/Library/PrivateFrameworks/ContactsPersistence.framework/Versions/A/ContactsPersistence
+[604] 0x0000000009004000 /System/Library/Frameworks/ClassKit.framework/Versions/A/ClassKit
+[605] 0x0000000009004000 /System/Library/Frameworks/Vision.framework/Versions/A/Vision
+[606] 0x0000000009004000 /System/Library/PrivateFrameworks/CaptiveNetwork.framework/Versions/A/CaptiveNetwork
+[607] 0x0000000009004000 /System/Library/PrivateFrameworks/CoreSuggestions.framework/Versions/A/CoreSuggestions
+[608] 0x0000000009004000 /System/Library/PrivateFrameworks/vCard.framework/Versions/A/vCard
+[609] 0x0000000009004000 /System/Library/PrivateFrameworks/login.framework/Versions/A/login
+[610] 0x0000000009004000 /System/Library/PrivateFrameworks/ManagedOrganizationContacts.framework/Versions/A/ManagedOrganizationContacts
+[611] 0x0000000009004000 /System/Library/PrivateFrameworks/ContactsMetrics.framework/Versions/A/ContactsMetrics
+[612] 0x0000000009004000 /System/Library/PrivateFrameworks/CoreSceneUnderstanding.framework/Versions/A/CoreSceneUnderstanding
+[613] 0x0000000009004000 /System/Library/PrivateFrameworks/CloudDocs.framework/Versions/A/CloudDocs
+[614] 0x0000000009004000 /System/Library/PrivateFrameworks/InertiaCam.framework/Versions/A/InertiaCam
+[615] 0x0000000009004000 /System/Library/Frameworks/Vision.framework/libfaceCore.dylib
+[616] 0x0000000009004000 /System/Library/PrivateFrameworks/SiriAnalytics.framework/Versions/A/SiriAnalytics
+[617] 0x0000000009004000 /System/Library/PrivateFrameworks/SiriInstrumentation.framework/Versions/A/SiriInstrumentation
+[618] 0x0000000009004000 /System/Library/PrivateFrameworks/ANSTKit.framework/Versions/A/ANSTKit
+[619] 0x0000000009004000 /System/Library/PrivateFrameworks/ContactsFoundation.framework/Versions/A/ContactsFoundation
+[620] 0x0000000009004000 /System/Library/PrivateFrameworks/FeedbackLogger.framework/Versions/A/FeedbackLogger
+[621] 0x0000000009004000 /System/Library/PrivateFrameworks/Dendrite.framework/Versions/A/Dendrite
+[622] 0x0000000009004000 /System/Library/PrivateFrameworks/SchemaTypesCore.framework/Versions/A/SchemaTypesCore
+[623] 0x0000000009004000 /System/Library/PrivateFrameworks/AppleFlatBuffers.framework/Versions/A/AppleFlatBuffers
+[624] 0x0000000009004000 /System/Library/PrivateFrameworks/Trial.framework/Versions/A/Trial
+[625] 0x0000000009004000 /System/Library/PrivateFrameworks/TrialProto.framework/Versions/A/TrialProto
+[626] 0x0000000009004000 /System/Library/PrivateFrameworks/ProactiveEventTracker.framework/Versions/A/ProactiveEventTracker
+[627] 0x0000000009004000 /System/Library/PrivateFrameworks/SpotlightEmbeddingCore.framework/Versions/A/SpotlightEmbeddingCore
+[628] 0x0000000009004000 /System/Library/PrivateFrameworks/PommesRankingCore.framework/Versions/A/PommesRankingCore
+[629] 0x0000000009004000 /System/Library/PrivateFrameworks/IntentsFoundation.framework/Versions/A/IntentsFoundation
+[630] 0x0000000009004000 /System/Library/PrivateFrameworks/DuetActivityScheduler.framework/Versions/A/DuetActivityScheduler
+[631] 0x0000000009004000 /System/Library/PrivateFrameworks/CoreDuet.framework/Versions/A/CoreDuet
+[632] 0x0000000009004000 /System/Library/PrivateFrameworks/CoreDuetContext.framework/Versions/A/CoreDuetContext
+[633] 0x0000000009004000 /System/Library/PrivateFrameworks/CoreDuetDaemonProtocol.framework/Versions/A/CoreDuetDaemonProtocol
+[634] 0x0000000009004000 /System/Library/PrivateFrameworks/TelephonyUtilities.framework/Versions/A/TelephonyUtilities
+[635] 0x0000000009004000 /System/Library/Frameworks/LiveCommunicationKit.framework/Versions/A/LiveCommunicationKit
+[636] 0x0000000009004000 /System/Library/PrivateFrameworks/CoreDAV.framework/Versions/A/CoreDAV
+[637] 0x0000000009004000 /System/Library/PrivateFrameworks/DeviceConfiguration.framework/Versions/A/DeviceConfiguration
+[638] 0x0000000009004000 /System/Library/Frameworks/CallKit.framework/Versions/A/CallKit
+[639] 0x0000000009004000 /System/Library/PrivateFrameworks/CommunicationTrust.framework/Versions/A/CommunicationTrust
+[640] 0x0000000009004000 /System/Library/PrivateFrameworks/CalDAV.framework/Versions/A/CalDAV
+[641] 0x0000000009004000 /System/Library/PrivateFrameworks/IncomingCallFilter.framework/Versions/A/IncomingCallFilter
+[642] 0x0000000009004000 /System/Library/PrivateFrameworks/IMTransferServices.framework/Versions/A/IMTransferServices
+[643] 0x0000000009004000 /System/Library/PrivateFrameworks/FaceTimeNameUtility.framework/Versions/A/FaceTimeNameUtility
+[644] 0x0000000009004000 /System/Library/PrivateFrameworks/NeighborhoodActivityConduit.framework/Versions/A/NeighborhoodActivityConduit
+[645] 0x0000000009004000 /System/Library/PrivateFrameworks/CommunicationsFilter.framework/Versions/A/CommunicationsFilter
+[646] 0x0000000009004000 /System/Library/PrivateFrameworks/CallHistory.framework/Versions/A/CallHistory
+[647] 0x0000000009004000 /System/Library/PrivateFrameworks/CallsUtilities.framework/Versions/A/CallsUtilities
+[648] 0x0000000009004000 /System/Library/PrivateFrameworks/CallsXPC.framework/Versions/A/CallsXPC
+[649] 0x0000000009004000 /usr/lib/swift/libswiftCallKit.dylib
+[650] 0x0000000009004000 /usr/lib/libBASupport.dylib
+[651] 0x0000000009004000 /System/Library/PrivateFrameworks/GenerativeModelsFoundation.framework/Versions/A/GenerativeModelsFoundation
+[652] 0x0000000009004000 /System/Library/PrivateFrameworks/TokenGeneration.framework/Versions/A/TokenGeneration
+[653] 0x0000000009004000 /System/Library/PrivateFrameworks/GenerativeModels.framework/Versions/A/GenerativeModels
+[654] 0x0000000009004000 /System/Library/PrivateFrameworks/GenerativeFunctionsFoundation.framework/Versions/A/GenerativeFunctionsFoundation
+[655] 0x0000000009004000 /System/Library/PrivateFrameworks/SensitiveContentAnalysisML.framework/Versions/A/SensitiveContentAnalysisML
+[656] 0x0000000009004000 /System/Library/PrivateFrameworks/GenerativeFunctions.framework/Versions/A/GenerativeFunctions
+[657] 0x0000000009004000 /System/Library/PrivateFrameworks/GenerativeAgents.framework/Versions/A/GenerativeAgents
+[658] 0x0000000009004000 /System/Library/PrivateFrameworks/PromptKit.framework/Versions/A/PromptKit
+[659] 0x0000000009004000 /System/Library/PrivateFrameworks/ProactiveDaemonSupport.framework/Versions/A/ProactiveDaemonSupport
+[660] 0x0000000009004000 /System/Library/PrivateFrameworks/SentencePieceInternal.framework/Versions/A/SentencePieceInternal
+[661] 0x0000000009004000 /System/Library/PrivateFrameworks/GenerativeFunctionsInstrumentation.framework/Versions/A/GenerativeFunctionsInstrumentation
+[662] 0x0000000009004000 /System/Library/Frameworks/SensitiveContentAnalysis.framework/Versions/A/SensitiveContentAnalysis
+[663] 0x0000000009004000 /System/Library/PrivateFrameworks/CallsPersistence.framework/Versions/A/CallsPersistence
+[664] 0x0000000009004000 /System/Library/PrivateFrameworks/ManagedSettingsObjC.framework/Versions/A/ManagedSettingsObjC
+[665] 0x0000000009004000 /System/Library/PrivateFrameworks/TokenGenerationCore.framework/Versions/A/TokenGenerationCore
+[666] 0x0000000009004000 /System/Library/PrivateFrameworks/SpotlightReceiver.framework/Versions/A/SpotlightReceiver
+[667] 0x0000000009004000 /System/Library/PrivateFrameworks/LinkServices.framework/Versions/A/LinkServices
+[668] 0x0000000009004000 /System/Library/PrivateFrameworks/AppIntentsServices.framework/Versions/A/AppIntentsServices
+[669] 0x0000000009004000 /System/Library/PrivateFrameworks/CoreRecents.framework/Versions/A/CoreRecents
+[670] 0x0000000009004000 /System/Library/PrivateFrameworks/PeopleSuggester.framework/Versions/A/PeopleSuggester
+[671] 0x0000000009004000 /System/Library/Frameworks/GeoToolbox.framework/Versions/A/GeoToolbox
+[672] 0x0000000009004000 /System/Library/Frameworks/_GeoToolbox_AppIntents.framework/Versions/A/_GeoToolbox_AppIntents
+[673] 0x0000000009004000 /System/Library/PrivateFrameworks/LinkMetadata.framework/Versions/A/LinkMetadata
+[674] 0x0000000009004000 /System/Library/Frameworks/RelevanceKit.framework/Versions/A/RelevanceKit
+[675] 0x0000000009004000 /System/Library/Frameworks/_Contacts_AppIntents.framework/Versions/A/_Contacts_AppIntents
+[676] 0x0000000009004000 /System/Library/PrivateFrameworks/DoNotDisturb.framework/Versions/A/DoNotDisturb
+[677] 0x0000000009004000 /System/Library/Frameworks/AppIntentsTypeSupport.framework/Versions/A/AppIntentsTypeSupport
+[678] 0x0000000009004000 /System/Library/PrivateFrameworks/AvailabilityKit.framework/Versions/A/AvailabilityKit
+[679] 0x0000000009004000 /System/Library/PrivateFrameworks/AppIntentSchemas.framework/Versions/A/AppIntentSchemas
+[680] 0x0000000009004000 /System/Library/PrivateFrameworks/_AppIntentsServices_AppIntents.framework/Versions/A/_AppIntentsServices_AppIntents
+[681] 0x0000000009004000 /System/Library/PrivateFrameworks/IntentsCore.framework/Versions/A/IntentsCore
+[682] 0x0000000009004000 /System/Library/PrivateFrameworks/MarketplaceIntents.framework/Versions/A/MarketplaceIntents
+[683] 0x0000000009004000 /System/Library/PrivateFrameworks/GRDBInternal.framework/Versions/A/GRDBInternal
+[684] 0x0000000009004000 /System/Library/PrivateFrameworks/DiagnosticRequest.framework/Versions/A/DiagnosticRequest
+[685] 0x0000000009004000 /System/Library/Frameworks/MediaIntents.framework/Versions/A/MediaIntents
+[686] 0x0000000009004000 /System/Library/PrivateFrameworks/NewsFoundation.framework/Versions/A/NewsFoundation
+[687] 0x0000000009004000 /System/Library/PrivateFrameworks/AppStoreDaemon.framework/Versions/A/AppStoreDaemon
+[688] 0x0000000009004000 /System/Library/PrivateFrameworks/SearchFoundation.framework/Versions/A/SearchFoundation
+[689] 0x0000000009004000 /System/Library/PrivateFrameworks/AppleMediaServices.framework/Versions/A/AppleMediaServices
+[690] 0x0000000009004000 /System/Library/PrivateFrameworks/CoreParsec.framework/Versions/A/CoreParsec
+[691] 0x0000000009004000 /System/Library/PrivateFrameworks/NewsURLBucket.framework/Versions/A/NewsURLBucket
+[692] 0x0000000009004000 /System/Library/PrivateFrameworks/StatusKit.framework/Versions/A/StatusKit
+[693] 0x0000000009004000 /System/Library/PrivateFrameworks/EmailAddressing.framework/Versions/A/EmailAddressing
+[694] 0x0000000009004000 /System/Library/PrivateFrameworks/MobileInstallation.framework/Versions/A/MobileInstallation
+[695] 0x0000000009004000 /System/Library/PrivateFrameworks/SharedWebCredentials.framework/Versions/A/SharedWebCredentials
+[696] 0x0000000009004000 /System/Library/PrivateFrameworks/FeatureFlagsSupport.framework/Versions/A/FeatureFlagsSupport
+[697] 0x0000000009004000 /System/Library/PrivateFrameworks/ServicesAnalyticsKit.framework/Versions/A/ServicesAnalyticsKit
+[698] 0x0000000009004000 /System/Library/PrivateFrameworks/JetAsset.framework/Versions/A/JetAsset
+[699] 0x0000000009004000 /System/Library/PrivateFrameworks/DeviceIdentity.framework/Versions/A/DeviceIdentity
+[700] 0x0000000009004000 /System/Library/PrivateFrameworks/AppleMediaServicesKitInternal.framework/Versions/A/AppleMediaServicesKitInternal
+[701] 0x0000000009004000 /System/Library/PrivateFrameworks/JetFoundation.framework/Versions/A/JetFoundation
+[702] 0x0000000009004000 /System/Library/PrivateFrameworks/ServicesAnalyticsCore.framework/Versions/A/ServicesAnalyticsCore
+[703] 0x0000000009004000 /System/Library/PrivateFrameworks/CoreRoutine.framework/Versions/A/CoreRoutine
+[704] 0x0000000009004000 /System/Library/PrivateFrameworks/PegasusAPI.framework/Versions/A/PegasusAPI
+[705] 0x0000000009004000 /System/Library/PrivateFrameworks/CoreRoutineDiagnostics.framework/Versions/A/CoreRoutineDiagnostics
+[706] 0x0000000009004000 /System/Library/PrivateFrameworks/JetPack.framework/Versions/A/JetPack
+[707] 0x0000000009004000 /System/Library/PrivateFrameworks/PegasusConfiguration.framework/Versions/A/PegasusConfiguration
+[708] 0x0000000009004000 /System/Library/PrivateFrameworks/RegulatoryDomain.framework/Versions/A/RegulatoryDomain
+[709] 0x0000000009004000 /System/Library/PrivateFrameworks/LocalStatusKit.framework/Versions/A/LocalStatusKit
+[710] 0x0000000009004000 /System/Library/PrivateFrameworks/EmailFoundation.framework/Versions/A/EmailFoundation
+[711] 0x0000000009004000 /usr/lib/libsharedcache.dylib
+[712] 0x0000000009004000 /usr/lib/objc/libobjcMsgSend1.dylib
+[713] 0x0000000009004000 /usr/lib/objc/libobjcMsgSend2.dylib
+[714] 0x0000000009004000 /usr/lib/objc/libobjcMsgSend4.dylib
+[715] 0x0000000009004000 /usr/lib/objc/libobjcMsgSend3.dylib
+[716] 0x0000000009004000 /usr/lib/objc/libobjcMsgSend5.dylib
+[717] 0x0000000009004000 /usr/lib/objc/libobjcMsgSend6.dylib
+[718] 0x0000000009004000 /usr/lib/objc/libobjcMsgSend7.dylib
+[719] 0x0000000009004000 /usr/lib/objc/libobjcMsgSend8.dylib
+[720] 0x0000000009004000 /usr/lib/objc/libobjcMsgSend9.dylib
+[721] 0x0000000009004000 /usr/lib/objc/libobjcMsgSend10.dylib
+[722] 0x0000000009004000 /usr/lib/objc/libobjcMsgSend11.dylib
+[723] 0x0000000009004000 /usr/lib/objc/libobjcMsgSend12.dylib
+[724] 0x0000000009004000 /usr/lib/objc/libobjcMsgSend13.dylib
+[725] 0x0000000009004000 /usr/lib/objc/libobjcMsgSend14.dylib
+[726] 0x0000000009004000 /usr/lib/objc/libobjcMsgSend15.dylib
+[727] 0x0000000009004000 /usr/lib/objc/libobjcMsgSend16.dylib
+[728] 0x0000000009004000 /usr/lib/objc/libobjcMsgSend17.dylib
+[729] 0x0000000009004000 /usr/lib/objc/libobjcMsgSend18.dylib
+[730] 0x0000000009004000 /usr/lib/objc/libobjcMsgSend19.dylib
+[731] 0x0000000009004000 /usr/lib/objc/libobjcMsgSend20.dylib
+[732] 0x0000000009004000 /usr/lib/objc/libobjcMsgSend21.dylib
+[733] 0x0000000009004000 /usr/lib/objc/libobjcMsgSend22.dylib
+[734] 0x0000000009004000 /usr/lib/objc/libobjcMsgSend23.dylib
+[735] 0x0000000009004000 /usr/lib/objc/libobjcMsgSend24.dylib
+[736] 0x0000000009004000 /usr/lib/objc/libobjcMsgSend25.dylib
+[737] 0x0000000009004000 /usr/lib/objc/libobjcMsgSend26.dylib
+[738] 0x0000000009004000 /usr/lib/objc/libobjcMsgSend29.dylib
+[739] 0x0000000009004000 /usr/lib/objc/libobjcMsgSend30.dylib
+[740] 0x0000000009004000 /usr/lib/objc/libobjcMsgSend31.dylib
+[741] 0x0000000009004000 /usr/lib/objc/libobjcMsgSend32.dylib
+[742] 0x0000000009004000 /usr/lib/objc/libobjcMsgSend27.dylib
+[743] 0x0000000009004000 /usr/lib/objc/libobjcMsgSend28.dylib
+[744] 0x0000000009004000 /usr/lib/objc/libobjcMsgSend33.dylib
+[745] 0x0000000009004000 /usr/lib/objc/libobjcMsgSend34.dylib

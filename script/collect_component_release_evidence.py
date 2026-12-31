@@ -38,7 +38,7 @@ def digest(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def check_xctest(xml_path: Path, *, original_tests: Path | None = None) -> tuple[dict, list[str]]:
+def check_xctest(xml_path: Path) -> tuple[dict, list[str]]:
     """Check the real selected identities, including same-line Swift attributes."""
     issues: list[str] = []
 
@@ -49,8 +49,7 @@ def check_xctest(xml_path: Path, *, original_tests: Path | None = None) -> tuple
     expected = set()
     for path in TEST_FILES:
         current_class = None
-        inputs = (ROOT / path if original_tests is None else original_tests / (Path(path).name + ".txt"))
-        for line in inputs.read_text().splitlines():
+        for line in (ROOT / path).read_text().splitlines():
             declaration = re.search(r"\bclass\s+(\w+)\s*:\s*XCTestCase", line)
             method = re.search(r"\bfunc\s+(test\w+)\(", line)
             if declaration:

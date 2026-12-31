@@ -64,4 +64,4 @@
 
 [StageReceiptSummary.json](Evidence/Build67-167527a/Mac/StageReceiptSummary.json) 汇总逐项原回执，但不新增任何验收通过。完整 xcresult 二进制、所有截图和大型原生格式输出没有在本次内存读取中重新作视觉/内容检查；这些限制与“没有实际运行过该步骤”不同。
 
-该次运行因八个测试方法失败而结束。后续修复的验证记录按各自提交保存。试用版本按[当前发布标准](ReleaseValidation.md)评估，不用历史成绩替代本次的实际试用判断。
+原运行整体仍 failure；八个失败方法、后续产品更改的 Darwin 回归、完整 358 项范围和真实物理 Mac 验收仍需按原任务标准推进。该证据补充只修改 Docs，不引入任何 Beta 范围或 physical Mac 豁免，也不触发新 CI。

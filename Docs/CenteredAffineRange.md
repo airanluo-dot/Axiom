@@ -68,27 +68,6 @@ and result bytes through the existing evidence emitter. The original 14
 conic-transform, 152 planar and 24 arc requests remain separate controls.
 No extra Mac job is started.
 
-
-## Integrated projection
-
-Before the fix on the combined product, nine of 156 selected tests failed.
-The two helpers each passed 7/12. The large, subnormal and negative centered
-circle requests failed, as did the large and subnormal stored circles.
-
-The expression engine retains both terms of the affine map through cancellation.
-The document engine lifts finite stored values to their exact dyadic rationals
-and composes the centered translation before invoking the existing kernel.
-Points, segment and vector endpoints, rays, angles and polygons round their final
-coordinates once. Circle radii use the entire squared scaled length, with the
-existing MPFR square-root projection. The arc constructor still verifies its
-exact similarity predicate. The implicit conic path consumes a rational offset
-in its homogeneous matrix. Stored inputs retain their approximate provenance.
-
-The shared expression convention for a zero dilation and the direct document
-rejection of a zero similarity remain distinct. A genuinely unrepresentable
-nonzero final component still raises an error. This does not change the public
-document format or claim a physically measured drawing at extreme coordinates.
-
 ## Additional conic bridge baseline
 
 The original 12 requests and all original test method bodies remain unchanged.
@@ -146,24 +125,27 @@ All 14 CLI and 14 MCP requests passed, as did the existing 14 conic-transform,
 XML contains 163 methods, one failure, zero errors and zero skips. Original
 bytes and source identity are preserved in `Docs/Evidence/CenteredAffine-Reused/`.
 
-## Signed-zero check on the combined source
+## Preserve the observed finite-Double zero sign
 
-On bd79740 both conic bridge requests already passed, including the final
-nonzero subnormal coefficient. The direct identity transform of a circle
-centered at negative zero returned positive zero. Exact rationals have no
-zero sign. When both products and the supplied translation are actual zeros,
-the projection now keeps the sign of their IEEE sum. Exact cancellation
-of nonzero terms still gives positive zero. A nonzero result that falls
-below the representable range remains an explicit error.
+The sole remaining failure is
+`CenteredConicRangeTests.testAffineZeroSignFromFiniteDoubleInputsIsPreserved`.
+The identical method passed on unchanged strict-0db product sources in the
+second baseline. With the reused implementation, center x changes from the
+original stored -0 bit pattern (9223372036854775808) to +0 (0). This is a real
+before/after regression, separate from any sign chosen for algebraic cancellation.
 
-The independent 098f99e matrix of tests includes the same negative-zero
-regression as the direct supplementary test on bd79740. The original
-GeometryDocument.swift in both commits has the same bytes. The integrated
-fix is [0f91bca](Evidence/Cloud-SignedGeometry70.json), which also preserves
-the sign of an actual zero circle radius. Its 166 selected methods include
-the original 163 plus mixed-sign, cancellation and zero-radius controls.
+The targeted correction keeps the exact GMP calculation and MPFR final projection.
+Only the public transform with original finite Double coefficients supplies a
+zero-sign source. After a successful checked projection, an axis whose three
+exact summands are all zero retains the original Double sum's zero sign. The
+centered and typed exact-offset routes do not supply this source. Nonzero-term
+cancellation, nonzero underflow errors, circles, arcs and homogeneous conic ratio
+checks continue through the unchanged exact path. No test body, fixture input,
+expected result or tolerance is changed. The correction is verified by the actual focused workflow below; native Mac
+acceptance remains pending.
 
-## Independent verification of the alternate implementation
+
+## Verified correction and integration handoff
 
 Product commit: `a8ab9458d3767d28b5675523c47a3b238ee83a05`.
 Completed workflow: [52982254076](https://github.com/airanluo-dot/Axiom/actions/runs/52982254076).
@@ -208,7 +190,83 @@ The complete focused selection used for this result is:
 swift test --parallel --filter 'CenteredDilationRangeTests|CenteredDilationDocumentRangeTests|CenteredConicRangeTests|AffineFinalProjectionTests|ConicTransformRangeTests|GeometryTests|ArcGeometryOperationTests' --xunit-output artifacts/centered-affine/tests.xml
 ```
 
-The three product files are identified in that run’s summary. The main
-integration keeps the matching zero-term rule from 0f91bca and also covers
-the sign of a zero radius. The current suite registers all 14 shared requests
-in script/run_reference_checks.py. Results for these two sources are separate.
+The final three product blobs are recorded in the after summary. Two are the
+unchanged concurrently verified implementation from 5a2; GeometryDocument adds
+only the observed stored-zero correction. No version, global coverage entry,
+release policy or other agent's source file is changed. The reference runner's
+global registration belongs to the main integration thread.
+
+The next unified native run must execute these same direct geometry methods
+and real bundled CLI/MCP requests on Apple Silicon. These Linux results verify
+the shared engine and direct document API; they do not establish a native UI
+or physical-device result and do not complete any of the original 358 final
+acceptance requirements.
+
+
+## Additional original zero-radius control
+
+A subsequent read-only comparison of bd797400 to external 0513a755 found three
+additional `AffineZeroOrientationTests` methods and preservation of a stored
+zero circle radius. Both other geometry source blobs are identical to the
+verified a8 product. The external `Cloud-SignedGeometry70.zip` was independently
+read and verified (140054 bytes, SHA-256
+`eb46d35f3918add7d679110654df78744633e663998f51678d9de7280936aa05`).
+Its original selected XML contains 166 unique methods with no failures, errors
+or skips. Those results belong to a separate bd797400 working tree, not to a8
+or to a future combined source.
+
+The three external methods are retained byte-for-byte. Before changing the
+product again, an independent baseline will execute those three methods with
+the a8 `Sources` tree unchanged. The prior successful 163-method CI and its
+raw originals remain intact. The baseline deliberately omits helper reruns
+already completed for that source; missing receipt members remain missing.
+
+The intended integration preserves the public-only zero-sign source of a8 and
+selects only the external circle-radius zero preservation. The package transform's
+explicit rational offset continues to replace its linear transform's tx and ty.
+No global version, coverage field, release policy or full native workflow is
+imported.
+
+The unchanged-product baseline completed as `ff4f4b10ce45bc81469f640b64260b26bb36672f`,
+[run 52984061740](https://github.com/airanluo-dot/Axiom/actions/runs/52984061740).
+It executed three methods: the original radius -0 became +0 at
+`AffineZeroOrientationTests.swift:43`; the two coordinate/cancellation methods
+passed. XML records one failure, no errors and no skips. Helper workflow steps
+were intentionally skipped, distinct from the zero XCTest skip count. The raw
+members, missing-member records and full log are preserved in
+`Docs/Evidence/CenteredAffine-ZeroRadius/Before/`. The executed Sources tree
+is exactly `ea58db83081de00a62e340e096d7c0e785386005`, identical to a8.
+
+The product correction now retains the validated original radius when
+`c.radius == 0`; every nonzero radius retains the existing exact squared norm
+and checked MPFR projection. The entire a8 coordinate projection and its
+public-only `preservingZeroSignsOf` source remain unchanged. The original
+three external methods and all existing 163 methods are selected together,
+and the unchanged 14-request interface fixture and existing conic/planar/arc
+controls return.
+
+The combined product `1b4c8bb964d8ac38d3b1f2ed728c207a8dba7fdf` passed
+[run 52984693791](https://github.com/airanluo-dot/Axiom/actions/runs/52984693791):
+166 distinct XCTest methods, no failures, errors or skips; all 14 fixed requests
+passed through each actual CLI/MCP. The original conic 14, planar 152 and arc
+24 requests plus 14 arc round trips also passed through each helper. All 11
+independent Fraction controls passed. Source fingerprint before and after each
+reference is `116aedd5ddf8314980e3dce4e2fcbfbc590ecbb560fa28c813ae6e980736803f`.
+The immutable Sources tree is `34de496e70b0b6f119c54cca65b9bd98dba45c0e`.
+
+Final raw originals are in `Docs/Evidence/CenteredAffine-ZeroRadius/After/`.
+The XML is 27275 bytes, SHA-256
+`ebc02acb56720c4e843aebd13035ca1dc907d3361601011005892ca78eb6a58b`.
+Every exported member was verified by complete frame, bytes and SHA-256 checks.
+All original 163 method identities and the three new unchanged external methods
+are present. The final GeometryDocument blob is
+`6c27da2e01b43a36872948600547c9d88cdecfbc`; the other two geometry product
+blobs remain unchanged. The earlier a8 success and the zero-radius baseline
+remain separately attributed; neither is relabeled as this combined run.
+
+This last verification is Linux x86_64 / Swift 6.2.4, with the dependency checks
+completed and an actual cache restoration recorded. It does not establish
+Darwin, native UI, physical-device or release acceptance. The same 14-request
+reference registration above applies unchanged; no new reference suite or
+request is added for the three Swift methods. The main integration thread will
+include this final source and its controls in the unified native batch.

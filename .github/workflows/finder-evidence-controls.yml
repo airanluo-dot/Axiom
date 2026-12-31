@@ -1,7 +1,7 @@
 name: Verify independent Finder evidence controls
 on:
   push:
-    branches: [codex/finder-ui-independent-20261231]
+    branches: [codex/finder-ui-independent-20261231, codex/native-finder-launch-20261231]
     paths:
       - Axiom.xcodeproj/**
       - Tests/AxiomFinderUITests/**
@@ -47,7 +47,7 @@ jobs:
         run: |
           set -o pipefail
           python3 script/test_native_finder_evidence.py --output artifacts/finder-evidence-controls/Results.json 2>&1 | tee artifacts/finder-evidence-controls/Tests.log
-      - name: Check the unchanged reference requirement identities
+      - name: Retain unchanged full-scope regression gate
         if: always()
         run: |
           set -o pipefail

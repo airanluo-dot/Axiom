@@ -80,6 +80,7 @@ SUITES = (
     'test_tone_reference.py',
     'test_natural_precision_reference.py',
     'test_conic_transform_reference.py',
+    'test_centered_affine_reference.py',
     'test_formula_insertion_boundary_reference.py',
     'test_drag_source_reference.py',
     'test_document_list_reference.py',
@@ -90,9 +91,8 @@ SUITES = (
     'test_complex_determinant_reference.py',
     'test_complex_matrix_inverse_reference.py',
     'test_complex_matrix_inverse_unified_reference.py',
-    'test_centered_affine_reference.py',
-    'test_conic_area_reference.py',
     'test_complex_matrix_rref_reference.py',
+    'test_conic_area_reference.py',
     'test_student_workflow.py',
 )
 

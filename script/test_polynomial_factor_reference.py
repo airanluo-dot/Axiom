@@ -126,14 +126,13 @@ def check(case, output, error):
     return issues, observed
 
 
-def invoke(binary, protocol, requests, *, observe=None):
+def invoke(binary, protocol, requests, *, on_record=None):
     if protocol == 'CLI':
         record = run([binary / 'axiom', 'serve'], ''.join(json.dumps(item['request']) + '\n' for item in requests))
-        if observe is not None:
-            observe(record)
+        if on_record is not None:
+            on_record(record)
         replies, issues = decoded_lines(record, protocol)
-        if len(replies) != len(requests):
-            raise ValueError(f'Incomplete CLI factor verification replies ({len(replies)}/{len(requests)}): {issues}')
+        if len(replies) != len(requests): raise ValueError('Incomplete CLI factor verification replies')
         return {item['id']: (reply, *unpack_cli(reply)) for item, reply in zip(requests, replies)}, record, issues
     messages = [{'jsonrpc': '2.0', 'id': 'initialize', 'method': 'initialize', 'params':
                  {'protocolVersion': PROTOCOL, 'capabilities': {}, 'clientInfo': {'name': 'axiom-factor-reference', 'version': '1'}}},
@@ -141,19 +140,12 @@ def invoke(binary, protocol, requests, *, observe=None):
     messages += [{'jsonrpc': '2.0', 'id': item['id'], 'method': 'tools/call',
                   'params': {'name': item['request']['operation'], 'arguments': item['request']['arguments']}} for item in requests]
     record = run([binary / 'axiom-mcp'], ''.join(json.dumps(item) + '\n' for item in messages))
-    if observe is not None:
-        observe(record)
+    if on_record is not None:
+        on_record(record)
     replies, issues = decoded_lines(record, protocol); by_id = {reply.get('id'): reply for reply in replies}
     if len(by_id) != len(requests) + 1 or len(replies) != len(by_id): raise ValueError('Incomplete or duplicate MCP replies')
     if by_id['initialize'].get('result', {}).get('protocolVersion') != PROTOCOL: raise ValueError('MCP protocol mismatch')
-    def scalar_result(item):
-        # The fixed conic suite declares the bare measurement type in
-        # expected.outputKind. Never infer a return type from the reply.
-        declared = item.get('expected')
-        return item.get('numericScalar') is True or (
-            isinstance(declared, dict) and declared.get('outputKind') == 'number')
-
-    return {item['id']: (by_id[item['id']], *unpack_mcp(by_id[item['id']], numeric_scalar=scalar_result(item)))
+    return {item['id']: (by_id[item['id']], *unpack_mcp(by_id[item['id']], numeric_scalar=item.get('numericScalar') is True))
             for item in requests}, record, issues
 
 

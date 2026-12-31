@@ -4,6 +4,7 @@ import base64
 import hashlib
 import math
 import os
+import re
 from pathlib import Path
 import stat
 from urllib.parse import urlsplit, unquote
@@ -24,7 +25,7 @@ REQUIRED_STEMS = (
     '05-reopened-axiom', '06-revealed-after-reopen',
 )
 ALLOWED_FILES = {'FinderUIResults.json'} | {
-    name + suffix for name in REQUIRED_STEMS + ('99-final-app-state',)
+    name + suffix for name in REQUIRED_STEMS + ('98-after-double-click-finder', '99-final-app-state',)
     for suffix in ('.png', '-accessibility.txt')
 }
 COMPLETED_STEPS = [
@@ -228,6 +229,46 @@ def click_target_identity(target, names):
             'The actual bound Finder target was not a visible matching file element')
     return tuple(target[key] for key in ('identifier', 'label', 'title')) + tuple(target['frame'])
 
+def validate_copied_file_url(selected, expected):
+    """Bind the original Copy URI to the native-resolved file, without resolving it in Python.
+
+    Darwin Finder may copy a file-reference URL rather than a path URL. Its
+    opaque reference is accepted only with a same-run native path/reference
+    round trip and the complete independent file identity and byte snapshot.
+    """
+    value = selected.get('fileURL')
+    require(isinstance(value, str) and selected.get('standardizedFileURL') == expected['fileURL'],
+            'Finder returned another standardized file URI')
+    parts = urlsplit(value)
+    require(parts.scheme == 'file' and parts.netloc == '' and not parts.query and not parts.fragment,
+            'Finder URI is not a local file URL')
+    encoded = value.encode('utf-8')
+    require(type(selected.get('copiedURLStringBytes')) is int and
+            selected['copiedURLStringBytes'] == len(encoded) and
+            selected.get('copiedURLStringSHA256') == sha256(encoded) and
+            selected.get('file') == expected['file'], 'Selected file identity or original bytes differ')
+    path_form = value == expected['fileURL'] and unquote(parts.path) == expected['documentPath']
+    if path_form and 'nativeURLResolution' not in selected:
+        # Preserve the original exact-path receipt contract. Historical failed
+        # reference receipts are never upgraded or given invented native fields.
+        return
+    resolution = selected.get('nativeURLResolution')
+    require(isinstance(resolution, dict) and resolution.get('method') == 'CFURLCreateFilePathURL' and
+            type(resolution.get('isFileReference')) is bool and
+            resolution.get('resolvedFileURL') == expected['fileURL'] and
+            resolution.get('file') == expected['file'],
+            'The copied URI has no exact native path and file-identity binding')
+    if path_form:
+        require(resolution['isFileReference'] is False,
+                'An exact path URI was misreported as a native file reference')
+    else:
+        require(re.fullmatch(r'file:///\.file/id=[0-9]+\.[0-9]+', value) is not None and
+                resolution['isFileReference'] is True and
+                resolution.get('roundTripMethod') == 'CFURLCreateFileReferenceURL' and
+                resolution.get('roundTripFileReferenceURL') == value,
+                'The copied reference differs from the native reference of the resolved input')
+
+
 def validate_success(receipt, expected, files):
     """Validate bindings; actual native completion is independently required."""
     require(isinstance(receipt, dict) and type(receipt.get('schemaVersion')) is int and receipt['schemaVersion'] == 1 and
@@ -295,16 +336,7 @@ def validate_success(receipt, expected, files):
                 type(selected.get('fileURLCount')) is int and selected['fileURLCount'] == 1 and
                 isinstance(selected.get('pasteboardTypes'), list) and
                 'public.file-url' in selected['pasteboardTypes'], 'Stale, ambiguous or non-file Finder pasteboard')
-        value = selected.get('fileURL')
-        require(isinstance(value, str) and value == expected['fileURL'] and
-                selected.get('standardizedFileURL') == expected['fileURL'], 'Finder returned another file URI')
-        parts = urlsplit(value)
-        require(parts.scheme == 'file' and parts.netloc == '' and not parts.query and not parts.fragment and
-                unquote(parts.path) == expected['documentPath'], 'Finder URI is not the exact local input path')
-        encoded = value.encode('utf-8')
-        require(selected.get('copiedURLStringBytes') == len(encoded) and
-                selected.get('copiedURLStringSHA256') == sha256(encoded) and
-                selected.get('file') == expected['file'], 'Selected file identity or original bytes differ')
+        validate_copied_file_url(selected, expected)
         require(nonnegative_number(selected.get('copyIssuedUptime')) and
                 nonnegative_number(selected.get('observedUptime')) and
                 selected['observedUptime'] >= selected['copyIssuedUptime'], 'Untimed Finder selection')

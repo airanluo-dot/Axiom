@@ -123,3 +123,13 @@ The checker continues to compare all numeric components exactly. An equation
 for an arbitrary rotation may not admit any exactly proportional binary64
 representation. The numerical backend keeps its established finite
 approximation in that case.
+
+## 严格集成保留的源提交历史
+
+- 原 before `7dcd27ce`：182 个 XCTest 中 12 失败；CLI/MCP 各 10/35。完整原件在 `Docs/Evidence/ConicArea/Before/`。
+- 首次产品 `728f8123` 的失败回执在 `FirstAfter/`：包括负比例变换的原理想面积与当时实际近似系数一 ULP 差异，以及 MCP 数值标量声明缺失。原断言、输入、原日志不删除。
+- `1f931083` / [run 52991532382](https://github.com/airanluo-dot/Axiom/actions/runs/52991532382) 的实际 Linux 结果为 191 XCTest、36 请求/接口、15 ABI、40 独立参考控制。它的原件及明确 oracle 修订保持原字节；它验证的是改进比例保真之前的真实存储合同。原完整说明归档为 `Docs/Evidence/ConicArea/BeforeRatioScaling.md`。
+- 并行 `feaca9d7` 记录了父 `16ba7eab` 工作区的比例保真改进。其完整归档 `Cloud-ExactAndRoundedEllipses73.zip` 为 37,500 字节，SHA256 `6df27daf26c3864dccd0d00d02d0608bbf18ba118942629d75118b45c39cf106`。根线程逐成员读取原 XML 和回执，核对 192 个唯一 XCTest、38/38 请求/接口、15 ABI 与 42 独立控制。源指纹为 `166d97c19d105931905140b2f8057d3227b95c35cb41fbe24d384b592f6ddfcb`；该本地工作区记录不能改称当前严格组合或 Mac 成绩。
+- 本次严格合并仅采用 `GeometryConic.projectedImage` 中检测比例变化并调用现有比例保真算法的分支。之前已验证的 `preservingZeroSignsOf` 参数及精确偏移来源保护保留，不恢复并行分支旧的坐标带符号零路径。原始 358 个要求、完整最终验收和发布门槛不变。
+
+当前组合源码、已移动安装包及离线 CLI/MCP 的实际成绩尚待下一完整 run。新的 38 项参考也加入已移动帮助程序检查，旧 36 项原件保留以支持复现。

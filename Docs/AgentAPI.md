@@ -51,12 +51,7 @@ solution plus nullspace basis when consistent. Matrix expression indices are
 one-based; JSON array positions and returned pivot/free column offsets are
 zero-based.
 
-For a complex inverse, determinant or reduced row echelon form, use a typed matrix expression.
-For example, `{"operation":"matrix","arguments":{"op":"inverse","expression":"matrix([[1,i],[i,1]])"}}`
-retains both components. The engine verifies its integer inverse products
-before projecting the answer. For a rectangular matrix, try
-`{"operation":"matrix","arguments":{"op":"rref","expression":"matrix([[1,i,2],[0,0,0]])"}}`.
-The result retains the imaginary entry. Read the [work and range limits](MatrixOperations.md).
+Nonreal complex matrices support determinant and inverse, including negative powers, through the same core used by bare MathEngine and installed workspace/API engines. Mixed exact real cells and the exact binary64 bits of approximate components are retained until the final checked projection; complex results keep approximate metadata. The inverse tolerance constrains the rounded-result residual, not exact rank. Singular, range, resource and convergence failures remain distinct. See [ComplexMatrixInverseUnification.md](ComplexMatrixInverseUnification.md) for backend budgets and source-bound evidence; these operations do not imply support for every complex decomposition.
 
 `matrix` with `op: "leastSquares"` accepts overdetermined or square real
 full-column-rank systems. Matrix and response scaling avoid intermediate

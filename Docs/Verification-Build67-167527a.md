@@ -1,16 +1,5 @@
 # Build 67 原始运行核验记录
 
-## 归档后补充
-
-[完整 Mac 复核记录](Evidence/Cloud-Native-167527a.json)已核对三份 Mac 原始 ZIP 的长度与 SHA-256。
-[保留的原件](Evidence/Cloud-Native-167527a.zip)含原生 XML、识别结果和学生 UI 附件。
-XML 给出 1,410 项 XCTest 中 8 个方法失败，135 项 Swift Testing 均通过。三份 Linux 原件
-已与 [原始压缩包](Evidence/Cloud-Portable-167527a.zip) 内的文件逐字节核对。
-下文保留独立日志复核时的观察和当时尚未取得的资料。当前发布条件见
-[Beta 1 试用标准](ReleaseValidation.md)，不以任何旧成绩认证新版本。
-
-## 早期独立日志复核
-
 本次运行 [52951897364](https://github.com/airanluo-dot/Axiom/actions/runs/52951897364) 已结束，整体 **failure**。Linux job [163943342659](https://github.com/airanluo-dot/Axiom/actions/runs/52951897364/job/163943342659) 为 success；Mac job [163943342003](https://github.com/airanluo-dot/Axiom/actions/runs/52951897364/job/163943342003) 为 failure。此前“Mac 仍在运行”的中途记录由本页更新，原始 API 快照保留。
 
 ## 源码与证据身份
@@ -83,4 +72,4 @@ Linux 的 [仓库原 ZIP](https://github.com/airanluo-dot/Axiom/blob/6f5ea70c63a
 
 后续云端 `829ca2c6d487a34510810de74d649a7f116d7e5d` 已改变列举契约：先按解析后的目录验证作用域，再以用户选择的目录名返回条目；`DirectoryListingRoot` 同时服务文档与目录列举。该产品更改及新增别名控制应保留，不能以旧的 realpath fixture 方案覆盖。本页只保存 Build 67 原失败，不声称新契约已通过 Darwin。
 
-本次保留原始失败和相应核验材料。[独立 Mac 复核](Verification-Build67-167527a-Mac.md)记录相同来源的文件摘要。发布要求请以[当前试用标准](ReleaseValidation.md)为准。
+本次仅提交原件和核验记录，Sources、版本、覆盖清单、工作流及发布门禁均未修改。原始 358 项完整范围、原生测试与真实实机验收仍是当前任务的发布条件；没有新增跳过范围或 physical Mac 的用户授权。当前运行仍失败，且真实实机及完整范围验收未完成；分发回执为 ad-hoc 签名、notarized=false。不打发布标签、不创建 Release、不以本记录认证安装包可发布。

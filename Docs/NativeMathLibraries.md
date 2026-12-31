@@ -11,7 +11,7 @@ mark the complete product or a physical Mac acceptance as finished.
 | GMP | 6.3.0; selected LGPL-3.0-or-later alternative | `BigInteger` immutable C handles call `mpz_add/sub/mul/tdiv_qr/gcd/pow_ui/sqrtrem`; exact rational normalization and arithmetic use these native integers | Axiom's public rational representation, decimal serialization, user-language semantics and resource diagnostics stay compatible |
 | MPFR | 4.2.2; LGPL-3.0-or-later | High-precision expression evaluation calls `mpfr_sqrt/exp/log/atan/asin/acos/sin/cos/sinh/cosh/tanh/asinh/acosh/atanh/const_pi`; subnormal normal tails also use directed `mpfr_erfc` with explicit per-value precision and directed rounding; hand-written elementary-function series were removed | Outward interval arithmetic, exact provenance, domain checking, lexical user-function scope, original definition sources, decimal tie-away rounding and adaptive precision stay in Axiom |
 | SymEngine | 0.16.1; MIT plus upstream BSD notices | `Polynomial.power` passes typed scalar rational coefficients to `URatPoly::from_vec` and `pow_upoly`, then returns exact normalized coefficients | Axiom's original expression parser, function binding, equation classifications, denominator restrictions and extraneous-root checks remain authoritative |
-| FLINT | 3.6.0; LGPL-3.0-or-later | The factor bridge supplies rational polynomial coefficients to `fmpq_poly`, calls `fmpz_poly_factor` on the canonical numerator, and returns exact content, primitive factors and multiplicities after exact multiplication back; the conic bridge calls exact squarefree/Sturm predicates, and the normal quantile bridge uses integrated Arb `arb_hypgeom_erfcinv` with outward final projection | Original variable selection, bindings, expression parsing and domain guards remain in Axiom; this QQ[x] backend does not supply all symbolic algebra |
+| FLINT | 3.6.0; LGPL-3.0-or-later | The factor bridge supplies rational polynomial coefficients to `fmpq_poly`, calls `fmpz_poly_factor` on the canonical numerator, and returns exact content, primitive factors and multiplicities after exact multiplication back; the conic bridge calls exact squarefree/Sturm predicates, and the normal quantile bridge uses integrated Arb `arb_hypgeom_erfcinv` with outward final projection; bounded Gaussian determinant/solve and rational-matrix inverse/product calls are verified against exact identities and final projected residuals | Original variable selection, bindings, expression parsing and domain guards remain in Axiom; this QQ[x] backend does not supply all symbolic algebra |
 | Apple Accelerate / LAPACK | macOS system framework selected by the actual SDK | Existing `DGEEV` general eigenpairs and `DGESVD` SVD/pseudoinverse integration is retained; default symmetric eigenpairs call `DSYEV`, and full-rank QR calls `DGEQRF`/`DORMQR`/`DTRTRS` | Portable Linux paths deliberately have narrower capabilities; a Linux test is not a LAPACK-on-macOS verification |
 
 The source URLs, exact SHA256 values and selected licenses are in
@@ -147,7 +147,7 @@ linked at Build58; the narrow integrated-Arb quantile calls are added at Build60
 
 The locked FLINT3.6.0 shared library is linked and supplies the verified rational-polynomial factor bridge. Build60 adds its existing squarefree/Sturm predicates for bounded exact conic resultants and the integrated Arb `erfcinv` function for normal quantiles. Per-call bounds must agree on one final binary64 rounding. See [FactoredConicIntersections.md](FactoredConicIntersections.md) and [NormalTailAccuracy.md](NormalTailAccuracy.md) for actual ABI/Swift/CLI/MCP receipts and remaining native acceptance.
 
-These narrow calls do not cover arbitrary complex ball arithmetic, all polynomial root isolation or a general CAS. Those remain separate implementation and acceptance work within this same first-Beta scope. The existing `build_native_math.py --check` receipt still names its two polynomial modules accurately. `test_native_flint_functions.py` separately runs the three newly used upstream test functions; neither receipt claims the entire FLINT/Arb suite.
+These narrow calls do not integrate arbitrary complex ball arithmetic, all polynomial root isolation or a general CAS. Bounded complex determinant and inverse operations now call FLINT's Gaussian `gr_mat_det_fflu` / `gr_mat_nonsingular_solve_den_fflu` and rational `fmpq_mat_inv` / `fmpq_mat_mul` paths, with exact verification and checked final projection; see [ComplexMatrixInverseUnification.md](ComplexMatrixInverseUnification.md). This does not integrate every FLINT matrix operation or complete complex decompositions. The existing `build_native_math.py --check` receipt still names its two polynomial modules accurately. `test_native_flint_functions.py` separately runs the three newly used upstream test functions; neither receipt claims the entire FLINT/Arb suite.
 
 SymEngine is not assumed to be a drop-in implementation of all requested
 integration, inequality solving, differential equations, assumptions and
@@ -311,31 +311,3 @@ The Python source compiles and repository checks pass on Linux. The relocated AR
 ## Circular functions, exact inputs and tails
 
 [Scientific functions](ScientificFunctions.md) describes the additional FLINT/Arb calls, exact argument handling, directed binary64 bounds and executable references. Run `python3 script/test_scientific_native.py` after `python3 script/test_native_math.py` against the actual shared verification library.
-
-
-## Gaussian integer matrices
-
-The pinned FLINT 3.6.0 dynamic library also supplies
-[`gr_mat_det_fflu` and `gr_mat_nonsingular_solve_den_fflu`](https://flintlib.org/doc/gr_mat.html)
-over the [Gaussian integer ring](https://flintlib.org/doc/fmpzi.html).
-`Sources/CNativeMath/GaussianMatrix.cpp` uses the same library and existing
-license and source archive. `script/test_native_math.py` resolves both live
-symbols to that installation, checks malformed data and limits, compares
-determinants with closed forms and multiplies both inverse products with
-independent integer arithmetic. See [matrix operations](MatrixOperations.md)
-for denominator clearing and the binary64 interface contract.
-
-For exceptional coefficient sizes and residual checks, the same FLINT
-library supplies `fmpq_mat_inv` and `fmpq_mat_mul`. See the
-[block representation](ComplexMatrixInverse.md). The direct checker
-`python3 script/test_complex_matrix_inverse_native.py` compares 42
-numeric and failure controls and verifies loaded library paths and hashes.
-
-For rectangular complex row reduction, the same pinned FLINT library
-provides `gr_mat_rref_den_fflu`. Its native result is checked for canonical
-pivot structure and exact reconstruction. Run
-`python3 script/test_complex_matrix_rref_native.py` and
-`python3 script/test_complex_matrix_rref_reference.py` after building the
-two helpers. The conic area operation uses Arb to enclose π times a
-square root in one final projection. Run `python3 script/test_conic_area_native.py`
-and `python3 script/test_conic_area_reference.py` for that boundary.

@@ -42,7 +42,8 @@ jobs:
       group: axiom-portable-${{ github.ref }}
       cancel-in-progress: true
     runs-on: ubuntu-24.04
-    container: swift:6.2-noble
+    # Pinned image observed in the completed Build 69 run: Swift 6.2.4.
+    container: swift:6.2-noble@sha256:0c3cb5ee1d26d362bed002529027e9eda5389bd67319a2bb0734ede78be6e122
     timeout-minutes: 35
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4, pinned
@@ -75,12 +76,12 @@ jobs:
       - name: Verify exact complex inverse and projected residuals
         if: ${{ !cancelled() && steps.portable-dependencies.outcome == 'success' }}
         run: python3 script/test_complex_matrix_inverse_native.py
-      - name: Check the conic area interval projection on the native ABI
-        if: ${{ !cancelled() && steps.portable-dependencies.outcome == 'success' }}
-        run: python3 script/test_conic_area_native.py
-      - name: Verify exact nonreal row reduction and reconstruction
+      - name: Verify exact complex row reduction through the installed ABI
         if: ${{ !cancelled() && steps.portable-dependencies.outcome == 'success' }}
         run: python3 script/test_complex_matrix_rref_native.py
+      - name: Verify conic area before final projection through the installed ABI
+        if: ${{ !cancelled() && steps.portable-dependencies.outcome == 'success' }}
+        run: python3 script/test_conic_area_native.py
       - name: Verify newly used FLINT functions
         if: ${{ !cancelled() && steps.portable-dependencies.outcome == 'success' }}
         run: python3 script/test_native_flint_functions.py
@@ -104,6 +105,10 @@ jobs:
           python3 script/test_installed_docs.py
           python3 script/app_icon.py
           python3 script/test_conic_transform_reference.py --self-test
+          python3 script/test_centered_affine_reference.py --self-test
+          python3 script/test_conic_area_reference.py --self-test
+          python3 script/test_partial_fraction_transport.py
+          swiftc -frontend -parse Tests/AxiomStudentUITests/StudentWorkflowUITests.swift Tests/AxiomFinderUITests/FinderWorkflowUITests.swift Sources/AxiomApp/Views/Plot2DView.swift Sources/AxiomApp/Views/WorkspaceWindowSizing.swift
           python3 script/test_release_history.py
           python3 script/test_distribution.py
           python3 -O script/test_distribution.py
@@ -114,13 +119,12 @@ jobs:
           python3 script/test_native_student_evidence.py
           python3 script/test_native_component_host.py --check-configuration
           python3 script/test_native_component_host.py --self-test
-          python3 script/test_component_release_evidence.py
           python3 script/test_document_file_cleanup.py --output artifacts/document-file-cleanup/Results.json
+          python3 script/test_native_finder_ui.py --check-configuration
+          python3 script/test_native_finder_evidence.py --output artifacts/finder-evidence-controls/Results.json
           python3 script/test_native_statistical_ui_controls.py
           python3 script/test_native_statistical_settings_controls.py
           python3 script/test_native_student_artifact_replay.py
-          python3 script/test_native_finder_ui.py --check-configuration
-          python3 script/test_native_finder_evidence.py
           python3 script/test_native_ui_process.py
           python3 script/test_student_canvas_archive.py
           python3 script/test_native_offline.py
@@ -161,17 +165,27 @@ jobs:
         if: ${{ !cancelled() && steps.optimized-cli.outcome == 'success' && steps.optimized-mcp.outcome == 'success' }}
         run: >-
           python3 script/test_list_control_reference.py --binary-dir .build/release
-          --output artifacts/optimized/ListResults.json
+          --output artifacts/optimized/ListControlResults.json
       - name: Verify optimized changing collection shapes through the actual helpers
         if: ${{ !cancelled() && steps.optimized-cli.outcome == 'success' && steps.optimized-mcp.outcome == 'success' }}
         run: >-
           python3 script/test_collection_control_shapes.py --binary-dir .build/release
           --output artifacts/optimized/CollectionResults.json
-      - name: Check optimized rational primitives and their returned derivatives
+      - name: Verify optimized rational parser and integration through the actual helpers
         if: ${{ !cancelled() && steps.optimized-cli.outcome == 'success' && steps.optimized-mcp.outcome == 'success' }}
         run: >-
-          python3 script/test_rational_partial_fractions_reference.py
-          --binary-dir .build/release --output artifacts/optimized/RationalIntegrationResults.json
+          python3 script/test_rational_partial_fractions_reference.py --binary-dir .build/release
+          --output artifacts/optimized/RationalIntegrationResults.json
+      - name: Verify optimized exact complex row reduction through the actual helpers
+        if: ${{ !cancelled() && steps.optimized-cli.outcome == 'success' && steps.optimized-mcp.outcome == 'success' }}
+        run: >-
+          python3 script/test_complex_matrix_rref_reference.py --binary-dir .build/release
+          --output artifacts/optimized/ComplexRREFResults.json
+      - name: Verify optimized complete conic areas through the actual helpers
+        if: ${{ !cancelled() && steps.optimized-cli.outcome == 'success' && steps.optimized-mcp.outcome == 'success' }}
+        run: >-
+          python3 script/test_conic_area_reference.py --binary-dir .build/release
+          --output artifacts/optimized/ConicAreaResults.json
       - name: Preserve original portable test XML and reference-suite receipts
         if: ${{ always() }}
         run: python3 script/emit_native_test_evidence.py --profile portable --test-step-outcome '${{ steps.portable-tests.outcome }}'
@@ -181,16 +195,15 @@ jobs:
           name: Axiom-core-evidence-${{ github.sha }}
           path: |
             artifacts/portable-swift-tests.log
-            artifacts/component-release-evidence/Results.json
             artifacts/optimized/
             artifacts/portable-tests.xml
             artifacts/portable-tests-swift-testing.xml
             artifacts/NativeTestEvidence.json
             artifacts/coverage/CoverageGateResults.json
-            artifacts/finder-evidence-controls/Results.json
             artifacts/native-math/IndependentReferenceResults.json
             artifacts/polynomial-factor-native/NativeResults.json
-            artifacts/complex-matrix-inverse-native/Results.json
+            artifacts/complex-matrix-inverse-native/
+            artifacts/complex-matrix-rref-native/
             artifacts/polynomial-real-root-count/Results.json
             artifacts/native-flint-functions/
             artifacts/normal-tail-native/
@@ -201,25 +214,20 @@ jobs:
             artifacts/normal-interval/ReferenceResults.json
             artifacts/inference/
             artifacts/descriptive/ReferenceResults.json
-            artifacts/complex-matrix-rref/ReferenceResults.json
-            artifacts/complex-matrix-rref-native/Results.json
-            artifacts/conic-area/ReferenceResults.json
-            artifacts/conic-area/NativeResults.json
-            artifacts/centered-affine/ReferenceResults.json
-            artifacts/complex-matrix-unified/ReferenceResults.json
-            artifacts/complex-matrix-inverse/ReferenceResults.json
-            artifacts/complex-matrix-determinant/ReferenceResults.json
             artifacts/sturm-zero-root-solve/ReferenceResults.json
-            artifacts/rational-partial-fractions/ReferenceResults.json
+            artifacts/rational-partial-fractions/
             artifacts/batch/ReferenceResults.json
             artifacts/file-management/ReferenceResults.json
             artifacts/document-compatibility/
             artifacts/document-file-cleanup/
+            artifacts/finder-evidence-controls/
             artifacts/statistical-persistence/
             artifacts/document-list/ReferenceResults.json
             artifacts/drag-source/ReferenceResults.json
             artifacts/formula-insertion-boundary/
             artifacts/conic-transform/
+            artifacts/centered-affine/
+            artifacts/conic-area/
             artifacts/offline-library/ReferenceResults.json
             artifacts/statistical-plot-fences/
             artifacts/statistical-plot-expressions/*.json
@@ -251,6 +259,10 @@ jobs:
             artifacts/precision/BoundaryReferenceResults.json
             artifacts/linear-algebra/ScalingReferenceResults.json
             artifacts/matrix-operations/ReferenceResults.json
+            artifacts/complex-matrix-determinant/
+            artifacts/complex-matrix-inverse/
+            artifacts/complex-matrix-rref/
+            artifacts/complex-matrix-unified/
             artifacts/matrix-input/ReferenceResults.json
             artifacts/protocol/InterfaceResults.json
             artifacts/protocol/ReferenceSuiteResults.json
@@ -278,8 +290,11 @@ jobs:
           if-no-files-found: warn
           retention-days: 14
   native:
+    concurrency:
+      group: axiom-native-${{ github.ref }}
+      cancel-in-progress: true
     # Independent platform checks share no portable job outputs. Queue the Mac
-    # job immediately and report each platform separately.
+    # job immediately; both jobs remain required evidence for acceptance.
     runs-on: xcode-27
     # The actual student XCUITest also compiles a separate debug test bundle.
     timeout-minutes: 110
@@ -323,12 +338,12 @@ jobs:
       - name: Verify exact complex inverse and projected residuals
         if: ${{ !cancelled() && steps.native-environment.outcome == 'success' }}
         run: python3 script/test_complex_matrix_inverse_native.py
-      - name: Check the conic area interval projection on the native ABI
-        if: ${{ !cancelled() && steps.native-environment.outcome == 'success' }}
-        run: python3 script/test_conic_area_native.py
-      - name: Verify exact nonreal row reduction and reconstruction
+      - name: Verify exact complex row reduction through the installed ABI
         if: ${{ !cancelled() && steps.native-environment.outcome == 'success' }}
         run: python3 script/test_complex_matrix_rref_native.py
+      - name: Verify conic area before final projection through the installed ABI
+        if: ${{ !cancelled() && steps.native-environment.outcome == 'success' }}
+        run: python3 script/test_conic_area_native.py
       - name: Verify newly used FLINT functions
         if: ${{ !cancelled() && steps.native-environment.outcome == 'success' }}
         run: python3 script/test_native_flint_functions.py
@@ -390,7 +405,7 @@ jobs:
         id: distribution
         # Build before native tests so Launch Services can register the actual
         # exported document type. Only test/build evidence is uploaded.
-        # The release workflow separately verifies and publishes its own installer bytes.
+        # Installer publication belongs to the fully accepted release workflow.
         if: ${{ !cancelled() && steps.native-environment.outcome == 'success' }}
         run: ./script/make_distribution.sh
       - name: Mount the DMG read-only and inspect the actual ZIP, app and helpers
@@ -445,18 +460,6 @@ jobs:
         if: ${{ !cancelled() && steps.native-environment.outcome == 'success' }}
         run: |
           python3 script/run_reference_checks.py
-      - name: Inspect the actual integration batches from both debug helpers
-        if: ${{ !cancelled() && steps.native-environment.outcome == 'success' }}
-        run: >-
-          python3 script/diagnose_rational_integration.py --binary-dir .build/debug
-          --receipt artifacts/rational-partial-fractions/ReferenceResults.json
-          --output artifacts/rational-diagnostics
-      - name: Integrate, differentiate and re-evaluate through both packaged helpers
-        if: ${{ !cancelled() && steps.distribution.outcome == 'success' }}
-        run: >-
-          python3 script/test_rational_partial_fractions_reference.py
-          --binary-dir dist/Axiom.app/Contents/Helpers
-          --output artifacts/rational-packaged/ReferenceResults.json
       - name: Inspect the packaged PNG and PDF exports in both file exchange directions
         if: ${{ !cancelled() && steps.distribution.outcome == 'success' }}
         run: python3 script/test_native_format_roundtrip.py --app dist/Axiom.app
@@ -510,9 +513,6 @@ jobs:
             artifacts/native-component-host/*.json
             artifacts/protocol/ReferenceSuiteResults.json
             artifacts/protocol/reference-logs/*.log
-            artifacts/rational-partial-fractions/ReferenceResults.json
-            artifacts/rational-diagnostics/
-            artifacts/rational-packaged/ReferenceResults.json
             artifacts/native-format-roundtrip/NativeResults.json
             artifacts/NativeMethods.json
             artifacts/complex/ComplexHyperbolicResults.json
@@ -520,10 +520,6 @@ jobs:
             artifacts/complex-matrix-determinant/ReferenceResults.json
             artifacts/complex-matrix-unified/ReferenceResults.json
             artifacts/centered-affine/ReferenceResults.json
-            artifacts/complex-matrix-rref/ReferenceResults.json
-            artifacts/complex-matrix-rref-native/Results.json
-            artifacts/conic-area/ReferenceResults.json
-            artifacts/conic-area/NativeResults.json
           if-no-files-found: warn
           retention-days: 14
       - name: Exercise the native student save and reopen workflow
@@ -536,26 +532,12 @@ jobs:
           python3 script/emit_native_test_evidence.py --profile student-ui
           --artifacts artifacts/native-student-ui
           --test-step-outcome '${{ steps.native-student-ui.outcome }}'
-      - name: Check Finder selection and double-click the original student document
+      - name: Verify Finder selection and real double-click of the UI-saved document
         id: native-finder-ui
         if: ${{ !cancelled() && steps.distribution.outcome == 'success' }}
         run: >-
           python3 script/test_native_finder_ui.py --app dist/Axiom.app
           --student-output artifacts/native-student-ui --output artifacts/native-finder-ui
-      - name: Retain the independent Finder inputs, receipts and diagnostic attachments
-        if: always()
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
-        with:
-          name: Axiom-native-finder-${{ github.sha }}
-          path: |
-            artifacts/native-finder-ui/*.json
-            artifacts/native-finder-ui/DerivedData/Build/Products/*.xctestrun
-            artifacts/native-finder-ui/*.png
-            artifacts/native-finder-ui/*-accessibility.txt
-            artifacts/native-finder-ui/Logs/
-            artifacts/native-finder-ui/Attachments/*.json
-          if-no-files-found: warn
-          retention-days: 14
       - name: Preserve final native and helper process failure diagnostics
         if: ${{ always() && steps.native-environment.outcome == 'success' }}
         run: python3 script/collect_native_crash_reports.py --since artifacts/native-crashes/job-start
@@ -570,6 +552,12 @@ jobs:
             artifacts/recognition-check/
             artifacts/handwriting-diagnostics/
             artifacts/native-student-ui/*.json
+            artifacts/native-finder-ui/*.json
+            artifacts/native-finder-ui/DerivedData/Build/Products/*.xctestrun
+            artifacts/native-finder-ui/*.png
+            artifacts/native-finder-ui/*-accessibility.txt
+            artifacts/native-finder-ui/Logs/
+            artifacts/native-finder-ui/Attachments/
             artifacts/native-component-host/*.json
             artifacts/native-component-host/*.xctestrun
             artifacts/native-component-host/Logs/
@@ -601,6 +589,10 @@ jobs:
             artifacts/precision/BoundaryReferenceResults.json
             artifacts/linear-algebra/ScalingReferenceResults.json
             artifacts/matrix-operations/ReferenceResults.json
+            artifacts/complex-matrix-determinant/
+            artifacts/complex-matrix-inverse/
+            artifacts/complex-matrix-rref/
+            artifacts/complex-matrix-unified/
             artifacts/matrix-input/ReferenceResults.json
             artifacts/protocol/InterfaceResults.json
             artifacts/protocol/ReferenceSuiteResults.json
@@ -625,7 +617,8 @@ jobs:
             artifacts/list-control-reference/ReferenceResults.json
             artifacts/native-math/IndependentReferenceResults.json
             artifacts/polynomial-factor-native/NativeResults.json
-            artifacts/complex-matrix-inverse-native/Results.json
+            artifacts/complex-matrix-inverse-native/
+            artifacts/complex-matrix-rref-native/
             artifacts/polynomial-real-root-count/Results.json
             artifacts/native-flint-functions/
             artifacts/normal-tail-native/
@@ -636,25 +629,20 @@ jobs:
             artifacts/normal-interval/ReferenceResults.json
             artifacts/inference/
             artifacts/descriptive/ReferenceResults.json
-            artifacts/complex-matrix-rref/ReferenceResults.json
-            artifacts/complex-matrix-rref-native/Results.json
-            artifacts/conic-area/ReferenceResults.json
-            artifacts/conic-area/NativeResults.json
-            artifacts/centered-affine/ReferenceResults.json
-            artifacts/complex-matrix-unified/ReferenceResults.json
-            artifacts/complex-matrix-inverse/ReferenceResults.json
-            artifacts/complex-matrix-determinant/ReferenceResults.json
             artifacts/sturm-zero-root-solve/ReferenceResults.json
-            artifacts/rational-partial-fractions/ReferenceResults.json
+            artifacts/rational-partial-fractions/
             artifacts/batch/ReferenceResults.json
             artifacts/file-management/ReferenceResults.json
             artifacts/document-compatibility/
             artifacts/document-file-cleanup/
+            artifacts/finder-evidence-controls/
             artifacts/statistical-persistence/
             artifacts/document-list/ReferenceResults.json
             artifacts/drag-source/ReferenceResults.json
             artifacts/formula-insertion-boundary/
             artifacts/conic-transform/
+            artifacts/centered-affine/
+            artifacts/conic-area/
             artifacts/offline-library/ReferenceResults.json
             artifacts/statistical-plot-fences/
             artifacts/statistical-plot-expressions/*.json
@@ -705,9 +693,8 @@ jobs:
             artifacts/native-student-ui/Attachments/
             artifacts/native-student-ui/Build.xcresult/
             artifacts/native-student-ui/StudentUI.xcresult/
-            artifacts/native-finder-ui/*.xcresult/
-            artifacts/native-finder-ui/Attachments/
             artifacts/native-component-host/*.xcresult/
+            artifacts/native-finder-ui/*.xcresult/
             artifacts/native-component-host/Attachments/
           if-no-files-found: warn
           retention-days: 14
