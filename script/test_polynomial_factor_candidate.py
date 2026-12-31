@@ -17,8 +17,8 @@ import time
 
 ROOT = Path(__file__).resolve().parent.parent
 FIXTURE = ROOT / 'Tests/Fixtures/polynomial-factor-reference.json'
-SOURCE = ROOT / 'script/native/polynomial_factor_candidate.cpp'
-HEADER = ROOT / 'script/native/AxiomPolynomialFactorCandidate.h'
+SOURCE = ROOT / 'Sources/CNativeMath/PolynomialFactorization.cpp'
+HEADER = ROOT / 'Sources/CNativeMath/include/AxiomPolynomialFactorization.h'
 
 
 def digest(path):

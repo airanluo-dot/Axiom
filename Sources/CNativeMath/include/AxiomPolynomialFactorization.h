@@ -1,5 +1,5 @@
-#ifndef AXIOM_POLYNOMIAL_FACTOR_CANDIDATE_H
-#define AXIOM_POLYNOMIAL_FACTOR_CANDIDATE_H
+#ifndef AXIOM_POLYNOMIAL_FACTORIZATION_H
+#define AXIOM_POLYNOMIAL_FACTORIZATION_H
 #include "AxiomNativeStatus.h"
 #ifdef __cplusplus
 extern "C" {
@@ -7,8 +7,7 @@ extern "C" {
 
 const char *axiom_polynomial_factor_backend_version(void) AXIOM_NATIVE_NOEXCEPT;
 
-/* An isolated candidate ABI, not part of the installed application yet.
- * Input is ascending scalar rational coefficients separated by ';'. Variables,
+/* Input is ascending scalar rational coefficients separated by ';'. Variables,
  * source expressions and domain restrictions never enter the external library.
  * Output is a canonical rational content on the first line, followed by zero
  * or more lines 'multiplicity|c0;c1;...'. Each factor has integral coefficients,

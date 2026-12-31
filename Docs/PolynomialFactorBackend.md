@@ -1,18 +1,20 @@
-# CAS-003: isolated native rational-polynomial factorization
+# CAS-003: native rational-polynomial factorization checkpoints
 
-This checkpoint evaluates and executes a mature QQ[x] backend. It does not
-change the installed Axiom engine, its dependency cache, package manifest,
-version, coverage states or release gate. All original 358 requirements remain.
-The current product gap is ordinary univariate rational-polynomial
-factorization, not integer factorization or any cryptographic task.
+The first checkpoint evaluates and executes a mature QQ[x] backend in isolation.
+A separate source checkpoint prepares its product call path and focused tests;
+that path has not yet been compiled as Axiom or validated through new CLI/MCP
+binaries. Neither checkpoint changes the active dependency cache, package
+manifest, version, coverage states or release gate. All original 358 requirements
+remain. This work concerns ordinary univariate rational-polynomial factorization,
+not integer factorization or any cryptographic task.
 
 ## Existing implementation and retained failure
 
-`MathEngine.factor` in `Sources/AxiomMath/Polynomial.swift` currently extracts
-rational linear roots with a bounded search and returns the remaining polynomial
-unchanged. The successful responses to `factor(x^4+4)` and
+Before this change, `MathEngine.factor` in `Sources/AxiomMath/Polynomial.swift`
+extracts rational linear roots with a bounded search and returns the remaining
+polynomial unchanged. The successful responses to `factor(x^4+4)` and
 `factor(x^4+5*x^2+4)` are preserved verbatim in
-`Evidence/MathBackendScopeAudit-Build 55.json`, with the actual executable hashes
+`Evidence/MathBackendScopeAudit-Build55.json`, with the actual executable hashes
 and reported Build 55. Those expressions are equal to the inputs, but they leave
 the rational quadratic factors undiscovered:
 
@@ -64,9 +66,11 @@ existing expansion library, so direct FLINT calls keep that proven path intact.
 
 ## Actual independent checkpoint
 
-The candidate lives in `script/native/` and is compiled separately by
-`script/test_polynomial_factor_candidate.py`. It is not under the product's
-`Sources/` tree. The local Linux x86_64 build used GCC 14.2, a shared FLINT library,
+The first checkpoint's candidate lives in `script/native/` and is compiled
+separately by `script/test_polynomial_factor_candidate.py`. The subsequent
+product source checkpoint moves the same ABI into `Sources/CNativeMath/`; the
+verifier continues to compile only that C++ bridge against the isolated library.
+The local Linux x86_64 build used GCC 14.2, a shared FLINT library,
 thread-local/reentrant support, and the existing read-only GMP/MPFR libraries.
 It disabled direct GMP-internal calls. The build and tests did not invoke Swift.
 
@@ -131,27 +135,61 @@ Xcode 27. The script supplies `-arch arm64 -mmacosx-version-min=27.0`; it must b
 executed there, followed by actual loaded-library, packaging and relocation
 tests. Linux outputs do not establish any Darwin or real-machine result.
 
-## Product integration still required
+## Prepared product source and remaining integration
 
-The subsequent product change should move this typed ABI into `CNativeMath`,
-map it through `NativePolynomial`, and replace only the public factor method's
-bounded rational-root loop. The solver's rational-root helper and its verified
-learning traces need not change. Axiom must continue to parse the original
-expression, resolve the selected canonical variable and exact bindings, and
-retain the original `algebraicDomainRestrictions` guards. Only typed rational
-coefficients enter FLINT; no variable names, user-function bodies or source
-expressions enter an external parser. Constant input handling remains in Axiom.
+The separate product source change moves the ABI into
+`CNativeMath/PolynomialFactorization.cpp`, exports it through the module map,
+decodes its typed result in `NativePolynomial`, and replaces only the public
+factor method's bounded rational-root loop. The solver's rational-root helper
+and its verified learning traces remain unchanged. Axiom still parses the
+original expression, resolves the selected canonical variable and exact
+bindings, and retains the original `algebraicDomainRestrictions` guards. Only
+typed rational coefficients enter FLINT; no variable names, user-function
+bodies or source expressions enter an external parser. Zero and constant
+handling retain the original early return in Axiom.
 
-Integration must then add FLINT to the ordinary native lock/build receipt,
-add `flint` to the CNativeMath linker settings and native ABI verifier, and
-include its shared library, source archive and license files in the bundle.
-The existing LGPL replacement/source-distribution instructions need to name it.
-Actual `capabilities.nativeMath` should report the additional factor backend
-without mislabeling SymEngine expansion as FLINT. The bundle verifier must prove
-the new dependency is relocated and actually used by CLI/MCP after moving the
-app. `Package.swift`, the active cache and packaging scripts are intentionally
-unchanged in this isolated checkpoint, coordinated with the ongoing handwriting
-repair.
+`NativePolynomialFactorTests` contains five focused methods for real factor
+structure, rational content/multiplicity, exact large coefficients, selected
+Unicode variables/bindings, original domain exclusions, constants and the limits
+of the displayed learning steps. They are prepared but not executed in this
+agent's worktree. `LearningAlgebra.explainFactor` keeps its existing rational-root
+and synthetic-division steps, while its note accurately distinguishes those
+displayed steps from the final native factorization. This does not claim a
+complete new teaching derivation for the backend's quadratic/higher factors.
+
+`script/test_polynomial_factor_reference.py` invokes actual factor and parse
+operations through both CLI and MCP for 21 fixed cases. It checks primitive
+factor structure, complete exact coefficient products, serialized expression
+round trips, the selected Unicode variable, and actual evaluator behavior at
+two excluded and two permitted domain points. The retained Build 55 executables
+give **CLI10/21 and MCP10/21**, with no protocol/source-verification issues. The
+11 failures retain an unfactored or incompletely factored polynomial; their
+returned expressions remain mathematically equal to the inputs. Original
+domain exclusions and permitted values passed. The original two requests are
+preserved exactly. This is a before-fix baseline, not a result for the new Swift
+call path. The complete transcript is retained losslessly in
+`Evidence/PolynomialFactorProduct-Build55-Before.json.gz`, with a small companion
+summary containing the actual binary hashes and original two responses.
+
+The root integration must add the pinned FLINT entry to
+`ThirdParty/native-math.lock.json`, add its configure/build branch and checks to
+`script/build_native_math.py`, and add `flint` to `Package.swift` and the link
+command in `script/test_native_math.py`. The existing SymEngine build can keep
+`WITH_FLINT=OFF`: the new bridge directly uses FLINT without changing the
+verified expansion backend. `NativeMathBackendInfo` adds
+`polynomialFactorLibrary`/`polynomialFactorVersion` runtime queries and preserves
+the original SymEngine `polynomialLibrary`/`polynomialVersion` fields.
+
+The generic lock-driven `script/bundle_native_math.py` must include the new
+shared library and matching source archive; its LGPL instructions in
+`ThirdParty/NativeMathDistribution.md` need to name FLINT. Extend the explicit
+math-library checks and actual factor request in `script/test_native_bundle.py`
+to prove FLINT is relocated and used by the packaged CLI/MCP after moving the
+app. Do not copy this Linux-built library into a Mac bundle. `Package.swift`,
+the active cache and all ordinary build/packaging scripts remain intentionally
+unchanged here so this work does not alter the frozen Build 57 handwriting and
+numerical checkpoint. The prepared product source commit must be integrated
+together with those dependency/link changes before a Swift build can succeed.
 
 Before CAS-003 can be credited with product evidence, run focused Swift tests
 for variable/domain semantics and exact factor structure, actual CLI/MCP fixed
@@ -159,3 +197,14 @@ references including the original two inputs, the full required engine tests,
 and the source-specific Darwin bundle checks. Multivariate, nonrational,
 transcendental or arbitrary complex symbolic factorization is outside this
 ordinary QQ[x] backend claim and remains in the complete product scope.
+
+After root has completed the dependency/link integration, the focused commands
+are:
+
+```bash
+swift test --filter NativePolynomialFactorTests
+python3 script/test_polynomial_factor_reference.py
+```
+
+These do not replace `build_native_math.py --check`, `verify_swiftmath.py`, the
+required complete shared test/interface suite, or actual ARM64 bundle checks.

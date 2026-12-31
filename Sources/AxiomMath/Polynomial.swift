@@ -165,21 +165,22 @@ extension MathEngine {
         }
     }
 
-    /// Factors over the rationals, preserving any irreducible remainder exactly.
-    /// Rational-root search is bounded to coefficients with magnitude <= 1e6.
+    /// Factors a univariate rational polynomial using the native FLINT backend.
+    /// The original variable bindings and domain restrictions remain Axiom's.
     public func factor(_ source: String, variable rawVariable: String = "x") throws -> MathExpression {
         let variable = Self.canonicalIdentifier(rawVariable)
         let expression = try parse(source)
-        guard var polynomial = try polynomial(expression, variable: variable) else { throw MathError.unsupported("Rational polynomial factorization requires a polynomial in \(variable)") }
+        guard let polynomial = try polynomial(expression, variable: variable) else { throw MathError.unsupported("Rational polynomial factorization requires a polynomial in \(variable)") }
         if polynomial.degree == 0 { return expression }
+        let factorization = try NativePolynomial.factor(polynomial.coefficients)
         var factors: [MathExpression] = []
-        while polynomial.degree > 0 {
-            guard let root = try rationalRoot(polynomial) else { break }
-            factors.append(root.isZero ? .symbol(variable) : .binary("-", .symbol(variable), .number(root)))
-            polynomial = polynomial.dividedByLinearRoot(root)
+        if factorization.content != 1 { factors.append(.number(factorization.content)) }
+        for factor in factorization.factors {
+            let expression = Polynomial(factor.coefficients).expression(variable: variable)
+            factors.append(factor.multiplicity == 1 ? expression
+                           : .binary("^", expression, .number(Rational(Int64(factor.multiplicity)))))
         }
-        if polynomial.degree > 0 || polynomial.coefficients[0] != 1 { factors.append(polynomial.expression(variable: variable)) }
-        guard let first = factors.first else { return expression }
+        guard let first = factors.first else { throw MathError.nonConvergence("Native factorization returned no nonconstant factors") }
         let result = try simplify(factors.dropFirst().reduce(first) { .binary("*", $0, $1) })
         let restrictions = try algebraicDomainRestrictions(expression)
         if let first = restrictions.first {

@@ -214,7 +214,9 @@ extension MathEngine {
         }
         let result = try factor(source, variable: variable)
         var notes = try algebraicDomainRestrictions(expression).map(\.description)
-        if remaining.degree > 0 { notes.append("The remaining polynomial is retained exactly. Exhausting the bounded rational-root search does not prove general irreducibility.") }
+        if remaining.degree > 0 {
+            notes.append("The displayed steps cover rational linear factors and synthetic division. The native exact polynomial backend factors the remaining part for the final result; its internal factorization steps are not included in this derivation.")
+        }
         return .init(operation: "factor", source: source, variable: variable, result: result, steps: steps, domainNotes: notes)
     }
 }

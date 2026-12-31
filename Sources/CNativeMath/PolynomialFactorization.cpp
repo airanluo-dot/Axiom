@@ -1,4 +1,4 @@
-#include "AxiomPolynomialFactorCandidate.h"
+#include "AxiomPolynomialFactorization.h"
 #include <gmp.h>
 #include <flint/fmpq.h>
 #include <flint/fmpq_poly.h>

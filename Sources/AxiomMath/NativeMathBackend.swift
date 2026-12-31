@@ -10,12 +10,15 @@ public struct NativeMathBackendInfo: Codable, Sendable, Equatable {
     public let elementaryThreadLocalState: Bool
     public let polynomialLibrary: String
     public let polynomialVersion: String
+    public let polynomialFactorLibrary: String
+    public let polynomialFactorVersion: String
 
     public static var current: NativeMathBackendInfo {
         NativeMathBackendInfo(integerLibrary: "GMP", integerVersion: String(cString: axiom_bigint_backend_version()),
                               elementaryLibrary: "MPFR", elementaryVersion: String(cString: axiom_decimal_backend_version()),
                               elementaryThreadLocalState: axiom_decimal_backend_thread_safe() != 0,
-                              polynomialLibrary: "SymEngine", polynomialVersion: String(cString: axiom_polynomial_backend_version()))
+                              polynomialLibrary: "SymEngine", polynomialVersion: String(cString: axiom_polynomial_backend_version()),
+                              polynomialFactorLibrary: "FLINT", polynomialFactorVersion: String(cString: axiom_polynomial_factor_backend_version()))
     }
 }
 
