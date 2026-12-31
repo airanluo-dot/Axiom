@@ -9,12 +9,21 @@ public enum AxiomThirdPartyNotices {
     GMP 6.3.0 — Free Software Foundation and GMP contributors.
     Selected license: GNU LGPL version 3 or later (upstream also offers GPL v2+).
     MPFR 4.2.2 — The MPFR team. GNU LGPL version 3 or later.
+    FLINT 3.6.0 (including Arb) — FLINT contributors. GNU LGPL version 3 or later.
     SymEngine 0.16.1 — SymEngine Development Team. MIT and included BSD notices.
     The installed app includes complete license texts, exact corresponding source
     archives, source SHA256 values and library replacement instructions under
-    Contents/Resources/ThirdParty/. GMP/MPFR are replaceable dynamic libraries.
+    Contents/Resources/ThirdParty/. GMP, MPFR and FLINT are replaceable dynamic libraries.
     See ThirdParty/NativeMathDistribution.md and ThirdParty/native-math.lock.json
     in the source repository for the same terms and reproducible build recipe.
+
+    Offline formula recognition
+    PP-FormulaNet_plus-L — Copyright (c) 2016 PaddlePaddle Authors, Apache-2.0.
+    The Core ML conversion is pinned at a994339cda5fe6ba90170981219395dfb025332b
+    from MoraxCheng/ohmyshot-ppformulanet-plus-l-coreml. The model license and
+    conversion notice are installed in Contents/Resources/ThirdParty/Licenses/
+    pp-formulanet-coreml-LICENSE.txt. See FormulaRecognition/Manifest.json for the
+    model identity, original hashes and local compilation metadata.
 
     Native formula layout
     The native app uses SwiftMath 1.8.1 (MIT), upstream commit

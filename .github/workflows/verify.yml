@@ -2,9 +2,33 @@ name: Verify native Axiom
 on:
   push:
     branches: [main]
-    paths: ['**', '!Docs/**', '!**.md', 'Docs/ValidationCases/**', 'Docs/CoverageBaseline.json']
+    paths:
+      - '**'
+      - '!Docs/**'
+      - '!**.md'
+      - 'Docs/ValidationCases/**'
+      - 'Docs/CoverageBaseline.json'
+      - 'Docs/OfflineLibrary.json'
+      - 'Docs/ThirdPartyNotices.txt'
+      - 'Docs/*.md'
+      - '!Docs/DevelopmentProgress.md'
+      - '!Docs/Acceptance.md'
+      - '!Docs/Verification-*.md'
+      - '!Docs/OfflineContinuation-*.md'
   pull_request:
-    paths: ['**', '!Docs/**', '!**.md', 'Docs/ValidationCases/**', 'Docs/CoverageBaseline.json']
+    paths:
+      - '**'
+      - '!Docs/**'
+      - '!**.md'
+      - 'Docs/ValidationCases/**'
+      - 'Docs/CoverageBaseline.json'
+      - 'Docs/OfflineLibrary.json'
+      - 'Docs/ThirdPartyNotices.txt'
+      - 'Docs/*.md'
+      - '!Docs/DevelopmentProgress.md'
+      - '!Docs/Acceptance.md'
+      - '!Docs/Verification-*.md'
+      - '!Docs/OfflineContinuation-*.md'
   workflow_dispatch:
 permissions:
   contents: read
@@ -67,6 +91,7 @@ jobs:
           python3 script/verify_swiftmath.py
           python3 script/check_repository.py
           python3 script/test_coverage_gate.py
+          python3 script/test_installed_docs.py
           python3 script/test_release_history.py
           python3 script/test_tone_reference_checker.py
           python3 script/check_native_raster_xunit.py --self-test
@@ -106,6 +131,7 @@ jobs:
             artifacts/normal-interval/ReferenceResults.json
             artifacts/inference/
             artifacts/descriptive/ReferenceResults.json
+            artifacts/offline-library/ReferenceResults.json
             artifacts/statistical-plot-fences/
             artifacts/natural-precision/ReferenceResults.json
             artifacts/tone/ReferenceResults.json
@@ -400,6 +426,7 @@ jobs:
             artifacts/normal-interval/ReferenceResults.json
             artifacts/inference/
             artifacts/descriptive/ReferenceResults.json
+            artifacts/offline-library/ReferenceResults.json
             artifacts/statistical-plot-fences/
             artifacts/natural-precision/ReferenceResults.json
             artifacts/tone/ReferenceResults.json

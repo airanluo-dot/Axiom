@@ -1,5 +1,15 @@
 # Axiom development continuation
 
+## InstalledGuides66 on `codex/cloud-computation-20261231`, build 66
+
+Parent `506b355e1633a115a0a245347672065078fb8020`. The source fingerprint is
+`8b9d4164786becb165c4890c961cda2209b311ca5b4f2441995f5ff6dbe283a0`. [Results and commands](Evidence/Cloud-InstalledGuides66.json)
+and [raw outputs](Evidence/Cloud-InstalledGuides66.zip) are from Linux before the push.
+
+The guide inventory stages 40 files including its index, five schemas, two editable workspaces, a function extension and offline Agent instructions. It excludes test logs, historical captures and maintenance files. Original source files remain available in the repository. The new receipts cover nine installer controls, nine XCTest and five Swift Testing methods. Against the previous binaries only the updated legal notices differed (10/11 checks each). Both rebuilt helpers passed 11/11, including all schemas, both examples and the exact 5/32 extension result. Interface and typed-student regressions passed in both directions.
+
+On Apple Silicon run ./script/make_distribution.sh and python3 script/test_native_bundle.py dist/Axiom.app. The [active native run](https://github.com/airanluo-dot/Axiom/actions/runs/52941743467) targets 506b355 before this packaging change. No new physical or release acceptance is recorded.
+
 ## Native trace readout and keyboard focus on `codex/cloud-student-20261231`
 
 Parent `4aaaed67280b3b6b9634e51b6a226b6ca956bcad`. Pre-push fingerprint `3660e666069389bacdd74060e66eff3f638ce2aa78c4acdd8c9f9e9c438f72aa`.

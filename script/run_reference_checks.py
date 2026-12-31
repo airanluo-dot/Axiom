@@ -20,6 +20,7 @@ from version import ROOT, version
 
 SUITES = (
     'test_interfaces.py',
+    'test_installed_examples_reference.py',
     'test_precision_reference.py',
     'test_rational_projection_reference.py',
     'test_scientific_functions_reference.py',

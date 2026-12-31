@@ -7096,7 +7096,7 @@
       "module": "AxiomApp",
       "source": "Docs/ProductRequirements.md",
       "implementation": "partial",
-      "automatedVerification": "not_run",
+      "automatedVerification": "partial_pass",
       "acceptance": "pending",
       "evidence": [
         {
@@ -7104,6 +7104,12 @@
           "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52931019167",
           "record": "Docs/Evidence/NativeOfflineControls-3e9d3fa.json",
           "scope": "Seven controls validate proof interpretation and one real local unconfined TCP exchange. They do not run macOS or establish native offline behavior."
+        },
+        {
+          "build": 66,
+          "sourceFingerprint": "8b9d4164786becb165c4890c961cda2209b311ca5b4f2441995f5ff6dbe283a0",
+          "record": "Docs/Evidence/Cloud-InstalledGuides66.json",
+          "scope": "Indexed, relocatable guide materials and examples. Real installed bundle and network-denied tests are pending for this fingerprint."
         }
       ]
     },
@@ -7464,6 +7470,12 @@
           "sourceFingerprint": "004ab41f049dcec8bcafce764eedff295a4c89b5ec9c9011525f2ae4e0c163d2",
           "record": "Docs/Evidence/Cloud-StudentGraphs.json",
           "scope": "The two Unicode functions produced the exact crossings (−2, 0) and (4, 6) using only the workspace and a selected block ID. Both CLI and MCP created a document, reopened it with fresh processes and cross-read the other file. Every 65-point curve and the individual SVG bytes survived reopening. A focused Linux run passed 21 XCTest and two Swift Testing methods. Correction provenance was tested independently of live recognition."
+        },
+        {
+          "build": 66,
+          "sourceFingerprint": "8b9d4164786becb165c4890c961cda2209b311ca5b4f2441995f5ff6dbe283a0",
+          "record": "Docs/Evidence/Cloud-InstalledGuides66.json",
+          "scope": "Two complete editable example files read back unchanged through both adapters."
         }
       ]
     },
@@ -8668,6 +8680,12 @@
           "referenceResults": "Docs/Evidence/Build52-ReferenceResults.json",
           "sourceFingerprint": "d866597f98b300131bd1f17e297737d7f63631b2447ba4cad3282844d1316cf0",
           "scope": "Shared codec and inline workspace inputs reject unknown fields at every published structured object using the actual bundled schema. Existing version/type/value precedence, known null, open variables and complete editable roundtrips pass. This is a field-shape check, not a full JSON Schema validator or native acceptance."
+        },
+        {
+          "build": 66,
+          "sourceFingerprint": "8b9d4164786becb165c4890c961cda2209b311ca5b4f2441995f5ff6dbe283a0",
+          "record": "Docs/Evidence/Cloud-InstalledGuides66.json",
+          "scope": "All five installed JSON schemas matched the output of both actual helpers."
         }
       ]
     },
@@ -8685,6 +8703,12 @@
           "sourceFingerprint": "60e8256568324ae4cb37020593eaa8d80c5cecda45870e3bdf22bf7ee7666b70",
           "record": "Docs/Evidence/Cloud-LearningTerms65.json",
           "scope": "The learning.terms tool has a read-only description, schema and working example in the Agent guide."
+        },
+        {
+          "build": 66,
+          "sourceFingerprint": "8b9d4164786becb165c4890c961cda2209b311ca5b4f2441995f5ff6dbe283a0",
+          "record": "Docs/Evidence/Cloud-InstalledGuides66.json",
+          "scope": "Staged instructions with offline links. Native reading window remains to be verified."
         }
       ]
     },
@@ -9186,13 +9210,13 @@
   ],
   "developmentCheckpoint": {
     "build": 66,
-    "branch": "codex/cloud-student-20261231",
+    "branch": "codex/cloud-computation-20261231",
     "restoredCommit": "1d0745ae81c70933db1561661dfa92bdc8ed5745",
-    "implementationParent": "4aaaed67280b3b6b9634e51b6a226b6ca956bcad",
+    "implementationParent": "506b355e1633a115a0a245347672065078fb8020",
     "continuation": "Docs/DevelopmentProgress.md",
     "verificationRecord": "Docs/Build66Integration.json",
-    "validation": "Linux parsed the four arm64 macOS Swift sources, checked the Xcode target configuration and workflows, and passed 16 transport controls, 12 evidence checks, two archive checks and 21 autosave verifier controls. None of these executed the new Mac UI.",
-    "ciStatus": "Updated focused source awaits Apple execution. Previous result is for 92d1709 only.",
+    "validation": "The guide inventory stages 40 files including its index, five schemas, two editable workspaces, a function extension and offline Agent instructions. It excludes test logs, historical captures and maintenance files. Original source files remain available in the repository. The new receipts cover nine installer controls, nine XCTest and five Swift Testing methods. Against the previous binaries only the updated legal notices differed (10/11 checks each). Both rebuilt helpers passed 11/11, including all schemas, both examples and the exact 5/32 extension result. Interface and typed-student regressions passed in both directions.",
+    "ciStatus": "This local source has no Mac or physical acceptance yet. Read the latest source-specific links in Docs/DevelopmentProgress.md.",
     "sourceIdentity": "Actual sourceCommit and sourceFingerprint are recorded by the executing CI tools; neither is invented before the integration commit.",
     "releaseStatus": "Blocked; all 358 original requirements remain pending final acceptance.",
     "latestActualNativeMultiwindow": {
@@ -9316,8 +9340,8 @@
       "geometryHistoricalRun": "https://github.com/airanluo-dot/Axiom/actions/runs/52938364155",
       "autosaveControlResults": "Docs/Evidence/Cloud-AutosaveControls65.json"
     },
-    "sourceFingerprint": "3660e666069389bacdd74060e66eff3f638ce2aa78c4acdd8c9f9e9c438f72aa",
-    "moduleReferenceResults": "Docs/Evidence/Cloud-BoxFences66.json",
+    "sourceFingerprint": "8b9d4164786becb165c4890c961cda2209b311ca5b4f2441995f5ff6dbe283a0",
+    "moduleReferenceResults": "Docs/Evidence/Cloud-InstalledGuides66.json",
     "previousCI": "https://github.com/airanluo-dot/Axiom/actions/runs/52936835735",
     "previousCIResults": "Docs/Evidence/Cloud-Student-92d1709.zip"
   }

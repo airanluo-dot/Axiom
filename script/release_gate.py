@@ -7,16 +7,18 @@ import pathlib
 import sys
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
 from version import ROOT, version
+from installed_docs import source_files as guide_sources
 from coverage_validation import CoverageValidationError, validate_coverage
 from release_history import ReleaseHistoryError, inspect_repository_history, validate_notes
 
 def source_fingerprint():
     digest = hashlib.sha256()
     files = [ROOT/'Package.swift', ROOT/'Package.resolved', ROOT/'Docs/CoverageBaseline.json']
+    files.extend(guide_sources(ROOT))
     for directory in ['Sources', 'Tests', 'Axiom.xcodeproj', 'script', 'Schema',
                       'ThirdParty', 'Vendor', '.github/workflows', 'Docs/ValidationCases']:
         files.extend(file for file in (ROOT/directory).rglob('*') if file.is_file() and '__pycache__' not in file.parts)
-    files = sorted(files)
+    files = sorted(set(files))
     for file in files:
         if file.is_file(): digest.update(str(file.relative_to(ROOT)).encode()+b'\0'+file.read_bytes()+b'\0')
     return digest.hexdigest()

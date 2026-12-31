@@ -14,6 +14,7 @@ import sys
 import tempfile
 import time
 
+from installed_docs import verify as verify_offline_guides
 from test_polynomial_factor_reference import cases as factor_reference_cases, check as check_factor_reference
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -96,6 +97,7 @@ def main():
                     require(path.resolve(strict=True).is_relative_to(copied),
                             'Bundle symlink escapes the relocated bundle: ' + str(path))
             contents = copied / 'Contents'
+            receipt['offlineGuides'] = verify_offline_guides(contents / 'Resources')
             cli, mcp = contents / 'Helpers/axiom', contents / 'Helpers/axiom-mcp'
             entries = [contents / 'MacOS/Axiom', cli, mcp]
             frameworks = contents / 'Frameworks'
@@ -189,6 +191,13 @@ def main():
                 ('symengine', {'operation': 'solve', 'arguments': {'expression': '(3*x+1)^2=0'}}),
                 ('flint', factor_case['request']),
             ]
+            examples = sorted((contents / 'Resources/Examples').glob('*.axiom'))
+            for example in examples:
+                requests.append((example.name, {'operation': 'document.open', 'arguments': {'path': str(example)}}))
+            requests.append(('notices', {'operation': 'licenses', 'arguments': {}}))
+            for name in receipt['offlineGuides']['schemaNames']:
+                if name != 'workspace.schema.json':
+                    requests.append((name, {'operation': 'schema', 'arguments': {'name': name.removesuffix('.schema.json')}}))
             version = json.loads(run([cli, '--version'], work, trace=True).stdout)
             require(version.get('version') == semver and version.get('build') == str(canonical['build']),
                     'Relocated CLI version mismatch.')
@@ -224,6 +233,16 @@ def main():
             require(cli_results['version'] == canonical, 'Packaged version resource differs from the canonical source.')
             require(cli_results['schema'] == json.loads((ROOT / 'Schema/workspace.schema.json').read_text()),
                     'Relocated document schema resource differs from the canonical open format.')
+            for name in receipt['offlineGuides']['schemaNames']:
+                if name != 'workspace.schema.json':
+                    require(cli_results[name] == json.loads((ROOT / 'Schema' / name).read_text()),
+                            'Installed document schema differs: ' + name)
+            for example in examples:
+                require(cli_results[example.name] == json.loads(example.read_bytes()),
+                        'Installed example did not round-trip through both helpers: ' + example.name)
+            require(cli_results['notices']['text'].strip() == (ROOT / 'Docs/ThirdPartyNotices.txt').read_text().strip(),
+                    'Native legal notices differ from the published text.')
+            receipt['offlineGuides']['reopenedExamples'] = [example.name for example in examples]
             receipt['documentSchemaResourceVerified'] = True
             native = cli_results['capabilities']['nativeMath']
             versions = {item['name']: item['version'] for item in lock['libraries']}

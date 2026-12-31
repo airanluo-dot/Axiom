@@ -5,6 +5,7 @@ import re
 import sys
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
 from version import ROOT, version
+from installed_docs import materialize as offline_library
 from sync_schemas import synchronize
 from verify_swiftmath import verify as verify_swiftmath
 from coverage_validation import CoverageValidationError, validate_coverage
@@ -12,6 +13,7 @@ from coverage_validation import CoverageValidationError, validate_coverage
 v = version()
 synchronize(check=True)
 verify_swiftmath()
+offline_library()
 required = ['Package.swift', 'AGENTS.md', 'Schema/workspace.schema.json', 'Schema/function-plugin.schema.json', 'Docs/ProductRequirements.md', 'Docs/Coverage.json', 'Docs/CoverageBaseline.json', 'Docs/AgentAPI.md', 'Docs/Acceptance.md', 'Docs/DevelopmentProgress.md', 'ThirdParty/native-math.lock.json']
 for name in required:
     if not (ROOT / name).is_file(): raise SystemExit('Required project file missing: ' + name)
