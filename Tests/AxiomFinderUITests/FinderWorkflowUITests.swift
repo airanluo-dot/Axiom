@@ -5,7 +5,7 @@ import XCTest
 import XCUIAutomation
 
 /// A separate UI target. Its input is the file already saved by the original
-/// student test. It never creates a workspace or supplies formula answers.
+/// student test. It never writes a workspace file or supplies formula answers.
 final class FinderWorkflowUITests: XCTestCase {
     private struct Failure: LocalizedError {
         let message: String
@@ -17,6 +17,7 @@ final class FinderWorkflowUITests: XCTestCase {
         var receipt: [String: Any] = [:]
         var launchedApp = false
         var documentIsOpen = false
+        var ownedWindow: XCUIElement?
 
         func retain() throws {
             files["FinderUIResults.json"] = try JSONSerialization.data(
@@ -62,6 +63,11 @@ final class FinderWorkflowUITests: XCTestCase {
                     student?["reopenedDocumentSHA256"] as? String == digest(original),
                     "The input does not match the UI-saved file and actual app")
         let before = try fileObservation(document)
+        let savedObject = try JSONSerialization.jsonObject(with: original) as? [String: Any]
+        let savedBlocks = savedObject?["blocks"] as? [[String: Any]] ?? []
+        let rowIDs = savedBlocks.compactMap { ($0["id"] as? String).map { "workspace.block.row." + $0 } }
+        try require(rowIDs.count == 2 && Set(rowIDs).count == 2,
+                    "The UI-saved input must retain two distinct original block identities")
         let app = XCUIApplication(url: appURL)
         let finder = XCUIApplication(bundleIdentifier: "com.apple.finder")
         let output = Evidence()
@@ -81,11 +87,22 @@ final class FinderWorkflowUITests: XCTestCase {
                                "-appearance", "light", "-localAIEnabled", "NO"]
         let finish: @Sendable () async throws -> Void = { @MainActor [app, output] in
             if output.launchedApp && app.state != .notRunning {
-                if output.documentIsOpen && app.windows.count > 0 {
-                    output.files["99-final-app-state.png"] = app.screenshot().pngRepresentation
-                    output.files["99-final-app-state-accessibility.txt"] = Data(app.debugDescription.utf8)
+                let owned = output.ownedWindow
+                if output.documentIsOpen, let owned, owned.exists {
+                    output.files["99-final-app-state.png"] = owned.screenshot().pngRepresentation
+                    output.files["99-final-app-state-accessibility.txt"] = Data(owned.debugDescription.utf8)
                 }
-                app.terminate()
+                let remaining = app.windows.containing(.any, identifier: "workspace.insert").count
+                let ownCount = owned?.exists == true ? 1 : 0
+                output.receipt["otherWorkspaceWindowsAtTeardown"] = max(0, remaining - ownCount)
+                if remaining == ownCount {
+                    app.terminate()
+                    output.receipt["launchedAppTerminated"] = true
+                } else {
+                    // Restored windows are not ours to close. Preserve them
+                    // rather than terminating the complete application.
+                    output.receipt["launchedAppTerminated"] = false
+                }
             }
             try output.export()
         }
@@ -98,42 +115,68 @@ final class FinderWorkflowUITests: XCTestCase {
             output.receipt["nativeUIExecuted"] = true
             output.receipt["initialApp"] = try actualApp(appURL)
             let panel = app.windows["open-panel"].firstMatch
-            let workspace = element("workspace.insert", app)
-            if panel.waitForExistence(timeout: 4) {
+            let hasLaunchPanel = panel.waitForExistence(timeout: 4)
+            let windows = app.windows.containing(.any, identifier: "workspace.insert")
+            let priorTitles = windows.allElementsBoundByIndex.map(\.title)
+            let priorCount = windows.count
+            if hasLaunchPanel {
                 let newDocument = panel.buttons["NewDocumentButton"].firstMatch
                 try require(newDocument.waitForExistence(timeout: 10) && newDocument.isHittable,
                             "The real launch panel has no New Document button")
+                output.receipt["newDocumentCommand"] = "NSOpenPanel.NewDocumentButton"
                 newDocument.click()
                 try wait(panel, predicate: "exists == false", message: "New Document did not close the panel")
-            } else if !workspace.exists {
+            } else {
+                // Always create our own empty document, including when the
+                // actual previous UI run restored one or more saved windows.
+                output.receipt["newDocumentCommand"] = "command-n"
                 app.typeKey("n", modifierFlags: .command)
             }
-            try require(workspace.waitForExistence(timeout: 20) &&
-                        app.windows.buttons["新建表达式"].firstMatch.exists,
-                        "A new empty document is required; do not use a restored user's document")
+            try wait(windows, predicate: "count == \(priorCount + 1)",
+                     message: "The real New command did not add one document window")
+            let added = windows.allElementsBoundByIndex.filter { !priorTitles.contains($0.title) }
+            try require(added.count == 1 && !added[0].title.isEmpty,
+                        "The newly created document window cannot be uniquely identified")
+            let emptyTitle = added[0].title
+            let emptyMatches = windows.matching(NSPredicate(format: "title == %@", emptyTitle))
+            try require(emptyMatches.count == 1, "The new empty window title is ambiguous")
+            let emptyWindow = emptyMatches.firstMatch
+            try require(element("workspace.insert", emptyWindow).waitForExistence(timeout: 20) &&
+                        emptyWindow.buttons["新建表达式"].firstMatch.exists,
+                        "The new owned window must be empty")
+            output.ownedWindow = emptyWindow
             output.documentIsOpen = true
+            output.receipt["newWindow"] = ["title": emptyTitle, "priorWorkspaceCount": priorCount,
+                                          "afterNewWorkspaceCount": windows.count]
             try step("unsaved-menu-control", output)
             let disabled = try revealMenu(app)
             output.receipt["unsavedMenu"] = menuObservation(disabled)
-            try capture("00-unsaved-menu", app, output)
+            try captureWindow("00-unsaved-menu", emptyWindow, output)
             try require(!disabled.isEnabled, "Reveal in Finder must be disabled for an unsaved workspace")
             app.typeKey(.escape, modifierFlags: [])
             app.typeKey("w", modifierFlags: .command)
-            try wait(workspace, predicate: "exists == false", message: "The empty workspace did not close")
+            try wait(emptyWindow, predicate: "exists == false", message: "The owned empty window did not close")
+            try wait(windows, predicate: "count == \(priorCount)",
+                     message: "Closing the owned empty window changed other document windows")
             output.documentIsOpen = false
+            output.ownedWindow = nil
 
             // This setup open is explicitly separate from the later Finder
             // double-click. It opens only the original UI-produced file.
             try step("setup-open-existing-ui-file", output)
             try openForSetup(document, app, output)
+            let savedWindow = try originalStudentWindow(app, rowIDs)
+            output.ownedWindow = savedWindow
             output.documentIsOpen = true
+            output.receipt["setupWindow"] = ["title": savedWindow.title, "originalRowIdentifiers": rowIDs]
+            try focusOriginalRow(rowIDs[0], savedWindow)
             output.receipt["setupOpenMethod"] = "command-o/system-open-panel/setup-only"
             try require(try Data(contentsOf: document) == original, "Setup opening changed the original bytes")
 
             try step("reveal-to-finder", output)
             let savedMenu = try revealMenu(app)
             output.receipt["savedMenu"] = menuObservation(savedMenu)
-            try capture("02-saved-reveal-menu", app, output)
+            try captureWindow("02-saved-reveal-menu", savedWindow, output)
             try require(savedMenu.isEnabled && savedMenu.isHittable, "The saved document cannot be revealed")
             recordAction("reveal-to-finder", "native-file-menu", output)
             savedMenu.click()
@@ -148,10 +191,15 @@ final class FinderWorkflowUITests: XCTestCase {
             app.activate()
             try require(app.wait(for: .runningForeground, timeout: 10), "The owned Axiom window did not become active")
             try step("close-axiom-window", output)
+            try focusOriginalRow(rowIDs[0], savedWindow)
+            let beforeCloseCount = windows.count
             recordAction("close-axiom-window", "command-w", output)
             app.typeKey("w", modifierFlags: .command)
-            try wait(workspace, predicate: "exists == false", message: "The saved Axiom window did not close")
+            try wait(savedWindow, predicate: "exists == false", message: "The bound saved Axiom window did not close")
+            try wait(windows, predicate: "count == \(beforeCloseCount - 1)",
+                     message: "Closing the bound file changed the other document windows")
             output.documentIsOpen = false
+            output.ownedWindow = nil
             output.receipt["savedWindowClosed"] = true
             try require(try Data(contentsOf: document) == original, "Closing the file changed its bytes")
 
@@ -172,26 +220,29 @@ final class FinderWorkflowUITests: XCTestCase {
             try require(app.wait(for: .runningForeground, timeout: 30),
                         "Finder double-click did not activate the configured Axiom application")
             output.receipt["reopenedApp"] = try actualApp(appURL)
-            try require(workspace.waitForExistence(timeout: 30), "Finder did not open a workspace in Axiom")
+            let reopenedWindow = try originalStudentWindow(app, rowIDs)
+            output.ownedWindow = reopenedWindow
             output.documentIsOpen = true
+            output.receipt["reopenedWindow"] = ["title": reopenedWindow.title, "originalRowIdentifiers": rowIDs]
             try step("read-opened-sources-and-intersections", output)
-            try show2D(app)
+            try focusOriginalRow(rowIDs[0], reopenedWindow)
+            try show2D(reopenedWindow)
             let definitions = [("学生抛物线", "y=(x²−4)/2"), ("学生直线", "y=x+2")]
             var sources: [[String: String]] = []
             for (title, expected) in definitions {
-                let source = try selectedSource(title, expected: expected, app)
+                let source = try selectedSource(title, expected: expected, reopenedWindow)
                 sources.append(["title": title, "source": source])
                 output.receipt["observedSources"] = sources
                 try output.retain()
                 try require(source == expected, "Finder-reopened formula differs for " + title)
             }
-            _ = try selectedSource("学生抛物线", expected: "y=(x²−4)/2", app)
-            output.receipt["intersectionLabels"] = try verifyIntersections(app)
-            let canvas = element("workspace.plot2d.canvas", app)
+            _ = try selectedSource("学生抛物线", expected: "y=(x²−4)/2", reopenedWindow)
+            output.receipt["intersectionLabels"] = try verifyIntersections(reopenedWindow)
+            let canvas = element("workspace.plot2d.canvas", reopenedWindow)
             try wait(canvas, predicate: "label == %@", argument: "二维数学图像，2 个图形分量",
                      message: "Finder reopening did not render both graph components")
             output.receipt["canvasLabel"] = canvas.label
-            try capture("05-reopened-axiom", app, output)
+            try captureWindow("05-reopened-axiom", reopenedWindow, output)
 
             // Reveal the document that actually reopened, binding its active
             // native document URL to the selected original file once more.
@@ -214,9 +265,15 @@ final class FinderWorkflowUITests: XCTestCase {
                 "close-axiom-window", "finder-double-click", "read-opened-sources-and-intersections",
                 "reveal-opened-document-again", "preserve-original-file"]
             app.activate()
+            try require(app.wait(for: .runningForeground, timeout: 10), "Axiom did not regain focus to close its verified window")
+            try focusOriginalRow(rowIDs[0], reopenedWindow)
+            let finalCloseCount = windows.count
             app.typeKey("w", modifierFlags: .command)
-            try wait(workspace, predicate: "exists == false", message: "The verified document did not close")
+            try wait(reopenedWindow, predicate: "exists == false", message: "The bound verified document did not close")
+            try wait(windows, predicate: "count == \(finalCloseCount - 1)",
+                     message: "Closing the verified file changed other document windows")
             output.documentIsOpen = false
+            output.ownedWindow = nil
             output.receipt["currentStep"] = "complete"
             output.receipt["status"] = "passed"
             try output.retain()
@@ -227,6 +284,32 @@ final class FinderWorkflowUITests: XCTestCase {
             try? output.retain()
             throw error
         }
+    }
+
+    @MainActor
+    private func originalStudentWindow(_ app: XCUIApplication, _ rowIDs: [String]) throws -> XCUIElement {
+        // Titles and formula text alone can match another restored document.
+        // Bind both original file block IDs within the same native window.
+        let matches = app.windows.containing(.staticText, identifier: rowIDs[0])
+            .containing(.staticText, identifier: rowIDs[1])
+        try wait(matches, predicate: "count == 1",
+                 message: "The exact UI-saved document did not open in one unambiguous window")
+        let window = matches.firstMatch
+        let rows = window.staticTexts.matching(NSPredicate(
+            format: "identifier BEGINSWITH %@", "workspace.block.row."))
+        try require(rows.allElementsBoundByIndex.map(\.identifier).sorted() == rowIDs.sorted(),
+                    "The selected window does not contain the original two saved block identities")
+        try require(element("workspace.insert", window).exists,
+                    "The identified saved document has no native workspace")
+        return window
+    }
+
+    @MainActor
+    private func focusOriginalRow(_ identifier: String, _ window: XCUIElement) throws {
+        let row = window.staticTexts.matching(identifier: identifier).firstMatch
+        try require(row.waitForExistence(timeout: 10) && row.isHittable,
+                    "The bound document row cannot receive the native focus click")
+        row.click()
     }
 
     @MainActor
@@ -315,29 +398,27 @@ final class FinderWorkflowUITests: XCTestCase {
         app.typeKey("g", modifierFlags: [.command, .shift])
         app.typeKey("a", modifierFlags: .command)
         app.typeText(document.path)
+        try captureWindow("01-setup-open-panel", app.windows["open-panel"].firstMatch, output)
         let go = app.windows.buttons["Go"].firstMatch
         if go.exists && go.isHittable && go.isEnabled { go.click() }
         else { app.typeKey(.return, modifierFlags: []) }
-        try capture("01-setup-open-panel", app, output)
         if open.exists {
             try require(open.isEnabled && open.isHittable, "The UI-saved setup file cannot be selected")
             open.click()
         }
         try wait(open, predicate: "exists == false", message: "Setup Open panel remained open")
-        try require(element("workspace.insert", app).waitForExistence(timeout: 20),
-                    "The native setup reader did not open the existing file")
     }
 
     @MainActor
-    private func selectedSource(_ title: String, expected: String, _ app: XCUIApplication) throws -> String {
-        let row = app.windows.staticTexts.matching(NSPredicate(
+    private func selectedSource(_ title: String, expected: String, _ window: XCUIElement) throws -> String {
+        let row = window.staticTexts.matching(NSPredicate(
             format: "identifier BEGINSWITH %@ AND (label == %@ OR value == %@)",
             "workspace.block.row.", title, title)).firstMatch
         try require(row.waitForExistence(timeout: 10), "Finder-reopened block is missing: " + title)
         row.click()
-        let editor = app.textViews["formula.source.input"].firstMatch
+        let editor = window.textViews["formula.source.input"].firstMatch
         if !editor.exists {
-            let toggle = element("formula.source.toggle", app)
+            let toggle = element("formula.source.toggle", window)
             try require(toggle.waitForExistence(timeout: 10), "The original formula source control is missing")
             toggle.click()
         }
@@ -349,17 +430,17 @@ final class FinderWorkflowUITests: XCTestCase {
     }
 
     @MainActor
-    private func verifyIntersections(_ app: XCUIApplication) throws -> [String] {
-        try require(element("workspace.analysis.report", app).waitForExistence(timeout: 45),
+    private func verifyIntersections(_ window: XCUIElement) throws -> [String] {
+        try require(element("workspace.analysis.report", window).waitForExistence(timeout: 45),
                     "The actual inspector analysis did not finish")
-        let points = app.descendants(matching: .any).matching(identifier: "function.point.intersection")
+        let points = window.descendants(matching: .any).matching(identifier: "function.point.intersection")
         let expectation = XCTNSPredicateExpectation(predicate: NSPredicate(format: "count == 2"), object: points)
         try require(XCTWaiter.wait(for: [expectation], timeout: 30) == .completed,
                     "The opened document did not expose exactly two intersections")
         let actual = points.allElementsBoundByIndex.map(\.label).sorted()
         let expected = ["交点，横坐标 -2，纵坐标 0，已证明", "交点，横坐标 4，纵坐标 6，已证明"].sorted()
         try require(actual == expected, "Finder-reopened intersections differ from the independent reference")
-        let inspector = element("workspace.inspector", app)
+        let inspector = element("workspace.inspector", window)
         try require(inspector.exists, "The native inspector is missing")
         for label in expected {
             let point = points.matching(NSPredicate(format: "label == %@", label)).firstMatch
@@ -373,9 +454,9 @@ final class FinderWorkflowUITests: XCTestCase {
     }
 
     @MainActor
-    private func show2D(_ app: XCUIApplication) throws {
-        if element("workspace.plot2d.canvas", app).waitForExistence(timeout: 3) { return }
-        let picker = element("workspace.presentation", app)
+    private func show2D(_ window: XCUIElement) throws {
+        if element("workspace.plot2d.canvas", window).waitForExistence(timeout: 3) { return }
+        let picker = element("workspace.presentation", window)
         try require(picker.waitForExistence(timeout: 15), "The reopened document has no presentation picker")
         let button = picker.buttons["二维"].firstMatch
         let radio = picker.radioButtons["二维"].firstMatch
@@ -431,23 +512,17 @@ final class FinderWorkflowUITests: XCTestCase {
     }
 
     @MainActor
-    private func capture(_ name: String, _ app: XCUIApplication, _ output: Evidence) throws {
-        output.files[name + ".png"] = app.screenshot().pngRepresentation
-        output.files[name + "-accessibility.txt"] = Data(app.debugDescription.utf8)
-        try output.retain()
-    }
-
-    @MainActor
     private func captureWindow(_ name: String, _ window: XCUIElement, _ output: Evidence) throws {
-        // Called only after the real copied URL and file identity match the
-        // synthetic document. Do not archive unrelated Finder windows.
+        // The caller supplies the owned Axiom window, its actual Open panel,
+        // or the Finder window whose copied URI and file identity were proved.
+        // Do not archive unrelated restored or Finder windows.
         output.files[name + ".png"] = window.screenshot().pngRepresentation
         output.files[name + "-accessibility.txt"] = Data(window.debugDescription.utf8)
         try output.retain()
     }
 
     @MainActor
-    private func element(_ identifier: String, _ app: XCUIApplication) -> XCUIElement {
+    private func element(_ identifier: String, _ app: XCUIElement) -> XCUIElement {
         app.descendants(matching: .any).matching(identifier: identifier).firstMatch
     }
 

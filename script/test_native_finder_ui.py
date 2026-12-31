@@ -42,7 +42,7 @@ def check_configuration():
             'name = AxiomFinderUITests;' in project and
             'PRODUCT_BUNDLE_IDENTIFIER = "io.github.airanluo-dot.Axiom.FinderUITests";' in project,
             'The independent Finder source/target configuration is missing')
-    target = re.search(r'        ' + TARGET_ID + r' = \{(.*?)^        \};', project, re.MULTILINE | re.DOTALL)
+    target = re.search(r'^        ' + TARGET_ID + r' = \{(.*?)^        \};', project, re.MULTILINE | re.DOTALL)
     require(target is not None and 'productType = "com.apple.product-type.bundle.ui-testing";' in target[1] and
             'D60000000000000000000001' in target[1] and 'B60000000000000000000001' not in target[1],
             'Finder must have its own actual UI-test product and source phase')

@@ -10,12 +10,14 @@
 
 输入只来自同一源码、同一打包 App 的原学生 UI 流程已经保存的 `Documents/StudentWorkflow.axiom`。runner 读取原 XCTest attachment、原 UI receipt、真实原测试 summary 和原 CLI/MCP readback，核对源码、二进制与保存/重开摘要。统计方法的独立失败可以保留为失败而不隐藏第一个学生方法的已通过结果；第一个学生方法失败或来源不明时拒绝启动 Finder 场景。runner 和测试都不生成或改写数学文档。
 
-1. 启动实际 App，创建空白未保存窗口，检查现有显示菜单确实禁用；关闭该空白窗口。
+1. 启动实际 App，通过真实 New 命令新增本场景的空白窗口。已有恢复窗口时也执行 Command-N，不把恢复窗口当成空白输入。按窗口数量增量及新增的唯一标题绑定该窗口，检查现有显示菜单确实禁用；只关闭该空白窗口。
 2. 用系统 Open 面板打开上述原文件，明确记录为 setup-only。这一步不计为 Finder 打开。
 3. 点击产品现有“在 Finder 中显示”菜单，等待 Finder 真正前台。向 Finder 发送真实 Command-C，从系统剪贴板读取一个 `public.file-url` 项。要求 changeCount 更新，确切 URI、普通文件路径、设备/inode、内部文档 ID/revision 和原始字节全部匹配。
 4. 关闭 Axiom 的已保存窗口，重新观察 Finder 当前选择，向实际可见文件元素发送 `doubleClick()`。不修改默认文件关联，不用 Open 面板代替这次打开。
 5. 核对真正前台进程的 bundle 路径与可执行路径；从原生编辑器读取 `y=(x²−4)/2`、`y=x+2`，检查两条图形分量和可见交点 `(−2,0)`、`(4,6)`。
 6. 再次从重开的当前 Axiom 文档执行显示菜单，重新读取 Finder Copy 的实际文件 URL，绑定当前文档 URL，而不只比较相同的表达式。核对文件身份与原字节仍一致。
+
+保存文档的窗口绑定使用从原文件读取的两个原始块 ID，同一窗口中必须恰好包含这两个 ID。编辑器、交点、画布及关闭等待都查询该已绑定窗口；关闭时还核对总文档窗口数减少恰好一个。测试只截取自己的窗口或已核对的 Finder 窗口。若 teardown 仍有其他恢复窗口，则保留这些窗口与进程并记录实际数量，不终止包含未知文档的 App；只有已启动的进程中没有其他文档窗口时才终止该进程。
 
 文件身份是在本 Finder 场景开始时独立读取的设备/inode，以及原学生文件自身的 ID/revision；不假定早先 Save 的 inode 永远不变。场景内若身份发生变化，保留实际失败进行诊断。
 
@@ -61,3 +63,11 @@ python3 script/test_coverage_gate.py
 - [NSPasteboard.PasteboardType.fileURL](https://developer.apple.com/documentation/appkit/nspasteboard/pasteboardtype/fileurl)：读取系统提供的文件 URL。
 - [NSPasteboard](https://developer.apple.com/documentation/appkit/nspasteboard)：读取真实 Copy 后的内容和 changeCount。
 - [XCUIElement.doubleClick()](https://developer.apple.com/documentation/xcuiautomation/xcuielement/doubleclick())：向实际可见元素发送鼠标双击。
+
+## 首轮 Linux 原始结果与针对性修正
+
+原提交 `017cbf410c563220b83c424a5fe9a5bb8c8c9413` 的 [run 52973104922](https://github.com/airanluo-dot/Axiom/actions/runs/52973104922) 整体失败。配置检查报 `Finder must have its own actual UI-test product and source phase`。原日志核对显示，检查器的目标正则没有行首限定，先匹配到了 `TargetAttributes` 内的同名 D700 键；真正的 D700 `PBXNativeTarget` 已包含独立 D600 source phase 和 UI-test product type。修正只增加对象行首边界，不修改项目目标或降低检查要求。
+
+该轮原 35 个 Python controls 全部通过，0 failure/error/skip；原 16 项 scope/status 检查也通过，实际发布仍被完整门禁阻止。配置步骤失败与这些独立通过分别保留；这不是 Xcode 编译失败，也不是 Finder 运行结果。完整原日志、原 stdout JSON 与元数据在 [FinderControls-017cbf](Evidence/FinderControls-017cbf/Metadata.json)。
+
+同次只读审查确认原 Student teardown 会终止 App，而统计场景已有处理 restored point 的真实分支。Finder 旧候选的全 App workspace 查询因此存在恢复窗口误选风险。本次将新窗口创建、保存文档的块 ID、所有读取及关闭等待都绑定到本场景窗口。该原生行为仍待统一 Mac 执行；Linux 配置和证据 controls 无法证明它已通过。
