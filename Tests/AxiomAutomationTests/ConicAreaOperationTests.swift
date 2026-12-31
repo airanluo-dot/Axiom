@@ -22,8 +22,32 @@ final class ConicAreaOperationTests: XCTestCase {
     func testIndependentTransformCompositionsRetainAreaScaling() throws {
         XCTAssertEqual(try area("area(rotate(ellipse((0,0),2,1),(0,0),90))", degrees: true).requireReal(), 2 * Double.pi)
         XCTAssertEqual(try area("area(translate(ellipse((0,0),2,1),(3,4)))").requireReal(), 2 * Double.pi)
-        XCTAssertEqual(try area("area(dilate(ellipse((0,0),2,1),(0,0),-3))").requireReal(), 56.548667764616276)
+        // The existing numerical transform stores rounded 1/36 and 1/9.
+        // The independent area of those IEEE coefficients is
+        // pi*36028797018963968/2001599834386887, not the ideal 18*pi.
+        XCTAssertEqual(try area("area(dilate(ellipse((0,0),2,1),(0,0),-3))").requireReal(), 56.54866776461628)
         XCTAssertEqual(try area("area(reflect(ellipse((0,0),2,1),line((0,0),(1,0))))").requireReal(), 2 * Double.pi)
+    }
+
+    func testOrdinaryDilationReturnsTheDeclaredStoredDoubleCoefficients() throws {
+        let response = try AutomationService().execute(.init(operation: "evaluate", arguments: [
+            "expression": .string("dilate(ellipse((0,0),2,1),(0,0),-3)")]))
+        let value = try response["value"].decode(MathValue.self)
+        XCTAssertFalse(value.isExact)
+        let image = try XCTUnwrap(value.geometryValue)
+        XCTAssertEqual(image.kind, .conic)
+        XCTAssertTrue(image.points.isEmpty)
+        XCTAssertEqual(image.parameters.count, 6)
+        // These constants are the independently rounded IEEE encodings of
+        // 1/36 and 1/9; no measured area is used to infer a coefficient.
+        let expected: [Double] = [0x1.c71c71c71c71cp-6, 0, 0x1.c71c71c71c71cp-4, 0, 0, -1]
+        for (actual, target) in zip(image.parameters, expected) {
+            guard case .real(let number) = actual else {
+                XCTFail("A numerical conic coefficient must remain approximate")
+                continue
+            }
+            XCTAssertEqual(number.bitPattern, target.bitPattern)
+        }
     }
 
     func testSharedWorkspacePropertySurvivesSavedGeometryRoundTrip() throws {

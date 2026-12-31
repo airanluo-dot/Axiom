@@ -129,7 +129,9 @@
           "GEO-006",
           "GEO-020",
           "GEO-033"
-        ]
+        ],
+        "coefficientProjection": "stored-binary64",
+        "basis": "The numerical conic transform explicitly returns binary64 coefficients. Independently round the ideal rational coefficients once, then evaluate the area of that stored polynomial with Fraction and Machin/Decimal; do not use the product area as a reference."
       }
     },
     {
@@ -1006,6 +1008,35 @@
           "GEO-020",
           "GEO-033"
         ]
+      },
+      "numericScalar": true
+    },
+    {
+      "id": "negative-dilation-returned-coefficients",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "dilate(ellipse((0,0),2,1),(0,0),-3)",
+          "angleMode": "radians"
+        }
+      },
+      "expected": {
+        "kind": "projected-conic",
+        "coefficients": [
+          "1/36",
+          "0",
+          "1/9",
+          "0",
+          "0",
+          "-1"
+        ],
+        "coefficientProjection": "stored-binary64",
+        "coverageIDs": [
+          "GEO-006",
+          "GEO-020",
+          "GEO-033"
+        ],
+        "basis": "Read the actual transformed coefficients and approximate types. Each coefficient must equal the independent nearest-even binary64 projection of its exact rational source."
       }
     }
   ]

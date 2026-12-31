@@ -3,22 +3,28 @@
 from decimal import Decimal, localcontext
 from fractions import Fraction
 from functools import lru_cache
+from copy import deepcopy
 import json
 import math
 from pathlib import Path
 import sys
 
 from test_conic_transform_reference import rational
-from test_exact_geometry_reference import check as check_error, check_value
+from test_exact_geometry_reference import check as check_error, check_value, unpack_mcp
 from test_native_polynomial_solve_reference import main
 from version import ROOT
 
 FIXTURE = ROOT / 'Docs/ValidationCases/ConicArea.json'
 
 
-def square_reference(coefficients):
+def square_reference(coefficients, coefficient_projection=None):
     """Use the homogeneous 3x3 determinant, not the product's center evaluation."""
-    a, b, c, d, e, f = map(rational, coefficients)
+    values = list(map(rational, coefficients))
+    if coefficient_projection == 'stored-binary64':
+        values = [Fraction.from_float(float(value)) for value in values]
+    elif coefficient_projection is not None:
+        raise ValueError('Unknown reference coefficient projection contract')
+    a, b, c, d, e, f = values
     delta = 4*a*c-b*b
     if delta <= 0:
         return None
@@ -83,7 +89,26 @@ def check(case, output, error):
         target = ({'exact': expected['value']} if expected['scalarType'] == 'exact'
                   else {'numeric': expected['value'], 'maxULPs': 0, 'scalarType': 'real'})
         return check_value(output.get('value'), target)
-    square = square_reference(expected['coefficients'])
+    if kind == 'projected-conic':
+        if error is not None or not isinstance(output, dict) or output.get('exact') is not False:
+            return ['The numerical conic image lost its approximate geometry contract']
+        try:
+            if set(output['value']) != {'geometry'}:
+                raise ValueError('A typed geometric object is required')
+            conic = output['value']['geometry']['_0']
+            if conic['kind'] != 'conic' or conic['points'] != [] or len(conic['parameters']) != 6:
+                raise ValueError('A general quadratic must have exactly six coefficients and no points')
+            for actual, source in zip(conic['parameters'], expected['coefficients']):
+                if set(actual) != {'real'} or set(actual['real']) != {'_0'}:
+                    raise ValueError('The numerical coefficient is not a stored real')
+                number = actual['real']['_0']
+                target = float(rational(source))
+                if type(number) not in (int, float) or not math.isfinite(number) or float(number).hex() != target.hex():
+                    raise ValueError('The stored binary64 coefficient differs from independent rounding')
+        except (KeyError, TypeError, ValueError) as failure:
+            return [str(failure)]
+        return []
+    square = square_reference(expected['coefficients'], expected.get('coefficientProjection'))
     if kind == 'non-ellipse':
         if square is not None:
             return ['The independent determinant does not justify rejecting an ellipse']
@@ -151,6 +176,39 @@ def self_test():
         verify('reject '+label, bool(check(sample, bad, None)))
     verify('reject exact relabel', bool(check(sample, {**good, 'exact': True}, None)))
     verify('reject unexpected domain error', bool(check(sample, None, {'code': 'domain_error', 'message': 'unsupported'})))
+    # Ordinary numerical conic images have a declared binary64 coefficient
+    # boundary. Check its exact bits before measuring that different polynomial.
+    stored_a = Fraction.from_float(float(Fraction(1, 36)))
+    stored_c = Fraction.from_float(float(Fraction(1, 9)))
+    verify('stored A binary64 ratio', stored_a == Fraction(2001599834386887, 72057594037927936))
+    verify('stored C binary64 ratio', stored_c == Fraction(2001599834386887, 18014398509481984))
+    stored_pi_coefficient = Fraction(36028797018963968, 2001599834386887)
+    stored_square = square_reference(cases['negative-dilation']['expected']['coefficients'], 'stored-binary64')
+    verify('stored polynomial area identity', stored_square == stored_pi_coefficient**2)
+    verify('stored polynomial differs from the ideal input',
+           stored_square != 18**2 and projected_square(stored_square) != projected_square(Fraction(18**2)))
+    conic_reply = {'exact': False, 'value': {'geometry': {'_0': {'kind': 'conic', 'points': [],
+                   'parameters': [{'real': {'_0': float(rational(s))}} for s in ['1/36','0','1/9','0','0','-1']]}}}}
+    verify('independent stored coefficient reply', not check(cases['negative-dilation-returned-coefficients'], conic_reply, None))
+    malformed_conic = deepcopy(conic_reply)
+    malformed_conic['value']['geometry']['_0']['parameters'][0]['real']['_0'] = math.nextafter(float(Fraction(1,36)), math.inf)
+    verify('reject a changed stored coefficient', bool(check(cases['negative-dilation-returned-coefficients'], malformed_conic, None)))
+    scalar_reply = {'jsonrpc': '2.0', 'id': 'stored-document-measure', 'result': {'isError': False,
+        'structuredContent': {'result': projected_square(Fraction(4))},
+        'content': [{'type': 'text', 'text': repr(projected_square(Fraction(4)))}]}}
+    decoded, error, issues = unpack_mcp(scalar_reply, numeric_scalar=True)
+    verify('declared numeric scalar MCP wrapper',
+           not issues and error is None and not check(cases['stored-document-measure'], decoded, error))
+    for label, replacement in [('extra field', {'result': 2.0, 'extra': 1}),
+                               ('missing result', {}), ('boolean scalar', {'result': True}),
+                               ('bare number', 2.0)]:
+        bad = deepcopy(scalar_reply)
+        bad['result']['structuredContent'] = replacement
+        verify('reject scalar wrapper '+label, bool(unpack_mcp(bad, numeric_scalar=True)[2]))
+    disagreement = deepcopy(scalar_reply)
+    disagreement['result']['content'][0]['text'] = '0'
+    verify('reject scalar text disagreement', bool(unpack_mcp(disagreement, numeric_scalar=True)[2]))
+    verify('undeclared scalar wrapper stays rejected', bool(unpack_mcp(scalar_reply, numeric_scalar=False)[2]))
     result = {'schemaVersion': 1, 'passed': True, 'referenceControlCount': len(checks),
               'checks': checks, 'scope': 'Independent Fraction determinant and Machin/Decimal references; no product execution.'}
     output = ROOT / 'artifacts/conic-area/ReferenceControls.json'

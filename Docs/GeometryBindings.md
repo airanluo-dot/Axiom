@@ -57,10 +57,18 @@ legacy center/start/end construction explicitly. Circle and ellipse
 `glider(object,t)` uses one full turn for an increase of one in `t`;
 `gliderRadians` retains literal angular parameters used in existing files.
 
-Line coefficients/intersections, polygon signed areas, rational coordinates and
-exact similarities preserve rational values. Norms are exact when their square
-roots are rational. Trigonometric angles, general conic intersections, arc-through
-construction and the numerical constraint solver use binary64. Conversions reject
+Line coefficients/intersections, polygon signed areas and rational similarities
+of points, lines, rays, circles, polygons and source-defined arcs preserve their
+supported rational values. Norms are exact when their square roots are rational.
+General conic transformations currently use the numerical geometry backend and
+return an approximate quadratic with stored binary64 coefficients. Measurements
+of that typed value use those actual coefficients. There is no hidden exact
+conic-source field: even an exact ellipse followed by an exact dilation currently
+crosses this declared numerical boundary. The original expression can remain in
+the document, but the evaluated conic does not retain exact transformation
+provenance. Complete nested exact conic transformations remain a limitation.
+Trigonometric angles, the general conic numerical intersection fallback,
+arc-through construction and the numerical constraint solver use binary64. Conversions reject
 unrepresentable coordinates. Undefined, coincident, degenerate and out-of-range
 cases return errors or explicit degenerate objects according to the operation;
 they are not replaced with invented points. Area/interior angles require a simple

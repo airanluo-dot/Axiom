@@ -111,3 +111,26 @@ IEEE 有理值分别是 2001599834386887/72057594037927936 与
 structuredContent 的单一 result 字段，text 仍是原数字。新 fixture 未开启既有
 numericScalar opt-in，导致包装误判。修正时仍须严格核对包装、类型和文本一致，
 并保留这份原始失败；当前未把它描述为产品协议已经修改或原验证器原样通过。
+
+## 两层输入契约的验证器修正
+
+原 35 个 case ID 和 request 全部保留。只有 negative-dilation 的参考增加明确的
+stored-binary64 系数边界声明；原理想有理系数数组仍保留，并由 Fraction 独立舍入
+为实际 IEEE 比值后求面积。其 π 倍系数由独立计算固定为
+36028797018963968/2001599834386887，最终仍要求零 ULP 偏差。
+新增第 36 个请求直接读取同一伸缩的返回值，严格核对六个系数的每个 binary64
+值及近似类型。新增 Swift 方法按固定 IEEE 编码核对系数；原面积方法只改这一个
+与既有输入合同不符的理想参考值，其余数学要求不变。
+
+geometry.measure 单项启用已有 numericScalar=true 声明。复用原严格包装解析，
+没有修改 MCP 产品或公共验证器。新增控制拒绝多字段、缺字段、布尔伪数字、
+裸 structuredContent 数字、文本不一致，以及未显式声明 scalar 的包装。
+独立参考控制从 27 项增至 40 项；它们不算产品接口执行。
+
+[ReferenceRevision.json](Evidence/ConicArea/ReferenceRevision.json) 完整记录原/新声明、
+新增请求、保持不变的 35 组输入和 34 组原 expected。
+[GeometryBindings.md](GeometryBindings.md) 已补正过于泛化的精确变换描述。
+数值 conic 变换缺少精确 source 元数据仍是产品范围限制，不能因本面积修复而
+声称嵌套 conic 变换已完整精确。728 的原始理想参考失败与包装误判原件保持不变。
+
+本次修正不修改任何产品 Sources。实际验证仍须来自后续专属 run。
