@@ -7972,7 +7972,7 @@
       "module": "AxiomDocument",
       "source": "Docs/ProductRequirements.md",
       "implementation": "partial",
-      "automatedVerification": "failed",
+      "automatedVerification": "partial_pass",
       "acceptance": "pending",
       "evidence": [
         {
@@ -7982,6 +7982,14 @@
           "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52952220961",
           "record": "Docs/Evidence/DocumentCompatibility-Before.json",
           "scope": "Original committed schema-1 document preserved. Fixed 18 current/future header cases per real helper: 10/18 each. Eight unsupported versions are misreported as current-format missing data/type errors; rejected bytes remain intact. This is not a cross-schema migration or native acceptance."
+        },
+        {
+          "sourceCommit": "1890d47d06483d50c2f3baad6adec1f1292dba0c",
+          "sourceFingerprint": "cefe4f0691199380a3f6ce7a91f683600748ffd06d97a5be874e731b2db5c217",
+          "build": 67,
+          "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52953929900",
+          "record": "Docs/Evidence/DocumentCompatibility-After.json",
+          "scope": "Actual original cf7055b schema-1 document retains all fields and bytes on open; explicit save-copy and cross-helper JSON/Markdown roundtrips pass. Same 18 compatibility cases per helper improve from 10/18 to 18/18, including version-first diagnosis for changed future shapes without rewriting. 54 actual XCTest methods and 36 file operations per helper pass. No invented alternate schema migration, native UI or final acceptance."
         }
       ]
     },
