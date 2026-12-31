@@ -20,7 +20,7 @@ enum ScalarElementary {
         switch status {
         case AXIOM_NATIVE_SUCCESS: return output
         case AXIOM_NATIVE_DOMAIN:
-            if ["sec", "csc", "cot", "csch", "coth"].contains(operation) { throw MathError.divisionByZero }
+            if ["sec", "csc", "cot", "csch", "coth", "pi:sec", "pi:csc", "pi:cot"].contains(operation) { throw MathError.divisionByZero }
             throw MathError.domain("\(operation) is undefined at the supplied argument")
         case AXIOM_NATIVE_RESOURCE_LIMIT, AXIOM_NATIVE_ALLOCATION_FAILURE:
             throw MathError.resourceLimit("\(operation) exceeds the scalar input or finite nonzero binary64 range")
@@ -57,6 +57,10 @@ enum ScalarElementary {
         case "cbrt": return try root(.exact(x), degree: .integer(3))
         default: return nil
         }
+    }
+
+    static func circular(_ name: String, piMultiple: Rational, offset: Rational) throws -> MathValue {
+        .real(try enclosed("pi:" + name, offset, parameter: piMultiple))
     }
 
     static func fractionalFactorial(_ argument: Rational) throws -> MathValue {
@@ -125,11 +129,12 @@ enum ScalarElementary {
             default: (sine, cosine) = (-c, s)
             }
         } else {
-            // The evaluator stores pi as Double.pi. Respect its exact
-            // representable multiples while retaining neighbouring inputs.
-            let phase = x.remainder(dividingBy: .pi)
-            sine = phase == 0 ? phase : sin(x)
-            cosine = abs(phase) == .pi / 2 ? 0 : cos(x)
+            // A finite binary64 radian is a rational number. Apart from zero
+            // it cannot be an exact multiple of pi/2. Range reduction by the
+            // rounded Double.pi can incorrectly turn even large integers into
+            // poles. Explicit symbolic turns have their own source-based path.
+            sine = sin(x)
+            cosine = cos(x)
         }
         switch name {
         case "sin": return sine

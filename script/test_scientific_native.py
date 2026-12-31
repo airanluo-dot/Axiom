@@ -101,7 +101,25 @@ def main():
         if not cases:
             raise ValueError('Missing fixed native references')
         receipt['results'] = [invoke(library,row) for row in cases]
+        # Also call the C entry directly at the exact rational represented
+        # by each real argument and at the two components of each q*pi+r.
+        turns = ROOT/'Docs/ValidationCases/Radians.json'
+        receipt['radiansSHA256'] = digest(turns)
+        receipt['radianResults'] = []
+        for row in json.loads(turns.read_text())['cases']:
+            target = row['expected']
+            name = ('sin','cos','tan','csc','sec','cot')[int(row['requirement'][3:])-1]
+            multiple = Fraction(target['piMultiple'])
+            operation = 'pi:'+name if multiple else name
+            item = dict(id=row['id'], arguments=row['request']['arguments'], expected=target,
+                        native={'operation': operation, 'input': target['radianOffset'],
+                                'parameter': str(multiple) if multiple else ''})
+            receipt['radianResults'].append(invoke(library, item))
         for identifier, op, text, parameter, expected in [
+            ('missing-pi-coefficient', b'pi:sin', b'1', b'', 1),
+            ('invalid-pi-operation', b'pi:root', b'1', b'2', 1),
+            ('invalid-pi-coefficient', b'pi:tan', b'1', b'1/0', 1),
+            ('unexpected-trig-parameter', b'cos', b'1', b'2', 1),
             ('empty', b'sin', b'', b'', 1), ('negative-denominator', b'sin', b'3/-2', b'', 1),
             ('zero-denominator', b'sin', b'1/0', b'', 1), ('embedded-nul', b'exp', b'3\0', b'', 1),
             ('no-degree', b'root', b'5', b'', 1), ('invalid-degree', b'root', b'1', b'1/2', 2),
@@ -116,11 +134,11 @@ def main():
         with ThreadPoolExecutor(max_workers=4) as pool:
             for item in pool.map(lambda row: invoke(library,row), cases):
                 receipt['concurrentCalls'].append({k:item[k] for k in ['id','passed','status','actualHex']})
-        if digest(path) != receipt['librarySHA256']:
+        if digest(path) != receipt['librarySHA256'] or digest(turns) != receipt['radiansSHA256']:
             raise ValueError('Native test library changed during verification')
     except (ValueError, RuntimeError, KeyError, OSError, AttributeError) as exc:
         receipt['verificationIssues'].append(str(exc))
-    keys = ('results','boundaries','concurrentCalls')
+    keys = ('results','radianResults','boundaries','concurrentCalls')
     receipt['passed'] = not receipt['verificationIssues'] and all(
         receipt[key] and all(r['passed'] for r in receipt[key]) for key in keys)
     receipt['finishedAt'] = datetime.now(timezone.utc).isoformat()

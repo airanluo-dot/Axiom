@@ -1,5 +1,22 @@
 # Axiom development continuation
 
+## RadianArithmetic on `codex/cloud-computation-20261231`, build 64
+
+Parent `3e569da64e28916365fac703b844c4c2f2bc3aef`. The source fingerprint is
+`07c25d98dbc6acf29cd6e527c63ba86ff738492c14d953290cfff55d99bc9d2b`. [Results and commands](Evidence/Cloud-RadianArithmetic.json)
+and [raw outputs](Evidence/Cloud-RadianArithmetic.zip) are from Linux before the push.
+
+Removed the rounded-π remainder test that turned numeric inputs into false zeros and poles. Direct symbolic turns retain their rational offsets through the native Arb calculation. The CLI and MCP improved from 67/138 each to 138/138. The ABI passed all 138 radian, 94 existing scientific, 18 boundary and 94 concurrent checks. Linux passed 1113 XCTest, 70 Swift Testing and 41 executable suites.
+
+[Radian rules and limits](RadianArithmetic.md) explain when a source
+constant survives evaluation. [Build 64 before this change](Evidence/Cloud-build64-Results.json)
+matched the [PR 1 portable job](https://github.com/airanluo-dot/Axiom/actions/runs/52914142268/job/163818420685)
+with an identical tree, 1108 XCTest, 70 Swift Testing and 40 suites. The
+[Mac job](https://github.com/airanluo-dot/Axiom/actions/runs/52914142268/job/163818420291)
+is now running that earlier tree. These radian changes need separate Darwin
+verification. Next audit rational graph contacts and asymptotes using
+FunctionFeatureAnalysis.swift and the original denominator exclusions.
+
 ## Native64 on `codex/cloud-computation-20261231`, build 64
 
 Parent `cd9e00a8bcbfb90c0081e6a713f5e81defefe560`. The source fingerprint is

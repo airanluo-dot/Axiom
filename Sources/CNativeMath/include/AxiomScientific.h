@@ -9,7 +9,9 @@ extern "C" {
 /* Real functions of rational inputs. ASCII -?[0-9]+(/[0-9]+)? with a positive
  * denominator, at most 200002 bytes each. The parameter is a logarithm base
  * for log, a nonzero integer degree of magnitude <= 100000 for root, and
- * absent otherwise. degrees selects degrees for circular functions only.
+ * a required rational multiple q for pi:sin, pi:cos, pi:tan, pi:sec, pi:csc,
+ * pi:cot with argument q*pi + input in radians, and absent otherwise.
+ * degrees selects degrees for unprefixed circular functions only.
  *
  * FLINT/Arb balls are projected through two directed MPFR bounds. A result
  * is returned only on one finite nearest-even projection, at 128..32768 bits.

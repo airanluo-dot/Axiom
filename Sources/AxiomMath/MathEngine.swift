@@ -146,6 +146,10 @@ final class ExpressionEvaluator {
     let engine: MathEngine
     let componentSelection: Bool
     var globalBindings: [String: MathValue]
+    // Symbolic turns are scoped exactly like numeric arguments. Do not
+    // attach expression provenance to serializable binary64 MathValues.
+    var localTurns: [String: RadianForm] = [:]
+    var globalTurns: [String: RadianForm] = [:]
     var steps = 0
     var randomFrameSeed: UInt64
     var randomOrdinal: UInt64 = 0
@@ -255,6 +259,8 @@ final class ExpressionEvaluator {
                     default: break
                     }
                 }
+                if values.count == 1, let angle = try circularSource(function, expression: arguments[1],
+                        argument: values[0], variables: variables, builtinOnly: true) { return angle }
                 return try checked(BuiltinFunctions.apply(function, values, options: engine.options, matrixBackend: engine.matrixBackend, geometryBackend: engine.geometryBackend))
             }
             if name == "onDomain" {
@@ -311,6 +317,9 @@ final class ExpressionEvaluator {
                         try visit(index + 1, local: nested)
                     }
                 }
+                let savedTurns = localTurns
+                for name in names { localTurns.removeValue(forKey: name) }
+                defer { localTurns = savedTurns }
                 try visit(0, local: variables)
                 if let matrix {
                     let rows = try matrix.grouped(result).map(MathValue.list)
@@ -326,6 +335,9 @@ final class ExpressionEvaluator {
                 guard stride != 0 else { throw MathError.domain("Sequence step cannot be zero") }
                 var index = start; var result: MathValue?; var values: [MathValue] = []
                 var local = variables
+                let savedTurns = localTurns
+                localTurns.removeValue(forKey: variable)
+                defer { localTurns = savedTurns }
                 while stride > 0 ? index <= end : index >= end {
                     local[variable] = .integer(Int64(index))
                     let value = try evaluate(arguments[0], variables: local, depth: depth + 1)
@@ -342,21 +354,30 @@ final class ExpressionEvaluator {
                 guard arguments.count >= 3, arguments.count % 2 == 1 else { throw MathError.functionArity(name, expected: "expression, variable, value, ...", actual: arguments.count) }
                 var local = variables
                 var overrides: [String: MathValue] = [:]
+                var turns: [String: RadianForm] = [:]
                 for index in stride(from: 1, to: arguments.count, by: 2) {
                     guard case .symbol(let variable) = arguments[index] else { throw MathError.domain("with requires variable names in odd argument positions") }
                     let key = MathEngine.canonicalIdentifier(variable)
                     let value = try evaluate(arguments[index + 1], variables: variables, depth: depth + 1)
                     local[key] = value; overrides[key] = value
+                    turns[key] = try turnForBinding(arguments[index+1], value: value, variables: variables)
                 }
-                let savedGlobals = globalBindings
+                let savedGlobals = globalBindings, savedGlobalTurns = globalTurns, savedLocalTurns = localTurns
                 globalBindings.merge(overrides) { _, new in new }
-                defer { globalBindings = savedGlobals }
+                for key in overrides.keys { globalTurns[key] = turns[key]; localTurns[key] = turns[key] }
+                defer { globalBindings = savedGlobals; globalTurns = savedGlobalTurns; localTurns = savedLocalTurns }
                 return try evaluate(arguments[0], variables: local, depth: depth + 1)
             }
             if name == "derivative" {
                 guard arguments.count == 2 || arguments.count == 3, case .symbol(let variable) = arguments[1] else { throw MathError.functionArity(name, expected: "expression, variable, [point]", actual: arguments.count) }
                 var local = variables
-                if arguments.count == 3 { local[variable] = try evaluate(arguments[2], variables: variables, depth: depth + 1) }
+                let savedTurns = localTurns
+                defer { localTurns = savedTurns }
+                if arguments.count == 3 {
+                    let value = try evaluate(arguments[2], variables: variables, depth: depth + 1)
+                    local[variable] = value
+                    localTurns[variable] = try turnForBinding(arguments[2], value: value, variables: variables)
+                }
                 let derived = try engine.derivative(arguments[0], variable: variable)
                 return try evaluate(derived, variables: local, depth: depth + 1)
             }
@@ -370,11 +391,16 @@ final class ExpressionEvaluator {
                 }) { x in
                     var local = variables; local[key] = .real(x)
                     let integrand = ExpressionEvaluator(engine: self.engine, globalBindings: globals, componentSelection: self.componentSelection)
+                    integrand.globalTurns = self.globalTurns
+                    integrand.localTurns = self.localTurns
+                    integrand.localTurns.removeValue(forKey: key)
                     return try integrand.evaluate(arguments[0], variables: local, depth: depth + 1)
                 }.resolvedValue()
             }
             let values = try arguments.map { try evaluate($0, variables: variables, depth: depth + 1) }
-            return try applyCall(name, values: values, variables: variables, depth: depth)
+            if values.count == 1, let angle = try circularSource(name, expression: arguments[0],
+                    argument: values[0], variables: variables) { return angle }
+            return try applyCall(name, values: values, variables: variables, depth: depth, sources: arguments)
         }
     }
 
@@ -408,8 +434,13 @@ final class ExpressionEvaluator {
 
     /// The ordinary evaluator and selective list-component evaluator use this
     /// same dispatcher; a native override must never become a builtin guess.
-    func applyCall(_ name: String, values: [MathValue], variables: [String: MathValue], depth: Int, builtinOnly: Bool = false) throws -> MathValue {
+    func applyCall(_ name: String, values: [MathValue], variables: [String: MathValue], depth: Int,
+                   builtinOnly: Bool = false, sources: [MathExpression]? = nil) throws -> MathValue {
         try Task.checkCancellation()
+        if builtinOnly, values.isEmpty {
+            if name == "pi" { return .real(.pi) }
+            if name == "tau" { return .real(2 * .pi) }
+        }
         if builtinOnly || name == "point" {
             return try checked(BuiltinFunctions.apply(name, values, options: engine.options, matrixBackend: engine.matrixBackend, geometryBackend: engine.geometryBackend))
         }
@@ -421,7 +452,17 @@ final class ExpressionEvaluator {
             // Only the function's own parameters shadow document globals.
             // Caller parameters are not free variables of another function.
             var local = globalBindings
-            for (parameter, value) in zip(function.parameters, values) { local[parameter] = value }
+            var turns = globalTurns
+            for i in values.indices {
+                let parameter = function.parameters[i]
+                local[parameter] = values[i]
+                if let sources {
+                    turns[parameter] = try turnForBinding(sources[i], value: values[i], variables: variables)
+                } else { turns.removeValue(forKey: parameter) }
+            }
+            let savedTurns = localTurns
+            localTurns = turns
+            defer { localTurns = savedTurns }
             let savedSeed = randomFrameSeed, savedOrdinal = randomOrdinal
             randomFrameSeed = SimulationSeed.derive(engine.randomSeed, components: ["function", name] + (try values.map(SimulationSeed.key)))
             randomOrdinal = 0
@@ -439,6 +480,13 @@ final class ExpressionEvaluator {
             let function = try engine.functionDerivative(reference.name, order: reference.order)
             return try broadcastArguments(values) { inputs in
                 var local = globalBindings; local[function.parameter] = inputs[0]
+                let savedTurns = localTurns
+                var turns = globalTurns
+                if let argument = sources?.first {
+                    turns[function.parameter] = try turnForBinding(argument, value: inputs[0], variables: variables)
+                } else { turns.removeValue(forKey: function.parameter) }
+                localTurns = turns
+                defer { localTurns = savedTurns }
                 return try evaluate(function.expression, variables: local, depth: depth + 1)
             }
         }
