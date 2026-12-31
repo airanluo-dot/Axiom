@@ -189,3 +189,25 @@ the controlled SwiftMath resource adapter resolve that path for app and helper
 processes. Packaged processes never fall back to absolute development checkout
 paths. No resource symlinks are placed at the app root or in Helpers; the actual
 relocated executables exercise version, schema, native math and formula resources.
+
+## Evaluation lifetime and optional local explanations
+
+Each window owns a single SwiftUI task keyed by its document inputs and
+explicit refresh token. It publishes a computed snapshot only when its
+original input is still current. A file editor that preserved the revision
+but changed a variable must not leave the old result available for a new
+explanation.
+
+After opt-in and a separate button click the app sends the chosen source and
+verified result with its engine notes. The request follows the local
+[LM Studio compatible API](https://lmstudio.ai/docs/developer/openai-compat).
+An empty model field requests the local models list before sending the
+completion. The conventional localhost name is pinned to IPv4 loopback.
+Use an explicit IPv6 literal for an IPv6-only listener. Credentials and URL
+query components are not part of this interface. A
+[URLSession redirect delegate](https://developer.apple.com/documentation/foundation/urlsessiontaskdelegate)
+declines every redirect. The native client checks the actual response
+address, bounds received data at 1 MiB and displays suggestion text separately
+from transport errors. An explanation never enters the evaluation engine,
+undo history or workspace encoding. The local service is a separately
+configured application whose own behavior is outside Axiom.

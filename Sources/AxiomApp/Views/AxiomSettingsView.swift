@@ -36,7 +36,11 @@ struct AxiomSettingsView: View {
                     .disabled(!localAIEnabled)
                 TextField("模型名称（留空使用已加载模型）", text: $model)
                     .disabled(!localAIEnabled)
-                Text("兼容 LM Studio 的本机 OpenAI 接口。计算引擎先给出结果，模型只解释结果；关闭服务不影响数学计算。")
+                if localAIEnabled, (try? LocalExplanationService.baseURL(endpoint)) == nil {
+                    Label("请输入有效的本机回环地址，例如 http://127.0.0.1:1234/v1。", systemImage: "exclamationmark.triangle")
+                        .font(.callout).foregroundStyle(.secondary)
+                }
+                Text("兼容 LM Studio 等本机服务。在学习模式点击“解释计算结果”后，Axiom 才会发送该公式、结果与计算说明。请使用可信的本机服务。关闭功能不影响计算。")
                     .font(.callout).foregroundStyle(.secondary)
             }
             .formStyle(.grouped)
