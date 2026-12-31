@@ -51,6 +51,9 @@ public struct RecognitionLayoutCandidate: Codable, Equatable, Sendable, Identifi
     public var limitations: [String]
     public var requiresCorrection: Bool
     public var heuristicVersion: String
+    /// Present only for a separate, whole-drawing Core ML observation.
+    /// Such a candidate does not claim any PencilKit transcript ranges.
+    public var formulaEvidence: StrokeFormulaEvidence?
     public init(id: String, kind: String, expression: String, latex: String, bounds: RecognitionBounds,
                 sourceTokenIDs: [String], sourceObservationIndices: [Int], evidence: [String], limitations: [String], sourceStrokeIDs: [UUID]? = nil) {
         self.id = id; self.kind = kind; self.expression = expression; self.latex = latex; self.bounds = bounds

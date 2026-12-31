@@ -147,6 +147,9 @@ public struct RecognitionResult: Codable, Equatable, Sendable {
     public var recognitionLevel: String?
     public var requestConfiguration: RecognitionRequestConfiguration?
     public var strokeLayout: HandwritingRecognitionLayout?
+    /// Incomplete or unsuitable auxiliary predictions remain reviewable,
+    /// without becoming candidates or overwriting the PencilKit transcript.
+    public var unadoptedStrokeFormula: StrokeFormulaEvidence?
     /// Present only for the explicit Core ML formula-image entry point. Ordinary
     /// Vision OCR and PencilKit results retain their existing contracts.
     public var formula: FormulaRecognitionResult?

@@ -99,7 +99,7 @@
       "module": "AxiomMath",
       "source": "Docs/ProductRequirements.md",
       "implementation": "partial",
-      "automatedVerification": "failed",
+      "automatedVerification": "partial_pass",
       "acceptance": "pending",
       "evidence": [
         {
@@ -142,6 +142,12 @@
           "referenceResults": "Docs/Evidence/Build57-ReferenceResults.json",
           "previousCIResults": "Docs/Evidence/Build56-CIResults.json",
           "scope": "Build56 Darwin hyperbolic C98/98 and CLI/MCP94/94 passed; elementary137/140 still failed in three near-unit logarithms. Build57 compensated log1p/fma repair passes C/CLI/MCP140/140 on Linux; arithmetic36/36 each also passes. State remains failed until actual new Darwin verification."
+        },
+        {
+          "record": "Docs/Evidence/Cloud-StrokeRecovery.json",
+          "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52898681523/job/163767874247",
+          "sourceCommit": "1d0745ae81c70933db1561661dfa92bdc8ed5745",
+          "scope": "Darwin native/CLI/MCP elementary cases each 140/140 including the previous three near-unit logarithms. Hyperbolic 98 native and 94 per helper, arithmetic 36 per helper. Broader complex acceptance is open."
         }
       ]
     },
@@ -4116,6 +4122,12 @@
           "referenceResults": "Docs/Evidence/Build57-ReferenceResults.json",
           "previousCIResults": "Docs/Evidence/Build56-CIResults.json",
           "scope": "Build56 completed printed-image protocol and mathematical evidence remains archived separately from failed stroke recognition. Build57 adds real CLI/MCP executable identities and an identified unchanged Swift Testing host; no new native model or broad OCR pass is claimed."
+        },
+        {
+          "record": "Docs/Evidence/Cloud-StrokeRecovery.json",
+          "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52898681523/job/163767874247",
+          "sourceCommit": "1d0745ae81c70933db1561661dfa92bdc8ed5745",
+          "scope": "Six image inputs passed both packaged formula endpoints, with 20 structure/value checks. Fast Vision still missed layout on the two-dimensional text control. General image recognition remains open."
         }
       ]
     },
@@ -4176,6 +4188,12 @@
           "referenceResults": "Docs/Evidence/Build57-ReferenceResults.json",
           "previousCIResults": "Docs/Evidence/Build56-CIResults.json",
           "scope": "Build56 isolated Swift raster and four independent packaged stroke calls trap in PencilKit preference initialization before PNG/model inference, with actual CFEqual(NULL) stacks. Build57 generated executable/test-host identities and explicit stage diagnostics await Darwin validation; original fraction nil and pixel orientation remain independently unaccepted."
+        },
+        {
+          "record": "Docs/Evidence/Cloud-StrokeRecovery.json",
+          "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52898681523/job/163767874247",
+          "sourceCommit": "1d0745ae81c70933db1561661dfa92bdc8ed5745",
+          "scope": "Original three nil PencilKit subset responses and zero candidates reproduced. The same drawing registered 27/27 points and the separate offline formula mode returned a correct fraction. New selection, negative controls and correction arithmetic passed on archived observations. Awaiting new Darwin live execution."
         }
       ]
     },
@@ -4194,6 +4212,12 @@
           "referenceResults": "Docs/Evidence/Build51-ReferenceResults.json",
           "record": "Docs/RecognitionVerification.md",
           "scope": "Native recognition sheet uses formula/text choice for both images and actual strokes, retains original input and raw proposals, and shares the existing incomplete/multiregion review policy. Shared review/contract tests passed; physical handwriting and correction UI acceptance pending."
+        },
+        {
+          "record": "Docs/Evidence/Cloud-StrokeRecovery.json",
+          "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52898681523/job/163767874247",
+          "sourceCommit": "1d0745ae81c70933db1561661dfa92bdc8ed5745",
+          "scope": "The archived raw drawing proposal and simulated denominator edit were independently parsed and evaluated by both helpers. No physical edit was tested."
         }
       ]
     },
@@ -5822,19 +5846,19 @@
   ],
   "developmentCheckpoint": {
     "build": 61,
-    "branch": "codex/build61-20261231",
+    "branch": "codex/cloud-integration-20261231",
     "restoredCommit": "1d0745ae81c70933db1561661dfa92bdc8ed5745",
     "continuation": "Docs/DevelopmentProgress.md",
-    "validation": "Build61 integration in progress; complete new-source verification has not run.",
+    "validation": "Targeted Linux replay and correction math only. Complete integration verification remains pending.",
     "verificationRecord": "Docs/Verification-2026-12-31.md",
     "previousImplementationCommit": "1e97c96009098713cdb685c8a74220401dfb4e3d",
-    "implementationParent": "1e97c96009098713cdb685c8a74220401dfb4e3d",
+    "implementationParent": "697d1ac62e52ea64a39d23ae8370aeb0f0ca9327",
     "previousReferenceResults": "Docs/Evidence/Build60-ReferenceResults.json",
     "previousCI": "https://github.com/airanluo-dot/Axiom/actions/runs/52898681523",
     "previousCIResults": "Docs/Evidence/Build58-PortableCIResults.json",
-    "ciStatus": "Previous main Build58 native tests have one preserved original handwriting fraction-candidate assertion failure. Build61 has no shared/native/physical result yet.",
-    "sourceFingerprint": "4c833a63ef0c9bcba5524bc9857d69109e687c66737c353ac7347ed98abeb9b8",
-    "previousNativeCIResults": "Docs/Evidence/Build57-FocusedAttempt2Results.json",
+    "ciStatus": "Build 58 native and portable jobs both failed. Original failure and independent passes are archived. This new source needs live native validation.",
+    "sourceFingerprint": "4d31694119203cd88b317bdf07d5ffa5441779433339f458e9d6874ad6b3fedf",
+    "previousNativeCIResults": "Docs/Evidence/Cloud-StrokeRecovery.json",
     "lastCompleteSharedSourceFingerprint": "ee2411cc2437a2fbdc9421588ad637ae8e7ee1e28c79a1efed4686cbc0c61364",
     "lastCompleteSharedReferenceResults": "Docs/Evidence/Build60-ReferenceResults.json",
     "moduleReferenceResults": "Docs/Evidence/NativeFactor-GitOwnership-Results.json",

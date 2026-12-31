@@ -246,6 +246,16 @@ two-dimensional layout acceptance requirements before treating OCR as complete.
 drawings continue to use PencilKit. `languages` retains its existing array of
 language identifiers; an empty array selects automatic text/stroke recognition.
 
+When queried groups lack usable text in an isolated stack with a horizontal
+rule, the drawing text route can request one local whole-drawing observation.
+The PencilKit transcript, nil group values, language settings and token ranges
+stay intact. A complete single fraction may appear in `layoutCandidates` with
+`formulaEvidence.formula` and `formulaEvidence.raster`. Its stroke IDs cover the
+original drawing. Its PencilKit token and observation arrays are empty. Use the
+candidate only after review. Incomplete or out-of-scope observations are retained
+in `unadoptedStrokeFormula`. Failures remain in `nativeFailures`. The primary
+`text` can be empty even when there is a usable correction candidate.
+
 For a formula image or formula drawing, explicitly set `imageMode:"formula"`.
 The existing parameter name also applies to the `drawing` source. Images call
 the shared `AxiomRecognitionEngine.recognizeFormulaImage`; drawings call

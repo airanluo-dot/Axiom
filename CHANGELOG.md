@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.1.0 Beta 1 development — cloud integration (unreleased)
+
+- Keep original PencilKit observations when recognition returns no text. Offer a
+  separately sourced local formula suggestion for stacked handwritten fractions
+  and let the user inspect, select and correct it.
+- Check the relocated CLI and MCP fraction candidates, source drawing, actual
+  native calls and evaluation before and after a simulated manual correction.
+
 ## 0.1.0 Beta 1 development — Build 60 (unreleased)
 
 - Add bounded exact conic intersections using the existing native factors and FLINT Sturm-zero predicates; preserve arc membership, distinct points, exact incidence and unresolved-case diagnostics.

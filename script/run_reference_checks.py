@@ -27,6 +27,7 @@ SUITES = (
     'test_normal_tail_reference.py',
     'test_formula_context_reference.py',
     'test_recognized_latex_reference.py',
+    'test_handwriting_diagnostics.py',
     'test_scope_boundary_reference.py',
     'test_exact_geometry_reference.py',
     'test_complex_hyperbolic_reference.py',
@@ -62,6 +63,8 @@ def main():
     for name in SUITES:
         log = directory / (Path(name).stem + '.log')
         command = [sys.executable, str(ROOT / 'script' / name)]
+        if name == 'test_handwriting_diagnostics.py':
+            command += ['--binary-dir', str(ROOT / '.build/debug')]
         if name == 'test_student_workflow.py':
             command += ['--output', str(ROOT / 'artifacts/student-workflow/runs' / run_identifier)]
         began = time.monotonic()

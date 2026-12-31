@@ -64,6 +64,12 @@ public enum AxiomRecognitionEngine {
     }
 
     public static func recognizeStrokes(_ drawing: StrokeDrawing, languages: [String] = []) async throws -> RecognitionResult {
+        try await recognizeStrokes(drawing, languages: languages, formulaModelDirectory: nil)
+    }
+
+    // The development test host supplies its prepared model pack here. The
+    // installed interfaces always use the verified resources in the bundle.
+    static func recognizeStrokes(_ drawing: StrokeDrawing, languages: [String], formulaModelDirectory: URL?) async throws -> RecognitionResult {
         #if os(macOS)
         guard #available(macOS 27.0, *) else { throw RecognitionError.unsupportedPlatform }
         let source = try drawing.validated()
@@ -81,7 +87,8 @@ public enum AxiomRecognitionEngine {
             RecognitionTrace.emit("strokes.native", "begin")
             let native = try makeNativeStrokeDrawing(source)
             RecognitionTrace.emit("strokes.native", "end")
-            return try await NativeStrokeRecognition.recognize(source: source, native: native, recognizer: recognizer, languages: languages)
+            let primary = try await NativeStrokeRecognition.recognize(source: source, native: native, recognizer: recognizer, languages: languages)
+            return try await StrokeFormulaProposal.augment(primary, modelDirectory: formulaModelDirectory)
         }
         return try await withTaskCancellationHandler {
             let result = try await worker.value

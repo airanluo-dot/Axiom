@@ -128,6 +128,7 @@ On Apple Silicon with Xcode/macOS 27:
 
 ```sh
 python3 script/prepare_formula_model_probe.py
+python3 script/prepare_handwriting_formula_fixture.py --output artifacts/formula-model-probe/fixtures
 python3 script/bundle_formula_model.py \
   --model-cache artifacts/formula-model-probe/model \
   --output artifacts/formula-model/compiled
@@ -140,6 +141,7 @@ python3 script/native_swift_test.py --parallel
 python3 script/test_recognized_latex_reference.py
 python3 script/test_native_bundle.py dist/Axiom.app
 python3 script/test_formula_recognition_bundle.py dist/Axiom.app
+python3 script/diagnose_native_handwriting.py dist/Axiom.app
 ```
 
 The native test wrapper uses an actual embedded bundle identifier and records
@@ -210,3 +212,33 @@ The crash collector matches both `Axiom*` native tests and lowercase
 The six original printed-image fixtures, original PencilKit fraction assertion,
 and original handwriting structure/value assertions remain unchanged. No
 recognized formula is supplied in the input and no failed result is accepted.
+
+## Handwritten fractions when PencilKit has no text
+
+On [Build 58](https://github.com/airanluo-dot/Axiom/actions/runs/52898681523/job/163767874247)
+the identified host ran and all 27 original pen positions registered ink.
+PencilKit returned nil for the full drawing and for each of its three groups.
+No glyph tokens could be derived, so the layout step produced no candidate.
+Both moved helpers also returned zero candidates in text mode. The explicit
+drawing mode independently recognized a fraction and evaluated correctly from
+the same strokes. The [original archive](Evidence/Build58-Native-CI.zip)
+preserves these separate outcomes and raw model tokens.
+
+The text path now offers an additional local formula proposal for isolated
+stacked ink with missing group text. It sends only the original drawing through
+the installed drawing renderer and Core ML pack. The result retains the original
+PencilKit text, queried groups and token inventory. A proposed fraction requires
+a matching drawing, stroke IDs, image hash, a complete single-region prediction
+and a single LaTeX fraction with two nonempty arguments. Model evidence stays
+attached to the candidate. The raw prediction is presented for user selection.
+The shared editor performs any correction and mathematical validation.
+
+The two files in `Tests/Fixtures/StrokeFormula` are unmodified Build 58
+observations, checked against the ZIP by `script/test_handwriting_diagnostics.py`.
+Replaying them tests selection and provenance only. `--binary-dir .build/debug`
+also runs the mathematical checks on the archived prediction and a simulated
+manual denominator edit. Only a new native run can establish live inference.
+`script/diagnose_native_handwriting.py` requires both relocated text endpoints
+to preserve the original samples, provide a sourced fraction, and independently
+parse and evaluate the candidate before and after the edit. A completed process
+with zero candidates fails this check.

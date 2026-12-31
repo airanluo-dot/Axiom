@@ -1,7 +1,7 @@
 #if os(macOS)
 import Foundation
 import Testing
-import AxiomRecognition
+@testable import AxiomRecognition
 import AxiomMath
 
 /// These are deliberately drawn pen paths, not text rendered from a font and
@@ -32,7 +32,9 @@ private func handwrittenFraction() -> StrokeDrawing {
     } else { directory = nil }
     let result: RecognitionResult
     do {
-        result = try await AxiomRecognitionEngine.recognizeStrokes(drawing, languages: ["en-US"])
+        let modelPath = try #require(ProcessInfo.processInfo.environment["AXIOM_FORMULA_MODEL_DIRECTORY"])
+        let model = URL(fileURLWithPath: modelPath, isDirectory: true)
+        result = try await AxiomRecognitionEngine.recognizeStrokes(drawing, languages: ["en-US"], formulaModelDirectory: model)
         if let directory { try encoder.encode(result).write(to: directory.appendingPathComponent("handwriting-fraction.result.json"), options: .atomic) }
     } catch {
         if let directory {
@@ -51,6 +53,17 @@ private func handwrittenFraction() -> StrokeDrawing {
     #expect(source.tokens.allSatisfy { $0.sourceStrokeIDs?.isEmpty == false })
     let candidate = try #require(result.layoutCandidates?.first { $0.kind == "fraction" })
     #expect(candidate.requiresCorrection && candidate.sourceStrokeIDs?.count == 3)
+    if let evidence = candidate.formulaEvidence {
+        #expect(candidate.sourceTokenIDs.isEmpty && candidate.sourceObservationIndices.isEmpty)
+        #expect(evidence.raster.strokeIDs == drawing.strokes.map(\.id))
+        #expect(evidence.raster.pngSHA256 == evidence.formula.imageSHA256)
+        #expect(evidence.formula.isComplete && evidence.formula.termination == .endToken)
+        #expect(evidence.formula.rawLaTeX == candidate.expression && !evidence.formula.requiresRegionSelection)
+        #expect(evidence.formula.encoderCallCompleted && evidence.formula.nativeFailure == nil)
+        #expect(result.formula == nil && result.formulaDrawing == nil)
+    } else {
+        #expect(!candidate.sourceTokenIDs.isEmpty && !candidate.sourceObservationIndices.isEmpty)
+    }
     let engine = MathEngine()
     let before = try engine.evaluate(candidate.expression)
     #expect(before.description == "2/3")

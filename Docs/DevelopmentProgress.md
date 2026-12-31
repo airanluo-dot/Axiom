@@ -1,6 +1,43 @@
 # Axiom development continuation
 
-## Current checkpoint — Build61 integration in progress
+## Cloud integration on `codex/cloud-integration-20261231`
+
+The single unreleased target remains **0.1.0 Beta 1**. All 358 original rows
+await final acceptance. The cloud branch includes main `1d0745a`, Build 59,
+Build 60 and the parallel Build 61 continuation through `697d1ac`. Use
+`git fetch origin` and compare both main and the active continuation before
+merging. No released installer or physical acceptance has been established.
+
+- [Build 58 native job](https://github.com/airanluo-dot/Axiom/actions/runs/52898681523/job/163767874247)
+  finished with one failed Swift Testing assertion. 967 XCTest methods passed
+  and 108 of 109 Swift Testing cases passed. Both identified test hosts ran.
+  The corrected drawing registered all 27 sampled points, and relocated
+  explicit formula calls recognized the fraction. The PencilKit text path
+  returned nil for all three groups and could not propose a fraction.
+  The previous three near-unit complex logarithms now pass on Darwin.
+  [Native cases, hashes and replay](Evidence/Cloud-StrokeRecovery.json)
+  and the unchanged [native archive](Evidence/Build58-Native-CI.zip) retain
+  the failure separately from the [portable Git failure](Evidence/Build58-PortableCIResults.json).
+- On Linux x86_64 Swift 6.2 this checkout independently reproduced 965 XCTest,
+  58 Swift Testing and 23 executable suite passes on the clean `437573a`
+  baseline. Installed factor checks also passed under the simulated foreign Git
+  owner. The baseline has its own [record](Evidence/Build60-ReferenceResults.json).
+- The cloud change keeps the original PencilKit observations and offers a
+  separate on-device whole-drawing proposal for an unresolved stacked fraction.
+  The model receives only the original pen drawing. The user can inspect,
+  select and edit its raw LaTeX. Updated helper diagnostics reject a missing
+  candidate and independently check parsing and exact evaluation before and
+  after correction. The [Linux replay](Evidence/Cloud-StrokeRecovery.zip)
+  passed 20 focused Swift tests, rejected 16 negative cases, and ran 8 real
+  math calls from archived output. It did not run a model or the native UI.
+- Next run `swift test --parallel` and `python3 script/run_reference_checks.py`
+  on the integrated tree. Run the unchanged native stroke assertions, relocated
+  helpers and `script/diagnose_native_handwriting.py` via the PR's macOS 27
+  workflow. Continue the verified normal interval and student workflow work,
+  preserving other writers' overlapping changes. No release until full
+  coverage, native tests, physical use and `script/release_gate.py` pass.
+
+## Prior Build 61 integration branch snapshot
 
 - The complete unreleased goal remains0.1.0 Beta1, `v0.1.0-beta.1`; all358 original requirements remain mandatory and pending final acceptance.
 - Current isolated branch is `codex/build61-20261231`, based on the verified remote Build60 checkpoint `1e97c96009098713cdb685c8a74220401dfb4e3d`, tree `b4a23ef82f89c0e572e4439fc4595e109b0ef020`. Main remains Build58 `1d0745ae81c70933db1561661dfa92bdc8ed5745`; no newer main writer was found at the last read. Earlier branches, dirty worktrees and exact local/remote mappings remain preserved.
