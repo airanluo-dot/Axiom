@@ -128,11 +128,10 @@ public enum NumericalFunctionBridge {
         for name in ["discretepmf", "discretecdf", "discretequantile"] {
             engine.registerFunction(name: name, broadcast: .arguments([0])) { args in
                 guard args.count == 2 || args.count == 3 else { throw MathError.functionArity(name, expected: "2 or 3 (x/probability, values, optional weights)", actual: args.count) }
-                let x = try args[0].requireReal(), values = try list(args[1]), weights = args.count == 3 ? try list(args[2]) : Array(repeating: 1.0, count: values.count)
-                let distribution = Distribution.discrete(values: values, weights: weights)
-                if name.hasSuffix("cdf") { return .real(try distribution.cdf(x)) }
-                if name.hasSuffix("quantile") { return .real(try distribution.quantile(x)) }
-                return .real(try distribution.pdf(x))
+                let law = try MathDistribution(discreteValues: args[1].requireList(),
+                    weights: args.count == 3 ? args[2].requireList() : nil)
+                let op: DistributionOperation = name.hasSuffix("cdf") ? .cdf : name.hasSuffix("quantile") ? .inverseCDF : .pmf
+                return try StatisticalValueBridge.perform(op, distribution: law, arguments: [args[0]])
             }
         }
     }

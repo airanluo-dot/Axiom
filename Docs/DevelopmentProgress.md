@@ -1,5 +1,20 @@
 # Axiom development continuation
 
+## ExactDiscrete on `codex/cloud-computation-20261231`, build 64
+
+Parent `74f65a51bf6b5b139c6eef54b017708114c7caad`. The source fingerprint is
+`02b7b2db6a8007871bf9f260edd95ccea236bf36aa8441064f7b1a57e6181c91`. [Results and commands](Evidence/Cloud-ExactDiscrete.json)
+and [raw outputs](Evidence/Cloud-ExactDiscrete.zip) are from Linux before the push.
+
+Formula support values and relative weights remain rational through ordering, mass and quantile decisions, moments and sampling. Both helpers passed 158/158 exact-type checks, all 54 existing distribution checks and the protocol suite. The focused Linux run passed 78 XCTest. All 32768 binary64 samples agreed bitwise with independent original-seed enumeration.
+
+[Conventions and limitations](DiscreteDistributionValidation.md) distinguish
+exact inputs from numerical parameters and preserve the original failing
+probes. Next integrate the parallel UI histories and [the real keyboard
+retest](https://github.com/airanluo-dot/Axiom/actions/runs/52922781618).
+Complete the remaining planar metrics and constraints on the integrated tree.
+These results are from Linux only.
+
 ## DiscreteNormalization on `codex/cloud-computation-20261231`, build 64
 
 Parent `fc338518f926880131d7f7c99f058b691a8e70c4`. The source fingerprint is

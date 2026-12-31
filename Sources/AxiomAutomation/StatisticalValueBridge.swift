@@ -35,6 +35,9 @@ public enum StatisticalValueBridge {
 
     static func perform(_ operation: DistributionOperation, distribution definition: MathDistribution, arguments: [MathValue]) throws -> MathValue {
         try Task.checkCancellation()
+        if let measure = definition.discreteMeasure {
+            return try discrete(operation, measure: measure, arguments: arguments)
+        }
         let d = try distribution(definition)
         func arity(_ count: Int) throws {
             guard arguments.count == count else { throw MathError.functionArity(operation.rawValue, expected: String(count), actual: arguments.count) }
@@ -71,9 +74,6 @@ public enum StatisticalValueBridge {
             return .real(try d.probability(from: arguments[0].requireReal(), through: arguments[1].requireReal()))
         case .inverseCDF:
             try arity(1)
-            if case .discrete = d, case .exact(let probability) = arguments[0] {
-                return .real(try d.quantile(exactDiscreteProbability: probability))
-            }
             // Validate the exact probability before using the shared rational
             // projection. A rounded interior value must not be mistaken for
             // an exact endpoint, and long valid ratios keep the general budget.
@@ -106,6 +106,55 @@ public enum StatisticalValueBridge {
                 throw MathError.domain("\(operation.rawValue) is undefined or outside binary64 for this distribution. " + summary.notes.joined(separator: " "))
             }
             return .real(value)
+        }
+    }
+
+    private static func discrete(_ operation: DistributionOperation, measure: FiniteMeasure,
+                                 arguments: [MathValue]) throws -> MathValue {
+        func arity(_ range: ClosedRange<Int>) throws {
+            guard range.contains(arguments.count) else {
+                throw MathError.functionArity(operation.rawValue, expected: String(describing: range), actual: arguments.count)
+            }
+        }
+        func scalar(_ value: Rational, exact: Bool) throws -> MathValue {
+            if exact { return .exact(value) }
+            return .real(try MathValue.exact(value).requireReal())
+        }
+        switch operation {
+        case .pdf, .pmf, .cdf:
+            try arity(operation == .cdf ? 1...2 : 1...1)
+            let q = try ListStatistics.exactValues(arguments)
+            let mass: Rational
+            if operation == .cdf {
+                mass = try measure.probability(from: q.count == 2 ? q[0] : nil, through: q.last)
+            } else {
+                let x = try operation == .pdf ? q[0].rounded() : q[0]
+                mass = try measure.probability(from: x, through: x)
+            }
+            return try scalar(mass, exact: measure.isExact && arguments.allSatisfy(\.isExact))
+        case .inverseCDF, .median:
+            try arity(operation == .median ? 0...0 : 1...1)
+            let probability = try operation == .median ? Rational(1, 2) : ListStatistics.exactValues(arguments)[0]
+            return try measure.quantile(probability)
+        case .mean, .variance, .standardDeviation:
+            try arity(0...0)
+            let summary = try measure.moments()
+            if operation == .standardDeviation {
+                if measure.isExact, let value = try ListStatistics.exactSquareRoot(summary.variance) {
+                    return .exact(value)
+                }
+                let result = try summary.variance.binary64(squareRoot: true)
+                guard result.isFinite, result != 0 || summary.variance.isZero else {
+                    throw MathError.resourceLimit("Discrete standard deviation is outside binary64 range.")
+                }
+                return .real(result)
+            }
+            return try scalar(operation == .mean ? summary.mean : summary.variance, exact: measure.isExact)
+        case .random:
+            try arity(2...2)
+            let count = try integer(arguments[0], name: "sample count", maximum: 100_000)
+            let seed = try unsignedInteger(arguments[1], name: "resolved random seed")
+            return try .list(measure.sample(count: count, seed: seed) { $0 })
         }
     }
 

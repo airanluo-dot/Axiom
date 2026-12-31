@@ -268,6 +268,12 @@
           "sourceFingerprint": "b977f6d3792ec869c392ba5f8744d49077ed633260588bef93c7ce28b3586c34",
           "record": "Docs/Evidence/Cloud-CombinedRecognition.json",
           "scope": "The parallel 3140a19 work and the cloud branch now share a single supplementary model invocation. The original nils, actual model evidence, shared parse, raw source, correction and caller context are preserved. The Linux integration run passed 1007 XCTest and 69 Swift Testing cases. The 27-suite executable run passed and the additional exact-source projection suite passed 45/45 per helper. Direct projection ABI passed 61/61."
+        },
+        {
+          "build": 64,
+          "sourceFingerprint": "02b7b2db6a8007871bf9f260edd95ccea236bf36aa8441064f7b1a57e6181c91",
+          "record": "Docs/Evidence/Cloud-ExactDiscrete.json",
+          "scope": "Typed discrete source round trips, precise mass and jump comparisons, numeric and exact regressions. See original requests and outcomes."
         }
       ]
     },
@@ -2111,6 +2117,12 @@
           "sourceFingerprint": "9fcc23416cce0d5bf2b8d0fba01682a158bc6d0d715aee8206ee49cf00675507",
           "record": "Docs/Evidence/Cloud-DiscreteNormalization.json",
           "scope": "Finite-support normalization and exact binary64 weights. Full rational source inputs need additional work."
+        },
+        {
+          "build": 64,
+          "sourceFingerprint": "02b7b2db6a8007871bf9f260edd95ccea236bf36aa8441064f7b1a57e6181c91",
+          "record": "Docs/Evidence/Cloud-ExactDiscrete.json",
+          "scope": "Typed discrete source round trips, precise mass and jump comparisons, numeric and exact regressions. See original requests and outcomes."
         }
       ]
     },
@@ -2135,6 +2147,12 @@
           "sourceFingerprint": "9fcc23416cce0d5bf2b8d0fba01682a158bc6d0d715aee8206ee49cf00675507",
           "record": "Docs/Evidence/Cloud-DiscreteNormalization.json",
           "scope": "Mass on repeated coordinates and rounded PDF versus support PMF."
+        },
+        {
+          "build": 64,
+          "sourceFingerprint": "02b7b2db6a8007871bf9f260edd95ccea236bf36aa8441064f7b1a57e6181c91",
+          "record": "Docs/Evidence/Cloud-ExactDiscrete.json",
+          "scope": "Typed discrete source round trips, precise mass and jump comparisons, numeric and exact regressions. See original requests and outcomes."
         }
       ]
     },
@@ -2170,6 +2188,12 @@
           "sourceFingerprint": "9fcc23416cce0d5bf2b8d0fba01682a158bc6d0d715aee8206ee49cf00675507",
           "record": "Docs/Evidence/Cloud-DiscreteNormalization.json",
           "scope": "CDF and survival probabilities use the original weights."
+        },
+        {
+          "build": 64,
+          "sourceFingerprint": "02b7b2db6a8007871bf9f260edd95ccea236bf36aa8441064f7b1a57e6181c91",
+          "record": "Docs/Evidence/Cloud-ExactDiscrete.json",
+          "scope": "Typed discrete source round trips, precise mass and jump comparisons, numeric and exact regressions. See original requests and outcomes."
         }
       ]
     },
@@ -2205,6 +2229,12 @@
           "sourceFingerprint": "9fcc23416cce0d5bf2b8d0fba01682a158bc6d0d715aee8206ee49cf00675507",
           "record": "Docs/Evidence/Cloud-DiscreteNormalization.json",
           "scope": "Exact probability comparisons at finite support jumps."
+        },
+        {
+          "build": 64,
+          "sourceFingerprint": "02b7b2db6a8007871bf9f260edd95ccea236bf36aa8441064f7b1a57e6181c91",
+          "record": "Docs/Evidence/Cloud-ExactDiscrete.json",
+          "scope": "Typed discrete source round trips, precise mass and jump comparisons, numeric and exact regressions. See original requests and outcomes."
         }
       ]
     },
@@ -2227,6 +2257,12 @@
           "sourceFingerprint": "9fcc23416cce0d5bf2b8d0fba01682a158bc6d0d715aee8206ee49cf00675507",
           "record": "Docs/Evidence/Cloud-DiscreteNormalization.json",
           "scope": "Seeded fixed-stream sampling, repeated and zero weights."
+        },
+        {
+          "build": 64,
+          "sourceFingerprint": "02b7b2db6a8007871bf9f260edd95ccea236bf36aa8441064f7b1a57e6181c91",
+          "record": "Docs/Evidence/Cloud-ExactDiscrete.json",
+          "scope": "Typed discrete source round trips, precise mass and jump comparisons, numeric and exact regressions. See original requests and outcomes."
         }
       ]
     },
@@ -7369,6 +7405,12 @@
           "result": "Docs/Evidence/Build46-ReferenceResults.json",
           "testSource": "Tests/AxiomMathTests/LearningPolynomialSolveTests.swift; Tests/AxiomMathTests/SquareFreeSolverTests.swift; Tests/AxiomAppTests/NativeLearningSolveTests.swift; script/test_interfaces.py",
           "scope": "682 XCTest +49 Swift Testing passed locally; 8 actual CLI/MCP solver cases and 7 actual shared derivations agree. Repeated-factor zero-set reduction and original-domain/interval checks passed. Unsupported derivations remain typed errors; only the native adapter adds a transparent result fallback. Native panel and complete solving acceptance remain pending."
+        },
+        {
+          "build": 64,
+          "sourceFingerprint": "02b7b2db6a8007871bf9f260edd95ccea236bf36aa8441064f7b1a57e6181c91",
+          "record": "Docs/Evidence/Cloud-ExactDiscrete.json",
+          "scope": "Typed discrete source round trips, precise mass and jump comparisons, numeric and exact regressions. See original requests and outcomes."
         }
       ]
     },
@@ -7717,19 +7759,19 @@
     "branch": "codex/cloud-computation-20261231",
     "restoredCommit": "1d0745ae81c70933db1561661dfa92bdc8ed5745",
     "continuation": "Docs/DevelopmentProgress.md",
-    "validation": "Integrated 0c9f5cf. The numerical discrete distribution now keeps exact binary64 weights through normalization, jump comparisons, moments and samples. The original 46 cases passed. Four later sampling requests used an invalid operations field. Preserved their failed transcripts and added rejection controls. The corrected requests retain the same sampling inputs and targets. CLI and MCP passed 54/54 each, and Linux passed 61 focused XCTest plus the distribution, inference and descriptive regressions.",
+    "validation": "Formula support values and relative weights remain rational through ordering, mass and quantile decisions, moments and sampling. Both helpers passed 158/158 exact-type checks, all 54 existing distribution checks and the protocol suite. The focused Linux run passed 78 XCTest. All 32768 binary64 samples agreed bitwise with independent original-seed enumeration.",
     "verificationRecord": "Docs/OfflineContinuation-2026-12-31.md",
     "previousImplementationCommit": "1e97c96009098713cdb685c8a74220401dfb4e3d",
-    "implementationParent": "fc338518f926880131d7f7c99f058b691a8e70c4",
+    "implementationParent": "74f65a51bf6b5b139c6eef54b017708114c7caad",
     "previousReferenceResults": "Docs/Evidence/Build60-ReferenceResults.json",
     "previousCI": "https://github.com/airanluo-dot/Axiom/actions/runs/52914142268",
     "previousCIResults": "Docs/Evidence/Cloud-build64-Results.json",
     "ciStatus": "This local source has no Mac or physical acceptance yet. Read the latest source-specific links in Docs/DevelopmentProgress.md.",
-    "sourceFingerprint": "9fcc23416cce0d5bf2b8d0fba01682a158bc6d0d715aee8206ee49cf00675507",
+    "sourceFingerprint": "02b7b2db6a8007871bf9f260edd95ccea236bf36aa8441064f7b1a57e6181c91",
     "previousNativeCIResults": "Docs/Evidence/Cloud-PR2-bb99ec8.json",
     "lastCompleteSharedSourceFingerprint": "3c3be67526a7afe257021f790b0a1daadfc85eea998a93c502ce55f39af0476d",
     "lastCompleteSharedReferenceResults": "Docs/Evidence/Cloud-build64-Results.json",
-    "moduleReferenceResults": "Docs/Evidence/Cloud-DiscreteNormalization.json",
+    "moduleReferenceResults": "Docs/Evidence/Cloud-ExactDiscrete.json",
     "conicReferenceResults": "Docs/Evidence/Build60-Conic-Results.json",
     "normalReferenceResults": "Docs/Evidence/Build60-Normal-Results.json",
     "mergedSource": "96335ec31ce591e10ecea9202fe3fff6de7fe828",

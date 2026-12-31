@@ -41,7 +41,7 @@ not first narrow to binary64. The two validation layers check that at least one
 finite nonnegative weight is positive, without requiring a rounded total to fit
 binary64.
 
-The current values/weights binary64 boundary and serialized lists are preserved;
+The original 0c9f5cf values/weights binary64 boundary and serialized lists are preserved;
 this checkpoint does not introduce arbitrary-precision support points or
 weights. The exact probability entry has the existing 100000-digit limit.
 The internal measure bounds its input table at the existing typed-list budget
@@ -64,11 +64,58 @@ note while a finite standard deviation is still returned.
 
 Nineteen new XCTest methods cover numerical boundaries, raw model round trips,
 source lists, broadcast queries, actual structured sampling and document
-save/reopen seed behavior. Those tests and the implementation are pending their
-first focused CI run at this source checkpoint.
+save/reopen seed behavior. The first implementation run at
+`0c9f5cf263127e4810678f19b0789068f7fcd2da` executed all nineteen additions
+within 46 selected XCTest methods successfully. In
+[that run](https://github.com/airanluo-dot/Axiom/actions/runs/52920970450),
+the original 46 CLI/MCP reference cases also all passed. The workflow remained
+failed: four newly added batch sampling fixtures incorrectly used
+`arguments.operations` instead of the existing public `arguments.requests`
+field and were rejected before sampling. The subsequent fixture correction
+changes only those four request keys, retaining every mathematical expectation
+and all original 46 case objects. The [corrected batch CI](https://github.com/airanluo-dot/Axiom/actions/runs/52922179606) passed on 0d4bf2f. The integrated checker adds four explicit rejection controls while retaining all 50 positive and domain cases.
 
-## Execution and acceptance status
 
-The root environment remains offline. No local command or native macOS build was run. The original Linux baseline above was executed by its linked CI; implementation XCTest and updated helper results must be recorded separately after execution. The dedicated push workflow uses the repository's existing pinned checkout/cache/artifact actions, Swift 6.2 Ubuntu container, locked arithmetic check, and SwiftMath verification. It builds the real helpers before executing the fixed references. A baseline mismatch must make that workflow fail while retaining its receipt; it must not be relabeled as a passing product test.
+## Exact formula inputs
 
-All original 358 requirement identities and final acceptance remain pending. DIST-008 remains subject to real validation; this checkpoint changes no coverage or release status.
+The shared finite measure now sorts the original exact or binary64 values
+and retains the original index on ties. Equal coordinates occupy a contiguous
+interval, so a mass query includes all their weights. The cumulative inverse
+can still distinguish the first and last signed zero. An immutable tree of
+exact subtree weights supports interval sums and quantiles without storing
+a different long prefix denominator for each atom. It ignores zero weights
+and checks cancellation and the exact intermediate budget.
+
+A formula such as `discretedist([1,1+1e-30],[1,3]).pmf(1)` returns 1/4.
+Rounding both coordinates first had returned 1. Quantile calculations now
+compare the exact probability with the original normalized mass before
+choosing a support point. The same measure supplies `discretecdf`,
+`discretepmf` and `discretequantile`. Query arguments can broadcast.
+Exact support, weights and inputs preserve rational masses and moments,
+including a perfect-square standard deviation. Mixed inputs preserve
+the original numerical data. See [wire compatibility](AgentAPI.md#typed-probability-and-inference-expressions).
+
+For repeated draws, the measure converts each exact cumulative threshold
+to the number of midpoint-grid variates at or below it. A binary search over
+these integer counts avoids repeated divisions. The first 15 draws and
+a longer run use the same open grid. A separate 32,768-sample CLI check
+with the largest unsigned 64-bit seed matched an independent Python
+Fraction implementation bit for bit on both earlier and integrated tools.
+One observed Linux debug run took 0.433 s before and 0.093 s after, including
+process startup and output. This single comparison gives no Mac speed claim.
+
+## Validation and limits
+
+[Commands](Evidence/Cloud-ExactDiscrete.json) and [raw evidence](Evidence/Cloud-ExactDiscrete.zip)
+include the 158 exact-type checks, all 54 prior requests, original probes and
+a failed malformed-input test. That test initially serialized both signed
+zeros through NSNumber, which could remove both signs. Its correction passes
+an unchanged typed negative zero alongside an intentionally positive preview
+and requires rejection. The former real-only representation passed 3/158 on
+the new exact-type suite. Many misses concern the newly required wire type.
+The evidence does not count 155 distinct mathematical errors.
+
+The numerical `distribution` operation still consumes binary64 coordinates.
+Pass exact supports and weights as expressions when those bits are insufficient.
+The typed entry limit is 100,000. A stored document re-evaluates its original
+expressions, including the random seed. Native UI and final acceptance remain open.

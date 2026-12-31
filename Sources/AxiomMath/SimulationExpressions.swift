@@ -27,6 +27,9 @@ enum SimulationSeed {
         case .regressionParameter(let parameter): return try key(.real(parameter.estimate))
         case .spatial, .geometry, .color, .regression, .distribution, .inferenceTest, .confidenceInterval:
             let encoder = JSONEncoder(); encoder.outputFormatting = [.sortedKeys]
+            if case .distribution(let law) = value {
+                return String(decoding: try encoder.encode(MathValue.distribution(law.simulationIdentity())), as: UTF8.self)
+            }
             return String(decoding: try encoder.encode(value), as: UTF8.self)
         }
     }

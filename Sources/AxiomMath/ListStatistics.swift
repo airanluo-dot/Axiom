@@ -177,7 +177,7 @@ public enum ListStatistics {
 
     /// Preserve exact square roots only for exact source observations. A
     /// rational lifting of an approximate observation does not make it exact.
-    static func exactSquareRoot(_ value: Rational) throws -> Rational? {
+    package static func exactSquareRoot(_ value: Rational) throws -> Rational? {
         guard value >= 0 else { throw MathError.domain("Standard deviation requires a nonnegative variance") }
         let numerator = try value.numerator.squareRoot(), denominator = try value.denominator.squareRoot()
         guard numerator.remainder.isZero, denominator.remainder.isZero else { return nil }

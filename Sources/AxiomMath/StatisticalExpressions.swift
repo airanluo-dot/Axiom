@@ -34,9 +34,8 @@ enum StatisticalConstructors {
         }
         try BuiltinFunctions.arity(name, values, counts)
         if name == "discretedist" {
-            let support = try values[0].requireList().map { try $0.requireReal() }
-            let weights = values.count == 2 ? try values[1].requireList().map { try $0.requireReal() } : Array(repeating: 1.0, count: support.count)
-            return .distribution(try MathDistribution(family: .discrete, values: support, weights: weights))
+            return .distribution(try MathDistribution(discreteValues: values[0].requireList(),
+                                                      weights: values.count == 2 ? values[1].requireList() : nil))
         }
         return try broadcastArguments(values) { arguments in
             if name == "binomialdist", case .exact(let count) = arguments[0], !count.isInteger {
@@ -112,10 +111,10 @@ extension MathEngine {
                     operation = .pmf
                 case "cdf":
                     if args.count == 2 {
-                        // Check the original order before projecting adjacent exact
-                        // normal bounds. Preserve the typed arguments for the backend.
+                        // Check order before projecting adjacent exact bounds.
+                        // Preserve the typed arguments for the backend.
                         let ordered: Bool
-                        if distribution.family == .normal {
+                        if distribution.family == .normal || distribution.family == .discrete {
                             let bounds = try ListStatistics.exactValues(args)
                             ordered = bounds[0] <= bounds[1]
                         } else {

@@ -425,6 +425,16 @@ zero; `.pmf(x)` evaluates actual support points without rounding. Interval CDF
 includes both endpoints for discrete distributions. Undefined moments and
 unbounded quantiles return errors rather than NaN or made-up finite values.
 
+For `discretedist([1,1+1e-30],[1,3])`, `.pmf(1)` returns exactly 1/4.
+Formula values carry typed `discreteSource.values` and `discreteSource.weights`
+with the original exact rational or real inputs. The legacy `values` and
+`weights` arrays remain a binary64 view. Both are empty when a projection
+would merge distinct support points, overflow, or turn a nonzero into zero.
+Read the typed source in that case. A decoder checks the input arrays
+against the source, including zero signs. Legacy numerical distributions
+without a source remain readable. See [weighted data](DiscreteDistributionValidation.md).
+
+
 `ztest`, `ttest`, `pairedttest`, `zproptest`, `chisqtest` and `chisqgof` return
 serializable inference objects. `T.null(value)` recomputes the test from its
 retained observations or sufficient statistics. `T.conf(.9)` recomputes and
