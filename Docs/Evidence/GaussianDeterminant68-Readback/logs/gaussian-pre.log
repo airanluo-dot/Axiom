@@ -1,0 +1,423 @@
+[0/1] Planning build
+Building for debugging...
+[0/37] Write sources
+[2/37] Compiling CNativeMath GaussianDeterminant.cpp
+[3/37] Write swift-version--23A3961722F85CA1.txt
+[5/92] Emitting module AxiomMath
+[6/107] Compiling AxiomMath MatrixAccumulation.swift
+[7/107] Compiling AxiomMath MatrixBuiltins.swift
+[8/107] Compiling AxiomMath MatrixComprehension.swift
+[9/107] Compiling AxiomMath MatrixQuadrature.swift
+[10/107] Compiling AxiomMath NativeComplexArithmetic.swift
+[11/107] Compiling AxiomMath NativeComplexElementary.swift
+[12/107] Compiling AxiomMath NativeComplexHyperbolic.swift
+[13/107] Compiling AxiomMath NativeInferenceTails.swift
+[14/107] Compiling AxiomMath NativeMathBackend.swift
+[15/107] Compiling AxiomMath NativeNormal.swift
+[16/107] Compiling AxiomMath NativePolynomial.swift
+[17/107] Compiling AxiomMath NativeRationalConversion.swift
+[18/107] Compiling AxiomMath NativeRationalProjection.swift
+[19/107] Compiling AxiomMath NumericalCalculus.swift
+[20/107] Compiling AxiomMath NumericalLimits.swift
+[21/107] Compiling AxiomMath SeriesAnalysis.swift
+[22/107] Compiling AxiomMath SeriesRecognition.swift
+[23/107] Compiling AxiomMath SimulationExpressions.swift
+[24/107] Compiling AxiomMath SpatialArithmetic.swift
+[25/107] Compiling AxiomMath SpatialFunctions.swift
+[26/107] Compiling AxiomMath SpatialMetrics.swift
+[27/107] Compiling AxiomMath SpatialTransforms.swift
+[28/107] Compiling AxiomMath SpatialValues.swift
+[29/107] Compiling AxiomMath StatisticalExpressions.swift
+[30/107] Compiling AxiomMath StatisticalPlotValues.swift
+[31/107] Compiling AxiomMath StatisticalValues.swift
+[32/107] Compiling AxiomMath Symbolic.swift
+[33/107] Compiling AxiomMath SymbolicIntegrationContext.swift
+[34/107] Compiling AxiomMath ThirdPartyNotices.swift
+[35/107] Compiling AxiomMath ToneValues.swift
+[36/107] Compiling AxiomMath Parser.swift
+[37/107] Compiling AxiomMath PointValues.swift
+[38/107] Compiling AxiomMath Polynomial.swift
+[39/107] Compiling AxiomMath PolynomialExclusions.swift
+[40/107] Compiling AxiomMath RadianForm.swift
+[41/107] Compiling AxiomMath RadianReplay.swift
+[42/107] Compiling AxiomMath RadianSource.swift
+[43/107] Compiling AxiomMath RationalGraphAnalysis.swift
+[44/107] Compiling AxiomMath RationalGraphFeatures.swift
+[45/107] Compiling AxiomMath RationalPartialFractionIntegration.swift
+[46/107] Compiling AxiomMath RationalPolynomialFactorization.swift
+[47/107] Compiling AxiomMath RegressionExpressions.swift
+[48/107] Compiling AxiomMath RegressionValues.swift
+[49/107] Compiling AxiomMath ScalarElementary.swift
+[50/107] Compiling AxiomMath ScopedEvaluation.swift
+[51/107] Compiling AxiomMath GeometryArithmetic.swift
+[52/107] Compiling AxiomMath GeometryFunctions.swift
+[53/107] Compiling AxiomMath GeometryTransforms.swift
+[54/107] Compiling AxiomMath GeometryValues.swift
+[55/107] Compiling AxiomMath HighPrecision.swift
+[56/107] Compiling AxiomMath ImproperQuadrature.swift
+[57/107] Compiling AxiomMath IntegralShape.swift
+[58/107] Compiling AxiomMath LazyListControl.swift
+[59/107] Compiling AxiomMath Learning.swift
+[60/107] Compiling AxiomMath LearningAlgebra.swift
+[61/107] Compiling AxiomMath ListOperations.swift
+[62/107] Compiling AxiomMath ListStatistics.swift
+[63/107] Compiling AxiomMath MathEngine.swift
+[64/107] Compiling AxiomMath MathMatrix.swift
+[65/107] Compiling AxiomMath MathTypes.swift
+[66/107] Compiling AxiomMath ArcSource.swift
+[67/107] Compiling AxiomMath BigInteger.swift
+[68/107] Compiling AxiomMath Binary64ExactValue.swift
+[69/107] Compiling AxiomMath BuiltinFunctions.swift
+[70/107] Compiling AxiomMath ColorFunctions.swift
+[71/107] Compiling AxiomMath ColorValues.swift
+[72/107] Compiling AxiomMath ComponentEvaluation.swift
+[73/107] Compiling AxiomMath ComponentPlanner.swift
+[74/107] Compiling AxiomMath DecimalInterval.swift
+[75/107] Compiling AxiomMath ElementaryGraphAnalysis.swift
+[76/107] Compiling AxiomMath ElementaryIntegration.swift
+[77/107] Compiling AxiomMath ExpressionDomainAnalysis.swift
+[78/107] Compiling AxiomMath FiniteMeasure.swift
+[79/107] Compiling AxiomMath FormulaNormalization.swift
+[80/107] Compiling AxiomMath FunctionDerivatives.swift
+[81/107] Compiling AxiomMath GaussianDeterminant.swift
+[82/108] Wrapping AST for AxiomMath for debugging
+[84/201] Emitting module AxiomNumerics
+[85/204] Compiling AxiomMathTests CollectionShapeTests.swift
+[86/204] Compiling AxiomMathTests ColorPointTests.swift
+[87/204] Compiling AxiomMathTests ComplexArithmeticTests.swift
+[88/204] Compiling AxiomMathTests ArcSourceTests.swift
+[89/204] Compiling AxiomMathTests ArithmeticPrecisionTests.swift
+[90/204] Compiling AxiomMathTests BuiltinNotationContextTests.swift
+[91/204] Compiling AxiomMathTests CancellationTests.swift
+[92/207] Emitting module AxiomRecognition
+[93/207] Compiling AxiomRecognition RecognitionTypes.swift
+[94/207] Compiling AxiomRecognition StrokeFormulaProposal.swift
+[95/207] Compiling AxiomRecognition StrokeLayoutRecognition.swift
+[96/207] Compiling AxiomMathTests ComplexElementaryTests.swift
+[97/207] Compiling AxiomMathTests ComplexHyperbolicTests.swift
+[98/207] Compiling AxiomMathTests ComponentEvaluationTests.swift
+[99/207] Compiling AxiomMathTests ConditionalComponentShapeTests.swift
+[100/207] Compiling AxiomMathTests DiscreteDistributionModelTests.swift
+[101/207] Compiling AxiomMathTests ElementaryDerivativeTests.swift
+[102/207] Compiling AxiomMathTests ElementaryIntegrationTests.swift
+[103/207] Compiling AxiomMathTests ExactComparisonAndSortTests.swift
+[108/220] Compiling AxiomRecognitionTests NativeFormulaDrawingRecognitionTests.swift
+[109/220] Compiling AxiomRecognitionTests NativeFormulaImageRecognitionTests.swift
+[110/220] Compiling AxiomRecognitionTests NativeFormulaResourcePathTests.swift
+[112/223] Compiling AxiomRecognitionTests NativeImageRecognitionTests.swift
+[113/223] Compiling AxiomRecognitionTests NativeStrokeRecognitionTests.swift
+[114/223] Compiling AxiomRecognitionTests RecognitionContractTests.swift
+[115/223] Compiling AxiomRecognitionTests RecognitionRecoveryTests.swift
+[116/223] Compiling AxiomRecognitionTests StrokeFormulaProposalTests.swift
+[117/223] Compiling AxiomRecognitionTests StrokeLayoutRecognitionTests.swift
+[118/223] Emitting module AxiomRecognitionTests
+[125/223] Compiling AxiomRecognitionTests FastRecognitionRecoveryPolicyTests.swift
+[126/223] Compiling AxiomRecognitionTests FormulaDrawingRecognitionContractTests.swift
+[127/223] Compiling AxiomRecognitionTests FormulaRecognitionContractTests.swift
+[128/223] Compiling AxiomRecognitionTests FormulaResourcePathTests.swift
+[129/223] Compiling AxiomRecognitionTests HandwritingFormulaRecoveryTests.swift
+[130/223] Compiling AxiomRecognitionTests MathLayoutRecognitionTests.swift
+[149/245] Emitting module AxiomGeometry
+[150/246] Compiling AxiomGeometry GeometryClaims.swift
+[151/246] Compiling AxiomGeometry GeometryConstructionProof.swift
+[152/246] Compiling AxiomGeometry ConicIntersections.swift
+[153/246] Compiling AxiomGeometry ElementaryIntersections.swift
+[154/246] Compiling AxiomMathTests NumericalLimitsTests.swift
+[155/246] Compiling AxiomMathTests PairedListStatisticsTests.swift
+[156/246] Compiling AxiomMathTests PlanarConstructionAccuracyTests.swift
+[157/246] Compiling AxiomMathTests PolynomialExclusionTests.swift
+[158/246] Compiling AxiomMathTests PrimeDerivativeTests.swift
+[159/246] Compiling AxiomMathTests QuadraticProjectionTests.swift
+[160/246] Compiling AxiomMathTests RadianCollectionSourceTests.swift
+[161/246] Compiling AxiomMathTests RadianFormTests.swift
+[162/246] Compiling AxiomMathTests RadianPropagationTests.swift
+[163/246] Compiling AxiomMathTests RationalFactorSolverTests.swift
+[164/246] Compiling AxiomMathTests RationalGraphAnalysisTests.swift
+[165/246] Compiling AxiomMathTests RationalPartialFractionIntegrationTests.swift
+[166/246] Compiling AxiomMathTests RationalPartialFractionQuadraticTests.swift
+[167/246] Compiling AxiomMathTests RationalProjectionTests.swift
+[168/246] Compiling AxiomMathTests ReciprocalDomainTests.swift
+[169/246] Compiling AxiomGeometry Primitives.swift
+[174/246] Compiling AxiomGeometry GeometryDocument.swift
+[175/246] Compiling AxiomGeometry GeometryProofAssistant.swift
+[177/246] Compiling AxiomGeometry RationalConicPolynomial.swift
+[181/302] Compiling AxiomAutomation FunctionFeatureAnalysis.swift
+[182/302] Compiling AxiomAutomation GeometryFunctionBridge.swift
+[183/302] Compiling AxiomAutomation GeometryOperationsRoute.swift
+[184/302] Compiling AxiomAutomation InferenceDiagramOperation.swift
+[185/302] Compiling AxiomAutomation InferenceDiagrams.swift
+[186/302] Compiling AxiomAutomation JSONValue.swift
+[187/302] Compiling AxiomAutomation LearningReference.swift
+[188/302] Compiling AxiomAutomation MCPConnection.swift
+[189/302] Compiling AxiomAutomation MCPServer.swift
+[190/302] Compiling AxiomAutomation MathMarkup.swift
+[191/302] Compiling AxiomAutomation MathTypesetting.swift
+[192/302] Compiling AxiomAutomation MatrixExpressionOperations.swift
+[193/302] Compiling AxiomAutomation NaturalLanguage.swift
+[194/302] Compiling AxiomAutomation NaturalLanguageGrammar.swift
+[195/302] Compiling AxiomAutomation NumericalFunctionBridge.swift
+[196/302] Emitting module AxiomMathTests
+[197/302] Compiling AxiomAutomation SeriesOperations.swift
+[198/302] Compiling AxiomAutomation SliderOperations.swift
+[199/302] Compiling AxiomAutomation SpatialPlotRendering.swift
+[200/302] Compiling AxiomAutomation SpatialPrimitiveGeometry.swift
+[201/302] Compiling AxiomAutomation StatisticalChartRendering.swift
+[202/302] Compiling AxiomAutomation StatisticalInput.swift
+[203/302] Compiling AxiomAutomation StatisticalPlotEvaluator.swift
+[204/302] Compiling AxiomAutomation StatisticalPlotGeometry.swift
+[205/302] Compiling AxiomAutomation StatisticalValueBridge.swift
+[206/302] Compiling AxiomAutomation TableChartEvaluator.swift
+[207/302] Compiling AxiomAutomation ToolRegistry.swift
+[208/302] Compiling AxiomMathTests NativePolynomialFactorTests.swift
+[209/302] Compiling AxiomMathTests NativePolynomialSolveTests.swift
+[210/302] Compiling AxiomMathTests NativeRationalConversionTests.swift
+[211/302] Compiling AxiomMathTests NestedConditionalComponentShapeTests.swift
+[212/302] Emitting module AxiomAutomation
+[213/316] Compiling AxiomAutomation ActionExecutionContext.swift
+[214/316] Compiling AxiomAutomation ActionProgram.swift
+[215/316] Compiling AxiomAutomation Analysis.swift
+[216/316] Compiling AxiomAutomation AutomationService.swift
+[217/316] Compiling AxiomAutomation BatchOperations.swift
+[218/316] Compiling AxiomAutomation CalculusOperations.swift
+[219/316] Compiling AxiomAutomation CameraOperations.swift
+[220/316] Compiling AxiomAutomation ColorPlotRendering.swift
+[221/316] Compiling AxiomAutomation DocumentOperations.swift
+[222/316] Compiling AxiomAutomation EquationSystemDomain.swift
+[223/316] Compiling AxiomAutomation EquationSystems.swift
+[224/316] Compiling AxiomAutomation Extensions.swift
+[225/316] Compiling AxiomAutomation FileOperations.swift
+[226/316] Compiling AxiomAutomation ForeignDocumentFormats.swift
+[227/316] Compiling AxiomAutomation WorkspaceGeometryBindings.swift
+[228/316] Compiling AxiomAutomation WorkspacePlotInteractions.swift
+[229/316] Compiling AxiomAutomation WorkspacePlotSeries.swift
+[230/316] Compiling AxiomAutomation WorkspacePlotter.swift
+[231/316] Compiling AxiomAutomation WorkspacePrimitivePlotter.swift
+[232/316] Compiling AxiomAutomation WorkspaceRegressions.swift
+[233/316] Compiling AxiomAutomation WorkspaceSessions.swift
+[234/316] Compiling AxiomAutomation WorkspaceSliders.swift
+[235/316] Compiling AxiomAutomation WorkspaceStatisticalPlotter.swift
+[236/316] Compiling AxiomAutomation WorkspaceTonePlayback.swift
+[237/316] Compiling AxiomMathTests StatisticalPlotExpressionTests.swift
+[238/316] Compiling AxiomMathTests StatisticalValueTests.swift
+[239/316] Compiling AxiomMathTests SturmZeroRootSolveTests.swift
+[240/316] Compiling AxiomMathTests TeXArrayInputTests.swift
+[241/316] Compiling AxiomMathTests ToneTests.swift
+[242/317] Wrapping AST for AxiomMathTests for debugging
+[246/317] Compiling AxiomAutomation NumericalOperations.swift
+[247/317] Compiling AxiomAutomation ODEDocumentOperations.swift
+[248/317] Compiling AxiomAutomation ODEOperations.swift
+[249/317] Compiling AxiomAutomation ODEWorkspaceSolution.swift
+[250/317] Compiling AxiomAutomation PDFLogicalText.swift
+[251/317] Compiling AxiomAutomation PDFTextRunNormalization.swift
+[252/317] Compiling AxiomAutomation PlanarPrimitiveGeometry.swift
+[253/317] Compiling AxiomAutomation PlotColorResolver.swift
+[254/317] Compiling AxiomAutomation PlotDataSource.swift
+[255/317] Compiling AxiomAutomation PlotInteractionOperations.swift
+[256/317] Compiling AxiomAutomation PlotOperations.swift
+[257/317] Compiling AxiomAutomation PlotRendering.swift
+[258/317] Compiling AxiomAutomation PlotSeriesColorResolver.swift
+[259/317] Compiling AxiomAutomation RecognitionOperations.swift
+[260/317] Compiling AxiomAutomation RegressionFunctionBridge.swift
+[272/317] Compiling AxiomAutomation FormatOperations.swift
+[286/317] Compiling AxiomAutomation UnitConversions.swift
+[287/317] Compiling AxiomAutomation WorkspaceActions.swift
+[288/317] Compiling AxiomAutomation WorkspaceCameras.swift
+[289/317] Compiling AxiomAutomation WorkspaceEvaluator.swift
+[300/314] Write Objects.LinkFileList
+[303/373] Emitting module AxiomApp
+[304/387] Compiling AxiomApp NativeRegressionResultView.swift
+[305/387] Compiling AxiomApp NativeSeriesResultView.swift
+[306/387] Compiling AxiomApp NativeStatisticReadout.swift
+[307/387] Compiling AxiomApp OfflineGuideView.swift
+[308/387] Compiling AxiomApp Plot2DView.swift
+[309/387] Compiling AxiomApp Plot3DView.swift
+[310/387] Compiling AxiomApp RecognitionSheet.swift
+[311/387] Compiling AxiomApp SliderBlockEditor.swift
+[312/387] Compiling AxiomApp StatisticalForms.swift
+[313/387] Compiling AxiomApp StatisticalPlotSettingsView.swift
+[314/387] Compiling AxiomApp StatisticalResults.swift
+[315/387] Compiling AxiomApp WorkspaceBlockCard.swift
+[316/387] Compiling AxiomApp WorkspaceInspector.swift
+[317/387] Compiling AxiomApp WorkspaceView.swift
+[317/387] Linking axiom-mcp
+[319/387] Compiling AxiomApp NativeMathToolRequests.swift
+[320/387] Compiling AxiomApp NativeODEResults.swift
+[321/387] Compiling AxiomApp NativePlotColors.swift
+[322/387] Compiling AxiomApp NativePlotMessages.swift
+[323/387] Compiling AxiomApp NativePlotSceneView.swift
+[324/387] Compiling AxiomApp NativePlotSeries.swift
+[325/387] Compiling AxiomApp NativePlotWorkflow.swift
+[326/387] Compiling AxiomApp NativePrimitivePlotColors.swift
+[327/387] Compiling AxiomApp NativeRecognitionCorrection.swift
+[328/387] Compiling AxiomApp NativeRecognitionLanguages.swift
+[329/387] Compiling AxiomApp NativeRecognitionReview.swift
+[330/387] Compiling AxiomApp NativeSceneCamera.swift
+[331/387] Compiling AxiomApp NativeStatisticalForms.swift
+[332/387] Compiling AxiomApp NativeTableEdits.swift
+[332/387] Linking axiom
+[334/387] Compiling AxiomApp PlotCoordinateSpace3D.swift
+[335/387] Compiling AxiomApp Presentation.swift
+[336/387] Compiling AxiomApp WorkspaceImport.swift
+[337/387] Compiling AxiomApp AxiomSettingsView.swift
+[338/387] Compiling AxiomApp DataTableEditor.swift
+[339/387] Compiling AxiomApp ExportWorkspaceSheet.swift
+[340/387] Compiling AxiomApp GeometryClaimsView.swift
+[341/387] Compiling AxiomApp GeometryEditor.swift
+[342/387] Compiling AxiomApp MathNoteEditor.swift
+[343/387] Compiling AxiomApp MathToolsView.swift
+[344/387] Compiling AxiomApp NativeCalculusResultView.swift
+[345/387] Compiling AxiomApp NativeFunctionFeatureView.swift
+[346/387] Compiling AxiomApp NativeODEResultView.swift
+[347/387] Compiling AxiomApp NativePlotTraceAccessibility.swift
+[348/387] Compiling AxiomApp AxiomIntents.swift
+[349/387] Compiling AxiomApp LocalExplanationService.swift
+[350/387] Compiling AxiomApp NativeTonePlayer.swift
+[351/387] Compiling AxiomApp NativeToneSession.swift
+[352/387] Compiling AxiomApp TraceTonePlayer.swift
+[353/387] Compiling AxiomApp UpdateChecker.swift
+[354/387] Compiling AxiomApp GraphExampleRequest.swift
+[355/387] Compiling AxiomApp GuideParagraph.swift
+[356/387] Compiling AxiomApp NativeCameraSession.swift
+[357/387] Compiling AxiomApp NativeCurveRibbons.swift
+[358/387] Compiling AxiomApp NativeExpressionRole.swift
+[359/387] Compiling AxiomApp NativeGeometryCreationSheet.swift
+[360/387] Compiling AxiomApp NativeGeometryEditing.swift
+[361/387] Compiling AxiomApp NativeGeometryObjectInspector.swift
+[362/387] Compiling AxiomApp NativeImportQueue.swift
+[363/387] Compiling AxiomApp AxiomApp.swift
+[364/387] Compiling AxiomApp AxiomCommands.swift
+[365/387] Compiling AxiomApp NativeWorkspaceDocument.swift
+[366/387] Compiling AxiomApp FormulaClipboard.swift
+[367/387] Compiling AxiomApp FormulaEditing.swift
+[368/387] Compiling AxiomApp FormulaEditor.swift
+[369/387] Compiling AxiomApp FormulaNavigation.swift
+[370/387] Compiling AxiomApp FormulaPresentationParser.swift
+[371/387] Compiling AxiomApp FormulaStructureAccessibility.swift
+[372/387] Compiling AxiomApp FormulaTree.swift
+[373/387] Compiling AxiomApp MathFormulaDisplay.swift
+[374/387] Compiling AxiomApp MathNoteMarkup.swift
+[375/387] Compiling AxiomApp NativeFormulaField.swift
+[376/387] Compiling AxiomApp NativeFormulaTypesetter.swift
+[377/387] Compiling AxiomApp NativeMathNoteEditor.swift
+[378/387] Write Objects.LinkFileList
+[379/387] Linking AxiomApp
+[381/428] Emitting module AxiomAppTests
+[382/437] Compiling AxiomAppTests NativeGeometryEditingTests.swift
+[383/437] Compiling AxiomAppTests NativeGraphAnalysisIntentTests.swift
+[384/437] Compiling AxiomAppTests NativeImportQueueTests.swift
+[385/437] Compiling AxiomAppTests NativeIntentDocumentTests.swift
+[386/437] Compiling AxiomAppTests NativeLearningSolveTests.swift
+[387/437] Compiling AxiomAppTests NativeMathMLPasteboardTests.swift
+[388/437] Compiling AxiomAppTests NativeODEResultTests.swift
+[389/437] Compiling AxiomAppTests NativePlotColorTests.swift
+[390/437] Compiling AxiomAppTests NativePlotMessageTests.swift
+[391/437] Compiling AxiomAppTests NativePlotParameterTests.swift
+[392/437] Compiling AxiomAppTests NativeAppearanceTests.swift
+[393/437] Compiling AxiomAppTests NativeCameraTests.swift
+[394/437] Compiling AxiomAppTests NativeCurveRibbonTests.swift
+[395/437] Compiling AxiomAppTests NativeExpressionRoleTests.swift
+[396/437] Compiling AxiomAppTests NativeFormulaAccessibilityTests.swift
+[397/437] Compiling AxiomAppTests NativeFormulaContextTests.swift
+[398/437] Compiling AxiomAppTests NativeFormulaDrawingIntentTests.swift
+[399/437] Compiling AxiomAppTests NativeFormulaInputTests.swift
+[400/437] Compiling AxiomAppTests NativeFormulaStructureTests.swift
+[401/437] Compiling AxiomAppTests NativeFormulaTypesetterTests.swift
+[402/437] Compiling AxiomAppTests CalculusInputTests.swift
+[403/437] Compiling AxiomAppTests EditingTests.swift
+[404/437] Compiling AxiomAppTests FormulaFunctionContextTests.swift
+[405/437] Compiling AxiomAppTests FormulaInsertionBoundaryTests.swift
+[406/437] Compiling AxiomAppTests FormulaNormalizedBoundaryTests.swift
+[407/437] Compiling AxiomAppTests FormulaOperandBoundaryTests.swift
+[408/437] Compiling AxiomAppTests FormulaStructuralEditingTests.swift
+[409/437] Compiling AxiomAppTests GraphExampleRequestTests.swift
+[410/437] Compiling AxiomAppTests LocalExplanationTests.swift
+[411/437] Compiling AxiomAppTests MatrixShortcutEditingTests.swift
+[412/437] Compiling AxiomAppTests NativePlotSeriesTests.swift
+[413/437] Compiling AxiomAppTests NativePlotTraceTests.swift
+[414/437] Compiling AxiomAppTests NativePointReadoutTests.swift
+[415/437] Compiling AxiomAppTests NativePrimitivePlotTests.swift
+[416/437] Compiling AxiomAppTests NativeRadicalLayoutTests.swift
+[417/437] Compiling AxiomAppTests NativeRecognitionLanguageTests.swift
+[418/437] Compiling AxiomAppTests NativeRecognitionReviewTests.swift
+[419/437] Compiling AxiomAppTests NativeSVGImageTests.swift
+[420/437] Compiling AxiomAppTests NativeStatisticReadoutTests.swift
+[421/437] Compiling AxiomAppTests NativeStatisticalPlotTests.swift
+[422/437] Compiling AxiomAppTests NativeStatisticalSettingsTests.swift
+[423/437] Compiling AxiomAppTests NativeStudentPlotWorkflowTests.swift
+[424/437] Compiling AxiomAppTests NativeToneTests.swift
+[425/437] Compiling AxiomAppTests OfflineGuideTests.swift
+[426/437] Compiling AxiomAppTests PointInspectionTests.swift
+[427/437] Compiling AxiomAppTests SpatialColorContextTests.swift
+[428/437] Compiling AxiomAppTests StatisticalFormTests.swift
+[429/437] Compiling AxiomAppTests ToneSignalTests.swift
+[430/437] Compiling AxiomAppTests TraceTonePulseTests.swift
+[431/437] /workspace/Axiom/.build/x86_64-unknown-linux-gnu/debug/AxiomPackageDiscoveredTests.derived/all-discovered-tests.swift
+[432/438] Write sources
+[434/447] Compiling AxiomPackageDiscoveredTests AxiomDocumentTests.swift
+[435/447] Compiling AxiomPackageDiscoveredTests AxiomGeometryTests.swift
+[436/447] Compiling AxiomPackageDiscoveredTests AxiomAppTests.swift
+[437/447] Compiling AxiomPackageDiscoveredTests AxiomAutomationTests.swift
+[438/447] Compiling AxiomPackageDiscoveredTests AxiomMathTests.swift
+[439/447] Compiling AxiomPackageDiscoveredTests AxiomNumericsTests.swift
+[440/447] Emitting module AxiomPackageDiscoveredTests
+[441/447] Compiling AxiomPackageDiscoveredTests AxiomPlotTests.swift
+[442/447] Compiling AxiomPackageDiscoveredTests AxiomRecognitionTests.swift
+[443/449] Compiling AxiomPackageDiscoveredTests AxiomVersionTests.swift
+[444/449] Compiling AxiomPackageDiscoveredTests all-discovered-tests.swift
+[445/450] /workspace/Axiom/.build/x86_64-unknown-linux-gnu/debug/AxiomPackageTests.derived/runner.swift
+[446/451] Write sources
+[447/451] Wrapping AST for AxiomPackageDiscoveredTests for debugging
+[449/453] Emitting module AxiomPackageTests
+[450/453] Compiling AxiomPackageTests runner.swift
+[451/453] Write Objects.LinkFileList
+[452/453] Linking AxiomPackageTests.xctest
+Build complete! (52.19s)
+[1/12] Testing AxiomMathTests.GaussianDeterminantTests/testRealFractionsSurviveUntilTheFinalProjection
+[2/12] Testing AxiomMathTests.GaussianDeterminantTests/testNonrepresentableIntermediatesCancelExactly
+[3/12] Testing AxiomMathTests.GaussianDeterminantTests/testConcurrentIndependentDenseDeterminants
+[4/12] Testing AxiomMathTests.GaussianDeterminantTests/testScalarSignAndRepresentableSubnormalSurvive
+[5/12] Testing AxiomMathTests.GaussianDeterminantTests/testTriangularMatrixAboveDenseLimitRetainsItsProduct
+[6/12] Testing AxiomAutomationTests.MatrixBridgeTests/testComplexBackendInputIsRejectedWithoutDroppingImaginaryParts
+[7/12] Testing AxiomAutomationTests.MatrixBridgeTests/testApproximateNullspaceReturnsIndependentColumnBasis
+[8/12] Testing AxiomAutomationTests.MatrixBridgeTests/testApproximateBackendKeepsScaledRowsAndTypedOutput
+[9/12] Testing AxiomAutomationTests.MatrixBridgeTests/testDocumentAndAgentEvaluationShareTypedMatrixMultiplication
+[10/12] Testing AxiomAutomationTests.MatrixBridgeTests/testComplexEigenvectorsAreTypedColumnsPairedWithEigenvalues
+[11/12] Testing AxiomAutomationTests.MatrixBridgeTests/testNativeSVDAndPseudoinverseReturnTypedResults
+[12/12] Testing AxiomAutomationTests.MatrixBridgeTests/testInstallingBackendPreservesExactDeterminantAndInverse
+Test Suite 'Selected tests' started at 2026-12-31 21:28:31.137
+Test Suite 'GaussianDeterminantTests' started at 2026-12-31 21:28:31.139
+Test Case 'GaussianDeterminantTests.testConcurrentIndependentDenseDeterminants' started at 2026-12-31 21:28:31.139
+/workspace/Axiom/Tests/AxiomMathTests/GaussianDeterminantTests.swift:59: error: GaussianDeterminantTests.testConcurrentIndependentDenseDeterminants : XCTAssertEqual failed: ("-4.0i") is not equal to ("-1.0-3.0i") - 
+/workspace/Axiom/Tests/AxiomMathTests/GaussianDeterminantTests.swift:59: error: GaussianDeterminantTests.testConcurrentIndependentDenseDeterminants : XCTAssertEqual failed: ("-4.0i") is not equal to ("-1.0-3.0i") - 
+/workspace/Axiom/Tests/AxiomMathTests/GaussianDeterminantTests.swift:59: error: GaussianDeterminantTests.testConcurrentIndependentDenseDeterminants : XCTAssertEqual failed: ("-4.0i") is not equal to ("-1.0-3.0i") - 
+/workspace/Axiom/Tests/AxiomMathTests/GaussianDeterminantTests.swift:59: error: GaussianDeterminantTests.testConcurrentIndependentDenseDeterminants : XCTAssertEqual failed: ("-4.0i") is not equal to ("-1.0-3.0i") - 
+/workspace/Axiom/Tests/AxiomMathTests/GaussianDeterminantTests.swift:59: error: GaussianDeterminantTests.testConcurrentIndependentDenseDeterminants : XCTAssertEqual failed: ("-4.0i") is not equal to ("-1.0-3.0i") - 
+/workspace/Axiom/Tests/AxiomMathTests/GaussianDeterminantTests.swift:59: error: GaussianDeterminantTests.testConcurrentIndependentDenseDeterminants : XCTAssertEqual failed: ("-4.0i") is not equal to ("-1.0-3.0i") - 
+/workspace/Axiom/Tests/AxiomMathTests/GaussianDeterminantTests.swift:59: error: GaussianDeterminantTests.testConcurrentIndependentDenseDeterminants : XCTAssertEqual failed: ("-4.0i") is not equal to ("-1.0-3.0i") - 
+/workspace/Axiom/Tests/AxiomMathTests/GaussianDeterminantTests.swift:59: error: GaussianDeterminantTests.testConcurrentIndependentDenseDeterminants : XCTAssertEqual failed: ("-4.0i") is not equal to ("-1.0-3.0i") - 
+/workspace/Axiom/Tests/AxiomMathTests/GaussianDeterminantTests.swift:59: error: GaussianDeterminantTests.testConcurrentIndependentDenseDeterminants : XCTAssertEqual failed: ("-4.0i") is not equal to ("-1.0-3.0i") - 
+/workspace/Axiom/Tests/AxiomMathTests/GaussianDeterminantTests.swift:59: error: GaussianDeterminantTests.testConcurrentIndependentDenseDeterminants : XCTAssertEqual failed: ("-4.0i") is not equal to ("-1.0-3.0i") - 
+/workspace/Axiom/Tests/AxiomMathTests/GaussianDeterminantTests.swift:59: error: GaussianDeterminantTests.testConcurrentIndependentDenseDeterminants : XCTAssertEqual failed: ("-4.0i") is not equal to ("-1.0-3.0i") - 
+/workspace/Axiom/Tests/AxiomMathTests/GaussianDeterminantTests.swift:59: error: GaussianDeterminantTests.testConcurrentIndependentDenseDeterminants : XCTAssertEqual failed: ("-4.0i") is not equal to ("-1.0-3.0i") - 
+/workspace/Axiom/Tests/AxiomMathTests/GaussianDeterminantTests.swift:59: error: GaussianDeterminantTests.testConcurrentIndependentDenseDeterminants : XCTAssertEqual failed: ("-4.0i") is not equal to ("-1.0-3.0i") - 
+/workspace/Axiom/Tests/AxiomMathTests/GaussianDeterminantTests.swift:59: error: GaussianDeterminantTests.testConcurrentIndependentDenseDeterminants : XCTAssertEqual failed: ("-4.0i") is not equal to ("-1.0-3.0i") - 
+/workspace/Axiom/Tests/AxiomMathTests/GaussianDeterminantTests.swift:59: error: GaussianDeterminantTests.testConcurrentIndependentDenseDeterminants : XCTAssertEqual failed: ("-4.0i") is not equal to ("-1.0-3.0i") - 
+/workspace/Axiom/Tests/AxiomMathTests/GaussianDeterminantTests.swift:59: error: GaussianDeterminantTests.testConcurrentIndependentDenseDeterminants : XCTAssertEqual failed: ("-4.0i") is not equal to ("-1.0-3.0i") - 
+/workspace/Axiom/Tests/AxiomMathTests/GaussianDeterminantTests.swift:59: error: GaussianDeterminantTests.testConcurrentIndependentDenseDeterminants : XCTAssertEqual failed: ("-4.0i") is not equal to ("-1.0-3.0i") - 
+/workspace/Axiom/Tests/AxiomMathTests/GaussianDeterminantTests.swift:59: error: GaussianDeterminantTests.testConcurrentIndependentDenseDeterminants : XCTAssertEqual failed: ("-4.0i") is not equal to ("-1.0-3.0i") - 
+/workspace/Axiom/Tests/AxiomMathTests/GaussianDeterminantTests.swift:59: error: GaussianDeterminantTests.testConcurrentIndependentDenseDeterminants : XCTAssertEqual failed: ("-4.0i") is not equal to ("-1.0-3.0i") - 
+/workspace/Axiom/Tests/AxiomMathTests/GaussianDeterminantTests.swift:59: error: GaussianDeterminantTests.testConcurrentIndependentDenseDeterminants : XCTAssertEqual failed: ("-4.0i") is not equal to ("-1.0-3.0i") - 
+/workspace/Axiom/Tests/AxiomMathTests/GaussianDeterminantTests.swift:59: error: GaussianDeterminantTests.testConcurrentIndependentDenseDeterminants : XCTAssertEqual failed: ("-4.0i") is not equal to ("-1.0-3.0i") - 
+/workspace/Axiom/Tests/AxiomMathTests/GaussianDeterminantTests.swift:59: error: GaussianDeterminantTests.testConcurrentIndependentDenseDeterminants : XCTAssertEqual failed: ("-4.0i") is not equal to ("-1.0-3.0i") - 
+/workspace/Axiom/Tests/AxiomMathTests/GaussianDeterminantTests.swift:59: error: GaussianDeterminantTests.testConcurrentIndependentDenseDeterminants : XCTAssertEqual failed: ("-4.0i") is not equal to ("-1.0-3.0i") - 
+/workspace/Axiom/Tests/AxiomMathTests/GaussianDeterminantTests.swift:59: error: GaussianDeterminantTests.testConcurrentIndependentDenseDeterminants : XCTAssertEqual failed: ("-4.0i") is not equal to ("-1.0-3.0i") - 
+Test Case 'GaussianDeterminantTests.testConcurrentIndependentDenseDeterminants' failed (0.007 seconds)
+Test Suite 'GaussianDeterminantTests' failed at 2026-12-31 21:28:31.145
+	 Executed 1 test, with 24 failures (0 unexpected) in 0.007 (0.007) seconds
+Test Suite 'Selected tests' failed at 2026-12-31 21:28:31.145
+	 Executed 1 test, with 24 failures (0 unexpected) in 0.007 (0.007) seconds
+
+◇ Test run started.
+↳ Testing Library Version: 6.2 (3fdabe5392108d8)
+↳ Target Platform: x86_64-unknown-linux-gnu
+✔ Test run with 0 tests in 0 suites passed after 0.001 seconds.

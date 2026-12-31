@@ -1,0 +1,31 @@
+{
+  "appPath" : "\/Users\/runner\/work\/Axiom\/Axiom\/dist\/Axiom.app",
+  "currentStep" : "input-1",
+  "documentPath" : "\/Users\/runner\/work\/Axiom\/Axiom\/artifacts\/native-student-ui\/Documents\/StatisticalWorkflow.axiom",
+  "error" : "The visible statistical summary differs at binCount",
+  "finderSelectionVerification" : "not-run",
+  "fullVisualReview" : "pending",
+  "inputMethod" : "visible native formula source editor; synthesized keyboard events",
+  "inputs" : [
+    {
+      "source" : "histogram([-7,-7,-7,-6,-6,-5],1\/2)",
+      "title" : "统计直方图"
+    },
+    {
+      "source" : "dotplot([0,0,1,1,1,2],1\/2)",
+      "title" : "统计点图"
+    },
+    {
+      "source" : "boxplot([7\/2,4,4,4,5,5,5,6,6,13\/2,19\/2])",
+      "title" : "统计箱线图"
+    }
+  ],
+  "launchBlockCount" : 1,
+  "launchWindowCount" : 1,
+  "nativeUIExecuted" : true,
+  "newDocumentCommand" : "command-n-after-restored-point",
+  "physicalMacAcceptance" : "pending",
+  "schemaVersion" : 1,
+  "status" : "failed",
+  "test" : "testTypedStatisticalPlotsSaveAndReopen"
+}

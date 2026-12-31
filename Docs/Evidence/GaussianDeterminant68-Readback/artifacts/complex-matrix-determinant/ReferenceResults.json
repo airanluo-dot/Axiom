@@ -1,0 +1,1798 @@
+{
+  "version": {
+    "major": 0,
+    "minor": 1,
+    "patch": 0,
+    "prerelease": [
+      "beta",
+      "1"
+    ],
+    "build": 68,
+    "product": "Axiom",
+    "marketing": "0.1.0",
+    "semver": "0.1.0-beta.1",
+    "tag": "v0.1.0-beta.1",
+    "title": "Axiom 0.1.0 Beta 1",
+    "channel": "beta"
+  },
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "sourceCommit": "5cbb7d3a7f6a510e6425cba36ab3851478cffd45",
+  "sourceFingerprint": "c47079a9bddb1361d88c4a6e7cb0f39ffff0d5b5cc0d31501f2f9f11d606b424",
+  "caseCount": 27,
+  "verificationIssues": [],
+  "cases": [
+    {
+      "id": "imaginary-scalar",
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "determinant",
+          "expression": "matrix([[complex(0,1)]])"
+        }
+      },
+      "expectedRationals": [
+        "0",
+        "1"
+      ],
+      "inputExact": false
+    },
+    {
+      "id": "imaginary-scalar-expression",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "det(matrix([[complex(0,1)]]))"
+        }
+      },
+      "expectedRationals": [
+        "0",
+        "1"
+      ],
+      "inputExact": false
+    },
+    {
+      "id": "symmetric",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "det(matrix([[1,complex(0,1)],[complex(0,1),1]]))"
+        }
+      },
+      "expectedRationals": [
+        "2",
+        "0"
+      ],
+      "inputExact": false
+    },
+    {
+      "id": "odd-permutation",
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "determinant",
+          "expression": "matrix([[0,complex(0,1)],[1,0]])"
+        }
+      },
+      "expectedRationals": [
+        "0",
+        "-1"
+      ],
+      "inputExact": false
+    },
+    {
+      "id": "singular",
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "determinant",
+          "expression": "matrix([[1,complex(0,1)],[complex(0,1),-1]])"
+        }
+      },
+      "expectedRationals": [
+        "0",
+        "0"
+      ],
+      "inputExact": false
+    },
+    {
+      "id": "preserved-real-fractions",
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "determinant",
+          "expression": "matrix([[1/3,complex(0,1)],[complex(0,1),2/3]])"
+        }
+      },
+      "expectedRationals": [
+        "11/9",
+        "0"
+      ],
+      "inputExact": false
+    },
+    {
+      "id": "real-exact-control",
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "determinant",
+          "expression": "matrix([[1/3,1],[1,2/3]])"
+        }
+      },
+      "expectedRationals": [
+        "-7/9",
+        "0"
+      ],
+      "inputExact": true
+    },
+    {
+      "id": "mixed-large-cancellation",
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "determinant",
+          "expression": "matrix([[1000000000000000000000000000000000000000000001,complex(0,1)],[1000000000000000000000000000000000000000000000,complex(0,1)]])"
+        }
+      },
+      "expectedRationals": [
+        "0",
+        "1"
+      ],
+      "inputExact": false
+    },
+    {
+      "id": "intermediate-overflow-cancels",
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "determinant",
+          "expression": "matrix([[10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000,complex(0,1)],[9999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999993,complex(0,1)]])"
+        }
+      },
+      "expectedRationals": [
+        "0",
+        "7"
+      ],
+      "inputExact": false
+    },
+    {
+      "id": "dense-2-0",
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "determinant",
+          "expression": "matrix([[complex(2,-3),complex(0,2)],[-1,complex(2,-2)]])"
+        }
+      },
+      "expectedRationals": [
+        "-2",
+        "-8"
+      ],
+      "inputExact": false
+    },
+    {
+      "id": "dense-2-1",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "det(matrix([[complex(3,-2),complex(1,3)],[complex(0,1),complex(3,-1)]]))"
+        }
+      },
+      "expectedRationals": [
+        "10",
+        "-10"
+      ],
+      "inputExact": false
+    },
+    {
+      "id": "dense-2-2",
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "determinant",
+          "expression": "matrix([[complex(4,-1),complex(2,-3)],[complex(1,2),4]])"
+        }
+      },
+      "expectedRationals": [
+        "8",
+        "-5"
+      ],
+      "inputExact": false
+    },
+    {
+      "id": "dense-3-0",
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "determinant",
+          "expression": "matrix([[complex(2,-3),complex(0,2),2],[-1,complex(2,-2),complex(-2,3)],[complex(0,3),complex(2,1),complex(2,-1)]])"
+        }
+      },
+      "expectedRationals": [
+        "-14",
+        "-75"
+      ],
+      "inputExact": false
+    },
+    {
+      "id": "dense-3-1",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "det(matrix([[complex(3,-2),complex(1,3),complex(-2,1)],[complex(0,1),complex(3,-1),complex(-1,-3)],[complex(1,-3),complex(-2,2),3]]))"
+        }
+      },
+      "expectedRationals": [
+        "-16",
+        "-74"
+      ],
+      "inputExact": false
+    },
+    {
+      "id": "dense-3-2",
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "determinant",
+          "expression": "matrix([[complex(4,-1),complex(2,-3),complex(-1,2)],[complex(1,2),4,complex(0,-2)],[complex(2,-2),complex(-1,3),complex(4,1)]])"
+        }
+      },
+      "expectedRationals": [
+        "-12",
+        "-49"
+      ],
+      "inputExact": false
+    },
+    {
+      "id": "dense-4-0",
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "determinant",
+          "expression": "matrix([[complex(2,-3),complex(0,2),2,complex(-1,-2)],[-1,complex(2,-2),complex(-2,3),complex(0,1)],[complex(0,3),complex(2,1),complex(2,-1),complex(1,-3)],[complex(1,-1),complex(-2,-3),complex(0,2),2]])"
+        }
+      },
+      "expectedRationals": [
+        "-164",
+        "-185"
+      ],
+      "inputExact": false
+    },
+    {
+      "id": "dense-4-1",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "det(matrix([[complex(3,-2),complex(1,3),complex(-2,1),complex(0,-1)],[complex(0,1),complex(3,-1),complex(-1,-3),complex(1,2)],[complex(1,-3),complex(-2,2),3,complex(2,-2)],[2,complex(-1,-2),complex(1,3),complex(3,1)]]))"
+        }
+      },
+      "expectedRationals": [
+        "-95",
+        "-81"
+      ],
+      "inputExact": false
+    },
+    {
+      "id": "dense-4-2",
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "determinant",
+          "expression": "matrix([[complex(4,-1),complex(2,-3),complex(-1,2),1],[complex(1,2),4,complex(0,-2),complex(2,3)],[complex(2,-2),complex(-1,3),complex(4,1),complex(-2,-1)],[complex(-2,1),complex(0,-1),complex(2,-3),complex(4,2)]])"
+        }
+      },
+      "expectedRationals": [
+        "-5",
+        "30"
+      ],
+      "inputExact": false
+    },
+    {
+      "id": "dense-5-0",
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "determinant",
+          "expression": "matrix([[complex(2,-3),complex(0,2),2,complex(-1,-2),complex(1,3)],[-1,complex(2,-2),complex(-2,3),complex(0,1),complex(2,-1)],[complex(0,3),complex(2,1),complex(2,-1),complex(1,-3),complex(-2,2)],[complex(1,-1),complex(-2,-3),complex(0,2),2,complex(-1,-2)],[complex(2,2),-1,complex(1,-2),complex(-2,3),complex(2,1)]])"
+        }
+      },
+      "expectedRationals": [
+        "174",
+        "-523"
+      ],
+      "inputExact": false
+    },
+    {
+      "id": "dense-5-1",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "det(matrix([[complex(3,-2),complex(1,3),complex(-2,1),complex(0,-1),complex(2,-3)],[complex(0,1),complex(3,-1),complex(-1,-3),complex(1,2),-2],[complex(1,-3),complex(-2,2),3,complex(2,-2),complex(-1,3)],[2,complex(-1,-2),complex(1,3),complex(3,1),complex(0,-1)],[complex(-2,3),complex(0,1),complex(2,-1),complex(-1,-3),complex(3,2)]]))"
+        }
+      },
+      "expectedRationals": [
+        "1755",
+        "-246"
+      ],
+      "inputExact": false
+    },
+    {
+      "id": "dense-5-2",
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "determinant",
+          "expression": "matrix([[complex(4,-1),complex(2,-3),complex(-1,2),1,complex(-2,-2)],[complex(1,2),4,complex(0,-2),complex(2,3),complex(-1,1)],[complex(2,-2),complex(-1,3),complex(4,1),complex(-2,-1),complex(0,-3)],[complex(-2,1),complex(0,-1),complex(2,-3),complex(4,2),1],[complex(-1,-3),complex(1,2),-2,complex(0,-2),complex(4,3)]])"
+        }
+      },
+      "expectedRationals": [
+        "1890",
+        "-389"
+      ],
+      "inputExact": false
+    },
+    {
+      "id": "equal-off-diagonal-6",
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "determinant",
+          "expression": "matrix([[1,complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1)],[complex(0,1),1,complex(0,1),complex(0,1),complex(0,1),complex(0,1)],[complex(0,1),complex(0,1),1,complex(0,1),complex(0,1),complex(0,1)],[complex(0,1),complex(0,1),complex(0,1),1,complex(0,1),complex(0,1)],[complex(0,1),complex(0,1),complex(0,1),complex(0,1),1,complex(0,1)],[complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),1]])"
+        }
+      },
+      "expectedRationals": [
+        "-24",
+        "-16"
+      ],
+      "inputExact": false
+    },
+    {
+      "id": "equal-off-diagonal-12",
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "determinant",
+          "expression": "matrix([[1,complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1)],[complex(0,1),1,complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1)],[complex(0,1),complex(0,1),1,complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1)],[complex(0,1),complex(0,1),complex(0,1),1,complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1)],[complex(0,1),complex(0,1),complex(0,1),complex(0,1),1,complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1)],[complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),1,complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1)],[complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),1,complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1)],[complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),1,complex(0,1),complex(0,1),complex(0,1),complex(0,1)],[complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),1,complex(0,1),complex(0,1),complex(0,1)],[complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),1,complex(0,1),complex(0,1)],[complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),1,complex(0,1)],[complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),1]])"
+        }
+      },
+      "expectedRationals": [
+        "320",
+        "-384"
+      ],
+      "inputExact": false
+    },
+    {
+      "id": "equal-off-diagonal-25",
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "determinant",
+          "expression": "matrix([[1,complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1)],[complex(0,1),1,complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1)],[complex(0,1),complex(0,1),1,complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1)],[complex(0,1),complex(0,1),complex(0,1),1,complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1)],[complex(0,1),complex(0,1),complex(0,1),complex(0,1),1,complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1)],[complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),1,complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1)],[complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),1,complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1)],[complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),1,complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1)],[complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),1,complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1)],[complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),1,complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1)],[complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),1,complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1)],[complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),1,complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1)],[complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),1,complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1)],[complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),1,complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1)],[complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),1,complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1)],[complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),1,complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1)],[complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),1,complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1)],[complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),1,complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1)],[complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),1,complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1)],[complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),1,complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1)],[complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),1,complex(0,1),complex(0,1),complex(0,1),complex(0,1)],[complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),1,complex(0,1),complex(0,1),complex(0,1)],[complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),1,complex(0,1),complex(0,1)],[complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),1,complex(0,1)],[complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),1]])"
+        }
+      },
+      "expectedRationals": [
+        "4096",
+        "98304"
+      ],
+      "inputExact": false
+    },
+    {
+      "id": "not-square",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "det(matrix([[i,1,2],[0,1,0]]))"
+        }
+      },
+      "expectedError": "dimension_mismatch"
+    },
+    {
+      "id": "overflow",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "det(matrix([[complex(1e308,1),1],[1,2]]))"
+        }
+      },
+      "expectedError": "unsupported_operation"
+    },
+    {
+      "id": "tiny-real-part",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "det(matrix([[complex(1e-320,1),0],[0,1/1000000]]))"
+        }
+      },
+      "expectedError": "unsupported_operation"
+    }
+  ],
+  "scriptSHA256": "aecbf9cafe8c84a89dcdb9f5fb27d923bafea33a5e16b26ee60502babf1843c4",
+  "executions": {
+    "CLI": {
+      "command": [
+        "/workspace/Axiom/.build/x86_64-unknown-linux-gnu/debug/axiom",
+        "--root",
+        "/workspace/scratch/tmp/axiom-det-8la_mk2z",
+        "serve"
+      ],
+      "stdin": "{\"operation\": \"matrix\", \"arguments\": {\"op\": \"determinant\", \"expression\": \"matrix([[complex(0,1)]])\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"det(matrix([[complex(0,1)]]))\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"det(matrix([[1,complex(0,1)],[complex(0,1),1]]))\"}}\n{\"operation\": \"matrix\", \"arguments\": {\"op\": \"determinant\", \"expression\": \"matrix([[0,complex(0,1)],[1,0]])\"}}\n{\"operation\": \"matrix\", \"arguments\": {\"op\": \"determinant\", \"expression\": \"matrix([[1,complex(0,1)],[complex(0,1),-1]])\"}}\n{\"operation\": \"matrix\", \"arguments\": {\"op\": \"determinant\", \"expression\": \"matrix([[1/3,complex(0,1)],[complex(0,1),2/3]])\"}}\n{\"operation\": \"matrix\", \"arguments\": {\"op\": \"determinant\", \"expression\": \"matrix([[1/3,1],[1,2/3]])\"}}\n{\"operation\": \"matrix\", \"arguments\": {\"op\": \"determinant\", \"expression\": \"matrix([[1000000000000000000000000000000000000000000001,complex(0,1)],[1000000000000000000000000000000000000000000000,complex(0,1)]])\"}}\n{\"operation\": \"matrix\", \"arguments\": {\"op\": \"determinant\", \"expression\": \"matrix([[10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000,complex(0,1)],[9999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999993,complex(0,1)]])\"}}\n{\"operation\": \"matrix\", \"arguments\": {\"op\": \"determinant\", \"expression\": \"matrix([[complex(2,-3),complex(0,2)],[-1,complex(2,-2)]])\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"det(matrix([[complex(3,-2),complex(1,3)],[complex(0,1),complex(3,-1)]]))\"}}\n{\"operation\": \"matrix\", \"arguments\": {\"op\": \"determinant\", \"expression\": \"matrix([[complex(4,-1),complex(2,-3)],[complex(1,2),4]])\"}}\n{\"operation\": \"matrix\", \"arguments\": {\"op\": \"determinant\", \"expression\": \"matrix([[complex(2,-3),complex(0,2),2],[-1,complex(2,-2),complex(-2,3)],[complex(0,3),complex(2,1),complex(2,-1)]])\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"det(matrix([[complex(3,-2),complex(1,3),complex(-2,1)],[complex(0,1),complex(3,-1),complex(-1,-3)],[complex(1,-3),complex(-2,2),3]]))\"}}\n{\"operation\": \"matrix\", \"arguments\": {\"op\": \"determinant\", \"expression\": \"matrix([[complex(4,-1),complex(2,-3),complex(-1,2)],[complex(1,2),4,complex(0,-2)],[complex(2,-2),complex(-1,3),complex(4,1)]])\"}}\n{\"operation\": \"matrix\", \"arguments\": {\"op\": \"determinant\", \"expression\": \"matrix([[complex(2,-3),complex(0,2),2,complex(-1,-2)],[-1,complex(2,-2),complex(-2,3),complex(0,1)],[complex(0,3),complex(2,1),complex(2,-1),complex(1,-3)],[complex(1,-1),complex(-2,-3),complex(0,2),2]])\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"det(matrix([[complex(3,-2),complex(1,3),complex(-2,1),complex(0,-1)],[complex(0,1),complex(3,-1),complex(-1,-3),complex(1,2)],[complex(1,-3),complex(-2,2),3,complex(2,-2)],[2,complex(-1,-2),complex(1,3),complex(3,1)]]))\"}}\n{\"operation\": \"matrix\", \"arguments\": {\"op\": \"determinant\", \"expression\": \"matrix([[complex(4,-1),complex(2,-3),complex(-1,2),1],[complex(1,2),4,complex(0,-2),complex(2,3)],[complex(2,-2),complex(-1,3),complex(4,1),complex(-2,-1)],[complex(-2,1),complex(0,-1),complex(2,-3),complex(4,2)]])\"}}\n{\"operation\": \"matrix\", \"arguments\": {\"op\": \"determinant\", \"expression\": \"matrix([[complex(2,-3),complex(0,2),2,complex(-1,-2),complex(1,3)],[-1,complex(2,-2),complex(-2,3),complex(0,1),complex(2,-1)],[complex(0,3),complex(2,1),complex(2,-1),complex(1,-3),complex(-2,2)],[complex(1,-1),complex(-2,-3),complex(0,2),2,complex(-1,-2)],[complex(2,2),-1,complex(1,-2),complex(-2,3),complex(2,1)]])\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"det(matrix([[complex(3,-2),complex(1,3),complex(-2,1),complex(0,-1),complex(2,-3)],[complex(0,1),complex(3,-1),complex(-1,-3),complex(1,2),-2],[complex(1,-3),complex(-2,2),3,complex(2,-2),complex(-1,3)],[2,complex(-1,-2),complex(1,3),complex(3,1),complex(0,-1)],[complex(-2,3),complex(0,1),complex(2,-1),complex(-1,-3),complex(3,2)]]))\"}}\n{\"operation\": \"matrix\", \"arguments\": {\"op\": \"determinant\", \"expression\": \"matrix([[complex(4,-1),complex(2,-3),complex(-1,2),1,complex(-2,-2)],[complex(1,2),4,complex(0,-2),complex(2,3),complex(-1,1)],[complex(2,-2),complex(-1,3),complex(4,1),complex(-2,-1),complex(0,-3)],[complex(-2,1),complex(0,-1),complex(2,-3),complex(4,2),1],[complex(-1,-3),complex(1,2),-2,complex(0,-2),complex(4,3)]])\"}}\n{\"operation\": \"matrix\", \"arguments\": {\"op\": \"determinant\", \"expression\": \"matrix([[1,complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1)],[complex(0,1),1,complex(0,1),complex(0,1),complex(0,1),complex(0,1)],[complex(0,1),complex(0,1),1,complex(0,1),complex(0,1),complex(0,1)],[complex(0,1),complex(0,1),complex(0,1),1,complex(0,1),complex(0,1)],[complex(0,1),complex(0,1),complex(0,1),complex(0,1),1,complex(0,1)],[complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),1]])\"}}\n{\"operation\": \"matrix\", \"arguments\": {\"op\": \"determinant\", \"expression\": \"matrix([[1,complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1)],[complex(0,1),1,complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1)],[complex(0,1),complex(0,1),1,complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1)],[complex(0,1),complex(0,1),complex(0,1),1,complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1)],[complex(0,1),complex(0,1),complex(0,1),complex(0,1),1,complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1)],[complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),1,complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1)],[complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),1,complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1)],[complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),1,complex(0,1),complex(0,1),complex(0,1),complex(0,1)],[complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),1,complex(0,1),complex(0,1),complex(0,1)],[complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),1,complex(0,1),complex(0,1)],[complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),1,complex(0,1)],[complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),1]])\"}}\n{\"operation\": \"matrix\", \"arguments\": {\"op\": \"determinant\", \"expression\": \"matrix([[1,complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1)],[complex(0,1),1,complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1)],[complex(0,1),complex(0,1),1,complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1)],[complex(0,1),complex(0,1),complex(0,1),1,complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1)],[complex(0,1),complex(0,1),complex(0,1),complex(0,1),1,complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1)],[complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),1,complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1)],[complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),1,complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1)],[complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),1,complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1)],[complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),1,complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1)],[complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),1,complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1)],[complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),1,complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1)],[complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),1,complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1)],[complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),1,complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1)],[complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),1,complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1)],[complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),1,complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1)],[complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),1,complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1)],[complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),1,complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1)],[complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),1,complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1)],[complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),1,complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1)],[complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),1,complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1)],[complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),1,complex(0,1),complex(0,1),complex(0,1),complex(0,1)],[complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),1,complex(0,1),complex(0,1),complex(0,1)],[complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),1,complex(0,1),complex(0,1)],[complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),1,complex(0,1)],[complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),1]])\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"det(matrix([[i,1,2],[0,1,0]]))\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"det(matrix([[complex(1e308,1),1],[1,2]]))\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"det(matrix([[complex(1e-320,1),0],[0,1/1000000]]))\"}}\n",
+      "startedAt": "2026-12-31T13:31:11.361611+00:00",
+      "exitCode": 0,
+      "stdout": "{\"ok\":true,\"result\":{\"arithmetic\":\"binary64-real-or-complex\",\"exact\":false,\"text\":\"1i\",\"value\":{\"complex\":{\"_0\":{\"imaginary\":1,\"real\":0}}}}}\n{\"ok\":true,\"result\":{\"exact\":false,\"text\":\"1i\",\"value\":{\"complex\":{\"_0\":{\"imaginary\":1,\"real\":0}}}}}\n{\"ok\":true,\"result\":{\"exact\":false,\"text\":\"2\",\"value\":{\"complex\":{\"_0\":{\"imaginary\":0,\"real\":2}}}}}\n{\"ok\":true,\"result\":{\"arithmetic\":\"binary64-real-or-complex\",\"exact\":false,\"text\":\"-1i\",\"value\":{\"complex\":{\"_0\":{\"imaginary\":-1,\"real\":0}}}}}\n{\"ok\":true,\"result\":{\"arithmetic\":\"binary64-real-or-complex\",\"exact\":false,\"text\":\"0\",\"value\":{\"complex\":{\"_0\":{\"imaginary\":0,\"real\":0}}}}}\n{\"ok\":true,\"result\":{\"arithmetic\":\"binary64-real-or-complex\",\"exact\":false,\"text\":\"1.22222222222222\",\"value\":{\"complex\":{\"_0\":{\"imaginary\":0,\"real\":1.2222222222222223}}}}}\n{\"ok\":true,\"result\":{\"arithmetic\":\"exact-rational\",\"exact\":true,\"text\":\"-7/9\",\"value\":{\"exact\":{\"_0\":{\"denominator\":\"9\",\"numerator\":\"-7\"}}}}}\n{\"ok\":true,\"result\":{\"arithmetic\":\"binary64-real-or-complex\",\"exact\":false,\"text\":\"1i\",\"value\":{\"complex\":{\"_0\":{\"imaginary\":1,\"real\":0}}}}}\n{\"ok\":true,\"result\":{\"arithmetic\":\"binary64-real-or-complex\",\"exact\":false,\"text\":\"7i\",\"value\":{\"complex\":{\"_0\":{\"imaginary\":7,\"real\":0}}}}}\n{\"ok\":true,\"result\":{\"arithmetic\":\"binary64-real-or-complex\",\"exact\":false,\"text\":\"-2 - 8i\",\"value\":{\"complex\":{\"_0\":{\"imaginary\":-8,\"real\":-2}}}}}\n{\"ok\":true,\"result\":{\"exact\":false,\"text\":\"10 - 10i\",\"value\":{\"complex\":{\"_0\":{\"imaginary\":-10,\"real\":10}}}}}\n{\"ok\":true,\"result\":{\"arithmetic\":\"binary64-real-or-complex\",\"exact\":false,\"text\":\"8 - 5i\",\"value\":{\"complex\":{\"_0\":{\"imaginary\":-5,\"real\":8}}}}}\n{\"ok\":true,\"result\":{\"arithmetic\":\"binary64-real-or-complex\",\"exact\":false,\"text\":\"-14 - 75i\",\"value\":{\"complex\":{\"_0\":{\"imaginary\":-75,\"real\":-14}}}}}\n{\"ok\":true,\"result\":{\"exact\":false,\"text\":\"-16 - 74i\",\"value\":{\"complex\":{\"_0\":{\"imaginary\":-74,\"real\":-16}}}}}\n{\"ok\":true,\"result\":{\"arithmetic\":\"binary64-real-or-complex\",\"exact\":false,\"text\":\"-12 - 49i\",\"value\":{\"complex\":{\"_0\":{\"imaginary\":-49,\"real\":-12}}}}}\n{\"ok\":true,\"result\":{\"arithmetic\":\"binary64-real-or-complex\",\"exact\":false,\"text\":\"-164 - 185i\",\"value\":{\"complex\":{\"_0\":{\"imaginary\":-185,\"real\":-164}}}}}\n{\"ok\":true,\"result\":{\"exact\":false,\"text\":\"-95 - 81i\",\"value\":{\"complex\":{\"_0\":{\"imaginary\":-81,\"real\":-95}}}}}\n{\"ok\":true,\"result\":{\"arithmetic\":\"binary64-real-or-complex\",\"exact\":false,\"text\":\"-5 + 30i\",\"value\":{\"complex\":{\"_0\":{\"imaginary\":30,\"real\":-5}}}}}\n{\"ok\":true,\"result\":{\"arithmetic\":\"binary64-real-or-complex\",\"exact\":false,\"text\":\"174 - 523i\",\"value\":{\"complex\":{\"_0\":{\"imaginary\":-523,\"real\":174}}}}}\n{\"ok\":true,\"result\":{\"exact\":false,\"text\":\"1755 - 246i\",\"value\":{\"complex\":{\"_0\":{\"imaginary\":-246,\"real\":1755}}}}}\n{\"ok\":true,\"result\":{\"arithmetic\":\"binary64-real-or-complex\",\"exact\":false,\"text\":\"1890 - 389i\",\"value\":{\"complex\":{\"_0\":{\"imaginary\":-389,\"real\":1890}}}}}\n{\"ok\":true,\"result\":{\"arithmetic\":\"binary64-real-or-complex\",\"exact\":false,\"text\":\"-24 - 16i\",\"value\":{\"complex\":{\"_0\":{\"imaginary\":-16,\"real\":-24}}}}}\n{\"ok\":true,\"result\":{\"arithmetic\":\"binary64-real-or-complex\",\"exact\":false,\"text\":\"320 - 384i\",\"value\":{\"complex\":{\"_0\":{\"imaginary\":-384,\"real\":320}}}}}\n{\"ok\":true,\"result\":{\"arithmetic\":\"binary64-real-or-complex\",\"exact\":false,\"text\":\"4096 + 98304i\",\"value\":{\"complex\":{\"_0\":{\"imaginary\":98304,\"real\":4096}}}}}\n{\"error\":{\"code\":\"dimension_mismatch\",\"message\":\"Determinant requires a square matrix\"},\"ok\":false}\n{\"error\":{\"code\":\"unsupported_operation\",\"message\":\"A nonzero matrix result is outside the representable binary64 range\"},\"ok\":false}\n{\"error\":{\"code\":\"unsupported_operation\",\"message\":\"A nonzero matrix result is outside the representable binary64 range\"},\"ok\":false}\n",
+      "stderr": "",
+      "finishedAt": "2026-12-31T13:31:11.535929+00:00",
+      "elapsedMilliseconds": 174.31940700043924
+    },
+    "MCP": {
+      "command": [
+        "/workspace/Axiom/.build/x86_64-unknown-linux-gnu/debug/axiom-mcp",
+        "--root",
+        "/workspace/scratch/tmp/axiom-det-r5lpgh7z"
+      ],
+      "stdin": "{\"jsonrpc\": \"2.0\", \"id\": \"initialize\", \"method\": \"initialize\", \"params\": {\"protocolVersion\": \"2025-11-25\", \"capabilities\": {}, \"clientInfo\": {\"name\": \"axiom-document-list-reference\", \"version\": \"1\"}}}\n{\"jsonrpc\": \"2.0\", \"method\": \"notifications/initialized\"}\n{\"jsonrpc\": \"2.0\", \"id\": \"imaginary-scalar\", \"method\": \"tools/call\", \"params\": {\"name\": \"matrix\", \"arguments\": {\"op\": \"determinant\", \"expression\": \"matrix([[complex(0,1)]])\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"imaginary-scalar-expression\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"det(matrix([[complex(0,1)]]))\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"symmetric\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"det(matrix([[1,complex(0,1)],[complex(0,1),1]]))\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"odd-permutation\", \"method\": \"tools/call\", \"params\": {\"name\": \"matrix\", \"arguments\": {\"op\": \"determinant\", \"expression\": \"matrix([[0,complex(0,1)],[1,0]])\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"singular\", \"method\": \"tools/call\", \"params\": {\"name\": \"matrix\", \"arguments\": {\"op\": \"determinant\", \"expression\": \"matrix([[1,complex(0,1)],[complex(0,1),-1]])\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"preserved-real-fractions\", \"method\": \"tools/call\", \"params\": {\"name\": \"matrix\", \"arguments\": {\"op\": \"determinant\", \"expression\": \"matrix([[1/3,complex(0,1)],[complex(0,1),2/3]])\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"real-exact-control\", \"method\": \"tools/call\", \"params\": {\"name\": \"matrix\", \"arguments\": {\"op\": \"determinant\", \"expression\": \"matrix([[1/3,1],[1,2/3]])\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"mixed-large-cancellation\", \"method\": \"tools/call\", \"params\": {\"name\": \"matrix\", \"arguments\": {\"op\": \"determinant\", \"expression\": \"matrix([[1000000000000000000000000000000000000000000001,complex(0,1)],[1000000000000000000000000000000000000000000000,complex(0,1)]])\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"intermediate-overflow-cancels\", \"method\": \"tools/call\", \"params\": {\"name\": \"matrix\", \"arguments\": {\"op\": \"determinant\", \"expression\": \"matrix([[10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000,complex(0,1)],[9999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999993,complex(0,1)]])\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"dense-2-0\", \"method\": \"tools/call\", \"params\": {\"name\": \"matrix\", \"arguments\": {\"op\": \"determinant\", \"expression\": \"matrix([[complex(2,-3),complex(0,2)],[-1,complex(2,-2)]])\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"dense-2-1\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"det(matrix([[complex(3,-2),complex(1,3)],[complex(0,1),complex(3,-1)]]))\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"dense-2-2\", \"method\": \"tools/call\", \"params\": {\"name\": \"matrix\", \"arguments\": {\"op\": \"determinant\", \"expression\": \"matrix([[complex(4,-1),complex(2,-3)],[complex(1,2),4]])\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"dense-3-0\", \"method\": \"tools/call\", \"params\": {\"name\": \"matrix\", \"arguments\": {\"op\": \"determinant\", \"expression\": \"matrix([[complex(2,-3),complex(0,2),2],[-1,complex(2,-2),complex(-2,3)],[complex(0,3),complex(2,1),complex(2,-1)]])\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"dense-3-1\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"det(matrix([[complex(3,-2),complex(1,3),complex(-2,1)],[complex(0,1),complex(3,-1),complex(-1,-3)],[complex(1,-3),complex(-2,2),3]]))\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"dense-3-2\", \"method\": \"tools/call\", \"params\": {\"name\": \"matrix\", \"arguments\": {\"op\": \"determinant\", \"expression\": \"matrix([[complex(4,-1),complex(2,-3),complex(-1,2)],[complex(1,2),4,complex(0,-2)],[complex(2,-2),complex(-1,3),complex(4,1)]])\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"dense-4-0\", \"method\": \"tools/call\", \"params\": {\"name\": \"matrix\", \"arguments\": {\"op\": \"determinant\", \"expression\": \"matrix([[complex(2,-3),complex(0,2),2,complex(-1,-2)],[-1,complex(2,-2),complex(-2,3),complex(0,1)],[complex(0,3),complex(2,1),complex(2,-1),complex(1,-3)],[complex(1,-1),complex(-2,-3),complex(0,2),2]])\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"dense-4-1\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"det(matrix([[complex(3,-2),complex(1,3),complex(-2,1),complex(0,-1)],[complex(0,1),complex(3,-1),complex(-1,-3),complex(1,2)],[complex(1,-3),complex(-2,2),3,complex(2,-2)],[2,complex(-1,-2),complex(1,3),complex(3,1)]]))\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"dense-4-2\", \"method\": \"tools/call\", \"params\": {\"name\": \"matrix\", \"arguments\": {\"op\": \"determinant\", \"expression\": \"matrix([[complex(4,-1),complex(2,-3),complex(-1,2),1],[complex(1,2),4,complex(0,-2),complex(2,3)],[complex(2,-2),complex(-1,3),complex(4,1),complex(-2,-1)],[complex(-2,1),complex(0,-1),complex(2,-3),complex(4,2)]])\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"dense-5-0\", \"method\": \"tools/call\", \"params\": {\"name\": \"matrix\", \"arguments\": {\"op\": \"determinant\", \"expression\": \"matrix([[complex(2,-3),complex(0,2),2,complex(-1,-2),complex(1,3)],[-1,complex(2,-2),complex(-2,3),complex(0,1),complex(2,-1)],[complex(0,3),complex(2,1),complex(2,-1),complex(1,-3),complex(-2,2)],[complex(1,-1),complex(-2,-3),complex(0,2),2,complex(-1,-2)],[complex(2,2),-1,complex(1,-2),complex(-2,3),complex(2,1)]])\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"dense-5-1\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"det(matrix([[complex(3,-2),complex(1,3),complex(-2,1),complex(0,-1),complex(2,-3)],[complex(0,1),complex(3,-1),complex(-1,-3),complex(1,2),-2],[complex(1,-3),complex(-2,2),3,complex(2,-2),complex(-1,3)],[2,complex(-1,-2),complex(1,3),complex(3,1),complex(0,-1)],[complex(-2,3),complex(0,1),complex(2,-1),complex(-1,-3),complex(3,2)]]))\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"dense-5-2\", \"method\": \"tools/call\", \"params\": {\"name\": \"matrix\", \"arguments\": {\"op\": \"determinant\", \"expression\": \"matrix([[complex(4,-1),complex(2,-3),complex(-1,2),1,complex(-2,-2)],[complex(1,2),4,complex(0,-2),complex(2,3),complex(-1,1)],[complex(2,-2),complex(-1,3),complex(4,1),complex(-2,-1),complex(0,-3)],[complex(-2,1),complex(0,-1),complex(2,-3),complex(4,2),1],[complex(-1,-3),complex(1,2),-2,complex(0,-2),complex(4,3)]])\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"equal-off-diagonal-6\", \"method\": \"tools/call\", \"params\": {\"name\": \"matrix\", \"arguments\": {\"op\": \"determinant\", \"expression\": \"matrix([[1,complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1)],[complex(0,1),1,complex(0,1),complex(0,1),complex(0,1),complex(0,1)],[complex(0,1),complex(0,1),1,complex(0,1),complex(0,1),complex(0,1)],[complex(0,1),complex(0,1),complex(0,1),1,complex(0,1),complex(0,1)],[complex(0,1),complex(0,1),complex(0,1),complex(0,1),1,complex(0,1)],[complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),1]])\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"equal-off-diagonal-12\", \"method\": \"tools/call\", \"params\": {\"name\": \"matrix\", \"arguments\": {\"op\": \"determinant\", \"expression\": \"matrix([[1,complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1)],[complex(0,1),1,complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1)],[complex(0,1),complex(0,1),1,complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1)],[complex(0,1),complex(0,1),complex(0,1),1,complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1)],[complex(0,1),complex(0,1),complex(0,1),complex(0,1),1,complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1)],[complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),1,complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1)],[complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),1,complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1)],[complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),1,complex(0,1),complex(0,1),complex(0,1),complex(0,1)],[complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),1,complex(0,1),complex(0,1),complex(0,1)],[complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),1,complex(0,1),complex(0,1)],[complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),1,complex(0,1)],[complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),1]])\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"equal-off-diagonal-25\", \"method\": \"tools/call\", \"params\": {\"name\": \"matrix\", \"arguments\": {\"op\": \"determinant\", \"expression\": \"matrix([[1,complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1)],[complex(0,1),1,complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1)],[complex(0,1),complex(0,1),1,complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1)],[complex(0,1),complex(0,1),complex(0,1),1,complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1)],[complex(0,1),complex(0,1),complex(0,1),complex(0,1),1,complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1)],[complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),1,complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1)],[complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),1,complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1)],[complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),1,complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1)],[complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),1,complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1)],[complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),1,complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1)],[complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),1,complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1)],[complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),1,complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1)],[complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),1,complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1)],[complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),1,complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1)],[complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),1,complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1)],[complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),1,complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1)],[complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),1,complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1)],[complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),1,complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1)],[complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),1,complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1)],[complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),1,complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1)],[complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),1,complex(0,1),complex(0,1),complex(0,1),complex(0,1)],[complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),1,complex(0,1),complex(0,1),complex(0,1)],[complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),1,complex(0,1),complex(0,1)],[complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),1,complex(0,1)],[complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),complex(0,1),1]])\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"not-square\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"det(matrix([[i,1,2],[0,1,0]]))\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"overflow\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"det(matrix([[complex(1e308,1),1],[1,2]]))\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"tiny-real-part\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"det(matrix([[complex(1e-320,1),0],[0,1/1000000]]))\"}}}\n",
+      "startedAt": "2026-12-31T13:31:11.536794+00:00",
+      "exitCode": 0,
+      "stdout": "{\"id\":\"initialize\",\"jsonrpc\":\"2.0\",\"result\":{\"capabilities\":{\"tools\":{\"listChanged\":false}},\"instructions\":\"Offline math and editable documents through Axiom's shared engine. Inspect convergence, residuals, domains and diagnostics. Rendered images are not editable documents. Existing file saves require revision preconditions. Recognition results require review before calculation.\",\"protocolVersion\":\"2025-11-25\",\"serverInfo\":{\"name\":\"axiom-mcp\",\"title\":\"Axiom\",\"version\":\"0.1.0-beta.1\"}}}\n{\"id\":\"imaginary-scalar-expression\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"exact\\\":false,\\\"text\\\":\\\"1i\\\",\\\"value\\\":{\\\"complex\\\":{\\\"_0\\\":{\\\"imaginary\\\":1,\\\"real\\\":0}}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"exact\":false,\"text\":\"1i\",\"value\":{\"complex\":{\"_0\":{\"imaginary\":1,\"real\":0}}}}}}\n{\"id\":\"imaginary-scalar\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"arithmetic\\\":\\\"binary64-real-or-complex\\\",\\\"exact\\\":false,\\\"text\\\":\\\"1i\\\",\\\"value\\\":{\\\"complex\\\":{\\\"_0\\\":{\\\"imaginary\\\":1,\\\"real\\\":0}}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"arithmetic\":\"binary64-real-or-complex\",\"exact\":false,\"text\":\"1i\",\"value\":{\"complex\":{\"_0\":{\"imaginary\":1,\"real\":0}}}}}}\n{\"id\":\"odd-permutation\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"arithmetic\\\":\\\"binary64-real-or-complex\\\",\\\"exact\\\":false,\\\"text\\\":\\\"-1i\\\",\\\"value\\\":{\\\"complex\\\":{\\\"_0\\\":{\\\"imaginary\\\":-1,\\\"real\\\":0}}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"arithmetic\":\"binary64-real-or-complex\",\"exact\":false,\"text\":\"-1i\",\"value\":{\"complex\":{\"_0\":{\"imaginary\":-1,\"real\":0}}}}}}\n{\"id\":\"singular\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"arithmetic\\\":\\\"binary64-real-or-complex\\\",\\\"exact\\\":false,\\\"text\\\":\\\"0\\\",\\\"value\\\":{\\\"complex\\\":{\\\"_0\\\":{\\\"imaginary\\\":0,\\\"real\\\":0}}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"arithmetic\":\"binary64-real-or-complex\",\"exact\":false,\"text\":\"0\",\"value\":{\"complex\":{\"_0\":{\"imaginary\":0,\"real\":0}}}}}}\n{\"id\":\"symmetric\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"exact\\\":false,\\\"text\\\":\\\"2\\\",\\\"value\\\":{\\\"complex\\\":{\\\"_0\\\":{\\\"imaginary\\\":0,\\\"real\\\":2}}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"exact\":false,\"text\":\"2\",\"value\":{\"complex\":{\"_0\":{\"imaginary\":0,\"real\":2}}}}}}\n{\"id\":\"real-exact-control\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"arithmetic\\\":\\\"exact-rational\\\",\\\"exact\\\":true,\\\"text\\\":\\\"-7/9\\\",\\\"value\\\":{\\\"exact\\\":{\\\"_0\\\":{\\\"denominator\\\":\\\"9\\\",\\\"numerator\\\":\\\"-7\\\"}}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"arithmetic\":\"exact-rational\",\"exact\":true,\"text\":\"-7/9\",\"value\":{\"exact\":{\"_0\":{\"denominator\":\"9\",\"numerator\":\"-7\"}}}}}}\n{\"id\":\"mixed-large-cancellation\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"arithmetic\\\":\\\"binary64-real-or-complex\\\",\\\"exact\\\":false,\\\"text\\\":\\\"1i\\\",\\\"value\\\":{\\\"complex\\\":{\\\"_0\\\":{\\\"imaginary\\\":1,\\\"real\\\":0}}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"arithmetic\":\"binary64-real-or-complex\",\"exact\":false,\"text\":\"1i\",\"value\":{\"complex\":{\"_0\":{\"imaginary\":1,\"real\":0}}}}}}\n{\"id\":\"preserved-real-fractions\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"arithmetic\\\":\\\"binary64-real-or-complex\\\",\\\"exact\\\":false,\\\"text\\\":\\\"1.22222222222222\\\",\\\"value\\\":{\\\"complex\\\":{\\\"_0\\\":{\\\"imaginary\\\":0,\\\"real\\\":1.2222222222222223}}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"arithmetic\":\"binary64-real-or-complex\",\"exact\":false,\"text\":\"1.22222222222222\",\"value\":{\"complex\":{\"_0\":{\"imaginary\":0,\"real\":1.2222222222222223}}}}}}\n{\"id\":\"intermediate-overflow-cancels\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"arithmetic\\\":\\\"binary64-real-or-complex\\\",\\\"exact\\\":false,\\\"text\\\":\\\"7i\\\",\\\"value\\\":{\\\"complex\\\":{\\\"_0\\\":{\\\"imaginary\\\":7,\\\"real\\\":0}}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"arithmetic\":\"binary64-real-or-complex\",\"exact\":false,\"text\":\"7i\",\"value\":{\"complex\":{\"_0\":{\"imaginary\":7,\"real\":0}}}}}}\n{\"id\":\"dense-3-0\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"arithmetic\\\":\\\"binary64-real-or-complex\\\",\\\"exact\\\":false,\\\"text\\\":\\\"-14 - 75i\\\",\\\"value\\\":{\\\"complex\\\":{\\\"_0\\\":{\\\"imaginary\\\":-75,\\\"real\\\":-14}}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"arithmetic\":\"binary64-real-or-complex\",\"exact\":false,\"text\":\"-14 - 75i\",\"value\":{\"complex\":{\"_0\":{\"imaginary\":-75,\"real\":-14}}}}}}\n{\"id\":\"dense-2-1\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"exact\\\":false,\\\"text\\\":\\\"10 - 10i\\\",\\\"value\\\":{\\\"complex\\\":{\\\"_0\\\":{\\\"imaginary\\\":-10,\\\"real\\\":10}}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"exact\":false,\"text\":\"10 - 10i\",\"value\":{\"complex\":{\"_0\":{\"imaginary\":-10,\"real\":10}}}}}}\n{\"id\":\"dense-2-2\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"arithmetic\\\":\\\"binary64-real-or-complex\\\",\\\"exact\\\":false,\\\"text\\\":\\\"8 - 5i\\\",\\\"value\\\":{\\\"complex\\\":{\\\"_0\\\":{\\\"imaginary\\\":-5,\\\"real\\\":8}}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"arithmetic\":\"binary64-real-or-complex\",\"exact\":false,\"text\":\"8 - 5i\",\"value\":{\"complex\":{\"_0\":{\"imaginary\":-5,\"real\":8}}}}}}\n{\"id\":\"dense-2-0\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"arithmetic\\\":\\\"binary64-real-or-complex\\\",\\\"exact\\\":false,\\\"text\\\":\\\"-2 - 8i\\\",\\\"value\\\":{\\\"complex\\\":{\\\"_0\\\":{\\\"imaginary\\\":-8,\\\"real\\\":-2}}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"arithmetic\":\"binary64-real-or-complex\",\"exact\":false,\"text\":\"-2 - 8i\",\"value\":{\"complex\":{\"_0\":{\"imaginary\":-8,\"real\":-2}}}}}}\n{\"id\":\"dense-3-2\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"arithmetic\\\":\\\"binary64-real-or-complex\\\",\\\"exact\\\":false,\\\"text\\\":\\\"-12 - 49i\\\",\\\"value\\\":{\\\"complex\\\":{\\\"_0\\\":{\\\"imaginary\\\":-49,\\\"real\\\":-12}}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"arithmetic\":\"binary64-real-or-complex\",\"exact\":false,\"text\":\"-12 - 49i\",\"value\":{\"complex\":{\"_0\":{\"imaginary\":-49,\"real\":-12}}}}}}\n{\"id\":\"dense-5-0\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"arithmetic\\\":\\\"binary64-real-or-complex\\\",\\\"exact\\\":false,\\\"text\\\":\\\"174 - 523i\\\",\\\"value\\\":{\\\"complex\\\":{\\\"_0\\\":{\\\"imaginary\\\":-523,\\\"real\\\":174}}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"arithmetic\":\"binary64-real-or-complex\",\"exact\":false,\"text\":\"174 - 523i\",\"value\":{\"complex\":{\"_0\":{\"imaginary\":-523,\"real\":174}}}}}}\n{\"id\":\"dense-3-1\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"exact\\\":false,\\\"text\\\":\\\"-16 - 74i\\\",\\\"value\\\":{\\\"complex\\\":{\\\"_0\\\":{\\\"imaginary\\\":-74,\\\"real\\\":-16}}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"exact\":false,\"text\":\"-16 - 74i\",\"value\":{\"complex\":{\"_0\":{\"imaginary\":-74,\"real\":-16}}}}}}\n{\"id\":\"dense-4-0\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"arithmetic\\\":\\\"binary64-real-or-complex\\\",\\\"exact\\\":false,\\\"text\\\":\\\"-164 - 185i\\\",\\\"value\\\":{\\\"complex\\\":{\\\"_0\\\":{\\\"imaginary\\\":-185,\\\"real\\\":-164}}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"arithmetic\":\"binary64-real-or-complex\",\"exact\":false,\"text\":\"-164 - 185i\",\"value\":{\"complex\":{\"_0\":{\"imaginary\":-185,\"real\":-164}}}}}}\n{\"id\":\"dense-5-1\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"exact\\\":false,\\\"text\\\":\\\"1755 - 246i\\\",\\\"value\\\":{\\\"complex\\\":{\\\"_0\\\":{\\\"imaginary\\\":-246,\\\"real\\\":1755}}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"exact\":false,\"text\":\"1755 - 246i\",\"value\":{\"complex\":{\"_0\":{\"imaginary\":-246,\"real\":1755}}}}}}\n{\"id\":\"dense-4-1\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"exact\\\":false,\\\"text\\\":\\\"-95 - 81i\\\",\\\"value\\\":{\\\"complex\\\":{\\\"_0\\\":{\\\"imaginary\\\":-81,\\\"real\\\":-95}}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"exact\":false,\"text\":\"-95 - 81i\",\"value\":{\"complex\":{\"_0\":{\"imaginary\":-81,\"real\":-95}}}}}}\n{\"id\":\"dense-4-2\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"arithmetic\\\":\\\"binary64-real-or-complex\\\",\\\"exact\\\":false,\\\"text\\\":\\\"-5 + 30i\\\",\\\"value\\\":{\\\"complex\\\":{\\\"_0\\\":{\\\"imaginary\\\":30,\\\"real\\\":-5}}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"arithmetic\":\"binary64-real-or-complex\",\"exact\":false,\"text\":\"-5 + 30i\",\"value\":{\"complex\":{\"_0\":{\"imaginary\":30,\"real\":-5}}}}}}\n{\"id\":\"dense-5-2\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"arithmetic\\\":\\\"binary64-real-or-complex\\\",\\\"exact\\\":false,\\\"text\\\":\\\"1890 - 389i\\\",\\\"value\\\":{\\\"complex\\\":{\\\"_0\\\":{\\\"imaginary\\\":-389,\\\"real\\\":1890}}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"arithmetic\":\"binary64-real-or-complex\",\"exact\":false,\"text\":\"1890 - 389i\",\"value\":{\"complex\":{\"_0\":{\"imaginary\":-389,\"real\":1890}}}}}}\n{\"id\":\"not-square\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"dimension_mismatch\\\",\\\"message\\\":\\\"Determinant requires a square matrix\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"dimension_mismatch\",\"message\":\"Determinant requires a square matrix\"}}}}\n{\"id\":\"equal-off-diagonal-12\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"arithmetic\\\":\\\"binary64-real-or-complex\\\",\\\"exact\\\":false,\\\"text\\\":\\\"320 - 384i\\\",\\\"value\\\":{\\\"complex\\\":{\\\"_0\\\":{\\\"imaginary\\\":-384,\\\"real\\\":320}}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"arithmetic\":\"binary64-real-or-complex\",\"exact\":false,\"text\":\"320 - 384i\",\"value\":{\"complex\":{\"_0\":{\"imaginary\":-384,\"real\":320}}}}}}\n{\"id\":\"equal-off-diagonal-6\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"arithmetic\\\":\\\"binary64-real-or-complex\\\",\\\"exact\\\":false,\\\"text\\\":\\\"-24 - 16i\\\",\\\"value\\\":{\\\"complex\\\":{\\\"_0\\\":{\\\"imaginary\\\":-16,\\\"real\\\":-24}}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"arithmetic\":\"binary64-real-or-complex\",\"exact\":false,\"text\":\"-24 - 16i\",\"value\":{\"complex\":{\"_0\":{\"imaginary\":-16,\"real\":-24}}}}}}\n{\"id\":\"overflow\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"unsupported_operation\\\",\\\"message\\\":\\\"A nonzero matrix result is outside the representable binary64 range\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"unsupported_operation\",\"message\":\"A nonzero matrix result is outside the representable binary64 range\"}}}}\n{\"id\":\"tiny-real-part\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"unsupported_operation\\\",\\\"message\\\":\\\"A nonzero matrix result is outside the representable binary64 range\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"unsupported_operation\",\"message\":\"A nonzero matrix result is outside the representable binary64 range\"}}}}\n{\"id\":\"equal-off-diagonal-25\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"arithmetic\\\":\\\"binary64-real-or-complex\\\",\\\"exact\\\":false,\\\"text\\\":\\\"4096 + 98304i\\\",\\\"value\\\":{\\\"complex\\\":{\\\"_0\\\":{\\\"imaginary\\\":98304,\\\"real\\\":4096}}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"arithmetic\":\"binary64-real-or-complex\",\"exact\":false,\"text\":\"4096 + 98304i\",\"value\":{\"complex\":{\"_0\":{\"imaginary\":98304,\"real\":4096}}}}}}\n",
+      "stderr": "",
+      "finishedAt": "2026-12-31T13:31:11.670629+00:00",
+      "elapsedMilliseconds": 133.83882500056643
+    }
+  },
+  "results": {
+    "CLI": [
+      {
+        "id": "imaginary-scalar",
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "ok": true,
+          "result": {
+            "arithmetic": "binary64-real-or-complex",
+            "exact": false,
+            "text": "1i",
+            "value": {
+              "complex": {
+                "_0": {
+                  "imaginary": 1,
+                  "real": 0
+                }
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "imaginary-scalar-expression",
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "ok": true,
+          "result": {
+            "exact": false,
+            "text": "1i",
+            "value": {
+              "complex": {
+                "_0": {
+                  "imaginary": 1,
+                  "real": 0
+                }
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "symmetric",
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "ok": true,
+          "result": {
+            "exact": false,
+            "text": "2",
+            "value": {
+              "complex": {
+                "_0": {
+                  "imaginary": 0,
+                  "real": 2
+                }
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "odd-permutation",
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "ok": true,
+          "result": {
+            "arithmetic": "binary64-real-or-complex",
+            "exact": false,
+            "text": "-1i",
+            "value": {
+              "complex": {
+                "_0": {
+                  "imaginary": -1,
+                  "real": 0
+                }
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "singular",
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "ok": true,
+          "result": {
+            "arithmetic": "binary64-real-or-complex",
+            "exact": false,
+            "text": "0",
+            "value": {
+              "complex": {
+                "_0": {
+                  "imaginary": 0,
+                  "real": 0
+                }
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "preserved-real-fractions",
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "ok": true,
+          "result": {
+            "arithmetic": "binary64-real-or-complex",
+            "exact": false,
+            "text": "1.22222222222222",
+            "value": {
+              "complex": {
+                "_0": {
+                  "imaginary": 0,
+                  "real": 1.2222222222222223
+                }
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "real-exact-control",
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "ok": true,
+          "result": {
+            "arithmetic": "exact-rational",
+            "exact": true,
+            "text": "-7/9",
+            "value": {
+              "exact": {
+                "_0": {
+                  "denominator": "9",
+                  "numerator": "-7"
+                }
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "mixed-large-cancellation",
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "ok": true,
+          "result": {
+            "arithmetic": "binary64-real-or-complex",
+            "exact": false,
+            "text": "1i",
+            "value": {
+              "complex": {
+                "_0": {
+                  "imaginary": 1,
+                  "real": 0
+                }
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "intermediate-overflow-cancels",
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "ok": true,
+          "result": {
+            "arithmetic": "binary64-real-or-complex",
+            "exact": false,
+            "text": "7i",
+            "value": {
+              "complex": {
+                "_0": {
+                  "imaginary": 7,
+                  "real": 0
+                }
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "dense-2-0",
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "ok": true,
+          "result": {
+            "arithmetic": "binary64-real-or-complex",
+            "exact": false,
+            "text": "-2 - 8i",
+            "value": {
+              "complex": {
+                "_0": {
+                  "imaginary": -8,
+                  "real": -2
+                }
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "dense-2-1",
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "ok": true,
+          "result": {
+            "exact": false,
+            "text": "10 - 10i",
+            "value": {
+              "complex": {
+                "_0": {
+                  "imaginary": -10,
+                  "real": 10
+                }
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "dense-2-2",
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "ok": true,
+          "result": {
+            "arithmetic": "binary64-real-or-complex",
+            "exact": false,
+            "text": "8 - 5i",
+            "value": {
+              "complex": {
+                "_0": {
+                  "imaginary": -5,
+                  "real": 8
+                }
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "dense-3-0",
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "ok": true,
+          "result": {
+            "arithmetic": "binary64-real-or-complex",
+            "exact": false,
+            "text": "-14 - 75i",
+            "value": {
+              "complex": {
+                "_0": {
+                  "imaginary": -75,
+                  "real": -14
+                }
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "dense-3-1",
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "ok": true,
+          "result": {
+            "exact": false,
+            "text": "-16 - 74i",
+            "value": {
+              "complex": {
+                "_0": {
+                  "imaginary": -74,
+                  "real": -16
+                }
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "dense-3-2",
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "ok": true,
+          "result": {
+            "arithmetic": "binary64-real-or-complex",
+            "exact": false,
+            "text": "-12 - 49i",
+            "value": {
+              "complex": {
+                "_0": {
+                  "imaginary": -49,
+                  "real": -12
+                }
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "dense-4-0",
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "ok": true,
+          "result": {
+            "arithmetic": "binary64-real-or-complex",
+            "exact": false,
+            "text": "-164 - 185i",
+            "value": {
+              "complex": {
+                "_0": {
+                  "imaginary": -185,
+                  "real": -164
+                }
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "dense-4-1",
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "ok": true,
+          "result": {
+            "exact": false,
+            "text": "-95 - 81i",
+            "value": {
+              "complex": {
+                "_0": {
+                  "imaginary": -81,
+                  "real": -95
+                }
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "dense-4-2",
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "ok": true,
+          "result": {
+            "arithmetic": "binary64-real-or-complex",
+            "exact": false,
+            "text": "-5 + 30i",
+            "value": {
+              "complex": {
+                "_0": {
+                  "imaginary": 30,
+                  "real": -5
+                }
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "dense-5-0",
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "ok": true,
+          "result": {
+            "arithmetic": "binary64-real-or-complex",
+            "exact": false,
+            "text": "174 - 523i",
+            "value": {
+              "complex": {
+                "_0": {
+                  "imaginary": -523,
+                  "real": 174
+                }
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "dense-5-1",
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "ok": true,
+          "result": {
+            "exact": false,
+            "text": "1755 - 246i",
+            "value": {
+              "complex": {
+                "_0": {
+                  "imaginary": -246,
+                  "real": 1755
+                }
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "dense-5-2",
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "ok": true,
+          "result": {
+            "arithmetic": "binary64-real-or-complex",
+            "exact": false,
+            "text": "1890 - 389i",
+            "value": {
+              "complex": {
+                "_0": {
+                  "imaginary": -389,
+                  "real": 1890
+                }
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "equal-off-diagonal-6",
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "ok": true,
+          "result": {
+            "arithmetic": "binary64-real-or-complex",
+            "exact": false,
+            "text": "-24 - 16i",
+            "value": {
+              "complex": {
+                "_0": {
+                  "imaginary": -16,
+                  "real": -24
+                }
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "equal-off-diagonal-12",
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "ok": true,
+          "result": {
+            "arithmetic": "binary64-real-or-complex",
+            "exact": false,
+            "text": "320 - 384i",
+            "value": {
+              "complex": {
+                "_0": {
+                  "imaginary": -384,
+                  "real": 320
+                }
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "equal-off-diagonal-25",
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "ok": true,
+          "result": {
+            "arithmetic": "binary64-real-or-complex",
+            "exact": false,
+            "text": "4096 + 98304i",
+            "value": {
+              "complex": {
+                "_0": {
+                  "imaginary": 98304,
+                  "real": 4096
+                }
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "not-square",
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "error": {
+            "code": "dimension_mismatch",
+            "message": "Determinant requires a square matrix"
+          },
+          "ok": false
+        }
+      },
+      {
+        "id": "overflow",
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "error": {
+            "code": "unsupported_operation",
+            "message": "A nonzero matrix result is outside the representable binary64 range"
+          },
+          "ok": false
+        }
+      },
+      {
+        "id": "tiny-real-part",
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "error": {
+            "code": "unsupported_operation",
+            "message": "A nonzero matrix result is outside the representable binary64 range"
+          },
+          "ok": false
+        }
+      }
+    ],
+    "MCP": [
+      {
+        "id": "imaginary-scalar",
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "id": "imaginary-scalar",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"arithmetic\":\"binary64-real-or-complex\",\"exact\":false,\"text\":\"1i\",\"value\":{\"complex\":{\"_0\":{\"imaginary\":1,\"real\":0}}}}",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "arithmetic": "binary64-real-or-complex",
+              "exact": false,
+              "text": "1i",
+              "value": {
+                "complex": {
+                  "_0": {
+                    "imaginary": 1,
+                    "real": 0
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "imaginary-scalar-expression",
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "id": "imaginary-scalar-expression",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"exact\":false,\"text\":\"1i\",\"value\":{\"complex\":{\"_0\":{\"imaginary\":1,\"real\":0}}}}",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "exact": false,
+              "text": "1i",
+              "value": {
+                "complex": {
+                  "_0": {
+                    "imaginary": 1,
+                    "real": 0
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "symmetric",
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "id": "symmetric",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"exact\":false,\"text\":\"2\",\"value\":{\"complex\":{\"_0\":{\"imaginary\":0,\"real\":2}}}}",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "exact": false,
+              "text": "2",
+              "value": {
+                "complex": {
+                  "_0": {
+                    "imaginary": 0,
+                    "real": 2
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "odd-permutation",
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "id": "odd-permutation",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"arithmetic\":\"binary64-real-or-complex\",\"exact\":false,\"text\":\"-1i\",\"value\":{\"complex\":{\"_0\":{\"imaginary\":-1,\"real\":0}}}}",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "arithmetic": "binary64-real-or-complex",
+              "exact": false,
+              "text": "-1i",
+              "value": {
+                "complex": {
+                  "_0": {
+                    "imaginary": -1,
+                    "real": 0
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "singular",
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "id": "singular",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"arithmetic\":\"binary64-real-or-complex\",\"exact\":false,\"text\":\"0\",\"value\":{\"complex\":{\"_0\":{\"imaginary\":0,\"real\":0}}}}",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "arithmetic": "binary64-real-or-complex",
+              "exact": false,
+              "text": "0",
+              "value": {
+                "complex": {
+                  "_0": {
+                    "imaginary": 0,
+                    "real": 0
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "preserved-real-fractions",
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "id": "preserved-real-fractions",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"arithmetic\":\"binary64-real-or-complex\",\"exact\":false,\"text\":\"1.22222222222222\",\"value\":{\"complex\":{\"_0\":{\"imaginary\":0,\"real\":1.2222222222222223}}}}",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "arithmetic": "binary64-real-or-complex",
+              "exact": false,
+              "text": "1.22222222222222",
+              "value": {
+                "complex": {
+                  "_0": {
+                    "imaginary": 0,
+                    "real": 1.2222222222222223
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "real-exact-control",
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "id": "real-exact-control",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"arithmetic\":\"exact-rational\",\"exact\":true,\"text\":\"-7/9\",\"value\":{\"exact\":{\"_0\":{\"denominator\":\"9\",\"numerator\":\"-7\"}}}}",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "arithmetic": "exact-rational",
+              "exact": true,
+              "text": "-7/9",
+              "value": {
+                "exact": {
+                  "_0": {
+                    "denominator": "9",
+                    "numerator": "-7"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "mixed-large-cancellation",
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "id": "mixed-large-cancellation",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"arithmetic\":\"binary64-real-or-complex\",\"exact\":false,\"text\":\"1i\",\"value\":{\"complex\":{\"_0\":{\"imaginary\":1,\"real\":0}}}}",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "arithmetic": "binary64-real-or-complex",
+              "exact": false,
+              "text": "1i",
+              "value": {
+                "complex": {
+                  "_0": {
+                    "imaginary": 1,
+                    "real": 0
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "intermediate-overflow-cancels",
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "id": "intermediate-overflow-cancels",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"arithmetic\":\"binary64-real-or-complex\",\"exact\":false,\"text\":\"7i\",\"value\":{\"complex\":{\"_0\":{\"imaginary\":7,\"real\":0}}}}",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "arithmetic": "binary64-real-or-complex",
+              "exact": false,
+              "text": "7i",
+              "value": {
+                "complex": {
+                  "_0": {
+                    "imaginary": 7,
+                    "real": 0
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "dense-2-0",
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "id": "dense-2-0",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"arithmetic\":\"binary64-real-or-complex\",\"exact\":false,\"text\":\"-2 - 8i\",\"value\":{\"complex\":{\"_0\":{\"imaginary\":-8,\"real\":-2}}}}",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "arithmetic": "binary64-real-or-complex",
+              "exact": false,
+              "text": "-2 - 8i",
+              "value": {
+                "complex": {
+                  "_0": {
+                    "imaginary": -8,
+                    "real": -2
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "dense-2-1",
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "id": "dense-2-1",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"exact\":false,\"text\":\"10 - 10i\",\"value\":{\"complex\":{\"_0\":{\"imaginary\":-10,\"real\":10}}}}",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "exact": false,
+              "text": "10 - 10i",
+              "value": {
+                "complex": {
+                  "_0": {
+                    "imaginary": -10,
+                    "real": 10
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "dense-2-2",
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "id": "dense-2-2",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"arithmetic\":\"binary64-real-or-complex\",\"exact\":false,\"text\":\"8 - 5i\",\"value\":{\"complex\":{\"_0\":{\"imaginary\":-5,\"real\":8}}}}",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "arithmetic": "binary64-real-or-complex",
+              "exact": false,
+              "text": "8 - 5i",
+              "value": {
+                "complex": {
+                  "_0": {
+                    "imaginary": -5,
+                    "real": 8
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "dense-3-0",
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "id": "dense-3-0",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"arithmetic\":\"binary64-real-or-complex\",\"exact\":false,\"text\":\"-14 - 75i\",\"value\":{\"complex\":{\"_0\":{\"imaginary\":-75,\"real\":-14}}}}",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "arithmetic": "binary64-real-or-complex",
+              "exact": false,
+              "text": "-14 - 75i",
+              "value": {
+                "complex": {
+                  "_0": {
+                    "imaginary": -75,
+                    "real": -14
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "dense-3-1",
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "id": "dense-3-1",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"exact\":false,\"text\":\"-16 - 74i\",\"value\":{\"complex\":{\"_0\":{\"imaginary\":-74,\"real\":-16}}}}",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "exact": false,
+              "text": "-16 - 74i",
+              "value": {
+                "complex": {
+                  "_0": {
+                    "imaginary": -74,
+                    "real": -16
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "dense-3-2",
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "id": "dense-3-2",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"arithmetic\":\"binary64-real-or-complex\",\"exact\":false,\"text\":\"-12 - 49i\",\"value\":{\"complex\":{\"_0\":{\"imaginary\":-49,\"real\":-12}}}}",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "arithmetic": "binary64-real-or-complex",
+              "exact": false,
+              "text": "-12 - 49i",
+              "value": {
+                "complex": {
+                  "_0": {
+                    "imaginary": -49,
+                    "real": -12
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "dense-4-0",
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "id": "dense-4-0",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"arithmetic\":\"binary64-real-or-complex\",\"exact\":false,\"text\":\"-164 - 185i\",\"value\":{\"complex\":{\"_0\":{\"imaginary\":-185,\"real\":-164}}}}",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "arithmetic": "binary64-real-or-complex",
+              "exact": false,
+              "text": "-164 - 185i",
+              "value": {
+                "complex": {
+                  "_0": {
+                    "imaginary": -185,
+                    "real": -164
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "dense-4-1",
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "id": "dense-4-1",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"exact\":false,\"text\":\"-95 - 81i\",\"value\":{\"complex\":{\"_0\":{\"imaginary\":-81,\"real\":-95}}}}",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "exact": false,
+              "text": "-95 - 81i",
+              "value": {
+                "complex": {
+                  "_0": {
+                    "imaginary": -81,
+                    "real": -95
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "dense-4-2",
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "id": "dense-4-2",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"arithmetic\":\"binary64-real-or-complex\",\"exact\":false,\"text\":\"-5 + 30i\",\"value\":{\"complex\":{\"_0\":{\"imaginary\":30,\"real\":-5}}}}",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "arithmetic": "binary64-real-or-complex",
+              "exact": false,
+              "text": "-5 + 30i",
+              "value": {
+                "complex": {
+                  "_0": {
+                    "imaginary": 30,
+                    "real": -5
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "dense-5-0",
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "id": "dense-5-0",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"arithmetic\":\"binary64-real-or-complex\",\"exact\":false,\"text\":\"174 - 523i\",\"value\":{\"complex\":{\"_0\":{\"imaginary\":-523,\"real\":174}}}}",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "arithmetic": "binary64-real-or-complex",
+              "exact": false,
+              "text": "174 - 523i",
+              "value": {
+                "complex": {
+                  "_0": {
+                    "imaginary": -523,
+                    "real": 174
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "dense-5-1",
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "id": "dense-5-1",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"exact\":false,\"text\":\"1755 - 246i\",\"value\":{\"complex\":{\"_0\":{\"imaginary\":-246,\"real\":1755}}}}",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "exact": false,
+              "text": "1755 - 246i",
+              "value": {
+                "complex": {
+                  "_0": {
+                    "imaginary": -246,
+                    "real": 1755
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "dense-5-2",
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "id": "dense-5-2",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"arithmetic\":\"binary64-real-or-complex\",\"exact\":false,\"text\":\"1890 - 389i\",\"value\":{\"complex\":{\"_0\":{\"imaginary\":-389,\"real\":1890}}}}",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "arithmetic": "binary64-real-or-complex",
+              "exact": false,
+              "text": "1890 - 389i",
+              "value": {
+                "complex": {
+                  "_0": {
+                    "imaginary": -389,
+                    "real": 1890
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "equal-off-diagonal-6",
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "id": "equal-off-diagonal-6",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"arithmetic\":\"binary64-real-or-complex\",\"exact\":false,\"text\":\"-24 - 16i\",\"value\":{\"complex\":{\"_0\":{\"imaginary\":-16,\"real\":-24}}}}",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "arithmetic": "binary64-real-or-complex",
+              "exact": false,
+              "text": "-24 - 16i",
+              "value": {
+                "complex": {
+                  "_0": {
+                    "imaginary": -16,
+                    "real": -24
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "equal-off-diagonal-12",
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "id": "equal-off-diagonal-12",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"arithmetic\":\"binary64-real-or-complex\",\"exact\":false,\"text\":\"320 - 384i\",\"value\":{\"complex\":{\"_0\":{\"imaginary\":-384,\"real\":320}}}}",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "arithmetic": "binary64-real-or-complex",
+              "exact": false,
+              "text": "320 - 384i",
+              "value": {
+                "complex": {
+                  "_0": {
+                    "imaginary": -384,
+                    "real": 320
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "equal-off-diagonal-25",
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "id": "equal-off-diagonal-25",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"arithmetic\":\"binary64-real-or-complex\",\"exact\":false,\"text\":\"4096 + 98304i\",\"value\":{\"complex\":{\"_0\":{\"imaginary\":98304,\"real\":4096}}}}",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "arithmetic": "binary64-real-or-complex",
+              "exact": false,
+              "text": "4096 + 98304i",
+              "value": {
+                "complex": {
+                  "_0": {
+                    "imaginary": 98304,
+                    "real": 4096
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "not-square",
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "id": "not-square",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"code\":\"dimension_mismatch\",\"message\":\"Determinant requires a square matrix\"}",
+                "type": "text"
+              }
+            ],
+            "isError": true,
+            "structuredContent": {
+              "error": {
+                "code": "dimension_mismatch",
+                "message": "Determinant requires a square matrix"
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "overflow",
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "id": "overflow",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"code\":\"unsupported_operation\",\"message\":\"A nonzero matrix result is outside the representable binary64 range\"}",
+                "type": "text"
+              }
+            ],
+            "isError": true,
+            "structuredContent": {
+              "error": {
+                "code": "unsupported_operation",
+                "message": "A nonzero matrix result is outside the representable binary64 range"
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "tiny-real-part",
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "id": "tiny-real-part",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"code\":\"unsupported_operation\",\"message\":\"A nonzero matrix result is outside the representable binary64 range\"}",
+                "type": "text"
+              }
+            ],
+            "isError": true,
+            "structuredContent": {
+              "error": {
+                "code": "unsupported_operation",
+                "message": "A nonzero matrix result is outside the representable binary64 range"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "binarySHA256": {
+    "axiom": "a4a8ca2e94291c37b64a1f8d10e74d2a07844136e8c88460785c0ebce16f4b77",
+    "axiom-mcp": "877115129ccf55a4aaf296f3d29dbafdafdcc96296eacc4e92d71aa9a40ea57d"
+  },
+  "cliPassed": 27,
+  "mcpPassed": 27,
+  "passed": true
+}
