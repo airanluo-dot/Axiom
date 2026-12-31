@@ -9,7 +9,7 @@ Base commit: `c49e3e10305a6f07063ef75579e7ea7fa8917815` on `codex/cloud-computat
 Isolated branch: `codex/document-list-types-20261231`.
 The first checkpoint adds only regression tests, a fixed interface fixture, its
 verifier and a focused Linux workflow. It keeps the product Sources tree intact.
-Actual results will be added after the run; no result is asserted here.
+The first actual run is preserved below. Its product Sources tree matches the base.
 
 The original minimal request is `document.list` on a directory containing a
 regular document saved by `document.create` and an empty directory named
@@ -46,3 +46,33 @@ by the product and file symlinks point only to these temporary test documents.
 The focused Linux run is not macOS, App Intents, Finder, native UI, signing or
 complete 358-requirement acceptance. No version, coverage IDs or release tag is
 changed by this work.
+
+## First actual run and checker correction
+
+[Run 52945585938](https://github.com/airanluo-dot/Axiom/actions/runs/52945585938),
+source `d3363e641673b2ecdb38bfa0796e3ae7c7aa7bba`, used Linux x86_64
+and Swift 6.2.4. The native dependency check and SwiftMath verification passed.
+The dependency-cache log explicitly reported no matching cache entry. The exact
+Sources tree was `79884546be983172d3faba8e7c4c5875e01ee087`, identical to the base.
+
+**19/21 XCTest cases passed.** The two actual failures are the recursive and
+nonrecursive file-list regressions: both returned `empty.axiom`/`empty.AXIOM`
+and `folder.axiom` directories. Existing positive file, extension, hidden, symlink,
+read, revision and root-scope controls passed. **CLI passed 13/14**: its root list
+included the same two directory paths.
+
+**MCP passed 0/14 because the verifier omitted its required fixture root.**
+`axiom-mcp` defaults to the current working directory, while the fixture was in
+`/tmp`. All paths were correctly rejected by the existing workspace boundary.
+This is a checker configuration error, not evidence that MCP reached the file-type
+bug. The next checkpoint supplies `--root` with the dedicated fixture directory
+to both helpers, without changing the fixed fourteen requests, expectations or
+product Sources. The scoped baseline must run before the product correction.
+
+The original [manifest](Evidence/DocumentListing-Before/Manifest.json),
+[raw job log](Evidence/DocumentListing-Before/Job.log),
+[XCTest XML](Evidence/DocumentListing-Before/tests.xml),
+[source identity](Evidence/DocumentListing-Before/SourceIdentity.json) and
+[full process/request/reply record](Evidence/DocumentListing-Before/ReferenceResults.json)
+remain preserved. The artifact digest is GitHub metadata; it is not represented
+as an independently downloaded archive checksum.

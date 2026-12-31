@@ -45,10 +45,10 @@ def unpack_list_reply(reply):
     return output, None, issues
 
 
-def invoke(binary, protocol, cases):
+def invoke(binary, protocol, cases, root):
     if protocol == 'CLI':
         messages = [case['request'] for case in cases]
-        command = [binary / 'axiom', 'serve']
+        command = [binary / 'axiom', '--root', str(root), 'serve']
     else:
         messages = [
             {'jsonrpc': '2.0', 'id': 'initialize', 'method': 'initialize', 'params': {
@@ -58,7 +58,7 @@ def invoke(binary, protocol, cases):
         ]
         messages += [{'jsonrpc': '2.0', 'id': case['id'], 'method': 'tools/call', 'params': {
             'name': case['request']['operation'], 'arguments': case['request']['arguments']}} for case in cases]
-        command = [binary / 'axiom-mcp']
+        command = [binary / 'axiom-mcp', '--root', str(root)]
     record = run(command, ''.join(json.dumps(message, ensure_ascii=False) + '\n' for message in messages))
     replies, issues = decoded_lines(record, protocol)
     if protocol == 'CLI':
@@ -109,7 +109,7 @@ def verify_protocol(binary, protocol, fixture):
                 'path': str(root / item['path']), 'title': item['title']}}}
             for item in fixture['documents']
         ]
-        results, record, problems = invoke(binary, protocol, create_cases)
+        results, record, problems = invoke(binary, protocol, create_cases, root)
         executions.append(record); issues.extend(problems)
         for item, case in zip(fixture['documents'], create_cases):
             reply, output, error, problems = results[item['id']]
@@ -142,7 +142,7 @@ def verify_protocol(binary, protocol, fixture):
                 'path': str(root / item['path'])}}}
             for item in fixture['checks']
         ]
-        results, record, problems = invoke(binary, protocol, check_cases)
+        results, record, problems = invoke(binary, protocol, check_cases, root)
         executions.append(record); issues.extend(problems)
         for item, case in zip(fixture['checks'], check_cases):
             reply, output, error, problems = results[item['id']]
