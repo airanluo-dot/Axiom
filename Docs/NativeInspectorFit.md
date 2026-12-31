@@ -8,10 +8,20 @@ Build 69 的 [run 52976879480 / job 164036089223](https://github.com/airanluo-do
 
 Plot2DView 原先在工具条提示中使用三个 ViewThatFits 分支，其中两个 Text 横向 fixedSize。多图时还加入曲线 Picker。当前候选去掉提示的横向固定尺寸，保留单行省略、完整 help/辅助功能文本，并让提示先向实际控件让出宽度。曲线选择、声音追踪、缩放、重置与真实 Canvas 不删除、不替换。文档状态恢复与用户手动调整尺寸仍由系统管理，没有在测试中搬动窗口或改变显示分辨率。
 
-在已有真实学生 UI 流程的全部六处统计读回调用中增加显示边界检查：将 AppKit 各显示器可见矩形转换为 XCTest 坐标，保存原检查器框、全部文档窗口框和实际显示框，再要求检查器完整位于某一可见显示区域。保留原命名/数值、enabled/hittable、24 次滚动、绘图像素、原文件保存/重开和 CLI/MCP 读回断言。新记录每次检查都即时保存，后续失败可区分横向越界与垂直滚动。
+在已有真实学生 UI 流程的全部六处统计读回调用中增加显示边界检查：将 AppKit 各显示器可见矩形转换为 XCTest 坐标，保存原检查器框、全部文档窗口框和实际显示框，再要求检查器完整位于某一可见显示区域。保留原命名/数值、enabled/hittable、24 次滚动、绘图像素、原文件保存/重开和 CLI/MCP 读回断言。每次检查前记录实际几何，再由原有统计和设置回执及异常出口保留，后续失败可区分横向越界与垂直滚动。
 
 此源码检查点尚未实际构建或执行；不能声称已修复原生 UI。下一次严格组合的 macOS 27 / Xcode 27 run 必须通过原学生/统计步骤及新增边界断言，原始失败继续保留。根线程执行器当前不可用，Mac 仅使用已授权现有 Actions 资源；Linux 结果不替代此验收。
 
 ## 原生布局依据
 
 [Apple 的 defaultWindowPlacement 文档](https://developer.apple.com/documentation/swiftui/scene/defaultwindowplacement(_:)) 说明默认位置只用于初始窗口，恢复使用最近位置/大小；[WindowResizability](https://developer.apple.com/documentation/swiftui/windowresizability/) 说明内容约束影响窗口尺寸。[布局尺寸提案](https://developer.apple.com/documentation/swiftui/proposedviewsize) 区分最小与理想尺寸。这里针对工具条尺寸约束修改；造成这次恢复尺寸变化的完整系统调用路径仍需下一次原生结果确认，不把静态推断冒充运行诊断。
+
+## 已整合的并行恢复窗口处理
+
+同时采用 `63ea8c1846d6166ca7ee1ff7f36235a33936563f` 中的文档本地 AppKit 观察器。它处理由系统恢复造成、宽于单个显示器可见区域的窗口；不替换 DocumentGroup 的 delegate，不操作其他文档，不干预用户已经开始的手动调整，不调整跨屏窗口、全屏或 sheet，且保持高度。只有系统最小宽度允许时才收回宽度；先去除工具条提示的固定最小宽度可让原生内容正常压缩。
+
+原 `Cloud-RestoredWidth73.zip` 中的四项 Linux 矩形控制已独立回读 XML，0 失败/错误/跳过。它只验证几何选择逻辑，不能验证 AppKit 观察器或恢复后的真实 UI。第一次无限矩形控制失败原件保留。旧 Build 69 / 70 的原生成绩和下一次严格组合的成绩分别记录。新的 UI 屏幕边界检查仍不主动搬动或缩放窗口；由产品在真实生命周期内处理。
+
+## 合并前的证据传输校正
+
+独立源码审查发现最初未执行候选试图新增独立 `stat-inspector-layout-N.json`，不符合现有附件白名单与 packet 测试身份约束。合并前已移除此新文件类型；观察数组保存在原有 `StatisticalUIResults.json` / `StatisticalSettingsUIResults.json` 的 `inspectorLayouts` 字段。原 packet 身份、附件白名单、截图/AX 要求和设置回执哈希链均保留。没有运行或宣称这个未执行候选通过。

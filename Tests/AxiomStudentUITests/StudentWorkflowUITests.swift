@@ -14,6 +14,7 @@ final class StudentWorkflowUITests: XCTestCase {
     @MainActor private final class EvidenceState {
         var testDocumentIsOpen = false
         var files: [String: Data] = [:]
+        var inspectorLayouts: [[String: Any]] = []
         let format: String
         let attachmentName: String
 
@@ -385,14 +386,13 @@ final class StudentWorkflowUITests: XCTestCase {
             [Double(rect.minX), Double(rect.minY), Double(rect.width), Double(rect.height)]
         }
         let withinVisibleDisplay = visibleFrames.contains { $0.contains(frame) }
-        let sequence = output.files.keys.filter { $0.hasPrefix("stat-inspector-layout-") }.count + 1
-        output.files["stat-inspector-layout-\(sequence).json"] = try JSONSerialization.data(withJSONObject: [
+        output.inspectorLayouts.append([
             "schemaVersion": 1, "inspectorFrame": coordinates(frame),
             "visibleDisplayFrames": visibleFrames.map(coordinates),
             "windowFrames": app.windows.allElementsBoundByIndex.map { coordinates($0.frame) },
             "withinVisibleDisplay": withinVisibleDisplay,
             "testMovedOrResizedWindow": false, "testChangedDisplay": false
-        ], options: [.prettyPrinted, .sortedKeys])
+        ])
         try require(withinVisibleDisplay,
                     "The statistical inspector extends outside the visible display: \(frame)")
         let titles = ["kind": "类型", "count": "观测值", "binCount": "分组数", "binWidth": "组距",
@@ -533,7 +533,9 @@ final class StudentWorkflowUITests: XCTestCase {
 
     @MainActor
     private func writeStatistical(_ receipt: [String: Any], to output: EvidenceState) throws {
-        output.files["StatisticalUIResults.json"] = try JSONSerialization.data(withJSONObject: receipt, options: [.prettyPrinted, .sortedKeys])
+        var snapshot = receipt
+        snapshot["inspectorLayouts"] = output.inspectorLayouts
+        output.files["StatisticalUIResults.json"] = try JSONSerialization.data(withJSONObject: snapshot, options: [.prettyPrinted, .sortedKeys])
     }
 
 
@@ -580,6 +582,7 @@ final class StudentWorkflowUITests: XCTestCase {
         ]
         func retain() throws {
             receipt["actions"] = actions; receipt["snapshots"] = snapshots
+            receipt["inspectorLayouts"] = output.inspectorLayouts
             output.files["StatisticalSettingsUIResults.json"] = try JSONSerialization.data(
                 withJSONObject: receipt, options: [.prettyPrinted, .sortedKeys])
         }
