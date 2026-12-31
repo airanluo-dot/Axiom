@@ -96,7 +96,7 @@ jobs:
         if: ${{ !cancelled() && steps.dependencies.outcome == 'success' && steps.identity.outcome == 'success' }}
         run: |
           set -o pipefail
-          swift test --parallel --filter 'CenteredConicRangeTests' --xunit-output artifacts/centered-affine/tests.xml 2>&1 | tee artifacts/centered-affine/swift-tests.log
+          swift test --parallel --filter 'CenteredDilationRangeTests|CenteredDilationDocumentRangeTests|CenteredConicRangeTests|AffineZeroOrientationTests|AffineFinalProjectionTests|ConicTransformRangeTests|GeometryTests|ArcGeometryOperationTests' --xunit-output artifacts/centered-affine/tests.xml 2>&1 | tee artifacts/centered-affine/swift-tests.log
       - name: Build actual CLI and MCP independently of test failures
         id: helpers
         if: ${{ !cancelled() && steps.dependencies.outcome == 'success' && steps.identity.outcome == 'success' }}
@@ -109,6 +109,21 @@ jobs:
         run: |
           set -o pipefail
           python3 script/test_centered_affine_reference.py 2>&1 | tee artifacts/centered-affine/reference.log
+      - name: Verify existing conic transforms independently
+        if: ${{ !cancelled() && steps.helpers.outcome == 'success' }}
+        run: |
+          set -o pipefail
+          python3 script/test_conic_transform_reference.py --output artifacts/centered-affine/ConicReferenceResults.json 2>&1 | tee artifacts/centered-affine/conic-reference.log
+      - name: Verify existing planar geometry references independently
+        if: ${{ !cancelled() && steps.helpers.outcome == 'success' }}
+        run: |
+          set -o pipefail
+          python3 script/test_planar_geometry_reference.py --output artifacts/centered-affine/PlanarReferenceResults.json 2>&1 | tee artifacts/centered-affine/planar-reference.log
+      - name: Verify unchanged closed arcs and returned documents
+        if: ${{ !cancelled() && steps.helpers.outcome == 'success' }}
+        run: |
+          set -o pipefail
+          python3 script/test_arc_intersections_reference.py --output artifacts/centered-affine/ArcReferenceResults.json 2>&1 | tee artifacts/centered-affine/arc-reference.log
       - name: Preserve original result bytes including failures
         if: always()
         run: |

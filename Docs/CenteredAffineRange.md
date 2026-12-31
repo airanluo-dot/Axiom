@@ -110,6 +110,36 @@ The baseline archives contain raw bytes recovered from complete verified
 evidence frames, not generated expectations. The original GitHub ZIP digest
 is recorded as API metadata; the ZIP was not downloaded. No native UI ran.
 
+The added conic baseline completed as source
+`102125e388555d6d74697a4d8590da58fd042943`, run
+[52980551129](https://github.com/airanluo-dot/Axiom/actions/runs/52980551129).
+Both conic methods failed; the original finite-Double signed-zero behavior
+passed. Actual CLI/MCP each passed 7/14. Raw members and the full job log are
+preserved in `Docs/Evidence/CenteredConic-Before/`.
+
+## Reuse of the concurrent verified implementation
+
+Before pushing a product change, fresh remote reads found
+`5a2afab5493f22652a424d224e5b0f9532562dd2` already changed the same three
+source files and added four `AffineFinalProjectionTests` methods. Those
+existing changes are selected without rewriting them. The unpushed alternative
+prepared in this branch is discarded. No external version, release policy or
+coverage field is imported.
+
+The original `Cloud-AffineFinal69.zip` was read from the repository, verified
+against its 144268-byte size and SHA-256
+`234bdbde3a2adac288aa91bdd442f5cc5904fca1c081550bb2b468774ef48207`.
+The selected original XML and JSON members independently match their byte counts
+and hashes: 156/9 before, 160/0 after, and helper improvement from 7/12 to 12/12.
+Those external receipts record parent `7b954eb5bd23566e0e222d838238f29d1815e595`
+with working-tree changes and a separate source fingerprint; they are not
+misattributed to this branch's workflow.
+
+The strict-branch candidate now verifies those reused files against the original
+12 requests, the two new conic requests, all original native methods, the four
+external methods and the new finite-Double zero-sign control. The original
+152 planar, 14 conic-transform and 24 arc controls are restored for this product
+verification. Results remain pending until that actual workflow completes.
 
 ## Signed-zero check on the combined source
 
