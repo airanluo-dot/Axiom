@@ -1,4 +1,4 @@
-name: Stop the unaccepted Build 74 publication
+name: Stop the restarted unaccepted Build 74 publication
 on:
   push:
     branches: [codex/stop-unaccepted-release-20261231]
@@ -50,6 +50,7 @@ jobs:
           receipt = {"schemaVersion": 1, "targetRun": run_id, "head": expected_head,
                      "originalRequirements": len(pairs), "notAccepted": len(pending),
                      "statusBefore": run["status"], "conclusionBefore": run["conclusion"],
+                     "attemptBefore": run["run_attempt"],
                      "scope": "Cancel only this prematurely dispatched publication; do not change files, tags, releases or other workflows."}
           if run["status"] in ("queued", "in_progress", "waiting", "pending", "requested"):
               status, _ = request("/actions/runs/" + str(run_id) + "/cancel", "POST")
@@ -58,6 +59,7 @@ jobs:
           else:
               receipt["cancelRequested"] = False
           _, after = request("/actions/runs/" + str(run_id))
+          receipt["attemptAfterRequest"] = after["run_attempt"]
           receipt["statusAfterRequest"] = after["status"]
           receipt["conclusionAfterRequest"] = after["conclusion"]
           print("AXIOM_PUBLICATION_GUARD " + json.dumps(receipt, sort_keys=True))
