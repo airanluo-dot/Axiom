@@ -1,0 +1,206 @@
+{
+  "schemaVersion": 1,
+  "phase": "unchanged-product-baseline",
+  "sourceCommit": "da9066e8577f9e4fe676b966d6752b7e7b99bb95",
+  "productBase": "58cfc9d5356e473aa4851780380cfb295ceea97e",
+  "sourceFingerprint": "9267c3c733a7b1326b3a2d94c5c4425e38b48387e1c0925e223f23d61f1a2104",
+  "runURL": "https://github.com/airanluo-dot/Axiom/actions/runs/52949222376",
+  "jobURL": "https://github.com/airanluo-dot/Axiom/actions/runs/52949222376/job/163934371062",
+  "platform": {
+    "system": "Linux",
+    "architecture": "x86_64"
+  },
+  "fixtureSHA256": "4c639abe53ffff0b5ebbad6e89a3efda86b8b3b8f8192b5ecda4d1b508597039",
+  "scriptSHA256": "388437fafbf26e068e2a4e22a5b91fb093792fe0b4795053e3ab1969b36ceee9",
+  "binarySHA256": {
+    "axiom": "e6593a093da6a3bb0911994682d622911cfef028c03d91e2b32e0612154747b2",
+    "axiom-mcp": "b1e9487e2b877fe17ae1497cda5977e8d0870767a4266a163c534917be764009"
+  },
+  "adjacentResourceSHA256": {
+    "Axiom_AxiomDocument.resources/function-plugin.schema.json": "a72a2b298e8de0329c8be5a479232ad7c3ddf2e5e159c4a00813c6562c0d9b32",
+    "Axiom_AxiomDocument.resources/geometry.schema.json": "c2cf45e02d93dfedb2e75f195f3920d266a1c790f08ca8fc411d00fa0d5f6637",
+    "Axiom_AxiomDocument.resources/plot-series.schema.json": "6d275f22b0542fd0d5043240153ce7fbdf817ffd0baf8d3c68a27d77337f7f87",
+    "Axiom_AxiomDocument.resources/strokes.schema.json": "cea241c32454bcd975734b93ce1d9ecf42466382c6016609e05a3e881e21183f",
+    "Axiom_AxiomDocument.resources/workspace.schema.json": "0d081bb1ff3485c8fb3bf0e1c4a66ea18067a9e0a24504a2c6e85f8112d7f73d",
+    "Axiom_AxiomVersion.resources/Version.json": "828949348aab96e98cec5d68b306205b91d3a11aad9be4227abefe16e3aaada8"
+  },
+  "version": {
+    "build": "66",
+    "displayName": "Axiom 0.1.0 Beta 1",
+    "version": "0.1.0-beta.1"
+  },
+  "binEdges": {
+    "caseCount": 36,
+    "cliPassed": 28,
+    "mcpPassed": 28,
+    "verificationIssues": [],
+    "failedCases": [
+      {
+        "id": "center-rounded-upper-edge-histogram-statistics",
+        "CLI": [
+          "histogram/statistics.bins count differs"
+        ],
+        "MCP": [
+          "histogram/statistics.bins count differs"
+        ]
+      },
+      {
+        "id": "center-rounded-upper-edge-histogram-table",
+        "CLI": [
+          "histogram/table.bins count differs"
+        ],
+        "MCP": [
+          "histogram/table.bins count differs"
+        ]
+      },
+      {
+        "id": "center-rounded-upper-edge-dotplot-statistics",
+        "CLI": [
+          "dotplot/statistics.points[1].x differs: 0.6000000000000001 != 0.4"
+        ],
+        "MCP": [
+          "dotplot/statistics.points[1].x differs: 0.6000000000000001 != 0.4"
+        ]
+      },
+      {
+        "id": "center-rounded-upper-edge-dotplot-table",
+        "CLI": [
+          "dotplot/table.points[1].x differs: 0.6000000000000001 != 0.4"
+        ],
+        "MCP": [
+          "dotplot/table.points[1].x differs: 0.6000000000000001 != 0.4"
+        ]
+      },
+      {
+        "id": "left-rounded-upper-edge-histogram-statistics",
+        "CLI": [
+          "histogram/statistics.bins count differs"
+        ],
+        "MCP": [
+          "histogram/statistics.bins count differs"
+        ]
+      },
+      {
+        "id": "left-rounded-upper-edge-histogram-table",
+        "CLI": [
+          "histogram/table.bins count differs"
+        ],
+        "MCP": [
+          "histogram/table.bins count differs"
+        ]
+      },
+      {
+        "id": "left-rounded-upper-edge-dotplot-statistics",
+        "CLI": [
+          "dotplot/statistics.points[1].x differs: 0.55 != 0.45"
+        ],
+        "MCP": [
+          "dotplot/statistics.points[1].x differs: 0.55 != 0.45"
+        ]
+      },
+      {
+        "id": "left-rounded-upper-edge-dotplot-table",
+        "CLI": [
+          "dotplot/table.points[1].x differs: 0.55 != 0.45"
+        ],
+        "MCP": [
+          "dotplot/table.points[1].x differs: 0.55 != 0.45"
+        ]
+      }
+    ]
+  },
+  "xctest": {
+    "count": 50,
+    "groups": {
+      "AxiomMathTests.StatisticalPlotExpressionTests": 10,
+      "AxiomAutomationTests.StatisticalChartRenderingTests": 5,
+      "AxiomAutomationTests.StatisticalFenceRenderingTests": 2,
+      "AxiomAutomationTests.StatisticalPlotWorkspaceTests": 10,
+      "AxiomAutomationTests.TableChartTests": 3,
+      "AxiomNumericsTests.BoxPlotFencePrecisionTests": 8,
+      "AxiomNumericsTests.StatisticalBinEdgeTests": 4,
+      "AxiomNumericsTests.StatisticalPlotTests": 8
+    },
+    "failedOrSkipped": [
+      {
+        "classname": "AxiomNumericsTests.StatisticalBinEdgeTests",
+        "name": "testCenteredUpperEdgeUsesOriginalWidthBeforeProjection",
+        "time": "0.023944837"
+      },
+      {
+        "classname": "AxiomNumericsTests.StatisticalBinEdgeTests",
+        "name": "testDotStacksUseTheSameUnroundedMembership",
+        "time": "0.021620358"
+      },
+      {
+        "classname": "AxiomNumericsTests.StatisticalBinEdgeTests",
+        "name": "testLeftAlignedUpperEdgeDoesNotAbsorbTheLowerObservation",
+        "time": "0.027037123"
+      }
+    ]
+  },
+  "expressionControls": {
+    "sourceCommit": "da9066e8577f9e4fe676b966d6752b7e7b99bb95",
+    "caseCount": 27,
+    "cliPassed": 27,
+    "mcpPassed": 27,
+    "verificationIssues": [],
+    "passed": true
+  },
+  "retainedControls": [
+    {
+      "file": "ListControlResults.json",
+      "result": {
+        "sourceCommit": "da9066e8577f9e4fe676b966d6752b7e7b99bb95",
+        "caseCount": 32,
+        "cliPassed": null,
+        "mcpPassed": null,
+        "passed": true,
+        "verificationIssues": []
+      }
+    },
+    {
+      "file": "FenceResults.json",
+      "result": {
+        "sourceCommit": "da9066e8577f9e4fe676b966d6752b7e7b99bb95",
+        "caseCount": 39,
+        "cliPassed": 39,
+        "mcpPassed": 39,
+        "passed": true,
+        "verificationIssues": []
+      }
+    }
+  ],
+  "rawEvidence": {
+    "receiptBytes": 339699,
+    "jobLogBytes": 1487335,
+    "receipt": "StatisticalBinEdges-Before.json",
+    "jobLog": "StatisticalBinEdges-Before.log",
+    "transport": "The complete edge receipt decodes without alteration. The unchanged expression receipt in the full log contains the final XCTest gate stderr line interleaved with stdout; the complete original log is retained."
+  },
+  "artifacts": [
+    {
+      "id": 18322914464,
+      "name": "StatisticalPlotExpressions-da9066e8577f9e4fe676b966d6752b7e7b99bb95",
+      "size_in_bytes": 142954,
+      "url": "https://api.github.com/repos/airanluo-dot/Axiom/actions/artifacts/18322914464",
+      "archive_download_url": "https://api.github.com/repos/airanluo-dot/Axiom/actions/artifacts/18322914464/zip",
+      "expired": false,
+      "created_at": "2026-12-31T10:39:06Z",
+      "expires_at": "2027-01-14T10:39:05Z",
+      "updated_at": "2026-12-31T10:39:06Z",
+      "digest": "sha256:bf4568b86b96dacad94a6382b667e93b5b2004f136a0a0b67957d67e14736ee5",
+      "workflow_run": {
+        "id": 52949222376,
+        "repository_id": 1518101032,
+        "head_repository_id": 1518101032,
+        "head_branch": "codex/statistical-plot-expressions-20261231",
+        "head_sha": "da9066e8577f9e4fe676b966d6752b7e7b99bb95"
+      }
+    }
+  ],
+  "conclusion": "failed",
+  "nativeUIExecuted": false,
+  "nativePixelsInspected": false,
+  "completeAcceptance": "pending"
+}

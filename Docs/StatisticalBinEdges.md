@@ -6,7 +6,7 @@ This record covers the width-based histogram and dot-plot APIs, the table-chart 
 
 The product baseline is `58cfc9d5356e473aa4851780380cfb295ceea97e`, whose statistical expression implementation was actually checked at source `c3e869fbb89e352a970df1769db75d69f0cd6642` in [run 52947390962](https://github.com/airanluo-dot/Axiom/actions/runs/52947390962). That run passed 46 selected XCTest methods, 27 cases through each real helper, the original 32 lazy-control cases and 39 box-fence cases. Those suites did not include the binary64 edge cases below.
 
-The new baseline adds four public-API XCTest methods and 36 fixed CLI/MCP cases without changing product sources. Its execution result has not yet been obtained. The cases cover six original binary64 datasets, both histogram and dotplot, and all three shared entry points: `statistics`, `statistics.chart` and `plot2d`. Original 27-expression and 39-fence fixtures remain unchanged.
+The new baseline `da9066e8577f9e4fe676b966d6752b7e7b99bb95` adds four public-API XCTest methods and 36 fixed CLI/MCP cases without changing product sources. [Run 52949222376](https://github.com/airanluo-dot/Axiom/actions/runs/52949222376) actually executed all 50 selected XCTest methods: three new boundary methods failed, the fourth new control and all 46 existing methods passed. The real CLI and MCP each passed 28/36 edge cases; the eight failures were the two rounded-upper-edge datasets through direct statistics and table charts. All twelve expression-route controls passed. The original 27-expression, 32-lazy-control and 39-fence groups also passed. `verificationIssues` was empty. The cases cover six original binary64 datasets, both histogram and dotplot, and all three shared entry points: `statistics`, `statistics.chart` and `plot2d`. Original 27-expression and 39-fence fixtures remain unchanged.
 
 ## Exact boundary and independent reference
 
@@ -30,3 +30,13 @@ python3 script/test_statistical_bin_edges_reference.py --binary-dir .build/debug
 ```
 
 The branch-scoped Linux workflow also retains all 46 previous selected XCTest methods, 27 expression references, 32 lazy-control cases and 39 fence cases. Its artifact and log preserve complete new raw helper requests/responses, source identity, fixture hash, binary/resource hashes and all test failures. Native rendering remains the main integration task's separate Mac gate.
+
+## Targeted correction
+
+The old binary64 grid first rounded the quotient and then compared the original observation against already rounded display boundaries. The original logs show `[0.4, 0.5]` split into two bins and the second binned dot moved to `0.6000000000000001` for centered width `0.2`.
+
+Both width-based APIs now use the same existing `ExactStatisticalBinGrid`. Binary64 data and width enter it through `Rational(exactBinary64:)`; GMP integer division determines floor and membership before MPFR projects the final display coordinates. Typed exact inputs keep their original rational values. The shared histogram builder also projects density once from the original width. Boundary metadata now explicitly distinguishes unrounded membership from rounded display coordinates.
+
+The 100000-bin limit, exact-integer index limit, cancellation checks, source order for equal observations, original dot values and signed zero remain. Unrepresentable geometry or nonzero underflow produces an explicit error. The separately documented `binCount` compatibility algorithm is unchanged. No tolerance, epsilon or fixed-case special branch was introduced.
+
+The original 36 edge inputs, their exact expected assignments, four XCTest methods and all existing fixtures are unchanged in the correction. Correction execution is pending; the failed baseline remains in `Docs/Evidence/StatisticalBinEdges-Before.json`, its complete job log and the adjacent summary. This change is not native or complete feature acceptance.

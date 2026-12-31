@@ -76,7 +76,7 @@ public struct BoxPlot: Codable, Sendable, Equatable {
 /// guide does not define edge ties or ordering of dots within a bin.
 public enum StatisticalPlots {
     private static let maximumBins = 100_000
-    private static let boundaryRule = "[lower, upper); a value on a shared edge belongs to the bin on the right"
+    private static let boundaryRule = "[lower, upper) on the unrounded source grid; a value on an exact shared edge belongs to the bin on the right; displayed coordinates are binary64 projections"
 
     public static func histogram(_ data: [Double], binWidth: Double = 1, alignment: StatisticalBinAlignment = .center, scale: HistogramScale = .count) throws -> HistogramPlot {
         try validateData(data)
@@ -88,7 +88,7 @@ public enum StatisticalPlots {
             indices.append(try grid.index(for: value))
         }
 
-        return try histogram(indices: indices, width: binWidth, alignment: alignment, scale: scale, geometry: grid.geometry)
+        return try histogram(indices: indices, width: binWidth, alignment: alignment, scale: scale, exactWidth: grid.exact.width, geometry: grid.geometry)
     }
 
     // Both source types share counting, empty-bin topology, limits and metadata.
@@ -305,38 +305,21 @@ public enum StatisticalPlots {
     }
 
     private struct BinGrid {
-        let width: Double
-        let alignment: StatisticalBinAlignment
+        let exact: ExactStatisticalBinGrid
+
         init(width: Double, alignment: StatisticalBinAlignment) throws {
             guard width.isFinite, width > 0 else { throw NumericsError.invalidArgument("Bin width must be finite and positive.") }
-            self.width = width; self.alignment = alignment
+            exact = try ExactStatisticalBinGrid(width: Rational(exactBinary64: width), alignment: alignment)
         }
+
         func index(for value: Double) throws -> Int {
-            let unit = value / width, offset = alignment == .center ? 0.5 : 0.0
-            let candidate = floor(unit + offset)
-            guard candidate.isFinite, abs(candidate) <= 9_007_199_254_740_990 else {
-                throw NumericsError.unsupported("The origin-aligned bin index exceeds binary64's exact-integer range; increase binWidth.")
-            }
-            var index = Int(candidate)
-            // Correct quotient rounding at an actual represented edge. This is
-            // an edge comparison, not an epsilon that moves nearby observations.
-            for _ in 0..<4 {
-                let bin = try geometry(at: index)
-                if value < bin.lower { index -= 1 }
-                else if value >= bin.upper { index += 1 }
-                else { return index }
-            }
-            throw NumericsError.unsupported("This observation's bin is not distinguishable at binary64 precision.")
+            // Classify the original binary64 source, before rounding display
+            // edges. A rounded boundary can coincide with a distinct sample.
+            try exact.index(for: Rational(exactBinary64: value))
         }
+
         func geometry(at index: Int) throws -> (lower: Double, upper: Double, center: Double) {
-            let offset = alignment == .center ? 0.5 : 0.0
-            let lower = (Double(index) - offset) * width
-            let upper = (Double(index) + 1 - offset) * width
-            let center = alignment == .center ? Double(index) * width : StatisticalPlots.midpoint(lower, upper)
-            guard lower.isFinite, upper.isFinite, center.isFinite, lower < center, center < upper else {
-                throw NumericsError.unsupported("Adjacent bin boundaries and their center cannot be represented distinctly at this width and coordinate.")
-            }
-            return (lower, upper, center)
+            try exact.geometry(at: index)
         }
     }
 }
