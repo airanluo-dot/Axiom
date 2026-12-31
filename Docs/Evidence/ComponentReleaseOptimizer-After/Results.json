@@ -1,0 +1,383 @@
+{
+  "schemaVersion": 1,
+  "buildConfiguration": "release",
+  "nativeExecuted": false,
+  "scope": "Swift 6.2 Linux optimized helper builds and unchanged bounded component/list tests; no macOS, physical or full-release acceptance.",
+  "issues": [
+    "Original selected XCTest identities changed",
+    "Actual XCTest identities differ from all 61 original methods"
+  ],
+  "references": {
+    "ListControl": {
+      "cases": 32,
+      "cliPassed": 32,
+      "mcpPassed": 32,
+      "sha256": "2cc57b6bab960462fbe59163d3efdafcfe35e3e587c094c9cb2d2b3952cd7847",
+      "fixtureSHA256": "adca54557c8a5c2e19d9140d41ab452f1adca62d89ae34038bc551c3a0ffb2b7"
+    },
+    "ConditionalShapes": {
+      "cases": 7,
+      "cliPassed": 7,
+      "mcpPassed": 7,
+      "sha256": "37555e6bf892f343bb40d5e9d91f5c6a168f86bf16d05956a1c23e999dcf0c6b",
+      "fixtureSHA256": "c01aed81cd42f2b85296cd7ec145031972620cb2aec8ccecf56c8816c811797f"
+    },
+    "NestedShapes": {
+      "cases": 6,
+      "cliPassed": 6,
+      "mcpPassed": 6,
+      "sha256": "125efd8b2b0cc2fcf51e94f78ad6444fc6965b1b7cba279ea1018842ac96d9ff",
+      "fixtureSHA256": "54f48b03149e58bc51b518044a9077b6f84d5c10ae16b1b98473309a93926640"
+    },
+    "CollectionShapes": {
+      "cases": 19,
+      "cliPassed": 19,
+      "mcpPassed": 19,
+      "sha256": "87de875a7dd6b5d48aae236423c566406e68b1cd3cf883a8f95eca7fa5c63733",
+      "fixtureSHA256": "66cb4d3a4ac2e9b61e22fa12612ddf96b4165d326a3261320e256353831d5400"
+    }
+  },
+  "sourceCommit": "a77a6cb92fda44ef5cf4b080af5f65e0db201ff3",
+  "sourceFingerprint": "0c832ba88f79290cce149ae88079d897eddebbf2e895270c496da8800509b605",
+  "worktreeChanges": [],
+  "sourceIdentity": {
+    "sourceCommit": "a77a6cb92fda44ef5cf4b080af5f65e0db201ff3",
+    "baseSource": "0db7e9fb33459536316d4bfac8832db8e9a983ea",
+    "sourceFingerprint": "0c832ba88f79290cce149ae88079d897eddebbf2e895270c496da8800509b605",
+    "productDifferencesFromBase": [
+      "Sources/AxiomMath/ComponentPlanner.swift"
+    ],
+    "retainedInputs": {
+      "Tests/AxiomMathTests/ComponentEvaluationTests.swift": {
+        "gitBlob": "7274f98cd7d02eb3d179956e066342e6a3ca8809",
+        "sha256": "3f72e90330f449bdfe96b05cce66cdefb6355172cfa80c1e2972e17f4afb66fd"
+      },
+      "Tests/AxiomMathTests/ConditionalComponentShapeTests.swift": {
+        "gitBlob": "00a9b940690b3a0d8164c2c458a20b6f517581bb",
+        "sha256": "18a21cd8e070b7bf23bfa58532c5a53d1d1a1f38532999b825a91b6bcf48db95"
+      },
+      "Tests/AxiomMathTests/NestedConditionalComponentShapeTests.swift": {
+        "gitBlob": "e3c045e745f019f61798bc49829749805ea3e1fa",
+        "sha256": "10971f66cc3774b659c00dcbfc695a2e79d804f434c06ba69a77fe394909b7bc"
+      },
+      "Tests/AxiomMathTests/LazyListComponentTests.swift": {
+        "gitBlob": "26d81b99268671d9895fccaff482d55db22132bc",
+        "sha256": "0a0ccd092305a0f261190a0a45faff09b404121430f74420008cfb76b55be63e"
+      },
+      "Tests/AxiomMathTests/LazyListControlTests.swift": {
+        "gitBlob": "746081802c49f5d564593e1ae2ead77e60a6fde9",
+        "sha256": "b9a1ef561cf3b2e14516a0a17564146639bd36d8f184f31039f71631d22c1919"
+      },
+      "Tests/AxiomMathTests/CollectionShapeTests.swift": {
+        "gitBlob": "b128d36fda8e8987b2ec21775e6eb7c6828fe0ac",
+        "sha256": "9b50eb1e60872c78ccc891626ed4936e1736abe76c01d92d758ba8ab1c6d6715"
+      },
+      "Docs/ValidationCases/ListControl.json": {
+        "gitBlob": "9f85a32b933b4cc43c430c8e36dbd98fa87323c9",
+        "sha256": "adca54557c8a5c2e19d9140d41ab452f1adca62d89ae34038bc551c3a0ffb2b7"
+      },
+      "Docs/ValidationCases/ConditionalComponentShapes.json": {
+        "gitBlob": "c70fd9f399fe0ff83f19e502c4427131344e5b46",
+        "sha256": "c01aed81cd42f2b85296cd7ec145031972620cb2aec8ccecf56c8816c811797f"
+      },
+      "Docs/ValidationCases/NestedControlShapes.json": {
+        "gitBlob": "75930d71bb2c78cf04fb6118476deff6d89ec7c5",
+        "sha256": "54f48b03149e58bc51b518044a9077b6f84d5c10ae16b1b98473309a93926640"
+      },
+      "Docs/ValidationCases/CollectionControlShapes.json": {
+        "gitBlob": "75159c6128a2d60a9f601c31d76f2741793f5798",
+        "sha256": "66cb4d3a4ac2e9b61e22fa12612ddf96b4165d326a3261320e256353831d5400"
+      },
+      "script/test_list_control_reference.py": {
+        "gitBlob": "877a36b5c95745a4a26ce486548288bbb02fd765",
+        "sha256": "1f64a02e71536107369d174bad13e489c6e93416f90710802982212b4a9cff2a"
+      },
+      "script/test_conditional_component_shapes.py": {
+        "gitBlob": "89a4a05a9a0ec49f9dfe356c3851310da68a2901",
+        "sha256": "78eb84c52a3bad8b39c94220a1d13130f3931ae1b8fc159e5ffb40906d58d2f6"
+      },
+      "script/test_nested_control_shapes.py": {
+        "gitBlob": "18a7abe1ee9dc9c99dfc90281b0637c95c73d86d",
+        "sha256": "22c8147d4392261c2c906e401581542c38af9603e1b00d333de71761ee30d262"
+      },
+      "script/test_collection_control_shapes.py": {
+        "gitBlob": "c7c938dcaa72d755c62e03277087fb799fc04cfe",
+        "sha256": "6e2ca165fb654523401089d064103e78249cc4d11d6bc1a469f77128538e2267"
+      }
+    },
+    "worktreeChanges": [],
+    "system": "Linux",
+    "architecture": "x86_64",
+    "swift": "Swift version 6.2 (swift-6.2-RELEASE)\nTarget: x86_64-unknown-linux-gnu\n",
+    "buildConfiguration": "release",
+    "nativeExecuted": false
+  },
+  "buildProvenance": {
+    "sourceCommit": "a77a6cb92fda44ef5cf4b080af5f65e0db201ff3",
+    "sourceFingerprint": "0c832ba88f79290cce149ae88079d897eddebbf2e895270c496da8800509b605",
+    "recordedAt": "2026-12-31T14:36:38.279262+00:00",
+    "buildConfiguration": "release",
+    "binaryDirectory": "/__w/Axiom/Axiom/.build/x86_64-unknown-linux-gnu/release",
+    "binarySHA256": {
+      "axiom": "14ee04b0f2b570237f6bb380d567626c7736ba5adbb496c6b54de19b424a7ace",
+      "axiom-mcp": "24a1e712e47ee48b8227d3fadec75d16df8a52164fa12983837c6bbbcd568eee"
+    },
+    "commands": [
+      "swift build -c release --jobs 2 --product axiom",
+      "swift build -c release --jobs 2 --product axiom-mcp"
+    ],
+    "nativeExecuted": false
+  },
+  "xctest": {
+    "file": "Tests.xml",
+    "sha256": "52793d08a0491fc636ea21983fc7a317d65eda1a297e45fc048792a07db4b988",
+    "executed": 61,
+    "identities": [
+      [
+        "CollectionShapeTests",
+        "testLexicalComprehensionShapeAndShadowedCollectionNames"
+      ],
+      [
+        "CollectionShapeTests",
+        "testNestedCollectionsKeepTheSameShapeAsSharedEvaluation"
+      ],
+      [
+        "CollectionShapeTests",
+        "testPlanningNeverRunsInactiveCountsCallbacksOrElementValues"
+      ],
+      [
+        "CollectionShapeTests",
+        "testInvalidAndEmptyComputedCollectionsCannotLoseValidation"
+      ],
+      [
+        "CollectionShapeTests",
+        "testUnselectedPositionsNeverStandInForAnActualListArgument"
+      ],
+      [
+        "ComponentEvaluationTests",
+        "testAllComponentsShareEvaluationAndStepBudgets"
+      ],
+      [
+        "ComponentCancellationTests",
+        "testActualCancellationBetweenComponentSamplesIsNotADomainHole"
+      ],
+      [
+        "CollectionShapeTests",
+        "testVariableFrequenciesAndUniqueRespectActualLengthWithoutSampling"
+      ],
+      [
+        "ComponentEvaluationTests",
+        "testBoundListsCanChangeValuesButCannotSilentlyChangeTheirShape"
+      ],
+      [
+        "ComponentEvaluationTests",
+        "testDerivativeAndIntegralUseActualFunctionGlobalsAndSharedNumericalKernel"
+      ],
+      [
+        "ComponentEvaluationTests",
+        "testFunctionArgumentIsEvaluatedOnceAndUnusedScalarArgumentsStayEager"
+      ],
+      [
+        "ComponentEvaluationTests",
+        "testComprehensionsAndFiniteSequencesUseLexicalBindersAndKeepExactValues"
+      ],
+      [
+        "ComponentEvaluationTests",
+        "testBroadcastingKeepsOneBasedNestedAndEmptyListIdentity"
+      ],
+      [
+        "ComponentEvaluationTests",
+        "testLiteralConditionsDoNotInspectUnreachableShapesOrUndefinedSymbols"
+      ],
+      [
+        "ComponentEvaluationTests",
+        "testOneBasedSelectionFiltersSlicesAndSortingKeepRealSourceMembership"
+      ],
+      [
+        "ComponentEvaluationTests",
+        "testOneUndefinedMemberDoesNotEraseAnIndependentValidMember"
+      ],
+      [
+        "ComponentEvaluationTests",
+        "testPiecewiseStructuralUnionKeepsMissingPathsInsteadOfRenumbering"
+      ],
+      [
+        "ComponentEvaluationTests",
+        "testStaticSpatialKindsRequireActualTypesAndKnownCoordinateDimensions"
+      ],
+      [
+        "ComponentEvaluationTests",
+        "testPointBroadcastAndNativeDataArgumentMetadataUseTheSharedDispatcher"
+      ],
+      [
+        "ConditionalComponentShapeTests",
+        "testCapturedListsAndUserFunctionBodiesAreInspectedWithoutExecutingCalls"
+      ],
+      [
+        "ConditionalComponentShapeTests",
+        "testBooleanBuiltinShapeProofsRejectChangedFallbackBindings"
+      ],
+      [
+        "ComponentEvaluationTests",
+        "testUserFunctionGlobalsDoNotCaptureCallerParametersAndWithIsSimultaneous"
+      ],
+      [
+        "ConditionalComponentShapeTests",
+        "testCoordinateDependentControlSelectsBetweenTheSameNestedShape"
+      ],
+      [
+        "ConditionalComponentShapeTests",
+        "testLiteralControlRetainsExtraDimensionsAndScalarSibling"
+      ],
+      [
+        "ConditionalComponentShapeTests",
+        "testEmptyDimensionsDoNotEraseArityDomainsOrEagerFunctionArguments"
+      ],
+      [
+        "ConditionalComponentShapeTests",
+        "testKnownPointLeavesAndReversedRaggedStructureRetainKindsAndPaths"
+      ],
+      [
+        "ConditionalComponentShapeTests",
+        "testLogicalListsAndPiecewiseResultsKeepAdditionalPaths"
+      ],
+      [
+        "ConditionalComponentShapeTests",
+        "testRequestedExtraLeafDoesNotEvaluateItsSiblingOrAnUnselectedBranch"
+      ],
+      [
+        "LazyListComponentTests",
+        "testFormerExtraLiteralRankIsPlannedWithoutChangingSessionBudgets"
+      ],
+      [
+        "ConditionalComponentShapeTests",
+        "testUnknownNativeRanksAndChangingKnownRanksRemainExplicit"
+      ],
+      [
+        "LazyListComponentTests",
+        "testCallsDoNotReadAnIndependentGlobalFromAnUnselectedBranch"
+      ],
+      [
+        "LazyListComponentTests",
+        "testGraphPlanningDoesNotInvokeNativeBranchesAndOneFrameCachesSharedCalls"
+      ],
+      [
+        "LazyListComponentTests",
+        "testMaskedGraphComponentsChangeBranchesWithoutAStaleCache"
+      ],
+      [
+        "LazyListComponentTests",
+        "testRequestedComponentsDoNotEvaluateAnUnreachableSiblingOrMissingBranch"
+      ],
+      [
+        "LazyListComponentTests",
+        "testNestedEmptyAndMismatchedGraphControlsKeepTheirContracts"
+      ],
+      [
+        "LazyListComponentTests",
+        "testScopedFunctionGlobalsStaySeparateFromCallerParameters"
+      ],
+      [
+        "LazyListComponentTests",
+        "testSelectedRandomCallsRetainTheExistingComponentOrderRestriction"
+      ],
+      [
+        "LazyListControlTests",
+        "testCancellationDuringADemandedCallbackDoesNotReturnPartialResults"
+      ],
+      [
+        "LazyListComponentTests",
+        "testUserListParametersAndIndependentDataListsKeepTheirShapes"
+      ],
+      [
+        "LazyListControlTests",
+        "testDemandedDimensionsAreStrictButUnusedShapesAreNotProbed"
+      ],
+      [
+        "LazyListControlTests",
+        "testDemandedEmptyScalarCallsStillCheckArityWithoutProbingSkippedCalls"
+      ],
+      [
+        "LazyListControlTests",
+        "testMaskedReciprocalsHavePerElementShortCircuitDomains"
+      ],
+      [
+        "LazyListControlTests",
+        "testNativeBroadcastMetadataAndBuiltinOverridesKeepTheirActualContracts"
+      ],
+      [
+        "LazyListControlTests",
+        "testNestedAndEmptyControlsRetainTheirShapesWithoutEvaluatingValues"
+      ],
+      [
+        "LazyListControlTests",
+        "testOnlyBooleanConditionsAreAcceptedAndMissingBranchesStayErrors"
+      ],
+      [
+        "LazyListControlTests",
+        "testOrdinaryFunctionArgumentsRemainEagerIncludingUnusedLists"
+      ],
+      [
+        "LazyListControlTests",
+        "testPiecewiseFirstMatchAlsoMasksLaterConditions"
+      ],
+      [
+        "LazyListControlTests",
+        "testOriginalListLogicalAndUserPiecewiseFailures"
+      ],
+      [
+        "LazyListControlTests",
+        "testRandomCallsRetainOneSharedFrameAndOrdinal"
+      ],
+      [
+        "LazyListControlTests",
+        "testScopedGlobalsAndCallerParametersDoNotLeakBetweenBranchesOrCalls"
+      ],
+      [
+        "LazyListControlTests",
+        "testRecursiveListConditionsShareTheOriginalStepAndDepthLimits"
+      ],
+      [
+        "LazyListControlTests",
+        "testScalarShortCircuitKeepsItsOriginalRankAndUnreachableSymbols"
+      ],
+      [
+        "LazyListControlTests",
+        "testNativeScalarResultsAreCachedOnlyWhenDemanded"
+      ],
+      [
+        "NestedConditionalComponentShapeTests",
+        "testNativeOverridesAndConflictingRanksDoNotBorrowAUserShape"
+      ],
+      [
+        "LazyListControlTests",
+        "testWholeListReducersAreNotConvertedToFunctionWideBroadcasting"
+      ],
+      [
+        "NestedConditionalComponentShapeTests",
+        "testDynamicNestedIfAndPiecewiseRetainTheSameResultAxes"
+      ],
+      [
+        "NestedConditionalComponentShapeTests",
+        "testNestedComputedEmptyResultsRetainRequiredValidation"
+      ],
+      [
+        "NestedConditionalComponentShapeTests",
+        "testNestedControlLeavesCallbacksAndSiblingsUnevaluatedUntilSelected"
+      ],
+      [
+        "NestedConditionalComponentShapeTests",
+        "testNestedPointResultsRetainPointKinds"
+      ],
+      [
+        "NestedConditionalComponentShapeTests",
+        "testNestedPiecewiseKeepsFirstMatchAndLaterConditionDomains"
+      ],
+      [
+        "NestedConditionalComponentShapeTests",
+        "testNestedUserFunctionsAndShadowedBooleanBindingsKeepTheirScope"
+      ]
+    ]
+  },
+  "passed": false
+}

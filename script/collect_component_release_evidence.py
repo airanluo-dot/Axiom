@@ -38,6 +38,52 @@ def digest(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
+def check_xctest(xml_path: Path) -> tuple[dict, list[str]]:
+    """Check the real selected identities, including same-line Swift attributes."""
+    issues: list[str] = []
+
+    def require(condition: bool, message: str) -> None:
+        if not condition:
+            issues.append(message)
+
+    expected = set()
+    for path in TEST_FILES:
+        current_class = None
+        for line in (ROOT / path).read_text().splitlines():
+            declaration = re.search(r"\bclass\s+(\w+)\s*:\s*XCTestCase", line)
+            method = re.search(r"\bfunc\s+(test\w+)\(", line)
+            if declaration:
+                current_class = declaration.group(1)
+            elif method:
+                if current_class is None:
+                    raise ValueError("Method has no XCTest class in " + path)
+                expected.add((current_class, method.group(1)))
+    require(len(expected) == 61, "Original selected XCTest identities changed")
+    root = ET.fromstring(xml_path.read_bytes())
+    cases = list(root.iter("testcase"))
+    observed = []
+    for case in cases:
+        classname, method = case.get("classname", ""), case.get("name", "")
+        if classname.startswith("AxiomMathTests."):
+            classname = classname[len("AxiomMathTests."):]
+        if method.endswith("()"):
+            method = method[:-2]
+        observed.append((classname, method))
+        require(not any(case.findall(tag) for tag in ["failure", "error", "skipped"]),
+                "XCTest failed, errored or skipped: " + classname + "/" + method)
+        try:
+            elapsed = float(case.attrib["time"])
+            require(math.isfinite(elapsed) and elapsed >= 0, "XCTest has invalid time")
+        except (KeyError, ValueError):
+            issues.append("XCTest is missing a numeric time")
+    require(len(observed) == 61 and len(set(observed)) == 61 and set(observed) == expected,
+            "Actual XCTest identities differ from all 61 original methods")
+    summary = {"file": xml_path.name, "sha256": digest(xml_path),
+                        "executed": len(observed), "identities": [list(item) for item in observed]}
+
+    return summary, issues
+
+
 def main() -> int:
     OUT.mkdir(parents=True, exist_ok=True)
     issues: list[str] = []
@@ -76,41 +122,9 @@ def main() -> int:
         require(provenance["binarySHA256"] == binary_hashes, "Release helper bytes changed after building")
         require(Path(provenance["binaryDirectory"]) == binary_dir, "Build provenance is not the Release directory")
 
-        expected = set()
-        for path in TEST_FILES:
-            current_class = None
-            for line in (ROOT / path).read_text().splitlines():
-                declaration = re.match(r"\s*(?:final\s+)?class\s+(\w+)\s*:\s*XCTestCase", line)
-                method = re.match(r"\s*func\s+(test\w+)\(", line)
-                if declaration:
-                    current_class = declaration.group(1)
-                elif method:
-                    if current_class is None:
-                        raise ValueError("Method has no XCTest class in " + path)
-                    expected.add((current_class, method.group(1)))
-        require(len(expected) == 61, "Original selected XCTest identities changed")
-        xml_path = OUT / "Tests.xml"
-        root = ET.fromstring(xml_path.read_bytes())
-        cases = list(root.iter("testcase"))
-        observed = []
-        for case in cases:
-            classname, method = case.get("classname", ""), case.get("name", "")
-            if classname.startswith("AxiomMathTests."):
-                classname = classname[len("AxiomMathTests."):]
-            if method.endswith("()"):
-                method = method[:-2]
-            observed.append((classname, method))
-            require(not any(case.findall(tag) for tag in ["failure", "error", "skipped"]),
-                    "XCTest failed, errored or skipped: " + classname + "/" + method)
-            try:
-                elapsed = float(case.attrib["time"])
-                require(math.isfinite(elapsed) and elapsed >= 0, "XCTest has invalid time")
-            except (KeyError, ValueError):
-                issues.append("XCTest is missing a numeric time")
-        require(len(observed) == 61 and len(set(observed)) == 61 and set(observed) == expected,
-                "Actual XCTest identities differ from all 61 original methods")
-        report["xctest"] = {"file": "Tests.xml", "sha256": digest(xml_path),
-                            "executed": len(observed), "identities": [list(item) for item in observed]}
+        summary, testcase_issues = check_xctest(OUT / "Tests.xml")
+        report["xctest"] = summary
+        issues.extend(testcase_issues)
 
         for name, (fixture_path, count) in SUITES.items():
             path = OUT / (name + ".json")
@@ -173,4 +187,16 @@ def main() -> int:
 
 
 if __name__ == "__main__":
+    if len(sys.argv) == 3 and sys.argv[1] == "--check-xunit":
+        try:
+            summary, problems = check_xctest(Path(sys.argv[2]))
+            print(json.dumps({"mode": "saved-xunit-verification", "xctest": summary, "issues": problems,
+                              "passed": not problems, "productTestsRerun": False}), flush=True)
+            sys.exit(1 if problems else 0)
+        except (OSError, ET.ParseError, KeyError, ValueError) as error:
+            print(json.dumps({"mode": "saved-xunit-verification", "passed": False,
+                              "issues": [type(error).__name__ + ": " + str(error)]}), flush=True)
+            sys.exit(1)
+    if len(sys.argv) != 1:
+        raise SystemExit("Usage: collect_component_release_evidence.py [--check-xunit PATH]")
     sys.exit(main())

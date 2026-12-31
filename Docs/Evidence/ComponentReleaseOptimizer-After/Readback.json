@@ -1,0 +1,677 @@
+{
+  "schemaVersion": 1,
+  "sourceCommit": "a77a6cb92fda44ef5cf4b080af5f65e0db201ff3",
+  "sourceFingerprint": "0c832ba88f79290cce149ae88079d897eddebbf2e895270c496da8800509b605",
+  "plannerGitBlob": "6d4685b16549f5eced5e7e36156a6a5d730ccfe0",
+  "originalRun": {
+    "id": 52980438537,
+    "jobID": 164038008469,
+    "url": "https://github.com/airanluo-dot/Axiom/actions/runs/52980438537",
+    "conclusion": "failure"
+  },
+  "originalArtifactMetadata": [
+    {
+      "id": 18337880529,
+      "name": "ComponentRelease-a77a6cb92fda44ef5cf4b080af5f65e0db201ff3",
+      "size_in_bytes": 123644,
+      "url": "https://api.github.com/repos/airanluo-dot/Axiom/actions/artifacts/18337880529",
+      "archive_download_url": "https://api.github.com/repos/airanluo-dot/Axiom/actions/artifacts/18337880529/zip",
+      "expired": false,
+      "created_at": "2026-12-31T14:36:43Z",
+      "expires_at": "2027-01-14T14:36:43Z",
+      "updated_at": "2026-12-31T14:36:43Z",
+      "digest": "sha256:18a992cc3210a46ea285758d95a0ebfb41e202e9960d43054141e0fc90a46e77",
+      "workflow_run": {
+        "id": 52980438537,
+        "repository_id": 1518101032,
+        "head_repository_id": 1518101032,
+        "head_branch": "codex/component-release-20261231",
+        "head_sha": "a77a6cb92fda44ef5cf4b080af5f65e0db201ff3"
+      }
+    }
+  ],
+  "originalArtifactWholeDownloadVerified": false,
+  "evidenceTransport": "The workflow's original Evidence.zip and five small files were restored from complete job-log BEGIN/CHUNK/END frames; every byte count, base64 offset, SHA256 and all 18 archived members were verified. This inner ZIP is not the official outer Actions artifact ZIP.",
+  "jobLog": {
+    "path": "job.log",
+    "bytes": 246987,
+    "sha256": "02cc7a13da9eb8718dd419d31fcc70b0740afaaf383acfc74decb776bb9e66b2"
+  },
+  "originalEvidenceZIP": {
+    "path": "Evidence.zip",
+    "bytes": 60481,
+    "sha256": "35bf7e21cd2e6831711eb01fa17bf9a5a83aed73670d1f8df580692f6f556dcd",
+    "members": [
+      {
+        "path": "BuildProvenance.json",
+        "bytes": 675,
+        "sha256": "0d477487c2e8eeee04aaa89834bc4a70b23351befeff558a0306ff5dfa4ea810"
+      },
+      {
+        "path": "CollectionShapes.json",
+        "bytes": 467926,
+        "sha256": "87de875a7dd6b5d48aae236423c566406e68b1cd3cf883a8f95eca7fa5c63733"
+      },
+      {
+        "path": "ConditionalShapes.json",
+        "bytes": 188106,
+        "sha256": "37555e6bf892f343bb40d5e9d91f5c6a168f86bf16d05956a1c23e999dcf0c6b"
+      },
+      {
+        "path": "ListControl.json",
+        "bytes": 142512,
+        "sha256": "2cc57b6bab960462fbe59163d3efdafcfe35e3e587c094c9cb2d2b3952cd7847"
+      },
+      {
+        "path": "NestedShapes.json",
+        "bytes": 122973,
+        "sha256": "125efd8b2b0cc2fcf51e94f78ad6444fc6965b1b7cba279ea1018842ac96d9ff"
+      },
+      {
+        "path": "Results.json",
+        "bytes": 13834,
+        "sha256": "8ae93c9eba9ac9f211efd4bc9eaeedb97cd944e1b2a41c46d39ad65fb31bba15"
+      },
+      {
+        "path": "SourceIdentity.json",
+        "bytes": 3459,
+        "sha256": "563bfcc7dd8828b175e63e14940e14bfff20bb3ef9c96796760ed661ec48e582"
+      },
+      {
+        "path": "Tests-swift-testing.xml",
+        "bytes": 180,
+        "sha256": "fc6b9887bf17c2b573a278037343bbeb3a26ef5ffde4d91698a446f46c50bd94"
+      },
+      {
+        "path": "Tests.xml",
+        "bytes": 10138,
+        "sha256": "52793d08a0491fc636ea21983fc7a317d65eda1a297e45fc048792a07db4b988"
+      },
+      {
+        "path": "cli-build.log",
+        "bytes": 1565,
+        "sha256": "c785658232e2f97ad91a98b7016b850ee5c17e9d46d6ef9fec8c6aa40291e163"
+      },
+      {
+        "path": "collection-shapes.log",
+        "bytes": 156,
+        "sha256": "a688c8ba098dd5124cdd9419bf23249b71f37a4f6f753ed508dd230d91339db5"
+      },
+      {
+        "path": "conditional-shapes.log",
+        "bytes": 156,
+        "sha256": "75992d97c5e1eb2f66433c96c9bc8a2e4e180d8eafc52062a8b144d3f38eb89e"
+      },
+      {
+        "path": "list-control.log",
+        "bytes": 134,
+        "sha256": "669f3f51583bbf3e8b240b64fb889489ca9c64970b9666ee385906563770ec2a"
+      },
+      {
+        "path": "mcp-build.log",
+        "bytes": 255,
+        "sha256": "3a5a6848f011a21ed9256de10a5f61a197d44ea0e3700ac362fc86305490007e"
+      },
+      {
+        "path": "native-math-check.log",
+        "bytes": 731,
+        "sha256": "05b04a26f4f7cfff8ecd00e79b18ffc84808510d513f3fc4700f6a171e82f44b"
+      },
+      {
+        "path": "nested-shapes.log",
+        "bytes": 151,
+        "sha256": "a9dd3691828a3ef4bcfe1cd165228d982467e0da706922437413e86c17bd86af"
+      },
+      {
+        "path": "swiftmath-check.log",
+        "bytes": 113,
+        "sha256": "5531e79bd1c1d0cc1324ce685d19a4ac4948208e7611c0ad3a77406a8c078b94"
+      },
+      {
+        "path": "tests.log",
+        "bytes": 13885,
+        "sha256": "4286ad6fcfdae4da348e33246a9a050a77a327dd3ce6dc9dfd47b01831369090"
+      }
+    ]
+  },
+  "sourceIdentity": {
+    "sourceCommit": "a77a6cb92fda44ef5cf4b080af5f65e0db201ff3",
+    "baseSource": "0db7e9fb33459536316d4bfac8832db8e9a983ea",
+    "sourceFingerprint": "0c832ba88f79290cce149ae88079d897eddebbf2e895270c496da8800509b605",
+    "productDifferencesFromBase": [
+      "Sources/AxiomMath/ComponentPlanner.swift"
+    ],
+    "retainedInputs": {
+      "Tests/AxiomMathTests/ComponentEvaluationTests.swift": {
+        "gitBlob": "7274f98cd7d02eb3d179956e066342e6a3ca8809",
+        "sha256": "3f72e90330f449bdfe96b05cce66cdefb6355172cfa80c1e2972e17f4afb66fd"
+      },
+      "Tests/AxiomMathTests/ConditionalComponentShapeTests.swift": {
+        "gitBlob": "00a9b940690b3a0d8164c2c458a20b6f517581bb",
+        "sha256": "18a21cd8e070b7bf23bfa58532c5a53d1d1a1f38532999b825a91b6bcf48db95"
+      },
+      "Tests/AxiomMathTests/NestedConditionalComponentShapeTests.swift": {
+        "gitBlob": "e3c045e745f019f61798bc49829749805ea3e1fa",
+        "sha256": "10971f66cc3774b659c00dcbfc695a2e79d804f434c06ba69a77fe394909b7bc"
+      },
+      "Tests/AxiomMathTests/LazyListComponentTests.swift": {
+        "gitBlob": "26d81b99268671d9895fccaff482d55db22132bc",
+        "sha256": "0a0ccd092305a0f261190a0a45faff09b404121430f74420008cfb76b55be63e"
+      },
+      "Tests/AxiomMathTests/LazyListControlTests.swift": {
+        "gitBlob": "746081802c49f5d564593e1ae2ead77e60a6fde9",
+        "sha256": "b9a1ef561cf3b2e14516a0a17564146639bd36d8f184f31039f71631d22c1919"
+      },
+      "Tests/AxiomMathTests/CollectionShapeTests.swift": {
+        "gitBlob": "b128d36fda8e8987b2ec21775e6eb7c6828fe0ac",
+        "sha256": "9b50eb1e60872c78ccc891626ed4936e1736abe76c01d92d758ba8ab1c6d6715"
+      },
+      "Docs/ValidationCases/ListControl.json": {
+        "gitBlob": "9f85a32b933b4cc43c430c8e36dbd98fa87323c9",
+        "sha256": "adca54557c8a5c2e19d9140d41ab452f1adca62d89ae34038bc551c3a0ffb2b7"
+      },
+      "Docs/ValidationCases/ConditionalComponentShapes.json": {
+        "gitBlob": "c70fd9f399fe0ff83f19e502c4427131344e5b46",
+        "sha256": "c01aed81cd42f2b85296cd7ec145031972620cb2aec8ccecf56c8816c811797f"
+      },
+      "Docs/ValidationCases/NestedControlShapes.json": {
+        "gitBlob": "75930d71bb2c78cf04fb6118476deff6d89ec7c5",
+        "sha256": "54f48b03149e58bc51b518044a9077b6f84d5c10ae16b1b98473309a93926640"
+      },
+      "Docs/ValidationCases/CollectionControlShapes.json": {
+        "gitBlob": "75159c6128a2d60a9f601c31d76f2741793f5798",
+        "sha256": "66cb4d3a4ac2e9b61e22fa12612ddf96b4165d326a3261320e256353831d5400"
+      },
+      "script/test_list_control_reference.py": {
+        "gitBlob": "877a36b5c95745a4a26ce486548288bbb02fd765",
+        "sha256": "1f64a02e71536107369d174bad13e489c6e93416f90710802982212b4a9cff2a"
+      },
+      "script/test_conditional_component_shapes.py": {
+        "gitBlob": "89a4a05a9a0ec49f9dfe356c3851310da68a2901",
+        "sha256": "78eb84c52a3bad8b39c94220a1d13130f3931ae1b8fc159e5ffb40906d58d2f6"
+      },
+      "script/test_nested_control_shapes.py": {
+        "gitBlob": "18a7abe1ee9dc9c99dfc90281b0637c95c73d86d",
+        "sha256": "22c8147d4392261c2c906e401581542c38af9603e1b00d333de71761ee30d262"
+      },
+      "script/test_collection_control_shapes.py": {
+        "gitBlob": "c7c938dcaa72d755c62e03277087fb799fc04cfe",
+        "sha256": "6e2ca165fb654523401089d064103e78249cc4d11d6bc1a469f77128538e2267"
+      }
+    },
+    "worktreeChanges": [],
+    "system": "Linux",
+    "architecture": "x86_64",
+    "swift": "Swift version 6.2 (swift-6.2-RELEASE)\nTarget: x86_64-unknown-linux-gnu\n",
+    "buildConfiguration": "release",
+    "nativeExecuted": false
+  },
+  "buildProvenance": {
+    "sourceCommit": "a77a6cb92fda44ef5cf4b080af5f65e0db201ff3",
+    "sourceFingerprint": "0c832ba88f79290cce149ae88079d897eddebbf2e895270c496da8800509b605",
+    "recordedAt": "2026-12-31T14:36:38.279262+00:00",
+    "buildConfiguration": "release",
+    "binaryDirectory": "/__w/Axiom/Axiom/.build/x86_64-unknown-linux-gnu/release",
+    "binarySHA256": {
+      "axiom": "14ee04b0f2b570237f6bb380d567626c7736ba5adbb496c6b54de19b424a7ace",
+      "axiom-mcp": "24a1e712e47ee48b8227d3fadec75d16df8a52164fa12983837c6bbbcd568eee"
+    },
+    "commands": [
+      "swift build -c release --jobs 2 --product axiom",
+      "swift build -c release --jobs 2 --product axiom-mcp"
+    ],
+    "nativeExecuted": false
+  },
+  "actualBuilds": {
+    "cli": {
+      "passed": true,
+      "seconds": 235.14
+    },
+    "mcp": {
+      "passed": true,
+      "seconds": 1.84
+    },
+    "optimization": "release / -O",
+    "compiler": "Swift version 6.2 (swift-6.2-RELEASE)",
+    "system": "Linux",
+    "architecture": "x86_64",
+    "buildVersion": 68
+  },
+  "xctest": {
+    "path": "Tests.xml",
+    "bytes": 10138,
+    "sha256": "52793d08a0491fc636ea21983fc7a317d65eda1a297e45fc048792a07db4b988",
+    "executed": 61,
+    "unique": 61,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "allTimesFiniteAndNonnegative": true,
+    "actualIdentities": [
+      {
+        "classname": "AxiomMathTests.CollectionShapeTests",
+        "name": "testLexicalComprehensionShapeAndShadowedCollectionNames",
+        "time": "0.075500865",
+        "events": []
+      },
+      {
+        "classname": "AxiomMathTests.CollectionShapeTests",
+        "name": "testNestedCollectionsKeepTheSameShapeAsSharedEvaluation",
+        "time": "0.075468485",
+        "events": []
+      },
+      {
+        "classname": "AxiomMathTests.CollectionShapeTests",
+        "name": "testPlanningNeverRunsInactiveCountsCallbacksOrElementValues",
+        "time": "0.075394207",
+        "events": []
+      },
+      {
+        "classname": "AxiomMathTests.CollectionShapeTests",
+        "name": "testInvalidAndEmptyComputedCollectionsCannotLoseValidation",
+        "time": "0.07550359",
+        "events": []
+      },
+      {
+        "classname": "AxiomMathTests.CollectionShapeTests",
+        "name": "testUnselectedPositionsNeverStandInForAnActualListArgument",
+        "time": "0.041353338",
+        "events": []
+      },
+      {
+        "classname": "AxiomMathTests.ComponentEvaluationTests",
+        "name": "testAllComponentsShareEvaluationAndStepBudgets",
+        "time": "0.063558893",
+        "events": []
+      },
+      {
+        "classname": "AxiomMathTests.ComponentCancellationTests",
+        "name": "testActualCancellationBetweenComponentSamplesIsNotADomainHole",
+        "time": "0.063610384",
+        "events": []
+      },
+      {
+        "classname": "AxiomMathTests.CollectionShapeTests",
+        "name": "testVariableFrequenciesAndUniqueRespectActualLengthWithoutSampling",
+        "time": "0.065187192",
+        "events": []
+      },
+      {
+        "classname": "AxiomMathTests.ComponentEvaluationTests",
+        "name": "testBoundListsCanChangeValuesButCannotSilentlyChangeTheirShape",
+        "time": "0.035649134",
+        "events": []
+      },
+      {
+        "classname": "AxiomMathTests.ComponentEvaluationTests",
+        "name": "testDerivativeAndIntegralUseActualFunctionGlobalsAndSharedNumericalKernel",
+        "time": "0.043494624",
+        "events": []
+      },
+      {
+        "classname": "AxiomMathTests.ComponentEvaluationTests",
+        "name": "testFunctionArgumentIsEvaluatedOnceAndUnusedScalarArgumentsStayEager",
+        "time": "0.037832861",
+        "events": []
+      },
+      {
+        "classname": "AxiomMathTests.ComponentEvaluationTests",
+        "name": "testComprehensionsAndFiniteSequencesUseLexicalBindersAndKeepExactValues",
+        "time": "0.072410853",
+        "events": []
+      },
+      {
+        "classname": "AxiomMathTests.ComponentEvaluationTests",
+        "name": "testBroadcastingKeepsOneBasedNestedAndEmptyListIdentity",
+        "time": "0.073303417",
+        "events": []
+      },
+      {
+        "classname": "AxiomMathTests.ComponentEvaluationTests",
+        "name": "testLiteralConditionsDoNotInspectUnreachableShapesOrUndefinedSymbols",
+        "time": "0.040901896",
+        "events": []
+      },
+      {
+        "classname": "AxiomMathTests.ComponentEvaluationTests",
+        "name": "testOneBasedSelectionFiltersSlicesAndSortingKeepRealSourceMembership",
+        "time": "0.036170644",
+        "events": []
+      },
+      {
+        "classname": "AxiomMathTests.ComponentEvaluationTests",
+        "name": "testOneUndefinedMemberDoesNotEraseAnIndependentValidMember",
+        "time": "0.043112515",
+        "events": []
+      },
+      {
+        "classname": "AxiomMathTests.ComponentEvaluationTests",
+        "name": "testPiecewiseStructuralUnionKeepsMissingPathsInsteadOfRenumbering",
+        "time": "0.044795662",
+        "events": []
+      },
+      {
+        "classname": "AxiomMathTests.ComponentEvaluationTests",
+        "name": "testStaticSpatialKindsRequireActualTypesAndKnownCoordinateDimensions",
+        "time": "0.034272615",
+        "events": []
+      },
+      {
+        "classname": "AxiomMathTests.ComponentEvaluationTests",
+        "name": "testPointBroadcastAndNativeDataArgumentMetadataUseTheSharedDispatcher",
+        "time": "0.04393621",
+        "events": []
+      },
+      {
+        "classname": "AxiomMathTests.ConditionalComponentShapeTests",
+        "name": "testCapturedListsAndUserFunctionBodiesAreInspectedWithoutExecutingCalls",
+        "time": "0.039058686",
+        "events": []
+      },
+      {
+        "classname": "AxiomMathTests.ConditionalComponentShapeTests",
+        "name": "testBooleanBuiltinShapeProofsRejectChangedFallbackBindings",
+        "time": "0.043221666",
+        "events": []
+      },
+      {
+        "classname": "AxiomMathTests.ComponentEvaluationTests",
+        "name": "testUserFunctionGlobalsDoNotCaptureCallerParametersAndWithIsSimultaneous",
+        "time": "0.045839229",
+        "events": []
+      },
+      {
+        "classname": "AxiomMathTests.ConditionalComponentShapeTests",
+        "name": "testCoordinateDependentControlSelectsBetweenTheSameNestedShape",
+        "time": "0.037925543",
+        "events": []
+      },
+      {
+        "classname": "AxiomMathTests.ConditionalComponentShapeTests",
+        "name": "testLiteralControlRetainsExtraDimensionsAndScalarSibling",
+        "time": "0.036906033",
+        "events": []
+      },
+      {
+        "classname": "AxiomMathTests.ConditionalComponentShapeTests",
+        "name": "testEmptyDimensionsDoNotEraseArityDomainsOrEagerFunctionArguments",
+        "time": "0.045208972",
+        "events": []
+      },
+      {
+        "classname": "AxiomMathTests.ConditionalComponentShapeTests",
+        "name": "testKnownPointLeavesAndReversedRaggedStructureRetainKindsAndPaths",
+        "time": "0.045193795",
+        "events": []
+      },
+      {
+        "classname": "AxiomMathTests.ConditionalComponentShapeTests",
+        "name": "testLogicalListsAndPiecewiseResultsKeepAdditionalPaths",
+        "time": "0.040014268",
+        "events": []
+      },
+      {
+        "classname": "AxiomMathTests.ConditionalComponentShapeTests",
+        "name": "testRequestedExtraLeafDoesNotEvaluateItsSiblingOrAnUnselectedBranch",
+        "time": "0.037416652",
+        "events": []
+      },
+      {
+        "classname": "AxiomMathTests.LazyListComponentTests",
+        "name": "testFormerExtraLiteralRankIsPlannedWithoutChangingSessionBudgets",
+        "time": "0.035939801",
+        "events": []
+      },
+      {
+        "classname": "AxiomMathTests.ConditionalComponentShapeTests",
+        "name": "testUnknownNativeRanksAndChangingKnownRanksRemainExplicit",
+        "time": "0.045954063",
+        "events": []
+      },
+      {
+        "classname": "AxiomMathTests.LazyListComponentTests",
+        "name": "testCallsDoNotReadAnIndependentGlobalFromAnUnselectedBranch",
+        "time": "0.047780388",
+        "events": []
+      },
+      {
+        "classname": "AxiomMathTests.LazyListComponentTests",
+        "name": "testGraphPlanningDoesNotInvokeNativeBranchesAndOneFrameCachesSharedCalls",
+        "time": "0.043800552",
+        "events": []
+      },
+      {
+        "classname": "AxiomMathTests.LazyListComponentTests",
+        "name": "testMaskedGraphComponentsChangeBranchesWithoutAStaleCache",
+        "time": "0.041546582",
+        "events": []
+      },
+      {
+        "classname": "AxiomMathTests.LazyListComponentTests",
+        "name": "testRequestedComponentsDoNotEvaluateAnUnreachableSiblingOrMissingBranch",
+        "time": "0.039867244",
+        "events": []
+      },
+      {
+        "classname": "AxiomMathTests.LazyListComponentTests",
+        "name": "testNestedEmptyAndMismatchedGraphControlsKeepTheirContracts",
+        "time": "0.046002756",
+        "events": []
+      },
+      {
+        "classname": "AxiomMathTests.LazyListComponentTests",
+        "name": "testScopedFunctionGlobalsStaySeparateFromCallerParameters",
+        "time": "0.047317736",
+        "events": []
+      },
+      {
+        "classname": "AxiomMathTests.LazyListComponentTests",
+        "name": "testSelectedRandomCallsRetainTheExistingComponentOrderRestriction",
+        "time": "0.044534571",
+        "events": []
+      },
+      {
+        "classname": "AxiomMathTests.LazyListControlTests",
+        "name": "testCancellationDuringADemandedCallbackDoesNotReturnPartialResults",
+        "time": "0.038490953",
+        "events": []
+      },
+      {
+        "classname": "AxiomMathTests.LazyListComponentTests",
+        "name": "testUserListParametersAndIndependentDataListsKeepTheirShapes",
+        "time": "0.050007238",
+        "events": []
+      },
+      {
+        "classname": "AxiomMathTests.LazyListControlTests",
+        "name": "testDemandedDimensionsAreStrictButUnusedShapesAreNotProbed",
+        "time": "0.044133278",
+        "events": []
+      },
+      {
+        "classname": "AxiomMathTests.LazyListControlTests",
+        "name": "testDemandedEmptyScalarCallsStillCheckArityWithoutProbingSkippedCalls",
+        "time": "0.051204953",
+        "events": []
+      },
+      {
+        "classname": "AxiomMathTests.LazyListControlTests",
+        "name": "testMaskedReciprocalsHavePerElementShortCircuitDomains",
+        "time": "0.045350943",
+        "events": []
+      },
+      {
+        "classname": "AxiomMathTests.LazyListControlTests",
+        "name": "testNativeBroadcastMetadataAndBuiltinOverridesKeepTheirActualContracts",
+        "time": "0.04903644",
+        "events": []
+      },
+      {
+        "classname": "AxiomMathTests.LazyListControlTests",
+        "name": "testNestedAndEmptyControlsRetainTheirShapesWithoutEvaluatingValues",
+        "time": "0.042485324",
+        "events": []
+      },
+      {
+        "classname": "AxiomMathTests.LazyListControlTests",
+        "name": "testOnlyBooleanConditionsAreAcceptedAndMissingBranchesStayErrors",
+        "time": "0.042214977",
+        "events": []
+      },
+      {
+        "classname": "AxiomMathTests.LazyListControlTests",
+        "name": "testOrdinaryFunctionArgumentsRemainEagerIncludingUnusedLists",
+        "time": "0.045609882",
+        "events": []
+      },
+      {
+        "classname": "AxiomMathTests.LazyListControlTests",
+        "name": "testPiecewiseFirstMatchAlsoMasksLaterConditions",
+        "time": "0.04010654",
+        "events": []
+      },
+      {
+        "classname": "AxiomMathTests.LazyListControlTests",
+        "name": "testOriginalListLogicalAndUserPiecewiseFailures",
+        "time": "0.040594667",
+        "events": []
+      },
+      {
+        "classname": "AxiomMathTests.LazyListControlTests",
+        "name": "testRandomCallsRetainOneSharedFrameAndOrdinal",
+        "time": "0.033668528",
+        "events": []
+      },
+      {
+        "classname": "AxiomMathTests.LazyListControlTests",
+        "name": "testScopedGlobalsAndCallerParametersDoNotLeakBetweenBranchesOrCalls",
+        "time": "0.030406913",
+        "events": []
+      },
+      {
+        "classname": "AxiomMathTests.LazyListControlTests",
+        "name": "testRecursiveListConditionsShareTheOriginalStepAndDepthLimits",
+        "time": "0.042859386",
+        "events": []
+      },
+      {
+        "classname": "AxiomMathTests.LazyListControlTests",
+        "name": "testScalarShortCircuitKeepsItsOriginalRankAndUnreachableSymbols",
+        "time": "0.044371084",
+        "events": []
+      },
+      {
+        "classname": "AxiomMathTests.LazyListControlTests",
+        "name": "testNativeScalarResultsAreCachedOnlyWhenDemanded",
+        "time": "0.142666173",
+        "events": []
+      },
+      {
+        "classname": "AxiomMathTests.NestedConditionalComponentShapeTests",
+        "name": "testNativeOverridesAndConflictingRanksDoNotBorrowAUserShape",
+        "time": "0.040986974",
+        "events": []
+      },
+      {
+        "classname": "AxiomMathTests.LazyListControlTests",
+        "name": "testWholeListReducersAreNotConvertedToFunctionWideBroadcasting",
+        "time": "0.048496784",
+        "events": []
+      },
+      {
+        "classname": "AxiomMathTests.NestedConditionalComponentShapeTests",
+        "name": "testDynamicNestedIfAndPiecewiseRetainTheSameResultAxes",
+        "time": "0.044318601",
+        "events": []
+      },
+      {
+        "classname": "AxiomMathTests.NestedConditionalComponentShapeTests",
+        "name": "testNestedComputedEmptyResultsRetainRequiredValidation",
+        "time": "0.041460618",
+        "events": []
+      },
+      {
+        "classname": "AxiomMathTests.NestedConditionalComponentShapeTests",
+        "name": "testNestedControlLeavesCallbacksAndSiblingsUnevaluatedUntilSelected",
+        "time": "0.041202762",
+        "events": []
+      },
+      {
+        "classname": "AxiomMathTests.NestedConditionalComponentShapeTests",
+        "name": "testNestedPointResultsRetainPointKinds",
+        "time": "0.041593453",
+        "events": []
+      },
+      {
+        "classname": "AxiomMathTests.NestedConditionalComponentShapeTests",
+        "name": "testNestedPiecewiseKeepsFirstMatchAndLaterConditionDomains",
+        "time": "0.042173654",
+        "events": []
+      },
+      {
+        "classname": "AxiomMathTests.NestedConditionalComponentShapeTests",
+        "name": "testNestedUserFunctionsAndShadowedBooleanBindingsKeepTheirScope",
+        "time": "0.039024914",
+        "events": []
+      }
+    ]
+  },
+  "swiftTesting": {
+    "path": "Tests-swift-testing.xml",
+    "bytes": 180,
+    "sha256": "fc6b9887bf17c2b573a278037343bbeb3a26ef5ffde4d91698a446f46c50bd94",
+    "executed": 0,
+    "countedAsPassingTests": false
+  },
+  "references": [
+    {
+      "name": "ListControl",
+      "cases": 32,
+      "cliPassed": 32,
+      "mcpPassed": 32,
+      "binaryDirectory": "/__w/Axiom/Axiom/.build/x86_64-unknown-linux-gnu/release",
+      "fixtureSHA256": "adca54557c8a5c2e19d9140d41ab452f1adca62d89ae34038bc551c3a0ffb2b7"
+    },
+    {
+      "name": "ConditionalShapes",
+      "cases": 7,
+      "cliPassed": 7,
+      "mcpPassed": 7,
+      "binaryDirectory": "/__w/Axiom/Axiom/.build/x86_64-unknown-linux-gnu/release",
+      "fixtureSHA256": "c01aed81cd42f2b85296cd7ec145031972620cb2aec8ccecf56c8816c811797f"
+    },
+    {
+      "name": "NestedShapes",
+      "cases": 6,
+      "cliPassed": 6,
+      "mcpPassed": 6,
+      "binaryDirectory": "/__w/Axiom/Axiom/.build/x86_64-unknown-linux-gnu/release",
+      "fixtureSHA256": "54f48b03149e58bc51b518044a9077b6f84d5c10ae16b1b98473309a93926640"
+    },
+    {
+      "name": "CollectionShapes",
+      "cases": 19,
+      "cliPassed": 19,
+      "mcpPassed": 19,
+      "binaryDirectory": "/__w/Axiom/Axiom/.build/x86_64-unknown-linux-gnu/release",
+      "fixtureSHA256": "66cb4d3a4ac2e9b61e22fa12612ddf96b4165d326a3261320e256353831d5400"
+    }
+  ],
+  "cliTotal": 64,
+  "mcpTotal": 64,
+  "productChecksPassed": true,
+  "originalCollector": {
+    "passed": false,
+    "issues": [
+      "Original selected XCTest identities changed",
+      "Actual XCTest identities differ from all 61 original methods"
+    ],
+    "sourceFile": "script/collect_component_release_evidence.py",
+    "diagnosis": "Line-anchored matching missed same-line @MainActor on the cancellation class and one cancellation method. Real XML has all 61 original identities. No product assertion failed; the original failed report remains unchanged."
+  },
+  "correctedCollector": {
+    "status": "Prepared; pure V8 matching finds all 61 intended identities and an independent SAX parse confirms the original XML. Python-only replay validation will be recorded separately; product tests are not rerun."
+  },
+  "scope": "Focused Linux optimizer/semantic verification only. No macOS run, native UI/physical acceptance or release-gate pass. The original 358 acceptance requirements remain.",
+  "parallelWork": "The later cloud d57ab1b2df1c984395716cb6538076c7f92b0072 has an equivalent direct leaf-pattern guard and additional CollectionShapeTests plus precision/linear reference options. Those additions were not run here and must be retained during main-thread integration."
+}
