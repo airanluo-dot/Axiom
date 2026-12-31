@@ -5,6 +5,23 @@
 三者的 Git 文件树均为 `03f11cc6a07414fb175982d533df81d812cbab76`。
 公开的 [Beta 1](../../Release-0.1.0-beta.1/README.md) 仍是 Build 79。
 
+## 合并后独立复验
+
+[主分支作业](https://github.com/airanluo-dot/Axiom/actions/runs/53042135230)已成功结束。
+初次没有获得 Mac 运行器，未执行产品。[补跑](https://github.com/airanluo-dot/Axiom/actions/runs/53042135230/job/164250242490)
+使用相同的 `321c309`。下表的每一项均在 PR 和 main 两次实际运行中取得一致结果。
+
+[main 结果](Main/Outcome.json) · [原件索引](Main/SourceIndex.json) ·
+[布局和 Finder](Main/HostedUI.json) · [文件重算](Main/FileReadback.json) ·
+[原始文档及截图](Main/NativeUISelection.zip) · [独立选择记录](Main/VerifiedSelection.json)
+
+两次原生运行各有 1,675 项 XCTest、137 项 Swift Testing。两次共享环境各有
+1,628 项 XCTest、75 项 Swift Testing。无失败、错误或跳过。
+两次 macOS 作业都验证了 DMG 和 ZIP、真实启动、78 套接口检查，以及
+移动后在断网条件下 CLI 和 MCP 各 560 项数学参考。
+[第二次只读回读](https://github.com/airanluo-dot/Axiom/actions/runs/53052977825)
+核对第二份大于 32 MiB 的原始文件和三份 XCTest 载荷，再对 144 份选中文件逐个复查。
+
 ## 关键结果
 
 [实际运行](https://github.com/airanluo-dot/Axiom/actions/runs/53033503537)

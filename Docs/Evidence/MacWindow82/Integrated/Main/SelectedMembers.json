@@ -1,0 +1,616 @@
+{
+  "original": {
+    "digest": "sha256:fe6832c1cbf916c5074e9b8865e541057210f0e7972dea1391e5ddc3d3145267",
+    "id": 18365542397,
+    "name": "Axiom-native-evidence-321c309bc895759cabbdd3b633520c6f2760d5fe",
+    "size_in_bytes": 33835219,
+    "workflow_run": {
+      "head_sha": "321c309bc895759cabbdd3b633520c6f2760d5fe",
+      "id": 53042135230
+    },
+    "fingerprint": "e109cf0bd3328bf1feffdb210577f3794fcec50249b795ea66714cb97b882482"
+  },
+  "sourceCommit": "321c309bc895759cabbdd3b633520c6f2760d5fe",
+  "files": {
+    "artifacts/native-finder-ui/00-unsaved-menu-accessibility.txt": {
+      "bytes": 11548,
+      "sha256": "45c3e86e46c1281ddd21d44da72a8952a989b171424c269bbf02554988055269"
+    },
+    "artifacts/native-finder-ui/00-unsaved-menu.png": {
+      "bytes": 126407,
+      "sha256": "ea85a55777428597a0aa56238c8f1ee828a6d7deeeb70ddfd503c51c8c2fad01"
+    },
+    "artifacts/native-finder-ui/01-setup-open-panel-accessibility.txt": {
+      "bytes": 91092,
+      "sha256": "b5db0d231f2ec5ee4d7c5d5558360afa800999869c7f261196b56d85f489f5aa"
+    },
+    "artifacts/native-finder-ui/01-setup-open-panel.png": {
+      "bytes": 95273,
+      "sha256": "fc231d2c99072e74172c2c19ff44fe154e36b19bc9a7d6471b1461b7f5872a39"
+    },
+    "artifacts/native-finder-ui/02-saved-reveal-menu-accessibility.txt": {
+      "bytes": 26153,
+      "sha256": "3a88e3e02533a10c4e83faf883d42c5395d53c0b76d6b7011cc3b480bcf997b0"
+    },
+    "artifacts/native-finder-ui/02-saved-reveal-menu.png": {
+      "bytes": 154552,
+      "sha256": "a5b6ef4a739be93fb06cc1eea375688a5220fd9ab035f4e11d4b2d3d9be9304c"
+    },
+    "artifacts/native-finder-ui/03-finder-selection-accessibility.txt": {
+      "bytes": 13612,
+      "sha256": "9451dc5b40c6e800da3137cecfdafbc43d159ce4ad0e427aec3028fb3d713ca0"
+    },
+    "artifacts/native-finder-ui/03-finder-selection.png": {
+      "bytes": 63977,
+      "sha256": "e57b87626a0de9f1836bdb5438d73ac069ca0dca3e527a15b8e9f9fe413b8dcf"
+    },
+    "artifacts/native-finder-ui/04-before-double-click-accessibility.txt": {
+      "bytes": 13612,
+      "sha256": "dfa14e1da86ca598e0d33074e0af8787f8f35a40d3a955bd117af3b2b0553a68"
+    },
+    "artifacts/native-finder-ui/04-before-double-click.png": {
+      "bytes": 63991,
+      "sha256": "cc74e090873eec8eae2485be83ba2694981eb3dcc17538b02ffb457ff5fd2a3c"
+    },
+    "artifacts/native-finder-ui/05-reopened-axiom-accessibility.txt": {
+      "bytes": 26533,
+      "sha256": "a68b628e7a96d2aafbee9638c8ef187fb1eb3b32428264e6fb7cc78747c62168"
+    },
+    "artifacts/native-finder-ui/05-reopened-axiom.png": {
+      "bytes": 134913,
+      "sha256": "947eac454150a91b889a34259bb40fe7946a3c19782118f4886a01eb078a0d23"
+    },
+    "artifacts/native-finder-ui/06-revealed-after-reopen-accessibility.txt": {
+      "bytes": 13612,
+      "sha256": "49b1fe6160df9240331f12cb38d0ffcdb24ce331b3f7c2ab1b1c4b98a40f9784"
+    },
+    "artifacts/native-finder-ui/06-revealed-after-reopen.png": {
+      "bytes": 63988,
+      "sha256": "fd95562d56026ef808487d88818105e2febf8565e10ba919ac869a1ab8d7e887"
+    },
+    "artifacts/native-finder-ui/Attachments/3195333E-4896-475C-9007-A9CFB5AE41F7.json": {
+      "bytes": 1293473,
+      "sha256": "9e4c616b84d6dad23e86992ad278fafed51376e4b231c7dd2b27b2a029e0f2ad"
+    },
+    "artifacts/native-finder-ui/Attachments/manifest.json": {
+      "bytes": 708,
+      "sha256": "929dc10fbac2c595a2bdec4ca7ff6711010d099e4345db4ac288976d9bd0000c"
+    },
+    "artifacts/native-finder-ui/FinderUIResults.json": {
+      "bytes": 55443,
+      "sha256": "cff557c3d497cda9bf2db7c75203ec922126166a5b20d9a8b7ecca2b069c5ca3"
+    },
+    "artifacts/native-finder-ui/InputBinding.json": {
+      "bytes": 8109,
+      "sha256": "befe0a0ebc48e2732fafd58bd5adb491c1ad306dd750d23c599d4b09b5775675"
+    },
+    "artifacts/native-finder-ui/NativeFinderUIResults.json": {
+      "bytes": 18659,
+      "sha256": "910469f9414093b7150e1f27812bfb9fbd50d7c97bcf6608ad544bd534dd4cce"
+    },
+    "artifacts/native-student-ui/00-empty-workspace-accessibility.txt": {
+      "bytes": 31058,
+      "sha256": "fd41ede31681b1479a045a0e505e8157b66f994b269b6e438dcf6a66f34cfac2"
+    },
+    "artifacts/native-student-ui/00-empty-workspace.png": {
+      "bytes": 161886,
+      "sha256": "43aeb1ee704670edd97837fd45493e8d1da9f823702525e1ff291529b0694b10"
+    },
+    "artifacts/native-student-ui/00-open-panel-accessibility.txt": {
+      "bytes": 28390,
+      "sha256": "3e24f302ed555c7257a4123030288812a9fc4e523b76403e13c986fe1fda60b2"
+    },
+    "artifacts/native-student-ui/01-entered-curves-and-intersections-accessibility.txt": {
+      "bytes": 46743,
+      "sha256": "b3bd8452f43a8e51c95bc2d876b57c37507ee4d7c1bd8fc3b7d2241589ff6588"
+    },
+    "artifacts/native-student-ui/01-entered-curves-and-intersections.png": {
+      "bytes": 196189,
+      "sha256": "7ea2941229ffc766041b3f6242524081e2aeb8d7cf9accb1c3e8e058832d1450"
+    },
+    "artifacts/native-student-ui/02-canvas-before-save.png": {
+      "bytes": 26643,
+      "sha256": "b436ae750d2a8f73580e2ce832f47a3df5abb5d55479e42bf1ea4095171f1b58"
+    },
+    "artifacts/native-student-ui/03-location-accessibility.txt": {
+      "bytes": 50809,
+      "sha256": "66a0a9d0672d318cf4261c5ae89489fe3b349ed418d66c786ed910437c45138f"
+    },
+    "artifacts/native-student-ui/03-location.png": {
+      "bytes": 223418,
+      "sha256": "d18f43927f4f5f5753b897c391d47fc70205bed5421f921048b59d6f47e0e820"
+    },
+    "artifacts/native-student-ui/03-system-save-panel-accessibility.txt": {
+      "bytes": 48677,
+      "sha256": "87f978864ccbd29ebdefd3e67dfb75c705535a852ac2c5dd81a5e1c8bf0b4857"
+    },
+    "artifacts/native-student-ui/03-system-save-panel.png": {
+      "bytes": 219054,
+      "sha256": "fd3bbf9dbe9cbfffde7a76ca12eca2f93e642b91567b768d73c9ff76603ccbad"
+    },
+    "artifacts/native-student-ui/04-location-accessibility.txt": {
+      "bytes": 75754,
+      "sha256": "9d53054413328350e644afcbb6533800d04311b2bc4da2c89dacae9ffee5a880"
+    },
+    "artifacts/native-student-ui/04-location.png": {
+      "bytes": 170554,
+      "sha256": "c294774fe78cecd2ce297157935562448b4c261e8663ac29786522f08038b7f9"
+    },
+    "artifacts/native-student-ui/04-system-open-panel-accessibility.txt": {
+      "bytes": 76163,
+      "sha256": "187467b25f5425a50b8a5a655e5d42e19919874370ed412b0344446718cf0858"
+    },
+    "artifacts/native-student-ui/04-system-open-panel.png": {
+      "bytes": 158345,
+      "sha256": "26a40cd916bf8495a7f45d067f3a278073a6afa613d26a11b4942184e66b4dfc"
+    },
+    "artifacts/native-student-ui/05-reopened-curves-and-intersections-accessibility.txt": {
+      "bytes": 47317,
+      "sha256": "d461fb14279578ac10dcc89b2388e678978e5ade0fd934209c0a298189bf86e6"
+    },
+    "artifacts/native-student-ui/05-reopened-curves-and-intersections.png": {
+      "bytes": 197365,
+      "sha256": "4af82c1d89d43f759480e7a65b6d7760baa3d8b0e6187345e5b38a20654929de"
+    },
+    "artifacts/native-student-ui/06-canvas-after-reopen.png": {
+      "bytes": 26643,
+      "sha256": "b436ae750d2a8f73580e2ce832f47a3df5abb5d55479e42bf1ea4095171f1b58"
+    },
+    "artifacts/native-student-ui/07-independent-window-after-redo-accessibility.txt": {
+      "bytes": 66052,
+      "sha256": "7b5cf7be555f867b31f8e656a48a5a8b7786a66a12b976a0e3f45f40d91856c7"
+    },
+    "artifacts/native-student-ui/07-independent-window-after-redo.png": {
+      "bytes": 169898,
+      "sha256": "7564517e2e9fb39fd3b74d901e621e13b1a1d5132b2a661f86d5ae0aa9a6a2b6"
+    },
+    "artifacts/native-student-ui/07-location-accessibility.txt": {
+      "bytes": 69697,
+      "sha256": "02fb9041896bbb8c637730bcfc4a610ca8831504633b16d996152b5ce86a5861"
+    },
+    "artifacts/native-student-ui/07-location.png": {
+      "bytes": 201274,
+      "sha256": "034ab423405a6598c414c631b279e8c372c0cbc3d66db73437a8039a6ef729c8"
+    },
+    "artifacts/native-student-ui/07-new-window-accessibility.txt": {
+      "bytes": 57571,
+      "sha256": "ce14ba715543d7b351373a0b47570a9f9c785bc69e48be3b6f8012a5f894be02"
+    },
+    "artifacts/native-student-ui/07-new-window.png": {
+      "bytes": 164143,
+      "sha256": "30f5aa2c4b4e0acff24c55ec94c5dfe072019d2b526d9659155c7bea9f0b4ba5"
+    },
+    "artifacts/native-student-ui/07-system-save-panel-accessibility.txt": {
+      "bytes": 67565,
+      "sha256": "fe5972d611ec223c595fddfe9b9328d8d0c6eeb32e0179a5f665b677f96ff3c9"
+    },
+    "artifacts/native-student-ui/07-system-save-panel.png": {
+      "bytes": 199390,
+      "sha256": "957c50db29eda4685c34cf117bd0831b327aaa2f2248efaec2e9ec23acf5fbc4"
+    },
+    "artifacts/native-student-ui/08-original-after-independent-window.png": {
+      "bytes": 26643,
+      "sha256": "b436ae750d2a8f73580e2ce832f47a3df5abb5d55479e42bf1ea4095171f1b58"
+    },
+    "artifacts/native-student-ui/09-point-before-drag-accessibility.txt": {
+      "bytes": 41010,
+      "sha256": "96b139e731b0e2b04670d95ba5c61593dc95a3cf642111e48a0039ad18a7af07"
+    },
+    "artifacts/native-student-ui/09-point-before-drag.png": {
+      "bytes": 162382,
+      "sha256": "dc9f878765cbe01633e4532222bd8bd300aaff9bf852993254af29cd9b8ea286"
+    },
+    "artifacts/native-student-ui/09-point-coordinate-selection-accessibility.txt": {
+      "bytes": 41010,
+      "sha256": "48b427764a8fa8c91e0240d579d484ddde3ef035a6a21250d788477f847ceec8"
+    },
+    "artifacts/native-student-ui/09-point-coordinate-selection.png": {
+      "bytes": 162382,
+      "sha256": "dc9f878765cbe01633e4532222bd8bd300aaff9bf852993254af29cd9b8ea286"
+    },
+    "artifacts/native-student-ui/10-point-after-drag-accessibility.txt": {
+      "bytes": 40062,
+      "sha256": "360d8031fd3b80ae54ac57dfafdb7f49404264e8e04ee2c3ab4512b11ab85f4d"
+    },
+    "artifacts/native-student-ui/10-point-after-drag.png": {
+      "bytes": 171137,
+      "sha256": "d9965e712d3f249bc97208ce81c2ca057308725102e7b264392b5261c6db4c8e"
+    },
+    "artifacts/native-student-ui/11-point-after-keyboard-accessibility.txt": {
+      "bytes": 40062,
+      "sha256": "a8909c22cc4295007a506aad4f6512f0de6a5a849f4e951b85d43a61e0d8ebe4"
+    },
+    "artifacts/native-student-ui/11-point-after-keyboard.png": {
+      "bytes": 171167,
+      "sha256": "1a3e0692304faae651d7cca8e03754316026120dcc5fb20a2dcd7a22ffb5ae25"
+    },
+    "artifacts/native-student-ui/12-point-after-redo-accessibility.txt": {
+      "bytes": 40062,
+      "sha256": "0de5d99d9ac1f47925214f49bc71d4eb974f47adfff83fa482dbd2f63d46c9c6"
+    },
+    "artifacts/native-student-ui/12-point-after-redo.png": {
+      "bytes": 171106,
+      "sha256": "507ae3aaf050df90dbe4dbaa9a60a43328e4960eb17aecc4aed79120ba5aefac"
+    },
+    "artifacts/native-student-ui/13-autosave-disabled-accessibility.txt": {
+      "bytes": 39824,
+      "sha256": "b0e064fd5eab7762c128cadba7b075762ee48174a3f1738d08ccd9ba0f1092dc"
+    },
+    "artifacts/native-student-ui/13-autosave-disabled.png": {
+      "bytes": 171327,
+      "sha256": "0881b6a7215d15a077a86e000bb363eb9e7b42eedf10d2855352a6b33cd02e42"
+    },
+    "artifacts/native-student-ui/13-autosave-initial-accessibility.txt": {
+      "bytes": 40360,
+      "sha256": "296b65d775afb96c27f0e99ed80eb65d6144b22a620907e13866ac8fd3907526"
+    },
+    "artifacts/native-student-ui/13-autosave-initial.png": {
+      "bytes": 172248,
+      "sha256": "9ca7d81d9e8414e5b29c3af7e43c6e73f25611070118b18fd49a3e0abd36c163"
+    },
+    "artifacts/native-student-ui/13-autosave-restored-accessibility.txt": {
+      "bytes": 40350,
+      "sha256": "46f6e8cc079e01b244972b35cdb62bd8c92175d1d55eebde5d62b008881b62a5"
+    },
+    "artifacts/native-student-ui/13-autosave-restored.png": {
+      "bytes": 172237,
+      "sha256": "e17dd6ce64dd51e46200929872f5f0e17e72109aa3a3badacfa554eeaf106c82"
+    },
+    "artifacts/native-student-ui/13-location-accessibility.txt": {
+      "bytes": 43954,
+      "sha256": "be040b81b85764d3cd3902657ce4134ef96831cd7fa795ab96cb1eb707f1c1a6"
+    },
+    "artifacts/native-student-ui/13-location.png": {
+      "bytes": 208522,
+      "sha256": "8673e8b09f24fdd122d95d96cb1e63588ffb959708ee6d81dac188065aa3bf27"
+    },
+    "artifacts/native-student-ui/13-system-save-panel-accessibility.txt": {
+      "bytes": 41822,
+      "sha256": "322fd8112bf032745aadbcd5ce7170a07041fbc283bcbb60129dc56b02dc0016"
+    },
+    "artifacts/native-student-ui/13-system-save-panel.png": {
+      "bytes": 205946,
+      "sha256": "4887fdaf0e59e5af42506137fd8c94353ab9c08455d00e836c5cdae2b0a04518"
+    },
+    "artifacts/native-student-ui/14-location-accessibility.txt": {
+      "bytes": 77225,
+      "sha256": "4fc93f1a2ab7ce38254e9ef00abe16452bc35703d9e0f1cd21474c8ae699866c"
+    },
+    "artifacts/native-student-ui/14-location.png": {
+      "bytes": 168977,
+      "sha256": "0f529bd362ad48a4906a228b013ff1353fdbd4c0a17c8248c973c9a10dce2a09"
+    },
+    "artifacts/native-student-ui/14-system-open-panel-accessibility.txt": {
+      "bytes": 77569,
+      "sha256": "a79e33be3c3dea8bfad84517d41322c14da44848210e6d23cc2c60edeecb5ae2"
+    },
+    "artifacts/native-student-ui/14-system-open-panel.png": {
+      "bytes": 160518,
+      "sha256": "6e4e8b9fbf99e6013c7b586d034bb92510fa5fbf4a5addb4ea8b943120817d0d"
+    },
+    "artifacts/native-student-ui/15-point-after-reopen-accessibility.txt": {
+      "bytes": 40535,
+      "sha256": "5a1502640fbd363c71dbef5676500e03e39bcbdd0c89d112c428504f90f55474"
+    },
+    "artifacts/native-student-ui/15-point-after-reopen.png": {
+      "bytes": 171797,
+      "sha256": "4cf0ba1f980b577bae37bfdc757df779a12f9003dd7bdd687ddc5b2445031374"
+    },
+    "artifacts/native-student-ui/Attachments/77D60C69-0676-4F64-8DC7-8F6B40619739.json": {
+      "bytes": 8269294,
+      "sha256": "e1f52b42461467d7afa8eb18113365d6f5db7aae1ae9ec33c7d0902bb8cedf14"
+    },
+    "artifacts/native-student-ui/Attachments/94147E80-CA13-4D86-8F7C-381D07BF1C9E.json": {
+      "bytes": 7748367,
+      "sha256": "0b6d3218ed1cc3b6a440d91bf51bae79c6cc84d5d2d9cec5905d44eedafc7e8a"
+    },
+    "artifacts/native-student-ui/Attachments/manifest.json": {
+      "bytes": 47656,
+      "sha256": "45050749070e035ee2b74f4d20e10353705ae0008eb41c5caecd6c411bb8946c"
+    },
+    "artifacts/native-student-ui/AutosaveResults.json": {
+      "bytes": 7173,
+      "sha256": "b748394a6945712c4879a3437b6e0e843c25bcf9af83b79ff98d9a8aac9edbad"
+    },
+    "artifacts/native-student-ui/Documents/ConfiguredStatisticalWorkflow.axiom": {
+      "bytes": 2038,
+      "sha256": "86b5723e2afbf8ba986fa8a64a59b0a626d16f76770ecac12f8758483ea7f72d"
+    },
+    "artifacts/native-student-ui/Documents/DraggedPoint.axiom": {
+      "bytes": 744,
+      "sha256": "e55a8141c41261467c0aeab1e7a717aca8a0ff5ea0239a57203b34fedf6f9e2d"
+    },
+    "artifacts/native-student-ui/Documents/IndependentWorkspace.axiom": {
+      "bytes": 986,
+      "sha256": "fa5d45b4bc1a5e8c32f00608c8f2fd35363ff23385b4b4dbbf7fc77ef4d88ad2"
+    },
+    "artifacts/native-student-ui/Documents/StatisticalWorkflow.axiom": {
+      "bytes": 1395,
+      "sha256": "11f8cffc9c727e794a53b2b2b168931ba2302e06ffa5408f29c89beea76ea69c"
+    },
+    "artifacts/native-student-ui/Documents/StudentWorkflow.axiom": {
+      "bytes": 1020,
+      "sha256": "722db8ec8f061c1712388a8f84527326fad286789d772853877dff5d3ecb8352"
+    },
+    "artifacts/native-student-ui/NativeStudentUIResults.json": {
+      "bytes": 23335,
+      "sha256": "c4117b884415fd44970fbe5058bbd4e01fda7a71d0ebc162c4cd1455011a8ad8"
+    },
+    "artifacts/native-student-ui/NativeTestEvidence.json": {
+      "bytes": 642223,
+      "sha256": "e94755180b81aec5f71c6db16aa87e124bd4f2cb5c1a7c446ed60b44bdef387b"
+    },
+    "artifacts/native-student-ui/PointCoordinateCopy.json": {
+      "bytes": 1127,
+      "sha256": "247f097667f00fb09a63f2dcb06322d861cc7a171fa8d14ab1e6dd534c7dac37"
+    },
+    "artifacts/native-student-ui/ReadbackResults.json": {
+      "bytes": 160195,
+      "sha256": "d3b57cb560b76514f3f08ed840bc6dbc5feb55c9a4c941da2b7cf645e3658fbc"
+    },
+    "artifacts/native-student-ui/StatisticalReadbackResults.json": {
+      "bytes": 190290,
+      "sha256": "9ee1c8c21bc09759d59e45bd4d136c3360789eba8007e21cc98436dee3de20a6"
+    },
+    "artifacts/native-student-ui/StatisticalSettingsUIResults.json": {
+      "bytes": 89270,
+      "sha256": "f5b96aeebd83f43284481ff47e3aa101b917a1b5bf31e73593ab4804df55cc37"
+    },
+    "artifacts/native-student-ui/StatisticalUIResults.json": {
+      "bytes": 39491,
+      "sha256": "04c15bf2d4b15c0e0ace63ccd079b2601169e3f169f277c2f66c4fcbebcd09f9"
+    },
+    "artifacts/native-student-ui/UIResults.json": {
+      "bytes": 25669,
+      "sha256": "7b22a2230b1587406e4775da292caf78e597389cba5a67b1375f38b98b3a4db2"
+    },
+    "artifacts/native-student-ui/settings07-location-accessibility.txt": {
+      "bytes": 48454,
+      "sha256": "115d107b292252475a8f845036524244bfe4eec6b333d01c12f4c54a53536144"
+    },
+    "artifacts/native-student-ui/settings07-location.png": {
+      "bytes": 217495,
+      "sha256": "97b3d6411e0d82dc18cf1a28a5d13cad5af5887f85fcc664201fa86c47d8e1db"
+    },
+    "artifacts/native-student-ui/settings07-save-as-menu-accessibility.txt": {
+      "bytes": 44541,
+      "sha256": "9a303200c06bcf8eb8d1d1bd4b1a4ca50c8f85ed1262c668ccac05e8eb9d29eb"
+    },
+    "artifacts/native-student-ui/settings07-save-as-menu.png": {
+      "bytes": 203233,
+      "sha256": "904d6bf7335199d502fba3d7b8010f8510d034f90f4378470624558dd3f212a5"
+    },
+    "artifacts/native-student-ui/settings07-system-save-panel-accessibility.txt": {
+      "bytes": 46322,
+      "sha256": "05a2e7b60a58fb1d23f16d8120488a1f28abb1c2a7170842bfdfc34adc90dfa3"
+    },
+    "artifacts/native-student-ui/settings07-system-save-panel.png": {
+      "bytes": 218199,
+      "sha256": "97231395e5d32280d14ab7fd92a4bb30455f2f62314b0b0c96f45a9722d894f2"
+    },
+    "artifacts/native-student-ui/settings08-histogram-accessibility.txt": {
+      "bytes": 44870,
+      "sha256": "57ea52635be3590514cd73ea9a0104319f9e94cc7bfed7f24ce3fe5dc98b9970"
+    },
+    "artifacts/native-student-ui/settings08-histogram.png": {
+      "bytes": 182435,
+      "sha256": "22e8b60447cf12a11083f500ef840c5b34d0e2f6b6316e19d6a1576102657fbe"
+    },
+    "artifacts/native-student-ui/settings09-dotplot-accessibility.txt": {
+      "bytes": 44701,
+      "sha256": "09a0cbc56f4298ed75d5ef9c6c5c7455e49cf7fa9e82964ca0f00160fc3434ae"
+    },
+    "artifacts/native-student-ui/settings09-dotplot.png": {
+      "bytes": 180223,
+      "sha256": "342d814c8b2ee3b3faffa615bf012f5425463d548103e3d557b24e7c3e609460"
+    },
+    "artifacts/native-student-ui/settings10-box-drafts-accessibility.txt": {
+      "bytes": 45717,
+      "sha256": "d7c0109551322476e0eeedbdf7f630c9a98e55feaed944eae9f7633e46273bbb"
+    },
+    "artifacts/native-student-ui/settings10-box-drafts.png": {
+      "bytes": 184384,
+      "sha256": "9f7998aeb2ad3487275af1841088d01f22acd0276e8b9c4d9a6e65832e9eee6d"
+    },
+    "artifacts/native-student-ui/settings11-applied-accessibility.txt": {
+      "bytes": 45382,
+      "sha256": "07afdbc3adcc3a863fe8f7bfb9749322e483c8a6494fa857c7d8786efed31bcb"
+    },
+    "artifacts/native-student-ui/settings11-applied.png": {
+      "bytes": 184859,
+      "sha256": "635c17c88ca36278f87e363d94a1b6bdf7a77cd010011d7dd0e057adf3283036"
+    },
+    "artifacts/native-student-ui/settings11-canvas-applied.png": {
+      "bytes": 15577,
+      "sha256": "fb6eb4363608c67c16413d5c06011086d57dad0b34791e9df2d71629f57d9c58"
+    },
+    "artifacts/native-student-ui/settings12-canvas-undo.png": {
+      "bytes": 15530,
+      "sha256": "fba9e7ee26b95fd2234bdbfccc97c394cb632ab281e564593203360722f06d4a"
+    },
+    "artifacts/native-student-ui/settings12-undo-accessibility.txt": {
+      "bytes": 45371,
+      "sha256": "5131735bcfcced80619ad36b9c22ce2b31c2604512e9a20ed76c96febd094471"
+    },
+    "artifacts/native-student-ui/settings12-undo.png": {
+      "bytes": 184948,
+      "sha256": "b35f315a1f63242b73b76852fd3df72cf5ed658f1d63d960487079a88ddf2ec1"
+    },
+    "artifacts/native-student-ui/settings13-canvas-redo.png": {
+      "bytes": 15569,
+      "sha256": "4b2b4fde0f74cf6d00ca0b8bd743e906dd68a7cc3370f0e7f0801fca81343447"
+    },
+    "artifacts/native-student-ui/settings13-redo-accessibility.txt": {
+      "bytes": 45382,
+      "sha256": "fa682b7cf0999e94bcbf863e355eb54ebc7c4a3cbddd825a4fed0d075568ea3a"
+    },
+    "artifacts/native-student-ui/settings13-redo.png": {
+      "bytes": 185284,
+      "sha256": "65ad5015e22a9bdb98414a08db5a7b7ee2eb589656740ef5f880b95b21ef96ea"
+    },
+    "artifacts/native-student-ui/settings14-location-accessibility.txt": {
+      "bytes": 78722,
+      "sha256": "5fc523d6069adcdb8faa17f6cc4507f58ce142eaef827b81a0c7106b87ee48c6"
+    },
+    "artifacts/native-student-ui/settings14-location.png": {
+      "bytes": 167961,
+      "sha256": "e00262e8c7bb6bcb9e177563896ffa836657b5800e0ed3800c0946ccce53260b"
+    },
+    "artifacts/native-student-ui/settings14-system-open-panel-accessibility.txt": {
+      "bytes": 79059,
+      "sha256": "d4c8fe32ec5b5fc1518e31d812fe068e4063d4f611c029d58ef6bceaef6b2262"
+    },
+    "artifacts/native-student-ui/settings14-system-open-panel.png": {
+      "bytes": 167986,
+      "sha256": "17b094e891ce84104bfb69641a4cbb275b78f70ae4bd14e92461d00fd28b20e5"
+    },
+    "artifacts/native-student-ui/settings15-canvas-reopened.png": {
+      "bytes": 15577,
+      "sha256": "fb6eb4363608c67c16413d5c06011086d57dad0b34791e9df2d71629f57d9c58"
+    },
+    "artifacts/native-student-ui/settings15-reopened-1-accessibility.txt": {
+      "bytes": 45993,
+      "sha256": "05cb9548dd455101d491b1cbe27825aaa17f01b5fccd8ae629385d90cf44670b"
+    },
+    "artifacts/native-student-ui/settings15-reopened-1.png": {
+      "bytes": 183542,
+      "sha256": "708a0a3a6bb08745b3e2d07d21d29d289d357bcc4d994cfe159fa637df77138b"
+    },
+    "artifacts/native-student-ui/settings15-reopened-2-accessibility.txt": {
+      "bytes": 44262,
+      "sha256": "d9f766a1e5cdfac86f55945710a34129911a38fe5812b0af1759987a86d09d96"
+    },
+    "artifacts/native-student-ui/settings15-reopened-2.png": {
+      "bytes": 180641,
+      "sha256": "85ad99f33c38b1131f298454b1ac419ee2a94327d289d321646fbe912c3c97ae"
+    },
+    "artifacts/native-student-ui/settings15-reopened-3-accessibility.txt": {
+      "bytes": 44943,
+      "sha256": "6ef5ae676d9cb30acfa5bc2161f80f0f6d7089436f864bf06da29681eaba77ac"
+    },
+    "artifacts/native-student-ui/settings15-reopened-3.png": {
+      "bytes": 185368,
+      "sha256": "4875e87c188527d0192b4b26ffc225103a6ba4e6bf61f20852e214d03ff49ae1"
+    },
+    "artifacts/native-student-ui/stat00-empty-workspace-accessibility.txt": {
+      "bytes": 32374,
+      "sha256": "cddfd9ee4f70764ec555aac8c98c5c0ccd9f2d3813f0f50991c84bb5209854eb"
+    },
+    "artifacts/native-student-ui/stat00-empty-workspace.png": {
+      "bytes": 162149,
+      "sha256": "7806340189cc684d7030bf2198965fc14db83a3aa85852cd52127492e3016396"
+    },
+    "artifacts/native-student-ui/stat01-input-1-accessibility.txt": {
+      "bytes": 42415,
+      "sha256": "24754d023f3a64c1e85f2cda0c25fc3e5d146bb11c7b697ccfc1b09af8181161"
+    },
+    "artifacts/native-student-ui/stat01-input-1.png": {
+      "bytes": 170959,
+      "sha256": "7c1bd3c2641c0321ce15d4a932b445bb236c231ae0e05c16acc6747a6c4944e8"
+    },
+    "artifacts/native-student-ui/stat01-input-2-accessibility.txt": {
+      "bytes": 42982,
+      "sha256": "5580ecd15f4e845eb66cdd373c1ba471b124428eeb8efd5d30c301d150b193d6"
+    },
+    "artifacts/native-student-ui/stat01-input-2.png": {
+      "bytes": 174656,
+      "sha256": "b87d5d7f5559772612e7d6bf0865704fa21009c789477ccc6f8f724306e8a910"
+    },
+    "artifacts/native-student-ui/stat01-input-3-accessibility.txt": {
+      "bytes": 44247,
+      "sha256": "59a2201b78a862365b3d9f4b7f4220fcda7a29e4225de841feba37c32f8c3b73"
+    },
+    "artifacts/native-student-ui/stat01-input-3.png": {
+      "bytes": 182791,
+      "sha256": "e02c0258a656b1a1e08e5c9e744f399b7c7064c058ed8816cc7625a03b02655f"
+    },
+    "artifacts/native-student-ui/stat02-canvas-before-save.png": {
+      "bytes": 15735,
+      "sha256": "0990ccca20dffbba900d0597b2e1fd0f3304d1d4b69519b7308a59088b11532b"
+    },
+    "artifacts/native-student-ui/stat03-location-accessibility.txt": {
+      "bytes": 48102,
+      "sha256": "5c5b74166903ed0fca408e174e89a9d652ed9e57a06727a9eb2e5f53123a79e6"
+    },
+    "artifacts/native-student-ui/stat03-location.png": {
+      "bytes": 216375,
+      "sha256": "b08492a5dda239edcd81bd4e0527014e9efdca807892f9296a24322b29a58825"
+    },
+    "artifacts/native-student-ui/stat03-system-save-panel-accessibility.txt": {
+      "bytes": 45970,
+      "sha256": "720b12e322a4244ac5456323cd8a391e4a2ee1c5c9efc25c6fb32cad546a19e1"
+    },
+    "artifacts/native-student-ui/stat03-system-save-panel.png": {
+      "bytes": 216578,
+      "sha256": "61baff91084d54f145c2a88a21cd63624ba3ca9b7d5c08df6a26f6f16fe1e451"
+    },
+    "artifacts/native-student-ui/stat04-location-accessibility.txt": {
+      "bytes": 77952,
+      "sha256": "246f59f52ad4c71d8aa65119c25ae85d69fdf9533b63a7232e760c283ccdfdb4"
+    },
+    "artifacts/native-student-ui/stat04-location.png": {
+      "bytes": 167398,
+      "sha256": "d6ddbff49e04de0c87d933dd00835ee7388fc913257d0b06f569080d286f6bbd"
+    },
+    "artifacts/native-student-ui/stat04-system-open-panel-accessibility.txt": {
+      "bytes": 78309,
+      "sha256": "f31a36e7ec4fa6e7ab801979edb50642608d551bca699cd9b292ded8e0ecd101"
+    },
+    "artifacts/native-student-ui/stat04-system-open-panel.png": {
+      "bytes": 164883,
+      "sha256": "1242c29713665cb6c7682b11e1dcc3d63cb4d34a5d9fa4323a2971024133bdda"
+    },
+    "artifacts/native-student-ui/stat05-reopened-1-accessibility.txt": {
+      "bytes": 45483,
+      "sha256": "f76c87e782c8dfc71d8d02846882283ab79e3bd42939bd261fb8ec6e78a4c529"
+    },
+    "artifacts/native-student-ui/stat05-reopened-1.png": {
+      "bytes": 181300,
+      "sha256": "2da92cb3b026112563813924d14cfe95d13bcb629e4db7c2f440070c61208706"
+    },
+    "artifacts/native-student-ui/stat05-reopened-2-accessibility.txt": {
+      "bytes": 43781,
+      "sha256": "7e65fe5fface50aae3ed157d8b9cdc23e806cd466808d7fb70ad6a03d38fb031"
+    },
+    "artifacts/native-student-ui/stat05-reopened-2.png": {
+      "bytes": 180090,
+      "sha256": "938b4159b498f2b13fcdeb4c9c72ac045d283c7a3ec3fe778144f283b8238631"
+    },
+    "artifacts/native-student-ui/stat05-reopened-3-accessibility.txt": {
+      "bytes": 44458,
+      "sha256": "496f9186833234dcc5ae8ccce6fee8a47df87dae4d8daf740a3138cbadbc1f6c"
+    },
+    "artifacts/native-student-ui/stat05-reopened-3.png": {
+      "bytes": 184228,
+      "sha256": "6000ea8b991acb75ebbfadd2ddcb31a02d080aeb879af095296600a51c6d5980"
+    },
+    "artifacts/native-student-ui/stat06-canvas-after-reopen.png": {
+      "bytes": 15735,
+      "sha256": "0990ccca20dffbba900d0597b2e1fd0f3304d1d4b69519b7308a59088b11532b"
+    }
+  },
+  "packets": [
+    {
+      "kind": "student",
+      "key": "attachmentLedger",
+      "sha256": "0b6d3218ed1cc3b6a440d91bf51bae79c6cc84d5d2d9cec5905d44eedafc7e8a",
+      "members": 55
+    },
+    {
+      "kind": "student",
+      "key": "statisticalAttachmentLedger",
+      "sha256": "e1f52b42461467d7afa8eb18113365d6f5db7aae1ae9ec33c7d0902bb8cedf14",
+      "members": 58
+    },
+    {
+      "kind": "finder",
+      "key": "attachmentLedger",
+      "sha256": "9e4c616b84d6dad23e86992ad278fafed51376e4b231c7dd2b27b2a029e0f2ad",
+      "members": 15
+    }
+  ],
+  "scope": "Byte-identical subset of original UI data. No product execution or modified screenshot.",
+  "verified": true,
+  "subsetSHA256": "5f74d9a086302ac35d971c517486be2e3a3a83f891af9854202da5257d769095",
+  "subsetBytes": 20457078
+}
