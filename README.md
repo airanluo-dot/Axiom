@@ -6,6 +6,17 @@ testing. See [GitHub Releases](https://github.com/airanluo-dot/Axiom/releases)
 for published binaries and [release checks](Docs/ReleaseValidation.md) for
 the artifact and signing policy. Use a copy of important work during testing.
 
+## 开始试用
+
+公理运行在搭载 Apple Silicon 的 macOS 27 电脑上。请先阅读
+[Beta 1 安装说明、签名状态和试用限制](Docs/ReleaseNotes/v0.1.0-beta.1.md)，
+在 [GitHub Releases](https://github.com/airanluo-dot/Axiom/releases) 查看可用的下载和校验文件。
+试用时请使用重要文档的副本。
+
+新建空白工作区，点击「试试抛物线与直线」。选中图线，在右侧查看两个交点。
+把 `y=x+2` 改为 `y=x+3` 观察变化，按 ⌘Z 撤销，再按 ⌘S 保存。
+[入门手册](Docs/OfflineGuide.md)也随应用一起安装。
+
 ## Build and run
 
 Use an Apple Silicon Mac, macOS 27 and Xcode 27:

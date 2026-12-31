@@ -1,5 +1,22 @@
 # Changelog
 
+## Axiom 0.1.0 Beta 1
+
+First public trial for Apple Silicon and macOS 27. The initial baseline includes
+offline exact and numerical mathematics, structured formula editing, 2D and
+3D graphing, geometric constructions, statistical plots, local document
+management, printed and handwritten formula suggestions with correction, and
+shared CLI and MCP interfaces. The app includes an editable graph example,
+offline guides and source schemas.
+
+See the [release notes](Docs/ReleaseNotes/v0.1.0-beta.1.md) for installation,
+signature status, supported workflows and trial limitations.
+
+## Internal development history
+
+The following entries describe individual engineering builds and the evidence
+available at the time. They were not separately published.
+
 ## Axiom 0.1.0 Beta 1 development (unreleased)
 
 - Keep inserted radicals distinct from custom function names, including
