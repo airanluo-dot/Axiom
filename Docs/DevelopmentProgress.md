@@ -1,5 +1,26 @@
 # Axiom development continuation
 
+## Native trace readout and keyboard focus on `codex/cloud-student-20261231`
+
+Parent `4aaaed67280b3b6b9634e51b6a226b6ca956bcad`. Pre-push fingerprint `3660e666069389bacdd74060e66eff3f638ce2aa78c4acdd8c9f9e9c438f72aa`.
+[Mac run for 92d1709](https://github.com/airanluo-dot/Axiom/actions/runs/52936835735) and [original evidence](Evidence/Cloud-Student-92d1709.zip)
+have archive SHA256 `cd5ce91601750d735a8f60422680edec5453b57b2bd6b29ac6cecb9f44bd77c8`.
+
+The 92d1709 native run failed before dragging. The pointer rendered the correct visible point and text, yet the Canvas was exposed as Other without a string value. The two equations and intersections, original document readback and second-window edits had already passed. The first two 532 × 354 canvases differ in 68 pixels confined to x=365…373, y=73…81. The new autosave sequence was absent from this source. All three display/editor methods, five audio/layout methods and twelve native format exchanges passed independently.
+
+The [source-specific readback](Evidence/Cloud-NativeRun-92d1709.json)
+matches all 31 UI attachments to the exported bytes. The
+[format archive](Evidence/Cloud-NativeFormat-92d1709.zip) matches the GitHub digest
+and all 104 retained data files. It contains 18 native inspections across 12 exchanges.
+The compiled inspector was explicitly excluded by the upload workflow.
+
+A non-hitting AppKit readout tracks the visible Canvas and exposes the current text, label, step navigation and applicable editing actions. It refreshes callbacks on document revisions. Pointer input focuses the canvas and empty locations clear stale coordinates. The unchanged hover assertion now also logs the actual AX properties. Keyboard tests require the blank area to clear before tracing. The focused suite now exercises the native accessibility view and actual SVG decoder too.
+
+Linux parsed the four arm64 macOS Swift sources, checked the Xcode target configuration and workflows, and passed 16 transport controls, 12 evidence checks, two archive checks and 21 autosave verifier controls. None of these executed the new Mac UI.
+Run `./script/package_app.sh debug`, then
+`python3 script/test_native_student_ui.py --app dist/Axiom.app --output artifacts/native-student-ui`
+on an authorized Apple Silicon Mac. Full physical and release acceptance remain pending.
+
 ## BoxFences66 on `codex/cloud-computation-20261231`, build 66
 
 Parent `853ab51b7a2a90b13eb42a682946430c751c3d9e`. The source fingerprint is

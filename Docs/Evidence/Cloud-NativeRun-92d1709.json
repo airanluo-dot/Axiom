@@ -1,0 +1,118 @@
+{
+  "sourceCommit": "92d1709695eb16faadb61fb6d9ad1d68a7c61653",
+  "sourceFingerprint": "c541ce3cca455825175c4c080ea1cd8dac783b8a90ff9b2ca75981607c5718b0",
+  "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52936835735",
+  "job": "https://github.com/airanluo-dot/Axiom/actions/runs/52936835735/job/163892972843",
+  "status": "failed",
+  "firstFailedAssertion": "WorkflowFailure(message: \"Pointer tracing did not report the actual original point\")",
+  "accessibility": [
+    "StaticText, 0x77eb867c00, {{222.0, 292.0}, {74.0, 15.0}}, value: 交互点  (1, 2), Disabled",
+    "StaticText, 0x77eb867ac0, {{222.0, 291.5}, {74.0, 15.0}}, value: 交互点  (1, 2)",
+    "Other, 0x77eb8657c0, {{212.0, 315.0}, {532.0, 393.0}}, identifier: 'workspace.plot2d.canvas', label: '二维数学图像，1 个图形分量'"
+  ],
+  "studentWorkflow": "passed",
+  "independentWindow": "passed",
+  "helperReadbackOriginal": true,
+  "pointDragExecuted": false,
+  "autosaveSuiteIncluded": false,
+  "originalCanvasPNGComparison": {
+    "size": [
+      532,
+      354
+    ],
+    "differingPixels": 68,
+    "differingBoundsInclusive": [
+      365,
+      73,
+      373,
+      81
+    ]
+  },
+  "attachmentLedger": {
+    "manifestSHA256": "6a7b517ecfdb58761a21c17875b6f240d4f6da14c75902c31bb1147517574d3d",
+    "filename": "387D29EA-1023-4649-AA9E-4FDEEE5916D9.json",
+    "sha256": "69dbb0cd37d1fd5d1c8f1f60c276daef55e21dc59a3595ab3fa71c4a1c829ad5",
+    "files": {
+      "00-empty-workspace-accessibility.txt": "7d054dd0b4d6435be5c0bf80ee1a0dfae36be9bc300f55c1426d69ea0e74d095",
+      "00-empty-workspace.png": "5d9343c18ef00aebc10c55812ef12770633741e53c72de00edcb716268ed718d",
+      "00-open-panel-accessibility.txt": "6301559f34c3e82eae0a7975b6af2ccfbd124f16b586819e86ed1cd9102b1c72",
+      "01-entered-curves-and-intersections-accessibility.txt": "260d75d89f07d85c59b75f1ca930ea17e3da4f1d750cc4bddfa64a988bcc470c",
+      "01-entered-curves-and-intersections.png": "b74ce47562de7b785abc25fce8f389e1fd422f07a29e5acc7ebf74100acec245",
+      "02-canvas-before-save.png": "ec5c3278beca20f77daaa40ad5dbc3f2cfdc5cff24d361d2bf7ddef8f5ac9e31",
+      "03-location-accessibility.txt": "3435f3b5e09d0dbbf63e10ba11d0203851d7561f810fae27bb430a8d91a4a0e6",
+      "03-location.png": "47ce3c98d3f1ecccd8e126762f8a487449dea6a820032da648d750f8e44f9c11",
+      "03-system-save-panel-accessibility.txt": "7ee1cd28532c87e06124de4f479728f41fdc73de25fa5ac1bdf9e383a028bcf7",
+      "03-system-save-panel.png": "5f2a3192fca8cc5a03e2348b7583a5286a8289b7fe435c21e4978b6b2a5b57d3",
+      "04-location-accessibility.txt": "8cfc13d1997767c9d2c9be82dde709e585e7fab1589d2ae2799a2609a816b512",
+      "04-location.png": "44033d1337c96abb398b3c614e51ffb8daaf447698ddd42485cf01882f0848f0",
+      "04-system-open-panel-accessibility.txt": "273ed21058eb7be76493110857fda4345d04ac56803685bfbc1c59f60eca0da4",
+      "04-system-open-panel.png": "9bf2337d26604c591d68305dd02c144d38befb3d5442ef48ea807ca3a8ec600d",
+      "05-reopened-curves-and-intersections-accessibility.txt": "2c702fcc77cf0189e5fe5c96e915e9d0de2d36497b1ac6663f1a2d8d5f862c0a",
+      "05-reopened-curves-and-intersections.png": "5ce8617a42440c7063e3435868082c0bf42628e93a736d1ae4dd17ea753a0e0f",
+      "06-canvas-after-reopen.png": "2f88c46ed4e8227be105e9a66ef198b4499585e263b6f58f54d6a0f210f09e8f",
+      "07-independent-window-after-redo-accessibility.txt": "c550b1780b15891835656b0a7ec68b5700bd8c6491ecfd2b81ef2c001e9f4db2",
+      "07-independent-window-after-redo.png": "e27857ac2db3c32542e2c5dbbed59ccced6e4609e2c0898958f96f477f316e08",
+      "07-location-accessibility.txt": "260d03d2cc796d0c3c2838cf919c24afe700e91f7705f3095ec1aadd592cb41f",
+      "07-location.png": "78194c4a2ffcc09d002ecea2365dfbdff5b604f507795fdd1d725abb153f12ee",
+      "07-new-window-accessibility.txt": "dd29c09801bc32029a9b36aef4200a9c030bf85cc38e8bd5091eb30c151922e8",
+      "07-new-window.png": "db242ca2684c60d9e45b0da4b661df46d079f43cd4a114880e51d9bc6fbf0c08",
+      "07-system-save-panel-accessibility.txt": "0e68cd32564761b964e2f35dd0433cef72fa7ae08d59fa682d3df734c891d647",
+      "07-system-save-panel.png": "24dfd476fe48540fecbad4fc4ba59e23dee182dced1718fcff4be33403901e66",
+      "08-original-after-independent-window.png": "9738a0371a1217fac720a256b51e970c47c2483294d4234a37eb64a905af7e16",
+      "99-final-ui-state-accessibility.txt": "890f4de11e4d762a5ddde2d48892401c52214b6ec20771853a65bc0f32868508",
+      "99-final-ui-state.png": "6c17ad21b83c1a9fb5e8d7d87fe7fb7fc56e5c3f403a8aa50e0222a20f4e863b",
+      "UIResults.json": "3e0d3b58438a9d7f3d6f3f5a8fbf0d9340e5f71677d3fbb4184917ff55becc49",
+      "failure-accessibility.txt": "1fdb768679584776274aadc72888c2eeaf4d2d6a089a47acc97ef8f5203bffca",
+      "failure.png": "ba6feefd54d6b105e5084f877619bf793526b919d7b4b9872a2f2c0dc6cd706b"
+    }
+  },
+  "audioAndLayout": {
+    "path": "tests.xml",
+    "sha256": "ab0888705b79b4eb094c80149275ade9bab4d35cf736805d31018984f40bd6b9",
+    "executed": 5,
+    "requiredMethods": {
+      "AxiomAppTests.NativeToneTests": [
+        "testActualRendererPreservesFrequencyGainAndStereoAtBothRangeEnds",
+        "testActualRendererUpdatesControlsAndProducesZeroAfterMute",
+        "testActualMixerRetainsIndependentRelativeGains",
+        "testActualRendererLimitsHeadroomAndRejectsExcessVoices",
+        "testToneLayoutUsesTheNativeTypesetterAndRejectsWrongAudioFormats"
+      ]
+    }
+  },
+  "sourceAndAppearance": {
+    "path": "tests-swift-testing.xml",
+    "sha256": "cfa6d54f799afcacf7305d0ae28e80f209acc9049fc975777620bd1e291f5c7a",
+    "executed": 3,
+    "requiredMethods": {
+      "AxiomAppTests": [
+        "sourceTextRetainsCaretAcrossRepaintDuringTypingAndAppliesActualRevisions()",
+        "sceneCameraAdjustsInertiaWithoutChangingTheDocumentPoseOrDisablingControls()",
+        "documentCardRendersOpaqueAtBothScalesWithReducedTransparency()"
+      ]
+    }
+  },
+  "nativeFormat": {
+    "original": "Docs/Evidence/Cloud-NativeFormat-92d1709.zip",
+    "digest": "sha256:c0af4f29ace1867897b9d580e6662633bde6adc92818313fdbf2f129fc86a6fd",
+    "verifiedFiles": 104,
+    "excludedByUpload": "Compiled inspector executable",
+    "passedExchanges": 12,
+    "nativeInspectorResults": 18,
+    "ids": [
+      "cli-to-mcp-asset-png-to-png",
+      "cli-to-mcp-asset-png-to-pdf",
+      "cli-to-mcp-asset-pdf-to-pdf",
+      "cli-to-mcp-graph-png",
+      "cli-to-mcp-graph-pdf",
+      "cli-to-mcp-pagination",
+      "mcp-to-cli-asset-png-to-png",
+      "mcp-to-cli-asset-png-to-pdf",
+      "mcp-to-cli-asset-pdf-to-pdf",
+      "mcp-to-cli-graph-png",
+      "mcp-to-cli-graph-pdf",
+      "mcp-to-cli-pagination"
+    ]
+  },
+  "physicalMacAcceptance": "pending"
+}

@@ -24,6 +24,7 @@ XCTESTS = {
 }
 SWIFT_TESTS = {
     'AxiomAppTests': [
+        'plotTracePublishesCoordinatesAndReplacesActionsWithTheLatestDocument()',
         'sourceTextRetainsCaretAcrossRepaintDuringTypingAndAppliesActualRevisions()',
         'sceneCameraAdjustsInertiaWithoutChangingTheDocumentPoseOrDisablingControls()',
         'documentCardRendersOpaqueAtBothScalesWithReducedTransparency()',

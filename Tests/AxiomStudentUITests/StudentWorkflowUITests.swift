@@ -291,6 +291,7 @@ final class StudentWorkflowUITests: XCTestCase {
         let start = canvas.coordinate(withNormalizedOffset: CGVector(dx: 0.55, dy: 0.4))
         let destination = canvas.coordinate(withNormalizedOffset: CGVector(dx: 0.65, dy: 0.3))
         start.hover()
+        print("Hover AX label=\(canvas.label), value=\(String(describing: canvas.value)), frame=\(canvas.frame)")
         try wait(canvas, predicate: "value == %@", argument: "交互点，x 等于 1，y 等于 2",
                  message: "Pointer tracing did not report the actual original point")
         try capture("09-point-before-drag", app: app, output: output)
@@ -580,6 +581,8 @@ final class StudentWorkflowUITests: XCTestCase {
         // Focus an empty visible canvas location, not an editor or a point
         // with a click action. The Right key then traces the real component.
         canvas.coordinate(withNormalizedOffset: CGVector(dx: 0.05, dy: 0.05)).click()
+        try wait(canvas, predicate: "value == %@", argument: "尚未选择追踪点",
+                 message: "The blank area retained a stale pointer trace before keyboard input")
         app.typeKey(.rightArrow, modifierFlags: [])
         try wait(canvas, predicate: "value BEGINSWITH %@", argument: "交互点，x 等于 ",
                  message: "Keyboard tracing did not publish accessible point coordinates")
