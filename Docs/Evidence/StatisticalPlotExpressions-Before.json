@@ -1,0 +1,2060 @@
+{
+  "schemaVersion": 1,
+  "startedAt": "2026-12-31T10:07:32.277943+00:00",
+  "sourceCommit": "f8742bea03ee228623ca337174ba34b6b6ca57cc",
+  "sourceFingerprint": "9fcc6592a18d1c6539d7a9b8087f89fca4653f3a69af3b72d22c10de2827cfeb",
+  "worktreeChanges": [],
+  "system": "Linux",
+  "architecture": "x86_64",
+  "baselineOnly": false,
+  "swiftWasRun": false,
+  "fixture": "Docs/ValidationCases/StatisticalPlotExpressions.json",
+  "entryPointSHA256": "f2c31c085aefc2341eba2ffb7268a51a2fa9d3210db1517b6ac31954ea1fd521",
+  "fixtureSHA256": "026d5f7e3361bb6807b864fbf3402156123ee852fe7c11cb79d8391c73dfc430",
+  "scriptSHA256": "388437fafbf26e068e2a4e22a5b91fb093792fe0b4795053e3ab1969b36ceee9",
+  "caseCount": 27,
+  "binarySHA256": {
+    "axiom": "2385fdb62c92e6c449957bca4bff84b593c09b5eec82047642500f8aa65151db",
+    "axiom-mcp": "7866edfffd24b986094d057b672e897332e0d24f49458aa61522d4576fdae839"
+  },
+  "adjacentResourceSHA256": {
+    "Axiom_AxiomDocument.resources/function-plugin.schema.json": "a72a2b298e8de0329c8be5a479232ad7c3ddf2e5e159c4a00813c6562c0d9b32",
+    "Axiom_AxiomDocument.resources/geometry.schema.json": "c2cf45e02d93dfedb2e75f195f3920d266a1c790f08ca8fc411d00fa0d5f6637",
+    "Axiom_AxiomDocument.resources/plot-series.schema.json": "5040c8f84a85dd6364a9231196b16bd4b7f4ae5d0926d39718cf5d80e0d3da0e",
+    "Axiom_AxiomDocument.resources/strokes.schema.json": "cea241c32454bcd975734b93ce1d9ecf42466382c6016609e05a3e881e21183f",
+    "Axiom_AxiomDocument.resources/workspace.schema.json": "0d081bb1ff3485c8fb3bf0e1c4a66ea18067a9e0a24504a2c6e85f8112d7f73d",
+    "Axiom_AxiomVersion.resources/Version.json": "828949348aab96e98cec5d68b306205b91d3a11aad9be4227abefe16e3aaada8"
+  },
+  "transcripts": {
+    "version": {
+      "command": [
+        "/__w/Axiom/Axiom/.build/x86_64-unknown-linux-gnu/debug/axiom",
+        "--version"
+      ],
+      "stdin": null,
+      "startedAt": "2026-12-31T10:07:32.411296+00:00",
+      "exitCode": 0,
+      "stdout": "{\"build\":\"66\",\"displayName\":\"Axiom 0.1.0 Beta 1\",\"version\":\"0.1.0-beta.1\"}\n",
+      "stderr": "",
+      "finishedAt": "2026-12-31T10:07:32.418571+00:00",
+      "elapsedMilliseconds": 7.271602000059829
+    },
+    "CLI": {
+      "command": [
+        "/__w/Axiom/Axiom/.build/x86_64-unknown-linux-gnu/debug/axiom",
+        "serve"
+      ],
+      "stdin": "{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"histogram([-3/2,-1/2,1/2,3/2])\"}}\n{\"operation\": \"plot2d\", \"arguments\": {\"expression\": \"histogram([-3/2,-1/2,1/2,3/2])\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"dotplot([6/5,11/10,6/5,8/5])\"}}\n{\"operation\": \"plot2d\", \"arguments\": {\"expression\": \"dotplot([6/5,11/10,6/5,8/5])\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"boxplot([0,1,2,3,4,5,100])\"}}\n{\"operation\": \"plot2d\", \"arguments\": {\"expression\": \"boxplot([0,1,2,3,4,5,100])\"}}\n{\"operation\": \"plot2d\", \"arguments\": {\"expression\": \"histogram([-3,-1,0,1,3],2)\"}}\n{\"operation\": \"plot2d\", \"arguments\": {\"expression\": \"dotplot([1.2,1.1,1.2,1.6],2)\"}}\n{\"operation\": \"plot2d\", \"arguments\": {\"expression\": \"histogram([1/2-1/10^30,1/2,1/2+1/10^30])\"}}\n{\"operation\": \"plot2d\", \"arguments\": {\"expression\": \"dotplot([1/2-1/10^30,1/2,1/2+1/10^30])\"}}\n{\"operation\": \"plot2d\", \"arguments\": {\"expression\": \"boxplot([0,0,0,0,1,1,5/2+1/10^30])\"}}\n{\"operation\": \"plot2d\", \"arguments\": {\"expression\": \"[histogram([0,1,1]),boxplot([1,2,3])]\"}}\n{\"operation\": \"plot2d\", \"arguments\": {\"expression\": \"histogram([0,1,2],[1,2])\"}}\n{\"operation\": \"plot2d\", \"arguments\": {\"expression\": \"histogram(L)\", \"document\": {\"schemaVersion\": 1, \"id\": \"7281C93B-1875-49C8-8647-58EE66820081\", \"revision\": \"7281C93B-1875-49C8-8647-58EE66820082\", \"title\": \"Statistical expression source\", \"mode\": \"learning\", \"blocks\": [{\"id\": \"7281C93B-1875-49C8-8647-58EE66820083\", \"kind\": \"expression\", \"source\": \"L=[0,1,1]\", \"enabled\": true, \"style\": {\"color\": \"#2563EB\", \"lineWidth\": 2, \"opacity\": 1}}], \"variables\": {}, \"settings\": {\"angleMode\": \"radians\", \"precision\": 15, \"xMin\": -10, \"xMax\": 10, \"yMin\": -10, \"yMax\": 10, \"zMin\": -10, \"zMax\": 10, \"showGrid\": true}}}}\n{\"operation\": \"plot2d\", \"arguments\": {\"expression\": \"H([0,1,1])\", \"functions\": [{\"name\": \"H\", \"parameters\": [\"L\"], \"expression\": \"histogram(L)\"}]}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"histogram([1,2,3])\", \"functions\": [{\"name\": \"histogram\", \"parameters\": [\"L\"], \"expression\": \"sum(L)\"}]}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"builtin(histogram,[1,2,3])\", \"functions\": [{\"name\": \"histogram\", \"parameters\": [\"L\"], \"expression\": \"sum(L)\"}]}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"if(false,histogram([1/0]),7)\"}}\n{\"operation\": \"plot2d\", \"arguments\": {\"expression\": \"if(true,histogram([0,1,1]),histogram([1/0]))\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"histogram([1,2],0)\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"dotplot([1,2],-1)\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"boxplot([])\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"histogram([[1,2],[3,4]])\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"boxplot(matrix([[1,2]]))\"}}\n{\"operation\": \"statistics\", \"arguments\": {\"op\": \"histogram\", \"data\": [-1.5, -0.5, 0.5, 1.5]}}\n{\"operation\": \"statistics\", \"arguments\": {\"op\": \"boxplot\", \"data\": [0, 1, 2, 3, 4, 5, 100]}}\n{\"operation\": \"plot2d\", \"arguments\": {\"expression\": \"y=x+2\", \"bounds\": {\"xMin\": -2, \"xMax\": 2, \"yMin\": -1, \"yMax\": 5}, \"samples\": 16}}\n",
+      "startedAt": "2026-12-31T10:07:32.418793+00:00",
+      "exitCode": 0,
+      "stdout": "{\"error\":{\"code\":\"unknown_function\",\"message\":\"Unknown function: histogram\"},\"ok\":false}\n{\"error\":{\"code\":\"unknown_function\",\"message\":\"Unknown function: histogram\"},\"ok\":false}\n{\"error\":{\"code\":\"unknown_function\",\"message\":\"Unknown function: dotplot\"},\"ok\":false}\n{\"error\":{\"code\":\"unknown_function\",\"message\":\"Unknown function: dotplot\"},\"ok\":false}\n{\"error\":{\"code\":\"unknown_function\",\"message\":\"Unknown function: boxplot\"},\"ok\":false}\n{\"error\":{\"code\":\"unknown_function\",\"message\":\"Unknown function: boxplot\"},\"ok\":false}\n{\"error\":{\"code\":\"unknown_function\",\"message\":\"Unknown function: histogram\"},\"ok\":false}\n{\"error\":{\"code\":\"unknown_function\",\"message\":\"Unknown function: dotplot\"},\"ok\":false}\n{\"error\":{\"code\":\"unknown_function\",\"message\":\"Unknown function: histogram\"},\"ok\":false}\n{\"error\":{\"code\":\"unknown_function\",\"message\":\"Unknown function: dotplot\"},\"ok\":false}\n{\"error\":{\"code\":\"unknown_function\",\"message\":\"Unknown function: boxplot\"},\"ok\":false}\n{\"error\":{\"code\":\"unknown_function\",\"message\":\"Unknown function: histogram\"},\"ok\":false}\n{\"error\":{\"code\":\"unknown_function\",\"message\":\"Unknown function: histogram\"},\"ok\":false}\n{\"error\":{\"code\":\"operation_error\",\"message\":\"The operation could not be completed. The data is missing.\"},\"ok\":false}\n{\"error\":{\"code\":\"unknown_function\",\"message\":\"Unknown function: histogram\"},\"ok\":false}\n{\"ok\":true,\"result\":{\"exact\":true,\"text\":\"6\",\"value\":{\"exact\":{\"_0\":{\"denominator\":\"1\",\"numerator\":\"6\"}}}}}\n{\"error\":{\"code\":\"unknown_function\",\"message\":\"Unknown function: histogram\"},\"ok\":false}\n{\"ok\":true,\"result\":{\"exact\":true,\"text\":\"7\",\"value\":{\"exact\":{\"_0\":{\"denominator\":\"1\",\"numerator\":\"7\"}}}}}\n{\"error\":{\"code\":\"unknown_function\",\"message\":\"Unknown function: histogram\"},\"ok\":false}\n{\"error\":{\"code\":\"unknown_function\",\"message\":\"Unknown function: histogram\"},\"ok\":false}\n{\"error\":{\"code\":\"unknown_function\",\"message\":\"Unknown function: dotplot\"},\"ok\":false}\n{\"error\":{\"code\":\"unknown_function\",\"message\":\"Unknown function: boxplot\"},\"ok\":false}\n{\"error\":{\"code\":\"unknown_function\",\"message\":\"Unknown function: histogram\"},\"ok\":false}\n{\"error\":{\"code\":\"unknown_function\",\"message\":\"Unknown function: boxplot\"},\"ok\":false}\n{\"ok\":true,\"result\":{\"alignment\":\"center\",\"binWidth\":1,\"bins\":[{\"center\":-1,\"count\":1,\"density\":0.25,\"height\":1,\"lower\":-1.5,\"relativeFrequency\":0.25,\"upper\":-0.5},{\"center\":0,\"count\":1,\"density\":0.25,\"height\":1,\"lower\":-0.5,\"relativeFrequency\":0.25,\"upper\":0.5},{\"center\":1,\"count\":1,\"density\":0.25,\"height\":1,\"lower\":0.5,\"relativeFrequency\":0.25,\"upper\":1.5},{\"center\":2,\"count\":1,\"density\":0.25,\"height\":1,\"lower\":1.5,\"relativeFrequency\":0.25,\"upper\":2.5}],\"boundaryRule\":\"[lower, upper); a value on a shared edge belongs to the bin on the right\",\"sampleCount\":4,\"scale\":\"count\"}}\n{\"ok\":true,\"result\":{\"boxHeight\":1,\"excludeOutliers\":true,\"firstQuartile\":1,\"identifiedOutlierCount\":1,\"lowerWhisker\":0,\"maximum\":100,\"median\":3,\"minimum\":0,\"outliers\":[100],\"quartileMethod\":\"Moore\u2013McCabe; medians of halves, excluding an odd-length sample's median\",\"sampleCount\":7,\"thirdQuartile\":5,\"upperWhisker\":5,\"verticalOffset\":1}}\n{\"ok\":true,\"result\":{\"bounds\":{\"xMax\":2,\"xMin\":-2,\"yMax\":5,\"yMin\":-1},\"curve\":{\"evaluationCount\":65,\"segments\":[[{\"x\":-2,\"y\":0},{\"x\":-1.75,\"y\":0.25},{\"x\":-1.5,\"y\":0.5},{\"x\":-1.25,\"y\":0.75},{\"x\":-1,\"y\":1},{\"x\":-0.75,\"y\":1.25},{\"x\":-0.5,\"y\":1.5},{\"x\":-0.25,\"y\":1.75},{\"x\":0,\"y\":2},{\"x\":0.25,\"y\":2.25},{\"x\":0.5,\"y\":2.5},{\"x\":0.75,\"y\":2.75},{\"x\":1,\"y\":3},{\"x\":1.25,\"y\":3.25},{\"x\":1.5,\"y\":3.5},{\"x\":1.75,\"y\":3.75},{\"x\":2,\"y\":4}]],\"warnings\":[\"Finite adaptive samples cannot prove continuity or resolve all narrow features.\"]},\"kind\":\"curve\"}}\n",
+      "stderr": "",
+      "finishedAt": "2026-12-31T10:07:32.490414+00:00",
+      "elapsedMilliseconds": 71.62571599997136
+    },
+    "MCP": {
+      "command": [
+        "/__w/Axiom/Axiom/.build/x86_64-unknown-linux-gnu/debug/axiom-mcp"
+      ],
+      "stdin": "{\"jsonrpc\": \"2.0\", \"id\": \"initialize\", \"method\": \"initialize\", \"params\": {\"protocolVersion\": \"2025-11-25\", \"capabilities\": {}, \"clientInfo\": {\"name\": \"axiom-factor-reference\", \"version\": \"1\"}}}\n{\"jsonrpc\": \"2.0\", \"method\": \"notifications/initialized\"}\n{\"jsonrpc\": \"2.0\", \"id\": \"histogram-descriptor\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"histogram([-3/2,-1/2,1/2,3/2])\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"histogram-auto-plot\", \"method\": \"tools/call\", \"params\": {\"name\": \"plot2d\", \"arguments\": {\"expression\": \"histogram([-3/2,-1/2,1/2,3/2])\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"dotplot-descriptor\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"dotplot([6/5,11/10,6/5,8/5])\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"dotplot-auto-plot\", \"method\": \"tools/call\", \"params\": {\"name\": \"plot2d\", \"arguments\": {\"expression\": \"dotplot([6/5,11/10,6/5,8/5])\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"boxplot-descriptor\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"boxplot([0,1,2,3,4,5,100])\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"boxplot-auto-plot\", \"method\": \"tools/call\", \"params\": {\"name\": \"plot2d\", \"arguments\": {\"expression\": \"boxplot([0,1,2,3,4,5,100])\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"histogram-explicit-width\", \"method\": \"tools/call\", \"params\": {\"name\": \"plot2d\", \"arguments\": {\"expression\": \"histogram([-3,-1,0,1,3],2)\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"dotplot-explicit-width\", \"method\": \"tools/call\", \"params\": {\"name\": \"plot2d\", \"arguments\": {\"expression\": \"dotplot([1.2,1.1,1.2,1.6],2)\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"histogram-exact-edge\", \"method\": \"tools/call\", \"params\": {\"name\": \"plot2d\", \"arguments\": {\"expression\": \"histogram([1/2-1/10^30,1/2,1/2+1/10^30])\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"dotplot-exact-edge\", \"method\": \"tools/call\", \"params\": {\"name\": \"plot2d\", \"arguments\": {\"expression\": \"dotplot([1/2-1/10^30,1/2,1/2+1/10^30])\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"boxplot-exact-fence\", \"method\": \"tools/call\", \"params\": {\"name\": \"plot2d\", \"arguments\": {\"expression\": \"boxplot([0,0,0,0,1,1,5/2+1/10^30])\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"list-of-plots\", \"method\": \"tools/call\", \"params\": {\"name\": \"plot2d\", \"arguments\": {\"expression\": \"[histogram([0,1,1]),boxplot([1,2,3])]\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"width-list-broadcast\", \"method\": \"tools/call\", \"params\": {\"name\": \"plot2d\", \"arguments\": {\"expression\": \"histogram([0,1,2],[1,2])\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"document-list-binding\", \"method\": \"tools/call\", \"params\": {\"name\": \"plot2d\", \"arguments\": {\"expression\": \"histogram(L)\", \"document\": {\"schemaVersion\": 1, \"id\": \"7281C93B-1875-49C8-8647-58EE66820081\", \"revision\": \"7281C93B-1875-49C8-8647-58EE66820082\", \"title\": \"Statistical expression source\", \"mode\": \"learning\", \"blocks\": [{\"id\": \"7281C93B-1875-49C8-8647-58EE66820083\", \"kind\": \"expression\", \"source\": \"L=[0,1,1]\", \"enabled\": true, \"style\": {\"color\": \"#2563EB\", \"lineWidth\": 2, \"opacity\": 1}}], \"variables\": {}, \"settings\": {\"angleMode\": \"radians\", \"precision\": 15, \"xMin\": -10, \"xMax\": 10, \"yMin\": -10, \"yMax\": 10, \"zMin\": -10, \"zMax\": 10, \"showGrid\": true}}}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"user-function-plot-wrapper\", \"method\": \"tools/call\", \"params\": {\"name\": \"plot2d\", \"arguments\": {\"expression\": \"H([0,1,1])\", \"functions\": [{\"name\": \"H\", \"parameters\": [\"L\"], \"expression\": \"histogram(L)\"}]}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"user-function-override\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"histogram([1,2,3])\", \"functions\": [{\"name\": \"histogram\", \"parameters\": [\"L\"], \"expression\": \"sum(L)\"}]}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"explicit-builtin-bypasses-override\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"builtin(histogram,[1,2,3])\", \"functions\": [{\"name\": \"histogram\", \"parameters\": [\"L\"], \"expression\": \"sum(L)\"}]}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"unselected-plot-does-not-evaluate\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"if(false,histogram([1/0]),7)\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"selected-plot-keeps-lazy-branch\", \"method\": \"tools/call\", \"params\": {\"name\": \"plot2d\", \"arguments\": {\"expression\": \"if(true,histogram([0,1,1]),histogram([1/0]))\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"zero-width\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"histogram([1,2],0)\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"negative-width\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"dotplot([1,2],-1)\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"empty-data\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"boxplot([])\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"nested-data\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"histogram([[1,2],[3,4]])\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"matrix-data\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"boxplot(matrix([[1,2]]))\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"existing-histogram-control\", \"method\": \"tools/call\", \"params\": {\"name\": \"statistics\", \"arguments\": {\"op\": \"histogram\", \"data\": [-1.5, -0.5, 0.5, 1.5]}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"existing-boxplot-control\", \"method\": \"tools/call\", \"params\": {\"name\": \"statistics\", \"arguments\": {\"op\": \"boxplot\", \"data\": [0, 1, 2, 3, 4, 5, 100]}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"ordinary-curve-control\", \"method\": \"tools/call\", \"params\": {\"name\": \"plot2d\", \"arguments\": {\"expression\": \"y=x+2\", \"bounds\": {\"xMin\": -2, \"xMax\": 2, \"yMin\": -1, \"yMax\": 5}, \"samples\": 16}}}\n",
+      "startedAt": "2026-12-31T10:07:32.490651+00:00",
+      "exitCode": 0,
+      "stdout": "{\"id\":\"initialize\",\"jsonrpc\":\"2.0\",\"result\":{\"capabilities\":{\"tools\":{\"listChanged\":false}},\"instructions\":\"Offline math and editable documents through Axiom's shared engine. Inspect convergence, residuals, domains and diagnostics. Rendered images are not editable documents. Existing file saves require revision preconditions. Recognition results require review before calculation.\",\"protocolVersion\":\"2025-11-25\",\"serverInfo\":{\"name\":\"axiom-mcp\",\"title\":\"Axiom\",\"version\":\"0.1.0-beta.1\"}}}\n{\"id\":\"dotplot-descriptor\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"unknown_function\\\",\\\"message\\\":\\\"Unknown function: dotplot\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"unknown_function\",\"message\":\"Unknown function: dotplot\"}}}}\n{\"id\":\"histogram-descriptor\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"unknown_function\\\",\\\"message\\\":\\\"Unknown function: histogram\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"unknown_function\",\"message\":\"Unknown function: histogram\"}}}}\n{\"id\":\"histogram-auto-plot\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"unknown_function\\\",\\\"message\\\":\\\"Unknown function: histogram\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"unknown_function\",\"message\":\"Unknown function: histogram\"}}}}\n{\"id\":\"dotplot-auto-plot\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"unknown_function\\\",\\\"message\\\":\\\"Unknown function: dotplot\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"unknown_function\",\"message\":\"Unknown function: dotplot\"}}}}\n{\"id\":\"boxplot-descriptor\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"unknown_function\\\",\\\"message\\\":\\\"Unknown function: boxplot\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"unknown_function\",\"message\":\"Unknown function: boxplot\"}}}}\n{\"id\":\"boxplot-auto-plot\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"unknown_function\\\",\\\"message\\\":\\\"Unknown function: boxplot\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"unknown_function\",\"message\":\"Unknown function: boxplot\"}}}}\n{\"id\":\"histogram-explicit-width\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"unknown_function\\\",\\\"message\\\":\\\"Unknown function: histogram\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"unknown_function\",\"message\":\"Unknown function: histogram\"}}}}\n{\"id\":\"dotplot-explicit-width\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"unknown_function\\\",\\\"message\\\":\\\"Unknown function: dotplot\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"unknown_function\",\"message\":\"Unknown function: dotplot\"}}}}\n{\"id\":\"histogram-exact-edge\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"unknown_function\\\",\\\"message\\\":\\\"Unknown function: histogram\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"unknown_function\",\"message\":\"Unknown function: histogram\"}}}}\n{\"id\":\"dotplot-exact-edge\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"unknown_function\\\",\\\"message\\\":\\\"Unknown function: dotplot\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"unknown_function\",\"message\":\"Unknown function: dotplot\"}}}}\n{\"id\":\"document-list-binding\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"operation_error\\\",\\\"message\\\":\\\"The operation could not be completed. The data is missing.\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"operation_error\",\"message\":\"The operation could not be completed. The data is missing.\"}}}}\n{\"id\":\"boxplot-exact-fence\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"unknown_function\\\",\\\"message\\\":\\\"Unknown function: boxplot\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"unknown_function\",\"message\":\"Unknown function: boxplot\"}}}}\n{\"id\":\"width-list-broadcast\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"unknown_function\\\",\\\"message\\\":\\\"Unknown function: histogram\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"unknown_function\",\"message\":\"Unknown function: histogram\"}}}}\n{\"id\":\"list-of-plots\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"unknown_function\\\",\\\"message\\\":\\\"Unknown function: histogram\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"unknown_function\",\"message\":\"Unknown function: histogram\"}}}}\n{\"id\":\"user-function-plot-wrapper\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"unknown_function\\\",\\\"message\\\":\\\"Unknown function: histogram\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"unknown_function\",\"message\":\"Unknown function: histogram\"}}}}\n{\"id\":\"explicit-builtin-bypasses-override\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"unknown_function\\\",\\\"message\\\":\\\"Unknown function: histogram\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"unknown_function\",\"message\":\"Unknown function: histogram\"}}}}\n{\"id\":\"unselected-plot-does-not-evaluate\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"exact\\\":true,\\\"text\\\":\\\"7\\\",\\\"value\\\":{\\\"exact\\\":{\\\"_0\\\":{\\\"denominator\\\":\\\"1\\\",\\\"numerator\\\":\\\"7\\\"}}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"exact\":true,\"text\":\"7\",\"value\":{\"exact\":{\"_0\":{\"denominator\":\"1\",\"numerator\":\"7\"}}}}}}\n{\"id\":\"user-function-override\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"exact\\\":true,\\\"text\\\":\\\"6\\\",\\\"value\\\":{\\\"exact\\\":{\\\"_0\\\":{\\\"denominator\\\":\\\"1\\\",\\\"numerator\\\":\\\"6\\\"}}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"exact\":true,\"text\":\"6\",\"value\":{\"exact\":{\"_0\":{\"denominator\":\"1\",\"numerator\":\"6\"}}}}}}\n{\"id\":\"empty-data\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"unknown_function\\\",\\\"message\\\":\\\"Unknown function: boxplot\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"unknown_function\",\"message\":\"Unknown function: boxplot\"}}}}\n{\"id\":\"zero-width\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"unknown_function\\\",\\\"message\\\":\\\"Unknown function: histogram\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"unknown_function\",\"message\":\"Unknown function: histogram\"}}}}\n{\"id\":\"negative-width\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"unknown_function\\\",\\\"message\\\":\\\"Unknown function: dotplot\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"unknown_function\",\"message\":\"Unknown function: dotplot\"}}}}\n{\"id\":\"selected-plot-keeps-lazy-branch\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"unknown_function\\\",\\\"message\\\":\\\"Unknown function: histogram\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"unknown_function\",\"message\":\"Unknown function: histogram\"}}}}\n{\"id\":\"existing-histogram-control\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"alignment\\\":\\\"center\\\",\\\"binWidth\\\":1,\\\"bins\\\":[{\\\"center\\\":-1,\\\"count\\\":1,\\\"density\\\":0.25,\\\"height\\\":1,\\\"lower\\\":-1.5,\\\"relativeFrequency\\\":0.25,\\\"upper\\\":-0.5},{\\\"center\\\":0,\\\"count\\\":1,\\\"density\\\":0.25,\\\"height\\\":1,\\\"lower\\\":-0.5,\\\"relativeFrequency\\\":0.25,\\\"upper\\\":0.5},{\\\"center\\\":1,\\\"count\\\":1,\\\"density\\\":0.25,\\\"height\\\":1,\\\"lower\\\":0.5,\\\"relativeFrequency\\\":0.25,\\\"upper\\\":1.5},{\\\"center\\\":2,\\\"count\\\":1,\\\"density\\\":0.25,\\\"height\\\":1,\\\"lower\\\":1.5,\\\"relativeFrequency\\\":0.25,\\\"upper\\\":2.5}],\\\"boundaryRule\\\":\\\"[lower, upper); a value on a shared edge belongs to the bin on the right\\\",\\\"sampleCount\\\":4,\\\"scale\\\":\\\"count\\\"}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"alignment\":\"center\",\"binWidth\":1,\"bins\":[{\"center\":-1,\"count\":1,\"density\":0.25,\"height\":1,\"lower\":-1.5,\"relativeFrequency\":0.25,\"upper\":-0.5},{\"center\":0,\"count\":1,\"density\":0.25,\"height\":1,\"lower\":-0.5,\"relativeFrequency\":0.25,\"upper\":0.5},{\"center\":1,\"count\":1,\"density\":0.25,\"height\":1,\"lower\":0.5,\"relativeFrequency\":0.25,\"upper\":1.5},{\"center\":2,\"count\":1,\"density\":0.25,\"height\":1,\"lower\":1.5,\"relativeFrequency\":0.25,\"upper\":2.5}],\"boundaryRule\":\"[lower, upper); a value on a shared edge belongs to the bin on the right\",\"sampleCount\":4,\"scale\":\"count\"}}}\n{\"id\":\"existing-boxplot-control\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"boxHeight\\\":1,\\\"excludeOutliers\\\":true,\\\"firstQuartile\\\":1,\\\"identifiedOutlierCount\\\":1,\\\"lowerWhisker\\\":0,\\\"maximum\\\":100,\\\"median\\\":3,\\\"minimum\\\":0,\\\"outliers\\\":[100],\\\"quartileMethod\\\":\\\"Moore\u2013McCabe; medians of halves, excluding an odd-length sample's median\\\",\\\"sampleCount\\\":7,\\\"thirdQuartile\\\":5,\\\"upperWhisker\\\":5,\\\"verticalOffset\\\":1}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"boxHeight\":1,\"excludeOutliers\":true,\"firstQuartile\":1,\"identifiedOutlierCount\":1,\"lowerWhisker\":0,\"maximum\":100,\"median\":3,\"minimum\":0,\"outliers\":[100],\"quartileMethod\":\"Moore\u2013McCabe; medians of halves, excluding an odd-length sample's median\",\"sampleCount\":7,\"thirdQuartile\":5,\"upperWhisker\":5,\"verticalOffset\":1}}}\n{\"id\":\"nested-data\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"unknown_function\\\",\\\"message\\\":\\\"Unknown function: histogram\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"unknown_function\",\"message\":\"Unknown function: histogram\"}}}}\n{\"id\":\"matrix-data\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"unknown_function\\\",\\\"message\\\":\\\"Unknown function: boxplot\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"unknown_function\",\"message\":\"Unknown function: boxplot\"}}}}\n{\"id\":\"ordinary-curve-control\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"bounds\\\":{\\\"xMax\\\":2,\\\"xMin\\\":-2,\\\"yMax\\\":5,\\\"yMin\\\":-1},\\\"curve\\\":{\\\"evaluationCount\\\":65,\\\"segments\\\":[[{\\\"x\\\":-2,\\\"y\\\":0},{\\\"x\\\":-1.75,\\\"y\\\":0.25},{\\\"x\\\":-1.5,\\\"y\\\":0.5},{\\\"x\\\":-1.25,\\\"y\\\":0.75},{\\\"x\\\":-1,\\\"y\\\":1},{\\\"x\\\":-0.75,\\\"y\\\":1.25},{\\\"x\\\":-0.5,\\\"y\\\":1.5},{\\\"x\\\":-0.25,\\\"y\\\":1.75},{\\\"x\\\":0,\\\"y\\\":2},{\\\"x\\\":0.25,\\\"y\\\":2.25},{\\\"x\\\":0.5,\\\"y\\\":2.5},{\\\"x\\\":0.75,\\\"y\\\":2.75},{\\\"x\\\":1,\\\"y\\\":3},{\\\"x\\\":1.25,\\\"y\\\":3.25},{\\\"x\\\":1.5,\\\"y\\\":3.5},{\\\"x\\\":1.75,\\\"y\\\":3.75},{\\\"x\\\":2,\\\"y\\\":4}]],\\\"warnings\\\":[\\\"Finite adaptive samples cannot prove continuity or resolve all narrow features.\\\"]},\\\"kind\\\":\\\"curve\\\"}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"bounds\":{\"xMax\":2,\"xMin\":-2,\"yMax\":5,\"yMin\":-1},\"curve\":{\"evaluationCount\":65,\"segments\":[[{\"x\":-2,\"y\":0},{\"x\":-1.75,\"y\":0.25},{\"x\":-1.5,\"y\":0.5},{\"x\":-1.25,\"y\":0.75},{\"x\":-1,\"y\":1},{\"x\":-0.75,\"y\":1.25},{\"x\":-0.5,\"y\":1.5},{\"x\":-0.25,\"y\":1.75},{\"x\":0,\"y\":2},{\"x\":0.25,\"y\":2.25},{\"x\":0.5,\"y\":2.5},{\"x\":0.75,\"y\":2.75},{\"x\":1,\"y\":3},{\"x\":1.25,\"y\":3.25},{\"x\":1.5,\"y\":3.5},{\"x\":1.75,\"y\":3.75},{\"x\":2,\"y\":4}]],\"warnings\":[\"Finite adaptive samples cannot prove continuity or resolve all narrow features.\"]},\"kind\":\"curve\"}}}\n",
+      "stderr": "",
+      "finishedAt": "2026-12-31T10:07:32.531979+00:00",
+      "elapsedMilliseconds": 41.3331529999823
+    }
+  },
+  "results": [
+    {
+      "id": "histogram-descriptor",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "histogram([-3/2,-1/2,1/2,3/2])"
+        }
+      },
+      "expected": {
+        "descriptor": {
+          "kind": "histogram",
+          "data": [
+            "-3/2",
+            "-1/2",
+            "1/2",
+            "3/2"
+          ],
+          "width": "1"
+        }
+      },
+      "CLI": {
+        "passed": false,
+        "issues": [
+          "Unexpected error: {'code': 'unknown_function', 'message': 'Unknown function: histogram'}"
+        ],
+        "reply": {
+          "error": {
+            "code": "unknown_function",
+            "message": "Unknown function: histogram"
+          },
+          "ok": false
+        }
+      },
+      "MCP": {
+        "passed": false,
+        "issues": [
+          "Unexpected error: {'code': 'unknown_function', 'message': 'Unknown function: histogram'}"
+        ],
+        "reply": {
+          "id": "histogram-descriptor",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"code\":\"unknown_function\",\"message\":\"Unknown function: histogram\"}",
+                "type": "text"
+              }
+            ],
+            "isError": true,
+            "structuredContent": {
+              "error": {
+                "code": "unknown_function",
+                "message": "Unknown function: histogram"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "histogram-auto-plot",
+      "request": {
+        "operation": "plot2d",
+        "arguments": {
+          "expression": "histogram([-3/2,-1/2,1/2,3/2])"
+        }
+      },
+      "expected": {
+        "plots": [
+          {
+            "kind": "histogram",
+            "data": [
+              "-3/2",
+              "-1/2",
+              "1/2",
+              "3/2"
+            ],
+            "width": "1"
+          }
+        ],
+        "paths": [
+          []
+        ]
+      },
+      "CLI": {
+        "passed": false,
+        "issues": [
+          "Unexpected error: {'code': 'unknown_function', 'message': 'Unknown function: histogram'}"
+        ],
+        "reply": {
+          "error": {
+            "code": "unknown_function",
+            "message": "Unknown function: histogram"
+          },
+          "ok": false
+        }
+      },
+      "MCP": {
+        "passed": false,
+        "issues": [
+          "Unexpected error: {'code': 'unknown_function', 'message': 'Unknown function: histogram'}"
+        ],
+        "reply": {
+          "id": "histogram-auto-plot",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"code\":\"unknown_function\",\"message\":\"Unknown function: histogram\"}",
+                "type": "text"
+              }
+            ],
+            "isError": true,
+            "structuredContent": {
+              "error": {
+                "code": "unknown_function",
+                "message": "Unknown function: histogram"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "dotplot-descriptor",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "dotplot([6/5,11/10,6/5,8/5])"
+        }
+      },
+      "expected": {
+        "descriptor": {
+          "kind": "dotplot",
+          "data": [
+            "6/5",
+            "11/10",
+            "6/5",
+            "8/5"
+          ],
+          "width": "1"
+        }
+      },
+      "CLI": {
+        "passed": false,
+        "issues": [
+          "Unexpected error: {'code': 'unknown_function', 'message': 'Unknown function: dotplot'}"
+        ],
+        "reply": {
+          "error": {
+            "code": "unknown_function",
+            "message": "Unknown function: dotplot"
+          },
+          "ok": false
+        }
+      },
+      "MCP": {
+        "passed": false,
+        "issues": [
+          "Unexpected error: {'code': 'unknown_function', 'message': 'Unknown function: dotplot'}"
+        ],
+        "reply": {
+          "id": "dotplot-descriptor",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"code\":\"unknown_function\",\"message\":\"Unknown function: dotplot\"}",
+                "type": "text"
+              }
+            ],
+            "isError": true,
+            "structuredContent": {
+              "error": {
+                "code": "unknown_function",
+                "message": "Unknown function: dotplot"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "dotplot-auto-plot",
+      "request": {
+        "operation": "plot2d",
+        "arguments": {
+          "expression": "dotplot([6/5,11/10,6/5,8/5])"
+        }
+      },
+      "expected": {
+        "plots": [
+          {
+            "kind": "dotplot",
+            "data": [
+              "6/5",
+              "11/10",
+              "6/5",
+              "8/5"
+            ],
+            "width": "1"
+          }
+        ],
+        "paths": [
+          []
+        ]
+      },
+      "CLI": {
+        "passed": false,
+        "issues": [
+          "Unexpected error: {'code': 'unknown_function', 'message': 'Unknown function: dotplot'}"
+        ],
+        "reply": {
+          "error": {
+            "code": "unknown_function",
+            "message": "Unknown function: dotplot"
+          },
+          "ok": false
+        }
+      },
+      "MCP": {
+        "passed": false,
+        "issues": [
+          "Unexpected error: {'code': 'unknown_function', 'message': 'Unknown function: dotplot'}"
+        ],
+        "reply": {
+          "id": "dotplot-auto-plot",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"code\":\"unknown_function\",\"message\":\"Unknown function: dotplot\"}",
+                "type": "text"
+              }
+            ],
+            "isError": true,
+            "structuredContent": {
+              "error": {
+                "code": "unknown_function",
+                "message": "Unknown function: dotplot"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "boxplot-descriptor",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "boxplot([0,1,2,3,4,5,100])"
+        }
+      },
+      "expected": {
+        "descriptor": {
+          "kind": "boxplot",
+          "data": [
+            "0",
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "100"
+          ],
+          "width": "1"
+        }
+      },
+      "CLI": {
+        "passed": false,
+        "issues": [
+          "Unexpected error: {'code': 'unknown_function', 'message': 'Unknown function: boxplot'}"
+        ],
+        "reply": {
+          "error": {
+            "code": "unknown_function",
+            "message": "Unknown function: boxplot"
+          },
+          "ok": false
+        }
+      },
+      "MCP": {
+        "passed": false,
+        "issues": [
+          "Unexpected error: {'code': 'unknown_function', 'message': 'Unknown function: boxplot'}"
+        ],
+        "reply": {
+          "id": "boxplot-descriptor",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"code\":\"unknown_function\",\"message\":\"Unknown function: boxplot\"}",
+                "type": "text"
+              }
+            ],
+            "isError": true,
+            "structuredContent": {
+              "error": {
+                "code": "unknown_function",
+                "message": "Unknown function: boxplot"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "boxplot-auto-plot",
+      "request": {
+        "operation": "plot2d",
+        "arguments": {
+          "expression": "boxplot([0,1,2,3,4,5,100])"
+        }
+      },
+      "expected": {
+        "plots": [
+          {
+            "kind": "boxplot",
+            "data": [
+              "0",
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "100"
+            ],
+            "width": "1"
+          }
+        ],
+        "paths": [
+          []
+        ]
+      },
+      "CLI": {
+        "passed": false,
+        "issues": [
+          "Unexpected error: {'code': 'unknown_function', 'message': 'Unknown function: boxplot'}"
+        ],
+        "reply": {
+          "error": {
+            "code": "unknown_function",
+            "message": "Unknown function: boxplot"
+          },
+          "ok": false
+        }
+      },
+      "MCP": {
+        "passed": false,
+        "issues": [
+          "Unexpected error: {'code': 'unknown_function', 'message': 'Unknown function: boxplot'}"
+        ],
+        "reply": {
+          "id": "boxplot-auto-plot",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"code\":\"unknown_function\",\"message\":\"Unknown function: boxplot\"}",
+                "type": "text"
+              }
+            ],
+            "isError": true,
+            "structuredContent": {
+              "error": {
+                "code": "unknown_function",
+                "message": "Unknown function: boxplot"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "histogram-explicit-width",
+      "request": {
+        "operation": "plot2d",
+        "arguments": {
+          "expression": "histogram([-3,-1,0,1,3],2)"
+        }
+      },
+      "expected": {
+        "plots": [
+          {
+            "kind": "histogram",
+            "data": [
+              "-3",
+              "-1",
+              "0",
+              "1",
+              "3"
+            ],
+            "width": "2"
+          }
+        ],
+        "paths": [
+          []
+        ]
+      },
+      "CLI": {
+        "passed": false,
+        "issues": [
+          "Unexpected error: {'code': 'unknown_function', 'message': 'Unknown function: histogram'}"
+        ],
+        "reply": {
+          "error": {
+            "code": "unknown_function",
+            "message": "Unknown function: histogram"
+          },
+          "ok": false
+        }
+      },
+      "MCP": {
+        "passed": false,
+        "issues": [
+          "Unexpected error: {'code': 'unknown_function', 'message': 'Unknown function: histogram'}"
+        ],
+        "reply": {
+          "id": "histogram-explicit-width",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"code\":\"unknown_function\",\"message\":\"Unknown function: histogram\"}",
+                "type": "text"
+              }
+            ],
+            "isError": true,
+            "structuredContent": {
+              "error": {
+                "code": "unknown_function",
+                "message": "Unknown function: histogram"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "dotplot-explicit-width",
+      "request": {
+        "operation": "plot2d",
+        "arguments": {
+          "expression": "dotplot([1.2,1.1,1.2,1.6],2)"
+        }
+      },
+      "expected": {
+        "plots": [
+          {
+            "kind": "dotplot",
+            "data": [
+              "6/5",
+              "11/10",
+              "6/5",
+              "8/5"
+            ],
+            "width": "2"
+          }
+        ],
+        "paths": [
+          []
+        ]
+      },
+      "CLI": {
+        "passed": false,
+        "issues": [
+          "Unexpected error: {'code': 'unknown_function', 'message': 'Unknown function: dotplot'}"
+        ],
+        "reply": {
+          "error": {
+            "code": "unknown_function",
+            "message": "Unknown function: dotplot"
+          },
+          "ok": false
+        }
+      },
+      "MCP": {
+        "passed": false,
+        "issues": [
+          "Unexpected error: {'code': 'unknown_function', 'message': 'Unknown function: dotplot'}"
+        ],
+        "reply": {
+          "id": "dotplot-explicit-width",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"code\":\"unknown_function\",\"message\":\"Unknown function: dotplot\"}",
+                "type": "text"
+              }
+            ],
+            "isError": true,
+            "structuredContent": {
+              "error": {
+                "code": "unknown_function",
+                "message": "Unknown function: dotplot"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "histogram-exact-edge",
+      "request": {
+        "operation": "plot2d",
+        "arguments": {
+          "expression": "histogram([1/2-1/10^30,1/2,1/2+1/10^30])"
+        }
+      },
+      "expected": {
+        "plots": [
+          {
+            "kind": "histogram",
+            "data": [
+              "499999999999999999999999999999/1000000000000000000000000000000",
+              "1/2",
+              "500000000000000000000000000001/1000000000000000000000000000000"
+            ],
+            "width": "1"
+          }
+        ],
+        "paths": [
+          []
+        ]
+      },
+      "CLI": {
+        "passed": false,
+        "issues": [
+          "Unexpected error: {'code': 'unknown_function', 'message': 'Unknown function: histogram'}"
+        ],
+        "reply": {
+          "error": {
+            "code": "unknown_function",
+            "message": "Unknown function: histogram"
+          },
+          "ok": false
+        }
+      },
+      "MCP": {
+        "passed": false,
+        "issues": [
+          "Unexpected error: {'code': 'unknown_function', 'message': 'Unknown function: histogram'}"
+        ],
+        "reply": {
+          "id": "histogram-exact-edge",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"code\":\"unknown_function\",\"message\":\"Unknown function: histogram\"}",
+                "type": "text"
+              }
+            ],
+            "isError": true,
+            "structuredContent": {
+              "error": {
+                "code": "unknown_function",
+                "message": "Unknown function: histogram"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "dotplot-exact-edge",
+      "request": {
+        "operation": "plot2d",
+        "arguments": {
+          "expression": "dotplot([1/2-1/10^30,1/2,1/2+1/10^30])"
+        }
+      },
+      "expected": {
+        "plots": [
+          {
+            "kind": "dotplot",
+            "data": [
+              "499999999999999999999999999999/1000000000000000000000000000000",
+              "1/2",
+              "500000000000000000000000000001/1000000000000000000000000000000"
+            ],
+            "width": "1"
+          }
+        ],
+        "paths": [
+          []
+        ]
+      },
+      "CLI": {
+        "passed": false,
+        "issues": [
+          "Unexpected error: {'code': 'unknown_function', 'message': 'Unknown function: dotplot'}"
+        ],
+        "reply": {
+          "error": {
+            "code": "unknown_function",
+            "message": "Unknown function: dotplot"
+          },
+          "ok": false
+        }
+      },
+      "MCP": {
+        "passed": false,
+        "issues": [
+          "Unexpected error: {'code': 'unknown_function', 'message': 'Unknown function: dotplot'}"
+        ],
+        "reply": {
+          "id": "dotplot-exact-edge",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"code\":\"unknown_function\",\"message\":\"Unknown function: dotplot\"}",
+                "type": "text"
+              }
+            ],
+            "isError": true,
+            "structuredContent": {
+              "error": {
+                "code": "unknown_function",
+                "message": "Unknown function: dotplot"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "boxplot-exact-fence",
+      "request": {
+        "operation": "plot2d",
+        "arguments": {
+          "expression": "boxplot([0,0,0,0,1,1,5/2+1/10^30])"
+        }
+      },
+      "expected": {
+        "plots": [
+          {
+            "kind": "boxplot",
+            "data": [
+              "0",
+              "0",
+              "0",
+              "0",
+              "1",
+              "1",
+              "2500000000000000000000000000001/1000000000000000000000000000000"
+            ],
+            "width": "1"
+          }
+        ],
+        "paths": [
+          []
+        ]
+      },
+      "CLI": {
+        "passed": false,
+        "issues": [
+          "Unexpected error: {'code': 'unknown_function', 'message': 'Unknown function: boxplot'}"
+        ],
+        "reply": {
+          "error": {
+            "code": "unknown_function",
+            "message": "Unknown function: boxplot"
+          },
+          "ok": false
+        }
+      },
+      "MCP": {
+        "passed": false,
+        "issues": [
+          "Unexpected error: {'code': 'unknown_function', 'message': 'Unknown function: boxplot'}"
+        ],
+        "reply": {
+          "id": "boxplot-exact-fence",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"code\":\"unknown_function\",\"message\":\"Unknown function: boxplot\"}",
+                "type": "text"
+              }
+            ],
+            "isError": true,
+            "structuredContent": {
+              "error": {
+                "code": "unknown_function",
+                "message": "Unknown function: boxplot"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "list-of-plots",
+      "request": {
+        "operation": "plot2d",
+        "arguments": {
+          "expression": "[histogram([0,1,1]),boxplot([1,2,3])]"
+        }
+      },
+      "expected": {
+        "plots": [
+          {
+            "kind": "histogram",
+            "data": [
+              "0",
+              "1",
+              "1"
+            ],
+            "width": "1"
+          },
+          {
+            "kind": "boxplot",
+            "data": [
+              "1",
+              "2",
+              "3"
+            ],
+            "width": "1"
+          }
+        ],
+        "paths": [
+          [
+            1
+          ],
+          [
+            2
+          ]
+        ]
+      },
+      "CLI": {
+        "passed": false,
+        "issues": [
+          "Unexpected error: {'code': 'unknown_function', 'message': 'Unknown function: histogram'}"
+        ],
+        "reply": {
+          "error": {
+            "code": "unknown_function",
+            "message": "Unknown function: histogram"
+          },
+          "ok": false
+        }
+      },
+      "MCP": {
+        "passed": false,
+        "issues": [
+          "Unexpected error: {'code': 'unknown_function', 'message': 'Unknown function: histogram'}"
+        ],
+        "reply": {
+          "id": "list-of-plots",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"code\":\"unknown_function\",\"message\":\"Unknown function: histogram\"}",
+                "type": "text"
+              }
+            ],
+            "isError": true,
+            "structuredContent": {
+              "error": {
+                "code": "unknown_function",
+                "message": "Unknown function: histogram"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "width-list-broadcast",
+      "request": {
+        "operation": "plot2d",
+        "arguments": {
+          "expression": "histogram([0,1,2],[1,2])"
+        }
+      },
+      "expected": {
+        "plots": [
+          {
+            "kind": "histogram",
+            "data": [
+              "0",
+              "1",
+              "2"
+            ],
+            "width": "1"
+          },
+          {
+            "kind": "histogram",
+            "data": [
+              "0",
+              "1",
+              "2"
+            ],
+            "width": "2"
+          }
+        ],
+        "paths": [
+          [
+            1
+          ],
+          [
+            2
+          ]
+        ]
+      },
+      "CLI": {
+        "passed": false,
+        "issues": [
+          "Unexpected error: {'code': 'unknown_function', 'message': 'Unknown function: histogram'}"
+        ],
+        "reply": {
+          "error": {
+            "code": "unknown_function",
+            "message": "Unknown function: histogram"
+          },
+          "ok": false
+        }
+      },
+      "MCP": {
+        "passed": false,
+        "issues": [
+          "Unexpected error: {'code': 'unknown_function', 'message': 'Unknown function: histogram'}"
+        ],
+        "reply": {
+          "id": "width-list-broadcast",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"code\":\"unknown_function\",\"message\":\"Unknown function: histogram\"}",
+                "type": "text"
+              }
+            ],
+            "isError": true,
+            "structuredContent": {
+              "error": {
+                "code": "unknown_function",
+                "message": "Unknown function: histogram"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "document-list-binding",
+      "request": {
+        "operation": "plot2d",
+        "arguments": {
+          "expression": "histogram(L)",
+          "document": {
+            "schemaVersion": 1,
+            "id": "7281C93B-1875-49C8-8647-58EE66820081",
+            "revision": "7281C93B-1875-49C8-8647-58EE66820082",
+            "title": "Statistical expression source",
+            "mode": "learning",
+            "blocks": [
+              {
+                "id": "7281C93B-1875-49C8-8647-58EE66820083",
+                "kind": "expression",
+                "source": "L=[0,1,1]",
+                "enabled": true,
+                "style": {
+                  "color": "#2563EB",
+                  "lineWidth": 2,
+                  "opacity": 1
+                }
+              }
+            ],
+            "variables": {},
+            "settings": {
+              "angleMode": "radians",
+              "precision": 15,
+              "xMin": -10,
+              "xMax": 10,
+              "yMin": -10,
+              "yMax": 10,
+              "zMin": -10,
+              "zMax": 10,
+              "showGrid": true
+            }
+          }
+        }
+      },
+      "expected": {
+        "plots": [
+          {
+            "kind": "histogram",
+            "data": [
+              "0",
+              "1",
+              "1"
+            ],
+            "width": "1"
+          }
+        ],
+        "paths": [
+          []
+        ]
+      },
+      "CLI": {
+        "passed": false,
+        "issues": [
+          "Unexpected error: {'code': 'operation_error', 'message': 'The operation could not be completed. The data is missing.'}"
+        ],
+        "reply": {
+          "error": {
+            "code": "operation_error",
+            "message": "The operation could not be completed. The data is missing."
+          },
+          "ok": false
+        }
+      },
+      "MCP": {
+        "passed": false,
+        "issues": [
+          "Unexpected error: {'code': 'operation_error', 'message': 'The operation could not be completed. The data is missing.'}"
+        ],
+        "reply": {
+          "id": "document-list-binding",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"code\":\"operation_error\",\"message\":\"The operation could not be completed. The data is missing.\"}",
+                "type": "text"
+              }
+            ],
+            "isError": true,
+            "structuredContent": {
+              "error": {
+                "code": "operation_error",
+                "message": "The operation could not be completed. The data is missing."
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "user-function-plot-wrapper",
+      "request": {
+        "operation": "plot2d",
+        "arguments": {
+          "expression": "H([0,1,1])",
+          "functions": [
+            {
+              "name": "H",
+              "parameters": [
+                "L"
+              ],
+              "expression": "histogram(L)"
+            }
+          ]
+        }
+      },
+      "expected": {
+        "plots": [
+          {
+            "kind": "histogram",
+            "data": [
+              "0",
+              "1",
+              "1"
+            ],
+            "width": "1"
+          }
+        ],
+        "paths": [
+          []
+        ]
+      },
+      "CLI": {
+        "passed": false,
+        "issues": [
+          "Unexpected error: {'code': 'unknown_function', 'message': 'Unknown function: histogram'}"
+        ],
+        "reply": {
+          "error": {
+            "code": "unknown_function",
+            "message": "Unknown function: histogram"
+          },
+          "ok": false
+        }
+      },
+      "MCP": {
+        "passed": false,
+        "issues": [
+          "Unexpected error: {'code': 'unknown_function', 'message': 'Unknown function: histogram'}"
+        ],
+        "reply": {
+          "id": "user-function-plot-wrapper",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"code\":\"unknown_function\",\"message\":\"Unknown function: histogram\"}",
+                "type": "text"
+              }
+            ],
+            "isError": true,
+            "structuredContent": {
+              "error": {
+                "code": "unknown_function",
+                "message": "Unknown function: histogram"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "user-function-override",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "histogram([1,2,3])",
+          "functions": [
+            {
+              "name": "histogram",
+              "parameters": [
+                "L"
+              ],
+              "expression": "sum(L)"
+            }
+          ]
+        }
+      },
+      "expected": {
+        "exact": "6"
+      },
+      "CLI": {
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "ok": true,
+          "result": {
+            "exact": true,
+            "text": "6",
+            "value": {
+              "exact": {
+                "_0": {
+                  "denominator": "1",
+                  "numerator": "6"
+                }
+              }
+            }
+          }
+        }
+      },
+      "MCP": {
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "id": "user-function-override",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"exact\":true,\"text\":\"6\",\"value\":{\"exact\":{\"_0\":{\"denominator\":\"1\",\"numerator\":\"6\"}}}}",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "exact": true,
+              "text": "6",
+              "value": {
+                "exact": {
+                  "_0": {
+                    "denominator": "1",
+                    "numerator": "6"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "explicit-builtin-bypasses-override",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "builtin(histogram,[1,2,3])",
+          "functions": [
+            {
+              "name": "histogram",
+              "parameters": [
+                "L"
+              ],
+              "expression": "sum(L)"
+            }
+          ]
+        }
+      },
+      "expected": {
+        "descriptor": {
+          "kind": "histogram",
+          "data": [
+            "1",
+            "2",
+            "3"
+          ],
+          "width": "1"
+        }
+      },
+      "CLI": {
+        "passed": false,
+        "issues": [
+          "Unexpected error: {'code': 'unknown_function', 'message': 'Unknown function: histogram'}"
+        ],
+        "reply": {
+          "error": {
+            "code": "unknown_function",
+            "message": "Unknown function: histogram"
+          },
+          "ok": false
+        }
+      },
+      "MCP": {
+        "passed": false,
+        "issues": [
+          "Unexpected error: {'code': 'unknown_function', 'message': 'Unknown function: histogram'}"
+        ],
+        "reply": {
+          "id": "explicit-builtin-bypasses-override",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"code\":\"unknown_function\",\"message\":\"Unknown function: histogram\"}",
+                "type": "text"
+              }
+            ],
+            "isError": true,
+            "structuredContent": {
+              "error": {
+                "code": "unknown_function",
+                "message": "Unknown function: histogram"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "unselected-plot-does-not-evaluate",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "if(false,histogram([1/0]),7)"
+        }
+      },
+      "expected": {
+        "exact": "7"
+      },
+      "CLI": {
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "ok": true,
+          "result": {
+            "exact": true,
+            "text": "7",
+            "value": {
+              "exact": {
+                "_0": {
+                  "denominator": "1",
+                  "numerator": "7"
+                }
+              }
+            }
+          }
+        }
+      },
+      "MCP": {
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "id": "unselected-plot-does-not-evaluate",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"exact\":true,\"text\":\"7\",\"value\":{\"exact\":{\"_0\":{\"denominator\":\"1\",\"numerator\":\"7\"}}}}",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "exact": true,
+              "text": "7",
+              "value": {
+                "exact": {
+                  "_0": {
+                    "denominator": "1",
+                    "numerator": "7"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "selected-plot-keeps-lazy-branch",
+      "request": {
+        "operation": "plot2d",
+        "arguments": {
+          "expression": "if(true,histogram([0,1,1]),histogram([1/0]))"
+        }
+      },
+      "expected": {
+        "plots": [
+          {
+            "kind": "histogram",
+            "data": [
+              "0",
+              "1",
+              "1"
+            ],
+            "width": "1"
+          }
+        ],
+        "paths": [
+          []
+        ]
+      },
+      "CLI": {
+        "passed": false,
+        "issues": [
+          "Unexpected error: {'code': 'unknown_function', 'message': 'Unknown function: histogram'}"
+        ],
+        "reply": {
+          "error": {
+            "code": "unknown_function",
+            "message": "Unknown function: histogram"
+          },
+          "ok": false
+        }
+      },
+      "MCP": {
+        "passed": false,
+        "issues": [
+          "Unexpected error: {'code': 'unknown_function', 'message': 'Unknown function: histogram'}"
+        ],
+        "reply": {
+          "id": "selected-plot-keeps-lazy-branch",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"code\":\"unknown_function\",\"message\":\"Unknown function: histogram\"}",
+                "type": "text"
+              }
+            ],
+            "isError": true,
+            "structuredContent": {
+              "error": {
+                "code": "unknown_function",
+                "message": "Unknown function: histogram"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "zero-width",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "histogram([1,2],0)"
+        }
+      },
+      "expected": {
+        "error": "domain_error"
+      },
+      "CLI": {
+        "passed": false,
+        "issues": [
+          "Expected domain_error, received {'code': 'unknown_function', 'message': 'Unknown function: histogram'}"
+        ],
+        "reply": {
+          "error": {
+            "code": "unknown_function",
+            "message": "Unknown function: histogram"
+          },
+          "ok": false
+        }
+      },
+      "MCP": {
+        "passed": false,
+        "issues": [
+          "Expected domain_error, received {'code': 'unknown_function', 'message': 'Unknown function: histogram'}"
+        ],
+        "reply": {
+          "id": "zero-width",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"code\":\"unknown_function\",\"message\":\"Unknown function: histogram\"}",
+                "type": "text"
+              }
+            ],
+            "isError": true,
+            "structuredContent": {
+              "error": {
+                "code": "unknown_function",
+                "message": "Unknown function: histogram"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "negative-width",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "dotplot([1,2],-1)"
+        }
+      },
+      "expected": {
+        "error": "domain_error"
+      },
+      "CLI": {
+        "passed": false,
+        "issues": [
+          "Expected domain_error, received {'code': 'unknown_function', 'message': 'Unknown function: dotplot'}"
+        ],
+        "reply": {
+          "error": {
+            "code": "unknown_function",
+            "message": "Unknown function: dotplot"
+          },
+          "ok": false
+        }
+      },
+      "MCP": {
+        "passed": false,
+        "issues": [
+          "Expected domain_error, received {'code': 'unknown_function', 'message': 'Unknown function: dotplot'}"
+        ],
+        "reply": {
+          "id": "negative-width",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"code\":\"unknown_function\",\"message\":\"Unknown function: dotplot\"}",
+                "type": "text"
+              }
+            ],
+            "isError": true,
+            "structuredContent": {
+              "error": {
+                "code": "unknown_function",
+                "message": "Unknown function: dotplot"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "empty-data",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "boxplot([])"
+        }
+      },
+      "expected": {
+        "error": "domain_error"
+      },
+      "CLI": {
+        "passed": false,
+        "issues": [
+          "Expected domain_error, received {'code': 'unknown_function', 'message': 'Unknown function: boxplot'}"
+        ],
+        "reply": {
+          "error": {
+            "code": "unknown_function",
+            "message": "Unknown function: boxplot"
+          },
+          "ok": false
+        }
+      },
+      "MCP": {
+        "passed": false,
+        "issues": [
+          "Expected domain_error, received {'code': 'unknown_function', 'message': 'Unknown function: boxplot'}"
+        ],
+        "reply": {
+          "id": "empty-data",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"code\":\"unknown_function\",\"message\":\"Unknown function: boxplot\"}",
+                "type": "text"
+              }
+            ],
+            "isError": true,
+            "structuredContent": {
+              "error": {
+                "code": "unknown_function",
+                "message": "Unknown function: boxplot"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "nested-data",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "histogram([[1,2],[3,4]])"
+        }
+      },
+      "expected": {
+        "error": "domain_error"
+      },
+      "CLI": {
+        "passed": false,
+        "issues": [
+          "Expected domain_error, received {'code': 'unknown_function', 'message': 'Unknown function: histogram'}"
+        ],
+        "reply": {
+          "error": {
+            "code": "unknown_function",
+            "message": "Unknown function: histogram"
+          },
+          "ok": false
+        }
+      },
+      "MCP": {
+        "passed": false,
+        "issues": [
+          "Expected domain_error, received {'code': 'unknown_function', 'message': 'Unknown function: histogram'}"
+        ],
+        "reply": {
+          "id": "nested-data",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"code\":\"unknown_function\",\"message\":\"Unknown function: histogram\"}",
+                "type": "text"
+              }
+            ],
+            "isError": true,
+            "structuredContent": {
+              "error": {
+                "code": "unknown_function",
+                "message": "Unknown function: histogram"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "matrix-data",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "boxplot(matrix([[1,2]]))"
+        }
+      },
+      "expected": {
+        "error": "domain_error"
+      },
+      "CLI": {
+        "passed": false,
+        "issues": [
+          "Expected domain_error, received {'code': 'unknown_function', 'message': 'Unknown function: boxplot'}"
+        ],
+        "reply": {
+          "error": {
+            "code": "unknown_function",
+            "message": "Unknown function: boxplot"
+          },
+          "ok": false
+        }
+      },
+      "MCP": {
+        "passed": false,
+        "issues": [
+          "Expected domain_error, received {'code': 'unknown_function', 'message': 'Unknown function: boxplot'}"
+        ],
+        "reply": {
+          "id": "matrix-data",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"code\":\"unknown_function\",\"message\":\"Unknown function: boxplot\"}",
+                "type": "text"
+              }
+            ],
+            "isError": true,
+            "structuredContent": {
+              "error": {
+                "code": "unknown_function",
+                "message": "Unknown function: boxplot"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "existing-histogram-control",
+      "request": {
+        "operation": "statistics",
+        "arguments": {
+          "op": "histogram",
+          "data": [
+            -1.5,
+            -0.5,
+            0.5,
+            1.5
+          ]
+        }
+      },
+      "expected": {
+        "chart": {
+          "kind": "histogram",
+          "data": [
+            "-3/2",
+            "-1/2",
+            "1/2",
+            "3/2"
+          ],
+          "width": "1"
+        }
+      },
+      "CLI": {
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "ok": true,
+          "result": {
+            "alignment": "center",
+            "binWidth": 1,
+            "bins": [
+              {
+                "center": -1,
+                "count": 1,
+                "density": 0.25,
+                "height": 1,
+                "lower": -1.5,
+                "relativeFrequency": 0.25,
+                "upper": -0.5
+              },
+              {
+                "center": 0,
+                "count": 1,
+                "density": 0.25,
+                "height": 1,
+                "lower": -0.5,
+                "relativeFrequency": 0.25,
+                "upper": 0.5
+              },
+              {
+                "center": 1,
+                "count": 1,
+                "density": 0.25,
+                "height": 1,
+                "lower": 0.5,
+                "relativeFrequency": 0.25,
+                "upper": 1.5
+              },
+              {
+                "center": 2,
+                "count": 1,
+                "density": 0.25,
+                "height": 1,
+                "lower": 1.5,
+                "relativeFrequency": 0.25,
+                "upper": 2.5
+              }
+            ],
+            "boundaryRule": "[lower, upper); a value on a shared edge belongs to the bin on the right",
+            "sampleCount": 4,
+            "scale": "count"
+          }
+        }
+      },
+      "MCP": {
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "id": "existing-histogram-control",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"alignment\":\"center\",\"binWidth\":1,\"bins\":[{\"center\":-1,\"count\":1,\"density\":0.25,\"height\":1,\"lower\":-1.5,\"relativeFrequency\":0.25,\"upper\":-0.5},{\"center\":0,\"count\":1,\"density\":0.25,\"height\":1,\"lower\":-0.5,\"relativeFrequency\":0.25,\"upper\":0.5},{\"center\":1,\"count\":1,\"density\":0.25,\"height\":1,\"lower\":0.5,\"relativeFrequency\":0.25,\"upper\":1.5},{\"center\":2,\"count\":1,\"density\":0.25,\"height\":1,\"lower\":1.5,\"relativeFrequency\":0.25,\"upper\":2.5}],\"boundaryRule\":\"[lower, upper); a value on a shared edge belongs to the bin on the right\",\"sampleCount\":4,\"scale\":\"count\"}",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "alignment": "center",
+              "binWidth": 1,
+              "bins": [
+                {
+                  "center": -1,
+                  "count": 1,
+                  "density": 0.25,
+                  "height": 1,
+                  "lower": -1.5,
+                  "relativeFrequency": 0.25,
+                  "upper": -0.5
+                },
+                {
+                  "center": 0,
+                  "count": 1,
+                  "density": 0.25,
+                  "height": 1,
+                  "lower": -0.5,
+                  "relativeFrequency": 0.25,
+                  "upper": 0.5
+                },
+                {
+                  "center": 1,
+                  "count": 1,
+                  "density": 0.25,
+                  "height": 1,
+                  "lower": 0.5,
+                  "relativeFrequency": 0.25,
+                  "upper": 1.5
+                },
+                {
+                  "center": 2,
+                  "count": 1,
+                  "density": 0.25,
+                  "height": 1,
+                  "lower": 1.5,
+                  "relativeFrequency": 0.25,
+                  "upper": 2.5
+                }
+              ],
+              "boundaryRule": "[lower, upper); a value on a shared edge belongs to the bin on the right",
+              "sampleCount": 4,
+              "scale": "count"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "existing-boxplot-control",
+      "request": {
+        "operation": "statistics",
+        "arguments": {
+          "op": "boxplot",
+          "data": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            100
+          ]
+        }
+      },
+      "expected": {
+        "chart": {
+          "kind": "boxplot",
+          "data": [
+            "0",
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "100"
+          ],
+          "width": "1"
+        }
+      },
+      "CLI": {
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "ok": true,
+          "result": {
+            "boxHeight": 1,
+            "excludeOutliers": true,
+            "firstQuartile": 1,
+            "identifiedOutlierCount": 1,
+            "lowerWhisker": 0,
+            "maximum": 100,
+            "median": 3,
+            "minimum": 0,
+            "outliers": [
+              100
+            ],
+            "quartileMethod": "Moore\u2013McCabe; medians of halves, excluding an odd-length sample's median",
+            "sampleCount": 7,
+            "thirdQuartile": 5,
+            "upperWhisker": 5,
+            "verticalOffset": 1
+          }
+        }
+      },
+      "MCP": {
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "id": "existing-boxplot-control",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"boxHeight\":1,\"excludeOutliers\":true,\"firstQuartile\":1,\"identifiedOutlierCount\":1,\"lowerWhisker\":0,\"maximum\":100,\"median\":3,\"minimum\":0,\"outliers\":[100],\"quartileMethod\":\"Moore\u2013McCabe; medians of halves, excluding an odd-length sample's median\",\"sampleCount\":7,\"thirdQuartile\":5,\"upperWhisker\":5,\"verticalOffset\":1}",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "boxHeight": 1,
+              "excludeOutliers": true,
+              "firstQuartile": 1,
+              "identifiedOutlierCount": 1,
+              "lowerWhisker": 0,
+              "maximum": 100,
+              "median": 3,
+              "minimum": 0,
+              "outliers": [
+                100
+              ],
+              "quartileMethod": "Moore\u2013McCabe; medians of halves, excluding an odd-length sample's median",
+              "sampleCount": 7,
+              "thirdQuartile": 5,
+              "upperWhisker": 5,
+              "verticalOffset": 1
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "ordinary-curve-control",
+      "request": {
+        "operation": "plot2d",
+        "arguments": {
+          "expression": "y=x+2",
+          "bounds": {
+            "xMin": -2,
+            "xMax": 2,
+            "yMin": -1,
+            "yMax": 5
+          },
+          "samples": 16
+        }
+      },
+      "expected": {
+        "curve": true
+      },
+      "CLI": {
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "ok": true,
+          "result": {
+            "bounds": {
+              "xMax": 2,
+              "xMin": -2,
+              "yMax": 5,
+              "yMin": -1
+            },
+            "curve": {
+              "evaluationCount": 65,
+              "segments": [
+                [
+                  {
+                    "x": -2,
+                    "y": 0
+                  },
+                  {
+                    "x": -1.75,
+                    "y": 0.25
+                  },
+                  {
+                    "x": -1.5,
+                    "y": 0.5
+                  },
+                  {
+                    "x": -1.25,
+                    "y": 0.75
+                  },
+                  {
+                    "x": -1,
+                    "y": 1
+                  },
+                  {
+                    "x": -0.75,
+                    "y": 1.25
+                  },
+                  {
+                    "x": -0.5,
+                    "y": 1.5
+                  },
+                  {
+                    "x": -0.25,
+                    "y": 1.75
+                  },
+                  {
+                    "x": 0,
+                    "y": 2
+                  },
+                  {
+                    "x": 0.25,
+                    "y": 2.25
+                  },
+                  {
+                    "x": 0.5,
+                    "y": 2.5
+                  },
+                  {
+                    "x": 0.75,
+                    "y": 2.75
+                  },
+                  {
+                    "x": 1,
+                    "y": 3
+                  },
+                  {
+                    "x": 1.25,
+                    "y": 3.25
+                  },
+                  {
+                    "x": 1.5,
+                    "y": 3.5
+                  },
+                  {
+                    "x": 1.75,
+                    "y": 3.75
+                  },
+                  {
+                    "x": 2,
+                    "y": 4
+                  }
+                ]
+              ],
+              "warnings": [
+                "Finite adaptive samples cannot prove continuity or resolve all narrow features."
+              ]
+            },
+            "kind": "curve"
+          }
+        }
+      },
+      "MCP": {
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "id": "ordinary-curve-control",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"bounds\":{\"xMax\":2,\"xMin\":-2,\"yMax\":5,\"yMin\":-1},\"curve\":{\"evaluationCount\":65,\"segments\":[[{\"x\":-2,\"y\":0},{\"x\":-1.75,\"y\":0.25},{\"x\":-1.5,\"y\":0.5},{\"x\":-1.25,\"y\":0.75},{\"x\":-1,\"y\":1},{\"x\":-0.75,\"y\":1.25},{\"x\":-0.5,\"y\":1.5},{\"x\":-0.25,\"y\":1.75},{\"x\":0,\"y\":2},{\"x\":0.25,\"y\":2.25},{\"x\":0.5,\"y\":2.5},{\"x\":0.75,\"y\":2.75},{\"x\":1,\"y\":3},{\"x\":1.25,\"y\":3.25},{\"x\":1.5,\"y\":3.5},{\"x\":1.75,\"y\":3.75},{\"x\":2,\"y\":4}]],\"warnings\":[\"Finite adaptive samples cannot prove continuity or resolve all narrow features.\"]},\"kind\":\"curve\"}",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "bounds": {
+                "xMax": 2,
+                "xMin": -2,
+                "yMax": 5,
+                "yMin": -1
+              },
+              "curve": {
+                "evaluationCount": 65,
+                "segments": [
+                  [
+                    {
+                      "x": -2,
+                      "y": 0
+                    },
+                    {
+                      "x": -1.75,
+                      "y": 0.25
+                    },
+                    {
+                      "x": -1.5,
+                      "y": 0.5
+                    },
+                    {
+                      "x": -1.25,
+                      "y": 0.75
+                    },
+                    {
+                      "x": -1,
+                      "y": 1
+                    },
+                    {
+                      "x": -0.75,
+                      "y": 1.25
+                    },
+                    {
+                      "x": -0.5,
+                      "y": 1.5
+                    },
+                    {
+                      "x": -0.25,
+                      "y": 1.75
+                    },
+                    {
+                      "x": 0,
+                      "y": 2
+                    },
+                    {
+                      "x": 0.25,
+                      "y": 2.25
+                    },
+                    {
+                      "x": 0.5,
+                      "y": 2.5
+                    },
+                    {
+                      "x": 0.75,
+                      "y": 2.75
+                    },
+                    {
+                      "x": 1,
+                      "y": 3
+                    },
+                    {
+                      "x": 1.25,
+                      "y": 3.25
+                    },
+                    {
+                      "x": 1.5,
+                      "y": 3.5
+                    },
+                    {
+                      "x": 1.75,
+                      "y": 3.75
+                    },
+                    {
+                      "x": 2,
+                      "y": 4
+                    }
+                  ]
+                ],
+                "warnings": [
+                  "Finite adaptive samples cannot prove continuity or resolve all narrow features."
+                ]
+              },
+              "kind": "curve"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "verificationIssues": [],
+  "scope": "Statistical expression descriptors and actual 2D geometry through CLI/MCP. Neither full algebra nor UI acceptance is established.",
+  "version": {
+    "build": "66",
+    "displayName": "Axiom 0.1.0 Beta 1",
+    "version": "0.1.0-beta.1"
+  },
+  "sourceFingerprintAfter": "9fcc6592a18d1c6539d7a9b8087f89fca4653f3a69af3b72d22c10de2827cfeb",
+  "cliPassed": 5,
+  "mcpPassed": 5,
+  "passed": false,
+  "finishedAt": "2026-12-31T10:07:32.653188+00:00"
+}
