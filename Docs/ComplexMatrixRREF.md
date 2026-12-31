@@ -80,7 +80,7 @@ The [2i,1] counterpart is exactly representable and must succeed at that
 tolerance. This boundary does not change the real numerical backend's
 existing relative-rank semantics.
 
-The planned Gaussian work reservation is
+The Gaussian work reservation is
 8 * rows * columns * min(rows,columns) <= 5,000,000, with the existing public
 1024 dimension limit and explicit coefficient/input/output bounds.
 Row-denominator clearing is an exact row scaling and therefore does not
@@ -88,6 +88,64 @@ change RREF; unlike inverse, no column scale is restored. Finite coefficient
 and memory budgets remain errors, not singularity or a fabricated zero rank.
 The synchronous FLINT call has no mid-call cooperative cancellation hook;
 cancellation is checked at the shared entry and around the bounded call.
+
+
+## Shared implementation and certification
+
+MathMatrix's existing nonreal dispatcher now includes only the additional
+rref operation. Bare engines, composition-layer engines, user formulas,
+qualified builtins and structured operations therefore reach the same route.
+The real exact and real numerical branches are unchanged. Unrelated nonreal
+rank, eigen and space operations remain explicit unsupported cases.
+
+GaussianMatrix.swift retains every exact real rational and lifts approximate
+components from their actual binary64 bits. It clears denominators separately
+for each row with the existing GMP arithmetic. No input cell is first rounded.
+The native call is gr_mat_rref_den_fflu in the already-linked FLINT 3.6.0
+Gaussian-integer context. Determinant, inverse and RREF share one C++
+function-local initialization guard; there is no duplicate context initializer
+or determinant translation unit.
+
+For native R=N/d and its pivot columns P, the bridge first checks canonical
+pivots, normalized common denominator and trailing zero rows. It uses FLINT
+gr_mat_rank_fflu to prove rank(A[:,P])=rank, then checks
+A[:,P]*N[0:rank,:]=d*A exactly with FLINT multiplication. The independent
+columns and canonical rank establish the complete row-space equality.
+An all-zero matrix is handled as an exact successful rank-zero result.
+These are verification identities, not a replacement elimination algorithm.
+
+Each final real/imaginary component uses the existing checked MPFR rational
+projection once. The result remains typed approximate complex data; exact
+rank does not label its rounded entries as exact rationals. If the existing
+entrywise projection certificate is inconclusive, Swift computes the actual
+rounded reconstruction residual from the original input rationals/bits.
+Only that residual can reject the requested tolerance. A weak sufficient
+certificate does not silently relax or reject the actual numerical contract.
+
+The native ABI additionally enforces 4 MiB input, 100000 digits per signed
+integer excluding its minus sign, aggregate row heights at most 131072 bits,
+a conservative 256 MiB live exact-matrix reservation and 16 MiB output.
+The reservation accounts for fraction-free minor heights, intermediate
+products and live rectangular verification matrices. These are resource
+limits rather than rank thresholds. The 5001-digit fixed ratio remains
+admissible; thin 1024 by 1 and 1 by 1024 shapes keep the public dimension
+boundary. A synchronous FLINT call still has no cooperative mid-call
+cancellation hook.
+
+The new native checker compiles the actual product C++ source with
+-Wall -Wextra -Werror, identifies the loaded locked FLINT/GMP/MPFR symbols,
+and executes 26 independent result, malformed-input, budget and output
+ownership controls. It explicitly checks the upstream zero-input branch,
+rectangular ranks, wide coefficients and both maximum thin shapes.
+Its command is:
+
+python3 script/test_complex_matrix_rref_native.py --native-prefix .native-math --output artifacts/complex-matrix-rref-native
+
+This implementation checkpoint has not yet executed. The after workflow
+must run all original 31 fixed protocol cases and all 62 selected methods
+without altering inputs, expectations or tolerances. The before evidence
+below remains a separate historical result. Mac compilation, UI and full
+MAT-010 acceptance remain pending.
 
 ## Verification commands and status
 
@@ -125,4 +183,4 @@ show unsupported_operation for nonreal RREF; they are not preparation errors.
 links permanent full logs, exact XML, original requests/replies and the
 collector receipt, with hashes. The future implementation must retain these
 31 inputs and 15 methods unchanged. No new RREF implementation or Mac
-verification has run at this checkpoint.
+verification ran at that before checkpoint.
