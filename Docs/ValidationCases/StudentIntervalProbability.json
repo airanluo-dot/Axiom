@@ -1,0 +1,338 @@
+{
+  "schemaVersion": 1,
+  "scope": "Fixed Student-t interval inputs. Each case exercises both the structured probability operation and the public tdist(...).cdf(lower,upper) expression through CLI and MCP. Not final distribution acceptance.",
+  "reference": {
+    "input": "Exact stored binary64 values specified by hexadecimal strings.",
+    "method": "Independent integer-degree closed antiderivative using x=sqrt(nu)*tan(theta), finite cosine-power recurrence; Decimal atan and pi reuse the established test-only elementary primitive reference.",
+    "decimalDigits": 1200,
+    "projectionCheckDigits": 1600,
+    "rounding": "Compare two independently refined Decimal evaluations after one nearest binary64 projection; zero ULP tolerance. No reference answer is supplied to the product.",
+    "errorCodeCorrection": "The original d4baacc8 expectation for reversed-endpoints/expression was operation_error. Actual unchanged StatisticalExpressions ordering validation returns domain_error. Only that erroneous error-code expectation is corrected; all numerical expectations and inputs are unchanged."
+  },
+  "cases": [
+    {
+      "id": "df1-central",
+      "degrees": 1,
+      "lower": "0x0p+0",
+      "upper": "0x1p-80",
+      "location": "0x0p+0",
+      "scale": "0x1p+0"
+    },
+    {
+      "id": "df1-mirror",
+      "degrees": 1,
+      "lower": "-0x1p-80",
+      "upper": "0x0p+0",
+      "location": "0x0p+0",
+      "scale": "0x1p+0"
+    },
+    {
+      "id": "df1-cross-center",
+      "degrees": 1,
+      "lower": "-0x1p-80",
+      "upper": "0x1p-80",
+      "location": "0x0p+0",
+      "scale": "0x1p+0"
+    },
+    {
+      "id": "df1-adjacent-positive",
+      "degrees": 1,
+      "lower": "0x1p+0",
+      "upper": "0x1.0000000000001p+0",
+      "location": "0x0p+0",
+      "scale": "0x1p+0"
+    },
+    {
+      "id": "df1-adjacent-negative",
+      "degrees": 1,
+      "lower": "-0x1.0000000000001p+0",
+      "upper": "-0x1p+0",
+      "location": "0x0p+0",
+      "scale": "0x1p+0"
+    },
+    {
+      "id": "df1-shifted-adjacent",
+      "degrees": 1,
+      "lower": "0x1p+0",
+      "upper": "0x1.0000000000001p+0",
+      "location": "0x1p+0",
+      "scale": "0x1p+0"
+    },
+    {
+      "id": "df1-positive-tail",
+      "degrees": 1,
+      "lower": "0x1.9p+6",
+      "upper": "0x1.94p+6",
+      "location": "0x0p+0",
+      "scale": "0x1p+0"
+    },
+    {
+      "id": "df1-negative-tail",
+      "degrees": 1,
+      "lower": "-0x1.94p+6",
+      "upper": "-0x1.9p+6",
+      "location": "0x0p+0",
+      "scale": "0x1p+0"
+    },
+    {
+      "id": "df1-tiny-scale",
+      "degrees": 1,
+      "lower": "0x0p+0",
+      "upper": "0x1p-80",
+      "location": "0x0p+0",
+      "scale": "0x1p-80"
+    },
+    {
+      "id": "df1-affine-overflow-intermediate",
+      "degrees": 1,
+      "lower": "0x0p+0",
+      "upper": "0x1p+1023",
+      "location": "-0x1p+1023",
+      "scale": "0x1p+1023"
+    },
+    {
+      "id": "df1-two-rounded-half-underflows",
+      "degrees": 1,
+      "lower": "-0x0.0000000000001p-1022",
+      "upper": "0x0.0000000000001p-1022",
+      "location": "0x0p+0",
+      "scale": "0x1p+0"
+    },
+    {
+      "id": "df1-true-final-underflow",
+      "degrees": 1,
+      "lower": "0x0p+0",
+      "upper": "0x0.0000000000001p-1022",
+      "location": "0x0p+0",
+      "scale": "0x1p+0"
+    },
+    {
+      "id": "df1-nonzero-subnormal-probability",
+      "degrees": 1,
+      "lower": "0x0p+0",
+      "upper": "0x1p-1022",
+      "location": "0x0p+0",
+      "scale": "0x1p+0"
+    },
+    {
+      "id": "df1-full-finite-range",
+      "degrees": 1,
+      "lower": "-0x1.fffffffffffffp+1023",
+      "upper": "0x1.fffffffffffffp+1023",
+      "location": "0x0p+0",
+      "scale": "0x1p+0"
+    },
+    {
+      "id": "df1-equal-endpoints",
+      "degrees": 1,
+      "lower": "0x1p+0",
+      "upper": "0x1p+0",
+      "location": "0x0p+0",
+      "scale": "0x1p+0"
+    },
+    {
+      "id": "df2-central",
+      "degrees": 2,
+      "lower": "0x0p+0",
+      "upper": "0x1p-80",
+      "location": "0x0p+0",
+      "scale": "0x1p+0"
+    },
+    {
+      "id": "df2-mirror",
+      "degrees": 2,
+      "lower": "-0x1p-80",
+      "upper": "0x0p+0",
+      "location": "0x0p+0",
+      "scale": "0x1p+0"
+    },
+    {
+      "id": "df2-cross-center",
+      "degrees": 2,
+      "lower": "-0x1p-80",
+      "upper": "0x1p-80",
+      "location": "0x0p+0",
+      "scale": "0x1p+0"
+    },
+    {
+      "id": "df2-adjacent-positive",
+      "degrees": 2,
+      "lower": "0x1p+0",
+      "upper": "0x1.0000000000001p+0",
+      "location": "0x0p+0",
+      "scale": "0x1p+0"
+    },
+    {
+      "id": "df2-adjacent-negative",
+      "degrees": 2,
+      "lower": "-0x1.0000000000001p+0",
+      "upper": "-0x1p+0",
+      "location": "0x0p+0",
+      "scale": "0x1p+0"
+    },
+    {
+      "id": "df2-shifted-adjacent",
+      "degrees": 2,
+      "lower": "0x1p+0",
+      "upper": "0x1.0000000000001p+0",
+      "location": "0x1p+0",
+      "scale": "0x1p+0"
+    },
+    {
+      "id": "df2-positive-tail",
+      "degrees": 2,
+      "lower": "0x1.9p+6",
+      "upper": "0x1.94p+6",
+      "location": "0x0p+0",
+      "scale": "0x1p+0"
+    },
+    {
+      "id": "df2-negative-tail",
+      "degrees": 2,
+      "lower": "-0x1.94p+6",
+      "upper": "-0x1.9p+6",
+      "location": "0x0p+0",
+      "scale": "0x1p+0"
+    },
+    {
+      "id": "df2-tiny-scale",
+      "degrees": 2,
+      "lower": "0x0p+0",
+      "upper": "0x1p-80",
+      "location": "0x0p+0",
+      "scale": "0x1p-80"
+    },
+    {
+      "id": "df2-affine-overflow-intermediate",
+      "degrees": 2,
+      "lower": "0x0p+0",
+      "upper": "0x1p+1023",
+      "location": "-0x1p+1023",
+      "scale": "0x1p+1023"
+    },
+    {
+      "id": "df2-two-rounded-half-underflows",
+      "degrees": 2,
+      "lower": "-0x0.0000000000001p-1022",
+      "upper": "0x0.0000000000001p-1022",
+      "location": "0x0p+0",
+      "scale": "0x1p+0"
+    },
+    {
+      "id": "df2-true-final-underflow",
+      "degrees": 2,
+      "lower": "0x0p+0",
+      "upper": "0x0.0000000000001p-1022",
+      "location": "0x0p+0",
+      "scale": "0x1p+0"
+    },
+    {
+      "id": "df2-nonzero-subnormal-probability",
+      "degrees": 2,
+      "lower": "0x0p+0",
+      "upper": "0x1p-1022",
+      "location": "0x0p+0",
+      "scale": "0x1p+0"
+    },
+    {
+      "id": "df2-full-finite-range",
+      "degrees": 2,
+      "lower": "-0x1.fffffffffffffp+1023",
+      "upper": "0x1.fffffffffffffp+1023",
+      "location": "0x0p+0",
+      "scale": "0x1p+0"
+    },
+    {
+      "id": "df2-equal-endpoints",
+      "degrees": 2,
+      "lower": "0x1p+0",
+      "upper": "0x1p+0",
+      "location": "0x0p+0",
+      "scale": "0x1p+0"
+    },
+    {
+      "id": "df3-central",
+      "degrees": 3,
+      "lower": "0x0p+0",
+      "upper": "0x1p-80",
+      "location": "0x0p+0",
+      "scale": "0x1p+0"
+    },
+    {
+      "id": "df3-mirror",
+      "degrees": 3,
+      "lower": "-0x1p-80",
+      "upper": "0x0p+0",
+      "location": "0x0p+0",
+      "scale": "0x1p+0"
+    },
+    {
+      "id": "df3-ordinary",
+      "degrees": 3,
+      "lower": "-0x1p+0",
+      "upper": "0x1p+1",
+      "location": "0x0p+0",
+      "scale": "0x1p+0"
+    },
+    {
+      "id": "df5-central",
+      "degrees": 5,
+      "lower": "0x0p+0",
+      "upper": "0x1p-80",
+      "location": "0x0p+0",
+      "scale": "0x1p+0"
+    },
+    {
+      "id": "df5-mirror",
+      "degrees": 5,
+      "lower": "-0x1p-80",
+      "upper": "0x0p+0",
+      "location": "0x0p+0",
+      "scale": "0x1p+0"
+    },
+    {
+      "id": "df5-ordinary",
+      "degrees": 5,
+      "lower": "-0x1p+0",
+      "upper": "0x1p+1",
+      "location": "0x0p+0",
+      "scale": "0x1p+0"
+    },
+    {
+      "id": "reversed-endpoints",
+      "degrees": 1,
+      "lower": "0x1p+0",
+      "upper": "0x0p+0",
+      "location": "0x0p+0",
+      "scale": "0x1p+0",
+      "expectedErrors": {
+        "structured": "operation_error",
+        "expression": "domain_error"
+      }
+    },
+    {
+      "id": "invalid-zero-degrees",
+      "degrees": 0,
+      "lower": "0x0p+0",
+      "upper": "0x1p+0",
+      "location": "0x0p+0",
+      "scale": "0x1p+0",
+      "expectedErrors": {
+        "structured": "operation_error",
+        "expression": "domain_error"
+      }
+    },
+    {
+      "id": "invalid-zero-scale",
+      "degrees": 1,
+      "lower": "0x0p+0",
+      "upper": "0x1p+0",
+      "location": "0x0p+0",
+      "scale": "0x0p+0",
+      "expectedErrors": {
+        "structured": "operation_error",
+        "expression": "domain_error"
+      }
+    }
+  ]
+}

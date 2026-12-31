@@ -1,0 +1,400 @@
+{
+  "schemaVersion": 1,
+  "sourceCommit": "8b6f40954c2ed392ef7839be9ec05658e3d81823",
+  "sourceFingerprint": "634e0a2202a2fe318f267da4aa9f03e1806b17efc7c315fb2ae481cd81509893",
+  "worktreeChanges": [],
+  "run": 52997986447,
+  "job": 164096764001,
+  "conclusion": "failure",
+  "xml": {
+    "portable-tests.xml": {
+      "testcases": 1572,
+      "uniqueIdentities": 1572,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "portable-tests-swift-testing.xml": {
+      "testcases": 75,
+      "uniqueIdentities": 75,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  },
+  "independentReferenceSuiteCount": 75,
+  "failedScripts": [
+    "script/test_conic_area_reference.py"
+  ],
+  "optimized": [
+    {
+      "path": "optimized/PrecisionResults.json",
+      "caseCount": 95,
+      "cliPassed": 95,
+      "mcpPassed": 95,
+      "failedIDs": []
+    },
+    {
+      "path": "optimized/LinearAlgebraResults.json",
+      "caseCount": 16,
+      "cliPassed": 16,
+      "mcpPassed": 16,
+      "failedIDs": []
+    },
+    {
+      "path": "optimized/ListControlResults.json",
+      "caseCount": 32,
+      "cliPassed": 32,
+      "mcpPassed": 32,
+      "failedIDs": []
+    },
+    {
+      "path": "optimized/CollectionResults.json",
+      "caseCount": 19,
+      "cliPassed": 19,
+      "mcpPassed": 19,
+      "failedIDs": []
+    },
+    {
+      "path": "optimized/RationalIntegrationResults.json",
+      "caseCount": 20,
+      "cliPassed": 20,
+      "mcpPassed": 20,
+      "failedIDs": []
+    },
+    {
+      "path": "optimized/ComplexRREFResults.json",
+      "caseCount": 31,
+      "cliPassed": 31,
+      "mcpPassed": 31,
+      "failedIDs": []
+    },
+    {
+      "path": "optimized/ConicAreaResults.json",
+      "caseCount": 38,
+      "cliPassed": 38,
+      "mcpPassed": 37,
+      "failedIDs": [
+        "stored-document-measure"
+      ]
+    }
+  ],
+  "optimizedBinarySHA256": {
+    "axiom": "9267129a0f0d15697965cc30f830731fd4b9fa2336576002b496b52e0479877b",
+    "axiom-mcp": "97f0c0729bbeb615bcca6ad55800117cb5c3079a8ef65fe400d168b01f8c7daf"
+  },
+  "optimizedRationalTranscripts": [
+    {
+      "path": "optimized/RationalIntegrationResults-transcripts/CLI-differentiateReturnedPrimitive.json",
+      "protocol": "CLI",
+      "phase": "differentiateReturnedPrimitive",
+      "requestCount": 19,
+      "exitCode": 0,
+      "mathematicalVerificationCompletedAtTransportCapture": false
+    },
+    {
+      "path": "optimized/RationalIntegrationResults-transcripts/CLI-evaluateReturnedExpressions.json",
+      "protocol": "CLI",
+      "phase": "evaluateReturnedExpressions",
+      "requestCount": 264,
+      "exitCode": 0,
+      "mathematicalVerificationCompletedAtTransportCapture": false
+    },
+    {
+      "path": "optimized/RationalIntegrationResults-transcripts/CLI-integrate.json",
+      "protocol": "CLI",
+      "phase": "integrate",
+      "requestCount": 20,
+      "exitCode": 0,
+      "mathematicalVerificationCompletedAtTransportCapture": false
+    },
+    {
+      "path": "optimized/RationalIntegrationResults-transcripts/MCP-differentiateReturnedPrimitive.json",
+      "protocol": "MCP",
+      "phase": "differentiateReturnedPrimitive",
+      "requestCount": 19,
+      "exitCode": 0,
+      "mathematicalVerificationCompletedAtTransportCapture": false
+    },
+    {
+      "path": "optimized/RationalIntegrationResults-transcripts/MCP-evaluateReturnedExpressions.json",
+      "protocol": "MCP",
+      "phase": "evaluateReturnedExpressions",
+      "requestCount": 264,
+      "exitCode": 0,
+      "mathematicalVerificationCompletedAtTransportCapture": false
+    },
+    {
+      "path": "optimized/RationalIntegrationResults-transcripts/MCP-integrate.json",
+      "protocol": "MCP",
+      "phase": "integrate",
+      "requestCount": 20,
+      "exitCode": 0,
+      "mathematicalVerificationCompletedAtTransportCapture": false
+    }
+  ],
+  "originalArchive": {
+    "id": 18344216394,
+    "bytes": 4264399,
+    "SHA256": "039e86c3defe959a8fc8f2d71134b01cbfd452e9f7ff7043e5da8e8faa5531c8"
+  },
+  "selectedOriginalArchive": {
+    "bytes": 392410,
+    "sha256": "aa50c454b541539ee3625a48d23bbefa0659a66054f68642673850b1d8023974",
+    "members": 25
+  },
+  "originalReader": {
+    "sourceCommit": "0523df96d603bc20c30f234a10ad0c3f448f7605",
+    "run": 52999800806,
+    "job": 164102876258,
+    "productRerun": false,
+    "metadataIssue": "Reader report.area[].failures mistakenly tested absent flat cliPassed/mcpPassed keys and therefore listed every row. Root used unchanged original nested CLI.passed/MCP.passed to verify the sole failed stored-document-measure case. All original bytes and the uncorrected reader report are retained.",
+    "firstAttempt": {
+      "sourceCommit": "817aed8f5ae2bf6a7d33a53e72bb666315617154",
+      "run": 52999655329,
+      "job": 164102379073,
+      "conclusion": "failure",
+      "cause": "Optional binaryDirectory field absent; all original archive/source/count checks had passed before this readback-only KeyError."
+    }
+  },
+  "areaActualFailures": [
+    {
+      "path": "conic-area/ReferenceResults.json",
+      "sourceCommit": "8b6f40954c2ed392ef7839be9ec05658e3d81823",
+      "caseCount": 38,
+      "cliPassed": 38,
+      "mcpPassed": 37,
+      "failed": [
+        {
+          "id": "stored-document-measure",
+          "request": {
+            "operation": "geometry",
+            "arguments": {
+              "op": "measure",
+              "geometry": {
+                "nodes": [
+                  {
+                    "id": "o",
+                    "label": "o",
+                    "construction": {
+                      "freePoint": {
+                        "_0": {
+                          "x": 0,
+                          "y": 0
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "id": "e",
+                    "label": "e",
+                    "construction": {
+                      "conic": {
+                        "_0": {
+                          "ellipse": {
+                            "center": {
+                              "x": 0,
+                              "y": 0
+                            },
+                            "semiMajor": 2,
+                            "semiMinor": 1,
+                            "rotation": 0
+                          }
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "id": "r",
+                    "label": "r",
+                    "construction": {
+                      "rotate": {
+                        "object": "e",
+                        "center": "o",
+                        "angle": 0
+                      }
+                    }
+                  }
+                ],
+                "constraints": []
+              },
+              "id": "r",
+              "measurement": "area"
+            }
+          },
+          "expected": {
+            "kind": "ellipse-area",
+            "coefficients": [
+              "1/4",
+              "0",
+              "1",
+              "0",
+              "0",
+              "-1"
+            ],
+            "outputKind": "number",
+            "coverageIDs": [
+              "GEO-006",
+              "GEO-020",
+              "GEO-033"
+            ]
+          },
+          "CLI": {
+            "passed": true,
+            "issues": [],
+            "reply": {
+              "ok": true,
+              "result": 6.283185307179586
+            }
+          },
+          "MCP": {
+            "passed": false,
+            "issues": [
+              "MCP text and structured response disagree",
+              "The measured area differs from the independent final binary64 projection",
+              "CLI/MCP results differ"
+            ],
+            "reply": {
+              "id": "stored-document-measure",
+              "jsonrpc": "2.0",
+              "result": {
+                "content": [
+                  {
+                    "text": "6.283185307179586",
+                    "type": "text"
+                  }
+                ],
+                "isError": false,
+                "structuredContent": {
+                  "result": 6.283185307179586
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "path": "optimized/ConicAreaResults.json",
+      "sourceCommit": "8b6f40954c2ed392ef7839be9ec05658e3d81823",
+      "caseCount": 38,
+      "cliPassed": 38,
+      "mcpPassed": 37,
+      "failed": [
+        {
+          "id": "stored-document-measure",
+          "request": {
+            "operation": "geometry",
+            "arguments": {
+              "op": "measure",
+              "geometry": {
+                "nodes": [
+                  {
+                    "id": "o",
+                    "label": "o",
+                    "construction": {
+                      "freePoint": {
+                        "_0": {
+                          "x": 0,
+                          "y": 0
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "id": "e",
+                    "label": "e",
+                    "construction": {
+                      "conic": {
+                        "_0": {
+                          "ellipse": {
+                            "center": {
+                              "x": 0,
+                              "y": 0
+                            },
+                            "semiMajor": 2,
+                            "semiMinor": 1,
+                            "rotation": 0
+                          }
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "id": "r",
+                    "label": "r",
+                    "construction": {
+                      "rotate": {
+                        "object": "e",
+                        "center": "o",
+                        "angle": 0
+                      }
+                    }
+                  }
+                ],
+                "constraints": []
+              },
+              "id": "r",
+              "measurement": "area"
+            }
+          },
+          "expected": {
+            "kind": "ellipse-area",
+            "coefficients": [
+              "1/4",
+              "0",
+              "1",
+              "0",
+              "0",
+              "-1"
+            ],
+            "outputKind": "number",
+            "coverageIDs": [
+              "GEO-006",
+              "GEO-020",
+              "GEO-033"
+            ]
+          },
+          "CLI": {
+            "passed": true,
+            "issues": [],
+            "reply": {
+              "ok": true,
+              "result": 6.283185307179586
+            }
+          },
+          "MCP": {
+            "passed": false,
+            "issues": [
+              "MCP text and structured response disagree",
+              "The measured area differs from the independent final binary64 projection",
+              "CLI/MCP results differ"
+            ],
+            "reply": {
+              "id": "stored-document-measure",
+              "jsonrpc": "2.0",
+              "result": {
+                "content": [
+                  {
+                    "text": "6.283185307179586",
+                    "type": "text"
+                  }
+                ],
+                "isError": false,
+                "structuredContent": {
+                  "result": 6.283185307179586
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "scope": "Source-specific original Linux results. New Build 76 is not executed. Old 38/37 receipt remains a failed receipt; no retroactive pass.",
+  "physicalMacAcceptance": "pending",
+  "optimizedRationalRequestsPerHelper": {
+    "CLI": 303,
+    "MCP": 303
+  }
+}

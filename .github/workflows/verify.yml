@@ -82,6 +82,12 @@ jobs:
       - name: Verify conic area before final projection through the installed ABI
         if: ${{ !cancelled() && steps.portable-dependencies.outcome == 'success' }}
         run: python3 script/test_conic_area_native.py
+      - name: Verify complete ellipse perimeter through the installed ABI
+        if: ${{ !cancelled() && steps.portable-dependencies.outcome == 'success' }}
+        run: python3 script/test_conic_perimeter_native.py
+      - name: Verify finite Student t intervals through the installed ABI
+        if: ${{ !cancelled() && steps.portable-dependencies.outcome == 'success' }}
+        run: python3 script/test_student_interval_native.py
       - name: Verify newly used FLINT functions
         if: ${{ !cancelled() && steps.portable-dependencies.outcome == 'success' }}
         run: python3 script/test_native_flint_functions.py
@@ -103,11 +109,16 @@ jobs:
           python3 script/check_repository.py
           python3 script/test_coverage_gate.py
           python3 script/test_installed_docs.py
+          python3 -O script/test_document_handlers.py
           python3 script/app_icon.py
           python3 script/test_conic_transform_reference.py --self-test
           python3 script/test_centered_affine_reference.py --self-test
           python3 script/test_conic_area_reference.py --self-test
+          python3 script/replay_conic_area_mcp_contract.py
+          python3 script/test_conic_perimeter_reference.py --self-test
+          python3 script/test_student_interval_reference.py --check-reference
           python3 script/test_partial_fraction_transport.py
+          python3 script/test_component_release_evidence.py
           swiftc -frontend -parse Tests/AxiomStudentUITests/StudentWorkflowUITests.swift Tests/AxiomFinderUITests/FinderWorkflowUITests.swift Sources/AxiomApp/Views/Plot2DView.swift Sources/AxiomApp/Views/WorkspaceWindowSizing.swift
           python3 script/test_release_history.py
           python3 script/test_distribution.py
@@ -186,6 +197,21 @@ jobs:
         run: >-
           python3 script/test_conic_area_reference.py --binary-dir .build/release
           --output artifacts/optimized/ConicAreaResults.json
+      - name: Verify optimized complex matrix spaces through the actual helpers
+        if: ${{ !cancelled() && steps.optimized-cli.outcome == 'success' && steps.optimized-mcp.outcome == 'success' }}
+        run: >-
+          python3 script/test_complex_matrix_spaces_reference.py --binary-dir .build/release
+          --output artifacts/optimized/ComplexSpacesResults.json
+      - name: Verify optimized complete conic perimeters through the actual helpers
+        if: ${{ !cancelled() && steps.optimized-cli.outcome == 'success' && steps.optimized-mcp.outcome == 'success' }}
+        run: >-
+          python3 script/test_conic_perimeter_reference.py --binary-dir .build/release
+          --output artifacts/optimized/ConicPerimeterResults.json
+      - name: Verify narrow Student t intervals through optimized helpers
+        if: ${{ !cancelled() && steps.optimized-cli.outcome == 'success' && steps.optimized-mcp.outcome == 'success' }}
+        run: >-
+          python3 script/test_student_interval_reference.py --binary-dir .build/release
+          --output artifacts/optimized/StudentIntervalResults.json
       - name: Preserve original portable test XML and reference-suite receipts
         if: ${{ always() }}
         run: python3 script/emit_native_test_evidence.py --profile portable --test-step-outcome '${{ steps.portable-tests.outcome }}'
@@ -212,6 +238,7 @@ jobs:
             artifacts/scientific-functions/
             artifacts/normal-tail/ReferenceResults.json
             artifacts/normal-interval/ReferenceResults.json
+            artifacts/student-interval/*.json
             artifacts/inference/
             artifacts/descriptive/ReferenceResults.json
             artifacts/sturm-zero-root-solve/ReferenceResults.json
@@ -228,6 +255,8 @@ jobs:
             artifacts/conic-transform/
             artifacts/centered-affine/
             artifacts/conic-area/
+            artifacts/conic-perimeter/
+            artifacts/conic-area-mcp-contract/ReplayResults.json
             artifacts/offline-library/ReferenceResults.json
             artifacts/statistical-plot-fences/
             artifacts/statistical-plot-expressions/*.json
@@ -262,6 +291,7 @@ jobs:
             artifacts/complex-matrix-determinant/
             artifacts/complex-matrix-inverse/
             artifacts/complex-matrix-rref/
+            artifacts/complex-matrix-spaces/
             artifacts/complex-matrix-unified/
             artifacts/matrix-input/ReferenceResults.json
             artifacts/protocol/InterfaceResults.json
@@ -344,6 +374,12 @@ jobs:
       - name: Verify conic area before final projection through the installed ABI
         if: ${{ !cancelled() && steps.native-environment.outcome == 'success' }}
         run: python3 script/test_conic_area_native.py
+      - name: Verify complete ellipse perimeter through the installed ABI
+        if: ${{ !cancelled() && steps.native-environment.outcome == 'success' }}
+        run: python3 script/test_conic_perimeter_native.py
+      - name: Verify finite Student t intervals through the installed ABI
+        if: ${{ !cancelled() && steps.native-environment.outcome == 'success' }}
+        run: python3 script/test_student_interval_native.py
       - name: Verify newly used FLINT functions
         if: ${{ !cancelled() && steps.native-environment.outcome == 'success' }}
         run: python3 script/test_native_flint_functions.py
@@ -460,6 +496,12 @@ jobs:
         if: ${{ !cancelled() && steps.native-environment.outcome == 'success' }}
         run: |
           python3 script/run_reference_checks.py
+      - name: Integrate, differentiate and re-evaluate through both packaged helpers
+        if: ${{ !cancelled() && steps.distribution.outcome == 'success' }}
+        run: >-
+          python3 script/test_rational_partial_fractions_reference.py
+          --binary-dir dist/Axiom.app/Contents/Helpers
+          --output artifacts/rational-packaged/ReferenceResults.json
       - name: Inspect the packaged PNG and PDF exports in both file exchange directions
         if: ${{ !cancelled() && steps.distribution.outcome == 'success' }}
         run: python3 script/test_native_format_roundtrip.py --app dist/Axiom.app
@@ -520,6 +562,17 @@ jobs:
             artifacts/complex-matrix-determinant/ReferenceResults.json
             artifacts/complex-matrix-unified/ReferenceResults.json
             artifacts/centered-affine/ReferenceResults.json
+            artifacts/rational-partial-fractions/ReferenceResults.json
+            artifacts/rational-packaged/ReferenceResults.json
+            artifacts/complex-matrix-rref/ReferenceResults.json
+            artifacts/complex-matrix-rref-native/Results.json
+            artifacts/conic-area/ReferenceResults.json
+            artifacts/conic-area/NativeResults.json
+            artifacts/complex-matrix-spaces/ReferenceResults.json
+            artifacts/conic-perimeter/ReferenceResults.json
+            artifacts/conic-perimeter/NativeResults.json
+            artifacts/student-interval/ReferenceResults.json
+            artifacts/student-interval/NativeResults.json
           if-no-files-found: warn
           retention-days: 14
       - name: Exercise the native student save and reopen workflow
@@ -592,6 +645,7 @@ jobs:
             artifacts/complex-matrix-determinant/
             artifacts/complex-matrix-inverse/
             artifacts/complex-matrix-rref/
+            artifacts/complex-matrix-spaces/
             artifacts/complex-matrix-unified/
             artifacts/matrix-input/ReferenceResults.json
             artifacts/protocol/InterfaceResults.json
@@ -627,9 +681,11 @@ jobs:
             artifacts/scientific-functions/
             artifacts/normal-tail/ReferenceResults.json
             artifacts/normal-interval/ReferenceResults.json
+            artifacts/student-interval/*.json
             artifacts/inference/
             artifacts/descriptive/ReferenceResults.json
             artifacts/sturm-zero-root-solve/ReferenceResults.json
+            artifacts/rational-packaged/ReferenceResults.json
             artifacts/rational-partial-fractions/
             artifacts/batch/ReferenceResults.json
             artifacts/file-management/ReferenceResults.json
@@ -643,6 +699,7 @@ jobs:
             artifacts/conic-transform/
             artifacts/centered-affine/
             artifacts/conic-area/
+            artifacts/conic-perimeter/
             artifacts/offline-library/ReferenceResults.json
             artifacts/statistical-plot-fences/
             artifacts/statistical-plot-expressions/*.json

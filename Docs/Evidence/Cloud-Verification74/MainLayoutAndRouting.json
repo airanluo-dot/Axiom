@@ -1,0 +1,72 @@
+{
+  "commit": "a500c36399d3317f949e3eb70e35623646c2ba52",
+  "tree": "d132eff3d39582ed6e5e77db3d0e031f7ab50b0e",
+  "sourceFingerprint": "c439bd405a4c1f177a14fbc396dbc27cb253a6c1fd5c81ca184a06499be43db9",
+  "artifact": 18344374998,
+  "digest": "sha256:c032b362e68684db23645da0ed5b05a9a3bc2471282a22babc6184ac3a4fe38d",
+  "run": 52995038246,
+  "uiPassed": true,
+  "issues": [],
+  "cases": [
+    {
+      "document": "UIResults.json",
+      "status": "passed",
+      "step": "complete",
+      "error": null,
+      "retainedLayouts": 0
+    },
+    {
+      "document": "StatisticalUIResults.json",
+      "status": "passed",
+      "step": "complete",
+      "error": null,
+      "retainedLayouts": 0
+    },
+    {
+      "document": "StatisticalSettingsUIResults.json",
+      "status": "passed",
+      "step": "complete",
+      "error": null,
+      "retainedLayouts": 0
+    }
+  ],
+  "screens": [],
+  "finder": {
+    "passed": false,
+    "issues": [
+      "Actual Finder XCUITest execution failed",
+      "Finder native result gate: The independent native Finder case did not pass without skips",
+      "Finder original attachment/binding: The independent Finder UI method did not finish",
+      "The exact independent Finder case was not bound to its original attachment"
+    ],
+    "artifact": 18345336636,
+    "digest": "sha256:9be721597f48b18937494c5f74a9420179bef028c9137b4ab0512c2a2ebcb59c",
+    "observed": [
+      {
+        "contentType": "io.github.airanluo-dot.axiom.workspace",
+        "foreground": "Finder",
+        "hasDefaultHandler": true,
+        "defaultIsPackagedApp": false,
+        "packagedAppIsAvailable": true,
+        "runningAxiomCount": 1,
+        "availableHandlerCount": 15,
+        "name": "handlersBeforeClick"
+      },
+      {
+        "contentType": "io.github.airanluo-dot.axiom.workspace",
+        "foreground": "other-Axiom",
+        "hasDefaultHandler": true,
+        "defaultIsPackagedApp": false,
+        "packagedAppIsAvailable": true,
+        "runningAxiomCount": 2,
+        "availableHandlerCount": 15,
+        "name": "handlersAfterClick"
+      }
+    ],
+    "status": "failed",
+    "currentStep": "finder-double-click",
+    "error": "Failure(message: \"Finder double-click did not activate the configured Axiom application\")",
+    "applicationStateAtFailure": "XCUIApplicationState(rawValue: 3)"
+  },
+  "scope": "Hosted macOS automation. No manual Mac testing claimed. The record preserves all original failure outcomes and independently recomputes containment when supplied."
+}

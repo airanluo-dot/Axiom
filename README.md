@@ -1,25 +1,38 @@
 # Axiom · 公理
 
 A native macOS 27 mathematical computing, graphing and Agent workspace for Apple
-Silicon. The single full-scope delivery target is **Axiom 0.1.0 Beta 1**
-(`v0.1.0-beta.1`). This tree is **unreleased development source**. No complete
-Desmos replacement, validated installer or physical Mac acceptance is claimed
-until the coverage and release gates pass.
+Silicon. **Axiom 0.1.0 Beta 1** (`v0.1.0-beta.1`) is intended for early
+testing. See [GitHub Releases](https://github.com/airanluo-dot/Axiom/releases)
+for published binaries and [release checks](Docs/ReleaseValidation.md) for
+the artifact and signing policy. Use a copy of important work during testing.
 
-## 实际原生界面记录
+## 开始试用
 
-新建空白工作区，点击「试试抛物线与直线」，右侧可查看交点 **(−2, 0)** 和 **(4, 6)**。可以把 `y=x+2` 改为 `y=x+3`，按 ⌘Z 撤销并保存；[示例文档](Examples/ParabolaAndLine.axiom)与[入门手册](Docs/OfflineGuide.md)随应用安装。
+公理运行在搭载 Apple Silicon 的 macOS 27 电脑上。请先阅读
+[Beta 1 安装说明、签名状态和试用限制](Docs/ReleaseNotes/v0.1.0-beta.1.md)，
+在 [GitHub Releases](https://github.com/airanluo-dot/Axiom/releases) 查看可用的下载和校验文件。
+试用时请使用重要文档的副本。
 
-以下图片来自 [a69 的实际原生测试](https://github.com/airanluo-dot/Axiom/actions/runs/52971447946/job/164008168893)，分别是重开的学生文档、空白工作区与重开的统计文档。它们对应当次 Apple Silicon 虚拟 Mac 的源码和界面；后续集成、实体设备及完整目标仍需各自验收。
+新建空白工作区，点击「试试抛物线与直线」。选中图线，右侧会列出交点
+**(−2, 0)** 和 **(4, 6)**。把 `y=x+2` 改为 `y=x+3` 观察变化，
+按 ⌘Z 撤销，再按 ⌘S 保存。重开文档后仍可编辑两条曲线。
+[示例文档](Examples/ParabolaAndLine.axiom)和[入门手册](Docs/OfflineGuide.md)都随应用安装。
 
-![原生抛物线与直线，检查器列出两个交点](Docs/Evidence/Cloud-UI-a69bcfd-05-reopened-curves-and-intersections.png)
+下图来自 [Build 68 的原生界面测试](https://github.com/airanluo-dot/Axiom/actions/runs/52971447946/job/164008168893)，
+展示重开已保存的学生文档后，图形和交点如何同时显示。
+
+![公理中的抛物线和直线，右侧检查器列出两个已证明的交点](Docs/Evidence/Cloud-UI-a69bcfd-05-reopened-curves-and-intersections.png)
 
 <details>
-<summary>查看同一次运行的空白工作区与统计图</summary>
+<summary>查看同一次运行的空白工作区和统计图</summary>
 
-![空白工作区中的表达式、图形、导入及示例入口](Docs/Evidence/Cloud-UI-a69bcfd-00-empty-workspace.png)
+可以直接输入公式，也可以载入示例。
 
-![重开的直方图、点图和箱线图工作区](Docs/Evidence/Cloud-UI-a69bcfd-settings15-reopened-1.png)
+![空白文档中的新建表达式、绘制图像、导入和示例入口](Docs/Evidence/Cloud-UI-a69bcfd-00-empty-workspace.png)
+
+对同一组数据改变分组对齐方式或纵轴，再把图形设置和数据一起保存。
+
+![重开的统计工作区中同时显示直方图、点图和箱线图](Docs/Evidence/Cloud-UI-a69bcfd-settings15-reopened-1.png)
 
 </details>
 
@@ -93,11 +106,10 @@ release metadata. No Desmos API, account requirement or embedded browser is used
 - [Open document schema](Schema/workspace.schema.json)
 - [Contributor/Agent instructions](AGENTS.md)
 
-The coverage ledger retains every requirement for the same complete first Beta.
-It distinguishes partial/source implementation from automated verification and
-acceptance. Generic OCR is not claimed to recognize arbitrary 2D handwritten
+The 358 reference entries track the full product goals, implemented portions,
+automated checks and actual acceptance separately. Individual sign-off and
+physical Mac testing are optional for this trial. Generic OCR is not claimed to recognize arbitrary 2D handwritten
 math. Numerical candidates are not advertised as global symbolic proofs.
-Release automation refuses incomplete scope or missing native/physical evidence.
 
 ## Versions
 
@@ -106,4 +118,4 @@ Generated Xcode/bundle versions remain numeric, while Beta metadata is separate.
 SemVer comparison is numeric, Stable follows same-version Betas, and update
 selection never downgrades. Beta accepts Beta/Stable; Stable defaults to Stable.
 Published tags are immutable. Releases need real DMG/ZIP files, SHA256 checksums,
-complete acceptance and accurate release notes.
+a source-bound manifest and accurate release notes.

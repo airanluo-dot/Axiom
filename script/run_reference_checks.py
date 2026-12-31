@@ -31,6 +31,7 @@ SUITES = (
     'test_distribution_density_reference.py',
     'test_normal_tail_reference.py',
     'test_normal_interval_reference.py',
+    'test_student_interval_reference.py',
     'test_inference_reference.py',
     'test_descriptive_reference.py',
     'test_statistical_plot_fences_reference.py',
@@ -92,7 +93,9 @@ SUITES = (
     'test_complex_matrix_inverse_reference.py',
     'test_complex_matrix_inverse_unified_reference.py',
     'test_complex_matrix_rref_reference.py',
+    'test_complex_matrix_spaces_reference.py',
     'test_conic_area_reference.py',
+    'test_conic_perimeter_reference.py',
     'test_student_workflow.py',
 )
 

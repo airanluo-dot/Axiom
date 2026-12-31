@@ -1,0 +1,1711 @@
+{
+  "schemaVersion": 1,
+  "sourceCommit": "e73f389758efa830a141d106a7c824bb465fc5a2",
+  "sourceFingerprint": "0126e1b70e9d42bafeada975e1838b6dc7f98fcf4b93eae2e0df2f60fc00d016",
+  "worktreeChanges": [],
+  "startedAt": "2026-12-31T16:39:23.392686+00:00",
+  "system": "Linux",
+  "architecture": "x86_64",
+  "sources": {
+    "Sources/CNativeMath/InferenceTails.cpp": "fb13d706ad41026fa9859525f2e214834bae32511118113f76d048c42919ced9",
+    "Sources/CNativeMath/include/AxiomInferenceTails.h": "1d06080ff3e8bdb975bac16b060574ac321d5d81cb75938c11ceceea6d85b6e2"
+  },
+  "fixtureSHA256": "140dcf053452bed15d52d4ac6819395bd6f2b00a921fd8c83ffa4b2d0853256d",
+  "nativePrefix": "/__w/Axiom/Axiom/.native-math",
+  "lockSHA256": "671adaced704bc26404417016e7af7d7dfc469fff7258f5fd7542f00d63a48fa",
+  "buildReceiptPath": "/__w/Axiom/Axiom/.native-math/BuildReceipt.json",
+  "library": "/__w/Axiom/Axiom/artifacts/student-interval/libStudentIntervalTests.so",
+  "results": [
+    {
+      "id": "df1-central/structured",
+      "request": {
+        "name": "tdist",
+        "op": "probability",
+        "df": 1,
+        "shift": 0.0,
+        "scale": 1.0,
+        "lower": 0.0,
+        "upper": 8.271806125530277e-25
+      },
+      "expectedHex": "0x1.45f306dc9c883p-82",
+      "actualHex": "0x1.45f306dc9c883p-82",
+      "status": 0,
+      "precision": 128,
+      "elapsedSeconds": 0.0002622359999975288,
+      "passed": true
+    },
+    {
+      "id": "df1-mirror/structured",
+      "request": {
+        "name": "tdist",
+        "op": "probability",
+        "df": 1,
+        "shift": 0.0,
+        "scale": 1.0,
+        "lower": -8.271806125530277e-25,
+        "upper": 0.0
+      },
+      "expectedHex": "0x1.45f306dc9c883p-82",
+      "actualHex": "0x1.45f306dc9c883p-82",
+      "status": 0,
+      "precision": 128,
+      "elapsedSeconds": 5.507599999532431e-05,
+      "passed": true
+    },
+    {
+      "id": "df1-cross-center/structured",
+      "request": {
+        "name": "tdist",
+        "op": "probability",
+        "df": 1,
+        "shift": 0.0,
+        "scale": 1.0,
+        "lower": -8.271806125530277e-25,
+        "upper": 8.271806125530277e-25
+      },
+      "expectedHex": "0x1.45f306dc9c883p-81",
+      "actualHex": "0x1.45f306dc9c883p-81",
+      "status": 0,
+      "precision": 128,
+      "elapsedSeconds": 3.38130000017145e-05,
+      "passed": true
+    },
+    {
+      "id": "df1-adjacent-positive/structured",
+      "request": {
+        "name": "tdist",
+        "op": "probability",
+        "df": 1,
+        "shift": 0.0,
+        "scale": 1.0,
+        "lower": 1.0,
+        "upper": 1.0000000000000002
+      },
+      "expectedHex": "0x1.45f306dc9c882p-55",
+      "actualHex": "0x1.45f306dc9c882p-55",
+      "status": 0,
+      "precision": 128,
+      "elapsedSeconds": 0.00011866200000554272,
+      "passed": true
+    },
+    {
+      "id": "df1-adjacent-negative/structured",
+      "request": {
+        "name": "tdist",
+        "op": "probability",
+        "df": 1,
+        "shift": 0.0,
+        "scale": 1.0,
+        "lower": -1.0000000000000002,
+        "upper": -1.0
+      },
+      "expectedHex": "0x1.45f306dc9c882p-55",
+      "actualHex": "0x1.45f306dc9c882p-55",
+      "status": 0,
+      "precision": 128,
+      "elapsedSeconds": 0.00010461700000519158,
+      "passed": true
+    },
+    {
+      "id": "df1-shifted-adjacent/structured",
+      "request": {
+        "name": "tdist",
+        "op": "probability",
+        "df": 1,
+        "shift": 1.0,
+        "scale": 1.0,
+        "lower": 1.0,
+        "upper": 1.0000000000000002
+      },
+      "expectedHex": "0x1.45f306dc9c883p-54",
+      "actualHex": "0x1.45f306dc9c883p-54",
+      "status": 0,
+      "precision": 128,
+      "elapsedSeconds": 3.105999999775122e-05,
+      "passed": true
+    },
+    {
+      "id": "df1-positive-tail/structured",
+      "request": {
+        "name": "tdist",
+        "op": "probability",
+        "df": 1,
+        "shift": 0.0,
+        "scale": 1.0,
+        "lower": 100.0,
+        "upper": 101.0
+      },
+      "expectedHex": "0x1.0859079ca5e1ep-15",
+      "actualHex": "0x1.0859079ca5e1ep-15",
+      "status": 0,
+      "precision": 128,
+      "elapsedSeconds": 4.058099999326714e-05,
+      "passed": true
+    },
+    {
+      "id": "df1-negative-tail/structured",
+      "request": {
+        "name": "tdist",
+        "op": "probability",
+        "df": 1,
+        "shift": 0.0,
+        "scale": 1.0,
+        "lower": -101.0,
+        "upper": -100.0
+      },
+      "expectedHex": "0x1.0859079ca5e1ep-15",
+      "actualHex": "0x1.0859079ca5e1ep-15",
+      "status": 0,
+      "precision": 128,
+      "elapsedSeconds": 3.9744000005725866e-05,
+      "passed": true
+    },
+    {
+      "id": "df1-tiny-scale/structured",
+      "request": {
+        "name": "tdist",
+        "op": "probability",
+        "df": 1,
+        "shift": 0.0,
+        "scale": 8.271806125530277e-25,
+        "lower": 0.0,
+        "upper": 8.271806125530277e-25
+      },
+      "expectedHex": "0x1.0000000000000p-2",
+      "actualHex": "0x1.0000000000000p-2",
+      "status": 0,
+      "precision": 128,
+      "elapsedSeconds": 6.539000000316264e-05,
+      "passed": true
+    },
+    {
+      "id": "df1-affine-overflow-intermediate/structured",
+      "request": {
+        "name": "tdist",
+        "op": "probability",
+        "df": 1,
+        "shift": -8.98846567431158e+307,
+        "scale": 8.98846567431158e+307,
+        "lower": 0.0,
+        "upper": 8.98846567431158e+307
+      },
+      "expectedHex": "0x1.a37f5c4c419efp-4",
+      "actualHex": "0x1.a37f5c4c419efp-4",
+      "status": 0,
+      "precision": 128,
+      "elapsedSeconds": 0.00010738099999230144,
+      "passed": true
+    },
+    {
+      "id": "df1-two-rounded-half-underflows/structured",
+      "request": {
+        "name": "tdist",
+        "op": "probability",
+        "df": 1,
+        "shift": 0.0,
+        "scale": 1.0,
+        "lower": -5e-324,
+        "upper": 5e-324
+      },
+      "expectedHex": "0x0.0000000000001p-1022",
+      "actualHex": "0x0.0000000000001p-1022",
+      "status": 0,
+      "precision": 128,
+      "elapsedSeconds": 3.4505999991552017e-05,
+      "passed": true
+    },
+    {
+      "id": "df1-true-final-underflow/structured",
+      "request": {
+        "name": "tdist",
+        "op": "probability",
+        "df": 1,
+        "shift": 0.0,
+        "scale": 1.0,
+        "lower": 0.0,
+        "upper": 5e-324
+      },
+      "expectedHex": "0x0.0p+0",
+      "actualHex": "0x0.0p+0",
+      "status": 0,
+      "precision": 128,
+      "elapsedSeconds": 2.3064999993493984e-05,
+      "passed": true
+    },
+    {
+      "id": "df1-nonzero-subnormal-probability/structured",
+      "request": {
+        "name": "tdist",
+        "op": "probability",
+        "df": 1,
+        "shift": 0.0,
+        "scale": 1.0,
+        "lower": 0.0,
+        "upper": 2.2250738585072014e-308
+      },
+      "expectedHex": "0x0.517cc1b727221p-1022",
+      "actualHex": "0x0.517cc1b727221p-1022",
+      "status": 0,
+      "precision": 128,
+      "elapsedSeconds": 2.4182999993627163e-05,
+      "passed": true
+    },
+    {
+      "id": "df1-full-finite-range/structured",
+      "request": {
+        "name": "tdist",
+        "op": "probability",
+        "df": 1,
+        "shift": 0.0,
+        "scale": 1.0,
+        "lower": -1.7976931348623157e+308,
+        "upper": 1.7976931348623157e+308
+      },
+      "expectedHex": "0x1.0000000000000p+0",
+      "actualHex": "0x1.0000000000000p+0",
+      "status": 0,
+      "precision": 128,
+      "elapsedSeconds": 3.2422000003862195e-05,
+      "passed": true
+    },
+    {
+      "id": "df1-equal-endpoints/structured",
+      "request": {
+        "name": "tdist",
+        "op": "probability",
+        "df": 1,
+        "shift": 0.0,
+        "scale": 1.0,
+        "lower": 1.0,
+        "upper": 1.0
+      },
+      "expectedHex": "0x0.0p+0",
+      "actualHex": "0x0.0p+0",
+      "status": 0,
+      "precision": 0,
+      "elapsedSeconds": 6.974000001491731e-06,
+      "passed": true
+    },
+    {
+      "id": "df2-central/structured",
+      "request": {
+        "name": "tdist",
+        "op": "probability",
+        "df": 2,
+        "shift": 0.0,
+        "scale": 1.0,
+        "lower": 0.0,
+        "upper": 8.271806125530277e-25
+      },
+      "expectedHex": "0x1.6a09e667f3bcdp-82",
+      "actualHex": "0x1.6a09e667f3bcdp-82",
+      "status": 0,
+      "precision": 128,
+      "elapsedSeconds": 2.8697000004740403e-05,
+      "passed": true
+    },
+    {
+      "id": "df2-mirror/structured",
+      "request": {
+        "name": "tdist",
+        "op": "probability",
+        "df": 2,
+        "shift": 0.0,
+        "scale": 1.0,
+        "lower": -8.271806125530277e-25,
+        "upper": 0.0
+      },
+      "expectedHex": "0x1.6a09e667f3bcdp-82",
+      "actualHex": "0x1.6a09e667f3bcdp-82",
+      "status": 0,
+      "precision": 128,
+      "elapsedSeconds": 2.5243999999702282e-05,
+      "passed": true
+    },
+    {
+      "id": "df2-cross-center/structured",
+      "request": {
+        "name": "tdist",
+        "op": "probability",
+        "df": 2,
+        "shift": 0.0,
+        "scale": 1.0,
+        "lower": -8.271806125530277e-25,
+        "upper": 8.271806125530277e-25
+      },
+      "expectedHex": "0x1.6a09e667f3bcdp-81",
+      "actualHex": "0x1.6a09e667f3bcdp-81",
+      "status": 0,
+      "precision": 128,
+      "elapsedSeconds": 2.6480000002493398e-05,
+      "passed": true
+    },
+    {
+      "id": "df2-adjacent-positive/structured",
+      "request": {
+        "name": "tdist",
+        "op": "probability",
+        "df": 2,
+        "shift": 0.0,
+        "scale": 1.0,
+        "lower": 1.0,
+        "upper": 1.0000000000000002
+      },
+      "expectedHex": "0x1.8a2345cc04425p-55",
+      "actualHex": "0x1.8a2345cc04425p-55",
+      "status": 0,
+      "precision": 128,
+      "elapsedSeconds": 2.7379999991694604e-05,
+      "passed": true
+    },
+    {
+      "id": "df2-adjacent-negative/structured",
+      "request": {
+        "name": "tdist",
+        "op": "probability",
+        "df": 2,
+        "shift": 0.0,
+        "scale": 1.0,
+        "lower": -1.0000000000000002,
+        "upper": -1.0
+      },
+      "expectedHex": "0x1.8a2345cc04425p-55",
+      "actualHex": "0x1.8a2345cc04425p-55",
+      "status": 0,
+      "precision": 128,
+      "elapsedSeconds": 2.7724999995371036e-05,
+      "passed": true
+    },
+    {
+      "id": "df2-shifted-adjacent/structured",
+      "request": {
+        "name": "tdist",
+        "op": "probability",
+        "df": 2,
+        "shift": 1.0,
+        "scale": 1.0,
+        "lower": 1.0,
+        "upper": 1.0000000000000002
+      },
+      "expectedHex": "0x1.6a09e667f3bcdp-54",
+      "actualHex": "0x1.6a09e667f3bcdp-54",
+      "status": 0,
+      "precision": 128,
+      "elapsedSeconds": 2.6753000000212523e-05,
+      "passed": true
+    },
+    {
+      "id": "df2-positive-tail/structured",
+      "request": {
+        "name": "tdist",
+        "op": "probability",
+        "df": 2,
+        "shift": 0.0,
+        "scale": 1.0,
+        "lower": 100.0,
+        "upper": 101.0
+      },
+      "expectedHex": "0x1.08622732d24d1p-20",
+      "actualHex": "0x1.08622732d24d1p-20",
+      "status": 0,
+      "precision": 128,
+      "elapsedSeconds": 4.577100000346945e-05,
+      "passed": true
+    },
+    {
+      "id": "df2-negative-tail/structured",
+      "request": {
+        "name": "tdist",
+        "op": "probability",
+        "df": 2,
+        "shift": 0.0,
+        "scale": 1.0,
+        "lower": -101.0,
+        "upper": -100.0
+      },
+      "expectedHex": "0x1.08622732d24d1p-20",
+      "actualHex": "0x1.08622732d24d1p-20",
+      "status": 0,
+      "precision": 128,
+      "elapsedSeconds": 3.821299999628991e-05,
+      "passed": true
+    },
+    {
+      "id": "df2-tiny-scale/structured",
+      "request": {
+        "name": "tdist",
+        "op": "probability",
+        "df": 2,
+        "shift": 0.0,
+        "scale": 8.271806125530277e-25,
+        "lower": 0.0,
+        "upper": 8.271806125530277e-25
+      },
+      "expectedHex": "0x1.279a74590331cp-2",
+      "actualHex": "0x1.279a74590331cp-2",
+      "status": 0,
+      "precision": 128,
+      "elapsedSeconds": 2.5891999996474624e-05,
+      "passed": true
+    },
+    {
+      "id": "df2-affine-overflow-intermediate/structured",
+      "request": {
+        "name": "tdist",
+        "op": "probability",
+        "df": 2,
+        "shift": -8.98846567431158e+307,
+        "scale": 8.98846567431158e+307,
+        "lower": 0.0,
+        "upper": 8.98846567431158e+307
+      },
+      "expectedHex": "0x1.e9c58a9efe487p-4",
+      "actualHex": "0x1.e9c58a9efe487p-4",
+      "status": 0,
+      "precision": 128,
+      "elapsedSeconds": 6.080199999303204e-05,
+      "passed": true
+    },
+    {
+      "id": "df2-two-rounded-half-underflows/structured",
+      "request": {
+        "name": "tdist",
+        "op": "probability",
+        "df": 2,
+        "shift": 0.0,
+        "scale": 1.0,
+        "lower": -5e-324,
+        "upper": 5e-324
+      },
+      "expectedHex": "0x0.0000000000001p-1022",
+      "actualHex": "0x0.0000000000001p-1022",
+      "status": 0,
+      "precision": 128,
+      "elapsedSeconds": 2.7517000006582748e-05,
+      "passed": true
+    },
+    {
+      "id": "df2-true-final-underflow/structured",
+      "request": {
+        "name": "tdist",
+        "op": "probability",
+        "df": 2,
+        "shift": 0.0,
+        "scale": 1.0,
+        "lower": 0.0,
+        "upper": 5e-324
+      },
+      "expectedHex": "0x0.0p+0",
+      "actualHex": "0x0.0p+0",
+      "status": 0,
+      "precision": 128,
+      "elapsedSeconds": 2.5221000001351968e-05,
+      "passed": true
+    },
+    {
+      "id": "df2-nonzero-subnormal-probability/structured",
+      "request": {
+        "name": "tdist",
+        "op": "probability",
+        "df": 2,
+        "shift": 0.0,
+        "scale": 1.0,
+        "lower": 0.0,
+        "upper": 2.2250738585072014e-308
+      },
+      "expectedHex": "0x0.5a827999fcef3p-1022",
+      "actualHex": "0x0.5a827999fcef3p-1022",
+      "status": 0,
+      "precision": 128,
+      "elapsedSeconds": 2.5487000002044624e-05,
+      "passed": true
+    },
+    {
+      "id": "df2-full-finite-range/structured",
+      "request": {
+        "name": "tdist",
+        "op": "probability",
+        "df": 2,
+        "shift": 0.0,
+        "scale": 1.0,
+        "lower": -1.7976931348623157e+308,
+        "upper": 1.7976931348623157e+308
+      },
+      "expectedHex": "0x1.0000000000000p+0",
+      "actualHex": "0x1.0000000000000p+0",
+      "status": 0,
+      "precision": 128,
+      "elapsedSeconds": 1.6815000009273717e-05,
+      "passed": true
+    },
+    {
+      "id": "df2-equal-endpoints/structured",
+      "request": {
+        "name": "tdist",
+        "op": "probability",
+        "df": 2,
+        "shift": 0.0,
+        "scale": 1.0,
+        "lower": 1.0,
+        "upper": 1.0
+      },
+      "expectedHex": "0x0.0p+0",
+      "actualHex": "0x0.0p+0",
+      "status": 0,
+      "precision": 0,
+      "elapsedSeconds": 6.811999995193219e-06,
+      "passed": true
+    },
+    {
+      "id": "df3-central/structured",
+      "request": {
+        "name": "tdist",
+        "op": "probability",
+        "df": 3,
+        "shift": 0.0,
+        "scale": 1.0,
+        "lower": 0.0,
+        "upper": 8.271806125530277e-25
+      },
+      "expectedHex": "0x1.785fb53dcdc1ap-82",
+      "actualHex": "0x1.785fb53dcdc1ap-82",
+      "status": 0,
+      "precision": 128,
+      "elapsedSeconds": 4.610200001309295e-05,
+      "passed": true
+    },
+    {
+      "id": "df3-mirror/structured",
+      "request": {
+        "name": "tdist",
+        "op": "probability",
+        "df": 3,
+        "shift": 0.0,
+        "scale": 1.0,
+        "lower": -8.271806125530277e-25,
+        "upper": 0.0
+      },
+      "expectedHex": "0x1.785fb53dcdc1ap-82",
+      "actualHex": "0x1.785fb53dcdc1ap-82",
+      "status": 0,
+      "precision": 128,
+      "elapsedSeconds": 3.0173000013178353e-05,
+      "passed": true
+    },
+    {
+      "id": "df3-ordinary/structured",
+      "request": {
+        "name": "tdist",
+        "op": "probability",
+        "df": 3,
+        "shift": 0.0,
+        "scale": 1.0,
+        "lower": -1.0,
+        "upper": 2.0
+      },
+      "expectedHex": "0x1.783c69727a4fbp-1",
+      "actualHex": "0x1.783c69727a4fbp-1",
+      "status": 0,
+      "precision": 128,
+      "elapsedSeconds": 9.275700000443976e-05,
+      "passed": true
+    },
+    {
+      "id": "df5-central/structured",
+      "request": {
+        "name": "tdist",
+        "op": "probability",
+        "df": 5,
+        "shift": 0.0,
+        "scale": 1.0,
+        "lower": 0.0,
+        "upper": 8.271806125530277e-25
+      },
+      "expectedHex": "0x1.84b79db8858f6p-82",
+      "actualHex": "0x1.84b79db8858f6p-82",
+      "status": 0,
+      "precision": 128,
+      "elapsedSeconds": 3.580999999996948e-05,
+      "passed": true
+    },
+    {
+      "id": "df5-mirror/structured",
+      "request": {
+        "name": "tdist",
+        "op": "probability",
+        "df": 5,
+        "shift": 0.0,
+        "scale": 1.0,
+        "lower": -8.271806125530277e-25,
+        "upper": 0.0
+      },
+      "expectedHex": "0x1.84b79db8858f6p-82",
+      "actualHex": "0x1.84b79db8858f6p-82",
+      "status": 0,
+      "precision": 128,
+      "elapsedSeconds": 3.285399999697347e-05,
+      "passed": true
+    },
+    {
+      "id": "df5-ordinary/structured",
+      "request": {
+        "name": "tdist",
+        "op": "probability",
+        "df": 5,
+        "shift": 0.0,
+        "scale": 1.0,
+        "lower": -1.0,
+        "upper": 2.0
+      },
+      "expectedHex": "0x1.88eb796f5d94fp-1",
+      "actualHex": "0x1.88eb796f5d94fp-1",
+      "status": 0,
+      "precision": 128,
+      "elapsedSeconds": 9.293300000479121e-05,
+      "passed": true
+    }
+  ],
+  "boundaries": [
+    {
+      "id": "nan-lower",
+      "argumentsHex": [
+        "nan",
+        "0x1.0000000000000p+0",
+        "0x1.0000000000000p+0",
+        "0x0.0p+0",
+        "0x1.0000000000000p+0"
+      ],
+      "status": 1,
+      "expectedStatus": 1,
+      "actualHex": "0x0.0p+0",
+      "precision": 0,
+      "passed": true
+    },
+    {
+      "id": "nan-upper",
+      "argumentsHex": [
+        "0x0.0p+0",
+        "nan",
+        "0x1.0000000000000p+0",
+        "0x0.0p+0",
+        "0x1.0000000000000p+0"
+      ],
+      "status": 1,
+      "expectedStatus": 1,
+      "actualHex": "0x0.0p+0",
+      "precision": 0,
+      "passed": true
+    },
+    {
+      "id": "infinite-lower",
+      "argumentsHex": [
+        "-inf",
+        "0x1.0000000000000p+0",
+        "0x1.0000000000000p+0",
+        "0x0.0p+0",
+        "0x1.0000000000000p+0"
+      ],
+      "status": 1,
+      "expectedStatus": 1,
+      "actualHex": "0x0.0p+0",
+      "precision": 0,
+      "passed": true
+    },
+    {
+      "id": "infinite-upper",
+      "argumentsHex": [
+        "0x0.0p+0",
+        "inf",
+        "0x1.0000000000000p+0",
+        "0x0.0p+0",
+        "0x1.0000000000000p+0"
+      ],
+      "status": 1,
+      "expectedStatus": 1,
+      "actualHex": "0x0.0p+0",
+      "precision": 0,
+      "passed": true
+    },
+    {
+      "id": "nan-degrees",
+      "argumentsHex": [
+        "0x0.0p+0",
+        "0x1.0000000000000p+0",
+        "nan",
+        "0x0.0p+0",
+        "0x1.0000000000000p+0"
+      ],
+      "status": 1,
+      "expectedStatus": 1,
+      "actualHex": "0x0.0p+0",
+      "precision": 0,
+      "passed": true
+    },
+    {
+      "id": "infinite-degrees",
+      "argumentsHex": [
+        "0x0.0p+0",
+        "0x1.0000000000000p+0",
+        "inf",
+        "0x0.0p+0",
+        "0x1.0000000000000p+0"
+      ],
+      "status": 1,
+      "expectedStatus": 1,
+      "actualHex": "0x0.0p+0",
+      "precision": 0,
+      "passed": true
+    },
+    {
+      "id": "zero-degrees",
+      "argumentsHex": [
+        "0x0.0p+0",
+        "0x1.0000000000000p+0",
+        "0x0.0p+0",
+        "0x0.0p+0",
+        "0x1.0000000000000p+0"
+      ],
+      "status": 2,
+      "expectedStatus": 2,
+      "actualHex": "0x0.0p+0",
+      "precision": 0,
+      "passed": true
+    },
+    {
+      "id": "negative-degrees",
+      "argumentsHex": [
+        "0x0.0p+0",
+        "0x1.0000000000000p+0",
+        "-0x1.0000000000000p+0",
+        "0x0.0p+0",
+        "0x1.0000000000000p+0"
+      ],
+      "status": 2,
+      "expectedStatus": 2,
+      "actualHex": "0x0.0p+0",
+      "precision": 0,
+      "passed": true
+    },
+    {
+      "id": "zero-scale",
+      "argumentsHex": [
+        "0x0.0p+0",
+        "0x1.0000000000000p+0",
+        "0x1.0000000000000p+0",
+        "0x0.0p+0",
+        "0x0.0p+0"
+      ],
+      "status": 2,
+      "expectedStatus": 2,
+      "actualHex": "0x0.0p+0",
+      "precision": 0,
+      "passed": true
+    },
+    {
+      "id": "negative-scale",
+      "argumentsHex": [
+        "0x0.0p+0",
+        "0x1.0000000000000p+0",
+        "0x1.0000000000000p+0",
+        "0x0.0p+0",
+        "-0x1.0000000000000p+0"
+      ],
+      "status": 2,
+      "expectedStatus": 2,
+      "actualHex": "0x0.0p+0",
+      "precision": 0,
+      "passed": true
+    },
+    {
+      "id": "infinite-scale",
+      "argumentsHex": [
+        "0x0.0p+0",
+        "0x1.0000000000000p+0",
+        "0x1.0000000000000p+0",
+        "0x0.0p+0",
+        "inf"
+      ],
+      "status": 1,
+      "expectedStatus": 1,
+      "actualHex": "0x0.0p+0",
+      "precision": 0,
+      "passed": true
+    },
+    {
+      "id": "nan-location",
+      "argumentsHex": [
+        "0x0.0p+0",
+        "0x1.0000000000000p+0",
+        "0x1.0000000000000p+0",
+        "nan",
+        "0x1.0000000000000p+0"
+      ],
+      "status": 1,
+      "expectedStatus": 1,
+      "actualHex": "0x0.0p+0",
+      "precision": 0,
+      "passed": true
+    },
+    {
+      "id": "reversed",
+      "argumentsHex": [
+        "0x1.0000000000000p+0",
+        "0x0.0p+0",
+        "0x1.0000000000000p+0",
+        "0x0.0p+0",
+        "0x1.0000000000000p+0"
+      ],
+      "status": 2,
+      "expectedStatus": 2,
+      "actualHex": "0x0.0p+0",
+      "precision": 0,
+      "passed": true
+    },
+    {
+      "id": "invalid-empty",
+      "argumentsHex": [
+        "0x1.0000000000000p+0",
+        "0x1.0000000000000p+0",
+        "0x0.0p+0",
+        "0x0.0p+0",
+        "0x1.0000000000000p+0"
+      ],
+      "status": 2,
+      "expectedStatus": 2,
+      "actualHex": "0x0.0p+0",
+      "precision": 0,
+      "passed": true
+    },
+    {
+      "id": "signed-zero-empty",
+      "argumentsHex": [
+        "-0x0.0p+0",
+        "0x0.0p+0",
+        "0x1.0000000000000p+0",
+        "0x0.0p+0",
+        "0x1.0000000000000p+0"
+      ],
+      "status": 0,
+      "expectedStatus": 0,
+      "actualHex": "0x0.0p+0",
+      "precision": 0,
+      "passed": true
+    },
+    {
+      "id": "null-value",
+      "argumentsHex": [
+        "0x0.0p+0",
+        "0x1.0000000000000p+0",
+        "0x1.0000000000000p+0",
+        "0x0.0p+0",
+        "0x1.0000000000000p+0"
+      ],
+      "status": 1,
+      "expectedStatus": 1,
+      "actualHex": "0x1.ec00000000000p+6",
+      "precision": 0,
+      "passed": true
+    },
+    {
+      "id": "null-precision",
+      "argumentsHex": [
+        "0x0.0p+0",
+        "0x1.0000000000000p+0",
+        "0x1.0000000000000p+0",
+        "0x0.0p+0",
+        "0x1.0000000000000p+0"
+      ],
+      "status": 1,
+      "expectedStatus": 1,
+      "actualHex": "0x0.0p+0",
+      "precision": 999,
+      "passed": true
+    }
+  ],
+  "concurrent": [
+    {
+      "id": "df1-central/structured",
+      "request": {
+        "name": "tdist",
+        "op": "probability",
+        "df": 1,
+        "shift": 0.0,
+        "scale": 1.0,
+        "lower": 0.0,
+        "upper": 8.271806125530277e-25
+      },
+      "expectedHex": "0x1.45f306dc9c883p-82",
+      "actualHex": "0x1.45f306dc9c883p-82",
+      "status": 0,
+      "precision": 128,
+      "elapsedSeconds": 0.00012810799999840583,
+      "passed": true
+    },
+    {
+      "id": "df1-mirror/structured",
+      "request": {
+        "name": "tdist",
+        "op": "probability",
+        "df": 1,
+        "shift": 0.0,
+        "scale": 1.0,
+        "lower": -8.271806125530277e-25,
+        "upper": 0.0
+      },
+      "expectedHex": "0x1.45f306dc9c883p-82",
+      "actualHex": "0x1.45f306dc9c883p-82",
+      "status": 0,
+      "precision": 128,
+      "elapsedSeconds": 0.00017726199999401615,
+      "passed": true
+    },
+    {
+      "id": "df1-cross-center/structured",
+      "request": {
+        "name": "tdist",
+        "op": "probability",
+        "df": 1,
+        "shift": 0.0,
+        "scale": 1.0,
+        "lower": -8.271806125530277e-25,
+        "upper": 8.271806125530277e-25
+      },
+      "expectedHex": "0x1.45f306dc9c883p-81",
+      "actualHex": "0x1.45f306dc9c883p-81",
+      "status": 0,
+      "precision": 128,
+      "elapsedSeconds": 8.9887000001454e-05,
+      "passed": true
+    },
+    {
+      "id": "df1-adjacent-positive/structured",
+      "request": {
+        "name": "tdist",
+        "op": "probability",
+        "df": 1,
+        "shift": 0.0,
+        "scale": 1.0,
+        "lower": 1.0,
+        "upper": 1.0000000000000002
+      },
+      "expectedHex": "0x1.45f306dc9c882p-55",
+      "actualHex": "0x1.45f306dc9c882p-55",
+      "status": 0,
+      "precision": 128,
+      "elapsedSeconds": 0.0002988410000028807,
+      "passed": true
+    },
+    {
+      "id": "df1-adjacent-negative/structured",
+      "request": {
+        "name": "tdist",
+        "op": "probability",
+        "df": 1,
+        "shift": 0.0,
+        "scale": 1.0,
+        "lower": -1.0000000000000002,
+        "upper": -1.0
+      },
+      "expectedHex": "0x1.45f306dc9c882p-55",
+      "actualHex": "0x1.45f306dc9c882p-55",
+      "status": 0,
+      "precision": 128,
+      "elapsedSeconds": 0.0001609039999976858,
+      "passed": true
+    },
+    {
+      "id": "df1-shifted-adjacent/structured",
+      "request": {
+        "name": "tdist",
+        "op": "probability",
+        "df": 1,
+        "shift": 1.0,
+        "scale": 1.0,
+        "lower": 1.0,
+        "upper": 1.0000000000000002
+      },
+      "expectedHex": "0x1.45f306dc9c883p-54",
+      "actualHex": "0x1.45f306dc9c883p-54",
+      "status": 0,
+      "precision": 128,
+      "elapsedSeconds": 4.427800000428306e-05,
+      "passed": true
+    },
+    {
+      "id": "df1-positive-tail/structured",
+      "request": {
+        "name": "tdist",
+        "op": "probability",
+        "df": 1,
+        "shift": 0.0,
+        "scale": 1.0,
+        "lower": 100.0,
+        "upper": 101.0
+      },
+      "expectedHex": "0x1.0859079ca5e1ep-15",
+      "actualHex": "0x1.0859079ca5e1ep-15",
+      "status": 0,
+      "precision": 128,
+      "elapsedSeconds": 0.00011936200000661756,
+      "passed": true
+    },
+    {
+      "id": "df1-negative-tail/structured",
+      "request": {
+        "name": "tdist",
+        "op": "probability",
+        "df": 1,
+        "shift": 0.0,
+        "scale": 1.0,
+        "lower": -101.0,
+        "upper": -100.0
+      },
+      "expectedHex": "0x1.0859079ca5e1ep-15",
+      "actualHex": "0x1.0859079ca5e1ep-15",
+      "status": 0,
+      "precision": 128,
+      "elapsedSeconds": 5.5889999998726125e-05,
+      "passed": true
+    },
+    {
+      "id": "df1-tiny-scale/structured",
+      "request": {
+        "name": "tdist",
+        "op": "probability",
+        "df": 1,
+        "shift": 0.0,
+        "scale": 8.271806125530277e-25,
+        "lower": 0.0,
+        "upper": 8.271806125530277e-25
+      },
+      "expectedHex": "0x1.0000000000000p-2",
+      "actualHex": "0x1.0000000000000p-2",
+      "status": 0,
+      "precision": 128,
+      "elapsedSeconds": 0.00016734999999812317,
+      "passed": true
+    },
+    {
+      "id": "df1-affine-overflow-intermediate/structured",
+      "request": {
+        "name": "tdist",
+        "op": "probability",
+        "df": 1,
+        "shift": -8.98846567431158e+307,
+        "scale": 8.98846567431158e+307,
+        "lower": 0.0,
+        "upper": 8.98846567431158e+307
+      },
+      "expectedHex": "0x1.a37f5c4c419efp-4",
+      "actualHex": "0x1.a37f5c4c419efp-4",
+      "status": 0,
+      "precision": 128,
+      "elapsedSeconds": 0.0002993629999963332,
+      "passed": true
+    },
+    {
+      "id": "df1-two-rounded-half-underflows/structured",
+      "request": {
+        "name": "tdist",
+        "op": "probability",
+        "df": 1,
+        "shift": 0.0,
+        "scale": 1.0,
+        "lower": -5e-324,
+        "upper": 5e-324
+      },
+      "expectedHex": "0x0.0000000000001p-1022",
+      "actualHex": "0x0.0000000000001p-1022",
+      "status": 0,
+      "precision": 128,
+      "elapsedSeconds": 7.3094000001106e-05,
+      "passed": true
+    },
+    {
+      "id": "df1-true-final-underflow/structured",
+      "request": {
+        "name": "tdist",
+        "op": "probability",
+        "df": 1,
+        "shift": 0.0,
+        "scale": 1.0,
+        "lower": 0.0,
+        "upper": 5e-324
+      },
+      "expectedHex": "0x0.0p+0",
+      "actualHex": "0x0.0p+0",
+      "status": 0,
+      "precision": 128,
+      "elapsedSeconds": 9.817900000541613e-05,
+      "passed": true
+    },
+    {
+      "id": "df1-nonzero-subnormal-probability/structured",
+      "request": {
+        "name": "tdist",
+        "op": "probability",
+        "df": 1,
+        "shift": 0.0,
+        "scale": 1.0,
+        "lower": 0.0,
+        "upper": 2.2250738585072014e-308
+      },
+      "expectedHex": "0x0.517cc1b727221p-1022",
+      "actualHex": "0x0.517cc1b727221p-1022",
+      "status": 0,
+      "precision": 128,
+      "elapsedSeconds": 0.00011107199999571549,
+      "passed": true
+    },
+    {
+      "id": "df1-full-finite-range/structured",
+      "request": {
+        "name": "tdist",
+        "op": "probability",
+        "df": 1,
+        "shift": 0.0,
+        "scale": 1.0,
+        "lower": -1.7976931348623157e+308,
+        "upper": 1.7976931348623157e+308
+      },
+      "expectedHex": "0x1.0000000000000p+0",
+      "actualHex": "0x1.0000000000000p+0",
+      "status": 0,
+      "precision": 128,
+      "elapsedSeconds": 0.00011229999999784468,
+      "passed": true
+    },
+    {
+      "id": "df1-equal-endpoints/structured",
+      "request": {
+        "name": "tdist",
+        "op": "probability",
+        "df": 1,
+        "shift": 0.0,
+        "scale": 1.0,
+        "lower": 1.0,
+        "upper": 1.0
+      },
+      "expectedHex": "0x0.0p+0",
+      "actualHex": "0x0.0p+0",
+      "status": 0,
+      "precision": 0,
+      "elapsedSeconds": 1.0598000002914887e-05,
+      "passed": true
+    },
+    {
+      "id": "df2-central/structured",
+      "request": {
+        "name": "tdist",
+        "op": "probability",
+        "df": 2,
+        "shift": 0.0,
+        "scale": 1.0,
+        "lower": 0.0,
+        "upper": 8.271806125530277e-25
+      },
+      "expectedHex": "0x1.6a09e667f3bcdp-82",
+      "actualHex": "0x1.6a09e667f3bcdp-82",
+      "status": 0,
+      "precision": 128,
+      "elapsedSeconds": 0.00012993899999003133,
+      "passed": true
+    },
+    {
+      "id": "df2-mirror/structured",
+      "request": {
+        "name": "tdist",
+        "op": "probability",
+        "df": 2,
+        "shift": 0.0,
+        "scale": 1.0,
+        "lower": -8.271806125530277e-25,
+        "upper": 0.0
+      },
+      "expectedHex": "0x1.6a09e667f3bcdp-82",
+      "actualHex": "0x1.6a09e667f3bcdp-82",
+      "status": 0,
+      "precision": 128,
+      "elapsedSeconds": 0.0001296970000055353,
+      "passed": true
+    },
+    {
+      "id": "df2-cross-center/structured",
+      "request": {
+        "name": "tdist",
+        "op": "probability",
+        "df": 2,
+        "shift": 0.0,
+        "scale": 1.0,
+        "lower": -8.271806125530277e-25,
+        "upper": 8.271806125530277e-25
+      },
+      "expectedHex": "0x1.6a09e667f3bcdp-81",
+      "actualHex": "0x1.6a09e667f3bcdp-81",
+      "status": 0,
+      "precision": 128,
+      "elapsedSeconds": 0.00010915100000374878,
+      "passed": true
+    },
+    {
+      "id": "df2-adjacent-positive/structured",
+      "request": {
+        "name": "tdist",
+        "op": "probability",
+        "df": 2,
+        "shift": 0.0,
+        "scale": 1.0,
+        "lower": 1.0,
+        "upper": 1.0000000000000002
+      },
+      "expectedHex": "0x1.8a2345cc04425p-55",
+      "actualHex": "0x1.8a2345cc04425p-55",
+      "status": 0,
+      "precision": 128,
+      "elapsedSeconds": 0.0001522179999966511,
+      "passed": true
+    },
+    {
+      "id": "df2-adjacent-negative/structured",
+      "request": {
+        "name": "tdist",
+        "op": "probability",
+        "df": 2,
+        "shift": 0.0,
+        "scale": 1.0,
+        "lower": -1.0000000000000002,
+        "upper": -1.0
+      },
+      "expectedHex": "0x1.8a2345cc04425p-55",
+      "actualHex": "0x1.8a2345cc04425p-55",
+      "status": 0,
+      "precision": 128,
+      "elapsedSeconds": 0.00016238099999554834,
+      "passed": true
+    },
+    {
+      "id": "df2-shifted-adjacent/structured",
+      "request": {
+        "name": "tdist",
+        "op": "probability",
+        "df": 2,
+        "shift": 1.0,
+        "scale": 1.0,
+        "lower": 1.0,
+        "upper": 1.0000000000000002
+      },
+      "expectedHex": "0x1.6a09e667f3bcdp-54",
+      "actualHex": "0x1.6a09e667f3bcdp-54",
+      "status": 0,
+      "precision": 128,
+      "elapsedSeconds": 0.00023980400000311874,
+      "passed": true
+    },
+    {
+      "id": "df2-positive-tail/structured",
+      "request": {
+        "name": "tdist",
+        "op": "probability",
+        "df": 2,
+        "shift": 0.0,
+        "scale": 1.0,
+        "lower": 100.0,
+        "upper": 101.0
+      },
+      "expectedHex": "0x1.08622732d24d1p-20",
+      "actualHex": "0x1.08622732d24d1p-20",
+      "status": 0,
+      "precision": 128,
+      "elapsedSeconds": 0.00015990699999690605,
+      "passed": true
+    },
+    {
+      "id": "df2-negative-tail/structured",
+      "request": {
+        "name": "tdist",
+        "op": "probability",
+        "df": 2,
+        "shift": 0.0,
+        "scale": 1.0,
+        "lower": -101.0,
+        "upper": -100.0
+      },
+      "expectedHex": "0x1.08622732d24d1p-20",
+      "actualHex": "0x1.08622732d24d1p-20",
+      "status": 0,
+      "precision": 128,
+      "elapsedSeconds": 4.743600000267634e-05,
+      "passed": true
+    },
+    {
+      "id": "df2-tiny-scale/structured",
+      "request": {
+        "name": "tdist",
+        "op": "probability",
+        "df": 2,
+        "shift": 0.0,
+        "scale": 8.271806125530277e-25,
+        "lower": 0.0,
+        "upper": 8.271806125530277e-25
+      },
+      "expectedHex": "0x1.279a74590331cp-2",
+      "actualHex": "0x1.279a74590331cp-2",
+      "status": 0,
+      "precision": 128,
+      "elapsedSeconds": 0.00013377199999808909,
+      "passed": true
+    },
+    {
+      "id": "df2-affine-overflow-intermediate/structured",
+      "request": {
+        "name": "tdist",
+        "op": "probability",
+        "df": 2,
+        "shift": -8.98846567431158e+307,
+        "scale": 8.98846567431158e+307,
+        "lower": 0.0,
+        "upper": 8.98846567431158e+307
+      },
+      "expectedHex": "0x1.e9c58a9efe487p-4",
+      "actualHex": "0x1.e9c58a9efe487p-4",
+      "status": 0,
+      "precision": 128,
+      "elapsedSeconds": 0.0002450710000090339,
+      "passed": true
+    },
+    {
+      "id": "df2-two-rounded-half-underflows/structured",
+      "request": {
+        "name": "tdist",
+        "op": "probability",
+        "df": 2,
+        "shift": 0.0,
+        "scale": 1.0,
+        "lower": -5e-324,
+        "upper": 5e-324
+      },
+      "expectedHex": "0x0.0000000000001p-1022",
+      "actualHex": "0x0.0000000000001p-1022",
+      "status": 0,
+      "precision": 128,
+      "elapsedSeconds": 0.00010550999999736632,
+      "passed": true
+    },
+    {
+      "id": "df2-true-final-underflow/structured",
+      "request": {
+        "name": "tdist",
+        "op": "probability",
+        "df": 2,
+        "shift": 0.0,
+        "scale": 1.0,
+        "lower": 0.0,
+        "upper": 5e-324
+      },
+      "expectedHex": "0x0.0p+0",
+      "actualHex": "0x0.0p+0",
+      "status": 0,
+      "precision": 128,
+      "elapsedSeconds": 0.00010617600000273342,
+      "passed": true
+    },
+    {
+      "id": "df2-nonzero-subnormal-probability/structured",
+      "request": {
+        "name": "tdist",
+        "op": "probability",
+        "df": 2,
+        "shift": 0.0,
+        "scale": 1.0,
+        "lower": 0.0,
+        "upper": 2.2250738585072014e-308
+      },
+      "expectedHex": "0x0.5a827999fcef3p-1022",
+      "actualHex": "0x0.5a827999fcef3p-1022",
+      "status": 0,
+      "precision": 128,
+      "elapsedSeconds": 0.00010766500000158885,
+      "passed": true
+    },
+    {
+      "id": "df2-full-finite-range/structured",
+      "request": {
+        "name": "tdist",
+        "op": "probability",
+        "df": 2,
+        "shift": 0.0,
+        "scale": 1.0,
+        "lower": -1.7976931348623157e+308,
+        "upper": 1.7976931348623157e+308
+      },
+      "expectedHex": "0x1.0000000000000p+0",
+      "actualHex": "0x1.0000000000000p+0",
+      "status": 0,
+      "precision": 128,
+      "elapsedSeconds": 1.4845999999124615e-05,
+      "passed": true
+    },
+    {
+      "id": "df2-equal-endpoints/structured",
+      "request": {
+        "name": "tdist",
+        "op": "probability",
+        "df": 2,
+        "shift": 0.0,
+        "scale": 1.0,
+        "lower": 1.0,
+        "upper": 1.0
+      },
+      "expectedHex": "0x0.0p+0",
+      "actualHex": "0x0.0p+0",
+      "status": 0,
+      "precision": 0,
+      "elapsedSeconds": 7.752999991339493e-06,
+      "passed": true
+    },
+    {
+      "id": "df3-central/structured",
+      "request": {
+        "name": "tdist",
+        "op": "probability",
+        "df": 3,
+        "shift": 0.0,
+        "scale": 1.0,
+        "lower": 0.0,
+        "upper": 8.271806125530277e-25
+      },
+      "expectedHex": "0x1.785fb53dcdc1ap-82",
+      "actualHex": "0x1.785fb53dcdc1ap-82",
+      "status": 0,
+      "precision": 128,
+      "elapsedSeconds": 0.0001450090000076898,
+      "passed": true
+    },
+    {
+      "id": "df3-mirror/structured",
+      "request": {
+        "name": "tdist",
+        "op": "probability",
+        "df": 3,
+        "shift": 0.0,
+        "scale": 1.0,
+        "lower": -8.271806125530277e-25,
+        "upper": 0.0
+      },
+      "expectedHex": "0x1.785fb53dcdc1ap-82",
+      "actualHex": "0x1.785fb53dcdc1ap-82",
+      "status": 0,
+      "precision": 128,
+      "elapsedSeconds": 0.0001560380000000805,
+      "passed": true
+    },
+    {
+      "id": "df3-ordinary/structured",
+      "request": {
+        "name": "tdist",
+        "op": "probability",
+        "df": 3,
+        "shift": 0.0,
+        "scale": 1.0,
+        "lower": -1.0,
+        "upper": 2.0
+      },
+      "expectedHex": "0x1.783c69727a4fbp-1",
+      "actualHex": "0x1.783c69727a4fbp-1",
+      "status": 0,
+      "precision": 128,
+      "elapsedSeconds": 0.0002632529999999633,
+      "passed": true
+    },
+    {
+      "id": "df5-central/structured",
+      "request": {
+        "name": "tdist",
+        "op": "probability",
+        "df": 5,
+        "shift": 0.0,
+        "scale": 1.0,
+        "lower": 0.0,
+        "upper": 8.271806125530277e-25
+      },
+      "expectedHex": "0x1.84b79db8858f6p-82",
+      "actualHex": "0x1.84b79db8858f6p-82",
+      "status": 0,
+      "precision": 128,
+      "elapsedSeconds": 0.00015772000000424669,
+      "passed": true
+    },
+    {
+      "id": "df5-mirror/structured",
+      "request": {
+        "name": "tdist",
+        "op": "probability",
+        "df": 5,
+        "shift": 0.0,
+        "scale": 1.0,
+        "lower": -8.271806125530277e-25,
+        "upper": 0.0
+      },
+      "expectedHex": "0x1.84b79db8858f6p-82",
+      "actualHex": "0x1.84b79db8858f6p-82",
+      "status": 0,
+      "precision": 128,
+      "elapsedSeconds": 0.00012460899999666708,
+      "passed": true
+    },
+    {
+      "id": "df5-ordinary/structured",
+      "request": {
+        "name": "tdist",
+        "op": "probability",
+        "df": 5,
+        "shift": 0.0,
+        "scale": 1.0,
+        "lower": -1.0,
+        "upper": 2.0
+      },
+      "expectedHex": "0x1.88eb796f5d94fp-1",
+      "actualHex": "0x1.88eb796f5d94fp-1",
+      "status": 0,
+      "precision": 128,
+      "elapsedSeconds": 0.00016613100000029135,
+      "passed": true
+    }
+  ],
+  "verificationIssues": [],
+  "scope": "Actual C ABI and loaded FLINT/MPFR images; no native UI or physical acceptance.",
+  "buildReceiptSHA256": "2291049d1a50b819ecaa739cf1b482c3e3916b19b1eeca3d13988565d0a5d696",
+  "dependencySources": [
+    {
+      "name": "gmp",
+      "version": "6.3.0",
+      "archive": "gmp-6.3.0.tar.xz",
+      "source": "https://gmplib.org/download/gmp/gmp-6.3.0.tar.xz",
+      "mirrors": [
+        "https://ftp.gnu.org/gnu/gmp/gmp-6.3.0.tar.xz"
+      ],
+      "sha256": "a3c2b80201b89e68616f4ad30bc66aee4927c3ce50e33929ca819d5c43538898",
+      "license": "LGPL-3.0-or-later OR GPL-2.0-or-later",
+      "selectedLicense": "LGPL-3.0-or-later",
+      "linkage": "shared"
+    },
+    {
+      "name": "mpfr",
+      "version": "4.2.2",
+      "archive": "mpfr-4.2.2.tar.xz",
+      "source": "https://www.mpfr.org/mpfr-4.2.2/mpfr-4.2.2.tar.xz",
+      "mirrors": [
+        "https://ftp.gnu.org/gnu/mpfr/mpfr-4.2.2.tar.xz"
+      ],
+      "sha256": "b67ba0383ef7e8a8563734e2e889ef5ec3c3b898a01d00fa0a6869ad81c6ce01",
+      "license": "LGPL-3.0-or-later",
+      "selectedLicense": "LGPL-3.0-or-later",
+      "linkage": "shared"
+    },
+    {
+      "name": "flint",
+      "version": "3.6.0",
+      "archive": "flint-3.6.0.tar.gz",
+      "source": "https://flintlib.org/download/flint-3.6.0.tar.gz",
+      "sha256": "b95e2c7792f5eea4a1c8d2d42c4098434756832e57a094b295eb5dfdc9b4c36b",
+      "license": "LGPL-3.0-or-later",
+      "selectedLicense": "LGPL-3.0-or-later",
+      "linkage": "shared"
+    },
+    {
+      "name": "symengine",
+      "version": "0.16.1",
+      "archive": "symengine-0.16.1.tar.gz",
+      "source": "https://codeload.github.com/symengine/symengine/tar.gz/refs/tags/v0.16.1",
+      "sha256": "3e7e04c0f919cb25562409618d6f8da1c7e3e5f0758e4c84a29ff0551b0da893",
+      "license": "MIT AND BSD-3-Clause",
+      "selectedLicense": "MIT AND BSD-3-Clause",
+      "linkage": "static"
+    }
+  ],
+  "upstreamTestScopes": {
+    "gmp": "upstream make check",
+    "mpfr": "upstream make check",
+    "flint": "only fmpq_poly and fmpz_poly_factor modules",
+    "symengine": "BUILD_TESTS=OFF; Axiom uses independent ABI references"
+  },
+  "compiler": {
+    "command": [
+      "/usr/bin/g++",
+      "--version"
+    ],
+    "stdin": null,
+    "startedAt": "2026-12-31T16:39:23.393784+00:00",
+    "exitCode": 0,
+    "stdout": "g++ (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0\nCopyright (C) 2023 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n",
+    "stderr": "",
+    "finishedAt": "2026-12-31T16:39:23.394935+00:00",
+    "elapsedMilliseconds": 1.1517330000003767
+  },
+  "build": {
+    "command": [
+      "/usr/bin/g++",
+      "-std=c++17",
+      "-O2",
+      "-fPIC",
+      "-shared",
+      "-I",
+      "/__w/Axiom/Axiom/Sources/CNativeMath/include",
+      "-I",
+      "/__w/Axiom/Axiom/.native-math/include",
+      "/__w/Axiom/Axiom/Sources/CNativeMath/InferenceTails.cpp",
+      "-L",
+      "/__w/Axiom/Axiom/.native-math/lib",
+      "-Wl,-rpath,/__w/Axiom/Axiom/.native-math/lib",
+      "-lflint",
+      "-lmpfr",
+      "-lgmp",
+      "-o",
+      "/__w/Axiom/Axiom/artifacts/student-interval/libStudentIntervalTests.so"
+    ],
+    "stdin": null,
+    "startedAt": "2026-12-31T16:39:23.394985+00:00",
+    "exitCode": 0,
+    "stdout": "",
+    "stderr": "",
+    "finishedAt": "2026-12-31T16:39:23.795053+00:00",
+    "elapsedMilliseconds": 400.0830070000063
+  },
+  "librarySHA256": "80b637808db5ddb06c88c5f9fed5bd806b7222bfc99dabcc018d4af8b22ba8bc",
+  "loadedImages": {
+    "arb_hypgeom_beta_lower": {
+      "path": "/__w/Axiom/Axiom/.native-math/lib/libflint.so.24.0.0",
+      "sha256": "31ab69647558d7471df09860ff952421391318054e00d3a4283ebbc33d6cec3b"
+    },
+    "arb_hypgeom_gamma_lower": {
+      "path": "/__w/Axiom/Axiom/.native-math/lib/libflint.so.24.0.0",
+      "sha256": "31ab69647558d7471df09860ff952421391318054e00d3a4283ebbc33d6cec3b"
+    },
+    "arb_hypgeom_gamma_upper": {
+      "path": "/__w/Axiom/Axiom/.native-math/lib/libflint.so.24.0.0",
+      "sha256": "31ab69647558d7471df09860ff952421391318054e00d3a4283ebbc33d6cec3b"
+    },
+    "arb_get_interval_mpfr": {
+      "path": "/__w/Axiom/Axiom/.native-math/lib/libflint.so.24.0.0",
+      "sha256": "31ab69647558d7471df09860ff952421391318054e00d3a4283ebbc33d6cec3b"
+    },
+    "mpfr_get_d": {
+      "path": "/__w/Axiom/Axiom/.native-math/lib/libmpfr.so.6.2.2",
+      "sha256": "d5cf228be8142fd4039527b8b699127614aa15ae83d27bafa5a1ca2f131c00eb"
+    }
+  },
+  "environmentBefore": {
+    "minimum": -1073741823,
+    "maximum": 1073741823,
+    "precision": 53,
+    "flags": 8
+  },
+  "environmentAfter": {
+    "minimum": -1073741823,
+    "maximum": 1073741823,
+    "precision": 53,
+    "flags": 8
+  },
+  "passed": true,
+  "finishedAt": "2026-12-31T16:39:27.272924+00:00"
+}

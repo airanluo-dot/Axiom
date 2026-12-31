@@ -1,0 +1,32 @@
+{
+  "hostedSource": "8b6f40954c2ed392ef7839be9ec05658e3d81823",
+  "workflowRun": 52997986447,
+  "originalArtifact": 18346277685,
+  "sourceArchiveSHA256": "de240e59c6f771e2a60711090e4078d803c47412cb297c6fb55237749193db42",
+  "localParent": "8e368e2f7bf914c292c30f2f424485433f94f33a",
+  "windowChecks": {
+    "before": {
+      "executed": 7,
+      "failures": 3,
+      "failedTests": [
+        "testBothDimensionsOfAnOversizeRestoredFrameAreFittedTogether",
+        "testDockChangeClipsOnlyTheLastThreePointsOfTheInspector",
+        "testNarrowWindowPreservesItsXCoordinateWhenOnlyHeightExceedsTheDisplay"
+      ]
+    },
+    "after": {
+      "executed": 9,
+      "failures": 1,
+      "failedTests": [
+        "testInvalidOrUnrelatedFramesDoNotRequestLayout"
+      ]
+    },
+    "final": {
+      "executed": 9,
+      "failures": 0,
+      "failedTests": []
+    }
+  },
+  "windowArchiveSHA256": "e083297c4bf71ec9346a53dd6310c10e887d21df28292b6506ef1c549d85f763",
+  "scope": "Original Mac UI attachments and geometry. The shared Linux sizing calculations reproduce application frame overflow. The first repair still resized when one dimension could not fit the native minimum. Final controls reject that case. AppKit and Finder need a fresh candidate run."
+}

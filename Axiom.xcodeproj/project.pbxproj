@@ -31,7 +31,7 @@
 
         A40000000000000000000001 = { isa = PBXFileReference; explicitFileType = wrapper.application; path = Axiom.app; sourceTree = BUILT_PRODUCTS_DIR; };
         A40000000000000000000002 = { isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Generated.xcconfig; sourceTree = "<group>"; };
-        A40000000000000000000003 = { isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "Generated-Info.plist"; sourceTree = "<group>"; };
+        A40000000000000000000003 = { isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "Generated-Xcode-Info.plist"; sourceTree = "<group>"; };
         A40000000000000000000004 = { isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Package.swift; sourceTree = "<group>"; };
         B40000000000000000000001 = { isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StudentWorkflowUITests.swift; sourceTree = "<group>"; };
         B40000000000000000000002 = { isa = PBXFileReference; explicitFileType = wrapper.cfbundle; path = AxiomStudentUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -204,7 +204,7 @@
                 ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
                 PRODUCT_BUNDLE_IDENTIFIER = "io.github.airanluo-dot.Axiom";
                 GENERATE_INFOPLIST_FILE = NO;
-                INFOPLIST_FILE = "Config/Generated-Info.plist";
+                INFOPLIST_FILE = "Config/Generated-Xcode-Info.plist";
                 SUPPORTED_PLATFORMS = macosx;
                 CODE_SIGNING_ALLOWED = NO;
                 CODE_SIGN_STYLE = Manual;
@@ -226,7 +226,7 @@
                 ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
                 PRODUCT_BUNDLE_IDENTIFIER = "io.github.airanluo-dot.Axiom";
                 GENERATE_INFOPLIST_FILE = NO;
-                INFOPLIST_FILE = "Config/Generated-Info.plist";
+                INFOPLIST_FILE = "Config/Generated-Xcode-Info.plist";
                 SUPPORTED_PLATFORMS = macosx;
                 CODE_SIGNING_ALLOWED = NO;
                 CODE_SIGN_STYLE = Manual;

@@ -57,6 +57,14 @@ legacy center/start/end construction explicitly. Circle and ellipse
 `glider(object,t)` uses one full turn for an increase of one in `t`;
 `gliderRadians` retains literal angular parameters used in existing files.
 
+A named rotation that turns the axes of an explicit ellipse returns
+an ellipse with the original semiaxes, the rotated center and a composed
+direction in radians. It retains which endpoint corresponds to `glider(e,0)`.
+For example, `perimeter(rotate(ellipse((0,0),5,4),(0,0),0.5))` measures
+the same boundary length as the source. The identity image still follows
+the existing coefficient path. A general quadratic supplied by its six
+coefficients keeps its own measurement and range rules.
+
 Line coefficients/intersections, polygon signed areas and rational similarities
 of points, lines, rays, circles, polygons and source-defined arcs preserve their
 supported rational values. Norms are exact when their square roots are rational.
@@ -173,3 +181,7 @@ verification.
 These describe public mathematical behavior. No proprietary implementation or
 resources are used. This document records implemented contracts and current
 limits; it is not a complete-coverage or native-test acceptance claim.
+
+## Complete bounded ellipse perimeter
+
+Ellipse primitives and bounded general-conic documents now expose perimeter through the shared typed and numerical geometry measurement paths. The fixed native FLINT elliptic-integral implementation retains exact axis invariants and projects only the final result; source-specific verification and remaining native acceptance are recorded in [ConicPerimeter.md](ConicPerimeter.md). Hyperbolas, parabolas and other unbounded loci retain explicit unsupported/domain results. The current exact proportional conic transformations and the 38-case area contract remain unchanged.

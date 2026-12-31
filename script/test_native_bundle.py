@@ -14,6 +14,7 @@ import sys
 import tempfile
 import time
 
+from document_handlers import validate_handlers
 from installed_docs import verify as verify_offline_guides
 from test_polynomial_factor_reference import cases as factor_reference_cases, check as check_factor_reference
 
@@ -108,6 +109,7 @@ def main():
             info = plistlib.loads((contents / 'Info.plist').read_bytes())
             require(str(info.get('CFBundleVersion')) == str(canonical['build']) and
                     info.get('CFBundleShortVersionString') == marketing, 'App Info.plist version mismatch.')
+            receipt['documentHandlerRanks'] = validate_handlers(info)
             receipt['bundleInfo'] = {k: info.get(k) for k in
                 ('CFBundleIdentifier', 'CFBundleVersion', 'CFBundleShortVersionString')}
             signature = run(['/usr/bin/codesign', '-d', '--verbose=4', copied], work, checked=False)
@@ -278,12 +280,15 @@ def main():
             for name, script, count in (
                 ('normal-tail', 'test_normal_tail_reference.py', 50),
                 ('normal-interval', 'test_normal_interval_reference.py', 35),
+                ('student-interval', 'test_student_interval_reference.py', 78),
                 ('factored-conic', 'test_factored_conic_reference.py', 25),
                 ('rational-projection', 'test_rational_projection_reference.py', 45),
                 ('scientific-functions', 'test_scientific_functions_reference.py', 156),
                 ('rational-integration', 'test_rational_partial_fractions_reference.py', 20),
                 ('conic-area', 'test_conic_area_reference.py', 38),
                 ('complex-rref', 'test_complex_matrix_rref_reference.py', 31),
+                ('complex-spaces', 'test_complex_matrix_spaces_reference.py', 48),
+                ('conic-perimeter', 'test_conic_perimeter_reference.py', 34),
             ):
                 result_path = args.output.resolve().parent / (name + '-RelocatedResults.json')
                 result_path.parent.mkdir(parents=True, exist_ok=True)

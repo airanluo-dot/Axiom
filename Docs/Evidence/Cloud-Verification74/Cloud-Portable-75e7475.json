@@ -1,0 +1,40 @@
+{
+  "workflowRun": 52993119327,
+  "platform": "Linux hosted GitHub Actions",
+  "commit": "75e747596853446dc3ea56eb5522d1faabd7f7e1",
+  "head": "689b6c5afc13f5f33b0f8ce58c082cc0ab438e44",
+  "tree": "d132eff3d39582ed6e5e77db3d0e031f7ab50b0e",
+  "sourceFingerprint": "c439bd405a4c1f177a14fbc396dbc27cb253a6c1fd5c81ca184a06499be43db9",
+  "artifactID": 18341228675,
+  "bytes": 4084203,
+  "sha256": "f887a0ed2af2f12590cf615e65a150ae2a451bbf47ce976534d226a14e7572c1",
+  "url": "https://github.com/airanluo-dot/Axiom/actions/runs/52993119327/job/164080472734",
+  "XCTest": 1572,
+  "SwiftTesting": 75,
+  "referenceSuites": 75,
+  "verifiedReferenceLogs": 75,
+  "determinants": 27,
+  "inverses": 32,
+  "entries": 430,
+  "scope": "Checked the original Linux CI archive for the actual PR merge tree including both release and debug helpers. The macOS package and publication results are separate.",
+  "original": "Cloud-Portable-75e7475.zip",
+  "optimized": {
+    "binarySHA256": {
+      "axiom": "2adee7ceb017c72aa1be348a57821dd3281b201a4aba9ac0fb178b95fcea0f30",
+      "axiom-mcp": "e8691d4d1daf0467cc7fb4f8e5336de9d86d2a223d8317eadf3f1a06b86b39e2"
+    },
+    "counts": {
+      "Collection": 19,
+      "Precision": 95,
+      "LinearAlgebra": 16,
+      "List": 32,
+      "RationalIntegration": 20
+    }
+  },
+  "additionalCases": {
+    "ellipseArea": 38,
+    "ellipseAreaABI": 15,
+    "complexRREF": 31,
+    "complexRREFABI": 26
+  }
+}

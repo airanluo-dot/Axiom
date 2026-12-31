@@ -1,0 +1,520 @@
+{
+  "schemaVersion": 1,
+  "baseCommit": "17686b24054d3799d23a1d11daf8c0e919aa5bb0",
+  "baseTree": "9e12b5ab5c7a029051504cf6c96bb51a99d94036",
+  "selectedEvidenceCommits": [
+    "fc8cf9b8e6a5e901f47ccad6e374c5a90974f927",
+    "66220f18f1644ca297049ac234727253954919c7"
+  ],
+  "rootExecution": "Unavailable local executor. Readback, archive hashes and integration checks were performed in the tool JavaScript environment; no Swift, Python or product execution is attributed to root.",
+  "combinedVerification": "not_run",
+  "canonicalBuild": 76,
+  "marketingVersion": "0.1.0",
+  "beta": 1,
+  "originalRequirementCount": 358,
+  "originalIdentitySHA256": "781f662944d43901a613b226b0fd7031283da763b501fbdda01a01a9d0326bb1",
+  "allFinalAcceptance": "pending",
+  "student": {
+    "sourceCommit": "c6b647da7c874e363a241bd8b4f80d0afe310198",
+    "evidenceCommit": "fc8cf9b8e6a5e901f47ccad6e374c5a90974f927",
+    "sourceFingerprint": "f6bea9600f21fbf7f2c7055c30e9fe4d7650f27da507ee62925e1d6bc8d0f2fd",
+    "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52999959451",
+    "record": "Docs/Evidence/StudentInterval-After-C6/Readback.json",
+    "nativeABIRecord": "Docs/Evidence/StudentInterval-Native-E73/Readback.json",
+    "scope": "Finite Student t interval mass retains complete endpoints and Arb bounds before one binary64 projection. Actual source-specific Linux 21 XCTest and CLI/MCP 78 fixed interval, 104 retained inference and 35 retained normal cases passed. The shared job failed before its ABI probe because of a wrong receipt filename; original failure is retained. A separate source-identical C++ ABI run e73f389 passed 36 numeric, 17 boundary/environment and 36 concurrent calls without rerunning Swift/helpers. Root verified both original archives. General positive real degrees, current combined Build 76, Darwin, UI and physical acceptance remain pending.",
+    "productFiles": [
+      {
+        "path": "Sources/AxiomMath/NativeInferenceTails.swift",
+        "before": "d69abd09a2171b03efa4ffdb5e57ee8a11e48533",
+        "after": "ddb07090792c36db2aabce9c788bf8ef47438db0",
+        "addedLines": 23,
+        "removedLines": 0,
+        "change": "Add the dedicated interval wrapper and preserve existing status/cancellation handling."
+      },
+      {
+        "path": "Sources/AxiomNumerics/Distributions.swift",
+        "before": "cd6fc0a29c9ea77d4885a70367f4850208184ff3",
+        "after": "fe271facb8748911f52381a6de30ed0f21774dba",
+        "addedLines": 13,
+        "removedLines": 0,
+        "change": "Route the two Student-t interval cases; preserve existing endpoints and other distributions."
+      },
+      {
+        "path": "Sources/CNativeMath/InferenceTails.cpp",
+        "before": "9c9585efbf93303cb16b19b9e2a85e49ce1b42cd",
+        "after": "0ee4cec0731ad987a0bf61a9858efd2c819de530",
+        "addedLines": 143,
+        "removedLines": 0,
+        "change": "Bound the complete Student interval with installed Arb beta functions before final binary64 projection."
+      },
+      {
+        "path": "Sources/CNativeMath/include/AxiomInferenceTails.h",
+        "before": "cdbdaa36a3356e047c5fec0ac89489b0a169af90",
+        "after": "58fcd06e9e0f86f740cbfcbac2f198c217e7f69f",
+        "addedLines": 14,
+        "removedLines": 0,
+        "change": "Declare axiom_student_interval_binary64 with explicit status and work-precision outputs."
+      }
+    ],
+    "sharedOriginalArchive": {
+      "sha256": "27b378039fbfb2377df3f2ae17077597536dfbe674b0f5541154e8fa497c36b0",
+      "bytes": 133278,
+      "members": [
+        {
+          "path": "InferenceResults.json",
+          "bytes": 648872,
+          "sha256": "99946ad4c3f1263007153551c869bf3cb6cfe6113bb4c15e4302b26ac32db9fa"
+        },
+        {
+          "path": "NormalResults.json",
+          "bytes": 80230,
+          "sha256": "7d1ebe4778af8e2fd004218727bf7f06691e90d02101869f9889b3830b4de0c2"
+        },
+        {
+          "path": "ReferenceResults.json",
+          "bytes": 259589,
+          "sha256": "81575bb7ecb71d76de76a4795bf201943178f9facfe8dd1bc6ce1797650d7263"
+        },
+        {
+          "path": "Results.json",
+          "bytes": 5514,
+          "sha256": "efc524ad70cbe09bb12b7b88d48df75579035f3c1b020a810038fead43eae696"
+        },
+        {
+          "path": "SourceIdentity.json",
+          "bytes": 579,
+          "sha256": "f2a70f7f52bb1c31d96a5d2dd36bd171c79d3de3bdfe6767ec6c624d9c90d7c4"
+        },
+        {
+          "path": "Tests-swift-testing.xml",
+          "bytes": 180,
+          "sha256": "1170b9779aa1be47f8b6151199c3ae4de80ab188d353d002385514d2ea318277"
+        },
+        {
+          "path": "Tests.xml",
+          "bytes": 3594,
+          "sha256": "024cae0e36f16842fd3e4b5eb7383190bff4479aa8604e08a42db51104344220"
+        },
+        {
+          "path": "cli-build.log",
+          "bytes": 15938,
+          "sha256": "48a66861c87241dd5df43090c9b1d3d77ce5705a43947f88434344e3970a4400"
+        },
+        {
+          "path": "independent-reference.log",
+          "bytes": 128,
+          "sha256": "1e353441d992d8f8e0700166e9cf479d5e5d529cdc335bccbf7f3e6151ddb25c"
+        },
+        {
+          "path": "inference.log",
+          "bytes": 97,
+          "sha256": "baca97615aa43bc64fc42e7e44895c8d536a4fab5587e63ed6743963ba05d3e0"
+        },
+        {
+          "path": "mcp-build.log",
+          "bytes": 332,
+          "sha256": "cfc38ade140df0de06f17c6a5199ee789c0e3d051b8377d1dbdb35350af36cfc"
+        },
+        {
+          "path": "native-math-check.log",
+          "bytes": 60,
+          "sha256": "9e6cd21ccd7f85da9060e16740c22db76f5170d26515b54a3deda9ab648e28ff"
+        },
+        {
+          "path": "native.log",
+          "bytes": 998,
+          "sha256": "6c2c215beb6735ad2ef1efc97c7bdbcb5d2c9603c1e661fb3c178f5a7d29a710"
+        },
+        {
+          "path": "normal.log",
+          "bytes": 94,
+          "sha256": "6f63b57d7d9dcf95c873d5a92e95affe677271b2fbcd4c73a9296d2c2c19c5d1"
+        },
+        {
+          "path": "reference.log",
+          "bytes": 285,
+          "sha256": "de948e5d6563a91a184f5a733fe8d3aeb8ecd50d5418d621568b5522c523190e"
+        },
+        {
+          "path": "swiftmath-check.log",
+          "bytes": 113,
+          "sha256": "5531e79bd1c1d0cc1324ce685d19a4ac4948208e7611c0ad3a77406a8c078b94"
+        },
+        {
+          "path": "tests.log",
+          "bytes": 141385,
+          "sha256": "4e6117f15b22dea1498d92215768d85466f4c9a39eccb645e92cdc13ab945cd0"
+        }
+      ]
+    },
+    "nativeOriginalArchive": {
+      "bytes": 34096,
+      "sha256": "55a6670dc27087af9f089a0be4f6cb5aab505fbace3a227fa5b9d9ee6d37eed9",
+      "members": [
+        {
+          "path": "BuildReceipt.json",
+          "bytes": 54904,
+          "sha256": "2291049d1a50b819ecaa739cf1b482c3e3916b19b1eeca3d13988565d0a5d696"
+        },
+        {
+          "path": "NativeResults.json",
+          "bytes": 44615,
+          "sha256": "b30a23eb338a03dc1c3a271d94a3491d24b079714b6cb52ef5fb2c00dc94ff77"
+        },
+        {
+          "path": "Results.json",
+          "bytes": 2170,
+          "sha256": "61a1e9ec0011e984a2c11d8fa4140c1c7514aae0a4e701485028956c742ffc03"
+        },
+        {
+          "path": "SourceIdentity.json",
+          "bytes": 379,
+          "sha256": "c84ee01187632efdfe381ebe3062075e5170b51e09b1ca0da51d9ecd8798b6c1"
+        },
+        {
+          "path": "libStudentIntervalTests.so",
+          "bytes": 31192,
+          "sha256": "80b637808db5ddb06c88c5f9fed5bd806b7222bfc99dabcc018d4af8b22ba8bc"
+        },
+        {
+          "path": "native-math-check.log",
+          "bytes": 60,
+          "sha256": "9e6cd21ccd7f85da9060e16740c22db76f5170d26515b54a3deda9ab648e28ff"
+        },
+        {
+          "path": "native.log",
+          "bytes": 94,
+          "sha256": "8f173c38fc532a2e26a6805c169a3a8b15328075a439467c75d5e7970c097750"
+        },
+        {
+          "path": "swiftmath-check.log",
+          "bytes": 113,
+          "sha256": "5531e79bd1c1d0cc1324ce685d19a4ac4948208e7611c0ad3a77406a8c078b94"
+        }
+      ]
+    },
+    "rootIndependentReadback": {
+      "studentXCTest": 21,
+      "studentSource": "c6b647da7c874e363a241bd8b4f80d0afe310198",
+      "studentProtocols": {
+        "CLI": {
+          "status": "complete",
+          "executedCases": 78,
+          "checkedCases": 78,
+          "passedCases": 78,
+          "issues": []
+        },
+        "MCP": {
+          "status": "complete",
+          "executedCases": 78,
+          "checkedCases": 78,
+          "passedCases": 78,
+          "issues": []
+        }
+      },
+      "originalInference": 104,
+      "originalNormalIntervals": 35,
+      "nativeSource": "e73f389758efa830a141d106a7c824bb465fc5a2",
+      "nativeArchiveBytes": 34096,
+      "nativeArchiveSHA256": "55a6670dc27087af9f089a0be4f6cb5aab505fbace3a227fa5b9d9ee6d37eed9",
+      "nativeMembers": 8,
+      "nativeSummary": {
+        "sha256": "b30a23eb338a03dc1c3a271d94a3491d24b079714b6cb52ef5fb2c00dc94ff77",
+        "librarySHA256": "80b637808db5ddb06c88c5f9fed5bd806b7222bfc99dabcc018d4af8b22ba8bc",
+        "loadedImages": {
+          "arb_hypgeom_beta_lower": {
+            "path": "/__w/Axiom/Axiom/.native-math/lib/libflint.so.24.0.0",
+            "sha256": "31ab69647558d7471df09860ff952421391318054e00d3a4283ebbc33d6cec3b"
+          },
+          "arb_hypgeom_gamma_lower": {
+            "path": "/__w/Axiom/Axiom/.native-math/lib/libflint.so.24.0.0",
+            "sha256": "31ab69647558d7471df09860ff952421391318054e00d3a4283ebbc33d6cec3b"
+          },
+          "arb_hypgeom_gamma_upper": {
+            "path": "/__w/Axiom/Axiom/.native-math/lib/libflint.so.24.0.0",
+            "sha256": "31ab69647558d7471df09860ff952421391318054e00d3a4283ebbc33d6cec3b"
+          },
+          "arb_get_interval_mpfr": {
+            "path": "/__w/Axiom/Axiom/.native-math/lib/libflint.so.24.0.0",
+            "sha256": "31ab69647558d7471df09860ff952421391318054e00d3a4283ebbc33d6cec3b"
+          },
+          "mpfr_get_d": {
+            "path": "/__w/Axiom/Axiom/.native-math/lib/libmpfr.so.6.2.2",
+            "sha256": "d5cf228be8142fd4039527b8b699127614aa15ae83d27bafa5a1ca2f131c00eb"
+          }
+        },
+        "results": 36,
+        "boundaries": 17,
+        "concurrent": 36
+      },
+      "areaSource": "9b4b14db4c01f5a5df641aa35b8a1a812b25f432",
+      "areaCLIMCP": 38,
+      "productExecutedByRoot": false
+    },
+    "originalRowsIndependentlyVerified": true
+  },
+  "area": {
+    "sourceCommit": "9b4b14db4c01f5a5df641aa35b8a1a812b25f432",
+    "evidenceCommit": "66220f18f1644ca297049ac234727253954919c7",
+    "sourceFingerprint": "c8b3136c280f7302ae88247e3cf87c2d53d41c15b4017f2bcb48fe779eebeeda",
+    "run": "https://github.com/airanluo-dot/Axiom/actions/runs/53001396428",
+    "record": "Docs/Evidence/ConicAreaMCPContract/After/Summary.json",
+    "scope": "Restored numericScalar:true on the existing stored-document-measure case; no product arithmetic or tolerance changed. Original Build 75 Debug and Release replies reproduce CLI38/MCP37 and all three original checker issues under the old fixture. Restored contract replays 38/38 per interface, rejects a missing declaration, and passes 44 independent controls. Fresh source-specific Linux Debug helpers pass CLI/MCP38/38. Release replay is not a fresh optimized execution, and current Build 76/native acceptance remains pending."
+  },
+  "integration": {
+    "referenceSuites": 78,
+    "studentFixedInputs": 39,
+    "studentCasesPerProtocol": 78,
+    "ABIOn": [
+      "Linux",
+      "Darwin"
+    ],
+    "optimizedHelpers": true,
+    "relocatedAndOfflineHelpers": true,
+    "artifactDirectoriesBothPlatforms": true,
+    "checkerCompatibility": "Add cliPassed/mcpPassed derived from already verified protocols.CLI/MCP.passedCases. Preserve every existing check, original protocol state, raw result and passed predicate. This additive reporting change awaits the combined actual run.",
+    "noDependencyVersionChanges": true
+  },
+  "retained": [
+    "All original requirement IDs and text",
+    "Original Student before/shared ABI path failure",
+    "Original Build 75 area failure and scalar wrapper replies",
+    "Existing strict release gate and 9 acceptance steps",
+    "Exact common-coefficient GeometryDocument and signed-zero provenance",
+    "Old shared and native tests, fixed expectations and tolerances"
+  ],
+  "selectedFiles": [
+    {
+      "path": ".github/workflows/student-interval.yml",
+      "blobSHA": "7cb4f5f29febc9d02e3298ff43c68a3b02c755e5"
+    },
+    {
+      "path": "Docs/Evidence/StudentInterval-After-C6/Archive.json",
+      "blobSHA": "2cccd8befd24c021b09b696bcd412c73499a76ec"
+    },
+    {
+      "path": "Docs/Evidence/StudentInterval-After-C6/Evidence.zip",
+      "blobSHA": "b2db6f79892dccb048f7248c9cb79381e209c8b8"
+    },
+    {
+      "path": "Docs/Evidence/StudentInterval-After-C6/Job.log.gz",
+      "blobSHA": "dbe261c3bf912b5f3021b681e325eb767d67141f"
+    },
+    {
+      "path": "Docs/Evidence/StudentInterval-After-C6/Readback.json",
+      "blobSHA": "8835bf72c8701679a3ef23f704329d0fc7fa24b4"
+    },
+    {
+      "path": "Docs/Evidence/StudentInterval-After-C6/Results.json",
+      "blobSHA": "5be9ab63083edb23d447e6cdfc9ae3d80d260369"
+    },
+    {
+      "path": "Docs/Evidence/StudentInterval-After-C6/SourceIdentity.json",
+      "blobSHA": "dbb1a9ec45284ad403ef86304205dd75a019381d"
+    },
+    {
+      "path": "Docs/Evidence/StudentInterval-After-C6/Tests.xml",
+      "blobSHA": "da2181b28a3ab4ea99d3ae4ce8d255268df2b404"
+    },
+    {
+      "path": "Docs/Evidence/StudentInterval-Before/Archive.json",
+      "blobSHA": "c2e3b34e7981ef5a487ebec927d8d2660270af4f"
+    },
+    {
+      "path": "Docs/Evidence/StudentInterval-Before/Evidence.zip",
+      "blobSHA": "e09c90285f4aa79f899cf491fb4c0921222e9c2e"
+    },
+    {
+      "path": "Docs/Evidence/StudentInterval-Before/Job.log.gz",
+      "blobSHA": "ea71e1a0b46d60625b4cdd08763e4b8142bca3b4"
+    },
+    {
+      "path": "Docs/Evidence/StudentInterval-Before/Readback.json",
+      "blobSHA": "8b1d6a95fed3184598619183a8c47043540e58f5"
+    },
+    {
+      "path": "Docs/Evidence/StudentInterval-Before/Results.json",
+      "blobSHA": "70554540bc179b8d7afa00bbf1300ee660e04794"
+    },
+    {
+      "path": "Docs/Evidence/StudentInterval-Before/SourceIdentity.json",
+      "blobSHA": "cdae27567006bd273ec9ac7793f86864a9323314"
+    },
+    {
+      "path": "Docs/Evidence/StudentInterval-Before/Tests.xml",
+      "blobSHA": "2fb41ebbe84b8c82dceda24ddad4d12e41f22fd7"
+    },
+    {
+      "path": "Docs/Evidence/StudentInterval-Native-E73/Archive.json",
+      "blobSHA": "de3e6d9d57a0e45566f018eb9d5fa224468218cd"
+    },
+    {
+      "path": "Docs/Evidence/StudentInterval-Native-E73/Evidence.zip",
+      "blobSHA": "128e50032f9c542b710a6fe7097aa5981693aa62"
+    },
+    {
+      "path": "Docs/Evidence/StudentInterval-Native-E73/IntegrationManifest.json",
+      "blobSHA": "f258c6e2fc4618f7855884a3916c02fc1d0bf6f5"
+    },
+    {
+      "path": "Docs/Evidence/StudentInterval-Native-E73/Job.log.gz",
+      "blobSHA": "eb2927e9366e63eb15b547bc3a287d8027ca881f"
+    },
+    {
+      "path": "Docs/Evidence/StudentInterval-Native-E73/NativeResults.json",
+      "blobSHA": "95b0aa2193aeb49e458a6b632d5fd1436b61d58e"
+    },
+    {
+      "path": "Docs/Evidence/StudentInterval-Native-E73/Readback.json",
+      "blobSHA": "ffc7b36fb75861ac3d1bc9c57857efc4ba8b7865"
+    },
+    {
+      "path": "Docs/Evidence/StudentInterval-Native-E73/Results.json",
+      "blobSHA": "070ef36a17b809517dff482a30c9e0ab0c0839a2"
+    },
+    {
+      "path": "Docs/Evidence/StudentInterval-Native-E73/SourceIdentity.json",
+      "blobSHA": "566d0c5120c1f4e863ad7f005f144c53cc9348f4"
+    },
+    {
+      "path": "Docs/StudentIntervalProbability.md",
+      "blobSHA": "5342156ea272297c8fac18b313215cfeb12fae3d"
+    },
+    {
+      "path": "Docs/ValidationCases/StudentIntervalProbability.json",
+      "blobSHA": "0c11d52c34e794af55c06b82891c1187bc584022"
+    },
+    {
+      "path": "Sources/AxiomMath/NativeInferenceTails.swift",
+      "blobSHA": "ddb07090792c36db2aabce9c788bf8ef47438db0"
+    },
+    {
+      "path": "Sources/AxiomNumerics/Distributions.swift",
+      "blobSHA": "fe271facb8748911f52381a6de30ed0f21774dba"
+    },
+    {
+      "path": "Sources/CNativeMath/InferenceTails.cpp",
+      "blobSHA": "0ee4cec0731ad987a0bf61a9858efd2c819de530"
+    },
+    {
+      "path": "Sources/CNativeMath/include/AxiomInferenceTails.h",
+      "blobSHA": "58fcd06e9e0f86f740cbfcbac2f198c217e7f69f"
+    },
+    {
+      "path": "Tests/AxiomNumericsTests/StudentIntervalProbabilityTests.swift",
+      "blobSHA": "654f61c945ac47d1275e13755dbba07ea28ec888"
+    },
+    {
+      "path": "script/collect_student_interval_evidence.py",
+      "blobSHA": "faabb8a73cc474588927538c0ec5a802b1e68502"
+    },
+    {
+      "path": "script/collect_student_interval_native_evidence.py",
+      "blobSHA": "683b990a802072c2e47b5ad7cf97789a4e9cdbe1"
+    },
+    {
+      "path": "script/test_student_interval_native.py",
+      "blobSHA": "9e0f7b1ec102a05bab9bbee60a496e615233a3fa"
+    },
+    {
+      "path": "script/test_student_interval_reference.py",
+      "utf8SHA256": "394baf68442bdaae06e47df66395b15a7f45c38f740e894bb541edef4303fb4f"
+    },
+    {
+      "path": ".github/workflows/conic-area-mcp-contract.yml",
+      "blobSHA": "5d1110449d07dd0f43d522c7a3cfeb9d1591c63b"
+    },
+    {
+      "path": "Docs/ConicArea.md",
+      "blobSHA": "47acbea4bd31dbee3b5432234f0542c5058bf31b"
+    },
+    {
+      "path": "Docs/ConicAreaMCPContract.md",
+      "blobSHA": "9c8a7cf06768811c41b4da2e2f4dcd4d3f72bdfa"
+    },
+    {
+      "path": "Docs/Evidence/ConicAreaMCPContract/After/Job.log",
+      "blobSHA": "5fb0f3f0b1c2feb6c738f1e7220b3ab467b434cd"
+    },
+    {
+      "path": "Docs/Evidence/ConicAreaMCPContract/After/ReferenceControls.json",
+      "blobSHA": "a4452b33635190bf3540cbeadea0c933395fb7f6"
+    },
+    {
+      "path": "Docs/Evidence/ConicAreaMCPContract/After/ReferenceResults.json",
+      "blobSHA": "cdb0e9c342296c699ad4501d98626600a1132198"
+    },
+    {
+      "path": "Docs/Evidence/ConicAreaMCPContract/After/ReplayResults.json",
+      "blobSHA": "7668a6d419b95e9087af6f94e6382e518964e8cc"
+    },
+    {
+      "path": "Docs/Evidence/ConicAreaMCPContract/After/SourceIdentity.json",
+      "blobSHA": "a9a44bc4dd081b588563bc429cf561327098e37d"
+    },
+    {
+      "path": "Docs/Evidence/ConicAreaMCPContract/After/SourceScope.json",
+      "blobSHA": "8bfe2846f90bfaf093ccc5dbeee253f4be5f403f"
+    },
+    {
+      "path": "Docs/Evidence/ConicAreaMCPContract/After/Summary.json",
+      "blobSHA": "5c9bc13cbba32e89c4c54aa46cadb11e9993b066"
+    },
+    {
+      "path": "Docs/Evidence/ConicAreaMCPContract/After/native-math-check.log",
+      "blobSHA": "33272ae3642b65ceb4fb547c66db048f88c48eb0"
+    },
+    {
+      "path": "Docs/Evidence/ConicAreaMCPContract/After/reference-controls.log",
+      "blobSHA": "6611f19437f64eef853dc89deab6d012840300c5"
+    },
+    {
+      "path": "Docs/Evidence/ConicAreaMCPContract/After/reference.log",
+      "blobSHA": "60962ee487ad03849c0bc2baca179c261ba80ce7"
+    },
+    {
+      "path": "Docs/Evidence/ConicAreaMCPContract/After/replay.log",
+      "blobSHA": "b5d9a611253a4974a7c074aa9e90a28126556334"
+    },
+    {
+      "path": "Docs/Evidence/ConicAreaMCPContract/After/swiftmath-check.log",
+      "blobSHA": "f5a01003552bc78f4b5643117acc6b19ab394c1a"
+    },
+    {
+      "path": "Docs/Evidence/ConicAreaMCPContract/Before/Checker.py",
+      "blobSHA": "cc73c52affd4fb4f3ec0ef0a699bfe1bf5b77363"
+    },
+    {
+      "path": "Docs/Evidence/ConicAreaMCPContract/Before/Fixture.json",
+      "blobSHA": "58dbadcc400d8b86927f1e6096393b540435fd25"
+    },
+    {
+      "path": "Docs/Evidence/ConicAreaMCPContract/Before/Source.json",
+      "blobSHA": "6ca395a1b3984e6927265c3be1b9979201f91f88"
+    },
+    {
+      "path": "Docs/ValidationCases/ConicArea.json",
+      "blobSHA": "5565c65e65d98539c80e9f34b13de21085f5cc98"
+    },
+    {
+      "path": "script/replay_conic_area_mcp_contract.py",
+      "blobSHA": "75ae1922773f2c32b90e9705bad2dbe8267a4166"
+    },
+    {
+      "path": "script/test_conic_area_reference.py",
+      "blobSHA": "f3f8249dccd595d64f6fe534b48c26d783b833b8"
+    },
+    {
+      "path": ".github/workflows/verify.yml",
+      "utf8SHA256": "89e7ee6d57b8349d9cd1a457c1450dfebf787adfa474d278b01ca7bb4cde16c4"
+    },
+    {
+      "path": "script/run_reference_checks.py",
+      "utf8SHA256": "3bfd5fa2d17863927524d58db1fae1b1c562805e5417ade4f8af37507905b58c"
+    },
+    {
+      "path": "script/test_native_bundle.py",
+      "utf8SHA256": "797dc2e0e7f4ec4d362c71eaeeabd7524e7348694f74b84dd1e228e413f9afa6"
+    }
+  ]
+}

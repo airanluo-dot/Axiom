@@ -1,0 +1,233 @@
+{
+  "sourceCommit": "8b6f40954c2ed392ef7839be9ec05658e3d81823",
+  "sourceFingerprint": "634e0a2202a2fe318f267da4aa9f03e1806b17efc7c315fb2ae481cd81509893",
+  "run": 52997986447,
+  "artifact": 18346277685,
+  "digest": "sha256:2380a1b7887ea7e5a3067451b0e20fb9bfd7fbcf9513f0e80fa3c3abd1bb0c2e",
+  "studentWorkflow": "passed",
+  "studentCanvasChecks": 57,
+  "statisticsWorkflow": "failed",
+  "uiSuccess": false,
+  "statisticsError": "The statistical inspector extends outside the visible display: (744.0, 83.0, 280.0, 625.0)",
+  "finderOriginalAttachments": 11,
+  "finderPacketSHA256": "5655a40aac9374f62cc97a7199a36c2ee45d47f0b13cd24c7d0fdfbbb7dd4fb5",
+  "finder": {
+    "status": "failed",
+    "currentStep": "finder-double-click",
+    "error": "Failure(message: \"Finder double-click did not activate the configured Axiom application\")",
+    "doubleClick": {
+      "finderForeground": true,
+      "issuedUptime": 3265.5856696250003,
+      "method": "doubleClick",
+      "target": {
+        "frame": [
+          487,
+          158,
+          64,
+          64
+        ],
+        "hittable": true,
+        "identifier": "StudentWorkflow.axiom",
+        "label": "StudentWorkflow.axiom",
+        "selected": true,
+        "title": "StudentWorkflow.axiom"
+      }
+    },
+    "defaultAssociationModified": false,
+    "testWroteDocument": false,
+    "foregroundWait": {
+      "completed": false,
+      "state": "runningForeground",
+      "timeoutSeconds": 30
+    },
+    "applicationStateAtFailure": "XCUIApplicationState(rawValue: 3)",
+    "nativePassed": false,
+    "observation": {
+      "handlersBeforeClick": {
+        "contentType": "io.github.airanluo-dot.axiom.workspace",
+        "foreground": "Finder",
+        "packagedAppPIDs": [
+          22222
+        ],
+        "runningAxiomCount": 1,
+        "hasDefaultHandler": true,
+        "defaultIsAxiom": true,
+        "defaultIsPackagedApp": false,
+        "packagedAppIsAvailable": true,
+        "expectedApplication": {
+          "bundleIdentifier": "io.github.airanluo-dot.Axiom",
+          "buildVersion": "75",
+          "resolvedBundlePath": "/Users/runner/work/Axiom/Axiom/dist/Axiom.app",
+          "matchesPackagedApp": true
+        },
+        "defaultApplication": {
+          "bundleIdentifier": "io.github.airanluo-dot.Axiom",
+          "buildVersion": "75",
+          "resolvedBundlePath": "/Users/runner/work/Axiom/Axiom/.build/Xcode/Build/Products/Debug/Axiom.app",
+          "matchesPackagedApp": false
+        },
+        "frontmostApplication": {
+          "bundleIdentifier": "com.apple.finder",
+          "buildVersion": "1865",
+          "resolvedBundlePath": "/System/Library/CoreServices/Finder.app",
+          "matchesPackagedApp": false
+        },
+        "registeredPaths": [
+          "/Users/runner/work/Axiom/Axiom/.build/Xcode/Build/Products/Debug/Axiom.app",
+          "/Users/runner/work/Axiom/Axiom/.build/Xcode/Build/Products/Release/Axiom.app",
+          "/Users/runner/work/Axiom/Axiom/artifacts/native-component-host/DerivedData/Build/Products/Debug/Axiom.app",
+          "/Users/runner/work/Axiom/Axiom/artifacts/native-finder-ui/DerivedData/Build/Products/Debug/Axiom.app",
+          "/Users/runner/work/Axiom/Axiom/artifacts/native-student-ui/DerivedData/Build/Products/Debug/Axiom.app",
+          "/Users/runner/work/Axiom/Axiom/dist/Axiom.app"
+        ]
+      },
+      "handlersImmediatelyAfterClick": {
+        "contentType": "io.github.airanluo-dot.axiom.workspace",
+        "foreground": "Finder",
+        "packagedAppPIDs": [
+          22222
+        ],
+        "runningAxiomCount": 1,
+        "hasDefaultHandler": true,
+        "defaultIsAxiom": true,
+        "defaultIsPackagedApp": false,
+        "packagedAppIsAvailable": true,
+        "expectedApplication": {
+          "bundleIdentifier": "io.github.airanluo-dot.Axiom",
+          "buildVersion": "75",
+          "resolvedBundlePath": "/Users/runner/work/Axiom/Axiom/dist/Axiom.app",
+          "matchesPackagedApp": true
+        },
+        "defaultApplication": {
+          "bundleIdentifier": "io.github.airanluo-dot.Axiom",
+          "buildVersion": "75",
+          "resolvedBundlePath": "/Users/runner/work/Axiom/Axiom/.build/Xcode/Build/Products/Debug/Axiom.app",
+          "matchesPackagedApp": false
+        },
+        "frontmostApplication": {
+          "bundleIdentifier": "com.apple.finder",
+          "buildVersion": "1865",
+          "resolvedBundlePath": "/System/Library/CoreServices/Finder.app",
+          "matchesPackagedApp": false
+        },
+        "registeredPaths": [
+          "/Users/runner/work/Axiom/Axiom/.build/Xcode/Build/Products/Debug/Axiom.app",
+          "/Users/runner/work/Axiom/Axiom/.build/Xcode/Build/Products/Release/Axiom.app",
+          "/Users/runner/work/Axiom/Axiom/artifacts/native-component-host/DerivedData/Build/Products/Debug/Axiom.app",
+          "/Users/runner/work/Axiom/Axiom/artifacts/native-finder-ui/DerivedData/Build/Products/Debug/Axiom.app",
+          "/Users/runner/work/Axiom/Axiom/artifacts/native-student-ui/DerivedData/Build/Products/Debug/Axiom.app",
+          "/Users/runner/work/Axiom/Axiom/dist/Axiom.app"
+        ]
+      },
+      "handlersAfterClick": {
+        "contentType": "io.github.airanluo-dot.axiom.workspace",
+        "foreground": "other-Axiom",
+        "packagedAppPIDs": [
+          22222
+        ],
+        "runningAxiomCount": 2,
+        "hasDefaultHandler": true,
+        "defaultIsAxiom": true,
+        "defaultIsPackagedApp": false,
+        "packagedAppIsAvailable": true,
+        "expectedApplication": {
+          "bundleIdentifier": "io.github.airanluo-dot.Axiom",
+          "buildVersion": "75",
+          "resolvedBundlePath": "/Users/runner/work/Axiom/Axiom/dist/Axiom.app",
+          "matchesPackagedApp": true
+        },
+        "defaultApplication": {
+          "bundleIdentifier": "io.github.airanluo-dot.Axiom",
+          "buildVersion": "75",
+          "resolvedBundlePath": "/Users/runner/work/Axiom/Axiom/.build/Xcode/Build/Products/Debug/Axiom.app",
+          "matchesPackagedApp": false
+        },
+        "frontmostApplication": {
+          "bundleIdentifier": "io.github.airanluo-dot.Axiom",
+          "buildVersion": "75",
+          "resolvedBundlePath": "/Users/runner/work/Axiom/Axiom/.build/Xcode/Build/Products/Debug/Axiom.app",
+          "matchesPackagedApp": false
+        },
+        "registeredPaths": [
+          "/Users/runner/work/Axiom/Axiom/.build/Xcode/Build/Products/Debug/Axiom.app",
+          "/Users/runner/work/Axiom/Axiom/.build/Xcode/Build/Products/Release/Axiom.app",
+          "/Users/runner/work/Axiom/Axiom/artifacts/native-component-host/DerivedData/Build/Products/Debug/Axiom.app",
+          "/Users/runner/work/Axiom/Axiom/artifacts/native-finder-ui/DerivedData/Build/Products/Debug/Axiom.app",
+          "/Users/runner/work/Axiom/Axiom/artifacts/native-student-ui/DerivedData/Build/Products/Debug/Axiom.app",
+          "/Users/runner/work/Axiom/Axiom/dist/Axiom.app"
+        ]
+      },
+      "handlersAtFailure": {
+        "contentType": "io.github.airanluo-dot.axiom.workspace",
+        "foreground": "other-Axiom",
+        "packagedAppPIDs": [
+          22222
+        ],
+        "runningAxiomCount": 2,
+        "hasDefaultHandler": true,
+        "defaultIsAxiom": true,
+        "defaultIsPackagedApp": false,
+        "packagedAppIsAvailable": true,
+        "expectedApplication": {
+          "bundleIdentifier": "io.github.airanluo-dot.Axiom",
+          "buildVersion": "75",
+          "resolvedBundlePath": "/Users/runner/work/Axiom/Axiom/dist/Axiom.app",
+          "matchesPackagedApp": true
+        },
+        "defaultApplication": {
+          "bundleIdentifier": "io.github.airanluo-dot.Axiom",
+          "buildVersion": "75",
+          "resolvedBundlePath": "/Users/runner/work/Axiom/Axiom/.build/Xcode/Build/Products/Debug/Axiom.app",
+          "matchesPackagedApp": false
+        },
+        "frontmostApplication": {
+          "bundleIdentifier": "io.github.airanluo-dot.Axiom",
+          "buildVersion": "75",
+          "resolvedBundlePath": "/Users/runner/work/Axiom/Axiom/.build/Xcode/Build/Products/Debug/Axiom.app",
+          "matchesPackagedApp": false
+        },
+        "registeredPaths": [
+          "/Users/runner/work/Axiom/Axiom/.build/Xcode/Build/Products/Debug/Axiom.app",
+          "/Users/runner/work/Axiom/Axiom/.build/Xcode/Build/Products/Release/Axiom.app",
+          "/Users/runner/work/Axiom/Axiom/artifacts/native-component-host/DerivedData/Build/Products/Debug/Axiom.app",
+          "/Users/runner/work/Axiom/Axiom/artifacts/native-finder-ui/DerivedData/Build/Products/Debug/Axiom.app",
+          "/Users/runner/work/Axiom/Axiom/artifacts/native-student-ui/DerivedData/Build/Products/Debug/Axiom.app",
+          "/Users/runner/work/Axiom/Axiom/dist/Axiom.app"
+        ]
+      }
+    }
+  },
+  "studentOriginalAttachments": 8,
+  "studentPacketSHA256": "e75cb4aae3c1c9a1008886d5d75a0096fa0a277dd4e2132ff9256f17b94d611c",
+  "verifiedLayouts": [
+    {
+      "inspectorFrame": [
+        744,
+        83,
+        280,
+        625
+      ],
+      "schemaVersion": 1,
+      "testChangedDisplay": false,
+      "testMovedOrResizedWindow": false,
+      "visibleDisplayFrames": [
+        [
+          0,
+          31,
+          1024,
+          674
+        ]
+      ],
+      "windowFrames": [
+        [
+          0,
+          31,
+          1024,
+          677
+        ]
+      ],
+      "withinVisibleDisplay": false
+    }
+  ],
+  "scope": "Read-only hosted Mac evidence. Neither the statistical inspector nor Finder is credited when its original independent check failed. No physical acceptance or modification of system defaults."
+}

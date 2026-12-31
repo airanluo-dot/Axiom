@@ -4,9 +4,17 @@
 
 This module continues the existing elementary intersection implementation. It
 adds closed circular arcs to that implementation; it does not introduce a new
-geometry engine or a separate UI/agent solver. The new Swift sources and tests
-require the coordinated build before their behavior can be reported as tested.
-No macOS execution or product acceptance is claimed by this document.
+geometry engine or a separate UI/agent solver. The subsequently completed native Build 72 ran 27 named arc methods across
+ArcSourceTests, ArcIntersectionTests and ArcGeometryOperationTests successfully
+on clean source a9ec8d0. The actual native arc, planar-geometry and complex
+hyperbolic reference scripts also returned zero. Exact method identities,
+original XML hashes and the actual source are in
+[ModuleMethodReadback.json](Evidence/NativeBuild72-a9ec8d0/ModuleMethodReadback.json).
+These source-specific checks cover closed endpoints, support overlap, tangency,
+range/topology, document reopening and transformations; they do not establish
+full geometry or physical acceptance. That whole native job still failed in
+other protocol and Finder steps. Build 76 has not executed, and no older result
+is attributed to it.
 
 The clean retained **Build 55** main executable was rechecked at the start of
 this continuation. It still returned an empty list for the closed start endpoint

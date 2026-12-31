@@ -1,5 +1,11 @@
 # Supplementary mathematics for a PencilKit nil result
 
+## Subsequent source-specific native execution
+
+Build 72's actual native fraction method and rasterization method passed on clean source `a9ec8d0`. The original XML and exact test IDs are reread in [ModuleMethodReadback.json](Evidence/NativeBuild72-a9ec8d0/ModuleMethodReadback.json). This supersedes the earlier statements below that this supplement had only portable composition evidence. It does not supersede or rewrite the retained Build 58 failures.
+
+The fraction drawing is a single three-stroke, 27-point fixture. The source unchanged between Build 72 and Build 75 still requires an observed fraction candidate, original ink provenance, native model completion when that source is used, and a separately simulated correction after recognition. Complete handwriting UI, broad OCR, physical Mac and current Build 76 acceptance remain pending. Original bundle-case counts below describe the verifier's contract; they are not invented current-run results.
+
 ## Evidence motivating this change
 
 [Build 58 native job](https://github.com/airanluo-dot/Axiom/actions/runs/52898681523/job/163767874247)
@@ -113,7 +119,7 @@ truncated and precedence controls are explicitly identified as policy tests.
 A native missing-model test performs real rasterization and model lookup,
 retains the resulting error, and is separate from recognition accuracy.
 
-Fresh native verification of this source change is still required. Use the
+At the initial implementation checkpoint, native verification was still required. The subsequent Build 72 method execution is recorded above. For each new combined source, use the
 documented model preparation and `python3 script/native_swift_test.py --parallel`
 with the existing test-only model/fixture/output variables. The actual original
 fraction test, relocated CLI/MCP checks and source-specific receipts determine
@@ -149,8 +155,7 @@ archived actual Build58 outputs, source-preserving custom-function semantics,
 precedence, incomplete output, provenance rejection, real error identity and
 cancellation. The explicitly synthetic controls are not model performance
 claims. `Docs/Evidence/Build61-TargetedResults.json` preserves the actual source
-fingerprint and logs. The original native fraction assertion, packaged default
-strokes and new candidate UI still require the new source's Mac run.
+fingerprint and logs. At Build 61 the original native fraction assertion, packaged default strokes and candidate UI still required a Mac run; later method execution is indexed above. Each new combined source retains its separate native and UI requirements.
 
 
 The complete integrated Linux sequence now also passes977 XCTest,65 Swift

@@ -36,6 +36,7 @@ CONTENTS="$STAGE_DIR/Axiom.app/Contents"
 XCODE_APP="$XCODE_DATA/Build/Products/$XCODE_CONFIGURATION/Axiom.app"
 [[ -x "$XCODE_APP/Contents/MacOS/Axiom" ]] || { echo 'Xcode did not produce Axiom.app.' >&2; exit 1; }
 ditto "$XCODE_APP" "$STAGE_DIR/Axiom.app"
+python3 script/document_handlers.py "$XCODE_APP/Contents/Info.plist" "$CONTENTS/Info.plist"
 mkdir -p "$CONTENTS/Resources" "$CONTENTS/Helpers"
 cp "$BUILD_PATH/axiom" "$CONTENTS/Helpers/axiom"
 cp "$BUILD_PATH/axiom-mcp" "$CONTENTS/Helpers/axiom-mcp"

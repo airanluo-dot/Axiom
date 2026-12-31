@@ -1,0 +1,296 @@
+{
+  "scope": "Replays of real Linux helper inputs with bounded thread stack budgets. Both compared configurations are the Build 76 binaries from 04d8fe1. The original Linux input record and every replay are included.",
+  "configurations": {
+    "debug": {
+      "sourceCommit": "04d8fe101c8e794c5b58f42edc93883d7dc923e1",
+      "inputReceiptSHA256": "9c04f58b6d4fdec920e66404edf92d45dcfe36a185905bba2579f67eda3cc285",
+      "binarySHA256": {
+        "CLI": "c5467f09fe5ed9ec20767827759fba1c7ca6b44f495da38d87e1e502bd4b625e",
+        "MCP": "9216695e82a5cfd843b2fb154cec3f73f9baa72095340e22db43e36168fd08e1"
+      },
+      "tests": [
+        {
+          "protocol": "CLI",
+          "stage": "integrate",
+          "stackKiB": 512,
+          "exitCode": 0,
+          "expectedReplies": 20,
+          "actualReplies": 20,
+          "transcript": "CLI-integrate-512.json",
+          "sha256": "c0571ddd4706ce680481e025f99c1d1c9488e13dfc50abb8d2b9ab18dae537ed",
+          "passed": true
+        },
+        {
+          "protocol": "CLI",
+          "stage": "integrate",
+          "stackKiB": 1024,
+          "exitCode": 0,
+          "expectedReplies": 20,
+          "actualReplies": 20,
+          "transcript": "CLI-integrate-1024.json",
+          "sha256": "5f67c1ea5e88e42971ac3ed33b6d69303c0a266af62f82524826c841f9a00f11",
+          "passed": true
+        },
+        {
+          "protocol": "CLI",
+          "stage": "differentiateReturnedPrimitive",
+          "stackKiB": 512,
+          "exitCode": 0,
+          "expectedReplies": 19,
+          "actualReplies": 19,
+          "transcript": "CLI-differentiateReturnedPrimitive-512.json",
+          "sha256": "73d2bb9b55b448d190d32b2f3770513bc3a2122039b0777b148351b84e285b4c",
+          "passed": true
+        },
+        {
+          "protocol": "CLI",
+          "stage": "differentiateReturnedPrimitive",
+          "stackKiB": 1024,
+          "exitCode": 0,
+          "expectedReplies": 19,
+          "actualReplies": 19,
+          "transcript": "CLI-differentiateReturnedPrimitive-1024.json",
+          "sha256": "54a93d13454f46f7e8f3b8db6d35732c76227acbaf5a1fa71f84d0573b9189fe",
+          "passed": true
+        },
+        {
+          "protocol": "CLI",
+          "stage": "evaluateReturnedExpressions",
+          "stackKiB": 512,
+          "exitCode": 0,
+          "expectedReplies": 264,
+          "actualReplies": 264,
+          "transcript": "CLI-evaluateReturnedExpressions-512.json",
+          "sha256": "3162800a85210065c46f4426e9d257f5e48759533f78f62db89c2fbd2154444b",
+          "passed": true
+        },
+        {
+          "protocol": "CLI",
+          "stage": "evaluateReturnedExpressions",
+          "stackKiB": 1024,
+          "exitCode": 0,
+          "expectedReplies": 264,
+          "actualReplies": 264,
+          "transcript": "CLI-evaluateReturnedExpressions-1024.json",
+          "sha256": "a0965008ae9735185fe4fd581e23e671169ab1de735d942767101e2715c6970a",
+          "passed": true
+        },
+        {
+          "protocol": "MCP",
+          "stage": "integrate",
+          "stackKiB": 512,
+          "exitCode": 0,
+          "expectedReplies": 21,
+          "actualReplies": 21,
+          "transcript": "MCP-integrate-512.json",
+          "sha256": "f838a98a9a133d7c5a2e6743d55b9842cdd4d2fb13215a6dcfc5d78fc5636cf7",
+          "passed": true
+        },
+        {
+          "protocol": "MCP",
+          "stage": "integrate",
+          "stackKiB": 1024,
+          "exitCode": 0,
+          "expectedReplies": 21,
+          "actualReplies": 21,
+          "transcript": "MCP-integrate-1024.json",
+          "sha256": "b8bf848628ca8e61b6c59c91b491f24d2b0b8878f4795a503d01a76ad47a75cf",
+          "passed": true
+        },
+        {
+          "protocol": "MCP",
+          "stage": "differentiateReturnedPrimitive",
+          "stackKiB": 512,
+          "exitCode": 0,
+          "expectedReplies": 20,
+          "actualReplies": 20,
+          "transcript": "MCP-differentiateReturnedPrimitive-512.json",
+          "sha256": "0b9cfdd61e5b8726f44c6de7859c83539c8912fc1c3ab0cae36f808726f38684",
+          "passed": true
+        },
+        {
+          "protocol": "MCP",
+          "stage": "differentiateReturnedPrimitive",
+          "stackKiB": 1024,
+          "exitCode": 0,
+          "expectedReplies": 20,
+          "actualReplies": 20,
+          "transcript": "MCP-differentiateReturnedPrimitive-1024.json",
+          "sha256": "14706c56adb4a107be174ea612acb81ead9e8f32817c67263083db410b7f4a0b",
+          "passed": true
+        },
+        {
+          "protocol": "MCP",
+          "stage": "evaluateReturnedExpressions",
+          "stackKiB": 512,
+          "exitCode": 0,
+          "expectedReplies": 265,
+          "actualReplies": 265,
+          "transcript": "MCP-evaluateReturnedExpressions-512.json",
+          "sha256": "9a41ea8139a33baef691dae03969a746357e95d959696cdbb898a435f7a007d9",
+          "passed": true
+        },
+        {
+          "protocol": "MCP",
+          "stage": "evaluateReturnedExpressions",
+          "stackKiB": 1024,
+          "exitCode": 0,
+          "expectedReplies": 265,
+          "actualReplies": 265,
+          "transcript": "MCP-evaluateReturnedExpressions-1024.json",
+          "sha256": "b19940522cd7a213ef21d4ec2c87576eb59c131ac1fd7ccd8ca594077925f8a5",
+          "passed": true
+        }
+      ]
+    },
+    "release": {
+      "sourceCommit": "04d8fe101c8e794c5b58f42edc93883d7dc923e1",
+      "inputReceiptSHA256": "9c04f58b6d4fdec920e66404edf92d45dcfe36a185905bba2579f67eda3cc285",
+      "binarySHA256": {
+        "CLI": "e16ba3747f59f96d5c177fdf4a09d227c3aee69ca813b388d5c59cb62526b0a6",
+        "MCP": "87e9eeb7460998679ca6eddfba8224b5064f8fac8b951f7c7485b7e92be4d4b0"
+      },
+      "tests": [
+        {
+          "protocol": "CLI",
+          "stage": "integrate",
+          "stackKiB": 512,
+          "exitCode": 0,
+          "expectedReplies": 20,
+          "actualReplies": 20,
+          "transcript": "CLI-integrate-512.json",
+          "sha256": "d893cf2199bc605004b00b83573ec1922fc253f703f9be018d0de16c637be964",
+          "passed": true
+        },
+        {
+          "protocol": "CLI",
+          "stage": "integrate",
+          "stackKiB": 1024,
+          "exitCode": 0,
+          "expectedReplies": 20,
+          "actualReplies": 20,
+          "transcript": "CLI-integrate-1024.json",
+          "sha256": "fb596f3f49d802ce4c3a78f7b323cbe1c3a131ef1c2cea3397f10e58c8907a31",
+          "passed": true
+        },
+        {
+          "protocol": "CLI",
+          "stage": "differentiateReturnedPrimitive",
+          "stackKiB": 512,
+          "exitCode": 0,
+          "expectedReplies": 19,
+          "actualReplies": 19,
+          "transcript": "CLI-differentiateReturnedPrimitive-512.json",
+          "sha256": "ca1534b676fda29c7b56a1c4b889756d95f161dddcca68af1e3952ad1a94e872",
+          "passed": true
+        },
+        {
+          "protocol": "CLI",
+          "stage": "differentiateReturnedPrimitive",
+          "stackKiB": 1024,
+          "exitCode": 0,
+          "expectedReplies": 19,
+          "actualReplies": 19,
+          "transcript": "CLI-differentiateReturnedPrimitive-1024.json",
+          "sha256": "40894e230c1f5d40fdaab738135502eaff29c6e853527e6e2c3a928a2999c34d",
+          "passed": true
+        },
+        {
+          "protocol": "CLI",
+          "stage": "evaluateReturnedExpressions",
+          "stackKiB": 512,
+          "exitCode": 0,
+          "expectedReplies": 264,
+          "actualReplies": 264,
+          "transcript": "CLI-evaluateReturnedExpressions-512.json",
+          "sha256": "38ad2693dfe7cfc7ec46e295cc3f50a1d83a6da9e16a2d6ffc705d460868c3be",
+          "passed": true
+        },
+        {
+          "protocol": "CLI",
+          "stage": "evaluateReturnedExpressions",
+          "stackKiB": 1024,
+          "exitCode": 0,
+          "expectedReplies": 264,
+          "actualReplies": 264,
+          "transcript": "CLI-evaluateReturnedExpressions-1024.json",
+          "sha256": "83a3cbf2ccb5fc60ce86b4255e6ee1a59b0d3c436e8bc19c14f4f3665e7221f9",
+          "passed": true
+        },
+        {
+          "protocol": "MCP",
+          "stage": "integrate",
+          "stackKiB": 512,
+          "exitCode": 0,
+          "expectedReplies": 21,
+          "actualReplies": 21,
+          "transcript": "MCP-integrate-512.json",
+          "sha256": "11ba093982a3e4729d9b76d88218a8f0b72cf551c41545a1cf6326170178ab2a",
+          "passed": true
+        },
+        {
+          "protocol": "MCP",
+          "stage": "integrate",
+          "stackKiB": 1024,
+          "exitCode": 0,
+          "expectedReplies": 21,
+          "actualReplies": 21,
+          "transcript": "MCP-integrate-1024.json",
+          "sha256": "16aa7eed202b0a96be5c3eff12f5e5b18f1006e950529f715ed352446ccdbc9c",
+          "passed": true
+        },
+        {
+          "protocol": "MCP",
+          "stage": "differentiateReturnedPrimitive",
+          "stackKiB": 512,
+          "exitCode": 0,
+          "expectedReplies": 20,
+          "actualReplies": 20,
+          "transcript": "MCP-differentiateReturnedPrimitive-512.json",
+          "sha256": "42092d2ba35f638d03b4b44d32dbf0b080d27c5d73ac3aeeb1e09104b8a303e9",
+          "passed": true
+        },
+        {
+          "protocol": "MCP",
+          "stage": "differentiateReturnedPrimitive",
+          "stackKiB": 1024,
+          "exitCode": 0,
+          "expectedReplies": 20,
+          "actualReplies": 20,
+          "transcript": "MCP-differentiateReturnedPrimitive-1024.json",
+          "sha256": "77fc5187628ec8966689906e6039caf7db35bf0756ea71dff30ed452d7b61553",
+          "passed": true
+        },
+        {
+          "protocol": "MCP",
+          "stage": "evaluateReturnedExpressions",
+          "stackKiB": 512,
+          "exitCode": 0,
+          "expectedReplies": 265,
+          "actualReplies": 265,
+          "transcript": "MCP-evaluateReturnedExpressions-512.json",
+          "sha256": "95ec6809bd57db655c8c9f6a379ef8ca8b8edd5f2e0604668d94a46a9af5b3d5",
+          "passed": true
+        },
+        {
+          "protocol": "MCP",
+          "stage": "evaluateReturnedExpressions",
+          "stackKiB": 1024,
+          "exitCode": 0,
+          "expectedReplies": 265,
+          "actualReplies": 265,
+          "transcript": "MCP-evaluateReturnedExpressions-1024.json",
+          "sha256": "2dc1f4703eacf5357d2d4ec5196f67a20a62c52a5396c035d69fd777e9329504",
+          "passed": true
+        }
+      ]
+    }
+  },
+  "allResponsesEqual": true,
+  "passed": true,
+  "archive": {
+    "name": "Cloud-StackReplay76.zip",
+    "bytes": 335780,
+    "sha256": "881cf6fa316d578127a8a078e1243212b99321fe5e317bc01ab4ae8cd43fc689"
+  }
+}

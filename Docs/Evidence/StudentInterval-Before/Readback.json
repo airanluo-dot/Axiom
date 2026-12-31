@@ -1,0 +1,100 @@
+{
+  "schemaVersion": 1,
+  "phase": "before",
+  "sourceCommit": "d4baacc8fba0b5a3472587fc30f03f7fbb179ccc",
+  "sourceFingerprint": "858ec1a40cad5a642b4bdf6b870b8bb55f33ef41b07e7f8b0c621d4a1b1030fa",
+  "sourceVersion": {
+    "build": "72",
+    "displayName": "Axiom 0.1.0 Beta 1",
+    "version": "0.1.0-beta.1"
+  },
+  "baseSource": "2806df84f4e310ca1812f36e0b350550067ad2f0",
+  "productDifferencesFromBase": [],
+  "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52998109065",
+  "jobID": 164097179450,
+  "conclusion": "failure",
+  "evidenceOrigin": "Complete collector base64 frames in the original decoded GitHub job log; every frame and ZIP member independently checked before saving.",
+  "jobLog": {
+    "path": "Job.log.gz",
+    "decodedUTF8Bytes": 512361,
+    "decodedUTF8SHA256": "2207368b9f4cdba4024bbf955e97dd77f27e398af3afe75bd63b23ef961077fc",
+    "gzipBytes": 187669,
+    "gzipSHA256": "9279de000cb5e08d24a0f0fa8e0857e92d710ebe52026f9ae3a8d9cc3a52b1f8"
+  },
+  "evidenceZip": {
+    "path": "Evidence.zip",
+    "bytes": 131297,
+    "sha256": "732c4cd9f87b6ef38fd38b822757205cd36eb79030d52682500da041db95062f",
+    "allMembersVerified": true
+  },
+  "officialArtifactMetadata": [
+    {
+      "id": 18344075797,
+      "name": "StudentInterval-d4baacc8fba0b5a3472587fc30f03f7fbb179ccc",
+      "size_in_bytes": 263487,
+      "url": "https://api.github.com/repos/airanluo-dot/Axiom/actions/artifacts/18344075797",
+      "archive_download_url": "https://api.github.com/repos/airanluo-dot/Axiom/actions/artifacts/18344075797/zip",
+      "expired": false,
+      "created_at": "2026-12-31T16:21:01Z",
+      "expires_at": "2027-01-14T16:21:00Z",
+      "updated_at": "2026-12-31T16:21:01Z",
+      "digest": "sha256:011b6c2d7056c9da80f14f3cf4427a0511655ff07356a5e64db284c55d00b871",
+      "workflow_run": {
+        "id": 52998109065,
+        "repository_id": 1518101032,
+        "head_repository_id": 1518101032,
+        "head_branch": "codex/student-interval-20261231",
+        "head_sha": "d4baacc8fba0b5a3472587fc30f03f7fbb179ccc"
+      }
+    }
+  ],
+  "officialUploadArchiveDownloaded": false,
+  "artifactBoundary": "The collector Evidence.zip bytes were recovered exactly from job-log frames. The different outer upload-artifact archive was not downloaded and is not claimed byte-verified.",
+  "rawOutcomes": {
+    "xctest": {
+      "executed": 21,
+      "unique": 21,
+      "passed": 17,
+      "failedMethods": 4,
+      "skipped": 0,
+      "errors": 0,
+      "new": 7,
+      "retained": 14,
+      "retainedPassed": 14
+    },
+    "CLI": {
+      "executed": 78,
+      "checked": 78,
+      "rawCheckerPassed": 19,
+      "numericalMismatches": 58,
+      "fixtureErrorCodeMismatches": 1
+    },
+    "MCP": {
+      "executed": 78,
+      "checked": 78,
+      "rawCheckerPassed": 19,
+      "numericalMismatches": 58,
+      "fixtureErrorCodeMismatches": 1
+    },
+    "retainedInference": {
+      "CLI": 104,
+      "MCP": 104,
+      "cases": 104
+    },
+    "retainedNormalIntervals": {
+      "CLI": 35,
+      "MCP": 35,
+      "cases": 35
+    }
+  },
+  "fixtureCorrectionNeeded": {
+    "id": "reversed-endpoints/expression",
+    "originalExpected": "operation_error",
+    "actualExistingContract": "domain_error",
+    "productPath": "Sources/AxiomMath/StatisticalExpressions.swift:123",
+    "reason": "The shared exact-bound ordering check precedes the numerical bridge. Preserve the actual original reply and change only this erroneous error-code expectation; numerical references, requests and source remain unchanged."
+  },
+  "nativeExecuted": false,
+  "completeAcceptance": false,
+  "scope": "Only focused Linux statistical checks. All 358 final requirements remain pending."
+}

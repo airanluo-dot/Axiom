@@ -283,10 +283,23 @@ public enum Distribution: Codable, Sendable, Equatable {
             // interval and introduce a spurious subnormal mass.
             return try NativeNormal.intervalProbability(from: lower, through: upper,
                                                         mean: mean, standardDeviation: deviation)
+        case .studentT(let degrees):
+            return try studentInterval(lower: lower, upper: upper, degrees: degrees, location: 0, scale: 1)
+        case .studentTLocationScale(let degrees, let location, let scale):
+            return try studentInterval(lower: lower, upper: upper, degrees: degrees, location: location, scale: scale)
         default:
             if lower == upper { return 0 }
             return try intervalDifference(lower: lower, upper: upper)
         }
+    }
+
+    private func studentInterval(lower: Double, upper: Double, degrees: Double,
+                                 location: Double, scale: Double) throws -> Double {
+        if lower == upper { return 0 }
+        if lower == -.infinity { return try cdf(upper) }
+        if upper == .infinity { return try survival(lower) }
+        return try NativeInferenceTails.studentIntervalProbability(from: lower, through: upper,
+                                                                  degrees: degrees, location: location, scale: scale)
     }
 
     private func integerInterval(first: Double, last: Double) throws -> Double {

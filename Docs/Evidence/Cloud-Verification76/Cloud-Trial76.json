@@ -1,0 +1,570 @@
+{
+  "sourceCommit": "04d8fe101c8e794c5b58f42edc93883d7dc923e1",
+  "tree": "600a2d8b8ef7c1e51c6419b05dc8036e29f982ea",
+  "sourceFingerprint": "6226647e7ea38a2665ef65827f60e515c7c420c927aef8be30fb600cc3bc3532",
+  "version": {
+    "major": 0,
+    "minor": 1,
+    "patch": 0,
+    "prerelease": [
+      "beta",
+      "1"
+    ],
+    "build": 76,
+    "product": "Axiom",
+    "marketing": "0.1.0",
+    "semver": "0.1.0-beta.1",
+    "tag": "v0.1.0-beta.1",
+    "title": "Axiom 0.1.0 Beta 1",
+    "channel": "beta"
+  },
+  "configurations": {
+    "debug": {
+      "binarySHA256": {
+        "axiom": "c5467f09fe5ed9ec20767827759fba1c7ca6b44f495da38d87e1e502bd4b625e",
+        "axiom-mcp": "9216695e82a5cfd843b2fb154cec3f73f9baa72095340e22db43e36168fd08e1"
+      },
+      "liveCalls": {
+        "CLI": 16,
+        "MCP": 16
+      },
+      "states": [
+        {
+          "protocol": "CLI",
+          "stage": "sample",
+          "sources": [
+            "y=(x²−4)/2",
+            "y=x+2"
+          ],
+          "points": [
+            [
+              -2,
+              0
+            ],
+            [
+              4,
+              6
+            ]
+          ]
+        },
+        {
+          "protocol": "CLI",
+          "stage": "edit",
+          "sources": [
+            "y=(x²−4)/2",
+            "y=x+3"
+          ],
+          "points": [
+            [
+              -2.3166247903554,
+              0.6833752096446002
+            ],
+            [
+              4.3166247903554,
+              7.3166247903554
+            ]
+          ]
+        },
+        {
+          "protocol": "CLI",
+          "stage": "undo",
+          "sources": [
+            "y=(x²−4)/2",
+            "y=x+2"
+          ],
+          "points": [
+            [
+              -2,
+              0
+            ],
+            [
+              4,
+              6
+            ]
+          ]
+        },
+        {
+          "protocol": "CLI",
+          "stage": "redo",
+          "sources": [
+            "y=(x²−4)/2",
+            "y=x+3"
+          ],
+          "points": [
+            [
+              -2.3166247903554,
+              0.6833752096446002
+            ],
+            [
+              4.3166247903554,
+              7.3166247903554
+            ]
+          ]
+        },
+        {
+          "protocol": "CLI",
+          "stage": "undo-before-save",
+          "sources": [
+            "y=(x²−4)/2",
+            "y=x+2"
+          ],
+          "points": [
+            [
+              -2,
+              0
+            ],
+            [
+              4,
+              6
+            ]
+          ]
+        },
+        {
+          "protocol": "CLI",
+          "stage": "saved",
+          "sources": [
+            "y=(x²−4)/2",
+            "y=x+2"
+          ],
+          "points": [
+            [
+              -2,
+              0
+            ],
+            [
+              4,
+              6
+            ]
+          ]
+        },
+        {
+          "protocol": "MCP",
+          "stage": "sample",
+          "sources": [
+            "y=(x²−4)/2",
+            "y=x+2"
+          ],
+          "points": [
+            [
+              -2,
+              0
+            ],
+            [
+              4,
+              6
+            ]
+          ]
+        },
+        {
+          "protocol": "MCP",
+          "stage": "edit",
+          "sources": [
+            "y=(x²−4)/2",
+            "y=x+3"
+          ],
+          "points": [
+            [
+              -2.3166247903554,
+              0.6833752096446002
+            ],
+            [
+              4.3166247903554,
+              7.3166247903554
+            ]
+          ]
+        },
+        {
+          "protocol": "MCP",
+          "stage": "undo",
+          "sources": [
+            "y=(x²−4)/2",
+            "y=x+2"
+          ],
+          "points": [
+            [
+              -2,
+              0
+            ],
+            [
+              4,
+              6
+            ]
+          ]
+        },
+        {
+          "protocol": "MCP",
+          "stage": "redo",
+          "sources": [
+            "y=(x²−4)/2",
+            "y=x+3"
+          ],
+          "points": [
+            [
+              -2.3166247903554,
+              0.6833752096446002
+            ],
+            [
+              4.3166247903554,
+              7.3166247903554
+            ]
+          ]
+        },
+        {
+          "protocol": "MCP",
+          "stage": "undo-before-save",
+          "sources": [
+            "y=(x²−4)/2",
+            "y=x+2"
+          ],
+          "points": [
+            [
+              -2,
+              0
+            ],
+            [
+              4,
+              6
+            ]
+          ]
+        },
+        {
+          "protocol": "MCP",
+          "stage": "saved",
+          "sources": [
+            "y=(x²−4)/2",
+            "y=x+2"
+          ],
+          "points": [
+            [
+              -2,
+              0
+            ],
+            [
+              4,
+              6
+            ]
+          ]
+        },
+        {
+          "protocol": "CLI",
+          "stage": "other-adapter-file",
+          "sources": [
+            "y=(x²−4)/2",
+            "y=x+2"
+          ],
+          "points": [
+            [
+              -2,
+              0
+            ],
+            [
+              4,
+              6
+            ]
+          ]
+        },
+        {
+          "protocol": "MCP",
+          "stage": "other-adapter-file",
+          "sources": [
+            "y=(x²−4)/2",
+            "y=x+2"
+          ],
+          "points": [
+            [
+              -2,
+              0
+            ],
+            [
+              4,
+              6
+            ]
+          ]
+        }
+      ],
+      "unchanged": {
+        "MCP-Student.axiom": "0592c558637c3c7e0902b08e8e5070afd5ad54fb17f4897048fd035da350fc6f",
+        "CLI-Student.axiom": "06da3a82d1d99f13e8a8987a6f81d4b2e1be72d6fdf20d97b6bb366955f95fff"
+      },
+      "smokeCasesPerInterface": 12,
+      "crossProtocolEqual": true
+    },
+    "release": {
+      "binarySHA256": {
+        "axiom": "e16ba3747f59f96d5c177fdf4a09d227c3aee69ca813b388d5c59cb62526b0a6",
+        "axiom-mcp": "87e9eeb7460998679ca6eddfba8224b5064f8fac8b951f7c7485b7e92be4d4b0"
+      },
+      "liveCalls": {
+        "CLI": 16,
+        "MCP": 16
+      },
+      "states": [
+        {
+          "protocol": "CLI",
+          "stage": "sample",
+          "sources": [
+            "y=(x²−4)/2",
+            "y=x+2"
+          ],
+          "points": [
+            [
+              -2,
+              0
+            ],
+            [
+              4,
+              6
+            ]
+          ]
+        },
+        {
+          "protocol": "CLI",
+          "stage": "edit",
+          "sources": [
+            "y=(x²−4)/2",
+            "y=x+3"
+          ],
+          "points": [
+            [
+              -2.3166247903554,
+              0.6833752096446002
+            ],
+            [
+              4.3166247903554,
+              7.3166247903554
+            ]
+          ]
+        },
+        {
+          "protocol": "CLI",
+          "stage": "undo",
+          "sources": [
+            "y=(x²−4)/2",
+            "y=x+2"
+          ],
+          "points": [
+            [
+              -2,
+              0
+            ],
+            [
+              4,
+              6
+            ]
+          ]
+        },
+        {
+          "protocol": "CLI",
+          "stage": "redo",
+          "sources": [
+            "y=(x²−4)/2",
+            "y=x+3"
+          ],
+          "points": [
+            [
+              -2.3166247903554,
+              0.6833752096446002
+            ],
+            [
+              4.3166247903554,
+              7.3166247903554
+            ]
+          ]
+        },
+        {
+          "protocol": "CLI",
+          "stage": "undo-before-save",
+          "sources": [
+            "y=(x²−4)/2",
+            "y=x+2"
+          ],
+          "points": [
+            [
+              -2,
+              0
+            ],
+            [
+              4,
+              6
+            ]
+          ]
+        },
+        {
+          "protocol": "CLI",
+          "stage": "saved",
+          "sources": [
+            "y=(x²−4)/2",
+            "y=x+2"
+          ],
+          "points": [
+            [
+              -2,
+              0
+            ],
+            [
+              4,
+              6
+            ]
+          ]
+        },
+        {
+          "protocol": "MCP",
+          "stage": "sample",
+          "sources": [
+            "y=(x²−4)/2",
+            "y=x+2"
+          ],
+          "points": [
+            [
+              -2,
+              0
+            ],
+            [
+              4,
+              6
+            ]
+          ]
+        },
+        {
+          "protocol": "MCP",
+          "stage": "edit",
+          "sources": [
+            "y=(x²−4)/2",
+            "y=x+3"
+          ],
+          "points": [
+            [
+              -2.3166247903554,
+              0.6833752096446002
+            ],
+            [
+              4.3166247903554,
+              7.3166247903554
+            ]
+          ]
+        },
+        {
+          "protocol": "MCP",
+          "stage": "undo",
+          "sources": [
+            "y=(x²−4)/2",
+            "y=x+2"
+          ],
+          "points": [
+            [
+              -2,
+              0
+            ],
+            [
+              4,
+              6
+            ]
+          ]
+        },
+        {
+          "protocol": "MCP",
+          "stage": "redo",
+          "sources": [
+            "y=(x²−4)/2",
+            "y=x+3"
+          ],
+          "points": [
+            [
+              -2.3166247903554,
+              0.6833752096446002
+            ],
+            [
+              4.3166247903554,
+              7.3166247903554
+            ]
+          ]
+        },
+        {
+          "protocol": "MCP",
+          "stage": "undo-before-save",
+          "sources": [
+            "y=(x²−4)/2",
+            "y=x+2"
+          ],
+          "points": [
+            [
+              -2,
+              0
+            ],
+            [
+              4,
+              6
+            ]
+          ]
+        },
+        {
+          "protocol": "MCP",
+          "stage": "saved",
+          "sources": [
+            "y=(x²−4)/2",
+            "y=x+2"
+          ],
+          "points": [
+            [
+              -2,
+              0
+            ],
+            [
+              4,
+              6
+            ]
+          ]
+        },
+        {
+          "protocol": "CLI",
+          "stage": "other-adapter-file",
+          "sources": [
+            "y=(x²−4)/2",
+            "y=x+2"
+          ],
+          "points": [
+            [
+              -2,
+              0
+            ],
+            [
+              4,
+              6
+            ]
+          ]
+        },
+        {
+          "protocol": "MCP",
+          "stage": "other-adapter-file",
+          "sources": [
+            "y=(x²−4)/2",
+            "y=x+2"
+          ],
+          "points": [
+            [
+              -2,
+              0
+            ],
+            [
+              4,
+              6
+            ]
+          ]
+        }
+      ],
+      "unchanged": {
+        "MCP-Student.axiom": "852141fb360ae768e5c7cacc490fc0c4cc27d8f38a4823a61b90e0760db18457",
+        "CLI-Student.axiom": "438d841fd28f841065e7ee3dc104cdb827852c09545a311e1f4012c84714778d"
+      },
+      "smokeCasesPerInterface": 12,
+      "crossProtocolEqual": true
+    }
+  },
+  "scope": "Actual Linux executable calls in Debug and Release. The two live sessions opened the installed example source, changed y=x+2 to y=x+3, checked both new intersections against Decimal approximations of 1 ± sqrt(11), undid, redid, undid, saved and swapped readers. This covers CLI and MCP, not AppKit shortcuts.",
+  "passed": true,
+  "archive": {
+    "name": "Cloud-Trial76.zip",
+    "bytes": 31514,
+    "sha256": "e9f5ee19c668ea966a913b4435fe78908c5c1b3064eb1adc561cbc0751306e1e"
+  }
+}

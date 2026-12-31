@@ -9,8 +9,8 @@ final class WorkspaceWindowSizingTests: XCTestCase {
         // Both oversize widths were observed after a real save and reopen.
         for width: CGFloat in [1143, 1178] {
             let frame = CGRect(x: 0, y: 60, width: width, height: 677)
-            XCTAssertEqual(WorkspaceWindowSizing.fitRestoredWidth(frame, visible: visible,
-                minimumWidth: 680, otherDisplays: []), visible)
+            XCTAssertEqual(WorkspaceWindowSizing.fitRestoredFrame(frame, visible: visible,
+                minimum: CGSize(width: 680, height: 440), otherDisplays: []), visible)
         }
     }
 
@@ -18,28 +18,75 @@ final class WorkspaceWindowSizingTests: XCTestCase {
         let screen = CGRect(x: -1536, y: -100, width: 1440, height: 880)
         let frame = CGRect(x: -1570, y: -50, width: 1502, height: 660)
         let expected = CGRect(x: -1536, y: -50, width: 1440, height: 660)
-        XCTAssertEqual(WorkspaceWindowSizing.fitRestoredWidth(frame, visible: screen,
-            minimumWidth: 820, otherDisplays: [visible]), expected)
+        XCTAssertEqual(WorkspaceWindowSizing.fitRestoredFrame(frame, visible: screen,
+            minimum: CGSize(width: 820, height: 440), otherDisplays: [visible]), expected)
     }
 
     func testFittingAndIntentionallySpannedWindowsAreUntouched() {
         for frame in [visible, CGRect(x: 270, y: 70, width: 870, height: 520)] {
-            XCTAssertNil(WorkspaceWindowSizing.fitRestoredWidth(frame, visible: visible,
-                minimumWidth: 300, otherDisplays: []))
+            XCTAssertNil(WorkspaceWindowSizing.fitRestoredFrame(frame, visible: visible,
+                minimum: CGSize(width: 300, height: 440), otherDisplays: []))
         }
         let spanned = CGRect(x: 0, y: 100, width: 1330, height: 580)
         let adjacent = CGRect(x: 1024, y: 40, width: 1280, height: 750)
-        XCTAssertNil(WorkspaceWindowSizing.fitRestoredWidth(spanned, visible: visible,
-            minimumWidth: 300, otherDisplays: [adjacent]))
+        XCTAssertNil(WorkspaceWindowSizing.fitRestoredFrame(spanned, visible: visible,
+            minimum: CGSize(width: 300, height: 440), otherDisplays: [adjacent]))
     }
 
     func testInvalidOrUnrelatedFramesDoNotRequestLayout() {
         for frame in [CGRect.null, .zero, .infinite, CGRect(x: -2500, y: 0, width: 1200, height: 650)] {
-            XCTAssertNil(WorkspaceWindowSizing.fitRestoredWidth(frame, visible: visible,
-                minimumWidth: 300, otherDisplays: []))
+            XCTAssertNil(WorkspaceWindowSizing.fitRestoredFrame(frame, visible: visible,
+                minimum: CGSize(width: 300, height: 440), otherDisplays: []))
         }
         let tooNarrow = CGRect(x: 0, y: 0, width: 530, height: 500)
-        XCTAssertNil(WorkspaceWindowSizing.fitRestoredWidth(visible, visible: tooNarrow,
-            minimumWidth: 640, otherDisplays: []))
+        XCTAssertNil(WorkspaceWindowSizing.fitRestoredFrame(visible, visible: tooNarrow,
+            minimum: CGSize(width: 640, height: 440), otherDisplays: []))
+    }
+
+    func testDockChangeClipsOnlyTheLastThreePointsOfTheInspector() {
+        // Build 75, native screen 1024 x 768. Transform the retained XCTest
+        // coordinates into AppKit space using the primary display height.
+        let display = CGRect(x: 0, y: 768 - 31 - 674, width: 1024, height: 674)
+        let restored = CGRect(x: 0, y: 768 - 31 - 677, width: 1024, height: 677)
+        XCTAssertEqual(WorkspaceWindowSizing.fitRestoredFrame(restored, visible: display,
+            minimum: CGSize(width: 680, height: 440), otherDisplays: []), display)
+    }
+
+    func testNarrowWindowPreservesItsXCoordinateWhenOnlyHeightExceedsTheDisplay() {
+        let display = CGRect(x: -1440, y: -160, width: 1440, height: 740)
+        let restored = CGRect(x: -1350, y: -188, width: 900, height: 768)
+        let expected = CGRect(x: -1350, y: -160, width: 900, height: 740)
+        XCTAssertEqual(WorkspaceWindowSizing.fitRestoredFrame(restored, visible: display,
+            minimum: CGSize(width: 600, height: 440), otherDisplays: []), expected)
+    }
+
+    func testBothDimensionsOfAnOversizeRestoredFrameAreFittedTogether() {
+        let frame = CGRect(x: 0, y: 0, width: 1178, height: 780)
+        XCTAssertEqual(WorkspaceWindowSizing.fitRestoredFrame(frame, visible: visible,
+            minimum: CGSize(width: 680, height: 440), otherDisplays: []), visible)
+    }
+
+    func testInsufficientUsableAreaLeavesTheWholeWindowAloneAndFittingIsStable() throws {
+        let frame = CGRect(x: 10, y: -8, width: 1200, height: 785)
+        for minimum in [CGSize(width: 600, height: 700), CGSize(width: 1100, height: 460)] {
+            XCTAssertNil(WorkspaceWindowSizing.fitRestoredFrame(frame, visible: visible,
+                minimum: minimum, otherDisplays: []))
+        }
+        let adjusted = try XCTUnwrap(WorkspaceWindowSizing.fitRestoredFrame(frame, visible: visible,
+            minimum: visible.size, otherDisplays: []))
+        XCTAssertEqual(adjusted, visible)
+        XCTAssertNil(WorkspaceWindowSizing.fitRestoredFrame(adjusted, visible: visible,
+            minimum: visible.size, otherDisplays: []))
+    }
+
+    func testVerticallySpannedAndInvalidWindowsAreUntouched() {
+        let frame = CGRect(x: 50, y: 10, width: 800, height: 770)
+        let upper = CGRect(x: 0, y: 768, width: 1024, height: 768)
+        XCTAssertNil(WorkspaceWindowSizing.fitRestoredFrame(frame, visible: visible,
+            minimum: .zero, otherDisplays: [upper]))
+        for height: CGFloat in [-1, .nan, .infinity] {
+            XCTAssertNil(WorkspaceWindowSizing.fitRestoredFrame(frame, visible: visible,
+                minimum: CGSize(width: 0, height: height), otherDisplays: []))
+        }
     }
 }

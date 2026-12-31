@@ -1,0 +1,30 @@
+{
+  "artifactID": 18345051939,
+  "sha256": "a16fba2a3bf68439ce9ab4a939563b779e47ac083cb8a3b78f5167cbad685250",
+  "url": "https://github.com/airanluo-dot/Axiom/actions/runs/53000090320/job/164103818824",
+  "tree": "600a2d8b8ef7c1e51c6419b05dc8036e29f982ea",
+  "commit": "0547844d5ace90a26f4e19d9742a0f7be698a3d9",
+  "head": "04d8fe101c8e794c5b58f42edc93883d7dc923e1",
+  "sourceFingerprint": "6226647e7ea38a2665ef65827f60e515c7c420c927aef8be30fb600cc3bc3532",
+  "workflowRun": 53000090320,
+  "bothConfigurationsVerifiedOriginalMeasurement": true,
+  "integrationRequests": {
+    "CLI": 303,
+    "MCP": 303
+  },
+  "binarySHA256": {
+    "axiom": "e36160ddffab899ce1bf388ff622dd4c291b92310d4edcd399aa93487e4fcaf3",
+    "axiom-mcp": "aabaf02557a5b23af8379a93472d5323d4b0f393a97eef4a75c3fa03e583fe40"
+  },
+  "passed": true,
+  "casesPerAdapter": {
+    "ListControl": 32,
+    "Collection": 19,
+    "Precision": 95,
+    "LinearAlgebra": 16,
+    "ConicArea": 38,
+    "ComplexRREF": 31,
+    "RationalIntegration": 20
+  },
+  "scope": "Original hosted Linux optimized helper records. Both adapters were checked against the same checkout and binary pair. Separate debug check on the original bare conic scalar measurement retained."
+}

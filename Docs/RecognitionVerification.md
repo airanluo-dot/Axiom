@@ -1,6 +1,14 @@
-# Recognition evidence and remaining native blocker
+# Recognition evidence and remaining native acceptance
 
-## Latest executed checkpoint: Build58
+## Latest independently reread native methods: Build 72
+
+The completed [native job 164057117809](https://github.com/airanluo-dot/Axiom/actions/runs/52986161482/job/164057117809) executed clean source `a9ec8d0e41e5ac36bc374acd9987d6a0e6af19bb`, fingerprint `7992c024eb6a154b8064598b7e8d97acc8bcd1a4dfe020c513c6c65ab03fd63d`, on ARM64 macOS 27.0.1 / Xcode 27.1. Root reread the original XML bytes and unique identities. The original native handwritten-fraction assertion, source-coordinate rasterization, actual image-character provenance, and missing-model correction-preservation methods passed. The fraction test source blob is unchanged between this checkout and main Build 75.
+
+This is one retained drawing with three strokes and 27 original points. Its recognized candidate is checked before the test simulates an explicit denominator edit; the original candidate and source are retained. This is not physical handwriting UI acceptance or a general OCR accuracy result. Exact method IDs and original archive hashes are in [ModuleMethodReadback.json](Evidence/NativeBuild72-a9ec8d0/ModuleMethodReadback.json). Whole-job outcome remains **failure** because protocol and Finder steps failed; the 358 final acceptances remain pending. The in-progress Build 75 and unexecuted Build 76 must produce their own complete results.
+
+The historical reports below retain the actual earlier failures. Their “pending” statements describe those source checkpoints, not a new current run.
+
+## Historical executed checkpoint: Build 58
 
 [The actual native job](https://github.com/airanluo-dot/Axiom/actions/runs/52898681523/job/163767874247) ran source `1d0745ae81c70933db1561661dfa92bdc8ed5745` on ARM64 macOS27.0.1, Xcode27.1 and SDK27.0. Its967 XCTest methods passed. Swift Testing ran109 methods:108 passed and the original handwriting-fraction candidate assertion failed. Both original image/Vision test methods passed in this run. The complete job still failed.
 

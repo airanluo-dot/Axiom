@@ -16,6 +16,7 @@ from app_icon import check_installation, check_source
 from artifact_manifest import signature_state
 from distribution import (CHECKSUMS, EXECUTABLES, MANIFEST, bundle_tree, check_inspection, checksum,
                           git_head, names, read_json, regular, require, validate_source, verify_payload)
+from document_handlers import validate_handlers
 from installed_docs import verify as verify_guides
 from release_gate import source_fingerprint
 from version import ROOT, version
@@ -29,6 +30,7 @@ def inspect_application(app, manifest, candidate, cwd):
                 'AxiomReleaseChannel': candidate['channel'], 'LSMinimumSystemVersion': '27.0',
                 'AxiomBetaNumber': candidate['prerelease'][1] if candidate['prerelease'] else ''}
     require(all(info.get(k) == value for k, value in expected.items()), 'Info.plist disagrees with the version source')
+    ranks = validate_handlers(info)
     tree = bundle_tree(app)
     require(tree == manifest['applicationTree'], 'Unpacked app differs from original signed file tree')
     signature, notarized = signature_state(app)
@@ -53,7 +55,7 @@ def inspect_application(app, manifest, candidate, cwd):
     mcp = helper('axiom-mcp')
     require(cli.get('version') == mcp == candidate['semver'] and cli.get('build') == str(candidate['build']),
             'Packaged helper version mismatch')
-    return {'appIcon': check_installation(app, info), 'tree': tree, 'codesignVerified': True, 'signature': signature, 'notarized': notarized,
+    return {'documentHandlerRanks': ranks, 'appIcon': check_installation(app, info), 'tree': tree, 'codesignVerified': True, 'signature': signature, 'notarized': notarized,
             'version': info['AxiomReleaseVersion'], 'build': info['CFBundleVersion'],
             'cliVersion': cli['version'], 'cliBuild': cli['build'], 'mcpVersion': mcp,
             'executableArchitectures': architectures}

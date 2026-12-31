@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 1,
+  "phase": "after-shared-checks-native-checker-blocked",
+  "sourceCommit": "c6b647da7c874e363a241bd8b4f80d0afe310198",
+  "sourceFingerprint": "f6bea9600f21fbf7f2c7055c30e9fe4d7650f27da507ee62925e1d6bc8d0f2fd",
+  "sourceVersion": {
+    "build": "72",
+    "displayName": "Axiom 0.1.0 Beta 1",
+    "version": "0.1.0-beta.1"
+  },
+  "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52999959451",
+  "jobID": 164103396618,
+  "conclusion": "failure",
+  "evidenceOrigin": "Original complete collector frames in decoded job log. Each frame and every ZIP member checked before storing.",
+  "jobLog": {
+    "path": "Job.log.gz",
+    "decodedUTF8Bytes": 508108,
+    "decodedUTF8SHA256": "b2586144d5e5faba741327da968f391c97d97458297e09d3c06e9b1b706ab7ee",
+    "gzipBytes": 189375,
+    "gzipSHA256": "581a23c537110cc8b0df9233a455d5a7574951d381704c8da00c1276a277e93b"
+  },
+  "evidenceZip": {
+    "path": "Evidence.zip",
+    "bytes": 133278,
+    "sha256": "27b378039fbfb2377df3f2ae17077597536dfbe674b0f5541154e8fa497c36b0",
+    "allMembersVerified": true
+  },
+  "officialArtifactMetadata": [
+    {
+      "id": 18343393166,
+      "name": "StudentInterval-c6b647da7c874e363a241bd8b4f80d0afe310198",
+      "size_in_bytes": 267508,
+      "url": "https://api.github.com/repos/airanluo-dot/Axiom/actions/artifacts/18343393166",
+      "archive_download_url": "https://api.github.com/repos/airanluo-dot/Axiom/actions/artifacts/18343393166/zip",
+      "expired": false,
+      "created_at": "2026-12-31T16:32:57Z",
+      "expires_at": "2027-01-14T16:32:57Z",
+      "updated_at": "2026-12-31T16:32:57Z",
+      "digest": "sha256:89886c3bf9b5984bce7a73915f128d98c29843781d547078b83b27db8a2370fc",
+      "workflow_run": {
+        "id": 52999959451,
+        "repository_id": 1518101032,
+        "head_repository_id": 1518101032,
+        "head_branch": "codex/student-interval-20261231",
+        "head_sha": "c6b647da7c874e363a241bd8b4f80d0afe310198"
+      }
+    }
+  ],
+  "officialUploadArchiveDownloaded": false,
+  "rawOutcomes": {
+    "xctest": {
+      "executed": 21,
+      "unique": 21,
+      "passed": 21,
+      "failedMethods": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "CLI": {
+      "executed": 78,
+      "checked": 78,
+      "passed": 78
+    },
+    "MCP": {
+      "executed": 78,
+      "checked": 78,
+      "passed": 78
+    },
+    "retainedInference": {
+      "cases": 104,
+      "CLI": 104,
+      "MCP": 104
+    },
+    "retainedNormalIntervals": {
+      "cases": 35,
+      "CLI": 35,
+      "MCP": 35
+    }
+  },
+  "nativeABIIndependentProbe": {
+    "compiled": false,
+    "directCallsExecuted": 0,
+    "exception": "FileNotFoundError: .native-math/receipt.json",
+    "cause": "The new checker used the wrong receipt filename; script/build_native_math.py:104 writes BuildReceipt.json.",
+    "productCCallBoundary": "The real Swift helpers and XCTest already compiled and called the new native interval entry. This separate direct C ABI/library provenance check did not execute.",
+    "requiredFollowUp": "Correct only the checker receipt path, retain this failed run, then compile and execute only the remaining direct native checks against unchanged product source."
+  },
+  "numericalFixturesUnchanged": true,
+  "xctestBodiesUnchanged": true,
+  "fixtureErrorCodeCorrection": "Only reversed-endpoints/expression: operation_error -> existing domain_error. Original raw fixture/history retained in d4baacc8.",
+  "nativeMacExecuted": false,
+  "completeAcceptance": false
+}

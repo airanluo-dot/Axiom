@@ -1,0 +1,26 @@
+{
+  "parent": "2cf09eb5f40c9342b8c9471ad969efe968828578",
+  "before": "The original Xcode project pointed both configurations at the ownership plist. One test failed and four could not read the missing intermediate template.",
+  "syntheticLocalChecks": {
+    "handler-optimized": 6,
+    "handler-regular": 6,
+    "test_distribution": 19,
+    "test_native_finder_evidence": 51,
+    "test_release_history": 16
+  },
+  "intermediate": {
+    "io.github.airanluo-dot.axiom.workspace": "None",
+    "public.json": "None"
+  },
+  "packaged": {
+    "io.github.airanluo-dot.axiom.workspace": "Owner",
+    "public.json": "Alternate"
+  },
+  "originalHostedEvidence": "HostedUI.json",
+  "archive": {
+    "name": "HandlerChecks.zip",
+    "sha256": "0a02b00fff3294eaa5455ecd83465daa1f1cc49364f2b35701c41d713ca3dc8a",
+    "bytes": 8799
+  },
+  "scope": "Linux metadata and rejection controls only. Actual Xcode preprocessing, signing and Finder selection require separate hosted Mac verification. No association or user preference has been set."
+}

@@ -1,0 +1,54 @@
+{
+  "sourceCommit": "a500c36399d3317f949e3eb70e35623646c2ba52",
+  "tree": "d132eff3d39582ed6e5e77db3d0e031f7ab50b0e",
+  "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52995038296/job/164086938314",
+  "artifact": {
+    "id": 18341298899,
+    "sha256": "793fecbd625fff6de5ad0ab2c1aca65d6eeb51dbd513f95e2b144ac145ba1b50",
+    "bytes": 484041
+  },
+  "tests": {
+    "raster-tests-swift-testing.xml": [
+      "nativeHandwritingRasterizationRetainsSourceCoordinateOrientation()"
+    ],
+    "tests-swift-testing.xml": [
+      "nativeFormulaPreprocessingExplicitlyRejectsUnverifiedPhotoOrientations()",
+      "nativeFormulaResourcePackRetainsHashesAcrossPrivateTmpAlias()",
+      "nativeFormulaBackendRunsOriginalSixImagesAndPreservesReviewBoundaries()",
+      "nativeHandwrittenFractionRetainsRealStrokeEvidenceThroughExplicitCorrection()",
+      "nativeTwoDimensionalFixtureRetainsUnverifiedLayoutEvidence()",
+      "nativeFormulaResourcesRejectActualSameSizeCorruption()",
+      "nativeImageRecognitionPreservesItsActualTextAndCharacterProvenance()",
+      "nativeHandwritingRasterizationRetainsSourceCoordinateOrientation()",
+      "nativeFormulaDrawingUsesArchivedStrokesAndKeepsRawModelEvidence()",
+      "nativeFormulaDrawingIntentUsesSharedBudgetValidation()",
+      "nativeFormulaDrawingIntentPreservesStrokeValidationBeforeModelAccess()",
+      "nativeFormulaColorsAndInlineStyleArePreserved()",
+      "nativeFormulaTypesetterUsesFunctionIdentityWithAnUnchangedAST()",
+      "nativeFormulaRenderingSurvivesSwiftUIImageRendererForNotes()",
+      "nativeFormulaTypesetterLoadsBundledFontAndDrawsStructuredFormulas()",
+      "nativeFormulaUndoPreservesEarlierEditsAndRealDeletion()",
+      "nativeFormulaFractionHasSeparatedNumeratorBarAndDenominator()"
+    ],
+    "tests.xml": []
+  },
+  "source": {
+    "derivedPNGSHA256": "cd9fd60b087c08c0a7268d535fd992236914e668d6838d38ca3de5af634c878f",
+    "scope": "Real native rendering of archived pen samples. Derived PNG is not an original archived screenshot. Native PKStrokeRecognizer results are not replaced.",
+    "sourceArchive": "Docs/Evidence/Build48-Native-CI.zip",
+    "sourceArchiveSHA256": "ed5afc73a95947657319a66cfc7a15056b314a6250c3179fa8f93d55b782ff63",
+    "sourceEntry": "artifacts/recognition/handwriting-fraction.strokes.json",
+    "sourceSHA256": "1d6d0394b290b6b5e860cea7f7425f8660e895dbd5059a88e54a4dd6ccfbeebf",
+    "trackedSource": "Docs/ValidationCases/HandwritingFraction.strokes.json"
+  },
+  "strokeCount": 3,
+  "pointCount": 27,
+  "inkAtSource": 27,
+  "inkAtReflected": 19,
+  "sourceDrawingRetained": true,
+  "recognitionSource": "coreml-formula-drawing",
+  "reviewRequired": true,
+  "candidate": "\\frac { 2 } { 3 }",
+  "passed": true,
+  "scope": "17 real Swift Testing methods. One raster method separately repeated. Three strokes and 27 points from one earlier archived sample do not establish general handwriting accuracy."
+}

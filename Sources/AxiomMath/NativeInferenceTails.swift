@@ -65,3 +65,26 @@ public extension NativeInferenceTails {
         }
     }
 }
+
+public extension NativeInferenceTails {
+    /// Complete finite Student-t interval, including its affine map, rounded
+    /// only after the native probability bounds agree. No density approximation.
+    static func studentIntervalProbability(from lower: Double, through upper: Double,
+                                           degrees: Double, location: Double = 0,
+                                           scale: Double = 1) throws -> Double {
+        try Task.checkCancellation()
+        var result = 0.0, bits: UInt32 = 0
+        let status = axiom_student_interval_binary64(lower, upper, degrees, location, scale,
+                                                     &result, &bits)
+        try Task.checkCancellation()
+        switch status {
+        case AXIOM_NATIVE_SUCCESS: return result
+        case AXIOM_NATIVE_INVALID_ARGUMENT, AXIOM_NATIVE_DOMAIN:
+            throw MathError.domain("Invalid finite Student t interval or distribution parameters")
+        case AXIOM_NATIVE_RESOURCE_LIMIT, AXIOM_NATIVE_ALLOCATION_FAILURE:
+            throw MathError.resourceLimit("The native Student t interval exceeds its working budget")
+        default:
+            throw MathError.nonConvergence("Student t interval bounds could not determine one binary64 probability at \(bits) bits")
+        }
+    }
+}

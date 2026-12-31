@@ -1,0 +1,253 @@
+{
+  "schemaVersion": 1,
+  "sourceCommit": "2d2184f1245f4afbbcf2cfc82aa48ac51d5ec45c",
+  "baseCommit": "7e5d5de170e7d8e96d9f226b215a5476473f23cb",
+  "sourceFingerprint": "d9d46224d55a8c1a1d2424ca254231a7f06a325f32d770733010c6b0709b3469",
+  "productSourcesTree": "f8e2050429f8ecdd5a8f79397fa9a85d408cdca0",
+  "baseProductSourcesTree": "f8e2050429f8ecdd5a8f79397fa9a85d408cdca0",
+  "sourceTreeUnchanged": true,
+  "runURL": "https://github.com/airanluo-dot/Axiom/actions/runs/52993902917",
+  "runID": 52993902917,
+  "jobID": 164083098247,
+  "conclusion": "failure",
+  "environment": {
+    "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+    "swiftVersion": "Swift version 6.2.4 (swift-6.2.4-RELEASE)\nTarget: x86_64-unknown-linux-gnu",
+    "nativeUIExecuted": false
+  },
+  "dependencies": {
+    "check": "passed",
+    "swiftMath": "passed",
+    "cache": "Original log explicitly reports Cache not found; locked native dependencies were actually built and checked."
+  },
+  "xctest": {
+    "testcaseElements": 41,
+    "uniqueMethods": 41,
+    "failureElements": 13,
+    "errorElements": 0,
+    "skipElements": 0,
+    "rawFailureDiagnostics": 33,
+    "oldAreaScientificMethods": 25,
+    "oldAreaScientificFailed": 0,
+    "newPerimeterMethods": 16,
+    "failedMethods": [
+      {
+        "classname": "AxiomMathTests.ConicPerimeterTests",
+        "name": "testDirectEllipseAliasesAndAxisOrderAgree",
+        "failureElements": 1,
+        "errorElements": 0
+      },
+      {
+        "classname": "AxiomMathTests.ConicPerimeterTests",
+        "name": "testExactCommonScalesDoNotChangeTheLocus",
+        "failureElements": 1,
+        "errorElements": 0
+      },
+      {
+        "classname": "AxiomMathTests.ConicPerimeterTests",
+        "name": "testNearCircleAndThinPositiveAxesKeepTheirDomains",
+        "failureElements": 1,
+        "errorElements": 0
+      },
+      {
+        "classname": "AxiomMathTests.ConicPerimeterTests",
+        "name": "testGeneralConicSignCrossTermAndTranslationHaveSameBoundary",
+        "failureElements": 1,
+        "errorElements": 0
+      },
+      {
+        "classname": "AxiomMathTests.ConicPerimeterTests",
+        "name": "testStoredDoubleCoefficientsRoundTripWithoutExactRelabel",
+        "failureElements": 1,
+        "errorElements": 0
+      },
+      {
+        "classname": "AxiomMathTests.ConicPerimeterTests",
+        "name": "testOnlyCompletePerimeterIsProjected",
+        "failureElements": 1,
+        "errorElements": 0
+      },
+      {
+        "classname": "AxiomGeometryTests.ConicPerimeterDocumentTests",
+        "name": "testDirectNativeEllipseAndQuadraticUseTheSameMeasurement",
+        "failureElements": 1,
+        "errorElements": 0
+      },
+      {
+        "classname": "AxiomGeometryTests.ConicPerimeterDocumentTests",
+        "name": "testNativeFinalOverflowIsAnExplicitRangeError",
+        "failureElements": 1,
+        "errorElements": 0
+      },
+      {
+        "classname": "AxiomGeometryTests.ConicPerimeterDocumentTests",
+        "name": "testStoredThinAndSubnormalNativeAxesAreNotCollapsed",
+        "failureElements": 1,
+        "errorElements": 0
+      },
+      {
+        "classname": "AxiomGeometryTests.ConicPerimeterDocumentTests",
+        "name": "testOriginalIdentityRotationRetainsPerimeterAfterDocumentReopen",
+        "failureElements": 1,
+        "errorElements": 0
+      },
+      {
+        "classname": "AxiomAutomationTests.ConicPerimeterOperationTests",
+        "name": "testActualAutomationIdentityRotationAndMemberProperty",
+        "failureElements": 1,
+        "errorElements": 0
+      },
+      {
+        "classname": "AxiomAutomationTests.ConicPerimeterOperationTests",
+        "name": "testGeometryMeasureReturnsTheActualScalar",
+        "failureElements": 1,
+        "errorElements": 0
+      },
+      {
+        "classname": "AxiomAutomationTests.ConicPerimeterOperationTests",
+        "name": "testWorkspaceGeometryPropertySurvivesDocumentReopen",
+        "failureElements": 1,
+        "errorElements": 0
+      }
+    ]
+  },
+  "interfaces": {
+    "caseCount": 34,
+    "cliPassed": 9,
+    "mcpPassed": 9,
+    "verificationIssues": [],
+    "failedIDs": [
+      "direct-ellipse",
+      "ellipse-length-alias",
+      "ellipse-member",
+      "swapped-semiaxes",
+      "circle-shaped-ellipse",
+      "identity-rotation",
+      "identity-conic-member",
+      "translated-exact-cross-term",
+      "negative-equation-scale",
+      "irrational-semiaxes",
+      "large-common-scale",
+      "tiny-common-scale",
+      "large-translated-cancellation",
+      "explicitly-rounded-conic-perimeter",
+      "near-circle-exact-axes",
+      "extremely-thin-nonzero-ellipse",
+      "finite-large-perimeter",
+      "tiny-positive-semiaxes",
+      "rescued-final-subnormal",
+      "anisotropic-general-conic",
+      "near-rank-one-exact-conic",
+      "nonzero-perimeter-underflow",
+      "final-perimeter-overflow",
+      "stored-document-property",
+      "stored-document-measure"
+    ]
+  },
+  "controls": {
+    "reference": 29,
+    "areaNative": 15,
+    "areaRequests": 36,
+    "planarRequests": 152,
+    "arcRequests": 24,
+    "arcRoundTrips": 14,
+    "passed": true
+  },
+  "artifact": [
+    {
+      "id": 18341627717,
+      "name": "Conic-perimeter-2d2184f1245f4afbbcf2cfc82aa48ac51d5ec45c",
+      "size_in_bytes": 191957,
+      "url": "https://api.github.com/repos/airanluo-dot/Axiom/actions/artifacts/18341627717",
+      "archive_download_url": "https://api.github.com/repos/airanluo-dot/Axiom/actions/artifacts/18341627717/zip",
+      "expired": false,
+      "created_at": "2026-12-31T15:59:06Z",
+      "expires_at": "2027-01-14T15:59:04Z",
+      "updated_at": "2026-12-31T15:59:06Z",
+      "digest": "sha256:408e75a5076b412f878f6f71a338f5994241d7f11a4bcf8eaead038bca1b7569",
+      "workflow_run": {
+        "id": 52993902917,
+        "repository_id": 1518101032,
+        "head_repository_id": 1518101032,
+        "head_branch": "codex/conic-perimeter-20261231",
+        "head_sha": "2d2184f1245f4afbbcf2cfc82aa48ac51d5ec45c"
+      }
+    }
+  ],
+  "originalLog": {
+    "path": "job.log",
+    "bytes": 2634981,
+    "sha256": "94d8e5d14157bdd565ee97fcb3ab452175d385a6eaa93d3990e604672aeb6590"
+  },
+  "files": [
+    {
+      "path": "tests.xml",
+      "status": "present",
+      "bytes": 6881,
+      "sha256": "1d6e9a54868e85f76cd4c562b56c65cf2ef5b04551b8cbda326151562d8a5416",
+      "sourceCommit": "2d2184f1245f4afbbcf2cfc82aa48ac51d5ec45c",
+      "sourceFingerprint": "d9d46224d55a8c1a1d2424ca254231a7f06a325f32d770733010c6b0709b3469"
+    },
+    {
+      "path": "SourceIdentity.json",
+      "status": "present",
+      "bytes": 733,
+      "sha256": "84a2821c9502deac5fa265432b010419e4b85edc4252242ed2f29f8150a265b4",
+      "sourceCommit": "2d2184f1245f4afbbcf2cfc82aa48ac51d5ec45c",
+      "sourceFingerprint": "d9d46224d55a8c1a1d2424ca254231a7f06a325f32d770733010c6b0709b3469"
+    },
+    {
+      "path": "ReferenceResults.json",
+      "status": "present",
+      "bytes": 97756,
+      "sha256": "06317c2c70f29452ff19859268905cc08b985f759269db753be753b6a71c01b9",
+      "sourceCommit": "2d2184f1245f4afbbcf2cfc82aa48ac51d5ec45c",
+      "sourceFingerprint": "d9d46224d55a8c1a1d2424ca254231a7f06a325f32d770733010c6b0709b3469"
+    },
+    {
+      "path": "AreaReferenceResults.json",
+      "status": "present",
+      "bytes": 100983,
+      "sha256": "61b576ace4668e0eca5afa7a786d5de18e5fd90391b4eb73e0eac3300c6c4c82",
+      "sourceCommit": "2d2184f1245f4afbbcf2cfc82aa48ac51d5ec45c",
+      "sourceFingerprint": "d9d46224d55a8c1a1d2424ca254231a7f06a325f32d770733010c6b0709b3469"
+    },
+    {
+      "path": "PlanarReferenceResults.json",
+      "status": "present",
+      "bytes": 622847,
+      "sha256": "a7df41a741fce39a43c01d7941dd7837789d63e52d4326ecfb5b938496cfe568",
+      "sourceCommit": "2d2184f1245f4afbbcf2cfc82aa48ac51d5ec45c",
+      "sourceFingerprint": "d9d46224d55a8c1a1d2424ca254231a7f06a325f32d770733010c6b0709b3469"
+    },
+    {
+      "path": "ArcReferenceResults.json",
+      "status": "present",
+      "bytes": 308335,
+      "sha256": "af20e9553363d10b43cc6fcbb98809c11eafaa0461df32e41f2121f669672329",
+      "sourceCommit": "2d2184f1245f4afbbcf2cfc82aa48ac51d5ec45c",
+      "sourceFingerprint": "d9d46224d55a8c1a1d2424ca254231a7f06a325f32d770733010c6b0709b3469"
+    },
+    {
+      "path": "ReferenceControls.json",
+      "status": "present",
+      "bytes": 1361,
+      "sha256": "0a587193072058f6334cfc127dfc2eb1cb583aeb5938488fc05f17271965bef3",
+      "sourceCommit": "2d2184f1245f4afbbcf2cfc82aa48ac51d5ec45c",
+      "sourceFingerprint": "d9d46224d55a8c1a1d2424ca254231a7f06a325f32d770733010c6b0709b3469"
+    },
+    {
+      "path": "AreaNativeResults.json",
+      "status": "present",
+      "bytes": 9158,
+      "sha256": "e843daf709a2bc30b6a9da5b99b21714fd3f4f722ae61dbef8d4c36af7e2871e",
+      "sourceCommit": "2d2184f1245f4afbbcf2cfc82aa48ac51d5ec45c",
+      "sourceFingerprint": "d9d46224d55a8c1a1d2424ca254231a7f06a325f32d770733010c6b0709b3469"
+    },
+    {
+      "path": "NativeResults.json",
+      "status": "missing"
+    }
+  ],
+  "scope": "Actual Linux baseline only. No product source changed, no Mac or UI run, no whole GEO requirement or release acceptance. Missing NativeResults.json is explicit: the new perimeter native implementation/checker did not exist in this baseline."
+}

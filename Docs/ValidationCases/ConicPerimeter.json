@@ -1,0 +1,911 @@
+{
+  "schemaVersion": 1,
+  "scope": "Actual ellipse and bounded general-conic perimeter through shared CLI/MCP; no UI or full geometry acceptance.",
+  "reference": "Independent Fraction center/invariants, Machin pi and Decimal AGM at 220/300 decimal digits, cross-checked by the complete-E binomial series. Ordinary numerical conic transforms are measured from their declared stored binary64 coefficients.",
+  "cases": [
+    {
+      "id": "direct-ellipse",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "perimeter(ellipse((0,0),2,1))",
+          "angleMode": "radians"
+        }
+      },
+      "expected": {
+        "kind": "ellipse-perimeter",
+        "axes": [
+          "2",
+          "1"
+        ],
+        "coverageIDs": [
+          "GEO-006",
+          "GEO-021"
+        ]
+      }
+    },
+    {
+      "id": "ellipse-length-alias",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "length(ellipse((0,0),2,1))",
+          "angleMode": "radians"
+        }
+      },
+      "expected": {
+        "kind": "ellipse-perimeter",
+        "axes": [
+          "2",
+          "1"
+        ],
+        "coverageIDs": [
+          "GEO-006",
+          "GEO-021"
+        ]
+      }
+    },
+    {
+      "id": "ellipse-member",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "ellipse((0,0),2,1).perimeter",
+          "angleMode": "radians"
+        }
+      },
+      "expected": {
+        "kind": "ellipse-perimeter",
+        "axes": [
+          "2",
+          "1"
+        ],
+        "coverageIDs": [
+          "GEO-006",
+          "GEO-021"
+        ]
+      }
+    },
+    {
+      "id": "swapped-semiaxes",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "perimeter(ellipse((5,-7),1,2))",
+          "angleMode": "radians"
+        }
+      },
+      "expected": {
+        "kind": "ellipse-perimeter",
+        "axes": [
+          "1",
+          "2"
+        ],
+        "coverageIDs": [
+          "GEO-006",
+          "GEO-021"
+        ]
+      }
+    },
+    {
+      "id": "circle-shaped-ellipse",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "perimeter(ellipse((0,0),3,3))",
+          "angleMode": "radians"
+        }
+      },
+      "expected": {
+        "kind": "ellipse-perimeter",
+        "axes": [
+          "3",
+          "3"
+        ],
+        "coverageIDs": [
+          "GEO-006",
+          "GEO-021"
+        ]
+      }
+    },
+    {
+      "id": "identity-rotation",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "perimeter(rotate(ellipse((0,0),2,1),(0,0),0))",
+          "angleMode": "radians"
+        }
+      },
+      "expected": {
+        "kind": "ellipse-perimeter",
+        "coefficients": [
+          "1/4",
+          "0",
+          "1",
+          "0",
+          "0",
+          "-1"
+        ],
+        "coverageIDs": [
+          "GEO-006",
+          "GEO-021"
+        ]
+      }
+    },
+    {
+      "id": "identity-conic-member",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "rotate(ellipse((0,0),2,1),(0,0),0).length",
+          "angleMode": "radians"
+        }
+      },
+      "expected": {
+        "kind": "ellipse-perimeter",
+        "coefficients": [
+          "1/4",
+          "0",
+          "1",
+          "0",
+          "0",
+          "-1"
+        ],
+        "coverageIDs": [
+          "GEO-006",
+          "GEO-021"
+        ]
+      }
+    },
+    {
+      "id": "translated-exact-cross-term",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "perimeter(conic(73/100,-18/25,13/25,-363/50,158/25,2253/100))",
+          "angleMode": "radians"
+        }
+      },
+      "expected": {
+        "kind": "ellipse-perimeter",
+        "coefficients": [
+          "73/100",
+          "-18/25",
+          "13/25",
+          "-363/50",
+          "158/25",
+          "2253/100"
+        ],
+        "coverageIDs": [
+          "GEO-006",
+          "GEO-021"
+        ]
+      }
+    },
+    {
+      "id": "negative-equation-scale",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "perimeter(conic(-73,72,-52,726,-632,-2253))",
+          "angleMode": "radians"
+        }
+      },
+      "expected": {
+        "kind": "ellipse-perimeter",
+        "coefficients": [
+          "-73",
+          "72",
+          "-52",
+          "726",
+          "-632",
+          "-2253"
+        ],
+        "coverageIDs": [
+          "GEO-006",
+          "GEO-021"
+        ]
+      }
+    },
+    {
+      "id": "irrational-semiaxes",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "perimeter(conic(1,1,1,0,0,-1))",
+          "angleMode": "radians"
+        }
+      },
+      "expected": {
+        "kind": "ellipse-perimeter",
+        "coefficients": [
+          "1",
+          "1",
+          "1",
+          "0",
+          "0",
+          "-1"
+        ],
+        "coverageIDs": [
+          "GEO-006",
+          "GEO-021"
+        ]
+      }
+    },
+    {
+      "id": "large-common-scale",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "perimeter(conic(2^2000,0,2^2002,0,0,-2^2002))",
+          "angleMode": "radians"
+        }
+      },
+      "expected": {
+        "kind": "ellipse-perimeter",
+        "coefficients": [
+          "2^2000",
+          "0",
+          "2^2002",
+          "0",
+          "0",
+          "-2^2002"
+        ],
+        "coverageIDs": [
+          "GEO-006",
+          "GEO-021"
+        ]
+      }
+    },
+    {
+      "id": "tiny-common-scale",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "perimeter(conic(2^(-2002),0,2^(-2000),0,0,-2^(-2000)))",
+          "angleMode": "radians"
+        }
+      },
+      "expected": {
+        "kind": "ellipse-perimeter",
+        "coefficients": [
+          "2^-2002",
+          "0",
+          "2^-2000",
+          "0",
+          "0",
+          "-2^-2000"
+        ],
+        "coverageIDs": [
+          "GEO-006",
+          "GEO-021"
+        ]
+      }
+    },
+    {
+      "id": "large-translated-cancellation",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "perimeter(conic(1/4,0,1,-2^999,0,2^1998-1))",
+          "angleMode": "radians"
+        }
+      },
+      "expected": {
+        "kind": "ellipse-perimeter",
+        "coefficients": [
+          "1/4",
+          "0",
+          "1",
+          "-2^999",
+          "0",
+          "28703267381856363105820830029442049600557942552217380011941068420644156534809257846416487157912656747961149115974686569336177974021576383285648283904166329634782497286328070000172194787060011217857231747515871561195403865911597090986829256510116588492726249139540599702236157401405827912384041055492583170336042227246114626400594871201978514725233694125107250679176656457630502033059070322940316970829301649748849104531755444964601010539963295812885222358475522980138739445897418009790020489304157645688845106395931503882087196604858013627228818945970656293858882200205710692704491363440546212787257343"
+        ],
+        "coverageIDs": [
+          "GEO-006",
+          "GEO-021"
+        ]
+      }
+    },
+    {
+      "id": "explicitly-rounded-conic-perimeter",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "perimeter(conic(real(complex(1/36,0)),real(complex(0,0)),real(complex(1/9,0)),real(complex(0,0)),real(complex(0,0)),real(complex(-1,0))))",
+          "angleMode": "radians"
+        }
+      },
+      "expected": {
+        "kind": "ellipse-perimeter",
+        "coefficients": [
+          "1/36",
+          "0",
+          "1/9",
+          "0",
+          "0",
+          "-1"
+        ],
+        "coefficientProjection": "stored-binary64",
+        "coverageIDs": [
+          "GEO-006",
+          "GEO-021"
+        ]
+      }
+    },
+    {
+      "id": "near-circle-exact-axes",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "perimeter(ellipse((0,0),1+2^(-100),1))",
+          "angleMode": "radians"
+        }
+      },
+      "expected": {
+        "kind": "ellipse-perimeter",
+        "axes": [
+          "1267650600228229401496703205377/1267650600228229401496703205376",
+          "1"
+        ],
+        "coverageIDs": [
+          "GEO-006",
+          "GEO-021"
+        ]
+      }
+    },
+    {
+      "id": "extremely-thin-nonzero-ellipse",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "perimeter(ellipse((0,0),1,2^(-1074)))",
+          "angleMode": "radians"
+        }
+      },
+      "expected": {
+        "kind": "ellipse-perimeter",
+        "axes": [
+          "1",
+          "2^-1074"
+        ],
+        "coverageIDs": [
+          "GEO-006",
+          "GEO-021"
+        ]
+      }
+    },
+    {
+      "id": "finite-large-perimeter",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "perimeter(ellipse((0,0),2^1021,1))",
+          "angleMode": "radians"
+        }
+      },
+      "expected": {
+        "kind": "ellipse-perimeter",
+        "axes": [
+          "2^1021",
+          "1"
+        ],
+        "coverageIDs": [
+          "GEO-006",
+          "GEO-021"
+        ]
+      }
+    },
+    {
+      "id": "tiny-positive-semiaxes",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "perimeter(ellipse((0,0),2^(-1074),2^(-1074)))",
+          "angleMode": "radians"
+        }
+      },
+      "expected": {
+        "kind": "ellipse-perimeter",
+        "axes": [
+          "2^-1074",
+          "2^-1074"
+        ],
+        "coverageIDs": [
+          "GEO-006",
+          "GEO-021"
+        ]
+      }
+    },
+    {
+      "id": "rescued-final-subnormal",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "perimeter(ellipse((0,0),2^(-1076),2^(-1076)))",
+          "angleMode": "radians"
+        }
+      },
+      "expected": {
+        "kind": "ellipse-perimeter",
+        "axes": [
+          "2^-1076",
+          "2^-1076"
+        ],
+        "coverageIDs": [
+          "GEO-006",
+          "GEO-021"
+        ]
+      }
+    },
+    {
+      "id": "anisotropic-general-conic",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "perimeter(conic(2^(-2000),0,2^2000,0,0,-1))",
+          "angleMode": "radians"
+        }
+      },
+      "expected": {
+        "kind": "ellipse-perimeter",
+        "coefficients": [
+          "2^-2000",
+          "0",
+          "2^2000",
+          "0",
+          "0",
+          "-1"
+        ],
+        "coverageIDs": [
+          "GEO-006",
+          "GEO-021"
+        ]
+      }
+    },
+    {
+      "id": "near-rank-one-exact-conic",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "perimeter(conic(1,2,1+2^(-2000),0,0,-2^(-1000)))",
+          "angleMode": "radians"
+        }
+      },
+      "expected": {
+        "kind": "ellipse-perimeter",
+        "coefficients": [
+          "1",
+          "2",
+          "114813069527425452423283320117768198402231770208869520047764273682576626139237031385665948631650626991844596463898746277344711896086305533142593135616665318539129989145312280000688779148240044871428926990063486244781615463646388363947317026040466353970904996558162398808944629605623311649536164221970332681344168908984458505602379484807914058900934776500429002716706625830522008132236281291761267883317206598995396418127021779858404042159853183251540889433902091920554957783589672039160081957216630582755380425583726015528348786419432054508915275783882625175435528800822842770817965453762184851149029377/114813069527425452423283320117768198402231770208869520047764273682576626139237031385665948631650626991844596463898746277344711896086305533142593135616665318539129989145312280000688779148240044871428926990063486244781615463646388363947317026040466353970904996558162398808944629605623311649536164221970332681344168908984458505602379484807914058900934776500429002716706625830522008132236281291761267883317206598995396418127021779858404042159853183251540889433902091920554957783589672039160081957216630582755380425583726015528348786419432054508915275783882625175435528800822842770817965453762184851149029376",
+          "0",
+          "0",
+          "-2^-1000"
+        ],
+        "coverageIDs": [
+          "GEO-006",
+          "GEO-021"
+        ]
+      }
+    },
+    {
+      "id": "nonzero-perimeter-underflow",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "perimeter(ellipse((0,0),2^(-1080),2^(-1080)))",
+          "angleMode": "radians"
+        }
+      },
+      "expected": {
+        "kind": "range-error",
+        "axes": [
+          "2^-1080",
+          "2^-1080"
+        ],
+        "code": "resource_limit",
+        "messageContains": [
+          "binary64"
+        ],
+        "coverageIDs": [
+          "GEO-006",
+          "GEO-021"
+        ]
+      }
+    },
+    {
+      "id": "final-perimeter-overflow",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "perimeter(ellipse((0,0),2^1022,1))",
+          "angleMode": "radians"
+        }
+      },
+      "expected": {
+        "kind": "range-error",
+        "axes": [
+          "2^1022",
+          "1"
+        ],
+        "code": "resource_limit",
+        "messageContains": [
+          "binary64"
+        ],
+        "coverageIDs": [
+          "GEO-006",
+          "GEO-021"
+        ]
+      }
+    },
+    {
+      "id": "empty-real-locus",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "perimeter(conic(1,0,1,0,0,1))",
+          "angleMode": "radians"
+        }
+      },
+      "expected": {
+        "kind": "non-ellipse",
+        "coefficients": [
+          "1",
+          "0",
+          "1",
+          "0",
+          "0",
+          "1"
+        ],
+        "code": "domain_error",
+        "coverageIDs": [
+          "GEO-006",
+          "GEO-021"
+        ]
+      }
+    },
+    {
+      "id": "point-degeneracy",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "perimeter(conic(1,0,1,0,0,0))",
+          "angleMode": "radians"
+        }
+      },
+      "expected": {
+        "kind": "non-ellipse",
+        "coefficients": [
+          "1",
+          "0",
+          "1",
+          "0",
+          "0",
+          "0"
+        ],
+        "code": "domain_error",
+        "coverageIDs": [
+          "GEO-006",
+          "GEO-021"
+        ]
+      }
+    },
+    {
+      "id": "hyperbola-is-unbounded",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "perimeter(conic(1,0,-1,0,0,-1))",
+          "angleMode": "radians"
+        }
+      },
+      "expected": {
+        "kind": "non-ellipse",
+        "coefficients": [
+          "1",
+          "0",
+          "-1",
+          "0",
+          "0",
+          "-1"
+        ],
+        "code": "domain_error",
+        "coverageIDs": [
+          "GEO-006",
+          "GEO-021"
+        ]
+      }
+    },
+    {
+      "id": "parabola-is-unbounded",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "perimeter(conic(0,0,1,-4,0,0))",
+          "angleMode": "radians"
+        }
+      },
+      "expected": {
+        "kind": "non-ellipse",
+        "coefficients": [
+          "0",
+          "0",
+          "1",
+          "-4",
+          "0",
+          "0"
+        ],
+        "code": "domain_error",
+        "coverageIDs": [
+          "GEO-006",
+          "GEO-021"
+        ]
+      }
+    },
+    {
+      "id": "parallel-lines",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "perimeter(conic(1,0,0,0,0,-1))",
+          "angleMode": "radians"
+        }
+      },
+      "expected": {
+        "kind": "non-ellipse",
+        "coefficients": [
+          "1",
+          "0",
+          "0",
+          "0",
+          "0",
+          "-1"
+        ],
+        "code": "domain_error",
+        "coverageIDs": [
+          "GEO-006",
+          "GEO-021"
+        ]
+      }
+    },
+    {
+      "id": "direct-circle-control",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "perimeter(circle((0,0),3))",
+          "angleMode": "radians"
+        }
+      },
+      "expected": {
+        "kind": "ellipse-perimeter",
+        "axes": [
+          "3",
+          "3"
+        ],
+        "coverageIDs": [
+          "GEO-006",
+          "GEO-021"
+        ]
+      }
+    },
+    {
+      "id": "zero-radius-circle-control",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "perimeter(circle((0,0),0))",
+          "angleMode": "radians"
+        }
+      },
+      "expected": {
+        "kind": "scalar-control",
+        "value": "0",
+        "scalarType": "real",
+        "coverageIDs": [
+          "GEO-006",
+          "GEO-021"
+        ]
+      }
+    },
+    {
+      "id": "exact-polygon-control",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "perimeter(polygon((0,0),(4,0),(0,3)))",
+          "angleMode": "radians"
+        }
+      },
+      "expected": {
+        "kind": "scalar-control",
+        "value": "12",
+        "scalarType": "exact",
+        "coverageIDs": [
+          "GEO-006",
+          "GEO-021"
+        ]
+      }
+    },
+    {
+      "id": "stored-document-property",
+      "request": {
+        "operation": "geometry",
+        "arguments": {
+          "op": "property",
+          "geometry": {
+            "nodes": [
+              {
+                "id": "o",
+                "label": "o",
+                "construction": {
+                  "freePoint": {
+                    "_0": {
+                      "x": 0,
+                      "y": 0
+                    }
+                  }
+                }
+              },
+              {
+                "id": "e",
+                "label": "e",
+                "construction": {
+                  "conic": {
+                    "_0": {
+                      "ellipse": {
+                        "center": {
+                          "x": 0,
+                          "y": 0
+                        },
+                        "semiMajor": 2,
+                        "semiMinor": 1,
+                        "rotation": 0
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "id": "r",
+                "label": "r",
+                "construction": {
+                  "rotate": {
+                    "object": "e",
+                    "center": "o",
+                    "angle": 0
+                  }
+                }
+              }
+            ],
+            "constraints": []
+          },
+          "id": "r",
+          "property": "perimeter"
+        }
+      },
+      "expected": {
+        "kind": "ellipse-perimeter",
+        "coefficients": [
+          "1/4",
+          "0",
+          "1",
+          "0",
+          "0",
+          "-1"
+        ],
+        "outputKind": "typed",
+        "coverageIDs": [
+          "GEO-006",
+          "GEO-021",
+          "GEO-033"
+        ]
+      }
+    },
+    {
+      "id": "stored-document-measure",
+      "request": {
+        "operation": "geometry",
+        "arguments": {
+          "op": "measure",
+          "geometry": {
+            "nodes": [
+              {
+                "id": "o",
+                "label": "o",
+                "construction": {
+                  "freePoint": {
+                    "_0": {
+                      "x": 0,
+                      "y": 0
+                    }
+                  }
+                }
+              },
+              {
+                "id": "e",
+                "label": "e",
+                "construction": {
+                  "conic": {
+                    "_0": {
+                      "ellipse": {
+                        "center": {
+                          "x": 0,
+                          "y": 0
+                        },
+                        "semiMajor": 2,
+                        "semiMinor": 1,
+                        "rotation": 0
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "id": "r",
+                "label": "r",
+                "construction": {
+                  "rotate": {
+                    "object": "e",
+                    "center": "o",
+                    "angle": 0
+                  }
+                }
+              }
+            ],
+            "constraints": []
+          },
+          "id": "r",
+          "measurement": "length"
+        }
+      },
+      "expected": {
+        "kind": "ellipse-perimeter",
+        "coefficients": [
+          "1/4",
+          "0",
+          "1",
+          "0",
+          "0",
+          "-1"
+        ],
+        "outputKind": "number",
+        "coverageIDs": [
+          "GEO-006",
+          "GEO-021",
+          "GEO-033"
+        ]
+      },
+      "numericScalar": true
+    },
+    {
+      "id": "explicitly-rounded-returned-coefficients",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "conic(real(complex(1/36,0)),real(complex(0,0)),real(complex(1/9,0)),real(complex(0,0)),real(complex(0,0)),real(complex(-1,0)))",
+          "angleMode": "radians"
+        }
+      },
+      "expected": {
+        "kind": "projected-conic",
+        "coefficients": [
+          "1/36",
+          "0",
+          "1/9",
+          "0",
+          "0",
+          "-1"
+        ],
+        "coefficientProjection": "stored-binary64",
+        "coverageIDs": [
+          "GEO-006",
+          "GEO-021",
+          "GEO-033"
+        ],
+        "basis": "Read all six explicitly supplied binary64 coefficients; preserve every real type and the exact binary64 bits before measuring that polynomial."
+      }
+    }
+  ]
+}

@@ -1,0 +1,180 @@
+{
+  "baseline": "7e5d5de170e7d8e96d9f226b215a5476473f23cb",
+  "before": "2d2184f1245f4afbbcf2cfc82aa48ac51d5ec45c",
+  "after": "93ffc8163b549b7149dc53ca7fd0c680e4d9605a",
+  "oldTestCount": 318,
+  "oldTestsChanged": [],
+  "newTestPaths": [
+    "Tests/AxiomAutomationTests/ConicPerimeterOperationTests.swift",
+    "Tests/AxiomGeometryTests/ConicPerimeterDocumentTests.swift",
+    "Tests/AxiomMathTests/ConicPerimeterTests.swift"
+  ],
+  "frozen": [
+    {
+      "path": "Docs/ValidationCases/ConicPerimeter.json",
+      "beforeBlob": "545aedf3abc93a0617c63399e613f1ac67ff3d53",
+      "afterBlob": "545aedf3abc93a0617c63399e613f1ac67ff3d53",
+      "unchanged": true
+    },
+    {
+      "path": "script/test_conic_perimeter_reference.py",
+      "beforeBlob": "73c3da8a4544e7ea48efb35680840d20d3b1a116",
+      "afterBlob": "73c3da8a4544e7ea48efb35680840d20d3b1a116",
+      "unchanged": true
+    },
+    {
+      "path": "Tests/AxiomAutomationTests/ConicPerimeterOperationTests.swift",
+      "beforeBlob": "bb7d9e88aadd726ea5f8e092ffe984f73919cc86",
+      "afterBlob": "bb7d9e88aadd726ea5f8e092ffe984f73919cc86",
+      "unchanged": true
+    },
+    {
+      "path": "Tests/AxiomGeometryTests/ConicPerimeterDocumentTests.swift",
+      "beforeBlob": "ec417974d360b0374c12d1d663f14d5630f763db",
+      "afterBlob": "ec417974d360b0374c12d1d663f14d5630f763db",
+      "unchanged": true
+    },
+    {
+      "path": "Tests/AxiomMathTests/ConicPerimeterTests.swift",
+      "beforeBlob": "07bba5e3b248e352c54796f3fe2564a6de6418d0",
+      "afterBlob": "07bba5e3b248e352c54796f3fe2564a6de6418d0",
+      "unchanged": true
+    }
+  ],
+  "productChanges": [
+    {
+      "path": "Sources/AxiomGeometry/Primitives.swift",
+      "beforeBlob": "3cd265ee930480d8d117160dcaa18c7a8dcd906e",
+      "afterBlob": "2fb069a19d3922c071f63d35026d2fa5518fb8bc"
+    },
+    {
+      "path": "Sources/AxiomMath/ConicPerimeter.swift",
+      "beforeBlob": null,
+      "afterBlob": "89a23def61974a4b436d51338f412a9fa5c09103"
+    },
+    {
+      "path": "Sources/AxiomMath/GeometryFunctions.swift",
+      "beforeBlob": "85438d8764f534aa97e3c7bc80fac37108f9abde",
+      "afterBlob": "c2896b32f3360d4e74f5154b7dba33f94edbd318"
+    },
+    {
+      "path": "Sources/AxiomMath/ScalarElementary.swift",
+      "beforeBlob": "57297c44313b9f094290bc7db1f57396a12629a9",
+      "afterBlob": "926ff33984ecdf90283ccaa8e754935876eb15b6"
+    },
+    {
+      "path": "Sources/CNativeMath/Scientific.cpp",
+      "beforeBlob": "870e6d28e4b87facd147456cf9db0bc667e95f19",
+      "afterBlob": "092b82ac971086e70491f669f1892bffa74af490"
+    },
+    {
+      "path": "Sources/CNativeMath/include/AxiomScientific.h",
+      "beforeBlob": "08e2e30189ccaa01f79cfb068e33ebcb96bd3789",
+      "afterBlob": "26dbf601db00cd4dfb8b6ea4430ed2d5b11edff8"
+    }
+  ],
+  "protected": [
+    {
+      "path": "AGENTS.md",
+      "beforeBlob": "aa259f15ce6d7522a6c0e978db93bdb707a07401",
+      "afterBlob": "aa259f15ce6d7522a6c0e978db93bdb707a07401",
+      "unchanged": true
+    },
+    {
+      "path": "Docs/ProductRequirements.md",
+      "beforeBlob": "4e3f34fa2a18e754d59e5dcb102ca1241c25a05b",
+      "afterBlob": "4e3f34fa2a18e754d59e5dcb102ca1241c25a05b",
+      "unchanged": true
+    },
+    {
+      "path": "Docs/CoverageBaseline.json",
+      "beforeBlob": "ddb9ff0b06239aaf7e7dcec1ebf5607123276d8f",
+      "afterBlob": "ddb9ff0b06239aaf7e7dcec1ebf5607123276d8f",
+      "unchanged": true
+    },
+    {
+      "path": "Docs/Coverage.json",
+      "beforeBlob": "61dd4be48b21c7b36dce1ba12357e7ae2d794e9a",
+      "afterBlob": "61dd4be48b21c7b36dce1ba12357e7ae2d794e9a",
+      "unchanged": true
+    },
+    {
+      "path": "Docs/Acceptance.md",
+      "beforeBlob": "8d99a4737a3104f504131fb89542e1e182cb9304",
+      "afterBlob": "8d99a4737a3104f504131fb89542e1e182cb9304",
+      "unchanged": true
+    },
+    {
+      "path": "Sources/AxiomVersion/Resources/Version.json",
+      "beforeBlob": "9e3299a5784cbe8bfb1140e3ab4f2a76a6586189",
+      "afterBlob": "9e3299a5784cbe8bfb1140e3ab4f2a76a6586189",
+      "unchanged": true
+    },
+    {
+      "path": "script/release_gate.py",
+      "beforeBlob": "d25b1fd9b8973149870d0d4ba376a3079c0f0051",
+      "afterBlob": "d25b1fd9b8973149870d0d4ba376a3079c0f0051",
+      "unchanged": true
+    },
+    {
+      "path": "script/test_coverage_gate.py",
+      "beforeBlob": "615b4c2c056a76e5313437facc83477cced0c9fb",
+      "afterBlob": "615b4c2c056a76e5313437facc83477cced0c9fb",
+      "unchanged": true
+    },
+    {
+      "path": ".github/workflows/release.yml",
+      "beforeBlob": "c6c4e1dcb7bc1242e7a3ae637b79820108596392",
+      "afterBlob": "c6c4e1dcb7bc1242e7a3ae637b79820108596392",
+      "unchanged": true
+    },
+    {
+      "path": ".github/workflows/verify.yml",
+      "beforeBlob": "effb601fc1c5514c0cca53c06b6f78ffd3c2ceef",
+      "afterBlob": "effb601fc1c5514c0cca53c06b6f78ffd3c2ceef",
+      "unchanged": true
+    },
+    {
+      "path": "Package.swift",
+      "beforeBlob": "54480d46a4f07240e364c1d25a6a0024c367f2bb",
+      "afterBlob": "54480d46a4f07240e364c1d25a6a0024c367f2bb",
+      "unchanged": true
+    },
+    {
+      "path": "ThirdParty/native-math.lock.json",
+      "beforeBlob": "df5c39e5ea05bb8611dbad195fd381e77ff7672a",
+      "afterBlob": "df5c39e5ea05bb8611dbad195fd381e77ff7672a",
+      "unchanged": true
+    },
+    {
+      "path": "script/run_reference_checks.py",
+      "beforeBlob": "d1d5603544ba3156feb9278594d4420e20607b24",
+      "afterBlob": "d1d5603544ba3156feb9278594d4420e20607b24",
+      "unchanged": true
+    },
+    {
+      "path": "Sources/AxiomMath/ConicArea.swift",
+      "beforeBlob": "440cc59a1e79629fe7a8e664ff6eb441d04135fd",
+      "afterBlob": "440cc59a1e79629fe7a8e664ff6eb441d04135fd",
+      "unchanged": true
+    },
+    {
+      "path": "Docs/ValidationCases/ConicArea.json",
+      "beforeBlob": "c06367da4f3a0b8f6afb24cbdfaa150f3492fc2d",
+      "afterBlob": "c06367da4f3a0b8f6afb24cbdfaa150f3492fc2d",
+      "unchanged": true
+    },
+    {
+      "path": "script/test_conic_area_reference.py",
+      "beforeBlob": "5e4f92e7fbb8c67d86203b98491de4fa846c2e2d",
+      "afterBlob": "5e4f92e7fbb8c67d86203b98491de4fa846c2e2d",
+      "unchanged": true
+    },
+    {
+      "path": "script/test_conic_area_native.py",
+      "beforeBlob": "2732b721244a94af82ba91fedaa8dc9418f6186e",
+      "afterBlob": "2732b721244a94af82ba91fedaa8dc9418f6186e",
+      "unchanged": true
+    }
+  ]
+}
