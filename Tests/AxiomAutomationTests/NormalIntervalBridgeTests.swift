@@ -38,4 +38,52 @@ final class NormalIntervalBridgeTests: XCTestCase {
         let tiny = Double.leastNonzeroMagnitude
         XCTAssertEqual(try result.requireList().map { try $0.requireReal() }, [tiny, tiny, 0])
     }
+
+    func testLongExactRatiosUseTheGeneralProjectionBudget() throws {
+        var engine = MathEngine()
+        NumericalFunctionBridge.install(into: &engine)
+        let scale = try BigInteger("1" + String(repeating: "0", count: 4999))
+        // gcd(N+1,2N+1)=1, so normalization retains both 5000-digit operands.
+        // q = 1/2 + 1/(4N+2) rounds to the binary64 input 1/2.
+        let ratio = try Rational(scale + 1, 2 * scale + 1)
+        XCTAssertEqual(ratio.numerator.decimalDigitCount, 5000)
+        XCTAssertEqual(ratio.denominator.decimalDigitCount, 5000)
+        XCTAssertGreaterThan(ratio, try Rational(1, 2))
+        let bindings: [String: MathValue] = ["p": .exact(ratio)]
+
+        // erf(1/(2*sqrt(2))) from independent 200- and 300-digit mpmath
+        // evaluations; the normal bridge accepts projected binary64 bounds.
+        let expected: Double = 0x1.881d788cab1dbp-2
+        let probability = try engine.evaluate("normaldist().cdf(-p,p)", bindings: bindings).requireReal()
+        XCTAssertEqual(probability.bitPattern, expected.bitPattern)
+        let median = try engine.evaluate("normaldist().inversecdf(p)", bindings: bindings).requireReal()
+        XCTAssertEqual(median, 0)
+    }
+
+    func testLongExactRatioDomainChecksPrecedeRoundedEndpoints() throws {
+        var engine = MathEngine()
+        NumericalFunctionBridge.install(into: &engine)
+        let scale = try BigInteger("1" + String(repeating: "0", count: 4999))
+        let ratio = try Rational(scale + 1, 2 * scale + 1)
+        let bindings: [String: MathValue] = ["p": .exact(ratio)]
+        for (source, code) in [
+            ("normaldist().cdf(p,1/2)", "domain_error"),
+            ("normaldist().cdf(1/2,p)", "unsupported_operation")
+        ] {
+            XCTAssertThrowsError(try engine.evaluate(source, bindings: bindings)) { error in
+                XCTAssertEqual((error as? MathError)?.code, code, source)
+            }
+        }
+        XCTAssertThrowsError(try engine.evaluate("normaldist().inversecdf(2*p)", bindings: bindings)) { error in
+            guard case NumericsError.invalidArgument = error else {
+                return XCTFail("An exact probability above one remains outside the domain: \(error)")
+            }
+        }
+        let nearOne = try Rational(2 * scale, 2 * scale + 1)
+        XCTAssertThrowsError(try engine.evaluate("normaldist().inversecdf(p)", bindings: ["p": .exact(nearOne)])) { error in
+            guard case NumericsError.unsupported = error else {
+                return XCTFail("An interior exact probability is not an infinite endpoint: \(error)")
+            }
+        }
+    }
 }

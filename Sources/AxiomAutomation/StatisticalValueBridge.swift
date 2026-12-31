@@ -58,7 +58,7 @@ public enum StatisticalValueBridge {
                 }
                 guard original[0] <= original[1] else { throw MathError.domain("CDF interval bounds must be ordered from lower to upper") }
                 let bounds = try original.map { value -> Double in
-                    let bound = try value.roundedBinary64()
+                    let bound = try value.binary64()
                     guard bound.isFinite else { throw MathError.notReal("A finite normal interval bound is required") }
                     guard bound != 0 || value.isZero else { throw MathError.resourceLimit("A nonzero normal interval bound is below binary64 range") }
                     return bound
@@ -71,16 +71,15 @@ public enum StatisticalValueBridge {
             return .real(try d.probability(from: arguments[0].requireReal(), through: arguments[1].requireReal()))
         case .inverseCDF:
             try arity(1)
-            // Exact decimal probabilities close to one must not pass through
-            // Rational.doubleValue's independent numerator/denominator
-            // approximations: that can turn the last interior value into 1.
-            // Keep this conversion local to the inverse-CDF input contract.
+            // Validate the exact probability before using the shared rational
+            // projection. A rounded interior value must not be mistaken for
+            // an exact endpoint, and long valid ratios keep the general budget.
             let probability: Double
             if case .exact(let value) = arguments[0] {
                 guard value >= 0, value <= 1 else {
                     throw NumericsError.invalidArgument("Probability must be between zero and one.")
                 }
-                probability = try value.roundedBinary64()
+                probability = try value.binary64()
                 if value > 0, value < 1, probability == 0 || probability == 1 {
                     throw NumericsError.unsupported("This interior exact probability becomes an endpoint in binary64; inverse CDF requires greater input probability precision.")
                 }

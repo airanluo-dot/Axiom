@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.1.0 Beta 1 development — Build 63 candidate (unreleased, verification pending)
+
+- Preserve both parallel histories, including the existing native setup,
+  scientific/matrix, collection-shape and centered-conic repairs.
+- Use the general exact-rational projection for normal bounds/probabilities,
+  retaining the original domain and collapsed-endpoint rules.
+- Verify source observation and raster provenance when selecting a local
+  handwriting formula candidate; retain explicit correction and original strokes.
+- Keep the canonical version generator in both CI jobs and expose the FLINT
+  installation identity receipt in the native log.
+- No new local Swift, native, UI or physical acceptance is claimed. The executor
+  disconnected during integration; source-specific CI must verify this candidate.
+  All 358 original final acceptance states remain pending.
+
 ## 0.1.0 Beta 1 development — cloud integration (unreleased)
 
 - Preserve the domain of exact inputs near trigonometric poles, integer arguments

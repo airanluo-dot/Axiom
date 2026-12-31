@@ -1,5 +1,33 @@
 # Axiom development continuation
 
+## Build 63 candidate on `codex/build63-20261231` — verification pending
+
+This checkpoint preserves the current parallel history through
+`5a6cfb4bdbc826f8834a3a02da75b820722fb3dd`, including the complete root
+Build 61 at `521791a`. Main was last read at Build 58 `1d0745a`.
+Only the independent candidate branch is being updated. No release is published.
+
+The two normal-distribution exact inputs now use the general rational projection
+budget, with 5000-digit valid-ratio and original-domain controls. Native adoption
+of a Core ML handwriting candidate checks its source observation and raster.
+Three synthetic incomplete-execution controls supplement the preserved real
+Build 58 outputs. The portable job runs the canonical version generator and
+FLINT's installation identity result is printed in the job log.
+
+The latest parallel FLINT install-copy verifier, independent pen/model setup,
+scientific and matrix operations, collection shapes and centered-conic changes
+are retained. No older file replaces those commits. This integrated source has
+**not** been locally compiled or run: the executor disconnected during the
+local merge. New portable/native CI results remain pending and must be tied to
+their own checkout and source fingerprint. All 358 original requirements retain
+pending final acceptance.
+
+See [the recoverable state and exact next steps](OfflineContinuation-2026-12-31.md).
+The preceding root Linux results remain [Build 61 evidence](Evidence/Build61-ReferenceResults.json);
+they do not certify this source. The old PR native job has completed with failure,
+as recorded in [its readback](Evidence/CloudPR52904469752-NativeReadback.json).
+The sections below are historical source-specific records.
+
 ## CenteredConics on `codex/cloud-computation-20261231`, build 62
 
 Parent `a6eed3b0f3b213d7a24287922f6ca9f2cc2ca578`. The source fingerprint is

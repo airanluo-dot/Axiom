@@ -65,7 +65,8 @@ and extreme intervals. No new runtime dependency is required.
 
 The formula layer compares the original bounds before projection and passes the
 typed values to the shared backend. Exact bounds use the existing GMP/MPFR
-`Rational.roundedBinary64()`. If distinct original bounds collapse to a single
+`Rational.binary64()`, using the general exact-source projection budget. Long
+valid ratios retain exact domain and ordering checks before projection. If distinct original bounds collapse to a single
 binary64 value, the backend reports `unsupported_operation`. A reversed interval
 remains a domain error. This is a binary64 distribution contract. It does not
 certify a result at unrounded exact endpoints or arbitrary-precision distribution

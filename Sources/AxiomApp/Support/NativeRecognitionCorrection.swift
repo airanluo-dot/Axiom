@@ -24,7 +24,19 @@ enum NativeRecognitionProposal: Codable, Equatable, Sendable {
                   result.lines.indices.contains(line), result.lines[line].alternatives.indices.contains(index) else { return nil }
             return result.lines[line].alternatives[index]
         case .layoutCandidate(let id):
-            return result.layoutCandidates?.first { $0.id == id }?.expression
+            guard let candidate = result.layoutCandidates?.first(where: { $0.id == id }) else { return nil }
+            if candidate.source == "coreml-formula-drawing" {
+                guard let supplement = result.handwritingFormula, supplement.status == .candidate,
+                      supplement.candidateIDs.contains(id), supplement.source == candidate.source,
+                      supplement.engineVersion == candidate.engineVersion,
+                      let formula = supplement.formula, let raster = supplement.rasterization,
+                      formula.rawLaTeX == candidate.expression, formula.rawLaTeX == candidate.latex,
+                      candidate.formulaEvidence?.formula == formula,
+                      candidate.formulaEvidence?.raster == raster else { return nil }
+            }
+            // Preserve the selected raw source. Normalization is deferred to
+            // the adopting workspace, whose user functions may differ.
+            return candidate.expression
         case .strokeGroup(let id):
             return result.strokeLayout?.groups.first { $0.id == id && $0.recognitionAttempted }?.text
         }

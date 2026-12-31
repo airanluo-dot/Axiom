@@ -57,6 +57,7 @@ jobs:
       - name: Compile and exercise shared offline modules
         if: ${{ !cancelled() && steps.portable-dependencies.outcome == 'success' }}
         run: |
+          python3 script/version.py
           python3 script/check_repository.py
           python3 script/test_coverage_gate.py
           swift --version

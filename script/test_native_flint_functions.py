@@ -172,6 +172,7 @@ def main():
                              and all(item['exitCode'] == 0 for item in receipt['commands']))
         (output / 'Results.json').write_text(json.dumps(receipt, indent=2) + '\n')
     print(json.dumps({'passed': receipt['passed'], 'verificationIssues': receipt['verificationIssues'],
+                      'installationCheck': receipt.get('installationCheck'),
                       'result': str(output / 'Results.json')}))
     return 0 if receipt['passed'] else 1
 
