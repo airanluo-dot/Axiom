@@ -1,7 +1,7 @@
 name: Verify independent Finder evidence controls
 on:
   push:
-    branches: [codex/finder-ui-independent-20261231]
+    branches: [codex/finder-ui-independent-20261231, codex/native-finder-launch-20261231]
     paths:
       - Axiom.xcodeproj/**
       - Tests/AxiomFinderUITests/**
