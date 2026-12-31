@@ -1,5 +1,19 @@
 # Axiom development continuation
 
+## Calibrated network-denied native verification
+
+Branch `codex/native-offline-20261231`, parent `8f1bf0e810a7b8a49cba20dcc3123cb4a40ad3c5`, Build 65.
+The existing packaged relocation and formula suites will run under a calibrated
+network-denial policy. An actual loopback exchange must work without the policy
+and fail with a permission error under it; unrelated failures never count.
+Original math, image, handwriting, and document checks remain unchanged.
+See [offline verification](NativeOfflineValidation.md).
+
+This commit has no native execution result. The focused Linux workflow checks
+only the proof controls and source metadata. Next merge with the other verified
+module changes and execute the original two native suites once in the combined
+Mac job. Full physical and all 358 final acceptances remain pending.
+
 ## WorkspaceAngleReopen65 on `codex/cloud-computation-20261231`, build 65
 
 Parent `6f6a31a1719c6cb660a28870eb1d8eae6258982f`. The source fingerprint is

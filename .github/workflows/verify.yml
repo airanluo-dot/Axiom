@@ -71,6 +71,7 @@ jobs:
           python3 script/test_student_attachments.py
           python3 script/test_native_student_evidence.py
           python3 script/test_native_student_artifact_replay.py
+          python3 script/test_native_offline.py
           swift --version
           mkdir -p artifacts
           set -o pipefail
@@ -286,7 +287,7 @@ jobs:
       - name: Verify relocated native helpers
         id: relocation
         if: ${{ !cancelled() && steps.distribution.outcome == 'success' }}
-        run: python3 script/test_native_bundle.py dist/Axiom.app --output artifacts/native-bundle/RelocationResults.json
+        run: python3 script/run_native_offline.py --output artifacts/native-offline/relocation/Results.json -- python3 script/test_native_bundle.py dist/Axiom.app --output artifacts/native-bundle/RelocationResults.json
       - name: Launch app process
         if: ${{ !cancelled() && steps.relocation.outcome == 'success' }}
         run: |
@@ -296,7 +297,7 @@ jobs:
           pkill -x Axiom
       - name: Verify relocated offline formula recognition
         if: ${{ !cancelled() && steps.distribution.outcome == 'success' }}
-        run: python3 script/test_formula_recognition_bundle.py dist/Axiom.app --output artifacts/formula-recognition-bundle/Results.json
+        run: python3 script/run_native_offline.py --output artifacts/native-offline/recognition/Results.json -- python3 script/test_formula_recognition_bundle.py dist/Axiom.app --output artifacts/formula-recognition-bundle/Results.json
       - name: Isolate packaged handwriting failures and retain stopped stacks
         if: ${{ !cancelled() && steps.distribution.outcome == 'success' }}
         run: python3 script/diagnose_native_handwriting.py dist/Axiom.app --output artifacts/handwriting-diagnostics
@@ -329,6 +330,7 @@ jobs:
             artifacts/recognition/
             artifacts/rendering/
             artifacts/native-bundle/
+            artifacts/native-offline/
             artifacts/formula-recognition/
             artifacts/formula-recognition-bundle/
             artifacts/formula-model-probe/preparation.json
