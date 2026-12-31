@@ -1,0 +1,503 @@
+{
+  "schemaVersion": 1,
+  "recordedUTC": "2026-12-31T11:09:21.049712+00:00",
+  "version": {
+    "major": 0,
+    "minor": 1,
+    "patch": 0,
+    "prerelease": [
+      "beta",
+      "1"
+    ],
+    "build": 67,
+    "product": "Axiom",
+    "marketing": "0.1.0",
+    "semver": "0.1.0-beta.1",
+    "tag": "v0.1.0-beta.1",
+    "title": "Axiom 0.1.0 Beta 1",
+    "channel": "beta"
+  },
+  "branch": "codex/cloud-computation-20261231",
+  "parentCommit": "7b756bb29c7280e554385dcab06efaf63e38dab8",
+  "sourceFingerprint": "24c572da35be51391130df8757735b6e0f9855e746336ab43870bc571a84f05f",
+  "platform": "Linux x86_64",
+  "swift": "Swift version 6.2 (swift-6.2-RELEASE)\nTarget: x86_64-unknown-linux-gnu",
+  "commands": [
+    "swift test --parallel --filter 'DocumentCompatibilityTests|WorkspaceFieldValidationTests|SchemaBundleTests|DocumentFileOperationsTests|DocumentTests|FormatPreservationTests|WorkspaceSessionTests' --xunit-output artifacts/documentHeader67.xml",
+    "swift build --product axiom",
+    "swift build --product axiom-mcp",
+    "python3 script/test_document_compatibility_reference.py",
+    "python3 script/test_document_file_reference.py",
+    "python3 script/test_format_roundtrip_reference.py",
+    "python3 script/test_statistical_plot_persistence_reference.py",
+    "python3 script/test_installed_examples_reference.py",
+    "python3 script/test_formula_context_reference.py --skip-build",
+    "python3 script/test_document_compatibility_reference.py --output /workspace/scratch/logs/compat67-outside-repo/ReferenceResults.json"
+  ],
+  "summary": "Verified a byte-identical 1,864-byte original schema-1 workspace from cf7055b. The in-root baseline passed 10/18 per protocol. A first correction passed 17, with a nonintegral header still lacking a distinct error. Version-first decoding now passes 18/18 per helper under two separate authorized temporary roots. Sixty XCTest, one Swift Testing, file operations, format, statistical, guide and expression-context checks passed. Unsupported layouts are rejected without rewriting. No real format older than schema 1 was available for a cross-schema migration.",
+  "details": {
+    "originalHistoricalBlob": "a725918150873df355af819fdec49de243fafa1d",
+    "schemaMigrationExecuted": false,
+    "verifiedTemporaryFiles": 74,
+    "setupIssue": "The first out-of-repository output path was outside the implicit MCP root. That 7/18 CLI and 5/18 MCP transcript is preserved but not used for mathematical or document conclusions. Both helpers are now bound explicitly to the same generated private directory."
+  },
+  "nativeUIExecuted": false,
+  "releaseAcceptance": "pending",
+  "requirements": {
+    "FILES-003": "Reject unsupported schema numbers before decoding changed bodies. Keep type, unknown field and mathematical validation under the known version.",
+    "FILES-011": "Original earliest workspace, explicit copy and cross-protocol JSON and Markdown reopens. No invented schema 0 migration.",
+    "FILES-004": "Unknown payloads, unchanged files and existing destinations retain their bytes."
+  },
+  "files": [
+    {
+      "path": "artifacts/document-compatibility/runs/d80938d9a2b545699375f39b7e96dc00/cli/boolean-schema-version/original.axiom",
+      "bytes": 1864,
+      "sha256": "073eaa0f86fc8d3ad1e7dcf61e2ba34263e2c274d1e5c363b8cc747fcc10a9d2"
+    },
+    {
+      "path": "artifacts/document-compatibility/runs/d80938d9a2b545699375f39b7e96dc00/cli/boolean-schema-version/rejected.axiom",
+      "bytes": 2081,
+      "sha256": "d2a9e048a83b1a22e6499ca2afcbef85c5234d21e087cb2be4e8857fa82fdfd0"
+    },
+    {
+      "path": "artifacts/document-compatibility/runs/d80938d9a2b545699375f39b7e96dc00/cli/current-schema-unknown-field/original.axiom",
+      "bytes": 1864,
+      "sha256": "073eaa0f86fc8d3ad1e7dcf61e2ba34263e2c274d1e5c363b8cc747fcc10a9d2"
+    },
+    {
+      "path": "artifacts/document-compatibility/runs/d80938d9a2b545699375f39b7e96dc00/cli/current-schema-unknown-field/rejected.axiom",
+      "bytes": 2144,
+      "sha256": "900d3ef3da96be9432899ec0fb315b8370fa9f9962156a51cde388a0d68bba50"
+    },
+    {
+      "path": "artifacts/document-compatibility/runs/d80938d9a2b545699375f39b7e96dc00/cli/fractional-schema-version/original.axiom",
+      "bytes": 1864,
+      "sha256": "073eaa0f86fc8d3ad1e7dcf61e2ba34263e2c274d1e5c363b8cc747fcc10a9d2"
+    },
+    {
+      "path": "artifacts/document-compatibility/runs/d80938d9a2b545699375f39b7e96dc00/cli/fractional-schema-version/rejected.axiom",
+      "bytes": 2080,
+      "sha256": "9cb7c29216948651a448be9109e8589341bb9e8f637370d7f6cf4880a12a4523"
+    },
+    {
+      "path": "artifacts/document-compatibility/runs/d80938d9a2b545699375f39b7e96dc00/cli/future-changed-block-shape/original.axiom",
+      "bytes": 1864,
+      "sha256": "073eaa0f86fc8d3ad1e7dcf61e2ba34263e2c274d1e5c363b8cc747fcc10a9d2"
+    },
+    {
+      "path": "artifacts/document-compatibility/runs/d80938d9a2b545699375f39b7e96dc00/cli/future-changed-block-shape/rejected.axiom",
+      "bytes": 368,
+      "sha256": "fe60d16fc08aea8b58b9687328014892d00eb49abaabb820af50955cd1e4a743"
+    },
+    {
+      "path": "artifacts/document-compatibility/runs/d80938d9a2b545699375f39b7e96dc00/cli/future-existing-destination/original.axiom",
+      "bytes": 1864,
+      "sha256": "073eaa0f86fc8d3ad1e7dcf61e2ba34263e2c274d1e5c363b8cc747fcc10a9d2"
+    },
+    {
+      "path": "artifacts/document-compatibility/runs/d80938d9a2b545699375f39b7e96dc00/cli/future-existing-destination/rejected.axiom",
+      "bytes": 93,
+      "sha256": "56f17f385a170baec5dd7cc11950c7cbfc39edfe5f730f0b0fdf60021d771d1d"
+    },
+    {
+      "path": "artifacts/document-compatibility/runs/d80938d9a2b545699375f39b7e96dc00/cli/future-existing-destination/rejected.axiom.lock",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "artifacts/document-compatibility/runs/d80938d9a2b545699375f39b7e96dc00/cli/future-minimal-import/original.axiom",
+      "bytes": 1864,
+      "sha256": "073eaa0f86fc8d3ad1e7dcf61e2ba34263e2c274d1e5c363b8cc747fcc10a9d2"
+    },
+    {
+      "path": "artifacts/document-compatibility/runs/d80938d9a2b545699375f39b7e96dc00/cli/future-minimal-import/rejected.axiom",
+      "bytes": 93,
+      "sha256": "56f17f385a170baec5dd7cc11950c7cbfc39edfe5f730f0b0fdf60021d771d1d"
+    },
+    {
+      "path": "artifacts/document-compatibility/runs/d80938d9a2b545699375f39b7e96dc00/cli/future-minimal-inline/original.axiom",
+      "bytes": 1864,
+      "sha256": "073eaa0f86fc8d3ad1e7dcf61e2ba34263e2c274d1e5c363b8cc747fcc10a9d2"
+    },
+    {
+      "path": "artifacts/document-compatibility/runs/d80938d9a2b545699375f39b7e96dc00/cli/future-minimal-inline/rejected.axiom",
+      "bytes": 93,
+      "sha256": "56f17f385a170baec5dd7cc11950c7cbfc39edfe5f730f0b0fdf60021d771d1d"
+    },
+    {
+      "path": "artifacts/document-compatibility/runs/d80938d9a2b545699375f39b7e96dc00/cli/future-minimal-open/original.axiom",
+      "bytes": 1864,
+      "sha256": "073eaa0f86fc8d3ad1e7dcf61e2ba34263e2c274d1e5c363b8cc747fcc10a9d2"
+    },
+    {
+      "path": "artifacts/document-compatibility/runs/d80938d9a2b545699375f39b7e96dc00/cli/future-minimal-open/rejected.axiom",
+      "bytes": 93,
+      "sha256": "56f17f385a170baec5dd7cc11950c7cbfc39edfe5f730f0b0fdf60021d771d1d"
+    },
+    {
+      "path": "artifacts/document-compatibility/runs/d80938d9a2b545699375f39b7e96dc00/cli/future-minimal-save-new/original.axiom",
+      "bytes": 1864,
+      "sha256": "073eaa0f86fc8d3ad1e7dcf61e2ba34263e2c274d1e5c363b8cc747fcc10a9d2"
+    },
+    {
+      "path": "artifacts/document-compatibility/runs/d80938d9a2b545699375f39b7e96dc00/cli/future-minimal-save-new/rejected.axiom",
+      "bytes": 93,
+      "sha256": "56f17f385a170baec5dd7cc11950c7cbfc39edfe5f730f0b0fdf60021d771d1d"
+    },
+    {
+      "path": "artifacts/document-compatibility/runs/d80938d9a2b545699375f39b7e96dc00/cli/historical-json-roundtrip/export.json",
+      "bytes": 1929,
+      "sha256": "42ec2c289b887cb2cbd071bf5abd72f7ab81a2f3870fde94a83df2a67d9f9ac7"
+    },
+    {
+      "path": "artifacts/document-compatibility/runs/d80938d9a2b545699375f39b7e96dc00/cli/historical-json-roundtrip/original.axiom",
+      "bytes": 1864,
+      "sha256": "073eaa0f86fc8d3ad1e7dcf61e2ba34263e2c274d1e5c363b8cc747fcc10a9d2"
+    },
+    {
+      "path": "artifacts/document-compatibility/runs/d80938d9a2b545699375f39b7e96dc00/cli/historical-markdown-roundtrip/export.markdown",
+      "bytes": 2273,
+      "sha256": "af7cc88fd5649cbe562a8088f0ed3f72e667d4600be965919869c47a03092841"
+    },
+    {
+      "path": "artifacts/document-compatibility/runs/d80938d9a2b545699375f39b7e96dc00/cli/historical-markdown-roundtrip/original.axiom",
+      "bytes": 1864,
+      "sha256": "073eaa0f86fc8d3ad1e7dcf61e2ba34263e2c274d1e5c363b8cc747fcc10a9d2"
+    },
+    {
+      "path": "artifacts/document-compatibility/runs/d80938d9a2b545699375f39b7e96dc00/cli/historical-open/original.axiom",
+      "bytes": 1864,
+      "sha256": "073eaa0f86fc8d3ad1e7dcf61e2ba34263e2c274d1e5c363b8cc747fcc10a9d2"
+    },
+    {
+      "path": "artifacts/document-compatibility/runs/d80938d9a2b545699375f39b7e96dc00/cli/historical-save-copy/original.axiom",
+      "bytes": 1864,
+      "sha256": "073eaa0f86fc8d3ad1e7dcf61e2ba34263e2c274d1e5c363b8cc747fcc10a9d2"
+    },
+    {
+      "path": "artifacts/document-compatibility/runs/d80938d9a2b545699375f39b7e96dc00/cli/historical-save-copy/saved-copy.axiom",
+      "bytes": 1929,
+      "sha256": "1a6c72438586e96c2e8f5110ecf6c0f6d693a9a8ddcdf2881140e9090856ecd4"
+    },
+    {
+      "path": "artifacts/document-compatibility/runs/d80938d9a2b545699375f39b7e96dc00/cli/historical-save-copy/saved-copy.axiom.lock",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "artifacts/document-compatibility/runs/d80938d9a2b545699375f39b7e96dc00/cli/missing-schema-version/original.axiom",
+      "bytes": 1864,
+      "sha256": "073eaa0f86fc8d3ad1e7dcf61e2ba34263e2c274d1e5c363b8cc747fcc10a9d2"
+    },
+    {
+      "path": "artifacts/document-compatibility/runs/d80938d9a2b545699375f39b7e96dc00/cli/missing-schema-version/rejected.axiom",
+      "bytes": 2055,
+      "sha256": "b9ec561fbe8038b62bce9b64084e5766ac121d513cd59f4444bf36939de16ef4"
+    },
+    {
+      "path": "artifacts/document-compatibility/runs/d80938d9a2b545699375f39b7e96dc00/cli/null-schema-version/original.axiom",
+      "bytes": 1864,
+      "sha256": "073eaa0f86fc8d3ad1e7dcf61e2ba34263e2c274d1e5c363b8cc747fcc10a9d2"
+    },
+    {
+      "path": "artifacts/document-compatibility/runs/d80938d9a2b545699375f39b7e96dc00/cli/null-schema-version/rejected.axiom",
+      "bytes": 2081,
+      "sha256": "bd3e7ea35908098672558f656a8cd8b7c37741311279dbb6f21d20cd05f6f9cd"
+    },
+    {
+      "path": "artifacts/document-compatibility/runs/d80938d9a2b545699375f39b7e96dc00/cli/string-schema-version/original.axiom",
+      "bytes": 1864,
+      "sha256": "073eaa0f86fc8d3ad1e7dcf61e2ba34263e2c274d1e5c363b8cc747fcc10a9d2"
+    },
+    {
+      "path": "artifacts/document-compatibility/runs/d80938d9a2b545699375f39b7e96dc00/cli/string-schema-version/rejected.axiom",
+      "bytes": 2080,
+      "sha256": "d89b1b5b8ffd664537dce63b109a3093cd3fb53abffffd7cd5a1a3b31276d798"
+    },
+    {
+      "path": "artifacts/document-compatibility/runs/d80938d9a2b545699375f39b7e96dc00/cli/unsupported-negative-version/original.axiom",
+      "bytes": 1864,
+      "sha256": "073eaa0f86fc8d3ad1e7dcf61e2ba34263e2c274d1e5c363b8cc747fcc10a9d2"
+    },
+    {
+      "path": "artifacts/document-compatibility/runs/d80938d9a2b545699375f39b7e96dc00/cli/unsupported-negative-version/rejected.axiom",
+      "bytes": 94,
+      "sha256": "7d5c53f15bd421c8421c4b6d2af43366fa6f9f6b3bcfca49e0cadbe0c3712672"
+    },
+    {
+      "path": "artifacts/document-compatibility/runs/d80938d9a2b545699375f39b7e96dc00/cli/unsupported-zero-version/original.axiom",
+      "bytes": 1864,
+      "sha256": "073eaa0f86fc8d3ad1e7dcf61e2ba34263e2c274d1e5c363b8cc747fcc10a9d2"
+    },
+    {
+      "path": "artifacts/document-compatibility/runs/d80938d9a2b545699375f39b7e96dc00/cli/unsupported-zero-version/rejected.axiom",
+      "bytes": 93,
+      "sha256": "18858824b5c1ab65cc172e8617e10e844bdb8cee6ed7081d9c7915b2fe6c982f"
+    },
+    {
+      "path": "artifacts/document-compatibility/runs/d80938d9a2b545699375f39b7e96dc00/mcp/boolean-schema-version/original.axiom",
+      "bytes": 1864,
+      "sha256": "073eaa0f86fc8d3ad1e7dcf61e2ba34263e2c274d1e5c363b8cc747fcc10a9d2"
+    },
+    {
+      "path": "artifacts/document-compatibility/runs/d80938d9a2b545699375f39b7e96dc00/mcp/boolean-schema-version/rejected.axiom",
+      "bytes": 2081,
+      "sha256": "d2a9e048a83b1a22e6499ca2afcbef85c5234d21e087cb2be4e8857fa82fdfd0"
+    },
+    {
+      "path": "artifacts/document-compatibility/runs/d80938d9a2b545699375f39b7e96dc00/mcp/current-schema-unknown-field/original.axiom",
+      "bytes": 1864,
+      "sha256": "073eaa0f86fc8d3ad1e7dcf61e2ba34263e2c274d1e5c363b8cc747fcc10a9d2"
+    },
+    {
+      "path": "artifacts/document-compatibility/runs/d80938d9a2b545699375f39b7e96dc00/mcp/current-schema-unknown-field/rejected.axiom",
+      "bytes": 2144,
+      "sha256": "900d3ef3da96be9432899ec0fb315b8370fa9f9962156a51cde388a0d68bba50"
+    },
+    {
+      "path": "artifacts/document-compatibility/runs/d80938d9a2b545699375f39b7e96dc00/mcp/fractional-schema-version/original.axiom",
+      "bytes": 1864,
+      "sha256": "073eaa0f86fc8d3ad1e7dcf61e2ba34263e2c274d1e5c363b8cc747fcc10a9d2"
+    },
+    {
+      "path": "artifacts/document-compatibility/runs/d80938d9a2b545699375f39b7e96dc00/mcp/fractional-schema-version/rejected.axiom",
+      "bytes": 2080,
+      "sha256": "9cb7c29216948651a448be9109e8589341bb9e8f637370d7f6cf4880a12a4523"
+    },
+    {
+      "path": "artifacts/document-compatibility/runs/d80938d9a2b545699375f39b7e96dc00/mcp/future-changed-block-shape/original.axiom",
+      "bytes": 1864,
+      "sha256": "073eaa0f86fc8d3ad1e7dcf61e2ba34263e2c274d1e5c363b8cc747fcc10a9d2"
+    },
+    {
+      "path": "artifacts/document-compatibility/runs/d80938d9a2b545699375f39b7e96dc00/mcp/future-changed-block-shape/rejected.axiom",
+      "bytes": 368,
+      "sha256": "fe60d16fc08aea8b58b9687328014892d00eb49abaabb820af50955cd1e4a743"
+    },
+    {
+      "path": "artifacts/document-compatibility/runs/d80938d9a2b545699375f39b7e96dc00/mcp/future-existing-destination/original.axiom",
+      "bytes": 1864,
+      "sha256": "073eaa0f86fc8d3ad1e7dcf61e2ba34263e2c274d1e5c363b8cc747fcc10a9d2"
+    },
+    {
+      "path": "artifacts/document-compatibility/runs/d80938d9a2b545699375f39b7e96dc00/mcp/future-existing-destination/rejected.axiom",
+      "bytes": 93,
+      "sha256": "56f17f385a170baec5dd7cc11950c7cbfc39edfe5f730f0b0fdf60021d771d1d"
+    },
+    {
+      "path": "artifacts/document-compatibility/runs/d80938d9a2b545699375f39b7e96dc00/mcp/future-existing-destination/rejected.axiom.lock",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "artifacts/document-compatibility/runs/d80938d9a2b545699375f39b7e96dc00/mcp/future-minimal-import/original.axiom",
+      "bytes": 1864,
+      "sha256": "073eaa0f86fc8d3ad1e7dcf61e2ba34263e2c274d1e5c363b8cc747fcc10a9d2"
+    },
+    {
+      "path": "artifacts/document-compatibility/runs/d80938d9a2b545699375f39b7e96dc00/mcp/future-minimal-import/rejected.axiom",
+      "bytes": 93,
+      "sha256": "56f17f385a170baec5dd7cc11950c7cbfc39edfe5f730f0b0fdf60021d771d1d"
+    },
+    {
+      "path": "artifacts/document-compatibility/runs/d80938d9a2b545699375f39b7e96dc00/mcp/future-minimal-inline/original.axiom",
+      "bytes": 1864,
+      "sha256": "073eaa0f86fc8d3ad1e7dcf61e2ba34263e2c274d1e5c363b8cc747fcc10a9d2"
+    },
+    {
+      "path": "artifacts/document-compatibility/runs/d80938d9a2b545699375f39b7e96dc00/mcp/future-minimal-inline/rejected.axiom",
+      "bytes": 93,
+      "sha256": "56f17f385a170baec5dd7cc11950c7cbfc39edfe5f730f0b0fdf60021d771d1d"
+    },
+    {
+      "path": "artifacts/document-compatibility/runs/d80938d9a2b545699375f39b7e96dc00/mcp/future-minimal-open/original.axiom",
+      "bytes": 1864,
+      "sha256": "073eaa0f86fc8d3ad1e7dcf61e2ba34263e2c274d1e5c363b8cc747fcc10a9d2"
+    },
+    {
+      "path": "artifacts/document-compatibility/runs/d80938d9a2b545699375f39b7e96dc00/mcp/future-minimal-open/rejected.axiom",
+      "bytes": 93,
+      "sha256": "56f17f385a170baec5dd7cc11950c7cbfc39edfe5f730f0b0fdf60021d771d1d"
+    },
+    {
+      "path": "artifacts/document-compatibility/runs/d80938d9a2b545699375f39b7e96dc00/mcp/future-minimal-save-new/original.axiom",
+      "bytes": 1864,
+      "sha256": "073eaa0f86fc8d3ad1e7dcf61e2ba34263e2c274d1e5c363b8cc747fcc10a9d2"
+    },
+    {
+      "path": "artifacts/document-compatibility/runs/d80938d9a2b545699375f39b7e96dc00/mcp/future-minimal-save-new/rejected.axiom",
+      "bytes": 93,
+      "sha256": "56f17f385a170baec5dd7cc11950c7cbfc39edfe5f730f0b0fdf60021d771d1d"
+    },
+    {
+      "path": "artifacts/document-compatibility/runs/d80938d9a2b545699375f39b7e96dc00/mcp/historical-json-roundtrip/export.json",
+      "bytes": 1929,
+      "sha256": "42ec2c289b887cb2cbd071bf5abd72f7ab81a2f3870fde94a83df2a67d9f9ac7"
+    },
+    {
+      "path": "artifacts/document-compatibility/runs/d80938d9a2b545699375f39b7e96dc00/mcp/historical-json-roundtrip/original.axiom",
+      "bytes": 1864,
+      "sha256": "073eaa0f86fc8d3ad1e7dcf61e2ba34263e2c274d1e5c363b8cc747fcc10a9d2"
+    },
+    {
+      "path": "artifacts/document-compatibility/runs/d80938d9a2b545699375f39b7e96dc00/mcp/historical-markdown-roundtrip/export.markdown",
+      "bytes": 2273,
+      "sha256": "af7cc88fd5649cbe562a8088f0ed3f72e667d4600be965919869c47a03092841"
+    },
+    {
+      "path": "artifacts/document-compatibility/runs/d80938d9a2b545699375f39b7e96dc00/mcp/historical-markdown-roundtrip/original.axiom",
+      "bytes": 1864,
+      "sha256": "073eaa0f86fc8d3ad1e7dcf61e2ba34263e2c274d1e5c363b8cc747fcc10a9d2"
+    },
+    {
+      "path": "artifacts/document-compatibility/runs/d80938d9a2b545699375f39b7e96dc00/mcp/historical-open/original.axiom",
+      "bytes": 1864,
+      "sha256": "073eaa0f86fc8d3ad1e7dcf61e2ba34263e2c274d1e5c363b8cc747fcc10a9d2"
+    },
+    {
+      "path": "artifacts/document-compatibility/runs/d80938d9a2b545699375f39b7e96dc00/mcp/historical-save-copy/original.axiom",
+      "bytes": 1864,
+      "sha256": "073eaa0f86fc8d3ad1e7dcf61e2ba34263e2c274d1e5c363b8cc747fcc10a9d2"
+    },
+    {
+      "path": "artifacts/document-compatibility/runs/d80938d9a2b545699375f39b7e96dc00/mcp/historical-save-copy/saved-copy.axiom",
+      "bytes": 1929,
+      "sha256": "121e05321910b8ff11c1dfba1e1a1103de11b8ba729118e67e066a9d0419d687"
+    },
+    {
+      "path": "artifacts/document-compatibility/runs/d80938d9a2b545699375f39b7e96dc00/mcp/historical-save-copy/saved-copy.axiom.lock",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "artifacts/document-compatibility/runs/d80938d9a2b545699375f39b7e96dc00/mcp/missing-schema-version/original.axiom",
+      "bytes": 1864,
+      "sha256": "073eaa0f86fc8d3ad1e7dcf61e2ba34263e2c274d1e5c363b8cc747fcc10a9d2"
+    },
+    {
+      "path": "artifacts/document-compatibility/runs/d80938d9a2b545699375f39b7e96dc00/mcp/missing-schema-version/rejected.axiom",
+      "bytes": 2055,
+      "sha256": "b9ec561fbe8038b62bce9b64084e5766ac121d513cd59f4444bf36939de16ef4"
+    },
+    {
+      "path": "artifacts/document-compatibility/runs/d80938d9a2b545699375f39b7e96dc00/mcp/null-schema-version/original.axiom",
+      "bytes": 1864,
+      "sha256": "073eaa0f86fc8d3ad1e7dcf61e2ba34263e2c274d1e5c363b8cc747fcc10a9d2"
+    },
+    {
+      "path": "artifacts/document-compatibility/runs/d80938d9a2b545699375f39b7e96dc00/mcp/null-schema-version/rejected.axiom",
+      "bytes": 2081,
+      "sha256": "bd3e7ea35908098672558f656a8cd8b7c37741311279dbb6f21d20cd05f6f9cd"
+    },
+    {
+      "path": "artifacts/document-compatibility/runs/d80938d9a2b545699375f39b7e96dc00/mcp/string-schema-version/original.axiom",
+      "bytes": 1864,
+      "sha256": "073eaa0f86fc8d3ad1e7dcf61e2ba34263e2c274d1e5c363b8cc747fcc10a9d2"
+    },
+    {
+      "path": "artifacts/document-compatibility/runs/d80938d9a2b545699375f39b7e96dc00/mcp/string-schema-version/rejected.axiom",
+      "bytes": 2080,
+      "sha256": "d89b1b5b8ffd664537dce63b109a3093cd3fb53abffffd7cd5a1a3b31276d798"
+    },
+    {
+      "path": "artifacts/document-compatibility/runs/d80938d9a2b545699375f39b7e96dc00/mcp/unsupported-negative-version/original.axiom",
+      "bytes": 1864,
+      "sha256": "073eaa0f86fc8d3ad1e7dcf61e2ba34263e2c274d1e5c363b8cc747fcc10a9d2"
+    },
+    {
+      "path": "artifacts/document-compatibility/runs/d80938d9a2b545699375f39b7e96dc00/mcp/unsupported-negative-version/rejected.axiom",
+      "bytes": 94,
+      "sha256": "7d5c53f15bd421c8421c4b6d2af43366fa6f9f6b3bcfca49e0cadbe0c3712672"
+    },
+    {
+      "path": "artifacts/document-compatibility/runs/d80938d9a2b545699375f39b7e96dc00/mcp/unsupported-zero-version/original.axiom",
+      "bytes": 1864,
+      "sha256": "073eaa0f86fc8d3ad1e7dcf61e2ba34263e2c274d1e5c363b8cc747fcc10a9d2"
+    },
+    {
+      "path": "artifacts/document-compatibility/runs/d80938d9a2b545699375f39b7e96dc00/mcp/unsupported-zero-version/rejected.axiom",
+      "bytes": 93,
+      "sha256": "18858824b5c1ab65cc172e8617e10e844bdb8cee6ed7081d9c7915b2fe6c982f"
+    },
+    {
+      "path": "logs/document-compat67-before.json",
+      "bytes": 217374,
+      "sha256": "83070cc6f04bac93fe94f7d951b1b8446ef04a19837e296e877f0dce40fcee74"
+    },
+    {
+      "path": "logs/document-compat67-scoped-before.json",
+      "bytes": 277625,
+      "sha256": "cd7e36eb5265fcbeae9bd5f47299d83d1b41a168a18b1d0598ed3c96a8874099"
+    },
+    {
+      "path": "logs/compat67-intermediate.json",
+      "bytes": 283712,
+      "sha256": "699e229f5e0a7697d9136aa8eccffa463b85479c95968b09b581a1e30df440b9"
+    },
+    {
+      "path": "logs/compat67-intermediate.xml.orig",
+      "bytes": 9666,
+      "sha256": "75c782342c64f4b03441e41df10e8c3809276da72954e646dab3451790cd063e"
+    },
+    {
+      "path": "logs/documentCompatibility67-first.log",
+      "bytes": 14534,
+      "sha256": "4782c009d13b0134272aa090a3a87e73079de7684f7a6b986e49b793b4d6e8aa"
+    },
+    {
+      "path": "logs/documentHeader67-first.log",
+      "bytes": 7522,
+      "sha256": "2a918cf29730a7a23641ee5cc4fa3068c1dd0cfd64722ab1b40128f916502338"
+    },
+    {
+      "path": "logs/ReferenceResults.json",
+      "bytes": 283311,
+      "sha256": "c9976fe71da61fdb6813a100299631782f8e2150cc2237d5dfa173194fbb2fa8"
+    },
+    {
+      "path": "artifacts/documentHeader67.xml",
+      "bytes": 9632,
+      "sha256": "e08b190b9a5bf2f2408cdc10b239f67bd8b9d15302a6deb6d756092e292fc0f1"
+    },
+    {
+      "path": "artifacts/documentHeader67-swift-testing.xml",
+      "bytes": 311,
+      "sha256": "cb926950d48e2f47491e14bf68b6248e8ddf9f594ce835f84b262cafc4cac0c7"
+    },
+    {
+      "path": "artifacts/document-compatibility/ReferenceResults.json",
+      "bytes": 283711,
+      "sha256": "116c35c71587d36de9ddaf5507108651ca9cbcf23b9eeda2da728a7ca69ab9d1"
+    },
+    {
+      "path": "artifacts/file-management/ReferenceResults.json",
+      "bytes": 875199,
+      "sha256": "c5203994bd65b2863e2bc11a859eba6e41b3c5540c19297c7faf6c38abc137c6"
+    },
+    {
+      "path": "artifacts/format-roundtrip/ReferenceResults.json",
+      "bytes": 2426726,
+      "sha256": "ed1918bae0fcc26f1f508cd1d1701e9bd6f7e3c118893fe5018c6686febd3634"
+    },
+    {
+      "path": "artifacts/statistical-persistence/ReferenceResults.json",
+      "bytes": 491451,
+      "sha256": "2087c8a662a6e7180902c51490c97a6763da6bc94f31613969bcd5fdef492c5e"
+    },
+    {
+      "path": "artifacts/offline-library/ReferenceResults.json",
+      "bytes": 951055,
+      "sha256": "3bf9084e8b60ed3dcfa0f1962134c0806ceb47edacb15cfc113f5b7353176a66"
+    },
+    {
+      "path": "artifacts/formula-context/FunctionContextReferenceResults.json",
+      "bytes": 1946668,
+      "sha256": "c386c322fdcb8b8d8136f93f05c204f9a88ed6f91d9d72259ef2bfe9b3622252"
+    }
+  ],
+  "archive": {
+    "path": "Docs/Evidence/Cloud-DocumentHeaders67.zip",
+    "sha256": "b814b43f8f384a4891b6c99c926c6ae00ab894695457291b8fadc602d49de751",
+    "bytes": 583091
+  }
+}

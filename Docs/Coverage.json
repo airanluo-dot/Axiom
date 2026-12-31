@@ -7810,6 +7810,12 @@
           "referenceResults": "Docs/Evidence/Build52-ReferenceResults.json",
           "sourceFingerprint": "d866597f98b300131bd1f17e297737d7f63631b2447ba4cad3282844d1316cf0",
           "scope": "Shared codec and inline workspace inputs reject unknown fields at every published structured object using the actual bundled schema. Existing version/type/value precedence, known null, open variables and complete editable roundtrips pass. This is a field-shape check, not a full JSON Schema validator or native acceptance."
+        },
+        {
+          "build": 67,
+          "sourceFingerprint": "24c572da35be51391130df8757735b6e0f9855e746336ab43870bc571a84f05f",
+          "record": "Docs/Evidence/Cloud-DocumentHeaders67.json",
+          "scope": "Reject unsupported schema numbers before decoding changed bodies. Keep type, unknown field and mathematical validation under the known version."
         }
       ]
     },
@@ -7827,6 +7833,12 @@
           "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52771129046",
           "testSource": "Tests/AxiomDocumentTests/DocumentTests.swift",
           "scope": "Selected portable regression cases; not full functional or native acceptance"
+        },
+        {
+          "build": 67,
+          "sourceFingerprint": "24c572da35be51391130df8757735b6e0f9855e746336ab43870bc571a84f05f",
+          "record": "Docs/Evidence/Cloud-DocumentHeaders67.json",
+          "scope": "Unknown payloads, unchanged files and existing destinations retain their bytes."
         }
       ]
     },
@@ -7972,9 +7984,24 @@
       "module": "AxiomDocument",
       "source": "Docs/ProductRequirements.md",
       "implementation": "partial",
-      "automatedVerification": "not_run",
+      "automatedVerification": "partial_pass",
       "acceptance": "pending",
-      "evidence": []
+      "evidence": [
+        {
+          "sourceCommit": "c27ac2abd5624a391b06a76fbe9fcb4b0920bfcb",
+          "sourceFingerprint": "7e4c8ee93d6e2f367ef54618bb2298c45f72af74195eb0675f0d297ef783a58f",
+          "build": 66,
+          "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52952220961",
+          "record": "Docs/Evidence/DocumentCompatibility-Before.json",
+          "scope": "Original committed schema-1 document preserved. Fixed 18 current/future header cases per real helper: 10/18 each. Eight unsupported versions are misreported as current-format missing data/type errors; rejected bytes remain intact. This is not a cross-schema migration or native acceptance."
+        },
+        {
+          "build": 67,
+          "sourceFingerprint": "24c572da35be51391130df8757735b6e0f9855e746336ab43870bc571a84f05f",
+          "record": "Docs/Evidence/Cloud-DocumentHeaders67.json",
+          "scope": "Original earliest workspace, explicit copy and cross-protocol JSON and Markdown reopens. No invented schema 0 migration."
+        }
+      ]
     },
     {
       "id": "FILES-012",
@@ -9662,10 +9689,10 @@
     "build": 67,
     "branch": "codex/cloud-computation-20261231",
     "restoredCommit": "1d0745ae81c70933db1561661dfa92bdc8ed5745",
-    "implementationParent": "049ab94f9c2950781a22c0abbc5633a1ec13fa77",
+    "implementationParent": "7b756bb29c7280e554385dcab06efaf63e38dab8",
     "continuation": "Docs/DevelopmentProgress.md",
     "verificationRecord": "Docs/Build66Integration.json",
-    "validation": "Integrated the revision-checked file organization branch. Results advanced from 6/36 to 36/36 per helper. Additional negative cases found that creating a directory, moving and copying each followed a dangling destination. All three now reject the existing name, with unchanged directory contents verified separately per helper. Source aliases and root checks remain in force. Completed 63 XCTest, one Swift Testing, file listing, offline guide and protocol checks on Linux. Trash was explicitly unavailable and no source was removed.",
+    "validation": "Verified a byte-identical 1,864-byte original schema-1 workspace from cf7055b. The in-root baseline passed 10/18 per protocol. A first correction passed 17, with a nonintegral header still lacking a distinct error. Version-first decoding now passes 18/18 per helper under two separate authorized temporary roots. Sixty XCTest, one Swift Testing, file operations, format, statistical, guide and expression-context checks passed. Unsupported layouts are rejected without rewriting. No real format older than schema 1 was available for a cross-schema migration.",
     "ciStatus": "This local source has no Mac or physical acceptance yet. Read the latest source-specific links in Docs/DevelopmentProgress.md.",
     "sourceIdentity": "Actual sourceCommit and sourceFingerprint are recorded by the executing CI tools; neither is invented before the integration commit.",
     "releaseStatus": "Blocked; all 358 original requirements remain pending final acceptance.",
@@ -9790,8 +9817,8 @@
       "geometryHistoricalRun": "https://github.com/airanluo-dot/Axiom/actions/runs/52938364155",
       "autosaveControlResults": "Docs/Evidence/Cloud-AutosaveControls65.json"
     },
-    "sourceFingerprint": "67391bc59fd080fa5789fe0ad7b7bc92d3fdaa8c7b2f6e254705ee1a2f59b563",
-    "moduleReferenceResults": "Docs/Evidence/Cloud-FileOperations67.json",
+    "sourceFingerprint": "24c572da35be51391130df8757735b6e0f9855e746336ab43870bc571a84f05f",
+    "moduleReferenceResults": "Docs/Evidence/Cloud-DocumentHeaders67.json",
     "previousCI": "https://github.com/airanluo-dot/Axiom/actions/runs/52945996033",
     "previousCIResults": "Docs/Evidence/Cloud-Native-d47f6f6.json",
     "parallelNativeStatistics": {

@@ -1,5 +1,15 @@
 # Axiom development continuation
 
+## DocumentHeaders67 on `codex/cloud-computation-20261231`, build 67
+
+Parent `7b756bb29c7280e554385dcab06efaf63e38dab8`. The source fingerprint is
+`24c572da35be51391130df8757735b6e0f9855e746336ab43870bc571a84f05f`. [Results and commands](Evidence/Cloud-DocumentHeaders67.json)
+and [raw outputs](Evidence/Cloud-DocumentHeaders67.zip) are from Linux before the push.
+
+Verified a byte-identical 1,864-byte original schema-1 workspace from cf7055b. The in-root baseline passed 10/18 per protocol. A first correction passed 17, with a nonintegral header still lacking a distinct error. Version-first decoding now passes 18/18 per helper under two separate authorized temporary roots. Sixty XCTest, one Swift Testing, file operations, format, statistical, guide and expression-context checks passed. Unsupported layouts are rejected without rewriting. No real format older than schema 1 was available for a cross-schema migration.
+
+The [original remote baseline](https://github.com/airanluo-dot/Axiom/actions/runs/52952220961) and the corrected local checks are separate. Run python3 script/test_document_compatibility_reference.py after rebuilding helpers and repeat native open, conflict and save on a real Mac. The running Build 67 PR predates these additional changes.
+
 ## FileOperations67 on `codex/cloud-computation-20261231`, build 67
 
 Parent `049ab94f9c2950781a22c0abbc5633a1ec13fa77`. The source fingerprint is
@@ -72,7 +82,7 @@ Verify the actual native graph options and installable app in the next full run.
 
 ## Historical document compatibility baseline
 
-Branch `codex/document-compatibility-20261231`, parent `016a33a5b71317aa28164c41b10bc862611753a9`. Saved an actual original schema-1 document by its existing Git blob and 18 fixed real-helper compatibility cases before changing product decoding. Future/invalid headers are explicitly synthetic diagnostic inputs. Source is unchanged at this checkpoint; actual baseline outcomes are pending. See [scope and exact historical provenance](DocumentCompatibility.md). Original 358 requirements remain mandatory and unaccepted.
+Branch `codex/document-compatibility-20261231`, parent `016a33a5b71317aa28164c41b10bc862611753a9`. Saved an actual original schema-1 document by its existing Git blob and 18 fixed real-helper compatibility cases before changing product decoding. Future/invalid headers are explicitly synthetic diagnostic inputs. Source is unchanged. Actual run [52952220961](https://github.com/airanluo-dot/Axiom/actions/runs/52952220961) passed 35 selected XCTest methods but only 10/18 fixed cases per helper: eight unsupported-version inputs are misreported as missing data/current-format type errors. Historical source bytes and all rejected files remain intact. Complete raw receipts and job output are preserved under `Docs/Evidence/DocumentCompatibility-Before*`. See [scope and exact historical provenance](DocumentCompatibility.md). Original 358 requirements remain mandatory and unaccepted.
 
 ## BinEdges66 on `codex/cloud-computation-20261231`, build 66
 
