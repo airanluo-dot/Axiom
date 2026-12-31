@@ -59,4 +59,18 @@ final class LengthConstraintBoundaryTests: XCTestCase {
         XCTAssertEqual(result.residuals, try result.document.constraintResiduals())
         XCTAssertEqual(result.document.nodes.last, document.nodes.last)
     }
+
+    func testInvalidExternalCircleCannotBecomeAValidLengthBySquaring() throws {
+        let geometry = GeometryDocument(nodes: [
+            point("a", 1, 0), point("o", 0, 0),
+            .init(id: "c", construction: .circleRadius(center: "o", radius: 1))
+        ], constraints: [.pointOnCircle(point: "a", circle: "c")])
+        for radius in [-1.0, Double.infinity, Double.nan] {
+            var scene = try geometry.evaluate()
+            guard case .circle(var circle)? = scene["c"] else { return XCTFail("Missing source circle") }
+            circle.radius = radius
+            scene["c"] = .circle(circle)
+            XCTAssertThrowsError(try geometry.constraintResiduals { _ in scene })
+        }
+    }
 }

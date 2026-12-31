@@ -1,0 +1,87 @@
+{
+  "schemaVersion": 1,
+  "recordedUTC": "2026-12-31T08:37:07.108133+00:00",
+  "version": {
+    "major": 0,
+    "minor": 1,
+    "patch": 0,
+    "prerelease": [
+      "beta",
+      "1"
+    ],
+    "build": 65,
+    "product": "Axiom",
+    "marketing": "0.1.0",
+    "semver": "0.1.0-beta.1",
+    "tag": "v0.1.0-beta.1",
+    "title": "Axiom 0.1.0 Beta 1",
+    "channel": "beta"
+  },
+  "branch": "codex/cloud-computation-20261231",
+  "parentCommit": "f5aee34b8e02910be4ed77c8fd12bf1d1450359f",
+  "sourceFingerprint": "0781d3573846c80b953fa1b034690bf54f209fcbe86768a6a54029b5bc8eaba5",
+  "platform": "Linux x86_64",
+  "swift": "Swift version 6.2 (swift-6.2-RELEASE)\nTarget: x86_64-unknown-linux-gnu",
+  "commands": [
+    "swift test --parallel --filter 'GeometryConstraintResidualRangeTests|LengthConstraintBoundaryTests|GeometryTests|GeometryMeasurement|GeometryBinding|GeometryProof' --xunit-output artifacts/constraint-integration.xml",
+    "swift build --product axiom",
+    "swift build --product axiom-mcp",
+    "python3 script/test_geometry_constraint_residual_reference.py",
+    "python3 script/test_geometry_measurement_reference.py",
+    "python3 script/test_planar_geometry_reference.py",
+    "python3 script/test_rational_projection_native.py"
+  ],
+  "summary": "Merged 57edf7b with its real failure receipts and explicit rejection of an invalid external circle. The rationalized difference uses the integrated GMP/MPFR primitive, including an exact tie decision on the original tolerance. All 114 selected XCTest, 17 residual, 20 range, 152 planar, 61 projection and 99 native length checks passed on Linux.",
+  "details": {
+    "merged": "57edf7bed87f7a045921615b48416995621b83ec",
+    "earlierOriginalFailures": "Docs/Evidence/GeometryResidual-Baseline/"
+  },
+  "nativeUIExecuted": false,
+  "releaseAcceptance": "pending",
+  "requirements": {
+    "GEO-005": "Negative and nonfinite circle radii supplied by external evaluations fail before projection.",
+    "GEO-036": "Recovered the independent baseline, retained the 17 original inputs and their actual returned-document checks."
+  },
+  "files": [
+    {
+      "path": "artifacts/constraint-integration.xml",
+      "bytes": 18690,
+      "sha256": "7d410c5508f58518e101c090013904d1e40eeb3def6f27312f2d4d807fea1d63"
+    },
+    {
+      "path": "artifacts/geometry-measurement/ResidualReferenceResults.json",
+      "bytes": 160574,
+      "sha256": "70f1af8b7cd35acef0db2e1704564c0b12d124f21db237c54f70bbbf30431cbb"
+    },
+    {
+      "path": "artifacts/geometry-measurement/ReferenceResults.json",
+      "bytes": 74425,
+      "sha256": "e8057db467f90c0f8a52e58d45b03415d9c2502dd69237d9e6a53682709d8789"
+    },
+    {
+      "path": "artifacts/planar-geometry/ReferenceResults.json",
+      "bytes": 623343,
+      "sha256": "938fde0309a27f789a3d90f7a7c733bee16941b3b96808abab62c676cb58765b"
+    },
+    {
+      "path": "artifacts/rational-projection-native/Results.json",
+      "bytes": 113007,
+      "sha256": "6780cc58d802894be7d8cd85020f58d921936a00469a351de1d47406df5b4c44"
+    },
+    {
+      "path": "logs/constraint-integration-first.log",
+      "bytes": 15511,
+      "sha256": "e35e1b8abd35197892759af48fd7d4168e7524b6dbac46d9e65434cf6c1ff20b"
+    },
+    {
+      "path": "Docs/Evidence/GeometryResidual-Baseline/Summary.json",
+      "bytes": 2873,
+      "sha256": "627c66afb39896e2a207b1cbe567b555640776130e3a4123358c9b9012e67ef7"
+    }
+  ],
+  "archive": {
+    "path": "Docs/Evidence/Cloud-LengthSourceMerge.zip",
+    "sha256": "d251b68ce9200c31fc78a7bacdbeedab992ed3ebc0b62eb8bd715da0ab33fd41",
+    "bytes": 68136
+  }
+}

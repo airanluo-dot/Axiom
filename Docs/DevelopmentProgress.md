@@ -1,5 +1,16 @@
 # Axiom development continuation
 
+## LengthSourceMerge on `codex/cloud-computation-20261231`, build 65
+
+Parent `f5aee34b8e02910be4ed77c8fd12bf1d1450359f`. The source fingerprint is
+`0781d3573846c80b953fa1b034690bf54f209fcbe86768a6a54029b5bc8eaba5`. [Results and commands](Evidence/Cloud-LengthSourceMerge.json)
+and [raw outputs](Evidence/Cloud-LengthSourceMerge.zip) are from Linux before the push.
+
+Merged 57edf7b with its real failure receipts and explicit rejection of an invalid external circle. The rationalized difference uses the integrated GMP/MPFR primitive, including an exact tie decision on the original tolerance. All 114 selected XCTest, 17 residual, 20 range, 152 planar, 61 projection and 99 native length checks passed on Linux.
+
+Next integrate 8a1b2fb and its additional probe regression, then repeat the
+native Mac workflow. The source-specific original files remain unchanged.
+
 ## LengthResiduals on `codex/cloud-computation-20261231`, build 65
 
 Parent `bcd082f1361b8c2b38900d9121bef90331404c96`. The source fingerprint is

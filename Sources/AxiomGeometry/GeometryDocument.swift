@@ -314,6 +314,9 @@ public struct GeometryDocument: Codable, Equatable, Sendable {
             case .pointOnLine(let id, let source): residuals.append(try line(source).signedDistance(to: point(id)))
             case .pointOnCircle(let id, let source):
                 guard case .circle(let circle)? = scene[source] else { throw GeometryError.wrongType(source) }
+                guard circle.radius.isFinite, circle.radius >= 0 else {
+                    throw GeometryError.invalid("A circle constraint needs a nonnegative finite radius.")
+                }
                 if let center = circles[source]?.center { try observe(id, center) }
                 if let through = circles[source]?.through {
                     // A constructed radius is the original segment. Its
