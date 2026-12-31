@@ -38,8 +38,8 @@ are not changed.
 
 ## Required actual verification
 
-`.github/workflows/component-release.yml` uses the existing Swift 6.2 Ubuntu
-container, pinned Actions, native dependency lock and cache. Before Swift it
+`.github/workflows/component-release.yml` uses the original Swift 6.2.0 Ubuntu
+container pinned to its amd64 manifest digest, pinned Actions, native dependency lock and cache. Before Swift it
 runs `python3 script/build_native_math.py --check` and
 `python3 script/verify_swiftmath.py`. It then builds both actual products:
 
@@ -73,3 +73,26 @@ Raw logs, XML and protocol transcripts are retained in
 success is claimed here. This focused check does not execute macOS, physical
 acceptance or the complete release gate. All 358 original acceptance items
 remain subject to the full product requirements.
+
+## First CI attempt: mutable image tag rejected
+
+Run [52979712996](https://github.com/airanluo-dot/Axiom/actions/runs/52979712996),
+job [164035603312](https://github.com/airanluo-dot/Axiom/actions/runs/52979712996/job/164035603312),
+used source `4db801168baa949c0b747b573d430ed90d16fd3e`. The existing
+`swift:6.2-noble` tag supplied Swift **6.2.4**, and the unchanged strict
+toolchain identity check failed. Dependencies, both product builds, XCTest
+and all protocol checks were skipped; this is zero executed product tests,
+not a second observation of the optimizer defect. The original job log and
+failure receipt are retained under
+`Docs/Evidence/ComponentReleaseOptimizer-ToolchainMismatch/`.
+
+The follow-up fixes the environment identity only, using
+`swift:6.2.0-noble@sha256:ff6b4a90306fb98099c55f0e89cb913a705924e8f51a322758122f113be02e4c`.
+The [official historical tag declaration](https://github.com/docker-library/official-images/blob/7c271fc25570acca0e9609a5a4e40afe4bdd4931/library/swift),
+[amd64 image receipt](https://github.com/docker-library/repo-info/blob/9aedd7a873e59d856fd6f9545ce4839dcce684d1/repos/swift/remote/6.2.0-noble.md)
+and [Swift Dockerfile](https://github.com/swiftlang/swift-docker/blob/a2edace54d7f529917ec0c67a226655da7147586/6.2/ubuntu/24.04/Dockerfile)
+identify the original `swift-6.2-RELEASE` distribution on Ubuntu 24.04.
+The exact runtime check remains required; no compiler upgrade is used to
+claim the source fix. Source identity is now written before that check so
+a future mismatch still retains the observed toolchain. No product,
+test, fixture, tolerance or optimizer setting changed in this follow-up.

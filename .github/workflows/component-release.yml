@@ -14,7 +14,7 @@ concurrency:
 jobs:
   component-release:
     runs-on: ubuntu-24.04
-    container: swift:6.2-noble
+    container: swift:6.2.0-noble@sha256:ff6b4a90306fb98099c55f0e89cb913a705924e8f51a322758122f113be02e4c
     timeout-minutes: 45
     env:
       AXIOM_COMPONENT_RELEASE_BASE: 0db7e9fb33459536316d4bfac8832db8e9a983ea
@@ -59,8 +59,6 @@ jobs:
                   raise SystemExit('Original fixed input changed: ' + path)
               inputs[path] = {'gitBlob': current, 'sha256': hashlib.sha256(pathlib.Path(path).read_bytes()).hexdigest()}
           swift = subprocess.run(['swift', '--version'], check=True, text=True, capture_output=True).stdout
-          if 'swift-6.2-RELEASE' not in swift:
-              raise SystemExit('Expected the original Swift 6.2 Release toolchain: ' + swift)
           record = dict(sourceCommit=source, baseSource=base, sourceFingerprint=source_fingerprint(),
                         productDifferencesFromBase=paths, retainedInputs=inputs,
                         worktreeChanges=git_metadata('status', '--porcelain').splitlines(),
@@ -68,6 +66,8 @@ jobs:
                         buildConfiguration='release', nativeExecuted=False)
           pathlib.Path('artifacts/component-release/SourceIdentity.json').write_text(json.dumps(record, indent=2)+'\n')
           print(json.dumps(record))
+          if 'swift-6.2-RELEASE' not in swift:
+              raise SystemExit('Expected the original Swift 6.2 Release toolchain: ' + swift)
           if record['worktreeChanges']:
               raise SystemExit('Actual source worktree is not clean')
           PY
