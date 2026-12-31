@@ -105,4 +105,28 @@ final class GeometryBinary64BridgeTests: XCTestCase {
     func testStoredOrdinaryLineRemainsApproximateAfterReopening() throws {
         try checkStoredLine(.init(x: 3, y: 0), .init(x: 0, y: 3))
     }
+
+    func testInlineGeometryFailureKeepsStableContextAcrossRequests() throws {
+        let geometry = GeometryDocument(nodes: [
+            GeometryNode(id: "a", construction: .freePoint(.init(x: 0, y: 0))),
+            GeometryNode(id: "b", construction: .freePoint(.init(x: Double.leastNonzeroMagnitude, y: 0))),
+            GeometryNode(id: "s", construction: .segment(from: "a", to: "b")),
+            GeometryNode(id: "g", construction: .pointOnSegment(segment: "s", parameter: 0.5))
+        ])
+        var diagnostics: [String] = []
+        for _ in 0..<2 {
+            do {
+                _ = try AutomationService().execute(.init(operation: "geometry", arguments: [
+                    "op": .string("evaluate"), "geometry": .from(geometry)
+                ]))
+                XCTFail("An unrepresentable nonzero point must not succeed")
+            } catch {
+                diagnostics.append(error.localizedDescription)
+                XCTAssertTrue(error.localizedDescription.contains("outside binary64 range"))
+                XCTAssertTrue(error.localizedDescription.contains("g:"))
+            }
+        }
+        XCTAssertEqual(diagnostics.count, 2)
+        XCTAssertEqual(diagnostics.first, diagnostics.last)
+    }
 }

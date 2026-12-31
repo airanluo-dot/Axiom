@@ -11,8 +11,23 @@ enum GeometryMath {
     static func line(_ first: MathPoint, _ second: MathPoint) throws -> MathGeometryObject {
         let a = try first.coordinates.map(SpatialMath.rational), b = try second.coordinates.map(SpatialMath.rational)
         guard first.dimension == 2, second.dimension == 2 else { throw MathError.dimensionMismatch("A planar line requires two-dimensional points") }
-        let coefficients = [a[1] - b[1], b[0] - a[0], a[0] * b[1] - a[1] * b[0]]
-        return try MathGeometryObject(kind: .line, parameters: coefficients.map { try SpatialMath.value($0, exact: first.isExact && second.isExact) })
+        var coefficients = [a[1] - b[1], b[0] - a[0], a[0] * b[1] - a[1] * b[0]]
+        let exact = first.isExact && second.isExact
+        if !exact {
+            // The homogeneous scale is arbitrary. A large determinant or
+            // tiny product is not itself an unrepresentable line. Retain
+            // every supplied bit while choosing a usable normal scale.
+            let least = try Rational(exactBinary64: Double.leastNonzeroMagnitude)
+            let greatest = try Rational(exactBinary64: Double.greatestFiniteMagnitude)
+            func magnitude(_ value: Rational) -> Rational { value < 0 ? -value : value }
+            for value in coefficients { _ = try checked(.exact(value)) }
+            if coefficients.contains(where: { !$0.isZero && (magnitude($0) < least || magnitude($0) > greatest) }) {
+                let scale = max(magnitude(coefficients[0]), magnitude(coefficients[1]))
+                guard !scale.isZero else { throw MathError.domain("A line requires two distinct points") }
+                coefficients = try coefficients.map { try $0.divided(by: scale) }
+            }
+        }
+        return try MathGeometryObject(kind: .line, parameters: coefficients.map { try SpatialMath.value($0, exact: exact) })
     }
     static func supportingLine(_ value: MathValue) throws -> MathGeometryObject {
         if let object = value.geometryValue {

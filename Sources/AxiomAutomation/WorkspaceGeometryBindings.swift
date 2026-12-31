@@ -31,7 +31,7 @@ public enum WorkspaceGeometryEvaluator {
         if let index = workspace.blocks.firstIndex(where: { $0.id == id }) {
             guard workspace.blocks[index].kind == .geometry else { throw AutomationError.invalidArgument("The supplied block ID is not a geometry block") }
             workspace.blocks[index].source = source; workspace.blocks[index].enabled = true
-        } else { workspace.blocks.append(MathBlock(id: id, kind: .geometry, source: source)) }
+        } else { workspace.blocks.append(MathBlock(id: id, kind: .geometry, title: "Inline", source: source)) }
         return try evaluate(blockID: id, in: workspace, mathModules: mathModules)
     }
     public static func residuals(_ geometry: GeometryDocument, in document: WorkspaceDocument = .init(), blockID: UUID? = nil,
