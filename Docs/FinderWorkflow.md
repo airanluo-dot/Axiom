@@ -91,3 +91,11 @@ python3 script/test_coverage_gate.py
 每个阶段现在先向即将截图或双击的同一候选元素发送真实单击，再执行原严格 Copy 检查。三个原阶段仍为 `revealed`、`before-double-click`、`reopened-document`。URI 不匹配时沿既有路径在读取候选文件内容前失败，不存储无关 URI，不截图或打开该文件。双击前再比较该实际元素和刚核对对象的标识、名称及 frame；原复制后的文件身份、字节、时间顺序和原 35 个检查要求均保留。
 
 新增两个 Python 控制分别拒绝“正确 URI 配上另一窗口同名点击元素”和“先 Copy、后选择点击目标”的记录。这些是内存诊断验证器控制；真正单击、Copy 与双击的系统行为仍须统一 Mac 测试，不能凭新增字段存在宣称原生通过。
+
+## 点击绑定修正后的实际 Linux 结果
+
+最终代码 `3a32d82eea3cacac756150c7e1b5911eb3a7640e` 的 [run 52975186707](https://github.com/airanluo-dot/Axiom/actions/runs/52975186707) / [job 164020571901](https://github.com/airanluo-dot/Axiom/actions/runs/52975186707/job/164020571901) 已真实完成 success。原 35 个方法主体保留，新增 2 个点击归属控制，共 37/37 通过，0 failure/error/skip；配置及原 16 项 scope/status gate 通过，实际发布继续阻止。
+
+本轮实际 sourceFingerprint 为 `f67ad7ace59c6bce3609ae0bdfeab836fca860d999c5db518aab230691bed93b`，Sources tree 仍为 `1a4179900a44866544a92a886bcf6d79ff77a740`。完整原日志、原 stdout JSON、配置结果与 checkout 身份记录在 [FinderControls-3a32d82](Evidence/FinderControls-3a32d82/Metadata.json)。原日志 28,717 UTF-8 bytes，SHA256 `2003670835d80bf173cb26d0e2f6d1e4663dfe0f9e8b328f5dfb1a7b70d621f8`。产物 API 元数据记录 artifact `18334271277` / 6,738 bytes / SHA256 `802f7fc2ceb7f25cc33b2026ad80027cd92542ef5fab76d18783cb12cc5991f5`；未声称下载该 ZIP。
+
+这仍是 Linux Python/配置验证。没有运行 D target 的 Swift 编译、实际 Finder 选择/双击或实体触控板；FILES-005、physicalMacAcceptance 和 fullVisualReview 均不能据此完成验收。下一步由统一原生批次执行前述独立 Finder 命令并保留成功与失败原件。
