@@ -218,8 +218,19 @@ class Harness:
         if category == 'ambiguous':
             packet = self.request(protocol, 'ambiguous-source', 'plot2d',
                                   dict(document=doc, blockID=block['id'], expression=spec['source']), error=True)
-            require(packet['issues'] and 'invalid_argument' in json.dumps(packet['rawResponse']),
-                    'Supplying both expression and blockID must fail explicitly')
+            raw = packet['rawResponse']
+            if protocol == 'CLI':
+                error = raw.get('error')
+                require(raw.get('ok') is False and 'result' not in raw, 'Expected a failed CLI request')
+            else:
+                tool = raw.get('result', {})
+                error = tool.get('structuredContent', {}).get('error')
+                texts = [part['text'] for part in tool.get('content', []) if part.get('type') == 'text']
+                require(tool.get('isError') is True and len(texts) == 1 and json.loads(texts[0]) == error,
+                        'MCP text and structured selection errors differ')
+            require(packet['issues'] and isinstance(error, dict) and error.get('code') == 'invalid_argument'
+                    and error.get('arguments') == ['expression', 'blockID'],
+                    'Supplying both expression and blockID must identify the two conflicting fields')
             return
         if category == 'duplicate':
             alternate = graph('same-source-other-settings', spec, defaults)

@@ -122,6 +122,9 @@
         },
         "interaction": {
           "$ref": "#/$defs/plotInteraction"
+        },
+        "statisticalPlot": {
+          "$ref": "#/$defs/statisticalPlot"
         }
       },
       "required": [
@@ -629,6 +632,51 @@
           "maxLength": 65536
         }
       }
+    },
+    "statisticalPlot": {
+      "type": "object",
+      "description": "Expression-plot display options. Missing fields use the documented defaults; data and bin width stay in source.",
+      "properties": {
+        "alignment": {
+          "type": "string",
+          "enum": [
+            "center",
+            "left"
+          ],
+          "default": "center"
+        },
+        "scale": {
+          "type": "string",
+          "enum": [
+            "count",
+            "relative",
+            "density"
+          ],
+          "default": "count"
+        },
+        "position": {
+          "type": "string",
+          "enum": [
+            "exact",
+            "binned"
+          ],
+          "default": "exact"
+        },
+        "excludeOutliers": {
+          "type": "boolean",
+          "default": true
+        },
+        "verticalOffset": {
+          "type": "number",
+          "default": 1
+        },
+        "boxHeight": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "default": 1
+        }
+      },
+      "additionalProperties": false
     }
   }
 }

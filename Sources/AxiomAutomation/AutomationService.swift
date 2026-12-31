@@ -274,6 +274,10 @@ public struct AutomationService: Sendable {
         return result
     }
     public static func errorValue(_ error: Error) -> JSONValue {
+        if let failure = error as? AutomationError, case .exclusiveArguments(let names) = failure {
+            return .object(["code": .string("invalid_argument"), "message": .string(failure.localizedDescription),
+                            "arguments": .array(names.map(JSONValue.string))])
+        }
         if let e = error as? MathError {
             var value: [String: JSONValue] = ["code": .string(e.code), "message": .string(e.localizedDescription)]
             if let span = e.sourceSpan { value["sourceRange"] = .object(["start": .number(Double(span.start)), "end": .number(Double(span.end)), "unit": .string("utf8")]) }

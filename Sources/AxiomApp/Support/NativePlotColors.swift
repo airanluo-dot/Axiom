@@ -82,7 +82,7 @@ struct NativePlotDrawing2D: Sendable {
 /// shared engine, including empty segments and isolated points at a graph gap.
 enum NativePlotColors {
     static func drawing2D(_ curve: Curve2D, colors: NativePlotColorMapping,
-                          bounds: PlotBounds2D) throws -> NativePlotDrawing2D {
+                          bounds: PlotBounds2D, singleVertexDotsOnly: Bool = false) throws -> NativePlotDrawing2D {
         try bounds.validate()
         guard curve.segments.count == colors.groups.count else {
             throw PlotError.invalidArgument("Curve colors no longer match the sampled segments")
@@ -94,6 +94,8 @@ enum NativePlotColors {
             guard segment.count == palette.count else { throw PlotError.invalidArgument("Curve colors no longer match the sampled points") }
             guard let first = segment.first else { continue }
             if segment.allSatisfy({ $0 == first }) {
+                // Statistical whiskers with zero extent are lines, not observations.
+                if singleVertexDotsOnly && segment.count > 1 { continue }
                 if first.isFinite, (bounds.xMin...bounds.xMax).contains(first.x), (bounds.yMin...bounds.yMax).contains(first.y) {
                     // A constant-position parametric path can still carry a
                     // changing t/color. Preserve its original painting order.

@@ -33,6 +33,13 @@ struct WorkspaceInspector: View {
     var body: some View {
         Form {
             if analysisBlock?.kind == .plot2D { featureSection }
+            if let index = selectedIndex, workspace.blocks[index].kind == .plot2D,
+               case .statistics(let series) = analysis {
+                StatisticalPlotSettingsView(kinds: series.members.compactMap { $0.geometry?.source.kind },
+                    configuration: $workspace.blocks[index].statisticalPlot)
+                    .id(workspace.blocks[index].id)
+            }
+
             Section("文档") {
                 TextField("标题", text: $workspace.title)
                 Picker("模式", selection: Binding(get: { workspace.mode }, set: { mode in
@@ -186,7 +193,7 @@ struct WorkspaceInspector: View {
 
     private var featureSection: some View {
         Section("数学信息") {
-            if analyzing { ProgressView("分析定义域与关键点…").controlSize(.small) }
+            if analyzing { ProgressView("分析数学信息…").controlSize(.small) }
             if let analysisError { Text(analysisError).font(.caption).foregroundStyle(.secondary).textSelection(.enabled) }
             if case .points(let points) = analysis {
                 pointDetails(points)

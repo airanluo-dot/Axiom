@@ -1,5 +1,15 @@
 # Axiom development continuation
 
+## StatisticalFiles66 on `codex/cloud-computation-20261231`, build 66
+
+Parent `eda792ee9e8874491864f4450351883c5a95fe71`. The source fingerprint is
+`a87441e63e0463177b13fccd97c4d33de4c08c724a3e51600b449064d2a654fa`. [Results and commands](Evidence/Cloud-StatisticalFiles66.json)
+and [raw outputs](Evidence/Cloud-StatisticalFiles66.zip) are from Linux before the push.
+
+The original 17 statistical persistence operations all failed. The initial configuration integration restored 16/17 per helper. A structured source selection error and forwarding the original expression for block-selected primitives finished the paired checks. Each adapter passed all 17, with six real SVG files and four editable files per writer. A separate primitive check exercised polygon, line and function selections. All 62 selected XCTest methods, 60 format cases, 27 chart expressions, 36 bin edges, 48 projections, 11 guide operations and interface tests passed.
+
+Verify the actual native graph options and installable app in the next full run. Repeat python3 script/test_statistical_plot_persistence_reference.py and python3 script/test_format_roundtrip_reference.py on the combined Apple Silicon build. Preserve the separate point crash evidence.
+
 ## BinEdges66 on `codex/cloud-computation-20261231`, build 66
 
 Parent `b825cce4474fd9bc76b4e5e6d26b5653f04aaf3e`. The source fingerprint is
@@ -59,6 +69,21 @@ arm64-apple-macosx27.0 target. That is not native compilation or execution.
 SwiftUI/native pixels, statistical document settings/export and physical
 acceptance remain pending. PLOT2-017/018/019 have this limited automated evidence;
 none of the 358 original final acceptance states changes. No release/tag.
+
+## Statistical configuration and export candidate saved before verification
+
+The product candidate follows `db9e540cb902ae8e7ae37ba210a61a56c48f70c9`.
+MathBlock.statisticalPlot, shared document/schema decoding, explicit block-ID
+plot selection, native settings and SVG/PNG/PDF routing now use common options.
+Original data and bin widths stay in the mathematical source. Statistical
+zero-length whiskers are not rendered as extra observations; original geometry
+and color positions remain unchanged.
+
+[Contract and verification commands](StatisticalPlotPersistence.md).
+The preceding baseline job identifies its unchanged e4f8128 product source;
+this new implementation has not executed yet. It is saved for peer review and
+targeted real tests, not counted as a pass. No original requirement is removed
+or marked accepted, no version/release is published.
 
 ## Reproduce statistical export and saved-options gaps before changing product source
 
