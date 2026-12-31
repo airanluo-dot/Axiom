@@ -1,5 +1,21 @@
 # Axiom development continuation
 
+## Build 68 共享环境完整复验
+
+[861d4dd](https://github.com/airanluo-dot/Axiom/commit/861d4dd51c7971f2a048a3c1a595f844d291171a) 与
+[PR 1](https://github.com/airanluo-dot/Axiom/pull/1) 临时合并提交
+`dfcf04b3da8732e7de907b6d02b6f6e48f7bea7c` 的树一致，均为 `3e7e79e73e6610e244be258ca09c7dce7ec78d50`。
+在 Linux x86_64、Swift 6.2 上从空的 .build 和 artifacts 目录执行
+[40 条命令](Evidence/Cloud-clean68-Results.json)，全部成功。1,478 项 XCTest 和
+75 项 Swift Testing 零失败、零跳过。两个助手均已构建，69 套参考验证和所有单独的
+日志摘要均通过。首尾提交、源码指纹和工作区状态相同。
+[验证归档](Evidence/Cloud-clean68-Validation.zip)与
+[独立负载测量](Evidence/Cloud-Workloads68/README.md)均绑定该提交。
+
+[GitHub 双平台结果](https://github.com/airanluo-dot/Axiom/actions/runs/52969460666)
+按对应作业及真实合并 SHA 单独记录。当前开发分支 `codex/cloud-computation-20261231`。
+早期专项结果不代表本次应用、签名、安装包或公开下载状态。
+
 ## Build 68 集成与试用判断
 
 当前分支 `codex/cloud-computation-20261231`，源码父提交 `93be4af2629b35889539ad570e441de8b273fbb8`，

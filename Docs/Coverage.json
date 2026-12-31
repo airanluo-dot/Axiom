@@ -3529,6 +3529,13 @@
           "sourceFingerprint": "1bc5d9145244838810c4a6c02c741c59d28d4b711957787d64936b69bdca76c9",
           "record": "Docs/Evidence/Cloud-SpatialExport67.json",
           "scope": "Surface export preparation verified through actual dynamic module callbacks."
+        },
+        {
+          "build": 68,
+          "sourceCommit": "861d4dd51c7971f2a048a3c1a595f844d291171a",
+          "sourceFingerprint": "88fecb0ded791ed14a20bf71fd86a11d695aecfce5a265d3669670dfc78fe6e7",
+          "record": "Docs/Evidence/Cloud-Workloads68/README.md",
+          "scope": "25 repeated Linux helper workloads or MCP in-flight cancellation checks. No Mac frame-rate claim."
         }
       ]
     },
@@ -6180,6 +6187,13 @@
           "sourceFingerprint": "b54d2658ab6994dd2ca59b0fb0d9b2cb6de7faf4e1c6ae75345157e35a338bcc",
           "record": "Docs/Evidence/Cloud-FileRoundtrips.json",
           "scope": "Header, row, quote and combining-mark boundaries preserved exactly."
+        },
+        {
+          "build": 68,
+          "sourceCommit": "861d4dd51c7971f2a048a3c1a595f844d291171a",
+          "sourceFingerprint": "88fecb0ded791ed14a20bf71fd86a11d695aecfce5a265d3669670dfc78fe6e7",
+          "record": "Docs/Evidence/Cloud-Workloads68/README.md",
+          "scope": "25 repeated Linux helper workloads or MCP in-flight cancellation checks. No Mac frame-rate claim."
         }
       ]
     },
@@ -6354,6 +6368,13 @@
           "sha256": "e35501093607a5e5122d2be4da9c349fecba219075a3a6b8e06ee22d802173e8",
           "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52933142628",
           "scope": "New and inserted expression blocks, visible result 5, undo, redo and saved block identities. No general editing acceptance inferred."
+        },
+        {
+          "build": 68,
+          "sourceCommit": "861d4dd51c7971f2a048a3c1a595f844d291171a",
+          "sourceFingerprint": "88fecb0ded791ed14a20bf71fd86a11d695aecfce5a265d3669670dfc78fe6e7",
+          "record": "Docs/Evidence/Cloud-Workloads68/README.md",
+          "scope": "25 repeated Linux helper workloads or MCP in-flight cancellation checks. No Mac frame-rate claim."
         }
       ]
     },
@@ -9245,6 +9266,13 @@
           "result": "Docs/Evidence/Build46-ReferenceResults.json",
           "testSource": "Tests/AxiomMathTests/LearningPolynomialSolveTests.swift; Tests/AxiomMathTests/SquareFreeSolverTests.swift; Tests/AxiomAppTests/NativeLearningSolveTests.swift; script/test_interfaces.py",
           "scope": "682 XCTest +49 Swift Testing passed locally; 8 actual CLI/MCP solver cases and 7 actual shared derivations agree. Repeated-factor zero-set reduction and original-domain/interval checks passed. Unsupported derivations remain typed errors; only the native adapter adds a transparent result fallback. Native panel and complete solving acceptance remain pending."
+        },
+        {
+          "build": 68,
+          "sourceCommit": "861d4dd51c7971f2a048a3c1a595f844d291171a",
+          "sourceFingerprint": "88fecb0ded791ed14a20bf71fd86a11d695aecfce5a265d3669670dfc78fe6e7",
+          "record": "Docs/Evidence/Cloud-Workloads68/README.md",
+          "scope": "25 repeated Linux helper workloads or MCP in-flight cancellation checks. No Mac frame-rate claim."
         }
       ]
     },
@@ -10316,11 +10344,11 @@
     "build": 68,
     "branch": "codex/cloud-computation-20261231",
     "restoredCommit": "1d0745ae81c70933db1561661dfa92bdc8ed5745",
-    "implementationParent": "93be4af2629b35889539ad570e441de8b273fbb8",
+    "implementationParent": "861d4dd51c7971f2a048a3c1a595f844d291171a",
     "continuation": "Docs/DevelopmentProgress.md",
-    "verificationRecord": "Docs/Build66Integration.json",
-    "validation": "Frozen Build 68 for full validation. All prior receipts describe earlier inputs. See the actual source, binary and UI reports as they complete.",
-    "ciStatus": "Pending clean portable validation followed by the existing integration PR. Prior hosted and packaged observations are independent of this build.",
+    "verificationRecord": "Docs/Evidence/Cloud-clean68-Results.json",
+    "validation": "Clean Linux debug build passed all 40 commands, 1478 XCTest, 75 Swift Testing and 69 reference suites. Repeated helper workloads recorded separately.",
+    "ciStatus": "See the separate PR 1 workflow on 861d4dd, not established by local verification.",
     "sourceIdentity": "Actual sourceCommit and sourceFingerprint are recorded by the executing CI tools; neither is invented before the integration commit.",
     "releaseStatus": "Blocked; all 358 original requirements remain pending final acceptance.",
     "latestActualNativeMultiwindow": {
@@ -10475,6 +10503,7 @@
     "prCI": "https://github.com/airanluo-dot/Axiom/actions/runs/52951897364",
     "publicationPolicy": "beta-trial",
     "fullAcceptanceRequiredForTrial": false,
-    "previousHostCIResults": "Docs/Evidence/Cloud-AppHost-ab1f004.json"
+    "previousHostCIResults": "Docs/Evidence/Cloud-AppHost-ab1f004.json",
+    "currentRun": "https://github.com/airanluo-dot/Axiom/actions/runs/52969460666"
   }
 }
