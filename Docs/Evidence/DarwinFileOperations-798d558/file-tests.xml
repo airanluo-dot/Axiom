@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<testsuites>
+<testsuite name="TestResults" errors="0" tests="28" failures="0" time="4.228034581999999">
+<testcase classname="AxiomAutomationTests.FileOperationsTests" name="testAsyncBatchUsesSharedFileOperationsAndKeepsIndependentFailures" time="0.216053708">
+</testcase>
+<testcase classname="AxiomAutomationTests.DocumentListScopeTests" name="testCancellationPreventsEnumeration" time="0.216174">
+</testcase>
+<testcase classname="AxiomAutomationTests.DocumentListScopeTests" name="testOnlyUsableAliasesAreReturnedAndDepthIsExplicit" time="0.216077125">
+</testcase>
+<testcase classname="AxiomAutomationTests.FileOperationsTests" name="testFileToolsPublishActualRequiredFieldsAndResultSchemas" time="0.14817775">
+</testcase>
+<testcase classname="AxiomAutomationTests.FileOperationsTests" name="testSharedFileOperationsResolveBothPathsInsideTheConfiguredRoot" time="0.148122917">
+</testcase>
+<testcase classname="AxiomAutomationTests.ListedPathSpellingTests" name="testDirectoryEntriesKeepTheSelectedNameAndReportLinkTypes" time="0.148061708">
+</testcase>
+<testcase classname="AxiomAutomationTests.ListedPathSpellingTests" name="testDirectReaderKeepsTheRequestedParentAndTheAliasName" time="0.19214575">
+</testcase>
+<testcase classname="AxiomAutomationTests.ListedPathSpellingTests" name="testRetargetedRootDoesNotPublishPathsOutsideTheOriginalAuthorization" time="0.192120125">
+</testcase>
+<testcase classname="AxiomAutomationTests.ListedPathSpellingTests" name="testScopedReaderDoesNotRewriteAbsoluteOrRelativeDirectoryNames" time="0.192064625">
+</testcase>
+<testcase classname="AxiomDocumentTests.DocumentFileOperationsTests" name="testCopyAndSaveShareDestinationExclusion" time="0.142062417">
+</testcase>
+<testcase classname="AxiomDocumentTests.DocumentFileOperationsTests" name="testCancelledDirectoryListingDoesNotReturnPartialResults" time="0.145851917">
+</testcase>
+<testcase classname="AxiomDocumentTests.DocumentFileOperationsTests" name="testCopyPreservesOriginalBytesIdentityAndRevision" time="0.14593475">
+</testcase>
+<testcase classname="AxiomDocumentTests.DocumentFileOperationsTests" name="testDanglingDestinationLinkIsAnExistingEntryForEveryCreation" time="0.116138875">
+</testcase>
+<testcase classname="AxiomDocumentTests.DocumentFileOperationsTests" name="testDirectoryCreationAndFileTypeFailuresRetainExistingItems" time="0.157337667">
+</testcase>
+<testcase classname="AxiomDocumentTests.DocumentFileOperationsTests" name="testExistingDestinationsAreNeverOverwritten" time="0.157226291">
+</testcase>
+<testcase classname="AxiomDocumentTests.DocumentFileOperationsTests" name="testRenameAndMovePreserveOriginalBytesAndReopen" time="0.134461125">
+</testcase>
+<testcase classname="AxiomDocumentTests.DocumentFileOperationsTests" name="testSamePathOperationsAreRejectedWithoutChangingDocument" time="0.117132208">
+</testcase>
+<testcase classname="AxiomDocumentTests.DocumentFileOperationsTests" name="testSourceAliasesUseExistingPathResolution" time="0.117102">
+</testcase>
+<testcase classname="AxiomDocumentTests.DocumentFileOperationsTests" name="testStaleCopyAndMoveDoNotCreateDestinationOrChangeSource" time="0.125241208">
+</testcase>
+<testcase classname="AxiomDocumentTests.DocumentFileOperationsTests" name="testTypedListingsPreserveHiddenAndLinkSemantics" time="0.154868209">
+</testcase>
+<testcase classname="AxiomDocumentTests.DocumentFileOperationsTests" name="testTrashUsesNativeServiceOrExplicitUnsupportedError" time="0.154904542">
+</testcase>
+<testcase classname="AxiomDocumentTests.DocumentListingTests" name="testEmptyDirectoryReturnsEmptyInBothModes" time="0.110129083">
+</testcase>
+<testcase classname="AxiomDocumentTests.DocumentListingTests" name="testHiddenFilesAndDirectoriesKeepExistingEnumerationSemantics" time="0.133070916">
+</testcase>
+<testcase classname="AxiomDocumentTests.DocumentListingTests" name="testFileSymlinkRetainsItsNameWithoutFollowingDirectoryLinks" time="0.133113">
+</testcase>
+<testcase classname="AxiomDocumentTests.DocumentListingTests" name="testListingDoesNotDecodeAnInProgressRegularDocument" time="0.120100708">
+</testcase>
+<testcase classname="AxiomDocumentTests.DocumentListingTests" name="testMissingDirectoryStillThrowsInNonrecursiveMode" time="0.131835209">
+</testcase>
+<testcase classname="AxiomDocumentTests.DocumentListingTests" name="testNonrecursiveReturnsFilesWithoutDirectoriesNamedAxiom" time="0.131996333">
+</testcase>
+<testcase classname="AxiomDocumentTests.DocumentListingTests" name="testRecursiveReturnsDescendantsWithoutDocumentNamedDirectories" time="0.130530416">
+</testcase>
+</testsuite>
+</testsuites>
