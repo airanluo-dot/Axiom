@@ -284,8 +284,9 @@ struct Plot2DView: View {
                 if Task.isCancelled { break }
                 do {
                     let title = block.title.isEmpty ? block.source : block.title
+                    let prepared = try WorkspaceStatisticalPlotter.prepare(source: block.source, document: document)
                     let interaction: PlotInteractionDescription?
-                    do { interaction = try WorkspacePlotInteractions.describe(blockID: block.id, in: document) }
+                    do { interaction = try WorkspacePlotInteractions.describe(blockID: block.id, in: document, preparedEngine: prepared.engine) }
                     catch {
                         interaction = nil
                         if block.interaction != nil { result.errors.append(title + "：" + error.localizedDescription) }
@@ -293,10 +294,29 @@ struct Plot2DView: View {
                     let start = result.curves.count
                     let warnings: [String]
                     let isPrimitive: Bool
-                    if block.plotKind == "primitive" { isPrimitive = true }
-                    else { isPrimitive = try WorkspacePrimitivePlotter.matches(source: block.source, document: document) }
-                    if isPrimitive {
-                        let primitives = try WorkspacePrimitivePlotter.evaluate(source: block.source, document: document, dimension: 2, bounds2D: bounds)
+                    if prepared.statisticalPlan != nil { isPrimitive = false }
+                    else if block.plotKind == "primitive" { isPrimitive = true }
+                    else { isPrimitive = try WorkspacePrimitivePlotter.matches(source: block.source, document: document, preparedEngine: prepared.engine) }
+                    if let plan = prepared.statisticalPlan {
+                        let series = try WorkspaceStatisticalPlotter.series2D(plan: plan)
+                        let regions = WorkspaceStatisticalPlotter.regionSeries(series)
+                        let presentation = try NativePlotSeriesColors.region2D(regions, style: block.style, document: document)
+                        for member in presentation.visibleMembers {
+                            do {
+                                let region = member.geometry
+                                let drawing = try NativePlotColors.drawing2D(region.boundary, colors: member.colors, bounds: bounds)
+                                // Resolve the original marks and their colors before viewport clipping.
+                                let polygons = try region.polygons.map { try PlotRendering.clipPolygon($0, bounds: bounds) }
+                                result.curves.append(RenderedCurve(block: block, curve: region.boundary, colors: member.colors,
+                                    drawing: drawing, polygons: polygons, path: member.path, fillOpacityScale: 1))
+                            } catch {
+                                let identity = NativePlotMemberID(blockID: block.id, path: member.path)
+                                result.errors.append(identity.label(title: title) + "：" + error.localizedDescription)
+                            }
+                        }
+                        warnings = presentation.diagnostics
+                    } else if isPrimitive {
+                        let primitives = try WorkspacePrimitivePlotter.evaluate(source: block.source, document: document, dimension: 2, bounds2D: bounds, preparedEngine: prepared.engine)
                         let presentation = try NativePrimitivePlotColors.twoDimensional(primitives.series, style: block.style, document: document)
                         for member in presentation.visibleMembers {
                             do {
@@ -314,7 +334,7 @@ struct Plot2DView: View {
                         }
                         warnings = presentation.diagnostics
                     } else if let relation = WorkspacePlotter.relation(block.source), ["<", "<=", ">", ">="].contains(relation.op) {
-                        let series = try WorkspacePlotter.regionSeries2D(source: block.source, document: document, bounds: bounds)
+                        let series = try WorkspacePlotter.regionSeries2D(source: block.source, document: document, bounds: bounds, preparedEngine: prepared.engine)
                         let presentation = try NativePlotSeriesColors.region2D(series, style: block.style, document: document)
                         for member in presentation.visibleMembers {
                             do {
@@ -330,7 +350,7 @@ struct Plot2DView: View {
                         }
                         warnings = presentation.diagnostics
                     } else {
-                        let series = try WorkspacePlotter.curveSeries2D(source: block.source, document: document, bounds: bounds)
+                        let series = try WorkspacePlotter.curveSeries2D(source: block.source, document: document, bounds: bounds, preparedEngine: prepared.engine)
                         let presentation = try NativePlotSeriesColors.curve2D(series, style: block.style, document: document)
                         for member in presentation.visibleMembers {
                             do {

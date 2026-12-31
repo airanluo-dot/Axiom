@@ -1,5 +1,15 @@
 # Axiom development continuation
 
+## StatisticalExpressions66 on `codex/cloud-computation-20261231`, build 66
+
+Parent `e3f631e85631ee8e6315e514dba73f9da6d79a26`. The source fingerprint is
+`d3749c230090d1c208a0668d7cc054e35e1aaf656e9ea47959dca9367813449b`. [Results and commands](Evidence/Cloud-StatisticalExpressions66.json)
+and [raw outputs](Evidence/Cloud-StatisticalExpressions66.zip) are from Linux before the push.
+
+Integrated histogram, dotplot and boxplot descriptors into the shared evaluator, retained statistical geometry, native Canvas routing, preview and inspector. Original 5/27 results include a missing document title in one baseline request. After restoring that required field and the product implementation, each adapter passed 27/27. All 86 selected XCTest methods, 39 fence checks, 32 list-control checks, 7 point pairs, 11 guide cases and document listing and student controls passed. The older direct binary64 bin-edge discrepancy remains separate.
+
+Repeat python3 script/test_statistical_plot_expressions_reference.py and inspect all three graph types on Mac. Verify Finder selection only when the active workspace has a saved location. The prior point-only native job did not contain these changes.
+
 ## ScopedLists66 on `codex/cloud-computation-20261231`, build 66
 
 Parent `831a9192c203300f115a75475d966f113960baaf`. The source fingerprint is
@@ -19,6 +29,34 @@ and [raw outputs](Evidence/Cloud-DistributionControls66.zip) are from Linux befo
 Both regular and optimized Python passed 16 distribution metadata and byte controls, and blocked the real release with the identical 358 unaccepted IDs. Sixteen coverage and sixteen release history checks passed. Read-only GitHub history confirmed the initial channel baseline. Linux correctly refused to inspect Mac installers. No native package inspection, signing service or publication ran in this check.
 
 The next complete Mac workflow runs python3 script/verify_distribution.py after ./script/make_distribution.sh. Compare the mounted read-only DMG and extracted ZIP with the signed source app through artifacts/distribution/Inspection.json. The focused 0b8c184 job predates this change. Actual physical review and all feature acceptances remain pending.
+
+## Native statistical presentation candidate
+
+Branch `codex/native-statistical-presentation-20261231`; shared source parent
+`c3e869fbb89e352a970df1769db75d69f0cd6642`. This preserves the current cloud
+`ab55eba10caff9192146db7fb9794b39568b4af3` formula changes and Finder
+`23f97743be129aa96e415de6e0b5f92edb7e402d` actions; no concurrent code is reset.
+
+The native canvas, statistical inspector and recognition/typing preview now use
+the actual shared statistical descriptors and geometry. Original observations,
+member paths, exact outlier classifications, dot topology and color-before-clip
+ordering are retained. Point coordinates and scalar function analysis keep their
+existing routes. See [implementation and validation](NativeStatisticalPresentation.md).
+
+These changes are saved before execution. The root execution service is
+unavailable; focused CI results and the combined native run are pending for this
+candidate. The earlier shared `c3e869f` run is
+[52947390962](https://github.com/airanluo-dot/Axiom/actions/runs/52947390962);
+its result does not establish native visual acceptance for this new code.
+All 358 original requirements remain pending final acceptance. No release/tag.
+
+## Native Finder entry beside the existing system file commands
+
+Parent `249de2437174d084ec6766c1e60cd931d921baac`, branch `codex/native-file-actions-20261231`, target remains 0.1.0 Beta 1 / Build 66.
+
+The original 506b355 AX tree actually contains Duplicate, Rename, Move To and Revert To with their system selectors. These commands remain managed by DocumentGroup. Added “在 Finder 中显示” after the save group; it selects the current saved URL through NSWorkspace. An unsaved document has no callback and the command stays disabled. Focused scene values follow the current window and the observable configuration URL after a native rename or move.
+
+The root execution service is unavailable. This small candidate is saved before the next combined native compile; no local execution or Finder interaction is claimed. No redundant unit test was added for this direct system action. Verify its enabled state, correct selected file and window routing in the next authorized Mac UI run. Original 358 requirements and acceptance states are unchanged.
 
 ## NormalizedEdits66 on `codex/cloud-computation-20261231`, build 66
 

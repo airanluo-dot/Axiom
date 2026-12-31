@@ -3,6 +3,7 @@ import SwiftUI
 import AppKit
 import AxiomDocument
 import AxiomAutomation
+import AxiomPlot
 
 struct WorkspaceInspector: View {
     @Binding var workspace: WorkspaceDocument
@@ -190,6 +191,9 @@ struct WorkspaceInspector: View {
             if case .points(let points) = analysis {
                 pointDetails(points)
             }
+            if case .statistics(let series) = analysis {
+                statisticalDetails(series)
+            }
             if case .function(let analysis) = analysis {
                 NativeFunctionFeatureView(report: analysis, bilingual: bilingual)
                 if let omitted = analysis.selection?.omittedComparisonCount, omitted > 0 {
@@ -224,6 +228,57 @@ struct WorkspaceInspector: View {
                     .font(.caption).foregroundStyle(.secondary)
             }
         }
+    }
+
+    private func statisticalDetails(_ series: PlotSeries<StatisticalPlotGeometry>) -> some View {
+        VStack(alignment: .leading, spacing: 10) {
+            ForEach(series.members.prefix(32), id: \.path) { member in
+                VStack(alignment: .leading, spacing: 4) {
+                    if !member.path.isEmpty {
+                        Text(NativePlotMemberID.componentLabel(member.path)).font(.caption).foregroundStyle(.secondary)
+                    }
+                    if let geometry = member.geometry {
+                        LabeledContent("类型", value: NativePlotWorkflow.statisticalTitle(geometry.source.kind, bilingual: bilingual))
+                        LabeledContent("观测值", value: String(geometry.source.data.count))
+                        if let histogram = geometry.chart.histogram {
+                            LabeledContent("分组数", value: String(histogram.bins.count))
+                            LabeledContent("组距", value: statisticNumber(histogram.binWidth))
+                            LabeledContent("纵轴", value: histogram.scale == .count ? "频数" :
+                                histogram.scale == .relative ? "相对频率" : "概率密度")
+                        }
+                        if let dots = geometry.chart.dotplot {
+                            LabeledContent("组距", value: statisticNumber(dots.binWidth))
+                            LabeledContent("横坐标", value: dots.position == .exact ? "原始观测值" : "分组中心")
+                        }
+                        if let box = geometry.chart.boxplot {
+                            LabeledContent("第一四分位数", value: statisticNumber(box.firstQuartile))
+                            LabeledContent("中位数", value: statisticNumber(box.median))
+                            LabeledContent("第三四分位数", value: statisticNumber(box.thirdQuartile))
+                            LabeledContent("下须", value: statisticNumber(box.lowerWhisker))
+                            LabeledContent("上须", value: statisticNumber(box.upperWhisker))
+                            LabeledContent("离群值", value: String(box.identifiedOutlierCount))
+                        }
+                    } else if let error = member.componentError {
+                        Text(error.message).font(.caption).foregroundStyle(.secondary).textSelection(.enabled)
+                    }
+                    ForEach(Array(member.diagnostics.enumerated()), id: \.offset) { _, message in
+                        Text(message).font(.caption).foregroundStyle(.secondary).textSelection(.enabled)
+                    }
+                }
+                .accessibilityElement(children: .contain)
+                .accessibilityIdentifier("workspace.analysis.statistical")
+            }
+            if series.members.count > 32 {
+                Text("已显示前 32 个统计图，共 \(series.members.count) 个。").font(.caption).foregroundStyle(.secondary)
+            }
+            ForEach(Array(series.diagnostics.enumerated()), id: \.offset) { _, message in
+                Text(message).font(.caption).foregroundStyle(.secondary).textSelection(.enabled)
+            }
+        }
+    }
+
+    private func statisticNumber(_ value: Double) -> String {
+        AxiomFormatting.number(value, digits: workspace.settings.precision)
     }
 
     private func applySeed() {

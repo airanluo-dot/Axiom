@@ -1,0 +1,153 @@
+name: Native statistical presentation focused checks
+on:
+  push:
+    branches: [codex/native-statistical-presentation-20261231]
+    paths:
+      - 'Sources/**'
+      - 'Tests/**'
+      - 'script/**'
+      - 'Docs/ValidationCases/StatisticalPlotExpressions.json'
+      - '.github/workflows/native-statistical-presentation.yml'
+permissions:
+  contents: read
+concurrency:
+  group: axiom-native-statistical-presentation-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  native-statistical-presentation:
+    runs-on: ubuntu-24.04
+    container: swift:6.2-noble
+    timeout-minutes: 25
+    defaults:
+      run:
+        shell: bash
+        working-directory: ${{ github.workspace }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 0
+      - name: Install locked build prerequisites
+        run: |
+          apt-get update -qq
+          apt-get install -y --no-install-recommends python3 build-essential m4 cmake curl xz-utils ca-certificates
+      - uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
+        id: native-cache
+        with:
+          path: .native-math
+          key: native-math-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('ThirdParty/native-math.lock.json', 'script/build_native_math.py') }}
+      - name: Check actual native arithmetic, formula sources and version
+        id: dependencies
+        run: |
+          mkdir -p artifacts/native-statistical-presentation
+          set -o pipefail
+          python3 script/build_native_math.py --check 2>&1 | tee artifacts/native-statistical-presentation/native-math-check.log
+          python3 script/verify_swiftmath.py 2>&1 | tee artifacts/native-statistical-presentation/swiftmath-check.log
+          python3 script/version.py
+          python3 -m py_compile script/test_statistical_plot_expressions_reference.py
+          python3 script/sync_schemas.py
+      - name: Preserve verified dependencies even if a mathematical assertion fails
+        if: ${{ !cancelled() && steps.dependencies.outcome == 'success' && steps.native-cache.outputs.cache-hit != 'true' }}
+        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: .native-math
+          key: ${{ steps.native-cache.outputs.cache-primary-key }}
+      - name: Identify the actual checkout
+        id: identity
+        if: ${{ !cancelled() && steps.dependencies.outcome == 'success' }}
+        run: |
+          python3 - <<'PY'
+          import json, os, pathlib, platform, sys
+          sys.path.insert(0, 'script')
+          from test_formula_context_reference import git_metadata
+          from release_gate import source_fingerprint
+          source = git_metadata('rev-parse', 'HEAD')
+          if not source or source != os.environ['GITHUB_SHA']:
+              raise SystemExit('Actual source differs from the triggering commit')
+          record = dict(sourceCommit=source, sourceFingerprint=source_fingerprint(),
+                        worktreeChanges=git_metadata('status', '--porcelain').splitlines(),
+                        system=platform.system(), architecture=platform.machine(),
+                        nativeUIExecuted=False, nativePixelsInspected=False)
+          pathlib.Path('artifacts/native-statistical-presentation/SourceIdentity.json').write_text(json.dumps(record, indent=2)+'\n')
+          print(json.dumps(record))
+          PY
+      - name: Parse the selected macOS source branches without claiming a native build
+        if: ${{ !cancelled() && steps.identity.outcome == 'success' }}
+        run: |
+          set -o pipefail
+          swiftc -frontend -parse -target arm64-apple-macosx27.0 Sources/AxiomApp/Views/Plot2DView.swift Sources/AxiomApp/Views/WorkspaceInspector.swift Sources/AxiomApp/App/AxiomCommands.swift Sources/AxiomApp/Views/WorkspaceView.swift 2>&1 | tee artifacts/native-statistical-presentation/macos-syntax.log
+      - name: Build actual CLI and MCP helpers
+        id: helpers
+        if: ${{ !cancelled() && steps.identity.outcome == 'success' }}
+        run: |
+          set -o pipefail
+          swift build --jobs 2 --product axiom 2>&1 | tee artifacts/native-statistical-presentation/cli-build.log
+          swift build --jobs 2 --product axiom-mcp 2>&1 | tee artifacts/native-statistical-presentation/mcp-build.log
+      - name: Exercise real native presentation adapters and retained regressions
+        if: ${{ !cancelled() && steps.helpers.outcome == 'success' }}
+        run: |
+          set -o pipefail
+          swift test --parallel --jobs 2 --filter 'StatisticalPlotTests|TableChartTests|StatisticalChartRenderingTests|BoxPlotFencePrecisionTests|StatisticalFenceRenderingTests|StatisticalPlotExpressionTests|StatisticalPlotWorkspaceTests|NativeStatisticalPlotTests|NativePlotSeriesTests|NativeStudentPlotWorkflowTests' --xunit-output artifacts/native-statistical-presentation/tests.xml 2>&1 | tee artifacts/native-statistical-presentation/swift-tests.log
+      - name: Compare actual statistical expression values and retained plot geometry
+        if: ${{ !cancelled() && steps.helpers.outcome == 'success' }}
+        run: |
+          set -o pipefail
+          python3 script/test_statistical_plot_expressions_reference.py --output artifacts/native-statistical-presentation/ReferenceResults.json 2>&1 | tee artifacts/native-statistical-presentation/reference.log
+      - name: Preserve original lazy-control references
+        if: ${{ !cancelled() && steps.helpers.outcome == 'success' }}
+        run: |
+          set -o pipefail
+          python3 script/test_list_control_reference.py --binary-dir .build/debug --output artifacts/native-statistical-presentation/ListControlResults.json 2>&1 | tee artifacts/native-statistical-presentation/list-control.log
+      - name: Preserve original exact box-fence references
+        if: ${{ !cancelled() && steps.helpers.outcome == 'success' }}
+        run: |
+          set -o pipefail
+          python3 script/test_statistical_plot_fences_reference.py --binary-dir .build/debug --output artifacts/native-statistical-presentation/FenceResults.json 2>&1 | tee artifacts/native-statistical-presentation/fences.log
+      - name: Preserve complete results independently of mathematical success
+        if: ${{ !cancelled() && steps.helpers.outcome == 'success' }}
+        run: |
+          python3 - <<'PY'
+          import base64, json, pathlib, xml.etree.ElementTree as ET
+          path = pathlib.Path('artifacts/native-statistical-presentation/ReferenceResults.json')
+          raw = path.read_bytes()
+          receipt = json.loads(raw)
+          print('AXIOM_NATIVE_STATS_METADATA '+json.dumps({key: receipt[key] for key in (
+              'sourceCommit','caseCount','cliPassed','mcpPassed','verificationIssues','passed')}))
+          encoded = base64.b64encode(raw).decode('ascii')
+          print('AXIOM_NATIVE_STATS_RECEIPT_BEGIN')
+          for offset in range(0, len(encoded), 120):
+              print(encoded[offset:offset+120])
+          print('AXIOM_NATIVE_STATS_RECEIPT_END')
+          for filename in ('ListControlResults.json', 'FenceResults.json'):
+              old = json.loads(path.with_name(filename).read_text())
+              print('AXIOM_NATIVE_STATS_CONTROL '+json.dumps(dict(file=filename, result={key: old.get(key) for key in (
+                  'sourceCommit','caseCount','cliPassed','mcpPassed','passed','verificationIssues')})))
+          tree = ET.parse('artifacts/native-statistical-presentation/tests.xml').getroot()
+          cases = tree.findall('.//testcase')
+          groups = {}
+          for case in cases:
+              name = case.get('classname')
+              groups[name] = groups.get(name, 0) + 1
+          failures = [case.attrib for case in cases if any(case.find(tag) is not None for tag in ('failure','error','skipped'))]
+          print('AXIOM_NATIVE_STATS_XCTEST '+json.dumps(dict(count=len(cases), groups=groups, failedOrSkipped=failures)))
+          expected = {'AxiomNumericsTests.StatisticalPlotTests': 8,
+                      'AxiomAutomationTests.TableChartTests': 3,
+                      'AxiomAutomationTests.StatisticalChartRenderingTests': 5,
+                      'AxiomNumericsTests.BoxPlotFencePrecisionTests': 8,
+                      'AxiomAutomationTests.StatisticalFenceRenderingTests': 2,
+                      'AxiomMathTests.StatisticalPlotExpressionTests': 10,
+                      'AxiomAutomationTests.StatisticalPlotWorkspaceTests': 10,
+                      'AxiomAppTests.NativeStatisticalPlotTests': 6,
+                      'AxiomAppTests.NativePlotSeriesTests': 7,
+                      'AxiomAppTests.NativeStudentPlotWorkflowTests': 7}
+          if any(groups.get(name, 0) < count for name, count in expected.items()) or failures:
+              raise SystemExit('Required statistical XCTest coverage failed, was skipped or did not execute')
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: NativeStatisticalPresentation-${{ github.sha }}
+          path: |
+            artifacts/native-statistical-presentation/
+            .native-math/BuildReceipt.json
+          if-no-files-found: error
+          retention-days: 14

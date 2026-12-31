@@ -3154,9 +3154,16 @@
       "module": "AxiomPlot",
       "source": "Docs/ProductRequirements.md",
       "implementation": "partial",
-      "automatedVerification": "not_run",
+      "automatedVerification": "partial_pass",
       "acceptance": "pending",
-      "evidence": []
+      "evidence": [
+        {
+          "build": 66,
+          "sourceFingerprint": "d3749c230090d1c208a0668d7cc054e35e1aaf656e9ea47959dca9367813449b",
+          "record": "Docs/Evidence/Cloud-StatisticalExpressions66.json",
+          "scope": "Histogram expressions, exact observations, empty-bin topology and clipping. Direct binary64 edge issue open."
+        }
+      ]
     },
     {
       "id": "PLOT2-018",
@@ -3164,9 +3171,16 @@
       "module": "AxiomPlot",
       "source": "Docs/ProductRequirements.md",
       "implementation": "partial",
-      "automatedVerification": "not_run",
+      "automatedVerification": "partial_pass",
       "acceptance": "pending",
-      "evidence": []
+      "evidence": [
+        {
+          "build": 66,
+          "sourceFingerprint": "d3749c230090d1c208a0668d7cc054e35e1aaf656e9ea47959dca9367813449b",
+          "record": "Docs/Evidence/Cloud-StatisticalExpressions66.json",
+          "scope": "Dot plot expressions, original indices, real and binned positions. Direct binary64 edge issue open."
+        }
+      ]
     },
     {
       "id": "PLOT2-019",
@@ -3182,6 +3196,12 @@
           "sourceFingerprint": "03fab0f7b9d72df03e4fc59cf7275ee0c9f23353b1f13190dd2e0abc8102a6f8",
           "record": "Docs/Evidence/Cloud-BoxFences66.json",
           "scope": "Box-plot computations and actual statistics.chart and SVG export for the 13 exact-source datasets. No native chart or list-expression acceptance."
+        },
+        {
+          "build": 66,
+          "sourceFingerprint": "d3749c230090d1c208a0668d7cc054e35e1aaf656e9ea47959dca9367813449b",
+          "record": "Docs/Evidence/Cloud-StatisticalExpressions66.json",
+          "scope": "Box plot expression and exact fences, separated outlier point and plot styling."
         }
       ]
     },
@@ -9510,10 +9530,10 @@
     "build": 66,
     "branch": "codex/cloud-computation-20261231",
     "restoredCommit": "1d0745ae81c70933db1561661dfa92bdc8ed5745",
-    "implementationParent": "831a9192c203300f115a75475d966f113960baaf",
+    "implementationParent": "e3f631e85631ee8e6315e514dba73f9da6d79a26",
     "continuation": "Docs/DevelopmentProgress.md",
     "verificationRecord": "Docs/Build66Integration.json",
-    "validation": "The unmodified file list reported directories ending in .axiom as documents. The branch repair passed 14/14 per adapter but also returned an out-of-root alias and ignored recursive=false. The combined reader lists regular workspaces and permitted file aliases, skips broken and directory links, checks cancellation and retains existing sort order and hidden-file handling. All 50 XCTest, one Swift Testing, the original 14 and two new scoped listing checks per executable passed. Both inventory snapshots matched. The 68 scope cases, 12 domain guards, 14 imported evaluations and 11 guide checks per adapter passed.",
+    "validation": "Integrated histogram, dotplot and boxplot descriptors into the shared evaluator, retained statistical geometry, native Canvas routing, preview and inspector. Original 5/27 results include a missing document title in one baseline request. After restoring that required field and the product implementation, each adapter passed 27/27. All 86 selected XCTest methods, 39 fence checks, 32 list-control checks, 7 point pairs, 11 guide cases and document listing and student controls passed. The older direct binary64 bin-edge discrepancy remains separate.",
     "ciStatus": "This local source has no Mac or physical acceptance yet. Read the latest source-specific links in Docs/DevelopmentProgress.md.",
     "sourceIdentity": "Actual sourceCommit and sourceFingerprint are recorded by the executing CI tools; neither is invented before the integration commit.",
     "releaseStatus": "Blocked; all 358 original requirements remain pending final acceptance.",
@@ -9638,9 +9658,18 @@
       "geometryHistoricalRun": "https://github.com/airanluo-dot/Axiom/actions/runs/52938364155",
       "autosaveControlResults": "Docs/Evidence/Cloud-AutosaveControls65.json"
     },
-    "sourceFingerprint": "6a94c87e0b7e95de4483c577bfde4636646385e56ce8e27f17949fd011eb215a",
-    "moduleReferenceResults": "Docs/Evidence/Cloud-ScopedLists66.json",
+    "sourceFingerprint": "d3749c230090d1c208a0668d7cc054e35e1aaf656e9ea47959dca9367813449b",
+    "moduleReferenceResults": "Docs/Evidence/Cloud-StatisticalExpressions66.json",
     "previousCI": "https://github.com/airanluo-dot/Axiom/actions/runs/52940573415",
-    "previousCIResults": "Docs/Evidence/Cloud-Native-d47f6f6.json"
+    "previousCIResults": "Docs/Evidence/Cloud-Native-d47f6f6.json",
+    "parallelNativeStatistics": {
+      "branch": "codex/native-statistical-presentation-20261231",
+      "sharedParent": "c3e869fbb89e352a970df1769db75d69f0cd6642",
+      "cloudParent": "ab55eba10caff9192146db7fb9794b39568b4af3",
+      "record": "Docs/NativeStatisticalPresentation.md",
+      "automatedVerification": "pending for this candidate; actual source identity will be recorded by CI",
+      "nativeAcceptance": "pending",
+      "physicalAcceptance": "pending"
+    }
   }
 }
