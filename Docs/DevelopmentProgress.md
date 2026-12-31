@@ -10,6 +10,8 @@
 
 两个实际 Release helper 构建及四个独立参考步骤也成功，原 stdout 分别报告每接口 95 个精度、16 个线性代数、32 个惰性列表和 19 个集合形状用例。此保存点尚未回读这四份原始 JSON，不把 stdout 当成二进制哈希核验。官方 Linux 原件为 artifact `18339965642`，3,874,499 字节，完整 ZIP SHA256 `f0a1eb304cbef2b0a9239994e13123f7b15a68fbe3b4b70dd391fec6bbe222af`；后续只读回收该原件，不重跑产品。
 
+随后 [只读回收 52989956917](https://github.com/airanluo-dot/Axiom/actions/runs/52989956917) 已实际成功：完整官方 ZIP 的字节数与 SHA256 一致，四份优化原 JSON 均与当前原 checkout/指纹对应，各自唯一用例及全部结果为每接口 95/16/32/19 通过，并记录同一组 Release helper SHA256。当前已保存明确标注为子集的 115,730 字节 `SelectedOriginals.zip` 与完整回收日志；未重新执行任何产品。详见 [StrictBuild72PortableReadback.md](StrictBuild72PortableReadback.md)。
+
 原始 XML、73 套收据、完整 job 日志、分片元数据和独立回读结论保存于 `Docs/Evidence/PortableCore-a9ec8d0/`。严格 coverage gate 的实际 stdout 为 16 项检查通过，真实发布仍受完整验收阻止。Mac 同轮仍在执行，其结果单独核对。并行旧 Mac 70 的原件已经把缺口限定为部分分式参考检查的回复不完整，正在独立保留逐阶段诊断；不能把传输异常写成全部数学样例失败。
 
 ### 本次实际整合

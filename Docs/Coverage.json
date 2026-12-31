@@ -10775,7 +10775,38 @@
           "xctest": 1531,
           "swiftTesting": 75,
           "referenceSuites": 73,
-          "record": "Docs/Evidence/PortableCore-a9ec8d0/Readback.json"
+          "record": "Docs/Evidence/PortableCore-a9ec8d0/Readback.json",
+          "optimizedOriginalReadback": {
+            "sourceCommit": "a9ec8d0e41e5ac36bc374acd9987d6a0e6af19bb",
+            "sourceFingerprint": "7992c024eb6a154b8064598b7e8d97acc8bcd1a4dfe020c513c6c65ab03fd63d",
+            "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52989956917",
+            "readerCommit": "0752b11a18d00dfda8f7c03d5207795b360be71f",
+            "record": "Docs/Evidence/PortableCore-a9ec8d0/OptimizedReadback.json",
+            "casesPerHelper": [
+              {
+                "file": "optimized/PrecisionResults.json",
+                "count": 95
+              },
+              {
+                "file": "optimized/LinearAlgebraResults.json",
+                "count": 16
+              },
+              {
+                "file": "optimized/ListControlResults.json",
+                "count": 32
+              },
+              {
+                "file": "optimized/CollectionResults.json",
+                "count": 19
+              }
+            ],
+            "recordedBinarySHA256": {
+              "axiom": "6d68d7ac18dfae4dcdc0642a24fe0c954059989772427d26a86c62bf05c771ab",
+              "axiom-mcp": "f11ebf28d4d53f710e26da817ec261217a6a2f852238c921dd3205dd2b7ce1c7"
+            },
+            "productReexecuted": false,
+            "strictReleaseBlocked": true
+          }
         },
         "native": {
           "status": "in_progress",
