@@ -294,6 +294,9 @@ final class StudentWorkflowUITests: XCTestCase {
         print("Hover AX label=\(canvas.label), value=\(String(describing: canvas.value)), frame=\(canvas.frame)")
         try wait(canvas, predicate: "value == %@", argument: "交互点，x 等于 1，y 等于 2",
                  message: "Pointer tracing did not report the actual original point")
+        try require(canvas.isEnabled, "The accessible point readout is disabled")
+        try require(element("workspace.analysis.point", app).waitForExistence(timeout: 15),
+                    "The workspace inspector did not expose the point coordinates")
         try capture("09-point-before-drag", app: app, output: output)
         start.click(forDuration: 0.25, thenDragTo: destination)
         try wait(editor, predicate: "value != %@", argument: "(1,2)",
@@ -301,6 +304,7 @@ final class StudentWorkflowUITests: XCTestCase {
         try wait(element("workspace.plot2d.rendering", app), predicate: "exists == false",
                  message: "Dragged point did not finish rendering")
         let draggedSource = try sourceValue(editor)
+        try require(!draggedSource.contains("/"), "Dragged coordinates expanded into large fractions")
         let dragged = try keyboardPointTrace(app: app, canvas: canvas)
         // Event destinations are quantized to screen coordinates. This is a
         // one-screen-point input bound, not an engine accuracy tolerance.
@@ -317,6 +321,7 @@ final class StudentWorkflowUITests: XCTestCase {
         try wait(element("workspace.plot2d.rendering", app), predicate: "exists == false",
                  message: "Keyboard-moved point did not finish rendering")
         let nudgedSource = try sourceValue(editor)
+        try require(!nudgedSource.contains("/"), "Keyboard movement expanded the stored coordinates into fractions")
         let nudged = try keyboardPointTrace(app: app, canvas: canvas)
         try require(abs(nudged[0] - dragged[0] - 0.2) <= 0.00004 && abs(nudged[1] - dragged[1]) <= 0.00004,
                     "Keyboard movement did not apply one percent of the unchanged viewport")

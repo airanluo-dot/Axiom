@@ -38,6 +38,7 @@ final class NativePlotTraceView: NSView {
         setAccessibilityElement(true)
         setAccessibilityIdentifier("workspace.plot2d.canvas")
         setAccessibilityRole(.staticText)
+        setAccessibilityEnabled(true)
         setAccessibilityRoleDescription("可交互二维数学图像")
         setAccessibilityHelp("在追踪图形菜单中选择分量。左右方向键或辅助功能操作可逐点追踪。按住 Option 并使用方向键可移动可拖动的点。声音追踪将高度映射为音调。")
     }

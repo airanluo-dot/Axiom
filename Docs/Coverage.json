@@ -3046,6 +3046,12 @@
           "record": "Docs/Evidence/Cloud-NativeRun-506b355.json",
           "build": 66,
           "scope": "Real point hover and mouse drag from (1,2), keyboard nudge, two undo/redo operations, open window autosave and helper readbacks."
+        },
+        {
+          "build": 66,
+          "sourceFingerprint": "0ba8651d588fb4035475ee651361f2ee7124d0e31c7b0f5776d4666ef000a768",
+          "record": "Docs/Evidence/Cloud-PointCoordinates66.json",
+          "scope": "Mouse and keyboard destinations, nested list identity, untouched exact axes and no intermediate screen rounding."
         }
       ]
     },
@@ -3074,6 +3080,12 @@
           "record": "Docs/Evidence/Cloud-NativeRun-506b355.json",
           "build": 66,
           "scope": "The original hover assertion now saw x=1 and y=2. Keyboard arrow tracing, reopen and helper agreement passed. The observed AX enabled state still requires correction."
+        },
+        {
+          "build": 66,
+          "sourceFingerprint": "0ba8651d588fb4035475ee651361f2ee7124d0e31c7b0f5776d4666ef000a768",
+          "record": "Docs/Evidence/Cloud-PointCoordinates66.json",
+          "scope": "Reopened coordinates verified by binary64 bit patterns across extremes, including subnormals."
         }
       ]
     },
@@ -7311,6 +7323,12 @@
           "record": "Docs/Evidence/Cloud-NativeRun-506b355.json",
           "build": 66,
           "scope": "Real keyboard trace, Option-Right, undo and redo through XCUITest."
+        },
+        {
+          "build": 66,
+          "sourceFingerprint": "0ba8651d588fb4035475ee651361f2ee7124d0e31c7b0f5776d4666ef000a768",
+          "record": "Docs/Evidence/Cloud-PointCoordinates66.json",
+          "scope": "Portable keyboard projection arithmetic. The updated focus and inspector assertions require a new native test."
         }
       ]
     },
@@ -9380,11 +9398,11 @@
     "build": 66,
     "branch": "codex/cloud-computation-20261231",
     "restoredCommit": "1d0745ae81c70933db1561661dfa92bdc8ed5745",
-    "implementationParent": "a60b69cb858e6746556f6011207fae4815be1aac",
+    "implementationParent": "c49e3e10305a6f07063ef75579e7ea7fa8917815",
     "continuation": "Docs/DevelopmentProgress.md",
     "verificationRecord": "Docs/Build66Integration.json",
-    "validation": "Independent archive and document readback for 506b355 and separate original PR 2 portable XML and all 54 helper suites for d47f6f6.",
-    "ciStatus": "Verified source-specific movable point, native rendering and autosave results at 506b355. AX still reports Disabled. The combined source has no final Mac or physical acceptance.",
+    "validation": "Both helpers went from 0/7 to 7/7 verified drag and readback pairs. Mouse coordinates keep the shortest round-tripping decimal, while an untouched 1/3 or a higher-precision decimal keeps its exact value. A keyboard step now acts directly on graph coordinates. The points inspector uses the same point and axis bindings as plot.interaction. Thirty-four selected XCTest methods, both student cross-reads and the real interface checks passed.",
+    "ciStatus": "This local source has no Mac or physical acceptance yet. Read the latest source-specific links in Docs/DevelopmentProgress.md.",
     "sourceIdentity": "Actual sourceCommit and sourceFingerprint are recorded by the executing CI tools; neither is invented before the integration commit.",
     "releaseStatus": "Blocked; all 358 original requirements remain pending final acceptance.",
     "latestActualNativeMultiwindow": {
@@ -9508,8 +9526,8 @@
       "geometryHistoricalRun": "https://github.com/airanluo-dot/Axiom/actions/runs/52938364155",
       "autosaveControlResults": "Docs/Evidence/Cloud-AutosaveControls65.json"
     },
-    "sourceFingerprint": "e02c3fc6544327a8452a62af40e302a84d3c0f784ed91a5c47e5f9143131495f",
-    "moduleReferenceResults": "Docs/Evidence/Cloud-FormulaEdits66.json",
+    "sourceFingerprint": "0ba8651d588fb4035475ee651361f2ee7124d0e31c7b0f5776d4666ef000a768",
+    "moduleReferenceResults": "Docs/Evidence/Cloud-PointCoordinates66.json",
     "previousCI": "https://github.com/airanluo-dot/Axiom/actions/runs/52941743467",
     "previousCIResults": "Docs/Evidence/Cloud-NativeRun-506b355.json"
   }

@@ -13,6 +13,7 @@ func plotTracePublishesCoordinatesAndReplacesActionsWithTheLatestDocument() thro
     view.publish(label: label, value: "尚未选择追踪点",
                  step: { events.append("old \($0)"); return true }, actions: [])
     #expect(view.isAccessibilityElement())
+    #expect(view.isAccessibilityEnabled())
     #expect(view.accessibilityIdentifier() == "workspace.plot2d.canvas")
     #expect(view.accessibilityRole() == .staticText)
     #expect(view.accessibilityLabel() == label)

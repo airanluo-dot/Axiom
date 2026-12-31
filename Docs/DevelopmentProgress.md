@@ -1,5 +1,15 @@
 # Axiom development continuation
 
+## PointCoordinates66 on `codex/cloud-computation-20261231`, build 66
+
+Parent `c49e3e10305a6f07063ef75579e7ea7fa8917815`. The source fingerprint is
+`0ba8651d588fb4035475ee651361f2ee7124d0e31c7b0f5776d4666ef000a768`. [Results and commands](Evidence/Cloud-PointCoordinates66.json)
+and [raw outputs](Evidence/Cloud-PointCoordinates66.zip) are from Linux before the push.
+
+Both helpers went from 0/7 to 7/7 verified drag and readback pairs. Mouse coordinates keep the shortest round-tripping decimal, while an untouched 1/3 or a higher-precision decimal keeps its exact value. A keyboard step now acts directly on graph coordinates. The points inspector uses the same point and axis bindings as plot.interaction. Thirty-four selected XCTest methods, both student cross-reads and the real interface checks passed.
+
+Run python3 script/test_native_student_ui.py --app dist/Axiom.app --output artifacts/native-student-ui on the authorized Mac. The 506b355 readback had a disabled AX readout. Its replacement still needs live confirmation. Physical VoiceOver and trackpad use remain pending.
+
 ## Verified original Mac point workflow and independent Build 66 portable run
 
 Branch `codex/cloud-computation-20261231` at `a60b69cb858e6746556f6011207fae4815be1aac`. Results here are bound to
