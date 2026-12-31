@@ -66,6 +66,11 @@ public enum Distribution: Codable, Sendable, Equatable {
         switch self {
         case .normal(let mean, let sd):
             let z = standardized(x, location: mean, scale: sd)
+            let ordinary = exp(-0.5 * z * z) / sqrt(2 * .pi)
+            // Keep the more accurate established single-division path when
+            // its intermediate is normal. Only a lost/subnormal intermediate
+            // needs the combined logarithmic scale.
+            if ordinary.isNormal { return ordinary / sd }
             return exp(-0.5 * z * z - 0.5 * log(2 * .pi) - log(sd))
         case .studentT(let nu):
             return exp(studentLogDensity(logMagnitude: x == 0 ? -.infinity : log(abs(x)), degrees: nu))
