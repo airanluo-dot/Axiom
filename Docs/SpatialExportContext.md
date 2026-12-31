@@ -92,4 +92,55 @@ SceneKit/Metal、相机交互和实机验收仍由主线程统一原生批次验
 原资源错误、取消；增 3 项仅 macOS 的 `NativeSpatialExportContextTests`，
 直接调用真正 `rasterOrPDF`，检查 PNG 解码、PDF 多页、定义/颜色调用和
 下一次导出重新取值、无图页不执行普通未用标量。这些原生测试尚未编译或执行，
-不能用便携准备结果代替 SDK 或像素验收。新源码的 CI 结果将在实际完成后补记。
+不能用便携准备结果代替 SDK 或像素验收。共享源码的真实 Linux 结果如下；上述原生测试仍须主线程统一 Mac 验证。
+
+## 修复后实际结果
+
+源码 `59123c873ee7d9e093184cd8f5dc8762bc9efdef` 已通过
+[run 52957975324](https://github.com/airanluo-dot/Axiom/actions/runs/52957975324) /
+[job 163963577365](https://github.com/airanluo-dot/Axiom/actions/runs/52957975324/job/163963577365)。
+
+| 检查 | 实际结果 |
+| --- | --- |
+| 原 7 个出口回归 | 串行 7/7；同 7 项并行 XCTest XML 7/7，0 skip |
+| 14 个几何/颜色观察 | 每项定义调用 1 次、颜色调用 1 次，坐标 1，RGB 红分量 30 |
+| 既有和新增控制 | 85 XCTest 通过（原 81 + 新 4），0 skip |
+| 既有切平面 Swift Testing | 5/5 |
+| 空间实体固定参考 | CLI 99/99、MCP 99/99 |
+| 统计持久化固定参考 | CLI 17/17、MCP 17/17 |
+| 原惰性列表固定参考 | 32/32，实际 CLI 与 MCP |
+| 集合形状固定参考 | 19/19，原检查器 passed=true、verificationIssues=[] |
+
+共 92 个独立 XCTest 方法和 5 个 Swift Testing；串行/并行重复的原 7 项
+只计一次。所有原失败用例、固定输入、颜色规则、容差和原七项源文件 SHA 保持不变。
+实际源码指纹为 `cadcb370c63600e89fb31477f7e0c6421ef2e70aed3be60b62546eb28d92918c`，工作区无改动，
+最终收据 passed=true、verificationIssues=[]。
+
+实际 helper SHA256：
+- axiom：`ca003da5672c7b08551502805d851b6841ada615820a9f1f95ee7f66cb79c376`
+- axiom-mcp：`09c98c6788f0373a81d868c7fe483032500cf82d76cef6010bc95d7e673be1ac`
+
+永久原件为 `Docs/Evidence/SpatialExportContext-After.json`、
+`Docs/Evidence/SpatialExportContext-After.log` 和
+`Docs/Evidence/SpatialExportContext-After-Summary.json`。
+完整日志 1304240 UTF8 bytes、原收据 634318 bytes。
+GitHub artifact 18326399759，315615 bytes，归档 SHA256
+`d1743652cb066139926fdc495b6e2bc8bf50c34bc914cd98eda81ec343c5b8a1`，
+包含真实并行 XML、两种运行日志和全部独立参考原件。
+
+复现同一共享回归与原始观察：
+
+```sh
+swift test --filter SpatialExportContextTests
+swift test --skip-build --parallel --filter SpatialExportContextTests --xunit-output artifacts/spatial-export-context/context-tests.xml
+swift test --parallel --filter SpatialExportCaptureTests
+python3 script/test_spatial_entities_reference.py
+python3 script/test_statistical_plot_persistence_reference.py
+python3 script/test_list_control_reference.py
+python3 script/test_collection_control_shapes.py
+```
+
+没有新增需要注册到 `run_reference_checks.py` 的接口脚本；本次四个原参考脚本
+继续沿已有注册执行。新增 XCTest 由现有完整 Swift 测试自动收集，原生 XCTest
+由主线程现有正确 test host 的完整 Mac 批次运行。当前 success 只证明共享数学
+准备及接口回归；没有实际执行原生绘图、设备 UI 或像素检查。
