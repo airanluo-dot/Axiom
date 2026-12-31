@@ -1,0 +1,653 @@
+{
+  "schemaVersion": 1,
+  "startedAt": "2026-12-31T06:08:42.607949+00:00",
+  "sourceCommit": "3e49833a46ab3e1df5e928fb4d47d83d018d45a4",
+  "productBaseCommit": "96335ec31ce591e10ecea9202fe3fff6de7fe828",
+  "sourceFingerprint": "da7f494ddb7d1b3ba857155de75d7281416aaf17ecc6ae5d270c0154f3fd5f6d",
+  "system": "Linux",
+  "architecture": "x86_64",
+  "requests": {
+    "large-radian-real": {
+      "operation": "evaluate",
+      "arguments": {
+        "expression": "sin(x)",
+        "variables": {
+          "x": 3537118876014220
+        },
+        "angleMode": "radians"
+      }
+    },
+    "large-radian-exact": {
+      "operation": "evaluate",
+      "arguments": {
+        "expression": "sin(3537118876014220)",
+        "angleMode": "radians"
+      }
+    },
+    "inverse-extreme-units": {
+      "operation": "matrix",
+      "arguments": {
+        "op": "inverse",
+        "values": [
+          [
+            2.2250738585072014e-308,
+            8.98846567431158e+307
+          ],
+          [
+            2.2250738585072014e-308,
+            0
+          ]
+        ]
+      }
+    },
+    "solve-extreme-units": {
+      "operation": "matrix",
+      "arguments": {
+        "op": "solve",
+        "values": [
+          [
+            2.2250738585072014e-308,
+            8.98846567431158e+307
+          ],
+          [
+            2.2250738585072014e-308,
+            0
+          ]
+        ],
+        "rhs": [
+          0,
+          1
+        ]
+      }
+    }
+  },
+  "results": {
+    "CLI": {
+      "large-radian-real": {
+        "request": {
+          "operation": "evaluate",
+          "arguments": {
+            "expression": "sin(x)",
+            "variables": {
+              "x": 3537118876014220
+            },
+            "angleMode": "radians"
+          }
+        },
+        "rawResponse": {
+          "ok": true,
+          "result": {
+            "exact": false,
+            "text": "0",
+            "value": {
+              "real": {
+                "_0": 0
+              }
+            }
+          }
+        },
+        "value": {
+          "exact": false,
+          "text": "0",
+          "value": {
+            "real": {
+              "_0": 0
+            }
+          }
+        },
+        "issues": [
+          "ValueError: A known nonzero large-radian sine was lost",
+          "The identical exactly representable integer differs between real and exact input paths"
+        ],
+        "referenceCheck": null,
+        "passed": false
+      },
+      "large-radian-exact": {
+        "request": {
+          "operation": "evaluate",
+          "arguments": {
+            "expression": "sin(3537118876014220)",
+            "angleMode": "radians"
+          }
+        },
+        "rawResponse": {
+          "ok": true,
+          "result": {
+            "exact": false,
+            "text": "-0.137446488227799",
+            "value": {
+              "real": {
+                "_0": -0.13744648822779856
+              }
+            }
+          }
+        },
+        "value": {
+          "exact": false,
+          "text": "-0.137446488227799",
+          "value": {
+            "real": {
+              "_0": -0.13744648822779856
+            }
+          }
+        },
+        "issues": [],
+        "referenceCheck": {
+          "actual": -0.13744648822779856,
+          "reference": -0.13744648822779856,
+          "referenceMethod": "Python math.sin at the exact binary64 integer; cross-checked against the separate exact-input product path"
+        },
+        "passed": true
+      },
+      "inverse-extreme-units": {
+        "request": {
+          "operation": "matrix",
+          "arguments": {
+            "op": "inverse",
+            "values": [
+              [
+                2.2250738585072014e-308,
+                8.98846567431158e+307
+              ],
+              [
+                2.2250738585072014e-308,
+                0
+              ]
+            ]
+          }
+        },
+        "rawResponse": {
+          "ok": true,
+          "result": {
+            "values": [
+              [
+                0,
+                4.49423283715579e+307
+              ],
+              [
+                1.1125369292536007e-308,
+                0
+              ]
+            ]
+          }
+        },
+        "value": {
+          "values": [
+            [
+              0,
+              4.49423283715579e+307
+            ],
+            [
+              1.1125369292536007e-308,
+              0
+            ]
+          ]
+        },
+        "issues": [
+          "ValueError: Representable inverse coordinates differ from exact powers of two"
+        ],
+        "referenceCheck": null,
+        "passed": false
+      },
+      "solve-extreme-units": {
+        "request": {
+          "operation": "matrix",
+          "arguments": {
+            "op": "solve",
+            "values": [
+              [
+                2.2250738585072014e-308,
+                8.98846567431158e+307
+              ],
+              [
+                2.2250738585072014e-308,
+                0
+              ]
+            ],
+            "rhs": [
+              0,
+              1
+            ]
+          }
+        },
+        "rawResponse": {
+          "ok": true,
+          "result": {
+            "kind": "unique",
+            "maximumResidual": 1,
+            "nullspaceBasis": [],
+            "particular": [
+              4.49423283715579e+307,
+              0
+            ],
+            "rank": 2
+          }
+        },
+        "value": {
+          "kind": "unique",
+          "maximumResidual": 1,
+          "nullspaceBasis": [],
+          "particular": [
+            4.49423283715579e+307,
+            0
+          ],
+          "rank": 2
+        },
+        "issues": [
+          "ValueError: Representable solution coordinates differ from exact powers of two"
+        ],
+        "referenceCheck": null,
+        "passed": false
+      }
+    },
+    "MCP": {
+      "large-radian-real": {
+        "request": {
+          "operation": "evaluate",
+          "arguments": {
+            "expression": "sin(x)",
+            "variables": {
+              "x": 3537118876014220
+            },
+            "angleMode": "radians"
+          }
+        },
+        "rawResponse": {
+          "id": "large-radian-real",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"exact\":false,\"text\":\"0\",\"value\":{\"real\":{\"_0\":0}}}",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "exact": false,
+              "text": "0",
+              "value": {
+                "real": {
+                  "_0": 0
+                }
+              }
+            }
+          }
+        },
+        "value": {
+          "exact": false,
+          "text": "0",
+          "value": {
+            "real": {
+              "_0": 0
+            }
+          }
+        },
+        "issues": [
+          "ValueError: A known nonzero large-radian sine was lost",
+          "The identical exactly representable integer differs between real and exact input paths"
+        ],
+        "referenceCheck": null,
+        "passed": false
+      },
+      "large-radian-exact": {
+        "request": {
+          "operation": "evaluate",
+          "arguments": {
+            "expression": "sin(3537118876014220)",
+            "angleMode": "radians"
+          }
+        },
+        "rawResponse": {
+          "id": "large-radian-exact",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"exact\":false,\"text\":\"-0.137446488227799\",\"value\":{\"real\":{\"_0\":-0.13744648822779856}}}",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "exact": false,
+              "text": "-0.137446488227799",
+              "value": {
+                "real": {
+                  "_0": -0.13744648822779856
+                }
+              }
+            }
+          }
+        },
+        "value": {
+          "exact": false,
+          "text": "-0.137446488227799",
+          "value": {
+            "real": {
+              "_0": -0.13744648822779856
+            }
+          }
+        },
+        "issues": [],
+        "referenceCheck": {
+          "actual": -0.13744648822779856,
+          "reference": -0.13744648822779856,
+          "referenceMethod": "Python math.sin at the exact binary64 integer; cross-checked against the separate exact-input product path"
+        },
+        "passed": true
+      },
+      "inverse-extreme-units": {
+        "request": {
+          "operation": "matrix",
+          "arguments": {
+            "op": "inverse",
+            "values": [
+              [
+                2.2250738585072014e-308,
+                8.98846567431158e+307
+              ],
+              [
+                2.2250738585072014e-308,
+                0
+              ]
+            ]
+          }
+        },
+        "rawResponse": {
+          "id": "inverse-extreme-units",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"values\":[[0,4.49423283715579e+307],[1.1125369292536007e-308,0]]}",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "values": [
+                [
+                  0,
+                  4.49423283715579e+307
+                ],
+                [
+                  1.1125369292536007e-308,
+                  0
+                ]
+              ]
+            }
+          }
+        },
+        "value": {
+          "values": [
+            [
+              0,
+              4.49423283715579e+307
+            ],
+            [
+              1.1125369292536007e-308,
+              0
+            ]
+          ]
+        },
+        "issues": [
+          "ValueError: Representable inverse coordinates differ from exact powers of two"
+        ],
+        "referenceCheck": null,
+        "passed": false
+      },
+      "solve-extreme-units": {
+        "request": {
+          "operation": "matrix",
+          "arguments": {
+            "op": "solve",
+            "values": [
+              [
+                2.2250738585072014e-308,
+                8.98846567431158e+307
+              ],
+              [
+                2.2250738585072014e-308,
+                0
+              ]
+            ],
+            "rhs": [
+              0,
+              1
+            ]
+          }
+        },
+        "rawResponse": {
+          "id": "solve-extreme-units",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"kind\":\"unique\",\"maximumResidual\":1,\"nullspaceBasis\":[],\"particular\":[4.49423283715579e+307,0],\"rank\":2}",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "kind": "unique",
+              "maximumResidual": 1,
+              "nullspaceBasis": [],
+              "particular": [
+                4.49423283715579e+307,
+                0
+              ],
+              "rank": 2
+            }
+          }
+        },
+        "value": {
+          "kind": "unique",
+          "maximumResidual": 1,
+          "nullspaceBasis": [],
+          "particular": [
+            4.49423283715579e+307,
+            0
+          ],
+          "rank": 2
+        },
+        "issues": [
+          "ValueError: Representable solution coordinates differ from exact powers of two"
+        ],
+        "referenceCheck": null,
+        "passed": false
+      }
+    }
+  },
+  "transcripts": {
+    "CLI": [
+      {
+        "requests": [
+          {
+            "operation": "evaluate",
+            "arguments": {
+              "expression": "sin(x)",
+              "variables": {
+                "x": 3537118876014220
+              },
+              "angleMode": "radians"
+            }
+          },
+          {
+            "operation": "evaluate",
+            "arguments": {
+              "expression": "sin(3537118876014220)",
+              "angleMode": "radians"
+            }
+          },
+          {
+            "operation": "matrix",
+            "arguments": {
+              "op": "inverse",
+              "values": [
+                [
+                  2.2250738585072014e-308,
+                  8.98846567431158e+307
+                ],
+                [
+                  2.2250738585072014e-308,
+                  0
+                ]
+              ]
+            }
+          },
+          {
+            "operation": "matrix",
+            "arguments": {
+              "op": "solve",
+              "values": [
+                [
+                  2.2250738585072014e-308,
+                  8.98846567431158e+307
+                ],
+                [
+                  2.2250738585072014e-308,
+                  0
+                ]
+              ],
+              "rhs": [
+                0,
+                1
+              ]
+            }
+          }
+        ],
+        "exitCode": 0,
+        "stdout": "{\"ok\":true,\"result\":{\"exact\":false,\"text\":\"0\",\"value\":{\"real\":{\"_0\":0}}}}\n{\"ok\":true,\"result\":{\"exact\":false,\"text\":\"-0.137446488227799\",\"value\":{\"real\":{\"_0\":-0.13744648822779856}}}}\n{\"ok\":true,\"result\":{\"values\":[[0,4.49423283715579e+307],[1.1125369292536007e-308,0]]}}\n{\"ok\":true,\"result\":{\"kind\":\"unique\",\"maximumResidual\":1,\"nullspaceBasis\":[],\"particular\":[4.49423283715579e+307,0],\"rank\":2}}\n",
+        "stderr": ""
+      }
+    ],
+    "MCP": [
+      {
+        "requests": [
+          {
+            "jsonrpc": "2.0",
+            "id": "initialize",
+            "method": "initialize",
+            "params": {
+              "protocolVersion": "2025-11-25",
+              "capabilities": {},
+              "clientInfo": {
+                "name": "axiom-formula-context-reference",
+                "version": "1"
+              }
+            }
+          },
+          {
+            "jsonrpc": "2.0",
+            "method": "notifications/initialized"
+          },
+          {
+            "jsonrpc": "2.0",
+            "id": "large-radian-real",
+            "method": "tools/call",
+            "params": {
+              "name": "evaluate",
+              "arguments": {
+                "expression": "sin(x)",
+                "variables": {
+                  "x": 3537118876014220
+                },
+                "angleMode": "radians"
+              }
+            }
+          },
+          {
+            "jsonrpc": "2.0",
+            "id": "large-radian-exact",
+            "method": "tools/call",
+            "params": {
+              "name": "evaluate",
+              "arguments": {
+                "expression": "sin(3537118876014220)",
+                "angleMode": "radians"
+              }
+            }
+          },
+          {
+            "jsonrpc": "2.0",
+            "id": "inverse-extreme-units",
+            "method": "tools/call",
+            "params": {
+              "name": "matrix",
+              "arguments": {
+                "op": "inverse",
+                "values": [
+                  [
+                    2.2250738585072014e-308,
+                    8.98846567431158e+307
+                  ],
+                  [
+                    2.2250738585072014e-308,
+                    0
+                  ]
+                ]
+              }
+            }
+          },
+          {
+            "jsonrpc": "2.0",
+            "id": "solve-extreme-units",
+            "method": "tools/call",
+            "params": {
+              "name": "matrix",
+              "arguments": {
+                "op": "solve",
+                "values": [
+                  [
+                    2.2250738585072014e-308,
+                    8.98846567431158e+307
+                  ],
+                  [
+                    2.2250738585072014e-308,
+                    0
+                  ]
+                ],
+                "rhs": [
+                  0,
+                  1
+                ]
+              }
+            }
+          }
+        ],
+        "exitCode": 0,
+        "stdout": "{\"id\":\"initialize\",\"jsonrpc\":\"2.0\",\"result\":{\"capabilities\":{\"tools\":{\"listChanged\":false}},\"instructions\":\"Offline math and editable documents through Axiom's shared engine. Inspect convergence, residuals, domains and diagnostics. Rendered images are not editable documents. Existing file saves require revision preconditions. Recognition results require review before calculation.\",\"protocolVersion\":\"2025-11-25\",\"serverInfo\":{\"name\":\"axiom-mcp\",\"title\":\"Axiom\",\"version\":\"0.1.0-beta.1\"}}}\n{\"id\":\"solve-extreme-units\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"kind\\\":\\\"unique\\\",\\\"maximumResidual\\\":1,\\\"nullspaceBasis\\\":[],\\\"particular\\\":[4.49423283715579e+307,0],\\\"rank\\\":2}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"kind\":\"unique\",\"maximumResidual\":1,\"nullspaceBasis\":[],\"particular\":[4.49423283715579e+307,0],\"rank\":2}}}\n{\"id\":\"inverse-extreme-units\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"values\\\":[[0,4.49423283715579e+307],[1.1125369292536007e-308,0]]}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"values\":[[0,4.49423283715579e+307],[1.1125369292536007e-308,0]]}}}\n{\"id\":\"large-radian-real\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"exact\\\":false,\\\"text\\\":\\\"0\\\",\\\"value\\\":{\\\"real\\\":{\\\"_0\\\":0}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"exact\":false,\"text\":\"0\",\"value\":{\"real\":{\"_0\":0}}}}}\n{\"id\":\"large-radian-exact\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"exact\\\":false,\\\"text\\\":\\\"-0.137446488227799\\\",\\\"value\\\":{\\\"real\\\":{\\\"_0\\\":-0.13744648822779856}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"exact\":false,\"text\":\"-0.137446488227799\",\"value\":{\"real\":{\"_0\":-0.13744648822779856}}}}}\n",
+        "stderr": ""
+      }
+    ]
+  },
+  "verificationIssues": [],
+  "scope": "Four real CLI/MCP requests, with exact-bit matrix identities and an independent large-radian sine reference. Not full functional, native or physical acceptance.",
+  "productSourceTree": "907ec5749b9cb3126a157c499edd6d3cbfd38ec7",
+  "binarySHA256": {
+    "axiom": "edba59c3b0f53194eade795212fe2707bd7c5fd78e6d68b2669541792109abdd",
+    "axiom-mcp": "c2055fcfde827ac08b272d5fdab4815f51b9d072c6104f4d84c89048119acbd7"
+  },
+  "adjacentResourceSHA256": {
+    "Axiom_AxiomDocument.resources/function-plugin.schema.json": "a72a2b298e8de0329c8be5a479232ad7c3ddf2e5e159c4a00813c6562c0d9b32",
+    "Axiom_AxiomDocument.resources/geometry.schema.json": "c2cf45e02d93dfedb2e75f195f3920d266a1c790f08ca8fc411d00fa0d5f6637",
+    "Axiom_AxiomDocument.resources/plot-series.schema.json": "5040c8f84a85dd6364a9231196b16bd4b7f4ae5d0926d39718cf5d80e0d3da0e",
+    "Axiom_AxiomDocument.resources/strokes.schema.json": "cea241c32454bcd975734b93ce1d9ecf42466382c6016609e05a3e881e21183f",
+    "Axiom_AxiomDocument.resources/workspace.schema.json": "0d081bb1ff3485c8fb3bf0e1c4a66ea18067a9e0a24504a2c6e85f8112d7f73d",
+    "Axiom_AxiomVersion.resources/Version.json": "6a5bd1f5d2c10b62f7eb2bfbdcfd5e02ec21c5d8ef553edca16af104a0d046bf"
+  },
+  "versionTranscript": {
+    "exitCode": 0,
+    "stdout": "{\"build\":\"63\",\"displayName\":\"Axiom 0.1.0 Beta 1\",\"version\":\"0.1.0-beta.1\"}\n",
+    "stderr": ""
+  },
+  "sourceFingerprintAfter": "da7f494ddb7d1b3ba857155de75d7281416aaf17ecc6ae5d270c0154f3fd5f6d",
+  "finishedAt": "2026-12-31T06:08:42.874620+00:00",
+  "caseCountPerProtocol": 4,
+  "passedPerProtocol": {
+    "CLI": 1,
+    "MCP": 1
+  },
+  "passed": false
+}
