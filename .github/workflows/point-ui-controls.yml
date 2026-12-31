@@ -1,0 +1,44 @@
+name: Validate native point UI driver structure
+on:
+  push:
+    branches: [codex/native-point-interaction-20261231]
+    paths:
+      - 'Tests/AxiomStudentUITests/**'
+      - 'script/student_attachments.py'
+      - 'script/test_native_student_ui.py'
+      - 'script/verify_native_student_document.py'
+      - '.github/workflows/point-ui-controls.yml'
+permissions:
+  contents: read
+jobs:
+  controls:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - name: Check Python and original attachment controls
+        run: |
+          set -euo pipefail
+          mkdir -p artifacts/point-ui-controls
+          python3 -m py_compile script/student_attachments.py script/test_native_student_ui.py script/verify_native_student_document.py
+          python3 script/test_student_attachments.py 2>&1 | tee artifacts/point-ui-controls/transport.log
+          python3 script/test_native_student_evidence.py 2>&1 | tee artifacts/point-ui-controls/attachment-binding.log
+          python3 script/test_native_student_ui.py --check-configuration 2>&1 | tee artifacts/point-ui-controls/configuration.json
+          python3 script/check_repository.py 2>&1 | tee artifacts/point-ui-controls/repository.log
+          python3 - <<'PY'
+          import json, subprocess
+          from pathlib import Path
+          Path('artifacts/point-ui-controls/Scope.json').write_text(json.dumps({
+              'sourceCommit': subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip(),
+              'scope': 'Python and existing attachment/project controls only',
+              'nativeUIExecution': 'not-run',
+              'physicalTrackpadAcceptance': 'pending'
+          }, indent=2)+'\n')
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: Axiom-point-ui-controls-${{ github.sha }}
+          path: artifacts/point-ui-controls/
+          if-no-files-found: error
+          retention-days: 14

@@ -1,5 +1,19 @@
 # Axiom development continuation
 
+## PointDriverIntegration65 on `codex/cloud-computation-20261231`, build 65
+
+Parent `f5af857b82d40963843d3d86dd9b75fbd05344e3`. The source fingerprint is
+`7b57fe1f304587c92788661919bd046fccda4edd71280a3f9b6e25d7a9cd2854`. [Results and commands](Evidence/Cloud-PointDriverIntegration65.json)
+and [raw outputs](Evidence/Cloud-PointDriverIntegration65.zip) are from Linux before the push.
+
+Integrated point dragging, keyboard movement, undo and redo, and the original two-window Mac records. Both recorded native runs passed byte-level replay against archived documents, actual canvas images and structured results. All 27 captured records for 7fc342f match the original attachment. The current helpers also read its original graph file. The point gesture additions await a new native result.
+
+[Two-window Mac data](Evidence/NativeMultiwindow-7fc342f.json) and
+[original archive](Evidence/Cloud-Student-7fc342f.zip) belong to 7fc342f. The
+[separate 92d1709 Mac run](https://github.com/airanluo-dot/Axiom/actions/runs/52936835735)
+adds drag, tracing, image and audio tests. Inspect these before updating their
+individual verification states. No physical acceptance is claimed.
+
 ## LinearSupport65 on `codex/cloud-computation-20261231`, build 65
 
 Parent `0d42fdeedea0b0289b83cd42f301ca2629f6617c`. The source fingerprint is
@@ -49,6 +63,27 @@ and [raw outputs](Evidence/Cloud-LinearInputsBefore.zip) are from Linux before t
 Reproduced 7 failed methods out of 9 new geometry regressions. Both helpers passed 7 of 14 original linear cases. Stored inputs at the smallest positive coordinate went through exact decimal interpretation. Projection of tiny or huge segments collapsed, and a representable final distance could suffer intermediate overflow. These are observed failures.
 
 Next integrate f1f9c90 and check all raw inputs and signed zeros. This baseline is intentionally failing.
+
+## Integrated point, native format and offline tone verification
+
+Parent `2aa7098fd20269c0a66cca68edd279137b29a801`, `codex/cloud-student-20261231`, Build 65.
+Pre-push source fingerprint `c541ce3cca455825175c4c080ea1cd8dac783b8a90ff9b2ca75981607c5718b0`.
+
+The prior 7fc342f compact Mac archive and original 27 files are retained. The next Mac job runs the source and appearance methods, five actual AVAudioEngine and Core Text tests, all twelve PNG/PDF exchanges and the extended original student plus independent point gesture workflow. Each real Apple check can record failures independently. Local syntax parsing, actionlint, 28 transport controls, 15 image-verifier controls and historical canvas replay passed. The new workflow has not run locally.
+
+Linux checks cover syntax and the historical attachment controls only.
+Verify the packaged app with `python3 script/test_native_student_ui.py --app dist/Axiom.app --output artifacts/native-student-ui`
+on Apple Silicon. No new native or physical acceptance is inferred.
+
+## Actual native multiwindow evidence retained
+
+Source `7fc342f9dfa52d29f13a1a15938791c10098ab0d`, Build 65, passed [native run 52933142628](https://github.com/airanluo-dot/Axiom/actions/runs/52933142628): three native editor/appearance component tests and one complete 14-step UI flow, both actual documents read back by CLI/MCP. All three canvases were 532x354 with 19 original probes each; save/reopen PNGs identical, post-window PNG has a different hash and shows a hover marker, while retaining all probes. Source artifact 18316817470 was independently downloaded and hashed in reader 52935786157. Original log, parsed review and two raw screenshots are preserved in Docs/Evidence/NativeMultiwindow-7fc342f*. Only source-specific partial coverage is recorded; current later code, point interaction, native tone and physical acceptance remain pending.
+
+
+## Native point interaction validation prepared
+
+Base `bea175ace144468caf79644541923420165edfca`; adds a real third-window UI flow for literal point drag, pointer/keyboard trace, keyboard movement, document Undo/Redo and native save/reopen. Both packaged readers inspect the actual edited file through read-only document.open and plot.interaction. Original student curve assertions are unchanged. Code is committed for the next combined native run; no macOS, physical trackpad or coverage acceptance pass is claimed. See Docs/NativePointInteractionValidation.md.
+
 
 ## NaturalContext65 on `codex/cloud-computation-20261231`, build 65
 

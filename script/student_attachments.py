@@ -14,6 +14,9 @@ STEPS = {'00-empty-workspace', '01-entered-curves-and-intersections', '02-canvas
          '03-location', '04-location', '03-system-save-panel', '04-system-open-panel', '05-reopened-curves-and-intersections',
          '06-canvas-after-reopen', '07-new-window', '07-independent-window-after-redo',
          '07-location', '07-system-save-panel', '08-original-after-independent-window',
+         '09-point-before-drag', '10-point-after-drag', '11-point-after-keyboard',
+         '12-point-after-redo', '13-location', '13-system-save-panel',
+         '14-location', '14-system-open-panel', '15-point-after-reopen',
          '99-final-ui-state', 'failure'}
 ALLOWED = {'UIResults.json', '00-open-panel-accessibility.txt'} | {
     name+suffix for name in STEPS for suffix in ('.png', '-accessibility.txt')}

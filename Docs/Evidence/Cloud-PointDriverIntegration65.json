@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "recordedUTC": "2026-12-31T09:12:38.142075+00:00",
+  "version": {
+    "major": 0,
+    "minor": 1,
+    "patch": 0,
+    "prerelease": [
+      "beta",
+      "1"
+    ],
+    "build": 65,
+    "product": "Axiom",
+    "marketing": "0.1.0",
+    "semver": "0.1.0-beta.1",
+    "tag": "v0.1.0-beta.1",
+    "title": "Axiom 0.1.0 Beta 1",
+    "channel": "beta"
+  },
+  "branch": "codex/cloud-computation-20261231",
+  "parentCommit": "f5af857b82d40963843d3d86dd9b75fbd05344e3",
+  "sourceFingerprint": "7b57fe1f304587c92788661919bd046fccda4edd71280a3f9b6e25d7a9cd2854",
+  "platform": "Linux x86_64",
+  "swift": "Swift version 6.2 (swift-6.2-RELEASE)\nTarget: x86_64-unknown-linux-gnu",
+  "commands": [
+    "python3 script/test_student_canvas_archive.py -v",
+    "python3 script/test_native_student_ui.py --check-configuration",
+    "python3 script/test_student_attachments.py",
+    "python3 script/test_native_student_evidence.py",
+    "swiftc -frontend -parse -target arm64-apple-macosx27.0 Tests/AxiomStudentUITests/StudentWorkflowUITests.swift",
+    "python3 script/verify_native_student_document.py /workspace/scratch/student_7fc/artifacts/native-student-ui/Documents/StudentWorkflow.axiom --binary-dir .build/debug --output artifacts/student-stored/PointDriverCombinedResults.json"
+  ],
+  "summary": "Integrated point dragging, keyboard movement, undo and redo, and the original two-window Mac records. Both recorded native runs passed byte-level replay against archived documents, actual canvas images and structured results. All 27 captured records for 7fc342f match the original attachment. The current helpers also read its original graph file. The point gesture additions await a new native result.",
+  "details": {
+    "merged": "92d1709695eb16faadb61fb6d9ad1d68a7c61653",
+    "nativeEvidenceSource": "7fc342f9dfa52d29f13a1a15938791c10098ab0d",
+    "primaryDigest": "e35501093607a5e5122d2be4da9c349fecba219075a3a6b8e06ee22d802173e8",
+    "secondArchiveIndependentlyMatchedHere": true,
+    "xcresultsDigest": "49f83d9f77601cce13cbe15f5e5ba4233ebdf64673ff64ffcbc618eca60c07a2",
+    "pointTestExecutedByLinux": false
+  },
+  "nativeUIExecuted": false,
+  "releaseAcceptance": "pending",
+  "requirements": {
+    "AGENT-020": "Verified two retained Mac documents, four block identities and the archived protocol responses. Current Linux helpers rechecked the graph document."
+  },
+  "files": [
+    {
+      "path": "Docs/Evidence/NativeMultiwindow-7fc342f.json",
+      "bytes": 29302,
+      "sha256": "aaf4c6ab16ba972f970208585059af0a2290247ebf6753d6b8e89db22418eca7"
+    },
+    {
+      "path": "artifacts/student-stored/PointDriverCombinedResults.json",
+      "bytes": 140458,
+      "sha256": "d4517273ede8ff1e67a9caaf39a2fd606ed9922ab440665b17236f81835fbe04"
+    },
+    {
+      "path": "logs/point-joined-65.log",
+      "bytes": 3019,
+      "sha256": "4e6ec32dc83e17da4417e9512fff056df47d1935f30a8c18eeabab7faf1975cf"
+    },
+    {
+      "path": "logs/multi-archive-readback.log",
+      "bytes": 374,
+      "sha256": "a63e0fb495f61de5aa1f3303bbaecdd624930df9a18d8e11ce1712e3febb3c10"
+    }
+  ],
+  "archive": {
+    "path": "Docs/Evidence/Cloud-PointDriverIntegration65.zip",
+    "sha256": "d50c0896fdfc8dc35d0038523655331b8ab679671da7ae88e98c4f8092afcc28",
+    "bytes": 17297
+  }
+}

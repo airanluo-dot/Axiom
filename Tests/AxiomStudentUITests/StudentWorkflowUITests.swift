@@ -152,6 +152,10 @@ final class StudentWorkflowUITests: XCTestCase {
             try write(receipt, to: output)
             receipt["independentWindow"] = try verifyIndependentWindow(
                 original: document, savedBytes: savedBytes, app: app, output: output)
+            receipt["currentStep"] = "point-drag-trace-undo"
+            try write(receipt, to: output)
+            receipt["pointInteraction"] = try verifyPointInteraction(
+                original: document, savedBytes: savedBytes, app: app, output: output)
             receipt["currentStep"] = "complete"
             receipt["status"] = "passed"
             receipt["completedSteps"] = ["new", "type-two-formulas", "draw-two-curves", "show-exact-intersections",
@@ -264,6 +268,149 @@ final class StudentWorkflowUITests: XCTestCase {
                 "originalCanvasAfter": canvas]
     }
 
+    /// The third document starts empty. Only actual mouse and keyboard events
+    /// change its point; the saved source is read back, never injected.
+    @MainActor
+    private func verifyPointInteraction(original: URL, savedBytes: Data,
+                                        app: XCUIApplication, output: EvidenceState) throws -> [String: Any] {
+        app.typeKey("w", modifierFlags: .command)
+        try wait(element("workspace.insert", app), predicate: "exists == false",
+                 message: "The first document did not close before the point workflow")
+        app.typeKey("n", modifierFlags: .command)
+        try require(app.windows.buttons["新建表达式"].firstMatch.waitForExistence(timeout: 15),
+                    "The point workflow did not begin with an empty native document")
+        try addPlot(title: "交互点", source: "(1,2)", app: app)
+        let canvas = element("workspace.plot2d.canvas", app)
+        try wait(canvas, predicate: "label == %@", argument: "二维数学图像，1 个图形分量",
+                 message: "The point workflow did not produce exactly one graph component")
+        try wait(element("workspace.plot2d.rendering", app), predicate: "exists == false",
+                 message: "The initial point did not finish rendering")
+        let editor = try sourceEditor(app)
+        let frame = canvas.frame
+        try require(frame.width >= 180 && frame.height >= 180, "Point Canvas is too small for mouse-coordinate assertions")
+        let start = canvas.coordinate(withNormalizedOffset: CGVector(dx: 0.55, dy: 0.4))
+        let destination = canvas.coordinate(withNormalizedOffset: CGVector(dx: 0.65, dy: 0.3))
+        start.hover()
+        try wait(canvas, predicate: "value == %@", argument: "交互点，x 等于 1，y 等于 2",
+                 message: "Pointer tracing did not report the actual original point")
+        try capture("09-point-before-drag", app: app, output: output)
+        start.click(forDuration: 0.25, thenDragTo: destination)
+        try wait(editor, predicate: "value != %@", argument: "(1,2)",
+                 message: "Dragging the visible point did not edit its source")
+        try wait(element("workspace.plot2d.rendering", app), predicate: "exists == false",
+                 message: "Dragged point did not finish rendering")
+        let draggedSource = try sourceValue(editor)
+        let dragged = try keyboardPointTrace(app: app, canvas: canvas)
+        // Event destinations are quantized to screen coordinates. This is a
+        // one-screen-point input bound, not an engine accuracy tolerance.
+        let tolerance = [20 / Double(frame.width) + 0.00002, 20 / Double(frame.height) + 0.00002]
+        try require(abs(dragged[0] - 3) <= tolerance[0] && abs(dragged[1] - 4) <= tolerance[1],
+                    "The mouse drag did not map to the independent default-viewport destination")
+        try require(!element("workspace.plot2d.interaction-error", app).exists,
+                    "Native point dragging reported an interaction error")
+        try capture("10-point-after-drag", app: app, output: output)
+
+        app.typeKey(.rightArrow, modifierFlags: .option)
+        try wait(editor, predicate: "value != %@", argument: draggedSource,
+                 message: "Option-Right did not move the focused point")
+        try wait(element("workspace.plot2d.rendering", app), predicate: "exists == false",
+                 message: "Keyboard-moved point did not finish rendering")
+        let nudgedSource = try sourceValue(editor)
+        let nudged = try keyboardPointTrace(app: app, canvas: canvas)
+        try require(abs(nudged[0] - dragged[0] - 0.2) <= 0.00004 && abs(nudged[1] - dragged[1]) <= 0.00004,
+                    "Keyboard movement did not apply one percent of the unchanged viewport")
+        try capture("11-point-after-keyboard", app: app, output: output)
+
+        app.typeKey("z", modifierFlags: .command)
+        try wait(editor, predicate: "value == %@", argument: draggedSource,
+                 message: "One native Undo did not restore the complete pre-nudge source")
+        app.typeKey("z", modifierFlags: .command)
+        try wait(editor, predicate: "value == %@", argument: "(1,2)",
+                 message: "One more native Undo did not restore the entire drag as one document edit")
+        let undone = try keyboardPointTrace(app: app, canvas: canvas)
+        try require(undone == [1,2], "Coordinate tracing retained a stale point after Undo")
+        app.typeKey("z", modifierFlags: [.command, .shift])
+        try wait(editor, predicate: "value == %@", argument: draggedSource,
+                 message: "Native Redo did not restore the complete drag")
+        app.typeKey("z", modifierFlags: [.command, .shift])
+        try wait(editor, predicate: "value == %@", argument: nudgedSource,
+                 message: "Native Redo did not restore the keyboard movement")
+        let redone = try keyboardPointTrace(app: app, canvas: canvas)
+        try require(redone == nudged, "Coordinate tracing changed after native Redo")
+        try capture("12-point-after-redo", app: app, output: output)
+
+        let document = original.deletingLastPathComponent().appendingPathComponent("DraggedPoint.axiom")
+        try require(!FileManager.default.fileExists(atPath: document.path), "Refusing to overwrite an existing point document")
+        try save(document, app: app, output: output, evidencePrefix: "13")
+        let bytes = try Data(contentsOf: document)
+        let object = try JSONSerialization.jsonObject(with: bytes) as? [String: Any]
+        let blocks = object?["blocks"] as? [[String: Any]] ?? []
+        let settings = object?["settings"] as? [String: Any] ?? [:]
+        try require(blocks.count == 1 && blocks[0]["source"] as? String == nudgedSource &&
+                    blocks[0]["kind"] as? String == "plot2D" && blocks[0]["title"] as? String == "交互点",
+                    "The system writer did not save the actual edited point")
+        for (key, expected) in ["xMin": -10.0, "xMax": 10.0, "yMin": -10.0, "yMax": 10.0] {
+            try require((settings[key] as? NSNumber)?.doubleValue == expected,
+                        "Point dragging accidentally panned or changed the viewport")
+        }
+        app.typeKey("w", modifierFlags: .command)
+        try wait(canvas, predicate: "exists == false", message: "The point document did not close")
+        try open(document, app: app, output: output, evidencePrefix: "14")
+        try show2D(app)
+        try selectBlock("交互点", source: nudgedSource, app: app)
+        let reopened = try keyboardPointTrace(app: app, canvas: element("workspace.plot2d.canvas", app))
+        try require(reopened == nudged, "Reopening the point document changed its traced coordinates")
+        try capture("15-point-after-reopen", app: app, output: output)
+        app.typeKey("s", modifierFlags: .command)
+        try require(try Data(contentsOf: document) == bytes, "Point readback or tracing rewrote its saved document")
+        try require(try Data(contentsOf: original) == savedBytes, "Point interaction changed the original curve document")
+        return ["status": "passed", "input": "(1,2)", "title": "交互点",
+                "mouseTarget": [3.0,4.0], "screenPointTolerance": tolerance,
+                "canvasFrame": [Double(frame.minX),Double(frame.minY),Double(frame.width),Double(frame.height)],
+                "viewport": [-10,10,-10,10], "afterMouseDrag": dragged, "afterKeyboardMove": nudged,
+                "afterUndo": undone, "afterRedo": redone, "afterReopen": reopened,
+                "sources": ["initial": "(1,2)", "dragged": draggedSource, "nudged": nudgedSource],
+                "commands": ["mouse-hover", "mouse-drag", "right-arrow-trace", "option-right-arrow",
+                             "command-z", "command-z", "command-shift-z", "command-shift-z",
+                             "system-save-panel", "system-open-panel"],
+                "documentPath": document.path, "documentSHA256": digest(bytes),
+                "reopenedDocumentSHA256": digest(try Data(contentsOf: document)),
+                "originalDocumentSHA256After": digest(try Data(contentsOf: original)),
+                "physicalTrackpadAcceptance": "pending"]
+    }
+
+    @MainActor
+    private func sourceValue(_ editor: XCUIElement) throws -> String {
+        guard let value = editor.value as? String, !value.isEmpty else {
+            throw WorkflowFailure(message: "The actual point source editor is empty")
+        }
+        return value
+    }
+
+    @MainActor
+    private func keyboardPointTrace(app: XCUIApplication, canvas: XCUIElement) throws -> [Double] {
+        try wait(canvas, predicate: "label == %@", argument: "二维数学图像，1 个图形分量",
+                 message: "The point trace has no single rendered component")
+        try wait(element("workspace.plot2d.rendering", app), predicate: "exists == false",
+                 message: "The point trace was requested before rendering finished")
+        // Focus an empty visible canvas location, not an editor or a point
+        // with a click action. The Right key then traces the real component.
+        canvas.coordinate(withNormalizedOffset: CGVector(dx: 0.05, dy: 0.05)).click()
+        app.typeKey(.rightArrow, modifierFlags: [])
+        try wait(canvas, predicate: "value BEGINSWITH %@", argument: "交互点，x 等于 ",
+                 message: "Keyboard tracing did not publish accessible point coordinates")
+        guard let value = canvas.value as? String else {
+            throw WorkflowFailure(message: "The point Canvas has no coordinate accessibility value")
+        }
+        let parts = value.components(separatedBy: "，")
+        guard parts.count == 3, parts[0] == "交互点", parts[1].hasPrefix("x 等于 "),
+              parts[2].hasPrefix("y 等于 "), let x = Double(parts[1].dropFirst(5)),
+              let y = Double(parts[2].dropFirst(5)), x.isFinite, y.isFinite else {
+            throw WorkflowFailure(message: "Cannot read actual traced coordinates: " + value)
+        }
+        return [x,y]
+    }
+
     @MainActor
     private func addPlot(title: String, source: String, app: XCUIApplication) throws {
         element("workspace.insert", app).click()
@@ -363,12 +510,12 @@ final class StudentWorkflowUITests: XCTestCase {
     }
 
     @MainActor
-    private func open(_ document: URL, app: XCUIApplication, output: EvidenceState) throws {
+    private func open(_ document: URL, app: XCUIApplication, output: EvidenceState, evidencePrefix: String = "04") throws {
         app.typeKey("o", modifierFlags: .command)
         let open = app.windows["open-panel"].buttons["OKButton"].firstMatch
         try require(open.waitForExistence(timeout: 15), "The real NSOpenPanel did not appear")
-        try goTo(document, app: app, output: output, step: "04-location")
-        try capture("04-system-open-panel", app: app, output: output)
+        try goTo(document, app: app, output: output, step: "\(evidencePrefix)-location")
+        try capture("\(evidencePrefix)-system-open-panel", app: app, output: output)
         if open.exists {
             try require(open.isEnabled && open.isHittable, "The UI-saved file is not selectable in NSOpenPanel")
             open.click()

@@ -205,6 +205,8 @@ def main():
             receipt['uiReceipt'] = {'path': ui_path.name, 'sha256': digest(ui_path), 'status': ui.get('status')}
             if ui.get('status') != 'passed' or ui.get('nativeUIExecuted') is not True:
                 receipt['verificationIssues'].append('The UI test did not complete the full typed/save/reopen workflow')
+            if ui.get('pointInteraction', {}).get('status') != 'passed':
+                receipt['verificationIssues'].append('The actual point drag, coordinate trace and native undo/redo workflow did not complete')
         else:
             receipt['verificationIssues'].append('No UI test receipt; an empty/aborted test run is not a pass')
         # Continue the independent read-only diagnostic even after a failed UI
