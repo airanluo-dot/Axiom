@@ -88,6 +88,12 @@ def check_configuration(root=ROOT):
             and project.count('BUNDLE_LOADER = "$(TEST_HOST)";') == 2
             and 'dependencies = (C60000000000000000000005);' in project,
             'Debug/Release test bundle settings are not associated with the actual Axiom app')
+    entries = scheme.findall('./BuildAction/BuildActionEntries/BuildActionEntry')
+    require(len(entries) == 2
+            and [entry.find('BuildableReference').get('BlueprintIdentifier') for entry in entries] == [HOST_ID, TARGET_ID]
+            and all(entry.get('buildForTesting') == 'YES' and entry.get('buildForRunning') == 'NO'
+                    for entry in entries),
+            'The testing scheme must explicitly declare the actual app and test bundle')
     action = scheme.find('./TestAction')
     references = scheme.findall('./TestAction/Testables/TestableReference')
     require(action is not None and action.get('buildConfiguration') == 'Debug'
@@ -199,7 +205,9 @@ def check_build_settings(items, derived):
     require(isinstance(items, list), 'Xcode did not return structured build settings')
     app_items = [v for v in items if isinstance(v, dict) and v.get('target') == 'AxiomMac']
     test_items = [v for v in items if isinstance(v, dict) and v.get('target') == TARGET]
-    require(len(app_items) == len(test_items) == 1, 'Actual build settings omit or duplicate the app/test target')
+    require(len(app_items) == len(test_items) == 1,
+            'Actual build settings omit or duplicate the app/test target; observed: '
+            + repr([value.get('target') for value in items if isinstance(value, dict)]))
     host, test = app_items[0]['buildSettings'], test_items[0]['buildSettings']
     app = (Path(host['TARGET_BUILD_DIR']) / host['FULL_PRODUCT_NAME']).resolve()
     executable = (Path(host['TARGET_BUILD_DIR']) / host['EXECUTABLE_PATH']).resolve()
@@ -446,6 +454,15 @@ def main():
             # Raw per-process files are preserved even when their assertions fail.
     except Exception as error:
         receipt['verificationIssues'].append(str(error))
+        # A command may exit zero but return a configuration that fails a later
+        # strict check. Keep that command's original output readable as well.
+        if receipt['commands']:
+            command = receipt['commands'][-1]
+            if 'nonzeroLogs' not in command:
+                command['verificationFailureLogs'] = {
+                    channel: emit_command_log(command['name'], channel, output / command[channel])
+                    for channel in ('stdout', 'stderr')
+                }
     finally:
         try:
             if initial_source is not None:
@@ -462,6 +479,28 @@ def main():
 
 
 class GateControls(unittest.TestCase):
+    def test_actual_settings_require_both_unique_targets_and_the_same_host_binary(self):
+        with TemporaryDirectory() as directory:
+            derived = Path(directory)
+            products = derived / 'Build/Products/Debug'
+            executable = products / 'Axiom.app/Contents/MacOS/Axiom'
+            host = {'target': 'AxiomMac', 'buildSettings': {
+                'TARGET_BUILD_DIR': str(products), 'FULL_PRODUCT_NAME': 'Axiom.app',
+                'EXECUTABLE_PATH': 'Axiom.app/Contents/MacOS/Axiom',
+                'PRODUCT_MODULE_NAME': 'AxiomMac', 'PRODUCT_BUNDLE_IDENTIFIER': APP_IDENTIFIER,
+                'ENABLE_TESTABILITY': 'YES'}}
+            test = {'target': TARGET, 'buildSettings': {
+                'TEST_HOST': str(executable), 'BUNDLE_LOADER': str(executable)}}
+            self.assertEqual(check_build_settings([host, test], derived), products / 'Axiom.app')
+            wrong_host = deepcopy(host)
+            wrong_host['buildSettings']['PRODUCT_MODULE_NAME'] = 'UnrelatedModule'
+            wrong_loader = deepcopy(test)
+            wrong_loader['buildSettings']['BUNDLE_LOADER'] = str(products / 'other')
+            for values in ([test], [host], [host, test, test], [host, host, test],
+                           [wrong_host, test], [host, wrong_loader]):
+                with self.subTest(targets=[item['target'] for item in values]), self.assertRaises(RuntimeError):
+                    check_build_settings(values, derived)
+
     def test_nonzero_logs_keep_complete_files_and_losslessly_bind_emitted_ranges(self):
         with TemporaryDirectory() as directory:
             path = Path(directory) / 'original.stderr.log'

@@ -222,9 +222,9 @@ private final class NativePointReadoutProbe {
                                 "title": title ?? "", "value": value ?? ""])
             }
             pending.append(contentsOf: element.accessibilityChildren() ?? [])
-            if let ordered = element.accessibilityChildrenInNavigationOrder() {
-                for child in ordered { pending.append(child) }
-            }
+            // Navigation-order children are the same AX children reordered.
+            // The typed navigation array traps on real AppKit cell proxies;
+            // retain the public heterogeneous AX hierarchy above instead.
         }
         record(["stage": stage, "visited": visited.count, "nodes": nodes, "readouts": matches],
                marker: "AXIOM_NATIVE_POINT_READOUT_AX")
