@@ -34,7 +34,18 @@ struct FormulaTree: Equatable, Identifiable, Sendable {
     var source: String {
         switch kind {
         case .atom: return text
-        case .row: return children.map(\.source).joined()
+        case .row:
+            return children.reduce(into: "") { result, child in
+                let part = child.source
+                // Named structure serialization must not fuse with a preceding
+                // identifier: a followed by sqrt(...) is not the call asqrt(...).
+                // Plain atom fragments still concatenate when editing a name.
+                if child.beginsWithNamedStructure, let last = result.last,
+                   last.isLetter || last.isNumber || last == "_" || last == "'" {
+                    result += "*"
+                }
+                result += part
+            }
         case .fraction: return "((\(child(0)))/(\(child(1))))"
         case .root: return call(functionName ?? "sqrt", [child(0)])
         case .indexedRoot: return call(functionName ?? "root", [child(0), child(1)])
@@ -42,6 +53,17 @@ struct FormulaTree: Equatable, Identifiable, Sendable {
         case .subscripted: return "{\(child(0))}_{\(child(1))}"
         case .matrix: return call("matrix", ["[" + children.map { "[" + $0.children.map(\.source).joined(separator: ",") + "]" }.joined(separator: ",") + "]"])
         case .cases: return "{" + children.map { $0.children.count == 1 ? $0.child(0) : "\($0.child(1)):\($0.child(0))" }.joined(separator: ",") + "}"
+        }
+    }
+
+    private var beginsWithNamedStructure: Bool {
+        switch kind {
+        case .root, .indexedRoot, .matrix: return true
+        case .row:
+            // Empty caret slots and nested insertion rows do not hide the
+            // actual first mathematical structure from the outer boundary.
+            return children.first(where: { !$0.source.isEmpty })?.beginsWithNamedStructure ?? false
+        default: return false
         }
     }
 
