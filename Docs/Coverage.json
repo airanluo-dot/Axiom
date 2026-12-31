@@ -8066,6 +8066,14 @@
           "sourceFingerprint": "0b0882784e783b70eb69931bd854c591838cc1f5791e013aca5b429b16882bc1",
           "record": "Docs/Evidence/Cloud-TypedVersionErrors67.json",
           "scope": "Original earliest version 1 input remains byte-identical and alternate header tests pass. No historical version 0 conversion inferred."
+        },
+        {
+          "sourceCommit": "1890d47d06483d50c2f3baad6adec1f1292dba0c",
+          "sourceFingerprint": "cefe4f0691199380a3f6ce7a91f683600748ffd06d97a5be874e731b2db5c217",
+          "build": 67,
+          "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52953929900",
+          "record": "Docs/Evidence/DocumentCompatibility-After.json",
+          "scope": "Actual original cf7055b schema-1 document retains all fields and bytes on open; explicit save-copy and cross-helper JSON/Markdown roundtrips pass. Same 18 compatibility cases per helper improve from 10/18 to 18/18, including version-first diagnosis for changed future shapes without rewriting. 54 actual XCTest methods and 36 file operations per helper pass. No invented alternate schema migration, native UI or final acceptance."
         }
       ]
     },
@@ -9755,10 +9763,10 @@
     "build": 67,
     "branch": "codex/cloud-computation-20261231",
     "restoredCommit": "1d0745ae81c70933db1561661dfa92bdc8ed5745",
-    "implementationParent": "11cb0669ff53c4c599ff170eab520a5701184211",
+    "implementationParent": "5be1d0a70241420cc99567e9723d12625389daa7",
     "continuation": "Docs/DevelopmentProgress.md",
     "verificationRecord": "Docs/Build66Integration.json",
-    "validation": "Before the fix, the shared plot3d operation read a custom document definition twice for a curve, surface and segment. Three of four methods failed. Primitive detection, 3D series and native color mapping now reuse the evaluated workspace. Each visible 2D or 3D render captures definitions once across its blocks and discards them when a new render begins. All 81 selected XCTest and five Swift Testing methods passed. Both adapters passed 99 spatial cases, 17 statistical interchange cases and 32 list controls. The 19 collection-shape cases and existing real interface checks passed.",
+    "validation": "Integrated source. See source-specific module receipts in the continuation. Awaiting full verification of this exact tree.",
     "ciStatus": "This local source has no Mac or physical acceptance yet. Read the latest source-specific links in Docs/DevelopmentProgress.md.",
     "sourceIdentity": "Actual sourceCommit and sourceFingerprint are recorded by the executing CI tools; neither is invented before the integration commit.",
     "releaseStatus": "Blocked; all 358 original requirements remain pending final acceptance.",
@@ -9906,11 +9914,12 @@
         "physicalAcceptance": "pending"
       }
     },
-    "previousNativeCIResults": "Docs/Evidence/Cloud-AXCrash-0b8c184.json",
+    "previousNativeCIResults": "Docs/Evidence/Cloud-Native-d47f6f6.json",
     "cleanPortableVerification": "Docs/Evidence/Cloud-clean67-Results.json",
     "prHead": "7eb6bee628b1bf4382f511b72743296cc3e4f353",
     "mergeCommit": "167527a95b0ff98939e7d5c4b440c1e97d31e1d1",
     "pullRequest": "https://github.com/airanluo-dot/Axiom/pull/1",
-    "prCI": "https://github.com/airanluo-dot/Axiom/actions/runs/52951897364"
+    "prCI": "https://github.com/airanluo-dot/Axiom/actions/runs/52951897364",
+    "mergedSource": "771db9866e4c41db475335d48fbfef42f3684460"
   }
 }
