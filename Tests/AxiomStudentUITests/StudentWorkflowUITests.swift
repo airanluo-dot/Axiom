@@ -286,7 +286,7 @@ final class StudentWorkflowUITests: XCTestCase {
                 receipt["currentStep"] = "input-\(index + 1)"
                 try writeStatistical(receipt, to: output)
                 try addPlot(title: reference.title, source: reference.source, app: app)
-                beforeSummaries.append(try inspectStatisticalSummary(reference.summary, app: app))
+                beforeSummaries.append(try inspectStatisticalSummary(reference.summary, app: app, output: output))
                 receipt["inspectorBeforeSave"] = beforeSummaries
                 try capture("stat01-input-\(index + 1)", app: app, output: output)
                 try writeStatistical(receipt, to: output)
@@ -318,7 +318,7 @@ final class StudentWorkflowUITests: XCTestCase {
                 receipt["currentStep"] = "reopened-summary-\(index + 1)"
                 try writeStatistical(receipt, to: output)
                 try selectBlock(reference.title, source: reference.source, app: app)
-                afterSummaries.append(try inspectStatisticalSummary(reference.summary, app: app))
+                afterSummaries.append(try inspectStatisticalSummary(reference.summary, app: app, output: output))
                 receipt["inspectorAfterReopen"] = afterSummaries
                 try capture("stat05-reopened-\(index + 1)", app: app, output: output)
                 try writeStatistical(receipt, to: output)
@@ -362,13 +362,39 @@ final class StudentWorkflowUITests: XCTestCase {
     }
 
     @MainActor
-    private func inspectStatisticalSummary(_ expected: [String: String], app: XCUIApplication) throws -> [String: Any] {
+    private func inspectStatisticalSummary(_ expected: [String: String], app: XCUIApplication, output: EvidenceState) throws -> [String: Any] {
         let summaries = app.descendants(matching: .any).matching(identifier: "workspace.analysis.statistical")
         let single = XCTNSPredicateExpectation(predicate: NSPredicate(format: "count == 1"), object: summaries)
         try require(XCTWaiter.wait(for: [single], timeout: 45) == .completed,
                     "The selected graph did not produce exactly one statistical summary")
         let inspector = element("workspace.inspector", app)
         try require(inspector.exists, "The visible statistical inspector is missing")
+        // XCTest screen coordinates start at the top of the primary display;
+        // AppKit's screen rectangles start at its bottom. Record the actual
+        // display geometry before testing visibility, without moving a window
+        // or changing the display used by the product.
+        let displays = NSScreen.screens
+        let primary = try XCTUnwrap(displays.first)
+        let visibleFrames = displays.map { screen in
+            let visible = screen.visibleFrame
+            return CGRect(x: visible.minX, y: primary.frame.maxY - visible.maxY,
+                          width: visible.width, height: visible.height)
+        }
+        let frame = inspector.frame
+        func coordinates(_ rect: CGRect) -> [Double] {
+            [Double(rect.minX), Double(rect.minY), Double(rect.width), Double(rect.height)]
+        }
+        let withinVisibleDisplay = visibleFrames.contains { $0.contains(frame) }
+        let sequence = output.files.keys.filter { $0.hasPrefix("stat-inspector-layout-") }.count + 1
+        output.files["stat-inspector-layout-\(sequence).json"] = try JSONSerialization.data(withJSONObject: [
+            "schemaVersion": 1, "inspectorFrame": coordinates(frame),
+            "visibleDisplayFrames": visibleFrames.map(coordinates),
+            "windowFrames": app.windows.allElementsBoundByIndex.map { coordinates($0.frame) },
+            "withinVisibleDisplay": withinVisibleDisplay,
+            "testMovedOrResizedWindow": false, "testChangedDisplay": false
+        ], options: [.prettyPrinted, .sortedKeys])
+        try require(withinVisibleDisplay,
+                    "The statistical inspector extends outside the visible display: \(frame)")
         let titles = ["kind": "类型", "count": "观测值", "binCount": "分组数", "binWidth": "组距",
                       "scale": "纵轴", "position": "横坐标", "q1": "第一四分位数", "median": "中位数",
                       "q3": "第三四分位数", "lowerWhisker": "下须", "upperWhisker": "上须", "outlierCount": "离群值"]
@@ -574,7 +600,7 @@ final class StudentWorkflowUITests: XCTestCase {
             actions.append(try chooseStatisticalPicker("scale", before: "频数", after: "概率密度", block: 0, app: app))
             try retain()
             var controls = [try inspectStatisticalControls(expectedControls[0], app: app)]
-            var summaries = [try inspectStatisticalSummary(expectedSummaries[0], app: app)]
+            var summaries = [try inspectStatisticalSummary(expectedSummaries[0], app: app, output: output)]
             try capture("settings08-histogram", app: app, output: output)
 
             receipt["currentStep"] = "dot-controls"
@@ -585,7 +611,7 @@ final class StudentWorkflowUITests: XCTestCase {
             actions.append(try chooseStatisticalPicker("position", before: "原始观测值", after: "分组中心", block: 1, app: app))
             try retain()
             controls.append(try inspectStatisticalControls(expectedControls[1], app: app))
-            summaries.append(try inspectStatisticalSummary(expectedSummaries[1], app: app))
+            summaries.append(try inspectStatisticalSummary(expectedSummaries[1], app: app, output: output))
             try capture("settings09-dotplot", app: app, output: output)
 
             receipt["currentStep"] = "box-controls"
@@ -617,7 +643,7 @@ final class StudentWorkflowUITests: XCTestCase {
                             "issuedUptime": applyTime, "observedUptime": ProcessInfo.processInfo.systemUptime])
             try retain()
             controls.append(try inspectStatisticalControls(expectedControls[2], app: app))
-            summaries.append(try inspectStatisticalSummary(expectedSummaries[2], app: app))
+            summaries.append(try inspectStatisticalSummary(expectedSummaries[2], app: app, output: output))
             receipt["controlsApplied"] = controls
             receipt["summariesApplied"] = summaries
             receipt["currentStep"] = "applied"
@@ -684,7 +710,7 @@ final class StudentWorkflowUITests: XCTestCase {
                 try retain()
                 try selectBlock(reference.title, source: reference.source, app: app)
                 reopenedControls.append(try inspectStatisticalControls(expectedControls[index], app: app))
-                reopenedSummaries.append(try inspectStatisticalSummary(expectedSummaries[index], app: app))
+                reopenedSummaries.append(try inspectStatisticalSummary(expectedSummaries[index], app: app, output: output))
                 try capture("settings15-reopened-\(index + 1)", app: app, output: output)
             }
             receipt["controlsAfterReopen"] = reopenedControls

@@ -66,14 +66,16 @@ struct Plot2DView: View {
                     Text("\(traceLabel)  (\(AxiomFormatting.number(trace.x)), \(AxiomFormatting.number(trace.y)))")
                         .monospacedDigit().lineLimit(1).textSelection(.enabled).help(traceDescription)
                 } else {
-                    ViewThatFits(in: .horizontal) {
-                        Text("拖动点或平移 · 双指缩放 · 指针追踪").fixedSize()
-                        Text("拖动平移 · 双指缩放").fixedSize()
-                        Image(systemName: "hand.draw")
-                            .accessibilityLabel("拖动点或平移 · 双指缩放 · 指针追踪")
-                    }
-                    .foregroundStyle(.secondary)
-                    .help("拖动点或平移 · 双指缩放 · 指针追踪")
+                    // The hint yields horizontal space to the actual controls.
+                    // Its former fixed-size candidates contributed their ideal
+                    // width when a reopened multi-plot window was measured.
+                    Text("拖动点或平移 · 双指缩放 · 指针追踪")
+                        .lineLimit(1)
+                        .truncationMode(.tail)
+                        .frame(minWidth: 0, alignment: .leading)
+                        .layoutPriority(-1)
+                        .foregroundStyle(.secondary)
+                        .help("拖动点或平移 · 双指缩放 · 指针追踪")
                 }
                 Spacer(minLength: 4)
                 if snapshot.curves.count > 1 { tracePicker }
