@@ -5872,6 +5872,12 @@
           "sourceFingerprint": "dd6a66dd1c06dbfbac5e5cdec413e003720644868e3241138c694524fe9d4d79",
           "record": "Docs/Evidence/Cloud-MatrixSampling69/Results.json",
           "scope": "108 CLI and MCP requests each. Exact permutation sums and rank-one formulas for orders 2 to 85. Singular controls and 27,868 numeric components per helper."
+        },
+        {
+          "build": 69,
+          "sourceFingerprint": "f021c840416d33c0c94822924f68c04a3a9ad19f9d0e85387eb0dac598df3c52",
+          "record": "Docs/Evidence/Cloud-UnifiedInverse69.json",
+          "scope": "Verified reciprocal negative zero on a permuted input. Retained uninstalled and installed API checks for dense order 85 and wide rational inputs. All seven additional requests return the independently expected result."
         }
       ]
     },
@@ -10538,10 +10544,10 @@
     "build": 69,
     "branch": "codex/cloud-computation-20261231",
     "restoredCommit": "1d0745ae81c70933db1561661dfa92bdc8ed5745",
-    "implementationParent": "d57ab1b2df1c984395716cb6538076c7f92b0072",
+    "implementationParent": "9b4a3b722a0cc322fbddb61fa5983e853b365bd3",
     "continuation": "Docs/DevelopmentProgress.md",
     "verificationRecord": "Docs/Evidence/Cloud-clean69-Results.json",
-    "validation": "Combined Finder receipts with a single run of each original check and independently retained .xctestrun files. Product source unchanged from d57ab1b. Previous portable and Mac results are tied to their original inputs.",
+    "validation": "The added regressions required no changes in product code. The original dced807 run recorded seven XCTest failures out of 39 and 6/7 passes per helper. On the combined source 44/44 selected tests passed, including orders 85 and 1024, both public engine entry points and the 5001-digit ratio. Both debug and optimized binaries pass all seven new CLI and MCP cases. The original 32 inverse and 27 determinant comparisons also pass.",
     "ciStatus": "This local source has no Mac or physical acceptance yet. Read the latest source-specific links in Docs/DevelopmentProgress.md.",
     "sourceIdentity": "Actual sourceCommit and sourceFingerprint are recorded by the executing CI tools; neither is invented before the integration commit.",
     "releaseStatus": "Blocked; all 358 original requirements remain pending final acceptance.",
@@ -10666,8 +10672,8 @@
       "geometryHistoricalRun": "https://github.com/airanluo-dot/Axiom/actions/runs/52938364155",
       "autosaveControlResults": "Docs/Evidence/Cloud-AutosaveControls65.json"
     },
-    "sourceFingerprint": "10fc259f1f234e479cf39f9e1c3b8eb88cdf276e677ed5b80ddae8cf1337665b",
-    "moduleReferenceResults": "Docs/Evidence/Cloud-OptimizedComponents69.json",
+    "sourceFingerprint": "f021c840416d33c0c94822924f68c04a3a9ad19f9d0e85387eb0dac598df3c52",
+    "moduleReferenceResults": "Docs/Evidence/Cloud-UnifiedInverse69.json",
     "previousCI": "https://github.com/airanluo-dot/Axiom/actions/runs/52966194388",
     "previousCIResults": "Docs/Evidence/Cloud-Native-d47f6f6.json",
     "parallelNativeStatistics": {

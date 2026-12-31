@@ -1,0 +1,154 @@
+{
+  "schemaVersion": 1,
+  "recordedUTC": "2026-12-31T14:10:03.532162+00:00",
+  "version": {
+    "major": 0,
+    "minor": 1,
+    "patch": 0,
+    "prerelease": [
+      "beta",
+      "1"
+    ],
+    "build": 69,
+    "product": "Axiom",
+    "marketing": "0.1.0",
+    "semver": "0.1.0-beta.1",
+    "tag": "v0.1.0-beta.1",
+    "title": "Axiom 0.1.0 Beta 1",
+    "channel": "beta"
+  },
+  "branch": "codex/cloud-computation-20261231",
+  "parentCommit": "9b4a3b722a0cc322fbddb61fa5983e853b365bd3",
+  "sourceFingerprint": "f021c840416d33c0c94822924f68c04a3a9ad19f9d0e85387eb0dac598df3c52",
+  "platform": "Linux x86_64",
+  "swift": "Swift version 6.2 (swift-6.2-RELEASE)\nTarget: x86_64-unknown-linux-gnu",
+  "commands": [
+    "python3 script/build_native_math.py --check",
+    "python3 script/verify_swiftmath.py",
+    "python3 script/test_complex_matrix_inverse_unified_reference.py --check-reference",
+    "python3 script/test_native_math.py",
+    "python3 script/test_complex_matrix_inverse_native.py",
+    "swift test --parallel --jobs 3 --filter <fixed filters in .github/workflows/complex-matrix-unified.yml> --xunit-output artifacts/complex-matrix-unified/Tests.xml",
+    "swift build --product axiom",
+    "swift build --product axiom-mcp",
+    "python3 script/test_complex_matrix_inverse_reference.py",
+    "python3 script/test_complex_matrix_inverse_unified_reference.py",
+    "python3 script/test_complex_determinant_reference.py",
+    "python3 script/test_matrix_operations_reference.py",
+    "python3 script/test_matrix_range_reference.py",
+    "python3 script/test_small_eigen_reference.py",
+    "python3 script/test_list_control_reference.py",
+    "python3 script/test_complex_matrix_inverse_unified_reference.py --binary-dir .build/release --output artifacts/complex-matrix-unified/OptimizedResults.json",
+    "AXIOM_COMPLEX_MATRIX_UNIFIED_PHASE=after python3 script/collect_complex_matrix_unified_evidence.py"
+  ],
+  "summary": "The added regressions required no changes in product code. The original dced807 run recorded seven XCTest failures out of 39 and 6/7 passes per helper. On the combined source 44/44 selected tests passed, including orders 85 and 1024, both public engine entry points and the 5001-digit ratio. Both debug and optimized binaries pass all seven new CLI and MCP cases. The original 32 inverse and 27 determinant comparisons also pass.",
+  "details": {
+    "baseline": "https://github.com/airanluo-dot/Axiom/actions/runs/52977118992",
+    "baselineArtifactID": 18334523840,
+    "originalSHA256": "18ad85aa99052b8eed8e5c950ddd9052345e4e6ffc9162d0f7402dd9e6639c8a",
+    "fixtureSHA256": "4511b47298eb997aa93a59ee1efb12ca84a7f8d53091ee061ac6196c810c7cb1",
+    "releaseProductsBuiltAt": "d57ab1b working tree before commit. Only tests and evidence have changed since that build."
+  },
+  "nativeUIExecuted": false,
+  "releaseAcceptance": "pending",
+  "requirements": {
+    "MAT-008": "Verified reciprocal negative zero on a permuted input. Retained uninstalled and installed API checks for dense order 85 and wide rational inputs. All seven additional requests return the independently expected result."
+  },
+  "files": [
+    {
+      "path": "logs/before.zip",
+      "bytes": 187439,
+      "sha256": "18ad85aa99052b8eed8e5c950ddd9052345e4e6ffc9162d0f7402dd9e6639c8a"
+    },
+    {
+      "path": "logs/source.log",
+      "bytes": 1299,
+      "sha256": "6d17e5e6c2192bf9d962bd101f8b9392042b5216fd80cde7c03b983866d1e8cb"
+    },
+    {
+      "path": "logs/swift.log",
+      "bytes": 7166,
+      "sha256": "9ba4870412d1752194c05bb095489a959b7ee63e7ff3bdf1c97dd51250d91fc5"
+    },
+    {
+      "path": "logs/abi.log",
+      "bytes": 79,
+      "sha256": "b82389d76352a0e82e7f5bd8869b57a1679efc8d2b7aee63ee0c6f0627d17370"
+    },
+    {
+      "path": "logs/gaussian-abi.log",
+      "bytes": 7075,
+      "sha256": "d1fd49c9acfff422db00951a0d1f95fc9b7787ec9a504457ad792c768ee117fe"
+    },
+    {
+      "path": "artifacts/complex-matrix-unified/Tests.xml",
+      "bytes": 7202,
+      "sha256": "732eb6a52805a8c73d85d6c4cdfe4e061d99595c0e02f95f759bd1307ca06693"
+    },
+    {
+      "path": "artifacts/complex-matrix-unified/SourceIdentity.json",
+      "bytes": 1403,
+      "sha256": "6fc81da32d63b8b76c48afc84f853996d4d03ee1cb401a802cff3c7ead00889f"
+    },
+    {
+      "path": "artifacts/complex-matrix-unified/ValidationResults.json",
+      "bytes": 623599,
+      "sha256": "ea2bfc9ad044f41f8d455e588b84f623d31ac54b08ae55b8e977dd6b61b01daf"
+    },
+    {
+      "path": "artifacts/complex-matrix-unified/ReferenceResults.json",
+      "bytes": 125663,
+      "sha256": "334bb17f52064fb5563c19107852246dde63bb93becad0caa97dd339e4062f8a"
+    },
+    {
+      "path": "artifacts/complex-matrix-unified/OptimizedResults.json",
+      "bytes": 125673,
+      "sha256": "4abc3889b95936faccf0ab07ac3ce3e927e5df30bef3e2035f6f32424f4a02ea"
+    },
+    {
+      "path": "artifacts/complex-matrix-inverse/ReferenceResults.json",
+      "bytes": 183170,
+      "sha256": "fa1278657b65eca4d324288d8aedef8a3c1137f4756dbdab4a63ee6c88bb0dcf"
+    },
+    {
+      "path": "artifacts/complex-matrix-determinant/ReferenceResults.json",
+      "bytes": 109122,
+      "sha256": "40ab4ba08b517cdf113280f1ffdaeaa7180948c8a73dd4f64b4cfe4b20302a6a"
+    },
+    {
+      "path": "artifacts/matrix-operations/ReferenceResults.json",
+      "bytes": 519358,
+      "sha256": "96dd235a2181ceb58a75afd38dd7693850a5cea58ba6c61cbe0a1de039371921"
+    },
+    {
+      "path": "artifacts/matrix-range/ReferenceResults.json",
+      "bytes": 313627,
+      "sha256": "e3cadeec95c0c63e358e0f45c1feb4699fd2826ad8d0bc2d92bc9278058a170e"
+    },
+    {
+      "path": "artifacts/small-eigen/ReferenceResults.json",
+      "bytes": 185316,
+      "sha256": "221e5c1a72c49fd0305b3937f9dcea626a971c3e75b0d98e337d37e7538eec5b"
+    },
+    {
+      "path": "artifacts/list-control-reference/ReferenceResults.json",
+      "bytes": 141910,
+      "sha256": "884cc303161498d4c94adf6fbdb3a5988f522f3bb2d07db7e42f2c54a1641e20"
+    },
+    {
+      "path": "artifacts/native-math/IndependentReferenceResults.json",
+      "bytes": 7075,
+      "sha256": "d1fd49c9acfff422db00951a0d1f95fc9b7787ec9a504457ad792c768ee117fe"
+    },
+    {
+      "path": "artifacts/complex-matrix-inverse-native/Results.json",
+      "bytes": 176990,
+      "sha256": "30117f41863b754866e0e814fa330e944358730ec2ec124f1ece0ddbbb1fdc48"
+    }
+  ],
+  "archive": {
+    "path": "Docs/Evidence/Cloud-UnifiedInverse69.zip",
+    "sha256": "bf68a26ba13371be3d594d407af2f55bc0ea809b92478689fa43cba4933823f8",
+    "bytes": 343817
+  }
+}
