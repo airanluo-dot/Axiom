@@ -1,7 +1,10 @@
 # Axiom contributor and Agent contract
 
 Work in this repository. Its existing `main` history is the only project base.
-The single delivery goal is **Axiom 0.1.0 Beta 1**, tag `v0.1.0-beta.1`.
+[Axiom 0.1.0 Beta 1](https://github.com/airanluo-dot/Axiom/releases/tag/v0.1.0-beta.1)
+was published from `8b0f7b661115c3edeaa414a35258e39d5206b66d` as Build 79.
+Treat that tag and its four assets as immutable. See the
+[publication record](Docs/Evidence/Release-0.1.0-beta.1/README.md).
 Keep the product goals in `Docs/ProductRequirements.md` and the reference ledger
 intact. The owner updated the [first Beta publication policy](Docs/ContinuationAuthority-2026-12-31.md)
 on 2026-12-31. This supersedes the older full-sign-off instructions in the
@@ -86,7 +89,7 @@ tag or release, and never downgrade. Beta accepts later Betas and Stable; Stable
 defaults to Stable only. Release notes compare a Beta to the preceding Beta and
 a Stable to the preceding Stable. Use an initial baseline for the first release.
 
-For `v0.1.0-beta.1`, assess trial readiness from actual use and relevant tests.
+For `v0.1.0-beta.1`, trial readiness was assessed through actual use and relevant tests.
 The 358 feature records are advisory. Per-feature sign-off and a physical Mac
 run are optional for this release. Keep all results and limitations truthful.
 Run `python3 script/release_gate.py --policy` to identify the applicable policy.

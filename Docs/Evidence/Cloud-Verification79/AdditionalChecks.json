@@ -1,0 +1,335 @@
+{
+  "sourceCommit": "804d8437025c112efbe56769d28cafc4aaa5615f",
+  "sourceFingerprint": "be041290479d6000b82636229ce659f5bf7f413ac369b8de4057e25b4faf0b4b",
+  "build": 79,
+  "checks": {
+    "debug": {
+      "binarySHA256": {
+        "axiom": "9274ad887a51e51d38077f87dc8a3ec631ef78fda9966eea29371b6a2281c35c",
+        "axiom-mcp": "38e7632f3c67e87989caa01bab69f221e2bb448e70abf16e341e660b23e60deb"
+      },
+      "originalInputsIdentical": true,
+      "independent": {
+        "CLI": {
+          "passed": {
+            "rank": 51,
+            "rowspace": 51,
+            "columnspace": 51,
+            "nullspace": 51,
+            "leftnullspace": 51,
+            "perimeter": 80
+          },
+          "total": 335
+        },
+        "MCP": {
+          "passed": {
+            "rank": 51,
+            "rowspace": 51,
+            "columnspace": 51,
+            "nullspace": 51,
+            "leftnullspace": 51,
+            "perimeter": 80
+          },
+          "total": 335
+        }
+      },
+      "movedHelperCasesPerAdapter": 560,
+      "movedHelpers": [
+        {
+          "name": "normal-tail",
+          "script": "test_normal_tail_reference.py",
+          "expectedCount": 50,
+          "cli": 50,
+          "mcp": 50,
+          "passed": true,
+          "status": 0,
+          "issues": [],
+          "receiptSHA256": "9e75b74900f0b07e4eb00f37c34b247547d1ea1a07b12bcfd73b63961df50896"
+        },
+        {
+          "name": "normal-interval",
+          "script": "test_normal_interval_reference.py",
+          "expectedCount": 35,
+          "cli": 35,
+          "mcp": 35,
+          "passed": true,
+          "status": 0,
+          "issues": [],
+          "receiptSHA256": "3cc8b72503d0619c8191c587e8de393d6fdd0b0cac86fbd00ff8d0e2f2f701e6"
+        },
+        {
+          "name": "student-interval",
+          "script": "test_student_interval_reference.py",
+          "expectedCount": 78,
+          "cli": 78,
+          "mcp": 78,
+          "passed": true,
+          "status": 0,
+          "issues": [],
+          "receiptSHA256": "16e9c44173eb6d6a4dc2f1c3d0d043cfbf5cec56bde6cf4b662aacfc148ba539"
+        },
+        {
+          "name": "factored-conic",
+          "script": "test_factored_conic_reference.py",
+          "expectedCount": 25,
+          "cli": 25,
+          "mcp": 25,
+          "passed": true,
+          "status": 0,
+          "issues": [],
+          "receiptSHA256": "bf0a5474a78728bfaf27681691c7b915461ab17e81e21ca6bfedd65246a204e9"
+        },
+        {
+          "name": "rational-projection",
+          "script": "test_rational_projection_reference.py",
+          "expectedCount": 45,
+          "cli": 45,
+          "mcp": 45,
+          "passed": true,
+          "status": 0,
+          "issues": [],
+          "receiptSHA256": "3642fef7a2cb403ed20ea74532aadf06ed2d86d9fe02aeda90ded29086cfc798"
+        },
+        {
+          "name": "scientific-functions",
+          "script": "test_scientific_functions_reference.py",
+          "expectedCount": 156,
+          "cli": 156,
+          "mcp": 156,
+          "passed": true,
+          "status": 0,
+          "issues": [],
+          "receiptSHA256": "a0cdd9a997cd297cfa9161bb2b9b206b5c791f2d5692f2f88f821b8f9ae06709"
+        },
+        {
+          "name": "rational-integration",
+          "script": "test_rational_partial_fractions_reference.py",
+          "expectedCount": 20,
+          "cli": 20,
+          "mcp": 20,
+          "passed": true,
+          "status": 0,
+          "issues": [],
+          "receiptSHA256": "56144440fca81ad03a7808558fed08bdae732b08ac9d4f42fb9d097bbe3553a1"
+        },
+        {
+          "name": "conic-area",
+          "script": "test_conic_area_reference.py",
+          "expectedCount": 38,
+          "cli": 38,
+          "mcp": 38,
+          "passed": true,
+          "status": 0,
+          "issues": [],
+          "receiptSHA256": "fe2a76641219b2f82c754b547e336b71131c3aa91970eb438dd329da668cd6ec"
+        },
+        {
+          "name": "complex-rref",
+          "script": "test_complex_matrix_rref_reference.py",
+          "expectedCount": 31,
+          "cli": 31,
+          "mcp": 31,
+          "passed": true,
+          "status": 0,
+          "issues": [],
+          "receiptSHA256": "c52d985e9a7ac5686f4238b3aee7dbf5b12b2bf4a3d6c9f7a40c210103e8ac10"
+        },
+        {
+          "name": "complex-spaces",
+          "script": "test_complex_matrix_spaces_reference.py",
+          "expectedCount": 48,
+          "cli": 48,
+          "mcp": 48,
+          "passed": true,
+          "status": 0,
+          "issues": [],
+          "receiptSHA256": "6d5bc3212a6b9cc35d6ebd2681a2f656365e245d769488e4ab9fce41c0f82caa"
+        },
+        {
+          "name": "conic-perimeter",
+          "script": "test_conic_perimeter_reference.py",
+          "expectedCount": 34,
+          "cli": 34,
+          "mcp": 34,
+          "passed": true,
+          "status": 0,
+          "issues": [],
+          "receiptSHA256": "8af7c12ab106246516e0d4061dc3fdd669ab4e29500847659b66e58cad51a14e"
+        }
+      ],
+      "libraries": {
+        "libflint.so.24": "711dd8a7b1ab43385cdaf7ab091c9d9e8742e49e777b9ccc39fad7423e6ffd01",
+        "libmpfr.so.6": "374a1194374be3abfc5635a724edb53047071a371824bd7937a9f8ee0af727e3",
+        "libgmp.so.10": "cf4c8240189a99ed058c5b69aa27eefc0ddc612fdb45fd3eb1f59393dcd75051"
+      }
+    },
+    "release": {
+      "binarySHA256": {
+        "axiom": "94bb6b8942e90d045609034f10035ab24893ca9d19dbce006bd11f86eddc92bc",
+        "axiom-mcp": "518ca4f102e5fe88093ee01dd75c4d8cc9139bd0fe367ccad279cc87d1167d03"
+      },
+      "originalInputsIdentical": true,
+      "independent": {
+        "CLI": {
+          "passed": {
+            "rank": 51,
+            "rowspace": 51,
+            "columnspace": 51,
+            "nullspace": 51,
+            "leftnullspace": 51,
+            "perimeter": 80
+          },
+          "total": 335
+        },
+        "MCP": {
+          "passed": {
+            "rank": 51,
+            "rowspace": 51,
+            "columnspace": 51,
+            "nullspace": 51,
+            "leftnullspace": 51,
+            "perimeter": 80
+          },
+          "total": 335
+        }
+      },
+      "movedHelperCasesPerAdapter": 560,
+      "movedHelpers": [
+        {
+          "name": "normal-tail",
+          "script": "test_normal_tail_reference.py",
+          "expectedCount": 50,
+          "cli": 50,
+          "mcp": 50,
+          "passed": true,
+          "status": 0,
+          "issues": [],
+          "receiptSHA256": "a44e4eabf855744004ec7fbb64b9e51639bc2246521e6ba8f38b9598c72c017b"
+        },
+        {
+          "name": "normal-interval",
+          "script": "test_normal_interval_reference.py",
+          "expectedCount": 35,
+          "cli": 35,
+          "mcp": 35,
+          "passed": true,
+          "status": 0,
+          "issues": [],
+          "receiptSHA256": "c8a5e567fee2ac1bb0d4a785cdb22335108a2413100ac6eb6fe60158dd53c35c"
+        },
+        {
+          "name": "student-interval",
+          "script": "test_student_interval_reference.py",
+          "expectedCount": 78,
+          "cli": 78,
+          "mcp": 78,
+          "passed": true,
+          "status": 0,
+          "issues": [],
+          "receiptSHA256": "8c4904f92732043a3a3585d142e22d290024dde9e97b71272bbf3980b2bc880f"
+        },
+        {
+          "name": "factored-conic",
+          "script": "test_factored_conic_reference.py",
+          "expectedCount": 25,
+          "cli": 25,
+          "mcp": 25,
+          "passed": true,
+          "status": 0,
+          "issues": [],
+          "receiptSHA256": "f35b1108bdddf1f92f5a7e302ff4b9228ef43cbbcc5da7ef6bf8285acba9c6ae"
+        },
+        {
+          "name": "rational-projection",
+          "script": "test_rational_projection_reference.py",
+          "expectedCount": 45,
+          "cli": 45,
+          "mcp": 45,
+          "passed": true,
+          "status": 0,
+          "issues": [],
+          "receiptSHA256": "42ad286070f3123464f9a2390d3fef4f54caec895d2a1236601dfa9f1d55fda1"
+        },
+        {
+          "name": "scientific-functions",
+          "script": "test_scientific_functions_reference.py",
+          "expectedCount": 156,
+          "cli": 156,
+          "mcp": 156,
+          "passed": true,
+          "status": 0,
+          "issues": [],
+          "receiptSHA256": "47a639e02bfdef6dee848cb2c01a72d54e30f9976d31d4ecf9c717b429bc814e"
+        },
+        {
+          "name": "rational-integration",
+          "script": "test_rational_partial_fractions_reference.py",
+          "expectedCount": 20,
+          "cli": 20,
+          "mcp": 20,
+          "passed": true,
+          "status": 0,
+          "issues": [],
+          "receiptSHA256": "29a4ba6758f9bcf96664d520377aeb1cefd94e330776c494ddfe0c0a5dd1840b"
+        },
+        {
+          "name": "conic-area",
+          "script": "test_conic_area_reference.py",
+          "expectedCount": 38,
+          "cli": 38,
+          "mcp": 38,
+          "passed": true,
+          "status": 0,
+          "issues": [],
+          "receiptSHA256": "d7897698e793be9013afbe19721715da59a64c42c96bc543969564bb926c9d16"
+        },
+        {
+          "name": "complex-rref",
+          "script": "test_complex_matrix_rref_reference.py",
+          "expectedCount": 31,
+          "cli": 31,
+          "mcp": 31,
+          "passed": true,
+          "status": 0,
+          "issues": [],
+          "receiptSHA256": "96ae251165390700f008cee8f217159c18fed70f78992188f8b9a695c2521ed9"
+        },
+        {
+          "name": "complex-spaces",
+          "script": "test_complex_matrix_spaces_reference.py",
+          "expectedCount": 48,
+          "cli": 48,
+          "mcp": 48,
+          "passed": true,
+          "status": 0,
+          "issues": [],
+          "receiptSHA256": "ece533c2be0012567782ad708eb2e02baf7213a86fca671077f100fbaee67db1"
+        },
+        {
+          "name": "conic-perimeter",
+          "script": "test_conic_perimeter_reference.py",
+          "expectedCount": 34,
+          "cli": 34,
+          "mcp": 34,
+          "passed": true,
+          "status": 0,
+          "issues": [],
+          "receiptSHA256": "8649438f1a9d85714522ea32638a074528f56d166798d38516c724977303c8e5"
+        }
+      ],
+      "libraries": {
+        "libflint.so.24": "711dd8a7b1ab43385cdaf7ab091c9d9e8742e49e777b9ccc39fad7423e6ffd01",
+        "libmpfr.so.6": "374a1194374be3abfc5635a724edb53047071a371824bd7937a9f8ee0af727e3",
+        "libgmp.so.10": "cf4c8240189a99ed058c5b69aa27eefc0ddc612fdb45fd3eb1f59393dcd75051"
+      }
+    }
+  },
+  "scope": "Linux, shared Swift toolchain on the host. For each configuration copy both helpers, their resources and the three linked mathematical libraries into a temporary path with spaces and Chinese characters. Verify library paths, input bytes, reference values and binary hashes. These are independent of the signed Mac bundle and offline-network policy tests.",
+  "densityIntegrals": 208,
+  "archive": {
+    "name": "AdditionalChecks.zip",
+    "bytes": 1003879,
+    "sha256": "828e893ef6653aeea2a0ed5699cdb5cfe96bce382c5f48225f0fea901cb9bbfd"
+  },
+  "passed": true
+}

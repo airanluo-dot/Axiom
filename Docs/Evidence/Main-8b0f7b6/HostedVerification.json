@@ -1,0 +1,75 @@
+{
+  "sourceCommit": "8b0f7b661115c3edeaa414a35258e39d5206b66d",
+  "sourceFingerprint": "be041290479d6000b82636229ce659f5bf7f413ac369b8de4057e25b4faf0b4b",
+  "tree": "51bfe393db263fc0eed93e79193fed69d1d0c1af",
+  "originals": {
+    "core": {
+      "file": "Cloud-Portable-8b0f7b6.zip",
+      "id": 18349173664,
+      "run": 53010824772,
+      "url": "https://github.com/airanluo-dot/Axiom/actions/runs/53010824772/artifacts/18349173664",
+      "sha256": "dfdf0e82f6bbd0252ba86d686e51cb1cddaff8d24b25dcfee39c97d62db8ea68",
+      "bytes": 4423795
+    },
+    "recognition": {
+      "file": "Recognition.zip",
+      "id": 18348717386,
+      "run": 53010824778,
+      "url": "https://github.com/airanluo-dot/Axiom/actions/runs/53010824778/artifacts/18348717386",
+      "sha256": "170761e90b53b59088e7dbe1acf13a1a89cbb6bb9b8832502d5ea2a115c337e4",
+      "bytes": 483632
+    },
+    "mathematics": {
+      "file": "Mathematics.zip",
+      "id": 18351310369,
+      "run": 53010824772,
+      "url": "https://github.com/airanluo-dot/Axiom/actions/runs/53010824772/artifacts/18351310369",
+      "sha256": "63a227bc7b5ddf72733b708bdda6db273a778ec007e9967aef68ee7505040638",
+      "bytes": 138770
+    },
+    "package": {
+      "file": "MacCheckRecords.zip",
+      "id": 18349389907,
+      "run": 53010824772,
+      "url": "https://github.com/airanluo-dot/Axiom/actions/runs/53010824772/artifacts/18349389907",
+      "sha256": "9110071472b1c474c306af3396836415afdb7bcddb8bb6357ae2ff220831ff3f",
+      "bytes": 7975570
+    }
+  },
+  "scope": "Both hosted CI packages have the release source tree and byte-identical helpers. Each candidate has its own app tree and installer checksums. Only the release workflow and actual public files supply distribution hashes.",
+  "publicRelease": "../Release-0.1.0-beta.1/README.md",
+  "candidateObservations": {
+    "PR4": {
+      "sourceCommit": "0b849f611cf504ec9c12cc1b8cf786dc9cc022e2",
+      "candidateArtifact": 18349673731,
+      "sameHelperHashes": true,
+      "sameInstallerHashes": false,
+      "sameApplicationTree": false,
+      "signedCandidate": "ad-hoc",
+      "documentHandlerRanks": {
+        "io.github.airanluo-dot.axiom.workspace": "Owner",
+        "public.json": "Alternate"
+      },
+      "formats": 12,
+      "interfaces": 78
+    },
+    "main": {
+      "sourceCommit": "8b0f7b661115c3edeaa414a35258e39d5206b66d",
+      "candidateArtifact": 18349389907,
+      "sameHelperHashes": true,
+      "sameInstallerHashes": false,
+      "sameApplicationTree": false,
+      "signedCandidate": "ad-hoc",
+      "documentHandlerRanks": {
+        "io.github.airanluo-dot.axiom.workspace": "Owner",
+        "public.json": "Alternate"
+      },
+      "formats": 12,
+      "interfaces": 78
+    }
+  },
+  "verifiedPublicHelperHashes": {
+    "axiom": "1d879608603a2e5d0895b521fed8092a59a7f3def858a0674d469c4444f9a70c",
+    "axiom-mcp": "304640be70ca21a13ec1b7a365cefee598131a638cb3190efbfbcde4db67f50e"
+  }
+}

@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "/workspace/Axiom/script/release_history.py", line 196, in <module>
+    main()
+  File "/workspace/Axiom/script/release_history.py", line 189, in main
+    report = inspect_repository_history(args.releases)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/Axiom/script/release_history.py", line 175, in inspect_repository_history
+    report = validate_history(candidate, tags, records, source_versions)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/Axiom/script/release_history.py", line 99, in validate_history
+    require(target not in tags and not any(r.get("tag_name") == target for r in records),
+  File "/workspace/Axiom/script/release_history.py", line 22, in require
+    raise ReleaseHistoryError(message)
+ReleaseHistoryError: Target tag or release already exists; it cannot be reused

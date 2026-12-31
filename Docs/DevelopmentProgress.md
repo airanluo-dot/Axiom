@@ -1,5 +1,71 @@
 # Axiom development continuation
 
+## Axiom 0.1.0 Beta 1 已发布 · Build 79
+
+[下载与发行说明](https://github.com/airanluo-dot/Axiom/releases/tag/v0.1.0-beta.1) · [正式发行记录](Evidence/Release-0.1.0-beta.1/README.md) ·
+[发布作业](https://github.com/airanluo-dot/Axiom/actions/runs/53012295730) · [版本源](https://github.com/airanluo-dot/Axiom/blob/8b0f7b661115c3edeaa414a35258e39d5206b66d/Sources/AxiomVersion/Resources/Version.json)
+
+2026-12-31 18:15:55 UTC，北京时间 2027-01-01 02:15:55。
+`v0.1.0-beta.1` 指向 [main 的发布源码](https://github.com/airanluo-dot/Axiom/commit/8b0f7b661115c3edeaa414a35258e39d5206b66d)。
+[PR 4](https://github.com/airanluo-dot/Axiom/pull/4) 原始候选 `804d843`、临时合并 `0b849f6` 与真正发布的
+`8b0f7b6` 具有相同文件树 `51bfe393db263fc0eed93e79193fed69d1d0c1af`。
+维护发布证明的分支为 `codex/cloud-trial-evidence-20261231`。后续文档提交不改变标签和安装文件。
+
+- [实际分发检查](Evidence/Release-0.1.0-beta.1/CheckedRelease.json)通过
+  `beta-trial`，两种安装包均含经验证的 Apple Silicon 应用、CLI 和 MCP。
+  签名为 `ad-hoc`，无 Developer ID 签名和已验证的公证票据。稳定渠道不推送本 Beta。
+- [独立下载](Evidence/Release-0.1.0-beta.1/PublicReadback.json)核对了全部 4 个文件。
+  两个安装包的 SHA256 与远端、工作流、随包清单完全一致。
+  [文件内容核验](Evidence/Release-0.1.0-beta.1/PublicResources.json)包含公开包里的真实示例及交点。
+- [发布源码的 GitHub 验证](Evidence/Main-8b0f7b6/HostedVerification.json)
+  与 [PR 运行](Evidence/Cloud-Verification79/HostedVerification.json)原件分别存放。
+  每次 Linux 测试各 1,622 项 XCTest、75 项 Swift Testing、78 套接口参考。
+  每次 Apple Silicon 数学和文档测试各 1,669 项 XCTest、137 项 Swift Testing，
+  各 XML 无失败、错误或跳过。独立识别检查通过 17 个不同方法，另重复一次栅格化。
+- 接续时先核对 `git ls-remote origin refs/heads/main refs/tags/v0.1.0-beta.1`。
+  发行历史在版本发布后会拒绝再次使用同一标签。不要通过重跑发布作业验证已发布版本。
+  [原始 358 项](Coverage.json)仍作为功能目标和参考，实体机体验和完整功能验收均未宣称完成。
+
+### 发布后原生结果
+
+[发布源码的 Mac 作业](https://github.com/airanluo-dot/Axiom/actions/runs/53010824772/job/164139939035)
+与 [相同文件树的 PR 作业](https://github.com/airanluo-dot/Axiom/actions/runs/53009236364/job/164134591074)
+最终均为失败。发布作业和公开校验仍为成功。两台托管 Mac 的原始附件分别见
+[main](Evidence/Main-8b0f7b6/NativeUISelection.json) 和
+[PR](Evidence/Cloud-Verification79/NativeUISelection.json)。
+
+- 两次学生文档流程均完成，原式、两个交点、57 个画布采样、拖动和 CLI/MCP 读回通过。
+- 两次 Finder 真双击均进入正确的 `dist/Axiom.app`。Build 75 的 Debug 路由问题已在这两次检查中消失，
+  未更改系统文件关联。两次 CI 的打包 helper 摘要均与公开 ZIP 相同，独立构建的应用树与安装包摘要不同。
+- 两次统计流程都在第一幅直方图中止。可见区域下缘 705、实际检查器下缘 708，
+  仍超出 3 点。Build 79 的恢复框计算通过单元测试，尚不足以保证首次新建文档的实际布局。
+  需要修正初始窗口尺寸和检查器底部空间后，保留原生 UI 断言完整复验。
+
+## Build 79 · 试用候选验证
+
+[源码 804d843](https://github.com/airanluo-dot/Axiom/commit/804d8437025c112efbe56769d28cafc4aaa5615f)
+及 [PR 4](https://github.com/airanluo-dot/Axiom/pull/4) 临时合并提交 `0b849f6`
+均对应 `51bfe393db263fc0eed93e79193fed69d1d0c1af`。
+[云端作业](https://github.com/airanluo-dot/Axiom/actions/runs/53009236364)独立于以下 Linux 本地记录。
+只在正式发布后使用发行页的安装包和 SHA256。
+
+- [干净验证](Evidence/Cloud-Verification79/Cloud-clean79-Results.json)执行 61 条命令，
+  1,622 项 XCTest、75 项 Swift Testing、78 套参考通过。没有跳过。
+  [独立优化构建](Evidence/Cloud-Verification79/Cloud-Optimized79.json)完成 24 组检查。
+- [独立对照](Evidence/Cloud-Verification79/AdditionalChecks.json)中，
+  两种配置和两个适配器均通过 335 个矩阵及旋转椭圆请求。
+  移动程序、资源与数学库到含中文及空格的路径后，每端另通过 11 套共 560 项参考。
+  208 个 Student t 区间与直接积分一致。以上是 Linux 结果。
+- [真实会话](Evidence/Cloud-Verification79/Cloud-Trial79.json)、
+  [5 个早期 Mac 文档](Evidence/Cloud-Verification79/Cloud-Compatibility79.json)和
+  [受限栈原始请求](Evidence/Cloud-Verification79/Cloud-StackReplay79.json)均通过。
+
+[上一候选的 Mac 检查](Evidence/Cloud-Verification77/HostedVerification.json)使用 Build 77。
+macOS 27.0.1、Xcode 27.1 与 arm64 运行 1,658 个 XCTest、137 个 Swift Testing。
+签名、安装文件、启动、78 套协议、断网移动、印刷公式和手写候选检查通过。
+PR 更新后，GitHub 的并发设置在旧版学生 UI 步骤期间取消了该轮的剩余工作。
+没有 Build 77 的完整独立界面结论。
+
 ## Build 79 · 打包副本与 Finder 路由
 
 在 [窗口修复](https://github.com/airanluo-dot/Axiom/commit/2cf09eb5f40c9342b8c9471ad969efe968828578)
