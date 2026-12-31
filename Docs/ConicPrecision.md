@@ -84,9 +84,10 @@ by typed evaluation. The original 1e-14 assertion remains unchanged. The
 coordinating Linux run then passed **all 58 Conic/Elementary/Arc XCTest methods**
 (`conic-targeted-final.log`).
 
-The coordinating worktree performs the actual Swift build and current-binary
-checks. Its first 26 typed CLI/MCP references passed; the expanded 29-case
-fixture requires its own run after integration. The independent fixture is
+The coordinating worktree compiled the integrated source and ran the expanded
+29-case fixture through the actual CLI and MCP: both passed29/29 with no
+verification issues. The full Build57 run also retains all58 targeted methods.
+`Evidence/Build57-ReferenceResults.json` indexes the same-source execution. The independent fixture is
 `ValidationCases/ConicPrecision.json`; its expectations come from
 elementary elimination, exact rational inequalities and fixed 100-digit Python
 `Decimal` square roots. Expected results never enter the product request.

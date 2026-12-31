@@ -23,6 +23,7 @@ SUITES = (
     'test_precision_reference.py',
     'test_linear_algebra_reference.py',
     'test_distribution_moments_reference.py',
+    'test_distribution_density_reference.py',
     'test_formula_context_reference.py',
     'test_recognized_latex_reference.py',
     'test_scope_boundary_reference.py',
@@ -33,6 +34,8 @@ SUITES = (
     'test_list_control_reference.py',
     'test_conditional_component_shapes.py',
     'test_arc_intersections_reference.py',
+    'test_conic_precision_reference.py',
+    'test_small_eigen_reference.py',
     'test_student_workflow.py',
 )
 

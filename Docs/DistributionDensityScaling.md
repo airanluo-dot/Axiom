@@ -19,8 +19,10 @@ through two entry points, not70 different mathematical cases.
 
 ## Shared numerical change
 
-`Distribution.density` now combines the normal/exponential scale with the
-logarithm before the final exponential. The location-scale Student density
+`Distribution.density` combines the normal/exponential scale with the
+logarithm before the final exponential when an ordinary intermediate would
+lose the final scale. The normal path retains its accurately rounded ordinary
+unscaled-density division whenever that intermediate is normal. The location-scale Student density
 uses a logarithmic absolute difference, preserving a finite logarithm even
 when its standardized coordinate or subtraction overflows. Its positive
 degree normalizer uses the gamma recurrence near zero so a representable
@@ -72,3 +74,16 @@ This verifies the selected scale-loss cases, not all special-function accuracy
 or complete distribution acceptance. General extreme-shape gamma/beta
 conditioning,full native execution and original product acceptance remain
 separate requirements. No physical Mac or UI result is inferred from Linux.
+
+## Integrated precision regression retained
+
+The first full Build57 attempt ran924 XCTest and58 Swift Testing, with one
+original XCTest failure: `NumericalBoundaryTests.swift:47` required a centered
+normal density with standard deviation1e308, multiplied by1e308, to match
+0.3989422804014327 within3e-15. The all-log path returned0.39894228040141283.
+The fix retains ordinary normal-density division when its intermediate remains
+normal and uses the combined logarithm only across the problematic range.
+The original expected value and3e-15 assertion are unchanged. Nine targeted
+boundary/density tests and the70/70-per-protocol reference rerun passed before
+the complete final Build57 validation. Its archive retains the original failed
+full-run log, XML and the targeted recovery log.

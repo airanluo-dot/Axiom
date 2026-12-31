@@ -6,7 +6,12 @@ initial source checkpoint does not count as a completed Beta.
 
 ## Automated evidence
 
-Run `swift test --parallel`, then `python3 script/test_interfaces.py`. Record the
+On Linux run `swift test --parallel`; on the authorized Apple Silicon Mac run
+`python3 script/native_swift_test.py --parallel` with the real formula fixtures
+and app described in `FormulaImageRecognition.md`. The native wrapper retains
+all original tests and verifies its identified development host was used. Then
+run `python3 script/run_reference_checks.py`, which exercises every independent
+CLI/MCP reference suite and retains all outcomes even when one fails. Record the
 actual toolchain, source fingerprint (`python3 script/release_gate.py
 --fingerprint`), test results and workflow URL. Run Xcode's real macOS app target
 and `script/make_distribution.sh`. Artifact manifests must describe actual

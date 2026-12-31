@@ -136,11 +136,16 @@ AXIOM_NATIVE_APP_BUNDLE=dist/Axiom.app \
 AXIOM_FORMULA_MODEL_DIRECTORY=artifacts/formula-model/compiled \
 AXIOM_FORMULA_FIXTURE_DIRECTORY=artifacts/formula-model-probe/fixtures \
 AXIOM_FORMULA_RESULT_OUTPUT=artifacts/formula-recognition \
-swift test --parallel
+python3 script/native_swift_test.py --parallel
 python3 script/test_recognized_latex_reference.py
 python3 script/test_native_bundle.py dist/Axiom.app
 python3 script/test_formula_recognition_bundle.py dist/Axiom.app
 ```
+
+The native test wrapper uses an actual embedded bundle identifier and records
+which host ran each unchanged Swift Testing bundle; see `NativeTestHost.md`.
+The CLI and MCP also carry generated executable identities. A successful host
+identity check is not handwriting or model accuracy evidence.
 
 These environment variables belong only to test harnesses, not runtime model
 discovery. Native tests preserve predictions and prepared PNGs for the six
@@ -183,7 +188,7 @@ protocol messages. The ordinary product path leaves these diagnostics off.
 Run the isolated raster test before the packaged diagnostic harness:
 
 ```sh
-swift test --skip-build \
+python3 script/native_swift_test.py --skip-build \
   --filter nativeHandwritingRasterizationRetainsSourceCoordinateOrientation \
   --xunit-output artifacts/recognition-check/raster-tests.xml
 python3 script/diagnose_native_handwriting.py dist/Axiom.app

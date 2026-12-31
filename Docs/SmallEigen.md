@@ -71,8 +71,9 @@ swift test --filter SmallEigenTests
 python3 script/test_small_eigen_reference.py --binary-dir .build/debug
 ```
 
-The implementation and references were submitted for the coordinated root
-build. No Swift compilation or post-fix CLI/MCP execution was performed in this
-sub-worktree. Their actual result belongs in the integration checkpoint after
-those commands execute. Mac evidence and all original MAT-015/MAT-016/MAT-017
-acceptance remain distinct; this source change does not grant full acceptance.
+The coordinated root build passed both targeted XCTest methods and20/20
+references through each actual CLI/MCP, with no verifier issues. The full
+Build57 same-source run preserves these results in
+`Evidence/Build57-ReferenceResults.json`. Mac evidence and all original
+MAT-015/MAT-016/MAT-017 acceptance remain distinct; this source change does not
+grant full acceptance.

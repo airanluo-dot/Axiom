@@ -1,5 +1,34 @@
 # Changelog
 
+## Internal Build 57 — same unreleased Beta 1 target
+
+- Preserved near-unit complex logarithm components with compensated native
+  arithmetic, retaining all original 140 reference values and tolerances.
+  Existing GMP/MPFR now protects risky complex arithmetic, exact conic incidence
+  and small matrix eigenpairs; probability densities retain their final scale.
+- Passed 925 XCTest, 58 Swift Testing and all 18 independent executable suites
+  in the shared Linux environment. Original failures and complete raw evidence
+  are archived in `Docs/Evidence/Build57-ReferenceResults.json` and its ZIP.
+- Added generated CLI/MCP bundle identities and an identified development host
+  for unchanged native Swift Testing bundles, following the real Build 56
+  PencilKit preference crash stacks. Actual Darwin execution remains pending.
+- Preserved the completed Build 56 native failure and corrected its former
+  running-status record. All 358 requirements remain pending final acceptance;
+  no release, tag, physical acceptance or validated installer is claimed.
+
+## Internal Build 56 — same unreleased Beta 1 target
+
+- Recovered source-preserving circular arcs, corrected conditional list plot
+  shapes and retained lazy unselected branches. Added typed student save/reopen
+  and CLI/MCP graph/SVG roundtrip verification.
+- Shared verification passed 909 XCTest, 58 Swift Testing and 14 independent
+  executable suites. Actual Mac hyperbolic references passed C 98/98 and
+  CLI/MCP 94/94, fixing the two original Darwin defects.
+- Actual Mac CI still failed: three near-unit complex logarithms failed and
+  PencilKit test/helper processes trapped. Printed formulas passed 12 protocol
+  and 20 mathematical checks across six images; handwriting remained failed.
+  Complete original CI archives and logs are retained in Build56-CIResults.json.
+
 ## Internal Build 55 — same unreleased Beta 1 target
 
 - Added shared per-position lazy list Boolean/conditional evaluation, retaining

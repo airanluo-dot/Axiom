@@ -81,9 +81,17 @@
       "module": "AxiomMath",
       "source": "Docs/ProductRequirements.md",
       "implementation": "partial",
-      "automatedVerification": "not_run",
+      "automatedVerification": "partial_pass",
       "acceptance": "pending",
-      "evidence": []
+      "evidence": [
+        {
+          "build": 57,
+          "sourceFingerprint": "4522173c47202e716749bf3b34f2da041854d5afcac6a12cc1198624d2bfc0dd",
+          "referenceResults": "Docs/Evidence/Build57-ReferenceResults.json",
+          "previousCIResults": "Docs/Evidence/Build56-CIResults.json",
+          "scope": "Selected complex ln/log10/log2 C and executable references preserve near-unit nonzero real components. Original140 expectations/tolerances unchanged; general logarithm acceptance and new Darwin execution remain pending."
+        }
+      ]
     },
     {
       "id": "SCI-006",
@@ -127,6 +135,13 @@
           "remoteSourceCommit": "7b75a4e6724fc669b48f9e302e61848b4f865017",
           "record": "Docs/Evidence/ComplexArithmetic-Shared-Results.json",
           "scope": "Actual2 targeted XCTest and36/36 CLI/MCP independent exact-rational references passed. Binary reported Build56 at this module checkpoint, before canonical Build57 increment; final integrated/native acceptance remains pending."
+        },
+        {
+          "build": 57,
+          "sourceFingerprint": "4522173c47202e716749bf3b34f2da041854d5afcac6a12cc1198624d2bfc0dd",
+          "referenceResults": "Docs/Evidence/Build57-ReferenceResults.json",
+          "previousCIResults": "Docs/Evidence/Build56-CIResults.json",
+          "scope": "Build56 Darwin hyperbolic C98/98 and CLI/MCP94/94 passed; elementary137/140 still failed in three near-unit logarithms. Build57 compensated log1p/fma repair passes C/CLI/MCP140/140 on Linux; arithmetic36/36 each also passes. State remains failed until actual new Darwin verification."
         }
       ]
     },
@@ -1222,6 +1237,13 @@
           "referenceResults": "Docs/Evidence/Build47-ReferenceResults.json",
           "sourceFingerprint": "f64333bd54e1d6f0da2af012aa338fb23adb55d2cda7ba99de3797656c9665f7",
           "scope": "Build47: 30 independent closed-form moment references across 11 affected families passed through actual CLI and MCP, including nearest binary64 rounding, true zeros and omitted fields with notes. This is selected summary evidence, not CDF/quantile/median or complete distribution acceptance."
+        },
+        {
+          "build": 57,
+          "sourceFingerprint": "4522173c47202e716749bf3b34f2da041854d5afcac6a12cc1198624d2bfc0dd",
+          "referenceResults": "Docs/Evidence/Build57-ReferenceResults.json",
+          "previousCIResults": "Docs/Evidence/Build56-CIResults.json",
+          "scope": "35 independent density cases each exercise structured and expression calls:70/70 per CLI/MCP. The full-suite ordinary normal-density precision regression was repaired without changing its original3e-15 assertion. Not complete distribution/native acceptance."
         }
       ]
     },
@@ -1240,6 +1262,13 @@
           "referenceResults": "Docs/Evidence/Build47-ReferenceResults.json",
           "sourceFingerprint": "f64333bd54e1d6f0da2af012aa338fb23adb55d2cda7ba99de3797656c9665f7",
           "scope": "Build47: 30 independent closed-form moment references across 11 affected families passed through actual CLI and MCP, including nearest binary64 rounding, true zeros and omitted fields with notes. This is selected summary evidence, not CDF/quantile/median or complete distribution acceptance."
+        },
+        {
+          "build": 57,
+          "sourceFingerprint": "4522173c47202e716749bf3b34f2da041854d5afcac6a12cc1198624d2bfc0dd",
+          "referenceResults": "Docs/Evidence/Build57-ReferenceResults.json",
+          "previousCIResults": "Docs/Evidence/Build56-CIResults.json",
+          "scope": "Student/Cauchy location-scale density retains logarithmic distance, scale and subnormal degrees in the35-case/70-entry-point executable suite. General extreme-shape special-function accuracy and native acceptance remain pending."
         }
       ]
     },
@@ -1349,9 +1378,17 @@
       "module": "AxiomNumerics",
       "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
       "implementation": "partial",
-      "automatedVerification": "not_run",
+      "automatedVerification": "partial_pass",
       "acceptance": "pending",
-      "evidence": []
+      "evidence": [
+        {
+          "build": 57,
+          "sourceFingerprint": "4522173c47202e716749bf3b34f2da041854d5afcac6a12cc1198624d2bfc0dd",
+          "referenceResults": "Docs/Evidence/Build57-ReferenceResults.json",
+          "previousCIResults": "Docs/Evidence/Build56-CIResults.json",
+          "scope": "Normal,Student,exponential,gamma,F density scale-loss references pass70/70 per CLI/MCP versus Build55 44/70. Independent1000/1200-digit inputs/expectations are fixed; nonzero and true-zero conditions are retained. Not complete PDF coverage."
+        }
+      ]
     },
     {
       "id": "DIST-010",
@@ -2391,7 +2428,7 @@
       "module": "AxiomGeometry",
       "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
       "implementation": "partial",
-      "automatedVerification": "failed",
+      "automatedVerification": "partial_pass",
       "acceptance": "pending",
       "evidence": [
         {
@@ -2406,6 +2443,13 @@
           "sourceCommit": "632438bce975256b9b384708d597e38802d0c3c0",
           "record": "Docs/Evidence/ConicCoincidence-Build55-Before.json",
           "scope": "Actual circle versus exact distinct general-conic request incorrectly reports infinitely many intersections after binary64 conversion; unresolved despite elementary exact-geometry cases."
+        },
+        {
+          "build": 57,
+          "sourceFingerprint": "4522173c47202e716749bf3b34f2da041854d5afcac6a12cc1198624d2bfc0dd",
+          "referenceResults": "Docs/Evidence/Build57-ReferenceResults.json",
+          "previousCIResults": "Docs/Evidence/Build56-CIResults.json",
+          "scope": "Actual integrated conic CLI/MCP29/29 preserve exact topology, coefficients, finite loci, tangent/endpoint cases and supported arc membership; old Build55 passes4/29. General quartic completeness, rotated arc/conic cases and native interaction remain pending."
         }
       ]
     },
@@ -2435,7 +2479,7 @@
       "module": "AxiomGeometry",
       "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
       "implementation": "partial",
-      "automatedVerification": "failed",
+      "automatedVerification": "partial_pass",
       "acceptance": "pending",
       "evidence": [
         {
@@ -2450,6 +2494,13 @@
           "sourceCommit": "632438bce975256b9b384708d597e38802d0c3c0",
           "record": "Docs/Evidence/ConicCoincidence-Build55-Before.json",
           "scope": "Actual circle versus exact distinct general-conic request incorrectly reports infinitely many intersections after binary64 conversion; unresolved despite elementary exact-geometry cases."
+        },
+        {
+          "build": 57,
+          "sourceFingerprint": "4522173c47202e716749bf3b34f2da041854d5afcac6a12cc1198624d2bfc0dd",
+          "referenceResults": "Docs/Evidence/Build57-ReferenceResults.json",
+          "previousCIResults": "Docs/Evidence/Build56-CIResults.json",
+          "scope": "Actual conic CLI/MCP29/29 and existing exact geometry and arc suites pass. The original false coincidence and direct-API rounding failures are preserved; no tolerance was relaxed. General numerical completeness and native interaction remain pending."
         }
       ]
     },
@@ -2503,6 +2554,13 @@
           "sourceFingerprint": "a0d48ecf65085203f63bacab7985dae17e0b4ca226d3fcb7611b868c342b6bc0",
           "referenceResults": "Docs/Evidence/Build56-ReferenceResults.json",
           "scope": "Recovered circular arc implementation:87 targeted geometry XCTest,24 actual CLI/MCP references and14 document roundtrips per interface passed. Exact range/endpoints/tangent/coincidence/transform source retained. General conics,arc gliders and native/full acceptance remain pending."
+        },
+        {
+          "build": 57,
+          "sourceFingerprint": "4522173c47202e716749bf3b34f2da041854d5afcac6a12cc1198624d2bfc0dd",
+          "referenceResults": "Docs/Evidence/Build57-ReferenceResults.json",
+          "previousCIResults": "Docs/Evidence/Build56-CIResults.json",
+          "scope": "Original24 arc reference cases and14 document roundtrips per protocol still pass; the conic29-case suite includes exact arc filtering. Arbitrary rotated arc/conic and arc glider acceptance remain pending."
         }
       ]
     },
@@ -2850,6 +2908,13 @@
           "record": "Docs/Verification-2026-12-31.md",
           "build": 41,
           "scope": "Selected local Swift/actual executable/native ABI regressions passed; macOS and complete feature acceptance are not established."
+        },
+        {
+          "build": 57,
+          "sourceFingerprint": "4522173c47202e716749bf3b34f2da041854d5afcac6a12cc1198624d2bfc0dd",
+          "referenceResults": "Docs/Evidence/Build57-ReferenceResults.json",
+          "previousCIResults": "Docs/Evidence/Build56-CIResults.json",
+          "scope": "Audit preserves factor(x^4+4) and factor(x^4+5*x^2+4) failures in MathBackendScopeAudit-Build55.json. Current SymEngine integration actually covers URatPoly.power, not general factorization. Independent FLINT candidate work is not part of this product tree or acceptance."
         }
       ]
     },
@@ -3306,6 +3371,13 @@
           "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52832790995/job/163548220710",
           "record": "Docs/Evidence/LinearAlgebra-Build44-NativeResults.json",
           "scope": "Actual Darwin arm64 CLI16/16 and MCP16/16 reference cases passed. Non-diagonal symmetric results identify DSYEV, diagonal/explicit-budget methods remain distinct; QR results are arrays without a symbol trace. Full feature and physical acceptance remain pending."
+        },
+        {
+          "build": 57,
+          "sourceFingerprint": "4522173c47202e716749bf3b34f2da041854d5afcac6a12cc1198624d2bfc0dd",
+          "referenceResults": "Docs/Evidence/Build57-ReferenceResults.json",
+          "previousCIResults": "Docs/Evidence/Build56-CIResults.json",
+          "scope": "Actual CLI/MCP20/20 small-eigen references pass with independent Decimal2500/5000 expectations and0 ULP roots. Existing GMP/MPFR retains1x1/2x2 tiny roots; native3x3+ Accelerate path is unchanged and awaits new Darwin verification."
         }
       ]
     },
@@ -3334,6 +3406,13 @@
           "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52832790995/job/163548220710",
           "record": "Docs/Evidence/LinearAlgebra-Build44-NativeResults.json",
           "scope": "Actual Darwin arm64 CLI16/16 and MCP16/16 reference cases passed. Non-diagonal symmetric results identify DSYEV, diagonal/explicit-budget methods remain distinct; QR results are arrays without a symbol trace. Full feature and physical acceptance remain pending."
+        },
+        {
+          "build": 57,
+          "sourceFingerprint": "4522173c47202e716749bf3b34f2da041854d5afcac6a12cc1198624d2bfc0dd",
+          "referenceResults": "Docs/Evidence/Build57-ReferenceResults.json",
+          "previousCIResults": "Docs/Evidence/Build56-CIResults.json",
+          "scope": "Actual CLI/MCP20/20 small-eigen references independently check normalized vectors, conjugate pairs, defective matrices and returned-value residuals; unrepresentable required components produce explicit errors. Complete eigensystem/native acceptance remains pending."
         }
       ]
     },
@@ -3948,6 +4027,13 @@
           "sourceFingerprint": "a0d48ecf65085203f63bacab7985dae17e0b4ca226d3fcb7611b868c342b6bc0",
           "referenceResults": "Docs/Evidence/Build56-ReferenceResults.json",
           "scope": "Build55 six printed images12/12 protocol and four single-formula20/20 math results retained. Build56 adds synchronous stages and actual-input debugger capture; native execution and broad recognition remain pending."
+        },
+        {
+          "build": 57,
+          "sourceFingerprint": "4522173c47202e716749bf3b34f2da041854d5afcac6a12cc1198624d2bfc0dd",
+          "referenceResults": "Docs/Evidence/Build57-ReferenceResults.json",
+          "previousCIResults": "Docs/Evidence/Build56-CIResults.json",
+          "scope": "Build56 completed printed-image protocol and mathematical evidence remains archived separately from failed stroke recognition. Build57 adds real CLI/MCP executable identities and an identified unchanged Swift Testing host; no new native model or broad OCR pass is claimed."
         }
       ]
     },
@@ -4001,6 +4087,13 @@
           "sourceFingerprint": "a0d48ecf65085203f63bacab7985dae17e0b4ca226d3fcb7611b868c342b6bc0",
           "referenceResults": "Docs/Evidence/Build56-ReferenceResults.json",
           "scope": "Removed extra raster CTM inversion evidenced from original stroke pixels. Independent pixel-registration and native archive replay diagnostics added. PencilKit fraction nil,test signal5 and packaged CLI/MCP-5 remain unverified until new native execution; no answer is supplied to recognition."
+        },
+        {
+          "build": 57,
+          "sourceFingerprint": "4522173c47202e716749bf3b34f2da041854d5afcac6a12cc1198624d2bfc0dd",
+          "referenceResults": "Docs/Evidence/Build57-ReferenceResults.json",
+          "previousCIResults": "Docs/Evidence/Build56-CIResults.json",
+          "scope": "Build56 isolated Swift raster and four independent packaged stroke calls trap in PencilKit preference initialization before PNG/model inference, with actual CFEqual(NULL) stacks. Build57 generated executable/test-host identities and explicit stage diagnostics await Darwin validation; original fraction nil and pixel orientation remain independently unaccepted."
         }
       ]
     },
@@ -5650,13 +5743,15 @@
     "branch": "codex/build57-20261231",
     "restoredCommit": "cb6aa41dd78ba3aa6b6e76cfe67863780896952b",
     "continuation": "Docs/DevelopmentProgress.md",
-    "validation": "Post-Build56 complex arithmetic checkpoint passed2 targeted XCTest and CLI/MCP36/36 each on Linux before the canonical Build57 bump. Full Build57 source validation and native run remain pending; full358 requirements retained.",
+    "validation": "Build57 final Linux/shared verification: 925 XCTest + 58 Swift Testing, 18 independent executable suites, locked native dependencies and 16 coverage metadata controls passed. All358 final requirements remain pending.",
     "verificationRecord": "Docs/Verification-2026-12-31.md",
     "previousImplementationCommit": "cb6aa41dd78ba3aa6b6e76cfe67863780896952b",
     "implementationParent": "cb6aa41dd78ba3aa6b6e76cfe67863780896952b",
     "previousReferenceResults": "Docs/Evidence/Build56-ReferenceResults.json",
     "previousCI": "https://github.com/airanluo-dot/Axiom/actions/runs/52890728145",
-    "previousCIResults": "Docs/Evidence/Build55-CIResults.json",
-    "ciStatus": "Build56 main cb6aa41 native CI is running. Build57 integration remains in progress; no native result or full Build57 verification is claimed."
+    "previousCIResults": "Docs/Evidence/Build56-CIResults.json",
+    "ciStatus": "Pre-push Build57 record. Build56 completed native failure is archived: original hyperbolic defects fixed, three near-unit logarithms and PencilKit processes failed. Build57 actual Darwin host/recognition and numerical results remain pending.",
+    "sourceFingerprint": "4522173c47202e716749bf3b34f2da041854d5afcac6a12cc1198624d2bfc0dd",
+    "referenceResults": "Docs/Evidence/Build57-ReferenceResults.json"
   }
 }

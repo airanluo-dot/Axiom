@@ -21,7 +21,10 @@ the first Beta into an MVP or turn internal module work into separate releases.
 Run `python3 script/build_native_math.py --check` before the first Swift build;
 it verifies locked sources and builds GMP, MPFR and SymEngine. Run
 `python3 script/verify_swiftmath.py` for vendored formula sources/resources.
-Use `swift test` for core correctness and `python3 script/test_native_math.py`
+Use `swift test --parallel` for shared Linux correctness. On macOS use
+`python3 script/native_swift_test.py --parallel`, which runs the unchanged Swift
+tests through a real identified development host required by PencilKit; see
+`Docs/NativeTestHost.md`. Use `python3 script/test_native_math.py`
 for independent native ABI reference checks. Use `./script/build_and_run.sh` on an Apple
 Silicon Mac with Xcode 27 to build an actual app bundle and launch it. The Codex
 Run action points at that script. `./script/make_distribution.sh` builds real

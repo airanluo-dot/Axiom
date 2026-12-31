@@ -12,6 +12,9 @@ on:
       - 'Tests/AxiomAppTests/NativeFormulaDrawingIntentTests.swift'
       - 'script/prepare_handwriting_formula_fixture.py'
       - 'script/bundle_formula_model.py'
+      - 'script/native_swift_test.py'
+      - 'script/NativeTestHost.c'
+      - 'script/version.py'
       - 'ThirdParty/formula-model-probe.lock.json'
       - 'Docs/ValidationCases/HandwritingFraction.*'
   workflow_dispatch:
@@ -64,7 +67,7 @@ jobs:
           AXIOM_RECOGNITION_FIXTURE_OUTPUT: artifacts/recognition
         run: |
           set -o pipefail
-          swift test --parallel --filter 'native(Formula|ImageRecognition|TwoDimensionalFixture|HandwrittenFraction|HandwritingRasterization)' --xunit-output artifacts/recognition-check/tests.xml 2>&1 | tee artifacts/recognition-check/swift-tests.log
+          python3 script/native_swift_test.py --parallel --filter 'native(Formula|ImageRecognition|TwoDimensionalFixture|HandwrittenFraction|HandwritingRasterization)' --xunit-output artifacts/recognition-check/tests.xml 2>&1 | tee artifacts/recognition-check/swift-tests.log
       - name: Preserve independent raster result after other recognition failures
         if: ${{ !cancelled() }}
         env:
@@ -72,7 +75,7 @@ jobs:
           AXIOM_FORMULA_RESULT_OUTPUT: artifacts/formula-recognition
         run: |
           set -o pipefail
-          swift test --skip-build --filter nativeHandwritingRasterizationRetainsSourceCoordinateOrientation --xunit-output artifacts/recognition-check/raster-tests.xml 2>&1 | tee artifacts/recognition-check/raster-tests.log
+          python3 script/native_swift_test.py --skip-build --filter nativeHandwritingRasterizationRetainsSourceCoordinateOrientation --xunit-output artifacts/recognition-check/raster-tests.xml 2>&1 | tee artifacts/recognition-check/raster-tests.log
       - name: Preserve native process failure diagnostics
         if: always()
         run: python3 script/collect_native_crash_reports.py --since artifacts/native-crashes/job-start
@@ -82,6 +85,7 @@ jobs:
           name: Axiom-recognition-evidence-${{ github.sha }}
           path: |
             artifacts/recognition-check/
+            artifacts/native-test-host/
             artifacts/native-crashes/
             artifacts/recognition/
             artifacts/formula-recognition/

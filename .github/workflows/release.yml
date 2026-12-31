@@ -21,7 +21,7 @@ jobs:
       - run: python3 script/prepare_handwriting_formula_fixture.py --output artifacts/formula-model-probe/fixtures
       - run: python3 script/bundle_formula_model.py --model-cache artifacts/formula-model-probe/model --output artifacts/formula-model/compiled
       - run: ./script/make_distribution.sh
-      - run: swift test --parallel
+      - run: python3 script/native_swift_test.py --parallel
         env:
           AXIOM_NATIVE_APP_BUNDLE: dist/Axiom.app
           AXIOM_FORMULA_MODEL_DIRECTORY: artifacts/formula-model/compiled

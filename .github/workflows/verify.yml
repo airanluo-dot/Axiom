@@ -61,6 +61,9 @@ jobs:
             artifacts/protocol/ReferenceSuiteResults.json
             artifacts/protocol/reference-logs/
             artifacts/arc-intersections/ReferenceResults.json
+            artifacts/conic-precision/ReferenceResults.json
+            artifacts/small-eigen/ReferenceResults.json
+            artifacts/distribution-density/ReferenceResults.json
             artifacts/list-control-shape/ReferenceResults.json
             artifacts/distribution-moments/MomentReferenceResults.json
             artifacts/formula-context/FunctionContextReferenceResults.json
@@ -148,7 +151,7 @@ jobs:
         run: |
           mkdir -p artifacts
           set -o pipefail
-          swift test --parallel --xunit-output artifacts/native-tests.xml 2>&1 | tee artifacts/native-swift-tests.log
+          python3 script/native_swift_test.py --parallel --xunit-output artifacts/native-tests.xml 2>&1 | tee artifacts/native-swift-tests.log
       - name: Isolate native pen conversion and rasterization
         if: ${{ !cancelled() && steps.native-environment.outcome == 'success' }}
         env:
@@ -157,7 +160,7 @@ jobs:
         run: |
           mkdir -p artifacts/recognition-check
           set -o pipefail
-          swift test --skip-build --filter nativeHandwritingRasterizationRetainsSourceCoordinateOrientation --xunit-output artifacts/recognition-check/raster-tests.xml 2>&1 | tee artifacts/recognition-check/raster-tests.log
+          python3 script/native_swift_test.py --skip-build --filter nativeHandwritingRasterizationRetainsSourceCoordinateOrientation --xunit-output artifacts/recognition-check/raster-tests.xml 2>&1 | tee artifacts/recognition-check/raster-tests.log
       - name: Preserve native process failure diagnostics
         if: ${{ always() && steps.native-environment.outcome == 'success' }}
         run: python3 script/collect_native_crash_reports.py --since artifacts/native-crashes/job-start
@@ -191,6 +194,7 @@ jobs:
           name: Axiom-native-evidence-${{ github.sha }}
           path: |
             artifacts/native-swift-tests.log
+            artifacts/native-test-host/
             artifacts/recognition-check/
             artifacts/handwriting-diagnostics/
             artifacts/native-tests.xml
@@ -210,6 +214,9 @@ jobs:
             artifacts/protocol/ReferenceSuiteResults.json
             artifacts/protocol/reference-logs/
             artifacts/arc-intersections/ReferenceResults.json
+            artifacts/conic-precision/ReferenceResults.json
+            artifacts/small-eigen/ReferenceResults.json
+            artifacts/distribution-density/ReferenceResults.json
             artifacts/list-control-shape/ReferenceResults.json
             artifacts/distribution-moments/MomentReferenceResults.json
             artifacts/formula-context/FunctionContextReferenceResults.json

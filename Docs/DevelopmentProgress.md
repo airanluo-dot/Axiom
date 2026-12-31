@@ -1,30 +1,111 @@
 # Axiom development continuation
 
-## Current continuation after Build56 main push
+## Current checkpoint — Build57 shared validation, native result pending
 
-- Verified main is `cb6aa41dd78ba3aa6b6e76cfe67863780896952b` (Build56).
-  [Full CI52890728145](https://github.com/airanluo-dot/Axiom/actions/runs/52890728145)
-  has started; native job163741802475 completed environment,locked native
-  arithmetic and formula-model preparation and was building the actual app at
-  the observed checkpoint. [Focused recognition52890728131](https://github.com/airanluo-dot/Axiom/actions/runs/52890728131)
-  was still queued. These are running jobs, not passing native evidence.
-- Work continues on independent `codex/build57-20261231`, canonical build57.
-  Complex arithmetic source is remotely saved as
-  `7b75a4e6724fc669b48f9e302e61848b4f865017`, identical in tree to local
-  `0fda457986a04382cf83370c49207adb9ecb592b`. Actual two targeted XCTest and
-  CLI/MCP36/36 each passed; elementary140/140 and hyperbolic94/94 machine
-  references also remain passing. `Evidence/ComplexArithmetic-Shared-Results.json`
-  preserves that pre-version-bump checkpoint, whose binary reported Build56.
-- The source reuses existing GMP/MPFR for risky complex intermediate products,
-  cancellation and subnormal results, including actual finite-overflow and
-  erased-component failures. It introduces no product Python process/library.
-- **Full Build57 validation is pending.** Its version and workflow changes have
-  not yet been tested as a complete build. General conic precision repair is
-  isolated on `codex/conics-20261231`; native handwriting investigation follows
-  the actual Build56 stage logs and debugger output. All358 final requirements
-  remain pending. No release/tag/accepted installer exists.
+- Single goal: **Axiom 0.1.0 Beta 1**, `v0.1.0-beta.1`; **unreleased**.
+  All358 original requirements remain pending final acceptance. Internal build
+  numbers and reference counts do not measure product completion.
+- Base main is `cb6aa41dd78ba3aa6b6e76cfe67863780896952b`, Build56.
+  Work is isolated on `codex/build57-20261231`, canonical build57. Original
+  worktrees and earlier history are preserved; no force-push or rollback.
+  The remotely saved source checkpoint `f4facfff72e84a5a05a7fbf5bd2efbb2adb4eaed`
+  has the exact Git tree of local `759991eb7cc58bd0ca6d2cb9b06380c629cf6b75`.
+  Final integration wiring and this evidence record still need the final push.
+- Local source fingerprint: `4522173c47202e716749bf3b34f2da041854d5afcac6a12cc1198624d2bfc0dd`. The command receipt records
+  local HEAD `759991eb7cc58bd0ca6d2cb9b06380c629cf6b75` plus all uncommitted integration
+  paths. Fingerprint before/after every final command is identical.
+- Actual Linux Swift6.2: **925 XCTest +58 Swift Testing**,
+  no failures/errors; **18 independent executable reference suites passed**.
+  Locked GMP/MPFR/SymEngine checks,42 pinned SwiftMath files, native arithmetic
+  ABI references and16 coverage metadata controls passed.
+  `Evidence/Build57-ReferenceResults.json` and `Build57-Validation.zip` retain
+  raw logs, XML, actual protocol transcripts, binary hashes and earlier failures.
+
+## Completed Build56 CI — supersedes the former running status
+
+[Full CI52890728145](https://github.com/airanluo-dot/Axiom/actions/runs/52890728145)
+and [focused recognition52890728131](https://github.com/airanluo-dot/Axiom/actions/runs/52890728131)
+both completed. `Evidence/Build56-CIResults.json` identifies the exact source,
+original downloadable archives and retained hashes.
+
+- Portable job163741802836 passed909 XCTest +58 Swift Testing and all14
+  independent executable suites.
+- Native job163741802475 **failed**:939 XCTest ran with one failed method
+  containing the three near-unit complex-log failures; Swift Testing emitted
+  partial successful results before the recognition process SIGTRAP. It does
+  not count as a complete successful Swift Testing run.13/14 reference suites
+  passed. The real ARM64 app packaged, relocated helpers passed their separate
+  checks, and the app process launched; physical UI was not tested.
+- Both original Darwin hyperbolic defects are fixed in this actual run:
+  C98/98 +ABI11/11, CLI/MCP94/94 each. Elementary C/CLI/MCP each137/140:
+  ln/log10/log2 of the fixed near-unit input lost a tiny real component at C.
+- Independent focused raster and four packaged original-stroke calls yielded
+  real stacks in PencilKit's preference initialization, with
+  `CFEqual(NULL)` and no bundle information in the crash reports. Runtime
+  bundle identity is a repair hypothesis requiring the new explicit trace. PNG/model execution was
+  not reached in these calls. This does not prove the separate nil fraction
+  candidate has the same cause, nor validate the earlier raster orientation fix.
+
+## Build57 repairs and actual shared evidence
+
+- Compensated `fma`/TwoSum near-unit `log1p` preserves complex logarithm real
+  components while retaining platform principal phase/signed zeros. All original
+  140 fixture expectations and tolerances are unchanged: C/CLI/MCP140/140;
+ 48 independent boundary values also passed. New Darwin execution is required.
+- Complex arithmetic reuses GMP/MPFR only for risky intermediate scaling and
+  cancellation; CLI/MCP36/36 independent rational cases pass.
+- Exact conic incidence and supported arc filtering pass29/29 per protocol,
+  retaining the original false-coincidence and direct-API rounding failures.
+  The original24 arc references and14 document roundtrips per interface pass.
+- Existing GMP/MPFR certifies tiny1x1/2x2 eigenpairs:20/20 per CLI/MCP with0 ULP
+  roots and independently recomputed residuals. General native3x3+ remains the
+  existing Accelerate path.
+- Density scaling passes35 fixed values through two entry points,70/70 each
+  CLI/MCP. The first full run's normal-density precision failure is retained
+  and repaired with its original3e-15 assertion unchanged.
+- Packaged CLI/MCP now receive real generated Mach-O bundle identities. Native
+  Swift Testing uses a development-only identified host that loads the unchanged
+  test bundle and preserves original arguments/results. Actual usage and identity
+  are recorded; missing usage fails verification. No SDK binary is edited and no
+  test is skipped. This is an unverified Darwin candidate until the next CI.
+- Student typed Unicode workflow still checks both curves, exact intersections
+  (-2,0)/(4,6), save/reopen and CLI/MCP/SVG roundtrip. OCR and physical UI remain
+  separate. Conditional-list fixtures still preserve lazy unused branches.
+
+## Next concrete work
+
+1. Save this coherent Build57 integration, compare remote/local Git trees, then
+   fast-forward main only if it still matches the inspected parent. Record the
+   new SHA and inspect that source's full and focused Mac CI, without rewriting
+   this pre-push evidence as a CI pass.
+2. Read `artifacts/native-test-host/*/Results.json`, native/raster test logs,
+   `handwriting-diagnostics/Results.json` and formula bundle results. Verify actual
+   identified test-host execution, CLI/MCP identifiers and no pre-raster trap.
+   Then independently diagnose fraction candidates, raster pixels, model input,
+   output parsing and correction semantics. Keep raw strokes and all failures.
+3. Verify all140 elementary and94 hyperbolic executable cases on Darwin, plus
+   conics29/eigen20/density70/arithmetic36 through actual native CLI/MCP.
+4. Continue original scope: general conic/quartic completeness, dynamic list
+   ranks, symbolic capabilities, editor/rendering/documents/Shortcuts/accessibility
+   and physical/offline acceptance. The factor audit's FLINT candidate is isolated
+   and not integrated into this product; native linkage must be proven before
+   claiming any new factorization capability.
+5. Run `python3 script/build_native_math.py --check`,
+   `python3 script/verify_swiftmath.py`, shared `swift test --parallel`,
+   `python3 script/test_native_math.py`, and all18 suites via
+   `python3 script/run_reference_checks.py`. On authorized Apple Silicon/macOS27/
+   Xcode27 use `Docs/FormulaImageRecognition.md` and
+   `python3 script/native_swift_test.py --parallel`, then actual
+   `./script/build_and_run.sh`, `./script/make_distribution.sh`, relocated bundle
+   and formula bundle checks. Full358-row/native/physical acceptance and
+   `script/release_gate.py` still block any tag, release or accepted installer.
 
 ## Archived Build56 pre-push validation
+
+The following sections preserve the earlier pre-push observations and their
+then-pending next steps. The current status and completed CI above supersede
+their running/pending descriptions without deleting original evidence.
+
 
 - Single goal: **Axiom 0.1.0 Beta 1**, `v0.1.0-beta.1`; **unreleased**.
 - Integration branch: `codex/continuation-20261231`; canonical build **56**.

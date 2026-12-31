@@ -24,12 +24,16 @@ AXIOM_FORMULA_FIXTURE_DIRECTORY=artifacts/formula-model-probe/fixtures \
 AXIOM_FORMULA_RESULT_OUTPUT=artifacts/formula-recognition \
 AXIOM_RECOGNITION_FIXTURE_OUTPUT=artifacts/recognition \
 AXIOM_RENDER_FIXTURE_OUTPUT=artifacts/rendering \
-swift test --parallel
+python3 script/native_swift_test.py --parallel
 python3 script/test_native_math.py
 python3 script/test_interfaces.py
 python3 script/test_complex_hyperbolic_reference.py
 ./script/build_and_run.sh
 ```
+
+Native Swift Testing uses the identified development host described in
+[NativeTestHost.md](Docs/NativeTestHost.md), preserving the original test bundles
+and arguments. Shared Linux verification continues to use `swift test --parallel`.
 
 Open `Axiom.xcodeproj` and select the `AxiomMac` scheme for the native app target.
 The Codex Run action uses the same build-and-run script. The package also produces
