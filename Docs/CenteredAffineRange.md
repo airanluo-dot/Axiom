@@ -201,3 +201,28 @@ and real bundled CLI/MCP requests on Apple Silicon. These Linux results verify
 the shared engine and direct document API; they do not establish a native UI
 or physical-device result and do not complete any of the original 358 final
 acceptance requirements.
+
+
+## Additional original zero-radius control
+
+A subsequent read-only comparison of bd797400 to external 0513a755 found three
+additional `AffineZeroOrientationTests` methods and preservation of a stored
+zero circle radius. Both other geometry source blobs are identical to the
+verified a8 product. The external `Cloud-SignedGeometry70.zip` was independently
+read and verified (140054 bytes, SHA-256
+`eb46d35f3918add7d679110654df78744633e663998f51678d9de7280936aa05`).
+Its original selected XML contains 166 unique methods with no failures, errors
+or skips. Those results belong to a separate bd797400 working tree, not to a8
+or to a future combined source.
+
+The three external methods are retained byte-for-byte. Before changing the
+product again, an independent baseline will execute those three methods with
+the a8 `Sources` tree unchanged. The prior successful 163-method CI and its
+raw originals remain intact. The baseline deliberately omits helper reruns
+already completed for that source; missing receipt members remain missing.
+
+The intended integration preserves the public-only zero-sign source of a8 and
+selects only the external circle-radius zero preservation. The package transform's
+explicit rational offset continues to replace its linear transform's tx and ty.
+No global version, coverage field, release policy or full native workflow is
+imported. Baseline and combined-source outcomes are pending their actual runs.

@@ -1,0 +1,126 @@
+{
+  "schemaVersion": 1,
+  "comparison": {
+    "base": "bd797400dd33ce756c5b2dca201dcac3add3d883",
+    "head": "0513a755e8aa442b649ef1d0acdbeb72acc8d309"
+  },
+  "sourceChanges": {
+    "Sources/AxiomMath/GeometryTransforms.swift": {
+      "blob": "ca32477ae3008849725bbc924addcd00ed197ab2",
+      "changed": false
+    },
+    "Sources/AxiomAutomation/GeometryFunctionBridge.swift": {
+      "blob": "77b13f88f415bc4d817dabf4d820303b86594e28",
+      "changed": false
+    },
+    "Sources/AxiomGeometry/GeometryDocument.swift": {
+      "externalBlob": "39067f428c679e37ff3be7deb49b454bf5a3c8e1",
+      "selectedBaseBlob": "0dcee9c5849cb00148ab48059a434f8657336e91",
+      "integration": "Keep the verified a8 public preservingZeroSignsOf provenance parameter. Select only the external zero-radius preservation after the source-unchanged baseline."
+    }
+  },
+  "selectedTests": {
+    "path": "Tests/AxiomGeometryTests/AffineZeroOrientationTests.swift",
+    "blob": "371c6c7151e3099ff83795a700416db57ec5f9c4",
+    "methods": 3,
+    "unchanged": true
+  },
+  "verifiedExternalArchive": {
+    "bytes": 140054,
+    "sha256": "eb46d35f3918add7d679110654df78744633e663998f51678d9de7280936aa05"
+  },
+  "selectedOriginalMembers": [
+    {
+      "path": "logs/conic-test.log",
+      "bytes": 1571,
+      "sha256": "ae84342a383c16d79fd096dfc5893bcaca7f18eafe1c70ef5c339fc5de26c795"
+    },
+    {
+      "path": "logs/supplemental-before.json",
+      "bytes": 77391,
+      "sha256": "c3ee19458b71dbcc83369029f70d31ba14a897934d6ee56694854d3fb7ca49aa",
+      "receipt": {
+        "sourceCommit": "bd797400dd33ce756c5b2dca201dcac3add3d883",
+        "sourceFingerprint": "d2394c47b9be60f3a181dcacb730bce389cb4b10e0c5db6b9e9f306353082656",
+        "worktreeChanges": [],
+        "caseCount": 14,
+        "cliPassed": 14,
+        "mcpPassed": 14,
+        "passed": true
+      }
+    },
+    {
+      "path": "logs/combined.xml",
+      "bytes": 27274,
+      "sha256": "b90f1ac2941c898bf8f2ebe09fb17fd9427a69592f3a2dafcfcda7ed23f148a9",
+      "xctest": {
+        "total": 166,
+        "unique": 166,
+        "failures": 0,
+        "errors": 0,
+        "skips": 0,
+        "added": [
+          "AxiomGeometryTests.AffineZeroOrientationTests/testZeroRadiusDoesNotLoseItsSignOrRequireARepresentableIntermediateLength",
+          "AxiomGeometryTests.AffineZeroOrientationTests/testNonzeroTermsCancelToPositiveZeroAndKeepTheOtherSubnormal",
+          "AxiomGeometryTests.AffineZeroOrientationTests/testActualZeroTermsRetainTheSignsOfBothRows"
+        ]
+      }
+    },
+    {
+      "path": "artifacts/centered-affine/ReferenceResults.json",
+      "bytes": 78418,
+      "sha256": "e366631bf427f2bb4c2679cb5f474312f0a3f7d5d6313be0b840dc76c9ffdccf",
+      "receipt": {
+        "sourceCommit": "bd797400dd33ce756c5b2dca201dcac3add3d883",
+        "sourceFingerprint": "39fc5a588c37411b30ad7174cea9b33e807ca03f70da1147eda3bde85f2b2cf1",
+        "worktreeChanges": [
+          "M  .github/workflows/centered-affine-focused.yml",
+          "M  Docs/CenteredAffineRange.md",
+          "A  Docs/Evidence/CenteredAffine-Before/ArcReferenceResults.json",
+          "A  Docs/Evidence/CenteredAffine-Before/ConicReferenceResults.json",
+          "A  Docs/Evidence/CenteredAffine-Before/Job.log",
+          "A  Docs/Evidence/CenteredAffine-Before/PlanarReferenceResults.json",
+          "A  Docs/Evidence/CenteredAffine-Before/ReferenceControls.json",
+          "A  Docs/Evidence/CenteredAffine-Before/ReferenceResults.json",
+          "A  Docs/Evidence/CenteredAffine-Before/SourceIdentity.json",
+          "A  Docs/Evidence/CenteredAffine-Before/Summary.json",
+          "A  Docs/Evidence/CenteredAffine-Before/tests.xml",
+          "M  Docs/ValidationCases/CenteredAffineRange.json",
+          "M  Sources/AxiomGeometry/GeometryDocument.swift",
+          "A  Tests/AxiomGeometryTests/AffineZeroOrientationTests.swift",
+          "A  Tests/AxiomGeometryTests/CenteredConicRangeTests.swift",
+          "M  script/test_centered_affine_reference.py"
+        ],
+        "caseCount": 14,
+        "cliPassed": 14,
+        "mcpPassed": 14,
+        "passed": true
+      }
+    },
+    {
+      "path": "artifacts/centered-affine/ReferenceControls.json",
+      "bytes": 205,
+      "sha256": "2554f67e2baec27d74756b4191983923f52cf2e003950ec695e929e0feba053d",
+      "receipt": {
+        "referenceControlCount": 11,
+        "passed": true
+      }
+    }
+  ],
+  "sourceBoundary": "The external 166-method and 14-request result was produced on Linux from parent bd797400 with working-tree changes and fingerprint 39fc5a588c37411b30ad7174cea9b33e807ca03f70da1147eda3bde85f2b2cf1. It is not the a8 immutable 163-method CI result and does not verify this forthcoming combination or any native UI.",
+  "retainedEvidence": {
+    "metadata": "Docs/Evidence/Cloud-SignedGeometry70.json",
+    "archive": "Docs/Evidence/Cloud-SignedGeometry70.zip"
+  },
+  "otherDelta": {
+    "versionChanged": false,
+    "versionBuild": 70,
+    "fullVerifyWorkflowChanged": false,
+    "releaseGateChanged": false,
+    "focusedWorkflow": "Adds AffineZeroOrientationTests to the original selection.",
+    "globalCoverageAndProgress": "Evidence/checkpoint updates are left to the main integration thread.",
+    "otherEvidence": "Cloud-clean70, Cloud-Optimized70 and Cloud-Portable-cde98ec are separate records for bd797400 before the zero-sign changes. Their metadata was read but their ZIP members were not independently decoded in this audit."
+  },
+  "nativeUIExecuted": false,
+  "releaseAcceptance": "pending"
+}

@@ -96,10 +96,12 @@ jobs:
         if: ${{ !cancelled() && steps.dependencies.outcome == 'success' && steps.identity.outcome == 'success' }}
         run: |
           set -o pipefail
-          swift test --parallel --filter 'CenteredDilationRangeTests|CenteredDilationDocumentRangeTests|CenteredConicRangeTests|AffineFinalProjectionTests|ConicTransformRangeTests|GeometryTests|ArcGeometryOperationTests' --xunit-output artifacts/centered-affine/tests.xml 2>&1 | tee artifacts/centered-affine/swift-tests.log
+          swift test --parallel --filter 'AffineZeroOrientationTests' --xunit-output artifacts/centered-affine/tests.xml 2>&1 | tee artifacts/centered-affine/swift-tests.log
       - name: Build actual CLI and MCP independently of test failures
         id: helpers
-        if: ${{ !cancelled() && steps.dependencies.outcome == 'success' && steps.identity.outcome == 'success' }}
+        # This source-unchanged baseline executes only the three added methods.
+        # The full helpers and existing controls return for the product correction.
+        if: ${{ false }}
         run: |
           set -o pipefail
           swift build --product axiom 2>&1 | tee artifacts/centered-affine/cli-build.log
