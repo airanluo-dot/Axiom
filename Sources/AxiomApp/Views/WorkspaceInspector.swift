@@ -174,10 +174,10 @@ struct WorkspaceInspector: View {
             }
             if workspace.mode == .learning {
                 Section(bilingual ? "术语 / Concepts" : "术语") {
-                    Text("定义域：表达式有意义的输入集合。")
-                    Text("零点：函数值为 0 的位置。")
-                    Text("驻点：可导函数的导数为 0 的候选点；不一定是极值。")
-                    Text("交点：两条关系同时成立的坐标。")
+                    Text(bilingual ? "定义域 / Domain：表达式有意义的输入集合。" : "定义域：表达式有意义的输入集合。")
+                    Text(bilingual ? "零点 / Zero：函数值为 0 的位置。" : "零点：函数值为 0 的位置。")
+                    Text(bilingual ? "驻点 / Stationary point：可导函数的导数为 0 的候选点；不一定是极值。" : "驻点：可导函数的导数为 0 的候选点；不一定是极值。")
+                    Text(bilingual ? "交点 / Intersection：两条关系同时成立的坐标。" : "交点：两条关系同时成立的坐标。")
                 }
                 .font(.caption).foregroundStyle(.secondary)
             }
