@@ -1,0 +1,486 @@
+{
+  "schemaVersion": 1,
+  "sourceRun": 52951897364,
+  "sourceJob": 163943342003,
+  "sourceCommit": "167527a95b0ff98939e7d5c4b440c1e97d31e1d1",
+  "sourceFingerprint": "f2b2b3e7f0f71b0a791c0d9545622d268e8f30559d60d92a74d9730e803bf94b",
+  "repositoryArchive": {
+    "path": "Docs/Evidence/Cloud-Native-167527a.zip",
+    "gitBlob": "8863ab9002450d7064c50543ff659fcb89a61c4f",
+    "bytes": 15440700,
+    "SHA256": "c8663f4de9f671e3fa7da1b4da685173046203aa6101fb8543935daa5d13e4ad",
+    "originalArtifactByteIdentityVerified": false,
+    "originalNativeArtifact": {
+      "id": 18327076082,
+      "bytes": 20089599,
+      "SHA256": "91c522e616e3c45a17401c2fc4ba5aa8b3a7655a0e44f992df7b3f43098ea9f6"
+    },
+    "rangeCount": 6,
+    "memberCount": 505,
+    "repositoryCommit": "8342ae7196e85473b8ede6614d98e3c2328395ce",
+    "sourceReportPath": "Docs/Evidence/Cloud-Native-167527a.json",
+    "sourceReportGitBlob": "acfc5a86675a742ef26041a135ca0fe38ce68c66",
+    "provenance": "Repository repack contains reported original members from the run. Its whole bytes differ from the original GitHub artifact. The original artifact has not been independently downloaded by this readback; member CRC/length/SHA and source-identified receipts were inspected."
+  },
+  "xml": [
+    {
+      "path": "artifacts/native-tests.xml",
+      "bytes": 226740,
+      "SHA256": "1d456d982bf4344928b9044fda77f522ea624f3d4345df0e16bb35a6af2f7923",
+      "headerTotals": {
+        "tests": 1410,
+        "failures": 8,
+        "errors": 0,
+        "skipped": 0
+      },
+      "headers": [
+        {
+          "name": "TestResults",
+          "errors": "0",
+          "tests": "1410",
+          "failures": "8",
+          "time": "306.790382003"
+        }
+      ],
+      "testcases": 1410,
+      "uniqueIdentities": 1410,
+      "failures": 8,
+      "errors": 0,
+      "skipped": 0,
+      "failedMethods": [
+        {
+          "classname": "AxiomAppTests.NativePointReadoutTests",
+          "name": "testHostedPointReadoutPreservesUpdatedNamesSignedZeroAndFullPrecision",
+          "body": "\n<failure message=\"failure\"></failure>\n"
+        },
+        {
+          "classname": "AxiomAppTests.NativePointReadoutTests",
+          "name": "testHostedPointReadoutHasNativeAXLabelValueAndSelectableCoordinates",
+          "body": "\n<failure message=\"failure\"></failure>\n"
+        },
+        {
+          "classname": "AxiomDocumentTests.DocumentListingTests",
+          "name": "testHiddenFilesAndDirectoriesKeepExistingEnumerationSemantics",
+          "body": "\n<failure message=\"failure\"></failure>\n"
+        },
+        {
+          "classname": "AxiomDocumentTests.DocumentListingTests",
+          "name": "testFileSymlinkRetainsItsNameWithoutFollowingDirectoryLinks",
+          "body": "\n<failure message=\"failure\"></failure>\n"
+        },
+        {
+          "classname": "AxiomDocumentTests.DocumentListingTests",
+          "name": "testListingDoesNotDecodeAnInProgressRegularDocument",
+          "body": "\n<failure message=\"failure\"></failure>\n"
+        },
+        {
+          "classname": "AxiomDocumentTests.DocumentListingTests",
+          "name": "testNonrecursiveReturnsFilesWithoutDirectoriesNamedAxiom",
+          "body": "\n<failure message=\"failure\"></failure>\n"
+        },
+        {
+          "classname": "AxiomDocumentTests.DocumentListingTests",
+          "name": "testRecursiveReturnsDescendantsWithoutDocumentNamedDirectories",
+          "body": "\n<failure message=\"failure\"></failure>\n"
+        },
+        {
+          "classname": "AxiomAutomationTests.DocumentListScopeTests",
+          "name": "testOnlyUsableAliasesAreReturnedAndDepthIsExplicit",
+          "body": "\n<failure message=\"failure\"></failure>\n"
+        }
+      ]
+    },
+    {
+      "path": "artifacts/native-tests-swift-testing.xml",
+      "bytes": 19683,
+      "SHA256": "3998e16545f97a551c58504aef20e6d2e3bb698ce183f2f5e353051b435eacf0",
+      "headerTotals": {
+        "tests": 135,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "headers": [
+        {
+          "name": "TestResults",
+          "errors": "0",
+          "tests": "0",
+          "failures": "0",
+          "skipped": "0",
+          "time": "0.000509916"
+        },
+        {
+          "name": "TestResults",
+          "errors": "0",
+          "tests": "54",
+          "failures": "0",
+          "skipped": "0",
+          "time": "56.746707375"
+        },
+        {
+          "name": "TestResults",
+          "errors": "0",
+          "tests": "0",
+          "failures": "0",
+          "skipped": "0",
+          "time": "0.000532792"
+        },
+        {
+          "name": "TestResults",
+          "errors": "0",
+          "tests": "0",
+          "failures": "0",
+          "skipped": "0",
+          "time": "0.000383667"
+        },
+        {
+          "name": "TestResults",
+          "errors": "0",
+          "tests": "0",
+          "failures": "0",
+          "skipped": "0",
+          "time": "0.000646459"
+        },
+        {
+          "name": "TestResults",
+          "errors": "0",
+          "tests": "0",
+          "failures": "0",
+          "skipped": "0",
+          "time": "0.000339833"
+        },
+        {
+          "name": "TestResults",
+          "errors": "0",
+          "tests": "1",
+          "failures": "0",
+          "skipped": "0",
+          "time": "0.00544025"
+        },
+        {
+          "name": "TestResults",
+          "errors": "0",
+          "tests": "0",
+          "failures": "0",
+          "skipped": "0",
+          "time": "0.000388"
+        },
+        {
+          "name": "TestResults",
+          "errors": "0",
+          "tests": "80",
+          "failures": "0",
+          "skipped": "0",
+          "time": "2.545874917"
+        }
+      ],
+      "testcases": 135,
+      "uniqueIdentities": 135,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "failedMethods": []
+    }
+  ],
+  "assertions": {
+    "originalNativeSwiftLogSHA256": "822651016f81f1b6cf262aa795cc99a5fd2157c7b8b66ac3de3ac6df68a146e8",
+    "count": 110,
+    "rawRecords": [
+      "/Users/runner/work/Axiom/Axiom/Tests/AxiomAppTests/NativePointReadoutTests.swift:58: error: -[AxiomAppTests.NativePointReadoutTests testHostedPointReadoutPreservesUpdatedNamesSignedZeroAndFullPrecision] : XCTAssertEqual failed: (\"0\") is not equal to (\"2\")",
+      "/Users/runner/work/Axiom/Axiom/Tests/AxiomAppTests/NativePointReadoutTests.swift:59: error: -[AxiomAppTests.NativePointReadoutTests testHostedPointReadoutPreservesUpdatedNamesSignedZeroAndFullPrecision] : XCTAssertEqual failed: (\"[]\") is not equal to (\"[\"[2][1]  (1.123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890, -0)\", \"[3]  (-4.5, 0.0000000000000000000000001)\"]\")",
+      "/Users/runner/work/Axiom/Axiom/Tests/AxiomAppTests/NativePointReadoutTests.swift:60: error: -[AxiomAppTests.NativePointReadoutTests testHostedPointReadoutPreservesUpdatedNamesSignedZeroAndFullPrecision] : XCTAssertEqual failed: (\"[]\") is not equal to (\"[\"平面点[3]，x 等于 -4.5，y 等于 0.0000000000000000000000001\", \"平面点[2][1]，x 等于 1.123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890，y 等于 -0\"]\")",
+      "/Users/runner/work/Axiom/Axiom/Tests/AxiomAppTests/NativePointReadoutTests.swift:58: error: -[AxiomAppTests.NativePointReadoutTests testHostedPointReadoutPreservesUpdatedNamesSignedZeroAndFullPrecision] : XCTAssertEqual failed: (\"0\") is not equal to (\"2\")",
+      "/Users/runner/work/Axiom/Axiom/Tests/AxiomAppTests/NativePointReadoutTests.swift:59: error: -[AxiomAppTests.NativePointReadoutTests testHostedPointReadoutPreservesUpdatedNamesSignedZeroAndFullPrecision] : XCTAssertEqual failed: (\"[]\") is not equal to (\"[\"[2][1]  (1.123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890, -0)\", \"[3]  (-4.5, 0.0000000000000000000000001)\"]\")",
+      "/Users/runner/work/Axiom/Axiom/Tests/AxiomAppTests/NativePointReadoutTests.swift:60: error: -[AxiomAppTests.NativePointReadoutTests testHostedPointReadoutPreservesUpdatedNamesSignedZeroAndFullPrecision] : XCTAssertEqual failed: (\"[]\") is not equal to (\"[\"平面点[3]，x 等于 -4.5，y 等于 0.0000000000000000000000001\", \"平面点[2][1]，x 等于 1.123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890，y 等于 -0\"]\")",
+      "/Users/runner/work/Axiom/Axiom/Tests/AxiomAppTests/NativePointReadoutTests.swift:58: error: -[AxiomAppTests.NativePointReadoutTests testHostedPointReadoutPreservesUpdatedNamesSignedZeroAndFullPrecision] : XCTAssertEqual failed: (\"0\") is not equal to (\"2\")",
+      "/Users/runner/work/Axiom/Axiom/Tests/AxiomAppTests/NativePointReadoutTests.swift:59: error: -[AxiomAppTests.NativePointReadoutTests testHostedPointReadoutPreservesUpdatedNamesSignedZeroAndFullPrecision] : XCTAssertEqual failed: (\"[]\") is not equal to (\"[\"[2][1]  (1.123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890, -0)\", \"[3]  (-4.5, 0.0000000000000000000000001)\"]\")",
+      "/Users/runner/work/Axiom/Axiom/Tests/AxiomAppTests/NativePointReadoutTests.swift:60: error: -[AxiomAppTests.NativePointReadoutTests testHostedPointReadoutPreservesUpdatedNamesSignedZeroAndFullPrecision] : XCTAssertEqual failed: (\"[]\") is not equal to (\"[\"平面点[3]，x 等于 -4.5，y 等于 0.0000000000000000000000001\", \"平面点[2][1]，x 等于 1.123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890，y 等于 -0\"]\")",
+      "/Users/runner/work/Axiom/Axiom/Tests/AxiomAppTests/NativePointReadoutTests.swift:58: error: -[AxiomAppTests.NativePointReadoutTests testHostedPointReadoutPreservesUpdatedNamesSignedZeroAndFullPrecision] : XCTAssertEqual failed: (\"0\") is not equal to (\"2\")",
+      "/Users/runner/work/Axiom/Axiom/Tests/AxiomAppTests/NativePointReadoutTests.swift:59: error: -[AxiomAppTests.NativePointReadoutTests testHostedPointReadoutPreservesUpdatedNamesSignedZeroAndFullPrecision] : XCTAssertEqual failed: (\"[]\") is not equal to (\"[\"[2][1]  (1.123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890, -0)\", \"[3]  (-4.5, 0.0000000000000000000000001)\"]\")",
+      "/Users/runner/work/Axiom/Axiom/Tests/AxiomAppTests/NativePointReadoutTests.swift:60: error: -[AxiomAppTests.NativePointReadoutTests testHostedPointReadoutPreservesUpdatedNamesSignedZeroAndFullPrecision] : XCTAssertEqual failed: (\"[]\") is not equal to (\"[\"平面点[3]，x 等于 -4.5，y 等于 0.0000000000000000000000001\", \"平面点[2][1]，x 等于 1.123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890，y 等于 -0\"]\")",
+      "/Users/runner/work/Axiom/Axiom/Tests/AxiomAppTests/NativePointReadoutTests.swift:58: error: -[AxiomAppTests.NativePointReadoutTests testHostedPointReadoutPreservesUpdatedNamesSignedZeroAndFullPrecision] : XCTAssertEqual failed: (\"0\") is not equal to (\"2\")",
+      "/Users/runner/work/Axiom/Axiom/Tests/AxiomAppTests/NativePointReadoutTests.swift:59: error: -[AxiomAppTests.NativePointReadoutTests testHostedPointReadoutPreservesUpdatedNamesSignedZeroAndFullPrecision] : XCTAssertEqual failed: (\"[]\") is not equal to (\"[\"[2][1]  (1.123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890, -0)\", \"[3]  (-4.5, 0.0000000000000000000000001)\"]\")",
+      "/Users/runner/work/Axiom/Axiom/Tests/AxiomAppTests/NativePointReadoutTests.swift:60: error: -[AxiomAppTests.NativePointReadoutTests testHostedPointReadoutPreservesUpdatedNamesSignedZeroAndFullPrecision] : XCTAssertEqual failed: (\"[]\") is not equal to (\"[\"平面点[3]，x 等于 -4.5，y 等于 0.0000000000000000000000001\", \"平面点[2][1]，x 等于 1.123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890，y 等于 -0\"]\")",
+      "/Users/runner/work/Axiom/Axiom/Tests/AxiomAppTests/NativePointReadoutTests.swift:58: error: -[AxiomAppTests.NativePointReadoutTests testHostedPointReadoutPreservesUpdatedNamesSignedZeroAndFullPrecision] : XCTAssertEqual failed: (\"0\") is not equal to (\"2\")",
+      "/Users/runner/work/Axiom/Axiom/Tests/AxiomAppTests/NativePointReadoutTests.swift:59: error: -[AxiomAppTests.NativePointReadoutTests testHostedPointReadoutPreservesUpdatedNamesSignedZeroAndFullPrecision] : XCTAssertEqual failed: (\"[]\") is not equal to (\"[\"[2][1]  (1.123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890, -0)\", \"[3]  (-4.5, 0.0000000000000000000000001)\"]\")",
+      "/Users/runner/work/Axiom/Axiom/Tests/AxiomAppTests/NativePointReadoutTests.swift:60: error: -[AxiomAppTests.NativePointReadoutTests testHostedPointReadoutPreservesUpdatedNamesSignedZeroAndFullPrecision] : XCTAssertEqual failed: (\"[]\") is not equal to (\"[\"平面点[3]，x 等于 -4.5，y 等于 0.0000000000000000000000001\", \"平面点[2][1]，x 等于 1.123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890，y 等于 -0\"]\")",
+      "/Users/runner/work/Axiom/Axiom/Tests/AxiomAppTests/NativePointReadoutTests.swift:58: error: -[AxiomAppTests.NativePointReadoutTests testHostedPointReadoutPreservesUpdatedNamesSignedZeroAndFullPrecision] : XCTAssertEqual failed: (\"0\") is not equal to (\"2\")",
+      "/Users/runner/work/Axiom/Axiom/Tests/AxiomAppTests/NativePointReadoutTests.swift:59: error: -[AxiomAppTests.NativePointReadoutTests testHostedPointReadoutPreservesUpdatedNamesSignedZeroAndFullPrecision] : XCTAssertEqual failed: (\"[]\") is not equal to (\"[\"[2][1]  (1.123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890, -0)\", \"[3]  (-4.5, 0.0000000000000000000000001)\"]\")",
+      "/Users/runner/work/Axiom/Axiom/Tests/AxiomAppTests/NativePointReadoutTests.swift:60: error: -[AxiomAppTests.NativePointReadoutTests testHostedPointReadoutPreservesUpdatedNamesSignedZeroAndFullPrecision] : XCTAssertEqual failed: (\"[]\") is not equal to (\"[\"平面点[3]，x 等于 -4.5，y 等于 0.0000000000000000000000001\", \"平面点[2][1]，x 等于 1.123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890，y 等于 -0\"]\")",
+      "/Users/runner/work/Axiom/Axiom/Tests/AxiomAppTests/NativePointReadoutTests.swift:58: error: -[AxiomAppTests.NativePointReadoutTests testHostedPointReadoutPreservesUpdatedNamesSignedZeroAndFullPrecision] : XCTAssertEqual failed: (\"0\") is not equal to (\"2\")",
+      "/Users/runner/work/Axiom/Axiom/Tests/AxiomAppTests/NativePointReadoutTests.swift:59: error: -[AxiomAppTests.NativePointReadoutTests testHostedPointReadoutPreservesUpdatedNamesSignedZeroAndFullPrecision] : XCTAssertEqual failed: (\"[]\") is not equal to (\"[\"[2][1]  (1.123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890, -0)\", \"[3]  (-4.5, 0.0000000000000000000000001)\"]\")",
+      "/Users/runner/work/Axiom/Axiom/Tests/AxiomAppTests/NativePointReadoutTests.swift:60: error: -[AxiomAppTests.NativePointReadoutTests testHostedPointReadoutPreservesUpdatedNamesSignedZeroAndFullPrecision] : XCTAssertEqual failed: (\"[]\") is not equal to (\"[\"平面点[3]，x 等于 -4.5，y 等于 0.0000000000000000000000001\", \"平面点[2][1]，x 等于 1.123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890，y 等于 -0\"]\")",
+      "/Users/runner/work/Axiom/Axiom/Tests/AxiomAppTests/NativePointReadoutTests.swift:58: error: -[AxiomAppTests.NativePointReadoutTests testHostedPointReadoutPreservesUpdatedNamesSignedZeroAndFullPrecision] : XCTAssertEqual failed: (\"0\") is not equal to (\"2\")",
+      "/Users/runner/work/Axiom/Axiom/Tests/AxiomAppTests/NativePointReadoutTests.swift:59: error: -[AxiomAppTests.NativePointReadoutTests testHostedPointReadoutPreservesUpdatedNamesSignedZeroAndFullPrecision] : XCTAssertEqual failed: (\"[]\") is not equal to (\"[\"[2][1]  (1.123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890, -0)\", \"[3]  (-4.5, 0.0000000000000000000000001)\"]\")",
+      "/Users/runner/work/Axiom/Axiom/Tests/AxiomAppTests/NativePointReadoutTests.swift:60: error: -[AxiomAppTests.NativePointReadoutTests testHostedPointReadoutPreservesUpdatedNamesSignedZeroAndFullPrecision] : XCTAssertEqual failed: (\"[]\") is not equal to (\"[\"平面点[3]，x 等于 -4.5，y 等于 0.0000000000000000000000001\", \"平面点[2][1]，x 等于 1.123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890，y 等于 -0\"]\")",
+      "/Users/runner/work/Axiom/Axiom/Tests/AxiomAppTests/NativePointReadoutTests.swift:58: error: -[AxiomAppTests.NativePointReadoutTests testHostedPointReadoutPreservesUpdatedNamesSignedZeroAndFullPrecision] : XCTAssertEqual failed: (\"0\") is not equal to (\"2\")",
+      "/Users/runner/work/Axiom/Axiom/Tests/AxiomAppTests/NativePointReadoutTests.swift:59: error: -[AxiomAppTests.NativePointReadoutTests testHostedPointReadoutPreservesUpdatedNamesSignedZeroAndFullPrecision] : XCTAssertEqual failed: (\"[]\") is not equal to (\"[\"[2][1]  (1.123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890, -0)\", \"[3]  (-4.5, 0.0000000000000000000000001)\"]\")",
+      "/Users/runner/work/Axiom/Axiom/Tests/AxiomAppTests/NativePointReadoutTests.swift:60: error: -[AxiomAppTests.NativePointReadoutTests testHostedPointReadoutPreservesUpdatedNamesSignedZeroAndFullPrecision] : XCTAssertEqual failed: (\"[]\") is not equal to (\"[\"平面点[3]，x 等于 -4.5，y 等于 0.0000000000000000000000001\", \"平面点[2][1]，x 等于 1.123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890，y 等于 -0\"]\")",
+      "/Users/runner/work/Axiom/Axiom/Tests/AxiomAppTests/NativePointReadoutTests.swift:58: error: -[AxiomAppTests.NativePointReadoutTests testHostedPointReadoutPreservesUpdatedNamesSignedZeroAndFullPrecision] : XCTAssertEqual failed: (\"0\") is not equal to (\"2\")",
+      "/Users/runner/work/Axiom/Axiom/Tests/AxiomAppTests/NativePointReadoutTests.swift:59: error: -[AxiomAppTests.NativePointReadoutTests testHostedPointReadoutPreservesUpdatedNamesSignedZeroAndFullPrecision] : XCTAssertEqual failed: (\"[]\") is not equal to (\"[\"[2][1]  (1.123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890, -0)\", \"[3]  (-4.5, 0.0000000000000000000000001)\"]\")",
+      "/Users/runner/work/Axiom/Axiom/Tests/AxiomAppTests/NativePointReadoutTests.swift:60: error: -[AxiomAppTests.NativePointReadoutTests testHostedPointReadoutPreservesUpdatedNamesSignedZeroAndFullPrecision] : XCTAssertEqual failed: (\"[]\") is not equal to (\"[\"平面点[3]，x 等于 -4.5，y 等于 0.0000000000000000000000001\", \"平面点[2][1]，x 等于 1.123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890，y 等于 -0\"]\")",
+      "/Users/runner/work/Axiom/Axiom/Tests/AxiomAppTests/NativePointReadoutTests.swift:58: error: -[AxiomAppTests.NativePointReadoutTests testHostedPointReadoutPreservesUpdatedNamesSignedZeroAndFullPrecision] : XCTAssertEqual failed: (\"0\") is not equal to (\"2\")",
+      "/Users/runner/work/Axiom/Axiom/Tests/AxiomAppTests/NativePointReadoutTests.swift:59: error: -[AxiomAppTests.NativePointReadoutTests testHostedPointReadoutPreservesUpdatedNamesSignedZeroAndFullPrecision] : XCTAssertEqual failed: (\"[]\") is not equal to (\"[\"[2][1]  (1.123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890, -0)\", \"[3]  (-4.5, 0.0000000000000000000000001)\"]\")",
+      "/Users/runner/work/Axiom/Axiom/Tests/AxiomAppTests/NativePointReadoutTests.swift:60: error: -[AxiomAppTests.NativePointReadoutTests testHostedPointReadoutPreservesUpdatedNamesSignedZeroAndFullPrecision] : XCTAssertEqual failed: (\"[]\") is not equal to (\"[\"平面点[3]，x 等于 -4.5，y 等于 0.0000000000000000000000001\", \"平面点[2][1]，x 等于 1.123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890，y 等于 -0\"]\")",
+      "/Users/runner/work/Axiom/Axiom/Tests/AxiomAppTests/NativePointReadoutTests.swift:58: error: -[AxiomAppTests.NativePointReadoutTests testHostedPointReadoutPreservesUpdatedNamesSignedZeroAndFullPrecision] : XCTAssertEqual failed: (\"0\") is not equal to (\"2\")",
+      "/Users/runner/work/Axiom/Axiom/Tests/AxiomAppTests/NativePointReadoutTests.swift:59: error: -[AxiomAppTests.NativePointReadoutTests testHostedPointReadoutPreservesUpdatedNamesSignedZeroAndFullPrecision] : XCTAssertEqual failed: (\"[]\") is not equal to (\"[\"[2][1]  (1.123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890, -0)\", \"[3]  (-4.5, 0.0000000000000000000000001)\"]\")",
+      "/Users/runner/work/Axiom/Axiom/Tests/AxiomAppTests/NativePointReadoutTests.swift:60: error: -[AxiomAppTests.NativePointReadoutTests testHostedPointReadoutPreservesUpdatedNamesSignedZeroAndFullPrecision] : XCTAssertEqual failed: (\"[]\") is not equal to (\"[\"平面点[3]，x 等于 -4.5，y 等于 0.0000000000000000000000001\", \"平面点[2][1]，x 等于 1.123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890，y 等于 -0\"]\")",
+      "/Users/runner/work/Axiom/Axiom/Tests/AxiomAppTests/NativePointReadoutTests.swift:58: error: -[AxiomAppTests.NativePointReadoutTests testHostedPointReadoutPreservesUpdatedNamesSignedZeroAndFullPrecision] : XCTAssertEqual failed: (\"0\") is not equal to (\"2\")",
+      "/Users/runner/work/Axiom/Axiom/Tests/AxiomAppTests/NativePointReadoutTests.swift:59: error: -[AxiomAppTests.NativePointReadoutTests testHostedPointReadoutPreservesUpdatedNamesSignedZeroAndFullPrecision] : XCTAssertEqual failed: (\"[]\") is not equal to (\"[\"[2][1]  (1.123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890, -0)\", \"[3]  (-4.5, 0.0000000000000000000000001)\"]\")",
+      "/Users/runner/work/Axiom/Axiom/Tests/AxiomAppTests/NativePointReadoutTests.swift:60: error: -[AxiomAppTests.NativePointReadoutTests testHostedPointReadoutPreservesUpdatedNamesSignedZeroAndFullPrecision] : XCTAssertEqual failed: (\"[]\") is not equal to (\"[\"平面点[3]，x 等于 -4.5，y 等于 0.0000000000000000000000001\", \"平面点[2][1]，x 等于 1.123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890，y 等于 -0\"]\")",
+      "/Users/runner/work/Axiom/Axiom/Tests/AxiomAppTests/NativePointReadoutTests.swift:58: error: -[AxiomAppTests.NativePointReadoutTests testHostedPointReadoutPreservesUpdatedNamesSignedZeroAndFullPrecision] : XCTAssertEqual failed: (\"0\") is not equal to (\"2\")",
+      "/Users/runner/work/Axiom/Axiom/Tests/AxiomAppTests/NativePointReadoutTests.swift:59: error: -[AxiomAppTests.NativePointReadoutTests testHostedPointReadoutPreservesUpdatedNamesSignedZeroAndFullPrecision] : XCTAssertEqual failed: (\"[]\") is not equal to (\"[\"[2][1]  (1.123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890, -0)\", \"[3]  (-4.5, 0.0000000000000000000000001)\"]\")",
+      "/Users/runner/work/Axiom/Axiom/Tests/AxiomAppTests/NativePointReadoutTests.swift:60: error: -[AxiomAppTests.NativePointReadoutTests testHostedPointReadoutPreservesUpdatedNamesSignedZeroAndFullPrecision] : XCTAssertEqual failed: (\"[]\") is not equal to (\"[\"平面点[3]，x 等于 -4.5，y 等于 0.0000000000000000000000001\", \"平面点[2][1]，x 等于 1.123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890，y 等于 -0\"]\")",
+      "/Users/runner/work/Axiom/Axiom/Tests/AxiomAppTests/NativePointReadoutTests.swift:58: error: -[AxiomAppTests.NativePointReadoutTests testHostedPointReadoutPreservesUpdatedNamesSignedZeroAndFullPrecision] : XCTAssertEqual failed: (\"0\") is not equal to (\"2\")",
+      "/Users/runner/work/Axiom/Axiom/Tests/AxiomAppTests/NativePointReadoutTests.swift:59: error: -[AxiomAppTests.NativePointReadoutTests testHostedPointReadoutPreservesUpdatedNamesSignedZeroAndFullPrecision] : XCTAssertEqual failed: (\"[]\") is not equal to (\"[\"[2][1]  (1.123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890, -0)\", \"[3]  (-4.5, 0.0000000000000000000000001)\"]\")",
+      "/Users/runner/work/Axiom/Axiom/Tests/AxiomAppTests/NativePointReadoutTests.swift:60: error: -[AxiomAppTests.NativePointReadoutTests testHostedPointReadoutPreservesUpdatedNamesSignedZeroAndFullPrecision] : XCTAssertEqual failed: (\"[]\") is not equal to (\"[\"平面点[3]，x 等于 -4.5，y 等于 0.0000000000000000000000001\", \"平面点[2][1]，x 等于 1.123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890，y 等于 -0\"]\")",
+      "/Users/runner/work/Axiom/Axiom/Tests/AxiomAppTests/NativePointReadoutTests.swift:16: error: -[AxiomAppTests.NativePointReadoutTests testHostedPointReadoutHasNativeAXLabelValueAndSelectableCoordinates] : XCTAssertTrue failed",
+      "/Users/runner/work/Axiom/Axiom/Tests/AxiomAppTests/NativePointReadoutTests.swift:23: error: -[AxiomAppTests.NativePointReadoutTests testHostedPointReadoutHasNativeAXLabelValueAndSelectableCoordinates] : XCTAssertEqual failed: (\"0\") is not equal to (\"1\")",
+      "/Users/runner/work/Axiom/Axiom/Tests/AxiomAppTests/NativePointReadoutTests.swift:24: error: -[AxiomAppTests.NativePointReadoutTests testHostedPointReadoutHasNativeAXLabelValueAndSelectableCoordinates] : XCTAssertEqual failed: (\"nil\") is not equal to (\"Optional(\"平面点，x 等于 1，y 等于 2\")\")",
+      "/Users/runner/work/Axiom/Axiom/Tests/AxiomAppTests/NativePointReadoutTests.swift:25: error: -[AxiomAppTests.NativePointReadoutTests testHostedPointReadoutHasNativeAXLabelValueAndSelectableCoordinates] : XCTAssertEqual failed: (\"nil\") is not equal to (\"Optional(\"(1, 2)\")\")",
+      "/Users/runner/work/Axiom/Axiom/Tests/AxiomAppTests/NativePointReadoutTests.swift:23: error: -[AxiomAppTests.NativePointReadoutTests testHostedPointReadoutHasNativeAXLabelValueAndSelectableCoordinates] : XCTAssertEqual failed: (\"0\") is not equal to (\"1\")",
+      "/Users/runner/work/Axiom/Axiom/Tests/AxiomAppTests/NativePointReadoutTests.swift:24: error: -[AxiomAppTests.NativePointReadoutTests testHostedPointReadoutHasNativeAXLabelValueAndSelectableCoordinates] : XCTAssertEqual failed: (\"nil\") is not equal to (\"Optional(\"平面点，x 等于 1，y 等于 2\")\")",
+      "/Users/runner/work/Axiom/Axiom/Tests/AxiomAppTests/NativePointReadoutTests.swift:25: error: -[AxiomAppTests.NativePointReadoutTests testHostedPointReadoutHasNativeAXLabelValueAndSelectableCoordinates] : XCTAssertEqual failed: (\"nil\") is not equal to (\"Optional(\"(1, 2)\")\")",
+      "/Users/runner/work/Axiom/Axiom/Tests/AxiomAppTests/NativePointReadoutTests.swift:23: error: -[AxiomAppTests.NativePointReadoutTests testHostedPointReadoutHasNativeAXLabelValueAndSelectableCoordinates] : XCTAssertEqual failed: (\"0\") is not equal to (\"1\")",
+      "/Users/runner/work/Axiom/Axiom/Tests/AxiomAppTests/NativePointReadoutTests.swift:24: error: -[AxiomAppTests.NativePointReadoutTests testHostedPointReadoutHasNativeAXLabelValueAndSelectableCoordinates] : XCTAssertEqual failed: (\"nil\") is not equal to (\"Optional(\"平面点，x 等于 1，y 等于 2\")\")",
+      "/Users/runner/work/Axiom/Axiom/Tests/AxiomAppTests/NativePointReadoutTests.swift:25: error: -[AxiomAppTests.NativePointReadoutTests testHostedPointReadoutHasNativeAXLabelValueAndSelectableCoordinates] : XCTAssertEqual failed: (\"nil\") is not equal to (\"Optional(\"(1, 2)\")\")",
+      "/Users/runner/work/Axiom/Axiom/Tests/AxiomAppTests/NativePointReadoutTests.swift:23: error: -[AxiomAppTests.NativePointReadoutTests testHostedPointReadoutHasNativeAXLabelValueAndSelectableCoordinates] : XCTAssertEqual failed: (\"0\") is not equal to (\"1\")",
+      "/Users/runner/work/Axiom/Axiom/Tests/AxiomAppTests/NativePointReadoutTests.swift:24: error: -[AxiomAppTests.NativePointReadoutTests testHostedPointReadoutHasNativeAXLabelValueAndSelectableCoordinates] : XCTAssertEqual failed: (\"nil\") is not equal to (\"Optional(\"平面点，x 等于 1，y 等于 2\")\")",
+      "/Users/runner/work/Axiom/Axiom/Tests/AxiomAppTests/NativePointReadoutTests.swift:25: error: -[AxiomAppTests.NativePointReadoutTests testHostedPointReadoutHasNativeAXLabelValueAndSelectableCoordinates] : XCTAssertEqual failed: (\"nil\") is not equal to (\"Optional(\"(1, 2)\")\")",
+      "/Users/runner/work/Axiom/Axiom/Tests/AxiomAppTests/NativePointReadoutTests.swift:23: error: -[AxiomAppTests.NativePointReadoutTests testHostedPointReadoutHasNativeAXLabelValueAndSelectableCoordinates] : XCTAssertEqual failed: (\"0\") is not equal to (\"1\")",
+      "/Users/runner/work/Axiom/Axiom/Tests/AxiomAppTests/NativePointReadoutTests.swift:24: error: -[AxiomAppTests.NativePointReadoutTests testHostedPointReadoutHasNativeAXLabelValueAndSelectableCoordinates] : XCTAssertEqual failed: (\"nil\") is not equal to (\"Optional(\"平面点，x 等于 1，y 等于 2\")\")",
+      "/Users/runner/work/Axiom/Axiom/Tests/AxiomAppTests/NativePointReadoutTests.swift:25: error: -[AxiomAppTests.NativePointReadoutTests testHostedPointReadoutHasNativeAXLabelValueAndSelectableCoordinates] : XCTAssertEqual failed: (\"nil\") is not equal to (\"Optional(\"(1, 2)\")\")",
+      "/Users/runner/work/Axiom/Axiom/Tests/AxiomAppTests/NativePointReadoutTests.swift:23: error: -[AxiomAppTests.NativePointReadoutTests testHostedPointReadoutHasNativeAXLabelValueAndSelectableCoordinates] : XCTAssertEqual failed: (\"0\") is not equal to (\"1\")",
+      "/Users/runner/work/Axiom/Axiom/Tests/AxiomAppTests/NativePointReadoutTests.swift:24: error: -[AxiomAppTests.NativePointReadoutTests testHostedPointReadoutHasNativeAXLabelValueAndSelectableCoordinates] : XCTAssertEqual failed: (\"nil\") is not equal to (\"Optional(\"平面点，x 等于 1，y 等于 2\")\")",
+      "/Users/runner/work/Axiom/Axiom/Tests/AxiomAppTests/NativePointReadoutTests.swift:25: error: -[AxiomAppTests.NativePointReadoutTests testHostedPointReadoutHasNativeAXLabelValueAndSelectableCoordinates] : XCTAssertEqual failed: (\"nil\") is not equal to (\"Optional(\"(1, 2)\")\")",
+      "/Users/runner/work/Axiom/Axiom/Tests/AxiomAppTests/NativePointReadoutTests.swift:23: error: -[AxiomAppTests.NativePointReadoutTests testHostedPointReadoutHasNativeAXLabelValueAndSelectableCoordinates] : XCTAssertEqual failed: (\"0\") is not equal to (\"1\")",
+      "/Users/runner/work/Axiom/Axiom/Tests/AxiomAppTests/NativePointReadoutTests.swift:24: error: -[AxiomAppTests.NativePointReadoutTests testHostedPointReadoutHasNativeAXLabelValueAndSelectableCoordinates] : XCTAssertEqual failed: (\"nil\") is not equal to (\"Optional(\"平面点，x 等于 1，y 等于 2\")\")",
+      "/Users/runner/work/Axiom/Axiom/Tests/AxiomAppTests/NativePointReadoutTests.swift:25: error: -[AxiomAppTests.NativePointReadoutTests testHostedPointReadoutHasNativeAXLabelValueAndSelectableCoordinates] : XCTAssertEqual failed: (\"nil\") is not equal to (\"Optional(\"(1, 2)\")\")",
+      "/Users/runner/work/Axiom/Axiom/Tests/AxiomAppTests/NativePointReadoutTests.swift:23: error: -[AxiomAppTests.NativePointReadoutTests testHostedPointReadoutHasNativeAXLabelValueAndSelectableCoordinates] : XCTAssertEqual failed: (\"0\") is not equal to (\"1\")",
+      "/Users/runner/work/Axiom/Axiom/Tests/AxiomAppTests/NativePointReadoutTests.swift:24: error: -[AxiomAppTests.NativePointReadoutTests testHostedPointReadoutHasNativeAXLabelValueAndSelectableCoordinates] : XCTAssertEqual failed: (\"nil\") is not equal to (\"Optional(\"平面点，x 等于 1，y 等于 2\")\")",
+      "/Users/runner/work/Axiom/Axiom/Tests/AxiomAppTests/NativePointReadoutTests.swift:25: error: -[AxiomAppTests.NativePointReadoutTests testHostedPointReadoutHasNativeAXLabelValueAndSelectableCoordinates] : XCTAssertEqual failed: (\"nil\") is not equal to (\"Optional(\"(1, 2)\")\")",
+      "/Users/runner/work/Axiom/Axiom/Tests/AxiomAppTests/NativePointReadoutTests.swift:23: error: -[AxiomAppTests.NativePointReadoutTests testHostedPointReadoutHasNativeAXLabelValueAndSelectableCoordinates] : XCTAssertEqual failed: (\"0\") is not equal to (\"1\")",
+      "/Users/runner/work/Axiom/Axiom/Tests/AxiomAppTests/NativePointReadoutTests.swift:24: error: -[AxiomAppTests.NativePointReadoutTests testHostedPointReadoutHasNativeAXLabelValueAndSelectableCoordinates] : XCTAssertEqual failed: (\"nil\") is not equal to (\"Optional(\"平面点，x 等于 1，y 等于 2\")\")",
+      "/Users/runner/work/Axiom/Axiom/Tests/AxiomAppTests/NativePointReadoutTests.swift:25: error: -[AxiomAppTests.NativePointReadoutTests testHostedPointReadoutHasNativeAXLabelValueAndSelectableCoordinates] : XCTAssertEqual failed: (\"nil\") is not equal to (\"Optional(\"(1, 2)\")\")",
+      "/Users/runner/work/Axiom/Axiom/Tests/AxiomAppTests/NativePointReadoutTests.swift:23: error: -[AxiomAppTests.NativePointReadoutTests testHostedPointReadoutHasNativeAXLabelValueAndSelectableCoordinates] : XCTAssertEqual failed: (\"0\") is not equal to (\"1\")",
+      "/Users/runner/work/Axiom/Axiom/Tests/AxiomAppTests/NativePointReadoutTests.swift:24: error: -[AxiomAppTests.NativePointReadoutTests testHostedPointReadoutHasNativeAXLabelValueAndSelectableCoordinates] : XCTAssertEqual failed: (\"nil\") is not equal to (\"Optional(\"平面点，x 等于 1，y 等于 2\")\")",
+      "/Users/runner/work/Axiom/Axiom/Tests/AxiomAppTests/NativePointReadoutTests.swift:25: error: -[AxiomAppTests.NativePointReadoutTests testHostedPointReadoutHasNativeAXLabelValueAndSelectableCoordinates] : XCTAssertEqual failed: (\"nil\") is not equal to (\"Optional(\"(1, 2)\")\")",
+      "/Users/runner/work/Axiom/Axiom/Tests/AxiomAppTests/NativePointReadoutTests.swift:23: error: -[AxiomAppTests.NativePointReadoutTests testHostedPointReadoutHasNativeAXLabelValueAndSelectableCoordinates] : XCTAssertEqual failed: (\"0\") is not equal to (\"1\")",
+      "/Users/runner/work/Axiom/Axiom/Tests/AxiomAppTests/NativePointReadoutTests.swift:24: error: -[AxiomAppTests.NativePointReadoutTests testHostedPointReadoutHasNativeAXLabelValueAndSelectableCoordinates] : XCTAssertEqual failed: (\"nil\") is not equal to (\"Optional(\"平面点，x 等于 1，y 等于 2\")\")",
+      "/Users/runner/work/Axiom/Axiom/Tests/AxiomAppTests/NativePointReadoutTests.swift:25: error: -[AxiomAppTests.NativePointReadoutTests testHostedPointReadoutHasNativeAXLabelValueAndSelectableCoordinates] : XCTAssertEqual failed: (\"nil\") is not equal to (\"Optional(\"(1, 2)\")\")",
+      "/Users/runner/work/Axiom/Axiom/Tests/AxiomAppTests/NativePointReadoutTests.swift:23: error: -[AxiomAppTests.NativePointReadoutTests testHostedPointReadoutHasNativeAXLabelValueAndSelectableCoordinates] : XCTAssertEqual failed: (\"0\") is not equal to (\"1\")",
+      "/Users/runner/work/Axiom/Axiom/Tests/AxiomAppTests/NativePointReadoutTests.swift:24: error: -[AxiomAppTests.NativePointReadoutTests testHostedPointReadoutHasNativeAXLabelValueAndSelectableCoordinates] : XCTAssertEqual failed: (\"nil\") is not equal to (\"Optional(\"平面点，x 等于 1，y 等于 2\")\")",
+      "/Users/runner/work/Axiom/Axiom/Tests/AxiomAppTests/NativePointReadoutTests.swift:25: error: -[AxiomAppTests.NativePointReadoutTests testHostedPointReadoutHasNativeAXLabelValueAndSelectableCoordinates] : XCTAssertEqual failed: (\"nil\") is not equal to (\"Optional(\"(1, 2)\")\")",
+      "/Users/runner/work/Axiom/Axiom/Tests/AxiomAppTests/NativePointReadoutTests.swift:23: error: -[AxiomAppTests.NativePointReadoutTests testHostedPointReadoutHasNativeAXLabelValueAndSelectableCoordinates] : XCTAssertEqual failed: (\"0\") is not equal to (\"1\")",
+      "/Users/runner/work/Axiom/Axiom/Tests/AxiomAppTests/NativePointReadoutTests.swift:24: error: -[AxiomAppTests.NativePointReadoutTests testHostedPointReadoutHasNativeAXLabelValueAndSelectableCoordinates] : XCTAssertEqual failed: (\"nil\") is not equal to (\"Optional(\"平面点，x 等于 1，y 等于 2\")\")",
+      "/Users/runner/work/Axiom/Axiom/Tests/AxiomAppTests/NativePointReadoutTests.swift:25: error: -[AxiomAppTests.NativePointReadoutTests testHostedPointReadoutHasNativeAXLabelValueAndSelectableCoordinates] : XCTAssertEqual failed: (\"nil\") is not equal to (\"Optional(\"(1, 2)\")\")",
+      "/Users/runner/work/Axiom/Axiom/Tests/AxiomAppTests/NativePointReadoutTests.swift:23: error: -[AxiomAppTests.NativePointReadoutTests testHostedPointReadoutHasNativeAXLabelValueAndSelectableCoordinates] : XCTAssertEqual failed: (\"0\") is not equal to (\"1\")",
+      "/Users/runner/work/Axiom/Axiom/Tests/AxiomAppTests/NativePointReadoutTests.swift:24: error: -[AxiomAppTests.NativePointReadoutTests testHostedPointReadoutHasNativeAXLabelValueAndSelectableCoordinates] : XCTAssertEqual failed: (\"nil\") is not equal to (\"Optional(\"平面点，x 等于 1，y 等于 2\")\")",
+      "/Users/runner/work/Axiom/Axiom/Tests/AxiomAppTests/NativePointReadoutTests.swift:25: error: -[AxiomAppTests.NativePointReadoutTests testHostedPointReadoutHasNativeAXLabelValueAndSelectableCoordinates] : XCTAssertEqual failed: (\"nil\") is not equal to (\"Optional(\"(1, 2)\")\")",
+      "/Users/runner/work/Axiom/Axiom/Tests/AxiomAppTests/NativePointReadoutTests.swift:23: error: -[AxiomAppTests.NativePointReadoutTests testHostedPointReadoutHasNativeAXLabelValueAndSelectableCoordinates] : XCTAssertEqual failed: (\"0\") is not equal to (\"1\")",
+      "/Users/runner/work/Axiom/Axiom/Tests/AxiomAppTests/NativePointReadoutTests.swift:24: error: -[AxiomAppTests.NativePointReadoutTests testHostedPointReadoutHasNativeAXLabelValueAndSelectableCoordinates] : XCTAssertEqual failed: (\"nil\") is not equal to (\"Optional(\"平面点，x 等于 1，y 等于 2\")\")",
+      "/Users/runner/work/Axiom/Axiom/Tests/AxiomAppTests/NativePointReadoutTests.swift:25: error: -[AxiomAppTests.NativePointReadoutTests testHostedPointReadoutHasNativeAXLabelValueAndSelectableCoordinates] : XCTAssertEqual failed: (\"nil\") is not equal to (\"Optional(\"(1, 2)\")\")",
+      "/Users/runner/work/Axiom/Axiom/Tests/AxiomAppTests/NativePointReadoutTests.swift:23: error: -[AxiomAppTests.NativePointReadoutTests testHostedPointReadoutHasNativeAXLabelValueAndSelectableCoordinates] : XCTAssertEqual failed: (\"0\") is not equal to (\"1\")",
+      "/Users/runner/work/Axiom/Axiom/Tests/AxiomAppTests/NativePointReadoutTests.swift:24: error: -[AxiomAppTests.NativePointReadoutTests testHostedPointReadoutHasNativeAXLabelValueAndSelectableCoordinates] : XCTAssertEqual failed: (\"nil\") is not equal to (\"Optional(\"平面点，x 等于 1，y 等于 2\")\")",
+      "/Users/runner/work/Axiom/Axiom/Tests/AxiomAppTests/NativePointReadoutTests.swift:25: error: -[AxiomAppTests.NativePointReadoutTests testHostedPointReadoutHasNativeAXLabelValueAndSelectableCoordinates] : XCTAssertEqual failed: (\"nil\") is not equal to (\"Optional(\"(1, 2)\")\")",
+      "/Users/runner/work/Axiom/Axiom/Tests/AxiomAppTests/NativePointReadoutTests.swift:33: error: -[AxiomAppTests.NativePointReadoutTests testHostedPointReadoutHasNativeAXLabelValueAndSelectableCoordinates] : XCTAssertTrue failed",
+      "/Users/runner/work/Axiom/Axiom/Tests/AxiomAppTests/NativePointReadoutTests.swift:34: error: -[AxiomAppTests.NativePointReadoutTests testHostedPointReadoutHasNativeAXLabelValueAndSelectableCoordinates] : XCTAssertEqual failed: (\"nil\") is not equal to (\"Optional(\"(1, 2)\")\")",
+      "/Users/runner/work/Axiom/Axiom/Tests/AxiomDocumentTests/DocumentListingTests.swift:54: error: -[AxiomDocumentTests.DocumentListingTests testHiddenFilesAndDirectoriesKeepExistingEnumerationSemantics] : XCTAssertEqual failed: (\"[file:///private/var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/3A031179-6CFE-49A4-B347-85D6558EB6A9/visible.axiom]\") is not equal to (\"[file:///var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/3A031179-6CFE-49A4-B347-85D6558EB6A9/visible.axiom]\")",
+      "/Users/runner/work/Axiom/Axiom/Tests/AxiomDocumentTests/DocumentListingTests.swift:55: error: -[AxiomDocumentTests.DocumentListingTests testHiddenFilesAndDirectoriesKeepExistingEnumerationSemantics] : XCTAssertEqual failed: (\"[file:///private/var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/3A031179-6CFE-49A4-B347-85D6558EB6A9/nested/visible.axiom, file:///private/var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/3A031179-6CFE-49A4-B347-85D6558EB6A9/visible.axiom]\") is not equal to (\"[file:///var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/3A031179-6CFE-49A4-B347-85D6558EB6A9/nested/visible.axiom, file:///var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/3A031179-6CFE-49A4-B347-85D6558EB6A9/visible.axiom]\")",
+      "/Users/runner/work/Axiom/Axiom/Tests/AxiomDocumentTests/DocumentListingTests.swift:56: error: -[AxiomDocumentTests.DocumentListingTests testHiddenFilesAndDirectoriesKeepExistingEnumerationSemantics] : XCTAssertEqual failed: (\"[file:///private/var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/3A031179-6CFE-49A4-B347-85D6558EB6A9/.hidden/child.axiom]\") is not equal to (\"[file:///var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/3A031179-6CFE-49A4-B347-85D6558EB6A9/.hidden/child.axiom]\")",
+      "/Users/runner/work/Axiom/Axiom/Tests/AxiomDocumentTests/DocumentListingTests.swift:68: error: -[AxiomDocumentTests.DocumentListingTests testFileSymlinkRetainsItsNameWithoutFollowingDirectoryLinks] : XCTAssertEqual failed: (\"[file:///private/var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/89251B31-DE84-4673-A0EB-4A4703ED773C/alias.axiom]\") is not equal to (\"[file:///var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/89251B31-DE84-4673-A0EB-4A4703ED773C/alias.axiom]\")",
+      "/Users/runner/work/Axiom/Axiom/Tests/AxiomDocumentTests/DocumentListingTests.swift:69: error: -[AxiomDocumentTests.DocumentListingTests testFileSymlinkRetainsItsNameWithoutFollowingDirectoryLinks] : XCTAssertEqual failed: (\"[file:///private/var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/89251B31-DE84-4673-A0EB-4A4703ED773C/alias.axiom, file:///private/var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/89251B31-DE84-4673-A0EB-4A4703ED773C/target/study.axiom]\") is not equal to (\"[file:///var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/89251B31-DE84-4673-A0EB-4A4703ED773C/alias.axiom, file:///var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/89251B31-DE84-4673-A0EB-4A4703ED773C/target/study.axiom]\")",
+      "/Users/runner/work/Axiom/Axiom/Tests/AxiomDocumentTests/DocumentListingTests.swift:78: error: -[AxiomDocumentTests.DocumentListingTests testListingDoesNotDecodeAnInProgressRegularDocument] : XCTAssertEqual failed: (\"[file:///private/var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/28793B34-C93B-481D-8114-98FDB506F775/editing.axiom]\") is not equal to (\"[file:///var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/28793B34-C93B-481D-8114-98FDB506F775/editing.axiom]\")",
+      "/Users/runner/work/Axiom/Axiom/Tests/AxiomDocumentTests/DocumentListingTests.swift:79: error: -[AxiomDocumentTests.DocumentListingTests testListingDoesNotDecodeAnInProgressRegularDocument] : XCTAssertEqual failed: (\"[file:///private/var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/28793B34-C93B-481D-8114-98FDB506F775/editing.axiom]\") is not equal to (\"[file:///var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/28793B34-C93B-481D-8114-98FDB506F775/editing.axiom]\")",
+      "/Users/runner/work/Axiom/Axiom/Tests/AxiomDocumentTests/DocumentListingTests.swift:30: error: -[AxiomDocumentTests.DocumentListingTests testNonrecursiveReturnsFilesWithoutDirectoriesNamedAxiom] : XCTAssertEqual failed: (\"[file:///private/var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/D9F52CB4-1D45-4E17-89A5-9A04A2D2E7B9/Upper.AXIOM, file:///private/var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/D9F52CB4-1D45-4E17-89A5-9A04A2D2E7B9/study.axiom]\") is not equal to (\"[file:///var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/D9F52CB4-1D45-4E17-89A5-9A04A2D2E7B9/Upper.AXIOM, file:///var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/D9F52CB4-1D45-4E17-89A5-9A04A2D2E7B9/study.axiom]\")",
+      "/Users/runner/work/Axiom/Axiom/Tests/AxiomDocumentTests/DocumentListingTests.swift:42: error: -[AxiomDocumentTests.DocumentListingTests testRecursiveReturnsDescendantsWithoutDocumentNamedDirectories] : XCTAssertEqual failed: (\"[file:///private/var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/BB966AC3-A91A-47E7-88C8-6A5B769DC179/Upper.AXIOM, file:///private/var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/BB966AC3-A91A-47E7-88C8-6A5B769DC179/folder.axiom/inside.axiom, file:///private/var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/BB966AC3-A91A-47E7-88C8-6A5B769DC179/nested/lesson.axiom, file:///private/var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/BB966AC3-A91A-47E7-88C8-6A5B769DC179/study.axiom]\") is not equal to (\"[file:///var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/BB966AC3-A91A-47E7-88C8-6A5B769DC179/Upper.AXIOM, file:///var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/BB966AC3-A91A-47E7-88C8-6A5B769DC179/folder.axiom/inside.axiom, file:///var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/BB966AC3-A91A-47E7-88C8-6A5B769DC179/nested/lesson.axiom, file:///var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/BB966AC3-A91A-47E7-88C8-6A5B769DC179/study.axiom]\")",
+      "/Users/runner/work/Axiom/Axiom/Tests/AxiomAutomationTests/DocumentListScopeTests.swift:27: error: -[AxiomAutomationTests.DocumentListScopeTests testOnlyUsableAliasesAreReturnedAndDepthIsExplicit] : XCTAssertEqual failed: (\"[\"/private/var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/6056F54F-89BE-4C63-8C07-5541D73453CE/教学资料/also.axiom\", \"/private/var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/6056F54F-89BE-4C63-8C07-5541D73453CE/教学资料/inside.axiom\"]\") is not equal to (\"[\"/var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/6056F54F-89BE-4C63-8C07-5541D73453CE/教学资料/also.axiom\", \"/var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/6056F54F-89BE-4C63-8C07-5541D73453CE/教学资料/inside.axiom\"]\")",
+      "/Users/runner/work/Axiom/Axiom/Tests/AxiomAutomationTests/DocumentListScopeTests.swift:27: error: -[AxiomAutomationTests.DocumentListScopeTests testOnlyUsableAliasesAreReturnedAndDepthIsExplicit] : XCTAssertEqual failed: (\"[\"/private/var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/6056F54F-89BE-4C63-8C07-5541D73453CE/教学资料/also.axiom\", \"/private/var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/6056F54F-89BE-4C63-8C07-5541D73453CE/教学资料/inside.axiom\", \"/private/var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/6056F54F-89BE-4C63-8C07-5541D73453CE/教学资料/子目录/例子.axiom\"]\") is not equal to (\"[\"/var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/6056F54F-89BE-4C63-8C07-5541D73453CE/教学资料/also.axiom\", \"/var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/6056F54F-89BE-4C63-8C07-5541D73453CE/教学资料/inside.axiom\", \"/var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/T/6056F54F-89BE-4C63-8C07-5541D73453CE/教学资料/子目录/例子.axiom\"]\")"
+    ],
+    "pointAXRecords": [
+      {
+        "readouts": [],
+        "stage": "updated-0",
+        "visited": 1
+      },
+      {
+        "readouts": [],
+        "stage": "updated-1",
+        "visited": 1
+      },
+      {
+        "readouts": [],
+        "stage": "updated-2",
+        "visited": 1
+      },
+      {
+        "readouts": [],
+        "stage": "updated-3",
+        "visited": 1
+      },
+      {
+        "readouts": [],
+        "stage": "updated-4",
+        "visited": 1
+      },
+      {
+        "readouts": [],
+        "stage": "updated-5",
+        "visited": 1
+      },
+      {
+        "readouts": [],
+        "stage": "updated-6",
+        "visited": 1
+      },
+      {
+        "readouts": [],
+        "stage": "updated-7",
+        "visited": 1
+      },
+      {
+        "readouts": [],
+        "stage": "updated-8",
+        "visited": 1
+      },
+      {
+        "readouts": [],
+        "stage": "updated-9",
+        "visited": 1
+      },
+      {
+        "readouts": [],
+        "stage": "updated-10",
+        "visited": 1
+      },
+      {
+        "readouts": [],
+        "stage": "updated-11",
+        "visited": 1
+      },
+      {
+        "readouts": [],
+        "stage": "updated-12",
+        "visited": 1
+      },
+      {
+        "readouts": [],
+        "stage": "updated-13",
+        "visited": 1
+      },
+      {
+        "readouts": [],
+        "stage": "updated-14",
+        "visited": 1
+      },
+      {
+        "readouts": [],
+        "stage": "updated-15",
+        "visited": 1
+      },
+      {
+        "readouts": [],
+        "stage": "initial-0",
+        "visited": 1
+      },
+      {
+        "readouts": [],
+        "stage": "initial-1",
+        "visited": 1
+      },
+      {
+        "readouts": [],
+        "stage": "initial-2",
+        "visited": 1
+      },
+      {
+        "readouts": [],
+        "stage": "initial-3",
+        "visited": 1
+      },
+      {
+        "readouts": [],
+        "stage": "initial-4",
+        "visited": 1
+      },
+      {
+        "readouts": [],
+        "stage": "initial-5",
+        "visited": 1
+      },
+      {
+        "readouts": [],
+        "stage": "initial-6",
+        "visited": 1
+      },
+      {
+        "readouts": [],
+        "stage": "initial-7",
+        "visited": 1
+      },
+      {
+        "readouts": [],
+        "stage": "initial-8",
+        "visited": 1
+      },
+      {
+        "readouts": [],
+        "stage": "initial-9",
+        "visited": 1
+      },
+      {
+        "readouts": [],
+        "stage": "initial-10",
+        "visited": 1
+      },
+      {
+        "readouts": [],
+        "stage": "initial-11",
+        "visited": 1
+      },
+      {
+        "readouts": [],
+        "stage": "initial-12",
+        "visited": 1
+      },
+      {
+        "readouts": [],
+        "stage": "initial-13",
+        "visited": 1
+      },
+      {
+        "readouts": [],
+        "stage": "initial-14",
+        "visited": 1
+      },
+      {
+        "readouts": [],
+        "stage": "initial-15",
+        "visited": 1
+      }
+    ],
+    "identicalMultisetInCompleteJobLogAfterTimestampPrefixRemoval": true,
+    "identicalTextAndOrderAfterTimestampPrefixRemoval": true,
+    "rawLogComparison": "Complete job log prefixes each line with a GitHub UTC timestamp; stripping only that prefix for comparison leaves all 110 assertion texts in identical order. Both raw log files remain unchanged."
+  },
+  "nativeMethods": {
+    "presentInRepositoryArchive": false,
+    "scope": "No NativeMethods.json member exists in the inspected 505-member repository archive. No method gate success is inferred or generated."
+  },
+  "testHost": {
+    "sourceCommit": "167527a95b0ff98939e7d5c4b440c1e97d31e1d1",
+    "status": "failed",
+    "swiftTestExitCode": 1,
+    "exitCode": 1,
+    "identifiedHostActuallyUsed": true,
+    "hostedProcessCount": 9
+  },
+  "references": {
+    "total": 64,
+    "passed": true,
+    "allExitZero": true,
+    "allRegisteredInSourceOrder": true,
+    "worktreeChanges": []
+  },
+  "scope": "Read-only original-member inspection, preserving all eight failed methods and 110 assertion records. This failed virtual Mac run does not establish physical acceptance."
+}
