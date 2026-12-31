@@ -9042,19 +9042,19 @@
     "branch": "codex/cloud-computation-20261231",
     "restoredCommit": "1d0745ae81c70933db1561661dfa92bdc8ed5745",
     "continuation": "Docs/DevelopmentProgress.md",
-    "validation": "Combined the signed-zero changes from b5c2bdc without adding a second interpolation implementation. Native segment endpoints now pass through the same code as interior and typed values. Linux passed 221 XCTest, three Swift Testing checks, all 22/22 sign and range requests and all 140 elementary complex cases per interface. Constraint, planar and arc reference suites also passed.",
+    "validation": "Integrated the open-document autosave and undo flow from ae1f2d9. The new controls verified 21 acceptance and refusal paths without writing a workspace. Both previous Mac archives and the old two-window file remain readable. The added negative execution confirmed that ordinary readback cannot satisfy an autosave requirement.",
     "verificationRecord": "Docs/OfflineContinuation-2026-12-31.md",
     "previousImplementationCommit": "1e97c96009098713cdb685c8a74220401dfb4e3d",
-    "implementationParent": "9e542956cc5c4b7cee76e0cf1c89224a38ad7274",
+    "implementationParent": "03fdcbb7e0c453e182ba29b0a0a492b395276bf8",
     "previousReferenceResults": "Docs/Evidence/Build60-ReferenceResults.json",
     "previousCI": "https://github.com/airanluo-dot/Axiom/actions/runs/52914142268",
     "previousCIResults": "Docs/Evidence/Cloud-Build64-Native.json",
     "ciStatus": "This local source has no Mac or physical acceptance yet. Read the latest source-specific links in Docs/DevelopmentProgress.md.",
-    "sourceFingerprint": "5c8b73eff28dd9940fe0b57b498e0aa3471e5c3bbebf97d758c0e2de3bba95b9",
+    "sourceFingerprint": "e88314f9476284a922bb336065de620c90099fc731f28a57ecaab1f7ba986b80",
     "previousNativeCIResults": "Docs/Evidence/Cloud-Build64-Native.json",
     "lastCompleteSharedSourceFingerprint": "3c3be67526a7afe257021f790b0a1daadfc85eea998a93c502ce55f39af0476d",
     "lastCompleteSharedReferenceResults": "Docs/Evidence/Cloud-build64-Results.json",
-    "moduleReferenceResults": "Docs/Evidence/Cloud-GliderIntegration65.json",
+    "moduleReferenceResults": "Docs/Evidence/Cloud-AutosaveControls65.json",
     "conicReferenceResults": "Docs/Evidence/Build60-Conic-Results.json",
     "normalReferenceResults": "Docs/Evidence/Build60-Normal-Results.json",
     "mergedSource": "92d1709695eb16faadb61fb6d9ad1d68a7c61653",
@@ -9132,6 +9132,7 @@
       "physicalAcceptance": "pending",
       "currentCandidateNativeExecution": "pending"
     },
-    "geometryHistoricalRun": "https://github.com/airanluo-dot/Axiom/actions/runs/52938364155"
+    "geometryHistoricalRun": "https://github.com/airanluo-dot/Axiom/actions/runs/52938364155",
+    "autosaveControlResults": "Docs/Evidence/Cloud-AutosaveControls65.json"
   }
 }

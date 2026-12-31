@@ -1,5 +1,17 @@
 # Axiom development continuation
 
+## AutosaveControls65 on `codex/cloud-computation-20261231`, build 65
+
+Parent `03fdcbb7e0c453e182ba29b0a0a492b395276bf8`. The source fingerprint is
+`e88314f9476284a922bb336065de620c90099fc731f28a57ecaab1f7ba986b80`. [Results and commands](Evidence/Cloud-AutosaveControls65.json)
+and [raw outputs](Evidence/Cloud-AutosaveControls65.zip) are from Linux before the push.
+
+Integrated the open-document autosave and undo flow from ae1f2d9. The new controls verified 21 acceptance and refusal paths without writing a workspace. Both previous Mac archives and the old two-window file remain readable. The added negative execution confirmed that ordinary readback cannot satisfy an autosave requirement.
+
+[Disk evidence requirements](NativeAutosaveValidation.md) apply to the next
+combined native build. The running 92d1709 job predates this feature. FILES-009
+remains open until the real system writer completes both observations.
+
 ## Independent geometry CI retained
 
 The [focused b5c2bdc run](https://github.com/airanluo-dot/Axiom/actions/runs/52938364155) passed 154 XCTest and the 20, 17, 22 and 152 cases per adapter. Confirmed its source tree and XML in [the archive](Evidence/GeometryLinear-Passed/Summary.json). The latest combined implementation is 4cca2e6 with its own Linux result. This merge changes documentation and evidence only. Next integrate autosave and inspect the pending Mac workflow.

@@ -207,6 +207,10 @@ def main():
                 receipt['verificationIssues'].append('The UI test did not complete the full typed/save/reopen workflow')
             if ui.get('pointInteraction', {}).get('status') != 'passed':
                 receipt['verificationIssues'].append('The actual point drag, coordinate trace and native undo/redo workflow did not complete')
+            point = ui.get('pointInteraction', {})
+            autosave = point.get('autosave', {}) if isinstance(point, dict) else {}
+            if not isinstance(autosave, dict) or autosave.get('status') != 'passed':
+                receipt['verificationIssues'].append('The actual open-document edit and Undo autosave workflow did not complete')
         else:
             receipt['verificationIssues'].append('No UI test receipt; an empty/aborted test run is not a pass')
         # Continue the independent read-only diagnostic even after a failed UI
@@ -215,7 +219,7 @@ def main():
         if document.is_file():
             command = [sys.executable, ROOT/'script/verify_native_student_document.py', document,
                 '--binary-dir', app/'Contents/Helpers', '--source-root', ROOT,
-                '--output', output/'ReadbackResults.json']
+                '--output', output/'ReadbackResults.json', '--require-autosave']
             if ui_path.is_file():
                 command.extend(['--ui-receipt', ui_path])
             readback_code, _ = run('read-only-cli-mcp', command, timeout=900, required=False)

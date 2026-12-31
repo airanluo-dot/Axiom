@@ -70,6 +70,7 @@ jobs:
           python3 script/test_tone_reference_checker.py
           python3 script/check_native_raster_xunit.py --self-test
           python3 script/test_student_attachments.py
+          python3 script/verify_native_student_document.py --self-test-autosave
           python3 script/test_native_student_evidence.py
           python3 script/test_native_student_artifact_replay.py
           python3 script/test_student_canvas_archive.py
