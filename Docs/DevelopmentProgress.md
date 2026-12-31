@@ -1,5 +1,17 @@
 # Axiom development continuation
 
+## SharedTone65 on `codex/cloud-computation-20261231`, build 65
+
+Parent `1d6740d5e54e9373abd79550e0d99942327dfb6c`. The source fingerprint is
+`a1ab42ef4e762c8b63cdaa6e4ee0fba91da63d5931d5081297af65cd2fde25d9`. [Results and commands](Evidence/Cloud-SharedTone65.json)
+and [raw outputs](Evidence/Cloud-SharedTone65.zip) are from Linux before the push.
+
+Added the bounded tone descriptor and exact gain rules from 497c670. The earlier executable passed 2/39 cases per interface. The merged CLI and MCP each passed 39/39. The original Linux compile error at WorkspaceToneTests.swift:61 was reproduced. Formula preparation now runs on both platforms, with the actual width and height assertions in the native Core Text test. All 88 selected Linux XCTest, four verifier controls, both 14-case document flows and the 32-case lazy list suite passed.
+
+[Typed tone scope](Tone.md). Next exercise graph tracing without side effects,
+check the math-to-sound mapping and run the native Core Text method on Mac.
+These Linux results include no audible or physical tests.
+
 ## NativeFormatChecks65 on `codex/cloud-computation-20261231`, build 65
 
 Parent `e5394ce1a45a95c8b2e9e2ca2ad1643b5a2bcde6`. The source fingerprint is

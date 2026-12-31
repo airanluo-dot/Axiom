@@ -1,0 +1,102 @@
+{
+  "schemaVersion": 1,
+  "recordedUTC": "2026-12-31T08:48:06.339812+00:00",
+  "version": {
+    "major": 0,
+    "minor": 1,
+    "patch": 0,
+    "prerelease": [
+      "beta",
+      "1"
+    ],
+    "build": 65,
+    "product": "Axiom",
+    "marketing": "0.1.0",
+    "semver": "0.1.0-beta.1",
+    "tag": "v0.1.0-beta.1",
+    "title": "Axiom 0.1.0 Beta 1",
+    "channel": "beta"
+  },
+  "branch": "codex/cloud-computation-20261231",
+  "parentCommit": "1d6740d5e54e9373abd79550e0d99942327dfb6c",
+  "sourceFingerprint": "a1ab42ef4e762c8b63cdaa6e4ee0fba91da63d5931d5081297af65cd2fde25d9",
+  "platform": "Linux x86_64",
+  "swift": "Swift version 6.2 (swift-6.2-RELEASE)\nTarget: x86_64-unknown-linux-gnu",
+  "commands": [
+    "python3 script/build_native_math.py --check",
+    "python3 script/verify_swiftmath.py",
+    "swiftc -frontend -parse -target arm64-apple-macosx27.0 Tests/AxiomAutomationTests/WorkspaceToneTests.swift",
+    "swift test --parallel --filter 'ToneTests|WorkspaceToneTests|MathTypesetting|WorkspaceRadian|TypedAction|ComponentEvalua|LazyList|Simulation|FormulaContext' --xunit-output artifacts/tone-shared.xml",
+    "swift build --product axiom",
+    "swift build --product axiom-mcp",
+    "python3 script/test_tone_reference_checker.py",
+    "python3 script/test_tone_reference.py",
+    "python3 script/test_workspace_radians.py",
+    "python3 script/test_list_control_reference.py",
+    "python3 script/test_interfaces.py"
+  ],
+  "summary": "Added the bounded tone descriptor and exact gain rules from 497c670. The earlier executable passed 2/39 cases per interface. The merged CLI and MCP each passed 39/39. The original Linux compile error at WorkspaceToneTests.swift:61 was reproduced. Formula preparation now runs on both platforms, with the actual width and height assertions in the native Core Text test. All 88 selected Linux XCTest, four verifier controls, both 14-case document flows and the 32-case lazy list suite passed.",
+  "details": {
+    "incoming": "497c6702ec2ed8fc04e3ecda60a2075189ab935b",
+    "failure": "https://github.com/airanluo-dot/Axiom/actions/runs/52932430677/job/163878280798",
+    "nativeLayoutExecuted": false
+  },
+  "nativeUIExecuted": false,
+  "releaseAcceptance": "pending",
+  "requirements": {
+    "AUDIO-001": "Exact source, validated gain and frequency, saved formula descriptors and nonplaying CLI and MCP. Audio playback and physical output remain open.",
+    "WORK-003": "Tone descriptors in editable action output, rejected invalid assignment preserves state."
+  },
+  "files": [
+    {
+      "path": "artifacts/tone-shared.xml",
+      "bytes": 14320,
+      "sha256": "7121daa6cad69c26b68feb2278c550c9d39710e8a7f7e3f4880fe9d4b2fae538"
+    },
+    {
+      "path": "artifacts/tone/ReferenceResults.json",
+      "bytes": 117406,
+      "sha256": "9275e53aefca94b96286e86be4e5027af50d47a0bfd3424a8e2c3fa12802eaf8"
+    },
+    {
+      "path": "artifacts/list-control-reference/ReferenceResults.json",
+      "bytes": 142311,
+      "sha256": "421308153ff3a700c4375feccfac635146166a730a1055e55ec07924e2833cce"
+    },
+    {
+      "path": "artifacts/workspace-radians/ReferenceResults.json",
+      "bytes": 224697,
+      "sha256": "4070998fa665bd11042032f5c9a97980d1a9e9a00f7269dc1ef90db97729af23"
+    },
+    {
+      "path": "artifacts/protocol/InterfaceResults.json",
+      "bytes": 130056,
+      "sha256": "4f910c42b8137e18027d257453fc1bde0bbee8933b4d0402c79ae74d64637196"
+    },
+    {
+      "path": "logs/tone-shared-first.log",
+      "bytes": 14068,
+      "sha256": "5e8f87c9ac38caf2c5d4dc4bbcce86c84e6444a23b7a016e38216c70c36da23b"
+    },
+    {
+      "path": "logs/tone-first.log",
+      "bytes": 95766,
+      "sha256": "eeb629a880c2dc33af1136d9e090fad0a272bc3d72a8a311268116178c5a930d"
+    },
+    {
+      "path": "logs/tone-before.json",
+      "bytes": 87286,
+      "sha256": "e09589181d078ec31fead615bb57f3e19dbd4ce0c4810b94273ad3f1e0d0fb19"
+    },
+    {
+      "path": "logs/tone-first.json",
+      "bytes": 117325,
+      "sha256": "5302c4317a940825c5be79416b66884aed57862ea0c04b66a9a728fc2663a308"
+    }
+  ],
+  "archive": {
+    "path": "Docs/Evidence/Cloud-SharedTone65.zip",
+    "sha256": "9d50c543a057220fb64209137fe2cb36ede364f526a59f11630b024a9b0314bb",
+    "bytes": 71177
+  }
+}

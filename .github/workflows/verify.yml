@@ -67,6 +67,7 @@ jobs:
           python3 script/check_repository.py
           python3 script/test_coverage_gate.py
           python3 script/test_release_history.py
+          python3 script/test_tone_reference_checker.py
           python3 script/check_native_raster_xunit.py --self-test
           python3 script/test_student_attachments.py
           python3 script/test_native_student_evidence.py
@@ -103,6 +104,7 @@ jobs:
             artifacts/normal-interval/ReferenceResults.json
             artifacts/inference/
             artifacts/descriptive/ReferenceResults.json
+            artifacts/tone/ReferenceResults.json
             artifacts/native-student-artifact-replay/
             artifacts/format-roundtrip/
             artifacts/workspace-radians/ReferenceResults.json
@@ -390,6 +392,7 @@ jobs:
             artifacts/normal-interval/ReferenceResults.json
             artifacts/inference/
             artifacts/descriptive/ReferenceResults.json
+            artifacts/tone/ReferenceResults.json
             artifacts/format-roundtrip/
             artifacts/workspace-radians/ReferenceResults.json
             artifacts/geometry-measurement/ReferenceResults.json

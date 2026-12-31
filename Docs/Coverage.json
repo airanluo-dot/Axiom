@@ -5532,6 +5532,12 @@
           "sourceFingerprint": "d7ab312a74a63aedac7d3662ece7f04cf2c1465774aaeab134eaecf3b765cdde",
           "record": "Docs/Evidence/Cloud-WorkspaceAngleReopen65.json",
           "scope": "Both stored action document directions passed with unchanged executable and source identities."
+        },
+        {
+          "build": 65,
+          "sourceFingerprint": "a1ab42ef4e762c8b63cdaa6e4ee0fba91da63d5931d5081297af65cd2fde25d9",
+          "record": "Docs/Evidence/Cloud-SharedTone65.json",
+          "scope": "Tone descriptors in editable action output, rejected invalid assignment preserves state."
         }
       ]
     },
@@ -8692,9 +8698,16 @@
       "module": "AxiomApp",
       "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
       "implementation": "partial",
-      "automatedVerification": "not_run",
+      "automatedVerification": "partial_pass",
       "acceptance": "pending",
-      "evidence": []
+      "evidence": [
+        {
+          "build": 65,
+          "sourceFingerprint": "a1ab42ef4e762c8b63cdaa6e4ee0fba91da63d5931d5081297af65cd2fde25d9",
+          "record": "Docs/Evidence/Cloud-SharedTone65.json",
+          "scope": "Exact source, validated gain and frequency, saved formula descriptors and nonplaying CLI and MCP. Audio playback and physical output remain open."
+        }
+      ]
     }
   ],
   "developmentCheckpoint": {
@@ -8702,19 +8715,19 @@
     "branch": "codex/cloud-computation-20261231",
     "restoredCommit": "1d0745ae81c70933db1561661dfa92bdc8ed5745",
     "continuation": "Docs/DevelopmentProgress.md",
-    "validation": "Integrated 95be0a2, retained both prior verifier receipts and registered the native PNG/PDF flows on the PR and release jobs. The packaged verifier checks the actual resource location. Linux passed all 15 verifier-only controls and all 60 portable file exchanges with real helpers. Normal native mode was correctly rejected before executing rendering on Linux.",
+    "validation": "Added the bounded tone descriptor and exact gain rules from 497c670. The earlier executable passed 2/39 cases per interface. The merged CLI and MCP each passed 39/39. The original Linux compile error at WorkspaceToneTests.swift:61 was reproduced. Formula preparation now runs on both platforms, with the actual width and height assertions in the native Core Text test. All 88 selected Linux XCTest, four verifier controls, both 14-case document flows and the 32-case lazy list suite passed.",
     "verificationRecord": "Docs/OfflineContinuation-2026-12-31.md",
     "previousImplementationCommit": "1e97c96009098713cdb685c8a74220401dfb4e3d",
-    "implementationParent": "e5394ce1a45a95c8b2e9e2ca2ad1643b5a2bcde6",
+    "implementationParent": "1d6740d5e54e9373abd79550e0d99942327dfb6c",
     "previousReferenceResults": "Docs/Evidence/Build60-ReferenceResults.json",
     "previousCI": "https://github.com/airanluo-dot/Axiom/actions/runs/52914142268",
     "previousCIResults": "Docs/Evidence/Cloud-Build64-Native.json",
     "ciStatus": "This local source has no Mac or physical acceptance yet. Read the latest source-specific links in Docs/DevelopmentProgress.md.",
-    "sourceFingerprint": "18d17874bfeca088d960a23bba1c94a7f8c9a1ed55b1b640a92e188dcc736ecf",
+    "sourceFingerprint": "a1ab42ef4e762c8b63cdaa6e4ee0fba91da63d5931d5081297af65cd2fde25d9",
     "previousNativeCIResults": "Docs/Evidence/Cloud-Build64-Native.json",
     "lastCompleteSharedSourceFingerprint": "3c3be67526a7afe257021f790b0a1daadfc85eea998a93c502ce55f39af0476d",
     "lastCompleteSharedReferenceResults": "Docs/Evidence/Cloud-build64-Results.json",
-    "moduleReferenceResults": "Docs/Evidence/Cloud-NativeFormatChecks65.json",
+    "moduleReferenceResults": "Docs/Evidence/Cloud-SharedTone65.json",
     "conicReferenceResults": "Docs/Evidence/Build60-Conic-Results.json",
     "normalReferenceResults": "Docs/Evidence/Build60-Normal-Results.json",
     "mergedSource": "7fc342f9dfa52d29f13a1a15938791c10098ab0d",
