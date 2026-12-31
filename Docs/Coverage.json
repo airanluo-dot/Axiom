@@ -4989,7 +4989,7 @@
       "module": "AxiomMath",
       "source": "Docs/ProductRequirements.md",
       "implementation": "partial",
-      "automatedVerification": "failed",
+      "automatedVerification": "partial_pass",
       "acceptance": "pending",
       "evidence": [
         {
@@ -5051,6 +5051,14 @@
           "testSource": "Tests/AxiomMathTests/SturmZeroRootSolveTests.swift",
           "record": "Docs/Evidence/SturmZeroRootSolve-Before-Summary.json",
           "scope": "Actual Linux unchanged-product baseline: 17 of the 22 new fixed cases fail through both helpers (5/22 pass); 4 of the 7 new XCTest methods fail. Original 44 selected XCTest and 17/39/27 CLI/MCP references pass. The existing solver cannot establish the newly tested zero-real-root factor proofs. This failed baseline is retained; native/full acceptance remains pending."
+        },
+        {
+          "sourceCommit": "08124f397c705a93a4d2507beec6f4d5f101cd93",
+          "sourceFingerprint": "c7bef9439c5f2f002c6849ef2cdbc3d8f651c9e14fdb7d7d17dc742329b9895f",
+          "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52964121499",
+          "testSource": "Tests/AxiomMathTests/SturmZeroRootSolveTests.swift",
+          "record": "Docs/Evidence/SturmZeroRootSolve-After-Summary.json",
+          "scope": "Actual Linux after run: all 51 selected XCTest methods (44 existing plus the original seven), fixed 22 CLI and 22 MCP cases, original 17/39/27 cases per helper, and 28 existing C ABI checks passed. All frozen fixtures/checker/assertions match the permanent failed before run. Only eligible exact zero-real-root factor proofs become complete; positive counts and unsupported higher degrees remain unresolved. Mac and full requirement acceptance remain pending."
         }
       ]
     },
@@ -5403,7 +5411,7 @@
       "module": "AxiomMath",
       "source": "Docs/ProductRequirements.md",
       "implementation": "partial",
-      "automatedVerification": "failed",
+      "automatedVerification": "partial_pass",
       "acceptance": "pending",
       "evidence": [
         {
@@ -5432,6 +5440,14 @@
           "testSource": "Tests/AxiomMathTests/SturmZeroRootSolveTests.swift",
           "record": "Docs/Evidence/SturmZeroRootSolve-Before-Summary.json",
           "scope": "Actual Linux unchanged-product baseline: 17 of the 22 new fixed cases fail through both helpers (5/22 pass); 4 of the 7 new XCTest methods fail. Original 44 selected XCTest and 17/39/27 CLI/MCP references pass. The existing solver cannot establish the newly tested zero-real-root factor proofs. This failed baseline is retained; native/full acceptance remains pending."
+        },
+        {
+          "sourceCommit": "08124f397c705a93a4d2507beec6f4d5f101cd93",
+          "sourceFingerprint": "c7bef9439c5f2f002c6849ef2cdbc3d8f651c9e14fdb7d7d17dc742329b9895f",
+          "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52964121499",
+          "testSource": "Tests/AxiomMathTests/SturmZeroRootSolveTests.swift",
+          "record": "Docs/Evidence/SturmZeroRootSolve-After-Summary.json",
+          "scope": "Actual Linux after run: all 51 selected XCTest methods (44 existing plus the original seven), fixed 22 CLI and 22 MCP cases, original 17/39/27 cases per helper, and 28 existing C ABI checks passed. All frozen fixtures/checker/assertions match the permanent failed before run. Only eligible exact zero-real-root factor proofs become complete; positive counts and unsupported higher degrees remain unresolved. Mac and full requirement acceptance remain pending."
         }
       ]
     },

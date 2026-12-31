@@ -15,13 +15,12 @@ original failures have now been retained below, before any product repair.
 
 ## Defect and existing implementation boundary
 
-`NumericalCalculus.swift` currently marks every factor above degree two as
+Before this repair, `NumericalCalculus.swift` marks every factor above degree two as
 unresolved, even when no real root exists. Numerical sampling appropriately
 cannot prove absence. The existing verified FLINT factorization already supplies
 integer, squarefree irreducible factors, and the existing
 `RationalPolynomialFactorization.Factor.realRootCount()` adapter calls FLINT's
-Sturm real-root count for degree at most four. It is not currently used by
-equation solving.
+Sturm real-root count for degree at most four. It was not used by equation solving at the unchanged-product baseline.
 
 The candidate repair discards only a factor whose actual exact count is zero.
 A positive count does not isolate roots and must not promote numerical candidates
@@ -102,7 +101,7 @@ Permanent evidence: `Evidence/SturmZeroRootSolve-Before-Reference.json`,
 This is a failing baseline, not a product repair or native result.
 
 
-## Candidate implementation, actual verification still pending
+## Verified targeted implementation
 
 After retaining the failed before run in commit
 `5c0451fff70f0d0f31215655588405b26c191fa5`, the product changes are limited to:
@@ -137,3 +136,38 @@ absence of complex roots. Exact native counting is documented by the
 [FLINT API](https://flintlib.org/doc/fmpz_poly/_fmpz_poly_num_real_roots_sturm.html);
 the repository's unchanged native lock remains FLINT 3.6.0 with its existing
 verified archive and LGPL shared linkage. No new dependency is introduced.
+
+## Actual after result and integration boundary
+
+Source `08124f397c705a93a4d2507beec6f4d5f101cd93` passed
+[run 52964121499](https://github.com/airanluo-dot/Axiom/actions/runs/52964121499),
+job 163983902034, on Linux x86_64 / Swift 6.2. Fingerprint:
+`c7bef9439c5f2f002c6849ef2cdbc3d8f651c9e14fdb7d7d17dc742329b9895f`.
+
+Actual XML: 51/51 XCTest, zero skipped. Actual helper checks: 22/22 per interface,
+with unchanged 17/17, 39/39 and 27/27 retained references. The existing product
+C root-count ABI passes 28/28 and records the loaded native symbol paths and
+library hashes. All original fixed input, checker and assertion-file hashes
+match the failed before run. Source/worktree checks report no issues or changes.
+
+The permanent `Evidence/SturmZeroRootSolve-After-Summary.json` points to the
+complete raw job log, original reference JSON, consolidated evidence and actual
+XCTest XML. The before files remain unchanged. These are portable results only;
+Mac, physical usage, higher-degree root isolation and full CAS acceptance remain
+pending.
+
+A read-only comparison found the parallel implementation in commit
+`66e45c99b8c2a46fb0c1a7f6e1917a03f243d1ef`. It carries a proven-empty flag
+with each factor and remainder event, counts only quartics (an odd degree has
+a real root), and registers the new rule's bilingual display title. Both
+implementations preserve positive-count unresolved branches. Preserve that
+catalog addition and valid explicit factor provenance when integrating. Do not
+attribute this source-specific CI result to the parallel or eventual merged
+source; run the combined source through the unchanged fixed checks.
+
+Exact reproduction additions for this after run:
+
+```sh
+python3 script/test_coverage_gate.py
+python3 script/test_polynomial_real_root_count.py
+```
