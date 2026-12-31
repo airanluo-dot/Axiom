@@ -452,7 +452,13 @@ private struct VerifiedDerivationStepsView: View {
         }
     }
     private func ruleName(_ rule: String) -> String {
+        func title(_ chinese: String, _ english: String) -> String {
+            bilingual ? chinese + " / " + english : chinese
+        }
         if rule.hasPrefix("chain-") { return "链式法则 · " + String(rule.dropFirst(6)) }
+        if rule.hasPrefix("builtin-") {
+            return title("标准函数求导", "Differentiating a standard function") + " · " + String(rule.dropFirst(8))
+        }
         return ["constant": "常数求导", "variable": "自变量求导", "constant-parameter": "常数参数", "constant-factor": "常数因子", "sum-difference": "和差法则", "product": "乘积法则", "quotient": "商法则", "variable-power": "对数求导", "power-chain": "幂函数与链式法则", "list": "逐项求导", "piecewise-interior": "分段内部求导", "equal-subtraction": "等式两边同减", "collect-polynomial-terms": "合并同次幂", "identity": "恒等式", "contradiction": "矛盾等式", "isolate-linear-term": "分离一次项", "divide-nonzero-coefficient": "除以非零系数", "complete-square": "配方法", "negative-discriminant": "负判别式", "double-root": "重根", "both-square-root-signs": "保留正负平方根", "original-domain-and-interval-check": "原式与区间检验", "distributive-law": "分配律", "finite-integer-power": "非负整数幂展开", "exact-algebraic-identity": "精确代数恒等式", "factor-theorem-and-synthetic-division": "因式定理与综合除法",
                 "empty-original-domain": "原定义域为空",
                 "collect-rational-terms": "整理有理式",
@@ -461,7 +467,12 @@ private struct VerifiedDerivationStepsView: View {
                 "zero-product-branches": "零积法则与解分支",
                 "discard-nonzero-remainder": "排除非零常数余式",
                 "unresolved-polynomial-remainder": "未解决的多项式余式",
-                "square-free-distinct-roots": "去重因子并保留不同实根"][rule] ?? rule
+                "square-free-distinct-roots": "去重因子并保留不同实根",
+                "retained-domain": title("保留原式定义域", "Original domain retained"),
+                "prime-chain": title("导函数的链式法则", "Chain rule for derivative functions"),
+                "piecewise-constant": title("分段常量求导", "Differentiating piecewise constants"),
+                "native-exact-polynomial-factorization": title("经验证的精确因式分解恒等式", "Verified exact factorization identity"),
+                "zero-product-factor-branches": title("零积法则与因式分支", "Zero-product rule and factor branches")][rule] ?? rule
     }
 }
 
