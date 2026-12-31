@@ -141,11 +141,11 @@ Its command is:
 
 python3 script/test_complex_matrix_rref_native.py --native-prefix .native-math --output artifacts/complex-matrix-rref-native
 
-This implementation checkpoint has not yet executed. The after workflow
-must run all original 31 fixed protocol cases and all 62 selected methods
-without altering inputs, expectations or tolerances. The before evidence
-below remains a separate historical result. Mac compilation, UI and full
-MAT-010 acceptance remain pending.
+The implementation has now executed in the source-bound Linux run below.
+All original 31 fixed protocol cases and all 62 selected methods retain
+their inputs, expectations and tolerances. The before evidence remains
+a separate historical result. Mac compilation, UI and full MAT-010
+acceptance remain pending.
 
 ## Verification commands and status
 
@@ -184,3 +184,65 @@ links permanent full logs, exact XML, original requests/replies and the
 collector receipt, with hashes. The future implementation must retain these
 31 inputs and 15 methods unchanged. No new RREF implementation or Mac
 verification ran at that before checkpoint.
+
+
+## Actual after results
+
+The complete successful Linux run used source
+88bc23c40908e6e3b7d797db02e2517d6140d964 and fingerprint
+5a682f526444e766ea663374f3680da3438c8b8200fe51d73a4493a95fad7b36:
+[run 52990236413](https://github.com/airanluo-dot/Axiom/actions/runs/52990236413),
+job 164071345138. Actual compiler: Swift 6.2.4, Linux x86_64; FLINT 3.6.0
+was identified from the loaded locked library.
+
+- 62/62 selected XCTest methods passed, with zero failures and zero skips.
+- Both actual helpers passed all 31 new fixed RREF cases.
+- Both helpers retained 32 inverse, seven unified inverse, 27 determinant,
+  97 typed matrix, 124 matrix range, 20 small-eigen and 32 lazy cases.
+- All 26 new Gaussian RREF ABI controls passed. The actual loaded
+  gr_mat_rref_den_fflu, gr_mat_rank_fflu and gr_mat_mul symbols belong to the
+  locked FLINT installation; their path and binary hash are in the receipt.
+- All 42 rational inverse, 20 Gaussian determinant and 10 Gaussian inverse
+  ABI controls passed again.
+- All 22 frozen test/reference files match the original before checkpoint
+  byte-for-byte. No case, zero-ULP assertion or tolerance was relaxed.
+- The collector reports evidenceValid=true, passed=true and no issues.
+
+[The after manifest](Evidence/ComplexMatrixRREF-After-88bc23.json) identifies
+the permanent complete job log, original 31 request/reply record, exact
+62-method XML, full collector receipt and the exact 26-case native JSON.
+The native JSON bytes were independently compared with the original
+collector SHA256 before saving. This is Linux evidence, not Darwin or UI
+acceptance.
+
+The intermediate
+[61bb89 run](Evidence/ComplexMatrixRREF-InitialAfter-61bb89.json) is retained
+as failed. Its product tests and protocol checks passed, but the new native
+verifier terminated with a segmentation fault and produced no ABI receipt.
+The official FLINT header declares extern char flint_version[], whereas
+that verifier incorrectly treated the array contents as a pointer.
+Commit 88bc23 only corrected the verifier's array-address read; its four
+product files are unchanged from 61bb89. The later successful 26-case
+receipt does not replace the earlier failure.
+
+## Integration handoff
+
+Register the fixed reference script in the existing complete Linux/Mac
+reference list without changing its 31-case fixture:
+
+python3 script/test_complex_matrix_rref_reference.py --binary-dir .build/debug
+
+Run the separate actual C ABI check in both environments:
+
+python3 script/test_complex_matrix_rref_native.py --native-prefix .native-math --output artifacts/complex-matrix-rref-native
+
+Preserve artifacts/complex-matrix-rref/ReferenceResults.json and
+artifacts/complex-matrix-rref-native/Results.json. The focused collector
+script/collect_complex_matrix_rref_evidence.py additionally expects its
+own SourceIdentity.json and 62-method Tests.xml; it is not a substitute
+for the complete integrated XCTest result.
+
+This isolated branch did not modify the public reference registry, Version,
+Coverage, release workflow or strict acceptance gates. The full 358-item
+target remains pending. Nonreal rank, nullspace and space extraction are
+separate remaining product capabilities at this checkpoint.
