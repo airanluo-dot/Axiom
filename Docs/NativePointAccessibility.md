@@ -28,4 +28,33 @@ Build 66 的源码 `0b8c18459b12e37c28440a25a05f319bf01ce05e`（源码指纹 `65
 
 已通过的较早点流程没有新增点检查器读数；本次新增点读数把可选择 SwiftUI Text 与自定义 accessibilityLabel 组合。先将这个小范围作为候选隔离对象，保留原生 trace 背景、键盘/鼠标和所有旧断言；直接由系统只读可选择文本字段维护同一标签、值、标识和复制能力。只有同一 XCUITest 与原生 AX 生命周期检查实际通过，才能确认候选有效。
 
-本提交仅保存证据，没有修改产品。原始 358 项范围、物理验收和完整发布门禁均保留。
+证据检查点 `5164249ad5c5fdf1b238aef73f7145ef0f853d2d` 仅保存证据，没有修改产品。原始 358 项范围、物理验收和完整发布门禁均保留。
+
+## 窄修复候选，等待统一 Mac 运行
+
+在 fresh cloud `016a33a5b71317aa28164c41b10bc862611753a9` 上，仅把 `WorkspaceInspector.pointDetails` 的坐标读数替换为 `NativePointCoordinateReadout`。它使用系统 `NSTextField(wrappingLabelWithString:)`，保留只读、可选择复制、多行布局及未经再次解析或截断的格式化坐标。相同的 `workspace.analysis.point` 标识、完整中文坐标标签和显示值直接由 AppKit 属性维护。该 representable 上不再叠加 SwiftUI 的自定义 accessibilityLabel。
+
+组件位于 `NativePlotTraceAccessibility.swift` 末尾；该文件原有 trace 实现保持原样，`Plot2DView` 未改。统计配置设置不在本候选范围。
+
+新增 `NativePointReadoutTests` 的两条原生 XCTest 会实际创建 NSHostingView/Form/NSWindow，遍历真实辅助功能子树并反复读取 identifier、label、title、value 和 role；通过实际 NSTextField 的字段编辑器向独立剪贴板复制已选择坐标，并检查更新后两分量、负零及 120 位小数文本不丢失或残留旧标签。它们不修改系统偏好或通用剪贴板。原学生 XCUITest 的查询与所有旧断言保留，另外要求点检查器实际读出完整 label 和 `(1, 2)` value。
+
+此候选尚未在 macOS 编译或执行；没有启动另一次 Mac 构建，也没有将 API 文档或静态审查算作通过。下次统一原生验证必须包含：
+
+```sh
+python3 script/native_swift_test.py --test-product AxiomAppTests --parallel --filter NativePointReadoutTests --xunit-output artifacts/native-point-readout/tests.xml
+python3 script/test_native_student_ui.py --app dist/Axiom.app --output artifacts/native-student-ui
+```
+
+第一条必须产生上述两条实际 XCTest，零失败、零跳过，并保留 `AXIOM_NATIVE_POINT_READOUT_AX` 输出；原 trace 测试继续执行。第二条仍需要完整旧流程和新增点 label/value 断言通过。复制、长文本布局、AX 桥接和单控件根因都以真实 Mac 结果为准。
+
+官方 API 依据：[NSTextField 多行可选择标签](https://developer.apple.com/documentation/appkit/nstextfield/init(wrappinglabelwithstring:))、[原生辅助功能属性](https://developer.apple.com/documentation/appkit/nsaccessibilityprotocol)、[NSViewRepresentable 尺寸协商](https://developer.apple.com/documentation/swiftui/nsviewrepresentable/sizethatfits(_:nsview:context:))、[写出实际文本选择](https://developer.apple.com/documentation/appkit/nstextview/writeselection(to:types:))。这些文档说明公开 API 契约，不证明本次运行的崩溃根因。
+
+## Combined-source validation
+
+The 0c9b558 inspector experiment keeps a single visible coordinate string and
+is being tested separately. The integrated version retains the full selectable
+coordinate pair and independent spoken axis names using the AppKit field from
+5e436cd. It also keeps the foreground assertion, decimal source checks and
+enabled Canvas requirement. Both hosted tests must appear exactly once in the
+actual native XCTest XML. All compact Mac workflows now retain any XCTest
+.ips or .crash attachments. Inspect the latest native run before claiming a fix.
