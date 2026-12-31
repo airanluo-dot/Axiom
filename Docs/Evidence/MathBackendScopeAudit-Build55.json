@@ -1,0 +1,98 @@
+{
+  "recordedAt": "2026-12-31T03:14:33.348066+00:00",
+  "scope": "Original existing backend observations and independent failures; not post-fix verification.",
+  "binarySHA256": {
+    "axiom": "89a467661aaa614e9e3883f238e89a47e3e087a740c48e87f854ba470298b144",
+    "axiom-mcp": "282ac360ec7a92d8cc20e72bef30c19001873c43942f38ab0be5ea68a96a91f8"
+  },
+  "adjacentResourceSHA256": {
+    "Axiom_AxiomDocument.resources/function-plugin.schema.json": "a72a2b298e8de0329c8be5a479232ad7c3ddf2e5e159c4a00813c6562c0d9b32",
+    "Axiom_AxiomDocument.resources/geometry.schema.json": "c2cf45e02d93dfedb2e75f195f3920d266a1c790f08ca8fc411d00fa0d5f6637",
+    "Axiom_AxiomDocument.resources/plot-series.schema.json": "5040c8f84a85dd6364a9231196b16bd4b7f4ae5d0926d39718cf5d80e0d3da0e",
+    "Axiom_AxiomDocument.resources/strokes.schema.json": "cea241c32454bcd975734b93ce1d9ecf42466382c6016609e05a3e881e21183f",
+    "Axiom_AxiomDocument.resources/workspace.schema.json": "0d081bb1ff3485c8fb3bf0e1c4a66ea18067a9e0a24504a2c6e85f8112d7f73d",
+    "Axiom_AxiomVersion.resources/Version.json": "24a46f77eff9825c3a059752f1150b91537efdfe3a9318b466a76fd84db00dde"
+  },
+  "version": {
+    "build": "55",
+    "displayName": "Axiom 0.1.0 Beta 1",
+    "version": "0.1.0-beta.1"
+  },
+  "results": [
+    {
+      "request": {
+        "operation": "factor",
+        "arguments": {
+          "expression": "x^4+4"
+        }
+      },
+      "exitCode": 0,
+      "stdout": "{\"ast\":{\"kind\":\"binary\",\"left\":{\"kind\":\"binary\",\"left\":{\"kind\":\"symbol\",\"name\":\"x\"},\"operation\":\"^\",\"right\":{\"kind\":\"number\",\"value\":{\"denominator\":\"1\",\"numerator\":\"4\"}}},\"operation\":\"+\",\"right\":{\"kind\":\"number\",\"value\":{\"denominator\":\"1\",\"numerator\":\"4\"}}},\"expression\":\"(((x) ^ 4) + 4)\"}\n",
+      "stderr": ""
+    },
+    {
+      "request": {
+        "operation": "factor",
+        "arguments": {
+          "expression": "x^4+5*x^2+4"
+        }
+      },
+      "exitCode": 0,
+      "stdout": "{\"ast\":{\"kind\":\"binary\",\"left\":{\"kind\":\"binary\",\"left\":{\"kind\":\"binary\",\"left\":{\"kind\":\"symbol\",\"name\":\"x\"},\"operation\":\"^\",\"right\":{\"kind\":\"number\",\"value\":{\"denominator\":\"1\",\"numerator\":\"4\"}}},\"operation\":\"+\",\"right\":{\"kind\":\"binary\",\"left\":{\"kind\":\"number\",\"value\":{\"denominator\":\"1\",\"numerator\":\"5\"}},\"operation\":\"*\",\"right\":{\"kind\":\"binary\",\"left\":{\"kind\":\"symbol\",\"name\":\"x\"},\"operation\":\"^\",\"right\":{\"kind\":\"number\",\"value\":{\"denominator\":\"1\",\"numerator\":\"2\"}}}}},\"operation\":\"+\",\"right\":{\"kind\":\"number\",\"value\":{\"denominator\":\"1\",\"numerator\":\"4\"}}},\"expression\":\"((((x) ^ 4) + (5 * ((x) ^ 2))) + 4)\"}\n",
+      "stderr": ""
+    },
+    {
+      "request": {
+        "operation": "distribution",
+        "arguments": {
+          "name": "normal",
+          "op": "pdf",
+          "mean": 0,
+          "sd": 1e-300,
+          "x": 4e-299
+        }
+      },
+      "exitCode": 0,
+      "stdout": "0\n",
+      "stderr": ""
+    },
+    {
+      "request": {
+        "operation": "distribution",
+        "arguments": {
+          "name": "t",
+          "op": "pdf",
+          "df": 1,
+          "scale": 1e-300,
+          "x": 1e-100
+        }
+      },
+      "exitCode": 0,
+      "stdout": "0\n",
+      "stderr": ""
+    },
+    {
+      "request": {
+        "operation": "distribution",
+        "arguments": {
+          "name": "exponential",
+          "op": "pdf",
+          "rate": 1e+300,
+          "x": 8e-298
+        }
+      },
+      "exitCode": 0,
+      "stdout": "0\n",
+      "stderr": ""
+    }
+  ],
+  "nativeMath": {
+    "elementaryLibrary": "MPFR",
+    "elementaryThreadLocalState": true,
+    "elementaryVersion": "4.2.2",
+    "integerLibrary": "GMP",
+    "integerVersion": "6.3.0",
+    "polynomialLibrary": "SymEngine",
+    "polynomialVersion": "0.16.1"
+  }
+}

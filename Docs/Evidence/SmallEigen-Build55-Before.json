@@ -1,0 +1,2670 @@
+{
+  "schemaVersion": 1,
+  "startedAt": "2026-12-31T03:13:45.958097+00:00",
+  "sourceCommit": "841c3087fe2d7234fac4bea9ed51c6e28bb02563",
+  "sourceFingerprint": "e608735060184f78cb094400dc20a1c718d055b4c5e9ef532d4409cc8fd2091d",
+  "worktreeChanges": [
+    "?? Docs/MathBackendScopeAudit.md",
+    "?? script/test_small_eigen_reference.py"
+  ],
+  "system": "Linux",
+  "architecture": "x86_64",
+  "baselineOnly": true,
+  "swiftWasRun": false,
+  "fixture": "Docs/ValidationCases/SmallEigen.json",
+  "fixtureSHA256": "23a255fd4bda320e10651ffdaa226807ecdcc43e70de12ee95fc9e05e5403b64",
+  "caseCount": 20,
+  "binaryDirectory": "/workspace/scratch/089b88c9dc40/Axiom/.build/x86_64-unknown-linux-gnu/debug",
+  "binarySHA256": {
+    "axiom": "89a467661aaa614e9e3883f238e89a47e3e087a740c48e87f854ba470298b144",
+    "axiom-mcp": "282ac360ec7a92d8cc20e72bef30c19001873c43942f38ab0be5ea68a96a91f8"
+  },
+  "adjacentResourceSHA256": {
+    "Axiom_AxiomDocument.resources/function-plugin.schema.json": "a72a2b298e8de0329c8be5a479232ad7c3ddf2e5e159c4a00813c6562c0d9b32",
+    "Axiom_AxiomDocument.resources/geometry.schema.json": "c2cf45e02d93dfedb2e75f195f3920d266a1c790f08ca8fc411d00fa0d5f6637",
+    "Axiom_AxiomDocument.resources/plot-series.schema.json": "5040c8f84a85dd6364a9231196b16bd4b7f4ae5d0926d39718cf5d80e0d3da0e",
+    "Axiom_AxiomDocument.resources/strokes.schema.json": "cea241c32454bcd975734b93ce1d9ecf42466382c6016609e05a3e881e21183f",
+    "Axiom_AxiomDocument.resources/workspace.schema.json": "0d081bb1ff3485c8fb3bf0e1c4a66ea18067a9e0a24504a2c6e85f8112d7f73d",
+    "Axiom_AxiomVersion.resources/Version.json": "24a46f77eff9825c3a059752f1150b91537efdfe3a9318b466a76fd84db00dde"
+  },
+  "transcripts": {
+    "version": {
+      "command": [
+        "/workspace/scratch/089b88c9dc40/Axiom/.build/x86_64-unknown-linux-gnu/debug/axiom",
+        "--version"
+      ],
+      "stdin": null,
+      "startedAt": "2026-12-31T03:13:46.231684+00:00",
+      "exitCode": 0,
+      "stdout": "{\"build\":\"55\",\"displayName\":\"Axiom 0.1.0 Beta 1\",\"version\":\"0.1.0-beta.1\"}\n",
+      "stderr": "",
+      "finishedAt": "2026-12-31T03:13:46.243990+00:00",
+      "elapsedMilliseconds": 12.300711001444142
+    },
+    "CLI": {
+      "command": [
+        "/workspace/scratch/089b88c9dc40/Axiom/.build/x86_64-unknown-linux-gnu/debug/axiom",
+        "serve"
+      ],
+      "stdin": "{\"operation\": \"matrix\", \"arguments\": {\"op\": \"eigen\", \"values\": [[1, 0], [0, 1e-20]]}}\n{\"operation\": \"matrix\", \"arguments\": {\"op\": \"eigen\", \"values\": [[1e+300, 0], [0, 1e-100]]}}\n{\"operation\": \"matrix\", \"arguments\": {\"op\": \"eigen\", \"values\": [[1, 1], [0, 1e-20]]}}\n{\"operation\": \"matrix\", \"arguments\": {\"op\": \"eigen\", \"values\": [[1e-20, 0], [1, 1]]}}\n{\"operation\": \"matrix\", \"arguments\": {\"op\": \"eigen\", \"values\": [[1, 1], [1e-20, 2e-20]]}}\n{\"operation\": \"matrix\", \"arguments\": {\"op\": \"eigen\", \"values\": [[1, 1], [1, 1.0000000000000002]]}}\n{\"operation\": \"matrix\", \"arguments\": {\"op\": \"eigen\", \"values\": [[1, 2], [3, 4]]}}\n{\"operation\": \"matrix\", \"arguments\": {\"op\": \"eigen\", \"values\": [[0, -1], [1, 0]]}}\n{\"operation\": \"matrix\", \"arguments\": {\"op\": \"eigen\", \"values\": [[1, -1], [1, 1]]}}\n{\"operation\": \"matrix\", \"arguments\": {\"op\": \"eigen\", \"values\": [[1e-300, -1e-300], [1e-300, 1e-300]]}}\n{\"operation\": \"matrix\", \"arguments\": {\"op\": \"eigen\", \"values\": [[1e+308, -1e+308], [1e+308, 1e+308]]}}\n{\"operation\": \"matrix\", \"arguments\": {\"op\": \"eigen\", \"values\": [[1e+308, 1e+307], [1e+307, -1e+308]]}}\n{\"operation\": \"matrix\", \"arguments\": {\"op\": \"eigen\", \"values\": [[0, 5e-324], [5e-324, 0]]}}\n{\"operation\": \"matrix\", \"arguments\": {\"op\": \"eigen\", \"values\": [[1, 1], [0, 1]]}}\n{\"operation\": \"matrix\", \"arguments\": {\"op\": \"eigen\", \"values\": [[0, 0], [0, 0]]}}\n{\"operation\": \"matrix\", \"arguments\": {\"op\": \"eigen\", \"values\": [[3, 0], [0, 3]]}}\n{\"operation\": \"matrix\", \"arguments\": {\"op\": \"eigen\", \"values\": [[1, 2], [2, 4]]}}\n{\"operation\": \"matrix\", \"arguments\": {\"op\": \"eigen\", \"values\": [[1, 1], [1e-300, 1]]}}\n{\"operation\": \"matrix\", \"arguments\": {\"op\": \"eigen\", \"values\": [[1.7976931348623157e+308, 1.7976931348623157e+308], [1.7976931348623157e+308, 1.7976931348623157e+308]]}}\n{\"operation\": \"matrix\", \"arguments\": {\"op\": \"eigen\", \"values\": [[1e+300, 1e-100], [0, 1e-100]]}}\n",
+      "startedAt": "2026-12-31T03:13:46.244150+00:00",
+      "exitCode": 0,
+      "stdout": "{\"ok\":true,\"result\":{\"eigenvalues\":[{\"imaginary\":0,\"real\":1},{\"imaginary\":0,\"real\":0}],\"eigenvectors\":[[{\"imaginary\":0,\"real\":1},{\"imaginary\":0,\"real\":0}],[{\"imaginary\":0,\"real\":0},{\"imaginary\":0,\"real\":1}]],\"maximumResidual\":1e-20,\"method\":\"Analytic real/complex 2\u00d72 eigendecomposition\",\"notes\":[\"Repeated or defective eigenvalues may have dependent eigenvectors; a complete eigenbasis is not assumed.\"]}}\n{\"ok\":true,\"result\":{\"eigenvalues\":[{\"imaginary\":0,\"real\":1e+300},{\"imaginary\":0,\"real\":0}],\"eigenvectors\":[[{\"imaginary\":0,\"real\":1},{\"imaginary\":0,\"real\":0}],[{\"imaginary\":0,\"real\":0},{\"imaginary\":0,\"real\":1}]],\"maximumResidual\":1e-100,\"method\":\"Analytic real/complex 2\u00d72 eigendecomposition\",\"notes\":[\"Repeated or defective eigenvalues may have dependent eigenvectors; a complete eigenbasis is not assumed.\"]}}\n{\"ok\":true,\"result\":{\"eigenvalues\":[{\"imaginary\":0,\"real\":1},{\"imaginary\":0,\"real\":0}],\"eigenvectors\":[[{\"imaginary\":0,\"real\":1},{\"imaginary\":0,\"real\":0.7071067811865475}],[{\"imaginary\":0,\"real\":0},{\"imaginary\":0,\"real\":-0.7071067811865475}]],\"maximumResidual\":7.071067811865474e-21,\"method\":\"Analytic real/complex 2\u00d72 eigendecomposition\",\"notes\":[\"Repeated or defective eigenvalues may have dependent eigenvectors; a complete eigenbasis is not assumed.\"]}}\n{\"ok\":true,\"result\":{\"eigenvalues\":[{\"imaginary\":0,\"real\":1},{\"imaginary\":0,\"real\":0}],\"eigenvectors\":[[{\"imaginary\":0,\"real\":0},{\"imaginary\":0,\"real\":-0.7071067811865475}],[{\"imaginary\":0,\"real\":1},{\"imaginary\":0,\"real\":0.7071067811865475}]],\"maximumResidual\":7.071067811865474e-21,\"method\":\"Analytic real/complex 2\u00d72 eigendecomposition\",\"notes\":[\"Repeated or defective eigenvalues may have dependent eigenvectors; a complete eigenbasis is not assumed.\"]}}\n{\"ok\":true,\"result\":{\"eigenvalues\":[{\"imaginary\":0,\"real\":1},{\"imaginary\":0,\"real\":0}],\"eigenvectors\":[[{\"imaginary\":0,\"real\":1},{\"imaginary\":0,\"real\":0.7071067811865475}],[{\"imaginary\":0,\"real\":0},{\"imaginary\":0,\"real\":-0.7071067811865475}]],\"maximumResidual\":1e-20,\"method\":\"Analytic real/complex 2\u00d72 eigendecomposition\",\"notes\":[\"Repeated or defective eigenvalues may have dependent eigenvectors; a complete eigenbasis is not assumed.\"]}}\n{\"ok\":true,\"result\":{\"eigenvalues\":[{\"imaginary\":0,\"real\":2},{\"imaginary\":0,\"real\":1.1102230246251568e-16}],\"eigenvectors\":[[{\"imaginary\":0,\"real\":0.7071067811865476},{\"imaginary\":0,\"real\":0.7071067811865476}],[{\"imaginary\":0,\"real\":0.7071067811865476},{\"imaginary\":0,\"real\":-0.7071067811865475}]],\"maximumResidual\":2.220446049250313e-16,\"method\":\"Analytic real/complex 2\u00d72 eigendecomposition\",\"notes\":[\"Repeated or defective eigenvalues may have dependent eigenvectors; a complete eigenbasis is not assumed.\"]}}\n{\"ok\":true,\"result\":{\"eigenvalues\":[{\"imaginary\":0,\"real\":5.372281323269014},{\"imaginary\":0,\"real\":-0.3722813232690143}],\"eigenvectors\":[[{\"imaginary\":0,\"real\":0.41597355791928425},{\"imaginary\":0,\"real\":-0.8245648401323937}],[{\"imaginary\":0,\"real\":0.9093767091321241},{\"imaginary\":0,\"real\":0.5657674649689922}]],\"maximumResidual\":4.163336342344337e-16,\"method\":\"Analytic real/complex 2\u00d72 eigendecomposition\",\"notes\":[\"Repeated or defective eigenvalues may have dependent eigenvectors; a complete eigenbasis is not assumed.\"]}}\n{\"ok\":true,\"result\":{\"eigenvalues\":[{\"imaginary\":1,\"real\":0},{\"imaginary\":-1,\"real\":0}],\"eigenvectors\":[[{\"imaginary\":0,\"real\":-0.7071067811865475},{\"imaginary\":0,\"real\":-0.7071067811865475}],[{\"imaginary\":0.7071067811865475,\"real\":0},{\"imaginary\":-0.7071067811865475,\"real\":0}]],\"maximumResidual\":0,\"method\":\"Analytic real/complex 2\u00d72 eigendecomposition\",\"notes\":[\"Repeated or defective eigenvalues may have dependent eigenvectors; a complete eigenbasis is not assumed.\"]}}\n{\"ok\":true,\"result\":{\"eigenvalues\":[{\"imaginary\":1,\"real\":1},{\"imaginary\":-1,\"real\":1}],\"eigenvectors\":[[{\"imaginary\":0,\"real\":-0.7071067811865475},{\"imaginary\":0,\"real\":-0.7071067811865475}],[{\"imaginary\":0.7071067811865475,\"real\":0},{\"imaginary\":-0.7071067811865475,\"real\":0}]],\"maximumResidual\":0,\"method\":\"Analytic real/complex 2\u00d72 eigendecomposition\",\"notes\":[\"Repeated or defective eigenvalues may have dependent eigenvectors; a complete eigenbasis is not assumed.\"]}}\n{\"ok\":true,\"result\":{\"eigenvalues\":[{\"imaginary\":1e-300,\"real\":1e-300},{\"imaginary\":-1e-300,\"real\":1e-300}],\"eigenvectors\":[[{\"imaginary\":0,\"real\":-0.7071067811865475},{\"imaginary\":0,\"real\":-0.7071067811865475}],[{\"imaginary\":0.7071067811865475,\"real\":0},{\"imaginary\":-0.7071067811865475,\"real\":0}]],\"maximumResidual\":0,\"method\":\"Analytic real/complex 2\u00d72 eigendecomposition\",\"notes\":[\"Repeated or defective eigenvalues may have dependent eigenvectors; a complete eigenbasis is not assumed.\"]}}\n{\"ok\":true,\"result\":{\"eigenvalues\":[{\"imaginary\":1e+308,\"real\":1e+308},{\"imaginary\":-1e+308,\"real\":1e+308}],\"eigenvectors\":[[{\"imaginary\":0,\"real\":-0.7071067811865475},{\"imaginary\":0,\"real\":-0.7071067811865475}],[{\"imaginary\":0.7071067811865475,\"real\":0},{\"imaginary\":-0.7071067811865475,\"real\":0}]],\"maximumResidual\":0,\"method\":\"Analytic real/complex 2\u00d72 eigendecomposition\",\"notes\":[\"Repeated or defective eigenvalues may have dependent eigenvectors; a complete eigenbasis is not assumed.\"]}}\n{\"ok\":true,\"result\":{\"eigenvalues\":[{\"imaginary\":0,\"real\":1.0049875621120889e+308},{\"imaginary\":0,\"real\":-1.0049875621120889e+308}],\"eigenvectors\":[[{\"imaginary\":0,\"real\":0.9987585269247992},{\"imaginary\":0,\"real\":0.04981370188015976}],[{\"imaginary\":0,\"real\":0.049813701880159},{\"imaginary\":0,\"real\":-0.9987585269247992}]],\"maximumResidual\":1.5405392389221119e+293,\"method\":\"Analytic real/complex 2\u00d72 eigendecomposition\",\"notes\":[\"Repeated or defective eigenvalues may have dependent eigenvectors; a complete eigenbasis is not assumed.\"]}}\n{\"ok\":true,\"result\":{\"eigenvalues\":[{\"imaginary\":0,\"real\":5e-324},{\"imaginary\":0,\"real\":-5e-324}],\"eigenvectors\":[[{\"imaginary\":0,\"real\":0.7071067811865475},{\"imaginary\":0,\"real\":0.7071067811865475}],[{\"imaginary\":0,\"real\":0.7071067811865475},{\"imaginary\":0,\"real\":-0.7071067811865475}]],\"maximumResidual\":0,\"method\":\"Analytic real/complex 2\u00d72 eigendecomposition\",\"notes\":[\"Repeated or defective eigenvalues may have dependent eigenvectors; a complete eigenbasis is not assumed.\"]}}\n{\"ok\":true,\"result\":{\"eigenvalues\":[{\"imaginary\":0,\"real\":1},{\"imaginary\":0,\"real\":1}],\"eigenvectors\":[[{\"imaginary\":0,\"real\":1},{\"imaginary\":0,\"real\":1}],[{\"imaginary\":0,\"real\":0},{\"imaginary\":0,\"real\":0}]],\"maximumResidual\":0,\"method\":\"Analytic real/complex 2\u00d72 eigendecomposition\",\"notes\":[\"Repeated or defective eigenvalues may have dependent eigenvectors; a complete eigenbasis is not assumed.\"]}}\n{\"ok\":true,\"result\":{\"eigenvalues\":[{\"imaginary\":0,\"real\":0},{\"imaginary\":0,\"real\":0}],\"eigenvectors\":[[{\"imaginary\":0,\"real\":1},{\"imaginary\":0,\"real\":0}],[{\"imaginary\":0,\"real\":0},{\"imaginary\":0,\"real\":1}]],\"maximumResidual\":0,\"method\":\"Analytic 2\u00d72 eigendecomposition\",\"notes\":[\"Repeated or defective eigenvalues may have dependent eigenvectors; a complete eigenbasis is not assumed.\"]}}\n{\"ok\":true,\"result\":{\"eigenvalues\":[{\"imaginary\":0,\"real\":3},{\"imaginary\":0,\"real\":3}],\"eigenvectors\":[[{\"imaginary\":0,\"real\":1},{\"imaginary\":0,\"real\":0}],[{\"imaginary\":0,\"real\":0},{\"imaginary\":0,\"real\":1}]],\"maximumResidual\":0,\"method\":\"Analytic real/complex 2\u00d72 eigendecomposition\",\"notes\":[\"Repeated or defective eigenvalues may have dependent eigenvectors; a complete eigenbasis is not assumed.\"]}}\n{\"ok\":true,\"result\":{\"eigenvalues\":[{\"imaginary\":0,\"real\":5},{\"imaginary\":0,\"real\":0}],\"eigenvectors\":[[{\"imaginary\":0,\"real\":0.4472135954999579},{\"imaginary\":0,\"real\":0.8944271909999159}],[{\"imaginary\":0,\"real\":0.8944271909999159},{\"imaginary\":0,\"real\":-0.4472135954999579}]],\"maximumResidual\":0,\"method\":\"Analytic real/complex 2\u00d72 eigendecomposition\",\"notes\":[\"Repeated or defective eigenvalues may have dependent eigenvectors; a complete eigenbasis is not assumed.\"]}}\n{\"ok\":true,\"result\":{\"eigenvalues\":[{\"imaginary\":0,\"real\":1},{\"imaginary\":0,\"real\":1}],\"eigenvectors\":[[{\"imaginary\":0,\"real\":1},{\"imaginary\":0,\"real\":1}],[{\"imaginary\":0,\"real\":0},{\"imaginary\":0,\"real\":0}]],\"maximumResidual\":1e-300,\"method\":\"Analytic real/complex 2\u00d72 eigendecomposition\",\"notes\":[\"Repeated or defective eigenvalues may have dependent eigenvectors; a complete eigenbasis is not assumed.\"]}}\n{\"error\":{\"code\":\"operation_error\",\"message\":\"The computation produced a non-finite result.\"},\"ok\":false}\n{\"ok\":true,\"result\":{\"eigenvalues\":[{\"imaginary\":0,\"real\":1e+300},{\"imaginary\":0,\"real\":0}],\"eigenvectors\":[[{\"imaginary\":0,\"real\":1},{\"imaginary\":0,\"real\":0}],[{\"imaginary\":0,\"real\":0},{\"imaginary\":0,\"real\":1}]],\"maximumResidual\":1e-100,\"method\":\"Analytic real/complex 2\u00d72 eigendecomposition\",\"notes\":[\"Repeated or defective eigenvalues may have dependent eigenvectors; a complete eigenbasis is not assumed.\"]}}\n",
+      "stderr": "",
+      "finishedAt": "2026-12-31T03:13:46.259823+00:00",
+      "elapsedMilliseconds": 15.681012999266386
+    },
+    "MCP": {
+      "command": [
+        "/workspace/scratch/089b88c9dc40/Axiom/.build/x86_64-unknown-linux-gnu/debug/axiom-mcp"
+      ],
+      "stdin": "{\"jsonrpc\": \"2.0\", \"id\": \"initialize\", \"method\": \"initialize\", \"params\": {\"protocolVersion\": \"2025-11-25\", \"capabilities\": {}, \"clientInfo\": {\"name\": \"axiom-small-eigen-reference\", \"version\": \"1\"}}}\n{\"jsonrpc\": \"2.0\", \"method\": \"notifications/initialized\"}\n{\"jsonrpc\": \"2.0\", \"id\": \"diagonal-small-root\", \"method\": \"tools/call\", \"params\": {\"name\": \"matrix\", \"arguments\": {\"op\": \"eigen\", \"values\": [[1, 0], [0, 1e-20]]}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"diagonal-extreme-range\", \"method\": \"tools/call\", \"params\": {\"name\": \"matrix\", \"arguments\": {\"op\": \"eigen\", \"values\": [[1e+300, 0], [0, 1e-100]]}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"upper-triangular-small-root\", \"method\": \"tools/call\", \"params\": {\"name\": \"matrix\", \"arguments\": {\"op\": \"eigen\", \"values\": [[1, 1], [0, 1e-20]]}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"lower-triangular-small-root\", \"method\": \"tools/call\", \"params\": {\"name\": \"matrix\", \"arguments\": {\"op\": \"eigen\", \"values\": [[1e-20, 0], [1, 1]]}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"dense-small-determinant\", \"method\": \"tools/call\", \"params\": {\"name\": \"matrix\", \"arguments\": {\"op\": \"eigen\", \"values\": [[1, 1], [1e-20, 2e-20]]}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"near-repeated-row\", \"method\": \"tools/call\", \"params\": {\"name\": \"matrix\", \"arguments\": {\"op\": \"eigen\", \"values\": [[1, 1], [1, 1.0000000000000002]]}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"real-irrational-pair\", \"method\": \"tools/call\", \"params\": {\"name\": \"matrix\", \"arguments\": {\"op\": \"eigen\", \"values\": [[1, 2], [3, 4]]}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"complex-conjugate\", \"method\": \"tools/call\", \"params\": {\"name\": \"matrix\", \"arguments\": {\"op\": \"eigen\", \"values\": [[0, -1], [1, 0]]}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"shifted-complex-conjugate\", \"method\": \"tools/call\", \"params\": {\"name\": \"matrix\", \"arguments\": {\"op\": \"eigen\", \"values\": [[1, -1], [1, 1]]}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"tiny-complex-conjugate\", \"method\": \"tools/call\", \"params\": {\"name\": \"matrix\", \"arguments\": {\"op\": \"eigen\", \"values\": [[1e-300, -1e-300], [1e-300, 1e-300]]}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"large-complex-conjugate\", \"method\": \"tools/call\", \"params\": {\"name\": \"matrix\", \"arguments\": {\"op\": \"eigen\", \"values\": [[1e+308, -1e+308], [1e+308, 1e+308]]}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"large-real-irrational-pair\", \"method\": \"tools/call\", \"params\": {\"name\": \"matrix\", \"arguments\": {\"op\": \"eigen\", \"values\": [[1e+308, 1e+307], [1e+307, -1e+308]]}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"minimum-subnormal-pair\", \"method\": \"tools/call\", \"params\": {\"name\": \"matrix\", \"arguments\": {\"op\": \"eigen\", \"values\": [[0, 5e-324], [5e-324, 0]]}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"defective-repeated-root\", \"method\": \"tools/call\", \"params\": {\"name\": \"matrix\", \"arguments\": {\"op\": \"eigen\", \"values\": [[1, 1], [0, 1]]}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"zero-matrix\", \"method\": \"tools/call\", \"params\": {\"name\": \"matrix\", \"arguments\": {\"op\": \"eigen\", \"values\": [[0, 0], [0, 0]]}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"repeated-diagonal-root\", \"method\": \"tools/call\", \"params\": {\"name\": \"matrix\", \"arguments\": {\"op\": \"eigen\", \"values\": [[3, 0], [0, 3]]}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"rank-one-exact-zero\", \"method\": \"tools/call\", \"params\": {\"name\": \"matrix\", \"arguments\": {\"op\": \"eigen\", \"values\": [[1, 2], [2, 4]]}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"near-defective-real\", \"method\": \"tools/call\", \"params\": {\"name\": \"matrix\", \"arguments\": {\"op\": \"eigen\", \"values\": [[1, 1], [1e-300, 1]]}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"true-eigenvalue-overflow\", \"method\": \"tools/call\", \"params\": {\"name\": \"matrix\", \"arguments\": {\"op\": \"eigen\", \"values\": [[1.7976931348623157e+308, 1.7976931348623157e+308], [1.7976931348623157e+308, 1.7976931348623157e+308]]}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"unrepresentable-normalized-component\", \"method\": \"tools/call\", \"params\": {\"name\": \"matrix\", \"arguments\": {\"op\": \"eigen\", \"values\": [[1e+300, 1e-100], [0, 1e-100]]}}}\n",
+      "startedAt": "2026-12-31T03:13:46.260119+00:00",
+      "exitCode": 0,
+      "stdout": "{\"id\":\"initialize\",\"jsonrpc\":\"2.0\",\"result\":{\"capabilities\":{\"tools\":{\"listChanged\":false}},\"instructions\":\"Offline math and editable documents through Axiom's shared engine. Inspect convergence, residuals, domains and diagnostics. Rendered images are not editable documents. Existing file saves require revision preconditions. Recognition results require review before calculation.\",\"protocolVersion\":\"2025-11-25\",\"serverInfo\":{\"name\":\"axiom-mcp\",\"title\":\"Axiom\",\"version\":\"0.1.0-beta.1\"}}}\n{\"id\":\"lower-triangular-small-root\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"eigenvalues\\\":[{\\\"imaginary\\\":0,\\\"real\\\":1},{\\\"imaginary\\\":0,\\\"real\\\":0}],\\\"eigenvectors\\\":[[{\\\"imaginary\\\":0,\\\"real\\\":0},{\\\"imaginary\\\":0,\\\"real\\\":-0.7071067811865475}],[{\\\"imaginary\\\":0,\\\"real\\\":1},{\\\"imaginary\\\":0,\\\"real\\\":0.7071067811865475}]],\\\"maximumResidual\\\":7.071067811865474e-21,\\\"method\\\":\\\"Analytic real/complex 2\u00d72 eigendecomposition\\\",\\\"notes\\\":[\\\"Repeated or defective eigenvalues may have dependent eigenvectors; a complete eigenbasis is not assumed.\\\"]}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"eigenvalues\":[{\"imaginary\":0,\"real\":1},{\"imaginary\":0,\"real\":0}],\"eigenvectors\":[[{\"imaginary\":0,\"real\":0},{\"imaginary\":0,\"real\":-0.7071067811865475}],[{\"imaginary\":0,\"real\":1},{\"imaginary\":0,\"real\":0.7071067811865475}]],\"maximumResidual\":7.071067811865474e-21,\"method\":\"Analytic real/complex 2\u00d72 eigendecomposition\",\"notes\":[\"Repeated or defective eigenvalues may have dependent eigenvectors; a complete eigenbasis is not assumed.\"]}}}\n{\"id\":\"diagonal-small-root\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"eigenvalues\\\":[{\\\"imaginary\\\":0,\\\"real\\\":1},{\\\"imaginary\\\":0,\\\"real\\\":0}],\\\"eigenvectors\\\":[[{\\\"imaginary\\\":0,\\\"real\\\":1},{\\\"imaginary\\\":0,\\\"real\\\":0}],[{\\\"imaginary\\\":0,\\\"real\\\":0},{\\\"imaginary\\\":0,\\\"real\\\":1}]],\\\"maximumResidual\\\":1e-20,\\\"method\\\":\\\"Analytic real/complex 2\u00d72 eigendecomposition\\\",\\\"notes\\\":[\\\"Repeated or defective eigenvalues may have dependent eigenvectors; a complete eigenbasis is not assumed.\\\"]}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"eigenvalues\":[{\"imaginary\":0,\"real\":1},{\"imaginary\":0,\"real\":0}],\"eigenvectors\":[[{\"imaginary\":0,\"real\":1},{\"imaginary\":0,\"real\":0}],[{\"imaginary\":0,\"real\":0},{\"imaginary\":0,\"real\":1}]],\"maximumResidual\":1e-20,\"method\":\"Analytic real/complex 2\u00d72 eigendecomposition\",\"notes\":[\"Repeated or defective eigenvalues may have dependent eigenvectors; a complete eigenbasis is not assumed.\"]}}}\n{\"id\":\"upper-triangular-small-root\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"eigenvalues\\\":[{\\\"imaginary\\\":0,\\\"real\\\":1},{\\\"imaginary\\\":0,\\\"real\\\":0}],\\\"eigenvectors\\\":[[{\\\"imaginary\\\":0,\\\"real\\\":1},{\\\"imaginary\\\":0,\\\"real\\\":0.7071067811865475}],[{\\\"imaginary\\\":0,\\\"real\\\":0},{\\\"imaginary\\\":0,\\\"real\\\":-0.7071067811865475}]],\\\"maximumResidual\\\":7.071067811865474e-21,\\\"method\\\":\\\"Analytic real/complex 2\u00d72 eigendecomposition\\\",\\\"notes\\\":[\\\"Repeated or defective eigenvalues may have dependent eigenvectors; a complete eigenbasis is not assumed.\\\"]}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"eigenvalues\":[{\"imaginary\":0,\"real\":1},{\"imaginary\":0,\"real\":0}],\"eigenvectors\":[[{\"imaginary\":0,\"real\":1},{\"imaginary\":0,\"real\":0.7071067811865475}],[{\"imaginary\":0,\"real\":0},{\"imaginary\":0,\"real\":-0.7071067811865475}]],\"maximumResidual\":7.071067811865474e-21,\"method\":\"Analytic real/complex 2\u00d72 eigendecomposition\",\"notes\":[\"Repeated or defective eigenvalues may have dependent eigenvectors; a complete eigenbasis is not assumed.\"]}}}\n{\"id\":\"dense-small-determinant\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"eigenvalues\\\":[{\\\"imaginary\\\":0,\\\"real\\\":1},{\\\"imaginary\\\":0,\\\"real\\\":0}],\\\"eigenvectors\\\":[[{\\\"imaginary\\\":0,\\\"real\\\":1},{\\\"imaginary\\\":0,\\\"real\\\":0.7071067811865475}],[{\\\"imaginary\\\":0,\\\"real\\\":0},{\\\"imaginary\\\":0,\\\"real\\\":-0.7071067811865475}]],\\\"maximumResidual\\\":1e-20,\\\"method\\\":\\\"Analytic real/complex 2\u00d72 eigendecomposition\\\",\\\"notes\\\":[\\\"Repeated or defective eigenvalues may have dependent eigenvectors; a complete eigenbasis is not assumed.\\\"]}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"eigenvalues\":[{\"imaginary\":0,\"real\":1},{\"imaginary\":0,\"real\":0}],\"eigenvectors\":[[{\"imaginary\":0,\"real\":1},{\"imaginary\":0,\"real\":0.7071067811865475}],[{\"imaginary\":0,\"real\":0},{\"imaginary\":0,\"real\":-0.7071067811865475}]],\"maximumResidual\":1e-20,\"method\":\"Analytic real/complex 2\u00d72 eigendecomposition\",\"notes\":[\"Repeated or defective eigenvalues may have dependent eigenvectors; a complete eigenbasis is not assumed.\"]}}}\n{\"id\":\"diagonal-extreme-range\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"eigenvalues\\\":[{\\\"imaginary\\\":0,\\\"real\\\":1e+300},{\\\"imaginary\\\":0,\\\"real\\\":0}],\\\"eigenvectors\\\":[[{\\\"imaginary\\\":0,\\\"real\\\":1},{\\\"imaginary\\\":0,\\\"real\\\":0}],[{\\\"imaginary\\\":0,\\\"real\\\":0},{\\\"imaginary\\\":0,\\\"real\\\":1}]],\\\"maximumResidual\\\":1e-100,\\\"method\\\":\\\"Analytic real/complex 2\u00d72 eigendecomposition\\\",\\\"notes\\\":[\\\"Repeated or defective eigenvalues may have dependent eigenvectors; a complete eigenbasis is not assumed.\\\"]}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"eigenvalues\":[{\"imaginary\":0,\"real\":1e+300},{\"imaginary\":0,\"real\":0}],\"eigenvectors\":[[{\"imaginary\":0,\"real\":1},{\"imaginary\":0,\"real\":0}],[{\"imaginary\":0,\"real\":0},{\"imaginary\":0,\"real\":1}]],\"maximumResidual\":1e-100,\"method\":\"Analytic real/complex 2\u00d72 eigendecomposition\",\"notes\":[\"Repeated or defective eigenvalues may have dependent eigenvectors; a complete eigenbasis is not assumed.\"]}}}\n{\"id\":\"near-repeated-row\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"eigenvalues\\\":[{\\\"imaginary\\\":0,\\\"real\\\":2},{\\\"imaginary\\\":0,\\\"real\\\":1.1102230246251568e-16}],\\\"eigenvectors\\\":[[{\\\"imaginary\\\":0,\\\"real\\\":0.7071067811865476},{\\\"imaginary\\\":0,\\\"real\\\":0.7071067811865476}],[{\\\"imaginary\\\":0,\\\"real\\\":0.7071067811865476},{\\\"imaginary\\\":0,\\\"real\\\":-0.7071067811865475}]],\\\"maximumResidual\\\":2.220446049250313e-16,\\\"method\\\":\\\"Analytic real/complex 2\u00d72 eigendecomposition\\\",\\\"notes\\\":[\\\"Repeated or defective eigenvalues may have dependent eigenvectors; a complete eigenbasis is not assumed.\\\"]}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"eigenvalues\":[{\"imaginary\":0,\"real\":2},{\"imaginary\":0,\"real\":1.1102230246251568e-16}],\"eigenvectors\":[[{\"imaginary\":0,\"real\":0.7071067811865476},{\"imaginary\":0,\"real\":0.7071067811865476}],[{\"imaginary\":0,\"real\":0.7071067811865476},{\"imaginary\":0,\"real\":-0.7071067811865475}]],\"maximumResidual\":2.220446049250313e-16,\"method\":\"Analytic real/complex 2\u00d72 eigendecomposition\",\"notes\":[\"Repeated or defective eigenvalues may have dependent eigenvectors; a complete eigenbasis is not assumed.\"]}}}\n{\"id\":\"real-irrational-pair\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"eigenvalues\\\":[{\\\"imaginary\\\":0,\\\"real\\\":5.372281323269014},{\\\"imaginary\\\":0,\\\"real\\\":-0.3722813232690143}],\\\"eigenvectors\\\":[[{\\\"imaginary\\\":0,\\\"real\\\":0.41597355791928425},{\\\"imaginary\\\":0,\\\"real\\\":-0.8245648401323937}],[{\\\"imaginary\\\":0,\\\"real\\\":0.9093767091321241},{\\\"imaginary\\\":0,\\\"real\\\":0.5657674649689922}]],\\\"maximumResidual\\\":4.163336342344337e-16,\\\"method\\\":\\\"Analytic real/complex 2\u00d72 eigendecomposition\\\",\\\"notes\\\":[\\\"Repeated or defective eigenvalues may have dependent eigenvectors; a complete eigenbasis is not assumed.\\\"]}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"eigenvalues\":[{\"imaginary\":0,\"real\":5.372281323269014},{\"imaginary\":0,\"real\":-0.3722813232690143}],\"eigenvectors\":[[{\"imaginary\":0,\"real\":0.41597355791928425},{\"imaginary\":0,\"real\":-0.8245648401323937}],[{\"imaginary\":0,\"real\":0.9093767091321241},{\"imaginary\":0,\"real\":0.5657674649689922}]],\"maximumResidual\":4.163336342344337e-16,\"method\":\"Analytic real/complex 2\u00d72 eigendecomposition\",\"notes\":[\"Repeated or defective eigenvalues may have dependent eigenvectors; a complete eigenbasis is not assumed.\"]}}}\n{\"id\":\"complex-conjugate\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"eigenvalues\\\":[{\\\"imaginary\\\":1,\\\"real\\\":0},{\\\"imaginary\\\":-1,\\\"real\\\":0}],\\\"eigenvectors\\\":[[{\\\"imaginary\\\":0,\\\"real\\\":-0.7071067811865475},{\\\"imaginary\\\":0,\\\"real\\\":-0.7071067811865475}],[{\\\"imaginary\\\":0.7071067811865475,\\\"real\\\":0},{\\\"imaginary\\\":-0.7071067811865475,\\\"real\\\":0}]],\\\"maximumResidual\\\":0,\\\"method\\\":\\\"Analytic real/complex 2\u00d72 eigendecomposition\\\",\\\"notes\\\":[\\\"Repeated or defective eigenvalues may have dependent eigenvectors; a complete eigenbasis is not assumed.\\\"]}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"eigenvalues\":[{\"imaginary\":1,\"real\":0},{\"imaginary\":-1,\"real\":0}],\"eigenvectors\":[[{\"imaginary\":0,\"real\":-0.7071067811865475},{\"imaginary\":0,\"real\":-0.7071067811865475}],[{\"imaginary\":0.7071067811865475,\"real\":0},{\"imaginary\":-0.7071067811865475,\"real\":0}]],\"maximumResidual\":0,\"method\":\"Analytic real/complex 2\u00d72 eigendecomposition\",\"notes\":[\"Repeated or defective eigenvalues may have dependent eigenvectors; a complete eigenbasis is not assumed.\"]}}}\n{\"id\":\"shifted-complex-conjugate\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"eigenvalues\\\":[{\\\"imaginary\\\":1,\\\"real\\\":1},{\\\"imaginary\\\":-1,\\\"real\\\":1}],\\\"eigenvectors\\\":[[{\\\"imaginary\\\":0,\\\"real\\\":-0.7071067811865475},{\\\"imaginary\\\":0,\\\"real\\\":-0.7071067811865475}],[{\\\"imaginary\\\":0.7071067811865475,\\\"real\\\":0},{\\\"imaginary\\\":-0.7071067811865475,\\\"real\\\":0}]],\\\"maximumResidual\\\":0,\\\"method\\\":\\\"Analytic real/complex 2\u00d72 eigendecomposition\\\",\\\"notes\\\":[\\\"Repeated or defective eigenvalues may have dependent eigenvectors; a complete eigenbasis is not assumed.\\\"]}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"eigenvalues\":[{\"imaginary\":1,\"real\":1},{\"imaginary\":-1,\"real\":1}],\"eigenvectors\":[[{\"imaginary\":0,\"real\":-0.7071067811865475},{\"imaginary\":0,\"real\":-0.7071067811865475}],[{\"imaginary\":0.7071067811865475,\"real\":0},{\"imaginary\":-0.7071067811865475,\"real\":0}]],\"maximumResidual\":0,\"method\":\"Analytic real/complex 2\u00d72 eigendecomposition\",\"notes\":[\"Repeated or defective eigenvalues may have dependent eigenvectors; a complete eigenbasis is not assumed.\"]}}}\n{\"id\":\"tiny-complex-conjugate\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"eigenvalues\\\":[{\\\"imaginary\\\":1e-300,\\\"real\\\":1e-300},{\\\"imaginary\\\":-1e-300,\\\"real\\\":1e-300}],\\\"eigenvectors\\\":[[{\\\"imaginary\\\":0,\\\"real\\\":-0.7071067811865475},{\\\"imaginary\\\":0,\\\"real\\\":-0.7071067811865475}],[{\\\"imaginary\\\":0.7071067811865475,\\\"real\\\":0},{\\\"imaginary\\\":-0.7071067811865475,\\\"real\\\":0}]],\\\"maximumResidual\\\":0,\\\"method\\\":\\\"Analytic real/complex 2\u00d72 eigendecomposition\\\",\\\"notes\\\":[\\\"Repeated or defective eigenvalues may have dependent eigenvectors; a complete eigenbasis is not assumed.\\\"]}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"eigenvalues\":[{\"imaginary\":1e-300,\"real\":1e-300},{\"imaginary\":-1e-300,\"real\":1e-300}],\"eigenvectors\":[[{\"imaginary\":0,\"real\":-0.7071067811865475},{\"imaginary\":0,\"real\":-0.7071067811865475}],[{\"imaginary\":0.7071067811865475,\"real\":0},{\"imaginary\":-0.7071067811865475,\"real\":0}]],\"maximumResidual\":0,\"method\":\"Analytic real/complex 2\u00d72 eigendecomposition\",\"notes\":[\"Repeated or defective eigenvalues may have dependent eigenvectors; a complete eigenbasis is not assumed.\"]}}}\n{\"id\":\"large-complex-conjugate\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"eigenvalues\\\":[{\\\"imaginary\\\":1e+308,\\\"real\\\":1e+308},{\\\"imaginary\\\":-1e+308,\\\"real\\\":1e+308}],\\\"eigenvectors\\\":[[{\\\"imaginary\\\":0,\\\"real\\\":-0.7071067811865475},{\\\"imaginary\\\":0,\\\"real\\\":-0.7071067811865475}],[{\\\"imaginary\\\":0.7071067811865475,\\\"real\\\":0},{\\\"imaginary\\\":-0.7071067811865475,\\\"real\\\":0}]],\\\"maximumResidual\\\":0,\\\"method\\\":\\\"Analytic real/complex 2\u00d72 eigendecomposition\\\",\\\"notes\\\":[\\\"Repeated or defective eigenvalues may have dependent eigenvectors; a complete eigenbasis is not assumed.\\\"]}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"eigenvalues\":[{\"imaginary\":1e+308,\"real\":1e+308},{\"imaginary\":-1e+308,\"real\":1e+308}],\"eigenvectors\":[[{\"imaginary\":0,\"real\":-0.7071067811865475},{\"imaginary\":0,\"real\":-0.7071067811865475}],[{\"imaginary\":0.7071067811865475,\"real\":0},{\"imaginary\":-0.7071067811865475,\"real\":0}]],\"maximumResidual\":0,\"method\":\"Analytic real/complex 2\u00d72 eigendecomposition\",\"notes\":[\"Repeated or defective eigenvalues may have dependent eigenvectors; a complete eigenbasis is not assumed.\"]}}}\n{\"id\":\"minimum-subnormal-pair\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"eigenvalues\\\":[{\\\"imaginary\\\":0,\\\"real\\\":5e-324},{\\\"imaginary\\\":0,\\\"real\\\":-5e-324}],\\\"eigenvectors\\\":[[{\\\"imaginary\\\":0,\\\"real\\\":0.7071067811865475},{\\\"imaginary\\\":0,\\\"real\\\":0.7071067811865475}],[{\\\"imaginary\\\":0,\\\"real\\\":0.7071067811865475},{\\\"imaginary\\\":0,\\\"real\\\":-0.7071067811865475}]],\\\"maximumResidual\\\":0,\\\"method\\\":\\\"Analytic real/complex 2\u00d72 eigendecomposition\\\",\\\"notes\\\":[\\\"Repeated or defective eigenvalues may have dependent eigenvectors; a complete eigenbasis is not assumed.\\\"]}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"eigenvalues\":[{\"imaginary\":0,\"real\":5e-324},{\"imaginary\":0,\"real\":-5e-324}],\"eigenvectors\":[[{\"imaginary\":0,\"real\":0.7071067811865475},{\"imaginary\":0,\"real\":0.7071067811865475}],[{\"imaginary\":0,\"real\":0.7071067811865475},{\"imaginary\":0,\"real\":-0.7071067811865475}]],\"maximumResidual\":0,\"method\":\"Analytic real/complex 2\u00d72 eigendecomposition\",\"notes\":[\"Repeated or defective eigenvalues may have dependent eigenvectors; a complete eigenbasis is not assumed.\"]}}}\n{\"id\":\"large-real-irrational-pair\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"eigenvalues\\\":[{\\\"imaginary\\\":0,\\\"real\\\":1.0049875621120889e+308},{\\\"imaginary\\\":0,\\\"real\\\":-1.0049875621120889e+308}],\\\"eigenvectors\\\":[[{\\\"imaginary\\\":0,\\\"real\\\":0.9987585269247992},{\\\"imaginary\\\":0,\\\"real\\\":0.04981370188015976}],[{\\\"imaginary\\\":0,\\\"real\\\":0.049813701880159},{\\\"imaginary\\\":0,\\\"real\\\":-0.9987585269247992}]],\\\"maximumResidual\\\":1.5405392389221119e+293,\\\"method\\\":\\\"Analytic real/complex 2\u00d72 eigendecomposition\\\",\\\"notes\\\":[\\\"Repeated or defective eigenvalues may have dependent eigenvectors; a complete eigenbasis is not assumed.\\\"]}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"eigenvalues\":[{\"imaginary\":0,\"real\":1.0049875621120889e+308},{\"imaginary\":0,\"real\":-1.0049875621120889e+308}],\"eigenvectors\":[[{\"imaginary\":0,\"real\":0.9987585269247992},{\"imaginary\":0,\"real\":0.04981370188015976}],[{\"imaginary\":0,\"real\":0.049813701880159},{\"imaginary\":0,\"real\":-0.9987585269247992}]],\"maximumResidual\":1.5405392389221119e+293,\"method\":\"Analytic real/complex 2\u00d72 eigendecomposition\",\"notes\":[\"Repeated or defective eigenvalues may have dependent eigenvectors; a complete eigenbasis is not assumed.\"]}}}\n{\"id\":\"defective-repeated-root\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"eigenvalues\\\":[{\\\"imaginary\\\":0,\\\"real\\\":1},{\\\"imaginary\\\":0,\\\"real\\\":1}],\\\"eigenvectors\\\":[[{\\\"imaginary\\\":0,\\\"real\\\":1},{\\\"imaginary\\\":0,\\\"real\\\":1}],[{\\\"imaginary\\\":0,\\\"real\\\":0},{\\\"imaginary\\\":0,\\\"real\\\":0}]],\\\"maximumResidual\\\":0,\\\"method\\\":\\\"Analytic real/complex 2\u00d72 eigendecomposition\\\",\\\"notes\\\":[\\\"Repeated or defective eigenvalues may have dependent eigenvectors; a complete eigenbasis is not assumed.\\\"]}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"eigenvalues\":[{\"imaginary\":0,\"real\":1},{\"imaginary\":0,\"real\":1}],\"eigenvectors\":[[{\"imaginary\":0,\"real\":1},{\"imaginary\":0,\"real\":1}],[{\"imaginary\":0,\"real\":0},{\"imaginary\":0,\"real\":0}]],\"maximumResidual\":0,\"method\":\"Analytic real/complex 2\u00d72 eigendecomposition\",\"notes\":[\"Repeated or defective eigenvalues may have dependent eigenvectors; a complete eigenbasis is not assumed.\"]}}}\n{\"id\":\"zero-matrix\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"eigenvalues\\\":[{\\\"imaginary\\\":0,\\\"real\\\":0},{\\\"imaginary\\\":0,\\\"real\\\":0}],\\\"eigenvectors\\\":[[{\\\"imaginary\\\":0,\\\"real\\\":1},{\\\"imaginary\\\":0,\\\"real\\\":0}],[{\\\"imaginary\\\":0,\\\"real\\\":0},{\\\"imaginary\\\":0,\\\"real\\\":1}]],\\\"maximumResidual\\\":0,\\\"method\\\":\\\"Analytic 2\u00d72 eigendecomposition\\\",\\\"notes\\\":[\\\"Repeated or defective eigenvalues may have dependent eigenvectors; a complete eigenbasis is not assumed.\\\"]}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"eigenvalues\":[{\"imaginary\":0,\"real\":0},{\"imaginary\":0,\"real\":0}],\"eigenvectors\":[[{\"imaginary\":0,\"real\":1},{\"imaginary\":0,\"real\":0}],[{\"imaginary\":0,\"real\":0},{\"imaginary\":0,\"real\":1}]],\"maximumResidual\":0,\"method\":\"Analytic 2\u00d72 eigendecomposition\",\"notes\":[\"Repeated or defective eigenvalues may have dependent eigenvectors; a complete eigenbasis is not assumed.\"]}}}\n{\"id\":\"repeated-diagonal-root\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"eigenvalues\\\":[{\\\"imaginary\\\":0,\\\"real\\\":3},{\\\"imaginary\\\":0,\\\"real\\\":3}],\\\"eigenvectors\\\":[[{\\\"imaginary\\\":0,\\\"real\\\":1},{\\\"imaginary\\\":0,\\\"real\\\":0}],[{\\\"imaginary\\\":0,\\\"real\\\":0},{\\\"imaginary\\\":0,\\\"real\\\":1}]],\\\"maximumResidual\\\":0,\\\"method\\\":\\\"Analytic real/complex 2\u00d72 eigendecomposition\\\",\\\"notes\\\":[\\\"Repeated or defective eigenvalues may have dependent eigenvectors; a complete eigenbasis is not assumed.\\\"]}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"eigenvalues\":[{\"imaginary\":0,\"real\":3},{\"imaginary\":0,\"real\":3}],\"eigenvectors\":[[{\"imaginary\":0,\"real\":1},{\"imaginary\":0,\"real\":0}],[{\"imaginary\":0,\"real\":0},{\"imaginary\":0,\"real\":1}]],\"maximumResidual\":0,\"method\":\"Analytic real/complex 2\u00d72 eigendecomposition\",\"notes\":[\"Repeated or defective eigenvalues may have dependent eigenvectors; a complete eigenbasis is not assumed.\"]}}}\n{\"id\":\"rank-one-exact-zero\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"eigenvalues\\\":[{\\\"imaginary\\\":0,\\\"real\\\":5},{\\\"imaginary\\\":0,\\\"real\\\":0}],\\\"eigenvectors\\\":[[{\\\"imaginary\\\":0,\\\"real\\\":0.4472135954999579},{\\\"imaginary\\\":0,\\\"real\\\":0.8944271909999159}],[{\\\"imaginary\\\":0,\\\"real\\\":0.8944271909999159},{\\\"imaginary\\\":0,\\\"real\\\":-0.4472135954999579}]],\\\"maximumResidual\\\":0,\\\"method\\\":\\\"Analytic real/complex 2\u00d72 eigendecomposition\\\",\\\"notes\\\":[\\\"Repeated or defective eigenvalues may have dependent eigenvectors; a complete eigenbasis is not assumed.\\\"]}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"eigenvalues\":[{\"imaginary\":0,\"real\":5},{\"imaginary\":0,\"real\":0}],\"eigenvectors\":[[{\"imaginary\":0,\"real\":0.4472135954999579},{\"imaginary\":0,\"real\":0.8944271909999159}],[{\"imaginary\":0,\"real\":0.8944271909999159},{\"imaginary\":0,\"real\":-0.4472135954999579}]],\"maximumResidual\":0,\"method\":\"Analytic real/complex 2\u00d72 eigendecomposition\",\"notes\":[\"Repeated or defective eigenvalues may have dependent eigenvectors; a complete eigenbasis is not assumed.\"]}}}\n{\"id\":\"near-defective-real\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"eigenvalues\\\":[{\\\"imaginary\\\":0,\\\"real\\\":1},{\\\"imaginary\\\":0,\\\"real\\\":1}],\\\"eigenvectors\\\":[[{\\\"imaginary\\\":0,\\\"real\\\":1},{\\\"imaginary\\\":0,\\\"real\\\":1}],[{\\\"imaginary\\\":0,\\\"real\\\":0},{\\\"imaginary\\\":0,\\\"real\\\":0}]],\\\"maximumResidual\\\":1e-300,\\\"method\\\":\\\"Analytic real/complex 2\u00d72 eigendecomposition\\\",\\\"notes\\\":[\\\"Repeated or defective eigenvalues may have dependent eigenvectors; a complete eigenbasis is not assumed.\\\"]}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"eigenvalues\":[{\"imaginary\":0,\"real\":1},{\"imaginary\":0,\"real\":1}],\"eigenvectors\":[[{\"imaginary\":0,\"real\":1},{\"imaginary\":0,\"real\":1}],[{\"imaginary\":0,\"real\":0},{\"imaginary\":0,\"real\":0}]],\"maximumResidual\":1e-300,\"method\":\"Analytic real/complex 2\u00d72 eigendecomposition\",\"notes\":[\"Repeated or defective eigenvalues may have dependent eigenvectors; a complete eigenbasis is not assumed.\"]}}}\n{\"id\":\"true-eigenvalue-overflow\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"operation_error\\\",\\\"message\\\":\\\"The computation produced a non-finite result.\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"operation_error\",\"message\":\"The computation produced a non-finite result.\"}}}}\n{\"id\":\"unrepresentable-normalized-component\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"eigenvalues\\\":[{\\\"imaginary\\\":0,\\\"real\\\":1e+300},{\\\"imaginary\\\":0,\\\"real\\\":0}],\\\"eigenvectors\\\":[[{\\\"imaginary\\\":0,\\\"real\\\":1},{\\\"imaginary\\\":0,\\\"real\\\":0}],[{\\\"imaginary\\\":0,\\\"real\\\":0},{\\\"imaginary\\\":0,\\\"real\\\":1}]],\\\"maximumResidual\\\":1e-100,\\\"method\\\":\\\"Analytic real/complex 2\u00d72 eigendecomposition\\\",\\\"notes\\\":[\\\"Repeated or defective eigenvalues may have dependent eigenvectors; a complete eigenbasis is not assumed.\\\"]}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"eigenvalues\":[{\"imaginary\":0,\"real\":1e+300},{\"imaginary\":0,\"real\":0}],\"eigenvectors\":[[{\"imaginary\":0,\"real\":1},{\"imaginary\":0,\"real\":0}],[{\"imaginary\":0,\"real\":0},{\"imaginary\":0,\"real\":1}]],\"maximumResidual\":1e-100,\"method\":\"Analytic real/complex 2\u00d72 eigendecomposition\",\"notes\":[\"Repeated or defective eigenvalues may have dependent eigenvectors; a complete eigenbasis is not assumed.\"]}}}\n",
+      "stderr": "",
+      "finishedAt": "2026-12-31T03:13:46.277841+00:00",
+      "elapsedMilliseconds": 17.73301499633817
+    }
+  },
+  "verificationIssues": [],
+  "results": [
+    {
+      "id": "diagonal-small-root",
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "eigen",
+          "values": [
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              1e-20
+            ]
+          ]
+        }
+      },
+      "CLI": {
+        "passed": false,
+        "issues": [
+          "A root differs from its independent correctly rounded reference (0 ULP tolerance)"
+        ],
+        "observations": {
+          "maximumResidualReference": "9.99999999999999945153271454209571651729503702787392447107715776066783064379706047475337982177734375E-21",
+          "maximumRelativeResidual": "9.99999999999999945153271454209571651729503702787392447107715776066783064379706047475337982177734375E-21",
+          "maximumVectorNormSquaredError": "0"
+        },
+        "reply": {
+          "ok": true,
+          "result": {
+            "eigenvalues": [
+              {
+                "imaginary": 0,
+                "real": 1
+              },
+              {
+                "imaginary": 0,
+                "real": 0
+              }
+            ],
+            "eigenvectors": [
+              [
+                {
+                  "imaginary": 0,
+                  "real": 1
+                },
+                {
+                  "imaginary": 0,
+                  "real": 0
+                }
+              ],
+              [
+                {
+                  "imaginary": 0,
+                  "real": 0
+                },
+                {
+                  "imaginary": 0,
+                  "real": 1
+                }
+              ]
+            ],
+            "maximumResidual": 1e-20,
+            "method": "Analytic real/complex 2\u00d72 eigendecomposition",
+            "notes": [
+              "Repeated or defective eigenvalues may have dependent eigenvectors; a complete eigenbasis is not assumed."
+            ]
+          }
+        }
+      },
+      "MCP": {
+        "passed": false,
+        "issues": [
+          "A root differs from its independent correctly rounded reference (0 ULP tolerance)"
+        ],
+        "observations": {
+          "maximumResidualReference": "9.99999999999999945153271454209571651729503702787392447107715776066783064379706047475337982177734375E-21",
+          "maximumRelativeResidual": "9.99999999999999945153271454209571651729503702787392447107715776066783064379706047475337982177734375E-21",
+          "maximumVectorNormSquaredError": "0"
+        },
+        "reply": {
+          "id": "diagonal-small-root",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"eigenvalues\":[{\"imaginary\":0,\"real\":1},{\"imaginary\":0,\"real\":0}],\"eigenvectors\":[[{\"imaginary\":0,\"real\":1},{\"imaginary\":0,\"real\":0}],[{\"imaginary\":0,\"real\":0},{\"imaginary\":0,\"real\":1}]],\"maximumResidual\":1e-20,\"method\":\"Analytic real/complex 2\u00d72 eigendecomposition\",\"notes\":[\"Repeated or defective eigenvalues may have dependent eigenvectors; a complete eigenbasis is not assumed.\"]}",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "eigenvalues": [
+                {
+                  "imaginary": 0,
+                  "real": 1
+                },
+                {
+                  "imaginary": 0,
+                  "real": 0
+                }
+              ],
+              "eigenvectors": [
+                [
+                  {
+                    "imaginary": 0,
+                    "real": 1
+                  },
+                  {
+                    "imaginary": 0,
+                    "real": 0
+                  }
+                ],
+                [
+                  {
+                    "imaginary": 0,
+                    "real": 0
+                  },
+                  {
+                    "imaginary": 0,
+                    "real": 1
+                  }
+                ]
+              ],
+              "maximumResidual": 1e-20,
+              "method": "Analytic real/complex 2\u00d72 eigendecomposition",
+              "notes": [
+                "Repeated or defective eigenvalues may have dependent eigenvectors; a complete eigenbasis is not assumed."
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "diagonal-extreme-range",
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "eigen",
+          "values": [
+            [
+              1e+300,
+              0
+            ],
+            [
+              0,
+              1e-100
+            ]
+          ]
+        }
+      },
+      "CLI": {
+        "passed": false,
+        "issues": [
+          "A root differs from its independent correctly rounded reference (0 ULP tolerance)"
+        ],
+        "observations": {
+          "maximumResidualReference": "1.00000000000000001999189980260288361964776078853415942018260300593659569925554346761767628861329298958274607481091185079852827053974965402226843604196126360835628314127871794272492894246908066589163059300043457860230145025079449986855914338755579873208034769049845635890960693359375E-100",
+          "maximumRelativeResidual": "9.999999999999999674871395473984650780232354821866694084813872635473282203351280103661665633381180113289100766871519022082373944063371940051996030523009439182268207739239297560803538155434485588828522352273151871745325459472492270954917985419192115889616292688285263121460887889189920159933579480894589576958444888907630625936659448071509182948478018214656698923268485023065938152744593181791960547741832564371872211454807020127780158232051939194441296923587888754107545088878329053085134086714200188332578244948445695740506220107009708293418438257333317873933577514412088024239678693186254628072787644600820321567727087471030497496270804276905379741313169477613009357271263938651796665910964021986218098715188790463036393500525207679342821845559208358379350144519683412036517172575348263303645427573569262506776896479465324879927382753623134432581598364894263502318631379370853868613291880810611536042531650692524590081576653749450706170282878533983079639614722533036716539924734664206806137049969879699718623098485038884242110636510427075057902159776173904434659557005288897267268397019720297956478234349087176607136361836746223859001480337767369269841015531362842840339907333120842262200717490602437991920744369395074324034269961586432942092290678496180634146975583395870582930239970523141725529981614760190020497984641230120985295625163789920369047693425588615858272781107831964544050249984210019533298602799908536782833463297507266620777526100713213369023085016651210426861270266075449608764726337149836396411036133109870559680391025343717138958666475805233039448515879936610158964921519027465529474838197401262857185643849823797708660339824383949118228352938313233322430848032039443045519348542080538083296747498478117558220821809062602035539405375305825994460923201199768087113820151989089220012883796948381574234977169030824595090063675115051499078296341640912473838417910207227901231073094196672698212297002258899495741557114199036433704351747533201886675147808346962263814753832265315627853357738025386301463855799809713288714342689351893506122861759620470756454660264597754569668285941848515970845771914309808166940250168786620611056426216130728048155013724138268115016313452957593147803736438876851121920436744181259945491022186475608110218478574675226490296439340913585285815078552382610229336658700872364606253183001880548940077064081619899346989634707368904323131463452108833341015124370625851988381507418966809287512103860090724462890993405326940667063823700402750715675537347525524812E-401",
+          "maximumVectorNormSquaredError": "0"
+        },
+        "reply": {
+          "ok": true,
+          "result": {
+            "eigenvalues": [
+              {
+                "imaginary": 0,
+                "real": 1e+300
+              },
+              {
+                "imaginary": 0,
+                "real": 0
+              }
+            ],
+            "eigenvectors": [
+              [
+                {
+                  "imaginary": 0,
+                  "real": 1
+                },
+                {
+                  "imaginary": 0,
+                  "real": 0
+                }
+              ],
+              [
+                {
+                  "imaginary": 0,
+                  "real": 0
+                },
+                {
+                  "imaginary": 0,
+                  "real": 1
+                }
+              ]
+            ],
+            "maximumResidual": 1e-100,
+            "method": "Analytic real/complex 2\u00d72 eigendecomposition",
+            "notes": [
+              "Repeated or defective eigenvalues may have dependent eigenvectors; a complete eigenbasis is not assumed."
+            ]
+          }
+        }
+      },
+      "MCP": {
+        "passed": false,
+        "issues": [
+          "A root differs from its independent correctly rounded reference (0 ULP tolerance)"
+        ],
+        "observations": {
+          "maximumResidualReference": "1.00000000000000001999189980260288361964776078853415942018260300593659569925554346761767628861329298958274607481091185079852827053974965402226843604196126360835628314127871794272492894246908066589163059300043457860230145025079449986855914338755579873208034769049845635890960693359375E-100",
+          "maximumRelativeResidual": "9.999999999999999674871395473984650780232354821866694084813872635473282203351280103661665633381180113289100766871519022082373944063371940051996030523009439182268207739239297560803538155434485588828522352273151871745325459472492270954917985419192115889616292688285263121460887889189920159933579480894589576958444888907630625936659448071509182948478018214656698923268485023065938152744593181791960547741832564371872211454807020127780158232051939194441296923587888754107545088878329053085134086714200188332578244948445695740506220107009708293418438257333317873933577514412088024239678693186254628072787644600820321567727087471030497496270804276905379741313169477613009357271263938651796665910964021986218098715188790463036393500525207679342821845559208358379350144519683412036517172575348263303645427573569262506776896479465324879927382753623134432581598364894263502318631379370853868613291880810611536042531650692524590081576653749450706170282878533983079639614722533036716539924734664206806137049969879699718623098485038884242110636510427075057902159776173904434659557005288897267268397019720297956478234349087176607136361836746223859001480337767369269841015531362842840339907333120842262200717490602437991920744369395074324034269961586432942092290678496180634146975583395870582930239970523141725529981614760190020497984641230120985295625163789920369047693425588615858272781107831964544050249984210019533298602799908536782833463297507266620777526100713213369023085016651210426861270266075449608764726337149836396411036133109870559680391025343717138958666475805233039448515879936610158964921519027465529474838197401262857185643849823797708660339824383949118228352938313233322430848032039443045519348542080538083296747498478117558220821809062602035539405375305825994460923201199768087113820151989089220012883796948381574234977169030824595090063675115051499078296341640912473838417910207227901231073094196672698212297002258899495741557114199036433704351747533201886675147808346962263814753832265315627853357738025386301463855799809713288714342689351893506122861759620470756454660264597754569668285941848515970845771914309808166940250168786620611056426216130728048155013724138268115016313452957593147803736438876851121920436744181259945491022186475608110218478574675226490296439340913585285815078552382610229336658700872364606253183001880548940077064081619899346989634707368904323131463452108833341015124370625851988381507418966809287512103860090724462890993405326940667063823700402750715675537347525524812E-401",
+          "maximumVectorNormSquaredError": "0"
+        },
+        "reply": {
+          "id": "diagonal-extreme-range",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"eigenvalues\":[{\"imaginary\":0,\"real\":1e+300},{\"imaginary\":0,\"real\":0}],\"eigenvectors\":[[{\"imaginary\":0,\"real\":1},{\"imaginary\":0,\"real\":0}],[{\"imaginary\":0,\"real\":0},{\"imaginary\":0,\"real\":1}]],\"maximumResidual\":1e-100,\"method\":\"Analytic real/complex 2\u00d72 eigendecomposition\",\"notes\":[\"Repeated or defective eigenvalues may have dependent eigenvectors; a complete eigenbasis is not assumed.\"]}",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "eigenvalues": [
+                {
+                  "imaginary": 0,
+                  "real": 1e+300
+                },
+                {
+                  "imaginary": 0,
+                  "real": 0
+                }
+              ],
+              "eigenvectors": [
+                [
+                  {
+                    "imaginary": 0,
+                    "real": 1
+                  },
+                  {
+                    "imaginary": 0,
+                    "real": 0
+                  }
+                ],
+                [
+                  {
+                    "imaginary": 0,
+                    "real": 0
+                  },
+                  {
+                    "imaginary": 0,
+                    "real": 1
+                  }
+                ]
+              ],
+              "maximumResidual": 1e-100,
+              "method": "Analytic real/complex 2\u00d72 eigendecomposition",
+              "notes": [
+                "Repeated or defective eigenvalues may have dependent eigenvectors; a complete eigenbasis is not assumed."
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "upper-triangular-small-root",
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "eigen",
+          "values": [
+            [
+              1,
+              1
+            ],
+            [
+              0,
+              1e-20
+            ]
+          ]
+        }
+      },
+      "CLI": {
+        "passed": false,
+        "issues": [
+          "A root differs from its independent correctly rounded reference (0 ULP tolerance)"
+        ],
+        "observations": {
+          "maximumResidualReference": "7.07106781186547422932514786227561299311513937797686052032897400172433166483436107737232618991308621828737108507001440926842406042851507663726806640625E-21",
+          "maximumRelativeResidual": "4.999999999999999725766357271047858258647518513936962235538578880333915321898530237376689910888671875E-21",
+          "maximumVectorNormSquaredError": "1.77302318583516544658051848496796891115778347855491681173134566051885485649108886718750E-16"
+        },
+        "reply": {
+          "ok": true,
+          "result": {
+            "eigenvalues": [
+              {
+                "imaginary": 0,
+                "real": 1
+              },
+              {
+                "imaginary": 0,
+                "real": 0
+              }
+            ],
+            "eigenvectors": [
+              [
+                {
+                  "imaginary": 0,
+                  "real": 1
+                },
+                {
+                  "imaginary": 0,
+                  "real": 0.7071067811865475
+                }
+              ],
+              [
+                {
+                  "imaginary": 0,
+                  "real": 0
+                },
+                {
+                  "imaginary": 0,
+                  "real": -0.7071067811865475
+                }
+              ]
+            ],
+            "maximumResidual": 7.071067811865474e-21,
+            "method": "Analytic real/complex 2\u00d72 eigendecomposition",
+            "notes": [
+              "Repeated or defective eigenvalues may have dependent eigenvectors; a complete eigenbasis is not assumed."
+            ]
+          }
+        }
+      },
+      "MCP": {
+        "passed": false,
+        "issues": [
+          "A root differs from its independent correctly rounded reference (0 ULP tolerance)"
+        ],
+        "observations": {
+          "maximumResidualReference": "7.07106781186547422932514786227561299311513937797686052032897400172433166483436107737232618991308621828737108507001440926842406042851507663726806640625E-21",
+          "maximumRelativeResidual": "4.999999999999999725766357271047858258647518513936962235538578880333915321898530237376689910888671875E-21",
+          "maximumVectorNormSquaredError": "1.77302318583516544658051848496796891115778347855491681173134566051885485649108886718750E-16"
+        },
+        "reply": {
+          "id": "upper-triangular-small-root",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"eigenvalues\":[{\"imaginary\":0,\"real\":1},{\"imaginary\":0,\"real\":0}],\"eigenvectors\":[[{\"imaginary\":0,\"real\":1},{\"imaginary\":0,\"real\":0.7071067811865475}],[{\"imaginary\":0,\"real\":0},{\"imaginary\":0,\"real\":-0.7071067811865475}]],\"maximumResidual\":7.071067811865474e-21,\"method\":\"Analytic real/complex 2\u00d72 eigendecomposition\",\"notes\":[\"Repeated or defective eigenvalues may have dependent eigenvectors; a complete eigenbasis is not assumed.\"]}",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "eigenvalues": [
+                {
+                  "imaginary": 0,
+                  "real": 1
+                },
+                {
+                  "imaginary": 0,
+                  "real": 0
+                }
+              ],
+              "eigenvectors": [
+                [
+                  {
+                    "imaginary": 0,
+                    "real": 1
+                  },
+                  {
+                    "imaginary": 0,
+                    "real": 0.7071067811865475
+                  }
+                ],
+                [
+                  {
+                    "imaginary": 0,
+                    "real": 0
+                  },
+                  {
+                    "imaginary": 0,
+                    "real": -0.7071067811865475
+                  }
+                ]
+              ],
+              "maximumResidual": 7.071067811865474e-21,
+              "method": "Analytic real/complex 2\u00d72 eigendecomposition",
+              "notes": [
+                "Repeated or defective eigenvalues may have dependent eigenvectors; a complete eigenbasis is not assumed."
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "lower-triangular-small-root",
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "eigen",
+          "values": [
+            [
+              1e-20,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        }
+      },
+      "CLI": {
+        "passed": false,
+        "issues": [
+          "A root differs from its independent correctly rounded reference (0 ULP tolerance)"
+        ],
+        "observations": {
+          "maximumResidualReference": "7.07106781186547422932514786227561299311513937797686052032897400172433166483436107737232618991308621828737108507001440926842406042851507663726806640625E-21",
+          "maximumRelativeResidual": "4.999999999999999725766357271047858258647518513936962235538578880333915321898530237376689910888671875E-21",
+          "maximumVectorNormSquaredError": "1.77302318583516544658051848496796891115778347855491681173134566051885485649108886718750E-16"
+        },
+        "reply": {
+          "ok": true,
+          "result": {
+            "eigenvalues": [
+              {
+                "imaginary": 0,
+                "real": 1
+              },
+              {
+                "imaginary": 0,
+                "real": 0
+              }
+            ],
+            "eigenvectors": [
+              [
+                {
+                  "imaginary": 0,
+                  "real": 0
+                },
+                {
+                  "imaginary": 0,
+                  "real": -0.7071067811865475
+                }
+              ],
+              [
+                {
+                  "imaginary": 0,
+                  "real": 1
+                },
+                {
+                  "imaginary": 0,
+                  "real": 0.7071067811865475
+                }
+              ]
+            ],
+            "maximumResidual": 7.071067811865474e-21,
+            "method": "Analytic real/complex 2\u00d72 eigendecomposition",
+            "notes": [
+              "Repeated or defective eigenvalues may have dependent eigenvectors; a complete eigenbasis is not assumed."
+            ]
+          }
+        }
+      },
+      "MCP": {
+        "passed": false,
+        "issues": [
+          "A root differs from its independent correctly rounded reference (0 ULP tolerance)"
+        ],
+        "observations": {
+          "maximumResidualReference": "7.07106781186547422932514786227561299311513937797686052032897400172433166483436107737232618991308621828737108507001440926842406042851507663726806640625E-21",
+          "maximumRelativeResidual": "4.999999999999999725766357271047858258647518513936962235538578880333915321898530237376689910888671875E-21",
+          "maximumVectorNormSquaredError": "1.77302318583516544658051848496796891115778347855491681173134566051885485649108886718750E-16"
+        },
+        "reply": {
+          "id": "lower-triangular-small-root",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"eigenvalues\":[{\"imaginary\":0,\"real\":1},{\"imaginary\":0,\"real\":0}],\"eigenvectors\":[[{\"imaginary\":0,\"real\":0},{\"imaginary\":0,\"real\":-0.7071067811865475}],[{\"imaginary\":0,\"real\":1},{\"imaginary\":0,\"real\":0.7071067811865475}]],\"maximumResidual\":7.071067811865474e-21,\"method\":\"Analytic real/complex 2\u00d72 eigendecomposition\",\"notes\":[\"Repeated or defective eigenvalues may have dependent eigenvectors; a complete eigenbasis is not assumed.\"]}",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "eigenvalues": [
+                {
+                  "imaginary": 0,
+                  "real": 1
+                },
+                {
+                  "imaginary": 0,
+                  "real": 0
+                }
+              ],
+              "eigenvectors": [
+                [
+                  {
+                    "imaginary": 0,
+                    "real": 0
+                  },
+                  {
+                    "imaginary": 0,
+                    "real": -0.7071067811865475
+                  }
+                ],
+                [
+                  {
+                    "imaginary": 0,
+                    "real": 1
+                  },
+                  {
+                    "imaginary": 0,
+                    "real": 0.7071067811865475
+                  }
+                ]
+              ],
+              "maximumResidual": 7.071067811865474e-21,
+              "method": "Analytic real/complex 2\u00d72 eigendecomposition",
+              "notes": [
+                "Repeated or defective eigenvalues may have dependent eigenvectors; a complete eigenbasis is not assumed."
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "dense-small-determinant",
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "eigen",
+          "values": [
+            [
+              1,
+              1
+            ],
+            [
+              1e-20,
+              2e-20
+            ]
+          ]
+        }
+      },
+      "CLI": {
+        "passed": false,
+        "issues": [
+          "A root differs from its independent correctly rounded reference (0 ULP tolerance)"
+        ],
+        "observations": {
+          "maximumResidualReference": "9.99999999999999945153271454209571651729503702787392447107715776066783064379706047475337982177734375E-21",
+          "maximumRelativeResidual": "4.999999999999999725766357271047858258647518513936962235538578880333915321898530237376689910888671875E-21",
+          "maximumVectorNormSquaredError": "1.77302318583516544658051848496796891115778347855491681173134566051885485649108886718750E-16"
+        },
+        "reply": {
+          "ok": true,
+          "result": {
+            "eigenvalues": [
+              {
+                "imaginary": 0,
+                "real": 1
+              },
+              {
+                "imaginary": 0,
+                "real": 0
+              }
+            ],
+            "eigenvectors": [
+              [
+                {
+                  "imaginary": 0,
+                  "real": 1
+                },
+                {
+                  "imaginary": 0,
+                  "real": 0.7071067811865475
+                }
+              ],
+              [
+                {
+                  "imaginary": 0,
+                  "real": 0
+                },
+                {
+                  "imaginary": 0,
+                  "real": -0.7071067811865475
+                }
+              ]
+            ],
+            "maximumResidual": 1e-20,
+            "method": "Analytic real/complex 2\u00d72 eigendecomposition",
+            "notes": [
+              "Repeated or defective eigenvalues may have dependent eigenvectors; a complete eigenbasis is not assumed."
+            ]
+          }
+        }
+      },
+      "MCP": {
+        "passed": false,
+        "issues": [
+          "A root differs from its independent correctly rounded reference (0 ULP tolerance)"
+        ],
+        "observations": {
+          "maximumResidualReference": "9.99999999999999945153271454209571651729503702787392447107715776066783064379706047475337982177734375E-21",
+          "maximumRelativeResidual": "4.999999999999999725766357271047858258647518513936962235538578880333915321898530237376689910888671875E-21",
+          "maximumVectorNormSquaredError": "1.77302318583516544658051848496796891115778347855491681173134566051885485649108886718750E-16"
+        },
+        "reply": {
+          "id": "dense-small-determinant",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"eigenvalues\":[{\"imaginary\":0,\"real\":1},{\"imaginary\":0,\"real\":0}],\"eigenvectors\":[[{\"imaginary\":0,\"real\":1},{\"imaginary\":0,\"real\":0.7071067811865475}],[{\"imaginary\":0,\"real\":0},{\"imaginary\":0,\"real\":-0.7071067811865475}]],\"maximumResidual\":1e-20,\"method\":\"Analytic real/complex 2\u00d72 eigendecomposition\",\"notes\":[\"Repeated or defective eigenvalues may have dependent eigenvectors; a complete eigenbasis is not assumed.\"]}",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "eigenvalues": [
+                {
+                  "imaginary": 0,
+                  "real": 1
+                },
+                {
+                  "imaginary": 0,
+                  "real": 0
+                }
+              ],
+              "eigenvectors": [
+                [
+                  {
+                    "imaginary": 0,
+                    "real": 1
+                  },
+                  {
+                    "imaginary": 0,
+                    "real": 0.7071067811865475
+                  }
+                ],
+                [
+                  {
+                    "imaginary": 0,
+                    "real": 0
+                  },
+                  {
+                    "imaginary": 0,
+                    "real": -0.7071067811865475
+                  }
+                ]
+              ],
+              "maximumResidual": 1e-20,
+              "method": "Analytic real/complex 2\u00d72 eigendecomposition",
+              "notes": [
+                "Repeated or defective eigenvalues may have dependent eigenvectors; a complete eigenbasis is not assumed."
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "near-repeated-row",
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "eigen",
+          "values": [
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              1.0000000000000002
+            ]
+          ]
+        }
+      },
+      "CLI": {
+        "passed": false,
+        "issues": [
+          "A root differs from its independent correctly rounded reference (0 ULP tolerance)",
+          "Reported residual differs from the independently recomputed returned-pair residual"
+        ],
+        "observations": {
+          "maximumResidualReference": "1.57009245868377516672189859596600985996035556983320413682037042235606350004673004150390625E-16",
+          "maximumRelativeResidual": "5.551115123125782393969367238496382179237673776462814776562550075199876844359021799142525945890314135049095851086923544876147668840430111850255465698039011853944474481680656844125061239977500841810063027109653954190680740807042659563611497084275627566435524536079950317617207828926866452090137020355028902299953077746413759865735784914466684717660743016615936392635754136563242387106035437935736714607757428489214512459391598952234555575580068773913457148557261460560966006713065037327603139901408694911569835427972712717523938287649669791393820103571632918258987678304221632442212547063807168578467184715965000526161925666623868305009322408956712046650272043462501411744012077414877529334842486692517852528844974207119926165877920758444310174288773926703489986557497798209116126738738127892817856360411893755898640167473559131692252972902816194208765304528785710715660132797649133592480641527559326737737337011983810423224771525074182453042741232408371740828443718453369902319021275495797156428397195704496279256168439236935926652336579404604840907356854995133804289328127982494393603644767671046267107650269920434299006347105252295925573330068064863109060232511945237096049748262969353526666379363177310131894950197145025999892464943773151559299475556288807659462116934134386955095489583379033954574933530432881169384499695902348038484292130781525637967403442511702517802949368624780956796329133019432156208087635361083866487173201715651011546692654949285897398167102840488429484505481487731121975321896947978995966349771819026372646223476180128839284429121951400838173622423388173897994411854596502720359704497104917899646697892761643153464296409535896711135082885141450107775291370390540869589814355037301086281156523732855585453653605562363812306125556574675644287666566330205803599575279927102822187507950740646845560591308119288946854513293644509294460326695757651812561289896971638415585365179858533780356811834303732957795372332313990193765488739053293522879920559959603227899695989688664937728113674760558453152099758178913793565958479996680720816111254307627608455752193504361776912759212956228920667944129117625758465852152799504622646012252956425467530929110025724319503242497290989049083392998185701501057509699948916356420663967335052045822598324739558194174197950390248536323259376787456957732559593296120096641588598445066402487591081523410214271725320133709409746429745207729214627204438873885626470647887471219968333453061369866058746665928310345464365642236795580257388991363388650E-17",
+          "maximumVectorNormSquaredError": "1.367161731532384640344245825397861617597751010240794689032384212623583152890205383300781250E-16"
+        },
+        "reply": {
+          "ok": true,
+          "result": {
+            "eigenvalues": [
+              {
+                "imaginary": 0,
+                "real": 2
+              },
+              {
+                "imaginary": 0,
+                "real": 1.1102230246251568e-16
+              }
+            ],
+            "eigenvectors": [
+              [
+                {
+                  "imaginary": 0,
+                  "real": 0.7071067811865476
+                },
+                {
+                  "imaginary": 0,
+                  "real": 0.7071067811865476
+                }
+              ],
+              [
+                {
+                  "imaginary": 0,
+                  "real": 0.7071067811865476
+                },
+                {
+                  "imaginary": 0,
+                  "real": -0.7071067811865475
+                }
+              ]
+            ],
+            "maximumResidual": 2.220446049250313e-16,
+            "method": "Analytic real/complex 2\u00d72 eigendecomposition",
+            "notes": [
+              "Repeated or defective eigenvalues may have dependent eigenvectors; a complete eigenbasis is not assumed."
+            ]
+          }
+        }
+      },
+      "MCP": {
+        "passed": false,
+        "issues": [
+          "A root differs from its independent correctly rounded reference (0 ULP tolerance)",
+          "Reported residual differs from the independently recomputed returned-pair residual"
+        ],
+        "observations": {
+          "maximumResidualReference": "1.57009245868377516672189859596600985996035556983320413682037042235606350004673004150390625E-16",
+          "maximumRelativeResidual": "5.551115123125782393969367238496382179237673776462814776562550075199876844359021799142525945890314135049095851086923544876147668840430111850255465698039011853944474481680656844125061239977500841810063027109653954190680740807042659563611497084275627566435524536079950317617207828926866452090137020355028902299953077746413759865735784914466684717660743016615936392635754136563242387106035437935736714607757428489214512459391598952234555575580068773913457148557261460560966006713065037327603139901408694911569835427972712717523938287649669791393820103571632918258987678304221632442212547063807168578467184715965000526161925666623868305009322408956712046650272043462501411744012077414877529334842486692517852528844974207119926165877920758444310174288773926703489986557497798209116126738738127892817856360411893755898640167473559131692252972902816194208765304528785710715660132797649133592480641527559326737737337011983810423224771525074182453042741232408371740828443718453369902319021275495797156428397195704496279256168439236935926652336579404604840907356854995133804289328127982494393603644767671046267107650269920434299006347105252295925573330068064863109060232511945237096049748262969353526666379363177310131894950197145025999892464943773151559299475556288807659462116934134386955095489583379033954574933530432881169384499695902348038484292130781525637967403442511702517802949368624780956796329133019432156208087635361083866487173201715651011546692654949285897398167102840488429484505481487731121975321896947978995966349771819026372646223476180128839284429121951400838173622423388173897994411854596502720359704497104917899646697892761643153464296409535896711135082885141450107775291370390540869589814355037301086281156523732855585453653605562363812306125556574675644287666566330205803599575279927102822187507950740646845560591308119288946854513293644509294460326695757651812561289896971638415585365179858533780356811834303732957795372332313990193765488739053293522879920559959603227899695989688664937728113674760558453152099758178913793565958479996680720816111254307627608455752193504361776912759212956228920667944129117625758465852152799504622646012252956425467530929110025724319503242497290989049083392998185701501057509699948916356420663967335052045822598324739558194174197950390248536323259376787456957732559593296120096641588598445066402487591081523410214271725320133709409746429745207729214627204438873885626470647887471219968333453061369866058746665928310345464365642236795580257388991363388650E-17",
+          "maximumVectorNormSquaredError": "1.367161731532384640344245825397861617597751010240794689032384212623583152890205383300781250E-16"
+        },
+        "reply": {
+          "id": "near-repeated-row",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"eigenvalues\":[{\"imaginary\":0,\"real\":2},{\"imaginary\":0,\"real\":1.1102230246251568e-16}],\"eigenvectors\":[[{\"imaginary\":0,\"real\":0.7071067811865476},{\"imaginary\":0,\"real\":0.7071067811865476}],[{\"imaginary\":0,\"real\":0.7071067811865476},{\"imaginary\":0,\"real\":-0.7071067811865475}]],\"maximumResidual\":2.220446049250313e-16,\"method\":\"Analytic real/complex 2\u00d72 eigendecomposition\",\"notes\":[\"Repeated or defective eigenvalues may have dependent eigenvectors; a complete eigenbasis is not assumed.\"]}",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "eigenvalues": [
+                {
+                  "imaginary": 0,
+                  "real": 2
+                },
+                {
+                  "imaginary": 0,
+                  "real": 1.1102230246251568e-16
+                }
+              ],
+              "eigenvectors": [
+                [
+                  {
+                    "imaginary": 0,
+                    "real": 0.7071067811865476
+                  },
+                  {
+                    "imaginary": 0,
+                    "real": 0.7071067811865476
+                  }
+                ],
+                [
+                  {
+                    "imaginary": 0,
+                    "real": 0.7071067811865476
+                  },
+                  {
+                    "imaginary": 0,
+                    "real": -0.7071067811865475
+                  }
+                ]
+              ],
+              "maximumResidual": 2.220446049250313e-16,
+              "method": "Analytic real/complex 2\u00d72 eigendecomposition",
+              "notes": [
+                "Repeated or defective eigenvalues may have dependent eigenvectors; a complete eigenbasis is not assumed."
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "real-irrational-pair",
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "eigen",
+          "values": [
+            [
+              1,
+              2
+            ],
+            [
+              3,
+              4
+            ]
+          ]
+        }
+      },
+      "CLI": {
+        "passed": false,
+        "issues": [
+          "Reported residual differs from the independently recomputed returned-pair residual"
+        ],
+        "observations": {
+          "maximumResidualReference": "1.947629191826678230745829701901265258774816578613009454556959099136292934417724609375E-16",
+          "maximumRelativeResidual": "3.203904508764634684091851194675030495113019336590673853986288617539776472513045187388366223583252789312145857468164862629135341439197779095216348154701496438376014839032578568244569037076439289209985007897755295645881211607255710519039248668401508392403458948446950423242153095687712291868855535017159523843677860889990809842487830979820487992275525797210939509871012092115042016428541612224414104976128088491919994140927259759762741912638784252996857475392772695912092774052370316844442828788533651168889995771265015089248672074659634071897001681787146847058579995447293221052314000835383083561444730940227147075338029640544642888806094786645268301962013018233538234978177843773076090966620350430737614288893729082325453488170901010733474637621494077953933910822046558616783378827106717790522463858604108404605626078039672757451521048342087627265848673872385166702081045639845342350580073013608261460714712626438200251519017790055845844621693285556933728327807498222116002674784536840643511098800431568418155511716996136465005377509865841825131910171597014476200462775877382830771907970521376755000781595576089977872986927472991245727759030877879104439726736976997196754842164926899061176910795968773032322325659526201955892061197267904054155686433296350866585741802327200248473793745668973885350539010050626193150953352398753768124126643522661565345697710130408985052871818619814700732983808554629963391517553498123709521635693217380084406355281583073913065439079584729605100495516695135751126001413020783110608444544979430666429836517338739562350383518515094081121346837209166857655283083742203242365136994609259495355553669692216306170117505813486728731339524595280001543638653081360448569886346659599414086422177068910315492629855114573546105323684893932920783594023545086721962648311635593349428412329124918073444854501596023000115265534890978697007792534783954098587600606816905326309170411746349676446666188183174073675259483740960527620194407821060808170536933213218431699985160546020366818337491914099432096621270398909412064195763855093237695340121921108895338791224806015562758998726097184055094028865523538433555123053555225440543120284240170808289436629698574227389034684907022070613223588566707175076003835281378243822458571115690797879387914780288569377838833777055933196508171698774428895301627987481450862851726157819918185113611840078981692007261628903736495311910877573605487333183059328901160756686492830561444186456673301047534687382790766231823784280405077220385747419533386540E-17",
+          "maximumVectorNormSquaredError": "1.373427309404032724731475847775577133621275236169227695892658402954111807048320770263671875E-16"
+        },
+        "reply": {
+          "ok": true,
+          "result": {
+            "eigenvalues": [
+              {
+                "imaginary": 0,
+                "real": 5.372281323269014
+              },
+              {
+                "imaginary": 0,
+                "real": -0.3722813232690143
+              }
+            ],
+            "eigenvectors": [
+              [
+                {
+                  "imaginary": 0,
+                  "real": 0.41597355791928425
+                },
+                {
+                  "imaginary": 0,
+                  "real": -0.8245648401323937
+                }
+              ],
+              [
+                {
+                  "imaginary": 0,
+                  "real": 0.9093767091321241
+                },
+                {
+                  "imaginary": 0,
+                  "real": 0.5657674649689922
+                }
+              ]
+            ],
+            "maximumResidual": 4.163336342344337e-16,
+            "method": "Analytic real/complex 2\u00d72 eigendecomposition",
+            "notes": [
+              "Repeated or defective eigenvalues may have dependent eigenvectors; a complete eigenbasis is not assumed."
+            ]
+          }
+        }
+      },
+      "MCP": {
+        "passed": false,
+        "issues": [
+          "Reported residual differs from the independently recomputed returned-pair residual"
+        ],
+        "observations": {
+          "maximumResidualReference": "1.947629191826678230745829701901265258774816578613009454556959099136292934417724609375E-16",
+          "maximumRelativeResidual": "3.203904508764634684091851194675030495113019336590673853986288617539776472513045187388366223583252789312145857468164862629135341439197779095216348154701496438376014839032578568244569037076439289209985007897755295645881211607255710519039248668401508392403458948446950423242153095687712291868855535017159523843677860889990809842487830979820487992275525797210939509871012092115042016428541612224414104976128088491919994140927259759762741912638784252996857475392772695912092774052370316844442828788533651168889995771265015089248672074659634071897001681787146847058579995447293221052314000835383083561444730940227147075338029640544642888806094786645268301962013018233538234978177843773076090966620350430737614288893729082325453488170901010733474637621494077953933910822046558616783378827106717790522463858604108404605626078039672757451521048342087627265848673872385166702081045639845342350580073013608261460714712626438200251519017790055845844621693285556933728327807498222116002674784536840643511098800431568418155511716996136465005377509865841825131910171597014476200462775877382830771907970521376755000781595576089977872986927472991245727759030877879104439726736976997196754842164926899061176910795968773032322325659526201955892061197267904054155686433296350866585741802327200248473793745668973885350539010050626193150953352398753768124126643522661565345697710130408985052871818619814700732983808554629963391517553498123709521635693217380084406355281583073913065439079584729605100495516695135751126001413020783110608444544979430666429836517338739562350383518515094081121346837209166857655283083742203242365136994609259495355553669692216306170117505813486728731339524595280001543638653081360448569886346659599414086422177068910315492629855114573546105323684893932920783594023545086721962648311635593349428412329124918073444854501596023000115265534890978697007792534783954098587600606816905326309170411746349676446666188183174073675259483740960527620194407821060808170536933213218431699985160546020366818337491914099432096621270398909412064195763855093237695340121921108895338791224806015562758998726097184055094028865523538433555123053555225440543120284240170808289436629698574227389034684907022070613223588566707175076003835281378243822458571115690797879387914780288569377838833777055933196508171698774428895301627987481450862851726157819918185113611840078981692007261628903736495311910877573605487333183059328901160756686492830561444186456673301047534687382790766231823784280405077220385747419533386540E-17",
+          "maximumVectorNormSquaredError": "1.373427309404032724731475847775577133621275236169227695892658402954111807048320770263671875E-16"
+        },
+        "reply": {
+          "id": "real-irrational-pair",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"eigenvalues\":[{\"imaginary\":0,\"real\":5.372281323269014},{\"imaginary\":0,\"real\":-0.3722813232690143}],\"eigenvectors\":[[{\"imaginary\":0,\"real\":0.41597355791928425},{\"imaginary\":0,\"real\":-0.8245648401323937}],[{\"imaginary\":0,\"real\":0.9093767091321241},{\"imaginary\":0,\"real\":0.5657674649689922}]],\"maximumResidual\":4.163336342344337e-16,\"method\":\"Analytic real/complex 2\u00d72 eigendecomposition\",\"notes\":[\"Repeated or defective eigenvalues may have dependent eigenvectors; a complete eigenbasis is not assumed.\"]}",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "eigenvalues": [
+                {
+                  "imaginary": 0,
+                  "real": 5.372281323269014
+                },
+                {
+                  "imaginary": 0,
+                  "real": -0.3722813232690143
+                }
+              ],
+              "eigenvectors": [
+                [
+                  {
+                    "imaginary": 0,
+                    "real": 0.41597355791928425
+                  },
+                  {
+                    "imaginary": 0,
+                    "real": -0.8245648401323937
+                  }
+                ],
+                [
+                  {
+                    "imaginary": 0,
+                    "real": 0.9093767091321241
+                  },
+                  {
+                    "imaginary": 0,
+                    "real": 0.5657674649689922
+                  }
+                ]
+              ],
+              "maximumResidual": 4.163336342344337e-16,
+              "method": "Analytic real/complex 2\u00d72 eigendecomposition",
+              "notes": [
+                "Repeated or defective eigenvalues may have dependent eigenvectors; a complete eigenbasis is not assumed."
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "complex-conjugate",
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "eigen",
+          "values": [
+            [
+              0,
+              -1
+            ],
+            [
+              1,
+              0
+            ]
+          ]
+        }
+      },
+      "CLI": {
+        "passed": true,
+        "issues": [],
+        "observations": {
+          "maximumResidualReference": "0",
+          "maximumRelativeResidual": "0",
+          "maximumVectorNormSquaredError": "1.77302318583516544658051848496796891115778347855491681173134566051885485649108886718750E-16"
+        },
+        "reply": {
+          "ok": true,
+          "result": {
+            "eigenvalues": [
+              {
+                "imaginary": 1,
+                "real": 0
+              },
+              {
+                "imaginary": -1,
+                "real": 0
+              }
+            ],
+            "eigenvectors": [
+              [
+                {
+                  "imaginary": 0,
+                  "real": -0.7071067811865475
+                },
+                {
+                  "imaginary": 0,
+                  "real": -0.7071067811865475
+                }
+              ],
+              [
+                {
+                  "imaginary": 0.7071067811865475,
+                  "real": 0
+                },
+                {
+                  "imaginary": -0.7071067811865475,
+                  "real": 0
+                }
+              ]
+            ],
+            "maximumResidual": 0,
+            "method": "Analytic real/complex 2\u00d72 eigendecomposition",
+            "notes": [
+              "Repeated or defective eigenvalues may have dependent eigenvectors; a complete eigenbasis is not assumed."
+            ]
+          }
+        }
+      },
+      "MCP": {
+        "passed": true,
+        "issues": [],
+        "observations": {
+          "maximumResidualReference": "0",
+          "maximumRelativeResidual": "0",
+          "maximumVectorNormSquaredError": "1.77302318583516544658051848496796891115778347855491681173134566051885485649108886718750E-16"
+        },
+        "reply": {
+          "id": "complex-conjugate",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"eigenvalues\":[{\"imaginary\":1,\"real\":0},{\"imaginary\":-1,\"real\":0}],\"eigenvectors\":[[{\"imaginary\":0,\"real\":-0.7071067811865475},{\"imaginary\":0,\"real\":-0.7071067811865475}],[{\"imaginary\":0.7071067811865475,\"real\":0},{\"imaginary\":-0.7071067811865475,\"real\":0}]],\"maximumResidual\":0,\"method\":\"Analytic real/complex 2\u00d72 eigendecomposition\",\"notes\":[\"Repeated or defective eigenvalues may have dependent eigenvectors; a complete eigenbasis is not assumed.\"]}",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "eigenvalues": [
+                {
+                  "imaginary": 1,
+                  "real": 0
+                },
+                {
+                  "imaginary": -1,
+                  "real": 0
+                }
+              ],
+              "eigenvectors": [
+                [
+                  {
+                    "imaginary": 0,
+                    "real": -0.7071067811865475
+                  },
+                  {
+                    "imaginary": 0,
+                    "real": -0.7071067811865475
+                  }
+                ],
+                [
+                  {
+                    "imaginary": 0.7071067811865475,
+                    "real": 0
+                  },
+                  {
+                    "imaginary": -0.7071067811865475,
+                    "real": 0
+                  }
+                ]
+              ],
+              "maximumResidual": 0,
+              "method": "Analytic real/complex 2\u00d72 eigendecomposition",
+              "notes": [
+                "Repeated or defective eigenvalues may have dependent eigenvectors; a complete eigenbasis is not assumed."
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "shifted-complex-conjugate",
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "eigen",
+          "values": [
+            [
+              1,
+              -1
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        }
+      },
+      "CLI": {
+        "passed": true,
+        "issues": [],
+        "observations": {
+          "maximumResidualReference": "0",
+          "maximumRelativeResidual": "0",
+          "maximumVectorNormSquaredError": "1.77302318583516544658051848496796891115778347855491681173134566051885485649108886718750E-16"
+        },
+        "reply": {
+          "ok": true,
+          "result": {
+            "eigenvalues": [
+              {
+                "imaginary": 1,
+                "real": 1
+              },
+              {
+                "imaginary": -1,
+                "real": 1
+              }
+            ],
+            "eigenvectors": [
+              [
+                {
+                  "imaginary": 0,
+                  "real": -0.7071067811865475
+                },
+                {
+                  "imaginary": 0,
+                  "real": -0.7071067811865475
+                }
+              ],
+              [
+                {
+                  "imaginary": 0.7071067811865475,
+                  "real": 0
+                },
+                {
+                  "imaginary": -0.7071067811865475,
+                  "real": 0
+                }
+              ]
+            ],
+            "maximumResidual": 0,
+            "method": "Analytic real/complex 2\u00d72 eigendecomposition",
+            "notes": [
+              "Repeated or defective eigenvalues may have dependent eigenvectors; a complete eigenbasis is not assumed."
+            ]
+          }
+        }
+      },
+      "MCP": {
+        "passed": true,
+        "issues": [],
+        "observations": {
+          "maximumResidualReference": "0",
+          "maximumRelativeResidual": "0",
+          "maximumVectorNormSquaredError": "1.77302318583516544658051848496796891115778347855491681173134566051885485649108886718750E-16"
+        },
+        "reply": {
+          "id": "shifted-complex-conjugate",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"eigenvalues\":[{\"imaginary\":1,\"real\":1},{\"imaginary\":-1,\"real\":1}],\"eigenvectors\":[[{\"imaginary\":0,\"real\":-0.7071067811865475},{\"imaginary\":0,\"real\":-0.7071067811865475}],[{\"imaginary\":0.7071067811865475,\"real\":0},{\"imaginary\":-0.7071067811865475,\"real\":0}]],\"maximumResidual\":0,\"method\":\"Analytic real/complex 2\u00d72 eigendecomposition\",\"notes\":[\"Repeated or defective eigenvalues may have dependent eigenvectors; a complete eigenbasis is not assumed.\"]}",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "eigenvalues": [
+                {
+                  "imaginary": 1,
+                  "real": 1
+                },
+                {
+                  "imaginary": -1,
+                  "real": 1
+                }
+              ],
+              "eigenvectors": [
+                [
+                  {
+                    "imaginary": 0,
+                    "real": -0.7071067811865475
+                  },
+                  {
+                    "imaginary": 0,
+                    "real": -0.7071067811865475
+                  }
+                ],
+                [
+                  {
+                    "imaginary": 0.7071067811865475,
+                    "real": 0
+                  },
+                  {
+                    "imaginary": -0.7071067811865475,
+                    "real": 0
+                  }
+                ]
+              ],
+              "maximumResidual": 0,
+              "method": "Analytic real/complex 2\u00d72 eigendecomposition",
+              "notes": [
+                "Repeated or defective eigenvalues may have dependent eigenvectors; a complete eigenbasis is not assumed."
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "tiny-complex-conjugate",
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "eigen",
+          "values": [
+            [
+              1e-300,
+              -1e-300
+            ],
+            [
+              1e-300,
+              1e-300
+            ]
+          ]
+        }
+      },
+      "CLI": {
+        "passed": true,
+        "issues": [],
+        "observations": {
+          "maximumResidualReference": "0",
+          "maximumRelativeResidual": "0",
+          "maximumVectorNormSquaredError": "1.77302318583516544658051848496796891115778347855491681173134566051885485649108886718750E-16"
+        },
+        "reply": {
+          "ok": true,
+          "result": {
+            "eigenvalues": [
+              {
+                "imaginary": 1e-300,
+                "real": 1e-300
+              },
+              {
+                "imaginary": -1e-300,
+                "real": 1e-300
+              }
+            ],
+            "eigenvectors": [
+              [
+                {
+                  "imaginary": 0,
+                  "real": -0.7071067811865475
+                },
+                {
+                  "imaginary": 0,
+                  "real": -0.7071067811865475
+                }
+              ],
+              [
+                {
+                  "imaginary": 0.7071067811865475,
+                  "real": 0
+                },
+                {
+                  "imaginary": -0.7071067811865475,
+                  "real": 0
+                }
+              ]
+            ],
+            "maximumResidual": 0,
+            "method": "Analytic real/complex 2\u00d72 eigendecomposition",
+            "notes": [
+              "Repeated or defective eigenvalues may have dependent eigenvectors; a complete eigenbasis is not assumed."
+            ]
+          }
+        }
+      },
+      "MCP": {
+        "passed": true,
+        "issues": [],
+        "observations": {
+          "maximumResidualReference": "0",
+          "maximumRelativeResidual": "0",
+          "maximumVectorNormSquaredError": "1.77302318583516544658051848496796891115778347855491681173134566051885485649108886718750E-16"
+        },
+        "reply": {
+          "id": "tiny-complex-conjugate",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"eigenvalues\":[{\"imaginary\":1e-300,\"real\":1e-300},{\"imaginary\":-1e-300,\"real\":1e-300}],\"eigenvectors\":[[{\"imaginary\":0,\"real\":-0.7071067811865475},{\"imaginary\":0,\"real\":-0.7071067811865475}],[{\"imaginary\":0.7071067811865475,\"real\":0},{\"imaginary\":-0.7071067811865475,\"real\":0}]],\"maximumResidual\":0,\"method\":\"Analytic real/complex 2\u00d72 eigendecomposition\",\"notes\":[\"Repeated or defective eigenvalues may have dependent eigenvectors; a complete eigenbasis is not assumed.\"]}",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "eigenvalues": [
+                {
+                  "imaginary": 1e-300,
+                  "real": 1e-300
+                },
+                {
+                  "imaginary": -1e-300,
+                  "real": 1e-300
+                }
+              ],
+              "eigenvectors": [
+                [
+                  {
+                    "imaginary": 0,
+                    "real": -0.7071067811865475
+                  },
+                  {
+                    "imaginary": 0,
+                    "real": -0.7071067811865475
+                  }
+                ],
+                [
+                  {
+                    "imaginary": 0.7071067811865475,
+                    "real": 0
+                  },
+                  {
+                    "imaginary": -0.7071067811865475,
+                    "real": 0
+                  }
+                ]
+              ],
+              "maximumResidual": 0,
+              "method": "Analytic real/complex 2\u00d72 eigendecomposition",
+              "notes": [
+                "Repeated or defective eigenvalues may have dependent eigenvectors; a complete eigenbasis is not assumed."
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "large-complex-conjugate",
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "eigen",
+          "values": [
+            [
+              1e+308,
+              -1e+308
+            ],
+            [
+              1e+308,
+              1e+308
+            ]
+          ]
+        }
+      },
+      "CLI": {
+        "passed": true,
+        "issues": [],
+        "observations": {
+          "maximumResidualReference": "0",
+          "maximumRelativeResidual": "0",
+          "maximumVectorNormSquaredError": "1.77302318583516544658051848496796891115778347855491681173134566051885485649108886718750E-16"
+        },
+        "reply": {
+          "ok": true,
+          "result": {
+            "eigenvalues": [
+              {
+                "imaginary": 1e+308,
+                "real": 1e+308
+              },
+              {
+                "imaginary": -1e+308,
+                "real": 1e+308
+              }
+            ],
+            "eigenvectors": [
+              [
+                {
+                  "imaginary": 0,
+                  "real": -0.7071067811865475
+                },
+                {
+                  "imaginary": 0,
+                  "real": -0.7071067811865475
+                }
+              ],
+              [
+                {
+                  "imaginary": 0.7071067811865475,
+                  "real": 0
+                },
+                {
+                  "imaginary": -0.7071067811865475,
+                  "real": 0
+                }
+              ]
+            ],
+            "maximumResidual": 0,
+            "method": "Analytic real/complex 2\u00d72 eigendecomposition",
+            "notes": [
+              "Repeated or defective eigenvalues may have dependent eigenvectors; a complete eigenbasis is not assumed."
+            ]
+          }
+        }
+      },
+      "MCP": {
+        "passed": true,
+        "issues": [],
+        "observations": {
+          "maximumResidualReference": "0",
+          "maximumRelativeResidual": "0",
+          "maximumVectorNormSquaredError": "1.77302318583516544658051848496796891115778347855491681173134566051885485649108886718750E-16"
+        },
+        "reply": {
+          "id": "large-complex-conjugate",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"eigenvalues\":[{\"imaginary\":1e+308,\"real\":1e+308},{\"imaginary\":-1e+308,\"real\":1e+308}],\"eigenvectors\":[[{\"imaginary\":0,\"real\":-0.7071067811865475},{\"imaginary\":0,\"real\":-0.7071067811865475}],[{\"imaginary\":0.7071067811865475,\"real\":0},{\"imaginary\":-0.7071067811865475,\"real\":0}]],\"maximumResidual\":0,\"method\":\"Analytic real/complex 2\u00d72 eigendecomposition\",\"notes\":[\"Repeated or defective eigenvalues may have dependent eigenvectors; a complete eigenbasis is not assumed.\"]}",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "eigenvalues": [
+                {
+                  "imaginary": 1e+308,
+                  "real": 1e+308
+                },
+                {
+                  "imaginary": -1e+308,
+                  "real": 1e+308
+                }
+              ],
+              "eigenvectors": [
+                [
+                  {
+                    "imaginary": 0,
+                    "real": -0.7071067811865475
+                  },
+                  {
+                    "imaginary": 0,
+                    "real": -0.7071067811865475
+                  }
+                ],
+                [
+                  {
+                    "imaginary": 0.7071067811865475,
+                    "real": 0
+                  },
+                  {
+                    "imaginary": -0.7071067811865475,
+                    "real": 0
+                  }
+                ]
+              ],
+              "maximumResidual": 0,
+              "method": "Analytic real/complex 2\u00d72 eigendecomposition",
+              "notes": [
+                "Repeated or defective eigenvalues may have dependent eigenvectors; a complete eigenbasis is not assumed."
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "large-real-irrational-pair",
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "eigen",
+          "values": [
+            [
+              1e+308,
+              1e+307
+            ],
+            [
+              1e+307,
+              -1e+308
+            ]
+          ]
+        }
+      },
+      "CLI": {
+        "passed": false,
+        "issues": [
+          "A root differs from its independent correctly rounded reference (0 ULP tolerance)",
+          "Reported residual differs from the independently recomputed returned-pair residual"
+        ],
+        "observations": {
+          "maximumResidualReference": "153721496954960325785254731670694459088118124990418259554801894544699635132269666601924277912615039928505129156352430892860287725642669744272056899589050015147170181544863031120602905734700347938599091065765281003156418556229502667055160969284811160531357915447078707467847912729770164746190848.00000000000000000000000000000000000000000000000000000000",
+          "maximumRelativeResidual": "7.311804499151761665309936689372020033842561161947627350724395739040366201321918247810984790439706579331803014291710824134218226965491180941626497356163235119339459432678077366151614804841013879164803566528093341194862063330567267845056974416194623916506673901152798357695491534499859506924198375311985521376998825203928210430799709138027267184949259310656510894123765167131151221006227552752652019721998569327365982715536675341865554021125346379196354538861482393823401646394956939419479719981215815687980301780969527390459402941605474261100450858420892806397836965219436281731143428654135254824329724113121096589672994008578934056323804893087483767447798835075090399061299992148511414407415118916203759608454048313927433364825494366860081401106532686357242357522239755106429273871303747204557088439934568396836627488780091136649787692017518447886403698442409540647382782241748853160503066906729400860323208847790181623605215092399626933104583002543774081862399218111553337896241868139032080190241775987024292110890254475628339855922002458761149630864519032836647207026103356684437247735718080571537524671597603603491241643173253336483980681555933290522975493227380547789760564067854321730538437382537920502186457048492827344752570186603584828041318955539458869188427815483935308471692607607952155248255553712621066850034063597703840695323836782976003926419636632439784554527121896330053024723090860446148161919940203374115991257121408271508740541118918699571218374431571128956984742555822527872672311128054202880258994310197928103034867846555297492286087500225884651390712779497451586222327565564034961508801149714073878711705651864829691767306162174120534471874965628372605230342920518445025868934647146718394448861870783805211121749160453554115622656803301228647611543285007250183516982152918113710484688704135194437424860533883603598823128287931168037121236508138433633581771382485738702216092802362833388064508591340324231253982919091318199166060724974497059118235792801619747142942776626748596200850946559894798746882451852506835877824253671052707802938448891286099883327946223316858144509785665110502128305958550961935310555741567002134278281552484490733638266637989208620006434893932098818238179542744225031775110875683355837404032027311113342647248504388525341024941344482589301538972523255423181689327292608015712826016198192460362755822626510806790509618532125438144436084813596372414767107344077269298060930040268161579849976683450789282081263312822701591694604284157426745526895297025199E-16",
+          "maximumVectorNormSquaredError": "2.03594665283071253133500024268096113082419094505247817252814590549547801856533624231815338134765625E-16"
+        },
+        "reply": {
+          "ok": true,
+          "result": {
+            "eigenvalues": [
+              {
+                "imaginary": 0,
+                "real": 1.0049875621120889e+308
+              },
+              {
+                "imaginary": 0,
+                "real": -1.0049875621120889e+308
+              }
+            ],
+            "eigenvectors": [
+              [
+                {
+                  "imaginary": 0,
+                  "real": 0.9987585269247992
+                },
+                {
+                  "imaginary": 0,
+                  "real": 0.04981370188015976
+                }
+              ],
+              [
+                {
+                  "imaginary": 0,
+                  "real": 0.049813701880159
+                },
+                {
+                  "imaginary": 0,
+                  "real": -0.9987585269247992
+                }
+              ]
+            ],
+            "maximumResidual": 1.5405392389221119e+293,
+            "method": "Analytic real/complex 2\u00d72 eigendecomposition",
+            "notes": [
+              "Repeated or defective eigenvalues may have dependent eigenvectors; a complete eigenbasis is not assumed."
+            ]
+          }
+        }
+      },
+      "MCP": {
+        "passed": false,
+        "issues": [
+          "A root differs from its independent correctly rounded reference (0 ULP tolerance)",
+          "Reported residual differs from the independently recomputed returned-pair residual"
+        ],
+        "observations": {
+          "maximumResidualReference": "153721496954960325785254731670694459088118124990418259554801894544699635132269666601924277912615039928505129156352430892860287725642669744272056899589050015147170181544863031120602905734700347938599091065765281003156418556229502667055160969284811160531357915447078707467847912729770164746190848.00000000000000000000000000000000000000000000000000000000",
+          "maximumRelativeResidual": "7.311804499151761665309936689372020033842561161947627350724395739040366201321918247810984790439706579331803014291710824134218226965491180941626497356163235119339459432678077366151614804841013879164803566528093341194862063330567267845056974416194623916506673901152798357695491534499859506924198375311985521376998825203928210430799709138027267184949259310656510894123765167131151221006227552752652019721998569327365982715536675341865554021125346379196354538861482393823401646394956939419479719981215815687980301780969527390459402941605474261100450858420892806397836965219436281731143428654135254824329724113121096589672994008578934056323804893087483767447798835075090399061299992148511414407415118916203759608454048313927433364825494366860081401106532686357242357522239755106429273871303747204557088439934568396836627488780091136649787692017518447886403698442409540647382782241748853160503066906729400860323208847790181623605215092399626933104583002543774081862399218111553337896241868139032080190241775987024292110890254475628339855922002458761149630864519032836647207026103356684437247735718080571537524671597603603491241643173253336483980681555933290522975493227380547789760564067854321730538437382537920502186457048492827344752570186603584828041318955539458869188427815483935308471692607607952155248255553712621066850034063597703840695323836782976003926419636632439784554527121896330053024723090860446148161919940203374115991257121408271508740541118918699571218374431571128956984742555822527872672311128054202880258994310197928103034867846555297492286087500225884651390712779497451586222327565564034961508801149714073878711705651864829691767306162174120534471874965628372605230342920518445025868934647146718394448861870783805211121749160453554115622656803301228647611543285007250183516982152918113710484688704135194437424860533883603598823128287931168037121236508138433633581771382485738702216092802362833388064508591340324231253982919091318199166060724974497059118235792801619747142942776626748596200850946559894798746882451852506835877824253671052707802938448891286099883327946223316858144509785665110502128305958550961935310555741567002134278281552484490733638266637989208620006434893932098818238179542744225031775110875683355837404032027311113342647248504388525341024941344482589301538972523255423181689327292608015712826016198192460362755822626510806790509618532125438144436084813596372414767107344077269298060930040268161579849976683450789282081263312822701591694604284157426745526895297025199E-16",
+          "maximumVectorNormSquaredError": "2.03594665283071253133500024268096113082419094505247817252814590549547801856533624231815338134765625E-16"
+        },
+        "reply": {
+          "id": "large-real-irrational-pair",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"eigenvalues\":[{\"imaginary\":0,\"real\":1.0049875621120889e+308},{\"imaginary\":0,\"real\":-1.0049875621120889e+308}],\"eigenvectors\":[[{\"imaginary\":0,\"real\":0.9987585269247992},{\"imaginary\":0,\"real\":0.04981370188015976}],[{\"imaginary\":0,\"real\":0.049813701880159},{\"imaginary\":0,\"real\":-0.9987585269247992}]],\"maximumResidual\":1.5405392389221119e+293,\"method\":\"Analytic real/complex 2\u00d72 eigendecomposition\",\"notes\":[\"Repeated or defective eigenvalues may have dependent eigenvectors; a complete eigenbasis is not assumed.\"]}",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "eigenvalues": [
+                {
+                  "imaginary": 0,
+                  "real": 1.0049875621120889e+308
+                },
+                {
+                  "imaginary": 0,
+                  "real": -1.0049875621120889e+308
+                }
+              ],
+              "eigenvectors": [
+                [
+                  {
+                    "imaginary": 0,
+                    "real": 0.9987585269247992
+                  },
+                  {
+                    "imaginary": 0,
+                    "real": 0.04981370188015976
+                  }
+                ],
+                [
+                  {
+                    "imaginary": 0,
+                    "real": 0.049813701880159
+                  },
+                  {
+                    "imaginary": 0,
+                    "real": -0.9987585269247992
+                  }
+                ]
+              ],
+              "maximumResidual": 1.5405392389221119e+293,
+              "method": "Analytic real/complex 2\u00d72 eigendecomposition",
+              "notes": [
+                "Repeated or defective eigenvalues may have dependent eigenvectors; a complete eigenbasis is not assumed."
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "minimum-subnormal-pair",
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "eigen",
+          "values": [
+            [
+              0,
+              5e-324
+            ],
+            [
+              5e-324,
+              0
+            ]
+          ]
+        }
+      },
+      "CLI": {
+        "passed": true,
+        "issues": [],
+        "observations": {
+          "maximumResidualReference": "0",
+          "maximumRelativeResidual": "0",
+          "maximumVectorNormSquaredError": "1.77302318583516544658051848496796891115778347855491681173134566051885485649108886718750E-16"
+        },
+        "reply": {
+          "ok": true,
+          "result": {
+            "eigenvalues": [
+              {
+                "imaginary": 0,
+                "real": 5e-324
+              },
+              {
+                "imaginary": 0,
+                "real": -5e-324
+              }
+            ],
+            "eigenvectors": [
+              [
+                {
+                  "imaginary": 0,
+                  "real": 0.7071067811865475
+                },
+                {
+                  "imaginary": 0,
+                  "real": 0.7071067811865475
+                }
+              ],
+              [
+                {
+                  "imaginary": 0,
+                  "real": 0.7071067811865475
+                },
+                {
+                  "imaginary": 0,
+                  "real": -0.7071067811865475
+                }
+              ]
+            ],
+            "maximumResidual": 0,
+            "method": "Analytic real/complex 2\u00d72 eigendecomposition",
+            "notes": [
+              "Repeated or defective eigenvalues may have dependent eigenvectors; a complete eigenbasis is not assumed."
+            ]
+          }
+        }
+      },
+      "MCP": {
+        "passed": true,
+        "issues": [],
+        "observations": {
+          "maximumResidualReference": "0",
+          "maximumRelativeResidual": "0",
+          "maximumVectorNormSquaredError": "1.77302318583516544658051848496796891115778347855491681173134566051885485649108886718750E-16"
+        },
+        "reply": {
+          "id": "minimum-subnormal-pair",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"eigenvalues\":[{\"imaginary\":0,\"real\":5e-324},{\"imaginary\":0,\"real\":-5e-324}],\"eigenvectors\":[[{\"imaginary\":0,\"real\":0.7071067811865475},{\"imaginary\":0,\"real\":0.7071067811865475}],[{\"imaginary\":0,\"real\":0.7071067811865475},{\"imaginary\":0,\"real\":-0.7071067811865475}]],\"maximumResidual\":0,\"method\":\"Analytic real/complex 2\u00d72 eigendecomposition\",\"notes\":[\"Repeated or defective eigenvalues may have dependent eigenvectors; a complete eigenbasis is not assumed.\"]}",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "eigenvalues": [
+                {
+                  "imaginary": 0,
+                  "real": 5e-324
+                },
+                {
+                  "imaginary": 0,
+                  "real": -5e-324
+                }
+              ],
+              "eigenvectors": [
+                [
+                  {
+                    "imaginary": 0,
+                    "real": 0.7071067811865475
+                  },
+                  {
+                    "imaginary": 0,
+                    "real": 0.7071067811865475
+                  }
+                ],
+                [
+                  {
+                    "imaginary": 0,
+                    "real": 0.7071067811865475
+                  },
+                  {
+                    "imaginary": 0,
+                    "real": -0.7071067811865475
+                  }
+                ]
+              ],
+              "maximumResidual": 0,
+              "method": "Analytic real/complex 2\u00d72 eigendecomposition",
+              "notes": [
+                "Repeated or defective eigenvalues may have dependent eigenvectors; a complete eigenbasis is not assumed."
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "defective-repeated-root",
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "eigen",
+          "values": [
+            [
+              1,
+              1
+            ],
+            [
+              0,
+              1
+            ]
+          ]
+        }
+      },
+      "CLI": {
+        "passed": true,
+        "issues": [],
+        "observations": {
+          "maximumResidualReference": "0",
+          "maximumRelativeResidual": "0",
+          "maximumVectorNormSquaredError": "0"
+        },
+        "reply": {
+          "ok": true,
+          "result": {
+            "eigenvalues": [
+              {
+                "imaginary": 0,
+                "real": 1
+              },
+              {
+                "imaginary": 0,
+                "real": 1
+              }
+            ],
+            "eigenvectors": [
+              [
+                {
+                  "imaginary": 0,
+                  "real": 1
+                },
+                {
+                  "imaginary": 0,
+                  "real": 1
+                }
+              ],
+              [
+                {
+                  "imaginary": 0,
+                  "real": 0
+                },
+                {
+                  "imaginary": 0,
+                  "real": 0
+                }
+              ]
+            ],
+            "maximumResidual": 0,
+            "method": "Analytic real/complex 2\u00d72 eigendecomposition",
+            "notes": [
+              "Repeated or defective eigenvalues may have dependent eigenvectors; a complete eigenbasis is not assumed."
+            ]
+          }
+        }
+      },
+      "MCP": {
+        "passed": true,
+        "issues": [],
+        "observations": {
+          "maximumResidualReference": "0",
+          "maximumRelativeResidual": "0",
+          "maximumVectorNormSquaredError": "0"
+        },
+        "reply": {
+          "id": "defective-repeated-root",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"eigenvalues\":[{\"imaginary\":0,\"real\":1},{\"imaginary\":0,\"real\":1}],\"eigenvectors\":[[{\"imaginary\":0,\"real\":1},{\"imaginary\":0,\"real\":1}],[{\"imaginary\":0,\"real\":0},{\"imaginary\":0,\"real\":0}]],\"maximumResidual\":0,\"method\":\"Analytic real/complex 2\u00d72 eigendecomposition\",\"notes\":[\"Repeated or defective eigenvalues may have dependent eigenvectors; a complete eigenbasis is not assumed.\"]}",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "eigenvalues": [
+                {
+                  "imaginary": 0,
+                  "real": 1
+                },
+                {
+                  "imaginary": 0,
+                  "real": 1
+                }
+              ],
+              "eigenvectors": [
+                [
+                  {
+                    "imaginary": 0,
+                    "real": 1
+                  },
+                  {
+                    "imaginary": 0,
+                    "real": 1
+                  }
+                ],
+                [
+                  {
+                    "imaginary": 0,
+                    "real": 0
+                  },
+                  {
+                    "imaginary": 0,
+                    "real": 0
+                  }
+                ]
+              ],
+              "maximumResidual": 0,
+              "method": "Analytic real/complex 2\u00d72 eigendecomposition",
+              "notes": [
+                "Repeated or defective eigenvalues may have dependent eigenvectors; a complete eigenbasis is not assumed."
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "zero-matrix",
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "eigen",
+          "values": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        }
+      },
+      "CLI": {
+        "passed": true,
+        "issues": [],
+        "observations": {
+          "maximumResidualReference": "0",
+          "maximumRelativeResidual": "0",
+          "maximumVectorNormSquaredError": "0"
+        },
+        "reply": {
+          "ok": true,
+          "result": {
+            "eigenvalues": [
+              {
+                "imaginary": 0,
+                "real": 0
+              },
+              {
+                "imaginary": 0,
+                "real": 0
+              }
+            ],
+            "eigenvectors": [
+              [
+                {
+                  "imaginary": 0,
+                  "real": 1
+                },
+                {
+                  "imaginary": 0,
+                  "real": 0
+                }
+              ],
+              [
+                {
+                  "imaginary": 0,
+                  "real": 0
+                },
+                {
+                  "imaginary": 0,
+                  "real": 1
+                }
+              ]
+            ],
+            "maximumResidual": 0,
+            "method": "Analytic 2\u00d72 eigendecomposition",
+            "notes": [
+              "Repeated or defective eigenvalues may have dependent eigenvectors; a complete eigenbasis is not assumed."
+            ]
+          }
+        }
+      },
+      "MCP": {
+        "passed": true,
+        "issues": [],
+        "observations": {
+          "maximumResidualReference": "0",
+          "maximumRelativeResidual": "0",
+          "maximumVectorNormSquaredError": "0"
+        },
+        "reply": {
+          "id": "zero-matrix",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"eigenvalues\":[{\"imaginary\":0,\"real\":0},{\"imaginary\":0,\"real\":0}],\"eigenvectors\":[[{\"imaginary\":0,\"real\":1},{\"imaginary\":0,\"real\":0}],[{\"imaginary\":0,\"real\":0},{\"imaginary\":0,\"real\":1}]],\"maximumResidual\":0,\"method\":\"Analytic 2\u00d72 eigendecomposition\",\"notes\":[\"Repeated or defective eigenvalues may have dependent eigenvectors; a complete eigenbasis is not assumed.\"]}",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "eigenvalues": [
+                {
+                  "imaginary": 0,
+                  "real": 0
+                },
+                {
+                  "imaginary": 0,
+                  "real": 0
+                }
+              ],
+              "eigenvectors": [
+                [
+                  {
+                    "imaginary": 0,
+                    "real": 1
+                  },
+                  {
+                    "imaginary": 0,
+                    "real": 0
+                  }
+                ],
+                [
+                  {
+                    "imaginary": 0,
+                    "real": 0
+                  },
+                  {
+                    "imaginary": 0,
+                    "real": 1
+                  }
+                ]
+              ],
+              "maximumResidual": 0,
+              "method": "Analytic 2\u00d72 eigendecomposition",
+              "notes": [
+                "Repeated or defective eigenvalues may have dependent eigenvectors; a complete eigenbasis is not assumed."
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "repeated-diagonal-root",
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "eigen",
+          "values": [
+            [
+              3,
+              0
+            ],
+            [
+              0,
+              3
+            ]
+          ]
+        }
+      },
+      "CLI": {
+        "passed": true,
+        "issues": [],
+        "observations": {
+          "maximumResidualReference": "0",
+          "maximumRelativeResidual": "0",
+          "maximumVectorNormSquaredError": "0"
+        },
+        "reply": {
+          "ok": true,
+          "result": {
+            "eigenvalues": [
+              {
+                "imaginary": 0,
+                "real": 3
+              },
+              {
+                "imaginary": 0,
+                "real": 3
+              }
+            ],
+            "eigenvectors": [
+              [
+                {
+                  "imaginary": 0,
+                  "real": 1
+                },
+                {
+                  "imaginary": 0,
+                  "real": 0
+                }
+              ],
+              [
+                {
+                  "imaginary": 0,
+                  "real": 0
+                },
+                {
+                  "imaginary": 0,
+                  "real": 1
+                }
+              ]
+            ],
+            "maximumResidual": 0,
+            "method": "Analytic real/complex 2\u00d72 eigendecomposition",
+            "notes": [
+              "Repeated or defective eigenvalues may have dependent eigenvectors; a complete eigenbasis is not assumed."
+            ]
+          }
+        }
+      },
+      "MCP": {
+        "passed": true,
+        "issues": [],
+        "observations": {
+          "maximumResidualReference": "0",
+          "maximumRelativeResidual": "0",
+          "maximumVectorNormSquaredError": "0"
+        },
+        "reply": {
+          "id": "repeated-diagonal-root",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"eigenvalues\":[{\"imaginary\":0,\"real\":3},{\"imaginary\":0,\"real\":3}],\"eigenvectors\":[[{\"imaginary\":0,\"real\":1},{\"imaginary\":0,\"real\":0}],[{\"imaginary\":0,\"real\":0},{\"imaginary\":0,\"real\":1}]],\"maximumResidual\":0,\"method\":\"Analytic real/complex 2\u00d72 eigendecomposition\",\"notes\":[\"Repeated or defective eigenvalues may have dependent eigenvectors; a complete eigenbasis is not assumed.\"]}",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "eigenvalues": [
+                {
+                  "imaginary": 0,
+                  "real": 3
+                },
+                {
+                  "imaginary": 0,
+                  "real": 3
+                }
+              ],
+              "eigenvectors": [
+                [
+                  {
+                    "imaginary": 0,
+                    "real": 1
+                  },
+                  {
+                    "imaginary": 0,
+                    "real": 0
+                  }
+                ],
+                [
+                  {
+                    "imaginary": 0,
+                    "real": 0
+                  },
+                  {
+                    "imaginary": 0,
+                    "real": 1
+                  }
+                ]
+              ],
+              "maximumResidual": 0,
+              "method": "Analytic real/complex 2\u00d72 eigendecomposition",
+              "notes": [
+                "Repeated or defective eigenvalues may have dependent eigenvectors; a complete eigenbasis is not assumed."
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "rank-one-exact-zero",
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "eigen",
+          "values": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              4
+            ]
+          ]
+        }
+      },
+      "CLI": {
+        "passed": true,
+        "issues": [],
+        "observations": {
+          "maximumResidualReference": "0",
+          "maximumRelativeResidual": "0",
+          "maximumVectorNormSquaredError": "5.1779418338482786433036560186496107920941496004295194477418107226185384206473827362060546875E-17"
+        },
+        "reply": {
+          "ok": true,
+          "result": {
+            "eigenvalues": [
+              {
+                "imaginary": 0,
+                "real": 5
+              },
+              {
+                "imaginary": 0,
+                "real": 0
+              }
+            ],
+            "eigenvectors": [
+              [
+                {
+                  "imaginary": 0,
+                  "real": 0.4472135954999579
+                },
+                {
+                  "imaginary": 0,
+                  "real": 0.8944271909999159
+                }
+              ],
+              [
+                {
+                  "imaginary": 0,
+                  "real": 0.8944271909999159
+                },
+                {
+                  "imaginary": 0,
+                  "real": -0.4472135954999579
+                }
+              ]
+            ],
+            "maximumResidual": 0,
+            "method": "Analytic real/complex 2\u00d72 eigendecomposition",
+            "notes": [
+              "Repeated or defective eigenvalues may have dependent eigenvectors; a complete eigenbasis is not assumed."
+            ]
+          }
+        }
+      },
+      "MCP": {
+        "passed": true,
+        "issues": [],
+        "observations": {
+          "maximumResidualReference": "0",
+          "maximumRelativeResidual": "0",
+          "maximumVectorNormSquaredError": "5.1779418338482786433036560186496107920941496004295194477418107226185384206473827362060546875E-17"
+        },
+        "reply": {
+          "id": "rank-one-exact-zero",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"eigenvalues\":[{\"imaginary\":0,\"real\":5},{\"imaginary\":0,\"real\":0}],\"eigenvectors\":[[{\"imaginary\":0,\"real\":0.4472135954999579},{\"imaginary\":0,\"real\":0.8944271909999159}],[{\"imaginary\":0,\"real\":0.8944271909999159},{\"imaginary\":0,\"real\":-0.4472135954999579}]],\"maximumResidual\":0,\"method\":\"Analytic real/complex 2\u00d72 eigendecomposition\",\"notes\":[\"Repeated or defective eigenvalues may have dependent eigenvectors; a complete eigenbasis is not assumed.\"]}",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "eigenvalues": [
+                {
+                  "imaginary": 0,
+                  "real": 5
+                },
+                {
+                  "imaginary": 0,
+                  "real": 0
+                }
+              ],
+              "eigenvectors": [
+                [
+                  {
+                    "imaginary": 0,
+                    "real": 0.4472135954999579
+                  },
+                  {
+                    "imaginary": 0,
+                    "real": 0.8944271909999159
+                  }
+                ],
+                [
+                  {
+                    "imaginary": 0,
+                    "real": 0.8944271909999159
+                  },
+                  {
+                    "imaginary": 0,
+                    "real": -0.4472135954999579
+                  }
+                ]
+              ],
+              "maximumResidual": 0,
+              "method": "Analytic real/complex 2\u00d72 eigendecomposition",
+              "notes": [
+                "Repeated or defective eigenvalues may have dependent eigenvectors; a complete eigenbasis is not assumed."
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "near-defective-real",
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "eigen",
+          "values": [
+            [
+              1,
+              1
+            ],
+            [
+              1e-300,
+              1
+            ]
+          ]
+        }
+      },
+      "CLI": {
+        "passed": true,
+        "issues": [],
+        "observations": {
+          "maximumResidualReference": "1.00000000000000002505909183520875968569614680770370524992534231990046604318405148467630281218195010089496230627027825414891031146499880413081224609160619018271942662793458427551041478278701507022263926060379361392435977509403014386614147912551359088259101734169222292122040491862182202915561954185941852588326204092831631787205015401996986616948980410676557942431921652541808732242554300585073938340203330993157646467433638479065531661724812599598594906293782493759617177861888792970476530542335134710418229637566637950767497147854236589795152044892049176025289756709261767081824924720105632337755616538050643653812583050224659631159300563236507929025398878153811554013986009587978081167432804936359631140419153283449560376539011485874652862548828125E-300",
+          "maximumRelativeResidual": "3.3333333333333334168636394506958656189871560256790174997511410663348868106135049489210093739398336696498743542342608471630343715499960137693741536386873006090647554264486142517013826092900502340754642020126453797478659169801004795538049304183786362753033911389740764040680163954060734305187318061980617529442068030943877262401671800665662205649660136892185980810640550847269577414184766861691312780067776997719215489144546159688510553908270866532864968764594164586539059287296264323492176847445044903472743212522212650255832382618078863265050681630683058675096585569753922360608308240035210779251872179350214551270861016741553210386433521078835976341799626051270518004662003195992693722477601645453210380139717761149853458846337161958217620849609375E-301",
+          "maximumVectorNormSquaredError": "0"
+        },
+        "reply": {
+          "ok": true,
+          "result": {
+            "eigenvalues": [
+              {
+                "imaginary": 0,
+                "real": 1
+              },
+              {
+                "imaginary": 0,
+                "real": 1
+              }
+            ],
+            "eigenvectors": [
+              [
+                {
+                  "imaginary": 0,
+                  "real": 1
+                },
+                {
+                  "imaginary": 0,
+                  "real": 1
+                }
+              ],
+              [
+                {
+                  "imaginary": 0,
+                  "real": 0
+                },
+                {
+                  "imaginary": 0,
+                  "real": 0
+                }
+              ]
+            ],
+            "maximumResidual": 1e-300,
+            "method": "Analytic real/complex 2\u00d72 eigendecomposition",
+            "notes": [
+              "Repeated or defective eigenvalues may have dependent eigenvectors; a complete eigenbasis is not assumed."
+            ]
+          }
+        }
+      },
+      "MCP": {
+        "passed": true,
+        "issues": [],
+        "observations": {
+          "maximumResidualReference": "1.00000000000000002505909183520875968569614680770370524992534231990046604318405148467630281218195010089496230627027825414891031146499880413081224609160619018271942662793458427551041478278701507022263926060379361392435977509403014386614147912551359088259101734169222292122040491862182202915561954185941852588326204092831631787205015401996986616948980410676557942431921652541808732242554300585073938340203330993157646467433638479065531661724812599598594906293782493759617177861888792970476530542335134710418229637566637950767497147854236589795152044892049176025289756709261767081824924720105632337755616538050643653812583050224659631159300563236507929025398878153811554013986009587978081167432804936359631140419153283449560376539011485874652862548828125E-300",
+          "maximumRelativeResidual": "3.3333333333333334168636394506958656189871560256790174997511410663348868106135049489210093739398336696498743542342608471630343715499960137693741536386873006090647554264486142517013826092900502340754642020126453797478659169801004795538049304183786362753033911389740764040680163954060734305187318061980617529442068030943877262401671800665662205649660136892185980810640550847269577414184766861691312780067776997719215489144546159688510553908270866532864968764594164586539059287296264323492176847445044903472743212522212650255832382618078863265050681630683058675096585569753922360608308240035210779251872179350214551270861016741553210386433521078835976341799626051270518004662003195992693722477601645453210380139717761149853458846337161958217620849609375E-301",
+          "maximumVectorNormSquaredError": "0"
+        },
+        "reply": {
+          "id": "near-defective-real",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"eigenvalues\":[{\"imaginary\":0,\"real\":1},{\"imaginary\":0,\"real\":1}],\"eigenvectors\":[[{\"imaginary\":0,\"real\":1},{\"imaginary\":0,\"real\":1}],[{\"imaginary\":0,\"real\":0},{\"imaginary\":0,\"real\":0}]],\"maximumResidual\":1e-300,\"method\":\"Analytic real/complex 2\u00d72 eigendecomposition\",\"notes\":[\"Repeated or defective eigenvalues may have dependent eigenvectors; a complete eigenbasis is not assumed.\"]}",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "eigenvalues": [
+                {
+                  "imaginary": 0,
+                  "real": 1
+                },
+                {
+                  "imaginary": 0,
+                  "real": 1
+                }
+              ],
+              "eigenvectors": [
+                [
+                  {
+                    "imaginary": 0,
+                    "real": 1
+                  },
+                  {
+                    "imaginary": 0,
+                    "real": 1
+                  }
+                ],
+                [
+                  {
+                    "imaginary": 0,
+                    "real": 0
+                  },
+                  {
+                    "imaginary": 0,
+                    "real": 0
+                  }
+                ]
+              ],
+              "maximumResidual": 1e-300,
+              "method": "Analytic real/complex 2\u00d72 eigendecomposition",
+              "notes": [
+                "Repeated or defective eigenvalues may have dependent eigenvectors; a complete eigenbasis is not assumed."
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "true-eigenvalue-overflow",
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "eigen",
+          "values": [
+            [
+              1.7976931348623157e+308,
+              1.7976931348623157e+308
+            ],
+            [
+              1.7976931348623157e+308,
+              1.7976931348623157e+308
+            ]
+          ]
+        }
+      },
+      "CLI": {
+        "passed": false,
+        "issues": [
+          "The error does not identify binary64 range loss"
+        ],
+        "observations": {},
+        "reply": {
+          "error": {
+            "code": "operation_error",
+            "message": "The computation produced a non-finite result."
+          },
+          "ok": false
+        }
+      },
+      "MCP": {
+        "passed": false,
+        "issues": [
+          "The error does not identify binary64 range loss"
+        ],
+        "observations": {},
+        "reply": {
+          "id": "true-eigenvalue-overflow",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"code\":\"operation_error\",\"message\":\"The computation produced a non-finite result.\"}",
+                "type": "text"
+              }
+            ],
+            "isError": true,
+            "structuredContent": {
+              "error": {
+                "code": "operation_error",
+                "message": "The computation produced a non-finite result."
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "unrepresentable-normalized-component",
+      "request": {
+        "operation": "matrix",
+        "arguments": {
+          "op": "eigen",
+          "values": [
+            [
+              1e+300,
+              1e-100
+            ],
+            [
+              0,
+              1e-100
+            ]
+          ]
+        }
+      },
+      "CLI": {
+        "passed": false,
+        "issues": [
+          "Expected explicit unrepresentable-range error"
+        ],
+        "observations": {},
+        "reply": {
+          "ok": true,
+          "result": {
+            "eigenvalues": [
+              {
+                "imaginary": 0,
+                "real": 1e+300
+              },
+              {
+                "imaginary": 0,
+                "real": 0
+              }
+            ],
+            "eigenvectors": [
+              [
+                {
+                  "imaginary": 0,
+                  "real": 1
+                },
+                {
+                  "imaginary": 0,
+                  "real": 0
+                }
+              ],
+              [
+                {
+                  "imaginary": 0,
+                  "real": 0
+                },
+                {
+                  "imaginary": 0,
+                  "real": 1
+                }
+              ]
+            ],
+            "maximumResidual": 1e-100,
+            "method": "Analytic real/complex 2\u00d72 eigendecomposition",
+            "notes": [
+              "Repeated or defective eigenvalues may have dependent eigenvectors; a complete eigenbasis is not assumed."
+            ]
+          }
+        }
+      },
+      "MCP": {
+        "passed": false,
+        "issues": [
+          "Expected explicit unrepresentable-range error"
+        ],
+        "observations": {},
+        "reply": {
+          "id": "unrepresentable-normalized-component",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"eigenvalues\":[{\"imaginary\":0,\"real\":1e+300},{\"imaginary\":0,\"real\":0}],\"eigenvectors\":[[{\"imaginary\":0,\"real\":1},{\"imaginary\":0,\"real\":0}],[{\"imaginary\":0,\"real\":0},{\"imaginary\":0,\"real\":1}]],\"maximumResidual\":1e-100,\"method\":\"Analytic real/complex 2\u00d72 eigendecomposition\",\"notes\":[\"Repeated or defective eigenvalues may have dependent eigenvectors; a complete eigenbasis is not assumed.\"]}",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "eigenvalues": [
+                {
+                  "imaginary": 0,
+                  "real": 1e+300
+                },
+                {
+                  "imaginary": 0,
+                  "real": 0
+                }
+              ],
+              "eigenvectors": [
+                [
+                  {
+                    "imaginary": 0,
+                    "real": 1
+                  },
+                  {
+                    "imaginary": 0,
+                    "real": 0
+                  }
+                ],
+                [
+                  {
+                    "imaginary": 0,
+                    "real": 0
+                  },
+                  {
+                    "imaginary": 0,
+                    "real": 1
+                  }
+                ]
+              ],
+              "maximumResidual": 1e-100,
+              "method": "Analytic real/complex 2\u00d72 eigendecomposition",
+              "notes": [
+                "Repeated or defective eigenvalues may have dependent eigenvectors; a complete eigenbasis is not assumed."
+              ]
+            }
+          }
+        }
+      }
+    }
+  ],
+  "scope": "Fixed actual binary64 eigenvalue and independent returned-vector residual checks. Not full linear-algebra, native UI or Beta acceptance.",
+  "separatelyInspectedBinarySource": {
+    "path": "/workspace/scratch/089b88c9dc40/Axiom",
+    "head": "632438bce975256b9b384708d597e38802d0c3c0",
+    "status": [],
+    "limit": "This identifies the inspected checkout; actual binary hashes and version are recorded independently."
+  },
+  "version": {
+    "build": "55",
+    "displayName": "Axiom 0.1.0 Beta 1",
+    "version": "0.1.0-beta.1"
+  },
+  "sourceFingerprintAfter": "e608735060184f78cb094400dc20a1c718d055b4c5e9ef532d4409cc8fd2091d",
+  "cliPassed": 10,
+  "mcpPassed": 10,
+  "passed": false,
+  "finishedAt": "2026-12-31T03:13:46.456296+00:00"
+}
