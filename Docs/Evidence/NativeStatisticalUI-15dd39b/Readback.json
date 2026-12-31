@@ -1,0 +1,374 @@
+{
+  "repoCommit": "95e092cd962ea1777644065ae6b757585a9f93f7",
+  "productExecuted": false,
+  "nativeExecuted": false,
+  "ciReaderStarted": false,
+  "libraries": {
+    "fflate": "three.js/r180/examples/jsm/libs/fflate.module.js (fflate 0.8.2, MIT)",
+    "sha256": "emn178/js-sha256/v0.11.1/src/sha256.js (MIT)"
+  },
+  "archives": [
+    {
+      "key": "uiZip",
+      "bytes": 5584837,
+      "sha256": "ea42467d2f64656338e5d17c3a8bfc4ad255b03bebee986658a0f43ec68e9f25",
+      "kind": "repository retained subset; full original ZIP not re-downloaded",
+      "members": 105,
+      "selected": [
+        "artifacts/native-student-ui/Attachments/manifest.json",
+        "artifacts/native-student-ui/Logs/test-without-building.log",
+        "artifacts/native-student-ui/Logs/xcresult-summary.log",
+        "artifacts/native-student-ui/NativeStudentUIResults.json",
+        "artifacts/native-student-ui/PointCoordinateCopy.json",
+        "artifacts/native-student-ui/ReadbackResults.json",
+        "artifacts/native-student-ui/StatisticalUIResults.json",
+        "artifacts/native-student-ui/UIResults.json"
+      ]
+    },
+    {
+      "key": "linuxZip",
+      "bytes": 3759473,
+      "sha256": "1cdc6dd5cb39e0a0b1325033b65c500bb9c999fc6ef46cd2840ff7f59003a1ae",
+      "kind": "full original ZIP matching official artifact 18332511202",
+      "members": 405,
+      "selected": [
+        "artifacts/portable-tests-swift-testing.xml",
+        "artifacts/portable-tests.xml",
+        "artifacts/protocol/ReferenceSuiteResults.json"
+      ]
+    }
+  ],
+  "files": [
+    {
+      "path": "artifacts/native-student-ui/Attachments/manifest.json",
+      "bytes": 78340,
+      "sha256": "ba8387f92d6937f5f182562b726eb081f2481c9a08f3ca834650d8f9212de035"
+    },
+    {
+      "path": "artifacts/native-student-ui/Logs/test-without-building.log",
+      "bytes": 192521,
+      "sha256": "7104d9623b147ca951e54fa807e31590cfeff460159aca30b61429a1aa94a88f"
+    },
+    {
+      "path": "artifacts/native-student-ui/Logs/xcresult-summary.log",
+      "bytes": 1532,
+      "sha256": "9ba4feec7f39cdb731a63bf79efa67755b961e96eb5af2d4a4e4b1e5575289cf"
+    },
+    {
+      "path": "artifacts/native-student-ui/NativeStudentUIResults.json",
+      "bytes": 16977,
+      "sha256": "1ec339a0a3ef395ba76ee684d29f6eb811f5b92253e8a8dcd7161eee801408c3"
+    },
+    {
+      "path": "artifacts/native-student-ui/PointCoordinateCopy.json",
+      "bytes": 1120,
+      "sha256": "9baca630c2ffecfee24db1a86505bea8437b34e55e967498c756d9cc0065402a"
+    },
+    {
+      "path": "artifacts/native-student-ui/ReadbackResults.json",
+      "bytes": 160190,
+      "sha256": "b38703726a6221f0ba3ca153fafed5d153972b968611d711e2b2046edf0dece1"
+    },
+    {
+      "path": "artifacts/native-student-ui/StatisticalUIResults.json",
+      "bytes": 1064,
+      "sha256": "9ff99f3538e0f8a1b8817097c2f16678c4c299dba20cababac4d7d53e72234b5"
+    },
+    {
+      "path": "artifacts/native-student-ui/UIResults.json",
+      "bytes": 25669,
+      "sha256": "153018ab77dd5b353abc284af91e5d4847c5494a486346880a1908c3741c258e"
+    },
+    {
+      "path": "artifacts/portable-tests-swift-testing.xml",
+      "bytes": 10489,
+      "sha256": "3db4c581d3d87a5eaa1c123e1bf26aa2afaf04e582251d996cb2bf489dd8f9d9"
+    },
+    {
+      "path": "artifacts/portable-tests.xml",
+      "bytes": 238183,
+      "sha256": "537dfdd9b6a7fbc33a5c18b33f727de5380f262cad7518e4926235c68b0029a0"
+    },
+    {
+      "path": "artifacts/protocol/ReferenceSuiteResults.json",
+      "bytes": 31051,
+      "sha256": "c6e9d35b4f1d25227615ae903206070c0d66c4ac51f80ea02c7f2ccaf6812372"
+    }
+  ],
+  "recordedUTC": "2026-12-31 13:24:59 UTC",
+  "reader": {
+    "runtime": "Tool V8 isolate; no local executor, no new CI, no product execution",
+    "fflateSource": "https://github.com/mrdoob/three.js/blob/r180/examples/jsm/libs/fflate.module.js",
+    "fflateVersion": "0.8.2",
+    "fflateSourceSHA256": "209a4412eb48ce609edb4391992a792ffcc3983d30ee7e2b0b89a8c470f3cd8a",
+    "fflateAdaptation": "Removed ES-module export declarations only to call the existing synchronous decompressor in V8",
+    "hashSource": "https://github.com/emn178/js-sha256/blob/v0.11.1/src/sha256.js",
+    "hashVersion": "0.11.1",
+    "hashSourceSHA256": "2db6c8e554fbee14672368a0d7551a8ddd841ee96c91526eb7987a0179cfc717",
+    "xmlSource": "https://github.com/isaacs/sax-js/blob/v1.4.1/lib/sax.js",
+    "xmlVersion": "1.4.1",
+    "xmlSourceSHA256": "e221d28f41ed2b3d7122cf5962772cffe43ae976d8c060cc116470d5cedf54c0",
+    "purpose": "Read-only archive/UTF-8/XML parsing and existing SHA256 verification; no dependency or product source changes"
+  },
+  "native": {
+    "originalRunID": 52966194388,
+    "originalJobID": 163990760288,
+    "officialArtifact": {
+      "id": 18331607342,
+      "name": "Axiom-student-evidence-15dd39baeabaf5cbe8fde2f2eae1f951bbecc84a",
+      "size_in_bytes": 16567341,
+      "url": "https://api.github.com/repos/airanluo-dot/Axiom/actions/artifacts/18331607342",
+      "archive_download_url": "https://api.github.com/repos/airanluo-dot/Axiom/actions/artifacts/18331607342/zip",
+      "expired": false,
+      "created_at": "2026-12-31T13:10:09Z",
+      "expires_at": "2027-01-14T13:10:06Z",
+      "updated_at": "2026-12-31T13:10:09Z",
+      "digest": "sha256:2e7cd22378aac5a413039d908fa4be4eaa9bccee8bcce8442b1e92dc30fa00c8",
+      "workflow_run": {
+        "id": 52966194388,
+        "repository_id": 1518101032,
+        "head_repository_id": 1518101032,
+        "head_branch": "codex/cloud-student-20261231",
+        "head_sha": "15dd39baeabaf5cbe8fde2f2eae1f951bbecc84a"
+      }
+    },
+    "fullOfficialZIPRedownloaded": false,
+    "retainedSubsetRepositoryCommit": "95e092cd962ea1777644065ae6b757585a9f93f7",
+    "retainedSubsetRepositoryBlob": "2f0ae3be8df2ef69f192fb06d6486c063ad1382d",
+    "sourceCommit": "15dd39baeabaf5cbe8fde2f2eae1f951bbecc84a",
+    "sourceFingerprint": "a0d06149f64d2fb350318773ad6d9f09224887e3bb31746698dd422c7f80ce01",
+    "environment": {
+      "system": "Darwin",
+      "machine": "arm64",
+      "platform": "macOS-27.0.1-arm64-arm-64bit-Mach-O",
+      "macos": "27.0.1",
+      "xcode": "Xcode 27.1\nBuild version 27A9275",
+      "sdk": "27.0",
+      "hw.model": "VirtualMac2,1",
+      "hw.memsize": "7516192768"
+    },
+    "actualRunnerPassed": false,
+    "verificationIssues": [
+      "Actual XCUITest execution failed",
+      "Native UI result gate: The native UI result did not pass",
+      "The actual statistical input/Canvas/inspector/save/reopen workflow did not complete",
+      "The real statistical controls, Save As, Undo/Redo and reopen workflow did not complete",
+      "No UI-saved statistical document; helpers were not allowed to create one"
+    ],
+    "xcresult": {
+      "totalTestCount": 2,
+      "passedTests": 1,
+      "failedTests": 1,
+      "skippedTests": 0,
+      "expectedFailures": 0,
+      "testFailures": [
+        {
+          "failureText": "failed: caught error: \"WorkflowFailure(message: \"The visible statistical summary differs at binCount\")\"",
+          "targetName": "AxiomStudentUITests",
+          "testIdentifier": 2,
+          "testIdentifierString": "StudentWorkflowUITests/testTypedStatisticalPlotsSaveAndReopen()",
+          "testIdentifierURL": "test://com.apple.xcode/Axiom/AxiomStudentUITests/StudentWorkflowUITests/testTypedStatisticalPlotsSaveAndReopen",
+          "testName": "testTypedStatisticalPlotsSaveAndReopen()"
+        }
+      ]
+    },
+    "statisticalReceipt": {
+      "appPath": "/Users/runner/work/Axiom/Axiom/dist/Axiom.app",
+      "currentStep": "input-1",
+      "documentPath": "/Users/runner/work/Axiom/Axiom/artifacts/native-student-ui/Documents/StatisticalWorkflow.axiom",
+      "error": "The visible statistical summary differs at binCount",
+      "finderSelectionVerification": "not-run",
+      "fullVisualReview": "pending",
+      "inputMethod": "visible native formula source editor; synthesized keyboard events",
+      "inputs": [
+        {
+          "source": "histogram([-7,-7,-7,-6,-6,-5],1/2)",
+          "title": "统计直方图"
+        },
+        {
+          "source": "dotplot([0,0,1,1,1,2],1/2)",
+          "title": "统计点图"
+        },
+        {
+          "source": "boxplot([7/2,4,4,4,5,5,5,6,6,13/2,19/2])",
+          "title": "统计箱线图"
+        }
+      ],
+      "launchBlockCount": 1,
+      "launchWindowCount": 1,
+      "nativeUIExecuted": true,
+      "newDocumentCommand": "command-n-after-restored-point",
+      "physicalMacAcceptance": "pending",
+      "schemaVersion": 1,
+      "status": "failed",
+      "test": "testTypedStatisticalPlotsSaveAndReopen"
+    },
+    "envelope": {
+      "path": "artifacts/native-student-ui/Attachments/96356AE4-6C9E-4780-BF88-C1F97E533F49.json",
+      "bytes": 851298,
+      "sha256": "8ad3f80acce3a02b24735f703a19cbda94e76b37dbff4b4cc4bbdc77dde481f5",
+      "manifestTestIdentifier": "StudentWorkflowUITests/testTypedStatisticalPlotsSaveAndReopen()",
+      "allNestedFilesIndependentlyVerified": [
+        {
+          "name": "StatisticalUIResults.json",
+          "bytes": 1064,
+          "sha256": "9ff99f3538e0f8a1b8817097c2f16678c4c299dba20cababac4d7d53e72234b5"
+        },
+        {
+          "name": "stat-failure-accessibility.txt",
+          "bytes": 43055,
+          "sha256": "085d6e8ca3b1bfdd068083de2d99a9d0720cb00c60d21d4590acb57562de696c"
+        },
+        {
+          "name": "stat-failure.png",
+          "bytes": 175516,
+          "sha256": "4caafeabbeded95b07e5af4203d8766621f57f6a60d89f3357efec9df831530b"
+        },
+        {
+          "name": "stat00-empty-workspace-accessibility.txt",
+          "bytes": 31761,
+          "sha256": "1412c8279878c2e432ef35b085da2186d4ae65c0ebbe4127d04b0716e88c3e21"
+        },
+        {
+          "name": "stat00-empty-workspace.png",
+          "bytes": 157861,
+          "sha256": "e68991aa663334a86d9d59f4f718b76ec5d31dc1211da4dcfa19b9c78ffe94fb"
+        },
+        {
+          "name": "stat99-final-ui-state-accessibility.txt",
+          "bytes": 43055,
+          "sha256": "2f11d13140c6c70be9e516d3f4cf688861243b3edc8f51a63fe7db0efa9271e0"
+        },
+        {
+          "name": "stat99-final-ui-state.png",
+          "bytes": 175647,
+          "sha256": "cc465335d093f4b4c378a0c046cb34a004a9655e4c34dc78ee63ab7cf7c1388d"
+        }
+      ]
+    },
+    "observedStat99AX": [
+      "StaticText, 0x7a8f989b80, {{891.0, 123.0}, {113.0, 16.0}}, identifier: 'workspace.analysis.statistical.kind', value: 直方图 / Histogram, Disabled",
+      "StaticText, 0x7a8f98a1c0, {{995.0, 143.0}, {9.0, 16.0}}, identifier: 'workspace.analysis.statistical.count', value: 6, Disabled",
+      "StaticText, 0x7a8f989900, {{996.0, 163.0}, {8.0, 16.0}}, identifier: 'workspace.analysis.statistical.binCount', value: 5, Disabled",
+      "StaticText, 0x7a8f98b340, {{985.0, 183.0}, {19.0, 16.0}}, identifier: 'workspace.analysis.statistical.binWidth', value: 0.5, Disabled",
+      "StaticText, 0x7a8f98abc0, {{978.0, 203.0}, {26.0, 16.0}}, identifier: 'workspace.analysis.statistical.scale', value: 频数, Disabled"
+    ],
+    "missingFromRetainedSubset": [
+      "artifacts/native-student-ui/StatisticalSettingsUIResults.json"
+    ],
+    "boundary": "The retained repository subset and each selected member were independently hashed. The complete original 16,567,341-byte UI artifact was not downloaded again, so its official ZIP digest is metadata, not a new download verification. The original statistical failure and every failure gate remain failures."
+  },
+  "portable": {
+    "originalRunID": 52969460666,
+    "originalJobID": 164001574937,
+    "officialArtifact": {
+      "id": 18332511202,
+      "name": "Axiom-core-evidence-dfcf04b3da8732e7de907b6d02b6f6e48f7bea7c",
+      "size_in_bytes": 3759473,
+      "url": "https://api.github.com/repos/airanluo-dot/Axiom/actions/artifacts/18332511202",
+      "archive_download_url": "https://api.github.com/repos/airanluo-dot/Axiom/actions/artifacts/18332511202/zip",
+      "expired": false,
+      "created_at": "2026-12-31T13:09:43Z",
+      "expires_at": "2027-01-14T13:09:41Z",
+      "updated_at": "2026-12-31T13:09:43Z",
+      "digest": "sha256:1cdc6dd5cb39e0a0b1325033b65c500bb9c999fc6ef46cd2840ff7f59003a1ae",
+      "workflow_run": {
+        "id": 52969460666,
+        "repository_id": 1518101032,
+        "head_repository_id": 1518101032,
+        "head_branch": "codex/cloud-integration-20261231",
+        "head_sha": "861d4dd51c7971f2a048a3c1a595f844d291171a"
+      }
+    },
+    "repositoryArchiveBlob": "aa4bdd55109196f7ae9672429c9671086910e138",
+    "fullOriginalZIPIndependentlyMatchedOfficialBytesAndSHA": true,
+    "actualSourceCommit": "dfcf04b3da8732e7de907b6d02b6f6e48f7bea7c",
+    "pullRequestHead": "861d4dd51c7971f2a048a3c1a595f844d291171a",
+    "xml": [
+      {
+        "path": "artifacts/portable-tests.xml",
+        "bytes": 238183,
+        "sha256": "537dfdd9b6a7fbc33a5c18b33f727de5380f262cad7518e4926235c68b0029a0",
+        "suites": [
+          {
+            "name": "TestResults",
+            "errors": "0",
+            "tests": "1478",
+            "failures": "0",
+            "time": "215.11452707399982"
+          }
+        ],
+        "caseCount": 1478,
+        "uniqueIdentities": 1478,
+        "duplicateIdentities": [],
+        "elementCounts": {
+          "failure": 0,
+          "error": 0,
+          "skipped": 0
+        },
+        "badTimeCount": 0
+      },
+      {
+        "path": "artifacts/portable-tests-swift-testing.xml",
+        "bytes": 10489,
+        "sha256": "3db4c581d3d87a5eaa1c123e1bf26aa2afaf04e582251d996cb2bf489dd8f9d9",
+        "suites": [
+          {
+            "name": "TestResults",
+            "errors": "0",
+            "tests": "75",
+            "failures": "0",
+            "skipped": "0",
+            "time": "0.364013537"
+          }
+        ],
+        "caseCount": 75,
+        "uniqueIdentities": 75,
+        "duplicateIdentities": [],
+        "elementCounts": {
+          "failure": 0,
+          "error": 0,
+          "skipped": 0
+        },
+        "badTimeCount": 0
+      }
+    ],
+    "references": {
+      "schemaVersion": 1,
+      "sourceCommit": "dfcf04b3da8732e7de907b6d02b6f6e48f7bea7c",
+      "sourceFingerprint": "88fecb0ded791ed14a20bf71fd86a11d695aecfce5a265d3669670dfc78fe6e7",
+      "version": {
+        "major": 0,
+        "minor": 1,
+        "patch": 0,
+        "prerelease": [
+          "beta",
+          "1"
+        ],
+        "build": 68,
+        "product": "Axiom",
+        "marketing": "0.1.0",
+        "semver": "0.1.0-beta.1",
+        "tag": "v0.1.0-beta.1",
+        "title": "Axiom 0.1.0 Beta 1",
+        "channel": "beta"
+      },
+      "worktreeChanges": [],
+      "startedAt": "2026-12-31T13:07:00.778692+00:00",
+      "finishedAt": "2026-12-31T13:09:41.216656+00:00",
+      "passed": true,
+      "count": 69,
+      "nonzero": [],
+      "uniqueScripts": 69
+    },
+    "nativeJob": {
+      "id": 164001574598,
+      "status": "completed",
+      "conclusion": "cancelled",
+      "steps": null
+    },
+    "boundary": "These are the original dfcf/861 Linux records, not a rerun of strict integration 0b2982d. The release-policy relaxation in 861 is excluded from the strict branch; its CI green cannot waive any of the 358 requirements or physical/native acceptance."
+  },
+  "completeAcceptance": "pending",
+  "newTestsRun": 0
+}

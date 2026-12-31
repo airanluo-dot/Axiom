@@ -8298,6 +8298,12 @@
           "record": "Docs/Evidence/Cloud-Student-d6e714e.zip",
           "sha256": "42ce880a431d986c115ab2bb0a2911dd70ee7273b6c6fff2ffccc7b744baa008",
           "scope": "The real Save sheet opened. Its filename field was not recognized by the previous test harness."
+        },
+        {
+          "sourceCommit": "3a32d82eea3cacac756150c7e1b5911eb3a7640e",
+          "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52975186707",
+          "record": "Docs/Evidence/FinderControls-3a32d82/Metadata.json",
+          "scope": "Independent Finder target and window/file selection binding implemented. Linux configuration, 37 verifier controls and 16 unchanged full-scope metadata checks passed. Earlier configuration failure retained. No Xcode build or Finder UI execution occurred; final/native/physical acceptance remains pending."
         }
       ]
     },
@@ -10240,11 +10246,11 @@
     "build": 68,
     "branch": "codex/full-scope-continuation-20261231",
     "restoredCommit": "1d0745ae81c70933db1561661dfa92bdc8ed5745",
-    "implementationParent": "0b2982df582207385ac7de4a5a5e7892cd1fbda2",
+    "implementationParent": "3c00c605519bc8ced99619e7f9b34dcfe47fc4b3",
     "continuation": "Docs/DevelopmentProgress.md",
-    "verificationRecord": "Docs/NativeStatisticalSettingsUI.md",
-    "validation": "Selected the native statistical label/value repair after the preserved 15dd39b failure. All original mathematical inputs and expected results, both original student methods and all 358 final pending requirements remain unchanged. This strict integration has no complete same-source Linux/Mac result.",
-    "ciStatus": "Run 52969460666 completed with failure: its Linux checkout dfcf04b3da8732e7de907b6d02b6f6e48f7bea7c passed 1478 XCTest, 75 Swift Testing and 69 reference scripts; its native job was cancelled before executing steps. Candidate a69bcfdc has actual student-native run 52971447946 in progress. Neither result is assigned to this new strict commit.",
+    "verificationRecord": "Docs/FinderWorkflow.md",
+    "validation": "Saved the independent native Finder scenario and its exact source-bound Linux verifier evidence, plus independently decoded original statistical and portable records. This integration has not executed Finder or a complete same-source native/portable run. Complex inverse alternatives remain isolated until their shared entry and limits are reconciled.",
+    "ciStatus": "The strict branch is checkpointed without starting another Mac while a69bcfdc student run 52971447946 executes. Finder source 3a32d82 has only Linux configuration/control evidence. Existing 861/dfcf Linux results do not belong to this source.",
     "sourceIdentity": "The next executing pipeline must record its actual sourceCommit and sourceFingerprint; older fingerprints only describe their original runs.",
     "releaseStatus": "Blocked; all 358 original requirements remain pending final acceptance.",
     "latestActualNativeMultiwindow": {
@@ -10495,6 +10501,27 @@
         "candidateNativeResult": "in-progress",
         "integratedVerification": "not-run",
         "physicalAcceptance": "pending"
+      },
+      "finder": {
+        "implementationSource": "3a32d82eea3cacac756150c7e1b5911eb3a7640e",
+        "proofCommit": "d75e759a4be6e0b18ede72d363a6a3ebfd0e38e7",
+        "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52975186707",
+        "originalControlsRetained": 35,
+        "totalControlsPassed": 37,
+        "scopeGateChecks": 16,
+        "record": "Docs/Evidence/FinderControls-3a32d82/Metadata.json",
+        "nativeExecution": "not-run",
+        "physicalAcceptance": "pending",
+        "nextCommand": "python3 script/test_native_finder_ui.py --app dist/Axiom.app --student-output artifacts/native-student-ui --output artifacts/native-finder-ui"
+      },
+      "independentArchiveReadback": {
+        "proofCommit": "a522eb20ae3c8c9dbdbe37ed04a0de48a25c0357",
+        "records": [
+          "Docs/NativeStatistical15ddReadback.md",
+          "Docs/StatisticalNames68Readback.md",
+          "Docs/GaussianDeterminant68Readback.md"
+        ],
+        "newProductTestsExecuted": false
       }
     },
     "parallelPRHead": "861d4dd51c7971f2a048a3c1a595f844d291171a",

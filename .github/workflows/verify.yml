@@ -106,6 +106,8 @@ jobs:
           python3 script/test_native_component_host.py --check-configuration
           python3 script/test_native_component_host.py --self-test
           python3 script/test_document_file_cleanup.py --output artifacts/document-file-cleanup/Results.json
+          python3 script/test_native_finder_ui.py --check-configuration
+          python3 script/test_native_finder_evidence.py --output artifacts/finder-evidence-controls/Results.json
           python3 script/test_native_statistical_ui_controls.py
           python3 script/test_native_statistical_settings_controls.py
           python3 script/test_native_student_artifact_replay.py
@@ -151,6 +153,7 @@ jobs:
             artifacts/file-management/ReferenceResults.json
             artifacts/document-compatibility/
             artifacts/document-file-cleanup/
+            artifacts/finder-evidence-controls/
             artifacts/statistical-persistence/
             artifacts/document-list/ReferenceResults.json
             artifacts/drag-source/ReferenceResults.json
@@ -415,6 +418,12 @@ jobs:
           python3 script/emit_native_test_evidence.py --profile student-ui
           --artifacts artifacts/native-student-ui
           --test-step-outcome '${{ steps.native-student-ui.outcome }}'
+      - name: Verify Finder selection and real double-click of the UI-saved document
+        id: native-finder-ui
+        if: ${{ !cancelled() && steps.distribution.outcome == 'success' }}
+        run: >-
+          python3 script/test_native_finder_ui.py --app dist/Axiom.app
+          --student-output artifacts/native-student-ui --output artifacts/native-finder-ui
       - name: Preserve final native and helper process failure diagnostics
         if: ${{ always() && steps.native-environment.outcome == 'success' }}
         run: python3 script/collect_native_crash_reports.py --since artifacts/native-crashes/job-start
@@ -429,6 +438,12 @@ jobs:
             artifacts/recognition-check/
             artifacts/handwriting-diagnostics/
             artifacts/native-student-ui/*.json
+            artifacts/native-finder-ui/*.json
+            artifacts/native-finder-ui/DerivedData/Build/Products/*.xctestrun
+            artifacts/native-finder-ui/*.png
+            artifacts/native-finder-ui/*-accessibility.txt
+            artifacts/native-finder-ui/Logs/
+            artifacts/native-finder-ui/Attachments/
             artifacts/native-component-host/*.json
             artifacts/native-component-host/*.xctestrun
             artifacts/native-component-host/Logs/
@@ -500,6 +515,7 @@ jobs:
             artifacts/file-management/ReferenceResults.json
             artifacts/document-compatibility/
             artifacts/document-file-cleanup/
+            artifacts/finder-evidence-controls/
             artifacts/statistical-persistence/
             artifacts/document-list/ReferenceResults.json
             artifacts/drag-source/ReferenceResults.json
@@ -556,6 +572,7 @@ jobs:
             artifacts/native-student-ui/Build.xcresult/
             artifacts/native-student-ui/StudentUI.xcresult/
             artifacts/native-component-host/*.xcresult/
+            artifacts/native-finder-ui/*.xcresult/
             artifacts/native-component-host/Attachments/
           if-no-files-found: warn
           retention-days: 14

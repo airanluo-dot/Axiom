@@ -1,5 +1,21 @@
 # Axiom development continuation
 
+## 独立 Finder 验证与原件复核已保存（尚未原生执行）
+
+此检查点从严格 `3c00c605519bc8ced99619e7f9b34dcfe47fc4b3` 接续，保留其统计字段修复、完整目标及发布门禁。合入 `d75e759a4be6e0b18ede72d363a6a3ebfd0e38e7` 的独立 Finder 目标和 `a522eb20ae3c8c9dbdbe37ed04a0de48a25c0357` 的原件核验。版本仍为 0.1.0 Beta 1 / Build 68；没有改动生成版本配置或发布任何安装包。
+
+Finder 只使用原学生 UI 真正保存、同源码同二进制并已由 CLI/MCP 读回的文件。独立真实 New 窗口、原文件块 ID、文件字节及 inode 共同限定场景；保存/重开的窗口不会与其他恢复文档混用。每次候选文件单击后由 Finder 真实 Cmd-C 提供 URI，再核对路径和文件身份，核对通过才截图或双击。没有向文档或剪贴板写入预期答案，也没有重置默认关联。原学生两方法、全部数学期望与旧失败保留。
+
+[3a32d82 的 Linux 运行](https://github.com/airanluo-dot/Axiom/actions/runs/52975186707)实际通过配置、37 项证据控制（保留原 35 项，新增两项点击/路径绑定控制）和 16 项原 scope/status gate；真正 release gate 继续被完整验收要求阻止。先前 `017cbf` 配置失败、`37b49bc` 的 35 项通过均保留。此运行没有执行 Xcode 或 Finder；不能将 FILES-005 改为原生通过。原件在 `Docs/Evidence/FinderControls-3a32d82/`，操作与接续命令见 [FinderWorkflow.md](FinderWorkflow.md)。
+
+完整 verify 已接入 Finder 配置/控制与独立 Mac 场景：在原学生步骤后执行，不以整个统计场景 success 作为前置条件，而由原学生方法、真实附件和输入来源核验决定是否运行。保留 Finder 原 JSON、日志、截图、AX、附件、xctestrun 及完整 xcresult。当前没有为此检查点启动重复的整套 Mac。
+
+三个独立原件说明已入库：[15dd 统计失败及 dfcf 官方 Linux 原件](NativeStatistical15ddReadback.md)、[统计名称候选](StatisticalNames68Readback.md)、[Gaussian 行列式前后原件](GaussianDeterminant68Readback.md)。记录只归属各自真实提交/工作区指纹；后两份局部结果不是严格分支的新执行。行列式原 27 例前后未变，两处新增测试的错误手算/位数界限修正及原失败都明确保留。
+
+矩阵求逆的 `9306d64` 已有实际 focused success；并行 `3de04eb` 另含 Gaussian 求逆入口、单项/置换矩阵和不同范围。两者仍在各自分支保存，正在统一公开入口、精确源、容差残差和资源范围，尚未在本检查点叠加。下一完整候选必须保留两方已验证能力及原失败，执行新源码的全部共享与 Mac 验证。a69 学生 Mac 运行 [52971447946](https://github.com/airanluo-dot/Axiom/actions/runs/52971447946)的最终结果另行核对，不能沿用旧截图宣布通过。
+
+原始 358 项 ID、要求、automatedVerification 和最终 pending 状态保持。本检查点没有并入 main、没有创建标签/Release，完整集成和实体 Mac 验收仍未完成。
+
 ## 统计字段修复接续（Build 68，完整验收仍未通过）
 
 从 `0b2982df582207385ac7de4a5a5e7892cd1fbda2` 继续，选择并行 `a69bcfdc99dcaf49ec16880004b7a2e6daa4f4a3` 的原生统计字段修复与对应验证器，不采用并行分支的 trial 发布豁免。原始 358 项身份、要求、最终 pending 状态、严格发布门禁和全部旧失败保留。
