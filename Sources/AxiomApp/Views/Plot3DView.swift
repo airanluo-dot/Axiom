@@ -108,17 +108,22 @@ struct Plot3DView: View {
                 .accessibilityLabel("三维数学图像")
                 .accessibilityValue("\(snapshot.meshes.count) 个曲面，\(snapshot.curves.count) 条空间曲线，\(snapshot.meshes.reduce(0) { $0 + $1.mesh.triangles.count }) 个三角面")
                 .accessibilityHint("方向键旋转，或使用相机菜单中的旋转与缩放命令。图形数据可通过 Agent 接口读取。")
-                .overlay(alignment: .bottomLeading) {
-                    if !displayedDiagnostics.isEmpty {
-                        ScrollView {
-                            VStack(alignment: .leading, spacing: 4) {
-                                ForEach(displayedDiagnostics, id: \.self) { Text($0).font(.caption).textSelection(.enabled) }
-                            }.padding(10)
+            if !displayedDiagnostics.isEmpty {
+                Divider()
+                ScrollView {
+                    VStack(alignment: .leading, spacing: 3) {
+                        ForEach(displayedDiagnostics, id: \.self) { diagnostic in
+                            Text(diagnostic).textSelection(.enabled)
+                                .accessibilityIdentifier("workspace.plot3d.diagnostic")
                         }
-                        .frame(maxHeight: 150)
-                        .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 8)).padding(10)
                     }
+                    .font(.caption)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .padding(.horizontal, 10).padding(.vertical, 4)
                 }
+                .scrollBounceBehavior(.basedOnSize)
+                .frame(height: CGFloat(min(5, displayedDiagnostics.count) * 20 + 10))
+            }
         }
         .task(id: geometryInput) { await render() }
         .onDisappear { interactionWorker?.cancel() }
@@ -286,11 +291,12 @@ private struct NativeSurfaceView: NSViewRepresentable {
         view.backgroundColor = .textBackgroundColor
         view.preferredFramesPerSecond = 120
         view.rendersContinuously = false
-        view.defaultCameraController.inertiaEnabled = true
+        view.applyReduceMotion(context.environment.accessibilityReduceMotion)
         return view
     }
 
     func updateNSView(_ view: NativePlotSceneView, context: Context) {
+        view.applyReduceMotion(context.environment.accessibilityReduceMotion)
         view.onRibbonDiagnostics = onRibbonDiagnostics
         let coordinator = context.coordinator
         coordinator.session.begin = beginInteraction

@@ -10,6 +10,7 @@ struct WorkspaceView: View {
     @Bindable var document: NativeWorkspaceDocument
     @Environment(\.undoManager) private var undoManager
     @Environment(\.openDocument) private var openDocument
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @SceneStorage("workspacePresentation") private var presentation = "automatic"
     @SceneStorage("workspaceInspectorVisible") private var inspectorVisible = true
     @State private var selectedID: UUID?
@@ -261,7 +262,16 @@ struct WorkspaceView: View {
                     .frame(minWidth: geometry.size.width, alignment: .top)
                 }
                 .onChange(of: selectedID) { _, id in
-                    if let id { withAnimation(.easeInOut(duration: 0.2)) { reader.scrollTo(id, anchor: .top) } }
+                    guard let id else { return }
+                    if reduceMotion {
+                        var transaction = Transaction(animation: nil)
+                        transaction.disablesAnimations = true
+                        withTransaction(transaction) { reader.scrollTo(id, anchor: .top) }
+                    } else {
+                        withAnimation(.easeInOut(duration: 0.2)) {
+                            reader.scrollTo(id, anchor: .top)
+                        }
+                    }
                 }
             }
         }

@@ -3021,9 +3021,16 @@
       "module": "AxiomPlot",
       "source": "Docs/ProductRequirements.md",
       "implementation": "partial",
-      "automatedVerification": "not_run",
+      "automatedVerification": "partial_pass",
       "acceptance": "pending",
-      "evidence": []
+      "evidence": [
+        {
+          "build": 65,
+          "sourceFingerprint": "d89ba5d476ce96e8cbebf9b50633f68e7532ea4e7806f69f96da04076c1c6999",
+          "record": "Docs/Evidence/Cloud-DisplayPreferences.json",
+          "scope": "Dynamic bounds and cross-protocol saved slider formulas."
+        }
+      ]
     },
     {
       "id": "PLOT2-015",
@@ -3031,9 +3038,16 @@
       "module": "AxiomPlot",
       "source": "Docs/ProductRequirements.md",
       "implementation": "partial",
-      "automatedVerification": "not_run",
+      "automatedVerification": "partial_pass",
       "acceptance": "pending",
-      "evidence": []
+      "evidence": [
+        {
+          "build": 65,
+          "sourceFingerprint": "d89ba5d476ce96e8cbebf9b50633f68e7532ea4e7806f69f96da04076c1c6999",
+          "record": "Docs/Evidence/Cloud-DisplayPreferences.json",
+          "scope": "Measured playback, one undo for a run, pause and reverse direction, invalid tick rejection. No native gesture assertion."
+        }
+      ]
     },
     {
       "id": "PLOT2-016",
@@ -3473,6 +3487,12 @@
           "testSource": "Tests/AxiomAppTests/NativeCameraTests.swift",
           "result": "Docs/Evidence/Native-Build45-Log-Excerpts.txt",
           "scope": "All 7 actual camera tests passed within the 54 passing native App Swift Testing cases, including SCNView capture/apply and node identity. Physical trackpad, VoiceOver and frame pacing remain pending."
+        },
+        {
+          "build": 65,
+          "sourceFingerprint": "d89ba5d476ce96e8cbebf9b50633f68e7532ea4e7806f69f96da04076c1c6999",
+          "record": "Docs/Evidence/Cloud-DisplayPreferences.json",
+          "scope": "Camera sampling, stale transaction handling and unchanged geometry inputs passed in the portable adapter. SceneKit preference execution pending."
         }
       ]
     },
@@ -5471,9 +5491,16 @@
       "module": "AxiomApp",
       "source": "Docs/ProductRequirements.md",
       "implementation": "partial",
-      "automatedVerification": "not_run",
+      "automatedVerification": "partial_pass",
       "acceptance": "pending",
-      "evidence": []
+      "evidence": [
+        {
+          "build": 65,
+          "sourceFingerprint": "d89ba5d476ce96e8cbebf9b50633f68e7532ea4e7806f69f96da04076c1c6999",
+          "record": "Docs/Evidence/Cloud-DisplayPreferences.json",
+          "scope": "Actual measured timer duration, manual click restrictions and single undo transaction for a run on Linux. Native timer UI pending."
+        }
+      ]
     },
     {
       "id": "WORK-005",
@@ -8556,19 +8583,19 @@
     "branch": "codex/cloud-computation-20261231",
     "restoredCommit": "1d0745ae81c70933db1561661dfa92bdc8ed5745",
     "continuation": "Docs/DevelopmentProgress.md",
-    "validation": "The combined workspace verifier checked both executable hashes, adjacent resources, fixed read count and source fingerprint before and after the run. All 14 reads passed per direction, including action rejection and file-byte preservation. The original d53ae33 CI log preserves the 27 earlier assertion failures.",
+    "validation": "The notebook uses an animation-free selection transaction under Reduce Motion. The SceneKit adapter disables inertia without changing the document pose. Card backgrounds respond to Reduce Transparency and Increased Contrast. The 3D diagnostics no longer cover the viewport. ARM64 Swift syntax parsed. Linux passed 65 XCTest, 14 Swift Testing cases and both real protocol checks, including live timers, slider playback and undo. The two new native rendering/camera methods still require macOS.",
     "verificationRecord": "Docs/OfflineContinuation-2026-12-31.md",
     "previousImplementationCommit": "1e97c96009098713cdb685c8a74220401dfb4e3d",
-    "implementationParent": "6f6a31a1719c6cb660a28870eb1d8eae6258982f",
+    "implementationParent": "8f1bf0e810a7b8a49cba20dcc3123cb4a40ad3c5",
     "previousReferenceResults": "Docs/Evidence/Build60-ReferenceResults.json",
     "previousCI": "https://github.com/airanluo-dot/Axiom/actions/runs/52914142268",
     "previousCIResults": "Docs/Evidence/Cloud-Build64-Native.json",
     "ciStatus": "This local source has no Mac or physical acceptance yet. Read the latest source-specific links in Docs/DevelopmentProgress.md.",
-    "sourceFingerprint": "d7ab312a74a63aedac7d3662ece7f04cf2c1465774aaeab134eaecf3b765cdde",
+    "sourceFingerprint": "d89ba5d476ce96e8cbebf9b50633f68e7532ea4e7806f69f96da04076c1c6999",
     "previousNativeCIResults": "Docs/Evidence/Cloud-Build64-Native.json",
     "lastCompleteSharedSourceFingerprint": "3c3be67526a7afe257021f790b0a1daadfc85eea998a93c502ce55f39af0476d",
     "lastCompleteSharedReferenceResults": "Docs/Evidence/Cloud-build64-Results.json",
-    "moduleReferenceResults": "Docs/Evidence/Cloud-WorkspaceAngleReopen65.json",
+    "moduleReferenceResults": "Docs/Evidence/Cloud-DisplayPreferences.json",
     "conicReferenceResults": "Docs/Evidence/Build60-Conic-Results.json",
     "normalReferenceResults": "Docs/Evidence/Build60-Normal-Results.json",
     "mergedSource": "8eecb43bbc4a9b5d5d5e307323ad5410836c63a3",

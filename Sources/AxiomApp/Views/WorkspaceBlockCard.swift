@@ -5,7 +5,24 @@ import AxiomDocument
 import AxiomAutomation
 import AxiomMath
 
+/// The document surface follows the system appearance. These preferences
+/// change the panel, leaving user-selected graph and fill opacity intact.
+struct WorkspaceCardBackground: View {
+    let reduceTransparency: Bool
+    let increasedContrast: Bool
+
+    var body: some View {
+        let shape = RoundedRectangle(cornerRadius: 10)
+        let border = increasedContrast ? Color.primary :
+            Color(nsColor: .separatorColor).opacity(reduceTransparency ? 1 : 0.45)
+        shape.fill(Color(nsColor: .textBackgroundColor).opacity(reduceTransparency ? 1 : 0.65))
+            .overlay(shape.stroke(border, lineWidth: increasedContrast ? 1.5 : 1))
+    }
+}
+
 struct WorkspaceBlockCard: View {
+    @Environment(\.accessibilityReduceTransparency) private var reduceTransparency
+    @Environment(\.colorSchemeContrast) private var contrast
     @Binding var block: MathBlock
     var workspace: WorkspaceDocument
     var result: BlockEvaluation?
@@ -88,8 +105,9 @@ struct WorkspaceBlockCard: View {
         }
         .padding(16)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(Color(nsColor: .textBackgroundColor).opacity(0.65), in: RoundedRectangle(cornerRadius: 10))
-        .overlay(RoundedRectangle(cornerRadius: 10).stroke(Color(nsColor: .separatorColor).opacity(0.45)))
+        .background {
+            WorkspaceCardBackground(reduceTransparency: reduceTransparency, increasedContrast: contrast == .increased)
+        }
         .onChange(of: block.source) { _, _ in cancelExplanation(); explanation = nil }
         .onChange(of: result?.text) { _, _ in cancelExplanation(); explanation = nil }
         .onChange(of: result?.notes) { _, _ in cancelExplanation(); explanation = nil }

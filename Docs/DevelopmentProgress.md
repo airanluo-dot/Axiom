@@ -1,5 +1,18 @@
 # Axiom development continuation
 
+## DisplayPreferences on `codex/cloud-computation-20261231`, build 65
+
+Parent `8f1bf0e810a7b8a49cba20dcc3123cb4a40ad3c5`. The source fingerprint is
+`d89ba5d476ce96e8cbebf9b50633f68e7532ea4e7806f69f96da04076c1c6999`. [Results and commands](Evidence/Cloud-DisplayPreferences.json)
+and [raw outputs](Evidence/Cloud-DisplayPreferences.zip) are from Linux before the push.
+
+The notebook uses an animation-free selection transaction under Reduce Motion. The SceneKit adapter disables inertia without changing the document pose. Card backgrounds respond to Reduce Transparency and Increased Contrast. The 3D diagnostics no longer cover the viewport. ARM64 Swift syntax parsed. Linux passed 65 XCTest, 14 Swift Testing cases and both real protocol checks, including live timers, slider playback and undo. The two new native rendering/camera methods still require macOS.
+
+NATIVE-010, NATIVE-013 and NATIVE-014 have no new Mac result yet. Merge
+the matching card background from 9e8e742 without duplicating it. The [Mac
+layout job](https://github.com/airanluo-dot/Axiom/actions/runs/52928668157)
+uses an earlier source. Next run the native preference tests on the combined PR.
+
 ## WorkspaceAngleReopen65 on `codex/cloud-computation-20261231`, build 65
 
 Parent `6f6a31a1719c6cb660a28870eb1d8eae6258982f`. The source fingerprint is
@@ -25,6 +38,17 @@ history checks from publication. [Earlier history CI](https://github.com/airanlu
 was for 0548082. Next remove reliance on assertions in the final artifact checks,
 verify both delivered archives and their checksums, and continue the native UI.
 No release objects were created.
+
+## Respect Reduce Motion for notebook selection
+
+Branch `codex/native-motion-20261231`, parent `cc0ff3d9bea66551ced6d7538384d0a7cb4b48f2`, Build 65.
+The only explicit notebook scroll animation now follows the system Reduce Motion
+preference. Source inspection covered all 63 AxiomApp Swift files; it is not a
+native test result. See [native motion verification](NativeMotion.md).
+Next merge the small WorkspaceView change into the combined source, retain the
+latest window/layout fixes, and run the existing full native checks. Physical
+preference switching remains to be verified. All 358 final acceptances remain
+pending; no tag or release was created.
 
 ## StudentLayout65 on `codex/cloud-computation-20261231`, build 65
 
