@@ -4322,6 +4322,13 @@
           "sourceFingerprint": "c439bd405a4c1f177a14fbc396dbc27cb253a6c1fd5c81ca184a06499be43db9",
           "record": "Docs/Evidence/Cloud-Optimized74.json",
           "scope": "Checks against actual Linux Release helpers. Direct expression smoke requests are in Docs/Evidence/Cloud-Examples74.zip."
+        },
+        {
+          "build": 74,
+          "sourceCommit": "75e747596853446dc3ea56eb5522d1faabd7f7e1",
+          "sourceFingerprint": "c439bd405a4c1f177a14fbc396dbc27cb253a6c1fd5c81ca184a06499be43db9",
+          "record": "Docs/Evidence/Cloud-Verification74/PackageReport.json",
+          "scope": "38 general conic area requests per relocated helper."
         }
       ]
     },
@@ -5672,6 +5679,13 @@
           "sourceFingerprint": "c439bd405a4c1f177a14fbc396dbc27cb253a6c1fd5c81ca184a06499be43db9",
           "record": "Docs/Evidence/Cloud-Optimized74.json",
           "scope": "Checks against actual Linux Release helpers. Direct expression smoke requests are in Docs/Evidence/Cloud-Examples74.zip."
+        },
+        {
+          "build": 74,
+          "sourceCommit": "75e747596853446dc3ea56eb5522d1faabd7f7e1",
+          "sourceFingerprint": "c439bd405a4c1f177a14fbc396dbc27cb253a6c1fd5c81ca184a06499be43db9",
+          "record": "Docs/Evidence/Cloud-Verification74/PackageReport.json",
+          "scope": "Both packaged helpers passed 303 actual integrate, differentiate and re-evaluation requests per protocol."
         }
       ]
     },
@@ -6224,6 +6238,13 @@
           "sourceFingerprint": "c439bd405a4c1f177a14fbc396dbc27cb253a6c1fd5c81ca184a06499be43db9",
           "record": "Docs/Evidence/Cloud-Optimized74.json",
           "scope": "Checks against actual Linux Release helpers. Direct expression smoke requests are in Docs/Evidence/Cloud-Examples74.zip."
+        },
+        {
+          "build": 74,
+          "sourceCommit": "75e747596853446dc3ea56eb5522d1faabd7f7e1",
+          "sourceFingerprint": "c439bd405a4c1f177a14fbc396dbc27cb253a6c1fd5c81ca184a06499be43db9",
+          "record": "Docs/Evidence/Cloud-Verification74/PackageReport.json",
+          "scope": "31 complex RREF cases per relocated helper."
         }
       ]
     },
@@ -7435,6 +7456,13 @@
           "build": 67,
           "record": "Docs/Evidence/Cloud-Native-167527a.json",
           "scope": "Six printed inputs across two helpers, 12 recognition and 20 parse/evaluate checks."
+        },
+        {
+          "build": 74,
+          "sourceCommit": "75e747596853446dc3ea56eb5522d1faabd7f7e1",
+          "sourceFingerprint": "c439bd405a4c1f177a14fbc396dbc27cb253a6c1fd5c81ca184a06499be43db9",
+          "record": "Docs/Evidence/Cloud-Verification74/PackageReport.json",
+          "scope": "Six original printed formula images through both packaged helpers and four single-expression math references under calibrated network denial."
         }
       ]
     },
@@ -7612,6 +7640,13 @@
           "build": 67,
           "record": "Docs/Evidence/Cloud-Native-167527a.json",
           "scope": "One original stroke case through both drawing and shared-stroke modes. Two recognition and four mathematical checks per mode."
+        },
+        {
+          "build": 74,
+          "sourceCommit": "75e747596853446dc3ea56eb5522d1faabd7f7e1",
+          "sourceFingerprint": "c439bd405a4c1f177a14fbc396dbc27cb253a6c1fd5c81ca184a06499be43db9",
+          "record": "Docs/Evidence/Cloud-Verification74/PackageReport.json",
+          "scope": "Three strokes and 27 actual points retained. Formula drawing candidate and correction checks pass. General handwriting accuracy remains open."
         }
       ]
     },
@@ -7698,6 +7733,13 @@
           "build": 67,
           "record": "Docs/Evidence/Cloud-Native-167527a.json",
           "scope": "Two candidate-preserving programmatic correction checks."
+        },
+        {
+          "build": 74,
+          "sourceCommit": "75e747596853446dc3ea56eb5522d1faabd7f7e1",
+          "sourceFingerprint": "c439bd405a4c1f177a14fbc396dbc27cb253a6c1fd5c81ca184a06499be43db9",
+          "record": "Docs/Evidence/Cloud-Verification74/PackageReport.json",
+          "scope": "Both corrections preserve the original candidates, source drawing and protocol results."
         }
       ]
     },
@@ -8586,6 +8628,13 @@
           "record": "Docs/Evidence/Cloud-RestoredWidth73.json",
           "sourceCommit": "63ea8c1846d6166ca7ee1ff7f36235a33936563f",
           "scope": "Recorded two oversized frames after reopen. Width controls passed on Linux. Real Finder selection was observed in earlier Mac runs but double-click failed to activate the expected app. New routing observations pending."
+        },
+        {
+          "build": 74,
+          "sourceCommit": "75e747596853446dc3ea56eb5522d1faabd7f7e1",
+          "sourceFingerprint": "c439bd405a4c1f177a14fbc396dbc27cb253a6c1fd5c81ca184a06499be43db9",
+          "record": "Docs/Evidence/Cloud-Verification74/PackageReport.json",
+          "scope": "Three hosted readout checks, 32 AX traversals, and copy assertions passed."
         }
       ]
     },
@@ -10951,12 +11000,12 @@
   ],
   "developmentCheckpoint": {
     "build": 74,
-    "branch": "codex/cloud-computation-20261231",
+    "branch": "main",
     "restoredCommit": "1d0745ae81c70933db1561661dfa92bdc8ed5745",
     "implementationParent": "feaca9d7f7974adc7a34dd9bb7379c6d89f31378",
     "continuation": "Docs/DevelopmentProgress.md",
     "validation": "Local clean Linux validation passed all 52 commands, 1572 XCTest, 75 Swift Testing, 75 executable suites, 21 separate optimized groups, 12 smoke cases and five earlier native documents.",
-    "ciStatus": "Build 74 primary branch source 689b6c5 and merge tree 75e7475. Read hosted run 52993119327 separately from the completed Linux local checks.",
+    "ciStatus": "The PR Linux job passed. Apple Silicon application host, launch, package, math, protocols and offline checks passed. Independent Finder and UI tests are recorded separately. No final acceptance changed.",
     "sourceIdentity": "Actual sourceCommit and sourceFingerprint are recorded by the executing CI tools; neither is invented before the integration commit.",
     "releaseStatus": "Blocked; all 358 original requirements remain pending final acceptance.",
     "latestActualNativeMultiwindow": {
@@ -11114,7 +11163,7 @@
       ]
     },
     "prHead": "7eb6bee628b1bf4382f511b72743296cc3e4f353",
-    "mergeCommit": "167527a95b0ff98939e7d5c4b440c1e97d31e1d1",
+    "mergeCommit": "a500c36399d3317f949e3eb70e35623646c2ba52",
     "pullRequest": "https://github.com/airanluo-dot/Axiom/pull/1",
     "prCI": "https://github.com/airanluo-dot/Axiom/actions/runs/52951897364",
     "publicationPolicy": "beta-trial",
@@ -11166,6 +11215,8 @@
     "priorRun": "https://github.com/airanluo-dot/Axiom/actions/runs/52989095453",
     "concurrentIntegration": "20806baff570f386935f396df2e39245df87bc6e",
     "verificationRecord": "Docs/Evidence/Cloud-clean74-Results.json",
-    "currentRun": "https://github.com/airanluo-dot/Axiom/actions/runs/52993119327"
+    "currentRun": "https://github.com/airanluo-dot/Axiom/actions/runs/52993119327",
+    "mergedSource": "a500c36399d3317f949e3eb70e35623646c2ba52",
+    "verifiedSources": "Docs/Evidence/Cloud-Verification74/VerifiedSources.json"
   }
 }

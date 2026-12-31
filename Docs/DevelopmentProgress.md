@@ -1,5 +1,27 @@
 # Axiom development continuation
 
+## Build 74 合入 main 后的验证记录
+
+[PR 3](https://github.com/airanluo-dot/Axiom/pull/3) 已于 2026-12-31 合入
+[main](https://github.com/airanluo-dot/Axiom/commit/a500c36399d3317f949e3eb70e35623646c2ba52)。
+开发、PR 临时合并、main 的 [SHA 对照](Evidence/Cloud-Verification74/VerifiedSources.json)
+确认三者文件树相同，均为 `d132eff3d39582ed6e5e77db3d0e031f7ab50b0e`。下列归档是测试证据，
+下载安装时请使用 GitHub Release 提供的文件及摘要。
+
+- [GitHub Linux](Evidence/Cloud-Verification74/Cloud-Portable-75e7475.json)
+  独立通过 1,572 项 XCTest、75 项 Swift Testing、75 套参考和生产优化助手检查。
+- [Apple Silicon Mac](Evidence/Cloud-Verification74/MathematicalSummary.json)
+  在 macOS 27 / Xcode 27.1 上执行 1,619 项 XCTest、137 项 Swift Testing。
+  两份 XML 都没有失败、错误或跳过。
+- [候选包](Evidence/Cloud-Verification74/PackageReport.json)
+  通过完整应用树对照，DMG、ZIP、ARM64 及签名检查、75 套协议检查、
+  断网移动后的 8 套数学参考和公式识别。打包助手各处理了 303 个积分相关请求。
+  这些结果不代替正式发行字节核验。
+- [main 上的独立识别](Evidence/Cloud-Verification74/RecognitionSummary.json)
+  17 个测试通过，其中笔画方向单独重跑。3 笔 27 点的归档输入完整保留。
+  [解析重放](Evidence/Cloud-Verification74/Cloud-StackReplay74.json)
+  使用 512 KiB 和 1 MiB 的 Linux 栈预算，Debug 与 Release 助手 24 个批次均完整返回。
+
 ## Build 74 本地结果及早期原生证据
 
 [开发提交 689b6c5](https://github.com/airanluo-dot/Axiom/commit/689b6c5afc13f5f33b0f8ce58c082cc0ab438e44)，
