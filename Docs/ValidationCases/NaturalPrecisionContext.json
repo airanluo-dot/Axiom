@@ -1,0 +1,207 @@
+{
+  "schemaVersion": 1,
+  "reference": "Ordinary linear equation and polynomial integral, with independent rational Decimal rounding. No native UI acceptance is implied.",
+  "expectedCaseCount": 9,
+  "document": {
+    "schemaVersion": 1,
+    "id": "0662F55F-2BEA-4FD9-8DBB-0E970A4BAFE0",
+    "revision": "7DC59766-78DB-4FAA-8BC5-A0F2F0464967",
+    "title": "Natural-language precision context",
+    "mode": "professional",
+    "blocks": [
+      {
+        "id": "35D306E6-E87E-4D6D-849D-54C434316EF1",
+        "kind": "expression",
+        "title": "Definition",
+        "source": "a=2",
+        "enabled": true,
+        "style": {
+          "color": "#3264C8",
+          "lineWidth": 2,
+          "opacity": 1
+        }
+      },
+      {
+        "id": "9B421DF7-8C0B-47BA-8568-0D1DDC697390",
+        "kind": "expression",
+        "title": "Function",
+        "source": "f(t)=a*t",
+        "enabled": true,
+        "style": {
+          "color": "#3264C8",
+          "lineWidth": 2,
+          "opacity": 1
+        }
+      }
+    ],
+    "variables": {},
+    "settings": {
+      "angleMode": "radians",
+      "precision": 50,
+      "xMin": -10,
+      "xMax": 10,
+      "yMin": -10,
+      "yMax": 10,
+      "zMin": -10,
+      "zMax": 10,
+      "showGrid": true
+    }
+  },
+  "cases": [
+    {
+      "id": "integral-document-digits50",
+      "operation": "natural",
+      "arguments": {
+        "text": "integrate a*x from 0 to 1",
+        "digits": 50
+      },
+      "expected": {
+        "kind": "integral",
+        "value": 1
+      },
+      "basis": "For the document definition a=2, integral from 0 to 1 of 2x is 1."
+    },
+    {
+      "id": "solve-document-digits50",
+      "operation": "natural",
+      "arguments": {
+        "text": "solve x=a for x in [0, 4]",
+        "digits": 50
+      },
+      "expected": {
+        "kind": "solve",
+        "roots": [
+          2
+        ],
+        "exactRoots": [
+          "2"
+        ],
+        "isComplete": true,
+        "status": "finite"
+      },
+      "basis": "The unique solution to x=2 in [0,4] is exactly 2."
+    },
+    {
+      "id": "integral-document-default",
+      "operation": "natural",
+      "arguments": {
+        "text": "integrate a*x from 0 to 1"
+      },
+      "expected": {
+        "kind": "integral",
+        "value": 1
+      },
+      "basis": "Same exact integral with the natural interface default precision policy."
+    },
+    {
+      "id": "solve-document-default",
+      "operation": "natural",
+      "arguments": {
+        "text": "solve x=a for x in [0, 4]"
+      },
+      "expected": {
+        "kind": "solve",
+        "roots": [
+          2
+        ],
+        "exactRoots": [
+          "2"
+        ],
+        "isComplete": true,
+        "status": "finite"
+      },
+      "basis": "Same original-domain linear equation with no precision override."
+    },
+    {
+      "id": "integral-direct-control",
+      "operation": "integrate.improper",
+      "arguments": {
+        "expression": "a*x",
+        "variable": "x",
+        "lower": 0,
+        "upper": 1
+      },
+      "expected": {
+        "kind": "integral",
+        "value": 1
+      },
+      "basis": "Direct shared-operation control uses the same inline document."
+    },
+    {
+      "id": "solve-direct-control",
+      "operation": "solve",
+      "arguments": {
+        "expression": "x=a",
+        "variable": "x",
+        "lower": 0,
+        "upper": 4
+      },
+      "expected": {
+        "kind": "solve",
+        "roots": [
+          2
+        ],
+        "exactRoots": [
+          "2"
+        ],
+        "isComplete": true,
+        "status": "finite"
+      },
+      "basis": "Direct shared-operation control uses the same inline document."
+    },
+    {
+      "id": "calculate-document-digits50",
+      "operation": "natural",
+      "arguments": {
+        "text": "calculate a/3",
+        "digits": 50
+      },
+      "expected": {
+        "kind": "decimal",
+        "numerator": 2,
+        "denominator": 3,
+        "digits": 50
+      },
+      "basis": "Independent Decimal quantization of the exact rational 2/3 with nearest-even rounding at 50 fractional digits."
+    },
+    {
+      "id": "preview-integral-document-digits50",
+      "operation": "natural.interpret",
+      "arguments": {
+        "text": "integrate a*x from 0 to 1",
+        "digits": 50
+      },
+      "expected": {
+        "kind": "preview",
+        "operation": "integrate.improper",
+        "arguments": {
+          "expression": "a*x",
+          "lower": 0,
+          "upper": 1,
+          "digits": 50
+        }
+      },
+      "basis": "Preview retains the supplied document and requested precision without running the integral."
+    },
+    {
+      "id": "preview-solve-document-digits50",
+      "operation": "natural.interpret",
+      "arguments": {
+        "text": "solve x=a for x in [0, 4]",
+        "digits": 50
+      },
+      "expected": {
+        "kind": "preview",
+        "operation": "solve",
+        "arguments": {
+          "expression": "x=a",
+          "variable": "x",
+          "lower": 0,
+          "upper": 4,
+          "digits": 50
+        }
+      },
+      "basis": "Preview retains the supplied document, explicit interval, variable and requested precision without solving."
+    }
+  ]
+}

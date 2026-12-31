@@ -1,0 +1,108 @@
+name: Focused natural-language precision context
+on:
+  push:
+    branches: [codex/natural-precision-20261231]
+    paths: ['Sources/**', 'Tests/**', 'script/**', 'Docs/ValidationCases/NaturalPrecisionContext.json', '.github/workflows/natural-precision.yml']
+permissions:
+  contents: read
+concurrency:
+  group: axiom-natural-precision-focused-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  natural-precision:
+    runs-on: ubuntu-24.04
+    container: swift:6.2-noble
+    timeout-minutes: 25
+    defaults:
+      run:
+        shell: bash
+        working-directory: ${{ github.workspace }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - name: Install existing build and reference prerequisites
+        run: |
+          apt-get update -qq
+          apt-get install -y --no-install-recommends python3 build-essential m4 cmake curl xz-utils ca-certificates
+      - name: Identify the exact checked-out source
+        run: |
+          python3 - <<'PY'
+          import json, os, subprocess
+          from pathlib import Path
+          root = Path(os.environ['GITHUB_WORKSPACE']).resolve()
+          head = subprocess.check_output(
+              ['git', '-c', 'safe.directory='+str(root), '-C', str(root), 'rev-parse', 'HEAD'],
+              text=True).strip()
+          expected = os.environ['GITHUB_SHA']
+          if not head or head != expected:
+              raise SystemExit('Actual source commit differs from the triggering commit')
+          print(json.dumps({'sourceCommit': head, 'root': str(root), 'expected': expected}))
+          PY
+      - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: .native-math
+          key: native-math-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('ThirdParty/native-math.lock.json', 'script/build_native_math.py') }}
+      - name: Check the reference script syntax
+        run: python3 -m py_compile script/test_natural_precision_reference.py
+      - name: Check the existing locked arithmetic and formula dependencies
+        id: dependencies
+        run: |
+          python3 script/build_native_math.py --check
+          python3 script/verify_swiftmath.py
+      - name: Build actual shared-engine CLI and MCP helpers
+        id: helpers
+        run: |
+          python3 script/version.py
+          mkdir -p artifacts/natural-precision
+          set -o pipefail
+          swift --version
+          swift build --jobs 2 --product axiom 2>&1 | tee artifacts/natural-precision/cli-build.log
+          swift build --jobs 2 --product axiom-mcp 2>&1 | tee artifacts/natural-precision/mcp-build.log
+      - name: Keep the existing natural-language test contracts
+        if: ${{ !cancelled() && steps.dependencies.outcome == 'success' }}
+        run: |
+          set -o pipefail
+          swift test --parallel --jobs 2 --filter 'NaturalContextTests|NaturalGrammarTests|NaturalPrecisionContextTests' --xunit-output artifacts/natural-precision/NaturalTests.xml 2>&1 | tee artifacts/natural-precision/swift-tests.log
+          python3 - <<'PY'
+          import xml.etree.ElementTree as ET
+          root = ET.parse('artifacts/natural-precision/NaturalTests.xml').getroot()
+          cases = root.findall('.//testcase')
+          original = {
+              'AxiomAutomationTests.NaturalContextTests': 3,
+              'AxiomAutomationTests.NaturalGrammarTests': 6,
+          }
+          for name, expected in original.items():
+              selected = [case for case in cases if case.get('classname') == name]
+              if len(selected) != expected or any(case.find(tag) is not None for case in selected for tag in ['failure', 'error', 'skipped']):
+                  raise SystemExit('The original natural-language test contract did not run successfully: '+name)
+          if any(case.find(tag) is not None for case in cases for tag in ['failure', 'error', 'skipped']):
+              raise SystemExit('A selected natural-language regression failed or was skipped')
+          print('AXIOM_NATURAL_XCTEST_COUNT',len(cases))
+          PY
+      - name: Check actual natural-language precision and document context
+        if: ${{ !cancelled() && steps.helpers.outcome == 'success' }}
+        run: python3 script/test_natural_precision_reference.py
+      - name: Preserve readable result diagnostics
+        if: always()
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          path = Path('artifacts/natural-precision/ReferenceResults.json')
+          if not path.is_file():
+              print('AXIOM_NATURAL_RECEIPT_MISSING')
+              raise SystemExit(1)
+          receipt = json.loads(path.read_text())
+          print('AXIOM_NATURAL_METADATA '+json.dumps({key: receipt[key] for key in (
+              'sourceCommit', 'sourceFingerprint', 'version', 'binarySHA256', 'caseCount',
+              'cliPassed', 'mcpPassed', 'failedCases', 'verificationIssues', 'passed', 'nativeUIExecuted')}))
+          print('AXIOM_NATURAL_FULL_RESULT '+json.dumps(receipt,separators=(',',':')))
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: Axiom-natural-precision-${{ github.sha }}
+          path: |
+            artifacts/natural-precision/
+            .native-math/BuildReceipt.json
+          if-no-files-found: warn
+          retention-days: 14
