@@ -11383,12 +11383,12 @@
   ],
   "developmentCheckpoint": {
     "build": 80,
-    "branch": "codex/mac-inspector-20270101",
+    "branch": "main",
     "implementationParent": "6f99a8b582b44e4882aaff1cc8179e46ddf423d8",
     "sourceFingerprint": "1e0b58fcd5cc9673cca77b4ecc8c19a46bb2b63adb53f85f7347a13468a70182",
     "verificationRecord": "Docs/Evidence/MacWindow80/LocalChecks.json",
     "validation": "Linux worktree: 1624 XCTest, 75 Swift Testing, student readback both directions, statistical persistence 17/17 per helper inside the required workspace. Before/after and out-of-root refusal preserved.",
-    "ciStatus": "Source correction is pending the unmodified hosted Mac UI workflow.",
+    "ciStatus": "PR Linux completed successfully. On both Mac runners, original GUI results are independent from shared and package validation.",
     "releaseStatus": "Beta 1 remains the immutable Build 79 prerelease. Build 80 is a later unreleased workspace fix. No tag or installer update.",
     "previousSource": {
       "releaseCommit": "8b0f7b661115c3edeaa414a35258e39d5206b66d",
@@ -11451,7 +11451,7 @@
     },
     "priorFinderRouting": "Docs/Evidence/Cloud-Verification74/MainLayoutAndRouting.json",
     "featureAndPhysicalAcceptanceRequired": false,
-    "localReceipt": "Docs/Evidence/MacWindow80/LocalChecks.json",
+    "localReceipt": "Docs/Evidence/MacWindow80/Integrated/Cloud-verified80-Results.json",
     "previousHostedPackage": "Docs/Evidence/Cloud-Verification77/HostedVerification.json",
     "releaseCommit": "8b0f7b661115c3edeaa414a35258e39d5206b66d",
     "releaseID": 505694341,
@@ -11460,7 +11460,14 @@
     "releasePublishedAt": "2026-12-31T18:15:55Z",
     "releaseWorkflow": "https://github.com/airanluo-dot/Axiom/actions/runs/53012295730",
     "publicEvidence": "Docs/Evidence/Release-0.1.0-beta.1/Readback.json",
-    "verificationBranch": "codex/cloud-trial-evidence-20261231",
-    "independentRecognition": "https://github.com/airanluo-dot/Axiom/actions/runs/53010824778"
+    "verificationBranch": "codex/mac-window-evidence-20270101",
+    "independentRecognition": "https://github.com/airanluo-dot/Axiom/actions/runs/53010824778",
+    "mergedSource": "9fed82058d1fa98ced718ecdcdc037392633087e",
+    "implementationCommit": "ae44107f60e14a139e5fc8095d6b86904bcb4c93",
+    "sourceTree": "91523fcfe8f65234f7943396ee0fbde884c61c75",
+    "pullRequest": "https://github.com/airanluo-dot/Axiom/pull/6",
+    "prMerge": "3effe6e32eb9f82dff0cad13c9a8546aee8b44e0",
+    "prCI": "https://github.com/airanluo-dot/Axiom/actions/runs/53019964997",
+    "mainCI": "https://github.com/airanluo-dot/Axiom/actions/runs/53022948448"
   }
 }

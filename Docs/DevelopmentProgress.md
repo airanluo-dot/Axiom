@@ -1,5 +1,21 @@
 # Axiom development continuation
 
+## Build 80 · 合入主分支后的复核
+
+[PR 6](https://github.com/airanluo-dot/Axiom/pull/6) 已合入
+[9fed820](https://github.com/airanluo-dot/Axiom/commit/9fed82058d1fa98ced718ecdcdc037392633087e)。
+候选 `ae44107`、临时合并 `3effe6e` 与最终合并具有同一文件树
+`91523fcfe8f65234f7943396ee0fbde884c61c75`。
+[本地完整检查](Evidence/MacWindow80/Integrated/Cloud-verified80-Results.json)
+执行 61 条命令，[PR 的 Linux 结果](Evidence/MacWindow80/Integrated/PR6/SourceIndex.json)
+独立复核了 1,624 项 XCTest、75 项 Swift Testing 和 78 套接口检查。
+[合并后主分支两端复测](Evidence/MacWindow80/Integrated/MainHelperChecks.json)
+完成学生文档双向互读和统计持久化 17/17。
+
+验证链接：[PR 运行](https://github.com/airanluo-dot/Axiom/actions/runs/53019964997)、
+[main 运行](https://github.com/airanluo-dot/Axiom/actions/runs/53022948448)。
+标签 `v0.1.0-beta.1` 和公开下载仍是 Build 79。
+
 ## Build 80 · Mac 发布后统计检查器修复
 
 已发布的 [Beta 1](https://github.com/airanluo-dot/Axiom/releases/tag/v0.1.0-beta.1)
