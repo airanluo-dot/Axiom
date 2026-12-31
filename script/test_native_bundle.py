@@ -281,6 +281,9 @@ def main():
                 ('factored-conic', 'test_factored_conic_reference.py', 25),
                 ('rational-projection', 'test_rational_projection_reference.py', 45),
                 ('scientific-functions', 'test_scientific_functions_reference.py', 156),
+                ('rational-integration', 'test_rational_partial_fractions_reference.py', 20),
+                ('conic-area', 'test_conic_area_reference.py', 38),
+                ('complex-rref', 'test_complex_matrix_rref_reference.py', 31),
             ):
                 result_path = args.output.resolve().parent / (name + '-RelocatedResults.json')
                 result_path.parent.mkdir(parents=True, exist_ok=True)

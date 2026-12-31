@@ -1,5 +1,45 @@
 # Axiom development continuation
 
+## Build 74 试用版候选
+
+目标 **Axiom 0.1.0 Beta 1**，来源分支 `codex/cloud-computation-20261231`，
+源码父提交 `feaca9d7f7974adc7a34dd9bb7379c6d89f31378`，指纹 `c439bd405a4c1f177a14fbc396dbc27cb253a6c1fd5c81ca184a06499be43db9`。
+使用[独立 PR 3](https://github.com/airanluo-dot/Axiom/pull/3)。
+项目所有者已取消首次试用的逐项与实体 Mac 前置条件。全部 358 项保留参考。
+[发行说明](ReleaseNotes/v0.1.0-beta.1.md)列出安装、签名、文件打开和数学能力限制。
+
+本次整合加入[一般二次曲线中的椭圆面积](Evidence/Cloud-ExactAndRoundedEllipses73.json)、
+[复矩阵行最简形](Evidence/Cloud-ComplexRREF73.json)与
+[恢复文档窗口宽度及 Finder 诊断](Evidence/Cloud-RestoredWidth73.json)。
+打包后的移动和受控断网检查也会对真实助手运行有理函数积分、椭圆面积与复矩阵行最简形。
+早期 Finder 测试确实选中了目标文件，但没有观察到双击激活指定应用。
+不能把显示文件、从应用打开或自动检查成功视作 Finder 双击成功。
+没有改变默认文件关联。
+
+### 已归档的上一个构建
+
+- [Build 73 本地](Evidence/Cloud-clean73-Results.json)在空构建目录中通过 48 条命令、
+  1,535 项 XCTest、75 项 Swift Testing、73 套参考检查。
+  [独立优化构建](Evidence/Cloud-Optimized73.json)另有 19 份检查记录。
+- [GitHub Linux](Evidence/Cloud-Portable-804f8c9.json)的实际合并 SHA
+  `804f8c9bcd345047a6a79882a1abde88da5ffed5` 与开发提交 `6991494bae9436f19ec3521953e1084077b88843` 同树，已逐个核对
+  [原始归档](Evidence/Cloud-Portable-804f8c9.zip)中的参考日志与两组 XML。
+- [跨版本验证](Evidence/Cloud-Compatibility73.json)从 Build 68 原生 UI 原件读取 5 份文档，
+  Debug 和 Release 的 CLI、MCP 各复算 10 项，图形、交点、拖动位置与统计设置一致。
+- [Mac 解析专项](Evidence/Cloud-MacParser71.json)保留原始失败栈，修复后 Debug 和 Release
+  每种构建的每个接口均为 20/20、303 个请求，15 个专项 XCTest 通过。
+  后续整合前做过单独的[FLINT 构建目录恢复](Evidence/Cloud-FLINTRecovery71.json)，
+  本地首次验证的失败未删除，重建库与原安装库字节相同。
+
+### 复验和发布
+
+先运行 `python3 script/build_native_math.py --check`、`python3 script/verify_swiftmath.py`，
+核对 `python3 script/test_conic_area_native.py` 与 `python3 script/test_complex_matrix_rref_native.py`。
+执行 `swift test --parallel`，生成两个助手后运行 `python3 script/run_reference_checks.py`。
+在授权的 Mac 上构建和检查实际应用与安装包，另行记录学生、统计和 Finder 操作。
+[发布流程](ReleaseValidation.md)从主分支重建真实 ARM64 资产并校验公开下载。
+准备此候选时未创建标签或 GitHub Release。
+
 ## ExactAndRoundedEllipses73 on `codex/cloud-computation-20261231`, build 73
 
 Parent `16ba7eab0a96819260659a245bdc779b66be3de0`. The source fingerprint is

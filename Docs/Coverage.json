@@ -2862,6 +2862,12 @@
           "sourceFingerprint": "fb1ebf20047eadae362564d977ba35a89fc79abd2f02d8205c4062809fdfb69e",
           "record": "Docs/Evidence/Cloud-OptimizedComponents69.json",
           "scope": "32 original control cases plus 32 shape checks in three suites per adapter and configuration. No selected/unused arm semantics changed."
+        },
+        {
+          "build": 73,
+          "sourceCommit": "6991494bae9436f19ec3521953e1084077b88843",
+          "record": "Docs/Evidence/Cloud-Compatibility73.json",
+          "scope": "Five prior macOS documents reopened without writes through Debug and Release helpers. Ten graphs, analysis and interaction responses per adapter match earlier UI results."
         }
       ]
     },
@@ -5568,6 +5574,12 @@
           "sourceFingerprint": "fcfe1474b3c5bad892f284399416abddbd0bb22c5a158b0f10646359a0661206",
           "record": "Docs/Evidence/Cloud-ParsingStack71.json",
           "scope": "Small-stack derivative replay after symbolic integration; independent primitive and derivative controls kept."
+        },
+        {
+          "build": 71,
+          "sourceCommit": "c215854b9d8c836cfa8c5af4889bb52398f31cb8",
+          "record": "Docs/Evidence/Cloud-MacParser71.json",
+          "scope": "Mac debug and release passed the original 303 requests per interface after the explicit-stack repair. Original before failure retained."
         }
       ]
     },
@@ -5619,6 +5631,12 @@
           "sourceFingerprint": "fcfe1474b3c5bad892f284399416abddbd0bb22c5a158b0f10646359a0661206",
           "record": "Docs/Evidence/Cloud-ParsingStack71.json",
           "scope": "Re-parsing the actual returned antiderivative and derivative, including the first lost response. 20/20 and 303 requests per helper on the repaired Linux source."
+        },
+        {
+          "build": 71,
+          "sourceCommit": "c215854b9d8c836cfa8c5af4889bb52398f31cb8",
+          "record": "Docs/Evidence/Cloud-MacParser71.json",
+          "scope": "Mac debug and release passed the original 303 requests per interface after the explicit-stack repair. Original before failure retained."
         }
       ]
     },
@@ -6982,6 +7000,12 @@
           "sourceFingerprint": "fcfe1474b3c5bad892f284399416abddbd0bb22c5a158b0f10646359a0661206",
           "record": "Docs/Evidence/Cloud-ParsingStack71.json",
           "scope": "Unary minus, right-associative powers and the original expression-depth limit remain tested."
+        },
+        {
+          "build": 71,
+          "sourceCommit": "c215854b9d8c836cfa8c5af4889bb52398f31cb8",
+          "record": "Docs/Evidence/Cloud-MacParser71.json",
+          "scope": "Mac debug and release passed the original 303 requests per interface after the explicit-stack repair. Original before failure retained."
         }
       ]
     },
@@ -8695,6 +8719,12 @@
           "sourceFingerprint": "68cade03f302efd115a49a379a32b1e2ba73f1253ad02ef01f855c5744a7377c",
           "record": "Docs/Evidence/Cloud-Early-a69bcfd.json",
           "scope": "31 native file coordination and listing XCTest including file moves."
+        },
+        {
+          "build": 73,
+          "sourceCommit": "6991494bae9436f19ec3521953e1084077b88843",
+          "record": "Docs/Evidence/Cloud-Compatibility73.json",
+          "scope": "Five prior macOS documents reopened without writes through Debug and Release helpers. Ten graphs, analysis and interaction responses per adapter match earlier UI results."
         }
       ]
     },
@@ -9765,6 +9795,12 @@
           "sourceFingerprint": "88fecb0ded791ed14a20bf71fd86a11d695aecfce5a265d3669670dfc78fe6e7",
           "record": "Docs/Evidence/Cloud-Workloads68/README.md",
           "scope": "25 repeated Linux helper workloads or MCP in-flight cancellation checks. No Mac frame-rate claim."
+        },
+        {
+          "build": 73,
+          "sourceCommit": "6991494bae9436f19ec3521953e1084077b88843",
+          "record": "Docs/Evidence/Cloud-Compatibility73.json",
+          "scope": "Five prior macOS documents reopened without writes through Debug and Release helpers. Ten graphs, analysis and interaction responses per adapter match earlier UI results."
         }
       ]
     },
@@ -10859,13 +10895,13 @@
     }
   ],
   "developmentCheckpoint": {
-    "build": 73,
+    "build": 74,
     "branch": "codex/cloud-computation-20261231",
     "restoredCommit": "1d0745ae81c70933db1561661dfa92bdc8ed5745",
-    "implementationParent": "16ba7eab0a96819260659a245bdc779b66be3de0",
+    "implementationParent": "feaca9d7f7974adc7a34dd9bb7379c6d89f31378",
     "continuation": "Docs/DevelopmentProgress.md",
-    "validation": "Verified the difference between a directly transformed ellipse and explicitly rounded input coefficients. The original 35 inputs and expectations remain unchanged. Three additional protocol cases inspect both forms and the area of the explicitly rounded equation. The expanded 38-case suite passes on each interface, as do 192 selected XCTest, 15 direct ABI checks and all 31 retained complex RREF cases per helper.",
-    "ciStatus": "This local source has no Mac or physical acceptance yet. Read the latest source-specific links in Docs/DevelopmentProgress.md.",
+    "validation": "Build 74 release candidate. Separate Mac, Linux, Debug, optimized and public download records are tracked by source commit and hashes.",
+    "ciStatus": "Pending integrated verification. The prior Linux records and Mac parser results are independent of this candidate.",
     "sourceIdentity": "Actual sourceCommit and sourceFingerprint are recorded by the executing CI tools; neither is invented before the integration commit.",
     "releaseStatus": "Blocked; all 358 original requirements remain pending final acceptance.",
     "latestActualNativeMultiwindow": {
@@ -10989,7 +11025,7 @@
       "geometryHistoricalRun": "https://github.com/airanluo-dot/Axiom/actions/runs/52938364155",
       "autosaveControlResults": "Docs/Evidence/Cloud-AutosaveControls65.json"
     },
-    "sourceFingerprint": "166d97c19d105931905140b2f8057d3227b95c35cb41fbe24d384b592f6ddfcb",
+    "sourceFingerprint": "c439bd405a4c1f177a14fbc396dbc27cb253a6c1fd5c81ca184a06499be43db9",
     "moduleReferenceResults": "Docs/Evidence/Cloud-ExactAndRoundedEllipses73.json",
     "previousCI": "https://github.com/airanluo-dot/Axiom/actions/runs/52966194388",
     "previousCIResults": "Docs/Evidence/Cloud-Native-d47f6f6.json",
@@ -11012,14 +11048,14 @@
         "physicalAcceptance": "pending"
       }
     },
-    "previousNativeCIResults": "Docs/Evidence/Cloud-Native-a69bcfd.json",
+    "previousNativeCIResults": "Docs/Evidence/Cloud-MacParser71.json",
     "cleanPortableVerification": {
-      "commit": "bd797400dd33ce756c5b2dca201dcac3add3d883",
-      "fingerprint": "d2394c47b9be60f3a181dcacb730bce389cb4b10e0c5db6b9e9f306353082656",
+      "commit": "6991494bae9436f19ec3521953e1084077b88843",
+      "fingerprint": "ec17f794597e3acbe5696cbf5019fef78244e374ecb3f27fa116b6a796b4973e",
       "records": [
-        "Docs/Evidence/Cloud-clean70-Results.json",
-        "Docs/Evidence/Cloud-Optimized70.json",
-        "Docs/Evidence/Cloud-Portable-cde98ec.json"
+        "Docs/Evidence/Cloud-clean73-Results.json",
+        "Docs/Evidence/Cloud-Optimized73.json",
+        "Docs/Evidence/Cloud-Portable-804f8c9.json"
       ]
     },
     "prHead": "7eb6bee628b1bf4382f511b72743296cc3e4f353",
@@ -11072,7 +11108,7 @@
       "integratedVerification": "not-run"
     },
     "priorPortableVerification": "Docs/Evidence/Cloud-clean70-Results.json",
-    "priorRun": "https://github.com/airanluo-dot/Axiom/actions/runs/52980778444",
+    "priorRun": "https://github.com/airanluo-dot/Axiom/actions/runs/52989095453",
     "concurrentIntegration": "20806baff570f386935f396df2e39245df87bc6e"
   }
 }

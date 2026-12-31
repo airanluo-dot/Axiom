@@ -1,0 +1,372 @@
+{
+  "beforeSource": "8c0f3145bb37a741d34f03bbc6dff908b4db3605",
+  "afterSource": "c215854b9d8c836cfa8c5af4889bb52398f31cb8",
+  "combinedSource": "6991494bae9436f19ec3521953e1084077b88843",
+  "beforeRun": "https://github.com/airanluo-dot/Axiom/actions/runs/52986739076/job/164059005776",
+  "afterRun": "https://github.com/airanluo-dot/Axiom/actions/runs/52988233315/job/164063982492",
+  "configurations": {
+    "rationalDebug": {
+      "id": 18338499125,
+      "sha256": "0ff291d31d653e6c8b1252e32daad9e3ee24adddbbc73b518f24dce769cc96c6",
+      "bytes": 103101,
+      "binarySHA256": {
+        "axiom": "5cf91ba1aa2f26fac49b7c07a3cc4809a8fc75acb67f576e3550b599b2a25277",
+        "axiom-mcp": "4efdd84b4441fd630a4764e8775a49e17c126946ffefa26bfdafd209cc9d27c1"
+      },
+      "fixtureSHA256": "e5827b34421487aec2ecec65e0b29d071744e46f49edf02c1bbb528b55c5eb3e",
+      "attempted": {
+        "CLI": 303,
+        "MCP": 303
+      },
+      "cliPassed": 0,
+      "mcpPassed": 0,
+      "batches": [
+        {
+          "stage": "integrate",
+          "protocol": "CLI",
+          "exitCode": 0,
+          "expectedReplies": 20,
+          "decodedReplies": 20,
+          "issues": [],
+          "stdoutCharacters": 50159,
+          "stderrCharacters": 0
+        },
+        {
+          "stage": "differentiateReturnedPrimitive",
+          "protocol": "CLI",
+          "exitCode": 0,
+          "expectedReplies": 19,
+          "decodedReplies": 19,
+          "issues": [],
+          "stdoutCharacters": 140411,
+          "stderrCharacters": 0
+        },
+        {
+          "stage": "evaluateReturnedExpressions",
+          "protocol": "CLI",
+          "exitCode": -10,
+          "expectedReplies": 264,
+          "decodedReplies": 89,
+          "issues": [
+            "CLI process failed, timed out, or could not start"
+          ],
+          "stdoutCharacters": 9021,
+          "stderrCharacters": 0,
+          "completePrefix": 89,
+          "firstUnansweredID": "linear-numerator-squared-quadratic/derivative/0",
+          "singleExitCode": -10,
+          "singleReplyCount": 0,
+          "repeatExitCode": -10,
+          "repeatReplyCount": 89,
+          "debuggerExitCode": 0
+        },
+        {
+          "stage": "integrate",
+          "protocol": "MCP",
+          "exitCode": 0,
+          "expectedReplies": 21,
+          "decodedReplies": 21,
+          "issues": [],
+          "stdoutCharacters": 113526,
+          "stderrCharacters": 0
+        },
+        {
+          "stage": "differentiateReturnedPrimitive",
+          "protocol": "MCP",
+          "exitCode": 0,
+          "expectedReplies": 20,
+          "decodedReplies": 20,
+          "issues": [],
+          "stdoutCharacters": 313949,
+          "stderrCharacters": 0
+        },
+        {
+          "stage": "evaluateReturnedExpressions",
+          "protocol": "MCP",
+          "exitCode": -10,
+          "expectedReplies": 265,
+          "decodedReplies": 60,
+          "issues": [
+            "MCP process failed, timed out, or could not start"
+          ],
+          "stdoutCharacters": 19776,
+          "stderrCharacters": 0,
+          "repeatExitCode": -10,
+          "repeatReplyCount": 2,
+          "debuggerExitCode": 0
+        }
+      ],
+      "passed": false
+    },
+    "rationalRelease": {
+      "id": 18339392715,
+      "sha256": "8d913182c66267669aea596a8d8ffee4747d0c4c334a2752911ddcf5d3a31845",
+      "bytes": 192390,
+      "binarySHA256": {
+        "axiom": "7ed8202ba14b35721021ad9ebfb5558b106f8a84cb7ef8d139d19f34766bd55e",
+        "axiom-mcp": "09af751bcdfcd223a663867838483c369d6bf579f18067b16991ebb62d34f797"
+      },
+      "fixtureSHA256": "e5827b34421487aec2ecec65e0b29d071744e46f49edf02c1bbb528b55c5eb3e",
+      "attempted": {
+        "CLI": 303,
+        "MCP": 303
+      },
+      "cliPassed": 20,
+      "mcpPassed": 20,
+      "batches": [
+        {
+          "stage": "integrate",
+          "protocol": "CLI",
+          "exitCode": 0,
+          "expectedReplies": 20,
+          "decodedReplies": 20,
+          "issues": [],
+          "stdoutCharacters": 50159,
+          "stderrCharacters": 0
+        },
+        {
+          "stage": "differentiateReturnedPrimitive",
+          "protocol": "CLI",
+          "exitCode": 0,
+          "expectedReplies": 19,
+          "decodedReplies": 19,
+          "issues": [],
+          "stdoutCharacters": 140411,
+          "stderrCharacters": 0
+        },
+        {
+          "stage": "evaluateReturnedExpressions",
+          "protocol": "CLI",
+          "exitCode": 0,
+          "expectedReplies": 264,
+          "decodedReplies": 264,
+          "issues": [],
+          "stdoutCharacters": 26361,
+          "stderrCharacters": 0
+        },
+        {
+          "stage": "integrate",
+          "protocol": "MCP",
+          "exitCode": 0,
+          "expectedReplies": 21,
+          "decodedReplies": 21,
+          "issues": [],
+          "stdoutCharacters": 113526,
+          "stderrCharacters": 0
+        },
+        {
+          "stage": "differentiateReturnedPrimitive",
+          "protocol": "MCP",
+          "exitCode": 0,
+          "expectedReplies": 20,
+          "decodedReplies": 20,
+          "issues": [],
+          "stdoutCharacters": 313949,
+          "stderrCharacters": 0
+        },
+        {
+          "stage": "evaluateReturnedExpressions",
+          "protocol": "MCP",
+          "exitCode": 0,
+          "expectedReplies": 265,
+          "decodedReplies": 265,
+          "issues": [],
+          "stdoutCharacters": 86396,
+          "stderrCharacters": 0
+        }
+      ],
+      "passed": true
+    },
+    "rationalFixedDebug": {
+      "id": 18338837984,
+      "sha256": "e29d529ab369a334f1c3de56ef9d7cb3f4d415aa7c2457be8f66be937eda9197",
+      "bytes": 192615,
+      "binarySHA256": {
+        "axiom": "68a2fb9c7f4310aec26a1777b04cabe1954975b1580d2fce5c4bd6ae72c00222",
+        "axiom-mcp": "63c3e070a4aa31adb690a3ea2a30731f4f9731391a03862cece753c8f43be376"
+      },
+      "fixtureSHA256": "e5827b34421487aec2ecec65e0b29d071744e46f49edf02c1bbb528b55c5eb3e",
+      "attempted": {
+        "CLI": 303,
+        "MCP": 303
+      },
+      "cliPassed": 20,
+      "mcpPassed": 20,
+      "batches": [
+        {
+          "stage": "integrate",
+          "protocol": "CLI",
+          "exitCode": 0,
+          "expectedReplies": 20,
+          "decodedReplies": 20,
+          "issues": [],
+          "stdoutCharacters": 50159,
+          "stderrCharacters": 0
+        },
+        {
+          "stage": "differentiateReturnedPrimitive",
+          "protocol": "CLI",
+          "exitCode": 0,
+          "expectedReplies": 19,
+          "decodedReplies": 19,
+          "issues": [],
+          "stdoutCharacters": 140411,
+          "stderrCharacters": 0
+        },
+        {
+          "stage": "evaluateReturnedExpressions",
+          "protocol": "CLI",
+          "exitCode": 0,
+          "expectedReplies": 264,
+          "decodedReplies": 264,
+          "issues": [],
+          "stdoutCharacters": 26361,
+          "stderrCharacters": 0
+        },
+        {
+          "stage": "integrate",
+          "protocol": "MCP",
+          "exitCode": 0,
+          "expectedReplies": 21,
+          "decodedReplies": 21,
+          "issues": [],
+          "stdoutCharacters": 113526,
+          "stderrCharacters": 0
+        },
+        {
+          "stage": "differentiateReturnedPrimitive",
+          "protocol": "MCP",
+          "exitCode": 0,
+          "expectedReplies": 20,
+          "decodedReplies": 20,
+          "issues": [],
+          "stdoutCharacters": 313949,
+          "stderrCharacters": 0
+        },
+        {
+          "stage": "evaluateReturnedExpressions",
+          "protocol": "MCP",
+          "exitCode": 0,
+          "expectedReplies": 265,
+          "decodedReplies": 265,
+          "issues": [],
+          "stdoutCharacters": 86396,
+          "stderrCharacters": 0
+        }
+      ],
+      "passed": true
+    },
+    "rationalFixedRelease": {
+      "id": 18338159229,
+      "sha256": "b52cd346d6755f3bddcd20a6a06ca8210e597a37cbea3792bd6fdb00fbda31d0",
+      "bytes": 192052,
+      "binarySHA256": {
+        "axiom": "37657b06368e6325c7c63d252f999cfc456696b35564b69705a9b065acbf7c86",
+        "axiom-mcp": "71a09502b43d953bd6f9eaaf875572f0a7365d1c6d5281d3237ffd0ea9c829b1"
+      },
+      "fixtureSHA256": "e5827b34421487aec2ecec65e0b29d071744e46f49edf02c1bbb528b55c5eb3e",
+      "attempted": {
+        "CLI": 303,
+        "MCP": 303
+      },
+      "cliPassed": 20,
+      "mcpPassed": 20,
+      "batches": [
+        {
+          "stage": "integrate",
+          "protocol": "CLI",
+          "exitCode": 0,
+          "expectedReplies": 20,
+          "decodedReplies": 20,
+          "issues": [],
+          "stdoutCharacters": 50159,
+          "stderrCharacters": 0
+        },
+        {
+          "stage": "differentiateReturnedPrimitive",
+          "protocol": "CLI",
+          "exitCode": 0,
+          "expectedReplies": 19,
+          "decodedReplies": 19,
+          "issues": [],
+          "stdoutCharacters": 140411,
+          "stderrCharacters": 0
+        },
+        {
+          "stage": "evaluateReturnedExpressions",
+          "protocol": "CLI",
+          "exitCode": 0,
+          "expectedReplies": 264,
+          "decodedReplies": 264,
+          "issues": [],
+          "stdoutCharacters": 26361,
+          "stderrCharacters": 0
+        },
+        {
+          "stage": "integrate",
+          "protocol": "MCP",
+          "exitCode": 0,
+          "expectedReplies": 21,
+          "decodedReplies": 21,
+          "issues": [],
+          "stdoutCharacters": 113526,
+          "stderrCharacters": 0
+        },
+        {
+          "stage": "differentiateReturnedPrimitive",
+          "protocol": "MCP",
+          "exitCode": 0,
+          "expectedReplies": 20,
+          "decodedReplies": 20,
+          "issues": [],
+          "stdoutCharacters": 313949,
+          "stderrCharacters": 0
+        },
+        {
+          "stage": "evaluateReturnedExpressions",
+          "protocol": "MCP",
+          "exitCode": 0,
+          "expectedReplies": 265,
+          "decodedReplies": 265,
+          "issues": [],
+          "stdoutCharacters": 86396,
+          "stderrCharacters": 0
+        }
+      ],
+      "passed": true
+    },
+    "rationalFixedTests": {
+      "id": 18340210683,
+      "sha256": "25c599ba93427b73aa1b72222a3e6b9cadd66ed475b09ca543795644bc170186",
+      "bytes": 5717,
+      "count": 15,
+      "methods": [
+        "testMaximumNestingIsLogicalAndNotAThreadStackLimit",
+        "testOriginalMultibyteErrorOffsetsAndPowerAssociativity",
+        "testReparseAndEvaluateReturnedDerivativeOnSmallStack",
+        "testCancellationRemainsCancellation",
+        "testShallowSiblingsAndNestedArgumentRulesRemainDistinct",
+        "testAuxiliaryNamesAndDegreeModeDoNotCaptureGeneratedBuiltins",
+        "testDistinctLinearFactorsOnEveryOriginalConnectedComponent",
+        "testExistingLargeCoefficientSubstitutionIsNotRestrictedByNewFactoringBudget",
+        "testNewPartialFractionNativeResourceLimitIsNotSilentlyDiscarded",
+        "testPolynomialPartAndCancelledHolesRetainOriginalDomains",
+        "testQuadraticFactorsAndRepeatedQuadraticsHaveIndependentIncrements",
+        "testRepeatedLinearFactorsAndNonmonicContent",
+        "testUserDefinitionAndAlternateVariablePreserveActualIntegrand",
+        "testShiftedNonmonicRepeatedQuadraticWithLinearNumerator",
+        "testRepeatedRealQuadraticsOnAllThreeComponents"
+      ],
+      "passed": true
+    }
+  },
+  "combinedProductDifferences": [
+    "Sources/AxiomVersion/Resources/Version.json"
+  ],
+  "scope": "Apple Silicon macOS, original requests. The initial debug re-evaluation stopped inside the parser in both helpers, so the old all-or-nothing counts do not indicate 20 mathematical mismatches. The release configuration passed before and after. All actual before and after artifacts are retained. Analysis of the source tree excludes the build-number update from numerical differences.",
+  "archive": {
+    "name": "Cloud-MacParser71.zip",
+    "sha256": "2753fe21806b877e9a8245e2c52742741d5b96708c64cd57a9ba86c98dfb4253",
+    "bytes": 672223
+  }
+}

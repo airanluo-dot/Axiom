@@ -520,6 +520,10 @@ jobs:
             artifacts/complex-matrix-determinant/ReferenceResults.json
             artifacts/complex-matrix-unified/ReferenceResults.json
             artifacts/centered-affine/ReferenceResults.json
+            artifacts/complex-matrix-rref/ReferenceResults.json
+            artifacts/complex-matrix-rref-native/Results.json
+            artifacts/conic-area/ReferenceResults.json
+            artifacts/conic-area/NativeResults.json
           if-no-files-found: warn
           retention-days: 14
       - name: Exercise the native student save and reopen workflow
