@@ -3675,6 +3675,12 @@
           "sourceFingerprint": "abdebbd7f4c7f77478c0f2aa44bece963ccf487dbcb9c8c01d8a58ccbb573082",
           "record": "Docs/Evidence/Cloud-GeometryMeasurements.json",
           "scope": "Unit normals, translated line images, invalid decoding and perpendicular bisectors across the binary64 range."
+        },
+        {
+          "build": 65,
+          "sourceFingerprint": "c93711d82c51389e2012fd18bf3f13cc93e865b46bd7c96b218e5cadb44d8f52",
+          "record": "Docs/Evidence/Cloud-LinearRange65.json",
+          "scope": "Huge and subnormal line supports, point projection and dragging across the full finite coordinate range."
         }
       ]
     },
@@ -3708,7 +3714,7 @@
       "module": "AxiomGeometry",
       "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
       "implementation": "partial",
-      "automatedVerification": "failed",
+      "automatedVerification": "partial_pass",
       "acceptance": "pending",
       "evidence": [
         {
@@ -3723,6 +3729,12 @@
           "sourceFingerprint": "712ce12206fe8f33dd6306e74d3bc59b05745998443a1cf883f3f188ff368185",
           "build": 65,
           "scope": "New linear projection checks failed in the pre-repair baseline."
+        },
+        {
+          "build": 65,
+          "sourceFingerprint": "c93711d82c51389e2012fd18bf3f13cc93e865b46bd7c96b218e5cadb44d8f52",
+          "record": "Docs/Evidence/Cloud-LinearRange65.json",
+          "scope": "Nonzero range loss is an explicit resource_limit with the original request. Endpoints and constant signed-zero axes are retained."
         }
       ]
     },
@@ -4008,6 +4020,12 @@
           "sourceFingerprint": "3e09c2d85e69d4a36fc15ea0ebc4d5c8f278d3c78b1197a380520e2bdabf3e24",
           "record": "Docs/Evidence/Cloud-CenteredConics.json",
           "scope": "A centered rank-one conic intersecting a circle or arc retains both independent radicals until ordering and arc membership are known. Both real helpers passed 45/45 fixed cases, up from 15/45. Both passed a separate 600-request grid including 53 required collision diagnostics. All 76 targeted XCTest methods, 25 factored and 29 earlier conic references, 24 arc cases, 14 document checks and 21 exact-geometry checks passed."
+        },
+        {
+          "build": 65,
+          "sourceFingerprint": "c93711d82c51389e2012fd18bf3f13cc93e865b46bd7c96b218e5cadb44d8f52",
+          "record": "Docs/Evidence/Cloud-LinearRange65.json",
+          "scope": "Both original stored coordinates and explicit exact source are checked separately through arc intersections and glider endpoints."
         }
       ]
     },
@@ -4075,7 +4093,7 @@
       "module": "AxiomGeometry",
       "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
       "implementation": "partial",
-      "automatedVerification": "failed",
+      "automatedVerification": "partial_pass",
       "acceptance": "pending",
       "evidence": [
         {
@@ -4096,6 +4114,12 @@
           "sourceFingerprint": "712ce12206fe8f33dd6306e74d3bc59b05745998443a1cf883f3f188ff368185",
           "build": 65,
           "scope": "New linear projection checks failed in the pre-repair baseline."
+        },
+        {
+          "build": 65,
+          "sourceFingerprint": "c93711d82c51389e2012fd18bf3f13cc93e865b46bd7c96b218e5cadb44d8f52",
+          "record": "Docs/Evidence/Cloud-LinearRange65.json",
+          "scope": "Native and shared drags clamp an exact projection ratio and retain glider identity."
         }
       ]
     },
@@ -4512,7 +4536,7 @@
       "module": "AxiomGeometry",
       "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
       "implementation": "partial",
-      "automatedVerification": "failed",
+      "automatedVerification": "partial_pass",
       "acceptance": "pending",
       "evidence": [
         {
@@ -4544,6 +4568,12 @@
           "sourceFingerprint": "712ce12206fe8f33dd6306e74d3bc59b05745998443a1cf883f3f188ff368185",
           "build": 65,
           "scope": "New linear projection checks failed in the pre-repair baseline."
+        },
+        {
+          "build": 65,
+          "sourceFingerprint": "c93711d82c51389e2012fd18bf3f13cc93e865b46bd7c96b218e5cadb44d8f52",
+          "record": "Docs/Evidence/Cloud-LinearRange65.json",
+          "scope": "The true linear residual decides the tolerance tie. Original length and planar controls still pass."
         }
       ]
     },
@@ -8772,19 +8802,19 @@
     "branch": "codex/cloud-computation-20261231",
     "restoredCommit": "1d0745ae81c70933db1561661dfa92bdc8ed5745",
     "continuation": "Docs/DevelopmentProgress.md",
-    "validation": "Reproduced 7 failed methods out of 9 new geometry regressions. Both helpers passed 7 of 14 original linear cases. Stored inputs at the smallest positive coordinate went through exact decimal interpretation. Projection of tiny or huge segments collapsed, and a representable final distance could suffer intermediate overflow. These are observed failures.",
+    "validation": "Merged f1f9c90 and checked the original 14 requests, up from 7/14 to 14/14 per helper. Segment interpolation, exact drag ratios and line residuals no longer need a representable intermediate displacement. Static free points retain their binary64 type and signed zero. Line projections cover a foot that remains finite when the distance does not. Linux passed 254 XCTest, four Swift Testing cases and all selected helper references.",
     "verificationRecord": "Docs/OfflineContinuation-2026-12-31.md",
     "previousImplementationCommit": "1e97c96009098713cdb685c8a74220401dfb4e3d",
-    "implementationParent": "bea175ace144468caf79644541923420165edfca",
+    "implementationParent": "e71a85ac11cb22d5966d79322ec30cfca350663d",
     "previousReferenceResults": "Docs/Evidence/Build60-ReferenceResults.json",
     "previousCI": "https://github.com/airanluo-dot/Axiom/actions/runs/52914142268",
     "previousCIResults": "Docs/Evidence/Cloud-Build64-Native.json",
     "ciStatus": "This local source has no Mac or physical acceptance yet. Read the latest source-specific links in Docs/DevelopmentProgress.md.",
-    "sourceFingerprint": "712ce12206fe8f33dd6306e74d3bc59b05745998443a1cf883f3f188ff368185",
+    "sourceFingerprint": "c93711d82c51389e2012fd18bf3f13cc93e865b46bd7c96b218e5cadb44d8f52",
     "previousNativeCIResults": "Docs/Evidence/Cloud-Build64-Native.json",
     "lastCompleteSharedSourceFingerprint": "3c3be67526a7afe257021f790b0a1daadfc85eea998a93c502ce55f39af0476d",
     "lastCompleteSharedReferenceResults": "Docs/Evidence/Cloud-build64-Results.json",
-    "moduleReferenceResults": "Docs/Evidence/Cloud-LinearInputsBefore.json",
+    "moduleReferenceResults": "Docs/Evidence/Cloud-LinearRange65.json",
     "conicReferenceResults": "Docs/Evidence/Build60-Conic-Results.json",
     "normalReferenceResults": "Docs/Evidence/Build60-Normal-Results.json",
     "mergedSource": "7fc342f9dfa52d29f13a1a15938791c10098ab0d",

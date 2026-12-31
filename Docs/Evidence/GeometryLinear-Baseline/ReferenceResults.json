@@ -1,0 +1,1854 @@
+{
+  "schemaVersion": 1,
+  "startedAt": "2026-12-31T08:50:02.328206+00:00",
+  "sourceCommit": "3ba69337c3cac32e75a36e0bdb72b4ede0ddecd0",
+  "sourceFingerprint": "ee8f07b3867eefe861470477be05f13bb230b17faeaf26f49164c109a02e98fd",
+  "worktreeChanges": [],
+  "system": "Linux",
+  "architecture": "x86_64",
+  "baselineOnly": false,
+  "swiftWasRun": false,
+  "fixture": "Docs/ValidationCases/GeometryMeasurementRange.json",
+  "entryPointSHA256": "27ff6b27bde619c0e8fb7727d8be7fc8a492e1a77291bdd290666d795159d734",
+  "fixtureSHA256": "14f8e0a246beed122a28f06355985f64b6f6592ca45ec50b54d231b75fd35932",
+  "scriptSHA256": "388437fafbf26e068e2a4e22a5b91fb093792fe0b4795053e3ab1969b36ceee9",
+  "caseCount": 20,
+  "binarySHA256": {
+    "axiom": "77e6b9a9f9bfb203cf882d7b349b9093c96fe88484690ab96fcf313f6ac464d3",
+    "axiom-mcp": "61608525e55690042e265d0277b3e8f069e9544c12fd845d6d658dc71eb219b9"
+  },
+  "adjacentResourceSHA256": {
+    "Axiom_AxiomDocument.resources/function-plugin.schema.json": "a72a2b298e8de0329c8be5a479232ad7c3ddf2e5e159c4a00813c6562c0d9b32",
+    "Axiom_AxiomDocument.resources/geometry.schema.json": "c2cf45e02d93dfedb2e75f195f3920d266a1c790f08ca8fc411d00fa0d5f6637",
+    "Axiom_AxiomDocument.resources/plot-series.schema.json": "5040c8f84a85dd6364a9231196b16bd4b7f4ae5d0926d39718cf5d80e0d3da0e",
+    "Axiom_AxiomDocument.resources/strokes.schema.json": "cea241c32454bcd975734b93ce1d9ecf42466382c6016609e05a3e881e21183f",
+    "Axiom_AxiomDocument.resources/workspace.schema.json": "0d081bb1ff3485c8fb3bf0e1c4a66ea18067a9e0a24504a2c6e85f8112d7f73d",
+    "Axiom_AxiomVersion.resources/Version.json": "33cb96cd353a100ab870cea335e33f34e1e0cd910731a5473dda8f2801d5ce5d"
+  },
+  "transcripts": {
+    "version": {
+      "command": [
+        "/__w/Axiom/Axiom/.build/x86_64-unknown-linux-gnu/debug/axiom",
+        "--version"
+      ],
+      "stdin": null,
+      "startedAt": "2026-12-31T08:50:02.620998+00:00",
+      "exitCode": 0,
+      "stdout": "{\"build\":\"65\",\"displayName\":\"Axiom 0.1.0 Beta 1\",\"version\":\"0.1.0-beta.1\"}\n",
+      "stderr": "",
+      "finishedAt": "2026-12-31T08:50:02.630247+00:00",
+      "elapsedMilliseconds": 9.239597000032518
+    },
+    "CLI": {
+      "command": [
+        "/__w/Axiom/Axiom/.build/x86_64-unknown-linux-gnu/debug/axiom",
+        "serve"
+      ],
+      "stdin": "{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"glider(rayDirection((0,0),(1.7976931348623157e308,1.7976931348623157e308)),1)\", \"angleMode\": \"radians\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"glider(rayDirection((0,0),(-1.7976931348623157e308,-1.7976931348623157e308)),1)\", \"angleMode\": \"radians\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"glider(rayDirection((0,0),(1.7976931348623157e308,-1.7976931348623157e308)),1)\", \"angleMode\": \"radians\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"glider(rayDirection((0,0),(2^(-1074),2^(-1074))),1)\", \"angleMode\": \"radians\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"glider(rayDirection((0,0),(2^(-1074),0)),1)\", \"angleMode\": \"radians\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"glider(rayDirection((0,0),(0,-2^(-1074))),1)\", \"angleMode\": \"radians\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"glider(rayDirection((0,0),(-2^(-1074),-2^(-1074))),1)\", \"angleMode\": \"radians\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"glider(rayDirection((0,0),(3*2^(-1074),4*2^(-1074))),1)\", \"angleMode\": \"radians\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"glider(rayDirection((0,0),(3,4)),1)\", \"angleMode\": \"radians\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"glider(rayDirection((2,-3),(3,4)),5)\", \"angleMode\": \"radians\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"glider(rayDirection((0,0),(1.7976931348623157e308,2^(-1074))),1)\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"glider(rayDirection((0,0),(0,0)),1)\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"measure(angle((2^1023,0),(0,0),(2^1023,(2^1023)/4)))\", \"angleMode\": \"radians\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"measure(angle((2^(-1022),0),(0,0),(2^(-1022),(2^(-1022))/4)))\", \"angleMode\": \"radians\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"measure(angle((4*2^(-1074),0),(0,0),(4*2^(-1074),(4*2^(-1074))/4)))\", \"angleMode\": \"radians\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"glider(rayDirection((0,0),(2^(-1074),0)),t)\", \"angleMode\": \"radians\", \"variables\": {\"t\": 1}}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"glider(rayDirection((0,0),(0,-2^(-1074))),t)\", \"angleMode\": \"radians\", \"variables\": {\"t\": 1}}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"glider(rayDirection((0,0),(3*2^(-1074),4*2^(-1074))),t)\", \"angleMode\": \"radians\", \"variables\": {\"t\": 1}}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"glider(rayDirection((0,0),(3,4)),t)\", \"angleMode\": \"radians\", \"variables\": {\"t\": 1}}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"glider(rayDirection((2,-3),(3,4)),t)\", \"angleMode\": \"radians\", \"variables\": {\"t\": 5}}}\n",
+      "startedAt": "2026-12-31T08:50:02.630509+00:00",
+      "exitCode": 0,
+      "stdout": "{\"ok\":true,\"result\":{\"exact\":false,\"text\":\"(0.707106781186548, 0.707106781186548)\",\"value\":{\"point\":{\"_0\":{\"coordinates\":[{\"real\":{\"_0\":0.7071067811865476}},{\"real\":{\"_0\":0.7071067811865476}}]}}}}}\n{\"ok\":true,\"result\":{\"exact\":false,\"text\":\"(-0.707106781186548, -0.707106781186548)\",\"value\":{\"point\":{\"_0\":{\"coordinates\":[{\"real\":{\"_0\":-0.7071067811865476}},{\"real\":{\"_0\":-0.7071067811865476}}]}}}}}\n{\"ok\":true,\"result\":{\"exact\":false,\"text\":\"(0.707106781186548, -0.707106781186548)\",\"value\":{\"point\":{\"_0\":{\"coordinates\":[{\"real\":{\"_0\":0.7071067811865476}},{\"real\":{\"_0\":-0.7071067811865476}}]}}}}}\n{\"ok\":true,\"result\":{\"exact\":false,\"text\":\"(0.707106781186548, 0.707106781186548)\",\"value\":{\"point\":{\"_0\":{\"coordinates\":[{\"real\":{\"_0\":0.7071067811865476}},{\"real\":{\"_0\":0.7071067811865476}}]}}}}}\n{\"ok\":true,\"result\":{\"exact\":true,\"text\":\"(1, 0)\",\"value\":{\"point\":{\"_0\":{\"coordinates\":[{\"exact\":{\"_0\":{\"denominator\":\"1\",\"numerator\":\"1\"}}},{\"exact\":{\"_0\":{\"denominator\":\"1\",\"numerator\":\"0\"}}}]}}}}}\n{\"ok\":true,\"result\":{\"exact\":true,\"text\":\"(0, -1)\",\"value\":{\"point\":{\"_0\":{\"coordinates\":[{\"exact\":{\"_0\":{\"denominator\":\"1\",\"numerator\":\"0\"}}},{\"exact\":{\"_0\":{\"denominator\":\"1\",\"numerator\":\"-1\"}}}]}}}}}\n{\"ok\":true,\"result\":{\"exact\":false,\"text\":\"(-0.707106781186548, -0.707106781186548)\",\"value\":{\"point\":{\"_0\":{\"coordinates\":[{\"real\":{\"_0\":-0.7071067811865476}},{\"real\":{\"_0\":-0.7071067811865476}}]}}}}}\n{\"ok\":true,\"result\":{\"exact\":true,\"text\":\"(3/5, 4/5)\",\"value\":{\"point\":{\"_0\":{\"coordinates\":[{\"exact\":{\"_0\":{\"denominator\":\"5\",\"numerator\":\"3\"}}},{\"exact\":{\"_0\":{\"denominator\":\"5\",\"numerator\":\"4\"}}}]}}}}}\n{\"ok\":true,\"result\":{\"exact\":true,\"text\":\"(3/5, 4/5)\",\"value\":{\"point\":{\"_0\":{\"coordinates\":[{\"exact\":{\"_0\":{\"denominator\":\"5\",\"numerator\":\"3\"}}},{\"exact\":{\"_0\":{\"denominator\":\"5\",\"numerator\":\"4\"}}}]}}}}}\n{\"ok\":true,\"result\":{\"exact\":true,\"text\":\"(5, 1)\",\"value\":{\"point\":{\"_0\":{\"coordinates\":[{\"exact\":{\"_0\":{\"denominator\":\"1\",\"numerator\":\"5\"}}},{\"exact\":{\"_0\":{\"denominator\":\"1\",\"numerator\":\"1\"}}}]}}}}}\n{\"error\":{\"code\":\"resource_limit\",\"message\":\"The nonzero real result underflows binary64\"},\"ok\":false}\n{\"error\":{\"code\":\"domain_error\",\"message\":\"A ray requires a nonzero direction\"},\"ok\":false}\n{\"ok\":true,\"result\":{\"exact\":false,\"text\":\"0.244978663126864\",\"value\":{\"real\":{\"_0\":0.24497866312686414}}}}\n{\"ok\":true,\"result\":{\"exact\":false,\"text\":\"0.244978663126864\",\"value\":{\"real\":{\"_0\":0.24497866312686414}}}}\n{\"ok\":true,\"result\":{\"exact\":false,\"text\":\"0.244978663126864\",\"value\":{\"real\":{\"_0\":0.24497866312686414}}}}\n{\"ok\":true,\"result\":{\"exact\":false,\"text\":\"(1, 0)\",\"value\":{\"point\":{\"_0\":{\"coordinates\":[{\"real\":{\"_0\":1}},{\"real\":{\"_0\":0}}]}}}}}\n{\"ok\":true,\"result\":{\"exact\":false,\"text\":\"(0, -1)\",\"value\":{\"point\":{\"_0\":{\"coordinates\":[{\"real\":{\"_0\":0}},{\"real\":{\"_0\":-1}}]}}}}}\n{\"ok\":true,\"result\":{\"exact\":false,\"text\":\"(0.6, 0.8)\",\"value\":{\"point\":{\"_0\":{\"coordinates\":[{\"real\":{\"_0\":0.6}},{\"real\":{\"_0\":0.8}}]}}}}}\n{\"ok\":true,\"result\":{\"exact\":false,\"text\":\"(0.6, 0.8)\",\"value\":{\"point\":{\"_0\":{\"coordinates\":[{\"real\":{\"_0\":0.6}},{\"real\":{\"_0\":0.8}}]}}}}}\n{\"ok\":true,\"result\":{\"exact\":false,\"text\":\"(5, 1)\",\"value\":{\"point\":{\"_0\":{\"coordinates\":[{\"real\":{\"_0\":5}},{\"real\":{\"_0\":1}}]}}}}}\n",
+      "stderr": "",
+      "finishedAt": "2026-12-31T08:50:02.696850+00:00",
+      "elapsedMilliseconds": 66.35292700002537
+    },
+    "MCP": {
+      "command": [
+        "/__w/Axiom/Axiom/.build/x86_64-unknown-linux-gnu/debug/axiom-mcp"
+      ],
+      "stdin": "{\"jsonrpc\": \"2.0\", \"id\": \"initialize\", \"method\": \"initialize\", \"params\": {\"protocolVersion\": \"2025-11-25\", \"capabilities\": {}, \"clientInfo\": {\"name\": \"axiom-factor-reference\", \"version\": \"1\"}}}\n{\"jsonrpc\": \"2.0\", \"method\": \"notifications/initialized\"}\n{\"jsonrpc\": \"2.0\", \"id\": \"maximal-diagonal\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"glider(rayDirection((0,0),(1.7976931348623157e308,1.7976931348623157e308)),1)\", \"angleMode\": \"radians\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"maximal-negative-diagonal\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"glider(rayDirection((0,0),(-1.7976931348623157e308,-1.7976931348623157e308)),1)\", \"angleMode\": \"radians\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"maximal-mixed-diagonal\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"glider(rayDirection((0,0),(1.7976931348623157e308,-1.7976931348623157e308)),1)\", \"angleMode\": \"radians\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"minimal-diagonal\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"glider(rayDirection((0,0),(2^(-1074),2^(-1074))),1)\", \"angleMode\": \"radians\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"minimal-x-axis\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"glider(rayDirection((0,0),(2^(-1074),0)),1)\", \"angleMode\": \"radians\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"minimal-negative-y-axis\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"glider(rayDirection((0,0),(0,-2^(-1074))),1)\", \"angleMode\": \"radians\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"minimal-negative-diagonal\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"glider(rayDirection((0,0),(-2^(-1074),-2^(-1074))),1)\", \"angleMode\": \"radians\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"minimal-pythagorean\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"glider(rayDirection((0,0),(3*2^(-1074),4*2^(-1074))),1)\", \"angleMode\": \"radians\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"ordinary-pythagorean\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"glider(rayDirection((0,0),(3,4)),1)\", \"angleMode\": \"radians\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"translated-parameter\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"glider(rayDirection((2,-3),(3,4)),5)\", \"angleMode\": \"radians\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"nonzero-coordinate-outside-drawing-range\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"glider(rayDirection((0,0),(1.7976931348623157e308,2^(-1074))),1)\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"zero-direction-remains-invalid\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"glider(rayDirection((0,0),(0,0)),1)\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"typed-angle-control-huge\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"measure(angle((2^1023,0),(0,0),(2^1023,(2^1023)/4)))\", \"angleMode\": \"radians\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"typed-angle-control-small\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"measure(angle((2^(-1022),0),(0,0),(2^(-1022),(2^(-1022))/4)))\", \"angleMode\": \"radians\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"typed-angle-control-subnormal\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"measure(angle((4*2^(-1074),0),(0,0),(4*2^(-1074),(4*2^(-1074))/4)))\", \"angleMode\": \"radians\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"minimal-x-axis-binary64-distance\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"glider(rayDirection((0,0),(2^(-1074),0)),t)\", \"angleMode\": \"radians\", \"variables\": {\"t\": 1}}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"minimal-negative-y-axis-binary64-distance\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"glider(rayDirection((0,0),(0,-2^(-1074))),t)\", \"angleMode\": \"radians\", \"variables\": {\"t\": 1}}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"minimal-pythagorean-binary64-distance\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"glider(rayDirection((0,0),(3*2^(-1074),4*2^(-1074))),t)\", \"angleMode\": \"radians\", \"variables\": {\"t\": 1}}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"ordinary-pythagorean-binary64-distance\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"glider(rayDirection((0,0),(3,4)),t)\", \"angleMode\": \"radians\", \"variables\": {\"t\": 1}}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"translated-parameter-binary64-distance\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"glider(rayDirection((2,-3),(3,4)),t)\", \"angleMode\": \"radians\", \"variables\": {\"t\": 5}}}}\n",
+      "startedAt": "2026-12-31T08:50:02.697091+00:00",
+      "exitCode": 0,
+      "stdout": "{\"id\":\"initialize\",\"jsonrpc\":\"2.0\",\"result\":{\"capabilities\":{\"tools\":{\"listChanged\":false}},\"instructions\":\"Offline math and editable documents through Axiom's shared engine. Inspect convergence, residuals, domains and diagnostics. Rendered images are not editable documents. Existing file saves require revision preconditions. Recognition results require review before calculation.\",\"protocolVersion\":\"2025-11-25\",\"serverInfo\":{\"name\":\"axiom-mcp\",\"title\":\"Axiom\",\"version\":\"0.1.0-beta.1\"}}}\n{\"id\":\"minimal-diagonal\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"exact\\\":false,\\\"text\\\":\\\"(0.707106781186548, 0.707106781186548)\\\",\\\"value\\\":{\\\"point\\\":{\\\"_0\\\":{\\\"coordinates\\\":[{\\\"real\\\":{\\\"_0\\\":0.7071067811865476}},{\\\"real\\\":{\\\"_0\\\":0.7071067811865476}}]}}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"exact\":false,\"text\":\"(0.707106781186548, 0.707106781186548)\",\"value\":{\"point\":{\"_0\":{\"coordinates\":[{\"real\":{\"_0\":0.7071067811865476}},{\"real\":{\"_0\":0.7071067811865476}}]}}}}}}\n{\"id\":\"maximal-diagonal\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"exact\\\":false,\\\"text\\\":\\\"(0.707106781186548, 0.707106781186548)\\\",\\\"value\\\":{\\\"point\\\":{\\\"_0\\\":{\\\"coordinates\\\":[{\\\"real\\\":{\\\"_0\\\":0.7071067811865476}},{\\\"real\\\":{\\\"_0\\\":0.7071067811865476}}]}}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"exact\":false,\"text\":\"(0.707106781186548, 0.707106781186548)\",\"value\":{\"point\":{\"_0\":{\"coordinates\":[{\"real\":{\"_0\":0.7071067811865476}},{\"real\":{\"_0\":0.7071067811865476}}]}}}}}}\n{\"id\":\"maximal-mixed-diagonal\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"exact\\\":false,\\\"text\\\":\\\"(0.707106781186548, -0.707106781186548)\\\",\\\"value\\\":{\\\"point\\\":{\\\"_0\\\":{\\\"coordinates\\\":[{\\\"real\\\":{\\\"_0\\\":0.7071067811865476}},{\\\"real\\\":{\\\"_0\\\":-0.7071067811865476}}]}}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"exact\":false,\"text\":\"(0.707106781186548, -0.707106781186548)\",\"value\":{\"point\":{\"_0\":{\"coordinates\":[{\"real\":{\"_0\":0.7071067811865476}},{\"real\":{\"_0\":-0.7071067811865476}}]}}}}}}\n{\"id\":\"maximal-negative-diagonal\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"exact\\\":false,\\\"text\\\":\\\"(-0.707106781186548, -0.707106781186548)\\\",\\\"value\\\":{\\\"point\\\":{\\\"_0\\\":{\\\"coordinates\\\":[{\\\"real\\\":{\\\"_0\\\":-0.7071067811865476}},{\\\"real\\\":{\\\"_0\\\":-0.7071067811865476}}]}}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"exact\":false,\"text\":\"(-0.707106781186548, -0.707106781186548)\",\"value\":{\"point\":{\"_0\":{\"coordinates\":[{\"real\":{\"_0\":-0.7071067811865476}},{\"real\":{\"_0\":-0.7071067811865476}}]}}}}}}\n{\"id\":\"minimal-negative-y-axis\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"exact\\\":true,\\\"text\\\":\\\"(0, -1)\\\",\\\"value\\\":{\\\"point\\\":{\\\"_0\\\":{\\\"coordinates\\\":[{\\\"exact\\\":{\\\"_0\\\":{\\\"denominator\\\":\\\"1\\\",\\\"numerator\\\":\\\"0\\\"}}},{\\\"exact\\\":{\\\"_0\\\":{\\\"denominator\\\":\\\"1\\\",\\\"numerator\\\":\\\"-1\\\"}}}]}}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"exact\":true,\"text\":\"(0, -1)\",\"value\":{\"point\":{\"_0\":{\"coordinates\":[{\"exact\":{\"_0\":{\"denominator\":\"1\",\"numerator\":\"0\"}}},{\"exact\":{\"_0\":{\"denominator\":\"1\",\"numerator\":\"-1\"}}}]}}}}}}\n{\"id\":\"minimal-x-axis\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"exact\\\":true,\\\"text\\\":\\\"(1, 0)\\\",\\\"value\\\":{\\\"point\\\":{\\\"_0\\\":{\\\"coordinates\\\":[{\\\"exact\\\":{\\\"_0\\\":{\\\"denominator\\\":\\\"1\\\",\\\"numerator\\\":\\\"1\\\"}}},{\\\"exact\\\":{\\\"_0\\\":{\\\"denominator\\\":\\\"1\\\",\\\"numerator\\\":\\\"0\\\"}}}]}}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"exact\":true,\"text\":\"(1, 0)\",\"value\":{\"point\":{\"_0\":{\"coordinates\":[{\"exact\":{\"_0\":{\"denominator\":\"1\",\"numerator\":\"1\"}}},{\"exact\":{\"_0\":{\"denominator\":\"1\",\"numerator\":\"0\"}}}]}}}}}}\n{\"id\":\"minimal-pythagorean\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"exact\\\":true,\\\"text\\\":\\\"(3/5, 4/5)\\\",\\\"value\\\":{\\\"point\\\":{\\\"_0\\\":{\\\"coordinates\\\":[{\\\"exact\\\":{\\\"_0\\\":{\\\"denominator\\\":\\\"5\\\",\\\"numerator\\\":\\\"3\\\"}}},{\\\"exact\\\":{\\\"_0\\\":{\\\"denominator\\\":\\\"5\\\",\\\"numerator\\\":\\\"4\\\"}}}]}}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"exact\":true,\"text\":\"(3/5, 4/5)\",\"value\":{\"point\":{\"_0\":{\"coordinates\":[{\"exact\":{\"_0\":{\"denominator\":\"5\",\"numerator\":\"3\"}}},{\"exact\":{\"_0\":{\"denominator\":\"5\",\"numerator\":\"4\"}}}]}}}}}}\n{\"id\":\"minimal-negative-diagonal\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"exact\\\":false,\\\"text\\\":\\\"(-0.707106781186548, -0.707106781186548)\\\",\\\"value\\\":{\\\"point\\\":{\\\"_0\\\":{\\\"coordinates\\\":[{\\\"real\\\":{\\\"_0\\\":-0.7071067811865476}},{\\\"real\\\":{\\\"_0\\\":-0.7071067811865476}}]}}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"exact\":false,\"text\":\"(-0.707106781186548, -0.707106781186548)\",\"value\":{\"point\":{\"_0\":{\"coordinates\":[{\"real\":{\"_0\":-0.7071067811865476}},{\"real\":{\"_0\":-0.7071067811865476}}]}}}}}}\n{\"id\":\"translated-parameter\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"exact\\\":true,\\\"text\\\":\\\"(5, 1)\\\",\\\"value\\\":{\\\"point\\\":{\\\"_0\\\":{\\\"coordinates\\\":[{\\\"exact\\\":{\\\"_0\\\":{\\\"denominator\\\":\\\"1\\\",\\\"numerator\\\":\\\"5\\\"}}},{\\\"exact\\\":{\\\"_0\\\":{\\\"denominator\\\":\\\"1\\\",\\\"numerator\\\":\\\"1\\\"}}}]}}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"exact\":true,\"text\":\"(5, 1)\",\"value\":{\"point\":{\"_0\":{\"coordinates\":[{\"exact\":{\"_0\":{\"denominator\":\"1\",\"numerator\":\"5\"}}},{\"exact\":{\"_0\":{\"denominator\":\"1\",\"numerator\":\"1\"}}}]}}}}}}\n{\"id\":\"ordinary-pythagorean\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"exact\\\":true,\\\"text\\\":\\\"(3/5, 4/5)\\\",\\\"value\\\":{\\\"point\\\":{\\\"_0\\\":{\\\"coordinates\\\":[{\\\"exact\\\":{\\\"_0\\\":{\\\"denominator\\\":\\\"5\\\",\\\"numerator\\\":\\\"3\\\"}}},{\\\"exact\\\":{\\\"_0\\\":{\\\"denominator\\\":\\\"5\\\",\\\"numerator\\\":\\\"4\\\"}}}]}}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"exact\":true,\"text\":\"(3/5, 4/5)\",\"value\":{\"point\":{\"_0\":{\"coordinates\":[{\"exact\":{\"_0\":{\"denominator\":\"5\",\"numerator\":\"3\"}}},{\"exact\":{\"_0\":{\"denominator\":\"5\",\"numerator\":\"4\"}}}]}}}}}}\n{\"id\":\"zero-direction-remains-invalid\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"domain_error\\\",\\\"message\\\":\\\"A ray requires a nonzero direction\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"domain_error\",\"message\":\"A ray requires a nonzero direction\"}}}}\n{\"id\":\"nonzero-coordinate-outside-drawing-range\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"resource_limit\\\",\\\"message\\\":\\\"The nonzero real result underflows binary64\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"resource_limit\",\"message\":\"The nonzero real result underflows binary64\"}}}}\n{\"id\":\"typed-angle-control-huge\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"exact\\\":false,\\\"text\\\":\\\"0.244978663126864\\\",\\\"value\\\":{\\\"real\\\":{\\\"_0\\\":0.24497866312686414}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"exact\":false,\"text\":\"0.244978663126864\",\"value\":{\"real\":{\"_0\":0.24497866312686414}}}}}\n{\"id\":\"typed-angle-control-small\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"exact\\\":false,\\\"text\\\":\\\"0.244978663126864\\\",\\\"value\\\":{\\\"real\\\":{\\\"_0\\\":0.24497866312686414}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"exact\":false,\"text\":\"0.244978663126864\",\"value\":{\"real\":{\"_0\":0.24497866312686414}}}}}\n{\"id\":\"typed-angle-control-subnormal\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"exact\\\":false,\\\"text\\\":\\\"0.244978663126864\\\",\\\"value\\\":{\\\"real\\\":{\\\"_0\\\":0.24497866312686414}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"exact\":false,\"text\":\"0.244978663126864\",\"value\":{\"real\":{\"_0\":0.24497866312686414}}}}}\n{\"id\":\"minimal-x-axis-binary64-distance\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"exact\\\":false,\\\"text\\\":\\\"(1, 0)\\\",\\\"value\\\":{\\\"point\\\":{\\\"_0\\\":{\\\"coordinates\\\":[{\\\"real\\\":{\\\"_0\\\":1}},{\\\"real\\\":{\\\"_0\\\":0}}]}}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"exact\":false,\"text\":\"(1, 0)\",\"value\":{\"point\":{\"_0\":{\"coordinates\":[{\"real\":{\"_0\":1}},{\"real\":{\"_0\":0}}]}}}}}}\n{\"id\":\"minimal-negative-y-axis-binary64-distance\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"exact\\\":false,\\\"text\\\":\\\"(0, -1)\\\",\\\"value\\\":{\\\"point\\\":{\\\"_0\\\":{\\\"coordinates\\\":[{\\\"real\\\":{\\\"_0\\\":0}},{\\\"real\\\":{\\\"_0\\\":-1}}]}}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"exact\":false,\"text\":\"(0, -1)\",\"value\":{\"point\":{\"_0\":{\"coordinates\":[{\"real\":{\"_0\":0}},{\"real\":{\"_0\":-1}}]}}}}}}\n{\"id\":\"minimal-pythagorean-binary64-distance\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"exact\\\":false,\\\"text\\\":\\\"(0.6, 0.8)\\\",\\\"value\\\":{\\\"point\\\":{\\\"_0\\\":{\\\"coordinates\\\":[{\\\"real\\\":{\\\"_0\\\":0.6}},{\\\"real\\\":{\\\"_0\\\":0.8}}]}}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"exact\":false,\"text\":\"(0.6, 0.8)\",\"value\":{\"point\":{\"_0\":{\"coordinates\":[{\"real\":{\"_0\":0.6}},{\"real\":{\"_0\":0.8}}]}}}}}}\n{\"id\":\"ordinary-pythagorean-binary64-distance\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"exact\\\":false,\\\"text\\\":\\\"(0.6, 0.8)\\\",\\\"value\\\":{\\\"point\\\":{\\\"_0\\\":{\\\"coordinates\\\":[{\\\"real\\\":{\\\"_0\\\":0.6}},{\\\"real\\\":{\\\"_0\\\":0.8}}]}}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"exact\":false,\"text\":\"(0.6, 0.8)\",\"value\":{\"point\":{\"_0\":{\"coordinates\":[{\"real\":{\"_0\":0.6}},{\"real\":{\"_0\":0.8}}]}}}}}}\n{\"id\":\"translated-parameter-binary64-distance\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"exact\\\":false,\\\"text\\\":\\\"(5, 1)\\\",\\\"value\\\":{\\\"point\\\":{\\\"_0\\\":{\\\"coordinates\\\":[{\\\"real\\\":{\\\"_0\\\":5}},{\\\"real\\\":{\\\"_0\\\":1}}]}}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"exact\":false,\"text\":\"(5, 1)\",\"value\":{\"point\":{\"_0\":{\"coordinates\":[{\"real\":{\"_0\":5}},{\"real\":{\"_0\":1}}]}}}}}}\n",
+      "stderr": "",
+      "finishedAt": "2026-12-31T08:50:02.736997+00:00",
+      "elapsedMilliseconds": 39.91796400009662
+    }
+  },
+  "results": [
+    {
+      "id": "maximal-diagonal",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "glider(rayDirection((0,0),(1.7976931348623157e308,1.7976931348623157e308)),1)",
+          "angleMode": "radians"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "point": [
+            {
+              "numeric": "0.70710678118654752440084436210484903928483593768847",
+              "maxULPs": 2,
+              "scalarType": "real"
+            },
+            {
+              "numeric": "0.70710678118654752440084436210484903928483593768847",
+              "maxULPs": 2,
+              "scalarType": "real"
+            }
+          ]
+        },
+        "exact": false
+      },
+      "CLI": {
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "ok": true,
+          "result": {
+            "exact": false,
+            "text": "(0.707106781186548, 0.707106781186548)",
+            "value": {
+              "point": {
+                "_0": {
+                  "coordinates": [
+                    {
+                      "real": {
+                        "_0": 0.7071067811865476
+                      }
+                    },
+                    {
+                      "real": {
+                        "_0": 0.7071067811865476
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
+      "MCP": {
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "id": "maximal-diagonal",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"exact\":false,\"text\":\"(0.707106781186548, 0.707106781186548)\",\"value\":{\"point\":{\"_0\":{\"coordinates\":[{\"real\":{\"_0\":0.7071067811865476}},{\"real\":{\"_0\":0.7071067811865476}}]}}}}",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "exact": false,
+              "text": "(0.707106781186548, 0.707106781186548)",
+              "value": {
+                "point": {
+                  "_0": {
+                    "coordinates": [
+                      {
+                        "real": {
+                          "_0": 0.7071067811865476
+                        }
+                      },
+                      {
+                        "real": {
+                          "_0": 0.7071067811865476
+                        }
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "maximal-negative-diagonal",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "glider(rayDirection((0,0),(-1.7976931348623157e308,-1.7976931348623157e308)),1)",
+          "angleMode": "radians"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "point": [
+            {
+              "numeric": "-0.70710678118654752440084436210484903928483593768847",
+              "maxULPs": 2,
+              "scalarType": "real"
+            },
+            {
+              "numeric": "-0.70710678118654752440084436210484903928483593768847",
+              "maxULPs": 2,
+              "scalarType": "real"
+            }
+          ]
+        },
+        "exact": false
+      },
+      "CLI": {
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "ok": true,
+          "result": {
+            "exact": false,
+            "text": "(-0.707106781186548, -0.707106781186548)",
+            "value": {
+              "point": {
+                "_0": {
+                  "coordinates": [
+                    {
+                      "real": {
+                        "_0": -0.7071067811865476
+                      }
+                    },
+                    {
+                      "real": {
+                        "_0": -0.7071067811865476
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
+      "MCP": {
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "id": "maximal-negative-diagonal",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"exact\":false,\"text\":\"(-0.707106781186548, -0.707106781186548)\",\"value\":{\"point\":{\"_0\":{\"coordinates\":[{\"real\":{\"_0\":-0.7071067811865476}},{\"real\":{\"_0\":-0.7071067811865476}}]}}}}",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "exact": false,
+              "text": "(-0.707106781186548, -0.707106781186548)",
+              "value": {
+                "point": {
+                  "_0": {
+                    "coordinates": [
+                      {
+                        "real": {
+                          "_0": -0.7071067811865476
+                        }
+                      },
+                      {
+                        "real": {
+                          "_0": -0.7071067811865476
+                        }
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "maximal-mixed-diagonal",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "glider(rayDirection((0,0),(1.7976931348623157e308,-1.7976931348623157e308)),1)",
+          "angleMode": "radians"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "point": [
+            {
+              "numeric": "0.70710678118654752440084436210484903928483593768847",
+              "maxULPs": 2,
+              "scalarType": "real"
+            },
+            {
+              "numeric": "-0.70710678118654752440084436210484903928483593768847",
+              "maxULPs": 2,
+              "scalarType": "real"
+            }
+          ]
+        },
+        "exact": false
+      },
+      "CLI": {
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "ok": true,
+          "result": {
+            "exact": false,
+            "text": "(0.707106781186548, -0.707106781186548)",
+            "value": {
+              "point": {
+                "_0": {
+                  "coordinates": [
+                    {
+                      "real": {
+                        "_0": 0.7071067811865476
+                      }
+                    },
+                    {
+                      "real": {
+                        "_0": -0.7071067811865476
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
+      "MCP": {
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "id": "maximal-mixed-diagonal",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"exact\":false,\"text\":\"(0.707106781186548, -0.707106781186548)\",\"value\":{\"point\":{\"_0\":{\"coordinates\":[{\"real\":{\"_0\":0.7071067811865476}},{\"real\":{\"_0\":-0.7071067811865476}}]}}}}",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "exact": false,
+              "text": "(0.707106781186548, -0.707106781186548)",
+              "value": {
+                "point": {
+                  "_0": {
+                    "coordinates": [
+                      {
+                        "real": {
+                          "_0": 0.7071067811865476
+                        }
+                      },
+                      {
+                        "real": {
+                          "_0": -0.7071067811865476
+                        }
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "minimal-diagonal",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "glider(rayDirection((0,0),(2^(-1074),2^(-1074))),1)",
+          "angleMode": "radians"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "point": [
+            {
+              "numeric": "0.70710678118654752440084436210484903928483593768847",
+              "maxULPs": 2,
+              "scalarType": "real"
+            },
+            {
+              "numeric": "0.70710678118654752440084436210484903928483593768847",
+              "maxULPs": 2,
+              "scalarType": "real"
+            }
+          ]
+        },
+        "exact": false
+      },
+      "CLI": {
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "ok": true,
+          "result": {
+            "exact": false,
+            "text": "(0.707106781186548, 0.707106781186548)",
+            "value": {
+              "point": {
+                "_0": {
+                  "coordinates": [
+                    {
+                      "real": {
+                        "_0": 0.7071067811865476
+                      }
+                    },
+                    {
+                      "real": {
+                        "_0": 0.7071067811865476
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
+      "MCP": {
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "id": "minimal-diagonal",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"exact\":false,\"text\":\"(0.707106781186548, 0.707106781186548)\",\"value\":{\"point\":{\"_0\":{\"coordinates\":[{\"real\":{\"_0\":0.7071067811865476}},{\"real\":{\"_0\":0.7071067811865476}}]}}}}",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "exact": false,
+              "text": "(0.707106781186548, 0.707106781186548)",
+              "value": {
+                "point": {
+                  "_0": {
+                    "coordinates": [
+                      {
+                        "real": {
+                          "_0": 0.7071067811865476
+                        }
+                      },
+                      {
+                        "real": {
+                          "_0": 0.7071067811865476
+                        }
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "minimal-x-axis",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "glider(rayDirection((0,0),(2^(-1074),0)),1)",
+          "angleMode": "radians"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "point": [
+            {
+              "exact": "1"
+            },
+            {
+              "exact": "0"
+            }
+          ]
+        },
+        "exact": true
+      },
+      "CLI": {
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "ok": true,
+          "result": {
+            "exact": true,
+            "text": "(1, 0)",
+            "value": {
+              "point": {
+                "_0": {
+                  "coordinates": [
+                    {
+                      "exact": {
+                        "_0": {
+                          "denominator": "1",
+                          "numerator": "1"
+                        }
+                      }
+                    },
+                    {
+                      "exact": {
+                        "_0": {
+                          "denominator": "1",
+                          "numerator": "0"
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
+      "MCP": {
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "id": "minimal-x-axis",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"exact\":true,\"text\":\"(1, 0)\",\"value\":{\"point\":{\"_0\":{\"coordinates\":[{\"exact\":{\"_0\":{\"denominator\":\"1\",\"numerator\":\"1\"}}},{\"exact\":{\"_0\":{\"denominator\":\"1\",\"numerator\":\"0\"}}}]}}}}",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "exact": true,
+              "text": "(1, 0)",
+              "value": {
+                "point": {
+                  "_0": {
+                    "coordinates": [
+                      {
+                        "exact": {
+                          "_0": {
+                            "denominator": "1",
+                            "numerator": "1"
+                          }
+                        }
+                      },
+                      {
+                        "exact": {
+                          "_0": {
+                            "denominator": "1",
+                            "numerator": "0"
+                          }
+                        }
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "minimal-negative-y-axis",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "glider(rayDirection((0,0),(0,-2^(-1074))),1)",
+          "angleMode": "radians"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "point": [
+            {
+              "exact": "0"
+            },
+            {
+              "exact": "-1"
+            }
+          ]
+        },
+        "exact": true
+      },
+      "CLI": {
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "ok": true,
+          "result": {
+            "exact": true,
+            "text": "(0, -1)",
+            "value": {
+              "point": {
+                "_0": {
+                  "coordinates": [
+                    {
+                      "exact": {
+                        "_0": {
+                          "denominator": "1",
+                          "numerator": "0"
+                        }
+                      }
+                    },
+                    {
+                      "exact": {
+                        "_0": {
+                          "denominator": "1",
+                          "numerator": "-1"
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
+      "MCP": {
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "id": "minimal-negative-y-axis",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"exact\":true,\"text\":\"(0, -1)\",\"value\":{\"point\":{\"_0\":{\"coordinates\":[{\"exact\":{\"_0\":{\"denominator\":\"1\",\"numerator\":\"0\"}}},{\"exact\":{\"_0\":{\"denominator\":\"1\",\"numerator\":\"-1\"}}}]}}}}",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "exact": true,
+              "text": "(0, -1)",
+              "value": {
+                "point": {
+                  "_0": {
+                    "coordinates": [
+                      {
+                        "exact": {
+                          "_0": {
+                            "denominator": "1",
+                            "numerator": "0"
+                          }
+                        }
+                      },
+                      {
+                        "exact": {
+                          "_0": {
+                            "denominator": "1",
+                            "numerator": "-1"
+                          }
+                        }
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "minimal-negative-diagonal",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "glider(rayDirection((0,0),(-2^(-1074),-2^(-1074))),1)",
+          "angleMode": "radians"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "point": [
+            {
+              "numeric": "-0.70710678118654752440084436210484903928483593768847",
+              "maxULPs": 2,
+              "scalarType": "real"
+            },
+            {
+              "numeric": "-0.70710678118654752440084436210484903928483593768847",
+              "maxULPs": 2,
+              "scalarType": "real"
+            }
+          ]
+        },
+        "exact": false
+      },
+      "CLI": {
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "ok": true,
+          "result": {
+            "exact": false,
+            "text": "(-0.707106781186548, -0.707106781186548)",
+            "value": {
+              "point": {
+                "_0": {
+                  "coordinates": [
+                    {
+                      "real": {
+                        "_0": -0.7071067811865476
+                      }
+                    },
+                    {
+                      "real": {
+                        "_0": -0.7071067811865476
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
+      "MCP": {
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "id": "minimal-negative-diagonal",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"exact\":false,\"text\":\"(-0.707106781186548, -0.707106781186548)\",\"value\":{\"point\":{\"_0\":{\"coordinates\":[{\"real\":{\"_0\":-0.7071067811865476}},{\"real\":{\"_0\":-0.7071067811865476}}]}}}}",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "exact": false,
+              "text": "(-0.707106781186548, -0.707106781186548)",
+              "value": {
+                "point": {
+                  "_0": {
+                    "coordinates": [
+                      {
+                        "real": {
+                          "_0": -0.7071067811865476
+                        }
+                      },
+                      {
+                        "real": {
+                          "_0": -0.7071067811865476
+                        }
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "minimal-pythagorean",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "glider(rayDirection((0,0),(3*2^(-1074),4*2^(-1074))),1)",
+          "angleMode": "radians"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "point": [
+            {
+              "exact": "3/5"
+            },
+            {
+              "exact": "4/5"
+            }
+          ]
+        },
+        "exact": true
+      },
+      "CLI": {
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "ok": true,
+          "result": {
+            "exact": true,
+            "text": "(3/5, 4/5)",
+            "value": {
+              "point": {
+                "_0": {
+                  "coordinates": [
+                    {
+                      "exact": {
+                        "_0": {
+                          "denominator": "5",
+                          "numerator": "3"
+                        }
+                      }
+                    },
+                    {
+                      "exact": {
+                        "_0": {
+                          "denominator": "5",
+                          "numerator": "4"
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
+      "MCP": {
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "id": "minimal-pythagorean",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"exact\":true,\"text\":\"(3/5, 4/5)\",\"value\":{\"point\":{\"_0\":{\"coordinates\":[{\"exact\":{\"_0\":{\"denominator\":\"5\",\"numerator\":\"3\"}}},{\"exact\":{\"_0\":{\"denominator\":\"5\",\"numerator\":\"4\"}}}]}}}}",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "exact": true,
+              "text": "(3/5, 4/5)",
+              "value": {
+                "point": {
+                  "_0": {
+                    "coordinates": [
+                      {
+                        "exact": {
+                          "_0": {
+                            "denominator": "5",
+                            "numerator": "3"
+                          }
+                        }
+                      },
+                      {
+                        "exact": {
+                          "_0": {
+                            "denominator": "5",
+                            "numerator": "4"
+                          }
+                        }
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "ordinary-pythagorean",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "glider(rayDirection((0,0),(3,4)),1)",
+          "angleMode": "radians"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "point": [
+            {
+              "exact": "3/5"
+            },
+            {
+              "exact": "4/5"
+            }
+          ]
+        },
+        "exact": true
+      },
+      "CLI": {
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "ok": true,
+          "result": {
+            "exact": true,
+            "text": "(3/5, 4/5)",
+            "value": {
+              "point": {
+                "_0": {
+                  "coordinates": [
+                    {
+                      "exact": {
+                        "_0": {
+                          "denominator": "5",
+                          "numerator": "3"
+                        }
+                      }
+                    },
+                    {
+                      "exact": {
+                        "_0": {
+                          "denominator": "5",
+                          "numerator": "4"
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
+      "MCP": {
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "id": "ordinary-pythagorean",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"exact\":true,\"text\":\"(3/5, 4/5)\",\"value\":{\"point\":{\"_0\":{\"coordinates\":[{\"exact\":{\"_0\":{\"denominator\":\"5\",\"numerator\":\"3\"}}},{\"exact\":{\"_0\":{\"denominator\":\"5\",\"numerator\":\"4\"}}}]}}}}",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "exact": true,
+              "text": "(3/5, 4/5)",
+              "value": {
+                "point": {
+                  "_0": {
+                    "coordinates": [
+                      {
+                        "exact": {
+                          "_0": {
+                            "denominator": "5",
+                            "numerator": "3"
+                          }
+                        }
+                      },
+                      {
+                        "exact": {
+                          "_0": {
+                            "denominator": "5",
+                            "numerator": "4"
+                          }
+                        }
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "translated-parameter",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "glider(rayDirection((2,-3),(3,4)),5)",
+          "angleMode": "radians"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "point": [
+            {
+              "exact": "5"
+            },
+            {
+              "exact": "1"
+            }
+          ]
+        },
+        "exact": true
+      },
+      "CLI": {
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "ok": true,
+          "result": {
+            "exact": true,
+            "text": "(5, 1)",
+            "value": {
+              "point": {
+                "_0": {
+                  "coordinates": [
+                    {
+                      "exact": {
+                        "_0": {
+                          "denominator": "1",
+                          "numerator": "5"
+                        }
+                      }
+                    },
+                    {
+                      "exact": {
+                        "_0": {
+                          "denominator": "1",
+                          "numerator": "1"
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
+      "MCP": {
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "id": "translated-parameter",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"exact\":true,\"text\":\"(5, 1)\",\"value\":{\"point\":{\"_0\":{\"coordinates\":[{\"exact\":{\"_0\":{\"denominator\":\"1\",\"numerator\":\"5\"}}},{\"exact\":{\"_0\":{\"denominator\":\"1\",\"numerator\":\"1\"}}}]}}}}",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "exact": true,
+              "text": "(5, 1)",
+              "value": {
+                "point": {
+                  "_0": {
+                    "coordinates": [
+                      {
+                        "exact": {
+                          "_0": {
+                            "denominator": "1",
+                            "numerator": "5"
+                          }
+                        }
+                      },
+                      {
+                        "exact": {
+                          "_0": {
+                            "denominator": "1",
+                            "numerator": "1"
+                          }
+                        }
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "nonzero-coordinate-outside-drawing-range",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "glider(rayDirection((0,0),(1.7976931348623157e308,2^(-1074))),1)"
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "code": "resource_limit"
+      },
+      "CLI": {
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "error": {
+            "code": "resource_limit",
+            "message": "The nonzero real result underflows binary64"
+          },
+          "ok": false
+        }
+      },
+      "MCP": {
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "id": "nonzero-coordinate-outside-drawing-range",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"code\":\"resource_limit\",\"message\":\"The nonzero real result underflows binary64\"}",
+                "type": "text"
+              }
+            ],
+            "isError": true,
+            "structuredContent": {
+              "error": {
+                "code": "resource_limit",
+                "message": "The nonzero real result underflows binary64"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "zero-direction-remains-invalid",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "glider(rayDirection((0,0),(0,0)),1)"
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "code": "domain_error"
+      },
+      "CLI": {
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "error": {
+            "code": "domain_error",
+            "message": "A ray requires a nonzero direction"
+          },
+          "ok": false
+        }
+      },
+      "MCP": {
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "id": "zero-direction-remains-invalid",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"code\":\"domain_error\",\"message\":\"A ray requires a nonzero direction\"}",
+                "type": "text"
+              }
+            ],
+            "isError": true,
+            "structuredContent": {
+              "error": {
+                "code": "domain_error",
+                "message": "A ray requires a nonzero direction"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "typed-angle-control-huge",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "measure(angle((2^1023,0),(0,0),(2^1023,(2^1023)/4)))",
+          "angleMode": "radians"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "numeric": "0.244978663126864154172082481211275810914144098381184",
+          "maxULPs": 2,
+          "scalarType": "real"
+        },
+        "exact": false
+      },
+      "CLI": {
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "ok": true,
+          "result": {
+            "exact": false,
+            "text": "0.244978663126864",
+            "value": {
+              "real": {
+                "_0": 0.24497866312686414
+              }
+            }
+          }
+        }
+      },
+      "MCP": {
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "id": "typed-angle-control-huge",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"exact\":false,\"text\":\"0.244978663126864\",\"value\":{\"real\":{\"_0\":0.24497866312686414}}}",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "exact": false,
+              "text": "0.244978663126864",
+              "value": {
+                "real": {
+                  "_0": 0.24497866312686414
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "typed-angle-control-small",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "measure(angle((2^(-1022),0),(0,0),(2^(-1022),(2^(-1022))/4)))",
+          "angleMode": "radians"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "numeric": "0.244978663126864154172082481211275810914144098381184",
+          "maxULPs": 2,
+          "scalarType": "real"
+        },
+        "exact": false
+      },
+      "CLI": {
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "ok": true,
+          "result": {
+            "exact": false,
+            "text": "0.244978663126864",
+            "value": {
+              "real": {
+                "_0": 0.24497866312686414
+              }
+            }
+          }
+        }
+      },
+      "MCP": {
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "id": "typed-angle-control-small",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"exact\":false,\"text\":\"0.244978663126864\",\"value\":{\"real\":{\"_0\":0.24497866312686414}}}",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "exact": false,
+              "text": "0.244978663126864",
+              "value": {
+                "real": {
+                  "_0": 0.24497866312686414
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "typed-angle-control-subnormal",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "measure(angle((4*2^(-1074),0),(0,0),(4*2^(-1074),(4*2^(-1074))/4)))",
+          "angleMode": "radians"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "numeric": "0.244978663126864154172082481211275810914144098381184",
+          "maxULPs": 2,
+          "scalarType": "real"
+        },
+        "exact": false
+      },
+      "CLI": {
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "ok": true,
+          "result": {
+            "exact": false,
+            "text": "0.244978663126864",
+            "value": {
+              "real": {
+                "_0": 0.24497866312686414
+              }
+            }
+          }
+        }
+      },
+      "MCP": {
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "id": "typed-angle-control-subnormal",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"exact\":false,\"text\":\"0.244978663126864\",\"value\":{\"real\":{\"_0\":0.24497866312686414}}}",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "exact": false,
+              "text": "0.244978663126864",
+              "value": {
+                "real": {
+                  "_0": 0.24497866312686414
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "minimal-x-axis-binary64-distance",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "glider(rayDirection((0,0),(2^(-1074),0)),t)",
+          "angleMode": "radians",
+          "variables": {
+            "t": 1
+          }
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "point": [
+            {
+              "numeric": "1",
+              "maxULPs": 2,
+              "scalarType": "real"
+            },
+            {
+              "numeric": "0",
+              "maxULPs": 2,
+              "scalarType": "real"
+            }
+          ]
+        },
+        "exact": false
+      },
+      "CLI": {
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "ok": true,
+          "result": {
+            "exact": false,
+            "text": "(1, 0)",
+            "value": {
+              "point": {
+                "_0": {
+                  "coordinates": [
+                    {
+                      "real": {
+                        "_0": 1
+                      }
+                    },
+                    {
+                      "real": {
+                        "_0": 0
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
+      "MCP": {
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "id": "minimal-x-axis-binary64-distance",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"exact\":false,\"text\":\"(1, 0)\",\"value\":{\"point\":{\"_0\":{\"coordinates\":[{\"real\":{\"_0\":1}},{\"real\":{\"_0\":0}}]}}}}",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "exact": false,
+              "text": "(1, 0)",
+              "value": {
+                "point": {
+                  "_0": {
+                    "coordinates": [
+                      {
+                        "real": {
+                          "_0": 1
+                        }
+                      },
+                      {
+                        "real": {
+                          "_0": 0
+                        }
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "minimal-negative-y-axis-binary64-distance",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "glider(rayDirection((0,0),(0,-2^(-1074))),t)",
+          "angleMode": "radians",
+          "variables": {
+            "t": 1
+          }
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "point": [
+            {
+              "numeric": "0",
+              "maxULPs": 2,
+              "scalarType": "real"
+            },
+            {
+              "numeric": "-1",
+              "maxULPs": 2,
+              "scalarType": "real"
+            }
+          ]
+        },
+        "exact": false
+      },
+      "CLI": {
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "ok": true,
+          "result": {
+            "exact": false,
+            "text": "(0, -1)",
+            "value": {
+              "point": {
+                "_0": {
+                  "coordinates": [
+                    {
+                      "real": {
+                        "_0": 0
+                      }
+                    },
+                    {
+                      "real": {
+                        "_0": -1
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
+      "MCP": {
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "id": "minimal-negative-y-axis-binary64-distance",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"exact\":false,\"text\":\"(0, -1)\",\"value\":{\"point\":{\"_0\":{\"coordinates\":[{\"real\":{\"_0\":0}},{\"real\":{\"_0\":-1}}]}}}}",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "exact": false,
+              "text": "(0, -1)",
+              "value": {
+                "point": {
+                  "_0": {
+                    "coordinates": [
+                      {
+                        "real": {
+                          "_0": 0
+                        }
+                      },
+                      {
+                        "real": {
+                          "_0": -1
+                        }
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "minimal-pythagorean-binary64-distance",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "glider(rayDirection((0,0),(3*2^(-1074),4*2^(-1074))),t)",
+          "angleMode": "radians",
+          "variables": {
+            "t": 1
+          }
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "point": [
+            {
+              "numeric": "0.6",
+              "maxULPs": 2,
+              "scalarType": "real"
+            },
+            {
+              "numeric": "0.8",
+              "maxULPs": 2,
+              "scalarType": "real"
+            }
+          ]
+        },
+        "exact": false
+      },
+      "CLI": {
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "ok": true,
+          "result": {
+            "exact": false,
+            "text": "(0.6, 0.8)",
+            "value": {
+              "point": {
+                "_0": {
+                  "coordinates": [
+                    {
+                      "real": {
+                        "_0": 0.6
+                      }
+                    },
+                    {
+                      "real": {
+                        "_0": 0.8
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
+      "MCP": {
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "id": "minimal-pythagorean-binary64-distance",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"exact\":false,\"text\":\"(0.6, 0.8)\",\"value\":{\"point\":{\"_0\":{\"coordinates\":[{\"real\":{\"_0\":0.6}},{\"real\":{\"_0\":0.8}}]}}}}",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "exact": false,
+              "text": "(0.6, 0.8)",
+              "value": {
+                "point": {
+                  "_0": {
+                    "coordinates": [
+                      {
+                        "real": {
+                          "_0": 0.6
+                        }
+                      },
+                      {
+                        "real": {
+                          "_0": 0.8
+                        }
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "ordinary-pythagorean-binary64-distance",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "glider(rayDirection((0,0),(3,4)),t)",
+          "angleMode": "radians",
+          "variables": {
+            "t": 1
+          }
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "point": [
+            {
+              "numeric": "0.6",
+              "maxULPs": 2,
+              "scalarType": "real"
+            },
+            {
+              "numeric": "0.8",
+              "maxULPs": 2,
+              "scalarType": "real"
+            }
+          ]
+        },
+        "exact": false
+      },
+      "CLI": {
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "ok": true,
+          "result": {
+            "exact": false,
+            "text": "(0.6, 0.8)",
+            "value": {
+              "point": {
+                "_0": {
+                  "coordinates": [
+                    {
+                      "real": {
+                        "_0": 0.6
+                      }
+                    },
+                    {
+                      "real": {
+                        "_0": 0.8
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
+      "MCP": {
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "id": "ordinary-pythagorean-binary64-distance",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"exact\":false,\"text\":\"(0.6, 0.8)\",\"value\":{\"point\":{\"_0\":{\"coordinates\":[{\"real\":{\"_0\":0.6}},{\"real\":{\"_0\":0.8}}]}}}}",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "exact": false,
+              "text": "(0.6, 0.8)",
+              "value": {
+                "point": {
+                  "_0": {
+                    "coordinates": [
+                      {
+                        "real": {
+                          "_0": 0.6
+                        }
+                      },
+                      {
+                        "real": {
+                          "_0": 0.8
+                        }
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "translated-parameter-binary64-distance",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "glider(rayDirection((2,-3),(3,4)),t)",
+          "angleMode": "radians",
+          "variables": {
+            "t": 5
+          }
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "point": [
+            {
+              "numeric": "5",
+              "maxULPs": 2,
+              "scalarType": "real"
+            },
+            {
+              "numeric": "1",
+              "maxULPs": 2,
+              "scalarType": "real"
+            }
+          ]
+        },
+        "exact": false
+      },
+      "CLI": {
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "ok": true,
+          "result": {
+            "exact": false,
+            "text": "(5, 1)",
+            "value": {
+              "point": {
+                "_0": {
+                  "coordinates": [
+                    {
+                      "real": {
+                        "_0": 5
+                      }
+                    },
+                    {
+                      "real": {
+                        "_0": 1
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
+      "MCP": {
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "id": "translated-parameter-binary64-distance",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"exact\":false,\"text\":\"(5, 1)\",\"value\":{\"point\":{\"_0\":{\"coordinates\":[{\"real\":{\"_0\":5}},{\"real\":{\"_0\":1}}]}}}}",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "exact": false,
+              "text": "(5, 1)",
+              "value": {
+                "point": {
+                  "_0": {
+                    "coordinates": [
+                      {
+                        "real": {
+                          "_0": 5
+                        }
+                      },
+                      {
+                        "real": {
+                          "_0": 1
+                        }
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "verificationIssues": [],
+  "scope": "Finite binary64 ray gliders and existing typed angle controls through actual CLI/MCP. Neither full algebra nor UI acceptance is established.",
+  "version": {
+    "build": "65",
+    "displayName": "Axiom 0.1.0 Beta 1",
+    "version": "0.1.0-beta.1"
+  },
+  "sourceFingerprintAfter": "ee8f07b3867eefe861470477be05f13bb230b17faeaf26f49164c109a02e98fd",
+  "cliPassed": 20,
+  "mcpPassed": 20,
+  "passed": true,
+  "finishedAt": "2026-12-31T08:50:02.855350+00:00"
+}

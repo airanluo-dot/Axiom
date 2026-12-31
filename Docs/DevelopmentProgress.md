@@ -1,5 +1,19 @@
 # Axiom development continuation
 
+## LinearRange65 on `codex/cloud-computation-20261231`, build 65
+
+Parent `e71a85ac11cb22d5966d79322ec30cfca350663d`. The source fingerprint is
+`c93711d82c51389e2012fd18bf3f13cc93e865b46bd7c96b218e5cadb44d8f52`. [Results and commands](Evidence/Cloud-LinearRange65.json)
+and [raw outputs](Evidence/Cloud-LinearRange65.zip) are from Linux before the push.
+
+Merged f1f9c90 and checked the original 14 requests, up from 7/14 to 14/14 per helper. Segment interpolation, exact drag ratios and line residuals no longer need a representable intermediate displacement. Static free points retain their binary64 type and signed zero. Line projections cover a foot that remains finite when the distance does not. Linux passed 254 XCTest, four Swift Testing cases and all selected helper references.
+
+The per-protocol [baseline](Evidence/Cloud-LinearInputsBefore.json) and the
+unmodified failing request archive remain available. Next merge the additional
+stored line controls from f8398f5, retaining the original, more specific
+`resource_limit` code and the additional message requirements. Mac gesture
+execution is [tracked separately](https://github.com/airanluo-dot/Axiom/actions/runs/52936835735).
+
 ## LinearInputsBefore on `codex/cloud-computation-20261231`, build 65
 
 Parent `bea175ace144468caf79644541923420165edfca`. The source fingerprint is

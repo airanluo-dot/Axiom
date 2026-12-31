@@ -62,7 +62,7 @@ public struct GeometryLine: Codable, Equatable, Sendable {
         self.c = c
     }
 
-    init(normalX x: Rational, normalY y: Rational, constant z: Rational) throws {
+    package init(normalX x: Rational, normalY y: Rational, constant z: Rational) throws {
         let square = x*x + y*y
         guard !square.isZero else { throw GeometryError.invalid("A line needs a nonzero normal.") }
         let reverse = x < 0 || (x.isZero && y < 0)
@@ -97,9 +97,65 @@ public struct GeometryLine: Codable, Equatable, Sendable {
         let c = try ((x - u)*(x + u) + (y - v)*(y + v)).divided(by: 2)
         return try Self(normalX: u - x, normalY: v - y, constant: c)
     }
-    public func signedDistance(to point: GeometryPoint) -> Double { a * point.x + b * point.y + c }
-    public func projection(of point: GeometryPoint) -> GeometryPoint { point - GeometryPoint(x: a, y: b) * signedDistance(to: point) }
-    public var origin: GeometryPoint { GeometryPoint(x: -a * c, y: -b * c) }
+    /// Throwing measurement for consumers that must distinguish an
+    /// unrepresentable nonzero distance from an exactly satisfied line.
+    public func checkedSignedDistance(to point: GeometryPoint) throws -> Double {
+        try distanceResidual(to: point, tolerance: 0).value
+    }
+
+    func distanceResidual(to point: GeometryPoint, tolerance: Double) throws -> (value: Double, withinTolerance: Bool) {
+        guard point.isFinite else { throw GeometryError.invalid("A line distance requires a finite point.") }
+        let exact = try Rational(exactBinary64: a) * Rational(exactBinary64: point.x)
+            + Rational(exactBinary64: b) * Rational(exactBinary64: point.y)
+            + Rational(exactBinary64: c)
+        let value = try exact.roundedBinary64()
+        guard value.isFinite, value != 0 || exact.isZero else {
+            throw MathError.resourceLimit("The nonzero line distance is outside binary64 range")
+        }
+        if abs(value) == tolerance {
+            let magnitude = exact < 0 ? -exact : exact
+            return (value, try magnitude <= Rational(exactBinary64: tolerance))
+        }
+        return (value, abs(value) < tolerance)
+    }
+    public func signedDistance(to point: GeometryPoint) -> Double {
+        (try? checkedSignedDistance(to: point)) ?? .nan
+    }
+    private static func project(_ value: Rational) throws -> Double {
+        let coordinate = try value.binary64()
+        guard coordinate.isFinite, coordinate != 0 || value.isZero else {
+            throw MathError.resourceLimit("The nonzero line glider result is outside binary64 range")
+        }
+        return coordinate
+    }
+
+    private func parameter(of point: GeometryPoint) throws -> Rational {
+        guard point.isFinite else { throw GeometryError.invalid("A line projection requires finite coordinates.") }
+        let x = try Rational(exactBinary64: point.x), y = try Rational(exactBinary64: point.y)
+        let u = try Rational(exactBinary64: a), v = try Rational(exactBinary64: b)
+        // The base point is parallel to the normal. Eliminating it before
+        // the dot product avoids subtracting opposite maximal coordinates.
+        return try (u * y - v * x).divided(by: u * u + v * v)
+    }
+
+    func closestParameter(to point: GeometryPoint) throws -> Double {
+        try Self.project(parameter(of: point))
+    }
+
+    private func position(_ t: Rational) throws -> GeometryPoint {
+        let u = try Rational(exactBinary64: a), v = try Rational(exactBinary64: b)
+        let offset = try Rational(exactBinary64: -c).divided(by: u * u + v * v)
+        return try GeometryPoint(x: Self.project(u * offset - v * t), y: Self.project(v * offset + u * t))
+    }
+
+    package func point(at parameter: Double) throws -> GeometryPoint {
+        try position(Rational(exactBinary64: parameter))
+    }
+
+    public func projection(of point: GeometryPoint) -> GeometryPoint {
+        (try? position(parameter(of: point))) ?? .init(x: .nan, y: .nan)
+    }
+    public var origin: GeometryPoint { projection(of: .init(x: 0, y: 0)) }
     public var direction: GeometryPoint { GeometryPoint(x: -b, y: a) }
 }
 public struct GeometrySegment: Codable, Equatable, Sendable {
@@ -107,7 +163,28 @@ public struct GeometrySegment: Codable, Equatable, Sendable {
     public var end: GeometryPoint
     public init(start: GeometryPoint, end: GeometryPoint) { self.start = start; self.end = end }
     public var length: Double { start.distance(to: end) }
-    public func point(at parameter: Double) -> GeometryPoint { start * (1 - parameter) + end * parameter }
+    public func interpolated(at parameter: Double) throws -> GeometryPoint {
+        guard start.isFinite, end.isFinite, parameter.isFinite else {
+            throw GeometryError.invalid("Segment interpolation requires finite coordinates and parameter.")
+        }
+        // Preserve endpoint and constant-axis signed zeros while the shared
+        // kernel performs the actual coordinate arithmetic and range checks.
+        if parameter == 0 { return start }
+        if parameter == 1 { return end }
+        let segment = try MathSegment(start: start.mathPoint, end: end.mathPoint)
+        var value = try GeometryPoint(projecting: segment.interpolated(at: .real(parameter)))
+        if start.x == 0, start.x.bitPattern == end.x.bitPattern { value.x = start.x }
+        if start.y == 0, start.y.bitPattern == end.y.bitPattern { value.y = start.y }
+        return value
+    }
+    public func point(at parameter: Double) -> GeometryPoint {
+        (try? interpolated(at: parameter)) ?? GeometryPoint(x: .nan, y: .nan)
+    }
+    public func closestParameter(to point: GeometryPoint) throws -> Double {
+        guard start != end else { throw GeometryError.invalid("Cannot drag a glider on a zero-length segment.") }
+        return try MathSegment(start: start.mathPoint, end: end.mathPoint)
+            .closestParameter(to: point.mathPoint).requireReal()
+    }
 }
 public struct GeometryRay: Codable, Equatable, Sendable {
     public let origin: GeometryPoint

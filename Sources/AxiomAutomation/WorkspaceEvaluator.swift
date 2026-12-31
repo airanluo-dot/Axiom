@@ -51,6 +51,7 @@ public enum WorkspaceEvaluator {
         try Task.checkCancellation()
         let built = build(document, mathModules: mathModules, evaluateScalarDefinitions: !deferScalarDefinitions)
         try Task.checkCancellation()
+        if let resource = built.primaryResourceError { throw resource }
         if let diagnostic = built.diagnostics.first { throw AutomationError.invalidArgument(diagnostic) }
         return (built.engine, built.variables)
     }
@@ -98,12 +99,13 @@ public enum WorkspaceEvaluator {
         return result
     }
 
-    private static func build(_ document: WorkspaceDocument, mathModules: [any MathFunctionModule] = [], evaluateScalarDefinitions: Bool = true) -> (engine: MathEngine, variables: [String: Double], definitions: [UUID: EvaluatedMathValue], diagnostics: [String], blockErrors: [UUID: BlockEvaluation]) {
+    private static func build(_ document: WorkspaceDocument, mathModules: [any MathFunctionModule] = [], evaluateScalarDefinitions: Bool = true) -> (engine: MathEngine, variables: [String: Double], definitions: [UUID: EvaluatedMathValue], diagnostics: [String], blockErrors: [UUID: BlockEvaluation], primaryResourceError: MathError?) {
         var engine = MathEngine(angleMode: document.settings.angleMode == "degrees" ? .degrees : .radians, randomSeed: UInt64(document.settings.randomSeed ?? "0") ?? 0)
         NumericalFunctionBridge.install(into: &engine)
         var variables: [String: Double] = [:]
         var values: [UUID: EvaluatedMathValue] = [:]; var diagnostics: [String] = []
         var blockErrors: [UUID: BlockEvaluation] = [:]
+        var primaryResourceError: MathError?
         do { variables = try canonicalVariables(document.variables) }
         catch { diagnostics.append(error.localizedDescription) }
         for module in mathModules {
@@ -124,7 +126,7 @@ public enum WorkspaceEvaluator {
         var allDefinitions = document.blocks.filter(\.enabled).compactMap(definition)
         for block in document.blocks where block.enabled && block.kind == .geometry {
             do { allDefinitions += try WorkspaceGeometryBindings.definitions(block, engine: engine) }
-            catch is CancellationError { return (engine, variables, values, diagnostics, blockErrors) }
+            catch is CancellationError { return (engine, variables, values, diagnostics, blockErrors, primaryResourceError) }
             catch {
                 let message = "Geometry \(block.title.isEmpty ? String(block.id.uuidString.prefix(8)) : block.title): " + error.localizedDescription
                 diagnostics.append(message); blockErrors[block.id] = .init(text: "", error: message)
@@ -194,8 +196,8 @@ public enum WorkspaceEvaluator {
         let reservedNames = Set(allDefinitions.map(\.name)).union(groupedColumns.keys).union(variables.keys)
         WorkspaceRegressions.resolve(document, definitions: definitions, reservedNames: reservedNames,
             evaluateScalarDefinitions: evaluateScalarDefinitions, engine: &engine, variables: &variables,
-            values: &values, diagnostics: &diagnostics, blockErrors: &blockErrors)
-        return (engine, variables, values, diagnostics, blockErrors)
+            values: &values, diagnostics: &diagnostics, blockErrors: &blockErrors, primaryResourceError: &primaryResourceError)
+        return (engine, variables, values, diagnostics, blockErrors, primaryResourceError)
     }
 
     public static func evaluate(_ document: WorkspaceDocument, mathModules: [any MathFunctionModule] = []) -> WorkspaceEvaluation {

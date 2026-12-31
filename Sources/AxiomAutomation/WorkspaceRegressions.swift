@@ -23,7 +23,7 @@ enum WorkspaceRegressions {
                         reservedNames: Set<String>, evaluateScalarDefinitions: Bool,
                         engine: inout MathEngine, variables: inout [String: Double],
                         values: inout [UUID: EvaluatedMathValue], diagnostics: inout [String],
-                        blockErrors: inout [UUID: BlockEvaluation]) {
+                        blockErrors: inout [UUID: BlockEvaluation], primaryResourceError: inout MathError?) {
         if Task.isCancelled { return }
         let byBlock = Dictionary(definitions.map { ($0.blockID, $0) }, uniquingKeysWith: { first, _ in first })
         var fits: [Work] = [], scalar: [Work] = []
@@ -144,6 +144,11 @@ enum WorkspaceRegressions {
                 } catch is CancellationError {
                     return
                 } catch {
+                    // The UI keeps the labeled diagnostic. Machine-facing
+                    // operations also need the original typed range error.
+                    if diagnostics.isEmpty, let math = error as? MathError, case .resourceLimit = math {
+                        primaryResourceError = math
+                    }
                     record(error, blockID: work.blockID, label: work.label, value: values[work.blockID]?.value, diagnostics: &diagnostics, blockErrors: &blockErrors)
                     progressed = true
                 }

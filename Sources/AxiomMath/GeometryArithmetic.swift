@@ -12,8 +12,28 @@ enum GeometryMath {
         let a = try first.coordinates.map(SpatialMath.rational), b = try second.coordinates.map(SpatialMath.rational)
         guard first.dimension == 2, second.dimension == 2 else { throw MathError.dimensionMismatch("A planar line requires two-dimensional points") }
         let coefficients = [a[1] - b[1], b[0] - a[0], a[0] * b[1] - a[1] * b[0]]
-        return try MathGeometryObject(kind: .line, parameters: coefficients.map { try SpatialMath.value($0, exact: first.isExact && second.isExact) })
+        return try linearSupport(coefficients, exact: first.isExact && second.isExact)
     }
+
+    private static func linearSupport(_ coefficients: [Rational], exact: Bool) throws -> MathGeometryObject {
+        // A homogeneous equation is unchanged by a common positive scale.
+        // Preserve the original coefficients whenever they fit. Tiny input
+        // points can underflow the determinant, and huge ones can overflow it.
+        do {
+            return try MathGeometryObject(kind: .line, parameters: coefficients.map { try SpatialMath.value($0, exact: exact) })
+        } catch MathError.resourceLimit where !exact {
+            let normal = coefficients.prefix(2).map { $0 < 0 ? -$0 : $0 }.max() ?? 0
+            guard !normal.isZero else { throw MathError.domain("A line requires a nonzero normal") }
+            let constant = coefficients[2]
+            let limit = try normal * Rational(exactBinary64: .greatestFiniteMagnitude)
+            // A unit normal can be up to sqrt(2) times its largest component.
+            let scale = (constant < 0 ? -constant : constant) > limit ? 2 * normal : normal
+            return try MathGeometryObject(kind: .line, parameters: coefficients.map {
+                try SpatialMath.value($0.divided(by: scale), exact: false)
+            })
+        }
+    }
+
     static func supportingLine(_ value: MathValue) throws -> MathGeometryObject {
         if let object = value.geometryValue {
             if object.kind == .line { return object }
@@ -21,7 +41,7 @@ enum GeometryMath {
                 let origin = try object.points[0].coordinates.map(SpatialMath.rational)
                 let direction = try object.points[1].coordinates.map(SpatialMath.rational)
                 let coefficients = [-direction[1], direction[0], direction[1] * origin[0] - direction[0] * origin[1]]
-                return try MathGeometryObject(kind: .line, parameters: coefficients.map { try SpatialMath.value($0, exact: object.isExact) })
+                return try linearSupport(coefficients, exact: object.isExact)
             }
         }
         if let segment = value.segmentValue { return try line(segment.start, segment.end) }
@@ -34,7 +54,7 @@ enum GeometryMath {
         let b = parallel ? coefficients[1] : coefficients[0]
         let xy = try point.coordinates.map(SpatialMath.rational)
         let result = [a, b, -(a * xy[0] + b * xy[1])]
-        return try MathGeometryObject(kind: .line, parameters: result.map { try SpatialMath.value($0, exact: line.isExact && point.isExact) })
+        return try linearSupport(result, exact: line.isExact && point.isExact)
     }
     static func lineIntersections(_ first: MathGeometryObject, _ second: MathGeometryObject) throws -> [MathPoint] {
         let a = try first.parameters.map(SpatialMath.rational), b = try second.parameters.map(SpatialMath.rational)

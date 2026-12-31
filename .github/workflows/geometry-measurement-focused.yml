@@ -5,6 +5,7 @@ on:
     paths:
       - 'Sources/**'
       - 'Tests/AxiomGeometryTests/**'
+      - 'Tests/AxiomAutomationTests/GeometryBinary64BridgeTests.swift'
       - 'script/test_geometry_measurement_reference.py'
       - 'script/test_geometry_constraint_residual_reference.py'
       - 'script/test_geometry_linear_projection_reference.py'
@@ -89,7 +90,7 @@ jobs:
         if: ${{ !cancelled() && steps.dependencies.outcome == 'success' && steps.identity.outcome == 'success' }}
         run: |
           set -o pipefail
-          swift test --parallel --filter 'GeometryMeasurementRangeTests|GeometryTests' --xunit-output artifacts/geometry-measurement/tests.xml 2>&1 | tee artifacts/geometry-measurement/swift-tests.log
+          swift test --parallel --filter 'GeometryMeasurementRangeTests|GeometryTests|GeometryBindingTests|GeometryBinary64BridgeTests|GeometryProjectionOperationTests|ElementaryGeometryOperationTests|ArcGeometryOperationTests' --xunit-output artifacts/geometry-measurement/tests.xml 2>&1 | tee artifacts/geometry-measurement/swift-tests.log
       - name: Build actual CLI and MCP independently of test failures
         id: helpers
         if: ${{ !cancelled() && steps.dependencies.outcome == 'success' && steps.identity.outcome == 'success' }}

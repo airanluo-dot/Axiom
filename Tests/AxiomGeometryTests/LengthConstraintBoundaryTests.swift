@@ -73,4 +73,16 @@ final class LengthConstraintBoundaryTests: XCTestCase {
             XCTAssertThrowsError(try geometry.constraintResiduals { _ in scene })
         }
     }
+
+    func testLineDistanceSlightlyAboveAToleranceCannotClaimConvergence() throws {
+        let tiny: Double = 0x1p-30
+        let geometry = GeometryDocument(nodes: [
+            point("a", 0, 0), point("b", tiny, -1), point("p", 1, tiny),
+            .init(id: "line", construction: .line(through: "a", and: "b"))
+        ], constraints: [.pointOnLine(point: "p", line: "line")])
+        // The stored normal is (1, 2^-30). The exact residual is
+        // 1 + 2^-60 and its nearest binary64 value is precisely 1.
+        XCTAssertEqual(try geometry.constraintResiduals(), [1])
+        XCTAssertEqual(try geometry.solvingConstraints(maxIterations: 1, tolerance: 1).iterations, 1)
+    }
 }

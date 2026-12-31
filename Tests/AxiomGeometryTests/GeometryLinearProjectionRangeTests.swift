@@ -126,4 +126,30 @@ final class GeometryLinearProjectionRangeTests: XCTestCase {
         exactZero.nodes[2].construction = .freePoint(.init(x: 0, y: 0))
         XCTAssertEqual(try reopened(exactZero).constraintResiduals(), [0])
     }
+
+    func testSharedSegmentOperationsRetainExactValuesAndDimensionChecks() throws {
+        let first = try MathPoint([.integer(0), .integer(0)])
+        let last = try MathPoint([.integer(4), .integer(0)])
+        let source = try MathSegment(start: first, end: last)
+        let parameter = MathValue.exact(try Rational(1, 4))
+        let result = try source.interpolated(at: parameter)
+        XCTAssertTrue(result.isExact)
+        XCTAssertEqual(result, try MathPoint([.integer(1), .integer(0)]))
+        let nearest = try source.closestParameter(to: MathPoint([.integer(1), .integer(1)]))
+        XCTAssertTrue(nearest.isExact)
+        XCTAssertEqual(nearest, parameter)
+        XCTAssertFalse(try source.interpolated(at: .real(0.25)).isExact)
+        XCTAssertThrowsError(try source.closestParameter(to: MathPoint([.integer(0), .integer(0), .integer(0)])))
+        XCTAssertEqual(try source.interpolated(at: .integer(2)),
+                       try MathPoint([.integer(8), .integer(0)]))
+    }
+
+    func testUnrepresentableDragParameterLeavesTheDocumentUnchanged() throws {
+        var document = segment(.init(x: 0, y: 0), .init(x: Double.greatestFiniteMagnitude, y: 0))
+        let original = document
+        XCTAssertThrowsError(try document.movePoint(id: "g", to: .init(x: Double.leastNonzeroMagnitude, y: 0)))
+        XCTAssertEqual(document, original)
+        XCTAssertThrowsError(try GeometrySegment(start: .init(x: 0, y: 0), end: .init(x: 1, y: 0))
+            .interpolated(at: .infinity))
+    }
 }

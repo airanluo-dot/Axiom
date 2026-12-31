@@ -39,9 +39,30 @@ requests include the already shared typed-interpolation path as a control;
 the reference separately derives interpolation and drag parameters with
 Fraction and line residuals from independently projected coefficients.
 
-The baseline changes no product Sources. Its actual result is pending until
-the focused workflow completes. No suspected defect is recorded as confirmed
-solely from source inspection.
+[Run 52934153851](https://github.com/airanluo-dot/Axiom/actions/runs/52934153851) tested
+`3ba69337c3cac32e75a36e0bdb72b4ede0ddecd0`. Its Sources tree
+`1cd5ba2de8aee1457d66fbea388163ff1d2620a8` is identical to its base.
+116 XCTest methods ran, with seven new native linear methods failing.
+Actual CLI/MCP each passed 7/14 new checks; existing 20/20 range, 17/17
+residual and 152/152 planar checks all passed. The four new independent
+reference arithmetic controls passed. Full failing evidence is preserved
+under `Docs/Evidence/GeometryLinear-Baseline/`.
+
+The native midpoint of two identical minimum-subnormal endpoints became zero;
+the midpoint of adjacent subnormal endpoints rounded incorrectly. Four
+extreme-scale drag cases returned parameter zero instead of 0.25 or 0.5.
+A representable line residual near 1.588951257692058e308 overflowed before
+cancellation; an unrepresentable nonzero line residual became zero and
+claimed convergence.
+
+The actual workspace also exposed a distinct input-boundary error: its
+`number(Double)` formatter emitted `builtin(real,decimal)`, although
+`real(exact)` intentionally preserves an exact rational. Consequently the
+stored binary64 minimum became the exact decimal 5e-324 in the construction
+graph. Its midpoint projected to the minimum subnormal instead of reporting
+the unrepresentable result required for the original binary64 input. Both
+original replies remain in the 14-case baseline; this is separate from the
+native interpolation's premature multiplication rounding.
 
 ```sh
 python3 script/build_native_math.py --check
@@ -57,7 +78,39 @@ python3 script/test_planar_geometry_reference.py --output artifacts/geometry-mea
 ```
 
 The existing 20-case and 17-case scripts are registered in
-`script/run_reference_checks.py`. Register the new 14-case linear script there
-with its verified correction so that both complete Linux and Mac validation
-execute the original cases. GEO-018/019/020/021/025/036 remain partial and
+`script/run_reference_checks.py`. The new 14-case linear script is registered there with this correction so
+that both complete Linux and Mac validation execute the original cases. GEO-018/019/020/021/025/036 remain partial and
 pending final acceptance; no full Mac rerun or release is claimed here.
+
+## Targeted correction awaiting its own result
+
+The shared MathSegment API now exposes its existing exact interpolation
+formula; typed gliders and native geometry use that same implementation.
+The closest-parameter calculation retains both displacement subtraction and
+the dot-product ratio as GMP rationals until clamping and final projection.
+Native endpoint values and constant-axis signed zeros remain preserved.
+Throwing document/interface calls explicitly reject a nonzero final result
+outside binary64 range. Existing nonthrowing primitive convenience methods
+retain their signatures and return nonfinite values for failed projections.
+
+Line residuals form the complete expression over the stored normalized
+binary64 coefficients with GMP rationals and use the existing MPFR
+nearest-even conversion only on the final sum. The original source
+coefficients, orientation and constraint tolerance are unchanged. The
+document constraint path now propagates the checked range error.
+
+The workspace number formatter uses the already established explicit
+`real(complex(value,0))` binary64 boundary, qualified through builtin calls.
+The sign is applied after conversion to retain negative zero. Explicit
+user parameter expressions, exact coordinates and the global mathematical
+meaning of real are unchanged.
+
+The original nine tests and fourteen requests remain unchanged. Two
+additional shared-API tests cover exact types, dimensions, extrapolation
+and atomic rejection of an unrepresentable drag parameter. Three additional
+binding tests cover stored coordinate types and bit patterns after document
+reopening, unrepresentable dependent midpoints, and explicit exact
+expressions with shadowed user functions. Existing geometry-binding and
+interface Swift tests also run because the formatter serves those paths.
+This result must be established by the next focused CI; no pass is claimed
+from the prepared correction alone.
