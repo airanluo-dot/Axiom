@@ -1,0 +1,204 @@
+{
+  "schemaVersion": 1,
+  "recordedUTC": "2026-12-31T05:51:29.289513+00:00",
+  "version": {
+    "major": 0,
+    "minor": 1,
+    "patch": 0,
+    "prerelease": [
+      "beta",
+      "1"
+    ],
+    "build": 63,
+    "product": "Axiom",
+    "marketing": "0.1.0",
+    "semver": "0.1.0-beta.1",
+    "tag": "v0.1.0-beta.1",
+    "title": "Axiom 0.1.0 Beta 1",
+    "channel": "beta"
+  },
+  "branch": "codex/cloud-computation-20261231",
+  "parentCommit": "74b30be44f80ebaf56abe1bee5eb233680245427",
+  "sourceFingerprint": "c1b58fb2db233231049ec13496b20889d42abd0bd32d6f2a1c7d0383392520e6",
+  "platform": "Linux x86_64",
+  "swift": "Swift version 6.2 (swift-6.2-RELEASE)\nTarget: x86_64-unknown-linux-gnu",
+  "commands": [
+    "python3 script/test_native_math.py",
+    "python3 script/test_inference_native.py",
+    "swift test --parallel --xunit-output artifacts/inference-full.xml",
+    "swift build --product axiom",
+    "swift build --product axiom-mcp",
+    "python3 script/test_inference_reference.py",
+    "python3 script/test_normal_interval_reference.py",
+    "python3 script/test_normal_tail_reference.py",
+    "python3 script/test_distribution_moments_reference.py",
+    "python3 script/run_reference_checks.py"
+  ],
+  "summary": "Repaired precision loss in raw and summarized mean tests, Wilson endpoints, constrained proportion tests and Pearson statistics. Inference and diagrams retain the actual tails. Both interfaces passed 104/104 selected cases across all 19 inference requirements, up from 28/104 on earlier helpers. The Linux suite passed 1075 XCTest, 70 Swift Testing and 35 executable suites. Direct ABI checks passed 59 references, 11 boundaries and 59 concurrent calls.",
+  "details": {
+    "negativeBaseline": "Docs/Evidence/Inference-Build62-Before.zip",
+    "suites": 35,
+    "byRequirement": {
+      "INFER-001": {
+        "cases": 17,
+        "cliPassed": 17,
+        "mcpPassed": 17
+      },
+      "INFER-002": {
+        "cases": 4,
+        "cliPassed": 4,
+        "mcpPassed": 4
+      },
+      "INFER-003": {
+        "cases": 12,
+        "cliPassed": 12,
+        "mcpPassed": 12
+      },
+      "INFER-004": {
+        "cases": 9,
+        "cliPassed": 9,
+        "mcpPassed": 9
+      },
+      "INFER-005": {
+        "cases": 8,
+        "cliPassed": 8,
+        "mcpPassed": 8
+      },
+      "INFER-006": {
+        "cases": 10,
+        "cliPassed": 10,
+        "mcpPassed": 10
+      },
+      "INFER-007": {
+        "cases": 8,
+        "cliPassed": 8,
+        "mcpPassed": 8
+      },
+      "INFER-008": {
+        "cases": 15,
+        "cliPassed": 15,
+        "mcpPassed": 15
+      },
+      "INFER-009": {
+        "cases": 7,
+        "cliPassed": 7,
+        "mcpPassed": 7
+      },
+      "INFER-010": {
+        "cases": 62,
+        "cliPassed": 62,
+        "mcpPassed": 62
+      },
+      "INFER-011": {
+        "cases": 62,
+        "cliPassed": 62,
+        "mcpPassed": 62
+      },
+      "INFER-012": {
+        "cases": 61,
+        "cliPassed": 61,
+        "mcpPassed": 61
+      },
+      "INFER-013": {
+        "cases": 61,
+        "cliPassed": 61,
+        "mcpPassed": 61
+      },
+      "INFER-014": {
+        "cases": 32,
+        "cliPassed": 32,
+        "mcpPassed": 32
+      },
+      "INFER-015": {
+        "cases": 47,
+        "cliPassed": 47,
+        "mcpPassed": 47
+      },
+      "INFER-016": {
+        "cases": 53,
+        "cliPassed": 53,
+        "mcpPassed": 53
+      },
+      "INFER-017": {
+        "cases": 50,
+        "cliPassed": 50,
+        "mcpPassed": 50
+      },
+      "INFER-018": {
+        "cases": 50,
+        "cliPassed": 50,
+        "mcpPassed": 50
+      },
+      "INFER-019": {
+        "cases": 46,
+        "cliPassed": 46,
+        "mcpPassed": 46
+      }
+    }
+  },
+  "nativeUIExecuted": false,
+  "releaseAcceptance": "pending",
+  "requirements": {
+    "INFER-001": "17 per-protocol INFER-001 cases passed. Per-case inputs, tolerances and raw responses are in inference/ReferenceResults.json. This covers the tested mathematical and API claims only.",
+    "INFER-002": "4 per-protocol INFER-002 cases passed. Per-case inputs, tolerances and raw responses are in inference/ReferenceResults.json. This covers the tested mathematical and API claims only.",
+    "INFER-003": "12 per-protocol INFER-003 cases passed. Per-case inputs, tolerances and raw responses are in inference/ReferenceResults.json. This covers the tested mathematical and API claims only.",
+    "INFER-004": "9 per-protocol INFER-004 cases passed. Per-case inputs, tolerances and raw responses are in inference/ReferenceResults.json. This covers the tested mathematical and API claims only.",
+    "INFER-005": "8 per-protocol INFER-005 cases passed. Per-case inputs, tolerances and raw responses are in inference/ReferenceResults.json. This covers the tested mathematical and API claims only.",
+    "INFER-006": "10 per-protocol INFER-006 cases passed. Per-case inputs, tolerances and raw responses are in inference/ReferenceResults.json. This covers the tested mathematical and API claims only.",
+    "INFER-007": "8 per-protocol INFER-007 cases passed. Per-case inputs, tolerances and raw responses are in inference/ReferenceResults.json. This covers the tested mathematical and API claims only.",
+    "INFER-008": "15 per-protocol INFER-008 cases passed. Per-case inputs, tolerances and raw responses are in inference/ReferenceResults.json. This covers the tested mathematical and API claims only.",
+    "INFER-009": "7 per-protocol INFER-009 cases passed. Per-case inputs, tolerances and raw responses are in inference/ReferenceResults.json. This covers the tested mathematical and API claims only.",
+    "INFER-010": "62 per-protocol INFER-010 cases passed. Per-case inputs, tolerances and raw responses are in inference/ReferenceResults.json. This covers the tested mathematical and API claims only.",
+    "INFER-011": "62 per-protocol INFER-011 cases passed. Per-case inputs, tolerances and raw responses are in inference/ReferenceResults.json. This covers the tested mathematical and API claims only.",
+    "INFER-012": "61 per-protocol INFER-012 cases passed. Per-case inputs, tolerances and raw responses are in inference/ReferenceResults.json. This covers the tested mathematical and API claims only.",
+    "INFER-013": "61 per-protocol INFER-013 cases passed. Per-case inputs, tolerances and raw responses are in inference/ReferenceResults.json. This covers the tested mathematical and API claims only.",
+    "INFER-014": "32 per-protocol INFER-014 cases passed. Per-case inputs, tolerances and raw responses are in inference/ReferenceResults.json. This covers the tested mathematical and API claims only.",
+    "INFER-015": "47 per-protocol INFER-015 cases passed. Per-case inputs, tolerances and raw responses are in inference/ReferenceResults.json. This covers the tested mathematical and API claims only.",
+    "INFER-016": "53 per-protocol INFER-016 cases passed. Per-case inputs, tolerances and raw responses are in inference/ReferenceResults.json. This covers the tested mathematical and API claims only.",
+    "INFER-017": "50 per-protocol INFER-017 cases passed. Per-case inputs, tolerances and raw responses are in inference/ReferenceResults.json. This covers the tested mathematical and API claims only.",
+    "INFER-018": "50 per-protocol INFER-018 cases passed. Per-case inputs, tolerances and raw responses are in inference/ReferenceResults.json. This covers the tested mathematical and API claims only.",
+    "INFER-019": "46 per-protocol INFER-019 cases passed. Per-case inputs, tolerances and raw responses are in inference/ReferenceResults.json. This covers the tested mathematical and API claims only."
+  },
+  "files": [
+    {
+      "path": "artifacts/inference/ReferenceResults.json",
+      "bytes": 650268,
+      "sha256": "8dbf30e8160ae258a4a4136b15e388179e77d8d7195f5234f977e12625d9c90d"
+    },
+    {
+      "path": "artifacts/inference/NativeResults.json",
+      "bytes": 33003,
+      "sha256": "c231921b1a9ed6af6fe7a86db014975598cb543de77fc828f7de9e34391b4912"
+    },
+    {
+      "path": "artifacts/protocol/ReferenceSuiteResults.json",
+      "bytes": 18334,
+      "sha256": "74e0f62b88a59aa9787931d0ce7370b42c80a76f786e3bfd4c41766702e245ed"
+    },
+    {
+      "path": "artifacts/inference-full.xml",
+      "bytes": 172554,
+      "sha256": "e153ad07b44f90f77f9828fa30edff73860ceaebb2c87c97a2cf0d2049202a4b"
+    },
+    {
+      "path": "artifacts/inference-full-swift-testing.xml",
+      "bytes": 9831,
+      "sha256": "14e1e50d71f627dc93c4cdcb136bd0c8c19a3cbc976d16b71685db4be6f5167f"
+    },
+    {
+      "path": "logs/infer-full-first.log",
+      "bytes": 219621,
+      "sha256": "e8b131b96c49ce1fbbd844ad1e4a58f37a1b51263739a9a4a2c835632436a0d1"
+    },
+    {
+      "path": "logs/inference-interfaces.log",
+      "bytes": 1470,
+      "sha256": "c92a66a2f630b4175bf8f445dc80c0f13f3c3dc9d01ea3078b656cb610749647"
+    }
+  ],
+  "archive": {
+    "path": "Docs/Evidence/Cloud-Inference.zip",
+    "sha256": "f9f61fe4e83fc4988227fed5eae826a471b7bcaa5a22dcc9e37decbf09b5d519",
+    "bytes": 164609
+  }
+}

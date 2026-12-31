@@ -897,3 +897,13 @@ boundary. Azimuth is undefined on the axis and inclination is undefined at the
 origin. Lazy guards can select a different branch at those positions. An
 anchored vector's `v.dot(w)` uses the two displacement vectors. See
 [spatial cases and conventions](SpatialEntities.md).
+
+### Inference
+
+[Inference checks](Inference.md) describe each mean, proportion and Pearson
+test, independent left and right probabilities, confidence intervals, and
+diagnostics. For a two-sample mean test each sample accepts either observations
+or a summary containing count, mean and sd. Supply a separate population
+deviation only with the corresponding raw z-test group. Only the independent
+two-sample t test takes the Boolean `equalVariances`. Pearson tests are
+right-tailed and do not take a scalar null value or confidence interval.

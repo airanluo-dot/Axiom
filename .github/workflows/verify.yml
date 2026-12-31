@@ -39,6 +39,9 @@ jobs:
       - name: Verify scalar functions with the same native ABI
         if: ${{ !cancelled() && steps.portable-dependencies.outcome == 'success' }}
         run: python3 script/test_scientific_native.py
+      - name: Verify native inference tail bounds
+        if: ${{ !cancelled() && steps.portable-dependencies.outcome == 'success' }}
+        run: python3 script/test_inference_native.py
       - name: Verify installed polynomial factor ABI independently
         if: ${{ !cancelled() && steps.portable-dependencies.outcome == 'success' }}
         run: python3 script/test_polynomial_factor_candidate.py --installed
@@ -87,6 +90,7 @@ jobs:
             artifacts/scientific-functions/
             artifacts/normal-tail/ReferenceResults.json
             artifacts/normal-interval/ReferenceResults.json
+            artifacts/inference/
             artifacts/factored-conic-intersections/ReferenceResults.json
             artifacts/centered-rank-one/ReferenceResults.json
             artifacts/polynomial-factor/ReferenceResults.json
@@ -155,6 +159,9 @@ jobs:
       - name: Verify scalar functions with the same native ABI
         if: ${{ !cancelled() && steps.native-environment.outcome == 'success' }}
         run: python3 script/test_scientific_native.py
+      - name: Verify native inference tail bounds
+        if: ${{ !cancelled() && steps.native-environment.outcome == 'success' }}
+        run: python3 script/test_inference_native.py
       - name: Verify installed polynomial factor ABI independently
         if: ${{ !cancelled() && steps.native-environment.outcome == 'success' }}
         run: python3 script/test_polynomial_factor_candidate.py --installed
@@ -335,6 +342,7 @@ jobs:
             artifacts/scientific-functions/
             artifacts/normal-tail/ReferenceResults.json
             artifacts/normal-interval/ReferenceResults.json
+            artifacts/inference/
             artifacts/factored-conic-intersections/ReferenceResults.json
             artifacts/centered-rank-one/ReferenceResults.json
             artifacts/polynomial-factor/ReferenceResults.json

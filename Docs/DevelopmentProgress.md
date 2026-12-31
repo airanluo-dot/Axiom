@@ -1,5 +1,19 @@
 # Axiom development continuation
 
+## Inference on `codex/cloud-computation-20261231`, build 63
+
+Parent `74b30be44f80ebaf56abe1bee5eb233680245427`. The source fingerprint is
+`c1b58fb2db233231049ec13496b20889d42abd0bd32d6f2a1c7d0383392520e6`. [Results and commands](Evidence/Cloud-Inference.json)
+and [raw outputs](Evidence/Cloud-Inference.zip) are from Linux before the push.
+
+Repaired precision loss in raw and summarized mean tests, Wilson endpoints, constrained proportion tests and Pearson statistics. Inference and diagrams retain the actual tails. Both interfaces passed 104/104 selected cases across all 19 inference requirements, up from 28/104 on earlier helpers. The Linux suite passed 1075 XCTest, 70 Swift Testing and 35 executable suites. Direct ABI checks passed 59 references, 11 boundaries and 59 concurrent calls.
+
+[Inference details](Inference.md) document the model assumptions, domain
+limits and tail methods. Work continues on distribution quantiles and long
+lower-tail evaluations around 1024 degrees of freedom. PR 2's running native
+job covers the earlier Build 63 candidate only. Full native and physical
+acceptance of this later integration remains open.
+
 ## Parallel63 on `codex/cloud-computation-20261231`, build 63
 
 Parent `a9f455ea7458ba9b36ae9195deb11126240af932`. The source fingerprint is
