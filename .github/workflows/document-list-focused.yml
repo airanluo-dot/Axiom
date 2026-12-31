@@ -1,0 +1,142 @@
+name: Document list file type focused checks
+on:
+  push:
+    branches: [codex/document-list-types-20261231]
+    paths:
+      - 'Sources/AxiomDocument/DocumentStore.swift'
+      - 'Tests/AxiomDocumentTests/DocumentListingTests.swift'
+      - 'Tests/Fixtures/document-list-reference.json'
+      - 'script/test_document_list_reference.py'
+      - '.github/workflows/document-list-focused.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: axiom-document-list-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  document-list:
+    name: Real document listing type regressions
+    runs-on: ubuntu-24.04
+    container: swift:6.2-noble
+    timeout-minutes: 20
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 0
+      - name: Install native build prerequisites
+        run: |
+          apt-get update -qq
+          apt-get install -y --no-install-recommends python3 build-essential m4 cmake curl xz-utils ca-certificates
+      - uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
+        id: native-cache
+        with:
+          path: .native-math
+          key: native-math-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('ThirdParty/native-math.lock.json', 'script/build_native_math.py') }}
+      - name: Check native dependencies and formula component
+        id: dependencies
+        run: |
+          mkdir -p artifacts/document-list
+          set -o pipefail
+          python3 script/build_native_math.py --check 2>&1 | tee artifacts/document-list/native-math-check.log
+          python3 script/verify_swiftmath.py 2>&1 | tee artifacts/document-list/swiftmath-check.log
+          python3 script/version.py
+      - uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
+        if: ${{ !cancelled() && steps.dependencies.outcome == 'success' && steps.native-cache.outputs.cache-hit != 'true' }}
+        with:
+          path: .native-math
+          key: ${{ steps.native-cache.outputs.cache-primary-key }}
+      - name: Require exact source identity
+        id: identity
+        if: ${{ !cancelled() && steps.dependencies.outcome == 'success' }}
+        run: |
+          python3 - <<'PY'
+          import datetime, json, os, pathlib, platform, subprocess, sys
+          sys.path.insert(0, "script")
+          from release_gate import source_fingerprint
+          from test_formula_context_reference import git_metadata
+          source = git_metadata("rev-parse", "HEAD")
+          if not source or source != os.environ["GITHUB_SHA"]:
+              raise SystemExit("Nonempty checkout SHA must match the workflow SHA")
+          base = "c49e3e10305a6f07063ef75579e7ea7fa8917815"
+          receipt = {
+              "schemaVersion": 1,
+              "recordedAtUTC": datetime.datetime.now(datetime.timezone.utc).isoformat(),
+              "sourceCommit": source, "baseCommit": base,
+              "productSourcesTree": git_metadata("rev-parse", "HEAD:Sources"),
+              "baseProductSourcesTree": git_metadata("rev-parse", base + ":Sources"),
+              "sourceFingerprint": source_fingerprint(),
+              "platform": platform.platform(),
+              "swiftVersion": subprocess.check_output(["swift", "--version"], text=True).strip(),
+              "runURL": os.environ["GITHUB_SERVER_URL"] + "/" + os.environ["GITHUB_REPOSITORY"] + "/actions/runs/" + os.environ["GITHUB_RUN_ID"],
+              "nativeUIExecuted": False, "releaseAcceptance": "pending"
+          }
+          pathlib.Path("artifacts/document-list/SourceIdentity.json").write_text(
+              json.dumps(receipt, indent=2, ensure_ascii=False) + "\n")
+          print(json.dumps(receipt, sort_keys=True))
+          PY
+      - name: Run shared file semantics and document regressions
+        if: ${{ !cancelled() && steps.dependencies.outcome == 'success' && steps.identity.outcome == 'success' }}
+        run: |
+          set -o pipefail
+          swift test --parallel --filter 'AxiomDocumentTests\.(DocumentListingTests|DocumentTests)/|AxiomAutomationTests\.AutomationTests/' --xunit-output artifacts/document-list/tests.xml 2>&1 | tee artifacts/document-list/swift-tests.log
+      - name: Build actual CLI and MCP independently of test failures
+        id: helpers
+        if: ${{ !cancelled() && steps.dependencies.outcome == 'success' && steps.identity.outcome == 'success' }}
+        run: |
+          set -o pipefail
+          swift build --product axiom 2>&1 | tee artifacts/document-list/cli-build.log
+          swift build --product axiom-mcp 2>&1 | tee artifacts/document-list/mcp-build.log
+      - name: Verify the actual machine interfaces
+        if: ${{ !cancelled() && steps.helpers.outcome == 'success' }}
+        run: |
+          set -o pipefail
+          python3 script/test_document_list_reference.py 2>&1 | tee artifacts/document-list/reference.log
+      - name: Record actual test results including failures
+        if: always()
+        run: |
+          python3 - <<'PY'
+          import json, pathlib, xml.etree.ElementTree as ET
+          root = pathlib.Path("artifacts/document-list")
+          summary = {"schemaVersion": 1, "nativeUIExecuted": False}
+          xml = root / "tests.xml"
+          if xml.exists():
+              tests = ET.parse(xml).getroot().findall(".//testcase")
+              failed = [case.get("classname", "") + "." + case.get("name", "") for case in tests
+                        if case.find("failure") is not None or case.find("error") is not None]
+              summary.update(xctestCount=len(tests), failedTests=failed)
+              print("BEGIN_DOCUMENT_LIST_XUNIT")
+              print(xml.read_text())
+              print("END_DOCUMENT_LIST_XUNIT")
+          else:
+              summary["missingXCTestResults"] = True
+          for name in ["SourceIdentity.json", "ReferenceResults.json"]:
+              path = root / name
+              if path.exists():
+                  payload = json.loads(path.read_text())
+                  summary[name] = {key: payload.get(key) for key in ["sourceCommit", "caseCount", "cliPassed", "mcpPassed", "passed", "verificationIssues"] if key in payload}
+                  print("BEGIN_DOCUMENT_LIST_" + name)
+                  print(path.read_text())
+                  print("END_DOCUMENT_LIST_" + name)
+              else:
+                  summary[name] = {"missing": True}
+          root.mkdir(parents=True, exist_ok=True)
+          (root / "RunSummary.json").write_text(json.dumps(summary, indent=2) + "\n")
+          print("BEGIN_DOCUMENT_LIST_RunSummary.json")
+          print(json.dumps(summary, indent=2))
+          print("END_DOCUMENT_LIST_RunSummary.json")
+          if not summary.get("xctestCount"):
+              raise SystemExit("No actual XCTest cases were recorded")
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: Document-list-${{ github.sha }}
+          path: |
+            artifacts/document-list/
+            .native-math/BuildReceipt.json
+          if-no-files-found: warn
+          retention-days: 14
