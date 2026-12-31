@@ -112,6 +112,8 @@ jobs:
           python3 script/test_native_statistical_ui_controls.py
           python3 script/test_native_statistical_settings_controls.py
           python3 script/test_native_student_artifact_replay.py
+          python3 script/test_native_finder_ui.py --check-configuration
+          python3 script/test_native_finder_evidence.py
           python3 script/test_student_canvas_archive.py
           python3 script/test_native_offline.py
           python3 script/test_native_format_roundtrip.py --self-test
@@ -136,6 +138,7 @@ jobs:
             artifacts/portable-tests-swift-testing.xml
             artifacts/NativeTestEvidence.json
             artifacts/coverage/CoverageGateResults.json
+            artifacts/finder-evidence-controls/Results.json
             artifacts/native-math/IndependentReferenceResults.json
             artifacts/polynomial-factor-native/NativeResults.json
             artifacts/complex-matrix-inverse-native/Results.json
@@ -224,7 +227,7 @@ jobs:
     # job immediately; both jobs remain required evidence for acceptance.
     runs-on: xcode-27
     # The actual student XCUITest also compiles a separate debug test bundle.
-    timeout-minutes: 85
+    timeout-minutes: 110
     env:
       AXIOM_RECOGNITION_DIAGNOSTICS: '1'
     steps:
@@ -396,10 +399,17 @@ jobs:
       - name: Launch app process
         if: ${{ !cancelled() && steps.relocation.outcome == 'success' }}
         run: |
+          set -euo pipefail
+          if pgrep -x Axiom >/dev/null; then
+            echo "Another Axiom process is running, leaving it untouched." >&2
+            exit 1
+          fi
           open -n dist/Axiom.app
           sleep 3
-          pgrep -x Axiom
-          pkill -x Axiom
+          pid="$(pgrep -x Axiom)"
+          [[ "$pid" =~ ^[0-9]+$ ]]
+          [[ "$(ps -p "$pid" -o comm=)" == "$PWD/dist/Axiom.app/Contents/MacOS/Axiom" ]]
+          kill -TERM "$pid"
       - name: Verify relocated offline formula recognition
         if: ${{ !cancelled() && steps.distribution.outcome == 'success' }}
         run: python3 script/test_formula_recognition_bundle.py dist/Axiom.app --output artifacts/formula-recognition-bundle/Results.json
@@ -421,6 +431,24 @@ jobs:
           python3 script/emit_native_test_evidence.py --profile student-ui
           --artifacts artifacts/native-student-ui
           --test-step-outcome '${{ steps.native-student-ui.outcome }}'
+      - name: Check Finder selection and double-click the original student document
+        if: ${{ !cancelled() && steps.distribution.outcome == 'success' }}
+        run: >-
+          python3 script/test_native_finder_ui.py --app dist/Axiom.app
+          --student-output artifacts/native-student-ui --output artifacts/native-finder-ui
+      - name: Retain the independent Finder inputs, receipts and diagnostic attachments
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: Axiom-native-finder-${{ github.sha }}
+          path: |
+            artifacts/native-finder-ui/*.json
+            artifacts/native-finder-ui/*.png
+            artifacts/native-finder-ui/*-accessibility.txt
+            artifacts/native-finder-ui/Logs/
+            artifacts/native-finder-ui/Attachments/*.json
+          if-no-files-found: warn
+          retention-days: 14
       - name: Preserve final native and helper process failure diagnostics
         if: ${{ always() && steps.native-environment.outcome == 'success' }}
         run: python3 script/collect_native_crash_reports.py --since artifacts/native-crashes/job-start
@@ -564,6 +592,8 @@ jobs:
             artifacts/native-student-ui/Attachments/
             artifacts/native-student-ui/Build.xcresult/
             artifacts/native-student-ui/StudentUI.xcresult/
+            artifacts/native-finder-ui/*.xcresult/
+            artifacts/native-finder-ui/Attachments/
             artifacts/native-component-host/*.xcresult/
             artifacts/native-component-host/Attachments/
           if-no-files-found: warn

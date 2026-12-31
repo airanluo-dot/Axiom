@@ -1,5 +1,15 @@
 # Axiom development continuation
 
+## FinderIntegration68 on `codex/cloud-computation-20261231`, build 68
+
+Parent `f35cf32d00bcf1e2cf4cd289961893e1dac8a50b`. The source fingerprint is
+`7857a2284ebad16846204f69365935b72651723f79d360b5b86a055281ea6cfd`. [Results and commands](Evidence/Cloud-FinderIntegration68.json)
+and [raw outputs](Evidence/Cloud-FinderIntegration68.zip) are from Linux before the push.
+
+The independent Finder target now runs after the original native student UI checks. It binds Finder selections to the actual saved file and uses a real double-click. The product, original student target and original assertions are unchanged. Release-app launch verification only stops the newly identified bundle process. Both shared verification configurations passed actionlint. On Linux the three target configurations, Swift syntax, 37 Finder envelope controls, seven test-host controls and twelve original student transport checks passed.
+
+FILES-005 remains untested on Mac at this point. Source checks do not identify a visible Finder selection. Only an original UI-saved, reopened and read-back document can be used. See [Finder workflow](FinderWorkflow.md) and the independent Finder artifacts in the integrated PR.
+
 [3c00c60](https://github.com/airanluo-dot/Axiom/commit/3c00c605519bc8ced99619e7f9b34dcfe47fc4b3)
 回收了当前分支的统计字段修复。与其第一父提交比较，除接续和覆盖记录外，
 全部 16 个变动文件在本分支均已逐字节一致。合并保留按源码区分的历史证据、

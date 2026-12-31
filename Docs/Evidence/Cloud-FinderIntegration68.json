@@ -1,0 +1,87 @@
+{
+  "schemaVersion": 1,
+  "recordedUTC": "2026-12-31T13:48:42.634255+00:00",
+  "version": {
+    "major": 0,
+    "minor": 1,
+    "patch": 0,
+    "prerelease": [
+      "beta",
+      "1"
+    ],
+    "build": 68,
+    "product": "Axiom",
+    "marketing": "0.1.0",
+    "semver": "0.1.0-beta.1",
+    "tag": "v0.1.0-beta.1",
+    "title": "Axiom 0.1.0 Beta 1",
+    "channel": "beta"
+  },
+  "branch": "codex/cloud-computation-20261231",
+  "parentCommit": "f35cf32d00bcf1e2cf4cd289961893e1dac8a50b",
+  "sourceFingerprint": "7857a2284ebad16846204f69365935b72651723f79d360b5b86a055281ea6cfd",
+  "platform": "Linux x86_64",
+  "swift": "Swift version 6.2 (swift-6.2-RELEASE)\nTarget: x86_64-unknown-linux-gnu",
+  "commands": [
+    "python3 script/test_native_finder_ui.py --check-configuration",
+    "python3 script/test_native_finder_evidence.py",
+    "swiftc -frontend -parse Tests/AxiomFinderUITests/FinderWorkflowUITests.swift",
+    "python3 script/test_native_student_ui.py --check-configuration",
+    "python3 script/test_native_component_host.py --check-configuration",
+    "python3 script/test_native_component_host.py --self-test",
+    "python3 script/test_native_student_evidence.py",
+    "actionlint -config-file <xcode-27 runner config> .github/workflows/verify.yml .github/workflows/finder-evidence-controls.yml"
+  ],
+  "summary": "The independent Finder target now runs after the original native student UI checks. It binds Finder selections to the actual saved file and uses a real double-click. The product, original student target and original assertions are unchanged. Release-app launch verification only stops the newly identified bundle process. Both shared verification configurations passed actionlint. On Linux the three target configurations, Swift syntax, 37 Finder envelope controls, seven test-host controls and twelve original student transport checks passed.",
+  "details": {
+    "inputSource": "3a32d82eea3cacac756150c7e1b5911eb3a7640e",
+    "requirement": "FILES-005",
+    "nativeFinderExecuted": false,
+    "xcodeTargetCompiled": false
+  },
+  "nativeUIExecuted": false,
+  "releaseAcceptance": "pending",
+  "requirements": {},
+  "files": [
+    {
+      "path": "logs/finder68-configuration.log",
+      "bytes": 693,
+      "sha256": "70baf16cbfb6ecfae7d25645dce1785aee34be289248c475e646edbd6eb8e7ea"
+    },
+    {
+      "path": "logs/finder68-tests.log",
+      "bytes": 10877,
+      "sha256": "0f4ca51c9366bea3c0147e5ca438dbb09a93c26ce35232e71a2b86bc3901bec8"
+    },
+    {
+      "path": "logs/finder68-host.log",
+      "bytes": 392,
+      "sha256": "3317e1cc36469fdd38d60950a41eef4a870323440b24a5c3e7034c6200eac22a"
+    },
+    {
+      "path": "logs/finder68-host-self.log",
+      "bytes": 2542,
+      "sha256": "2f81bf89b6edc71a88979effda34a17926c951e10a1a6fef81a26f922cfa9539"
+    },
+    {
+      "path": "logs/finder68-student.log",
+      "bytes": 308,
+      "sha256": "441065b27e9193ba7e08c03dc6360efe0a35205881c6b059b446c9692f3baeae"
+    },
+    {
+      "path": "logs/finder68-ui-controls.log",
+      "bytes": 2314,
+      "sha256": "5c4b11011c4469b4f91a503a4ce8a1dd6f39189ce5bf59e285d0108d2878f798"
+    },
+    {
+      "path": "artifacts/finder-evidence-controls/Results.json",
+      "bytes": 6700,
+      "sha256": "6a895f1bee3be016a86c99ff6e3235dae97cba72079481f9eb2e23a7ee028da3"
+    }
+  ],
+  "archive": {
+    "path": "Docs/Evidence/Cloud-FinderIntegration68.zip",
+    "sha256": "46f15bbb1150cd6f39e1166cfb0b97b1ad0782f1079455d461b123eec1f28cbf",
+    "bytes": 6541
+  }
+}

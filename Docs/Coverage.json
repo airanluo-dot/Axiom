@@ -8433,6 +8433,12 @@
           "record": "Docs/Evidence/Cloud-Student-d6e714e.zip",
           "sha256": "42ce880a431d986c115ab2bb0a2911dd70ee7273b6c6fff2ffccc7b744baa008",
           "scope": "The real Save sheet opened. Its filename field was not recognized by the previous test harness."
+        },
+        {
+          "build": 68,
+          "sourceFingerprint": "7857a2284ebad16846204f69365935b72651723f79d360b5b86a055281ea6cfd",
+          "record": "Docs/Evidence/Cloud-FinderIntegration68.json",
+          "scope": "Configuration and evidence verifier only. No Finder or app UI execution."
         }
       ]
     },
@@ -10444,10 +10450,10 @@
     "build": 68,
     "branch": "codex/cloud-computation-20261231",
     "restoredCommit": "1d0745ae81c70933db1561661dfa92bdc8ed5745",
-    "implementationParent": "3de04eb9b17ba9759d8042be435d6e48b6cb3c4c",
+    "implementationParent": "f35cf32d00bcf1e2cf4cd289961893e1dac8a50b",
     "continuation": "Docs/DevelopmentProgress.md",
     "verificationRecord": "Docs/Evidence/Cloud-clean68-Results.json",
-    "validation": "Both new boundary tests from 9306d64 failed on 3de04eb. A row containing a 5001-digit ratio exceeded the cleared coefficient budget and the solver ignored an unattainable 1e-20 residual. Both now pass. Normal projection is certified from the rounding bound. A bounded second FLINT route handles long ratios and inconclusive dense rounding bounds. Independent scalar blocks retain signed zeros and exact-bit residual checks. Passed 32 original and boundary methods, 11 Gaussian and tolerance methods, 42 rational ABI controls, 30 Gaussian ABI controls, and all 32 zero-ULP CLI and MCP cases.",
+    "validation": "The independent Finder target now runs after the original native student UI checks. It binds Finder selections to the actual saved file and uses a real double-click. The product, original student target and original assertions are unchanged. Release-app launch verification only stops the newly identified bundle process. Both shared verification configurations passed actionlint. On Linux the three target configurations, Swift syntax, 37 Finder envelope controls, seven test-host controls and twelve original student transport checks passed.",
     "ciStatus": "This local source has no Mac or physical acceptance yet. Read the latest source-specific links in Docs/DevelopmentProgress.md.",
     "sourceIdentity": "Actual sourceCommit and sourceFingerprint are recorded by the executing CI tools; neither is invented before the integration commit.",
     "releaseStatus": "Blocked; all 358 original requirements remain pending final acceptance.",
@@ -10572,8 +10578,8 @@
       "geometryHistoricalRun": "https://github.com/airanluo-dot/Axiom/actions/runs/52938364155",
       "autosaveControlResults": "Docs/Evidence/Cloud-AutosaveControls65.json"
     },
-    "sourceFingerprint": "562938ef28c2bb9b4826842028fb457ca7185f175690922d97815fed6f2fa7e7",
-    "moduleReferenceResults": "Docs/Evidence/Cloud-InverseResidual68.json",
+    "sourceFingerprint": "7857a2284ebad16846204f69365935b72651723f79d360b5b86a055281ea6cfd",
+    "moduleReferenceResults": "Docs/Evidence/Cloud-FinderIntegration68.json",
     "previousCI": "https://github.com/airanluo-dot/Axiom/actions/runs/52966194388",
     "previousCIResults": "Docs/Evidence/Cloud-Native-d47f6f6.json",
     "parallelNativeStatistics": {
