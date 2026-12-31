@@ -166,6 +166,37 @@ The owner revised the publication criteria on 2026-12-31. Keep the original prod
 
 The prior Linux run stopped at incomplete acceptance. With the new policy the same tree without native output reaches the missing BuildManifest.json error. All 18 distribution controls passed in both Python modes, 16 history cases, 16 metadata cases and 9 installed guide cases passed. These are packaging controls only. The [focused native run](https://github.com/airanluo-dot/Axiom/actions/runs/52960488643) tests db1851c before this policy change. Keep the full PR and main regression workflows. The main-only release workflow checks actual DMG and ZIP contents, packaged helpers, calculation, save and reopen, network-denied relocation and formula recognition, immutable history and accurate notes. Check the anonymous downloads after publication. No tag or release has been created at this checkpoint.
 
+## Rational partial fractions: actual failing unchanged-product baseline
+
+Source `bb17c35dc7367c69aa93f9bcf34b36310f23a95c` on
+`codex/rational-partial-fractions-20261231` retains integration product source
+from `1947e0dc5538adb2fbfee28e7e272b1dc23a6edc`, with no product differences
+or worktree changes. [Run 52965745302](https://github.com/airanluo-dot/Axiom/actions/runs/52965745302),
+job 163989270825, actually failed on Linux x86_64 / Swift 6.2.
+Fingerprint: `38613830aaccc03a8cd473ed59e4249f14c3706360282826a5cf24fddac54675`.
+
+The actual XML has 39 methods: 32 passed, seven failed, zero skipped.
+All 30 retained methods pass. Of the nine fixed new methods, the six new
+functional groups and native-budget control fail; the existing 5000-bit
+coefficient substitution and cancellation controls pass.
+The actual CLI and MCP each pass 4/20 fixed mathematical cases, performing
+55 operation requests each. The independent reference receipt has no
+transport/setup issue. The first original request `1/(x^3-x)` returns
+`unsupported_operation` from the real integration API.
+The original 21 factor, 22 Sturm and 32 lazy-control cases pass in both helpers.
+
+Complete raw responses, job log, actual XML, source/binary/resource hashes and
+artifact identity are permanent in `Evidence/RationalPartialFractions-Before-*`
+and `Evidence/RationalPartialFractions-Before.log`. CAS-010 records this actual
+failed verification; all 358 requirement identities and pending final acceptance
+states remain unchanged. Native dependency, SwiftMath, version and independent
+110-digit test-reference checks actually succeeded before the product tests.
+
+Next: add a late bounded fallback using the existing verified FLINT factors and
+GMP exact matrix RREF, verify the reconstructed numerator coefficient by
+coefficient, and preserve existing integration rules and original domains.
+The 20 cases, nine methods and checker remain fixed. No Mac task is started.
+
 ## Exact zero-root solver: actual portable repair verified
 
 Product source `08124f397c705a93a4d2507beec6f4d5f101cd93` on

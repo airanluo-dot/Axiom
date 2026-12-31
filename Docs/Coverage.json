@@ -5353,7 +5353,7 @@
       "module": "AxiomMath",
       "source": "Docs/ProductRequirements.md",
       "implementation": "partial",
-      "automatedVerification": "partial_pass",
+      "automatedVerification": "failed",
       "acceptance": "pending",
       "evidence": [
         {
@@ -5367,6 +5367,14 @@
           "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52777591556",
           "testSource": "Tests/AxiomMathTests/ElementaryIntegrationTests.swift",
           "scope": "Selected portable regression cases passed; complete feature/native acceptance remains pending"
+        },
+        {
+          "sourceCommit": "bb17c35dc7367c69aa93f9bcf34b36310f23a95c",
+          "sourceFingerprint": "38613830aaccc03a8cd473ed59e4249f14c3706360282826a5cf24fddac54675",
+          "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52965745302",
+          "record": "Docs/Evidence/RationalPartialFractions-Before-Summary.json",
+          "testSource": "Tests/AxiomMathTests/RationalPartialFractionIntegrationTests.swift",
+          "scope": "Actual Linux unchanged-product integration baseline: new fixed CLI/MCP cases pass 4/20 each with no verifier or transport issue; 7 of 9 new XCTest methods fail, all 30 retained methods pass. Original 21 factor, 22 Sturm and 32 lazy-control cases pass in both helpers. The missing finite partial-fraction path and its native budget control remain failed until a source-bound repair; complete/native acceptance is pending."
         }
       ]
     },

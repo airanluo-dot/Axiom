@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<testsuites>
+<testsuite name="TestResults" errors="0" tests="39" failures="7" time="3.007820701">
+<testcase classname="AxiomAutomationTests.IntegrationContextOperationTests" name="testNativeModuleCannotBeSilentlyReplacedByBuiltinIntegrationRule" time="0.169116591">
+</testcase>
+<testcase classname="AxiomMathTests.ElementaryIntegrationTests" name="testExactRationalPrimitivesForEveryQuadraticDiscriminantSign" time="0.169042451">
+</testcase>
+<testcase classname="AxiomAutomationTests.IntegrationContextOperationTests" name="testDocumentDefinitionUsesSameIntegrandForSymbolicAndDefiniteOperations" time="0.169114746">
+</testcase>
+<testcase classname="AxiomMathTests.ElementaryIntegrationTests" name="testDirectSubstitutionUsesVerifiedConstantDerivativeRatios" time="0.169118748">
+</testcase>
+<testcase classname="AxiomMathTests.IntegrationFunctionContextTests" name="testBoundIndexDoesNotCaptureFreeGlobalOrSubstitutedArgument" time="0.053299317">
+</testcase>
+<testcase classname="AxiomMathTests.IntegrationFunctionContextTests" name="testDegreeModeUsesStandardPiEvenWhenDocumentPiIsOverridden" time="0.040053856">
+</testcase>
+<testcase classname="AxiomMathTests.IntegrationFunctionContextTests" name="testNestedDefinitionsKeepLexicalGlobalsSeparateFromCallerParameters" time="0.035075134">
+</testcase>
+<testcase classname="AxiomMathTests.ElementaryIntegrationTests" name="testFiniteIntegrationByPartsForPolynomialTimesExponential" time="0.149704847">
+</testcase>
+<testcase classname="AxiomMathTests.ElementaryIntegrationTests" name="testOriginalDenominatorExclusionsSurviveIntegrationAndCancellation" time="0.149701702">
+</testcase>
+<testcase classname="AxiomMathTests.ElementaryIntegrationTests" name="testTrigAndHyperbolicPrimitivesRespectAngleMode" time="0.150574917">
+</testcase>
+<testcase classname="AxiomMathTests.IntegrationFunctionContextTests" name="testOpaqueNativeOverridesAreRejectedAndExplicitBuiltinStillWorks" time="0.045572744">
+</testcase>
+<testcase classname="AxiomMathTests.IntegrationFunctionContextTests" name="testRecursiveExpansionAndSamplingOperationsAreNotGuessed" time="0.043796444">
+</testcase>
+<testcase classname="AxiomMathTests.IntegrationFunctionContextTests" name="testOriginalEagerArgumentAndFunctionBodyDomainsSurviveExpansion" time="0.052989762">
+</testcase>
+<testcase classname="AxiomMathTests.IntegrationFunctionContextTests" name="testPrimitiveAuxiliaryFunctionsCannotBeShadowed" time="0.054010308">
+</testcase>
+<testcase classname="AxiomMathTests.IntegrationFunctionContextTests" name="testUserFunctionNamedLikeBuiltinIntegratesItsActualPolynomial" time="0.045115722">
+</testcase>
+<testcase classname="AxiomMathTests.NativePolynomialSolveTests" name="testDistinctExactValuesAreNotMergedAtTheSameDisplayCoordinate" time="0.045042735">
+</testcase>
+<testcase classname="AxiomMathTests.NativePolynomialSolveTests" name="testEveryNewFactorUsesExactIntervalMembership" time="0.06621147">
+</testcase>
+<testcase classname="AxiomMathTests.NativePolynomialSolveTests" name="testAnUnverifiedOrHigherDegreeBranchKeepsTheWholeResultIncomplete" time="0.090667883">
+</testcase>
+<testcase classname="AxiomMathTests.NativePolynomialSolveTests" name="testNativeBranchValidationKeepsResourceErrors" time="0.05820661">
+</testcase>
+<testcase classname="AxiomMathTests.NativePolynomialSolveTests" name="testLearningRecordsTheVerifiedIdentityAndKeepsEveryBranch" time="0.121795142">
+</testcase>
+<testcase classname="AxiomMathTests.NativePolynomialSolveTests" name="testNoRealFactorsAndRepeatedFactorsRemainDistinct" time="0.092021361">
+</testcase>
+<testcase classname="AxiomMathTests.NativePolynomialSolveTests" name="testOriginalDenominatorsAndZeroPowersStillExcludeTheirFactors" time="0.09200777">
+</testcase>
+<testcase classname="AxiomMathTests.RationalPartialFractionIntegrationTests" name="testAuxiliaryNamesAndDegreeModeDoNotCaptureGeneratedBuiltins" time="0.046726804">
+<failure message="failure"></failure>
+</testcase>
+<testcase classname="AxiomMathTests.RationalPartialFractionIntegrationTests" name="testCancellationRemainsCancellation" time="0.041879975">
+</testcase>
+<testcase classname="AxiomMathTests.RationalPartialFractionIntegrationTests" name="testDistinctLinearFactorsOnEveryOriginalConnectedComponent" time="0.044223612">
+<failure message="failure"></failure>
+</testcase>
+<testcase classname="AxiomMathTests.NativePolynomialSolveTests" name="testReproducedNonmonicLinearAndQuadraticFactorGaps" time="0.116221379">
+</testcase>
+<testcase classname="AxiomMathTests.RationalPartialFractionIntegrationTests" name="testExistingLargeCoefficientSubstitutionIsNotRestrictedByNewFactoringBudget" time="0.059391303">
+</testcase>
+<testcase classname="AxiomMathTests.RationalPartialFractionIntegrationTests" name="testNewPartialFractionNativeResourceLimitIsNotSilentlyDiscarded" time="0.051069803">
+<failure message="failure"></failure>
+</testcase>
+<testcase classname="AxiomMathTests.RationalPartialFractionIntegrationTests" name="testQuadraticFactorsAndRepeatedQuadraticsHaveIndependentIncrements" time="0.04648378">
+<failure message="failure"></failure>
+</testcase>
+<testcase classname="AxiomMathTests.RationalPartialFractionIntegrationTests" name="testPolynomialPartAndCancelledHolesRetainOriginalDomains" time="0.05051178">
+<failure message="failure"></failure>
+</testcase>
+<testcase classname="AxiomMathTests.RationalPartialFractionIntegrationTests" name="testRepeatedLinearFactorsAndNonmonicContent" time="0.045939021">
+<failure message="failure"></failure>
+</testcase>
+<testcase classname="AxiomMathTests.RationalPartialFractionIntegrationTests" name="testUserDefinitionAndAlternateVariablePreserveActualIntegrand" time="0.046798117">
+<failure message="failure"></failure>
+</testcase>
+<testcase classname="AxiomMathTests.SturmZeroRootSolveTests" name="testCancellationPropagatesBeforeAnyEmptyFactorProof" time="0.03711203">
+</testcase>
+<testcase classname="AxiomMathTests.SturmZeroRootSolveTests" name="testLearningUsesTheActualEmptyFactorProofAndKeepsUnresolvedSiblings" time="0.064036999">
+</testcase>
+<testcase classname="AxiomMathTests.SturmZeroRootSolveTests" name="testNativeInputBudgetIsNotConvertedToAnEmptySolution" time="0.047969735">
+</testcase>
+<testcase classname="AxiomMathTests.SturmZeroRootSolveTests" name="testOriginalRationalAndIrrationalDomainExclusionsRemainAttached" time="0.065978965">
+</testcase>
+<testcase classname="AxiomMathTests.SturmZeroRootSolveTests" name="testOtherFactorRootsAndClosedIntervalEndpointsStayComplete" time="0.067233483">
+</testcase>
+<testcase classname="AxiomMathTests.SturmZeroRootSolveTests" name="testPositiveIrreducibleFactorsHaveProvenEmptyRealZeroSets" time="0.056720857">
+</testcase>
+<testcase classname="AxiomMathTests.SturmZeroRootSolveTests" name="testPositiveRootCountsAndFactorsBeyondTheNarrowABIStayUnresolved" time="0.057282798">
+</testcase>
+</testsuite>
+</testsuites>
