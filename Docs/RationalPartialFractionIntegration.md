@@ -132,3 +132,61 @@ GMP exact matrix RREF, verify the reconstructed numerator coefficient by
 coefficient, and preserve existing integration rules and original domains.
 The 20 cases, nine methods and checker remain fixed. No Mac task is started.
 
+
+
+## Targeted implementation, actual after verification pending
+
+The failed baseline was permanently saved before any product edit in commit
+`5848896ea660559ac18dc2127be549bfd393d9ab`. The product changes are limited to three files:
+
+- `Symbolic.swift` calls the finite fallback only after all established
+  elementary rules. This preserves the old valid 5000-bit direct-substitution
+  input without subjecting it to the separate native factoring limit.
+- `ElementaryIntegration.swift` shares its existing polynomial-part helper
+  internally. The helper body and existing quadratic/substitution rules are
+  unchanged.
+- `RationalPartialFractionIntegration.swift` obtains exact rational factors
+  from the already linked FLINT backend. Each numerator of degree less than
+  its linear or quadratic factor is represented in a finite coefficient basis.
+  The existing exact GMP matrix RREF must determine a unique coefficient vector.
+  Recombination must equal the proper numerator coefficient by coefficient;
+  otherwise the operation fails explicitly.
+
+For a quadratic `q=a*x^2+b*x+c`, let `t=2*a*x+b` and
+`delta=4*a*c-b^2`. The exact polynomial identity
+`4*a*q-t^2=delta` is checked before repeated-quadratic reduction.
+Writing `J_k=integral(1/q^k)`, the finite recurrence is
+
+\[
+J_k=\frac{t}{(k-1)\,\delta\,q^{k-1}}+
+       \frac{2a(2k-3)}{(k-1)\,\delta}J_{k-1}.
+\]
+
+Its base is the already supported quadratic primitive. Both discriminant signs
+are retained; a purported irreducible quadratic with zero discriminant fails a
+consistency check. A linear numerator is separated into a rational multiple of
+`q'` and an exact constant before applying this identity.
+Linear-factor powers use their exact power/logarithm primitive.
+
+The unchanged native factor input limits, degree bound 64, exact matrix
+5,000,000-operation / 100,000-digit work budget, cancellation and symbolic
+expression budgets remain explicit errors. No `try?` converts them into an
+unsupported guess or zero. The existing outer original-source `onDomain`
+and generated-builtin qualification remain the authority for domains and
+user function contexts.
+
+The original nine-method XCTest file, all 20 fixed cases and their checker stay
+byte-identical to the actual failure. Two additional methods in a separate file
+exercise repeated quadratics with real irrational poles on all three original
+components and a shifted nonmonic quadratic with a linear numerator.
+The after workflow selects all original 39 methods plus these two controls,
+and executes the same 20/21/22/32 helper cases. It also runs the existing
+coverage-gate controls. No after result is claimed until actual execution.
+
+The full shared reference runner preserves all prior 68 registered scripts and
+adds `test_rational_partial_fractions_reference.py`, making 69.
+Its default invocation uses the actual helpers in `.build/debug`;
+`--binary-dir` selects another already built bundle helper directory.
+There are 20 fixed mathematical cases per interface; the receipt separately
+counts the actual multi-step integrate/differentiate/evaluate requests.
+Full Mac/native and complete CAS-010 acceptance remain pending.

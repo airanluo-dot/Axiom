@@ -18,7 +18,7 @@ jobs:
     container: swift:6.2-noble
     timeout-minutes: 30
     env:
-      AXIOM_PARTIAL_FRACTIONS_PHASE: before
+      AXIOM_PARTIAL_FRACTIONS_PHASE: after
       AXIOM_PARTIAL_FRACTIONS_BASE: 1947e0dc5538adb2fbfee28e7e272b1dc23a6edc
     defaults:
       run:
@@ -68,6 +68,7 @@ jobs:
           python3 script/build_native_math.py --check 2>&1 | tee artifacts/rational-partial-fractions/native-math-check.log
           python3 script/verify_swiftmath.py 2>&1 | tee artifacts/rational-partial-fractions/swiftmath-check.log
           python3 script/version.py
+          python3 script/test_coverage_gate.py
           python3 -m py_compile script/test_rational_partial_fractions_reference.py script/collect_rational_partial_fractions_evidence.py
           python3 script/test_rational_partial_fractions_reference.py --check-reference
       - name: Preserve independently verified native dependencies
@@ -87,7 +88,7 @@ jobs:
         if: ${{ !cancelled() && steps.helpers.outcome == 'success' }}
         run: |
           set -o pipefail
-          swift test --parallel --jobs 2 --filter 'RationalPartialFractionIntegrationTests|ElementaryIntegrationTests|IntegrationFunctionContextTests|IntegrationContextOperationTests|SturmZeroRootSolveTests|NativePolynomialSolveTests' --xunit-output artifacts/rational-partial-fractions/Tests.xml 2>&1 | tee artifacts/rational-partial-fractions/tests.log
+          swift test --parallel --jobs 2 --filter 'RationalPartialFractionIntegrationTests|RationalPartialFractionQuadraticTests|ElementaryIntegrationTests|IntegrationFunctionContextTests|IntegrationContextOperationTests|SturmZeroRootSolveTests|NativePolynomialSolveTests' --xunit-output artifacts/rational-partial-fractions/Tests.xml 2>&1 | tee artifacts/rational-partial-fractions/tests.log
       - name: Exercise all fixed rational primitive cases through actual CLI and MCP
         if: ${{ !cancelled() && steps.helpers.outcome == 'success' }}
         run: |

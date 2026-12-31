@@ -1,5 +1,15 @@
 # Axiom development continuation
 
+## RationalIntegrals67 on `codex/cloud-computation-20261231`, build 67
+
+Parent `08cb81e7a2e731ac01e0ab3c81910221d7ffa2db`. The source fingerprint is
+`bdbad4b3e01019b9f65016f2a52e48480b7bbc71acbf31b5fc7c6f10d13eb8e5`. [Results and commands](Evidence/Cloud-RationalIntegrals67.json)
+and [raw outputs](Evidence/Cloud-RationalIntegrals67.zip) are from Linux before the push.
+
+The unchanged integration baseline failed seven methods with 4/20 cases passing per helper. The combined code now verifies a coefficient identity after native factorization and exact elimination, then integrates repeated linear and quadratic terms. Original singular inputs, including cancelled holes, remain excluded. Both actual helpers passed 20/20 at 303 requests apiece, including derivative and increment checks against a 110-digit independent reference. All 67 focused methods passed. The strict 41-method evidence collector rejected the larger XML by design and passed on a dedicated run of precisely those 41 methods. No thresholds, fixtures or original methods changed.
+
+The [parallel failure](https://github.com/airanluo-dot/Axiom/actions/runs/52965745302/job/163989270825) was reproduced before the product merge. Run the new 69-suite registry in the clean Linux and Apple jobs. Each retains the actual new receipt alongside the existing 68 suites.
+
 ## InitialNotes67 on `codex/cloud-computation-20261231`, build 67
 
 Parent `ab1f004c76f3dc3dc6ee1de7f998fcb53c9fc061`. The source fingerprint is

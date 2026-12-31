@@ -1,0 +1,165 @@
+{
+  "schemaVersion": 1,
+  "recordedUTC": "2026-12-31T12:53:48.256474+00:00",
+  "version": {
+    "major": 0,
+    "minor": 1,
+    "patch": 0,
+    "prerelease": [
+      "beta",
+      "1"
+    ],
+    "build": 67,
+    "product": "Axiom",
+    "marketing": "0.1.0",
+    "semver": "0.1.0-beta.1",
+    "tag": "v0.1.0-beta.1",
+    "title": "Axiom 0.1.0 Beta 1",
+    "channel": "beta"
+  },
+  "branch": "codex/cloud-computation-20261231",
+  "parentCommit": "08cb81e7a2e731ac01e0ab3c81910221d7ffa2db",
+  "sourceFingerprint": "bdbad4b3e01019b9f65016f2a52e48480b7bbc71acbf31b5fc7c6f10d13eb8e5",
+  "platform": "Linux x86_64",
+  "swift": "Swift version 6.2 (swift-6.2-RELEASE)\nTarget: x86_64-unknown-linux-gnu",
+  "commands": [
+    "swift test --parallel --filter 'RationalPartialFractionIntegrationTests|RationalPartialFractionQuadraticTests|ElementaryIntegrationTests|IntegrationFunctionContextTests|IntegrationContextOperationTests|SturmZeroRootSolveTests|NativePolynomialSolveTests|RetainedSturmProofTests|RationalIntegration|PolynomialExclusionTests|LinearAlgebra|ExactMatrix' --xunit-output artifacts/rationalInt67.xml",
+    "swift build --product axiom",
+    "swift build --product axiom-mcp",
+    "python3 script/test_rational_partial_fractions_reference.py",
+    "python3 script/test_polynomial_factor_reference.py",
+    "python3 script/test_sturm_zero_root_solve_reference.py",
+    "python3 script/test_list_control_reference.py",
+    "python3 script/test_native_polynomial_solve_reference.py",
+    "python3 script/test_interfaces.py",
+    "python3 script/test_rational_partial_fractions_reference.py --check-reference",
+    "swift test --parallel --jobs 2 --filter 'RationalPartialFractionIntegrationTests|RationalPartialFractionQuadraticTests|ElementaryIntegrationTests|IntegrationFunctionContextTests|IntegrationContextOperationTests|SturmZeroRootSolveTests|NativePolynomialSolveTests' --xunit-output artifacts/rational-partial-fractions/Tests.xml",
+    "AXIOM_PARTIAL_FRACTIONS_PHASE=after python3 script/collect_rational_partial_fractions_evidence.py"
+  ],
+  "summary": "The unchanged integration baseline failed seven methods with 4/20 cases passing per helper. The combined code now verifies a coefficient identity after native factorization and exact elimination, then integrates repeated linear and quadratic terms. Original singular inputs, including cancelled holes, remain excluded. Both actual helpers passed 20/20 at 303 requests apiece, including derivative and increment checks against a 110-digit independent reference. All 67 focused methods passed. The strict 41-method evidence collector rejected the larger XML by design and passed on a dedicated run of precisely those 41 methods. No thresholds, fixtures or original methods changed.",
+  "details": {
+    "source": "e37e012f20ab30522e6207707535005c9cfc5e38",
+    "original": "bb17c35dc7367c69aa93f9bcf34b36310f23a95c",
+    "originalFailedChecks": 7,
+    "originalPerAdapter": 4,
+    "combinedPerAdapter": 20,
+    "referenceDigits": 110,
+    "requests": {
+      "CLI": 303,
+      "MCP": 303
+    },
+    "sourceHashes": {
+      "Docs/ValidationCases/RationalPartialFractionIntegration.json": "e5827b34421487aec2ecec65e0b29d071744e46f49edf02c1bbb528b55c5eb3e",
+      "script/test_rational_partial_fractions_reference.py": "d7f252a2a23dd8ac4e2c35c07fa66f52c6f01ea9318f1f97d6f94e27f8e406aa",
+      "Tests/AxiomMathTests/RationalPartialFractionIntegrationTests.swift": "a855246a2d5e08d34500d4b6aa22ef7c63aae16774b78522b30de2171154ea16",
+      "Tests/AxiomMathTests/ElementaryIntegrationTests.swift": "0e1de468c365e055fc69b0410a868a8d54e18ddefd3c316c4735148bb54d5d9d",
+      "Tests/AxiomMathTests/IntegrationFunctionContextTests.swift": "e0aca858745615686970cf5c1f8fdf697b968111d44d29134cc0924fb235cde8",
+      "Tests/AxiomAutomationTests/IntegrationContextOperationTests.swift": "c885e923efa32fd57fb45c39ec3deef3deca508b2b7faf06d475288bb2850343",
+      "Docs/ValidationCases/SturmZeroRootSolve.json": "11f23b1b07ee94f03bb1c573595f4c0aae4d473dc6a0a0c27331240ec6ff6cd4",
+      "Tests/Fixtures/polynomial-factor-reference.json": "6a21288415decabae346bf07a812fce09edcf5143a388fb27a563e44a5cb6a53",
+      "Docs/ValidationCases/ListControl.json": "adca54557c8a5c2e19d9140d41ab452f1adca62d89ae34038bc551c3a0ffb2b7"
+    }
+  },
+  "nativeUIExecuted": false,
+  "releaseAcceptance": "pending",
+  "requirements": {
+    "CAS-010": "Rational antiderivatives over supported linear and quadratic factors, including repeated factors of either discriminant sign. Retained exclusions, substitution priority, angle units, variable names and resource errors. Higher irreducible factors remain unsupported."
+  },
+  "files": [
+    {
+      "path": "logs/before.log",
+      "bytes": 194,
+      "sha256": "cb59f6442878b904b9df101b75d6b66f4e78efcfd23494d99bc180d8df86e574"
+    },
+    {
+      "path": "logs/before.json",
+      "bytes": 457138,
+      "sha256": "fdba6f26a179c18acacc18c6fdfbbb08da9988239fd35090c901e66381a8a609"
+    },
+    {
+      "path": "logs/before.xml.orig",
+      "bytes": 7231,
+      "sha256": "1658fbabaad0022643012297b51c7aa390c389c838a0707fe95d2648e25f2a37"
+    },
+    {
+      "path": "logs/first.log",
+      "bytes": 18481,
+      "sha256": "cda64daa184efac908d12faae12a67651073629caf755b38ff532adc185b1c3e"
+    },
+    {
+      "path": "logs/check.log",
+      "bytes": 103,
+      "sha256": "d696e4e9a34e0b12a5a0e8286dc1f9a43f1e7c7fe4457208afc17ea2c81393e5"
+    },
+    {
+      "path": "logs/broader-suite-diagnostic.json",
+      "bytes": 5642821,
+      "sha256": "fb1f8fa2ebdc6466472d9035ad5638058ea42398834d2c57754ae2c7530bc719"
+    },
+    {
+      "path": "logs/exact.log",
+      "bytes": 88869,
+      "sha256": "921a0ea8df0309e60d4cd67a0b8d1d008a802090a6a8dafe42f83af495f66979"
+    },
+    {
+      "path": "logs/rationalInt67-first.log",
+      "bytes": 23967,
+      "sha256": "80dada27f0ce416d6195b18457bf23c4b159e145e2e9afc74822e98ec2adef46"
+    },
+    {
+      "path": "artifacts/rationalInt67.xml",
+      "bytes": 11097,
+      "sha256": "0295a4b7f1c344f62df7a3f7090c226a2604f12c69ed8b082a12847b8eb008e0"
+    },
+    {
+      "path": "artifacts/rational-partial-fractions/SourceIdentity.json",
+      "bytes": 1900,
+      "sha256": "5ce5da22f9ce189ec45f4fad0cc551c5871a5ef7ef0d7322d363c321c70fda2f"
+    },
+    {
+      "path": "artifacts/rational-partial-fractions/Tests.xml",
+      "bytes": 6964,
+      "sha256": "00760a5e2238d0561e7cc7ecdca3d7db53a34b1e0eec7fc4a8689d7cdf04b8ad"
+    },
+    {
+      "path": "artifacts/rational-partial-fractions/ReferenceResults.json",
+      "bytes": 4214421,
+      "sha256": "9a0ecff68af492259fb12ef74da4be55e5b2de2ff00f08bb3c125c05a9f36cc2"
+    },
+    {
+      "path": "artifacts/rational-partial-fractions/ValidationResults.json",
+      "bytes": 5638117,
+      "sha256": "9d627235071878b6eaded77ef23f6f606a46cf7b93452ad73ae21beb6d0fd66c"
+    },
+    {
+      "path": "artifacts/sturm-zero-root-solve/ReferenceResults.json",
+      "bytes": 323684,
+      "sha256": "e1eb54657a24d778b99feadbf49ca5a3030046c08c345c90ffe77504edd1b83c"
+    },
+    {
+      "path": "artifacts/polynomial-factor/ReferenceResults.json",
+      "bytes": 764838,
+      "sha256": "393b482f944b8f0c83247e499d261c8054bf0bace0500bd216866dd2ddcf1392"
+    },
+    {
+      "path": "artifacts/list-control-reference/ReferenceResults.json",
+      "bytes": 141959,
+      "sha256": "e8904c7f12609c39ecfcf3dddb61c9901a64ff2e952021e69a22f71b8550a3ed"
+    },
+    {
+      "path": "artifacts/native-polynomial-solve/ReferenceResults.json",
+      "bytes": 159224,
+      "sha256": "501777cf667734a2db00ae4da89c41ee7db66ca794d3b9507f370fb3a07b874d"
+    },
+    {
+      "path": "artifacts/protocol/InterfaceResults.json",
+      "bytes": 240607,
+      "sha256": "19c93d3370f59e2427918a54fbe038141e1b056db8ac1edca6b2597e524eb037"
+    }
+  ],
+  "archive": {
+    "path": "Docs/Evidence/Cloud-RationalIntegrals67.zip",
+    "sha256": "64e102cab1dc4178dc68018b464f1237b05fe648cac5875b645be89982f17a43",
+    "bytes": 1031530
+  }
+}
