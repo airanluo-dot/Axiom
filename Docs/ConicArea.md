@@ -42,3 +42,23 @@ swift build --product axiom
 swift build --product axiom-mcp
 python3 script/test_conic_area_reference.py
 ```
+
+## 原始失败：7dcd27ce
+
+[真实 Linux run 52988347583](https://github.com/airanluo-dot/Axiom/actions/runs/52988347583)
+已经结束，整体失败。Sources tree 为
+`d4216f7ceb26dac6ed69b5547fb61afedd536bfe`，与 fe7709 相同；并未提前加入修复。
+
+原始 XML 有 **182 个唯一方法，12 个 failure，0 error，0 skip**。
+其中原 166 个控制全部通过，新增 16 个方法中 12 个失败。
+35 条固定请求在 CLI 和 MCP 各 **10 通过、25 失败**，验证器未报异常。
+失败覆盖恒等旋转、一般 conic 面积、共享文档属性和直接文档面积入口。
+25 是固定请求数量，不能解释为 25 项独立需求或完成率。
+
+独立参考自检 27/27 通过；原 centered affine 14、conic transform 14、
+planar geometry 152、arc 24 请求及 14 个文档往返在两接口均通过。
+依赖缓存实际未命中，随后从锁定依赖完成构建与校验。
+
+[Before/Summary.json](Evidence/ConicArea/Before/Summary.json) 给出精确方法计数、
+原件 SHA256 与产物元数据；同目录保留完整原日志、XML、源码身份和两接口原始 receipt。
+这些都是本次未修复源码的成绩，不作为后续提交或 Mac 的结果。

@@ -1,0 +1,204 @@
+{
+  "schemaVersion": 1,
+  "sourceCommit": "7dcd27ce00e649725c2a122cc3df372c0632f46a",
+  "baseCommit": "fe7709d2ad4109e2a352e4ed43984d54a2a7686e",
+  "productSourcesTree": "d4216f7ceb26dac6ed69b5547fb61afedd536bfe",
+  "baseProductSourcesTree": "d4216f7ceb26dac6ed69b5547fb61afedd536bfe",
+  "sourceFingerprint": "c6bae8dd0bf7aba0f88567a613a467f1a7edbfaf9c8859b981228eceb8c2ea71",
+  "sourceUnchangedFromBase": true,
+  "runURL": "https://github.com/airanluo-dot/Axiom/actions/runs/52988347583",
+  "runID": 52988347583,
+  "jobID": 164064360173,
+  "conclusion": "failure",
+  "environment": {
+    "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+    "swiftVersion": "Swift version 6.2.4 (swift-6.2.4-RELEASE)\nTarget: x86_64-unknown-linux-gnu",
+    "nativeCache": "miss; locked dependencies were actually built and verified"
+  },
+  "xctest": {
+    "elements": 182,
+    "unique": 182,
+    "failedMethods": [
+      {
+        "class": "AxiomAutomationTests.ConicAreaOperationTests",
+        "name": "testOriginalZeroRotationAndExistingEllipseHaveEqualArea"
+      },
+      {
+        "class": "AxiomAutomationTests.ConicAreaOperationTests",
+        "name": "testIndependentTransformCompositionsRetainAreaScaling"
+      },
+      {
+        "class": "AxiomAutomationTests.ConicAreaOperationTests",
+        "name": "testSharedWorkspacePropertySurvivesSavedGeometryRoundTrip"
+      },
+      {
+        "class": "AxiomGeometryTests.ConicAreaDocumentTests",
+        "name": "testDirectStoredDoubleCrossTermAndAnisotropyShareTheAreaKernel"
+      },
+      {
+        "class": "AxiomGeometryTests.ConicAreaDocumentTests",
+        "name": "testDirectTransformedDocumentReopensWithSameCoefficientsAndArea"
+      },
+      {
+        "class": "AxiomGeometryTests.ConicAreaDocumentTests",
+        "name": "testFinalDirectAreaOverflowRemainsAnExplicitRangeError"
+      },
+      {
+        "class": "AxiomGeometryTests.ConicAreaDocumentTests",
+        "name": "testOriginalIdentityRotationRetainsItsAreaInDirectDocumentAPI"
+      },
+      {
+        "class": "AxiomMathTests.ConicAreaTests",
+        "name": "testCrossTermAndEquationSignRetainEnclosedArea"
+      },
+      {
+        "class": "AxiomMathTests.ConicAreaTests",
+        "name": "testGeneralConicMatchesAnAxisEllipse"
+      },
+      {
+        "class": "AxiomMathTests.ConicAreaTests",
+        "name": "testExactScaleAndNearRankCancellationPrecedeProjection"
+      },
+      {
+        "class": "AxiomMathTests.ConicAreaTests",
+        "name": "testOnlyCompleteAreaIsProjectedToBinary64"
+      },
+      {
+        "class": "AxiomMathTests.ConicAreaTests",
+        "name": "testStoredBinary64CoefficientsDoNotAcquireExactProvenance"
+      }
+    ],
+    "failureElements": 12,
+    "errorElements": 0,
+    "skips": 0,
+    "originalControlCount": 166,
+    "originalControlFailures": 0,
+    "newMethods": 16
+  },
+  "results": {
+    "ReferenceResults.json": {
+      "sourceCommit": "7dcd27ce00e649725c2a122cc3df372c0632f46a",
+      "caseCount": 35,
+      "verificationIssues": [],
+      "cliPassed": 10,
+      "mcpPassed": 10,
+      "passed": false
+    },
+    "ConicReferenceResults.json": {
+      "sourceCommit": "7dcd27ce00e649725c2a122cc3df372c0632f46a",
+      "caseCount": 14,
+      "verificationIssues": [],
+      "cliPassed": 14,
+      "mcpPassed": 14,
+      "passed": true
+    },
+    "PlanarReferenceResults.json": {
+      "sourceCommit": "7dcd27ce00e649725c2a122cc3df372c0632f46a",
+      "caseCount": 152,
+      "verificationIssues": [],
+      "cliPassed": 152,
+      "mcpPassed": 152,
+      "passed": true
+    },
+    "CenteredReferenceResults.json": {
+      "sourceCommit": "7dcd27ce00e649725c2a122cc3df372c0632f46a",
+      "caseCount": 14,
+      "verificationIssues": [],
+      "cliPassed": 14,
+      "mcpPassed": 14,
+      "passed": true
+    },
+    "ArcReferenceResults.json": {
+      "sourceCommit": "7dcd27ce00e649725c2a122cc3df372c0632f46a",
+      "verificationIssues": [],
+      "caseCount": 24,
+      "roundTripCount": 14,
+      "passed": true
+    },
+    "ReferenceControls.json": {
+      "passed": true,
+      "referenceControlCount": 27
+    }
+  },
+  "sourceArtifacts": [
+    {
+      "id": 18340171159,
+      "name": "Conic-area-7dcd27ce00e649725c2a122cc3df372c0632f46a",
+      "size_in_bytes": 191467,
+      "url": "https://api.github.com/repos/airanluo-dot/Axiom/actions/artifacts/18340171159",
+      "archive_download_url": "https://api.github.com/repos/airanluo-dot/Axiom/actions/artifacts/18340171159/zip",
+      "expired": false,
+      "created_at": "2026-12-31T15:21:28Z",
+      "expires_at": "2027-01-14T15:21:27Z",
+      "updated_at": "2026-12-31T15:21:28Z",
+      "digest": "sha256:aec537310d9466bda18e6f1bd6fab9587b5ff5952bcdaa83ffe06051138a54dd",
+      "workflow_run": {
+        "id": 52988347583,
+        "repository_id": 1518101032,
+        "head_repository_id": 1518101032,
+        "head_branch": "codex/conic-area-20261231",
+        "head_sha": "7dcd27ce00e649725c2a122cc3df372c0632f46a"
+      }
+    }
+  ],
+  "rawLog": {
+    "path": "job.log",
+    "bytes": 2776376,
+    "sha256": "acfeb5c84afbd809d83fe6b9c3c54aa06f0e1dde0b22e7890a2a7c47e2b9cacb"
+  },
+  "files": [
+    {
+      "path": "tests.xml",
+      "status": "present",
+      "bytes": 30148,
+      "sha256": "96f5e307695658e04a797a4cee4bb2d458f017fe86c998370afd450990a163ad"
+    },
+    {
+      "path": "SourceIdentity.json",
+      "status": "present",
+      "bytes": 733,
+      "sha256": "d9d1426fb8aace7e0fc4a96a2b0c08daaa64ccdb341d5d2a0d8f01c4a26270c5"
+    },
+    {
+      "path": "ReferenceResults.json",
+      "status": "present",
+      "bytes": 96646,
+      "sha256": "c281e54b2ea0fafccc263e49745205ffea2cdf01058147c6c8c4fc5db2dfd323"
+    },
+    {
+      "path": "ConicReferenceResults.json",
+      "status": "present",
+      "bytes": 85148,
+      "sha256": "a6099dac27408dcdbc3e193a84495831faf705df0e8f081aa3a3cf31722f73da"
+    },
+    {
+      "path": "PlanarReferenceResults.json",
+      "status": "present",
+      "bytes": 622847,
+      "sha256": "cd94c509d045112a7c923296bc6c6bc9d392c1b7699082b7b47e02d2e596cd6e"
+    },
+    {
+      "path": "ArcReferenceResults.json",
+      "status": "present",
+      "bytes": 308334,
+      "sha256": "4da8a245a515287f4c40373f5c7c319bb0b73ab1107ac852fe9293c7c6da05e0"
+    },
+    {
+      "path": "ReferenceControls.json",
+      "status": "present",
+      "bytes": 1054,
+      "sha256": "90e53969327cd78dd9c8a748225541eb6552f98d3625c610e11692c56f80c141"
+    },
+    {
+      "path": "CenteredReferenceResults.json",
+      "status": "present",
+      "bytes": 77390,
+      "sha256": "78e4dfd28f1dc40f0740ba2acb8624f3cae86904e541eb4bfd58094f601111ca"
+    }
+  ],
+  "limits": [
+    "Linux only; no UI, macOS or physical acceptance.",
+    "The 25 failed requests include repeated entry points and boundary diagnostics; they are not 25 independent missing requirements.",
+    "Original inputs, expected projections and all failure payloads are retained."
+  ]
+}
