@@ -1,5 +1,20 @@
 # Axiom development continuation
 
+## Actual Mac save, reopen and independent reads, canvas width mismatch on `codex/cloud-student-20261231`
+
+Parent `5cc1db4687dae7cf10e1cdfbe8a7aef23f544643`. Pre-push fingerprint `016322939bc48d004efa7dda278a90a6fe9966e1603d530e77b2dbf556b2643f`.
+[Mac run for 5cc1db4](https://github.com/airanluo-dot/Axiom/actions/runs/52925381794) and [original evidence](Evidence/Cloud-Student-5cc1db4.zip)
+have archive SHA256 `309f64b0a72ce974b3d0ec98f8f540403f25b7a8bd3f9b43ecad199cbda19c29`.
+
+The macOS 27.0.1 ARM64 debug app typed both formulas and saved the original document via NSSavePanel. It closed and reopened the document via NSOpenPanel, then showed both original sources, both proved intersections and all 19/19 color and background checks on each canvas. Packaged CLI and MCP read the file independently, agreed and preserved SHA256 2fb2742fa87e2af48d90af921cc5f24bb8e01e3cc773dbdc9d92b84293187e90. The UI test failed because the canvas changed from 490 × 363 to 487 × 363. Accessibility reports show window widths 1030 and 1067 and inspector widths 280 and 320 on a 1024-wide display. The later explicit save/byte comparison did not run.
+
+Apply display-aware default placement, remove excess segmented-control padding, and use a compact initial sidebar and inspector while retaining resizable panes. Move all diagnostics into a scrollable region below the plot. Keep the strict canvas dimensions, labels and all pixel probes. In addition, reject overlap with the diagnostics and capture the window and canvas frames for comparison.
+
+Swift ARM64 syntax parsing, the Xcode project configuration checks, twelve attachment controls and actionlint passed in Linux. The changed application still needs a new Mac run.
+Run `./script/package_app.sh debug`, then
+`python3 script/test_native_student_ui.py --app dist/Axiom.app --output artifacts/native-student-ui`
+on an authorized Apple Silicon Mac. Full physical and release acceptance remain pending.
+
 ## System save panel and ordered native input on `codex/cloud-student-20261231`
 
 Parent `d6e714eaa8f24fd885739676983462035d8bfae5`. Pre-push fingerprint `58344ae69e79cc9026c49b2818365635ea96c7d3dc309ebbdfc86766ca3527b6`.

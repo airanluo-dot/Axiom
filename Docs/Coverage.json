@@ -2782,6 +2782,15 @@
           "record": "Docs/Evidence/Cloud-Student-d6e714e.zip",
           "sha256": "42ce880a431d986c115ab2bb0a2911dd70ee7273b6c6fff2ffccc7b744baa008",
           "scope": "Two exact intersection labels, 19/19 pre-save color and background probes."
+        },
+        {
+          "sourceCommit": "5cc1db4687dae7cf10e1cdfbe8a7aef23f544643",
+          "sourceFingerprint": "58344ae69e79cc9026c49b2818365635ea96c7d3dc309ebbdfc86766ca3527b6",
+          "build": 64,
+          "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52925381794",
+          "record": "Docs/Evidence/Cloud-Student-5cc1db4.zip",
+          "sha256": "309f64b0a72ce974b3d0ec98f8f540403f25b7a8bd3f9b43ecad199cbda19c29",
+          "scope": "Both proved intersections appeared before and after reopen. Both sets of color and background probes passed. Canvas width changed by three pixels."
         }
       ]
     },
@@ -5518,6 +5527,15 @@
           "record": "Docs/Evidence/Cloud-Student-d6e714e.zip",
           "sha256": "42ce880a431d986c115ab2bb0a2911dd70ee7273b6c6fff2ffccc7b744baa008",
           "scope": "The original typed Unicode equation reached the actual editor unchanged. One IME and caret test passed."
+        },
+        {
+          "sourceCommit": "5cc1db4687dae7cf10e1cdfbe8a7aef23f544643",
+          "sourceFingerprint": "58344ae69e79cc9026c49b2818365635ea96c7d3dc309ebbdfc86766ca3527b6",
+          "build": 64,
+          "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52925381794",
+          "record": "Docs/Evidence/Cloud-Student-5cc1db4.zip",
+          "sha256": "309f64b0a72ce974b3d0ec98f8f540403f25b7a8bd3f9b43ecad199cbda19c29",
+          "scope": "Both equations and titles survived save and reopen with original Unicode."
         }
       ]
     },
@@ -6228,6 +6246,15 @@
           "record": "Docs/Evidence/Cloud-Student-d6e714e.zip",
           "sha256": "42ce880a431d986c115ab2bb0a2911dd70ee7273b6c6fff2ffccc7b744baa008",
           "scope": "Both formulas were entered through actual keyboard actions. Save panel lookup remains unresolved."
+        },
+        {
+          "sourceCommit": "5cc1db4687dae7cf10e1cdfbe8a7aef23f544643",
+          "sourceFingerprint": "58344ae69e79cc9026c49b2818365635ea96c7d3dc309ebbdfc86766ca3527b6",
+          "build": 64,
+          "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52925381794",
+          "record": "Docs/Evidence/Cloud-Student-5cc1db4.zip",
+          "sha256": "309f64b0a72ce974b3d0ec98f8f540403f25b7a8bd3f9b43ecad199cbda19c29",
+          "scope": "Keyboard input, Save, Close, Open and both field reads completed. Continuous canvas size failed independently."
         }
       ]
     },
@@ -6266,7 +6293,17 @@
       "implementation": "partial",
       "automatedVerification": "not_run",
       "acceptance": "pending",
-      "evidence": []
+      "evidence": [
+        {
+          "sourceCommit": "5cc1db4687dae7cf10e1cdfbe8a7aef23f544643",
+          "sourceFingerprint": "58344ae69e79cc9026c49b2818365635ea96c7d3dc309ebbdfc86766ca3527b6",
+          "build": 64,
+          "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52925381794",
+          "record": "Docs/Evidence/Cloud-Student-5cc1db4.zip",
+          "sha256": "309f64b0a72ce974b3d0ec98f8f540403f25b7a8bd3f9b43ecad199cbda19c29",
+          "scope": "Window and inspector widths differ following system close and reopen. Multiple simultaneous documents not yet exercised."
+        }
+      ]
     },
     {
       "id": "NATIVE-010",
@@ -6338,9 +6375,19 @@
       "module": "AxiomDocument",
       "source": "Docs/ProductRequirements.md",
       "implementation": "partial",
-      "automatedVerification": "not_run",
+      "automatedVerification": "partial_pass",
       "acceptance": "pending",
-      "evidence": []
+      "evidence": [
+        {
+          "sourceCommit": "5cc1db4687dae7cf10e1cdfbe8a7aef23f544643",
+          "sourceFingerprint": "58344ae69e79cc9026c49b2818365635ea96c7d3dc309ebbdfc86766ca3527b6",
+          "build": 64,
+          "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52925381794",
+          "record": "Docs/Evidence/Cloud-Student-5cc1db4.zip",
+          "sha256": "309f64b0a72ce974b3d0ec98f8f540403f25b7a8bd3f9b43ecad199cbda19c29",
+          "scope": "System Save, Close, Open, source and two independent read-only program paths on the actual file. A later UI width assertion failed."
+        }
+      ]
     },
     {
       "id": "FILES-002",
@@ -7479,6 +7526,15 @@
           "sourceFingerprint": "004ab41f049dcec8bcafce764eedff295a4c89b5ec9c9011525f2ae4e0c163d2",
           "record": "Docs/Evidence/Cloud-StudentGraphs.json",
           "scope": "The two Unicode functions produced the exact crossings (−2, 0) and (4, 6) using only the workspace and a selected block ID. Both CLI and MCP created a document, reopened it with fresh processes and cross-read the other file. Every 65-point curve and the individual SVG bytes survived reopening. A focused Linux run passed 21 XCTest and two Swift Testing methods. Correction provenance was tested independently of live recognition."
+        },
+        {
+          "sourceCommit": "5cc1db4687dae7cf10e1cdfbe8a7aef23f544643",
+          "sourceFingerprint": "58344ae69e79cc9026c49b2818365635ea96c7d3dc309ebbdfc86766ca3527b6",
+          "build": 64,
+          "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52925381794",
+          "record": "Docs/Evidence/Cloud-Student-5cc1db4.zip",
+          "sha256": "309f64b0a72ce974b3d0ec98f8f540403f25b7a8bd3f9b43ecad199cbda19c29",
+          "scope": "Packaged debug CLI and MCP read and analyzed the exact UI-authored file with identical document hashes."
         }
       ]
     },
@@ -7734,15 +7790,15 @@
     "branch": "codex/cloud-student-20261231",
     "restoredCommit": "1d0745ae81c70933db1561661dfa92bdc8ed5745",
     "continuation": "Docs/DevelopmentProgress.md",
-    "validation": "Swift parsing and the four Xcode project checks passed on Linux along with twelve attachment controls. Actual Save, Close, Reopen and helper readback are pending.",
+    "validation": "Swift ARM64 syntax parsing, the Xcode project configuration checks, twelve attachment controls and actionlint passed in Linux. The changed application still needs a new Mac run.",
     "verificationRecord": "Docs/OfflineContinuation-2026-12-31.md",
     "previousImplementationCommit": "1e97c96009098713cdb685c8a74220401dfb4e3d",
-    "implementationParent": "d6e714eaa8f24fd885739676983462035d8bfae5",
+    "implementationParent": "5cc1db4687dae7cf10e1cdfbe8a7aef23f544643",
     "previousReferenceResults": "Docs/Evidence/Build60-ReferenceResults.json",
-    "previousCI": "https://github.com/airanluo-dot/Axiom/actions/runs/52922781618",
-    "previousCIResults": "Docs/Evidence/Cloud-Student-d6e714e.zip",
-    "ciStatus": "Updated focused source awaits Apple execution. Previous result is for d6e714e only.",
-    "sourceFingerprint": "58344ae69e79cc9026c49b2818365635ea96c7d3dc309ebbdfc86766ca3527b6",
+    "previousCI": "https://github.com/airanluo-dot/Axiom/actions/runs/52925381794",
+    "previousCIResults": "Docs/Evidence/Cloud-Student-5cc1db4.zip",
+    "ciStatus": "Updated focused source awaits Apple execution. Previous result is for 5cc1db4 only.",
+    "sourceFingerprint": "016322939bc48d004efa7dda278a90a6fe9966e1603d530e77b2dbf556b2643f",
     "previousNativeCIResults": "Docs/Evidence/Cloud-Build64-Native.json",
     "lastCompleteSharedSourceFingerprint": "3c3be67526a7afe257021f790b0a1daadfc85eea998a93c502ce55f39af0476d",
     "lastCompleteSharedReferenceResults": "Docs/Evidence/Cloud-build64-Results.json",

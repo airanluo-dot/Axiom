@@ -55,7 +55,7 @@ struct WorkspaceView: View {
             detail
                 .inspector(isPresented: $inspectorVisible) {
                     WorkspaceInspector(workspace: workspaceBinding, selectedID: selectedID, evaluation: evaluation)
-                        .inspectorColumnWidth(min: 280, ideal: 320, max: 440)
+                        .inspectorColumnWidth(min: 280, ideal: 280, max: 440)
                         .accessibilityIdentifier("workspace.inspector")
                 }
         }
@@ -144,7 +144,7 @@ struct WorkspaceView: View {
             }
         }
         .listStyle(.sidebar)
-        .navigationSplitViewColumnWidth(min: 200, ideal: 260, max: 350)
+        .navigationSplitViewColumnWidth(min: 184, ideal: 212, max: 350)
         .safeAreaInset(edge: .bottom) {
             VStack(alignment: .leading, spacing: 8) {
                 if importing {
@@ -315,7 +315,8 @@ struct WorkspaceView: View {
                 Label("三维", systemImage: "cube.transparent").tag("3d")
             }
             .pickerStyle(.segmented)
-            .frame(width: 240)
+            .fixedSize()
+            .accessibilityLabel("工作区视图")
             .accessibilityIdentifier("workspace.presentation")
         }
         ToolbarItemGroup(placement: .primaryAction) {
@@ -363,8 +364,8 @@ struct WorkspaceView: View {
     private func compactEditor(_ block: MathBlock) -> some View {
         // Each selected block owns its editor, composition and undo state.
         // Keep a useful graph area on short laptop and split-view windows.
-        ScrollView { card(block).padding(12).id(block.id) }
-            .frame(maxHeight: block.kind == .slider ? 340 : 210)
+        ScrollView { card(block).padding(.horizontal, 12).padding(.vertical, 6).id(block.id) }
+            .frame(maxHeight: block.kind == .slider ? 340 : 200)
     }
 
     private func blockBinding(_ id: UUID) -> Binding<MathBlock> {

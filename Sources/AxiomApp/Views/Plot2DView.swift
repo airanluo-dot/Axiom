@@ -62,9 +62,18 @@ struct Plot2DView: View {
             HStack {
                 if let trace {
                     Text("\(traceLabel)  (\(AxiomFormatting.number(trace.x)), \(AxiomFormatting.number(trace.y)))")
-                        .monospacedDigit().textSelection(.enabled)
-                } else { Text("拖动点或平移 · 双指缩放 · 指针追踪").foregroundStyle(.secondary) }
-                Spacer()
+                        .monospacedDigit().lineLimit(1).textSelection(.enabled).help(traceDescription)
+                } else {
+                    ViewThatFits(in: .horizontal) {
+                        Text("拖动点或平移 · 双指缩放 · 指针追踪").fixedSize()
+                        Text("拖动平移 · 双指缩放").fixedSize()
+                        Image(systemName: "hand.draw")
+                            .accessibilityLabel("拖动点或平移 · 双指缩放 · 指针追踪")
+                    }
+                    .foregroundStyle(.secondary)
+                    .help("拖动点或平移 · 双指缩放 · 指针追踪")
+                }
+                Spacer(minLength: 4)
                 if snapshot.curves.count > 1 { tracePicker }
                 if isRendering {
                     ProgressView().controlSize(.small)
@@ -79,7 +88,8 @@ struct Plot2DView: View {
                 Button("重置坐标", systemImage: "scope") { setBounds(PlotBounds2D(), "重置坐标") }
                     .labelStyle(.iconOnly)
             }
-            .font(.callout).padding(10)
+            .font(.callout).controlSize(.small)
+            .padding(.horizontal, 10).padding(.vertical, 4)
             Divider()
             GeometryReader { geometry in
                 Canvas { context, size in
@@ -182,28 +192,10 @@ struct Plot2DView: View {
                 .accessibilityAction(named: Text("向右移动所选点")) { nudge(x: 1, y: 0) }
                 .accessibilityAction(named: Text("向上移动所选点")) { nudge(x: 0, y: 1) }
                 .accessibilityAction(named: Text("向下移动所选点")) { nudge(x: 0, y: -1) }
-                .overlay(alignment: .bottomLeading) {
-                    if !snapshot.errors.isEmpty || interactionError != nil {
-                        ScrollView {
-                            VStack(alignment: .leading, spacing: 4) {
-                                ForEach(snapshot.errors, id: \.self) {
-                                    Text($0).font(.caption).textSelection(.enabled)
-                                        .accessibilityLabel(Text($0))
-                                        .accessibilityIdentifier("workspace.plot2d.diagnostic")
-                                }
-                                if let interactionError {
-                                    Text(interactionError).font(.caption).textSelection(.enabled)
-                                        .accessibilityIdentifier("workspace.plot2d.interaction-error")
-                                }
-                            }.padding(10)
-                        }
-                        .frame(maxHeight: 120)
-                        .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 8))
-                        .padding(10)
-                        .accessibilityElement(children: .contain)
-                        .accessibilityIdentifier("workspace.plot2d.errors")
-                    }
-                }
+            }
+            if !snapshot.errors.isEmpty || interactionError != nil {
+                Divider()
+                diagnostics
             }
         }
         .task(id: workspace.revision) { await render() }
@@ -220,6 +212,31 @@ struct Plot2DView: View {
         }
     }
 
+    /// Reserve a compact, scrollable area outside the plot. No point,
+    /// tick label or drag target should sit beneath a warning material.
+    private var diagnostics: some View {
+        let count = snapshot.errors.count + (interactionError == nil ? 0 : 1)
+        return ScrollView {
+            VStack(alignment: .leading, spacing: 2) {
+                ForEach(snapshot.errors, id: \.self) { message in
+                    Text(message).accessibilityLabel(Text(message))
+                        .accessibilityIdentifier("workspace.plot2d.diagnostic")
+                }
+                if let interactionError {
+                    Text(interactionError).foregroundStyle(.red)
+                        .accessibilityIdentifier("workspace.plot2d.interaction-error")
+                }
+            }
+            .font(.caption).textSelection(.enabled)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .padding(.horizontal, 10).padding(.vertical, 3)
+        }
+        .scrollBounceBehavior(.basedOnSize)
+        .frame(height: CGFloat(min(5, count) * 16 + 6))
+        .accessibilityElement(children: .contain)
+        .accessibilityIdentifier("workspace.plot2d.errors")
+    }
+
     private var tracePicker: some View {
         Picker("追踪图形", selection: $traceSelection) {
             Text("自动选择").tag(Optional<NativePlotMemberID>.none)
@@ -227,7 +244,9 @@ struct Plot2DView: View {
                 Text(curve.label).tag(Optional(curve.id))
             }
         }
-        .pickerStyle(.menu).controlSize(.small).frame(maxWidth: 240)
+        .pickerStyle(.menu).labelsHidden().controlSize(.small)
+        .frame(minWidth: 88, maxWidth: 160)
+        .accessibilityLabel("追踪图形")
         .accessibilityHint("选择文档中的一个图形或列表分量，以便键盘、坐标与声音追踪。")
     }
 
