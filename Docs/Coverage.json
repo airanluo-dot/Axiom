@@ -6111,6 +6111,12 @@
           "referenceResults": "Docs/Evidence/Build47-ReferenceResults.json",
           "sourceFingerprint": "f64333bd54e1d6f0da2af012aa338fb23adb55d2cda7ba99de3797656c9665f7",
           "scope": "Build47: 16 portable formula XCTest and 10 actual CLI/MCP binding cases passed; 7 cases also passed complete LaTeX/MathML interchange and independent presentation identity checks. Native PDF/SwiftMath/pasteboard and physical editing/VoiceOver remain pending."
+        },
+        {
+          "build": 66,
+          "sourceFingerprint": "e2474282eba75ebeefe89d28a9b1ca03b89220e2e71c9fbaee1a6545c0e3656a",
+          "record": "Docs/Evidence/Cloud-FormulaEdits66.json",
+          "scope": "Actual editor-model insertion and structural replacement. Full window and input-method acceptance pending."
         }
       ]
     },
@@ -6130,6 +6136,12 @@
           "record": "Docs/FormulaTechnology.md",
           "testSource": "Tests/AxiomAppTests/NativeFormulaTypesetterTests.swift",
           "scope": "Four actual native SwiftMath typesetter tests passed and original transparent rendering PNGs were produced. This verifies selected formulas/result and note rendering, not complete structural editing, physical input, visual or accessibility acceptance."
+        },
+        {
+          "build": 66,
+          "sourceFingerprint": "e2474282eba75ebeefe89d28a9b1ca03b89220e2e71c9fbaee1a6545c0e3656a",
+          "record": "Docs/Evidence/Cloud-FormulaEdits66.json",
+          "scope": "Fraction and adjacent user function call ambiguity."
         }
       ]
     },
@@ -6156,6 +6168,12 @@
           "referenceResults": "Docs/Evidence/Build47-ReferenceResults.json",
           "sourceFingerprint": "f64333bd54e1d6f0da2af012aa338fb23adb55d2cda7ba99de3797656c9665f7",
           "scope": "Build47: 16 portable formula XCTest and 10 actual CLI/MCP binding cases passed; 7 cases also passed complete LaTeX/MathML interchange and independent presentation identity checks. Native PDF/SwiftMath/pasteboard and physical editing/VoiceOver remain pending."
+        },
+        {
+          "build": 66,
+          "sourceFingerprint": "e2474282eba75ebeefe89d28a9b1ca03b89220e2e71c9fbaee1a6545c0e3656a",
+          "record": "Docs/Evidence/Cloud-FormulaEdits66.json",
+          "scope": "Ordinary, indexed and shadowed radicals, including typed Unicode."
         }
       ]
     },
@@ -6194,6 +6212,12 @@
           "record": "Docs/FormulaTechnology.md",
           "testSource": "Tests/AxiomAppTests/NativeFormulaTypesetterTests.swift",
           "scope": "Four actual native SwiftMath typesetter tests passed and original transparent rendering PNGs were produced. This verifies selected formulas/result and note rendering, not complete structural editing, physical input, visual or accessibility acceptance."
+        },
+        {
+          "build": 66,
+          "sourceFingerprint": "e2474282eba75ebeefe89d28a9b1ca03b89220e2e71c9fbaee1a6545c0e3656a",
+          "record": "Docs/Evidence/Cloud-FormulaEdits66.json",
+          "scope": "Power inserted beside a defined function name."
         }
       ]
     },
@@ -6226,6 +6250,12 @@
           "sourceFingerprint": "86f458fadb8ffa7024d8aa69830c08e543234113cbbbf0cb5d6d459b69c55ee5",
           "record": "Docs/Evidence/Cloud-MatrixInput.json",
           "scope": "Implemented editable dimension shortcuts, matrix comprehensions with separate row and column bindings, and unambiguous bracket operations. Both helpers passed 45/45 input cases, previously 10/45, and 97/97 matrix operations. 72 targeted XCTest methods passed along with 19 collection shape, 10 formula context and 32 lazy control cases per interface."
+        },
+        {
+          "build": 66,
+          "sourceFingerprint": "e2474282eba75ebeefe89d28a9b1ca03b89220e2e71c9fbaee1a6545c0e3656a",
+          "record": "Docs/Evidence/Cloud-FormulaEdits66.json",
+          "scope": "Typed matrix paste and insertion in existing cells."
         }
       ]
     },
@@ -6298,6 +6328,12 @@
           "referenceResults": "Docs/Evidence/Build52-ReferenceResults.json",
           "sourceFingerprint": "d866597f98b300131bd1f17e297737d7f63631b2447ba4cad3282844d1316cf0",
           "scope": "Foreign function declarations and builtin notation preserve scope, literal Markdown code and original cross-line note tests pass. Actual returned imported documents were recomputed in 14 requests per protocol; ten existing editable binding/interchange cases still pass. Not complete syntax/native file or editing acceptance."
+        },
+        {
+          "build": 66,
+          "sourceFingerprint": "e2474282eba75ebeefe89d28a9b1ca03b89220e2e71c9fbaee1a6545c0e3656a",
+          "record": "Docs/Evidence/Cloud-FormulaEdits66.json",
+          "scope": "Structural LaTeX clipboard import and context-aware round trips."
         }
       ]
     },
@@ -6383,6 +6419,12 @@
           "record": "Docs/Evidence/Cloud-Student-cea46e9.json",
           "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52928668157",
           "scope": "The literal Unicode exponent and minus sign survived the native source editor, system save and reopen. The Mac AppKit caret test also passed."
+        },
+        {
+          "build": 66,
+          "sourceFingerprint": "e2474282eba75ebeefe89d28a9b1ca03b89220e2e71c9fbaee1a6545c0e3656a",
+          "record": "Docs/Evidence/Cloud-FormulaEdits66.json",
+          "scope": "Unicode variable boundaries, surrogate and composition checks."
         }
       ]
     },
@@ -9242,10 +9284,10 @@
     "build": 66,
     "branch": "codex/cloud-computation-20261231",
     "restoredCommit": "1d0745ae81c70933db1561661dfa92bdc8ed5745",
-    "implementationParent": "48c336e341c3c84c5d2e20cc7b62a738dce23aa5",
+    "implementationParent": "55f455123d8760f66a220b8bb313ef86b0145005",
     "continuation": "Docs/DevelopmentProgress.md",
     "verificationRecord": "Docs/Build66Integration.json",
-    "validation": "The unchanged product lost finite conic coefficients in 11 of 14 focused methods and passed only 1/14 real requests per adapter. Integrated 0e11b50 with its exact homogeneous matrix products and bounded coefficient projection. All 159 selected XCTest methods passed. CLI and MCP each passed 14 transform, 29 conic precision, 25 factored conic, 22 linear, 152 planar and 24 arc checks plus 14 arc document readbacks. Eight Fraction controls check the independent verifier only.",
+    "validation": "The local baseline matched all 18 recorded editor rows. Twelve generated expressions failed, including the incorrect value 100 instead of 6 for a variable followed by a root. With the merged fix all 21 selected editor tests passed and either adapter returned 18/18 correct values. The 10 context cases and 10 parse/value checks on four retained recognition outputs also passed. The latter did not run OCR.",
     "ciStatus": "This local source has no Mac or physical acceptance yet. Read the latest source-specific links in Docs/DevelopmentProgress.md.",
     "sourceIdentity": "Actual sourceCommit and sourceFingerprint are recorded by the executing CI tools; neither is invented before the integration commit.",
     "releaseStatus": "Blocked; all 358 original requirements remain pending final acceptance.",
@@ -9370,8 +9412,8 @@
       "geometryHistoricalRun": "https://github.com/airanluo-dot/Axiom/actions/runs/52938364155",
       "autosaveControlResults": "Docs/Evidence/Cloud-AutosaveControls65.json"
     },
-    "sourceFingerprint": "049ecc7a2a9c0714b28ee5563f63731068d7d05890783a38574c88c34b9cdd14",
-    "moduleReferenceResults": "Docs/Evidence/Cloud-ConicRange66.json",
+    "sourceFingerprint": "e2474282eba75ebeefe89d28a9b1ca03b89220e2e71c9fbaee1a6545c0e3656a",
+    "moduleReferenceResults": "Docs/Evidence/Cloud-FormulaEdits66.json",
     "previousCI": "https://github.com/airanluo-dot/Axiom/actions/runs/52936835735",
     "previousCIResults": "Docs/Evidence/Cloud-Student-92d1709.zip"
   }

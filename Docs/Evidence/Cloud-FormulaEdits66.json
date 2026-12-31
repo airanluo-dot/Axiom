@@ -1,0 +1,130 @@
+{
+  "schemaVersion": 1,
+  "recordedUTC": "2026-12-31T10:01:15.507891+00:00",
+  "version": {
+    "major": 0,
+    "minor": 1,
+    "patch": 0,
+    "prerelease": [
+      "beta",
+      "1"
+    ],
+    "build": 66,
+    "product": "Axiom",
+    "marketing": "0.1.0",
+    "semver": "0.1.0-beta.1",
+    "tag": "v0.1.0-beta.1",
+    "title": "Axiom 0.1.0 Beta 1",
+    "channel": "beta"
+  },
+  "branch": "codex/cloud-computation-20261231",
+  "parentCommit": "55f455123d8760f66a220b8bb313ef86b0145005",
+  "sourceFingerprint": "e2474282eba75ebeefe89d28a9b1ca03b89220e2e71c9fbaee1a6545c0e3656a",
+  "platform": "Linux x86_64",
+  "swift": "Swift version 6.2 (swift-6.2-RELEASE)\nTarget: x86_64-unknown-linux-gnu",
+  "commands": [
+    "swift test --parallel --filter 'FormulaInsertionBoundaryTests|FormulaOperandBoundaryTests|FormulaStructuralEditingTests|FormulaFunctionContextTests|MatrixShortcutEditingTests|FormulaEditingTests|FormulaNavigationTests|FormulaClipboardTests|FormulaStructureAccessibilityTests' --xunit-output artifacts/formulaEdit66.xml",
+    "swift build --product axiom",
+    "swift build --product axiom-mcp",
+    "python3 script/test_formula_insertion_boundary_reference.py --exercise-editor",
+    "python3 script/test_formula_context_reference.py --skip-build",
+    "python3 script/test_recognized_latex_reference.py"
+  ],
+  "summary": "The local baseline matched all 18 recorded editor rows. Twelve generated expressions failed, including the incorrect value 100 instead of 6 for a variable followed by a root. With the merged fix all 21 selected editor tests passed and either adapter returned 18/18 correct values. The 10 context cases and 10 parse/value checks on four retained recognition outputs also passed. The latter did not run OCR.",
+  "details": {
+    "incomingSource": "002d3c5392206914861e598356a61861b50f2d42",
+    "retainedImplementation": "55f4551",
+    "originalRequests": 18,
+    "oldHelperPasses": 6,
+    "newHelperPasses": 18,
+    "extraComparison": "The incoming product file passed the original editor baseline and nested edit test. It failed the new word-operator and parenthesized-operand methods. The combined version keeps the tested single traversal and the incoming workflow corrections."
+  },
+  "nativeUIExecuted": false,
+  "releaseAcceptance": "pending",
+  "requirements": {
+    "INPUT-001": "Actual editor-model insertion and structural replacement. Full window and input-method acceptance pending.",
+    "INPUT-002": "Fraction and adjacent user function call ambiguity.",
+    "INPUT-003": "Ordinary, indexed and shadowed radicals, including typed Unicode.",
+    "INPUT-005": "Power inserted beside a defined function name.",
+    "INPUT-006": "Typed matrix paste and insertion in existing cells.",
+    "INPUT-009": "Structural LaTeX clipboard import and context-aware round trips.",
+    "INPUT-010": "Unicode variable boundaries, surrogate and composition checks."
+  },
+  "files": [
+    {
+      "path": "logs/formula66-before.log",
+      "bytes": 13044,
+      "sha256": "f4707e7c72f3a101a5ebc644a0ae70437bd85a2c4e1bcb88250fe8508cb9c420"
+    },
+    {
+      "path": "logs/formula66-before.xml.orig",
+      "bytes": 3152,
+      "sha256": "c8a31a8131ed641c11b691129f08096c65f9e9333e371679700425173cb8f1e4"
+    },
+    {
+      "path": "logs/formula66-generated-before.json",
+      "bytes": 7575,
+      "sha256": "5dd0640e30b0783c9a54d599ed9a276ab1b183842e8558a4eb18c792997db43f"
+    },
+    {
+      "path": "logs/formula66-protocol-before.json",
+      "bytes": 457188,
+      "sha256": "d000d1049f2c90c38ffb27b382267af2f4576d30b412cb26701cf44a832ea5f2"
+    },
+    {
+      "path": "logs/formula66-incoming.log",
+      "bytes": 4157,
+      "sha256": "3181540b4ac44d848bcf1d6c2aeddd918bd7b62dd9ff87ad7f860dcef59e7975"
+    },
+    {
+      "path": "logs/formula66-incoming.xml.orig",
+      "bytes": 900,
+      "sha256": "2c682344e9852a4e6cf49fa9b5910a628b93fab6e20d275a91ea507ace6ff081"
+    },
+    {
+      "path": "logs/formulaEdit66-first.log",
+      "bytes": 4628,
+      "sha256": "5f3933099abf06f2ca9fdd0ccb7b13bbfe0d3e478023e0a109f0e862fda98f73"
+    },
+    {
+      "path": "artifacts/formula-insertion-boundary/runs/e3991fbae55b441ab8a32870f139d541/GeneratedCases.json",
+      "bytes": 7423,
+      "sha256": "60949abc61a5a1aff484dc658c9e8340755674dfcfa7a525e47586a9dd9d2ae0"
+    },
+    {
+      "path": "artifacts/formula-insertion-boundary/runs/e3991fbae55b441ab8a32870f139d541/tests.xml",
+      "bytes": 338,
+      "sha256": "ad8bb3b6ccd5a1d1b024b2af52a449caf8ed22e7816b5940b3de3c3be52373ac"
+    },
+    {
+      "path": "artifacts/formula-insertion-boundary/runs/e3991fbae55b441ab8a32870f139d541/editor.log",
+      "bytes": 431,
+      "sha256": "08ef71e50441267eb0eac472ee8280784e8fa4167cd3ff5ba1f045e41fcdc6ee"
+    },
+    {
+      "path": "artifacts/formulaEdit66.xml",
+      "bytes": 3610,
+      "sha256": "025e398ae9de61558747b4118b6ce057dd94b61a9d1ea1ef88f386855eb2b992"
+    },
+    {
+      "path": "artifacts/formula-insertion-boundary/ReferenceResults.json",
+      "bytes": 461998,
+      "sha256": "39f88eba6d696274bb385dac9d0918fc0940ee2d78d6406603c80309ebc1542e"
+    },
+    {
+      "path": "artifacts/formula-context/FunctionContextReferenceResults.json",
+      "bytes": 1946263,
+      "sha256": "a1ab049d709fd7f89f645909d6432fc9345ca3a6288fd7c32ac2e262e00daf3f"
+    },
+    {
+      "path": "artifacts/recognized-latex/ReferenceResults.json",
+      "bytes": 29571,
+      "sha256": "c7eac47bd381c6aa420a793b1bbfa3d58df16413dc2c6ef367c9a4baa9b78a9a"
+    }
+  ],
+  "archive": {
+    "path": "Docs/Evidence/Cloud-FormulaEdits66.zip",
+    "sha256": "36b4facc8bb39d0a0bbd947836a83b602174a3fd5a214743e9a7cf7263f5a0d1",
+    "bytes": 167603
+  }
+}

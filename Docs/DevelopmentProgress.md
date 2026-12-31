@@ -1,5 +1,15 @@
 # Axiom development continuation
 
+## FormulaEdits66 on `codex/cloud-computation-20261231`, build 66
+
+Parent `55f455123d8760f66a220b8bb313ef86b0145005`. The source fingerprint is
+`e2474282eba75ebeefe89d28a9b1ca03b89220e2e71c9fbaee1a6545c0e3656a`. [Results and commands](Evidence/Cloud-FormulaEdits66.json)
+and [raw outputs](Evidence/Cloud-FormulaEdits66.zip) are from Linux before the push.
+
+The local baseline matched all 18 recorded editor rows. Twelve generated expressions failed, including the incorrect value 100 instead of 6 for a variable followed by a root. With the merged fix all 21 selected editor tests passed and either adapter returned 18/18 correct values. The 10 context cases and 10 parse/value checks on four retained recognition outputs also passed. The latter did not run OCR.
+
+The [original native-independent logs](https://github.com/airanluo-dot/Axiom/actions/runs/52942293421) and both variants are preserved. Rerun python3 script/test_formula_insertion_boundary_reference.py --exercise-editor after building both helpers. The aggregate runner now executes the exact editor model before each replay. Native UI and full acceptance remain pending.
+
 ## ConicRange66 on `codex/cloud-computation-20261231`, build 66
 
 Parent `48c336e341c3c84c5d2e20cc7b62a738dce23aa5`. The source fingerprint is

@@ -4,6 +4,9 @@ import argparse
 import copy
 from datetime import datetime, timezone
 import json
+import os
+import sys
+import xml.etree.ElementTree as ET
 from pathlib import Path
 import platform
 import re
@@ -40,10 +43,43 @@ def document_for(case, expression):
                    for index, source in enumerate(definitions)]}
 
 
+def exercise_editor(source, fingerprint, directory, receipt):
+    # A fresh directory rules out replaying a previous successful editor run.
+    run = directory / 'runs' / uuid.uuid4().hex
+    run.mkdir(parents=True, exist_ok=False)
+    generated = run / 'GeneratedCases.json'
+    result = run / 'tests.xml'
+    log = run / 'editor.log'
+    command = ([sys.executable, str(ROOT / 'script/native_swift_test.py')] if platform.system() == 'Darwin'
+               else ['swift', 'test'])
+    command += ['--parallel', '--filter', 'FormulaInsertionBoundaryTests', '--xunit-output', str(result)]
+    env = dict(os.environ, AXIOM_FORMULA_BOUNDARY_COMMIT=source,
+               AXIOM_FORMULA_BOUNDARY_FINGERPRINT=fingerprint, AXIOM_FORMULA_BOUNDARY_OUTPUT=str(generated))
+    with log.open('w') as stream:
+        process = subprocess.run(command, cwd=ROOT, env=env, stdout=stream, stderr=subprocess.STDOUT, timeout=600)
+    receipt['editorRun'] = dict(command=command, exitCode=process.returncode, log=str(log),
+                                logSHA256=digest(log), generated=str(generated), tests=str(result))
+    if process.returncode != 0:
+        receipt['verificationIssues'].append('The original structural editor test failed')
+    if result.is_file():
+        receipt['editorRun']['testsSHA256'] = digest(result)
+        report = ET.parse(result)
+        names = [(t.get('classname'), t.get('name')) for t in report.findall('.//testcase')]
+        expected = ('AxiomAppTests.FormulaInsertionBoundaryTests',
+                    'testActualStructuralEditsPreserveTheIndependentExpressionAndBindings')
+        if names != [expected] or any(report.findall('.//'+tag) for tag in ('skipped', 'failure', 'error')):
+            receipt['verificationIssues'].append('Missing, failed or skipped structural editor test')
+    else:
+        receipt['verificationIssues'].append('No editor xUnit output')
+    return generated
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--binary-dir', type=Path, default=ROOT/'.build/debug')
-    parser.add_argument('--generated', type=Path, default=GENERATED)
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument('--generated', type=Path, default=GENERATED)
+    mode.add_argument('--exercise-editor', action='store_true', help='Run the real edit test for this checkout before reading its generated source')
     parser.add_argument('--output', type=Path, default=OUTPUT)
     args = parser.parse_args()
     binary, generated_path, output = args.binary_dir.resolve(), args.generated.resolve(), args.output.resolve()
@@ -55,7 +91,15 @@ def main():
     try:
         source = git_metadata('rev-parse', 'HEAD')
         require(re.fullmatch('[0-9a-f]{40}', source) is not None, 'Missing actual source commit')
+        fingerprint = source_fingerprint()
+        if args.exercise_editor:
+            generated_path = exercise_editor(source, fingerprint, output.parent, receipt)
         fixture, generated = json.loads(FIXTURE.read_text()), json.loads(generated_path.read_text())
+        if args.exercise_editor:
+            require(generated.get('sourceFingerprint') == fingerprint == source_fingerprint(),
+                    'The editor output belongs to another working source')
+        if generated.get('failedCases') != []:
+            receipt['verificationIssues'].append('Editor reported a structural change or evaluation failure')
         cases, rows = fixture['cases'], generated['cases']
         expected_count = fixture['expectedCaseCount']
         require(fixture['schemaVersion'] == generated['schemaVersion'] == 1 and
@@ -84,6 +128,8 @@ def main():
             require(row.get('original') == case['original'] and row.get('expectedSource') == case['expectedSource']
                     and row.get('mode') == case['mode'] and isinstance(row.get('generatedSource'), str)
                     and row['generatedSource'], 'Actual generated source differs from the fixed input')
+            if row.get('astEqual') is not True or row.get('valueEqual') is not True or 'error' in row:
+                receipt['verificationIssues'].append('Editor result mismatch: ' + case['id'])
             expression = row['generatedSource']
             requests[case['id']] = {'operation': 'evaluate', 'arguments': {
                 'expression': expression, 'document': document_for(case, expression)}}

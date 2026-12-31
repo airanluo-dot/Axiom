@@ -75,6 +75,7 @@ SUITES = (
     'test_tone_reference.py',
     'test_natural_precision_reference.py',
     'test_conic_transform_reference.py',
+    'test_formula_insertion_boundary_reference.py',
     'test_student_workflow.py',
 )
 
@@ -96,6 +97,8 @@ def main():
     for name in SUITES:
         log = directory / (Path(name).stem + '.log')
         command = [sys.executable, str(ROOT / 'script' / name)]
+        if name == 'test_formula_insertion_boundary_reference.py':
+            command += ['--exercise-editor']
         if name == 'test_handwriting_diagnostics.py':
             command += ['--binary-dir', str(ROOT / '.build/debug')]
         if name == 'test_student_workflow.py':

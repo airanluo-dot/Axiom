@@ -62,7 +62,7 @@ jobs:
           if not source or source != os.environ["GITHUB_SHA"]:
               raise SystemExit("Nonempty checkout SHA must match the workflow SHA")
           base = "e4c96458d692b2eab46fbf87054f5ddba0d09819"
-          phase = "baseline"
+          phase = "correction"
           actual_tree = git_metadata("rev-parse", "HEAD:Sources")
           base_tree = git_metadata("rev-parse", base + ":Sources")
           if phase == "baseline" and actual_tree != base_tree:
@@ -102,7 +102,7 @@ jobs:
         if: ${{ !cancelled() && steps.helpers.outcome == 'success' }}
         run: |
           set -o pipefail
-          python3 script/test_formula_context_reference.py --output artifacts/formula-insertion-boundary/FunctionContextReferenceResults.json 2>&1 | tee artifacts/formula-insertion-boundary/function-context-reference.log
+          python3 script/test_formula_context_reference.py --skip-build 2>&1 | tee artifacts/formula-insertion-boundary/function-context-reference.log
       - name: Retain complete original results including failures
         if: always()
         run: |
@@ -125,7 +125,7 @@ jobs:
           else:
               summary["missingXCTestResults"] = True
           for name in ["SourceIdentity.json","GeneratedCases.json","ReferenceResults.json","FunctionContextReferenceResults.json"]:
-              path = root/name
+              path = pathlib.Path("artifacts/formula-context")/name if name == "FunctionContextReferenceResults.json" else root/name
               if path.exists():
                   payload = json.loads(path.read_text())
                   summary[name] = {key:payload[key] for key in ["sourceCommit","caseCount","cliPassed","mcpPassed","failedCases","passed","verificationIssues"] if key in payload}
@@ -145,6 +145,7 @@ jobs:
           name: Formula-insertion-boundary-${{ github.sha }}
           path: |
             artifacts/formula-insertion-boundary/
+            artifacts/formula-context/
             .native-math/BuildReceipt.json
           if-no-files-found: warn
           retention-days: 14
