@@ -37,3 +37,11 @@ Document definitions, ans, named actions, editing, saving and reopening still
 need their own propagation implementation and evidence. Public MathValue and
 document schemas have not been changed by this checkpoint. All original
 product requirements and final acceptance remain pending.
+
+## 并行实现 fc338518 与后续 74f65a51
+
+独立分支在 6669c7c6 的真实双亲历史上整合 74f65a51（其第一父提交是 fc338518）。本次整个产品 Sources 直接来自 74f65a51；不发布针对 020 的旧实现草稿。fc338518 合并了 6f93 的返回值来源对，新增集合重排来源、百分号、序列累积、导数列表及禁止组件规划提前执行原生回调，同时保留 cloud 的大偏移处理。74f65a51 的离散分布改进完整保留。
+
+6669c7c6 的独立 Ubuntu CI 已真实结束：[run 52921868938](https://github.com/airanluo-dot/Axiom/actions/runs/52921868938)。共 79 项 XCTest，74 通过、5 个方法的 13 条断言失败、0 意外失败。失败覆盖导数列表、百分号、延迟 raw 重绑、sum/product 及规划期间额外执行 gate。CLI 和 MCP 各自的 32 项列表控制、138 项圆函数、57 项来源参考全部通过。完整 job 日志、逐条失败和产物 SHA 见同目录 Evidence/RadianPropagation-Cloud020-6669c7c.*。这些是 020 产品源码的结果，不是 fc338518 的结果。
+
+保留原 8 个回归方法的全部断言，追加的 4 个方法也不改期望；本次 focused Linux workflow 还纳入 cloud 的 RadianCollectionSourceTests。当前提交只完成源码整合和回归保存，新增运行结果尚未产生。没有执行 macOS 或原生 UI 验收，完整范围仍待验收。跨工作区定义、ans 和动作持久化的来源传播继续单独处理。

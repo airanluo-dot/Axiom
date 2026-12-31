@@ -356,6 +356,12 @@
           "sourceFingerprint": "7a65f1eff1c07c8a229488d3799dbb96c4f64750f92475a017ab14266d22635e",
           "record": "Docs/Evidence/Cloud-SelectedRadians.json",
           "scope": "Call results, scalar conditions, lazy and nested lists, unmodified binary64 controls and exact large offsets through both machine interfaces."
+        },
+        {
+          "build": 64,
+          "sourceFingerprint": "e1db7185a383ac3cb7b5f5437e90469d48c8285fc50b65555d8d25e4712697e3",
+          "record": "Docs/Evidence/Cloud-ExecutedAngles.json",
+          "scope": "Executed radian/collection source checks and per-sample native callback counts. Includes numeric inputs identical to a symbolic projection."
         }
       ]
     },
@@ -405,6 +411,12 @@
           "sourceFingerprint": "7a65f1eff1c07c8a229488d3799dbb96c4f64750f92475a017ab14266d22635e",
           "record": "Docs/Evidence/Cloud-SelectedRadians.json",
           "scope": "Call results, scalar conditions, lazy and nested lists, unmodified binary64 controls and exact large offsets through both machine interfaces."
+        },
+        {
+          "build": 64,
+          "sourceFingerprint": "e1db7185a383ac3cb7b5f5437e90469d48c8285fc50b65555d8d25e4712697e3",
+          "record": "Docs/Evidence/Cloud-ExecutedAngles.json",
+          "scope": "Executed radian/collection source checks and per-sample native callback counts. Includes numeric inputs identical to a symbolic projection."
         }
       ]
     },
@@ -472,6 +484,12 @@
           "sourceFingerprint": "7a65f1eff1c07c8a229488d3799dbb96c4f64750f92475a017ab14266d22635e",
           "record": "Docs/Evidence/Cloud-SelectedRadians.json",
           "scope": "Call results, scalar conditions, lazy and nested lists, unmodified binary64 controls and exact large offsets through both machine interfaces."
+        },
+        {
+          "build": 64,
+          "sourceFingerprint": "e1db7185a383ac3cb7b5f5437e90469d48c8285fc50b65555d8d25e4712697e3",
+          "record": "Docs/Evidence/Cloud-ExecutedAngles.json",
+          "scope": "Executed radian/collection source checks and per-sample native callback counts. Includes numeric inputs identical to a symbolic projection."
         }
       ]
     },
@@ -582,6 +600,12 @@
           "sourceFingerprint": "7a65f1eff1c07c8a229488d3799dbb96c4f64750f92475a017ab14266d22635e",
           "record": "Docs/Evidence/Cloud-SelectedRadians.json",
           "scope": "Call results, scalar conditions, lazy and nested lists, unmodified binary64 controls and exact large offsets through both machine interfaces."
+        },
+        {
+          "build": 64,
+          "sourceFingerprint": "e1db7185a383ac3cb7b5f5437e90469d48c8285fc50b65555d8d25e4712697e3",
+          "record": "Docs/Evidence/Cloud-ExecutedAngles.json",
+          "scope": "Executed radian/collection source checks and per-sample native callback counts. Includes numeric inputs identical to a symbolic projection."
         }
       ]
     },
@@ -634,6 +658,12 @@
           "sourceFingerprint": "7a65f1eff1c07c8a229488d3799dbb96c4f64750f92475a017ab14266d22635e",
           "record": "Docs/Evidence/Cloud-SelectedRadians.json",
           "scope": "Call results, scalar conditions, lazy and nested lists, unmodified binary64 controls and exact large offsets through both machine interfaces."
+        },
+        {
+          "build": 64,
+          "sourceFingerprint": "e1db7185a383ac3cb7b5f5437e90469d48c8285fc50b65555d8d25e4712697e3",
+          "record": "Docs/Evidence/Cloud-ExecutedAngles.json",
+          "scope": "Executed radian/collection source checks and per-sample native callback counts. Includes numeric inputs identical to a symbolic projection."
         }
       ]
     },
@@ -2073,9 +2103,16 @@
       "module": "AxiomNumerics",
       "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
       "implementation": "partial",
-      "automatedVerification": "not_run",
+      "automatedVerification": "partial_pass",
       "acceptance": "pending",
-      "evidence": []
+      "evidence": [
+        {
+          "build": 64,
+          "sourceFingerprint": "9fcc23416cce0d5bf2b8d0fba01682a158bc6d0d715aee8206ee49cf00675507",
+          "record": "Docs/Evidence/Cloud-DiscreteNormalization.json",
+          "scope": "Finite-support normalization and exact binary64 weights. Full rational source inputs need additional work."
+        }
+      ]
     },
     {
       "id": "DIST-009",
@@ -2092,6 +2129,12 @@
           "referenceResults": "Docs/Evidence/Build57-ReferenceResults.json",
           "previousCIResults": "Docs/Evidence/Build56-CIResults.json",
           "scope": "Normal,Student,exponential,gamma,F density scale-loss references pass70/70 per CLI/MCP versus Build55 44/70. Independent1000/1200-digit inputs/expectations are fixed; nonzero and true-zero conditions are retained. Not complete PDF coverage."
+        },
+        {
+          "build": 64,
+          "sourceFingerprint": "9fcc23416cce0d5bf2b8d0fba01682a158bc6d0d715aee8206ee49cf00675507",
+          "record": "Docs/Evidence/Cloud-DiscreteNormalization.json",
+          "scope": "Mass on repeated coordinates and rounded PDF versus support PMF."
         }
       ]
     },
@@ -2121,6 +2164,12 @@
           "sourceFingerprint": "5178caa81acdbe048f18f6b413f5d66d230c90b0ffba4545cd308b3e07ace722",
           "record": "Docs/Evidence/Cloud-Parallel63.json",
           "scope": "Merged the 96335ec candidate with the matrix entry and spatial changes. Selection now rejects missing or inconsistent model provenance and mismatched pen IDs, while manual corrections retain the original observation. Verified long exact normal bounds, archived recognition, matrix input and spatial results. 49 XCTest and 14 Swift Testing passed. Both helpers passed 35 interval, 50 normal tail, 45 matrix input and 99 spatial cases."
+        },
+        {
+          "build": 64,
+          "sourceFingerprint": "9fcc23416cce0d5bf2b8d0fba01682a158bc6d0d715aee8206ee49cf00675507",
+          "record": "Docs/Evidence/Cloud-DiscreteNormalization.json",
+          "scope": "CDF and survival probabilities use the original weights."
         }
       ]
     },
@@ -2150,6 +2199,12 @@
           "sourceFingerprint": "8c9c04f3ee8917ccde3917e04f5b150d75f88477c15c5c28ead7504a720973e7",
           "record": "Docs/Evidence/Cloud-InferenceQuantiles.json",
           "scope": "82 structured and formula inverse CDF cases passed in CLI and MCP. See the methods and precision limits."
+        },
+        {
+          "build": 64,
+          "sourceFingerprint": "9fcc23416cce0d5bf2b8d0fba01682a158bc6d0d715aee8206ee49cf00675507",
+          "record": "Docs/Evidence/Cloud-DiscreteNormalization.json",
+          "scope": "Exact probability comparisons at finite support jumps."
         }
       ]
     },
@@ -2166,6 +2221,12 @@
           "record": "Docs/Verification-2026-12-31.md",
           "build": 41,
           "scope": "Selected local Swift/actual executable/native ABI regressions passed; macOS and complete feature acceptance are not established."
+        },
+        {
+          "build": 64,
+          "sourceFingerprint": "9fcc23416cce0d5bf2b8d0fba01682a158bc6d0d715aee8206ee49cf00675507",
+          "record": "Docs/Evidence/Cloud-DiscreteNormalization.json",
+          "scope": "Seeded fixed-stream sampling, repeated and zero weights."
         }
       ]
     },
@@ -2539,6 +2600,12 @@
           "sourceFingerprint": "4c4ce14d224076e068dfaff1c801460382b3db3cde3e185c5d1c18adb3c453dc",
           "record": "Docs/Evidence/Cloud-CollectionShapes.json",
           "scope": "Fixed collection axes in list-controlled plots. Both interfaces passed 19/19 new graph checks, previously 0/19, with all original 32 lazy controls, 7 conditional shapes and 6 nested shapes unchanged. 72 targeted XCTest methods passed. Bounded unique results and literal piecewise frequencies now expose gaps where a component is absent."
+        },
+        {
+          "build": 64,
+          "sourceFingerprint": "e1db7185a383ac3cb7b5f5437e90469d48c8285fc50b65555d8d25e4712697e3",
+          "record": "Docs/Evidence/Cloud-ExecutedAngles.json",
+          "scope": "Executed radian/collection source checks and per-sample native callback counts. Includes numeric inputs identical to a symbolic projection."
         }
       ]
     },
@@ -7264,9 +7331,16 @@
       "module": "AxiomAutomation",
       "source": "Docs/ProductRequirements.md",
       "implementation": "partial",
-      "automatedVerification": "not_run",
+      "automatedVerification": "partial_pass",
       "acceptance": "pending",
-      "evidence": []
+      "evidence": [
+        {
+          "build": 64,
+          "sourceFingerprint": "9fcc23416cce0d5bf2b8d0fba01682a158bc6d0d715aee8206ee49cf00675507",
+          "record": "Docs/Evidence/Cloud-DiscreteNormalization.json",
+          "scope": "Four single-operation sampling batches, plus four rejections for invalid batch envelopes."
+        }
+      ]
     },
     {
       "id": "AGENT-016",
@@ -7643,19 +7717,19 @@
     "branch": "codex/cloud-computation-20261231",
     "restoredCommit": "1d0745ae81c70933db1561661dfa92bdc8ed5745",
     "continuation": "Docs/DevelopmentProgress.md",
-    "validation": "The ordinary evaluator, delayed lists and planned components now preserve the angle returned by an actual call or selected branch. The original four 5762528 regressions first failed locally and now pass. Each helper improved from 21/57 to 57/57 on symbolic, numeric, list and large-offset probes. All 89 focused XCTest, one Swift Testing, 138 original radian and 32 plus 19 list checks passed.",
+    "validation": "Integrated 0c9f5cf. The numerical discrete distribution now keeps exact binary64 weights through normalization, jump comparisons, moments and samples. The original 46 cases passed. Four later sampling requests used an invalid operations field. Preserved their failed transcripts and added rejection controls. The corrected requests retain the same sampling inputs and targets. CLI and MCP passed 54/54 each, and Linux passed 61 focused XCTest plus the distribution, inference and descriptive regressions.",
     "verificationRecord": "Docs/OfflineContinuation-2026-12-31.md",
     "previousImplementationCommit": "1e97c96009098713cdb685c8a74220401dfb4e3d",
-    "implementationParent": "aa4305a717642c81d3d5b98f5d42832560b51459",
+    "implementationParent": "fc338518f926880131d7f7c99f058b691a8e70c4",
     "previousReferenceResults": "Docs/Evidence/Build60-ReferenceResults.json",
     "previousCI": "https://github.com/airanluo-dot/Axiom/actions/runs/52914142268",
     "previousCIResults": "Docs/Evidence/Cloud-build64-Results.json",
     "ciStatus": "This local source has no Mac or physical acceptance yet. Read the latest source-specific links in Docs/DevelopmentProgress.md.",
-    "sourceFingerprint": "7a65f1eff1c07c8a229488d3799dbb96c4f64750f92475a017ab14266d22635e",
+    "sourceFingerprint": "9fcc23416cce0d5bf2b8d0fba01682a158bc6d0d715aee8206ee49cf00675507",
     "previousNativeCIResults": "Docs/Evidence/Cloud-PR2-bb99ec8.json",
     "lastCompleteSharedSourceFingerprint": "3c3be67526a7afe257021f790b0a1daadfc85eea998a93c502ce55f39af0476d",
     "lastCompleteSharedReferenceResults": "Docs/Evidence/Cloud-build64-Results.json",
-    "moduleReferenceResults": "Docs/Evidence/Cloud-SelectedRadians.json",
+    "moduleReferenceResults": "Docs/Evidence/Cloud-DiscreteNormalization.json",
     "conicReferenceResults": "Docs/Evidence/Build60-Conic-Results.json",
     "normalReferenceResults": "Docs/Evidence/Build60-Normal-Results.json",
     "mergedSource": "96335ec31ce591e10ecea9202fe3fff6de7fe828",

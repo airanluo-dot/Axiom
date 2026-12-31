@@ -1,0 +1,116 @@
+{
+  "schemaVersion": 1,
+  "recordedUTC": "2026-12-31T07:22:11.070561+00:00",
+  "version": {
+    "major": 0,
+    "minor": 1,
+    "patch": 0,
+    "prerelease": [
+      "beta",
+      "1"
+    ],
+    "build": 64,
+    "product": "Axiom",
+    "marketing": "0.1.0",
+    "semver": "0.1.0-beta.1",
+    "tag": "v0.1.0-beta.1",
+    "title": "Axiom 0.1.0 Beta 1",
+    "channel": "beta"
+  },
+  "branch": "codex/cloud-computation-20261231",
+  "parentCommit": "fc338518f926880131d7f7c99f058b691a8e70c4",
+  "sourceFingerprint": "9fcc23416cce0d5bf2b8d0fba01682a158bc6d0d715aee8206ee49cf00675507",
+  "platform": "Linux x86_64",
+  "swift": "Swift version 6.2 (swift-6.2-RELEASE)\nTarget: x86_64-unknown-linux-gnu",
+  "commands": [
+    "swift test --parallel --filter 'DiscreteMeasure|DiscreteDistribution|DistributionTail|DistributionMoment|StatisticalValue|Seeded|Simulation|DistributionOperation|Random|InferenceQuantile|Probability' --xunit-output artifacts/discrete-binary.xml",
+    "swift build --product axiom",
+    "swift build --product axiom-mcp",
+    "python3 script/test_discrete_distribution_reference.py",
+    "python3 script/test_distribution_moments_reference.py",
+    "python3 script/test_distribution_density_reference.py",
+    "python3 script/test_inference_reference.py",
+    "python3 script/test_inference_quantile_reference.py",
+    "python3 script/test_descriptive_reference.py"
+  ],
+  "summary": "Integrated 0c9f5cf. The numerical discrete distribution now keeps exact binary64 weights through normalization, jump comparisons, moments and samples. The original 46 cases passed. Four later sampling requests used an invalid operations field. Preserved their failed transcripts and added rejection controls. The corrected requests retain the same sampling inputs and targets. CLI and MCP passed 54/54 each, and Linux passed 61 focused XCTest plus the distribution, inference and descriptive regressions.",
+  "details": {
+    "originalNegative": "Docs/Evidence/DiscreteDistribution-Build64-Before.zip",
+    "mergedParent": "0c9f5cf263127e4810678f19b0789068f7fcd2da",
+    "originalAutomated": 46,
+    "additionalSampling": 4,
+    "invalidEnvelopeControls": 4
+  },
+  "nativeUIExecuted": false,
+  "releaseAcceptance": "pending",
+  "requirements": {
+    "DIST-008": "Finite-support normalization and exact binary64 weights. Full rational source inputs need additional work.",
+    "DIST-009": "Mass on repeated coordinates and rounded PDF versus support PMF.",
+    "DIST-010": "CDF and survival probabilities use the original weights.",
+    "DIST-011": "Exact probability comparisons at finite support jumps.",
+    "DIST-012": "Seeded fixed-stream sampling, repeated and zero weights.",
+    "AGENT-015": "Four single-operation sampling batches, plus four rejections for invalid batch envelopes."
+  },
+  "files": [
+    {
+      "path": "artifacts/discrete-distribution/ReferenceResults.json",
+      "bytes": 144485,
+      "sha256": "2e18dddfa166be542b554086a8fd248fb776e2ecc95b43526ea06c028730329f"
+    },
+    {
+      "path": "artifacts/distribution-density/ReferenceResults.json",
+      "bytes": 119260,
+      "sha256": "5675a44ada5f253088caebd0a212a118f3b6dace8938fbf9b46ad2e918de5ecc"
+    },
+    {
+      "path": "artifacts/inference/ReferenceResults.json",
+      "bytes": 649737,
+      "sha256": "bd45df009dd0fe070b23fd62f1a0ac32d2f5c76504d7416733935ecbd0371cc0"
+    },
+    {
+      "path": "artifacts/inference-quantiles/ReferenceResults.json",
+      "bytes": 102432,
+      "sha256": "e4a4149855bdbf81772e97cadc29ab5b79345ee7b1bf2af0f626a6568b4c7537"
+    },
+    {
+      "path": "artifacts/descriptive/ReferenceResults.json",
+      "bytes": 240130,
+      "sha256": "d9d50279e6c5f7078060fb6c89d25f8c92b08b28f98bfd634544f4c030c8a00c"
+    },
+    {
+      "path": "artifacts/distribution-moments/MomentReferenceResults.json",
+      "bytes": 45034,
+      "sha256": "1f20dace2579e37429f038fc1152393cbc91bd7c800987392ddd4abb0d603cb3"
+    },
+    {
+      "path": "artifacts/discrete-binary.xml",
+      "bytes": 10027,
+      "sha256": "259410656782305d6587953bbcf64809d1bdba4fde5a12f7af1208dd8c75840f"
+    },
+    {
+      "path": "logs/discrete-binary-first.log",
+      "bytes": 7533,
+      "sha256": "e0f5eedd6ef11756641722c2d91c3b9c4ed724a8484e0e3f36f0b9b2876eb000"
+    },
+    {
+      "path": "logs/discrete-0c9-baseline50.json",
+      "bytes": 132113,
+      "sha256": "d47441e7e628337367e56a30f90f8e4ad77e7ce62f1d21845cf1f33586cacdc6"
+    },
+    {
+      "path": "logs/discrete-0c9-original-inputs.json",
+      "bytes": 27388,
+      "sha256": "4bc9392943109e8293d6e9af2d386243909e0fa2b10f536a7f397cfea942c19c"
+    },
+    {
+      "path": "logs/discrete-0c9-original-checker.py",
+      "bytes": 3756,
+      "sha256": "55f9ea60697b72b3dacce58f03ed5d98ba89f4eb9c72147a344e3a46766f0962"
+    }
+  ],
+  "archive": {
+    "path": "Docs/Evidence/Cloud-DiscreteNormalization.zip",
+    "sha256": "80eb2a3c4cfb6e7c5711c268a1aae24f0c1925dcb38944017444f9903c20c5f2",
+    "bytes": 144707
+  }
+}

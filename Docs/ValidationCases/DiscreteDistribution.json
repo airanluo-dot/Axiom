@@ -1,0 +1,1327 @@
+{
+  "schemaVersion": 1,
+  "requirement": "DIST-008",
+  "sourceBase": "d5449b742acfb1978ccf52115c8a36a862aa8496",
+  "contractSources": [
+    "https://help.desmos.com/hc/en-us/articles/360022401451-Probability-Distributions",
+    "https://help.desmos.com/hc/en-us/articles/25261997911181-Random"
+  ],
+  "reference": "Fixed elementary probability identities and exact rational threshold inequalities; not observed Desmos outputs. Python Fraction independently performs final scalar rounding.",
+  "cases": [
+    {
+      "id": "equal-weights-default",
+      "request": {
+        "operation": "distribution",
+        "arguments": {
+          "name": "discretedist",
+          "op": "pmf",
+          "values": [
+            0,
+            1
+          ],
+          "x": 0
+        }
+      },
+      "numericScalar": true,
+      "expected": {
+        "rational": "1/2"
+      },
+      "basis": "Each list entry has equal probability."
+    },
+    {
+      "id": "custom-weights-normalized",
+      "request": {
+        "operation": "distribution",
+        "arguments": {
+          "name": "discretedist",
+          "op": "cdf",
+          "values": [
+            0,
+            1
+          ],
+          "x": 0,
+          "weights": [
+            2,
+            6
+          ]
+        }
+      },
+      "numericScalar": true,
+      "expected": {
+        "rational": "1/4"
+      },
+      "basis": "2/(2+6)."
+    },
+    {
+      "id": "duplicate-support-sums-mass",
+      "request": {
+        "operation": "distribution",
+        "arguments": {
+          "name": "discretedist",
+          "op": "pmf",
+          "values": [
+            2,
+            2,
+            5
+          ],
+          "x": 2,
+          "weights": [
+            1,
+            3,
+            4
+          ]
+        }
+      },
+      "numericScalar": true,
+      "expected": {
+        "rational": "1/2"
+      },
+      "basis": "Repeated support points receive summed mass: (1+3)/(1+3+4)."
+    },
+    {
+      "id": "unsorted-support-cdf",
+      "request": {
+        "operation": "distribution",
+        "arguments": {
+          "name": "discretedist",
+          "op": "cdf",
+          "values": [
+            4,
+            -2,
+            1
+          ],
+          "x": 1,
+          "weights": [
+            1,
+            1,
+            2
+          ]
+        }
+      },
+      "numericScalar": true,
+      "expected": {
+        "rational": "3/4"
+      },
+      "basis": "Single-bound CDF is P(X<=x), independent of input order."
+    },
+    {
+      "id": "rounded-pdf-preserved",
+      "request": {
+        "operation": "distribution",
+        "arguments": {
+          "name": "discretedist",
+          "op": "pdf",
+          "values": [
+            0,
+            2
+          ],
+          "x": 1.6,
+          "weights": [
+            1,
+            3
+          ]
+        }
+      },
+      "numericScalar": true,
+      "expected": {
+        "rational": "3/4"
+      },
+      "basis": "Public PDF rounds the input to its nearest integer."
+    },
+    {
+      "id": "fractional-pmf-preserved",
+      "request": {
+        "operation": "distribution",
+        "arguments": {
+          "name": "discretedist",
+          "op": "pmf",
+          "values": [
+            0.25,
+            1.5
+          ],
+          "x": 1.5,
+          "weights": [
+            1,
+            3
+          ]
+        }
+      },
+      "numericScalar": true,
+      "expected": {
+        "rational": "3/4"
+      },
+      "basis": "PMF evaluates the actual noninteger support point."
+    },
+    {
+      "id": "fractional-rounded-pdf-preserved",
+      "request": {
+        "operation": "distribution",
+        "arguments": {
+          "name": "discretedist",
+          "op": "pdf",
+          "values": [
+            0.25,
+            1.5
+          ],
+          "x": 1.5,
+          "weights": [
+            1,
+            3
+          ]
+        }
+      },
+      "numericScalar": true,
+      "expected": {
+        "rational": "0"
+      },
+      "basis": "Existing PDF rounding convention remains distinct from PMF."
+    },
+    {
+      "id": "closed-singleton-interval",
+      "request": {
+        "operation": "distribution",
+        "arguments": {
+          "name": "discretedist",
+          "op": "probability",
+          "values": [
+            0,
+            1
+          ],
+          "lower": 0,
+          "upper": 0,
+          "weights": [
+            1,
+            3
+          ]
+        }
+      },
+      "numericScalar": true,
+      "expected": {
+        "rational": "1/4"
+      },
+      "basis": "Project's existing interval CDF includes both endpoints."
+    },
+    {
+      "id": "closed-multiple-point-interval",
+      "request": {
+        "operation": "distribution",
+        "arguments": {
+          "name": "discretedist",
+          "op": "probability",
+          "values": [
+            -2,
+            1,
+            4
+          ],
+          "lower": -2,
+          "upper": 1,
+          "weights": [
+            1,
+            2,
+            1
+          ]
+        }
+      },
+      "numericScalar": true,
+      "expected": {
+        "rational": "3/4"
+      },
+      "basis": "Project's inclusive interval contract."
+    },
+    {
+      "id": "cdf-below-support",
+      "request": {
+        "operation": "distribution",
+        "arguments": {
+          "name": "discretedist",
+          "op": "cdf",
+          "values": [
+            0,
+            1
+          ],
+          "x": -1,
+          "weights": [
+            1,
+            3
+          ]
+        }
+      },
+      "numericScalar": true,
+      "expected": {
+        "rational": "0"
+      },
+      "basis": "No mass lies at or below -1."
+    },
+    {
+      "id": "cdf-above-support",
+      "request": {
+        "operation": "distribution",
+        "arguments": {
+          "name": "discretedist",
+          "op": "cdf",
+          "values": [
+            0,
+            1
+          ],
+          "x": 2,
+          "weights": [
+            1,
+            3
+          ]
+        }
+      },
+      "numericScalar": true,
+      "expected": {
+        "rational": "1"
+      },
+      "basis": "All mass lies at or below 2."
+    },
+    {
+      "id": "quantile-at-atom",
+      "request": {
+        "operation": "distribution",
+        "arguments": {
+          "name": "discretedist",
+          "op": "quantile",
+          "values": [
+            0,
+            1
+          ],
+          "p": 0.25,
+          "weights": [
+            1,
+            3
+          ]
+        }
+      },
+      "numericScalar": true,
+      "expected": {
+        "rational": "0"
+      },
+      "basis": "Lower support quantile chooses the first point with cumulative mass >= p."
+    },
+    {
+      "id": "quantile-after-atom",
+      "request": {
+        "operation": "distribution",
+        "arguments": {
+          "name": "discretedist",
+          "op": "quantile",
+          "values": [
+            0,
+            1
+          ],
+          "p": 0.25000000000000006,
+          "weights": [
+            1,
+            3
+          ]
+        }
+      },
+      "numericScalar": true,
+      "expected": {
+        "rational": "1"
+      },
+      "basis": "The next representable probability is strictly above 1/4."
+    },
+    {
+      "id": "zero-weight-minimum-excluded",
+      "request": {
+        "operation": "distribution",
+        "arguments": {
+          "name": "discretedist",
+          "op": "quantile",
+          "values": [
+            -9,
+            0,
+            1,
+            9
+          ],
+          "p": 0,
+          "weights": [
+            0,
+            1,
+            3,
+            0
+          ]
+        }
+      },
+      "numericScalar": true,
+      "expected": {
+        "rational": "0"
+      },
+      "basis": "Project's p=0 endpoint extension is the minimum positive-mass support."
+    },
+    {
+      "id": "zero-weight-maximum-excluded",
+      "request": {
+        "operation": "distribution",
+        "arguments": {
+          "name": "discretedist",
+          "op": "quantile",
+          "values": [
+            -9,
+            0,
+            1,
+            9
+          ],
+          "p": 1,
+          "weights": [
+            0,
+            1,
+            3,
+            0
+          ]
+        }
+      },
+      "numericScalar": true,
+      "expected": {
+        "rational": "1"
+      },
+      "basis": "Zero-weight entries are outside the probability support."
+    },
+    {
+      "id": "finite-weights-overflow-total",
+      "request": {
+        "operation": "distribution",
+        "arguments": {
+          "name": "discretedist",
+          "op": "cdf",
+          "values": [
+            0,
+            1
+          ],
+          "x": 0,
+          "weights": [
+            1e+308,
+            1e+308
+          ]
+        }
+      },
+      "numericScalar": true,
+      "expected": {
+        "rational": "1/2"
+      },
+      "basis": "Two finite equal weights normalize to 1/2 even when a binary64 sum overflows."
+    },
+    {
+      "id": "overflow-total-quantile",
+      "request": {
+        "operation": "distribution",
+        "arguments": {
+          "name": "discretedist",
+          "op": "quantile",
+          "values": [
+            0,
+            1
+          ],
+          "p": 0.75,
+          "weights": [
+            1e+308,
+            1e+308
+          ]
+        }
+      },
+      "numericScalar": true,
+      "expected": {
+        "rational": "1"
+      },
+      "basis": "Exact normalized threshold is above the first half."
+    },
+    {
+      "id": "rounded-total-crosses-middle",
+      "request": {
+        "operation": "distribution",
+        "arguments": {
+          "name": "discretedist",
+          "op": "quantile",
+          "values": [
+            0,
+            1,
+            2
+          ],
+          "p": 0.5,
+          "weights": [
+            9007199254740992,
+            1,
+            9007199254740992
+          ]
+        }
+      },
+      "numericScalar": true,
+      "expected": {
+        "rational": "1"
+      },
+      "basis": "Half of 2^54+1 is 2^53+1/2; the first atom has only 2^53."
+    },
+    {
+      "id": "rounded-total-loses-last-atom",
+      "request": {
+        "operation": "distribution",
+        "arguments": {
+          "name": "discretedist",
+          "op": "quantile",
+          "values": [
+            0,
+            1
+          ],
+          "p": 1,
+          "weights": [
+            9007199254740992,
+            1
+          ]
+        }
+      },
+      "numericScalar": true,
+      "expected": {
+        "rational": "1"
+      },
+      "basis": "The final positive mass must remain part of the p=1 endpoint."
+    },
+    {
+      "id": "mass-keeps-two-small-weights",
+      "request": {
+        "operation": "distribution",
+        "arguments": {
+          "name": "discretedist",
+          "op": "pmf",
+          "values": [
+            0,
+            1,
+            2
+          ],
+          "x": 0,
+          "weights": [
+            9007199254740992,
+            1,
+            1
+          ]
+        }
+      },
+      "numericScalar": true,
+      "expected": {
+        "rational": "9007199254740992/9007199254740994"
+      },
+      "basis": "Normalize only after summing the exact original binary64 weights."
+    },
+    {
+      "id": "cdf-keeps-two-small-weights",
+      "request": {
+        "operation": "distribution",
+        "arguments": {
+          "name": "discretedist",
+          "op": "cdf",
+          "values": [
+            0,
+            1,
+            2
+          ],
+          "x": 0,
+          "weights": [
+            9007199254740992,
+            1,
+            1
+          ]
+        }
+      },
+      "numericScalar": true,
+      "expected": {
+        "rational": "9007199254740992/9007199254740994"
+      },
+      "basis": "The first cumulative mass uses the exact total 2^53+2."
+    },
+    {
+      "id": "interval-keeps-small-weights",
+      "request": {
+        "operation": "distribution",
+        "arguments": {
+          "name": "discretedist",
+          "op": "probability",
+          "values": [
+            0,
+            1,
+            2
+          ],
+          "lower": 1,
+          "upper": 2,
+          "weights": [
+            9007199254740992,
+            1,
+            1
+          ]
+        }
+      },
+      "numericScalar": true,
+      "expected": {
+        "rational": "2/9007199254740994"
+      },
+      "basis": "The two small masses are summed before one final projection."
+    },
+    {
+      "id": "subnormal-equal-weights",
+      "request": {
+        "operation": "distribution",
+        "arguments": {
+          "name": "discretedist",
+          "op": "pmf",
+          "values": [
+            0,
+            1
+          ],
+          "x": 0,
+          "weights": [
+            5e-324,
+            5e-324
+          ]
+        }
+      },
+      "numericScalar": true,
+      "expected": {
+        "rational": "1/2"
+      },
+      "basis": "Equal smallest-subnormal weights still have an exact 1:1 ratio."
+    },
+    {
+      "id": "invalid-all-zero-weights",
+      "request": {
+        "operation": "distribution",
+        "arguments": {
+          "name": "discretedist",
+          "op": "cdf",
+          "values": [
+            0,
+            1
+          ],
+          "x": 0,
+          "weights": [
+            0,
+            0
+          ]
+        }
+      },
+      "numericScalar": true,
+      "expected": {
+        "error": "operation_error"
+      },
+      "basis": "A probability measure needs positive total mass."
+    },
+    {
+      "id": "invalid-negative-weight",
+      "request": {
+        "operation": "distribution",
+        "arguments": {
+          "name": "discretedist",
+          "op": "cdf",
+          "values": [
+            0,
+            1
+          ],
+          "x": 0,
+          "weights": [
+            1,
+            -1
+          ]
+        }
+      },
+      "numericScalar": true,
+      "expected": {
+        "error": "operation_error"
+      },
+      "basis": "Negative weights are invalid."
+    },
+    {
+      "id": "invalid-mismatched-weights",
+      "request": {
+        "operation": "distribution",
+        "arguments": {
+          "name": "discretedist",
+          "op": "cdf",
+          "values": [
+            0,
+            1
+          ],
+          "x": 0,
+          "weights": [
+            1
+          ]
+        }
+      },
+      "numericScalar": true,
+      "expected": {
+        "error": "operation_error"
+      },
+      "basis": "Each value needs its corresponding weight."
+    },
+    {
+      "id": "invalid-empty-support",
+      "request": {
+        "operation": "distribution",
+        "arguments": {
+          "name": "discretedist",
+          "op": "cdf",
+          "values": [],
+          "x": 0,
+          "weights": []
+        }
+      },
+      "numericScalar": true,
+      "expected": {
+        "error": "operation_error"
+      },
+      "basis": "The distribution constructor requires nonempty support data."
+    },
+    {
+      "id": "invalid-quantile-below-zero",
+      "request": {
+        "operation": "distribution",
+        "arguments": {
+          "name": "discretedist",
+          "op": "quantile",
+          "values": [
+            0,
+            1
+          ],
+          "p": -0.1,
+          "weights": [
+            1,
+            3
+          ]
+        }
+      },
+      "numericScalar": true,
+      "expected": {
+        "error": "operation_error"
+      },
+      "basis": "Quantile probability lies in [0,1]."
+    },
+    {
+      "id": "invalid-quantile-above-one",
+      "request": {
+        "operation": "distribution",
+        "arguments": {
+          "name": "discretedist",
+          "op": "quantile",
+          "values": [
+            0,
+            1
+          ],
+          "p": 1.1,
+          "weights": [
+            1,
+            3
+          ]
+        }
+      },
+      "numericScalar": true,
+      "expected": {
+        "error": "operation_error"
+      },
+      "basis": "Quantile probability lies in [0,1]."
+    },
+    {
+      "id": "expression-equal-weights",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "discretedist([0,1]).cdf(0)"
+        }
+      },
+      "numericScalar": false,
+      "expected": {
+        "rational": "1/2"
+      },
+      "basis": "Expression and structured operation share the numerical distribution."
+    },
+    {
+      "id": "expression-list-binding",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "with(discretedist(L,[1,2,1]).cdf(2),L,[1,2,3])"
+        }
+      },
+      "numericScalar": false,
+      "expected": {
+        "rational": "3/4"
+      },
+      "basis": "A list-valued local binding is a constructor data source."
+    },
+    {
+      "id": "expression-list-arithmetic",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "discretedist([1,2,3]^2).cdf(4)"
+        }
+      },
+      "numericScalar": false,
+      "expected": {
+        "rational": "2/3"
+      },
+      "basis": "Constructor consumes the evaluated list from elementwise arithmetic."
+    },
+    {
+      "id": "expression-duplicate-equal-weights",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "discretedist([2,2,5]).pmf(2)"
+        }
+      },
+      "numericScalar": false,
+      "expected": {
+        "rational": "2/3"
+      },
+      "basis": "Repeated list entries retain their individual equal weights."
+    },
+    {
+      "id": "expression-overflow-total",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "discretedist([0,1],[1e308,1e308]).cdf(0)"
+        }
+      },
+      "numericScalar": false,
+      "expected": {
+        "rational": "1/2"
+      },
+      "basis": "Typed constructor must retain finite weights without rejecting their sum."
+    },
+    {
+      "id": "expression-middle-threshold",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "discretedist([0,1,2],[2^53,1,2^53]).inversecdf(1/2)"
+        }
+      },
+      "numericScalar": false,
+      "expected": {
+        "rational": "1"
+      },
+      "basis": "Exact rational half must not cross a rounded cumulative threshold."
+    },
+    {
+      "id": "expression-last-positive-atom",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "discretedist([0,1],[2^53,1]).inversecdf(1)"
+        }
+      },
+      "numericScalar": false,
+      "expected": {
+        "rational": "1"
+      },
+      "basis": "Exact p=1 reaches the maximum positive-mass support."
+    },
+    {
+      "id": "expression-exact-probability-after-jump",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "discretedist([0,1],[1,2]).inversecdf(1/3+1/10^30)"
+        }
+      },
+      "numericScalar": false,
+      "expected": {
+        "rational": "1"
+      },
+      "basis": "An exact probability strictly above the first jump must remain above it."
+    },
+    {
+      "id": "expression-random-singleton",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "discretedist([7]).random()"
+        }
+      },
+      "numericScalar": false,
+      "expected": {
+        "rational": "7"
+      },
+      "basis": "A one-point distribution yields its only support point."
+    },
+    {
+      "id": "expression-random-empty-count",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "discretedist([7]).random(0)"
+        }
+      },
+      "numericScalar": false,
+      "expected": {
+        "samples": [],
+        "count": 0
+      },
+      "basis": "A zero sample count returns an empty list."
+    },
+    {
+      "id": "expression-random-zero-weight",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "discretedist([5,9],[0,1]).random(12)"
+        }
+      },
+      "numericScalar": false,
+      "expected": {
+        "samples": [
+          9
+        ],
+        "count": 12
+      },
+      "basis": "A zero-weight support entry can never be selected."
+    },
+    {
+      "id": "expression-random-overflow-total",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "discretedist([0,1],[1e308,1e308]).random(32)",
+          "randomSeed": "314159"
+        }
+      },
+      "numericScalar": false,
+      "expected": {
+        "samples": [
+          0,
+          1
+        ],
+        "count": 32
+      },
+      "basis": "Finite equal weights must permit sampling without a total overflow."
+    },
+    {
+      "id": "expression-random-weighted-support",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "discretedist([2,2,5],[1,3,4]).random(32)",
+          "randomSeed": "271828"
+        }
+      },
+      "numericScalar": false,
+      "expected": {
+        "samples": [
+          2,
+          5
+        ],
+        "count": 32
+      },
+      "basis": "Each emitted sample lies in positive-mass support; CLI/MCP raw replies must agree."
+    },
+    {
+      "id": "expression-invalid-empty",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "discretedist([],[])"
+        }
+      },
+      "numericScalar": false,
+      "expected": {
+        "error": "domain_error"
+      },
+      "basis": "Typed distribution construction rejects an empty source."
+    },
+    {
+      "id": "expression-invalid-all-zero",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "discretedist([0,1],[0,0])"
+        }
+      },
+      "numericScalar": false,
+      "expected": {
+        "error": "domain_error"
+      },
+      "basis": "Typed distribution construction rejects all-zero weights."
+    },
+    {
+      "id": "expression-mean-cancellation",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "discretedist([-1e308,1e308],[1,1]).mean"
+        }
+      },
+      "numericScalar": false,
+      "expected": {
+        "rational": "0"
+      },
+      "basis": "Symmetric weighted values have exact zero mean."
+    },
+    {
+      "id": "expression-standard-deviation-retains-range",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "discretedist([-1e308,1e308],[1,1]).stdev"
+        }
+      },
+      "numericScalar": false,
+      "expected": {
+        "binary64": "1e308"
+      },
+      "basis": "The exact population standard deviation is the supplied positive endpoint, although variance is outside binary64."
+    },
+    {
+      "id": "structured-sampling-fixed-seed",
+      "request": {
+        "operation": "batch",
+        "arguments": {
+          "requests": [
+            {
+              "operation": "distribution",
+              "arguments": {
+                "name": "discretedist",
+                "op": "sample",
+                "values": [
+                  0,
+                  1
+                ],
+                "count": 16,
+                "randomSeed": "0",
+                "weights": [
+                  1,
+                  3
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "numericScalar": false,
+      "expected": {
+        "batchSamples": [
+          1,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "basis": "Map the fixed seed-zero SplitMix64 midpoint uniforms through the exact 1:3 threshold."
+    },
+    {
+      "id": "structured-sampling-overflow-scale",
+      "request": {
+        "operation": "batch",
+        "arguments": {
+          "requests": [
+            {
+              "operation": "distribution",
+              "arguments": {
+                "name": "discretedist",
+                "op": "sample",
+                "values": [
+                  0,
+                  1
+                ],
+                "count": 16,
+                "randomSeed": "0",
+                "weights": [
+                  4.49423283715579e+307,
+                  1.348269851146737e+308
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "numericScalar": false,
+      "expected": {
+        "batchSamples": [
+          1,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "basis": "Multiplying both weights by the same power of two preserves all sampled choices, even when their total overflows binary64."
+    },
+    {
+      "id": "structured-sampling-zero-weight-ends",
+      "request": {
+        "operation": "batch",
+        "arguments": {
+          "requests": [
+            {
+              "operation": "distribution",
+              "arguments": {
+                "name": "discretedist",
+                "op": "sample",
+                "values": [
+                  -9,
+                  0,
+                  1,
+                  9
+                ],
+                "count": 16,
+                "randomSeed": "0",
+                "weights": [
+                  0,
+                  1,
+                  3,
+                  0
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "numericScalar": false,
+      "expected": {
+        "batchSamples": [
+          1,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "basis": "Zero-weight endpoints are never sampled; the same positive support retains the same fixed seed stream."
+    },
+    {
+      "id": "structured-sampling-zero-count",
+      "request": {
+        "operation": "batch",
+        "arguments": {
+          "requests": [
+            {
+              "operation": "distribution",
+              "arguments": {
+                "name": "discretedist",
+                "op": "sample",
+                "values": [
+                  7
+                ],
+                "count": 0,
+                "randomSeed": "0"
+              }
+            }
+          ]
+        }
+      },
+      "numericScalar": false,
+      "expected": {
+        "batchSamples": []
+      },
+      "basis": "The actual structured sampling API returns an empty numeric list for zero samples."
+    },
+    {
+      "id": "structured-sampling-fixed-seed-invalid-envelope",
+      "request": {
+        "operation": "batch",
+        "arguments": {
+          "operations": [
+            {
+              "operation": "distribution",
+              "arguments": {
+                "name": "discretedist",
+                "op": "sample",
+                "values": [
+                  0,
+                  1
+                ],
+                "count": 16,
+                "randomSeed": "0",
+                "weights": [
+                  1,
+                  3
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "numericScalar": false,
+      "expected": {
+        "error": "operation_error",
+        "messageContains": "requests"
+      },
+      "basis": "The original malformed envelope is retained as a negative control. A batch requires requests."
+    },
+    {
+      "id": "structured-sampling-overflow-scale-invalid-envelope",
+      "request": {
+        "operation": "batch",
+        "arguments": {
+          "operations": [
+            {
+              "operation": "distribution",
+              "arguments": {
+                "name": "discretedist",
+                "op": "sample",
+                "values": [
+                  0,
+                  1
+                ],
+                "count": 16,
+                "randomSeed": "0",
+                "weights": [
+                  4.49423283715579e+307,
+                  1.348269851146737e+308
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "numericScalar": false,
+      "expected": {
+        "error": "operation_error",
+        "messageContains": "requests"
+      },
+      "basis": "The original malformed envelope is retained as a negative control. A batch requires requests."
+    },
+    {
+      "id": "structured-sampling-zero-weight-ends-invalid-envelope",
+      "request": {
+        "operation": "batch",
+        "arguments": {
+          "operations": [
+            {
+              "operation": "distribution",
+              "arguments": {
+                "name": "discretedist",
+                "op": "sample",
+                "values": [
+                  -9,
+                  0,
+                  1,
+                  9
+                ],
+                "count": 16,
+                "randomSeed": "0",
+                "weights": [
+                  0,
+                  1,
+                  3,
+                  0
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "numericScalar": false,
+      "expected": {
+        "error": "operation_error",
+        "messageContains": "requests"
+      },
+      "basis": "The original malformed envelope is retained as a negative control. A batch requires requests."
+    },
+    {
+      "id": "structured-sampling-zero-count-invalid-envelope",
+      "request": {
+        "operation": "batch",
+        "arguments": {
+          "operations": [
+            {
+              "operation": "distribution",
+              "arguments": {
+                "name": "discretedist",
+                "op": "sample",
+                "values": [
+                  7
+                ],
+                "count": 0,
+                "randomSeed": "0"
+              }
+            }
+          ]
+        }
+      },
+      "numericScalar": false,
+      "expected": {
+        "error": "operation_error",
+        "messageContains": "requests"
+      },
+      "basis": "The original malformed envelope is retained as a negative control. A batch requires requests."
+    }
+  ],
+  "samplingReference": {
+    "seed": "0",
+    "weights": [
+      "1",
+      "3"
+    ],
+    "words": [
+      "e220a8397b1dcdaf",
+      "6e789e6aa1b965f4",
+      "06c45d188009454f",
+      "f88bb8a8724c81ec",
+      "1b39896a51a8749b",
+      "53cb9f0c747ea2ea",
+      "2c829abe1f4532e1",
+      "c584133ac916ab3c",
+      "3ee5789041c98ac3",
+      "f3b8488c368cb0a6",
+      "657eecdd3cb13d09",
+      "c2d326e0055bdef6",
+      "8621a03fe0bbdb7b",
+      "8e1f7555983aa92f",
+      "b54e0f1600cc4d19",
+      "84bb3f97971d80ab"
+    ],
+    "samples": [
+      1,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "basis": "Existing SplitMix64 stream and open 52-bit midpoint uniform mapped by the exact 1:3 threshold. This is simulation interoperability, not a cryptographic generator or a statistical acceptance proof."
+  }
+}
