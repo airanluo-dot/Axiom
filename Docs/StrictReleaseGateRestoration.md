@@ -43,8 +43,8 @@ correction of its unsupported policy statements.
 The dedicated workflow performs Python-only controls, source/Version identity,
 the actual release-gate refusal, version-history compatibility and original-byte
 capture. It has contents:read, an isolated branch trigger and no Mac or publication
-step. Actual results are pending at this source checkpoint and will be preserved
-without changing the tested code. The full product and physical acceptance remain
+step. The actual first and final results are preserved below without rewriting
+their tested code or original failures. The full product and physical acceptance remain
 pending regardless of these policy controls.
 
 The main integrator owns the complete candidate. This branch does not push main,
@@ -73,5 +73,45 @@ written. The other 17 distribution methods are byte-for-byte unchanged.
 This changes an explicitly revoked policy expectation, not a mathematical
 reference, tolerance or required acceptance threshold.
 
-The second actual Python result is pending at this checkpoint. Main restoration,
-cancel operations and any full native run are owned by the main integrator.
+The second actual Python result is preserved below. Main restoration, cancel
+operations and any full native run are owned by the main integrator.
+
+## Final actual Python execution
+
+[Run 52999125888](https://github.com/airanluo-dot/Axiom/actions/runs/52999125888),
+job `164100601865`, completed successfully on source
+`ef9530966b914d84278041de03ad146cc566e0f4`. Its actual fingerprint is
+`83ac7624d8d728c81d677d79ba4e4fd327fe24e8f6d4737e0250739b5c576b74`.
+All 19 scope controls passed in normal Python and with assertions disabled;
+the original 16 identities remain. All 19 distribution controls, 16 version-history
+controls and 9 installed-guide controls passed. The six canonical version CLI
+fields and `--fingerprint`/ `--policy` interfaces matched actual source metadata.
+
+The real release gate returned **exit 1** with the 358 incomplete IDs. This refusal
+is the expected security/acceptance behavior; the successful test job does not mean
+the product gate passed. No acceptance file, published tag/release, distributable
+installer or Mac execution was created by this workflow.
+
+The complete final original log is 124,023 bytes, SHA256
+`40ab478ade7481202a6712b9cf861f03502f8537a29abb138aac17d43561b7a7`.
+[After/Summary.json](Evidence/StrictReleaseGate/After/Summary.json) records each
+original member's size/hash, full normal/optimized control receipts, actual CLI
+output and API artifact metadata. Original members were restored from complete
+numbered base64 frames and checked against their byte counts and SHA256.
+Artifact `18343773085` has API-reported size 16,767 bytes and digest
+`e08d4acb7176b2346e2ba975bbb7f1aa80c012ec3809caa586d2e28c52c6ff19`;
+this is not a claim of an additional ZIP download.
+
+[After/SourceScope.json](Evidence/StrictReleaseGate/After/SourceScope.json)
+records unchanged product Sources/Version/Coverage inputs, all 19 scope IDs,
+the two corrected distribution-policy methods, the unchanged other 17 methods,
+and preserved publication-workflow checks. A second agent's read-only review of
+the gate and workflow found no concrete blocker; it is not counted as execution.
+
+## Integration into the newer strict main
+
+Apply the policy/checker/doc changes to the main integrator's newer source.
+Do not replace its product tree, version, Coverage records or entire continuation
+history with this branch's immutable a500 baseline. Retain all real native and
+mathematical progress. Prepend this policy correction to the current continuation.
+The current original 358-item and physical acceptance still govern the same Beta 1.

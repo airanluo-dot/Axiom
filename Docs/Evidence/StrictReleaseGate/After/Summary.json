@@ -1,0 +1,155 @@
+{
+  "schemaVersion": 1,
+  "sourceCommit": "ef9530966b914d84278041de03ad146cc566e0f4",
+  "sourceFingerprint": "83ac7624d8d728c81d677d79ba4e4fd327fe24e8f6d4737e0250739b5c576b74",
+  "sourceTree": "c24192bc1999aacb5b1cca98d216b1f3f6e92c1d",
+  "productSourcesTree": "f72457bea80421b770c91034f80b136ca812f150",
+  "baseCommit": "a500c36399d3317f949e3eb70e35623646c2ba52",
+  "runID": 52999125888,
+  "jobID": 164100601865,
+  "runURL": "https://github.com/airanluo-dot/Axiom/actions/runs/52999125888",
+  "conclusion": "success",
+  "pythonVersion": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+  "actualResults": {
+    "originalStrictControls": 16,
+    "additionalBetaControls": 3,
+    "normal": {
+      "passed": 19,
+      "total": 19
+    },
+    "pythonOptimized": {
+      "passed": 19,
+      "total": 19
+    },
+    "sameScopeControlIdentitiesFromFirstAfter": true,
+    "versionHistory": {
+      "passed": 16,
+      "total": 16
+    },
+    "installedDocs": {
+      "passed": 9,
+      "total": 9
+    },
+    "distribution": {
+      "total": 19,
+      "passed": 19,
+      "failures": 0,
+      "errors": 0,
+      "originalOtherMethodsUnchanged": 17
+    },
+    "canonicalVersionFields": 6,
+    "originalPolicy": "beta-trial",
+    "originalScopeReturn": "beta-trial",
+    "originalIncompleteRequirements": 358,
+    "repairedPolicy": "full-acceptance",
+    "actualRepairedGateExit": 1
+  },
+  "originalBytes": {
+    "log": {
+      "path": "job.log",
+      "bytes": 124023,
+      "sha256": "40ab478ade7481202a6712b9cf861f03502f8537a29abb138aac17d43561b7a7"
+    },
+    "files": [
+      {
+        "path": "SourceIdentity.json",
+        "status": "present",
+        "bytes": 971,
+        "sha256": "07c66d42edaf3b7a926dd29cda698dd69c6477f407b572f1876e2bafb09fc25d"
+      },
+      {
+        "path": "BaselinePolicy.json",
+        "status": "present",
+        "bytes": 860,
+        "sha256": "6b90cdaff6047dbf1a243e6c76bfc1ca6c05645afbc1ae4746e8fea1871f8dcc"
+      },
+      {
+        "path": "PolicyCompatibility.json",
+        "status": "present",
+        "bytes": 5478,
+        "sha256": "103de2e457afce7cd6e8bcacdf88574dd6518967dbbfa0bc946ba0710fcb63de"
+      },
+      {
+        "path": "CoverageGateResults.json",
+        "status": "present",
+        "bytes": 15485,
+        "sha256": "705ff2197d26abd00e4a860f9562eb2cc818b64ecc9b0dd45ae8d778c1a7f3de"
+      },
+      {
+        "path": "OptimizedCoverageGateResults.json",
+        "status": "present",
+        "bytes": 15485,
+        "sha256": "c22d37e2866fa9d074716ee047448783f16b5964aac0c34d941644276974a5bf"
+      },
+      {
+        "path": "VersionGeneration.log",
+        "status": "present",
+        "bytes": 221,
+        "sha256": "91261b9cce5de22fa00aef33ad28cb50fbcab757a273c904b078f2e691dcc774"
+      },
+      {
+        "path": "Metadata.log",
+        "status": "present",
+        "bytes": 220,
+        "sha256": "d53e93f397580e1d142566cd789879ed05c98616afbea51a6f44b6149c3f1c17"
+      },
+      {
+        "path": "Coverage.log",
+        "status": "present",
+        "bytes": 158,
+        "sha256": "e4386a5be4e7356d734dd19ecf317beca94aa20fc80daefa6011f173b385da9d"
+      },
+      {
+        "path": "Coverage-optimized.log",
+        "status": "present",
+        "bytes": 167,
+        "sha256": "91786a9b13132f89226d689d952ca48e64d8f200c886270f2f0ab651b6735dc4"
+      },
+      {
+        "path": "History.log",
+        "status": "present",
+        "bytes": 2686,
+        "sha256": "11c1272f853d3576feae84f4224c677363f559b4a9946be86fe6acbc9c67d55c"
+      },
+      {
+        "path": "Distribution.log",
+        "status": "present",
+        "bytes": 2928,
+        "sha256": "d0c0af1e742d0f36a4fcbbe976ad1b1cc22b071ffdacd8409ec4e0fd8297035b"
+      },
+      {
+        "path": "InstalledDocs.log",
+        "status": "present",
+        "bytes": 1104,
+        "sha256": "a50e4b7011fd18c8e72cc3e9313001ad4f1b76afbc5e1749b8730b90a42e0915"
+      }
+    ]
+  },
+  "artifactMetadata": {
+    "id": 18343773085,
+    "name": "Strict-release-gate-ef9530966b914d84278041de03ad146cc566e0f4",
+    "size_in_bytes": 16767,
+    "url": "https://api.github.com/repos/airanluo-dot/Axiom/actions/artifacts/18343773085",
+    "archive_download_url": "https://api.github.com/repos/airanluo-dot/Axiom/actions/artifacts/18343773085/zip",
+    "expired": false,
+    "created_at": "2026-12-31T16:25:07Z",
+    "expires_at": "2027-01-14T16:25:07Z",
+    "updated_at": "2026-12-31T16:25:07Z",
+    "digest": "sha256:e08d4acb7176b2346e2ba975bbb7f1aa80c012ec3809caa586d2e28c52c6ff19",
+    "workflow_run": {
+      "id": 52999125888,
+      "repository_id": 1518101032,
+      "head_repository_id": 1518101032,
+      "head_branch": "codex/restore-full-release-gate-20261231",
+      "head_sha": "ef9530966b914d84278041de03ad146cc566e0f4"
+    },
+    "verification": "GitHub API artifact metadata. Selected member bytes independently recovered from complete numbered log frames; no separate ZIP download is claimed."
+  },
+  "sourceScope": "SourceScope.json",
+  "firstAfter": "../FirstAfter/Summary.json",
+  "nativeExecution": false,
+  "installersBuilt": false,
+  "published": false,
+  "releaseGatePassed": false,
+  "scope": "The metadata/negative controls pass because the real incomplete release is rejected. This is not product acceptance, physical Mac sign-off, installer verification or publication."
+}

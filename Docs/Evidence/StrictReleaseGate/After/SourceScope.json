@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "baseCommit": "a500c36399d3317f949e3eb70e35623646c2ba52",
+  "strictControlSource": "b06792611ccaa9913ed26e3c6d0492dbb51c7392",
+  "policySource": "6df25287de92990caa8be36f17caadbc2e27dada",
+  "testedSource": "ef9530966b914d84278041de03ad146cc566e0f4",
+  "productSourcesUnchanged": true,
+  "productSourcesTree": "f72457bea80421b770c91034f80b136ca812f150",
+  "unchangedInputSHA256": {
+    "Sources/AxiomVersion/Resources/Version.json": "342aba54c65ab8cd70c6c516be308b08fa33fab2fd9e698e577d234802d0bb51",
+    "Docs/Coverage.json": "d2b305b34a914bb8236b17f0f93eac7e344bc617cdd534dcd7b6bb1d28518f54",
+    "Docs/CoverageBaseline.json": "c6e23f3e9e92c987179ede35c69d26ebb77ace93cbf47b54bac862680490f8ed"
+  },
+  "originalStrictControlCount": 16,
+  "additionalBetaControlCount": 3,
+  "scopeControlIDs": [
+    "all_original_requirements_retained",
+    "one_original_requirement_deleted",
+    "same_count_id_replacement",
+    "original_requirement_rewritten",
+    "baseline_and_coverage_id_replacement",
+    "baseline_and_coverage_meaning_replacement",
+    "baseline_source_hash_replacement",
+    "duplicate_identifier",
+    "additional_requirement_allowed",
+    "failed_automation_cannot_be_accepted",
+    "invalid_implementation",
+    "invalid_automatedVerification",
+    "invalid_acceptance",
+    "manual_acceptance_allows_not_run",
+    "manual_acceptance_allows_partial_pass",
+    "accepted_row_still_needs_evidence",
+    "beta1_requires_full_acceptance_policy",
+    "beta1_incomplete_requirement_is_blocked",
+    "beta1_requires_native_and_physical_acceptance_record"
+  ],
+  "originalStrictPrefixByteIdentical": true,
+  "distributionOriginalUnaffectedMethodCount": 17,
+  "distributionCorrectedPolicyMethods": [
+    {
+      "original": "test_only_the_authorized_trial_can_publish_without_manual_sign_off",
+      "replacement": "test_every_version_including_beta1_requires_manual_sign_off"
+    },
+    {
+      "original": "test_trial_runs_the_real_installer_gate_even_with_no_acceptance_files",
+      "replacement": "test_missing_beta1_acceptance_blocks_before_the_installer_gate"
+    }
+  ],
+  "reason": "The two original expectations explicitly implemented the withdrawn first-Beta exemption. Original files and real failure remain in FirstAfter. Input version/temporary inert installer controls are retained; the required outcome is rejection, with no passing release receipt.",
+  "publicationWorkflow": {
+    "removedConditionalExemptions": 9,
+    "keptCaches": true,
+    "keptActualSourceSHAChecks": true,
+    "keptInstalledGuidanceCheck": true,
+    "keptInstallerInspection": true,
+    "keptPackagedStudentFlow": true,
+    "keptCalibratedOfflineChecks": true,
+    "keptFailureEvidence": true,
+    "manualOnly": true,
+    "requiresMain": true
+  },
+  "integration": "This branch deliberately retains its immutable a500 product/version/coverage baseline. The main integrator must apply only these policy/checker/doc changes to the newer strict main, keep its existing full source and Coverage metadata, and prepend the new continuation note rather than replace the full DevelopmentProgress history.",
+  "readonlyPeerReview": "The complex agent inspected the 6df gate, scope controls and workflow and reported no concrete blocker. That review executed no tests and is not a verification count."
+}
