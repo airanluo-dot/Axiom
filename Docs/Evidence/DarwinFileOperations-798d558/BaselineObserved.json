@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "run": 52961519887,
+  "job": 163975243256,
+  "sourceCommit": "798d558a7d150c069d8f28fb519886bc4e921160",
+  "jobConclusion": "failure",
+  "fileStep": {
+    "name": "Verify file moves and system Trash with temporary helper fixtures",
+    "caseCount": 36,
+    "cliPassed": 29,
+    "mcpPassed": 29,
+    "nativeTrashExecuted": false,
+    "passed": false,
+    "verificationIssues": [
+      "CLI: CLI wrote diagnostics to stderr",
+      "CLI: CLI wrote diagnostics to stderr",
+      "MCP: MCP wrote diagnostics to stderr",
+      "MCP: MCP wrote diagnostics to stderr"
+    ],
+    "originalReceiptPath": "artifacts/native-list/FileResults.json",
+    "receiptRetrieved": false
+  },
+  "independentControls": {
+    "namedNativeMethods": 28,
+    "xmlSHA256FromActualGate": "27f0f6732a815bde26fdcfc8b027afdac26c91562b523155a06d0cb2a0fccb39",
+    "nativeGateStep": "success",
+    "documentListOriginalCases": 14,
+    "cliListPassed": 14,
+    "mcpListPassed": 14,
+    "selectedAliasStep": "success"
+  },
+  "rawJobLog": {
+    "characters": 819134,
+    "SHA256": "1591b83c345cd2be8d9f84f45bef8005feb42a0e4ac48cf26c1ed873251b7219"
+  },
+  "classification": "Exact case IDs, actual returned paths and stderr are pending the original FileResults.json. No product or checker cause is inferred from aggregate counts.",
+  "productFixApplied": false,
+  "newTestRun": false
+}
