@@ -233,7 +233,8 @@ final class ComponentEvaluationFrame {
             for key in overrides.keys.sorted() { evaluatedOverrides[key] = try child(overrides[key]!) }
             defer { evaluator.globalBindings = saved }
             evaluator.globalBindings.merge(evaluatedOverrides) { _, new in new }
-            result = try evaluator.applyCall(name, values: values, variables: bindings, depth: depth, builtinOnly: builtinOnly)
+            result = try circularSource(name, arguments: arguments, builtinOnly: builtinOnly)
+                ?? evaluator.applyCall(name, values: values, variables: bindings, depth: depth, builtinOnly: builtinOnly)
         case .member(let name, let arguments):
             let values = try arguments.map(child)
             guard let receiver = values.first else { throw MathError.domain("A member needs a receiver") }

@@ -1,0 +1,128 @@
+name: Verify matrix projection boundaries and native execution evidence
+on:
+  push:
+    branches: [codex/native-diagnostics-20261231]
+    paths:
+      - .github/workflows/matrix-boundary-validation.yml
+      - script/check_native_raster_xunit.py
+      - script/test_matrix_range_reference.py
+      - Tests/AxiomNumericsTests/MatrixRangeReplayTests.swift
+      - Docs/ValidationCases/MatrixRange.json
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-24.04
+    container: swift:6.2-noble
+    timeout-minutes: 25
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 0
+      - name: Install the existing verification runtime
+        run: |
+          apt-get update -qq
+          apt-get install -y --no-install-recommends python3 build-essential m4 cmake curl xz-utils ca-certificates
+      - uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
+        id: native-cache
+        with:
+          path: .native-math
+          key: native-math-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('ThirdParty/native-math.lock.json', 'script/build_native_math.py') }}
+      - name: Verify locked dependencies and canonical metadata
+        id: dependencies
+        run: |
+          python3 script/build_native_math.py --check
+          python3 script/verify_swiftmath.py
+          python3 script/version.py
+          python3 script/check_repository.py
+          python3 script/test_coverage_gate.py
+          git diff --exit-code ceb1e0d21d454c42c8258e245cca245c59621ca6 -- Sources Package.swift Package.resolved ThirdParty
+      - name: Save verified dependencies independently of test outcomes
+        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
+        if: ${{ !cancelled() && steps.dependencies.outcome == 'success' && steps.native-cache.outputs.cache-hit != 'true' }}
+        continue-on-error: true
+        with:
+          path: .native-math
+          key: ${{ steps.native-cache.outputs.cache-primary-key }}
+      - name: Verify the XML gate using synthetic controls and the unchanged Build 58 receipt
+        if: ${{ !cancelled() && steps.dependencies.outcome == 'success' }}
+        run: |
+          mkdir -p artifacts/matrix-boundary
+          set -o pipefail
+          python3 script/check_native_raster_xunit.py --self-test | tee artifacts/matrix-boundary/RasterGateControls.json
+          python3 - <<'PY'
+          from pathlib import Path
+          from zipfile import ZipFile
+          import hashlib
+          archive = Path("Docs/Evidence/Build58-Native-CI.zip")
+          member = "artifacts/recognition-check/raster-tests-swift-testing.xml"
+          with ZipFile(archive) as handle:
+              data = handle.read(member)
+          if len(data) != 1137 or hashlib.sha256(data).hexdigest() != "6c6cd35ada9dacce365acb6dcbcbc7d9b997882d653bad0caa1585e29b20e42c":
+              raise RuntimeError("The archived Build 58 raster XML changed")
+          Path("artifacts/matrix-boundary/Build58-ArchivedRaster.xml").write_bytes(data)
+          PY
+          python3 script/check_native_raster_xunit.py artifacts/matrix-boundary/Build58-ArchivedRaster.xml | tee artifacts/matrix-boundary/Build58-ArchivedRasterGate.json
+      - name: Exercise original-input matrix replay boundaries
+        if: ${{ !cancelled() && steps.dependencies.outcome == 'success' }}
+        run: |
+          mkdir -p artifacts/matrix-boundary
+          set -o pipefail
+          swift test --parallel --filter MatrixRangeReplayTests --xunit-output artifacts/matrix-boundary/MatrixRangeReplay.xml 2>&1 | tee artifacts/matrix-boundary/SwiftTests.log
+      - name: Build and exercise both real helpers
+        if: ${{ !cancelled() && steps.dependencies.outcome == 'success' }}
+        run: |
+          mkdir -p artifacts/matrix-boundary
+          set -o pipefail
+          swift build --product axiom 2>&1 | tee artifacts/matrix-boundary/BuildCLI.log
+          swift build --product axiom-mcp 2>&1 | tee artifacts/matrix-boundary/BuildMCP.log
+          python3 script/test_matrix_range_reference.py --output artifacts/matrix-boundary/ReferenceResults.json | tee artifacts/matrix-boundary/ReferenceSummary.log
+      - name: Record actual cases and source identity
+        if: ${{ !cancelled() && steps.dependencies.outcome == 'success' }}
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import json, platform, subprocess, sys
+          import xml.etree.ElementTree as ET
+          sys.path.insert(0, "script")
+          from release_gate import source_fingerprint
+          from version import version
+          root = ET.parse("artifacts/matrix-boundary/MatrixRangeReplay.xml").getroot()
+          cases = list(root.iter("testcase"))
+          required = {"testRestoredSmallestCoordinateSurvivesAndUnrepresentableCoordinatesFail", "testInconsistencyIsDecidedBeforeProjectingUnrepresentableCoordinates"}
+          observed = {case.get("name", "").removesuffix("()") for case in cases}
+          references = json.loads(Path("artifacts/matrix-boundary/ReferenceResults.json").read_text())
+          gate = json.loads(Path("artifacts/matrix-boundary/RasterGateControls.json").read_text())
+          issues = []
+          if len(cases) != 6 or not required <= observed:
+              issues.append("The two new cases and four existing matrix replay cases did not all execute")
+          if any(child.tag in ("failure", "error", "skipped") for case in cases for child in case):
+              issues.append("A selected matrix test failed or was skipped")
+          if not references.get("passed") or references.get("caseCount") != 124:
+              issues.append("Both real helper suites must pass all 124 unchanged-plus-appended references")
+          if gate.get("failures") or gate.get("checks") != gate.get("passed"):
+              issues.append("XML evidence gate controls failed")
+          receipt = {"schemaVersion": 1, "sourceCommit": subprocess.check_output(["git","rev-parse","HEAD"],text=True).strip(),
+              "sourceFingerprint": source_fingerprint(), "version": version(), "system": platform.system(),
+              "architecture": platform.machine(), "actualXCTestCount": len(cases), "actualXCTestNames": sorted(observed),
+              "cliPassed": references.get("cliPassed"), "mcpPassed": references.get("mcpPassed"),
+              "referenceCaseCount": references.get("caseCount"), "verificationIssues": issues, "passed": not issues,
+              "nativeExecution": False, "scope": "Real Linux matrix XCTest and CLI/MCP; synthetic XML controls and a byte-verified archived Build 58 receipt. No new native test or full product acceptance."}
+          Path("artifacts/matrix-boundary/Results.json").write_text(json.dumps(receipt, indent=2)+"\n")
+          print(json.dumps(receipt, indent=2))
+          raise SystemExit(1 if issues else 0)
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: Axiom-matrix-boundary-${{ github.sha }}
+          path: |
+            artifacts/matrix-boundary/
+            artifacts/coverage/CoverageGateResults.json
+            .native-math/BuildReceipt.json
+          include-hidden-files: true
+          if-no-files-found: warn
+          retention-days: 14

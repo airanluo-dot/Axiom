@@ -1,0 +1,106 @@
+{
+  "schemaVersion": 1,
+  "recordedUTC": "2026-12-31T06:25:15.717904+00:00",
+  "version": {
+    "major": 0,
+    "minor": 1,
+    "patch": 0,
+    "prerelease": [
+      "beta",
+      "1"
+    ],
+    "build": 64,
+    "product": "Axiom",
+    "marketing": "0.1.0",
+    "semver": "0.1.0-beta.1",
+    "tag": "v0.1.0-beta.1",
+    "title": "Axiom 0.1.0 Beta 1",
+    "channel": "beta"
+  },
+  "branch": "codex/cloud-computation-20261231",
+  "parentCommit": "3e569da64e28916365fac703b844c4c2f2bc3aef",
+  "sourceFingerprint": "07c25d98dbc6acf29cd6e527c63ba86ff738492c14d953290cfff55d99bc9d2b",
+  "platform": "Linux x86_64",
+  "swift": "Swift version 6.2 (swift-6.2-RELEASE)\nTarget: x86_64-unknown-linux-gnu",
+  "commands": [
+    "python3 script/build_native_math.py --check",
+    "python3 script/verify_swiftmath.py",
+    "python3 script/test_native_math.py",
+    "python3 script/test_scientific_native.py",
+    "swift test --parallel --xunit-output artifacts/radian-all.xml",
+    "swift build --product axiom",
+    "swift build --product axiom-mcp",
+    "python3 script/run_reference_checks.py"
+  ],
+  "summary": "Removed the rounded-π remainder test that turned numeric inputs into false zeros and poles. Direct symbolic turns retain their rational offsets through the native Arb calculation. The CLI and MCP improved from 67/138 each to 138/138. The ABI passed all 138 radian, 94 existing scientific, 18 boundary and 94 concurrent checks. Linux passed 1113 XCTest, 70 Swift Testing and 41 executable suites.",
+  "details": {
+    "previousHelperSource": "3e569da64e28916365fac703b844c4c2f2bc3aef",
+    "negativeCasesPerProtocol": 71,
+    "directNativeChecks": 138
+  },
+  "nativeUIExecuted": false,
+  "releaseAcceptance": "pending",
+  "requirements": {
+    "SCI-010": "Real radians and explicit symbolic turns, domains, 138 native, CLI and MCP checks.",
+    "SCI-011": "Function argument, shadowing and integral binding tests in RadianFormTests.",
+    "SCI-012": "Numeric and symbolic list axes preserve selection and avoid discarded branches.",
+    "FN-001": "23 real-input, symbolic-turn and domain checks at the C, CLI and MCP interfaces.",
+    "FN-002": "23 real-input, symbolic-turn and domain checks at the C, CLI and MCP interfaces.",
+    "FN-003": "23 real-input, symbolic-turn and domain checks at the C, CLI and MCP interfaces.",
+    "FN-004": "23 real-input, symbolic-turn and domain checks at the C, CLI and MCP interfaces.",
+    "FN-005": "23 real-input, symbolic-turn and domain checks at the C, CLI and MCP interfaces.",
+    "FN-006": "23 real-input, symbolic-turn and domain checks at the C, CLI and MCP interfaces."
+  },
+  "files": [
+    {
+      "path": "artifacts/radians/ReferenceResults.json",
+      "bytes": 323618,
+      "sha256": "781c9e57a6963c51c8ce67eedf170ec1398a8270b6574e3e9d3fe0d0f6757cd0"
+    },
+    {
+      "path": "artifacts/protocol/ReferenceSuiteResults.json",
+      "bytes": 20471,
+      "sha256": "7085c491e0e5409e7546498466df2d412248babcce48394f861bd8a3cd96a76c"
+    },
+    {
+      "path": "artifacts/scientific-functions/NativeResults.json",
+      "bytes": 139390,
+      "sha256": "6fb0dcf949ac595734465d69df61ba51c8d566559368d87ecebcbfdcc1d0b13b"
+    },
+    {
+      "path": "artifacts/scientific-functions/ReferenceResults.json",
+      "bytes": 276214,
+      "sha256": "300df4a61bed1a4a5c2de7f99834afc4573af0044585dcc84fbe6d23c2781b73"
+    },
+    {
+      "path": "artifacts/native-math/IndependentReferenceResults.json",
+      "bytes": 758,
+      "sha256": "212e016e8d6d0e0e5609f38ed7d0e27fc7af09d3dc102c05fb35345ba4726975"
+    },
+    {
+      "path": "artifacts/radian-all.xml",
+      "bytes": 178632,
+      "sha256": "e256840ce3ce1dd9fd8b9a2367629fa4c7dacd8342dd86b35cb1600cbb9522e1"
+    },
+    {
+      "path": "artifacts/radian-all-swift-testing.xml",
+      "bytes": 9835,
+      "sha256": "5dd2ff511fceb2cfd50e5dbcbeb9d678416521f4abf6a6aaf31c9902f8185f84"
+    },
+    {
+      "path": "logs/radian-integrated.log",
+      "bytes": 148335,
+      "sha256": "e63a4486b38031cebb09a8323dd89bf57cc6781dd981b9530b87dd66960d06be"
+    },
+    {
+      "path": "logs/radians-before.json",
+      "bytes": 325777,
+      "sha256": "729f706d96aaf0401ffdfacf53d55722fc2d02b66bf3b2f09ca7209cbb76b400"
+    }
+  ],
+  "archive": {
+    "path": "Docs/Evidence/Cloud-RadianArithmetic.zip",
+    "sha256": "1a68bf671844cfe95aca00574e145e70bdefda5316abb883a4604ed081b650d4",
+    "bytes": 135075
+  }
+}

@@ -262,6 +262,9 @@ private final class ListControlBuilder {
                 if let value = context.locals[name] { return try value.shape() }
                 if let value = context.globals[name] { return try value.shape() }
                 if let value = context.values[name] { return try self.literal(value).shape() }
+                if (name == "pi" || name == "tau"), context.globalValues[name] == nil {
+                    return .atom(try self.node(.call(name, [], builtinOnly: true, globals: [:]), kind: .scalar))
+                }
                 return try self.literal(self.ordinary(source, context: context, depth: depth)).shape()
             case .list(let elements):
                 guard elements.count <= 100_000 else { throw MathError.resourceLimit("A delayed list exceeds 100000 entries") }
@@ -355,6 +358,9 @@ private final class ListControlBuilder {
         if name == "builtin" {
             guard let first = arguments.first, case .symbol(let function) = first else { throw MathError.domain("builtin requires a standard function name") }
             actualName = MathEngine.canonicalIdentifier(function); inputs = Array(arguments.dropFirst()); builtinOnly = true
+            if inputs.isEmpty && (actualName == "pi" || actualName == "tau") {
+                return DeferredControlTree(.atom(try node(.call(actualName, [], builtinOnly: true, globals: [:]), kind: .scalar)))
+            }
         }
         let engine = frame.evaluator.engine
         let mode: FunctionBroadcast
@@ -384,7 +390,8 @@ private final class ListControlBuilder {
         return broadcast(values, eligible: eligible) { ids in
             let arguments = try ids.map { try self.frame.evaluate($0, depth: depth + 1) }
             let result = try self.inScope(context) { globals in
-                try self.frame.evaluator.applyCall(actualName, values: arguments, variables: globals, depth: depth, builtinOnly: builtinOnly)
+                try self.frame.circularSource(actualName, arguments: ids, builtinOnly: builtinOnly)
+                    ?? self.frame.evaluator.applyCall(actualName, values: arguments, variables: globals, depth: depth, builtinOnly: builtinOnly)
             }
             return try self.literal(result)
         }

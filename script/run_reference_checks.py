@@ -58,6 +58,7 @@ SUITES = (
     'test_matrix_quadrature_reference.py',
     'test_inference_quantile_reference.py',
     'test_matrix_range_reference.py',
+    'test_radian_reference.py',
     'test_student_workflow.py',
 )
 

@@ -64,7 +64,7 @@ void logarithm(arb_t out, const fmpq_t x, slong bits) {
 }
 
 AxiomNativeStatus evaluate(arb_t out, std::string_view op, const fmpq_t x,
-                           const fmpq_t parameter, bool degrees, slong bits) {
+                           const fmpq_t parameter, bool degrees, bool piShift, slong bits) {
     const int sign = fmpq_sgn(x);
     Ball a, b, c;
     if (op == "log") {
@@ -83,6 +83,21 @@ AxiomNativeStatus evaluate(arb_t out, std::string_view op, const fmpq_t x,
             fmpq_set_si(half_turns.value, 180, 1);
             fmpq_div(half_turns.value, x, half_turns.value);
             arb_sin_cos_pi_fmpq(a.value, b.value, half_turns.value, bits);
+        } else if (piShift) {
+            // The user supplied q*pi + r. Reduce q exactly, including poles.
+            // Evaluating the small displacement separately retains it even
+            // when the projected angle would equal a nearby axis.
+            arb_sin_cos_pi_fmpq(a.value, b.value, parameter, bits);
+            if (!fmpq_is_zero(x)) {
+                Ball s, t, original;
+                arb_set_fmpq(c.value, x, bits);
+                arb_sin_cos(s.value, t.value, c.value, bits);
+                arb_set(original.value, a.value);
+                arb_mul(a.value, a.value, t.value, bits);
+                arb_addmul(a.value, b.value, s.value, bits);
+                arb_mul(b.value, b.value, t.value, bits);
+                arb_submul(b.value, original.value, s.value, bits);
+            }
         } else {
             arb_set_fmpq(c.value, x, bits);
             arb_sin_cos(a.value, b.value, c.value, bits);
@@ -165,15 +180,22 @@ extern "C" AxiomNativeStatus axiom_scientific_binary64(
     try {
         SavedFlags flags;
         Fraction x, y;
-        const std::string_view op(operation);
+        std::string_view op(operation);
+        const bool piShift = op.substr(0, 3) == "pi:";
+        if (piShift) {
+            op.remove_prefix(3);
+            if (degrees || (op != "sin" && op != "cos" && op != "tan" &&
+                            op != "sec" && op != "csc" && op != "cot"))
+                return AXIOM_NATIVE_INVALID_ARGUMENT;
+        }
         if (!x.read(input, input_length)) return AXIOM_NATIVE_INVALID_ARGUMENT;
-        if (op == "log" || op == "root") {
+        if (op == "log" || op == "root" || piShift) {
             if (!y.read(parameter, parameter_length)) return AXIOM_NATIVE_INVALID_ARGUMENT;
         } else if (parameter_length) return AXIOM_NATIVE_INVALID_ARGUMENT;
         for (slong bits = 128; bits <= 32768; bits *= 2) {
             *working_precision = static_cast<uint32_t>(bits);
             Ball result;
-            const auto status = evaluate(result.value, op, x.value, y.value, degrees != 0, bits);
+            const auto status = evaluate(result.value, op, x.value, y.value, degrees != 0, piShift, bits);
             if (status != AXIOM_NATIVE_SUCCESS) return status;
             if (!arb_is_finite(result.value)) continue;
             if (arb_is_zero(result.value)) return AXIOM_NATIVE_SUCCESS;

@@ -1,8 +1,45 @@
 # Axiom development continuation
 
-## Pending boundary and native diagnostic checks
+## Pending native isolation and matrix boundary checks
 
-Branch `codex/native-diagnostics-20261231`, parent `3e569da64e28916365fac703b844c4c2f2bc3aef` (Build 64). Added two matrix projection-boundary XCTest methods and four CLI/MCP references while preserving the existing 120 cases and the proven replay implementation. These changes are saved before execution because the root execution environment is offline; no test pass is claimed. See [exact references and commands](MatrixRangeBoundaryValidation.md). The independent Build 64 CI does not include these additions. All original 358 requirements remain pending.
+Branch `codex/native-diagnostics-20261231` merges the current cloud radian work
+`ceb1e0d21d454c42c8258e245cca245c59621ca6` with boundary-check commit
+`fcd7c0898d46b99d2286c3922c1d7644c1a03c62`. No product source is replaced.
+
+The independent native raster command now selects and builds only
+`AxiomRecognitionTests`. Its new XML gate requires the one actual completed
+case, not merely a host launch. The full native Swift test step remains in place.
+See [native host and observed XML evidence](NativeTestHost.md).
+
+Two matrix XCTest methods and four actual-helper references extend the existing
+120 cases. They verify the smallest nonzero coordinate, explicit errors for
+unrepresentable coordinates, and inconsistency before projection. The checker
+also preserves a structured failure receipt for a malformed solve envelope.
+See [references and commands](MatrixRangeBoundaryValidation.md).
+
+At commit time, root's execution environment remains offline. The new focused
+Linux workflow will execute these checks and preserve source-specific logs.
+It cannot validate the new Darwin test-product invocation. Build 64's separate
+Mac run does not include this workflow change. All 358 original requirements
+remain pending final acceptance; no release or tag is authorized by these checks.
+
+
+## RadianArithmetic on `codex/cloud-computation-20261231`, build 64
+
+Parent `3e569da64e28916365fac703b844c4c2f2bc3aef`. The source fingerprint is
+`07c25d98dbc6acf29cd6e527c63ba86ff738492c14d953290cfff55d99bc9d2b`. [Results and commands](Evidence/Cloud-RadianArithmetic.json)
+and [raw outputs](Evidence/Cloud-RadianArithmetic.zip) are from Linux before the push.
+
+Removed the rounded-π remainder test that turned numeric inputs into false zeros and poles. Direct symbolic turns retain their rational offsets through the native Arb calculation. The CLI and MCP improved from 67/138 each to 138/138. The ABI passed all 138 radian, 94 existing scientific, 18 boundary and 94 concurrent checks. Linux passed 1113 XCTest, 70 Swift Testing and 41 executable suites.
+
+[Radian rules and limits](RadianArithmetic.md) explain when a source
+constant survives evaluation. [Build 64 before this change](Evidence/Cloud-build64-Results.json)
+matched the [PR 1 portable job](https://github.com/airanluo-dot/Axiom/actions/runs/52914142268/job/163818420685)
+with an identical tree, 1108 XCTest, 70 Swift Testing and 40 suites. The
+[Mac job](https://github.com/airanluo-dot/Axiom/actions/runs/52914142268/job/163818420291)
+is now running that earlier tree. These radian changes need separate Darwin
+verification. Next audit rational graph contacts and asymptotes using
+FunctionFeatureAnalysis.swift and the original denominator exclusions.
 
 ## Native64 on `codex/cloud-computation-20261231`, build 64
 

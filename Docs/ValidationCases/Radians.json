@@ -1,0 +1,2618 @@
+{
+  "schemaVersion": 1,
+  "reference": "mpmath 1.3.0, 480 and 650 decimal places, exact input bits or symbolic rational turns. Cardinal values and poles are specified analytically.",
+  "cases": [
+    {
+      "id": "numeric-0-sin",
+      "requirement": "FN-001",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "sin(x)",
+          "angleMode": "radians",
+          "variables": {
+            "x": 3537118876014220.0
+          }
+        }
+      },
+      "expected": {
+        "piMultiple": "0",
+        "radianOffset": "3537118876014220",
+        "realHex": "-0x1.197d8b5f1b887p-3",
+        "maximumULPs": 2
+      }
+    },
+    {
+      "id": "numeric-0-cos",
+      "requirement": "FN-002",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "cos(x)",
+          "angleMode": "radians",
+          "variables": {
+            "x": 3537118876014220.0
+          }
+        }
+      },
+      "expected": {
+        "piMultiple": "0",
+        "radianOffset": "3537118876014220",
+        "realHex": "0x1.fb240562f5a4dp-1",
+        "maximumULPs": 2
+      }
+    },
+    {
+      "id": "numeric-0-tan",
+      "requirement": "FN-003",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "tan(x)",
+          "angleMode": "radians",
+          "variables": {
+            "x": 3537118876014220.0
+          }
+        }
+      },
+      "expected": {
+        "piMultiple": "0",
+        "radianOffset": "3537118876014220",
+        "realHex": "-0x1.1c30050dfdf16p-3",
+        "maximumULPs": 2
+      }
+    },
+    {
+      "id": "numeric-0-csc",
+      "requirement": "FN-004",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "csc(x)",
+          "angleMode": "radians",
+          "variables": {
+            "x": 3537118876014220.0
+          }
+        }
+      },
+      "expected": {
+        "piMultiple": "0",
+        "radianOffset": "3537118876014220",
+        "realHex": "-0x1.d1a2c12a330cep+2",
+        "maximumULPs": 2
+      }
+    },
+    {
+      "id": "numeric-0-sec",
+      "requirement": "FN-005",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "sec(x)",
+          "angleMode": "radians",
+          "variables": {
+            "x": 3537118876014220.0
+          }
+        }
+      },
+      "expected": {
+        "piMultiple": "0",
+        "radianOffset": "3537118876014220",
+        "realHex": "0x1.0273f30054bd3p+0",
+        "maximumULPs": 2
+      }
+    },
+    {
+      "id": "numeric-0-cot",
+      "requirement": "FN-006",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "cot(x)",
+          "angleMode": "radians",
+          "variables": {
+            "x": 3537118876014220.0
+          }
+        }
+      },
+      "expected": {
+        "piMultiple": "0",
+        "radianOffset": "3537118876014220",
+        "realHex": "-0x1.cd376c9ef4f50p+2",
+        "maximumULPs": 2
+      }
+    },
+    {
+      "id": "numeric-1-sin",
+      "requirement": "FN-001",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "sin(x)",
+          "angleMode": "radians",
+          "variables": {
+            "x": -3537118876014220.0
+          }
+        }
+      },
+      "expected": {
+        "piMultiple": "0",
+        "radianOffset": "-3537118876014220",
+        "realHex": "0x1.197d8b5f1b887p-3",
+        "maximumULPs": 2
+      }
+    },
+    {
+      "id": "numeric-1-cos",
+      "requirement": "FN-002",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "cos(x)",
+          "angleMode": "radians",
+          "variables": {
+            "x": -3537118876014220.0
+          }
+        }
+      },
+      "expected": {
+        "piMultiple": "0",
+        "radianOffset": "-3537118876014220",
+        "realHex": "0x1.fb240562f5a4dp-1",
+        "maximumULPs": 2
+      }
+    },
+    {
+      "id": "numeric-1-tan",
+      "requirement": "FN-003",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "tan(x)",
+          "angleMode": "radians",
+          "variables": {
+            "x": -3537118876014220.0
+          }
+        }
+      },
+      "expected": {
+        "piMultiple": "0",
+        "radianOffset": "-3537118876014220",
+        "realHex": "0x1.1c30050dfdf16p-3",
+        "maximumULPs": 2
+      }
+    },
+    {
+      "id": "numeric-1-csc",
+      "requirement": "FN-004",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "csc(x)",
+          "angleMode": "radians",
+          "variables": {
+            "x": -3537118876014220.0
+          }
+        }
+      },
+      "expected": {
+        "piMultiple": "0",
+        "radianOffset": "-3537118876014220",
+        "realHex": "0x1.d1a2c12a330cep+2",
+        "maximumULPs": 2
+      }
+    },
+    {
+      "id": "numeric-1-sec",
+      "requirement": "FN-005",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "sec(x)",
+          "angleMode": "radians",
+          "variables": {
+            "x": -3537118876014220.0
+          }
+        }
+      },
+      "expected": {
+        "piMultiple": "0",
+        "radianOffset": "-3537118876014220",
+        "realHex": "0x1.0273f30054bd3p+0",
+        "maximumULPs": 2
+      }
+    },
+    {
+      "id": "numeric-1-cot",
+      "requirement": "FN-006",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "cot(x)",
+          "angleMode": "radians",
+          "variables": {
+            "x": -3537118876014220.0
+          }
+        }
+      },
+      "expected": {
+        "piMultiple": "0",
+        "radianOffset": "-3537118876014220",
+        "realHex": "0x1.cd376c9ef4f50p+2",
+        "maximumULPs": 2
+      }
+    },
+    {
+      "id": "numeric-2-sin",
+      "requirement": "FN-001",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "sin(x)",
+          "angleMode": "radians",
+          "variables": {
+            "x": 3.141592653589793
+          }
+        }
+      },
+      "expected": {
+        "piMultiple": "0",
+        "radianOffset": "884279719003555/281474976710656",
+        "realHex": "0x1.1a62633145c07p-53",
+        "maximumULPs": 2
+      }
+    },
+    {
+      "id": "numeric-2-cos",
+      "requirement": "FN-002",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "cos(x)",
+          "angleMode": "radians",
+          "variables": {
+            "x": 3.141592653589793
+          }
+        }
+      },
+      "expected": {
+        "piMultiple": "0",
+        "radianOffset": "884279719003555/281474976710656",
+        "realHex": "-0x1.0000000000000p+0",
+        "maximumULPs": 2
+      }
+    },
+    {
+      "id": "numeric-2-tan",
+      "requirement": "FN-003",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "tan(x)",
+          "angleMode": "radians",
+          "variables": {
+            "x": 3.141592653589793
+          }
+        }
+      },
+      "expected": {
+        "piMultiple": "0",
+        "radianOffset": "884279719003555/281474976710656",
+        "realHex": "-0x1.1a62633145c07p-53",
+        "maximumULPs": 2
+      }
+    },
+    {
+      "id": "numeric-2-csc",
+      "requirement": "FN-004",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "csc(x)",
+          "angleMode": "radians",
+          "variables": {
+            "x": 3.141592653589793
+          }
+        }
+      },
+      "expected": {
+        "piMultiple": "0",
+        "radianOffset": "884279719003555/281474976710656",
+        "realHex": "0x1.d02967c31cdb5p+52",
+        "maximumULPs": 2
+      }
+    },
+    {
+      "id": "numeric-2-sec",
+      "requirement": "FN-005",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "sec(x)",
+          "angleMode": "radians",
+          "variables": {
+            "x": 3.141592653589793
+          }
+        }
+      },
+      "expected": {
+        "piMultiple": "0",
+        "radianOffset": "884279719003555/281474976710656",
+        "realHex": "-0x1.0000000000000p+0",
+        "maximumULPs": 2
+      }
+    },
+    {
+      "id": "numeric-2-cot",
+      "requirement": "FN-006",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "cot(x)",
+          "angleMode": "radians",
+          "variables": {
+            "x": 3.141592653589793
+          }
+        }
+      },
+      "expected": {
+        "piMultiple": "0",
+        "radianOffset": "884279719003555/281474976710656",
+        "realHex": "-0x1.d02967c31cdb5p+52",
+        "maximumULPs": 2
+      }
+    },
+    {
+      "id": "numeric-3-sin",
+      "requirement": "FN-001",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "sin(x)",
+          "angleMode": "radians",
+          "variables": {
+            "x": 1.5707963267948966
+          }
+        }
+      },
+      "expected": {
+        "piMultiple": "0",
+        "radianOffset": "884279719003555/562949953421312",
+        "realHex": "0x1.0000000000000p+0",
+        "maximumULPs": 2
+      }
+    },
+    {
+      "id": "numeric-3-cos",
+      "requirement": "FN-002",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "cos(x)",
+          "angleMode": "radians",
+          "variables": {
+            "x": 1.5707963267948966
+          }
+        }
+      },
+      "expected": {
+        "piMultiple": "0",
+        "radianOffset": "884279719003555/562949953421312",
+        "realHex": "0x1.1a62633145c07p-54",
+        "maximumULPs": 2
+      }
+    },
+    {
+      "id": "numeric-3-tan",
+      "requirement": "FN-003",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "tan(x)",
+          "angleMode": "radians",
+          "variables": {
+            "x": 1.5707963267948966
+          }
+        }
+      },
+      "expected": {
+        "piMultiple": "0",
+        "radianOffset": "884279719003555/562949953421312",
+        "realHex": "0x1.d02967c31cdb5p+53",
+        "maximumULPs": 2
+      }
+    },
+    {
+      "id": "numeric-3-csc",
+      "requirement": "FN-004",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "csc(x)",
+          "angleMode": "radians",
+          "variables": {
+            "x": 1.5707963267948966
+          }
+        }
+      },
+      "expected": {
+        "piMultiple": "0",
+        "radianOffset": "884279719003555/562949953421312",
+        "realHex": "0x1.0000000000000p+0",
+        "maximumULPs": 2
+      }
+    },
+    {
+      "id": "numeric-3-sec",
+      "requirement": "FN-005",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "sec(x)",
+          "angleMode": "radians",
+          "variables": {
+            "x": 1.5707963267948966
+          }
+        }
+      },
+      "expected": {
+        "piMultiple": "0",
+        "radianOffset": "884279719003555/562949953421312",
+        "realHex": "0x1.d02967c31cdb5p+53",
+        "maximumULPs": 2
+      }
+    },
+    {
+      "id": "numeric-3-cot",
+      "requirement": "FN-006",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "cot(x)",
+          "angleMode": "radians",
+          "variables": {
+            "x": 1.5707963267948966
+          }
+        }
+      },
+      "expected": {
+        "piMultiple": "0",
+        "radianOffset": "884279719003555/562949953421312",
+        "realHex": "0x1.1a62633145c07p-54",
+        "maximumULPs": 2
+      }
+    },
+    {
+      "id": "numeric-4-sin",
+      "requirement": "FN-001",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "sin(x)",
+          "angleMode": "radians",
+          "variables": {
+            "x": -1.5707963267948966
+          }
+        }
+      },
+      "expected": {
+        "piMultiple": "0",
+        "radianOffset": "-884279719003555/562949953421312",
+        "realHex": "-0x1.0000000000000p+0",
+        "maximumULPs": 2
+      }
+    },
+    {
+      "id": "numeric-4-cos",
+      "requirement": "FN-002",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "cos(x)",
+          "angleMode": "radians",
+          "variables": {
+            "x": -1.5707963267948966
+          }
+        }
+      },
+      "expected": {
+        "piMultiple": "0",
+        "radianOffset": "-884279719003555/562949953421312",
+        "realHex": "0x1.1a62633145c07p-54",
+        "maximumULPs": 2
+      }
+    },
+    {
+      "id": "numeric-4-tan",
+      "requirement": "FN-003",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "tan(x)",
+          "angleMode": "radians",
+          "variables": {
+            "x": -1.5707963267948966
+          }
+        }
+      },
+      "expected": {
+        "piMultiple": "0",
+        "radianOffset": "-884279719003555/562949953421312",
+        "realHex": "-0x1.d02967c31cdb5p+53",
+        "maximumULPs": 2
+      }
+    },
+    {
+      "id": "numeric-4-csc",
+      "requirement": "FN-004",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "csc(x)",
+          "angleMode": "radians",
+          "variables": {
+            "x": -1.5707963267948966
+          }
+        }
+      },
+      "expected": {
+        "piMultiple": "0",
+        "radianOffset": "-884279719003555/562949953421312",
+        "realHex": "-0x1.0000000000000p+0",
+        "maximumULPs": 2
+      }
+    },
+    {
+      "id": "numeric-4-sec",
+      "requirement": "FN-005",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "sec(x)",
+          "angleMode": "radians",
+          "variables": {
+            "x": -1.5707963267948966
+          }
+        }
+      },
+      "expected": {
+        "piMultiple": "0",
+        "radianOffset": "-884279719003555/562949953421312",
+        "realHex": "0x1.d02967c31cdb5p+53",
+        "maximumULPs": 2
+      }
+    },
+    {
+      "id": "numeric-4-cot",
+      "requirement": "FN-006",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "cot(x)",
+          "angleMode": "radians",
+          "variables": {
+            "x": -1.5707963267948966
+          }
+        }
+      },
+      "expected": {
+        "piMultiple": "0",
+        "radianOffset": "-884279719003555/562949953421312",
+        "realHex": "-0x1.1a62633145c07p-54",
+        "maximumULPs": 2
+      }
+    },
+    {
+      "id": "numeric-5-sin",
+      "requirement": "FN-001",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "sin(x)",
+          "angleMode": "radians",
+          "variables": {
+            "x": 9.42477796076938
+          }
+        }
+      },
+      "expected": {
+        "piMultiple": "0",
+        "radianOffset": "2652839157010665/281474976710656",
+        "realHex": "0x1.a79394c9e8a0ap-52",
+        "maximumULPs": 2
+      }
+    },
+    {
+      "id": "numeric-5-cos",
+      "requirement": "FN-002",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "cos(x)",
+          "angleMode": "radians",
+          "variables": {
+            "x": 9.42477796076938
+          }
+        }
+      },
+      "expected": {
+        "piMultiple": "0",
+        "radianOffset": "2652839157010665/281474976710656",
+        "realHex": "-0x1.0000000000000p+0",
+        "maximumULPs": 2
+      }
+    },
+    {
+      "id": "numeric-5-tan",
+      "requirement": "FN-003",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "tan(x)",
+          "angleMode": "radians",
+          "variables": {
+            "x": 9.42477796076938
+          }
+        }
+      },
+      "expected": {
+        "piMultiple": "0",
+        "radianOffset": "2652839157010665/281474976710656",
+        "realHex": "-0x1.a79394c9e8a0ap-52",
+        "maximumULPs": 2
+      }
+    },
+    {
+      "id": "numeric-5-csc",
+      "requirement": "FN-004",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "csc(x)",
+          "angleMode": "radians",
+          "variables": {
+            "x": 9.42477796076938
+          }
+        }
+      },
+      "expected": {
+        "piMultiple": "0",
+        "radianOffset": "2652839157010665/281474976710656",
+        "realHex": "0x1.3570efd768923p+51",
+        "maximumULPs": 2
+      }
+    },
+    {
+      "id": "numeric-5-sec",
+      "requirement": "FN-005",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "sec(x)",
+          "angleMode": "radians",
+          "variables": {
+            "x": 9.42477796076938
+          }
+        }
+      },
+      "expected": {
+        "piMultiple": "0",
+        "radianOffset": "2652839157010665/281474976710656",
+        "realHex": "-0x1.0000000000000p+0",
+        "maximumULPs": 2
+      }
+    },
+    {
+      "id": "numeric-5-cot",
+      "requirement": "FN-006",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "cot(x)",
+          "angleMode": "radians",
+          "variables": {
+            "x": 9.42477796076938
+          }
+        }
+      },
+      "expected": {
+        "piMultiple": "0",
+        "radianOffset": "2652839157010665/281474976710656",
+        "realHex": "-0x1.3570efd768923p+51",
+        "maximumULPs": 2
+      }
+    },
+    {
+      "id": "numeric-6-sin",
+      "requirement": "FN-001",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "sin(x)",
+          "angleMode": "radians",
+          "variables": {
+            "x": 10.995574287564276
+          }
+        }
+      },
+      "expected": {
+        "piMultiple": "0",
+        "radianOffset": "6189958033024885/562949953421312",
+        "realHex": "-0x1.0000000000000p+0",
+        "maximumULPs": 2
+      }
+    },
+    {
+      "id": "numeric-6-cos",
+      "requirement": "FN-002",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "cos(x)",
+          "angleMode": "radians",
+          "variables": {
+            "x": 10.995574287564276
+          }
+        }
+      },
+      "expected": {
+        "piMultiple": "0",
+        "radianOffset": "6189958033024885/562949953421312",
+        "realHex": "-0x1.ee2c2d963a10cp-52",
+        "maximumULPs": 2
+      }
+    },
+    {
+      "id": "numeric-6-tan",
+      "requirement": "FN-003",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "tan(x)",
+          "angleMode": "radians",
+          "variables": {
+            "x": 10.995574287564276
+          }
+        }
+      },
+      "expected": {
+        "piMultiple": "0",
+        "radianOffset": "6189958033024885/562949953421312",
+        "realHex": "0x1.093c3b4aebeb1p+51",
+        "maximumULPs": 2
+      }
+    },
+    {
+      "id": "numeric-6-csc",
+      "requirement": "FN-004",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "csc(x)",
+          "angleMode": "radians",
+          "variables": {
+            "x": 10.995574287564276
+          }
+        }
+      },
+      "expected": {
+        "piMultiple": "0",
+        "radianOffset": "6189958033024885/562949953421312",
+        "realHex": "-0x1.0000000000000p+0",
+        "maximumULPs": 2
+      }
+    },
+    {
+      "id": "numeric-6-sec",
+      "requirement": "FN-005",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "sec(x)",
+          "angleMode": "radians",
+          "variables": {
+            "x": 10.995574287564276
+          }
+        }
+      },
+      "expected": {
+        "piMultiple": "0",
+        "radianOffset": "6189958033024885/562949953421312",
+        "realHex": "-0x1.093c3b4aebeb1p+51",
+        "maximumULPs": 2
+      }
+    },
+    {
+      "id": "numeric-6-cot",
+      "requirement": "FN-006",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "cot(x)",
+          "angleMode": "radians",
+          "variables": {
+            "x": 10.995574287564276
+          }
+        }
+      },
+      "expected": {
+        "piMultiple": "0",
+        "radianOffset": "6189958033024885/562949953421312",
+        "realHex": "0x1.ee2c2d963a10cp-52",
+        "maximumULPs": 2
+      }
+    },
+    {
+      "id": "numeric-7-sin",
+      "requirement": "FN-001",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "sin(x)",
+          "angleMode": "radians",
+          "variables": {
+            "x": 3.1415926535897927
+          }
+        }
+      },
+      "expected": {
+        "piMultiple": "0",
+        "radianOffset": "7074237752028439/2251799813685248",
+        "realHex": "0x1.469898cc51702p-51",
+        "maximumULPs": 2
+      }
+    },
+    {
+      "id": "numeric-7-cos",
+      "requirement": "FN-002",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "cos(x)",
+          "angleMode": "radians",
+          "variables": {
+            "x": 3.1415926535897927
+          }
+        }
+      },
+      "expected": {
+        "piMultiple": "0",
+        "radianOffset": "7074237752028439/2251799813685248",
+        "realHex": "-0x1.0000000000000p+0",
+        "maximumULPs": 2
+      }
+    },
+    {
+      "id": "numeric-7-tan",
+      "requirement": "FN-003",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "tan(x)",
+          "angleMode": "radians",
+          "variables": {
+            "x": 3.1415926535897927
+          }
+        }
+      },
+      "expected": {
+        "piMultiple": "0",
+        "radianOffset": "7074237752028439/2251799813685248",
+        "realHex": "-0x1.469898cc51702p-51",
+        "maximumULPs": 2
+      }
+    },
+    {
+      "id": "numeric-7-csc",
+      "requirement": "FN-004",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "csc(x)",
+          "angleMode": "radians",
+          "variables": {
+            "x": 3.1415926535897927
+          }
+        }
+      },
+      "expected": {
+        "piMultiple": "0",
+        "radianOffset": "7074237752028439/2251799813685248",
+        "realHex": "0x1.9153d9443ed0bp+50",
+        "maximumULPs": 2
+      }
+    },
+    {
+      "id": "numeric-7-sec",
+      "requirement": "FN-005",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "sec(x)",
+          "angleMode": "radians",
+          "variables": {
+            "x": 3.1415926535897927
+          }
+        }
+      },
+      "expected": {
+        "piMultiple": "0",
+        "radianOffset": "7074237752028439/2251799813685248",
+        "realHex": "-0x1.0000000000000p+0",
+        "maximumULPs": 2
+      }
+    },
+    {
+      "id": "numeric-7-cot",
+      "requirement": "FN-006",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "cot(x)",
+          "angleMode": "radians",
+          "variables": {
+            "x": 3.1415926535897927
+          }
+        }
+      },
+      "expected": {
+        "piMultiple": "0",
+        "radianOffset": "7074237752028439/2251799813685248",
+        "realHex": "-0x1.9153d9443ed0bp+50",
+        "maximumULPs": 2
+      }
+    },
+    {
+      "id": "numeric-8-sin",
+      "requirement": "FN-001",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "sin(x)",
+          "angleMode": "radians",
+          "variables": {
+            "x": 1.5707963267948968
+          }
+        }
+      },
+      "expected": {
+        "piMultiple": "0",
+        "radianOffset": "7074237752028441/4503599627370496",
+        "realHex": "0x1.0000000000000p+0",
+        "maximumULPs": 2
+      }
+    },
+    {
+      "id": "numeric-8-cos",
+      "requirement": "FN-002",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "cos(x)",
+          "angleMode": "radians",
+          "variables": {
+            "x": 1.5707963267948968
+          }
+        }
+      },
+      "expected": {
+        "piMultiple": "0",
+        "radianOffset": "7074237752028441/4503599627370496",
+        "realHex": "-0x1.72cece675d1fdp-53",
+        "maximumULPs": 2
+      }
+    },
+    {
+      "id": "numeric-8-tan",
+      "requirement": "FN-003",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "tan(x)",
+          "angleMode": "radians",
+          "variables": {
+            "x": 1.5707963267948968
+          }
+        }
+      },
+      "expected": {
+        "piMultiple": "0",
+        "radianOffset": "7074237752028441/4503599627370496",
+        "realHex": "-0x1.617a15494767ap+52",
+        "maximumULPs": 2
+      }
+    },
+    {
+      "id": "numeric-8-csc",
+      "requirement": "FN-004",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "csc(x)",
+          "angleMode": "radians",
+          "variables": {
+            "x": 1.5707963267948968
+          }
+        }
+      },
+      "expected": {
+        "piMultiple": "0",
+        "radianOffset": "7074237752028441/4503599627370496",
+        "realHex": "0x1.0000000000000p+0",
+        "maximumULPs": 2
+      }
+    },
+    {
+      "id": "numeric-8-sec",
+      "requirement": "FN-005",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "sec(x)",
+          "angleMode": "radians",
+          "variables": {
+            "x": 1.5707963267948968
+          }
+        }
+      },
+      "expected": {
+        "piMultiple": "0",
+        "radianOffset": "7074237752028441/4503599627370496",
+        "realHex": "-0x1.617a15494767ap+52",
+        "maximumULPs": 2
+      }
+    },
+    {
+      "id": "numeric-8-cot",
+      "requirement": "FN-006",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "cot(x)",
+          "angleMode": "radians",
+          "variables": {
+            "x": 1.5707963267948968
+          }
+        }
+      },
+      "expected": {
+        "piMultiple": "0",
+        "radianOffset": "7074237752028441/4503599627370496",
+        "realHex": "-0x1.72cece675d1fdp-53",
+        "maximumULPs": 2
+      }
+    },
+    {
+      "id": "numeric-9-sin",
+      "requirement": "FN-001",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "sin(x)",
+          "angleMode": "radians",
+          "variables": {
+            "x": 3454217652357.6367
+          }
+        }
+      },
+      "expected": {
+        "piMultiple": "0",
+        "radianOffset": "884279719003555/256",
+        "realHex": "-0x1.1a626322f4c7dp-13",
+        "maximumULPs": 2
+      }
+    },
+    {
+      "id": "numeric-9-cos",
+      "requirement": "FN-002",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "cos(x)",
+          "angleMode": "radians",
+          "variables": {
+            "x": 3454217652357.6367
+          }
+        }
+      },
+      "expected": {
+        "piMultiple": "0",
+        "radianOffset": "884279719003555/256",
+        "realHex": "0x1.ffffffb220c5fp-1",
+        "maximumULPs": 2
+      }
+    },
+    {
+      "id": "numeric-9-tan",
+      "requirement": "FN-003",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "tan(x)",
+          "angleMode": "radians",
+          "variables": {
+            "x": 3454217652357.6367
+          }
+        }
+      },
+      "expected": {
+        "piMultiple": "0",
+        "radianOffset": "884279719003555/256",
+        "realHex": "-0x1.1a62634de7b1ap-13",
+        "maximumULPs": 2
+      }
+    },
+    {
+      "id": "numeric-9-csc",
+      "requirement": "FN-004",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "csc(x)",
+          "angleMode": "radians",
+          "variables": {
+            "x": 3454217652357.6367
+          }
+        }
+      },
+      "expected": {
+        "piMultiple": "0",
+        "radianOffset": "884279719003555/256",
+        "realHex": "-0x1.d02967daa50e4p+12",
+        "maximumULPs": 2
+      }
+    },
+    {
+      "id": "numeric-9-sec",
+      "requirement": "FN-005",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "sec(x)",
+          "angleMode": "radians",
+          "variables": {
+            "x": 3454217652357.6367
+          }
+        }
+      },
+      "expected": {
+        "piMultiple": "0",
+        "radianOffset": "884279719003555/256",
+        "realHex": "0x1.00000026ef9d1p+0",
+        "maximumULPs": 2
+      }
+    },
+    {
+      "id": "numeric-9-cot",
+      "requirement": "FN-006",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "cot(x)",
+          "angleMode": "radians",
+          "variables": {
+            "x": 3454217652357.6367
+          }
+        }
+      },
+      "expected": {
+        "piMultiple": "0",
+        "radianOffset": "884279719003555/256",
+        "realHex": "-0x1.d02967940c757p+12",
+        "maximumULPs": 2
+      }
+    },
+    {
+      "id": "numeric-10-sin",
+      "requirement": "FN-001",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "sin(x)",
+          "angleMode": "radians",
+          "variables": {
+            "x": 1.0283659886096346e+151
+          }
+        }
+      },
+      "expected": {
+        "piMultiple": "0",
+        "radianOffset": "10283659886096346332388651119601879667936090962799783299945354078992167001461803655092974356526499269948745432116623923625284071479712414012022225633280",
+        "realHex": "0x1.7743240b6335dp-2",
+        "maximumULPs": 2
+      }
+    },
+    {
+      "id": "numeric-10-cos",
+      "requirement": "FN-002",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "cos(x)",
+          "angleMode": "radians",
+          "variables": {
+            "x": 1.0283659886096346e+151
+          }
+        }
+      },
+      "expected": {
+        "piMultiple": "0",
+        "radianOffset": "10283659886096346332388651119601879667936090962799783299945354078992167001461803655092974356526499269948745432116623923625284071479712414012022225633280",
+        "realHex": "0x1.dc6174990a7c7p-1",
+        "maximumULPs": 2
+      }
+    },
+    {
+      "id": "numeric-10-tan",
+      "requirement": "FN-003",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "tan(x)",
+          "angleMode": "radians",
+          "variables": {
+            "x": 1.0283659886096346e+151
+          }
+        }
+      },
+      "expected": {
+        "piMultiple": "0",
+        "radianOffset": "10283659886096346332388651119601879667936090962799783299945354078992167001461803655092974356526499269948745432116623923625284071479712414012022225633280",
+        "realHex": "0x1.935225ca489f9p-2",
+        "maximumULPs": 2
+      }
+    },
+    {
+      "id": "numeric-10-csc",
+      "requirement": "FN-004",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "csc(x)",
+          "angleMode": "radians",
+          "variables": {
+            "x": 1.0283659886096346e+151
+          }
+        }
+      },
+      "expected": {
+        "piMultiple": "0",
+        "radianOffset": "10283659886096346332388651119601879667936090962799783299945354078992167001461803655092974356526499269948745432116623923625284071479712414012022225633280",
+        "realHex": "0x1.5d47f305f7addp+1",
+        "maximumULPs": 2
+      }
+    },
+    {
+      "id": "numeric-10-sec",
+      "requirement": "FN-005",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "sec(x)",
+          "angleMode": "radians",
+          "variables": {
+            "x": 1.0283659886096346e+151
+          }
+        }
+      },
+      "expected": {
+        "piMultiple": "0",
+        "radianOffset": "10283659886096346332388651119601879667936090962799783299945354078992167001461803655092974356526499269948745432116623923625284071479712414012022225633280",
+        "realHex": "0x1.13242c16d065cp+0",
+        "maximumULPs": 2
+      }
+    },
+    {
+      "id": "numeric-10-cot",
+      "requirement": "FN-006",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "cot(x)",
+          "angleMode": "radians",
+          "variables": {
+            "x": 1.0283659886096346e+151
+          }
+        }
+      },
+      "expected": {
+        "piMultiple": "0",
+        "radianOffset": "10283659886096346332388651119601879667936090962799783299945354078992167001461803655092974356526499269948745432116623923625284071479712414012022225633280",
+        "realHex": "0x1.44fb5f9bcb1bdp+1",
+        "maximumULPs": 2
+      }
+    },
+    {
+      "id": "numeric-11-sin",
+      "requirement": "FN-001",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "sin(x)",
+          "angleMode": "radians",
+          "variables": {
+            "x": 1.4119048864730642e+308
+          }
+        }
+      },
+      "expected": {
+        "piMultiple": "0",
+        "radianOffset": "141190488647306421447650089293913731907626775738114560133372109190931532986576817375121144912520409591678244216602207109982391058297114742461388431643517053285267846580386365035455541157659313843168961791672511086016542447447426912775200988259792474734345713040884522819200030511007202065832564333093186437120",
+        "realHex": "0x1.85bd7e7a60dc2p-1",
+        "maximumULPs": 2
+      }
+    },
+    {
+      "id": "numeric-11-cos",
+      "requirement": "FN-002",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "cos(x)",
+          "angleMode": "radians",
+          "variables": {
+            "x": 1.4119048864730642e+308
+          }
+        }
+      },
+      "expected": {
+        "piMultiple": "0",
+        "radianOffset": "141190488647306421447650089293913731907626775738114560133372109190931532986576817375121144912520409591678244216602207109982391058297114742461388431643517053285267846580386365035455541157659313843168961791672511086016542447447426912775200988259792474734345713040884522819200030511007202065832564333093186437120",
+        "realHex": "-0x1.4c08b34d42540p-1",
+        "maximumULPs": 2
+      }
+    },
+    {
+      "id": "numeric-11-tan",
+      "requirement": "FN-003",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "tan(x)",
+          "angleMode": "radians",
+          "variables": {
+            "x": 1.4119048864730642e+308
+          }
+        }
+      },
+      "expected": {
+        "piMultiple": "0",
+        "radianOffset": "141190488647306421447650089293913731907626775738114560133372109190931532986576817375121144912520409591678244216602207109982391058297114742461388431643517053285267846580386365035455541157659313843168961791672511086016542447447426912775200988259792474734345713040884522819200030511007202065832564333093186437120",
+        "realHex": "-0x1.2c7de7630721fp+0",
+        "maximumULPs": 2
+      }
+    },
+    {
+      "id": "numeric-11-csc",
+      "requirement": "FN-004",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "csc(x)",
+          "angleMode": "radians",
+          "variables": {
+            "x": 1.4119048864730642e+308
+          }
+        }
+      },
+      "expected": {
+        "piMultiple": "0",
+        "radianOffset": "141190488647306421447650089293913731907626775738114560133372109190931532986576817375121144912520409591678244216602207109982391058297114742461388431643517053285267846580386365035455541157659313843168961791672511086016542447447426912775200988259792474734345713040884522819200030511007202065832564333093186437120",
+        "realHex": "0x1.504e5ad1062f3p+0",
+        "maximumULPs": 2
+      }
+    },
+    {
+      "id": "numeric-11-sec",
+      "requirement": "FN-005",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "sec(x)",
+          "angleMode": "radians",
+          "variables": {
+            "x": 1.4119048864730642e+308
+          }
+        }
+      },
+      "expected": {
+        "piMultiple": "0",
+        "radianOffset": "141190488647306421447650089293913731907626775738114560133372109190931532986576817375121144912520409591678244216602207109982391058297114742461388431643517053285267846580386365035455541157659313843168961791672511086016542447447426912775200988259792474734345713040884522819200030511007202065832564333093186437120",
+        "realHex": "-0x1.8ac138a816edcp+0",
+        "maximumULPs": 2
+      }
+    },
+    {
+      "id": "numeric-11-cot",
+      "requirement": "FN-006",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "cot(x)",
+          "angleMode": "radians",
+          "variables": {
+            "x": 1.4119048864730642e+308
+          }
+        }
+      },
+      "expected": {
+        "piMultiple": "0",
+        "radianOffset": "141190488647306421447650089293913731907626775738114560133372109190931532986576817375121144912520409591678244216602207109982391058297114742461388431643517053285267846580386365035455541157659313843168961791672511086016542447447426912775200988259792474734345713040884522819200030511007202065832564333093186437120",
+        "realHex": "-0x1.b4310bc632c17p-1",
+        "maximumULPs": 2
+      }
+    },
+    {
+      "id": "numeric-12-sin",
+      "requirement": "FN-001",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "sin(x)",
+          "angleMode": "radians",
+          "variables": {
+            "x": -4.8773794333371475e+231
+          }
+        }
+      },
+      "expected": {
+        "piMultiple": "0",
+        "radianOffset": "-4877379433337147540656736401341362791870982592765386340606223791967909808123146786263519097605967898146356363905769354273723105679194829210346776878602795379672538191662101532347574734302482836061688336924186996820813070248632647680",
+        "realHex": "0x1.892a70dfcaa7dp-1",
+        "maximumULPs": 2
+      }
+    },
+    {
+      "id": "numeric-12-cos",
+      "requirement": "FN-002",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "cos(x)",
+          "angleMode": "radians",
+          "variables": {
+            "x": -4.8773794333371475e+231
+          }
+        }
+      },
+      "expected": {
+        "piMultiple": "0",
+        "radianOffset": "-4877379433337147540656736401341362791870982592765386340606223791967909808123146786263519097605967898146356363905769354273723105679194829210346776878602795379672538191662101532347574734302482836061688336924186996820813070248632647680",
+        "realHex": "0x1.47f8745d292d2p-1",
+        "maximumULPs": 2
+      }
+    },
+    {
+      "id": "numeric-12-tan",
+      "requirement": "FN-003",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "tan(x)",
+          "angleMode": "radians",
+          "variables": {
+            "x": -4.8773794333371475e+231
+          }
+        }
+      },
+      "expected": {
+        "piMultiple": "0",
+        "radianOffset": "-4877379433337147540656736401341362791870982592765386340606223791967909808123146786263519097605967898146356363905769354273723105679194829210346776878602795379672538191662101532347574734302482836061688336924186996820813070248632647680",
+        "realHex": "0x1.32e38061970b1p+0",
+        "maximumULPs": 2
+      }
+    },
+    {
+      "id": "numeric-12-csc",
+      "requirement": "FN-004",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "csc(x)",
+          "angleMode": "radians",
+          "variables": {
+            "x": -4.8773794333371475e+231
+          }
+        }
+      },
+      "expected": {
+        "piMultiple": "0",
+        "radianOffset": "-4877379433337147540656736401341362791870982592765386340606223791967909808123146786263519097605967898146356363905769354273723105679194829210346776878602795379672538191662101532347574734302482836061688336924186996820813070248632647680",
+        "realHex": "0x1.4d603b6bf2af0p+0",
+        "maximumULPs": 2
+      }
+    },
+    {
+      "id": "numeric-12-sec",
+      "requirement": "FN-005",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "sec(x)",
+          "angleMode": "radians",
+          "variables": {
+            "x": -4.8773794333371475e+231
+          }
+        }
+      },
+      "expected": {
+        "piMultiple": "0",
+        "radianOffset": "-4877379433337147540656736401341362791870982592765386340606223791967909808123146786263519097605967898146356363905769354273723105679194829210346776878602795379672538191662101532347574734302482836061688336924186996820813070248632647680",
+        "realHex": "0x1.8fa54a8aecac1p+0",
+        "maximumULPs": 2
+      }
+    },
+    {
+      "id": "numeric-12-cot",
+      "requirement": "FN-006",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "cot(x)",
+          "angleMode": "radians",
+          "variables": {
+            "x": -4.8773794333371475e+231
+          }
+        }
+      },
+      "expected": {
+        "piMultiple": "0",
+        "radianOffset": "-4877379433337147540656736401341362791870982592765386340606223791967909808123146786263519097605967898146356363905769354273723105679194829210346776878602795379672538191662101532347574734302482836061688336924186996820813070248632647680",
+        "realHex": "0x1.ab1978a960126p-1",
+        "maximumULPs": 2
+      }
+    },
+    {
+      "id": "exact-large-sin",
+      "requirement": "FN-001",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "sin(3537118876014220)",
+          "angleMode": "radians"
+        }
+      },
+      "expected": {
+        "piMultiple": "0",
+        "radianOffset": "3537118876014220",
+        "realHex": "-0x1.197d8b5f1b887p-3",
+        "maximumULPs": 0
+      }
+    },
+    {
+      "id": "exact-shadowed-sin",
+      "requirement": "FN-001",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "sin(pi)",
+          "angleMode": "radians",
+          "variables": {
+            "pi": 3.141592653589793
+          }
+        }
+      },
+      "expected": {
+        "piMultiple": "0",
+        "radianOffset": "884279719003555/281474976710656",
+        "realHex": "0x1.1a62633145c07p-53",
+        "maximumULPs": 2
+      }
+    },
+    {
+      "id": "symbolic-offset-sin",
+      "requirement": "FN-001",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "sin(pi/2+1e-30)",
+          "angleMode": "radians"
+        }
+      },
+      "expected": {
+        "piMultiple": "1/2",
+        "radianOffset": "1/1000000000000000000000000000000",
+        "realHex": "0x1.0000000000000p+0",
+        "maximumULPs": 0
+      }
+    },
+    {
+      "id": "symbolic-offset-negative-sin",
+      "requirement": "FN-001",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "sin(pi-1e-50)",
+          "angleMode": "radians"
+        }
+      },
+      "expected": {
+        "piMultiple": "1",
+        "radianOffset": "-1/100000000000000000000000000000000000000000000000000",
+        "realHex": "0x1.dee7a4ad4b81fp-167",
+        "maximumULPs": 0
+      }
+    },
+    {
+      "id": "symbolic-period-sin",
+      "requirement": "FN-001",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "sin((10^32+1)*tau+pi/3)",
+          "angleMode": "radians"
+        }
+      },
+      "expected": {
+        "piMultiple": "600000000000000000000000000000007/3",
+        "radianOffset": "0",
+        "realHex": "0x1.bb67ae8584caap-1",
+        "maximumULPs": 0
+      }
+    },
+    {
+      "id": "symbolic-inverse-sin",
+      "requirement": "FN-001",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "sin(-pi/3)",
+          "angleMode": "radians"
+        }
+      },
+      "expected": {
+        "piMultiple": "-1/3",
+        "radianOffset": "0",
+        "realHex": "-0x1.bb67ae8584caap-1",
+        "maximumULPs": 0
+      }
+    },
+    {
+      "id": "symbolic-general-sin",
+      "requirement": "FN-001",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "sin((2*pi+1)/7)",
+          "angleMode": "radians"
+        }
+      },
+      "expected": {
+        "piMultiple": "2/7",
+        "radianOffset": "1/7",
+        "realHex": "0x1.b9ab3a592ac4cp-1",
+        "maximumULPs": 0
+      }
+    },
+    {
+      "id": "symbolic-override-sin",
+      "requirement": "FN-001",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "sin(builtin(pi)/6)",
+          "angleMode": "radians",
+          "variables": {
+            "pi": 123
+          }
+        }
+      },
+      "expected": {
+        "piMultiple": "1/6",
+        "radianOffset": "0",
+        "realHex": "0x1.0000000000000p-1",
+        "maximumULPs": 2
+      }
+    },
+    {
+      "id": "exact-large-cos",
+      "requirement": "FN-002",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "cos(3537118876014220)",
+          "angleMode": "radians"
+        }
+      },
+      "expected": {
+        "piMultiple": "0",
+        "radianOffset": "3537118876014220",
+        "realHex": "0x1.fb240562f5a4dp-1",
+        "maximumULPs": 0
+      }
+    },
+    {
+      "id": "exact-shadowed-cos",
+      "requirement": "FN-002",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "cos(pi)",
+          "angleMode": "radians",
+          "variables": {
+            "pi": 3.141592653589793
+          }
+        }
+      },
+      "expected": {
+        "piMultiple": "0",
+        "radianOffset": "884279719003555/281474976710656",
+        "realHex": "-0x1.0000000000000p+0",
+        "maximumULPs": 2
+      }
+    },
+    {
+      "id": "symbolic-offset-cos",
+      "requirement": "FN-002",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "cos(pi/2+1e-30)",
+          "angleMode": "radians"
+        }
+      },
+      "expected": {
+        "piMultiple": "1/2",
+        "radianOffset": "1/1000000000000000000000000000000",
+        "realHex": "-0x1.4484bfeebc2a0p-100",
+        "maximumULPs": 0
+      }
+    },
+    {
+      "id": "symbolic-offset-negative-cos",
+      "requirement": "FN-002",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "cos(pi-1e-50)",
+          "angleMode": "radians"
+        }
+      },
+      "expected": {
+        "piMultiple": "1",
+        "radianOffset": "-1/100000000000000000000000000000000000000000000000000",
+        "realHex": "-0x1.0000000000000p+0",
+        "maximumULPs": 0
+      }
+    },
+    {
+      "id": "symbolic-period-cos",
+      "requirement": "FN-002",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "cos((10^32+1)*tau+pi/3)",
+          "angleMode": "radians"
+        }
+      },
+      "expected": {
+        "piMultiple": "600000000000000000000000000000007/3",
+        "radianOffset": "0",
+        "realHex": "0x1.0000000000000p-1",
+        "maximumULPs": 0
+      }
+    },
+    {
+      "id": "symbolic-inverse-cos",
+      "requirement": "FN-002",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "cos(-pi/3)",
+          "angleMode": "radians"
+        }
+      },
+      "expected": {
+        "piMultiple": "-1/3",
+        "radianOffset": "0",
+        "realHex": "0x1.0000000000000p-1",
+        "maximumULPs": 0
+      }
+    },
+    {
+      "id": "symbolic-general-cos",
+      "requirement": "FN-002",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "cos((2*pi+1)/7)",
+          "angleMode": "radians"
+        }
+      },
+      "expected": {
+        "piMultiple": "2/7",
+        "radianOffset": "1/7",
+        "realHex": "0x1.02fbdb9d78937p-1",
+        "maximumULPs": 0
+      }
+    },
+    {
+      "id": "symbolic-override-cos",
+      "requirement": "FN-002",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "cos(builtin(pi)/6)",
+          "angleMode": "radians",
+          "variables": {
+            "pi": 123
+          }
+        }
+      },
+      "expected": {
+        "piMultiple": "1/6",
+        "radianOffset": "0",
+        "realHex": "0x1.bb67ae8584caap-1",
+        "maximumULPs": 2
+      }
+    },
+    {
+      "id": "exact-large-tan",
+      "requirement": "FN-003",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "tan(3537118876014220)",
+          "angleMode": "radians"
+        }
+      },
+      "expected": {
+        "piMultiple": "0",
+        "radianOffset": "3537118876014220",
+        "realHex": "-0x1.1c30050dfdf16p-3",
+        "maximumULPs": 0
+      }
+    },
+    {
+      "id": "exact-shadowed-tan",
+      "requirement": "FN-003",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "tan(pi)",
+          "angleMode": "radians",
+          "variables": {
+            "pi": 3.141592653589793
+          }
+        }
+      },
+      "expected": {
+        "piMultiple": "0",
+        "radianOffset": "884279719003555/281474976710656",
+        "realHex": "-0x1.1a62633145c07p-53",
+        "maximumULPs": 2
+      }
+    },
+    {
+      "id": "symbolic-offset-tan",
+      "requirement": "FN-003",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "tan(pi/2+1e-30)",
+          "angleMode": "radians"
+        }
+      },
+      "expected": {
+        "piMultiple": "1/2",
+        "radianOffset": "1/1000000000000000000000000000000",
+        "realHex": "-0x1.93e5939a08ceap+99",
+        "maximumULPs": 0
+      }
+    },
+    {
+      "id": "symbolic-offset-negative-tan",
+      "requirement": "FN-003",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "tan(pi-1e-50)",
+          "angleMode": "radians"
+        }
+      },
+      "expected": {
+        "piMultiple": "1",
+        "radianOffset": "-1/100000000000000000000000000000000000000000000000000",
+        "realHex": "-0x1.dee7a4ad4b81fp-167",
+        "maximumULPs": 0
+      }
+    },
+    {
+      "id": "symbolic-period-tan",
+      "requirement": "FN-003",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "tan((10^32+1)*tau+pi/3)",
+          "angleMode": "radians"
+        }
+      },
+      "expected": {
+        "piMultiple": "600000000000000000000000000000007/3",
+        "radianOffset": "0",
+        "realHex": "0x1.bb67ae8584caap+0",
+        "maximumULPs": 0
+      }
+    },
+    {
+      "id": "symbolic-inverse-tan",
+      "requirement": "FN-003",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "tan(-pi/3)",
+          "angleMode": "radians"
+        }
+      },
+      "expected": {
+        "piMultiple": "-1/3",
+        "radianOffset": "0",
+        "realHex": "-0x1.bb67ae8584caap+0",
+        "maximumULPs": 0
+      }
+    },
+    {
+      "id": "symbolic-general-tan",
+      "requirement": "FN-003",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "tan((2*pi+1)/7)",
+          "angleMode": "radians"
+        }
+      },
+      "expected": {
+        "piMultiple": "2/7",
+        "radianOffset": "1/7",
+        "realHex": "0x1.b4948d11176acp+0",
+        "maximumULPs": 0
+      }
+    },
+    {
+      "id": "symbolic-override-tan",
+      "requirement": "FN-003",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "tan(builtin(pi)/6)",
+          "angleMode": "radians",
+          "variables": {
+            "pi": 123
+          }
+        }
+      },
+      "expected": {
+        "piMultiple": "1/6",
+        "radianOffset": "0",
+        "realHex": "0x1.279a74590331cp-1",
+        "maximumULPs": 2
+      }
+    },
+    {
+      "id": "exact-large-csc",
+      "requirement": "FN-004",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "csc(3537118876014220)",
+          "angleMode": "radians"
+        }
+      },
+      "expected": {
+        "piMultiple": "0",
+        "radianOffset": "3537118876014220",
+        "realHex": "-0x1.d1a2c12a330cep+2",
+        "maximumULPs": 0
+      }
+    },
+    {
+      "id": "exact-shadowed-csc",
+      "requirement": "FN-004",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "csc(pi)",
+          "angleMode": "radians",
+          "variables": {
+            "pi": 3.141592653589793
+          }
+        }
+      },
+      "expected": {
+        "piMultiple": "0",
+        "radianOffset": "884279719003555/281474976710656",
+        "realHex": "0x1.d02967c31cdb5p+52",
+        "maximumULPs": 2
+      }
+    },
+    {
+      "id": "symbolic-offset-csc",
+      "requirement": "FN-004",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "csc(pi/2+1e-30)",
+          "angleMode": "radians"
+        }
+      },
+      "expected": {
+        "piMultiple": "1/2",
+        "radianOffset": "1/1000000000000000000000000000000",
+        "realHex": "0x1.0000000000000p+0",
+        "maximumULPs": 0
+      }
+    },
+    {
+      "id": "symbolic-offset-negative-csc",
+      "requirement": "FN-004",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "csc(pi-1e-50)",
+          "angleMode": "radians"
+        }
+      },
+      "expected": {
+        "piMultiple": "1",
+        "radianOffset": "-1/100000000000000000000000000000000000000000000000000",
+        "realHex": "0x1.11b0ec57e649ap+166",
+        "maximumULPs": 0
+      }
+    },
+    {
+      "id": "symbolic-period-csc",
+      "requirement": "FN-004",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "csc((10^32+1)*tau+pi/3)",
+          "angleMode": "radians"
+        }
+      },
+      "expected": {
+        "piMultiple": "600000000000000000000000000000007/3",
+        "radianOffset": "0",
+        "realHex": "0x1.279a74590331cp+0",
+        "maximumULPs": 0
+      }
+    },
+    {
+      "id": "symbolic-inverse-csc",
+      "requirement": "FN-004",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "csc(-pi/3)",
+          "angleMode": "radians"
+        }
+      },
+      "expected": {
+        "piMultiple": "-1/3",
+        "radianOffset": "0",
+        "realHex": "-0x1.279a74590331cp+0",
+        "maximumULPs": 0
+      }
+    },
+    {
+      "id": "symbolic-general-csc",
+      "requirement": "FN-004",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "csc((2*pi+1)/7)",
+          "angleMode": "radians"
+        }
+      },
+      "expected": {
+        "piMultiple": "2/7",
+        "radianOffset": "1/7",
+        "realHex": "0x1.28c3ebf7a8020p+0",
+        "maximumULPs": 0
+      }
+    },
+    {
+      "id": "symbolic-override-csc",
+      "requirement": "FN-004",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "csc(builtin(pi)/6)",
+          "angleMode": "radians",
+          "variables": {
+            "pi": 123
+          }
+        }
+      },
+      "expected": {
+        "piMultiple": "1/6",
+        "radianOffset": "0",
+        "realHex": "0x1.0000000000000p+1",
+        "maximumULPs": 2
+      }
+    },
+    {
+      "id": "exact-large-sec",
+      "requirement": "FN-005",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "sec(3537118876014220)",
+          "angleMode": "radians"
+        }
+      },
+      "expected": {
+        "piMultiple": "0",
+        "radianOffset": "3537118876014220",
+        "realHex": "0x1.0273f30054bd3p+0",
+        "maximumULPs": 0
+      }
+    },
+    {
+      "id": "exact-shadowed-sec",
+      "requirement": "FN-005",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "sec(pi)",
+          "angleMode": "radians",
+          "variables": {
+            "pi": 3.141592653589793
+          }
+        }
+      },
+      "expected": {
+        "piMultiple": "0",
+        "radianOffset": "884279719003555/281474976710656",
+        "realHex": "-0x1.0000000000000p+0",
+        "maximumULPs": 2
+      }
+    },
+    {
+      "id": "symbolic-offset-sec",
+      "requirement": "FN-005",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "sec(pi/2+1e-30)",
+          "angleMode": "radians"
+        }
+      },
+      "expected": {
+        "piMultiple": "1/2",
+        "radianOffset": "1/1000000000000000000000000000000",
+        "realHex": "-0x1.93e5939a08ceap+99",
+        "maximumULPs": 0
+      }
+    },
+    {
+      "id": "symbolic-offset-negative-sec",
+      "requirement": "FN-005",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "sec(pi-1e-50)",
+          "angleMode": "radians"
+        }
+      },
+      "expected": {
+        "piMultiple": "1",
+        "radianOffset": "-1/100000000000000000000000000000000000000000000000000",
+        "realHex": "-0x1.0000000000000p+0",
+        "maximumULPs": 0
+      }
+    },
+    {
+      "id": "symbolic-period-sec",
+      "requirement": "FN-005",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "sec((10^32+1)*tau+pi/3)",
+          "angleMode": "radians"
+        }
+      },
+      "expected": {
+        "piMultiple": "600000000000000000000000000000007/3",
+        "radianOffset": "0",
+        "realHex": "0x1.0000000000000p+1",
+        "maximumULPs": 0
+      }
+    },
+    {
+      "id": "symbolic-inverse-sec",
+      "requirement": "FN-005",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "sec(-pi/3)",
+          "angleMode": "radians"
+        }
+      },
+      "expected": {
+        "piMultiple": "-1/3",
+        "radianOffset": "0",
+        "realHex": "0x1.0000000000000p+1",
+        "maximumULPs": 0
+      }
+    },
+    {
+      "id": "symbolic-general-sec",
+      "requirement": "FN-005",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "sec((2*pi+1)/7)",
+          "angleMode": "radians"
+        }
+      },
+      "expected": {
+        "piMultiple": "2/7",
+        "radianOffset": "1/7",
+        "realHex": "0x1.fa19e2adee6ffp+0",
+        "maximumULPs": 0
+      }
+    },
+    {
+      "id": "symbolic-override-sec",
+      "requirement": "FN-005",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "sec(builtin(pi)/6)",
+          "angleMode": "radians",
+          "variables": {
+            "pi": 123
+          }
+        }
+      },
+      "expected": {
+        "piMultiple": "1/6",
+        "radianOffset": "0",
+        "realHex": "0x1.279a74590331cp+0",
+        "maximumULPs": 2
+      }
+    },
+    {
+      "id": "exact-large-cot",
+      "requirement": "FN-006",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "cot(3537118876014220)",
+          "angleMode": "radians"
+        }
+      },
+      "expected": {
+        "piMultiple": "0",
+        "radianOffset": "3537118876014220",
+        "realHex": "-0x1.cd376c9ef4f50p+2",
+        "maximumULPs": 0
+      }
+    },
+    {
+      "id": "exact-shadowed-cot",
+      "requirement": "FN-006",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "cot(pi)",
+          "angleMode": "radians",
+          "variables": {
+            "pi": 3.141592653589793
+          }
+        }
+      },
+      "expected": {
+        "piMultiple": "0",
+        "radianOffset": "884279719003555/281474976710656",
+        "realHex": "-0x1.d02967c31cdb5p+52",
+        "maximumULPs": 2
+      }
+    },
+    {
+      "id": "symbolic-offset-cot",
+      "requirement": "FN-006",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "cot(pi/2+1e-30)",
+          "angleMode": "radians"
+        }
+      },
+      "expected": {
+        "piMultiple": "1/2",
+        "radianOffset": "1/1000000000000000000000000000000",
+        "realHex": "-0x1.4484bfeebc2a0p-100",
+        "maximumULPs": 0
+      }
+    },
+    {
+      "id": "symbolic-offset-negative-cot",
+      "requirement": "FN-006",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "cot(pi-1e-50)",
+          "angleMode": "radians"
+        }
+      },
+      "expected": {
+        "piMultiple": "1",
+        "radianOffset": "-1/100000000000000000000000000000000000000000000000000",
+        "realHex": "-0x1.11b0ec57e649ap+166",
+        "maximumULPs": 0
+      }
+    },
+    {
+      "id": "symbolic-period-cot",
+      "requirement": "FN-006",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "cot((10^32+1)*tau+pi/3)",
+          "angleMode": "radians"
+        }
+      },
+      "expected": {
+        "piMultiple": "600000000000000000000000000000007/3",
+        "radianOffset": "0",
+        "realHex": "0x1.279a74590331cp-1",
+        "maximumULPs": 0
+      }
+    },
+    {
+      "id": "symbolic-inverse-cot",
+      "requirement": "FN-006",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "cot(-pi/3)",
+          "angleMode": "radians"
+        }
+      },
+      "expected": {
+        "piMultiple": "-1/3",
+        "radianOffset": "0",
+        "realHex": "-0x1.279a74590331cp-1",
+        "maximumULPs": 0
+      }
+    },
+    {
+      "id": "symbolic-general-cot",
+      "requirement": "FN-006",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "cot((2*pi+1)/7)",
+          "angleMode": "radians"
+        }
+      },
+      "expected": {
+        "piMultiple": "2/7",
+        "radianOffset": "1/7",
+        "realHex": "0x1.2c396a7e19ef1p-1",
+        "maximumULPs": 0
+      }
+    },
+    {
+      "id": "symbolic-override-cot",
+      "requirement": "FN-006",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "cot(builtin(pi)/6)",
+          "angleMode": "radians",
+          "variables": {
+            "pi": 123
+          }
+        }
+      },
+      "expected": {
+        "piMultiple": "1/6",
+        "radianOffset": "0",
+        "realHex": "0x1.bb67ae8584caap+0",
+        "maximumULPs": 2
+      }
+    },
+    {
+      "id": "half-turn-sin",
+      "requirement": "FN-001",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "sin(pi)",
+          "angleMode": "radians"
+        }
+      },
+      "expected": {
+        "piMultiple": "1",
+        "radianOffset": "0",
+        "realHex": "0x0.0p+0",
+        "maximumULPs": 0
+      }
+    },
+    {
+      "id": "half-turn-cos",
+      "requirement": "FN-002",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "cos(pi)",
+          "angleMode": "radians"
+        }
+      },
+      "expected": {
+        "piMultiple": "1",
+        "radianOffset": "0",
+        "realHex": "-0x1.0000000000000p+0",
+        "maximumULPs": 0
+      }
+    },
+    {
+      "id": "half-turn-tan",
+      "requirement": "FN-003",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "tan(pi)",
+          "angleMode": "radians"
+        }
+      },
+      "expected": {
+        "piMultiple": "1",
+        "radianOffset": "0",
+        "realHex": "0x0.0p+0",
+        "maximumULPs": 0
+      }
+    },
+    {
+      "id": "half-turn-csc",
+      "requirement": "FN-004",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "csc(pi)",
+          "angleMode": "radians"
+        }
+      },
+      "expected": {
+        "piMultiple": "1",
+        "radianOffset": "0",
+        "error": "division_by_zero"
+      }
+    },
+    {
+      "id": "half-turn-sec",
+      "requirement": "FN-005",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "sec(pi)",
+          "angleMode": "radians"
+        }
+      },
+      "expected": {
+        "piMultiple": "1",
+        "radianOffset": "0",
+        "realHex": "-0x1.0000000000000p+0",
+        "maximumULPs": 0
+      }
+    },
+    {
+      "id": "half-turn-cot",
+      "requirement": "FN-006",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "cot(pi)",
+          "angleMode": "radians"
+        }
+      },
+      "expected": {
+        "piMultiple": "1",
+        "radianOffset": "0",
+        "error": "division_by_zero"
+      }
+    },
+    {
+      "id": "quarter-turn-sin",
+      "requirement": "FN-001",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "sin(pi/2)",
+          "angleMode": "radians"
+        }
+      },
+      "expected": {
+        "piMultiple": "1/2",
+        "radianOffset": "0",
+        "realHex": "0x1.0000000000000p+0",
+        "maximumULPs": 0
+      }
+    },
+    {
+      "id": "quarter-turn-cos",
+      "requirement": "FN-002",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "cos(pi/2)",
+          "angleMode": "radians"
+        }
+      },
+      "expected": {
+        "piMultiple": "1/2",
+        "radianOffset": "0",
+        "realHex": "0x0.0p+0",
+        "maximumULPs": 0
+      }
+    },
+    {
+      "id": "quarter-turn-tan",
+      "requirement": "FN-003",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "tan(pi/2)",
+          "angleMode": "radians"
+        }
+      },
+      "expected": {
+        "piMultiple": "1/2",
+        "radianOffset": "0",
+        "error": "domain_error"
+      }
+    },
+    {
+      "id": "quarter-turn-csc",
+      "requirement": "FN-004",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "csc(pi/2)",
+          "angleMode": "radians"
+        }
+      },
+      "expected": {
+        "piMultiple": "1/2",
+        "radianOffset": "0",
+        "realHex": "0x1.0000000000000p+0",
+        "maximumULPs": 0
+      }
+    },
+    {
+      "id": "quarter-turn-sec",
+      "requirement": "FN-005",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "sec(pi/2)",
+          "angleMode": "radians"
+        }
+      },
+      "expected": {
+        "piMultiple": "1/2",
+        "radianOffset": "0",
+        "error": "division_by_zero"
+      }
+    },
+    {
+      "id": "quarter-turn-cot",
+      "requirement": "FN-006",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "cot(pi/2)",
+          "angleMode": "radians"
+        }
+      },
+      "expected": {
+        "piMultiple": "1/2",
+        "radianOffset": "0",
+        "realHex": "0x0.0p+0",
+        "maximumULPs": 0
+      }
+    }
+  ]
+}

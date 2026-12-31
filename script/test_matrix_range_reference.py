@@ -33,6 +33,8 @@ def check(case, output, error):
             if product(a, b) != identity or product(b, a) != identity:
                 issues.append('Original left or right identity failed')
         elif request['op'] == 'solve':
+            if not isinstance(output, dict):
+                return ['Expected a structured matrix solve result']
             if expected.get('kind') == 'none':
                 if (output.get('kind') != 'none' or output.get('rank') != expected['rank']
                         or output.get('particular') is not None):

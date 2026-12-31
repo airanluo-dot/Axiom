@@ -832,6 +832,9 @@ private final class ComponentPlanner {
             guard let first = arguments.first, case .symbol(let function) = first else { throw MathError.domain("builtin requires a standard function name") }
             actualName = MathEngine.canonicalIdentifier(function); actualArguments = Array(arguments.dropFirst()); builtinOnly = true
             if actualArguments.isEmpty, MathEngine.builtinConstantNames.contains(actualName), !["true", "false"].contains(actualName) {
+                if actualName == "pi" || actualName == "tau" {
+                    return try leaf(node(.call(actualName, [], builtinOnly: true, globals: [:]), kind: .scalar))
+                }
                 return try literal(MathEngine(options: engine.options).evaluate(.symbol(actualName)))
             }
         }
