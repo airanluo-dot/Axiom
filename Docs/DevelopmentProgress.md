@@ -1,5 +1,17 @@
 # Axiom development continuation
 
+## OfflineChecks65 on `codex/cloud-computation-20261231`, build 65
+
+Parent `81a0b9634c5eb1dde7f3098a0bb65195ff818057`. The source fingerprint is
+`ae0cba359709ca85504071c4e71c244de9000819ae610bd2ed19488dd5ba36ed`. [Results and commands](Evidence/Cloud-OfflineChecks65.json)
+and [raw outputs](Evidence/Cloud-OfflineChecks65.zip) are from Linux before the push.
+
+Integrated the independent denial wrapper. The ordinary Mac helper and image checks stay separate from two network-denied repetitions, so a missing isolation service does not suppress other diagnostics. Linux passed seven control methods, including a live loopback exchange, and explicitly refused the Mac-only execution. No offline product result is claimed.
+
+[Isolation procedure](NativeOfflineValidation.md). NATIVE-003 and NATIVE-004
+need actual packaged execution. Next combine the native PNG/PDF validation,
+then inspect the PR results for all independent jobs.
+
 ## IndependentWindows65 on `codex/cloud-computation-20261231`, build 65
 
 Parent `c66511c0c6957e033a28cb459f63a80633290e7e`. The source fingerprint is
@@ -97,6 +109,30 @@ NATIVE-010, NATIVE-013 and NATIVE-014 have no new Mac result yet. Merge
 the matching card background from 9e8e742 without duplicating it. The [Mac
 layout job](https://github.com/airanluo-dot/Axiom/actions/runs/52928668157)
 uses an earlier source. Next run the native preference tests on the combined PR.
+
+## Offline proof controls passed on the recorded source
+
+[Run 52931019167](https://github.com/airanluo-dot/Axiom/actions/runs/52931019167)
+executed all seven portable controls, including a real ephemeral local TCP
+exchange, on `3e9d3fa4b1d1d4956c9ef4dda7f7dae1a04b63cd`. Source syntax and
+358-row metadata checks passed. [Receipt and original log](Evidence/NativeOfflineControls-3e9d3fa.json)
+are saved. No Mac isolation or packaged product ran in this job; NATIVE-003
+remains not_run and pending acceptance. Next execute both original packaged
+suites under the calibrated policy in the next combined native run.
+
+## Calibrated network-denied native verification
+
+Branch `codex/native-offline-20261231`, parent `8f1bf0e810a7b8a49cba20dcc3123cb4a40ad3c5`, Build 65.
+The existing packaged relocation and formula suites will run under a calibrated
+network-denial policy. An actual loopback exchange must work without the policy
+and fail with a permission error under it; unrelated failures never count.
+Original math, image, handwriting, and document checks remain unchanged.
+See [offline verification](NativeOfflineValidation.md).
+
+This commit has no native execution result. The focused Linux workflow checks
+only the proof controls and source metadata. Next merge with the other verified
+module changes and execute the original two native suites once in the combined
+Mac job. Full physical and all 358 final acceptances remain pending.
 
 ## WorkspaceAngleReopen65 on `codex/cloud-computation-20261231`, build 65
 

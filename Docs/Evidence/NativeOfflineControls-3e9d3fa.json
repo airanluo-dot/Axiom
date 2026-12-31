@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "sourceCommit": "3e9d3fa4b1d1d4956c9ef4dda7f7dae1a04b63cd",
+  "branch": "codex/native-offline-20261231",
+  "target": "v0.1.0-beta.1",
+  "build": 65,
+  "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52931019167",
+  "job": "https://github.com/airanluo-dot/Axiom/actions/runs/52931019167/job/163873592432",
+  "environment": "GitHub Actions ubuntu-24.04; Python proof controls only",
+  "workflowConclusion": "success",
+  "controls": {
+    "executed": 7,
+    "failed": 0,
+    "actualLocalTCPExchange": true
+  },
+  "repositoryMetadata": {
+    "originalRequirements": 358,
+    "passed": true,
+    "functionalAcceptance": false
+  },
+  "artifact": {
+    "id": 18315283653,
+    "bytes": 468,
+    "publishedDigest": "sha256:095877b6851a92a01f132a9f09d98671100cae758caff0198fb3246c33ed2f11",
+    "downloadedForIndependentHash": false
+  },
+  "rawJobLog": "Docs/Evidence/NativeOfflineControls-3e9d3fa.log",
+  "nativePolicyCalibrationExecuted": false,
+  "nativeProductExecuted": false,
+  "physicalMacAcceptance": false,
+  "remaining": [
+    "Actual network-denial calibration on Apple Silicon macOS",
+    "Existing packaged relocation and formula recognition commands under that policy",
+    "Native UI offline and physical acceptance",
+    "Full 358-requirement final acceptance"
+  ],
+  "scope": "Seven controls validate proof interpretation and one real local unconfined TCP exchange. They do not run macOS or establish native offline behavior."
+}

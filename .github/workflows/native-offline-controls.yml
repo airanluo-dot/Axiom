@@ -1,0 +1,31 @@
+name: Check native offline proof controls
+on:
+  push:
+    branches: [codex/native-offline-20261231]
+    paths:
+      - script/run_native_offline.py
+      - script/test_native_offline.py
+      - .github/workflows/native-offline-controls.yml
+permissions:
+  contents: read
+jobs:
+  controls:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - name: Run negative proof controls and a real local TCP exchange
+        run: |
+          set -o pipefail
+          mkdir -p artifacts/native-offline-controls
+          python3 -m py_compile script/run_native_offline.py script/test_native_offline.py
+          python3 script/test_native_offline.py 2>&1 | tee artifacts/native-offline-controls/Controls.log
+          python3 script/version.py
+          python3 script/check_repository.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: Native-offline-proof-controls-${{ github.sha }}
+          path: artifacts/native-offline-controls/
+          if-no-files-found: error
+          retention-days: 14
