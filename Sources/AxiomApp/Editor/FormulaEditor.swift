@@ -46,6 +46,14 @@ struct FormulaEditor: View {
                     }.disabled(keyboard.currentSelection == nil)
                 } label: { Image(systemName: "ellipsis.circle") }
                 .menuStyle(.borderlessButton).fixedSize().disabled(isComposing)
+                if !isComposing, keyboard.selectedStructureID == nil,
+                   let entry = tree.matrixShortcut(at: keyboard.currentSelection) {
+                    Button("展开为 \(entry.shortcut.rows) × \(entry.shortcut.columns) 零矩阵") {
+                        keyboard.requestTemplate(.matrix)
+                    }
+                    .controlSize(.small)
+                    .accessibilityHint("替换快捷写法并选中第一个单元格。也可按 Command Option M。")
+                }
                 Spacer()
                 Toggle("源表达式", isOn: $isSourceVisible)
                     .accessibilityIdentifier("formula.source.toggle")

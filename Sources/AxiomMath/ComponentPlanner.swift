@@ -797,6 +797,9 @@ private final class ComponentPlanner {
         }
         if name == "with" { return try scoped(arguments, environment: environment, depth: depth) }
         if name == "for" { return try comprehension(arguments, environment: environment, depth: depth) }
+        if let bindings = try MatrixComprehension.bindings(name, arguments) {
+            return try comprehension(bindings, environment: environment, depth: depth, asMatrix: true)
+        }
         if ["sum", "product", "sequence"].contains(name), arguments.count == 4 || arguments.count == 5 {
             return try sequence(name, arguments, environment: environment, depth: depth)
         }
@@ -975,7 +978,7 @@ private final class ComponentPlanner {
                              kind: nodes[valueID].kind, boolean: nodes[valueID].isBoolean))
     }
 
-    func comprehension(_ arguments: [MathExpression], environment: Environment, depth: Int) throws -> ComponentTree {
+    func comprehension(_ arguments: [MathExpression], environment: Environment, depth: Int, asMatrix: Bool = false) throws -> ComponentTree {
         guard arguments.count >= 3, arguments.count % 2 == 1, arguments.count <= 129 else { throw MathError.functionArity("for", expected: "expression and 1...64 variable/list pairs", actual: arguments.count) }
         var names: [String] = [], collections: [[ComponentTree]] = []
         var controls = Set<String>(), count = 1
@@ -990,6 +993,7 @@ private final class ComponentPlanner {
             guard !multiplied.overflow, multiplied.partialValue <= 100_000 else { throw MathError.resourceLimit("A comprehension exceeds 100000 combinations") }
             count = multiplied.partialValue; names.append(name); collections.append(values); controls.formUnion(source.symbols)
         }
+        let matrix = asMatrix ? try MatrixComprehension(axes: collections) : nil
         var output: [ComponentTree] = []
         func visit(_ index: Int, _ local: Environment, bound: [ComponentTree]) throws {
             if index == names.count {
@@ -1004,6 +1008,13 @@ private final class ComponentPlanner {
             }
         }
         try visit(0, environment, bound: [])
+        if let matrix {
+            let rows = try matrix.grouped(output).map { try list($0) }
+            let cells = try materialize(list(rows, extraSymbols: controls))
+            // A matrix is one typed value, including when its axes have
+            // length one. Preserve all cells until the matrix operation runs.
+            return try leaf(node(.call("matrix", [cells], builtinOnly: true, globals: [:]), symbols: nodes[cells].symbols))
+        }
         return try list(output, extraSymbols: controls)
     }
 

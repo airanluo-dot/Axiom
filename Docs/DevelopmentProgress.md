@@ -1,5 +1,19 @@
 # Axiom development continuation
 
+## MatrixInput on `codex/cloud-computation-20261231`, build 62
+
+Parent `5a6cfb4bdbc826f8834a3a02da75b820722fb3dd`. The source fingerprint is
+`86f458fadb8ffa7024d8aa69830c08e543234113cbbbf0cb5d6d459b69c55ee5`. [Results and commands](Evidence/Cloud-MatrixInput.json)
+and [raw outputs](Evidence/Cloud-MatrixInput.zip) are from Linux before the push.
+
+Implemented editable dimension shortcuts, matrix comprehensions with separate row and column bindings, and unambiguous bracket operations. Both helpers passed 45/45 input cases, previously 10/45, and 97/97 matrix operations. 72 targeted XCTest methods passed along with 19 collection shape, 10 formula context and 32 lazy control cases per interface.
+
+See [matrix entry and round trips](MatrixInput.md). Command–Option–M,
+Tab navigation, selection, marked text and VoiceOver still need real native
+testing. The original fraction evidence and other Mac results remain tied
+to their specific commits. Continue with the pending inference, 3D and
+matrix quadrature changes before fresh full validation.
+
 ## CenteredConics on `codex/cloud-computation-20261231`, build 62
 
 Parent `a6eed3b0f3b213d7a24287922f6ca9f2cc2ca578`. The source fingerprint is

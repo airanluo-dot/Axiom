@@ -21,6 +21,7 @@ enum MathInputNormalizer {
             "Γ": "Gamma", "Δ": "Delta", "Θ": "Theta", "Λ": "Lambda", "Ξ": "Xi", "Π": "Pi", "Σ": "Sigma", "Υ": "Upsilon", "Φ": "Phi", "Ψ": "Psi", "Ω": "Omega"
         ]
         let superscript: [Character: String] = ["⁰": "0", "¹": "1", "²": "2", "³": "3", "⁴": "4", "⁵": "5", "⁶": "6", "⁷": "7", "⁸": "8", "⁹": "9", "⁻": "-", "⁺": "+"]
+        var shortcutCells = 0
 
         func run(_ lower: Int, _ upper: Int, depth: Int, texGrouping: Bool = false) throws -> NormalizedSource {
             guard depth <= 128 else { throw MathError.resourceLimit("Formula nesting exceeds 128 levels") }
@@ -194,7 +195,26 @@ enum MathInputNormalizer {
             while i < upper {
                 if (i - lower) & 1023 == 0 { try Task.checkCancellation() }
                 let c = characters[i]
-                if c == "{" {
+                if c == "#" || (c == "\\" && i + 1 < upper && characters[i + 1] == "#") {
+                    let hash = c == "#" ? i : i + 1
+                    var after = hash + 1
+                    while after < upper && characters[after].isASCII && characters[after].isNumber { after += 1 }
+                    if after + 1 < upper, characters[after] == ".", characters[after + 1].isNumber {
+                        after += 1
+                        while after < upper && characters[after].isNumber { after += 1 }
+                        throw MathError.syntax("Matrix shortcut dimensions must be whole digits", span(i, after))
+                    }
+                    guard after == hash + 3, let shortcut = MatrixShortcut(String(characters[hash..<after])) else {
+                        throw MathError.syntax("Use # followed by one row digit and one column digit, each 1...9. For larger dimensions use matrix(rows,columns).",
+                                               span(i, after))
+                    }
+                    shortcutCells += shortcut.rows * shortcut.columns
+                    guard shortcutCells <= 100_000 else { throw MathError.resourceLimit("Matrix shortcuts exceed 100000 expanded entries") }
+                    // Keep an adjacent symbol from becoming part of the
+                    // generated constructor's name during tokenization.
+                    append(" " + shortcut.source + " ", span(i, after))
+                    i = after
+                } else if c == "{" {
                     var end = i + 1, nesting = 1
                     while end < upper && nesting > 0 {
                         if let token = control(at: end) { end = token.after; continue }
@@ -424,15 +444,22 @@ private struct PrattParser {
             if case .operation(let keyword) = current.kind, ["for", "with"].contains(keyword), minimum <= 0 {
                 advance()
                 var arguments = [left]
+                var matrix = false
                 repeat {
                     guard case .identifier(let name) = current.kind else { throw MathError.syntax("Expected a variable after \(keyword)", current.span) }
                     advance(); try expect(.operation("="), "Expected = after a bound variable")
                     arguments += [.symbol(name), try expression(1)]
-                    guard current.kind == .comma, cursor + 2 < tokens.count,
+                    let axisSeparator = keyword == "for" && current.kind == .semicolon
+                    guard current.kind == .comma || axisSeparator, cursor + 2 < tokens.count,
                           case .identifier = tokens[cursor + 1].kind, tokens[cursor + 2].kind == .operation("=") else { break }
+                    if matrix || (axisSeparator && arguments.count != 3) {
+                        throw MathError.syntax("A matrix comprehension takes exactly one row and one column binding", current.span)
+                    }
+                    matrix = axisSeparator
                     advance()
                 } while true
-                left = .call(keyword, arguments); continue
+                left = matrix ? MatrixComprehension.expression(arguments) : .call(keyword, arguments)
+                continue
             }
             if case .operation(let op) = current.kind, ["!", "%"].contains(op), minimum <= 10 { advance(); left = .unary(op, left); continue }
             if current.kind == .leftBracket && minimum <= 10 {
@@ -442,10 +469,15 @@ private struct PrattParser {
                     advance(); let column = try indexSelector()
                     try expect(.rightBracket, "Expected ] after matrix indices")
                     if row?.isOpenRange == true || column?.isOpenRange == true { throw MathError.syntax("Use bounded ranges for matrix indices", current.span) }
-                    if let row, let column { left = .call("matrixAt", [left, row, column]) }
-                    else if let row { left = .call("matrixRows", [left, row]) }
-                    else if let column { left = .call("matrixColumns", [left, column]) }
-                    else { left = .call("matrix", [left]) }
+                    // Brackets select the standard operation even when an
+                    // ordinary function call of the same name is overridden.
+                    func selection(_ name: String, _ arguments: [MathExpression]) -> MathExpression {
+                        customFunctions.contains(name) ? .call("builtin", [.symbol(name)] + arguments) : .call(name, arguments)
+                    }
+                    if let row, let column { left = selection("matrixAt", [left, row, column]) }
+                    else if let row { left = selection("matrixRows", [left, row]) }
+                    else if let column { left = selection("matrixColumns", [left, column]) }
+                    else { left = selection("matrix", [left]) }
                 } else {
                     guard let row else { throw MathError.syntax("A list index is required", current.span) }
                     try expect(.rightBracket, "Expected ] after list index")

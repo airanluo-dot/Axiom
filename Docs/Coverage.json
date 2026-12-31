@@ -1535,6 +1535,12 @@
           "sourceFingerprint": "4c4ce14d224076e068dfaff1c801460382b3db3cde3e185c5d1c18adb3c453dc",
           "record": "Docs/Evidence/Cloud-CollectionShapes.json",
           "scope": "Fixed collection axes in list-controlled plots. Both interfaces passed 19/19 new graph checks, previously 0/19, with all original 32 lazy controls, 7 conditional shapes and 6 nested shapes unchanged. 72 targeted XCTest methods passed. Bounded unique results and literal piecewise frequencies now expose gaps where a component is absent."
+        },
+        {
+          "build": 62,
+          "sourceFingerprint": "86f458fadb8ffa7024d8aa69830c08e543234113cbbbf0cb5d6d459b69c55ee5",
+          "record": "Docs/Evidence/Cloud-MatrixInput.json",
+          "scope": "Implemented editable dimension shortcuts, matrix comprehensions with separate row and column bindings, and unambiguous bracket operations. Both helpers passed 45/45 input cases, previously 10/45, and 97/97 matrix operations. 72 targeted XCTest methods passed along with 19 collection shape, 10 formula context and 32 lazy control cases per interface."
         }
       ]
     },
@@ -4040,6 +4046,12 @@
           "sourceFingerprint": "fc24d4be3a51cec0d18b1994c2b7704a5b2e796b808b6fdb0d930907eb0e7174",
           "record": "Docs/Evidence/Cloud-MatrixOperations.json",
           "scope": "11 checks for MAT-013 passed on each Linux endpoint. See matrix-operations/ReferenceResults.json for exact case IDs and results. Mac and broader acceptance remain pending."
+        },
+        {
+          "build": 62,
+          "sourceFingerprint": "86f458fadb8ffa7024d8aa69830c08e543234113cbbbf0cb5d6d459b69c55ee5",
+          "record": "Docs/Evidence/Cloud-MatrixInput.json",
+          "scope": "Implemented editable dimension shortcuts, matrix comprehensions with separate row and column bindings, and unambiguous bracket operations. Both helpers passed 45/45 input cases, previously 10/45, and 97/97 matrix operations. 72 targeted XCTest methods passed along with 19 collection shape, 10 formula context and 32 lazy control cases per interface."
         }
       ]
     },
@@ -4057,6 +4069,12 @@
           "sourceFingerprint": "fc24d4be3a51cec0d18b1994c2b7704a5b2e796b808b6fdb0d930907eb0e7174",
           "record": "Docs/Evidence/Cloud-MatrixOperations.json",
           "scope": "12 checks for MAT-014 passed on each Linux endpoint. See matrix-operations/ReferenceResults.json for exact case IDs and results. Mac and broader acceptance remain pending."
+        },
+        {
+          "build": 62,
+          "sourceFingerprint": "86f458fadb8ffa7024d8aa69830c08e543234113cbbbf0cb5d6d459b69c55ee5",
+          "record": "Docs/Evidence/Cloud-MatrixInput.json",
+          "scope": "Implemented editable dimension shortcuts, matrix comprehensions with separate row and column bindings, and unambiguous bracket operations. Both helpers passed 45/45 input cases, previously 10/45, and 97/97 matrix operations. 72 targeted XCTest methods passed along with 19 collection shape, 10 formula context and 32 lazy control cases per interface."
         }
       ]
     },
@@ -4572,6 +4590,12 @@
           "referenceResults": "Docs/Evidence/Build47-ReferenceResults.json",
           "sourceFingerprint": "f64333bd54e1d6f0da2af012aa338fb23adb55d2cda7ba99de3797656c9665f7",
           "scope": "Build47: 16 portable formula XCTest and 10 actual CLI/MCP binding cases passed; 7 cases also passed complete LaTeX/MathML interchange and independent presentation identity checks. Native PDF/SwiftMath/pasteboard and physical editing/VoiceOver remain pending."
+        },
+        {
+          "build": 62,
+          "sourceFingerprint": "86f458fadb8ffa7024d8aa69830c08e543234113cbbbf0cb5d6d459b69c55ee5",
+          "record": "Docs/Evidence/Cloud-MatrixInput.json",
+          "scope": "Implemented editable dimension shortcuts, matrix comprehensions with separate row and column bindings, and unambiguous bracket operations. Both helpers passed 45/45 input cases, previously 10/45, and 97/97 matrix operations. 72 targeted XCTest methods passed along with 19 collection shape, 10 formula context and 32 lazy control cases per interface."
         }
       ]
     },
@@ -4600,9 +4624,16 @@
       "module": "AxiomApp",
       "source": "Docs/ProductRequirements.md",
       "implementation": "partial",
-      "automatedVerification": "not_run",
+      "automatedVerification": "partial_pass",
       "acceptance": "pending",
-      "evidence": []
+      "evidence": [
+        {
+          "build": 62,
+          "sourceFingerprint": "86f458fadb8ffa7024d8aa69830c08e543234113cbbbf0cb5d6d459b69c55ee5",
+          "record": "Docs/Evidence/Cloud-MatrixInput.json",
+          "scope": "Implemented editable dimension shortcuts, matrix comprehensions with separate row and column bindings, and unambiguous bracket operations. Both helpers passed 45/45 input cases, previously 10/45, and 97/97 matrix operations. 72 targeted XCTest methods passed along with 19 collection shape, 10 formula context and 32 lazy control cases per interface."
+        }
+      ]
     },
     {
       "id": "INPUT-009",
@@ -6195,9 +6226,16 @@
       "module": "AxiomAutomation",
       "source": "Docs/ProductRequirements.md",
       "implementation": "partial",
-      "automatedVerification": "not_run",
+      "automatedVerification": "partial_pass",
       "acceptance": "pending",
-      "evidence": []
+      "evidence": [
+        {
+          "build": 62,
+          "sourceFingerprint": "86f458fadb8ffa7024d8aa69830c08e543234113cbbbf0cb5d6d459b69c55ee5",
+          "record": "Docs/Evidence/Cloud-MatrixInput.json",
+          "scope": "Implemented editable dimension shortcuts, matrix comprehensions with separate row and column bindings, and unambiguous bracket operations. Both helpers passed 45/45 input cases, previously 10/45, and 97/97 matrix operations. 72 targeted XCTest methods passed along with 19 collection shape, 10 formula context and 32 lazy control cases per interface."
+        }
+      ]
     },
     {
       "id": "AGENT-011",
@@ -6653,19 +6691,19 @@
     "branch": "codex/cloud-computation-20261231",
     "restoredCommit": "1d0745ae81c70933db1561661dfa92bdc8ed5745",
     "continuation": "Docs/DevelopmentProgress.md",
-    "validation": "A centered rank-one conic intersecting a circle or arc retains both independent radicals until ordering and arc membership are known. Both real helpers passed 45/45 fixed cases, up from 15/45. Both passed a separate 600-request grid including 53 required collision diagnostics. All 76 targeted XCTest methods, 25 factored and 29 earlier conic references, 24 arc cases, 14 document checks and 21 exact-geometry checks passed.",
+    "validation": "Implemented editable dimension shortcuts, matrix comprehensions with separate row and column bindings, and unambiguous bracket operations. Both helpers passed 45/45 input cases, previously 10/45, and 97/97 matrix operations. 72 targeted XCTest methods passed along with 19 collection shape, 10 formula context and 32 lazy control cases per interface.",
     "verificationRecord": "Docs/Verification-2026-12-31.md",
     "previousImplementationCommit": "1e97c96009098713cdb685c8a74220401dfb4e3d",
-    "implementationParent": "a6eed3b0f3b213d7a24287922f6ca9f2cc2ca578",
+    "implementationParent": "5a6cfb4bdbc826f8834a3a02da75b820722fb3dd",
     "previousReferenceResults": "Docs/Evidence/Build60-ReferenceResults.json",
     "previousCI": "https://github.com/airanluo-dot/Axiom/actions/runs/52908944907",
     "previousCIResults": "Docs/Evidence/Cloud-PR1-010c6f1.json",
     "ciStatus": "This local source has no Mac or physical acceptance yet. Read the latest source-specific links in Docs/DevelopmentProgress.md.",
-    "sourceFingerprint": "3e09c2d85e69d4a36fc15ea0ebc4d5c8f278d3c78b1197a380520e2bdabf3e24",
+    "sourceFingerprint": "86f458fadb8ffa7024d8aa69830c08e543234113cbbbf0cb5d6d459b69c55ee5",
     "previousNativeCIResults": "Docs/Evidence/Cloud-PR1-010c6f1.json",
     "lastCompleteSharedSourceFingerprint": "44e690c8e06d3845e3af6e1b5693521fd8f89d7de06fa197931f7c2572c81799",
     "lastCompleteSharedReferenceResults": "Docs/Evidence/Cloud-f126-Results.json",
-    "moduleReferenceResults": "Docs/Evidence/Cloud-CenteredConics.json",
+    "moduleReferenceResults": "Docs/Evidence/Cloud-MatrixInput.json",
     "conicReferenceResults": "Docs/Evidence/Build60-Conic-Results.json",
     "normalReferenceResults": "Docs/Evidence/Build60-Normal-Results.json",
     "mergedSource": "521791a560ea8a755100ef4d803242a7c73d5253",

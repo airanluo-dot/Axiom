@@ -241,7 +241,8 @@ final class ExpressionEvaluator {
             return try arithmetic(operation, a, b, matrixBackend: engine.matrixBackend)
         case .call(let originalName, let arguments):
             let name = MathEngine.canonicalIdentifier(originalName)
-            if name == "builtin" {
+            let matrixBindings = try MatrixComprehension.bindings(name, arguments)
+            if name == "builtin", matrixBindings == nil {
                 guard let first = arguments.first, case .symbol(let rawFunction) = first else { throw MathError.domain("builtin requires the name of a standard mathematical function followed by its arguments") }
                 let function = MathEngine.canonicalIdentifier(rawFunction)
                 let values = try arguments.dropFirst().map { try evaluate($0, variables: variables, depth: depth + 1) }
@@ -282,7 +283,8 @@ final class ExpressionEvaluator {
                 guard arguments.count == 3 else { throw MathError.domain("Condition does not hold") }
                 return try evaluate(arguments[2], variables: variables, depth: depth + 1)
             }
-            if name == "for" {
+            if name == "for" || matrixBindings != nil {
+                let arguments = matrixBindings ?? arguments
                 guard arguments.count >= 3, arguments.count % 2 == 1 else { throw MathError.functionArity(name, expected: "expression, variable, list, ...", actual: arguments.count) }
                 guard arguments.count <= 129 else { throw MathError.resourceLimit("A comprehension supports at most 64 bound variables") }
                 var names: [String] = [], collections: [[MathValue]] = []
@@ -293,6 +295,7 @@ final class ExpressionEvaluator {
                     names.append(key)
                     collections.append(try evaluate(arguments[index + 1], variables: variables, depth: depth + 1).requireList())
                 }
+                let matrix = try matrixBindings.map { _ in try MatrixComprehension(axes: collections) }
                 if collections.contains(where: \.isEmpty) { return .list([]) }
                 var count = 1
                 for list in collections {
@@ -309,6 +312,10 @@ final class ExpressionEvaluator {
                     }
                 }
                 try visit(0, local: variables)
+                if let matrix {
+                    let rows = try matrix.grouped(result).map(MathValue.list)
+                    return .matrix(try MatrixBuiltins.matrix(.list(rows)))
+                }
                 return .list(result)
             }
             if ["sum", "product", "sequence"].contains(name), arguments.count == 4 || arguments.count == 5 {

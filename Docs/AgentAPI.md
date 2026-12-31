@@ -880,3 +880,11 @@ The `matrix` operation and formula names `rowspace`, `columnspace`,
 from the original matrix and rows from its reduced form. Read
 [MatrixOperations.md](MatrixOperations.md) for exact inputs, result shapes,
 tolerance semantics and worked requests.
+
+### Enter a matrix
+
+`#24` creates a two-row, four-column zero matrix. Use `matrix(12,4)` for
+larger dimensions. A semicolon between two comprehension binders constructs
+a matrix in row-major order. A comma retains Cartesian-list semantics.
+`(r+c for r=[1...3];c=[1...4])[2;3]` evaluates to 5. For machine-readable
+requests and source-preserving editing see [MatrixInput.md](MatrixInput.md).

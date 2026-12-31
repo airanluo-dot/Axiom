@@ -235,6 +235,16 @@ final class FormulaKeyboardController {
     }
 
     @discardableResult func navigate(from id: UUID, direction: FormulaNavigationDirection, caretOffset: Int) -> Bool {
+        if direction == .next, !isComposing, selectedStructureID == nil, let insertTemplate,
+           let field = fields[id]?.value, !field.hasMarkedText(), field.selectedRange().length == 0,
+           field.string == tree.node(id: id)?.text {
+            let selection = FormulaTextSelection(id: id, range: field.selectedRange())
+            if let entry = tree.matrixShortcut(at: selection),
+               (field.string as NSString).substring(with: entry.selection.range).hasPrefix("#") {
+                insertTemplate(.matrix, selection, nil)
+                return true
+            }
+        }
         if let selectedStructureID, let node = tree.node(id: selectedStructureID) {
             let backwards = [.left, .previous, .up].contains(direction)
             if let destination = backwards ? node.atomIDs.first : node.atomIDs.last {
@@ -256,8 +266,12 @@ final class FormulaKeyboardController {
         if let window = field.window { _ = window.makeFirstResponder(field) }
         let length = (field.string as NSString).length
         let location: Int
-        switch target.caret { case .start: location = 0; case .end: location = length; case .offset(let value): location = min(max(0, value), length) }
-        field.setSelectedRange(NSRange(location: field.validCaretBoundary(location), length: 0))
+        switch target.caret {
+        case .start, .selectAll: location = 0
+        case .end: location = length
+        case .offset(let value): location = min(max(0, value), length)
+        }
+        field.setSelectedRange(NSRange(location: field.validCaretBoundary(location), length: target.caret == .selectAll ? length : 0))
         lastSelection = FormulaTextSelection(id: target.id, range: field.selectedRange())
         field.scrollRangeToVisible(field.selectedRange())
         pending = nil

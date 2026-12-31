@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 1,
+  "recordedUTC": "2026-12-31T05:40:49.820892+00:00",
+  "version": {
+    "major": 0,
+    "minor": 1,
+    "patch": 0,
+    "prerelease": [
+      "beta",
+      "1"
+    ],
+    "build": 62,
+    "product": "Axiom",
+    "marketing": "0.1.0",
+    "semver": "0.1.0-beta.1",
+    "tag": "v0.1.0-beta.1",
+    "title": "Axiom 0.1.0 Beta 1",
+    "channel": "beta"
+  },
+  "branch": "codex/cloud-computation-20261231",
+  "parentCommit": "5a6cfb4bdbc826f8834a3a02da75b820722fb3dd",
+  "sourceFingerprint": "86f458fadb8ffa7024d8aa69830c08e543234113cbbbf0cb5d6d459b69c55ee5",
+  "platform": "Linux x86_64",
+  "swift": "Swift version 6.2 (swift-6.2-RELEASE)\nTarget: x86_64-unknown-linux-gnu",
+  "commands": [
+    "swift test --parallel --filter 'MatrixInputTests|MatrixShortcutEditingTests|MatrixInputWorkspaceTests|TypedActionTests|ListSemanticsTests|LazyListControlTests|CollectionShapeTests|FormulaStructuralEditingTests|FormulaFunctionContextTests|ExpressionSourceRoundTripTests|ScopeTests' --xunit-output artifacts/matrix-input.xml",
+    "swift build --product axiom",
+    "swift build --product axiom-mcp",
+    "python3 script/test_matrix_input_reference.py",
+    "python3 script/test_matrix_operations_reference.py",
+    "python3 script/test_collection_control_shapes.py",
+    "python3 script/test_formula_context_reference.py",
+    "python3 script/test_list_control_reference.py"
+  ],
+  "summary": "Implemented editable dimension shortcuts, matrix comprehensions with separate row and column bindings, and unambiguous bracket operations. Both helpers passed 45/45 input cases, previously 10/45, and 97/97 matrix operations. 72 targeted XCTest methods passed along with 19 collection shape, 10 formula context and 32 lazy control cases per interface.",
+  "details": {
+    "before": "Docs/Evidence/MatrixInput-Build61-Before.json.gz",
+    "nativeInputVerified": false,
+    "macOS": "Only target syntax inspected locally. Actual AppKit shortcut test pending."
+  },
+  "nativeUIExecuted": false,
+  "releaseAcceptance": "pending",
+  "requirements": [
+    "MAT-013",
+    "MAT-014",
+    "INPUT-006",
+    "INPUT-008",
+    "LIST-023",
+    "AGENT-010"
+  ],
+  "files": [
+    {
+      "path": "artifacts/matrix-input.xml",
+      "bytes": 11669,
+      "sha256": "fedbcc6d48074877dacd4c29ea479306b45f9dfbc094565994c96989878e29e6"
+    },
+    {
+      "path": "logs/input-first.log",
+      "bytes": 60173,
+      "sha256": "e6f460475a8b6e39c4cd00cf2682de048f75f686aa0e248d79a46bc9de9ec282"
+    },
+    {
+      "path": "artifacts/formula-context/FunctionContextReferenceResults.json",
+      "bytes": 1947039,
+      "sha256": "bd964af4a6183f4de76ede23073e310ba0d6b33fd8d1b367b77eb0cedf56878a"
+    },
+    {
+      "path": "artifacts/matrix-input/ReferenceResults.json",
+      "bytes": 239281,
+      "sha256": "3ea46b115057f9a48e7e43f3f4cc6886cdd868ba7d01473ae9a5405f3fd1b364"
+    },
+    {
+      "path": "artifacts/matrix-operations/ReferenceResults.json",
+      "bytes": 520001,
+      "sha256": "74c2b7a86c71cc5848d490685b532cf5608f00f4e90d0533e5252f5f5196cc60"
+    },
+    {
+      "path": "artifacts/collection-control-shape/ReferenceResults.json",
+      "bytes": 468061,
+      "sha256": "50a02d1daf9399d5f73d554abcb65fd0b544de4c58e8ad05181605e431538a24"
+    },
+    {
+      "path": "artifacts/list-control-reference/ReferenceResults.json",
+      "bytes": 142553,
+      "sha256": "8ed0918cdc27a11f530f1bd3b8118c9ffb16072cc1704ab80e7d1f52929ca3d2"
+    }
+  ],
+  "archive": {
+    "path": "Docs/Evidence/Cloud-MatrixInput.zip",
+    "sha256": "478b6c8d8100c9ae866b590202f8b72dd3970c726263cfcf3a20928b17fb4734",
+    "bytes": 175984
+  }
+}

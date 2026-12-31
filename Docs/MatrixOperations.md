@@ -103,3 +103,5 @@ matrix comprehensions and matrix-valued integration from the
 [public matrix requirements](https://help.desmos.com/hc/en-us/articles/49219289186317-Matrices).
 They are outside this arithmetic change. Complex elimination, general
 floating-point conditioning, native UI and complete acceptance remain open.
+
+For dimension literals, row and column comprehensions, and editable grid shortcuts, see [matrix input](MatrixInput.md).

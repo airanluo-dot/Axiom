@@ -207,6 +207,8 @@ enum WorkspaceActions {
                 try visit(args[0]); selectors.append(.list(args[1]))
             case "matrixat" where args.count == 3:
                 try visit(args[0]); selectors.append(.matrix(args[1],args[2]))
+            case "builtin" where args.count == 4 && args[0] == .symbol("matrixAt"):
+                try visit(args[1]); selectors.append(.matrix(args[2],args[3]))
             default: throw AutomationError.notSupported("Action indexing supports list entries and matrix cells with both indices; replace a complete value for other selections")
             }
         }
