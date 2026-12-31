@@ -11268,8 +11268,8 @@
     "integrationParent": "ef9aa6e688705ef4a53deb358ec73a446b48d269",
     "sourceFingerprint": "be041290479d6000b82636229ce659f5bf7f413ac369b8de4057e25b4faf0b4b",
     "verificationRecord": "Docs/Evidence/HostedWindow75/HandlerChecks.json",
-    "validation": "Window sizing 9/9. Document handler staging 6/6 under regular and optimized Python. Finder evidence controls 51/51. No claim of actual Finder success.",
-    "ciStatus": "No Build 79 run at this checkpoint.",
+    "validation": "Linux 61 local commands, 1622 XCTest, 75 Swift Testing, 78 protocol suites, 24 optimized groups. Actual helper copies also passed 560 requests per adapter and configuration.",
+    "ciStatus": "PR validation started. Use a separate workflow receipt for hosted Mac and published assets.",
     "releaseStatus": "First trial not yet published at this checkpoint. The reference ledger and physical Mac review remain advisory.",
     "previousSource": {
       "implementationCommit": "8e368e2f7bf914c292c30f2f424485433f94f33a",
@@ -11321,6 +11321,13 @@
       "currentBuild76Validated": false
     },
     "priorFinderRouting": "Docs/Evidence/Cloud-Verification74/MainLayoutAndRouting.json",
-    "featureAndPhysicalAcceptanceRequired": false
+    "featureAndPhysicalAcceptanceRequired": false,
+    "implementationCommit": "804d8437025c112efbe56769d28cafc4aaa5615f",
+    "sourceTree": "51bfe393db263fc0eed93e79193fed69d1d0c1af",
+    "prMerge": "0b849f611cf504ec9c12cc1b8cf786dc9cc022e2",
+    "pullRequest": "https://github.com/airanluo-dot/Axiom/pull/4",
+    "prCI": "https://github.com/airanluo-dot/Axiom/actions/runs/53009236364",
+    "localReceipt": "Docs/Evidence/Cloud-Verification79/Cloud-clean79-Results.json",
+    "previousHostedPackage": "Docs/Evidence/Cloud-Verification77/HostedVerification.json"
   }
 }

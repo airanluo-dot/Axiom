@@ -1,5 +1,30 @@
 # Axiom development continuation
 
+## Build 79 · 试用候选验证
+
+[源码 804d843](https://github.com/airanluo-dot/Axiom/commit/804d8437025c112efbe56769d28cafc4aaa5615f)
+及 [PR 4](https://github.com/airanluo-dot/Axiom/pull/4) 临时合并提交 `0b849f6`
+均对应 `51bfe393db263fc0eed93e79193fed69d1d0c1af`。
+[云端作业](https://github.com/airanluo-dot/Axiom/actions/runs/53009236364)独立于以下 Linux 本地记录。
+只在正式发布后使用发行页的安装包和 SHA256。
+
+- [干净验证](Evidence/Cloud-Verification79/Cloud-clean79-Results.json)执行 61 条命令，
+  1,622 项 XCTest、75 项 Swift Testing、78 套参考通过。没有跳过。
+  [独立优化构建](Evidence/Cloud-Verification79/Cloud-Optimized79.json)完成 24 组检查。
+- [独立对照](Evidence/Cloud-Verification79/AdditionalChecks.json)中，
+  两种配置和两个适配器均通过 335 个矩阵及旋转椭圆请求。
+  移动程序、资源与数学库到含中文及空格的路径后，每端另通过 11 套共 560 项参考。
+  208 个 Student t 区间与直接积分一致。以上是 Linux 结果。
+- [真实会话](Evidence/Cloud-Verification79/Cloud-Trial79.json)、
+  [5 个早期 Mac 文档](Evidence/Cloud-Verification79/Cloud-Compatibility79.json)和
+  [受限栈原始请求](Evidence/Cloud-Verification79/Cloud-StackReplay79.json)均通过。
+
+[上一候选的 Mac 检查](Evidence/Cloud-Verification77/HostedVerification.json)使用 Build 77。
+macOS 27.0.1、Xcode 27.1 与 arm64 运行 1,658 个 XCTest、137 个 Swift Testing。
+签名、安装文件、启动、78 套协议、断网移动、印刷公式和手写候选检查通过。
+PR 更新后，GitHub 的并发设置在旧版学生 UI 步骤期间取消了该轮的剩余工作。
+没有 Build 77 的完整独立界面结论。
+
 ## Build 79 · 打包副本与 Finder 路由
 
 在 [窗口修复](https://github.com/airanluo-dot/Axiom/commit/2cf09eb5f40c9342b8c9471ad969efe968828578)
