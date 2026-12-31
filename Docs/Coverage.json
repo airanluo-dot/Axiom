@@ -574,6 +574,13 @@
           "sourceFingerprint": "39fc5a588c37411b30ad7174cea9b33e807ca03f70da1147eda3bde85f2b2cf1",
           "record": "Docs/Evidence/Cloud-OptimizedSign70.json",
           "scope": "38 optimized Linux tests and all 14 centered affine requests per optimized helper on the additional zero-sign patch."
+        },
+        {
+          "build": 74,
+          "sourceCommit": "689b6c5afc13f5f33b0f8ce58c082cc0ab438e44",
+          "sourceFingerprint": "c439bd405a4c1f177a14fbc396dbc27cb253a6c1fd5c81ca184a06499be43db9",
+          "record": "Docs/Evidence/Cloud-Optimized74.json",
+          "scope": "Checks against actual Linux Release helpers. Direct expression smoke requests are in Docs/Evidence/Cloud-Examples74.zip."
         }
       ]
     },
@@ -4308,6 +4315,13 @@
           "sourceFingerprint": "166d97c19d105931905140b2f8057d3227b95c35cb41fbe24d384b592f6ddfcb",
           "record": "Docs/Evidence/Cloud-ExactAndRoundedEllipses73.json",
           "scope": "The exactly scalable homogeneous image and the explicitly rounded polynomial are distinct inputs, separated by one ULP in area."
+        },
+        {
+          "build": 74,
+          "sourceCommit": "689b6c5afc13f5f33b0f8ce58c082cc0ab438e44",
+          "sourceFingerprint": "c439bd405a4c1f177a14fbc396dbc27cb253a6c1fd5c81ca184a06499be43db9",
+          "record": "Docs/Evidence/Cloud-Optimized74.json",
+          "scope": "Checks against actual Linux Release helpers. Direct expression smoke requests are in Docs/Evidence/Cloud-Examples74.zip."
         }
       ]
     },
@@ -4786,6 +4800,13 @@
           "sourceFingerprint": "166d97c19d105931905140b2f8057d3227b95c35cb41fbe24d384b592f6ddfcb",
           "record": "Docs/Evidence/Cloud-ExactAndRoundedEllipses73.json",
           "scope": "Verified full conic area and the represented coefficients without loosening a numeric tolerance."
+        },
+        {
+          "build": 74,
+          "sourceCommit": "689b6c5afc13f5f33b0f8ce58c082cc0ab438e44",
+          "sourceFingerprint": "c439bd405a4c1f177a14fbc396dbc27cb253a6c1fd5c81ca184a06499be43db9",
+          "record": "Docs/Evidence/Cloud-Optimized74.json",
+          "scope": "Checks against actual Linux Release helpers. Direct expression smoke requests are in Docs/Evidence/Cloud-Examples74.zip."
         }
       ]
     },
@@ -5133,6 +5154,13 @@
           "sourceFingerprint": "ffd60de87e5698dfc2b1df831fbb895e825531f672f646440a6f983177291245",
           "record": "Docs/Evidence/Cloud-EllipseArea73.json",
           "scope": "The transformed locus keeps exact coefficient ratios when a finite homogeneous representation is available."
+        },
+        {
+          "build": 74,
+          "sourceCommit": "689b6c5afc13f5f33b0f8ce58c082cc0ab438e44",
+          "sourceFingerprint": "c439bd405a4c1f177a14fbc396dbc27cb253a6c1fd5c81ca184a06499be43db9",
+          "record": "Docs/Evidence/Cloud-Optimized74.json",
+          "scope": "Checks against actual Linux Release helpers. Direct expression smoke requests are in Docs/Evidence/Cloud-Examples74.zip."
         }
       ]
     },
@@ -5637,6 +5665,13 @@
           "sourceCommit": "c215854b9d8c836cfa8c5af4889bb52398f31cb8",
           "record": "Docs/Evidence/Cloud-MacParser71.json",
           "scope": "Mac debug and release passed the original 303 requests per interface after the explicit-stack repair. Original before failure retained."
+        },
+        {
+          "build": 74,
+          "sourceCommit": "689b6c5afc13f5f33b0f8ce58c082cc0ab438e44",
+          "sourceFingerprint": "c439bd405a4c1f177a14fbc396dbc27cb253a6c1fd5c81ca184a06499be43db9",
+          "record": "Docs/Evidence/Cloud-Optimized74.json",
+          "scope": "Checks against actual Linux Release helpers. Direct expression smoke requests are in Docs/Evidence/Cloud-Examples74.zip."
         }
       ]
     },
@@ -6182,6 +6217,13 @@
           "sourceFingerprint": "72bd42e85f0cdaebe77feea247d52f6e7848ce9d252ad015b636631a8101a3d6",
           "record": "Docs/Evidence/Cloud-ComplexRREF73.json",
           "scope": "Row reduction accepts nonreal rectangular inputs. Preserves exact real and numeric real paths. Checked canonical pivots and reconstruction, including rejected range and tolerance cases."
+        },
+        {
+          "build": 74,
+          "sourceCommit": "689b6c5afc13f5f33b0f8ce58c082cc0ab438e44",
+          "sourceFingerprint": "c439bd405a4c1f177a14fbc396dbc27cb253a6c1fd5c81ca184a06499be43db9",
+          "record": "Docs/Evidence/Cloud-Optimized74.json",
+          "scope": "Checks against actual Linux Release helpers. Direct expression smoke requests are in Docs/Evidence/Cloud-Examples74.zip."
         }
       ]
     },
@@ -7006,6 +7048,13 @@
           "sourceCommit": "c215854b9d8c836cfa8c5af4889bb52398f31cb8",
           "record": "Docs/Evidence/Cloud-MacParser71.json",
           "scope": "Mac debug and release passed the original 303 requests per interface after the explicit-stack repair. Original before failure retained."
+        },
+        {
+          "build": 74,
+          "sourceCommit": "689b6c5afc13f5f33b0f8ce58c082cc0ab438e44",
+          "sourceFingerprint": "c439bd405a4c1f177a14fbc396dbc27cb253a6c1fd5c81ca184a06499be43db9",
+          "record": "Docs/Evidence/Cloud-Optimized74.json",
+          "scope": "Checks against actual Linux Release helpers. Direct expression smoke requests are in Docs/Evidence/Cloud-Examples74.zip."
         }
       ]
     },
@@ -8829,7 +8878,7 @@
       "module": "AxiomDocument",
       "source": "Docs/ProductRequirements.md",
       "implementation": "partial",
-      "automatedVerification": "not_run",
+      "automatedVerification": "failed",
       "acceptance": "pending",
       "evidence": [
         {
@@ -8858,6 +8907,12 @@
           "record": "Docs/Evidence/Cloud-RestoredWidth73.json",
           "sourceCommit": "63ea8c1846d6166ca7ee1ff7f36235a33936563f",
           "scope": "Recorded two oversized frames after reopen. Width controls passed on Linux. Real Finder selection was observed in earlier Mac runs but double-click failed to activate the expected app. New routing observations pending."
+        },
+        {
+          "build": 71,
+          "sourceCommit": "3bb243b29ed136afb6765a593c193b0092afe809",
+          "record": "Docs/Evidence/Cloud-UIReview69-71.json",
+          "scope": "Finder selected the correct file. The independent double-click did not activate the packaged app on the initial hosted runs. Opening from the app was successful."
         }
       ]
     },
@@ -10900,8 +10955,8 @@
     "restoredCommit": "1d0745ae81c70933db1561661dfa92bdc8ed5745",
     "implementationParent": "feaca9d7f7974adc7a34dd9bb7379c6d89f31378",
     "continuation": "Docs/DevelopmentProgress.md",
-    "validation": "Build 74 release candidate. Separate Mac, Linux, Debug, optimized and public download records are tracked by source commit and hashes.",
-    "ciStatus": "Pending integrated verification. The prior Linux records and Mac parser results are independent of this candidate.",
+    "validation": "Local clean Linux validation passed all 52 commands, 1572 XCTest, 75 Swift Testing, 75 executable suites, 21 separate optimized groups, 12 smoke cases and five earlier native documents.",
+    "ciStatus": "Build 74 primary branch source 689b6c5 and merge tree 75e7475. Read hosted run 52993119327 separately from the completed Linux local checks.",
     "sourceIdentity": "Actual sourceCommit and sourceFingerprint are recorded by the executing CI tools; neither is invented before the integration commit.",
     "releaseStatus": "Blocked; all 358 original requirements remain pending final acceptance.",
     "latestActualNativeMultiwindow": {
@@ -11050,12 +11105,12 @@
     },
     "previousNativeCIResults": "Docs/Evidence/Cloud-MacParser71.json",
     "cleanPortableVerification": {
-      "commit": "6991494bae9436f19ec3521953e1084077b88843",
-      "fingerprint": "ec17f794597e3acbe5696cbf5019fef78244e374ecb3f27fa116b6a796b4973e",
+      "commit": "689b6c5afc13f5f33b0f8ce58c082cc0ab438e44",
+      "fingerprint": "c439bd405a4c1f177a14fbc396dbc27cb253a6c1fd5c81ca184a06499be43db9",
       "records": [
-        "Docs/Evidence/Cloud-clean73-Results.json",
-        "Docs/Evidence/Cloud-Optimized73.json",
-        "Docs/Evidence/Cloud-Portable-804f8c9.json"
+        "Docs/Evidence/Cloud-clean74-Results.json",
+        "Docs/Evidence/Cloud-Optimized74.json",
+        "Docs/Evidence/Cloud-Compatibility74.json"
       ]
     },
     "prHead": "7eb6bee628b1bf4382f511b72743296cc3e4f353",
@@ -11109,6 +11164,8 @@
     },
     "priorPortableVerification": "Docs/Evidence/Cloud-clean70-Results.json",
     "priorRun": "https://github.com/airanluo-dot/Axiom/actions/runs/52989095453",
-    "concurrentIntegration": "20806baff570f386935f396df2e39245df87bc6e"
+    "concurrentIntegration": "20806baff570f386935f396df2e39245df87bc6e",
+    "verificationRecord": "Docs/Evidence/Cloud-clean74-Results.json",
+    "currentRun": "https://github.com/airanluo-dot/Axiom/actions/runs/52993119327"
   }
 }

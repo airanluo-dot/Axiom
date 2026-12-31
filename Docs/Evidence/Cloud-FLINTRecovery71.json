@@ -1,0 +1,43 @@
+{
+  "sourceCommit": "e287452320df694fd15e0ed5bc8f60d59e1027d0",
+  "sourceFingerprint": "132f9b877ee90dbbfd6e4c724f07bd92d8d9b2f4022be3f25d19db764e783799",
+  "system": "Linux x86_64",
+  "initialPassed": false,
+  "initialFailures": [
+    {
+      "command": "python3 script/test_native_flint_functions.py",
+      "simulatedForeignOwner": false,
+      "exit": 1,
+      "seconds": 0.226,
+      "logFile": "16-python3.log",
+      "sha256": "7a622baa3a50a3f15302159b9d8cc4bc50e0a6b88f65d39813f736c11781c36a"
+    }
+  ],
+  "initialIssue": [
+    "FileNotFoundError: [Errno 2] No such file or directory: '/workspace/Axiom/.native-math/build/flint/libflint.so'"
+  ],
+  "installedAndRebuilt": {
+    "buildSHA256": "093869a383d58da930454b2172841ac3501fbe5abc16c1637fce753577e333ec",
+    "installedSHA256": "093869a383d58da930454b2172841ac3501fbe5abc16c1637fce753577e333ec",
+    "method": "byte equality",
+    "verified": true
+  },
+  "installedFilesRechecked": 333,
+  "flintInstallationChanged": false,
+  "additionalCommands": [
+    "Verify FLINT 3.6.0 source archive against ThirdParty/native-math.lock.json",
+    "In .native-math/build/flint use the same configure arguments, flags and original prefix as script/build_native_math.py",
+    "make -j4",
+    "cmp .native-math/build/flint/libflint.so .native-math/lib/libflint.so",
+    "python3 script/build_native_math.py --check",
+    "python3 script/test_native_flint_functions.py --output <fresh>",
+    "make -j4 check MOD=\"fmpq_poly fmpz_poly_factor\""
+  ],
+  "recheckPassed": true,
+  "scope": "Reconfiguring the local dependency cache from a separate checkout had removed intermediate build directories. The initial 46-command run has one real failure. The installation itself remained byte-identical. Rebuilt the missing FLINT object from the locked source at the original prefix without installing it, confirmed byte equality, ran the three named upstream checks and both specified module suites. The subsequent full clean run is recorded independently.",
+  "archive": {
+    "name": "Cloud-FLINTRecovery71.zip",
+    "bytes": 2184602,
+    "sha256": "bb03ed51a5da76cc9ff030df594423eea104cb59e53de977c9256bb27dc14cfc"
+  }
+}

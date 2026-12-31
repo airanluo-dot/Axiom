@@ -1,5 +1,32 @@
 # Axiom development continuation
 
+## Build 74 本地结果及早期原生证据
+
+[开发提交 689b6c5](https://github.com/airanluo-dot/Axiom/commit/689b6c5afc13f5f33b0f8ce58c082cc0ab438e44)，
+源码指纹 `c439bd405a4c1f177a14fbc396dbc27cb253a6c1fd5c81ca184a06499be43db9`。
+[PR 3](https://github.com/airanluo-dot/Axiom/pull/3) 的临时合并提交
+`75e747596853446dc3ea56eb5522d1faabd7f7e1` 与开发提交的树均为 `d132eff3d39582ed6e5e77db3d0e031f7ab50b0e`。
+[Mac 作业](https://github.com/airanluo-dot/Axiom/actions/runs/52993119327/job/164080472289)及[托管 Linux 作业](https://github.com/airanluo-dot/Axiom/actions/runs/52993119327/job/164080472734)单独报告。
+
+- [干净构建](Evidence/Cloud-clean74-Results.json)的 52 条命令全过，包括 1,572 个 XCTest、
+  75 个 Swift Testing 与 75 套真实接口检查，无错误、失败或跳过。
+  [原始归档](Evidence/Cloud-clean74-Validation.zip)保留完整日志、回执和测试 XML。
+- [生产优化](Evidence/Cloud-Optimized74.json)在不同目录构建两个助手并完成 21 组检查，
+  包括 38 个椭圆面积、31 个复矩阵行最简形和原有 20 个有理函数积分请求组。
+  [12 个案例](Evidence/Cloud-Examples74.zip)在两个构建的 CLI、MCP 结果完全一致。
+- [跨版本只读核对](Evidence/Cloud-Compatibility74.json)使用早期 macOS 界面实际保存的五份文档。
+  两种配置的两套助手各重算 10 组输出，原文件全部保持不变。
+
+### 独立原生运行和失败记录
+
+[Build 69 至 71](Evidence/Cloud-UIReview69-71.json)及[所选原始文件](Evidence/Cloud-UIReview69-71.zip)
+来自对应 Mac 作业。三次曲线、交点、保存与重新打开均通过。统计在 69 的窗口越界，
+70、71 的两个独立 UI 方法完整通过，含另存、撤销重做和统计设置。
+三次 Finder 均成功选中文件，双击未观察到正确应用位于最前。该项单独保留失败。
+早期有理函数积分检查失败由[独立 Mac 诊断](Evidence/Cloud-MacParser71.json)重现和复验。
+早期本地检查的 FLINT 构建目录缺失及重新编译结果见[恢复记录](Evidence/Cloud-FLINTRecovery71.json)。
+此处均未将自动检查登记为实体设备或完整功能验收。
+
 ## Build 74 试用版候选
 
 目标 **Axiom 0.1.0 Beta 1**，来源分支 `codex/cloud-computation-20261231`，
