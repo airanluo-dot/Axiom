@@ -1,0 +1,2128 @@
+{
+  "schemaVersion": 1,
+  "recordedAtUTC": "2026-12-31T10:22:28.938636+00:00",
+  "sourceCommit": "71e4bc16851f4adc0520b136f69592eab887bd0a",
+  "sourceFingerprint": "762340448bc5310674908ea349ecbfbed0be8109dd14fa1ab4a8a76196054afa",
+  "version": {
+    "major": 0,
+    "minor": 1,
+    "patch": 0,
+    "prerelease": [
+      "beta",
+      "1"
+    ],
+    "build": 66,
+    "product": "Axiom",
+    "marketing": "0.1.0",
+    "semver": "0.1.0-beta.1",
+    "tag": "v0.1.0-beta.1",
+    "title": "Axiom 0.1.0 Beta 1",
+    "channel": "beta"
+  },
+  "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+  "swiftVersion": "Swift version 6.2.4 (swift-6.2.4-RELEASE)\nTarget: x86_64-unknown-linux-gnu",
+  "fixtureSHA256": "8cfe4a13337bb84cfce700519f51393d5875af0acd76f18181101815b7efc977",
+  "verifierSHA256": "82f23ee7c3490898087a6254b54fb3113b6c35e3e07a2861ba5c3c0242aa6fea",
+  "binarySHA256": {
+    "axiom": "be09926ff2fb35db60d4c228c3cf1f4874c52a79ec1b9d2bb764c6782d2c5e01",
+    "axiom-mcp": "be1c22bd6f097ad25f5c64fb5096398fee96b430cdc4502c1e262dbcdde466cd"
+  },
+  "adjacentResources": {
+    "Axiom_AxiomDocument.resources/function-plugin.schema.json": "a72a2b298e8de0329c8be5a479232ad7c3ddf2e5e159c4a00813c6562c0d9b32",
+    "Axiom_AxiomDocument.resources/geometry.schema.json": "c2cf45e02d93dfedb2e75f195f3920d266a1c790f08ca8fc411d00fa0d5f6637",
+    "Axiom_AxiomDocument.resources/plot-series.schema.json": "5040c8f84a85dd6364a9231196b16bd4b7f4ae5d0926d39718cf5d80e0d3da0e",
+    "Axiom_AxiomDocument.resources/strokes.schema.json": "cea241c32454bcd975734b93ce1d9ecf42466382c6016609e05a3e881e21183f",
+    "Axiom_AxiomDocument.resources/workspace.schema.json": "0d081bb1ff3485c8fb3bf0e1c4a66ea18067a9e0a24504a2c6e85f8112d7f73d",
+    "Axiom_AxiomVersion.resources/Version.json": "828949348aab96e98cec5d68b306205b91d3a11aad9be4227abefe16e3aaada8"
+  },
+  "caseCount": 14,
+  "scope": "Actual document.create/open/list through both executables. This fixture does not claim native App Intents or complete file-management acceptance.",
+  "nativeUIExecuted": false,
+  "results": [
+    {
+      "protocol": "CLI",
+      "caseCount": 14,
+      "passedCount": 13,
+      "passed": false,
+      "verificationIssues": [],
+      "cases": [
+        {
+          "id": "create-study",
+          "request": {
+            "operation": "document.create",
+            "arguments": {
+              "path": "/tmp/axiom-document-list-cli-4gr6ou5t/study.axiom",
+              "title": "Study"
+            }
+          },
+          "rawReply": {
+            "ok": true,
+            "result": {
+              "blocks": [],
+              "id": "FA285610-0A78-4A39-8D64-F8D46C485FCA",
+              "mode": "learning",
+              "revision": "A6E8D12D-601E-4B46-BDA1-D7103B4BEE74",
+              "schemaVersion": 1,
+              "settings": {
+                "angleMode": "radians",
+                "precision": 15,
+                "showGrid": true,
+                "xMax": 10,
+                "xMin": -10,
+                "yMax": 10,
+                "yMin": -10,
+                "zMax": 10,
+                "zMin": -10
+              },
+              "title": "Study",
+              "variables": {}
+            }
+          },
+          "output": {
+            "blocks": [],
+            "id": "FA285610-0A78-4A39-8D64-F8D46C485FCA",
+            "mode": "learning",
+            "revision": "A6E8D12D-601E-4B46-BDA1-D7103B4BEE74",
+            "schemaVersion": 1,
+            "settings": {
+              "angleMode": "radians",
+              "precision": 15,
+              "showGrid": true,
+              "xMax": 10,
+              "xMin": -10,
+              "yMax": 10,
+              "yMin": -10,
+              "zMax": 10,
+              "zMin": -10
+            },
+            "title": "Study",
+            "variables": {}
+          },
+          "error": null,
+          "passed": true,
+          "issues": []
+        },
+        {
+          "id": "create-uppercase",
+          "request": {
+            "operation": "document.create",
+            "arguments": {
+              "path": "/tmp/axiom-document-list-cli-4gr6ou5t/Upper.AXIOM",
+              "title": "Uppercase extension"
+            }
+          },
+          "rawReply": {
+            "ok": true,
+            "result": {
+              "blocks": [],
+              "id": "ABE5E915-FC29-4B3F-ABD6-530B7D5D5250",
+              "mode": "learning",
+              "revision": "0420F945-34A7-48CF-B1E9-168128D823B7",
+              "schemaVersion": 1,
+              "settings": {
+                "angleMode": "radians",
+                "precision": 15,
+                "showGrid": true,
+                "xMax": 10,
+                "xMin": -10,
+                "yMax": 10,
+                "yMin": -10,
+                "zMax": 10,
+                "zMin": -10
+              },
+              "title": "Uppercase extension",
+              "variables": {}
+            }
+          },
+          "output": {
+            "blocks": [],
+            "id": "ABE5E915-FC29-4B3F-ABD6-530B7D5D5250",
+            "mode": "learning",
+            "revision": "0420F945-34A7-48CF-B1E9-168128D823B7",
+            "schemaVersion": 1,
+            "settings": {
+              "angleMode": "radians",
+              "precision": 15,
+              "showGrid": true,
+              "xMax": 10,
+              "xMin": -10,
+              "yMax": 10,
+              "yMin": -10,
+              "zMax": 10,
+              "zMin": -10
+            },
+            "title": "Uppercase extension",
+            "variables": {}
+          },
+          "error": null,
+          "passed": true,
+          "issues": []
+        },
+        {
+          "id": "create-nested",
+          "request": {
+            "operation": "document.create",
+            "arguments": {
+              "path": "/tmp/axiom-document-list-cli-4gr6ou5t/nested/lesson.axiom",
+              "title": "Nested lesson"
+            }
+          },
+          "rawReply": {
+            "ok": true,
+            "result": {
+              "blocks": [],
+              "id": "7B3858D5-5BFF-4DF3-B867-9D2B51666FB6",
+              "mode": "learning",
+              "revision": "B4A6F729-7AEF-4B3E-B8DE-795F0AD46FD3",
+              "schemaVersion": 1,
+              "settings": {
+                "angleMode": "radians",
+                "precision": 15,
+                "showGrid": true,
+                "xMax": 10,
+                "xMin": -10,
+                "yMax": 10,
+                "yMin": -10,
+                "zMax": 10,
+                "zMin": -10
+              },
+              "title": "Nested lesson",
+              "variables": {}
+            }
+          },
+          "output": {
+            "blocks": [],
+            "id": "7B3858D5-5BFF-4DF3-B867-9D2B51666FB6",
+            "mode": "learning",
+            "revision": "B4A6F729-7AEF-4B3E-B8DE-795F0AD46FD3",
+            "schemaVersion": 1,
+            "settings": {
+              "angleMode": "radians",
+              "precision": 15,
+              "showGrid": true,
+              "xMax": 10,
+              "xMin": -10,
+              "yMax": 10,
+              "yMin": -10,
+              "zMax": 10,
+              "zMin": -10
+            },
+            "title": "Nested lesson",
+            "variables": {}
+          },
+          "error": null,
+          "passed": true,
+          "issues": []
+        },
+        {
+          "id": "create-inside-document-directory",
+          "request": {
+            "operation": "document.create",
+            "arguments": {
+              "path": "/tmp/axiom-document-list-cli-4gr6ou5t/folder.axiom/inside.axiom",
+              "title": "Inside a directory named .axiom"
+            }
+          },
+          "rawReply": {
+            "ok": true,
+            "result": {
+              "blocks": [],
+              "id": "539ABAE7-0249-4C1E-A4E3-8923495B9311",
+              "mode": "learning",
+              "revision": "AC00E821-603C-417F-B3F3-4019117AA44E",
+              "schemaVersion": 1,
+              "settings": {
+                "angleMode": "radians",
+                "precision": 15,
+                "showGrid": true,
+                "xMax": 10,
+                "xMin": -10,
+                "yMax": 10,
+                "yMin": -10,
+                "zMax": 10,
+                "zMin": -10
+              },
+              "title": "Inside a directory named .axiom",
+              "variables": {}
+            }
+          },
+          "output": {
+            "blocks": [],
+            "id": "539ABAE7-0249-4C1E-A4E3-8923495B9311",
+            "mode": "learning",
+            "revision": "AC00E821-603C-417F-B3F3-4019117AA44E",
+            "schemaVersion": 1,
+            "settings": {
+              "angleMode": "radians",
+              "precision": 15,
+              "showGrid": true,
+              "xMax": 10,
+              "xMin": -10,
+              "yMax": 10,
+              "yMin": -10,
+              "zMax": 10,
+              "zMin": -10
+            },
+            "title": "Inside a directory named .axiom",
+            "variables": {}
+          },
+          "error": null,
+          "passed": true,
+          "issues": []
+        },
+        {
+          "id": "create-hidden-file",
+          "request": {
+            "operation": "document.create",
+            "arguments": {
+              "path": "/tmp/axiom-document-list-cli-4gr6ou5t/.hidden.axiom",
+              "title": "Hidden file"
+            }
+          },
+          "rawReply": {
+            "ok": true,
+            "result": {
+              "blocks": [],
+              "id": "18D0437A-1CE9-4A74-A347-1E7C3C8F4B5B",
+              "mode": "learning",
+              "revision": "F7625CD3-E266-4C23-AF11-05AE779C7421",
+              "schemaVersion": 1,
+              "settings": {
+                "angleMode": "radians",
+                "precision": 15,
+                "showGrid": true,
+                "xMax": 10,
+                "xMin": -10,
+                "yMax": 10,
+                "yMin": -10,
+                "zMax": 10,
+                "zMin": -10
+              },
+              "title": "Hidden file",
+              "variables": {}
+            }
+          },
+          "output": {
+            "blocks": [],
+            "id": "18D0437A-1CE9-4A74-A347-1E7C3C8F4B5B",
+            "mode": "learning",
+            "revision": "F7625CD3-E266-4C23-AF11-05AE779C7421",
+            "schemaVersion": 1,
+            "settings": {
+              "angleMode": "radians",
+              "precision": 15,
+              "showGrid": true,
+              "xMax": 10,
+              "xMin": -10,
+              "yMax": 10,
+              "yMin": -10,
+              "zMax": 10,
+              "zMin": -10
+            },
+            "title": "Hidden file",
+            "variables": {}
+          },
+          "error": null,
+          "passed": true,
+          "issues": []
+        },
+        {
+          "id": "create-hidden-directory-child",
+          "request": {
+            "operation": "document.create",
+            "arguments": {
+              "path": "/tmp/axiom-document-list-cli-4gr6ou5t/.hidden/hidden-child.axiom",
+              "title": "Hidden directory child"
+            }
+          },
+          "rawReply": {
+            "ok": true,
+            "result": {
+              "blocks": [],
+              "id": "B6C2AA55-5DFF-4B6B-B561-731C0663C4D5",
+              "mode": "learning",
+              "revision": "E090970A-CB24-43C0-BE4D-C2554D87BCE2",
+              "schemaVersion": 1,
+              "settings": {
+                "angleMode": "radians",
+                "precision": 15,
+                "showGrid": true,
+                "xMax": 10,
+                "xMin": -10,
+                "yMax": 10,
+                "yMin": -10,
+                "zMax": 10,
+                "zMin": -10
+              },
+              "title": "Hidden directory child",
+              "variables": {}
+            }
+          },
+          "output": {
+            "blocks": [],
+            "id": "B6C2AA55-5DFF-4B6B-B561-731C0663C4D5",
+            "mode": "learning",
+            "revision": "E090970A-CB24-43C0-BE4D-C2554D87BCE2",
+            "schemaVersion": 1,
+            "settings": {
+              "angleMode": "radians",
+              "precision": 15,
+              "showGrid": true,
+              "xMax": 10,
+              "xMin": -10,
+              "yMax": 10,
+              "yMin": -10,
+              "zMax": 10,
+              "zMin": -10
+            },
+            "title": "Hidden directory child",
+            "variables": {}
+          },
+          "error": null,
+          "passed": true,
+          "issues": []
+        },
+        {
+          "id": "create-nested-hidden-file",
+          "request": {
+            "operation": "document.create",
+            "arguments": {
+              "path": "/tmp/axiom-document-list-cli-4gr6ou5t/nested/.hidden.axiom",
+              "title": "Nested hidden file"
+            }
+          },
+          "rawReply": {
+            "ok": true,
+            "result": {
+              "blocks": [],
+              "id": "7A35E6E7-EAE3-4F60-8D47-909E228B1812",
+              "mode": "learning",
+              "revision": "657A315E-48C2-4957-9CD5-971A577241AB",
+              "schemaVersion": 1,
+              "settings": {
+                "angleMode": "radians",
+                "precision": 15,
+                "showGrid": true,
+                "xMax": 10,
+                "xMin": -10,
+                "yMax": 10,
+                "yMin": -10,
+                "zMax": 10,
+                "zMin": -10
+              },
+              "title": "Nested hidden file",
+              "variables": {}
+            }
+          },
+          "output": {
+            "blocks": [],
+            "id": "7A35E6E7-EAE3-4F60-8D47-909E228B1812",
+            "mode": "learning",
+            "revision": "657A315E-48C2-4957-9CD5-971A577241AB",
+            "schemaVersion": 1,
+            "settings": {
+              "angleMode": "radians",
+              "precision": 15,
+              "showGrid": true,
+              "xMax": 10,
+              "xMin": -10,
+              "yMax": 10,
+              "yMin": -10,
+              "zMax": 10,
+              "zMin": -10
+            },
+            "title": "Nested hidden file",
+            "variables": {}
+          },
+          "error": null,
+          "passed": true,
+          "issues": []
+        },
+        {
+          "id": "open-study",
+          "request": {
+            "operation": "document.open",
+            "arguments": {
+              "path": "/tmp/axiom-document-list-cli-4gr6ou5t/study.axiom"
+            }
+          },
+          "expected": {
+            "blocks": [],
+            "id": "FA285610-0A78-4A39-8D64-F8D46C485FCA",
+            "mode": "learning",
+            "revision": "A6E8D12D-601E-4B46-BDA1-D7103B4BEE74",
+            "schemaVersion": 1,
+            "settings": {
+              "angleMode": "radians",
+              "precision": 15,
+              "showGrid": true,
+              "xMax": 10,
+              "xMin": -10,
+              "yMax": 10,
+              "yMin": -10,
+              "zMax": 10,
+              "zMin": -10
+            },
+            "title": "Study",
+            "variables": {}
+          },
+          "rawReply": {
+            "ok": true,
+            "result": {
+              "blocks": [],
+              "id": "FA285610-0A78-4A39-8D64-F8D46C485FCA",
+              "mode": "learning",
+              "revision": "A6E8D12D-601E-4B46-BDA1-D7103B4BEE74",
+              "schemaVersion": 1,
+              "settings": {
+                "angleMode": "radians",
+                "precision": 15,
+                "showGrid": true,
+                "xMax": 10,
+                "xMin": -10,
+                "yMax": 10,
+                "yMin": -10,
+                "zMax": 10,
+                "zMin": -10
+              },
+              "title": "Study",
+              "variables": {}
+            }
+          },
+          "output": {
+            "blocks": [],
+            "id": "FA285610-0A78-4A39-8D64-F8D46C485FCA",
+            "mode": "learning",
+            "revision": "A6E8D12D-601E-4B46-BDA1-D7103B4BEE74",
+            "schemaVersion": 1,
+            "settings": {
+              "angleMode": "radians",
+              "precision": 15,
+              "showGrid": true,
+              "xMax": 10,
+              "xMin": -10,
+              "yMax": 10,
+              "yMin": -10,
+              "zMax": 10,
+              "zMin": -10
+            },
+            "title": "Study",
+            "variables": {}
+          },
+          "error": null,
+          "passed": true,
+          "issues": []
+        },
+        {
+          "id": "open-inside-document-directory",
+          "request": {
+            "operation": "document.open",
+            "arguments": {
+              "path": "/tmp/axiom-document-list-cli-4gr6ou5t/folder.axiom/inside.axiom"
+            }
+          },
+          "expected": {
+            "blocks": [],
+            "id": "539ABAE7-0249-4C1E-A4E3-8923495B9311",
+            "mode": "learning",
+            "revision": "AC00E821-603C-417F-B3F3-4019117AA44E",
+            "schemaVersion": 1,
+            "settings": {
+              "angleMode": "radians",
+              "precision": 15,
+              "showGrid": true,
+              "xMax": 10,
+              "xMin": -10,
+              "yMax": 10,
+              "yMin": -10,
+              "zMax": 10,
+              "zMin": -10
+            },
+            "title": "Inside a directory named .axiom",
+            "variables": {}
+          },
+          "rawReply": {
+            "ok": true,
+            "result": {
+              "blocks": [],
+              "id": "539ABAE7-0249-4C1E-A4E3-8923495B9311",
+              "mode": "learning",
+              "revision": "AC00E821-603C-417F-B3F3-4019117AA44E",
+              "schemaVersion": 1,
+              "settings": {
+                "angleMode": "radians",
+                "precision": 15,
+                "showGrid": true,
+                "xMax": 10,
+                "xMin": -10,
+                "yMax": 10,
+                "yMin": -10,
+                "zMax": 10,
+                "zMin": -10
+              },
+              "title": "Inside a directory named .axiom",
+              "variables": {}
+            }
+          },
+          "output": {
+            "blocks": [],
+            "id": "539ABAE7-0249-4C1E-A4E3-8923495B9311",
+            "mode": "learning",
+            "revision": "AC00E821-603C-417F-B3F3-4019117AA44E",
+            "schemaVersion": 1,
+            "settings": {
+              "angleMode": "radians",
+              "precision": 15,
+              "showGrid": true,
+              "xMax": 10,
+              "xMin": -10,
+              "yMax": 10,
+              "yMin": -10,
+              "zMax": 10,
+              "zMin": -10
+            },
+            "title": "Inside a directory named .axiom",
+            "variables": {}
+          },
+          "error": null,
+          "passed": true,
+          "issues": []
+        },
+        {
+          "id": "open-file-symlink",
+          "request": {
+            "operation": "document.open",
+            "arguments": {
+              "path": "/tmp/axiom-document-list-cli-4gr6ou5t/alias.axiom"
+            }
+          },
+          "expected": {
+            "blocks": [],
+            "id": "FA285610-0A78-4A39-8D64-F8D46C485FCA",
+            "mode": "learning",
+            "revision": "A6E8D12D-601E-4B46-BDA1-D7103B4BEE74",
+            "schemaVersion": 1,
+            "settings": {
+              "angleMode": "radians",
+              "precision": 15,
+              "showGrid": true,
+              "xMax": 10,
+              "xMin": -10,
+              "yMax": 10,
+              "yMin": -10,
+              "zMax": 10,
+              "zMin": -10
+            },
+            "title": "Study",
+            "variables": {}
+          },
+          "rawReply": {
+            "ok": true,
+            "result": {
+              "blocks": [],
+              "id": "FA285610-0A78-4A39-8D64-F8D46C485FCA",
+              "mode": "learning",
+              "revision": "A6E8D12D-601E-4B46-BDA1-D7103B4BEE74",
+              "schemaVersion": 1,
+              "settings": {
+                "angleMode": "radians",
+                "precision": 15,
+                "showGrid": true,
+                "xMax": 10,
+                "xMin": -10,
+                "yMax": 10,
+                "yMin": -10,
+                "zMax": 10,
+                "zMin": -10
+              },
+              "title": "Study",
+              "variables": {}
+            }
+          },
+          "output": {
+            "blocks": [],
+            "id": "FA285610-0A78-4A39-8D64-F8D46C485FCA",
+            "mode": "learning",
+            "revision": "A6E8D12D-601E-4B46-BDA1-D7103B4BEE74",
+            "schemaVersion": 1,
+            "settings": {
+              "angleMode": "radians",
+              "precision": 15,
+              "showGrid": true,
+              "xMax": 10,
+              "xMin": -10,
+              "yMax": 10,
+              "yMin": -10,
+              "zMax": 10,
+              "zMin": -10
+            },
+            "title": "Study",
+            "variables": {}
+          },
+          "error": null,
+          "passed": true,
+          "issues": []
+        },
+        {
+          "id": "list-root",
+          "request": {
+            "operation": "document.list",
+            "arguments": {
+              "path": "/tmp/axiom-document-list-cli-4gr6ou5t"
+            }
+          },
+          "expected": [
+            "/tmp/axiom-document-list-cli-4gr6ou5t/Upper.AXIOM",
+            "/tmp/axiom-document-list-cli-4gr6ou5t/alias.axiom",
+            "/tmp/axiom-document-list-cli-4gr6ou5t/folder.axiom/inside.axiom",
+            "/tmp/axiom-document-list-cli-4gr6ou5t/nested/lesson.axiom",
+            "/tmp/axiom-document-list-cli-4gr6ou5t/study.axiom"
+          ],
+          "rawReply": {
+            "ok": true,
+            "result": [
+              "/tmp/axiom-document-list-cli-4gr6ou5t/Upper.AXIOM",
+              "/tmp/axiom-document-list-cli-4gr6ou5t/alias.axiom",
+              "/tmp/axiom-document-list-cli-4gr6ou5t/empty.axiom",
+              "/tmp/axiom-document-list-cli-4gr6ou5t/folder.axiom",
+              "/tmp/axiom-document-list-cli-4gr6ou5t/folder.axiom/inside.axiom",
+              "/tmp/axiom-document-list-cli-4gr6ou5t/nested/lesson.axiom",
+              "/tmp/axiom-document-list-cli-4gr6ou5t/study.axiom"
+            ]
+          },
+          "output": [
+            "/tmp/axiom-document-list-cli-4gr6ou5t/Upper.AXIOM",
+            "/tmp/axiom-document-list-cli-4gr6ou5t/alias.axiom",
+            "/tmp/axiom-document-list-cli-4gr6ou5t/empty.axiom",
+            "/tmp/axiom-document-list-cli-4gr6ou5t/folder.axiom",
+            "/tmp/axiom-document-list-cli-4gr6ou5t/folder.axiom/inside.axiom",
+            "/tmp/axiom-document-list-cli-4gr6ou5t/nested/lesson.axiom",
+            "/tmp/axiom-document-list-cli-4gr6ou5t/study.axiom"
+          ],
+          "error": null,
+          "passed": false,
+          "issues": [
+            "Actual result differs from the fixed file list or original saved document"
+          ]
+        },
+        {
+          "id": "list-document-directory",
+          "request": {
+            "operation": "document.list",
+            "arguments": {
+              "path": "/tmp/axiom-document-list-cli-4gr6ou5t/folder.axiom"
+            }
+          },
+          "expected": [
+            "/tmp/axiom-document-list-cli-4gr6ou5t/folder.axiom/inside.axiom"
+          ],
+          "rawReply": {
+            "ok": true,
+            "result": [
+              "/tmp/axiom-document-list-cli-4gr6ou5t/folder.axiom/inside.axiom"
+            ]
+          },
+          "output": [
+            "/tmp/axiom-document-list-cli-4gr6ou5t/folder.axiom/inside.axiom"
+          ],
+          "error": null,
+          "passed": true,
+          "issues": []
+        },
+        {
+          "id": "list-empty-directory",
+          "request": {
+            "operation": "document.list",
+            "arguments": {
+              "path": "/tmp/axiom-document-list-cli-4gr6ou5t/empty"
+            }
+          },
+          "expected": [],
+          "rawReply": {
+            "ok": true,
+            "result": []
+          },
+          "output": [],
+          "error": null,
+          "passed": true,
+          "issues": []
+        },
+        {
+          "id": "list-explicit-hidden-directory",
+          "request": {
+            "operation": "document.list",
+            "arguments": {
+              "path": "/tmp/axiom-document-list-cli-4gr6ou5t/.hidden"
+            }
+          },
+          "expected": [
+            "/tmp/axiom-document-list-cli-4gr6ou5t/.hidden/hidden-child.axiom"
+          ],
+          "rawReply": {
+            "ok": true,
+            "result": [
+              "/tmp/axiom-document-list-cli-4gr6ou5t/.hidden/hidden-child.axiom"
+            ]
+          },
+          "output": [
+            "/tmp/axiom-document-list-cli-4gr6ou5t/.hidden/hidden-child.axiom"
+          ],
+          "error": null,
+          "passed": true,
+          "issues": []
+        }
+      ],
+      "executions": [
+        {
+          "command": [
+            "/__w/Axiom/Axiom/.build/x86_64-unknown-linux-gnu/debug/axiom",
+            "--root",
+            "/tmp/axiom-document-list-cli-4gr6ou5t",
+            "serve"
+          ],
+          "stdin": "{\"operation\": \"document.create\", \"arguments\": {\"path\": \"/tmp/axiom-document-list-cli-4gr6ou5t/study.axiom\", \"title\": \"Study\"}}\n{\"operation\": \"document.create\", \"arguments\": {\"path\": \"/tmp/axiom-document-list-cli-4gr6ou5t/Upper.AXIOM\", \"title\": \"Uppercase extension\"}}\n{\"operation\": \"document.create\", \"arguments\": {\"path\": \"/tmp/axiom-document-list-cli-4gr6ou5t/nested/lesson.axiom\", \"title\": \"Nested lesson\"}}\n{\"operation\": \"document.create\", \"arguments\": {\"path\": \"/tmp/axiom-document-list-cli-4gr6ou5t/folder.axiom/inside.axiom\", \"title\": \"Inside a directory named .axiom\"}}\n{\"operation\": \"document.create\", \"arguments\": {\"path\": \"/tmp/axiom-document-list-cli-4gr6ou5t/.hidden.axiom\", \"title\": \"Hidden file\"}}\n{\"operation\": \"document.create\", \"arguments\": {\"path\": \"/tmp/axiom-document-list-cli-4gr6ou5t/.hidden/hidden-child.axiom\", \"title\": \"Hidden directory child\"}}\n{\"operation\": \"document.create\", \"arguments\": {\"path\": \"/tmp/axiom-document-list-cli-4gr6ou5t/nested/.hidden.axiom\", \"title\": \"Nested hidden file\"}}\n",
+          "startedAt": "2026-12-31T10:22:29.151968+00:00",
+          "exitCode": 0,
+          "stdout": "{\"ok\":true,\"result\":{\"blocks\":[],\"id\":\"FA285610-0A78-4A39-8D64-F8D46C485FCA\",\"mode\":\"learning\",\"revision\":\"A6E8D12D-601E-4B46-BDA1-D7103B4BEE74\",\"schemaVersion\":1,\"settings\":{\"angleMode\":\"radians\",\"precision\":15,\"showGrid\":true,\"xMax\":10,\"xMin\":-10,\"yMax\":10,\"yMin\":-10,\"zMax\":10,\"zMin\":-10},\"title\":\"Study\",\"variables\":{}}}\n{\"ok\":true,\"result\":{\"blocks\":[],\"id\":\"ABE5E915-FC29-4B3F-ABD6-530B7D5D5250\",\"mode\":\"learning\",\"revision\":\"0420F945-34A7-48CF-B1E9-168128D823B7\",\"schemaVersion\":1,\"settings\":{\"angleMode\":\"radians\",\"precision\":15,\"showGrid\":true,\"xMax\":10,\"xMin\":-10,\"yMax\":10,\"yMin\":-10,\"zMax\":10,\"zMin\":-10},\"title\":\"Uppercase extension\",\"variables\":{}}}\n{\"ok\":true,\"result\":{\"blocks\":[],\"id\":\"7B3858D5-5BFF-4DF3-B867-9D2B51666FB6\",\"mode\":\"learning\",\"revision\":\"B4A6F729-7AEF-4B3E-B8DE-795F0AD46FD3\",\"schemaVersion\":1,\"settings\":{\"angleMode\":\"radians\",\"precision\":15,\"showGrid\":true,\"xMax\":10,\"xMin\":-10,\"yMax\":10,\"yMin\":-10,\"zMax\":10,\"zMin\":-10},\"title\":\"Nested lesson\",\"variables\":{}}}\n{\"ok\":true,\"result\":{\"blocks\":[],\"id\":\"539ABAE7-0249-4C1E-A4E3-8923495B9311\",\"mode\":\"learning\",\"revision\":\"AC00E821-603C-417F-B3F3-4019117AA44E\",\"schemaVersion\":1,\"settings\":{\"angleMode\":\"radians\",\"precision\":15,\"showGrid\":true,\"xMax\":10,\"xMin\":-10,\"yMax\":10,\"yMin\":-10,\"zMax\":10,\"zMin\":-10},\"title\":\"Inside a directory named .axiom\",\"variables\":{}}}\n{\"ok\":true,\"result\":{\"blocks\":[],\"id\":\"18D0437A-1CE9-4A74-A347-1E7C3C8F4B5B\",\"mode\":\"learning\",\"revision\":\"F7625CD3-E266-4C23-AF11-05AE779C7421\",\"schemaVersion\":1,\"settings\":{\"angleMode\":\"radians\",\"precision\":15,\"showGrid\":true,\"xMax\":10,\"xMin\":-10,\"yMax\":10,\"yMin\":-10,\"zMax\":10,\"zMin\":-10},\"title\":\"Hidden file\",\"variables\":{}}}\n{\"ok\":true,\"result\":{\"blocks\":[],\"id\":\"B6C2AA55-5DFF-4B6B-B561-731C0663C4D5\",\"mode\":\"learning\",\"revision\":\"E090970A-CB24-43C0-BE4D-C2554D87BCE2\",\"schemaVersion\":1,\"settings\":{\"angleMode\":\"radians\",\"precision\":15,\"showGrid\":true,\"xMax\":10,\"xMin\":-10,\"yMax\":10,\"yMin\":-10,\"zMax\":10,\"zMin\":-10},\"title\":\"Hidden directory child\",\"variables\":{}}}\n{\"ok\":true,\"result\":{\"blocks\":[],\"id\":\"7A35E6E7-EAE3-4F60-8D47-909E228B1812\",\"mode\":\"learning\",\"revision\":\"657A315E-48C2-4957-9CD5-971A577241AB\",\"schemaVersion\":1,\"settings\":{\"angleMode\":\"radians\",\"precision\":15,\"showGrid\":true,\"xMax\":10,\"xMin\":-10,\"yMax\":10,\"yMin\":-10,\"zMax\":10,\"zMin\":-10},\"title\":\"Nested hidden file\",\"variables\":{}}}\n",
+          "stderr": "",
+          "finishedAt": "2026-12-31T10:22:29.171733+00:00",
+          "elapsedMilliseconds": 19.763447000059386
+        },
+        {
+          "command": [
+            "/__w/Axiom/Axiom/.build/x86_64-unknown-linux-gnu/debug/axiom",
+            "--root",
+            "/tmp/axiom-document-list-cli-4gr6ou5t",
+            "serve"
+          ],
+          "stdin": "{\"operation\": \"document.open\", \"arguments\": {\"path\": \"/tmp/axiom-document-list-cli-4gr6ou5t/study.axiom\"}}\n{\"operation\": \"document.open\", \"arguments\": {\"path\": \"/tmp/axiom-document-list-cli-4gr6ou5t/folder.axiom/inside.axiom\"}}\n{\"operation\": \"document.open\", \"arguments\": {\"path\": \"/tmp/axiom-document-list-cli-4gr6ou5t/alias.axiom\"}}\n{\"operation\": \"document.list\", \"arguments\": {\"path\": \"/tmp/axiom-document-list-cli-4gr6ou5t\"}}\n{\"operation\": \"document.list\", \"arguments\": {\"path\": \"/tmp/axiom-document-list-cli-4gr6ou5t/folder.axiom\"}}\n{\"operation\": \"document.list\", \"arguments\": {\"path\": \"/tmp/axiom-document-list-cli-4gr6ou5t/empty\"}}\n{\"operation\": \"document.list\", \"arguments\": {\"path\": \"/tmp/axiom-document-list-cli-4gr6ou5t/.hidden\"}}\n",
+          "startedAt": "2026-12-31T10:22:29.173682+00:00",
+          "exitCode": 0,
+          "stdout": "{\"ok\":true,\"result\":{\"blocks\":[],\"id\":\"FA285610-0A78-4A39-8D64-F8D46C485FCA\",\"mode\":\"learning\",\"revision\":\"A6E8D12D-601E-4B46-BDA1-D7103B4BEE74\",\"schemaVersion\":1,\"settings\":{\"angleMode\":\"radians\",\"precision\":15,\"showGrid\":true,\"xMax\":10,\"xMin\":-10,\"yMax\":10,\"yMin\":-10,\"zMax\":10,\"zMin\":-10},\"title\":\"Study\",\"variables\":{}}}\n{\"ok\":true,\"result\":{\"blocks\":[],\"id\":\"539ABAE7-0249-4C1E-A4E3-8923495B9311\",\"mode\":\"learning\",\"revision\":\"AC00E821-603C-417F-B3F3-4019117AA44E\",\"schemaVersion\":1,\"settings\":{\"angleMode\":\"radians\",\"precision\":15,\"showGrid\":true,\"xMax\":10,\"xMin\":-10,\"yMax\":10,\"yMin\":-10,\"zMax\":10,\"zMin\":-10},\"title\":\"Inside a directory named .axiom\",\"variables\":{}}}\n{\"ok\":true,\"result\":{\"blocks\":[],\"id\":\"FA285610-0A78-4A39-8D64-F8D46C485FCA\",\"mode\":\"learning\",\"revision\":\"A6E8D12D-601E-4B46-BDA1-D7103B4BEE74\",\"schemaVersion\":1,\"settings\":{\"angleMode\":\"radians\",\"precision\":15,\"showGrid\":true,\"xMax\":10,\"xMin\":-10,\"yMax\":10,\"yMin\":-10,\"zMax\":10,\"zMin\":-10},\"title\":\"Study\",\"variables\":{}}}\n{\"ok\":true,\"result\":[\"/tmp/axiom-document-list-cli-4gr6ou5t/Upper.AXIOM\",\"/tmp/axiom-document-list-cli-4gr6ou5t/alias.axiom\",\"/tmp/axiom-document-list-cli-4gr6ou5t/empty.axiom\",\"/tmp/axiom-document-list-cli-4gr6ou5t/folder.axiom\",\"/tmp/axiom-document-list-cli-4gr6ou5t/folder.axiom/inside.axiom\",\"/tmp/axiom-document-list-cli-4gr6ou5t/nested/lesson.axiom\",\"/tmp/axiom-document-list-cli-4gr6ou5t/study.axiom\"]}\n{\"ok\":true,\"result\":[\"/tmp/axiom-document-list-cli-4gr6ou5t/folder.axiom/inside.axiom\"]}\n{\"ok\":true,\"result\":[]}\n{\"ok\":true,\"result\":[\"/tmp/axiom-document-list-cli-4gr6ou5t/.hidden/hidden-child.axiom\"]}\n",
+          "stderr": "",
+          "finishedAt": "2026-12-31T10:22:29.189571+00:00",
+          "elapsedMilliseconds": 15.891690999978891
+        }
+      ],
+      "fixtureRoot": "/tmp/axiom-document-list-cli-4gr6ou5t",
+      "filesystemBeforeReads": {
+        ".hidden": {
+          "kind": "directory"
+        },
+        ".hidden/hidden-child.axiom": {
+          "kind": "file",
+          "bytes": 435,
+          "sha256": "ba3bd60bd110061d74d1ee945fdf368a8f959d8a4d8af67c59a5dad41782398b"
+        },
+        ".hidden/hidden-child.axiom.lock": {
+          "kind": "file",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        ".hidden.axiom": {
+          "kind": "file",
+          "bytes": 424,
+          "sha256": "a30feaada18eefce1ea3f2b6acbf3448a3632c6212ddd19dceb88c4befafe429"
+        },
+        ".hidden.axiom.lock": {
+          "kind": "file",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "Upper.AXIOM": {
+          "kind": "file",
+          "bytes": 432,
+          "sha256": "1bd71b066ea59471a2cee8ff83d827ce74cbe5892fe5d1933c453876e33b2a50"
+        },
+        "Upper.AXIOM.lock": {
+          "kind": "file",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "alias.axiom": {
+          "kind": "link",
+          "destination": "/tmp/axiom-document-list-cli-4gr6ou5t/study.axiom"
+        },
+        "empty": {
+          "kind": "directory"
+        },
+        "empty.axiom": {
+          "kind": "directory"
+        },
+        "folder.axiom": {
+          "kind": "directory"
+        },
+        "folder.axiom/inside.axiom": {
+          "kind": "file",
+          "bytes": 444,
+          "sha256": "56e6c2ce32a3ec4747abd7e70bca67190fcecf785f693b8bf3ae65360651101d"
+        },
+        "folder.axiom/inside.axiom.lock": {
+          "kind": "file",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "linked-folder": {
+          "kind": "link",
+          "destination": "/tmp/axiom-document-list-cli-4gr6ou5t/nested"
+        },
+        "nested": {
+          "kind": "directory"
+        },
+        "nested/.hidden.axiom": {
+          "kind": "file",
+          "bytes": 431,
+          "sha256": "630acae2e4ae93bcc709276238a9edc04df2cfcfb69664c13fb2b488cb70dd2a"
+        },
+        "nested/.hidden.axiom.lock": {
+          "kind": "file",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "nested/lesson.axiom": {
+          "kind": "file",
+          "bytes": 426,
+          "sha256": "ec7289cd17ebc840b4b74dd5308590b4bf907ca01516a394892db3a722b5f038"
+        },
+        "nested/lesson.axiom.lock": {
+          "kind": "file",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "notes.txt": {
+          "kind": "file",
+          "bytes": 40,
+          "sha256": "a3edd0cae2eb5aa8f4943a93cca06082fbf5bfd2d369a07b39e08a337313ce48"
+        },
+        "study.axiom": {
+          "kind": "file",
+          "bytes": 418,
+          "sha256": "727fabb79135dff4d59608349db6adcbcd8acc9a9d69bd6f91948c9de1c584ae"
+        },
+        "study.axiom.lock": {
+          "kind": "file",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "filesystemAfterReads": {
+        ".hidden": {
+          "kind": "directory"
+        },
+        ".hidden/hidden-child.axiom": {
+          "kind": "file",
+          "bytes": 435,
+          "sha256": "ba3bd60bd110061d74d1ee945fdf368a8f959d8a4d8af67c59a5dad41782398b"
+        },
+        ".hidden/hidden-child.axiom.lock": {
+          "kind": "file",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        ".hidden.axiom": {
+          "kind": "file",
+          "bytes": 424,
+          "sha256": "a30feaada18eefce1ea3f2b6acbf3448a3632c6212ddd19dceb88c4befafe429"
+        },
+        ".hidden.axiom.lock": {
+          "kind": "file",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "Upper.AXIOM": {
+          "kind": "file",
+          "bytes": 432,
+          "sha256": "1bd71b066ea59471a2cee8ff83d827ce74cbe5892fe5d1933c453876e33b2a50"
+        },
+        "Upper.AXIOM.lock": {
+          "kind": "file",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "alias.axiom": {
+          "kind": "link",
+          "destination": "/tmp/axiom-document-list-cli-4gr6ou5t/study.axiom"
+        },
+        "empty": {
+          "kind": "directory"
+        },
+        "empty.axiom": {
+          "kind": "directory"
+        },
+        "folder.axiom": {
+          "kind": "directory"
+        },
+        "folder.axiom/inside.axiom": {
+          "kind": "file",
+          "bytes": 444,
+          "sha256": "56e6c2ce32a3ec4747abd7e70bca67190fcecf785f693b8bf3ae65360651101d"
+        },
+        "folder.axiom/inside.axiom.lock": {
+          "kind": "file",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "linked-folder": {
+          "kind": "link",
+          "destination": "/tmp/axiom-document-list-cli-4gr6ou5t/nested"
+        },
+        "nested": {
+          "kind": "directory"
+        },
+        "nested/.hidden.axiom": {
+          "kind": "file",
+          "bytes": 431,
+          "sha256": "630acae2e4ae93bcc709276238a9edc04df2cfcfb69664c13fb2b488cb70dd2a"
+        },
+        "nested/.hidden.axiom.lock": {
+          "kind": "file",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "nested/lesson.axiom": {
+          "kind": "file",
+          "bytes": 426,
+          "sha256": "ec7289cd17ebc840b4b74dd5308590b4bf907ca01516a394892db3a722b5f038"
+        },
+        "nested/lesson.axiom.lock": {
+          "kind": "file",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "notes.txt": {
+          "kind": "file",
+          "bytes": 40,
+          "sha256": "a3edd0cae2eb5aa8f4943a93cca06082fbf5bfd2d369a07b39e08a337313ce48"
+        },
+        "study.axiom": {
+          "kind": "file",
+          "bytes": 418,
+          "sha256": "727fabb79135dff4d59608349db6adcbcd8acc9a9d69bd6f91948c9de1c584ae"
+        },
+        "study.axiom.lock": {
+          "kind": "file",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    },
+    {
+      "protocol": "MCP",
+      "caseCount": 14,
+      "passedCount": 13,
+      "passed": false,
+      "verificationIssues": [],
+      "cases": [
+        {
+          "id": "create-study",
+          "request": {
+            "operation": "document.create",
+            "arguments": {
+              "path": "/tmp/axiom-document-list-mcp-5dbgcpca/study.axiom",
+              "title": "Study"
+            }
+          },
+          "rawReply": {
+            "id": "create-study",
+            "jsonrpc": "2.0",
+            "result": {
+              "content": [
+                {
+                  "text": "{\"blocks\":[],\"id\":\"AED78B58-F8AE-4C94-8E17-2B936CB7AFA1\",\"mode\":\"learning\",\"revision\":\"9D6678E5-09AD-4338-BE6C-994F593B158F\",\"schemaVersion\":1,\"settings\":{\"angleMode\":\"radians\",\"precision\":15,\"showGrid\":true,\"xMax\":10,\"xMin\":-10,\"yMax\":10,\"yMin\":-10,\"zMax\":10,\"zMin\":-10},\"title\":\"Study\",\"variables\":{}}",
+                  "type": "text"
+                }
+              ],
+              "isError": false,
+              "structuredContent": {
+                "blocks": [],
+                "id": "AED78B58-F8AE-4C94-8E17-2B936CB7AFA1",
+                "mode": "learning",
+                "revision": "9D6678E5-09AD-4338-BE6C-994F593B158F",
+                "schemaVersion": 1,
+                "settings": {
+                  "angleMode": "radians",
+                  "precision": 15,
+                  "showGrid": true,
+                  "xMax": 10,
+                  "xMin": -10,
+                  "yMax": 10,
+                  "yMin": -10,
+                  "zMax": 10,
+                  "zMin": -10
+                },
+                "title": "Study",
+                "variables": {}
+              }
+            }
+          },
+          "output": {
+            "blocks": [],
+            "id": "AED78B58-F8AE-4C94-8E17-2B936CB7AFA1",
+            "mode": "learning",
+            "revision": "9D6678E5-09AD-4338-BE6C-994F593B158F",
+            "schemaVersion": 1,
+            "settings": {
+              "angleMode": "radians",
+              "precision": 15,
+              "showGrid": true,
+              "xMax": 10,
+              "xMin": -10,
+              "yMax": 10,
+              "yMin": -10,
+              "zMax": 10,
+              "zMin": -10
+            },
+            "title": "Study",
+            "variables": {}
+          },
+          "error": null,
+          "passed": true,
+          "issues": []
+        },
+        {
+          "id": "create-uppercase",
+          "request": {
+            "operation": "document.create",
+            "arguments": {
+              "path": "/tmp/axiom-document-list-mcp-5dbgcpca/Upper.AXIOM",
+              "title": "Uppercase extension"
+            }
+          },
+          "rawReply": {
+            "id": "create-uppercase",
+            "jsonrpc": "2.0",
+            "result": {
+              "content": [
+                {
+                  "text": "{\"blocks\":[],\"id\":\"C4667E9B-A890-4E70-A01B-DBBE82E26E96\",\"mode\":\"learning\",\"revision\":\"DD9EB8CB-9939-4375-A654-C37764162054\",\"schemaVersion\":1,\"settings\":{\"angleMode\":\"radians\",\"precision\":15,\"showGrid\":true,\"xMax\":10,\"xMin\":-10,\"yMax\":10,\"yMin\":-10,\"zMax\":10,\"zMin\":-10},\"title\":\"Uppercase extension\",\"variables\":{}}",
+                  "type": "text"
+                }
+              ],
+              "isError": false,
+              "structuredContent": {
+                "blocks": [],
+                "id": "C4667E9B-A890-4E70-A01B-DBBE82E26E96",
+                "mode": "learning",
+                "revision": "DD9EB8CB-9939-4375-A654-C37764162054",
+                "schemaVersion": 1,
+                "settings": {
+                  "angleMode": "radians",
+                  "precision": 15,
+                  "showGrid": true,
+                  "xMax": 10,
+                  "xMin": -10,
+                  "yMax": 10,
+                  "yMin": -10,
+                  "zMax": 10,
+                  "zMin": -10
+                },
+                "title": "Uppercase extension",
+                "variables": {}
+              }
+            }
+          },
+          "output": {
+            "blocks": [],
+            "id": "C4667E9B-A890-4E70-A01B-DBBE82E26E96",
+            "mode": "learning",
+            "revision": "DD9EB8CB-9939-4375-A654-C37764162054",
+            "schemaVersion": 1,
+            "settings": {
+              "angleMode": "radians",
+              "precision": 15,
+              "showGrid": true,
+              "xMax": 10,
+              "xMin": -10,
+              "yMax": 10,
+              "yMin": -10,
+              "zMax": 10,
+              "zMin": -10
+            },
+            "title": "Uppercase extension",
+            "variables": {}
+          },
+          "error": null,
+          "passed": true,
+          "issues": []
+        },
+        {
+          "id": "create-nested",
+          "request": {
+            "operation": "document.create",
+            "arguments": {
+              "path": "/tmp/axiom-document-list-mcp-5dbgcpca/nested/lesson.axiom",
+              "title": "Nested lesson"
+            }
+          },
+          "rawReply": {
+            "id": "create-nested",
+            "jsonrpc": "2.0",
+            "result": {
+              "content": [
+                {
+                  "text": "{\"blocks\":[],\"id\":\"78E73CBF-74A8-4683-A09D-F24B06D03435\",\"mode\":\"learning\",\"revision\":\"7FACDE14-A7B2-41BE-821B-30A4D1777A2F\",\"schemaVersion\":1,\"settings\":{\"angleMode\":\"radians\",\"precision\":15,\"showGrid\":true,\"xMax\":10,\"xMin\":-10,\"yMax\":10,\"yMin\":-10,\"zMax\":10,\"zMin\":-10},\"title\":\"Nested lesson\",\"variables\":{}}",
+                  "type": "text"
+                }
+              ],
+              "isError": false,
+              "structuredContent": {
+                "blocks": [],
+                "id": "78E73CBF-74A8-4683-A09D-F24B06D03435",
+                "mode": "learning",
+                "revision": "7FACDE14-A7B2-41BE-821B-30A4D1777A2F",
+                "schemaVersion": 1,
+                "settings": {
+                  "angleMode": "radians",
+                  "precision": 15,
+                  "showGrid": true,
+                  "xMax": 10,
+                  "xMin": -10,
+                  "yMax": 10,
+                  "yMin": -10,
+                  "zMax": 10,
+                  "zMin": -10
+                },
+                "title": "Nested lesson",
+                "variables": {}
+              }
+            }
+          },
+          "output": {
+            "blocks": [],
+            "id": "78E73CBF-74A8-4683-A09D-F24B06D03435",
+            "mode": "learning",
+            "revision": "7FACDE14-A7B2-41BE-821B-30A4D1777A2F",
+            "schemaVersion": 1,
+            "settings": {
+              "angleMode": "radians",
+              "precision": 15,
+              "showGrid": true,
+              "xMax": 10,
+              "xMin": -10,
+              "yMax": 10,
+              "yMin": -10,
+              "zMax": 10,
+              "zMin": -10
+            },
+            "title": "Nested lesson",
+            "variables": {}
+          },
+          "error": null,
+          "passed": true,
+          "issues": []
+        },
+        {
+          "id": "create-inside-document-directory",
+          "request": {
+            "operation": "document.create",
+            "arguments": {
+              "path": "/tmp/axiom-document-list-mcp-5dbgcpca/folder.axiom/inside.axiom",
+              "title": "Inside a directory named .axiom"
+            }
+          },
+          "rawReply": {
+            "id": "create-inside-document-directory",
+            "jsonrpc": "2.0",
+            "result": {
+              "content": [
+                {
+                  "text": "{\"blocks\":[],\"id\":\"80E8C3A0-01C3-4F4E-AB7D-EC6F62ED22E8\",\"mode\":\"learning\",\"revision\":\"7599212A-BDAC-4B47-B0B1-9EA888C2F35E\",\"schemaVersion\":1,\"settings\":{\"angleMode\":\"radians\",\"precision\":15,\"showGrid\":true,\"xMax\":10,\"xMin\":-10,\"yMax\":10,\"yMin\":-10,\"zMax\":10,\"zMin\":-10},\"title\":\"Inside a directory named .axiom\",\"variables\":{}}",
+                  "type": "text"
+                }
+              ],
+              "isError": false,
+              "structuredContent": {
+                "blocks": [],
+                "id": "80E8C3A0-01C3-4F4E-AB7D-EC6F62ED22E8",
+                "mode": "learning",
+                "revision": "7599212A-BDAC-4B47-B0B1-9EA888C2F35E",
+                "schemaVersion": 1,
+                "settings": {
+                  "angleMode": "radians",
+                  "precision": 15,
+                  "showGrid": true,
+                  "xMax": 10,
+                  "xMin": -10,
+                  "yMax": 10,
+                  "yMin": -10,
+                  "zMax": 10,
+                  "zMin": -10
+                },
+                "title": "Inside a directory named .axiom",
+                "variables": {}
+              }
+            }
+          },
+          "output": {
+            "blocks": [],
+            "id": "80E8C3A0-01C3-4F4E-AB7D-EC6F62ED22E8",
+            "mode": "learning",
+            "revision": "7599212A-BDAC-4B47-B0B1-9EA888C2F35E",
+            "schemaVersion": 1,
+            "settings": {
+              "angleMode": "radians",
+              "precision": 15,
+              "showGrid": true,
+              "xMax": 10,
+              "xMin": -10,
+              "yMax": 10,
+              "yMin": -10,
+              "zMax": 10,
+              "zMin": -10
+            },
+            "title": "Inside a directory named .axiom",
+            "variables": {}
+          },
+          "error": null,
+          "passed": true,
+          "issues": []
+        },
+        {
+          "id": "create-hidden-file",
+          "request": {
+            "operation": "document.create",
+            "arguments": {
+              "path": "/tmp/axiom-document-list-mcp-5dbgcpca/.hidden.axiom",
+              "title": "Hidden file"
+            }
+          },
+          "rawReply": {
+            "id": "create-hidden-file",
+            "jsonrpc": "2.0",
+            "result": {
+              "content": [
+                {
+                  "text": "{\"blocks\":[],\"id\":\"3F1C69C1-9C09-4FFE-84E8-C9DB7E840642\",\"mode\":\"learning\",\"revision\":\"35C99374-A122-4511-9D0C-3F1565BE6C71\",\"schemaVersion\":1,\"settings\":{\"angleMode\":\"radians\",\"precision\":15,\"showGrid\":true,\"xMax\":10,\"xMin\":-10,\"yMax\":10,\"yMin\":-10,\"zMax\":10,\"zMin\":-10},\"title\":\"Hidden file\",\"variables\":{}}",
+                  "type": "text"
+                }
+              ],
+              "isError": false,
+              "structuredContent": {
+                "blocks": [],
+                "id": "3F1C69C1-9C09-4FFE-84E8-C9DB7E840642",
+                "mode": "learning",
+                "revision": "35C99374-A122-4511-9D0C-3F1565BE6C71",
+                "schemaVersion": 1,
+                "settings": {
+                  "angleMode": "radians",
+                  "precision": 15,
+                  "showGrid": true,
+                  "xMax": 10,
+                  "xMin": -10,
+                  "yMax": 10,
+                  "yMin": -10,
+                  "zMax": 10,
+                  "zMin": -10
+                },
+                "title": "Hidden file",
+                "variables": {}
+              }
+            }
+          },
+          "output": {
+            "blocks": [],
+            "id": "3F1C69C1-9C09-4FFE-84E8-C9DB7E840642",
+            "mode": "learning",
+            "revision": "35C99374-A122-4511-9D0C-3F1565BE6C71",
+            "schemaVersion": 1,
+            "settings": {
+              "angleMode": "radians",
+              "precision": 15,
+              "showGrid": true,
+              "xMax": 10,
+              "xMin": -10,
+              "yMax": 10,
+              "yMin": -10,
+              "zMax": 10,
+              "zMin": -10
+            },
+            "title": "Hidden file",
+            "variables": {}
+          },
+          "error": null,
+          "passed": true,
+          "issues": []
+        },
+        {
+          "id": "create-hidden-directory-child",
+          "request": {
+            "operation": "document.create",
+            "arguments": {
+              "path": "/tmp/axiom-document-list-mcp-5dbgcpca/.hidden/hidden-child.axiom",
+              "title": "Hidden directory child"
+            }
+          },
+          "rawReply": {
+            "id": "create-hidden-directory-child",
+            "jsonrpc": "2.0",
+            "result": {
+              "content": [
+                {
+                  "text": "{\"blocks\":[],\"id\":\"2E829CC4-D23E-42D2-ADDC-138814538150\",\"mode\":\"learning\",\"revision\":\"2A0E560E-A3D2-47F2-8F72-A27ADB540BB4\",\"schemaVersion\":1,\"settings\":{\"angleMode\":\"radians\",\"precision\":15,\"showGrid\":true,\"xMax\":10,\"xMin\":-10,\"yMax\":10,\"yMin\":-10,\"zMax\":10,\"zMin\":-10},\"title\":\"Hidden directory child\",\"variables\":{}}",
+                  "type": "text"
+                }
+              ],
+              "isError": false,
+              "structuredContent": {
+                "blocks": [],
+                "id": "2E829CC4-D23E-42D2-ADDC-138814538150",
+                "mode": "learning",
+                "revision": "2A0E560E-A3D2-47F2-8F72-A27ADB540BB4",
+                "schemaVersion": 1,
+                "settings": {
+                  "angleMode": "radians",
+                  "precision": 15,
+                  "showGrid": true,
+                  "xMax": 10,
+                  "xMin": -10,
+                  "yMax": 10,
+                  "yMin": -10,
+                  "zMax": 10,
+                  "zMin": -10
+                },
+                "title": "Hidden directory child",
+                "variables": {}
+              }
+            }
+          },
+          "output": {
+            "blocks": [],
+            "id": "2E829CC4-D23E-42D2-ADDC-138814538150",
+            "mode": "learning",
+            "revision": "2A0E560E-A3D2-47F2-8F72-A27ADB540BB4",
+            "schemaVersion": 1,
+            "settings": {
+              "angleMode": "radians",
+              "precision": 15,
+              "showGrid": true,
+              "xMax": 10,
+              "xMin": -10,
+              "yMax": 10,
+              "yMin": -10,
+              "zMax": 10,
+              "zMin": -10
+            },
+            "title": "Hidden directory child",
+            "variables": {}
+          },
+          "error": null,
+          "passed": true,
+          "issues": []
+        },
+        {
+          "id": "create-nested-hidden-file",
+          "request": {
+            "operation": "document.create",
+            "arguments": {
+              "path": "/tmp/axiom-document-list-mcp-5dbgcpca/nested/.hidden.axiom",
+              "title": "Nested hidden file"
+            }
+          },
+          "rawReply": {
+            "id": "create-nested-hidden-file",
+            "jsonrpc": "2.0",
+            "result": {
+              "content": [
+                {
+                  "text": "{\"blocks\":[],\"id\":\"BBF5FF35-C92D-4662-8C60-36603C9B33C1\",\"mode\":\"learning\",\"revision\":\"B97360FF-D784-46B8-81FB-B278E3090521\",\"schemaVersion\":1,\"settings\":{\"angleMode\":\"radians\",\"precision\":15,\"showGrid\":true,\"xMax\":10,\"xMin\":-10,\"yMax\":10,\"yMin\":-10,\"zMax\":10,\"zMin\":-10},\"title\":\"Nested hidden file\",\"variables\":{}}",
+                  "type": "text"
+                }
+              ],
+              "isError": false,
+              "structuredContent": {
+                "blocks": [],
+                "id": "BBF5FF35-C92D-4662-8C60-36603C9B33C1",
+                "mode": "learning",
+                "revision": "B97360FF-D784-46B8-81FB-B278E3090521",
+                "schemaVersion": 1,
+                "settings": {
+                  "angleMode": "radians",
+                  "precision": 15,
+                  "showGrid": true,
+                  "xMax": 10,
+                  "xMin": -10,
+                  "yMax": 10,
+                  "yMin": -10,
+                  "zMax": 10,
+                  "zMin": -10
+                },
+                "title": "Nested hidden file",
+                "variables": {}
+              }
+            }
+          },
+          "output": {
+            "blocks": [],
+            "id": "BBF5FF35-C92D-4662-8C60-36603C9B33C1",
+            "mode": "learning",
+            "revision": "B97360FF-D784-46B8-81FB-B278E3090521",
+            "schemaVersion": 1,
+            "settings": {
+              "angleMode": "radians",
+              "precision": 15,
+              "showGrid": true,
+              "xMax": 10,
+              "xMin": -10,
+              "yMax": 10,
+              "yMin": -10,
+              "zMax": 10,
+              "zMin": -10
+            },
+            "title": "Nested hidden file",
+            "variables": {}
+          },
+          "error": null,
+          "passed": true,
+          "issues": []
+        },
+        {
+          "id": "open-study",
+          "request": {
+            "operation": "document.open",
+            "arguments": {
+              "path": "/tmp/axiom-document-list-mcp-5dbgcpca/study.axiom"
+            }
+          },
+          "expected": {
+            "blocks": [],
+            "id": "AED78B58-F8AE-4C94-8E17-2B936CB7AFA1",
+            "mode": "learning",
+            "revision": "9D6678E5-09AD-4338-BE6C-994F593B158F",
+            "schemaVersion": 1,
+            "settings": {
+              "angleMode": "radians",
+              "precision": 15,
+              "showGrid": true,
+              "xMax": 10,
+              "xMin": -10,
+              "yMax": 10,
+              "yMin": -10,
+              "zMax": 10,
+              "zMin": -10
+            },
+            "title": "Study",
+            "variables": {}
+          },
+          "rawReply": {
+            "id": "open-study",
+            "jsonrpc": "2.0",
+            "result": {
+              "content": [
+                {
+                  "text": "{\"blocks\":[],\"id\":\"AED78B58-F8AE-4C94-8E17-2B936CB7AFA1\",\"mode\":\"learning\",\"revision\":\"9D6678E5-09AD-4338-BE6C-994F593B158F\",\"schemaVersion\":1,\"settings\":{\"angleMode\":\"radians\",\"precision\":15,\"showGrid\":true,\"xMax\":10,\"xMin\":-10,\"yMax\":10,\"yMin\":-10,\"zMax\":10,\"zMin\":-10},\"title\":\"Study\",\"variables\":{}}",
+                  "type": "text"
+                }
+              ],
+              "isError": false,
+              "structuredContent": {
+                "blocks": [],
+                "id": "AED78B58-F8AE-4C94-8E17-2B936CB7AFA1",
+                "mode": "learning",
+                "revision": "9D6678E5-09AD-4338-BE6C-994F593B158F",
+                "schemaVersion": 1,
+                "settings": {
+                  "angleMode": "radians",
+                  "precision": 15,
+                  "showGrid": true,
+                  "xMax": 10,
+                  "xMin": -10,
+                  "yMax": 10,
+                  "yMin": -10,
+                  "zMax": 10,
+                  "zMin": -10
+                },
+                "title": "Study",
+                "variables": {}
+              }
+            }
+          },
+          "output": {
+            "blocks": [],
+            "id": "AED78B58-F8AE-4C94-8E17-2B936CB7AFA1",
+            "mode": "learning",
+            "revision": "9D6678E5-09AD-4338-BE6C-994F593B158F",
+            "schemaVersion": 1,
+            "settings": {
+              "angleMode": "radians",
+              "precision": 15,
+              "showGrid": true,
+              "xMax": 10,
+              "xMin": -10,
+              "yMax": 10,
+              "yMin": -10,
+              "zMax": 10,
+              "zMin": -10
+            },
+            "title": "Study",
+            "variables": {}
+          },
+          "error": null,
+          "passed": true,
+          "issues": []
+        },
+        {
+          "id": "open-inside-document-directory",
+          "request": {
+            "operation": "document.open",
+            "arguments": {
+              "path": "/tmp/axiom-document-list-mcp-5dbgcpca/folder.axiom/inside.axiom"
+            }
+          },
+          "expected": {
+            "blocks": [],
+            "id": "80E8C3A0-01C3-4F4E-AB7D-EC6F62ED22E8",
+            "mode": "learning",
+            "revision": "7599212A-BDAC-4B47-B0B1-9EA888C2F35E",
+            "schemaVersion": 1,
+            "settings": {
+              "angleMode": "radians",
+              "precision": 15,
+              "showGrid": true,
+              "xMax": 10,
+              "xMin": -10,
+              "yMax": 10,
+              "yMin": -10,
+              "zMax": 10,
+              "zMin": -10
+            },
+            "title": "Inside a directory named .axiom",
+            "variables": {}
+          },
+          "rawReply": {
+            "id": "open-inside-document-directory",
+            "jsonrpc": "2.0",
+            "result": {
+              "content": [
+                {
+                  "text": "{\"blocks\":[],\"id\":\"80E8C3A0-01C3-4F4E-AB7D-EC6F62ED22E8\",\"mode\":\"learning\",\"revision\":\"7599212A-BDAC-4B47-B0B1-9EA888C2F35E\",\"schemaVersion\":1,\"settings\":{\"angleMode\":\"radians\",\"precision\":15,\"showGrid\":true,\"xMax\":10,\"xMin\":-10,\"yMax\":10,\"yMin\":-10,\"zMax\":10,\"zMin\":-10},\"title\":\"Inside a directory named .axiom\",\"variables\":{}}",
+                  "type": "text"
+                }
+              ],
+              "isError": false,
+              "structuredContent": {
+                "blocks": [],
+                "id": "80E8C3A0-01C3-4F4E-AB7D-EC6F62ED22E8",
+                "mode": "learning",
+                "revision": "7599212A-BDAC-4B47-B0B1-9EA888C2F35E",
+                "schemaVersion": 1,
+                "settings": {
+                  "angleMode": "radians",
+                  "precision": 15,
+                  "showGrid": true,
+                  "xMax": 10,
+                  "xMin": -10,
+                  "yMax": 10,
+                  "yMin": -10,
+                  "zMax": 10,
+                  "zMin": -10
+                },
+                "title": "Inside a directory named .axiom",
+                "variables": {}
+              }
+            }
+          },
+          "output": {
+            "blocks": [],
+            "id": "80E8C3A0-01C3-4F4E-AB7D-EC6F62ED22E8",
+            "mode": "learning",
+            "revision": "7599212A-BDAC-4B47-B0B1-9EA888C2F35E",
+            "schemaVersion": 1,
+            "settings": {
+              "angleMode": "radians",
+              "precision": 15,
+              "showGrid": true,
+              "xMax": 10,
+              "xMin": -10,
+              "yMax": 10,
+              "yMin": -10,
+              "zMax": 10,
+              "zMin": -10
+            },
+            "title": "Inside a directory named .axiom",
+            "variables": {}
+          },
+          "error": null,
+          "passed": true,
+          "issues": []
+        },
+        {
+          "id": "open-file-symlink",
+          "request": {
+            "operation": "document.open",
+            "arguments": {
+              "path": "/tmp/axiom-document-list-mcp-5dbgcpca/alias.axiom"
+            }
+          },
+          "expected": {
+            "blocks": [],
+            "id": "AED78B58-F8AE-4C94-8E17-2B936CB7AFA1",
+            "mode": "learning",
+            "revision": "9D6678E5-09AD-4338-BE6C-994F593B158F",
+            "schemaVersion": 1,
+            "settings": {
+              "angleMode": "radians",
+              "precision": 15,
+              "showGrid": true,
+              "xMax": 10,
+              "xMin": -10,
+              "yMax": 10,
+              "yMin": -10,
+              "zMax": 10,
+              "zMin": -10
+            },
+            "title": "Study",
+            "variables": {}
+          },
+          "rawReply": {
+            "id": "open-file-symlink",
+            "jsonrpc": "2.0",
+            "result": {
+              "content": [
+                {
+                  "text": "{\"blocks\":[],\"id\":\"AED78B58-F8AE-4C94-8E17-2B936CB7AFA1\",\"mode\":\"learning\",\"revision\":\"9D6678E5-09AD-4338-BE6C-994F593B158F\",\"schemaVersion\":1,\"settings\":{\"angleMode\":\"radians\",\"precision\":15,\"showGrid\":true,\"xMax\":10,\"xMin\":-10,\"yMax\":10,\"yMin\":-10,\"zMax\":10,\"zMin\":-10},\"title\":\"Study\",\"variables\":{}}",
+                  "type": "text"
+                }
+              ],
+              "isError": false,
+              "structuredContent": {
+                "blocks": [],
+                "id": "AED78B58-F8AE-4C94-8E17-2B936CB7AFA1",
+                "mode": "learning",
+                "revision": "9D6678E5-09AD-4338-BE6C-994F593B158F",
+                "schemaVersion": 1,
+                "settings": {
+                  "angleMode": "radians",
+                  "precision": 15,
+                  "showGrid": true,
+                  "xMax": 10,
+                  "xMin": -10,
+                  "yMax": 10,
+                  "yMin": -10,
+                  "zMax": 10,
+                  "zMin": -10
+                },
+                "title": "Study",
+                "variables": {}
+              }
+            }
+          },
+          "output": {
+            "blocks": [],
+            "id": "AED78B58-F8AE-4C94-8E17-2B936CB7AFA1",
+            "mode": "learning",
+            "revision": "9D6678E5-09AD-4338-BE6C-994F593B158F",
+            "schemaVersion": 1,
+            "settings": {
+              "angleMode": "radians",
+              "precision": 15,
+              "showGrid": true,
+              "xMax": 10,
+              "xMin": -10,
+              "yMax": 10,
+              "yMin": -10,
+              "zMax": 10,
+              "zMin": -10
+            },
+            "title": "Study",
+            "variables": {}
+          },
+          "error": null,
+          "passed": true,
+          "issues": []
+        },
+        {
+          "id": "list-root",
+          "request": {
+            "operation": "document.list",
+            "arguments": {
+              "path": "/tmp/axiom-document-list-mcp-5dbgcpca"
+            }
+          },
+          "expected": [
+            "/tmp/axiom-document-list-mcp-5dbgcpca/Upper.AXIOM",
+            "/tmp/axiom-document-list-mcp-5dbgcpca/alias.axiom",
+            "/tmp/axiom-document-list-mcp-5dbgcpca/folder.axiom/inside.axiom",
+            "/tmp/axiom-document-list-mcp-5dbgcpca/nested/lesson.axiom",
+            "/tmp/axiom-document-list-mcp-5dbgcpca/study.axiom"
+          ],
+          "rawReply": {
+            "id": "list-root",
+            "jsonrpc": "2.0",
+            "result": {
+              "content": [
+                {
+                  "text": "[\"/tmp/axiom-document-list-mcp-5dbgcpca/Upper.AXIOM\",\"/tmp/axiom-document-list-mcp-5dbgcpca/alias.axiom\",\"/tmp/axiom-document-list-mcp-5dbgcpca/empty.axiom\",\"/tmp/axiom-document-list-mcp-5dbgcpca/folder.axiom\",\"/tmp/axiom-document-list-mcp-5dbgcpca/folder.axiom/inside.axiom\",\"/tmp/axiom-document-list-mcp-5dbgcpca/nested/lesson.axiom\",\"/tmp/axiom-document-list-mcp-5dbgcpca/study.axiom\"]",
+                  "type": "text"
+                }
+              ],
+              "isError": false,
+              "structuredContent": {
+                "result": [
+                  "/tmp/axiom-document-list-mcp-5dbgcpca/Upper.AXIOM",
+                  "/tmp/axiom-document-list-mcp-5dbgcpca/alias.axiom",
+                  "/tmp/axiom-document-list-mcp-5dbgcpca/empty.axiom",
+                  "/tmp/axiom-document-list-mcp-5dbgcpca/folder.axiom",
+                  "/tmp/axiom-document-list-mcp-5dbgcpca/folder.axiom/inside.axiom",
+                  "/tmp/axiom-document-list-mcp-5dbgcpca/nested/lesson.axiom",
+                  "/tmp/axiom-document-list-mcp-5dbgcpca/study.axiom"
+                ]
+              }
+            }
+          },
+          "output": [
+            "/tmp/axiom-document-list-mcp-5dbgcpca/Upper.AXIOM",
+            "/tmp/axiom-document-list-mcp-5dbgcpca/alias.axiom",
+            "/tmp/axiom-document-list-mcp-5dbgcpca/empty.axiom",
+            "/tmp/axiom-document-list-mcp-5dbgcpca/folder.axiom",
+            "/tmp/axiom-document-list-mcp-5dbgcpca/folder.axiom/inside.axiom",
+            "/tmp/axiom-document-list-mcp-5dbgcpca/nested/lesson.axiom",
+            "/tmp/axiom-document-list-mcp-5dbgcpca/study.axiom"
+          ],
+          "error": null,
+          "passed": false,
+          "issues": [
+            "Actual result differs from the fixed file list or original saved document"
+          ]
+        },
+        {
+          "id": "list-document-directory",
+          "request": {
+            "operation": "document.list",
+            "arguments": {
+              "path": "/tmp/axiom-document-list-mcp-5dbgcpca/folder.axiom"
+            }
+          },
+          "expected": [
+            "/tmp/axiom-document-list-mcp-5dbgcpca/folder.axiom/inside.axiom"
+          ],
+          "rawReply": {
+            "id": "list-document-directory",
+            "jsonrpc": "2.0",
+            "result": {
+              "content": [
+                {
+                  "text": "[\"/tmp/axiom-document-list-mcp-5dbgcpca/folder.axiom/inside.axiom\"]",
+                  "type": "text"
+                }
+              ],
+              "isError": false,
+              "structuredContent": {
+                "result": [
+                  "/tmp/axiom-document-list-mcp-5dbgcpca/folder.axiom/inside.axiom"
+                ]
+              }
+            }
+          },
+          "output": [
+            "/tmp/axiom-document-list-mcp-5dbgcpca/folder.axiom/inside.axiom"
+          ],
+          "error": null,
+          "passed": true,
+          "issues": []
+        },
+        {
+          "id": "list-empty-directory",
+          "request": {
+            "operation": "document.list",
+            "arguments": {
+              "path": "/tmp/axiom-document-list-mcp-5dbgcpca/empty"
+            }
+          },
+          "expected": [],
+          "rawReply": {
+            "id": "list-empty-directory",
+            "jsonrpc": "2.0",
+            "result": {
+              "content": [
+                {
+                  "text": "[]",
+                  "type": "text"
+                }
+              ],
+              "isError": false,
+              "structuredContent": {
+                "result": []
+              }
+            }
+          },
+          "output": [],
+          "error": null,
+          "passed": true,
+          "issues": []
+        },
+        {
+          "id": "list-explicit-hidden-directory",
+          "request": {
+            "operation": "document.list",
+            "arguments": {
+              "path": "/tmp/axiom-document-list-mcp-5dbgcpca/.hidden"
+            }
+          },
+          "expected": [
+            "/tmp/axiom-document-list-mcp-5dbgcpca/.hidden/hidden-child.axiom"
+          ],
+          "rawReply": {
+            "id": "list-explicit-hidden-directory",
+            "jsonrpc": "2.0",
+            "result": {
+              "content": [
+                {
+                  "text": "[\"/tmp/axiom-document-list-mcp-5dbgcpca/.hidden/hidden-child.axiom\"]",
+                  "type": "text"
+                }
+              ],
+              "isError": false,
+              "structuredContent": {
+                "result": [
+                  "/tmp/axiom-document-list-mcp-5dbgcpca/.hidden/hidden-child.axiom"
+                ]
+              }
+            }
+          },
+          "output": [
+            "/tmp/axiom-document-list-mcp-5dbgcpca/.hidden/hidden-child.axiom"
+          ],
+          "error": null,
+          "passed": true,
+          "issues": []
+        }
+      ],
+      "executions": [
+        {
+          "command": [
+            "/__w/Axiom/Axiom/.build/x86_64-unknown-linux-gnu/debug/axiom-mcp",
+            "--root",
+            "/tmp/axiom-document-list-mcp-5dbgcpca"
+          ],
+          "stdin": "{\"jsonrpc\": \"2.0\", \"id\": \"initialize\", \"method\": \"initialize\", \"params\": {\"protocolVersion\": \"2025-11-25\", \"capabilities\": {}, \"clientInfo\": {\"name\": \"axiom-document-list-reference\", \"version\": \"1\"}}}\n{\"jsonrpc\": \"2.0\", \"method\": \"notifications/initialized\"}\n{\"jsonrpc\": \"2.0\", \"id\": \"create-study\", \"method\": \"tools/call\", \"params\": {\"name\": \"document.create\", \"arguments\": {\"path\": \"/tmp/axiom-document-list-mcp-5dbgcpca/study.axiom\", \"title\": \"Study\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"create-uppercase\", \"method\": \"tools/call\", \"params\": {\"name\": \"document.create\", \"arguments\": {\"path\": \"/tmp/axiom-document-list-mcp-5dbgcpca/Upper.AXIOM\", \"title\": \"Uppercase extension\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"create-nested\", \"method\": \"tools/call\", \"params\": {\"name\": \"document.create\", \"arguments\": {\"path\": \"/tmp/axiom-document-list-mcp-5dbgcpca/nested/lesson.axiom\", \"title\": \"Nested lesson\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"create-inside-document-directory\", \"method\": \"tools/call\", \"params\": {\"name\": \"document.create\", \"arguments\": {\"path\": \"/tmp/axiom-document-list-mcp-5dbgcpca/folder.axiom/inside.axiom\", \"title\": \"Inside a directory named .axiom\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"create-hidden-file\", \"method\": \"tools/call\", \"params\": {\"name\": \"document.create\", \"arguments\": {\"path\": \"/tmp/axiom-document-list-mcp-5dbgcpca/.hidden.axiom\", \"title\": \"Hidden file\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"create-hidden-directory-child\", \"method\": \"tools/call\", \"params\": {\"name\": \"document.create\", \"arguments\": {\"path\": \"/tmp/axiom-document-list-mcp-5dbgcpca/.hidden/hidden-child.axiom\", \"title\": \"Hidden directory child\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"create-nested-hidden-file\", \"method\": \"tools/call\", \"params\": {\"name\": \"document.create\", \"arguments\": {\"path\": \"/tmp/axiom-document-list-mcp-5dbgcpca/nested/.hidden.axiom\", \"title\": \"Nested hidden file\"}}}\n",
+          "startedAt": "2026-12-31T10:22:29.193342+00:00",
+          "exitCode": 0,
+          "stdout": "{\"id\":\"initialize\",\"jsonrpc\":\"2.0\",\"result\":{\"capabilities\":{\"tools\":{\"listChanged\":false}},\"instructions\":\"Offline math and editable documents through Axiom's shared engine. Inspect convergence, residuals, domains and diagnostics. Rendered images are not editable documents. Existing file saves require revision preconditions. Recognition results require review before calculation.\",\"protocolVersion\":\"2025-11-25\",\"serverInfo\":{\"name\":\"axiom-mcp\",\"title\":\"Axiom\",\"version\":\"0.1.0-beta.1\"}}}\n{\"id\":\"create-nested\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"blocks\\\":[],\\\"id\\\":\\\"78E73CBF-74A8-4683-A09D-F24B06D03435\\\",\\\"mode\\\":\\\"learning\\\",\\\"revision\\\":\\\"7FACDE14-A7B2-41BE-821B-30A4D1777A2F\\\",\\\"schemaVersion\\\":1,\\\"settings\\\":{\\\"angleMode\\\":\\\"radians\\\",\\\"precision\\\":15,\\\"showGrid\\\":true,\\\"xMax\\\":10,\\\"xMin\\\":-10,\\\"yMax\\\":10,\\\"yMin\\\":-10,\\\"zMax\\\":10,\\\"zMin\\\":-10},\\\"title\\\":\\\"Nested lesson\\\",\\\"variables\\\":{}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"blocks\":[],\"id\":\"78E73CBF-74A8-4683-A09D-F24B06D03435\",\"mode\":\"learning\",\"revision\":\"7FACDE14-A7B2-41BE-821B-30A4D1777A2F\",\"schemaVersion\":1,\"settings\":{\"angleMode\":\"radians\",\"precision\":15,\"showGrid\":true,\"xMax\":10,\"xMin\":-10,\"yMax\":10,\"yMin\":-10,\"zMax\":10,\"zMin\":-10},\"title\":\"Nested lesson\",\"variables\":{}}}}\n{\"id\":\"create-uppercase\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"blocks\\\":[],\\\"id\\\":\\\"C4667E9B-A890-4E70-A01B-DBBE82E26E96\\\",\\\"mode\\\":\\\"learning\\\",\\\"revision\\\":\\\"DD9EB8CB-9939-4375-A654-C37764162054\\\",\\\"schemaVersion\\\":1,\\\"settings\\\":{\\\"angleMode\\\":\\\"radians\\\",\\\"precision\\\":15,\\\"showGrid\\\":true,\\\"xMax\\\":10,\\\"xMin\\\":-10,\\\"yMax\\\":10,\\\"yMin\\\":-10,\\\"zMax\\\":10,\\\"zMin\\\":-10},\\\"title\\\":\\\"Uppercase extension\\\",\\\"variables\\\":{}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"blocks\":[],\"id\":\"C4667E9B-A890-4E70-A01B-DBBE82E26E96\",\"mode\":\"learning\",\"revision\":\"DD9EB8CB-9939-4375-A654-C37764162054\",\"schemaVersion\":1,\"settings\":{\"angleMode\":\"radians\",\"precision\":15,\"showGrid\":true,\"xMax\":10,\"xMin\":-10,\"yMax\":10,\"yMin\":-10,\"zMax\":10,\"zMin\":-10},\"title\":\"Uppercase extension\",\"variables\":{}}}}\n{\"id\":\"create-study\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"blocks\\\":[],\\\"id\\\":\\\"AED78B58-F8AE-4C94-8E17-2B936CB7AFA1\\\",\\\"mode\\\":\\\"learning\\\",\\\"revision\\\":\\\"9D6678E5-09AD-4338-BE6C-994F593B158F\\\",\\\"schemaVersion\\\":1,\\\"settings\\\":{\\\"angleMode\\\":\\\"radians\\\",\\\"precision\\\":15,\\\"showGrid\\\":true,\\\"xMax\\\":10,\\\"xMin\\\":-10,\\\"yMax\\\":10,\\\"yMin\\\":-10,\\\"zMax\\\":10,\\\"zMin\\\":-10},\\\"title\\\":\\\"Study\\\",\\\"variables\\\":{}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"blocks\":[],\"id\":\"AED78B58-F8AE-4C94-8E17-2B936CB7AFA1\",\"mode\":\"learning\",\"revision\":\"9D6678E5-09AD-4338-BE6C-994F593B158F\",\"schemaVersion\":1,\"settings\":{\"angleMode\":\"radians\",\"precision\":15,\"showGrid\":true,\"xMax\":10,\"xMin\":-10,\"yMax\":10,\"yMin\":-10,\"zMax\":10,\"zMin\":-10},\"title\":\"Study\",\"variables\":{}}}}\n{\"id\":\"create-inside-document-directory\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"blocks\\\":[],\\\"id\\\":\\\"80E8C3A0-01C3-4F4E-AB7D-EC6F62ED22E8\\\",\\\"mode\\\":\\\"learning\\\",\\\"revision\\\":\\\"7599212A-BDAC-4B47-B0B1-9EA888C2F35E\\\",\\\"schemaVersion\\\":1,\\\"settings\\\":{\\\"angleMode\\\":\\\"radians\\\",\\\"precision\\\":15,\\\"showGrid\\\":true,\\\"xMax\\\":10,\\\"xMin\\\":-10,\\\"yMax\\\":10,\\\"yMin\\\":-10,\\\"zMax\\\":10,\\\"zMin\\\":-10},\\\"title\\\":\\\"Inside a directory named .axiom\\\",\\\"variables\\\":{}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"blocks\":[],\"id\":\"80E8C3A0-01C3-4F4E-AB7D-EC6F62ED22E8\",\"mode\":\"learning\",\"revision\":\"7599212A-BDAC-4B47-B0B1-9EA888C2F35E\",\"schemaVersion\":1,\"settings\":{\"angleMode\":\"radians\",\"precision\":15,\"showGrid\":true,\"xMax\":10,\"xMin\":-10,\"yMax\":10,\"yMin\":-10,\"zMax\":10,\"zMin\":-10},\"title\":\"Inside a directory named .axiom\",\"variables\":{}}}}\n{\"id\":\"create-nested-hidden-file\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"blocks\\\":[],\\\"id\\\":\\\"BBF5FF35-C92D-4662-8C60-36603C9B33C1\\\",\\\"mode\\\":\\\"learning\\\",\\\"revision\\\":\\\"B97360FF-D784-46B8-81FB-B278E3090521\\\",\\\"schemaVersion\\\":1,\\\"settings\\\":{\\\"angleMode\\\":\\\"radians\\\",\\\"precision\\\":15,\\\"showGrid\\\":true,\\\"xMax\\\":10,\\\"xMin\\\":-10,\\\"yMax\\\":10,\\\"yMin\\\":-10,\\\"zMax\\\":10,\\\"zMin\\\":-10},\\\"title\\\":\\\"Nested hidden file\\\",\\\"variables\\\":{}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"blocks\":[],\"id\":\"BBF5FF35-C92D-4662-8C60-36603C9B33C1\",\"mode\":\"learning\",\"revision\":\"B97360FF-D784-46B8-81FB-B278E3090521\",\"schemaVersion\":1,\"settings\":{\"angleMode\":\"radians\",\"precision\":15,\"showGrid\":true,\"xMax\":10,\"xMin\":-10,\"yMax\":10,\"yMin\":-10,\"zMax\":10,\"zMin\":-10},\"title\":\"Nested hidden file\",\"variables\":{}}}}\n{\"id\":\"create-hidden-directory-child\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"blocks\\\":[],\\\"id\\\":\\\"2E829CC4-D23E-42D2-ADDC-138814538150\\\",\\\"mode\\\":\\\"learning\\\",\\\"revision\\\":\\\"2A0E560E-A3D2-47F2-8F72-A27ADB540BB4\\\",\\\"schemaVersion\\\":1,\\\"settings\\\":{\\\"angleMode\\\":\\\"radians\\\",\\\"precision\\\":15,\\\"showGrid\\\":true,\\\"xMax\\\":10,\\\"xMin\\\":-10,\\\"yMax\\\":10,\\\"yMin\\\":-10,\\\"zMax\\\":10,\\\"zMin\\\":-10},\\\"title\\\":\\\"Hidden directory child\\\",\\\"variables\\\":{}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"blocks\":[],\"id\":\"2E829CC4-D23E-42D2-ADDC-138814538150\",\"mode\":\"learning\",\"revision\":\"2A0E560E-A3D2-47F2-8F72-A27ADB540BB4\",\"schemaVersion\":1,\"settings\":{\"angleMode\":\"radians\",\"precision\":15,\"showGrid\":true,\"xMax\":10,\"xMin\":-10,\"yMax\":10,\"yMin\":-10,\"zMax\":10,\"zMin\":-10},\"title\":\"Hidden directory child\",\"variables\":{}}}}\n{\"id\":\"create-hidden-file\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"blocks\\\":[],\\\"id\\\":\\\"3F1C69C1-9C09-4FFE-84E8-C9DB7E840642\\\",\\\"mode\\\":\\\"learning\\\",\\\"revision\\\":\\\"35C99374-A122-4511-9D0C-3F1565BE6C71\\\",\\\"schemaVersion\\\":1,\\\"settings\\\":{\\\"angleMode\\\":\\\"radians\\\",\\\"precision\\\":15,\\\"showGrid\\\":true,\\\"xMax\\\":10,\\\"xMin\\\":-10,\\\"yMax\\\":10,\\\"yMin\\\":-10,\\\"zMax\\\":10,\\\"zMin\\\":-10},\\\"title\\\":\\\"Hidden file\\\",\\\"variables\\\":{}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"blocks\":[],\"id\":\"3F1C69C1-9C09-4FFE-84E8-C9DB7E840642\",\"mode\":\"learning\",\"revision\":\"35C99374-A122-4511-9D0C-3F1565BE6C71\",\"schemaVersion\":1,\"settings\":{\"angleMode\":\"radians\",\"precision\":15,\"showGrid\":true,\"xMax\":10,\"xMin\":-10,\"yMax\":10,\"yMin\":-10,\"zMax\":10,\"zMin\":-10},\"title\":\"Hidden file\",\"variables\":{}}}}\n",
+          "stderr": "",
+          "finishedAt": "2026-12-31T10:22:29.209613+00:00",
+          "elapsedMilliseconds": 16.27313899996352
+        },
+        {
+          "command": [
+            "/__w/Axiom/Axiom/.build/x86_64-unknown-linux-gnu/debug/axiom-mcp",
+            "--root",
+            "/tmp/axiom-document-list-mcp-5dbgcpca"
+          ],
+          "stdin": "{\"jsonrpc\": \"2.0\", \"id\": \"initialize\", \"method\": \"initialize\", \"params\": {\"protocolVersion\": \"2025-11-25\", \"capabilities\": {}, \"clientInfo\": {\"name\": \"axiom-document-list-reference\", \"version\": \"1\"}}}\n{\"jsonrpc\": \"2.0\", \"method\": \"notifications/initialized\"}\n{\"jsonrpc\": \"2.0\", \"id\": \"open-study\", \"method\": \"tools/call\", \"params\": {\"name\": \"document.open\", \"arguments\": {\"path\": \"/tmp/axiom-document-list-mcp-5dbgcpca/study.axiom\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"open-inside-document-directory\", \"method\": \"tools/call\", \"params\": {\"name\": \"document.open\", \"arguments\": {\"path\": \"/tmp/axiom-document-list-mcp-5dbgcpca/folder.axiom/inside.axiom\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"open-file-symlink\", \"method\": \"tools/call\", \"params\": {\"name\": \"document.open\", \"arguments\": {\"path\": \"/tmp/axiom-document-list-mcp-5dbgcpca/alias.axiom\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"list-root\", \"method\": \"tools/call\", \"params\": {\"name\": \"document.list\", \"arguments\": {\"path\": \"/tmp/axiom-document-list-mcp-5dbgcpca\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"list-document-directory\", \"method\": \"tools/call\", \"params\": {\"name\": \"document.list\", \"arguments\": {\"path\": \"/tmp/axiom-document-list-mcp-5dbgcpca/folder.axiom\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"list-empty-directory\", \"method\": \"tools/call\", \"params\": {\"name\": \"document.list\", \"arguments\": {\"path\": \"/tmp/axiom-document-list-mcp-5dbgcpca/empty\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"list-explicit-hidden-directory\", \"method\": \"tools/call\", \"params\": {\"name\": \"document.list\", \"arguments\": {\"path\": \"/tmp/axiom-document-list-mcp-5dbgcpca/.hidden\"}}}\n",
+          "startedAt": "2026-12-31T10:22:29.211556+00:00",
+          "exitCode": 0,
+          "stdout": "{\"id\":\"initialize\",\"jsonrpc\":\"2.0\",\"result\":{\"capabilities\":{\"tools\":{\"listChanged\":false}},\"instructions\":\"Offline math and editable documents through Axiom's shared engine. Inspect convergence, residuals, domains and diagnostics. Rendered images are not editable documents. Existing file saves require revision preconditions. Recognition results require review before calculation.\",\"protocolVersion\":\"2025-11-25\",\"serverInfo\":{\"name\":\"axiom-mcp\",\"title\":\"Axiom\",\"version\":\"0.1.0-beta.1\"}}}\n{\"id\":\"list-root\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"[\\\"/tmp/axiom-document-list-mcp-5dbgcpca/Upper.AXIOM\\\",\\\"/tmp/axiom-document-list-mcp-5dbgcpca/alias.axiom\\\",\\\"/tmp/axiom-document-list-mcp-5dbgcpca/empty.axiom\\\",\\\"/tmp/axiom-document-list-mcp-5dbgcpca/folder.axiom\\\",\\\"/tmp/axiom-document-list-mcp-5dbgcpca/folder.axiom/inside.axiom\\\",\\\"/tmp/axiom-document-list-mcp-5dbgcpca/nested/lesson.axiom\\\",\\\"/tmp/axiom-document-list-mcp-5dbgcpca/study.axiom\\\"]\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"result\":[\"/tmp/axiom-document-list-mcp-5dbgcpca/Upper.AXIOM\",\"/tmp/axiom-document-list-mcp-5dbgcpca/alias.axiom\",\"/tmp/axiom-document-list-mcp-5dbgcpca/empty.axiom\",\"/tmp/axiom-document-list-mcp-5dbgcpca/folder.axiom\",\"/tmp/axiom-document-list-mcp-5dbgcpca/folder.axiom/inside.axiom\",\"/tmp/axiom-document-list-mcp-5dbgcpca/nested/lesson.axiom\",\"/tmp/axiom-document-list-mcp-5dbgcpca/study.axiom\"]}}}\n{\"id\":\"list-document-directory\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"[\\\"/tmp/axiom-document-list-mcp-5dbgcpca/folder.axiom/inside.axiom\\\"]\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"result\":[\"/tmp/axiom-document-list-mcp-5dbgcpca/folder.axiom/inside.axiom\"]}}}\n{\"id\":\"list-empty-directory\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"[]\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"result\":[]}}}\n{\"id\":\"list-explicit-hidden-directory\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"[\\\"/tmp/axiom-document-list-mcp-5dbgcpca/.hidden/hidden-child.axiom\\\"]\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"result\":[\"/tmp/axiom-document-list-mcp-5dbgcpca/.hidden/hidden-child.axiom\"]}}}\n{\"id\":\"open-study\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"blocks\\\":[],\\\"id\\\":\\\"AED78B58-F8AE-4C94-8E17-2B936CB7AFA1\\\",\\\"mode\\\":\\\"learning\\\",\\\"revision\\\":\\\"9D6678E5-09AD-4338-BE6C-994F593B158F\\\",\\\"schemaVersion\\\":1,\\\"settings\\\":{\\\"angleMode\\\":\\\"radians\\\",\\\"precision\\\":15,\\\"showGrid\\\":true,\\\"xMax\\\":10,\\\"xMin\\\":-10,\\\"yMax\\\":10,\\\"yMin\\\":-10,\\\"zMax\\\":10,\\\"zMin\\\":-10},\\\"title\\\":\\\"Study\\\",\\\"variables\\\":{}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"blocks\":[],\"id\":\"AED78B58-F8AE-4C94-8E17-2B936CB7AFA1\",\"mode\":\"learning\",\"revision\":\"9D6678E5-09AD-4338-BE6C-994F593B158F\",\"schemaVersion\":1,\"settings\":{\"angleMode\":\"radians\",\"precision\":15,\"showGrid\":true,\"xMax\":10,\"xMin\":-10,\"yMax\":10,\"yMin\":-10,\"zMax\":10,\"zMin\":-10},\"title\":\"Study\",\"variables\":{}}}}\n{\"id\":\"open-inside-document-directory\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"blocks\\\":[],\\\"id\\\":\\\"80E8C3A0-01C3-4F4E-AB7D-EC6F62ED22E8\\\",\\\"mode\\\":\\\"learning\\\",\\\"revision\\\":\\\"7599212A-BDAC-4B47-B0B1-9EA888C2F35E\\\",\\\"schemaVersion\\\":1,\\\"settings\\\":{\\\"angleMode\\\":\\\"radians\\\",\\\"precision\\\":15,\\\"showGrid\\\":true,\\\"xMax\\\":10,\\\"xMin\\\":-10,\\\"yMax\\\":10,\\\"yMin\\\":-10,\\\"zMax\\\":10,\\\"zMin\\\":-10},\\\"title\\\":\\\"Inside a directory named .axiom\\\",\\\"variables\\\":{}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"blocks\":[],\"id\":\"80E8C3A0-01C3-4F4E-AB7D-EC6F62ED22E8\",\"mode\":\"learning\",\"revision\":\"7599212A-BDAC-4B47-B0B1-9EA888C2F35E\",\"schemaVersion\":1,\"settings\":{\"angleMode\":\"radians\",\"precision\":15,\"showGrid\":true,\"xMax\":10,\"xMin\":-10,\"yMax\":10,\"yMin\":-10,\"zMax\":10,\"zMin\":-10},\"title\":\"Inside a directory named .axiom\",\"variables\":{}}}}\n{\"id\":\"open-file-symlink\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"blocks\\\":[],\\\"id\\\":\\\"AED78B58-F8AE-4C94-8E17-2B936CB7AFA1\\\",\\\"mode\\\":\\\"learning\\\",\\\"revision\\\":\\\"9D6678E5-09AD-4338-BE6C-994F593B158F\\\",\\\"schemaVersion\\\":1,\\\"settings\\\":{\\\"angleMode\\\":\\\"radians\\\",\\\"precision\\\":15,\\\"showGrid\\\":true,\\\"xMax\\\":10,\\\"xMin\\\":-10,\\\"yMax\\\":10,\\\"yMin\\\":-10,\\\"zMax\\\":10,\\\"zMin\\\":-10},\\\"title\\\":\\\"Study\\\",\\\"variables\\\":{}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"blocks\":[],\"id\":\"AED78B58-F8AE-4C94-8E17-2B936CB7AFA1\",\"mode\":\"learning\",\"revision\":\"9D6678E5-09AD-4338-BE6C-994F593B158F\",\"schemaVersion\":1,\"settings\":{\"angleMode\":\"radians\",\"precision\":15,\"showGrid\":true,\"xMax\":10,\"xMin\":-10,\"yMax\":10,\"yMin\":-10,\"zMax\":10,\"zMin\":-10},\"title\":\"Study\",\"variables\":{}}}}\n",
+          "stderr": "",
+          "finishedAt": "2026-12-31T10:22:29.227140+00:00",
+          "elapsedMilliseconds": 15.586021999979494
+        }
+      ],
+      "fixtureRoot": "/tmp/axiom-document-list-mcp-5dbgcpca",
+      "filesystemBeforeReads": {
+        ".hidden": {
+          "kind": "directory"
+        },
+        ".hidden/hidden-child.axiom": {
+          "kind": "file",
+          "bytes": 435,
+          "sha256": "74041cc3b0c26445d863061ef68a6a209fc488b26a26de69e94ac4539523e129"
+        },
+        ".hidden/hidden-child.axiom.lock": {
+          "kind": "file",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        ".hidden.axiom": {
+          "kind": "file",
+          "bytes": 424,
+          "sha256": "8077f2a130a79c1f46ef6f4f6ee7ac63cc8f59f88169725b1f768bc7b8862320"
+        },
+        ".hidden.axiom.lock": {
+          "kind": "file",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "Upper.AXIOM": {
+          "kind": "file",
+          "bytes": 432,
+          "sha256": "ab4f9cd020362e9e647857a2ed43ccaebd3a8b1ff2ae436a350b80537d2f19bc"
+        },
+        "Upper.AXIOM.lock": {
+          "kind": "file",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "alias.axiom": {
+          "kind": "link",
+          "destination": "/tmp/axiom-document-list-mcp-5dbgcpca/study.axiom"
+        },
+        "empty": {
+          "kind": "directory"
+        },
+        "empty.axiom": {
+          "kind": "directory"
+        },
+        "folder.axiom": {
+          "kind": "directory"
+        },
+        "folder.axiom/inside.axiom": {
+          "kind": "file",
+          "bytes": 444,
+          "sha256": "969f15c7fa243f2440c0b87132705e6f9d60aecf0a510b685d02839473dd7613"
+        },
+        "folder.axiom/inside.axiom.lock": {
+          "kind": "file",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "linked-folder": {
+          "kind": "link",
+          "destination": "/tmp/axiom-document-list-mcp-5dbgcpca/nested"
+        },
+        "nested": {
+          "kind": "directory"
+        },
+        "nested/.hidden.axiom": {
+          "kind": "file",
+          "bytes": 431,
+          "sha256": "9a87e28d22ca1ced3c8fa6610e13a756a5a57d760270f6330d57bfb36adbef98"
+        },
+        "nested/.hidden.axiom.lock": {
+          "kind": "file",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "nested/lesson.axiom": {
+          "kind": "file",
+          "bytes": 426,
+          "sha256": "bc498d82c4db9cbb9c1d6d047027844db3edb92ba1efd087912b1a981b0de517"
+        },
+        "nested/lesson.axiom.lock": {
+          "kind": "file",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "notes.txt": {
+          "kind": "file",
+          "bytes": 40,
+          "sha256": "a3edd0cae2eb5aa8f4943a93cca06082fbf5bfd2d369a07b39e08a337313ce48"
+        },
+        "study.axiom": {
+          "kind": "file",
+          "bytes": 418,
+          "sha256": "b239d24f666fa45b6b3715d6811f17892bd2ca4926d5acaa87c9046c0acb8aa0"
+        },
+        "study.axiom.lock": {
+          "kind": "file",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "filesystemAfterReads": {
+        ".hidden": {
+          "kind": "directory"
+        },
+        ".hidden/hidden-child.axiom": {
+          "kind": "file",
+          "bytes": 435,
+          "sha256": "74041cc3b0c26445d863061ef68a6a209fc488b26a26de69e94ac4539523e129"
+        },
+        ".hidden/hidden-child.axiom.lock": {
+          "kind": "file",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        ".hidden.axiom": {
+          "kind": "file",
+          "bytes": 424,
+          "sha256": "8077f2a130a79c1f46ef6f4f6ee7ac63cc8f59f88169725b1f768bc7b8862320"
+        },
+        ".hidden.axiom.lock": {
+          "kind": "file",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "Upper.AXIOM": {
+          "kind": "file",
+          "bytes": 432,
+          "sha256": "ab4f9cd020362e9e647857a2ed43ccaebd3a8b1ff2ae436a350b80537d2f19bc"
+        },
+        "Upper.AXIOM.lock": {
+          "kind": "file",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "alias.axiom": {
+          "kind": "link",
+          "destination": "/tmp/axiom-document-list-mcp-5dbgcpca/study.axiom"
+        },
+        "empty": {
+          "kind": "directory"
+        },
+        "empty.axiom": {
+          "kind": "directory"
+        },
+        "folder.axiom": {
+          "kind": "directory"
+        },
+        "folder.axiom/inside.axiom": {
+          "kind": "file",
+          "bytes": 444,
+          "sha256": "969f15c7fa243f2440c0b87132705e6f9d60aecf0a510b685d02839473dd7613"
+        },
+        "folder.axiom/inside.axiom.lock": {
+          "kind": "file",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "linked-folder": {
+          "kind": "link",
+          "destination": "/tmp/axiom-document-list-mcp-5dbgcpca/nested"
+        },
+        "nested": {
+          "kind": "directory"
+        },
+        "nested/.hidden.axiom": {
+          "kind": "file",
+          "bytes": 431,
+          "sha256": "9a87e28d22ca1ced3c8fa6610e13a756a5a57d760270f6330d57bfb36adbef98"
+        },
+        "nested/.hidden.axiom.lock": {
+          "kind": "file",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "nested/lesson.axiom": {
+          "kind": "file",
+          "bytes": 426,
+          "sha256": "bc498d82c4db9cbb9c1d6d047027844db3edb92ba1efd087912b1a981b0de517"
+        },
+        "nested/lesson.axiom.lock": {
+          "kind": "file",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "notes.txt": {
+          "kind": "file",
+          "bytes": 40,
+          "sha256": "a3edd0cae2eb5aa8f4943a93cca06082fbf5bfd2d369a07b39e08a337313ce48"
+        },
+        "study.axiom": {
+          "kind": "file",
+          "bytes": 418,
+          "sha256": "b239d24f666fa45b6b3715d6811f17892bd2ca4926d5acaa87c9046c0acb8aa0"
+        },
+        "study.axiom.lock": {
+          "kind": "file",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    }
+  ],
+  "cliPassed": 13,
+  "mcpPassed": 13,
+  "passed": false,
+  "verificationIssues": []
+}
+

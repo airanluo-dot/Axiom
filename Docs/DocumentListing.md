@@ -76,3 +76,30 @@ The original [manifest](Evidence/DocumentListing-Before/Manifest.json),
 [full process/request/reply record](Evidence/DocumentListing-Before/ReferenceResults.json)
 remain preserved. The artifact digest is GitHub metadata; it is not represented
 as an independently downloaded archive checksum.
+
+## Scoped executable baseline and minimal product change
+
+[Run 52946927952](https://github.com/airanluo-dot/Axiom/actions/runs/52946927952),
+source `71e4bc16851f4adc0520b136f69592eab887bd0a`, used the same product Sources
+tree and fixed fixture. The actual native-cache log reports a matching cache hit.
+The native dependency check and SwiftMath verification passed. **19/21 XCTest**
+passed with the same two original failures. **CLI and MCP each passed 13/14**:
+both root lists include the two directories; the other thirteen requests per
+helper pass. The temporary roots are explicit and no path-boundary error remains.
+See the complete [scoped manifest](Evidence/DocumentListing-ScopedBefore/Manifest.json),
+[raw log](Evidence/DocumentListing-ScopedBefore/Job.log),
+[XCTest XML](Evidence/DocumentListing-ScopedBefore/tests.xml) and
+[actual interface record](Evidence/DocumentListing-ScopedBefore/ReferenceResults.json).
+
+The product correction changes only the final filter in
+`Sources/AxiomDocument/DocumentStore.swift`: a matching extension must also have
+Foundation's regular-file type. File symlinks are resolved for this type check,
+while the returned URL retains the original alias name. The directory enumeration,
+recursive default, hidden-file handling, case-insensitive extension comparison,
+path ordering, root resolver, document decoding and revision logic are unchanged.
+File metadata errors propagate through the existing throwing API.
+
+The corrected product has not yet been verified at this checkpoint. The same
+21 shared tests and unchanged 14-operation-per-interface fixture must run on its
+new source SHA before any success is recorded. Native macOS and App Intents
+execution remain pending for the unified batch.
