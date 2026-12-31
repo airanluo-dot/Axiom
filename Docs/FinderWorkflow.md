@@ -12,8 +12,8 @@
 
 1. 启动实际 App，通过真实 New 命令新增本场景的空白窗口。已有恢复窗口时也执行 Command-N，不把恢复窗口当成空白输入。按窗口数量增量及新增的唯一标题绑定该窗口，检查现有显示菜单确实禁用；只关闭该空白窗口。
 2. 用系统 Open 面板打开上述原文件，明确记录为 setup-only。这一步不计为 Finder 打开。
-3. 点击产品现有“在 Finder 中显示”菜单，等待 Finder 真正前台。向 Finder 发送真实 Command-C，从系统剪贴板读取一个 `public.file-url` 项。要求 changeCount 更新，确切 URI、普通文件路径、设备/inode、内部文档 ID/revision 和原始字节全部匹配。
-4. 关闭 Axiom 的已保存窗口，重新观察 Finder 当前选择，向实际可见文件元素发送 `doubleClick()`。不修改默认文件关联，不用 Open 面板代替这次打开。
+3. 点击产品现有“在 Finder 中显示”菜单，等待 Finder 真正前台。对该阶段实际候选文件元素发送单击建立选择，再向 Finder 发送真实 Command-C，从系统剪贴板读取一个 `public.file-url` 项。要求 changeCount 更新，确切 URI、普通文件路径、设备/inode、内部文档 ID/revision 和原始字节全部匹配；确认前不截图或打开候选文件。
+4. 关闭 Axiom 的已保存窗口，对即将双击的同一 Finder 元素再次单击并 Copy 确认，核对该元素的标识、名称和 frame 在确认期间保持一致，再向该元素发送 `doubleClick()`。不修改默认文件关联，不用 Open 面板代替这次打开。
 5. 核对真正前台进程的 bundle 路径与可执行路径；从原生编辑器读取 `y=(x²−4)/2`、`y=x+2`，检查两条图形分量和可见交点 `(−2,0)`、`(4,6)`。
 6. 再次从重开的当前 Axiom 文档执行显示菜单，重新读取 Finder Copy 的实际文件 URL，绑定当前文档 URL，而不只比较相同的表达式。核对文件身份与原字节仍一致。
 
@@ -54,7 +54,7 @@ python3 script/test_native_finder_evidence.py --output artifacts/finder-evidence
 python3 script/test_coverage_gate.py
 ```
 
-35 个控制只使用内存诊断记录和临时 JSON envelope，检查拒绝错误 URI、同名不同目录、同字节不同 inode、旧源码/旧二进制、缺失或失败的原学生结果、过期剪贴板、测试写入、默认关联修改、错误 XCTest 身份、缺失原截图、改写原成员与文档载荷。它们不创建数学文档，不执行 Finder，不调用 App 或剪贴板，结果不会计为原生验收。
+37 个控制保留原 35 项并增加两个点击目标绑定控制；它们只使用内存诊断记录和临时 JSON envelope，检查拒绝错误 URI、同名不同目录、同字节不同 inode、旧源码/旧二进制、缺失或失败的原学生结果、过期剪贴板、测试写入、默认关联修改、错误 XCTest 身份、缺失原截图、改写原成员与文档载荷。它们不创建数学文档，不执行 Finder，不调用 App 或剪贴板，结果不会计为原生验收。
 
 目标引用检查明确不冒充 Xcode parser 或 macOS 编译。所有真实 GUI 行为仍须统一原生批次运行；原 358 项范围与完整发布门禁不变。
 
@@ -83,3 +83,11 @@ python3 script/test_coverage_gate.py
 - 原 artifact ID `18333367254`，API 大小 6,642 bytes，digest `7023e6aed2fb061ee0afea4c63fabcb98df4008866ebde73d3b523b99f692ac6`。当前归档的是完整原 job-log 与其中原 stdout JSON；未声称下载或解开这个 ZIP。
 
 这轮没有执行 Xcode parser、Swift/macOS 编译或任何 Finder 动作。窗口绑定、原生菜单、系统 Copy、真正双击和原文件读回仍须上述统一原生命令实际执行；不能凭 Linux success 把 FILES-005 或实体机验收标为完成。
+
+## 候选元素与实际 Copy 的绑定修正
+
+后续只读审查发现：原候选按 Finder role/文件名搜索待点击元素，但此前 Copy 的已选路径不能证明新搜索出的元素属于同一个文件；跨 Finder 窗口出现相同文件名、不同 AX role 时可能发生错配。这是源码审查发现的事件归属风险，没有把它写成已发生的原生失败。
+
+每个阶段现在先向即将截图或双击的同一候选元素发送真实单击，再执行原严格 Copy 检查。三个原阶段仍为 `revealed`、`before-double-click`、`reopened-document`。URI 不匹配时沿既有路径在读取候选文件内容前失败，不存储无关 URI，不截图或打开该文件。双击前再比较该实际元素和刚核对对象的标识、名称及 frame；原复制后的文件身份、字节、时间顺序和原 35 个检查要求均保留。
+
+新增两个 Python 控制分别拒绝“正确 URI 配上另一窗口同名点击元素”和“先 Copy、后选择点击目标”的记录。这些是内存诊断验证器控制；真正单击、Copy 与双击的系统行为仍须统一 Mac 测试，不能凭新增字段存在宣称原生通过。

@@ -217,6 +217,17 @@ def nonnegative_number(value):
     return type(value) in (int, float) and math.isfinite(value) and value >= 0
 
 
+
+def click_target_identity(target, names):
+    require(isinstance(target, dict) and target.get('hittable') is True and
+            all(isinstance(target.get(key), str) for key in ('identifier', 'label', 'title')) and
+            isinstance(target.get('frame'), list) and len(target['frame']) == 4 and
+            all(type(n) in (int, float) and math.isfinite(n) for n in target['frame']) and
+            target['frame'][2] > 0 and target['frame'][3] > 0 and
+            any(target[key] in names for key in ('label', 'title', 'identifier')),
+            'The actual bound Finder target was not a visible matching file element')
+    return tuple(target[key] for key in ('identifier', 'label', 'title')) + tuple(target['frame'])
+
 def validate_success(receipt, expected, files):
     """Validate bindings; actual native completion is independently required."""
     require(isinstance(receipt, dict) and type(receipt.get('schemaVersion')) is int and receipt['schemaVersion'] == 1 and
@@ -268,15 +279,8 @@ def validate_success(receipt, expected, files):
     require(isinstance(click, dict) and click.get('method') == 'doubleClick' and
             click.get('finderForeground') is True and nonnegative_number(click.get('issuedUptime')),
             'No actual Finder double-click observation')
-    target = click.get('target')
-    require(isinstance(target, dict) and target.get('hittable') is True and
-            isinstance(target.get('frame'), list) and len(target['frame']) == 4 and
-            all(type(n) in (int, float) and math.isfinite(n) for n in target['frame']) and
-            target['frame'][2] > 0 and target['frame'][3] > 0,
-            'The actual double-click target was not visible')
     names = {Path(expected['documentPath']).name, Path(expected['documentPath']).stem}
-    require(any(target.get(key) in names for key in ('label', 'title', 'identifier')),
-            'The actual double-click target names another file')
+    target_identity = click_target_identity(click.get('target'), names)
     selections = receipt.get('selections')
     stages = ['revealed', 'before-double-click', 'reopened-document']
     require(isinstance(selections, list) and len(selections) == 3, 'All three independent file selections are required')
@@ -304,9 +308,20 @@ def validate_success(receipt, expected, files):
         require(nonnegative_number(selected.get('copyIssuedUptime')) and
                 nonnegative_number(selected.get('observedUptime')) and
                 selected['observedUptime'] >= selected['copyIssuedUptime'], 'Untimed Finder selection')
-    require(times[0] <= selections[0]['copyIssuedUptime'] <= selections[0]['observedUptime'] <= times[1] and
-            times[1] <= selections[1]['copyIssuedUptime'] <= selections[1]['observedUptime'] <= click['issuedUptime'] <= times[2] and
-            times[2] <= times[3] <= selections[2]['copyIssuedUptime'],
+        require(selected.get('selectionMethod') == 'singleClick-on-bound-finder-target' and
+                nonnegative_number(selected.get('selectionIssuedUptime')) and
+                nonnegative_number(selected.get('selectionCompletedUptime')) and
+                selected['selectionIssuedUptime'] <= selected['selectionCompletedUptime'] <= selected['copyIssuedUptime'],
+                'Finder Copy must follow the actual selection of this candidate')
+        before_target = click_target_identity(selected.get('selectionTargetBefore'), names)
+        confirmed_target = click_target_identity(selected.get('selectionTarget'), names)
+        require(before_target == confirmed_target, 'The candidate changed during actual Finder Copy')
+        if stage == 'before-double-click':
+            require(confirmed_target == target_identity,
+                    'A verified selection cannot authorize a different double-click target')
+    require(times[0] <= selections[0]['selectionIssuedUptime'] <= selections[0]['observedUptime'] <= times[1] and
+            times[1] <= selections[1]['selectionIssuedUptime'] <= selections[1]['observedUptime'] <= click['issuedUptime'] <= times[2] and
+            times[2] <= times[3] <= selections[2]['selectionIssuedUptime'],
             'Selection evidence is not bound to the real reveal/close/double-click order')
     require(receipt.get('observedSources') == [{'title': title, 'source': source}
             for title, source in zip(TITLES, EXPRESSIONS)] and

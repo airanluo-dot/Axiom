@@ -31,6 +31,8 @@ def fixture():
     app = {'bundleIdentifier': 'io.github.airanluo-dot.Axiom', 'bundlePath': expected['appPath'],
            'resolvedBundlePath': expected['resolvedAppPath'], 'executablePath': expected['executablePath'],
            'processID': 123, 'frontmost': True}
+    target = {'hittable': True, 'frame': [1, 2, 120, 20], 'label': 'StudentWorkflow.axiom',
+              'identifier': 'synthetic-bound-file', 'title': 'StudentWorkflow.axiom', 'selected': True}
     selected = []
     for stage, issued in [('revealed', 2), ('before-double-click', 5), ('reopened-document', 10)]:
         selected.append({
@@ -40,6 +42,9 @@ def fixture():
             'pasteboardTypes': ['public.file-url'], 'fileURL': uri, 'standardizedFileURL': uri,
             'copiedURLStringBytes': len(uri.encode()), 'copiedURLStringSHA256': verifier.sha256(uri.encode()),
             'file': deepcopy(file), 'copyIssuedUptime': issued, 'observedUptime': issued + 0.5,
+            'selectionMethod': 'singleClick-on-bound-finder-target',
+            'selectionIssuedUptime': issued - 0.4, 'selectionCompletedUptime': issued - 0.2,
+            'selectionTargetBefore': deepcopy(target), 'selectionTarget': deepcopy(target),
         })
     receipt = {
         'schemaVersion': 1, 'kind': 'axiom-native-finder-workflow', 'test': verifier.TEST_NAME,
@@ -59,7 +64,7 @@ def fixture():
             {'stage': 'reveal-opened-document-again', 'method': 'native-file-menu', 'issuedUptime': 9},
         ],
         'doubleClick': {'method': 'doubleClick', 'finderForeground': True, 'issuedUptime': 6,
-                        'target': {'hittable': True, 'frame': [1, 2, 120, 20], 'label': 'StudentWorkflow.axiom'}},
+                        'target': deepcopy(target)},
         'selections': selected,
         'observedSources': [{'title': title, 'source': source}
                             for title, source in zip(verifier.TITLES, verifier.EXPRESSIONS)],
@@ -154,6 +159,16 @@ class FinderBindingControls(unittest.TestCase):
 
     def test_selection_after_double_click_cannot_prove_the_click_target(self):
         self.receipt['selections'][1]['observedUptime'] = 8
+        self.reject()
+
+    def test_verified_uri_cannot_authorize_another_same_name_target(self):
+        self.receipt['doubleClick']['target']['identifier'] = 'another-window-same-basename'
+        self.receipt['doubleClick']['target']['frame'][0] += 500
+        self.reject()
+
+    def test_copy_before_candidate_selection_is_rejected(self):
+        self.receipt['selections'][1]['selectionIssuedUptime'] = 5.2
+        self.receipt['selections'][1]['selectionCompletedUptime'] = 5.3
         self.reject()
 
     def test_missing_reopened_file_selection_is_rejected(self):

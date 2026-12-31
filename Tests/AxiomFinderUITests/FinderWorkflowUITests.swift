@@ -182,9 +182,9 @@ final class FinderWorkflowUITests: XCTestCase {
             savedMenu.click()
             try require(finder.wait(for: .runningForeground, timeout: 20), "The menu did not bring Finder forward")
             var selections: [[String: Any]] = []
-            selections.append(try copySelectedFile("revealed", finder, document, before))
-            output.receipt["selections"] = selections
             let firstTarget = try finderTarget(finder, document)
+            selections.append(try selectAndCopyFile("revealed", firstTarget, finder, document, before))
+            output.receipt["selections"] = selections
             try captureWindow("03-finder-selection", firstTarget.window, output)
             try output.retain()
 
@@ -206,12 +206,16 @@ final class FinderWorkflowUITests: XCTestCase {
             finder.activate()
             try require(finder.wait(for: .runningForeground, timeout: 10), "Finder did not regain focus")
             try step("finder-double-click", output)
-            selections.append(try copySelectedFile("before-double-click", finder, document, before))
-            output.receipt["selections"] = selections
             let target = try finderTarget(finder, document)
+            let confirmedSelection = try selectAndCopyFile("before-double-click", target, finder, document, before)
+            selections.append(confirmedSelection)
+            output.receipt["selections"] = selections
             try captureWindow("04-before-double-click", target.window, output)
+            let clickTarget = elementObservation(target.item)
+            try require(sameClickTarget(confirmedSelection["selectionTarget"] as? [String: Any] ?? [:], clickTarget),
+                        "The double-click target changed after its actual file URL was confirmed")
             output.receipt["doubleClick"] = [
-                "method": "doubleClick", "target": elementObservation(target.item),
+                "method": "doubleClick", "target": clickTarget,
                 "finderForeground": true, "issuedUptime": ProcessInfo.processInfo.systemUptime]
             recordAction("finder-double-click", "doubleClick", output)
             try output.retain()
@@ -252,9 +256,9 @@ final class FinderWorkflowUITests: XCTestCase {
             recordAction("reveal-opened-document-again", "native-file-menu", output)
             reopenedMenu.click()
             try require(finder.wait(for: .runningForeground, timeout: 20), "The reopened document did not reveal in Finder")
-            selections.append(try copySelectedFile("reopened-document", finder, document, before))
-            output.receipt["selections"] = selections
             let reopenedTarget = try finderTarget(finder, document)
+            selections.append(try selectAndCopyFile("reopened-document", reopenedTarget, finder, document, before))
+            output.receipt["selections"] = selections
             try captureWindow("06-revealed-after-reopen", reopenedTarget.window, output)
             output.receipt["afterFile"] = try fileObservation(document)
             try require(try Data(contentsOf: document) == original, "Finder workflow changed the original file")
@@ -310,6 +314,38 @@ final class FinderWorkflowUITests: XCTestCase {
         try require(row.waitForExistence(timeout: 10) && row.isHittable,
                     "The bound document row cannot receive the native focus click")
         row.click()
+    }
+
+    @MainActor
+    private func selectAndCopyFile(_ stage: String, _ target: (window: XCUIElement, item: XCUIElement),
+                                   _ finder: XCUIApplication, _ expected: URL,
+                                   _ beforeFile: [String: Any]) throws -> [String: Any] {
+        // The previous Finder selection does not identify this candidate.
+        // Select this exact element, then ask Finder to provide its real URL.
+        // Do not retain its name/window or open it until that URI is verified.
+        let before = elementObservation(target.item)
+        try require(target.window.exists && target.item.exists && target.item.isHittable,
+                    "The proposed Finder selection target is no longer visible")
+        let issued = ProcessInfo.processInfo.systemUptime
+        target.item.click()
+        let completed = ProcessInfo.processInfo.systemUptime
+        var selected = try copySelectedFile(stage, finder, expected, beforeFile)
+        let after = elementObservation(target.item)
+        try require(sameClickTarget(before, after),
+                    "The candidate element changed while its selection was being confirmed")
+        selected["selectionMethod"] = "singleClick-on-bound-finder-target"
+        selected["selectionIssuedUptime"] = issued
+        selected["selectionCompletedUptime"] = completed
+        selected["selectionTargetBefore"] = before
+        selected["selectionTarget"] = after
+        return selected
+    }
+
+    private func sameClickTarget(_ first: [String: Any], _ second: [String: Any]) -> Bool {
+        ["identifier", "label", "title"].allSatisfy {
+            first[$0] is String && first[$0] as? String == second[$0] as? String
+        } && first["frame"] as? [Double] == second["frame"] as? [Double]
+          && first["hittable"] as? Bool == true && second["hittable"] as? Bool == true
     }
 
     @MainActor
