@@ -7897,9 +7897,18 @@
       "module": "AxiomDocument",
       "source": "Docs/ProductRequirements.md",
       "implementation": "partial",
-      "automatedVerification": "not_run",
+      "automatedVerification": "failed",
       "acceptance": "pending",
-      "evidence": []
+      "evidence": [
+        {
+          "sourceCommit": "c27ac2abd5624a391b06a76fbe9fcb4b0920bfcb",
+          "sourceFingerprint": "7e4c8ee93d6e2f367ef54618bb2298c45f72af74195eb0675f0d297ef783a58f",
+          "build": 66,
+          "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52952220961",
+          "record": "Docs/Evidence/DocumentCompatibility-Before.json",
+          "scope": "Original committed schema-1 document preserved. Fixed 18 current/future header cases per real helper: 10/18 each. Eight unsupported versions are misreported as current-format missing data/type errors; rejected bytes remain intact. This is not a cross-schema migration or native acceptance."
+        }
+      ]
     },
     {
       "id": "FILES-012",

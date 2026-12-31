@@ -7,3 +7,7 @@ The fixed 18 cases execute both real helpers. They cover reading the original wi
 Current source `016a33a5b71317aa28164c41b10bc862611753a9` decodes the complete current model before checking the schema version. The baseline will determine whether changed future shapes receive a misleading missing-field/type error. No repair, execution success, native UI result or real cross-schema migration is claimed by this checkpoint.
 
 Run the locked dependency checks, build both helpers, then `python3 script/test_document_compatibility_reference.py`. This does not replace full format, conflict, native, or physical acceptance. All original 358 requirement IDs and pending acceptance states remain.
+
+## Actual original baseline
+
+[Run 52952220961](https://github.com/airanluo-dot/Axiom/actions/runs/52952220961), source `c27ac2abd5624a391b06a76fbe9fcb4b0920bfcb`, Linux x86_64, source fingerprint `7e4c8ee93d6e2f367ef54618bb2298c45f72af74195eb0675f0d297ef783a58f`: 35 selected XCTest methods passed; CLI and MCP each passed 10/18 fixed cases. All four historical-document checks passed. Eight unsupported-version inputs per helper instead returned missing-data/current-format type errors. Rejected files stayed byte-identical. The real first failure is recorded in [the original receipt](Evidence/DocumentCompatibility-Before.json), [complete job output](Evidence/DocumentCompatibility-Before.log) and [source/artifact summary](Evidence/DocumentCompatibility-Before-Summary.json). No future-schema conversion has been attempted.
