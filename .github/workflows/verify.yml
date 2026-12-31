@@ -85,6 +85,9 @@ jobs:
       - name: Verify complete ellipse perimeter through the installed ABI
         if: ${{ !cancelled() && steps.portable-dependencies.outcome == 'success' }}
         run: python3 script/test_conic_perimeter_native.py
+      - name: Verify finite Student t intervals through the installed ABI
+        if: ${{ !cancelled() && steps.portable-dependencies.outcome == 'success' }}
+        run: python3 script/test_student_interval_native.py
       - name: Verify newly used FLINT functions
         if: ${{ !cancelled() && steps.portable-dependencies.outcome == 'success' }}
         run: python3 script/test_native_flint_functions.py
@@ -111,6 +114,7 @@ jobs:
           python3 script/test_centered_affine_reference.py --self-test
           python3 script/test_conic_area_reference.py --self-test
           python3 script/test_conic_perimeter_reference.py --self-test
+          python3 script/test_student_interval_reference.py --check-reference
           python3 script/test_partial_fraction_transport.py
           python3 script/test_component_release_evidence.py
           swiftc -frontend -parse Tests/AxiomStudentUITests/StudentWorkflowUITests.swift Tests/AxiomFinderUITests/FinderWorkflowUITests.swift Sources/AxiomApp/Views/Plot2DView.swift Sources/AxiomApp/Views/WorkspaceWindowSizing.swift
@@ -201,6 +205,11 @@ jobs:
         run: >-
           python3 script/test_conic_perimeter_reference.py --binary-dir .build/release
           --output artifacts/optimized/ConicPerimeterResults.json
+      - name: Verify narrow Student t intervals through optimized helpers
+        if: ${{ !cancelled() && steps.optimized-cli.outcome == 'success' && steps.optimized-mcp.outcome == 'success' }}
+        run: >-
+          python3 script/test_student_interval_reference.py --binary-dir .build/release
+          --output artifacts/optimized/StudentIntervalResults.json
       - name: Preserve original portable test XML and reference-suite receipts
         if: ${{ always() }}
         run: python3 script/emit_native_test_evidence.py --profile portable --test-step-outcome '${{ steps.portable-tests.outcome }}'
@@ -227,6 +236,7 @@ jobs:
             artifacts/scientific-functions/
             artifacts/normal-tail/ReferenceResults.json
             artifacts/normal-interval/ReferenceResults.json
+            artifacts/student-interval/*.json
             artifacts/inference/
             artifacts/descriptive/ReferenceResults.json
             artifacts/sturm-zero-root-solve/ReferenceResults.json
@@ -364,6 +374,9 @@ jobs:
       - name: Verify complete ellipse perimeter through the installed ABI
         if: ${{ !cancelled() && steps.native-environment.outcome == 'success' }}
         run: python3 script/test_conic_perimeter_native.py
+      - name: Verify finite Student t intervals through the installed ABI
+        if: ${{ !cancelled() && steps.native-environment.outcome == 'success' }}
+        run: python3 script/test_student_interval_native.py
       - name: Verify newly used FLINT functions
         if: ${{ !cancelled() && steps.native-environment.outcome == 'success' }}
         run: python3 script/test_native_flint_functions.py
@@ -552,6 +565,11 @@ jobs:
             artifacts/complex-matrix-rref-native/Results.json
             artifacts/conic-area/ReferenceResults.json
             artifacts/conic-area/NativeResults.json
+            artifacts/complex-matrix-spaces/ReferenceResults.json
+            artifacts/conic-perimeter/ReferenceResults.json
+            artifacts/conic-perimeter/NativeResults.json
+            artifacts/student-interval/ReferenceResults.json
+            artifacts/student-interval/NativeResults.json
           if-no-files-found: warn
           retention-days: 14
       - name: Exercise the native student save and reopen workflow
@@ -660,6 +678,7 @@ jobs:
             artifacts/scientific-functions/
             artifacts/normal-tail/ReferenceResults.json
             artifacts/normal-interval/ReferenceResults.json
+            artifacts/student-interval/*.json
             artifacts/inference/
             artifacts/descriptive/ReferenceResults.json
             artifacts/sturm-zero-root-solve/ReferenceResults.json

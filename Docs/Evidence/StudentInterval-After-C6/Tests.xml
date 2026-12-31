@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<testsuites>
+<testsuite name="TestResults" errors="0" tests="21" failures="0" time="0.5013267829999999">
+<testcase classname="AxiomNumericsTests.DistributionTailTests" name="testBetaComplementsUseUpperTailRatherThanRoundedCDF" time="0.023770136">
+</testcase>
+<testcase classname="AxiomMathTests.NativeInferenceCancellationTests" name="testCancellationPropagatesBeforeEnteringTheNativeKernel" time="0.025563031">
+</testcase>
+<testcase classname="AxiomMathTests.NativeInferenceTailTests" name="testProjectionUsesTheRequestedSideAndRejectsWrongDegrees" time="0.025570738">
+</testcase>
+<testcase classname="AxiomNumericsTests.DistributionTailTests" name="testCDFAndStrictSurvivalPartitionProbabilityAtFiniteAndInfiniteBounds" time="0.025574598">
+</testcase>
+<testcase classname="AxiomNumericsTests.DistributionTailTests" name="testLargeDegreeBetaRatioAndStudentNormalLimit" time="0.022071725">
+</testcase>
+<testcase classname="AxiomNumericsTests.DistributionTailTests" name="testGammaAndChiSquareDirectUpperTailsAndTinyShape" time="0.024667225">
+</testcase>
+<testcase classname="AxiomNumericsTests.DistributionTailTests" name="testGeometricExponentialDiscreteAndFTailsRetainSmallMass" time="0.024462703">
+</testcase>
+<testcase classname="AxiomNumericsTests.DistributionTailTests" name="testNarrowNormalIntervalUsesDensityInsteadOfCancellingCentralCDFs" time="0.024456282">
+</testcase>
+<testcase classname="AxiomNumericsTests.DistributionTailTests" name="testPoissonAndBinomialIntervalsKeepBothIntegerEndpoints" time="0.023000055">
+</testcase>
+<testcase classname="AxiomNumericsTests.NormalIntervalAccuracyTests" name="testEndpointsAreHandledBeforeTheFiniteNativeOperation" time="0.021436522">
+</testcase>
+<testcase classname="AxiomNumericsTests.DistributionTailTests" name="testStudentDirectComplementFixesThePublishedPooledTRegression" time="0.021428554">
+</testcase>
+<testcase classname="AxiomNumericsTests.DistributionTailTests" name="testNormalRightTailAndEightToNineIntervalRemainNonzero" time="0.025194129">
+</testcase>
+<testcase classname="AxiomNumericsTests.StudentIntervalProbabilityTests" name="testCentralIntervalsPreservePositiveMassAcrossIntegerDegrees" time="0.022455429">
+</testcase>
+<testcase classname="AxiomNumericsTests.StudentIntervalProbabilityTests" name="testAdjacentNoncentralEndpointsUseTheirWholeInterval" time="0.024549723">
+</testcase>
+<testcase classname="AxiomNumericsTests.NormalIntervalAccuracyTests" name="testShortIntervalsKeepTheirOriginalWidthAndFinalRounding" time="0.024620059">
+</testcase>
+<testcase classname="AxiomNumericsTests.NormalIntervalAccuracyTests" name="testEqualAndUnequalRoundedTailsDoNotDecideIntervalMass" time="0.026001823">
+</testcase>
+<testcase classname="AxiomNumericsTests.StudentIntervalProbabilityTests" name="testEqualReversedAndInvalidParameterSemanticsRemainExplicit" time="0.024864892">
+</testcase>
+<testcase classname="AxiomNumericsTests.StudentIntervalProbabilityTests" name="testOriginalInfiniteEndpointAndFullRangeSemanticsRemain" time="0.0223967">
+</testcase>
+<testcase classname="AxiomNumericsTests.StudentIntervalProbabilityTests" name="testLocationScaleIsAppliedBeforeTheFinalProbabilityProjection" time="0.025148746">
+</testcase>
+<testcase classname="AxiomNumericsTests.StudentIntervalProbabilityTests" name="testMirroredAndCrossCenterIntervalsKeepTheSameMass" time="0.025202226">
+</testcase>
+<testcase classname="AxiomNumericsTests.StudentIntervalProbabilityTests" name="testTwoTinyHalvesAreCombinedBeforeUnderflowRounding" time="0.018891487">
+</testcase>
+</testsuite>
+</testsuites>

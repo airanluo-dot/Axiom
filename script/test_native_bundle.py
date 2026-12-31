@@ -278,6 +278,7 @@ def main():
             for name, script, count in (
                 ('normal-tail', 'test_normal_tail_reference.py', 50),
                 ('normal-interval', 'test_normal_interval_reference.py', 35),
+                ('student-interval', 'test_student_interval_reference.py', 78),
                 ('factored-conic', 'test_factored_conic_reference.py', 25),
                 ('rational-projection', 'test_rational_projection_reference.py', 45),
                 ('scientific-functions', 'test_scientific_functions_reference.py', 156),

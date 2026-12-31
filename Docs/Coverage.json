@@ -2113,6 +2113,11 @@
           "sourceFingerprint": "8c9c04f3ee8917ccde3917e04f5b150d75f88477c15c5c28ead7504a720973e7",
           "record": "Docs/Evidence/Cloud-InferenceQuantiles.json",
           "scope": "Student t quantile, including scale and shift, near the median and extreme tails."
+        },
+        {
+          "sourceCommit": "04d8fe101c8e794c5b58f42edc93883d7dc923e1",
+          "record": "Docs/Evidence/StudentInterval76/Readback.json",
+          "scope": "Linux trial helpers completed 78 requests per interface with 58 mismatches each on the unchanged narrow-interval references. Both optimized and debug failures retained."
         }
       ]
     },
@@ -2317,6 +2322,11 @@
           "sourceFingerprint": "02b7b2db6a8007871bf9f260edd95ccea236bf36aa8441064f7b1a57e6181c91",
           "record": "Docs/Evidence/Cloud-ExactDiscrete.json",
           "scope": "Typed discrete source round trips, precise mass and jump comparisons, numeric and exact regressions. See original requests and outcomes."
+        },
+        {
+          "sourceCommit": "04d8fe101c8e794c5b58f42edc93883d7dc923e1",
+          "record": "Docs/Evidence/StudentInterval76/Readback.json",
+          "scope": "Linux trial helpers completed 78 requests per interface with 58 mismatches each on the unchanged narrow-interval references. Both optimized and debug failures retained."
         }
       ]
     },
@@ -11075,7 +11085,7 @@
     "branch": "codex/cloud-math-integration-20261231",
     "implementationParent": "04d8fe101c8e794c5b58f42edc93883d7dc923e1",
     "integrationParent": "17686b24054d3799d23a1d11daf8c0e919aa5bb0",
-    "sourceFingerprint": "7cd14b8395ae308eb8ee3df0dd006fbdcdaa75f7ccbf035250c6d6a5f65f6bd0",
+    "sourceFingerprint": "c65e9e2cb13eb96550ae93b2045efab10291244b40ca68880d349ded3a32bf15",
     "continuation": "Docs/DevelopmentProgress.md",
     "verificationRecord": "Docs/DevelopmentProgress.md",
     "publicationPolicy": "beta-trial",
@@ -11218,6 +11228,7 @@
       "wholeJobConclusion": "failure",
       "physicalAcceptance": "pending",
       "currentBuild76Validated": false
-    }
+    },
+    "studentIntervalParent": "e73f389758efa830a141d106a7c824bb465fc5a2"
   }
 }

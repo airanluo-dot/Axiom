@@ -13,6 +13,8 @@ singularity, rounding limits and resource bounds. Centered planar transformation
 retain coordinates even when the intermediate offset is outside binary64 range.
 Area and perimeter calculations handle real ellipses in implicit quadratic form.
 Complex matrices support rank and bases for the row, column and null spaces.
+Finite Student t intervals retain narrow probability masses by rounding once
+after evaluating the full interval with FLINT/Arb.
 
 See the [release notes](Docs/ReleaseNotes/v0.1.0-beta.1.md) for installation,
 signature status, supported workflows and trial limitations.

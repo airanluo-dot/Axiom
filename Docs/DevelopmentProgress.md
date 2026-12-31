@@ -1,5 +1,15 @@
 # Axiom development continuation
 
+## Build 77 · Student t 有限区间
+
+[Build 76 原始程序](Evidence/StudentInterval76/Readback.json)在 39 组固定参数的两条调用路径上，
+每端 20/78 通过。包括真实有限正概率被舍入为零。
+[接入已有修复](https://github.com/airanluo-dot/Axiom/commit/e73f389758efa830a141d106a7c824bb465fc5a2)，
+精确保留仿射坐标，在 FLINT/Arb 中计算区间，待上下界舍入到同一个二进制数时才输出。
+保留原始无穷端点、空区间和错误语义。完整执行前的检查点不代表已通过。
+运行 `python3 script/test_student_interval_native.py`、
+`python3 script/test_student_interval_reference.py`，并在移动后的应用包重放相同输入。
+
 ## Build 77 · 复矩阵向量空间与椭圆周长合并检查
 
 从 [Build 76 试用候选](https://github.com/airanluo-dot/Axiom/commit/04d8fe101c8e794c5b58f42edc93883d7dc923e1) 接入
