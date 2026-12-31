@@ -1,5 +1,26 @@
 # Axiom development continuation
 
+## Build 76 · 干净构建、真实文档与试用流程
+
+[源码 04d8fe1](https://github.com/airanluo-dot/Axiom/commit/04d8fe101c8e794c5b58f42edc93883d7dc923e1)
+及 [PR 4](https://github.com/airanluo-dot/Axiom/pull/4) 临时合并提交 `0547844` 均为
+`600a2d8b8ef7c1e51c6419b05dc8036e29f982ea` 文件树。
+以下是本地 Linux x86_64 的结果。GitHub [原生与共享检查](https://github.com/airanluo-dot/Axiom/actions/runs/53000090320)
+和正式发布作业单独核对。每份结果旁边的原始压缩文件可通过所列 SHA256 校验。
+
+- [干净构建](Evidence/Cloud-Verification76/Cloud-clean76-Results.json)完成 53 条命令。
+  1,572 项 XCTest 和 75 项 Swift Testing 均无失败、错误和跳过。75 套接口检查通过。
+- [独立优化构建](Evidence/Cloud-Verification76/Cloud-Optimized76.json)完成 21 组验证。
+  面积 38 例、复矩阵行最简形 31 例、惰性列表 32 例均由每个接口分别通过。
+- [受限栈重放](Evidence/Cloud-Verification76/Cloud-StackReplay76.json)对两种配置各执行 12 批，
+  在 512 和 1024 KiB 进程栈上重放积分、求导和重新求值，逐条比对输入与完整回复。
+- [旧版文件兼容](Evidence/Cloud-Verification76/Cloud-Compatibility76.json)在每种配置的每个接口
+  读回 5 份真实 Mac 文档并重算 10 项，文件未变化。
+- [试用路径](Evidence/Cloud-Verification76/Cloud-Trial76.json)在每种配置分别运行 CLI 和 MCP。
+  除 12 个独立场景外，每个长连接执行 16 次调用，从内置示例把直线改为 `y=x+3`，
+  核对横坐标 `1±√11`，撤销、重做、再次撤销，并互读对方保存的文件。
+  原交点 `(−2, 0)` 和 `(4, 6)` 均恢复。这些命令没有执行实体 Mac 键盘操作。
+
 ## Build 76 · 0.1.0 Beta 1 试用版
 
 本次执行[项目所有者更新后的试用要求](ContinuationAuthority-2026-12-31.md)。
