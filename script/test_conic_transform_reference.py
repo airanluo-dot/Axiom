@@ -118,10 +118,12 @@ def self_test():
         1, 0, Fraction(1, 4), 0, 0, -1]
     assert not exceeds_range(reference(cases['wide-representable-homogeneous-range']['expected']))
     assert exceeds_range(reference(cases['unrepresentable-coefficient-ratios']['expected']))
+    assert not exceeds_range(reference(cases['full-power-range-dilation']['expected']))
+    assert exceeds_range(reference(cases['beyond-full-power-range']['expected']))
     corrupted = {'exact': False, 'text': 'invalid', 'value': {'geometry': {'_0': {
         'kind': 'conic', 'points': [], 'parameters': [{'real': {'_0': value}} for value in [0, 0, 0, 0, 0, -1]]}}}}
     assert check(cases['original-large-dilation'], corrupted, None)
-    result = {'schemaVersion': 1, 'passed': True, 'referenceControlCount': 6,
+    result = {'schemaVersion': 1, 'passed': True, 'referenceControlCount': 8,
               'scope': 'Test-only exact Fraction identities and rejection of corrupted coefficients; no product execution.'}
     output = ROOT / 'artifacts/conic-transform/ReferenceControls.json'
     output.parent.mkdir(parents=True, exist_ok=True)

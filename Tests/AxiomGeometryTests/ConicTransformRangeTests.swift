@@ -101,4 +101,32 @@ final class ConicTransformRangeTests: XCTestCase {
             XCTAssertThrowsError(try GeometryOperations.transform(.conic(ellipse), by: transform))
         }
     }
+    func testCanonicalProjectionRetainsTheFullFiniteBinary64Span() throws {
+        let greatest = try Rational(exactBinary64: Double.greatestFiniteMagnitude)
+        let least = try Rational(exactBinary64: Double.leastNonzeroMagnitude)
+        let ratio = try greatest.divided(by: least)
+        let polynomial = try RationalConicPolynomial([1, 0, 1, 0, 0, -ratio])
+        let projected = try polynomial.binary64CoefficientsPreservingRatios()
+        XCTAssertEqual(projected[0].bitPattern, Double.leastNonzeroMagnitude.bitPattern)
+        XCTAssertEqual(projected[2].bitPattern, Double.leastNonzeroMagnitude.bitPattern)
+        XCTAssertEqual(projected[5].bitPattern, (-Double.greatestFiniteMagnitude).bitPattern)
+    }
+    func testProjectionBeyondTheFullFiniteSpanDoesNotInventAZeroCoefficient() throws {
+        let greatest = try Rational(exactBinary64: Double.greatestFiniteMagnitude)
+        let least = try Rational(exactBinary64: Double.leastNonzeroMagnitude)
+        let ratio = try greatest.divided(by: least) + 1
+        let polynomial = try RationalConicPolynomial([1, 0, 1, 0, 0, -ratio])
+        XCTAssertThrowsError(try polynomial.binary64CoefficientsPreservingRatios()) { error in
+            guard case MathError.nonConvergence(let message) = error else {
+                return XCTFail("Expected the existing exact-ratio projection diagnostic, got \(error)")
+            }
+            XCTAssertTrue(message.contains("ratios"))
+        }
+    }
+    func testLargestPowerOfTwoSpanRetainsTheMinimumNonzeroCoefficient() throws {
+        let source = GeometryConic.quadratic(a: 0x1p-51, b: 0, c: 1, d: 0, e: 0, f: -1)
+        proportional(try coefficients(GeometryOperations.transform(.conic(source), by: dilation(0x1p1023))),
+                     try [power(-2097), 0, power(-2046), 0, 0, -1])
+    }
+
 }

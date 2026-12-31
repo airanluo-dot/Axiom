@@ -488,6 +488,91 @@
           "binary64"
         ]
       }
+    },
+    {
+      "id": "full-power-range-dilation",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "dilate(conic(2^(-51),0,1,0,0,-1),(0,0),2^1023)",
+          "angleMode": "radians"
+        }
+      },
+      "expected": {
+        "kind": "conic-transform",
+        "sourceCoefficients": [
+          "2^-51",
+          "0",
+          "1",
+          "0",
+          "0",
+          "-1"
+        ],
+        "matrix": [
+          [
+            "2^1023",
+            "0"
+          ],
+          [
+            "0",
+            "2^1023"
+          ]
+        ],
+        "translation": [
+          "0",
+          "0"
+        ],
+        "coverageIDs": [
+          "GEO-006",
+          "GEO-032"
+        ],
+        "basis": "Substitute the exact rational inverse affine coordinates into the original polynomial. Compare every homogeneous coefficient ratio, without binary64 squaring or product-provided references."
+      }
+    },
+    {
+      "id": "beyond-full-power-range",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "dilate(conic(2^(-52),0,1,0,0,-1),(0,0),2^1023)",
+          "angleMode": "radians"
+        }
+      },
+      "expected": {
+        "kind": "coefficient-range-error",
+        "sourceCoefficients": [
+          "2^-52",
+          "0",
+          "1",
+          "0",
+          "0",
+          "-1"
+        ],
+        "matrix": [
+          [
+            "2^1023",
+            "0"
+          ],
+          [
+            "0",
+            "2^1023"
+          ]
+        ],
+        "translation": [
+          "0",
+          "0"
+        ],
+        "coverageIDs": [
+          "GEO-006",
+          "GEO-032"
+        ],
+        "basis": "Substitute the exact rational inverse affine coordinates into the original polynomial. Compare every homogeneous coefficient ratio, without binary64 squaring or product-provided references.",
+        "code": "resource_limit",
+        "messageContains": [
+          "conic",
+          "binary64"
+        ]
+      }
     }
   ]
 }

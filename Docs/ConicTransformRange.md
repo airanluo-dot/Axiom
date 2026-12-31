@@ -31,3 +31,7 @@ The focused workflow uploads and prints source identity, raw test XML and every 
 ### Baseline harness correction
 
 Before interpreting XCTest results, the test's reopening comparison was corrected to compare validated Rational coefficient arrays. `GeometryValue` is not Equatable. This correction changes neither the geometry source nor any request, reference identity, range expectation or tolerance. The initial `41fbf4c3f783eceb44174a5d3b291762f3527023` job is retained; its helper diagnostics run independently of a Swift test compilation failure. The corrected baseline runs from the same product Sources tree.
+
+### Exact homogeneous projection boundary
+
+The corrected baseline also retains three focused XCTest methods and two additional machine requests for the identified projection risk. It now contains 14 XCTest methods, 14 fixed helper requests and 8 Fraction controls. The original 12 requests are unchanged. The direct existing GMP polynomial helper must preserve the exact ratio `greatestFiniteMagnitude / leastNonzeroMagnitude`; adding one to that ratio must retain its existing explicit nonconvergence error. Through the actual transform, source A coefficients `2^-51` and `2^-52` with scale `2^1023` lie on opposite sides of the last representable power-of-two homogeneous span. These are coefficient-ratio boundaries, not relaxed coordinate tolerances.
