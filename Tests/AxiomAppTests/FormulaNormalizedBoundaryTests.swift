@@ -88,11 +88,12 @@ final class FormulaNormalizedBoundaryTests: XCTestCase {
         let subscripted = FormulaTree.fromSource("a_1").withInsertionEdges
         XCTAssertEqual(try engine.parse(subscripted.source), try engine.parse("a_1"))
         XCTAssertEqual(try engine.evaluate(subscripted.source, bindings: bindings), .exact(2))
-        for (original, expectedSource, value) in [
-            ("(a+1)", "(a+1)*sqrt(9)", 9),
-            ("a/2", "(a/2)*sqrt(9)", 3),
-            ("f(2)", "f(2)*sqrt(9)", 9)
-        ] {
+        let inputs: [(String, String, MathValue)] = [
+            ("(a+1)", "(a+1)*sqrt(9)", .exact(9)),
+            ("a/2", "(a/2)*sqrt(9)", .exact(3)),
+            ("f(2)", "f(2)*sqrt(9)", .exact(9))
+        ]
+        for (original, expectedSource, value) in inputs {
             var tree = FormulaTree.fromSource(original, knownFunctions: engine.functionNames,
                                                customFunctions: engine.customFunctionNames).withInsertionEdges
             XCTAssertEqual(try engine.parse(tree.source), try engine.parse(original))
@@ -105,7 +106,7 @@ final class FormulaNormalizedBoundaryTests: XCTestCase {
             radicand.text = "9"
             XCTAssertTrue(tree.replace(id: radicand.id, with: radicand))
             XCTAssertEqual(try engine.parse(tree.source), try engine.parse(expectedSource))
-            XCTAssertEqual(try engine.evaluate(tree.source, bindings: bindings), .exact(Rational(Int64(value))))
+            XCTAssertEqual(try engine.evaluate(tree.source, bindings: bindings), value)
         }
     }
 }

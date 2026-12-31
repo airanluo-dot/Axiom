@@ -108,7 +108,7 @@ jobs:
       - name: Retain complete original results including failures
         if: always()
         run: |
-          python3 - <<'PY'
+          python3 - <<'PY' 2>&1
           import json, pathlib, xml.etree.ElementTree as ET
           root = pathlib.Path("artifacts/formula-insertion-boundary")
           root.mkdir(parents=True, exist_ok=True)
