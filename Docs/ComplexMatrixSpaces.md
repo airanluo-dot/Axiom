@@ -90,8 +90,26 @@ swift test --parallel --jobs 2 --filter ComplexMatrixSpaceTests
 python3 script/test_complex_matrix_spaces_reference.py --binary-dir .build/debug
 
 The branch-only workflow is Linux x86_64 with the already-verified pinned
-official Swift 6.2.4 image. No new Mac job is started. This checkpoint only
-freezes the tests; no new before/after execution is claimed yet.
+official Swift 6.2.4 image. No new Mac job is started. The actual before run is complete: source
+240b644b5df4e241af3e14e2ace2e79c1766f1a1, fingerprint
+86b205ec89c0d89dc141e25386810701b23a09edb404dd37cbd9c56e878cd5a0,
+[run 52993825461](https://github.com/airanluo-dot/Axiom/actions/runs/52993825461),
+job 164082837019. Product Sources match the verified RREF base.
+
+The 78-method XML records 64 passed methods, 14 failed methods and no
+skips. All original 62 methods passed; the new set has two passes and
+14 failures. CLI and MCP each passed 4/48. All original RREF/inverse,
+determinant, real/mixed matrix, eigen and lazy controls passed, as did
+the 26+42+20+10 native ABI checks. Both bare and installed engine
+failures are present; full actual replies reject the new nonreal
+operations rather than reporting a protocol preparation failure.
+
+The collector reports evidenceValid=true, passed=false and no
+verification issues. [The original before manifest](Evidence/ComplexMatrixSpaces-Before-240b64.json)
+links permanent complete logs, original request/reply records and exact
+XML. It also preserves the complete original RREF fixture and XCTest
+bytes before the later explicit rank-capability assertion change.
+No new space implementation has executed at this before checkpoint.
 
 ## Explicit capability transition after implementation
 
