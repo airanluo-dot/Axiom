@@ -1,0 +1,130 @@
+name: Student-t interval probability checks
+on:
+  push:
+    branches: [codex/student-interval-20261231]
+    paths:
+      - 'Sources/**'
+      - 'Tests/**'
+      - 'script/**'
+      - 'Docs/ValidationCases/StudentIntervalProbability.json'
+      - '.github/workflows/student-interval.yml'
+permissions:
+  contents: read
+concurrency:
+  group: axiom-student-interval-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  student-interval:
+    runs-on: ubuntu-24.04
+    container: swift:6.2.0-noble@sha256:ff6b4a90306fb98099c55f0e89cb913a705924e8f51a322758122f113be02e4c
+    timeout-minutes: 30
+    env:
+      AXIOM_STUDENT_INTERVAL_PHASE: before
+      AXIOM_STUDENT_INTERVAL_BASE: 2806df84f4e310ca1812f36e0b350550067ad2f0
+    defaults:
+      run:
+        shell: bash
+        working-directory: ${{ github.workspace }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 0
+      - name: Install build prerequisites
+        run: |
+          apt-get update -qq
+          apt-get install -y --no-install-recommends python3 build-essential m4 cmake curl xz-utils ca-certificates
+      - name: Identify actual source and unchanged-product baseline
+        id: identity
+        run: |
+          mkdir -p artifacts/student-interval
+          python3 -u - <<'PY'
+          import json, os, pathlib, platform, sys
+          sys.path.insert(0, 'script')
+          from test_formula_context_reference import git_metadata
+          from release_gate import source_fingerprint
+          source = git_metadata('rev-parse', 'HEAD')
+          if not source or source != os.environ['GITHUB_SHA']:
+              raise SystemExit('Actual checkout differs from the triggering source')
+          paths = git_metadata('diff', '--name-only', os.environ['AXIOM_STUDENT_INTERVAL_BASE'], '--',
+                               'Sources', 'Package.swift', 'Package.resolved', 'Schema', 'ThirdParty').splitlines()
+          record = dict(sourceCommit=source, baseSource=os.environ['AXIOM_STUDENT_INTERVAL_BASE'],
+                        sourceFingerprint=source_fingerprint(), phase=os.environ['AXIOM_STUDENT_INTERVAL_PHASE'],
+                        productDifferencesFromBase=paths,
+                        worktreeChanges=git_metadata('status', '--porcelain').splitlines(),
+                        system=platform.system(), architecture=platform.machine(), nativeExecuted=False)
+          pathlib.Path('artifacts/student-interval/SourceIdentity.json').write_text(json.dumps(record, indent=2)+'\n')
+          print(json.dumps(record))
+          if os.environ['AXIOM_STUDENT_INTERVAL_PHASE'] == 'before' and paths:
+              raise SystemExit('The before run must retain the actual baseline product source')
+          PY
+      - uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
+        id: native-cache
+        with:
+          path: .native-math
+          key: native-math-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('ThirdParty/native-math.lock.json', 'script/build_native_math.py') }}
+      - name: Verify actual dependencies and independent fixed reference
+        id: dependencies
+        run: |
+          set -o pipefail
+          python3 script/build_native_math.py --check 2>&1 | tee artifacts/student-interval/native-math-check.log
+          python3 script/verify_swiftmath.py 2>&1 | tee artifacts/student-interval/swiftmath-check.log
+          python3 script/version.py
+          python3 -m py_compile script/test_student_interval_reference.py script/collect_student_interval_evidence.py
+          python3 script/test_student_interval_reference.py --check-reference 2>&1 | tee artifacts/student-interval/independent-reference.log
+      - name: Preserve verified native dependencies
+        if: ${{ !cancelled() && steps.dependencies.outcome == 'success' && steps.native-cache.outputs.cache-hit != 'true' }}
+        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: .native-math
+          key: ${{ steps.native-cache.outputs.cache-primary-key }}
+      - name: Build both actual helpers
+        id: helpers
+        if: ${{ !cancelled() && steps.dependencies.outcome == 'success' && steps.identity.outcome == 'success' }}
+        run: |
+          set -o pipefail
+          swift build --jobs 2 --product axiom 2>&1 | tee artifacts/student-interval/cli-build.log
+          swift build --jobs 2 --product axiom-mcp 2>&1 | tee artifacts/student-interval/mcp-build.log
+      - name: Run interval and all retained tail XCTest methods
+        id: tests
+        if: ${{ !cancelled() && steps.helpers.outcome == 'success' }}
+        run: |
+          set -o pipefail
+          swift test --parallel --jobs 2 --filter 'StudentIntervalProbabilityTests|DistributionTailTests|NormalIntervalAccuracyTests|NativeInferenceTailTests|NativeInferenceCancellationTests' --xunit-output artifacts/student-interval/Tests.xml 2>&1 | tee artifacts/student-interval/tests.log
+      - name: Exercise every fixed interval through actual CLI and MCP
+        id: reference
+        if: ${{ !cancelled() && steps.helpers.outcome == 'success' }}
+        run: |
+          set -o pipefail
+          python3 script/test_student_interval_reference.py 2>&1 | tee artifacts/student-interval/reference.log
+      - name: Retain original 104 inference requests on each interface
+        id: inference
+        if: ${{ !cancelled() && steps.helpers.outcome == 'success' }}
+        run: |
+          set -o pipefail
+          python3 script/test_inference_reference.py --output artifacts/student-interval/InferenceResults.json 2>&1 | tee artifacts/student-interval/inference.log
+      - name: Retain original 35 normal interval requests on each interface
+        id: normal
+        if: ${{ !cancelled() && steps.helpers.outcome == 'success' }}
+        run: |
+          set -o pipefail
+          python3 script/test_normal_interval_reference.py --output artifacts/student-interval/NormalResults.json 2>&1 | tee artifacts/student-interval/normal.log
+      - name: Preserve original outcomes and complete source-bound evidence
+        if: ${{ !cancelled() }}
+        env:
+          STUDENT_INTERVAL_IDENTITY: ${{ steps.identity.outcome }}
+          STUDENT_INTERVAL_DEPENDENCIES: ${{ steps.dependencies.outcome }}
+          STUDENT_INTERVAL_HELPERS: ${{ steps.helpers.outcome }}
+          STUDENT_INTERVAL_TESTS: ${{ steps.tests.outcome }}
+          STUDENT_INTERVAL_REFERENCE: ${{ steps.reference.outcome }}
+          STUDENT_INTERVAL_INFERENCE: ${{ steps.inference.outcome }}
+          STUDENT_INTERVAL_NORMAL: ${{ steps.normal.outcome }}
+        run: python3 -u script/collect_student_interval_evidence.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: ${{ always() }}
+        with:
+          name: StudentInterval-${{ github.sha }}
+          path: |
+            artifacts/student-interval
+            .native-math/receipt.json
+          retention-days: 14
+          if-no-files-found: error
