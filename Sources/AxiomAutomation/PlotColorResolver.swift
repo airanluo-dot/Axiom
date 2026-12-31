@@ -60,7 +60,8 @@ public enum PlotColorResolver {
     }
 
     public static func resolve(style: BlockStyle, document: WorkspaceDocument,
-                               coordinates: [[String: Double]], mathModules: [any MathFunctionModule] = []) throws -> ResolvedPlotColors {
+                               coordinates: [[String: Double]], mathModules: [any MathFunctionModule] = [],
+                               preparedEngine: MathEngine? = nil) throws -> ResolvedPlotColors {
         guard style.lineWidth.isFinite, style.lineWidth > 0, style.opacity.isFinite, (0...1).contains(style.opacity), coordinates.count <= 1_000_000 else {
             throw AutomationError.invalidArgument("Color rendering requires valid width/opacity and at most one million coordinate samples")
         }
@@ -76,7 +77,9 @@ public enum PlotColorResolver {
                          opacities: Array(repeating: fixed.alpha, count: positions.count), diagnostics: [], evaluationCount: 0)
         }
         guard source.utf8.count <= 65_536 else { throw AutomationError.invalidArgument("Color formulas are limited to 65536 UTF-8 bytes") }
-        let engine = try WorkspaceEvaluator.makeEngine(document, mathModules: mathModules).0
+        // A retained geometry and its colors must observe the same evaluated
+        // definitions. The caller supplies that workspace engine when available.
+        let engine = try preparedEngine ?? WorkspaceEvaluator.makeEngine(document, mathModules: mathModules).0
         let expression = try engine.parse(source)
         guard !positions.isEmpty else { return .init(colors: [], opacities: [], diagnostics: [], evaluationCount: 0) }
         let coordinateNames = Set(positions.flatMap { $0.keys })

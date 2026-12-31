@@ -71,7 +71,7 @@ require window interaction on Mac.
 
 The original `db9e540` run completed with **0/17 per helper** and no verification-identity issue. The full 248743-byte receipt and 503276-byte job log are permanently saved as `StatisticalPlotPersistence-Before.*` at commit `3e6cd469b41a36874f7e144a948a474fb4888e5d`. That baseline contained real empty/default SVG failures and rejected the unknown saved option field; it was not a test setup failure.
 
-The current focused candidate inherits the complete `7eb6bee628b1bf4382f511b72743296cc3e4f353` cloud tree, including the original configuration/export implementation, the exact bin corrections, document-list registration, primitive block-ID forwarding, structured selection diagnostics and native point readout. It preserves the existing four persistence XCTest methods and adds six document, eight independent automation-contract and four native-adapter methods. Actual compilation and execution of this integration are pending.
+The current focused candidate inherits the complete `7eb6bee628b1bf4382f511b72743296cc3e4f353` cloud tree, including the original configuration/export implementation, the exact bin corrections, document-list registration, primitive block-ID forwarding, structured selection diagnostics and native point readout. It preserves the existing four persistence XCTest methods and adds six document, eight independent automation-contract and four native-adapter methods. Its first actual Linux run is recorded below; native SDK and window validation are separate.
 
 The cloud checker strengthened the ambiguous-source error case: it now checks CLI/MCP envelopes and the two exact conflicting field names. It did not change the 17 fixture entries or mathematical/SVG references. The focused job retains that stronger checker and separately replays the original checker bytes from `db9e540`, requiring SHA256 `7c0c77f30f8d0835e1e6213036f0eef7030e81a1b3ae2e3ee134d46d479dbfef`. Both receipts are preserved independently.
 
@@ -80,3 +80,39 @@ New contract controls include omitted/partial defaults, unknown nested fields, e
 Statistical summary values use ordinary system Text controls with identifiers under `workspace.analysis.statistical.`: `kind`, `count`, `binCount`, `binWidth`, `scale`, `position`, `q1`, `median`, `q3`, `lowerWhisker`, `upperWhisker`, `outlierCount`. No custom accessibility label or selectable-text modifier is attached to these values; the separate native point readout remains unchanged.
 
 The Linux job parses the macOS-only view source but does not type-check Apple SDK APIs, produce native PNG/PDF evidence or exercise a window. Those gates and real settings interaction remain pending for the main thread's combined Mac validation.
+
+## Shared color-context regression and targeted correction
+
+The first independent integration, `eed97bbfe86b25339be4de1773aafffa09444938`,
+ran at https://github.com/airanluo-dot/Axiom/actions/runs/52952789169 (job
+163946285739). Both the unchanged original 17-case checker and the newer,
+stronger error-envelope checker passed **17/17 per helper**. The 27 expression,
+36 binary64 edge, 48 bin projection, 32 lazy-control, 39 fence and 60 editable
+format controls also passed. All 149 selected XCTest methods compiled and ran;
+148 passed. The only failed method demonstrated that sample and object color
+formulas each recreated the document engine, executing `L=observations()`
+twice and coloring the first geometry from the second observation list.
+
+The complete 1889982-byte job log, both raw fixed-17 protocol receipts and the
+actual failure context are permanently retained in
+`Docs/Evidence/StatisticalPlotPersistence-Context-*`, evidence commit
+`ee707d2694494daffd62a8a9d40abd5c970f4abc`. This is a product failure found by
+the new regression, not an SDK compilation or verifier setup failure. Its
+source fingerprint is `02672995e314adc9d427fc3c70393152fd9c554afdc6bdcf5a710c5f4b0a22c6`.
+
+The targeted correction adds an optional prepared workspace engine to the
+existing shared sample/object color resolvers. The 2D export and native
+statistical, curve, inequality and primitive routes pass their actual prepared
+engine. Callers that have only standalone geometry keep the existing default
+preparation. Color expressions still execute with their original evaluation
+counts and coordinate dependencies; the change only prevents definitions from
+being replayed. Color-before-clipping, absent members, original object paths,
+empty segments, polygon palette offsets and collapsed-whisker policy are
+unchanged.
+
+Four additional portable native-adapter regressions require the initial
+definition result for both sample and object scopes, covering all four 2D
+routes. The original failed export method and its expectations are unchanged.
+Compilation and execution of this correction are pending. Native windows,
+settings interaction, PNG/PDF pixels and the remaining complete Beta 1
+acceptance still require the main thread's combined authorized Mac run.

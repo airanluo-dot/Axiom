@@ -7744,6 +7744,12 @@
           "sourceFingerprint": "6a94c87e0b7e95de4483c577bfde4636646385e56ce8e27f17949fd011eb215a",
           "record": "Docs/Evidence/Cloud-ScopedLists66.json",
           "scope": "Directory enumeration checks regular types without decoding or modifying in-progress files. Cancellation and name preservation covered."
+        },
+        {
+          "build": 67,
+          "sourceFingerprint": "67391bc59fd080fa5789fe0ad7b7bc92d3fdaa8c7b2f6e254705ee1a2f59b563",
+          "record": "Docs/Evidence/Cloud-FileOperations67.json",
+          "scope": "Local operations share file coordination and ordered writer locks across saves, moves and copies. Scope tested on Linux."
         }
       ]
     },
@@ -8943,6 +8949,12 @@
           "sourceFingerprint": "6a94c87e0b7e95de4483c577bfde4636646385e56ce8e27f17949fd011eb215a",
           "record": "Docs/Evidence/Cloud-ScopedLists66.json",
           "scope": "document.list supports recursive=false and checks alias destinations with the same workspace root as document.open. Read-only checks with synthetic links and real documents."
+        },
+        {
+          "build": 67,
+          "sourceFingerprint": "67391bc59fd080fa5789fe0ad7b7bc92d3fdaa8c7b2f6e254705ee1a2f59b563",
+          "record": "Docs/Evidence/Cloud-FileOperations67.json",
+          "scope": "Real temporary files, noncanonical JSON bytes, Unicode moves, stale revisions and existing destinations in both adapters. Actual macOS Trash still requires a Mac run."
         }
       ]
     },
@@ -9099,6 +9111,12 @@
           "record": "Docs/Evidence/Cloud-Student-0b8c184.zip",
           "sha256": "4956f1b57334471bb515a0121375542a04daefc3dab89c87a789dbdea7399c18",
           "scope": "Offline help data, schema inventory and two example loads passed on a real macOS SDK build. No live help-window acceptance."
+        },
+        {
+          "build": 67,
+          "sourceFingerprint": "67391bc59fd080fa5789fe0ad7b7bc92d3fdaa8c7b2f6e254705ee1a2f59b563",
+          "record": "Docs/Evidence/Cloud-FileOperations67.json",
+          "scope": "Tool registry exposes required fields, output schemas and side-effect flags. Offline guide documents the operations."
         }
       ]
     },
@@ -9644,11 +9662,11 @@
     "build": 67,
     "branch": "codex/cloud-computation-20261231",
     "restoredCommit": "1d0745ae81c70933db1561661dfa92bdc8ed5745",
-    "implementationParent": "7eb6bee628b1bf4382f511b72743296cc3e4f353",
+    "implementationParent": "049ab94f9c2950781a22c0abbc5633a1ec13fa77",
     "continuation": "Docs/DevelopmentProgress.md",
     "verificationRecord": "Docs/Build66Integration.json",
-    "validation": "Build 67 clean Linux Swift 6.2 passed 33 commands, 1,371 XCTest, 75 Swift Testing, zero skips and 64 real executable reference suites. Exact product and test inputs unchanged throughout.",
-    "ciStatus": "Build 67 PR 1 workflow is separate and not yet complete. Standalone 0c9b558 did not acquire a Mac runner. Physical and release acceptance remain pending.",
+    "validation": "Integrated the revision-checked file organization branch. Results advanced from 6/36 to 36/36 per helper. Additional negative cases found that creating a directory, moving and copying each followed a dangling destination. All three now reject the existing name, with unchanged directory contents verified separately per helper. Source aliases and root checks remain in force. Completed 63 XCTest, one Swift Testing, file listing, offline guide and protocol checks on Linux. Trash was explicitly unavailable and no source was removed.",
+    "ciStatus": "This local source has no Mac or physical acceptance yet. Read the latest source-specific links in Docs/DevelopmentProgress.md.",
     "sourceIdentity": "Actual sourceCommit and sourceFingerprint are recorded by the executing CI tools; neither is invented before the integration commit.",
     "releaseStatus": "Blocked; all 358 original requirements remain pending final acceptance.",
     "latestActualNativeMultiwindow": {
@@ -9772,8 +9790,8 @@
       "geometryHistoricalRun": "https://github.com/airanluo-dot/Axiom/actions/runs/52938364155",
       "autosaveControlResults": "Docs/Evidence/Cloud-AutosaveControls65.json"
     },
-    "sourceFingerprint": "f2b2b3e7f0f71b0a791c0d9545622d268e8f30559d60d92a74d9730e803bf94b",
-    "moduleReferenceResults": "Docs/Evidence/Cloud-StatisticalFiles66.json",
+    "sourceFingerprint": "67391bc59fd080fa5789fe0ad7b7bc92d3fdaa8c7b2f6e254705ee1a2f59b563",
+    "moduleReferenceResults": "Docs/Evidence/Cloud-FileOperations67.json",
     "previousCI": "https://github.com/airanluo-dot/Axiom/actions/runs/52945996033",
     "previousCIResults": "Docs/Evidence/Cloud-Native-d47f6f6.json",
     "parallelNativeStatistics": {

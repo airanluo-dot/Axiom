@@ -1,5 +1,15 @@
 # Axiom development continuation
 
+## FileOperations67 on `codex/cloud-computation-20261231`, build 67
+
+Parent `049ab94f9c2950781a22c0abbc5633a1ec13fa77`. The source fingerprint is
+`67391bc59fd080fa5789fe0ad7b7bc92d3fdaa8c7b2f6e254705ee1a2f59b563`. [Results and commands](Evidence/Cloud-FileOperations67.json)
+and [raw outputs](Evidence/Cloud-FileOperations67.zip) are from Linux before the push.
+
+Integrated the revision-checked file organization branch. Results advanced from 6/36 to 36/36 per helper. Additional negative cases found that creating a directory, moving and copying each followed a dangling destination. All three now reject the existing name, with unchanged directory contents verified separately per helper. Source aliases and root checks remain in force. Completed 63 XCTest, one Swift Testing, file listing, offline guide and protocol checks on Linux. Trash was explicitly unavailable and no source was removed.
+
+The separate [PR 1 Linux job](https://github.com/airanluo-dot/Axiom/actions/runs/52951897364/job/163943342659) passed with the exact 7eb6bee source fingerprint. The [downloaded original](Evidence/Cloud-Portable-167527a.zip) matched the published digest, 1,371 XCTest, 75 Swift Testing and all 64 individual log hashes. It predates the file changes. Repeat python3 script/test_document_file_reference.py on the next Apple build. Its Trash case uses only a new temporary workspace, validates the actual returned location and restores that specific file.
+
 ## Build 67 全新构建通过，本地与 GitHub 记录分开
 
 分支 `codex/cloud-computation-20261231` 已把 [7eb6bee](https://github.com/airanluo-dot/Axiom/commit/7eb6bee628b1bf4382f511b72743296cc3e4f353)

@@ -1,0 +1,636 @@
+{
+  "schemaVersion": 1,
+  "scope": "Original shared file organization requests on synthetic temporary documents. Copy and move preserve raw bytes/IDs/revisions; macOS Trash is never emulated by deletion. Native UI and complete feature acceptance are separate.",
+  "caseCount": 36,
+  "cases": [
+    {
+      "id": "create-source",
+      "request": {
+        "operation": "document.create",
+        "arguments": {
+          "path": "$root/source.axiom",
+          "title": "练习原文"
+        }
+      },
+      "expect": {
+        "kind": "create",
+        "key": "source",
+        "title": "练习原文"
+      }
+    },
+    {
+      "id": "create-protected",
+      "request": {
+        "operation": "document.create",
+        "arguments": {
+          "path": "$root/protected.axiom",
+          "title": "Existing destination"
+        }
+      },
+      "expect": {
+        "kind": "create",
+        "key": "protected",
+        "title": "Existing destination"
+      }
+    },
+    {
+      "id": "create-trash",
+      "request": {
+        "operation": "document.create",
+        "arguments": {
+          "path": "$root/trash.axiom",
+          "title": "Temporary Trash control"
+        }
+      },
+      "expect": {
+        "kind": "create",
+        "key": "trash",
+        "title": "Temporary Trash control"
+      }
+    },
+    {
+      "id": "open-original-format",
+      "request": {
+        "operation": "document.open",
+        "arguments": {
+          "path": "$root/source.axiom"
+        }
+      },
+      "expect": {
+        "kind": "open",
+        "key": "source"
+      }
+    },
+    {
+      "id": "create-document-named-directory",
+      "request": {
+        "operation": "directory.create",
+        "arguments": {
+          "path": "$root/lessons.axiom"
+        }
+      },
+      "expect": {
+        "kind": "directory",
+        "path": "lessons.axiom"
+      }
+    },
+    {
+      "id": "directory-refuses-file-collision",
+      "request": {
+        "operation": "directory.create",
+        "arguments": {
+          "path": "$root/protected.axiom"
+        }
+      },
+      "expect": {
+        "kind": "error",
+        "tokens": [
+          "exists"
+        ],
+        "unchanged": [
+          "protected.axiom"
+        ]
+      }
+    },
+    {
+      "id": "directory-refuses-existing-directory",
+      "request": {
+        "operation": "directory.create",
+        "arguments": {
+          "path": "$root/lessons.axiom"
+        }
+      },
+      "expect": {
+        "kind": "error",
+        "tokens": [
+          "exists"
+        ],
+        "directoriesRemain": [
+          "lessons.axiom"
+        ]
+      }
+    },
+    {
+      "id": "copy-original-bytes",
+      "request": {
+        "operation": "document.copy",
+        "arguments": {
+          "path": "$root/source.axiom",
+          "destination": "$root/copy.axiom",
+          "expectedRevision": "$sourceRevision"
+        }
+      },
+      "expect": {
+        "kind": "copy",
+        "source": "source.axiom",
+        "destination": "copy.axiom",
+        "key": "source"
+      }
+    },
+    {
+      "id": "copy-current-revision",
+      "request": {
+        "operation": "document.copy",
+        "arguments": {
+          "path": "$root/source.axiom",
+          "destination": "$root/without-precondition.axiom"
+        }
+      },
+      "expect": {
+        "kind": "copy",
+        "source": "source.axiom",
+        "destination": "without-precondition.axiom",
+        "key": "source"
+      }
+    },
+    {
+      "id": "copy-rejects-stale-revision",
+      "request": {
+        "operation": "document.copy",
+        "arguments": {
+          "path": "$root/source.axiom",
+          "destination": "$root/stale-copy.axiom",
+          "expectedRevision": "00000000-0000-0000-0000-000000000000"
+        }
+      },
+      "expect": {
+        "kind": "error",
+        "tokens": [
+          "revision"
+        ],
+        "unchanged": [
+          "source.axiom"
+        ],
+        "absent": [
+          "stale-copy.axiom"
+        ]
+      }
+    },
+    {
+      "id": "copy-refuses-existing-destination",
+      "request": {
+        "operation": "document.copy",
+        "arguments": {
+          "path": "$root/source.axiom",
+          "destination": "$root/protected.axiom",
+          "expectedRevision": "$sourceRevision"
+        }
+      },
+      "expect": {
+        "kind": "error",
+        "tokens": [
+          "exists"
+        ],
+        "unchanged": [
+          "source.axiom",
+          "protected.axiom"
+        ]
+      }
+    },
+    {
+      "id": "rename-copy-on-disk",
+      "request": {
+        "operation": "document.move",
+        "arguments": {
+          "path": "$root/copy.axiom",
+          "destination": "$root/renamed.axiom",
+          "expectedRevision": "$sourceRevision"
+        }
+      },
+      "expect": {
+        "kind": "move",
+        "source": "copy.axiom",
+        "destination": "renamed.axiom",
+        "key": "source"
+      }
+    },
+    {
+      "id": "move-into-directory",
+      "request": {
+        "operation": "document.move",
+        "arguments": {
+          "path": "$root/renamed.axiom",
+          "destination": "$root/lessons.axiom/moved.axiom",
+          "expectedRevision": "$sourceRevision"
+        }
+      },
+      "expect": {
+        "kind": "move",
+        "source": "renamed.axiom",
+        "destination": "lessons.axiom/moved.axiom",
+        "key": "source"
+      }
+    },
+    {
+      "id": "move-rejects-stale-revision",
+      "request": {
+        "operation": "document.move",
+        "arguments": {
+          "path": "$root/source.axiom",
+          "destination": "$root/stale-move.axiom",
+          "expectedRevision": "00000000-0000-0000-0000-000000000000"
+        }
+      },
+      "expect": {
+        "kind": "error",
+        "tokens": [
+          "revision"
+        ],
+        "unchanged": [
+          "source.axiom"
+        ],
+        "absent": [
+          "stale-move.axiom"
+        ]
+      }
+    },
+    {
+      "id": "move-refuses-existing-destination",
+      "request": {
+        "operation": "document.move",
+        "arguments": {
+          "path": "$root/source.axiom",
+          "destination": "$root/protected.axiom",
+          "expectedRevision": "$sourceRevision"
+        }
+      },
+      "expect": {
+        "kind": "error",
+        "tokens": [
+          "exists"
+        ],
+        "unchanged": [
+          "source.axiom",
+          "protected.axiom"
+        ]
+      }
+    },
+    {
+      "id": "move-refuses-identical-path",
+      "request": {
+        "operation": "document.move",
+        "arguments": {
+          "path": "$root/source.axiom",
+          "destination": "$root/source.axiom",
+          "expectedRevision": "$sourceRevision"
+        }
+      },
+      "expect": {
+        "kind": "error",
+        "tokens": [
+          "different"
+        ],
+        "unchanged": [
+          "source.axiom"
+        ]
+      }
+    },
+    {
+      "id": "list-typed-directory-children",
+      "request": {
+        "operation": "directory.list",
+        "arguments": {
+          "path": "$root"
+        }
+      },
+      "expect": {
+        "kind": "list",
+        "recursive": false
+      }
+    },
+    {
+      "id": "list-typed-directory-descendants",
+      "request": {
+        "operation": "directory.list",
+        "arguments": {
+          "path": "$root",
+          "recursive": true
+        }
+      },
+      "expect": {
+        "kind": "list",
+        "recursive": true
+      }
+    },
+    {
+      "id": "directory-list-rejects-truncation",
+      "request": {
+        "operation": "directory.list",
+        "arguments": {
+          "path": "$root",
+          "maximumItems": 1
+        }
+      },
+      "expect": {
+        "kind": "error",
+        "tokens": [
+          "maximumitems"
+        ],
+        "unchanged": [
+          "source.axiom",
+          "protected.axiom"
+        ]
+      }
+    },
+    {
+      "id": "directory-list-rejects-nonboolean-recursive",
+      "request": {
+        "operation": "directory.list",
+        "arguments": {
+          "path": "$root",
+          "recursive": "true"
+        }
+      },
+      "expect": {
+        "kind": "error",
+        "tokens": [
+          "recursive",
+          "boolean"
+        ],
+        "unchanged": [
+          "source.axiom"
+        ]
+      }
+    },
+    {
+      "id": "copy-rejects-outside-root",
+      "request": {
+        "operation": "document.copy",
+        "arguments": {
+          "path": "$root/source.axiom",
+          "destination": "$outside/escape.axiom",
+          "expectedRevision": "$sourceRevision"
+        }
+      },
+      "expect": {
+        "kind": "error",
+        "tokens": [
+          "configured workspace root"
+        ],
+        "unchanged": [
+          "source.axiom"
+        ],
+        "outsideAbsent": [
+          "escape.axiom"
+        ]
+      }
+    },
+    {
+      "id": "move-rejects-outside-root",
+      "request": {
+        "operation": "document.move",
+        "arguments": {
+          "path": "$root/source.axiom",
+          "destination": "$outside/escape.axiom",
+          "expectedRevision": "$sourceRevision"
+        }
+      },
+      "expect": {
+        "kind": "error",
+        "tokens": [
+          "configured workspace root"
+        ],
+        "unchanged": [
+          "source.axiom"
+        ],
+        "outsideAbsent": [
+          "escape.axiom"
+        ]
+      }
+    },
+    {
+      "id": "directory-create-rejects-outside-root",
+      "request": {
+        "operation": "directory.create",
+        "arguments": {
+          "path": "$outside/escape"
+        }
+      },
+      "expect": {
+        "kind": "error",
+        "tokens": [
+          "configured workspace root"
+        ],
+        "outsideAbsent": [
+          "escape"
+        ]
+      }
+    },
+    {
+      "id": "directory-list-rejects-outside-root",
+      "request": {
+        "operation": "directory.list",
+        "arguments": {
+          "path": "$outside"
+        }
+      },
+      "expect": {
+        "kind": "error",
+        "tokens": [
+          "configured workspace root"
+        ]
+      }
+    },
+    {
+      "id": "trash-rejects-stale-revision",
+      "request": {
+        "operation": "document.trash",
+        "arguments": {
+          "path": "$root/trash.axiom",
+          "expectedRevision": "00000000-0000-0000-0000-000000000000"
+        }
+      },
+      "expect": {
+        "kind": "trash-stale",
+        "key": "trash"
+      }
+    },
+    {
+      "id": "trash-uses-native-system-service",
+      "request": {
+        "operation": "document.trash",
+        "arguments": {
+          "path": "$root/trash.axiom",
+          "expectedRevision": "$trashRevision"
+        }
+      },
+      "expect": {
+        "kind": "trash",
+        "key": "trash"
+      }
+    },
+    {
+      "id": "move-requires-revision",
+      "request": {
+        "operation": "document.move",
+        "arguments": {
+          "path": "$root/source.axiom",
+          "destination": "$root/no-revision.axiom"
+        }
+      },
+      "expect": {
+        "kind": "error",
+        "tokens": [
+          "expectedrevision"
+        ],
+        "unchanged": [
+          "source.axiom"
+        ],
+        "absent": [
+          "no-revision.axiom"
+        ]
+      }
+    },
+    {
+      "id": "trash-requires-revision",
+      "request": {
+        "operation": "document.trash",
+        "arguments": {
+          "path": "$root/source.axiom"
+        }
+      },
+      "expect": {
+        "kind": "error",
+        "tokens": [
+          "expectedrevision"
+        ],
+        "unchanged": [
+          "source.axiom"
+        ]
+      }
+    },
+    {
+      "id": "copy-rejects-malformed-revision",
+      "request": {
+        "operation": "document.copy",
+        "arguments": {
+          "path": "$root/source.axiom",
+          "destination": "$root/bad-revision.axiom",
+          "expectedRevision": "not-a-uuid"
+        }
+      },
+      "expect": {
+        "kind": "error",
+        "tokens": [
+          "uuid"
+        ],
+        "unchanged": [
+          "source.axiom"
+        ],
+        "absent": [
+          "bad-revision.axiom"
+        ]
+      }
+    },
+    {
+      "id": "open-relocated-document",
+      "request": {
+        "operation": "document.open",
+        "arguments": {
+          "path": "$root/lessons.axiom/moved.axiom"
+        }
+      },
+      "expect": {
+        "kind": "open",
+        "key": "source"
+      }
+    },
+    {
+      "id": "open-byte-copy",
+      "request": {
+        "operation": "document.open",
+        "arguments": {
+          "path": "$root/without-precondition.axiom"
+        }
+      },
+      "expect": {
+        "kind": "open",
+        "key": "source"
+      }
+    },
+    {
+      "id": "open-protected-destination",
+      "request": {
+        "operation": "document.open",
+        "arguments": {
+          "path": "$root/protected.axiom"
+        }
+      },
+      "expect": {
+        "kind": "open",
+        "key": "protected"
+      }
+    },
+    {
+      "id": "open-unchanged-source",
+      "request": {
+        "operation": "document.open",
+        "arguments": {
+          "path": "$root/source.axiom"
+        }
+      },
+      "expect": {
+        "kind": "open",
+        "key": "source"
+      }
+    },
+    {
+      "id": "directory-list-rejects-regular-file-root",
+      "request": {
+        "operation": "directory.list",
+        "arguments": {
+          "path": "$root/source.axiom"
+        }
+      },
+      "expect": {
+        "kind": "error",
+        "tokens": [
+          "directory"
+        ],
+        "unchanged": [
+          "source.axiom"
+        ]
+      }
+    },
+    {
+      "id": "directory-create-requires-existing-parent",
+      "request": {
+        "operation": "directory.create",
+        "arguments": {
+          "path": "$root/missing-parent/child"
+        }
+      },
+      "expect": {
+        "kind": "error",
+        "tokens": [
+          "exist"
+        ],
+        "absent": [
+          "missing-parent"
+        ]
+      }
+    },
+    {
+      "id": "copy-rejects-directory-source",
+      "request": {
+        "operation": "document.copy",
+        "arguments": {
+          "path": "$root/lessons.axiom",
+          "destination": "$root/directory-copy.axiom"
+        }
+      },
+      "expect": {
+        "kind": "error",
+        "tokens": [
+          "regular file"
+        ],
+        "absent": [
+          "directory-copy.axiom"
+        ],
+        "directoriesRemain": [
+          "lessons.axiom"
+        ]
+      }
+    }
+  ]
+}

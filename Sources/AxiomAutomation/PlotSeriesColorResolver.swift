@@ -22,29 +22,35 @@ public struct ResolvedPlotSeriesColors: Codable, Sendable {
 /// nor a clipped sample changes the object index used by a color list.
 public enum PlotSeriesColorResolver {
     public static func resolve(series: PlotSeries<SpatialPrimitiveRenderResult>, style: BlockStyle, document: WorkspaceDocument,
-                               mathModules: [any MathFunctionModule] = []) throws -> ResolvedPlotSeriesColors {
-        try resolve(series: series, style: style, document: document, mathModules: mathModules,
+                               mathModules: [any MathFunctionModule] = [],
+                               preparedEngine: MathEngine? = nil) throws -> ResolvedPlotSeriesColors {
+        try resolve(series: series, style: style, document: document, mathModules: mathModules, preparedEngine: preparedEngine,
                     coordinates: { try PrimitivePlotLayout($0).coordinates })
     }
     public static func resolve(series: PlotSeries<Curve2D>, style: BlockStyle, document: WorkspaceDocument,
-                               mathModules: [any MathFunctionModule] = []) throws -> ResolvedPlotSeriesColors {
-        try resolve(series: series, style: style, document: document, mathModules: mathModules, coordinates: PlotColorResolver.coordinates)
+                               mathModules: [any MathFunctionModule] = [],
+                               preparedEngine: MathEngine? = nil) throws -> ResolvedPlotSeriesColors {
+        try resolve(series: series, style: style, document: document, mathModules: mathModules, preparedEngine: preparedEngine, coordinates: PlotColorResolver.coordinates)
     }
     public static func resolve(series: PlotSeries<Curve3D>, style: BlockStyle, document: WorkspaceDocument,
-                               mathModules: [any MathFunctionModule] = []) throws -> ResolvedPlotSeriesColors {
-        try resolve(series: series, style: style, document: document, mathModules: mathModules, coordinates: PlotColorResolver.coordinates)
+                               mathModules: [any MathFunctionModule] = [],
+                               preparedEngine: MathEngine? = nil) throws -> ResolvedPlotSeriesColors {
+        try resolve(series: series, style: style, document: document, mathModules: mathModules, preparedEngine: preparedEngine, coordinates: PlotColorResolver.coordinates)
     }
     public static func resolve(series: PlotSeries<Mesh3D>, style: BlockStyle, document: WorkspaceDocument,
-                               mathModules: [any MathFunctionModule] = []) throws -> ResolvedPlotSeriesColors {
-        try resolve(series: series, style: style, document: document, mathModules: mathModules, coordinates: PlotColorResolver.coordinates)
+                               mathModules: [any MathFunctionModule] = [],
+                               preparedEngine: MathEngine? = nil) throws -> ResolvedPlotSeriesColors {
+        try resolve(series: series, style: style, document: document, mathModules: mathModules, preparedEngine: preparedEngine, coordinates: PlotColorResolver.coordinates)
     }
     public static func resolve(series: PlotSeries<Region2D>, style: BlockStyle, document: WorkspaceDocument,
-                               mathModules: [any MathFunctionModule] = []) throws -> ResolvedPlotSeriesColors {
-        try resolve(series: series, style: style, document: document, mathModules: mathModules, coordinates: coordinates)
+                               mathModules: [any MathFunctionModule] = [],
+                               preparedEngine: MathEngine? = nil) throws -> ResolvedPlotSeriesColors {
+        try resolve(series: series, style: style, document: document, mathModules: mathModules, preparedEngine: preparedEngine, coordinates: coordinates)
     }
     public static func resolve(series: PlotSeries<SpatialRegion>, style: BlockStyle, document: WorkspaceDocument,
-                               mathModules: [any MathFunctionModule] = []) throws -> ResolvedPlotSeriesColors {
-        try resolve(series: series, style: style, document: document, mathModules: mathModules, coordinates: coordinates)
+                               mathModules: [any MathFunctionModule] = [],
+                               preparedEngine: MathEngine? = nil) throws -> ResolvedPlotSeriesColors {
+        try resolve(series: series, style: style, document: document, mathModules: mathModules, preparedEngine: preparedEngine, coordinates: coordinates)
     }
 
     public static func coordinates(for region: Region2D) throws -> [[String: Double]] {
@@ -73,7 +79,7 @@ public enum PlotSeriesColorResolver {
     }
 
     private static func resolve<G: Codable & Sendable>(series: PlotSeries<G>, style: BlockStyle,
-        document: WorkspaceDocument, mathModules: [any MathFunctionModule],
+        document: WorkspaceDocument, mathModules: [any MathFunctionModule], preparedEngine: MathEngine?,
         coordinates: (G) throws -> [[String: Double]]) throws -> ResolvedPlotSeriesColors {
         try Task.checkCancellation(); try series.validate()
         guard style.lineWidth.isFinite, style.lineWidth > 0, style.opacity.isFinite,
@@ -83,7 +89,7 @@ public enum PlotSeriesColorResolver {
         guard total <= 1_000_000 else { throw AutomationError.invalidArgument("A color family supports at most one million retained sample positions") }
         if (style.colorScope ?? .samples) == .samples {
             let all = try PlotColorResolver.resolve(style: style, document: document,
-                coordinates: positions.flatMap { $0 }, mathModules: mathModules)
+                coordinates: positions.flatMap { $0 }, mathModules: mathModules, preparedEngine: preparedEngine)
             var offset = 0
             let members = series.members.enumerated().map { index, member in
                 let count = positions[index].count
@@ -99,11 +105,11 @@ public enum PlotSeriesColorResolver {
         let source = (style.colorExpression ?? "").trimmingCharacters(in: .whitespacesAndNewlines)
         var palette: [MathColor] = [], opacities: [Double] = [], broadcast = false, evaluations = 0
         if source.isEmpty {
-            let fixed = try PlotColorResolver.resolve(style: style, document: document, coordinates: [[:]], mathModules: mathModules)
+            let fixed = try PlotColorResolver.resolve(style: style, document: document, coordinates: [[:]], mathModules: mathModules, preparedEngine: preparedEngine)
             palette = fixed.colors; opacities = fixed.opacities; broadcast = true
         } else {
             guard source.utf8.count <= 65_536 else { throw AutomationError.invalidArgument("Color formulas are limited to 65536 UTF-8 bytes") }
-            let engine = try WorkspaceEvaluator.makeEngine(document, mathModules: mathModules).0
+            let engine = try preparedEngine ?? WorkspaceEvaluator.makeEngine(document, mathModules: mathModules).0
             let value = try engine.evaluate(source); evaluations = 1
             if let color = value.colorValue { palette = [color]; broadcast = true }
             else if let list = value.listValue {
