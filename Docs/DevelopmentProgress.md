@@ -1,5 +1,15 @@
 # Axiom development continuation
 
+## Offline proof controls passed on the recorded source
+
+[Run 52931019167](https://github.com/airanluo-dot/Axiom/actions/runs/52931019167)
+executed all seven portable controls, including a real ephemeral local TCP
+exchange, on `3e9d3fa4b1d1d4956c9ef4dda7f7dae1a04b63cd`. Source syntax and
+358-row metadata checks passed. [Receipt and original log](Evidence/NativeOfflineControls-3e9d3fa.json)
+are saved. No Mac isolation or packaged product ran in this job; NATIVE-003
+remains not_run and pending acceptance. Next execute both original packaged
+suites under the calibrated policy in the next combined native run.
+
 ## Calibrated network-denied native verification
 
 Branch `codex/native-offline-20261231`, parent `8f1bf0e810a7b8a49cba20dcc3123cb4a40ad3c5`, Build 65.

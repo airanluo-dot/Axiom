@@ -6699,7 +6699,14 @@
       "implementation": "partial",
       "automatedVerification": "not_run",
       "acceptance": "pending",
-      "evidence": []
+      "evidence": [
+        {
+          "sourceCommit": "3e9d3fa4b1d1d4956c9ef4dda7f7dae1a04b63cd",
+          "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52931019167",
+          "record": "Docs/Evidence/NativeOfflineControls-3e9d3fa.json",
+          "scope": "Seven controls validate proof interpretation and one real local unconfined TCP exchange. They do not run macOS or establish native offline behavior."
+        }
+      ]
     },
     {
       "id": "NATIVE-004",

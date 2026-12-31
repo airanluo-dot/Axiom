@@ -80,3 +80,12 @@ network-denied commands and preserve their actual receipts.
 The development harness checks actual availability and behavior on the current
 runner; these references are not treated as proof that this particular Mac run
 executed successfully.
+
+## Recorded portable execution
+
+[Run 52931019167](https://github.com/airanluo-dot/Axiom/actions/runs/52931019167),
+source `3e9d3fa4b1d1d4956c9ef4dda7f7dae1a04b63cd`, passed all seven
+controls in 0.216 seconds. The original 358-row repository metadata check passed.
+[Receipt](Evidence/NativeOfflineControls-3e9d3fa.json) and
+[full original job log](Evidence/NativeOfflineControls-3e9d3fa.log) preserve the
+actual result. This was Ubuntu, not a Mac isolation or product check.
