@@ -1,0 +1,274 @@
+{
+  "schemaVersion": 1,
+  "sourceCommit": "632438bce975256b9b384708d597e38802d0c3c0",
+  "sourceFingerprint": "ae5e3cd6379b1e35a3af75b3e6a89b323835f02198c31b3a8113147bf770aad1",
+  "actualVersion": {
+    "build": "55",
+    "displayName": "Axiom 0.1.0 Beta 1",
+    "version": "0.1.0-beta.1"
+  },
+  "binarySHA256": {
+    "axiom": "89a467661aaa614e9e3883f238e89a47e3e087a740c48e87f854ba470298b144",
+    "axiom-mcp": "282ac360ec7a92d8cc20e72bef30c19001873c43942f38ab0be5ea68a96a91f8"
+  },
+  "harnessSHA256": "bf293d8fef9f303a277524b269db25a23bd92d8611c109ceb60ce084a2700554",
+  "startedAtUTC": "2026-12-31T02:45:42.809399+00:00",
+  "finishedAtUTC": "2026-12-31T02:45:45.103983+00:00",
+  "system": "Linux",
+  "architecture": "x86_64",
+  "status": "passed",
+  "inputMethod": "typed-unicode",
+  "sourceExpressions": [
+    "y=(x²−4)/2",
+    "y=x+2"
+  ],
+  "recognitionExecuted": false,
+  "nativeUIAcceptance": "not-run",
+  "physicalMacAcceptance": "not-run",
+  "archive": "Docs/Evidence/StudentWorkflow-Build55-Baseline.zip",
+  "archiveSHA256": "853572b38afe9f3b052ac13df637cf0020a9a7c26c03500678d8f7426a927b89",
+  "archiveBytes": 118019,
+  "commands": 43,
+  "scope": "Actual CLI/MCP input, shared automatic intersection analysis, exact sample checks, editable document persistence, fresh-process reopening and independent SVG geometry/hash checks. Each protocol creates a separate synthetic document and the other protocol reads that same file. Two individual graph SVG exports are checked; this does not establish the native combined graph UI.",
+  "workflows": [
+    {
+      "writer": "CLI",
+      "crossProtocolReader": "MCP",
+      "status": "passed",
+      "documentPath": "created-by-cli/student-intersections.axiom",
+      "documentSHA256": "9794b5c2df62b1fd5146c682c71ea5a78cc53bd15797e61a4a98cda39f292d85",
+      "intersections": [
+        {
+          "exactX": "-2",
+          "exactY": "0",
+          "isProven": true,
+          "kind": "intersection",
+          "locationIsApproximate": false,
+          "method": "Exact substitution into both original functions proves this intersection; the numeric coordinates are display projections.",
+          "x": -2,
+          "y": 0
+        },
+        {
+          "exactX": "4",
+          "exactY": "6",
+          "isProven": true,
+          "kind": "intersection",
+          "locationIsApproximate": false,
+          "method": "Exact substitution into both original functions proves this intersection; the numeric coordinates are display projections.",
+          "x": 4,
+          "y": 6
+        }
+      ],
+      "graphs": [
+        {
+          "source": "y=(x²−4)/2",
+          "sampleCheck": {
+            "pointCount": 65,
+            "segmentCount": 1,
+            "allSamplesMatchIndependentEquationExactly": true,
+            "geometrySHA256": "ddd3bb83faeda11402cf4724b51f1a0d431490d21c76d4b96db88f475772f059",
+            "evaluationCount": 257,
+            "warnings": [
+              "Finite adaptive samples cannot prove continuity or resolve all narrow features."
+            ]
+          },
+          "svgCheck": {
+            "bytes": 27923,
+            "sha256": "d34837f85cbf09b4ac4f4b61bc60f1a15ad4a5d3b1aaa25441a4faed0af711d8",
+            "polylineCount": 1,
+            "vertexCount": 1025,
+            "maximumInverseProjectionResidual": 8.881784197001252e-16,
+            "editableMathematicalSource": false
+          }
+        },
+        {
+          "source": "y=x+2",
+          "sampleCheck": {
+            "pointCount": 65,
+            "segmentCount": 1,
+            "allSamplesMatchIndependentEquationExactly": true,
+            "geometrySHA256": "537ec8edf9e8bb8f051c1bd4722783d66da218806095d4d05a7847b5de2c78a9",
+            "evaluationCount": 257,
+            "warnings": [
+              "Finite adaptive samples cannot prove continuity or resolve all narrow features."
+            ]
+          },
+          "svgCheck": {
+            "bytes": 22603,
+            "sha256": "0c4f415060f0eb88a729a78eb2653158e2bd1b8b4b090052eddb33a33eb555d2",
+            "polylineCount": 1,
+            "vertexCount": 1025,
+            "maximumInverseProjectionResidual": 1.7763568394002505e-15,
+            "editableMathematicalSource": false
+          }
+        }
+      ],
+      "sourceAndGraphSettingsPreserved": true,
+      "graphSamplesIdenticalAfterReopen": true,
+      "svgBytesIdenticalAfterReopen": true
+    },
+    {
+      "writer": "MCP",
+      "crossProtocolReader": "CLI",
+      "status": "passed",
+      "documentPath": "created-by-mcp/student-intersections.axiom",
+      "documentSHA256": "161cab629c032ac9a60d5d93a232fa82061d0c38caadfa74d78bc5862d4daccf",
+      "intersections": [
+        {
+          "exactX": "-2",
+          "exactY": "0",
+          "isProven": true,
+          "kind": "intersection",
+          "locationIsApproximate": false,
+          "method": "Exact substitution into both original functions proves this intersection; the numeric coordinates are display projections.",
+          "x": -2,
+          "y": 0
+        },
+        {
+          "exactX": "4",
+          "exactY": "6",
+          "isProven": true,
+          "kind": "intersection",
+          "locationIsApproximate": false,
+          "method": "Exact substitution into both original functions proves this intersection; the numeric coordinates are display projections.",
+          "x": 4,
+          "y": 6
+        }
+      ],
+      "graphs": [
+        {
+          "source": "y=(x²−4)/2",
+          "sampleCheck": {
+            "pointCount": 65,
+            "segmentCount": 1,
+            "allSamplesMatchIndependentEquationExactly": true,
+            "geometrySHA256": "ddd3bb83faeda11402cf4724b51f1a0d431490d21c76d4b96db88f475772f059",
+            "evaluationCount": 257,
+            "warnings": [
+              "Finite adaptive samples cannot prove continuity or resolve all narrow features."
+            ]
+          },
+          "svgCheck": {
+            "bytes": 27923,
+            "sha256": "d34837f85cbf09b4ac4f4b61bc60f1a15ad4a5d3b1aaa25441a4faed0af711d8",
+            "polylineCount": 1,
+            "vertexCount": 1025,
+            "maximumInverseProjectionResidual": 8.881784197001252e-16,
+            "editableMathematicalSource": false
+          }
+        },
+        {
+          "source": "y=x+2",
+          "sampleCheck": {
+            "pointCount": 65,
+            "segmentCount": 1,
+            "allSamplesMatchIndependentEquationExactly": true,
+            "geometrySHA256": "537ec8edf9e8bb8f051c1bd4722783d66da218806095d4d05a7847b5de2c78a9",
+            "evaluationCount": 257,
+            "warnings": [
+              "Finite adaptive samples cannot prove continuity or resolve all narrow features."
+            ]
+          },
+          "svgCheck": {
+            "bytes": 22603,
+            "sha256": "0c4f415060f0eb88a729a78eb2653158e2bd1b8b4b090052eddb33a33eb555d2",
+            "polylineCount": 1,
+            "vertexCount": 1025,
+            "maximumInverseProjectionResidual": 1.7763568394002505e-15,
+            "editableMathematicalSource": false
+          }
+        }
+      ],
+      "sourceAndGraphSettingsPreserved": true,
+      "graphSamplesIdenticalAfterReopen": true,
+      "svgBytesIdenticalAfterReopen": true
+    }
+  ],
+  "archiveMembers": [
+    {
+      "path": "Results.json",
+      "bytes": 349614,
+      "sha256": "d52c10024577f5ccc2dc3124b4949e156bd152be0f6003637725a1b33ddd1e3d"
+    },
+    {
+      "path": "created-by-cli/before-reopen-graph-1.svg",
+      "bytes": 27923,
+      "sha256": "d34837f85cbf09b4ac4f4b61bc60f1a15ad4a5d3b1aaa25441a4faed0af711d8"
+    },
+    {
+      "path": "created-by-cli/before-reopen-graph-2.svg",
+      "bytes": 22603,
+      "sha256": "0c4f415060f0eb88a729a78eb2653158e2bd1b8b4b090052eddb33a33eb555d2"
+    },
+    {
+      "path": "created-by-cli/cross-protocol-reopen-graph-1.svg",
+      "bytes": 27923,
+      "sha256": "d34837f85cbf09b4ac4f4b61bc60f1a15ad4a5d3b1aaa25441a4faed0af711d8"
+    },
+    {
+      "path": "created-by-cli/cross-protocol-reopen-graph-2.svg",
+      "bytes": 22603,
+      "sha256": "0c4f415060f0eb88a729a78eb2653158e2bd1b8b4b090052eddb33a33eb555d2"
+    },
+    {
+      "path": "created-by-cli/fresh-writer-reopen-graph-1.svg",
+      "bytes": 27923,
+      "sha256": "d34837f85cbf09b4ac4f4b61bc60f1a15ad4a5d3b1aaa25441a4faed0af711d8"
+    },
+    {
+      "path": "created-by-cli/fresh-writer-reopen-graph-2.svg",
+      "bytes": 22603,
+      "sha256": "0c4f415060f0eb88a729a78eb2653158e2bd1b8b4b090052eddb33a33eb555d2"
+    },
+    {
+      "path": "created-by-cli/student-intersections.axiom",
+      "bytes": 1035,
+      "sha256": "9794b5c2df62b1fd5146c682c71ea5a78cc53bd15797e61a4a98cda39f292d85"
+    },
+    {
+      "path": "created-by-cli/student-intersections.axiom.lock",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "created-by-mcp/before-reopen-graph-1.svg",
+      "bytes": 27923,
+      "sha256": "d34837f85cbf09b4ac4f4b61bc60f1a15ad4a5d3b1aaa25441a4faed0af711d8"
+    },
+    {
+      "path": "created-by-mcp/before-reopen-graph-2.svg",
+      "bytes": 22603,
+      "sha256": "0c4f415060f0eb88a729a78eb2653158e2bd1b8b4b090052eddb33a33eb555d2"
+    },
+    {
+      "path": "created-by-mcp/cross-protocol-reopen-graph-1.svg",
+      "bytes": 27923,
+      "sha256": "d34837f85cbf09b4ac4f4b61bc60f1a15ad4a5d3b1aaa25441a4faed0af711d8"
+    },
+    {
+      "path": "created-by-mcp/cross-protocol-reopen-graph-2.svg",
+      "bytes": 22603,
+      "sha256": "0c4f415060f0eb88a729a78eb2653158e2bd1b8b4b090052eddb33a33eb555d2"
+    },
+    {
+      "path": "created-by-mcp/fresh-writer-reopen-graph-1.svg",
+      "bytes": 27923,
+      "sha256": "d34837f85cbf09b4ac4f4b61bc60f1a15ad4a5d3b1aaa25441a4faed0af711d8"
+    },
+    {
+      "path": "created-by-mcp/fresh-writer-reopen-graph-2.svg",
+      "bytes": 22603,
+      "sha256": "0c4f415060f0eb88a729a78eb2653158e2bd1b8b4b090052eddb33a33eb555d2"
+    },
+    {
+      "path": "created-by-mcp/student-intersections.axiom",
+      "bytes": 1035,
+      "sha256": "161cab629c032ac9a60d5d93a232fa82061d0c38caadfa74d78bc5862d4daccf"
+    },
+    {
+      "path": "created-by-mcp/student-intersections.axiom.lock",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ]
+}
