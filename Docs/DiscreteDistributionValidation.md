@@ -64,11 +64,19 @@ note while a finite standard deviation is still returned.
 
 Nineteen new XCTest methods cover numerical boundaries, raw model round trips,
 source lists, broadcast queries, actual structured sampling and document
-save/reopen seed behavior. Those tests and the implementation are pending their
-first focused CI run at this source checkpoint.
+save/reopen seed behavior. The first implementation run at
+`0c9f5cf263127e4810678f19b0789068f7fcd2da` executed all nineteen additions
+within 46 selected XCTest methods successfully. In
+[that run](https://github.com/airanluo-dot/Axiom/actions/runs/52920970450),
+the original 46 CLI/MCP reference cases also all passed. The workflow remained
+failed: four newly added batch sampling fixtures incorrectly used
+`arguments.operations` instead of the existing public `arguments.requests`
+field and were rejected before sampling. The subsequent fixture correction
+changes only those four request keys, retaining every mathematical expectation
+and all original 46 case objects. Its actual result is pending a separate run.
 
 ## Execution and acceptance status
 
-The root environment remains offline. No local command or native macOS build was run. The original Linux baseline above was executed by its linked CI; implementation XCTest and updated helper results must be recorded separately after execution. The dedicated push workflow uses the repository's existing pinned checkout/cache/artifact actions, Swift 6.2 Ubuntu container, locked arithmetic check, and SwiftMath verification. It builds the real helpers before executing the fixed references. A baseline mismatch must make that workflow fail while retaining its receipt; it must not be relabeled as a passing product test.
+The root environment remains offline. No local command or native macOS build was run. The original Linux baseline above was executed by its linked CI; the first implementation run above has separate recorded results. The corrected sampling fixtures still require their own actual helper run. The dedicated push workflow uses the repository's existing pinned checkout/cache/artifact actions, Swift 6.2 Ubuntu container, locked arithmetic check, and SwiftMath verification. It builds the real helpers before executing the fixed references. A baseline mismatch must make that workflow fail while retaining its receipt; it must not be relabeled as a passing product test.
 
 All original 358 requirement identities and final acceptance remain pending. DIST-008 remains subject to real validation; this checkpoint changes no coverage or release status.
