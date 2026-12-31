@@ -45,4 +45,22 @@ The corrected baseline also retains three focused XCTest methods and two additio
 - Actual CLI/MCP each passed 1/12 new requests. The ordinary combined similarity passed; all 11 range/cancellation requests failed their original expectations. This is actual product execution, not arithmetic-only inference.
 - Controls: each helper passed the unchanged 152 planar, 29 conic and 22 linear requests; both passed 24 arc cases plus 14 total returned-document checks. All six Fraction-reference controls passed.
 - Permanent raw log, source identity, test XML, all new requests/responses and summary are in `Docs/Evidence/ConicTransform-Before/`. The raw job log retains complete control outputs. The original artifact ID is 18320606864 with SHA256 `f1d700bbc500fd28e3d46ff9af7485230c3f440c5b8a826de58c47c6d943d1cc`.
-- The 14-request/14-method boundary baseline at `dfa86c9b3429823a52f13ec23041a1802748d2c2` is a separate pending result; no product source has changed yet.
+- The 14-request/14-method boundary baseline at `dfa86c9b3429823a52f13ec23041a1802748d2c2` subsequently ran on the same unchanged product Sources tree; its actual result follows.
+
+## Actual complete boundary baseline
+
+- Commit `dfa86c9b3429823a52f13ec23041a1802748d2c2`; run [52942064531](https://github.com/airanluo-dot/Axiom/actions/runs/52942064531), job 163910910727, overall failure.
+- 159 selected XCTest methods executed; 11 new conic methods failed. In addition to the original nine failures, the direct existing canonical GMP projection rejected the exactly representable greatest-finite/minimum-subnormal ratio, and the largest representable power-of-two transform lost its quadratic part.
+- Actual CLI/MCP each passed 1/14 fixed requests. All eight test-only Fraction controls passed. The unchanged 152 planar, 29 conic and 22 linear requests and 24 arc/14 returned-document checks passed again.
+- This run explicitly restored the matching native cache. Locked dependency and SwiftMath checks still executed and passed.
+- `Docs/Evidence/ConicTransform-BoundaryBefore/` retains the raw job log, original test XML, source identity, complete 14 request/response records and summary. Artifact 18321000303 has SHA256 `b3feca1f656c77be6c3d8996b05fbcc5ae3779014dbb7a29bb91048e92ece3f4`.
+
+## Implemented repair, awaiting its own execution
+
+Only two product files change. `GeometryDocument.swift` now represents native binary64 inputs as their exact dyadic Rational values, reuses `RationalConicPolynomial` for the source and the existing `MathMatrix.invertedExactly()` / exact multiplication kernel for the full homogeneous quadratic image. Finite cancellation occurs before MPFR binary64 projection. Ordinary finite coefficient scale and approximate result types remain; a necessary homogeneous rescale uses the existing ratio-preserving polynomial projection. A ratio beyond greatest-finite/minimum-subnormal range raises an explicit conic binary64 resource error rather than producing a zero coefficient.
+
+`RationalConicPolynomial.swift` retains its integer-content reduction, exact-ratio equality check and original diagnostic. Decimal digit count now supplies only an initial shift estimate; exact GMP comparisons against the greatest finite binary64 integer determine the smallest sufficient power-of-two denominator. This prevents an unnecessarily large shift from erasing a representable smallest coefficient.
+
+No original request, expectation, tolerance, arc behavior, version field or original coverage row was changed. Primitives and Spatial source files remain untouched. The unchanged focused workflow will run this implementation; the baseline failures above are not results for the repaired source. Native/macOS and complete feature acceptance remain pending.
+
+Aggregate reference entry for root integration: `python3 script/test_conic_transform_reference.py` (14 fixed requests per actual helper). The separate `--self-test` command exercises 8 independent Fraction controls and does not count as product execution.

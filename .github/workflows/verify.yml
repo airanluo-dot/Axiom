@@ -92,6 +92,7 @@ jobs:
           python3 script/check_repository.py
           python3 script/test_coverage_gate.py
           python3 script/test_installed_docs.py
+          python3 script/test_conic_transform_reference.py --self-test
           python3 script/test_release_history.py
           python3 script/test_tone_reference_checker.py
           python3 script/check_native_raster_xunit.py --self-test
@@ -131,6 +132,7 @@ jobs:
             artifacts/normal-interval/ReferenceResults.json
             artifacts/inference/
             artifacts/descriptive/ReferenceResults.json
+            artifacts/conic-transform/
             artifacts/offline-library/ReferenceResults.json
             artifacts/statistical-plot-fences/
             artifacts/natural-precision/ReferenceResults.json
@@ -426,6 +428,7 @@ jobs:
             artifacts/normal-interval/ReferenceResults.json
             artifacts/inference/
             artifacts/descriptive/ReferenceResults.json
+            artifacts/conic-transform/
             artifacts/offline-library/ReferenceResults.json
             artifacts/statistical-plot-fences/
             artifacts/natural-precision/ReferenceResults.json

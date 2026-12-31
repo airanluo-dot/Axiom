@@ -3900,6 +3900,12 @@
           "sourceFingerprint": "3e09c2d85e69d4a36fc15ea0ebc4d5c8f278d3c78b1197a380520e2bdabf3e24",
           "record": "Docs/Evidence/Cloud-CenteredConics.json",
           "scope": "A centered rank-one conic intersecting a circle or arc retains both independent radicals until ordering and arc membership are known. Both real helpers passed 45/45 fixed cases, up from 15/45. Both passed a separate 600-request grid including 53 required collision diagnostics. All 76 targeted XCTest methods, 25 factored and 29 earlier conic references, 24 arc cases, 14 document checks and 21 exact-geometry checks passed."
+        },
+        {
+          "build": 66,
+          "sourceFingerprint": "049ecc7a2a9c0714b28ee5563f63731068d7d05890783a38574c88c34b9cdd14",
+          "record": "Docs/Evidence/Cloud-ConicRange66.json",
+          "scope": "Exact dyadic homogeneous transformation and diagnostic when finite coefficient ratios cannot be retained."
         }
       ]
     },
@@ -4106,6 +4112,12 @@
           "sourceFingerprint": "c93711d82c51389e2012fd18bf3f13cc93e865b46bd7c96b218e5cadb44d8f52",
           "record": "Docs/Evidence/Cloud-LinearRange65.json",
           "scope": "Both original stored coordinates and explicit exact source are checked separately through arc intersections and glider endpoints."
+        },
+        {
+          "build": 66,
+          "sourceFingerprint": "049ecc7a2a9c0714b28ee5563f63731068d7d05890783a38574c88c34b9cdd14",
+          "record": "Docs/Evidence/Cloud-ConicRange66.json",
+          "scope": "Shared arc controls retained after integration. No native drawing acceptance inferred."
         }
       ]
     },
@@ -4609,6 +4621,12 @@
           "sourceFingerprint": "abdebbd7f4c7f77478c0f2aa44bece963ccf487dbcb9c8c01d8a58ccbb573082",
           "record": "Docs/Evidence/Cloud-GeometryMeasurements.json",
           "scope": "5 fixed planar reference cases through CLI and MCP. See each analytic basis and raw responses in the named fixture and archive."
+        },
+        {
+          "build": 66,
+          "sourceFingerprint": "049ecc7a2a9c0714b28ee5563f63731068d7d05890783a38574c88c34b9cdd14",
+          "record": "Docs/Evidence/Cloud-ConicRange66.json",
+          "scope": "Extreme positive and negative scales, range bounds, translation cancellation and graph round trips."
         }
       ]
     },
@@ -9224,10 +9242,10 @@
     "build": 66,
     "branch": "codex/cloud-computation-20261231",
     "restoredCommit": "1d0745ae81c70933db1561661dfa92bdc8ed5745",
-    "implementationParent": "d9f98b4bf2f30c69dacb695775a1e6b414c73c04",
+    "implementationParent": "48c336e341c3c84c5d2e20cc7b62a738dce23aa5",
     "continuation": "Docs/DevelopmentProgress.md",
     "verificationRecord": "Docs/Build66Integration.json",
-    "validation": "The Help menu opens a native searchable guide with grouped topics, local links, literal source blocks and independent editable copies of both example documents. A copy receives a new document and revision identity, keeps internal block references and refuses an existing destination. Linux executed 32 XCTest methods, 8 Swift Testing methods, nine installer controls and 11 live operations per helper.",
+    "validation": "The unchanged product lost finite conic coefficients in 11 of 14 focused methods and passed only 1/14 real requests per adapter. Integrated 0e11b50 with its exact homogeneous matrix products and bounded coefficient projection. All 159 selected XCTest methods passed. CLI and MCP each passed 14 transform, 29 conic precision, 25 factored conic, 22 linear, 152 planar and 24 arc checks plus 14 arc document readbacks. Eight Fraction controls check the independent verifier only.",
     "ciStatus": "This local source has no Mac or physical acceptance yet. Read the latest source-specific links in Docs/DevelopmentProgress.md.",
     "sourceIdentity": "Actual sourceCommit and sourceFingerprint are recorded by the executing CI tools; neither is invented before the integration commit.",
     "releaseStatus": "Blocked; all 358 original requirements remain pending final acceptance.",
@@ -9352,8 +9370,8 @@
       "geometryHistoricalRun": "https://github.com/airanluo-dot/Axiom/actions/runs/52938364155",
       "autosaveControlResults": "Docs/Evidence/Cloud-AutosaveControls65.json"
     },
-    "sourceFingerprint": "3a62487ef5755d0b3b35d71178aa90b3bc2b60c24180d17b106ca21ab4057998",
-    "moduleReferenceResults": "Docs/Evidence/Cloud-GuideReader66.json",
+    "sourceFingerprint": "049ecc7a2a9c0714b28ee5563f63731068d7d05890783a38574c88c34b9cdd14",
+    "moduleReferenceResults": "Docs/Evidence/Cloud-ConicRange66.json",
     "previousCI": "https://github.com/airanluo-dot/Axiom/actions/runs/52936835735",
     "previousCIResults": "Docs/Evidence/Cloud-Student-92d1709.zip"
   }

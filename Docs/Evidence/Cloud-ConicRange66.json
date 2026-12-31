@@ -1,0 +1,122 @@
+{
+  "schemaVersion": 1,
+  "recordedUTC": "2026-12-31T09:55:41.156105+00:00",
+  "version": {
+    "major": 0,
+    "minor": 1,
+    "patch": 0,
+    "prerelease": [
+      "beta",
+      "1"
+    ],
+    "build": 66,
+    "product": "Axiom",
+    "marketing": "0.1.0",
+    "semver": "0.1.0-beta.1",
+    "tag": "v0.1.0-beta.1",
+    "title": "Axiom 0.1.0 Beta 1",
+    "channel": "beta"
+  },
+  "branch": "codex/cloud-computation-20261231",
+  "parentCommit": "48c336e341c3c84c5d2e20cc7b62a738dce23aa5",
+  "sourceFingerprint": "049ecc7a2a9c0714b28ee5563f63731068d7d05890783a38574c88c34b9cdd14",
+  "platform": "Linux x86_64",
+  "swift": "Swift version 6.2 (swift-6.2-RELEASE)\nTarget: x86_64-unknown-linux-gnu",
+  "commands": [
+    "swift test --parallel --filter 'ConicTransformRangeTests|GeometryTests|ArcIntersectionTests|ConicIntersectionTests|ConicPredicateTests|FactoredConicIntersectionTests|ArcGeometryOperationTests|ConicPrecisionOperationTests|GeometryBinary64BridgeTests' --xunit-output artifacts/conicRange66.xml",
+    "swift build --product axiom",
+    "swift build --product axiom-mcp",
+    "python3 script/test_conic_transform_reference.py --self-test",
+    "python3 script/test_conic_transform_reference.py",
+    "python3 script/test_conic_precision_reference.py",
+    "python3 script/test_geometry_linear_projection_reference.py",
+    "python3 script/test_planar_geometry_reference.py",
+    "python3 script/test_arc_intersections_reference.py",
+    "python3 script/test_factored_conic_reference.py"
+  ],
+  "summary": "The unchanged product lost finite conic coefficients in 11 of 14 focused methods and passed only 1/14 real requests per adapter. Integrated 0e11b50 with its exact homogeneous matrix products and bounded coefficient projection. All 159 selected XCTest methods passed. CLI and MCP each passed 14 transform, 29 conic precision, 25 factored conic, 22 linear, 152 planar and 24 arc checks plus 14 arc document readbacks. Eight Fraction controls check the independent verifier only.",
+  "details": {
+    "beforeProductHead": "fb3871ec388137ec46fe5ef7e9f111a40042d5de",
+    "incoming": "0e11b50cfde03146a749c96ba341c1600ec218be",
+    "scope": "Separate raw Linux baseline in this worktree and original external diagnostics in ConicTransform-BoundaryBefore. Native drawing not executed."
+  },
+  "nativeUIExecuted": false,
+  "releaseAcceptance": "pending",
+  "requirements": {
+    "GEO-006": "Exact dyadic homogeneous transformation and diagnostic when finite coefficient ratios cannot be retained.",
+    "GEO-032": "Extreme positive and negative scales, range bounds, translation cancellation and graph round trips.",
+    "GEO-013": "Shared arc controls retained after integration. No native drawing acceptance inferred."
+  },
+  "files": [
+    {
+      "path": "logs/conic66-before.log",
+      "bytes": 13994,
+      "sha256": "698458ecd2cb22f638c008ea5ca0772efb06d953f961a3cce010119afa8fa2eb"
+    },
+    {
+      "path": "logs/conic66-before.xml.orig",
+      "bytes": 2838,
+      "sha256": "aca11604cc73aef5f60c29ec4eb6dc1a3af57c1d686f6616834f78576a43f7e8"
+    },
+    {
+      "path": "logs/conic66-before.json",
+      "bytes": 51929,
+      "sha256": "8cf6469fa555797a4e68fb3fe96e99b3310b1ece68db635d788c5756a26c3525"
+    },
+    {
+      "path": "logs/conic66-before-protocol.log",
+      "bytes": 93,
+      "sha256": "3f49cf4158170d4106948ab470df117e1cc6f890a8aa190447c22a1dfba479da"
+    },
+    {
+      "path": "logs/conicRange66-first.log",
+      "bytes": 25167,
+      "sha256": "e13ffc9b53550a3ccc8a7b4351b56f35e5648f16d299eb5e0d6bf1145f1d1e7d"
+    },
+    {
+      "path": "artifacts/conicRange66.xml",
+      "bytes": 26312,
+      "sha256": "7c2a56eed5d9414434ef5e2ccfe07458b1126df8d6abb68900001ec7ab7baaff"
+    },
+    {
+      "path": "artifacts/conic-transform/ReferenceControls.json",
+      "bytes": 186,
+      "sha256": "8d888a808f44846007cae9e363f8b68c7edf3a5065fde026e20d6be50f0f7b44"
+    },
+    {
+      "path": "artifacts/conic-transform/ReferenceResults.json",
+      "bytes": 85876,
+      "sha256": "26c8c89ccf36413c07252858b89b2a44be7de103bfafb8d6d731bab05f68268a"
+    },
+    {
+      "path": "artifacts/conic-precision/ReferenceResults.json",
+      "bytes": 154024,
+      "sha256": "f16db208719c90237ff4af7365f0725388e4cd27a2b419e4a2823e64ba19617d"
+    },
+    {
+      "path": "artifacts/planar-geometry/ReferenceResults.json",
+      "bytes": 623574,
+      "sha256": "4cfa72825a7745da77beadfa9039d7a34a669393d65552bcd06b2fa9293d3f06"
+    },
+    {
+      "path": "artifacts/geometry-measurement/LinearReferenceResults.json",
+      "bytes": 149990,
+      "sha256": "9c08a19737709e857e40129fb34256730633be07968dba50ea7d247ba0ce4009"
+    },
+    {
+      "path": "artifacts/arc-intersections/ReferenceResults.json",
+      "bytes": 309058,
+      "sha256": "276c8538c549795c25ca74d956aa7c45800d5e9ef89ac7f9c67d40299010a7a8"
+    },
+    {
+      "path": "artifacts/factored-conic-intersections/ReferenceResults.json",
+      "bytes": 206842,
+      "sha256": "4763db13164e21a6078a96f4a8935ecca874aefa9f5eb319590d3b4a62a05482"
+    }
+  ],
+  "archive": {
+    "path": "Docs/Evidence/Cloud-ConicRange66.zip",
+    "sha256": "b7b147de7e18c2b046ca7e5a6e99adf5ad5fb87dedc6cb71e4d6fedb28fba85b",
+    "bytes": 109824
+  }
+}

@@ -74,6 +74,7 @@ SUITES = (
     'test_format_roundtrip_reference.py',
     'test_tone_reference.py',
     'test_natural_precision_reference.py',
+    'test_conic_transform_reference.py',
     'test_student_workflow.py',
 )
 

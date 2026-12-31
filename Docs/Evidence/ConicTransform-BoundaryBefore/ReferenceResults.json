@@ -1,0 +1,1263 @@
+{
+  "schemaVersion": 1,
+  "startedAt": "2026-12-31T09:48:06.591822+00:00",
+  "sourceCommit": "dfa86c9b3429823a52f13ec23041a1802748d2c2",
+  "sourceFingerprint": "7a543a8a38ac1b34e9849fe6d4c5cdca434c5b1c2ada48da46b4213902d2c8ff",
+  "worktreeChanges": [],
+  "system": "Linux",
+  "architecture": "x86_64",
+  "baselineOnly": false,
+  "swiftWasRun": false,
+  "fixture": "Docs/ValidationCases/ConicTransformRange.json",
+  "entryPointSHA256": "d15100b53b68522d50caf7fd99f92843b523014862ac0c42efcce5e0f5c2aa17",
+  "fixtureSHA256": "cbfd945be73c94ee41c66d3bce0c7917520f808b395359e942ea6e382cab248e",
+  "scriptSHA256": "388437fafbf26e068e2a4e22a5b91fb093792fe0b4795053e3ab1969b36ceee9",
+  "caseCount": 14,
+  "binarySHA256": {
+    "axiom": "27be9ace968848bddc3e841381fda921751ddac0ee0c758342519c22c291e647",
+    "axiom-mcp": "3e88c169c0de75f75c28856a5174673211195ce2b55ca4c269a9c88c8a1912a0"
+  },
+  "adjacentResourceSHA256": {
+    "Axiom_AxiomDocument.resources/function-plugin.schema.json": "a72a2b298e8de0329c8be5a479232ad7c3ddf2e5e159c4a00813c6562c0d9b32",
+    "Axiom_AxiomDocument.resources/geometry.schema.json": "c2cf45e02d93dfedb2e75f195f3920d266a1c790f08ca8fc411d00fa0d5f6637",
+    "Axiom_AxiomDocument.resources/plot-series.schema.json": "5040c8f84a85dd6364a9231196b16bd4b7f4ae5d0926d39718cf5d80e0d3da0e",
+    "Axiom_AxiomDocument.resources/strokes.schema.json": "cea241c32454bcd975734b93ce1d9ecf42466382c6016609e05a3e881e21183f",
+    "Axiom_AxiomDocument.resources/workspace.schema.json": "0d081bb1ff3485c8fb3bf0e1c4a66ea18067a9e0a24504a2c6e85f8112d7f73d",
+    "Axiom_AxiomVersion.resources/Version.json": "33cb96cd353a100ab870cea335e33f34e1e0cd910731a5473dda8f2801d5ce5d"
+  },
+  "transcripts": {
+    "version": {
+      "command": [
+        "/__w/Axiom/Axiom/.build/x86_64-unknown-linux-gnu/debug/axiom",
+        "--version"
+      ],
+      "stdin": null,
+      "startedAt": "2026-12-31T09:48:06.726171+00:00",
+      "exitCode": 0,
+      "stdout": "{\"build\":\"65\",\"displayName\":\"Axiom 0.1.0 Beta 1\",\"version\":\"0.1.0-beta.1\"}\n",
+      "stderr": "",
+      "finishedAt": "2026-12-31T09:48:06.736772+00:00",
+      "elapsedMilliseconds": 10.597006000011788
+    },
+    "CLI": {
+      "command": [
+        "/__w/Axiom/Axiom/.build/x86_64-unknown-linux-gnu/debug/axiom",
+        "serve"
+      ],
+      "stdin": "{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"dilate(ellipse((0,0),1,2),(0,0),2^520)\", \"angleMode\": \"radians\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"dilate(ellipse((0,0),1,2),(0,0),-2^520)\", \"angleMode\": \"radians\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"dilate(ellipse((0,0),1,2),(0,0),2^(-520))\", \"angleMode\": \"radians\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"dilate(ellipse((0,0),1,2),(0,0),2^(-540))\", \"angleMode\": \"radians\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"dilate(ellipse((0,0),1,2),(0,0),2^1023)\", \"angleMode\": \"radians\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"translate(ellipse((0,0),2^520,2^521),(0,0))\", \"angleMode\": \"radians\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"translate(ellipse((2^520,0),1,2),(-2^520,0))\", \"angleMode\": \"radians\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"dilate(hyperbola((0,0),1,2),(0,0),2^520)\", \"angleMode\": \"radians\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"dilate(parabola((0,0),1),(0,0),2^520)\", \"angleMode\": \"radians\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"dilate(conic(1,0,1/4,0,0,-1),(0,0),2^520)\", \"angleMode\": \"radians\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"translate(rotate(dilate(ellipse((0,0),1,2),(0,0),2),(0,0),90),(3,4))\", \"angleMode\": \"degrees\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"dilate(conic(2^(-1074),0,1,0,0,-1),(0,0),2^1023)\", \"angleMode\": \"radians\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"dilate(conic(2^(-51),0,1,0,0,-1),(0,0),2^1023)\", \"angleMode\": \"radians\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"dilate(conic(2^(-52),0,1,0,0,-1),(0,0),2^1023)\", \"angleMode\": \"radians\"}}\n",
+      "startedAt": "2026-12-31T09:48:06.737137+00:00",
+      "exitCode": 0,
+      "stdout": "{\"error\":{\"code\":\"domain_error\",\"message\":\"A conic requires at least one nonzero quadratic coefficient\"},\"ok\":false}\n{\"error\":{\"code\":\"domain_error\",\"message\":\"A conic requires at least one nonzero quadratic coefficient\"},\"ok\":false}\n{\"error\":{\"code\":\"unsupported_operation\",\"message\":\"A nonzero matrix result is outside the representable binary64 range\"},\"ok\":false}\n{\"error\":{\"code\":\"operation_error\",\"message\":\"Matrix entries must be finite.\"},\"ok\":false}\n{\"error\":{\"code\":\"domain_error\",\"message\":\"A conic requires at least one nonzero quadratic coefficient\"},\"ok\":false}\n{\"error\":{\"code\":\"domain_error\",\"message\":\"A conic requires at least one nonzero quadratic coefficient\"},\"ok\":false}\n{\"error\":{\"code\":\"operation_error\",\"message\":\"Matrix entries must be finite.\"},\"ok\":false}\n{\"error\":{\"code\":\"domain_error\",\"message\":\"A conic requires at least one nonzero quadratic coefficient\"},\"ok\":false}\n{\"error\":{\"code\":\"domain_error\",\"message\":\"A conic requires at least one nonzero quadratic coefficient\"},\"ok\":false}\n{\"error\":{\"code\":\"domain_error\",\"message\":\"A conic requires at least one nonzero quadratic coefficient\"},\"ok\":false}\n{\"ok\":true,\"result\":{\"exact\":false,\"text\":\"conic(0.0625, 0.0, 0.25, -0.375, -2.0, 3.5625)\",\"value\":{\"geometry\":{\"_0\":{\"kind\":\"conic\",\"parameters\":[{\"real\":{\"_0\":0.0625}},{\"real\":{\"_0\":0}},{\"real\":{\"_0\":0.25}},{\"real\":{\"_0\":-0.375}},{\"real\":{\"_0\":-2}},{\"real\":{\"_0\":3.5625}}],\"points\":[],\"turns\":0}}}}}\n{\"error\":{\"code\":\"domain_error\",\"message\":\"A conic requires at least one nonzero quadratic coefficient\"},\"ok\":false}\n{\"error\":{\"code\":\"domain_error\",\"message\":\"A conic requires at least one nonzero quadratic coefficient\"},\"ok\":false}\n{\"error\":{\"code\":\"domain_error\",\"message\":\"A conic requires at least one nonzero quadratic coefficient\"},\"ok\":false}\n",
+      "stderr": "",
+      "finishedAt": "2026-12-31T09:48:06.774736+00:00",
+      "elapsedMilliseconds": 37.613758000020425
+    },
+    "MCP": {
+      "command": [
+        "/__w/Axiom/Axiom/.build/x86_64-unknown-linux-gnu/debug/axiom-mcp"
+      ],
+      "stdin": "{\"jsonrpc\": \"2.0\", \"id\": \"initialize\", \"method\": \"initialize\", \"params\": {\"protocolVersion\": \"2025-11-25\", \"capabilities\": {}, \"clientInfo\": {\"name\": \"axiom-factor-reference\", \"version\": \"1\"}}}\n{\"jsonrpc\": \"2.0\", \"method\": \"notifications/initialized\"}\n{\"jsonrpc\": \"2.0\", \"id\": \"original-large-dilation\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"dilate(ellipse((0,0),1,2),(0,0),2^520)\", \"angleMode\": \"radians\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"negative-large-dilation\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"dilate(ellipse((0,0),1,2),(0,0),-2^520)\", \"angleMode\": \"radians\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"subnormal-determinant\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"dilate(ellipse((0,0),1,2),(0,0),2^(-520))\", \"angleMode\": \"radians\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"underflowing-determinant\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"dilate(ellipse((0,0),1,2),(0,0),2^(-540))\", \"angleMode\": \"radians\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"wide-representable-homogeneous-range\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"dilate(ellipse((0,0),1,2),(0,0),2^1023)\", \"angleMode\": \"radians\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"large-source-identity\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"translate(ellipse((0,0),2^520,2^521),(0,0))\", \"angleMode\": \"radians\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"translated-large-center-cancellation\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"translate(ellipse((2^520,0),1,2),(-2^520,0))\", \"angleMode\": \"radians\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"large-hyperbola-dilation\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"dilate(hyperbola((0,0),1,2),(0,0),2^520)\", \"angleMode\": \"radians\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"large-parabola-dilation\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"dilate(parabola((0,0),1),(0,0),2^520)\", \"angleMode\": \"radians\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"large-general-quadratic-dilation\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"dilate(conic(1,0,1/4,0,0,-1),(0,0),2^520)\", \"angleMode\": \"radians\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"ordinary-combined-similarity-control\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"translate(rotate(dilate(ellipse((0,0),1,2),(0,0),2),(0,0),90),(3,4))\", \"angleMode\": \"degrees\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"unrepresentable-coefficient-ratios\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"dilate(conic(2^(-1074),0,1,0,0,-1),(0,0),2^1023)\", \"angleMode\": \"radians\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"full-power-range-dilation\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"dilate(conic(2^(-51),0,1,0,0,-1),(0,0),2^1023)\", \"angleMode\": \"radians\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"beyond-full-power-range\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"dilate(conic(2^(-52),0,1,0,0,-1),(0,0),2^1023)\", \"angleMode\": \"radians\"}}}\n",
+      "startedAt": "2026-12-31T09:48:06.774929+00:00",
+      "exitCode": 0,
+      "stdout": "{\"id\":\"initialize\",\"jsonrpc\":\"2.0\",\"result\":{\"capabilities\":{\"tools\":{\"listChanged\":false}},\"instructions\":\"Offline math and editable documents through Axiom's shared engine. Inspect convergence, residuals, domains and diagnostics. Rendered images are not editable documents. Existing file saves require revision preconditions. Recognition results require review before calculation.\",\"protocolVersion\":\"2025-11-25\",\"serverInfo\":{\"name\":\"axiom-mcp\",\"title\":\"Axiom\",\"version\":\"0.1.0-beta.1\"}}}\n{\"id\":\"underflowing-determinant\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"operation_error\\\",\\\"message\\\":\\\"Matrix entries must be finite.\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"operation_error\",\"message\":\"Matrix entries must be finite.\"}}}}\n{\"id\":\"original-large-dilation\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"domain_error\\\",\\\"message\\\":\\\"A conic requires at least one nonzero quadratic coefficient\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"domain_error\",\"message\":\"A conic requires at least one nonzero quadratic coefficient\"}}}}\n{\"id\":\"subnormal-determinant\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"unsupported_operation\\\",\\\"message\\\":\\\"A nonzero matrix result is outside the representable binary64 range\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"unsupported_operation\",\"message\":\"A nonzero matrix result is outside the representable binary64 range\"}}}}\n{\"id\":\"negative-large-dilation\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"domain_error\\\",\\\"message\\\":\\\"A conic requires at least one nonzero quadratic coefficient\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"domain_error\",\"message\":\"A conic requires at least one nonzero quadratic coefficient\"}}}}\n{\"id\":\"translated-large-center-cancellation\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"operation_error\\\",\\\"message\\\":\\\"Matrix entries must be finite.\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"operation_error\",\"message\":\"Matrix entries must be finite.\"}}}}\n{\"id\":\"large-source-identity\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"domain_error\\\",\\\"message\\\":\\\"A conic requires at least one nonzero quadratic coefficient\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"domain_error\",\"message\":\"A conic requires at least one nonzero quadratic coefficient\"}}}}\n{\"id\":\"wide-representable-homogeneous-range\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"domain_error\\\",\\\"message\\\":\\\"A conic requires at least one nonzero quadratic coefficient\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"domain_error\",\"message\":\"A conic requires at least one nonzero quadratic coefficient\"}}}}\n{\"id\":\"large-hyperbola-dilation\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"domain_error\\\",\\\"message\\\":\\\"A conic requires at least one nonzero quadratic coefficient\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"domain_error\",\"message\":\"A conic requires at least one nonzero quadratic coefficient\"}}}}\n{\"id\":\"large-parabola-dilation\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"domain_error\\\",\\\"message\\\":\\\"A conic requires at least one nonzero quadratic coefficient\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"domain_error\",\"message\":\"A conic requires at least one nonzero quadratic coefficient\"}}}}\n{\"id\":\"large-general-quadratic-dilation\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"domain_error\\\",\\\"message\\\":\\\"A conic requires at least one nonzero quadratic coefficient\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"domain_error\",\"message\":\"A conic requires at least one nonzero quadratic coefficient\"}}}}\n{\"id\":\"unrepresentable-coefficient-ratios\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"domain_error\\\",\\\"message\\\":\\\"A conic requires at least one nonzero quadratic coefficient\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"domain_error\",\"message\":\"A conic requires at least one nonzero quadratic coefficient\"}}}}\n{\"id\":\"ordinary-combined-similarity-control\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"exact\\\":false,\\\"text\\\":\\\"conic(0.0625, 0.0, 0.25, -0.375, -2.0, 3.5625)\\\",\\\"value\\\":{\\\"geometry\\\":{\\\"_0\\\":{\\\"kind\\\":\\\"conic\\\",\\\"parameters\\\":[{\\\"real\\\":{\\\"_0\\\":0.0625}},{\\\"real\\\":{\\\"_0\\\":0}},{\\\"real\\\":{\\\"_0\\\":0.25}},{\\\"real\\\":{\\\"_0\\\":-0.375}},{\\\"real\\\":{\\\"_0\\\":-2}},{\\\"real\\\":{\\\"_0\\\":3.5625}}],\\\"points\\\":[],\\\"turns\\\":0}}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"exact\":false,\"text\":\"conic(0.0625, 0.0, 0.25, -0.375, -2.0, 3.5625)\",\"value\":{\"geometry\":{\"_0\":{\"kind\":\"conic\",\"parameters\":[{\"real\":{\"_0\":0.0625}},{\"real\":{\"_0\":0}},{\"real\":{\"_0\":0.25}},{\"real\":{\"_0\":-0.375}},{\"real\":{\"_0\":-2}},{\"real\":{\"_0\":3.5625}}],\"points\":[],\"turns\":0}}}}}}\n{\"id\":\"full-power-range-dilation\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"domain_error\\\",\\\"message\\\":\\\"A conic requires at least one nonzero quadratic coefficient\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"domain_error\",\"message\":\"A conic requires at least one nonzero quadratic coefficient\"}}}}\n{\"id\":\"beyond-full-power-range\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"domain_error\\\",\\\"message\\\":\\\"A conic requires at least one nonzero quadratic coefficient\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"domain_error\",\"message\":\"A conic requires at least one nonzero quadratic coefficient\"}}}}\n",
+      "stderr": "",
+      "finishedAt": "2026-12-31T09:48:06.802432+00:00",
+      "elapsedMilliseconds": 27.51704300001734
+    }
+  },
+  "results": [
+    {
+      "id": "original-large-dilation",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "dilate(ellipse((0,0),1,2),(0,0),2^520)",
+          "angleMode": "radians"
+        }
+      },
+      "expected": {
+        "kind": "conic-transform",
+        "sourceCoefficients": [
+          "1",
+          "0",
+          "1/4",
+          "0",
+          "0",
+          "-1"
+        ],
+        "matrix": [
+          [
+            "2^520",
+            "0"
+          ],
+          [
+            "0",
+            "2^520"
+          ]
+        ],
+        "translation": [
+          "0",
+          "0"
+        ],
+        "coverageIDs": [
+          "GEO-006",
+          "GEO-032"
+        ],
+        "basis": "Substitute the exact rational inverse affine coordinates into the original polynomial. Compare every homogeneous coefficient ratio, without binary64 squaring or product-provided references."
+      },
+      "CLI": {
+        "passed": false,
+        "issues": [
+          "Unexpected conic transformation failure: {'code': 'domain_error', 'message': 'A conic requires at least one nonzero quadratic coefficient'}"
+        ],
+        "reply": {
+          "error": {
+            "code": "domain_error",
+            "message": "A conic requires at least one nonzero quadratic coefficient"
+          },
+          "ok": false
+        }
+      },
+      "MCP": {
+        "passed": false,
+        "issues": [
+          "Unexpected conic transformation failure: {'code': 'domain_error', 'message': 'A conic requires at least one nonzero quadratic coefficient'}"
+        ],
+        "reply": {
+          "id": "original-large-dilation",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"code\":\"domain_error\",\"message\":\"A conic requires at least one nonzero quadratic coefficient\"}",
+                "type": "text"
+              }
+            ],
+            "isError": true,
+            "structuredContent": {
+              "error": {
+                "code": "domain_error",
+                "message": "A conic requires at least one nonzero quadratic coefficient"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "negative-large-dilation",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "dilate(ellipse((0,0),1,2),(0,0),-2^520)",
+          "angleMode": "radians"
+        }
+      },
+      "expected": {
+        "kind": "conic-transform",
+        "sourceCoefficients": [
+          "1",
+          "0",
+          "1/4",
+          "0",
+          "0",
+          "-1"
+        ],
+        "matrix": [
+          [
+            "-2^520",
+            "0"
+          ],
+          [
+            "0",
+            "-2^520"
+          ]
+        ],
+        "translation": [
+          "0",
+          "0"
+        ],
+        "coverageIDs": [
+          "GEO-006",
+          "GEO-032"
+        ],
+        "basis": "Substitute the exact rational inverse affine coordinates into the original polynomial. Compare every homogeneous coefficient ratio, without binary64 squaring or product-provided references."
+      },
+      "CLI": {
+        "passed": false,
+        "issues": [
+          "Unexpected conic transformation failure: {'code': 'domain_error', 'message': 'A conic requires at least one nonzero quadratic coefficient'}"
+        ],
+        "reply": {
+          "error": {
+            "code": "domain_error",
+            "message": "A conic requires at least one nonzero quadratic coefficient"
+          },
+          "ok": false
+        }
+      },
+      "MCP": {
+        "passed": false,
+        "issues": [
+          "Unexpected conic transformation failure: {'code': 'domain_error', 'message': 'A conic requires at least one nonzero quadratic coefficient'}"
+        ],
+        "reply": {
+          "id": "negative-large-dilation",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"code\":\"domain_error\",\"message\":\"A conic requires at least one nonzero quadratic coefficient\"}",
+                "type": "text"
+              }
+            ],
+            "isError": true,
+            "structuredContent": {
+              "error": {
+                "code": "domain_error",
+                "message": "A conic requires at least one nonzero quadratic coefficient"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "subnormal-determinant",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "dilate(ellipse((0,0),1,2),(0,0),2^(-520))",
+          "angleMode": "radians"
+        }
+      },
+      "expected": {
+        "kind": "conic-transform",
+        "sourceCoefficients": [
+          "1",
+          "0",
+          "1/4",
+          "0",
+          "0",
+          "-1"
+        ],
+        "matrix": [
+          [
+            "2^-520",
+            "0"
+          ],
+          [
+            "0",
+            "2^-520"
+          ]
+        ],
+        "translation": [
+          "0",
+          "0"
+        ],
+        "coverageIDs": [
+          "GEO-006",
+          "GEO-032"
+        ],
+        "basis": "Substitute the exact rational inverse affine coordinates into the original polynomial. Compare every homogeneous coefficient ratio, without binary64 squaring or product-provided references."
+      },
+      "CLI": {
+        "passed": false,
+        "issues": [
+          "Unexpected conic transformation failure: {'code': 'unsupported_operation', 'message': 'A nonzero matrix result is outside the representable binary64 range'}"
+        ],
+        "reply": {
+          "error": {
+            "code": "unsupported_operation",
+            "message": "A nonzero matrix result is outside the representable binary64 range"
+          },
+          "ok": false
+        }
+      },
+      "MCP": {
+        "passed": false,
+        "issues": [
+          "Unexpected conic transformation failure: {'code': 'unsupported_operation', 'message': 'A nonzero matrix result is outside the representable binary64 range'}"
+        ],
+        "reply": {
+          "id": "subnormal-determinant",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"code\":\"unsupported_operation\",\"message\":\"A nonzero matrix result is outside the representable binary64 range\"}",
+                "type": "text"
+              }
+            ],
+            "isError": true,
+            "structuredContent": {
+              "error": {
+                "code": "unsupported_operation",
+                "message": "A nonzero matrix result is outside the representable binary64 range"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "underflowing-determinant",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "dilate(ellipse((0,0),1,2),(0,0),2^(-540))",
+          "angleMode": "radians"
+        }
+      },
+      "expected": {
+        "kind": "conic-transform",
+        "sourceCoefficients": [
+          "1",
+          "0",
+          "1/4",
+          "0",
+          "0",
+          "-1"
+        ],
+        "matrix": [
+          [
+            "2^-540",
+            "0"
+          ],
+          [
+            "0",
+            "2^-540"
+          ]
+        ],
+        "translation": [
+          "0",
+          "0"
+        ],
+        "coverageIDs": [
+          "GEO-006",
+          "GEO-032"
+        ],
+        "basis": "Substitute the exact rational inverse affine coordinates into the original polynomial. Compare every homogeneous coefficient ratio, without binary64 squaring or product-provided references."
+      },
+      "CLI": {
+        "passed": false,
+        "issues": [
+          "Unexpected conic transformation failure: {'code': 'operation_error', 'message': 'Matrix entries must be finite.'}"
+        ],
+        "reply": {
+          "error": {
+            "code": "operation_error",
+            "message": "Matrix entries must be finite."
+          },
+          "ok": false
+        }
+      },
+      "MCP": {
+        "passed": false,
+        "issues": [
+          "Unexpected conic transformation failure: {'code': 'operation_error', 'message': 'Matrix entries must be finite.'}"
+        ],
+        "reply": {
+          "id": "underflowing-determinant",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"code\":\"operation_error\",\"message\":\"Matrix entries must be finite.\"}",
+                "type": "text"
+              }
+            ],
+            "isError": true,
+            "structuredContent": {
+              "error": {
+                "code": "operation_error",
+                "message": "Matrix entries must be finite."
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "wide-representable-homogeneous-range",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "dilate(ellipse((0,0),1,2),(0,0),2^1023)",
+          "angleMode": "radians"
+        }
+      },
+      "expected": {
+        "kind": "conic-transform",
+        "sourceCoefficients": [
+          "1",
+          "0",
+          "1/4",
+          "0",
+          "0",
+          "-1"
+        ],
+        "matrix": [
+          [
+            "2^1023",
+            "0"
+          ],
+          [
+            "0",
+            "2^1023"
+          ]
+        ],
+        "translation": [
+          "0",
+          "0"
+        ],
+        "coverageIDs": [
+          "GEO-006",
+          "GEO-032"
+        ],
+        "basis": "Substitute the exact rational inverse affine coordinates into the original polynomial. Compare every homogeneous coefficient ratio, without binary64 squaring or product-provided references."
+      },
+      "CLI": {
+        "passed": false,
+        "issues": [
+          "Unexpected conic transformation failure: {'code': 'domain_error', 'message': 'A conic requires at least one nonzero quadratic coefficient'}"
+        ],
+        "reply": {
+          "error": {
+            "code": "domain_error",
+            "message": "A conic requires at least one nonzero quadratic coefficient"
+          },
+          "ok": false
+        }
+      },
+      "MCP": {
+        "passed": false,
+        "issues": [
+          "Unexpected conic transformation failure: {'code': 'domain_error', 'message': 'A conic requires at least one nonzero quadratic coefficient'}"
+        ],
+        "reply": {
+          "id": "wide-representable-homogeneous-range",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"code\":\"domain_error\",\"message\":\"A conic requires at least one nonzero quadratic coefficient\"}",
+                "type": "text"
+              }
+            ],
+            "isError": true,
+            "structuredContent": {
+              "error": {
+                "code": "domain_error",
+                "message": "A conic requires at least one nonzero quadratic coefficient"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "large-source-identity",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "translate(ellipse((0,0),2^520,2^521),(0,0))",
+          "angleMode": "radians"
+        }
+      },
+      "expected": {
+        "kind": "conic-transform",
+        "sourceCoefficients": [
+          "2^-1040",
+          "0",
+          "2^-1042",
+          "0",
+          "0",
+          "-1"
+        ],
+        "matrix": [
+          [
+            "1",
+            "0"
+          ],
+          [
+            "0",
+            "1"
+          ]
+        ],
+        "translation": [
+          "0",
+          "0"
+        ],
+        "coverageIDs": [
+          "GEO-006",
+          "GEO-032"
+        ],
+        "basis": "Substitute the exact rational inverse affine coordinates into the original polynomial. Compare every homogeneous coefficient ratio, without binary64 squaring or product-provided references."
+      },
+      "CLI": {
+        "passed": false,
+        "issues": [
+          "Unexpected conic transformation failure: {'code': 'domain_error', 'message': 'A conic requires at least one nonzero quadratic coefficient'}"
+        ],
+        "reply": {
+          "error": {
+            "code": "domain_error",
+            "message": "A conic requires at least one nonzero quadratic coefficient"
+          },
+          "ok": false
+        }
+      },
+      "MCP": {
+        "passed": false,
+        "issues": [
+          "Unexpected conic transformation failure: {'code': 'domain_error', 'message': 'A conic requires at least one nonzero quadratic coefficient'}"
+        ],
+        "reply": {
+          "id": "large-source-identity",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"code\":\"domain_error\",\"message\":\"A conic requires at least one nonzero quadratic coefficient\"}",
+                "type": "text"
+              }
+            ],
+            "isError": true,
+            "structuredContent": {
+              "error": {
+                "code": "domain_error",
+                "message": "A conic requires at least one nonzero quadratic coefficient"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "translated-large-center-cancellation",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "translate(ellipse((2^520,0),1,2),(-2^520,0))",
+          "angleMode": "radians"
+        }
+      },
+      "expected": {
+        "kind": "conic-transform",
+        "sourceCoefficients": [
+          "1",
+          "0",
+          "1/4",
+          "-2^521",
+          "0",
+          "11781361728633673532894774498354952494238773929196300355071513798753168641589311119865182769801300280680127783231251635087526446289021607771691249214388576215221396663491984443067742263787264024212477244347842938066577043117995647400274369612403653814737339068225047641453182709824206687753689912418253153056587775"
+        ],
+        "matrix": [
+          [
+            "1",
+            "0"
+          ],
+          [
+            "0",
+            "1"
+          ]
+        ],
+        "translation": [
+          "-2^520",
+          "0"
+        ],
+        "coverageIDs": [
+          "GEO-006",
+          "GEO-032"
+        ],
+        "basis": "Substitute the exact rational inverse affine coordinates into the original polynomial. Compare every homogeneous coefficient ratio, without binary64 squaring or product-provided references."
+      },
+      "CLI": {
+        "passed": false,
+        "issues": [
+          "Unexpected conic transformation failure: {'code': 'operation_error', 'message': 'Matrix entries must be finite.'}"
+        ],
+        "reply": {
+          "error": {
+            "code": "operation_error",
+            "message": "Matrix entries must be finite."
+          },
+          "ok": false
+        }
+      },
+      "MCP": {
+        "passed": false,
+        "issues": [
+          "Unexpected conic transformation failure: {'code': 'operation_error', 'message': 'Matrix entries must be finite.'}"
+        ],
+        "reply": {
+          "id": "translated-large-center-cancellation",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"code\":\"operation_error\",\"message\":\"Matrix entries must be finite.\"}",
+                "type": "text"
+              }
+            ],
+            "isError": true,
+            "structuredContent": {
+              "error": {
+                "code": "operation_error",
+                "message": "Matrix entries must be finite."
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "large-hyperbola-dilation",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "dilate(hyperbola((0,0),1,2),(0,0),2^520)",
+          "angleMode": "radians"
+        }
+      },
+      "expected": {
+        "kind": "conic-transform",
+        "sourceCoefficients": [
+          "1",
+          "0",
+          "-1/4",
+          "0",
+          "0",
+          "-1"
+        ],
+        "matrix": [
+          [
+            "2^520",
+            "0"
+          ],
+          [
+            "0",
+            "2^520"
+          ]
+        ],
+        "translation": [
+          "0",
+          "0"
+        ],
+        "coverageIDs": [
+          "GEO-006",
+          "GEO-032"
+        ],
+        "basis": "Substitute the exact rational inverse affine coordinates into the original polynomial. Compare every homogeneous coefficient ratio, without binary64 squaring or product-provided references."
+      },
+      "CLI": {
+        "passed": false,
+        "issues": [
+          "Unexpected conic transformation failure: {'code': 'domain_error', 'message': 'A conic requires at least one nonzero quadratic coefficient'}"
+        ],
+        "reply": {
+          "error": {
+            "code": "domain_error",
+            "message": "A conic requires at least one nonzero quadratic coefficient"
+          },
+          "ok": false
+        }
+      },
+      "MCP": {
+        "passed": false,
+        "issues": [
+          "Unexpected conic transformation failure: {'code': 'domain_error', 'message': 'A conic requires at least one nonzero quadratic coefficient'}"
+        ],
+        "reply": {
+          "id": "large-hyperbola-dilation",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"code\":\"domain_error\",\"message\":\"A conic requires at least one nonzero quadratic coefficient\"}",
+                "type": "text"
+              }
+            ],
+            "isError": true,
+            "structuredContent": {
+              "error": {
+                "code": "domain_error",
+                "message": "A conic requires at least one nonzero quadratic coefficient"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "large-parabola-dilation",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "dilate(parabola((0,0),1),(0,0),2^520)",
+          "angleMode": "radians"
+        }
+      },
+      "expected": {
+        "kind": "conic-transform",
+        "sourceCoefficients": [
+          "0",
+          "0",
+          "1",
+          "-4",
+          "0",
+          "0"
+        ],
+        "matrix": [
+          [
+            "2^520",
+            "0"
+          ],
+          [
+            "0",
+            "2^520"
+          ]
+        ],
+        "translation": [
+          "0",
+          "0"
+        ],
+        "coverageIDs": [
+          "GEO-006",
+          "GEO-032"
+        ],
+        "basis": "Substitute the exact rational inverse affine coordinates into the original polynomial. Compare every homogeneous coefficient ratio, without binary64 squaring or product-provided references."
+      },
+      "CLI": {
+        "passed": false,
+        "issues": [
+          "Unexpected conic transformation failure: {'code': 'domain_error', 'message': 'A conic requires at least one nonzero quadratic coefficient'}"
+        ],
+        "reply": {
+          "error": {
+            "code": "domain_error",
+            "message": "A conic requires at least one nonzero quadratic coefficient"
+          },
+          "ok": false
+        }
+      },
+      "MCP": {
+        "passed": false,
+        "issues": [
+          "Unexpected conic transformation failure: {'code': 'domain_error', 'message': 'A conic requires at least one nonzero quadratic coefficient'}"
+        ],
+        "reply": {
+          "id": "large-parabola-dilation",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"code\":\"domain_error\",\"message\":\"A conic requires at least one nonzero quadratic coefficient\"}",
+                "type": "text"
+              }
+            ],
+            "isError": true,
+            "structuredContent": {
+              "error": {
+                "code": "domain_error",
+                "message": "A conic requires at least one nonzero quadratic coefficient"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "large-general-quadratic-dilation",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "dilate(conic(1,0,1/4,0,0,-1),(0,0),2^520)",
+          "angleMode": "radians"
+        }
+      },
+      "expected": {
+        "kind": "conic-transform",
+        "sourceCoefficients": [
+          "1",
+          "0",
+          "1/4",
+          "0",
+          "0",
+          "-1"
+        ],
+        "matrix": [
+          [
+            "2^520",
+            "0"
+          ],
+          [
+            "0",
+            "2^520"
+          ]
+        ],
+        "translation": [
+          "0",
+          "0"
+        ],
+        "coverageIDs": [
+          "GEO-006",
+          "GEO-032"
+        ],
+        "basis": "Substitute the exact rational inverse affine coordinates into the original polynomial. Compare every homogeneous coefficient ratio, without binary64 squaring or product-provided references."
+      },
+      "CLI": {
+        "passed": false,
+        "issues": [
+          "Unexpected conic transformation failure: {'code': 'domain_error', 'message': 'A conic requires at least one nonzero quadratic coefficient'}"
+        ],
+        "reply": {
+          "error": {
+            "code": "domain_error",
+            "message": "A conic requires at least one nonzero quadratic coefficient"
+          },
+          "ok": false
+        }
+      },
+      "MCP": {
+        "passed": false,
+        "issues": [
+          "Unexpected conic transformation failure: {'code': 'domain_error', 'message': 'A conic requires at least one nonzero quadratic coefficient'}"
+        ],
+        "reply": {
+          "id": "large-general-quadratic-dilation",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"code\":\"domain_error\",\"message\":\"A conic requires at least one nonzero quadratic coefficient\"}",
+                "type": "text"
+              }
+            ],
+            "isError": true,
+            "structuredContent": {
+              "error": {
+                "code": "domain_error",
+                "message": "A conic requires at least one nonzero quadratic coefficient"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "ordinary-combined-similarity-control",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "translate(rotate(dilate(ellipse((0,0),1,2),(0,0),2),(0,0),90),(3,4))",
+          "angleMode": "degrees"
+        }
+      },
+      "expected": {
+        "kind": "conic-transform",
+        "sourceCoefficients": [
+          "1",
+          "0",
+          "1/4",
+          "0",
+          "0",
+          "-1"
+        ],
+        "matrix": [
+          [
+            "0",
+            "-2"
+          ],
+          [
+            "2",
+            "0"
+          ]
+        ],
+        "translation": [
+          "3",
+          "4"
+        ],
+        "coverageIDs": [
+          "GEO-006",
+          "GEO-032",
+          "GEO-033",
+          "GEO-035"
+        ],
+        "basis": "Substitute the exact rational inverse affine coordinates into the original polynomial. Compare every homogeneous coefficient ratio, without binary64 squaring or product-provided references."
+      },
+      "CLI": {
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "ok": true,
+          "result": {
+            "exact": false,
+            "text": "conic(0.0625, 0.0, 0.25, -0.375, -2.0, 3.5625)",
+            "value": {
+              "geometry": {
+                "_0": {
+                  "kind": "conic",
+                  "parameters": [
+                    {
+                      "real": {
+                        "_0": 0.0625
+                      }
+                    },
+                    {
+                      "real": {
+                        "_0": 0
+                      }
+                    },
+                    {
+                      "real": {
+                        "_0": 0.25
+                      }
+                    },
+                    {
+                      "real": {
+                        "_0": -0.375
+                      }
+                    },
+                    {
+                      "real": {
+                        "_0": -2
+                      }
+                    },
+                    {
+                      "real": {
+                        "_0": 3.5625
+                      }
+                    }
+                  ],
+                  "points": [],
+                  "turns": 0
+                }
+              }
+            }
+          }
+        }
+      },
+      "MCP": {
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "id": "ordinary-combined-similarity-control",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"exact\":false,\"text\":\"conic(0.0625, 0.0, 0.25, -0.375, -2.0, 3.5625)\",\"value\":{\"geometry\":{\"_0\":{\"kind\":\"conic\",\"parameters\":[{\"real\":{\"_0\":0.0625}},{\"real\":{\"_0\":0}},{\"real\":{\"_0\":0.25}},{\"real\":{\"_0\":-0.375}},{\"real\":{\"_0\":-2}},{\"real\":{\"_0\":3.5625}}],\"points\":[],\"turns\":0}}}}",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "exact": false,
+              "text": "conic(0.0625, 0.0, 0.25, -0.375, -2.0, 3.5625)",
+              "value": {
+                "geometry": {
+                  "_0": {
+                    "kind": "conic",
+                    "parameters": [
+                      {
+                        "real": {
+                          "_0": 0.0625
+                        }
+                      },
+                      {
+                        "real": {
+                          "_0": 0
+                        }
+                      },
+                      {
+                        "real": {
+                          "_0": 0.25
+                        }
+                      },
+                      {
+                        "real": {
+                          "_0": -0.375
+                        }
+                      },
+                      {
+                        "real": {
+                          "_0": -2
+                        }
+                      },
+                      {
+                        "real": {
+                          "_0": 3.5625
+                        }
+                      }
+                    ],
+                    "points": [],
+                    "turns": 0
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "unrepresentable-coefficient-ratios",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "dilate(conic(2^(-1074),0,1,0,0,-1),(0,0),2^1023)",
+          "angleMode": "radians"
+        }
+      },
+      "expected": {
+        "kind": "coefficient-range-error",
+        "sourceCoefficients": [
+          "2^-1074",
+          "0",
+          "1",
+          "0",
+          "0",
+          "-1"
+        ],
+        "matrix": [
+          [
+            "2^1023",
+            "0"
+          ],
+          [
+            "0",
+            "2^1023"
+          ]
+        ],
+        "translation": [
+          "0",
+          "0"
+        ],
+        "coverageIDs": [
+          "GEO-006",
+          "GEO-032"
+        ],
+        "basis": "Substitute the exact rational inverse affine coordinates into the original polynomial. Compare every homogeneous coefficient ratio, without binary64 squaring or product-provided references.",
+        "code": "resource_limit",
+        "messageContains": [
+          "conic",
+          "binary64"
+        ]
+      },
+      "CLI": {
+        "passed": false,
+        "issues": [
+          "Expected the explicit error resource_limit"
+        ],
+        "reply": {
+          "error": {
+            "code": "domain_error",
+            "message": "A conic requires at least one nonzero quadratic coefficient"
+          },
+          "ok": false
+        }
+      },
+      "MCP": {
+        "passed": false,
+        "issues": [
+          "Expected the explicit error resource_limit"
+        ],
+        "reply": {
+          "id": "unrepresentable-coefficient-ratios",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"code\":\"domain_error\",\"message\":\"A conic requires at least one nonzero quadratic coefficient\"}",
+                "type": "text"
+              }
+            ],
+            "isError": true,
+            "structuredContent": {
+              "error": {
+                "code": "domain_error",
+                "message": "A conic requires at least one nonzero quadratic coefficient"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "full-power-range-dilation",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "dilate(conic(2^(-51),0,1,0,0,-1),(0,0),2^1023)",
+          "angleMode": "radians"
+        }
+      },
+      "expected": {
+        "kind": "conic-transform",
+        "sourceCoefficients": [
+          "2^-51",
+          "0",
+          "1",
+          "0",
+          "0",
+          "-1"
+        ],
+        "matrix": [
+          [
+            "2^1023",
+            "0"
+          ],
+          [
+            "0",
+            "2^1023"
+          ]
+        ],
+        "translation": [
+          "0",
+          "0"
+        ],
+        "coverageIDs": [
+          "GEO-006",
+          "GEO-032"
+        ],
+        "basis": "Substitute the exact rational inverse affine coordinates into the original polynomial. Compare every homogeneous coefficient ratio, without binary64 squaring or product-provided references."
+      },
+      "CLI": {
+        "passed": false,
+        "issues": [
+          "Unexpected conic transformation failure: {'code': 'domain_error', 'message': 'A conic requires at least one nonzero quadratic coefficient'}"
+        ],
+        "reply": {
+          "error": {
+            "code": "domain_error",
+            "message": "A conic requires at least one nonzero quadratic coefficient"
+          },
+          "ok": false
+        }
+      },
+      "MCP": {
+        "passed": false,
+        "issues": [
+          "Unexpected conic transformation failure: {'code': 'domain_error', 'message': 'A conic requires at least one nonzero quadratic coefficient'}"
+        ],
+        "reply": {
+          "id": "full-power-range-dilation",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"code\":\"domain_error\",\"message\":\"A conic requires at least one nonzero quadratic coefficient\"}",
+                "type": "text"
+              }
+            ],
+            "isError": true,
+            "structuredContent": {
+              "error": {
+                "code": "domain_error",
+                "message": "A conic requires at least one nonzero quadratic coefficient"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "beyond-full-power-range",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "dilate(conic(2^(-52),0,1,0,0,-1),(0,0),2^1023)",
+          "angleMode": "radians"
+        }
+      },
+      "expected": {
+        "kind": "coefficient-range-error",
+        "sourceCoefficients": [
+          "2^-52",
+          "0",
+          "1",
+          "0",
+          "0",
+          "-1"
+        ],
+        "matrix": [
+          [
+            "2^1023",
+            "0"
+          ],
+          [
+            "0",
+            "2^1023"
+          ]
+        ],
+        "translation": [
+          "0",
+          "0"
+        ],
+        "coverageIDs": [
+          "GEO-006",
+          "GEO-032"
+        ],
+        "basis": "Substitute the exact rational inverse affine coordinates into the original polynomial. Compare every homogeneous coefficient ratio, without binary64 squaring or product-provided references.",
+        "code": "resource_limit",
+        "messageContains": [
+          "conic",
+          "binary64"
+        ]
+      },
+      "CLI": {
+        "passed": false,
+        "issues": [
+          "Expected the explicit error resource_limit"
+        ],
+        "reply": {
+          "error": {
+            "code": "domain_error",
+            "message": "A conic requires at least one nonzero quadratic coefficient"
+          },
+          "ok": false
+        }
+      },
+      "MCP": {
+        "passed": false,
+        "issues": [
+          "Expected the explicit error resource_limit"
+        ],
+        "reply": {
+          "id": "beyond-full-power-range",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"code\":\"domain_error\",\"message\":\"A conic requires at least one nonzero quadratic coefficient\"}",
+                "type": "text"
+              }
+            ],
+            "isError": true,
+            "structuredContent": {
+              "error": {
+                "code": "domain_error",
+                "message": "A conic requires at least one nonzero quadratic coefficient"
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "verificationIssues": [],
+  "scope": "Conic similarity ranges through actual CLI/MCP, with independent Fraction substitution. Neither full algebra nor UI acceptance is established.",
+  "version": {
+    "build": "65",
+    "displayName": "Axiom 0.1.0 Beta 1",
+    "version": "0.1.0-beta.1"
+  },
+  "sourceFingerprintAfter": "7a543a8a38ac1b34e9849fe6d4c5cdca434c5b1c2ada48da46b4213902d2c8ff",
+  "cliPassed": 1,
+  "mcpPassed": 1,
+  "passed": false,
+  "finishedAt": "2026-12-31T09:48:06.924449+00:00"
+}
+

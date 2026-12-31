@@ -1,5 +1,15 @@
 # Axiom development continuation
 
+## ConicRange66 on `codex/cloud-computation-20261231`, build 66
+
+Parent `48c336e341c3c84c5d2e20cc7b62a738dce23aa5`. The source fingerprint is
+`049ecc7a2a9c0714b28ee5563f63731068d7d05890783a38574c88c34b9cdd14`. [Results and commands](Evidence/Cloud-ConicRange66.json)
+and [raw outputs](Evidence/Cloud-ConicRange66.zip) are from Linux before the push.
+
+The unchanged product lost finite conic coefficients in 11 of 14 focused methods and passed only 1/14 real requests per adapter. Integrated 0e11b50 with its exact homogeneous matrix products and bounded coefficient projection. All 159 selected XCTest methods passed. CLI and MCP each passed 14 transform, 29 conic precision, 25 factored conic, 22 linear, 152 planar and 24 arc checks plus 14 arc document readbacks. Eight Fraction controls check the independent verifier only.
+
+The [original CI](https://github.com/airanluo-dot/Axiom/actions/runs/52942064531) failed. The [repair branch](https://github.com/airanluo-dot/Axiom/actions/runs/52942928551) passed its selected Linux checks. The source above also has the new CLI/MCP suite in the aggregate runner. Repeat on the combined Apple build with python3 script/run_reference_checks.py.
+
 ## GuideReader66 on `codex/cloud-computation-20261231`, build 66
 
 Parent `d9f98b4bf2f30c69dacb695775a1e6b414c73c04`. The source fingerprint is

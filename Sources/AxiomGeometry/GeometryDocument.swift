@@ -583,13 +583,7 @@ public enum GeometryOperations {
             let translation = try MathPoint([.real(transform.tx), .real(transform.ty)])
             return .arc(try GeometryArc(source: .image(base: base, matrix: matrix, translation: translation)))
         case .conic(let conic):
-            let c = conic.coefficients
-            let q = try Matrix([[c[0], c[1] / 2, c[3] / 2], [c[1] / 2, c[2], c[4] / 2], [c[3] / 2, c[4] / 2, c[5]]])
-            let determinant = transform.determinant
-            let ia = transform.m22 / determinant, ib = -transform.m12 / determinant, ic = -transform.m21 / determinant, id = transform.m11 / determinant
-            let inverse = try Matrix([[ia, ib, -ia * transform.tx - ib * transform.ty], [ic, id, -ic * transform.tx - id * transform.ty], [0,0,1]])
-            let result = try inverse.transposed().multiplied(by: q).multiplied(by: inverse).values
-            return .conic(.quadratic(a: result[0][0], b: 2 * result[0][1], c: result[1][1], d: 2 * result[0][2], e: 2 * result[1][2], f: result[2][2]))
+            return .conic(try conic.projectedImage(by: transform))
         }
     }
 }
@@ -613,5 +607,100 @@ public extension GeometryConic {
         let e = -b * center.x - 2 * c * center.y + xLinear * sine
         let f = a * center.x * center.x + b * center.x * center.y + c * center.y * center.y - xLinear * (cosine * center.x + sine * center.y) + constant
         return [a,b,c,d,e,f]
+    }
+}
+
+private extension GeometryConic {
+    /// Native document coordinates remain approximate binary64 inputs.
+    /// Keep their exact dyadic values through the existing GMP matrix kernel;
+    /// MPFR projects only the completed homogeneous polynomial.
+    func projectedImage(by transform: SimilarityTransform) throws -> GeometryConic {
+        func q(_ value: Double) throws -> Rational { try Rational(exactBinary64: value) }
+        let affine = try MathMatrix([
+            [q(transform.m11), q(transform.m12), q(transform.tx)],
+            [q(transform.m21), q(transform.m22), q(transform.ty)],
+            [0, 0, 1]
+        ].map { $0.map(MathValue.exact) })
+        let inverse = try affine.invertedExactly()
+        let image = try inverse.transposed().multiplied(by: exactMatrix()).multiplied(by: inverse)
+        let rows = try image.values.map { row in
+            try row.map { value -> Rational in
+                guard case .exact(let coefficient) = value else {
+                    throw MathError.nonConvergence("The exact matrix kernel returned a nonrational conic coefficient.")
+                }
+                return coefficient
+            }
+        }
+        let polynomial = try RationalConicPolynomial([
+            rows[0][0], rows[0][1] + rows[1][0], rows[1][1],
+            rows[0][2] + rows[2][0], rows[1][2] + rows[2][1], rows[2][2]
+        ])
+        let raw = try polynomial.coefficients.map { try $0.roundedBinary64() }
+        let coefficients: [Double]
+        if zip(raw, polynomial.coefficients).allSatisfy({ $0.0.isFinite && ($0.0 != 0 || $0.1.isZero) }) {
+            // Preserve ordinary native coefficient scale and approximate type.
+            coefficients = raw
+        } else {
+            let magnitudes = polynomial.coefficients.filter { !$0.isZero }.map { $0 < 0 ? -$0 : $0 }
+            guard let largest = magnitudes.max(), let smallest = magnitudes.min() else {
+                throw GeometryError.invalid("A transformed conic has no nonzero coefficient.")
+            }
+            let greatest = try q(Double.greatestFiniteMagnitude)
+            let least = try q(Double.leastNonzeroMagnitude)
+            guard largest * least <= smallest * greatest else {
+                throw MathError.resourceLimit("Transformed conic coefficient ratios exceed finite nonzero binary64 range.")
+            }
+            // Reuse the certified homogeneous projection. It may rescale by
+            // one common power of two; it never erases a nonzero coefficient
+            // or infers a changed locus from independently rounded ratios.
+            coefficients = try polynomial.binary64CoefficientsPreservingRatios()
+        }
+        let result = GeometryConic.quadratic(a: coefficients[0], b: coefficients[1], c: coefficients[2],
+                                            d: coefficients[3], e: coefficients[4], f: coefficients[5])
+        try result.validate()
+        return result
+    }
+
+    func exactMatrix() throws -> MathMatrix {
+        func matrix(_ coefficients: [Rational]) throws -> MathMatrix {
+            let xy = try coefficients[1].divided(by: 2)
+            let x = try coefficients[3].divided(by: 2)
+            let y = try coefficients[4].divided(by: 2)
+            return try MathMatrix([
+                [coefficients[0], xy, x], [xy, coefficients[2], y], [x, y, coefficients[5]]
+            ].map { $0.map(MathValue.exact) })
+        }
+        if let polynomial = try RationalConicPolynomial(self) {
+            return try matrix(polynomial.coefficients)
+        }
+        let local: GeometryConic, center: GeometryPoint, rotation: Double
+        switch self {
+        case .ellipse(let point, let a, let b, let angle):
+            center = point; rotation = angle
+            local = .ellipse(center: .init(x: 0, y: 0), semiMajor: a, semiMinor: b, rotation: 0)
+        case .hyperbola(let point, let a, let b, let angle):
+            center = point; rotation = angle
+            local = .hyperbola(center: .init(x: 0, y: 0), semiTransverse: a, semiConjugate: b, rotation: 0)
+        case .parabola(let point, let focal, let angle):
+            center = point; rotation = angle
+            local = .parabola(vertex: .init(x: 0, y: 0), focalParameter: focal, rotation: 0)
+        case .quadratic:
+            throw MathError.nonConvergence("The exact quadratic source was not retained.")
+        }
+        guard let polynomial = try RationalConicPolynomial(local) else {
+            throw MathError.nonConvergence("The local conic source was not retained.")
+        }
+        // This is the same world-to-local rotation used by the native conic
+        // definition. The stored sin/cos values stay approximate; subsequent
+        // products and cancellation are exact until the final projection.
+        let cosine = try Rational(exactBinary64: cos(rotation))
+        let sine = try Rational(exactBinary64: sin(rotation))
+        let x = try Rational(exactBinary64: center.x), y = try Rational(exactBinary64: center.y)
+        let coordinates = try MathMatrix([
+            [cosine, sine, -cosine*x - sine*y],
+            [-sine, cosine, sine*x - cosine*y],
+            [0, 0, 1]
+        ].map { $0.map(MathValue.exact) })
+        return try coordinates.transposed().multiplied(by: matrix(polynomial.coefficients)).multiplied(by: coordinates)
     }
 }
