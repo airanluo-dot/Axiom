@@ -1,0 +1,156 @@
+{
+  "schemaVersion": 1,
+  "sourceCommit": "fd2805d2b010f13cc7d7849fccb18acd0f93b6fc",
+  "sourceFingerprint": "4522173c47202e716749bf3b34f2da041854d5afcac6a12cc1198624d2bfc0dd",
+  "build": 57,
+  "scope": "Final attempt-1 queue outcome for the two Build 57 native jobs. Later attempts are outside this snapshot.",
+  "observedAtUTC": "2026-12-31 03:55:48 UTC",
+  "observedAtAsiaShanghai": "2026-12-31 11:55:48 +08:00",
+  "status": "attempt-1-native-cancelled-before-runner-acquisition",
+  "workflows": [
+    {
+      "id": 52895040763,
+      "html_url": "https://github.com/airanluo-dot/Axiom/actions/runs/52895040763",
+      "head_sha": "fd2805d2b010f13cc7d7849fccb18acd0f93b6fc",
+      "run_attempt": 1,
+      "status": "completed",
+      "conclusion": "failure",
+      "created_at": "2026-12-31T03:36:10Z",
+      "updated_at": "2026-12-31T03:51:11Z",
+      "check_suite_id": 143064808192
+    },
+    {
+      "id": 52895040774,
+      "html_url": "https://github.com/airanluo-dot/Axiom/actions/runs/52895040774",
+      "head_sha": "fd2805d2b010f13cc7d7849fccb18acd0f93b6fc",
+      "run_attempt": 1,
+      "status": "completed",
+      "conclusion": "failure",
+      "created_at": "2026-12-31T03:36:10Z",
+      "updated_at": "2026-12-31T03:51:12Z",
+      "check_suite_id": 143064808223
+    }
+  ],
+  "nativeJobs": [
+    {
+      "id": 163756054757,
+      "name": "native",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "run_id": 52895040763,
+      "logs_url": null,
+      "steps": null
+    },
+    {
+      "id": 163756055535,
+      "name": "native-recognition",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "run_id": 52895040774,
+      "logs_url": null,
+      "steps": null
+    }
+  ],
+  "portableJob": {
+    "id": 163756055130,
+    "run_id": 52895040763,
+    "status": "completed",
+    "conclusion": "success",
+    "xctest": {
+      "executed": 925,
+      "failures": 0
+    },
+    "swiftTesting": {
+      "executed": 58,
+      "failures": 0
+    },
+    "referenceSuites": {
+      "passed": 18,
+      "total": 18
+    },
+    "evidenceIndex": "Docs/Evidence/Build57-PortableCIResults.json"
+  },
+  "reportedCancellationCause": {
+    "source": "Public GitHub annotations read in cloud browser on the full run and the original focused job ID; actual text is archived.",
+    "commonNativeJobError": "The job was not acquired by Runner of type hosted even after multiple attempts",
+    "fullWorkflowError": "Internal server error. Correlation ID: 6a4d68a7-95b2-497a-aee4-5a1cad604a53",
+    "focusedJobError": "Internal server error. Correlation ID: 3d93c745-3d7f-4ddd-8668-79c017de65db",
+    "interpretation": "GitHub reports failure to acquire a hosted runner. These cancellations establish no native compilation, test, recognition, packaging or application result for this source commit.",
+    "underlyingPlatformCause": "Not identified by these annotations. No billing, capacity, runner-label or source-code cause is inferred."
+  },
+  "nativeVerification": {
+    "started": false,
+    "testResultsAvailable": false,
+    "hostIdentityReceiptAvailable": false,
+    "rasterPNGAvailable": false,
+    "recognitionResultAvailable": false,
+    "nativeArtifactAvailable": false,
+    "pending": [
+      "Actual SwiftPM native host entry point and CFBundleIdentifier receipt",
+      "Original complete native XCTest and Swift Testing results",
+      "Independent PencilKit rasterization and source-to-PNG pixel registration",
+      "Original fraction candidate assertion",
+      "Packaged CLI and MCP stroke-text and stroke-formula runs",
+      "Native arithmetic references, packaging, relocation and UI/physical acceptance"
+    ]
+  },
+  "priorSnapshot": {
+    "path": "Docs/Evidence/Build57-PortableCIResults.json",
+    "bytes": 25739,
+    "sha256": "91b6a93415b40fe0dbe1b2aac735cb1535babc476fa6627681ee9b7cac0e8d8f",
+    "observedAtUTC": "2026-12-31 03:50:14 UTC",
+    "nativeStateAtThatTime": "queued",
+    "preservedUnchanged": true,
+    "meaning": "Historical queue snapshot. This final attempt-1 index adds the subsequent cancellation; it does not rewrite the earlier observation."
+  },
+  "evidenceArchive": {
+    "path": "Docs/Evidence/Build57-NativeQueue-Evidence.zip",
+    "bytes": 6884,
+    "sha256": "598444e19a96e7342ee5e1de5de73677c62a95f1d584437b15bb60ad3e02e12c",
+    "members": [
+      {
+        "path": "Build57-Final-Workflow-52895040763.json",
+        "bytes": 12282,
+        "sha256": "33c66627114ca1c591991f1921627fff33fc5811c737e78c9ed5566ef16ea1fb"
+      },
+      {
+        "path": "Build57-Final-Workflow-52895040774.json",
+        "bytes": 12307,
+        "sha256": "fce261f479f7240ef25b422723690a35c8b1e1fa4b4df1b01cad9557faf39a86"
+      },
+      {
+        "path": "Build57-Final-Jobs.json",
+        "bytes": 3018,
+        "sha256": "5a634cbee4974ede8bfbf47164c909f6fd6d9f93d19aef7d83e7a9449443716f"
+      },
+      {
+        "path": "Build57-Attempt1-BrowserAnnotations.json",
+        "bytes": 2147,
+        "sha256": "ae72e6c854de0f63437e7d72a6845b677b7affe7e6b8af5e7f18e33b0c026082"
+      },
+      {
+        "path": "Build57-AnnotationRetrievalReceipts.json",
+        "bytes": 3201,
+        "sha256": "b74d43f4704f98764470628e4ac6e14b4ca1317245b03050b952c94baf9af804"
+      },
+      {
+        "path": "JobSnapshot-20261231T034218Z.json",
+        "bytes": 3053,
+        "sha256": "d0d0e73f29c6fe830687e6417c99a3fa33ec5b9395da6ab6de41cd48c4af267f"
+      }
+    ]
+  },
+  "existingPortableEvidence": [
+    {
+      "path": "Docs/Evidence/Build57-Portable-CI.zip",
+      "bytes": 559267,
+      "sha256": "5a0533a239382046c7fb670ebbdc66c8bdef8bc77d6229ea4ce79b01e8e50faa"
+    },
+    {
+      "path": "Docs/Evidence/Build57-Portable-CI-Logs.zip",
+      "bytes": 65400,
+      "sha256": "96e0694ad3afe0c806b38901fc8e5181828ee4773fc1a55814dd0227b2a3bbfd"
+    }
+  ],
+  "releaseStatus": "Not released. Neither these cancelled jobs nor the portable success validate native blockers or final requirements."
+}
