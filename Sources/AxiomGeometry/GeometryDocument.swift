@@ -262,6 +262,21 @@ public struct GeometryDocument: Codable, Equatable, Sendable {
         let scene = try evaluator.map { try $0(self) } ?? evaluate()
         func point(_ id: String) throws -> GeometryPoint { guard case .point(let p)? = scene[id] else { throw GeometryError.wrongType(id) }; return p }
         func line(_ id: String) throws -> GeometryLine { guard case .line(let l)? = scene[id] else { throw GeometryError.wrongType(id) }; return l }
+        func squaredDistance(_ first: GeometryPoint, _ second: GeometryPoint) throws -> Rational {
+            let x = try Rational(exactBinary64: first.x) - Rational(exactBinary64: second.x)
+            let y = try Rational(exactBinary64: first.y) - Rational(exactBinary64: second.y)
+            return x * x + y * y
+        }
+        func normDifference(_ first: Rational, _ second: Rational) throws -> Double {
+            // Compare before projecting either norm. This exact equality also
+            // handles two identical lengths above binary64's finite range.
+            if first == second { return 0 }
+            var engine = MathEngine()
+            engine.constants = ["a": .exact(first), "b": .exact(second), "d": .exact(first - second)]
+            // Rationalize the difference of square roots, then reuse the
+            // shared outward MPFR projection for the final residual.
+            return try engine.highPrecisionBinary64("d/(builtin(sqrt,a)+builtin(sqrt,b))")
+        }
         var residuals: [Double] = []
         for constraint in constraints {
             switch constraint {
@@ -271,13 +286,17 @@ public struct GeometryDocument: Codable, Equatable, Sendable {
                 let difference = try point(a) - point(b); residuals += [difference.x, difference.y]
             case .distance(let a, let b, let value):
                 guard value >= 0, value.isFinite else { throw GeometryError.invalid("Distance constraints require nonnegative finite lengths.") }
-                residuals.append(try point(a).distance(to: point(b)) - value)
+                let square = try squaredDistance(point(a), point(b))
+                let target = try Rational(exactBinary64: value)
+                residuals.append(try normDifference(square, target * target))
             case .horizontal(let a, let b): residuals.append(try point(a).y - point(b).y)
             case .vertical(let a, let b): residuals.append(try point(a).x - point(b).x)
             case .pointOnLine(let id, let source): residuals.append(try line(source).signedDistance(to: point(id)))
             case .pointOnCircle(let id, let source):
                 guard case .circle(let circle)? = scene[source] else { throw GeometryError.wrongType(source) }
-                residuals.append(try point(id).distance(to: circle.center) - circle.radius)
+                let radius = try Rational(exactBinary64: circle.radius)
+                guard radius >= 0 else { throw GeometryError.invalid("A circle constraint needs a nonnegative radius.") }
+                residuals.append(try normDifference(squaredDistance(point(id), circle.center), radius * radius))
             case .parallel(let a, let b):
                 let first = try line(a), second = try line(b); residuals.append(first.a * second.b - first.b * second.a)
             case .perpendicular(let a, let b):
@@ -291,7 +310,8 @@ public struct GeometryDocument: Codable, Equatable, Sendable {
                 let turn = 2 * Double.pi
                 let target = abs(radians) <= turn ? radians : atan2(sin(radians), cos(radians))
                 residuals.append((actual - target).remainder(dividingBy: turn))
-            case .equalLength(let a, let b, let c, let d): residuals.append(try point(a).distance(to: point(b)) - point(c).distance(to: point(d)))
+            case .equalLength(let a, let b, let c, let d):
+                residuals.append(try normDifference(squaredDistance(point(a), point(b)), squaredDistance(point(c), point(d))))
             }
         }
         guard residuals.allSatisfy(\.isFinite) else { throw GeometryError.invalid("Constraint residuals overflowed.") }

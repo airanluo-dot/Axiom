@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 1,
+  "sourceCommit": "064f38166a02e6f1f3be116ea4a2b835a140ecf5",
+  "baseCommit": "8f1bf0e810a7b8a49cba20dcc3123cb4a40ad3c5",
+  "sourceIdentity": {
+    "schemaVersion": 1,
+    "recordedAtUTC": "2026-12-31T08:23:59.271592+00:00",
+    "sourceCommit": "064f38166a02e6f1f3be116ea4a2b835a140ecf5",
+    "baseCommit": "8f1bf0e810a7b8a49cba20dcc3123cb4a40ad3c5",
+    "productSourcesTree": "0c29215de6641d5a1780e1177e0aee12776a453b",
+    "baseProductSourcesTree": "0c29215de6641d5a1780e1177e0aee12776a453b",
+    "sourceFingerprint": "da42d3fd5bb2fb391a88cee0dce30e197bdee37c9bed5e34a376cfdbbedbdf92",
+    "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+    "swiftVersion": "Swift version 6.2.4 (swift-6.2.4-RELEASE)\nTarget: x86_64-unknown-linux-gnu",
+    "runURL": "https://github.com/airanluo-dot/Axiom/actions/runs/52930749837",
+    "nativeUIExecuted": false,
+    "releaseAcceptance": "pending"
+  },
+  "runURL": "https://github.com/airanluo-dot/Axiom/actions/runs/52930749837",
+  "jobID": 163872689984,
+  "conclusion": "failure",
+  "xctest": {
+    "total": 101,
+    "failed": 6,
+    "originalPassed": 94,
+    "newPassed": 1,
+    "newTotal": 7
+  },
+  "rangeCLI": {
+    "passed": 20,
+    "total": 20
+  },
+  "rangeMCP": {
+    "passed": 20,
+    "total": 20
+  },
+  "planarCLI": {
+    "passed": 152,
+    "total": 152
+  },
+  "planarMCP": {
+    "passed": 152,
+    "total": 152
+  },
+  "residualCLI": {
+    "passed": 3,
+    "total": 17
+  },
+  "residualMCP": {
+    "passed": 3,
+    "total": 17
+  },
+  "falseConvergenceCases": [
+    "distance-huge",
+    "circle-huge",
+    "equal-length-huge",
+    "distance-ordinary",
+    "circle-ordinary",
+    "equal-length-ordinary",
+    "distance-tiny",
+    "circle-tiny",
+    "equal-length-tiny",
+    "distance-subnormal-residual",
+    "circle-subnormal-residual",
+    "equal-length-subnormal-residual",
+    "nonzero-residual-below-binary64"
+  ],
+  "nativeDependenciesChecked": true,
+  "nativeCacheRestored": true,
+  "artifact": {
+    "id": 18315677255,
+    "name": "Geometry-measurement-064f38166a02e6f1f3be116ea4a2b835a140ecf5",
+    "size_in_bytes": 84682,
+    "url": "https://api.github.com/repos/airanluo-dot/Axiom/actions/artifacts/18315677255",
+    "archive_download_url": "https://api.github.com/repos/airanluo-dot/Axiom/actions/artifacts/18315677255/zip",
+    "expired": false,
+    "created_at": "2026-12-31T08:25:32Z",
+    "expires_at": "2027-01-14T08:25:31Z",
+    "updated_at": "2026-12-31T08:25:32Z",
+    "digest": "sha256:bc25b54cad90df13dd2c48363751a765d3040e860b506a53cff6014529bb23ad",
+    "workflow_run": {
+      "id": 52930749837,
+      "repository_id": 1518101032,
+      "head_repository_id": 1518101032,
+      "head_branch": "codex/geometry-measurement-20261231",
+      "head_sha": "064f38166a02e6f1f3be116ea4a2b835a140ecf5"
+    }
+  },
+  "nativeUIExecuted": false,
+  "fullBetaAcceptance": "pending"
+}

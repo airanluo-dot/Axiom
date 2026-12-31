@@ -58,7 +58,45 @@ document using independent 256-digit Decimal roots. They verify the original
 tolerance and actual convergence, never substitute expected coordinates into
 the request or accept the product's own residual vector as a reference.
 
-No result is claimed before this unchanged-product baseline runs.
+## Actual unchanged-product baseline
+
+[Run 52930749837](https://github.com/airanluo-dot/Axiom/actions/runs/52930749837)
+tested `064f38166a02e6f1f3be116ea4a2b835a140ecf5`; its product source tree
+`0c29215de6641d5a1780e1177e0aee12776a453b` is identical to the 8f1bf0e
+base. On Linux x86_64 / Swift 6.2.4, 101 selected XCTest methods executed:
+the original 94 and the new Pythagorean control passed, while the six new
+residual regression methods failed. Actual CLI and MCP each passed 20/20
+range and 152/152 existing planar checks, but only 3/17 new residual checks.
+
+Twelve nonzero, representable residual cases returned exactly zero together
+with `converged: true` and `iterations: 0`. The equal overflowing-length
+case raised an operation error although its difference is exactly zero.
+The below-binary64 nonzero case also incorrectly reported zero/convergence.
+The three genuinely satisfied Pythagorean controls passed. Full original
+logs, source identity, XML and protocol replies remain under
+`Docs/Evidence/GeometryResidual-Baseline/`.
+
+## Targeted correction awaiting its own CI result
+
+`GeometryDocument.constraintResiduals` now forms displacement components and
+squared lengths from the exact binary64 input values with the existing GMP
+Rational implementation. Equal squared lengths return exact zero. Otherwise,
+the identity `(a-b)/(sqrt(a)+sqrt(b))` retains the difference before the
+existing outward MPFR evaluator projects the final residual once. The same
+path serves distance, point-on-circle and equal-length constraints.
+
+This preserves the mathematical sign and representable subnormal residuals,
+permits cancellation of individually unrepresentable lengths, and leaves a
+nonzero unrepresentable residual as an explicit range error. Neither the
+constraint solver, its iteration budget nor its convergence tolerance changes.
+
+The new tests and 17 request/expected-value fixtures are unchanged. The
+existing 152-case planar checker now uses the independent Decimal residual
+reference for the same three constraints, because its previous `math.dist`
+followed by subtraction repeated the product's premature rounding. Its
+2-ULP residual check and all original convergence expectations remain unchanged.
+
+Post-fix results must be recorded separately from this original baseline.
 
 ```sh
 python3 script/build_native_math.py --check
@@ -73,6 +111,5 @@ python3 script/test_planar_geometry_reference.py --output artifacts/geometry-mea
 ```
 
 The 20-case range script is already registered in
-`script/run_reference_checks.py`. The new 17-case residual script will be
-registered with its verified correction. No extra complete Mac run is requested
+`script/run_reference_checks.py`. The new 17-case residual script is registered beside it with the correction. No extra complete Mac run is requested
 here; the integrated native validation remains a separate required gate.
