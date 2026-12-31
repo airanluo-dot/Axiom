@@ -274,6 +274,7 @@ jobs:
           mkdir -p artifacts
           set -o pipefail
           python3 script/native_swift_test.py --parallel --xunit-output artifacts/native-tests.xml 2>&1 | tee artifacts/native-swift-tests.log
+          python3 script/check_native_methods.py
       - name: Isolate native pen conversion and rasterization
         if: ${{ !cancelled() && steps.native-environment.outcome == 'success' }}
         env:
@@ -344,6 +345,7 @@ jobs:
             artifacts/native-student-ui/Documents/
             artifacts/native-student-ui/Attachments/*.json
             artifacts/native-student-ui/Attachments/*.txt
+            artifacts/NativeMethods.json
             artifacts/native-tests.xml
             artifacts/native-tests-swift-testing.xml
             artifacts/native-crashes/

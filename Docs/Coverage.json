@@ -7831,6 +7831,12 @@
           "sourceFingerprint": "b54d2658ab6994dd2ca59b0fb0d9b2cb6de7faf4e1c6ae75345157e35a338bcc",
           "record": "Docs/Evidence/Cloud-FileRoundtrips.json",
           "scope": "SVG original bytes, format, name, and image block after JSON persistence. Native display pending."
+        },
+        {
+          "build": 65,
+          "sourceFingerprint": "da92b1c6262bb554360cada83b8545f824107f817f7bf8b25c9cd5b6a8283517",
+          "record": "Docs/Evidence/Cloud-SVGDiscovery65.json",
+          "scope": "Both portable SVG byte-preservation flows passed. Actual AppKit raster and scale checks require the combined Mac run."
         }
       ]
     },
@@ -8985,19 +8991,19 @@
     "branch": "codex/cloud-computation-20261231",
     "restoredCommit": "1d0745ae81c70933db1561661dfa92bdc8ed5745",
     "continuation": "Docs/DevelopmentProgress.md",
-    "validation": "Merged the original Build 63 diagnostics and subsequent angle, discrete and format evidence branches with no changes to product source. Checked the Git object identity and SHA256 of eleven archived files. The historical-only runner refused this newer product as expected. A separate run passed all four original numerical inputs through both current helpers, including exact/real large angles and the two extreme matrix identities. The workspace angle check also passed both directions.",
+    "validation": "Integrated 72c5636 and required named native test execution alongside actual AppKit SVG raster evidence. Linux parsed the Apple source and passed the 60 shared exchanges. The XML checker recognized the original three appearance/source cases and the historical recognition case. It rejected an older report without the required SVG test. No Linux raster result is asserted.",
     "verificationRecord": "Docs/OfflineContinuation-2026-12-31.md",
     "previousImplementationCommit": "1e97c96009098713cdb685c8a74220401dfb4e3d",
-    "implementationParent": "8980bdb5b900d43412d2314ad1396a660608581e",
+    "implementationParent": "7914bf959dab7f47057fd94c874189aa47ca3859",
     "previousReferenceResults": "Docs/Evidence/Build60-ReferenceResults.json",
     "previousCI": "https://github.com/airanluo-dot/Axiom/actions/runs/52914142268",
     "previousCIResults": "Docs/Evidence/Cloud-Build64-Native.json",
     "ciStatus": "This local source has no Mac or physical acceptance yet. Read the latest source-specific links in Docs/DevelopmentProgress.md.",
-    "sourceFingerprint": "0941b011819b7ad3c05f457add18ff1d259c39fe920e454402f432792978801f",
+    "sourceFingerprint": "da92b1c6262bb554360cada83b8545f824107f817f7bf8b25c9cd5b6a8283517",
     "previousNativeCIResults": "Docs/Evidence/Cloud-Build64-Native.json",
     "lastCompleteSharedSourceFingerprint": "3c3be67526a7afe257021f790b0a1daadfc85eea998a93c502ce55f39af0476d",
     "lastCompleteSharedReferenceResults": "Docs/Evidence/Cloud-build64-Results.json",
-    "moduleReferenceResults": "Docs/Evidence/Cloud-HistoricalReadback65.json",
+    "moduleReferenceResults": "Docs/Evidence/Cloud-SVGDiscovery65.json",
     "conicReferenceResults": "Docs/Evidence/Build60-Conic-Results.json",
     "normalReferenceResults": "Docs/Evidence/Build60-Normal-Results.json",
     "mergedSource": "92d1709695eb16faadb61fb6d9ad1d68a7c61653",

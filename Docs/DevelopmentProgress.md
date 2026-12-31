@@ -1,5 +1,17 @@
 # Axiom development continuation
 
+## SVGDiscovery65 on `codex/cloud-computation-20261231`, build 65
+
+Parent `7914bf959dab7f47057fd94c874189aa47ca3859`. The source fingerprint is
+`da92b1c6262bb554360cada83b8545f824107f817f7bf8b25c9cd5b6a8283517`. [Results and commands](Evidence/Cloud-SVGDiscovery65.json)
+and [raw outputs](Evidence/Cloud-SVGDiscovery65.zip) are from Linux before the push.
+
+Integrated 72c5636 and required named native test execution alongside actual AppKit SVG raster evidence. Linux parsed the Apple source and passed the 60 shared exchanges. The XML checker recognized the original three appearance/source cases and the historical recognition case. It rejected an older report without the required SVG test. No Linux raster result is asserted.
+
+[SVG controls](NativeSVGDisplayValidation.md) describe the new native method
+and its required files. Next verify publication metadata, packaging and actual
+rendering in the combined PR. This checkpoint does not grant physical acceptance.
+
 ## HistoricalReadback65 on `codex/cloud-computation-20261231`, build 65
 
 Parent `8980bdb5b900d43412d2314ad1396a660608581e`. The source fingerprint is
@@ -207,6 +219,17 @@ Integrated the two-window XCTest changes from 08d9f4a and 7fc342f. The current v
 Read the [focused Mac run](https://github.com/airanluo-dot/Axiom/actions/runs/52933142628)
 for 7fc342f. The [previous source](Evidence/Cloud-Student-cea46e9.json) exercised a single document.
 Next integrate the calibrated offline and native PNG/PDF checks in the full workflow.
+
+## Native SVG decoder evidence still required
+
+Branch `codex/native-svg-20261231`, parent `c66511c0c6957e033a28cb459f63a80633290e7e`, Build 65.
+Added one native-only test for the AppKit decoder actually used by image blocks:
+the unchanged original SVG must match an independently encoded original PNG at
+72 interior pixel observations across 1x and 2x. It has not executed on macOS.
+[Exact scope and command](NativeSVGDisplayValidation.md). Preserve any real decode
+or rendering failure; byte roundtrips do not stand in for native SVG display.
+Next include this test in the same combined native run; no additional focused
+Mac build is triggered by this checkpoint.
 
 ## ConstraintProbeMerge on `codex/cloud-computation-20261231`, build 65
 
