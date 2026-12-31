@@ -1,0 +1,213 @@
+{
+  "schemaVersion": 1,
+  "sourceCommit": "1f931083db30960126c52b431291b9d977b8609c",
+  "sourceFingerprint": "c1d9196586ff73d0d67969cf8fdf7a9d2110efa94ff1a466ec5d9c289e0a5886",
+  "system": "Linux",
+  "architecture": "x86_64",
+  "startedAt": "2026-12-31T15:34:50.559349+00:00",
+  "sourceSHA256": "5dd37a2ac98d8fe38650f06e29a4109a4ce01121ab5feae3b87b1979fdd75eb1",
+  "headerSHA256": "78f1058a7252f8c3eb7b35eb8b090924fbc0c45ffed87eb50f1ce43fbd8fe3b8",
+  "checkerSHA256": "428e8d4e9967f4ca3a2daf390efd2891d6ff380736a690036f4e8751871b6533",
+  "referenceSHA256": "426b793b23a0e3a4eeb83c2a63df0f9a30b38c5ecf10548567ab6cc75a6ccf0e",
+  "results": [
+    {
+      "id": "unit",
+      "input": "1",
+      "expectedStatus": 0,
+      "expectedHex": "0x1.921fb54442d18p+1",
+      "status": 0,
+      "actualHex": "0x1.921fb54442d18p+1",
+      "workingPrecision": 128,
+      "passed": true
+    },
+    {
+      "id": "four",
+      "input": "4",
+      "expectedStatus": 0,
+      "expectedHex": "0x1.921fb54442d18p+2",
+      "status": 0,
+      "actualHex": "0x1.921fb54442d18p+2",
+      "workingPrecision": 128,
+      "passed": true
+    },
+    {
+      "id": "irrational",
+      "input": "4/3",
+      "expectedStatus": 0,
+      "expectedHex": "0x1.d05527b6e43d2p+1",
+      "status": 0,
+      "actualHex": "0x1.d05527b6e43d2p+1",
+      "workingPrecision": 128,
+      "passed": true
+    },
+    {
+      "id": "subnormal",
+      "input": "1/40966672143876732145176228848043091143928566425868314369800638377010779053124493714260960149070292229477000187962034707314131344279013990700557084216067703100110397626915930050017669416781158249744236172365003101763600273594402063864722325201532144604115521818460662623935143647469165084514879475815880467163982182410113805509643338164835839186040845030529294117697218294439255325218264815180040054295920900280527835303063728875285777248462704511695944824230554347848626506942611938335291999257755662113691788246053880398723321865319809478918081631431889557552749507834196358292243660837246218506196446294893757162080795972525602568587162635206656",
+      "expectedStatus": 0,
+      "expectedHex": "0x0.0000000000003p-1022",
+      "status": 0,
+      "actualHex": "0x0.0000000000003p-1022",
+      "workingPrecision": 128,
+      "passed": true
+    },
+    {
+      "id": "rescued-final-subnormal",
+      "input": "1/655466754302027714322819661568689458302857062813893029916810214032172464849991899428175362385124675671632003007392555317026101508464223851208913347457083249601766362030654880800282710668498531995907778757840049628217604377510433021835557203224514313665848349095370601982962298359506641352238071613054087474623714918561820888154293410637373426976653520488468705883155492711028085203492237042880640868734734404488445364849019662004572435975403272187135117187688869565578024111081791013364671988124090593819068611936862086379573149845116951662689306102910232920843992125347141732675898573395939496099143140718300114593292735560409641097394602163306496",
+      "expectedStatus": 0,
+      "expectedHex": "0x0.0000000000001p-1022",
+      "status": 0,
+      "actualHex": "0x0.0000000000001p-1022",
+      "workingPrecision": 128,
+      "passed": true
+    },
+    {
+      "id": "nonzero-underflow",
+      "input": "1/10487468068832443429165114585099031332845713005022288478668963424514759437599870390850805798161994810746112048118280885072417624135427581619342613559313331993628261792490478092804523370695976511934524460125440794051481670040166928349368915251592229018653573585525929631727396773752106261635809145808865399593979438696989134210468694570197974831626456327815499294130487883376449363255875792686090253899755750471815125837584314592073158975606452354994161875003021913049248385777308656213834751809985449501105097790989793382073170397521871226603028897646563726733503874005554267722814377174335031937586290251492801833492683768966554257558313634612903936",
+      "expectedStatus": 3,
+      "expectedHex": "0x0.0p+0",
+      "status": 3,
+      "actualHex": "0x0.0p+0",
+      "workingPrecision": 128,
+      "passed": true
+    },
+    {
+      "id": "finite-large",
+      "input": "2019812879456937956294679793041871997527756416857217752008146589220290946179243180824825088220182091480544872557618626218382472446905682568443009524153017695039429835456312255734387359399353256674753602399004223017299513665163734760114880896154760654411352865752269065180473493221316613037972024945245649095119645836854271401292810924160285593428511002207895128629862853708189137044278769634391162054011069795371475232403866084849896947018852869025231100827080451951695355294426263107822318857933207716854908911291043620940374829272062414888470322899339833471475133464576850290332404912809509262097240850691224764416",
+      "expectedStatus": 0,
+      "expectedHex": "0x1.921fb54442d18p+1023",
+      "status": 0,
+      "actualHex": "0x1.921fb54442d18p+1023",
+      "workingPrecision": 128,
+      "passed": true
+    },
+    {
+      "id": "overflow",
+      "input": "32317006071311007300714876688669951960444102669715484032130345427524655138867890893197201411522913463688717960921898019494119559150490921095088152386448283120630877367300996091750197750389652106796057638384067568276792218642619756161838094338476170470581645852036305042887575891541065808607552399123930385521914333389668342420684974786564569494856176035326322058077805659331026192708460314150258592864177116725943603718461857357598351152301645904403697613233287231227125684710820209725157101726931323469678542580656697935045997268352998638215525166389437335543602135433229604645318478604952148193555853611059596230656",
+      "expectedStatus": 3,
+      "expectedHex": "0x0.0p+0",
+      "status": 3,
+      "actualHex": "0x0.0p+0",
+      "workingPrecision": 128,
+      "passed": true
+    },
+    {
+      "id": "zero",
+      "input": "0",
+      "expectedStatus": 0,
+      "expectedHex": "0x0.0p+0",
+      "status": 0,
+      "actualHex": "0x0.0p+0",
+      "workingPrecision": 128,
+      "passed": true
+    },
+    {
+      "id": "negative-domain",
+      "input": "-1",
+      "expectedStatus": 2,
+      "expectedHex": "0x0.0p+0",
+      "status": 2,
+      "actualHex": "0x0.0p+0",
+      "workingPrecision": 128,
+      "passed": true
+    }
+  ],
+  "boundaries": [
+    {
+      "id": "empty-input",
+      "inputBytes": 0,
+      "expectedStatus": 1,
+      "status": 1,
+      "actualHex": "0x0.0p+0",
+      "workingPrecision": 0,
+      "passed": true
+    },
+    {
+      "id": "zero-denominator",
+      "inputBytes": 3,
+      "expectedStatus": 1,
+      "status": 1,
+      "actualHex": "0x0.0p+0",
+      "workingPrecision": 0,
+      "passed": true
+    },
+    {
+      "id": "unexpected-parameter",
+      "inputBytes": 1,
+      "expectedStatus": 1,
+      "status": 1,
+      "actualHex": "0x0.0p+0",
+      "workingPrecision": 0,
+      "passed": true
+    },
+    {
+      "id": "invalid-degree-mode",
+      "inputBytes": 1,
+      "expectedStatus": 1,
+      "status": 1,
+      "actualHex": "0x0.0p+0",
+      "workingPrecision": 0,
+      "passed": true
+    },
+    {
+      "id": "bounded-input-size",
+      "inputBytes": 200003,
+      "expectedStatus": 3,
+      "status": 3,
+      "actualHex": "0x0.0p+0",
+      "workingPrecision": 0,
+      "passed": true
+    }
+  ],
+  "verificationIssues": [],
+  "scope": "Actual isolated Scientific.cpp C ABI, exact inputs, independent Fraction/Machin/Decimal results and loaded native images. No UI acceptance.",
+  "buildCommand": [
+    "g++",
+    "-std=c++17",
+    "-O2",
+    "-fPIC",
+    "-shared",
+    "-I/__w/Axiom/Axiom/Sources/CNativeMath/include",
+    "-I/__w/Axiom/Axiom/.native-math/include",
+    "/__w/Axiom/Axiom/Sources/CNativeMath/Scientific.cpp",
+    "-L/__w/Axiom/Axiom/.native-math/lib",
+    "-Wl,-rpath,/__w/Axiom/Axiom/.native-math/lib",
+    "-lflint",
+    "-lmpfr",
+    "-lgmp",
+    "-o",
+    "/__w/Axiom/Axiom/artifacts/conic-area/libAxiomConicAreaTests.so"
+  ],
+  "build": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "librarySHA256": "29e40006dc8542d7c8c56fd2d68a7a8659222b1e76e823dbacce9a1a9dbff58f",
+  "loadedImages": {
+    "arb_sqrt": {
+      "path": "/__w/Axiom/Axiom/.native-math/lib/libflint.so.24.0.0",
+      "sha256": "317415fa387d06563ab283983c6dd813e4ee65b758e6fa00ae0cb3152d310475"
+    },
+    "arb_const_pi": {
+      "path": "/__w/Axiom/Axiom/.native-math/lib/libflint.so.24.0.0",
+      "sha256": "317415fa387d06563ab283983c6dd813e4ee65b758e6fa00ae0cb3152d310475"
+    },
+    "arb_get_interval_mpfr": {
+      "path": "/__w/Axiom/Axiom/.native-math/lib/libflint.so.24.0.0",
+      "sha256": "317415fa387d06563ab283983c6dd813e4ee65b758e6fa00ae0cb3152d310475"
+    },
+    "mpfr_get_d": {
+      "path": "/__w/Axiom/Axiom/.native-math/lib/libmpfr.so.6.2.2",
+      "sha256": "d5cf228be8142fd4039527b8b699127614aa15ae83d27bafa5a1ca2f131c00eb"
+    },
+    "__gmpq_canonicalize": {
+      "path": "/__w/Axiom/Axiom/.native-math/lib/libgmp.so.10.5.0",
+      "sha256": "469ebf30a55a118e59b5f06a46b9cf3ef91fe216c8406eb7834fc00c8c0f405b"
+    }
+  },
+  "sourceFingerprintAfter": "c1d9196586ff73d0d67969cf8fdf7a9d2110efa94ff1a466ec5d9c289e0a5886",
+  "caseCount": 15,
+  "passedCount": 15,
+  "passed": true,
+  "finishedAt": "2026-12-31T15:34:51.063878+00:00"
+}

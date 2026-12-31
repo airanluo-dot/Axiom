@@ -4296,6 +4296,12 @@
           "sourceFingerprint": "ffd60de87e5698dfc2b1df831fbb895e825531f672f646440a6f983177291245",
           "record": "Docs/Evidence/Cloud-EllipseArea73.json",
           "scope": "Exact positive determinant and nonempty shifted-level conditions distinguish real ellipses from unbounded or degenerate conics."
+        },
+        {
+          "build": 73,
+          "sourceFingerprint": "166d97c19d105931905140b2f8057d3227b95c35cb41fbe24d384b592f6ddfcb",
+          "record": "Docs/Evidence/Cloud-ExactAndRoundedEllipses73.json",
+          "scope": "The exactly scalable homogeneous image and the explicitly rounded polynomial are distinct inputs, separated by one ULP in area."
         }
       ]
     },
@@ -4768,6 +4774,12 @@
           "sourceFingerprint": "ffd60de87e5698dfc2b1df831fbb895e825531f672f646440a6f983177291245",
           "record": "Docs/Evidence/Cloud-EllipseArea73.json",
           "scope": "Rotated, dilated, reflected, translated and stored conic areas with a checked final projection."
+        },
+        {
+          "build": 73,
+          "sourceFingerprint": "166d97c19d105931905140b2f8057d3227b95c35cb41fbe24d384b592f6ddfcb",
+          "record": "Docs/Evidence/Cloud-ExactAndRoundedEllipses73.json",
+          "scope": "Verified full conic area and the represented coefficients without loosening a numeric tolerance."
         }
       ]
     },
@@ -10850,9 +10862,9 @@
     "build": 73,
     "branch": "codex/cloud-computation-20261231",
     "restoredCommit": "1d0745ae81c70933db1561661dfa92bdc8ed5745",
-    "implementationParent": "b1cfd0a65ebc04dc8714eca972a8365e8e7f64b1",
+    "implementationParent": "16ba7eab0a96819260659a245bdc779b66be3de0",
     "continuation": "Docs/DevelopmentProgress.md",
-    "validation": "Combined the restored-width observer and Finder routing diagnostics with the math changes. Native verification is separate.",
+    "validation": "Verified the difference between a directly transformed ellipse and explicitly rounded input coefficients. The original 35 inputs and expectations remain unchanged. Three additional protocol cases inspect both forms and the area of the explicitly rounded equation. The expanded 38-case suite passes on each interface, as do 192 selected XCTest, 15 direct ABI checks and all 31 retained complex RREF cases per helper.",
     "ciStatus": "This local source has no Mac or physical acceptance yet. Read the latest source-specific links in Docs/DevelopmentProgress.md.",
     "sourceIdentity": "Actual sourceCommit and sourceFingerprint are recorded by the executing CI tools; neither is invented before the integration commit.",
     "releaseStatus": "Blocked; all 358 original requirements remain pending final acceptance.",
@@ -10977,8 +10989,8 @@
       "geometryHistoricalRun": "https://github.com/airanluo-dot/Axiom/actions/runs/52938364155",
       "autosaveControlResults": "Docs/Evidence/Cloud-AutosaveControls65.json"
     },
-    "sourceFingerprint": "6528d473c227402db0c52c7d7d491e93f99728997d046332e836246d5ed6a222",
-    "moduleReferenceResults": "Docs/Evidence/Cloud-ComplexRREF73.json",
+    "sourceFingerprint": "166d97c19d105931905140b2f8057d3227b95c35cb41fbe24d384b592f6ddfcb",
+    "moduleReferenceResults": "Docs/Evidence/Cloud-ExactAndRoundedEllipses73.json",
     "previousCI": "https://github.com/airanluo-dot/Axiom/actions/runs/52966194388",
     "previousCIResults": "Docs/Evidence/Cloud-Native-d47f6f6.json",
     "parallelNativeStatistics": {

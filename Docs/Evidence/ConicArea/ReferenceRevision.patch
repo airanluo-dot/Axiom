@@ -1,0 +1,222 @@
+diff --git a/Docs/ValidationCases/ConicArea.json b/Docs/ValidationCases/ConicArea.json
+index 497545d22b5fb5cf68b9fcc9f032c5f43cd8091c..c06367da4f3a0b8f6afb24cbdfaa150f3492fc2d 100644
+--- a/Docs/ValidationCases/ConicArea.json
++++ b/Docs/ValidationCases/ConicArea.json
+@@ -129,7 +129,9 @@
+           "GEO-006",
+           "GEO-020",
+           "GEO-033"
+-        ]
++        ],
++        "coefficientProjection": "stored-binary64",
++        "basis": "The numerical conic transform explicitly returns binary64 coefficients. Independently round the ideal rational coefficients once, then evaluate the area of that stored polynomial with Fraction and Machin/Decimal; do not use the product area as a reference."
+       }
+     },
+     {
+@@ -1006,6 +1008,35 @@
+           "GEO-020",
+           "GEO-033"
+         ]
++      },
++      "numericScalar": true
++    },
++    {
++      "id": "negative-dilation-returned-coefficients",
++      "request": {
++        "operation": "evaluate",
++        "arguments": {
++          "expression": "dilate(ellipse((0,0),2,1),(0,0),-3)",
++          "angleMode": "radians"
++        }
++      },
++      "expected": {
++        "kind": "projected-conic",
++        "coefficients": [
++          "1/36",
++          "0",
++          "1/9",
++          "0",
++          "0",
++          "-1"
++        ],
++        "coefficientProjection": "stored-binary64",
++        "coverageIDs": [
++          "GEO-006",
++          "GEO-020",
++          "GEO-033"
++        ],
++        "basis": "Read the actual transformed coefficients and approximate types. Each coefficient must equal the independent nearest-even binary64 projection of its exact rational source."
+       }
+     }
+   ]
+diff --git a/script/test_conic_area_reference.py b/script/test_conic_area_reference.py
+index c368affcbc44b4f26a1aca46ca5dc60ed876be99..5e4f92e7fbb8c67d86203b98491de4fa846c2e2d 100644
+--- a/script/test_conic_area_reference.py
++++ b/script/test_conic_area_reference.py
+@@ -3,22 +3,28 @@
+ from decimal import Decimal, localcontext
+ from fractions import Fraction
+ from functools import lru_cache
++from copy import deepcopy
+ import json
+ import math
+ from pathlib import Path
+ import sys
+ 
+ from test_conic_transform_reference import rational
+-from test_exact_geometry_reference import check as check_error, check_value
++from test_exact_geometry_reference import check as check_error, check_value, unpack_mcp
+ from test_native_polynomial_solve_reference import main
+ from version import ROOT
+ 
+ FIXTURE = ROOT / 'Docs/ValidationCases/ConicArea.json'
+ 
+ 
+-def square_reference(coefficients):
++def square_reference(coefficients, coefficient_projection=None):
+     """Use the homogeneous 3x3 determinant, not the product's center evaluation."""
+-    a, b, c, d, e, f = map(rational, coefficients)
++    values = list(map(rational, coefficients))
++    if coefficient_projection == 'stored-binary64':
++        values = [Fraction.from_float(float(value)) for value in values]
++    elif coefficient_projection is not None:
++        raise ValueError('Unknown reference coefficient projection contract')
++    a, b, c, d, e, f = values
+     delta = 4*a*c-b*b
+     if delta <= 0:
+         return None
+@@ -83,7 +89,26 @@ def check(case, output, error):
+         target = ({'exact': expected['value']} if expected['scalarType'] == 'exact'
+                   else {'numeric': expected['value'], 'maxULPs': 0, 'scalarType': 'real'})
+         return check_value(output.get('value'), target)
+-    square = square_reference(expected['coefficients'])
++    if kind == 'projected-conic':
++        if error is not None or not isinstance(output, dict) or output.get('exact') is not False:
++            return ['The numerical conic image lost its approximate geometry contract']
++        try:
++            if set(output['value']) != {'geometry'}:
++                raise ValueError('A typed geometric object is required')
++            conic = output['value']['geometry']['_0']
++            if conic['kind'] != 'conic' or conic['points'] != [] or len(conic['parameters']) != 6:
++                raise ValueError('A general quadratic must have exactly six coefficients and no points')
++            for actual, source in zip(conic['parameters'], expected['coefficients']):
++                if set(actual) != {'real'} or set(actual['real']) != {'_0'}:
++                    raise ValueError('The numerical coefficient is not a stored real')
++                number = actual['real']['_0']
++                target = float(rational(source))
++                if type(number) not in (int, float) or not math.isfinite(number) or float(number).hex() != target.hex():
++                    raise ValueError('The stored binary64 coefficient differs from independent rounding')
++        except (KeyError, TypeError, ValueError) as failure:
++            return [str(failure)]
++        return []
++    square = square_reference(expected['coefficients'], expected.get('coefficientProjection'))
+     if kind == 'non-ellipse':
+         if square is not None:
+             return ['The independent determinant does not justify rejecting an ellipse']
+@@ -151,6 +176,39 @@ def verify(label, condition):
+         verify('reject '+label, bool(check(sample, bad, None)))
+     verify('reject exact relabel', bool(check(sample, {**good, 'exact': True}, None)))
+     verify('reject unexpected domain error', bool(check(sample, None, {'code': 'domain_error', 'message': 'unsupported'})))
++    # Ordinary numerical conic images have a declared binary64 coefficient
++    # boundary. Check its exact bits before measuring that different polynomial.
++    stored_a = Fraction.from_float(float(Fraction(1, 36)))
++    stored_c = Fraction.from_float(float(Fraction(1, 9)))
++    verify('stored A binary64 ratio', stored_a == Fraction(2001599834386887, 72057594037927936))
++    verify('stored C binary64 ratio', stored_c == Fraction(2001599834386887, 18014398509481984))
++    stored_pi_coefficient = Fraction(36028797018963968, 2001599834386887)
++    stored_square = square_reference(cases['negative-dilation']['expected']['coefficients'], 'stored-binary64')
++    verify('stored polynomial area identity', stored_square == stored_pi_coefficient**2)
++    verify('stored polynomial differs from the ideal input',
++           stored_square != 18**2 and projected_square(stored_square) != projected_square(Fraction(18**2)))
++    conic_reply = {'exact': False, 'value': {'geometry': {'_0': {'kind': 'conic', 'points': [],
++                   'parameters': [{'real': {'_0': float(rational(s))}} for s in ['1/36','0','1/9','0','0','-1']]}}}}
++    verify('independent stored coefficient reply', not check(cases['negative-dilation-returned-coefficients'], conic_reply, None))
++    malformed_conic = deepcopy(conic_reply)
++    malformed_conic['value']['geometry']['_0']['parameters'][0]['real']['_0'] = math.nextafter(float(Fraction(1,36)), math.inf)
++    verify('reject a changed stored coefficient', bool(check(cases['negative-dilation-returned-coefficients'], malformed_conic, None)))
++    scalar_reply = {'jsonrpc': '2.0', 'id': 'stored-document-measure', 'result': {'isError': False,
++        'structuredContent': {'result': projected_square(Fraction(4))},
++        'content': [{'type': 'text', 'text': repr(projected_square(Fraction(4)))}]}}
++    decoded, error, issues = unpack_mcp(scalar_reply, numeric_scalar=True)
++    verify('declared numeric scalar MCP wrapper',
++           not issues and error is None and not check(cases['stored-document-measure'], decoded, error))
++    for label, replacement in [('extra field', {'result': 2.0, 'extra': 1}),
++                               ('missing result', {}), ('boolean scalar', {'result': True}),
++                               ('bare number', 2.0)]:
++        bad = deepcopy(scalar_reply)
++        bad['result']['structuredContent'] = replacement
++        verify('reject scalar wrapper '+label, bool(unpack_mcp(bad, numeric_scalar=True)[2]))
++    disagreement = deepcopy(scalar_reply)
++    disagreement['result']['content'][0]['text'] = '0'
++    verify('reject scalar text disagreement', bool(unpack_mcp(disagreement, numeric_scalar=True)[2]))
++    verify('undeclared scalar wrapper stays rejected', bool(unpack_mcp(scalar_reply, numeric_scalar=False)[2]))
+     result = {'schemaVersion': 1, 'passed': True, 'referenceControlCount': len(checks),
+               'checks': checks, 'scope': 'Independent Fraction determinant and Machin/Decimal references; no product execution.'}
+     output = ROOT / 'artifacts/conic-area/ReferenceControls.json'
+diff --git a/Tests/AxiomAutomationTests/ConicAreaOperationTests.swift b/Tests/AxiomAutomationTests/ConicAreaOperationTests.swift
+index dfc46b057d21532946b816c1f33909df649e93b0..338138fa5e0ea29901b8bd8396f09fae38bcc98f 100644
+--- a/Tests/AxiomAutomationTests/ConicAreaOperationTests.swift
++++ b/Tests/AxiomAutomationTests/ConicAreaOperationTests.swift
+@@ -22,10 +22,34 @@ final class ConicAreaOperationTests: XCTestCase {
+     func testIndependentTransformCompositionsRetainAreaScaling() throws {
+         XCTAssertEqual(try area("area(rotate(ellipse((0,0),2,1),(0,0),90))", degrees: true).requireReal(), 2 * Double.pi)
+         XCTAssertEqual(try area("area(translate(ellipse((0,0),2,1),(3,4)))").requireReal(), 2 * Double.pi)
+-        XCTAssertEqual(try area("area(dilate(ellipse((0,0),2,1),(0,0),-3))").requireReal(), 56.548667764616276)
++        // The existing numerical transform stores rounded 1/36 and 1/9.
++        // The independent area of those IEEE coefficients is
++        // pi*36028797018963968/2001599834386887, not the ideal 18*pi.
++        XCTAssertEqual(try area("area(dilate(ellipse((0,0),2,1),(0,0),-3))").requireReal(), 56.54866776461628)
+         XCTAssertEqual(try area("area(reflect(ellipse((0,0),2,1),line((0,0),(1,0))))").requireReal(), 2 * Double.pi)
+     }
+ 
++    func testOrdinaryDilationReturnsTheDeclaredStoredDoubleCoefficients() throws {
++        let response = try AutomationService().execute(.init(operation: "evaluate", arguments: [
++            "expression": .string("dilate(ellipse((0,0),2,1),(0,0),-3)")]))
++        let value = try response["value"].decode(MathValue.self)
++        XCTAssertFalse(value.isExact)
++        let image = try XCTUnwrap(value.geometryValue)
++        XCTAssertEqual(image.kind, .conic)
++        XCTAssertTrue(image.points.isEmpty)
++        XCTAssertEqual(image.parameters.count, 6)
++        // These constants are the independently rounded IEEE encodings of
++        // 1/36 and 1/9; no measured area is used to infer a coefficient.
++        let expected: [Double] = [0x1.c71c71c71c71cp-6, 0, 0x1.c71c71c71c71cp-4, 0, 0, -1]
++        for (actual, target) in zip(image.parameters, expected) {
++            guard case .real(let number) = actual else {
++                XCTFail("A numerical conic coefficient must remain approximate")
++                continue
++            }
++            XCTAssertEqual(number.bitPattern, target.bitPattern)
++        }
++    }
++
+     func testSharedWorkspacePropertySurvivesSavedGeometryRoundTrip() throws {
+         let geometry = GeometryDocument(nodes: [
+             .init(id: "o", construction: .freePoint(.init(x: 0, y: 0))),
+diff --git a/Docs/GeometryBindings.md b/Docs/GeometryBindings.md
+index c86a0f344ecdfdc2c4f07f9ca6e2c56b1cc63bd6..922dd983fe277da071b3e7eff52f2f36d5837f55 100644
+--- a/Docs/GeometryBindings.md
++++ b/Docs/GeometryBindings.md
+@@ -57,10 +57,18 @@ legacy center/start/end construction explicitly. Circle and ellipse
+ `glider(object,t)` uses one full turn for an increase of one in `t`;
+ `gliderRadians` retains literal angular parameters used in existing files.
+ 
+-Line coefficients/intersections, polygon signed areas, rational coordinates and
+-exact similarities preserve rational values. Norms are exact when their square
+-roots are rational. Trigonometric angles, general conic intersections, arc-through
+-construction and the numerical constraint solver use binary64. Conversions reject
++Line coefficients/intersections, polygon signed areas and rational similarities
++of points, lines, rays, circles, polygons and source-defined arcs preserve their
++supported rational values. Norms are exact when their square roots are rational.
++General conic transformations currently use the numerical geometry backend and
++return an approximate quadratic with stored binary64 coefficients. Measurements
++of that typed value use those actual coefficients. There is no hidden exact
++conic-source field: even an exact ellipse followed by an exact dilation currently
++crosses this declared numerical boundary. The original expression can remain in
++the document, but the evaluated conic does not retain exact transformation
++provenance. Complete nested exact conic transformations remain a limitation.
++Trigonometric angles, the general conic numerical intersection fallback,
++arc-through construction and the numerical constraint solver use binary64. Conversions reject
+ unrepresentable coordinates. Undefined, coincident, degenerate and out-of-range
+ cases return errors or explicit degenerate objects according to the operation;
+ they are not replaced with invented points. Area/interior angles require a simple

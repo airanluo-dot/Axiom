@@ -1,0 +1,182 @@
+{
+  "schemaVersion": 1,
+  "recordedAtUTC": "2026-12-31T15:34:50.176551+00:00",
+  "sourceCommit": "1f931083db30960126c52b431291b9d977b8609c",
+  "baseCommit": "fe7709d2ad4109e2a352e4ed43984d54a2a7686e",
+  "productSourcesTree": "f8e2050429f8ecdd5a8f79397fa9a85d408cdca0",
+  "baseProductSourcesTree": "d4216f7ceb26dac6ed69b5547fb61afedd536bfe",
+  "sourceFingerprint": "c1d9196586ff73d0d67969cf8fdf7a9d2110efa94ff1a466ec5d9c289e0a5886",
+  "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+  "swiftVersion": "Swift version 6.2.4 (swift-6.2.4-RELEASE)\nTarget: x86_64-unknown-linux-gnu",
+  "runURL": "https://github.com/airanluo-dot/Axiom/actions/runs/52991532382",
+  "nativeUIExecuted": false,
+  "releaseAcceptance": "pending",
+  "branch": "codex/conic-area-20261231",
+  "runID": 52991532382,
+  "jobID": 164075063154,
+  "conclusion": "success",
+  "xctest": {
+    "elements": 191,
+    "unique": 191,
+    "failedMethods": 0,
+    "skips": 0,
+    "originalGeometryControls": 166,
+    "newAreaMethods": 17,
+    "existingScientificControls": 8,
+    "failureElements": 0,
+    "errorElements": 0
+  },
+  "results": {
+    "ReferenceResults.json": {
+      "sourceCommit": "1f931083db30960126c52b431291b9d977b8609c",
+      "caseCount": 36,
+      "verificationIssues": [],
+      "cliPassed": 36,
+      "mcpPassed": 36,
+      "passed": true
+    },
+    "ConicReferenceResults.json": {
+      "sourceCommit": "1f931083db30960126c52b431291b9d977b8609c",
+      "caseCount": 14,
+      "verificationIssues": [],
+      "cliPassed": 14,
+      "mcpPassed": 14,
+      "passed": true
+    },
+    "PlanarReferenceResults.json": {
+      "sourceCommit": "1f931083db30960126c52b431291b9d977b8609c",
+      "caseCount": 152,
+      "verificationIssues": [],
+      "cliPassed": 152,
+      "mcpPassed": 152,
+      "passed": true
+    },
+    "CenteredReferenceResults.json": {
+      "sourceCommit": "1f931083db30960126c52b431291b9d977b8609c",
+      "caseCount": 14,
+      "verificationIssues": [],
+      "cliPassed": 14,
+      "mcpPassed": 14,
+      "passed": true
+    },
+    "ArcReferenceResults.json": {
+      "sourceCommit": "1f931083db30960126c52b431291b9d977b8609c",
+      "verificationIssues": [],
+      "caseCount": 24,
+      "roundTripCount": 14,
+      "passed": true
+    },
+    "ReferenceControls.json": {
+      "passed": true,
+      "referenceControlCount": 40
+    },
+    "NativeResults.json": {
+      "sourceCommit": "1f931083db30960126c52b431291b9d977b8609c",
+      "verificationIssues": [],
+      "caseCount": 15,
+      "passedCount": 15,
+      "passed": true
+    }
+  },
+  "sourceArtifacts": [
+    {
+      "id": 18341670594,
+      "name": "Conic-area-1f931083db30960126c52b431291b9d977b8609c",
+      "size_in_bytes": 209100,
+      "url": "https://api.github.com/repos/airanluo-dot/Axiom/actions/artifacts/18341670594",
+      "archive_download_url": "https://api.github.com/repos/airanluo-dot/Axiom/actions/artifacts/18341670594/zip",
+      "expired": false,
+      "created_at": "2026-12-31T15:36:24Z",
+      "expires_at": "2027-01-14T15:36:23Z",
+      "updated_at": "2026-12-31T15:36:24Z",
+      "digest": "sha256:d8d335850b5c89861773bb5974395e968f9d582651e27df7b06dedadd5b6e039",
+      "workflow_run": {
+        "id": 52991532382,
+        "repository_id": 1518101032,
+        "head_repository_id": 1518101032,
+        "head_branch": "codex/conic-area-20261231",
+        "head_sha": "1f931083db30960126c52b431291b9d977b8609c"
+      }
+    }
+  ],
+  "nativeCache": "The original log explicitly reports Cache restored from key native-math-Linux-X64-a3f795c3e91860583b3e050e517304f001ba7742c7d2b080f912d502bf4ce495; native and SwiftMath checks still ran.",
+  "rawLog": {
+    "path": "job.log",
+    "bytes": 2787806,
+    "sha256": "69c2979a2c09f09ad4b5526a1bb8d1d610ebd7fa5cabd5ecc90df7c7c2015692"
+  },
+  "files": [
+    {
+      "path": "tests.xml",
+      "status": "present",
+      "bytes": 31040,
+      "sha256": "c825d24c2a7aa91be530cd5da6d9576628661252c788693d82a9125ebad2bebd"
+    },
+    {
+      "path": "SourceIdentity.json",
+      "status": "present",
+      "bytes": 733,
+      "sha256": "ebc3a267df82e17147b319c668aa77a237e727c5475ad0d356cbc39c9b20579a"
+    },
+    {
+      "path": "ReferenceResults.json",
+      "status": "present",
+      "bytes": 100983,
+      "sha256": "f74afdca416250e690da053c5d5f8bd1e9af0c91f4c91e8fd34ab21a06c7e80d"
+    },
+    {
+      "path": "ConicReferenceResults.json",
+      "status": "present",
+      "bytes": 85148,
+      "sha256": "843b748de632ceee8239c8ecc4568a095314dc239ffc96d6cdaec9d08f6c28ea"
+    },
+    {
+      "path": "PlanarReferenceResults.json",
+      "status": "present",
+      "bytes": 622846,
+      "sha256": "231fe48a7c5fa95c771aa61cdeacc8ac358bc1be1ff020403f6ccd0652537d4b"
+    },
+    {
+      "path": "ArcReferenceResults.json",
+      "status": "present",
+      "bytes": 308333,
+      "sha256": "0bec6d7898fd719bb15650b47a41b1b411fc3713c920e7ee6b10ac24774daadc"
+    },
+    {
+      "path": "ReferenceControls.json",
+      "status": "present",
+      "bytes": 1596,
+      "sha256": "b6ea5e4679cba52c366dd46ea1b23d43b31ce775789dd08acaf72af9b156cd82"
+    },
+    {
+      "path": "CenteredReferenceResults.json",
+      "status": "present",
+      "bytes": 77390,
+      "sha256": "312464bc94722bcacb88280917445343769309332eff3522999c08daaf7fc9cb"
+    },
+    {
+      "path": "NativeResults.json",
+      "status": "present",
+      "bytes": 9170,
+      "sha256": "729ee93dc901bacf2b15e2b9f1463667d4892671fa22f6141cc5013557752ed1"
+    }
+  ],
+  "integration": {
+    "referenceSuiteEntry": "test_conic_area_reference.py",
+    "referenceCommand": "python3 script/test_conic_area_reference.py",
+    "referenceCaseCountPerInterface": 36,
+    "referenceArtifact": "artifacts/conic-area/ReferenceResults.json",
+    "independentControlsCommand": "python3 script/test_conic_area_reference.py --self-test",
+    "independentControlCount": 40,
+    "nativeCommand": "python3 script/test_conic_area_native.py",
+    "nativeCaseCount": 15,
+    "nativeArtifact": "artifacts/conic-area/NativeResults.json",
+    "note": "The root owns aggregate registry/workflows; these files have not been changed by this branch."
+  },
+  "limits": [
+    "Linux x86_64 / Swift 6.2.4 only; no new macOS, native UI or physical acceptance.",
+    "General conic numerical transforms currently expose approximate binary64 coefficients without exact conicSource metadata. This limitation remains explicit.",
+    "The original 35 requests and 34 expected objects remain unchanged. One area reference explicitly models the documented stored-coefficient boundary, one scalar fixture opts into the existing MCP wrapper, and one actual coefficient-readback request was added. Original before and failed-first-after evidence remain.",
+    "The original full 358 requirements and all release gates remain pending and unchanged. No release tag/package was created."
+  ]
+}

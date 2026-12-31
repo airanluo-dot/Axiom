@@ -1,5 +1,15 @@
 # Axiom development continuation
 
+## ExactAndRoundedEllipses73 on `codex/cloud-computation-20261231`, build 73
+
+Parent `16ba7eab0a96819260659a245bdc779b66be3de0`. The source fingerprint is
+`166d97c19d105931905140b2f8057d3227b95c35cb41fbe24d384b592f6ddfcb`. [Results and commands](Evidence/Cloud-ExactAndRoundedEllipses73.json)
+and [raw outputs](Evidence/Cloud-ExactAndRoundedEllipses73.zip) are from Linux before the push.
+
+Verified the difference between a directly transformed ellipse and explicitly rounded input coefficients. The original 35 inputs and expectations remain unchanged. Three additional protocol cases inspect both forms and the area of the explicitly rounded equation. The expanded 38-case suite passes on each interface, as do 192 selected XCTest, 15 direct ABI checks and all 31 retained complex RREF cases per helper.
+
+Original exact dilation by −3 gives 56.548667764616276. The quadratic formed from the rounded binary64 values of 1/36 and 1/9 gives 56.54866776461628. [Independent projections and preserved records](ConicArea.md).
+
 ## RestoredWidth73 on `codex/cloud-student-20261231`, build 73
 
 Parent `6991494bae9436f19ec3521953e1084077b88843`. The source fingerprint is

@@ -26,6 +26,39 @@ final class ConicAreaOperationTests: XCTestCase {
         XCTAssertEqual(try area("area(reflect(ellipse((0,0),2,1),line((0,0),(1,0))))").requireReal(), 2 * Double.pi)
     }
 
+    func testExplicitlyRoundedCoefficientsDescribeADifferentEllipse() throws {
+        let response = try AutomationService().execute(.init(operation: "evaluate", arguments: [
+            "expression": .string("conic(real(complex(1/36,0)),real(complex(0,0)),real(complex(1/9,0)),real(complex(0,0)),real(complex(0,0)),real(complex(-1,0)))")]))
+        XCTAssertEqual(try area("area(conic(real(complex(1/36,0)),real(complex(0,0)),real(complex(1/9,0)),real(complex(0,0)),real(complex(0,0)),real(complex(-1,0))))").requireReal(), 56.54866776461628)
+        let value = try response["value"].decode(MathValue.self)
+        XCTAssertFalse(value.isExact)
+        let image = try XCTUnwrap(value.geometryValue)
+        XCTAssertEqual(image.kind, .conic)
+        XCTAssertTrue(image.points.isEmpty)
+        XCTAssertEqual(image.parameters.count, 6)
+        // These constants are the independently rounded IEEE encodings of
+        // 1/36 and 1/9; no measured area is used to infer a coefficient.
+        let expected: [Double] = [0x1.c71c71c71c71cp-6, 0, 0x1.c71c71c71c71cp-4, 0, 0, -1]
+        for (actual, target) in zip(image.parameters, expected) {
+            guard case .real(let number) = actual else {
+                XCTFail("A numerical conic coefficient must remain approximate")
+                continue
+            }
+            XCTAssertEqual(number.bitPattern, target.bitPattern)
+        }
+    }
+
+    func testExactDilationKeepsTheRepresentableCoefficientRatios() throws {
+        let expression = "dilate(ellipse((0,0),2,1),(0,0),-3)"
+        let response = try AutomationService().execute(.init(operation: "evaluate", arguments: [
+            "expression": .string(expression)]))
+        let value = try response["value"].decode(MathValue.self)
+        XCTAssertFalse(value.isExact)
+        let object = try XCTUnwrap(value.geometryValue)
+        XCTAssertEqual(object.kind, .conic)
+        XCTAssertEqual(object.parameters, [1, 0, 4, 0, 0, -36].map { .real(Double($0)) })
+    }
+
     func testSharedWorkspacePropertySurvivesSavedGeometryRoundTrip() throws {
         let geometry = GeometryDocument(nodes: [
             .init(id: "o", construction: .freePoint(.init(x: 0, y: 0))),

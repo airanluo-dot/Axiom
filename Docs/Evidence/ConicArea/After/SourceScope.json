@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "baseCommit": "fe7709d2ad4109e2a352e4ed43984d54a2a7686e",
+  "verifiedCommit": "1f931083db30960126c52b431291b9d977b8609c",
+  "productSourcesTree": "f8e2050429f8ecdd5a8f79397fa9a85d408cdca0",
+  "productSourceCommit": "728f81232f3ed701f654b72ec32451e9ea73b8c5",
+  "productSourcesUnchangedAfterFirstRepair": true,
+  "changedExistingProductFiles": [
+    {
+      "path": "Sources/AxiomGeometry/Primitives.swift",
+      "before": "e41ad4c26b2604f7658bd2ee2b435bce91a26474",
+      "after": "3cd265ee930480d8d117160dcaa18c7a8dcd906e"
+    },
+    {
+      "path": "Sources/AxiomMath/GeometryFunctions.swift",
+      "before": "36e68b77350b6a4c1c97c61f83556265d3e008f8",
+      "after": "85438d8764f534aa97e3c7bc80fac37108f9abde"
+    },
+    {
+      "path": "Sources/AxiomMath/ScalarElementary.swift",
+      "before": "e06a2e6ac4a2dd0750c72c74445add466e5f8efc",
+      "after": "57297c44313b9f094290bc7db1f57396a12629a9"
+    },
+    {
+      "path": "Sources/CNativeMath/Scientific.cpp",
+      "before": "db628157a3cf931fdc7e76121e9ceed66bb2c06f",
+      "after": "870e6d28e4b87facd147456cf9db0bc667e95f19"
+    },
+    {
+      "path": "Sources/CNativeMath/include/AxiomScientific.h",
+      "before": "1fea25b87bee605481f6c152f620c38b98f258e7",
+      "after": "08e2e30189ccaa01f79cfb068e33ebcb96bd3789"
+    }
+  ],
+  "addedProductFiles": [
+    {
+      "path": "Sources/AxiomMath/ConicArea.swift",
+      "sha": "440cc59a1e79629fe7a8e664ff6eb441d04135fd"
+    }
+  ],
+  "existingTestFiles": 315,
+  "changedExistingTestFiles": [],
+  "protectedFiles": [
+    {
+      "path": "AGENTS.md",
+      "before": "aa259f15ce6d7522a6c0e978db93bdb707a07401",
+      "after": "aa259f15ce6d7522a6c0e978db93bdb707a07401",
+      "unchanged": true
+    },
+    {
+      "path": "Docs/ProductRequirements.md",
+      "before": "4e3f34fa2a18e754d59e5dcb102ca1241c25a05b",
+      "after": "4e3f34fa2a18e754d59e5dcb102ca1241c25a05b",
+      "unchanged": true
+    },
+    {
+      "path": "Docs/CoverageBaseline.json",
+      "before": "ddb9ff0b06239aaf7e7dcec1ebf5607123276d8f",
+      "after": "ddb9ff0b06239aaf7e7dcec1ebf5607123276d8f",
+      "unchanged": true
+    },
+    {
+      "path": "Docs/Coverage.json",
+      "before": "61dd4be48b21c7b36dce1ba12357e7ae2d794e9a",
+      "after": "61dd4be48b21c7b36dce1ba12357e7ae2d794e9a",
+      "unchanged": true
+    },
+    {
+      "path": "Docs/Acceptance.md",
+      "before": "8d99a4737a3104f504131fb89542e1e182cb9304",
+      "after": "8d99a4737a3104f504131fb89542e1e182cb9304",
+      "unchanged": true
+    },
+    {
+      "path": "Sources/AxiomVersion/Resources/Version.json",
+      "before": "9e3299a5784cbe8bfb1140e3ab4f2a76a6586189",
+      "after": "9e3299a5784cbe8bfb1140e3ab4f2a76a6586189",
+      "unchanged": true
+    },
+    {
+      "path": "script/release_gate.py",
+      "before": "d25b1fd9b8973149870d0d4ba376a3079c0f0051",
+      "after": "d25b1fd9b8973149870d0d4ba376a3079c0f0051",
+      "unchanged": true
+    },
+    {
+      "path": "script/test_coverage_gate.py",
+      "before": "615b4c2c056a76e5313437facc83477cced0c9fb",
+      "after": "615b4c2c056a76e5313437facc83477cced0c9fb",
+      "unchanged": true
+    },
+    {
+      "path": ".github/workflows/release.yml",
+      "before": "c6c4e1dcb7bc1242e7a3ae637b79820108596392",
+      "after": "c6c4e1dcb7bc1242e7a3ae637b79820108596392",
+      "unchanged": true
+    },
+    {
+      "path": ".github/workflows/verify.yml",
+      "before": "effb601fc1c5514c0cca53c06b6f78ffd3c2ceef",
+      "after": "effb601fc1c5514c0cca53c06b6f78ffd3c2ceef",
+      "unchanged": true
+    },
+    {
+      "path": "ThirdParty/native-math.lock.json",
+      "before": "df5c39e5ea05bb8611dbad195fd381e77ff7672a",
+      "after": "df5c39e5ea05bb8611dbad195fd381e77ff7672a",
+      "unchanged": true
+    },
+    {
+      "path": "Package.swift",
+      "before": "54480d46a4f07240e364c1d25a6a0024c367f2bb",
+      "after": "54480d46a4f07240e364c1d25a6a0024c367f2bb",
+      "unchanged": true
+    },
+    {
+      "path": "script/run_reference_checks.py",
+      "before": "d1d5603544ba3156feb9278594d4420e20607b24",
+      "after": "d1d5603544ba3156feb9278594d4420e20607b24",
+      "unchanged": true
+    }
+  ],
+  "originalBaselineMethodsRetained": true,
+  "originalBaselineMethodCount": 182,
+  "referenceRevision": "../ReferenceRevision.json",
+  "revisionPatch": "../ReferenceRevision.patch",
+  "verifiedMethodCount": 191,
+  "additionalMethodsSinceOriginalBaseline": 9
+}

@@ -102,3 +102,24 @@ uses the original explicit numeric return-type declaration to unwrap its single
 result field, retaining the text comparison. The 35 original requests and
 expectations are unchanged. [Combined receipts](Evidence/Cloud-EllipseArea73.json)
 include the initial failures and the successful combined run.
+
+## Distinct coefficient inputs
+
+The [alternate reference revision](Evidence/ConicArea/ReferenceRevision.json)
+checks the polynomial obtained by rounding 1/36 and 1/9 independently.
+Its original logs, changed fixtures and source identities remain in the
+historical archive. That input is different from a common-scale projection
+of the original exact dilation. The integrated suite preserves all 35 original
+requests and expectations. Three additional calls inspect the scaled
+coefficients, supply the independently rounded inputs explicitly and measure
+their area. The two results are separated by one representable step.
+
+- The dilation by −3 of the ellipse with semiaxes 2 and 1 gives 18π,
+  rounded to 56.548667764616276.
+- The typed quadratic constructed with the rounded coefficients has area
+  π × 36028797018963968 / 2001599834386887, rounded to 56.54866776461628.
+
+The checker continues to compare all numeric components exactly. An equation
+for an arbitrary rotation may not admit any exactly proportional binary64
+representation. The numerical backend keeps its established finite
+approximation in that case.

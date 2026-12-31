@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "beforeCommit": "b115e4011dc5a808d3d62b73d63196dc2d67dc94",
+  "afterCommit": "1f931083db30960126c52b431291b9d977b8609c",
+  "patchFile": "ReferenceRevision.patch",
+  "patchSHA256": "c7d085e3f2eed3dd723da8a193f54b63838f0c2c1e1b8d3ca9ccba09da45ef6e",
+  "description": "Unified headers assembled from the before/after Git blob identities; each hunk body is retained verbatim from the immutable GitHub commit API response.",
+  "files": [
+    {
+      "path": "Docs/ValidationCases/ConicArea.json",
+      "beforeGitBlob": "497545d22b5fb5cf68b9fcc9f032c5f43cd8091c",
+      "afterGitBlob": "c06367da4f3a0b8f6afb24cbdfaa150f3492fc2d",
+      "beforeSHA256": "e0217efa8bad9ba0ca3c14ce42d4230bffaae7b258d20a5cb7327991f9fc3491",
+      "afterSHA256": "6745c29d11b44a60e2148f0fb3dbfd16a2df4d3f0816f0558656bcc23273f9f1",
+      "rawGitHubPatchSHA256": "4f2a6c2f6fa48a7e2a1c61746a91a2978178bffbc2fc1f0543505f2e03fa637e",
+      "additions": 32,
+      "deletions": 1
+    },
+    {
+      "path": "script/test_conic_area_reference.py",
+      "beforeGitBlob": "c368affcbc44b4f26a1aca46ca5dc60ed876be99",
+      "afterGitBlob": "5e4f92e7fbb8c67d86203b98491de4fa846c2e2d",
+      "beforeSHA256": "8bc90284593c346d3cd87a139b4083ffe8f5a64775f8962a45364d638763022e",
+      "afterSHA256": "426b793b23a0e3a4eeb83c2a63df0f9a30b38c5ecf10548567ab6cc75a6ccf0e",
+      "rawGitHubPatchSHA256": "fdd2762e0eed85dffae62d0428bd3be8331c3c361d37931e0a1ac57f16bb6e1d",
+      "additions": 62,
+      "deletions": 4
+    },
+    {
+      "path": "Tests/AxiomAutomationTests/ConicAreaOperationTests.swift",
+      "beforeGitBlob": "dfc46b057d21532946b816c1f33909df649e93b0",
+      "afterGitBlob": "338138fa5e0ea29901b8bd8396f09fae38bcc98f",
+      "beforeSHA256": "17cd65eb594b2afc20bda70b9ac7114fb3cb5d7c02442c45317c76312ac26385",
+      "afterSHA256": "53036661ebf24f35b8e6fa8a4b99e6014da99224f7dbe8b1f93c0239ce4c69f1",
+      "rawGitHubPatchSHA256": "a4d64c72f3099c73ab4e90d5a90c8e7a54433baabd205c241cf1fc87e234b123",
+      "additions": 25,
+      "deletions": 1
+    },
+    {
+      "path": "Docs/GeometryBindings.md",
+      "beforeGitBlob": "c86a0f344ecdfdc2c4f07f9ca6e2c56b1cc63bd6",
+      "afterGitBlob": "922dd983fe277da071b3e7eff52f2f36d5837f55",
+      "beforeSHA256": "31c0f8b2bc8e56ad58048f88c1518a67ef7eb87f2f6050e833bf729c6c274bb9",
+      "afterSHA256": "b38062f6e1c7cab1b03143e4539ea560fc59f1aa5c5d9550489db2432397d3f6",
+      "rawGitHubPatchSHA256": "d1598d9169e051cbae11e359a882976c322eda3d0c8f9fe260e551ab7e72dc60",
+      "additions": 12,
+      "deletions": 4
+    }
+  ]
+}
