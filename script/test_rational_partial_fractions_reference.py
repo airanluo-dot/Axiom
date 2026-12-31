@@ -148,11 +148,20 @@ def real_decimal(output):
     raise ValueError('The actual evaluator did not return a real scalar')
 
 
-def protocol_check(binary, protocol, document):
+def protocol_check(binary, protocol, document, *, on_record=None):
     cases, reference = document['cases'], document['reference']
+    transcripts = {}
+
+    def invoke_phase(phase, requests):
+        def retain(record):
+            # Retain the original subprocess observation before any JSON parsing
+            # or reply-count check can raise in the shared transport helper.
+            transcripts[phase] = record
+            if on_record is not None:
+                on_record(protocol, phase, requests, record)
+        return invoke(binary, protocol, requests, on_record=retain)
     initial = [{'id': case['id'], 'request': request(case, 'integrate', case['source'])} for case in cases]
-    replies, transcript, transport = invoke(binary, protocol, initial)
-    transcripts = {'integrate': transcript}
+    replies, transcript, transport = invoke_phase('integrate', initial)
     records, derivatives = {}, []
     for case in cases:
         raw, output, error, issues = replies[case['id']]
@@ -178,7 +187,7 @@ def protocol_check(binary, protocol, document):
         derivatives.append({'id': case['id'] + '/differentiate', 'caseID': case['id'],
                             'request': request(case, 'differentiate', source)})
     if derivatives:
-        replies, transcript, issues = invoke(binary, protocol, derivatives)
+        replies, transcript, issues = invoke_phase('differentiateReturnedPrimitive', derivatives)
         transcripts['differentiateReturnedPrimitive'] = transcript
         transport += issues
         for item in derivatives:
@@ -210,7 +219,7 @@ def protocol_check(binary, protocol, document):
                     'kind': kind, 'point': point, 'excluded': True,
                     'request': request(case, 'evaluate', source, point=point)})
     if evaluations:
-        replies, transcript, issues = invoke(binary, protocol, evaluations)
+        replies, transcript, issues = invoke_phase('evaluateReturnedExpressions', evaluations)
         transcripts['evaluateReturnedExpressions'] = transcript
         transport += issues
         by_id = {case['id']: case for case in cases}
@@ -278,7 +287,47 @@ def main():
         'binarySHA256': {name: digest(binary / name) for name in ('axiom', 'axiom-mcp')},
         'adjacentResourceSHA256': adjacent_resources(binary), 'caseCount': len(document['cases']),
         'scope': __doc__, 'nativeExecuted': False, 'fullFeatureAcceptance': False,
-        'results': [], 'transcripts': {}, 'verificationIssues': [], 'requestCounts': {}}
+        'results': [], 'transcripts': {}, 'verificationIssues': [], 'requestCounts': {},
+        'protocolStatus': {name: 'not_started' for name in ('CLI', 'MCP')},
+        'protocolErrors': {}, 'lastObservedPhase': {}, 'attemptedRequestCounts': {},
+        'transcriptFiles': {}, 'incompleteCountSemantics':
+            'A null passing count means protocol verification did not complete; it is not a count of mathematical assertion failures.'}
+
+    def save_receipt():
+        args.output.parent.mkdir(parents=True, exist_ok=True)
+        args.output.write_text(json.dumps(receipt, ensure_ascii=False, indent=2) + '\n')
+
+    def retain_phase(protocol, phase, requests, record):
+        receipt['transcripts'].setdefault(protocol, {})[phase] = record
+        receipt['lastObservedPhase'][protocol] = phase
+        receipt['attemptedRequestCounts'][protocol] = receipt['attemptedRequestCounts'].get(protocol, 0) + len(requests)
+        # Every original stdin/stdout/stderr/exit/timeout is written immediately,
+        # together with the exact request identities and source/helper identity.
+        observation = {
+            'schemaVersion': 1, 'recordedAt': datetime.now(timezone.utc).isoformat(),
+            'sourceCommit': receipt['sourceCommit'], 'sourceFingerprint': receipt['sourceFingerprint'],
+            'system': receipt['system'], 'architecture': receipt['architecture'],
+            'binarySHA256': receipt['binarySHA256'],
+            'adjacentResourceSHA256': receipt['adjacentResourceSHA256'],
+            'fixtureSHA256': receipt['fixtureSHA256'], 'scriptSHA256': receipt['scriptSHA256'],
+            'protocol': protocol, 'phase': phase, 'requestCount': len(requests),
+            'requests': requests, 'transcript': record,
+            'sourceFingerprintAfterCommand': source_fingerprint(),
+            'binarySHA256AfterCommand': {name: digest(binary / name) for name in ('axiom', 'axiom-mcp')},
+            'mathematicalVerificationCompleted': False,
+        }
+        path = args.output.parent / (args.output.stem + '-transcripts') / (protocol + '-' + phase + '.json')
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(json.dumps(observation, ensure_ascii=False, indent=2) + '\n')
+        receipt['transcriptFiles'].setdefault(protocol, {})[phase] = {
+            'path': str(path), 'bytes': path.stat().st_size, 'sha256': digest(path)}
+        save_receipt()
+        if observation['sourceFingerprintAfterCommand'] != receipt['sourceFingerprint']:
+            raise ValueError('Source changed during a protocol command')
+        if observation['binarySHA256AfterCommand'] != receipt['binarySHA256']:
+            raise ValueError('A helper executable changed during a protocol command')
+
+    save_receipt()
     try:
         actual = run([binary / 'axiom', '--version'])
         receipt['transcripts']['version'] = actual
@@ -296,14 +345,26 @@ def main():
             raise ValueError('The actual helper does not report the locked mature rational polynomial backend')
         protocols = {}
         for protocol in ('CLI', 'MCP'):
-            records, transcripts, issues, count = protocol_check(binary, protocol, document)
-            protocols[protocol] = records
-            receipt['transcripts'][protocol] = transcripts
-            receipt['verificationIssues'] += issues
-            receipt['requestCounts'][protocol] = count
+            receipt['protocolStatus'][protocol] = 'running'
+            save_receipt()
+            try:
+                records, transcripts, issues, count = protocol_check(binary, protocol, document, on_record=retain_phase)
+                protocols[protocol] = records
+                receipt['transcripts'][protocol] = transcripts
+                receipt['verificationIssues'] += issues
+                receipt['requestCounts'][protocol] = count
+                receipt['protocolStatus'][protocol] = 'completed'
+            except (ValueError, KeyError, IndexError, TypeError, ArithmeticError, OSError) as failure:
+                receipt['protocolStatus'][protocol] = 'incomplete'
+                receipt['protocolErrors'][protocol] = {
+                    'type': type(failure).__name__, 'message': str(failure),
+                    'lastObservedPhase': receipt['lastObservedPhase'].get(protocol)}
+                receipt['verificationIssues'].append(protocol + ': ' + str(failure))
+            save_receipt()
         for case in document['cases']:
-            a, b = protocols['CLI'][case['id']], protocols['MCP'][case['id']]
-            if a['observed'] != b['observed']:
+            a = protocols.get('CLI', {}).get(case['id'])
+            b = protocols.get('MCP', {}).get(case['id'])
+            if a is not None and b is not None and a['observed'] != b['observed']:
                 b['issues'].append('CLI and MCP returned different mathematical observations')
                 b['passed'] = False
             receipt['results'].append({'id': case['id'], 'reference': case, 'CLI': a, 'MCP': b})
@@ -318,15 +379,17 @@ def main():
         receipt['verificationIssues'].append('A helper executable changed during verification')
     if adjacent_resources(binary) != receipt['adjacentResourceSHA256']:
         receipt['verificationIssues'].append('Adjacent executable resources changed during verification')
-    receipt['cliPassed'] = sum(item['CLI']['passed'] for item in receipt['results'])
-    receipt['mcpPassed'] = sum(item['MCP']['passed'] for item in receipt['results'])
+    for protocol, key in (('CLI', 'cliPassed'), ('MCP', 'mcpPassed')):
+        receipt[key] = (sum(item[protocol]['passed'] for item in receipt['results'])
+                        if receipt['protocolStatus'][protocol] == 'completed' else None)
     receipt['passed'] = (not receipt['verificationIssues'] and len(receipt['results']) == len(document['cases'])
+                         and all(value == 'completed' for value in receipt['protocolStatus'].values())
                          and receipt['cliPassed'] == receipt['mcpPassed'] == len(document['cases']))
     receipt['finishedAt'] = datetime.now(timezone.utc).isoformat()
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(receipt, ensure_ascii=False, indent=2) + '\n')
     print(json.dumps({key: receipt[key] for key in
-        ('sourceCommit', 'caseCount', 'cliPassed', 'mcpPassed', 'requestCounts', 'verificationIssues', 'passed')}))
+        ('sourceCommit', 'caseCount', 'cliPassed', 'mcpPassed', 'requestCounts', 'protocolStatus', 'protocolErrors', 'verificationIssues', 'passed')}))
     return 0 if receipt['passed'] else 1
 
 
