@@ -1,5 +1,23 @@
 # Axiom development continuation
 
+## Build 77 · 两种配置的交叉验证
+
+[6a2ecef](https://github.com/airanluo-dot/Axiom/commit/6a2ecefdeb5b5d6d45c9b2ef93efa75bb129c8ec)
+与 PR 4 临时合并 `90aa412` 的 Git 树相同。
+[本地 59 条命令](Evidence/Cloud-Verification77/Cloud-clean77-Results.json)、
+[独立优化版 24 组](Evidence/Cloud-Verification77/Cloud-Optimized77.json)和
+[GitHub Linux](Evidence/Cloud-Verification77/Cloud-Portable-90aa412.json)已分别核验。
+两个 Linux 环境各通过 1,611 项 XCTest、75 项 Swift Testing 和 78 套接口检查。
+[云端优化版](Evidence/Cloud-Verification77/OptimizedGitHub.json)复核了 10 组实际调用。
+
+- [区间对照与新增探针](Evidence/Cloud-Verification77/ExtraChecks.json)保留旧失败。
+  39 组参数、每组两条路径，原请求字节与数学参考保持一致，每端 20/78 提升到 78/78。
+  独立直接积分密度的 208 个案例也逐位吻合。
+- [试用流程](Evidence/Cloud-Verification77/Cloud-Trial77.json)和
+  [旧文档兼容](Evidence/Cloud-Verification77/Cloud-Compatibility77.json)通过。
+- 补充复矩阵构造每端 255 项通过。旋转椭圆的独立弧长探针每端 52/80 通过，
+  16 项转换报错、12 项相差一个浮点间隔。两种配置都复现，原始记录未覆盖。
+
 ## Build 77 · 同仓库合并验证
 
 本版本继承 [PR 4](https://github.com/airanluo-dot/Axiom/pull/4) 的试用规则、原 358 项、

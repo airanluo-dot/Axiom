@@ -1,0 +1,71 @@
+{
+  "sourceCommit": "6a2ecefdeb5b5d6d45c9b2ef93efa75bb129c8ec",
+  "sourceFingerprint": "4a0fab85dcc0c36485394b3cb1eed81278f3b7b5f8a4f6ee956e3f87e3b48cc4",
+  "configurations": {
+    "debug": {
+      "protocols": {
+        "CLI": {
+          "studentIntervalRequestsIdentical": true,
+          "priorStudentPassed": 20,
+          "studentPassed": 78,
+          "complexSpacesPassed": 255,
+          "ellipsePerimeterPassed": 52,
+          "ellipsePerimeterTotal": 80,
+          "rotatedEllipseRangeErrors": 16,
+          "rotatedEllipseRoundingDifferences": 12
+        },
+        "MCP": {
+          "studentIntervalRequestsIdentical": true,
+          "priorStudentPassed": 20,
+          "studentPassed": 78,
+          "complexSpacesPassed": 255,
+          "ellipsePerimeterPassed": 52,
+          "ellipsePerimeterTotal": 80,
+          "rotatedEllipseRangeErrors": 16,
+          "rotatedEllipseRoundingDifferences": 12
+        }
+      },
+      "binarySHA256": {
+        "axiom": "286c3711c8b1c8685daca82e884a722cb880d2242b1a298bb03c5051cdcd3d8c",
+        "axiom-mcp": "02bb45a2573f636ef441ee4f6f09766681eb188eb57530760e1ff680eefba05c"
+      }
+    },
+    "release": {
+      "protocols": {
+        "CLI": {
+          "studentIntervalRequestsIdentical": true,
+          "priorStudentPassed": 20,
+          "studentPassed": 78,
+          "complexSpacesPassed": 255,
+          "ellipsePerimeterPassed": 52,
+          "ellipsePerimeterTotal": 80,
+          "rotatedEllipseRangeErrors": 16,
+          "rotatedEllipseRoundingDifferences": 12
+        },
+        "MCP": {
+          "studentIntervalRequestsIdentical": true,
+          "priorStudentPassed": 20,
+          "studentPassed": 78,
+          "complexSpacesPassed": 255,
+          "ellipsePerimeterPassed": 52,
+          "ellipsePerimeterTotal": 80,
+          "rotatedEllipseRangeErrors": 16,
+          "rotatedEllipseRoundingDifferences": 12
+        }
+      },
+      "binarySHA256": {
+        "axiom": "dda4cd0d7caf55f645a8c9bfa34c6414a9fdc333f4e29e779b1c7b8c44e9db45",
+        "axiom-mcp": "d4f19378056ab3f518d39b939bd386f3c2a8215c7ea5506e4c1edc96134a9ae3"
+      }
+    }
+  },
+  "probeSummary": "Gaussian integer matrices constructed as [I;C] U [I,D], plus 80 independent perimeter checks. The rotated ellipse failures are retained. The Student t probe integrates a normalized density directly at two working precisions.",
+  "software": "mpmath 1.3.0 (test only)",
+  "scope": "Linux. No release artifact, native UI, general accuracy guarantee or feature sign-off is established here.",
+  "independentStudentIntervals": 208,
+  "originals": {
+    "file": "ExtraChecks.zip",
+    "bytes": 254735,
+    "sha256": "1cf747c219f63c5f614adc9be1b46e866435c0fde8895639b1340ed2963000ce"
+  }
+}
