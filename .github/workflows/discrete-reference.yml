@@ -2,6 +2,7 @@ name: Focused discrete distribution reference
 on:
   push:
     branches: [codex/discrete-distribution-20261231]
+    paths: ['Sources/**', 'Tests/**', 'script/**', 'Docs/ValidationCases/DiscreteDistribution.json', '.github/workflows/discrete-reference.yml']
 permissions:
   contents: read
 concurrency:
@@ -52,8 +53,31 @@ jobs:
           swift --version
           swift build --product axiom 2>&1 | tee artifacts/discrete-distribution/cli-build.log
           swift build --product axiom-mcp 2>&1 | tee artifacts/discrete-distribution/mcp-build.log
+      - name: Run focused distribution and bridge XCTest regressions
+        run: |
+          set -o pipefail
+          swift test --parallel --filter 'DiscreteMeasureTests|DiscreteDistributionModelTests|DiscreteDistributionBridgeTests|DistributionTailTests|DistributionDensityScalingTests|DistributionMomentScalingTests|StatisticalValueTests|StatisticalValueBridgeTests' --xunit-output artifacts/discrete-distribution/swift-tests.xml 2>&1 | tee artifacts/discrete-distribution/swift-tests.log
       - name: Check fixed discrete-measure references
+        if: ${{ !cancelled() }}
         run: python3 script/test_discrete_distribution_reference.py
+      - name: Preserve readable result diagnostics
+        if: always()
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          path = Path('artifacts/discrete-distribution/ReferenceResults.json')
+          if not path.is_file():
+              print('AXIOM_DISCRETE_RECEIPT_MISSING')
+              raise SystemExit(1)
+          receipt = json.loads(path.read_text())
+          print('AXIOM_DISCRETE_METADATA '+json.dumps({key: receipt[key] for key in (
+              'sourceCommit', 'sourceFingerprint', 'version', 'binarySHA256', 'caseCount',
+              'cliPassed', 'mcpPassed', 'verificationIssues', 'passed')}))
+          for row in receipt['results']:
+              if not row['CLI']['passed'] or not row['MCP']['passed']:
+                  print('AXIOM_DISCRETE_FAILED_CASE '+json.dumps(row, separators=(',', ':')))
+          PY
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:

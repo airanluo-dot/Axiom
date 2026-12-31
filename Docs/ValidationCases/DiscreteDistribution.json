@@ -969,6 +969,228 @@
         "binary64": "1e308"
       },
       "basis": "The exact population standard deviation is the supplied positive endpoint, although variance is outside binary64."
+    },
+    {
+      "id": "structured-sampling-fixed-seed",
+      "request": {
+        "operation": "batch",
+        "arguments": {
+          "operations": [
+            {
+              "operation": "distribution",
+              "arguments": {
+                "name": "discretedist",
+                "op": "sample",
+                "values": [
+                  0,
+                  1
+                ],
+                "count": 16,
+                "randomSeed": "0",
+                "weights": [
+                  1,
+                  3
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "numericScalar": false,
+      "expected": {
+        "batchSamples": [
+          1,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "basis": "Map the fixed seed-zero SplitMix64 midpoint uniforms through the exact 1:3 threshold."
+    },
+    {
+      "id": "structured-sampling-overflow-scale",
+      "request": {
+        "operation": "batch",
+        "arguments": {
+          "operations": [
+            {
+              "operation": "distribution",
+              "arguments": {
+                "name": "discretedist",
+                "op": "sample",
+                "values": [
+                  0,
+                  1
+                ],
+                "count": 16,
+                "randomSeed": "0",
+                "weights": [
+                  4.49423283715579e+307,
+                  1.348269851146737e+308
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "numericScalar": false,
+      "expected": {
+        "batchSamples": [
+          1,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "basis": "Multiplying both weights by the same power of two preserves all sampled choices, even when their total overflows binary64."
+    },
+    {
+      "id": "structured-sampling-zero-weight-ends",
+      "request": {
+        "operation": "batch",
+        "arguments": {
+          "operations": [
+            {
+              "operation": "distribution",
+              "arguments": {
+                "name": "discretedist",
+                "op": "sample",
+                "values": [
+                  -9,
+                  0,
+                  1,
+                  9
+                ],
+                "count": 16,
+                "randomSeed": "0",
+                "weights": [
+                  0,
+                  1,
+                  3,
+                  0
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "numericScalar": false,
+      "expected": {
+        "batchSamples": [
+          1,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "basis": "Zero-weight endpoints are never sampled; the same positive support retains the same fixed seed stream."
+    },
+    {
+      "id": "structured-sampling-zero-count",
+      "request": {
+        "operation": "batch",
+        "arguments": {
+          "operations": [
+            {
+              "operation": "distribution",
+              "arguments": {
+                "name": "discretedist",
+                "op": "sample",
+                "values": [
+                  7
+                ],
+                "count": 0,
+                "randomSeed": "0"
+              }
+            }
+          ]
+        }
+      },
+      "numericScalar": false,
+      "expected": {
+        "batchSamples": []
+      },
+      "basis": "The actual structured sampling API returns an empty numeric list for zero samples."
     }
-  ]
+  ],
+  "samplingReference": {
+    "seed": "0",
+    "weights": [
+      "1",
+      "3"
+    ],
+    "words": [
+      "e220a8397b1dcdaf",
+      "6e789e6aa1b965f4",
+      "06c45d188009454f",
+      "f88bb8a8724c81ec",
+      "1b39896a51a8749b",
+      "53cb9f0c747ea2ea",
+      "2c829abe1f4532e1",
+      "c584133ac916ab3c",
+      "3ee5789041c98ac3",
+      "f3b8488c368cb0a6",
+      "657eecdd3cb13d09",
+      "c2d326e0055bdef6",
+      "8621a03fe0bbdb7b",
+      "8e1f7555983aa92f",
+      "b54e0f1600cc4d19",
+      "84bb3f97971d80ab"
+    ],
+    "samples": [
+      1,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "basis": "Existing SplitMix64 stream and open 52-bit midpoint uniform mapped by the exact 1:3 threshold. This is simulation interoperability, not a cryptographic generator or a statistical acceptance proof."
+  }
 }

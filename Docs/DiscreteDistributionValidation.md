@@ -1,6 +1,6 @@
 # Discrete distribution validation
 
-Source base: `d5449b742acfb1978ccf52115c8a36a862aa8496` (Build 64), continuing the existing main history. The first checkpoint adds fixed references and a focused Linux workflow; it does not change product implementation or claim that any reference has passed.
+Source base: `d5449b742acfb1978ccf52115c8a36a862aa8496` (Build 64), continuing the existing main history. The first checkpoint added fixed references and a focused Linux workflow without changing product implementation. Its actual failing result is retained below.
 
 ## Existing public capability and contract
 
@@ -20,8 +20,55 @@ The initial probes include finite equal weights whose binary64 total overflows; 
 
 These fixed mathematical expectations are not claimed Desmos execution results. Sampling support/cardinality checks are not a statistical proof of a random distribution.
 
+## Original failure and implementation checkpoint
+
+The original source checkpoint `3749dfc5af6fde2a1f584f8d8adb72a0ffcc3a29` ran in
+[focused Linux CI](https://github.com/airanluo-dot/Axiom/actions/runs/52918340643).
+Both locked dependency checks and both actual helper builds completed. CLI and
+MCP each passed 33 of the original 46 cases, with 13 mathematical/parameter
+failures and no verification issues. [The complete receipt and original raw archive](Evidence/DiscreteDistribution-Build64-Before.json)
+retain every failure, source fingerprint and executable hash. A separate
+[read-only job](https://github.com/airanluo-dot/Axiom/actions/runs/52919684590)
+verified the archive's original 28,361 bytes and SHA256 before preservation.
+
+`DiscreteMeasure` now builds one bounded ordered table of positive weights
+using the existing GMP-backed `Rational`. It keeps repeated support entries in
+their stable original order, including signed-zero representations, and adds
+all equal-point weights for mass queries. CDF, complementary CDF and closed
+intervals sum before final MPFR projection. Quantiles compare the original
+probability with exact cumulative weights; exact expression probabilities do
+not first narrow to binary64. The two validation layers check that at least one
+finite nonnegative weight is positive, without requiring a rounded total to fit
+binary64.
+
+The current values/weights binary64 boundary and serialized lists are preserved;
+this checkpoint does not introduce arbitrary-precision support points or
+weights. The exact probability entry has the existing 100000-digit limit.
+The internal measure bounds its input table at the existing typed-list budget
+of 100000 entries, with cancellation checks while building and querying it.
+Ordinary input projection and the existing PDF rounding rules remain unchanged.
+
+Sampling keeps `SimulationRandom.uniform()`, its midpoint-grid precision, seed
+derivation and sample-count contracts. It prepares the cumulative table once
+and maps those same draws with exact thresholds. It does not select zero-weight
+entries or repeatedly sort the input for each draw. The four additional
+structured CLI/MCP sampling cases pin the existing seed-zero stream, test
+power-of-two weight scaling past a binary64 total overflow, exclude zero-weight
+endpoints and exercise a zero sample count. The original 46 case objects are
+retained unchanged. These fixed-stream checks establish deterministic
+interoperability, not a general statistical acceptance claim.
+
+Weighted first and second moments use exact finite data. The existing optional
+moment projection is reused, so an out-of-range variance can be omitted with its
+note while a finite standard deviation is still returned.
+
+Nineteen new XCTest methods cover numerical boundaries, raw model round trips,
+source lists, broadcast queries, actual structured sampling and document
+save/reopen seed behavior. Those tests and the implementation are pending their
+first focused CI run at this source checkpoint.
+
 ## Execution and acceptance status
 
-The root environment is offline. No local command, native build, new Swift test, or helper execution was run before this source checkpoint. The dedicated push workflow uses the repository's existing pinned checkout/cache/artifact actions, Swift 6.2 Ubuntu container, locked arithmetic check, and SwiftMath verification. It builds the real helpers before executing the fixed references. A baseline mismatch must make that workflow fail while retaining its receipt; it must not be relabeled as a passing product test.
+The root environment remains offline. No local command or native macOS build was run. The original Linux baseline above was executed by its linked CI; implementation XCTest and updated helper results must be recorded separately after execution. The dedicated push workflow uses the repository's existing pinned checkout/cache/artifact actions, Swift 6.2 Ubuntu container, locked arithmetic check, and SwiftMath verification. It builds the real helpers before executing the fixed references. A baseline mismatch must make that workflow fail while retaining its receipt; it must not be relabeled as a passing product test.
 
 All original 358 requirement identities and final acceptance remain pending. DIST-008 remains subject to real validation; this checkpoint changes no coverage or release status.

@@ -33,6 +33,21 @@ def check(case, output, error):
     if error is not None:
         return ['Unexpected operation error: ' + str(error)]
     try:
+        if 'batchSamples' in expected:
+            if not isinstance(output, dict) or output.get('atomic') is not False:
+                raise ValueError('Missing structured batch result')
+            packets = output.get('results')
+            if not isinstance(packets, list) or len(packets) != 1:
+                raise ValueError('Expected one structured distribution sampling result')
+            packet = packets[0]
+            if not isinstance(packet, dict) or packet.get('ok') is not True or 'error' in packet:
+                raise ValueError('The actual structured sampling operation failed')
+            samples = packet.get('result')
+            if not isinstance(samples, list):
+                raise ValueError('Structured sampling must return a numeric list')
+            if [scalar(value) for value in samples] != expected['batchSamples']:
+                raise ValueError('The fixed seed stream or weighted support choices differ')
+            return []
         if case['request']['operation'] == 'evaluate':
             if not isinstance(output, dict) or 'value' not in output:
                 raise ValueError('Missing structured evaluation result')
