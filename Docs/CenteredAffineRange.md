@@ -162,3 +162,53 @@ GeometryDocument.swift in both commits has the same bytes. The integrated
 fix is [0f91bca](Evidence/Cloud-SignedGeometry70.json), which also preserves
 the sign of an actual zero circle radius. Its 166 selected methods include
 the original 163 plus mixed-sign, cancellation and zero-radius controls.
+
+## Independent verification of the alternate implementation
+
+Product commit: `a8ab9458d3767d28b5675523c47a3b238ee83a05`.
+Completed workflow: [52982254076](https://github.com/airanluo-dot/Axiom/actions/runs/52982254076).
+The original result members and full decoded job log are saved in
+`Docs/Evidence/CenteredAffine-After/`. Every exported member was reconstructed
+only after complete frame, byte-count and SHA-256 checks. The API ZIP digest
+is retained separately; that ZIP was not downloaded.
+
+The actual checkout is identical to GITHUB_SHA. The tested `Sources` tree
+`ea58db83081de00a62e340e096d7c0e785386005` independently matches the immutable
+Git tree. Source fingerprint:
+`57c2c41b0ada916aeb39e9ce26d19705a50df51f94a3d6be6fb46baebbb0e046`.
+Linux x86_64 used Swift 6.2.4. Both required native-dependency checks passed,
+and the log records a genuine dependency cache restoration.
+
+| Actual check | Result |
+| --- | --- |
+| Selected XCTest identities | 163/163; 0 failures, 0 errors, 0 skips |
+| Centered-affine CLI requests | 14/14 |
+| Centered-affine MCP requests | 14/14 |
+| Independent exact Fraction controls | 11/11 |
+| Existing conic-transform requests | CLI 14/14, MCP 14/14 |
+| Existing planar geometry requests | CLI 152/152, MCP 152/152 |
+| Existing arc requests | CLI 24/24, MCP 24/24 |
+| Existing arc document round trips | CLI 14/14, MCP 14/14 |
+
+The identical 163 test identities from the reused-source failure are present,
+including every original 156 method, the additional three conic/zero methods,
+and all four concurrent affine methods. The original 12 request objects remain
+unchanged as the first 12 of the 14-case fixture. The product correction changes
+no test body, fixture, expected mathematical value or tolerance.
+
+Add this existing script as one 14-request suite in the shared reference runner:
+
+```sh
+python3 script/test_centered_affine_reference.py --binary-dir <binary-directory> --output artifacts/centered-affine/ReferenceResults.json
+```
+
+The complete focused selection used for this result is:
+
+```sh
+swift test --parallel --filter 'CenteredDilationRangeTests|CenteredDilationDocumentRangeTests|CenteredConicRangeTests|AffineFinalProjectionTests|ConicTransformRangeTests|GeometryTests|ArcGeometryOperationTests' --xunit-output artifacts/centered-affine/tests.xml
+```
+
+The three product files are identified in that run’s summary. The main
+integration keeps the matching zero-term rule from 0f91bca and also covers
+the sign of a zero radius. The current suite registers all 14 shared requests
+in script/run_reference_checks.py. Results for these two sources are separate.
