@@ -1,5 +1,19 @@
 # Axiom development continuation
 
+## AngleProducts on `codex/cloud-computation-20261231`, build 64
+
+Parent `0b87b2b4d0a22e13d533a9bcdbc35fcc1321db3e`. The source fingerprint is
+`a7405697c0179355c1e8f28f9f4a11c54117836918bd4cadde639007d0783fc1`. [Results and commands](Evidence/Cloud-AngleProducts.json)
+and [raw outputs](Evidence/Cloud-AngleProducts.zip) are from Linux before the push.
+
+The merged twelve-case propagation suite exposed a missing component product path. The earlier one-term product rounded sin(pi) to a nonzero value. Product reduction now starts with one and preserves affine source information without promoting nonlinear products to exact turns. Linux passed 75 focused XCTest including all twelve methods, and the 138, 57, 32, 6 and 19 reference sets on both interfaces.
+
+[Retained prior branch findings](RadianPropagationIntegration.md) distinguish
+the earlier test runs. Workspace definitions, previous answers, actions and
+saved-file provenance still need separate checks. Next join the native UI
+histories and the [focused Mac run](https://github.com/airanluo-dot/Axiom/actions/runs/52922781618).
+The discrete integration is 0b87b2b. Do not infer native acceptance.
+
 ## ExactDiscrete on `codex/cloud-computation-20261231`, build 64
 
 Parent `74f65a51bf6b5b139c6eef54b017708114c7caad`. The source fingerprint is

@@ -166,16 +166,17 @@ extension RadianSource {
                 if list[i] == output[next] { origins.append(first?.element(i)); next += 1 }
             }
             return next == output.count ? grouped(origins) : nil
-        case "sum", "total", "mean":
+        case "sum", "total", "mean", "product":
             guard case .real = result else { return nil }
-            var total = RadianForm(multiple: 0, offset: 0, usesPi: false)
+            let multiply = name == "product"
+            var total = RadianForm(multiple: 0, offset: multiply ? 1 : 0, usesPi: false)
             var count: Int64 = 0
             for i in values.indices {
                 let items = values[i].listValue ?? [values[i]]
                 for j in items.indices {
                     try Task.checkCancellation()
                     let source = values[i].listValue == nil ? sources[i] : sources[i]?.element(j)
-                    guard let item = try form(source, items[j]), let sum = try total.combining("+", with: item) else { return nil }
+                    guard let item = try form(source, items[j]), let sum = try total.combining(multiply ? "*" : "+", with: item) else { return nil }
                     total = sum
                     count += 1
                 }

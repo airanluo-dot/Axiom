@@ -32,6 +32,22 @@ final class RadianCollectionSourceTests: XCTestCase {
         }
     }
 
+    func testProductsRetainOnlyTheAffineSourceActuallyComputed() throws {
+        let e = MathEngine()
+        for input in ["sin(product([2,pi/6,3]))", "sin(product(if(k=2,pi,k),k,1,3))",
+                      "sin(product(reverse([pi,2])))"] {
+            XCTAssertEqual(try e.evaluateReal(input), 0, input)
+            let session = try e.componentPlan(input, independentVariables: []).makeSession()
+            XCTAssertEqual(try session.evaluate(path:.init()).requireReal(), 0, input)
+        }
+        let numeric = sin(Double.pi * Double.pi)
+        for input in ["sin(product([pi,pi]))", "sin(product(pi,k,1,2))"] {
+            XCTAssertEqual(try e.evaluateReal(input), numeric, accuracy: 2 * numeric.ulp)
+            let session = try e.componentPlan(input, independentVariables: []).makeSession()
+            XCTAssertEqual(try session.evaluate(path:.init()).requireReal(), numeric, accuracy: 2 * numeric.ulp)
+        }
+    }
+
     func testHugeConstantDoesNotFlattenPlottedSamples() throws {
         let radians = MathEngine(), degrees = MathEngine(angleMode: .degrees)
         let wave = try radians.componentPlan("sin(x+10^100)", independentVariables: ["x"]).makeSession()

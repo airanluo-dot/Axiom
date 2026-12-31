@@ -1,0 +1,98 @@
+{
+  "schemaVersion": 1,
+  "recordedUTC": "2026-12-31T07:29:55.286028+00:00",
+  "version": {
+    "major": 0,
+    "minor": 1,
+    "patch": 0,
+    "prerelease": [
+      "beta",
+      "1"
+    ],
+    "build": 64,
+    "product": "Axiom",
+    "marketing": "0.1.0",
+    "semver": "0.1.0-beta.1",
+    "tag": "v0.1.0-beta.1",
+    "title": "Axiom 0.1.0 Beta 1",
+    "channel": "beta"
+  },
+  "branch": "codex/cloud-computation-20261231",
+  "parentCommit": "0b87b2b4d0a22e13d533a9bcdbc35fcc1321db3e",
+  "sourceFingerprint": "a7405697c0179355c1e8f28f9f4a11c54117836918bd4cadde639007d0783fc1",
+  "platform": "Linux x86_64",
+  "swift": "Swift version 6.2 (swift-6.2-RELEASE)\nTarget: x86_64-unknown-linux-gnu",
+  "commands": [
+    "swift test --parallel --filter 'RadianPropagationTests|RadianFormTests|RadianCollectionSourceTests|ComponentEvaluationTests|ConditionalComponentShapeTests|LazyListComponentTests|LazyListControlTests' --xunit-output artifacts/turn-final.xml",
+    "swift build --product axiom",
+    "swift build --product axiom-mcp",
+    "python3 script/test_list_control_reference.py",
+    "python3 script/test_radian_propagation_reference.py",
+    "python3 script/test_radian_reference.py",
+    "python3 script/test_nested_control_shapes.py",
+    "python3 script/test_collection_control_shapes.py"
+  ],
+  "summary": "The merged twelve-case propagation suite exposed a missing component product path. The earlier one-term product rounded sin(pi) to a nonzero value. Product reduction now starts with one and preserves affine source information without promoting nonlinear products to exact turns. Linux passed 75 focused XCTest including all twelve methods, and the 138, 57, 32, 6 and 19 reference sets on both interfaces.",
+  "details": {
+    "mergedParent": "435f2138fe4dc9d4586f4ddba95ad57f50f563db",
+    "initialLocalFailures": 1
+  },
+  "nativeUIExecuted": false,
+  "releaseAcceptance": "pending",
+  "requirements": {
+    "SCI-010": "Radian and percent propagation through selected expressions, products and derivative lists.",
+    "SCI-013": "Sequence sums and products through both ordinary and component evaluation."
+  },
+  "files": [
+    {
+      "path": "artifacts/radian-propagation/ReferenceResults.json",
+      "bytes": 180225,
+      "sha256": "1e20a5b2b049109114511cb06f80bea1fbdb0a04134ca32503e977b76334ebdd"
+    },
+    {
+      "path": "artifacts/radians/ReferenceResults.json",
+      "bytes": 323249,
+      "sha256": "8bb218f44159049f7f4e9c671f9a1084c1bd96161011dbd36581957ee717faa5"
+    },
+    {
+      "path": "artifacts/list-control-reference/ReferenceResults.json",
+      "bytes": 141989,
+      "sha256": "366d4d09659bc08dd60e86cb2cc2d580c1e175a135574803baa7f5592b802366"
+    },
+    {
+      "path": "artifacts/collection-control-shape/ReferenceResults.json",
+      "bytes": 467497,
+      "sha256": "6b67e3fa18278c22b865aec4fff265f2c07bc4e9e3186faea1913fc8f71afae8"
+    },
+    {
+      "path": "artifacts/nested-control-shape/ReferenceResults.json",
+      "bytes": 122546,
+      "sha256": "b6241402737fd93f87df2e3f5794794a67509fee81e5a6ccab13e0758a864bab"
+    },
+    {
+      "path": "artifacts/turn-final.xml",
+      "bytes": 12226,
+      "sha256": "8ab82942360889f24194ebabf2613d687e6eb7e988468aa65203bcfcea903086"
+    },
+    {
+      "path": "logs/turn-final-first.log",
+      "bytes": 10606,
+      "sha256": "d54a9fea03922cbbeadd61d662d56f8b7922cdcb83e952365b86dafc25af0293"
+    },
+    {
+      "path": "logs/turn-reduction-before.xml.orig",
+      "bytes": 12100,
+      "sha256": "87db4ec2e510f969192f62f0c6d8bfe05ae8fb62a43384ca82201e15b62b29c6"
+    },
+    {
+      "path": "logs/turn-reduction-before.log",
+      "bytes": 11221,
+      "sha256": "c7fa53e87cd6c6eb7fc5a645e16e474b9dea5cf475cc02555e2b7d2b1840e5b0"
+    }
+  ],
+  "archive": {
+    "path": "Docs/Evidence/Cloud-AngleProducts.zip",
+    "sha256": "07b088185a043f406f074ac34d2114dfd4d340d496dffd11f16aaf62ef302819",
+    "bytes": 71747
+  }
+}

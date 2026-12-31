@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "sourceCommit": "6669c7c6b4d7bd9eb9a1b18c6ba4cae660bd7d6b",
+  "productSourcesBase": "02008d53b6c35e49a18d64df8f3e91e9c5f39e12",
+  "runId": 52921868938,
+  "jobId": 163843672119,
+  "runURL": "https://github.com/airanluo-dot/Axiom/actions/runs/52921868938",
+  "system": "Linux x86_64; Swift 6.2 container",
+  "nativeUIExecuted": false,
+  "releaseAcceptance": "pending",
+  "dependencyChecks": "passed",
+  "sourceIdentityStep": "passed",
+  "compiled": true,
+  "xctestMethods": 79,
+  "passedMethods": 74,
+  "failedMethods": 5,
+  "assertionFailures": 13,
+  "unexpectedFailures": 0,
+  "failedTestNames": [
+    "RadianPropagationTests.swift"
+  ],
+  "assertions": [
+    "2026-12-31T07:20:46.9515691Z /__w/Axiom/Axiom/Tests/AxiomMathTests/RadianPropagationTests.swift:201: error: RadianPropagationTests.testDerivativeListArgumentsRetainPerLeafSources : XCTAssertEqual failed: (\"[1.0, 1.2246467991473532e-16]\") is not equal to (\"[1.0, 0.0]\") - ",
+    "2026-12-31T07:20:46.9520361Z /__w/Axiom/Axiom/Tests/AxiomMathTests/RadianPropagationTests.swift:162: error: RadianPropagationTests.testPercentArithmeticRetainsTheSameSelectedSourceInBothEvaluators : XCTAssertEqual failed: (\"1.2246467991473532e-16\") is not equal to (\"0.0\") - ",
+    "2026-12-31T07:20:46.9521681Z /__w/Axiom/Axiom/Tests/AxiomMathTests/RadianPropagationTests.swift:164: error: RadianPropagationTests.testPercentArithmeticRetainsTheSameSelectedSourceInBothEvaluators : XCTAssertEqual failed: (\"1.2246467991473532e-16\") is not equal to (\"0.0\") - ",
+    "2026-12-31T07:20:46.9522873Z /__w/Axiom/Axiom/Tests/AxiomMathTests/RadianPropagationTests.swift:167: error: RadianPropagationTests.testPercentArithmeticRetainsTheSameSelectedSourceInBothEvaluators : XCTAssertThrowsError failed: did not throw error - ",
+    "2026-12-31T07:20:46.9523938Z /__w/Axiom/Axiom/Tests/AxiomMathTests/RadianPropagationTests.swift:171: error: RadianPropagationTests.testPercentArithmeticRetainsTheSameSelectedSourceInBothEvaluators : XCTAssertThrowsError failed: did not throw error - ",
+    "2026-12-31T07:20:46.9527978Z /__w/Axiom/Axiom/Tests/AxiomMathTests/RadianPropagationTests.swift:135: error: RadianPropagationTests.testRawRebindingClearsTheOuterSourceAcrossDelayedScopes : XCTAssertEqual failed: (\"0.0\") is not equal to (\"0.8414709848078965\") +/- (\"2.220446049250313e-16\") - ",
+    "2026-12-31T07:20:46.9532371Z /__w/Axiom/Axiom/Tests/AxiomMathTests/RadianPropagationTests.swift:191: error: RadianPropagationTests.testSequenceReducersRetainTheSourcesTheyActuallyCombine : XCTAssertEqual failed: (\"1.2246467991473532e-16\") is not equal to (\"0.0\") - ",
+    "2026-12-31T07:20:46.9806787Z /__w/Axiom/Axiom/Tests/AxiomMathTests/RadianPropagationTests.swift:193: error: RadianPropagationTests.testSequenceReducersRetainTheSourcesTheyActuallyCombine : XCTAssertEqual failed: (\"1.2246467991473532e-16\") is not equal to (\"0.0\") - ",
+    "2026-12-31T07:20:46.9807953Z /__w/Axiom/Axiom/Tests/AxiomMathTests/RadianPropagationTests.swift:191: error: RadianPropagationTests.testSequenceReducersRetainTheSourcesTheyActuallyCombine : XCTAssertEqual failed: (\"1.2246467991473532e-16\") is not equal to (\"0.0\") - ",
+    "2026-12-31T07:20:46.9809033Z /__w/Axiom/Axiom/Tests/AxiomMathTests/RadianPropagationTests.swift:193: error: RadianPropagationTests.testSequenceReducersRetainTheSourcesTheyActuallyCombine : XCTAssertEqual failed: (\"1.2246467991473532e-16\") is not equal to (\"0.0\") - ",
+    "2026-12-31T07:20:46.9813484Z /__w/Axiom/Axiom/Tests/AxiomMathTests/RadianPropagationTests.swift:149: error: RadianPropagationTests.testSourceCaptureDoesNotRepeatConditionsOrNativeCalls : XCTAssertEqual failed: (\"2\") is not equal to (\"1\") - ",
+    "2026-12-31T07:20:46.9814489Z /__w/Axiom/Axiom/Tests/AxiomMathTests/RadianPropagationTests.swift:151: error: RadianPropagationTests.testSourceCaptureDoesNotRepeatConditionsOrNativeCalls : XCTAssertEqual failed: (\"3\") is not equal to (\"2\") - ",
+    "2026-12-31T07:20:46.9815470Z /__w/Axiom/Axiom/Tests/AxiomMathTests/RadianPropagationTests.swift:156: error: RadianPropagationTests.testSourceCaptureDoesNotRepeatConditionsOrNativeCalls : XCTAssertEqual failed: (\"4\") is not equal to (\"3\") - "
+  ],
+  "independentChecks": {
+    "listControl": {
+      "CLI": 32,
+      "MCP": 32,
+      "caseCount": 32
+    },
+    "radians": {
+      "CLI": 138,
+      "MCP": 138,
+      "caseCount": 138,
+      "verificationIssues": []
+    },
+    "cloudPropagation": {
+      "CLI": 57,
+      "MCP": 57,
+      "caseCount": 57,
+      "verificationIssues": []
+    }
+  },
+  "artifact": {
+    "id": 18311604317,
+    "sizeInBytes": 72735,
+    "sha256": "ec3b6c4df9f1919d0dab360266f2357c2a4384e6fa97d8b03003dc863f04d79a"
+  },
+  "rawLogFile": "Docs/Evidence/RadianPropagation-Cloud020-6669c7c.log",
+  "rawLogCharacters": 216151,
+  "status": "Historical baseline for product Sources from cloud 02008d53. A later true merge adopts fc338518 and its descendant 74f65a51 without overwriting their product Sources. This failure is not a result for that later implementation."
+}

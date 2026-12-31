@@ -368,6 +368,12 @@
           "sourceFingerprint": "e1db7185a383ac3cb7b5f5437e90469d48c8285fc50b65555d8d25e4712697e3",
           "record": "Docs/Evidence/Cloud-ExecutedAngles.json",
           "scope": "Executed radian/collection source checks and per-sample native callback counts. Includes numeric inputs identical to a symbolic projection."
+        },
+        {
+          "build": 64,
+          "sourceFingerprint": "a7405697c0179355c1e8f28f9f4a11c54117836918bd4cadde639007d0783fc1",
+          "record": "Docs/Evidence/Cloud-AngleProducts.json",
+          "scope": "Radian and percent propagation through selected expressions, products and derivative lists."
         }
       ]
     },
@@ -519,6 +525,12 @@
           "sourceFingerprint": "4c4ce14d224076e068dfaff1c801460382b3db3cde3e185c5d1c18adb3c453dc",
           "record": "Docs/Evidence/Cloud-CollectionShapes.json",
           "scope": "Fixed collection axes in list-controlled plots. Both interfaces passed 19/19 new graph checks, previously 0/19, with all original 32 lazy controls, 7 conditional shapes and 6 nested shapes unchanged. 72 targeted XCTest methods passed. Bounded unique results and literal piecewise frequencies now expose gaps where a component is absent."
+        },
+        {
+          "build": 64,
+          "sourceFingerprint": "a7405697c0179355c1e8f28f9f4a11c54117836918bd4cadde639007d0783fc1",
+          "record": "Docs/Evidence/Cloud-AngleProducts.json",
+          "scope": "Sequence sums and products through both ordinary and component evaluation."
         }
       ]
     },
@@ -7759,19 +7771,19 @@
     "branch": "codex/cloud-computation-20261231",
     "restoredCommit": "1d0745ae81c70933db1561661dfa92bdc8ed5745",
     "continuation": "Docs/DevelopmentProgress.md",
-    "validation": "Formula support values and relative weights remain rational through ordering, mass and quantile decisions, moments and sampling. Both helpers passed 158/158 exact-type checks, all 54 existing distribution checks and the protocol suite. The focused Linux run passed 78 XCTest. All 32768 binary64 samples agreed bitwise with independent original-seed enumeration.",
+    "validation": "The merged twelve-case propagation suite exposed a missing component product path. The earlier one-term product rounded sin(pi) to a nonzero value. Product reduction now starts with one and preserves affine source information without promoting nonlinear products to exact turns. Linux passed 75 focused XCTest including all twelve methods, and the 138, 57, 32, 6 and 19 reference sets on both interfaces.",
     "verificationRecord": "Docs/OfflineContinuation-2026-12-31.md",
     "previousImplementationCommit": "1e97c96009098713cdb685c8a74220401dfb4e3d",
-    "implementationParent": "74f65a51bf6b5b139c6eef54b017708114c7caad",
+    "implementationParent": "0b87b2b4d0a22e13d533a9bcdbc35fcc1321db3e",
     "previousReferenceResults": "Docs/Evidence/Build60-ReferenceResults.json",
     "previousCI": "https://github.com/airanluo-dot/Axiom/actions/runs/52914142268",
     "previousCIResults": "Docs/Evidence/Cloud-build64-Results.json",
     "ciStatus": "This local source has no Mac or physical acceptance yet. Read the latest source-specific links in Docs/DevelopmentProgress.md.",
-    "sourceFingerprint": "02b7b2db6a8007871bf9f260edd95ccea236bf36aa8441064f7b1a57e6181c91",
+    "sourceFingerprint": "a7405697c0179355c1e8f28f9f4a11c54117836918bd4cadde639007d0783fc1",
     "previousNativeCIResults": "Docs/Evidence/Cloud-PR2-bb99ec8.json",
     "lastCompleteSharedSourceFingerprint": "3c3be67526a7afe257021f790b0a1daadfc85eea998a93c502ce55f39af0476d",
     "lastCompleteSharedReferenceResults": "Docs/Evidence/Cloud-build64-Results.json",
-    "moduleReferenceResults": "Docs/Evidence/Cloud-ExactDiscrete.json",
+    "moduleReferenceResults": "Docs/Evidence/Cloud-AngleProducts.json",
     "conicReferenceResults": "Docs/Evidence/Build60-Conic-Results.json",
     "normalReferenceResults": "Docs/Evidence/Build60-Normal-Results.json",
     "mergedSource": "96335ec31ce591e10ecea9202fe3fff6de7fe828",
