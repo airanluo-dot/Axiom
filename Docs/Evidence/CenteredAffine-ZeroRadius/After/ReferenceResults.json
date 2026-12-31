@@ -1,0 +1,1786 @@
+{
+  "schemaVersion": 1,
+  "startedAt": "2026-12-31T14:50:10.461534+00:00",
+  "sourceCommit": "1b4c8bb964d8ac38d3b1f2ed728c207a8dba7fdf",
+  "sourceFingerprint": "116aedd5ddf8314980e3dce4e2fcbfbc590ecbb560fa28c813ae6e980736803f",
+  "worktreeChanges": [],
+  "system": "Linux",
+  "architecture": "x86_64",
+  "baselineOnly": false,
+  "swiftWasRun": false,
+  "fixture": "Docs/ValidationCases/CenteredAffineRange.json",
+  "entryPointSHA256": "bb193973f5507d6ef096753c9b8ddea5e6facb292ee5788b1f9d0c460de97c71",
+  "fixtureSHA256": "c1c94c88df11e565bd63c540ac2804aa19a08b8d3244b4946f582d50ac254c35",
+  "scriptSHA256": "388437fafbf26e068e2a4e22a5b91fb093792fe0b4795053e3ab1969b36ceee9",
+  "caseCount": 14,
+  "binarySHA256": {
+    "axiom": "23f0c5d77499e12f9cf88ca1e7dea1c670d0700f5d360b95044be4fc250b4fc1",
+    "axiom-mcp": "e22b73ee4571fd3c3ed80840b8e028e051bf055ec18066e86a2a43d02b2ff559"
+  },
+  "adjacentResourceSHA256": {
+    "Axiom_AxiomDocument.resources/function-plugin.schema.json": "a72a2b298e8de0329c8be5a479232ad7c3ddf2e5e159c4a00813c6562c0d9b32",
+    "Axiom_AxiomDocument.resources/geometry.schema.json": "c2cf45e02d93dfedb2e75f195f3920d266a1c790f08ca8fc411d00fa0d5f6637",
+    "Axiom_AxiomDocument.resources/plot-series.schema.json": "6d275f22b0542fd0d5043240153ce7fbdf817ffd0baf8d3c68a27d77337f7f87",
+    "Axiom_AxiomDocument.resources/strokes.schema.json": "cea241c32454bcd975734b93ce1d9ecf42466382c6016609e05a3e881e21183f",
+    "Axiom_AxiomDocument.resources/workspace.schema.json": "7b5c97489c199456e41fe463f97b9c8d01767fd71649977c22aa4c2eb75a896d",
+    "Axiom_AxiomVersion.resources/Version.json": "95c16916f5d1e4df2a2af2300997b3ef9276acc40ca9b23bc56a83caba9063fb"
+  },
+  "transcripts": {
+    "version": {
+      "command": [
+        "/__w/Axiom/Axiom/.build/x86_64-unknown-linux-gnu/debug/axiom",
+        "--version"
+      ],
+      "stdin": null,
+      "startedAt": "2026-12-31T14:50:11.225648+00:00",
+      "exitCode": 0,
+      "stdout": "{\"build\":\"68\",\"displayName\":\"Axiom 0.1.0 Beta 1\",\"version\":\"0.1.0-beta.1\"}\n",
+      "stderr": "",
+      "finishedAt": "2026-12-31T14:50:11.235508+00:00",
+      "elapsedMilliseconds": 9.85708500002147
+    },
+    "CLI": {
+      "command": [
+        "/__w/Axiom/Axiom/.build/x86_64-unknown-linux-gnu/debug/axiom",
+        "serve"
+      ],
+      "stdin": "{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"dilate(circle((real(complex(2^1023,0)),0),1),(real(complex(2^1023,0)),0),3)\", \"angleMode\": \"radians\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"dilate(circle((real(complex(2^(-1074),0)),0),1),(real(complex(2^(-1074),0)),0),1/2)\", \"angleMode\": \"radians\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"dilate(circle((real(complex(2^1023,0)),0),1),(real(complex(2^1023,0)),0),2)\", \"angleMode\": \"radians\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"dilate(circle((real(complex(2^1023,0)),0),1),(real(complex(2^1023,0)),0),-3)\", \"angleMode\": \"radians\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"dilate(circle((2^1023,0),1),(2^1023,0),3)\", \"angleMode\": \"radians\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"dilate((real(complex(2^1023,0)),0),(real(complex(2^1023,0)),0),3)\", \"angleMode\": \"radians\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"dilate(circle((real(complex(2^1023,0)),0),1),(0,0),3)\", \"angleMode\": \"radians\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"dilate(circle((real(complex(2^(-1074),0)),0),1),(0,0),1/2)\", \"angleMode\": \"radians\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"dilate(circle((0,0),real(complex(2^1023,0))),(0,0),3)\", \"angleMode\": \"radians\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"dilate(circle((0,0),real(complex(2^(-1074),0))),(0,0),1/2)\", \"angleMode\": \"radians\"}}\n{\"operation\": \"geometry\", \"arguments\": {\"op\": \"evaluate\", \"geometry\": {\"nodes\": [{\"id\": \"p\", \"label\": \"p\", \"construction\": {\"freePoint\": {\"_0\": {\"x\": 8.98846567431158e+307, \"y\": 0}}}}, {\"id\": \"c\", \"label\": \"c\", \"construction\": {\"circleRadius\": {\"center\": \"p\", \"radius\": 1}}}, {\"id\": \"d\", \"label\": \"d\", \"construction\": {\"dilate\": {\"object\": \"c\", \"center\": \"p\", \"factor\": 3}}}], \"constraints\": []}}}\n{\"operation\": \"geometry\", \"arguments\": {\"op\": \"evaluate\", \"geometry\": {\"nodes\": [{\"id\": \"p\", \"label\": \"p\", \"construction\": {\"freePoint\": {\"_0\": {\"x\": 5e-324, \"y\": 0}}}}, {\"id\": \"c\", \"label\": \"c\", \"construction\": {\"circleRadius\": {\"center\": \"p\", \"radius\": 1}}}, {\"id\": \"d\", \"label\": \"d\", \"construction\": {\"dilate\": {\"object\": \"c\", \"center\": \"p\", \"factor\": 0.5}}}], \"constraints\": []}}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"dilate(conic(0,1,0,0,0,0),(real(complex(2^1023,0)),0),3)\", \"angleMode\": \"radians\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"dilate(conic(0,1,0,0,0,0),(real(complex(2^(-1074),0)),0),1/2)\", \"angleMode\": \"radians\"}}\n",
+      "startedAt": "2026-12-31T14:50:11.235917+00:00",
+      "exitCode": 0,
+      "stdout": "{\"ok\":true,\"result\":{\"exact\":false,\"text\":\"circle((8.98846567431158e+307, 0.0), 3)\",\"value\":{\"geometry\":{\"_0\":{\"kind\":\"circle\",\"parameters\":[{\"exact\":{\"_0\":{\"denominator\":\"1\",\"numerator\":\"3\"}}}],\"points\":[{\"coordinates\":[{\"real\":{\"_0\":8.98846567431158e+307}},{\"real\":{\"_0\":0}}]}],\"turns\":0}}}}}\n{\"ok\":true,\"result\":{\"exact\":false,\"text\":\"circle((5e-324, 0.0), 1/2)\",\"value\":{\"geometry\":{\"_0\":{\"kind\":\"circle\",\"parameters\":[{\"exact\":{\"_0\":{\"denominator\":\"2\",\"numerator\":\"1\"}}}],\"points\":[{\"coordinates\":[{\"real\":{\"_0\":5e-324}},{\"real\":{\"_0\":0}}]}],\"turns\":0}}}}}\n{\"ok\":true,\"result\":{\"exact\":false,\"text\":\"circle((8.98846567431158e+307, 0.0), 2)\",\"value\":{\"geometry\":{\"_0\":{\"kind\":\"circle\",\"parameters\":[{\"exact\":{\"_0\":{\"denominator\":\"1\",\"numerator\":\"2\"}}}],\"points\":[{\"coordinates\":[{\"real\":{\"_0\":8.98846567431158e+307}},{\"real\":{\"_0\":0}}]}],\"turns\":0}}}}}\n{\"ok\":true,\"result\":{\"exact\":false,\"text\":\"circle((8.98846567431158e+307, 0.0), 3)\",\"value\":{\"geometry\":{\"_0\":{\"kind\":\"circle\",\"parameters\":[{\"exact\":{\"_0\":{\"denominator\":\"1\",\"numerator\":\"3\"}}}],\"points\":[{\"coordinates\":[{\"real\":{\"_0\":8.98846567431158e+307}},{\"real\":{\"_0\":0}}]}],\"turns\":0}}}}}\n{\"ok\":true,\"result\":{\"exact\":true,\"text\":\"circle((89884656743115795386465259539451236680898848947115328636715040578866337902750481566354238661203768010560056939935696678829394884407208311246423715319737062188883946712432742638151109800623047059726541476042502884419075341171231440736956555270413618581675255342293149119973622969239858152417678164812112068608, 0), 3)\",\"value\":{\"geometry\":{\"_0\":{\"kind\":\"circle\",\"parameters\":[{\"exact\":{\"_0\":{\"denominator\":\"1\",\"numerator\":\"3\"}}}],\"points\":[{\"coordinates\":[{\"exact\":{\"_0\":{\"denominator\":\"1\",\"numerator\":\"89884656743115795386465259539451236680898848947115328636715040578866337902750481566354238661203768010560056939935696678829394884407208311246423715319737062188883946712432742638151109800623047059726541476042502884419075341171231440736956555270413618581675255342293149119973622969239858152417678164812112068608\"}}},{\"exact\":{\"_0\":{\"denominator\":\"1\",\"numerator\":\"0\"}}}]}],\"turns\":0}}}}}\n{\"ok\":true,\"result\":{\"exact\":false,\"text\":\"(8.98846567431158E+307, 0)\",\"value\":{\"point\":{\"_0\":{\"coordinates\":[{\"real\":{\"_0\":8.98846567431158e+307}},{\"exact\":{\"_0\":{\"denominator\":\"1\",\"numerator\":\"0\"}}}]}}}}}\n{\"error\":{\"code\":\"resource_limit\",\"message\":\"The geometry result is outside binary64 range; use exact coordinates or high-precision scalar arithmetic\"},\"ok\":false}\n{\"error\":{\"code\":\"resource_limit\",\"message\":\"The geometry result is outside binary64 range; use exact coordinates or high-precision scalar arithmetic\"},\"ok\":false}\n{\"error\":{\"code\":\"resource_limit\",\"message\":\"The geometry result is outside binary64 range; use exact coordinates or high-precision scalar arithmetic\"},\"ok\":false}\n{\"error\":{\"code\":\"resource_limit\",\"message\":\"The geometry result is outside binary64 range; use exact coordinates or high-precision scalar arithmetic\"},\"ok\":false}\n{\"ok\":true,\"result\":{\"c\":{\"circle\":{\"_0\":{\"center\":{\"x\":8.98846567431158e+307,\"y\":0},\"radius\":1}}},\"d\":{\"circle\":{\"_0\":{\"center\":{\"x\":8.98846567431158e+307,\"y\":0},\"radius\":3}}},\"p\":{\"point\":{\"_0\":{\"x\":8.98846567431158e+307,\"y\":0}}}}}\n{\"ok\":true,\"result\":{\"c\":{\"circle\":{\"_0\":{\"center\":{\"x\":5e-324,\"y\":0},\"radius\":1}}},\"d\":{\"circle\":{\"_0\":{\"center\":{\"x\":5e-324,\"y\":0},\"radius\":0.5}}},\"p\":{\"point\":{\"_0\":{\"x\":5e-324,\"y\":0}}}}}\n{\"ok\":true,\"result\":{\"exact\":false,\"text\":\"conic(0.0, 0.1111111111111111, 0.0, 0.0, 1.9974368165136842e+307, 0.0)\",\"value\":{\"geometry\":{\"_0\":{\"kind\":\"conic\",\"parameters\":[{\"real\":{\"_0\":0}},{\"real\":{\"_0\":0.1111111111111111}},{\"real\":{\"_0\":0}},{\"real\":{\"_0\":0}},{\"real\":{\"_0\":1.9974368165136842e+307}},{\"real\":{\"_0\":0}}],\"points\":[],\"turns\":0}}}}}\n{\"ok\":true,\"result\":{\"exact\":false,\"text\":\"conic(0.0, 4.0, 0.0, 0.0, -1e-323, 0.0)\",\"value\":{\"geometry\":{\"_0\":{\"kind\":\"conic\",\"parameters\":[{\"real\":{\"_0\":0}},{\"real\":{\"_0\":4}},{\"real\":{\"_0\":0}},{\"real\":{\"_0\":0}},{\"real\":{\"_0\":-1e-323}},{\"real\":{\"_0\":0}}],\"points\":[],\"turns\":0}}}}}\n",
+      "stderr": "",
+      "finishedAt": "2026-12-31T14:50:11.289400+00:00",
+      "elapsedMilliseconds": 53.49438700000064
+    },
+    "MCP": {
+      "command": [
+        "/__w/Axiom/Axiom/.build/x86_64-unknown-linux-gnu/debug/axiom-mcp"
+      ],
+      "stdin": "{\"jsonrpc\": \"2.0\", \"id\": \"initialize\", \"method\": \"initialize\", \"params\": {\"protocolVersion\": \"2025-11-25\", \"capabilities\": {}, \"clientInfo\": {\"name\": \"axiom-factor-reference\", \"version\": \"1\"}}}\n{\"jsonrpc\": \"2.0\", \"method\": \"notifications/initialized\"}\n{\"jsonrpc\": \"2.0\", \"id\": \"original-large-centered-circle\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"dilate(circle((real(complex(2^1023,0)),0),1),(real(complex(2^1023,0)),0),3)\", \"angleMode\": \"radians\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"original-subnormal-centered-circle\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"dilate(circle((real(complex(2^(-1074),0)),0),1),(real(complex(2^(-1074),0)),0),1/2)\", \"angleMode\": \"radians\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"finite-translation-cancellation\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"dilate(circle((real(complex(2^1023,0)),0),1),(real(complex(2^1023,0)),0),2)\", \"angleMode\": \"radians\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"negative-centered-scale\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"dilate(circle((real(complex(2^1023,0)),0),1),(real(complex(2^1023,0)),0),-3)\", \"angleMode\": \"radians\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"exact-center-control\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"dilate(circle((2^1023,0),1),(2^1023,0),3)\", \"angleMode\": \"radians\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"existing-point-control\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"dilate((real(complex(2^1023,0)),0),(real(complex(2^1023,0)),0),3)\", \"angleMode\": \"radians\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"final-center-overflow\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"dilate(circle((real(complex(2^1023,0)),0),1),(0,0),3)\", \"angleMode\": \"radians\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"final-center-underflow\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"dilate(circle((real(complex(2^(-1074),0)),0),1),(0,0),1/2)\", \"angleMode\": \"radians\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"final-radius-overflow\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"dilate(circle((0,0),real(complex(2^1023,0))),(0,0),3)\", \"angleMode\": \"radians\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"final-radius-underflow\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"dilate(circle((0,0),real(complex(2^(-1074),0))),(0,0),1/2)\", \"angleMode\": \"radians\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"stored-large-circle\", \"method\": \"tools/call\", \"params\": {\"name\": \"geometry\", \"arguments\": {\"op\": \"evaluate\", \"geometry\": {\"nodes\": [{\"id\": \"p\", \"label\": \"p\", \"construction\": {\"freePoint\": {\"_0\": {\"x\": 8.98846567431158e+307, \"y\": 0}}}}, {\"id\": \"c\", \"label\": \"c\", \"construction\": {\"circleRadius\": {\"center\": \"p\", \"radius\": 1}}}, {\"id\": \"d\", \"label\": \"d\", \"construction\": {\"dilate\": {\"object\": \"c\", \"center\": \"p\", \"factor\": 3}}}], \"constraints\": []}}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"stored-subnormal-circle\", \"method\": \"tools/call\", \"params\": {\"name\": \"geometry\", \"arguments\": {\"op\": \"evaluate\", \"geometry\": {\"nodes\": [{\"id\": \"p\", \"label\": \"p\", \"construction\": {\"freePoint\": {\"_0\": {\"x\": 5e-324, \"y\": 0}}}}, {\"id\": \"c\", \"label\": \"c\", \"construction\": {\"circleRadius\": {\"center\": \"p\", \"radius\": 1}}}, {\"id\": \"d\", \"label\": \"d\", \"construction\": {\"dilate\": {\"object\": \"c\", \"center\": \"p\", \"factor\": 0.5}}}], \"constraints\": []}}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"conic-large-intermediate-translation\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"dilate(conic(0,1,0,0,0,0),(real(complex(2^1023,0)),0),3)\", \"angleMode\": \"radians\"}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"conic-subnormal-intermediate-translation\", \"method\": \"tools/call\", \"params\": {\"name\": \"evaluate\", \"arguments\": {\"expression\": \"dilate(conic(0,1,0,0,0,0),(real(complex(2^(-1074),0)),0),1/2)\", \"angleMode\": \"radians\"}}}\n",
+      "startedAt": "2026-12-31T14:50:11.289675+00:00",
+      "exitCode": 0,
+      "stdout": "{\"id\":\"initialize\",\"jsonrpc\":\"2.0\",\"result\":{\"capabilities\":{\"tools\":{\"listChanged\":false}},\"instructions\":\"Offline math and editable documents through Axiom's shared engine. Inspect convergence, residuals, domains and diagnostics. Rendered images are not editable documents. Existing file saves require revision preconditions. Recognition results require review before calculation.\",\"protocolVersion\":\"2025-11-25\",\"serverInfo\":{\"name\":\"axiom-mcp\",\"title\":\"Axiom\",\"version\":\"0.1.0-beta.1\"}}}\n{\"id\":\"negative-centered-scale\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"exact\\\":false,\\\"text\\\":\\\"circle((8.98846567431158e+307, 0.0), 3)\\\",\\\"value\\\":{\\\"geometry\\\":{\\\"_0\\\":{\\\"kind\\\":\\\"circle\\\",\\\"parameters\\\":[{\\\"exact\\\":{\\\"_0\\\":{\\\"denominator\\\":\\\"1\\\",\\\"numerator\\\":\\\"3\\\"}}}],\\\"points\\\":[{\\\"coordinates\\\":[{\\\"real\\\":{\\\"_0\\\":8.98846567431158e+307}},{\\\"real\\\":{\\\"_0\\\":0}}]}],\\\"turns\\\":0}}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"exact\":false,\"text\":\"circle((8.98846567431158e+307, 0.0), 3)\",\"value\":{\"geometry\":{\"_0\":{\"kind\":\"circle\",\"parameters\":[{\"exact\":{\"_0\":{\"denominator\":\"1\",\"numerator\":\"3\"}}}],\"points\":[{\"coordinates\":[{\"real\":{\"_0\":8.98846567431158e+307}},{\"real\":{\"_0\":0}}]}],\"turns\":0}}}}}}\n{\"id\":\"original-large-centered-circle\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"exact\\\":false,\\\"text\\\":\\\"circle((8.98846567431158e+307, 0.0), 3)\\\",\\\"value\\\":{\\\"geometry\\\":{\\\"_0\\\":{\\\"kind\\\":\\\"circle\\\",\\\"parameters\\\":[{\\\"exact\\\":{\\\"_0\\\":{\\\"denominator\\\":\\\"1\\\",\\\"numerator\\\":\\\"3\\\"}}}],\\\"points\\\":[{\\\"coordinates\\\":[{\\\"real\\\":{\\\"_0\\\":8.98846567431158e+307}},{\\\"real\\\":{\\\"_0\\\":0}}]}],\\\"turns\\\":0}}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"exact\":false,\"text\":\"circle((8.98846567431158e+307, 0.0), 3)\",\"value\":{\"geometry\":{\"_0\":{\"kind\":\"circle\",\"parameters\":[{\"exact\":{\"_0\":{\"denominator\":\"1\",\"numerator\":\"3\"}}}],\"points\":[{\"coordinates\":[{\"real\":{\"_0\":8.98846567431158e+307}},{\"real\":{\"_0\":0}}]}],\"turns\":0}}}}}}\n{\"id\":\"finite-translation-cancellation\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"exact\\\":false,\\\"text\\\":\\\"circle((8.98846567431158e+307, 0.0), 2)\\\",\\\"value\\\":{\\\"geometry\\\":{\\\"_0\\\":{\\\"kind\\\":\\\"circle\\\",\\\"parameters\\\":[{\\\"exact\\\":{\\\"_0\\\":{\\\"denominator\\\":\\\"1\\\",\\\"numerator\\\":\\\"2\\\"}}}],\\\"points\\\":[{\\\"coordinates\\\":[{\\\"real\\\":{\\\"_0\\\":8.98846567431158e+307}},{\\\"real\\\":{\\\"_0\\\":0}}]}],\\\"turns\\\":0}}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"exact\":false,\"text\":\"circle((8.98846567431158e+307, 0.0), 2)\",\"value\":{\"geometry\":{\"_0\":{\"kind\":\"circle\",\"parameters\":[{\"exact\":{\"_0\":{\"denominator\":\"1\",\"numerator\":\"2\"}}}],\"points\":[{\"coordinates\":[{\"real\":{\"_0\":8.98846567431158e+307}},{\"real\":{\"_0\":0}}]}],\"turns\":0}}}}}}\n{\"id\":\"original-subnormal-centered-circle\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"exact\\\":false,\\\"text\\\":\\\"circle((5e-324, 0.0), 1/2)\\\",\\\"value\\\":{\\\"geometry\\\":{\\\"_0\\\":{\\\"kind\\\":\\\"circle\\\",\\\"parameters\\\":[{\\\"exact\\\":{\\\"_0\\\":{\\\"denominator\\\":\\\"2\\\",\\\"numerator\\\":\\\"1\\\"}}}],\\\"points\\\":[{\\\"coordinates\\\":[{\\\"real\\\":{\\\"_0\\\":5e-324}},{\\\"real\\\":{\\\"_0\\\":0}}]}],\\\"turns\\\":0}}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"exact\":false,\"text\":\"circle((5e-324, 0.0), 1/2)\",\"value\":{\"geometry\":{\"_0\":{\"kind\":\"circle\",\"parameters\":[{\"exact\":{\"_0\":{\"denominator\":\"2\",\"numerator\":\"1\"}}}],\"points\":[{\"coordinates\":[{\"real\":{\"_0\":5e-324}},{\"real\":{\"_0\":0}}]}],\"turns\":0}}}}}}\n{\"id\":\"exact-center-control\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"exact\\\":true,\\\"text\\\":\\\"circle((89884656743115795386465259539451236680898848947115328636715040578866337902750481566354238661203768010560056939935696678829394884407208311246423715319737062188883946712432742638151109800623047059726541476042502884419075341171231440736956555270413618581675255342293149119973622969239858152417678164812112068608, 0), 3)\\\",\\\"value\\\":{\\\"geometry\\\":{\\\"_0\\\":{\\\"kind\\\":\\\"circle\\\",\\\"parameters\\\":[{\\\"exact\\\":{\\\"_0\\\":{\\\"denominator\\\":\\\"1\\\",\\\"numerator\\\":\\\"3\\\"}}}],\\\"points\\\":[{\\\"coordinates\\\":[{\\\"exact\\\":{\\\"_0\\\":{\\\"denominator\\\":\\\"1\\\",\\\"numerator\\\":\\\"89884656743115795386465259539451236680898848947115328636715040578866337902750481566354238661203768010560056939935696678829394884407208311246423715319737062188883946712432742638151109800623047059726541476042502884419075341171231440736956555270413618581675255342293149119973622969239858152417678164812112068608\\\"}}},{\\\"exact\\\":{\\\"_0\\\":{\\\"denominator\\\":\\\"1\\\",\\\"numerator\\\":\\\"0\\\"}}}]}],\\\"turns\\\":0}}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"exact\":true,\"text\":\"circle((89884656743115795386465259539451236680898848947115328636715040578866337902750481566354238661203768010560056939935696678829394884407208311246423715319737062188883946712432742638151109800623047059726541476042502884419075341171231440736956555270413618581675255342293149119973622969239858152417678164812112068608, 0), 3)\",\"value\":{\"geometry\":{\"_0\":{\"kind\":\"circle\",\"parameters\":[{\"exact\":{\"_0\":{\"denominator\":\"1\",\"numerator\":\"3\"}}}],\"points\":[{\"coordinates\":[{\"exact\":{\"_0\":{\"denominator\":\"1\",\"numerator\":\"89884656743115795386465259539451236680898848947115328636715040578866337902750481566354238661203768010560056939935696678829394884407208311246423715319737062188883946712432742638151109800623047059726541476042502884419075341171231440736956555270413618581675255342293149119973622969239858152417678164812112068608\"}}},{\"exact\":{\"_0\":{\"denominator\":\"1\",\"numerator\":\"0\"}}}]}],\"turns\":0}}}}}}\n{\"id\":\"final-center-underflow\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"resource_limit\\\",\\\"message\\\":\\\"The geometry result is outside binary64 range; use exact coordinates or high-precision scalar arithmetic\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"resource_limit\",\"message\":\"The geometry result is outside binary64 range; use exact coordinates or high-precision scalar arithmetic\"}}}}\n{\"id\":\"final-center-overflow\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"resource_limit\\\",\\\"message\\\":\\\"The geometry result is outside binary64 range; use exact coordinates or high-precision scalar arithmetic\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"resource_limit\",\"message\":\"The geometry result is outside binary64 range; use exact coordinates or high-precision scalar arithmetic\"}}}}\n{\"id\":\"existing-point-control\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"exact\\\":false,\\\"text\\\":\\\"(8.98846567431158E+307, 0)\\\",\\\"value\\\":{\\\"point\\\":{\\\"_0\\\":{\\\"coordinates\\\":[{\\\"real\\\":{\\\"_0\\\":8.98846567431158e+307}},{\\\"exact\\\":{\\\"_0\\\":{\\\"denominator\\\":\\\"1\\\",\\\"numerator\\\":\\\"0\\\"}}}]}}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"exact\":false,\"text\":\"(8.98846567431158E+307, 0)\",\"value\":{\"point\":{\"_0\":{\"coordinates\":[{\"real\":{\"_0\":8.98846567431158e+307}},{\"exact\":{\"_0\":{\"denominator\":\"1\",\"numerator\":\"0\"}}}]}}}}}}\n{\"id\":\"final-radius-overflow\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"resource_limit\\\",\\\"message\\\":\\\"The geometry result is outside binary64 range; use exact coordinates or high-precision scalar arithmetic\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"resource_limit\",\"message\":\"The geometry result is outside binary64 range; use exact coordinates or high-precision scalar arithmetic\"}}}}\n{\"id\":\"final-radius-underflow\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"resource_limit\\\",\\\"message\\\":\\\"The geometry result is outside binary64 range; use exact coordinates or high-precision scalar arithmetic\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"resource_limit\",\"message\":\"The geometry result is outside binary64 range; use exact coordinates or high-precision scalar arithmetic\"}}}}\n{\"id\":\"conic-large-intermediate-translation\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"exact\\\":false,\\\"text\\\":\\\"conic(0.0, 0.1111111111111111, 0.0, 0.0, 1.9974368165136842e+307, 0.0)\\\",\\\"value\\\":{\\\"geometry\\\":{\\\"_0\\\":{\\\"kind\\\":\\\"conic\\\",\\\"parameters\\\":[{\\\"real\\\":{\\\"_0\\\":0}},{\\\"real\\\":{\\\"_0\\\":0.1111111111111111}},{\\\"real\\\":{\\\"_0\\\":0}},{\\\"real\\\":{\\\"_0\\\":0}},{\\\"real\\\":{\\\"_0\\\":1.9974368165136842e+307}},{\\\"real\\\":{\\\"_0\\\":0}}],\\\"points\\\":[],\\\"turns\\\":0}}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"exact\":false,\"text\":\"conic(0.0, 0.1111111111111111, 0.0, 0.0, 1.9974368165136842e+307, 0.0)\",\"value\":{\"geometry\":{\"_0\":{\"kind\":\"conic\",\"parameters\":[{\"real\":{\"_0\":0}},{\"real\":{\"_0\":0.1111111111111111}},{\"real\":{\"_0\":0}},{\"real\":{\"_0\":0}},{\"real\":{\"_0\":1.9974368165136842e+307}},{\"real\":{\"_0\":0}}],\"points\":[],\"turns\":0}}}}}}\n{\"id\":\"conic-subnormal-intermediate-translation\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"exact\\\":false,\\\"text\\\":\\\"conic(0.0, 4.0, 0.0, 0.0, -1e-323, 0.0)\\\",\\\"value\\\":{\\\"geometry\\\":{\\\"_0\\\":{\\\"kind\\\":\\\"conic\\\",\\\"parameters\\\":[{\\\"real\\\":{\\\"_0\\\":0}},{\\\"real\\\":{\\\"_0\\\":4}},{\\\"real\\\":{\\\"_0\\\":0}},{\\\"real\\\":{\\\"_0\\\":0}},{\\\"real\\\":{\\\"_0\\\":-1e-323}},{\\\"real\\\":{\\\"_0\\\":0}}],\\\"points\\\":[],\\\"turns\\\":0}}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"exact\":false,\"text\":\"conic(0.0, 4.0, 0.0, 0.0, -1e-323, 0.0)\",\"value\":{\"geometry\":{\"_0\":{\"kind\":\"conic\",\"parameters\":[{\"real\":{\"_0\":0}},{\"real\":{\"_0\":4}},{\"real\":{\"_0\":0}},{\"real\":{\"_0\":0}},{\"real\":{\"_0\":-1e-323}},{\"real\":{\"_0\":0}}],\"points\":[],\"turns\":0}}}}}}\n{\"id\":\"stored-subnormal-circle\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"c\\\":{\\\"circle\\\":{\\\"_0\\\":{\\\"center\\\":{\\\"x\\\":5e-324,\\\"y\\\":0},\\\"radius\\\":1}}},\\\"d\\\":{\\\"circle\\\":{\\\"_0\\\":{\\\"center\\\":{\\\"x\\\":5e-324,\\\"y\\\":0},\\\"radius\\\":0.5}}},\\\"p\\\":{\\\"point\\\":{\\\"_0\\\":{\\\"x\\\":5e-324,\\\"y\\\":0}}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"c\":{\"circle\":{\"_0\":{\"center\":{\"x\":5e-324,\"y\":0},\"radius\":1}}},\"d\":{\"circle\":{\"_0\":{\"center\":{\"x\":5e-324,\"y\":0},\"radius\":0.5}}},\"p\":{\"point\":{\"_0\":{\"x\":5e-324,\"y\":0}}}}}}\n{\"id\":\"stored-large-circle\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"c\\\":{\\\"circle\\\":{\\\"_0\\\":{\\\"center\\\":{\\\"x\\\":8.98846567431158e+307,\\\"y\\\":0},\\\"radius\\\":1}}},\\\"d\\\":{\\\"circle\\\":{\\\"_0\\\":{\\\"center\\\":{\\\"x\\\":8.98846567431158e+307,\\\"y\\\":0},\\\"radius\\\":3}}},\\\"p\\\":{\\\"point\\\":{\\\"_0\\\":{\\\"x\\\":8.98846567431158e+307,\\\"y\\\":0}}}}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"c\":{\"circle\":{\"_0\":{\"center\":{\"x\":8.98846567431158e+307,\"y\":0},\"radius\":1}}},\"d\":{\"circle\":{\"_0\":{\"center\":{\"x\":8.98846567431158e+307,\"y\":0},\"radius\":3}}},\"p\":{\"point\":{\"_0\":{\"x\":8.98846567431158e+307,\"y\":0}}}}}}\n",
+      "stderr": "",
+      "finishedAt": "2026-12-31T14:50:11.325267+00:00",
+      "elapsedMilliseconds": 35.60284299999239
+    }
+  },
+  "results": [
+    {
+      "id": "original-large-centered-circle",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "dilate(circle((real(complex(2^1023,0)),0),1),(real(complex(2^1023,0)),0),3)",
+          "angleMode": "radians"
+        }
+      },
+      "expected": {
+        "kind": "circle",
+        "sourceCenter": [
+          "2^1023",
+          "0"
+        ],
+        "pivot": [
+          "2^1023",
+          "0"
+        ],
+        "sourceRadius": "1",
+        "factor": "3",
+        "coordinateTypes": [
+          "real",
+          "real"
+        ],
+        "radiusType": "exact",
+        "exact": false,
+        "coverageIDs": [
+          "GEO-005",
+          "GEO-032"
+        ],
+        "basis": "Independent exact Fraction evaluation of center + factor * (source - center), followed by one binary64 projection."
+      },
+      "CLI": {
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "ok": true,
+          "result": {
+            "exact": false,
+            "text": "circle((8.98846567431158e+307, 0.0), 3)",
+            "value": {
+              "geometry": {
+                "_0": {
+                  "kind": "circle",
+                  "parameters": [
+                    {
+                      "exact": {
+                        "_0": {
+                          "denominator": "1",
+                          "numerator": "3"
+                        }
+                      }
+                    }
+                  ],
+                  "points": [
+                    {
+                      "coordinates": [
+                        {
+                          "real": {
+                            "_0": 8.98846567431158e+307
+                          }
+                        },
+                        {
+                          "real": {
+                            "_0": 0
+                          }
+                        }
+                      ]
+                    }
+                  ],
+                  "turns": 0
+                }
+              }
+            }
+          }
+        }
+      },
+      "MCP": {
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "id": "original-large-centered-circle",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"exact\":false,\"text\":\"circle((8.98846567431158e+307, 0.0), 3)\",\"value\":{\"geometry\":{\"_0\":{\"kind\":\"circle\",\"parameters\":[{\"exact\":{\"_0\":{\"denominator\":\"1\",\"numerator\":\"3\"}}}],\"points\":[{\"coordinates\":[{\"real\":{\"_0\":8.98846567431158e+307}},{\"real\":{\"_0\":0}}]}],\"turns\":0}}}}",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "exact": false,
+              "text": "circle((8.98846567431158e+307, 0.0), 3)",
+              "value": {
+                "geometry": {
+                  "_0": {
+                    "kind": "circle",
+                    "parameters": [
+                      {
+                        "exact": {
+                          "_0": {
+                            "denominator": "1",
+                            "numerator": "3"
+                          }
+                        }
+                      }
+                    ],
+                    "points": [
+                      {
+                        "coordinates": [
+                          {
+                            "real": {
+                              "_0": 8.98846567431158e+307
+                            }
+                          },
+                          {
+                            "real": {
+                              "_0": 0
+                            }
+                          }
+                        ]
+                      }
+                    ],
+                    "turns": 0
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "original-subnormal-centered-circle",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "dilate(circle((real(complex(2^(-1074),0)),0),1),(real(complex(2^(-1074),0)),0),1/2)",
+          "angleMode": "radians"
+        }
+      },
+      "expected": {
+        "kind": "circle",
+        "sourceCenter": [
+          "2^-1074",
+          "0"
+        ],
+        "pivot": [
+          "2^-1074",
+          "0"
+        ],
+        "sourceRadius": "1",
+        "factor": "1/2",
+        "coordinateTypes": [
+          "real",
+          "real"
+        ],
+        "radiusType": "exact",
+        "exact": false,
+        "coverageIDs": [
+          "GEO-005",
+          "GEO-032"
+        ],
+        "basis": "Independent exact Fraction evaluation of center + factor * (source - center), followed by one binary64 projection."
+      },
+      "CLI": {
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "ok": true,
+          "result": {
+            "exact": false,
+            "text": "circle((5e-324, 0.0), 1/2)",
+            "value": {
+              "geometry": {
+                "_0": {
+                  "kind": "circle",
+                  "parameters": [
+                    {
+                      "exact": {
+                        "_0": {
+                          "denominator": "2",
+                          "numerator": "1"
+                        }
+                      }
+                    }
+                  ],
+                  "points": [
+                    {
+                      "coordinates": [
+                        {
+                          "real": {
+                            "_0": 5e-324
+                          }
+                        },
+                        {
+                          "real": {
+                            "_0": 0
+                          }
+                        }
+                      ]
+                    }
+                  ],
+                  "turns": 0
+                }
+              }
+            }
+          }
+        }
+      },
+      "MCP": {
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "id": "original-subnormal-centered-circle",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"exact\":false,\"text\":\"circle((5e-324, 0.0), 1/2)\",\"value\":{\"geometry\":{\"_0\":{\"kind\":\"circle\",\"parameters\":[{\"exact\":{\"_0\":{\"denominator\":\"2\",\"numerator\":\"1\"}}}],\"points\":[{\"coordinates\":[{\"real\":{\"_0\":5e-324}},{\"real\":{\"_0\":0}}]}],\"turns\":0}}}}",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "exact": false,
+              "text": "circle((5e-324, 0.0), 1/2)",
+              "value": {
+                "geometry": {
+                  "_0": {
+                    "kind": "circle",
+                    "parameters": [
+                      {
+                        "exact": {
+                          "_0": {
+                            "denominator": "2",
+                            "numerator": "1"
+                          }
+                        }
+                      }
+                    ],
+                    "points": [
+                      {
+                        "coordinates": [
+                          {
+                            "real": {
+                              "_0": 5e-324
+                            }
+                          },
+                          {
+                            "real": {
+                              "_0": 0
+                            }
+                          }
+                        ]
+                      }
+                    ],
+                    "turns": 0
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "finite-translation-cancellation",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "dilate(circle((real(complex(2^1023,0)),0),1),(real(complex(2^1023,0)),0),2)",
+          "angleMode": "radians"
+        }
+      },
+      "expected": {
+        "kind": "circle",
+        "sourceCenter": [
+          "2^1023",
+          "0"
+        ],
+        "pivot": [
+          "2^1023",
+          "0"
+        ],
+        "sourceRadius": "1",
+        "factor": "2",
+        "coordinateTypes": [
+          "real",
+          "real"
+        ],
+        "radiusType": "exact",
+        "exact": false,
+        "coverageIDs": [
+          "GEO-005",
+          "GEO-032"
+        ],
+        "basis": "Independent exact Fraction evaluation of center + factor * (source - center), followed by one binary64 projection."
+      },
+      "CLI": {
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "ok": true,
+          "result": {
+            "exact": false,
+            "text": "circle((8.98846567431158e+307, 0.0), 2)",
+            "value": {
+              "geometry": {
+                "_0": {
+                  "kind": "circle",
+                  "parameters": [
+                    {
+                      "exact": {
+                        "_0": {
+                          "denominator": "1",
+                          "numerator": "2"
+                        }
+                      }
+                    }
+                  ],
+                  "points": [
+                    {
+                      "coordinates": [
+                        {
+                          "real": {
+                            "_0": 8.98846567431158e+307
+                          }
+                        },
+                        {
+                          "real": {
+                            "_0": 0
+                          }
+                        }
+                      ]
+                    }
+                  ],
+                  "turns": 0
+                }
+              }
+            }
+          }
+        }
+      },
+      "MCP": {
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "id": "finite-translation-cancellation",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"exact\":false,\"text\":\"circle((8.98846567431158e+307, 0.0), 2)\",\"value\":{\"geometry\":{\"_0\":{\"kind\":\"circle\",\"parameters\":[{\"exact\":{\"_0\":{\"denominator\":\"1\",\"numerator\":\"2\"}}}],\"points\":[{\"coordinates\":[{\"real\":{\"_0\":8.98846567431158e+307}},{\"real\":{\"_0\":0}}]}],\"turns\":0}}}}",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "exact": false,
+              "text": "circle((8.98846567431158e+307, 0.0), 2)",
+              "value": {
+                "geometry": {
+                  "_0": {
+                    "kind": "circle",
+                    "parameters": [
+                      {
+                        "exact": {
+                          "_0": {
+                            "denominator": "1",
+                            "numerator": "2"
+                          }
+                        }
+                      }
+                    ],
+                    "points": [
+                      {
+                        "coordinates": [
+                          {
+                            "real": {
+                              "_0": 8.98846567431158e+307
+                            }
+                          },
+                          {
+                            "real": {
+                              "_0": 0
+                            }
+                          }
+                        ]
+                      }
+                    ],
+                    "turns": 0
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "negative-centered-scale",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "dilate(circle((real(complex(2^1023,0)),0),1),(real(complex(2^1023,0)),0),-3)",
+          "angleMode": "radians"
+        }
+      },
+      "expected": {
+        "kind": "circle",
+        "sourceCenter": [
+          "2^1023",
+          "0"
+        ],
+        "pivot": [
+          "2^1023",
+          "0"
+        ],
+        "sourceRadius": "1",
+        "factor": "-3",
+        "coordinateTypes": [
+          "real",
+          "real"
+        ],
+        "radiusType": "exact",
+        "exact": false,
+        "coverageIDs": [
+          "GEO-005",
+          "GEO-032"
+        ],
+        "basis": "Independent exact Fraction evaluation of center + factor * (source - center), followed by one binary64 projection."
+      },
+      "CLI": {
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "ok": true,
+          "result": {
+            "exact": false,
+            "text": "circle((8.98846567431158e+307, 0.0), 3)",
+            "value": {
+              "geometry": {
+                "_0": {
+                  "kind": "circle",
+                  "parameters": [
+                    {
+                      "exact": {
+                        "_0": {
+                          "denominator": "1",
+                          "numerator": "3"
+                        }
+                      }
+                    }
+                  ],
+                  "points": [
+                    {
+                      "coordinates": [
+                        {
+                          "real": {
+                            "_0": 8.98846567431158e+307
+                          }
+                        },
+                        {
+                          "real": {
+                            "_0": 0
+                          }
+                        }
+                      ]
+                    }
+                  ],
+                  "turns": 0
+                }
+              }
+            }
+          }
+        }
+      },
+      "MCP": {
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "id": "negative-centered-scale",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"exact\":false,\"text\":\"circle((8.98846567431158e+307, 0.0), 3)\",\"value\":{\"geometry\":{\"_0\":{\"kind\":\"circle\",\"parameters\":[{\"exact\":{\"_0\":{\"denominator\":\"1\",\"numerator\":\"3\"}}}],\"points\":[{\"coordinates\":[{\"real\":{\"_0\":8.98846567431158e+307}},{\"real\":{\"_0\":0}}]}],\"turns\":0}}}}",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "exact": false,
+              "text": "circle((8.98846567431158e+307, 0.0), 3)",
+              "value": {
+                "geometry": {
+                  "_0": {
+                    "kind": "circle",
+                    "parameters": [
+                      {
+                        "exact": {
+                          "_0": {
+                            "denominator": "1",
+                            "numerator": "3"
+                          }
+                        }
+                      }
+                    ],
+                    "points": [
+                      {
+                        "coordinates": [
+                          {
+                            "real": {
+                              "_0": 8.98846567431158e+307
+                            }
+                          },
+                          {
+                            "real": {
+                              "_0": 0
+                            }
+                          }
+                        ]
+                      }
+                    ],
+                    "turns": 0
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "exact-center-control",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "dilate(circle((2^1023,0),1),(2^1023,0),3)",
+          "angleMode": "radians"
+        }
+      },
+      "expected": {
+        "kind": "circle",
+        "sourceCenter": [
+          "2^1023",
+          "0"
+        ],
+        "pivot": [
+          "2^1023",
+          "0"
+        ],
+        "sourceRadius": "1",
+        "factor": "3",
+        "coordinateTypes": [
+          "exact",
+          "exact"
+        ],
+        "radiusType": "exact",
+        "exact": true,
+        "coverageIDs": [
+          "GEO-005",
+          "GEO-032"
+        ],
+        "basis": "Independent exact Fraction evaluation of center + factor * (source - center), followed by one binary64 projection."
+      },
+      "CLI": {
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "ok": true,
+          "result": {
+            "exact": true,
+            "text": "circle((89884656743115795386465259539451236680898848947115328636715040578866337902750481566354238661203768010560056939935696678829394884407208311246423715319737062188883946712432742638151109800623047059726541476042502884419075341171231440736956555270413618581675255342293149119973622969239858152417678164812112068608, 0), 3)",
+            "value": {
+              "geometry": {
+                "_0": {
+                  "kind": "circle",
+                  "parameters": [
+                    {
+                      "exact": {
+                        "_0": {
+                          "denominator": "1",
+                          "numerator": "3"
+                        }
+                      }
+                    }
+                  ],
+                  "points": [
+                    {
+                      "coordinates": [
+                        {
+                          "exact": {
+                            "_0": {
+                              "denominator": "1",
+                              "numerator": "89884656743115795386465259539451236680898848947115328636715040578866337902750481566354238661203768010560056939935696678829394884407208311246423715319737062188883946712432742638151109800623047059726541476042502884419075341171231440736956555270413618581675255342293149119973622969239858152417678164812112068608"
+                            }
+                          }
+                        },
+                        {
+                          "exact": {
+                            "_0": {
+                              "denominator": "1",
+                              "numerator": "0"
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  ],
+                  "turns": 0
+                }
+              }
+            }
+          }
+        }
+      },
+      "MCP": {
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "id": "exact-center-control",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"exact\":true,\"text\":\"circle((89884656743115795386465259539451236680898848947115328636715040578866337902750481566354238661203768010560056939935696678829394884407208311246423715319737062188883946712432742638151109800623047059726541476042502884419075341171231440736956555270413618581675255342293149119973622969239858152417678164812112068608, 0), 3)\",\"value\":{\"geometry\":{\"_0\":{\"kind\":\"circle\",\"parameters\":[{\"exact\":{\"_0\":{\"denominator\":\"1\",\"numerator\":\"3\"}}}],\"points\":[{\"coordinates\":[{\"exact\":{\"_0\":{\"denominator\":\"1\",\"numerator\":\"89884656743115795386465259539451236680898848947115328636715040578866337902750481566354238661203768010560056939935696678829394884407208311246423715319737062188883946712432742638151109800623047059726541476042502884419075341171231440736956555270413618581675255342293149119973622969239858152417678164812112068608\"}}},{\"exact\":{\"_0\":{\"denominator\":\"1\",\"numerator\":\"0\"}}}]}],\"turns\":0}}}}",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "exact": true,
+              "text": "circle((89884656743115795386465259539451236680898848947115328636715040578866337902750481566354238661203768010560056939935696678829394884407208311246423715319737062188883946712432742638151109800623047059726541476042502884419075341171231440736956555270413618581675255342293149119973622969239858152417678164812112068608, 0), 3)",
+              "value": {
+                "geometry": {
+                  "_0": {
+                    "kind": "circle",
+                    "parameters": [
+                      {
+                        "exact": {
+                          "_0": {
+                            "denominator": "1",
+                            "numerator": "3"
+                          }
+                        }
+                      }
+                    ],
+                    "points": [
+                      {
+                        "coordinates": [
+                          {
+                            "exact": {
+                              "_0": {
+                                "denominator": "1",
+                                "numerator": "89884656743115795386465259539451236680898848947115328636715040578866337902750481566354238661203768010560056939935696678829394884407208311246423715319737062188883946712432742638151109800623047059726541476042502884419075341171231440736956555270413618581675255342293149119973622969239858152417678164812112068608"
+                              }
+                            }
+                          },
+                          {
+                            "exact": {
+                              "_0": {
+                                "denominator": "1",
+                                "numerator": "0"
+                              }
+                            }
+                          }
+                        ]
+                      }
+                    ],
+                    "turns": 0
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "existing-point-control",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "dilate((real(complex(2^1023,0)),0),(real(complex(2^1023,0)),0),3)",
+          "angleMode": "radians"
+        }
+      },
+      "expected": {
+        "kind": "point",
+        "sourceCenter": [
+          "2^1023",
+          "0"
+        ],
+        "pivot": [
+          "2^1023",
+          "0"
+        ],
+        "sourceRadius": "1",
+        "factor": "3",
+        "coordinateTypes": [
+          "real",
+          "exact"
+        ],
+        "radiusType": "exact",
+        "exact": false,
+        "coverageIDs": [
+          "GEO-005",
+          "GEO-032"
+        ],
+        "basis": "Independent exact Fraction evaluation of center + factor * (source - center), followed by one binary64 projection."
+      },
+      "CLI": {
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "ok": true,
+          "result": {
+            "exact": false,
+            "text": "(8.98846567431158E+307, 0)",
+            "value": {
+              "point": {
+                "_0": {
+                  "coordinates": [
+                    {
+                      "real": {
+                        "_0": 8.98846567431158e+307
+                      }
+                    },
+                    {
+                      "exact": {
+                        "_0": {
+                          "denominator": "1",
+                          "numerator": "0"
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
+      "MCP": {
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "id": "existing-point-control",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"exact\":false,\"text\":\"(8.98846567431158E+307, 0)\",\"value\":{\"point\":{\"_0\":{\"coordinates\":[{\"real\":{\"_0\":8.98846567431158e+307}},{\"exact\":{\"_0\":{\"denominator\":\"1\",\"numerator\":\"0\"}}}]}}}}",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "exact": false,
+              "text": "(8.98846567431158E+307, 0)",
+              "value": {
+                "point": {
+                  "_0": {
+                    "coordinates": [
+                      {
+                        "real": {
+                          "_0": 8.98846567431158e+307
+                        }
+                      },
+                      {
+                        "exact": {
+                          "_0": {
+                            "denominator": "1",
+                            "numerator": "0"
+                          }
+                        }
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "final-center-overflow",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "dilate(circle((real(complex(2^1023,0)),0),1),(0,0),3)",
+          "angleMode": "radians"
+        }
+      },
+      "expected": {
+        "kind": "range-error",
+        "sourceCenter": [
+          "2^1023",
+          "0"
+        ],
+        "pivot": [
+          "0",
+          "0"
+        ],
+        "sourceRadius": "1",
+        "factor": "3",
+        "coordinateTypes": [
+          "real",
+          "real"
+        ],
+        "radiusType": "exact",
+        "exact": false,
+        "code": "resource_limit",
+        "messageContains": [
+          "binary64"
+        ],
+        "coverageIDs": [
+          "GEO-005",
+          "GEO-032"
+        ],
+        "basis": "Independent exact Fraction evaluation of center + factor * (source - center), followed by one binary64 projection."
+      },
+      "CLI": {
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "error": {
+            "code": "resource_limit",
+            "message": "The geometry result is outside binary64 range; use exact coordinates or high-precision scalar arithmetic"
+          },
+          "ok": false
+        }
+      },
+      "MCP": {
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "id": "final-center-overflow",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"code\":\"resource_limit\",\"message\":\"The geometry result is outside binary64 range; use exact coordinates or high-precision scalar arithmetic\"}",
+                "type": "text"
+              }
+            ],
+            "isError": true,
+            "structuredContent": {
+              "error": {
+                "code": "resource_limit",
+                "message": "The geometry result is outside binary64 range; use exact coordinates or high-precision scalar arithmetic"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "final-center-underflow",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "dilate(circle((real(complex(2^(-1074),0)),0),1),(0,0),1/2)",
+          "angleMode": "radians"
+        }
+      },
+      "expected": {
+        "kind": "range-error",
+        "sourceCenter": [
+          "2^-1074",
+          "0"
+        ],
+        "pivot": [
+          "0",
+          "0"
+        ],
+        "sourceRadius": "1",
+        "factor": "1/2",
+        "coordinateTypes": [
+          "real",
+          "real"
+        ],
+        "radiusType": "exact",
+        "exact": false,
+        "code": "resource_limit",
+        "messageContains": [
+          "binary64"
+        ],
+        "coverageIDs": [
+          "GEO-005",
+          "GEO-032"
+        ],
+        "basis": "Independent exact Fraction evaluation of center + factor * (source - center), followed by one binary64 projection."
+      },
+      "CLI": {
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "error": {
+            "code": "resource_limit",
+            "message": "The geometry result is outside binary64 range; use exact coordinates or high-precision scalar arithmetic"
+          },
+          "ok": false
+        }
+      },
+      "MCP": {
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "id": "final-center-underflow",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"code\":\"resource_limit\",\"message\":\"The geometry result is outside binary64 range; use exact coordinates or high-precision scalar arithmetic\"}",
+                "type": "text"
+              }
+            ],
+            "isError": true,
+            "structuredContent": {
+              "error": {
+                "code": "resource_limit",
+                "message": "The geometry result is outside binary64 range; use exact coordinates or high-precision scalar arithmetic"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "final-radius-overflow",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "dilate(circle((0,0),real(complex(2^1023,0))),(0,0),3)",
+          "angleMode": "radians"
+        }
+      },
+      "expected": {
+        "kind": "range-error",
+        "sourceCenter": [
+          "0",
+          "0"
+        ],
+        "pivot": [
+          "0",
+          "0"
+        ],
+        "sourceRadius": "2^1023",
+        "factor": "3",
+        "coordinateTypes": [
+          "real",
+          "real"
+        ],
+        "radiusType": "exact",
+        "exact": false,
+        "code": "resource_limit",
+        "messageContains": [
+          "binary64"
+        ],
+        "coverageIDs": [
+          "GEO-005",
+          "GEO-032"
+        ],
+        "basis": "Independent exact Fraction evaluation of center + factor * (source - center), followed by one binary64 projection."
+      },
+      "CLI": {
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "error": {
+            "code": "resource_limit",
+            "message": "The geometry result is outside binary64 range; use exact coordinates or high-precision scalar arithmetic"
+          },
+          "ok": false
+        }
+      },
+      "MCP": {
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "id": "final-radius-overflow",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"code\":\"resource_limit\",\"message\":\"The geometry result is outside binary64 range; use exact coordinates or high-precision scalar arithmetic\"}",
+                "type": "text"
+              }
+            ],
+            "isError": true,
+            "structuredContent": {
+              "error": {
+                "code": "resource_limit",
+                "message": "The geometry result is outside binary64 range; use exact coordinates or high-precision scalar arithmetic"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "final-radius-underflow",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "dilate(circle((0,0),real(complex(2^(-1074),0))),(0,0),1/2)",
+          "angleMode": "radians"
+        }
+      },
+      "expected": {
+        "kind": "range-error",
+        "sourceCenter": [
+          "0",
+          "0"
+        ],
+        "pivot": [
+          "0",
+          "0"
+        ],
+        "sourceRadius": "2^-1074",
+        "factor": "1/2",
+        "coordinateTypes": [
+          "real",
+          "real"
+        ],
+        "radiusType": "exact",
+        "exact": false,
+        "code": "resource_limit",
+        "messageContains": [
+          "binary64"
+        ],
+        "coverageIDs": [
+          "GEO-005",
+          "GEO-032"
+        ],
+        "basis": "Independent exact Fraction evaluation of center + factor * (source - center), followed by one binary64 projection."
+      },
+      "CLI": {
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "error": {
+            "code": "resource_limit",
+            "message": "The geometry result is outside binary64 range; use exact coordinates or high-precision scalar arithmetic"
+          },
+          "ok": false
+        }
+      },
+      "MCP": {
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "id": "final-radius-underflow",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"code\":\"resource_limit\",\"message\":\"The geometry result is outside binary64 range; use exact coordinates or high-precision scalar arithmetic\"}",
+                "type": "text"
+              }
+            ],
+            "isError": true,
+            "structuredContent": {
+              "error": {
+                "code": "resource_limit",
+                "message": "The geometry result is outside binary64 range; use exact coordinates or high-precision scalar arithmetic"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "stored-large-circle",
+      "request": {
+        "operation": "geometry",
+        "arguments": {
+          "op": "evaluate",
+          "geometry": {
+            "nodes": [
+              {
+                "id": "p",
+                "label": "p",
+                "construction": {
+                  "freePoint": {
+                    "_0": {
+                      "x": 8.98846567431158e+307,
+                      "y": 0
+                    }
+                  }
+                }
+              },
+              {
+                "id": "c",
+                "label": "c",
+                "construction": {
+                  "circleRadius": {
+                    "center": "p",
+                    "radius": 1
+                  }
+                }
+              },
+              {
+                "id": "d",
+                "label": "d",
+                "construction": {
+                  "dilate": {
+                    "object": "c",
+                    "center": "p",
+                    "factor": 3
+                  }
+                }
+              }
+            ],
+            "constraints": []
+          }
+        }
+      },
+      "expected": {
+        "kind": "workspace-circle",
+        "sourceCenter": [
+          "2^1023",
+          "0"
+        ],
+        "pivot": [
+          "2^1023",
+          "0"
+        ],
+        "sourceRadius": "1",
+        "factor": "3",
+        "coordinateTypes": [
+          "real",
+          "real"
+        ],
+        "radiusType": "real",
+        "exact": false,
+        "coverageIDs": [
+          "GEO-005",
+          "GEO-032"
+        ],
+        "basis": "The saved binary64 point and dilation center are the same. Scaling around that center must retain its actual nonzero coordinate."
+      },
+      "CLI": {
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "ok": true,
+          "result": {
+            "c": {
+              "circle": {
+                "_0": {
+                  "center": {
+                    "x": 8.98846567431158e+307,
+                    "y": 0
+                  },
+                  "radius": 1
+                }
+              }
+            },
+            "d": {
+              "circle": {
+                "_0": {
+                  "center": {
+                    "x": 8.98846567431158e+307,
+                    "y": 0
+                  },
+                  "radius": 3
+                }
+              }
+            },
+            "p": {
+              "point": {
+                "_0": {
+                  "x": 8.98846567431158e+307,
+                  "y": 0
+                }
+              }
+            }
+          }
+        }
+      },
+      "MCP": {
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "id": "stored-large-circle",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"c\":{\"circle\":{\"_0\":{\"center\":{\"x\":8.98846567431158e+307,\"y\":0},\"radius\":1}}},\"d\":{\"circle\":{\"_0\":{\"center\":{\"x\":8.98846567431158e+307,\"y\":0},\"radius\":3}}},\"p\":{\"point\":{\"_0\":{\"x\":8.98846567431158e+307,\"y\":0}}}}",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "c": {
+                "circle": {
+                  "_0": {
+                    "center": {
+                      "x": 8.98846567431158e+307,
+                      "y": 0
+                    },
+                    "radius": 1
+                  }
+                }
+              },
+              "d": {
+                "circle": {
+                  "_0": {
+                    "center": {
+                      "x": 8.98846567431158e+307,
+                      "y": 0
+                    },
+                    "radius": 3
+                  }
+                }
+              },
+              "p": {
+                "point": {
+                  "_0": {
+                    "x": 8.98846567431158e+307,
+                    "y": 0
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "stored-subnormal-circle",
+      "request": {
+        "operation": "geometry",
+        "arguments": {
+          "op": "evaluate",
+          "geometry": {
+            "nodes": [
+              {
+                "id": "p",
+                "label": "p",
+                "construction": {
+                  "freePoint": {
+                    "_0": {
+                      "x": 5e-324,
+                      "y": 0
+                    }
+                  }
+                }
+              },
+              {
+                "id": "c",
+                "label": "c",
+                "construction": {
+                  "circleRadius": {
+                    "center": "p",
+                    "radius": 1
+                  }
+                }
+              },
+              {
+                "id": "d",
+                "label": "d",
+                "construction": {
+                  "dilate": {
+                    "object": "c",
+                    "center": "p",
+                    "factor": 0.5
+                  }
+                }
+              }
+            ],
+            "constraints": []
+          }
+        }
+      },
+      "expected": {
+        "kind": "workspace-circle",
+        "sourceCenter": [
+          "2^-1074",
+          "0"
+        ],
+        "pivot": [
+          "2^-1074",
+          "0"
+        ],
+        "sourceRadius": "1",
+        "factor": "0.5",
+        "coordinateTypes": [
+          "real",
+          "real"
+        ],
+        "radiusType": "real",
+        "exact": false,
+        "coverageIDs": [
+          "GEO-005",
+          "GEO-032"
+        ],
+        "basis": "The saved binary64 point and dilation center are the same. Scaling around that center must retain its actual nonzero coordinate."
+      },
+      "CLI": {
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "ok": true,
+          "result": {
+            "c": {
+              "circle": {
+                "_0": {
+                  "center": {
+                    "x": 5e-324,
+                    "y": 0
+                  },
+                  "radius": 1
+                }
+              }
+            },
+            "d": {
+              "circle": {
+                "_0": {
+                  "center": {
+                    "x": 5e-324,
+                    "y": 0
+                  },
+                  "radius": 0.5
+                }
+              }
+            },
+            "p": {
+              "point": {
+                "_0": {
+                  "x": 5e-324,
+                  "y": 0
+                }
+              }
+            }
+          }
+        }
+      },
+      "MCP": {
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "id": "stored-subnormal-circle",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"c\":{\"circle\":{\"_0\":{\"center\":{\"x\":5e-324,\"y\":0},\"radius\":1}}},\"d\":{\"circle\":{\"_0\":{\"center\":{\"x\":5e-324,\"y\":0},\"radius\":0.5}}},\"p\":{\"point\":{\"_0\":{\"x\":5e-324,\"y\":0}}}}",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "c": {
+                "circle": {
+                  "_0": {
+                    "center": {
+                      "x": 5e-324,
+                      "y": 0
+                    },
+                    "radius": 1
+                  }
+                }
+              },
+              "d": {
+                "circle": {
+                  "_0": {
+                    "center": {
+                      "x": 5e-324,
+                      "y": 0
+                    },
+                    "radius": 0.5
+                  }
+                }
+              },
+              "p": {
+                "point": {
+                  "_0": {
+                    "x": 5e-324,
+                    "y": 0
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "conic-large-intermediate-translation",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "dilate(conic(0,1,0,0,0,0),(real(complex(2^1023,0)),0),3)",
+          "angleMode": "radians"
+        }
+      },
+      "expected": {
+        "kind": "centered-conic",
+        "sourceCoefficients": [
+          "0",
+          "1",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "matrix": [
+          [
+            "3",
+            "0"
+          ],
+          [
+            "0",
+            "3"
+          ]
+        ],
+        "translation": [
+          "-2^1024",
+          "0"
+        ],
+        "coverageIDs": [
+          "GEO-006",
+          "GEO-032"
+        ],
+        "basis": "Exact inverse substitution of XY=0 gives XY/9 + 2^1024*Y/9. Both final nonzero coefficients are finite binary64 and their ratio is exactly 2^1024."
+      },
+      "CLI": {
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "ok": true,
+          "result": {
+            "exact": false,
+            "text": "conic(0.0, 0.1111111111111111, 0.0, 0.0, 1.9974368165136842e+307, 0.0)",
+            "value": {
+              "geometry": {
+                "_0": {
+                  "kind": "conic",
+                  "parameters": [
+                    {
+                      "real": {
+                        "_0": 0
+                      }
+                    },
+                    {
+                      "real": {
+                        "_0": 0.1111111111111111
+                      }
+                    },
+                    {
+                      "real": {
+                        "_0": 0
+                      }
+                    },
+                    {
+                      "real": {
+                        "_0": 0
+                      }
+                    },
+                    {
+                      "real": {
+                        "_0": 1.9974368165136842e+307
+                      }
+                    },
+                    {
+                      "real": {
+                        "_0": 0
+                      }
+                    }
+                  ],
+                  "points": [],
+                  "turns": 0
+                }
+              }
+            }
+          }
+        }
+      },
+      "MCP": {
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "id": "conic-large-intermediate-translation",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"exact\":false,\"text\":\"conic(0.0, 0.1111111111111111, 0.0, 0.0, 1.9974368165136842e+307, 0.0)\",\"value\":{\"geometry\":{\"_0\":{\"kind\":\"conic\",\"parameters\":[{\"real\":{\"_0\":0}},{\"real\":{\"_0\":0.1111111111111111}},{\"real\":{\"_0\":0}},{\"real\":{\"_0\":0}},{\"real\":{\"_0\":1.9974368165136842e+307}},{\"real\":{\"_0\":0}}],\"points\":[],\"turns\":0}}}}",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "exact": false,
+              "text": "conic(0.0, 0.1111111111111111, 0.0, 0.0, 1.9974368165136842e+307, 0.0)",
+              "value": {
+                "geometry": {
+                  "_0": {
+                    "kind": "conic",
+                    "parameters": [
+                      {
+                        "real": {
+                          "_0": 0
+                        }
+                      },
+                      {
+                        "real": {
+                          "_0": 0.1111111111111111
+                        }
+                      },
+                      {
+                        "real": {
+                          "_0": 0
+                        }
+                      },
+                      {
+                        "real": {
+                          "_0": 0
+                        }
+                      },
+                      {
+                        "real": {
+                          "_0": 1.9974368165136842e+307
+                        }
+                      },
+                      {
+                        "real": {
+                          "_0": 0
+                        }
+                      }
+                    ],
+                    "points": [],
+                    "turns": 0
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "conic-subnormal-intermediate-translation",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "dilate(conic(0,1,0,0,0,0),(real(complex(2^(-1074),0)),0),1/2)",
+          "angleMode": "radians"
+        }
+      },
+      "expected": {
+        "kind": "centered-conic",
+        "sourceCoefficients": [
+          "0",
+          "1",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "matrix": [
+          [
+            "1/2",
+            "0"
+          ],
+          [
+            "0",
+            "1/2"
+          ]
+        ],
+        "translation": [
+          "2^-1075",
+          "0"
+        ],
+        "coverageIDs": [
+          "GEO-006",
+          "GEO-032"
+        ],
+        "basis": "Exact inverse substitution gives 4XY - 2^-1073*Y, retaining the nonzero subnormal linear coefficient."
+      },
+      "CLI": {
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "ok": true,
+          "result": {
+            "exact": false,
+            "text": "conic(0.0, 4.0, 0.0, 0.0, -1e-323, 0.0)",
+            "value": {
+              "geometry": {
+                "_0": {
+                  "kind": "conic",
+                  "parameters": [
+                    {
+                      "real": {
+                        "_0": 0
+                      }
+                    },
+                    {
+                      "real": {
+                        "_0": 4
+                      }
+                    },
+                    {
+                      "real": {
+                        "_0": 0
+                      }
+                    },
+                    {
+                      "real": {
+                        "_0": 0
+                      }
+                    },
+                    {
+                      "real": {
+                        "_0": -1e-323
+                      }
+                    },
+                    {
+                      "real": {
+                        "_0": 0
+                      }
+                    }
+                  ],
+                  "points": [],
+                  "turns": 0
+                }
+              }
+            }
+          }
+        }
+      },
+      "MCP": {
+        "passed": true,
+        "issues": [],
+        "reply": {
+          "id": "conic-subnormal-intermediate-translation",
+          "jsonrpc": "2.0",
+          "result": {
+            "content": [
+              {
+                "text": "{\"exact\":false,\"text\":\"conic(0.0, 4.0, 0.0, 0.0, -1e-323, 0.0)\",\"value\":{\"geometry\":{\"_0\":{\"kind\":\"conic\",\"parameters\":[{\"real\":{\"_0\":0}},{\"real\":{\"_0\":4}},{\"real\":{\"_0\":0}},{\"real\":{\"_0\":0}},{\"real\":{\"_0\":-1e-323}},{\"real\":{\"_0\":0}}],\"points\":[],\"turns\":0}}}}",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "exact": false,
+              "text": "conic(0.0, 4.0, 0.0, 0.0, -1e-323, 0.0)",
+              "value": {
+                "geometry": {
+                  "_0": {
+                    "kind": "conic",
+                    "parameters": [
+                      {
+                        "real": {
+                          "_0": 0
+                        }
+                      },
+                      {
+                        "real": {
+                          "_0": 4
+                        }
+                      },
+                      {
+                        "real": {
+                          "_0": 0
+                        }
+                      },
+                      {
+                        "real": {
+                          "_0": 0
+                        }
+                      },
+                      {
+                        "real": {
+                          "_0": -1e-323
+                        }
+                      },
+                      {
+                        "real": {
+                          "_0": 0
+                        }
+                      }
+                    ],
+                    "points": [],
+                    "turns": 0
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "verificationIssues": [],
+  "scope": "Centered circle dilation through real CLI/MCP with an independent exact Fraction oracle. Neither full algebra nor UI acceptance is established.",
+  "version": {
+    "build": "68",
+    "displayName": "Axiom 0.1.0 Beta 1",
+    "version": "0.1.0-beta.1"
+  },
+  "sourceFingerprintAfter": "116aedd5ddf8314980e3dce4e2fcbfbc590ecbb560fa28c813ae6e980736803f",
+  "cliPassed": 14,
+  "mcpPassed": 14,
+  "passed": true,
+  "finishedAt": "2026-12-31T14:50:11.457078+00:00"
+}
