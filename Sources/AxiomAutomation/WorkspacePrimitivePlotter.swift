@@ -60,7 +60,7 @@ public enum WorkspacePrimitivePlotter {
         guard WorkspacePlotter.relation(source) == nil else { return false }
         let engine = try WorkspaceEvaluator.makeEngine(document, mathModules: mathModules).0
         if case .call("polyline", _) = try engine.parse(source), !engine.functionNames.contains("polyline") { return false }
-        let plan = try engine.componentPlan(source, independentVariables: ["x", "y", "z", "t", "u", "v", "r", "rho", "theta", "phi"])
+        let plan = try engine.componentPlan(source, independentVariables: Set(WorkspacePlotter.coordinateNames3D + ["t", "u", "v"]))
         let known: [MathComponentValueKind] = [.point2D, .point3D, .spatial2D, .spatial3D, .angle2D]
         return plan.independentSymbols.isEmpty && plan.components.allSatisfy { known.contains($0.valueKind) }
             && plan.components.contains { $0.valueKind == .spatial2D || $0.valueKind == .spatial3D || $0.valueKind == .angle2D }

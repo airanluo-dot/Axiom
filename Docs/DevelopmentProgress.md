@@ -1,5 +1,19 @@
 # Axiom development continuation
 
+## SpatialEntities on `codex/cloud-computation-20261231`, build 62
+
+Parent `690f17048f46ab03e5709bca1a78111aa12d84e8`. The source fingerprint is
+`38a65fed4ed851a54a39ebb3f96c206cda4547510500fe52d2e88e1ad590ce6d`. [Results and commands](Evidence/Cloud-SpatialEntities.json)
+and [raw outputs](Evidence/Cloud-SpatialEntities.zip) are from Linux before the push.
+
+The two helper protocols each passed 99/99 spatial entity checks, up from 45/99 on earlier Build 62 helpers. Tests covered strict cell inclusion, real spherical and cylindrical coordinates in sections, unselected polar angles, anchored vector dot products and rotation under extreme units. Passed 82 targeted XCTest and 4 Swift Testing cases, plus 21 exact geometry cases, 45 conic cases and all original 24 arc and 14 document checks.
+
+[Spatial entities](SpatialEntities.md) lists the tested coordinates,
+transformations and remaining scope. Linux tests check actual mesh and section
+data. SceneKit and physical viewing need independent Mac checks. Continue with
+inference and the remaining control and document gaps. PR 1 tests earlier
+source and cannot validate this later change.
+
 ## MatrixInput on `codex/cloud-computation-20261231`, build 62
 
 Parent `5a6cfb4bdbc826f8834a3a02da75b820722fb3dd`. The source fingerprint is

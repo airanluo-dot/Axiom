@@ -35,6 +35,7 @@ SUITES = (
     'test_handwriting_diagnostics.py',
     'test_scope_boundary_reference.py',
     'test_exact_geometry_reference.py',
+    'test_spatial_entities_reference.py',
     'test_complex_hyperbolic_reference.py',
     'test_complex_elementary_reference.py',
     'test_complex_arithmetic_reference.py',

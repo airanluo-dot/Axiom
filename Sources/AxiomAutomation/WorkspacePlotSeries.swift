@@ -121,6 +121,11 @@ extension WorkspacePlotter {
         }
     }
 
+    // Keep the alternate phi glyph and TeX varphi scoped to 3D plotting.
+    // Ordinary calculator expressions can still bind their own identifiers.
+    private static let inclinationNames = ["phi", "varphi", "ϕ"]
+    static let coordinateNames3D = ["x", "y", "z", "r", "rho", "theta"] + inclinationNames
+
     public static func meshSeries3D(source: String, document: WorkspaceDocument, bounds: PlotBounds3D,
         resolution: Int = 40, mathModules: [any MathFunctionModule] = [], maximumEvaluations: Int = 4_000_000,
         maximumComponents: Int = 1024) throws -> PlotSeries<Mesh3D> {
@@ -129,15 +134,15 @@ extension WorkspacePlotter {
         var engine = try WorkspaceEvaluator.makeEngine(document, mathModules: mathModules).0
         let r = relation(source)
         if let r, !["=", "=="].contains(r.op) { throw AutomationError.invalidArgument("Use regionSeries3D for a spatial inequality") }
-        let names: Set<String> = ["x", "y", "z", "u", "v", "r", "rho", "theta", "phi"]
+        let names = Set(coordinateNames3D + ["u", "v"])
         var explicit = r == nil || MathEngine.canonicalIdentifier(r!.lhs) == "z"
         if r != nil {
-            forceCoordinates(explicit ? ["x", "y"] : ["x", "y", "z", "r", "rho", "theta", "phi"], in: &engine)
+            forceCoordinates(explicit ? ["x", "y"] : coordinateNames3D, in: &engine)
         }
         var plan = try engine.componentPlan(explicit ? (r?.rhs ?? source) : residual(r!), independentVariables: names, maximumComponents: maximumComponents)
-        if explicit, !plan.independentSymbols.isDisjoint(with: ["z", "r", "rho", "theta", "phi"]) {
+        if explicit, !plan.independentSymbols.isDisjoint(with: ["z", "r", "rho", "theta"] + inclinationNames) {
             explicit = false
-            forceCoordinates(["x", "y", "z", "r", "rho", "theta", "phi"], in: &engine)
+            forceCoordinates(coordinateNames3D, in: &engine)
             plan = try engine.componentPlan(r.map(residual) ?? source, independentVariables: names, maximumComponents: maximumComponents)
         } else if r == nil, plan.components.allSatisfy({ $0.valueKind == .scalar }) {
             forceCoordinates(["x", "y"], in: &engine)
@@ -173,12 +178,13 @@ extension WorkspacePlotter {
         guard (2...64).contains(resolution) else { throw PlotError.invalidArgument("Spatial region resolution must be 2...64") }
         guard let r = relation(source), ["<", "<=", ">", ">="].contains(r.op) else { throw AutomationError.invalidArgument("Expected a three-dimensional inequality") }
         var engine = try WorkspaceEvaluator.makeEngine(document, mathModules: mathModules).0
-        forceCoordinates(["x", "y", "z", "r", "rho", "theta", "phi"], in: &engine)
-        let plan = try engine.componentPlan(residual(r), independentVariables: ["x", "y", "z", "r", "rho", "theta", "phi"], maximumComponents: maximumComponents)
+        forceCoordinates(coordinateNames3D, in: &engine)
+        let plan = try engine.componentPlan(residual(r), independentVariables: Set(coordinateNames3D), maximumComponents: maximumComponents)
         let session = try plan.makeSession(maximumEvaluations: maximumEvaluations)
         let degrees = document.settings.angleMode == "degrees"
         return try sampleSeries(plan: plan, session: session) { component in
-            try MeshSampler3D.inequality(bounds: bounds, resolution: resolution, maximumEvaluations: maximumEvaluations) { x, y, z in
+            try MeshSampler3D.inequality(bounds: bounds, resolution: resolution, maximumEvaluations: maximumEvaluations,
+                                        strict: r.op == "<" || r.op == ">") { x, y, z in
                 try componentReal(session, component, spatialBindings(x: x, y: y, z: z, names: component.independentSymbols, degrees: degrees))
             }
         }
@@ -246,9 +252,22 @@ extension WorkspacePlotter {
         return result
     }
 
-    /// Polar and spherical variables are evaluated from the actual Cartesian
-    /// sample. Angles undefined on an axis/origin stay undefined if used.
-    private static func spatialBindings(x: Double, y: Double, z: Double?, names: Set<String>, degrees: Bool) throws -> [String: Double] {
+    /// Section coordinates and the legacy scalar-region API use the same
+    /// world-coordinate bindings as the list-aware surface sampler. Bind
+    /// free coordinates in user functions too, preserving local parameter scope.
+    static func field3D(_ expression: MathExpression, engine original: MathEngine) -> (Double, Double, Double) throws -> Double {
+        var engine = original
+        forceCoordinates(coordinateNames3D, in: &engine)
+        let names = Set(coordinateNames3D), degrees = engine.angleMode == .degrees
+        return { x, y, z in
+            let bindings = try spatialBindings(x: x, y: y, z: z, names: names, degrees: degrees)
+            return try engine.evaluateReal(expression, variables: bindings)
+        }
+    }
+
+    /// Omit undefined 3D angles at a singularity. A selected reference
+    /// remains undefined, but an inactive if/piecewise arm never reads it.
+    static func spatialBindings(x: Double, y: Double, z: Double?, names: Set<String>, degrees: Bool) throws -> [String: Double] {
         var result = ["x": x, "y": y]
         if let z { result["z"] = z }
         let radial = hypot(x, y)
@@ -256,12 +275,22 @@ extension WorkspacePlotter {
         if names.contains("rho") { result["rho"] = hypot(radial, z ?? 0) }
         let scale = degrees ? 180 / Double.pi : 1
         if names.contains("theta") {
-            guard x != 0 || y != 0 else { throw MathError.domain("The azimuth is undefined on the polar axis") }
-            result["theta"] = atan2(y, x) * scale
+            if x != 0 || y != 0 {
+                // 3D azimuth runs counterclockwise from +x through one
+                // positive turn. Preserve the existing planar polar branch.
+                let signed = atan2(y, x)
+                let angle = z != nil && (signed < 0 || y < 0) ? signed + 2 * Double.pi : signed
+                result["theta"] = angle * scale
+            } else if z == nil { throw MathError.domain("The azimuth is undefined on the polar axis") }
         }
-        if names.contains("phi") {
-            guard let z, radial != 0 || z != 0 else { throw MathError.domain("The spherical inclination is undefined at the origin") }
-            result["phi"] = atan2(radial, z) * scale
+        if let z, !names.isDisjoint(with: inclinationNames) {
+            let size = max(abs(x), abs(y), abs(z))
+            if size > 0 {
+                // Form the angle with scaled components even if hypot(x,y)
+                // overflows or rounds away information near underflow.
+                let angle = atan2(hypot(x / size, y / size), z / size) * scale
+                for name in inclinationNames where names.contains(name) { result[name] = angle }
+            }
         }
         return result
     }

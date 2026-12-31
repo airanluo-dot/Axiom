@@ -97,7 +97,9 @@ extension AutomationService {
                 resolution: a.integer("resolution", default: 24, range: 4...64), mathModules: mathModules,
                 maximumEvaluations: a.integer("maximumEvaluations", default: 4_000_000, range: 1...100_000_000),
                 maximumComponents: a.integer("maximumComponents", default: 1024, range: 1...1024))
-            return try plotSeriesResult(series, kind: "region", field: "region", dimension: 3)
+            let relation = WorkspacePlotter.relation(expression)
+            return try plotSeriesResult(series, kind: "region", field: "region", dimension: 3,
+                extra: ["strict": .bool(relation?.op == "<" || relation?.op == ">")])
         }
         if ["tangent", "section", "revolution"].contains(kind) {
             let (engine, _) = try WorkspaceEvaluator.makeEngine(document, mathModules: mathModules)
@@ -123,7 +125,8 @@ extension AutomationService {
                 }
                 return try .from(MeshSampler3D.crossSection(axis: axis, value: a.number("value", default: 0), bounds: sectionBounds,
                     resolution: a.integer("resolution", default: 128, range: 2...1024),
-                    maximumEvaluations: a.integer("maximumEvaluations", default: 4_000_000, range: 1...100_000_000), function: evaluate))
+                    maximumEvaluations: a.integer("maximumEvaluations", default: 4_000_000, range: 1...100_000_000),
+                    function: WorkspacePlotter.field3D(parsed, engine: engine)))
             default:
                 return try .from(MeshSampler3D.revolution(xRange: interval(a, defaultLower: 0, defaultUpper: 5),
                     resolution: a.integer("resolution", default: 64, range: 4...256),

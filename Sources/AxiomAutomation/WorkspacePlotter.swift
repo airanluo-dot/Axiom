@@ -90,36 +90,20 @@ public enum WorkspacePlotter {
         }
     }
     public static func mesh3D(source: String, document: WorkspaceDocument, bounds: PlotBounds3D, resolution: Int = 40, mathModules: [any MathFunctionModule] = []) throws -> Mesh3D {
-        try bounds.validate()
-        let (engine, _) = try WorkspaceEvaluator.makeEngine(document, mathModules: mathModules)
-        if let tuple = tuple(source), tuple.count == 3 {
-            let e = try tuple.map { try engine.parse($0) }
-            return try MeshSampler3D.parametric(uRange: bounds.xMin...bounds.xMax, vRange: bounds.yMin...bounds.yMax, resolution: resolution) { u, v in
-                var values: [String: Double] = [:]; values["u"] = u; values["v"] = v
-                return Point3D(x: try engine.evaluateReal(e[0], variables: values), y: try engine.evaluateReal(e[1], variables: values), z: try engine.evaluateReal(e[2], variables: values))
-            }
+        let series = try meshSeries3D(source: source, document: document, bounds: bounds,
+                                      resolution: resolution, mathModules: mathModules, maximumEvaluations: 8_000_000)
+        guard !series.isList, let member = series.members.first else {
+            throw PlotError.invalidArgument("A single surface is required. Use meshSeries3D for a list of surfaces.")
         }
-        let r = relation(source)
-        if let r, r.op != "=" && r.op != "==" { throw AutomationError.invalidArgument("Use region3D for a spatial inequality") }
-        if r == nil || r?.lhs == "z" {
-            let e = try engine.parse(r?.rhs ?? source)
-            if !e.symbols.contains("z") {
-                return try MeshSampler3D.explicit(xRange: bounds.xMin...bounds.xMax, yRange: bounds.yMin...bounds.yMax, resolution: resolution) { x, y in
-                    var v: [String: Double] = [:]; v["x"] = x; v["y"] = y; return try engine.evaluateReal(e, variables: v)
-                }
-            }
-        }
-        let e = try engine.parse(r.map(residual) ?? source)
-        return try MeshSampler3D.implicit(bounds: bounds, resolution: min(64, resolution)) { x, y, z in
-            var v: [String: Double] = [:]; v["x"] = x; v["y"] = y; v["z"] = z; return try engine.evaluateReal(e, variables: v)
-        }
+        if let failure = member.componentError { throw failure }
+        guard let mesh = member.geometry else { throw PlotError.noFiniteSamples }
+        return mesh
     }
     public static func region3D(source: String, document: WorkspaceDocument, bounds: PlotBounds3D, resolution: Int = 24, mathModules: [any MathFunctionModule] = []) throws -> SpatialRegion {
         guard let r = relation(source), ["<", "<=", ">", ">="].contains(r.op) else { throw AutomationError.invalidArgument("Expected a three-dimensional inequality") }
         let (engine, _) = try WorkspaceEvaluator.makeEngine(document, mathModules: mathModules); let e = try engine.parse(residual(r))
-        return try MeshSampler3D.inequality(bounds: bounds, resolution: resolution) { x, y, z in
-            var v: [String: Double] = [:]; v["x"] = x; v["y"] = y; v["z"] = z; return try engine.evaluateReal(e, variables: v)
-        }
+        return try MeshSampler3D.inequality(bounds: bounds, resolution: resolution, strict: r.op == "<" || r.op == ">",
+                                            function: field3D(e, engine: engine))
     }
     public static func curve3D(source: String, document: WorkspaceDocument, range: ClosedRange<Double> = 0...(2 * Double.pi), samples: Int = 512, mathModules: [any MathFunctionModule] = []) throws -> Curve3D {
         let (engine, _) = try WorkspaceEvaluator.makeEngine(document, mathModules: mathModules)

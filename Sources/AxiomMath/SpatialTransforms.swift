@@ -123,27 +123,67 @@ extension SpatialMath {
         let matrix = try MathMatrix([[trig.cosine, negativeSine], [trig.sine, trig.cosine]])
         return try mapPoints(value, transform: { try affine($0, center: center, matrix: matrix) }, sphereRadius: { $0 })
     }
+    /// Rodrigues needs cos(t) and the signed sin(t)/|axis|. Keeping
+    /// sin²(t) rational permits an exact cancellation with |axis|² for
+    /// quarter turns and multiples of 60 degrees.
+    private static func rotationFactors(_ angle: MathValue, options: EvaluationOptions) throws
+        -> (cosine: Rational, sineSquared: Rational, negative: Bool, exact: Bool) {
+        let original = try rational(angle)
+        if original.isZero { return (1, 0, false, angle.isExact) }
+        if options.angleUnit == .degrees {
+            let sixths = try original.divided(by: 60)
+            if sixths.isInteger {
+                let mod = try sixths.numerator.quotientAndRemainder(dividingBy: 6).remainder
+                guard let raw = mod.int64Value else { throw MathError.nonConvergence("Angle reduction failed") }
+                let sector = (raw + 6) % 6
+                let twiceCosine: [Int64] = [2, 1, -1, -2, -1, 1]
+                let cosine = try Rational(twiceCosine[Int(sector)]).divided(by: 2)
+                return (cosine, 1 - cosine * cosine, sector > 3, angle.isExact)
+            }
+            if try original.divided(by: 90).isInteger {
+                let pair = try sineCosine(angle, options: options)
+                return (0, 1, try rational(pair.sine) < 0, angle.isExact)
+            }
+        }
+        // Use the shared ordinary scalar builtins, including their exact-input
+        // reduction and the configured angle unit. A user override is not a
+        // new definition of the geometric rotation.
+        let sine = try rational(BuiltinFunctions.apply("sin", [angle], options: options))
+        let cosine = try rational(BuiltinFunctions.apply("cos", [angle], options: options))
+        return (cosine, sine * sine, sine < 0, false)
+    }
+
     static func rotate3d(_ value: MathValue, axis: MathVector, angle: MathValue, options: EvaluationOptions) throws -> MathValue {
         guard axis.dimension == 3 else { throw MathError.dimensionMismatch("A 3D rotation axis must have three-dimensional endpoints") }
-        let unit = try normalizedCoordinates(differences(axis.end, axis.start), exact: axis.isExact)
-        let trig = try sineCosine(angle, options: options)
-        let u = try unit.coordinates.map(rational), sine = try rational(trig.sine), cosine = try rational(trig.cosine)
-        let complement: Rational = 1 - cosine
-        let skew: [[Rational]] = [[0, -u[2], u[1]], [u[2], 0, -u[0]], [-u[1], u[0], 0]]
-        let exact = unit.isExact && trig.sine.isExact && trig.cosine.isExact
-        var rows = [[MathValue]]()
-        for i in 0..<3 {
-            var row = [MathValue]()
-            for j in 0..<3 {
-                let identity: Rational = i == j ? cosine : 0
-                row.append(try self.value(identity + complement * u[i] * u[j] + sine * skew[i][j], exact: exact))
-            }
-            rows.append(row)
-        }
-        let matrix = try MathMatrix(rows)
-        // Rodrigues' formula defines a rotation. Its computed floating matrix
-        // is not reclassified as an arbitrary exact matrix or as an ellipsoid.
-        return try mapPoints(value, transform: { try affine($0, center: axis.start, matrix: matrix) }, sphereRadius: { $0 })
+        let direction = try differences(axis.end, axis.start)
+        let normSquared = try dotRationals(direction, direction)
+        guard !normSquared.isZero else { throw MathError.domain("The zero vector has no rotation axis") }
+        let factors = try rotationFactors(angle, options: options)
+        let skewSquare = try factors.sineSquared.divided(by: normSquared)
+        let rationalSkew = try rationalLength(skewSquare)
+        let origin = try axis.start.coordinates.map(rational)
+        return try mapPoints(value, transform: { point in
+            let delta = try differences(point, axis.start)
+            let cross = try crossRationals(direction, delta)
+            let along = try dotRationals(direction, delta).divided(by: normSquared)
+            let exact = point.isExact && axis.isExact && factors.exact
+            return try MathPoint((0..<3).map { i -> MathValue in
+                let axisProjection = direction[i] * along
+                let base = origin[i] + axisProjection + factors.cosine * (delta[i] - axisProjection)
+                let component = factors.negative ? -cross[i] : cross[i]
+                if component.isZero { return try self.value(base, exact: exact) }
+                if let rationalSkew { return try self.value(base + rationalSkew * component, exact: exact) }
+                let square = skewSquare * component * component
+                if base.isZero {
+                    let magnitude = try square.squareRootApproximation()
+                    return .real(component < 0 ? -magnitude : magnitude)
+                }
+                var projection = MathEngine()
+                projection.constants = ["a": .exact(base), "b": .exact(square)]
+                let formula = component < 0 ? "a-builtin(sqrt,b)" : "a+builtin(sqrt,b)"
+                return .real(try projection.highPrecisionBinary64(formula))
+            })
+        }, sphereRadius: { $0 })
     }
     static func reflect(_ value: MathValue, start: MathPoint, end: MathPoint) throws -> MathValue {
         try sameDimension(start, end)

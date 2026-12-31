@@ -1047,7 +1047,7 @@ private final class ComponentPlanner {
         if ["random", "shuffle"].contains(member.lowercased()) { throw MathError.unsupported("Materialize seeded simulations in the document before selective component evaluation") }
         let values = try ([arguments[0]] + Array(arguments.dropFirst(2))).map { try compile($0, environment: environment, depth: depth) }
         return try broadcast(values, eligible: Set(values.indices)) { inputs in
-            let numeric = ["x", "y", "z", "pdf", "pmf", "cdf", "inversecdf", "quantile", "mean", "median", "var", "variance", "stdev", "stddev", "p", "pleft", "pright", "score", "statistic", "dof", "df", "stderr", "estimate", "lower", "upper", "confidence", "level", "red", "green", "blue", "length", "magnitude", "radius", "area", "perimeter", "measure", "radians", "signedarea"].contains(member.lowercased())
+            let numeric = ["x", "y", "z", "dot", "pdf", "pmf", "cdf", "inversecdf", "quantile", "mean", "median", "var", "variance", "stdev", "stddev", "p", "pleft", "pright", "score", "statistic", "dof", "df", "stderr", "estimate", "lower", "upper", "confidence", "level", "red", "green", "blue", "length", "magnitude", "radius", "area", "perimeter", "measure", "radians", "signedarea"].contains(member.lowercased())
             let id = try self.node(.member(member, inputs), symbols: self.symbols(inputs), kind: numeric ? .scalar : .unknown)
             return try self.opaque(id)
         }

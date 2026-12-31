@@ -1,0 +1,2767 @@
+{
+  "schemaVersion": 1,
+  "scope": "Selected 3D geometry, orientation, membership and actual mesh checks through both machine adapters.",
+  "coordinateReference": "Exact rational arithmetic and 180/260-digit Decimal square roots. Normalized geometry uses independent Euclidean and orientation identities. Region references classify all 4³ supplied unit-cell centers. Finite meshes use the explicit residual limits in each fixture.",
+  "cases": [
+    {
+      "id": "anchored-start",
+      "coverageIDs": [
+        "PLOT3-006",
+        "PLOT3-018"
+      ],
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "vector((1/3,2,3),(4,5,6)).start"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "point": [
+            {
+              "exact": "1/3"
+            },
+            {
+              "exact": "2"
+            },
+            {
+              "exact": "3"
+            }
+          ]
+        },
+        "exact": true
+      }
+    },
+    {
+      "id": "anchored-end",
+      "coverageIDs": [
+        "PLOT3-006",
+        "PLOT3-019"
+      ],
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "vector((1/3,2,3),(4,5,6)).end"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "point": [
+            {
+              "exact": "4"
+            },
+            {
+              "exact": "5"
+            },
+            {
+              "exact": "6"
+            }
+          ]
+        },
+        "exact": true
+      }
+    },
+    {
+      "id": "displacement",
+      "coverageIDs": [
+        "PLOT3-006",
+        "PLOT3-018",
+        "PLOT3-019"
+      ],
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "vector((1/3,2,3),(4,5,6)).displacement"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "point": [
+            {
+              "exact": "11/3"
+            },
+            {
+              "exact": "3"
+            },
+            {
+              "exact": "3"
+            }
+          ]
+        },
+        "exact": true
+      }
+    },
+    {
+      "id": "rebase-start",
+      "coverageIDs": [
+        "PLOT3-006",
+        "PLOT3-018"
+      ],
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "vector(vector((1/3,2,3),(4,5,6))).start"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "point": [
+            {
+              "exact": "0"
+            },
+            {
+              "exact": "0"
+            },
+            {
+              "exact": "0"
+            }
+          ]
+        },
+        "exact": true
+      }
+    },
+    {
+      "id": "new-anchor-end",
+      "coverageIDs": [
+        "PLOT3-006",
+        "PLOT3-019"
+      ],
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "vector((7,8,9),vector((1,2,3),(4,5,6))).end"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "point": [
+            {
+              "exact": "10"
+            },
+            {
+              "exact": "11"
+            },
+            {
+              "exact": "12"
+            }
+          ]
+        },
+        "exact": true
+      }
+    },
+    {
+      "id": "translated-dot",
+      "coverageIDs": [
+        "PLOT3-006",
+        "PLOT3-018",
+        "PLOT3-019"
+      ],
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "translate(vector((1,2,3),(4,6,8)),(7,8,9)).dot(vector(1,2,3))"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "exact": "26"
+        },
+        "exact": true
+      }
+    },
+    {
+      "id": "anchored-dot",
+      "coverageIDs": [
+        "PLOT3-006"
+      ],
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "vector((1,2,3),(4,6,8)).dot(vector((-4,-5,-6),(-3,-3,-3)))"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "exact": "26"
+        },
+        "exact": true
+      }
+    },
+    {
+      "id": "list-dot",
+      "coverageIDs": [
+        "PLOT3-006"
+      ],
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "vector(1,0,0).dot([vector(2,3,4),vector(-1,0,1)])"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "list": [
+            {
+              "exact": "2"
+            },
+            {
+              "exact": "-1"
+            }
+          ]
+        },
+        "exact": true
+      }
+    },
+    {
+      "id": "free-dot",
+      "coverageIDs": [
+        "PLOT3-006"
+      ],
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "dot(vector(1,2,3),vector(4,-5,6))"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "exact": "12"
+        },
+        "exact": true
+      }
+    },
+    {
+      "id": "oriented-cross",
+      "coverageIDs": [
+        "PLOT3-006",
+        "PLOT3-019"
+      ],
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "cross(vector(1,2,3),vector(4,5,6)).end"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "point": [
+            {
+              "exact": "-3"
+            },
+            {
+              "exact": "6"
+            },
+            {
+              "exact": "-3"
+            }
+          ]
+        },
+        "exact": true
+      }
+    },
+    {
+      "id": "rational-unit",
+      "coverageIDs": [
+        "PLOT3-006"
+      ],
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "normalize(vector(2,3,6)).end"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "point": [
+            {
+              "exact": "2/7"
+            },
+            {
+              "exact": "3/7"
+            },
+            {
+              "exact": "6/7"
+            }
+          ]
+        },
+        "exact": true
+      }
+    },
+    {
+      "id": "unit",
+      "coverageIDs": [
+        "PLOT3-006"
+      ],
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "normalize(vector(1,1,0)).end"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "point": [
+            {
+              "numeric": "0.707106781186547524400844362104849039284835937688474036588339868995366239231053519425193767163820786367506923115456148512462418027925368606322060748549967915706611332963752796377900",
+              "scalarType": "real",
+              "maxULPs": 0
+            },
+            {
+              "numeric": "0.707106781186547524400844362104849039284835937688474036588339868995366239231053519425193767163820786367506923115456148512462418027925368606322060748549967915706611332963752796377900",
+              "scalarType": "real",
+              "maxULPs": 0
+            },
+            {
+              "numeric": "0",
+              "scalarType": "real",
+              "maxULPs": 0
+            }
+          ]
+        },
+        "exact": false
+      }
+    },
+    {
+      "id": "huge-unit",
+      "coverageIDs": [
+        "PLOT3-006"
+      ],
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "normalize(vector(1e400,1e400,0)).end"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "point": [
+            {
+              "numeric": "0.707106781186547524400844362104849039284835937688474036588339868995366239231053519425193767163820786367506923115456148512462418027925368606322060748549967915706611332963752796377900",
+              "scalarType": "real",
+              "maxULPs": 0
+            },
+            {
+              "numeric": "0.707106781186547524400844362104849039284835937688474036588339868995366239231053519425193767163820786367506923115456148512462418027925368606322060748549967915706611332963752796377900",
+              "scalarType": "real",
+              "maxULPs": 0
+            },
+            {
+              "numeric": "0",
+              "scalarType": "real",
+              "maxULPs": 0
+            }
+          ]
+        },
+        "exact": false
+      }
+    },
+    {
+      "id": "tiny-unit",
+      "coverageIDs": [
+        "PLOT3-006"
+      ],
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "normalize(vector(1e-400,1e-400,0)).end"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "point": [
+            {
+              "numeric": "0.707106781186547524400844362104849039284835937688474036588339868995366239231053519425193767163820786367506923115456148512462418027925368606322060748549967915706611332963752796377900",
+              "scalarType": "real",
+              "maxULPs": 0
+            },
+            {
+              "numeric": "0.707106781186547524400844362104849039284835937688474036588339868995366239231053519425193767163820786367506923115456148512462418027925368606322060748549967915706611332963752796377900",
+              "scalarType": "real",
+              "maxULPs": 0
+            },
+            {
+              "numeric": "0",
+              "scalarType": "real",
+              "maxULPs": 0
+            }
+          ]
+        },
+        "exact": false
+      }
+    },
+    {
+      "id": "unit-three",
+      "coverageIDs": [
+        "PLOT3-006"
+      ],
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "normalize((1,2,3))"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "point": [
+            {
+              "numeric": "0.267261241912424384684553480879753521554001414841337639021696104808573939736209930569772135371027112250070792051982284110393326097726017328047145860896559651243385794605347045136507",
+              "scalarType": "real",
+              "maxULPs": 0
+            },
+            {
+              "numeric": "0.534522483824848769369106961759507043108002829682675278043392209617147879472419861139544270742054224500141584103964568220786652195452034656094291721793119302486771589210694090273014",
+              "scalarType": "real",
+              "maxULPs": 0
+            },
+            {
+              "numeric": "0.801783725737273154053660442639260564662004244524012917065088314425721819208629791709316406113081336750212376155946852331179978293178051984141437582689678953730157383816041135409521",
+              "scalarType": "real",
+              "maxULPs": 0
+            }
+          ]
+        },
+        "exact": false
+      }
+    },
+    {
+      "id": "segment-exact-length",
+      "coverageIDs": [
+        "PLOT3-013",
+        "PLOT3-016"
+      ],
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "segment((1,2,3),(3,5,9)).length"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "exact": "7"
+        },
+        "exact": true
+      }
+    },
+    {
+      "id": "distance-rational",
+      "coverageIDs": [
+        "PLOT3-016"
+      ],
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "distance((0,0,0),(2/7,3/7,6/7))"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "exact": "1"
+        },
+        "exact": true
+      }
+    },
+    {
+      "id": "distance-irrational",
+      "coverageIDs": [
+        "PLOT3-016"
+      ],
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "distance((1,1,1),(2,2,2))"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "numeric": "1.73205080756887729352744634150587236694280525381038062805580697945193301690880003708114618675724857567562614141540670302996994509499895247881165551209437364852809323190230558206797",
+          "scalarType": "real",
+          "maxULPs": 0
+        },
+        "exact": false
+      }
+    },
+    {
+      "id": "distance-large",
+      "coverageIDs": [
+        "PLOT3-016"
+      ],
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "distance((0,0,0),(1e300,1e300,0))"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "numeric": "1.41421356237309504880168872420969807856967187537694807317667973799073247846210703885038753432764157273501384623091229702492483605585073721264412149709993583141322266592750559275580E+300",
+          "scalarType": "real",
+          "maxULPs": 0
+        },
+        "exact": false
+      }
+    },
+    {
+      "id": "distance-tiny",
+      "coverageIDs": [
+        "PLOT3-016"
+      ],
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "distance((0,0,0),(1e-300,1e-300,0))"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "numeric": "1.41421356237309504880168872420969807856967187537694807317667973799073247846210703885038753432764157273501384623091229702492483605585073721264412149709993583141322266592750559275580E-300",
+          "scalarType": "real",
+          "maxULPs": 0
+        },
+        "exact": false
+      }
+    },
+    {
+      "id": "segment-midpoint",
+      "coverageIDs": [
+        "PLOT3-013",
+        "PLOT3-017"
+      ],
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "midpoint(segment((1/3,2,3),(1,0,0)))"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "point": [
+            {
+              "exact": "2/3"
+            },
+            {
+              "exact": "1"
+            },
+            {
+              "exact": "3/2"
+            }
+          ]
+        },
+        "exact": true
+      }
+    },
+    {
+      "id": "point-midpoint",
+      "coverageIDs": [
+        "PLOT3-017"
+      ],
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "midpoint((1e400,2/3,0),(-1e400,0,3/7))"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "point": [
+            {
+              "exact": "0"
+            },
+            {
+              "exact": "1/3"
+            },
+            {
+              "exact": "3/14"
+            }
+          ]
+        },
+        "exact": true
+      }
+    },
+    {
+      "id": "triangle-area",
+      "coverageIDs": [
+        "PLOT3-014"
+      ],
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "triangle((0,0,0),(1,0,1),(0,1,1)).area"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "numeric": "0.866025403784438646763723170752936183471402626905190314027903489725966508454400018540573093378624287837813070707703351514984972547499476239405827756047186824264046615951152791033987",
+          "scalarType": "real",
+          "maxULPs": 0
+        },
+        "exact": false
+      }
+    },
+    {
+      "id": "triangle-perimeter",
+      "coverageIDs": [
+        "PLOT3-014"
+      ],
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "triangle((0,0,0),(1,0,1),(0,1,1)).perimeter"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "numeric": "4.24264068711928514640506617262909423570901562613084421953003921397219743538632111655116260298292471820504153869273689107477450816755221163793236449129980749423966799778251677826740",
+          "scalarType": "real",
+          "maxULPs": 0
+        },
+        "exact": false
+      }
+    },
+    {
+      "id": "triangle-exact-perimeter",
+      "coverageIDs": [
+        "PLOT3-014"
+      ],
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "triangle((0,0,0),(3,0,0),(0,0,4)).perimeter"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "exact": "12"
+        },
+        "exact": true
+      }
+    },
+    {
+      "id": "triangle-winding",
+      "coverageIDs": [
+        "PLOT3-014"
+      ],
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "triangle((0,0,0),(1,0,0),(0,1,0)).vertices"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "list": [
+            {
+              "point": [
+                {
+                  "exact": "0"
+                },
+                {
+                  "exact": "0"
+                },
+                {
+                  "exact": "0"
+                }
+              ]
+            },
+            {
+              "point": [
+                {
+                  "exact": "1"
+                },
+                {
+                  "exact": "0"
+                },
+                {
+                  "exact": "0"
+                }
+              ]
+            },
+            {
+              "point": [
+                {
+                  "exact": "0"
+                },
+                {
+                  "exact": "1"
+                },
+                {
+                  "exact": "0"
+                }
+              ]
+            }
+          ]
+        },
+        "exact": true
+      }
+    },
+    {
+      "id": "sphere-radius",
+      "coverageIDs": [
+        "PLOT3-015"
+      ],
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "sphere((1,2,3),2/7).radius"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "exact": "2/7"
+        },
+        "exact": true
+      }
+    },
+    {
+      "id": "sphere-negative-scale",
+      "coverageIDs": [
+        "PLOT3-015"
+      ],
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "dilate(sphere((1,2,3),2/7),(0,0,0),-5).radius"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "exact": "10/7"
+        },
+        "exact": true
+      }
+    },
+    {
+      "id": "sphere-center",
+      "coverageIDs": [
+        "PLOT3-015"
+      ],
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "sphere((1,2,3),2/7).center"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "point": [
+            {
+              "exact": "1"
+            },
+            {
+              "exact": "2"
+            },
+            {
+              "exact": "3"
+            }
+          ]
+        },
+        "exact": true
+      }
+    },
+    {
+      "id": "half-turn",
+      "coverageIDs": [
+        "PLOT3-006"
+      ],
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "rotate3d((1,0,0),vector(1,1,0),180)",
+          "angleMode": "degrees"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "point": [
+            {
+              "exact": "0"
+            },
+            {
+              "exact": "1"
+            },
+            {
+              "exact": "0"
+            }
+          ]
+        },
+        "exact": true
+      }
+    },
+    {
+      "id": "half-turn-huge",
+      "coverageIDs": [
+        "PLOT3-006"
+      ],
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "rotate3d((1e300,0,0),vector(1,1,0),180)",
+          "angleMode": "degrees"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "point": [
+            {
+              "exact": "0"
+            },
+            {
+              "exact": "1000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+            },
+            {
+              "exact": "0"
+            }
+          ]
+        },
+        "exact": true
+      }
+    },
+    {
+      "id": "fixed-on-axis",
+      "coverageIDs": [
+        "PLOT3-006"
+      ],
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "rotate3d((1,1,0),vector(1,1,0),90)",
+          "angleMode": "degrees"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "point": [
+            {
+              "exact": "1"
+            },
+            {
+              "exact": "1"
+            },
+            {
+              "exact": "0"
+            }
+          ]
+        },
+        "exact": true
+      }
+    },
+    {
+      "id": "quarter-irrational",
+      "coverageIDs": [
+        "PLOT3-006"
+      ],
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "rotate3d((0,0,1),vector(1,1,0),90)",
+          "angleMode": "degrees"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "point": [
+            {
+              "numeric": "0.707106781186547524400844362104849039284835937688474036588339868995366239231053519425193767163820786367506923115456148512462418027925368606322060748549967915706611332963752796377900",
+              "scalarType": "real",
+              "maxULPs": 0
+            },
+            {
+              "numeric": "-0.707106781186547524400844362104849039284835937688474036588339868995366239231053519425193767163820786367506923115456148512462418027925368606322060748549967915706611332963752796377900",
+              "scalarType": "real",
+              "maxULPs": 0
+            },
+            {
+              "exact": "0"
+            }
+          ]
+        },
+        "exact": false
+      }
+    },
+    {
+      "id": "full-turn",
+      "coverageIDs": [
+        "PLOT3-006"
+      ],
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "rotate3d((1/3,2/7,1),vector(1,1,0),360)",
+          "angleMode": "degrees"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "point": [
+            {
+              "exact": "1/3"
+            },
+            {
+              "exact": "2/7"
+            },
+            {
+              "exact": "1"
+            }
+          ]
+        },
+        "exact": true
+      }
+    },
+    {
+      "id": "cyclic",
+      "coverageIDs": [
+        "PLOT3-006"
+      ],
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "rotate3d((1,0,0),vector(1,1,1),120)",
+          "angleMode": "degrees"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "point": [
+            {
+              "exact": "0"
+            },
+            {
+              "exact": "1"
+            },
+            {
+              "exact": "0"
+            }
+          ]
+        },
+        "exact": true
+      }
+    },
+    {
+      "id": "reverse-cyclic",
+      "coverageIDs": [
+        "PLOT3-006"
+      ],
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "rotate3d((1,0,0),vector(1,1,1),-120)",
+          "angleMode": "degrees"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "point": [
+            {
+              "exact": "0"
+            },
+            {
+              "exact": "0"
+            },
+            {
+              "exact": "1"
+            }
+          ]
+        },
+        "exact": true
+      }
+    },
+    {
+      "id": "segment-axis",
+      "coverageIDs": [
+        "PLOT3-006",
+        "PLOT3-013"
+      ],
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "rotate3d((2,2,3),segment((1,2,3),(2,3,4)),120)",
+          "angleMode": "degrees"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "point": [
+            {
+              "exact": "1"
+            },
+            {
+              "exact": "3"
+            },
+            {
+              "exact": "3"
+            }
+          ]
+        },
+        "exact": true
+      }
+    },
+    {
+      "id": "rotated-start",
+      "coverageIDs": [
+        "PLOT3-006",
+        "PLOT3-018"
+      ],
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "rotate3d(vector((1,2,3),(3,4,5)),vector(1,1,0),180).start",
+          "angleMode": "degrees"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "point": [
+            {
+              "exact": "2"
+            },
+            {
+              "exact": "1"
+            },
+            {
+              "exact": "-3"
+            }
+          ]
+        },
+        "exact": true
+      }
+    },
+    {
+      "id": "rotated-end",
+      "coverageIDs": [
+        "PLOT3-006",
+        "PLOT3-019"
+      ],
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "rotate3d(vector((1,2,3),(3,4,5)),vector(1,1,0),180).end",
+          "angleMode": "degrees"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "point": [
+            {
+              "exact": "4"
+            },
+            {
+              "exact": "3"
+            },
+            {
+              "exact": "-5"
+            }
+          ]
+        },
+        "exact": true
+      }
+    },
+    {
+      "id": "rotated-sphere-center",
+      "coverageIDs": [
+        "PLOT3-006",
+        "PLOT3-015"
+      ],
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "rotate3d(sphere((1,2,3),1/7),vector(1,1,0),180).center",
+          "angleMode": "degrees"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "point": [
+            {
+              "exact": "2"
+            },
+            {
+              "exact": "1"
+            },
+            {
+              "exact": "-3"
+            }
+          ]
+        },
+        "exact": true
+      }
+    },
+    {
+      "id": "preserve-free-vector-domain",
+      "coverageIDs": [
+        "PLOT3-006"
+      ],
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "dot(vector((1,2,3),(4,5,6)),vector(1,0,0))"
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "code": "domain_error"
+      }
+    },
+    {
+      "id": "zero-direction",
+      "coverageIDs": [
+        "PLOT3-006"
+      ],
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "normalize(vector(0,0,0))"
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "code": "domain_error"
+      }
+    },
+    {
+      "id": "invalid-dot-dimension",
+      "coverageIDs": [
+        "PLOT3-006"
+      ],
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "vector(1,2,3).dot(vector(1,2))"
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "code": "dimension_mismatch"
+      }
+    },
+    {
+      "id": "invalid-dot-kind",
+      "coverageIDs": [
+        "PLOT3-006"
+      ],
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "vector(1,2,3).dot((1,2,3))"
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "code": "domain_error"
+      }
+    },
+    {
+      "id": "zero-axis",
+      "coverageIDs": [
+        "PLOT3-006"
+      ],
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "rotate3d((1,0,0),vector(0,0,0),0)"
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "code": "domain_error"
+      }
+    },
+    {
+      "id": "mixed-distance",
+      "coverageIDs": [
+        "PLOT3-016"
+      ],
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "distance((1,2),(3,4,5))"
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "code": "dimension_mismatch"
+      }
+    },
+    {
+      "id": "mixed-midpoint",
+      "coverageIDs": [
+        "PLOT3-017"
+      ],
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "midpoint((1,2),(3,4,5))"
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "code": "dimension_mismatch"
+      }
+    },
+    {
+      "id": "mixed-segment",
+      "coverageIDs": [
+        "PLOT3-013"
+      ],
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "segment((1,2,3),(4,5))"
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "code": "dimension_mismatch"
+      }
+    },
+    {
+      "id": "mixed-triangle",
+      "coverageIDs": [
+        "PLOT3-014"
+      ],
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "triangle((0,0),(1,2,3),(1,1,1))"
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "code": "dimension_mismatch"
+      }
+    },
+    {
+      "id": "negative-radius",
+      "coverageIDs": [
+        "PLOT3-015"
+      ],
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "sphere((1,2,3),-1e-400)"
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "code": "domain_error"
+      }
+    },
+    {
+      "id": "nonuniform-sphere",
+      "coverageIDs": [
+        "PLOT3-015"
+      ],
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "matrix([[1,0,0],[0,2,0],[0,0,1]])*sphere((1,2,3),1)"
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "code": "unsupported_operation"
+      }
+    },
+    {
+      "id": "primitive-shaft",
+      "coverageIDs": [
+        "PLOT3-006",
+        "PLOT3-018",
+        "PLOT3-019"
+      ],
+      "request": {
+        "operation": "plot.primitives",
+        "arguments": {
+          "expression": "vector((1,2,3),(4,5,6))",
+          "options": {
+            "sphereResolution": 8,
+            "arrowheadWidthRatio": 0.5,
+            "arrowheadLength": 0.5
+          },
+          "dimension": 3
+        }
+      },
+      "expected": {
+        "kind": "primitive",
+        "entity": "vector",
+        "points": [
+          [
+            1,
+            2,
+            3
+          ],
+          [
+            4,
+            5,
+            6
+          ]
+        ],
+        "radius": null
+      }
+    },
+    {
+      "id": "plot3d-shaft",
+      "coverageIDs": [
+        "PLOT3-006",
+        "PLOT3-018",
+        "PLOT3-019"
+      ],
+      "request": {
+        "operation": "plot3d",
+        "arguments": {
+          "expression": "vector((1,2,3),(4,5,6))",
+          "options": {
+            "sphereResolution": 8,
+            "arrowheadWidthRatio": 0.5,
+            "arrowheadLength": 0.5
+          }
+        }
+      },
+      "expected": {
+        "kind": "primitive",
+        "entity": "vector",
+        "points": [
+          [
+            1,
+            2,
+            3
+          ],
+          [
+            4,
+            5,
+            6
+          ]
+        ],
+        "radius": null
+      }
+    },
+    {
+      "id": "primitive-zero-vector",
+      "coverageIDs": [
+        "PLOT3-006",
+        "PLOT3-018",
+        "PLOT3-019"
+      ],
+      "request": {
+        "operation": "plot.primitives",
+        "arguments": {
+          "expression": "vector((1,2,3),(1,2,3))",
+          "options": {
+            "sphereResolution": 8,
+            "arrowheadWidthRatio": 0.5,
+            "arrowheadLength": 0.5
+          },
+          "dimension": 3
+        }
+      },
+      "expected": {
+        "kind": "primitive",
+        "entity": "vector",
+        "points": [
+          [
+            1,
+            2,
+            3
+          ],
+          [
+            1,
+            2,
+            3
+          ]
+        ],
+        "radius": null
+      }
+    },
+    {
+      "id": "primitive-endpoints",
+      "coverageIDs": [
+        "PLOT3-013"
+      ],
+      "request": {
+        "operation": "plot.primitives",
+        "arguments": {
+          "expression": "segment((1/3,2,3),(1,0,0))",
+          "options": {
+            "sphereResolution": 8,
+            "arrowheadWidthRatio": 0.5,
+            "arrowheadLength": 0.5
+          },
+          "dimension": 3
+        }
+      },
+      "expected": {
+        "kind": "primitive",
+        "entity": "segment",
+        "points": [
+          [
+            "1/3",
+            2,
+            3
+          ],
+          [
+            1,
+            0,
+            0
+          ]
+        ],
+        "radius": null
+      }
+    },
+    {
+      "id": "plot3d-endpoints",
+      "coverageIDs": [
+        "PLOT3-013"
+      ],
+      "request": {
+        "operation": "plot3d",
+        "arguments": {
+          "expression": "segment((1/3,2,3),(1,0,0))",
+          "options": {
+            "sphereResolution": 8,
+            "arrowheadWidthRatio": 0.5,
+            "arrowheadLength": 0.5
+          }
+        }
+      },
+      "expected": {
+        "kind": "primitive",
+        "entity": "segment",
+        "points": [
+          [
+            "1/3",
+            2,
+            3
+          ],
+          [
+            1,
+            0,
+            0
+          ]
+        ],
+        "radius": null
+      }
+    },
+    {
+      "id": "primitive-zero-segment",
+      "coverageIDs": [
+        "PLOT3-013"
+      ],
+      "request": {
+        "operation": "plot.primitives",
+        "arguments": {
+          "expression": "segment((1,2,3),(1,2,3))",
+          "options": {
+            "sphereResolution": 8,
+            "arrowheadWidthRatio": 0.5,
+            "arrowheadLength": 0.5
+          },
+          "dimension": 3
+        }
+      },
+      "expected": {
+        "kind": "primitive",
+        "entity": "segment",
+        "points": [
+          [
+            1,
+            2,
+            3
+          ],
+          [
+            1,
+            2,
+            3
+          ]
+        ],
+        "radius": null
+      }
+    },
+    {
+      "id": "primitive-face",
+      "coverageIDs": [
+        "PLOT3-014"
+      ],
+      "request": {
+        "operation": "plot.primitives",
+        "arguments": {
+          "expression": "triangle((0,0,0),(1,0,1),(0,1,1))",
+          "options": {
+            "sphereResolution": 8,
+            "arrowheadWidthRatio": 0.5,
+            "arrowheadLength": 0.5
+          },
+          "dimension": 3
+        }
+      },
+      "expected": {
+        "kind": "primitive",
+        "entity": "triangle",
+        "points": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            1
+          ],
+          [
+            0,
+            1,
+            1
+          ]
+        ],
+        "radius": null
+      }
+    },
+    {
+      "id": "plot3d-face",
+      "coverageIDs": [
+        "PLOT3-014"
+      ],
+      "request": {
+        "operation": "plot3d",
+        "arguments": {
+          "expression": "triangle((0,0,0),(1,0,1),(0,1,1))",
+          "options": {
+            "sphereResolution": 8,
+            "arrowheadWidthRatio": 0.5,
+            "arrowheadLength": 0.5
+          }
+        }
+      },
+      "expected": {
+        "kind": "primitive",
+        "entity": "triangle",
+        "points": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            1
+          ],
+          [
+            0,
+            1,
+            1
+          ]
+        ],
+        "radius": null
+      }
+    },
+    {
+      "id": "primitive-flat",
+      "coverageIDs": [
+        "PLOT3-014"
+      ],
+      "request": {
+        "operation": "plot.primitives",
+        "arguments": {
+          "expression": "triangle((0,0,0),(1,1,1),(2,2,2))",
+          "options": {
+            "sphereResolution": 8,
+            "arrowheadWidthRatio": 0.5,
+            "arrowheadLength": 0.5
+          },
+          "dimension": 3
+        }
+      },
+      "expected": {
+        "kind": "primitive",
+        "entity": "triangle",
+        "points": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            1
+          ],
+          [
+            2,
+            2,
+            2
+          ]
+        ],
+        "radius": null
+      }
+    },
+    {
+      "id": "primitive-regular-sphere",
+      "coverageIDs": [
+        "PLOT3-015"
+      ],
+      "request": {
+        "operation": "plot.primitives",
+        "arguments": {
+          "expression": "sphere((1,2,3),2)",
+          "options": {
+            "sphereResolution": 8,
+            "arrowheadWidthRatio": 0.5,
+            "arrowheadLength": 0.5
+          },
+          "dimension": 3
+        }
+      },
+      "expected": {
+        "kind": "primitive",
+        "entity": "sphere",
+        "points": [
+          [
+            1,
+            2,
+            3
+          ]
+        ],
+        "radius": "2"
+      }
+    },
+    {
+      "id": "plot3d-regular-sphere",
+      "coverageIDs": [
+        "PLOT3-015"
+      ],
+      "request": {
+        "operation": "plot3d",
+        "arguments": {
+          "expression": "sphere((1,2,3),2)",
+          "options": {
+            "sphereResolution": 8,
+            "arrowheadWidthRatio": 0.5,
+            "arrowheadLength": 0.5
+          }
+        }
+      },
+      "expected": {
+        "kind": "primitive",
+        "entity": "sphere",
+        "points": [
+          [
+            1,
+            2,
+            3
+          ]
+        ],
+        "radius": "2"
+      }
+    },
+    {
+      "id": "primitive-large-sphere",
+      "coverageIDs": [
+        "PLOT3-015"
+      ],
+      "request": {
+        "operation": "plot.primitives",
+        "arguments": {
+          "expression": "sphere((1,2,3),1e300)",
+          "options": {
+            "sphereResolution": 8,
+            "arrowheadWidthRatio": 0.5,
+            "arrowheadLength": 0.5
+          },
+          "dimension": 3
+        }
+      },
+      "expected": {
+        "kind": "primitive",
+        "entity": "sphere",
+        "points": [
+          [
+            1,
+            2,
+            3
+          ]
+        ],
+        "radius": "1e300"
+      }
+    },
+    {
+      "id": "primitive-singleton-sphere",
+      "coverageIDs": [
+        "PLOT3-015"
+      ],
+      "request": {
+        "operation": "plot.primitives",
+        "arguments": {
+          "expression": "sphere((1,2,3),0)",
+          "options": {
+            "sphereResolution": 8,
+            "arrowheadWidthRatio": 0.5,
+            "arrowheadLength": 0.5
+          },
+          "dimension": 3
+        }
+      },
+      "expected": {
+        "kind": "primitive",
+        "entity": "sphere",
+        "points": [
+          [
+            1,
+            2,
+            3
+          ]
+        ],
+        "radius": "0"
+      }
+    },
+    {
+      "id": "section-sphere",
+      "coverageIDs": [
+        "PLOT3-010"
+      ],
+      "request": {
+        "operation": "plot3d",
+        "arguments": {
+          "expression": "rho=1",
+          "kind": "section",
+          "resolution": 8,
+          "axis": "z",
+          "value": 0,
+          "bounds": {
+            "xMin": -2,
+            "xMax": 2,
+            "yMin": -2,
+            "yMax": 2,
+            "zMin": -2,
+            "zMax": 2
+          },
+          "angleMode": "degrees"
+        }
+      },
+      "expected": {
+        "kind": "section",
+        "locus": "circle",
+        "maxResidual": 1e-06
+      }
+    },
+    {
+      "id": "section-unicode",
+      "coverageIDs": [
+        "PLOT3-010"
+      ],
+      "request": {
+        "operation": "plot3d",
+        "arguments": {
+          "expression": "ρ=1",
+          "kind": "section",
+          "resolution": 8,
+          "axis": "x",
+          "value": 0,
+          "bounds": {
+            "xMin": -2,
+            "xMax": 2,
+            "yMin": -2,
+            "yMax": 2,
+            "zMin": -2,
+            "zMax": 2
+          },
+          "angleMode": "degrees"
+        }
+      },
+      "expected": {
+        "kind": "section",
+        "locus": "circle",
+        "maxResidual": 1e-06
+      }
+    },
+    {
+      "id": "section-cylinder",
+      "coverageIDs": [
+        "PLOT3-011"
+      ],
+      "request": {
+        "operation": "plot3d",
+        "arguments": {
+          "expression": "r=1",
+          "kind": "section",
+          "resolution": 8,
+          "axis": "z",
+          "value": 1.75,
+          "bounds": {
+            "xMin": -2,
+            "xMax": 2,
+            "yMin": -2,
+            "yMax": 2,
+            "zMin": -2,
+            "zMax": 2
+          },
+          "angleMode": "degrees"
+        }
+      },
+      "expected": {
+        "kind": "section",
+        "locus": "circle",
+        "maxResidual": 1e-06
+      }
+    },
+    {
+      "id": "section-inclination",
+      "coverageIDs": [
+        "PLOT3-010"
+      ],
+      "request": {
+        "operation": "plot3d",
+        "arguments": {
+          "expression": "ϕ=45",
+          "kind": "section",
+          "resolution": 8,
+          "axis": "z",
+          "value": 1,
+          "bounds": {
+            "xMin": -2,
+            "xMax": 2,
+            "yMin": -2,
+            "yMax": 2,
+            "zMin": -2,
+            "zMax": 2
+          },
+          "angleMode": "degrees"
+        }
+      },
+      "expected": {
+        "kind": "section",
+        "locus": "circle",
+        "maxResidual": 1e-06
+      }
+    },
+    {
+      "id": "section-latex-phi",
+      "coverageIDs": [
+        "PLOT3-010"
+      ],
+      "request": {
+        "operation": "plot3d",
+        "arguments": {
+          "expression": "\\varphi=45",
+          "kind": "section",
+          "resolution": 8,
+          "axis": "z",
+          "value": 1,
+          "bounds": {
+            "xMin": -2,
+            "xMax": 2,
+            "yMin": -2,
+            "yMax": 2,
+            "zMin": -2,
+            "zMax": 2
+          },
+          "angleMode": "degrees"
+        }
+      },
+      "expected": {
+        "kind": "section",
+        "locus": "circle",
+        "maxResidual": 1e-06
+      }
+    },
+    {
+      "id": "section-horizontal",
+      "coverageIDs": [
+        "PLOT3-010"
+      ],
+      "request": {
+        "operation": "plot3d",
+        "arguments": {
+          "expression": "φ=90",
+          "kind": "section",
+          "resolution": 8,
+          "axis": "x",
+          "value": 1,
+          "bounds": {
+            "xMin": -2,
+            "xMax": 2,
+            "yMin": -2,
+            "yMax": 2,
+            "zMin": -2,
+            "zMax": 2
+          },
+          "angleMode": "degrees"
+        }
+      },
+      "expected": {
+        "kind": "section",
+        "locus": "horizontal",
+        "maxResidual": 1e-06
+      }
+    },
+    {
+      "id": "section-vertical",
+      "coverageIDs": [
+        "PLOT3-011"
+      ],
+      "request": {
+        "operation": "plot3d",
+        "arguments": {
+          "expression": "r=1",
+          "kind": "section",
+          "resolution": 8,
+          "axis": "x",
+          "value": 0,
+          "bounds": {
+            "xMin": -2,
+            "xMax": 2,
+            "yMin": -2,
+            "yMax": 2,
+            "zMin": -2,
+            "zMax": 2
+          },
+          "angleMode": "degrees"
+        }
+      },
+      "expected": {
+        "kind": "section",
+        "locus": "vertical-pair",
+        "maxResidual": 1e-06
+      }
+    },
+    {
+      "id": "section-free-function",
+      "coverageIDs": [
+        "PLOT3-010"
+      ],
+      "request": {
+        "operation": "plot3d",
+        "arguments": {
+          "expression": "f(1)=0",
+          "kind": "section",
+          "resolution": 8,
+          "axis": "y",
+          "value": 0,
+          "bounds": {
+            "xMin": -2,
+            "xMax": 2,
+            "yMin": -2,
+            "yMax": 2,
+            "zMin": -2,
+            "zMax": 2
+          },
+          "angleMode": "degrees",
+          "functions": [
+            {
+              "name": "f",
+              "parameters": [
+                "a"
+              ],
+              "expression": "rho-a"
+            }
+          ]
+        }
+      },
+      "expected": {
+        "kind": "section",
+        "locus": "circle",
+        "maxResidual": 1e-06
+      }
+    },
+    {
+      "id": "mesh-sphere",
+      "coverageIDs": [
+        "PLOT3-010"
+      ],
+      "request": {
+        "operation": "plot3d",
+        "arguments": {
+          "expression": "ρ=1",
+          "bounds": {
+            "xMin": -2,
+            "xMax": 2,
+            "yMin": -2,
+            "yMax": 2,
+            "zMin": -2,
+            "zMax": 2
+          },
+          "resolution": 4,
+          "kind": "implicit"
+        }
+      },
+      "expected": {
+        "kind": "mesh",
+        "locus": "sphere",
+        "maxResidual": 1e-06
+      }
+    },
+    {
+      "id": "mesh-cylinder",
+      "coverageIDs": [
+        "PLOT3-011"
+      ],
+      "request": {
+        "operation": "plot3d",
+        "arguments": {
+          "expression": "r=1",
+          "bounds": {
+            "xMin": -2,
+            "xMax": 2,
+            "yMin": -2,
+            "yMax": 2,
+            "zMin": -2,
+            "zMax": 2
+          },
+          "resolution": 4,
+          "kind": "implicit"
+        }
+      },
+      "expected": {
+        "kind": "mesh",
+        "locus": "cylinder",
+        "maxResidual": 1e-06
+      }
+    },
+    {
+      "id": "mesh-azimuth",
+      "coverageIDs": [
+        "PLOT3-011"
+      ],
+      "request": {
+        "operation": "plot3d",
+        "arguments": {
+          "expression": "θ=0",
+          "bounds": {
+            "xMin": -2,
+            "xMax": 2,
+            "yMin": -2,
+            "yMax": 2,
+            "zMin": -2,
+            "zMax": 2
+          },
+          "resolution": 4,
+          "kind": "implicit"
+        }
+      },
+      "expected": {
+        "kind": "mesh",
+        "locus": "azimuth",
+        "maxResidual": 1e-06
+      }
+    },
+    {
+      "id": "mesh-inclination",
+      "coverageIDs": [
+        "PLOT3-010"
+      ],
+      "request": {
+        "operation": "plot3d",
+        "arguments": {
+          "expression": "phi=pi/2",
+          "bounds": {
+            "xMin": -2,
+            "xMax": 2,
+            "yMin": -2,
+            "yMax": 2,
+            "zMin": -2,
+            "zMax": 2
+          },
+          "resolution": 4,
+          "kind": "implicit"
+        }
+      },
+      "expected": {
+        "kind": "mesh",
+        "locus": "horizontal",
+        "maxResidual": 1e-06
+      }
+    },
+    {
+      "id": "mesh-alternate-phi",
+      "coverageIDs": [
+        "PLOT3-010"
+      ],
+      "request": {
+        "operation": "plot3d",
+        "arguments": {
+          "expression": "ϕ=pi/2",
+          "bounds": {
+            "xMin": -2,
+            "xMax": 2,
+            "yMin": -2,
+            "yMax": 2,
+            "zMin": -2,
+            "zMax": 2
+          },
+          "resolution": 4,
+          "kind": "implicit"
+        }
+      },
+      "expected": {
+        "kind": "mesh",
+        "locus": "horizontal",
+        "maxResidual": 1e-06
+      }
+    },
+    {
+      "id": "mesh-latex-phi",
+      "coverageIDs": [
+        "PLOT3-010"
+      ],
+      "request": {
+        "operation": "plot3d",
+        "arguments": {
+          "expression": "\\varphi=pi/2",
+          "bounds": {
+            "xMin": -2,
+            "xMax": 2,
+            "yMin": -2,
+            "yMax": 2,
+            "zMin": -2,
+            "zMax": 2
+          },
+          "resolution": 4,
+          "kind": "implicit"
+        }
+      },
+      "expected": {
+        "kind": "mesh",
+        "locus": "horizontal",
+        "maxResidual": 1e-06
+      }
+    },
+    {
+      "id": "region-cylindrical-<",
+      "coverageIDs": [
+        "PLOT3-011"
+      ],
+      "request": {
+        "operation": "plot3d",
+        "arguments": {
+          "kind": "region",
+          "bounds": {
+            "xMin": -0.5,
+            "xMax": 3.5,
+            "yMin": -0.5,
+            "yMax": 3.5,
+            "zMin": -0.5,
+            "zMax": 3.5
+          },
+          "resolution": 4,
+          "expression": "r<1"
+        }
+      },
+      "expected": {
+        "kind": "region",
+        "field": "r",
+        "op": "<",
+        "strict": true
+      }
+    },
+    {
+      "id": "region-cylindrical-<=",
+      "coverageIDs": [
+        "PLOT3-011"
+      ],
+      "request": {
+        "operation": "plot3d",
+        "arguments": {
+          "kind": "region",
+          "bounds": {
+            "xMin": -0.5,
+            "xMax": 3.5,
+            "yMin": -0.5,
+            "yMax": 3.5,
+            "zMin": -0.5,
+            "zMax": 3.5
+          },
+          "resolution": 4,
+          "expression": "r<=1"
+        }
+      },
+      "expected": {
+        "kind": "region",
+        "field": "r",
+        "op": "<=",
+        "strict": false
+      }
+    },
+    {
+      "id": "region-cylindrical->",
+      "coverageIDs": [
+        "PLOT3-011"
+      ],
+      "request": {
+        "operation": "plot3d",
+        "arguments": {
+          "kind": "region",
+          "bounds": {
+            "xMin": -0.5,
+            "xMax": 3.5,
+            "yMin": -0.5,
+            "yMax": 3.5,
+            "zMin": -0.5,
+            "zMax": 3.5
+          },
+          "resolution": 4,
+          "expression": "r>1"
+        }
+      },
+      "expected": {
+        "kind": "region",
+        "field": "r",
+        "op": ">",
+        "strict": true
+      }
+    },
+    {
+      "id": "region-cylindrical->=",
+      "coverageIDs": [
+        "PLOT3-011"
+      ],
+      "request": {
+        "operation": "plot3d",
+        "arguments": {
+          "kind": "region",
+          "bounds": {
+            "xMin": -0.5,
+            "xMax": 3.5,
+            "yMin": -0.5,
+            "yMax": 3.5,
+            "zMin": -0.5,
+            "zMax": 3.5
+          },
+          "resolution": 4,
+          "expression": "r>=1"
+        }
+      },
+      "expected": {
+        "kind": "region",
+        "field": "r",
+        "op": ">=",
+        "strict": false
+      }
+    },
+    {
+      "id": "region-spherical-<",
+      "coverageIDs": [
+        "PLOT3-010"
+      ],
+      "request": {
+        "operation": "plot3d",
+        "arguments": {
+          "kind": "region",
+          "bounds": {
+            "xMin": -0.5,
+            "xMax": 3.5,
+            "yMin": -0.5,
+            "yMax": 3.5,
+            "zMin": -0.5,
+            "zMax": 3.5
+          },
+          "resolution": 4,
+          "expression": "rho<1"
+        }
+      },
+      "expected": {
+        "kind": "region",
+        "field": "rho",
+        "op": "<",
+        "strict": true
+      }
+    },
+    {
+      "id": "region-spherical-<=",
+      "coverageIDs": [
+        "PLOT3-010"
+      ],
+      "request": {
+        "operation": "plot3d",
+        "arguments": {
+          "kind": "region",
+          "bounds": {
+            "xMin": -0.5,
+            "xMax": 3.5,
+            "yMin": -0.5,
+            "yMax": 3.5,
+            "zMin": -0.5,
+            "zMax": 3.5
+          },
+          "resolution": 4,
+          "expression": "rho<=1"
+        }
+      },
+      "expected": {
+        "kind": "region",
+        "field": "rho",
+        "op": "<=",
+        "strict": false
+      }
+    },
+    {
+      "id": "region-spherical->",
+      "coverageIDs": [
+        "PLOT3-010"
+      ],
+      "request": {
+        "operation": "plot3d",
+        "arguments": {
+          "kind": "region",
+          "bounds": {
+            "xMin": -0.5,
+            "xMax": 3.5,
+            "yMin": -0.5,
+            "yMax": 3.5,
+            "zMin": -0.5,
+            "zMax": 3.5
+          },
+          "resolution": 4,
+          "expression": "rho>1"
+        }
+      },
+      "expected": {
+        "kind": "region",
+        "field": "rho",
+        "op": ">",
+        "strict": true
+      }
+    },
+    {
+      "id": "region-spherical->=",
+      "coverageIDs": [
+        "PLOT3-010"
+      ],
+      "request": {
+        "operation": "plot3d",
+        "arguments": {
+          "kind": "region",
+          "bounds": {
+            "xMin": -0.5,
+            "xMax": 3.5,
+            "yMin": -0.5,
+            "yMax": 3.5,
+            "zMin": -0.5,
+            "zMax": 3.5
+          },
+          "resolution": 4,
+          "expression": "rho>=1"
+        }
+      },
+      "expected": {
+        "kind": "region",
+        "field": "rho",
+        "op": ">=",
+        "strict": false
+      }
+    },
+    {
+      "id": "region-phi-open",
+      "coverageIDs": [
+        "PLOT3-010"
+      ],
+      "request": {
+        "operation": "plot3d",
+        "arguments": {
+          "kind": "region",
+          "bounds": {
+            "xMin": -0.5,
+            "xMax": 3.5,
+            "yMin": -0.5,
+            "yMax": 3.5,
+            "zMin": -0.5,
+            "zMax": 3.5
+          },
+          "resolution": 4,
+          "expression": "φ<90",
+          "angleMode": "degrees"
+        }
+      },
+      "expected": {
+        "kind": "region",
+        "field": "positive-z",
+        "strict": true
+      }
+    },
+    {
+      "id": "region-phi-closed",
+      "coverageIDs": [
+        "PLOT3-010"
+      ],
+      "request": {
+        "operation": "plot3d",
+        "arguments": {
+          "kind": "region",
+          "bounds": {
+            "xMin": -0.5,
+            "xMax": 3.5,
+            "yMin": -0.5,
+            "yMax": 3.5,
+            "zMin": -0.5,
+            "zMax": 3.5
+          },
+          "resolution": 4,
+          "expression": "phi<=90",
+          "angleMode": "degrees"
+        }
+      },
+      "expected": {
+        "kind": "region",
+        "field": "not-origin",
+        "strict": false
+      }
+    },
+    {
+      "id": "region-alternate-phi",
+      "coverageIDs": [
+        "PLOT3-010"
+      ],
+      "request": {
+        "operation": "plot3d",
+        "arguments": {
+          "kind": "region",
+          "bounds": {
+            "xMin": -0.5,
+            "xMax": 3.5,
+            "yMin": -0.5,
+            "yMax": 3.5,
+            "zMin": -0.5,
+            "zMax": 3.5
+          },
+          "resolution": 4,
+          "expression": "ϕ<=90",
+          "angleMode": "degrees"
+        }
+      },
+      "expected": {
+        "kind": "region",
+        "field": "not-origin",
+        "strict": false
+      }
+    },
+    {
+      "id": "region-tex-phi",
+      "coverageIDs": [
+        "PLOT3-010"
+      ],
+      "request": {
+        "operation": "plot3d",
+        "arguments": {
+          "kind": "region",
+          "bounds": {
+            "xMin": -0.5,
+            "xMax": 3.5,
+            "yMin": -0.5,
+            "yMax": 3.5,
+            "zMin": -0.5,
+            "zMax": 3.5
+          },
+          "resolution": 4,
+          "expression": "\\varphi<90",
+          "angleMode": "degrees"
+        }
+      },
+      "expected": {
+        "kind": "region",
+        "field": "positive-z",
+        "strict": true
+      }
+    },
+    {
+      "id": "region-theta-open",
+      "coverageIDs": [
+        "PLOT3-011"
+      ],
+      "request": {
+        "operation": "plot3d",
+        "arguments": {
+          "kind": "region",
+          "bounds": {
+            "xMin": -0.5,
+            "xMax": 3.5,
+            "yMin": -0.5,
+            "yMax": 3.5,
+            "zMin": -0.5,
+            "zMax": 3.5
+          },
+          "resolution": 4,
+          "expression": "theta<0",
+          "angleMode": "degrees"
+        }
+      },
+      "expected": {
+        "kind": "region",
+        "field": "empty",
+        "strict": true
+      }
+    },
+    {
+      "id": "region-theta-closed",
+      "coverageIDs": [
+        "PLOT3-011"
+      ],
+      "request": {
+        "operation": "plot3d",
+        "arguments": {
+          "kind": "region",
+          "bounds": {
+            "xMin": -0.5,
+            "xMax": 3.5,
+            "yMin": -0.5,
+            "yMax": 3.5,
+            "zMin": -0.5,
+            "zMax": 3.5
+          },
+          "resolution": 4,
+          "expression": "θ<=0",
+          "angleMode": "degrees"
+        }
+      },
+      "expected": {
+        "kind": "region",
+        "field": "positive-x",
+        "strict": false
+      }
+    },
+    {
+      "id": "region-lazy-azimuth",
+      "coverageIDs": [
+        "PLOT3-011"
+      ],
+      "request": {
+        "operation": "plot3d",
+        "arguments": {
+          "kind": "region",
+          "bounds": {
+            "xMin": -0.5,
+            "xMax": 3.5,
+            "yMin": -0.5,
+            "yMax": 3.5,
+            "zMin": -0.5,
+            "zMax": 3.5
+          },
+          "resolution": 4,
+          "expression": "if(r=0,0,theta)<=0",
+          "angleMode": "degrees",
+          "variables": {
+            "theta": 170,
+            "phi": 170
+          }
+        }
+      },
+      "expected": {
+        "kind": "region",
+        "field": "axis-inclusive",
+        "strict": false
+      }
+    },
+    {
+      "id": "region-lazy-inclination",
+      "coverageIDs": [
+        "PLOT3-010"
+      ],
+      "request": {
+        "operation": "plot3d",
+        "arguments": {
+          "kind": "region",
+          "bounds": {
+            "xMin": -0.5,
+            "xMax": 3.5,
+            "yMin": -0.5,
+            "yMax": 3.5,
+            "zMin": -0.5,
+            "zMax": 3.5
+          },
+          "resolution": 4,
+          "expression": "if(rho=0,0,phi)<=90",
+          "angleMode": "degrees",
+          "variables": {
+            "theta": 170,
+            "phi": 170
+          }
+        }
+      },
+      "expected": {
+        "kind": "region",
+        "field": "all",
+        "strict": false
+      }
+    },
+    {
+      "id": "mesh-azimuth-degrees",
+      "coverageIDs": [
+        "PLOT3-011"
+      ],
+      "request": {
+        "operation": "plot3d",
+        "arguments": {
+          "expression": "theta=270",
+          "angleMode": "degrees",
+          "kind": "implicit",
+          "bounds": {
+            "xMin": -2,
+            "xMax": 2,
+            "yMin": -2,
+            "yMax": 2,
+            "zMin": -2,
+            "zMax": 2
+          },
+          "resolution": 4
+        }
+      },
+      "expected": {
+        "kind": "mesh",
+        "locus": "negative-y",
+        "maxResidual": 1e-12
+      }
+    },
+    {
+      "id": "mesh-azimuth-radians",
+      "coverageIDs": [
+        "PLOT3-011"
+      ],
+      "request": {
+        "operation": "plot3d",
+        "arguments": {
+          "expression": "θ=3*pi/2",
+          "angleMode": "radians",
+          "kind": "implicit",
+          "bounds": {
+            "xMin": -2,
+            "xMax": 2,
+            "yMin": -2,
+            "yMax": 2,
+            "zMin": -2,
+            "zMax": 2
+          },
+          "resolution": 4
+        }
+      },
+      "expected": {
+        "kind": "mesh",
+        "locus": "negative-y",
+        "maxResidual": 1e-12
+      }
+    },
+    {
+      "id": "region-lower-half",
+      "coverageIDs": [
+        "PLOT3-010",
+        "PLOT3-011"
+      ],
+      "request": {
+        "operation": "plot3d",
+        "arguments": {
+          "expression": "theta>180",
+          "angleMode": "degrees",
+          "kind": "region",
+          "bounds": {
+            "xMin": -2,
+            "xMax": 2,
+            "yMin": -2,
+            "yMax": 2,
+            "zMin": -2,
+            "zMax": 2
+          },
+          "resolution": 4
+        }
+      },
+      "expected": {
+        "kind": "region",
+        "field": "lower-half",
+        "strict": true
+      }
+    },
+    {
+      "id": "region-fourth-quadrant",
+      "coverageIDs": [
+        "PLOT3-010",
+        "PLOT3-011"
+      ],
+      "request": {
+        "operation": "plot3d",
+        "arguments": {
+          "expression": "θ>=3*pi/2",
+          "angleMode": "radians",
+          "kind": "region",
+          "bounds": {
+            "xMin": -2,
+            "xMax": 2,
+            "yMin": -2,
+            "yMax": 2,
+            "zMin": -2,
+            "zMax": 2
+          },
+          "resolution": 4
+        }
+      },
+      "expected": {
+        "kind": "region",
+        "field": "fourth-quadrant",
+        "strict": false
+      }
+    },
+    {
+      "id": "section-azimuth-270",
+      "coverageIDs": [
+        "PLOT3-011"
+      ],
+      "request": {
+        "operation": "plot3d",
+        "arguments": {
+          "expression": "θ=270",
+          "angleMode": "degrees",
+          "kind": "section",
+          "axis": "z",
+          "value": 0,
+          "resolution": 4,
+          "bounds": {
+            "xMin": -2,
+            "xMax": 2,
+            "yMin": -2,
+            "yMax": 2,
+            "zMin": -2,
+            "zMax": 2
+          }
+        }
+      },
+      "expected": {
+        "kind": "section",
+        "locus": "negative-y",
+        "maxResidual": 1e-12
+      }
+    }
+  ]
+}

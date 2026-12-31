@@ -888,3 +888,12 @@ larger dimensions. A semicolon between two comprehension binders constructs
 a matrix in row-major order. A comma retains Cartesian-list semantics.
 `(r+c for r=[1...3];c=[1...4])[2;3]` evaluates to 5. For machine-readable
 requests and source-preserving editing see [MatrixInput.md](MatrixInput.md).
+
+### Spatial coordinates and vectors
+
+`plot3d` uses the same spherical and cylindrical coordinates for implicit
+surfaces, regions and sections. Strict inequalities exclude centers on the
+boundary. Azimuth is undefined on the axis and inclination is undefined at the
+origin. Lazy guards can select a different branch at those positions. An
+anchored vector's `v.dot(w)` uses the two displacement vectors. See
+[spatial cases and conventions](SpatialEntities.md).
