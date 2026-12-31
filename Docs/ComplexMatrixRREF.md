@@ -1,0 +1,108 @@
+# Nonreal complex RREF checkpoint
+
+This is one bounded implementation task within the existing MAT-010 requirement.
+It does not complete matrix acceptance or permit a release. The isolated branch
+starts at fe34a1235084d2561246bd92a8b2df8abe010177, retaining the verified
+combined complex determinant and inverse. Version, Coverage and release gates
+are unchanged.
+
+## Original limitation and independent fixed checks
+
+The current shared matrix dispatcher routes nonreal determinant and inverse
+operations to the Gaussian bridge. RREF still enters the real-only numerical
+bridge, so a matrix such as [[i,1,0],[-1,i,0]] has no implemented row reduction.
+Its second row is i times its first. Its exact canonical RREF is
+[[1,-i,0],[0,0,0]].
+
+The before checkpoint adds 31 fixed actual CLI/MCP requests and 15 public
+XCTest methods, without changing product Sources. The independent checker
+uses Python Fraction Gaussian arithmetic only during development. It retains
+each original fraction or binary64 component, computes canonical pivots and
+checks exact A[:,P] R = A. Each successful complex component has a zero-ULP
+comparison; nonzero range errors and strict rounded-residual errors are explicit.
+No reference answer is supplied as a product input.
+
+Bare MathEngine and the installed numerical engine must share the new route.
+The controls also cover rectangular matrices, zero leading columns/rows,
+different rational row denominators, a 5001-digit ratio whose rank would change
+if first rounded to Double, minimum nonzero binary64 output, retained real
+RREF, user overrides, explicit builtins and unselected branches. Thin 1024-row
+and 1024-column matrices retain the public shape boundary. Cancellation,
+unsupported unrelated complex operations and a generic dense work limit are
+separate tests. The original 47 matrix methods, 97/124 matrix cases,
+32+7 inverse cases, 27 determinant cases, 20 small-eigen cases and 32 lazy
+list cases remain unchanged.
+
+## Locked mature interface checked before implementation
+
+ThirdParty/native-math.lock.json pins FLINT 3.6.0, LGPL-3.0-or-later, shared
+linkage and archive SHA256
+b95e2c7792f5eea4a1c8d2d42c4098434756832e57a094b295eb5dfdc9b4c36b.
+No dependency version or build configuration is changed.
+
+The exact published header and implementation provide:
+
+gr_mat_rref_den_fflu(slong *rank, gr_mat_t R, gr_ptr den,
+                     const gr_mat_t A, gr_ctx_t ctx)
+
+R is the canonical RREF multiplied by a common nonzero denominator. This
+interface works over an integral domain that is not a field, which matches
+the existing gr_ctx_init_fmpzi Gaussian-integer context. The implementation
+uses FLINT's fraction-free elimination. Rank-deficient rectangular matrices
+are valid. Non-success status cannot be treated as rank zero. The zero-input
+implementation writes rank=0 and den=1; callers must supply initialized zero
+output storage because that branch does not overwrite R.
+
+Primary fixed sources:
+
+- https://github.com/flintlib/flint/blob/v3.6.0/src/gr_mat.h
+- https://github.com/flintlib/flint/blob/v3.6.0/doc/source/gr_mat.rst
+- https://github.com/flintlib/flint/blob/v3.6.0/src/gr_mat/rref_fflu.c
+- https://github.com/flintlib/flint/blob/v3.6.0/src/gr_mat/test/t-rref_den_fflu.c
+- https://github.com/flintlib/flint/blob/v3.6.0/src/gr/fmpzi.c
+
+## Frozen numerical boundary
+
+Input rank is exact over the original rational or binary64 component values.
+Tolerance must not discard a small nonzero complex pivot. Only the final
+components are projected once, and every nonzero component must remain finite
+and nonzero. Canonical algebraic zeros do not manufacture an input zero sign.
+
+For returned B and pivot columns P, the rounded reconstruction contract is
+
+||A[:,P] B[0:rank,:] - A||_infinity
+    <= tolerance * max(1, ||A[:,P]||_infinity * ||B[0:rank,:]||_infinity)
+
+using the real block infinity norm and exact rational evaluation of the
+original and returned binary64 bits. The [3i,1] control has a rounded free
+entry -i/3; its reconstruction residual is 2^-54, so tolerance 1e-20 must fail.
+The [2i,1] counterpart is exactly representable and must succeed at that
+tolerance. This boundary does not change the real numerical backend's
+existing relative-rank semantics.
+
+The planned Gaussian work reservation is
+8 * rows * columns * min(rows,columns) <= 5,000,000, with the existing public
+1024 dimension limit and explicit coefficient/input/output bounds.
+Row-denominator clearing is an exact row scaling and therefore does not
+change RREF; unlike inverse, no column scale is restored. Finite coefficient
+and memory budgets remain errors, not singularity or a fabricated zero rank.
+The synchronous FLINT call has no mid-call cooperative cancellation hook;
+cancellation is checked at the shared entry and around the bounded call.
+
+## Verification commands and status
+
+python3 script/build_native_math.py --check
+python3 script/verify_swiftmath.py
+python3 script/test_complex_matrix_rref_reference.py --check-reference
+swift build --jobs 2 --product axiom
+swift build --jobs 2 --product axiom-mcp
+swift test --parallel --jobs 2 --filter ComplexMatrixRREFTests
+python3 script/test_complex_matrix_rref_reference.py --binary-dir .build/debug
+
+The branch-only Linux workflow retains the original raw failures and does not
+start a Mac job. It pins the actual official Swift image used by the verified
+ffdd inverse run:
+swift:6.2-noble@sha256:0c3cb5ee1d26d362bed002529027e9eda5389bd67319a2bb0734ede78be6e122,
+whose recorded compiler is Swift 6.2.4. The workflow verifies swift --version.
+This checkpoint has not yet executed. Actual source-bound before/after
+receipts will be appended without replacing the fixed inputs or old results.

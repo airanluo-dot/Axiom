@@ -1,0 +1,169 @@
+name: Nonreal complex matrix RREF checks
+on:
+  push:
+    branches: [codex/complex-matrix-rref-20261231]
+    paths:
+      - 'Sources/**'
+      - 'Tests/**'
+      - 'script/**'
+      - '.github/workflows/complex-matrix-rref.yml'
+permissions:
+  contents: read
+concurrency:
+  group: axiom-complex-matrix-rref-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  complex-rref:
+    runs-on: ubuntu-24.04
+    # This is the actual official image used by the verified ffdd inverse run.
+    container: swift:6.2-noble@sha256:0c3cb5ee1d26d362bed002529027e9eda5389bd67319a2bb0734ede78be6e122
+    timeout-minutes: 35
+    env:
+      AXIOM_COMPLEX_RREF_PHASE: before
+      AXIOM_COMPLEX_RREF_BASE: fe34a1235084d2561246bd92a8b2df8abe010177
+      AXIOM_COMPLEX_RREF_FIXED_SOURCE: ''
+    defaults:
+      run:
+        shell: bash
+        working-directory: ${{ github.workspace }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 0
+      - name: Install build prerequisites
+        run: |
+          apt-get update -qq
+          apt-get install -y --no-install-recommends python3 build-essential m4 cmake curl xz-utils ca-certificates
+      - name: Identify the actual source, compiler and unchanged-product baseline
+        id: identity
+        run: |
+          mkdir -p artifacts/complex-matrix-rref
+          python3 -u - <<'PY'
+          import json, os, pathlib, platform, subprocess, sys
+          sys.path.insert(0, 'script')
+          from test_formula_context_reference import git_metadata
+          from release_gate import source_fingerprint
+          source = git_metadata('rev-parse', 'HEAD')
+          if not source or source != os.environ['GITHUB_SHA']:
+              raise SystemExit('Actual checkout differs from triggering source')
+          toolchain = subprocess.check_output(['swift', '--version'], text=True)
+          if 'Swift version 6.2.4' not in toolchain:
+              raise SystemExit('The pinned compiler differs from the actual verified matrix baseline: ' + toolchain)
+          paths = git_metadata('diff', '--name-only', os.environ['AXIOM_COMPLEX_RREF_BASE'], '--',
+                               'Sources', 'Package.swift', 'Package.resolved', 'Schema', 'ThirdParty').splitlines()
+          record = dict(sourceCommit=source, baseSource=os.environ['AXIOM_COMPLEX_RREF_BASE'],
+                        sourceFingerprint=source_fingerprint(), phase=os.environ['AXIOM_COMPLEX_RREF_PHASE'],
+                        productDifferencesFromBase=paths,
+                        worktreeChanges=git_metadata('status', '--porcelain').splitlines(),
+                        system=platform.system(), architecture=platform.machine(),
+                        swiftVersion=toolchain.strip(), nativeExecuted=False)
+          pathlib.Path('artifacts/complex-matrix-rref/SourceIdentity.json').write_text(json.dumps(record, indent=2)+'\n')
+          print(json.dumps(record))
+          if os.environ['AXIOM_COMPLEX_RREF_PHASE'] == 'before' and paths:
+              raise SystemExit('The before run must not change product sources')
+          PY
+      - uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
+        id: native-cache
+        with:
+          path: .native-math
+          key: native-math-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('ThirdParty/native-math.lock.json', 'script/build_native_math.py') }}
+      - name: Verify actual native dependencies, formula sources and fixed references
+        id: dependencies
+        if: ${{ !cancelled() && steps.identity.outcome == 'success' }}
+        run: |
+          set -o pipefail
+          python3 script/build_native_math.py --check 2>&1 | tee artifacts/complex-matrix-rref/native-math-check.log
+          python3 script/verify_swiftmath.py 2>&1 | tee artifacts/complex-matrix-rref/swiftmath-check.log
+          python3 script/version.py
+          python3 -m py_compile script/test_complex_matrix_rref_reference.py script/collect_complex_matrix_rref_evidence.py
+          python3 script/test_complex_matrix_rref_reference.py --check-reference
+      - name: Preserve independently verified native dependencies
+        if: ${{ !cancelled() && steps.dependencies.outcome == 'success' && steps.native-cache.outputs.cache-hit != 'true' }}
+        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: .native-math
+          key: ${{ steps.native-cache.outputs.cache-primary-key }}
+      - name: Retain all 42 actual rational inverse ABI controls
+        if: ${{ !cancelled() && steps.dependencies.outcome == 'success' }}
+        run: |
+          set -o pipefail
+          python3 script/test_complex_matrix_inverse_native.py 2>&1 | tee artifacts/complex-matrix-rref/inverse-native-abi.log
+      - name: Retain actual Gaussian determinant and inverse ABI controls
+        if: ${{ !cancelled() && steps.dependencies.outcome == 'success' }}
+        run: |
+          set -o pipefail
+          python3 script/test_native_math.py 2>&1 | tee artifacts/complex-matrix-rref/gaussian-native-abi.log
+      - name: Build actual helpers
+        id: helpers
+        if: ${{ !cancelled() && steps.dependencies.outcome == 'success' }}
+        run: |
+          set -o pipefail
+          swift build --jobs 2 --product axiom 2>&1 | tee artifacts/complex-matrix-rref/cli-build.log
+          swift build --jobs 2 --product axiom-mcp 2>&1 | tee artifacts/complex-matrix-rref/mcp-build.log
+      - name: Execute all 47 retained and 15 new public API methods
+        if: ${{ !cancelled() && steps.helpers.outcome == 'success' }}
+        run: |
+          set -o pipefail
+          swift test --parallel --jobs 2 --filter 'ComplexMatrixInverseTests|ComplexMatrixInverseBoundaryTests|MatrixBridgeTests|MatrixExpressionTests|MatrixRangeReplayTests|SmallEigenTests|GaussianInverseScalingTests|UnifiedComplexMatrixInverseTests|GaussianDeterminantTests|ComplexInverseToleranceTests|ComplexMatrixRREFTests' --xunit-output artifacts/complex-matrix-rref/Tests.xml 2>&1 | tee artifacts/complex-matrix-rref/tests.log
+      - name: Execute all 31 original RREF cases through actual CLI and MCP
+        if: ${{ !cancelled() && steps.helpers.outcome == 'success' }}
+        run: |
+          set -o pipefail
+          python3 script/test_complex_matrix_rref_reference.py 2>&1 | tee artifacts/complex-matrix-rref/reference.log
+      - name: Retain all 32 fixed inverse cases
+        if: ${{ !cancelled() && steps.helpers.outcome == 'success' }}
+        run: |
+          set -o pipefail
+          python3 script/test_complex_matrix_inverse_reference.py 2>&1 | tee artifacts/complex-matrix-rref/inverse-reference.log
+      - name: Retain all seven unified inverse cases
+        if: ${{ !cancelled() && steps.helpers.outcome == 'success' }}
+        run: |
+          set -o pipefail
+          python3 script/test_complex_matrix_inverse_unified_reference.py 2>&1 | tee artifacts/complex-matrix-rref/unified-inverse-reference.log
+      - name: Retain all 27 determinant cases
+        if: ${{ !cancelled() && steps.helpers.outcome == 'success' }}
+        run: |
+          set -o pipefail
+          python3 script/test_complex_determinant_reference.py 2>&1 | tee artifacts/complex-matrix-rref/determinant-reference.log
+      - name: Retain all 97 typed matrix operation cases
+        if: ${{ !cancelled() && steps.helpers.outcome == 'success' }}
+        run: |
+          set -o pipefail
+          python3 script/test_matrix_operations_reference.py 2>&1 | tee artifacts/complex-matrix-rref/matrix-reference.log
+      - name: Retain all 124 matrix range cases
+        if: ${{ !cancelled() && steps.helpers.outcome == 'success' }}
+        run: |
+          set -o pipefail
+          python3 script/test_matrix_range_reference.py 2>&1 | tee artifacts/complex-matrix-rref/range-reference.log
+      - name: Retain all 20 small-eigen cases
+        if: ${{ !cancelled() && steps.helpers.outcome == 'success' }}
+        run: |
+          set -o pipefail
+          python3 script/test_small_eigen_reference.py 2>&1 | tee artifacts/complex-matrix-rref/eigen-reference.log
+      - name: Retain all 32 lazy list controls
+        if: ${{ !cancelled() && steps.helpers.outcome == 'success' }}
+        run: |
+          set -o pipefail
+          python3 script/test_list_control_reference.py 2>&1 | tee artifacts/complex-matrix-rref/list-reference.log
+      - name: Preserve raw failures and source-bound receipts without changing assertions
+        if: ${{ !cancelled() }}
+        run: python3 -u script/collect_complex_matrix_rref_evidence.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: ${{ always() }}
+        with:
+          name: ComplexMatrixRREF-${{ github.sha }}
+          path: |
+            artifacts/complex-matrix-rref
+            artifacts/complex-matrix-rref-native
+            artifacts/complex-matrix-inverse
+            artifacts/complex-matrix-inverse-native
+            artifacts/complex-matrix-unified
+            artifacts/complex-matrix-determinant
+            artifacts/native-math
+            artifacts/matrix-operations
+            artifacts/matrix-range
+            artifacts/small-eigen
+            artifacts/list-control-reference
+            .native-math/receipt.json
+          retention-days: 14
+          if-no-files-found: error
