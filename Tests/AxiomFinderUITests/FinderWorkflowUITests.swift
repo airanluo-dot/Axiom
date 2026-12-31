@@ -1,0 +1,502 @@
+import AppKit
+import CryptoKit
+import Foundation
+import XCTest
+import XCUIAutomation
+
+/// A separate UI target. Its input is the file already saved by the original
+/// student test. It never creates a workspace or supplies formula answers.
+final class FinderWorkflowUITests: XCTestCase {
+    private struct Failure: LocalizedError {
+        let message: String
+        var errorDescription: String? { message }
+    }
+
+    @MainActor private final class Evidence {
+        var files: [String: Data] = [:]
+        var receipt: [String: Any] = [:]
+        var launchedApp = false
+        var documentIsOpen = false
+
+        func retain() throws {
+            files["FinderUIResults.json"] = try JSONSerialization.data(
+                withJSONObject: receipt, options: [.prettyPrinted, .sortedKeys])
+        }
+
+        func export() throws {
+            try retain()
+            let entries = files.keys.sorted().compactMap { name -> [String: String]? in
+                guard let data = files[name] else { return nil }
+                return ["name": name, "base64": data.base64EncodedString(),
+                        "sha256": SHA256.hash(data: data).map { String(format: "%02x", $0) }.joined()]
+            }
+            let envelope: [String: Any] = [
+                "format": "io.github.airanluo-dot.Axiom.finder-evidence", "version": 1, "files": entries]
+            let bytes = try JSONSerialization.data(withJSONObject: envelope, options: [.sortedKeys])
+            XCTContext.runActivity(named: "Export original Finder UI evidence") { activity in
+                let attachment = XCTAttachment(data: bytes, uniformTypeIdentifier: "public.json")
+                attachment.name = "AxiomFinderEvidence"
+                attachment.lifetime = .keepAlways
+                activity.add(attachment)
+            }
+        }
+    }
+
+    @MainActor
+    func testRevealUIWrittenDocumentAndReopenFromFinder() throws {
+        continueAfterFailure = false
+        let environment = ProcessInfo.processInfo.environment
+        let appURL = try absoluteURL(environment["AXIOM_FINDER_APP_PATH"], name: "app")
+        let document = try absoluteURL(environment["AXIOM_FINDER_DOCUMENT_PATH"], name: "document")
+        let studentReceipt = try absoluteURL(environment["AXIOM_FINDER_STUDENT_RECEIPT"], name: "student receipt")
+        let original = try Data(contentsOf: document)
+        let studentBytes = try Data(contentsOf: studentReceipt)
+        let student = try JSONSerialization.jsonObject(with: studentBytes) as? [String: Any]
+        try require(student?["test"] as? String == "testTypedCurvesIntersectionsSaveAndReopen" &&
+                    student?["status"] as? String == "passed" &&
+                    student?["nativeUIExecuted"] as? Bool == true,
+                    "The original student UI flow must already have produced a passed receipt")
+        try require(student?["appPath"] as? String == appURL.path &&
+                    student?["documentPath"] as? String == document.path &&
+                    student?["savedDocumentSHA256"] as? String == digest(original) &&
+                    student?["reopenedDocumentSHA256"] as? String == digest(original),
+                    "The input does not match the UI-saved file and actual app")
+        let before = try fileObservation(document)
+        let app = XCUIApplication(url: appURL)
+        let finder = XCUIApplication(bundleIdentifier: "com.apple.finder")
+        let output = Evidence()
+        output.receipt = [
+            "schemaVersion": 1, "kind": "axiom-native-finder-workflow",
+            "test": "testRevealUIWrittenDocumentAndReopenFromFinder",
+            "testIdentifier": "FinderWorkflowUITests/testRevealUIWrittenDocumentAndReopenFromFinder()",
+            "status": "running", "nativeUIExecuted": false,
+            "appPath": appURL.path, "documentPath": document.path,
+            "inputOrigin": "existing-original-student-ui-save",
+            "studentReceiptSHA256": digest(studentBytes),
+            "beforeFile": before, "testWroteDocument": false, "testWrotePasteboard": false,
+            "defaultAssociationModified": false, "physicalMacAcceptance": "pending",
+            "fullVisualReview": "pending", "selections": [], "actions": []
+        ]
+        app.launchArguments = ["-AppleLanguages", "(en)", "-AppleLocale", "en_US",
+                               "-appearance", "light", "-localAIEnabled", "NO"]
+        let finish: @Sendable () async throws -> Void = { @MainActor [app, output] in
+            if output.launchedApp && app.state != .notRunning {
+                if output.documentIsOpen && app.windows.count > 0 {
+                    output.files["99-final-app-state.png"] = app.screenshot().pngRepresentation
+                    output.files["99-final-app-state-accessibility.txt"] = Data(app.debugDescription.utf8)
+                }
+                app.terminate()
+            }
+            try output.export()
+        }
+        addTeardownBlock(finish)
+        do {
+            try step("launch-empty-workspace", output)
+            app.launch()
+            output.launchedApp = true
+            try require(app.wait(for: .runningForeground, timeout: 30), "The configured Axiom app did not launch")
+            output.receipt["nativeUIExecuted"] = true
+            output.receipt["initialApp"] = try actualApp(appURL)
+            let panel = app.windows["open-panel"].firstMatch
+            let workspace = element("workspace.insert", app)
+            if panel.waitForExistence(timeout: 4) {
+                let newDocument = panel.buttons["NewDocumentButton"].firstMatch
+                try require(newDocument.waitForExistence(timeout: 10) && newDocument.isHittable,
+                            "The real launch panel has no New Document button")
+                newDocument.click()
+                try wait(panel, predicate: "exists == false", message: "New Document did not close the panel")
+            } else if !workspace.exists {
+                app.typeKey("n", modifierFlags: .command)
+            }
+            try require(workspace.waitForExistence(timeout: 20) &&
+                        app.windows.buttons["新建表达式"].firstMatch.exists,
+                        "A new empty document is required; do not use a restored user's document")
+            output.documentIsOpen = true
+            try step("unsaved-menu-control", output)
+            let disabled = try revealMenu(app)
+            output.receipt["unsavedMenu"] = menuObservation(disabled)
+            try capture("00-unsaved-menu", app, output)
+            try require(!disabled.isEnabled, "Reveal in Finder must be disabled for an unsaved workspace")
+            app.typeKey(.escape, modifierFlags: [])
+            app.typeKey("w", modifierFlags: .command)
+            try wait(workspace, predicate: "exists == false", message: "The empty workspace did not close")
+            output.documentIsOpen = false
+
+            // This setup open is explicitly separate from the later Finder
+            // double-click. It opens only the original UI-produced file.
+            try step("setup-open-existing-ui-file", output)
+            try openForSetup(document, app, output)
+            output.documentIsOpen = true
+            output.receipt["setupOpenMethod"] = "command-o/system-open-panel/setup-only"
+            try require(try Data(contentsOf: document) == original, "Setup opening changed the original bytes")
+
+            try step("reveal-to-finder", output)
+            let savedMenu = try revealMenu(app)
+            output.receipt["savedMenu"] = menuObservation(savedMenu)
+            try capture("02-saved-reveal-menu", app, output)
+            try require(savedMenu.isEnabled && savedMenu.isHittable, "The saved document cannot be revealed")
+            recordAction("reveal-to-finder", "native-file-menu", output)
+            savedMenu.click()
+            try require(finder.wait(for: .runningForeground, timeout: 20), "The menu did not bring Finder forward")
+            var selections: [[String: Any]] = []
+            selections.append(try copySelectedFile("revealed", finder, document, before))
+            output.receipt["selections"] = selections
+            let firstTarget = try finderTarget(finder, document)
+            try captureWindow("03-finder-selection", firstTarget.window, output)
+            try output.retain()
+
+            app.activate()
+            try require(app.wait(for: .runningForeground, timeout: 10), "The owned Axiom window did not become active")
+            try step("close-axiom-window", output)
+            recordAction("close-axiom-window", "command-w", output)
+            app.typeKey("w", modifierFlags: .command)
+            try wait(workspace, predicate: "exists == false", message: "The saved Axiom window did not close")
+            output.documentIsOpen = false
+            output.receipt["savedWindowClosed"] = true
+            try require(try Data(contentsOf: document) == original, "Closing the file changed its bytes")
+
+            finder.activate()
+            try require(finder.wait(for: .runningForeground, timeout: 10), "Finder did not regain focus")
+            try step("finder-double-click", output)
+            selections.append(try copySelectedFile("before-double-click", finder, document, before))
+            output.receipt["selections"] = selections
+            let target = try finderTarget(finder, document)
+            try captureWindow("04-before-double-click", target.window, output)
+            output.receipt["doubleClick"] = [
+                "method": "doubleClick", "target": elementObservation(target.item),
+                "finderForeground": true, "issuedUptime": ProcessInfo.processInfo.systemUptime]
+            recordAction("finder-double-click", "doubleClick", output)
+            try output.retain()
+            target.item.doubleClick()
+
+            try require(app.wait(for: .runningForeground, timeout: 30),
+                        "Finder double-click did not activate the configured Axiom application")
+            output.receipt["reopenedApp"] = try actualApp(appURL)
+            try require(workspace.waitForExistence(timeout: 30), "Finder did not open a workspace in Axiom")
+            output.documentIsOpen = true
+            try step("read-opened-sources-and-intersections", output)
+            try show2D(app)
+            let definitions = [("学生抛物线", "y=(x²−4)/2"), ("学生直线", "y=x+2")]
+            var sources: [[String: String]] = []
+            for (title, expected) in definitions {
+                let source = try selectedSource(title, expected: expected, app)
+                sources.append(["title": title, "source": source])
+                output.receipt["observedSources"] = sources
+                try output.retain()
+                try require(source == expected, "Finder-reopened formula differs for " + title)
+            }
+            _ = try selectedSource("学生抛物线", expected: "y=(x²−4)/2", app)
+            output.receipt["intersectionLabels"] = try verifyIntersections(app)
+            let canvas = element("workspace.plot2d.canvas", app)
+            try wait(canvas, predicate: "label == %@", argument: "二维数学图像，2 个图形分量",
+                     message: "Finder reopening did not render both graph components")
+            output.receipt["canvasLabel"] = canvas.label
+            try capture("05-reopened-axiom", app, output)
+
+            // Reveal the document that actually reopened, binding its active
+            // native document URL to the selected original file once more.
+            try step("reveal-opened-document-again", output)
+            let reopenedMenu = try revealMenu(app)
+            try require(reopenedMenu.isEnabled && reopenedMenu.isHittable, "The reopened document has no file URL")
+            recordAction("reveal-opened-document-again", "native-file-menu", output)
+            reopenedMenu.click()
+            try require(finder.wait(for: .runningForeground, timeout: 20), "The reopened document did not reveal in Finder")
+            selections.append(try copySelectedFile("reopened-document", finder, document, before))
+            output.receipt["selections"] = selections
+            let reopenedTarget = try finderTarget(finder, document)
+            try captureWindow("06-revealed-after-reopen", reopenedTarget.window, output)
+            output.receipt["afterFile"] = try fileObservation(document)
+            try require(try Data(contentsOf: document) == original, "Finder workflow changed the original file")
+            try require(sameFile(output.receipt["afterFile"] as? [String: Any] ?? [:], before),
+                        "The original file identity changed during the Finder workflow")
+            output.receipt["completedSteps"] = [
+                "unsaved-menu-control", "setup-open-existing-ui-file", "reveal-to-finder",
+                "close-axiom-window", "finder-double-click", "read-opened-sources-and-intersections",
+                "reveal-opened-document-again", "preserve-original-file"]
+            app.activate()
+            app.typeKey("w", modifierFlags: .command)
+            try wait(workspace, predicate: "exists == false", message: "The verified document did not close")
+            output.documentIsOpen = false
+            output.receipt["currentStep"] = "complete"
+            output.receipt["status"] = "passed"
+            try output.retain()
+        } catch {
+            output.receipt["status"] = "failed"
+            output.receipt["error"] = String(describing: error)
+            output.receipt["applicationStateAtFailure"] = String(describing: app.state)
+            try? output.retain()
+            throw error
+        }
+    }
+
+    @MainActor
+    private func copySelectedFile(_ stage: String, _ finder: XCUIApplication,
+                                  _ expected: URL, _ beforeFile: [String: Any]) throws -> [String: Any] {
+        try require(finder.state == .runningForeground &&
+                    NSWorkspace.shared.frontmostApplication?.bundleIdentifier == "com.apple.finder",
+                    "Only the foreground Finder can supply the selected file")
+        let before = NSPasteboard.general.changeCount
+        let issued = ProcessInfo.processInfo.systemUptime
+        finder.typeKey("c", modifierFlags: .command)
+        let deadline = Date().addingTimeInterval(5)
+        while NSPasteboard.general.changeCount <= before && Date() < deadline {
+            RunLoop.current.run(until: Date().addingTimeInterval(0.05))
+        }
+        let after = NSPasteboard.general.changeCount
+        try require(after > before, "Finder did not replace the pasteboard after the real Copy command")
+        let items = NSPasteboard.general.pasteboardItems ?? []
+        let values = items.compactMap { $0.string(forType: .fileURL) }
+        try require(items.count == 1 && values.count == 1,
+                    "Finder Copy must supply exactly one real public.file-url item")
+        guard let raw = values.first, let url = URL(string: raw), url.isFileURL else {
+            throw Failure(message: "Finder supplied no valid file URL")
+        }
+        // Never retain an unrelated clipboard URL or content. A mismatch is a
+        // failure, not a reason to write expected data into the pasteboard.
+        try require(url.standardizedFileURL.absoluteString == expected.standardizedFileURL.absoluteString,
+                    "Finder selected another URI")
+        let state = try fileObservation(url)
+        try require(sameFile(state, beforeFile), "Finder selection has a different file identity or bytes")
+        try require(NSWorkspace.shared.frontmostApplication?.bundleIdentifier == "com.apple.finder",
+                    "Another application became active during the Finder Copy observation")
+        return ["stage": stage, "method": "finder-command-c-public.file-url",
+                "finderForeground": true, "fileURL": raw,
+                "standardizedFileURL": url.standardizedFileURL.absoluteString,
+                "itemCount": items.count, "fileURLCount": values.count,
+                "pasteboardTypes": items[0].types.map(\.rawValue),
+                "pasteboardChangeCountBefore": before, "pasteboardChangeCountAfter": after,
+                "copyIssuedUptime": issued, "observedUptime": ProcessInfo.processInfo.systemUptime,
+                "copiedURLStringBytes": Data(raw.utf8).count,
+                "copiedURLStringSHA256": digest(Data(raw.utf8)), "testWrotePasteboard": false,
+                "file": state]
+    }
+
+    @MainActor
+    private func finderTarget(_ finder: XCUIApplication, _ document: URL)
+        throws -> (window: XCUIElement, item: XCUIElement) {
+        let names = [document.lastPathComponent, document.deletingPathExtension().lastPathComponent]
+        let predicate = NSPredicate(format: "label IN %@ OR title IN %@ OR identifier IN %@", names, names, names)
+        // Different Finder view modes expose the filename through different
+        // public element roles. Ambiguous visible names fail instead of guessing.
+        for type in [XCUIElement.ElementType.cell, .image, .staticText, .any] {
+            var candidates: [(XCUIElement, XCUIElement)] = []
+            for window in finder.windows.allElementsBoundByIndex where window.exists {
+                for item in window.descendants(matching: type).matching(predicate).allElementsBoundByIndex
+                    where item.exists && item.isHittable {
+                    candidates.append((window, item))
+                }
+            }
+            if candidates.count == 1 { return candidates[0] }
+            if candidates.count > 1 {
+                throw Failure(message: "Finder exposes multiple visible filename targets; refusing an ambiguous double-click")
+            }
+        }
+        throw Failure(message: "The verified Finder selection has no hittable filename element")
+    }
+
+    @MainActor
+    private func revealMenu(_ app: XCUIApplication) throws -> XCUIElement {
+        let file = app.menuBars.menuBarItems["File"].firstMatch
+        try require(file.waitForExistence(timeout: 10) && file.isHittable, "The native File menu is unavailable")
+        file.click()
+        let identified = app.menuItems.matching(identifier: "workspace.reveal-in-finder").firstMatch
+        let titled = app.menuItems.matching(NSPredicate(format: "title == %@ OR label == %@",
+                                                       "在 Finder 中显示", "在 Finder 中显示")).firstMatch
+        let item = identified.exists ? identified : titled
+        try require(item.waitForExistence(timeout: 10), "The existing Reveal in Finder menu item is missing")
+        return item
+    }
+
+    @MainActor
+    private func openForSetup(_ document: URL, _ app: XCUIApplication, _ output: Evidence) throws {
+        app.typeKey("o", modifierFlags: .command)
+        let open = app.windows["open-panel"].buttons["OKButton"].firstMatch
+        try require(open.waitForExistence(timeout: 15), "Setup NSOpenPanel did not appear")
+        app.typeKey("g", modifierFlags: [.command, .shift])
+        app.typeKey("a", modifierFlags: .command)
+        app.typeText(document.path)
+        let go = app.windows.buttons["Go"].firstMatch
+        if go.exists && go.isHittable && go.isEnabled { go.click() }
+        else { app.typeKey(.return, modifierFlags: []) }
+        try capture("01-setup-open-panel", app, output)
+        if open.exists {
+            try require(open.isEnabled && open.isHittable, "The UI-saved setup file cannot be selected")
+            open.click()
+        }
+        try wait(open, predicate: "exists == false", message: "Setup Open panel remained open")
+        try require(element("workspace.insert", app).waitForExistence(timeout: 20),
+                    "The native setup reader did not open the existing file")
+    }
+
+    @MainActor
+    private func selectedSource(_ title: String, expected: String, _ app: XCUIApplication) throws -> String {
+        let row = app.windows.staticTexts.matching(NSPredicate(
+            format: "identifier BEGINSWITH %@ AND (label == %@ OR value == %@)",
+            "workspace.block.row.", title, title)).firstMatch
+        try require(row.waitForExistence(timeout: 10), "Finder-reopened block is missing: " + title)
+        row.click()
+        let editor = app.textViews["formula.source.input"].firstMatch
+        if !editor.exists {
+            let toggle = element("formula.source.toggle", app)
+            try require(toggle.waitForExistence(timeout: 10), "The original formula source control is missing")
+            toggle.click()
+        }
+        try require(editor.waitForExistence(timeout: 10) && editor.isHittable,
+                    "The native source editor cannot be read")
+        try wait(editor, predicate: "value == %@", argument: expected, message: "The reopened source did not settle for " + title)
+        guard let source = editor.value as? String else { throw Failure(message: "No actual editor source value") }
+        return source
+    }
+
+    @MainActor
+    private func verifyIntersections(_ app: XCUIApplication) throws -> [String] {
+        try require(element("workspace.analysis.report", app).waitForExistence(timeout: 45),
+                    "The actual inspector analysis did not finish")
+        let points = app.descendants(matching: .any).matching(identifier: "function.point.intersection")
+        let expectation = XCTNSPredicateExpectation(predicate: NSPredicate(format: "count == 2"), object: points)
+        try require(XCTWaiter.wait(for: [expectation], timeout: 30) == .completed,
+                    "The opened document did not expose exactly two intersections")
+        let actual = points.allElementsBoundByIndex.map(\.label).sorted()
+        let expected = ["交点，横坐标 -2，纵坐标 0，已证明", "交点，横坐标 4，纵坐标 6，已证明"].sorted()
+        try require(actual == expected, "Finder-reopened intersections differ from the independent reference")
+        let inspector = element("workspace.inspector", app)
+        try require(inspector.exists, "The native inspector is missing")
+        for label in expected {
+            let point = points.matching(NSPredicate(format: "label == %@", label)).firstMatch
+            for _ in 0..<24 {
+                if point.isHittable { break }
+                inspector.scroll(byDeltaX: 0, deltaY: -260)
+            }
+            try require(point.isHittable, "An intersection cannot be brought into view")
+        }
+        return actual
+    }
+
+    @MainActor
+    private func show2D(_ app: XCUIApplication) throws {
+        if element("workspace.plot2d.canvas", app).waitForExistence(timeout: 3) { return }
+        let picker = element("workspace.presentation", app)
+        try require(picker.waitForExistence(timeout: 15), "The reopened document has no presentation picker")
+        let button = picker.buttons["二维"].firstMatch
+        let radio = picker.radioButtons["二维"].firstMatch
+        if button.exists { button.click() }
+        else if radio.exists { radio.click() }
+        else { throw Failure(message: "The actual picker has no 2D control") }
+    }
+
+    @MainActor
+    private func actualApp(_ expected: URL) throws -> [String: Any] {
+        guard let process = NSWorkspace.shared.frontmostApplication,
+              process.bundleIdentifier == "io.github.airanluo-dot.Axiom",
+              let bundle = process.bundleURL, let executable = process.executableURL else {
+            throw Failure(message: "The foreground application is not the configured Axiom")
+        }
+        try require(bundle.resolvingSymlinksInPath().standardizedFileURL ==
+                    expected.resolvingSymlinksInPath().standardizedFileURL,
+                    "Finder opened another Axiom installation")
+        return ["bundleIdentifier": process.bundleIdentifier ?? "", "bundlePath": bundle.path,
+                "resolvedBundlePath": bundle.resolvingSymlinksInPath().standardizedFileURL.path,
+                "executablePath": executable.path, "processID": Int(process.processIdentifier),
+                "frontmost": true]
+    }
+
+    private func fileObservation(_ url: URL) throws -> [String: Any] {
+        let path = url.standardizedFileURL.path
+        let before = try FileManager.default.attributesOfItem(atPath: path)
+        try require(before[.type] as? FileAttributeType == .typeRegular, "The selected file is not regular")
+        let data = try Data(contentsOf: url)
+        let after = try FileManager.default.attributesOfItem(atPath: path)
+        guard let device = after[.systemNumber] as? NSNumber,
+              let inode = after[.systemFileNumber] as? NSNumber,
+              let size = after[.size] as? NSNumber,
+              let originalDevice = before[.systemNumber] as? NSNumber,
+              let originalInode = before[.systemFileNumber] as? NSNumber,
+              let originalSize = before[.size] as? NSNumber,
+              let object = try JSONSerialization.jsonObject(with: data) as? [String: Any],
+              let identifier = object["id"] as? String, let revision = object["revision"] as? String else {
+            throw Failure(message: "The original file has no complete identity metadata")
+        }
+        try require(after[.type] as? FileAttributeType == .typeRegular &&
+                    device == originalDevice && inode == originalInode && size == originalSize &&
+                    size.intValue == data.count, "The input changed during the independent byte read")
+        return ["path": path, "resolvedPath": url.resolvingSymlinksInPath().standardizedFileURL.path,
+                "device": device.stringValue, "inode": inode.stringValue, "bytes": data.count,
+                "sha256": digest(data), "documentID": identifier, "revision": revision]
+    }
+
+    private func sameFile(_ first: [String: Any], _ second: [String: Any]) -> Bool {
+        ["path", "resolvedPath", "device", "inode", "sha256", "documentID", "revision"].allSatisfy {
+            first[$0] as? String == second[$0] as? String && first[$0] is String
+        } && first["bytes"] as? Int == second["bytes"] as? Int
+    }
+
+    @MainActor
+    private func capture(_ name: String, _ app: XCUIApplication, _ output: Evidence) throws {
+        output.files[name + ".png"] = app.screenshot().pngRepresentation
+        output.files[name + "-accessibility.txt"] = Data(app.debugDescription.utf8)
+        try output.retain()
+    }
+
+    @MainActor
+    private func captureWindow(_ name: String, _ window: XCUIElement, _ output: Evidence) throws {
+        // Called only after the real copied URL and file identity match the
+        // synthetic document. Do not archive unrelated Finder windows.
+        output.files[name + ".png"] = window.screenshot().pngRepresentation
+        output.files[name + "-accessibility.txt"] = Data(window.debugDescription.utf8)
+        try output.retain()
+    }
+
+    @MainActor
+    private func element(_ identifier: String, _ app: XCUIApplication) -> XCUIElement {
+        app.descendants(matching: .any).matching(identifier: identifier).firstMatch
+    }
+
+    @MainActor
+    private func menuObservation(_ item: XCUIElement) -> [String: Any] {
+        ["exists": item.exists, "enabled": item.isEnabled, "identifier": item.identifier,
+         "label": item.label, "title": item.title]
+    }
+
+    @MainActor
+    private func elementObservation(_ item: XCUIElement) -> [String: Any] {
+        let frame = item.frame
+        return ["identifier": item.identifier, "label": item.label, "title": item.title,
+                "selected": item.isSelected, "hittable": item.isHittable,
+                "frame": [Double(frame.minX), Double(frame.minY), Double(frame.width), Double(frame.height)]]
+    }
+
+    @MainActor
+    private func recordAction(_ stage: String, _ method: String, _ output: Evidence) {
+        var actions = output.receipt["actions"] as? [[String: Any]] ?? []
+        actions.append(["stage": stage, "method": method, "issuedUptime": ProcessInfo.processInfo.systemUptime])
+        output.receipt["actions"] = actions
+    }
+
+    @MainActor
+    private func step(_ name: String, _ output: Evidence) throws {
+        output.receipt["currentStep"] = name
+        try output.retain()
+    }
+
+    @MainActor
+    private func wait(_ object: Any, predicate: String, argument: String? = nil, message: String) throws {
+        let query = argument.map { NSPredicate(format: predicate, $0) } ?? NSPredicate(format: predicate)
+        let expectation = XCTNSPredicateExpectation(predicate: query, object: object)
+        try require(XCTWaiter.wait(for: [expectation], timeout: 30) == .completed, message)
+    }
+
+    private func absoluteURL(_ value: String?, name: String) throws -> URL {
+        guard let value, value.hasPrefix("/"), !value.contains("\0") else {
+            throw Failure(message: "The Finder runner must supply an absolute " + name + " path")
+        }
+        return URL(fileURLWithPath: value).standardizedFileURL
+    }
+
+    private func require(_ condition: @autoclosure () throws -> Bool, _ message: String) throws {
+        if try !condition() { throw Failure(message: message) }
+    }
+
+    private func digest(_ data: Data) -> String {
+        SHA256.hash(data: data).map { String(format: "%02x", $0) }.joined()
+    }
+}

@@ -1,0 +1,63 @@
+# 独立 Finder 文档验证
+
+## 范围与当前状态
+
+对应原 `FILES-005` 的独立原生场景。产品已有“在 Finder 中显示”入口及 `.axiom` 类型声明；本工作复用这些入口，不重新实现文件菜单。新的 `AxiomFinderUITests` 是单独的 Xcode D 目标及 scheme；原 `AxiomStudentUITests` 两个方法、原 scheme、原 runner 和原断言保持不变。
+
+候选从严格 Build 68 提交 `0b2982df582207385ac7de4a5a5e7892cd1fbda2` 接续。提交时没有执行 Xcode 编译或 Finder UI，没有启动额外 Mac。Linux 验证只能检查目标引用与证据验证器；成功不表示原生 Finder 验收完成。
+
+## 实际原生场景
+
+输入只来自同一源码、同一打包 App 的原学生 UI 流程已经保存的 `Documents/StudentWorkflow.axiom`。runner 读取原 XCTest attachment、原 UI receipt、真实原测试 summary 和原 CLI/MCP readback，核对源码、二进制与保存/重开摘要。统计方法的独立失败可以保留为失败而不隐藏第一个学生方法的已通过结果；第一个学生方法失败或来源不明时拒绝启动 Finder 场景。runner 和测试都不生成或改写数学文档。
+
+1. 启动实际 App，创建空白未保存窗口，检查现有显示菜单确实禁用；关闭该空白窗口。
+2. 用系统 Open 面板打开上述原文件，明确记录为 setup-only。这一步不计为 Finder 打开。
+3. 点击产品现有“在 Finder 中显示”菜单，等待 Finder 真正前台。向 Finder 发送真实 Command-C，从系统剪贴板读取一个 `public.file-url` 项。要求 changeCount 更新，确切 URI、普通文件路径、设备/inode、内部文档 ID/revision 和原始字节全部匹配。
+4. 关闭 Axiom 的已保存窗口，重新观察 Finder 当前选择，向实际可见文件元素发送 `doubleClick()`。不修改默认文件关联，不用 Open 面板代替这次打开。
+5. 核对真正前台进程的 bundle 路径与可执行路径；从原生编辑器读取 `y=(x²−4)/2`、`y=x+2`，检查两条图形分量和可见交点 `(−2,0)`、`(4,6)`。
+6. 再次从重开的当前 Axiom 文档执行显示菜单，重新读取 Finder Copy 的实际文件 URL，绑定当前文档 URL，而不只比较相同的表达式。核对文件身份与原字节仍一致。
+
+文件身份是在本 Finder 场景开始时独立读取的设备/inode，以及原学生文件自身的 ID/revision；不假定早先 Save 的 inode 永远不变。场景内若身份发生变化，保留实际失败进行诊断。
+
+测试不清空或写入剪贴板。它只在 Finder 真正提供的 URL 已匹配合成文档后记录该 URL、截图与该 Finder 窗口的 AX 树；未知选择不会被替换为预期值，也不归档无关 Finder 窗口。没有 AppleScript、默认关联重置、TCC 修改或私人设备访问。
+
+## 命令与统一原生批次
+
+先按现有项目完整构建并执行原学生 UI 流程，再执行：
+
+```bash
+python3 script/test_native_finder_ui.py \
+  --app dist/Axiom.app \
+  --student-output artifacts/native-student-ui \
+  --output artifacts/native-finder-ui
+```
+
+输出目录必须是新的独立目录。请让该步骤独立检查原学生输入，不以整个统计步骤 success 作为替代前置条件，也不修改原学生总体失败结论。缺少合格的 UI 保存输入时会如实失败并记录 `uiTestExecution:not-run`，不会制造替代文档。
+
+runner 检查 Apple Silicon、macOS 27、Xcode/SDK 27、实际 App 签名结构、版本、源码和二进制身份；如果已有其他 Axiom 进程，则停止而不终止无关工作。它保留 build/test xcresult、全部原日志、明确测试身份和原字节附件；即使测试失败也尝试导出诊断。
+
+需统一保留 `artifacts/native-finder-ui/`，尤其 `NativeFinderUIResults.json`、`FinderUIResults.json`、`InputBinding.json`、`Attachments/`、`Logs/` 与 `FinderUI.xcresult`。主线程负责把本步骤并入下一统一 Mac 工作流；本候选不修改共享 `verify.yml`。
+
+## 证据合同
+
+唯一 native XCTest 为 `FinderWorkflowUITests/testRevealUIWrittenDocumentAndReopenFromFinder()`。真正 xcresult 必须报告 1 个完成通过、0 failed / skipped / expected failure；同一真实 XCTest 下必须存在唯一 `AxiomFinderEvidence` 附件。附件保存原 JSON、PNG、AX 文本和 SHA256，禁止携带 `.axiom` 文档载荷。running/failed 记录按原状态导出，不能因运输成功被改成通过。
+
+检查器要求未保存菜单禁用、三次真正 Copy 的文件 URL、单文件选择、时间顺序、原文件身份与字节、实际 App 安装路径、双击事件、两个源表达式和两个交点，以及每阶段原截图/AX 成员。附件存在不代表图像已人工审阅；physicalMacAcceptance 和 fullVisualReview 始终保留 pending。
+
+## Linux 控制
+
+```bash
+python3 script/test_native_finder_ui.py --check-configuration
+python3 script/test_native_finder_evidence.py --output artifacts/finder-evidence-controls/Results.json
+python3 script/test_coverage_gate.py
+```
+
+35 个控制只使用内存诊断记录和临时 JSON envelope，检查拒绝错误 URI、同名不同目录、同字节不同 inode、旧源码/旧二进制、缺失或失败的原学生结果、过期剪贴板、测试写入、默认关联修改、错误 XCTest 身份、缺失原截图、改写原成员与文档载荷。它们不创建数学文档，不执行 Finder，不调用 App 或剪贴板，结果不会计为原生验收。
+
+目标引用检查明确不冒充 Xcode parser 或 macOS 编译。所有真实 GUI 行为仍须统一原生批次运行；原 358 项范围与完整发布门禁不变。
+
+## 公开原生 API
+
+- [NSPasteboard.PasteboardType.fileURL](https://developer.apple.com/documentation/appkit/nspasteboard/pasteboardtype/fileurl)：读取系统提供的文件 URL。
+- [NSPasteboard](https://developer.apple.com/documentation/appkit/nspasteboard)：读取真实 Copy 后的内容和 changeCount。
+- [XCUIElement.doubleClick()](https://developer.apple.com/documentation/xcuiautomation/xcuielement/doubleclick())：向实际可见元素发送鼠标双击。

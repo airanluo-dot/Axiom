@@ -1,0 +1,61 @@
+name: Verify independent Finder evidence controls
+on:
+  push:
+    branches: [codex/finder-ui-independent-20261231]
+    paths:
+      - Axiom.xcodeproj/**
+      - Tests/AxiomFinderUITests/**
+      - script/test_native_finder_ui.py
+      - script/verify_native_finder_evidence.py
+      - script/test_native_finder_evidence.py
+      - .github/workflows/finder-evidence-controls.yml
+permissions:
+  contents: read
+jobs:
+  evidence-controls:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - name: Record actual checkout
+        run: |
+          mkdir -p artifacts/finder-evidence-controls
+          python3 - <<'PY'
+          import json, os, pathlib, subprocess
+          root = pathlib.Path(os.environ['GITHUB_WORKSPACE']).resolve()
+          def git(*args):
+              return subprocess.check_output(['git', '-c', 'safe.directory=' + str(root), *args], cwd=root, text=True).strip()
+          source = git('rev-parse', 'HEAD')
+          if not source or source != os.environ['GITHUB_SHA']:
+              raise SystemExit('Nonempty actual HEAD must equal GITHUB_SHA')
+          record = {'sourceCommit': source, 'tree': git('rev-parse', 'HEAD^{tree}'),
+                    'sourcesTree': git('rev-parse', 'HEAD:Sources'),
+                    'nativeUIExecuted': False, 'xcodeCompilationExecuted': False}
+          pathlib.Path('artifacts/finder-evidence-controls/SourceIdentity.json').write_text(json.dumps(record, indent=2) + '\n')
+          print(json.dumps(record, sort_keys=True))
+          PY
+      - name: Check separate target references and unchanged original student cases
+        run: |
+          set -o pipefail
+          python3 -m py_compile script/test_native_finder_ui.py script/verify_native_finder_evidence.py script/test_native_finder_evidence.py
+          python3 script/test_native_finder_ui.py --check-configuration 2>&1 | tee artifacts/finder-evidence-controls/Configuration.log
+      - name: Run in-memory and temporary diagnostic-envelope controls
+        if: always()
+        run: |
+          set -o pipefail
+          python3 script/test_native_finder_evidence.py --output artifacts/finder-evidence-controls/Results.json 2>&1 | tee artifacts/finder-evidence-controls/Tests.log
+      - name: Retain unchanged full-scope regression gate
+        if: always()
+        run: |
+          set -o pipefail
+          python3 script/test_coverage_gate.py --output artifacts/finder-evidence-controls/CoverageGateResults.json 2>&1 | tee artifacts/finder-evidence-controls/CoverageGate.log
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: Axiom-independent-finder-evidence-controls
+          path: artifacts/finder-evidence-controls/
+          if-no-files-found: error
+          retention-days: 14
