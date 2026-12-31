@@ -1,5 +1,28 @@
 # Axiom development continuation
 
+## Build 68 集成与试用判断
+
+当前分支 `codex/cloud-computation-20261231`，源码父提交 `93be4af2629b35889539ad570e441de8b273fbb8`，
+待测源码指纹 `88fecb0ded791ed14a20bf71fd86a11d695aecfce5a265d3669670dfc78fe6e7`。唯一发行目标为 **Axiom 0.1.0 Beta 1**。
+首次试用按[当前发布标准](ReleaseValidation.md)评估，原始 358 项保留作参考。
+无需等逐条签署或实体 Mac 验收。发布不会自动修改任何一项验收状态。
+
+该构建合并了目录路径与文件协调、离线曲线示例、原生应用图标、采样说明和声音追踪、
+坐标辅助功能、长公式输入、统计工作流、精确四次因式空实根判定和有理函数积分。
+此前 [PR 1 的 Mac 结果](Evidence/Cloud-Native-167527a.json) 和
+[后续专项失败](Evidence/Cloud-Early-15dd39b.json) 属于各自源码。
+在此版本上重新核对原生构建、输入与绘图、编辑保存、移动和重开文档、两套助手、识别、
+网络隔离、图标、DMG 与 ZIP。没有现场记录的体验仍待验证。
+
+干净工作区执行 `python3 script/build_native_math.py --check`、`python3 script/verify_swiftmath.py`、
+`python3 script/test_native_math.py` 和 `python3 script/test_polynomial_factor_candidate.py --installed`。
+核对 `python3 script/check_repository.py`、`python3 script/test_coverage_gate.py`、
+`python3 script/test_release_history.py` 与 `python3 -O script/test_distribution.py`。
+执行 `swift test --parallel`，再编译 `swift build --product axiom` 和
+`swift build --product axiom-mcp` 后运行 `python3 script/run_reference_checks.py`。
+按主仓库原有 [PR 1](https://github.com/airanluo-dot/Axiom/pull/1) 验证准确的合并树。
+安装包校验、同渠道历史与公开下载流程详见 [ReleaseValidation.md](ReleaseValidation.md)。
+
 ## TrashRecord67 on `codex/cloud-computation-20261231`, build 67
 
 Parent `060bce45c82bbb895c2b0dd64c36d2f49f9ad389`. The source fingerprint is
