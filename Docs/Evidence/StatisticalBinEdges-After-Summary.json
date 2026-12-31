@@ -1,0 +1,118 @@
+{
+  "schemaVersion": 1,
+  "phase": "targeted-correction",
+  "sourceCommit": "4ead1533b3fb40c43e9a83ea5c03b7fe265fbade",
+  "sourceFingerprint": "abc55550d35e72d1f48804b21d18a7454787710e361f0704c0efc536710cf25a",
+  "runURL": "https://github.com/airanluo-dot/Axiom/actions/runs/52949897660",
+  "jobURL": "https://github.com/airanluo-dot/Axiom/actions/runs/52949897660/job/163936679827",
+  "platform": {
+    "system": "Linux",
+    "architecture": "x86_64"
+  },
+  "fixtureSHA256": "4c639abe53ffff0b5ebbad6e89a3efda86b8b3b8f8192b5ecda4d1b508597039",
+  "scriptSHA256": "388437fafbf26e068e2a4e22a5b91fb093792fe0b4795053e3ab1969b36ceee9",
+  "entryPointSHA256": "4c5761bd64f45919e0757b28f5a9e0c0a9e22d3d24ed2af6fa23668f8bc776a7",
+  "baselineFixtureAndCheckerUnchanged": true,
+  "binarySHA256": {
+    "axiom": "cdf5157916bd3884076cc773e54a237c826f6a900df683344ad3fadbeb45906d",
+    "axiom-mcp": "e5147add17f49d60f8f8a93ae03cf4cf3c1ff230b12267d08a03142d654769c7"
+  },
+  "adjacentResourceSHA256": {
+    "Axiom_AxiomDocument.resources/function-plugin.schema.json": "a72a2b298e8de0329c8be5a479232ad7c3ddf2e5e159c4a00813c6562c0d9b32",
+    "Axiom_AxiomDocument.resources/geometry.schema.json": "c2cf45e02d93dfedb2e75f195f3920d266a1c790f08ca8fc411d00fa0d5f6637",
+    "Axiom_AxiomDocument.resources/plot-series.schema.json": "6d275f22b0542fd0d5043240153ce7fbdf817ffd0baf8d3c68a27d77337f7f87",
+    "Axiom_AxiomDocument.resources/strokes.schema.json": "cea241c32454bcd975734b93ce1d9ecf42466382c6016609e05a3e881e21183f",
+    "Axiom_AxiomDocument.resources/workspace.schema.json": "0d081bb1ff3485c8fb3bf0e1c4a66ea18067a9e0a24504a2c6e85f8112d7f73d",
+    "Axiom_AxiomVersion.resources/Version.json": "828949348aab96e98cec5d68b306205b91d3a11aad9be4227abefe16e3aaada8"
+  },
+  "version": {
+    "build": "66",
+    "displayName": "Axiom 0.1.0 Beta 1",
+    "version": "0.1.0-beta.1"
+  },
+  "binEdges": {
+    "caseCount": 36,
+    "cliPassed": 36,
+    "mcpPassed": 36,
+    "verificationIssues": [],
+    "passed": true
+  },
+  "xctest": {
+    "count": 50,
+    "groups": {
+      "AxiomAutomationTests.StatisticalChartRenderingTests": 5,
+      "AxiomAutomationTests.StatisticalFenceRenderingTests": 2,
+      "AxiomAutomationTests.StatisticalPlotWorkspaceTests": 10,
+      "AxiomAutomationTests.TableChartTests": 3,
+      "AxiomMathTests.StatisticalPlotExpressionTests": 10,
+      "AxiomNumericsTests.BoxPlotFencePrecisionTests": 8,
+      "AxiomNumericsTests.StatisticalBinEdgeTests": 4,
+      "AxiomNumericsTests.StatisticalPlotTests": 8
+    },
+    "failedOrSkipped": []
+  },
+  "expressionControls": {
+    "sourceCommit": "4ead1533b3fb40c43e9a83ea5c03b7fe265fbade",
+    "caseCount": 27,
+    "cliPassed": 27,
+    "mcpPassed": 27,
+    "verificationIssues": [],
+    "passed": true
+  },
+  "retainedControls": [
+    {
+      "file": "ListControlResults.json",
+      "result": {
+        "sourceCommit": "4ead1533b3fb40c43e9a83ea5c03b7fe265fbade",
+        "caseCount": 32,
+        "cliPassed": null,
+        "mcpPassed": null,
+        "passed": true,
+        "verificationIssues": []
+      }
+    },
+    {
+      "file": "FenceResults.json",
+      "result": {
+        "sourceCommit": "4ead1533b3fb40c43e9a83ea5c03b7fe265fbade",
+        "caseCount": 39,
+        "cliPassed": 39,
+        "mcpPassed": 39,
+        "passed": true,
+        "verificationIssues": []
+      }
+    }
+  ],
+  "rawEvidence": {
+    "receipt": "StatisticalBinEdges-After.json",
+    "receiptBytes": 351884,
+    "jobLog": "StatisticalBinEdges-After.log",
+    "jobLogBytes": 1515551,
+    "transport": "Both full base64 receipts in the complete log decoded with no removed or modified lines."
+  },
+  "artifacts": [
+    {
+      "id": 18323548131,
+      "name": "StatisticalPlotExpressions-4ead1533b3fb40c43e9a83ea5c03b7fe265fbade",
+      "size_in_bytes": 142914,
+      "url": "https://api.github.com/repos/airanluo-dot/Axiom/actions/artifacts/18323548131",
+      "archive_download_url": "https://api.github.com/repos/airanluo-dot/Axiom/actions/artifacts/18323548131/zip",
+      "expired": false,
+      "created_at": "2026-12-31T10:43:32Z",
+      "expires_at": "2027-01-14T10:43:31Z",
+      "updated_at": "2026-12-31T10:43:32Z",
+      "digest": "sha256:29b18f95f5f016a23a38d3fba54bf832f20643a0635bebe1a1259de459be0c01",
+      "workflow_run": {
+        "id": 52949897660,
+        "repository_id": 1518101032,
+        "head_repository_id": 1518101032,
+        "head_branch": "codex/statistical-plot-expressions-20261231",
+        "head_sha": "4ead1533b3fb40c43e9a83ea5c03b7fe265fbade"
+      }
+    }
+  ],
+  "conclusion": "success",
+  "nativeUIExecuted": false,
+  "nativePixelsInspected": false,
+  "completeAcceptance": "pending"
+}

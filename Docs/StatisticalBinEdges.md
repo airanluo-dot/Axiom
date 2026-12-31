@@ -39,4 +39,32 @@ Both width-based APIs now use the same existing `ExactStatisticalBinGrid`. Binar
 
 The 100000-bin limit, exact-integer index limit, cancellation checks, source order for equal observations, original dot values and signed zero remain. Unrepresentable geometry or nonzero underflow produces an explicit error. The separately documented `binCount` compatibility algorithm is unchanged. No tolerance, epsilon or fixed-case special branch was introduced.
 
-The original 36 edge inputs, their exact expected assignments, four XCTest methods and all existing fixtures are unchanged in the correction. Correction execution is pending; the failed baseline remains in `Docs/Evidence/StatisticalBinEdges-Before.json`, its complete job log and the adjacent summary. This change is not native or complete feature acceptance.
+The original 36 edge inputs, their exact expected assignments, four XCTest methods and all existing fixtures are unchanged in the correction. The correction has now passed the actual Linux run recorded below; the failed baseline remains in `Docs/Evidence/StatisticalBinEdges-Before.json`, its complete job log and the adjacent summary. This change is not native or complete feature acceptance.
+
+## Actual corrected-source verification
+
+Source `4ead1533b3fb40c43e9a83ea5c03b7fe265fbade` passed [run 52949897660](https://github.com/airanluo-dot/Axiom/actions/runs/52949897660), [job 163936679827](https://github.com/airanluo-dot/Axiom/actions/runs/52949897660/job/163936679827). All **50 selected XCTest methods** executed with no failures or skips. The frozen bin-edge suite passed **36/36 through the actual CLI and 36/36 through the actual MCP**. The existing 27-expression, 32-lazy-control and 39-fence suites also passed.
+
+The new fixture and checker hashes are identical to the failed baseline: `4c639abe53ffff0b5ebbad6e89a3efda86b8b3b8f8192b5ecda4d1b508597039` and `388437fafbf26e068e2a4e22a5b91fb093792fe0b4795053e3ab1969b36ceee9`. Actual source fingerprint: `abc55550d35e72d1f48804b21d18a7454787710e361f0704c0efc536710cf25a`. The worktree was clean; all reference verification-issue arrays were empty. Dependencies, version/schema preparation and actual helper compilation passed.
+
+The complete raw `After.json`, job log and `After-Summary.json` retain the exact source, requests/replies, binary/resource hashes and xUnit summary. [Artifact 18323548131](https://github.com/airanluo-dot/Axiom/actions/runs/52949897660/artifacts/18323548131) has SHA256 `29b18f95f5f016a23a38d3fba54bf832f20643a0635bebe1a1259de459be0c01`. Both complete base64 receipts decode from the log without deleting or changing lines.
+
+This evidence is Linux x86_64 / Swift 6.2 / Build 66. It establishes these numerical and shared-interface regressions. Native statistical rendering, document configuration/export integration and complete product acceptance remain the main integration thread's separate work.
+
+The unified reference runner now includes `test_statistical_bin_edges_reference.py`; it accepts `--binary-dir` and `--output`, with 36 fixed cases per helper. The original expression and fence suites remain separately registered.
+
+## Integrated grid and density checks
+
+The shared branch establishes the exact GMP reference path. The combined
+implementation first checks a candidate bin by two fused multiply-add
+residuals against the unrounded edges. It does so only when the neighboring
+integer or half-integer factors are exact and the width makes each product
+an integer multiple of the smallest subnormal. Otherwise, or if the
+candidate fails, the exact floor decides membership. A projected midpoint
+is computed from its original factor rather than two rounded edges.
+Equal bin counts reuse the same single-rounding frequency and density.
+
+[Combined findings and original failures](Evidence/Cloud-BinEdges66.json)
+include 48 extra comparisons against Fraction across 24 datasets and the
+original 36 checks in both helpers. Three runs of 100,000 observations on
+each implementation returned identical numerical fields for all 1,001 bins.
