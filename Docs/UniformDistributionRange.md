@@ -57,3 +57,15 @@ Student t 原 c6 整体失败及 e73 仅 ABI 续查证据不受本任务改动�
 原件在 `Docs/Evidence/UniformRange-Before/`。原 collector ZIP 为 72,286 字节，SHA256 `7bb6cd9d4e452fa28e9331b3fcb60abf3f6a5817045bf89e14d820f365a1488b`，14 成员全核验。原 decoded job log 的 UTF-8 bytes/SHA 为 457,775 / `893f6b78b86950b1c89e1daa0615ba7f856487825b2b45227ad0851ae370893b`。官方外层 ZIP 仅保存 metadata，没有冒称已重新下载核验。
 
 48 个原输入保持不变；原数值失败、原范围参考错误与后续纠正分别留档，不覆盖首轮 53/111 和 7 个失败方法。
+
+## 最小修复候选（尚未运行）
+
+已先保存真实 before，候选只改三个产品文件：
+
+- `Distributions.swift`：uniform 校验保留有限且有序端点，去除中间宽度必须装入 Double 的额外限制；PDF/CDF/survival/区间/quantile 转发专用完整有理式。sample 复用同一已构建 measure，保留 SimulationRandom 的原种子和开区间网格。
+- `UniformMeasure.swift`：使用既有 GMP Rational 保留实际 binary64 端点、差、比值和仿射式，最后调用原 MPFR binary64 投影。概率的真实最终下溢可为 0；quantile 的最终负零保持，p=1 保留原最大端点的零符号。最终密度范围仍由原 public pdf 检查；不把非有限密度塞入结果。
+- `StatisticalValues.swift`：仅同步删除 uniform 的中间宽度 guard，原有限参数、顺序、精确输入投影保护和 Codable 验证继续保留。
+
+原 `StatisticalRounding`、summary 公式、其它分布和 Student t 桥接源码不改。新增参考只修正已确认的 optional-summary 范围合同，并加强字段错误诊断；原 48 组输入、7 处真实失败的其它断言、0 ULP 数值标准不改。新 tiny-SD 断言从本次误写的 nearest-least 改成原合同规定的 nil 加标准差范围诊断，原错误测试仍在 before 历史/原件中。
+
+此阶段仍需实际 Swift 编译与原 32 方法、111/协议及 Student78/协议完整运行。没有运行新的 Mac，也没有改全局精度、GMP/MPFR 依赖或任何发布门槛。

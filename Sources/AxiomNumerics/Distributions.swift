@@ -40,7 +40,7 @@ public enum Distribution: Codable, Sendable, Equatable {
         case .normal(let mean, let deviation): valid = mean.isFinite && positive(deviation)
         case .studentT(let degrees), .chiSquared(let degrees): valid = positive(degrees)
         case .studentTLocationScale(let degrees, let location, let scale): valid = positive(degrees) && location.isFinite && positive(scale)
-        case .uniform(let a, let b): valid = a.isFinite && b.isFinite && a < b && (b - a).isFinite
+        case .uniform(let a, let b): valid = a.isFinite && b.isFinite && a < b
         case .binomial(let trials, let p): valid = trials >= 0 && trials <= 10_000_000 && probability(p)
         case .poisson(let rate): valid = rate.isFinite && rate >= 0
         case .geometric(let p): valid = probability(p)
@@ -79,7 +79,7 @@ public enum Distribution: Codable, Sendable, Equatable {
             let logMagnitude = absoluteDifferenceLog(x, location) - logScale
             return exp(studentLogDensity(logMagnitude: logMagnitude, degrees: degrees) - logScale)
         case .chiSquared(let nu): return try Distribution.gamma(shape: nu / 2, scale: 2).pdf(x)
-        case .uniform(let a, let b): return x >= a && x <= b ? 1 / (b - a) : 0
+        case .uniform(let a, let b): return try UniformMeasure(minimum: a, maximum: b).density(x)
         case .binomial(let n, let p):
             guard x >= 0, x <= Double(n), x.rounded(.down) == x else { return 0 }
             // These exact degree-zero/one forms avoid logGamma cancellation
@@ -178,7 +178,7 @@ public enum Distribution: Codable, Sendable, Equatable {
             result = x > 0 ? 1 - tail : tail
         case .studentTLocationScale(let degrees, let location, let scale): result = try Distribution.studentT(degreesOfFreedom: degrees).cdf(standardized(x, location: location, scale: scale))
         case .chiSquared(let nu): result = x <= 0 ? 0 : try SpecialFunctions.regularizedGammaP(nu / 2, x / 2)
-        case .uniform(let a, let b): result = x <= a ? 0 : x >= b ? 1 : (x - a) / (b - a)
+        case .uniform(let a, let b): result = try UniformMeasure(minimum: a, maximum: b).cdf(x)
         case .binomial(let n, let p):
             if x < 0 { return 0 }; if x >= Double(n) { return 1 }
             if p == 0 { return 1 }; if p == 1 { return 0 }
@@ -222,7 +222,7 @@ public enum Distribution: Codable, Sendable, Equatable {
         case .studentTLocationScale(let degrees, let location, let scale):
             result = try Distribution.studentT(degreesOfFreedom: degrees).survival(standardized(x, location: location, scale: scale))
         case .chiSquared(let degrees): result = x <= 0 ? 1 : try SpecialFunctions.regularizedGammaQ(degrees / 2, x / 2)
-        case .uniform(let lower, let upper): result = x <= lower ? 1 : x >= upper ? 0 : (upper - x) / (upper - lower)
+        case .uniform(let lower, let upper): result = try UniformMeasure(minimum: lower, maximum: upper).survival(x)
         case .binomial(let count, let probability):
             if x < 0 { return 1 }; if x >= Double(count) { return 0 }
             if probability == 0 { return 0 }; if probability == 1 { return 1 }
@@ -269,7 +269,7 @@ public enum Distribution: Codable, Sendable, Equatable {
             return last == .infinity ? tail : tail * -expm1((last - first + 1) * logarithm)
         case .discrete(let values, let weights):
             return try DiscreteMeasure(values: values, weights: weights).probability(from: lower, through: upper)
-        case .uniform(let a, let b): return max(0, min(b, upper) - max(a, lower)) / (b - a)
+        case .uniform(let a, let b): return try UniformMeasure(minimum: a, maximum: b).probability(from: lower, through: upper)
         case .exponential(let rate):
             if upper <= 0 { return 0 }
             let first = max(0, lower)
@@ -379,7 +379,7 @@ public enum Distribution: Codable, Sendable, Equatable {
         try validate()
         guard p.isFinite, p >= 0, p <= 1 else { throw NumericsError.invalidArgument("Probability must be between zero and one.") }
         switch self {
-        case .uniform(let a, let b): return a * (1 - p) + b * p
+        case .uniform(let a, let b): return try UniformMeasure(minimum: a, maximum: b).quantile(p)
         case .discrete(let values, let weights):
             return try DiscreteMeasure(values: values, weights: weights).quantile(Rational(exactBinary64: p))
         case .binomial(let n, let probability):
@@ -474,6 +474,10 @@ public enum Distribution: Codable, Sendable, Equatable {
             return try DiscreteMeasure(values: values, weights: weights).sample(count: count, seed: seed)
         }
         var generator = SimulationRandom(seed: seed)
+        if case .uniform(let minimum, let maximum) = self {
+            let measure = try UniformMeasure(minimum: minimum, maximum: maximum)
+            return try (0..<count).map { _ in try measure.quantile(generator.uniform()) }
+        }
         return try (0..<count).map { _ in try Task.checkCancellation(); return try quantile(generator.uniform()) }
     }
 

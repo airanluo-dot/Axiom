@@ -38,6 +38,14 @@ def projected(q):
 
 
 def moment(q, square_root=False):
+    # Preserve the existing optional-summary contract on the unrounded value.
+    # In particular, a positive value below least stays omitted even when its
+    # nearest IEEE rounding would equal least.
+    least = Fraction(float.fromhex('0x0.0000000000001p-1022'))
+    greatest = Fraction(float.fromhex('0x1.fffffffffffffp+1023'))
+    lower, upper = (least * least, greatest * greatest) if square_root else (least, greatest)
+    if q != 0 and not lower <= abs(q) <= upper:
+        return {'state': 'outside-binary64-range', 'rational': str(q), 'squareRoot': square_root}
     if square_root:
         projections = []
         for precision in (1400, 1800):
@@ -121,7 +129,8 @@ def requests():
             for field, member in (('mean', 'mean'), ('median', 'median'), ('variance', 'variance'),
                                   ('standardDeviation', 'stdev')):
                 field_expected = summary[field]
-                target = field_expected if field_expected['state'] == 'finite' else {'error': 'domain_error'}
+                target = field_expected if field_expected['state'] == 'finite' else {
+                    'error': 'domain_error', 'messageContains': field + ' is undefined or outside binary64'}
                 result.append({'id': case['id'] + '/' + field, 'route': 'expression', 'kind': 'number',
                     'request': {'operation': 'evaluate', 'arguments': {'expression': prefix + '.' + member}},
                     'reference': target, 'input': case})
@@ -174,8 +183,12 @@ def sample_values(case, output):
 def check(case, output, error):
     target = case['reference']
     if 'error' in target:
-        return [] if isinstance(error, dict) and error.get('code') == target['error'] and error.get('message') else [
-            'Expected ' + target['error'] + ' with a diagnostic, received ' + str(error)]
+        if (not isinstance(error, dict) or error.get('code') != target['error']
+                or not isinstance(error.get('message'), str) or not error['message']):
+            return ['Expected ' + target['error'] + ' with a diagnostic, received ' + str(error)]
+        if target.get('messageContains') and target['messageContains'] not in error['message']:
+            return ['Expected the actual field-range diagnostic, received ' + error['message']]
+        return []
     if error is not None:
         return ['Unexpected operation error: ' + str(error)]
     try:

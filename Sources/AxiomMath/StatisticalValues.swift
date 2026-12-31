@@ -27,7 +27,7 @@ public struct MathDistribution: Codable, Sendable, Equatable, CustomStringConver
         case .normal: valid = parameters.count == 2 && parameters[1] > 0
         case .studentT: valid = parameters.count == 3 && parameters[0] > 0 && parameters[2] > 0
         case .chiSquared, .exponential: valid = parameters.count == 1 && parameters[0] > 0
-        case .uniform: valid = parameters.count == 2 && parameters[0] < parameters[1] && (parameters[1] - parameters[0]).isFinite
+        case .uniform: valid = parameters.count == 2 && parameters[0] < parameters[1]
         case .binomial: valid = parameters.count == 2 && parameters[0] >= 0 && parameters[0] <= 10_000_000 && parameters[0].rounded() == parameters[0] && (0...1).contains(parameters[1])
         case .poisson: valid = parameters.count == 1 && parameters[0] >= 0
         case .geometric: valid = parameters.count == 1 && (0...1).contains(parameters[0])

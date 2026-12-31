@@ -73,8 +73,11 @@ final class UniformDistributionRangeTests: XCTestCase {
         XCTAssertEqual(narrow.mean, 0)
         XCTAssertEqual(narrow.median, 0)
         XCTAssertNil(narrow.variance)
-        XCTAssertEqual(narrow.standardDeviation, tiny)
+        // Existing optional summaries classify the original magnitude before
+        // projection. tiny/sqrt(3) is below the permitted nonzero range.
+        XCTAssertNil(narrow.standardDeviation)
         XCTAssertTrue(narrow.notes.contains { $0.contains("variance") })
+        XCTAssertTrue(narrow.notes.contains { $0.contains("standard deviation") && $0.contains("below") })
     }
 
     func testOriginalEndpointNonfiniteAndInvalidParameterContractsRemain() throws {

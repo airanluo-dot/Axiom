@@ -5,7 +5,8 @@
     "officialFunctionContract": "https://help.desmos.com/hc/en-us/articles/360022401451-Probability-Distributions",
     "ulpTolerance": 0,
     "signedZero": "Final underflow signs are checked from real bit patterns; JSON -0 is decoded without losing its sign.",
-    "sampleChecks": "Structured samples have a fixed independently generated seed stream. Expression samples must have the correct cardinality, finite values in support and the same results on CLI and MCP for the same explicit seed; no assertion of identical streams between the two different seed-resolution APIs."
+    "sampleChecks": "Structured samples have a fixed independently generated seed stream. Expression samples must have the correct cardinality, finite values in support and the same results on CLI and MCP for the same explicit seed; no assertion of identical streams between the two different seed-resolution APIs.",
+    "summaryRangeContract": "Optional summary moments preserve StatisticalRounding's original exact-magnitude range. A nonzero moment below least (or variance below least squared for standard deviation) is omitted with its diagnostic, even if nearest rounding would be least. This corrects the first checker and new tiny-SD test only; the 48 original inputs and ordinary numeric targets remain unchanged."
   },
   "cases": [
     {
