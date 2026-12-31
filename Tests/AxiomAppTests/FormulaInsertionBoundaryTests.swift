@@ -120,7 +120,7 @@ final class FormulaInsertionBoundaryTests: XCTestCase {
             try FileManager.default.createDirectory(at: url.deletingLastPathComponent(), withIntermediateDirectories: true)
             let receipt: [String: Any] = [
                 "schemaVersion": 1, "nativeUIExecuted": false,
-                "sourceCommit": ProcessInfo.processInfo.environment["GITHUB_SHA"] ?? "not-github-actions",
+                "sourceCommit": ProcessInfo.processInfo.environment["GITHUB_SHA"] ?? ProcessInfo.processInfo.environment["AXIOM_FORMULA_BOUNDARY_COMMIT"] ?? "not-github-actions",
                 "fixture": "Docs/ValidationCases/FormulaInsertionBoundary.json",
                 "caseCount": records.count, "cases": records, "failedCases": failures
             ]
