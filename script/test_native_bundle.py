@@ -40,6 +40,7 @@ def main():
                'system': platform.system(), 'architecture': platform.machine(),
                'sourceBundle': str(args.app.resolve()), 'checkout': str(ROOT),
                'commands': [], 'mathChecks': [], 'nativeImages': [],
+               'relocatedReferenceSuites': [],
                'physicalMacAcceptance': 'not-established-by-this-script',
                'notarization': 'not-evaluated', 'limitations': []}
     # Keep the user's HOME unchanged, while inheriting no loader overrides,
@@ -250,6 +251,42 @@ def main():
             receipt['mathChecks'] = [{'id': name, 'request': request, 'cli': cli_results[name],
                 'mcpStructured': by_id[name]['result']['structuredContent'], 'passed': True}
                 for name, request in requests if name in ('gmp', 'mpfr', 'symengine', 'flint')]
+
+            # The new Arb quantile and exact conic/Sturm paths must run in the
+            # relocated product too. Reuse their fixed independent references;
+            # development-only Python orchestrates actual helpers and is not a
+            # dependency of those helpers or of the installed application.
+            for name, script, count in (
+                ('normal-tail', 'test_normal_tail_reference.py', 50),
+                ('factored-conic', 'test_factored_conic_reference.py', 25),
+            ):
+                result_path = args.output.resolve().parent / (name + '-RelocatedResults.json')
+                result_path.parent.mkdir(parents=True, exist_ok=True)
+                result_path.unlink(missing_ok=True)
+                check = {'name': name, 'expectedCaseCount': count,
+                         'result': str(result_path), 'passed': False}
+                receipt['relocatedReferenceSuites'].append(check)
+                try:
+                    result = run([sys.executable, ROOT / 'script' / script,
+                                  '--binary-dir', cli.parent, '--output', result_path],
+                                 work, checked=False)
+                    check['exitCode'] = result.returncode
+                    if result_path.is_file():
+                        evidence = json.loads(result_path.read_text())
+                        check.update(sha256=sha256(result_path),
+                            sourceFingerprint=evidence.get('sourceFingerprint'),
+                            binarySHA256=evidence.get('binarySHA256'),
+                            cliPassed=evidence.get('cliPassed'),
+                            mcpPassed=evidence.get('mcpPassed'),
+                            verificationIssues=evidence.get('verificationIssues'))
+                        check['passed'] = (result.returncode == 0 and evidence.get('passed') is True
+                            and evidence.get('caseCount') == count
+                            and evidence.get('cliPassed') == evidence.get('mcpPassed') == count
+                            and not evidence.get('verificationIssues'))
+                except (OSError, ValueError, subprocess.TimeoutExpired) as error:
+                    check['failure'] = type(error).__name__ + ': ' + str(error)
+            require(all(check['passed'] for check in receipt['relocatedReferenceSuites']),
+                    'A relocated normal-tail or exact-conic reference suite failed; both outcomes are retained.')
 
             observed = set()
             for command in receipt['commands']:
