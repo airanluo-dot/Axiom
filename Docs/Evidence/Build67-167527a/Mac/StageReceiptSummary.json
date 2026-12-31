@@ -1,0 +1,266 @@
+{
+  "schemaVersion": 1,
+  "sourceCommit": "167527a95b0ff98939e7d5c4b440c1e97d31e1d1",
+  "sourceFingerprint": "f2b2b3e7f0f71b0a791c0d9545622d268e8f30559d60d92a74d9730e803bf94b",
+  "environment": {
+    "system": "Darwin",
+    "machine": "arm64",
+    "platform": "macOS-27.0.1-arm64-arm-64bit-Mach-O",
+    "macos": "27.0.1",
+    "xcode": "Xcode 27.1\nBuild version 27A9275",
+    "sdk": "27.0",
+    "hw.model": "VirtualMac2,1",
+    "hw.memsize": "7516192768"
+  },
+  "complex": {
+    "ComplexHyperbolicResults.json": {
+      "nativeCases": 98,
+      "nativePassed": 98,
+      "nativeControls": 11,
+      "nativeControlsPassed": 11,
+      "interfaceCases": 94,
+      "cliPassed": 94,
+      "mcpPassed": 94,
+      "passed": true
+    },
+    "ComplexElementaryResults.json": {
+      "nativeCases": 140,
+      "nativePassed": 140,
+      "nativeControls": 11,
+      "nativeControlsPassed": 11,
+      "interfaceCases": 140,
+      "cliPassed": 140,
+      "mcpPassed": 140,
+      "passed": true
+    },
+    "ComplexArithmeticResults.json": {
+      "nativeCases": null,
+      "nativePassed": null,
+      "nativeControls": null,
+      "nativeControlsPassed": null,
+      "interfaceCases": 36,
+      "cliPassed": 36,
+      "mcpPassed": 36,
+      "passed": true
+    }
+  },
+  "recognition": {
+    "formula-recognition-bundle/Results.json": {
+      "status": "passed",
+      "originalImagesPerInterface": 6,
+      "groups": {
+        "recognitionChecks": {
+          "count": 12,
+          "passed": 12,
+          "explicitFalse": 0
+        },
+        "mathematicalChecks": {
+          "count": 20,
+          "passed": 20,
+          "explicitFalse": 0
+        },
+        "incompleteChecks": {
+          "count": 2,
+          "passed": 2,
+          "explicitFalse": 0
+        },
+        "drawingRecognitionChecks": {
+          "count": 2,
+          "passed": 2,
+          "explicitFalse": 0
+        },
+        "drawingMathematicalChecks": {
+          "count": 4,
+          "passed": 4,
+          "explicitFalse": 0
+        },
+        "sharedStrokeRecognitionChecks": {
+          "count": 2,
+          "passed": 2,
+          "explicitFalse": 0
+        },
+        "sharedStrokeMathematicalChecks": {
+          "count": 4,
+          "passed": 4,
+          "explicitFalse": 0
+        },
+        "sharedStrokeCorrectionChecks": {
+          "count": 2,
+          "passed": 2,
+          "explicitFalse": 0
+        }
+      },
+      "sharedStroke": [
+        {
+          "interface": "CLI",
+          "candidateSource": "coreml-formula-drawing",
+          "pencilKitWholeTextReturned": false,
+          "coreMLSupplementUsed": true,
+          "passed": true
+        },
+        {
+          "interface": "MCP",
+          "candidateSource": "coreml-formula-drawing",
+          "pencilKitWholeTextReturned": false,
+          "coreMLSupplementUsed": true,
+          "passed": true
+        }
+      ],
+      "referenceInputExcluded": true,
+      "correctionPreservesOriginal": true,
+      "physicalAcceptance": "not-established",
+      "handwritingAcceptance": "not-established",
+      "generalRecognitionAccuracy": "not-established"
+    },
+    "native-offline/recognition/Results.json": {
+      "status": "passed",
+      "originalImagesPerInterface": 6,
+      "groups": {
+        "recognitionChecks": {
+          "count": 12,
+          "passed": 12,
+          "explicitFalse": 0
+        },
+        "mathematicalChecks": {
+          "count": 20,
+          "passed": 20,
+          "explicitFalse": 0
+        },
+        "incompleteChecks": {
+          "count": 2,
+          "passed": 2,
+          "explicitFalse": 0
+        },
+        "drawingRecognitionChecks": {
+          "count": 2,
+          "passed": 2,
+          "explicitFalse": 0
+        },
+        "drawingMathematicalChecks": {
+          "count": 4,
+          "passed": 4,
+          "explicitFalse": 0
+        },
+        "sharedStrokeRecognitionChecks": {
+          "count": 2,
+          "passed": 2,
+          "explicitFalse": 0
+        },
+        "sharedStrokeMathematicalChecks": {
+          "count": 4,
+          "passed": 4,
+          "explicitFalse": 0
+        },
+        "sharedStrokeCorrectionChecks": {
+          "count": 2,
+          "passed": 2,
+          "explicitFalse": 0
+        }
+      },
+      "sharedStroke": [
+        {
+          "interface": "CLI",
+          "candidateSource": "coreml-formula-drawing",
+          "pencilKitWholeTextReturned": false,
+          "coreMLSupplementUsed": true,
+          "passed": true
+        },
+        {
+          "interface": "MCP",
+          "candidateSource": "coreml-formula-drawing",
+          "pencilKitWholeTextReturned": false,
+          "coreMLSupplementUsed": true,
+          "passed": true
+        }
+      ],
+      "referenceInputExcluded": true,
+      "correctionPreservesOriginal": true,
+      "physicalAcceptance": "not-established",
+      "handwritingAcceptance": "not-established",
+      "generalRecognitionAccuracy": "not-established"
+    }
+  },
+  "handwritingDiagnostics": {
+    "status": "processes-completed",
+    "commands": 11,
+    "failures": [],
+    "fullRecognitionAcceptance": "not-established"
+  },
+  "student": {
+    "passed": true,
+    "uiTestExecution": "passed",
+    "xcresultSummary": {
+      "devicesAndConfigurations": [
+        {
+          "device": {
+            "architecture": "arm64",
+            "deviceId": "117ef0336137e4ae9e973d5cee5c8be7bb3203ab",
+            "deviceName": "My Mac",
+            "modelName": "Virtual Machine",
+            "osBuildNumber": "26A434",
+            "osVersion": "27.0.1",
+            "platform": "macOS"
+          },
+          "expectedFailures": 0,
+          "failedTests": 0,
+          "passedTests": 1,
+          "skippedTests": 0,
+          "testPlanConfiguration": {
+            "configurationId": "1",
+            "configurationName": "Test Scheme Action"
+          }
+        }
+      ],
+      "environmentDescription": "AxiomStudentUITests · Built with macOS 27.0.1",
+      "expectedFailures": 0,
+      "failedTests": 0,
+      "finishTime": 1798717105.578,
+      "passedTests": 1,
+      "result": "Passed",
+      "runtimeWarnings": [],
+      "skippedTests": 0,
+      "startTime": 1798716621.268,
+      "statistics": [],
+      "testFailures": [],
+      "title": "Test - AxiomStudentUITests",
+      "topInsights": [],
+      "totalTestCount": 1
+    },
+    "expressions": [
+      "y=(x²−4)/2",
+      "y=x+2"
+    ],
+    "intersectionsBefore": [
+      "交点，横坐标 -2，纵坐标 0，已证明",
+      "交点，横坐标 4，纵坐标 6，已证明"
+    ],
+    "intersectionsAfter": [
+      "交点，横坐标 -2，纵坐标 0，已证明",
+      "交点，横坐标 4，纵坐标 6，已证明"
+    ],
+    "canvasPNGHashesEqual": true,
+    "savedDocumentSHA256": "6e75dfd915c98293ac6f8386d33151929a2d65115842da2ed2b01318301d1f37",
+    "reopenedDocumentSHA256": "6e75dfd915c98293ac6f8386d33151929a2d65115842da2ed2b01318301d1f37",
+    "readbackPassed": true,
+    "readbackMutationOperations": [],
+    "readbackBefore": "6e75dfd915c98293ac6f8386d33151929a2d65115842da2ed2b01318301d1f37",
+    "readbackAfter": "6e75dfd915c98293ac6f8386d33151929a2d65115842da2ed2b01318301d1f37",
+    "crossProtocolResultsEqual": true,
+    "pointCrossProtocolResultsEqual": true,
+    "autosaveCrossProtocolResultsEqual": true,
+    "autosaveReceiptHashVerified": true,
+    "physicalMacAcceptance": "pending",
+    "fullVisualReview": "pending"
+  },
+  "distribution": {
+    "passed": true,
+    "architecture": "arm64",
+    "signature": "ad-hoc",
+    "notarized": false,
+    "inspectionManifestHashVerified": true,
+    "inspectionChecksumsHashVerified": true,
+    "allAppTreesEqual": true,
+    "physicalMacAcceptance": "pending"
+  },
+  "scope": "Independent inspection of source-identified receipt members from the repository Mac evidence repack; no product execution and no physical Mac or release acceptance."
+}

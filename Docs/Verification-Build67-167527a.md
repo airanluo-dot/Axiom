@@ -38,7 +38,7 @@ XML 给出 1,410 项 XCTest 中 8 个方法失败，135 项 Swift Testing 均通
 
 [完整 Mac 原日志](Evidence/Build67-167527a/Mac/Job.log) 为 2,108,995 UTF-8 bytes，SHA256 为 `80bf8f57af28af51fe3a22c894971965fb40bc98361547072a17366a58fd6a33`。Git blob 为 `98041524e1f323d3dca13f7d9be2daa16f5ad7ca`。[最终 job/step API](Evidence/Build67-167527a/Jobs.final.json) 中唯一失败步骤为 22「Mathematical and document correctness」。
 
-完整日志明确包含 **8 个失败 Test Case、110 条断言失败**。这两个数字分别指测试方法与断言，不能互换。原生 XML 尚未取得，不能用日志进度 1410 或各 test-product 的 Swift Testing 输出推断最终总数、通过数或跳过数。
+完整日志明确包含 **8 个失败 Test Case、110 条断言失败**。这两个数字分别指测试方法与断言，不能互换。随后已从仓库保存的 Mac 证据集合独立读取两份原 XML：XCTest 为 1410 个唯一方法、8 个 failure 元素、0 error/skip；Swift Testing 为 135 个唯一方法、0 failure/error/skip，与所有 suite header 一致。原 XML 的 failure 元素只有通用 message，110 条断言来自原始日志。详见 [Mac 原件核验补充](Verification-Build67-167527a-Mac.md)。
 
 | 失败范围 | 失败方法 | 断言失败 |
 | --- | ---: | ---: |
@@ -54,12 +54,12 @@ XML 给出 1,410 项 XCTest 中 8 个方法失败，135 项 Swift Testing 均通
 
 - 调试应用构建/启动、ARM64 分发构建、只读挂载 DMG 并检查实际 ZIP/app/helpers 的步骤结论均为 success。
 - 隔离原生笔转换/栅格化步骤为 success；原日志明确记录栅格方向测试通过。识别负向控制中预期的 missing-file/model 失败诊断不能另算为进程崩溃或验收失败。
-- 64 个真实 CLI/MCP 参考脚本在 Mac 原日志中全部 exit 0，名称及顺序与本次注册一致，包括三个复数参考脚本。逐项原始数学回执未从 Mac ZIP 取出，不能套用旧 run 的案例数量。
+- 64 个真实 CLI/MCP 参考脚本在 Mac 原日志和现已读取的聚合 JSON 中全部 exit 0，名称及顺序与本次注册一致。逐项复数回执确认双曲函数原生 98/98（另有 11/11 控制）、CLI/MCP 各 94/94；初等函数原生与两个接口各 140/140（原生另有 11/11 控制）；四则运算两个接口各 36/36。没有套用旧 run 的案例数量。
 - 原生 PNG/PDF 双向交换在日志中报告 12/12，sourceCommit 明确为本次 merge，nativeRenderingExecuted=true。
 - 移动后辅助程序检查通过；校准后的断网 relocation 与 formula recognition 运行均报告 passed=true、networkPolicyCalibrated=true、commandExecuted=true。
-- 打包公式识别步骤报告 passed；具体候选/数学检查原件仍待读取，不能据此扩展成通用 OCR 或手写验收。
+- 打包公式识别和校准断网识别的原回执均已读取：6 个图像样本经两个接口共 12/12 识别检查、20/20 数学检查；1 份原始笔画经两个接口共 2/2 drawing 识别及 4/4 数学检查。默认共享笔画路径也有 2/2 识别、4/4 数学和 2/2 显式程序化纠错检查。共享路径候选来源为 coreml-formula-drawing；PencilKitWholeTextReturned=false、CoreMLSupplementUsed=true。不是 12 张图片，也不构成手写或通用 OCR 整体验收。
 - 手写隔离诊断记录 11 个命令完成、failures=[]，同时明确写出 `fullRecognitionAcceptance: not-established`。
-- 原始学生输入、保存、重开及只读 CLI/MCP 的原生 UI 步骤报告 passed=true、uiTestExecution=passed、verificationIssues=[]。这证明该步骤报告成功；本次核验尚未取得原 UI 回执、附件及 xcresult，不能将其扩展为完整 UI/实机验收。
+- 原始学生输入、保存、重开及只读 CLI/MCP 的原 UI/读回回执现已读取并核对源码身份：1 个 XCUITest 通过；两条表达式、交点 (-2,0)/(4,6)、保存重开后的文档 SHA 和画布 PNG SHA 一致。只读回执的 documentMutationOperations=[]、跨接口结果相等。环境为 VirtualMac2,1，physicalMacAcceptance 与 fullVisualReview 仍 pending；原生自动化通过不等于真实实机验收。
 - 被跳过的步骤仅是两个依赖/公式源缓存保存步骤；该信息不等同于 XML 的测试 skipped 统计。
 
 ## 原产物身份与读取方式
@@ -77,8 +77,10 @@ Linux 的 [仓库原 ZIP](https://github.com/airanluo-dot/Axiom/blob/6f5ea70c63a
 
 只读解压使用官方 [pako 2.1.0 固定提交](https://github.com/nodeca/pako/tree/3c06216518c259b569a5168dee867e6dabbe5160) 的未修改 `inflateRaw` 与 CRC32；SHA256 使用官方 [js-sha256 0.11.0 固定提交](https://github.com/emn178/js-sha256/tree/dbb7a10027ee30304116a9ff8d8b810e0d1e6c7f)。固定源文件、Git blob、源码 SHA256、许可证及实际控制结果保存在 [EvidenceReadback.json](Evidence/Build67-167527a/EvidenceReadback.json)。这些库只用于本次内存读证据，没有引入产品依赖、网络运行时或自制 DEFLATE 实现。
 
-此前仅一次 [Ubuntu 只读运输运行 52958162708](https://github.com/airanluo-dot/Axiom/actions/runs/52958162708) 的实际结论为 cancelled，没有产物；日志工具返回 Transport closed，取消原因未知。详见 [ReaderOutcome.json](Evidence/Build67-167527a/ReaderOutcome.json)。它没有完成原件运输，之后没有再启动 reader、产品测试或 Mac。Mac 三份 ZIP 当前没有可读的仓库原件，因此本页明确保留 XML、逐项 JSON 与 UI 附件缺口。
+此前仅一次 [Ubuntu 只读运输运行 52958162708](https://github.com/airanluo-dot/Axiom/actions/runs/52958162708) 的实际结论为 cancelled，没有产物；日志工具返回 Transport closed，取消原因未知。详见 [ReaderOutcome.json](Evidence/Build67-167527a/ReaderOutcome.json)。它没有完成原件运输，之后没有再启动 reader、产品测试或 Mac。随后发现仓库已保存 [Cloud-Native-167527a.zip](https://github.com/airanluo-dot/Axiom/blob/8342ae7196e85473b8ede6614d98e3c2328395ce/Docs/Evidence/Cloud-Native-167527a.zip)。该集合为 15,440,700 bytes、SHA256 c8663f4de9f671e3fa7da1b4da685173046203aa6101fb8543935daa5d13e4ad，含 505 个成员，和原 GitHub native artifact 的 20,089,599 bytes 不同。使用同一固定 pako 路径，按官方文件工具支持的 base64 行范围读取并核验所选原 XML/日志/JSON 的长度、CRC32、SHA256 与源码身份；不将重打包集合冒充原 artifact 的同字节下载。完整 xcresult 及所有图像/PDF 二进制未在本次读证据中重新解析。
 
 ## 接续边界
 
 后续云端 `829ca2c6d487a34510810de74d649a7f116d7e5d` 已改变列举契约：先按解析后的目录验证作用域，再以用户选择的目录名返回条目；`DirectoryListingRoot` 同时服务文档与目录列举。该产品更改及新增别名控制应保留，不能以旧的 realpath fixture 方案覆盖。本页只保存 Build 67 原失败，不声称新契约已通过 Darwin。
+
+本次保留原始失败和相应核验材料。[独立 Mac 复核](Verification-Build67-167527a-Mac.md)记录相同来源的文件摘要。发布要求请以[当前试用标准](ReleaseValidation.md)为准。

@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites>
+    <testsuite name="TestResults" errors="0" tests="0" failures="0" skipped="0" time="0.000509916"/>
+    <testsuite name="TestResults" errors="0" tests="54" failures="0" skipped="0" time="56.746707375">
+        <testcase classname="AxiomRecognitionTests" name="recognitionConfigurationAndRecoveryHistoryStayMachineReadableAndBackwardCompatible()" time="3.768191167"/>
+        <testcase classname="AxiomRecognitionTests" name="nativeHandwritingRasterizationRetainsSourceCoordinateOrientation()" time="5.115988292"/>
+        <testcase classname="AxiomRecognitionTests" name="olderAccurateModelsCannotPretendToAutoDetectOrMixIncompatibleLanguages()" time="3.76824125"/>
+        <testcase classname="AxiomRecognitionTests" name="nativeTwoDimensionalFixtureRetainsUnverifiedLayoutEvidence()" time="6.831934084"/>
+        <testcase classname="AxiomRecognitionTests" name="nativeFormulaBackendRunsOriginalSixImagesAndPreservesReviewBoundaries()" time="56.745000915999995"/>
+        <testcase classname="AxiomRecognitionTests" name="nativeFormulaDrawingUsesArchivedStrokesAndKeepsRawModelEvidence()" time="22.159334541"/>
+        <testcase classname="AxiomRecognitionTests" name="archivedPencilKitNilAndFormulaObservationKeepDistinctProvenance()" time="3.767409625"/>
+        <testcase classname="AxiomRecognitionTests" name="invalidImageIsRejectedBeforeRecognition()" time="3.769026042"/>
+        <testcase classname="AxiomRecognitionTests" name="recognitionRetriesPreserveBothFailuresAndSeparateCapabilitiesFromAssignments()" time="3.768146125"/>
+        <testcase classname="AxiomRecognitionTests" name="alreadyCancelledImageRequestDoesNotDecodeOrStartRecognition()" time="3.769720625"/>
+        <testcase classname="AxiomRecognitionTests" name="malformedDrawingCannotReachTheRecognizer()" time="3.767424459"/>
+        <testcase classname="AxiomRecognitionTests" name="fastRecoveryKeepsExplicitLanguagePriorityAndScripts()" time="3.767379125"/>
+        <testcase classname="AxiomRecognitionTests" name="formulaDrawingPreservesLegacyRecognitionResultsAndRejectsInvalidInput()" time="3.767213042"/>
+        <testcase classname="AxiomRecognitionTests" name="recognitionRecoveryUsesAtMostTwoActuallySupportedEarlierRevisions()" time="3.7681895"/>
+        <testcase classname="AxiomRecognitionTests" name="intersectingPenStrokesFormOneGroupWithoutLosingOriginalIDs()" time="3.767295292"/>
+        <testcase classname="AxiomRecognitionTests" name="layoutProvenanceRejectsInventedTextRangesAndInvalidCoordinates()" time="3.767394916"/>
+        <testcase classname="AxiomRecognitionTests" name="recognitionResultDoesNotInventConfidence()" time="3.767172792"/>
+        <testcase classname="AxiomRecognitionTests" name="drawingProposalDeclinesUnrelatedInkInconsistentPixelsAndPartialOutput()" time="3.768170959"/>
+        <testcase classname="AxiomRecognitionTests" name="usableNativeMathematicsDoesNotInvokeSupplementaryModel()" time="3.766691792"/>
+        <testcase classname="AxiomRecognitionTests" name="formulaSupplementPropagatesCancellationBeforeAndDuringInference()" time="3.768817625"/>
+        <testcase classname="AxiomRecognitionTests" name="piecewiseProposalsRequireARecognizedBraceAndActualConditions()" time="3.767394375"/>
+        <testcase classname="AxiomRecognitionTests" name="fractionProposalRequiresAnObservedRuleAndBothRows()" time="3.767253375"/>
+        <testcase classname="AxiomRecognitionTests" name="formulaSupplementRetainsRealErrorIdentityAndDoesNotInventOutput()" time="3.768194"/>
+        <testcase classname="AxiomRecognitionTests" name="formulaExtensionDoesNotChangeLegacyTextOCRJSON()" time="3.767038458"/>
+        <testcase classname="AxiomRecognitionTests" name="handwritingCandidatePreservesSourceForTheAdoptingFunctionContext()" time="3.767693"/>
+        <testcase classname="AxiomRecognitionTests" name="malformedLaTeXAndMismatchedDrawingCannotBecomeHandwritingCandidates()" time="3.767455792"/>
+        <testcase classname="AxiomRecognitionTests" name="subsetTranscriptsKeepWholeGroupBoundsAndExactUTF16Ranges()" time="3.767462042"/>
+        <testcase classname="AxiomRecognitionTests" name="nativeFormulaResourcesRejectActualSameSizeCorruption()" time="3.7681015"/>
+        <testcase classname="AxiomRecognitionTests" name="formulaRegionSeparatorsAreNeverImplicitMultiplication()" time="3.767536333"/>
+        <testcase classname="AxiomRecognitionTests" name="onlyOneCompleteFractionEnvelopeCanDescribeStackedInk()" time="3.768106584"/>
+        <testcase classname="AxiomRecognitionTests" name="nativeHandwrittenFractionRetainsRealStrokeEvidenceThroughExplicitCorrection()" time="16.712111209"/>
+        <testcase classname="AxiomRecognitionTests" name="cancelledStrokeFormulaRequestCannotStartASecondRecognizer()" time="3.769402667"/>
+        <testcase classname="AxiomRecognitionTests" name="missingStrokeGeometryAndReusedGroupsCannotSupplyLayoutEvidence()" time="3.768117458"/>
+        <testcase classname="AxiomRecognitionTests" name="scriptsRetainTheCompleteAdjacentIdentifierAndDoNotPromoteBaselineDigits()" time="3.768171875"/>
+        <testcase classname="AxiomRecognitionTests" name="recognitionRecoveryPreservesExplicitLanguageScriptsAndPriority()" time="3.767649792"/>
+        <testcase classname="AxiomRecognitionTests" name="portableStrokeSourcePreservesSamplesAndUsesUnixDates()" time="3.766976167"/>
+        <testcase classname="AxiomRecognitionTests" name="incompleteOrSeparatedFormulaOutputRemainsRawWithoutAMathCandidate()" time="3.768252"/>
+        <testcase classname="AxiomRecognitionTests" name="optionalLayoutFieldsPreserveLegacyRecognitionJSON()" time="3.768183167"/>
+        <testcase classname="AxiomRecognitionTests" name="matricesNeedObservedBracketsAndRectangularAlignedCells()" time="3.767368666"/>
+        <testcase classname="AxiomRecognitionTests" name="strokeGroupingUsesInkPathsRatherThanOverlappingCharacterRectangles()" time="3.767990709"/>
+        <testcase classname="AxiomRecognitionTests" name="formulaDecoderBoundsDoNotPretendTruncationIsAnEndToken()" time="3.767282375"/>
+        <testcase classname="AxiomRecognitionTests" name="fastRecoveryUsesOnlySupportedRuntimeDefaultsWhenHintsAreAbsent()" time="3.767963167"/>
+        <testcase classname="AxiomRecognitionTests" name="nativeImageRecognitionPreservesItsActualTextAndCharacterProvenance()" time="6.832207124999999"/>
+        <testcase classname="AxiomRecognitionTests" name="strokeLayoutRetainsUnqueriedAndUnrecognizedGroupsWithoutMakingUpGlyphs()" time="3.767114583"/>
+        <testcase classname="AxiomRecognitionTests" name="nativeFormulaResourcePackRetainsHashesAcrossPrivateTmpAlias()" time="3.7687925"/>
+        <testcase classname="AxiomRecognitionTests" name="recognitionKeepsCompletionErrorsAndActualAPIQualityAcrossRecovery()" time="3.768259833"/>
+        <testcase classname="AxiomRecognitionTests" name="nativeRecognitionFailureRetainsStageAndUnderlyingErrorIdentity()" time="3.767475208"/>
+        <testcase classname="AxiomRecognitionTests" name="alreadyCancelledStrokeRequestDoesNotStartRecognition()" time="3.769430625"/>
+        <testcase classname="AxiomRecognitionTests" name="radicalExtentRemainsExplicitlyAmbiguous()" time="3.767320083"/>
+        <testcase classname="AxiomRecognitionTests" name="formulaByteDecodingPreservesCharactersAcrossTokenBoundaries()" time="3.767387625"/>
+        <testcase classname="AxiomRecognitionTests" name="cancelledStrokeGroupingCannotStartAQuadraticGeometryPass()" time="3.769321583"/>
+        <testcase classname="AxiomRecognitionTests" name="archivedNativeFormulaSupplementKeepsPencilKitNilAndRealModelProvenance()" time="3.767613792"/>
+        <testcase classname="AxiomRecognitionTests" name="nativeFormulaPreprocessingExplicitlyRejectsUnverifiedPhotoOrientations()" time="3.767871"/>
+        <testcase classname="AxiomRecognitionTests" name="nativeMissingFormulaModelPreservesCorrectablePencilKitEvidence()" time="16.711844584"/>
+    </testsuite>
+    <testsuite name="TestResults" errors="0" tests="0" failures="0" skipped="0" time="0.000532792"/>
+    <testsuite name="TestResults" errors="0" tests="0" failures="0" skipped="0" time="0.000383667"/>
+    <testsuite name="TestResults" errors="0" tests="0" failures="0" skipped="0" time="0.000646459"/>
+    <testsuite name="TestResults" errors="0" tests="0" failures="0" skipped="0" time="0.000339833"/>
+    <testsuite name="TestResults" errors="0" tests="1" failures="0" skipped="0" time="0.00544025">
+        <testcase classname="AxiomDocumentTests" name="mathNoteTokensRoundtripUnicodeEscapesAndUnfinishedInput()" time="0.004992166"/>
+    </testsuite>
+    <testsuite name="TestResults" errors="0" tests="0" failures="0" skipped="0" time="0.000388"/>
+    <testsuite name="TestResults" errors="0" tests="80" failures="0" skipped="0" time="2.545874917">
+        <testcase classname="AxiomAppTests" name="statisticalFormPreservesMixedSamplesAndKnownPopulationDeviations()" time="0.208817833"/>
+        <testcase classname="AxiomAppTests" name="animationUndoRefreshKeepsEarlierEditsAndOneFinalRedo()" time="1.219502959"/>
+        <testcase classname="AxiomAppTests" name="sceneCameraAdjustsInertiaWithoutChangingTheDocumentPoseOrDisablingControls()" time="0.539857875"/>
+        <testcase classname="AxiomAppTests" name="nativeXMLOnlyNamespacedMathMLReachesTheSharedImporter()" time="0.933407958"/>
+        <testcase classname="AxiomAppTests" name="nativeCalculusEndpointsKeepInfinityDistinctFromFiniteDocumentExpressions()" time="0.208408458"/>
+        <testcase classname="AxiomAppTests" name="nativeCoordinateDefinitionSwitchOnlyTargetsValidCoordinateAssignments()" time="0.208167791"/>
+        <testcase classname="AxiomAppTests" name="nativeRecognitionLanguageControlsKeepAutomaticAndExplicitScriptsDistinct()" time="0.20853625"/>
+        <testcase classname="AxiomAppTests" name="plotOpacityIsAppliedOnceAndColorClippingKeepsTheOriginalGradient()" time="0.207736333"/>
+        <testcase classname="AxiomAppTests" name="nativeSVGImageDecoderPreservesTheOriginalAssetColorsAndOrientation()" time="0.860228416"/>
+        <testcase classname="AxiomAppTests" name="nativeStructureAccessibilitySuspendsActionsDuringIMEAndKeepsOneCommit()" time="0.925576208"/>
+        <testcase classname="AxiomAppTests" name="nativeStructureSelectionExposesWholeScopeWithoutInventingTextRanges()" time="0.988002208"/>
+        <testcase classname="AxiomAppTests" name="noteAttachmentCopyRetainsEditableSourceAndUTF16Selection()" time="0.993211458"/>
+        <testcase classname="AxiomAppTests" name="nativeBoundarySelectionReplacesAnEntireFractionAfterIMECommit()" time="1.006596917"/>
+        <testcase classname="AxiomAppTests" name="formulaReviewPreservesExistingTextAndStrokeCandidates()" time="0.2067695"/>
+        <testcase classname="AxiomAppTests" name="selectionRejectsDetachedCandidateAndKeepsTheSameArchivedInkOnCorrection()" time="0.208625042"/>
+        <testcase classname="AxiomAppTests" name="regionColorUsesFiniteInteriorCentersForVeryLargeCoordinates()" time="0.20827375"/>
+        <testcase classname="AxiomAppTests" name="toneSignalStartsSilentAndRemainsContinuousAcrossBufferSizes()" time="0.326561208"/>
+        <testcase classname="AxiomAppTests" name="nativeCameraRejectsInvalidPoseWithoutReplacingTheView()" time="0.942354959"/>
+        <testcase classname="AxiomAppTests" name="nativeArrowCommandsRespectUnicodeSelectionsAndIME()" time="1.153078375"/>
+        <testcase classname="AxiomAppTests" name="nativeFormulaUndoPreservesEarlierEditsAndRealDeletion()" time="1.191861042"/>
+        <testcase classname="AxiomAppTests" name="nativeCameraExternalEditAndRejectedSampleCannotReplayOldInertia()" time="2.267418833"/>
+        <testcase classname="AxiomAppTests" name="pairedStatisticsUseOriginalObservationsAndIgnoreInactiveSummaries()" time="0.207199125"/>
+        <testcase classname="AxiomAppTests" name="offlineGuidePreservesMathCommandsAndMarkdownTables()" time="0.208064875"/>
+        <testcase classname="AxiomAppTests" name="nativeCoordinateRoleFlagPublishesExactValueWithoutRewritingTheEquation()" time="0.208286375"/>
+        <testcase classname="AxiomAppTests" name="nativeSameTextStillReplacesTheSelectedStructureAndDeletionIsUndoable()" time="0.882188583"/>
+        <testcase classname="AxiomAppTests" name="projectedScreenCroppingUsesPerspectiveCorrectAttributesAndBoundedTriangles()" time="0.208082792"/>
+        <testcase classname="AxiomAppTests" name="nativeMarkedTextDoesNotPublishPartialCJKInput()" time="1.009798417"/>
+        <testcase classname="AxiomAppTests" name="offlineGuideReadsAllPublishedChaptersAndVerbatimJSON()" time="0.208782375"/>
+        <testcase classname="AxiomAppTests" name="nativeMathMLPasteUsesTheSelectedRangeAndOneUndoTransaction()" time="1.841536333"/>
+        <testcase classname="AxiomAppTests" name="capturedHandwritingPreservesUnmeasuredStylusValues()" time="0.946364833"/>
+        <testcase classname="AxiomAppTests" name="nativeFormulaFractionHasSeparatedNumeratorBarAndDenominator()" time="0.972846042"/>
+        <testcase classname="AxiomAppTests" name="nativeStructuralCommandsRunBeforeStorageTransactions()" time="0.935218459"/>
+        <testcase classname="AxiomAppTests" name="nativeIMECommitProducesOneRealUndoAndRedoTransaction()" time="2.437314833"/>
+        <testcase classname="AxiomAppTests" name="nativeStructureAccessibilityRejectsChangedAndDetachedSelections()" time="1.845088792"/>
+        <testcase classname="AxiomAppTests" name="curveAlongTheViewingRayShowsItsNearestVisibleColor()" time="0.207703833"/>
+        <testcase classname="AxiomAppTests" name="enormousFinitePlotEdgesAreClippedWithoutChangingTheirGeometryOrJoiningGaps()" time="0.208538583"/>
+        <testcase classname="AxiomAppTests" name="plotColorEvaluationUsesMathematicalCoordinatesBeforeSceneNormalization()" time="0.208974042"/>
+        <testcase classname="AxiomAppTests" name="nativeFormulaDrawingIntentUsesSharedBudgetValidation()" time="2.543103125"/>
+        <testcase classname="AxiomAppTests" name="metalCoordinateNormalizationPreservesGeometryAcrossLargeRanges()" time="0.208239333"/>
+        <testcase classname="AxiomAppTests" name="slopeInferenceFormRetainsPairedCoordinatesAndNullSlope()" time="0.208482417"/>
+        <testcase classname="AxiomAppTests" name="systemODEParametersAreNeverOverwrittenByTheScalarEditorDraft()" time="0.208047042"/>
+        <testcase classname="AxiomAppTests" name="insertingFormulaStructuresRetainsTheExistingOperand()" time="0.208108542"/>
+        <testcase classname="AxiomAppTests" name="formulaNavigationFollowsFractionPowerAndMatrixGeometry()" time="0.208177959"/>
+        <testcase classname="AxiomAppTests" name="completeWorkspaceImportsCannotLoseDefinitionsThroughContentInsertion()" time="0.208263"/>
+        <testcase classname="AxiomAppTests" name="nativeCameraPoseDoesNotResampleMathematicsButBoundsAndDataDo()" time="0.208354667"/>
+        <testcase classname="AxiomAppTests" name="toneSignalFadesWithoutHoldingADirectCurrentOffsetAndReportsSilence()" time="1.137889833"/>
+        <testcase classname="AxiomAppTests" name="sourceTextRetainsCaretAcrossRepaintDuringTypingAndAppliesActualRevisions()" time="1.168445166"/>
+        <testcase classname="AxiomAppTests" name="nativeFormulaRenderingSurvivesSwiftUIImageRendererForNotes()" time="2.433170083"/>
+        <testcase classname="AxiomAppTests" name="nativeMatrixShortcutTabUsesCommittedTextAndLeavesIdentifiersAlone()" time="0.975960584"/>
+        <testcase classname="AxiomAppTests" name="native3DHitIdentityRetainsNestedPathsAcrossGeometryChildren()" time="1.169213334"/>
+        <testcase classname="AxiomAppTests" name="nativeGraphAnalysisIntentReadsAnActualAxiomDocument()" time="2.54357875"/>
+        <testcase classname="AxiomAppTests" name="acuteCurveTurnsHaveBoundedJoinsAndInvalidWidthsFailExplicitly()" time="0.208152"/>
+        <testcase classname="AxiomAppTests" name="probabilityFormDistinguishesExactSupportFromRoundedMass()" time="0.20788275"/>
+        <testcase classname="AxiomAppTests" name="replacingTablePreservesOnlyAnUnambiguousNamedChartColumn()" time="0.20849475"/>
+        <testcase classname="AxiomAppTests" name="nativeFormulaTypesetterUsesFunctionIdentityWithAnUnchangedAST()" time="2.136334542"/>
+        <testcase classname="AxiomAppTests" name="nativeFormulaTypesetterLoadsBundledFontAndDrawsStructuredFormulas()" time="2.266760125"/>
+        <testcase classname="AxiomAppTests" name="nativeTemplateShortcutOnlyTargetsTheActiveFormulaField()" time="0.72647725"/>
+        <testcase classname="AxiomAppTests" name="nativeCameraGestureKeepsOneTransactionAndUsesActualAutosaveRevision()" time="1.169119041"/>
+        <testcase classname="AxiomAppTests" name="plotColorListsKeepEmptySegmentsIsolatedPointsAndPolygonOrder()" time="0.207409875"/>
+        <testcase classname="AxiomAppTests" name="spaceCurveWidthRemainsInDisplayPointsAcrossRotationZoomAndWindowSizes()" time="0.207691042"/>
+        <testcase classname="AxiomAppTests" name="formulaPresentationPreservesTupleAndArithmeticMeaning()" time="0.208236584"/>
+        <testcase classname="AxiomAppTests" name="nativeIntentDocumentTypeConformsToFrameworkJSONFilter()" time="0.269837458"/>
+        <testcase classname="AxiomAppTests" name="nativeCameraReadsControllerCreatedPointOfViewAndActualFOV()" time="0.897230167"/>
+        <testcase classname="AxiomAppTests" name="nativeHelpLoadsTheInstalledLibraryAndBothActualWorkspaces()" time="1.2197965"/>
+        <testcase classname="AxiomAppTests" name="nativeCameraRoundtripPreservesRollProjectionOpticsAndIndependentTarget()" time="2.438379958"/>
+        <testcase classname="AxiomAppTests" name="groupedSubscriptPresentationNeverTurnsAnInvalidSlotIntoAddition()" time="0.208013291"/>
+        <testcase classname="AxiomAppTests" name="ribbonTrianglesDoNotBridgeCurveBreaksAndIsolatedPointsRemainVisible()" time="0.207114542"/>
+        <testcase classname="AxiomAppTests" name="deletingTableColumnsCannotSilentlyRetargetTheSavedChart()" time="0.208149417"/>
+        <testcase classname="AxiomAppTests" name="nativeXMLPasteKeepsStrictMathMLValidationAndPlainTextPriority()" time="1.19681525"/>
+        <testcase classname="AxiomAppTests" name="nativeStructureAccessibilityActionsCopyDeleteAndUndoTheSameTarget()" time="2.502709209"/>
+        <testcase classname="AxiomAppTests" name="inactiveFieldRepaintsCannotMoveTheFormulaInsertionPoint()" time="0.940204334"/>
+        <testcase classname="AxiomAppTests" name="plotTracePublishesCoordinatesAndReplacesActionsWithTheLatestDocument()" time="0.894724792"/>
+        <testcase classname="AxiomAppTests" name="nativeFormulaDrawingIntentPreservesStrokeValidationBeforeModelAccess()" time="2.542965417"/>
+        <testcase classname="AxiomAppTests" name="formulaReviewNeverSeedsIncompleteOrMultipleRegionOutput()" time="0.208159333"/>
+        <testcase classname="AxiomAppTests" name="spaceCurveNearPlaneClippingRejectsBehindCameraAndPreservesLinearColorAlpha()" time="0.207690416"/>
+        <testcase classname="AxiomAppTests" name="summaryCountsCannotAcquireAnIntegerByBinary64Rounding()" time="0.208289417"/>
+        <testcase classname="AxiomAppTests" name="probabilityFormRetainsEverySeedBitAndDocumentContext()" time="0.208214417"/>
+        <testcase classname="AxiomAppTests" name="nativeFormulaColorsAndInlineStyleArePreserved()" time="1.002107792"/>
+        <testcase classname="AxiomAppTests" name="documentCardRendersOpaqueAtBothScalesWithReducedTransparency()" time="1.837370958"/>
+        <testcase classname="AxiomAppTests" name="toneSignalRefusesUnrepresentableNonzeroOutputAndRetainsPriorControls()" time="2.124583875"/>
+    </testsuite>
+</testsuites>

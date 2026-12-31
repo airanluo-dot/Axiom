@@ -1,0 +1,205 @@
+{
+  "schemaVersion": 1,
+  "startedAtUTC": "2026-12-31T11:18:23.614364+00:00",
+  "system": "Darwin",
+  "architecture": "arm64",
+  "testArguments": [
+    "--parallel",
+    "--xunit-output",
+    "artifacts/native-tests.xml"
+  ],
+  "commands": [
+    {
+      "argv": [
+        "git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "exitCode": 0,
+      "stdout": "167527a95b0ff98939e7d5c4b440c1e97d31e1d1\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/opt/homebrew/opt/python@3.15/bin/python3.15",
+        "/Users/runner/work/Axiom/Axiom/script/version.py"
+      ],
+      "exitCode": 0,
+      "stdout": "{\"major\": 0, \"minor\": 1, \"patch\": 0, \"prerelease\": [\"beta\", \"1\"], \"build\": 67, \"product\": \"Axiom\", \"marketing\": \"0.1.0\", \"semver\": \"0.1.0-beta.1\", \"tag\": \"v0.1.0-beta.1\", \"title\": \"Axiom 0.1.0 Beta 1\", \"channel\": \"beta\"}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/xcrun",
+        "--sdk",
+        "macosx",
+        "--find",
+        "clang"
+      ],
+      "exitCode": 0,
+      "stdout": "/Applications/Xcode_27.1.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/xcrun",
+        "--sdk",
+        "macosx",
+        "--show-sdk-path"
+      ],
+      "exitCode": 0,
+      "stdout": "/Applications/Xcode_27.1.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/xcrun",
+        "--sdk",
+        "macosx",
+        "--show-sdk-version"
+      ],
+      "exitCode": 0,
+      "stdout": "27.0\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/Applications/Xcode_27.1.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang",
+        "--version"
+      ],
+      "exitCode": 0,
+      "stdout": "Apple clang version 21.0.0 (clang-2100.3.34.2)\nTarget: arm64-apple-darwin27.0.0\nThread model: posix\nInstalledDir: /Applications/Xcode_27.1.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/Applications/Xcode_27.1.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang",
+        "-std=c11",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-arch",
+        "arm64",
+        "-isysroot",
+        "/Applications/Xcode_27.1.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk",
+        "-mmacosx-version-min=27.0",
+        "-framework",
+        "CoreFoundation",
+        "-Xlinker",
+        "-sectcreate",
+        "-Xlinker",
+        "__TEXT",
+        "-Xlinker",
+        "__info_plist",
+        "-Xlinker",
+        "/Users/runner/work/Axiom/Axiom/Config/Generated-NativeTestHost-Info.plist",
+        "/Users/runner/work/Axiom/Axiom/script/NativeTestHost.c",
+        "-o",
+        "/Users/runner/work/Axiom/Axiom/.build/NativeTestHost/bin/swiftpm-testing-helper"
+      ],
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/Users/runner/work/Axiom/Axiom/.build/NativeTestHost/bin/swiftpm-testing-helper",
+        "--identity"
+      ],
+      "exitCode": 0,
+      "stdout": "{\"bundleIdentifier\":\"io.github.airanluo-dot.Axiom.native-test-host\",\"processID\":37205}\n",
+      "stderr": ""
+    }
+  ],
+  "status": "failed",
+  "purpose": "Identified development host for the unchanged native Swift Testing bundles",
+  "productDependency": false,
+  "sourceCommit": "167527a95b0ff98939e7d5c4b440c1e97d31e1d1",
+  "sdk": {
+    "name": "macosx",
+    "path": "/Applications/Xcode_27.1.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk",
+    "version": "27.0"
+  },
+  "compilerVersion": "Apple clang version 21.0.0 (clang-2100.3.34.2)\nTarget: arm64-apple-darwin27.0.0\nThread model: posix\nInstalledDir: /Applications/Xcode_27.1.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin\n",
+  "host": {
+    "path": "/Users/runner/work/Axiom/Axiom/.build/NativeTestHost/bin/swiftpm-testing-helper",
+    "sha256": "9fd496314172a333b8dc0b50096de10e6300ac8131d234a21f137330cd8d4b08",
+    "sourceSHA256": "2587d20a361370d04057f7dbb67d079a60ac6b4218d0c7a5c3f53d54b47c579c",
+    "infoSHA256": "9c2b7e6f47efa3942aedf7556eef089ad424da673a28385190b8ec6c2e0fbcac",
+    "identity": {
+      "bundleIdentifier": "io.github.airanluo-dot.Axiom.native-test-host",
+      "processID": 37205
+    },
+    "toolset": "/Users/runner/work/Axiom/Axiom/.build/NativeTestHost/toolset.json",
+    "toolsetSHA256": "d62f973adaf029e6433e104381402b759aadbf11cdf74d6332a4d580c71665c0"
+  },
+  "testCommand": [
+    "swift",
+    "test",
+    "--toolset",
+    "/Users/runner/work/Axiom/Axiom/.build/NativeTestHost/toolset.json",
+    "--parallel",
+    "--xunit-output",
+    "artifacts/native-tests.xml"
+  ],
+  "swiftTestExitCode": 1,
+  "hostedProcesses": [
+    {
+      "schemaVersion": 1,
+      "bundleIdentifier": "io.github.airanluo-dot.Axiom.native-test-host",
+      "processID": 47416,
+      "testEntryPointLoaded": true
+    },
+    {
+      "schemaVersion": 1,
+      "bundleIdentifier": "io.github.airanluo-dot.Axiom.native-test-host",
+      "processID": 47417,
+      "testEntryPointLoaded": true
+    },
+    {
+      "schemaVersion": 1,
+      "bundleIdentifier": "io.github.airanluo-dot.Axiom.native-test-host",
+      "processID": 49845,
+      "testEntryPointLoaded": true
+    },
+    {
+      "schemaVersion": 1,
+      "bundleIdentifier": "io.github.airanluo-dot.Axiom.native-test-host",
+      "processID": 49847,
+      "testEntryPointLoaded": true
+    },
+    {
+      "schemaVersion": 1,
+      "bundleIdentifier": "io.github.airanluo-dot.Axiom.native-test-host",
+      "processID": 49849,
+      "testEntryPointLoaded": true
+    },
+    {
+      "schemaVersion": 1,
+      "bundleIdentifier": "io.github.airanluo-dot.Axiom.native-test-host",
+      "processID": 49850,
+      "testEntryPointLoaded": true
+    },
+    {
+      "schemaVersion": 1,
+      "bundleIdentifier": "io.github.airanluo-dot.Axiom.native-test-host",
+      "processID": 49851,
+      "testEntryPointLoaded": true
+    },
+    {
+      "schemaVersion": 1,
+      "bundleIdentifier": "io.github.airanluo-dot.Axiom.native-test-host",
+      "processID": 49852,
+      "testEntryPointLoaded": true
+    },
+    {
+      "schemaVersion": 1,
+      "bundleIdentifier": "io.github.airanluo-dot.Axiom.native-test-host",
+      "processID": 49853,
+      "testEntryPointLoaded": true
+    }
+  ],
+  "identifiedHostActuallyUsed": true,
+  "finishedAtUTC": "2026-12-31T11:23:32.496174+00:00",
+  "exitCode": 1
+}
