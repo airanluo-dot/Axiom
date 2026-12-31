@@ -39,3 +39,10 @@ python3 script/test_workspace_radians.py --binary-dir .build/debug --output arti
 ```
 
 脚本不调用 Swift 构建。固定 14 项数学读取，在 CLI 写/MCP 读和 MCP 写/CLI 读两个方向分别执行，共 28 项读取；另保留真实 document.create/evaluate/action/open、保存字节、revision、event index 和失败动作原子检查。没有将这些局部检查称为原生 UI 或完整功能验收。
+
+
+## 独立 GitHub CI 已完成（87dabc8）
+
+[run 52930146803](https://github.com/airanluo-dot/Axiom/actions/runs/52930146803)，源码 `87dabc875bd1a61e1f1dc311029a35db7ddf02df`，实际 Ubuntu 24.04 / Swift 6.2 容器。原生依赖校验、SwiftMath 校验和版本生成均成功；选中的 131 项 XCTest 全部通过。原 32 项列表控制、138 项大弧度、57 项传播参考分别通过真实 CLI 和 MCP，参考未减少、容差未放宽。实际写入再换接口重开的两个方向各 14/14 数学读取通过，同时检查文档修订、块身份、事件序号、原始字节和拒绝动作的原子性。
+
+本次只采用已经整合的 e53f40a 工作区来源实现，没有新增另一套来源系统。原始 d53ae33 的 6 个失败方法、27 条断言继续保留。新 [收据](Evidence/WorkspaceRadianSources-87dabc8.json) 和 [完整 job 日志](Evidence/WorkspaceRadianSources-87dabc8.log) 对应上述唯一源码；artifact 18315996247 的 SHA256 为 `b90f894d28aa3fa8c301522ea014be064c64070fc3eff5637201c90e8821c86a`。Linux 结果不代替 macOS UI、实机或完整 Beta 验收。

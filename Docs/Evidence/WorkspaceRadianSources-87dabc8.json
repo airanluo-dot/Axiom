@@ -1,0 +1,86 @@
+{
+  "schemaVersion": 1,
+  "sourceCommit": "87dabc875bd1a61e1f1dc311029a35db7ddf02df",
+  "productBaseCommit": "cc0ff3d9bea66551ced6d7538384d0a7cb4b48f2",
+  "runID": 52930146803,
+  "jobID": 163870696498,
+  "runURL": "https://github.com/airanluo-dot/Axiom/actions/runs/52930146803",
+  "jobURL": "https://github.com/airanluo-dot/Axiom/actions/runs/52930146803/job/163870696498",
+  "conclusion": "success",
+  "environment": {
+    "runner": "ubuntu-24.04",
+    "container": "swift:6.2-noble"
+  },
+  "nativeDependencyCheck": "passed",
+  "swiftMathVerification": "passed",
+  "versionGeneration": "passed",
+  "xctest": {
+    "selected": 131,
+    "passed": 131,
+    "failed": 0
+  },
+  "swiftTesting": {
+    "selected": 0,
+    "note": "The focused filter does not select Swift Testing cases."
+  },
+  "interfaces": [
+    {
+      "suite": "list-control",
+      "caseCount": 32,
+      "cliPassed": 32,
+      "mcpPassed": 32
+    },
+    {
+      "suite": "radian",
+      "caseCount": 138,
+      "cliPassed": 138,
+      "mcpPassed": 138,
+      "verificationIssues": []
+    },
+    {
+      "suite": "radian-propagation",
+      "caseCount": 57,
+      "cliPassed": 57,
+      "mcpPassed": 57,
+      "verificationIssues": []
+    },
+    {
+      "suite": "workspace-radians",
+      "caseCount": 14,
+      "cliPassed": 14,
+      "mcpPassed": 14,
+      "mathReadCount": 28,
+      "directions": 2,
+      "note": "Actual files written by one protocol and reopened by the other; revision, IDs, events, bytes and rejected-action atomicity are separate checks."
+    }
+  ],
+  "artifact": {
+    "id": 18315996247,
+    "name": "Radian-propagation-87dabc875bd1a61e1f1dc311029a35db7ddf02df",
+    "size_in_bytes": 86897,
+    "url": "https://api.github.com/repos/airanluo-dot/Axiom/actions/artifacts/18315996247",
+    "archive_download_url": "https://api.github.com/repos/airanluo-dot/Axiom/actions/artifacts/18315996247/zip",
+    "expired": false,
+    "created_at": "2026-12-31T08:24:23Z",
+    "expires_at": "2027-01-14T08:24:22Z",
+    "updated_at": "2026-12-31T08:24:23Z",
+    "digest": "sha256:b90f894d28aa3fa8c301522ea014be064c64070fc3eff5637201c90e8821c86a",
+    "workflow_run": {
+      "id": 52930146803,
+      "repository_id": 1518101032,
+      "head_repository_id": 1518101032,
+      "head_branch": "codex/pi-value-20261231",
+      "head_sha": "87dabc875bd1a61e1f1dc311029a35db7ddf02df"
+    }
+  },
+  "rawLog": {
+    "path": "Docs/Evidence/WorkspaceRadianSources-87dabc8.log",
+    "characterCount": 223207,
+    "lineCount": 2063
+  },
+  "limitations": [
+    "Linux shared-engine verification only; not a native UI, physical-device or complete Beta acceptance result.",
+    "SourceIdentity.json and detailed raw requests/responses are preserved in the linked immutable run artifact.",
+    "The original d53ae33 failures and fixed reference cases/tolerances are retained."
+  ]
+}
