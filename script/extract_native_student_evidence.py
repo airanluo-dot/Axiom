@@ -8,6 +8,7 @@ are materialized. A valid transport never changes a failed/running UI result.
 import base64
 import hashlib
 import json
+import re
 from pathlib import Path, PurePosixPath
 
 TEST_IDENTIFIER = 'StudentWorkflowUITests/testTypedCurvesIntersectionsSaveAndReopen()'
@@ -75,8 +76,14 @@ def read_exported_evidence(attachments, expected_app=None):
         require(isinstance(entries, list), 'Invalid xcresult attachment list')
         for entry in entries:
             require(isinstance(entry, dict), 'Invalid xcresult attachment entry')
-            if entry.get('suggestedHumanReadableName') in (
-                    ATTACHMENT_NAME, ATTACHMENT_NAME + '.json'):
+            # xcresulttool appends an occurrence number and UUID to the name.
+            # The original archive identity and test group remain independent checks.
+            name = entry.get('suggestedHumanReadableName')
+            generated = (isinstance(name, str) and re.fullmatch(
+                re.escape(ATTACHMENT_NAME)
+                + r'_[0-9]+_[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}\.json',
+                name) is not None)
+            if name in (ATTACHMENT_NAME, ATTACHMENT_NAME + '.json') or generated:
                 candidates.append((group, entry))
     require(len(candidates) == 1, 'Expected exactly one student evidence attachment')
     group, entry = candidates[0]

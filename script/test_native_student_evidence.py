@@ -154,6 +154,28 @@ class StudentEvidenceTransportTests(unittest.TestCase):
                     fixture.extract()
                 self.assertFalse((fixture.output/'UIResults.json').exists())
 
+    def test_actual_xcode_name_decoration_preserves_the_original_receipt(self):
+        fixture = self.fixture(status='failed', include_document=False)
+        fixture.manifest[0]['attachments'][0]['suggestedHumanReadableName'] = (
+            'AxiomStudentUIEvidence_0_2DA54A41-0F16-4084-ABEE-6AF34134E465.json')
+        original = base64.b64decode(fixture.archive['files'][0]['base64'])
+        result = fixture.extract()
+        self.assertEqual((fixture.output/'UIResults.json').read_bytes(), original)
+        self.assertEqual(result['nativeUIStatus'], 'failed')
+        self.assertNotIn('passed', result)
+        self.assertFalse((fixture.output/DOCUMENT_PATH).exists())
+
+    def test_unrelated_name_prefixes_do_not_become_evidence(self):
+        for name in (ATTACHMENT_NAME + '-another-test.json',
+                     ATTACHMENT_NAME + '_0_not-a-uuid.json',
+                     ATTACHMENT_NAME + '_0_2DA54A41-0F16-4084-ABEE-6AF34134E465.json.backup'):
+            with self.subTest(name=name):
+                fixture = self.fixture()
+                fixture.manifest[0]['attachments'][0]['suggestedHumanReadableName'] = name
+                with self.assertRaises(RuntimeError):
+                    fixture.extract()
+                self.assertFalse((fixture.output/'UIResults.json').exists())
+
     def test_wrong_test_duplicate_archive_and_exported_path_are_rejected(self):
         for mutation in ('test', 'duplicate', 'missing', 'filename'):
             with self.subTest(mutation=mutation):

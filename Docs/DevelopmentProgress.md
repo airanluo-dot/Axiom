@@ -1,5 +1,19 @@
 # Axiom development continuation
 
+## Build 65 原始 Mac 失败已定位，附件解析修正待验证
+
+[实际 Mac job](https://github.com/airanluo-dot/Axiom/actions/runs/52922162200/job/163844622048) 测试 `820f5017`；
+release ARM64 应用构建和移动后辅助程序检查通过。学生 XCUITest 执行一项、失败一项，
+源编辑器实际 AXValue 为 `=(x²−4)/2y`，输入为 `y=(x²−4)/2`。没有保存文档，CLI/MCP 没有补建。
+[汇总](Evidence/NativeUI-820f5017-Summary.json)、完整 job 日志及 [原始 ZIP](Evidence/NativeUI-820f5017-Original.zip) 均已保留。
+ZIP 由只读 [回读 job](https://github.com/airanluo-dot/Axiom/actions/runs/52924794605) 独立核对字节数和发布 SHA256。
+
+XCTest 已产生唯一证据附件，显示名为 `AxiomStudentUIEvidence_0_2DA54A41-0F16-4084-ABEE-6AF34134E465.json`。
+旧导出器只接受原名称，因而漏读。本次补上实际序号/UUID 命名形式，保留测试归属、唯一性、原字节/哈希和文档绑定检查。
+新增固定原始 ZIP 回放，明确保留历史失败，不制造 UI 保存文档。本次源码尚未执行；小型 Linux workflow 将执行控制和回放，不重建 Mac。
+另一个 `d6e714e` Mac run 的原生编辑器回归通过，但学生 UI 仍失败；将独立读回后定位下一处阻塞。
+358 项原始 ID、requirement 与最终 pending 状态全部保留；INPUT-010、NATIVE-006 记录此次实际输入失败。
+
 ## Build 65 证据传输控制已在实际 CI 通过
 
 源码 `820f5017f4d733ffaac30b8b8242f7b7f1a4ab10` 的 [Linux job](https://github.com/airanluo-dot/Axiom/actions/runs/52922162200/job/163844622473)

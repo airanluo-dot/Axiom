@@ -5492,7 +5492,7 @@
       "module": "AxiomApp",
       "source": "Docs/ProductRequirements.md",
       "implementation": "partial",
-      "automatedVerification": "partial_pass",
+      "automatedVerification": "failed",
       "acceptance": "pending",
       "evidence": [
         {
@@ -5513,6 +5513,14 @@
           "sourceFingerprint": "004ab41f049dcec8bcafce764eedff295a4c89b5ec9c9011525f2ae4e0c163d2",
           "record": "Docs/Evidence/Cloud-StudentGraphs.json",
           "scope": "The two Unicode functions produced the exact crossings (−2, 0) and (4, 6) using only the workspace and a selected block ID. Both CLI and MCP created a document, reopened it with fresh processes and cross-read the other file. Every 65-point curve and the individual SVG bytes survived reopening. A focused Linux run passed 21 XCTest and two Swift Testing methods. Correction provenance was tested independently of live recognition."
+        },
+        {
+          "build": 65,
+          "sourceCommit": "820f5017f4d733ffaac30b8b8242f7b7f1a4ab10",
+          "sourceFingerprint": "da1f191546598b0bb22bd444721c8d2806c6b1c91fc9870adc480559bea3f8d2",
+          "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52922162200",
+          "record": "Docs/Evidence/NativeUI-820f5017-Summary.json",
+          "scope": "Actual one-test XCUITest failure: typed y=(x²−4)/2 became =(x²−4)/2y. The original receipt attachment exists with the Xcode-generated suffix; the old reader failed to select it. No UI save/reopen or helper readback occurred. Attachment correction does not fix or pass keyboard input."
         }
       ]
     },
@@ -6178,9 +6186,18 @@
       "module": "AxiomApp",
       "source": "Docs/ProductRequirements.md",
       "implementation": "partial",
-      "automatedVerification": "not_run",
+      "automatedVerification": "failed",
       "acceptance": "pending",
-      "evidence": []
+      "evidence": [
+        {
+          "build": 65,
+          "sourceCommit": "820f5017f4d733ffaac30b8b8242f7b7f1a4ab10",
+          "sourceFingerprint": "da1f191546598b0bb22bd444721c8d2806c6b1c91fc9870adc480559bea3f8d2",
+          "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52922162200",
+          "record": "Docs/Evidence/NativeUI-820f5017-Summary.json",
+          "scope": "Actual one-test XCUITest failure: typed y=(x²−4)/2 became =(x²−4)/2y. The original receipt attachment exists with the Xcode-generated suffix; the old reader failed to select it. No UI save/reopen or helper readback occurred. Attachment correction does not fix or pass keyboard input."
+        }
+      ]
     },
     {
       "id": "NATIVE-007",
@@ -7664,17 +7681,17 @@
   ],
   "developmentCheckpoint": {
     "build": 65,
-    "branch": "codex/native-diagnostics-20261231",
+    "branch": "codex/native-ui-attachment-20261231",
     "restoredCommit": "1d0745ae81c70933db1561661dfa92bdc8ed5745",
     "continuation": "Docs/DevelopmentProgress.md",
-    "validation": "Build65 UI evidence transport is committed but not executed. The first focused Linux job stopped at the strict coverage/canonical-build mismatch before all transport controls; original failure retained. Prior Build64 native results remain source-specific evidence.",
+    "validation": "Actual Build65 release package and relocation passed; one native UI test failed on reordered Unicode input. Attachment-name reader correction and immutable-archive replay require separate validation; no new native execution attributed to this correction.",
     "verificationRecord": "Docs/OfflineContinuation-2026-12-31.md",
     "previousImplementationCommit": "1e97c96009098713cdb685c8a74220401dfb4e3d",
-    "implementationParent": "02008d53b6c35e49a18d64df8f3e91e9c5f39e12",
+    "implementationParent": "0a881b1cadf36a904652cdcbfdc459bda0372c0b",
     "previousReferenceResults": "Docs/Evidence/Build60-ReferenceResults.json",
     "previousCI": "https://github.com/airanluo-dot/Axiom/actions/runs/52914142268",
     "previousCIResults": "Docs/Evidence/Cloud-build64-Results.json",
-    "ciStatus": "Focused run52921765086 has an actual Linux metadata failure before tests; the corrected source requires a new run. Full product and physical acceptance remain pending.",
+    "ciStatus": "Original source run52922162200 failed. Focused Linux controls and original archive replay are pending for this correction. Full native UI and physical acceptance remain pending.",
     "previousNativeCIResults": "Docs/Evidence/Build64-ActualCIResults.json",
     "lastCompleteSharedSourceFingerprint": "3c3be67526a7afe257021f790b0a1daadfc85eea998a93c502ce55f39af0476d",
     "lastCompleteSharedReferenceResults": "Docs/Evidence/Cloud-build64-Results.json",
@@ -7724,11 +7741,14 @@
       "branch": "codex/native-diagnostics-20261231",
       "implementationParent": "02008d53b6c35e49a18d64df8f3e91e9c5f39e12",
       "record": "Docs/Evidence/Build64-ActualCIResults.json",
-      "changes": "Test-owned standard temporary directory; single XCTest attachment; exact manifest/payload/file validation; unchanged original document path; read-only helper binding to the original attachment. Linux synthetic controls and actual Mac UI validation pending.",
-      "nativeValidation": "not-run-for-this-change",
+      "changes": "The actual attachment was produced; Xcode appended occurrence/UUID and the exact-name reader rejected it. Correct the observed naming shape without changing group/archive/bytes/hash validation.",
+      "nativeValidation": "One native UI test executed and failed. Parser-only correction pending.",
       "fullAcceptance": "pending",
       "build": 65
     },
-    "previousComputedSourceFingerprint": "7a65f1eff1c07c8a229488d3799dbb96c4f64750f92475a017ab14266d22635e"
+    "previousComputedSourceFingerprint": "7a65f1eff1c07c8a229488d3799dbb96c4f64750f92475a017ab14266d22635e",
+    "latestNativeSourceCommit": "820f5017f4d733ffaac30b8b8242f7b7f1a4ab10",
+    "latestNativeSourceFingerprint": "da1f191546598b0bb22bd444721c8d2806c6b1c91fc9870adc480559bea3f8d2",
+    "latestNativeResults": "Docs/Evidence/NativeUI-820f5017-Summary.json"
   }
 }

@@ -178,6 +178,10 @@ python3 script/verify_native_student_document.py \
 
 ## 附件传输的独立控制
 
-`python3 script/test_native_student_evidence.py` 执行十个方法及其子例，验证原始字节保留、失败/未保存情况、路径越界、重复项、损坏的 base64/长度/哈希、已有文件保护，以及原始附件与读回副本的绑定。这些是明确标注的合成运输控制，不执行产品或 UI。真正的 XCUITest 仍必须恰好执行一项、无跳过、无预期失败，并完整通过原有数学和保存重开断言。
+`python3 script/test_native_student_evidence.py` 执行十二个方法及其子例，验证原始字节保留、失败/未保存情况、路径越界、重复项、损坏的 base64/长度/哈希、已有文件保护，以及原始附件与读回副本的绑定。这些是明确标注的合成运输控制，不执行产品或 UI。真正的 XCUITest 仍必须恰好执行一项、无跳过、无预期失败，并完整通过原有数学和保存重开断言。
 
 专用 `.github/workflows/student-ui-validation.yml` 在同一源码上分别运行 Linux 运输控制和已有 xcode-27 Runner 的真实 ARM64 打包与 UI 流程。只有诊断和测试结果上传；安装包不在验收前发布。
+
+## Build 65 原始失败与附件命名
+
+`820f5017` 的实际 XCUITest 因 Unicode 输入重排失败，证据附件已生成。Xcode 将显示名增加 `_0_<UUID>.json`，旧导出器未识别。`python3 script/test_native_student_artifact_replay.py` 读取仓库原始 ZIP，核对 SHA256，保留失败 receipt/截图原字节，确认未制造文档。该命令仅回放历史证据，不运行或通过 UI。下一次原生验证仍须检查真实输入、两交点、19 个像素位置和保存重开。
