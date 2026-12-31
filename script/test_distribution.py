@@ -222,11 +222,13 @@ class DistributionControls(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'metadata'):
             verify()
 
-    def test_only_the_authorized_trial_can_publish_without_manual_sign_off(self):
+    def test_every_version_including_beta1_requires_manual_sign_off(self):
         beta = dict(self.v, major=0, minor=1, patch=0, prerelease=['beta', '1'],
                     tag='v0.1.0-beta.1', semver='0.1.0-beta.1', channel='beta')
         # This temporary directory has no coverage or physical evidence.
-        self.assertEqual(release_gate.check_scope(beta, self.fingerprint, self.root), 'beta-trial')
+        self.assertEqual(release_gate.release_policy(beta), 'full-acceptance')
+        with self.assertRaises(FileNotFoundError):
+            release_gate.check_scope(beta, self.fingerprint, self.root)
         for patch_number, number in ((0, None), (0, '2'), (1, '1')):
             semver = '0.1.' + str(patch_number) + ('-beta.' + number if number else '')
             other = dict(beta, patch=patch_number, tag='v' + semver, semver=semver,
@@ -238,14 +240,17 @@ class DistributionControls(unittest.TestCase):
             with self.subTest(field=key), self.assertRaises(ValueError):
                 release_gate.release_policy(dict(beta, **{key: value}))
 
-    def test_trial_runs_the_real_installer_gate_even_with_no_acceptance_files(self):
-        # Keep the original Beta 1 policy regression active on later releases.
-        if release_gate.release_policy(self.v) != 'beta-trial':
-            self.directory = self.root / 'trial'
+    def test_missing_beta1_acceptance_blocks_before_the_installer_gate(self):
+        # Keep the original first-Beta input active on later versions.
+        if self.v['tag'] != 'v0.1.0-beta.1':
+            self.directory = self.root / 'first-beta'
             self.directory.mkdir()
             self.prepare(dict(self.v, major=0, minor=1, patch=0, prerelease=['beta', '1'],
                               tag='v0.1.0-beta.1', semver='0.1.0-beta.1', channel='beta',
                               marketing='0.1.0', title='Axiom 0.1.0 Beta 1'))
+        # The same inert installer fixture satisfies only byte/metadata checks.
+        # It cannot authorize publication without coverage and real acceptance.
+        self.assertEqual(self.check(), self.manifest)
         self.directory.rename(self.root / 'dist')
         inspection = self.root / 'artifacts/distribution/Inspection.json'
         inspection.parent.mkdir(parents=True)
@@ -259,24 +264,15 @@ class DistributionControls(unittest.TestCase):
         history = dict(sourceCommit=self.commit, notesComparisonBase='initial', historyChecksPassed=True)
         with patch.object(release_gate, 'ROOT', self.root), patch.object(release_gate, 'git_head', return_value=self.commit), \
                 patch.object(release_gate, 'source_fingerprint', return_value=self.fingerprint), \
-                patch.object(release_gate, 'inspect_repository_history', return_value=history), \
+                patch.object(release_gate, 'inspect_repository_history', return_value=history) as history_check, \
+                patch.object(release_gate, 'check_distribution', wraps=release_gate.check_distribution) as installer_check, \
                 patch.object(release_gate, 'version', return_value=self.v), \
                 patch('sys.argv', ['release_gate.py']), redirect_stdout(io.StringIO()):
-            release_gate.main()
-            receipt = json.loads((self.root / 'artifacts/ReleaseHistoryValidation.json').read_text())
-            self.assertTrue(receipt['releaseGatePassed'])
-            self.assertFalse(receipt['fullReleaseGatePassed'])
-            self.assertFalse(receipt['featureAndPhysicalAcceptanceRequired'])
-            self.assertEqual(receipt['policy'], 'beta-trial')
-            for text in [body.replace('initial', 'v0.0.9'), body.replace('ad-hoc', 'developer-id'),
-                         body + ' UNRELEASED', body.replace('no-verified-staple', 'validated-staple')]:
-                notes.write_text(text)
-                with self.assertRaises(SystemExit):
-                    release_gate.main()
-            notes.write_text(body)
-            (self.root / 'dist' / self.zip.name).write_bytes(b'substituted')
-            with self.assertRaisesRegex(SystemExit, 'digests'):
+            with self.assertRaisesRegex(SystemExit, 'Release blocked: .*Coverage[.]json'):
                 release_gate.main()
+            installer_check.assert_not_called()
+            history_check.assert_not_called()
+        self.assertFalse((self.root / 'artifacts/ReleaseHistoryValidation.json').exists())
 
     def test_no_empty_category_or_virtual_machine_counts_as_physical_acceptance(self):
         reference = {'record': 'file-tree/directory/byte-control', 'sha256': checksum(self.data)}

@@ -49,3 +49,29 @@ pending regardless of these policy controls.
 
 The main integrator owns the complete candidate. This branch does not push main,
 alter version metadata, create releases/tags, or change the original 358 rows.
+
+## First actual Python execution
+
+[Run 52998617690](https://github.com/airanluo-dot/Axiom/actions/runs/52998617690)
+executed source `6df25287de92990caa8be36f17caadbc2e27dada` on Ubuntu with
+Python 3.12.3. The original a500 gate functions really returned beta-trial despite
+358 incomplete requirements; this safe observation never called publication.
+
+The repaired actual gate returned exit 1 for incomplete scope. All 19 scope
+controls passed in normal Python and again with -O. All 16 version-history and
+9 installed-guide controls passed. The overall job failed because two of the 19
+existing distribution tests still asserted that the first Beta should publish
+without acceptance. They raised errors when missing Coverage was correctly
+rejected; the other 17 methods passed.
+
+The original job log, all JSON/log bytes and both obsolete policy source files
+are retained in [FirstAfter/Summary.json](Evidence/StrictReleaseGate/FirstAfter/Summary.json).
+The next checker revision keeps the original first-Beta, future-version and
+inert installer inputs, but requires full-acceptance and refusal before installer
+or history publication checks. It also requires no passing release receipt to be
+written. The other 17 distribution methods are byte-for-byte unchanged.
+This changes an explicitly revoked policy expectation, not a mathematical
+reference, tolerance or required acceptance threshold.
+
+The second actual Python result is pending at this checkpoint. Main restoration,
+cancel operations and any full native run are owned by the main integrator.
