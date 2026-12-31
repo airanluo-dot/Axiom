@@ -83,6 +83,9 @@ struct Plot2DView: View {
                 }
                 Toggle("声音追踪", systemImage: "waveform", isOn: $audioEnabled)
                     .toggleStyle(.button).controlSize(.small)
+                    .help("纵坐标越高，提示音越高。横坐标决定声音的左右位置。")
+                    .accessibilityIdentifier("workspace.plot2d.audio")
+                    .accessibilityHint("纵坐标决定音高，横坐标决定左右声道。")
                 Button("缩小", systemImage: "minus.magnifyingglass") { zoom(1.5) }
                     .labelStyle(.iconOnly)
                 Button("放大", systemImage: "plus.magnifyingglass") { zoom(1 / 1.5) }
@@ -199,7 +202,9 @@ struct Plot2DView: View {
             }
         }
         .task(id: workspace.revision) { await render() }
-        .onChange(of: audioEnabled) { _, enabled in if !enabled { tone.stop() } }
+        .onChange(of: audioEnabled) { _, enabled in
+            if enabled { playTrace() } else { tone.stop() }
+        }
         .onChange(of: traceSelection) { _, selected in
             trace = nil; traceLabel = ""; traceIndex = 0
             lastTracedMember = selected

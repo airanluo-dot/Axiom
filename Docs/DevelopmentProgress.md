@@ -1,5 +1,15 @@
 # Axiom development continuation
 
+## TraceCue67 on `codex/cloud-computation-20261231`, build 67
+
+Parent `c28f3b115843fee2e7b3c4fad1a34729ddd13ec3`. The source fingerprint is
+`8481773da0af2438ef88ef2b1cb74d5889e8395d551fe2af021080e35f94ffc7`. [Results and commands](Evidence/Cloud-TraceCue67.json)
+and [raw outputs](Evidence/Cloud-TraceCue67.zip) are from Linux before the push.
+
+Position cues now encode height as frequency and horizontal location with equal-power stereo gains inside each 55 ms buffer. The app creates the engine only when needed, detaches a failed start, uses a monotonic clock, stops on dismissal and releases an idle engine. Turning on audio with an active point plays that actual point. Tests measured rising zero crossings, both channel extremes, center equality, power and silence at the boundaries. 16 XCTest, 3 Swift Testing and 39 tone cases per helper passed. No audio device or Mac renderer was used in this Linux run.
+
+On macOS run python3 script/native_swift_test.py --test-product AxiomAppTests --parallel --filter NativeToneTests. The new sixth method uses an actual AVAudioPlayerNode in manual offline rendering mode and verifies energy in the intended stereo channels, frequency content and the silent tail.
+
 ## CurveMessages67 on `codex/cloud-computation-20261231`, build 67
 
 Parent `8342ae7196e85473b8ede6614d98e3c2328395ce`. The source fingerprint is

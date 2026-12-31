@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "recordedUTC": "2026-12-31T12:20:03.085583+00:00",
+  "version": {
+    "major": 0,
+    "minor": 1,
+    "patch": 0,
+    "prerelease": [
+      "beta",
+      "1"
+    ],
+    "build": 67,
+    "product": "Axiom",
+    "marketing": "0.1.0",
+    "semver": "0.1.0-beta.1",
+    "tag": "v0.1.0-beta.1",
+    "title": "Axiom 0.1.0 Beta 1",
+    "channel": "beta"
+  },
+  "branch": "codex/cloud-computation-20261231",
+  "parentCommit": "c28f3b115843fee2e7b3c4fad1a34729ddd13ec3",
+  "sourceFingerprint": "8481773da0af2438ef88ef2b1cb74d5889e8395d551fe2af021080e35f94ffc7",
+  "platform": "Linux x86_64",
+  "swift": "Swift version 6.2 (swift-6.2-RELEASE)\nTarget: x86_64-unknown-linux-gnu",
+  "commands": [
+    "swift test --parallel --filter 'TraceTonePulseTests|ToneSignalTests|WorkspaceToneTests|toneSignal|tonePlayback|ToneTests' --xunit-output artifacts/pulse67.xml",
+    "swift build --product axiom",
+    "swift build --product axiom-mcp",
+    "python3 script/test_tone_reference.py",
+    "python3 script/test_tone_reference_checker.py",
+    "swiftc -frontend -parse -target arm64-apple-macosx27.0 Sources/AxiomApp/Views/Plot2DView.swift Sources/AxiomApp/Services/TraceTonePlayer.swift Tests/AxiomAppTests/NativeToneTests.swift"
+  ],
+  "summary": "Position cues now encode height as frequency and horizontal location with equal-power stereo gains inside each 55 ms buffer. The app creates the engine only when needed, detaches a failed start, uses a monotonic clock, stops on dismissal and releases an idle engine. Turning on audio with an active point plays that actual point. Tests measured rising zero crossings, both channel extremes, center equality, power and silence at the boundaries. 16 XCTest, 3 Swift Testing and 39 tone cases per helper passed. No audio device or Mac renderer was used in this Linux run.",
+  "details": {
+    "sampleRate": 48000,
+    "length": 2640,
+    "macAudioRendererRan": false,
+    "audibility": "not observed"
+  },
+  "nativeUIExecuted": false,
+  "releaseAcceptance": "pending",
+  "requirements": {
+    "NATIVE-012": "Actual numerical signal at 48 kHz measured at the edges, center and fractional horizontal positions. Invalid coordinates rejected. Native buffer and audible playback checks remain separate."
+  },
+  "files": [
+    {
+      "path": "artifacts/pulse67.xml",
+      "bytes": 2557,
+      "sha256": "fcf3dd803ee9808754529bf1c9e55547b930d41f72f53277cd0f6fdae584a37e"
+    },
+    {
+      "path": "artifacts/pulse67-swift-testing.xml",
+      "bytes": 588,
+      "sha256": "f7e20889368dba403a9861a24a5ee73023c58cc5fc6354786f09235a1e31caa0"
+    },
+    {
+      "path": "artifacts/tone/ReferenceResults.json",
+      "bytes": 116888,
+      "sha256": "22e912db84c4b230dbb691c8c69505230cad749b9da332b96eb6844db5e45093"
+    },
+    {
+      "path": "logs/pulse67-first.log",
+      "bytes": 3621,
+      "sha256": "2386e547b33b175c67ed8b7dbd3e940fa934ad5438066944c90b04ba93bdac55"
+    }
+  ],
+  "archive": {
+    "path": "Docs/Evidence/Cloud-TraceCue67.zip",
+    "sha256": "f9c8070dcafee48f06edc428b03934f72a13fbc25d423707db48ef72b6b99cba",
+    "bytes": 11353
+  }
+}

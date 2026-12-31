@@ -7870,9 +7870,16 @@
       "module": "AxiomApp",
       "source": "Docs/ProductRequirements.md",
       "implementation": "partial",
-      "automatedVerification": "not_run",
+      "automatedVerification": "partial_pass",
       "acceptance": "pending",
-      "evidence": []
+      "evidence": [
+        {
+          "build": 67,
+          "sourceFingerprint": "8481773da0af2438ef88ef2b1cb74d5889e8395d551fe2af021080e35f94ffc7",
+          "record": "Docs/Evidence/Cloud-TraceCue67.json",
+          "scope": "Actual numerical signal at 48 kHz measured at the edges, center and fractional horizontal positions. Invalid coordinates rejected. Native buffer and audible playback checks remain separate."
+        }
+      ]
     },
     {
       "id": "NATIVE-013",
@@ -10057,10 +10064,10 @@
     "build": 67,
     "branch": "codex/cloud-computation-20261231",
     "restoredCommit": "1d0745ae81c70933db1561661dfa92bdc8ed5745",
-    "implementationParent": "8342ae7196e85473b8ede6614d98e3c2328395ce",
+    "implementationParent": "c28f3b115843fee2e7b3c4fad1a34729ddd13ec3",
     "continuation": "Docs/DevelopmentProgress.md",
     "verificationRecord": "Docs/Build66Integration.json",
-    "validation": "A shared sampling limitation is now visible once in Chinese below the plot. The disclosure shows the original notices and titles for each curve. A real 1/x plot keeps its detected splits and omitted samples visible even when the general text is collapsed. Scope, sample budgets and the machine-readable warning text are unchanged. Both helper directions passed the editable student graph workflow. Each passed all 77 elementary and 63 contact cases. 37 XCTest and 5 Swift Testing cases passed.",
+    "validation": "Position cues now encode height as frequency and horizontal location with equal-power stereo gains inside each 55 ms buffer. The app creates the engine only when needed, detaches a failed start, uses a monotonic clock, stops on dismissal and releases an idle engine. Turning on audio with an active point plays that actual point. Tests measured rising zero crossings, both channel extremes, center equality, power and silence at the boundaries. 16 XCTest, 3 Swift Testing and 39 tone cases per helper passed. No audio device or Mac renderer was used in this Linux run.",
     "ciStatus": "This local source has no Mac or physical acceptance yet. Read the latest source-specific links in Docs/DevelopmentProgress.md.",
     "sourceIdentity": "Actual sourceCommit and sourceFingerprint are recorded by the executing CI tools; neither is invented before the integration commit.",
     "releaseStatus": "Blocked; all 358 original requirements remain pending final acceptance.",
@@ -10185,8 +10192,8 @@
       "geometryHistoricalRun": "https://github.com/airanluo-dot/Axiom/actions/runs/52938364155",
       "autosaveControlResults": "Docs/Evidence/Cloud-AutosaveControls65.json"
     },
-    "sourceFingerprint": "5ca4181879081646a2f01442f455e299ab10e1324a3f4ff8df621da8c660e298",
-    "moduleReferenceResults": "Docs/Evidence/Cloud-CurveMessages67.json",
+    "sourceFingerprint": "8481773da0af2438ef88ef2b1cb74d5889e8395d551fe2af021080e35f94ffc7",
+    "moduleReferenceResults": "Docs/Evidence/Cloud-TraceCue67.json",
     "previousCI": "https://github.com/airanluo-dot/Axiom/actions/runs/52951897364",
     "previousCIResults": "Docs/Evidence/Cloud-Native-d47f6f6.json",
     "parallelNativeStatistics": {

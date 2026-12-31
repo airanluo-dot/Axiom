@@ -56,6 +56,7 @@ XCTESTS = {
         'testActualRendererUpdatesControlsAndProducesZeroAfterMute',
         'testActualMixerRetainsIndependentRelativeGains',
         'testActualRendererLimitsHeadroomAndRejectsExcessVoices',
+        'testCoordinateCueRendersTheSelectedStereoSideOffline',
         'testToneLayoutUsesTheNativeTypesetterAndRejectsWrongAudioFormats',
     ],
     'AxiomAutomationTests.WorkspaceToneTests': ['testNativeToneLayoutHasVisibleWidthAndHeight'],

@@ -160,10 +160,11 @@ jobs:
               'testActualRendererUpdatesControlsAndProducesZeroAfterMute',
               'testActualMixerRetainsIndependentRelativeGains',
               'testActualRendererLimitsHeadroomAndRejectsExcessVoices',
+              'testCoordinateCueRendersTheSelectedStereoSideOffline',
               'testToneLayoutUsesTheNativeTypesetterAndRejectsWrongAudioFormats',
           }
           if len(items) != len(expected) or {item.get('name') for item in items} != expected or any(root.findall('.//'+tag) for tag in ('error','failure','skipped')):
-              raise ValueError('Expected all five native audio and typesetting tests')
+              raise ValueError('Expected all six native audio and typesetting tests')
           PY
       - name: Compare the actual PNG pixels, PDF pages and reopened documents
         if: ${{ !cancelled() && steps.package.outcome == 'success' }}
