@@ -139,7 +139,12 @@ The strict-branch candidate now verifies those reused files against the original
 12 requests, the two new conic requests, all original native methods, the four
 external methods and the new finite-Double zero-sign control. The original
 152 planar, 14 conic-transform and 24 arc controls are restored for this product
-verification. Results remain pending until that actual workflow completes.
+verification. This run completed as source `098f99e68f406ecb7e155d6d590cf3afc8f300a6`,
+[run 52981322285](https://github.com/airanluo-dot/Axiom/actions/runs/52981322285).
+All 14 CLI and 14 MCP requests passed, as did the existing 14 conic-transform,
+152 planar and 24 arc requests plus 14 arc document round trips. The exact
+XML contains 163 methods, one failure, zero errors and zero skips. Original
+bytes and source identity are preserved in `Docs/Evidence/CenteredAffine-Reused/`.
 
 ## Signed-zero check on the combined source
 
@@ -150,3 +155,10 @@ zero sign. When both products and the supplied translation are actual zeros,
 the projection now keeps the sign of their IEEE sum. Exact cancellation
 of nonzero terms still gives positive zero. A nonzero result that falls
 below the representable range remains an explicit error.
+
+The independent 098f99e matrix of tests includes the same negative-zero
+regression as the direct supplementary test on bd79740. The original
+GeometryDocument.swift in both commits has the same bytes. The integrated
+fix is [0f91bca](Evidence/Cloud-SignedGeometry70.json), which also preserves
+the sign of an actual zero circle radius. Its 166 selected methods include
+the original 163 plus mixed-sign, cancellation and zero-radius controls.
