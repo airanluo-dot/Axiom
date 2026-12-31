@@ -29,6 +29,7 @@ SUITES = (
     'test_exact_geometry_reference.py',
     'test_complex_hyperbolic_reference.py',
     'test_complex_elementary_reference.py',
+    'test_complex_arithmetic_reference.py',
     'test_list_control_reference.py',
     'test_conditional_component_shapes.py',
     'test_arc_intersections_reference.py',

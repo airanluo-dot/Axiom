@@ -76,3 +76,7 @@ and exercise finite-input validation and cancellation. The actual CLI/MCP
 verifier records raw requests/responses, executable hashes and source identity.
 The root integration build and native Mac CI must execute these commands;
 source presence or independent reference generation is not a passed runtime test.
+
+## Shared checkpoint result
+
+The actual Linux integration at source `0fda457986a04382cf83370c49207adb9ecb592b` passed two targeted XCTest methods and CLI/MCP36/36 each. The unchanged elementary140/140 and hyperbolic94/94 machine references also passed, together with native C140/140 and98/98 plus11 ABI controls each. Raw logs and responses are indexed by `Evidence/ComplexArithmetic-Shared-Results.json`. Its actual helper version remains Build56 at this module checkpoint; the next integrated build and its full/native validation have not yet run. The concurrently running Build56 Mac CI tests parent `cb6aa41`, not this repair.

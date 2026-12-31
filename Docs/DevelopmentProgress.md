@@ -1,6 +1,30 @@
 # Axiom development continuation
 
-## Current source checkpoint — Build56 pre-push validation
+## Current continuation after Build56 main push
+
+- Verified main is `cb6aa41dd78ba3aa6b6e76cfe67863780896952b` (Build56).
+  [Full CI52890728145](https://github.com/airanluo-dot/Axiom/actions/runs/52890728145)
+  has started; native job163741802475 completed environment,locked native
+  arithmetic and formula-model preparation and was building the actual app at
+  the observed checkpoint. [Focused recognition52890728131](https://github.com/airanluo-dot/Axiom/actions/runs/52890728131)
+  was still queued. These are running jobs, not passing native evidence.
+- Work continues on independent `codex/build57-20261231`, canonical build57.
+  Complex arithmetic source is remotely saved as
+  `7b75a4e6724fc669b48f9e302e61848b4f865017`, identical in tree to local
+  `0fda457986a04382cf83370c49207adb9ecb592b`. Actual two targeted XCTest and
+  CLI/MCP36/36 each passed; elementary140/140 and hyperbolic94/94 machine
+  references also remain passing. `Evidence/ComplexArithmetic-Shared-Results.json`
+  preserves that pre-version-bump checkpoint, whose binary reported Build56.
+- The source reuses existing GMP/MPFR for risky complex intermediate products,
+  cancellation and subnormal results, including actual finite-overflow and
+  erased-component failures. It introduces no product Python process/library.
+- **Full Build57 validation is pending.** Its version and workflow changes have
+  not yet been tested as a complete build. General conic precision repair is
+  isolated on `codex/conics-20261231`; native handwriting investigation follows
+  the actual Build56 stage logs and debugger output. All358 final requirements
+  remain pending. No release/tag/accepted installer exists.
+
+## Archived Build56 pre-push validation
 
 - Single goal: **Axiom 0.1.0 Beta 1**, `v0.1.0-beta.1`; **unreleased**.
 - Integration branch: `codex/continuation-20261231`; canonical build **56**.

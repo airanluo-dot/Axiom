@@ -1,0 +1,25 @@
+{
+  "sourceCommit": "0fda457986a04382cf83370c49207adb9ecb592b",
+  "sourceFingerprint": "93d594f59ae9753a4ab15cd35401e9e8d579d47aba2b35f80f97ddfc7becee6a",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "fixture": "Docs/ValidationCases/ComplexArithmetic.json",
+  "fixtureSHA256": "bd9e22584f301112ee01dc056cdc532de8ba97221c70e33d5e99b55782e15b6f",
+  "cliBinarySHA256": "0fc82036c1fdf94d4b79438debe400479b0b84146cbb84b24cfa36c7f2fad05b",
+  "mcpBinarySHA256": "e80fc2dc0304bae97bde34d90551eb14d19a2dc958c8004358c786b364a355bf",
+  "version": {
+    "build": "56",
+    "displayName": "Axiom 0.1.0 Beta 1",
+    "version": "0.1.0-beta.1"
+  },
+  "machineCaseCount": 36,
+  "cliPassed": 36,
+  "mcpPassed": 36,
+  "passed": true,
+  "targetedXCTest": 2,
+  "scope": "Actual Linux checkpoint after Build56 main. Native CI52890728145 tests parent cb6aa41 and does not include this new arithmetic repair. Subsequent Build57 integration/full/native validation remains pending.",
+  "archive": {
+    "path": "Docs/Evidence/ComplexArithmetic-Shared-Validation.zip",
+    "bytes": 45357,
+    "sha256": "a98dfc0f878928506b19853ba5d3271d9913984e106794fe3c6b3be56be17b08"
+  }
+}

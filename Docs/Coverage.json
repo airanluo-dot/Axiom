@@ -120,6 +120,13 @@
           "sourceFingerprint": "a0d48ecf65085203f63bacab7985dae17e0b4ca226d3fcb7611b868c342b6bc0",
           "referenceResults": "Docs/Evidence/Build56-ReferenceResults.json",
           "scope": "Complex range C98/98+ABI11/11+CLI/MCP94/94 each and17 elementary functions C/CLI/MCP140/140 each passed. Original Darwin failures preserved; new Darwin validation and general complex arithmetic remain pending."
+        },
+        {
+          "checkpoint": "Post-Build56 complex arithmetic",
+          "sourceCommit": "0fda457986a04382cf83370c49207adb9ecb592b",
+          "remoteSourceCommit": "7b75a4e6724fc669b48f9e302e61848b4f865017",
+          "record": "Docs/Evidence/ComplexArithmetic-Shared-Results.json",
+          "scope": "Actual2 targeted XCTest and36/36 CLI/MCP independent exact-rational references passed. Binary reported Build56 at this module checkpoint, before canonical Build57 increment; final integrated/native acceptance remains pending."
         }
       ]
     },
@@ -5639,19 +5646,17 @@
     }
   ],
   "developmentCheckpoint": {
-    "build": 56,
-    "branch": "codex/continuation-20261231",
-    "restoredCommit": "632438bce975256b9b384708d597e38802d0c3c0",
+    "build": 57,
+    "branch": "codex/build57-20261231",
+    "restoredCommit": "cb6aa41dd78ba3aa6b6e76cfe67863780896952b",
     "continuation": "Docs/DevelopmentProgress.md",
-    "validation": "Build56 final Linux/shared verification passed: 909 XCTest + 58 SwiftTesting, locked dependency check,42 SwiftMath files,14 independent actual executable suites and16 coverage metadata controls. Not native or complete358-row acceptance.",
+    "validation": "Post-Build56 complex arithmetic checkpoint passed2 targeted XCTest and CLI/MCP36/36 each on Linux before the canonical Build57 bump. Full Build57 source validation and native run remain pending; full358 requirements retained.",
     "verificationRecord": "Docs/Verification-2026-12-31.md",
-    "previousImplementationCommit": "632438bce975256b9b384708d597e38802d0c3c0",
-    "implementationParent": "632438bce975256b9b384708d597e38802d0c3c0",
-    "previousReferenceResults": "Docs/Evidence/Build55-CIResults.json",
-    "previousCI": "https://github.com/airanluo-dot/Axiom/actions/runs/52878383276",
+    "previousImplementationCommit": "cb6aa41dd78ba3aa6b6e76cfe67863780896952b",
+    "implementationParent": "cb6aa41dd78ba3aa6b6e76cfe67863780896952b",
+    "previousReferenceResults": "Docs/Evidence/Build56-ReferenceResults.json",
+    "previousCI": "https://github.com/airanluo-dot/Axiom/actions/runs/52890728145",
     "previousCIResults": "Docs/Evidence/Build55-CIResults.json",
-    "ciStatus": "Pre-push record: Build55 completed native failure is preserved. Build56 local validation passed; new source-specific Mac CI is still required.",
-    "sourceFingerprint": "a0d48ecf65085203f63bacab7985dae17e0b4ca226d3fcb7611b868c342b6bc0",
-    "referenceResults": "Docs/Evidence/Build56-ReferenceResults.json"
+    "ciStatus": "Build56 main cb6aa41 native CI is running. Build57 integration remains in progress; no native result or full Build57 verification is claimed."
   }
 }
