@@ -59,7 +59,21 @@ jobs:
         with:
           path: artifacts/formula-model-probe/model
           key: ${{ steps.model.outputs.cache-primary-key }}
+      - name: Check the source editor against stale updates and composition
+        if: ${{ !cancelled() && steps.package.outcome == 'success' }}
+        run: |
+          set -euo pipefail
+          mkdir -p artifacts/native-source
+          python3 script/native_swift_test.py --test-product AxiomAppTests --filter sourceTextRetainsCaretAcrossRepaintDuringTypingAndAppliesActualRevisions --xunit-output artifacts/native-source/tests.xml 2>&1 | tee artifacts/native-source/native-tests.log
+          python3 - <<'PY'
+          from xml.etree import ElementTree as ET
+          root = ET.parse('artifacts/native-source/tests-swift-testing.xml')
+          items = root.findall('.//testcase')
+          if len(items) != 1 or items[0].get('name') != 'sourceTextRetainsCaretAcrossRepaintDuringTypingAndAppliesActualRevisions()' or any(root.findall('.//'+tag) for tag in ('error','failure','skipped')):
+              raise ValueError('Expected one completed native source test')
+          PY
       - name: Use visible controls, save and reopen, then read the actual file through both helpers
+        if: ${{ !cancelled() && steps.package.outcome == 'success' }}
         run: python3 script/test_native_student_ui.py --app dist/Axiom.app --output artifacts/native-student-ui
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
@@ -74,6 +88,8 @@ jobs:
             artifacts/native-student-ui/Attachments/manifest.json
             artifacts/native-student-ui/Attachments/*.txt
             artifacts/student-application-build.log
+            artifacts/native-source/
+            artifacts/native-test-host/
             .native-math/BuildReceipt.json
           include-hidden-files: true
           if-no-files-found: warn

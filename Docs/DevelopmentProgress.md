@@ -1,5 +1,20 @@
 # Axiom development continuation
 
+## Native source editing and panel readback on `codex/cloud-student-20261231`
+
+Parent `82ec37b2ab8b79b96a5eb77e156158d9b0a36f31`. Pre-push fingerprint `f9c73d34cc19d868c40f172ae3bc91902825373a861596c8b212823389a8d5a5`.
+[Mac run for 82ec37b](https://github.com/airanluo-dot/Axiom/actions/runs/52920392637) and [original evidence](Evidence/Cloud-Student-82ec37b.zip)
+have archive SHA256 `98bc78acad56498fc472d0ec812a2bd9bca89381fffc6a8b82ed1ea1b2fb42e3`.
+
+The attachment reached the driver and passed byte verification. New Document, the first plot block and its Chinese title succeeded. The accessibility record and screenshot show `=(x²−4)/2y` after XCUITest sent `y=(x²−4)/2`. No document was saved. The event that moved the caret is not established by a final screenshot.
+
+Only document and structural revisions can install replacement text in the source NSTextView. A local publication does not replace AppKit storage. The focused Mac workflow now checks repaint, IME and selection directly, and independently repeats the original keyboard workflow. Compact plot editing keeps more canvas height and scopes selection to the current block. The sidebar and diagnostic reader distinguish native AXValue from AXLabel. The reference equations, visible editor assertion, all 19 probes and the 350-point height requirement remain unchanged.
+
+Linux passed the Swift frontend syntax parse for the modified macOS files, actionlint, 12 attachment controls and four UI project checks. No Mac result is attributed to this correction.
+Run `./script/package_app.sh debug`, then
+`python3 script/test_native_student_ui.py --app dist/Axiom.app --output artifacts/native-student-ui`
+on an authorized Apple Silicon Mac. Full physical and release acceptance remain pending.
+
 ## Native student evidence transport on `codex/cloud-student-20261231`
 
 Parent `aa4305a717642c81d3d5b98f5d42832560b51459`. The [Build 64 run](https://github.com/airanluo-dot/Axiom/actions/runs/52914142268/job/163818420291)

@@ -361,7 +361,10 @@ struct WorkspaceView: View {
     }
 
     private func compactEditor(_ block: MathBlock) -> some View {
-        ScrollView { card(block).padding(12) }.frame(maxHeight: block.kind == .slider ? 340 : 240)
+        // Each selected block owns its editor, composition and undo state.
+        // Keep a useful graph area on short laptop and split-view windows.
+        ScrollView { card(block).padding(12).id(block.id) }
+            .frame(maxHeight: block.kind == .slider ? 340 : 210)
     }
 
     private func blockBinding(_ id: UUID) -> Binding<MathBlock> {

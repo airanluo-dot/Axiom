@@ -5470,7 +5470,7 @@
       "module": "AxiomApp",
       "source": "Docs/ProductRequirements.md",
       "implementation": "partial",
-      "automatedVerification": "partial_pass",
+      "automatedVerification": "failed",
       "acceptance": "pending",
       "evidence": [
         {
@@ -5491,6 +5491,15 @@
           "sourceFingerprint": "004ab41f049dcec8bcafce764eedff295a4c89b5ec9c9011525f2ae4e0c163d2",
           "record": "Docs/Evidence/Cloud-StudentGraphs.json",
           "scope": "The two Unicode functions produced the exact crossings (−2, 0) and (4, 6) using only the workspace and a selected block ID. Both CLI and MCP created a document, reopened it with fresh processes and cross-read the other file. Every 65-point curve and the individual SVG bytes survived reopening. A focused Linux run passed 21 XCTest and two Swift Testing methods. Correction provenance was tested independently of live recognition."
+        },
+        {
+          "sourceCommit": "82ec37b2ab8b79b96a5eb77e156158d9b0a36f31",
+          "sourceFingerprint": "93cc621e5b9f400807814f259cefbbe13a80df87871cf5f8930c542a51ab5d35",
+          "build": 64,
+          "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52920392637",
+          "record": "Docs/Evidence/Cloud-Student-82ec37b.zip",
+          "sha256": "98bc78acad56498fc472d0ec812a2bd9bca89381fffc6a8b82ed1ea1b2fb42e3",
+          "scope": "The native editor retained the Unicode glyphs but reordered the initial y during real UI input. Corrections require a fresh Mac run."
         }
       ]
     },
@@ -6172,9 +6181,19 @@
       "module": "AxiomApp",
       "source": "Docs/ProductRequirements.md",
       "implementation": "partial",
-      "automatedVerification": "not_run",
+      "automatedVerification": "failed",
       "acceptance": "pending",
-      "evidence": []
+      "evidence": [
+        {
+          "sourceCommit": "82ec37b2ab8b79b96a5eb77e156158d9b0a36f31",
+          "sourceFingerprint": "93cc621e5b9f400807814f259cefbbe13a80df87871cf5f8930c542a51ab5d35",
+          "build": 64,
+          "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52920392637",
+          "record": "Docs/Evidence/Cloud-Student-82ec37b.zip",
+          "sha256": "98bc78acad56498fc472d0ec812a2bd9bca89381fffc6a8b82ed1ea1b2fb42e3",
+          "scope": "The actual GUI created a document, inserted a graph and edited its title. Full expression keyboard input failed."
+        }
+      ]
     },
     {
       "id": "NATIVE-007",
@@ -7669,15 +7688,15 @@
     "branch": "codex/cloud-student-20261231",
     "restoredCommit": "1d0745ae81c70933db1561661dfa92bdc8ed5745",
     "continuation": "Docs/DevelopmentProgress.md",
-    "validation": "Local UI runner syntax, project references, actionlint and 12 transport controls passed. These checks do not execute Xcode.",
+    "validation": "Linux passed the Swift frontend syntax parse for the modified macOS files, actionlint, 12 attachment controls and four UI project checks. No Mac result is attributed to this correction.",
     "verificationRecord": "Docs/OfflineContinuation-2026-12-31.md",
     "previousImplementationCommit": "1e97c96009098713cdb685c8a74220401dfb4e3d",
-    "implementationParent": "aa4305a717642c81d3d5b98f5d42832560b51459",
+    "implementationParent": "82ec37b2ab8b79b96a5eb77e156158d9b0a36f31",
     "previousReferenceResults": "Docs/Evidence/Build60-ReferenceResults.json",
-    "previousCI": "https://github.com/airanluo-dot/Axiom/actions/runs/52914142268",
-    "previousCIResults": "Docs/Evidence/Cloud-Build64-Native.json",
-    "ciStatus": "Native student UI correction pending. The preceding run failed its test-runner write before input.",
-    "sourceFingerprint": "93cc621e5b9f400807814f259cefbbe13a80df87871cf5f8930c542a51ab5d35",
+    "previousCI": "https://github.com/airanluo-dot/Axiom/actions/runs/52920392637",
+    "previousCIResults": "Docs/Evidence/Cloud-Student-82ec37b.zip",
+    "ciStatus": "Updated focused source awaits Apple execution. Previous result is for 82ec37b only.",
+    "sourceFingerprint": "f9c73d34cc19d868c40f172ae3bc91902825373a861596c8b212823389a8d5a5",
     "previousNativeCIResults": "Docs/Evidence/Cloud-Build64-Native.json",
     "lastCompleteSharedSourceFingerprint": "3c3be67526a7afe257021f790b0a1daadfc85eea998a93c502ce55f39af0476d",
     "lastCompleteSharedReferenceResults": "Docs/Evidence/Cloud-build64-Results.json",

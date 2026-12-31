@@ -400,6 +400,19 @@ final class FormulaKeyboardController {
         invalidateIntrinsicContentSize()
     }
 
+    private var appliedSourceRevision: UInt64?
+
+    /// SwiftUI may deliver an earlier snapshot while the editor publishes
+    /// its own text. Replacing storage for those echoes can reset the caret
+    /// to the beginning of the next edit. Real undo, redo, template changes
+    /// and external replacements each advance the source revision.
+    func applySourceModelText(_ value: String, revision: UInt64) {
+        guard !hasMarkedText(), !isPerformingTextTransaction else { return }
+        if let last = appliedSourceRevision, revision <= last { return }
+        appliedSourceRevision = revision
+        applyModelText(value)
+    }
+
     func applyModelText(_ value: String) {
         // The editor retains marked text until AppKit commits or cancels it.
         // FormulaEditor separately offers a conflict choice for external edits.
@@ -808,6 +821,7 @@ struct NativeFormulaField: NSViewRepresentable {
 
 struct NativeFormulaSourceEditor: NSViewRepresentable {
     @Binding var text: String
+    let revision: UInt64
     var undoManager: UndoManager?
     var composing: (Bool) -> Void
     var knownFunctions = MathEngine.builtinFunctionNames
@@ -849,7 +863,7 @@ struct NativeFormulaSourceEditor: NSViewRepresentable {
             } catch { parent.reportError(error.localizedDescription) }
             return true
         }
-        view.applyModelText(text)
+        view.applySourceModelText(text, revision: revision)
     }
     static func dismantleNSView(_ scroll: NSScrollView, coordinator: Coordinator) {
         if let view = scroll.documentView as? NativeFormulaTextView { view.onCommittedText = nil; view.onComposition = nil; view.onPasteFormula = nil }

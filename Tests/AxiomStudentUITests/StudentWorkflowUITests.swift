@@ -180,7 +180,9 @@ final class StudentWorkflowUITests: XCTestCase {
 
     @MainActor
     private func selectBlock(_ title: String, source: String, app: XCUIApplication) throws {
-        let row = app.staticTexts.matching(NSPredicate(format: "identifier BEGINSWITH %@ AND label == %@", "workspace.block.row.", title)).firstMatch
+        let row = app.windows.staticTexts.matching(NSPredicate(
+            format: "identifier BEGINSWITH %@ AND (label == %@ OR value == %@)",
+            "workspace.block.row.", title, title)).firstMatch
         try require(row.waitForExistence(timeout: 10), "Saved sidebar block is missing: \(title)")
         row.click()
         let editor = try sourceEditor(app)
@@ -286,7 +288,9 @@ final class StudentWorkflowUITests: XCTestCase {
         try wait(canvas, predicate: "label == %@", argument: "二维数学图像，2 个图形分量", message: "The plot renderer did not produce both curves")
         try wait(element("workspace.plot2d.rendering", app), predicate: "exists == false", message: "The plot renderer did not finish")
         let samplingDisclaimer = "Finite adaptive samples cannot prove continuity or resolve all narrow features."
-        let diagnostics = app.staticTexts.matching(identifier: "workspace.plot2d.diagnostic").allElementsBoundByIndex.map(\.label).sorted()
+        let diagnostics = app.staticTexts.matching(identifier: "workspace.plot2d.diagnostic").allElementsBoundByIndex.map {
+            $0.label.isEmpty ? ($0.value as? String ?? "") : $0.label
+        }.sorted()
         try require(diagnostics == ["学生抛物线：" + samplingDisclaimer, "学生直线：" + samplingDisclaimer].sorted(),
                     "The renderer's actual diagnostics differ from the two fixed sampling limitations")
         try require(!element("workspace.plot2d.interaction-error", app).exists, "The plot interaction reported an error")

@@ -188,6 +188,7 @@ struct Plot2DView: View {
                             VStack(alignment: .leading, spacing: 4) {
                                 ForEach(snapshot.errors, id: \.self) {
                                     Text($0).font(.caption).textSelection(.enabled)
+                                        .accessibilityLabel(Text($0))
                                         .accessibilityIdentifier("workspace.plot2d.diagnostic")
                                 }
                                 if let interactionError {

@@ -234,3 +234,43 @@ import AxiomMath
     override var undoManager: UndoManager? { testManager }
 }
 #endif
+
+#if os(macOS)
+@Test @MainActor func sourceTextRetainsCaretAcrossRepaintDuringTypingAndAppliesActualRevisions() {
+    let view = NativeFormulaTextView(frame: NSRect(x: 0, y: 0, width: 420, height: 90))
+    view.configure(fontSize: 15, monospaced: true)
+    view.allowsLineBreaks = true
+    view.applySourceModelText("", revision: 0)
+    let cursor = NSRange(location: NSNotFound, length: 0)
+    var commits: [String] = []
+    view.onCommittedText = { text in
+        commits.append(text)
+        // An echo from the old view and the subsequent local publication
+        // cannot take the caret from the live AppKit transaction.
+        view.applySourceModelText("", revision: 0)
+        view.applySourceModelText(text, revision: 0)
+    }
+    let original = "y=(x²−4)/2"
+    var built = ""
+    for c in original {
+        built.append(c)
+        view.insertText(String(c), replacementRange: cursor)
+        #expect(view.string == built)
+        #expect(view.selectedRange() == NSRange(location: built.utf16.count, length: 0))
+    }
+    view.onCommittedText = nil
+    #expect(commits.count == original.count)
+    view.applySourceModelText("y=x+2", revision: 1)
+    #expect(view.string == "y=x+2")
+    view.applySourceModelText(original, revision: 0)
+    #expect(view.string == "y=x+2")
+    view.applySourceModelText(original, revision: 2)
+    #expect(view.string == original)
+    view.setMarkedText("ni", selectedRange: NSRange(location: 2, length: 0), replacementRange: cursor)
+    view.applySourceModelText("外部", revision: 3)
+    #expect(view.hasMarkedText())
+    view.insertText("你", replacementRange: cursor)
+    view.applySourceModelText("外部", revision: 3)
+    #expect(view.string == "外部")
+}
+#endif
