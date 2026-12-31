@@ -20,6 +20,6 @@ jobs:
         if: always()
         with:
           name: Axiom-source-toggle-readback-${{ github.sha }}
-          path: artifacts/native-source-toggle-readback/
+          path: artifacts/native-source-toggle-crash-readback/
           if-no-files-found: error
           retention-days: 14
