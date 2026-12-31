@@ -31,7 +31,13 @@ struct WorkspaceBlockCard: View {
         VStack(alignment: .leading, spacing: 12) {
             HStack {
                 Image(systemName: block.kind.symbol).foregroundStyle(Color(axiomHex: block.style.color))
-                TextField(block.kind.displayName, text: $block.title).font(.headline).textFieldStyle(.plain)
+                // Some keyboards commit canonically equivalent CJK forms
+                // that lack glyphs in the sidebar font. Only edited titles
+                // are normalized. The formula retains its original spelling.
+                TextField(block.kind.displayName, text: Binding(
+                    get: { block.title },
+                    set: { block.title = $0.precomposedStringWithCanonicalMapping }
+                )).font(.headline).textFieldStyle(.plain)
                     .accessibilityIdentifier("workspace.block.title")
                 Spacer()
                 if block.kind != .note && block.kind != .image {

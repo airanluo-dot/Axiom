@@ -2773,6 +2773,15 @@
           "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52914142268",
           "record": "Docs/Evidence/Cloud-Build64-Native.json",
           "scope": "Shared and App Intent checks passed. XCUITest failed writing its first progress receipt before entering formulas."
+        },
+        {
+          "sourceCommit": "d6e714eaa8f24fd885739676983462035d8bfae5",
+          "sourceFingerprint": "f9c73d34cc19d868c40f172ae3bc91902825373a861596c8b212823389a8d5a5",
+          "build": 64,
+          "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52922781618",
+          "record": "Docs/Evidence/Cloud-Student-d6e714e.zip",
+          "sha256": "42ce880a431d986c115ab2bb0a2911dd70ee7273b6c6fff2ffccc7b744baa008",
+          "scope": "Two exact intersection labels, 19/19 pre-save color and background probes."
         }
       ]
     },
@@ -5470,7 +5479,7 @@
       "module": "AxiomApp",
       "source": "Docs/ProductRequirements.md",
       "implementation": "partial",
-      "automatedVerification": "failed",
+      "automatedVerification": "partial_pass",
       "acceptance": "pending",
       "evidence": [
         {
@@ -5500,6 +5509,15 @@
           "record": "Docs/Evidence/Cloud-Student-82ec37b.zip",
           "sha256": "98bc78acad56498fc472d0ec812a2bd9bca89381fffc6a8b82ed1ea1b2fb42e3",
           "scope": "The native editor retained the Unicode glyphs but reordered the initial y during real UI input. Corrections require a fresh Mac run."
+        },
+        {
+          "sourceCommit": "d6e714eaa8f24fd885739676983462035d8bfae5",
+          "sourceFingerprint": "f9c73d34cc19d868c40f172ae3bc91902825373a861596c8b212823389a8d5a5",
+          "build": 64,
+          "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52922781618",
+          "record": "Docs/Evidence/Cloud-Student-d6e714e.zip",
+          "sha256": "42ce880a431d986c115ab2bb0a2911dd70ee7273b6c6fff2ffccc7b744baa008",
+          "scope": "The original typed Unicode equation reached the actual editor unchanged. One IME and caret test passed."
         }
       ]
     },
@@ -5940,6 +5958,15 @@
           "sourceFingerprint": "d0bc537c3071cc3117237b1787440c1f35fe94f82d345f6ca532368c94bb15cd",
           "record": "Docs/Evidence/Cloud-StudentUIIntegration.json",
           "scope": "Integrated the full parallel Build 61 history through 521791a. Both typed student document flows passed. The UI readback verifier also passed using a document created by the CLI as a control. This did not run XCUITest or OCR. Targeted checks passed 51 XCTest and 23 Swift Testing cases. The exact-source ABI passed 61 cases and each helper passed 45 projection cases."
+        },
+        {
+          "sourceCommit": "d6e714eaa8f24fd885739676983462035d8bfae5",
+          "sourceFingerprint": "f9c73d34cc19d868c40f172ae3bc91902825373a861596c8b212823389a8d5a5",
+          "build": 64,
+          "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52922781618",
+          "record": "Docs/Evidence/Cloud-Student-d6e714e.zip",
+          "sha256": "42ce880a431d986c115ab2bb0a2911dd70ee7273b6c6fff2ffccc7b744baa008",
+          "scope": "The inspector displayed the proved (-2,0) and (4,6) automatically."
         }
       ]
     },
@@ -6181,7 +6208,7 @@
       "module": "AxiomApp",
       "source": "Docs/ProductRequirements.md",
       "implementation": "partial",
-      "automatedVerification": "failed",
+      "automatedVerification": "partial_pass",
       "acceptance": "pending",
       "evidence": [
         {
@@ -6192,6 +6219,15 @@
           "record": "Docs/Evidence/Cloud-Student-82ec37b.zip",
           "sha256": "98bc78acad56498fc472d0ec812a2bd9bca89381fffc6a8b82ed1ea1b2fb42e3",
           "scope": "The actual GUI created a document, inserted a graph and edited its title. Full expression keyboard input failed."
+        },
+        {
+          "sourceCommit": "d6e714eaa8f24fd885739676983462035d8bfae5",
+          "sourceFingerprint": "f9c73d34cc19d868c40f172ae3bc91902825373a861596c8b212823389a8d5a5",
+          "build": 64,
+          "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52922781618",
+          "record": "Docs/Evidence/Cloud-Student-d6e714e.zip",
+          "sha256": "42ce880a431d986c115ab2bb0a2911dd70ee7273b6c6fff2ffccc7b744baa008",
+          "scope": "Both formulas were entered through actual keyboard actions. Save panel lookup remains unresolved."
         }
       ]
     },
@@ -6385,7 +6421,17 @@
       "implementation": "partial",
       "automatedVerification": "not_run",
       "acceptance": "pending",
-      "evidence": []
+      "evidence": [
+        {
+          "sourceCommit": "d6e714eaa8f24fd885739676983462035d8bfae5",
+          "sourceFingerprint": "f9c73d34cc19d868c40f172ae3bc91902825373a861596c8b212823389a8d5a5",
+          "build": 64,
+          "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52922781618",
+          "record": "Docs/Evidence/Cloud-Student-d6e714e.zip",
+          "sha256": "42ce880a431d986c115ab2bb0a2911dd70ee7273b6c6fff2ffccc7b744baa008",
+          "scope": "The real Save sheet opened. Its filename field was not recognized by the previous test harness."
+        }
+      ]
     },
     {
       "id": "FILES-006",
@@ -7688,15 +7734,15 @@
     "branch": "codex/cloud-student-20261231",
     "restoredCommit": "1d0745ae81c70933db1561661dfa92bdc8ed5745",
     "continuation": "Docs/DevelopmentProgress.md",
-    "validation": "Linux passed the Swift frontend syntax parse for the modified macOS files, actionlint, 12 attachment controls and four UI project checks. No Mac result is attributed to this correction.",
+    "validation": "Swift parsing and the four Xcode project checks passed on Linux along with twelve attachment controls. Actual Save, Close, Reopen and helper readback are pending.",
     "verificationRecord": "Docs/OfflineContinuation-2026-12-31.md",
     "previousImplementationCommit": "1e97c96009098713cdb685c8a74220401dfb4e3d",
-    "implementationParent": "82ec37b2ab8b79b96a5eb77e156158d9b0a36f31",
+    "implementationParent": "d6e714eaa8f24fd885739676983462035d8bfae5",
     "previousReferenceResults": "Docs/Evidence/Build60-ReferenceResults.json",
-    "previousCI": "https://github.com/airanluo-dot/Axiom/actions/runs/52920392637",
-    "previousCIResults": "Docs/Evidence/Cloud-Student-82ec37b.zip",
-    "ciStatus": "Updated focused source awaits Apple execution. Previous result is for 82ec37b only.",
-    "sourceFingerprint": "f9c73d34cc19d868c40f172ae3bc91902825373a861596c8b212823389a8d5a5",
+    "previousCI": "https://github.com/airanluo-dot/Axiom/actions/runs/52922781618",
+    "previousCIResults": "Docs/Evidence/Cloud-Student-d6e714e.zip",
+    "ciStatus": "Updated focused source awaits Apple execution. Previous result is for d6e714e only.",
+    "sourceFingerprint": "58344ae69e79cc9026c49b2818365635ea96c7d3dc309ebbdfc86766ca3527b6",
     "previousNativeCIResults": "Docs/Evidence/Cloud-Build64-Native.json",
     "lastCompleteSharedSourceFingerprint": "3c3be67526a7afe257021f790b0a1daadfc85eea998a93c502ce55f39af0476d",
     "lastCompleteSharedReferenceResults": "Docs/Evidence/Cloud-build64-Results.json",

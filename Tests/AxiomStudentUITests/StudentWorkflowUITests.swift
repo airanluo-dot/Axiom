@@ -118,8 +118,6 @@ final class StudentWorkflowUITests: XCTestCase {
             let before = try inspectCanvas("02-canvas-before-save", app: app, output: output)
             receipt["beforeSaveCanvas"] = before
             receipt["intersectionLabelsBeforeSave"] = intersectionLabels(app)
-            try write(receipt, to: output)
-
             receipt["currentStep"] = "save"
             try write(receipt, to: output)
             try save(document, app: app, output: output)
@@ -203,6 +201,7 @@ final class StudentWorkflowUITests: XCTestCase {
 
     @MainActor
     private func show2D(_ app: XCUIApplication) throws {
+        if element("workspace.plot2d.canvas", app).waitForExistence(timeout: 3) { return }
         let picker = element("workspace.presentation", app)
         try require(picker.waitForExistence(timeout: 15), "Reopened document has no workspace view selector")
         let button = picker.buttons["二维"].firstMatch
@@ -241,12 +240,17 @@ final class StudentWorkflowUITests: XCTestCase {
     @MainActor
     private func save(_ document: URL, app: XCUIApplication, output: EvidenceState) throws {
         app.typeKey("s", modifierFlags: .command)
-        let save = app.windows.buttons["Save"].firstMatch
-        try require(save.waitForExistence(timeout: 15), "The real NSSavePanel did not appear")
-        let name = app.windows.textFields.matching(NSPredicate(format: "identifier == %@ OR label BEGINSWITH %@", "NSSavePanelFileNameField", "Save As")).firstMatch
-        try require(name.waitForExistence(timeout: 10), "NSSavePanel filename field could not be located")
+        let panel = app.sheets["save-panel"].firstMatch
+        try require(panel.waitForExistence(timeout: 15), "The real NSSavePanel did not appear")
+        let name = panel.textFields["saveAsNameTextField"].firstMatch
+        let save = panel.buttons["OKButton"].firstMatch
+        try require(name.waitForExistence(timeout: 10) && name.isHittable, "NSSavePanel filename field could not be located")
         replace(name, with: document.lastPathComponent)
-        try goTo(document.deletingLastPathComponent(), app: app)
+        try wait(name, predicate: "value == %@", argument: document.lastPathComponent,
+                 message: "The native filename field did not preserve the requested file name")
+        try goTo(document.deletingLastPathComponent(), app: app, output: output, step: "03-location")
+        try require(name.exists && name.isHittable, "The native save panel did not regain focus")
+        try require(name.value as? String == document.lastPathComponent, "Changing directories altered the file name")
         try capture("03-system-save-panel", app: app, output: output)
         try require(save.exists && save.isEnabled && save.isHittable, "Native Save button is unavailable")
         save.click()
@@ -260,24 +264,29 @@ final class StudentWorkflowUITests: XCTestCase {
         app.typeKey("o", modifierFlags: .command)
         let open = app.windows["open-panel"].buttons["OKButton"].firstMatch
         try require(open.waitForExistence(timeout: 15), "The real NSOpenPanel did not appear")
-        try goTo(document, app: app)
+        try goTo(document, app: app, output: output, step: "04-location")
         try capture("04-system-open-panel", app: app, output: output)
-        try require(open.exists && open.isEnabled && open.isHittable, "The UI-saved file is not selectable in NSOpenPanel")
-        open.click()
+        if open.exists {
+            try require(open.isEnabled && open.isHittable, "The UI-saved file is not selectable in NSOpenPanel")
+            open.click()
+        }
         try wait(open, predicate: "exists == false", message: "Open panel remained open")
         try require(element("workspace.insert", app).waitForExistence(timeout: 20), "The native document reader did not open the saved workspace")
     }
 
     @MainActor
-    private func goTo(_ url: URL, app: XCUIApplication) throws {
+    private func goTo(_ url: URL, app: XCUIApplication, output: EvidenceState, step: String) throws {
+        // Path completion may use the Return key without an explicit Go button.
         app.typeKey("g", modifierFlags: [.command, .shift])
-        let go = app.windows.buttons["Go"].firstMatch
-        try require(go.waitForExistence(timeout: 10), "The system Go to Folder sheet did not appear")
-        // This is normal keyboard input into the sheet's initial focused field.
         app.typeKey("a", modifierFlags: .command)
         app.typeText(url.path)
-        try require(go.isHittable && go.isEnabled, "The system path confirmation is unavailable")
-        go.click()
+        try capture(step, app: app, output: output)
+        let go = app.windows.buttons["Go"].firstMatch
+        if go.exists && go.isHittable && go.isEnabled {
+            go.click()
+        } else {
+            app.typeKey(.return, modifierFlags: [])
+        }
         try wait(go, predicate: "exists == false", message: "The system path field did not accept the requested location")
     }
 

@@ -1,5 +1,20 @@
 # Axiom development continuation
 
+## System save panel and ordered native input on `codex/cloud-student-20261231`
+
+Parent `d6e714eaa8f24fd885739676983462035d8bfae5`. Pre-push fingerprint `58344ae69e79cc9026c49b2818365635ea96c7d3dc309ebbdfc86766ca3527b6`.
+[Mac run for d6e714e](https://github.com/airanluo-dot/Axiom/actions/runs/52922781618) and [original evidence](Evidence/Cloud-Student-d6e714e.zip)
+have archive SHA256 `42ce880a431d986c115ab2bb0a2911dd70ee7273b6c6fff2ffccc7b744baa008`.
+
+The identified AxiomAppTests product executed the source-field/IME test successfully on macOS 27. The UI typed both equations, preserved their order, exposed both proved intersection labels and passed 19/19 color and background probes. Save opened a real sheet, then the filename query failed before the file was written. The tree identifies save-panel, saveAsNameTextField and OKButton. A compatibility form of the Chinese title character 直 was committed by the keyboard and appeared as a missing glyph.
+
+The test uses the observed window sheet and field identities. It retains both location dialogs, uses the system path command and verifies the selected name. Only edited titles receive NFC normalization. Formula source text and the helper byte checks remain unchanged.
+
+Swift parsing and the four Xcode project checks passed on Linux along with twelve attachment controls. Actual Save, Close, Reopen and helper readback are pending.
+Run `./script/package_app.sh debug`, then
+`python3 script/test_native_student_ui.py --app dist/Axiom.app --output artifacts/native-student-ui`
+on an authorized Apple Silicon Mac. Full physical and release acceptance remain pending.
+
 ## Native source editing and panel readback on `codex/cloud-student-20261231`
 
 Parent `82ec37b2ab8b79b96a5eb77e156158d9b0a36f31`. Pre-push fingerprint `f9c73d34cc19d868c40f172ae3bc91902825373a861596c8b212823389a8d5a5`.
