@@ -1,0 +1,99 @@
+{
+  "schemaVersion": 1,
+  "recordedUTC": "2026-12-31T05:11:36.695895+00:00",
+  "version": {
+    "major": 0,
+    "minor": 1,
+    "patch": 0,
+    "prerelease": [
+      "beta",
+      "1"
+    ],
+    "build": 62,
+    "product": "Axiom",
+    "marketing": "0.1.0",
+    "semver": "0.1.0-beta.1",
+    "tag": "v0.1.0-beta.1",
+    "title": "Axiom 0.1.0 Beta 1",
+    "channel": "beta"
+  },
+  "branch": "codex/cloud-computation-20261231",
+  "parentCommit": "8b72d51a6b691cd8f1cc1c64a9916885b2baf0ca",
+  "sourceFingerprint": "13e8ce8dc752d889cb1fbfc9a4e02649cdb6afcd01b901b4ef513f8de111b9ea",
+  "platform": "Linux x86_64",
+  "swift": "Swift version 6.2 (swift-6.2-RELEASE)\nTarget: x86_64-unknown-linux-gnu",
+  "commands": [
+    "swift test --parallel --filter 'QuadraticProjection|PolynomialExclusion|Solver|RationalGraph|LearningPolynomial|NativePolynomialSolve|FunctionFeatureAnalysisTests|NativeStudentPlotWorkflowTests|WorkspaceFeatureSelectionTests' --xunit-output artifacts/quad-plus.xml",
+    "swift build --product axiom",
+    "swift build --product axiom-mcp",
+    "python3 script/test_quadratic_projection_reference.py",
+    "python3 script/test_polynomial_exclusions_reference.py",
+    "python3 script/test_native_polynomial_solve_reference.py"
+  ],
+  "summary": "Reject out-of-interval algebraic conjugates before projection. Enclose the retained roots at higher precision and keep the original residual check. Graph analysis also retains different mathematical roots that round to the same coordinate. 94 targeted XCTest methods passed. Compared with 7/27 on the archived Build 61, both helpers now pass 27/27 quadratic, 39/39 exclusion and 17/17 original factored solver cases.",
+  "details": {
+    "negativeBaseline": "Docs/Evidence/QuadraticProjection-Build61-Before.zip",
+    "oldFeatureCase": "(x-1)*((x-1)^2-2e-40)",
+    "oldFeatureCounts": {
+      "zeros": 1,
+      "intersections": 1
+    },
+    "updatedCounts": {
+      "zeros": 3,
+      "intersections": 3
+    }
+  },
+  "nativeUIExecuted": false,
+  "releaseAcceptance": "pending",
+  "requirements": [
+    "CAS-001",
+    "CAS-006",
+    "CAS-007",
+    "CAS-014",
+    "PLOT2-009",
+    "PLOT2-011",
+    "LEARN-004"
+  ],
+  "files": [
+    {
+      "path": "artifacts/quad-plus.xml",
+      "bytes": 15647,
+      "sha256": "5a298c8e79fc260fc373de9a56183fa21866cf7f75035dab3e78a931642d2f73"
+    },
+    {
+      "path": "artifacts/quadratic-projection/ReferenceResults.json",
+      "bytes": 350273,
+      "sha256": "69cbebe63491464ae2aea5ab0e32267ea5a138ac3bb2df81c16c25269d72b6f4"
+    },
+    {
+      "path": "artifacts/native-polynomial-solve/ReferenceResults.json",
+      "bytes": 159341,
+      "sha256": "a29ca34dd8811dbd680b0db43d60325ace7adbf718b8226e20d801b860e7062e"
+    },
+    {
+      "path": "artifacts/polynomial-exclusions/ReferenceResults.json",
+      "bytes": 238956,
+      "sha256": "1a6f233373bada04e0f6cb8dcbd8d49f055123119c07d1c968e12c4a08b28741"
+    },
+    {
+      "path": "logs/quad-plus.log",
+      "bytes": 52594,
+      "sha256": "5b3d77bfe64f90f39c882adf016690f558c35c932708066fb946f638083d8cf0"
+    },
+    {
+      "path": "logs/analysis-same-coordinate-before.json",
+      "bytes": 15119,
+      "sha256": "b3687407c02ab45d549e40804bbd50f187a84b434b497fc4cc1bfe54824a38fe"
+    },
+    {
+      "path": "logs/analysis-same-coordinate-after.json",
+      "bytes": 16720,
+      "sha256": "d99226f508ec2fcedaa46a24f02e969b7c20dd43a010301d52a68fbb58af7d4d"
+    }
+  ],
+  "archive": {
+    "path": "Docs/Evidence/Cloud-QuadraticProjection.zip",
+    "sha256": "074e436cdf09efc333ea1cabe28011e3f4993dc53ad39a55c12db1853c925ddd",
+    "bytes": 51845
+  }
+}

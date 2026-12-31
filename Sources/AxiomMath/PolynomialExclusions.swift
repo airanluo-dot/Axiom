@@ -125,19 +125,9 @@ extension MathEngine {
                 if !radical.isZero { try rational((-b + radical).divided(by: 2)) }
                 return
             }
-            for sign in [-1, 1] {
-                let lo = try compareQuadraticRoot(a: 1, b: b, discriminant: d, radicalSign: sign, to: lower)
-                let hi = try compareQuadraticRoot(a: 1, b: b, discriminant: d, radicalSign: sign, to: upper)
-                guard lo >= 0, hi <= 0 else { continue }
-                let op = sign < 0 ? "-" : "+"
-                let name = "(-(\(b)) \(op) builtin(sqrt,\(d)))/(2*(1))"
-                guard seenExact.insert(name).inserted else { continue }
-                // Reuse the outward projection only after membership. The
-                // other root of this quadratic may be far outside binary64.
-                var projection = MathEngine()
-                projection.constants = ["b": .exact(b), "d": .exact(d)]
-                let value = try projection.highPrecisionBinary64("(-b \(op) builtin(sqrt,d))/2")
-                result.coordinates.append((value, name))
+            let pairs = try projectedIrrationalQuadraticRoots(a: 1, b: b, discriminant: d, lower: lower, upper: upper)
+            for pair in pairs where seenExact.insert(pair.exact).inserted {
+                result.coordinates.append((pair.root, pair.exact))
             }
         }
         for condition in conditions where condition.degree > 0 {

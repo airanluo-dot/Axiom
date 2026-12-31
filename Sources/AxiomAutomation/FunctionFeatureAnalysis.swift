@@ -81,18 +81,24 @@ public enum FunctionFeatureAnalyzer {
                 let solved = try engine.solve("(\(body))=0", variable: variable, interval: interval)
                 zeros = solved
                 let exact = try exactRootValues(solved, engine: engine)
-                var verifiedExactProjections = Set<Double>()
+                var verifiedExactProjections = [Double: Int]()
                 for root in exact {
                     let value = try engine.evaluate(expression, bindings: [variable: .exact(root)])
                     guard case .exact(let result) = value, result.isZero else { continue }
-                    verifiedExactProjections.insert(root.doubleValue)
+                    verifiedExactProjections[try root.binary64(), default: 0] += 1
                     if let point = try exactPoint(root, value: result, kind: .zero,
                         method: "Exact substitution verifies the original expression; the displayed binary64 coordinate may differ from this exact input.") { try append(point) }
                 }
-                for x in solved.roots where !verifiedExactProjections.contains(x) {
+                for x in solved.roots {
+                    // Match each exact result once. Distinct algebraic roots
+                    // can round onto the same coordinate as a rational root.
+                    if let count = verifiedExactProjections[x], count > 0 {
+                        verifiedExactProjections[x] = count - 1
+                        continue
+                    }
                     try Task.checkCancellation()
                     let y = try engine.evaluateReal(expression, variables: [variable: x])
-                    let isExact = try exactZero(expression, x: x, variable: variable, engine: engine)
+                    let isExact = try verifiedExactProjections[x] == nil && exactZero(expression, x: x, variable: variable, engine: engine)
                     try append(.init(x: x, y: y, kind: .zero, isProven: isExact,
                         method: isExact ? "Exact substitution verifies this real zero in the original expression." : "The shared solver verified this numeric root against the original expression; completeness is reported separately.",
                         exactX: isExact ? try Rational(exactBinary64: x).description : nil, exactY: isExact ? "0" : nil,
@@ -149,23 +155,29 @@ public enum FunctionFeatureAnalyzer {
                 let solved = try engine.solve("(\(body))=(\(otherBody))", variable: variable, interval: interval)
                 let exact = try exactRootValues(solved, engine: engine)
                 var found: [FunctionFeaturePoint] = []
-                var verifiedExactProjections = Set<Double>()
+                var verifiedExactProjections = [Double: Int]()
                 for root in exact {
                     let first = try engine.evaluate(expression, bindings: [variable: .exact(root)])
                     let second = try engine.evaluate(otherAST, bindings: [variable: .exact(root)])
                     guard case .exact(let value) = first, case .exact(let otherValue) = second, value == otherValue else { continue }
-                    verifiedExactProjections.insert(root.doubleValue)
+                    verifiedExactProjections[try root.binary64(), default: 0] += 1
                     if let point = try exactPoint(root, value: value, kind: .intersection,
                         method: "Exact substitution into both original functions proves this intersection; the numeric coordinates are display projections.") { found.append(point) }
                 }
-                for x in solved.roots where !verifiedExactProjections.contains(x) {
+                for x in solved.roots {
+                    // Match each exact result once. Distinct algebraic roots
+                    // can round onto the same coordinate as a rational root.
+                    if let count = verifiedExactProjections[x], count > 0 {
+                        verifiedExactProjections[x] = count - 1
+                        continue
+                    }
                     try Task.checkCancellation()
                     let first = try engine.evaluateReal(expression, variables: [variable: x]), second = try engine.evaluateReal(otherAST, variables: [variable: x])
                     guard first.isFinite, second.isFinite, abs(first - second) <= 1e-7 * max(1, abs(first), abs(second)) else {
                         throw MathError.nonConvergence("An intersection candidate failed original-equation verification")
                     }
                     found.append(.init(x: x, y: first, kind: .intersection,
-                        isProven: try exactZero(.binary("-", expression, otherAST), x: x, variable: variable, engine: engine),
+                        isProven: try verifiedExactProjections[x] == nil && exactZero(.binary("-", expression, otherAST), x: x, variable: variable, engine: engine),
                         method: "Both original functions were evaluated at the same root; identity, finite, none and undetermined remain separate solution statuses."))
                 }
                 guard found.count <= maximumPoints else { throw MathError.resourceLimit("An intersection result exceeds maximumPoints") }
@@ -196,7 +208,7 @@ public enum FunctionFeatureAnalyzer {
     }
 
     private static func exactPoint(_ x: Rational, value y: Rational, kind: FunctionFeaturePoint.Kind, method: String) throws -> FunctionFeaturePoint? {
-        let px = x.doubleValue, py = y.doubleValue
+        let px = try x.binary64(), py = try y.binary64()
         guard px.isFinite, py.isFinite, px != 0 || x.isZero, py != 0 || y.isZero else { return nil }
         let projectedX = try Rational(exactBinary64: px), projectedY = try Rational(exactBinary64: py)
         return .init(x: px, y: py, kind: kind, isProven: true, method: method, exactX: x.description, exactY: y.description,

@@ -136,6 +136,14 @@ struct NativeFunctionFeatureView: View {
             Text(result.isComplete ? "已穷尽分析范围内的实根" : "已验证的候选根，尚未证明已穷尽")
                 .font(.caption).foregroundStyle(.secondary)
         }
+        if let inputs = result.exactExcludedPoints, !inputs.isEmpty {
+            heading("原式排除的输入", english: "Excluded inputs")
+            formula(inputs.joined(separator: ", "))
+        }
+        if result.exclusionsAreComplete == false {
+            Text("原式的全部排除点尚未确定。数值估计仅供核对。")
+                .font(.caption).foregroundStyle(.secondary)
+        }
     }
 
     private func pointRow(_ point: FunctionFeaturePoint) -> some View {

@@ -127,7 +127,7 @@ extension MathEngine {
             } else { exactLimit = nil }
             let finite: Double?
             if let exactLimit {
-                let projected = exactLimit.doubleValue
+                let projected = try exactLimit.binary64()
                 finite = projected.isFinite && (projected != 0 || exactLimit.isZero) ? projected : nil
             } else {
                 do {

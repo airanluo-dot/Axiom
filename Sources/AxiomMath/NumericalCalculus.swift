@@ -368,19 +368,11 @@ extension MathEngine {
                             try acceptExact((-b - radical).divided(by: Rational(2) * a))
                             try acceptExact((-b + radical).divided(by: Rational(2) * a))
                         } else {
-                            for pair in try quadraticRootValues(a: a, b: b, c: c) {
-                                // Decide membership for the exact algebraic root.
-                                // Its display coordinate may round onto an endpoint
-                                // or just outside the interval without moving the root.
-                                let lowerComparison = try compareQuadraticRoot(a: a, b: b, discriminant: discriminant,
-                                    radicalSign: pair.sign, to: exactLower)
-                                let upperComparison = try compareQuadraticRoot(a: a, b: b, discriminant: discriminant,
-                                    radicalSign: pair.sign, to: exactUpper)
-                                guard lowerComparison >= 0, upperComparison <= 0 else { continue }
+                            let roots = try projectedIrrationalQuadraticRoots(a: a, b: b, discriminant: discriminant,
+                                lower: exactLower, upper: exactUpper)
+                            for pair in roots {
                                 if try valid(pair.root, intervalProven: true) {
-                                    let sign = pair.sign < 0 ? "-" : "+"
-                                    let exact = "(-(" + b.description + ") " + sign + " builtin(sqrt," + discriminant.description + "))/(2*(" + a.description + "))"
-                                    accepted.append((pair.root, exact))
+                                    accepted.append((pair.root, pair.exact))
                                 } else { unverifiedCandidate = true }
                             }
                         }
@@ -501,15 +493,9 @@ extension MathEngine {
                     (-b + radical).divided(by: Rational(2) * a)]
                 return try exactRoots.filter { $0 >= exactLower && $0 <= exactUpper }.map(representableRoot).sorted()
             }
-            var roots: [Double] = []
-            for pair in try quadraticRootValues(a: a, b: b, c: c) {
-                let lowerComparison = try compareQuadraticRoot(a: a, b: b, discriminant: discriminant,
-                    radicalSign: pair.sign, to: exactLower)
-                let upperComparison = try compareQuadraticRoot(a: a, b: b, discriminant: discriminant,
-                    radicalSign: pair.sign, to: exactUpper)
-                if lowerComparison >= 0, upperComparison <= 0 { roots.append(pair.root) }
-            }
-            return roots.sorted()
+            let pairs = try projectedIrrationalQuadraticRoots(a: a, b: b, discriminant: discriminant,
+                lower: exactLower, upper: exactUpper)
+            return pairs.map(\.root).sorted()
         }
         let coefficients = polynomial.coefficients.map(\.doubleValue)
         guard coefficients.allSatisfy(\.isFinite), zip(coefficients, polynomial.coefficients).allSatisfy({ $0.0 != 0 || $0.1.isZero }) else { throw MathError.resourceLimit("Polynomial coefficients cannot be represented reliably in binary64") }
@@ -565,7 +551,7 @@ func representableRoot(_ value: Rational) throws -> Double {
 /// rational endpoint. Callers provide a nonzero a, positive discriminant and
 /// radicalSign of ±1. Sign classification happens before squaring, so no
 /// inequality is lost when the radical term or the denominator is negative.
-func compareQuadraticRoot(a: Rational, b: Rational, discriminant: Rational,
+private func compareQuadraticRoot(a: Rational, b: Rational, discriminant: Rational,
                                   radicalSign: Int, to endpoint: Rational) throws -> Int {
     try Task.checkCancellation()
     let shiftedEndpoint = Rational(2) * a * endpoint + b
@@ -586,20 +572,41 @@ func compareQuadraticRoot(a: Rational, b: Rational, discriminant: Rational,
     return a < 0 ? -numeratorComparison : numeratorComparison
 }
 
-private func quadraticRootValues(a: Rational, b: Rational, c: Rational) throws -> [(root: Double, sign: Int)] {
-    let discriminant = b * b - Rational(4) * a * c
-    if discriminant < 0 { return [] }
-    if discriminant.isZero { return [(try representableRoot((-b).divided(by: Rational(2) * a)), 0)] }
-    let magnitude = max(a.numerator.isNegative ? -a : a, b.numerator.isNegative ? -b : b, c.numerator.isNegative ? -c : c)
-    let normalizedA = try a.divided(by: magnitude), normalizedB = try b.divided(by: magnitude), normalizedC = try c.divided(by: magnitude)
-    let normalizedDiscriminant = normalizedB * normalizedB - Rational(4) * normalizedA * normalizedC
-    let radical = try normalizedDiscriminant.squareRootApproximation()
-    let q = -0.5 * normalizedB.doubleValue - 0.5 * (b.numerator.isNegative ? -radical : radical)
-    guard q.isFinite, q != 0 else { throw MathError.resourceLimit("Quadratic roots exceed the supported binary64 representation") }
-    let exactQ = try Rational(decimal: String(q))
-    let first = try representableRoot(exactQ.divided(by: normalizedA))
-    let second = try representableRoot(normalizedC.divided(by: exactQ))
-    return [(first, b.numerator.isNegative ? 1 : -1), (second, b.numerator.isNegative ? -1 : 1)]
+/// Project only members of the requested closed interval. An out-of-range
+/// conjugate need not have a finite Double. The caller has already handled
+/// zero and rational-square discriminants by exact rational substitution.
+func projectedIrrationalQuadraticRoots(a: Rational, b: Rational, discriminant: Rational,
+                                       lower: Rational, upper: Rational) throws -> [(root: Double, exact: String)] {
+    var results: [(root: Double, exact: String)] = []
+    for sign in [-1, 1] {
+        let lo = try compareQuadraticRoot(a: a, b: b, discriminant: discriminant, radicalSign: sign, to: lower)
+        let hi = try compareQuadraticRoot(a: a, b: b, discriminant: discriminant, radicalSign: sign, to: upper)
+        guard lo >= 0, hi <= 0 else { continue }
+        let center = try (-b).divided(by: 2 * a)
+        let square = try discriminant.divided(by: 4 * a * a)
+        let positiveOffset = (sign > 0) == (a > 0)
+        let squaredCenter = center * center
+        let root: Double
+        var projection = MathEngine()
+        if !center.isZero, positiveOffset != (center > 0), square <= 4 * squaredCenter {
+            // For opposite signs rationalize h ± sqrt(q) before projection.
+            // Here sqrt(q)/|h| <= 2, so the denominator stays in [1,3]
+            // even if h and the discarded conjugate exceed binary64 range.
+            let numerator = try (squaredCenter - square).divided(by: center)
+            let ratio = try square.divided(by: squaredCenter)
+            projection.constants = ["n": .exact(numerator), "q": .exact(ratio)]
+            root = try projection.highPrecisionBinary64("n/(1+builtin(sqrt,q))")
+        } else {
+            // Same-sign terms, a zero shift, or a radical larger than twice
+            // the shift. No subtraction of nearly equal terms is needed.
+            projection.constants = ["h": .exact(center), "q": .exact(square)]
+            root = try projection.highPrecisionBinary64(positiveOffset ? "h+builtin(sqrt,q)" : "h-builtin(sqrt,q)")
+        }
+        let op = sign < 0 ? "-" : "+"
+        let exact = "(-(\(b)) \(op) builtin(sqrt,\(discriminant)))/(2*(\(a)))"
+        results.append((root, exact))
+    }
+    return results
 }
 
 private func bisect(lower: Double, upper: Double, tolerance: Double, function: (Double) throws -> Double?) throws -> Double? {

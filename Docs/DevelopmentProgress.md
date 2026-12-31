@@ -1,5 +1,19 @@
 # Axiom development continuation
 
+## QuadraticProjection on `codex/cloud-computation-20261231`, build 62
+
+Parent `8b72d51a6b691cd8f1cc1c64a9916885b2baf0ca`. The source fingerprint is
+`13e8ce8dc752d889cb1fbfc9a4e02649cdb6afcd01b901b4ef513f8de111b9ea`. [Results and commands](Evidence/Cloud-QuadraticProjection.json)
+and [raw outputs](Evidence/Cloud-QuadraticProjection.zip) are from Linux before the push.
+
+Reject out-of-interval algebraic conjugates before projection. Enclose the retained roots at higher precision and keep the original residual check. Graph analysis also retains different mathematical roots that round to the same coordinate. 94 targeted XCTest methods passed. Compared with 7/27 on the archived Build 61, both helpers now pass 27/27 quadratic, 39/39 exclusion and 17/17 original factored solver cases.
+
+See [the independent radical bounds](QuadraticProjection.md). The common
+display coordinate does not transfer a rational proof to its irrational
+neighbors. The current Apple Silicon job tests the earlier PR head. Integrate
+the new parallel UI, exact projection and handwriting commits next. Rerun all
+native and shared checks on the final tree. Full acceptance remains open.
+
 ## PolynomialExclusions on `codex/cloud-computation-20261231`, build 62
 
 Parent `b1c9aa6967812d84f92d0678d3546331a721a556`. The source fingerprint is
