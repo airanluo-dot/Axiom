@@ -1,0 +1,131 @@
+{
+  "schemaVersion": 1,
+  "target": "Axiom 0.1.0 Beta 1",
+  "canonicalBuild": 66,
+  "releaseTag": "v0.1.0-beta.1",
+  "mainAtIntegration": "1d0745ae81c70933db1561661dfa92bdc8ed5745",
+  "integrationBase": "e4c96458d692b2eab46fbf87054f5ddba0d09819",
+  "branch": "codex/build63-20261231",
+  "mergedHeads": {
+    "tone": "6e64627f416b79cd453a842b44ed0c25e9566124",
+    "point": "2aa7098fd20269c0a66cca68edd279137b29a801",
+    "svg": "72c56362adf17ffd8d22200ba08e4e2ab3b2123a",
+    "format": "62c89bbff9f1813d0536efd450adcf3a2224db47",
+    "radians": "506848b79510812e7fb6790d4a03a2b7dfabf748",
+    "bilingual": "e22ac56e9a9c4e74da5dd6dc0b505539e27af33f",
+    "natural": "e81948ca05f2cf1f5df641d9500445296e358102",
+    "geometry": "ccd8c84d5dae0550a3850f44023998dd3cb8be81",
+    "autosave": "ae1f2d95051b0f639657b0f9b7ccbf1aef41d0df"
+  },
+  "currentCandidateExecution": {
+    "portable": "not-run-before-push",
+    "native": "not-run-before-push",
+    "physical": "pending"
+  },
+  "sourceSpecificEvidence": [
+    {
+      "module": "geometry",
+      "sourceCommit": "b5c2bdc2a3fac19e43369ba02bb654921e04076f",
+      "record": "Docs/Evidence/GeometryLinear-Passed/Summary.json",
+      "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52938364155",
+      "environment": "Linux x86_64 / Swift 6.2.4",
+      "xctest": {
+        "passed": 154,
+        "total": 154
+      },
+      "cliAndMCP": {
+        "measurement": "20/20 each",
+        "residual": "17/17 each",
+        "linear": "22/22 each",
+        "planar": "152/152 each"
+      },
+      "scope": "Focused result for this exact earlier source only. Additional retained cloud SegmentZeroSignTests require integrated execution."
+    },
+    {
+      "module": "natural-precision",
+      "sourceCommit": "ecc0a4c984815a09ba599d9271582ea5a94cbbac",
+      "record": "Docs/Evidence/NaturalPrecision-After/SourceIdentity.json",
+      "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52935391649",
+      "scope": "14 selected XCTest and unchanged 9/9 actual requests per helper passed on the recorded earlier source."
+    },
+    {
+      "module": "tone",
+      "sourceCommit": "661275de3ef6ece1191a26e026b3924207ac4727",
+      "record": "Docs/Evidence/Tone-Shared-661275d-Summary.json",
+      "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52935606103",
+      "scope": "64 selected XCTest, 4 checker controls and 39/39 per helper. Current cloud sample-renderer changes need the new native execution; this prior result is not a speaker or physical listening test."
+    },
+    {
+      "module": "native-multiwindow",
+      "sourceCommit": "7fc342f9dfa52d29f13a1a15938791c10098ab0d",
+      "record": "Docs/Evidence/NativeMultiwindow-7fc342f.json",
+      "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52933142628",
+      "scope": "3 native component tests and 1 actual 14-step XCUITest passed on an ARM64 VirtualMac2,1, macOS27.0.1 / Xcode27.1. Both system-saved documents read by both packaged helpers. Not current point/autosave or physical acceptance."
+    },
+    {
+      "module": "point-ui-driver",
+      "sourceCommit": "2d85afd0a9c4e9d0fa4e3492d8d882f2b0409a4b",
+      "record": "Docs/Evidence/NativePointUIControls-2d85afd.json",
+      "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52935568785",
+      "scope": "Portable script/transport/configuration controls only; actual point UI result is recorded separately when the native run finishes."
+    }
+  ],
+  "nativePending": [
+    "Current full native mathematics, rendering and named-test discovery",
+    "Packaged relocation and recognition both unconfined and under independently calibrated network denial",
+    "Actual AppKit SVG decode at two scales",
+    "Current native tone rendering and real PNG/PDF readback",
+    "Original curves plus multiwindow, point drag/keyboard undo-redo and new open-document autosave/undo readback",
+    "Physical macOS27 input, VoiceOver, trackpad, offline recognition corpus, performance and remaining complete-scope acceptance"
+  ],
+  "acceptance": {
+    "originalRequirements": 358,
+    "allOriginalIDsAndTextRetained": true,
+    "allOriginalFinalAcceptance": "pending",
+    "release": "blocked",
+    "publishedInstaller": false
+  },
+  "versionGeneration": {
+    "canonicalFile": "Sources/AxiomVersion/Resources/Version.json",
+    "generator": "python3 script/version.py",
+    "generatedFields": "Generated during actual CI; no hand-edited generated version fields."
+  },
+  "workflowChanges": [
+    "Run verify_swiftmath.py before compilation on both platforms",
+    "Re-run the already registered 21 synthetic autosave evidence controls in existing portability checks; these are not product/UI acceptance",
+    "Keep independent diagnostics after other step failures and retain both unconfined and calibrated network-denied checks",
+    "One combined full PR validation; no release, tag or installer publication"
+  ],
+  "remainingWork": [
+    "Run and inspect the entire current source-specific Linux and Mac validation",
+    "Retain native point-run result and any original failure",
+    "Finish statistical-plot fence reproduction and remaining public plotting entries on isolated branch",
+    "Complete every remaining original mathematical/input/document/agent criterion and actual physical acceptance before release_gate.py can pass"
+  ],
+  "integrationResolution": {
+    "allModuleHeadsAreAncestors": true,
+    "geometry": "Keep current cloud shared zero-sign interpolation and the merged native full-delegation implementation; retain both original b5c2bdc failures/results and the parallel 3D/reversed endpoint tests.",
+    "learning": "Keep the newer shared LearningReference, 32 concept search and learning.terms operation rather than reverting to the earlier four UI labels.",
+    "autosave": "Keep the current merged UI workflow including scoped scrolling to expose the actual existing enablement Toggle. No product save method is injected."
+  },
+  "prePushRecords": [
+    {
+      "record": "Docs/Evidence/Cloud-GliderIntegration65.json",
+      "archive": "Docs/Evidence/Cloud-GliderIntegration65.zip",
+      "sourceFingerprint": "5c8b73eff28dd9940fe0b57b498e0aa3471e5c3bbebf97d758c0e2de3bba95b9",
+      "scope": "Parallel Linux pre-push record retained. Root reviewed the JSON and source delta; the new integrated CI remains required."
+    },
+    {
+      "record": "Docs/Evidence/Cloud-LearningTerms65.json",
+      "archive": "Docs/Evidence/Cloud-LearningTerms65.zip",
+      "sourceFingerprint": "60e8256568324ae4cb37020593eaa8d80c5cecda45870e3bdf22bf7ee7666b70",
+      "scope": "Parallel Linux pre-push record for shared bilingual lookup retained; not native layout or VoiceOver evidence."
+    },
+    {
+      "record": "Docs/Evidence/Cloud-AutosaveControls65.json",
+      "archive": "Docs/Evidence/Cloud-AutosaveControls65.zip",
+      "sourceFingerprint": "e88314f9476284a922bb336065de620c90099fc731f28a57ecaab1f7ba986b80",
+      "scope": "Parallel Python checker controls and old-file readback retained. Native autosave has not executed."
+    }
+  ]
+}

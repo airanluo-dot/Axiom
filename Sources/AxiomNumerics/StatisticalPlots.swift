@@ -194,23 +194,34 @@ public enum StatisticalPlots {
         }
         let distance = try ((q3Source - q1Source) * 3).divided(by: 2)
         let lowerFence = q1Source - distance, upperFence = q3Source + distance
-        var identified: [Double] = []
-        var firstInlier: Double?, lastInlier: Double?
-        for (index, value) in sorted.enumerated() {
-            if index % 1024 == 0 { try Task.checkCancellation() }
-            let original = try Rational(exactBinary64: value)
-            if original < lowerFence || original > upperFence {
-                identified.append(value)
-            } else {
-                if firstInlier == nil { firstInlier = value }
-                lastInlier = value
+        // The two strict comparisons form contiguous tails in sorted order.
+        // Search the original binary64 samples, never a rounded fence. This
+        // also avoids materializing either tail for the inclusive display.
+        func firstIndex(where predicate: (Rational) -> Bool) throws -> Int {
+            var low = 0, high = n
+            while low < high {
+                try Task.checkCancellation()
+                let middle = low + (high - low) / 2
+                if predicate(try Rational(exactBinary64: sorted[middle])) { high = middle }
+                else { low = middle + 1 }
             }
+            return low
         }
-        let keptLower = excludeOutliers ? firstInlier : sorted.first
-        let keptUpper = excludeOutliers ? lastInlier : sorted.last
-        guard let lower = keptLower, let upper = keptUpper else { throw NumericsError.notConverged("Box-plot whiskers could not be determined.") }
+        let first = try firstIndex { $0 >= lowerFence }
+        let end = try firstIndex { $0 > upperFence }
+        guard first < end else { throw NumericsError.notConverged("Box-plot whiskers could not be determined.") }
+        let lower = sorted[excludeOutliers ? first : 0]
+        let upper = sorted[excludeOutliers ? end - 1 : n - 1]
+        let identifiedCount = first + (n - end)
+        var outliers: [Double] = []
+        if excludeOutliers, identifiedCount > 0 {
+            outliers.reserveCapacity(identifiedCount)
+            outliers.append(contentsOf: sorted[..<first])
+            outliers.append(contentsOf: sorted[end...])
+        }
+        try Task.checkCancellation()
         return BoxPlot(minimum: sorted[0], maximum: sorted[n - 1], firstQuartile: q1, median: medianValue, thirdQuartile: q3,
-                       lowerWhisker: lower, upperWhisker: upper, outliers: excludeOutliers ? identified : [], identifiedOutlierCount: identified.count,
+                       lowerWhisker: lower, upperWhisker: upper, outliers: outliers, identifiedOutlierCount: identifiedCount,
                        excludeOutliers: excludeOutliers, verticalOffset: verticalOffset, boxHeight: boxHeight, sampleCount: n,
                        quartileMethod: "Moore–McCabe; medians of halves, excluding an odd-length sample's median")
     }

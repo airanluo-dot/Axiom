@@ -64,6 +64,7 @@ jobs:
         if: ${{ !cancelled() && steps.portable-dependencies.outcome == 'success' }}
         run: |
           python3 script/version.py
+          python3 script/verify_swiftmath.py
           python3 script/check_repository.py
           python3 script/test_coverage_gate.py
           python3 script/test_release_history.py
@@ -105,6 +106,7 @@ jobs:
             artifacts/normal-interval/ReferenceResults.json
             artifacts/inference/
             artifacts/descriptive/ReferenceResults.json
+            artifacts/statistical-plot-fences/
             artifacts/natural-precision/ReferenceResults.json
             artifacts/tone/ReferenceResults.json
             artifacts/native-student-artifact-replay/
@@ -186,6 +188,7 @@ jobs:
           python3 script/version.py
           python3 script/check_repository.py
           python3 script/build_native_math.py --check
+          python3 script/verify_swiftmath.py
       - name: Verify native arithmetic ABI independently
         if: ${{ !cancelled() && steps.native-environment.outcome == 'success' }}
         run: python3 script/test_native_math.py
@@ -397,6 +400,7 @@ jobs:
             artifacts/normal-interval/ReferenceResults.json
             artifacts/inference/
             artifacts/descriptive/ReferenceResults.json
+            artifacts/statistical-plot-fences/
             artifacts/natural-precision/ReferenceResults.json
             artifacts/tone/ReferenceResults.json
             artifacts/format-roundtrip/

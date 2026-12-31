@@ -58,6 +58,34 @@ final class BoxPlotFencePrecisionTests: XCTestCase {
         XCTAssertEqual(plot.thirdQuartile, q)
     }
 
+    func testRepeatedFencesAndBothStrictTailsOnLargeUnsortedSample() throws {
+        let low = Double(-1.5), high = Double(2.5)
+        let lower = low.nextDown, upper = high.nextUp
+        // 100,000 values with Q1 = 0 and Q3 = 1. Each exact fence has
+        // repeated inliers and repeated outliers one representable step away.
+        let group: [Double] = [upper, 0, 1, low, high, lower] + Array(repeating: [1.0, 0.0], count: 7).flatMap { $0 }
+        let input = Array(repeating: group, count: 5_000).flatMap { $0 }
+        for exclude in [true, false] {
+            let result = try StatisticalPlots.boxplot(input, excludeOutliers: exclude)
+            XCTAssertEqual(result.sampleCount, 100_000)
+            XCTAssertEqual(result.identifiedOutlierCount, 10_000)
+            XCTAssertEqual(result.lowerWhisker.bitPattern, (exclude ? low : lower).bitPattern)
+            XCTAssertEqual(result.upperWhisker.bitPattern, (exclude ? high : upper).bitPattern)
+            XCTAssertEqual(result.outliers.count, exclude ? 10_000 : 0)
+            if exclude {
+                XCTAssertEqual(result.outliers, Array(repeating: lower, count: 5_000) + Array(repeating: upper, count: 5_000))
+            }
+        }
+    }
+
+    func testCollapsedFencesKeepEverySignedZeroAndDoNotAbsorbSubnormals() throws {
+        let tiny = Double.leastNonzeroMagnitude
+        let plot = try StatisticalPlots.boxplot([-tiny, -0.0, -0.0, 0, 0, 0, tiny])
+        XCTAssertEqual(plot.lowerWhisker.sign, .minus)
+        XCTAssertEqual(plot.upperWhisker.sign, .plus)
+        XCTAssertEqual(plot.outliers, [-tiny, tiny])
+    }
+
     func testZeroDisplayRetainsItsOriginalSign() throws {
         let plot = try StatisticalPlots.boxplot([-0.0])
         for value in [plot.minimum, plot.maximum, plot.firstQuartile, plot.median,

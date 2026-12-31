@@ -1,5 +1,96 @@
 # Axiom development continuation
 
+## BoxFences66 on `codex/cloud-computation-20261231`, build 66
+
+Parent `853ab51b7a2a90b13eb42a682946430c751c3d9e`. The source fingerprint is
+`03fab0f7b9d72df03e4fc59cf7275ee0c9f23353b1f13190dd2e0abc8102a6f8`. [Results and commands](Evidence/Cloud-BoxFences66.json)
+and [raw outputs](Evidence/Cloud-BoxFences66.zip) are from Linux before the push.
+
+Reproduced four failing numerical methods on Linux and 13/39 checks per interface. The original checker sent 13 invalid table.chart requests. Of the 26 valid operations, 13 failed mathematically or in SVG. Merged 0ebb98d and the canonical Build 66 from 2348378. Exact comparisons now search the sorted tails, retaining all duplicates, signed zero and strict fence semantics. All 26 XCTest methods passed, with 39/39 statistical, table and SVG checks and 110/110 descriptive checks in each helper.
+
+The same 100,000 observations gave identical CLI responses. Median wall time of three Linux debug processes including JSON and startup moved from 0.679 s to 0.256 s. The independent [PR 2 run](https://github.com/airanluo-dot/Axiom/actions/runs/52940573415) targets 2348378, without this change. Run the native Core Graphics method, now required in script/check_native_methods.py, on the combined source. List-valued histogram, dotplot and boxplot expressions remain separate work.
+
+## Build 66 整合候选：完整 CI 待本次推送后执行
+
+本记录对应已有 PR #2 的 `codex/build63-20261231` 分支；分支名是历史名称，
+产品规范版本仍为 **Axiom 0.1.0 Beta 1**，本次内部构建号为 **66**。
+没有发布标签、Release、安装包或最终验收声明。
+
+### 本次基准与实际代码
+
+- 主分支最新核对为 `1d0745ae81c70933db1561661dfa92bdc8ed5745`，保留完整 main 历史。
+- 整合第一父提交为当前并行 cloud 的 `e4c96458d692b2eab46fbf87054f5ddba0d09819`。
+  它已经包含此前圆弧、复数、原生识别、模型路径、列表惰性条件、自然语言精度、
+  音频、文件交换、原生多窗口/点测试及 SVG 解码测试等累计工作；没有从快照回退。
+- 几何保留当前 cloud 的共享插值方法，以及已合并的 `b5c2bdc2` 原生完整委托；
+  同时保留三维异号端点、反向参数、真相消及非零下溢控制。两种共享零符号实现已
+  逐段核对，最终集成仍须独立运行；最新直线容差、投影和 typed `resource_limit`
+  改进不回退。夹具等价数值书写差异保留 cloud 原文。
+- 双语显示采用 cloud 后续 `LearningReference` 共享词条与 `learning.terms` 接口，
+  保留32个离线术语的中英文解释、例子和实际推导规则名，不把新功能退回早期四条
+  显示补丁。原生布局及 VoiceOver 仍待验证。
+- 合并 `ae1f2d95` 的原生自动保存测试：系统首次保存后，真实界面禁用点块、
+  等待磁盘 false、原生 Undo、等待磁盘 true，再系统重开和 CLI/MCP 读回。
+  初次保存后不再按 Command-S，不调用产品写入方法或 helper 写接口。
+  原曲线、多窗口、拖动、键盘移动及完整撤销重做断言保留。
+  四阶段原件、摘要、mtime、单调时间和全部字段验证见
+  [NativeAutosaveValidation.md](NativeAutosaveValidation.md)。
+- 全套工作流在 Linux 和 Mac 编译前补上 `verify_swiftmath.py`；
+  保留并重跑既有 portability 步骤内的21个合成自动保存证据控制。
+  它们只检查证据读取器，不是原生自动保存的通过结果。
+
+### 已真实运行的历史源码证据
+
+以下记录均绑定各自源码，**不能当作 Build 66 的运行结果**：
+
+| 真实源码 / 运行 | 已取得的结果 | 证据 |
+| --- | --- | --- |
+| `b5c2bdc2` / [52938364155](https://github.com/airanluo-dot/Axiom/actions/runs/52938364155) | Linux 154 XCTest；CLI/MCP 各20测量、17残差、22线性、152平面参考全过，四个派生负零分支恢复 −π | [原始结果及映射](Evidence/GeometryLinear-Passed/Summary.json) |
+| `ecc0a4c9` / [52935391649](https://github.com/airanluo-dot/Axiom/actions/runs/52935391649) | 14 XCTest；保留文档变量的9个原始精度请求在两接口全部通过 | [源码与原始结果](Evidence/NaturalPrecision-After/SourceIdentity.json) |
+| `661275de` / [52935606103](https://github.com/airanluo-dot/Axiom/actions/runs/52935606103) | 64 XCTest、4检查器控制及39个原请求/接口通过；后续 cloud 音频采样实现仍须本次原生验证 | [原始汇总](Evidence/Tone-Shared-661275d-Summary.json) |
+| `7fc342f9` / [52933142628](https://github.com/airanluo-dot/Axiom/actions/runs/52933142628) | macOS27.0.1 / Xcode27.1 ARM64 VirtualMac2,1：3原生组件测试和1条真实14步界面测试通过，两份系统保存文档分别由两helpers读取 | [真实多窗口记录](Evidence/NativeMultiwindow-7fc342f.json) |
+| `2d85afd0` / [52935568785](https://github.com/airanluo-dot/Axiom/actions/runs/52935568785) | Python编译、16原运输控制、12绑定控制及项目配置通过；未执行点界面 | [驱动检查记录](Evidence/NativePointUIControls-2d85afd.json) |
+
+另一个外部点交互原生任务 [52936835735](https://github.com/airanluo-dot/Axiom/actions/runs/52936835735)
+测试的是 `92d17096`，不含自动保存增量；其完成后的原始日志应单独读取和记录，
+不能把运行中步骤状态写成本次全部通过。
+
+### 本次提交前结论与推送后验证
+
+当前只完成源码、差异、原 358 项 ID/文本/状态及历史证据核对；
+主执行环境仍无法连接，未声称主线程本地运行 Python、Swift 或 Xcode。
+并行 cloud 的实际预推送检查保存在 Cloud-GliderIntegration65、Cloud-LearningTerms65、
+Cloud-AutosaveControls65 的 JSON/ZIP 中；根线程已读取收据和代码，尚未独立读取这三份
+ZIP 的每项原始内容。它们均不替代接下来针对 Build66 的完整 CI。
+提交推送会由现有 PR 工作流生成本次实际 sourceCommit、sourceFingerprint、原始 XML、
+协议响应、原生截图和文件字节。新结果应追加独立记录，不重写旧失败。
+
+完整工作流保留所有独立数学参考、真实 CLI/MCP、原生编译/启动/打包，
+移动后验证、原始手写及图片识别、单独校准的网络禁止验证、AppKit SVG、
+实际 PNG/PDF 读回、原生音频渲染，以及原曲线/多窗口/点/自动保存 UI。
+单项失败仍运行其余独立诊断；总体结果必须如实失败。
+
+版本唯一手改文件为 `Sources/AxiomVersion/Resources/Version.json`；
+生成命令为 `python3 script/version.py`，由实际 CI 执行，其余版本字段未手改。
+[Build66Integration.json](Build66Integration.json) 保存整合父提交、
+模块来源、源特定证据及尚待执行的范围。
+
+### 仍未完成和下一步
+
+1. 读取本次 Linux、Apple Silicon 全套实际结果，原始失败不得移除、放宽或跳过；
+   对第一处真实失败作针对性修复并验证，同时保留其余独立诊断。
+2. 完成统计图边界的原始数值复现，以及矩阵/分段/符号/三维/动态几何等原矩阵
+   尚待验收的全部能力。统计图单独分支的 checker 操作名错误与数学错误分开记录。
+3. 原生自动保存、SVG、最新音频及完整点交互仍需对应本次源码的实际证据；
+   CI 虚拟 Mac 不代表用户物理 Mac 的触控板、中文输入、VoiceOver、离线识别语料、
+   系统集成和性能已经验收。
+4. 原 **358** 项 ID 和需求原文全部保留，全部最终验收仍为 pending。
+   部分测试条目数和构建号不换算为完成率。`AcceptanceEvidence.json` 和
+   `script/release_gate.py` 的全目标验收未通过之前不得发布。
+
+以下按提交保存的历史段落只描述各自当时源码；遇到旧“尚未产生”或旧失败结论，
+优先采用同源码实际 CI 和上面的当前接续记录，不能将历史快照当作最新状态。
+
 ## AutosaveControls65 on `codex/cloud-computation-20261231`, build 65
 
 Parent `03fdcbb7e0c453e182ba29b0a0a492b395276bf8`. The source fingerprint is
@@ -2388,7 +2479,9 @@ of the source fingerprint and its changes trigger CI. All 16 focused metadata re
 0 and the actual release gate exited 1 for all 358 incomplete requirements.
 `Evidence/CoverageGate-Build48-Results.json` preserves those command outputs.
 
-## Native/remaining blockers
+## Historical Build 56 native/remaining blockers
+
+This preserved list describes Build 56 only. Use the current checkpoint and source-specific later evidence for subsequent repairs.
 
 - Run the new Build56 source on the authorized Apple Silicon macOS27/Xcode27
   runner. Its Linux success cannot replace native math, Core ML, PencilKit,
