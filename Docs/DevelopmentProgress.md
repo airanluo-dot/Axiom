@@ -1,5 +1,23 @@
 # Axiom development continuation
 
+## Build 76 · GitHub 结果与前一版 Finder 确认
+
+[共享作业 164103818824](https://github.com/airanluo-dot/Axiom/actions/runs/53000090320/job/164103818824)
+成功。[校验记录](Evidence/Cloud-Verification76/Cloud-Portable-0547844.json)与
+[原始包](Evidence/Cloud-Verification76/Cloud-Portable-0547844.zip)覆盖两份 XML，
+1,572 项 XCTest、75 项 Swift Testing 及 75 份实际日志。
+[优化版](Evidence/Cloud-Verification76/OptimizedGitHub.json)另核对两份 helper 的二进制摘要和 7 套参考。
+[Mac 作业](https://github.com/airanluo-dot/Axiom/actions/runs/53000090320/job/164103818255)
+在分配运行器前取消。GitHub 给出的原因是多次尝试后仍无可用托管运行器，此提交没有原生测试成绩。
+
+[Build 74 PR](Evidence/Cloud-Verification74/PRVerifiedUI.json) 和
+[同树 main](Evidence/Cloud-Verification74/MainVerifiedUI.json) 的原始附件及文档已复核。
+两次学生、统计流程和设置读回都通过，各有 57 个学生画布检查和 246 个统计画布检查。
+AX 记录中统计窗口宽度为 1024。两次独立 Finder 操作均失败。
+[PR 原件](Evidence/Cloud-Verification74/PRFinder.zip) 与 [main 原件](Evidence/Cloud-Verification74/MainFinder.zip)
+显示被测包可用，但默认处理程序为另一份 Axiom。双击前 Finder 在前台，双击后另一份
+Axiom 在前台，Axiom 进程从 1 个变成 2 个。保留 Finder 失败，未改动系统关联。
+
 ## Build 76 · 干净构建、真实文档与试用流程
 
 [源码 04d8fe1](https://github.com/airanluo-dot/Axiom/commit/04d8fe101c8e794c5b58f42edc93883d7dc923e1)
