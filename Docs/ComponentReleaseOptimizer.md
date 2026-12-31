@@ -107,3 +107,18 @@ The exact runtime check remains required; no compiler upgrade is used to
 claim the source fix. Source identity is now written before that check so
 a future mismatch still retains the observed toolchain. No product,
 test, fixture, tolerance or optimizer setting changed in this follow-up.
+
+## Independent Release evidence replay
+
+The isolated branch archived its original inputs and the two actual Release
+helper builds. The new checker verifies the original XML identities and the
+64 original list and component requests against the retained transcripts.
+See [the archived outcome](Evidence/ComponentReleaseOptimizer-After/Readback.json)
+and [the corrected reader](Evidence/ComponentReleaseOptimizer-GateRepair/Readback.json).
+Use `python3 script/test_component_release_evidence.py` to verify the saved
+records. This replay does not compile or execute new product inputs.
+
+The archived 61-method XML is checked against the original six declarations
+stored in `Evidence/ComponentReleaseOptimizer-After/OriginalTests`. Both Git
+blob identity and SHA-256 must match the original recorded values. Current
+tests, including newer methods in CollectionShapeTests, run independently.

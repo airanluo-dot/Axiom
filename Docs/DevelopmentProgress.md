@@ -1,5 +1,24 @@
 # Axiom development continuation
 
+## Build 73 并行分支整合与解析器修复
+
+本分支 `codex/cloud-computation-20261231`。输入为解析修复 `c215854b9d8c836cfa8c5af4889bb52398f31cb8`
+及[同仓库 Build 72](https://github.com/airanluo-dot/Axiom/commit/20806baff570f386935f396df2e39245df87bc6e)。
+源码指纹 `ec17f794597e3acbe5696cbf5019fef78244e374ecb3f27fa116b6a796b4973e`。原 PR 1 已由另一个写入者推进。保留其全部提交、独立证据、
+设置检查和分开执行的优化测试。列表守卫和零坐标使用已通过本地 Debug 和 Release
+检查的实现，复矩阵保留四个单元格和特征值、特征向量的原有断言。
+版本配置从 71、72 两个分支递增至 73，目标仍为 **Axiom 0.1.0 Beta 1**。
+按项目所有者的[首次试用规则](ReleaseValidation.md)发布。358 项保留参考，
+不恢复历史分支的逐项验收及实体 Mac 前置要求。
+
+[修复前 Mac 调用栈](https://github.com/airanluo-dot/Axiom/actions/runs/52986739076/job/164059005776)
+显示两个 Debug 助手在 PrattParser.prefix 遇到 ___chkstk_darwin。
+分别完成了求原函数和求导，随后重新解析导数时中止。
+[原始数据与 Linux 修复对照](Evidence/Cloud-ParsingStack71.json)包括首个未回复请求、
+有界线程栈重放、6,736 个语法树及诊断的逐项对照。
+[修复后的 Mac 专项](https://github.com/airanluo-dot/Axiom/actions/runs/52988233315)
+按 c215854 另行核对。新版本仍须使用本次源码进行独立编译验证。
+
 ## ParsingStack71 on `codex/cloud-rational-native-20261231`, build 71
 
 Parent `8c0f3145bb37a741d34f03bbc6dff908b4db3605`. The source fingerprint is

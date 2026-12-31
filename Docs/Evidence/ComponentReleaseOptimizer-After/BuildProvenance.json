@@ -1,0 +1,16 @@
+{
+  "sourceCommit": "a77a6cb92fda44ef5cf4b080af5f65e0db201ff3",
+  "sourceFingerprint": "0c832ba88f79290cce149ae88079d897eddebbf2e895270c496da8800509b605",
+  "recordedAt": "2026-12-31T14:36:38.279262+00:00",
+  "buildConfiguration": "release",
+  "binaryDirectory": "/__w/Axiom/Axiom/.build/x86_64-unknown-linux-gnu/release",
+  "binarySHA256": {
+    "axiom": "14ee04b0f2b570237f6bb380d567626c7736ba5adbb496c6b54de19b424a7ace",
+    "axiom-mcp": "24a1e712e47ee48b8227d3fadec75d16df8a52164fa12983837c6bbbcd568eee"
+  },
+  "commands": [
+    "swift build -c release --jobs 2 --product axiom",
+    "swift build -c release --jobs 2 --product axiom-mcp"
+  ],
+  "nativeExecuted": false
+}

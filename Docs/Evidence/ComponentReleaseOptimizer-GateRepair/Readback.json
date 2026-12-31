@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "verificationSourceCommit": "3e664d997a7ec6736294488abfe281a60719c66e",
+  "verificationSourceFingerprint": "8d42f0c1160dae26b0bf2603b469940c36d5c9ac40d34f4bdd5af1ef7345fc50",
+  "originalProductSourceCommit": "a77a6cb92fda44ef5cf4b080af5f65e0db201ff3",
+  "originalProductFingerprint": "0c832ba88f79290cce149ae88079d897eddebbf2e895270c496da8800509b605",
+  "runID": 52984164885,
+  "jobID": 164050406278,
+  "conclusion": "success",
+  "officialArtifactMetadata": [
+    {
+      "id": 18338280224,
+      "name": "ComponentReleaseEvidence-3e664d997a7ec6736294488abfe281a60719c66e",
+      "size_in_bytes": 3147,
+      "url": "https://api.github.com/repos/airanluo-dot/Axiom/actions/artifacts/18338280224",
+      "archive_download_url": "https://api.github.com/repos/airanluo-dot/Axiom/actions/artifacts/18338280224/zip",
+      "expired": false,
+      "created_at": "2026-12-31T14:44:34Z",
+      "expires_at": "2027-01-14T14:44:33Z",
+      "updated_at": "2026-12-31T14:44:34Z",
+      "digest": "sha256:8c645dbc9a7d5ad8b244b25aa405071bcc1f80ee6c183aec074d335b69189ef9",
+      "workflow_run": {
+        "id": 52984164885,
+        "repository_id": 1518101032,
+        "head_repository_id": 1518101032,
+        "head_branch": "codex/component-release-evidence-20261231",
+        "head_sha": "3e664d997a7ec6736294488abfe281a60719c66e"
+      }
+    }
+  ],
+  "officialArtifactWholeDownloadVerified": false,
+  "evidenceTransport": "Complete result JSON recovered from the job log after stripping GitHub timestamps. The source writes and prints the same json.dumps(report, indent=2) representation; no claim is made to independently downloading the outer artifact ZIP.",
+  "jobLog": {
+    "path": "job.log",
+    "bytes": 52104,
+    "sha256": "22ababbcf476d338d34d2e71fa6c42a73be2ff83b4b770783150c2151a55e83e"
+  },
+  "printedResults": {
+    "path": "Results.from-log.json",
+    "bytes": 11897,
+    "sha256": "1208a74c4d64a0c9fe362aae6e4c3fbae99f580cb444a5fc35e270a96f6e905d"
+  },
+  "originalJobConclusion": "failure",
+  "originalAggregateIssues": [
+    "Original selected XCTest identities changed",
+    "Actual XCTest identities differ from all 61 original methods"
+  ],
+  "correctedOriginalXCTestIdentities": 61,
+  "negativeCorruptionControls": 14,
+  "allCorruptionsRejected": true,
+  "originalArchiveMembersVerified": 18,
+  "originalReferenceCasesRecheckedPerInterface": 64,
+  "swiftWasRun": false,
+  "helperExecutions": 0,
+  "productTestsRerun": false,
+  "nativeExecuted": false,
+  "limitations": "Historical evidence replay against the unchanged a77 original test/checker blobs. Extra tests added by d57 were not executed in either the original 61-method run or this replay; main-thread integration preserves them for the next full validation."
+}

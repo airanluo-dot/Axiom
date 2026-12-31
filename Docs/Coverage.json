@@ -4225,6 +4225,22 @@
           "sourceFingerprint": "39fc5a588c37411b30ad7174cea9b33e807ca03f70da1147eda3bde85f2b2cf1",
           "record": "Docs/Evidence/Cloud-OptimizedSign70.json",
           "scope": "38 optimized Linux tests and all 14 centered affine requests per optimized helper on the additional zero-sign patch."
+        },
+        {
+          "sourceCommit": "a8ab9458d3767d28b5675523c47a3b238ee83a05",
+          "evidenceCommit": "98351b6cde4361f8da907c69c885fd29f64d77dc",
+          "sourceFingerprint": "57c2c41b0ada916aeb39e9ce26d19705a50df51f94a3d6be6fb46baebbb0e046",
+          "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52982254076",
+          "record": "Docs/Evidence/CenteredAffine-After/Summary.json",
+          "scope": "163 XCTest and CLI/MCP each 14 centered point/circle/conic requests passed on the recorded Linux source. Centered intermediate translations remain exact through final representability checks; direct Double coordinate zero signs preserved only for individually zero terms. Original 152 planar, 14 conic and 24 arc/14 document controls retained. A further -0 radius control is being integrated separately; this record does not establish its result or current native acceptance."
+        },
+        {
+          "sourceCommit": "1b4c8bb964d8ac38d3b1f2ed728c207a8dba7fdf",
+          "evidenceCommit": "75738fcf83ba7189e8910e5e4c4716a6962ff778",
+          "sourceFingerprint": "116aedd5ddf8314980e3dce4e2fcbfbc590ecbb560fa28c813ae6e980736803f",
+          "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52984693791",
+          "record": "Docs/Evidence/CenteredAffine-ZeroRadius/After/Summary.json",
+          "scope": "Actual unchanged original 163 plus 3 added zero-orientation XCTest methods all passed (166 unique, no failure/error/skip) on Linux Swift 6.2.4. CLI/MCP each 14 centered cases and all original 14 conic/152 planar/24 arc plus 14 arc roundtrips passed. The preceding unchanged-a8 baseline failed only the -0 radius method. Final radius-zero preservation retains the public-only coordinate sign provenance and nonzero range checks. Full strict integration, Darwin and final acceptance are still pending."
         }
       ]
     },
@@ -4499,6 +4515,14 @@
           "sourceFingerprint": "d2394c47b9be60f3a181dcacb730bce389cb4b10e0c5db6b9e9f306353082656",
           "record": "Docs/Evidence/Cloud-Optimized70.json",
           "scope": "Separate optimized Linux helper compilation and original source-specific references. Excludes later negative-zero corrections."
+        },
+        {
+          "sourceCommit": "a8ab9458d3767d28b5675523c47a3b238ee83a05",
+          "evidenceCommit": "98351b6cde4361f8da907c69c885fd29f64d77dc",
+          "sourceFingerprint": "57c2c41b0ada916aeb39e9ce26d19705a50df51f94a3d6be6fb46baebbb0e046",
+          "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52982254076",
+          "record": "Docs/Evidence/CenteredAffine-After/Summary.json",
+          "scope": "Original 24 arc requests and 14 document roundtrips per CLI/MCP still pass after exact affine projection repairs. Closed-arc membership and existing true range errors remain. This evidence is a regression check on the named Linux source, not complete dynamic geometry or current native drawing acceptance."
         }
       ]
     },
@@ -5034,6 +5058,22 @@
           "sourceFingerprint": "39fc5a588c37411b30ad7174cea9b33e807ca03f70da1147eda3bde85f2b2cf1",
           "record": "Docs/Evidence/Cloud-OptimizedSign70.json",
           "scope": "38 optimized Linux tests and all 14 centered affine requests per optimized helper on the additional zero-sign patch."
+        },
+        {
+          "sourceCommit": "a8ab9458d3767d28b5675523c47a3b238ee83a05",
+          "evidenceCommit": "98351b6cde4361f8da907c69c885fd29f64d77dc",
+          "sourceFingerprint": "57c2c41b0ada916aeb39e9ce26d19705a50df51f94a3d6be6fb46baebbb0e046",
+          "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52982254076",
+          "record": "Docs/Evidence/CenteredAffine-After/Summary.json",
+          "scope": "163 XCTest and CLI/MCP each 14 centered point/circle/conic requests passed on the recorded Linux source. Centered intermediate translations remain exact through final representability checks; direct Double coordinate zero signs preserved only for individually zero terms. Original 152 planar, 14 conic and 24 arc/14 document controls retained. A further -0 radius control is being integrated separately; this record does not establish its result or current native acceptance."
+        },
+        {
+          "sourceCommit": "1b4c8bb964d8ac38d3b1f2ed728c207a8dba7fdf",
+          "evidenceCommit": "75738fcf83ba7189e8910e5e4c4716a6962ff778",
+          "sourceFingerprint": "116aedd5ddf8314980e3dce4e2fcbfbc590ecbb560fa28c813ae6e980736803f",
+          "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52984693791",
+          "record": "Docs/Evidence/CenteredAffine-ZeroRadius/After/Summary.json",
+          "scope": "Actual unchanged original 163 plus 3 added zero-orientation XCTest methods all passed (166 unique, no failure/error/skip) on Linux Swift 6.2.4. CLI/MCP each 14 centered cases and all original 14 conic/152 planar/24 arc plus 14 arc roundtrips passed. The preceding unchanged-a8 baseline failed only the -0 radius method. Final radius-zero preservation retains the public-only coordinate sign provenance and nonzero range checks. Full strict integration, Darwin and final acceptance are still pending."
         }
       ]
     },
@@ -5940,6 +5980,14 @@
           "sourceFingerprint": "d2394c47b9be60f3a181dcacb730bce389cb4b10e0c5db6b9e9f306353082656",
           "record": "Docs/Evidence/Cloud-Optimized70.json",
           "scope": "Separate optimized Linux helper compilation and original source-specific references. Excludes later negative-zero corrections."
+        },
+        {
+          "sourceCommit": "ffdd5d19e21d1b7154b3184a6d39bf45987725e6",
+          "evidenceCommit": "fe34a1235084d2561246bd92a8b2df8abe010177",
+          "sourceFingerprint": "21af1890331df63568fc32c23e9330a8ed2440d62f8f20a1680acf1821eabc15",
+          "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52978934475",
+          "record": "Docs/Evidence/ComplexMatrixUnified-After-Summary.json",
+          "scope": "Actual focused Linux Swift 6.2.4 run retains the original 27 determinant requests per CLI/MCP and 20 Gaussian determinant ABI checks. Bounded shared Gaussian FLINT determinant, including exact Gaussian source and final projection. This is not the current integrated candidate or complete native matrix acceptance."
         }
       ]
     },
@@ -6020,6 +6068,14 @@
           "sourceFingerprint": "39fc5a588c37411b30ad7174cea9b33e807ca03f70da1147eda3bde85f2b2cf1",
           "record": "Docs/Evidence/Cloud-OptimizedSign70.json",
           "scope": "38 optimized Linux tests and all 14 centered affine requests per optimized helper on the additional zero-sign patch."
+        },
+        {
+          "sourceCommit": "ffdd5d19e21d1b7154b3184a6d39bf45987725e6",
+          "evidenceCommit": "fe34a1235084d2561246bd92a8b2df8abe010177",
+          "sourceFingerprint": "21af1890331df63568fc32c23e9330a8ed2440d62f8f20a1680acf1821eabc15",
+          "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52978934475",
+          "record": "Docs/Evidence/ComplexMatrixUnified-After-Summary.json",
+          "scope": "47 original/new XCTest methods passed; CLI/MCP each retain original 32 inverse requests and 7 unified-entry requests; 42 rational inverse and 10 Gaussian inverse C ABI checks passed. Bare MathEngine, installed engine, workspace, CLI/MCP and negative powers share the same bounded exact backend, final residual contract and signed-zero handling. Original fixtures and tolerances unchanged. Current full integration, Mac and physical acceptance remain pending."
         }
       ]
     },
@@ -10743,13 +10799,13 @@
     }
   ],
   "developmentCheckpoint": {
-    "build": 71,
-    "branch": "codex/cloud-rational-native-20261231",
+    "build": 73,
+    "branch": "codex/cloud-computation-20261231",
     "restoredCommit": "1d0745ae81c70933db1561661dfa92bdc8ed5745",
-    "implementationParent": "8c0f3145bb37a741d34f03bbc6dff908b4db3605",
+    "implementationParent": "c215854b9d8c836cfa8c5af4889bb52398f31cb8",
     "continuation": "Docs/DevelopmentProgress.md",
-    "validation": "Both actual Darwin debug helpers stopped at ___chkstk_darwin in PrattParser.prefix during re-evaluation of a returned derivative. The isolated original release helpers passed 20/20 each. On Linux the same first unanswered CLI input failed at 512 KiB in parse alone. Evaluating an already parsed expression succeeded. The parser now stores pending grammar rules on an explicit stack. All 18 replays (three batches, two protocols, three stack sizes) completed, all 15 focused XCTest passed and 6,736 old/new CLI comparisons returned identical syntax trees or errors.",
-    "ciStatus": "This local source has no Mac or physical acceptance yet. Read the latest source-specific links in Docs/DevelopmentProgress.md.",
+    "validation": "Build 73 integrates the explicit parser stack on the 71 line with the parallel 72 verification evidence. All earlier results remain scoped to their tested sources.",
+    "ciStatus": "A separate native focused run on c215854 is independent of final integrated evidence.",
     "sourceIdentity": "Actual sourceCommit and sourceFingerprint are recorded by the executing CI tools; neither is invented before the integration commit.",
     "releaseStatus": "Blocked; all 358 original requirements remain pending final acceptance.",
     "latestActualNativeMultiwindow": {
@@ -10873,7 +10929,7 @@
       "geometryHistoricalRun": "https://github.com/airanluo-dot/Axiom/actions/runs/52938364155",
       "autosaveControlResults": "Docs/Evidence/Cloud-AutosaveControls65.json"
     },
-    "sourceFingerprint": "fcfe1474b3c5bad892f284399416abddbd0bb22c5a158b0f10646359a0661206",
+    "sourceFingerprint": "ec17f794597e3acbe5696cbf5019fef78244e374ecb3f27fa116b6a796b4973e",
     "moduleReferenceResults": "Docs/Evidence/Cloud-ParsingStack71.json",
     "previousCI": "https://github.com/airanluo-dot/Axiom/actions/runs/52966194388",
     "previousCIResults": "Docs/Evidence/Cloud-Native-d47f6f6.json",
@@ -10956,6 +11012,7 @@
       "integratedVerification": "not-run"
     },
     "priorPortableVerification": "Docs/Evidence/Cloud-clean70-Results.json",
-    "priorRun": "https://github.com/airanluo-dot/Axiom/actions/runs/52980778444"
+    "priorRun": "https://github.com/airanluo-dot/Axiom/actions/runs/52980778444",
+    "concurrentIntegration": "20806baff570f386935f396df2e39245df87bc6e"
   }
 }

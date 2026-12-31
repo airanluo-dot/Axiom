@@ -495,6 +495,29 @@ def main():
 
 
 class GateControls(unittest.TestCase):
+    def test_actual_settings_require_both_unique_targets_and_the_same_host_binary(self):
+        with TemporaryDirectory() as directory:
+            derived = Path(directory).resolve()
+            products = derived / 'Build/Products/Debug'
+            executable = products / 'Axiom.app/Contents/MacOS/Axiom'
+            host = {'target': 'AxiomMac', 'buildSettings': {
+                'TARGET_BUILD_DIR': str(products), 'FULL_PRODUCT_NAME': 'Axiom.app',
+                'EXECUTABLE_PATH': 'Axiom.app/Contents/MacOS/Axiom',
+                'PRODUCT_MODULE_NAME': 'AxiomMac', 'PRODUCT_BUNDLE_IDENTIFIER': APP_IDENTIFIER,
+                'ENABLE_TESTABILITY': 'YES'}}
+            test = {'target': TARGET, 'buildSettings': {
+                'TEST_HOST': str(executable), 'BUNDLE_LOADER': str(executable)}}
+            self.assertEqual(check_build_settings([host, test], derived), products / 'Axiom.app')
+            wrong_host = deepcopy(host)
+            wrong_host['buildSettings']['PRODUCT_MODULE_NAME'] = 'UnrelatedModule'
+            wrong_loader = deepcopy(test)
+            wrong_loader['buildSettings']['BUNDLE_LOADER'] = str(products / 'other')
+            for values in ([test], [host], [host, test, test], [host, host, test],
+                           [wrong_host, test], [host, wrong_loader]):
+                with self.subTest(targets=[item['target'] for item in values]), self.assertRaises(RuntimeError):
+                    check_build_settings(values, derived)
+
+
     def test_build_settings_require_both_targets_and_consistent_executables(self):
         with TemporaryDirectory() as folder:
             derived = Path(folder).resolve()

@@ -246,3 +246,32 @@ are in the after summary and consolidated receipt.
 No code or documentation from the parallel early-trial release-policy changes
 is part of this isolated branch. The complete original Beta 1 acceptance
 conditions remain required.
+
+
+## Native parser boundary and integration replay
+
+The [initial Mac debug replay](https://github.com/airanluo-dot/Axiom/actions/runs/52986739076)
+ran 20 integration requests and differentiated 19 returned primitives per
+interface. During re-evaluation the CLI returned 89 of 264 responses, then
+stopped while parsing the returned derivative for the numerator 2x+3 over
+(x²+1)² at x=−2. MCP stopped in the same pair of recursive parser functions.
+The system stack probe was the first frame in both captured traces.
+The original optimized helpers passed all 20 cases. The independent Linux
+replay, matched by the exact request bytes, and both original configurations
+are in the [source-specific record](Evidence/Cloud-ParsingStack71.json).
+
+The parser now keeps pending grammar rules on an explicit stack, preserving
+the original logical depth, right-associative powers, list syntax, and UTF-8
+error ranges. A 512 KiB Swift worker test uses the actual primitive and
+derivative text returned by the engine. The checker saves each protocol
+batch before decoding, so failure of one adapter retains both transcripts.
+Only the normal debug and optimized runs count for their own results.
+
+The [focused verification](https://github.com/airanluo-dot/Axiom/actions/runs/52988233315)
+uses the repaired parser. The combined Mac workflow checks the original
+debug inputs and the separately packaged executables. Reproduce a run with
+
+```sh
+python3 script/test_rational_partial_fractions_reference.py --binary-dir .build/debug
+python3 script/diagnose_rational_integration.py --binary-dir .build/debug --receipt artifacts/rational-partial-fractions/ReferenceResults.json --output artifacts/rational-diagnostics
+```

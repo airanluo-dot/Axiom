@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "sourceCommit": "6804f15a51350796324e3038c6eebcad0b6dd9a5",
+  "requestedPRHead": "91436f020721b4501ebf97203dd367407fec47cb",
+  "sourceFingerprint": "dd6a66dd1c06dbfbac5e5cdec413e003720644868e3241138c694524fe9d4d79",
+  "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52976879480",
+  "jobID": 164026211498,
+  "originalJobLogSHA256": "ac0adaa8f595d3530712b68b8245fc1728d7bf16d078fef0919b13db8718a162",
+  "transport": "Original completed-job BEGIN/DATA/END frames; every index, byte count and SHA-256 verified",
+  "files": [
+    {
+      "path": "portable-tests.xml",
+      "bytes": 241974,
+      "sha256": "9807aa1aa862a6033a830d386ecf8413fd0e2ad84d831a7c49386fd1544b6c9f",
+      "testcases": 1502,
+      "uniqueIdentities": 1502,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "portable-tests-swift-testing.xml",
+      "bytes": 10486,
+      "sha256": "747c545a6924ac42ad001531847ac986ccd28023e452297f4bcdae89643e538d",
+      "testcases": 75,
+      "uniqueIdentities": 75,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "path": "protocol/ReferenceSuiteResults.json",
+      "bytes": 31966,
+      "sha256": "b0e32c7d381186dfbb1ec50aa9539ff96ced1fe5824cfe8062dfcba000fb5317",
+      "referenceSuites": 71,
+      "failed": 0,
+      "passed": true,
+      "worktreeChanges": []
+    }
+  ],
+  "hashLibrary": {
+    "name": "js-sha256",
+    "version": "0.11.1",
+    "source": "https://github.com/emn178/js-sha256/blob/v0.11.1/src/sha256.js",
+    "sourceSHA256": "2db6c8e554fbee14672368a0d7551a8ddd841ee96c91526eb7987a0179cfc717",
+    "license": "MIT"
+  },
+  "scope": "The actual Build 69 PR merge Linux run only. Does not establish strict release policy, optimized Release builds, native Mac/Finder, physical acceptance or this later integration.",
+  "runAttempt": 1,
+  "actualCompiler": "Swift version 6.2.4 (swift-6.2.4-RELEASE)",
+  "containerImage": "swift:6.2-noble@sha256:0c3cb5ee1d26d362bed002529027e9eda5389bd67319a2bb0734ede78be6e122",
+  "nativeAttempt1": {
+    "conclusion": "cancelled",
+    "steps": [],
+    "runnerID": 0
+  },
+  "nativeJobRetryRequested": true
+}
