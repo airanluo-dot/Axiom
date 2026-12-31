@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Independently check geometric norm differences before binary64 projection."""
 from decimal import Decimal, localcontext
+from fractions import Fraction
 import math
 from pathlib import Path
 
@@ -16,19 +17,39 @@ def binary64(value):
 
 
 def distance_difference(first, second, *, radius=None, other=None):
-    """Test-only Decimal arithmetic over the exact binary64 input values."""
+    """Exact Fraction numerator; Decimal only evaluates the positive denominator."""
+    def exact(value):
+        binary64(value)
+        return Fraction(float(value))
+    def square(a, b):
+        return sum(((exact(x) - exact(y)) ** 2 for x, y in zip(a, b)), Fraction(0))
+    left = square(first, second)
+    right = exact(radius) ** 2 if radius is not None else square(*other)
+    difference = left - right
+    if not difference:
+        return Decimal(0)
     with localcontext() as context:
         context.prec = 256
-        def square(a, b):
-            return sum((binary64(x) - binary64(y)) ** 2 for x, y in zip(a, b))
-        left = square(first, second)
-        right = binary64(radius) ** 2 if radius is not None else square(*other)
-        if left == right:
-            return Decimal(0)
-        # Subtract the two independent high-precision roots. This reference
-        # does not call the product's rationalized residual implementation.
-        return left.sqrt() - right.sqrt()
+        def decimal(value):
+            return Decimal(value.numerator) / Decimal(value.denominator)
+        # The numerator is exact even when the squared lengths agree at
+        # hundreds of leading digits. Only positive roots are added here.
+        return decimal(difference) / (decimal(left).sqrt() + decimal(right).sqrt())
 
+
+def verify_reference_arithmetic():
+    tiny = math.ulp(0.0)
+    below_binary64 = distance_difference((0, 0), (1, tiny), radius=1)
+    if not 0 < below_binary64 < binary64(tiny) or float(below_binary64) != 0:
+        raise ValueError('The independent reference lost the exact sub-binary64 square difference')
+    reversed_value = distance_difference((0, 0), (1, 0), other=((0, 0), (1, tiny)))
+    if reversed_value >= 0:
+        raise ValueError('The independent reference lost the difference sign')
+    if distance_difference((0, 0), (3, 4), radius=5) != 0:
+        raise ValueError('The independent reference changed a true Pythagorean zero')
+    largest = float.fromhex('0x1.fffffffffffffp1023')
+    if distance_difference((-largest, 0), (largest, 0), other=((0, -largest), (0, largest))) != 0:
+        raise ValueError('The independent reference lost equality of individually overflowing lengths')
 
 def point_coordinates(value):
     if set(value) != {'x', 'y'}:
@@ -116,6 +137,8 @@ def check(case, output, error):
 
 
 if __name__ == '__main__':
+    verify_reference_arithmetic()
+    print('Independent exact-numerator reference controls: 4 passed')
     raise SystemExit(main(
         fixture_path=ROOT / 'Docs/ValidationCases/GeometryConstraintResiduals.json',
         default_output=ROOT / 'artifacts/geometry-measurement/ResidualReferenceResults.json',

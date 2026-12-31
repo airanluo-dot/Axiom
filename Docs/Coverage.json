@@ -3708,7 +3708,7 @@
       "module": "AxiomGeometry",
       "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
       "implementation": "partial",
-      "automatedVerification": "partial_pass",
+      "automatedVerification": "failed",
       "acceptance": "pending",
       "evidence": [
         {
@@ -3717,6 +3717,12 @@
           "referenceResults": "Docs/Evidence/Build52-ReferenceResults.json",
           "sourceFingerprint": "d866597f98b300131bd1f17e297737d7f63631b2447ba4cad3282844d1316cf0",
           "scope": "Selected exact topology/projection, stable sorting and mixed-comparison regressions passed in 826 XCTest/58 SwiftTesting and 21 actual CLI/MCP independent references; not full geometry/list or native acceptance."
+        },
+        {
+          "record": "Docs/Evidence/Cloud-LinearInputsBefore.json",
+          "sourceFingerprint": "712ce12206fe8f33dd6306e74d3bc59b05745998443a1cf883f3f188ff368185",
+          "build": 65,
+          "scope": "New linear projection checks failed in the pre-repair baseline."
         }
       ]
     },
@@ -4069,7 +4075,7 @@
       "module": "AxiomGeometry",
       "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
       "implementation": "partial",
-      "automatedVerification": "partial_pass",
+      "automatedVerification": "failed",
       "acceptance": "pending",
       "evidence": [
         {
@@ -4084,6 +4090,12 @@
           "sourceFingerprint": "abdebbd7f4c7f77478c0f2aa44bece963ccf487dbcb9c8c01d8a58ccbb573082",
           "record": "Docs/Evidence/Cloud-GeometryMeasurements.json",
           "scope": "7 fixed planar reference cases through CLI and MCP. See each analytic basis and raw responses in the named fixture and archive."
+        },
+        {
+          "record": "Docs/Evidence/Cloud-LinearInputsBefore.json",
+          "sourceFingerprint": "712ce12206fe8f33dd6306e74d3bc59b05745998443a1cf883f3f188ff368185",
+          "build": 65,
+          "scope": "New linear projection checks failed in the pre-repair baseline."
         }
       ]
     },
@@ -4500,7 +4512,7 @@
       "module": "AxiomGeometry",
       "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
       "implementation": "partial",
-      "automatedVerification": "partial_pass",
+      "automatedVerification": "failed",
       "acceptance": "pending",
       "evidence": [
         {
@@ -4526,6 +4538,12 @@
           "sourceFingerprint": "90412f283501989be7610ef05a90a1cdbc2ce8c0e06f04513207cf4a6f3fc8d3",
           "record": "Docs/Evidence/Cloud-ConstraintProbeMerge.json",
           "scope": "The original distant probe still gives a range error, while the local solver reports the actual nonzero residual and original convergence test."
+        },
+        {
+          "record": "Docs/Evidence/Cloud-LinearInputsBefore.json",
+          "sourceFingerprint": "712ce12206fe8f33dd6306e74d3bc59b05745998443a1cf883f3f188ff368185",
+          "build": 65,
+          "scope": "New linear projection checks failed in the pre-repair baseline."
         }
       ]
     },
@@ -8754,19 +8772,19 @@
     "branch": "codex/cloud-computation-20261231",
     "restoredCommit": "1d0745ae81c70933db1561661dfa92bdc8ed5745",
     "continuation": "Docs/DevelopmentProgress.md",
-    "validation": "Fixed natural-command integration and equation solving with a professional precision preference. Document bindings resolve for ordinary operations. Only scalar decimal evaluation defers its source definitions. Preview preserves the requested digits. Linux passed 185 XCTest and two Swift Testing cases. Both actual interfaces improved from 7/9 to all nine fixed cases and retained high-precision, context, polynomial and lazy-angle results.",
+    "validation": "Reproduced 7 failed methods out of 9 new geometry regressions. Both helpers passed 7 of 14 original linear cases. Stored inputs at the smallest positive coordinate went through exact decimal interpretation. Projection of tiny or huge segments collapsed, and a representable final distance could suffer intermediate overflow. These are observed failures.",
     "verificationRecord": "Docs/OfflineContinuation-2026-12-31.md",
     "previousImplementationCommit": "1e97c96009098713cdb685c8a74220401dfb4e3d",
-    "implementationParent": "fc76c4fc33af21a9a10b9ab6585b6baf78641554",
+    "implementationParent": "bea175ace144468caf79644541923420165edfca",
     "previousReferenceResults": "Docs/Evidence/Build60-ReferenceResults.json",
     "previousCI": "https://github.com/airanluo-dot/Axiom/actions/runs/52914142268",
     "previousCIResults": "Docs/Evidence/Cloud-Build64-Native.json",
     "ciStatus": "This local source has no Mac or physical acceptance yet. Read the latest source-specific links in Docs/DevelopmentProgress.md.",
-    "sourceFingerprint": "b5564b7eb55a7b7ef80cf383d6d91dc64465009f8ced7d845d6fc200c6138f27",
+    "sourceFingerprint": "712ce12206fe8f33dd6306e74d3bc59b05745998443a1cf883f3f188ff368185",
     "previousNativeCIResults": "Docs/Evidence/Cloud-Build64-Native.json",
     "lastCompleteSharedSourceFingerprint": "3c3be67526a7afe257021f790b0a1daadfc85eea998a93c502ce55f39af0476d",
     "lastCompleteSharedReferenceResults": "Docs/Evidence/Cloud-build64-Results.json",
-    "moduleReferenceResults": "Docs/Evidence/Cloud-NaturalContext65.json",
+    "moduleReferenceResults": "Docs/Evidence/Cloud-LinearInputsBefore.json",
     "conicReferenceResults": "Docs/Evidence/Build60-Conic-Results.json",
     "normalReferenceResults": "Docs/Evidence/Build60-Normal-Results.json",
     "mergedSource": "7fc342f9dfa52d29f13a1a15938791c10098ab0d",

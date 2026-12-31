@@ -1,0 +1,1014 @@
+{
+  "schemaVersion": 1,
+  "scope": "Native segment interpolation controls, actual geometry drag projection and frozen point-on-line constraints. Expected values are independently derived from the binary64 request with Fraction; no expected result is sent to the product.",
+  "cases": [
+    {
+      "id": "subnormal-constant-interpolation",
+      "request": {
+        "operation": "geometry",
+        "arguments": {
+          "op": "evaluate",
+          "geometry": {
+            "nodes": [
+              {
+                "id": "a",
+                "label": "a",
+                "construction": {
+                  "freePoint": {
+                    "_0": {
+                      "x": 5e-324,
+                      "y": 0
+                    }
+                  }
+                }
+              },
+              {
+                "id": "b",
+                "label": "b",
+                "construction": {
+                  "freePoint": {
+                    "_0": {
+                      "x": 5e-324,
+                      "y": 0
+                    }
+                  }
+                }
+              },
+              {
+                "id": "s",
+                "label": "s",
+                "construction": {
+                  "segment": {
+                    "from": "a",
+                    "to": "b"
+                  }
+                }
+              },
+              {
+                "id": "g",
+                "label": "g",
+                "construction": {
+                  "pointOnSegment": {
+                    "segment": "s",
+                    "parameter": 0.5
+                  }
+                }
+              }
+            ],
+            "constraints": []
+          }
+        }
+      },
+      "expected": {
+        "kind": "interpolation",
+        "id": "g",
+        "coverageIDs": [
+          "GEO-025",
+          "GEO-036"
+        ]
+      }
+    },
+    {
+      "id": "subnormal-neighbor-midpoint",
+      "request": {
+        "operation": "geometry",
+        "arguments": {
+          "op": "evaluate",
+          "geometry": {
+            "nodes": [
+              {
+                "id": "a",
+                "label": "a",
+                "construction": {
+                  "freePoint": {
+                    "_0": {
+                      "x": 5e-324,
+                      "y": 0
+                    }
+                  }
+                }
+              },
+              {
+                "id": "b",
+                "label": "b",
+                "construction": {
+                  "freePoint": {
+                    "_0": {
+                      "x": 1e-323,
+                      "y": 0
+                    }
+                  }
+                }
+              },
+              {
+                "id": "s",
+                "label": "s",
+                "construction": {
+                  "segment": {
+                    "from": "a",
+                    "to": "b"
+                  }
+                }
+              },
+              {
+                "id": "g",
+                "label": "g",
+                "construction": {
+                  "pointOnSegment": {
+                    "segment": "s",
+                    "parameter": 0.5
+                  }
+                }
+              }
+            ],
+            "constraints": []
+          }
+        }
+      },
+      "expected": {
+        "kind": "interpolation",
+        "id": "g",
+        "coverageIDs": [
+          "GEO-025",
+          "GEO-036"
+        ]
+      }
+    },
+    {
+      "id": "unrepresentable-nonzero-midpoint",
+      "request": {
+        "operation": "geometry",
+        "arguments": {
+          "op": "evaluate",
+          "geometry": {
+            "nodes": [
+              {
+                "id": "a",
+                "label": "a",
+                "construction": {
+                  "freePoint": {
+                    "_0": {
+                      "x": 0,
+                      "y": 0
+                    }
+                  }
+                }
+              },
+              {
+                "id": "b",
+                "label": "b",
+                "construction": {
+                  "freePoint": {
+                    "_0": {
+                      "x": 5e-324,
+                      "y": 0
+                    }
+                  }
+                }
+              },
+              {
+                "id": "s",
+                "label": "s",
+                "construction": {
+                  "segment": {
+                    "from": "a",
+                    "to": "b"
+                  }
+                }
+              },
+              {
+                "id": "g",
+                "label": "g",
+                "construction": {
+                  "pointOnSegment": {
+                    "segment": "s",
+                    "parameter": 0.5
+                  }
+                }
+              }
+            ],
+            "constraints": []
+          }
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "code": "resource_limit",
+        "coverageIDs": [
+          "GEO-025",
+          "GEO-036"
+        ]
+      }
+    },
+    {
+      "id": "drag-large",
+      "request": {
+        "operation": "geometry",
+        "arguments": {
+          "op": "move",
+          "geometry": {
+            "nodes": [
+              {
+                "id": "a",
+                "label": "a",
+                "construction": {
+                  "freePoint": {
+                    "_0": {
+                      "x": 0,
+                      "y": 0
+                    }
+                  }
+                }
+              },
+              {
+                "id": "b",
+                "label": "b",
+                "construction": {
+                  "freePoint": {
+                    "_0": {
+                      "x": 3.3810849992682576e+271,
+                      "y": 0
+                    }
+                  }
+                }
+              },
+              {
+                "id": "s",
+                "label": "s",
+                "construction": {
+                  "segment": {
+                    "from": "a",
+                    "to": "b"
+                  }
+                }
+              },
+              {
+                "id": "g",
+                "label": "g",
+                "construction": {
+                  "pointOnSegment": {
+                    "segment": "s",
+                    "parameter": 0.5
+                  }
+                }
+              }
+            ],
+            "constraints": []
+          },
+          "id": "g",
+          "x": 8.452712498170644e+270,
+          "y": 8.452712498170644e+270
+        }
+      },
+      "expected": {
+        "kind": "projection",
+        "coverageIDs": [
+          "GEO-025",
+          "GEO-036"
+        ]
+      }
+    },
+    {
+      "id": "drag-tiny",
+      "request": {
+        "operation": "geometry",
+        "arguments": {
+          "op": "move",
+          "geometry": {
+            "nodes": [
+              {
+                "id": "a",
+                "label": "a",
+                "construction": {
+                  "freePoint": {
+                    "_0": {
+                      "x": 0,
+                      "y": 0
+                    }
+                  }
+                }
+              },
+              {
+                "id": "b",
+                "label": "b",
+                "construction": {
+                  "freePoint": {
+                    "_0": {
+                      "x": 4.732208744667099e-271,
+                      "y": 0
+                    }
+                  }
+                }
+              },
+              {
+                "id": "s",
+                "label": "s",
+                "construction": {
+                  "segment": {
+                    "from": "a",
+                    "to": "b"
+                  }
+                }
+              },
+              {
+                "id": "g",
+                "label": "g",
+                "construction": {
+                  "pointOnSegment": {
+                    "segment": "s",
+                    "parameter": 0.5
+                  }
+                }
+              }
+            ],
+            "constraints": []
+          },
+          "id": "g",
+          "x": 1.1830521861667747e-271,
+          "y": 1.1830521861667747e-271
+        }
+      },
+      "expected": {
+        "kind": "projection",
+        "coverageIDs": [
+          "GEO-025",
+          "GEO-036"
+        ]
+      }
+    },
+    {
+      "id": "drag-subnormal",
+      "request": {
+        "operation": "geometry",
+        "arguments": {
+          "op": "move",
+          "geometry": {
+            "nodes": [
+              {
+                "id": "a",
+                "label": "a",
+                "construction": {
+                  "freePoint": {
+                    "_0": {
+                      "x": 0,
+                      "y": 0
+                    }
+                  }
+                }
+              },
+              {
+                "id": "b",
+                "label": "b",
+                "construction": {
+                  "freePoint": {
+                    "_0": {
+                      "x": 2e-323,
+                      "y": 0
+                    }
+                  }
+                }
+              },
+              {
+                "id": "s",
+                "label": "s",
+                "construction": {
+                  "segment": {
+                    "from": "a",
+                    "to": "b"
+                  }
+                }
+              },
+              {
+                "id": "g",
+                "label": "g",
+                "construction": {
+                  "pointOnSegment": {
+                    "segment": "s",
+                    "parameter": 0.5
+                  }
+                }
+              }
+            ],
+            "constraints": []
+          },
+          "id": "g",
+          "x": 5e-324,
+          "y": 5e-324
+        }
+      },
+      "expected": {
+        "kind": "projection",
+        "coverageIDs": [
+          "GEO-025",
+          "GEO-036"
+        ]
+      }
+    },
+    {
+      "id": "drag-ordinary",
+      "request": {
+        "operation": "geometry",
+        "arguments": {
+          "op": "move",
+          "geometry": {
+            "nodes": [
+              {
+                "id": "a",
+                "label": "a",
+                "construction": {
+                  "freePoint": {
+                    "_0": {
+                      "x": 0,
+                      "y": 0
+                    }
+                  }
+                }
+              },
+              {
+                "id": "b",
+                "label": "b",
+                "construction": {
+                  "freePoint": {
+                    "_0": {
+                      "x": 4,
+                      "y": 0
+                    }
+                  }
+                }
+              },
+              {
+                "id": "s",
+                "label": "s",
+                "construction": {
+                  "segment": {
+                    "from": "a",
+                    "to": "b"
+                  }
+                }
+              },
+              {
+                "id": "g",
+                "label": "g",
+                "construction": {
+                  "pointOnSegment": {
+                    "segment": "s",
+                    "parameter": 0.5
+                  }
+                }
+              }
+            ],
+            "constraints": []
+          },
+          "id": "g",
+          "x": 1,
+          "y": 1
+        }
+      },
+      "expected": {
+        "kind": "projection",
+        "coverageIDs": [
+          "GEO-025",
+          "GEO-036"
+        ]
+      }
+    },
+    {
+      "id": "drag-opposite-finite-endpoints",
+      "request": {
+        "operation": "geometry",
+        "arguments": {
+          "op": "move",
+          "geometry": {
+            "nodes": [
+              {
+                "id": "a",
+                "label": "a",
+                "construction": {
+                  "freePoint": {
+                    "_0": {
+                      "x": -1.7976931348623157e+308,
+                      "y": 0
+                    }
+                  }
+                }
+              },
+              {
+                "id": "b",
+                "label": "b",
+                "construction": {
+                  "freePoint": {
+                    "_0": {
+                      "x": 1.7976931348623157e+308,
+                      "y": 0
+                    }
+                  }
+                }
+              },
+              {
+                "id": "s",
+                "label": "s",
+                "construction": {
+                  "segment": {
+                    "from": "a",
+                    "to": "b"
+                  }
+                }
+              },
+              {
+                "id": "g",
+                "label": "g",
+                "construction": {
+                  "pointOnSegment": {
+                    "segment": "s",
+                    "parameter": 0.5
+                  }
+                }
+              }
+            ],
+            "constraints": []
+          },
+          "id": "g",
+          "x": 0,
+          "y": 1
+        }
+      },
+      "expected": {
+        "kind": "projection",
+        "coverageIDs": [
+          "GEO-025",
+          "GEO-036"
+        ]
+      }
+    },
+    {
+      "id": "drag-clamp-before",
+      "request": {
+        "operation": "geometry",
+        "arguments": {
+          "op": "move",
+          "geometry": {
+            "nodes": [
+              {
+                "id": "a",
+                "label": "a",
+                "construction": {
+                  "freePoint": {
+                    "_0": {
+                      "x": 0,
+                      "y": 0
+                    }
+                  }
+                }
+              },
+              {
+                "id": "b",
+                "label": "b",
+                "construction": {
+                  "freePoint": {
+                    "_0": {
+                      "x": 4,
+                      "y": 0
+                    }
+                  }
+                }
+              },
+              {
+                "id": "s",
+                "label": "s",
+                "construction": {
+                  "segment": {
+                    "from": "a",
+                    "to": "b"
+                  }
+                }
+              },
+              {
+                "id": "g",
+                "label": "g",
+                "construction": {
+                  "pointOnSegment": {
+                    "segment": "s",
+                    "parameter": 0.5
+                  }
+                }
+              }
+            ],
+            "constraints": []
+          },
+          "id": "g",
+          "x": -1,
+          "y": 2
+        }
+      },
+      "expected": {
+        "kind": "projection",
+        "coverageIDs": [
+          "GEO-025",
+          "GEO-036"
+        ]
+      }
+    },
+    {
+      "id": "drag-clamp-after",
+      "request": {
+        "operation": "geometry",
+        "arguments": {
+          "op": "move",
+          "geometry": {
+            "nodes": [
+              {
+                "id": "a",
+                "label": "a",
+                "construction": {
+                  "freePoint": {
+                    "_0": {
+                      "x": 0,
+                      "y": 0
+                    }
+                  }
+                }
+              },
+              {
+                "id": "b",
+                "label": "b",
+                "construction": {
+                  "freePoint": {
+                    "_0": {
+                      "x": 4,
+                      "y": 0
+                    }
+                  }
+                }
+              },
+              {
+                "id": "s",
+                "label": "s",
+                "construction": {
+                  "segment": {
+                    "from": "a",
+                    "to": "b"
+                  }
+                }
+              },
+              {
+                "id": "g",
+                "label": "g",
+                "construction": {
+                  "pointOnSegment": {
+                    "segment": "s",
+                    "parameter": 0.5
+                  }
+                }
+              }
+            ],
+            "constraints": []
+          },
+          "id": "g",
+          "x": 5,
+          "y": 2
+        }
+      },
+      "expected": {
+        "kind": "projection",
+        "coverageIDs": [
+          "GEO-025",
+          "GEO-036"
+        ]
+      }
+    },
+    {
+      "id": "drag-degenerate",
+      "request": {
+        "operation": "geometry",
+        "arguments": {
+          "op": "move",
+          "geometry": {
+            "nodes": [
+              {
+                "id": "a",
+                "label": "a",
+                "construction": {
+                  "freePoint": {
+                    "_0": {
+                      "x": 1,
+                      "y": 0
+                    }
+                  }
+                }
+              },
+              {
+                "id": "b",
+                "label": "b",
+                "construction": {
+                  "freePoint": {
+                    "_0": {
+                      "x": 1,
+                      "y": 0
+                    }
+                  }
+                }
+              },
+              {
+                "id": "s",
+                "label": "s",
+                "construction": {
+                  "segment": {
+                    "from": "a",
+                    "to": "b"
+                  }
+                }
+              },
+              {
+                "id": "g",
+                "label": "g",
+                "construction": {
+                  "pointOnSegment": {
+                    "segment": "s",
+                    "parameter": 0.5
+                  }
+                }
+              }
+            ],
+            "constraints": []
+          },
+          "id": "g",
+          "x": 2,
+          "y": 2
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "code": "operation_error",
+        "coverageIDs": [
+          "GEO-025",
+          "GEO-036"
+        ]
+      }
+    },
+    {
+      "id": "line-finite-cancellation",
+      "request": {
+        "operation": "geometry",
+        "arguments": {
+          "op": "constraints",
+          "geometry": {
+            "nodes": [
+              {
+                "id": "a",
+                "label": "a",
+                "construction": {
+                  "freePoint": {
+                    "_0": {
+                      "x": 1.3482698511467367e+308,
+                      "y": 0
+                    }
+                  }
+                },
+                "parameterExpressions": {
+                  "x": "builtin(real,1.3482698511467367e+308)",
+                  "y": "builtin(real,0)"
+                }
+              },
+              {
+                "id": "b",
+                "label": "b",
+                "construction": {
+                  "freePoint": {
+                    "_0": {
+                      "x": 0,
+                      "y": 1.3482698511467367e+308
+                    }
+                  }
+                },
+                "parameterExpressions": {
+                  "x": "builtin(real,0)",
+                  "y": "builtin(real,1.3482698511467367e+308)"
+                }
+              },
+              {
+                "id": "p",
+                "label": "p",
+                "construction": {
+                  "freePoint": {
+                    "_0": {
+                      "x": 1.7976931348623157e+308,
+                      "y": 1.7976931348623157e+308
+                    }
+                  }
+                },
+                "parameterExpressions": {
+                  "x": "builtin(real,1.7976931348623157e+308)",
+                  "y": "builtin(real,1.7976931348623157e+308)"
+                }
+              },
+              {
+                "id": "l",
+                "label": "l",
+                "construction": {
+                  "line": {
+                    "through": "a",
+                    "and": "b"
+                  }
+                }
+              }
+            ],
+            "constraints": [
+              {
+                "pointOnLine": {
+                  "point": "p",
+                  "line": "l"
+                }
+              }
+            ]
+          },
+          "iterations": 1,
+          "tolerance": 1e-8
+        }
+      },
+      "expected": {
+        "kind": "line-residual",
+        "coverageIDs": [
+          "GEO-025",
+          "GEO-036"
+        ]
+      }
+    },
+    {
+      "id": "line-nonzero-below-binary64",
+      "request": {
+        "operation": "geometry",
+        "arguments": {
+          "op": "constraints",
+          "geometry": {
+            "nodes": [
+              {
+                "id": "a",
+                "label": "a",
+                "construction": {
+                  "freePoint": {
+                    "_0": {
+                      "x": 0,
+                      "y": 0
+                    }
+                  }
+                },
+                "parameterExpressions": {
+                  "x": "builtin(real,0)",
+                  "y": "builtin(real,0)"
+                }
+              },
+              {
+                "id": "b",
+                "label": "b",
+                "construction": {
+                  "freePoint": {
+                    "_0": {
+                      "x": 1,
+                      "y": -0.25
+                    }
+                  }
+                },
+                "parameterExpressions": {
+                  "x": "builtin(real,1)",
+                  "y": "builtin(real,-0.25)"
+                }
+              },
+              {
+                "id": "p",
+                "label": "p",
+                "construction": {
+                  "freePoint": {
+                    "_0": {
+                      "x": 5e-324,
+                      "y": 0
+                    }
+                  }
+                },
+                "parameterExpressions": {
+                  "x": "builtin(real,5e-324)",
+                  "y": "builtin(real,0)"
+                }
+              },
+              {
+                "id": "l",
+                "label": "l",
+                "construction": {
+                  "line": {
+                    "through": "a",
+                    "and": "b"
+                  }
+                }
+              }
+            ],
+            "constraints": [
+              {
+                "pointOnLine": {
+                  "point": "p",
+                  "line": "l"
+                }
+              }
+            ]
+          },
+          "iterations": 1,
+          "tolerance": 5e-324
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "code": "resource_limit",
+        "coverageIDs": [
+          "GEO-025",
+          "GEO-036"
+        ]
+      }
+    },
+    {
+      "id": "line-exact-zero",
+      "request": {
+        "operation": "geometry",
+        "arguments": {
+          "op": "constraints",
+          "geometry": {
+            "nodes": [
+              {
+                "id": "a",
+                "label": "a",
+                "construction": {
+                  "freePoint": {
+                    "_0": {
+                      "x": 0,
+                      "y": 0
+                    }
+                  }
+                },
+                "parameterExpressions": {
+                  "x": "builtin(real,0)",
+                  "y": "builtin(real,0)"
+                }
+              },
+              {
+                "id": "b",
+                "label": "b",
+                "construction": {
+                  "freePoint": {
+                    "_0": {
+                      "x": 1,
+                      "y": -0.25
+                    }
+                  }
+                },
+                "parameterExpressions": {
+                  "x": "builtin(real,1)",
+                  "y": "builtin(real,-0.25)"
+                }
+              },
+              {
+                "id": "p",
+                "label": "p",
+                "construction": {
+                  "freePoint": {
+                    "_0": {
+                      "x": 0,
+                      "y": 0
+                    }
+                  }
+                },
+                "parameterExpressions": {
+                  "x": "builtin(real,0)",
+                  "y": "builtin(real,0)"
+                }
+              },
+              {
+                "id": "l",
+                "label": "l",
+                "construction": {
+                  "line": {
+                    "through": "a",
+                    "and": "b"
+                  }
+                }
+              }
+            ],
+            "constraints": [
+              {
+                "pointOnLine": {
+                  "point": "p",
+                  "line": "l"
+                }
+              }
+            ]
+          },
+          "iterations": 1,
+          "tolerance": 1e-8
+        }
+      },
+      "expected": {
+        "kind": "line-residual",
+        "coverageIDs": [
+          "GEO-025",
+          "GEO-036"
+        ]
+      }
+    }
+  ]
+}

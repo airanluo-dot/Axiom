@@ -1,5 +1,15 @@
 # Axiom development continuation
 
+## LinearInputsBefore on `codex/cloud-computation-20261231`, build 65
+
+Parent `bea175ace144468caf79644541923420165edfca`. The source fingerprint is
+`712ce12206fe8f33dd6306e74d3bc59b05745998443a1cf883f3f188ff368185`. [Results and commands](Evidence/Cloud-LinearInputsBefore.json)
+and [raw outputs](Evidence/Cloud-LinearInputsBefore.zip) are from Linux before the push.
+
+Reproduced 7 failed methods out of 9 new geometry regressions. Both helpers passed 7 of 14 original linear cases. Stored inputs at the smallest positive coordinate went through exact decimal interpretation. Projection of tiny or huge segments collapsed, and a representable final distance could suffer intermediate overflow. These are observed failures.
+
+Next integrate f1f9c90 and check all raw inputs and signed zeros. This baseline is intentionally failing.
+
 ## NaturalContext65 on `codex/cloud-computation-20261231`, build 65
 
 Parent `fc76c4fc33af21a9a10b9ab6585b6baf78641554`. The source fingerprint is
