@@ -1,5 +1,15 @@
 # Axiom development continuation
 
+## PortableArchive68 on `codex/cloud-computation-20261231`, build 68
+
+Parent `a69bcfdc99dcaf49ec16880004b7a2e6daa4f4a3`. The source fingerprint is
+`c91297a066d14c57ede689cd59162a76c13457ad9dd3607815701ca5d7e84905`. [Results and commands](Evidence/Cloud-PortableArchive68.json)
+and [raw outputs](Evidence/Cloud-PortableArchive68.zip) are from Linux before the push.
+
+Integrated the independent portable evidence profile and actual Xcode component test step. Native builds retain the original app-hosted tests in addition to SwiftPM and user interaction. Long-running native jobs are not superseded automatically. Verified restoration of all three portable records from the real dfcf04b archive, with matching bytes and hashes. Seven source/host verifier controls, 17 temporary cleanup cases, 19 distribution checks and the reference metadata checks passed. The release workflow, trial profile, public notes and all earlier evidence remain unchanged.
+
+The original [Build 68 PR job](https://github.com/airanluo-dot/Axiom/actions/runs/52969460666/job/164001574598) was cancelled after the hosted Mac was not acquired. No native result was produced there. Its [Linux job](https://github.com/airanluo-dot/Axiom/actions/runs/52969460666/job/164001574937) passed and the [original bytes](Evidence/Cloud-Portable-dfcf04b.zip) were rechecked. The [statistical UI run](https://github.com/airanluo-dot/Axiom/actions/runs/52971447946) tests a69bcfd separately. Collect native evidence on the updated candidate without reusing prior scores.
+
 ## StatisticNames68 on `codex/cloud-computation-20261231`, build 68
 
 Parent `435b3e1678ec68ed646d153bb47b3f59fe19478d`. The source fingerprint is

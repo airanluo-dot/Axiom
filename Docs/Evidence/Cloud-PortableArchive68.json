@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 1,
+  "recordedUTC": "2026-12-31T13:19:12.062209+00:00",
+  "version": {
+    "major": 0,
+    "minor": 1,
+    "patch": 0,
+    "prerelease": [
+      "beta",
+      "1"
+    ],
+    "build": 68,
+    "product": "Axiom",
+    "marketing": "0.1.0",
+    "semver": "0.1.0-beta.1",
+    "tag": "v0.1.0-beta.1",
+    "title": "Axiom 0.1.0 Beta 1",
+    "channel": "beta"
+  },
+  "branch": "codex/cloud-computation-20261231",
+  "parentCommit": "a69bcfdc99dcaf49ec16880004b7a2e6daa4f4a3",
+  "sourceFingerprint": "c91297a066d14c57ede689cd59162a76c13457ad9dd3607815701ca5d7e84905",
+  "platform": "Linux x86_64",
+  "swift": "Swift version 6.2 (swift-6.2-RELEASE)\nTarget: x86_64-unknown-linux-gnu",
+  "commands": [
+    "python3 script/test_native_component_host.py --self-test",
+    "python3 script/test_native_component_host.py --check-configuration",
+    "python3 script/test_document_file_cleanup.py",
+    "python3 script/emit_native_test_evidence.py --profile portable --test-step-outcome historical-replay --artifacts <temporary copy of the original records>",
+    "python3 -O script/test_distribution.py",
+    "python3 script/test_coverage_gate.py",
+    "actionlint .github/workflows/verify.yml"
+  ],
+  "summary": "Integrated the independent portable evidence profile and actual Xcode component test step. Native builds retain the original app-hosted tests in addition to SwiftPM and user interaction. Long-running native jobs are not superseded automatically. Verified restoration of all three portable records from the real dfcf04b archive, with matching bytes and hashes. Seven source/host verifier controls, 17 temporary cleanup cases, 19 distribution checks and the reference metadata checks passed. The release workflow, trial profile, public notes and all earlier evidence remain unchanged.",
+  "details": {
+    "firstRun": "https://github.com/airanluo-dot/Axiom/actions/runs/52969460666",
+    "job": 164001574598,
+    "observedMacStatus": "cancelled before runner assignment",
+    "originalHead": "861d4dd51c7971f2a048a3c1a595f844d291171a",
+    "updatedHeadBeforeWorkflowMerge": "a69bcfdc99dcaf49ec16880004b7a2e6daa4f4a3",
+    "mergedHistory": "0b2982df582207385ac7de4a5a5e7892cd1fbda2"
+  },
+  "nativeUIExecuted": false,
+  "releaseAcceptance": "pending",
+  "requirements": {
+    "RELEASE-016": "The app-hosted step is now part of native verification. The portable archive recovery checks reconstructed three existing receipts, without producing a new test pass for those bytes."
+  },
+  "files": [
+    {
+      "path": "logs/TrashResults.json",
+      "bytes": 3358,
+      "sha256": "ca1226f3ca6237f68f755f85f9faf617975b90fb193bbbdb2937a0ab610a4c9e"
+    },
+    {
+      "path": "logs/cleanup.log",
+      "bytes": 5688,
+      "sha256": "ff58cc53ba362779bfd5d1c28d2dc8f602d13607aa7b0385ba654600bd41ff9b"
+    },
+    {
+      "path": "logs/distribution.log",
+      "bytes": 2956,
+      "sha256": "6785cb880409f075547b3798367c43c25d7fdde731447eb84b79ac1e9b73a3ac"
+    },
+    {
+      "path": "logs/host.json",
+      "bytes": 392,
+      "sha256": "3317e1cc36469fdd38d60950a41eef4a870323440b24a5c3e7034c6200eac22a"
+    },
+    {
+      "path": "logs/host.log",
+      "bytes": 1828,
+      "sha256": "148bf61cc9ec6df90d4e69eb16871ac7f09ebfe543a57fc74aff7e1e94e87003"
+    },
+    {
+      "path": "logs/replay.json",
+      "bytes": 842,
+      "sha256": "a7ee7a8ec235289824210fb0e4c3c5ade72174ede532239f550d2870115ca94c"
+    }
+  ],
+  "archive": {
+    "path": "Docs/Evidence/Cloud-PortableArchive68.zip",
+    "sha256": "1e019865109ed4c270a359a9ce24620427313003b25d4106e43e01bf21af24ff",
+    "bytes": 4925
+  }
+}
