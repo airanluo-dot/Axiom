@@ -19,7 +19,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           python3 - <<'PY'
-          import base64, hashlib, io, json, os, subprocess
+          import base64, hashlib, io, json, os, plistlib, subprocess
           from pathlib import Path
           from urllib.error import HTTPError
           from urllib.request import Request, build_opener, HTTPRedirectHandler, urlopen
@@ -32,10 +32,10 @@ jobs:
           assert len(source) == 40 and source == os.environ['GITHUB_SHA']
           output = root / 'artifacts/native-component-host-readback'
           output.mkdir(parents=True, exist_ok=False)
-          artifact_id = 18328893173
-          expected_bytes = 172375
-          expected_sha = '9caa06b4163ff538f98e976720118ff1e996868619913ebaea32f96a13329a57'
-          original_source = '1da3cf909747611912a78050d5c009908da65801'
+          artifact_id = 18328469865
+          expected_bytes = 189886
+          expected_sha = '63b928b236a3e22ce16b2eb33394371c20a1dbf648632c89fc5878c7bc2e3223'
+          original_source = '8bbbd78e5ab37efe64cc16b3f6ae1f2eb71777c8'
           headers = {'Authorization': 'Bearer ' + os.environ['GH_TOKEN'],
                      'Accept': 'application/vnd.github+json',
                      'X-GitHub-Api-Version': '2022-11-28',
@@ -46,7 +46,7 @@ jobs:
           metadata = json.loads(metadata_raw)
           assert metadata['id'] == artifact_id and metadata['size_in_bytes'] == expected_bytes
           assert metadata['digest'] == 'sha256:' + expected_sha and not metadata['expired']
-          assert metadata['workflow_run']['id'] == 52961802044
+          assert metadata['workflow_run']['id'] == 52964497114
           assert metadata['workflow_run']['head_sha'] == original_source
           class NoRedirect(HTTPRedirectHandler):
               def redirect_request(self, request, fp, code, message, response_headers, newurl):
@@ -65,7 +65,7 @@ jobs:
               raw = response.read(expected_bytes + 1)
           actual_sha = hashlib.sha256(raw).hexdigest()
           assert len(raw) == expected_bytes and actual_sha == expected_sha
-          (output / 'NativeComponentHost-Mac-1da3cf9.zip').write_bytes(raw)
+          (output / 'NativeComponentHost-Mac-8bbbd78.zip').write_bytes(raw)
           (output / 'ArtifactMetadata.json').write_bytes(metadata_raw)
           with zipfile.ZipFile(io.BytesIO(raw)) as archive:
               entries = archive.infolist()
@@ -87,13 +87,31 @@ jobs:
               assert result['nativeExecution'] == 'not-run' and result['passed'] is False
               stderr = original('Logs/actual-build-settings.stderr.log')
               command = next(item for item in result['commands'] if item['name'] == 'actual-build-settings')
-              assert command['exitCode'] == 64
+              assert command['exitCode'] == 0
               assert hashlib.sha256(stderr).hexdigest() == command['stderrSHA256']
               (output / 'Results.json').write_bytes(result_raw)
               (output / 'actual-build-settings.stderr.log').write_bytes(stderr)
+              settings_raw = original('BuildSettings.json')
+              settings = json.loads(settings_raw)
+              settings_stdout = original('Logs/actual-build-settings.stdout.log')
+              assert hashlib.sha256(settings_stdout).hexdigest() == command['stdoutSHA256']
+              assert settings == json.loads(settings_stdout)
+              generated_raw = original('Generated.xctestrun')
+              assert hashlib.sha256(generated_raw).hexdigest() == result['generatedTestRunOriginalSHA256']
+              generated = plistlib.loads(generated_raw)
+              (output / 'BuildSettings.json').write_bytes(settings_raw)
+              (output / 'Generated.xctestrun').write_bytes(generated_raw)
+              print('AXIOM_COMPONENT_ORIGINAL_SETTINGS ' + json.dumps([
+                  {'target': item.get('target'), 'action': item.get('action'),
+                   'buildSettings': {key: item.get('buildSettings', {}).get(key) for key in (
+                       'TARGET_NAME', 'TARGET_BUILD_DIR', 'FULL_PRODUCT_NAME', 'EXECUTABLE_PATH',
+                       'TEST_HOST', 'BUNDLE_LOADER', 'PRODUCT_MODULE_NAME', 'PRODUCT_BUNDLE_IDENTIFIER',
+                       'ENABLE_TESTABILITY', 'BUILT_PRODUCTS_DIR')}}
+                  for item in settings]))
+              print('AXIOM_COMPONENT_ORIGINAL_XCTESTRUN ' + json.dumps(generated, default=str))
           receipt = {'schemaVersion': 1, 'readerSourceCommit': source,
-                     'originalSourceCommit': original_source, 'originalRunID': 52961802044,
-                     'originalJobID': 163976328908, 'artifactID': artifact_id,
+                     'originalSourceCommit': original_source, 'originalRunID': 52964497114,
+                     'originalJobID': 163985254019, 'artifactID': artifact_id,
                      'zipBytes': len(raw), 'zipSHA256': actual_sha,
                      'files': inventory, 'productExecuted': False, 'nativeTestsExecuted': False}
           (output / 'Readback.json').write_text(json.dumps(receipt, indent=2) + '\n')
@@ -112,7 +130,7 @@ jobs:
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: ${{ always() }}
         with:
-          name: Axiom-component-host-readback-1da3cf9
+          name: Axiom-component-host-readback-8bbbd78
           path: artifacts/native-component-host-readback/
           if-no-files-found: error
           retention-days: 14
