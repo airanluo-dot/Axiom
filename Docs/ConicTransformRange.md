@@ -27,3 +27,7 @@ python3 script/test_arc_intersections_reference.py
 ```
 
 The focused workflow uploads and prints source identity, raw test XML and every actual protocol response even when an independent check fails. Existing 152 planar, 29 conic, 22 linear and 24 arc requests plus 14 returned-document arc checks are controls. No macOS job, native UI or release acceptance is claimed. Original GEO-006/GEO-032 acceptance remains pending; root owns shared coverage/version changes.
+
+### Baseline harness correction
+
+Before interpreting XCTest results, the test's reopening comparison was corrected to compare validated Rational coefficient arrays. `GeometryValue` is not Equatable. This correction changes neither the geometry source nor any request, reference identity, range expectation or tolerance. The initial `41fbf4c3f783eceb44174a5d3b291762f3527023` job is retained; its helper diagnostics run independently of a Swift test compilation failure. The corrected baseline runs from the same product Sources tree.

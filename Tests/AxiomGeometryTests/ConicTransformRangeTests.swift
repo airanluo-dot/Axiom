@@ -92,7 +92,7 @@ final class ConicTransformRangeTests: XCTestCase {
         XCTAssertEqual(reopened, document)
         let before = try XCTUnwrap(document.evaluate()["d"])
         let after = try XCTUnwrap(reopened.evaluate()["d"])
-        XCTAssertEqual(before, after)
+        XCTAssertEqual(try coefficients(before), try coefficients(after))
         proportional(try coefficients(after), try [power(-1040), 0, power(-1042), 0, 0, -1])
     }
     func testSingularAndNonfiniteTransformsRemainRejected() {
