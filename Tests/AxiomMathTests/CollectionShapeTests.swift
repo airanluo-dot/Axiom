@@ -122,6 +122,28 @@ final class CollectionShapeTests: XCTestCase {
         XCTAssertThrowsError(try engine.componentPlan("sum(repeat([x,2*x],if(x>0,1,2)))", independentVariables: ["x"]))
     }
 
+    func testChangingScalarReductionsRespectEmptyCollectionsAndRejectNestedShapes() throws {
+        let engine = MathEngine()
+        let list = "repeat(x,if(x<0,0,3))"
+        for (name, positive, empty) in [("sum", 6, 0), ("total", 6, 0), ("product", 8, 1), ("mean", 2, 0)] {
+            let plan = try engine.componentPlan("\(name)(\(list))", independentVariables: ["x"])
+            let session = try plan.makeSession()
+            XCTAssertEqual(try evaluate(session, [], 2), .integer(Int64(positive)), name)
+            if name == "mean" {
+                XCTAssertThrowsError(try evaluate(session, [], -1))
+            } else {
+                XCTAssertEqual(try evaluate(session, [], -1), .integer(Int64(empty)), name)
+            }
+            XCTAssertEqual(try evaluate(session, [], 2), .integer(Int64(positive)), name)
+            let nested = "\(name)(repeat([x,x+1],if(x<0,1,3)))"
+            XCTAssertThrowsError(try engine.componentPlan(nested, independentVariables: ["x"])) { error in
+                guard case MathError.unsupported = error else {
+                    return XCTFail("Expected a structural limitation for \(name), got \(error)")
+                }
+            }
+        }
+    }
+
     func testUnselectedPositionsNeverStandInForAnActualListArgument() throws {
         var engine = MathEngine()
         try engine.define(name: "info", parameters: ["a"], expression: "if([true],[[count(a),total(a)]],1/0)")

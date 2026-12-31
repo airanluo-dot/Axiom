@@ -1,5 +1,29 @@
 # Axiom development continuation
 
+## 当前严格集成候选：Build 72，完整新源码验证尚未执行
+
+从严格分支 `3aff58a162ad33038d1bf8e1b1bd2b0687b15bf7` 接续，保留并行 `e287452320df694fd15e0ed5bc8f60d59e1027d0` 前的有效源码、测试及原始证据。只把唯一 Version.json 的 build 从 68 改为 72；当时并行最新可执行构建为 71。生成 Xcode/Bundle 字段由实际 CI 的 `python3 script/version.py` 完成。本检查点尚未执行完整 CI，没有归用旧源码的成绩。main、发布标签与 Release 未更改。
+
+### 本次实际整合
+
+- 复数矩阵统一入口采用 `ffdd5d1` / 证据 `fe34a12`：裸 MathEngine、安装后引擎、文档、CLI/MCP 和负次幂共用有界 FLINT Gaussian/有理矩阵路径。最终舍入结果分别验证两侧残差，保留精确秩、带符号零和资源/范围/收敛错误。实际 [52978934475](https://github.com/airanluo-dot/Axiom/actions/runs/52978934475) 为 47 项 XCTest、每接口原 32 例及新增 7 例、42 项有理求逆 ABI 和 10 项 Gaussian 求逆 ABI 全通过；原 27 行列式例与 20 Gaussian determinant ABI 也保留。这些是 Swift 6.2.4 Linux 的原源码结果。
+- 中心仿射变换采用 `a8ab945` / 证据 `98351b6`，复用并行 `5a2afab` 的有效实现：中心、偏移和圆锥系数保持精确值到最终投影；只有原 Double 输入的各求和项分别确实为零时才保留原零符号。实际 [52982254076](https://github.com/airanluo-dot/Axiom/actions/runs/52982254076) 为 163 项 XCTest、CLI/MCP 各 14 新例与全部关联旧例通过。新增的零半径 `-0` 已在未改 a8 的 `ff4f4b1` 基线真实复现：3 方法、1 失败。当前选择 `1b4c8bb` 的最小半径分支及三个原样控制；[166 方法组合运行 52984693791](https://github.com/airanluo-dot/Axiom/actions/runs/52984693791)尚在执行，不把旧 163 结论扩展到新组合。
+- Swift 6.2.0 Release 优化器修复选用 `a77a6cb` 实际验证的显式循环和 guard-let，保留并行 d57 的动态空列表/嵌套形状回归及优化 helper 参考参数。实际 [52980438537](https://github.com/airanluo-dot/Axiom/actions/runs/52980438537) 两 Release helper 构建、原 61 项 XCTest、两接口各 64 固定请求全部通过；作业整体仍失败，原因是证据收集器漏识别同一行的 @MainActor 声明。原失败 Results、XML、18 成员 ZIP 和完整日志未改写；收集器修正已由 [52984164885](https://github.com/airanluo-dot/Axiom/actions/runs/52984164885) 实际 Python-only 回读：原 61 身份、18 ZIP 成员和每接口 64 回复核对通过，14 损坏控制全部拒绝；Swift 和 helper 均未重跑。最终证据 `d9e083c` 已保存。
+- 完整注册保留原 71 套参考，新增统一逆矩阵与中心仿射，合计 73 套。原始 XCTest、学生 UI、统计、Finder 和失败用例均保留。独立 native ABI、Release CLI/MCP 及四套优化参考加入完整工作流；每套单独记录，不让其中一套失败阻止无依赖的检查。
+- 保留显式 App-host 启动目标与实际 build settings 核对；设置核对失败仍使整体失败，但可继续采集已确认身份的独立原生诊断。原严格控制和并行新增控制都保留。打包/离线/数学原件在长 UI 步骤前提前上传，最终完整 xcresult 仍上传。
+
+### 证据与下一步
+
+矩阵、几何、组件优化器完整说明分别见 [ComplexMatrixInverseUnification.md](ComplexMatrixInverseUnification.md)、[CenteredAffineRange.md](CenteredAffineRange.md)、[ComponentReleaseOptimizer.md](ComponentReleaseOptimizer.md)。新集成细节、环境和命令见 [Strict-Build72-Integration.md](Strict-Build72-Integration.md)。
+
+此前实际 a69 原生学生与统计闭环、文件管理原件继续保留；原默认统计 82 个 Canvas 探针、设置流程 164 个探针、8 个设置动作及 CLI/MCP 对实际文件的读回只属于 a69。Build 69 的实际 portable merge `6804f15` 原 1502 项 XCTest、75 项 Swift Testing、71 套参考全部通过，原件另存 `Docs/Evidence/PortableCore-6804f15/`；这也不是本候选的成绩。并行 Build 69/70 Mac 作业仍在按各自源码执行，状态应以实际 run/job 为准。
+
+下一步保存零半径组合的真实结果，然后核对 main/PR/并行远端，安全整合既有 PR #1，运行此新源码的全部共享及 Apple Silicon 验证。Finder、实体触控板、VoiceOver、Liquid Glass 体验和全部 358 项最终验收仍未完成。原始 ID/要求及全部最终 pending 保留，不采用 trial/physical 豁免，不发标签、空发行版或安装包。
+
+## 历史检查点记录
+
+以下段落保留原来的提交、来源和当时结论；其中旧“正在运行”“待验证”等描述只属于各自检查点，当前状态以上节及最新原件为准。
+
 ## 当前严格检查点：原生学生与统计闭环已取得实际证据
 
 从严格分支 `0db7e9fb33459536316d4bfac8832db8e9a983ea` 接续；本次仍是开发保存点，版本配置保持 0.1.0 Beta 1 / Build 68。并行 PR 已到 Build 69，下一次统一可执行验证必须使用新的单调构建号并重新生成版本配置。main、发布标签和 Release 未更改。

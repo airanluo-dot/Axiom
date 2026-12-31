@@ -145,3 +145,7 @@ Apple 一手接口依据：[NSHostingView.accessibilityHitTest](https://develope
 并行提交 `060bce45c82bbb895c2b0dd64c36d2f49f9ad389` 已保存原 [351402 字节 ZIP](Evidence/Cloud-AppHost-ab1f004.zip) 和 [读取回执](Evidence/Cloud-AppHost-ab1f004.json)，其原 artifact 为 `18331552304`，发布 SHA256 为 `4740c2e288fc8b0f18886adc3b3d6d26eb5c5637cfc8679c74a5cf1eee76d2ae`。此处复用同一 Git blob `4a0091851accb8ca7533921243ba64fb30e4b661`；本线程核对从 GitHub 实际日志独立取得的结果、仓库 Base64 内容长度及来源，没有重复触发 Ubuntu reader，也没有声称再次独立计算该 ZIP 的 SHA256。
 
 严格候选 `d34a1a86bf88fabc0b30913a3029b14193e53d0e` 使用字节相同的三方法与探针，仍须在后续完整整合源码中验证其整体上下文，不能借用 ab1 的结果作为 Build68 成绩。本工作没有删除 SwiftPM 方法、降低原断言、获得物理 VoiceOver 验收或完成全部 358 需求；发布继续阻塞。
+
+## 当前统一候选的宿主配置整合
+
+在原严格实现和原三条 XCTest 断言全部保留的基础上，选择已用于并行原生运行的显式 AxiomMac 启动目标。两个构建目标均参与 testing/running，LaunchAction 只指向真正的 Axiom.app；它没有启动 XCTest bundle 代替应用。先保存并核对 Xcode 生成的 xctestrun 和可执行文件，再独立读取 build-for-testing 的实际 build settings。设置读取失败仍记录 verificationIssues、actualBuildSettingsVerified=false，并使最终结果失败；其余已核对身份的独立原生诊断可继续。原严格 build-settings 控制方法和并行新增的设置控制方法一起保留。此次组合尚须完整 CI 执行，既有 ab1f/a69 结果不归给此新源码。

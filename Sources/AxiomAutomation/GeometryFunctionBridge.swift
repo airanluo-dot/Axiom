@@ -66,10 +66,17 @@ public enum GeometryFunctionBridge {
             case .transform:
                 guard arguments.count == 3, let matrix = arguments[1].matrixValue,
                       matrix.rowCount == 2, matrix.columnCount == 2 else { throw AutomationError.invalidArgument("A planar similarity needs a 2×2 matrix and a translation point") }
-                let offset = try point(arguments[2])
-                let transform = SimilarityTransform(m11: try matrix[0, 0].requireReal(), m12: try matrix[0, 1].requireReal(),
-                    m21: try matrix[1, 0].requireReal(), m22: try matrix[1, 1].requireReal(), tx: offset.x, ty: offset.y)
-                return try mathValue(GeometryOperations.transform(geometryValue(arguments[0]), by: transform))
+                guard let offset = arguments[2].pointValue, offset.dimension == 2 else {
+                    throw AutomationError.invalidArgument("A planar similarity needs a two-dimensional translation")
+                }
+                func coordinate(_ value: MathValue) throws -> Rational {
+                    if case .exact(let exact) = value { return exact }
+                    return try Rational(exactBinary64: value.requireReal())
+                }
+                let linear = try SimilarityTransform(m11: matrix[0, 0].requireReal(), m12: matrix[0, 1].requireReal(),
+                    m21: matrix[1, 0].requireReal(), m22: matrix[1, 1].requireReal(), tx: 0, ty: 0)
+                return try mathValue(GeometryOperations.transform(geometryValue(arguments[0]), linear: linear,
+                    offset: (coordinate(offset.x), coordinate(offset.y))))
             }
         }
     }

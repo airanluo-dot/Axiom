@@ -101,7 +101,6 @@ The numerical references do not cover the native editor. The initial probe
 also records gaps in bare `matrix` and `#24` input, semicolon-separated
 matrix comprehensions and matrix-valued integration from the
 [public matrix requirements](https://help.desmos.com/hc/en-us/articles/49219289186317-Matrices).
-They are outside this arithmetic change. Complex elimination, general
-floating-point conditioning, native UI and complete acceptance remain open.
+They are outside this arithmetic change. Nonreal complex determinants and inverses now use the shared bounded FLINT routes described in [ComplexMatrixInverseUnification.md](ComplexMatrixInverseUnification.md). Exact rank and the residual of the final rounded inverse are separate checks; real-matrix paths retain their existing semantics. These results do not establish support for general complex row reduction or decompositions, numerical conditioning guarantees, native UI acceptance, or complete matrix acceptance.
 
 For dimension literals, row and column comprehensions, and editable grid shortcuts, see [matrix input](MatrixInput.md).

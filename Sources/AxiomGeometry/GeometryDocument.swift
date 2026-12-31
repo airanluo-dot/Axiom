@@ -176,15 +176,23 @@ public struct GeometryDocument: Codable, Equatable, Sendable {
                 value = try GeometryOperations.transform(resolve(object), by: SimilarityTransform(m11: 1, m12: 0, m21: 0, m22: 1, tx: dx, ty: dy))
             case .rotate(let object, let center, let angle):
                 let c = try point(center), cosine = cos(angle), sine = sin(angle)
-                value = try GeometryOperations.transform(resolve(object), by: SimilarityTransform(m11: cosine, m12: -sine, m21: sine, m22: cosine, tx: c.x - cosine * c.x + sine * c.y, ty: c.y - sine * c.x - cosine * c.y))
+                let linear = SimilarityTransform(m11: cosine, m12: -sine, m21: sine, m22: cosine, tx: 0, ty: 0)
+                value = try GeometryOperations.transform(resolve(object), linear: linear, about: c)
             case .reflect(let object, let source):
                 let l = try line(source), original = try resolve(object)
                 if case .arc(let arc) = original { value = .arc(try arc.reflected(in: l)) }
-                else { value = try GeometryOperations.transform(original, by: SimilarityTransform(m11: 1 - 2 * l.a * l.a, m12: -2 * l.a * l.b, m21: -2 * l.a * l.b, m22: 1 - 2 * l.b * l.b, tx: -2 * l.a * l.c, ty: -2 * l.b * l.c)) }
+                else {
+                    let linear = SimilarityTransform(m11: 1 - 2 * l.a * l.a, m12: -2 * l.a * l.b,
+                        m21: -2 * l.a * l.b, m22: 1 - 2 * l.b * l.b, tx: 0, ty: 0)
+                    let offset = try -2 * Rational(exactBinary64: l.c)
+                    value = try GeometryOperations.transform(original, linear: linear, offset: (
+                        offset * Rational(exactBinary64: l.a), offset * Rational(exactBinary64: l.b)))
+                }
             case .dilate(let object, let center, let factor):
                 guard factor.isFinite, factor != 0 else { throw GeometryError.invalid("A dilation factor must be finite and nonzero.") }
                 let c = try point(center)
-                value = try GeometryOperations.transform(resolve(object), by: SimilarityTransform(m11: factor, m12: 0, m21: 0, m22: factor, tx: c.x * (1 - factor), ty: c.y * (1 - factor)))
+                let linear = SimilarityTransform(m11: factor, m12: 0, m21: 0, m22: factor, tx: 0, ty: 0)
+                value = try GeometryOperations.transform(resolve(object), linear: linear, about: c)
             case .expression: throw GeometryError.unsupported("Geometry expressions require the shared workspace evaluator.")
             }
             result[id] = value; return value
@@ -545,45 +553,99 @@ public enum GeometryOperations {
     }
 
     public static func transform(_ value: GeometryValue, by transform: SimilarityTransform) throws -> GeometryValue {
-        // Arc images validate the supplied matrix using stricter, exact
-        // Gram predicates at construction time.
+        guard transform.tx.isFinite, transform.ty.isFinite else {
+            throw GeometryError.invalid("A similarity translation must be finite.")
+        }
+        return try self.transform(value, linear: transform,
+            offset: (Rational(exactBinary64: transform.tx), Rational(exactBinary64: transform.ty)),
+            preservingZeroSignsOf: transform)
+    }
+
+    /// Centering is c − M c. Neither the translated origin nor M p
+    /// is required to have its own binary64 representation.
+    fileprivate static func transform(_ value: GeometryValue, linear m: SimilarityTransform,
+                                      about center: GeometryPoint) throws -> GeometryValue {
+        let x = try Rational(exactBinary64: center.x), y = try Rational(exactBinary64: center.y)
+        let tx = try x - Rational(exactBinary64: m.m11) * x - Rational(exactBinary64: m.m12) * y
+        let ty = try y - Rational(exactBinary64: m.m21) * x - Rational(exactBinary64: m.m22) * y
+        return try transform(value, linear: m, offset: (tx, ty))
+    }
+
+    /// The explicit offset replaces tx and ty. It can contain rational
+    /// components from a typed construction or exact lifts of stored doubles.
+    package static func transform(_ value: GeometryValue, linear transform: SimilarityTransform,
+                                  offset: (x: Rational, y: Rational),
+                                  preservingZeroSignsOf storedTransform: SimilarityTransform? = nil) throws -> GeometryValue {
         switch value {
-        case .arc: break
+        case .arc: break  // Arc sources apply the stricter exact Gram predicates.
         default: try transform.validate()
         }
+        let u = try Rational(exactBinary64: transform.m11), v = try Rational(exactBinary64: transform.m12)
+        let w = try Rational(exactBinary64: transform.m21), z = try Rational(exactBinary64: transform.m22)
+        func project(_ q: Rational, squareRoot: Bool = false) throws -> Double {
+            let result = try q.roundedBinary64(squareRoot: squareRoot)
+            guard result.isFinite, result != 0 || q.isZero else {
+                throw MathError.resourceLimit("A transformed coordinate or radius is outside finite nonzero binary64 range")
+            }
+            return result
+        }
+        func image(_ point: GeometryPoint) throws -> GeometryPoint {
+            let x = try Rational(exactBinary64: point.x), y = try Rational(exactBinary64: point.y)
+            let xx = u*x, xy = v*y, yx = w*x, yy = z*y
+            var result = try GeometryPoint(x: project(xx + xy + offset.x), y: project(yx + yy + offset.y))
+            // Rational zero has no sign. Preserve the existing finite-Double
+            // behavior only when every original summand is itself zero.
+            // Nonzero cancellation and final range checks stay in the exact path.
+            if let storedTransform {
+                if xx.isZero, xy.isZero, offset.x.isZero {
+                    let zero = storedTransform.m11 * point.x + storedTransform.m12 * point.y + storedTransform.tx
+                    if zero == 0 { result.x = zero }
+                }
+                if yx.isZero, yy.isZero, offset.y.isZero {
+                    let zero = storedTransform.m21 * point.x + storedTransform.m22 * point.y + storedTransform.ty
+                    if zero == 0 { result.y = zero }
+                }
+            }
+            return result
+        }
         switch value {
-        case .point(let p): return .point(transform.apply(p))
+        case .point(let p): return .point(try image(p))
         case .line(let l):
-            // Transform the equation by the inverse transpose. Computing
-            // two points a unit apart is unstable far from the origin.
+            // Transform the equation by the inverse transpose.
             let x = try Rational(exactBinary64: l.a), y = try Rational(exactBinary64: l.b)
-            let u = try Rational(exactBinary64: transform.m11), v = try Rational(exactBinary64: transform.m12)
-            let w = try Rational(exactBinary64: transform.m21), z = try Rational(exactBinary64: transform.m22)
             let a = x*z - y*w, b = y*u - x*v
-            let c = try Rational(exactBinary64: l.c) * (u*z - v*w)
-                - a * Rational(exactBinary64: transform.tx) - b * Rational(exactBinary64: transform.ty)
+            let c = try Rational(exactBinary64: l.c) * (u*z - v*w) - a * offset.x - b * offset.y
             return .line(try GeometryLine(normalX: a, normalY: b, constant: c))
-        case .segment(let s): return .segment(GeometrySegment(start: transform.apply(s.start), end: transform.apply(s.end)))
-        case .vector(let s): return .vector(GeometrySegment(start: transform.apply(s.start), end: transform.apply(s.end)))
-        case .angle(let a): return .angle(try GeometryAngle(first: transform.apply(a.first), vertex: transform.apply(a.vertex), second: transform.apply(a.second), directed: a.directed, turns: a.directed && transform.reversesOrientation ? -a.turns : a.turns))
+        case .segment(let s): return .segment(try GeometrySegment(start: image(s.start), end: image(s.end)))
+        case .vector(let s): return .vector(try GeometrySegment(start: image(s.start), end: image(s.end)))
+        case .angle(let a):
+            return .angle(try GeometryAngle(first: image(a.first), vertex: image(a.vertex),
+                second: image(a.second), directed: a.directed,
+                turns: a.directed && transform.reversesOrientation ? -a.turns : a.turns))
         case .ray(let ray):
-            // A vector is acted on by the linear part. Subtracting two
-            // translated points would lose the direction at a large origin.
+            // Direction is independent of the translated origin.
             let x = try Rational(exactBinary64: ray.direction.x), y = try Rational(exactBinary64: ray.direction.y)
-            let a = try Rational(exactBinary64: transform.m11) * x + Rational(exactBinary64: transform.m12) * y
-            let b = try Rational(exactBinary64: transform.m21) * x + Rational(exactBinary64: transform.m22) * y
-            let vector = try MathVector(displacement: MathPoint([.exact(a), .exact(b)]))
+            let vector = try MathVector(displacement: MathPoint([.exact(u*x + v*y), .exact(w*x + z*y)]))
             let unit = try GeometryPoint(projecting: vector.unitDisplacement)
-            return .ray(try GeometryRay(origin: transform.apply(ray.origin), direction: unit))
-        case .circle(let c): return .circle(try GeometryCircle(center: transform.apply(c.center), radius: c.radius * transform.scale))
-        case .polygon(let points): return .polygon(points.map(transform.apply))
+            return .ray(try GeometryRay(origin: image(ray.origin), direction: unit))
+        case .circle(let c):
+            guard c.radius.isFinite, c.radius >= 0 else {
+                throw GeometryError.invalid("A circle needs a nonnegative finite radius.")
+            }
+            // Keep the entire squared length exact. Even hypot(u, w) alone
+            // can exceed binary64 when the resulting radius is finite.
+            let radius = try Rational(exactBinary64: c.radius)
+            let squared = radius * radius * (u*u + w*w)
+            let scaled = try c.radius == 0 ? c.radius : project(squared, squareRoot: true)
+            return .circle(try GeometryCircle(center: image(c.center), radius: scaled))
+        case .polygon(let points): return .polygon(try points.map(image))
         case .arc(let a):
             let base = try a.mathematicalObject()
             let matrix = try MathMatrix([[.real(transform.m11), .real(transform.m12)], [.real(transform.m21), .real(transform.m22)]])
-            let translation = try MathPoint([.real(transform.tx), .real(transform.ty)])
-            return .arc(try GeometryArc(source: .image(base: base, matrix: matrix, translation: translation)))
+            let translation = try MathPoint([.exact(offset.x), .exact(offset.y)])
+            return .arc(try GeometryArc(source: .image(base: base, matrix: matrix, translation: translation, inputExact: false)))
         case .conic(let conic):
-            return .conic(try conic.projectedImage(by: transform))
+            return .conic(try conic.projectedImage(by: transform, offset: offset))
         }
     }
 }
@@ -614,11 +676,11 @@ private extension GeometryConic {
     /// Native document coordinates remain approximate binary64 inputs.
     /// Keep their exact dyadic values through the existing GMP matrix kernel;
     /// MPFR projects only the completed homogeneous polynomial.
-    func projectedImage(by transform: SimilarityTransform) throws -> GeometryConic {
+    func projectedImage(by transform: SimilarityTransform, offset: (x: Rational, y: Rational)) throws -> GeometryConic {
         func q(_ value: Double) throws -> Rational { try Rational(exactBinary64: value) }
         let affine = try MathMatrix([
-            [q(transform.m11), q(transform.m12), q(transform.tx)],
-            [q(transform.m21), q(transform.m22), q(transform.ty)],
+            [q(transform.m11), q(transform.m12), offset.x],
+            [q(transform.m21), q(transform.m22), offset.y],
             [0, 0, 1]
         ].map { $0.map(MathValue.exact) })
         let inverse = try affine.invertedExactly()

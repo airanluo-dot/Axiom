@@ -42,8 +42,9 @@ jobs:
       group: axiom-portable-${{ github.ref }}
       cancel-in-progress: true
     runs-on: ubuntu-24.04
-    container: swift:6.2-noble
-    timeout-minutes: 20
+    # Pinned image observed in the completed Build 69 run: Swift 6.2.4.
+    container: swift:6.2-noble@sha256:0c3cb5ee1d26d362bed002529027e9eda5389bd67319a2bb0734ede78be6e122
+    timeout-minutes: 35
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4, pinned
       - name: Install protocol test runtime
@@ -72,6 +73,9 @@ jobs:
       - name: Verify installed polynomial factor ABI independently
         if: ${{ !cancelled() && steps.portable-dependencies.outcome == 'success' }}
         run: python3 script/test_polynomial_factor_candidate.py --installed
+      - name: Verify exact complex inverse and projected residuals
+        if: ${{ !cancelled() && steps.portable-dependencies.outcome == 'success' }}
+        run: python3 script/test_complex_matrix_inverse_native.py
       - name: Verify newly used FLINT functions
         if: ${{ !cancelled() && steps.portable-dependencies.outcome == 'success' }}
         run: python3 script/test_native_flint_functions.py
@@ -95,6 +99,7 @@ jobs:
           python3 script/test_installed_docs.py
           python3 script/app_icon.py
           python3 script/test_conic_transform_reference.py --self-test
+          python3 script/test_centered_affine_reference.py --self-test
           python3 script/test_release_history.py
           python3 script/test_distribution.py
           python3 -O script/test_distribution.py
@@ -123,6 +128,40 @@ jobs:
         if: ${{ !cancelled() && steps.portable-dependencies.outcome == 'success' }}
         run: |
           python3 script/run_reference_checks.py
+      - name: Compile the CLI with production optimizations
+        id: optimized-cli
+        if: ${{ !cancelled() && steps.portable-dependencies.outcome == 'success' }}
+        run: |
+          set -euo pipefail
+          mkdir -p artifacts/optimized
+          swift build -c release --product axiom 2>&1 | tee artifacts/optimized/cli-build.log
+      - name: Compile MCP with production optimizations
+        id: optimized-mcp
+        if: ${{ !cancelled() && steps.portable-dependencies.outcome == 'success' }}
+        run: |
+          set -euo pipefail
+          mkdir -p artifacts/optimized
+          swift build -c release --product axiom-mcp 2>&1 | tee artifacts/optimized/mcp-build.log
+      - name: Verify optimized precision through the actual helpers
+        if: ${{ !cancelled() && steps.optimized-cli.outcome == 'success' && steps.optimized-mcp.outcome == 'success' }}
+        run: >-
+          python3 script/test_precision_reference.py --binary-dir .build/release
+          --output artifacts/optimized/PrecisionResults.json
+      - name: Verify optimized linear algebra through the actual helpers
+        if: ${{ !cancelled() && steps.optimized-cli.outcome == 'success' && steps.optimized-mcp.outcome == 'success' }}
+        run: >-
+          python3 script/test_linear_algebra_reference.py --binary-dir .build/release
+          --output artifacts/optimized/LinearAlgebraResults.json
+      - name: Verify optimized lazy list control through the actual helpers
+        if: ${{ !cancelled() && steps.optimized-cli.outcome == 'success' && steps.optimized-mcp.outcome == 'success' }}
+        run: >-
+          python3 script/test_list_control_reference.py --binary-dir .build/release
+          --output artifacts/optimized/ListControlResults.json
+      - name: Verify optimized changing collection shapes through the actual helpers
+        if: ${{ !cancelled() && steps.optimized-cli.outcome == 'success' && steps.optimized-mcp.outcome == 'success' }}
+        run: >-
+          python3 script/test_collection_control_shapes.py --binary-dir .build/release
+          --output artifacts/optimized/CollectionResults.json
       - name: Preserve original portable test XML and reference-suite receipts
         if: ${{ always() }}
         run: python3 script/emit_native_test_evidence.py --profile portable --test-step-outcome '${{ steps.portable-tests.outcome }}'
@@ -132,12 +171,14 @@ jobs:
           name: Axiom-core-evidence-${{ github.sha }}
           path: |
             artifacts/portable-swift-tests.log
+            artifacts/optimized/
             artifacts/portable-tests.xml
             artifacts/portable-tests-swift-testing.xml
             artifacts/NativeTestEvidence.json
             artifacts/coverage/CoverageGateResults.json
             artifacts/native-math/IndependentReferenceResults.json
             artifacts/polynomial-factor-native/NativeResults.json
+            artifacts/complex-matrix-inverse-native/
             artifacts/polynomial-real-root-count/Results.json
             artifacts/native-flint-functions/
             artifacts/normal-tail-native/
@@ -160,6 +201,7 @@ jobs:
             artifacts/drag-source/ReferenceResults.json
             artifacts/formula-insertion-boundary/
             artifacts/conic-transform/
+            artifacts/centered-affine/
             artifacts/offline-library/ReferenceResults.json
             artifacts/statistical-plot-fences/
             artifacts/statistical-plot-expressions/*.json
@@ -191,6 +233,9 @@ jobs:
             artifacts/precision/BoundaryReferenceResults.json
             artifacts/linear-algebra/ScalingReferenceResults.json
             artifacts/matrix-operations/ReferenceResults.json
+            artifacts/complex-matrix-determinant/
+            artifacts/complex-matrix-inverse/
+            artifacts/complex-matrix-unified/
             artifacts/matrix-input/ReferenceResults.json
             artifacts/protocol/InterfaceResults.json
             artifacts/protocol/ReferenceSuiteResults.json
@@ -263,6 +308,9 @@ jobs:
       - name: Verify installed polynomial factor ABI independently
         if: ${{ !cancelled() && steps.native-environment.outcome == 'success' }}
         run: python3 script/test_polynomial_factor_candidate.py --installed
+      - name: Verify exact complex inverse and projected residuals
+        if: ${{ !cancelled() && steps.native-environment.outcome == 'success' }}
+        run: python3 script/test_complex_matrix_inverse_native.py
       - name: Verify newly used FLINT functions
         if: ${{ !cancelled() && steps.native-environment.outcome == 'success' }}
         run: python3 script/test_native_flint_functions.py
@@ -416,6 +464,31 @@ jobs:
       - name: Isolate packaged handwriting failures and retain stopped stacks
         if: ${{ !cancelled() && steps.distribution.outcome == 'success' }}
         run: python3 script/diagnose_native_handwriting.py dist/Axiom.app --output artifacts/handwriting-diagnostics
+      - name: Preserve installer and offline results before the long UI workflows
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: Axiom-native-package-reports-${{ github.sha }}
+          path: |
+            artifacts/debug-launch/
+            artifacts/distribution/
+            artifacts/native-bundle/RelocationResults.json
+            artifacts/native-offline/relocation/*.json
+            artifacts/native-offline/recognition/*.json
+            artifacts/formula-recognition-bundle/Results.json
+            artifacts/handwriting-diagnostics/Results.json
+            artifacts/native-component-host/*.json
+            artifacts/protocol/ReferenceSuiteResults.json
+            artifacts/protocol/reference-logs/*.log
+            artifacts/native-format-roundtrip/NativeResults.json
+            artifacts/NativeMethods.json
+            artifacts/complex/ComplexHyperbolicResults.json
+            artifacts/complex-matrix-inverse/ReferenceResults.json
+            artifacts/complex-matrix-determinant/ReferenceResults.json
+            artifacts/complex-matrix-unified/ReferenceResults.json
+            artifacts/centered-affine/ReferenceResults.json
+          if-no-files-found: warn
+          retention-days: 14
       - name: Exercise the native student save and reopen workflow
         id: native-student-ui
         if: ${{ !cancelled() && steps.distribution.outcome == 'success' }}
@@ -483,6 +556,9 @@ jobs:
             artifacts/precision/BoundaryReferenceResults.json
             artifacts/linear-algebra/ScalingReferenceResults.json
             artifacts/matrix-operations/ReferenceResults.json
+            artifacts/complex-matrix-determinant/
+            artifacts/complex-matrix-inverse/
+            artifacts/complex-matrix-unified/
             artifacts/matrix-input/ReferenceResults.json
             artifacts/protocol/InterfaceResults.json
             artifacts/protocol/ReferenceSuiteResults.json
@@ -507,6 +583,7 @@ jobs:
             artifacts/list-control-reference/ReferenceResults.json
             artifacts/native-math/IndependentReferenceResults.json
             artifacts/polynomial-factor-native/NativeResults.json
+            artifacts/complex-matrix-inverse-native/
             artifacts/polynomial-real-root-count/Results.json
             artifacts/native-flint-functions/
             artifacts/normal-tail-native/
@@ -529,6 +606,7 @@ jobs:
             artifacts/drag-source/ReferenceResults.json
             artifacts/formula-insertion-boundary/
             artifacts/conic-transform/
+            artifacts/centered-affine/
             artifacts/offline-library/ReferenceResults.json
             artifacts/statistical-plot-fences/
             artifacts/statistical-plot-expressions/*.json

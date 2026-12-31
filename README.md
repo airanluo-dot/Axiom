@@ -6,6 +6,23 @@ Silicon. The single full-scope delivery target is **Axiom 0.1.0 Beta 1**
 Desmos replacement, validated installer or physical Mac acceptance is claimed
 until the coverage and release gates pass.
 
+## 实际原生界面记录
+
+新建空白工作区，点击「试试抛物线与直线」，右侧可查看交点 **(−2, 0)** 和 **(4, 6)**。可以把 `y=x+2` 改为 `y=x+3`，按 ⌘Z 撤销并保存；[示例文档](Examples/ParabolaAndLine.axiom)与[入门手册](Docs/OfflineGuide.md)随应用安装。
+
+以下图片来自 [a69 的实际原生测试](https://github.com/airanluo-dot/Axiom/actions/runs/52971447946/job/164008168893)，分别是重开的学生文档、空白工作区与重开的统计文档。它们对应当次 Apple Silicon 虚拟 Mac 的源码和界面；后续集成、实体设备及完整目标仍需各自验收。
+
+![原生抛物线与直线，检查器列出两个交点](Docs/Evidence/Cloud-UI-a69bcfd-05-reopened-curves-and-intersections.png)
+
+<details>
+<summary>查看同一次运行的空白工作区与统计图</summary>
+
+![空白工作区中的表达式、图形、导入及示例入口](Docs/Evidence/Cloud-UI-a69bcfd-00-empty-workspace.png)
+
+![重开的直方图、点图和箱线图工作区](Docs/Evidence/Cloud-UI-a69bcfd-settings15-reopened-1.png)
+
+</details>
+
 ## Build and run
 
 Use an Apple Silicon Mac, macOS 27 and Xcode 27:

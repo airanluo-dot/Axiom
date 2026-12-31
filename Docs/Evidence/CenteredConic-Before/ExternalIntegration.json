@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 1,
+  "selectionCommit": "5a2afab5493f22652a424d224e5b0f9532562dd2",
+  "inspectedCloudHead": "bd797400dd33ce756c5b2dca201dcac3add3d883",
+  "sourceBlobs": [
+    {
+      "path": "Sources/AxiomMath/GeometryTransforms.swift",
+      "sha": "ca32477ae3008849725bbc924addcd00ed197ab2"
+    },
+    {
+      "path": "Sources/AxiomGeometry/GeometryDocument.swift",
+      "sha": "e918d944a33fb5d8a515a25a7323cc7e7e5a92f2"
+    },
+    {
+      "path": "Sources/AxiomAutomation/GeometryFunctionBridge.swift",
+      "sha": "77b13f88f415bc4d817dabf4d820303b86594e28"
+    }
+  ],
+  "additionalTest": {
+    "path": "Tests/AxiomGeometryTests/AffineFinalProjectionTests.swift",
+    "sha": "9dbbe1952e1c2fccbf894816fb4587ca363764ff"
+  },
+  "archive": {
+    "bytes": 144268,
+    "sha256": "234bdbde3a2adac288aa91bdd442f5cc5904fca1c081550bb2b468774ef48207",
+    "verified": true
+  },
+  "originalMemberChecks": [
+    {
+      "path": "logs/before.xml.orig",
+      "sha256": "7d7f8c1bdfd26700f2b9d2d442e9248082dc43b099abf51440300849c1ffd9fe",
+      "bytes": 25964,
+      "tests": 156,
+      "failures": 9,
+      "errors": 0,
+      "skips": 0
+    },
+    {
+      "path": "logs/before.json",
+      "sha256": "7f99c340f67c126e6bdf7c7229f244005038148131905127b0774f3f4970b9cb",
+      "bytes": 57676,
+      "sourceCommit": "7b954eb5bd23566e0e222d838238f29d1815e595",
+      "sourceFingerprint": "ca04c739d3480a7e5f56cd24c229c4c1ed3b4e03746a601af6e434f95190a56c",
+      "cliPassed": 7,
+      "mcpPassed": 7,
+      "caseCount": 12
+    },
+    {
+      "path": "artifacts/affine69.xml",
+      "sha256": "bf6aea28ebebc5e4feb60fb01e2e324367241a14453e0daa17e347f230357927",
+      "bytes": 26276,
+      "tests": 160,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0
+    },
+    {
+      "path": "artifacts/centered-affine/ReferenceResults.json",
+      "sha256": "a894cba55feba3a2d47d5ac396d57a9eb55a9f71444aec59573fb3fc60b5f2c7",
+      "bytes": 65944,
+      "sourceCommit": "7b954eb5bd23566e0e222d838238f29d1815e595",
+      "sourceFingerprint": "da9fcee2309b726283864372836c470e08a2c425bd2d1f03db2dfac33bd563bd",
+      "cliPassed": 12,
+      "mcpPassed": 12,
+      "caseCount": 12
+    }
+  ],
+  "afterWorkingTreeChanges": [
+    "A  .github/workflows/centered-affine-focused.yml",
+    "M  .github/workflows/verify.yml",
+    "A  Docs/CenteredAffineRange.md",
+    "A  Docs/ValidationCases/CenteredAffineRange.json",
+    "M  Sources/AxiomAutomation/GeometryFunctionBridge.swift",
+    "M  Sources/AxiomGeometry/GeometryDocument.swift",
+    "M  Sources/AxiomMath/GeometryTransforms.swift",
+    "A  Tests/AxiomGeometryTests/AffineFinalProjectionTests.swift",
+    "A  Tests/AxiomGeometryTests/CenteredDilationDocumentRangeTests.swift",
+    "A  Tests/AxiomMathTests/CenteredDilationRangeTests.swift",
+    "M  script/run_reference_checks.py",
+    "A  script/test_centered_affine_reference.py"
+  ],
+  "limit": "The external results belong to their recorded working-tree sourceCommit and fingerprint. This strict branch has a separate immutable before/after workflow. Product files are selected without the external version, release policy, or coverage edits."
+}

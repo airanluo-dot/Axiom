@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<testsuites>
+<testsuite name="TestResults" errors="0" tests="3" failures="1" time="0.080508851">
+<testcase classname="AxiomGeometryTests.AffineZeroOrientationTests" name="testZeroRadiusDoesNotLoseItsSignOrRequireARepresentableIntermediateLength" time="0.026445069">
+<failure message="failure"></failure>
+</testcase>
+<testcase classname="AxiomGeometryTests.AffineZeroOrientationTests" name="testActualZeroTermsRetainTheSignsOfBothRows" time="0.02688137">
+</testcase>
+<testcase classname="AxiomGeometryTests.AffineZeroOrientationTests" name="testNonzeroTermsCancelToPositiveZeroAndKeepTheOtherSubnormal" time="0.027182412">
+</testcase>
+</testsuite>
+</testsuites>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<testsuites>
+<testsuite name="TestResults" errors="0" tests="3" failures="2" time="0.10801392000000001">
+<testcase classname="AxiomGeometryTests.CenteredConicRangeTests" name="testAffineZeroSignFromFiniteDoubleInputsIsPreserved" time="0.035949794">
+</testcase>
+<testcase classname="AxiomGeometryTests.CenteredConicRangeTests" name="testConicFinalCoefficientsDoNotRequireAFiniteIntermediateTranslation" time="0.036050098">
+<failure message="failure"></failure>
+</testcase>
+<testcase classname="AxiomGeometryTests.CenteredConicRangeTests" name="testConicRetainsItsFinalNonzeroSubnormalLinearCoefficient" time="0.036014028">
+<failure message="failure"></failure>
+</testcase>
+</testsuite>
+</testsuites>

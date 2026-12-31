@@ -1,0 +1,184 @@
+{
+  "schemaVersion": 1,
+  "sourceCommit": "51014594856baa8a718cb6899e24b443739c9798",
+  "baseCommit": "0db7e9fb33459536316d4bfac8832db8e9a983ea",
+  "sourceTree": "4109dd9e5537f205ab44abfff255cb23f5451e7b",
+  "sourceFingerprint": "4722b0ec871a467bdaf0dd283ba940ebcd7829139b50dc8a6de3c96e730601da",
+  "runID": 52978813563,
+  "jobID": 164032621917,
+  "runURL": "https://github.com/airanluo-dot/Axiom/actions/runs/52978813563",
+  "jobURL": "https://github.com/airanluo-dot/Axiom/actions/runs/52978813563/job/164032621917",
+  "platform": "Linux x86_64; Swift 6.2.4",
+  "nativeUIExecuted": false,
+  "conclusion": "failure",
+  "xctestCount": 156,
+  "failures": 9,
+  "errors": 0,
+  "skips": 0,
+  "failedMethods": [
+    [
+      "AxiomGeometryTests.CenteredDilationDocumentRangeTests",
+      "testFinalUnrepresentableCentersAreRejected"
+    ],
+    [
+      "AxiomGeometryTests.CenteredDilationDocumentRangeTests",
+      "testFiniteAffineTranslationCancelsBeforeProjectingTheCenter"
+    ],
+    [
+      "AxiomGeometryTests.CenteredDilationDocumentRangeTests",
+      "testFinalUnrepresentableNonzeroRadiiAreRejected"
+    ],
+    [
+      "AxiomGeometryTests.CenteredDilationDocumentRangeTests",
+      "testNegativeDilationAndDirectDocumentZeroScaleContractRemain"
+    ],
+    [
+      "AxiomGeometryTests.CenteredDilationDocumentRangeTests",
+      "testSubnormalStoredCenterSurvivesEncodingAndDilation"
+    ],
+    [
+      "AxiomGeometryTests.CenteredDilationDocumentRangeTests",
+      "testLargeStoredCenterSurvivesEncodingAndDilation"
+    ],
+    [
+      "AxiomMathTests.CenteredDilationRangeTests",
+      "testLargeCenterSurvivesAnUnrepresentableIntermediateTranslation"
+    ],
+    [
+      "AxiomMathTests.CenteredDilationRangeTests",
+      "testNegativeScaleAndExistingZeroScaleContractArePreserved"
+    ],
+    [
+      "AxiomMathTests.CenteredDilationRangeTests",
+      "testSubnormalCenterSurvivesAnUnrepresentableIntermediateTranslation"
+    ]
+  ],
+  "interfaces": {
+    "caseCount": 12,
+    "cliPassed": 7,
+    "mcpPassed": 7,
+    "failedCases": [
+      {
+        "id": "original-large-centered-circle",
+        "CLI": [
+          "Unexpected centered transformation failure: {'code': 'resource_limit', 'message': 'The geometry result is outside binary64 range; use exact coordinates or high-precision scalar arithmetic'}"
+        ],
+        "MCP": [
+          "Unexpected centered transformation failure: {'code': 'resource_limit', 'message': 'The geometry result is outside binary64 range; use exact coordinates or high-precision scalar arithmetic'}"
+        ]
+      },
+      {
+        "id": "original-subnormal-centered-circle",
+        "CLI": [
+          "Unexpected centered transformation failure: {'code': 'resource_limit', 'message': 'The geometry result is outside binary64 range; use exact coordinates or high-precision scalar arithmetic'}"
+        ],
+        "MCP": [
+          "Unexpected centered transformation failure: {'code': 'resource_limit', 'message': 'The geometry result is outside binary64 range; use exact coordinates or high-precision scalar arithmetic'}"
+        ]
+      },
+      {
+        "id": "negative-centered-scale",
+        "CLI": [
+          "Unexpected centered transformation failure: {'code': 'resource_limit', 'message': 'The geometry result is outside binary64 range; use exact coordinates or high-precision scalar arithmetic'}"
+        ],
+        "MCP": [
+          "Unexpected centered transformation failure: {'code': 'resource_limit', 'message': 'The geometry result is outside binary64 range; use exact coordinates or high-precision scalar arithmetic'}"
+        ]
+      },
+      {
+        "id": "stored-large-circle",
+        "CLI": [
+          "Unexpected centered transformation failure: {'code': 'resource_limit', 'message': 'Geometry Inline / d: The geometry result is outside binary64 range; use exact coordinates or high-precision scalar arithmetic'}"
+        ],
+        "MCP": [
+          "Unexpected centered transformation failure: {'code': 'resource_limit', 'message': 'Geometry Inline / d: The geometry result is outside binary64 range; use exact coordinates or high-precision scalar arithmetic'}"
+        ]
+      },
+      {
+        "id": "stored-subnormal-circle",
+        "CLI": [
+          "Unexpected centered transformation failure: {'code': 'resource_limit', 'message': 'Geometry Inline / d: The geometry result is outside binary64 range; use exact coordinates or high-precision scalar arithmetic'}"
+        ],
+        "MCP": [
+          "Unexpected centered transformation failure: {'code': 'resource_limit', 'message': 'Geometry Inline / d: The geometry result is outside binary64 range; use exact coordinates or high-precision scalar arithmetic'}"
+        ]
+      }
+    ]
+  },
+  "independentControls": 9,
+  "files": [
+    {
+      "path": "tests.xml",
+      "bytes": 25980,
+      "sha256": "10dddff626dbc3bf28c5e5ae76a9f9c0bf1d5333ac4eacc263c452ed7640067b"
+    },
+    {
+      "path": "SourceIdentity.json",
+      "bytes": 733,
+      "sha256": "41a5ed07b0643203d3b6e839b542d48b427714e8c312472f06f11d8f198ff320"
+    },
+    {
+      "path": "ReferenceResults.json",
+      "bytes": 57332,
+      "sha256": "7121596e21339a13adc5623fe07d6a349388c46cb68ca0f1b5678ae5cf982b85"
+    },
+    {
+      "path": "ConicReferenceResults.json",
+      "bytes": 85146,
+      "sha256": "0fd54d94feafdf8cd9c58bfd91feab8d159a6a8bb0749f1feedc6f24681ae5fe"
+    },
+    {
+      "path": "PlanarReferenceResults.json",
+      "bytes": 622847,
+      "sha256": "22237258584d821a070d7decf4bd7db76c763f85c7c84e34bbfd20e1ac575baa"
+    },
+    {
+      "path": "ArcReferenceResults.json",
+      "bytes": 308334,
+      "sha256": "c81e814bd969dea10bb53c5fc1b6ce6a64e51049c92452bace425c138e889be1"
+    },
+    {
+      "path": "ReferenceControls.json",
+      "bytes": 204,
+      "sha256": "cd0b7ac1e7326f4dcadbec7dd6387efa5dcd0aba1c67e972c7938b0c807580cd"
+    }
+  ],
+  "artifactAPI": {
+    "id": 18335444522,
+    "name": "Centered-affine-51014594856baa8a718cb6899e24b443739c9798",
+    "size_in_bytes": 171514,
+    "url": "https://api.github.com/repos/airanluo-dot/Axiom/actions/artifacts/18335444522",
+    "archive_download_url": "https://api.github.com/repos/airanluo-dot/Axiom/actions/artifacts/18335444522/zip",
+    "expired": false,
+    "created_at": "2026-12-31T14:15:35Z",
+    "expires_at": "2027-01-14T14:15:34Z",
+    "updated_at": "2026-12-31T14:15:35Z",
+    "digest": "sha256:e0c009aa6a240549c776389bd7db63e24db7cb8de338b09b592b1bacc9cf5a46",
+    "workflow_run": {
+      "id": 52978813563,
+      "repository_id": 1518101032,
+      "head_repository_id": 1518101032,
+      "head_branch": "codex/centered-affine-range-20261231",
+      "head_sha": "51014594856baa8a718cb6899e24b443739c9798"
+    }
+  },
+  "rawTransport": "Decoded GitHub job log plus verified BEGIN/DATA/END base64 frames. Each recovered original member has a matching byte count and SHA-256. Artifact ZIP digest is API metadata; ZIP was not downloaded.",
+  "jobLogSHA256": "27e81995a59709478cbc16068e818478690a5c7cb97998b8c4c2d96b63563749",
+  "ConicReferenceResults.json": {
+    "caseCount": 14,
+    "cliPassed": 14,
+    "mcpPassed": 14,
+    "passed": true
+  },
+  "PlanarReferenceResults.json": {
+    "caseCount": 152,
+    "cliPassed": 152,
+    "mcpPassed": 152,
+    "passed": true
+  },
+  "ArcReferenceResults.json": {
+    "caseCount": 24,
+    "passed": true
+  },
+  "jobLogBytes": 2463233
+}

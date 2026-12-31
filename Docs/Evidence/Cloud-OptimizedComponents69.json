@@ -1,0 +1,108 @@
+{
+  "schemaVersion": 1,
+  "recordedUTC": "2026-12-31T14:06:30.183407+00:00",
+  "version": {
+    "major": 0,
+    "minor": 1,
+    "patch": 0,
+    "prerelease": [
+      "beta",
+      "1"
+    ],
+    "build": 69,
+    "product": "Axiom",
+    "marketing": "0.1.0",
+    "semver": "0.1.0-beta.1",
+    "tag": "v0.1.0-beta.1",
+    "title": "Axiom 0.1.0 Beta 1",
+    "channel": "beta"
+  },
+  "branch": "codex/cloud-computation-20261231",
+  "parentCommit": "07d169a8f49057e110d89b4586ef40f71326b92d",
+  "sourceFingerprint": "fb1ebf20047eadae362564d977ba35a89fc79abd2f02d8205c4062809fdfb69e",
+  "platform": "Linux x86_64",
+  "swift": "Swift version 6.2 (swift-6.2-RELEASE)\nTarget: x86_64-unknown-linux-gnu",
+  "commands": [
+    "swift build -c release --product axiom",
+    "swift build -c release --product axiom-mcp",
+    "swift test --scratch-path <separate-debug> --jobs 2 --parallel --filter 'CollectionShapeTests|ComponentEvaluationTests|LazyListComponentTests|NestedConditionalComponentShapeTests|ConditionalComponentShapeTests|ListControlTests' --xunit-output <file>",
+    "python3 script/test_precision_reference.py --binary-dir <debug-or-release> --output <separate-output>",
+    "python3 script/test_linear_algebra_reference.py --binary-dir <debug-or-release> --output <separate-output>",
+    "python3 script/test_list_control_reference.py --binary-dir <debug-or-release> --output <separate-output>",
+    "python3 script/test_conditional_component_shapes.py --binary-dir <debug-or-release> --output <separate-output>",
+    "python3 script/test_nested_control_shapes.py --binary-dir <debug-or-release> --output <separate-output>",
+    "python3 script/test_collection_control_shapes.py --binary-dir <debug-or-release> --output <separate-output>",
+    "python3 script/test_complex_hyperbolic_reference.py --binary-dir <debug-or-release> --output <separate-output>",
+    "python3 script/test_complex_arithmetic_reference.py --binary-dir <debug-or-release> --output <separate-output>",
+    "python3 script/test_complex_matrix_inverse_reference.py --binary-dir <debug-or-release> --output <separate-output>",
+    "python3 script/test_complex_determinant_reference.py --binary-dir <debug-or-release> --output <separate-output>",
+    "python3 script/test_matrix_operations_reference.py --binary-dir <debug-or-release> --output <separate-output>",
+    "python3 script/test_student_workflow.py --binary-dir <debug-or-release> --output <separate-output>",
+    "python3 Docs/Evidence/Cloud-MatrixSampling69/MatrixSampling69.py <debug-or-release> <separate-directory>"
+  ],
+  "summary": "Linux Swift 6.2 aborted during CopyPropagation on the nested allSatisfy and optional map in the variable collection reducer. A direct pattern match rejects the same non-scalar and nested inputs. Unchanged production compiler flags now build both helpers. Passed 61 focused XCTest. Independently checked both debug and release helpers on the original 32 lazy-control cases, 7 conditional, 6 nested and 19 collection shape cases, 95 precision, 16 linear algebra, 97 matrix, 94 complex hyperbolic, 36 arithmetic, 27 determinant and 32 inverse cases per interface. Both student file exchange directions and all 108 extra matrix requests passed in each configuration.",
+  "details": {
+    "binarySHA256": {
+      "release": {
+        "axiom": "a1303f043bef578da5b670d89b65d654ff9b05761b76c0d55c89a54c55c4e878",
+        "axiom-mcp": "74f82cebafad6f0848c272ee862dd6445a860d649e817c1267ddd30c123fb1ca"
+      },
+      "debug": {
+        "axiom": "c826d5dd03e58b2ecf06b5c64e3675f6f74dac2110d25ff8cf24e5056bd6c242",
+        "axiom-mcp": "c6497891159e4db33e8b33fdb308fe57a723097742c8045dcf8791faf3d4274a"
+      }
+    },
+    "beforeSource": "91436f020721b4501ebf97203dd367407fec47cb",
+    "beforeOptimizerError": "ComponentPlanner.swift:1219:43, CopyPropagation, outside of lifetime use",
+    "compilerFlagsModified": false,
+    "beforeGitHubPortableRun": "Docs/Evidence/Cloud-Portable-6804f15.json"
+  },
+  "nativeUIExecuted": false,
+  "releaseAcceptance": "pending",
+  "requirements": {
+    "SCI-012": "Direct traversal for dynamic reductions keeps empty sum/product behavior and rejects nested changing shapes. Both optimized and debug helpers were exercised.",
+    "PLOT2-005": "32 original control cases plus 32 shape checks in three suites per adapter and configuration. No selected/unused arm semantics changed."
+  },
+  "files": [
+    {
+      "path": "logs/cli-build.log",
+      "bytes": 22651,
+      "sha256": "ae7c87ca6dc5f1cfcfcd0348840bc86a83263b36f931cbe5f23326b43ddfcd87"
+    },
+    {
+      "path": "logs/cli-retest.log",
+      "bytes": 534,
+      "sha256": "a4c57d2bfecb575e45059a922cdfc14258ad7afabb457d0f09993340b7362e5b"
+    },
+    {
+      "path": "logs/mcp-retest.log",
+      "bytes": 235,
+      "sha256": "7d2545286fd4c4aa09f5264e35689555fa63591b9b665465976603b9c752c4a4"
+    },
+    {
+      "path": "logs/shape-debug.log",
+      "bytes": 156705,
+      "sha256": "0cc2ded6651903968c01210ae8b32dba31b66c07c7688ca842cfddb95a73fbde"
+    },
+    {
+      "path": "logs/shape-debug.xml",
+      "bytes": 10141,
+      "sha256": "154fd1ad19471fd845583af1f126320e5918c4c6d521ea901d5ad3d7d61b8d69"
+    },
+    {
+      "path": "logs/debug.zip",
+      "bytes": 346770,
+      "sha256": "815f86476f90825d49a13ea17a5c678dd124ba36c09389709c3727ccef6f3227"
+    },
+    {
+      "path": "logs/release.zip",
+      "bytes": 346462,
+      "sha256": "39a47b1a9493be4bd0968b51fa146d1e0b6b24ec676734a28683392b8d42e6a5"
+    }
+  ],
+  "archive": {
+    "path": "Docs/Evidence/Cloud-OptimizedComponents69.zip",
+    "sha256": "d458033008bc69ce8979c4a1f4aaab1f8e904723dae9da56687bf4a5a62bb3f6",
+    "bytes": 558237
+  }
+}

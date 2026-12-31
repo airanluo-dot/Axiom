@@ -1216,8 +1216,10 @@ private final class ComponentPlanner {
             if values.contains(where: { !$0.exactShape }) {
                 // Only scalar collections have a statically scalar reduction.
                 // Evaluate the original operation, never its maximum capacity.
-                guard elements.allSatisfy({ item in item.leaf.map { nodes[$0].kind == .scalar } == true }) else {
-                    throw MathError.unsupported("Reducing this changing collection has no fixed structural shape")
+                for item in elements {
+                    guard let id = item.leaf, nodes[id].kind == .scalar else {
+                        throw MathError.unsupported("Reducing this changing collection has no fixed structural shape")
+                    }
                 }
                 let ids = try values.map(materialize)
                 return try leaf(node(.call(originalName, ids, builtinOnly: true, globals: [:]),

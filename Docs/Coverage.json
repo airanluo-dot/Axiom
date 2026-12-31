@@ -4153,6 +4153,14 @@
           "sourceFingerprint": "0781d3573846c80b953fa1b034690bf54f209fcbe86768a6a54029b5bc8eaba5",
           "record": "Docs/Evidence/Cloud-LengthSourceMerge.json",
           "scope": "Negative and nonfinite circle radii supplied by external evaluations fail before projection."
+        },
+        {
+          "sourceCommit": "a8ab9458d3767d28b5675523c47a3b238ee83a05",
+          "evidenceCommit": "98351b6cde4361f8da907c69c885fd29f64d77dc",
+          "sourceFingerprint": "57c2c41b0ada916aeb39e9ce26d19705a50df51f94a3d6be6fb46baebbb0e046",
+          "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52982254076",
+          "record": "Docs/Evidence/CenteredAffine-After/Summary.json",
+          "scope": "163 XCTest and CLI/MCP each 14 centered point/circle/conic requests passed on the recorded Linux source. Centered intermediate translations remain exact through final representability checks; direct Double coordinate zero signs preserved only for individually zero terms. Original 152 planar, 14 conic and 24 arc/14 document controls retained. A further -0 radius control is being integrated separately; this record does not establish its result or current native acceptance."
         }
       ]
     },
@@ -4414,6 +4422,14 @@
           "sourceFingerprint": "049ecc7a2a9c0714b28ee5563f63731068d7d05890783a38574c88c34b9cdd14",
           "record": "Docs/Evidence/Cloud-ConicRange66.json",
           "scope": "Shared arc controls retained after integration. No native drawing acceptance inferred."
+        },
+        {
+          "sourceCommit": "a8ab9458d3767d28b5675523c47a3b238ee83a05",
+          "evidenceCommit": "98351b6cde4361f8da907c69c885fd29f64d77dc",
+          "sourceFingerprint": "57c2c41b0ada916aeb39e9ce26d19705a50df51f94a3d6be6fb46baebbb0e046",
+          "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52982254076",
+          "record": "Docs/Evidence/CenteredAffine-After/Summary.json",
+          "scope": "Original 24 arc requests and 14 document roundtrips per CLI/MCP still pass after exact affine projection repairs. Closed-arc membership and existing true range errors remain. This evidence is a regression check on the named Linux source, not complete dynamic geometry or current native drawing acceptance."
         }
       ]
     },
@@ -4923,6 +4939,14 @@
           "sourceFingerprint": "049ecc7a2a9c0714b28ee5563f63731068d7d05890783a38574c88c34b9cdd14",
           "record": "Docs/Evidence/Cloud-ConicRange66.json",
           "scope": "Extreme positive and negative scales, range bounds, translation cancellation and graph round trips."
+        },
+        {
+          "sourceCommit": "a8ab9458d3767d28b5675523c47a3b238ee83a05",
+          "evidenceCommit": "98351b6cde4361f8da907c69c885fd29f64d77dc",
+          "sourceFingerprint": "57c2c41b0ada916aeb39e9ce26d19705a50df51f94a3d6be6fb46baebbb0e046",
+          "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52982254076",
+          "record": "Docs/Evidence/CenteredAffine-After/Summary.json",
+          "scope": "163 XCTest and CLI/MCP each 14 centered point/circle/conic requests passed on the recorded Linux source. Centered intermediate translations remain exact through final representability checks; direct Double coordinate zero signs preserved only for individually zero terms. Original 152 planar, 14 conic and 24 arc/14 document controls retained. A further -0 radius control is being integrated separately; this record does not establish its result or current native acceptance."
         }
       ]
     },
@@ -5779,6 +5803,14 @@
           "sourceFingerprint": "ea0cb7eea5d3e5960374ba2ea11cf809f24dd23d6eb625b50e0e136ae8abe800",
           "record": "Docs/Evidence/Cloud-MatrixRange.json",
           "scope": "30 extreme-unit signed determinants and the tolerance-bound rank tests."
+        },
+        {
+          "sourceCommit": "ffdd5d19e21d1b7154b3184a6d39bf45987725e6",
+          "evidenceCommit": "fe34a1235084d2561246bd92a8b2df8abe010177",
+          "sourceFingerprint": "21af1890331df63568fc32c23e9330a8ed2440d62f8f20a1680acf1821eabc15",
+          "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52978934475",
+          "record": "Docs/Evidence/ComplexMatrixUnified-After-Summary.json",
+          "scope": "Actual focused Linux Swift 6.2.4 run retains the original 27 determinant requests per CLI/MCP and 20 Gaussian determinant ABI checks. Bounded shared Gaussian FLINT determinant, including exact Gaussian source and final projection. This is not the current integrated candidate or complete native matrix acceptance."
         }
       ]
     },
@@ -5808,6 +5840,14 @@
           "sourceFingerprint": "3dc62768e545a1440c7773fb66319c77770fa137675c8cb7142df07f81003579",
           "record": "Docs/Evidence/Cloud-MatrixBoundary.json",
           "scope": "Inverse checks retained, plus scale-boundary controls."
+        },
+        {
+          "sourceCommit": "ffdd5d19e21d1b7154b3184a6d39bf45987725e6",
+          "evidenceCommit": "fe34a1235084d2561246bd92a8b2df8abe010177",
+          "sourceFingerprint": "21af1890331df63568fc32c23e9330a8ed2440d62f8f20a1680acf1821eabc15",
+          "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52978934475",
+          "record": "Docs/Evidence/ComplexMatrixUnified-After-Summary.json",
+          "scope": "47 original/new XCTest methods passed; CLI/MCP each retain original 32 inverse requests and 7 unified-entry requests; 42 rational inverse and 10 Gaussian inverse C ABI checks passed. Bare MathEngine, installed engine, workspace, CLI/MCP and negative powers share the same bounded exact backend, final residual contract and signed-zero handling. Original fixtures and tolerances unchanged. Current full integration, Mac and physical acceptance remain pending."
         }
       ]
     },
@@ -10315,14 +10355,14 @@
     }
   ],
   "developmentCheckpoint": {
-    "build": 68,
+    "build": 72,
     "branch": "codex/full-scope-continuation-20261231",
     "restoredCommit": "1d0745ae81c70933db1561661dfa92bdc8ed5745",
-    "implementationParent": "0db7e9fb33459536316d4bfac8832db8e9a983ea",
+    "implementationParent": "3aff58a162ad33038d1bf8e1b1bd2b0687b15bf7",
     "continuation": "Docs/DevelopmentProgress.md",
-    "verificationRecord": "Docs/NativeStatisticalA69Readback.md",
-    "validation": "Preserve the completed a69 native student/statistical/file-management evidence and original failures. Select owned-process timeout cleanup with unchanged failure semantics and independently retained process controls. No complete native/portable run of this strict checkpoint is claimed.",
-    "ciStatus": "The actual a69 native student run 52971447946 completed successfully. Parallel PR source 91436f0 has a separate full run 52976879480; it does not validate this strict source. Unified complex-matrix boundaries, geometric transform range checks and the Swift 6.2 optimized-build failure are being verified on independent branches.",
+    "verificationRecord": "Docs/Strict-Build72-Integration.md",
+    "validation": "Integrate the independently exercised shared complex matrix entry and exact centered affine projection, plus the source-bound Swift 6.2.0 Release optimizer repair. Preserve all original failures, UI assertions and original 358 requirements. This saved strict integration has not executed the complete new-source CI.",
+    "ciStatus": "Full source-specific integrated validation not yet started. Earlier parallel Build 69/70 runs and focused branch results are attributed only to their actual checkout/fingerprint. The new signed-zero radius control remains separately in progress.",
     "sourceIdentity": "The next executing pipeline must record its actual sourceCommit and sourceFingerprint; older fingerprints only describe their original runs.",
     "releaseStatus": "Blocked; all 358 original requirements remain pending final acceptance.",
     "latestActualNativeMultiwindow": {
@@ -10476,7 +10516,7 @@
     "prCI": "https://github.com/airanluo-dot/Axiom/actions/runs/52951897364",
     "mergedSource": "771db9866e4c41db475335d48fbfef42f3684460",
     "strictIntegration": {
-      "selectedParallelSource": "46c54e9e5cdd55d93d3ca2196dcc6258060a375f",
+      "selectedParallelSource": "e287452320df694fd15e0ed5bc8f60d59e1027d0",
       "excludedPublicationChange": "2ef05a8c94181fc124da6bea6a1576fa123762a3",
       "policy": "Docs/ContinuationAuthority-2026-12-31.md",
       "nativeComponentRun": "https://github.com/airanluo-dot/Axiom/actions/runs/52966177405",
@@ -10628,9 +10668,64 @@
         "ownedChildControlsPassed": 4,
         "timeoutStillFails": true,
         "integratedVerification": "not-run"
-      }
+      },
+      "nativeComponentConfiguration": "Explicit app LaunchAction and independently required build settings; retain both original and supplementary identity controls. New integrated source awaits CI.",
+      "sharedComplexMatrix": {
+        "sourceCommit": "ffdd5d19e21d1b7154b3184a6d39bf45987725e6",
+        "evidenceCommit": "fe34a1235084d2561246bd92a8b2df8abe010177",
+        "sourceFingerprint": "21af1890331df63568fc32c23e9330a8ed2440d62f8f20a1680acf1821eabc15",
+        "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52978934475",
+        "record": "Docs/ComplexMatrixInverseUnification.md",
+        "integratedVerification": "not-run"
+      },
+      "centeredAffine": {
+        "sourceCommit": "a8ab9458d3767d28b5675523c47a3b238ee83a05",
+        "evidenceCommit": "98351b6cde4361f8da907c69c885fd29f64d77dc",
+        "sourceFingerprint": "57c2c41b0ada916aeb39e9ce26d19705a50df51f94a3d6be6fb46baebbb0e046",
+        "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52982254076",
+        "record": "Docs/CenteredAffineRange.md",
+        "integratedVerification": "not-run",
+        "zeroRadiusControl": {
+          "baselineSource": "ff4f4b10ce45bc81469f640b64260b26bb36672f",
+          "baselineRun": "https://github.com/airanluo-dot/Axiom/actions/runs/52984061740",
+          "baselineTests": 3,
+          "baselineFailures": 1,
+          "baselineRecord": "Docs/Evidence/CenteredAffine-ZeroRadius/Before/Summary.json",
+          "candidateSource": "1b4c8bb964d8ac38d3b1f2ed728c207a8dba7fdf",
+          "candidateRun": "https://github.com/airanluo-dot/Axiom/actions/runs/52984693791",
+          "candidateResult": "in progress; not yet verified"
+        },
+        "integratedSelectedSource": "1b4c8bb964d8ac38d3b1f2ed728c207a8dba7fdf"
+      },
+      "optimizedComponents": {
+        "sourceCommit": "a77a6cb92fda44ef5cf4b080af5f65e0db201ff3",
+        "evidenceCommit": "d9e083c7a684dfb8d2c57ae211256860d6391cf7",
+        "sourceFingerprint": "0c832ba88f79290cce149ae88079d897eddebbf2e895270c496da8800509b605",
+        "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52980438537",
+        "record": "Docs/Evidence/ComponentReleaseOptimizer-After/Readback.json",
+        "actualToolchain": "Swift 6.2.0, swift-6.2-RELEASE",
+        "releaseHelperBuildsPassed": 2,
+        "originalXCTestPassed": 61,
+        "fixedReferencesPerHelper": 64,
+        "originalWorkflowConclusion": "failure",
+        "originalFailure": "Evidence collector missed same-line @MainActor declarations; actual original XML and all fixed references passed. Original failed report preserved.",
+        "integratedVerification": "not-run",
+        "collectorRepair": {
+          "sourceCommit": "3e664d997a7ec6736294488abfe281a60719c66e",
+          "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52984164885",
+          "record": "Docs/Evidence/ComponentReleaseOptimizer-GateRepair/Readback.json",
+          "originalMethodsRechecked": 61,
+          "negativeControls": 14,
+          "originalArchiveMembers": 18,
+          "originalRequestsPerHelperRechecked": 64,
+          "productTestsRerun": false,
+          "helperExecutions": 0,
+          "passed": true
+        }
+      },
+      "referenceSuiteCount": 73
     },
-    "parallelPRHead": "861d4dd51c7971f2a048a3c1a595f844d291171a",
+    "parallelPRHead": "e287452320df694fd15e0ed5bc8f60d59e1027d0",
     "parallelFullRun": {
       "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52969460666",
       "requestedHead": "861d4dd51c7971f2a048a3c1a595f844d291171a",

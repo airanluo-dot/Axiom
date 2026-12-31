@@ -1,0 +1,814 @@
+{
+  "schemaVersion": 1,
+  "startedAt": "2026-12-31T13:58:06.387504+00:00",
+  "sourceCommit": "6804f15a51350796324e3038c6eebcad0b6dd9a5",
+  "sourceFingerprint": "dd6a66dd1c06dbfbac5e5cdec413e003720644868e3241138c694524fe9d4d79",
+  "version": {
+    "major": 0,
+    "minor": 1,
+    "patch": 0,
+    "prerelease": [
+      "beta",
+      "1"
+    ],
+    "build": 69,
+    "product": "Axiom",
+    "marketing": "0.1.0",
+    "semver": "0.1.0-beta.1",
+    "tag": "v0.1.0-beta.1",
+    "title": "Axiom 0.1.0 Beta 1",
+    "channel": "beta"
+  },
+  "worktreeChanges": [],
+  "results": [
+    {
+      "script": "script/test_interfaces.py",
+      "command": [
+        "/usr/bin/python3",
+        "/__w/Axiom/Axiom/script/test_interfaces.py"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 8.880389496999982,
+      "log": "artifacts/protocol/reference-logs/test_interfaces.log",
+      "logSHA256": "858552a87f60d576e25b0a4342ed57da51238cf7e5ddceaadad85b6e4b66c565"
+    },
+    {
+      "script": "script/test_installed_examples_reference.py",
+      "command": [
+        "/usr/bin/python3",
+        "/__w/Axiom/Axiom/script/test_installed_examples_reference.py"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 0.34971059700001206,
+      "log": "artifacts/protocol/reference-logs/test_installed_examples_reference.log",
+      "logSHA256": "7a19d8a8951b0ed25c2322560ba31bf9b638f857df78e001129f9b7b0f3cf5c0"
+    },
+    {
+      "script": "script/test_precision_reference.py",
+      "command": [
+        "/usr/bin/python3",
+        "/__w/Axiom/Axiom/script/test_precision_reference.py"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 1.6652301370000089,
+      "log": "artifacts/protocol/reference-logs/test_precision_reference.log",
+      "logSHA256": "a3c28268e3144dd946cd52064f3e9f586323d8d1e2656bce20f38292454d6bd7"
+    },
+    {
+      "script": "script/test_rational_projection_reference.py",
+      "command": [
+        "/usr/bin/python3",
+        "/__w/Axiom/Axiom/script/test_rational_projection_reference.py"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 0.6190075439999987,
+      "log": "artifacts/protocol/reference-logs/test_rational_projection_reference.log",
+      "logSHA256": "ee4970aeb42db80a1fdab17981df41d848244023bb35da93ec052fc99c1c5846"
+    },
+    {
+      "script": "script/test_scientific_functions_reference.py",
+      "command": [
+        "/usr/bin/python3",
+        "/__w/Axiom/Axiom/script/test_scientific_functions_reference.py"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 0.9130933909999897,
+      "log": "artifacts/protocol/reference-logs/test_scientific_functions_reference.log",
+      "logSHA256": "0501dd6cbc8f3d56f5f2db6768112b3eca49fd9bbe2034a6d0707fd2548d9762"
+    },
+    {
+      "script": "script/test_linear_algebra_reference.py",
+      "command": [
+        "/usr/bin/python3",
+        "/__w/Axiom/Axiom/script/test_linear_algebra_reference.py"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 1.5521039010000095,
+      "log": "artifacts/protocol/reference-logs/test_linear_algebra_reference.log",
+      "logSHA256": "531f5243349b63555b8a5be3dc2aba0378e1a7fcf0cc06aa70b6be2baba7de85"
+    },
+    {
+      "script": "script/test_matrix_operations_reference.py",
+      "command": [
+        "/usr/bin/python3",
+        "/__w/Axiom/Axiom/script/test_matrix_operations_reference.py"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 0.8764787359999957,
+      "log": "artifacts/protocol/reference-logs/test_matrix_operations_reference.log",
+      "logSHA256": "d2d9f93f84d7a5d753a0b650b5e287c60f3ddfaf9911f6390463b75e7a501935"
+    },
+    {
+      "script": "script/test_matrix_input_reference.py",
+      "command": [
+        "/usr/bin/python3",
+        "/__w/Axiom/Axiom/script/test_matrix_input_reference.py"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 0.6076615929999889,
+      "log": "artifacts/protocol/reference-logs/test_matrix_input_reference.log",
+      "logSHA256": "5dd298deacc37d10da38990a86ac5d1f4a4cc988f6dbad6c21a920de35cb1bcd"
+    },
+    {
+      "script": "script/test_distribution_moments_reference.py",
+      "command": [
+        "/usr/bin/python3",
+        "/__w/Axiom/Axiom/script/test_distribution_moments_reference.py"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 1.2939507020000178,
+      "log": "artifacts/protocol/reference-logs/test_distribution_moments_reference.log",
+      "logSHA256": "2a3eae9f430ae26810498bc86bf6bafd9ec33f4fe43f8050bd059e6c24ca2c12"
+    },
+    {
+      "script": "script/test_distribution_density_reference.py",
+      "command": [
+        "/usr/bin/python3",
+        "/__w/Axiom/Axiom/script/test_distribution_density_reference.py"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 0.5253486400000043,
+      "log": "artifacts/protocol/reference-logs/test_distribution_density_reference.log",
+      "logSHA256": "27d97d783b96a4aca96da983c7380221acc3aa28aa68bed706cf442005c0b23d"
+    },
+    {
+      "script": "script/test_normal_tail_reference.py",
+      "command": [
+        "/usr/bin/python3",
+        "/__w/Axiom/Axiom/script/test_normal_tail_reference.py"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 0.44339357100000143,
+      "log": "artifacts/protocol/reference-logs/test_normal_tail_reference.log",
+      "logSHA256": "e43dd865a0429eb3716d11ddb4c446f336349035f16ac88b860e287b66014e14"
+    },
+    {
+      "script": "script/test_normal_interval_reference.py",
+      "command": [
+        "/usr/bin/python3",
+        "/__w/Axiom/Axiom/script/test_normal_interval_reference.py"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 0.44023249699998246,
+      "log": "artifacts/protocol/reference-logs/test_normal_interval_reference.log",
+      "logSHA256": "6f63b57d7d9dcf95c873d5a92e95affe677271b2fbcd4c73a9296d2c2c19c5d1"
+    },
+    {
+      "script": "script/test_inference_reference.py",
+      "command": [
+        "/usr/bin/python3",
+        "/__w/Axiom/Axiom/script/test_inference_reference.py"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 0.6661482579999927,
+      "log": "artifacts/protocol/reference-logs/test_inference_reference.log",
+      "logSHA256": "baca97615aa43bc64fc42e7e44895c8d536a4fab5587e63ed6743963ba05d3e0"
+    },
+    {
+      "script": "script/test_descriptive_reference.py",
+      "command": [
+        "/usr/bin/python3",
+        "/__w/Axiom/Axiom/script/test_descriptive_reference.py"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 0.7586730960000239,
+      "log": "artifacts/protocol/reference-logs/test_descriptive_reference.log",
+      "logSHA256": "fa1c7c6651e9b5993ad03fa56036e005cb84d4c895345a2aef8094bacc58a5b1"
+    },
+    {
+      "script": "script/test_statistical_plot_fences_reference.py",
+      "command": [
+        "/usr/bin/python3",
+        "/__w/Axiom/Axiom/script/test_statistical_plot_fences_reference.py"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 0.4879853510000203,
+      "log": "artifacts/protocol/reference-logs/test_statistical_plot_fences_reference.log",
+      "logSHA256": "8edc301fda73a034e075ff336178dd313d089c621676320c12d0024baec11219"
+    },
+    {
+      "script": "script/test_statistical_plot_expressions_reference.py",
+      "command": [
+        "/usr/bin/python3",
+        "/__w/Axiom/Axiom/script/test_statistical_plot_expressions_reference.py"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 0.5785802720000106,
+      "log": "artifacts/protocol/reference-logs/test_statistical_plot_expressions_reference.log",
+      "logSHA256": "7d321ee18a8e2ff866883d87c25e54b916b3515a496a282092875d9f55ed9513"
+    },
+    {
+      "script": "script/test_statistical_bin_edges_reference.py",
+      "command": [
+        "/usr/bin/python3",
+        "/__w/Axiom/Axiom/script/test_statistical_bin_edges_reference.py"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 0.5242451580000136,
+      "log": "artifacts/protocol/reference-logs/test_statistical_bin_edges_reference.log",
+      "logSHA256": "51015976260e8a283e7debd79976daada0f62e905714ec56ed83706b1f014fd7"
+    },
+    {
+      "script": "script/test_statistical_bin_projection_reference.py",
+      "command": [
+        "/usr/bin/python3",
+        "/__w/Axiom/Axiom/script/test_statistical_bin_projection_reference.py"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 0.3622674809999751,
+      "log": "artifacts/protocol/reference-logs/test_statistical_bin_projection_reference.log",
+      "logSHA256": "3b7eee907e4e94bc3ea25bca85858609fbe4cf348a8447097f7f6d0499110447"
+    },
+    {
+      "script": "script/test_formula_context_reference.py",
+      "command": [
+        "/usr/bin/python3",
+        "/__w/Axiom/Axiom/script/test_formula_context_reference.py"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 1.8852579480000031,
+      "log": "artifacts/protocol/reference-logs/test_formula_context_reference.log",
+      "logSHA256": "0c63fb081cb3a2bb2a0dda6f9cf9c1d267d8ee758f54a8675b0daf9c037f0722"
+    },
+    {
+      "script": "script/test_recognized_latex_reference.py",
+      "command": [
+        "/usr/bin/python3",
+        "/__w/Axiom/Axiom/script/test_recognized_latex_reference.py"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 0.36516939700004514,
+      "log": "artifacts/protocol/reference-logs/test_recognized_latex_reference.log",
+      "logSHA256": "cf91067d0592583e1d81240d8765b212f630ef44799a8e34ed54824b27a1bb3b"
+    },
+    {
+      "script": "script/test_handwriting_diagnostics.py",
+      "command": [
+        "/usr/bin/python3",
+        "/__w/Axiom/Axiom/script/test_handwriting_diagnostics.py",
+        "--binary-dir",
+        "/__w/Axiom/Axiom/.build/debug"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 0.25511095600001,
+      "log": "artifacts/protocol/reference-logs/test_handwriting_diagnostics.log",
+      "logSHA256": "e47764f193553daa17e5d735d9aa108bf1247390cc57900347dff22503e5cdf6"
+    },
+    {
+      "script": "script/test_scope_boundary_reference.py",
+      "command": [
+        "/usr/bin/python3",
+        "/__w/Axiom/Axiom/script/test_scope_boundary_reference.py"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 1.1142580759999987,
+      "log": "artifacts/protocol/reference-logs/test_scope_boundary_reference.log",
+      "logSHA256": "c557351723cd0a6782f8b24ffcd7b442d502ef74471db8c24cdcbf3e7838b577"
+    },
+    {
+      "script": "script/test_exact_geometry_reference.py",
+      "command": [
+        "/usr/bin/python3",
+        "/__w/Axiom/Axiom/script/test_exact_geometry_reference.py"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 0.48732391900000493,
+      "log": "artifacts/protocol/reference-logs/test_exact_geometry_reference.log",
+      "logSHA256": "255423c6bd1538cc7e951f74dd6abeacaf5d74930b545cf675420b4a384078f0"
+    },
+    {
+      "script": "script/test_spatial_entities_reference.py",
+      "command": [
+        "/usr/bin/python3",
+        "/__w/Axiom/Axiom/script/test_spatial_entities_reference.py"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 4.753031796000016,
+      "log": "artifacts/protocol/reference-logs/test_spatial_entities_reference.log",
+      "logSHA256": "b6f481c8480a4b0c5c9f9ae71d985c096df68f6efd34a0021df31ff62abdfa68"
+    },
+    {
+      "script": "script/test_complex_hyperbolic_reference.py",
+      "command": [
+        "/usr/bin/python3",
+        "/__w/Axiom/Axiom/script/test_complex_hyperbolic_reference.py"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 0.7926662639999904,
+      "log": "artifacts/protocol/reference-logs/test_complex_hyperbolic_reference.log",
+      "logSHA256": "4031aeff3475b57b25cefe02f77d2aeefd6a3d559046d1f1c58fbb7fa88fc773"
+    },
+    {
+      "script": "script/test_complex_elementary_reference.py",
+      "command": [
+        "/usr/bin/python3",
+        "/__w/Axiom/Axiom/script/test_complex_elementary_reference.py"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 0.9542944669999542,
+      "log": "artifacts/protocol/reference-logs/test_complex_elementary_reference.log",
+      "logSHA256": "6388730d0f9f75b7addd5b1ec7403dcdf1d4f9410fcae26ecd9cd5e87c96f629"
+    },
+    {
+      "script": "script/test_complex_arithmetic_reference.py",
+      "command": [
+        "/usr/bin/python3",
+        "/__w/Axiom/Axiom/script/test_complex_arithmetic_reference.py"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 0.4636824799999886,
+      "log": "artifacts/protocol/reference-logs/test_complex_arithmetic_reference.log",
+      "logSHA256": "58b58de40cb8378af3597ff06f1028a7ce12da93deae7c2fa8ad4dd29614b374"
+    },
+    {
+      "script": "script/test_polynomial_factor_reference.py",
+      "command": [
+        "/usr/bin/python3",
+        "/__w/Axiom/Axiom/script/test_polynomial_factor_reference.py"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 0.7296427690000087,
+      "log": "artifacts/protocol/reference-logs/test_polynomial_factor_reference.log",
+      "logSHA256": "7edc5fad76ff7f485d5615d0f5ebc7e670096eb52d6738ab6322898c0807f26c"
+    },
+    {
+      "script": "script/test_native_polynomial_solve_reference.py",
+      "command": [
+        "/usr/bin/python3",
+        "/__w/Axiom/Axiom/script/test_native_polynomial_solve_reference.py"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 0.5594740910000269,
+      "log": "artifacts/protocol/reference-logs/test_native_polynomial_solve_reference.log",
+      "logSHA256": "bba3f73794fe75823e9260600111006a4a569e510021f035a9c827149aaf3414"
+    },
+    {
+      "script": "script/test_sturm_zero_root_solve_reference.py",
+      "command": [
+        "/usr/bin/python3",
+        "/__w/Axiom/Axiom/script/test_sturm_zero_root_solve_reference.py"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 0.5398138630000062,
+      "log": "artifacts/protocol/reference-logs/test_sturm_zero_root_solve_reference.log",
+      "logSHA256": "ffd57783ee673e5b1c3f5cf8f7e29530175ae271fcfc0f56923d9df7f611f280"
+    },
+    {
+      "script": "script/test_rational_partial_fractions_reference.py",
+      "command": [
+        "/usr/bin/python3",
+        "/__w/Axiom/Axiom/script/test_rational_partial_fractions_reference.py"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 2.1676626000000283,
+      "log": "artifacts/protocol/reference-logs/test_rational_partial_fractions_reference.log",
+      "logSHA256": "a737a7a4a0780bdb293ac8a532d8b74c84d02b110d22c0a66939029224930b39"
+    },
+    {
+      "script": "script/test_polynomial_exclusions_reference.py",
+      "command": [
+        "/usr/bin/python3",
+        "/__w/Axiom/Axiom/script/test_polynomial_exclusions_reference.py"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 1.2436910229999967,
+      "log": "artifacts/protocol/reference-logs/test_polynomial_exclusions_reference.log",
+      "logSHA256": "82079b48d5b7172d4af72d273721d36b53e170c59322e834cf8dd38c35edb29f"
+    },
+    {
+      "script": "script/test_quadratic_projection_reference.py",
+      "command": [
+        "/usr/bin/python3",
+        "/__w/Axiom/Axiom/script/test_quadratic_projection_reference.py"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 0.5949391030000015,
+      "log": "artifacts/protocol/reference-logs/test_quadratic_projection_reference.log",
+      "logSHA256": "7d321ee18a8e2ff866883d87c25e54b916b3515a496a282092875d9f55ed9513"
+    },
+    {
+      "script": "script/test_list_control_reference.py",
+      "command": [
+        "/usr/bin/python3",
+        "/__w/Axiom/Axiom/script/test_list_control_reference.py"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 0.5488211260000071,
+      "log": "artifacts/protocol/reference-logs/test_list_control_reference.log",
+      "logSHA256": "66dc544555d9bcfb10b4e05e7590e95ec9a2d0b78bcd450ae66b5e54303f63d6"
+    },
+    {
+      "script": "script/test_conditional_component_shapes.py",
+      "command": [
+        "/usr/bin/python3",
+        "/__w/Axiom/Axiom/script/test_conditional_component_shapes.py"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 0.6056110080000394,
+      "log": "artifacts/protocol/reference-logs/test_conditional_component_shapes.log",
+      "logSHA256": "83ae7765e4674b054d6ad827ad1be5dee05bbc33696ca92318f8818d6d1886c0"
+    },
+    {
+      "script": "script/test_nested_control_shapes.py",
+      "command": [
+        "/usr/bin/python3",
+        "/__w/Axiom/Axiom/script/test_nested_control_shapes.py"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 0.6001283349999653,
+      "log": "artifacts/protocol/reference-logs/test_nested_control_shapes.log",
+      "logSHA256": "7c20d61c824b042eb4f6cad4afad1393464f95b4fcfe4fbbb56f4ef03dcbf617"
+    },
+    {
+      "script": "script/test_collection_control_shapes.py",
+      "command": [
+        "/usr/bin/python3",
+        "/__w/Axiom/Axiom/script/test_collection_control_shapes.py"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 1.110344490999978,
+      "log": "artifacts/protocol/reference-logs/test_collection_control_shapes.log",
+      "logSHA256": "de91d6ac486d5daa7281cf963a8ae3351a5c7235e3058d30da6d6f9eb8cdcb4f"
+    },
+    {
+      "script": "script/test_arc_intersections_reference.py",
+      "command": [
+        "/usr/bin/python3",
+        "/__w/Axiom/Axiom/script/test_arc_intersections_reference.py"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 0.9126768680000055,
+      "log": "artifacts/protocol/reference-logs/test_arc_intersections_reference.log",
+      "logSHA256": "9e5ff08a10e70ff5da059095159938bed5a22d7bf350432f4b4865f441ecbbb0"
+    },
+    {
+      "script": "script/test_conic_precision_reference.py",
+      "command": [
+        "/usr/bin/python3",
+        "/__w/Axiom/Axiom/script/test_conic_precision_reference.py"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 0.52402711000002,
+      "log": "artifacts/protocol/reference-logs/test_conic_precision_reference.log",
+      "logSHA256": "8ba529bdeb98b1ffb97238d8680431048339d2a4347bfc81d79c3b8a0b9b8406"
+    },
+    {
+      "script": "script/test_factored_conic_reference.py",
+      "command": [
+        "/usr/bin/python3",
+        "/__w/Axiom/Axiom/script/test_factored_conic_reference.py"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 0.6560223540000152,
+      "log": "artifacts/protocol/reference-logs/test_factored_conic_reference.log",
+      "logSHA256": "561f55a7d1b536772bc7347ba92bf81f958989b45a29219c13f78a7fb9921335"
+    },
+    {
+      "script": "script/test_centered_rank_one_reference.py",
+      "command": [
+        "/usr/bin/python3",
+        "/__w/Axiom/Axiom/script/test_centered_rank_one_reference.py"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 0.9507711889999655,
+      "log": "artifacts/protocol/reference-logs/test_centered_rank_one_reference.log",
+      "logSHA256": "c00ee6e776b13189541162c0d4e62049585df8e5efe994646418d7f48f1205aa"
+    },
+    {
+      "script": "script/test_small_eigen_reference.py",
+      "command": [
+        "/usr/bin/python3",
+        "/__w/Axiom/Axiom/script/test_small_eigen_reference.py"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 0.5822621720000143,
+      "log": "artifacts/protocol/reference-logs/test_small_eigen_reference.log",
+      "logSHA256": "56ca42b8d4c8b4d7f038062a3b065b2fcbe8a08e0d7f4e87a2fa8c300d3f5823"
+    },
+    {
+      "script": "script/test_planar_geometry_reference.py",
+      "command": [
+        "/usr/bin/python3",
+        "/__w/Axiom/Axiom/script/test_planar_geometry_reference.py"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 3.0940632510000228,
+      "log": "artifacts/protocol/reference-logs/test_planar_geometry_reference.log",
+      "logSHA256": "0878e098fc538bc5304a79e56d1a5478419fa1bfb5f76006b7ca379ff3ca20a9"
+    },
+    {
+      "script": "script/test_matrix_quadrature_reference.py",
+      "command": [
+        "/usr/bin/python3",
+        "/__w/Axiom/Axiom/script/test_matrix_quadrature_reference.py"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 29.959749407999993,
+      "log": "artifacts/protocol/reference-logs/test_matrix_quadrature_reference.log",
+      "logSHA256": "112b7a7e748effe3d52da201bec23a6a999d330f0084616edc61d9f226827a10"
+    },
+    {
+      "script": "script/test_inference_quantile_reference.py",
+      "command": [
+        "/usr/bin/python3",
+        "/__w/Axiom/Axiom/script/test_inference_quantile_reference.py"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 0.4958114170000272,
+      "log": "artifacts/protocol/reference-logs/test_inference_quantile_reference.log",
+      "logSHA256": "39a4d7b832e757d2924b7f5fee52d811ed8e87393063e19eecec0e28b50fd887"
+    },
+    {
+      "script": "script/test_matrix_range_reference.py",
+      "command": [
+        "/usr/bin/python3",
+        "/__w/Axiom/Axiom/script/test_matrix_range_reference.py"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 0.47695742599995583,
+      "log": "artifacts/protocol/reference-logs/test_matrix_range_reference.log",
+      "logSHA256": "78fc4d691e2d95edb11083812d4dc243c29a62ebc50fb2ca1fa16f133dd2f328"
+    },
+    {
+      "script": "script/test_radian_reference.py",
+      "command": [
+        "/usr/bin/python3",
+        "/__w/Axiom/Axiom/script/test_radian_reference.py"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 0.8644001929999945,
+      "log": "artifacts/protocol/reference-logs/test_radian_reference.log",
+      "logSHA256": "079056381947db96ae028fb4ad28b088b6397b500206c51c1e6b9354f14a9f56"
+    },
+    {
+      "script": "script/test_graph_contact_reference.py",
+      "command": [
+        "/usr/bin/python3",
+        "/__w/Axiom/Axiom/script/test_graph_contact_reference.py"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 3.05157452200001,
+      "log": "artifacts/protocol/reference-logs/test_graph_contact_reference.log",
+      "logSHA256": "81ae7586ad72628d56380765f0e231d2e87014abec7ddb20b277db43dd3832ac"
+    },
+    {
+      "script": "script/test_reciprocal_domain_reference.py",
+      "command": [
+        "/usr/bin/python3",
+        "/__w/Axiom/Axiom/script/test_reciprocal_domain_reference.py"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 1.7312757770000076,
+      "log": "artifacts/protocol/reference-logs/test_reciprocal_domain_reference.log",
+      "logSHA256": "b3cc10860559f708c58dcf37e103b4ecd847b48defae88f9c7c437aa8303da6e"
+    },
+    {
+      "script": "script/test_elementary_graph_reference.py",
+      "command": [
+        "/usr/bin/python3",
+        "/__w/Axiom/Axiom/script/test_elementary_graph_reference.py"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 1.2281625200000121,
+      "log": "artifacts/protocol/reference-logs/test_elementary_graph_reference.log",
+      "logSHA256": "70792a7b8f0dd99d457785b75fb17a9c19ccd0918469eb45669d5da564502693"
+    },
+    {
+      "script": "script/test_radian_propagation_reference.py",
+      "command": [
+        "/usr/bin/python3",
+        "/__w/Axiom/Axiom/script/test_radian_propagation_reference.py"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 0.6349790950000056,
+      "log": "artifacts/protocol/reference-logs/test_radian_propagation_reference.log",
+      "logSHA256": "61c11035b857613d4e5de51f0de3570a25a337f4fa3d7499c6cae4213cb4106a"
+    },
+    {
+      "script": "script/test_discrete_distribution_reference.py",
+      "command": [
+        "/usr/bin/python3",
+        "/__w/Axiom/Axiom/script/test_discrete_distribution_reference.py"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 0.4966405530000202,
+      "log": "artifacts/protocol/reference-logs/test_discrete_distribution_reference.log",
+      "logSHA256": "7d7e26c6e4fe43ceb0c3692504b0a0dbe99ec6b292894416613b5c1a53500bb0"
+    },
+    {
+      "script": "script/test_discrete_exact_reference.py",
+      "command": [
+        "/usr/bin/python3",
+        "/__w/Axiom/Axiom/script/test_discrete_exact_reference.py"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 1.061128095000015,
+      "log": "artifacts/protocol/reference-logs/test_discrete_exact_reference.log",
+      "logSHA256": "4d22fb5e591eed47386d4ea7a5c4976e03ae552897de5c80ab6b45350bdaaa1f"
+    },
+    {
+      "script": "script/test_geometry_measurement_reference.py",
+      "command": [
+        "/usr/bin/python3",
+        "/__w/Axiom/Axiom/script/test_geometry_measurement_reference.py"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 0.5115165089999891,
+      "log": "artifacts/protocol/reference-logs/test_geometry_measurement_reference.log",
+      "logSHA256": "56ca42b8d4c8b4d7f038062a3b065b2fcbe8a08e0d7f4e87a2fa8c300d3f5823"
+    },
+    {
+      "script": "script/test_geometry_constraint_residual_reference.py",
+      "command": [
+        "/usr/bin/python3",
+        "/__w/Axiom/Axiom/script/test_geometry_constraint_residual_reference.py"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 2.6666887090000273,
+      "log": "artifacts/protocol/reference-logs/test_geometry_constraint_residual_reference.log",
+      "logSHA256": "3ef0e5ba91a66ba95b24c53bdec75f1fe863846a9e2c973ad66f29f1dbbe5b23"
+    },
+    {
+      "script": "script/test_geometry_linear_projection_reference.py",
+      "command": [
+        "/usr/bin/python3",
+        "/__w/Axiom/Axiom/script/test_geometry_linear_projection_reference.py"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 0.9296853989999931,
+      "log": "artifacts/protocol/reference-logs/test_geometry_linear_projection_reference.log",
+      "logSHA256": "ffd57783ee673e5b1c3f5cf8f7e29530175ae271fcfc0f56923d9df7f611f280"
+    },
+    {
+      "script": "script/test_workspace_radians.py",
+      "command": [
+        "/usr/bin/python3",
+        "/__w/Axiom/Axiom/script/test_workspace_radians.py"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 0.9022392059999902,
+      "log": "artifacts/protocol/reference-logs/test_workspace_radians.log",
+      "logSHA256": "3d04ece12bcca904c951ac47e100b4664d68b50b86cae3b10b5105062f1659fd"
+    },
+    {
+      "script": "script/test_format_roundtrip_reference.py",
+      "command": [
+        "/usr/bin/python3",
+        "/__w/Axiom/Axiom/script/test_format_roundtrip_reference.py"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 2.9750566820000017,
+      "log": "artifacts/protocol/reference-logs/test_format_roundtrip_reference.log",
+      "logSHA256": "8ab9d32f42b51ed21ec1043d2e8e2f912ce264c5a2673a0fd06aa3a8acbd3552"
+    },
+    {
+      "script": "script/test_tone_reference.py",
+      "command": [
+        "/usr/bin/python3",
+        "/__w/Axiom/Axiom/script/test_tone_reference.py"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 0.5370383560000391,
+      "log": "artifacts/protocol/reference-logs/test_tone_reference.log",
+      "logSHA256": "82079b48d5b7172d4af72d273721d36b53e170c59322e834cf8dd38c35edb29f"
+    },
+    {
+      "script": "script/test_natural_precision_reference.py",
+      "command": [
+        "/usr/bin/python3",
+        "/__w/Axiom/Axiom/script/test_natural_precision_reference.py"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 0.5444894650000265,
+      "log": "artifacts/protocol/reference-logs/test_natural_precision_reference.log",
+      "logSHA256": "0cc976327e7737cef3d31a54709b6413314ed2090b0ea15efbf8d1d0b424d9a0"
+    },
+    {
+      "script": "script/test_conic_transform_reference.py",
+      "command": [
+        "/usr/bin/python3",
+        "/__w/Axiom/Axiom/script/test_conic_transform_reference.py"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 0.4872102329999848,
+      "log": "artifacts/protocol/reference-logs/test_conic_transform_reference.log",
+      "logSHA256": "5c5453e50991c9c0dca32fdb8a7af0f34b38e7f58a4be2475b131a7ca60dfac6"
+    },
+    {
+      "script": "script/test_formula_insertion_boundary_reference.py",
+      "command": [
+        "/usr/bin/python3",
+        "/__w/Axiom/Axiom/script/test_formula_insertion_boundary_reference.py",
+        "--exercise-editor"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 7.510350507999988,
+      "log": "artifacts/protocol/reference-logs/test_formula_insertion_boundary_reference.log",
+      "logSHA256": "bc8ceabf7f6bc347863b7e7042329a5ffe6197d158d3225efafb7ea2ab8965df"
+    },
+    {
+      "script": "script/test_drag_source_reference.py",
+      "command": [
+        "/usr/bin/python3",
+        "/__w/Axiom/Axiom/script/test_drag_source_reference.py"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 0.41818150599999626,
+      "log": "artifacts/protocol/reference-logs/test_drag_source_reference.log",
+      "logSHA256": "e8bd430630917bed1b87d332be7ee19e9839a370f84a2bf327f16b8664c0ead6"
+    },
+    {
+      "script": "script/test_document_list_reference.py",
+      "command": [
+        "/usr/bin/python3",
+        "/__w/Axiom/Axiom/script/test_document_list_reference.py"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 0.39449346300000343,
+      "log": "artifacts/protocol/reference-logs/test_document_list_reference.log",
+      "logSHA256": "ae844027cc9c4f6ef6e71daa1eed5108be9af9d338b70754944cff333f72dcaa"
+    },
+    {
+      "script": "script/test_statistical_plot_persistence_reference.py",
+      "command": [
+        "/usr/bin/python3",
+        "/__w/Axiom/Axiom/script/test_statistical_plot_persistence_reference.py"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 1.1390817220000145,
+      "log": "artifacts/protocol/reference-logs/test_statistical_plot_persistence_reference.log",
+      "logSHA256": "a448213b360c27ab93242c9cc29b828a2d715e7ea2f7d8a6889270bcfa04003b"
+    },
+    {
+      "script": "script/test_document_file_reference.py",
+      "command": [
+        "/usr/bin/python3",
+        "/__w/Axiom/Axiom/script/test_document_file_reference.py"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 1.315438716000017,
+      "log": "artifacts/protocol/reference-logs/test_document_file_reference.log",
+      "logSHA256": "912f0d1e101d15093335be885cc222575dc82973ee81f59d9367cfa640058a02"
+    },
+    {
+      "script": "script/test_document_compatibility_reference.py",
+      "command": [
+        "/usr/bin/python3",
+        "/__w/Axiom/Axiom/script/test_document_compatibility_reference.py"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 0.9192580370000201,
+      "log": "artifacts/protocol/reference-logs/test_document_compatibility_reference.log",
+      "logSHA256": "6855247f0f33bb3800aaebd883d19abe7891449869aedb4a64e47020fb4a73c2"
+    },
+    {
+      "script": "script/test_batch_reference.py",
+      "command": [
+        "/usr/bin/python3",
+        "/__w/Axiom/Axiom/script/test_batch_reference.py"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 0.597584788000006,
+      "log": "artifacts/protocol/reference-logs/test_batch_reference.log",
+      "logSHA256": "7a73105120ce8605ff3c089fe6fbf2b96ad8afe614ec8848b30e513a26e82984"
+    },
+    {
+      "script": "script/test_complex_determinant_reference.py",
+      "command": [
+        "/usr/bin/python3",
+        "/__w/Axiom/Axiom/script/test_complex_determinant_reference.py"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 0.48813596000002235,
+      "log": "artifacts/protocol/reference-logs/test_complex_determinant_reference.log",
+      "logSHA256": "7d321ee18a8e2ff866883d87c25e54b916b3515a496a282092875d9f55ed9513"
+    },
+    {
+      "script": "script/test_complex_matrix_inverse_reference.py",
+      "command": [
+        "/usr/bin/python3",
+        "/__w/Axiom/Axiom/script/test_complex_matrix_inverse_reference.py"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 0.5440563450000013,
+      "log": "artifacts/protocol/reference-logs/test_complex_matrix_inverse_reference.log",
+      "logSHA256": "da79a6d1e03079f066b48a7e0146fcb6f0246b17d2383a9b3d899a004ebdb73e"
+    },
+    {
+      "script": "script/test_student_workflow.py",
+      "command": [
+        "/usr/bin/python3",
+        "/__w/Axiom/Axiom/script/test_student_workflow.py",
+        "--output",
+        "/__w/Axiom/Axiom/artifacts/student-workflow/runs/f3509de11c3d4dd49f980e96059ed795"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 2.911728529999948,
+      "log": "artifacts/protocol/reference-logs/test_student_workflow.log",
+      "logSHA256": "972e6ab70b14703d7178d36e941ed62fcbaa60d56c54f1e100315a5a6df15855"
+    }
+  ],
+  "scope": "Independent actual executable checks; not native UI or complete feature acceptance.",
+  "finishedAt": "2026-12-31T14:00:00.314360+00:00",
+  "passed": true
+}

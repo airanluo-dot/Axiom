@@ -29,16 +29,27 @@ def check(case, output, error):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--skip-build', action='store_true', help='Use already-built binaries from the current Swift build path')
+    parser.add_argument('--binary-dir', type=Path, help='Test existing helpers in this directory without rebuilding')
+    parser.add_argument('--output', type=Path, default=ROOT/'artifacts/precision/BoundaryReferenceResults.json')
     args = parser.parse_args()
     fingerprint = source_fingerprint()
-    if not args.skip_build:
+    if not args.skip_build and args.binary_dir is None:
         for product in ('axiom', 'axiom-mcp'):
             subprocess.run(['swift', 'build', '--jobs', '2', '--product', product], cwd=ROOT, check=True)
-    binary = Path(subprocess.check_output(['swift', 'build', '--show-bin-path'], cwd=ROOT, text=True).strip())
+    binary = args.binary_dir
+    if binary is None:
+        binary = Path(subprocess.check_output(['swift', 'build', '--show-bin-path'], cwd=ROOT, text=True).strip())
+    binary = binary.resolve()
+    products = ('axiom', 'axiom-mcp')
+    if not all((binary / name).is_file() for name in products):
+        raise RuntimeError('Both axiom and axiom-mcp are required in ' + str(binary))
+    hashes = {name: hashlib.sha256((binary / name).read_bytes()).hexdigest() for name in products}
     fixture = json.loads(FIXTURE.read_text())
-    assert fixture['schemaVersion'] == 1 and fixture['angleMode'] == 'radians'
+    if fixture['schemaVersion'] != 1 or fixture['angleMode'] != 'radians':
+        raise RuntimeError('Unexpected precision reference schema or angle mode')
     cases = fixture['cases']
-    assert len({case['id'] for case in cases}) == len(cases)
+    if not cases or len({case['id'] for case in cases}) != len(cases):
+        raise RuntimeError('Missing or duplicate precision reference cases')
     requests = [{'operation': 'evaluate', 'arguments': {'expression': case['expression'], 'digits': case['digits']}} for case in cases]
 
     cli = subprocess.run([str(binary/'axiom'), 'serve'], input=''.join(json.dumps(value)+'\n' for value in requests),
@@ -62,7 +73,8 @@ def main():
     by_id = {reply['id']: reply for reply in replies}
     if len(replies) != len(cases)+1 or len(by_id) != len(replies) or mcp.stderr.strip():
         raise RuntimeError('MCP returned an incomplete or noisy precision transcript')
-    assert by_id['initialize']['result']['protocolVersion'] == '2025-11-25'
+    if by_id['initialize']['result']['protocolVersion'] != '2025-11-25':
+        raise RuntimeError('Unexpected MCP protocol version')
 
     results = []
     for case, cli_reply in zip(cases, cli_results):
@@ -85,6 +97,7 @@ def main():
     receipt = {
         'sourceCommit': git_metadata('rev-parse', 'HEAD').strip(),
         'sourceFingerprint': fingerprint,
+        'binaryDirectory': str(binary), 'binarySHA256': hashes,
         'worktreeChanges': git_metadata('status', '--porcelain').splitlines(),
         'version': json.loads(subprocess.check_output([str(binary/'axiom'), '--version'], text=True)),
         'fixture': str(FIXTURE.relative_to(ROOT)),
@@ -95,7 +108,9 @@ def main():
     }
     if fingerprint != source_fingerprint():
         raise RuntimeError('Source changed during executable precision verification; rerun against a stable checkout')
-    output = ROOT/'artifacts/precision/BoundaryReferenceResults.json'
+    if any(hashlib.sha256((binary / name).read_bytes()).hexdigest() != hashes[name] for name in products):
+        raise RuntimeError('An executable changed during precision verification')
+    output = args.output
     output.parent.mkdir(parents=True, exist_ok=True)
     output.write_text(json.dumps(receipt, indent=2)+'\n')
     if failed:

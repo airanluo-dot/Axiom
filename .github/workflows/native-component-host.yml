@@ -1,7 +1,7 @@
 name: Verify native components in the actual Axiom app host
 on:
   push:
-    branches: [codex/native-component-host-20261231]
+    branches: [codex/native-component-host-20261231, codex/cloud-components-20261231]
     paths:
       - '.github/workflows/native-component-host.yml'
       - 'Axiom.xcodeproj/project.pbxproj'
@@ -9,6 +9,9 @@ on:
       - 'script/test_native_component_host.py'
       - 'Tests/AxiomAppTests/NativePointReadoutTests.swift'
       - 'Sources/AxiomApp/Views/NativePlotTraceAccessibility.swift'
+      - 'Sources/AxiomApp/AppIcon.icon/**'
+      - 'script/InspectAppIcon.swift'
+      - 'script/app_icon.py'
 permissions:
   contents: read
 concurrency:
@@ -36,23 +39,22 @@ jobs:
           meta = source_metadata(root)
           if not meta.get('sourceCommit') or meta['sourceCommit'] != os.environ['GITHUB_SHA']:
               raise RuntimeError('The real checkout does not match the requested source commit')
-          base = 'db1851c0ef4a4b7776a695a1b85d880fada6e07c'
+          base = '46c54e9e5cdd55d93d3ca2196dcc6258060a375f'
+          def source(path):
+              return subprocess.check_output(['git','-c','safe.directory='+str(root),'-C',str(root),
+                                              'show',base+':'+path])
           for path in ('Sources/AxiomApp/Views/NativePlotTraceAccessibility.swift',
                        'Tests/AxiomStudentUITests/StudentWorkflowUITests.swift', 'Package.swift'):
-              original = subprocess.check_output(['git','-c','safe.directory='+str(root),'-C',str(root),
-                                                  'show',base+':'+path])
-              if (root/path).read_bytes() != original:
+              if (root/path).read_bytes() != source(path):
                   raise RuntimeError('The hosted target changed the preserved source: '+path)
           test_path = 'Tests/AxiomAppTests/NativePointReadoutTests.swift'
-          original_test = subprocess.check_output(['git','-c','safe.directory='+str(root),'-C',str(root),
-                                                  'show',base+':'+test_path]).decode()
-          current_test = (root/test_path).read_text()
-          marker = '@MainActor\nprivate final class NativePointReadoutProbe'
-          if (original_test.count(marker) != 1 or current_test.count(marker) != 1
-                  or original_test.split(marker)[0] != current_test.split(marker)[0]):
-              raise RuntimeError('Every original component test method and assertion must remain unchanged')
+          marker = b'@MainActor\nprivate final class NativePointReadoutProbe'
+          original, current = source(test_path), (root/test_path).read_bytes()
+          if (original.count(marker) != 1 or current.count(marker) != 1
+                  or original.split(marker)[0] != current.split(marker)[0]):
+              raise RuntimeError('Every hosted method and original assertion must remain unchanged')
           ast.parse((root/'script/test_native_component_host.py').read_text())
-          record = dict(meta, currentDB185ProductAndAssertionsUnchanged=True,
+          record = dict(meta, inputBase=base, productAndAssertionsUnchanged=True,
                         probeInputs='public AX getter, screen hit test, and actual AX parent',
                         nativeExecution=False, swiftCompile='not-run')
           (root/'artifacts/native-component-gates/Source.json').write_text(json.dumps(record,indent=2)+'\n')
@@ -61,6 +63,7 @@ jobs:
       - name: Reject incomplete counts, wrong test hosts and altered actual observations
         run: |
           set -euo pipefail
+          python3 script/app_icon.py | tee artifacts/native-component-gates/icon-sources.json
           python3 script/test_native_component_host.py --check-configuration 2>&1 | tee artifacts/native-component-gates/configuration.log
           python3 script/test_native_component_host.py --self-test 2>&1 | tee artifacts/native-component-gates/gates.log
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
@@ -89,6 +92,29 @@ jobs:
           set -euo pipefail
           python3 script/version.py
           python3 script/test_native_component_host.py --output artifacts/native-component-host
+      - name: Inspect the Mac application icon independently of the component outcome
+        if: ${{ !cancelled() }}
+        run: |
+          set -euo pipefail
+          out=artifacts/native-component-host
+          app="$out/DerivedData/Build/Products/Debug/Axiom.app"
+          test -d "$app"
+          PYTHONPATH=script python3 - "$app" "$out" <<'PY'
+          import json, plistlib, sys
+          from pathlib import Path
+          from app_icon import check_installation, check_source
+          app, out = map(Path, sys.argv[1:])
+          info = plistlib.loads((app / 'Contents/Info.plist').read_bytes())
+          result = dict(sources=check_source(), installed=check_installation(app, info))
+          (out / 'ApplicationIcon.json').write_text(json.dumps(result, indent=2) + '\n')
+          print(result)
+          PY
+          xcrun swift script/InspectAppIcon.swift "$app" "$out"
+          for size in 32 256; do
+            icon="$out/AppIcon-$size.png"
+            sips -g pixelWidth -g pixelHeight "$icon"
+            shasum -a 256 "$icon"
+          done
       - name: Retain readable original results and actual process observations
         if: always()
         run: |
@@ -105,7 +131,7 @@ jobs:
                   print(marker+'_END')
               else:
                   print(marker+'_MISSING')
-          for name in ('build-for-testing','test-without-building'):
+          for name in ('build-for-testing','actual-build-settings','test-without-building'):
               for channel in ('stdout','stderr'):
                   path = root/'Logs'/(name+'.'+channel+'.log')
                   if not path.is_file():
@@ -123,6 +149,7 @@ jobs:
           name: Axiom-native-component-host-${{ github.sha }}
           path: |
             artifacts/native-component-host/*.json
+            artifacts/native-component-host/AppIcon-*.png
             artifacts/native-component-host/*.xctestrun
             artifacts/native-component-host/Logs/
             artifacts/native-component-host/Probes/

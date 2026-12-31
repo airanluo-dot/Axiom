@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<testsuites>
+<testsuite name="TestResults" errors="0" tests="61" failures="0" time="2.9274509610000004">
+<testcase classname="AxiomMathTests.CollectionShapeTests" name="testLexicalComprehensionShapeAndShadowedCollectionNames" time="0.075500865">
+</testcase>
+<testcase classname="AxiomMathTests.CollectionShapeTests" name="testNestedCollectionsKeepTheSameShapeAsSharedEvaluation" time="0.075468485">
+</testcase>
+<testcase classname="AxiomMathTests.CollectionShapeTests" name="testPlanningNeverRunsInactiveCountsCallbacksOrElementValues" time="0.075394207">
+</testcase>
+<testcase classname="AxiomMathTests.CollectionShapeTests" name="testInvalidAndEmptyComputedCollectionsCannotLoseValidation" time="0.07550359">
+</testcase>
+<testcase classname="AxiomMathTests.CollectionShapeTests" name="testUnselectedPositionsNeverStandInForAnActualListArgument" time="0.041353338">
+</testcase>
+<testcase classname="AxiomMathTests.ComponentEvaluationTests" name="testAllComponentsShareEvaluationAndStepBudgets" time="0.063558893">
+</testcase>
+<testcase classname="AxiomMathTests.ComponentCancellationTests" name="testActualCancellationBetweenComponentSamplesIsNotADomainHole" time="0.063610384">
+</testcase>
+<testcase classname="AxiomMathTests.CollectionShapeTests" name="testVariableFrequenciesAndUniqueRespectActualLengthWithoutSampling" time="0.065187192">
+</testcase>
+<testcase classname="AxiomMathTests.ComponentEvaluationTests" name="testBoundListsCanChangeValuesButCannotSilentlyChangeTheirShape" time="0.035649134">
+</testcase>
+<testcase classname="AxiomMathTests.ComponentEvaluationTests" name="testDerivativeAndIntegralUseActualFunctionGlobalsAndSharedNumericalKernel" time="0.043494624">
+</testcase>
+<testcase classname="AxiomMathTests.ComponentEvaluationTests" name="testFunctionArgumentIsEvaluatedOnceAndUnusedScalarArgumentsStayEager" time="0.037832861">
+</testcase>
+<testcase classname="AxiomMathTests.ComponentEvaluationTests" name="testComprehensionsAndFiniteSequencesUseLexicalBindersAndKeepExactValues" time="0.072410853">
+</testcase>
+<testcase classname="AxiomMathTests.ComponentEvaluationTests" name="testBroadcastingKeepsOneBasedNestedAndEmptyListIdentity" time="0.073303417">
+</testcase>
+<testcase classname="AxiomMathTests.ComponentEvaluationTests" name="testLiteralConditionsDoNotInspectUnreachableShapesOrUndefinedSymbols" time="0.040901896">
+</testcase>
+<testcase classname="AxiomMathTests.ComponentEvaluationTests" name="testOneBasedSelectionFiltersSlicesAndSortingKeepRealSourceMembership" time="0.036170644">
+</testcase>
+<testcase classname="AxiomMathTests.ComponentEvaluationTests" name="testOneUndefinedMemberDoesNotEraseAnIndependentValidMember" time="0.043112515">
+</testcase>
+<testcase classname="AxiomMathTests.ComponentEvaluationTests" name="testPiecewiseStructuralUnionKeepsMissingPathsInsteadOfRenumbering" time="0.044795662">
+</testcase>
+<testcase classname="AxiomMathTests.ComponentEvaluationTests" name="testStaticSpatialKindsRequireActualTypesAndKnownCoordinateDimensions" time="0.034272615">
+</testcase>
+<testcase classname="AxiomMathTests.ComponentEvaluationTests" name="testPointBroadcastAndNativeDataArgumentMetadataUseTheSharedDispatcher" time="0.04393621">
+</testcase>
+<testcase classname="AxiomMathTests.ConditionalComponentShapeTests" name="testCapturedListsAndUserFunctionBodiesAreInspectedWithoutExecutingCalls" time="0.039058686">
+</testcase>
+<testcase classname="AxiomMathTests.ConditionalComponentShapeTests" name="testBooleanBuiltinShapeProofsRejectChangedFallbackBindings" time="0.043221666">
+</testcase>
+<testcase classname="AxiomMathTests.ComponentEvaluationTests" name="testUserFunctionGlobalsDoNotCaptureCallerParametersAndWithIsSimultaneous" time="0.045839229">
+</testcase>
+<testcase classname="AxiomMathTests.ConditionalComponentShapeTests" name="testCoordinateDependentControlSelectsBetweenTheSameNestedShape" time="0.037925543">
+</testcase>
+<testcase classname="AxiomMathTests.ConditionalComponentShapeTests" name="testLiteralControlRetainsExtraDimensionsAndScalarSibling" time="0.036906033">
+</testcase>
+<testcase classname="AxiomMathTests.ConditionalComponentShapeTests" name="testEmptyDimensionsDoNotEraseArityDomainsOrEagerFunctionArguments" time="0.045208972">
+</testcase>
+<testcase classname="AxiomMathTests.ConditionalComponentShapeTests" name="testKnownPointLeavesAndReversedRaggedStructureRetainKindsAndPaths" time="0.045193795">
+</testcase>
+<testcase classname="AxiomMathTests.ConditionalComponentShapeTests" name="testLogicalListsAndPiecewiseResultsKeepAdditionalPaths" time="0.040014268">
+</testcase>
+<testcase classname="AxiomMathTests.ConditionalComponentShapeTests" name="testRequestedExtraLeafDoesNotEvaluateItsSiblingOrAnUnselectedBranch" time="0.037416652">
+</testcase>
+<testcase classname="AxiomMathTests.LazyListComponentTests" name="testFormerExtraLiteralRankIsPlannedWithoutChangingSessionBudgets" time="0.035939801">
+</testcase>
+<testcase classname="AxiomMathTests.ConditionalComponentShapeTests" name="testUnknownNativeRanksAndChangingKnownRanksRemainExplicit" time="0.045954063">
+</testcase>
+<testcase classname="AxiomMathTests.LazyListComponentTests" name="testCallsDoNotReadAnIndependentGlobalFromAnUnselectedBranch" time="0.047780388">
+</testcase>
+<testcase classname="AxiomMathTests.LazyListComponentTests" name="testGraphPlanningDoesNotInvokeNativeBranchesAndOneFrameCachesSharedCalls" time="0.043800552">
+</testcase>
+<testcase classname="AxiomMathTests.LazyListComponentTests" name="testMaskedGraphComponentsChangeBranchesWithoutAStaleCache" time="0.041546582">
+</testcase>
+<testcase classname="AxiomMathTests.LazyListComponentTests" name="testRequestedComponentsDoNotEvaluateAnUnreachableSiblingOrMissingBranch" time="0.039867244">
+</testcase>
+<testcase classname="AxiomMathTests.LazyListComponentTests" name="testNestedEmptyAndMismatchedGraphControlsKeepTheirContracts" time="0.046002756">
+</testcase>
+<testcase classname="AxiomMathTests.LazyListComponentTests" name="testScopedFunctionGlobalsStaySeparateFromCallerParameters" time="0.047317736">
+</testcase>
+<testcase classname="AxiomMathTests.LazyListComponentTests" name="testSelectedRandomCallsRetainTheExistingComponentOrderRestriction" time="0.044534571">
+</testcase>
+<testcase classname="AxiomMathTests.LazyListControlTests" name="testCancellationDuringADemandedCallbackDoesNotReturnPartialResults" time="0.038490953">
+</testcase>
+<testcase classname="AxiomMathTests.LazyListComponentTests" name="testUserListParametersAndIndependentDataListsKeepTheirShapes" time="0.050007238">
+</testcase>
+<testcase classname="AxiomMathTests.LazyListControlTests" name="testDemandedDimensionsAreStrictButUnusedShapesAreNotProbed" time="0.044133278">
+</testcase>
+<testcase classname="AxiomMathTests.LazyListControlTests" name="testDemandedEmptyScalarCallsStillCheckArityWithoutProbingSkippedCalls" time="0.051204953">
+</testcase>
+<testcase classname="AxiomMathTests.LazyListControlTests" name="testMaskedReciprocalsHavePerElementShortCircuitDomains" time="0.045350943">
+</testcase>
+<testcase classname="AxiomMathTests.LazyListControlTests" name="testNativeBroadcastMetadataAndBuiltinOverridesKeepTheirActualContracts" time="0.04903644">
+</testcase>
+<testcase classname="AxiomMathTests.LazyListControlTests" name="testNestedAndEmptyControlsRetainTheirShapesWithoutEvaluatingValues" time="0.042485324">
+</testcase>
+<testcase classname="AxiomMathTests.LazyListControlTests" name="testOnlyBooleanConditionsAreAcceptedAndMissingBranchesStayErrors" time="0.042214977">
+</testcase>
+<testcase classname="AxiomMathTests.LazyListControlTests" name="testOrdinaryFunctionArgumentsRemainEagerIncludingUnusedLists" time="0.045609882">
+</testcase>
+<testcase classname="AxiomMathTests.LazyListControlTests" name="testPiecewiseFirstMatchAlsoMasksLaterConditions" time="0.04010654">
+</testcase>
+<testcase classname="AxiomMathTests.LazyListControlTests" name="testOriginalListLogicalAndUserPiecewiseFailures" time="0.040594667">
+</testcase>
+<testcase classname="AxiomMathTests.LazyListControlTests" name="testRandomCallsRetainOneSharedFrameAndOrdinal" time="0.033668528">
+</testcase>
+<testcase classname="AxiomMathTests.LazyListControlTests" name="testScopedGlobalsAndCallerParametersDoNotLeakBetweenBranchesOrCalls" time="0.030406913">
+</testcase>
+<testcase classname="AxiomMathTests.LazyListControlTests" name="testRecursiveListConditionsShareTheOriginalStepAndDepthLimits" time="0.042859386">
+</testcase>
+<testcase classname="AxiomMathTests.LazyListControlTests" name="testScalarShortCircuitKeepsItsOriginalRankAndUnreachableSymbols" time="0.044371084">
+</testcase>
+<testcase classname="AxiomMathTests.LazyListControlTests" name="testNativeScalarResultsAreCachedOnlyWhenDemanded" time="0.142666173">
+</testcase>
+<testcase classname="AxiomMathTests.NestedConditionalComponentShapeTests" name="testNativeOverridesAndConflictingRanksDoNotBorrowAUserShape" time="0.040986974">
+</testcase>
+<testcase classname="AxiomMathTests.LazyListControlTests" name="testWholeListReducersAreNotConvertedToFunctionWideBroadcasting" time="0.048496784">
+</testcase>
+<testcase classname="AxiomMathTests.NestedConditionalComponentShapeTests" name="testDynamicNestedIfAndPiecewiseRetainTheSameResultAxes" time="0.044318601">
+</testcase>
+<testcase classname="AxiomMathTests.NestedConditionalComponentShapeTests" name="testNestedComputedEmptyResultsRetainRequiredValidation" time="0.041460618">
+</testcase>
+<testcase classname="AxiomMathTests.NestedConditionalComponentShapeTests" name="testNestedControlLeavesCallbacksAndSiblingsUnevaluatedUntilSelected" time="0.041202762">
+</testcase>
+<testcase classname="AxiomMathTests.NestedConditionalComponentShapeTests" name="testNestedPointResultsRetainPointKinds" time="0.041593453">
+</testcase>
+<testcase classname="AxiomMathTests.NestedConditionalComponentShapeTests" name="testNestedPiecewiseKeepsFirstMatchAndLaterConditionDomains" time="0.042173654">
+</testcase>
+<testcase classname="AxiomMathTests.NestedConditionalComponentShapeTests" name="testNestedUserFunctionsAndShadowedBooleanBindingsKeepTheirScope" time="0.039024914">
+</testcase>
+</testsuite>
+</testsuites>
