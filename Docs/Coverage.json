@@ -2902,6 +2902,12 @@
           "referenceResults": "Docs/Evidence/Build52-ReferenceResults.json",
           "sourceFingerprint": "d866597f98b300131bd1f17e297737d7f63631b2447ba4cad3282844d1316cf0",
           "scope": "Selected exact topology/projection, stable sorting and mixed-comparison regressions passed in 826 XCTest/58 SwiftTesting and 21 actual CLI/MCP independent references; not full geometry/list or native acceptance."
+        },
+        {
+          "build": 62,
+          "sourceFingerprint": "3e09c2d85e69d4a36fc15ea0ebc4d5c8f278d3c78b1197a380520e2bdabf3e24",
+          "record": "Docs/Evidence/Cloud-CenteredConics.json",
+          "scope": "A centered rank-one conic intersecting a circle or arc retains both independent radicals until ordering and arc membership are known. Both real helpers passed 45/45 fixed cases, up from 15/45. Both passed a separate 600-request grid including 53 required collision diagnostics. All 76 targeted XCTest methods, 25 factored and 29 earlier conic references, 24 arc cases, 14 document checks and 21 exact-geometry checks passed."
         }
       ]
     },
@@ -2939,6 +2945,12 @@
           "sourceFingerprint": "ee2411cc2437a2fbdc9421588ad637ae8e7ee1e28c79a1efed4686cbc0c61364",
           "referenceResults": "Docs/Evidence/Build60-ReferenceResults.json",
           "scope": "Native rational factors and exact Sturm-zero decisions support the new bounded conic path. Actual CLI/MCP25/25 new and29/29 established conic references pass; irreducible higher-degree real-root isolation and full native acceptance remain pending."
+        },
+        {
+          "build": 62,
+          "sourceFingerprint": "3e09c2d85e69d4a36fc15ea0ebc4d5c8f278d3c78b1197a380520e2bdabf3e24",
+          "record": "Docs/Evidence/Cloud-CenteredConics.json",
+          "scope": "A centered rank-one conic intersecting a circle or arc retains both independent radicals until ordering and arc membership are known. Both real helpers passed 45/45 fixed cases, up from 15/45. Both passed a separate 600-request grid including 53 required collision diagnostics. All 76 targeted XCTest methods, 25 factored and 29 earlier conic references, 24 arc cases, 14 document checks and 21 exact-geometry checks passed."
         }
       ]
     },
@@ -2996,6 +3008,12 @@
           "sourceFingerprint": "ee2411cc2437a2fbdc9421588ad637ae8e7ee1e28c79a1efed4686cbc0c61364",
           "referenceResults": "Docs/Evidence/Build60-ReferenceResults.json",
           "scope": "Complete exact coordinate candidate pairing is checked in both original conics, including near-tangency and empty outcomes.70 targeted geometry XCTest and the new25/25 actual CLI/MCP suite pass. This is selected intersection evidence."
+        },
+        {
+          "build": 62,
+          "sourceFingerprint": "3e09c2d85e69d4a36fc15ea0ebc4d5c8f278d3c78b1197a380520e2bdabf3e24",
+          "record": "Docs/Evidence/Cloud-CenteredConics.json",
+          "scope": "A centered rank-one conic intersecting a circle or arc retains both independent radicals until ordering and arc membership are known. Both real helpers passed 45/45 fixed cases, up from 15/45. Both passed a separate 600-request grid including 53 required collision diagnostics. All 76 targeted XCTest methods, 25 factored and 29 earlier conic references, 24 arc cases, 14 document checks and 21 exact-geometry checks passed."
         }
       ]
     },
@@ -3062,6 +3080,12 @@
           "sourceFingerprint": "ee2411cc2437a2fbdc9421588ad637ae8e7ee1e28c79a1efed4686cbc0c61364",
           "referenceResults": "Docs/Evidence/Build60-ReferenceResults.json",
           "scope": "Existing24 arc cases and14 returned-document checks per interface remain passing, including exact arc filtering in the new conic suite. Arc gliders, broader dynamic geometry and physical/native acceptance remain pending."
+        },
+        {
+          "build": 62,
+          "sourceFingerprint": "3e09c2d85e69d4a36fc15ea0ebc4d5c8f278d3c78b1197a380520e2bdabf3e24",
+          "record": "Docs/Evidence/Cloud-CenteredConics.json",
+          "scope": "A centered rank-one conic intersecting a circle or arc retains both independent radicals until ordering and arc membership are known. Both real helpers passed 45/45 fixed cases, up from 15/45. Both passed a separate 600-request grid including 53 required collision diagnostics. All 76 targeted XCTest methods, 25 factored and 29 earlier conic references, 24 arc cases, 14 document checks and 21 exact-geometry checks passed."
         }
       ]
     },
@@ -6629,19 +6653,19 @@
     "branch": "codex/cloud-computation-20261231",
     "restoredCommit": "1d0745ae81c70933db1561661dfa92bdc8ed5745",
     "continuation": "Docs/DevelopmentProgress.md",
-    "validation": "Fixed collection axes in list-controlled plots. Both interfaces passed 19/19 new graph checks, previously 0/19, with all original 32 lazy controls, 7 conditional shapes and 6 nested shapes unchanged. 72 targeted XCTest methods passed. Bounded unique results and literal piecewise frequencies now expose gaps where a component is absent.",
+    "validation": "A centered rank-one conic intersecting a circle or arc retains both independent radicals until ordering and arc membership are known. Both real helpers passed 45/45 fixed cases, up from 15/45. Both passed a separate 600-request grid including 53 required collision diagnostics. All 76 targeted XCTest methods, 25 factored and 29 earlier conic references, 24 arc cases, 14 document checks and 21 exact-geometry checks passed.",
     "verificationRecord": "Docs/Verification-2026-12-31.md",
     "previousImplementationCommit": "1e97c96009098713cdb685c8a74220401dfb4e3d",
-    "implementationParent": "f1264497d93a2d7c8da75d09c40c575db068a9d3",
+    "implementationParent": "a6eed3b0f3b213d7a24287922f6ca9f2cc2ca578",
     "previousReferenceResults": "Docs/Evidence/Build60-ReferenceResults.json",
     "previousCI": "https://github.com/airanluo-dot/Axiom/actions/runs/52908944907",
     "previousCIResults": "Docs/Evidence/Cloud-PR1-010c6f1.json",
     "ciStatus": "This local source has no Mac or physical acceptance yet. Read the latest source-specific links in Docs/DevelopmentProgress.md.",
-    "sourceFingerprint": "4c4ce14d224076e068dfaff1c801460382b3db3cde3e185c5d1c18adb3c453dc",
+    "sourceFingerprint": "3e09c2d85e69d4a36fc15ea0ebc4d5c8f278d3c78b1197a380520e2bdabf3e24",
     "previousNativeCIResults": "Docs/Evidence/Cloud-PR1-010c6f1.json",
     "lastCompleteSharedSourceFingerprint": "44e690c8e06d3845e3af6e1b5693521fd8f89d7de06fa197931f7c2572c81799",
     "lastCompleteSharedReferenceResults": "Docs/Evidence/Cloud-f126-Results.json",
-    "moduleReferenceResults": "Docs/Evidence/Cloud-CollectionShapes.json",
+    "moduleReferenceResults": "Docs/Evidence/Cloud-CenteredConics.json",
     "conicReferenceResults": "Docs/Evidence/Build60-Conic-Results.json",
     "normalReferenceResults": "Docs/Evidence/Build60-Normal-Results.json",
     "mergedSource": "521791a560ea8a755100ef4d803242a7c73d5253",

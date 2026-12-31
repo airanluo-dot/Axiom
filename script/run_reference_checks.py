@@ -48,6 +48,7 @@ SUITES = (
     'test_arc_intersections_reference.py',
     'test_conic_precision_reference.py',
     'test_factored_conic_reference.py',
+    'test_centered_rank_one_reference.py',
     'test_small_eigen_reference.py',
     'test_student_workflow.py',
 )

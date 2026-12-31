@@ -20,7 +20,7 @@ public extension GeometryOperations {
         if let points = try ElementaryIntersections.evaluate(.conic(first), .conic(second)) {
             let residual = points.map { max(a.residual($0),b.residual($0)) }.max() ?? 0
             return ConicIntersectionResult(points: points, maximumNormalizedResidual: residual, tolerance: tolerance,
-                method: "Exact rational reductions, native polynomial factor/Sturm predicates and incidence; certified MPFR coordinate projection",
+                method: "Exact rational conic reductions and incidence, with native factor and Sturm predicates where needed, and certified MPFR coordinate projection",
                 notes: ["The shared exact reduction determines cardinality and path membership before coordinate projection; tolerance does not merge its distinct points."])
         }
         if let finite = try a.exact.finiteLocus() { return try exactFiniteConicResult(finite, first: a, second: b, tolerance: tolerance) }

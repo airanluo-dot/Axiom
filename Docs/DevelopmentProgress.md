@@ -1,5 +1,19 @@
 # Axiom development continuation
 
+## CenteredConics on `codex/cloud-computation-20261231`, build 62
+
+Parent `a6eed3b0f3b213d7a24287922f6ca9f2cc2ca578`. The source fingerprint is
+`3e09c2d85e69d4a36fc15ea0ebc4d5c8f278d3c78b1197a380520e2bdabf3e24`. [Results and commands](Evidence/Cloud-CenteredConics.json)
+and [raw outputs](Evidence/Cloud-CenteredConics.zip) are from Linux before the push.
+
+A centered rank-one conic intersecting a circle or arc retains both independent radicals until ordering and arc membership are known. Both real helpers passed 45/45 fixed cases, up from 15/45. Both passed a separate 600-request grid including 53 required collision diagnostics. All 76 targeted XCTest methods, 25 factored and 29 earlier conic references, 24 arc cases, 14 document checks and 21 exact-geometry checks passed.
+
+[Derivation and bounds](CenteredRankOneIntersections.md) distinguish
+the centered parallel lines from general unresolved conics. Existing exact
+incidence and failure cases are retained. Mac validation of this tree and
+the native UI remains pending. Next integrate the row and column comprehension
+input path and rerun both helper suites before updating the PR.
+
 ## CollectionShapes on `codex/cloud-computation-20261231`, build 62
 
 Parent `f1264497d93a2d7c8da75d09c40c575db068a9d3`. The source fingerprint is
