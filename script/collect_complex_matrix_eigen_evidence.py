@@ -190,8 +190,6 @@ RETAINED_IDS = set([
   "AxiomNumericsTests.SmallEigenTests.testOriginalNonzeroDiagonalRootsAndStructuredCancellation"
 ])
 FIXED_PATHS = [
-  "Docs/ValidationCases/ComplexMatrixInverse.json",
-  "script/test_complex_matrix_inverse_reference.py",
   "Docs/ValidationCases/ComplexMatrixInverseUnified.json",
   "script/test_complex_matrix_inverse_unified_reference.py",
   "script/test_complex_determinant_reference.py",
@@ -223,7 +221,9 @@ TRANSITION_PATHS = [
   "script/test_complex_matrix_rref_reference.py",
   "script/test_complex_matrix_spaces_reference.py",
   "Tests/AxiomAutomationTests/ComplexMatrixRREFTests.swift",
-  "Tests/AxiomAutomationTests/MatrixBridgeTests.swift"
+  "Tests/AxiomAutomationTests/MatrixBridgeTests.swift",
+  "Docs/ValidationCases/ComplexMatrixInverse.json",
+  "script/test_complex_matrix_inverse_reference.py"
 ]
 TRANSITION_REPLACEMENTS = {
   "Docs/ValidationCases/ComplexMatrixRREF.json": [
@@ -260,6 +260,18 @@ TRANSITION_REPLACEMENTS = {
     [
       "        XCTAssertThrowsError(try engine.evaluate(\"eigenvalues(matrix([[i,0],[0,1]]))\")) { error in\n            guard case MathError.unsupported = error else {\n                return XCTFail(\"Expected the retained complex-eigen backend limitation, received \\(error)\")\n            }\n        }",
       "        // The same retained spectrum input is now implemented, with exact multiplicity.\n        let eigenvalues = try engine.evaluate(\"eigenvalues(matrix([[i,0],[0,1]]))\").requireList()\n        XCTAssertEqual(eigenvalues, [.complex(ComplexNumber(real: 0, imaginary: 1)),\n                                     .complex(ComplexNumber(real: 1, imaginary: 0))])"
+    ]
+  ],
+  "Docs/ValidationCases/ComplexMatrixInverse.json": [
+    [
+      "    {\n      \"id\": \"unimplemented-complex-eigen-stays-explicit\",\n      \"requirements\": [\n        \"MAT-008\"\n      ],\n      \"request\": {\n        \"operation\": \"evaluate\",\n        \"arguments\": {\n          \"expression\": \"eigenvalues(matrix([[i,0],[0,1]]))\"\n        }\n      },\n      \"expected\": {\n        \"kind\": \"error\",\n        \"code\": \"unsupported_operation\"\n      },\n      \"reference\": \"This inverse extension does not claim a complex eigensystem backend.\"\n    }",
+      "    {\n      \"id\": \"unimplemented-complex-eigen-stays-explicit\",\n      \"requirements\": [\n        \"MAT-008\"\n      ],\n      \"request\": {\n        \"operation\": \"evaluate\",\n        \"arguments\": {\n          \"expression\": \"eigenvalues(matrix([[i,0],[0,1]]))\"\n        }\n      },\n      \"expected\": {\n        \"kind\": \"eigenvalues\",\n        \"exact\": false,\n        \"maximumULPs\": 0,\n        \"values\": [\n          [\n            \"0\",\n            \"1\"\n          ],\n          [\n            \"1\",\n            \"0\"\n          ]\n        ]\n      },\n      \"reference\": \"The original diag(i,1) refusal is explicitly upgraded: its characteristic polynomial is (x-i)(x-1), with the original diagonal order and zero-ULP components.\"\n    }"
+    ]
+  ],
+  "script/test_complex_matrix_inverse_reference.py": [
+    [
+      "    if expected['kind'] == 'scalar':",
+      "    if expected['kind'] == 'eigenvalues':\n        actual = output['value']['list']['_0']\n        require(expected['maximumULPs'] == 0 and len(actual) == len(expected['values']),\n                'The retained diagonal spectrum has the wrong multiplicity or tolerance')\n        for item, target in zip(actual, expected['values']):\n            rational, numbers, exact = cell(item)\n            require(not exact and rational == (Q(target[0]), Q(target[1]))\n                    and numbers == (float(Q(target[0])), float(Q(target[1]))),\n                    'The original diagonal eigenvalue differs from its exact characteristic factor')\n        return\n    if expected['kind'] == 'scalar':"
     ]
   ]
 }

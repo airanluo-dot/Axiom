@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "sourceCommit": "209ffea32c78e2b9fdf5295960d803f67a0d4906",
+  "sourceFingerprint": "6e7f7c29c35b0ecb26a6e6f05709cddb7a4e0629cb4694b12c5d17bc3668d42c",
+  "runURL": "https://github.com/airanluo-dot/Axiom/actions/runs/53004247972",
+  "jobURL": "https://github.com/airanluo-dot/Axiom/actions/runs/53004247972/job/164117867210",
+  "environment": {
+    "sourceCommit": "209ffea32c78e2b9fdf5295960d803f67a0d4906",
+    "baseSource": "acaf8c924bfc6cf1b72011f8dff3053c33201816",
+    "sourceFingerprint": "6e7f7c29c35b0ecb26a6e6f05709cddb7a4e0629cb4694b12c5d17bc3668d42c",
+    "phase": "after",
+    "productDifferencesFromBase": [
+      "Sources/AxiomAutomation/MatrixExpressionOperations.swift",
+      "Sources/AxiomAutomation/ToolRegistry.swift",
+      "Sources/AxiomMath/ComplexMatrixEigen.swift",
+      "Sources/AxiomMath/MathMatrix.swift",
+      "Sources/CNativeMath/ComplexMatrixEigen.cpp",
+      "Sources/CNativeMath/include/AxiomComplexMatrixEigen.h",
+      "Sources/CNativeMath/include/module.modulemap"
+    ],
+    "worktreeChanges": [],
+    "system": "Linux",
+    "architecture": "x86_64",
+    "swiftVersion": "Swift version 6.2.4 (swift-6.2.4-RELEASE)\nTarget: x86_64-unknown-linux-gnu",
+    "nativeExecuted": false
+  },
+  "results": {
+    "xctest": 96,
+    "passedMethods": 96,
+    "failedMethods": 0,
+    "skippedMethods": 0,
+    "newReferenceCount": 56,
+    "cliPassed": 56,
+    "mcpPassed": 56,
+    "eigenABI": 64,
+    "passedEigenABI": 64,
+    "oldInverseCases": 32,
+    "oldInverseCLIPassed": 31,
+    "oldInverseMCPPassed": 31
+  },
+  "overallPassed": false,
+  "verificationIssues": [
+    "A fixed mathematical reference failed: artifacts/complex-matrix-inverse/ReferenceResults.json"
+  ],
+  "rawSHA256": {
+    "job": "9031fb23b06e5e4764eb824084bd381d9dfd2143bc07890ad18435d0e87d390f",
+    "receipt": "f0f1261ee12bb661935ca29e2abcdcc095336d641c367864e41276f3db5055a7",
+    "eigenReference": "7feb8f38f4fafc99039d99f5f376ae72df899a8235e28b0ada0e58c343d93829",
+    "eigenABI": "1fee56e694d4c0d9f160a7bd1b1dcf320abea53f2740e869768f59140c8f245d",
+    "xml": "8e7960c1135c1ca94c78bb72d1442df3ea74586a0f10a9d96f4406ecb352f28d"
+  },
+  "retainedInverseReferenceSHA256": "baf745780d128de1396e9b69f0a932c12af457fa3055bef13bbcd62bbbae06a7",
+  "artifact": {
+    "id": 18346356236,
+    "sizeInBytes": 1896634,
+    "sha256": "731972c2bf9cd8115d696c00c84e142a6a4f0f7a7a4917dbb264e83b10d62b4a"
+  },
+  "nativeAppExecuted": false,
+  "fullFeatureAcceptance": false
+}

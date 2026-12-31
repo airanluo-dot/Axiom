@@ -2,9 +2,9 @@
 
 ## 范围与当前状态
 
-本项对应原完整范围 MAT-015（eigenvalues）、MAT-016（eigenvectors）。基准为严格 Build 76 `acaf8c924bfc6cf1b72011f8dff3053c33201816`；独立分支 `codex/complex-matrix-eigen-20261231`。原失败基线已实际执行并永久保存；以下新候选已实施，待该候选的真实编译与测试结果。完整矩阵、原生应用和最终验收仍未完成。
+本项对应原完整范围 MAT-015（eigenvalues）、MAT-016（eigenvectors）。基准为严格 Build 76 `acaf8c924bfc6cf1b72011f8dff3053c33201816`；独立分支 `codex/complex-matrix-eigen-20261231`。原失败基线已实际执行并永久保存。产品源码 `209ffea32c78e2b9fdf5295960d803f67a0d4906` 已实际通过所选96个XCTest、新56项双接口参考与64项C ABI；该轮整体仍因一个未升级的历史拒绝控制而失败，下文保留完整原件与明确边界。完整矩阵、原生应用和最终验收仍未完成。
 
-当前 AxiomMath 已有非实复数 determinant/inverse/RREF/rank/向量空间；eigenvalues/eigenvectors 仍转入只接收实数的可选数值后端。最小反例 `matrix([[i,1],[1,-i]])` 的特征多项式为 λ²，代数重数为 2，几何维数为 1。两个请求必须给出完整重数与相应右特征向量，不能假定存在完整特征基。
+原基线 AxiomMath 已有非实复数 determinant/inverse/RREF/rank/向量空间；当时 eigenvalues/eigenvectors 仍转入只接收实数的可选数值后端。最小反例 `matrix([[i,1],[1,-i]])` 的特征多项式为 λ²，代数重数为 2，几何维数为 1。两个请求必须给出完整重数与相应右特征向量，不能假定存在完整特征基。
 
 ## 冻结验证
 
@@ -29,7 +29,7 @@ swift test --parallel --filter ComplexMatrixEigenTests
 
 实施边界为非对角矩阵最多 4 阶；对角矩阵保持公开 1…1024 阶。精确实数元素必须保留原有理数，complex/real 元素保留原 binary64 位。零分量与真正极小非零区分，不能将不可表示非零分量归零；distinct 精确根若投影碰撞要明确未收敛。根与向量仅在请求时投影；缺陷谱返回合法配对向量并明确可线性相关，不假造完整基。tolerance 不决定精确代数重数，也不被提升为机器 epsilon。
 
-本候选确切调用上述 FLINT 接口，但实际编译、动态库身份与数值运行仍以随后的源码绑定收据为准，不能以声明或静态审查当成通过。
+源码209ffea的实际C ABI检查已核对上述FLINT调用及加载库路径、版本与SHA256；记录仅适用于该次Linux执行，不替代Darwin或原生App验收。
 
 ## 已执行的原失败（2026-12-31）
 
@@ -53,3 +53,24 @@ swift test --parallel --filter ComplexMatrixEigenTests
 ## 首次候选的真实编译失败
 
 `faf664564d8b0cdc4d21b0c57b86eb784a17f77c` / [run 53003731022](https://github.com/airanluo-dot/Axiom/actions/runs/53003731022) 已失败。新 C++ 文件将 GMP/MPFR 头放在 FLINT 之后，导致 FLINT 固定头中条件声明的 fmpq_set_mpq / arb_get_interval_mpfr 不可见。GCC 原生校验与 Clang helper 构建均真实拒绝；本轮新 ABI、XCTest、协议请求均为 0 个执行，不能称数学失败或通过。原件保存在 `Docs/Evidence/ComplexMatrixEigen-Compile-faf6645*`。修正仅将两头移到 FLINT 之前，原56参考和18方法不变。
+
+## 209ffea 的实际结果与最后一项历史拒绝控制
+
+[run 53004247972](https://github.com/airanluo-dot/Axiom/actions/runs/53004247972) / [job 164117867210](https://github.com/airanluo-dot/Axiom/actions/runs/53004247972/job/164117867210) 已实际结束。环境为 Linux x86_64、Swift 6.2.4、锁定 FLINT 3.6.0；源码指纹为 `6e7f7c29c35b0ecb26a6e6f05709cddb7a4e0629cb4694b12c5d17bc3668d42c`。
+
+96个所选XCTest均实际通过，0失败、0skip；新56项参考CLI/MCP各56/56；新C ABI64/64。原7统一逆、27行列式、97/124矩阵、20实数谱、32惰性分支、31RREF、48向量空间参考，以及42/26/20/10旧ABI检查均通过。原32逆矩阵清单各31/32，因此整体run与原collector仍为失败，不能改写为整轮成功。
+
+遗漏的是 `ComplexMatrixInverse.json` 内原ID `unimplemented-complex-eigen-stays-explicit`：输入仍是 `eigenvalues(matrix([[i,0],[0,1]]))`。该历史控制原要求 unsupported_operation；能力实现后明确升级为同一对角顺序的 `(i,1)`，两分量0 ULP，近似类型元数据不得误称精确。其余31项、所有请求、ID、原容差逐字保留；新checker不同时接受错误与成功。collector保存完整原文替换对，确保除此之外没有放宽。
+
+`Docs/Evidence/ComplexMatrixEigen-209ffea*` 保存原完整job日志、collector、56项请求/回复、64项ABI和96方法XML；原整体失败原件保持不变。原artifact18346356236为1,896,634字节，SHA256 `731972c2bf9cd8115d696c00c84e142a6a4f0f7a7a4917dbb264e83b10d62b4a`；其中原32项逆参考回执的SHA256为 `baf745780d128de1396e9b69f0a932c12af457fa3055bef13bbcd62bbbae06a7`。
+
+独立分支 `codex/complex-matrix-eigen-readback-20261231` 的 `script/read_complex_matrix_eigen_original.py` 仅用GitHub API读取这份既有产物，验证完整ZIP身份/哈希、恢复唯一原回执、分别复算旧31/32和新32/32断言，并运行损坏回复拒绝控制。该读回操作不编译Swift/C、不调用Axiom，不把校验器结果当作新产品运行。其结果尚须以该分支的实际readback收据为准；后续整合源码的完整Linux/Mac验收仍由主线程执行。
+
+完整参考清单应登记：
+
+```sh
+python3 script/test_complex_matrix_eigen_reference.py --binary-dir .build/debug
+python3 script/test_complex_matrix_eigen_native.py
+```
+
+第一条固定56项双接口，写入 `artifacts/complex-matrix-eigen/ReferenceResults.json`；第二条固定64项C ABI，写入 `artifacts/complex-matrix-eigen-native/Results.json`。新谱参考和新ABI均需在下一次完整Linux/Mac批次执行及上传；本专项未执行macOS、原生UI或实机验收。

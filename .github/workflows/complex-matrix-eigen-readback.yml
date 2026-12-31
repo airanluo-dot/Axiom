@@ -1,0 +1,31 @@
+name: Read original complex eigen evidence and exact capability transition
+on:
+  push:
+    branches: [codex/complex-matrix-eigen-readback-20261231]
+    paths: ['.github/workflows/complex-matrix-eigen-readback.yml', 'script/read_complex_matrix_eigen_original.py', 'script/test_complex_matrix_inverse_reference.py', 'script/collect_complex_matrix_eigen_evidence.py', 'Docs/ValidationCases/ComplexMatrixInverse.json']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  readback:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 0
+      - name: Validate only Python syntax and fixed reference
+        run: |
+          python3 -m py_compile script/read_complex_matrix_eigen_original.py script/test_complex_matrix_inverse_reference.py script/collect_complex_matrix_eigen_evidence.py
+          python3 script/test_complex_matrix_inverse_reference.py --check-reference
+      - name: Read and revalidate exact existing replies without executing Axiom
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 script/read_complex_matrix_eigen_original.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: ComplexMatrixEigen-originals-readback-${{ github.sha }}
+          path: artifacts/complex-matrix-eigen-readback/
+          if-no-files-found: error
+          retention-days: 14
