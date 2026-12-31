@@ -16,18 +16,18 @@ final class NativeToneSignal: @unchecked Sendable {
         let frequency = Atomic<UInt64>(0)
         let amplitude = Atomic<UInt64>(0)
     }
-    private let controls = (0..<maximumVoices).map { _ in Controls() }
+    private let controls = (0..<NativeToneSignal.maximumVoices).map { _ in Controls() }
     private let generation = Atomic<UInt64>(0)
     @MainActor private var nextGeneration: UInt64 = 0
 
     // Render-thread-only storage, allocated before the node starts.
     private var acceptedGeneration: UInt64 = 0
-    private var frequencies = [Double](repeating: 0, count: maximumVoices)
-    private var amplitudes = [Double](repeating: 0, count: maximumVoices)
-    private var scratchFrequencies = [Double](repeating: 0, count: maximumVoices)
-    private var scratchAmplitudes = [Double](repeating: 0, count: maximumVoices)
-    private var phases = [Double](repeating: 0, count: maximumVoices)
-    private var currentAmplitudes = [Double](repeating: 0, count: maximumVoices)
+    private var frequencies = [Double](repeating: 0, count: NativeToneSignal.maximumVoices)
+    private var amplitudes = [Double](repeating: 0, count: NativeToneSignal.maximumVoices)
+    private var scratchFrequencies = [Double](repeating: 0, count: NativeToneSignal.maximumVoices)
+    private var scratchAmplitudes = [Double](repeating: 0, count: NativeToneSignal.maximumVoices)
+    private var phases = [Double](repeating: 0, count: NativeToneSignal.maximumVoices)
+    private var currentAmplitudes = [Double](repeating: 0, count: NativeToneSignal.maximumVoices)
 
     @MainActor func publish(_ tones: [MathTone]) throws {
         guard tones.count <= Self.maximumVoices else {
@@ -69,10 +69,11 @@ final class NativeToneSignal: @unchecked Sendable {
         acceptedGeneration = before
     }
 
-    func render(frameCount: Int, buffers: UnsafeMutablePointer<AudioBufferList>) {
+    func render(frameCount: Int, buffers: UnsafeMutablePointer<AudioBufferList>) -> Bool {
         receiveControls()
         let output = UnsafeMutableAudioBufferListPointer(buffers)
         let rampStep = 0.1 / (Self.sampleRate * 0.005)
+        var isSilent = true
         for frame in 0..<frameCount {
             var sample = 0.0, amplitudeSum = 0.0
             for index in 0..<Self.maximumVoices {
@@ -88,12 +89,15 @@ final class NativeToneSignal: @unchecked Sendable {
                 }
             }
             if amplitudeSum > 0.1 { sample *= 0.1 / amplitudeSum }
+            let projected = Float(sample)
+            if projected != 0 { isSilent = false }
             for buffer in output {
                 if let data = buffer.mData?.assumingMemoryBound(to: Float.self) {
-                    data[frame] = Float(sample)
+                    data[frame] = projected
                 }
             }
         }
+        return isSilent
     }
 
     func makeNode(format: AVAudioFormat) throws -> AVAudioSourceNode {
@@ -101,8 +105,8 @@ final class NativeToneSignal: @unchecked Sendable {
               format.commonFormat == .pcmFormatFloat32, !format.isInterleaved else {
             throw MathError.domain("Native tone rendering requires stereo noninterleaved Float32 at 48000 Hz")
         }
-        return AVAudioSourceNode(format: format) { [self] _, _, frames, buffers in
-            render(frameCount: Int(frames), buffers: buffers)
+        return AVAudioSourceNode(format: format) { [self] isSilence, _, frames, buffers in
+            isSilence.pointee = ObjCBool(render(frameCount: Int(frames), buffers: buffers))
             return noErr
         }
     }

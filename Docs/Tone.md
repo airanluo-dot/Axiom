@@ -53,9 +53,8 @@ python3 script/test_tone_reference.py --binary-dir .build/debug --output artifac
 swift test --parallel --filter 'ToneTests|WorkspaceToneTests'
 ~~~
 
-当前源码提交前尚无新产品执行结果。后续真实收据单独补充，不用源审查代替运行。
-原生 AVAudioEngine、初始静音/单项控制、关闭及错误停止、离线渲染和实机交互仍需本模块
-后续代码与统一 macOS 验证；不把共享描述单独标成 AUDIO-001 验收。
+上述基线提交时还没有新产品执行结果；后续各源码对应的真实运行记录见下文，
+不能把后来的通过结果回填为基线已通过。共享描述、会话控制与原生渲染分别记录。
 原始 358 项整体范围、原生 UI 与完整 Beta 发行验收仍未完成。
 
 ## 合并后共享验证
@@ -108,3 +107,27 @@ macOS 27 / Xcode 27 验证，不另行重复整套 Mac 构建。真实扬声器�
 
 [控制状态与共享结果](Evidence/Cloud-ToneSessions65.json)记录 2 个新增回归方法的原始失败及修复。
 原生窗口生命周期、离线渲染和设备切换须在 Apple 平台实测。
+
+## 独立 GitHub CI 与原始报文保存
+
+源码 a341ac561dfeb7bb659f573e545b29d439d014ef 的
+[run 52934142489](https://github.com/airanluo-dot/Axiom/actions/runs/52934142489)
+在 Linux x86_64 实际通过 62 个选定 XCTest、4 个验证器控制和 CLI/MCP 各 39/39
+固定参考。该源码尚不含后来 cloud 增加的两个播放授权回归，不能把这 62 项结果用于
+声称后续会话改动已在同一轮执行。原生文件仅做 Swift 语法解析；没有 SDK 类型检查、
+AVAudioEngine 离线渲染、扬声器输出或原生 UI 运行。
+[源码、分组计数与产物索引](Evidence/Tone-Shared-a341ac5.json) 和
+[完整 job 日志](Evidence/Tone-Shared-a341ac5.log)保留此次实际范围。
+
+该次 CI 还只读下载并校验了历史两份原始 artifact，没有重跑历史产品：
+[7e074dc 原始请求响应](Evidence/Tone-Before-7e074dc.json)中，每个接口的 37 项
+实际返回 unknown_function；另外两个控制实际正确返回 401、21，但旧验证器误读 exact
+enum 对象而判失败。原始收据保持 0/39，不改写旧结果。
+[497c670 原始请求响应](Evidence/Tone-Shared-497c670.json)保留其 CLI/MCP 各 39/39；
+其 XCTest 编译失败仍单独记录，没有混成单测通过。
+
+后续整合以 e71a85ac11cb22d5966d79322ec30cfca350663d 为父提交，包含 fc76c4f 的
+播放授权、移除声部淡出及后续自然语言、几何基线增量。原生回调现在按实际写出的 Float32 样本
+设置 isSilence；存储属性初始化显式限定 NativeToneSignal.maximumVoices。
+这是静态接口边界修正，未推断 Apple 的默认标记值，也没有声称旧渲染已被实测为静音。
+下一次统一 macOS 27 / Xcode 27 构建仍需编译并运行 NativeToneTests 的五个真实离线测试。
