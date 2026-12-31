@@ -1,0 +1,157 @@
+{
+  "schemaVersion": 1,
+  "recordedUTC": "2026-12-31T14:29:50.398034+00:00",
+  "version": {
+    "major": 0,
+    "minor": 1,
+    "patch": 0,
+    "prerelease": [
+      "beta",
+      "1"
+    ],
+    "build": 70,
+    "product": "Axiom",
+    "marketing": "0.1.0",
+    "semver": "0.1.0-beta.1",
+    "tag": "v0.1.0-beta.1",
+    "title": "Axiom 0.1.0 Beta 1",
+    "channel": "beta"
+  },
+  "branch": "codex/cloud-affine-sign-20261231",
+  "parentCommit": "bd797400dd33ce756c5b2dca201dcac3add3d883",
+  "sourceFingerprint": "39fc5a588c37411b30ad7174cea9b33e807ca03f70da1147eda3bde85f2b2cf1",
+  "platform": "Linux x86_64",
+  "swift": "Swift version 6.2 (swift-6.2-RELEASE)\nTarget: x86_64-unknown-linux-gnu",
+  "commands": [
+    "swift test --jobs 2 --parallel --filter 'CenteredConicRangeTests|CenteredDilationRangeTests|CenteredDilationDocumentRangeTests|ConicTransformRangeTests|GeometryTests|ArcGeometryOperationTests|AffineFinalProjectionTests|AffineZeroOrientationTests' --xunit-output <file>",
+    "swift build --product axiom",
+    "swift build --product axiom-mcp",
+    "python3 script/test_centered_affine_reference.py --self-test",
+    "python3 script/test_centered_affine_reference.py",
+    "python3 script/test_conic_transform_reference.py",
+    "python3 script/test_planar_geometry_reference.py",
+    "python3 script/test_arc_intersections_reference.py",
+    "python3 script/test_conic_precision_reference.py",
+    "python3 script/test_exact_geometry_reference.py",
+    "python3 script/test_geometry_measurement_reference.py",
+    "python3 script/test_geometry_constraint_residual_reference.py",
+    "python3 script/test_geometry_linear_projection_reference.py"
+  ],
+  "summary": "Both added conic range cases pass on bd79740. The supplementary direct API XCTest lost a negative center zero in the exact-rational conversion. Reproduced the failure against the compiled original geometry objects. Preserved signed-zero addition only for true zero products and a zero translation. The exact projection still governs nonzero terms, underflow and cancellation. A zero radius also retains its sign. All 166 original and additional selected XCTest methods passed, including the three added regressions from 102125e and three extra zero and cancellation controls. Both CLI and MCP pass all 14 centered cases.",
+  "details": {
+    "beforeCommit": "bd797400dd33ce756c5b2dca201dcac3add3d883",
+    "beforeTestSource": "102125e388555d6d74697a4d8590da58fd042943",
+    "beforeMethodCount": 3,
+    "beforeFailures": 1,
+    "beforeAndAfterFixtureSHA256": "c1c94c88df11e565bd63c540ac2804aa19a08b8d3244b4946f582d50ac254c35",
+    "nativeDependencies": "This isolated worktree used a separate copy of the verified include and lib directories from the main checkout. The locked installation and all 333 recorded SHA-256s were rechecked in that original checkout."
+  },
+  "nativeUIExecuted": false,
+  "releaseAcceptance": "pending",
+  "requirements": {
+    "GEO-005": "Zero signs are preserved through a direct similarity with all-zero products, without allowing tiny nonzero radii to become zero.",
+    "GEO-032": "The original 12 affine requests and two conic bridge cases pass. Verified huge finite and subnormal coordinates, signed zero, genuine range errors and both document paths."
+  },
+  "files": [
+    {
+      "path": "logs/CenteredConicRangeTests.swift",
+      "bytes": 2348,
+      "sha256": "dc7a004a833a8529b0e88e9257422755b639a1d34367970f8916797d9b78799c"
+    },
+    {
+      "path": "logs/CenteredAffineRange.json",
+      "bytes": 14461,
+      "sha256": "c1c94c88df11e565bd63c540ac2804aa19a08b8d3244b4946f582d50ac254c35"
+    },
+    {
+      "path": "logs/test_centered_affine_reference.py",
+      "bytes": 7257,
+      "sha256": "bb193973f5507d6ef096753c9b8ddea5e6facb292ee5788b1f9d0c460de97c71"
+    },
+    {
+      "path": "logs/main.swift",
+      "bytes": 498,
+      "sha256": "59cf19d76f338c80bfb557d41de4800876488b32e9fc37a13b26ba72f5052e50"
+    },
+    {
+      "path": "logs/objects.txt",
+      "bytes": 11590,
+      "sha256": "068c64291defaec96ded578bf2c100dfed4010eeaa4247747a96c5fab7709cc5"
+    },
+    {
+      "path": "logs/conic-test.log",
+      "bytes": 1571,
+      "sha256": "ae84342a383c16d79fd096dfc5893bcaca7f18eafe1c70ef5c339fc5de26c795"
+    },
+    {
+      "path": "logs/supplemental-before.json",
+      "bytes": 77391,
+      "sha256": "c3ee19458b71dbcc83369029f70d31ba14a897934d6ee56694854d3fb7ca49aa"
+    },
+    {
+      "path": "logs/combined.xml",
+      "bytes": 27274,
+      "sha256": "b90f1ac2941c898bf8f2ebe09fb17fd9427a69592f3a2dafcfcda7ed23f148a9"
+    },
+    {
+      "path": "logs/combined.log",
+      "bytes": 175039,
+      "sha256": "bccd3e38a81bae7e0e07fe5def23817e701353c492b6b95750f51721f6bbb7f6"
+    },
+    {
+      "path": "artifacts/centered-affine/ReferenceResults.json",
+      "bytes": 78418,
+      "sha256": "e366631bf427f2bb4c2679cb5f474312f0a3f7d5d6313be0b840dc76c9ffdccf"
+    },
+    {
+      "path": "artifacts/conic-transform/ReferenceResults.json",
+      "bytes": 86178,
+      "sha256": "9a0622a3afc5d12d2342920e37547c93bdb5e869f4e100564c01953a73d4439b"
+    },
+    {
+      "path": "artifacts/planar-geometry/ReferenceResults.json",
+      "bytes": 623877,
+      "sha256": "799f4f9de25e53c53d91a379285f596ae845d8ff016239629f5708d095256ebf"
+    },
+    {
+      "path": "artifacts/arc-intersections/ReferenceResults.json",
+      "bytes": 309413,
+      "sha256": "f37605489ffaf2bce7071aa074b96372b4ed4a0db38b38e2879c1b8f2cb75fb7"
+    },
+    {
+      "path": "artifacts/conic-precision/ReferenceResults.json",
+      "bytes": 154343,
+      "sha256": "4a526fc452214805c10bcf81b872a294abff6e68c5f3a864fecd0933ff0bde26"
+    },
+    {
+      "path": "artifacts/exact-geometry/ReferenceResults.json",
+      "bytes": 119530,
+      "sha256": "7d86e36b3175fe0e91828b196daed1604b23cb905c65c30432e10279bbd17ff3"
+    },
+    {
+      "path": "artifacts/geometry-measurement/ReferenceResults.json",
+      "bytes": 74956,
+      "sha256": "25cd11efb9e42f6222f457ad61f2c9574311a56e906d17505c813e8b14f8bd85"
+    },
+    {
+      "path": "artifacts/geometry-measurement/ResidualReferenceResults.json",
+      "bytes": 160987,
+      "sha256": "b1f9eb34b473f3cfc363636b69915352ac0ff888f1e50d88600939a5b31b66eb"
+    },
+    {
+      "path": "artifacts/geometry-measurement/LinearReferenceResults.json",
+      "bytes": 150294,
+      "sha256": "d5183b10ad92ba01276b8103c69610f8f5f81044d37eb12ab33972d68d6cf5c9"
+    },
+    {
+      "path": "artifacts/centered-affine/ReferenceControls.json",
+      "bytes": 205,
+      "sha256": "2554f67e2baec27d74756b4191983923f52cf2e003950ec695e929e0feba053d"
+    }
+  ],
+  "archive": {
+    "path": "Docs/Evidence/Cloud-SignedGeometry70.zip",
+    "sha256": "eb46d35f3918add7d679110654df78744633e663998f51678d9de7280936aa05",
+    "bytes": 140054
+  }
+}

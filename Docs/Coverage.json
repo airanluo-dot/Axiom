@@ -4191,6 +4191,12 @@
           "sourceFingerprint": "da9fcee2309b726283864372836c470e08a2c425bd2d1f03db2dfac33bd563bd",
           "record": "Docs/Evidence/Cloud-AffineFinal69.json",
           "scope": "Circle centers, scaled radii and exact provenance, including finite output after an overflowing translation or norm."
+        },
+        {
+          "build": 70,
+          "sourceFingerprint": "39fc5a588c37411b30ad7174cea9b33e807ca03f70da1147eda3bde85f2b2cf1",
+          "record": "Docs/Evidence/Cloud-SignedGeometry70.json",
+          "scope": "Zero signs are preserved through a direct similarity with all-zero products, without allowing tiny nonzero radii to become zero."
         }
       ]
     },
@@ -4973,6 +4979,12 @@
           "sourceFingerprint": "da9fcee2309b726283864372836c470e08a2c425bd2d1f03db2dfac33bd563bd",
           "record": "Docs/Evidence/Cloud-AffineFinal69.json",
           "scope": "Positive, negative and zero dilation, large and subnormal center, stored document encoding and genuine final range errors."
+        },
+        {
+          "build": 70,
+          "sourceFingerprint": "39fc5a588c37411b30ad7174cea9b33e807ca03f70da1147eda3bde85f2b2cf1",
+          "record": "Docs/Evidence/Cloud-SignedGeometry70.json",
+          "scope": "The original 12 affine requests and two conic bridge cases pass. Verified huge finite and subnormal coordinates, signed zero, genuine range errors and both document paths."
         }
       ]
     },
@@ -10638,12 +10650,12 @@
   ],
   "developmentCheckpoint": {
     "build": 70,
-    "branch": "codex/cloud-computation-20261231",
+    "branch": "codex/cloud-affine-sign-20261231",
     "restoredCommit": "1d0745ae81c70933db1561661dfa92bdc8ed5745",
-    "implementationParent": "4885f31586951635b90b37b3c8de38204666c9c4",
+    "implementationParent": "bd797400dd33ce756c5b2dca201dcac3add3d883",
     "continuation": "Docs/DevelopmentProgress.md",
-    "validation": "Build 70 source selected for verification. Read new runs and receipts separately from prior source results.",
-    "ciStatus": "Clean portable verification and the integration PR will record actual outcomes separately. Earlier runs do not verify this source.",
+    "validation": "Both added conic range cases pass on bd79740. The supplementary direct API XCTest lost a negative center zero in the exact-rational conversion. Reproduced the failure against the compiled original geometry objects. Preserved signed-zero addition only for true zero products and a zero translation. The exact projection still governs nonzero terms, underflow and cancellation. A zero radius also retains its sign. All 166 original and additional selected XCTest methods passed, including the three added regressions from 102125e and three extra zero and cancellation controls. Both CLI and MCP pass all 14 centered cases.",
+    "ciStatus": "This local source has no Mac or physical acceptance yet. Read the latest source-specific links in Docs/DevelopmentProgress.md.",
     "sourceIdentity": "Actual sourceCommit and sourceFingerprint are recorded by the executing CI tools; neither is invented before the integration commit.",
     "releaseStatus": "Blocked; all 358 original requirements remain pending final acceptance.",
     "latestActualNativeMultiwindow": {
@@ -10767,8 +10779,8 @@
       "geometryHistoricalRun": "https://github.com/airanluo-dot/Axiom/actions/runs/52938364155",
       "autosaveControlResults": "Docs/Evidence/Cloud-AutosaveControls65.json"
     },
-    "sourceFingerprint": "d2394c47b9be60f3a181dcacb730bce389cb4b10e0c5db6b9e9f306353082656",
-    "moduleReferenceResults": "Docs/Evidence/Cloud-AffineFinal69.json",
+    "sourceFingerprint": "39fc5a588c37411b30ad7174cea9b33e807ca03f70da1147eda3bde85f2b2cf1",
+    "moduleReferenceResults": "Docs/Evidence/Cloud-SignedGeometry70.json",
     "previousCI": "https://github.com/airanluo-dot/Axiom/actions/runs/52966194388",
     "previousCIResults": "Docs/Evidence/Cloud-Native-d47f6f6.json",
     "parallelNativeStatistics": {

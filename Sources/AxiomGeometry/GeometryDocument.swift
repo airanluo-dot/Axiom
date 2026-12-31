@@ -589,7 +589,18 @@ public enum GeometryOperations {
         }
         func image(_ point: GeometryPoint) throws -> GeometryPoint {
             let x = try Rational(exactBinary64: point.x), y = try Rational(exactBinary64: point.y)
-            return try GeometryPoint(x: project(u*x + v*y + offset.x), y: project(w*x + z*y + offset.y))
+            func coordinate(_ exact: Rational, _ a: Double, _ b: Double, _ shift: Double) throws -> Double {
+                // Rationals have no signed zero. Recover the IEEE sum only
+                // when all three terms are zeros in their own right. Never
+                // replay a product that could underflow before cancellation.
+                if exact.isZero, shift == 0, a == 0 || point.x == 0, b == 0 || point.y == 0 {
+                    return a * point.x + b * point.y + shift
+                }
+                return try project(exact)
+            }
+            return try GeometryPoint(
+                x: coordinate(u*x + v*y + offset.x, transform.m11, transform.m12, transform.tx),
+                y: coordinate(w*x + z*y + offset.y, transform.m21, transform.m22, transform.ty))
         }
         switch value {
         case .point(let p): return .point(try image(p))
@@ -619,7 +630,8 @@ public enum GeometryOperations {
             // can exceed binary64 when the resulting radius is finite.
             let radius = try Rational(exactBinary64: c.radius)
             let squared = radius * radius * (u*u + w*w)
-            return .circle(try GeometryCircle(center: image(c.center), radius: project(squared, squareRoot: true)))
+            let scaled = try c.radius == 0 ? c.radius : project(squared, squareRoot: true)
+            return .circle(try GeometryCircle(center: image(c.center), radius: scaled))
         case .polygon(let points): return .polygon(try points.map(image))
         case .arc(let a):
             let base = try a.mathematicalObject()

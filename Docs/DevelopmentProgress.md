@@ -1,5 +1,15 @@
 # Axiom development continuation
 
+## SignedGeometry70 on `codex/cloud-affine-sign-20261231`, build 70
+
+Parent `bd797400dd33ce756c5b2dca201dcac3add3d883`. The source fingerprint is
+`39fc5a588c37411b30ad7174cea9b33e807ca03f70da1147eda3bde85f2b2cf1`. [Results and commands](Evidence/Cloud-SignedGeometry70.json)
+and [raw outputs](Evidence/Cloud-SignedGeometry70.zip) are from Linux before the push.
+
+Both added conic range cases pass on bd79740. The supplementary direct API XCTest lost a negative center zero in the exact-rational conversion. Reproduced the failure against the compiled original geometry objects. Preserved signed-zero addition only for true zero products and a zero translation. The exact projection still governs nonzero terms, underflow and cancellation. A zero radius also retains its sign. All 166 original and additional selected XCTest methods passed, including the three added regressions from 102125e and three extra zero and cancellation controls. Both CLI and MCP pass all 14 centered cases.
+
+The independent focused run is Linux only. The earlier Build 70 Mac validation uses the source prior to the zero-sign change. The supplementary direct test uses the unchanged XCTest methods and product object files. The CLI and MCP fixtures independently confirmed both conics, without running a native UI.
+
 ## Build 70 试用候选
 
 分支 `codex/cloud-computation-20261231`，父提交 `4885f31586951635b90b37b3c8de38204666c9c4`，源码指纹

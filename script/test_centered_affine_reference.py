@@ -6,7 +6,7 @@ import math
 from pathlib import Path
 import sys
 
-from test_conic_transform_reference import rational
+from test_conic_transform_reference import rational, check as check_conic, reference as conic_reference
 from test_exact_geometry_reference import check as check_error, check_value
 from test_native_polynomial_solve_reference import main
 from version import ROOT
@@ -48,6 +48,8 @@ def equal_binary64(actual, expected):
 
 def check(case, output, error):
     expected = case['expected']
+    if expected['kind'] == 'centered-conic':
+        return check_conic(case, output, error)
     center, radius = reference(expected)
     outside = False
     try:
@@ -126,7 +128,11 @@ def self_test():
         'parameters': [{'exact': {'_0': {'numerator': '1', 'denominator': '2'}}}]
     }}}}
     assert check(cases['original-subnormal-centered-circle'], corrupted, None)
-    result = {'schemaVersion': 1, 'passed': True, 'referenceControlCount': 9,
+    assert conic_reference(cases['conic-large-intermediate-translation']['expected']) == [
+        0, Fraction(1, 9), 0, 0, Fraction(2)**1024 / 9, 0]
+    assert conic_reference(cases['conic-subnormal-intermediate-translation']['expected']) == [
+        0, 4, 0, 0, -Fraction(2)**-1073, 0]
+    result = {'schemaVersion': 1, 'passed': True, 'referenceControlCount': 11,
               'scope': 'Independent Fraction identities, four final range boundaries and rejection of a zeroed center; no product execution.'}
     output = ROOT / 'artifacts/centered-affine/ReferenceControls.json'
     output.parent.mkdir(parents=True, exist_ok=True)
