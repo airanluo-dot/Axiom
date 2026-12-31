@@ -1,0 +1,172 @@
+{
+  "sourceCommit": "321c309bc895759cabbdd3b633520c6f2760d5fe",
+  "sourceFingerprint": "e109cf0bd3328bf1feffdb210577f3794fcec50249b795ea66714cb97b882482",
+  "version": {
+    "major": 0,
+    "minor": 1,
+    "patch": 0,
+    "prerelease": [
+      "beta",
+      "1"
+    ],
+    "build": 82,
+    "product": "Axiom",
+    "marketing": "0.1.0",
+    "semver": "0.1.0-beta.1",
+    "tag": "v0.1.0-beta.1",
+    "title": "Axiom 0.1.0 Beta 1",
+    "channel": "beta"
+  },
+  "reader": "/workspace/Axiom/.build/x86_64-unknown-linux-gnu/debug",
+  "binarySHA256": {
+    "axiom": "95e2c74105dc4af2a323497ff9787322e9485d85dea13d0441f8bd0174ceb0b4",
+    "axiom-mcp": "ef85b447e18488d44b362e9b642173aae079c691bd51332b369bba2fa7efe379"
+  },
+  "writerCommit": "e504850736ed01f393d14f38b209519a9e0d337e",
+  "writerRun": 53033503537,
+  "writerArchiveSHA256": "8f0803270176888c6cf80fb083de4d4f39ef5e91decb8a2a0e7ddb87a35b501c",
+  "fileHashes": {
+    "IndependentWorkspace.axiom": "60bb0e82e0650e00e08b33744fe1f9342e6c54c95c148fe6d8dcb3f6e2f90a80",
+    "StatisticalWorkflow.axiom": "139a80d398f87a282cbd0aa5c91ab857691b385e0f94a9d4d3487dafa76f22a6",
+    "StudentWorkflow.axiom": "981619e74607236c433178ef15a12581a0c36f2a8b69af1aab980e4282ea2c5e",
+    "DraggedPoint.axiom": "69f5cd6ff5c63f6981e750cd84d26e4dde7351dcae07d84a05ca44c778ba73d2",
+    "ConfiguredStatisticalWorkflow.axiom": "55c7de68c576fb8003556d0cf62010e1594dd05a1772c9cb75ec55422ebbde22"
+  },
+  "scriptSHA256": "779dffb28d0a4ec5d5f05e2b60d0ccd9c5c223b878da08f66a193b684b65a573",
+  "results": {
+    "CLI": {
+      "opened": 5,
+      "recomputed": 10,
+      "intersections": {
+        "points": [
+          {
+            "exactX": "-2",
+            "exactY": "0",
+            "isProven": true,
+            "kind": "intersection",
+            "locationIsApproximate": false,
+            "method": "Exact substitution into both original functions proves this intersection; the numeric coordinates are display projections.",
+            "x": -2,
+            "y": 0
+          },
+          {
+            "exactX": "4",
+            "exactY": "6",
+            "isProven": true,
+            "kind": "intersection",
+            "locationIsApproximate": false,
+            "method": "Exact substitution into both original functions proves this intersection; the numeric coordinates are display projections.",
+            "x": 4,
+            "y": 6
+          }
+        ],
+        "solution": {
+          "exactExcludedPoints": [],
+          "exactRoots": [
+            "-2",
+            "4"
+          ],
+          "excludedPoints": [],
+          "exclusionsAreComplete": true,
+          "isComplete": true,
+          "method": "rational polynomial isolation with original-domain validation",
+          "notes": [
+            "Real solutions within [-10.0, 10.0].",
+            "Common factors at original denominator zeros are excluded algebraically, including irrational zeros.",
+            "Exact rational roots are verified by exact substitution in the original equation. roots contains binary64 display coordinates; distinct exact roots can share a coordinate, and evaluating a rounded coordinate near a pole may be unstable."
+          ],
+          "roots": [
+            -2,
+            4
+          ],
+          "status": "finite"
+        },
+        "independentEquation": "x²−2x−8=(x+2)(x−4)=0",
+        "independentSubstitutionPassed": true
+      },
+      "equalToPrior": {
+        "automatic": true,
+        "point": true,
+        "curve0": true,
+        "curve1": true,
+        "protocols0": true,
+        "protocols1": true,
+        "protocols2": true,
+        "settingsProtocols0": true,
+        "settingsProtocols1": true,
+        "settingsProtocols2": true
+      },
+      "differences": []
+    },
+    "MCP": {
+      "opened": 5,
+      "recomputed": 10,
+      "intersections": {
+        "points": [
+          {
+            "exactX": "-2",
+            "exactY": "0",
+            "isProven": true,
+            "kind": "intersection",
+            "locationIsApproximate": false,
+            "method": "Exact substitution into both original functions proves this intersection; the numeric coordinates are display projections.",
+            "x": -2,
+            "y": 0
+          },
+          {
+            "exactX": "4",
+            "exactY": "6",
+            "isProven": true,
+            "kind": "intersection",
+            "locationIsApproximate": false,
+            "method": "Exact substitution into both original functions proves this intersection; the numeric coordinates are display projections.",
+            "x": 4,
+            "y": 6
+          }
+        ],
+        "solution": {
+          "exactExcludedPoints": [],
+          "exactRoots": [
+            "-2",
+            "4"
+          ],
+          "excludedPoints": [],
+          "exclusionsAreComplete": true,
+          "isComplete": true,
+          "method": "rational polynomial isolation with original-domain validation",
+          "notes": [
+            "Real solutions within [-10.0, 10.0].",
+            "Common factors at original denominator zeros are excluded algebraically, including irrational zeros.",
+            "Exact rational roots are verified by exact substitution in the original equation. roots contains binary64 display coordinates; distinct exact roots can share a coordinate, and evaluating a rounded coordinate near a pole may be unstable."
+          ],
+          "roots": [
+            -2,
+            4
+          ],
+          "status": "finite"
+        },
+        "independentEquation": "x²−2x−8=(x+2)(x−4)=0",
+        "independentSubstitutionPassed": true
+      },
+      "equalToPrior": {
+        "automatic": true,
+        "point": true,
+        "curve0": true,
+        "curve1": true,
+        "protocols0": true,
+        "protocols1": true,
+        "protocols2": true,
+        "settingsProtocols0": true,
+        "settingsProtocols1": true,
+        "settingsProtocols2": true
+      },
+      "differences": []
+    }
+  },
+  "issues": [],
+  "scope": "Linux helpers reading genuine earlier Mac files and comparing their actual structured outputs. No new UI or OCR run.",
+  "unchangedFiles": true,
+  "crossProtocolResultsEqual": true,
+  "passed": true,
+  "transcriptsSHA256": "711912c259675370fa48b99c8d649936850589eca3c0a25b483a049a744269b1"
+}

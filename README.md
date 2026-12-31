@@ -22,6 +22,9 @@ macOS 可能会阻止首次启动。请核对文件摘要并参考 [Apple 的安
 按 ⌘Z 撤销，再按 ⌘S 保存。重开文档后仍可编辑两条曲线。
 [示例文档](Examples/ParabolaAndLine.axiom)和[入门手册](Docs/OfflineGuide.md)都随应用安装。
 
+[发布后源码修复与原生截图](Docs/Evidence/MacWindow82/Integrated/README.md)记录了 Build 82 的检查器和画布改进。
+以上 Build 79 的公开下载保持原样。
+
 下图来自 [Build 79 的原生界面测试](https://github.com/airanluo-dot/Axiom/actions/runs/53010824772/job/164139939035)。
 学生示例保存重开和 Finder 双击都已通过。在测试机的 1024 × 768 屏幕上，
 统计检查器底边超出可用区域 3 点，统计设置的后续步骤未完成。

@@ -1,0 +1,31 @@
+{
+  "originalSHA256": "74f78d41487fa552f2eef9ca97489e2225a5e08dfe1fb864f2066c4e0dd234d6",
+  "originalSize": 33901259,
+  "originalID": 18360293670,
+  "selectionRun": 53042354826,
+  "selectionArtifact": 18361217607,
+  "selectionSHA256": "1b87b0d870531c3e8443cec24541e853954f1de311a5de59bba12d1355c28089",
+  "sourceSubsetSHA256": "634845f539f506ac494c0b07c7a8b045c2fb1f4e8a8c05e1677d690da74dac02",
+  "verifiedOriginalMembers": 145,
+  "originalPackets": [
+    {
+      "kind": "student",
+      "key": "attachmentLedger",
+      "sha256": "ab47e3559d69c829fdf3e22541317c0a29fdbe1cbcdc33a5ac1adabd9fa1b3e0",
+      "members": 55
+    },
+    {
+      "kind": "student",
+      "key": "statisticalAttachmentLedger",
+      "sha256": "deb0c5fcfcbbbbb4443df9889997ac37020ef42033830108b6eda617b49b67a6",
+      "members": 59
+    },
+    {
+      "kind": "finder",
+      "key": "attachmentLedger",
+      "sha256": "73dffee0915c57d95d3971f6e66f52b85fadfe6a256ca82ecf609d3872d3445b",
+      "members": 15
+    }
+  ],
+  "scope": "The read-only GitHub task used the original archive digest and verified all three actual XCTest attachment packets. The local check independently verified selected bytes, not the unselected original data."
+}
