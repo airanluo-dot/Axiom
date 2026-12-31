@@ -385,6 +385,29 @@ private final class ComponentPlanner {
         }
         return shape
     }
+    /// Infer a nested list control by the same axis-by-axis zip used at runtime.
+    /// Both value shapes are inspected, but no value branch or condition runs.
+    /// A leaf needs compatible result shapes; opaque ranks stay opaque.
+    func nestedConditionalShape(_ condition: ControlShape, branches: [ControlShape], depth: Int = 0) throws -> ControlShape {
+        try Task.checkCancellation()
+        guard depth <= engine.options.maximumRecursionDepth else { return .unknown }
+        staticSteps += 1
+        guard staticSteps <= min(engine.options.maximumSteps, 1_000_000) else {
+            throw MathError.resourceLimit("Structural component preparation exhausted its step budget")
+        }
+        if let children = condition.children {
+            return .list(try children.indices.map { index in
+                let selected = branches.map { branch -> ControlShape in
+                    guard let values = branch.children else { return branch }
+                    guard values.count == children.count else { return .unknown }
+                    return values[index]
+                }
+                return try nestedConditionalShape(children[index], branches: selected, depth: depth + 1)
+            })
+        }
+        guard case .atom = condition else { return .unknown }
+        return retainingEmptyGuards(mergedShape(branches))
+    }
     func syntacticTruth(_ expression: MathExpression, environment: ShapeEnvironment) -> Bool? {
         if case .symbol(let raw) = expression {
             let name = MathEngine.canonicalIdentifier(raw)
@@ -441,15 +464,25 @@ private final class ComponentPlanner {
             }
         case .piecewise(let branches, let otherwise):
             var shapes: [ControlShape] = []
-            for branch in branches {
+            for (index, branch) in branches.enumerated() {
                 if let known = syntacticTruth(branch.condition, environment: environment) {
                     if !known { continue }
                     let selected = try infer(branch.value)
                     return shapes.isEmpty ? selected : retainingEmptyGuards(mergedShape(shapes + [selected]))
                 }
-                // Nested list conditions need their own zipped shape proof;
-                // retain the runtime limit when that structure is not proven.
-                if try infer(branch.condition).children != nil { return .unknown }
+                let condition = try infer(branch.condition)
+                if let children = condition.children {
+                    let selected: ControlShape
+                    if children.isEmpty { selected = .list([]) }
+                    else {
+                        let remaining = Array(branches.dropFirst(index + 1))
+                        let fallback = remaining.isEmpty ? otherwise : .piecewise(remaining, otherwise: otherwise)
+                        var alternatives = [try infer(branch.value)]
+                        if let fallback { alternatives.append(try infer(fallback)) }
+                        selected = try nestedConditionalShape(condition, branches: alternatives)
+                    }
+                    return shapes.isEmpty ? selected : retainingEmptyGuards(mergedShape(shapes + [selected]))
+                }
                 shapes.append(try infer(branch.value))
             }
             if let otherwise { shapes.append(try infer(otherwise)) }
@@ -463,7 +496,11 @@ private final class ComponentPlanner {
                     if known { return try infer(inputs[1]) }
                     return inputs.count == 3 ? try infer(inputs[2]) : .unknown
                 }
-                if try infer(inputs[0]).children != nil { return .unknown }
+                let condition = try infer(inputs[0])
+                if let children = condition.children {
+                    if children.isEmpty { return .list([]) }
+                    return try nestedConditionalShape(condition, branches: inputs.dropFirst().map { try infer($0) })
+                }
                 return try retainingEmptyGuards(mergedShape(inputs.dropFirst().map { try infer($0) }))
             }
             if name == "onDomain" { return inputs.count == 2 ? try retainingEmptyGuards(infer(inputs[1])) : .unknown }

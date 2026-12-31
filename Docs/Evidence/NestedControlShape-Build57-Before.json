@@ -1,0 +1,707 @@
+{
+  "schemaVersion": 1,
+  "startedAt": "2026-12-31T03:45:19.870570+00:00",
+  "sourceCommit": "fd2805d2b010f13cc7d7849fccb18acd0f93b6fc",
+  "sourceFingerprint": "c806d827dfb91e7849842513a2bff82763a94a1c73ba25bb96d42bdeb54936a7",
+  "worktreeChanges": [
+    "M Sources/AxiomMath/ComponentPlanner.swift",
+    " M script/test_conditional_component_shapes.py",
+    "?? Docs/ValidationCases/NestedControlShapes.json",
+    "?? Tests/AxiomMathTests/NestedConditionalComponentShapeTests.swift",
+    "?? script/test_nested_control_shapes.py"
+  ],
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "baselineOnly": true,
+  "fixtureSHA256": "54f48b03149e58bc51b518044a9077b6f84d5c10ae16b1b98473309a93926640",
+  "binaryDirectory": "/workspace/scratch/043efd7648fb/evidence-list-shape-build57-baseline",
+  "binarySHA256": {
+    "axiom": "fc5ff11d08d777cbc76882d6c5185cfe68f1d8710275b61fc029601c915ab9be",
+    "axiom-mcp": "d8518da44ddb9d5657020eb0e2c787776256942e7d0fcfdd1615fa9cc8c586a4"
+  },
+  "transcripts": {
+    "cli": {
+      "command": [
+        "/workspace/scratch/043efd7648fb/evidence-list-shape-build57-baseline/axiom",
+        "serve"
+      ],
+      "stdin": "{\"operation\": \"version\", \"arguments\": {}}\n{\"operation\": \"plot2d\", \"arguments\": {\"expression\": \"if([true],if([x<0],[[x,2*x]],[[3*x,4*x]]),missing)\", \"xMin\": -1, \"xMax\": 1, \"yMin\": -20, \"yMax\": 20, \"samples\": 16}}\n{\"operation\": \"plot2d\", \"arguments\": {\"expression\": \"if([true],{[x<0]:[[x,2*x]],[[3*x,4*x]]},missing)\", \"xMin\": -1, \"xMax\": 1, \"yMin\": -20, \"yMax\": 20, \"samples\": 16}}\n{\"operation\": \"plot2d\", \"arguments\": {\"expression\": \"if([x<0,x>=0],if([x<0,x>=0],[[x,2*x],[3*x,4*x]],[[5*x,6*x],[7*x,8*x]]),[[9*x,10*x],[11*x,12*x]])\", \"xMin\": -1, \"xMax\": 1, \"yMin\": -20, \"yMax\": 20, \"samples\": 16}}\n{\"operation\": \"plot2d\", \"arguments\": {\"expression\": \"if([true],pair(x),missing)\", \"xMin\": -1, \"xMax\": 1, \"yMin\": -20, \"yMax\": 20, \"samples\": 16, \"functions\": [{\"name\": \"pair\", \"parameters\": [\"t\"], \"expression\": \"if([t<0],[[t,2*t]],[[3*t,4*t]])\"}]}}\n{\"operation\": \"plot2d\", \"arguments\": {\"expression\": \"if([true],pair(x<0,x),missing)\", \"xMin\": -1, \"xMax\": 1, \"yMin\": -20, \"yMax\": 20, \"samples\": 16, \"functions\": [{\"name\": \"pair\", \"parameters\": [\"true\", \"t\"], \"expression\": \"if([true],[[t,2*t]],[[3*t,4*t]])\"}]}}\n{\"operation\": \"plot2d\", \"arguments\": {\"expression\": \"if([true],[if([],missing,1/0)],missing)\", \"xMin\": -1, \"xMax\": 1, \"yMin\": -20, \"yMax\": 20, \"samples\": 16}}\n",
+      "startedAt": "2026-12-31T03:45:20.076166+00:00",
+      "exitCode": 0,
+      "stdout": "{\"ok\":true,\"result\":{\"build\":57,\"major\":0,\"minor\":1,\"patch\":0,\"prerelease\":[\"beta\",\"1\"],\"product\":\"Axiom\"}}\n{\"error\":{\"code\":\"operation_error\",\"message\":\"This operation returned an unplanned list shape. Bind that result to a document list or use a structurally known expression\"},\"ok\":false}\n{\"error\":{\"code\":\"operation_error\",\"message\":\"This operation returned an unplanned list shape. Bind that result to a document list or use a structurally known expression\"},\"ok\":false}\n{\"error\":{\"code\":\"operation_error\",\"message\":\"This operation returned an unplanned list shape. Bind that result to a document list or use a structurally known expression\"},\"ok\":false}\n{\"error\":{\"code\":\"operation_error\",\"message\":\"This operation returned an unplanned list shape. Bind that result to a document list or use a structurally known expression\"},\"ok\":false}\n{\"error\":{\"code\":\"operation_error\",\"message\":\"This operation returned an unplanned list shape. Bind that result to a document list or use a structurally known expression\"},\"ok\":false}\n{\"error\":{\"code\":\"operation_error\",\"message\":\"This operation returned an unplanned list shape. Bind that result to a document list or use a structurally known expression\"},\"ok\":false}\n",
+      "stderr": "",
+      "finishedAt": "2026-12-31T03:45:20.140314+00:00",
+      "elapsedMilliseconds": 64.149122001254
+    },
+    "mcp": {
+      "command": [
+        "/workspace/scratch/043efd7648fb/evidence-list-shape-build57-baseline/axiom-mcp"
+      ],
+      "stdin": "{\"jsonrpc\": \"2.0\", \"id\": \"initialize\", \"method\": \"initialize\", \"params\": {\"protocolVersion\": \"2025-11-25\", \"capabilities\": {}, \"clientInfo\": {\"name\": \"axiom-list-shape-reference\", \"version\": \"1\"}}}\n{\"jsonrpc\": \"2.0\", \"method\": \"notifications/initialized\"}\n{\"jsonrpc\": \"2.0\", \"id\": \"version\", \"method\": \"tools/call\", \"params\": {\"name\": \"version\", \"arguments\": {}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"nested-list-if\", \"method\": \"tools/call\", \"params\": {\"name\": \"plot2d\", \"arguments\": {\"expression\": \"if([true],if([x<0],[[x,2*x]],[[3*x,4*x]]),missing)\", \"xMin\": -1, \"xMax\": 1, \"yMin\": -20, \"yMax\": 20, \"samples\": 16}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"nested-list-piecewise\", \"method\": \"tools/call\", \"params\": {\"name\": \"plot2d\", \"arguments\": {\"expression\": \"if([true],{[x<0]:[[x,2*x]],[[3*x,4*x]]},missing)\", \"xMin\": -1, \"xMax\": 1, \"yMin\": -20, \"yMax\": 20, \"samples\": 16}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"nested-list-varying-outer\", \"method\": \"tools/call\", \"params\": {\"name\": \"plot2d\", \"arguments\": {\"expression\": \"if([x<0,x>=0],if([x<0,x>=0],[[x,2*x],[3*x,4*x]],[[5*x,6*x],[7*x,8*x]]),[[9*x,10*x],[11*x,12*x]])\", \"xMin\": -1, \"xMax\": 1, \"yMin\": -20, \"yMax\": 20, \"samples\": 16}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"nested-list-user-function\", \"method\": \"tools/call\", \"params\": {\"name\": \"plot2d\", \"arguments\": {\"expression\": \"if([true],pair(x),missing)\", \"xMin\": -1, \"xMax\": 1, \"yMin\": -20, \"yMax\": 20, \"samples\": 16, \"functions\": [{\"name\": \"pair\", \"parameters\": [\"t\"], \"expression\": \"if([t<0],[[t,2*t]],[[3*t,4*t]])\"}]}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"nested-list-boolean-parameter\", \"method\": \"tools/call\", \"params\": {\"name\": \"plot2d\", \"arguments\": {\"expression\": \"if([true],pair(x<0,x),missing)\", \"xMin\": -1, \"xMax\": 1, \"yMin\": -20, \"yMax\": 20, \"samples\": 16, \"functions\": [{\"name\": \"pair\", \"parameters\": [\"true\", \"t\"], \"expression\": \"if([true],[[t,2*t]],[[3*t,4*t]])\"}]}}}\n{\"jsonrpc\": \"2.0\", \"id\": \"nested-empty-control\", \"method\": \"tools/call\", \"params\": {\"name\": \"plot2d\", \"arguments\": {\"expression\": \"if([true],[if([],missing,1/0)],missing)\", \"xMin\": -1, \"xMax\": 1, \"yMin\": -20, \"yMax\": 20, \"samples\": 16}}}\n",
+      "startedAt": "2026-12-31T03:45:20.140473+00:00",
+      "exitCode": 0,
+      "stdout": "{\"id\":\"initialize\",\"jsonrpc\":\"2.0\",\"result\":{\"capabilities\":{\"tools\":{\"listChanged\":false}},\"instructions\":\"Offline math and editable documents through Axiom's shared engine. Inspect convergence, residuals, domains and diagnostics. Rendered images are not editable documents. Existing file saves require revision preconditions. Recognition results require review before calculation.\",\"protocolVersion\":\"2025-11-25\",\"serverInfo\":{\"name\":\"axiom-mcp\",\"title\":\"Axiom\",\"version\":\"0.1.0-beta.1\"}}}\n{\"id\":\"version\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"build\\\":57,\\\"major\\\":0,\\\"minor\\\":1,\\\"patch\\\":0,\\\"prerelease\\\":[\\\"beta\\\",\\\"1\\\"],\\\"product\\\":\\\"Axiom\\\"}\",\"type\":\"text\"}],\"isError\":false,\"structuredContent\":{\"build\":57,\"major\":0,\"minor\":1,\"patch\":0,\"prerelease\":[\"beta\",\"1\"],\"product\":\"Axiom\"}}}\n{\"id\":\"nested-empty-control\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"operation_error\\\",\\\"message\\\":\\\"This operation returned an unplanned list shape. Bind that result to a document list or use a structurally known expression\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"operation_error\",\"message\":\"This operation returned an unplanned list shape. Bind that result to a document list or use a structurally known expression\"}}}}\n{\"id\":\"nested-list-varying-outer\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"operation_error\\\",\\\"message\\\":\\\"This operation returned an unplanned list shape. Bind that result to a document list or use a structurally known expression\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"operation_error\",\"message\":\"This operation returned an unplanned list shape. Bind that result to a document list or use a structurally known expression\"}}}}\n{\"id\":\"nested-list-user-function\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"operation_error\\\",\\\"message\\\":\\\"This operation returned an unplanned list shape. Bind that result to a document list or use a structurally known expression\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"operation_error\",\"message\":\"This operation returned an unplanned list shape. Bind that result to a document list or use a structurally known expression\"}}}}\n{\"id\":\"nested-list-if\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"operation_error\\\",\\\"message\\\":\\\"This operation returned an unplanned list shape. Bind that result to a document list or use a structurally known expression\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"operation_error\",\"message\":\"This operation returned an unplanned list shape. Bind that result to a document list or use a structurally known expression\"}}}}\n{\"id\":\"nested-list-boolean-parameter\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"operation_error\\\",\\\"message\\\":\\\"This operation returned an unplanned list shape. Bind that result to a document list or use a structurally known expression\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"operation_error\",\"message\":\"This operation returned an unplanned list shape. Bind that result to a document list or use a structurally known expression\"}}}}\n{\"id\":\"nested-list-piecewise\",\"jsonrpc\":\"2.0\",\"result\":{\"content\":[{\"text\":\"{\\\"code\\\":\\\"operation_error\\\",\\\"message\\\":\\\"This operation returned an unplanned list shape. Bind that result to a document list or use a structurally known expression\\\"}\",\"type\":\"text\"}],\"isError\":true,\"structuredContent\":{\"error\":{\"code\":\"operation_error\",\"message\":\"This operation returned an unplanned list shape. Bind that result to a document list or use a structurally known expression\"}}}}\n",
+      "stderr": "",
+      "finishedAt": "2026-12-31T03:45:20.176780+00:00",
+      "elapsedMilliseconds": 36.37203799735289
+    }
+  },
+  "results": [
+    {
+      "id": "nested-list-if",
+      "request": {
+        "operation": "plot2d",
+        "arguments": {
+          "expression": "if([true],if([x<0],[[x,2*x]],[[3*x,4*x]]),missing)",
+          "xMin": -1,
+          "xMax": 1,
+          "yMin": -20,
+          "yMax": 20,
+          "samples": 16
+        }
+      },
+      "expected": {
+        "paths": [
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "members": [
+          {
+            "path": [
+              1,
+              1
+            ],
+            "negativeSlope": 1,
+            "nonnegativeSlope": 3
+          },
+          {
+            "path": [
+              1,
+              2
+            ],
+            "negativeSlope": 2,
+            "nonnegativeSlope": 4
+          }
+        ]
+      },
+      "analyticReference": "Each condition controls one list axis. Its selected value is zipped at that axis, preserving the same remaining two scalar leaves. Nested controls are applied in source order, without treating their conditions as sampled shape information. Expected one-based paths and integer line slopes are derived algebraically here; no expected value is sent to Axiom. The verifier checks every actual coordinate using exact Fraction multiplication and one binary64 rounding.",
+      "cli": {
+        "error": {
+          "code": "operation_error",
+          "message": "This operation returned an unplanned list shape. Bind that result to a document list or use a structurally known expression"
+        },
+        "ok": false
+      },
+      "mcp": {
+        "id": "nested-list-if",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"code\":\"operation_error\",\"message\":\"This operation returned an unplanned list shape. Bind that result to a document list or use a structurally known expression\"}",
+              "type": "text"
+            }
+          ],
+          "isError": true,
+          "structuredContent": {
+            "error": {
+              "code": "operation_error",
+              "message": "This operation returned an unplanned list shape. Bind that result to a document list or use a structurally known expression"
+            }
+          }
+        }
+      },
+      "cliPassed": false,
+      "mcpPassed": false,
+      "cliIssues": [
+        "Unexpected product error: {'code': 'operation_error', 'message': 'This operation returned an unplanned list shape. Bind that result to a document list or use a structurally known expression'}"
+      ],
+      "mcpIssues": [
+        "Unexpected product error: {'code': 'operation_error', 'message': 'This operation returned an unplanned list shape. Bind that result to a document list or use a structurally known expression'}"
+      ]
+    },
+    {
+      "id": "nested-list-piecewise",
+      "request": {
+        "operation": "plot2d",
+        "arguments": {
+          "expression": "if([true],{[x<0]:[[x,2*x]],[[3*x,4*x]]},missing)",
+          "xMin": -1,
+          "xMax": 1,
+          "yMin": -20,
+          "yMax": 20,
+          "samples": 16
+        }
+      },
+      "expected": {
+        "paths": [
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "members": [
+          {
+            "path": [
+              1,
+              1
+            ],
+            "negativeSlope": 1,
+            "nonnegativeSlope": 3
+          },
+          {
+            "path": [
+              1,
+              2
+            ],
+            "negativeSlope": 2,
+            "nonnegativeSlope": 4
+          }
+        ]
+      },
+      "analyticReference": "Each condition controls one list axis. Its selected value is zipped at that axis, preserving the same remaining two scalar leaves. Nested controls are applied in source order, without treating their conditions as sampled shape information. Expected one-based paths and integer line slopes are derived algebraically here; no expected value is sent to Axiom. The verifier checks every actual coordinate using exact Fraction multiplication and one binary64 rounding.",
+      "cli": {
+        "error": {
+          "code": "operation_error",
+          "message": "This operation returned an unplanned list shape. Bind that result to a document list or use a structurally known expression"
+        },
+        "ok": false
+      },
+      "mcp": {
+        "id": "nested-list-piecewise",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"code\":\"operation_error\",\"message\":\"This operation returned an unplanned list shape. Bind that result to a document list or use a structurally known expression\"}",
+              "type": "text"
+            }
+          ],
+          "isError": true,
+          "structuredContent": {
+            "error": {
+              "code": "operation_error",
+              "message": "This operation returned an unplanned list shape. Bind that result to a document list or use a structurally known expression"
+            }
+          }
+        }
+      },
+      "cliPassed": false,
+      "mcpPassed": false,
+      "cliIssues": [
+        "Unexpected product error: {'code': 'operation_error', 'message': 'This operation returned an unplanned list shape. Bind that result to a document list or use a structurally known expression'}"
+      ],
+      "mcpIssues": [
+        "Unexpected product error: {'code': 'operation_error', 'message': 'This operation returned an unplanned list shape. Bind that result to a document list or use a structurally known expression'}"
+      ]
+    },
+    {
+      "id": "nested-list-varying-outer",
+      "request": {
+        "operation": "plot2d",
+        "arguments": {
+          "expression": "if([x<0,x>=0],if([x<0,x>=0],[[x,2*x],[3*x,4*x]],[[5*x,6*x],[7*x,8*x]]),[[9*x,10*x],[11*x,12*x]])",
+          "xMin": -1,
+          "xMax": 1,
+          "yMin": -20,
+          "yMax": 20,
+          "samples": 16
+        }
+      },
+      "expected": {
+        "paths": [
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            2,
+            2
+          ]
+        ],
+        "members": [
+          {
+            "path": [
+              1,
+              1
+            ],
+            "negativeSlope": 1,
+            "nonnegativeSlope": 9
+          },
+          {
+            "path": [
+              1,
+              2
+            ],
+            "negativeSlope": 2,
+            "nonnegativeSlope": 10
+          },
+          {
+            "path": [
+              2,
+              1
+            ],
+            "negativeSlope": 11,
+            "nonnegativeSlope": 3
+          },
+          {
+            "path": [
+              2,
+              2
+            ],
+            "negativeSlope": 12,
+            "nonnegativeSlope": 4
+          }
+        ]
+      },
+      "analyticReference": "Each condition controls one list axis. Its selected value is zipped at that axis, preserving the same remaining two scalar leaves. Nested controls are applied in source order, without treating their conditions as sampled shape information. Expected one-based paths and integer line slopes are derived algebraically here; no expected value is sent to Axiom. The verifier checks every actual coordinate using exact Fraction multiplication and one binary64 rounding.",
+      "cli": {
+        "error": {
+          "code": "operation_error",
+          "message": "This operation returned an unplanned list shape. Bind that result to a document list or use a structurally known expression"
+        },
+        "ok": false
+      },
+      "mcp": {
+        "id": "nested-list-varying-outer",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"code\":\"operation_error\",\"message\":\"This operation returned an unplanned list shape. Bind that result to a document list or use a structurally known expression\"}",
+              "type": "text"
+            }
+          ],
+          "isError": true,
+          "structuredContent": {
+            "error": {
+              "code": "operation_error",
+              "message": "This operation returned an unplanned list shape. Bind that result to a document list or use a structurally known expression"
+            }
+          }
+        }
+      },
+      "cliPassed": false,
+      "mcpPassed": false,
+      "cliIssues": [
+        "Unexpected product error: {'code': 'operation_error', 'message': 'This operation returned an unplanned list shape. Bind that result to a document list or use a structurally known expression'}"
+      ],
+      "mcpIssues": [
+        "Unexpected product error: {'code': 'operation_error', 'message': 'This operation returned an unplanned list shape. Bind that result to a document list or use a structurally known expression'}"
+      ]
+    },
+    {
+      "id": "nested-list-user-function",
+      "request": {
+        "operation": "plot2d",
+        "arguments": {
+          "expression": "if([true],pair(x),missing)",
+          "xMin": -1,
+          "xMax": 1,
+          "yMin": -20,
+          "yMax": 20,
+          "samples": 16,
+          "functions": [
+            {
+              "name": "pair",
+              "parameters": [
+                "t"
+              ],
+              "expression": "if([t<0],[[t,2*t]],[[3*t,4*t]])"
+            }
+          ]
+        }
+      },
+      "expected": {
+        "paths": [
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "members": [
+          {
+            "path": [
+              1,
+              1
+            ],
+            "negativeSlope": 1,
+            "nonnegativeSlope": 3
+          },
+          {
+            "path": [
+              1,
+              2
+            ],
+            "negativeSlope": 2,
+            "nonnegativeSlope": 4
+          }
+        ]
+      },
+      "analyticReference": "Each condition controls one list axis. Its selected value is zipped at that axis, preserving the same remaining two scalar leaves. Nested controls are applied in source order, without treating their conditions as sampled shape information. Expected one-based paths and integer line slopes are derived algebraically here; no expected value is sent to Axiom. The verifier checks every actual coordinate using exact Fraction multiplication and one binary64 rounding.",
+      "cli": {
+        "error": {
+          "code": "operation_error",
+          "message": "This operation returned an unplanned list shape. Bind that result to a document list or use a structurally known expression"
+        },
+        "ok": false
+      },
+      "mcp": {
+        "id": "nested-list-user-function",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"code\":\"operation_error\",\"message\":\"This operation returned an unplanned list shape. Bind that result to a document list or use a structurally known expression\"}",
+              "type": "text"
+            }
+          ],
+          "isError": true,
+          "structuredContent": {
+            "error": {
+              "code": "operation_error",
+              "message": "This operation returned an unplanned list shape. Bind that result to a document list or use a structurally known expression"
+            }
+          }
+        }
+      },
+      "cliPassed": false,
+      "mcpPassed": false,
+      "cliIssues": [
+        "Unexpected product error: {'code': 'operation_error', 'message': 'This operation returned an unplanned list shape. Bind that result to a document list or use a structurally known expression'}"
+      ],
+      "mcpIssues": [
+        "Unexpected product error: {'code': 'operation_error', 'message': 'This operation returned an unplanned list shape. Bind that result to a document list or use a structurally known expression'}"
+      ]
+    },
+    {
+      "id": "nested-list-boolean-parameter",
+      "request": {
+        "operation": "plot2d",
+        "arguments": {
+          "expression": "if([true],pair(x<0,x),missing)",
+          "xMin": -1,
+          "xMax": 1,
+          "yMin": -20,
+          "yMax": 20,
+          "samples": 16,
+          "functions": [
+            {
+              "name": "pair",
+              "parameters": [
+                "true",
+                "t"
+              ],
+              "expression": "if([true],[[t,2*t]],[[3*t,4*t]])"
+            }
+          ]
+        }
+      },
+      "expected": {
+        "paths": [
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "members": [
+          {
+            "path": [
+              1,
+              1
+            ],
+            "negativeSlope": 1,
+            "nonnegativeSlope": 3
+          },
+          {
+            "path": [
+              1,
+              2
+            ],
+            "negativeSlope": 2,
+            "nonnegativeSlope": 4
+          }
+        ]
+      },
+      "analyticReference": "Each condition controls one list axis. Its selected value is zipped at that axis, preserving the same remaining two scalar leaves. Nested controls are applied in source order, without treating their conditions as sampled shape information. Expected one-based paths and integer line slopes are derived algebraically here; no expected value is sent to Axiom. The verifier checks every actual coordinate using exact Fraction multiplication and one binary64 rounding.",
+      "cli": {
+        "error": {
+          "code": "operation_error",
+          "message": "This operation returned an unplanned list shape. Bind that result to a document list or use a structurally known expression"
+        },
+        "ok": false
+      },
+      "mcp": {
+        "id": "nested-list-boolean-parameter",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"code\":\"operation_error\",\"message\":\"This operation returned an unplanned list shape. Bind that result to a document list or use a structurally known expression\"}",
+              "type": "text"
+            }
+          ],
+          "isError": true,
+          "structuredContent": {
+            "error": {
+              "code": "operation_error",
+              "message": "This operation returned an unplanned list shape. Bind that result to a document list or use a structurally known expression"
+            }
+          }
+        }
+      },
+      "cliPassed": false,
+      "mcpPassed": false,
+      "cliIssues": [
+        "Unexpected product error: {'code': 'operation_error', 'message': 'This operation returned an unplanned list shape. Bind that result to a document list or use a structurally known expression'}"
+      ],
+      "mcpIssues": [
+        "Unexpected product error: {'code': 'operation_error', 'message': 'This operation returned an unplanned list shape. Bind that result to a document list or use a structurally known expression'}"
+      ]
+    },
+    {
+      "id": "nested-empty-control",
+      "request": {
+        "operation": "plot2d",
+        "arguments": {
+          "expression": "if([true],[if([],missing,1/0)],missing)",
+          "xMin": -1,
+          "xMax": 1,
+          "yMin": -20,
+          "yMax": 20,
+          "samples": 16
+        }
+      },
+      "expected": {
+        "paths": [],
+        "members": []
+      },
+      "analyticReference": "The inner literal empty control has no demanded positions, so neither its missing-symbol branch nor its division-by-zero branch is evaluated. The outer literal true control selects that empty list. There are no scalar result paths and no sampling evaluations.",
+      "cli": {
+        "error": {
+          "code": "operation_error",
+          "message": "This operation returned an unplanned list shape. Bind that result to a document list or use a structurally known expression"
+        },
+        "ok": false
+      },
+      "mcp": {
+        "id": "nested-empty-control",
+        "jsonrpc": "2.0",
+        "result": {
+          "content": [
+            {
+              "text": "{\"code\":\"operation_error\",\"message\":\"This operation returned an unplanned list shape. Bind that result to a document list or use a structurally known expression\"}",
+              "type": "text"
+            }
+          ],
+          "isError": true,
+          "structuredContent": {
+            "error": {
+              "code": "operation_error",
+              "message": "This operation returned an unplanned list shape. Bind that result to a document list or use a structurally known expression"
+            }
+          }
+        }
+      },
+      "cliPassed": false,
+      "mcpPassed": false,
+      "cliIssues": [
+        "Unexpected product error: {'code': 'operation_error', 'message': 'This operation returned an unplanned list shape. Bind that result to a document list or use a structurally known expression'}"
+      ],
+      "mcpIssues": [
+        "Unexpected product error: {'code': 'operation_error', 'message': 'This operation returned an unplanned list shape. Bind that result to a document list or use a structurally known expression'}"
+      ]
+    }
+  ],
+  "verificationIssues": [],
+  "scope": "Fixed source-derived component paths and independent binary64 line coordinates; not full plotting, native UI or release acceptance.",
+  "caseCount": 6,
+  "adjacentResourceSHA256": {
+    "Axiom_AxiomDocument.resources/function-plugin.schema.json": "a72a2b298e8de0329c8be5a479232ad7c3ddf2e5e159c4a00813c6562c0d9b32",
+    "Axiom_AxiomDocument.resources/geometry.schema.json": "c2cf45e02d93dfedb2e75f195f3920d266a1c790f08ca8fc411d00fa0d5f6637",
+    "Axiom_AxiomDocument.resources/plot-series.schema.json": "5040c8f84a85dd6364a9231196b16bd4b7f4ae5d0926d39718cf5d80e0d3da0e",
+    "Axiom_AxiomDocument.resources/strokes.schema.json": "cea241c32454bcd975734b93ce1d9ecf42466382c6016609e05a3e881e21183f",
+    "Axiom_AxiomDocument.resources/workspace.schema.json": "0d081bb1ff3485c8fb3bf0e1c4a66ea18067a9e0a24504a2c6e85f8112d7f73d",
+    "Axiom_AxiomVersion.resources/Version.json": "ad4952a8abb580aa908d79f3494c6dbf80a5147ef32b6fd21330b09edba8c528"
+  },
+  "binaryProvenance": {
+    "path": "/workspace/scratch/043efd7648fb/evidence-list-shape-build57-baseline/Manifest.json",
+    "sha256": "d87d6d99792fca90e1129b2dac806f357ec8d32f36f5eabe135a6b7ed9d9f1ff",
+    "contents": {
+      "branch": "codex/build58-20261231",
+      "buildDirectory": "/workspace/scratch/043efd7648fb/Axiom/.build/x86_64-unknown-linux-gnu/debug",
+      "purpose": "Preserve actual Build 57 helpers before the Build 58 rebuild for list/plot shape failure reproduction",
+      "helpers": [
+        {
+          "source": "/workspace/scratch/043efd7648fb/Axiom/.build/x86_64-unknown-linux-gnu/debug/axiom",
+          "copy": "/workspace/scratch/043efd7648fb/evidence-list-shape-build57-baseline/axiom",
+          "sha256": "fc5ff11d08d777cbc76882d6c5185cfe68f1d8710275b61fc029601c915ab9be"
+        },
+        {
+          "source": "/workspace/scratch/043efd7648fb/Axiom/.build/x86_64-unknown-linux-gnu/debug/axiom-mcp",
+          "copy": "/workspace/scratch/043efd7648fb/evidence-list-shape-build57-baseline/axiom-mcp",
+          "sha256": "d8518da44ddb9d5657020eb0e2c787776256942e7d0fcfdd1615fa9cc8c586a4"
+        }
+      ],
+      "resources": [
+        {
+          "path": "Axiom_AxiomDocument.resources/function-plugin.schema.json",
+          "sha256": "a72a2b298e8de0329c8be5a479232ad7c3ddf2e5e159c4a00813c6562c0d9b32",
+          "bytes": 1020
+        },
+        {
+          "path": "Axiom_AxiomDocument.resources/geometry.schema.json",
+          "sha256": "c2cf45e02d93dfedb2e75f195f3920d266a1c790f08ca8fc411d00fa0d5f6637",
+          "bytes": 41024
+        },
+        {
+          "path": "Axiom_AxiomDocument.resources/plot-series.schema.json",
+          "sha256": "5040c8f84a85dd6364a9231196b16bd4b7f4ae5d0926d39718cf5d80e0d3da0e",
+          "bytes": 30162
+        },
+        {
+          "path": "Axiom_AxiomDocument.resources/strokes.schema.json",
+          "sha256": "cea241c32454bcd975734b93ce1d9ecf42466382c6016609e05a3e881e21183f",
+          "bytes": 2380
+        },
+        {
+          "path": "Axiom_AxiomDocument.resources/workspace.schema.json",
+          "sha256": "0d081bb1ff3485c8fb3bf0e1c4a66ea18067a9e0a24504a2c6e85f8112d7f73d",
+          "bytes": 15660
+        },
+        {
+          "path": "Axiom_AxiomVersion.resources/Version.json",
+          "sha256": "ad4952a8abb580aa908d79f3494c6dbf80a5147ef32b6fd21330b09edba8c528",
+          "bytes": 125
+        },
+        {
+          "path": "axiom",
+          "sha256": "fc5ff11d08d777cbc76882d6c5185cfe68f1d8710275b61fc029601c915ab9be",
+          "bytes": 33396536
+        },
+        {
+          "path": "axiom-mcp",
+          "sha256": "d8518da44ddb9d5657020eb0e2c787776256942e7d0fcfdd1615fa9cc8c586a4",
+          "bytes": 33377320
+        },
+        {
+          "path": "native-libraries/cmake/symengine/SymEngineConfig.cmake",
+          "sha256": "11f8bc4f957c771df3d37e857a711e317d4c473f6ecd2afb17d85d2364cf8b78",
+          "bytes": 5285
+        },
+        {
+          "path": "native-libraries/cmake/symengine/SymEngineConfigVersion.cmake",
+          "sha256": "f137eab0393941e55571d48f6183936a61075a61241c47d6e71b61176f3be423",
+          "bytes": 1299
+        },
+        {
+          "path": "native-libraries/cmake/symengine/SymEngineTargets-release.cmake",
+          "sha256": "7ecb57c5209a9f96993b57937a7f0a882c0a6da1db70a270ac7277028c7501ce",
+          "bytes": 824
+        },
+        {
+          "path": "native-libraries/cmake/symengine/SymEngineTargets.cmake",
+          "sha256": "c75ff8cff1a3ea9d9f61c3fca76fdc3871d5dac5550ed4cee5d319d8819c1ea3",
+          "bytes": 4183
+        },
+        {
+          "path": "native-libraries/libgmp.la",
+          "sha256": "e25f9d8f0c99953c0eb2cc4d5b7d5b50a8aba57e0282287868ed5c622364f509",
+          "bytes": 1002
+        },
+        {
+          "path": "native-libraries/libgmp.so.10.5.0",
+          "sha256": "bf634b87ddf000f7b58e0a7c75092415b804bde0ca7437a08d3e8fbcf7fe3523",
+          "bytes": 549336
+        },
+        {
+          "path": "native-libraries/libmpfr.la",
+          "sha256": "41bad0f72d19763da1d3fa2ca8b472a69c1055b0989336061e7c1b8e413ac88d",
+          "bytes": 1084
+        },
+        {
+          "path": "native-libraries/libmpfr.so.6.2.2",
+          "sha256": "d5eb17f39149ae5c6b96b8f8fb2477bc9aa6c420997610438af38b9793f43983",
+          "bytes": 811552
+        },
+        {
+          "path": "native-libraries/libsymengine.a",
+          "sha256": "3ea291f050845f5b8b234c50a39faca2dabcddfbef2beb9a1583656a1e529bcf",
+          "bytes": 17208026
+        },
+        {
+          "path": "native-libraries/pkgconfig/gmp.pc",
+          "sha256": "b5e0f4a3ef41783de04bcb924407593738a1296b48597e3b87539dd3130940cd",
+          "bytes": 291
+        },
+        {
+          "path": "native-libraries/pkgconfig/mpfr.pc",
+          "sha256": "32422f26df60044c1814adb54c92542e1a516ad050f4834c0e75f423436a4aaf",
+          "bytes": 318
+        }
+      ],
+      "checkoutCommitAtCapture": "0bdc5031bf2eb39229db5287787c9fa63bb0d1fb",
+      "reportedBinaryBuild": "Build 57; preserved before the parent agent began its Build 58 Swift rebuild",
+      "observedVersionCommand": {
+        "argv": [
+          "/workspace/scratch/043efd7648fb/evidence-list-shape-build57-baseline/axiom",
+          "version"
+        ],
+        "exitCode": 0,
+        "stdout": "{\"build\":\"57\",\"displayName\":\"Axiom 0.1.0 Beta 1\",\"version\":\"0.1.0-beta.1\"}\n",
+        "stderr": ""
+      }
+    }
+  },
+  "executableVersion": {
+    "build": 57,
+    "major": 0,
+    "minor": 1,
+    "patch": 0,
+    "prerelease": [
+      "beta",
+      "1"
+    ],
+    "product": "Axiom"
+  },
+  "sourceFingerprintAfter": "c806d827dfb91e7849842513a2bff82763a94a1c73ba25bb96d42bdeb54936a7",
+  "binarySHA256After": {
+    "axiom": "fc5ff11d08d777cbc76882d6c5185cfe68f1d8710275b61fc029601c915ab9be",
+    "axiom-mcp": "d8518da44ddb9d5657020eb0e2c787776256942e7d0fcfdd1615fa9cc8c586a4"
+  },
+  "failedCases": [
+    "nested-list-if",
+    "nested-list-piecewise",
+    "nested-list-varying-outer",
+    "nested-list-user-function",
+    "nested-list-boolean-parameter",
+    "nested-empty-control"
+  ],
+  "passed": false,
+  "finishedAt": "2026-12-31T03:45:20.269532+00:00"
+}

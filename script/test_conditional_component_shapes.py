@@ -75,28 +75,33 @@ def check(case, output, error):
     return issues
 
 
-def main():
+def main(fixture_path=FIXTURE, default_output=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--binary-dir', type=Path, default=ROOT / '.build/debug')
-    parser.add_argument('--output', type=Path, default=ROOT / 'artifacts/list-control-shape/ReferenceResults.json')
+    parser.add_argument('--output', type=Path, default=default_output or ROOT / 'artifacts/list-control-shape/ReferenceResults.json')
     parser.add_argument('--baseline', action='store_true')
+    parser.add_argument('--binary-provenance', type=Path)
     args = parser.parse_args()
     binaries, output = args.binary_dir.resolve(), args.output.resolve()
     receipt = {'schemaVersion': 1, 'startedAt': datetime.now(timezone.utc).isoformat(),
                'sourceCommit': git_metadata('rev-parse', 'HEAD'), 'sourceFingerprint': source_fingerprint(),
                'worktreeChanges': git_metadata('status', '--porcelain').splitlines(),
                'platform': platform.platform(), 'baselineOnly': args.baseline,
-               'fixtureSHA256': digest(FIXTURE), 'binaryDirectory': str(binaries),
+               'fixtureSHA256': digest(fixture_path), 'binaryDirectory': str(binaries),
                'binarySHA256': {}, 'transcripts': {}, 'results': [], 'verificationIssues': [],
                'scope': 'Fixed source-derived component paths and independent binary64 line coordinates; not full plotting, native UI or release acceptance.'}
     try:
-        fixture = json.loads(FIXTURE.read_text())
+        fixture = json.loads(fixture_path.read_text())
         cases = fixture['cases']
         if fixture.get('schemaVersion') != 1 or not cases or len({case['id'] for case in cases}) != len(cases):
             raise ValueError('Invalid or duplicate fixed fixtures')
         receipt['caseCount'] = len(cases)
         receipt['binarySHA256'] = {name: digest(binaries / name) for name in ['axiom', 'axiom-mcp']}
         receipt['adjacentResourceSHA256'] = adjacent_resources(binaries)
+        if args.binary_provenance:
+            provenance = args.binary_provenance.resolve()
+            receipt['binaryProvenance'] = {'path': str(provenance), 'sha256': digest(provenance),
+                                           'contents': json.loads(provenance.read_text())}
         requests = [('version', {'operation': 'version', 'arguments': {}})] + [(case['id'], case['request']) for case in cases]
         receipt['transcripts']['cli'] = run([str(binaries / 'axiom'), 'serve'], ''.join(json.dumps(request) + '\n' for _, request in requests))
         messages = [{'jsonrpc': '2.0', 'id': 'initialize', 'method': 'initialize', 'params': {

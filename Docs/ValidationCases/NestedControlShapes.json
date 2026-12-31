@@ -1,0 +1,293 @@
+{
+  "schemaVersion": 1,
+  "scope": "Source-proven shapes under dynamically selected nested list conditions, using independent exact line references. No coordinates infer a shape.",
+  "cases": [
+    {
+      "id": "nested-list-if",
+      "request": {
+        "operation": "plot2d",
+        "arguments": {
+          "expression": "if([true],if([x<0],[[x,2*x]],[[3*x,4*x]]),missing)",
+          "xMin": -1,
+          "xMax": 1,
+          "yMin": -20,
+          "yMax": 20,
+          "samples": 16
+        }
+      },
+      "expected": {
+        "paths": [
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "members": [
+          {
+            "path": [
+              1,
+              1
+            ],
+            "negativeSlope": 1,
+            "nonnegativeSlope": 3
+          },
+          {
+            "path": [
+              1,
+              2
+            ],
+            "negativeSlope": 2,
+            "nonnegativeSlope": 4
+          }
+        ]
+      },
+      "analyticReference": "Each condition controls one list axis. Its selected value is zipped at that axis, preserving the same remaining two scalar leaves. Nested controls are applied in source order, without treating their conditions as sampled shape information. Expected one-based paths and integer line slopes are derived algebraically here; no expected value is sent to Axiom. The verifier checks every actual coordinate using exact Fraction multiplication and one binary64 rounding."
+    },
+    {
+      "id": "nested-list-piecewise",
+      "request": {
+        "operation": "plot2d",
+        "arguments": {
+          "expression": "if([true],{[x<0]:[[x,2*x]],[[3*x,4*x]]},missing)",
+          "xMin": -1,
+          "xMax": 1,
+          "yMin": -20,
+          "yMax": 20,
+          "samples": 16
+        }
+      },
+      "expected": {
+        "paths": [
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "members": [
+          {
+            "path": [
+              1,
+              1
+            ],
+            "negativeSlope": 1,
+            "nonnegativeSlope": 3
+          },
+          {
+            "path": [
+              1,
+              2
+            ],
+            "negativeSlope": 2,
+            "nonnegativeSlope": 4
+          }
+        ]
+      },
+      "analyticReference": "Each condition controls one list axis. Its selected value is zipped at that axis, preserving the same remaining two scalar leaves. Nested controls are applied in source order, without treating their conditions as sampled shape information. Expected one-based paths and integer line slopes are derived algebraically here; no expected value is sent to Axiom. The verifier checks every actual coordinate using exact Fraction multiplication and one binary64 rounding."
+    },
+    {
+      "id": "nested-list-varying-outer",
+      "request": {
+        "operation": "plot2d",
+        "arguments": {
+          "expression": "if([x<0,x>=0],if([x<0,x>=0],[[x,2*x],[3*x,4*x]],[[5*x,6*x],[7*x,8*x]]),[[9*x,10*x],[11*x,12*x]])",
+          "xMin": -1,
+          "xMax": 1,
+          "yMin": -20,
+          "yMax": 20,
+          "samples": 16
+        }
+      },
+      "expected": {
+        "paths": [
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            2,
+            2
+          ]
+        ],
+        "members": [
+          {
+            "path": [
+              1,
+              1
+            ],
+            "negativeSlope": 1,
+            "nonnegativeSlope": 9
+          },
+          {
+            "path": [
+              1,
+              2
+            ],
+            "negativeSlope": 2,
+            "nonnegativeSlope": 10
+          },
+          {
+            "path": [
+              2,
+              1
+            ],
+            "negativeSlope": 11,
+            "nonnegativeSlope": 3
+          },
+          {
+            "path": [
+              2,
+              2
+            ],
+            "negativeSlope": 12,
+            "nonnegativeSlope": 4
+          }
+        ]
+      },
+      "analyticReference": "Each condition controls one list axis. Its selected value is zipped at that axis, preserving the same remaining two scalar leaves. Nested controls are applied in source order, without treating their conditions as sampled shape information. Expected one-based paths and integer line slopes are derived algebraically here; no expected value is sent to Axiom. The verifier checks every actual coordinate using exact Fraction multiplication and one binary64 rounding."
+    },
+    {
+      "id": "nested-list-user-function",
+      "request": {
+        "operation": "plot2d",
+        "arguments": {
+          "expression": "if([true],pair(x),missing)",
+          "xMin": -1,
+          "xMax": 1,
+          "yMin": -20,
+          "yMax": 20,
+          "samples": 16,
+          "functions": [
+            {
+              "name": "pair",
+              "parameters": [
+                "t"
+              ],
+              "expression": "if([t<0],[[t,2*t]],[[3*t,4*t]])"
+            }
+          ]
+        }
+      },
+      "expected": {
+        "paths": [
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "members": [
+          {
+            "path": [
+              1,
+              1
+            ],
+            "negativeSlope": 1,
+            "nonnegativeSlope": 3
+          },
+          {
+            "path": [
+              1,
+              2
+            ],
+            "negativeSlope": 2,
+            "nonnegativeSlope": 4
+          }
+        ]
+      },
+      "analyticReference": "Each condition controls one list axis. Its selected value is zipped at that axis, preserving the same remaining two scalar leaves. Nested controls are applied in source order, without treating their conditions as sampled shape information. Expected one-based paths and integer line slopes are derived algebraically here; no expected value is sent to Axiom. The verifier checks every actual coordinate using exact Fraction multiplication and one binary64 rounding."
+    },
+    {
+      "id": "nested-list-boolean-parameter",
+      "request": {
+        "operation": "plot2d",
+        "arguments": {
+          "expression": "if([true],pair(x<0,x),missing)",
+          "xMin": -1,
+          "xMax": 1,
+          "yMin": -20,
+          "yMax": 20,
+          "samples": 16,
+          "functions": [
+            {
+              "name": "pair",
+              "parameters": [
+                "true",
+                "t"
+              ],
+              "expression": "if([true],[[t,2*t]],[[3*t,4*t]])"
+            }
+          ]
+        }
+      },
+      "expected": {
+        "paths": [
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "members": [
+          {
+            "path": [
+              1,
+              1
+            ],
+            "negativeSlope": 1,
+            "nonnegativeSlope": 3
+          },
+          {
+            "path": [
+              1,
+              2
+            ],
+            "negativeSlope": 2,
+            "nonnegativeSlope": 4
+          }
+        ]
+      },
+      "analyticReference": "Each condition controls one list axis. Its selected value is zipped at that axis, preserving the same remaining two scalar leaves. Nested controls are applied in source order, without treating their conditions as sampled shape information. Expected one-based paths and integer line slopes are derived algebraically here; no expected value is sent to Axiom. The verifier checks every actual coordinate using exact Fraction multiplication and one binary64 rounding."
+    },
+    {
+      "id": "nested-empty-control",
+      "request": {
+        "operation": "plot2d",
+        "arguments": {
+          "expression": "if([true],[if([],missing,1/0)],missing)",
+          "xMin": -1,
+          "xMax": 1,
+          "yMin": -20,
+          "yMax": 20,
+          "samples": 16
+        }
+      },
+      "expected": {
+        "paths": [],
+        "members": []
+      },
+      "analyticReference": "The inner literal empty control has no demanded positions, so neither its missing-symbol branch nor its division-by-zero branch is evaluated. The outer literal true control selects that empty list. There are no scalar result paths and no sampling evaluations."
+    }
+  ]
+}

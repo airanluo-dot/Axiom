@@ -40,6 +40,11 @@ Boolean control selects the appropriate source shape. An input-dependent
 control can retain extra axes only where its branches agree structurally.
 Opaque returned shapes keep their runtime checks.
 
+Nested list conditions with compatible result axes are addressed by the
+subsequent targeted correction in `NestedConditionalShapes.md`. Its own Build
+57 failure receipt and post-fix validation status are kept separate from the
+original seven cases below.
+
 Builtin Boolean spellings are shadowable bindings, not unconditional parser
 literals. A proof using an unshadowed `true` or `false` records its value in the
 component plan. A later evaluation override that changes that value requires
