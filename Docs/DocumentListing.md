@@ -103,3 +103,54 @@ The corrected product has not yet been verified at this checkpoint. The same
 21 shared tests and unchanged 14-operation-per-interface fixture must run on its
 new source SHA before any success is recorded. Native macOS and App Intents
 execution remain pending for the unified batch.
+
+## Actual corrected result
+
+[Run 52947630227](https://github.com/airanluo-dot/Axiom/actions/runs/52947630227)
+completed successfully for product commit
+`2e43129643ee288284a162ec18db9140fe910673`. The exact Sources tree is
+`accb28f9583f708c4cb7d52384fca20f1a10e146`, and the source fingerprint is
+`bdcca8db355b4dbda46a420581339fcd9b72cbd20592d4e630b94e273be1f5f6`.
+Linux x86_64 / Swift 6.2.4 passed **21/21 XCTest**, **14/14 CLI requests** and
+**14/14 MCP requests**. Both the fixture and verifier SHA-256 match the correctly
+scoped failure baseline. The product change did not edit tests or expected values.
+
+The native dependency check and SwiftMath verification passed. The actual cache
+log reports a matching cache hit. Each interface's complete inventory before and
+after list/open is identical, including file bytes and symlink destinations.
+Real saved documents, uppercase extensions, nested children under `folder.axiom`,
+explicit hidden-directory reads and file symlink aliases remain usable. Matching
+extension directories are no longer returned as documents.
+
+Permanent evidence: [manifest](Evidence/DocumentListing-Passed/Manifest.json),
+[raw job log](Evidence/DocumentListing-Passed/Job.log),
+[XCTest XML](Evidence/DocumentListing-Passed/tests.xml),
+[source identity](Evidence/DocumentListing-Passed/SourceIdentity.json),
+[all requests and replies](Evidence/DocumentListing-Passed/ReferenceResults.json),
+and [run summary](Evidence/DocumentListing-Passed/RunSummary.json).
+The evidence-only follow-up does not modify the product Sources tree and does not
+trigger another focused build.
+
+Register `python3 script/test_document_list_reference.py` in the unified reference
+runner; its fixed operation count is 14 for each actual executable and its default
+artifact is `artifacts/document-list/ReferenceResults.json`. The root integration
+owns the shared runner and coverage record. AGENT-012 remains pending complete
+acceptance; this result proves only the stated listing behavior on Linux.
+
+## Remaining file organization scope
+
+At base `c49e3e10305a6f07063ef75579e7ea7fa8917815`, source inspection confirmed that shared
+`document.edit` action `rename` changes only the document title and `move` only
+reorders document blocks. Existing create/save/import/export can write another
+path, but no built-in shared operation moves or renames the original disk file,
+performs an explicit raw file copy, creates an empty directory, lists typed
+directory entries, or uses the macOS Trash. This is a source finding; unregistered
+operations were not invented and described as tested failures.
+
+The follow-on work is authorized on a fresh independent branch: shared
+`document.move` (including same-directory rename), `document.copy`,
+`document.trash`, `directory.create` and `directory.list`. It must preserve
+revision and no-overwrite semantics, use Foundation coordination on macOS, and
+never substitute Linux deletion for the real Trash. Native system File menu
+commands remain owned by SwiftUI and must be exercised in the unified native
+batch. No current Linux listing result establishes their acceptance.
