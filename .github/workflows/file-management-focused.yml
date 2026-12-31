@@ -10,6 +10,7 @@ on:
       - 'Sources/AxiomAutomation/ToolRegistry.swift'
       - 'Tests/AxiomDocumentTests/DocumentFileOperationsTests.swift'
       - 'Tests/AxiomAutomationTests/FileOperationsTests.swift'
+      - 'Tests/AxiomAutomationTests/DocumentListScopeTests.swift'
       - 'Tests/Fixtures/document-file-reference.json'
       - 'script/test_document_file_reference.py'
       - '.github/workflows/file-management-focused.yml'
@@ -66,11 +67,13 @@ jobs:
           source = git_metadata("rev-parse", "HEAD")
           if not source or source != os.environ["GITHUB_SHA"]:
               raise SystemExit("Nonempty checkout SHA must match the workflow SHA")
-          base = "03c7a159de467f8f2507a90a8b2d599e0831c582"
+          base = "53451b8b08bc3e12261d22890ce8124ba11fc5b1"
           receipt = {
               "schemaVersion": 1,
               "recordedAtUTC": datetime.datetime.now(datetime.timezone.utc).isoformat(),
               "sourceCommit": source, "baseCommit": base,
+              "originalBaselineCommit": "3286cbe34a75864b187b99763f8191cfd21a6286",
+              "parallelCloudCommit": "016a33a5b71317aa28164c41b10bc862611753a9",
               "productSourcesTree": git_metadata("rev-parse", "HEAD:Sources"),
               "baseProductSourcesTree": git_metadata("rev-parse", base + ":Sources"),
               "sourceFingerprint": source_fingerprint(),
@@ -87,7 +90,7 @@ jobs:
         if: ${{ !cancelled() && steps.dependencies.outcome == 'success' && steps.identity.outcome == 'success' }}
         run: |
           set -o pipefail
-          swift test --parallel --filter 'AxiomDocumentTests\.(DocumentListingTests|DocumentTests|DocumentFileOperationsTests)/|AxiomAutomationTests\.(AutomationTests|FileOperationsTests)/' --xunit-output artifacts/file-management/tests.xml 2>&1 | tee artifacts/file-management/swift-tests.log
+          swift test --parallel --filter 'AxiomDocumentTests\.(DocumentListingTests|DocumentTests|DocumentFileOperationsTests)/|AxiomAutomationTests\.(AutomationTests|FileOperationsTests|DocumentListScopeTests)/' --xunit-output artifacts/file-management/tests.xml 2>&1 | tee artifacts/file-management/swift-tests.log
       - name: Build actual CLI and MCP independently of test failures
         id: helpers
         if: ${{ !cancelled() && steps.dependencies.outcome == 'success' && steps.identity.outcome == 'success' }}

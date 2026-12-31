@@ -54,20 +54,16 @@ public struct DocumentStore: Sendable {
     /// The OS coordinator notifies native document presenters. The advisory lock also
     /// serializes command-line writers on systems without a file coordinator.
     private func saveLocked(_ document: WorkspaceDocument, to url: URL, expectedRevision: UUID?) throws -> WorkspaceDocument {
-        let lockURL = url.appendingPathExtension("lock")
-        let descriptor = open(lockURL.path, O_CREAT | O_RDWR, mode_t(0o600))
-        guard descriptor >= 0 else { throw DocumentError.invalid("Cannot open document writer lock") }
-        defer { _ = close(descriptor) }
-        guard flock(descriptor, LOCK_EX) == 0 else { throw DocumentError.invalid("Cannot acquire document writer lock") }
-        defer { _ = flock(descriptor, LOCK_UN) }
-        if FileManager.default.fileExists(atPath: url.path) {
-            let existing = try DocumentCodec.decode(Data(contentsOf: url))
-            guard let expectedRevision else { throw DocumentError.exists(url.path) }
-            guard existing.revision == expectedRevision else { throw DocumentError.conflict(expected: expectedRevision, actual: existing.revision) }
-        } else if expectedRevision != nil { throw DocumentError.missing(url.path) }
-        var saved = document; saved.revision = UUID()
-        try DocumentCodec.encode(saved).write(to: url, options: .atomic)
-        return saved
+        return try DocumentWriterLocks.withLocks(at: [url]) {
+            if FileManager.default.fileExists(atPath: url.path) {
+                let existing = try DocumentCodec.decode(Data(contentsOf: url))
+                guard let expectedRevision else { throw DocumentError.exists(url.path) }
+                guard existing.revision == expectedRevision else { throw DocumentError.conflict(expected: expectedRevision, actual: existing.revision) }
+            } else if expectedRevision != nil { throw DocumentError.missing(url.path) }
+            var saved = document; saved.revision = UUID()
+            try DocumentCodec.encode(saved).write(to: url, options: .atomic)
+            return saved
+        }
     }
     /// Read directory metadata without decoding documents. A caller with an
     /// authorized root resolves file links inside that root before inspecting

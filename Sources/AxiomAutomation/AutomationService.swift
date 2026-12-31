@@ -176,6 +176,7 @@ public struct AutomationService: Sendable {
         case "plot3d": return try plot3DOperation(a)
         case "geometry": return try geometryOperation(a)
         case "convert": return try UnitConversions.convert(a)
+        case "document.move", "document.copy", "document.trash", "directory.create", "directory.list": return try fileOperation(request)
         case "document.create", "document.open", "document.save", "document.edit", "document.evaluate", "document.search", "document.list", "document.action": return try documentOperation(request)
         case "import": return try importOperation(a)
         case "export": return try exportOperation(a)

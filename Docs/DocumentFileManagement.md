@@ -113,3 +113,43 @@ listing inputs plus two scoped alias queries, statistical-tool descriptions and
 parallel bin-projection work must all remain intact. The old baseline score is
 not a score for that newer tree. New file-organization edits will be applied to
 an explicit merge of both histories, and the combined source must run again.
+
+## Product implementation checkpoint
+
+Integration commit `53451b8b08bc3e12261d22890ce8124ba11fc5b1` preserves the entire
+`016a33a5b71317aa28164c41b10bc862611753a9` cloud tree and this branch's original
+baseline/evidence history. Its parallel document-list implementation, scope tests,
+statistical registry changes and bin-projection tests are not replaced.
+
+New `Sources/AxiomDocument/DocumentFileOperations.swift` provides copy, move,
+Trash, one-directory creation and bounded typed listing. It uses native
+`FileManager`, and on macOS, `NSFileCoordinator` with actual accessor URLs.
+Moves issue `willMoveTo` and `didMoveTo` within the coordinated write. Trash is
+coordinated as removal from the original path, calls the real `trashItem`, and
+retains its returned destination. An already-stale Trash request is rejected
+before asking file presenters to accommodate removal; the revision is checked
+again inside the operation. Linux returns an explicit macOS Trash error.
+
+A shared `DocumentWriterLocks` helper retains the existing `.lock` file and
+`flock` convention, acquires multiple paths in stable order, and releases them
+on error. The existing `saveLocked` body uses this helper without changing its
+revision checks or atomic save. Like the original save contract, these locks
+coordinate cooperating writers; they are not a claim of transactional protection
+against arbitrary noncooperating filesystem writes or across volumes. Lock files
+are real entries and are retained in the new directory inventory, not disguised
+as Axiom documents.
+
+`Sources/AxiomAutomation/FileOperations.swift` routes all five operations through
+the existing root resolver. The registry includes input/result schemas and real
+write annotations. No separate CLI, MCP or App Intent file implementation exists.
+New shared tests cover original-byte/ID/revision preservation, Unicode path
+rename/relocation, stale/collision failures, aliases, directory types, cancellation,
+a copy-versus-save destination race, root boundaries and ordered asynchronous
+batch results. The new 14 XCTest methods supplement the previous 21 controls;
+the integrated two listing-scope tests are included as well.
+
+This checkpoint is **not a test success claim**. Its source must run the original
+36 requests per executable unchanged, the existing listing fixture plus its
+parallel scoped-link queries, and the combined shared tests. Actual Mac Trash,
+coordinator/presenter behavior, native UI and App Intents remain for the root's
+unified native batch. No version or original coverage ID is modified.
