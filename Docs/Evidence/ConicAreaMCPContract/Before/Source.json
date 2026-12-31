@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "failedSourceCommit": "8b6f40954c2ed392ef7839be9ec05658e3d81823",
+  "failedSourceFingerprint": "634e0a2202a2fe318f267da4aa9f03e1806b17efc7c315fb2ae481cd81509893",
+  "implementationBase": "bc94dd2013424ae94f8200f064adf064f7ef2458",
+  "fixtureBlob": "58dbadcc400d8b86927f1e6096393b540435fd25",
+  "fixtureSHA256": "052f1ce598462027edd579de94a2b7c4049ed7f238d53426b57c8a1ad95f2176",
+  "runURL": "https://github.com/airanluo-dot/Axiom/actions/runs/52997986447",
+  "officialArtifact": {
+    "id": 18344216394,
+    "bytes": 4264399,
+    "sha256": "039e86c3defe959a8fc8f2d71134b01cbfd452e9f7ff7043e5da8e8faa5531c8"
+  },
+  "receipts": [
+    {
+      "configuration": "Debug",
+      "path": "Docs/Evidence/PortableBuild75-8b6f409/ConicAreaDebugOriginal.json",
+      "bytes": 109625,
+      "sha256": "bf7023c27f82ffe2aeb97780fc7323a675ace8bac26cf3683090c8e093a63c3e"
+    },
+    {
+      "configuration": "Release",
+      "path": "Docs/Evidence/PortableBuild75-8b6f409/ConicAreaReleaseOriginal.json",
+      "bytes": 109631,
+      "sha256": "9fc0c4a212b2bcb20224b84259922f5302f76d29b0e7e7b25ce7eb426ae8030b"
+    }
+  ],
+  "actualFailures": {
+    "caseCount": 38,
+    "cliPassed": 38,
+    "mcpPassed": 37,
+    "onlyFailedCase": "stored-document-measure",
+    "sameDebugAndRelease": true
+  },
+  "scope": "Original official helper receipt bytes, not the reader's incorrectly flattened failure metadata. This snapshot preserves the missing declaration for negative replay. No mathematical expectation is changed.",
+  "checkerBlob": "cc73c52affd4fb4f3ec0ef0a699bfe1bf5b77363",
+  "checkerSHA256": "a42596dbb529f169535e28346e5f5442e817eccc55c6d79befc1f4e881f3f832"
+}

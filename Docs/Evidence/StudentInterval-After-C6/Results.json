@@ -1,0 +1,178 @@
+{
+  "schemaVersion": 1,
+  "phase": "after",
+  "nativeExecuted": false,
+  "issues": [
+    "FileNotFoundError: [Errno 2] No such file or directory: '/__w/Axiom/Axiom/artifacts/student-interval/NativeResults.json'"
+  ],
+  "references": {
+    "StudentInterval": {
+      "sha256": "81575bb7ecb71d76de76a4795bf201943178f9facfe8dd1bc6ce1797650d7263",
+      "cases": 78,
+      "protocols": {
+        "CLI": {
+          "status": "complete",
+          "executedCases": 78,
+          "checkedCases": 78,
+          "passedCases": 78,
+          "issues": []
+        },
+        "MCP": {
+          "status": "complete",
+          "executedCases": 78,
+          "checkedCases": 78,
+          "passedCases": 78,
+          "issues": []
+        }
+      },
+      "passed": true,
+      "verificationIssues": []
+    },
+    "Inference": {
+      "sha256": "99946ad4c3f1263007153551c869bf3cb6cfe6113bb4c15e4302b26ac32db9fa",
+      "cases": 104,
+      "cliPassed": 104,
+      "mcpPassed": 104,
+      "passed": true,
+      "verificationIssues": []
+    },
+    "NormalInterval": {
+      "sha256": "7d1ebe4778af8e2fd004218727bf7f06691e90d02101869f9889b3830b4de0c2",
+      "cases": 35,
+      "cliPassed": 35,
+      "mcpPassed": 35,
+      "passed": true,
+      "verificationIssues": []
+    }
+  },
+  "scope": "Fixed Student-t interval and retained tail/inference checks on Linux. No native, physical or complete-release acceptance.",
+  "sourceCommit": "c6b647da7c874e363a241bd8b4f80d0afe310198",
+  "sourceFingerprint": "f6bea9600f21fbf7f2c7055c30e9fe4d7650f27da507ee62925e1d6bc8d0f2fd",
+  "worktreeChanges": [],
+  "sourceIdentity": {
+    "sourceCommit": "c6b647da7c874e363a241bd8b4f80d0afe310198",
+    "baseSource": "2806df84f4e310ca1812f36e0b350550067ad2f0",
+    "sourceFingerprint": "f6bea9600f21fbf7f2c7055c30e9fe4d7650f27da507ee62925e1d6bc8d0f2fd",
+    "phase": "after",
+    "productDifferencesFromBase": [
+      "Sources/AxiomMath/NativeInferenceTails.swift",
+      "Sources/AxiomNumerics/Distributions.swift",
+      "Sources/CNativeMath/InferenceTails.cpp",
+      "Sources/CNativeMath/include/AxiomInferenceTails.h"
+    ],
+    "worktreeChanges": [],
+    "system": "Linux",
+    "architecture": "x86_64",
+    "nativeExecuted": false
+  },
+  "stepOutcomes": {
+    "IDENTITY": "success",
+    "DEPENDENCIES": "success",
+    "HELPERS": "success",
+    "TESTS": "success",
+    "REFERENCE": "success",
+    "INFERENCE": "success",
+    "NORMAL": "success",
+    "NATIVE": "failure"
+  },
+  "binaryDirectory": "/__w/Axiom/Axiom/.build/x86_64-unknown-linux-gnu/debug",
+  "binarySHA256": {
+    "axiom": "1429bac50a81e648ff1ea2c6a83eaa41c3e5aad2eb497be22feb8659fda99a1a",
+    "axiom-mcp": "b421d147b9ea2bed60de90f813e3c66603524e6ae22af2e4edff516ffe2668c0"
+  },
+  "xctest": {
+    "path": "Tests.xml",
+    "sha256": "024cae0e36f16842fd3e4b5eb7383190bff4479aa8604e08a42db51104344220",
+    "executed": 21,
+    "unique": 21,
+    "passed": 21,
+    "failures": [],
+    "identities": [
+      [
+        "DistributionTailTests",
+        "testBetaComplementsUseUpperTailRatherThanRoundedCDF"
+      ],
+      [
+        "NativeInferenceCancellationTests",
+        "testCancellationPropagatesBeforeEnteringTheNativeKernel"
+      ],
+      [
+        "NativeInferenceTailTests",
+        "testProjectionUsesTheRequestedSideAndRejectsWrongDegrees"
+      ],
+      [
+        "DistributionTailTests",
+        "testCDFAndStrictSurvivalPartitionProbabilityAtFiniteAndInfiniteBounds"
+      ],
+      [
+        "DistributionTailTests",
+        "testLargeDegreeBetaRatioAndStudentNormalLimit"
+      ],
+      [
+        "DistributionTailTests",
+        "testGammaAndChiSquareDirectUpperTailsAndTinyShape"
+      ],
+      [
+        "DistributionTailTests",
+        "testGeometricExponentialDiscreteAndFTailsRetainSmallMass"
+      ],
+      [
+        "DistributionTailTests",
+        "testNarrowNormalIntervalUsesDensityInsteadOfCancellingCentralCDFs"
+      ],
+      [
+        "DistributionTailTests",
+        "testPoissonAndBinomialIntervalsKeepBothIntegerEndpoints"
+      ],
+      [
+        "NormalIntervalAccuracyTests",
+        "testEndpointsAreHandledBeforeTheFiniteNativeOperation"
+      ],
+      [
+        "DistributionTailTests",
+        "testStudentDirectComplementFixesThePublishedPooledTRegression"
+      ],
+      [
+        "DistributionTailTests",
+        "testNormalRightTailAndEightToNineIntervalRemainNonzero"
+      ],
+      [
+        "StudentIntervalProbabilityTests",
+        "testCentralIntervalsPreservePositiveMassAcrossIntegerDegrees"
+      ],
+      [
+        "StudentIntervalProbabilityTests",
+        "testAdjacentNoncentralEndpointsUseTheirWholeInterval"
+      ],
+      [
+        "NormalIntervalAccuracyTests",
+        "testShortIntervalsKeepTheirOriginalWidthAndFinalRounding"
+      ],
+      [
+        "NormalIntervalAccuracyTests",
+        "testEqualAndUnequalRoundedTailsDoNotDecideIntervalMass"
+      ],
+      [
+        "StudentIntervalProbabilityTests",
+        "testEqualReversedAndInvalidParameterSemanticsRemainExplicit"
+      ],
+      [
+        "StudentIntervalProbabilityTests",
+        "testOriginalInfiniteEndpointAndFullRangeSemanticsRemain"
+      ],
+      [
+        "StudentIntervalProbabilityTests",
+        "testLocationScaleIsAppliedBeforeTheFinalProbabilityProjection"
+      ],
+      [
+        "StudentIntervalProbabilityTests",
+        "testMirroredAndCrossCenterIntervalsKeepTheSameMass"
+      ],
+      [
+        "StudentIntervalProbabilityTests",
+        "testTwoTinyHalvesAreCombinedBeforeUnderflowRounding"
+      ]
+    ]
+  },
+  "passed": false
+}

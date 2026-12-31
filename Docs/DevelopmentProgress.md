@@ -1,5 +1,21 @@
 # Axiom development continuation
 
+## 当前保存点：Build 76 整合 Student t 区间与面积 MCP 契约修复
+
+基准为 strict 分支 `17686b24054d3799d23a1d11daf8c0e919aa5bb0`。新增代码和证据选取 `fc8cf9b8`、`66220f18`，仍沿用 main `8b6f4095` 的完整历史和 Build 76 canonical 版本。此次组合尚未运行，不能把下列模块结果归于该组合。根执行器仍不可用；真实编译、Python、Swift、CLI/MCP 与 ABI 执行均来自具名 GitHub Actions，根线程只做原件回读、哈希核验和整合。完整清单见 [StudentAreaIntegration.json](Evidence/StrictBuild76/StudentAreaIntegration.json)。
+
+Student t：四个产品文件新增有限区间路径，使用已固定 FLINT/Arb 的不完全 beta 函数，完整保留仿射端点与球区间后才投影到 binary64。原失败源 `d4baacc8` 的 21 个 XCTest 中 4 个失败；78 个请求每接口只过 19，其中 58 个数值错误和 1 个夹具错误码不符分开记录。实际修复源 `c6b647da` 的 [run 52999959451](https://github.com/airanluo-dot/Axiom/actions/runs/52999959451) 通过 21/21 XCTest、CLI/MCP 各 78 项新区间、104 项原推断、35 项原正态区间。该整轮仍为 failure：ABI 脚本读错 receipt 文件名，未编译或执行 ABI；原失败不改写。产品源码树相同的 `e73f3897` 在 [run 53001132112](https://github.com/airanluo-dot/Axiom/actions/runs/53001132112) 单独通过 36 个数值、17 个边界/环境、36 个并发 ABI 检查，没有重跑 Swift/CLI/MCP。根线程核验原 ZIP 所有成员及原结果行，MPFR 环境前后一致。实际旧 helpers 的版本仍为 Build 72，不冒称 Build 76 成绩。
+
+面积：仅为既有 `stored-document-measure` 恢复 `numericScalar: true`，并新增两项验证器控制，计算源码和数学容差未动。原 Build 75 Debug/Release 都是 CLI 38/38、MCP 37/38，原数值相同；旧夹具把合法 scalar wrapper 当作数值造成三个错误。源 `9b4b14db` 的 [run 53001396428](https://github.com/airanluo-dot/Axiom/actions/runs/53001396428) 真实 Debug helpers 各 38/38，44 项独立控制通过；原 Debug/Release 字节在旧契约重现失败，在恢复契约后各 38/38。Release 回放不是重新构建的 Release 执行。原失败、原请求回复和原验证器均保留。
+
+完整参考登记由 77 增为 78；新增 Student t ABI 的 Linux/Darwin 独立步骤、优化 helper 检查，以及移动/离线打包 helper 的 78 项检查，两平台收集原始产物。Student 参考收据额外输出由实际 `protocols.*.passedCases` 导出的 `cliPassed/mcpPassed`，适配既有打包收据合同；详细协议状态、原始结果、数学判断和 `passed` 条件未更改。这两个兼容字段仍须由组合 CI 实际验证。
+
+最近一次读取 main Build 75 run 52997986447：共享 job 已完成 failure，唯一参考失败为上述面积脚本；Mac 已完成真实 distribution，正在执行 CLI/MCP interoperability，Finder 和当前原生界面结果尚未完成。保留该运行以取得真实诊断，不用旧成绩替代。358 个原始 ID/要求摘要仍为 `781f662944d43901a613b226b0fd7031283da763b501fbdda01a01a9d0326bb1`，全部最终验收仍 pending，严格发布及实体机门槛没有放宽。
+
+下一步：取得 Build 75 后续原始 Mac/Finder 证据；在重新核对 main 后整合此保存点，运行完整 78 套参考、原生数学/识别/学生贯通/Finder/移动离线验证；继续复数特征值、一般圆锥曲线交点和均匀分布的已隔离专项。上述未完成工作仍属于同一个 0.1.0 Beta 1 目标。
+
+## 以下为保留的早先接续记录
+
 ## 原生接续文档已按原件补正
 
 RecognitionVerification、HandwritingFormulaSupplement 和 ArcIntersections 的旧“尚无原生执行”描述已更新：逐字核对 Build 72 原 XML，确认原手写分数等 4 个具名识别方法与 27 个圆弧方法实际通过。手写源测试 blob 与 Build 75 相同；只覆盖一个 3 笔/27 点样本及测试内显式纠错，不代表通用 OCR、物理输入体验或新 Build 76 验收。完整方法名、原 XML 位置和原整轮失败状态保留于 `Docs/Evidence/NativeBuild72-a9ec8d0/ModuleMethodReadback.json`。本记录没有重跑产品，也未升级任何最终验收。

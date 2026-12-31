@@ -31,6 +31,7 @@ SUITES = (
     'test_distribution_density_reference.py',
     'test_normal_tail_reference.py',
     'test_normal_interval_reference.py',
+    'test_student_interval_reference.py',
     'test_inference_reference.py',
     'test_descriptive_reference.py',
     'test_statistical_plot_fences_reference.py',

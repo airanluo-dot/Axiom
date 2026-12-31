@@ -94,6 +94,9 @@ jobs:
       - name: Verify normal tail and quantile ABI independently
         if: ${{ !cancelled() && steps.portable-dependencies.outcome == 'success' }}
         run: python3 script/test_normal_tail_native.py
+      - name: Verify finite Student t intervals through the installed ABI
+        if: ${{ !cancelled() && steps.portable-dependencies.outcome == 'success' }}
+        run: python3 script/test_student_interval_native.py --output artifacts/student-interval/NativeResults.json
       - name: Verify exact-source rational projection ABI independently
         if: ${{ !cancelled() && steps.portable-dependencies.outcome == 'success' }}
         run: python3 script/test_rational_projection_native.py
@@ -111,6 +114,7 @@ jobs:
           python3 script/test_centered_affine_reference.py --self-test
           python3 script/test_conic_area_reference.py --self-test
           python3 script/test_conic_perimeter_reference.py --self-test
+          python3 script/test_student_interval_reference.py --check-reference
           python3 script/test_partial_fraction_transport.py
           swiftc -frontend -parse Tests/AxiomStudentUITests/StudentWorkflowUITests.swift Tests/AxiomFinderUITests/FinderWorkflowUITests.swift Sources/AxiomApp/Views/Plot2DView.swift Sources/AxiomApp/Views/WorkspaceWindowSizing.swift
           python3 script/test_release_history.py
@@ -200,6 +204,11 @@ jobs:
         run: >-
           python3 script/test_conic_perimeter_reference.py --binary-dir .build/release
           --output artifacts/optimized/ConicPerimeterResults.json
+      - name: Verify optimized Student t interval probabilities through the actual helpers
+        if: ${{ !cancelled() && steps.optimized-cli.outcome == 'success' && steps.optimized-mcp.outcome == 'success' }}
+        run: >-
+          python3 script/test_student_interval_reference.py --binary-dir .build/release
+          --output artifacts/optimized/StudentIntervalResults.json
       - name: Preserve original portable test XML and reference-suite receipts
         if: ${{ always() }}
         run: python3 script/emit_native_test_evidence.py --profile portable --test-step-outcome '${{ steps.portable-tests.outcome }}'
@@ -226,6 +235,7 @@ jobs:
             artifacts/scientific-functions/
             artifacts/normal-tail/ReferenceResults.json
             artifacts/normal-interval/ReferenceResults.json
+            artifacts/student-interval/
             artifacts/inference/
             artifacts/descriptive/ReferenceResults.json
             artifacts/sturm-zero-root-solve/ReferenceResults.json
@@ -372,6 +382,9 @@ jobs:
       - name: Verify normal tail and quantile ABI independently
         if: ${{ !cancelled() && steps.native-environment.outcome == 'success' }}
         run: python3 script/test_normal_tail_native.py
+      - name: Verify finite Student t intervals through the installed ABI
+        if: ${{ !cancelled() && steps.native-environment.outcome == 'success' }}
+        run: python3 script/test_student_interval_native.py --output artifacts/student-interval/NativeResults.json
       - name: Verify exact-source rational projection ABI independently
         if: ${{ !cancelled() && steps.native-environment.outcome == 'success' }}
         run: python3 script/test_rational_projection_native.py
@@ -647,6 +660,7 @@ jobs:
             artifacts/scientific-functions/
             artifacts/normal-tail/ReferenceResults.json
             artifacts/normal-interval/ReferenceResults.json
+            artifacts/student-interval/
             artifacts/inference/
             artifacts/descriptive/ReferenceResults.json
             artifacts/sturm-zero-root-solve/ReferenceResults.json

@@ -1,0 +1,112 @@
+{
+  "schemaVersion": 1,
+  "scope": "Independent readback of existing Linux-only CI; no new product execution and no macOS acceptance.",
+  "sourceCommit": "e73f389758efa830a141d106a7c824bb465fc5a2",
+  "sourceFingerprint": "0126e1b70e9d42bafeada975e1838b6dc7f98fcf4b93eae2e0df2f60fc00d016",
+  "run": "https://github.com/airanluo-dot/Axiom/actions/runs/53001132112",
+  "job": 164107332125,
+  "conclusion": "success",
+  "recovery": {
+    "transport": "Decoded GitHub job log; verified original collector base64 frames, ZIP bytes and all member sizes/hashes.",
+    "decodedLogUTF8Bytes": 147104,
+    "decodedLogUTF8SHA256": "011f31e54148fce1789d018b9313741b12c0ed259d0d7377266826b1f753749e",
+    "collectorZIPBytes": 34096,
+    "collectorZIPSHA256": "55a6670dc27087af9f089a0be4f6cb5aab505fbace3a227fa5b9d9ee6d37eed9",
+    "memberCount": 8,
+    "membersVerified": true,
+    "officialOuterArtifact": {
+      "id": 18343339016,
+      "name": "StudentIntervalNative-e73f389758efa830a141d106a7c824bb465fc5a2",
+      "size_in_bytes": 85946,
+      "url": "https://api.github.com/repos/airanluo-dot/Axiom/actions/artifacts/18343339016",
+      "archive_download_url": "https://api.github.com/repos/airanluo-dot/Axiom/actions/artifacts/18343339016/zip",
+      "expired": false,
+      "created_at": "2026-12-31T16:39:28Z",
+      "expires_at": "2027-01-14T16:39:27Z",
+      "updated_at": "2026-12-31T16:39:28Z",
+      "digest": "sha256:56dadc7e0366e6cced513406fb4ec2db34d1158e610e3b9067b2b6cdddfe4d65",
+      "workflow_run": {
+        "id": 53001132112,
+        "repository_id": 1518101032,
+        "head_repository_id": 1518101032,
+        "head_branch": "codex/student-interval-20261231",
+        "head_sha": "e73f389758efa830a141d106a7c824bb465fc5a2"
+      },
+      "downloaded": false,
+      "digestIndependentlyVerified": false
+    }
+  },
+  "results": {
+    "numeric": 36,
+    "boundaries": 17,
+    "concurrent": 36,
+    "allPassed": true,
+    "mpfrEnvironmentPreserved": true,
+    "loadedImagesMatchBuildReceipt": true,
+    "librarySHA256": "80b637808db5ddb06c88c5f9fed5bd806b7222bfc99dabcc018d4af8b22ba8bc",
+    "buildReceiptSHA256": "2291049d1a50b819ecaa739cf1b482c3e3916b19b1eeca3d13988565d0a5d696",
+    "upstreamTestScopes": {
+      "gmp": "upstream make check",
+      "mpfr": "upstream make check",
+      "flint": "only fmpq_poly and fmpz_poly_factor modules",
+      "symengine": "BUILD_TESTS=OFF; Axiom uses independent ABI references"
+    },
+    "swiftTestsExecuted": false,
+    "cliMcpExecuted": false,
+    "nativeMacExecuted": false
+  },
+  "sourceBinding": {
+    "priorSharedSource": "c6b647da7c874e363a241bd8b4f80d0afe310198",
+    "priorSharedRun": "https://github.com/airanluo-dot/Axiom/actions/runs/52999959451",
+    "productSourceTree": "dc1fa2668ebd0f3580dd9f03e209bc7991189f83",
+    "priorProductSourceTree": "dc1fa2668ebd0f3580dd9f03e209bc7991189f83",
+    "productDifferences": []
+  },
+  "priorResults": {
+    "before": {
+      "source": "d4baacc8fba0b5a3472587fc30f03f7fbb179ccc",
+      "run": 52998109065,
+      "methods": {
+        "executed": 21,
+        "passed": 17,
+        "failed": 4
+      },
+      "eachProtocol": {
+        "executed": 78,
+        "passed": 19,
+        "numericMismatches": 58,
+        "fixtureErrorCodeMismatch": 1
+      }
+    },
+    "sharedAfter": {
+      "source": "c6b647da7c874e363a241bd8b4f80d0afe310198",
+      "run": 52999959451,
+      "overallJobConclusion": "failure",
+      "methods": {
+        "executed": 21,
+        "passed": 21
+      },
+      "eachProtocol": {
+        "studentInterval": 78,
+        "inference": 104,
+        "normalInterval": 35
+      },
+      "separateABI": "No direct probe compile/call occurred because of the wrong receipt.json path; original failure retained."
+    }
+  },
+  "fixtureCorrection": {
+    "id": "reversed-endpoints/expression",
+    "oldExpected": "operation_error",
+    "correctExistingContract": "domain_error",
+    "mathematicalInputsAndNumericExpectationsChanged": false,
+    "originalFixtureAndRepliesRetained": true
+  },
+  "limitations": [
+    "Actual tested helpers remain Build72.",
+    "No macOS, ARM64, native UI, physical-device or whole-repository validation in this module.",
+    "The direct ABI run executes no Swift, XCTest, CLI or MCP and does not reattribute the earlier shared result.",
+    "The installed FLINT upstream receipt tests only fmpq_poly and fmpz_poly_factor; this is not a claim that Arb upstream tests were run.",
+    "The 128..4096 precision stages are finite; no separate wall-clock budget is claimed.",
+    "New fixed probability references cover degrees 1,2,3,5 and the explicitly enumerated inputs, not every positive real degree."
+  ]
+}

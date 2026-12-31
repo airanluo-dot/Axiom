@@ -1,0 +1,218 @@
+{
+  "schemaVersion": 1,
+  "sourceCommit": "9b4b14db4c01f5a5df641aa35b8a1a812b25f432",
+  "baseCommit": "bc94dd2013424ae94f8200f064adf064f7ef2458",
+  "sourceFingerprint": "c8b3136c280f7302ae88247e3cf87c2d53d41c15b4017f2bcb48fe779eebeeda",
+  "productSourcesTree": "fa70b4463447e82d9d86b47fdab7e109c256f712",
+  "run": {
+    "id": 53001396428,
+    "attempt": 1,
+    "url": "https://github.com/airanluo-dot/Axiom/actions/runs/53001396428",
+    "jobID": 164108247411,
+    "jobURL": "https://github.com/airanluo-dot/Axiom/actions/runs/53001396428/job/164108247411",
+    "status": "completed",
+    "conclusion": "success"
+  },
+  "environment": {
+    "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+    "swiftVersion": "Swift version 6.2.4 (swift-6.2.4-RELEASE)\nTarget: x86_64-unknown-linux-gnu",
+    "configuration": "Debug"
+  },
+  "before": {
+    "sourceCommit": "8b6f40954c2ed392ef7839be9ec05658e3d81823",
+    "configurations": [
+      "Debug",
+      "Release"
+    ],
+    "caseCount": 38,
+    "cliPassed": 38,
+    "mcpPassed": 37,
+    "onlyFailedCase": "stored-document-measure",
+    "originalRepliesUnchanged": true
+  },
+  "replay": {
+    "caseCount": 38,
+    "configurations": [
+      {
+        "configuration": "Debug",
+        "originalPath": "Docs/Evidence/PortableBuild75-8b6f409/ConicAreaDebugOriginal.json",
+        "originalBytes": 109625,
+        "originalSHA256": "bf7023c27f82ffe2aeb97780fc7323a675ace8bac26cf3683090c8e093a63c3e",
+        "before": {
+          "cliPassed": 38,
+          "mcpPassed": 37,
+          "failedCases": [
+            "stored-document-measure"
+          ]
+        },
+        "after": {
+          "cliPassed": 38,
+          "mcpPassed": 38
+        },
+        "originalMissingDeclarationStillRejected": true
+      },
+      {
+        "configuration": "Release",
+        "originalPath": "Docs/Evidence/PortableBuild75-8b6f409/ConicAreaReleaseOriginal.json",
+        "originalBytes": 109631,
+        "originalSHA256": "9fc0c4a212b2bcb20224b84259922f5302f76d29b0e7e7b25ce7eb426ae8030b",
+        "before": {
+          "cliPassed": 38,
+          "mcpPassed": 37,
+          "failedCases": [
+            "stored-document-measure"
+          ]
+        },
+        "after": {
+          "cliPassed": 38,
+          "mcpPassed": 38
+        },
+        "originalMissingDeclarationStillRejected": true
+      }
+    ],
+    "passed": true,
+    "productExecution": false
+  },
+  "referenceControls": {
+    "count": 44,
+    "passed": true
+  },
+  "freshProduct": {
+    "caseCount": 38,
+    "cliPassed": 38,
+    "mcpPassed": 38,
+    "verificationIssues": [],
+    "passed": true,
+    "configuration": "Debug",
+    "binarySHA256": {
+      "axiom": "aa803d8fedba9d016d82343c65238de56b238b6c216c1d3877fc6567b5a869cc",
+      "axiom-mcp": "eb7bd8915d24388f14f433e35d6bb75ad25f2a576bf5ecf0e74e6ff61e61e137"
+    },
+    "worktreeChanges": [],
+    "sourceFingerprintAfter": "c8b3136c280f7302ae88247e3cf87c2d53d41c15b4017f2bcb48fe779eebeeda"
+  },
+  "dependencies": {
+    "buildNativeMathCheck": "passed",
+    "verifySwiftMath": "passed",
+    "cache": "hit",
+    "cacheKey": "native-math-Linux-X64-a3f795c3e91860583b3e050e517304f001ba7742c7d2b080f912d502bf4ce495"
+  },
+  "artifact": {
+    "id": 18343604928,
+    "name": "Conic-area-MCP-contract-9b4b14db4c01f5a5df641aa35b8a1a812b25f432",
+    "size_in_bytes": 50420,
+    "url": "https://api.github.com/repos/airanluo-dot/Axiom/actions/artifacts/18343604928",
+    "archive_download_url": "https://api.github.com/repos/airanluo-dot/Axiom/actions/artifacts/18343604928/zip",
+    "expired": false,
+    "created_at": "2026-12-31T16:42:02Z",
+    "expires_at": "2027-01-14T16:42:02Z",
+    "updated_at": "2026-12-31T16:42:02Z",
+    "digest": "sha256:1bab1dfeb5ea91dbd740c187556177500379e60ef20c4eb2b0b5cf0f8844e903",
+    "workflow_run": {
+      "id": 53001396428,
+      "repository_id": 1518101032,
+      "head_repository_id": 1518101032,
+      "head_branch": "codex/conic-area-mcp-contract-20261231",
+      "head_sha": "9b4b14db4c01f5a5df641aa35b8a1a812b25f432"
+    },
+    "verification": "GitHub API archive metadata retained; selected result originals recovered from complete workflow log frames and independently checked by byte count and SHA256. This branch did not download the full archive."
+  },
+  "originalJobLog": {
+    "path": "Docs/Evidence/ConicAreaMCPContract/After/Job.log",
+    "bytes": 327765,
+    "sha256": "5576ee7b6585a1db94783f6bdbb1f101a7ca5b9bdaae79427b796e20834f6c12",
+    "transport": "GitHub decoded job-log API; SHA256 computed over returned UTF-8 bytes."
+  },
+  "originals": [
+    {
+      "path": "Docs/Evidence/ConicAreaMCPContract/After/SourceIdentity.json",
+      "sourcePath": "artifacts/conic-area-mcp-contract/SourceIdentity.json",
+      "status": "present",
+      "bytes": 660,
+      "sha256": "9e6c0dbefaf8705a3ec30ea41532e33d1adfa9cd3f1c24a21e7c547aad5c0a05",
+      "sourceCommit": "9b4b14db4c01f5a5df641aa35b8a1a812b25f432",
+      "sourceFingerprint": "c8b3136c280f7302ae88247e3cf87c2d53d41c15b4017f2bcb48fe779eebeeda"
+    },
+    {
+      "path": "Docs/Evidence/ConicAreaMCPContract/After/ReplayResults.json",
+      "sourcePath": "artifacts/conic-area-mcp-contract/ReplayResults.json",
+      "status": "present",
+      "bytes": 42376,
+      "sha256": "f1f26d8c0ebc16f6c2c5ef0f8b9bff4be282b231a05b11eefff23e9e5c916191",
+      "sourceCommit": "9b4b14db4c01f5a5df641aa35b8a1a812b25f432",
+      "sourceFingerprint": "c8b3136c280f7302ae88247e3cf87c2d53d41c15b4017f2bcb48fe779eebeeda"
+    },
+    {
+      "path": "Docs/Evidence/ConicAreaMCPContract/After/ReferenceControls.json",
+      "sourcePath": "artifacts/conic-area-mcp-contract/ReferenceControls.json",
+      "status": "present",
+      "bytes": 1847,
+      "sha256": "c2b5393efd5adfa4ba54118741985a1f3a636348e2727c9243abe5d1e9f1a2b5",
+      "sourceCommit": "9b4b14db4c01f5a5df641aa35b8a1a812b25f432",
+      "sourceFingerprint": "c8b3136c280f7302ae88247e3cf87c2d53d41c15b4017f2bcb48fe779eebeeda"
+    },
+    {
+      "path": "Docs/Evidence/ConicAreaMCPContract/After/ReferenceResults.json",
+      "sourcePath": "artifacts/conic-area-mcp-contract/ReferenceResults.json",
+      "status": "present",
+      "bytes": 109436,
+      "sha256": "4e7f11fd42e7f9c40a17c4c8fe6e34c50086a28c30cfb71b18fda41d623c216a",
+      "sourceCommit": "9b4b14db4c01f5a5df641aa35b8a1a812b25f432",
+      "sourceFingerprint": "c8b3136c280f7302ae88247e3cf87c2d53d41c15b4017f2bcb48fe779eebeeda"
+    },
+    {
+      "path": "Docs/Evidence/ConicAreaMCPContract/After/replay.log",
+      "sourcePath": "artifacts/conic-area-mcp-contract/replay.log",
+      "status": "present",
+      "bytes": 507,
+      "sha256": "7bc408e83b9a2a0938ed3708a61164014ed3460509361ce5a8cafa96d8ad0bd5",
+      "sourceCommit": "9b4b14db4c01f5a5df641aa35b8a1a812b25f432",
+      "sourceFingerprint": "c8b3136c280f7302ae88247e3cf87c2d53d41c15b4017f2bcb48fe779eebeeda"
+    },
+    {
+      "path": "Docs/Evidence/ConicAreaMCPContract/After/reference-controls.log",
+      "sourcePath": "artifacts/conic-area-mcp-contract/reference-controls.log",
+      "status": "present",
+      "bytes": 1655,
+      "sha256": "f98cf2e7cfafe0440b8f1b98802b1e2a271e1a206a7888fd4ed5daf24b0a77f7",
+      "sourceCommit": "9b4b14db4c01f5a5df641aa35b8a1a812b25f432",
+      "sourceFingerprint": "c8b3136c280f7302ae88247e3cf87c2d53d41c15b4017f2bcb48fe779eebeeda"
+    },
+    {
+      "path": "Docs/Evidence/ConicAreaMCPContract/After/reference.log",
+      "sourcePath": "artifacts/conic-area-mcp-contract/reference.log",
+      "status": "present",
+      "bytes": 94,
+      "sha256": "c5a88d28dea38cffff3ec4f539e49d59548fe3837385fa0467609d21e4e6d53e",
+      "sourceCommit": "9b4b14db4c01f5a5df641aa35b8a1a812b25f432",
+      "sourceFingerprint": "c8b3136c280f7302ae88247e3cf87c2d53d41c15b4017f2bcb48fe779eebeeda"
+    },
+    {
+      "path": "Docs/Evidence/ConicAreaMCPContract/After/native-math-check.log",
+      "sourcePath": "artifacts/conic-area-mcp-contract/native-math-check.log",
+      "status": "present",
+      "bytes": 60,
+      "sha256": "9e6cd21ccd7f85da9060e16740c22db76f5170d26515b54a3deda9ab648e28ff",
+      "sourceCommit": "9b4b14db4c01f5a5df641aa35b8a1a812b25f432",
+      "sourceFingerprint": "c8b3136c280f7302ae88247e3cf87c2d53d41c15b4017f2bcb48fe779eebeeda"
+    },
+    {
+      "path": "Docs/Evidence/ConicAreaMCPContract/After/swiftmath-check.log",
+      "sourcePath": "artifacts/conic-area-mcp-contract/swiftmath-check.log",
+      "status": "present",
+      "bytes": 113,
+      "sha256": "5531e79bd1c1d0cc1324ce685d19a4ac4948208e7611c0ad3a77406a8c078b94",
+      "sourceCommit": "9b4b14db4c01f5a5df641aa35b8a1a812b25f432",
+      "sourceFingerprint": "c8b3136c280f7302ae88247e3cf87c2d53d41c15b4017f2bcb48fe779eebeeda"
+    }
+  ],
+  "scope": {
+    "newXCTestRun": false,
+    "newReleaseProductRun": false,
+    "macOSExecution": false,
+    "changedMathematicalExpectations": false,
+    "changedProductSources": false,
+    "releaseAcceptance": "pending",
+    "note": "Fresh Linux Debug helpers and offline replay of original Build 75 Debug/Release responses are separate evidence. These results do not complete any original requirement or physical Mac acceptance."
+  }
+}

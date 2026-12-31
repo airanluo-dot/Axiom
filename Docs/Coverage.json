@@ -2086,6 +2086,15 @@
           "sourceFingerprint": "8c9c04f3ee8917ccde3917e04f5b150d75f88477c15c5c28ead7504a720973e7",
           "record": "Docs/Evidence/Cloud-InferenceQuantiles.json",
           "scope": "Student t quantile, including scale and shift, near the median and extreme tails."
+        },
+        {
+          "sourceCommit": "c6b647da7c874e363a241bd8b4f80d0afe310198",
+          "evidenceCommit": "fc8cf9b8e6a5e901f47ccad6e374c5a90974f927",
+          "sourceFingerprint": "f6bea9600f21fbf7f2c7055c30e9fe4d7650f27da507ee62925e1d6bc8d0f2fd",
+          "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52999959451",
+          "record": "Docs/Evidence/StudentInterval-After-C6/Readback.json",
+          "nativeABIRecord": "Docs/Evidence/StudentInterval-Native-E73/Readback.json",
+          "scope": "Finite Student t interval mass retains complete endpoints and Arb bounds before one binary64 projection. Actual source-specific Linux 21 XCTest and CLI/MCP 78 fixed interval, 104 retained inference and 35 retained normal cases passed. The shared job failed before its ABI probe because of a wrong receipt filename; original failure is retained. A separate source-identical C++ ABI run e73f389 passed 36 numeric, 17 boundary/environment and 36 concurrent calls without rerunning Swift/helpers. Root verified both original archives. General positive real degrees, current combined Build 76, Darwin, UI and physical acceptance remain pending."
         }
       ]
     },
@@ -2290,6 +2299,15 @@
           "sourceFingerprint": "02b7b2db6a8007871bf9f260edd95ccea236bf36aa8441064f7b1a57e6181c91",
           "record": "Docs/Evidence/Cloud-ExactDiscrete.json",
           "scope": "Typed discrete source round trips, precise mass and jump comparisons, numeric and exact regressions. See original requests and outcomes."
+        },
+        {
+          "sourceCommit": "c6b647da7c874e363a241bd8b4f80d0afe310198",
+          "evidenceCommit": "fc8cf9b8e6a5e901f47ccad6e374c5a90974f927",
+          "sourceFingerprint": "f6bea9600f21fbf7f2c7055c30e9fe4d7650f27da507ee62925e1d6bc8d0f2fd",
+          "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52999959451",
+          "record": "Docs/Evidence/StudentInterval-After-C6/Readback.json",
+          "nativeABIRecord": "Docs/Evidence/StudentInterval-Native-E73/Readback.json",
+          "scope": "Finite Student t interval mass retains complete endpoints and Arb bounds before one binary64 projection. Actual source-specific Linux 21 XCTest and CLI/MCP 78 fixed interval, 104 retained inference and 35 retained normal cases passed. The shared job failed before its ABI probe because of a wrong receipt filename; original failure is retained. A separate source-identical C++ ABI run e73f389 passed 36 numeric, 17 boundary/environment and 36 concurrent calls without rerunning Swift/helpers. Root verified both original archives. General positive real degrees, current combined Build 76, Darwin, UI and physical acceptance remain pending."
         }
       ]
     },
@@ -4236,6 +4254,14 @@
           "sourceFingerprint": "166d97c19d105931905140b2f8057d3227b95c35cb41fbe24d384b592f6ddfcb",
           "record": "Docs/Evidence/Cloud-ExactAndRoundedEllipses73.json",
           "scope": "Distinct Linux working-copy result: 192 unique XCTest and 38 fixed helper cases distinguish proportion-preserving images from explicitly rounded coefficients; 15 ABI and 42 reference controls. Exact original ZIP and XML read back. Not current integrated or native acceptance."
+        },
+        {
+          "sourceCommit": "9b4b14db4c01f5a5df641aa35b8a1a812b25f432",
+          "evidenceCommit": "66220f18f1644ca297049ac234727253954919c7",
+          "sourceFingerprint": "c8b3136c280f7302ae88247e3cf87c2d53d41c15b4017f2bcb48fe779eebeeda",
+          "run": "https://github.com/airanluo-dot/Axiom/actions/runs/53001396428",
+          "record": "Docs/Evidence/ConicAreaMCPContract/After/Summary.json",
+          "scope": "Restored numericScalar:true on the existing stored-document-measure case; no product arithmetic or tolerance changed. Original Build 75 Debug and Release replies reproduce CLI38/MCP37 and all three original checker issues under the old fixture. Restored contract replays 38/38 per interface, rejects a missing declaration, and passes 44 independent controls. Fresh source-specific Linux Debug helpers pass CLI/MCP38/38. Release replay is not a fresh optimized execution, and current Build 76/native acceptance remains pending."
         }
       ]
     },
@@ -4701,6 +4727,14 @@
           "sourceFingerprint": "166d97c19d105931905140b2f8057d3227b95c35cb41fbe24d384b592f6ddfcb",
           "record": "Docs/Evidence/Cloud-ExactAndRoundedEllipses73.json",
           "scope": "Distinct Linux working-copy result: 192 unique XCTest and 38 fixed helper cases distinguish proportion-preserving images from explicitly rounded coefficients; 15 ABI and 42 reference controls. Exact original ZIP and XML read back. Not current integrated or native acceptance."
+        },
+        {
+          "sourceCommit": "9b4b14db4c01f5a5df641aa35b8a1a812b25f432",
+          "evidenceCommit": "66220f18f1644ca297049ac234727253954919c7",
+          "sourceFingerprint": "c8b3136c280f7302ae88247e3cf87c2d53d41c15b4017f2bcb48fe779eebeeda",
+          "run": "https://github.com/airanluo-dot/Axiom/actions/runs/53001396428",
+          "record": "Docs/Evidence/ConicAreaMCPContract/After/Summary.json",
+          "scope": "Restored numericScalar:true on the existing stored-document-measure case; no product arithmetic or tolerance changed. Original Build 75 Debug and Release replies reproduce CLI38/MCP37 and all three original checker issues under the old fixture. Restored contract replays 38/38 per interface, rejects a missing declaration, and passes 44 independent controls. Fresh source-specific Linux Debug helpers pass CLI/MCP38/38. Release replay is not a fresh optimized execution, and current Build 76/native acceptance remains pending."
         }
       ]
     },
@@ -5023,6 +5057,14 @@
           "sourceFingerprint": "abdebbd7f4c7f77478c0f2aa44bece963ccf487dbcb9c8c01d8a58ccbb573082",
           "record": "Docs/Evidence/Cloud-GeometryMeasurements.json",
           "scope": "8 fixed planar reference cases through CLI and MCP. See each analytic basis and raw responses in the named fixture and archive."
+        },
+        {
+          "sourceCommit": "9b4b14db4c01f5a5df641aa35b8a1a812b25f432",
+          "evidenceCommit": "66220f18f1644ca297049ac234727253954919c7",
+          "sourceFingerprint": "c8b3136c280f7302ae88247e3cf87c2d53d41c15b4017f2bcb48fe779eebeeda",
+          "run": "https://github.com/airanluo-dot/Axiom/actions/runs/53001396428",
+          "record": "Docs/Evidence/ConicAreaMCPContract/After/Summary.json",
+          "scope": "Restored numericScalar:true on the existing stored-document-measure case; no product arithmetic or tolerance changed. Original Build 75 Debug and Release replies reproduce CLI38/MCP37 and all three original checker issues under the old fixture. Restored contract replays 38/38 per interface, rejects a missing declaration, and passes 44 independent controls. Fresh source-specific Linux Debug helpers pass CLI/MCP38/38. Release replay is not a fresh optimized execution, and current Build 76/native acceptance remains pending."
         }
       ]
     },
@@ -10439,8 +10481,8 @@
     "implementationParent": "2806df84f4e310ca1812f36e0b350550067ad2f0",
     "continuation": "Docs/DevelopmentProgress.md",
     "verificationRecord": "Docs/Strict-Build76-Integration.md",
-    "validation": "Source-specific Linux vector-space and ellipse-perimeter results have been verified; this exact Build 76 combined source has not executed. All 358 requirements remain pending final acceptance.",
-    "ciStatus": "Saved on the isolated strict continuation branch. The previous main Build 75 is executing run 52997986447; its portable interface step has failed, diagnostics continue, full result pending.",
+    "validation": "Verified original source-specific Linux spaces/perimeter, Student interval and area-contract evidence. This exact combined Build 76 has not executed; all 358 original requirements remain pending final acceptance.",
+    "ciStatus": "Build 76 is saved on the strict continuation branch without cancelling main Build 75. Last observed run 52997986447: portable completed failure; native distribution succeeded and CLI/MCP interoperability is in progress.",
     "sourceIdentity": "The exact Build 76 checkout and fingerprint must be produced by its future full workflow. Earlier source-specific results are not attributed to this combination.",
     "releaseStatus": "Blocked; all 358 original requirements remain pending final acceptance; Finder has an actual unresolved native automation failure.",
     "latestActualNativeMultiwindow": {
@@ -10969,7 +11011,7 @@
       "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52997986447",
       "status": "in_progress",
       "portableInterfaceStep": "failure",
-      "native": "in_progress",
+      "native": "in_progress; last observed CLI and MCP interoperability after successful distribution",
       "fullAcceptance": "pending",
       "portable": {
         "status": "completed",
@@ -10991,16 +11033,19 @@
             "mcp": 37
           },
           "failedCase": "stored-document-measure",
-          "cause": "The new 38-case fixture omitted the existing numericScalar MCP wrapper metadata; original raw response and expected number agree. A targeted checker correction is in progress, original receipt remains failure."
+          "cause": "The 38-case fixture omitted numericScalar metadata. Original failure stays preserved; targeted contract restoration passed source-specific Debug and original Debug/Release replay checks. See the selected Build 76 integration evidence."
         }
       }
     },
     "nextIntegration76": {
-      "independentReferenceSuites": 77,
+      "independentReferenceSuites": 78,
       "spaces": "686d383ebda154125afd70ac647bea0d0edb3d0b",
       "perimeter": "b876914c86c660ca8de1d42cdf5841586f78210b",
       "readback": "Docs/Evidence/StrictBuild76/SourceSelection.json",
-      "combinedVerification": "not_run"
+      "combinedVerification": "not_run",
+      "studentInterval": "fc8cf9b8e6a5e901f47ccad6e374c5a90974f927",
+      "areaMCPContract": "66220f18f1644ca297049ac234727253954919c7",
+      "studentAreaReadback": "Docs/Evidence/StrictBuild76/StudentAreaIntegration.json"
     },
     "publicationPolicy": "full-acceptance",
     "featureAndPhysicalAcceptanceRequired": true,
