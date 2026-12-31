@@ -9,15 +9,17 @@ enum ElementaryIntersections {
     static func evaluate(_ first: GeometryValue, _ second: GeometryValue) throws -> [GeometryPoint]? {
         try Task.checkCancellation()
         guard let a = try Primitive(first), let b = try Primitive(second) else { return nil }
-        return try projected(candidates(a, b))
+        guard let result = try candidates(a, b) else { return nil }
+        return try projected(result)
     }
 
     static func evaluate(_ first: MathValue, _ second: MathValue) throws -> [MathPoint]? {
         try Task.checkCancellation()
         guard let a = try Primitive(first), let b = try Primitive(second) else { return nil }
+        guard let result = try candidates(a, b) else { return nil }
         let inputExact = first.isExact && second.isExact
         var points: [MathPoint] = []
-        for candidate in try candidates(a, b) {
+        for candidate in result {
             try Task.checkCancellation()
             let point = try MathPoint([candidate.x.mathValue(exact: inputExact), candidate.y.mathValue(exact: inputExact)])
             guard !points.contains(point) else {
@@ -28,9 +30,10 @@ enum ElementaryIntersections {
         return points
     }
 
-    private static func candidates(_ a: Primitive, _ b: Primitive) throws -> [QuadraticPoint] {
+    private static func candidates(_ a: Primitive, _ b: Primitive) throws -> [QuadraticPoint]? {
         let candidates: [QuadraticPoint]
         switch (a, b) {
+        case (.empty, _), (_, .empty): candidates = []
         case (.point(let p), .point(let q)):
             candidates = p == q ? [.rational(p)] : []
         case (.point(let p), .linear(let line)), (.linear(let line), .point(let p)):
@@ -60,6 +63,19 @@ enum ElementaryIntersections {
             if a.circle.center == b.circle.center && a.circle.radiusSquared == b.circle.radiusSquared {
                 candidates = try coincidentArcs(a, b)
             } else { candidates = try circleIntersections(a.circle, b.circle).filter { try a.contains($0) && b.contains($0) } }
+        case (.point(let point), .conic(let conic)), (.conic(let conic), .point(let point)):
+            candidates = conic.value(x: point.x, y: point.y).isZero ? [.rational(point)] : []
+        case (.linear(let line), .conic(let conic)), (.conic(let conic), .linear(let line)):
+            candidates = try lineConicIntersections(line, conic)
+        case (.circle(let circle), .conic(let conic)), (.conic(let conic), .circle(let circle)):
+            guard let result = try conicIntersections(circle.polynomial, conic) else { return nil }
+            candidates = result
+        case (.arc(let arc), .conic(let conic)), (.conic(let conic), .arc(let arc)):
+            guard let result = try conicIntersections(arc.circle.polynomial, conic) else { return nil }
+            candidates = try result.filter { try arc.contains($0) }
+        case (.conic(let first), .conic(let second)):
+            guard let result = try conicIntersections(first, second) else { return nil }
+            candidates = result
         }
         return try candidates.sorted {
             let x = try $0.x.compared(to: $1.x)
@@ -141,10 +157,25 @@ enum ElementaryIntersections {
     private struct ExactCircle {
         var center: ExactPoint
         var radiusSquared: Rational
+        var polynomial: RationalConicPolynomial {
+            get throws { try RationalConicPolynomial(centerX: center.x, centerY: center.y, xSquared: 1, ySquared: 1, constant: -radiusSquared) }
+        }
     }
 
     private enum Primitive {
-        case point(ExactPoint), linear(LinearPath), circle(ExactCircle), arc(ClosedArc)
+        case empty, point(ExactPoint), linear(LinearPath), circle(ExactCircle), arc(ClosedArc), conic(RationalConicPolynomial)
+        init(_ conic: RationalConicPolynomial) throws {
+            if let finite = try conic.finiteLocus() {
+                self = finite.first.map { .point(ExactPoint($0.x, $0.y)) } ?? .empty
+                return
+            }
+            let c = conic.coefficients
+            if c[1].isZero, c[0] == c[2], !c[0].isZero {
+                let x = try (-c[3]).divided(by: 2*c[0]), y = try (-c[4]).divided(by: 2*c[0])
+                let radiusSquared = try x*x + y*y - c[5].divided(by: c[0])
+                self = .circle(ExactCircle(center: ExactPoint(x,y), radiusSquared: radiusSquared))
+            } else { self = .conic(conic) }
+        }
         init?(_ value: GeometryValue) throws {
             switch value {
             case .point(let point): self = .point(try ExactPoint(point))
@@ -177,6 +208,9 @@ enum ElementaryIntersections {
                 }
                 let descriptor = try MathArcDescriptor(arc: object)
                 self = descriptor.radiusSquared.isZero ? .point(ExactPoint(descriptor.center[0], descriptor.center[1])) : .arc(try ClosedArc(descriptor))
+            case .conic(let conic):
+                guard let polynomial = try RationalConicPolynomial(conic) else { return nil }
+                try self.init(polynomial)
             default: return nil
             }
         }
@@ -207,6 +241,9 @@ enum ElementaryIntersections {
             case .arc:
                 let descriptor = try MathArcDescriptor(arc: geometry)
                 self = descriptor.radiusSquared.isZero ? .point(ExactPoint(descriptor.center[0], descriptor.center[1])) : .arc(try ClosedArc(descriptor))
+            case .conic, .ellipse, .hyperbola, .parabola:
+                guard let polynomial = try RationalConicPolynomial(geometry) else { return nil }
+                try self.init(polynomial)
             default: return nil
             }
         }
@@ -475,6 +512,63 @@ enum ElementaryIntersections {
         let discriminant = b * b - 4 * a * c
         let roots = try rootPair(constant: (-b).divided(by: 2 * a), coefficient: Rational(1).divided(by: 2 * a), radicand: discriminant)
         return try roots.filter { try line.interval.contains($0) }.map { QuadraticPoint.along(line, parameter: $0) }
+    }
+
+    private static func lineConicIntersections(_ line: LinearPath, _ conic: RationalConicPolynomial) throws -> [QuadraticPoint] {
+        let c = conic.coefficients, p = line.origin, d = line.direction
+        let a = c[0]*d.x*d.x + c[1]*d.x*d.y + c[2]*d.y*d.y
+        let b = 2*c[0]*p.x*d.x + c[1]*(p.x*d.y+p.y*d.x) + 2*c[2]*p.y*d.y + c[3]*d.x + c[4]*d.y
+        let constant = conic.value(x: p.x, y: p.y)
+        let roots: [QuadraticScalar]
+        if a.isZero {
+            if b.isZero {
+                if constant.isZero { throw GeometryError.nonUniqueIntersection }
+                return []
+            }
+            roots = [try .rational((-constant).divided(by: b))]
+        } else {
+            roots = try rootPair(constant: (-b).divided(by: 2*a), coefficient: Rational(1).divided(by: 2*a), radicand: b*b - 4*a*constant)
+        }
+        return try roots.filter { try line.interval.contains($0) }.map { QuadraticPoint.along(line, parameter: $0) }
+    }
+
+    /// Exact quadratic reductions precede any coordinate projection. A nil
+    /// result leaves a genuinely general quartic to the numerical backend.
+    private static func conicIntersections(_ first: RationalConicPolynomial, _ second: RationalConicPolynomial) throws -> [QuadraticPoint]? {
+        try Task.checkCancellation()
+        let a = first.coefficients, b = second.coefficients
+        if first.isProportional(to: second) { throw GeometryError.nonUniqueIntersection }
+
+        // Equal quadratic parts up to scale leave a line or a nonzero constant.
+        if let pivot = (0..<3).first(where: { !a[$0].isZero }), !b[pivot].isZero {
+            let difference = (0..<6).map { b[$0]*a[pivot] - a[$0]*b[pivot] }
+            if difference.prefix(3).allSatisfy(\.isZero) {
+                let x = difference[3], y = difference[4], constant = difference[5]
+                if x.isZero && y.isZero { return [] }
+                let origin = try !x.isZero ? ExactPoint((-constant).divided(by: x), 0) : ExactPoint(0, (-constant).divided(by: y))
+                let line = LinearPath(origin: origin, direction: ExactPoint(-y,x), interval: .line)
+                return try lineConicIntersections(line, first)
+            }
+        }
+
+        // Concentric, axis-aligned quadratics form a linear system in the two
+        // squared coordinates. The tiny difference between A and C remains
+        // exact, including tangency and empty versus four-point intersections.
+        if a[1].isZero, b[1].isZero, !a[0].isZero, !a[2].isZero, !b[0].isZero, !b[2].isZero {
+            let ax = try (-a[3]).divided(by: 2*a[0]), ay = try (-a[4]).divided(by: 2*a[2])
+            let bx = try (-b[3]).divided(by: 2*b[0]), by = try (-b[4]).divided(by: 2*b[2])
+            let determinant = a[0]*b[2] - b[0]*a[2]
+            if ax == bx, ay == by, !determinant.isZero {
+                let af = first.value(x: ax, y: ay), bf = second.value(x: bx, y: by)
+                let xSquared = try (a[2]*bf - b[2]*af).divided(by: determinant)
+                let ySquared = try (b[0]*af - a[0]*bf).divided(by: determinant)
+                if xSquared < 0 || ySquared < 0 { return [] }
+                let xs = try rootPair(constant: ax, coefficient: 1, radicand: xSquared)
+                let ys = try rootPair(constant: ay, coefficient: 1, radicand: ySquared)
+                return xs.flatMap { x in ys.map { y in QuadraticPoint(x: x, y: y) } }
+            }
+        }
+        return nil
     }
 
     private static func circleIntersections(_ first: ExactCircle, _ second: ExactCircle) throws -> [QuadraticPoint] {

@@ -1,4 +1,5 @@
 import Foundation
+import AxiomMath
 import AxiomNumerics
 
 public struct ConicIntersectionResult: Codable, Sendable {
@@ -16,27 +17,29 @@ public extension GeometryOperations {
         try first.validate(); try second.validate()
         guard tolerance > 0, tolerance < 1, tolerance.isFinite else { throw GeometryError.invalid("Intersection tolerance must lie strictly between zero and one.") }
         let a = try ConicPolynomial(first.coefficients), b = try ConicPolynomial(second.coefficients)
-        if let finite = try a.finiteLocus() { return try validatedConicResult(finite, first: a, second: b, tolerance: tolerance) }
-        if let finite = try b.finiteLocus() { return try validatedConicResult(finite, first: a, second: b, tolerance: tolerance) }
+        if let finite = try a.exact.finiteLocus() { return try exactFiniteConicResult(finite, first: a, second: b, tolerance: tolerance) }
+        if let finite = try b.exact.finiteLocus() { return try exactFiniteConicResult(finite, first: a, second: b, tolerance: tolerance) }
         if a.isProportional(to: b) { throw GeometryError.nonUniqueIntersection }
+        let swappedA = try a.swappingAxes(), swappedB = try b.swappingAxes()
+        let resultants = try [RationalConicPolynomial.resultant(a.exact,b.exact), RationalConicPolynomial.resultant(swappedA.exact,swappedB.exact)]
+        // For non-proportional real quadratics a common polynomial factor is
+        // a real line. Empty/singleton loci were handled above. Only an exact
+        // zero resultant may establish an infinite common component.
+        if resultants.contains(where: { $0.allSatisfy(\.isZero) }) { throw GeometryError.nonUniqueIntersection }
         for firstLine in try a.degenerateLineFactors() { for secondLine in try b.degenerateLineFactors() {
             let exact = firstLine == secondLine
             let close = abs(firstLine.a - secondLine.a) <= 32 * Double.ulpOfOne && abs(firstLine.b - secondLine.b) <= 32 * Double.ulpOfOne && abs(firstLine.c - secondLine.c) <= 32 * Double.ulpOfOne * max(1, max(abs(firstLine.c), abs(secondLine.c)))
-            if exact && a.isExactlyDegenerate && b.isExactlyDegenerate { throw GeometryError.nonUniqueIntersection }
-            if close { throw GeometryError.invalid("The conics nearly share a line component; their finite intersections cannot be separated reliably at binary64 precision.") }
+            if exact || close { throw GeometryError.invalid("The conics nearly share a line component; their finite intersections cannot be separated reliably at binary64 precision.") }
         } }
         var candidates: [GeometryPoint] = []
-        var zeroResultant = false
         for swap in [false, true] {
-            let p = swap ? a.swappingAxes() : a, q = swap ? b.swappingAxes() : b
-            let resultant = try ConicPolynomial.resultant(p, q)
-            guard resultant.allSatisfy(\.isFinite) else { throw GeometryError.invalid("Conic elimination overflowed.") }
-            if resultant.allSatisfy({ $0 == 0 }) { zeroResultant = true; continue }
+            let p = swap ? swappedA : a, q = swap ? swappedB : b
+            let resultant = try ConicPolynomial.projectResultant(resultants[swap ? 1 : 0])
             let roots = try LowDegreePolynomial.realRoots(resultant, tolerance: min(tolerance * 0.01, 1e-13))
             for x in roots {
                 let pY = p.yCoefficients(at: x), qY = q.yCoefficients(at: x)
                 let pScale = pY.map(abs).max() ?? 0, qScale = qY.map(abs).max() ?? 0
-                if pScale == 0 && qScale == 0 { throw GeometryError.nonUniqueIntersection }
+                if pScale == 0 && qScale == 0 { throw GeometryError.invalid("Back-substitution cancelled at numerical precision; the exact conics have no certified common component.") }
                 let selected = pScale >= qScale ? pY : qY
                 let ys = try LowDegreePolynomial.realRoots(selected, tolerance: min(tolerance * 0.01, 1e-13))
                 for y in ys {
@@ -45,13 +48,22 @@ public extension GeometryOperations {
                 }
             }
         }
-        if zeroResultant {
-            // Non-proportional real quadratic polynomials with a zero resultant share
-            // a line factor. Empty and singleton real loci were handled above.
-            guard a.isExactlyDegenerate && b.isExactlyDegenerate else { throw GeometryError.invalid("The conics are numerically coincident or nearly share a component, but an infinite intersection could not be distinguished at this precision. Rescale the coefficients or use a smaller tolerance.") }
-            throw GeometryError.nonUniqueIntersection
-        }
         return try validatedConicResult(candidates, first: a, second: b, tolerance: tolerance)
+    }
+
+    private static func exactFiniteConicResult(_ candidates: [(x: Rational, y: Rational)], first: ConicPolynomial, second: ConicPolynomial, tolerance: Double) throws -> ConicIntersectionResult {
+        let common = candidates.filter { first.exact.value(x: $0.x,y: $0.y).isZero && second.exact.value(x: $0.x,y: $0.y).isZero }
+        let points = try common.map { point in
+            let x = try point.x.roundedBinary64(), y = try point.y.roundedBinary64()
+            guard x.isFinite, y.isFinite, x != 0 || point.x.isZero, y != 0 || point.y.isZero else {
+                throw GeometryError.invalid("An exact singleton conic intersection is outside binary64 coordinate range.")
+            }
+            return GeometryPoint(x: x,y: y)
+        }
+        let residual = points.map { max(first.residual($0),second.residual($0)) }.max() ?? 0
+        return ConicIntersectionResult(points: points, maximumNormalizedResidual: residual, tolerance: tolerance,
+            method: "Exact rational finite-locus classification and incidence; certified MPFR coordinate projection",
+            notes: ["Tolerance does not change the empty or singleton intersection classification."])
     }
 
     private static func validatedConicResult(_ candidates: [GeometryPoint], first: ConicPolynomial, second: ConicPolynomial, tolerance: Double) throws -> ConicIntersectionResult {
@@ -72,15 +84,21 @@ public extension GeometryOperations {
 private struct ConicPolynomial {
     /// A*x² + B*x*y + C*y² + D*x + E*y + F.
     let coefficients: [Double]
+    let exact: RationalConicPolynomial
     init(_ coefficients: [Double]) throws {
         guard coefficients.count == 6, coefficients.allSatisfy(\.isFinite), let scale = coefficients.map(abs).max(), scale > 0 else { throw GeometryError.invalid("Finite conic coefficients are required for intersection.") }
         // Power-of-two scaling preserves binary coefficients exactly, including
         // algebraic cancellations identifying shared degenerate line factors.
         self.coefficients = coefficients.map { $0 / scale.binade }
         guard zip(coefficients, self.coefficients).allSatisfy({ $0.0 == 0 || $0.1 != 0 }) else { throw GeometryError.invalid("Conic coefficient normalization underflowed. Rescale the geometry.") }
+        let factor = try Rational(exactBinary64: scale.binade)
+        let normalized = try self.coefficients.map { try Rational(exactBinary64: $0) }
+        guard try zip(coefficients, normalized).allSatisfy({ try Rational(exactBinary64: $0.0) == $0.1 * factor }) else {
+            throw GeometryError.invalid("Conic coefficient normalization lost a nonzero coefficient component.")
+        }
+        exact = try RationalConicPolynomial(normalized)
     }
-    private init(normalized: [Double]) { coefficients = normalized }
-    func swappingAxes() -> Self { let c = coefficients; return Self(normalized: [c[2],c[1],c[0],c[4],c[3],c[5]]) }
+    func swappingAxes() throws -> Self { let c = coefficients; return try Self([c[2],c[1],c[0],c[4],c[3],c[5]]) }
     func value(_ p: GeometryPoint) -> Double {
         let c = coefficients
         return (c[0] * p.x + c[1] * p.y + c[3]) * p.x + (c[2] * p.y + c[4]) * p.y + c[5]
@@ -99,14 +117,8 @@ private struct ConicPolynomial {
         let c = coefficients
         return GeometryPoint(x: 2 * c[0] * p.x + c[1] * p.y + c[3], y: c[1] * p.x + 2 * c[2] * p.y + c[4])
     }
-    var isExactlyDegenerate: Bool {
-        let c = coefficients
-        return 4*c[0]*c[2]*c[5] + c[1]*c[3]*c[4] - c[0]*c[4]*c[4] - c[2]*c[3]*c[3] - c[5]*c[1]*c[1] == 0
-    }
     func isProportional(to other: Self) -> Bool {
-        guard let pivot = coefficients.indices.max(by: { abs(coefficients[$0]) < abs(coefficients[$1]) }), other.coefficients[pivot] != 0 else { return false }
-        let ratio = other.coefficients[pivot] / coefficients[pivot]
-        return zip(coefficients, other.coefficients).allSatisfy { $0.0 * ratio == $0.1 }
+        exact.isProportional(to: other.exact)
     }
     func degenerateLineFactors() throws -> [GeometryLine] {
         let c = coefficients
@@ -138,63 +150,17 @@ private struct ConicPolynomial {
         }
         return []
     }
-    /// nil denotes an infinite real locus; [] and [point] are finite degeneracies.
-    func finiteLocus() throws -> [GeometryPoint]? {
-        let c = coefficients, determinant = 4 * c[0] * c[2] - c[1] * c[1]
-        if determinant < 0 { return nil }
-        if determinant > 0 {
-            let center = GeometryPoint(x: (c[1] * c[4] - 2 * c[2] * c[3]) / determinant, y: (c[1] * c[3] - 2 * c[0] * c[4]) / determinant)
-            guard center.isFinite else { throw GeometryError.invalid("A conic center exceeded numerical range.") }
-            let shifted = c[5] + (c[3] * center.x + c[4] * center.y) / 2
-            guard shifted.isFinite else { throw GeometryError.invalid("Conic degeneracy classification overflowed.") }
-            if shifted == 0 { return [center] }
-            return (shifted > 0) == (c[0] > 0) ? [] : nil
+    static func projectResultant(_ coefficients: [Rational]) throws -> [Double] {
+        let scale = coefficients.map { $0 < 0 ? -$0 : $0 }.max() ?? 0
+        guard !scale.isZero else { throw GeometryError.nonUniqueIntersection }
+        return try coefficients.map { coefficient in
+            let normalized = try coefficient.divided(by: scale)
+            let value = try normalized.roundedBinary64()
+            guard value.isFinite, value != 0 || normalized.isZero else {
+                throw GeometryError.invalid("A nonzero exact conic resultant coefficient is outside binary64 range.")
+            }
+            return value
         }
-        if c[0] == 0 { return try swappingAxes().finiteRankOneLocus() }
-        return try finiteRankOneLocus()
-    }
-    private func finiteRankOneLocus() throws -> [GeometryPoint]? {
-        let c = coefficients
-        guard c[0] != 0 else { throw GeometryError.invalid("The quadratic part vanished at the available precision.") }
-        let linear = c[4] - c[1] * c[3] / (2 * c[0])
-        if linear != 0 { return nil }
-        let shifted = c[5] - c[3] * c[3] / (4 * c[0])
-        guard shifted.isFinite else { throw GeometryError.invalid("Degenerate conic classification overflowed.") }
-        return shifted == 0 || (shifted > 0) != (c[0] > 0) ? nil : []
-    }
-
-    static func resultant(_ first: Self, _ second: Self) throws -> [Double] {
-        let p = first.coefficients, q = second.coefficients
-        let a = [p[2]], b = [p[4],p[1]], c = [p[5],p[3],p[0]]
-        let d = [q[2]], e = [q[4],q[1]], f = [q[5],q[3],q[0]]
-        let pDegree = p[2] != 0 ? 2 : (b.contains { $0 != 0 } ? 1 : 0)
-        let qDegree = q[2] != 0 ? 2 : (e.contains { $0 != 0 } ? 1 : 0)
-        if pDegree == 0 { return c }
-        if qDegree == 0 { return f }
-        if pDegree == 1 && qDegree == 1 { return try subtract(multiply(b,f), multiply(c,e)) }
-        let afcd = try subtract(multiply(a,f), multiply(c,d))
-        let aebd = try subtract(multiply(a,e), multiply(b,d))
-        let bfce = try subtract(multiply(b,f), multiply(c,e))
-        return try subtract(multiply(afcd,afcd), multiply(aebd,bfce))
-    }
-    private static func multiply(_ a: [Double], _ b: [Double]) throws -> [Double] {
-        var result = Array(repeating: 0.0, count: a.count + b.count - 1)
-        for i in a.indices { for j in b.indices {
-            let product = a[i] * b[j]
-            guard product != 0 || a[i] == 0 || b[j] == 0 else { throw GeometryError.invalid("Conic elimination underflowed. Rescale the geometry before intersecting it.") }
-            result[i+j] += product
-        } }
-        return result
-    }
-    private static func subtract(_ a: [Double], _ b: [Double]) -> [Double] {
-        let count: Int = max(a.count, b.count)
-        var result: [Double] = Array(repeating: 0.0, count: count)
-        for index in 0..<count {
-            let left: Double = index < a.count ? a[index] : 0.0
-            let right: Double = index < b.count ? b[index] : 0.0
-            result[index] = left - right
-        }
-        return result
     }
     static func refine(_ initial: GeometryPoint, first: Self, second: Self) -> GeometryPoint? {
         var point = initial

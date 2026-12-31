@@ -15,7 +15,7 @@ public enum GeometryFunctionBridge {
                 if let points = try GeometryOperations.elementaryIntersections(arguments[0], arguments[1]) {
                     return .list(points.map(MathValue.point))
                 }
-                let result = try GeometryOperations.intersections(geometryValue(arguments[0]), geometryValue(arguments[1]))
+                let result = try GeometryOperations.intersections(intersectionGeometryValue(arguments[0]), intersectionGeometryValue(arguments[1]))
                 return .list(try result.map { try mathValue(.point($0)) })
             case .circumcircle:
                 guard arguments.count == 3 else { throw AutomationError.invalidArgument("A circumcircle requires three points") }
@@ -97,6 +97,14 @@ public enum GeometryFunctionBridge {
             guard number.isFinite, number != 0 || ratio.isZero else { throw AutomationError.notSupported("Geometry coefficient normalization exceeds binary64 range") }
             return number
         }
+    }
+
+    private static func intersectionGeometryValue(_ value: MathValue) throws -> GeometryValue {
+        if let object = value.geometryValue,
+           let conic = try GeometryOperations.certifiedQuadraticProjection(of: object) {
+            return .conic(conic)
+        }
+        return try geometryValue(value)
     }
 
     public static func geometryValue(_ value: MathValue) throws -> GeometryValue {

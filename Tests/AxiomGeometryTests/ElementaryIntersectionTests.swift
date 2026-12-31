@@ -108,10 +108,12 @@ final class ElementaryIntersectionTests: XCTestCase {
     func testFormerlyUnsupportedArcLineCaseNowUsesItsActualRadianBounds() throws {
         let arc = GeometryValue.arc(try GeometryArc(center: origin, radius: 1, startAngle: 0, sweepAngle: .pi / 2))
         XCTAssertEqual(try GeometryOperations.intersections(arc, horizontal(0)), [GeometryPoint(x: 1, y: 0)])
-        // A general conic is still a separately unimplemented arc pairing;
-        // this new elementary path must not substitute the whole circle.
         let conic = GeometryValue.conic(.ellipse(center: origin, semiMajor: 2, semiMinor: 1, rotation: 0))
-        XCTAssertThrowsError(try GeometryOperations.intersections(arc, conic)) { error in
+        // The ellipse meets the supporting circle at (0,+-1). The stored
+        // binary64 pi/2 is below the true angle, so neither point is on this arc.
+        XCTAssertTrue(try GeometryOperations.intersections(arc, conic).isEmpty)
+        let rotated = GeometryValue.conic(.ellipse(center: origin, semiMajor: 2, semiMinor: 1, rotation: .pi/4))
+        XCTAssertThrowsError(try GeometryOperations.intersections(arc, rotated)) { error in
             guard case GeometryError.unsupported = error else { return XCTFail("Expected explicit unsupported arc-conic, got \(error)") }
         }
     }
