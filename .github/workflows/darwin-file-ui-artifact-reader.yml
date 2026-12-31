@@ -1,0 +1,141 @@
+name: Read original Darwin UI evidence
+on:
+  push:
+    branches: [codex/darwin-file-ui-artifact-reader-20261231]
+    paths: [.github/workflows/darwin-file-ui-artifact-reader.yml]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  read-original:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - name: Read and verify the immutable original ZIP without running product code
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'PY'
+          import base64, hashlib, io, json, os, plistlib, subprocess
+          from pathlib import Path
+          from urllib.error import HTTPError
+          from urllib.request import Request, build_opener, HTTPRedirectHandler, urlopen
+          import zipfile
+
+          root = Path.cwd().resolve()
+          source = subprocess.check_output(
+              ['git', '-c', f'safe.directory={root}', '-C', str(root), 'rev-parse', 'HEAD'],
+              text=True).strip()
+          assert len(source) == 40 and source == os.environ['GITHUB_SHA']
+          output = root / 'artifacts/darwin-ui-original-readback'
+          output.mkdir(parents=True, exist_ok=False)
+          artifact_id = 18329402003
+          expected_bytes = 16630428
+          expected_sha = 'fd613aa1880262d587f3a77676b2a2db1da0c348971cba8b897e4d52df52a88f'
+          original_source = '798d558a7d150c069d8f28fb519886bc4e921160'
+          headers = {'Authorization': 'Bearer ' + os.environ['GH_TOKEN'],
+                     'Accept': 'application/vnd.github+json',
+                     'X-GitHub-Api-Version': '2022-11-28',
+                     'User-Agent': 'Axiom-immutable-artifact-reader'}
+          api = f'https://api.github.com/repos/airanluo-dot/Axiom/actions/artifacts/{artifact_id}'
+          with urlopen(Request(api, headers=headers), timeout=60) as response:
+              metadata_raw = response.read()
+          metadata = json.loads(metadata_raw)
+          assert metadata['id'] == artifact_id and metadata['size_in_bytes'] == expected_bytes
+          assert metadata['digest'] == 'sha256:' + expected_sha and not metadata['expired']
+          assert metadata['workflow_run']['id'] == 52961519887
+          assert metadata['workflow_run']['head_sha'] == original_source
+          class NoRedirect(HTTPRedirectHandler):
+              def redirect_request(self, request, fp, code, message, response_headers, newurl):
+                  return None
+          opener = build_opener(NoRedirect())
+          try:
+              response = opener.open(Request(api + '/zip', headers=headers), timeout=60)
+          except HTTPError as error:
+              if error.code != 302:
+                  raise
+              location = error.headers['Location']
+              assert location.startswith('https://')
+              # The signed storage URL is fetched without forwarding the API token.
+              response = urlopen(location, timeout=60)
+          with response:
+              raw = response.read(expected_bytes + 1)
+          actual_sha = hashlib.sha256(raw).hexdigest()
+          assert len(raw) == expected_bytes and actual_sha == expected_sha
+          (output / 'ArtifactMetadata.json').write_bytes(metadata_raw)
+          wanted = [
+              'native-student-ui/NativeStudentUIResults.json',
+              'native-student-ui/UIResults.json',
+              'native-student-ui/StatisticalUIResults.json',
+              'native-student-ui/StatisticalSettingsUIResults.json',
+              'native-student-ui/PointCoordinateCopy.json',
+              'native-student-ui/ReadbackResults.json',
+              'native-student-ui/Logs/test-without-building.log',
+              'native-student-ui/Logs/xcresult-summary.log',
+              'native-readout/tests.xml',
+              'native-readout/tests-swift-testing.xml',
+              'native-readout/readouts.log',
+          ]
+          observation_prefix = 'native-readout/observations/'
+          receipt = {'schemaVersion': 1, 'readerSourceCommit': source,
+                     'originalSourceCommit': original_source, 'originalRunID': 52961519887,
+                     'originalJobID': 163975243256, 'artifactID': artifact_id,
+                     'zipBytes': len(raw), 'zipSHA256': actual_sha,
+                     'files': [], 'missing': [], 'productExecuted': False,
+                     'nativeTestsExecuted': False, 'originalZIPPrinted': False}
+          with zipfile.ZipFile(io.BytesIO(raw)) as archive:
+              entries = archive.infolist()
+              assert len({entry.filename for entry in entries}) == len(entries)
+              members = {}
+              for entry in entries:
+                  if entry.is_dir():
+                      continue
+                  canonical = entry.filename.removeprefix('artifacts/')
+                  assert canonical not in members, 'Ambiguous normalized archive member'
+                  members[canonical] = entry
+              observations = sorted(path for path in members if path.startswith(observation_prefix))
+              receipt['observationMembers'] = observations
+              if not observations:
+                  receipt['missing'].append(observation_prefix)
+              selected_bytes = 0
+              for path in wanted + observations:
+                  if path not in members:
+                      receipt['missing'].append(path)
+                      print('AXIOM_DARWIN_ORIGINAL_MISSING ' + json.dumps({'path': path}), flush=True)
+                      continue
+                  entry = members[path]
+                  assert not Path(path).is_absolute() and '..' not in Path(path).parts
+                  assert entry.file_size <= 8 * 1024 * 1024
+                  content = archive.read(entry)
+                  assert len(content) == entry.file_size
+                  selected_bytes += len(content)
+                  assert selected_bytes <= 24 * 1024 * 1024
+                  digest = hashlib.sha256(content).hexdigest()
+                  destination = output / path
+                  destination.parent.mkdir(parents=True, exist_ok=True)
+                  destination.write_bytes(content)
+                  encoded = base64.b64encode(content).decode('ascii')
+                  record = {'path': path, 'originalPath': entry.filename,
+                            'bytes': len(content), 'sha256': digest,
+                            'crc32': entry.CRC, 'chunks': (len(encoded) + 4095) // 4096,
+                            'base64Characters': len(encoded)}
+                  receipt['files'].append(record)
+                  print('AXIOM_DARWIN_ORIGINAL_BEGIN ' + json.dumps(record), flush=True)
+                  for index in range(0, len(encoded), 4096):
+                      print('AXIOM_DARWIN_ORIGINAL_DATA ' + json.dumps({
+                          'path': path, 'index': index // 4096,
+                          'data': encoded[index:index + 4096]}), flush=True)
+                  print('AXIOM_DARWIN_ORIGINAL_END ' + json.dumps(record), flush=True)
+          (output / 'Readback.json').write_text(json.dumps(receipt, indent=2) + '\n')
+          print('AXIOM_DARWIN_ORIGINAL_READBACK ' + json.dumps(receipt), flush=True)
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: ${{ always() }}
+        with:
+          name: Axiom-original-darwin-ui-readback-798d558
+          path: artifacts/darwin-ui-original-readback/
+          if-no-files-found: error
+          retention-days: 14
