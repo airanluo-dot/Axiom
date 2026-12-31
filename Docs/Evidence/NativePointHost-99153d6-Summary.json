@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "sourceCommit": "99153d6d9e54e6910e9e8b01702cbcbcdec467a9",
+  "workflow": "https://github.com/airanluo-dot/Axiom/actions/runs/52958617733",
+  "job": "https://github.com/airanluo-dot/Axiom/actions/runs/52958617733/job/163965676133",
+  "artifact": {
+    "id": 18326649967,
+    "bytes": 34127,
+    "sha256": "3cd788c1b633bd945c9501279e042476f941da7bca4195bc2ce74da157d15ec8"
+  },
+  "status": "failed",
+  "productSourceChanged": false,
+  "originalAssertionLinesUnchanged": true,
+  "actualXML": {
+    "original": {
+      "methods": [
+        "testHostedPointReadoutPreservesUpdatedNamesSignedZeroAndFullPrecision",
+        "testHostedPointReadoutHasNativeAXLabelValueAndSelectableCoordinates"
+      ],
+      "total": 2,
+      "failed": 2,
+      "skipped": 0
+    },
+    "launched": {
+      "methods": [
+        "testHostedPointReadoutHasNativeAXLabelValueAndSelectableCoordinates",
+        "testHostedPointReadoutPreservesUpdatedNamesSignedZeroAndFullPrecision"
+      ],
+      "total": 2,
+      "failed": 2,
+      "skipped": 0
+    }
+  },
+  "observations": {
+    "allDirectPasteboardControlsPassed": true,
+    "selectedEditorTypes": [
+      "NSStringPboardType"
+    ],
+    "hostedAXTreesRemainEmpty": true,
+    "regularActivationRequestedButActiveAndKeyUnobserved": true
+  },
+  "limits": [
+    "The original lifecycle phase includes observational AX and pasteboard queries; it is not a byte-identical rerun of the uninstrumented Build 67 probe.",
+    "The regular-activation request changed the activation policy but never observed an active application, key window, or visible occlusion state.",
+    "The editor advertised only NSStringPboardType; requesting public.utf8-plain-text is not its advertised write contract in these processes.",
+    "This result does not establish one root cause for clipboard and AX failures or imply the real application's already passed AX workflow failed."
+  ]
+}

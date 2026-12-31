@@ -19,7 +19,16 @@ STEPS = {'stat00-empty-workspace', 'stat01-input-1', 'stat01-input-2', 'stat01-i
          'stat04-location', 'stat04-system-open-panel', 'stat05-reopened-1',
          'stat05-reopened-2', 'stat05-reopened-3', 'stat06-canvas-after-reopen',
          'stat99-final-ui-state', 'stat-failure'}
-ALLOWED = {RECEIPT, 'stat00-open-panel-accessibility.txt'} | {
+SETTINGS_RECEIPT = 'StatisticalSettingsUIResults.json'
+SETTINGS_STEPS = {
+    'settings07-save-as-menu', 'settings07-location', 'settings07-system-save-panel',
+    'settings08-histogram', 'settings09-dotplot', 'settings10-box-drafts',
+    'settings11-applied', 'settings11-canvas-applied', 'settings12-undo', 'settings12-canvas-undo',
+    'settings13-redo', 'settings13-canvas-redo', 'settings14-location', 'settings14-system-open-panel',
+    'settings15-reopened-1', 'settings15-reopened-2', 'settings15-reopened-3',
+    'settings15-canvas-reopened', 'settings-failure'}
+STEPS |= SETTINGS_STEPS
+ALLOWED = {RECEIPT, SETTINGS_RECEIPT, 'stat00-open-panel-accessibility.txt'} | {
     name + suffix for name in STEPS for suffix in ('.png', '-accessibility.txt')}
 
 
@@ -92,6 +101,46 @@ def export_evidence(output, expected_app=None):
                       and canvas['png'].endswith('.png')
                       and ledger['files'][canvas['png']] == canvas.get('pngSHA256'),
                       'Statistical Canvas bytes differ from ' + key)
+        if SETTINGS_RECEIPT in files:
+            settings = parse_json(files[SETTINGS_RECEIPT])
+            configured = output.resolve() / 'Documents/ConfiguredStatisticalWorkflow.axiom'
+            check(type(settings.get('schemaVersion')) is int and settings['schemaVersion'] == 1
+                  and settings.get('kind') == 'axiom-native-statistical-settings'
+                  and settings.get('test') == TEST_NAME and type(settings.get('nativeUIExecuted')) is bool
+                  and settings.get('status') in ('running', 'failed', 'passed'),
+                  'Malformed statistical settings receipt')
+            check(settings.get('appPath') == ui['appPath']
+                  and settings.get('originalDocumentPath') == str(document)
+                  and settings.get('configuredDocumentPath') == str(configured),
+                  'Settings evidence belongs to another app or document')
+            if settings['status'] == 'passed':
+                check(configured.is_file() and not configured.is_symlink() and document.is_file()
+                      and not document.is_symlink(), 'The UI did not save both statistical documents')
+                configured_hash = hashlib.sha256(configured.read_bytes()).hexdigest()
+                original_hash = hashlib.sha256(document.read_bytes()).hexdigest()
+                check(settings.get('nativeUIExecuted') is True
+                      and settings.get('configuredSavedSHA256') == settings.get('configuredReopenedSHA256') == configured_hash
+                      and settings.get('originalDocumentSHA256') == settings.get('originalDocumentSHA256After') == original_hash,
+                      'Settings receipt differs from the actual native files')
+            for key in ('appliedCanvas', 'undoCanvas', 'redoCanvas', 'reopenedCanvas'):
+                if key in settings or settings['status'] == 'passed':
+                    canvas = settings.get(key)
+                    check(isinstance(canvas, dict) and canvas.get('png') in files
+                          and canvas['png'].endswith('.png')
+                          and ledger['files'][canvas['png']] == canvas.get('pngSHA256'),
+                          'Actual settings Canvas bytes differ from ' + key)
+        if 'configurationWorkflow' in ui:
+            binding = ui['configurationWorkflow']
+            check(isinstance(binding, dict) and binding.get('status') == 'passed'
+                  and binding.get('evidence') == SETTINGS_RECEIPT and SETTINGS_RECEIPT in files
+                  and binding.get('evidenceSHA256') == ledger['files'][SETTINGS_RECEIPT],
+                  'The parent statistical result is not bound to its original settings attachment')
+            settings = parse_json(files[SETTINGS_RECEIPT])
+            check(settings.get('status') == 'passed'
+                  and binding.get('configuredDocumentPath') == settings.get('configuredDocumentPath')
+                  and binding.get('configuredDocumentSHA256') == settings.get('configuredReopenedSHA256')
+                  and binding.get('originalDocumentSHA256') == settings.get('originalDocumentSHA256After'),
+                  'Settings and parent statistical file identities differ')
     for name in files:
         target = output / name
         check(not target.exists() and not target.is_symlink(), 'Prior statistical evidence must be preserved')

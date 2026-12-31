@@ -9,7 +9,31 @@ import xml.etree.ElementTree as ET
 
 from version import ROOT
 
+LISTING_TESTS = {
+    'AxiomDocumentTests.DocumentListingTests': [
+        'testHiddenFilesAndDirectoriesKeepExistingEnumerationSemantics',
+        'testFileSymlinkRetainsItsNameWithoutFollowingDirectoryLinks',
+        'testListingDoesNotDecodeAnInProgressRegularDocument',
+        'testNonrecursiveReturnsFilesWithoutDirectoriesNamedAxiom',
+        'testRecursiveReturnsDescendantsWithoutDocumentNamedDirectories',
+    ],
+    'AxiomAutomationTests.DocumentListScopeTests': [
+        'testOnlyUsableAliasesAreReturnedAndDepthIsExplicit',
+    ],
+    'AxiomAutomationTests.ListedPathSpellingTests': [
+        'testDirectReaderKeepsTheRequestedParentAndTheAliasName',
+        'testScopedReaderDoesNotRewriteAbsoluteOrRelativeDirectoryNames',
+        'testDirectoryEntriesKeepTheSelectedNameAndReportLinkTypes',
+        'testRetargetedRootDoesNotPublishPathsOutsideTheOriginalAuthorization',
+    ],
+    'AxiomDocumentTests.DocumentFileOperationsTests': [
+        'testTrashUsesNativeServiceOrExplicitUnsupportedError',
+        'testCopyPreservesOriginalBytesIdentityAndRevision',
+        'testTypedListingsPreserveHiddenAndLinkSemantics',
+    ],
+}
 XCTESTS = {
+    **LISTING_TESTS,
     'AxiomAutomationTests.NativeSpatialExportContextTests': [
         'testNativePNGUsesOneCaptureAndNextExportReadsFreshDefinitions',
         'testNativePDFSharesOneCaptureAcrossTwoAndThreeDimensionalBlocks',
@@ -22,6 +46,7 @@ XCTESTS = {
     'AxiomAppTests.NativePointReadoutTests': [
         'testHostedPointReadoutHasNativeAXLabelValueAndSelectableCoordinates',
         'testHostedPointReadoutPreservesUpdatedNamesSignedZeroAndFullPrecision',
+        'testHostedPointReadoutCopiesAdvertisedNativeSelectionTypes',
     ],
     'AxiomAutomationTests.StatisticalFenceRenderingTests': [
         'testNativeCoreGraphicsSeparatesTheOutlierFromTheWhisker',

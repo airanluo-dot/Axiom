@@ -171,6 +171,9 @@ final class StudentWorkflowUITests: XCTestCase {
                                           "preserve-original-window-and-file"]
             try write(receipt, to: output)
             app.typeKey("w", modifierFlags: .command)
+            try wait(element("workspace.insert", app), predicate: "exists == false",
+                     message: "The final point document did not close before relaunch")
+            output.testDocumentIsOpen = false
         } catch {
             receipt["status"] = "failed"
             receipt["applicationStateAtFailure"] = String(describing: app.state)
@@ -243,9 +246,32 @@ final class StudentWorkflowUITests: XCTestCase {
                 try wait(panel, predicate: "exists == false", message: "New Document did not dismiss the Open panel")
                 receipt["newDocumentCommand"] = "NSOpenPanel.NewDocumentButton"
             } else if workspace.exists {
-                try require(app.windows.buttons["新建表达式"].firstMatch.exists,
-                            "The statistical test requires a new, empty workspace")
-                receipt["newDocumentCommand"] = "empty-application-window"
+                let empty = app.windows.buttons["新建表达式"].firstMatch
+                if empty.waitForExistence(timeout: 10) {
+                    receipt["newDocumentCommand"] = "empty-application-window"
+                } else {
+                    // Do not edit, close or capture an unknown restored document.
+                    // A prior fixture must match its real saved block identity.
+                    let rows = app.descendants(matching: .any).matching(
+                        NSPredicate(format: "identifier BEGINSWITH %@", "workspace.block.row."))
+                    receipt["launchWindowCount"] = app.windows.count
+                    receipt["launchBlockCount"] = rows.count
+                    try writeStatistical(receipt, to: output)
+                    let pointURL = document.deletingLastPathComponent().appendingPathComponent("DraggedPoint.axiom")
+                    guard app.windows.count == 1, rows.count == 1,
+                          let data = try? Data(contentsOf: pointURL),
+                          let point = try JSONSerialization.jsonObject(with: data) as? [String: Any],
+                          let blocks = point["blocks"] as? [[String: Any]], blocks.count == 1,
+                          let id = blocks.first?["id"] as? String, UUID(uuidString: id) != nil,
+                          rows.firstMatch.identifier == "workspace.block.row." + id else {
+                        throw WorkflowFailure(message: "The statistical test requires a new, empty workspace")
+                    }
+                    app.typeKey("w", modifierFlags: .command)
+                    try wait(workspace, predicate: "exists == false", message: "Restored point fixture stayed open")
+                    try require(try Data(contentsOf: pointURL) == data, "Closing the restored fixture changed its bytes")
+                    app.typeKey("n", modifierFlags: .command)
+                    receipt["newDocumentCommand"] = "command-n-after-restored-point"
+                }
             } else {
                 app.typeKey("n", modifierFlags: .command)
                 receipt["newDocumentCommand"] = "command-n"
@@ -307,6 +333,13 @@ final class StudentWorkflowUITests: XCTestCase {
             try writeStatistical(receipt, to: output)
             try require(after["passed"] as? Bool == true, "Statistical Canvas probes failed after reopen; inspect retained PNG and coordinates")
             try require(reopened == saved, "Native reopening or selection changed the saved statistical workspace bytes")
+            receipt["defaultWorkflowStatus"] = "passed"
+            receipt["currentStep"] = "statistical-settings"
+            try writeStatistical(receipt, to: output)
+            receipt["configurationWorkflow"] = try verifyStatisticalSettings(
+                original: document, originalBytes: saved,
+                configured: outputURL.appendingPathComponent("Documents/ConfiguredStatisticalWorkflow.axiom"),
+                appPath: appURL.path, app: app, output: output)
             receipt["currentStep"] = "complete"
             receipt["completedSteps"] = ["new", "type-three-statistical-expressions", "inspect-three-summaries",
                 "probe-three-native-graphs", "system-save-panel", "close", "system-open-panel",
@@ -467,6 +500,581 @@ final class StudentWorkflowUITests: XCTestCase {
         output.files["StatisticalUIResults.json"] = try JSONSerialization.data(withJSONObject: receipt, options: [.prettyPrinted, .sortedKeys])
     }
 
+
+    @MainActor
+    private func verifyStatisticalSettings(original: URL, originalBytes: Data, configured: URL,
+                                           appPath: String, app: XCUIApplication,
+                                           output: EvidenceState) throws -> [String: Any] {
+        try require(!FileManager.default.fileExists(atPath: configured.path), "Refusing to replace a configured statistical document")
+        try require(try Data(contentsOf: original) == originalBytes, "The default statistical document changed before settings")
+        let configuredOptions: [[String: Any]] = [
+            ["alignment": "left", "scale": "density", "position": "exact", "excludeOutliers": true, "verticalOffset": 1, "boxHeight": 1],
+            ["alignment": "left", "scale": "count", "position": "binned", "excludeOutliers": true, "verticalOffset": 1, "boxHeight": 1],
+            ["alignment": "center", "scale": "count", "position": "exact", "excludeOutliers": false, "verticalOffset": -3, "boxHeight": 2]
+        ]
+        let undoneOptions: [[String: Any]] = [
+            ["alignment": "left", "scale": "density", "position": "exact", "excludeOutliers": true, "verticalOffset": 1, "boxHeight": 1],
+            ["alignment": "left", "scale": "count", "position": "binned", "excludeOutliers": true, "verticalOffset": 1, "boxHeight": 1],
+            ["alignment": "center", "scale": "count", "position": "exact", "excludeOutliers": false, "verticalOffset": 1, "boxHeight": 1]
+        ]
+        let references: [(title: String, source: String)] = [
+            ("统计直方图", "histogram([-7,-7,-7,-6,-6,-5],1/2)"),
+            ("统计点图", "dotplot([0,0,1,1,1,2],1/2)"),
+            ("统计箱线图", "boxplot([7/2,4,4,4,5,5,5,6,6,13/2,19/2])")
+        ]
+        let expectedSummaries: [[String: String]] = [
+            ["kind": "直方图 / Histogram", "count": "6", "binCount": "5", "binWidth": "0.5", "scale": "概率密度"],
+            ["kind": "点图 / Dot plot", "count": "6", "binWidth": "0.5", "position": "分组中心"],
+            ["kind": "箱线图 / Box plot", "count": "11", "q1": "4", "median": "5", "q3": "6", "lowerWhisker": "3.5", "upperWhisker": "9.5", "outlierCount": "1"]
+        ]
+        let expectedControls: [[String: String]] = [
+            ["alignment": "左边界对齐", "scale": "概率密度"],
+            ["alignment": "左边界对齐", "position": "分组中心"],
+            ["outliers": "0", "offset": "-3", "height": "2"]
+        ]
+        var actions: [[String: Any]] = []
+        var snapshots: [[String: Any]] = []
+        var receipt: [String: Any] = [
+            "schemaVersion": 1, "kind": "axiom-native-statistical-settings",
+            "test": "testTypedStatisticalPlotsSaveAndReopen", "nativeUIExecuted": true,
+            "appPath": appPath, "originalDocumentPath": original.path,
+            "configuredDocumentPath": configured.path, "originalDocumentSHA256": digest(originalBytes),
+            "status": "running", "currentStep": "save-as", "physicalMacAcceptance": "pending",
+            "finderSelectionVerification": "not-run"
+        ]
+        func retain() throws {
+            receipt["actions"] = actions; receipt["snapshots"] = snapshots
+            output.files["StatisticalSettingsUIResults.json"] = try JSONSerialization.data(
+                withJSONObject: receipt, options: [.prettyPrinted, .sortedKeys])
+        }
+        do {
+            try retain()
+            receipt["saveAsCommand"] = try saveStatisticalCopy(configured, app: app, output: output)
+            let initial = try statisticalFileObservation(configured, stage: "save-as-default")
+            try require(initial.bytes == originalBytes, "System Save As changed the original mathematical workspace bytes")
+            try require(try Data(contentsOf: original) == originalBytes, "System Save As changed the original file")
+            snapshots.append(initial.record)
+            try retain()
+
+            receipt["currentStep"] = "histogram-controls"
+            try retain()
+            try selectBlock(references[0].title, source: references[0].source, app: app)
+            actions.append(try chooseStatisticalPicker("alignment", before: "中心对齐", after: "左边界对齐", block: 0, app: app))
+            try retain()
+            actions.append(try chooseStatisticalPicker("scale", before: "频数", after: "概率密度", block: 0, app: app))
+            try retain()
+            var controls = [try inspectStatisticalControls(expectedControls[0], app: app)]
+            var summaries = [try inspectStatisticalSummary(expectedSummaries[0], app: app)]
+            try capture("settings08-histogram", app: app, output: output)
+
+            receipt["currentStep"] = "dot-controls"
+            try retain()
+            try selectBlock(references[1].title, source: references[1].source, app: app)
+            actions.append(try chooseStatisticalPicker("alignment", before: "中心对齐", after: "左边界对齐", block: 1, app: app))
+            try retain()
+            actions.append(try chooseStatisticalPicker("position", before: "原始观测值", after: "分组中心", block: 1, app: app))
+            try retain()
+            controls.append(try inspectStatisticalControls(expectedControls[1], app: app))
+            summaries.append(try inspectStatisticalSummary(expectedSummaries[1], app: app))
+            try capture("settings09-dotplot", app: app, output: output)
+
+            receipt["currentStep"] = "box-controls"
+            try retain()
+            try selectBlock(references[2].title, source: references[2].source, app: app)
+            let toggle = try visibleStatisticalControl("outliers", app: app)
+            let beforeToggle = try statisticalControlText(toggle)
+            try require(beforeToggle == "1", "The default outlier Toggle is not on")
+            let toggleTime = ProcessInfo.processInfo.systemUptime
+            toggle.click()
+            try wait(toggle, predicate: "value == 0 OR value == '0'", message: "The visible outlier Toggle did not turn off")
+            let afterToggle = try statisticalControlText(toggle)
+            try require(afterToggle == "0", "The native outlier Toggle has an unexpected value")
+            actions.append(["block": 2, "kind": "toggle", "id": toggle.identifier,
+                            "before": beforeToggle == "1", "after": afterToggle == "1",
+                            "beforeRaw": beforeToggle, "afterRaw": afterToggle,
+                            "issuedUptime": toggleTime, "observedUptime": ProcessInfo.processInfo.systemUptime])
+            try retain()
+            actions.append(try typeStatisticalDimension("offset", before: 1, after: "-3", app: app))
+            try retain()
+            actions.append(try typeStatisticalDimension("height", before: 1, after: "2", app: app))
+            try retain()
+            try capture("settings10-box-drafts", app: app, output: output)
+            let apply = try visibleStatisticalControl("apply", app: app)
+            let applyLabel = apply.label, applyTime = ProcessInfo.processInfo.systemUptime
+            try require(apply.isEnabled, "The actual Apply button is disabled")
+            apply.click()
+            actions.append(["block": 2, "kind": "apply", "id": apply.identifier, "label": applyLabel,
+                            "issuedUptime": applyTime, "observedUptime": ProcessInfo.processInfo.systemUptime])
+            try retain()
+            controls.append(try inspectStatisticalControls(expectedControls[2], app: app))
+            summaries.append(try inspectStatisticalSummary(expectedSummaries[2], app: app))
+            receipt["controlsApplied"] = controls
+            receipt["summariesApplied"] = summaries
+            receipt["currentStep"] = "applied"
+            try retain()
+            try capture("settings11-applied", app: app, output: output)
+            let appliedCanvas = try inspectConfiguredStatisticalCanvas("settings11-canvas-applied", undone: false, app: app, output: output)
+            receipt["appliedCanvas"] = appliedCanvas
+            try retain()
+            try require(appliedCanvas["passed"] as? Bool == true, "The configured native Canvas differs from the fixed reference")
+            let applied = try saveStatisticalState(configured, expected: configuredOptions,
+                                                  initial: initial.object, stage: "applied", app: app)
+            snapshots.append(applied.record)
+            try require(try Data(contentsOf: original) == originalBytes, "Configuring the copy changed the default statistical file")
+            try retain()
+
+            // Give the actual plot focus so Cmd-Z reaches the document Undo
+            // manager rather than an NSTextField's local editing undo stack.
+            try focusStatisticalCanvas(app)
+            receipt["currentStep"] = "undo"
+            receipt["undoCommand"] = ["keys": "command-z", "issuedUptime": ProcessInfo.processInfo.systemUptime]
+            try retain()
+            app.typeKey("z", modifierFlags: .command)
+            receipt["undoControls"] = try inspectStatisticalControls(["outliers": "0", "offset": "1", "height": "1"], app: app)
+            try capture("settings12-undo", app: app, output: output)
+            let undoCanvas = try inspectConfiguredStatisticalCanvas("settings12-canvas-undo", undone: true, app: app, output: output)
+            receipt["undoCanvas"] = undoCanvas
+            try retain()
+            try require(undoCanvas["passed"] as? Bool == true, "Native Undo did not restore the original box dimensions")
+            let undone = try saveStatisticalState(configured, expected: undoneOptions,
+                                                 initial: initial.object, stage: "undo", app: app)
+            snapshots.append(undone.record)
+            try require(try Data(contentsOf: original) == originalBytes, "Undo in the copy changed the default statistical file")
+            try retain()
+
+            try focusStatisticalCanvas(app)
+            receipt["currentStep"] = "redo"
+            receipt["redoCommand"] = ["keys": "command-shift-z", "issuedUptime": ProcessInfo.processInfo.systemUptime]
+            try retain()
+            app.typeKey("z", modifierFlags: [.command, .shift])
+            receipt["redoControls"] = try inspectStatisticalControls(expectedControls[2], app: app)
+            try capture("settings13-redo", app: app, output: output)
+            let redoCanvas = try inspectConfiguredStatisticalCanvas("settings13-canvas-redo", undone: false, app: app, output: output)
+            receipt["redoCanvas"] = redoCanvas
+            try retain()
+            try require(redoCanvas["passed"] as? Bool == true, "Native Redo did not restore the configured statistical marks")
+            let redone = try saveStatisticalState(configured, expected: configuredOptions,
+                                                 initial: initial.object, stage: "redo", app: app)
+            snapshots.append(redone.record)
+            receipt["configuredSavedSHA256"] = digest(redone.bytes)
+            try retain()
+
+            receipt["currentStep"] = "reopen"
+            try retain()
+            app.typeKey("w", modifierFlags: .command)
+            try wait(element("workspace.plot2d.canvas", app), predicate: "exists == false",
+                     message: "The configured statistical window did not close")
+            output.testDocumentIsOpen = false
+            try open(configured, app: app, output: output, evidencePrefix: "settings14")
+            output.testDocumentIsOpen = true
+            try show2D(app)
+            var reopenedControls: [[String: Any]] = [], reopenedSummaries: [[String: Any]] = []
+            for (index, reference) in references.enumerated() {
+                receipt["currentStep"] = "reopened-control-\(index + 1)"
+                try retain()
+                try selectBlock(reference.title, source: reference.source, app: app)
+                reopenedControls.append(try inspectStatisticalControls(expectedControls[index], app: app))
+                reopenedSummaries.append(try inspectStatisticalSummary(expectedSummaries[index], app: app))
+                try capture("settings15-reopened-\(index + 1)", app: app, output: output)
+            }
+            receipt["controlsAfterReopen"] = reopenedControls
+            receipt["summariesAfterReopen"] = reopenedSummaries
+            let reopenedCanvas = try inspectConfiguredStatisticalCanvas("settings15-canvas-reopened", undone: false, app: app, output: output)
+            receipt["reopenedCanvas"] = reopenedCanvas
+            try retain()
+            try require(reopenedCanvas["passed"] as? Bool == true, "Reopening changed the configured native statistical graph")
+            let reopened = try statisticalFileObservation(configured, stage: "reopened")
+            try validateStatisticalSettingsState(reopened.object, initial: initial.object, expected: configuredOptions)
+            try require(reopened.bytes == redone.bytes, "Opening the configured document changed its saved bytes")
+            snapshots.append(reopened.record)
+            receipt["configuredReopenedSHA256"] = digest(reopened.bytes)
+            try require(try Data(contentsOf: original) == originalBytes, "The complete settings workflow changed the default file")
+            receipt["originalDocumentSHA256After"] = digest(try Data(contentsOf: original))
+            receipt["currentStep"] = "complete"; receipt["status"] = "passed"
+            try retain()
+            guard let packet = output.files["StatisticalSettingsUIResults.json"] else {
+                throw WorkflowFailure(message: "Missing settings evidence packet")
+            }
+            return ["status": "passed", "evidence": "StatisticalSettingsUIResults.json", "evidenceSHA256": digest(packet),
+                    "configuredDocumentPath": configured.path, "configuredDocumentSHA256": digest(reopened.bytes),
+                    "originalDocumentSHA256": digest(originalBytes)]
+        } catch {
+            receipt["status"] = "failed"; receipt["error"] = String(describing: error)
+            receipt["applicationStateAtFailure"] = String(describing: app.state)
+            try? retain()
+            if app.state != .notRunning && output.testDocumentIsOpen {
+                try? capture("settings-failure", app: app, output: output)
+            }
+            throw error
+        }
+    }
+
+    @MainActor
+    private func saveStatisticalCopy(_ destination: URL, app: XCUIApplication, output: EvidenceState) throws -> String {
+        let file = app.menuBars.menuBarItems["File"].firstMatch
+        try require(file.exists && file.isHittable, "The actual native File menu is unavailable")
+        file.click()
+        let command = app.menuItems.matching(identifier: "saveDocumentAs:").firstMatch
+        try require(command.waitForExistence(timeout: 10) && command.isEnabled, "The actual Save As command is unavailable")
+        try capture("settings07-save-as-menu", app: app, output: output)
+        let invocation: String
+        if command.isHittable {
+            command.click()
+            invocation = "File.saveDocumentAs:"
+        } else {
+            app.typeKey(.escape, modifierFlags: [])
+            app.typeKey("s", modifierFlags: [.command, .shift, .option])
+            invocation = "command-shift-option-s"
+        }
+        let panel = app.sheets["save-panel"].firstMatch
+        try require(panel.waitForExistence(timeout: 15), "Save As did not open the real NSSavePanel")
+        let name = panel.textFields["saveAsNameTextField"].firstMatch
+        let save = panel.buttons["OKButton"].firstMatch
+        try require(name.waitForExistence(timeout: 10) && name.isHittable, "The Save As filename field is missing")
+        replace(name, with: destination.lastPathComponent)
+        try wait(name, predicate: "value == %@", argument: destination.lastPathComponent, message: "Save As changed the requested filename")
+        try goTo(destination.deletingLastPathComponent(), app: app, output: output, step: "settings07-location")
+        try require(name.value as? String == destination.lastPathComponent, "Save As directory selection changed the filename")
+        try capture("settings07-system-save-panel", app: app, output: output)
+        try require(save.exists && save.isEnabled && save.isHittable, "The actual Save As confirmation is unavailable")
+        save.click()
+        let saved = XCTNSPredicateExpectation(predicate: NSPredicate { _, _ in
+            FileManager.default.fileExists(atPath: destination.path)
+        }, object: nil)
+        try require(XCTWaiter.wait(for: [saved], timeout: 20) == .completed, "Save As did not create the configured file")
+        try wait(save, predicate: "exists == false", message: "The Save As panel remained open")
+        return invocation
+    }
+
+    @MainActor
+    private func visibleStatisticalControl(_ key: String, app: XCUIApplication) throws -> XCUIElement {
+        let id = "workspace.statistics." + key
+        let control = element(id, app)
+        try require(control.waitForExistence(timeout: 20), "The actual statistical control is missing: \(id)")
+        let inspector = element("workspace.inspector", app)
+        for _ in 0..<24 {
+            if control.isHittable { break }
+            inspector.scroll(byDeltaX: 0, deltaY: control.frame.midY < inspector.frame.midY ? 260 : -260)
+        }
+        try require(control.isHittable && control.isEnabled && control.identifier == id,
+                    "The statistical control cannot be operated visibly: \(id)")
+        return control
+    }
+
+    @MainActor
+    private func statisticalControlText(_ control: XCUIElement) throws -> String {
+        if let value = control.value as? String { return value }
+        if let value = control.value as? NSNumber { return value.stringValue }
+        throw WorkflowFailure(message: "A native statistical control has no readable value: " + control.identifier)
+    }
+
+    @MainActor
+    private func chooseStatisticalPicker(_ key: String, before: String, after: String, block: Int,
+                                         app: XCUIApplication) throws -> [String: Any] {
+        let control = try visibleStatisticalControl(key, app: app)
+        let previous = try statisticalControlText(control)
+        try require(previous == before, "The statistical Picker starts with an unexpected selection")
+        let issued = ProcessInfo.processInfo.systemUptime
+        control.click()
+        let choice = app.menuItems[after].firstMatch
+        try require(choice.waitForExistence(timeout: 10) && choice.isHittable && choice.isEnabled,
+                    "The actual statistical Picker has no visible choice: " + after)
+        choice.click()
+        try wait(control, predicate: "value == %@", argument: after, message: "The native statistical Picker did not retain its selection")
+        let selected = try statisticalControlText(control)
+        try require(selected == after, "The statistical Picker selected a different value")
+        return ["block": block, "kind": "picker", "id": control.identifier,
+                "before": previous, "after": selected,
+                "issuedUptime": issued, "observedUptime": ProcessInfo.processInfo.systemUptime]
+    }
+
+    @MainActor
+    private func typeStatisticalDimension(_ key: String, before: Double, after: String,
+                                          app: XCUIApplication) throws -> [String: Any] {
+        let field = try visibleStatisticalControl(key, app: app)
+        let previous = try statisticalControlText(field)
+        guard let old = Double(previous), old.isFinite, old == before else {
+            throw WorkflowFailure(message: "The statistical numeric field starts with an unexpected value: " + key)
+        }
+        let issued = ProcessInfo.processInfo.systemUptime
+        replace(field, with: after)
+        try wait(field, predicate: "value == %@", argument: after, message: "The visible statistical dimension did not retain the typed value")
+        let entered = try statisticalControlText(field)
+        guard let number = Double(entered), number.isFinite else { throw WorkflowFailure(message: "The typed statistical dimension is not finite") }
+        return ["block": 2, "kind": "text", "id": field.identifier,
+                "before": old, "after": number, "beforeRaw": previous, "afterRaw": entered,
+                "issuedUptime": issued, "observedUptime": ProcessInfo.processInfo.systemUptime]
+    }
+
+    @MainActor
+    private func inspectStatisticalControls(_ expected: [String: String], app: XCUIApplication) throws -> [String: Any] {
+        var fields: [String: Any] = [:]
+        for key in expected.keys.sorted() {
+            let control = try visibleStatisticalControl(key, app: app)
+            let raw = try statisticalControlText(control)
+            if key == "offset" || key == "height" {
+                guard let expectedText = expected[key], let expectedNumber = Double(expectedText),
+                      let observed = Double(raw), observed.isFinite, observed == expectedNumber else {
+                    throw WorkflowFailure(message: "The actual statistical numeric control differs at " + key)
+                }
+            } else {
+                try require(raw == expected[key], "The actual statistical selection differs at " + key)
+            }
+            fields[key] = ["identifier": control.identifier, "label": control.label,
+                           "value": raw, "hittable": control.isHittable]
+        }
+        return ["status": "passed", "fields": fields]
+    }
+
+    @MainActor
+    private func focusStatisticalCanvas(_ app: XCUIApplication) throws {
+        let canvas = element("workspace.plot2d.canvas", app)
+        try require(canvas.exists && canvas.isHittable, "The real Canvas cannot receive document Undo/Redo focus")
+        canvas.coordinate(withNormalizedOffset: CGVector(dx: 0.04, dy: 0.96)).click()
+    }
+
+    @MainActor
+    private func statisticalFileObservation(_ document: URL, stage: String) throws
+        -> (bytes: Data, object: [String: Any], record: [String: Any]) {
+        let before = try FileManager.default.attributesOfItem(atPath: document.path)
+        let bytes = try Data(contentsOf: document)
+        let after = try FileManager.default.attributesOfItem(atPath: document.path)
+        guard let size = after[.size] as? NSNumber, let previousSize = before[.size] as? NSNumber,
+              let modified = after[.modificationDate] as? Date, let previousModified = before[.modificationDate] as? Date,
+              after[.type] as? FileAttributeType == .typeRegular,
+              size.intValue == bytes.count, size == previousSize, modified == previousModified,
+              !bytes.isEmpty, bytes.count <= 1_048_576,
+              let object = try JSONSerialization.jsonObject(with: bytes) as? [String: Any],
+              let blocks = object["blocks"] as? [[String: Any]], blocks.count == 3,
+              let id = object["id"] as? String, let revision = object["revision"] as? String else {
+            throw WorkflowFailure(message: "The actual configured document is absent, changing or malformed: " + stage)
+        }
+        let record: [String: Any] = [
+            "stage": stage, "path": document.path, "base64": bytes.base64EncodedString(),
+            "sha256": digest(bytes), "byteCount": bytes.count,
+            "observedUnixTime": Date().timeIntervalSince1970, "observedUptime": ProcessInfo.processInfo.systemUptime,
+            "fileModificationUnixTime": modified.timeIntervalSince1970, "documentID": id, "revision": revision,
+            "configurations": blocks.map { $0["statisticalPlot"] ?? NSNull() }
+        ]
+        return (bytes, object, record)
+    }
+
+    @MainActor
+    private func saveStatisticalState(_ document: URL, expected: [[String: Any]],
+                                      initial: [String: Any], stage: String, app: XCUIApplication) throws
+        -> (bytes: Data, object: [String: Any], record: [String: Any]) {
+        let expectedBytes = try JSONSerialization.data(withJSONObject: expected, options: [.sortedKeys])
+        let issued = ProcessInfo.processInfo.systemUptime
+        app.typeKey("s", modifierFlags: .command)
+        // Only read the actual file. No snapshot, document writer or helper
+        // operation is invoked by this test.
+        let predicate = NSPredicate { _, _ in
+            guard let raw = try? Data(contentsOf: document), raw.count <= 1_048_576,
+                  let value = try? JSONSerialization.jsonObject(with: raw),
+                  let object = value as? [String: Any],
+                  let blocks = object["blocks"] as? [[String: Any]], blocks.count == 3 else { return false }
+            let configurations = blocks.map { $0["statisticalPlot"] ?? NSNull() }
+            guard let actual = try? JSONSerialization.data(withJSONObject: configurations, options: [.sortedKeys]) else { return false }
+            return actual == expectedBytes
+        }
+        let saved = XCTNSPredicateExpectation(predicate: predicate, object: nil)
+        try require(XCTWaiter.wait(for: [saved], timeout: 30) == .completed,
+                    "The native writer did not save the actual statistical state: " + stage)
+        var observed = try statisticalFileObservation(document, stage: stage)
+        try validateStatisticalSettingsState(observed.object, initial: initial, expected: expected)
+        observed.record["saveCommand"] = "command-s"
+        observed.record["saveIssuedUptime"] = issued
+        return observed
+    }
+
+    private func validateStatisticalSettingsState(_ actual: [String: Any], initial: [String: Any],
+                                                  expected: [[String: Any]]) throws {
+        guard var blocks = actual["blocks"] as? [[String: Any]], blocks.count == 3,
+              var originals = initial["blocks"] as? [[String: Any]], originals.count == 3 else {
+            throw WorkflowFailure(message: "The statistical settings changed the block count")
+        }
+        for index in blocks.indices {
+            guard let values = blocks[index]["statisticalPlot"] as? [String: Any] else {
+                throw WorkflowFailure(message: "A configured statistical block lost its options")
+            }
+            try require(NSDictionary(dictionary: values).isEqual(to: expected[index]), "A saved statistical option differs")
+            blocks[index].removeValue(forKey: "statisticalPlot")
+            originals[index].removeValue(forKey: "statisticalPlot")
+        }
+        var normalized = actual, original = initial
+        normalized.removeValue(forKey: "revision"); original.removeValue(forKey: "revision")
+        normalized["blocks"] = blocks; original["blocks"] = originals
+        try require(NSDictionary(dictionary: normalized).isEqual(to: original),
+                    "Statistical settings changed source, identity, style, viewport or an unrelated document field")
+    }
+
+    @MainActor
+    private func inspectConfiguredStatisticalCanvas(_ name: String, undone: Bool,
+                                                    app: XCUIApplication, output: EvidenceState) throws -> [String: Any] {
+        let canvas = element("workspace.plot2d.canvas", app)
+        try require(canvas.waitForExistence(timeout: 30), "The configured statistical Canvas is absent")
+        try wait(canvas, predicate: "label == %@", argument: "二维数学图像，3 个图形分量",
+                 message: "The configured renderer lost a statistical component")
+        try wait(element("workspace.plot2d.rendering", app), predicate: "exists == false",
+                 message: "The configured statistical renderer did not finish")
+        let diagnostics = app.staticTexts.matching(identifier: "workspace.plot2d.diagnostic").allElementsBoundByIndex.map(\.label)
+        try require(diagnostics.isEmpty && !element("workspace.plot2d.interaction-error", app).exists,
+                    "The configured statistical graph reported a rendering error")
+        try require(canvas.frame.width >= 480 && canvas.frame.height >= 300,
+                    "The Canvas is too small to resolve the quarter-unit binned dot displacement")
+        let shot = canvas.screenshot()
+        let bytes = shot.pngRepresentation
+        output.files[name + ".png"] = bytes
+        let attachment = XCTAttachment(screenshot: shot)
+        attachment.name = name; attachment.lifetime = .keepAlways; add(attachment)
+        guard let bitmap = NSBitmapImageRep(data: bytes) else { throw WorkflowFailure(message: "Configured Canvas PNG cannot be decoded") }
+        let scale = Double(bitmap.pixelsWide) / Double(canvas.frame.width)
+        try require(scale.isFinite && scale > 0 && bitmap.pixelsWide >= 480 && bitmap.pixelsHigh >= 300,
+                    "Configured Canvas has invalid pixel dimensions")
+        let radius = max(1, Int(ceil(1.5 * scale)))
+        let colors: [(String, Double, Double, Double)] = [
+            ("blue", 10.0 / 255, 132.0 / 255, 1),
+            ("orange", 1, 149.0 / 255, 0),
+            ("purple", 175.0 / 255, 82.0 / 255, 222.0 / 255)
+        ]
+        let references: [(id: String, x: Double, configuredY: Double, undoY: Double, color: String)] = [
+            ("configured-histogram-interior-1", -6.75, 0.25, 0.25, "blue"),
+            ("configured-histogram-interior-2", -6.75, 0.75, 0.75, "blue"),
+            ("configured-histogram-interior-3", -5.75, 0.16666666666666666, 0.16666666666666666, "blue"),
+            ("configured-histogram-interior-4", -5.75, 0.5, 0.5, "blue"),
+            ("configured-histogram-interior-5", -4.75, 0.16666666666666666, 0.16666666666666666, "blue"),
+            ("configured-histogram-interior-6", -7.0, 0.5, 0.5, "blue"),
+            ("configured-histogram-height-control-1", -6.75, 1.5, 1.5, "none"),
+            ("configured-histogram-height-control-2", -5.75, 1.1666666666666667, 1.1666666666666667, "none"),
+            ("configured-histogram-height-control-3", -4.75, 0.8333333333333334, 0.8333333333333334, "none"),
+            ("configured-histogram-gap-control-1", -7.25, 0.5, 0.5, "none"),
+            ("configured-histogram-gap-control-2", -6.25, 0.5, 0.5, "none"),
+            ("configured-histogram-gap-control-3", -5.25, 0.25, 0.25, "none"),
+            ("configured-histogram-gap-control-4", -4.25, 0.25, 0.25, "none"),
+            ("configured-histogram-gap-control-5", -6.75, -0.5, -0.5, "none"),
+            ("configured-dot-stack-1", 0.25, 1.0, 1.0, "orange"),
+            ("configured-dot-stack-2", 0.25, 2.0, 2.0, "orange"),
+            ("configured-dot-stack-3", 1.25, 1.0, 1.0, "orange"),
+            ("configured-dot-stack-4", 1.25, 2.0, 2.0, "orange"),
+            ("configured-dot-stack-5", 1.25, 3.0, 3.0, "orange"),
+            ("configured-dot-stack-6", 2.25, 1.0, 1.0, "orange"),
+            ("configured-dot-shift-control-1", 0.0, 1.0, 1.0, "none"),
+            ("configured-dot-shift-control-2", 1.0, 1.0, 1.0, "none"),
+            ("configured-dot-shift-control-3", 2.0, 1.0, 1.0, "none"),
+            ("configured-dot-shift-control-4", 0.25, 3.0, 3.0, "none"),
+            ("configured-dot-shift-control-5", 1.25, 4.0, 4.0, "none"),
+            ("configured-dot-shift-control-6", 2.25, 2.0, 2.0, "none"),
+            ("configured-box-mark-1", 4.5, -3.0, 1.0, "purple"),
+            ("configured-box-mark-2", 5.5, -3.0, 1.0, "purple"),
+            ("configured-box-mark-3", 4.0, -4.0, 0.5, "purple"),
+            ("configured-box-mark-4", 6.0, -2.0, 1.5, "purple"),
+            ("configured-box-mark-5", 3.75, -3.0, 1.0, "purple"),
+            ("configured-box-mark-6", 7.5, -3.0, 1.0, "purple"),
+            ("configured-box-mark-7", 3.5, -3.4, 0.8, "purple"),
+            ("configured-box-mark-8", 9.5, -2.6, 1.2, "purple"),
+            ("configured-box-mark-9", 9.5, -3.0, 1.0, "purple"),
+            ("configured-box-gap-control-1", 3.0, -3.0, 1.0, "none"),
+            ("configured-box-gap-control-2", 5.0, 1.0, 3.0, "none"),
+            ("configured-box-gap-control-3", 9.5, 1.0, 3.0, "none"),
+            ("configured-box-gap-control-4", 5.0, -1.0, 2.0, "none"),
+            ("configured-box-gap-control-5", 5.0, -5.0, 0.0, "none"),
+            ("configured-box-gap-control-6", 7.5, -2.0, 1.5, "none")
+        ]
+        var probes: [[String: Any]] = []
+        var passed = true
+        for probe in references {
+            let y = undone ? probe.undoY : probe.configuredY
+            let px = Int(((probe.x + 10) / 20 * Double(bitmap.pixelsWide)).rounded())
+            let py = Int(((10 - y) / 20 * Double(bitmap.pixelsHigh)).rounded())
+            var seen: Set<String> = []
+            for ix in max(0, px - radius)...min(bitmap.pixelsWide - 1, px + radius) {
+                for iy in max(0, py - radius)...min(bitmap.pixelsHigh - 1, py + radius) {
+                    guard let color = bitmap.colorAt(x: ix, y: iy)?.usingColorSpace(.sRGB),
+                          color.alphaComponent >= 0.95 else { continue }
+                    for target in colors where abs(Double(color.redComponent) - target.1) <= 0.12
+                        && abs(Double(color.greenComponent) - target.2) <= 0.12
+                        && abs(Double(color.blueComponent) - target.3) <= 0.12 { seen.insert(target.0) }
+                }
+            }
+            let actual = seen.sorted()
+            let matched = actual == (probe.color == "none" ? [] : [probe.color])
+            passed = passed && matched
+            probes.append(["id": probe.id, "x": probe.x, "y": y, "pixelX": px, "pixelY": py,
+                           "radiusPixels": radius, "expectedColor": probe.color,
+                           "observedColors": actual, "passed": matched])
+        }
+        func frame(_ value: CGRect) -> [Double] {
+            [Double(value.minX), Double(value.minY), Double(value.width), Double(value.height)]
+        }
+        return ["passed": passed, "state": undone ? "undo" : "configured",
+                "png": name + ".png", "pngSHA256": digest(bytes),
+                "pixelWidth": bitmap.pixelsWide, "pixelHeight": bitmap.pixelsHigh,
+                "canvasFrame": frame(canvas.frame), "windowFrame": frame(app.windows.firstMatch.frame),
+                "viewport": [-10, 10, -10, 10], "diagnostics": diagnostics, "probes": probes,
+                "reference": "Docs/ValidationCases/NativeStatisticalSettingsWorkflow.json; 41 independent world-coordinate probes"]
+    }
+
+
+    @MainActor
+    private func copyVisiblePointCoordinates(_ readout: XCUIElement, app: XCUIApplication,
+                                             output: EvidenceState) throws -> [String: Any] {
+        try require(readout.isHittable && readout.isEnabled && readout.identifier == "workspace.analysis.point",
+                    "The actual point coordinate field cannot be selected")
+        let value = readout.value as? String
+        try require(value == "(1, 2)", "The visible original coordinate text changed before copying")
+        let frame = readout.frame
+        try require(frame.width > 20 && frame.height > 8, "The actual coordinate text has no selectable frame")
+        // Select with real mouse input inside the NSTextField. No Cmd-A is
+        // sent without a proven field-editor focus, and no pasteboard value
+        // is cleared or written by the test.
+        readout.click()
+        let start = readout.coordinate(withNormalizedOffset: .zero)
+            .withOffset(CGVector(dx: 1, dy: frame.height / 2))
+        let end = readout.coordinate(withNormalizedOffset: .zero)
+            .withOffset(CGVector(dx: frame.width - 1, dy: frame.height / 2))
+        start.click(forDuration: 0.25, thenDragTo: end)
+        try capture("09-point-coordinate-selection", app: app, output: output)
+        guard let selectionPNG = output.files["09-point-coordinate-selection.png"],
+              let selectionAX = output.files["09-point-coordinate-selection-accessibility.txt"] else {
+            throw WorkflowFailure(message: "The actual coordinate selection capture is missing")
+        }
+        let before = NSPasteboard.general.changeCount
+        let issued = ProcessInfo.processInfo.systemUptime
+        app.typeKey("c", modifierFlags: .command)
+        let deadline = Date().addingTimeInterval(5)
+        while NSPasteboard.general.changeCount <= before && Date() < deadline {
+            RunLoop.current.run(until: Date().addingTimeInterval(0.05))
+        }
+        let after = NSPasteboard.general.changeCount
+        let copied = after > before ? NSPasteboard.general.string(forType: .string) : nil
+        let bytes = copied.map { Data($0.utf8) }
+        let passed = after > before && copied == value && copied == "(1, 2)"
+        var record: [String: Any] = [
+            "schemaVersion": 1, "kind": "axiom-native-point-coordinate-copy",
+            "test": "testTypedCurvesIntersectionsSaveAndReopen", "nativeUIExecuted": true,
+            "status": passed ? "passed" : "failed",
+            "fieldIdentifier": readout.identifier, "fieldLabel": readout.label,
+            "fieldValue": value ?? "", "fieldFrame": [Double(frame.minX), Double(frame.minY), Double(frame.width), Double(frame.height)],
+            "selectionMethod": "mouse-drag-across-visible-textfield",
+            "selectionStartOffset": [1.0, Double(frame.height / 2)],
+            "selectionEndOffset": [Double(frame.width - 1), Double(frame.height / 2)],
+            "copyCommand": "command-c", "pasteboardChangeCountBefore": before,
+            "pasteboardChangeCountAfter": after, "copyIssuedUptime": issued,
+            "observedUptime": ProcessInfo.processInfo.systemUptime,
+            "testWrotePasteboard": false, "selectionCapture": "09-point-coordinate-selection",
+            "selectionPNG_SHA256": digest(selectionPNG), "selectionAX_SHA256": digest(selectionAX)
+        ]
+        // Only the known synthetic coordinates can be included in an artifact.
+        if passed, let copied, let bytes {
+            record["copiedText"] = copied; record["copiedBytes"] = bytes.count
+            record["copiedSHA256"] = digest(bytes)
+        }
+        let raw = try JSONSerialization.data(withJSONObject: record, options: [.prettyPrinted, .sortedKeys])
+        output.files["PointCoordinateCopy.json"] = raw
+        try require(passed, "Actual user coordinate selection and Cmd-C did not copy the complete visible point text")
+        return ["status": "passed", "evidence": "PointCoordinateCopy.json", "evidenceSHA256": digest(raw)]
+    }
+
     /// Exercise two live document windows through their visible controls.
     /// Both files are produced by the native Save panel, never by a test encoder.
     @MainActor
@@ -596,6 +1204,7 @@ final class StudentWorkflowUITests: XCTestCase {
                  message: "The actual point inspector lost its complete accessible coordinate label")
         try wait(pointReadout, predicate: "value == %@", argument: "(1, 2)",
                  message: "The actual point inspector lost its selectable coordinate value")
+        let coordinateCopy = try copyVisiblePointCoordinates(pointReadout, app: app, output: output)
         try capture("09-point-before-drag", app: app, output: output)
         start.click(forDuration: 0.25, thenDragTo: destination)
         try wait(editor, predicate: "value != %@", argument: "(1,2)",
@@ -685,6 +1294,7 @@ final class StudentWorkflowUITests: XCTestCase {
         }
         try require(try Data(contentsOf: original) == savedBytes, "Point interaction changed the original curve document")
         return ["status": "passed", "input": "(1,2)", "title": "交互点",
+                "coordinateCopy": coordinateCopy,
                 "mouseTarget": [3.0,4.0], "screenPointTolerance": tolerance,
                 "canvasFrame": [Double(frame.minX),Double(frame.minY),Double(frame.width),Double(frame.height)],
                 "viewport": [-10,10,-10,10], "afterMouseDrag": dragged, "afterKeyboardMove": nudged,

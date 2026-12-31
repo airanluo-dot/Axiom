@@ -102,6 +102,7 @@ jobs:
           python3 script/verify_native_student_document.py --self-test-autosave
           python3 script/test_native_student_evidence.py
           python3 script/test_native_statistical_ui_controls.py
+          python3 script/test_native_statistical_settings_controls.py
           python3 script/test_native_student_artifact_replay.py
           python3 script/test_student_canvas_archive.py
           python3 script/test_native_offline.py

@@ -13,6 +13,9 @@ on:
       - 'script/verify_native_student_document.py'
       - 'script/statistical_attachments.py'
       - 'script/test_native_statistical_ui_controls.py'
+      - 'script/test_native_statistical_settings_controls.py'
+      - 'script/native_statistical_settings_evidence.py'
+      - 'Docs/ValidationCases/NativeStatisticalSettingsWorkflow.json'
       - 'script/verify_native_statistical_document.py'
       - 'Docs/ValidationCases/NativeStatisticalWorkflow.json'
 permissions:
@@ -49,6 +52,7 @@ jobs:
           python3 script/verify_native_student_document.py --self-test-autosave
           python3 script/test_native_student_evidence.py
           python3 script/test_native_statistical_ui_controls.py
+          python3 script/test_native_statistical_settings_controls.py
           python3 script/test_native_student_ui.py --check-configuration
       - name: Save the verified native dependency cache
         if: ${{ !cancelled() && steps.inputs.outcome == 'success' && steps.math.outputs.cache-hit != 'true' }}
@@ -102,11 +106,29 @@ jobs:
           from check_native_methods import check_svg
           check_svg(Path('artifacts/rendering'))
           PY
+      - name: Exercise real coordinated file operations and listing names on Darwin
+        if: ${{ !cancelled() && steps.package.outcome == 'success' }}
+        run: |
+          set -euo pipefail
+          mkdir -p artifacts/native-list
+          python3 script/native_swift_test.py --parallel --filter 'DocumentListingTests|DocumentListScopeTests|ListedPathSpellingTests|DocumentFileOperationsTests|AutomationTests.FileOperationsTests' --xunit-output artifacts/native-list/tests.xml 2>&1 | tee artifacts/native-list/file-tests.log
+          PYTHONPATH=script python3 - <<'PY'
+          from pathlib import Path
+          from check_native_methods import check_cases, LISTING_TESTS
+          print(check_cases(Path('artifacts/native-list/tests.xml'), LISTING_TESTS))
+          PY
+      - name: Verify selected directory aliases through the packaged helpers
+        if: ${{ !cancelled() && steps.package.outcome == 'success' }}
+        run: python3 script/test_document_list_reference.py --binary-dir dist/Axiom.app/Contents/Helpers --output artifacts/native-list/ListingResults.json
+      - name: Verify file moves and system Trash with temporary helper fixtures
+        if: ${{ !cancelled() && steps.package.outcome == 'success' }}
+        run: python3 script/test_document_file_reference.py --binary-dir dist/Axiom.app/Contents/Helpers --output artifacts/native-list/FileResults.json
       - name: Exercise the hosted point field, assistive readout and actual text selection
         if: ${{ !cancelled() && steps.package.outcome == 'success' }}
         run: |
           set -euo pipefail
           mkdir -p artifacts/native-readout
+          export AXIOM_POINT_PROBE_LOG_DIRECTORY="$PWD/artifacts/native-readout/observations"
           python3 script/native_swift_test.py --test-product AxiomAppTests --parallel --filter 'NativePointReadoutTests' --xunit-output artifacts/native-readout/tests.xml 2>&1 | tee artifacts/native-readout/readouts.log
           python3 - <<'PY'
           import sys
@@ -167,6 +189,7 @@ jobs:
             artifacts/rendering/
             artifacts/native-tone/
             artifacts/native-readout/
+            artifacts/native-list/
             artifacts/native-format-roundtrip/NativeResults.json
             artifacts/native-test-host/
             .native-math/BuildReceipt.json
