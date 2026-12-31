@@ -1,5 +1,22 @@
 # 原生学生贯通 UI 验证
 
+## 已通过的原生键入流程
+
+[Apple 测试原始记录](Evidence/Cloud-Student-cea46e9.json)对应
+`cea46e9ae39b9e5369bbc7612ece83d8583f817b`，Build 64 开发配置，Apple Silicon
+虚拟 Mac、macOS 27.0.1、Xcode 27.1。测试用可见输入框键入两式，查看两条曲线和已证明的交点
+(−2,0)、(4,6)，经系统保存、关闭和打开面板重开，复查编辑器、交点和图像，最后再保存。
+前后画布均为 532×354，像素探针各 19 项，PNG 哈希相同，提示区位于画布之外。
+两套打包助手读回原件并独立验算，文档哈希保持不变。
+[重开截图](Evidence/NativeStudent-cea46e9-Reopen.png)、
+[原始记录与文档](Evidence/Cloud-Student-cea46e9.zip)、
+[原始 xcresult 包](Evidence/Cloud-Student-cea46e9.xcresults.zip)均已保留。
+
+运行 `python3 script/test_student_canvas_archive.py -v` 可以在本地核对原始包的
+SHA256、XCTest 附件、两份画布、文档及原生助手的数学输出。
+回放不重新执行 UI。原始执行只覆盖该提交的自动化键入场景。
+图像识别、笔画识别、人工编辑体验和后续合并版本另行验证。
+
 ## 系统面板与原始附件的实测状态
 
 [5cc1db4 的 Mac 执行](https://github.com/airanluo-dot/Axiom/actions/runs/52925381794)通过真实系统面板保存、关闭和重开。两次均有两条原始公式、两个精确交点及 19 项颜色与空白探针。内置的两个助手独立读回和复算通过。画布宽度由 490 变为 487，严格尺寸断言失败，后续显式保存检查还没有执行。保留该失败，不把辅助程序的通过结果作为界面验收。

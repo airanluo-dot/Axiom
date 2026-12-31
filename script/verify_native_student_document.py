@@ -13,6 +13,7 @@ import json
 import math
 from pathlib import Path
 import platform
+import struct
 import subprocess
 import sys
 import time
@@ -92,6 +93,55 @@ def check_curve(result, index):
             'allReturnedSamplesMatchIndependentEquationExactly': True,
             'preservedSamplingDisclaimer': SAMPLING_DISCLAIMER,
             'geometrySHA256': hashlib.sha256(json.dumps(curve, sort_keys=True, separators=(',', ':')).encode()).hexdigest()}
+
+
+def check_completed_canvases(ui, directory, before_file):
+    """Bind both original PNGs, visible probes and inspector output to the genuine saved file."""
+    require(ui.get('nativeUIExecuted') is True and ui.get('savedDocumentSHA256') == before_file and
+            ui.get('reopenedDocumentSHA256') == before_file, 'UI receipt does not bind the exact saved/reopened bytes')
+    require(ui['expressions'] == EXPRESSIONS and ui['currentStep'] == 'complete' and ui['status'] == 'passed',
+            'The UI did not complete the original typed student inputs')
+    steps = ['new', 'type-two-formulas', 'draw-two-curves', 'show-exact-intersections', 'system-save-panel',
+             'close', 'system-open-panel', 'read-both-editors', 'recheck-intersections-and-canvas', 'preserve-file-bytes']
+    require(ui['completedSteps'] == steps, 'Missing or reordered native student steps')
+    labels = ['交点，横坐标 -2，纵坐标 0，已证明', '交点，横坐标 4，纵坐标 6，已证明']
+    require(ui['intersectionLabelsBeforeSave'] == ui['intersectionLabelsAfterReopen'] == labels,
+            'The two proved UI intersection labels changed')
+    images = []
+    for key, name in [('beforeSaveCanvas', '02-canvas-before-save.png'),
+                      ('afterReopenCanvas', '06-canvas-after-reopen.png')]:
+        canvas = ui[key]
+        path = directory / name
+        require(canvas['png'] == name and path.is_file() and not path.is_symlink()
+                and digest(path) == canvas['pngSHA256'], 'Retained Canvas PNG differs from UI receipt')
+        header = path.read_bytes()[:24]
+        require(header[:16] == b'\x89PNG\r\n\x1a\n\x00\x00\x00\rIHDR', 'Missing PNG dimensions')
+        width, height = struct.unpack('>II', header[16:24])
+        require(width == canvas['pixelWidth'] and height == canvas['pixelHeight'],
+                'PNG dimensions disagree with the captured canvas')
+        x, y, w, h = canvas['canvasFrame']
+        dx, dy, dw, dh = canvas['diagnosticFrame']
+        require(w >= 180 and h >= 350 and dw > 0 and dh > 0 and y+h <= dy,
+                'The visible Canvas is too small or covered by diagnostics')
+        require(canvas['viewport'] == [-10, 10, -10, 10], 'Unexpected mathematical viewport')
+        require(canvas['diagnostics'] == sorted(name + '：' + SAMPLING_DISCLAIMER for name in ('学生抛物线', '学生直线')),
+                'The sampling limitations must remain visible for both original functions')
+        images.append({'name': name, 'width': width, 'height': height, 'sha256': canvas['pngSHA256']})
+        probes = canvas.get('probes', [])
+        required = [('parabola', x, (x*x-4)/2) for x in [-3.5, -3, -1.5, -0.5, 0.5, 1.5, 2.5, 3.5]]
+        required += [('line', x, x+2) for x in [-4, -3, 0.5, 2, 4.5, 6, 7]]
+        required += [('background-control', x, y) for x, y in [(-8, 8), (-6, 6), (7, 3), (6, 0)]]
+        require([(p['curve'], p['x'], p['y']) for p in probes] == required,
+                'The Canvas probes must cover all coordinates on each original curve and background')
+        for probe in probes:
+            require(probe['expectedBlueStroke'] is probe['observedBlueStroke'] is (probe['curve'] == 'parabola')
+                    and probe['expectedOrangeStroke'] is probe['observedOrangeStroke'] is (probe['curve'] == 'line'),
+                    'The two independent Canvas color observations disagree with the selected curve')
+    require(images[0]['width'] == images[1]['width'] and images[0]['height'] == images[1]['height'],
+            'The saved and reopened canvas dimensions differ')
+    require(ui['canvasPNGHashesEqual'] is (images[0]['sha256'] == images[1]['sha256']),
+            'The reported image equality does not match the actual files')
+    return images
 
 
 def main():
@@ -187,21 +237,7 @@ def main():
             receipt['nativeUIReceipt'] = {'path': str(ui_path), 'sha256': digest(ui_path), 'status': ui.get('status')}
             receipt['nativeUIFileBinding'] = verify_ui_document_binding(document_path, ui_path, ui)
             if ui.get('status') == 'passed':
-                require(ui.get('nativeUIExecuted') is True and ui.get('savedDocumentSHA256') == before_file and
-                        ui.get('reopenedDocumentSHA256') == before_file, 'UI receipt does not bind the exact saved/reopened bytes')
-                for key in ('beforeSaveCanvas', 'afterReopenCanvas'):
-                    canvas = ui[key]
-                    require(digest(ui_path.parent/canvas['png']) == canvas['pngSHA256'], 'Retained Canvas PNG differs from UI receipt')
-                    probes = canvas.get('probes', [])
-                    required = [('parabola', x, (x*x-4)/2) for x in [-3.5, -3, -1.5, -0.5, 0.5, 1.5, 2.5, 3.5]]
-                    required += [('line', x, x+2) for x in [-4, -3, 0.5, 2, 4.5, 6, 7]]
-                    required += [('background-control', x, y) for x, y in [(-8, 8), (-6, 6), (7, 3), (6, 0)]]
-                    require([(p['curve'], p['x'], p['y']) for p in probes] == required,
-                            'The Canvas probes must cover all coordinates on each original curve and background')
-                    for probe in probes:
-                        require(probe['expectedBlueStroke'] is probe['observedBlueStroke'] is (probe['curve'] == 'parabola')
-                                and probe['expectedOrangeStroke'] is probe['observedOrangeStroke'] is (probe['curve'] == 'line'),
-                                'The two independent Canvas color observations disagree with the selected curve')
+                receipt['verifiedCanvases'] = check_completed_canvases(ui, ui_path.parent, before_file)
                 receipt['nativeUIAcceptance'] = 'reported-by-matching-ui-receipt; xcresult-required-by-runner'
         for protocol in ('CLI', 'MCP'):
             current = {'status': 'running'}

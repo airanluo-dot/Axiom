@@ -1,5 +1,20 @@
 # Axiom development continuation
 
+## StudentArchiveCheck on `codex/cloud-computation-20261231`, build 65
+
+Parent `0c95514467c5926b4df7116ace1d86fc16a6c19c`. The source fingerprint is
+`7a3c64e28b7b749d433a6a031b0d7c4362d3bd03b49bf10667de8f9e5eda9c4d`. [Results and commands](Evidence/Cloud-StudentArchiveCheck.json)
+and [raw outputs](Evidence/Cloud-StudentArchiveCheck.zip) are from Linux before the push.
+
+The separate cea46e9 Mac debug test completed the typed student workflow. Actual system panels saved and reopened the file. Both canvases were 532 × 354 with identical PNGs. All 19 probes passed on both, along with both exact intersections and two packaged readbacks. On this Linux checkout the strengthened verifier rechecked the 18 originals against the actual xcresult attachment, rejected 11 altered controls, and read the original Mac document with the current Build 65 helpers.
+
+[Mac source record](Evidence/Cloud-Student-cea46e9.json),
+[original screenshot](Evidence/NativeStudent-cea46e9-Reopen.png),
+[Apple job](https://github.com/airanluo-dot/Axiom/actions/runs/52928668157/job/163865844225).
+The Mac debug result predates the current Build 65 integration. Next reproduce
+064f381 and repeat the GUI workflow in a fresh combined PR build. Physical
+acceptance, broader image/pen use and the complete Beta remain open.
+
 ## DisplayPreferences on `codex/cloud-computation-20261231`, build 65
 
 Parent `8f1bf0e810a7b8a49cba20dcc3123cb4a40ad3c5`. The source fingerprint is

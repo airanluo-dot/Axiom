@@ -71,6 +71,7 @@ jobs:
           python3 script/test_student_attachments.py
           python3 script/test_native_student_evidence.py
           python3 script/test_native_student_artifact_replay.py
+          python3 script/test_student_canvas_archive.py
           swift --version
           mkdir -p artifacts
           set -o pipefail
