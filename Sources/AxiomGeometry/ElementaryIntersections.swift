@@ -37,17 +37,34 @@ enum ElementaryIntersections {
             candidates = try line.contains(p) ? [.rational(p)] : []
         case (.point(let p), .circle(let circle)), (.circle(let circle), .point(let p)):
             let difference = p - circle.center
-            candidates = difference.dot(difference) == circle.radius * circle.radius ? [.rational(p)] : []
+            candidates = difference.dot(difference) == circle.radiusSquared ? [.rational(p)] : []
         case (.linear(let a), .linear(let b)):
             candidates = try linearIntersections(a, b)
         case (.linear(let line), .circle(let circle)), (.circle(let circle), .linear(let line)):
             candidates = try lineCircleIntersections(line, circle)
         case (.circle(let a), .circle(let b)):
             candidates = try circleIntersections(a, b)
+        case (.point(let p), .arc(let arc)), (.arc(let arc), .point(let p)):
+            let delta = p - arc.circle.center
+            if delta.dot(delta) == arc.circle.radiusSquared {
+                candidates = try arc.contains(.rational(p)) ? [.rational(p)] : []
+            } else { candidates = [] }
+        case (.linear(let line), .arc(let arc)), (.arc(let arc), .linear(let line)):
+            candidates = try lineCircleIntersections(line, arc.circle).filter { try arc.contains($0) }
+        case (.circle(let circle), .arc(let arc)), (.arc(let arc), .circle(let circle)):
+            if circle.center == arc.circle.center && circle.radiusSquared == arc.circle.radiusSquared {
+                guard arc.kind == .singleton, let start = arc.start else { throw GeometryError.nonUniqueIntersection }
+                candidates = [start.translated(by: circle.center)]
+            } else { candidates = try circleIntersections(circle, arc.circle).filter { try arc.contains($0) } }
+        case (.arc(let a), .arc(let b)):
+            if a.circle.center == b.circle.center && a.circle.radiusSquared == b.circle.radiusSquared {
+                candidates = try coincidentArcs(a, b)
+            } else { candidates = try circleIntersections(a.circle, b.circle).filter { try a.contains($0) && b.contains($0) } }
         }
-        return candidates.sorted {
-            let x = $0.x.compared(to: $1.x)
-            return x == 0 ? $0.y.compared(to: $1.y) < 0 : x < 0
+        return try candidates.sorted {
+            let x = try $0.x.compared(to: $1.x)
+            if x == 0 { return try $0.y.compared(to: $1.y) < 0 }
+            return x < 0
         }
     }
 
@@ -92,9 +109,9 @@ enum ElementaryIntersections {
         static let line = Self(lower: nil, upper: nil)
         static let ray = Self(lower: 0, upper: nil)
         static let segment = Self(lower: 0, upper: 1)
-        func contains(_ value: QuadraticScalar) -> Bool {
-            if let lower, value.compared(to: lower) < 0 { return false }
-            if let upper, value.compared(to: upper) > 0 { return false }
+        func contains(_ value: QuadraticScalar) throws -> Bool {
+            if let lower, try value.compared(to: lower) < 0 { return false }
+            if let upper, try value.compared(to: upper) > 0 { return false }
             return true
         }
         func mapped(offset: Rational, factor: Rational) -> Self {
@@ -117,17 +134,17 @@ enum ElementaryIntersections {
         func contains(_ point: ExactPoint) throws -> Bool {
             guard (point - origin).cross(direction).isZero else { return false }
             let parameter = try parameter(of: point)
-            return interval.contains(.rational(parameter))
+            return try interval.contains(.rational(parameter))
         }
     }
 
     private struct ExactCircle {
         var center: ExactPoint
-        var radius: Rational
+        var radiusSquared: Rational
     }
 
     private enum Primitive {
-        case point(ExactPoint), linear(LinearPath), circle(ExactCircle)
+        case point(ExactPoint), linear(LinearPath), circle(ExactCircle), arc(ClosedArc)
         init?(_ value: GeometryValue) throws {
             switch value {
             case .point(let point): self = .point(try ExactPoint(point))
@@ -149,7 +166,17 @@ enum ElementaryIntersections {
             case .circle(let circle):
                 guard circle.radius.isFinite, circle.radius >= 0 else { throw GeometryError.invalid("An intersection circle needs a finite nonnegative radius.") }
                 let center = try ExactPoint(circle.center), radius = try Rational(exactBinary64: circle.radius)
-                self = radius.isZero ? .point(center) : .circle(ExactCircle(center: center, radius: radius))
+                self = radius.isZero ? .point(center) : .circle(ExactCircle(center: center, radiusSquared: radius * radius))
+            case .arc(let arc):
+                let object: MathGeometryObject
+                if let source = arc.source { object = try source.object() }
+                else {
+                    object = try MathGeometryObject(kind: .arc,
+                        points: [MathPoint([.real(arc.center.x), .real(arc.center.y)])],
+                        parameters: [.real(arc.radius), .real(arc.startAngle), .real(arc.sweepAngle)])
+                }
+                let descriptor = try MathArcDescriptor(arc: object)
+                self = descriptor.radiusSquared.isZero ? .point(ExactPoint(descriptor.center[0], descriptor.center[1])) : .arc(try ClosedArc(descriptor))
             default: return nil
             }
         }
@@ -176,7 +203,10 @@ enum ElementaryIntersections {
             case .circle:
                 let center = try ExactPoint(geometry.points[0]), radius = try ElementaryIntersections.rational(geometry.parameters[0])
                 guard radius >= 0 else { throw GeometryError.invalid("An intersection circle needs a nonnegative radius.") }
-                self = radius.isZero ? .point(center) : .circle(ExactCircle(center: center, radius: radius))
+                self = radius.isZero ? .point(center) : .circle(ExactCircle(center: center, radiusSquared: radius * radius))
+            case .arc:
+                let descriptor = try MathArcDescriptor(arc: geometry)
+                self = descriptor.radiusSquared.isZero ? .point(ExactPoint(descriptor.center[0], descriptor.center[1])) : .arc(try ClosedArc(descriptor))
             default: return nil
             }
         }
@@ -184,19 +214,45 @@ enum ElementaryIntersections {
 
     /// A real value a + b sqrt(d), d >= 0. The usual sign comparison squares
     /// only after separating signs; it does not approximate a path endpoint.
-    private struct QuadraticScalar {
+    private struct QuadraticScalar: Equatable {
         var constant: Rational
         var coefficient: Rational
         var radicand: Rational
-        static func rational(_ value: Rational) -> Self { Self(constant: value, coefficient: 0, radicand: 0) }
-        func compared(to other: Self) -> Int {
-            // Every result pair comes from the same quadratic. A zero radical
-            // coefficient can carry either the common radicand or zero.
-            let d = coefficient.isZero ? other.radicand : radicand
-            return Self(constant: constant - other.constant, coefficient: coefficient - other.coefficient, radicand: d).compared(to: 0)
+        struct Trigonometric: Equatable {
+            var cosine: Rational
+            var sine: Rational
+            var angle: Rational
         }
-        func compared(to value: Rational) -> Int {
-            let a = constant - value
+        var trigonometric: Trigonometric? = nil
+        static func rational(_ value: Rational) -> Self { Self(constant: value, coefficient: 0, radicand: 0) }
+        static func trigonometric(cosine: Rational, sine: Rational, angle: Rational) -> Self {
+            if angle.isZero { return .rational(cosine) }
+            if cosine.isZero && sine.isZero { return .rational(0) }
+            return Self(constant: 0, coefficient: 0, radicand: 0,
+                trigonometric: Trigonometric(cosine: cosine, sine: angle < 0 ? -sine : sine, angle: angle < 0 ? -angle : angle))
+        }
+        func translated(by q: Rational) -> Self { var result = self; result.constant = result.constant + q; return result }
+        func compared(to other: Self) throws -> Int {
+            if self == other { return 0 }
+            if trigonometric == nil && other.trigonometric == nil,
+               coefficient.isZero || other.coefficient.isZero || radicand == other.radicand {
+                let d = coefficient.isZero ? other.radicand : radicand
+                return Self(constant: constant - other.constant, coefficient: coefficient - other.coefficient, radicand: d).quadraticSign()
+            }
+            var formula = PrecisionFormula()
+            let lhs = formula.scalar(self), rhs = formula.scalar(other)
+            return try formula.sign("(\(lhs))-(\(rhs))")
+        }
+        func compared(to value: Rational) throws -> Int { try compared(to: .rational(value)) }
+        static func product(_ a: Self, _ b: Self) -> Self? {
+            guard a.trigonometric == nil, b.trigonometric == nil,
+                  a.coefficient.isZero || b.coefficient.isZero || a.radicand == b.radicand else { return nil }
+            let d = a.coefficient.isZero ? b.radicand : a.radicand
+            return Self(constant: a.constant * b.constant + a.coefficient * b.coefficient * d,
+                        coefficient: a.constant * b.coefficient + a.coefficient * b.constant, radicand: d)
+        }
+        private func quadraticSign() -> Int {
+            let a = constant
             func sign(_ q: Rational) -> Int { q.isZero ? 0 : (q < 0 ? -1 : 1) }
             if coefficient.isZero || radicand.isZero { return sign(a) }
             if a.isZero { return sign(coefficient) }
@@ -206,6 +262,10 @@ enum ElementaryIntersections {
         }
         func projected() throws -> Double {
             try Task.checkCancellation()
+            if trigonometric != nil {
+                var formula = PrecisionFormula(); let source = formula.scalar(self)
+                return try formula.value(source)
+            }
             if coefficient.isZero || radicand.isZero { return try ElementaryIntersections.finiteProjection(constant) }
             if constant.isZero {
                 let squared = coefficient * coefficient * radicand
@@ -218,12 +278,35 @@ enum ElementaryIntersections {
             return try engine.highPrecisionBinary64("a + b * builtin(sqrt, d)")
         }
         func mathValue(exact: Bool) throws -> MathValue {
-            if exact && (coefficient.isZero || radicand.isZero) { return .exact(constant) }
+            if exact && trigonometric == nil && (coefficient.isZero || radicand.isZero) { return .exact(constant) }
             return .real(try projected())
         }
     }
 
-    private struct QuadraticPoint {
+    private struct PrecisionFormula {
+        var engine = MathEngine()
+        var next = 0
+        mutating func number(_ value: Rational) -> String {
+            let name = "arc\(next)"; next += 1; engine.constants[name] = .exact(value); return name
+        }
+        mutating func scalar(_ value: QuadraticScalar) -> String {
+            let constant = number(value.constant)
+            if let trig = value.trigonometric {
+                let cosine = number(trig.cosine), sine = number(trig.sine), angle = number(trig.angle)
+                return "(\(constant)+\(cosine)*builtin(cos,\(angle))+\(sine)*builtin(sin,\(angle)))"
+            }
+            if value.coefficient.isZero || value.radicand.isZero { return constant }
+            let coefficient = number(value.coefficient), radicand = number(value.radicand)
+            return "(\(constant)+\(coefficient)*builtin(sqrt,\(radicand)))"
+        }
+        func value(_ source: String) throws -> Double { try engine.highPrecisionBinary64(source) }
+        func sign(_ source: String) throws -> Int {
+            try Task.checkCancellation()
+            return Int(try value("if((\(source))<0,-1,if((\(source))>0,1,0))"))
+        }
+    }
+
+    private struct QuadraticPoint: Equatable {
         var x: QuadraticScalar
         var y: QuadraticScalar
         static func rational(_ point: ExactPoint) -> Self { Self(x: .rational(point.x), y: .rational(point.y)) }
@@ -233,7 +316,100 @@ enum ElementaryIntersections {
                  y: QuadraticScalar(constant: line.origin.y + line.direction.y * parameter.constant,
                                     coefficient: line.direction.y * parameter.coefficient, radicand: parameter.radicand))
         }
+        func translated(by offset: ExactPoint) -> Self { Self(x: x.translated(by: offset.x), y: y.translated(by: offset.y)) }
         func projected() throws -> GeometryPoint { try GeometryPoint(x: x.projected(), y: y.projected()) }
+    }
+
+    private struct ClosedArc {
+        enum Kind: Equatable { case full, singleton, proper }
+        var circle: ExactCircle
+        var kind: Kind
+        /// For a proper arc these are always in counterclockwise set order.
+        var start: QuadraticPoint?
+        var end: QuadraticPoint?
+        init(_ descriptor: MathArcDescriptor) throws {
+            circle = ExactCircle(center: ExactPoint(descriptor.center[0], descriptor.center[1]), radiusSquared: descriptor.radiusSquared)
+            switch descriptor.boundary {
+            case .endpoints(let p, let q, let ccw):
+                let first = QuadraticPoint.rational(ExactPoint(p[0], p[1])), last = QuadraticPoint.rational(ExactPoint(q[0], q[1]))
+                kind = p == q ? .singleton : .proper
+                start = ccw ? first : last; end = ccw ? last : first
+            case .radians(let angle, let sweep, let radius, let m):
+                var formula = PrecisionFormula()
+                let magnitude = formula.number(sweep < 0 ? -sweep : sweep)
+                if try formula.sign("\(magnitude)-2*pi") >= 0 { kind = .full; start = nil; end = nil; return }
+                kind = sweep.isZero ? .singleton : .proper
+                func direction(_ at: Rational) -> QuadraticPoint {
+                    QuadraticPoint(x: .trigonometric(cosine: radius * m[0][0], sine: radius * m[0][1], angle: at),
+                                   y: .trigonometric(cosine: radius * m[1][0], sine: radius * m[1][1], angle: at))
+                }
+                let ccw = (sweep >= 0) == (m[0][0] * m[1][1] - m[0][1] * m[1][0] > 0)
+                let first = direction(angle), last = direction(angle + sweep)
+                start = ccw ? first : last; end = ccw ? last : first
+            }
+        }
+        func contains(_ point: QuadraticPoint, strictly: Bool = false) throws -> Bool {
+            let direction = point.translated(by: ExactPoint(-circle.center.x, -circle.center.y))
+            return try containsDirection(direction, strictly: strictly)
+        }
+        func containsDirection(_ point: QuadraticPoint, strictly: Bool = false) throws -> Bool {
+            try Task.checkCancellation()
+            if kind == .full { return true }
+            guard let start, let end else { throw MathError.nonConvergence("The arc has no certified boundary") }
+            let fromStart = try angularCompare(start, point), toEnd = try angularCompare(point, end)
+            if fromStart == 0 || toEnd == 0 { return !strictly }
+            if kind == .singleton { return false }
+            if try angularCompare(start, end) < 0 { return fromStart < 0 && toEnd < 0 }
+            return fromStart < 0 || toEnd < 0
+        }
+    }
+
+    /// Standard cyclic direction order: half-plane followed by the sign of
+    /// the oriented area. MPFR is used only when a raw-radian boundary needs
+    /// transcendental values; an uncertain sign is never treated as zero.
+    private static func angularCompare(_ a: QuadraticPoint, _ b: QuadraticPoint) throws -> Int {
+        if a == b { return 0 }
+        func half(_ p: QuadraticPoint) throws -> Int {
+            let y = try p.y.compared(to: 0)
+            if y > 0 { return 0 }
+            if y == 0 { return try p.x.compared(to: 0) > 0 ? 0 : 1 }
+            return 1
+        }
+        let firstHalf = try half(a), secondHalf = try half(b)
+        if firstHalf != secondHalf { return firstHalf < secondHalf ? -1 : 1 }
+        if let first = QuadraticScalar.product(a.x, b.y), let second = QuadraticScalar.product(a.y, b.x) {
+            return -(try first.compared(to: second))
+        }
+        var formula = PrecisionFormula()
+        let ax = formula.scalar(a.x), ay = formula.scalar(a.y), bx = formula.scalar(b.x), by = formula.scalar(b.y)
+        let cross = try formula.sign("\(ax)*\(by)-\(ay)*\(bx)")
+        return -cross
+    }
+
+    private static func coincidentArcs(_ a: ClosedArc, _ b: ClosedArc) throws -> [QuadraticPoint] {
+        try Task.checkCancellation()
+        if a.kind == .full || b.kind == .full {
+            let other = a.kind == .full ? b : a
+            if other.kind == .singleton, let point = other.start { return [point.translated(by: a.circle.center)] }
+            throw GeometryError.nonUniqueIntersection
+        }
+        guard let p = a.start, let q = a.end, let r = b.start, let s = b.end else {
+            throw MathError.nonConvergence("The coincident arcs have unresolved boundaries")
+        }
+        if a.kind == .singleton { return try b.containsDirection(p) ? [p.translated(by: a.circle.center)] : [] }
+        if b.kind == .singleton { return try a.containsDirection(r) ? [r.translated(by: a.circle.center)] : [] }
+        if try angularCompare(p, r) == 0 || angularCompare(q, s) == 0 { throw GeometryError.nonUniqueIntersection }
+        if try b.containsDirection(p, strictly: true) || b.containsDirection(q, strictly: true)
+            || a.containsDirection(r, strictly: true) || a.containsDirection(s, strictly: true) {
+            throw GeometryError.nonUniqueIntersection
+        }
+        var endpoints: [QuadraticPoint] = []
+        for point in [p, q] {
+            try Task.checkCancellation()
+            guard try b.containsDirection(point) else { continue }
+            if try !endpoints.contains(where: { try angularCompare($0, point) == 0 }) { endpoints.append(point) }
+        }
+        return endpoints.map { $0.translated(by: a.circle.center) }
     }
 
     private static func finiteProjection(_ rational: Rational) throws -> Double {
@@ -274,7 +450,7 @@ enum ElementaryIntersections {
         if !determinant.isZero {
             let t = try delta.cross(second.direction).divided(by: determinant)
             let u = try delta.cross(first.direction).divided(by: determinant)
-            guard first.interval.contains(.rational(t)), second.interval.contains(.rational(u)) else { return [] }
+            guard try first.interval.contains(.rational(t)), try second.interval.contains(.rational(u)) else { return [] }
             return [.rational(first.origin + first.direction * t)]
         }
         guard delta.cross(first.direction).isZero else { return [] }
@@ -295,19 +471,19 @@ enum ElementaryIntersections {
     private static func lineCircleIntersections(_ line: LinearPath, _ circle: ExactCircle) throws -> [QuadraticPoint] {
         let delta = line.origin - circle.center
         let a = line.direction.dot(line.direction), b = 2 * delta.dot(line.direction)
-        let c = delta.dot(delta) - circle.radius * circle.radius
+        let c = delta.dot(delta) - circle.radiusSquared
         let discriminant = b * b - 4 * a * c
         let roots = try rootPair(constant: (-b).divided(by: 2 * a), coefficient: Rational(1).divided(by: 2 * a), radicand: discriminant)
-        return roots.filter { line.interval.contains($0) }.map { QuadraticPoint.along(line, parameter: $0) }
+        return try roots.filter { try line.interval.contains($0) }.map { QuadraticPoint.along(line, parameter: $0) }
     }
 
     private static func circleIntersections(_ first: ExactCircle, _ second: ExactCircle) throws -> [QuadraticPoint] {
         let delta = second.center - first.center, distanceSquared = delta.dot(delta)
         if distanceSquared.isZero {
-            if first.radius == second.radius { throw GeometryError.nonUniqueIntersection }
+            if first.radiusSquared == second.radiusSquared { throw GeometryError.nonUniqueIntersection }
             return []
         }
-        let firstSquared = first.radius * first.radius, secondSquared = second.radius * second.radius
+        let firstSquared = first.radiusSquared, secondSquared = second.radiusSquared
         let difference = distanceSquared + firstSquared - secondSquared
         let discriminant = 4 * firstSquared * distanceSquared - difference * difference
         let along = try difference.divided(by: 2 * distanceSquared)

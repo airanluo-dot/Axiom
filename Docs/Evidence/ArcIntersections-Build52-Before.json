@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "sourceCommit": "a90901d7b712b1b3b7fb3938f50460946772ffd8",
+  "sourceFingerprint": "d866597f98b300131bd1f17e297737d7f63631b2447ba4cad3282844d1316cf0",
+  "binary": "/workspace/scratch/089b88c9dc40/Axiom/.build/x86_64-unknown-linux-gnu/debug/axiom",
+  "binarySHA256": "9997feb2ee8dccb414de171ea96b8075537b6fb6ae7d547ee4c8b1b851a96e20",
+  "version": {
+    "stdout": "{\"build\":\"52\",\"displayName\":\"Axiom 0.1.0 Beta 1\",\"version\":\"0.1.0-beta.1\"}\n",
+    "stderr": "",
+    "exitCode": 0
+  },
+  "startedAt": "2026-12-31T00:37:45.637733+00:00",
+  "finishedAt": "2026-12-31T00:37:45.862055+00:00",
+  "elapsedMilliseconds": 224.3344509988674,
+  "requests": [
+    {
+      "operation": "evaluate",
+      "arguments": {
+        "expression": "intersections((1,0),arccenter((0,0),(1,0),(0,1),1=1))"
+      }
+    },
+    {
+      "operation": "evaluate",
+      "arguments": {
+        "expression": "intersections(arccenter((0,0),(1,0),(0,1),1=1),(0,1))"
+      }
+    },
+    {
+      "operation": "evaluate",
+      "arguments": {
+        "expression": "intersections(arccenter((0,0),(1,0),(0,1),1=1),line((0,0),(1,0)))"
+      }
+    }
+  ],
+  "expected": [
+    "one endpoint (1,0)",
+    "one endpoint (0,1)",
+    "one endpoint (1,0)"
+  ],
+  "execution": {
+    "stdin": "{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"intersections((1,0),arccenter((0,0),(1,0),(0,1),1=1))\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"intersections(arccenter((0,0),(1,0),(0,1),1=1),(0,1))\"}}\n{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"intersections(arccenter((0,0),(1,0),(0,1),1=1),line((0,0),(1,0)))\"}}\n",
+    "stdout": "{\"ok\":true,\"result\":{\"exact\":true,\"text\":\"[]\",\"value\":{\"list\":{\"_0\":[]}}}}\n{\"ok\":true,\"result\":{\"exact\":true,\"text\":\"[]\",\"value\":{\"list\":{\"_0\":[]}}}}\n{\"error\":{\"code\":\"operation_error\",\"message\":\"Intersection supports points, lines, segments, rays, circles, and conics.\"},\"ok\":false}\n",
+    "stderr": "",
+    "exitCode": 0
+  },
+  "status": "before implementation; first two false empty arrays; third honest unsupported; no result describes new source"
+}

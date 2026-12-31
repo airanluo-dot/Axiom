@@ -16,6 +16,8 @@ public struct MathGeometryObject: Codable, Equatable, Sendable, CustomStringConv
     /// in the value so a serialized result does not silently change its measure.
     public let angleUnit: AngleMode?
     public let turns: Int
+    /// Validated closed-arc construction; absent in legacy raw-radian values.
+    public let arcSource: MathArcSource?
 
     /// Layouts: line=[a,b,c]; ray=[origin,direction]; circle=[center],[radius];
     /// polygon=[vertices]; arc=[center],[radius,startRadians,sweepRadians];
@@ -23,7 +25,7 @@ public struct MathGeometryObject: Codable, Equatable, Sendable, CustomStringConv
     /// parabola=[vertex],[focalParameter,rotationRadians]; conic=[a,b,c,d,e,f];
     /// angle/directedAngle=[first,vertex,second], with an explicit scalar unit.
     public init(kind: MathGeometryKind, points: [MathPoint] = [], parameters: [MathValue] = [],
-                angleUnit: AngleMode? = nil, turns: Int = 0) throws {
+                angleUnit: AngleMode? = nil, turns: Int = 0, arcSource: MathArcSource? = nil) throws {
         try Task.checkCancellation()
         guard points.count <= 10_000, points.allSatisfy({ $0.dimension == 2 }) else {
             throw MathError.dimensionMismatch("Planar geometry requires two-dimensional points (at most 10,000 vertices)")
@@ -79,22 +81,36 @@ public struct MathGeometryObject: Codable, Equatable, Sendable, CustomStringConv
         if kind != .angle && kind != .directedAngle {
             guard angleUnit == nil, turns == 0 else { throw MathError.domain("Only angle objects carry a scalar unit or full-turn offset") }
         }
-        self.kind = kind; self.points = points; self.parameters = parameters
+        var storedParameters = parameters
+        if let arcSource {
+            guard kind == .arc else { throw MathError.domain("Only an arc can carry an arc construction") }
+            let display = try arcSource.descriptor().presentation()
+            guard points == [display.center], parameters[0] == display.radius else {
+                throw MathError.domain("Arc support does not match its validated construction; arbitrary provenance is not accepted")
+            }
+            // Angles are a drawing cache. Recompute them on decode rather
+            // than making mathematical identity depend on a platform libm's
+            // last bit. Closed boundaries are always taken from arcSource.
+            storedParameters = [display.radius, .real(display.start), .real(display.sweep)]
+        }
+        self.arcSource = arcSource
+        self.kind = kind; self.points = points; self.parameters = storedParameters
         self.angleUnit = angleUnit; self.turns = turns
     }
 
-    private enum CodingKeys: String, CodingKey { case kind, points, parameters, angleUnit, turns }
+    private enum CodingKeys: String, CodingKey { case kind, points, parameters, angleUnit, turns, arcSource }
     public init(from decoder: Decoder) throws {
         let c = try decoder.container(keyedBy: CodingKeys.self)
         try self.init(kind: c.decode(MathGeometryKind.self, forKey: .kind),
                       points: c.decodeIfPresent([MathPoint].self, forKey: .points) ?? [],
                       parameters: c.decodeIfPresent([MathValue].self, forKey: .parameters) ?? [],
                       angleUnit: c.decodeIfPresent(AngleMode.self, forKey: .angleUnit),
-                      turns: c.decodeIfPresent(Int.self, forKey: .turns) ?? 0)
+                      turns: c.decodeIfPresent(Int.self, forKey: .turns) ?? 0,
+                      arcSource: c.decodeIfPresent(MathArcSource.self, forKey: .arcSource))
     }
     public var dimension: Int { 2 }
     public var isAngle: Bool { kind == .angle || kind == .directedAngle }
-    public var isExact: Bool { !isAngle && points.allSatisfy(\.isExact) && parameters.allSatisfy(\.isExact) }
+    public var isExact: Bool { arcSource?.isExact ?? (!isAngle && points.allSatisfy(\.isExact) && parameters.allSatisfy(\.isExact)) }
     public var center: MathPoint? {
         [.circle, .arc, .ellipse, .hyperbola].contains(kind) ? points.first : nil
     }
@@ -121,7 +137,7 @@ public struct MathGeometryObject: Codable, Equatable, Sendable, CustomStringConv
         case .ray: return ("rayDirection", points.map(MathValue.point))
         case .circle: return ("circle", points.map(MathValue.point) + parameters)
         case .polygon: return ("polygon", [.list(points.map(MathValue.point))])
-        case .arc: return ("arcRadians", points.map(MathValue.point) + parameters)
+        case .arc: return arcSource?.constructor ?? ("arcRadians", points.map(MathValue.point) + parameters)
         case .ellipse: return ("ellipseRadians", points.map(MathValue.point) + parameters)
         case .hyperbola: return ("hyperbolaRadians", points.map(MathValue.point) + parameters)
         case .parabola: return ("parabolaRadians", points.map(MathValue.point) + parameters)

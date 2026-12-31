@@ -1,0 +1,935 @@
+{
+  "schemaVersion": 1,
+  "title": "Independent closed circular arc references",
+  "scope": "Fixed elementary circular arc point-set, exact-source and editable round-trip checks; not complete geometry, native UI, or first-Beta acceptance.",
+  "referencePolicy": "All expected values come from stated analytic equations, rational endpoint order, known strict IEEE bounds on pi, or independent Fraction arithmetic. Product output is never used to generate an expected answer. No request sends an expected result to the engine.",
+  "cases": [
+    {
+      "id": "closed-start-point",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "intersections((1,0),arcCenter((0,0),(1,0),(0,1),true))"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "list": [
+            {
+              "point": [
+                {
+                  "exact": "1"
+                },
+                {
+                  "exact": "0"
+                }
+              ]
+            }
+          ]
+        },
+        "exact": true
+      },
+      "analyticReference": "The counterclockwise closed quarter-circle from (1,0) to (0,1) includes its starting point."
+    },
+    {
+      "id": "closed-end-point",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "intersections(arcCenter((0,0),(1,0),(0,1),true),(0,1))"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "list": [
+            {
+              "point": [
+                {
+                  "exact": "0"
+                },
+                {
+                  "exact": "1"
+                }
+              ]
+            }
+          ]
+        },
+        "exact": true
+      },
+      "analyticReference": "The same closed quarter-circle includes its ending point. Rounded atan2 angles do not define this endpoint."
+    },
+    {
+      "id": "squared-radius-two",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "intersections(arcCenter((0,0),(1,1),(-1,1),true),line((0,1),(1,1)))"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "list": [
+            {
+              "point": [
+                {
+                  "exact": "-1"
+                },
+                {
+                  "exact": "1"
+                }
+              ]
+            },
+            {
+              "point": [
+                {
+                  "exact": "1"
+                },
+                {
+                  "exact": "1"
+                }
+              ]
+            }
+          ]
+        },
+        "exact": true
+      },
+      "analyticReference": "The supporting circle is x^2+y^2=2. Substituting y=1 gives x=-1,+1, both retained closed endpoints; rounding sqrt(2) before squaring changes the support."
+    },
+    {
+      "id": "three-point-long-clockwise",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "intersections(arc((1,0),(0,-1),(0,1)),line((0,0),(1,0)))"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "list": [
+            {
+              "point": [
+                {
+                  "exact": "-1"
+                },
+                {
+                  "exact": "0"
+                }
+              ]
+            },
+            {
+              "point": [
+                {
+                  "exact": "1"
+                },
+                {
+                  "exact": "0"
+                }
+              ]
+            }
+          ]
+        },
+        "exact": true
+      },
+      "analyticReference": "The unit-circle path from east through south to north is the clockwise 3pi/2 arc. It contains west and east, unlike the short counterclockwise arc."
+    },
+    {
+      "id": "segment-stops-before-arc",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "intersections(arcCenter((0,0),(1,0),(0,1),true),segment((0,0),(a,0)))",
+          "variables": {
+            "a": 0.9999999999999999
+          }
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "list": []
+        },
+        "exact": true
+      },
+      "analyticReference": "The segment x in [0,a], y=0 with a=nextDown(1) stops strictly before the only forward intersection (1,0)."
+    },
+    {
+      "id": "source-midpoint-proves-zero",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "glider(arcCenter((0,0),(1,1),(-1,1),true),1/2)"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "point": [
+            {
+              "exact": "0"
+            },
+            {
+              "numeric": 1.4142135623730951,
+              "maxULPs": 0,
+              "scalarType": "real"
+            }
+          ]
+        },
+        "exact": false
+      },
+      "analyticReference": "The upper arc on x^2+y^2=2 is symmetric about the positive y-axis. Its half-way point is exactly (0,sqrt(2)); correctly rounded sqrt(2) is 1.4142135623730951. This expectation follows from the angle-bisector construction, not a cancellation of rounded sine/cosine values."
+    },
+    {
+      "id": "different-support-circles",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "intersections(arcCenter((0,0),(1,0),(-1,0),true),circle((1,0),1))"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "list": [
+            {
+              "point": [
+                {
+                  "exact": "1/2"
+                },
+                {
+                  "numeric": 0.8660254037844386,
+                  "maxULPs": 0,
+                  "scalarType": "real"
+                }
+              ]
+            }
+          ]
+        },
+        "exact": false
+      },
+      "analyticReference": "Subtracting x^2+y^2=1 and (x-1)^2+y^2=1 gives x=1/2. The upper semicircle retains only y=sqrt(3)/2; its correctly rounded binary64 coordinate is 0.8660254037844386."
+    },
+    {
+      "id": "line-tangency-closed-boundary",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "intersections(arcCenter((0,0),(1,0),(0,1),true),line((0,1),(1,1)))"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "list": [
+            {
+              "point": [
+                {
+                  "exact": "0"
+                },
+                {
+                  "exact": "1"
+                }
+              ]
+            }
+          ]
+        },
+        "exact": true
+      },
+      "analyticReference": "y=1 is tangent to x^2+y^2=1 at north, which is also the quarter-circle closed endpoint."
+    },
+    {
+      "id": "same-circle-disjoint",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "intersections(arcCenter((0,0),(1,0),(0,1),true),arcCenter((0,0),(-1,0),(0,-1),true))"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "list": []
+        },
+        "exact": true
+      },
+      "analyticReference": "The northeast and southwest quarter-circles have disjoint closed point sets."
+    },
+    {
+      "id": "same-circle-one-endpoint",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "intersections(arcCenter((0,0),(1,0),(0,1),true),arcCenter((0,0),(0,1),(-1,0),true))"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "list": [
+            {
+              "point": [
+                {
+                  "exact": "0"
+                },
+                {
+                  "exact": "1"
+                }
+              ]
+            }
+          ]
+        },
+        "exact": true
+      },
+      "analyticReference": "Adjacent first- and second-quadrant closed arcs share exactly north, with no positive-length overlap."
+    },
+    {
+      "id": "same-circle-two-endpoints",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "intersections(arcCenter((0,0),(1,0),(-1,0),true),arcCenter((0,0),(-1,0),(1,0),true))"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "list": [
+            {
+              "point": [
+                {
+                  "exact": "-1"
+                },
+                {
+                  "exact": "0"
+                }
+              ]
+            },
+            {
+              "point": [
+                {
+                  "exact": "1"
+                },
+                {
+                  "exact": "0"
+                }
+              ]
+            }
+          ]
+        },
+        "exact": true
+      },
+      "analyticReference": "The upper and lower closed semicircles share exactly west and east. Equal supporting circles alone do not imply infinitely many arc intersections."
+    },
+    {
+      "id": "same-circle-positive-overlap",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "intersections(arcCenter((0,0),(1,0),(-1,0),true),arcCenter((0,0),(0,1),(0,-1),true))"
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "code": "operation_error",
+        "messageContains": [
+          "infinitely many"
+        ]
+      },
+      "analyticReference": "Upper and left closed semicircles overlap on the entire second quadrant, so no finite complete list of intersections exists."
+    },
+    {
+      "id": "arc-and-supporting-circle",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "intersections(arcCenter((0,0),(1,0),(0,1),true),circle((0,0),1))"
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "code": "operation_error",
+        "messageContains": [
+          "infinitely many"
+        ]
+      },
+      "analyticReference": "Every point of the positive-length quarter-circle lies on the same supporting circle."
+    },
+    {
+      "id": "zero-sweep-singleton",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "intersections(arcCenter((0,0),(1,0),(1,0),false),circle((0,0),1))"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "list": [
+            {
+              "point": [
+                {
+                  "exact": "1"
+                },
+                {
+                  "exact": "0"
+                }
+              ]
+            }
+          ]
+        },
+        "exact": true
+      },
+      "analyticReference": "The existing equal-endpoint centered-arc contract is a zero-sweep point, not a full turn. Its intersection with the circle is one point."
+    },
+    {
+      "id": "zero-radius-point",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "intersections(arcRadians((2,3),0,12,-25),line((0,3),(1,3)))"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "list": [
+            {
+              "point": [
+                {
+                  "exact": "2"
+                },
+                {
+                  "exact": "3"
+                }
+              ]
+            }
+          ]
+        },
+        "exact": true
+      },
+      "analyticReference": "Radius zero collapses the whole parametrized path to its center (2,3), independently of start angle and turns."
+    },
+    {
+      "id": "raw-quarter-below-symbolic-bound",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "intersections((0,1),arcRadians((0,0),1,0,s))",
+          "variables": {
+            "s": 1.5707963267948966
+          }
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "list": []
+        },
+        "exact": true
+      },
+      "analyticReference": "The represented binary64 pi/2 is strictly smaller than mathematical pi/2. Its closed radian arc excludes north."
+    },
+    {
+      "id": "raw-quarter-above-symbolic-bound",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "intersections((0,1),arcRadians((0,0),1,0,s))",
+          "variables": {
+            "s": 1.5707963267948968
+          }
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "list": [
+            {
+              "point": [
+                {
+                  "numeric": 0.0,
+                  "maxULPs": 0,
+                  "scalarType": "real"
+                },
+                {
+                  "numeric": 1.0,
+                  "maxULPs": 0,
+                  "scalarType": "real"
+                }
+              ]
+            }
+          ]
+        },
+        "exact": false
+      },
+      "analyticReference": "The next binary64 value above the rounded pi/2 is strictly larger than mathematical pi/2 and includes north. Approximate input provenance is retained."
+    },
+    {
+      "id": "raw-full-turn-still-has-gap",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "intersections(((1-1e-34)/(1+1e-34),-2e-17/(1+1e-34)),arcRadians((0,0),1,0,s))",
+          "variables": {
+            "s": 6.283185307179586
+          }
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "list": []
+        },
+        "exact": true
+      },
+      "analyticReference": "The rational unit-circle point P(-10^-17) has angle 2pi-2atan(10^-17), inside the gap between actual 2*Double.pi and mathematical 2pi. P(t)=((1-t^2)/(1+t^2),2t/(1+t^2)) proves exact support membership."
+    },
+    {
+      "id": "raw-nextup-full-turn",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "intersections(((1-1e-34)/(1+1e-34),-2e-17/(1+1e-34)),arcRadians((0,0),1,0,s))",
+          "variables": {
+            "s": 6.283185307179587
+          }
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "list": [
+            {
+              "point": [
+                {
+                  "numeric": 1.0,
+                  "maxULPs": 0,
+                  "scalarType": "real"
+                },
+                {
+                  "numeric": -2e-17,
+                  "maxULPs": 0,
+                  "scalarType": "real"
+                }
+              ]
+            }
+          ]
+        },
+        "exact": false
+      },
+      "analyticReference": "nextUp(2*Double.pi) exceeds mathematical 2pi, so the full supporting circle is covered. The rational point rounds to binary64 (1,-2e-17); it is not moved to a different source point."
+    },
+    {
+      "id": "raw-multiple-turns-no-duplicates",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "intersections(arcRadians((0,0),1,0,14),line((0,0),(1,0)))"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "list": [
+            {
+              "point": [
+                {
+                  "exact": "-1"
+                },
+                {
+                  "exact": "0"
+                }
+              ]
+            },
+            {
+              "point": [
+                {
+                  "exact": "1"
+                },
+                {
+                  "exact": "0"
+                }
+              ]
+            }
+          ]
+        },
+        "exact": true
+      },
+      "analyticReference": "Fourteen radians covers more than two complete turns. The point-set intersection with the x-axis is still exactly west and east, without repeated entries."
+    },
+    {
+      "id": "raw-adjacent-endpoint",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "intersections(arcRadians((0,0),1,0,1),arcRadians((0,0),1,1,1))"
+        }
+      },
+      "expected": {
+        "kind": "evaluation",
+        "value": {
+          "list": [
+            {
+              "point": [
+                {
+                  "numeric": 0.5403023058681398,
+                  "maxULPs": 0,
+                  "scalarType": "real"
+                },
+                {
+                  "numeric": 0.8414709848078965,
+                  "maxULPs": 0,
+                  "scalarType": "real"
+                }
+              ]
+            }
+          ]
+        },
+        "exact": false
+      },
+      "analyticReference": "The two closed angle intervals [0,1] and [1,2] meet only at one radian. Independent sine/cosine values rounded to binary64 are sin(1)=0.8414709848078965 and cos(1)=0.5403023058681398."
+    },
+    {
+      "id": "unequal-tiny-endpoint-radii",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "arcCenter((0,0),(1e-12,0),(0,2e-12),true)"
+        }
+      },
+      "expected": {
+        "kind": "error",
+        "code": "domain_error",
+        "messageContains": [
+          "same exact squared distance"
+        ]
+      },
+      "analyticReference": "The squared radii 10^-24 and 4*10^-24 differ exactly. Small absolute size does not make them one circle."
+    },
+    {
+      "id": "exact-affine-source-roundtrip",
+      "request": {
+        "operation": "document.action",
+        "arguments": {
+          "document": {
+            "schemaVersion": 1,
+            "id": "00000000-0000-4000-8000-000000000001",
+            "title": "Independent closed-arc reference",
+            "revision": "00000000-0000-4000-8000-000000000002",
+            "mode": "professional",
+            "blocks": [
+              {
+                "id": "00000000-0000-4000-8000-000000000100",
+                "kind": "expression",
+                "title": "User function remains legal",
+                "source": "arc(a,b,c)=a",
+                "enabled": true,
+                "style": {
+                  "color": "#0A84FF",
+                  "lineWidth": 2,
+                  "opacity": 1
+                }
+              },
+              {
+                "id": "00000000-0000-4000-8000-000000000101",
+                "kind": "expression",
+                "title": "User function remains legal",
+                "source": "arcCenter(a,b,c,d)=a",
+                "enabled": true,
+                "style": {
+                  "color": "#0A84FF",
+                  "lineWidth": 2,
+                  "opacity": 1
+                }
+              },
+              {
+                "id": "00000000-0000-4000-8000-000000000102",
+                "kind": "expression",
+                "title": "User function remains legal",
+                "source": "arcAffine(a,b,c,d)=a",
+                "enabled": true,
+                "style": {
+                  "color": "#0A84FF",
+                  "lineWidth": 2,
+                  "opacity": 1
+                }
+              },
+              {
+                "id": "00000000-0000-4000-8000-000000000103",
+                "kind": "expression",
+                "title": "User function remains legal",
+                "source": "matrix(a)=a",
+                "enabled": true,
+                "style": {
+                  "color": "#0A84FF",
+                  "lineWidth": 2,
+                  "opacity": 1
+                }
+              }
+            ],
+            "variables": {},
+            "settings": {
+              "angleMode": "radians",
+              "precision": 15,
+              "xMin": -10,
+              "xMax": 10,
+              "yMin": -10,
+              "yMax": 10,
+              "zMin": -10,
+              "zMax": 10,
+              "showGrid": true
+            }
+          },
+          "expression": "A -> translate(reflect(dilate(builtin(arc,(1,0),(3/5,4/5),(0,1)),(0,0),-2),lineCoefficients(0,1,0)),(3,4))"
+        }
+      },
+      "expected": {
+        "kind": "action-document",
+        "symbol": "A",
+        "sourceContains": [
+          "builtin(arcAffine,",
+          "builtin(arc,",
+          "builtin(matrix,"
+        ],
+        "evaluations": [
+          {
+            "expression": "glider(A,0)",
+            "expected": {
+              "kind": "evaluation",
+              "value": {
+                "point": [
+                  {
+                    "exact": "1"
+                  },
+                  {
+                    "exact": "4"
+                  }
+                ]
+              },
+              "exact": true
+            }
+          },
+          {
+            "expression": "glider(A,1)",
+            "expected": {
+              "kind": "evaluation",
+              "value": {
+                "point": [
+                  {
+                    "exact": "3"
+                  },
+                  {
+                    "exact": "6"
+                  }
+                ]
+              },
+              "exact": true
+            }
+          },
+          {
+            "expression": "intersections(A,line((0,4),(1,4)))",
+            "expected": {
+              "kind": "evaluation",
+              "value": {
+                "list": [
+                  {
+                    "point": [
+                      {
+                        "exact": "1"
+                      },
+                      {
+                        "exact": "4"
+                      }
+                    ]
+                  }
+                ]
+              },
+              "exact": true
+            }
+          },
+          {
+            "expression": "length(A)",
+            "expected": {
+              "kind": "evaluation",
+              "value": {
+                "numeric": 3.141592653589793,
+                "maxULPs": 0,
+                "scalarType": "real"
+              },
+              "exact": false
+            }
+          },
+          {
+            "expression": "[arc(1,2,3),arcCenter(4,5,6,true),arcAffine(7,8,9,true),matrix([10,11])]",
+            "expected": {
+              "kind": "evaluation",
+              "value": {
+                "list": [
+                  {
+                    "exact": "1"
+                  },
+                  {
+                    "exact": "4"
+                  },
+                  {
+                    "exact": "7"
+                  },
+                  {
+                    "list": [
+                      {
+                        "exact": "10"
+                      },
+                      {
+                        "exact": "11"
+                      }
+                    ]
+                  }
+                ]
+              },
+              "exact": true
+            }
+          }
+        ]
+      },
+      "analyticReference": "Apply -2 dilation about the origin, reflection in y=0, then translation (3,4) to the closed quarter-circle. The endpoints become (1,4),(3,6); the resulting clockwise quarter-circle has radius 2 and length pi. Both returned documents are independently re-submitted to both protocols without replacing their saved expression source. The starting arc is explicitly constructed through (1,0),(3/5,4/5),(0,1), all on the unit circle. User arc/arcCenter/arcAffine/matrix functions remain present; they must not intercept serialized builtin construction."
+    },
+    {
+      "id": "stored-real-reflection-source-roundtrip",
+      "request": {
+        "operation": "document.action",
+        "arguments": {
+          "document": {
+            "schemaVersion": 1,
+            "id": "00000000-0000-4000-8000-000000000001",
+            "title": "Independent closed-arc reference",
+            "revision": "00000000-0000-4000-8000-000000000002",
+            "mode": "professional",
+            "blocks": [
+              {
+                "id": "00000000-0000-4000-8000-000000000100",
+                "kind": "expression",
+                "title": "User function remains legal",
+                "source": "arc(a,b,c)=a",
+                "enabled": true,
+                "style": {
+                  "color": "#0A84FF",
+                  "lineWidth": 2,
+                  "opacity": 1
+                }
+              },
+              {
+                "id": "00000000-0000-4000-8000-000000000101",
+                "kind": "expression",
+                "title": "User function remains legal",
+                "source": "arcCenter(a,b,c,d)=a",
+                "enabled": true,
+                "style": {
+                  "color": "#0A84FF",
+                  "lineWidth": 2,
+                  "opacity": 1
+                }
+              },
+              {
+                "id": "00000000-0000-4000-8000-000000000102",
+                "kind": "expression",
+                "title": "User function remains legal",
+                "source": "arcAffine(a,b,c,d)=a",
+                "enabled": true,
+                "style": {
+                  "color": "#0A84FF",
+                  "lineWidth": 2,
+                  "opacity": 1
+                }
+              },
+              {
+                "id": "00000000-0000-4000-8000-000000000103",
+                "kind": "expression",
+                "title": "User function remains legal",
+                "source": "matrix(a)=a",
+                "enabled": true,
+                "style": {
+                  "color": "#0A84FF",
+                  "lineWidth": 2,
+                  "opacity": 1
+                }
+              }
+            ],
+            "variables": {
+              "r": 0.1
+            },
+            "settings": {
+              "angleMode": "radians",
+              "precision": 15,
+              "xMin": -10,
+              "xMax": 10,
+              "yMin": -10,
+              "yMax": 10,
+              "zMin": -10,
+              "zMax": 10,
+              "showGrid": true
+            }
+          },
+          "expression": "A -> reflect(builtin(arcCenter,(0,0),(r,0),(0,r),true),lineCoefficients(3,4,-5))"
+        }
+      },
+      "expected": {
+        "kind": "action-document",
+        "symbol": "A",
+        "sourceContains": [
+          "builtin(arcAffine,",
+          "builtin(arcCenter,",
+          "builtin(matrix,"
+        ],
+        "evaluations": [
+          {
+            "expression": "glider(A,0)",
+            "expected": {
+              "kind": "evaluation",
+              "value": {
+                "point": [
+                  {
+                    "numeric": 1.228,
+                    "maxULPs": 0,
+                    "scalarType": "real"
+                  },
+                  {
+                    "numeric": 1.504,
+                    "maxULPs": 0,
+                    "scalarType": "real"
+                  }
+                ]
+              },
+              "exact": false
+            }
+          },
+          {
+            "expression": "glider(A,1)",
+            "expected": {
+              "kind": "evaluation",
+              "value": {
+                "point": [
+                  {
+                    "numeric": 1.104,
+                    "maxULPs": 0,
+                    "scalarType": "real"
+                  },
+                  {
+                    "numeric": 1.572,
+                    "maxULPs": 0,
+                    "scalarType": "real"
+                  }
+                ]
+              },
+              "exact": false
+            }
+          }
+        ]
+      },
+      "analyticReference": "Reflection in 3x+4y-5=0 uses matrix [[7/25,-24/25],[-24/25,-7/25]] and translation (6/5,8/5). Here r is exactly the stored binary64 rational 3602879701896397/36028797018963968. The fixed output constants were obtained by independent Fraction arithmetic followed by IEEE nearest-even conversion, not by Axiom. The reopened value must retain approximate input provenance. Ordinary same-named user functions remain in the reopened workspace; explicit builtin constructors must retain the actual saved arc."
+    }
+  ]
+}

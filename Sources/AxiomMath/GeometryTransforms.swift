@@ -48,8 +48,12 @@ enum GeometryTransforms {
             exact = line.isExact
         default: throw MathError.unsupported("Unknown planar transformation")
         }
-        let matrix = try MathMatrix(m.map { row in try row.map { try SpatialMath.value($0, exact: exact) } })
-        let translation = try SpatialMath.point(t, exact: exact)
+        // The arc support consumes the exact accumulated similarity. Its
+        // inputExact cap separately retains approximate-input provenance;
+        // rounding matrix entries first could manufacture a tiny shear.
+        let preserveArc = original.geometryValue?.kind == .arc
+        let matrix = try MathMatrix(m.map { row in try row.map { try SpatialMath.value($0, exact: preserveArc || exact) } })
+        let translation = try SpatialMath.point(t, exact: preserveArc || exact)
         guard let geometry = original.geometryValue else {
             return try SpatialMath.translate(SpatialMath.transform(original, matrix: matrix), by: translation)
         }
@@ -81,7 +85,9 @@ enum GeometryTransforms {
             let determinant = m[0][0] * m[1][1] - m[0][1] * m[1][0]
             let turns = geometry.kind == .directedAngle && determinant.numerator.isNegative ? -geometry.turns : geometry.turns
             return .geometry(try MathGeometryObject(kind: geometry.kind, points: geometry.points.map { try point($0) }, angleUnit: geometry.angleUnit, turns: turns))
-        case .arc, .ellipse, .hyperbola, .parabola, .conic:
+        case .arc:
+            return .geometry(try MathArcSource.image(base: geometry, matrix: matrix, translation: translation, inputExact: exact).object())
+        case .ellipse, .hyperbola, .parabola, .conic:
             guard let backend else { throw MathError.unsupported("A conic/arc transformation requires the numerical geometry backend") }
             return try checked(backend(.transform, [original, .matrix(matrix), .point(translation)]))
         }

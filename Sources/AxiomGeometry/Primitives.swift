@@ -1,4 +1,5 @@
 import Foundation
+import AxiomMath
 
 public enum GeometryError: Error, LocalizedError, Sendable, CustomStringConvertible {
     case invalid(String), missingObject(String), wrongType(String), cyclicDependency(String), nonUniqueIntersection, noIntersection, unsupported(String)
@@ -78,15 +79,71 @@ public struct GeometryArc: Codable, Equatable, Sendable {
     public let radius: Double
     public let startAngle: Double
     public let sweepAngle: Double
-    public init(center: GeometryPoint, radius: Double, startAngle: Double, sweepAngle: Double) throws {
+    public let source: MathArcSource?
+    private let endpoints: [GeometryPoint]?
+
+    public init(center: GeometryPoint, radius: Double, startAngle: Double, sweepAngle: Double, source: MathArcSource? = nil) throws {
         guard center.isFinite, radius >= 0, [radius, startAngle, sweepAngle].allSatisfy(\.isFinite) else { throw GeometryError.invalid("Arc parameters must be finite, with a nonnegative radius.") }
-        self.center = center; self.radius = radius; self.startAngle = startAngle; self.sweepAngle = sweepAngle
+        var drawingStart = startAngle, drawingSweep = sweepAngle
+        if let source {
+            let descriptor = try source.descriptor(), display = try descriptor.presentation()
+            let expectedCenter = try GeometryPoint(x: Self.projected(descriptor.center[0]), y: Self.projected(descriptor.center[1]))
+            let expectedRadius = try Self.projected(descriptor.radiusSquared, squareRoot: true)
+            guard center == expectedCenter, radius == expectedRadius else {
+                throw GeometryError.invalid("Arc drawing parameters do not match the validated closed-arc construction.")
+            }
+            drawingStart = display.start; drawingSweep = display.sweep
+            endpoints = try [Rational(0), Rational(1)].map { fraction in
+                let point = try descriptor.point(at: fraction)
+                let x = try Self.projected(MathArcDescriptor.rational(point.x)), y = try Self.projected(MathArcDescriptor.rational(point.y))
+                return GeometryPoint(x: x, y: y)
+            }
+        } else { endpoints = nil }
+        self.center = center; self.radius = radius; self.startAngle = drawingStart; self.sweepAngle = drawingSweep; self.source = source
+    }
+    public init(source: MathArcSource) throws {
+        let descriptor = try source.descriptor(), display = try descriptor.presentation()
+        try self.init(center: GeometryPoint(x: Self.projected(descriptor.center[0]), y: Self.projected(descriptor.center[1])),
+            radius: Self.projected(descriptor.radiusSquared, squareRoot: true), startAngle: display.start, sweepAngle: display.sweep, source: source)
+    }
+    private static func projected(_ value: Rational, squareRoot: Bool = false) throws -> Double {
+        let result = try value.roundedBinary64(squareRoot: squareRoot)
+        guard result.isFinite, result != 0 || value.isZero else {
+            throw MathError.resourceLimit("A nonzero arc coordinate or radius is outside binary64 drawing range")
+        }
+        return result
+    }
+    private enum CodingKeys: String, CodingKey { case center, radius, startAngle, sweepAngle, source }
+    public init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        try self.init(center: c.decode(GeometryPoint.self, forKey: .center), radius: c.decode(Double.self, forKey: .radius),
+            startAngle: c.decode(Double.self, forKey: .startAngle), sweepAngle: c.decode(Double.self, forKey: .sweepAngle),
+            source: c.decodeIfPresent(MathArcSource.self, forKey: .source))
     }
     public func point(at fraction: Double) -> GeometryPoint {
+        if let endpoints {
+            if fraction == 0 { return endpoints[0] }
+            if fraction == 1 { return endpoints[1] }
+        }
         let angle = startAngle + fraction * sweepAngle
         return center + GeometryPoint(x: cos(angle), y: sin(angle)) * radius
     }
     public var length: Double { radius * abs(sweepAngle) }
+    func mathematicalObject() throws -> MathGeometryObject {
+        if let source { return try source.object() }
+        return try MathGeometryObject(kind: .arc, points: [MathPoint([.real(center.x), .real(center.y)])],
+            parameters: [.real(radius), .real(startAngle), .real(sweepAngle)])
+    }
+    /// Native document reflection starts from the actual stored line, not a
+    /// rounded near-orthogonal matrix which would turn a circle into an ellipse.
+    func reflected(in line: GeometryLine) throws -> GeometryArc {
+        let a = try Rational(exactBinary64: line.a), b = try Rational(exactBinary64: line.b), c = try Rational(exactBinary64: line.c)
+        let norm = a * a + b * b
+        let aa = try (2 * a * a).divided(by: norm), bb = try (2 * b * b).divided(by: norm), ab = try (2 * a * b).divided(by: norm)
+        let matrix = try MathMatrix([[.exact(1 - aa), .exact(-ab)], [.exact(-ab), .exact(1 - bb)]])
+        let translation = try MathPoint([.exact((-2 * a * c).divided(by: norm)), .exact((-2 * b * c).divided(by: norm))])
+        return try GeometryArc(source: .image(base: mathematicalObject(), matrix: matrix, translation: translation, inputExact: false))
+    }
 }
 public enum GeometryConic: Codable, Equatable, Sendable {
     case ellipse(center: GeometryPoint, semiMajor: Double, semiMinor: Double, rotation: Double)

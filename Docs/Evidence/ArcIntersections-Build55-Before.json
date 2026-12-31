@@ -1,0 +1,36 @@
+{
+  "recordedAt": "2026-12-31T02:33:41.662672+00:00",
+  "baselineCommit": "632438bce975256b9b384708d597e38802d0c3c0",
+  "baselineStatus": [],
+  "binaryPath": "/workspace/scratch/089b88c9dc40/Axiom/.build/debug/axiom",
+  "binarySHA256": "89a467661aaa614e9e3883f238e89a47e3e087a740c48e87f854ba470298b144",
+  "scope": "Reproduction using retained main Build55 binary; source tree unchanged, actual executable identity included.",
+  "executions": [
+    {
+      "arguments": [
+        "--version"
+      ],
+      "exitCode": 0,
+      "stdout": "{\"build\":\"55\",\"displayName\":\"Axiom 0.1.0 Beta 1\",\"version\":\"0.1.0-beta.1\"}\n",
+      "stderr": ""
+    },
+    {
+      "arguments": [
+        "request",
+        "{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"intersection(arcCenter((0,0),(1,0),(0,1),true),(1,0))\"}}"
+      ],
+      "exitCode": 0,
+      "stdout": "{\"exact\":true,\"text\":\"[]\",\"value\":{\"list\":{\"_0\":[]}}}\n",
+      "stderr": ""
+    },
+    {
+      "arguments": [
+        "request",
+        "{\"operation\": \"evaluate\", \"arguments\": {\"expression\": \"intersection(arcCenter((0,0),(1,0),(0,1),true),lineCoefficients(1,0,0))\"}}"
+      ],
+      "exitCode": 1,
+      "stdout": "",
+      "stderr": "{\"code\":\"operation_error\",\"message\":\"Intersection supports points, lines, segments, rays, circles, and conics.\"}\n"
+    }
+  ]
+}

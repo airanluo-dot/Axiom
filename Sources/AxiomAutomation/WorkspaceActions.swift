@@ -324,6 +324,14 @@ enum WorkspaceActions {
             }
             try append(")")
         }
+        func matrix(_ matrix: MathMatrix, depth: Int, builtin: Bool) throws {
+            try append(builtin ? "builtin(matrix,[" : "matrix([")
+            for (index, row) in matrix.values.enumerated() {
+                if index > 0 { try append(",") }
+                try emit(.list(row), depth: depth + 1)
+            }
+            try append("])")
+        }
         func emit(_ value: MathValue, depth: Int) throws {
             try Task.checkCancellation()
             guard depth < 128 else { throw MathError.resourceLimit("Assigned value nesting exceeds 128") }
@@ -346,20 +354,17 @@ enum WorkspaceActions {
                 }
                 try append("]")
             case .point(let value): try point(value, depth: depth)
-            case .matrix(let matrix):
-                try append("matrix([");
-                for (index, row) in matrix.values.enumerated() {
-                    if index > 0 { try append(",") }
-                    try emit(.list(row), depth: depth + 1)
-                }
-                try append("])")
+            case .matrix(let value): try matrix(value, depth: depth, builtin: false)
             case .color(let color): try append(color.description)
             case .geometry(let geometry):
                 let constructor = geometry.constructor
-                try append(constructor.name + "(")
+                let builtinArc = geometry.kind == .arc
+                try append(builtinArc ? "builtin(" + constructor.name : constructor.name + "(")
                 for (index, argument) in constructor.arguments.enumerated() {
-                    if index > 0 { try append(",") }
-                    try emit(argument, depth: depth + 1)
+                    if builtinArc || index > 0 { try append(",") }
+                    if builtinArc, case .matrix(let value) = argument {
+                        try matrix(value, depth: depth + 1, builtin: true)
+                    } else { try emit(argument, depth: depth + 1) }
                 }
                 try append(")")
             case .distribution(let distribution): try append(distribution.description)

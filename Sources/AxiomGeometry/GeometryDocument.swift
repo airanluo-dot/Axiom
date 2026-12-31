@@ -1,4 +1,5 @@
 import Foundation
+import AxiomMath
 import AxiomNumerics
 
 public enum GeometryConstruction: Codable, Equatable, Sendable {
@@ -165,11 +166,9 @@ public struct GeometryDocument: Codable, Equatable, Sendable {
             case .circumcircle(let first, let second, let third):
                 value = .circle(try GeometryOperations.circumcircle(point(first), point(second), point(third)))
             case .arc(let center, let start, let end, let counterclockwise):
-                let c = try point(center), s = try point(start) - c, e = try point(end) - c
-                guard abs(s.length - e.length) <= 1e-10 * max(1, s.length) else { throw GeometryError.invalid("Arc endpoints must be at the same distance from the center.") }
-                var sweep = atan2(e.y, e.x) - atan2(s.y, s.x)
-                if counterclockwise { while sweep < 0 { sweep += 2 * .pi } } else { while sweep > 0 { sweep -= 2 * .pi } }
-                value = .arc(try GeometryArc(center: c, radius: s.length, startAngle: atan2(s.y, s.x), sweepAngle: sweep))
+                func typed(_ value: GeometryPoint) throws -> MathPoint { try MathPoint([.real(value.x), .real(value.y)]) }
+                value = .arc(try GeometryArc(source: .centered(center: typed(point(center)), start: typed(point(start)),
+                    end: typed(point(end)), counterclockwise: counterclockwise)))
             case .conic(let conic): try conic.validate(); value = .conic(conic)
             case .translate(let object, let dx, let dy):
                 value = try GeometryOperations.transform(resolve(object), by: SimilarityTransform(m11: 1, m12: 0, m21: 0, m22: 1, tx: dx, ty: dy))
@@ -177,8 +176,9 @@ public struct GeometryDocument: Codable, Equatable, Sendable {
                 let c = try point(center), cosine = cos(angle), sine = sin(angle)
                 value = try GeometryOperations.transform(resolve(object), by: SimilarityTransform(m11: cosine, m12: -sine, m21: sine, m22: cosine, tx: c.x - cosine * c.x + sine * c.y, ty: c.y - sine * c.x - cosine * c.y))
             case .reflect(let object, let source):
-                let l = try line(source)
-                value = try GeometryOperations.transform(resolve(object), by: SimilarityTransform(m11: 1 - 2 * l.a * l.a, m12: -2 * l.a * l.b, m21: -2 * l.a * l.b, m22: 1 - 2 * l.b * l.b, tx: -2 * l.a * l.c, ty: -2 * l.b * l.c))
+                let l = try line(source), original = try resolve(object)
+                if case .arc(let arc) = original { value = .arc(try arc.reflected(in: l)) }
+                else { value = try GeometryOperations.transform(original, by: SimilarityTransform(m11: 1 - 2 * l.a * l.a, m12: -2 * l.a * l.b, m21: -2 * l.a * l.b, m22: 1 - 2 * l.b * l.b, tx: -2 * l.a * l.c, ty: -2 * l.b * l.c)) }
             case .dilate(let object, let center, let factor):
                 guard factor.isFinite, factor != 0 else { throw GeometryError.invalid("A dilation factor must be finite and nonzero.") }
                 let c = try point(center)
@@ -415,7 +415,13 @@ public enum GeometryOperations {
     }
 
     public static func transform(_ value: GeometryValue, by transform: SimilarityTransform) throws -> GeometryValue {
-        try transform.validate()
+        // Arc images below validate the supplied matrix with the existing
+        // exact Gram predicates. The legacy unscaled Double dot product can
+        // overflow or underflow before that stronger check is reached.
+        switch value {
+        case .arc: break
+        default: try transform.validate()
+        }
         switch value {
         case .point(let p): return .point(transform.apply(p))
         case .line(let l): return .line(try GeometryLine(through: transform.apply(l.origin), and: transform.apply(l.origin + l.direction)))
@@ -426,8 +432,10 @@ public enum GeometryOperations {
         case .circle(let c): return .circle(try GeometryCircle(center: transform.apply(c.center), radius: c.radius * transform.scale))
         case .polygon(let points): return .polygon(points.map(transform.apply))
         case .arc(let a):
-            let center = transform.apply(a.center), start = transform.apply(a.point(at: 0)) - center
-            return .arc(try GeometryArc(center: center, radius: a.radius * transform.scale, startAngle: atan2(start.y, start.x), sweepAngle: (transform.determinant < 0 ? -1 : 1) * a.sweepAngle))
+            let base = try a.mathematicalObject()
+            let matrix = try MathMatrix([[.real(transform.m11), .real(transform.m12)], [.real(transform.m21), .real(transform.m22)]])
+            let translation = try MathPoint([.real(transform.tx), .real(transform.ty)])
+            return .arc(try GeometryArc(source: .image(base: base, matrix: matrix, translation: translation)))
         case .conic(let conic):
             let c = conic.coefficients
             let q = try Matrix([[c[0], c[1] / 2, c[3] / 2], [c[1] / 2, c[2], c[4] / 2], [c[3] / 2, c[4] / 2, c[5]]])

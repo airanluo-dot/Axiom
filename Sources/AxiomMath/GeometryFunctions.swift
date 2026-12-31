@@ -8,7 +8,7 @@ import Foundation
 // participate in evaluation.
 enum GeometryFunctions {
     static let names: Set<String> = [
-        "line", "linecoefficients", "supportingline", "ray", "raydirection", "circle", "polygon", "arc", "arccenter", "arcradians",
+        "line", "linecoefficients", "supportingline", "ray", "raydirection", "circle", "polygon", "arc", "arccenter", "arcradians", "arcaffine",
         "ellipse", "ellipseradians", "hyperbola", "hyperbolaradians", "parabola", "parabolaradians", "conic",
         "angle", "directedangle", "angleobject", "angles", "directedangles", "vertices", "segments", "radius", "center",
         "coterminal", "supplement", "measure", "signedarea", "parallel", "perpendicular", "perpendicularbisector", "anglebisector",
@@ -35,6 +35,7 @@ enum GeometryFunctions {
         switch name {
         case "linecoefficients", "angle", "directedangle", "arc", "circumcircle", "dilate", "rotate": arity = 3...3
         case "angleobject", "conic": arity = 6...6
+        case "arcaffine": arity = 3...4
         case "arcradians", "arccenter", "ellipseradians", "hyperbolaradians": arity = 4...4
         case "ellipse", "hyperbola": arity = 3...4
         case "parabola": arity = 2...3
@@ -79,28 +80,16 @@ enum GeometryFunctions {
             else if a[1].segmentValue != nil || a[1].vectorValue != nil { radius = try SpatialMath.magnitude(a[1]) }
             else { radius = a[1] }
             return try object(.circle, [center], [radius])
-        case "arc": return try run(.arcThrough, a)
+        case "arc":
+            return .geometry(try MathArcSource.through(start: GeometryMath.point(a[0]), middle: GeometryMath.point(a[1]), end: GeometryMath.point(a[2])).object())
         case "arccenter":
-            let center = try GeometryMath.point(a[0]), start = try GeometryMath.point(a[1]), end = try GeometryMath.point(a[2])
-            let u = try SpatialMath.differences(start, center), v = try SpatialMath.differences(end, center)
-            let uu = try SpatialMath.dotRationals(u, u), vv = try SpatialMath.dotRationals(v, v)
-            if center.isExact && start.isExact && end.isExact {
-                guard uu == vv else { throw MathError.domain("Arc endpoints must have the same distance from the center") }
-            } else {
-                let radius = try SpatialMath.norm(u, exact: false).requireReal(), other = try SpatialMath.norm(v, exact: false).requireReal()
-                guard abs(radius - other) <= 1e-10 * max(1, max(radius, other)) else { throw MathError.domain("Arc endpoints must have the same distance from the center") }
+            return .geometry(try MathArcSource.centered(center: GeometryMath.point(a[0]), start: GeometryMath.point(a[1]),
+                end: GeometryMath.point(a[2]), counterclockwise: truth(a[3])).object())
+        case "arcaffine":
+            guard let base = a[0].geometryValue, base.kind == .arc, let matrix = a[1].matrixValue else {
+                throw MathError.domain("arcAffine requires an arc, a 2 by 2 similarity matrix and a translation point")
             }
-            let radius = try SpatialMath.norm(u, exact: center.isExact && start.isExact)
-            func direction(_ coordinates: [Rational]) throws -> Double {
-                let scale = coordinates.map { $0.numerator.isNegative ? -$0 : $0 }.max() ?? 0
-                if scale.isZero { return 0 }
-                return atan2(try coordinates[1].divided(by: scale).doubleValue, try coordinates[0].divided(by: scale).doubleValue)
-            }
-            let beginning = try direction(u), ending = try direction(v), ccw = try truth(a[3])
-            var sweep = ending - beginning
-            if ccw && sweep < 0 { sweep += 2 * Double.pi }
-            if !ccw && sweep > 0 { sweep -= 2 * Double.pi }
-            return try object(.arc, [center], [radius, .real(beginning), .real(sweep)])
+            return .geometry(try MathArcSource.image(base: base, matrix: matrix, translation: GeometryMath.point(a[2]), inputExact: a.count == 4 ? truth(a[3]) : true).object())
         case "arcradians": return try object(.arc, [GeometryMath.point(a[0])], Array(a.dropFirst()))
         case "ellipse", "hyperbola", "ellipseradians", "hyperbolaradians":
             let kind: MathGeometryKind = name.hasPrefix("ellipse") ? .ellipse : .hyperbola
@@ -221,6 +210,7 @@ enum GeometryFunctions {
         case "perimeter", "length":
             if object?.kind == .circle { return try arithmetic("*", .real(2 * Double.pi), object!.parameters[0]) }
             if object?.kind == .arc {
+                if object!.arcSource != nil { return try MathArcDescriptor(arc: object!).length() }
                 return try arithmetic("*", object!.parameters[0], .real(abs(try object!.parameters[2].requireReal())))
             }
             return try GeometryMath.perimeter(GeometryMath.polygon(value))

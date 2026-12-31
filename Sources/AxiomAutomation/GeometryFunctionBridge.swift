@@ -22,20 +22,16 @@ public enum GeometryFunctionBridge {
                 return try mathValue(.circle(GeometryOperations.circumcircle(point(arguments[0]), point(arguments[1]), point(arguments[2]))))
             case .arcThrough:
                 guard arguments.count == 3 else { throw AutomationError.invalidArgument("An arc requires three points on its path") }
-                let start = try point(arguments[0]), middle = try point(arguments[1]), end = try point(arguments[2])
-                let circle = try GeometryOperations.circumcircle(start, middle, end)
-                let a = atan2(start.y - circle.center.y, start.x - circle.center.x)
-                let b = atan2(middle.y - circle.center.y, middle.x - circle.center.x)
-                let c = atan2(end.y - circle.center.y, end.x - circle.center.x)
-                func positive(_ angle: Double) -> Double {
-                    let result = angle.truncatingRemainder(dividingBy: 2 * .pi)
-                    return result < 0 ? result + 2 * .pi : result
+                guard let start = arguments[0].pointValue, let middle = arguments[1].pointValue, let end = arguments[2].pointValue else {
+                    throw AutomationError.invalidArgument("An arc requires three two-dimensional points")
                 }
-                let endSweep = positive(c - a), middleSweep = positive(b - a)
-                let sweep = middleSweep <= endSweep ? endSweep : endSweep - 2 * .pi
-                return try mathValue(.arc(GeometryArc(center: circle.center, radius: circle.radius, startAngle: a, sweepAngle: sweep)))
+                return .geometry(try MathArcSource.through(start: start, middle: middle, end: end).object())
             case .glider:
                 guard (2...3).contains(arguments.count) else { throw AutomationError.invalidArgument("A glider needs an object, parameter and optional conic branch") }
+                if let arc = arguments[0].geometryValue, arc.kind == .arc {
+                    guard arguments.count == 2 else { throw GeometryError.invalid("A branch argument is only defined for a conic glider") }
+                    return .point(try MathArcDescriptor(arc: arc).point(at: MathArcDescriptor.rational(arguments[1])))
+                }
                 let object = try geometryValue(arguments[0]), parameter = try arguments[1].requireReal()
                 let branch = arguments.count == 3 ? try integer(arguments[2]) : 1
                 if arguments.count == 3 {
@@ -116,6 +112,7 @@ public enum GeometryFunctionBridge {
             return .polygon(try triangle.vertices.map { try point(.point($0)) })
         }
         guard let geometry = value.geometryValue else { throw AutomationError.invalidArgument("A planar geometry expression must return a point or geometric object") }
+        if geometry.kind == .arc, let source = geometry.arcSource { return .arc(try GeometryArc(source: source)) }
         let points = try geometry.points.map { try point(.point($0)) }
         switch geometry.kind {
         case .line:
@@ -153,7 +150,9 @@ public enum GeometryFunctionBridge {
         case .ray(let ray): return try object(.ray, [ray.origin, ray.direction], [])
         case .circle(let circle): return try object(.circle, [circle.center], [circle.radius])
         case .polygon(let points): return try object(.polygon, points, [])
-        case .arc(let arc): return try object(.arc, [arc.center], [arc.radius, arc.startAngle, arc.sweepAngle])
+        case .arc(let arc):
+            if let source = arc.source { return .geometry(try source.object()) }
+            return try object(.arc, [arc.center], [arc.radius, arc.startAngle, arc.sweepAngle])
         case .conic(let conic):
             switch conic {
             case .ellipse(let center, let a, let b, let rotation): return try object(.ellipse, [center], [a, b, rotation])

@@ -49,16 +49,22 @@ enum GeometryMath {
         let y = try (a[2] * b[0] - a[0] * b[2]).divided(by: determinant)
         return [try SpatialMath.point([x, y], exact: first.isExact && second.isExact)]
     }
-    static func circumcircle(_ first: MathPoint, _ second: MathPoint, _ third: MathPoint) throws -> MathGeometryObject {
+    /// Common rational circumcenter data, retained before a radius or point
+    /// is projected for presentation. Arcs consume the same construction.
+    static func circumcircleComponents(_ first: MathPoint, _ second: MathPoint, _ third: MathPoint) throws -> (center: [Rational], radiusSquared: Rational, orientation: Rational) {
         let u = try SpatialMath.differences(second, first), v = try SpatialMath.differences(third, first)
-        let determinant = 2 * (u[0] * v[1] - u[1] * v[0])
-        guard !determinant.isZero else { throw MathError.domain("Three distinct, noncollinear points are required for a circumcircle") }
+        let orientation = u[0] * v[1] - u[1] * v[0], determinant = 2 * orientation
+        guard !determinant.isZero else { throw MathError.domain("Three distinct, noncollinear points are required for a circumcircle or arc") }
         let uu = try SpatialMath.dotRationals(u, u), vv = try SpatialMath.dotRationals(v, v)
         let dx = try (v[1] * uu - u[1] * vv).divided(by: determinant)
         let dy = try (u[0] * vv - v[0] * uu).divided(by: determinant)
         let initial = try first.coordinates.map(SpatialMath.rational)
+        return ([initial[0] + dx, initial[1] + dy], dx * dx + dy * dy, orientation)
+    }
+    static func circumcircle(_ first: MathPoint, _ second: MathPoint, _ third: MathPoint) throws -> MathGeometryObject {
+        let data = try circumcircleComponents(first, second, third)
         let exact = first.isExact && second.isExact && third.isExact
-        let center = try SpatialMath.point([initial[0] + dx, initial[1] + dy], exact: exact)
+        let center = try SpatialMath.point(data.center, exact: exact)
         return try MathGeometryObject(kind: .circle, points: [center], parameters: [SpatialMath.distance(center, first)])
     }
     static func angleRadians(_ value: MathGeometryObject) throws -> Double {
