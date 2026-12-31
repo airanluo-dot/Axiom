@@ -78,6 +78,7 @@ struct WorkspaceBlockCard: View {
                     HStack(alignment: .top) {
                         Text("=").foregroundStyle(.secondary)
                         Text(result.text).font(.system(.title3, design: .serif)).textSelection(.enabled)
+                            .accessibilityIdentifier("workspace.block.result")
                         Spacer()
                         if workspace.mode == .learning {
                             Button("数学工具", systemImage: "function", action: showTools)

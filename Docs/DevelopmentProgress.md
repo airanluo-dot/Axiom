@@ -1,5 +1,16 @@
 # Axiom development continuation
 
+## Two live native documents and Undo/Redo
+
+Branch `codex/native-multiwindow-20261231`, parent `bcd082f1361b8c2b38900d9121bef90331404c96`.
+The student UI test now continues after its original unchanged checks: it opens
+an independent document, reads a typed calculation, inserts/undoes/redoes a block,
+saves that second file through NSSavePanel, then checks the original window and
+file remain unchanged. The archived cea46e9 pass is a separate source.
+[Exact interactions and remaining verification](NativeMultiwindow.md).
+No native pass is claimed for this new test. Next include it in the combined
+Mac build with the geometry, format, audio and network-denial changes.
+
 ## StudentArchiveCheck on `codex/cloud-computation-20261231`, build 65
 
 Parent `0c95514467c5926b4df7116ace1d86fc16a6c19c`. The source fingerprint is
