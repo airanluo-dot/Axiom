@@ -148,7 +148,8 @@ final class ComplexMatrixRREFTests: XCTestCase {
 
     func testOtherUnimplementedComplexOperationsRemainExplicit() throws {
         let engine = installed()
-        for source in ["rank(matrix([[i,1],[-1,i]]))", "eigenvalues(matrix([[i,0],[0,1]]))"] {
+        XCTAssertEqual(try engine.evaluate("rank(matrix([[i,1],[-1,i]]))"), .integer(1))
+        for source in ["eigenvalues(matrix([[i,0],[0,1]]))"] {
             XCTAssertThrowsError(try engine.evaluate(source)) { error in
                 guard case MathError.unsupported = error else {
                     return XCTFail("Expected the retained explicit backend limitation, received \(error)")

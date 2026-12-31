@@ -1173,10 +1173,10 @@
       },
       "reference": "Independent Fraction Gaussian row reduction, canonical pivot checks and exact A[:,P] R = A reconstruction; source fractions or binary64 bits remain explicit.",
       "expected": {
-        "kind": "error",
+        "kind": "scalar",
         "exact": false,
         "maximumULPs": 0,
-        "code": "unsupported_operation"
+        "value": "1"
       }
     },
     {

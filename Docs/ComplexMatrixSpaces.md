@@ -12,8 +12,9 @@ The public MatrixOperation and named builtins already expose rank,
 nullspace, leftnullspace, rowspace and columnspace. At this product base,
 nonreal inputs for those operations still fall through to the real-only
 numerical backend. Source inspection alone is not recorded as an executed
-failure. The new before workflow will run actual bare/installed engine
-methods and 48 fixed CLI/MCP requests before product code changes.
+failure. The preserved before workflow ran actual bare/installed engine methods and
+48 fixed CLI/MCP requests before product code changes; its exact results
+and original failures appear below.
 
 The independent small matrix [[i,1,0],[-1,i,0]] has exact rank one.
 Its row-space basis is the row (1,-i,0), its original-column basis is
@@ -22,9 +23,9 @@ and its left-kernel basis is (-i,1). These are ordinary exact linear
 identities. As in the existing real and exact APIs, leftnullspace means
 kernel(transpose(A)), not kernel(conjugateTranspose(A)).
 
-## Planned shared implementation boundary
+## Shared implementation boundary
 
-Reuse the already-linked FLINT 3.6.0 gr_mat_rref_den_fflu result and its
+The implementation reuses the already-linked FLINT 3.6.0 gr_mat_rref_den_fflu result and its
 verified canonical pivots, independent original columns and exact
 A[:,P]*R=A identity. No new factorization, custom Gaussian elimination,
 C translation unit or dependency is needed.
@@ -125,3 +126,32 @@ eigen refusal, every other original case, input and tolerance remain
 unchanged. The collector preserves the exact before/after bytes and checks
 that these are the only two authorized capability-transition edits. It
 never accepts both unsupported and a successful result for the same check.
+
+
+## Implementation checkpoint
+
+The product change factors the existing exact reduction result out of its
+final projection. The same native call and all existing exact certificates
+remain unchanged. The private result retains original rational/binary64
+components, exact reduced coordinates and canonical pivot columns.
+
+The shared dispatcher routes the five new nonreal operations to this result.
+Rank returns its certified integer. Original-column extraction copies the
+original MathValue cells directly. Row-space extraction reuses the existing
+checked RREF projection. Kernel vectors use the certified free-column
+construction, then final checked projection and the actual original-equation
+residual when needed. Left kernels apply this same route to the ordinary
+transpose. Real matrix branches remain unchanged.
+
+Only GaussianMatrix.swift and MathMatrix.swift contain product changes.
+The C++ bridge, headers, locked libraries and new 26-case native verifier
+are unchanged from the already-verified RREF checkpoint. No new elimination
+algorithm or native symbol is introduced. No source string, callback,
+condition or random operation is reevaluated while extracting a basis.
+
+The 48 new protocol cases and 16 new methods remain byte-identical to the
+before source. [The explicit rank transition](ComplexMatrixSpacesRankTransition.md)
+documents the sole former rejection upgraded in the earlier RREF corpus.
+The after workflow now checks these exact source differences and all
+78 selected methods. No after execution is claimed at this implementation
+checkpoint; Linux and Mac results must remain separately identified.
