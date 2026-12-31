@@ -90,6 +90,7 @@ SUITES = (
     'test_complex_determinant_reference.py',
     'test_complex_matrix_inverse_reference.py',
     'test_complex_matrix_inverse_unified_reference.py',
+    'test_centered_affine_reference.py',
     'test_student_workflow.py',
 )
 

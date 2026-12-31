@@ -1,5 +1,15 @@
 # Axiom development continuation
 
+## AffineFinal69 on `codex/cloud-computation-20261231`, build 69
+
+Parent `7b954eb5bd23566e0e222d838238f29d1815e595`. The source fingerprint is
+`da9fcee2309b726283864372836c470e08a2c425bd2d1f03db2dfac33bd563bd`. [Results and commands](Evidence/Cloud-AffineFinal69.json)
+and [raw outputs](Evidence/Cloud-AffineFinal69.zip) are from Linux before the push.
+
+A centered similarity can have an unrepresentable translation and still yield finite coordinates. Stored documents and shared construction operations now preserve the offset until the final projection. Circle radii use one projection of the complete scaled length. The 12 fixed CLI and MCP cases improved from 7/12 to 12/12 per helper. Nine failures in 156 selected methods were reproduced before the change. All original methods and four additional endpoint, rotation, norm and true-underflow checks now pass.
+
+Retained 152 planar, 14 conic transform, 29 conic precision, 21 exact geometry, 24 arc, 20 measurement, 17 constraint and 22 linear projection cases per helper. See [the exact projection scope](CenteredAffineRange.md). This changes neither the stored document schema nor the distinctions between the shared and direct zero-scale operations.
+
 ## 已合并的专项验证结果
 
 [复核统计工作流](NativeStatisticalA69Readback.md)、[原生文件读回](NativeFileManagementA69Readback.md)

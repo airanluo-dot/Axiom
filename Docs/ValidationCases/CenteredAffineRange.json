@@ -1,0 +1,504 @@
+{
+  "schemaVersion": 1,
+  "scope": "Centered circle dilation final binary64 projection. Shared typed evaluation and stored geometry requests; not UI acceptance.",
+  "cases": [
+    {
+      "id": "original-large-centered-circle",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "dilate(circle((real(complex(2^1023,0)),0),1),(real(complex(2^1023,0)),0),3)",
+          "angleMode": "radians"
+        }
+      },
+      "expected": {
+        "kind": "circle",
+        "sourceCenter": [
+          "2^1023",
+          "0"
+        ],
+        "pivot": [
+          "2^1023",
+          "0"
+        ],
+        "sourceRadius": "1",
+        "factor": "3",
+        "coordinateTypes": [
+          "real",
+          "real"
+        ],
+        "radiusType": "exact",
+        "exact": false,
+        "coverageIDs": [
+          "GEO-005",
+          "GEO-032"
+        ],
+        "basis": "Independent exact Fraction evaluation of center + factor * (source - center), followed by one binary64 projection."
+      }
+    },
+    {
+      "id": "original-subnormal-centered-circle",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "dilate(circle((real(complex(2^(-1074),0)),0),1),(real(complex(2^(-1074),0)),0),1/2)",
+          "angleMode": "radians"
+        }
+      },
+      "expected": {
+        "kind": "circle",
+        "sourceCenter": [
+          "2^-1074",
+          "0"
+        ],
+        "pivot": [
+          "2^-1074",
+          "0"
+        ],
+        "sourceRadius": "1",
+        "factor": "1/2",
+        "coordinateTypes": [
+          "real",
+          "real"
+        ],
+        "radiusType": "exact",
+        "exact": false,
+        "coverageIDs": [
+          "GEO-005",
+          "GEO-032"
+        ],
+        "basis": "Independent exact Fraction evaluation of center + factor * (source - center), followed by one binary64 projection."
+      }
+    },
+    {
+      "id": "finite-translation-cancellation",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "dilate(circle((real(complex(2^1023,0)),0),1),(real(complex(2^1023,0)),0),2)",
+          "angleMode": "radians"
+        }
+      },
+      "expected": {
+        "kind": "circle",
+        "sourceCenter": [
+          "2^1023",
+          "0"
+        ],
+        "pivot": [
+          "2^1023",
+          "0"
+        ],
+        "sourceRadius": "1",
+        "factor": "2",
+        "coordinateTypes": [
+          "real",
+          "real"
+        ],
+        "radiusType": "exact",
+        "exact": false,
+        "coverageIDs": [
+          "GEO-005",
+          "GEO-032"
+        ],
+        "basis": "Independent exact Fraction evaluation of center + factor * (source - center), followed by one binary64 projection."
+      }
+    },
+    {
+      "id": "negative-centered-scale",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "dilate(circle((real(complex(2^1023,0)),0),1),(real(complex(2^1023,0)),0),-3)",
+          "angleMode": "radians"
+        }
+      },
+      "expected": {
+        "kind": "circle",
+        "sourceCenter": [
+          "2^1023",
+          "0"
+        ],
+        "pivot": [
+          "2^1023",
+          "0"
+        ],
+        "sourceRadius": "1",
+        "factor": "-3",
+        "coordinateTypes": [
+          "real",
+          "real"
+        ],
+        "radiusType": "exact",
+        "exact": false,
+        "coverageIDs": [
+          "GEO-005",
+          "GEO-032"
+        ],
+        "basis": "Independent exact Fraction evaluation of center + factor * (source - center), followed by one binary64 projection."
+      }
+    },
+    {
+      "id": "exact-center-control",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "dilate(circle((2^1023,0),1),(2^1023,0),3)",
+          "angleMode": "radians"
+        }
+      },
+      "expected": {
+        "kind": "circle",
+        "sourceCenter": [
+          "2^1023",
+          "0"
+        ],
+        "pivot": [
+          "2^1023",
+          "0"
+        ],
+        "sourceRadius": "1",
+        "factor": "3",
+        "coordinateTypes": [
+          "exact",
+          "exact"
+        ],
+        "radiusType": "exact",
+        "exact": true,
+        "coverageIDs": [
+          "GEO-005",
+          "GEO-032"
+        ],
+        "basis": "Independent exact Fraction evaluation of center + factor * (source - center), followed by one binary64 projection."
+      }
+    },
+    {
+      "id": "existing-point-control",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "dilate((real(complex(2^1023,0)),0),(real(complex(2^1023,0)),0),3)",
+          "angleMode": "radians"
+        }
+      },
+      "expected": {
+        "kind": "point",
+        "sourceCenter": [
+          "2^1023",
+          "0"
+        ],
+        "pivot": [
+          "2^1023",
+          "0"
+        ],
+        "sourceRadius": "1",
+        "factor": "3",
+        "coordinateTypes": [
+          "real",
+          "exact"
+        ],
+        "radiusType": "exact",
+        "exact": false,
+        "coverageIDs": [
+          "GEO-005",
+          "GEO-032"
+        ],
+        "basis": "Independent exact Fraction evaluation of center + factor * (source - center), followed by one binary64 projection."
+      }
+    },
+    {
+      "id": "final-center-overflow",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "dilate(circle((real(complex(2^1023,0)),0),1),(0,0),3)",
+          "angleMode": "radians"
+        }
+      },
+      "expected": {
+        "kind": "range-error",
+        "sourceCenter": [
+          "2^1023",
+          "0"
+        ],
+        "pivot": [
+          "0",
+          "0"
+        ],
+        "sourceRadius": "1",
+        "factor": "3",
+        "coordinateTypes": [
+          "real",
+          "real"
+        ],
+        "radiusType": "exact",
+        "exact": false,
+        "code": "resource_limit",
+        "messageContains": [
+          "binary64"
+        ],
+        "coverageIDs": [
+          "GEO-005",
+          "GEO-032"
+        ],
+        "basis": "Independent exact Fraction evaluation of center + factor * (source - center), followed by one binary64 projection."
+      }
+    },
+    {
+      "id": "final-center-underflow",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "dilate(circle((real(complex(2^(-1074),0)),0),1),(0,0),1/2)",
+          "angleMode": "radians"
+        }
+      },
+      "expected": {
+        "kind": "range-error",
+        "sourceCenter": [
+          "2^-1074",
+          "0"
+        ],
+        "pivot": [
+          "0",
+          "0"
+        ],
+        "sourceRadius": "1",
+        "factor": "1/2",
+        "coordinateTypes": [
+          "real",
+          "real"
+        ],
+        "radiusType": "exact",
+        "exact": false,
+        "code": "resource_limit",
+        "messageContains": [
+          "binary64"
+        ],
+        "coverageIDs": [
+          "GEO-005",
+          "GEO-032"
+        ],
+        "basis": "Independent exact Fraction evaluation of center + factor * (source - center), followed by one binary64 projection."
+      }
+    },
+    {
+      "id": "final-radius-overflow",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "dilate(circle((0,0),real(complex(2^1023,0))),(0,0),3)",
+          "angleMode": "radians"
+        }
+      },
+      "expected": {
+        "kind": "range-error",
+        "sourceCenter": [
+          "0",
+          "0"
+        ],
+        "pivot": [
+          "0",
+          "0"
+        ],
+        "sourceRadius": "2^1023",
+        "factor": "3",
+        "coordinateTypes": [
+          "real",
+          "real"
+        ],
+        "radiusType": "exact",
+        "exact": false,
+        "code": "resource_limit",
+        "messageContains": [
+          "binary64"
+        ],
+        "coverageIDs": [
+          "GEO-005",
+          "GEO-032"
+        ],
+        "basis": "Independent exact Fraction evaluation of center + factor * (source - center), followed by one binary64 projection."
+      }
+    },
+    {
+      "id": "final-radius-underflow",
+      "request": {
+        "operation": "evaluate",
+        "arguments": {
+          "expression": "dilate(circle((0,0),real(complex(2^(-1074),0))),(0,0),1/2)",
+          "angleMode": "radians"
+        }
+      },
+      "expected": {
+        "kind": "range-error",
+        "sourceCenter": [
+          "0",
+          "0"
+        ],
+        "pivot": [
+          "0",
+          "0"
+        ],
+        "sourceRadius": "2^-1074",
+        "factor": "1/2",
+        "coordinateTypes": [
+          "real",
+          "real"
+        ],
+        "radiusType": "exact",
+        "exact": false,
+        "code": "resource_limit",
+        "messageContains": [
+          "binary64"
+        ],
+        "coverageIDs": [
+          "GEO-005",
+          "GEO-032"
+        ],
+        "basis": "Independent exact Fraction evaluation of center + factor * (source - center), followed by one binary64 projection."
+      }
+    },
+    {
+      "id": "stored-large-circle",
+      "request": {
+        "operation": "geometry",
+        "arguments": {
+          "op": "evaluate",
+          "geometry": {
+            "nodes": [
+              {
+                "id": "p",
+                "label": "p",
+                "construction": {
+                  "freePoint": {
+                    "_0": {
+                      "x": 8.98846567431158e+307,
+                      "y": 0
+                    }
+                  }
+                }
+              },
+              {
+                "id": "c",
+                "label": "c",
+                "construction": {
+                  "circleRadius": {
+                    "center": "p",
+                    "radius": 1
+                  }
+                }
+              },
+              {
+                "id": "d",
+                "label": "d",
+                "construction": {
+                  "dilate": {
+                    "object": "c",
+                    "center": "p",
+                    "factor": 3
+                  }
+                }
+              }
+            ],
+            "constraints": []
+          }
+        }
+      },
+      "expected": {
+        "kind": "workspace-circle",
+        "sourceCenter": [
+          "2^1023",
+          "0"
+        ],
+        "pivot": [
+          "2^1023",
+          "0"
+        ],
+        "sourceRadius": "1",
+        "factor": "3",
+        "coordinateTypes": [
+          "real",
+          "real"
+        ],
+        "radiusType": "real",
+        "exact": false,
+        "coverageIDs": [
+          "GEO-005",
+          "GEO-032"
+        ],
+        "basis": "The saved binary64 point and dilation center are the same. Scaling around that center must retain its actual nonzero coordinate."
+      }
+    },
+    {
+      "id": "stored-subnormal-circle",
+      "request": {
+        "operation": "geometry",
+        "arguments": {
+          "op": "evaluate",
+          "geometry": {
+            "nodes": [
+              {
+                "id": "p",
+                "label": "p",
+                "construction": {
+                  "freePoint": {
+                    "_0": {
+                      "x": 5e-324,
+                      "y": 0
+                    }
+                  }
+                }
+              },
+              {
+                "id": "c",
+                "label": "c",
+                "construction": {
+                  "circleRadius": {
+                    "center": "p",
+                    "radius": 1
+                  }
+                }
+              },
+              {
+                "id": "d",
+                "label": "d",
+                "construction": {
+                  "dilate": {
+                    "object": "c",
+                    "center": "p",
+                    "factor": 0.5
+                  }
+                }
+              }
+            ],
+            "constraints": []
+          }
+        }
+      },
+      "expected": {
+        "kind": "workspace-circle",
+        "sourceCenter": [
+          "2^-1074",
+          "0"
+        ],
+        "pivot": [
+          "2^-1074",
+          "0"
+        ],
+        "sourceRadius": "1",
+        "factor": "0.5",
+        "coordinateTypes": [
+          "real",
+          "real"
+        ],
+        "radiusType": "real",
+        "exact": false,
+        "coverageIDs": [
+          "GEO-005",
+          "GEO-032"
+        ],
+        "basis": "The saved binary64 point and dilation center are the same. Scaling around that center must retain its actual nonzero coordinate."
+      }
+    }
+  ]
+}

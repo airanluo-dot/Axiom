@@ -104,14 +104,15 @@ enum GeometryTransforms {
             exact = line.isExact
         default: throw MathError.unsupported("Unknown planar transformation")
         }
-        // The arc support consumes the exact accumulated similarity. Its
-        // inputExact cap separately retains approximate-input provenance;
-        // rounding matrix entries first could manufacture a tiny shear.
-        let preserveArc = original.geometryValue?.kind == .arc
-        let matrix = try MathMatrix(m.map { row in try row.map { try SpatialMath.value($0, exact: preserveArc || exact) } })
-        let translation = try SpatialMath.point(t, exact: preserveArc || exact)
+        // A similarity offset is an intermediate quantity. For example,
+        // dilation at c uses (1-k)c, which may be out of binary64 range
+        // even when m*p + t is representable. Keep both terms rational.
+        func matrix(exact: Bool) throws -> MathMatrix {
+            try MathMatrix(m.map { row in try row.map { try SpatialMath.value($0, exact: exact) } })
+        }
         guard let geometry = original.geometryValue else {
-            return try SpatialMath.translate(SpatialMath.transform(original, matrix: matrix), by: translation)
+            return try SpatialMath.translate(SpatialMath.transform(original, matrix: matrix(exact: exact)),
+                                             by: SpatialMath.point(t, exact: exact))
         }
         let resultExact = exact && geometry.isExact
         func point(_ source: MathPoint, translate: Bool = true) throws -> MathPoint {
@@ -156,10 +157,14 @@ enum GeometryTransforms {
             }
             return .geometry(try MathGeometryObject(kind: geometry.kind, points: geometry.points.map { try point($0) }, angleUnit: geometry.angleUnit, turns: turns))
         case .arc:
-            return .geometry(try MathArcSource.image(base: geometry, matrix: matrix, translation: translation, inputExact: exact).object())
+            // Arc similarities preserve exact Gram predicates and the
+            // independent approximate-input provenance cap.
+            return .geometry(try MathArcSource.image(base: geometry, matrix: matrix(exact: true),
+                translation: SpatialMath.point(t, exact: true), inputExact: exact).object())
         case .ellipse, .hyperbola, .parabola, .conic:
             guard let backend else { throw MathError.unsupported("A conic/arc transformation requires the numerical geometry backend") }
-            return try checked(backend(.transform, [original, .matrix(matrix), .point(translation)]))
+            return try checked(backend(.transform, [original, .matrix(matrix(exact: exact)),
+                                                     .point(SpatialMath.point(t, exact: true))]))
         }
     }
 }

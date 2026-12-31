@@ -4185,6 +4185,12 @@
           "sourceFingerprint": "0781d3573846c80b953fa1b034690bf54f209fcbe86768a6a54029b5bc8eaba5",
           "record": "Docs/Evidence/Cloud-LengthSourceMerge.json",
           "scope": "Negative and nonfinite circle radii supplied by external evaluations fail before projection."
+        },
+        {
+          "build": 69,
+          "sourceFingerprint": "da9fcee2309b726283864372836c470e08a2c425bd2d1f03db2dfac33bd563bd",
+          "record": "Docs/Evidence/Cloud-AffineFinal69.json",
+          "scope": "Circle centers, scaled radii and exact provenance, including finite output after an overflowing translation or norm."
         }
       ]
     },
@@ -4446,6 +4452,12 @@
           "sourceFingerprint": "049ecc7a2a9c0714b28ee5563f63731068d7d05890783a38574c88c34b9cdd14",
           "record": "Docs/Evidence/Cloud-ConicRange66.json",
           "scope": "Shared arc controls retained after integration. No native drawing acceptance inferred."
+        },
+        {
+          "build": 69,
+          "sourceFingerprint": "da9fcee2309b726283864372836c470e08a2c425bd2d1f03db2dfac33bd563bd",
+          "record": "Docs/Evidence/Cloud-AffineFinal69.json",
+          "scope": "24 arc cases and 14 returned document checks retained with exact image translation and approximate provenance."
         }
       ]
     },
@@ -4955,6 +4967,12 @@
           "sourceFingerprint": "049ecc7a2a9c0714b28ee5563f63731068d7d05890783a38574c88c34b9cdd14",
           "record": "Docs/Evidence/Cloud-ConicRange66.json",
           "scope": "Extreme positive and negative scales, range bounds, translation cancellation and graph round trips."
+        },
+        {
+          "build": 69,
+          "sourceFingerprint": "da9fcee2309b726283864372836c470e08a2c425bd2d1f03db2dfac33bd563bd",
+          "record": "Docs/Evidence/Cloud-AffineFinal69.json",
+          "scope": "Positive, negative and zero dilation, large and subnormal center, stored document encoding and genuine final range errors."
         }
       ]
     },
@@ -10622,10 +10640,10 @@
     "build": 69,
     "branch": "codex/cloud-computation-20261231",
     "restoredCommit": "1d0745ae81c70933db1561661dfa92bdc8ed5745",
-    "implementationParent": "718e398e5e481bf38c82c9fb43d50fdd4fc671d8",
+    "implementationParent": "7b954eb5bd23566e0e222d838238f29d1815e595",
     "continuation": "Docs/DevelopmentProgress.md",
     "verificationRecord": "Docs/Evidence/Cloud-clean69-Results.json",
-    "validation": "The added regressions required no changes in product code. The original dced807 run recorded seven XCTest failures out of 39 and 6/7 passes per helper. On the combined source 47/47 selected tests passed, including orders 85 and 1024, both public engine entry points and the 5001-digit ratio. Both debug and optimized binaries pass all seven new CLI and MCP cases. The original 32 inverse and 27 determinant comparisons also pass.",
+    "validation": "A centered similarity can have an unrepresentable translation and still yield finite coordinates. Stored documents and shared construction operations now preserve the offset until the final projection. Circle radii use one projection of the complete scaled length. The 12 fixed CLI and MCP cases improved from 7/12 to 12/12 per helper. Nine failures in 156 selected methods were reproduced before the change. All original methods and four additional endpoint, rotation, norm and true-underflow checks now pass.",
     "ciStatus": "This local source has no Mac or physical acceptance yet. Read the latest source-specific links in Docs/DevelopmentProgress.md.",
     "sourceIdentity": "Actual sourceCommit and sourceFingerprint are recorded by the executing CI tools; neither is invented before the integration commit.",
     "releaseStatus": "Blocked; all 358 original requirements remain pending final acceptance.",
@@ -10750,8 +10768,8 @@
       "geometryHistoricalRun": "https://github.com/airanluo-dot/Axiom/actions/runs/52938364155",
       "autosaveControlResults": "Docs/Evidence/Cloud-AutosaveControls65.json"
     },
-    "sourceFingerprint": "446c349507db215185f6439f5a851e41fbf2de33b8e6c0fd544d417e77fcff07",
-    "moduleReferenceResults": "Docs/Evidence/Cloud-UnifiedInverseControls69.json",
+    "sourceFingerprint": "da9fcee2309b726283864372836c470e08a2c425bd2d1f03db2dfac33bd563bd",
+    "moduleReferenceResults": "Docs/Evidence/Cloud-AffineFinal69.json",
     "previousCI": "https://github.com/airanluo-dot/Axiom/actions/runs/52966194388",
     "previousCIResults": "Docs/Evidence/Cloud-Native-d47f6f6.json",
     "parallelNativeStatistics": {

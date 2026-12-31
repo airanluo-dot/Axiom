@@ -1,0 +1,161 @@
+name: Centered affine finite range focused checks
+on:
+  push:
+    branches: [codex/centered-affine-range-20261231]
+    paths:
+      - 'Sources/**'
+      - 'Tests/AxiomGeometryTests/**'
+      - 'Tests/AxiomMathTests/CenteredDilationRangeTests.swift'
+      - 'Tests/AxiomAutomationTests/GeometryBinary64BridgeTests.swift'
+      - 'script/test_conic_transform_reference.py'
+      - 'script/test_centered_affine_reference.py'
+      - 'Docs/ValidationCases/CenteredAffineRange.json'
+      - 'script/test_geometry_constraint_residual_reference.py'
+      - 'script/test_geometry_linear_projection_reference.py'
+      - 'Docs/ValidationCases/GeometryLinearProjectionRange.json'
+      - 'Docs/ValidationCases/GeometryConstraintResiduals.json'
+      - 'Docs/ValidationCases/ConicTransformRange.json'
+      - 'ThirdParty/**'
+      - 'Package.swift'
+      - 'Package.resolved'
+      - '.github/workflows/centered-affine-focused.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: axiom-centered-affine-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  centered-affine:
+    name: Real centered affine range regressions
+    runs-on: ubuntu-24.04
+    container: swift:6.2-noble
+    timeout-minutes: 20
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 0
+      - name: Install native build prerequisites
+        run: |
+          apt-get update -qq
+          apt-get install -y --no-install-recommends python3 build-essential m4 cmake curl xz-utils ca-certificates
+      - uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
+        id: native-cache
+        with:
+          path: .native-math
+          key: native-math-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('ThirdParty/native-math.lock.json', 'script/build_native_math.py') }}
+      - name: Check native dependencies and formula component
+        id: dependencies
+        run: |
+          mkdir -p artifacts/centered-affine
+          set -o pipefail
+          python3 script/build_native_math.py --check 2>&1 | tee artifacts/centered-affine/native-math-check.log
+          python3 script/verify_swiftmath.py 2>&1 | tee artifacts/centered-affine/swiftmath-check.log
+          python3 script/version.py
+      - uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
+        if: ${{ !cancelled() && steps.dependencies.outcome == 'success' && steps.native-cache.outputs.cache-hit != 'true' }}
+        with:
+          path: .native-math
+          key: ${{ steps.native-cache.outputs.cache-primary-key }}
+      - name: Require exact source identity
+        id: identity
+        if: ${{ !cancelled() && steps.dependencies.outcome == 'success' }}
+        run: |
+          python3 - <<'PY'
+          import datetime, json, os, pathlib, platform, subprocess, sys
+          sys.path.insert(0, "script")
+          from release_gate import source_fingerprint
+          from test_formula_context_reference import git_metadata
+          source = git_metadata("rev-parse", "HEAD")
+          if not source or source != os.environ["GITHUB_SHA"]:
+              raise SystemExit("Nonempty checkout SHA must match the workflow SHA")
+          base = "0db7e9fb33459536316d4bfac8832db8e9a983ea"
+          receipt = {
+              "schemaVersion": 1,
+              "recordedAtUTC": datetime.datetime.now(datetime.timezone.utc).isoformat(),
+              "sourceCommit": source, "baseCommit": base,
+              "productSourcesTree": git_metadata("rev-parse", "HEAD:Sources"),
+              "baseProductSourcesTree": git_metadata("rev-parse", base + ":Sources"),
+              "sourceFingerprint": source_fingerprint(),
+              "platform": platform.platform(),
+              "swiftVersion": subprocess.check_output(["swift", "--version"], text=True).strip(),
+              "runURL": os.environ["GITHUB_SERVER_URL"] + "/" + os.environ["GITHUB_REPOSITORY"] + "/actions/runs/" + os.environ["GITHUB_RUN_ID"],
+              "nativeUIExecuted": False, "releaseAcceptance": "pending"
+          }
+          pathlib.Path("artifacts/centered-affine/SourceIdentity.json").write_text(
+              json.dumps(receipt, indent=2, ensure_ascii=False) + "\n")
+          print(json.dumps(receipt, sort_keys=True))
+          PY
+      - name: Verify the independent Fraction reference controls
+        if: ${{ !cancelled() && steps.dependencies.outcome == 'success' && steps.identity.outcome == 'success' }}
+        run: python3 script/test_centered_affine_reference.py --self-test
+      - name: Run the unchanged baseline regression inputs
+        if: ${{ !cancelled() && steps.dependencies.outcome == 'success' && steps.identity.outcome == 'success' }}
+        run: |
+          set -o pipefail
+          swift test --parallel --filter 'CenteredDilationRangeTests|CenteredDilationDocumentRangeTests|ConicTransformRangeTests|GeometryTests|ArcGeometryOperationTests' --xunit-output artifacts/centered-affine/tests.xml 2>&1 | tee artifacts/centered-affine/swift-tests.log
+      - name: Build actual CLI and MCP independently of test failures
+        id: helpers
+        if: ${{ !cancelled() && steps.dependencies.outcome == 'success' && steps.identity.outcome == 'success' }}
+        run: |
+          set -o pipefail
+          swift build --product axiom 2>&1 | tee artifacts/centered-affine/cli-build.log
+          swift build --product axiom-mcp 2>&1 | tee artifacts/centered-affine/mcp-build.log
+      - name: Verify the actual machine interfaces
+        if: ${{ !cancelled() && steps.helpers.outcome == 'success' }}
+        run: |
+          set -o pipefail
+          python3 script/test_centered_affine_reference.py 2>&1 | tee artifacts/centered-affine/reference.log
+      - name: Verify existing conic transforms independently
+        if: ${{ !cancelled() && steps.helpers.outcome == 'success' }}
+        run: |
+          set -o pipefail
+          python3 script/test_conic_transform_reference.py --output artifacts/centered-affine/ConicReferenceResults.json 2>&1 | tee artifacts/centered-affine/conic-reference.log
+      - name: Verify existing planar geometry references independently
+        if: ${{ !cancelled() && steps.helpers.outcome == 'success' }}
+        run: |
+          set -o pipefail
+          python3 script/test_planar_geometry_reference.py --output artifacts/centered-affine/PlanarReferenceResults.json 2>&1 | tee artifacts/centered-affine/planar-reference.log
+      - name: Verify unchanged closed arcs and returned documents
+        if: ${{ !cancelled() && steps.helpers.outcome == 'success' }}
+        run: |
+          set -o pipefail
+          python3 script/test_arc_intersections_reference.py --output artifacts/centered-affine/ArcReferenceResults.json 2>&1 | tee artifacts/centered-affine/arc-reference.log
+      - name: Preserve original result bytes including failures
+        if: always()
+        run: |
+          python3 - <<'PY'
+          import json, pathlib, sys, xml.etree.ElementTree as ET
+          sys.path.insert(0, "script")
+          from emit_native_test_evidence import capture, emit_file, source_identity, write_receipt
+          root = pathlib.Path("artifacts/centered-affine")
+          identity = source_identity()
+          summary = {"schemaVersion": 1, **identity, "nativeUIExecuted": False, "files": []}
+          for name in ["tests.xml", "SourceIdentity.json", "ReferenceResults.json",
+                       "ConicReferenceResults.json", "PlanarReferenceResults.json",
+                       "ArcReferenceResults.json", "ReferenceControls.json"]:
+              entry, raw = capture(root / name)
+              entry["path"] = name
+              entry["logEnvelope"] = emit_file(entry, raw, identity)
+              summary["files"].append(entry)
+              if raw is not None and name.endswith(".json"):
+                  payload = json.loads(raw)
+                  summary[name] = {key: payload[key] for key in ["sourceCommit", "caseCount",
+                      "cliPassed", "mcpPassed", "passed", "verificationIssues"] if key in payload}
+          write_receipt(root / "RunSummary.json", summary)
+          print(json.dumps(summary, sort_keys=True))
+          if not (root / "tests.xml").exists():
+              raise SystemExit("No actual XCTest result was recorded")
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: Centered-affine-${{ github.sha }}
+          path: |
+            artifacts/centered-affine/
+            .native-math/BuildReceipt.json
+          if-no-files-found: warn
+          retention-days: 14
