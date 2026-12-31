@@ -65,7 +65,7 @@ jobs:
           source = git_metadata("rev-parse", "HEAD")
           if source != os.environ["GITHUB_SHA"]:
               raise SystemExit("Checkout SHA does not match the workflow SHA")
-          base = "1f31929598a095a81a9f67bbf07326430d7232d2"
+          base = "cc0ff3d9bea66551ced6d7538384d0a7cb4b48f2"
           receipt = {
               "schemaVersion": 1,
               "recordedAtUTC": datetime.datetime.now(datetime.timezone.utc).isoformat(),
@@ -77,8 +77,8 @@ jobs:
               "platform": platform.platform(),
               "swiftVersion": subprocess.check_output(["swift", "--version"], text=True).strip(),
               "runURL": os.environ["GITHUB_SERVER_URL"] + "/" + os.environ["GITHUB_REPOSITORY"] + "/actions/runs/" + os.environ["GITHUB_RUN_ID"],
-              "command": ["swift", "test", "--parallel", "--filter", "WorkspaceRadianSourceTests|TypedActionTests|ActionExecutionTests|WorkspaceRegressionTests|WorkspaceSessionTests|Radian(Propagation|Form|CollectionSource)Tests|LazyListControlTests|LazyListComponentTests|ComponentEvaluationTests|ConditionalComponentShapeTests|NestedConditionalComponentShapeTests|IntegrationFunctionContextTests", "--xunit-output", "artifacts/radian-propagation/tests.xml"],
-              "referenceCommands": [["python3", "script/test_list_control_reference.py", "--output", "artifacts/radian-propagation/ListControlReferenceResults.json"], ["python3", "script/test_radian_reference.py", "--output", "artifacts/radian-propagation/RadianReferenceResults.json"], ["python3", "script/test_radian_propagation_reference.py", "--output", "artifacts/radian-propagation/CloudPropagationReferenceResults.json"]],
+              "command": ["swift", "test", "--parallel", "--filter", "WorkspaceRadian(Source|Action)Tests|TypedActionTests|ActionExecutionTests|WorkspaceRegressionTests|WorkspaceSessionTests|Radian(Propagation|Form|CollectionSource)Tests|LazyListControlTests|LazyListComponentTests|ComponentEvaluationTests|ConditionalComponentShapeTests|NestedConditionalComponentShapeTests|IntegrationFunctionContextTests", "--xunit-output", "artifacts/radian-propagation/tests.xml"],
+              "referenceCommands": [["python3", "script/test_workspace_radians.py", "--binary-dir", ".build/debug", "--output", "artifacts/radian-propagation/WorkspaceRadianReferenceResults.json"], ["python3", "script/test_list_control_reference.py", "--output", "artifacts/radian-propagation/ListControlReferenceResults.json"], ["python3", "script/test_radian_reference.py", "--output", "artifacts/radian-propagation/RadianReferenceResults.json"], ["python3", "script/test_radian_propagation_reference.py", "--output", "artifacts/radian-propagation/CloudPropagationReferenceResults.json"]],
               "nativeUIExecuted": False,
               "releaseAcceptance": "pending"
           }
@@ -89,7 +89,7 @@ jobs:
         if: ${{ !cancelled() && steps.dependencies.outcome == 'success' && steps.identity.outcome == 'success' }}
         run: |
           set -o pipefail
-          swift test --parallel --filter 'WorkspaceRadianSourceTests|TypedActionTests|ActionExecutionTests|WorkspaceRegressionTests|WorkspaceSessionTests|Radian(Propagation|Form|CollectionSource)Tests|LazyListControlTests|LazyListComponentTests|ComponentEvaluationTests|ConditionalComponentShapeTests|NestedConditionalComponentShapeTests|IntegrationFunctionContextTests' --xunit-output artifacts/radian-propagation/tests.xml 2>&1 | tee artifacts/radian-propagation/swift-tests.log
+          swift test --parallel --filter 'WorkspaceRadian(Source|Action)Tests|TypedActionTests|ActionExecutionTests|WorkspaceRegressionTests|WorkspaceSessionTests|Radian(Propagation|Form|CollectionSource)Tests|LazyListControlTests|LazyListComponentTests|ComponentEvaluationTests|ConditionalComponentShapeTests|NestedConditionalComponentShapeTests|IntegrationFunctionContextTests' --xunit-output artifacts/radian-propagation/tests.xml 2>&1 | tee artifacts/radian-propagation/swift-tests.log
       - name: Verify the unchanged 32 list-control cases through CLI and MCP
         if: ${{ !cancelled() && steps.dependencies.outcome == 'success' && steps.identity.outcome == 'success' }}
         run: |
@@ -105,6 +105,11 @@ jobs:
         run: |
           set -o pipefail
           python3 script/test_radian_propagation_reference.py --output artifacts/radian-propagation/CloudPropagationReferenceResults.json 2>&1 | tee artifacts/radian-propagation/cloud-propagation-reference.log
+      - name: Verify both directions of actual document save and reopen
+        if: ${{ !cancelled() && steps.dependencies.outcome == 'success' && steps.identity.outcome == 'success' }}
+        run: |
+          set -o pipefail
+          python3 script/test_workspace_radians.py --binary-dir .build/debug --output artifacts/radian-propagation/WorkspaceRadianReferenceResults.json 2>&1 | tee artifacts/radian-propagation/workspace-reference.log
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:

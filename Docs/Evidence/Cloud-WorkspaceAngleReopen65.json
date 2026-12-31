@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "recordedUTC": "2026-12-31T08:19:30.839448+00:00",
+  "version": {
+    "major": 0,
+    "minor": 1,
+    "patch": 0,
+    "prerelease": [
+      "beta",
+      "1"
+    ],
+    "build": 65,
+    "product": "Axiom",
+    "marketing": "0.1.0",
+    "semver": "0.1.0-beta.1",
+    "tag": "v0.1.0-beta.1",
+    "title": "Axiom 0.1.0 Beta 1",
+    "channel": "beta"
+  },
+  "branch": "codex/cloud-computation-20261231",
+  "parentCommit": "6f6a31a1719c6cb660a28870eb1d8eae6258982f",
+  "sourceFingerprint": "d7ab312a74a63aedac7d3662ece7f04cf2c1465774aaeab134eaecf3b765cdde",
+  "platform": "Linux x86_64",
+  "swift": "Swift version 6.2 (swift-6.2-RELEASE)\nTarget: x86_64-unknown-linux-gnu",
+  "commands": [
+    "python3 script/test_workspace_radians.py --output artifacts/workspace-radians/SourceBoundResults.json"
+  ],
+  "summary": "The combined workspace verifier checked both executable hashes, adjacent resources, fixed read count and source fingerprint before and after the run. All 14 reads passed per direction, including action rejection and file-byte preservation. The original d53ae33 CI log preserves the 27 earlier assertion failures.",
+  "details": {
+    "merged": "87dabc875bd1a61e1f1dc311029a35db7ddf02df",
+    "baselineRun": "https://github.com/airanluo-dot/Axiom/actions/runs/52924588241"
+  },
+  "nativeUIExecuted": false,
+  "releaseAcceptance": "pending",
+  "requirements": {
+    "WORK-003": "Both stored action document directions passed with unchanged executable and source identities.",
+    "SCI-016": "The previous answer carries its executed half-turn source through document.evaluate."
+  },
+  "files": [
+    {
+      "path": "artifacts/workspace-radians/SourceBoundResults.json",
+      "bytes": 224112,
+      "sha256": "6b220557d81fbc3247338ea192fa3f7c2a068915194e54489239c19e71c9e0ef"
+    },
+    {
+      "path": "Docs/Evidence/WorkspaceRadianSources-Before-d53ae33.json",
+      "bytes": 9126,
+      "sha256": "f84a50ade627db3b2a2814db83c9397cb8e0d7cd2fa0fc5e9e31837940a24267"
+    }
+  ],
+  "archive": {
+    "path": "Docs/Evidence/Cloud-WorkspaceAngleReopen65.zip",
+    "sha256": "47043046bf811270a8775b9974188597feda93f751e76220724cb3d530fbcab7",
+    "bytes": 12029
+  }
+}

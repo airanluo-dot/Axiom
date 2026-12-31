@@ -1,5 +1,17 @@
 # Axiom development continuation
 
+## WorkspaceAngleReopen65 on `codex/cloud-computation-20261231`, build 65
+
+Parent `6f6a31a1719c6cb660a28870eb1d8eae6258982f`. The source fingerprint is
+`d7ab312a74a63aedac7d3662ece7f04cf2c1465774aaeab134eaecf3b765cdde`. [Results and commands](Evidence/Cloud-WorkspaceAngleReopen65.json)
+and [raw outputs](Evidence/Cloud-WorkspaceAngleReopen65.zip) are from Linux before the push.
+
+The combined workspace verifier checked both executable hashes, adjacent resources, fixed read count and source fingerprint before and after the run. All 14 reads passed per direction, including action rejection and file-byte preservation. The original d53ae33 CI log preserves the 27 earlier assertion failures.
+
+See [the source and persistence checks](WorkspaceRadianSources.md). Next integrate
+the system Reduce Motion changes and test the combined Apple build. This readback
+does not establish native input or physical acceptance.
+
 ## VersionHistory65 on `codex/cloud-computation-20261231`, build 65
 
 Parent `cc0ff3d9bea66551ced6d7538384d0a7cb4b48f2`. The source fingerprint is

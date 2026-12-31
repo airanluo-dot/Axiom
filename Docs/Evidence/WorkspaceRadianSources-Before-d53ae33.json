@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 1,
+  "sourceCommit": "d53ae33e090b047d433e02247eed5f13b3197521",
+  "productSourcesBase": "1f31929598a095a81a9f67bbf07326430d7232d2",
+  "runId": 52924588241,
+  "jobId": 163852524555,
+  "runURL": "https://github.com/airanluo-dot/Axiom/actions/runs/52924588241",
+  "system": "Linux x86_64; Swift 6.2 container",
+  "dependencyChecks": "passed",
+  "sourceIdentityStep": "passed",
+  "compiled": true,
+  "xctestMethods": 123,
+  "passedMethods": 117,
+  "failedMethods": 6,
+  "assertionFailures": 27,
+  "unexpectedFailures": 0,
+  "failedTestNames": [
+    "WorkspaceRadianSourceTests.testActionRoundTripPreservesProjectedValueAndMathematicalSource",
+    "WorkspaceRadianSourceTests.testDefinitionsAndAliasesRetainSourcesForFunctionsAndComponents",
+    "WorkspaceRadianSourceTests.testActionSourceSurvivesRoundTripAndLaterPiShadowing",
+    "WorkspaceRadianSourceTests.testIndexedAssignmentRetainsUnchangedLeafSources",
+    "WorkspaceRadianSourceTests.testNamedActionParametersPreserveSourcesWithoutChangingRawInputs",
+    "WorkspaceRadianSourceTests.testPreviousAnswerKeepsItsExecutedSource"
+  ],
+  "assertions": [
+    "2026-12-31T07:43:56.1333718Z /__w/Axiom/Axiom/Tests/AxiomAutomationTests/WorkspaceRadianSourceTests.swift:100: error: WorkspaceRadianSourceTests.testActionRoundTripPreservesProjectedValueAndMathematicalSource : XCTAssertEqual failed: (\"-0.7568024953079282\") is not equal to (\"0.0\") - ",
+    "2026-12-31T07:43:56.1344092Z /__w/Axiom/Axiom/Tests/AxiomAutomationTests/WorkspaceRadianSourceTests.swift:19: error: WorkspaceRadianSourceTests.testDefinitionsAndAliasesRetainSourcesForFunctionsAndComponents : XCTAssertThrowsError failed: did not throw error - tan(a)",
+    "2026-12-31T07:43:56.1346875Z /__w/Axiom/Axiom/Tests/AxiomAutomationTests/WorkspaceRadianSourceTests.swift:23: error: WorkspaceRadianSourceTests.testDefinitionsAndAliasesRetainSourcesForFunctionsAndComponents : XCTAssertThrowsError failed: did not throw error - tan(a)",
+    "2026-12-31T07:43:56.1349651Z /__w/Axiom/Axiom/Tests/AxiomAutomationTests/WorkspaceRadianSourceTests.swift:19: error: WorkspaceRadianSourceTests.testDefinitionsAndAliasesRetainSourcesForFunctionsAndComponents : XCTAssertThrowsError failed: did not throw error - f(b)",
+    "2026-12-31T07:43:56.1352891Z /__w/Axiom/Axiom/Tests/AxiomAutomationTests/WorkspaceRadianSourceTests.swift:23: error: WorkspaceRadianSourceTests.testDefinitionsAndAliasesRetainSourcesForFunctionsAndComponents : XCTAssertThrowsError failed: did not throw error - f(b)",
+    "2026-12-31T07:43:56.1355831Z /__w/Axiom/Axiom/Tests/AxiomAutomationTests/WorkspaceRadianSourceTests.swift:19: error: WorkspaceRadianSourceTests.testDefinitionsAndAliasesRetainSourcesForFunctionsAndComponents : XCTAssertThrowsError failed: did not throw error - with(f(u),u,a)",
+    "2026-12-31T07:43:56.1359055Z /__w/Axiom/Axiom/Tests/AxiomAutomationTests/WorkspaceRadianSourceTests.swift:23: error: WorkspaceRadianSourceTests.testDefinitionsAndAliasesRetainSourcesForFunctionsAndComponents : XCTAssertThrowsError failed: did not throw error - with(f(u),u,a)",
+    "2026-12-31T07:43:56.1362299Z /__w/Axiom/Axiom/Tests/AxiomAutomationTests/WorkspaceRadianSourceTests.swift:19: error: WorkspaceRadianSourceTests.testDefinitionsAndAliasesRetainSourcesForFunctionsAndComponents : XCTAssertThrowsError failed: did not throw error - tan(a)",
+    "2026-12-31T07:43:56.1365273Z /__w/Axiom/Axiom/Tests/AxiomAutomationTests/WorkspaceRadianSourceTests.swift:23: error: WorkspaceRadianSourceTests.testDefinitionsAndAliasesRetainSourcesForFunctionsAndComponents : XCTAssertThrowsError failed: did not throw error - tan(a)",
+    "2026-12-31T07:43:56.1368121Z /__w/Axiom/Axiom/Tests/AxiomAutomationTests/WorkspaceRadianSourceTests.swift:19: error: WorkspaceRadianSourceTests.testDefinitionsAndAliasesRetainSourcesForFunctionsAndComponents : XCTAssertThrowsError failed: did not throw error - f(b)",
+    "2026-12-31T07:43:56.1371058Z /__w/Axiom/Axiom/Tests/AxiomAutomationTests/WorkspaceRadianSourceTests.swift:23: error: WorkspaceRadianSourceTests.testDefinitionsAndAliasesRetainSourcesForFunctionsAndComponents : XCTAssertThrowsError failed: did not throw error - f(b)",
+    "2026-12-31T07:43:56.1374709Z /__w/Axiom/Axiom/Tests/AxiomAutomationTests/WorkspaceRadianSourceTests.swift:19: error: WorkspaceRadianSourceTests.testDefinitionsAndAliasesRetainSourcesForFunctionsAndComponents : XCTAssertThrowsError failed: did not throw error - with(f(u),u,a)",
+    "2026-12-31T07:43:56.1377793Z /__w/Axiom/Axiom/Tests/AxiomAutomationTests/WorkspaceRadianSourceTests.swift:23: error: WorkspaceRadianSourceTests.testDefinitionsAndAliasesRetainSourcesForFunctionsAndComponents : XCTAssertThrowsError failed: did not throw error - with(f(u),u,a)",
+    "2026-12-31T07:43:56.1388617Z /__w/Axiom/Axiom/Tests/AxiomAutomationTests/WorkspaceRadianSourceTests.swift:69: error: WorkspaceRadianSourceTests.testActionSourceSurvivesRoundTripAndLaterPiShadowing : XCTAssertThrowsError failed: did not throw error - ",
+    "2026-12-31T07:43:56.1391305Z /__w/Axiom/Axiom/Tests/AxiomAutomationTests/WorkspaceRadianSourceTests.swift:69: error: WorkspaceRadianSourceTests.testActionSourceSurvivesRoundTripAndLaterPiShadowing : XCTAssertThrowsError failed: did not throw error - ",
+    "2026-12-31T07:43:56.1394239Z /__w/Axiom/Axiom/Tests/AxiomAutomationTests/WorkspaceRadianSourceTests.swift:69: error: WorkspaceRadianSourceTests.testActionSourceSurvivesRoundTripAndLaterPiShadowing : XCTAssertThrowsError failed: did not throw error - ",
+    "2026-12-31T07:43:56.1397090Z /__w/Axiom/Axiom/Tests/AxiomAutomationTests/WorkspaceRadianSourceTests.swift:74: error: WorkspaceRadianSourceTests.testActionSourceSurvivesRoundTripAndLaterPiShadowing : XCTAssertNotNil failed - ",
+    "2026-12-31T07:43:56.1399807Z /__w/Axiom/Axiom/Tests/AxiomAutomationTests/WorkspaceRadianSourceTests.swift:75: error: WorkspaceRadianSourceTests.testActionSourceSurvivesRoundTripAndLaterPiShadowing : XCTAssertTrue failed - ",
+    "2026-12-31T07:43:56.1409676Z /__w/Axiom/Axiom/Tests/AxiomAutomationTests/WorkspaceRadianSourceTests.swift:83: error: WorkspaceRadianSourceTests.testIndexedAssignmentRetainsUnchangedLeafSources : XCTAssertEqual failed: (\"1.2246467991473532e-16\") is not equal to (\"0.0\") - ",
+    "2026-12-31T07:43:56.1412635Z /__w/Axiom/Axiom/Tests/AxiomAutomationTests/WorkspaceRadianSourceTests.swift:86: error: WorkspaceRadianSourceTests.testIndexedAssignmentRetainsUnchangedLeafSources : XCTAssertEqual failed: (\"1.2246467991473532e-16\") is not equal to (\"0.0\") - ",
+    "2026-12-31T07:43:56.1422834Z /__w/Axiom/Axiom/Tests/AxiomAutomationTests/WorkspaceRadianSourceTests.swift:50: error: WorkspaceRadianSourceTests.testNamedActionParametersPreserveSourcesWithoutChangingRawInputs : XCTAssertThrowsError failed: did not throw error - ",
+    "2026-12-31T07:43:56.1802715Z /__w/Axiom/Axiom/Tests/AxiomAutomationTests/WorkspaceRadianSourceTests.swift:35: error: WorkspaceRadianSourceTests.testPreviousAnswerKeepsItsExecutedSource : XCTAssertNotNil failed - pi/2",
+    "2026-12-31T07:43:56.1804863Z /__w/Axiom/Axiom/Tests/AxiomAutomationTests/WorkspaceRadianSourceTests.swift:36: error: WorkspaceRadianSourceTests.testPreviousAnswerKeepsItsExecutedSource : XCTAssertNil failed: \"1.633123935319537e+16\" - pi/2",
+    "2026-12-31T07:43:56.1807039Z /__w/Axiom/Axiom/Tests/AxiomAutomationTests/WorkspaceRadianSourceTests.swift:35: error: WorkspaceRadianSourceTests.testPreviousAnswerKeepsItsExecutedSource : XCTAssertNotNil failed - a=pi/2",
+    "2026-12-31T07:43:56.1809084Z /__w/Axiom/Axiom/Tests/AxiomAutomationTests/WorkspaceRadianSourceTests.swift:36: error: WorkspaceRadianSourceTests.testPreviousAnswerKeepsItsExecutedSource : XCTAssertNil failed: \"1.633123935319537e+16\" - a=pi/2",
+    "2026-12-31T07:43:56.1811084Z /__w/Axiom/Axiom/Tests/AxiomAutomationTests/WorkspaceRadianSourceTests.swift:35: error: WorkspaceRadianSourceTests.testPreviousAnswerKeepsItsExecutedSource : XCTAssertNotNil failed - if(true,pi/2,1/0)",
+    "2026-12-31T07:43:56.1813468Z /__w/Axiom/Axiom/Tests/AxiomAutomationTests/WorkspaceRadianSourceTests.swift:36: error: WorkspaceRadianSourceTests.testPreviousAnswerKeepsItsExecutedSource : XCTAssertNil failed: \"1.633123935319537e+16\" - if(true,pi/2,1/0)"
+  ],
+  "independentChecks": {
+    "listControl": {
+      "CLI": 32,
+      "MCP": 32,
+      "caseCount": 32
+    },
+    "radians": {
+      "CLI": 138,
+      "MCP": 138,
+      "caseCount": 138,
+      "verificationIssues": []
+    },
+    "cloudPropagation": {
+      "CLI": 57,
+      "MCP": 57,
+      "caseCount": 57,
+      "verificationIssues": []
+    }
+  },
+  "artifact": {
+    "id": 18313421682,
+    "sizeInBytes": 76089,
+    "sha256": "0c916b040598dd1568818c32bc85ee14df4df7b39c7bbe62c00ee002310928d6"
+  },
+  "rawLogFile": "Docs/Evidence/WorkspaceRadianSources-Before-d53ae33.log",
+  "rawLogCharacters": 233198,
+  "nativeUIExecuted": false,
+  "releaseAcceptance": "pending",
+  "subsequentImplementation": "e53f40a42eebb4645a1a18911da0af4018b7fa2b, retained through cc0ff3d9bea66551ced6d7538384d0a7cb4b48f2. This baseline does not verify the later implementation."
+}

@@ -25,3 +25,17 @@
 列表按成员保留来源，局部替换保留未写入的成员。矩阵、表格及滑块遵循它们各自的数值存储规则。每次构造闭合表达式限制为 96 层、100000 项及现有的一百万字节上限。若无法在预算内等价表示，整个动作返回错误，文件和事件序号不动。该机制没有修改文档 schema 或公开 MathValue 编码。
 
 在编译两个助手后运行 `python3 script/test_workspace_radians.py`。脚本在工作区内的临时目录由一个助手真实创建、执行动作并保存，再由另一个助手重开、求值和验证拒绝的动作没有改变文件。两个方向都核对原始字节、修订号、块身份、动作序号和数学结果。测试输入和真实响应见[结果索引](Evidence/Cloud-WorkspaceAngles.json)。原生编辑和实机验收单独记录。
+
+## 独立 CI 原始失败与整合验证
+
+已从 [run 52924588241 / job 163852524555](https://github.com/airanluo-dot/Axiom/actions/runs/52924588241/job/163852524555) 获取 d53ae33 的原始完整日志。123 个 XCTest 中 117 通过，6 个方法的 27 条断言失败，0 意外失败。失败覆盖工作区定义/别名、ans、动作参数、列表局部更新，以及数值 4 的圆函数来源和保存重开。旧 32、138、57 项参考经 CLI/MCP 各自全部通过。原始日志不改写；元数据与 artifact 18313421682 的 SHA 见 Evidence/WorkspaceRadianSources-Before-d53ae33.json。
+
+后续独立分支直接保留 cc0ff3d9 的完整产品实现（包括 e53f40 的 RadianReplay 和包内 EvaluatedMathValue），没有重新发布第二套来源表示。focused workflow 增加 WorkspaceRadianActionTests 和真实保存/重开脚本，并对脚本结束时的源码、二进制、相邻资源及固定参考再次核验。此提交时新增 CI 结果尚未产生；并行 Cloud-WorkspaceAngles 收据与本次 GitHub Actions 结果分别记录。
+
+完整参考调度已在 script/run_reference_checks.py 的 SUITES 中注册 test_workspace_radians.py。独立命令：
+
+```sh
+python3 script/test_workspace_radians.py --binary-dir .build/debug --output artifacts/workspace-radians/ReferenceResults.json
+```
+
+脚本不调用 Swift 构建。固定 14 项数学读取，在 CLI 写/MCP 读和 MCP 写/CLI 读两个方向分别执行，共 28 项读取；另保留真实 document.create/evaluate/action/open、保存字节、revision、event index 和失败动作原子检查。没有将这些局部检查称为原生 UI 或完整功能验收。
