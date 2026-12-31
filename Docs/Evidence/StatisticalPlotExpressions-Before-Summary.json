@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 1,
+  "sourceCommit": "f8742bea03ee228623ca337174ba34b6b6ca57cc",
+  "productBase": "fb3871ec388137ec46fe5ef7e9f111a40042d5de",
+  "sourceFingerprint": "9fcc6592a18d1c6539d7a9b8087f89fca4653f3a69af3b72d22c10de2827cfeb",
+  "runURL": "https://github.com/airanluo-dot/Axiom/actions/runs/52944312073",
+  "jobURL": "https://github.com/airanluo-dot/Axiom/actions/runs/52944312073/job/163917981568",
+  "actualEnvironment": {
+    "system": "Linux",
+    "architecture": "x86_64",
+    "version": {
+      "build": "66",
+      "displayName": "Axiom 0.1.0 Beta 1",
+      "version": "0.1.0-beta.1"
+    }
+  },
+  "results": {
+    "caseCount": 27,
+    "cliPassed": 5,
+    "mcpPassed": 5,
+    "unknownFunctionCases": [
+      "histogram-descriptor",
+      "histogram-auto-plot",
+      "dotplot-descriptor",
+      "dotplot-auto-plot",
+      "boxplot-descriptor",
+      "boxplot-auto-plot",
+      "histogram-explicit-width",
+      "dotplot-explicit-width",
+      "histogram-exact-edge",
+      "dotplot-exact-edge",
+      "boxplot-exact-fence",
+      "list-of-plots",
+      "width-list-broadcast",
+      "user-function-plot-wrapper",
+      "explicit-builtin-bypasses-override",
+      "selected-plot-keeps-lazy-branch",
+      "zero-width",
+      "negative-width",
+      "empty-data",
+      "nested-data",
+      "matrix-data"
+    ],
+    "fixtureSetupFailure": "document-list-binding: supplied test block omits a required metadata field; data missing occurs before mathematical evaluation",
+    "originalXCTest": 26,
+    "originalXCTestFailedOrSkipped": 0,
+    "lazyControlCases": 32,
+    "lazyControlPassed": true,
+    "originalFenceCases": 39,
+    "originalFenceCLIPassed": 39,
+    "originalFenceMCPPassed": 39
+  },
+  "fixtureSHA256": "026d5f7e3361bb6807b864fbf3402156123ee852fe7c11cb79d8391c73dfc430",
+  "binarySHA256": {
+    "axiom": "2385fdb62c92e6c449957bca4bff84b593c09b5eec82047642500f8aa65151db",
+    "axiom-mcp": "7866edfffd24b986094d057b672e897332e0d24f49458aa61522d4576fdae839"
+  },
+  "adjacentResourceSHA256": {
+    "Axiom_AxiomDocument.resources/function-plugin.schema.json": "a72a2b298e8de0329c8be5a479232ad7c3ddf2e5e159c4a00813c6562c0d9b32",
+    "Axiom_AxiomDocument.resources/geometry.schema.json": "c2cf45e02d93dfedb2e75f195f3920d266a1c790f08ca8fc411d00fa0d5f6637",
+    "Axiom_AxiomDocument.resources/plot-series.schema.json": "5040c8f84a85dd6364a9231196b16bd4b7f4ae5d0926d39718cf5d80e0d3da0e",
+    "Axiom_AxiomDocument.resources/strokes.schema.json": "cea241c32454bcd975734b93ce1d9ecf42466382c6016609e05a3e881e21183f",
+    "Axiom_AxiomDocument.resources/workspace.schema.json": "0d081bb1ff3485c8fb3bf0e1c4a66ea18067a9e0a24504a2c6e85f8112d7f73d",
+    "Axiom_AxiomVersion.resources/Version.json": "828949348aab96e98cec5d68b306205b91d3a11aad9be4227abefe16e3aaada8"
+  },
+  "verificationIssues": [],
+  "rawReceiptBytes": 82229,
+  "rawLogBytes": 393517,
+  "artifact": {
+    "id": 18321113884,
+    "name": "StatisticalPlotExpressions-f8742bea03ee228623ca337174ba34b6b6ca57cc",
+    "size_in_bytes": 108805,
+    "url": "https://api.github.com/repos/airanluo-dot/Axiom/actions/artifacts/18321113884",
+    "archive_download_url": "https://api.github.com/repos/airanluo-dot/Axiom/actions/artifacts/18321113884/zip",
+    "expired": false,
+    "created_at": "2026-12-31T10:07:35Z",
+    "expires_at": "2027-01-14T10:07:33Z",
+    "updated_at": "2026-12-31T10:07:35Z",
+    "digest": "sha256:098cf46c5e9ff99e27946b91ca3db78a5143b58cbec3250b239b02bcd96756ee",
+    "workflow_run": {
+      "id": 52944312073,
+      "repository_id": 1518101032,
+      "head_repository_id": 1518101032,
+      "head_branch": "codex/statistical-plot-expressions-20261231",
+      "head_sha": "f8742bea03ee228623ca337174ba34b6b6ca57cc"
+    }
+  },
+  "nativeUIExecuted": false,
+  "nativePixelsInspected": false,
+  "releaseAcceptance": "pending"
+}
