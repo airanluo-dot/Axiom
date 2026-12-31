@@ -21,6 +21,7 @@ import time
 from extract_native_student_evidence import parse_json
 from statistical_attachments import TEST_NAME, TEST_IDENTIFIER
 from test_statistical_plot_expressions_reference import geometry
+import native_statistical_settings_evidence as settings_evidence
 from verify_native_student_document import digest, require, source_metadata
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -167,7 +168,11 @@ def main():
     parser.add_argument('--source-root', type=Path, default=ROOT)
     parser.add_argument('--output', type=Path, required=True)
     parser.add_argument('--ui-receipt', type=Path)
+    parser.add_argument('--settings-document', type=Path)
+    parser.add_argument('--settings-receipt', type=Path)
+    parser.add_argument('--require-settings', action='store_true')
     args = parser.parse_args()
+    require(not args.document.is_symlink(), 'The actual default UI file must not be a symbolic link')
     document, binaries = args.document.resolve(), args.binary_dir.resolve()
     source_root, output = args.source_root.resolve(), args.output.resolve()
     require(not output.exists(), 'Refusing to replace prior statistical readback evidence')
@@ -226,6 +231,11 @@ def main():
         return structured
 
     initial_source, hashes, ui_verified = None, {}, False
+    settings_requested = args.require_settings or args.settings_document is not None or args.settings_receipt is not None
+    settings_path, settings_raw, saved_settings, settings_fixed = None, None, None, None
+    settings_ui_verified = False
+    ui = None
+    receipt['settingsRequired'] = bool(settings_requested)
     try:
         initial_source = source_metadata(source_root)
         receipt.update(initial_source)
@@ -256,6 +266,41 @@ def main():
                 receipt['verificationIssues'].append('Statistical UI evidence: ' + str(error))
         else:
             receipt['verificationIssues'].append('Missing actual statistical UI receipt; helper results cannot replace it')
+        if settings_requested:
+            try:
+                require(args.settings_document is not None and args.settings_receipt is not None,
+                        'Both actual settings file and original receipt are required')
+                require(not args.settings_document.is_symlink() and not args.settings_receipt.is_symlink(),
+                        'Settings evidence cannot alias another file')
+                settings_path = args.settings_document.resolve()
+                require(settings_path != document and settings_path.parent == document.parent
+                        and settings_path.is_file(), 'The native UI must save its distinct configured file first')
+                settings_raw = settings_path.read_bytes()
+                saved_settings = parse_json(settings_raw)
+                settings_fixed = settings_evidence.reference(fixed)
+                receipt['settingsDocumentPath'] = str(settings_path)
+                receipt['settingsDocumentSHA256Before'] = hashlib.sha256(settings_raw).hexdigest()
+                receipt['settingsReferenceSHA256'] = digest(settings_evidence.FIXTURE)
+                try:
+                    settings_evidence.check_document(saved_settings, saved, settings_fixed['states']['configured']['settings'])
+                except Exception as error:
+                    receipt['verificationIssues'].append('Configured document: ' + str(error))
+                try:
+                    settings_ui_path = args.settings_receipt.resolve()
+                    require(args.ui_receipt is not None and settings_ui_path.parent == args.ui_receipt.resolve().parent,
+                            'The settings attachment is outside the actual test evidence directory')
+                    settings_ui_raw = settings_ui_path.read_bytes()
+                    settings_ui = parse_json(settings_ui_raw)
+                    receipt['settingsUIReceipt'] = {'path': str(settings_ui_path), 'sha256': digest(settings_ui_path),
+                                                    'status': settings_ui.get('status')}
+                    receipt['settingsFileEvidence'] = settings_evidence.check_ui(
+                        settings_ui, settings_ui_raw, ui, settings_ui_path.parent, document, original,
+                        settings_path, settings_raw, settings_fixed, check_canvas)
+                    settings_ui_verified = True
+                except Exception as error:
+                    receipt['verificationIssues'].append('Statistical settings UI evidence: ' + str(error))
+            except Exception as error:
+                receipt['verificationIssues'].append('Actual statistical settings input: ' + str(error))
         for protocol in ('CLI', 'MCP'):
             current = {'status': 'running', 'graphs': []}
             receipt['protocols'][protocol] = current
@@ -283,6 +328,49 @@ def main():
             require(receipt['protocols']['CLI'] == receipt['protocols']['MCP'],
                     'CLI/MCP disagree on the actual statistical document or original retained geometry')
             receipt['crossProtocolResultsEqual'] = True
+        if settings_requested:
+            receipt['settingsProtocols'] = {}
+            if settings_path is None or saved_settings is None or settings_fixed is None:
+                receipt['verificationIssues'].append('No real configured file is available for independent CLI/MCP readback')
+            else:
+                for protocol in ('CLI', 'MCP'):
+                    current = {'status': 'running', 'graphs': []}
+                    receipt['settingsProtocols'][protocol] = current
+                    try:
+                        opened = call(protocol, 'document.open', {'path': str(settings_path)})
+                        current['document'] = opened
+                        document_valid = True
+                        try:
+                            settings_evidence.check_document(opened, saved, settings_fixed['states']['configured']['settings'])
+                            require(opened == saved_settings, protocol + ' changed the configured UI document structure')
+                        except Exception as error:
+                            document_valid = False
+                            current['documentError'] = str(error)
+                            receipt['verificationIssues'].append(protocol + ' configured document: ' + str(error))
+                        require(isinstance(opened, dict) and isinstance(opened.get('blocks'), list)
+                                and len(opened['blocks']) == 3, 'The configured helper document has no three actual blocks')
+                        for block, expected in zip(opened['blocks'], settings_fixed['graphs']):
+                            item = {'blockID': block.get('id'), 'source': block.get('source'), 'status': 'running'}
+                            current['graphs'].append(item)
+                            try:
+                                result = call(protocol, 'plot2d', {'document': opened, 'blockID': block['id']})
+                                item.update(result=result, check=settings_evidence.check_graph(result, expected, settings_fixed),
+                                            status='passed')
+                            except Exception as error:
+                                item.update(status='failed', error=str(error))
+                                receipt['verificationIssues'].append(protocol + ' configured ' + expected['kind'] + ': ' + str(error))
+                        require(document_valid and all(item['status'] == 'passed' for item in current['graphs']),
+                                protocol + ' configured document/geometry did not fully pass')
+                        require(settings_path.read_bytes() == settings_raw and document.read_bytes() == original,
+                                protocol + ' changed one of the actual UI-saved files')
+                        current['status'] = 'passed'
+                    except Exception as error:
+                        current.update(status='failed', error=str(error))
+                        receipt['verificationIssues'].append(protocol + ' configured readback: ' + str(error))
+                if all(receipt['settingsProtocols'].get(p, {}).get('status') == 'passed' for p in ('CLI', 'MCP')):
+                    require(receipt['settingsProtocols']['CLI'] == receipt['settingsProtocols']['MCP'],
+                            'CLI/MCP disagree on configured statistical source, options or complete retained geometry')
+                    receipt['crossSettingsProtocolResultsEqual'] = True
     except Exception as error:
         receipt['verificationIssues'].append(str(error))
     finally:
@@ -290,12 +378,18 @@ def main():
             receipt['documentSHA256After'] = digest(document)
             require(receipt['documentSHA256After'] == original_hash, 'Read-only statistical verification edited the file')
             require(all(digest(binaries/name) == value for name, value in hashes.items()), 'A helper changed during statistical verification')
+            if settings_path is not None and settings_raw is not None:
+                receipt['settingsDocumentSHA256After'] = digest(settings_path)
+                require(settings_path.read_bytes() == settings_raw, 'Read-only verification changed the configured file')
             if initial_source:
                 require(source_metadata(source_root) == initial_source, 'The source checkout changed during statistical readback')
         except Exception as error:
             receipt['verificationIssues'].append(str(error))
         receipt['mathematicalReadbackPassed'] = receipt.get('crossProtocolResultsEqual') is True
-        receipt['passed'] = not receipt['verificationIssues'] and ui_verified and receipt['mathematicalReadbackPassed']
+        receipt['settingsMathematicalReadbackPassed'] = receipt.get('crossSettingsProtocolResultsEqual') is True
+        receipt['settingsUIEvidencePassed'] = settings_ui_verified
+        receipt['passed'] = (not receipt['verificationIssues'] and ui_verified and receipt['mathematicalReadbackPassed']
+                             and (not settings_requested or (settings_ui_verified and receipt['settingsMathematicalReadbackPassed'])))
         output.write_text(json.dumps(receipt, ensure_ascii=False, indent=2)+'\n')
     print(json.dumps({'passed': receipt['passed'], 'output': str(output),
                       'verificationIssues': receipt['verificationIssues']}, ensure_ascii=False))

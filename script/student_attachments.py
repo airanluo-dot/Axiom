@@ -14,12 +14,12 @@ STEPS = {'00-empty-workspace', '01-entered-curves-and-intersections', '02-canvas
          '03-location', '04-location', '03-system-save-panel', '04-system-open-panel', '05-reopened-curves-and-intersections',
          '06-canvas-after-reopen', '07-new-window', '07-independent-window-after-redo',
          '07-location', '07-system-save-panel', '08-original-after-independent-window',
-         '09-point-before-drag', '10-point-after-drag', '11-point-after-keyboard',
+         '09-point-before-drag', '09-point-coordinate-selection', '10-point-after-drag', '11-point-after-keyboard',
          '12-point-after-redo', '13-location', '13-system-save-panel',
          '13-autosave-initial', '13-autosave-disabled', '13-autosave-restored',
          '14-location', '14-system-open-panel', '15-point-after-reopen',
          '99-final-ui-state', 'failure'}
-ALLOWED = {'UIResults.json', 'AutosaveResults.json', '00-open-panel-accessibility.txt'} | {
+ALLOWED = {'UIResults.json', 'AutosaveResults.json', 'PointCoordinateCopy.json', '00-open-panel-accessibility.txt'} | {
     name+suffix for name in STEPS for suffix in ('.png', '-accessibility.txt')}
 MAX_BYTES = 128 * 1024 * 1024
 
@@ -99,6 +99,20 @@ def export_evidence(output, expected_app=None):
                   and 'AutosaveResults.json' in files
                   and ledger['files']['AutosaveResults.json'] == binding.get('evidenceSHA256'),
                   'Autosave receipt differs from the retained XCTest attachment')
+        copy_binding = point.get('coordinateCopy') if isinstance(point, dict) else None
+        if copy_binding is not None:
+            check(isinstance(copy_binding, dict) and copy_binding.get('status') == 'passed'
+                  and copy_binding.get('evidence') == 'PointCoordinateCopy.json'
+                  and 'PointCoordinateCopy.json' in files
+                  and ledger['files']['PointCoordinateCopy.json'] == copy_binding.get('evidenceSHA256'),
+                  'Point coordinate copy receipt differs from the actual XCTest attachment')
+        if 'PointCoordinateCopy.json' in files:
+            copy = parse_json(files['PointCoordinateCopy.json'])
+            check(copy.get('kind') == 'axiom-native-point-coordinate-copy'
+                  and type(copy.get('schemaVersion')) is int and copy['schemaVersion'] == 1
+                  and copy.get('status') in ('failed', 'passed') and copy.get('nativeUIExecuted') is True
+                  and copy.get('fieldIdentifier') == 'workspace.analysis.point',
+                  'Malformed original point coordinate copy evidence')
         # Older native receipts did not claim autosave. Transport remains
         # backward compatible; the current runner separately requires it.
         if 'AutosaveResults.json' in files:

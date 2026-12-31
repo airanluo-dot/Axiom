@@ -241,6 +241,9 @@ def main():
             autosave = point.get('autosave', {}) if isinstance(point, dict) else {}
             if not isinstance(autosave, dict) or autosave.get('status') != 'passed':
                 receipt['verificationIssues'].append('The actual open-document edit and Undo autosave workflow did not complete')
+            copy_step = point.get('coordinateCopy', {}) if isinstance(point, dict) else {}
+            if not isinstance(copy_step, dict) or copy_step.get('status') != 'passed':
+                receipt['verificationIssues'].append('The actual user coordinate selection and Cmd-C workflow did not complete')
         else:
             receipt['verificationIssues'].append('No UI test receipt; an empty/aborted test run is not a pass')
         # Continue the independent read-only diagnostic even after a failed UI
@@ -249,7 +252,7 @@ def main():
         if document.is_file():
             command = [sys.executable, ROOT/'script/verify_native_student_document.py', document,
                 '--binary-dir', app/'Contents/Helpers', '--source-root', ROOT,
-                '--output', output/'ReadbackResults.json', '--require-autosave']
+                '--output', output/'ReadbackResults.json', '--require-autosave', '--require-point-copy']
             if ui_path.is_file():
                 command.extend(['--ui-receipt', ui_path])
             readback_code, _ = run('read-only-cli-mcp', command, timeout=900, required=False)
@@ -266,16 +269,20 @@ def main():
             receipt['statisticalUIReceipt'] = {'path': statistical_ui.name, 'sha256': digest(statistical_ui), 'status': ui.get('status')}
             if ui.get('status') != 'passed' or ui.get('nativeUIExecuted') is not True:
                 receipt['verificationIssues'].append('The actual statistical input/Canvas/inspector/save/reopen workflow did not complete')
+            if not isinstance(ui.get('configurationWorkflow'), dict) or ui['configurationWorkflow'].get('status') != 'passed':
+                receipt['verificationIssues'].append('The real statistical controls, Save As, Undo/Redo and reopen workflow did not complete')
         else:
             receipt['verificationIssues'].append('No independent statistical UI receipt; an absent case is not a pass')
         statistical_document = output/'Documents/StatisticalWorkflow.axiom'
         if statistical_document.is_file():
             command = [sys.executable, ROOT/'script/verify_native_statistical_document.py', statistical_document,
                 '--binary-dir', app/'Contents/Helpers', '--source-root', ROOT,
-                '--output', output/'StatisticalReadbackResults.json']
+                '--output', output/'StatisticalReadbackResults.json', '--require-settings',
+                '--settings-document', output/'Documents/ConfiguredStatisticalWorkflow.axiom',
+                '--settings-receipt', output/'StatisticalSettingsUIResults.json']
             if statistical_ui.is_file():
                 command.extend(['--ui-receipt', statistical_ui])
-            code, _ = run('read-only-statistical-cli-mcp', command, timeout=600, required=False)
+            code, _ = run('read-only-statistical-cli-mcp', command, timeout=1200, required=False)
             if code != 0:
                 receipt['verificationIssues'].append('CLI/MCP readback of the UI-saved statistical document failed')
             receipt['statisticalReadbackPath'] = 'StatisticalReadbackResults.json'
