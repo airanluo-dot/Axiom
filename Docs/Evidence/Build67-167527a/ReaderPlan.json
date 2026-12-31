@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "sourceRun": 52951897364,
+  "sourceHead": "7eb6bee628b1bf4382f511b72743296cc3e4f353",
+  "sourceCheckout": "167527a95b0ff98939e7d5c4b440c1e97d31e1d1",
+  "sourceTree": "23085132393f66832729efee08b3b72f9c79e4a5",
+  "jobs": [
+    163943342659,
+    163943342003
+  ],
+  "artifacts": [
+    {
+      "id": 18327240804,
+      "name": "Axiom-native-format-167527a95b0ff98939e7d5c4b440c1e97d31e1d1",
+      "bytes": 7474556,
+      "SHA256": "3de9e3dd43eededc0f02111ee5d429fc4577c5f51806a0507a86e4f838ba70ab"
+    },
+    {
+      "id": 18327076082,
+      "name": "Axiom-native-evidence-167527a95b0ff98939e7d5c4b440c1e97d31e1d1",
+      "bytes": 20089599,
+      "SHA256": "91c522e616e3c45a17401c2fc4ba5aa8b3a7655a0e44f992df7b3f43098ea9f6",
+      "expectedPaths": [
+        "native-tests.xml",
+        "native-tests-swift-testing.xml",
+        "NativeMethods.json",
+        "protocol/ReferenceSuiteResults.json",
+        "formula-recognition-bundle/Results.json",
+        "native-bundle/RelocationResults.json",
+        "complex/ComplexHyperbolicResults.json",
+        "native-student-ui/NativeStudentUIResults.json",
+        "native-student-ui/UIResults.json",
+        "native-student-ui/ReadbackResults.json"
+      ]
+    },
+    {
+      "id": 18326536982,
+      "name": "Axiom-native-xcresults-167527a95b0ff98939e7d5c4b440c1e97d31e1d1",
+      "bytes": 18526245,
+      "SHA256": "e97c27b7367be7caa9e46f97487759101b3bf116206f02e8a02beec4ebb3b65a"
+    },
+    {
+      "id": 18324827190,
+      "name": "Axiom-core-evidence-167527a95b0ff98939e7d5c4b440c1e97d31e1d1",
+      "bytes": 3424721,
+      "SHA256": "e1e032eab4d962801a46762beeb8d240f3e2f0c2ded3a51d472c65f2fe19d7db",
+      "repositoryPath": "Docs/Evidence/Cloud-Portable-167527a.zip",
+      "repositoryBlob": "ae641d7de0a2b2a2d4f7f2e32a49677b67a048cb",
+      "expectedPaths": [
+        "portable-tests.xml",
+        "portable-tests-swift-testing.xml",
+        "protocol/ReferenceSuiteResults.json"
+      ]
+    }
+  ],
+  "scope": "Only read original completed source run artifacts; no product test or native execution by this reader."
+}
