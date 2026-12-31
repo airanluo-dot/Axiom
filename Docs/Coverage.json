@@ -3312,6 +3312,12 @@
           "sourceFingerprint": "e0bbfc7cf79ecada3b65b38709ce1e8edcd0788f3597933f50ebb14ad8f8dc28",
           "record": "Docs/Evidence/Cloud-SpatialContext67.json",
           "scope": "3D and 2D views use the same evaluated definitions for geometry and dynamic colors per render."
+        },
+        {
+          "build": 67,
+          "sourceFingerprint": "1bc5d9145244838810c4a6c02c741c59d28d4b711957787d64936b69bdca76c9",
+          "record": "Docs/Evidence/Cloud-SpatialExport67.json",
+          "scope": "All seven spatial export paths across both palette scopes. Four additional Mac-only output methods still require execution."
         }
       ],
       "implementationNotes": "Typed shared color constructors and explicit component/gamut policy, color source paths and portable cases passed in build24. Native pixel/render acceptance and parameter t/u/v provenance remain open."
@@ -3438,6 +3444,12 @@
           "sourceFingerprint": "e0bbfc7cf79ecada3b65b38709ce1e8edcd0788f3597933f50ebb14ad8f8dc28",
           "record": "Docs/Evidence/Cloud-SpatialContext67.json",
           "scope": "Space curve samples retain the original observed height, including list families and both color scopes."
+        },
+        {
+          "build": 67,
+          "sourceFingerprint": "1bc5d9145244838810c4a6c02c741c59d28d4b711957787d64936b69bdca76c9",
+          "record": "Docs/Evidence/Cloud-SpatialExport67.json",
+          "scope": "Space curve preparation and colors use the same definition."
         }
       ]
     },
@@ -3461,6 +3473,12 @@
           "sourceFingerprint": "e0bbfc7cf79ecada3b65b38709ce1e8edcd0788f3597933f50ebb14ad8f8dc28",
           "record": "Docs/Evidence/Cloud-SpatialContext67.json",
           "scope": "Surface z coordinates and vertex palette agree on the single evaluated height."
+        },
+        {
+          "build": 67,
+          "sourceFingerprint": "1bc5d9145244838810c4a6c02c741c59d28d4b711957787d64936b69bdca76c9",
+          "record": "Docs/Evidence/Cloud-SpatialExport67.json",
+          "scope": "Surface export preparation verified through actual dynamic module callbacks."
         }
       ]
     },
@@ -3484,6 +3502,12 @@
           "run": "https://github.com/airanluo-dot/Axiom/actions/runs/52791205764",
           "testSource": "Tests/AxiomPlotTests/PlotDomainCorrectnessTests.swift; Tests/AxiomAutomationTests/PlotClippingTests.swift",
           "scope": "Selected pole, finite jump, zero-field, small component, large-coordinate and exact clipping regressions passed; finite sampling remains non-exhaustive and physical rendering is pending."
+        },
+        {
+          "build": 67,
+          "sourceFingerprint": "1bc5d9145244838810c4a6c02c741c59d28d4b711957787d64936b69bdca76c9",
+          "record": "Docs/Evidence/Cloud-SpatialExport67.json",
+          "scope": "Parametric surface height and palette before projection."
         }
       ]
     },
@@ -3513,6 +3537,12 @@
           "sourceFingerprint": "e0bbfc7cf79ecada3b65b38709ce1e8edcd0788f3597933f50ebb14ad8f8dc28",
           "record": "Docs/Evidence/Cloud-SpatialContext67.json",
           "scope": "Implicit surface control retained, with one evaluation of the captured document source."
+        },
+        {
+          "build": 67,
+          "sourceFingerprint": "1bc5d9145244838810c4a6c02c741c59d28d4b711957787d64936b69bdca76c9",
+          "record": "Docs/Evidence/Cloud-SpatialExport67.json",
+          "scope": "Implicit surface location and palette before projection."
         }
       ]
     },
@@ -3542,6 +3572,12 @@
           "sourceFingerprint": "e0bbfc7cf79ecada3b65b38709ce1e8edcd0788f3597933f50ebb14ad8f8dc28",
           "record": "Docs/Evidence/Cloud-SpatialContext67.json",
           "scope": "Strict inequality and verified thresholds, including boundary and interior coloring."
+        },
+        {
+          "build": 67,
+          "sourceFingerprint": "1bc5d9145244838810c4a6c02c741c59d28d4b711957787d64936b69bdca76c9",
+          "record": "Docs/Evidence/Cloud-SpatialExport67.json",
+          "scope": "Strict interior and boundary use the same threshold."
         }
       ]
     },
@@ -9794,10 +9830,10 @@
     "build": 67,
     "branch": "codex/cloud-computation-20261231",
     "restoredCommit": "1d0745ae81c70933db1561661dfa92bdc8ed5745",
-    "implementationParent": "61e6b406e6a251982b802f8a005e37bc13fa7253",
+    "implementationParent": "7680368587f69c32b69ad42ac3074a2f9e2616f1",
     "continuation": "Docs/DevelopmentProgress.md",
     "verificationRecord": "Docs/Build66Integration.json",
-    "validation": "One per-window task now binds its evaluation to document content and explicit refresh. A previous result cannot be used after a local or external edit. Optional explanations require an enabled learning-mode expression and an actual successful math value. Tests checked the real 1/2 calculation, serialized payload contents, allowed loopback URL forms, rejection of redirection, invalid or excessive responses and stale input handling. All 35 targeted XCTest methods, seven offline policy controls, the guide, batch and real interface checks passed on Linux. No model or HTTP server was contacted.",
+    "validation": "All seven original production geometry preparation methods failed before correction. The combined export captures graph definitions only when the first graph is needed, shares those values across 2D and spatial blocks and creates a new snapshot on the next export. All 66 selected XCTest and five Swift Testing methods passed. Running the same seven original methods serially retained 14 observation records, one definition and one color callback each. Also verified 99 spatial, 17 statistical, 60 interchange, 32 lazy-list and 19 collection cases plus actual interface checks.",
     "ciStatus": "This local source has no Mac or physical acceptance yet. Read the latest source-specific links in Docs/DevelopmentProgress.md.",
     "sourceIdentity": "Actual sourceCommit and sourceFingerprint are recorded by the executing CI tools; neither is invented before the integration commit.",
     "releaseStatus": "Blocked; all 358 original requirements remain pending final acceptance.",
@@ -9922,8 +9958,8 @@
       "geometryHistoricalRun": "https://github.com/airanluo-dot/Axiom/actions/runs/52938364155",
       "autosaveControlResults": "Docs/Evidence/Cloud-AutosaveControls65.json"
     },
-    "sourceFingerprint": "4cdf72510b479a5ad9b45530e2e6e74b0323ebbd0b0ca95f6853867604b51c9b",
-    "moduleReferenceResults": "Docs/Evidence/Cloud-LocalExplanation67.json",
+    "sourceFingerprint": "1bc5d9145244838810c4a6c02c741c59d28d4b711957787d64936b69bdca76c9",
+    "moduleReferenceResults": "Docs/Evidence/Cloud-SpatialExport67.json",
     "previousCI": "https://github.com/airanluo-dot/Axiom/actions/runs/52945996033",
     "previousCIResults": "Docs/Evidence/Cloud-Native-d47f6f6.json",
     "parallelNativeStatistics": {

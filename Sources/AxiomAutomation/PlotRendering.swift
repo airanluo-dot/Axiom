@@ -678,7 +678,8 @@ public enum PlotRendering {
     private static func drawGraph(_ expression: String, document: WorkspaceDocument, bounds: PlotBounds2D, style: BlockStyle, context: CGContext, frame: CGRect, mathModules: [any MathFunctionModule], primitiveMode: Bool = false, statisticalConfiguration: StatisticalPlotConfiguration? = nil, preparedEngine: MathEngine) throws {
         context.saveGState(); defer { context.restoreGState() }; context.clip(to: frame)
         try drawAxes(bounds: bounds, context: context, frame: frame)
-        try ColorPlotRendering.draw2D(expression: expression, document: document, bounds: bounds, style: style, context: context, frame: frame, mathModules: mathModules, primitiveMode: primitiveMode, statisticalConfiguration: statisticalConfiguration, preparedEngine: preparedEngine)
+        let prepared = try WorkspaceStatisticalPlotter.prepare(source: expression, document: document, mathModules: mathModules, preparedEngine: preparedEngine)
+        try ColorPlotRendering.draw2D(expression: expression, document: document, bounds: bounds, style: style, context: context, frame: frame, mathModules: mathModules, primitiveMode: primitiveMode, statisticalConfiguration: statisticalConfiguration, prepared: prepared)
     }
 
     private static func drawAsset(_ asset: DocumentAsset, layout: PageLayout) throws {

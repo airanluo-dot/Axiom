@@ -194,9 +194,8 @@ enum ColorPlotRendering {
     #if os(macOS)
     static func draw2D(expression: String, document: WorkspaceDocument, bounds: PlotBounds2D, style: BlockStyle,
                        context: CGContext, frame: CGRect, mathModules: [any MathFunctionModule], primitiveMode: Bool = false,
-                       statisticalConfiguration: StatisticalPlotConfiguration? = nil, preparedEngine: MathEngine) throws {
-        let prepared = try WorkspaceStatisticalPlotter.prepare(source: expression, document: document,
-                                                              mathModules: mathModules, preparedEngine: preparedEngine)
+                       statisticalConfiguration: StatisticalPlotConfiguration? = nil,
+                       prepared: WorkspacePlotPreparation? = nil) throws {
         let scene = try scene(expression: expression, document: document, bounds: bounds, style: style, mathModules: mathModules, primitiveMode: primitiveMode, statisticalConfiguration: statisticalConfiguration, prepared: prepared)
         func mapped(_ point: Point2D) throws -> CGPoint {
             let n = try PlotRendering.normalized(point, bounds: bounds)

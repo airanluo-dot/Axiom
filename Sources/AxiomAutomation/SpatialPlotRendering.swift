@@ -16,7 +16,7 @@ struct SpatialPlotScene3D: Sendable {
 struct PlotExportContext {
     let document: WorkspaceDocument
     let mathModules: [any MathFunctionModule]
-    private var captured: MathEngine?
+    private var captured: Result<MathEngine, Error>?
 
     init(document: WorkspaceDocument, mathModules: [any MathFunctionModule]) {
         self.document = document
@@ -25,10 +25,10 @@ struct PlotExportContext {
 
     mutating func engine() throws -> MathEngine {
         try Task.checkCancellation()
-        if let captured { return captured }
-        let result = try WorkspaceEvaluator.makeEngine(document, mathModules: mathModules).0
+        if let captured { return try captured.get() }
+        let result = Result { try WorkspaceEvaluator.makeEngine(document, mathModules: mathModules).0 }
         captured = result
-        return result
+        return try result.get()
     }
 }
 

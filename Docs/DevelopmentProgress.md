@@ -1,5 +1,15 @@
 # Axiom development continuation
 
+## SpatialExport67 on `codex/cloud-computation-20261231`, build 67
+
+Parent `7680368587f69c32b69ad42ac3074a2f9e2616f1`. The source fingerprint is
+`1bc5d9145244838810c4a6c02c741c59d28d4b711957787d64936b69bdca76c9`. [Results and commands](Evidence/Cloud-SpatialExport67.json)
+and [raw outputs](Evidence/Cloud-SpatialExport67.zip) are from Linux before the push.
+
+All seven original production geometry preparation methods failed before correction. The combined export captures graph definitions only when the first graph is needed, shares those values across 2D and spatial blocks and creates a new snapshot on the next export. All 66 selected XCTest and five Swift Testing methods passed. Running the same seven original methods serially retained 14 observation records, one definition and one color callback each. Also verified 99 spatial, 17 statistical, 60 interchange, 32 lazy-list and 19 collection cases plus actual interface checks.
+
+Repeat python3 script/native_swift_test.py --parallel with the model, app and render fixture paths, then python3 script/check_native_methods.py. Actual symbol, pixel and multipage checks belong to the next Mac build.
+
 ## LocalExplanation67 on `codex/cloud-computation-20261231`, build 67
 
 Parent `61e6b406e6a251982b802f8a005e37bc13fa7253`. The source fingerprint is

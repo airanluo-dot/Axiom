@@ -1,0 +1,208 @@
+{
+  "schemaVersion": 1,
+  "recordedUTC": "2026-12-31T11:43:26.536704+00:00",
+  "version": {
+    "major": 0,
+    "minor": 1,
+    "patch": 0,
+    "prerelease": [
+      "beta",
+      "1"
+    ],
+    "build": 67,
+    "product": "Axiom",
+    "marketing": "0.1.0",
+    "semver": "0.1.0-beta.1",
+    "tag": "v0.1.0-beta.1",
+    "title": "Axiom 0.1.0 Beta 1",
+    "channel": "beta"
+  },
+  "branch": "codex/cloud-computation-20261231",
+  "parentCommit": "7680368587f69c32b69ad42ac3074a2f9e2616f1",
+  "sourceFingerprint": "1bc5d9145244838810c4a6c02c741c59d28d4b711957787d64936b69bdca76c9",
+  "platform": "Linux x86_64",
+  "swift": "Swift version 6.2 (swift-6.2-RELEASE)\nTarget: x86_64-unknown-linux-gnu",
+  "commands": [
+    "swift test --parallel --filter 'SpatialExportContextTests|SpatialExportCaptureTests|SpatialColorContextTests|SpatialPlotDefinitionTests|StatisticalPlotPersistenceContractTests|NativePlotSeriesTests|NativePrimitivePlotTests|PlotParameterColorTests|PlotColorTests|FormatPreservationTests|SpatialPrimitiveGeometryTests' --xunit-output artifacts/spatialScene67.xml",
+    "swift build --product axiom",
+    "swift build --product axiom-mcp",
+    "python3 script/test_spatial_entities_reference.py",
+    "python3 script/test_statistical_plot_persistence_reference.py",
+    "python3 script/test_format_roundtrip_reference.py",
+    "python3 script/test_list_control_reference.py",
+    "python3 script/test_collection_control_shapes.py",
+    "python3 script/test_interfaces.py",
+    "swift test --skip-build --filter SpatialExportContextTests"
+  ],
+  "summary": "All seven original production geometry preparation methods failed before correction. The combined export captures graph definitions only when the first graph is needed, shares those values across 2D and spatial blocks and creates a new snapshot on the next export. All 66 selected XCTest and five Swift Testing methods passed. Running the same seven original methods serially retained 14 observation records, one definition and one color callback each. Also verified 99 spatial, 17 statistical, 60 interchange, 32 lazy-list and 19 collection cases plus actual interface checks.",
+  "details": {
+    "scope": "Shared preparation only. The serial observations are a repeat, not extra test methods. Original seven-method file hash unchanged.",
+    "inputs": [
+      "7680368587f69c32b69ad42ac3074a2f9e2616f1",
+      "59123c8"
+    ],
+    "perCase": [
+      {
+        "case": "curve",
+        "scope": "samples",
+        "definitionCalls": 1,
+        "colorCalls": 1
+      },
+      {
+        "case": "curve",
+        "scope": "objects",
+        "definitionCalls": 1,
+        "colorCalls": 1
+      },
+      {
+        "case": "explicit-primitive",
+        "scope": "samples",
+        "definitionCalls": 1,
+        "colorCalls": 1
+      },
+      {
+        "case": "explicit-primitive",
+        "scope": "objects",
+        "definitionCalls": 1,
+        "colorCalls": 1
+      },
+      {
+        "case": "explicit-surface",
+        "scope": "samples",
+        "definitionCalls": 1,
+        "colorCalls": 1
+      },
+      {
+        "case": "explicit-surface",
+        "scope": "objects",
+        "definitionCalls": 1,
+        "colorCalls": 1
+      },
+      {
+        "case": "implicit-surface",
+        "scope": "samples",
+        "definitionCalls": 1,
+        "colorCalls": 1
+      },
+      {
+        "case": "implicit-surface",
+        "scope": "objects",
+        "definitionCalls": 1,
+        "colorCalls": 1
+      },
+      {
+        "case": "parametric-surface",
+        "scope": "samples",
+        "definitionCalls": 1,
+        "colorCalls": 1
+      },
+      {
+        "case": "parametric-surface",
+        "scope": "objects",
+        "definitionCalls": 1,
+        "colorCalls": 1
+      },
+      {
+        "case": "recognized-primitive",
+        "scope": "samples",
+        "definitionCalls": 1,
+        "colorCalls": 1
+      },
+      {
+        "case": "recognized-primitive",
+        "scope": "objects",
+        "definitionCalls": 1,
+        "colorCalls": 1
+      },
+      {
+        "case": "strict-region",
+        "scope": "samples",
+        "definitionCalls": 1,
+        "colorCalls": 1
+      },
+      {
+        "case": "strict-region",
+        "scope": "objects",
+        "definitionCalls": 1,
+        "colorCalls": 1
+      }
+    ]
+  },
+  "nativeUIExecuted": false,
+  "releaseAcceptance": "pending",
+  "requirements": {
+    "PLOT3-001": "Space curve preparation and colors use the same definition.",
+    "PLOT3-002": "Surface export preparation verified through actual dynamic module callbacks.",
+    "PLOT3-003": "Parametric surface height and palette before projection.",
+    "PLOT3-004": "Implicit surface location and palette before projection.",
+    "PLOT3-005": "Strict interior and boundary use the same threshold.",
+    "COLOR-001": "All seven spatial export paths across both palette scopes. Four additional Mac-only output methods still require execution."
+  },
+  "files": [
+    {
+      "path": "logs/spaceExport67-before.log",
+      "bytes": 250215,
+      "sha256": "836b190fa0cfecee405e11421a062b946c54b1c706ea87681f5106c1dd0f3802"
+    },
+    {
+      "path": "logs/spaceExport67-before.xml.orig",
+      "bytes": 1639,
+      "sha256": "a4c12e336a643f13ac3670de92bad0b7dc0f5d9e4eaf45c442b7a058348b718f"
+    },
+    {
+      "path": "logs/spatialScene67-first.log",
+      "bytes": 11405,
+      "sha256": "f8d12ad1c0c54b16cd934c1b8a069d904bc0b4f8c6ea03f99c5a800737dec30c"
+    },
+    {
+      "path": "logs/spatialScene67-serial.log",
+      "bytes": 200986,
+      "sha256": "f4218e782d8cafd183cadc14ca66b5ba67da315ff83b36dd4423f896991f1b69"
+    },
+    {
+      "path": "artifacts/spatialScene67.xml",
+      "bytes": 11234,
+      "sha256": "d5d4a949fe53cbf55044acf96d54ef97c1b09d8ae0c2fdf9dfdc872e32dc0c81"
+    },
+    {
+      "path": "artifacts/spatialScene67-swift-testing.xml",
+      "bytes": 864,
+      "sha256": "8c903c8bb18864c963d581f1e664476a0b0a17c3019f5a55a75c4d475b918ac0"
+    },
+    {
+      "path": "artifacts/spatial-entities/ReferenceResults.json",
+      "bytes": 2495137,
+      "sha256": "27fd992bacb6964d943ac38c86ec4cf0dd74b5119b3c12d0b2d0c5c41be2b759"
+    },
+    {
+      "path": "artifacts/statistical-persistence/ReferenceResults.json",
+      "bytes": 491428,
+      "sha256": "fb5c9be3d7ceeafec8f802bc1d2ad3cfce2a1d1c4c08e02120edc1baaf75cdfe"
+    },
+    {
+      "path": "artifacts/format-roundtrip/ReferenceResults.json",
+      "bytes": 2426703,
+      "sha256": "bab23f72fef7de39e6812492c04490daadc7a892728c4f646e4405ea212abaae"
+    },
+    {
+      "path": "artifacts/collection-control-shape/ReferenceResults.json",
+      "bytes": 467669,
+      "sha256": "39805c340533ed7d104921ee78d75599e1b5a2a1e4c37c65339cf8863d167d42"
+    },
+    {
+      "path": "artifacts/list-control-reference/ReferenceResults.json",
+      "bytes": 142158,
+      "sha256": "5f7938a01931a702a647acbc374a4afb91b4a121584182b3e14e86c1d29a9637"
+    },
+    {
+      "path": "artifacts/protocol/InterfaceResults.json",
+      "bytes": 240607,
+      "sha256": "00126fc27c8032c88ebafad505a3fd971cd8a70be14b0e3e433c5206e5cf2141"
+    }
+  ],
+  "archive": {
+    "path": "Docs/Evidence/Cloud-SpatialExport67.zip",
+    "sha256": "0ec6cb970ef57511b3fc68bdfbc8e65aebd62277430a26d2c2c156f347a6d521",
+    "bytes": 492407
+  }
+}
