@@ -1250,6 +1250,12 @@
           "referenceResults": "Docs/Evidence/Build57-ReferenceResults.json",
           "previousCIResults": "Docs/Evidence/Build56-CIResults.json",
           "scope": "35 independent density cases each exercise structured and expression calls:70/70 per CLI/MCP. The full-suite ordinary normal-density precision regression was repaired without changing its original3e-15 assertion. Not complete distribution/native acceptance."
+        },
+        {
+          "build": 60,
+          "sourceFingerprint": "ee2411cc2437a2fbdc9421588ad637ae8e7ee1e28c79a1efed4686cbc0c61364",
+          "referenceResults": "Docs/Evidence/Build60-ReferenceResults.json",
+          "scope": "Normal CDF/survival subnormal tails and inverseCDF now have 50 fixed independent actual CLI/MCP cases, with 26 targeted XCTest and genuine native MPFR/Arb ABI checks. Other distribution operations and native/physical acceptance remain separate."
         }
       ]
     },
@@ -1402,9 +1408,16 @@
       "module": "AxiomNumerics",
       "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
       "implementation": "partial",
-      "automatedVerification": "not_run",
+      "automatedVerification": "partial_pass",
       "acceptance": "pending",
-      "evidence": []
+      "evidence": [
+        {
+          "build": 60,
+          "sourceFingerprint": "ee2411cc2437a2fbdc9421588ad637ae8e7ee1e28c79a1efed4686cbc0c61364",
+          "referenceResults": "Docs/Evidence/Build60-ReferenceResults.json",
+          "scope": "Selected normal CDF/survival, true-underflow and scaled-tail references passed within the 50-case actual CLI/MCP suite. This is not every family CDF or complete statistical acceptance."
+        }
+      ]
     },
     {
       "id": "DIST-011",
@@ -1412,9 +1425,16 @@
       "module": "AxiomNumerics",
       "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
       "implementation": "partial",
-      "automatedVerification": "not_run",
+      "automatedVerification": "partial_pass",
       "acceptance": "pending",
-      "evidence": []
+      "evidence": [
+        {
+          "build": 60,
+          "sourceFingerprint": "ee2411cc2437a2fbdc9421588ad637ae8e7ee1e28c79a1efed4686cbc0c61364",
+          "referenceResults": "Docs/Evidence/Build60-ReferenceResults.json",
+          "scope": "Normal inverseCDF uses locked Arb erfcinv, interval affine transformation and certified final projection; selected extreme/endpoint/exact-input cases pass. Other families and full native acceptance remain pending."
+        }
+      ]
     },
     {
       "id": "DIST-012",
@@ -2469,6 +2489,12 @@
           "referenceResults": "Docs/Evidence/Build57-ReferenceResults.json",
           "previousCIResults": "Docs/Evidence/Build56-CIResults.json",
           "scope": "Actual integrated conic CLI/MCP29/29 preserve exact topology, coefficients, finite loci, tangent/endpoint cases and supported arc membership; old Build55 passes4/29. General quartic completeness, rotated arc/conic cases and native interaction remain pending."
+        },
+        {
+          "build": 60,
+          "sourceFingerprint": "ee2411cc2437a2fbdc9421588ad637ae8e7ee1e28c79a1efed4686cbc0c61364",
+          "referenceResults": "Docs/Evidence/Build60-ReferenceResults.json",
+          "scope": "Native rational factors and exact Sturm-zero decisions support the new bounded conic path. Actual CLI/MCP25/25 new and29/29 established conic references pass; irreducible higher-degree real-root isolation and full native acceptance remain pending."
         }
       ]
     },
@@ -2520,6 +2546,12 @@
           "referenceResults": "Docs/Evidence/Build57-ReferenceResults.json",
           "previousCIResults": "Docs/Evidence/Build56-CIResults.json",
           "scope": "Actual conic CLI/MCP29/29 and existing exact geometry and arc suites pass. The original false coincidence and direct-API rounding failures are preserved; no tolerance was relaxed. General numerical completeness and native interaction remain pending."
+        },
+        {
+          "build": 60,
+          "sourceFingerprint": "ee2411cc2437a2fbdc9421588ad637ae8e7ee1e28c79a1efed4686cbc0c61364",
+          "referenceResults": "Docs/Evidence/Build60-ReferenceResults.json",
+          "scope": "Complete exact coordinate candidate pairing is checked in both original conics, including near-tangency and empty outcomes.70 targeted geometry XCTest and the new25/25 actual CLI/MCP suite pass. This is selected intersection evidence."
         }
       ]
     },
@@ -2580,6 +2612,12 @@
           "referenceResults": "Docs/Evidence/Build57-ReferenceResults.json",
           "previousCIResults": "Docs/Evidence/Build56-CIResults.json",
           "scope": "Original24 arc reference cases and14 document roundtrips per protocol still pass; the conic29-case suite includes exact arc filtering. Arbitrary rotated arc/conic and arc glider acceptance remain pending."
+        },
+        {
+          "build": 60,
+          "sourceFingerprint": "ee2411cc2437a2fbdc9421588ad637ae8e7ee1e28c79a1efed4686cbc0c61364",
+          "referenceResults": "Docs/Evidence/Build60-ReferenceResults.json",
+          "scope": "Existing24 arc cases and14 returned-document checks per interface remain passing, including exact arc filtering in the new conic suite. Arc gliders, broader dynamic geometry and physical/native acceptance remain pending."
         }
       ]
     },
@@ -5787,20 +5825,21 @@
     "branch": "codex/build60-20261231",
     "restoredCommit": "1d0745ae81c70933db1561661dfa92bdc8ed5745",
     "continuation": "Docs/DevelopmentProgress.md",
-    "validation": "Build60 integration in progress. The isolated Git metadata repair passed its actual native ABI under an ownership-rejection simulation; complete new-source tests and native acceptance remain pending.",
+    "validation": "Same-source Linux verification passed965 XCTest+58 Swift Testing,23 independent executable suites and11 command groups. All358 original final acceptance rows remain pending.",
     "verificationRecord": "Docs/Verification-2026-12-31.md",
     "previousImplementationCommit": "b4851cbed8794dd45d570b14d3a8e3b676794308",
     "implementationParent": "b4851cbed8794dd45d570b14d3a8e3b676794308",
     "previousReferenceResults": "Docs/Evidence/Build59-ReferenceResults.json",
     "previousCI": "https://github.com/airanluo-dot/Axiom/actions/runs/52898681523",
     "previousCIResults": "Docs/Evidence/Build58-PortableCIResults.json",
-    "ciStatus": "Build60 isolated integration in progress. Main Build58 portable job completed failure before native factor ABI compilation due to direct Git ownership rejection; its 937 XCTest, 58 Swift Testing and 20 executable suites passed independently. Separate full Mac job is running; this Build60 source has no complete shared or native result yet.",
-    "sourceFingerprint": "3b516c0942b66a327059d4b0a01e60e51572415ff4db56737582de70b46fbb21",
+    "ciStatus": "Pre-push Build60 source evidence only. Main Build58 native full-test step failed; independent raster step succeeded and later independent interface/bundle diagnostics are still running. Final native receipts remain pending. Build60 has no native or physical result yet.",
+    "sourceFingerprint": "ee2411cc2437a2fbdc9421588ad637ae8e7ee1e28c79a1efed4686cbc0c61364",
     "previousNativeCIResults": "Docs/Evidence/Build57-FocusedAttempt2Results.json",
-    "lastCompleteSharedSourceFingerprint": "0d602130d2553051e9965bd1de61a62c7683efa836a9271d7ed5c47a183c7d96",
-    "lastCompleteSharedReferenceResults": "Docs/Evidence/Build59-ReferenceResults.json",
+    "lastCompleteSharedSourceFingerprint": "ee2411cc2437a2fbdc9421588ad637ae8e7ee1e28c79a1efed4686cbc0c61364",
+    "lastCompleteSharedReferenceResults": "Docs/Evidence/Build60-ReferenceResults.json",
     "moduleReferenceResults": "Docs/Evidence/NativeFactor-GitOwnership-Results.json",
     "conicReferenceResults": "Docs/Evidence/Build60-Conic-Results.json",
-    "normalReferenceResults": "Docs/Evidence/Build60-Normal-Results.json"
+    "normalReferenceResults": "Docs/Evidence/Build60-Normal-Results.json",
+    "referenceResults": "Docs/Evidence/Build60-ReferenceResults.json"
   }
 }

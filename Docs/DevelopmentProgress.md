@@ -1,42 +1,29 @@
 # Axiom development continuation
 
-## Current checkpoint — Build60 integration in progress
+## Current checkpoint — Build60 shared verification; native blockers remain
 
-- Unreleased target remains0.1.0 Beta1; all358 original requirements remain
-  pending final acceptance and the release gate remains closed.
-- Main is Build58 `1d0745ae81c70933db1561661dfa92bdc8ed5745`. The complete local
-  Build59 solver checkpoint was separately saved to remote branch
-  `codex/build59-20261231`, SHA `b4851cbed8794dd45d570b14d3a8e3b676794308`,
-  tree `aa8e9b9cedab7ed8cd01d0cfc56e6d755becb6dc`, matching its local tree.
-- Current isolated branch `codex/build60-20261231` continues from that exact
-  remote solver checkpoint. Its new complete shared and native validation has
-  not yet run. Do not reuse Build59's945+58/21-suite results for this source.
-- Build58 portable CI completed failure: the independent factor verifier was
-  stopped by Git ownership metadata detection before compilation. Subsequent
-  937 XCTest+58 Swift Testing and20 executable suites passed. See
-  `Evidence/Build58-PortableCIResults.json` for the complete unchanged artifact
-  and raw job log. The separate full Mac job has now begun; it remains pending.
-- The metadata repair reuses the established exact-checkout per-command Git
-  helper. The actual local C verification passes18 factor cases+12 ABI boundaries
-  and54 concurrent calls even while Git's ownership rejection is simulated.
-  See `Evidence/NativeFactor-GitOwnership-Results.json`; no global trust or
-  result substitution was introduced. This does not turn old CI into a pass.
-- The integrated conic path passed70 targeted XCTest,25/25 new CLI/MCP cases,
-  the29/29 existing conic cases,24 arc cases+14 document checks,21 exact geometry
-  cases and28 native Sturm ABI checks. Original failures and the XCTest helper
-  correction are retained in `Evidence/Build60-Conic-Results.json`. This is
-  module evidence; complete Build60 verification still has not run.
-- Normal tails and quantiles now pass26 targeted XCTest and50/50 CLI/MCP
-  fixed cases (old Build59:21/50 per protocol). Its actual native ABI passes
-  37 probabilities,23 quantiles,25 boundaries and60 concurrent calls. Three
-  named upstream FLINT/Arb test functions also pass; see
-  `Evidence/Build60-Normal-Results.json`. Complete new-source tests remain pending.
-- Next: retain running Build58 native tests, diagnose their actual first failure,
-  integrate independently verified conic intersections and normal-tail/quantile
-  work from separate branches, then run the full new-source sequence and safely
-  advance main. Old dirty worktrees and original failing fixtures remain intact.
+- Target is **Axiom 0.1.0 Beta 1**, `v0.1.0-beta.1`, unreleased. All **358** original IDs and requirements remain pending final acceptance. No installer release or tag has been created.
+- This isolated branch is `codex/build60-20261231`, based on remote Build59 `b4851cbed8794dd45d570b14d3a8e3b676794308`, itself descended from main Build58 `1d0745ae81c70933db1561661dfa92bdc8ed5745`. Old dirty worktrees and prior validated checkpoints are retained.
+- Actual source `d82c75e45ccd6cf960161f88afd803dd7b28cc7c` passed **965 XCTest + 58 Swift Testing**, **23 independent executable reference suites**, and all **11** command groups (locked dependency integrity, SwiftMath, native arithmetic/factor/Sturm/normal ABI, selected upstream functions, repository and coverage checks). Source fingerprint before and after: `ee2411cc2437a2fbdc9421588ad637ae8e7ee1e28c79a1efed4686cbc0c61364`. See `Evidence/Build60-ReferenceResults.json` and its complete raw archive. These are Linux/shared results.
+- The conic increment passed70 targeted XCTest and CLI/MCP25/25 new cases versus old Build58 5/25. Existing29 conic cases,24 arc cases+14 returned-document checks and21 exact geometry cases still pass. Its original failing responses and first XCTest helper failure are retained in `Evidence/Build60-Conic-Results.json`; the corrected helper preserves the actual required collision error.
+- Normal tails and quantiles passed26 targeted XCTest and CLI/MCP50/50 versus old Build59 21/50. Native calls passed37 probabilities,23 quantiles,25 boundaries and60 concurrent calls. The new upstream verification runs only three named FLINT functions, including Arb erfcinv through its upstream erfinv test, and does not relabel this as the complete library suite. See `Evidence/Build60-Normal-Results.json` and `NormalTailAccuracy.md`.
+- The CI metadata fix passes18 factor cases,12 ABI boundaries and54 concurrent calls with Git ownership rejection simulated. It uses the established per-command exact-checkout trust helper, not a global Git exception. The original failed Build58 portable log is preserved in `Evidence/Build58-PortableCIResults.json`.
+- Main Build58 [full CI52898681523](https://github.com/airanluo-dot/Axiom/actions/runs/52898681523) remains a separate run. Its actual native full-test step failed at12:41:32 Beijing time; the subsequent independent raster step succeeded. Later CLI/MCP, relocation, formula and stopped-stack diagnostics are still running in this snapshot; their final receipts are not yet available. A successful step does not establish general recognition acceptance.
+- The separate Build58 focused job never acquired a runner and has zero executed steps; `Evidence/Build58-FocusedQueueResults.json` preserves that outcome. It has not been retried while the complete native job runs. Build57's actual SDK-header failure and earlier real process/candidate failures are also retained.
+
+### Next concrete work and source association
+
+1. Save this verified checkpoint to the existing remote branch and compare its exact Git tree. Before advancing main, read its actual head and integrate any other writer without rewriting history. Keep the running Build58 native job alive.
+2. Read the completed Build58 native artifacts and original logs. Identify SDK/host identity, the first failing recognition stage, empty candidate versus process trap, raw strokes, model result and relocated helpers separately. Do not insert expected answers into recognition input.
+3. Integrate the isolated shared rational-projection fixes and genuine native student UI test target only after their own review and meaningful checks. Those active branches are not part of these965+58 results and are not accepted by this checkpoint.
+4. Required shared commands: `python3 script/build_native_math.py --check`, `python3 script/verify_swiftmath.py`, `swift test --parallel`, `python3 script/test_native_math.py`, `python3 script/test_polynomial_factor_candidate.py --installed`, `python3 script/test_polynomial_real_root_count.py`, `python3 script/test_normal_tail_native.py`, `python3 script/test_native_flint_functions.py`, `python3 script/run_reference_checks.py`, `python3 script/check_repository.py`, and `python3 script/test_coverage_gate.py`.
+5. The Mac sequence still requires the real app build/distribution, `script/native_swift_test.py`, actual relocated CLI/MCP, formula recognition, independent raster/stopped-stack diagnostics, and native UI. The current student CLI/MCP document roundtrip is not a native UI or handwriting test.
+6. Complete all remaining original coverage, physical input/accessibility/offline/performance acceptance and `script/release_gate.py` before creating the first release. The gate remains blocked; no version-sequence change can bypass it.
 
 ## Previous source-specific checkpoints
+
+The original time/source associations below are retained; they are not results for the current source.
+
 
 
 ## Archived Build59 solver verification

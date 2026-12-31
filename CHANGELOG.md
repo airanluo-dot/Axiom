@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.0 Beta 1 development — Build 60 (unreleased)
+
+- Add bounded exact conic intersections using the existing native factors and FLINT Sturm-zero predicates; preserve arc membership, distinct points, exact incidence and unresolved-case diagnostics.
+- Preserve subnormal normal tail probabilities and two-sided z probabilities before final rounding; use locked Arb erfcinv for enclosed normal quantiles and affine transforms.
+- Repair the factor verification script's Git metadata access under the container's observed ownership mismatch, preserving the original failed CI record.
+- Actual shared verification passes965 XCTest+58 Swift Testing and23 independent executable suites. New conic and normal fixed cases pass25/25 and50/50 per CLI/MCP respectively. Native Mac, UI, physical and complete358-requirement acceptance remain pending.
+
 ## 0.1.0 Beta 1 development — Build 59 (unreleased)
 
 - Reuse verified FLINT rational factors in equation solving while preserving

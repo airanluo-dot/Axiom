@@ -588,3 +588,10 @@ timeouts and unchanged SHA256 verification before a subsequent ARM64 run can
 reach those native tests. Existing source/UI tests and acceptance thresholds
 remain unchanged; the shared portable Build 41 success remains valid evidence
 only for the modules that actually ran there.
+
+
+## Build60 same-source shared verification
+
+Source `d82c75e45ccd6cf960161f88afd803dd7b28cc7c`, fingerprint `ee2411cc2437a2fbdc9421588ad637ae8e7ee1e28c79a1efed4686cbc0c61364`, passed965 XCTest,58 Swift Testing and23 independent executable reference suites on Linux x86_64. The eleven command groups include actual native C ABI and selected upstream calls. `Evidence/Build60-ReferenceResults.json` records exact commands, binary/resources and raw archive hashes. The complete sequence began and ended at the same fingerprint.
+
+Original358 requirements are retained; all remain pending final acceptance. Build58 native full-test failure, independent raster success and still-running subsequent diagnostics belong to that earlier source. No native UI, physical acceptance, release-gate pass, tag or published installer is inferred from this shared run.
