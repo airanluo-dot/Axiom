@@ -118,7 +118,12 @@ final class MatrixBridgeTests: XCTestCase {
 
     func testComplexBackendInputIsRejectedWithoutDroppingImaginaryParts() throws {
         let engine = engine()
-        for expression in ["inverse(matrix([[i,0],[0,1]]))", "eigenvalues(matrix([[i,0],[0,1]]))"] {
+        let inverted = try engine.evaluate("inverse(matrix([[i,0],[0,1]]))").requireMatrix()
+        XCTAssertEqual(inverted[0, 0].complexValue, ComplexNumber(real: 0, imaginary: -1))
+        XCTAssertEqual(inverted[1, 1].complexValue, ComplexNumber(real: 1))
+        XCTAssertEqual(inverted[0, 1].complexValue, ComplexNumber(real: 0))
+        XCTAssertEqual(inverted[1, 0].complexValue, ComplexNumber(real: 0))
+        for expression in ["eigenvalues(matrix([[i,0],[0,1]]))", "eigenvectors(matrix([[i,0],[0,1]]))"] {
             XCTAssertThrowsError(try engine.evaluate(expression)) { error in
                 guard case MathError.unsupported = error else { return XCTFail("Expected an explicit complex-backend limitation, received \(error)") }
             }

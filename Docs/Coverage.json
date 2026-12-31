@@ -5767,6 +5767,12 @@
           "sourceFingerprint": "c47079a9bddb1361d88c4a6e7cb0f39ffff0d5b5cc0d31501f2f9f11d606b424",
           "record": "Docs/Evidence/Cloud-GaussianDeterminant68.json",
           "scope": "Dense and triangular determinants, including complex singularity, signed scalar zero, mixed rational cells, concurrent calls, size limits and cancellation of intermediate values larger than binary64."
+        },
+        {
+          "build": 68,
+          "sourceFingerprint": "9456c23c263775781f17753568a04958b0268a04bee29b5c0c5c3d0ef7a04d63",
+          "record": "Docs/Evidence/Cloud-GaussianInverse68.json",
+          "scope": "Retained 27 determinant cases and exact two-sided product checks in the shared native matrix bridge."
         }
       ]
     },
@@ -5776,7 +5782,7 @@
       "module": "AxiomNumerics",
       "source": "https://help.desmos.com/hc/en-us/articles/212235786-Supported-Functions",
       "implementation": "partial",
-      "automatedVerification": "failed",
+      "automatedVerification": "partial_pass",
       "acceptance": "pending",
       "evidence": [
         {
@@ -5802,6 +5808,12 @@
           "sourceFingerprint": "c47079a9bddb1361d88c4a6e7cb0f39ffff0d5b5cc0d31501f2f9f11d606b424",
           "record": "Docs/Evidence/Cloud-GaussianDeterminant68.json",
           "scope": "Reproduced 10 failures among 30 methods and 7/32 CLI and MCP inverse cases before implementing a separate inverse path."
+        },
+        {
+          "build": 68,
+          "sourceFingerprint": "9456c23c263775781f17753568a04958b0268a04bee29b5c0c5c3d0ef7a04d63",
+          "record": "Docs/Evidence/Cloud-GaussianInverse68.json",
+          "scope": "Passed 32/32 per interface and 30 retained and new methods. Added distinct row denominators, differences lost by early projection, permuted scalar signed zero and direct ABI controls."
         }
       ]
     },
@@ -10394,10 +10406,10 @@
     "build": 68,
     "branch": "codex/cloud-computation-20261231",
     "restoredCommit": "1d0745ae81c70933db1561661dfa92bdc8ed5745",
-    "implementationParent": "5cbb7d3a7f6a510e6425cba36ab3851478cffd45",
+    "implementationParent": "38412fcf023bfb35cf943b929434e71703730f37",
     "continuation": "Docs/DevelopmentProgress.md",
     "verificationRecord": "Docs/Evidence/Cloud-clean68-Results.json",
-    "validation": "The determinant of a dense complex matrix now uses FLINT fraction-free elimination over Gaussian integers after clearing denominators row by row. Real fractions and stored component bits are retained until the final projection. Triangular input takes an exact diagonal product. The 27 cases improved from 3/27 to 27/27 per interface. Passed 31 focused XCTest, 20 direct native checks including failure/size controls and 97 matrix operations, 124 matrix range, 20 small eigen and 36 scalar complex cases per helper. Inverse is a separate failing baseline at this commit.",
+    "validation": "The complex inverse uses FLINT fraction-free solves on the original matrix order with exact row scales and two exact products. Both CLI and MCP improved from 7/32 to 32/32 at zero ULP. Passed 30/30 retained and inverse XCTest plus eight additional Gaussian tests, ten inverse and twenty determinant direct ABI checks. Verified per helper 27 determinant, 97 matrix operation, 124 range, 20 small eigen, 32 list control and 36 complex arithmetic cases.",
     "ciStatus": "This local source has no Mac or physical acceptance yet. Read the latest source-specific links in Docs/DevelopmentProgress.md.",
     "sourceIdentity": "Actual sourceCommit and sourceFingerprint are recorded by the executing CI tools; neither is invented before the integration commit.",
     "releaseStatus": "Blocked; all 358 original requirements remain pending final acceptance.",
@@ -10522,8 +10534,8 @@
       "geometryHistoricalRun": "https://github.com/airanluo-dot/Axiom/actions/runs/52938364155",
       "autosaveControlResults": "Docs/Evidence/Cloud-AutosaveControls65.json"
     },
-    "sourceFingerprint": "c47079a9bddb1361d88c4a6e7cb0f39ffff0d5b5cc0d31501f2f9f11d606b424",
-    "moduleReferenceResults": "Docs/Evidence/Cloud-GaussianDeterminant68.json",
+    "sourceFingerprint": "9456c23c263775781f17753568a04958b0268a04bee29b5c0c5c3d0ef7a04d63",
+    "moduleReferenceResults": "Docs/Evidence/Cloud-GaussianInverse68.json",
     "previousCI": "https://github.com/airanluo-dot/Axiom/actions/runs/52966194388",
     "previousCIResults": "Docs/Evidence/Cloud-Native-d47f6f6.json",
     "parallelNativeStatistics": {

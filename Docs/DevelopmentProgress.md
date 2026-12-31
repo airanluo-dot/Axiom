@@ -1,5 +1,15 @@
 # Axiom development continuation
 
+## GaussianInverse68 on `codex/cloud-computation-20261231`, build 68
+
+Parent `38412fcf023bfb35cf943b929434e71703730f37`. The source fingerprint is
+`9456c23c263775781f17753568a04958b0268a04bee29b5c0c5c3d0ef7a04d63`. [Results and commands](Evidence/Cloud-GaussianInverse68.json)
+and [raw outputs](Evidence/Cloud-GaussianInverse68.zip) are from Linux before the push.
+
+The complex inverse uses FLINT fraction-free solves on the original matrix order with exact row scales and two exact products. Both CLI and MCP improved from 7/32 to 32/32 at zero ULP. Passed 30/30 retained and inverse XCTest plus eight additional Gaussian tests, ten inverse and twenty determinant direct ABI checks. Verified per helper 27 determinant, 97 matrix operation, 124 range, 20 small eigen, 32 list control and 36 complex arithmetic cases.
+
+The previous diag(i,1) rejection now requires the four actual inverse entries. Complex eigenpair rejection is retained. Next compare the independent rational block route in 9306d64, including its new 5001-digit ratio and strict rounded residual controls. No Mac result or physical acceptance is inferred.
+
 ## GaussianDeterminant68 on `codex/cloud-computation-20261231`, build 68
 
 Parent `5cbb7d3a7f6a510e6425cba36ab3851478cffd45`. The source fingerprint is

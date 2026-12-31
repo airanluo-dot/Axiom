@@ -18,7 +18,7 @@ jobs:
     container: swift:6.2-noble
     timeout-minutes: 30
     env:
-      AXIOM_COMPLEX_MATRIX_INVERSE_PHASE: before
+      AXIOM_COMPLEX_MATRIX_INVERSE_PHASE: after
       AXIOM_COMPLEX_MATRIX_INVERSE_BASE: 0b2982df582207385ac7de4a5a5e7892cd1fbda2
     defaults:
       run:

@@ -147,7 +147,7 @@ linked at Build58; the narrow integrated-Arb quantile calls are added at Build60
 
 The locked FLINT3.6.0 shared library is linked and supplies the verified rational-polynomial factor bridge. Build60 adds its existing squarefree/Sturm predicates for bounded exact conic resultants and the integrated Arb `erfcinv` function for normal quantiles. Per-call bounds must agree on one final binary64 rounding. See [FactoredConicIntersections.md](FactoredConicIntersections.md) and [NormalTailAccuracy.md](NormalTailAccuracy.md) for actual ABI/Swift/CLI/MCP receipts and remaining native acceptance.
 
-These narrow calls do not integrate arbitrary complex ball arithmetic, all polynomial root isolation, a general CAS or FLINT matrix algorithms. Those remain separate implementation and acceptance work within this same first-Beta scope. The existing `build_native_math.py --check` receipt still names its two polynomial modules accurately. `test_native_flint_functions.py` separately runs the three newly used upstream test functions; neither receipt claims the entire FLINT/Arb suite.
+These narrow calls do not cover arbitrary complex ball arithmetic, all polynomial root isolation or a general CAS. Those remain separate implementation and acceptance work within this same first-Beta scope. The existing `build_native_math.py --check` receipt still names its two polynomial modules accurately. `test_native_flint_functions.py` separately runs the three newly used upstream test functions; neither receipt claims the entire FLINT/Arb suite.
 
 SymEngine is not assumed to be a drop-in implementation of all requested
 integration, inequality solving, differential equations, assumptions and
@@ -311,3 +311,16 @@ The Python source compiles and repository checks pass on Linux. The relocated AR
 ## Circular functions, exact inputs and tails
 
 [Scientific functions](ScientificFunctions.md) describes the additional FLINT/Arb calls, exact argument handling, directed binary64 bounds and executable references. Run `python3 script/test_scientific_native.py` after `python3 script/test_native_math.py` against the actual shared verification library.
+
+
+## Gaussian integer matrices
+
+The pinned FLINT 3.6.0 dynamic library also supplies
+[`gr_mat_det_fflu` and `gr_mat_nonsingular_solve_den_fflu`](https://flintlib.org/doc/gr_mat.html)
+over the [Gaussian integer ring](https://flintlib.org/doc/fmpzi.html).
+`Sources/CNativeMath/GaussianMatrix.cpp` uses the same library and existing
+license and source archive. `script/test_native_math.py` resolves both live
+symbols to that installation, checks malformed data and limits, compares
+determinants with closed forms and multiplies both inverse products with
+independent integer arithmetic. See [matrix operations](MatrixOperations.md)
+for denominator clearing and the binary64 interface contract.

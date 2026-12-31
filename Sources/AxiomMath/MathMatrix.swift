@@ -241,8 +241,9 @@ func performMatrixOperation(_ operation: MatrixOperation, matrix: MathMatrix, to
         default: break
         }
     }
-    if operation == .determinant, matrix.values.contains(where: { $0.contains(where: { !$0.isRealScalar }) }) {
+    if operation == .determinant || operation == .inverse, matrix.values.contains(where: { $0.contains(where: { !$0.isRealScalar }) }) {
         guard tolerance < 1 else { throw MathError.domain("Matrix tolerance must be less than one") }
+        if operation == .inverse { return .matrix(try matrix.complexInverse()) }
         return .complex(try matrix.complexDeterminant())
     }
     guard let backend else { throw MathError.unsupported("\(operation.rawValue) for these matrix entries requires a numerical matrix backend") }

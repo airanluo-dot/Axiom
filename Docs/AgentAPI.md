@@ -51,6 +51,11 @@ solution plus nullspace basis when consistent. Matrix expression indices are
 one-based; JSON array positions and returned pivot/free column offsets are
 zero-based.
 
+For a complex inverse or determinant, use a typed matrix expression.
+For example, `{"operation":"matrix","arguments":{"op":"inverse","expression":"matrix([[1,i],[i,1]])"}}`
+retains both components. The engine verifies its integer inverse products
+before projecting the answer. Read the [work and range limits](MatrixOperations.md).
+
 `matrix` with `op: "leastSquares"` accepts overdetermined or square real
 full-column-rank systems. Matrix and response scaling avoid intermediate
 overflow; the supplied `tolerance` still determines numerical rank relative to

@@ -83,8 +83,62 @@ def check_gaussian_determinants(library):
         for _ in range(n - 1):
             real, imaginary = real + imaginary, imaginary - real
         check('dense-' + str(n), n, text.encode(), 0, f'{real};{imaginary}')
+    symbol = 'gr_mat_nonsingular_solve_den_fflu'
+    if not origin(ctypes.cast(getattr(library, symbol), ctypes.c_void_p), ctypes.byref(location)):
+        raise RuntimeError('Cannot identify the Gaussian solve implementation')
+    if pathlib.Path(location.path.decode()).resolve() != resolved:
+        raise RuntimeError('The native Gaussian solve did not use the selected FLINT library')
+    solve = library.axiom_gaussian_integer_inverse
+    solve.argtypes, solve.restype = call.argtypes, ctypes.c_int
+    inverses = []
+
+    def inverse(label, n, raw, expected_status):
+        value, length = pointer(1), size(9)
+        status = solve(n, raw, len(raw), ctypes.byref(value), ctypes.byref(length))
+        if status:
+            if status != expected_status or value.value is not None or length.value != 0:
+                raise RuntimeError(f'Wrong inverse status or output storage for {label}: {status}')
+        else:
+            if not value.value or value.value == 1:
+                raise RuntimeError('Missing integer-matrix result')
+            try:
+                if expected_status != 0 or not 3 <= length.value <= 16_777_216:
+                    raise RuntimeError(f'Unexpected inverse success or invalid length for {label}')
+                actual = ctypes.string_at(value, length.value + 1)
+                if actual[-1] != 0:
+                    raise RuntimeError('Missing inverse output terminator')
+                numbers = list(map(int, actual[:-1].split(b';')))
+            finally:
+                library.axiom_native_free(value)
+            if len(numbers) != 2 + 2*n*n or numbers[:2] == [0, 0]:
+                raise RuntimeError('Invalid common Gaussian denominator or result dimensions')
+            source = list(map(int, raw.split(b';')))
+            a, b = list(zip(source[::2], source[1::2])), list(zip(numbers[2::2], numbers[3::2]))
+            # Exact Python integer products, independent of FLINT multiplication.
+            for left, right in ((a, b), (b, a)):
+                for row in range(n):
+                    for column in range(n):
+                        real = imaginary = 0
+                        for k in range(n):
+                            x, y = left[row*n + k]
+                            u, v = right[k*n + column]
+                            real += x*u - y*v
+                            imaginary += y*u + x*v
+                        if [real, imaginary] != (numbers[:2] if row == column else [0, 0]):
+                            raise RuntimeError(f'Unverified integer inverse at {label} ({row}, {column})')
+        inverses.append(dict(id=label, order=n, status=status, checkedBothProducts=status == 0))
+
+    inverse('bad-entry-count', 2, b'1;1', 1)
+    inverse('dense-work-limit', 96, b'1;1', 3)
+    inverse('singular', 2, b'1;0;0;1;0;1;-1;0', 2)
+    inverse('row-permutation', 2, b'0;0;3;4;1;0;-2;1', 0)
+    for n in (1, 2, 3, 5, 12, 32):
+        # Strictly diagonally dominant, with varied nonzero imaginary parts.
+        raw = ';'.join(f'{10*n if r == c else (r+2*c)%5-2};{(r*3-c)%7-3}'
+                       for r in range(n) for c in range(n))
+        inverse('dense-' + str(n), n, raw.encode(), 0)
     return dict(symbol='gr_mat_det_fflu', path=str(resolved), sha256=hashlib.sha256(resolved.read_bytes()).hexdigest(),
-                checks=results)
+                checks=results, inverseSymbol=symbol, inverseChecks=inverses)
 
 
 def main():

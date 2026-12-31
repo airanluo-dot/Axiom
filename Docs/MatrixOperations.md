@@ -101,8 +101,8 @@ The numerical references do not cover the native editor. The initial probe
 also records gaps in bare `matrix` and `#24` input, semicolon-separated
 matrix comprehensions and matrix-valued integration from the
 [public matrix requirements](https://help.desmos.com/hc/en-us/articles/49219289186317-Matrices).
-They are outside this arithmetic change. Complex elimination, general
-floating-point conditioning, native UI and complete acceptance remain open.
+The complex determinant and inverse extensions are described below. General
+complex decompositions and conditioning estimates remain separate work.
 
 For dimension literals, row and column comprehensions, and editable grid shortcuts, see [matrix input](MatrixInput.md).
 
@@ -126,3 +126,26 @@ to 131,072 and the product of that sum with the square of the order to
 the existing matrix work limit. Resource failures are reported separately
 from singularity. Use the typed matrix operation for a structured complex
 input or an expression such as `det(matrix([[1/3,i],[i,2/3]]))`.
+
+## Inverting complex matrices
+
+Use `inverse(matrix([[1/3,i],[i,1/7]]))` or the corresponding structured
+`matrix` request with `op` set to `inverse`. Negative integer powers call
+the same inversion operation. Ordinary list operations and a user function
+named `inverse` retain their respective meanings.
+
+A nonreal entry selects the Gaussian-integer backend. If A is the input,
+the engine builds M = D A with the individual denominators cleared. FLINT
+solves M X = d I by fraction-free elimination. The bridge verifies M X and
+X M separately against d I, with nonzero d. Returning X D / d recovers the
+original inverse. Each component is then rounded to binary64. A singular
+matrix, a dimension mismatch, a component out of range and a work limit
+give distinct diagnostics. The binary64 output carries no claim that a
+rounded matrix product must be exactly the identity.
+
+Matrices with a single nonzero in each row and column use transposed
+reciprocals through order 1024, including diagonal and permutation matrices.
+Dense inverses are bounded by 8 n³ ≤ 5,000,000 for the two Gaussian products,
+the above integer input bounds and a 16 MiB native return limit. Exact real
+matrix inversion and approximate real tolerances retain their existing paths.
+Complex eigendecomposition is still unsupported.
