@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "build": 58,
+  "sourceCommit": "1d0745ae81c70933db1561661dfa92bdc8ed5745",
+  "sourceFingerprint": "9fd44a8aa7817d43f5826e749b760906cfeb98e23df8dd398f22439124452971",
+  "runID": 52898681523,
+  "jobID": 163767874910,
+  "jobConclusion": "failure",
+  "runURL": "https://github.com/airanluo-dot/Axiom/actions/runs/52898681523",
+  "jobURL": "https://github.com/airanluo-dot/Axiom/actions/runs/52898681523/job/163767874910",
+  "XCTest": {
+    "tests": 937,
+    "failures": 0,
+    "errors": 0
+  },
+  "SwiftTesting": {
+    "tests": 58,
+    "failures": 0,
+    "errors": 0
+  },
+  "independentSuites": {
+    "count": 20,
+    "passed": true
+  },
+  "firstFailure": {
+    "step": "Verify installed polynomial factor ABI independently",
+    "phase": "read actual Git source metadata before bridge compilation",
+    "gitExitCode": 128,
+    "message": "fatal: detected dubious ownership in repository at '/__w/Axiom/Axiom'",
+    "nativeFactorReceiptPresent": false,
+    "nativeFactorMathChecksExecuted": false
+  },
+  "nativeStatusAtRecord": "Separate full native job has started; its results and focused job remain pending. No native pass is inferred.",
+  "artifact": {
+    "id": 18302782751,
+    "path": "Docs/Evidence/Build58-Portable-CI.zip",
+    "bytes": 656569,
+    "sha256": "5420ab22d5aa2870d9e33be5b92eff555a3acf9305078383f4fc8718505974d3"
+  },
+  "logArchive": {
+    "path": "Docs/Evidence/Build58-Portable-CI-Logs.zip",
+    "bytes": 62807,
+    "sha256": "41260a719f37ea41e83d41b777d51045a40e3d5ffd62569a8d2f0a9562844325",
+    "originalLogSHA256": "8d7055dd154d20a7ddf9a1a32417b5cc811b9f40267424d12c5549dd5b969fb8"
+  },
+  "recordedAt": "2026-12-31T04:20:50.968277+00:00",
+  "scope": "Completed source-specific portable CI only. Job failure retained despite successful independent subsequent steps."
+}

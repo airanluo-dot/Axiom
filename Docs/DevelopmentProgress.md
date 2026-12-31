@@ -1,6 +1,35 @@
 # Axiom development continuation
 
-## Current checkpoint — Build59 solver verification; native evidence pending
+## Current checkpoint — Build60 integration in progress
+
+- Unreleased target remains0.1.0 Beta1; all358 original requirements remain
+  pending final acceptance and the release gate remains closed.
+- Main is Build58 `1d0745ae81c70933db1561661dfa92bdc8ed5745`. The complete local
+  Build59 solver checkpoint was separately saved to remote branch
+  `codex/build59-20261231`, SHA `b4851cbed8794dd45d570b14d3a8e3b676794308`,
+  tree `aa8e9b9cedab7ed8cd01d0cfc56e6d755becb6dc`, matching its local tree.
+- Current isolated branch `codex/build60-20261231` continues from that exact
+  remote solver checkpoint. Its new complete shared and native validation has
+  not yet run. Do not reuse Build59's945+58/21-suite results for this source.
+- Build58 portable CI completed failure: the independent factor verifier was
+  stopped by Git ownership metadata detection before compilation. Subsequent
+  937 XCTest+58 Swift Testing and20 executable suites passed. See
+  `Evidence/Build58-PortableCIResults.json` for the complete unchanged artifact
+  and raw job log. The separate full Mac job has now begun; it remains pending.
+- The metadata repair reuses the established exact-checkout per-command Git
+  helper. The actual local C verification passes18 factor cases+12 ABI boundaries
+  and54 concurrent calls even while Git's ownership rejection is simulated.
+  See `Evidence/NativeFactor-GitOwnership-Results.json`; no global trust or
+  result substitution was introduced. This does not turn old CI into a pass.
+- Next: retain running Build58 native tests, diagnose their actual first failure,
+  integrate independently verified conic intersections and normal-tail/quantile
+  work from separate branches, then run the full new-source sequence and safely
+  advance main. Old dirty worktrees and original failing fixtures remain intact.
+
+## Previous source-specific checkpoints
+
+
+## Archived Build59 solver verification
 
 - Target remains **Axiom 0.1.0 Beta 1**, `v0.1.0-beta.1`, **unreleased**.
   All 358 original IDs and requirements remain pending final acceptance.

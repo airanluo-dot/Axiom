@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "sourceParent": "b4851cbed8794dd45d570b14d3a8e3b676794308",
+  "originalCIResults": "Build58-PortableCIResults.json",
+  "reproduction": {
+    "recordedAt": "2026-12-31T04:19:31.573999+00:00",
+    "sourceParent": "b4851cbed8794dd45d570b14d3a8e3b676794308",
+    "gitOwnerSimulation": "GIT_TEST_ASSUME_DIFFERENT_OWNER=1",
+    "gitChecks": [
+      {
+        "argv": [
+          "git",
+          "rev-parse",
+          "HEAD"
+        ],
+        "exitCode": 128,
+        "stdout": "",
+        "stderr": "fatal: detected dubious ownership in repository at '/workspace/scratch/043efd7648fb/Axiom'\nTo add an exception for this directory, call:\n\n\tgit config --global --add safe.directory /workspace/scratch/043efd7648fb/Axiom\n"
+      },
+      {
+        "argv": [
+          "git",
+          "-c",
+          "safe.directory=/workspace/scratch/043efd7648fb/Axiom",
+          "rev-parse",
+          "HEAD"
+        ],
+        "exitCode": 0,
+        "stdout": "b4851cbed8794dd45d570b14d3a8e3b676794308\n",
+        "stderr": ""
+      }
+    ],
+    "nativeCommand": [
+      "python3",
+      "script/test_polynomial_factor_candidate.py",
+      "--installed",
+      "--output",
+      "/workspace/scratch/043efd7648fb/Axiom/artifacts/factor-ci-ownership/NativeResults.json"
+    ],
+    "exitCode": 0,
+    "logSHA256": "f1d33137e9c509ac75eeed818da2835cb4cb85f98eee3083f3e1dbb0f1685a18",
+    "scope": "Reproduces Git ownership rejection and runs the actual native ABI with per-command exact checkout trust; no global Git settings changed."
+  },
+  "actualNativeChecks": {
+    "factorCases": 18,
+    "abiBoundaries": 12,
+    "concurrentCalls": 54,
+    "passed": true,
+    "sourceCommit": "b4851cbed8794dd45d570b14d3a8e3b676794308",
+    "sourceSHA256": {
+      "Sources/CNativeMath/PolynomialFactorization.cpp": "8728463a13bda7decb3ce9568a6da9c8a4de3d6dec6c9b43f4fcd1336b875d06",
+      "Sources/CNativeMath/include/AxiomPolynomialFactorization.h": "73a08d78cb24bd9603c0ec521d77cc93e8bdf8ba7330116f42eed7643bed6acd",
+      "Sources/CNativeMath/NativeStatus.cpp": "afc45f27e10c906420efd2f8e2eae31b78b90cb83a1f5daaab92c4e96d979216",
+      "Sources/CNativeMath/include/AxiomNativeStatus.h": "07922bcdec3fa943157a94c6ce7c1a9ac4e16985299af35f2de56b71b198dd55",
+      "Tests/Fixtures/polynomial-factor-reference.json": "6a21288415decabae346bf07a812fce09edcf5143a388fb27a563e44a5cb6a53",
+      "ThirdParty/native-math.lock.json": "671adaced704bc26404417016e7af7d7dfc469fff7258f5fd7542f00d63a48fa",
+      "script/test_polynomial_factor_candidate.py": "a818df67a66d48bfc2d1a32a6b8f6affdcc9170d538228559be57212b1f55a2b",
+      "script/test_formula_context_reference.py": "5ec01e200457e23743a280e0b37cf839f699f53de9eb896313f008688b673521",
+      "script/build_native_math.py": "85fc73b89a5fc3abb32c9442e3cc4e1d74ca374958f152964969671d506d9ba2"
+    },
+    "loadedLibraryPaths": {
+      "flint": "/workspace/scratch/043efd7648fb/Axiom/.native-math/lib/libflint.so.24.0.0",
+      "gmp": "/workspace/scratch/043efd7648fb/Axiom/.native-math/lib/libgmp.so.10.5.0",
+      "mpfr": "/workspace/scratch/043efd7648fb/Axiom/.native-math/lib/libmpfr.so.6.2.2"
+    }
+  },
+  "archive": {
+    "path": "Docs/Evidence/NativeFactor-GitOwnership-Verification.zip",
+    "bytes": 38550,
+    "sha256": "f10a6ce0b53f678f2caf5e703ed1b4a680ff1f35d0a7c4de3d11578374b71b5d"
+  },
+  "scope": "Actual local Linux native verification with Git ownership rejection injected. This is not a rerun or success of the failed GitHub job and not a Darwin result."
+}
