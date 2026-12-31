@@ -1,6 +1,6 @@
 # 结构插入边界与用户函数语义
 
-## 原始缺口与未执行基线
+## 原始缺口与固定基线
 
 只读审查发现：在原子字段 `a` 末尾插入平方根、填入 `9` 后，
 界面结构是变量与根式并列，`FormulaTree.source` 却直接连接为 `asqrt(9)`。
@@ -43,8 +43,7 @@ AXIOM_FORMULA_BOUNDARY_OUTPUT="$PWD/artifacts/formula-insertion-boundary/Generat
 swift build --product axiom
 swift build --product axiom-mcp
 python3 script/test_formula_insertion_boundary_reference.py
-python3 script/test_formula_context_reference.py \
-  --output artifacts/formula-insertion-boundary/FunctionContextReferenceResults.json
+python3 script/test_formula_context_reference.py --skip-build
 ```
 
 参考脚本要求生成证据中的实际 GitHub SHA 与 checkout 一致。workflow 使用现有固定
@@ -85,6 +84,30 @@ CLI/MCP 边界脚本准确报告缺少 GeneratedCases.json，未伪造任何请�
 `Docs/Evidence/FormulaInsertion-Setup/`。
 夹具纠正 `9330dc6a982c0766b01bcf38e0cd6e1e4e9937b6` 的
 [52942293421](https://github.com/airanluo-dot/Axiom/actions/runs/52942293421)
-正在执行仍未修改的产品。这一运行仍保留已发现的独立 --output 参数错误，
+已执行仍未修改的产品。这一运行仍保留已发现的独立 --output 参数错误，
 目标 18 个编辑/双接口诊断不依赖该参数。后续候选会调用 --skip-build 并保留
 该原脚本实际默认 artifacts/formula-context 目录，不改动其现有检查。
+
+## 数学基线：12 个结构边界失败
+
+夹具纠正后的 [run 52942293421/job163912723123](https://github.com/airanluo-dot/Axiom/actions/runs/52942293421/job/163912723123)
+已结束，实际源码为 `9330dc6a982c0766b01bcf38e0cd6e1e4e9937b6`，Sources tree 与基准
+`e4c96458d692b2eab46fbf87054f5ddba0d09819` 完全相同（`29c5cd00ee50f86ab301aba567de379b65c8a897`）。
+Swift 6.2.4 / Linux x86_64，实际 helpers 自报 Build 65；没有用未来版本代替。
+源码指纹为 `003de434c2f8c1f32b4683a959a61bfdf543611f63a6b62434718885ab578bca`，二进制、资源及固定夹具哈希见永久原件。
+
+18 个 XCTest 方法实际执行，既有 17 个通过；新增方法的 18 个编辑样本有 12 个
+AST/值失败、6 个通过。两个实际接口分别完成全部 18 个请求，CLI 6/18、MCP 6/18，
+`verificationIssues=[]`。变量前缀与 root/indexedRoot/matrix 名字被拼成另一个合法用户函数；
+例如 `a=2, asqrt(t)=100` 下实际 `asqrt(9)` 返回 `100`，应为 `6`。
+保留 `sqrt(t)=t+1` 的根式模板实际输出 `abuiltin(sqrt,9)`，返回 undefined_symbol；
+该错误不能通过调用用户覆盖函数来掩盖。
+
+完整 job log、实际生成源串/AST/值、CLI/MCP 原始请求回复、xunit 和来源收据保存在
+`Docs/Evidence/FormulaInsertion-Before/`。Actions 产物
+[18320222409](https://github.com/airanluo-dot/Axiom/actions/runs/52942293421/artifacts/18320222409)
+的服务端元数据 SHA/大小也已记录；本离线环境没有另行下载归档并重算其 SHA，故不声称独立归档校验。
+既有函数上下文独立脚本仍因 --output 参数错误而执行 0 次，它与上述 18 次真实接口调用分开记录。
+后续修复运行须使用完全相同的 18 条输入与数学期望，并运行该旧脚本的原有 --skip-build 入口。
+
+目前尚未提交产品修复，也未执行原生 UI/VoiceOver/输入法/实机验收；所有 358 项最终验收保持 pending。

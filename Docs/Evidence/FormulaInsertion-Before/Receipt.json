@@ -1,0 +1,90 @@
+{
+  "schemaVersion": 1,
+  "phase": "unchanged-product-mathematical-baseline",
+  "sourceCommit": "9330dc6a982c0766b01bcf38e0cd6e1e4e9937b6",
+  "sourceFingerprint": "003de434c2f8c1f32b4683a959a61bfdf543611f63a6b62434718885ab578bca",
+  "baseCommit": "e4c96458d692b2eab46fbf87054f5ddba0d09819",
+  "productSourcesTree": "29c5cd00ee50f86ab301aba567de379b65c8a897",
+  "baseProductSourcesTree": "29c5cd00ee50f86ab301aba567de379b65c8a897",
+  "runURL": "https://github.com/airanluo-dot/Axiom/actions/runs/52942293421",
+  "jobURL": "https://github.com/airanluo-dot/Axiom/actions/runs/52942293421/job/163912723123",
+  "system": "Linux",
+  "architecture": "x86_64",
+  "swiftVersion": "Swift version 6.2.4 (swift-6.2.4-RELEASE)\nTarget: x86_64-unknown-linux-gnu",
+  "version": {
+    "build": "65",
+    "displayName": "Axiom 0.1.0 Beta 1",
+    "version": "0.1.0-beta.1"
+  },
+  "binarySHA256": {
+    "axiom": "84cfc518306f7b8a16efc165cbc219f648674a0cf9ff73b25a44d0d75aaa0142",
+    "axiom-mcp": "f80316a3e560b9f8be8332e4ffc543ae5d14d4d06baa429037573630679b24f4"
+  },
+  "fixtureSHA256": "cc2c8c5f6e2414812066472ab1067e79bc77a3b93b2584e2b444be931972f7b9",
+  "scriptSHA256": "d6e484b4a3d6f25dc03b31444fb6bb3211cde584dff7305a8178add196909f53",
+  "generatedSourceSHA256": "05a00f60b29c973bed80c520caa47aa0d6c9e8a701b4e603eaaef521a7d0d4d9",
+  "xctest": {
+    "executed": 18,
+    "passed": 17,
+    "failed": 1,
+    "structuralSampleCount": 18,
+    "structuralSamplesPassed": 6,
+    "structuralSamplesFailed": 12
+  },
+  "interfaces": {
+    "caseCount": 18,
+    "cliPassed": 6,
+    "mcpPassed": 6,
+    "verificationIssues": [],
+    "failedCases": [
+      "template-root-after-variable",
+      "template-root-after-word",
+      "template-root-after-unicode",
+      "template-indexed-root-after-variable",
+      "template-root-with-sqrt-override",
+      "latex-root-after-variable",
+      "mathml-root-after-variable",
+      "template-root-before-existing-sum",
+      "radical-between-two-identifier-fragments",
+      "radical-inside-matrix-cell",
+      "radical-inside-fraction-numerator",
+      "latex-matrix-after-variable"
+    ]
+  },
+  "legacyFunctionContextReference": {
+    "executed": false,
+    "reason": "The workflow incorrectly supplied unsupported --output. This independent setup error did not prevent the 18 actual generated-source CLI/MCP requests."
+  },
+  "artifactMetadata": [
+    {
+      "id": 18320222409,
+      "name": "Formula-insertion-boundary-9330dc6a982c0766b01bcf38e0cd6e1e4e9937b6",
+      "size_in_bytes": 63164,
+      "url": "https://api.github.com/repos/airanluo-dot/Axiom/actions/artifacts/18320222409",
+      "archive_download_url": "https://api.github.com/repos/airanluo-dot/Axiom/actions/artifacts/18320222409/zip",
+      "expired": false,
+      "created_at": "2026-12-31T09:52:39Z",
+      "expires_at": "2027-01-14T09:52:38Z",
+      "updated_at": "2026-12-31T09:52:39Z",
+      "digest": "sha256:642cae2c00054f7b8a99ee3e499a61c759ef05fa281ed32d4fee6364818cefaa",
+      "workflow_run": {
+        "id": 52942293421,
+        "repository_id": 1518101032,
+        "head_repository_id": 1518101032,
+        "head_branch": "codex/formula-insertion-boundary-20261231",
+        "head_sha": "9330dc6a982c0766b01bcf38e0cd6e1e4e9937b6"
+      }
+    }
+  ],
+  "artifactDigestIndependentlyRecomputed": false,
+  "artifactDigestSource": "GitHub Actions artifact metadata; archive not independently downloaded in this offline workspace.",
+  "nativeUIExecuted": false,
+  "releaseAcceptance": "pending",
+  "retainedFiles": {
+    "Job": "Job.log",
+    "SourceIdentity": "SourceIdentity.json",
+    "GeneratedEditorCases": "GeneratedCases.json",
+    "ActualCLIAndMCP": "ReferenceResults.json",
+    "XCTest": "tests.xml"
+  }
+}
