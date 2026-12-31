@@ -162,11 +162,30 @@ Run the same full native command through the wrapper:
 python3 script/native_swift_test.py --parallel --xunit-output artifacts/native-tests.xml
 ```
 
-The independent raster command remains independent and keeps `--skip-build`:
+Build 63 exposed a dependency in the former `--skip-build` command: a separate
+App test target failed to compile, so package-wide test discovery could not load
+its executable. The isolated raster invocation now builds and selects only
+`AxiomRecognitionTests` and checks the actual completed Swift Testing case:
 
 ```sh
-python3 script/native_swift_test.py --skip-build --filter nativeHandwritingRasterizationRetainsSourceCoordinateOrientation --xunit-output artifacts/recognition-check/raster-tests.xml
+python3 script/native_swift_test.py --test-product AxiomRecognitionTests --filter nativeHandwritingRasterizationRetainsSourceCoordinateOrientation --xunit-output artifacts/recognition-check/raster-tests.xml
+python3 script/check_native_raster_xunit.py artifacts/recognition-check/raster-tests-swift-testing.xml
 ```
+
+The XML gate requires exactly the observed testcase
+`AxiomRecognitionTests.nativeHandwritingRasterizationRetainsSourceCoordinateOrientation()`,
+a finite nonnegative completion time, and no failure, error or skip. Empty peer
+test suites are permitted. The original Build 58 XML is 1,137 bytes, SHA256
+`6c6cd35ada9dacce365acb6dcbcbc7d9b997882d653bad0caa1585e29b20e42c`;
+it contains one completed case and eight empty peer suites. A launched host or
+an empty test selection alone cannot pass this check. Synthetic gate controls
+and replaying that archived XML are not new native recognition evidence.
+
+The option was checked against SwiftPM's fixed
+[`SwiftTestCommand.swift`](https://github.com/swiftlang/swift-package-manager/blob/232c7e26344962870cb0d19ae8b7399f584c6c32/Sources/Commands/SwiftTestCommand.swift):
+the selected test product controls both the build subset and the runner product.
+The existing wrapper forwards it unchanged. Actual ARM64 execution of this
+new isolated command remains pending until the corresponding CI source runs.
 
 The focused command keeps its original test selection:
 

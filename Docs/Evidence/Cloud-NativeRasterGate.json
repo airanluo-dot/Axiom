@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "recordedUTC": "2026-12-31T06:38:41.697452+00:00",
+  "version": {
+    "major": 0,
+    "minor": 1,
+    "patch": 0,
+    "prerelease": [
+      "beta",
+      "1"
+    ],
+    "build": 64,
+    "product": "Axiom",
+    "marketing": "0.1.0",
+    "semver": "0.1.0-beta.1",
+    "tag": "v0.1.0-beta.1",
+    "title": "Axiom 0.1.0 Beta 1",
+    "channel": "beta"
+  },
+  "branch": "codex/cloud-computation-20261231",
+  "parentCommit": "0bcf788b2ad625e854feec8a1694d25b35445a31",
+  "sourceFingerprint": "1bf3c1e8ceac5b0633bc83014018271c1d76e48f7b62bdedc083cc55e3f5228d",
+  "platform": "Linux x86_64",
+  "swift": "Swift version 6.2 (swift-6.2-RELEASE)\nTarget: x86_64-unknown-linux-gnu",
+  "commands": [
+    "python3 script/check_native_raster_xunit.py --self-test",
+    "python3 script/check_native_raster_xunit.py artifacts/raster-native-input/Build58.xml",
+    "swift test --parallel --filter MatrixRangeReplayTests --xunit-output artifacts/matrix-replay.xml",
+    "python3 script/test_matrix_range_reference.py"
+  ],
+  "summary": "Merged the native isolation change from a6e9daa after confirming both of its parents were already in this branch. The Linux checks passed 25/25 gate controls, verified the one actual archived Build 58 raster case, and matched the Build 63 window hierarchy byte for byte. All six matrix replay XCTest and 124/124 cases per helper passed. Current macOS execution of the isolated test product is pending.",
+  "details": {
+    "mergedParent": "a6e9daae000de9909dd763c98edd435a557947da",
+    "archivedXML": "Docs/Evidence/Build58-Native-CI.zip:artifacts/recognition-check/raster-tests-swift-testing.xml",
+    "windowHierarchyMatched": "Docs/Evidence/Cloud-PR2-bb99ec8-NativeDiagnostics.zip"
+  },
+  "nativeUIExecuted": false,
+  "releaseAcceptance": "pending",
+  "requirements": {
+    "INPUT-013": "XML controls and replay of one previously observed case. The native status remains failed until the affected tests actually run again.",
+    "MAT-017": "Both helpers passed the four projection-boundary and 120 earlier matrix references."
+  },
+  "files": [
+    {
+      "path": "artifacts/raster-native-input/GateControls.json",
+      "bytes": 145,
+      "sha256": "657d12c7ab70bfcb35dd0ce9b2efbe2a75c39560259c33ee1a696ea2861756d1"
+    },
+    {
+      "path": "artifacts/raster-native-input/ArchiveReplay.json",
+      "bytes": 588,
+      "sha256": "067e825aa731225f185b0398311c883b19a0e6ed8b3a586395c6fd6c54c8a543"
+    },
+    {
+      "path": "artifacts/matrix-range/ReferenceResults.json",
+      "bytes": 313538,
+      "sha256": "b1ccb316b81969a35bc30752a4173105ba6a263d3de0d276223e509c3f55ddc4"
+    },
+    {
+      "path": "artifacts/matrix-replay.xml",
+      "bytes": 1138,
+      "sha256": "bd5b9bb392567c13bcde14ad9ed14f8e51d23f1e8f9e94d17c99288784727c8a"
+    },
+    {
+      "path": "Docs/Evidence/Build63-UI-OpenPanel.json",
+      "bytes": 694,
+      "sha256": "9adf13207ecf56e514575d963b918cdc5031473a4998ab1430300ce98bcb9739"
+    }
+  ],
+  "archive": {
+    "path": "Docs/Evidence/Cloud-NativeRasterGate.zip",
+    "sha256": "5b488e303514120348c22e4f603ec0799372311c2518d7826d4e2b12d55f8134",
+    "bytes": 16409
+  }
+}

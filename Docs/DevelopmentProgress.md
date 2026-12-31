@@ -1,5 +1,19 @@
 # Axiom development continuation
 
+## NativeRasterGate on `codex/cloud-computation-20261231`, build 64
+
+Parent `0bcf788b2ad625e854feec8a1694d25b35445a31`. The source fingerprint is
+`1bf3c1e8ceac5b0633bc83014018271c1d76e48f7b62bdedc083cc55e3f5228d`. [Results and commands](Evidence/Cloud-NativeRasterGate.json)
+and [raw outputs](Evidence/Cloud-NativeRasterGate.zip) are from Linux before the push.
+
+Merged the native isolation change from a6e9daa after confirming both of its parents were already in this branch. The Linux checks passed 25/25 gate controls, verified the one actual archived Build 58 raster case, and matched the Build 63 window hierarchy byte for byte. All six matrix replay XCTest and 124/124 cases per helper passed. Current macOS execution of the isolated test product is pending.
+
+[Host command and execution constraints](NativeTestHost.md) describe the
+independent Swift Testing product. The [Mac job](https://github.com/airanluo-dot/Axiom/actions/runs/52914142268/job/163818420291)
+remains on 3e569da. Next include this gate in the following integrated Mac
+run. The complete native suite is still mandatory. Continue the affine
+elementary function analysis and real-axis boundary checks.
+
 ## ReciprocalDomains on `codex/cloud-computation-20261231`, build 64
 
 Parent `80aa6074a5709193339d6898ff1d50968d40ec8e`. The source fingerprint is
@@ -45,6 +59,30 @@ uses 3e569da. Next integrate fcd7c08 with its four additional matrix
 boundaries, then handle elementary domain boundaries including trigonometric
 poles. No physical acceptance or release.
 
+## Parallel native isolation at a6e9daa, prior to integration
+
+Branch `codex/native-diagnostics-20261231` merges the current cloud radian work
+`ceb1e0d21d454c42c8258e245cca245c59621ca6` with boundary-check commit
+`fcd7c0898d46b99d2286c3922c1d7644c1a03c62`. No product source is replaced.
+
+The independent native raster command now selects and builds only
+`AxiomRecognitionTests`. Its new XML gate requires the one actual completed
+case, not merely a host launch. The full native Swift test step remains in place.
+See [native host and observed XML evidence](NativeTestHost.md).
+
+Two matrix XCTest methods and four actual-helper references extend the existing
+120 cases. They verify the smallest nonzero coordinate, explicit errors for
+unrepresentable coordinates, and inconsistency before projection. The checker
+also preserves a structured failure receipt for a malformed solve envelope.
+See [references and commands](MatrixRangeBoundaryValidation.md).
+
+At commit time, root's execution environment remains offline. The new focused
+Linux workflow will execute these checks and preserve source-specific logs.
+It cannot validate the new Darwin test-product invocation. Build 64's separate
+Mac run does not include this workflow change. All 358 original requirements
+remain pending final acceptance; no release or tag is authorized by these checks.
+
+
 ## RadianArithmetic on `codex/cloud-computation-20261231`, build 64
 
 Parent `3e569da64e28916365fac703b844c4c2f2bc3aef`. The source fingerprint is
@@ -65,6 +103,7 @@ FunctionFeatureAnalysis.swift and the original denominator exclusions.
 ## Initial boundary and native diagnostics on the parallel branch
 
 Branch `codex/native-diagnostics-20261231`, parent `3e569da64e28916365fac703b844c4c2f2bc3aef` (Build 64). Added two matrix projection-boundary XCTest methods and four CLI/MCP references while preserving the existing 120 cases and the proven replay implementation. These changes are saved before execution because the root execution environment is offline; no test pass is claimed. See [exact references and commands](MatrixRangeBoundaryValidation.md). The independent Build 64 CI does not include these additions. All original 358 requirements remain pending.
+
 
 ## Native64 on `codex/cloud-computation-20261231`, build 64
 
